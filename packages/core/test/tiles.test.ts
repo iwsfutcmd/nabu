@@ -106,3 +106,44 @@ describe("word-bank tiles in lower case (ADR 0130)", () => {
     expect(surfaces([caseForTiles(course, text(["İstanbul", "güzel"]))])).toEqual(["İstanbul güzel"]);
   });
 });
+
+describe("word-bank distractors the accept set takes (ADR 0085)", () => {
+  const fa = loadCourse("fa");
+  const faCtx = (seed: number): MakeContext => ({ course: fa, rng: seededRng(seed), introduced: [] });
+
+  it("offers no word another accepted answer writes: تو beside شما ... دارید (fa s.food.12)", () => {
+    const s = allSentences(fa).find((x) => x.id === "s.food.12");
+    expect(s).toBeDefined();
+    let cards = 0;
+    for (let seed = 0; seed < 40; seed++) {
+      const ex = makeTapL1L2(faCtx(seed), s as BundleSentence);
+      if (ex === undefined) continue;
+      cards++;
+      const distractors = ex.tiles.filter((_, i) => !ex.solution.includes(i)).map(surfaceOf);
+      expect(distractors, `seed ${seed}`).not.toContain("تُو");
+      expect(distractors, `seed ${seed}`).not.toContain("تو");
+    }
+    expect(cards).toBeGreaterThan(30);
+  });
+
+  it("leaves every distractor wrong: in place of any tile of the solution, never graded right (fa)", () => {
+    const grader = createGrader(fa);
+    let swaps = 0;
+    const right: string[] = [];
+    for (const [i, s] of allSentences(fa).filter((_, j) => j % 3 === 0).entries()) {
+      const ex = makeTapL1L2(faCtx(i), s);
+      if (ex === undefined) continue;
+      const distractors = ex.tiles.map((_, k) => k).filter((k) => !ex.solution.includes(k));
+      for (const d of distractors) {
+        for (let at = 0; at < ex.solution.length; at++) {
+          const order = ex.solution.map((k, n) => (n === at ? d : k));
+          swaps++;
+          const verdict = gradeExercise(ex, { tag: "tiles", order }, grader).verdict;
+          if (verdict === "CORRECT" || verdict === "CORRECT_ALT") right.push(`${s.id}: ${surfaceOf(ex.tiles[d] as TaggedText)}`);
+        }
+      }
+    }
+    expect(swaps).toBeGreaterThan(300);
+    expect(right).toEqual([]);
+  }, 120_000);
+});
