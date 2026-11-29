@@ -1,5 +1,5 @@
 {
-  "$comment": "Merging lexemes (ADR 0158) on zz, an invented fixture language given whole: a language that states `requires` per category merges lexemes; a token's values are what its lexemes bring (`realises`); merging runs outward from the base, and a lexeme merges only where its `on` holds on the word as it stands (its side, the part of speech, values it has, values it needs, the word complete); no feature is brought twice; what its category and its lexemes require and nothing brings is `missing`; a form stored for the merged word covers the lexemes whose values it has.",
+  "$comment": "Merging lexemes (ADR 0158) on zz, an invented fixture language given whole: a language that states `requires` per category merges lexemes; a token's values are what its lexemes bring (`realises`); merging runs outward from the base, and a lexeme merges only where its `on` holds on the word as it stands (its side, the part of speech, values it has, values it needs, the word complete); no feature is brought twice; what its category and its lexemes require and nothing brings is `missing`; a form stored for the merged word covers the lexemes whose values it has. With hbo (2026-11-29): a form naming no values fits a word whose values are its own or of no requirement's; a stored form's `before` reads past the lexemes it covers; a whole form nothing is joined to is final; a word is in its citation cell by all its values; a lexeme whose forms are all chosen by their neighbours is chosen with them, and a merging lexeme with no form of its own writes nothing.",
   "vectors": [
     {
       "id": "realise/merge/complete",
@@ -3731,6 +3731,2700 @@
         }
       },
       "note": "Before the zero alone nothing follows: tap."
+    },
+    {
+      "id": "realise/merge/no-values/own",
+      "op": "realise-token",
+      "args": {
+        "language": {
+          "id": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@merge-fixture-hbo",
+            "status": "draft"
+          },
+          "dimensions": {
+            "VERB": [
+              "Mood",
+              "Number"
+            ],
+            "NOUN": [
+              "Number",
+              "Definite"
+            ]
+          },
+          "features": {
+            "Mood": [
+              "Imp"
+            ],
+            "Number": [
+              "Sing",
+              "Plur",
+              "Dual"
+            ],
+            "Definite": [
+              "Cons"
+            ],
+            "Case": [
+              "Lat"
+            ],
+            "NumType": [
+              "Card"
+            ]
+          },
+          "citation": {
+            "NOUN": {
+              "Number": "Sing"
+            }
+          },
+          "requires": {
+            "VERB": [
+              "Mood"
+            ],
+            "NOUN": [
+              "Number"
+            ]
+          },
+          "notation": {
+            "sets": {
+              "C": "[bcdfghjklmnpqrstvwxyz]"
+            }
+          },
+          "realisation": [
+            {
+              "id": "rule:zz-construct",
+              "when": {
+                "pos": "NOUN",
+                "class": "same",
+                "feats": {
+                  "Definite": "Cons",
+                  "Number": "Sing"
+                }
+              },
+              "blocks": [
+                {
+                  "suffix": [
+                    {
+                      "branch": "same",
+                      "add": ""
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "phonology": [
+            {
+              "id": "rule:zz-final-y",
+              "find": "y",
+              "at": "end",
+              "to": "i"
+            }
+          ],
+          "classes": [
+            {
+              "id": "same",
+              "pos": "NOUN"
+            }
+          ]
+        },
+        "lexicon": {
+          "language": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@merge-fixture-hbo",
+            "status": "draft"
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:dir",
+              "realises": {
+                "Case": "Lat"
+              },
+              "on": {
+                "at": "after"
+              },
+              "allomorphs": [
+                {
+                  "form": "h"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:dom",
+              "pos": "NOUN",
+              "form": "dom",
+              "forms": [
+                {
+                  "feats": {
+                    "Number": "Plur"
+                  },
+                  "form": "domy",
+                  "status": "pinned"
+                },
+                {
+                  "feats": {
+                    "Number": "Plur"
+                  },
+                  "form": "domye",
+                  "before": {
+                    "startsIn": "k"
+                  },
+                  "status": "pinned"
+                },
+                {
+                  "feats": {
+                    "Number": "Dual"
+                  },
+                  "form": "domaim",
+                  "before": {
+                    "startsIn": "k"
+                  },
+                  "status": "pinned"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:cons",
+              "realises": {
+                "Definite": "Cons"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NOUN"
+                ],
+                "needs": [
+                  "Number"
+                ]
+              },
+              "allomorphs": [
+                {
+                  "form": "",
+                  "after": {
+                    "class": "same"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "lexeme:du",
+              "realises": {
+                "Number": "Dual"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NOUN"
+                ]
+              }
+            },
+            {
+              "id": "lexeme:k",
+              "pos": "PRON",
+              "on": {
+                "at": "after",
+                "complete": true
+              },
+              "allomorphs": [
+                {
+                  "form": "k"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:pl",
+              "realises": {
+                "Number": "Plur"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NOUN"
+                ]
+              },
+              "allomorphs": [
+                {
+                  "form": "a"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:rom",
+              "pos": "PROPN",
+              "form": "rom",
+              "forms": [
+                {
+                  "form": "roma",
+                  "before": {
+                    "startsIn": "h"
+                  },
+                  "status": "pinned"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:ruk",
+              "pos": "NOUN",
+              "form": "ruk",
+              "classes": [
+                "same"
+              ]
+            },
+            {
+              "id": "lexeme:sg",
+              "realises": {
+                "Number": "Sing"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NOUN"
+                ]
+              },
+              "allomorphs": [
+                {
+                  "form": ""
+                }
+              ]
+            },
+            {
+              "id": "lexeme:tri",
+              "pos": "NUM",
+              "feats": {
+                "NumType": "Card"
+              },
+              "form": "tri",
+              "forms": [
+                {
+                  "form": "tri",
+                  "status": "pinned",
+                  "free": true
+                },
+                {
+                  "form": "tre",
+                  "status": "pinned",
+                  "free": true
+                }
+              ]
+            }
+          ]
+        },
+        "lexemes": [
+          {
+            "lexeme": "lexeme:tri",
+            "base": true
+          }
+        ]
+      },
+      "note": "A form that names no values is a token's that chooses none: in a language that merges lexemes a word's cell holds its own values too (tri's NumType), and it still chooses none: tri, its free tre beside it.",
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "tri",
+          "status": "pinned",
+          "free": [
+            "tre"
+          ]
+        }
+      }
+    },
+    {
+      "id": "realise/merge/no-values/unrequired",
+      "op": "realise-token",
+      "args": {
+        "language": {
+          "id": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@merge-fixture-hbo",
+            "status": "draft"
+          },
+          "dimensions": {
+            "VERB": [
+              "Mood",
+              "Number"
+            ],
+            "NOUN": [
+              "Number",
+              "Definite"
+            ]
+          },
+          "features": {
+            "Mood": [
+              "Imp"
+            ],
+            "Number": [
+              "Sing",
+              "Plur",
+              "Dual"
+            ],
+            "Definite": [
+              "Cons"
+            ],
+            "Case": [
+              "Lat"
+            ],
+            "NumType": [
+              "Card"
+            ]
+          },
+          "citation": {
+            "NOUN": {
+              "Number": "Sing"
+            }
+          },
+          "requires": {
+            "VERB": [
+              "Mood"
+            ],
+            "NOUN": [
+              "Number"
+            ]
+          },
+          "notation": {
+            "sets": {
+              "C": "[bcdfghjklmnpqrstvwxyz]"
+            }
+          },
+          "realisation": [
+            {
+              "id": "rule:zz-construct",
+              "when": {
+                "pos": "NOUN",
+                "class": "same",
+                "feats": {
+                  "Definite": "Cons",
+                  "Number": "Sing"
+                }
+              },
+              "blocks": [
+                {
+                  "suffix": [
+                    {
+                      "branch": "same",
+                      "add": ""
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "phonology": [
+            {
+              "id": "rule:zz-final-y",
+              "find": "y",
+              "at": "end",
+              "to": "i"
+            }
+          ],
+          "classes": [
+            {
+              "id": "same",
+              "pos": "NOUN"
+            }
+          ]
+        },
+        "lexicon": {
+          "language": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@merge-fixture-hbo",
+            "status": "draft"
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:dir",
+              "realises": {
+                "Case": "Lat"
+              },
+              "on": {
+                "at": "after"
+              },
+              "allomorphs": [
+                {
+                  "form": "h"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:dom",
+              "pos": "NOUN",
+              "form": "dom",
+              "forms": [
+                {
+                  "feats": {
+                    "Number": "Plur"
+                  },
+                  "form": "domy",
+                  "status": "pinned"
+                },
+                {
+                  "feats": {
+                    "Number": "Plur"
+                  },
+                  "form": "domye",
+                  "before": {
+                    "startsIn": "k"
+                  },
+                  "status": "pinned"
+                },
+                {
+                  "feats": {
+                    "Number": "Dual"
+                  },
+                  "form": "domaim",
+                  "before": {
+                    "startsIn": "k"
+                  },
+                  "status": "pinned"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:cons",
+              "realises": {
+                "Definite": "Cons"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NOUN"
+                ],
+                "needs": [
+                  "Number"
+                ]
+              },
+              "allomorphs": [
+                {
+                  "form": "",
+                  "after": {
+                    "class": "same"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "lexeme:du",
+              "realises": {
+                "Number": "Dual"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NOUN"
+                ]
+              }
+            },
+            {
+              "id": "lexeme:k",
+              "pos": "PRON",
+              "on": {
+                "at": "after",
+                "complete": true
+              },
+              "allomorphs": [
+                {
+                  "form": "k"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:pl",
+              "realises": {
+                "Number": "Plur"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NOUN"
+                ]
+              },
+              "allomorphs": [
+                {
+                  "form": "a"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:rom",
+              "pos": "PROPN",
+              "form": "rom",
+              "forms": [
+                {
+                  "form": "roma",
+                  "before": {
+                    "startsIn": "h"
+                  },
+                  "status": "pinned"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:ruk",
+              "pos": "NOUN",
+              "form": "ruk",
+              "classes": [
+                "same"
+              ]
+            },
+            {
+              "id": "lexeme:sg",
+              "realises": {
+                "Number": "Sing"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NOUN"
+                ]
+              },
+              "allomorphs": [
+                {
+                  "form": ""
+                }
+              ]
+            },
+            {
+              "id": "lexeme:tri",
+              "pos": "NUM",
+              "feats": {
+                "NumType": "Card"
+              },
+              "form": "tri",
+              "forms": [
+                {
+                  "form": "tri",
+                  "status": "pinned",
+                  "free": true
+                },
+                {
+                  "form": "tre",
+                  "status": "pinned",
+                  "free": true
+                }
+              ]
+            }
+          ]
+        },
+        "lexemes": [
+          {
+            "lexeme": "lexeme:rom",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:dir"
+          }
+        ]
+      },
+      "note": "Nor are values no requirement of the word asks for a choice of its base (a name requires nothing; the directional's Case): rom's form before h, roma, with the directional joined (hbo's שְׁכֶמָ before -â).",
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "roma+h",
+          "status": "pinned"
+        }
+      }
+    },
+    {
+      "id": "realise/merge/before/past-covered",
+      "op": "realise-token",
+      "args": {
+        "language": {
+          "id": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@merge-fixture-hbo",
+            "status": "draft"
+          },
+          "dimensions": {
+            "VERB": [
+              "Mood",
+              "Number"
+            ],
+            "NOUN": [
+              "Number",
+              "Definite"
+            ]
+          },
+          "features": {
+            "Mood": [
+              "Imp"
+            ],
+            "Number": [
+              "Sing",
+              "Plur",
+              "Dual"
+            ],
+            "Definite": [
+              "Cons"
+            ],
+            "Case": [
+              "Lat"
+            ],
+            "NumType": [
+              "Card"
+            ]
+          },
+          "citation": {
+            "NOUN": {
+              "Number": "Sing"
+            }
+          },
+          "requires": {
+            "VERB": [
+              "Mood"
+            ],
+            "NOUN": [
+              "Number"
+            ]
+          },
+          "notation": {
+            "sets": {
+              "C": "[bcdfghjklmnpqrstvwxyz]"
+            }
+          },
+          "realisation": [
+            {
+              "id": "rule:zz-construct",
+              "when": {
+                "pos": "NOUN",
+                "class": "same",
+                "feats": {
+                  "Definite": "Cons",
+                  "Number": "Sing"
+                }
+              },
+              "blocks": [
+                {
+                  "suffix": [
+                    {
+                      "branch": "same",
+                      "add": ""
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "phonology": [
+            {
+              "id": "rule:zz-final-y",
+              "find": "y",
+              "at": "end",
+              "to": "i"
+            }
+          ],
+          "classes": [
+            {
+              "id": "same",
+              "pos": "NOUN"
+            }
+          ]
+        },
+        "lexicon": {
+          "language": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@merge-fixture-hbo",
+            "status": "draft"
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:dir",
+              "realises": {
+                "Case": "Lat"
+              },
+              "on": {
+                "at": "after"
+              },
+              "allomorphs": [
+                {
+                  "form": "h"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:dom",
+              "pos": "NOUN",
+              "form": "dom",
+              "forms": [
+                {
+                  "feats": {
+                    "Number": "Plur"
+                  },
+                  "form": "domy",
+                  "status": "pinned"
+                },
+                {
+                  "feats": {
+                    "Number": "Plur"
+                  },
+                  "form": "domye",
+                  "before": {
+                    "startsIn": "k"
+                  },
+                  "status": "pinned"
+                },
+                {
+                  "feats": {
+                    "Number": "Dual"
+                  },
+                  "form": "domaim",
+                  "before": {
+                    "startsIn": "k"
+                  },
+                  "status": "pinned"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:cons",
+              "realises": {
+                "Definite": "Cons"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NOUN"
+                ],
+                "needs": [
+                  "Number"
+                ]
+              },
+              "allomorphs": [
+                {
+                  "form": "",
+                  "after": {
+                    "class": "same"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "lexeme:du",
+              "realises": {
+                "Number": "Dual"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NOUN"
+                ]
+              }
+            },
+            {
+              "id": "lexeme:k",
+              "pos": "PRON",
+              "on": {
+                "at": "after",
+                "complete": true
+              },
+              "allomorphs": [
+                {
+                  "form": "k"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:pl",
+              "realises": {
+                "Number": "Plur"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NOUN"
+                ]
+              },
+              "allomorphs": [
+                {
+                  "form": "a"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:rom",
+              "pos": "PROPN",
+              "form": "rom",
+              "forms": [
+                {
+                  "form": "roma",
+                  "before": {
+                    "startsIn": "h"
+                  },
+                  "status": "pinned"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:ruk",
+              "pos": "NOUN",
+              "form": "ruk",
+              "classes": [
+                "same"
+              ]
+            },
+            {
+              "id": "lexeme:sg",
+              "realises": {
+                "Number": "Sing"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NOUN"
+                ]
+              },
+              "allomorphs": [
+                {
+                  "form": ""
+                }
+              ]
+            },
+            {
+              "id": "lexeme:tri",
+              "pos": "NUM",
+              "feats": {
+                "NumType": "Card"
+              },
+              "form": "tri",
+              "forms": [
+                {
+                  "form": "tri",
+                  "status": "pinned",
+                  "free": true
+                },
+                {
+                  "form": "tre",
+                  "status": "pinned",
+                  "free": true
+                }
+              ]
+            }
+          ]
+        },
+        "lexemes": [
+          {
+            "lexeme": "lexeme:dom",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:pl"
+          },
+          {
+            "lexeme": "lexeme:k"
+          }
+        ]
+      },
+      "note": "A stored form's `before` reads what follows the lexemes it covers: domye stands for dom and pl (its Number) before k, not before pl's own -a (hbo's הַגְמִיאִי before -nî).",
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "domye+k",
+          "status": "pinned"
+        }
+      }
+    },
+    {
+      "id": "realise/merge/whole/alone",
+      "op": "realise-token",
+      "args": {
+        "language": {
+          "id": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@merge-fixture-hbo",
+            "status": "draft"
+          },
+          "dimensions": {
+            "VERB": [
+              "Mood",
+              "Number"
+            ],
+            "NOUN": [
+              "Number",
+              "Definite"
+            ]
+          },
+          "features": {
+            "Mood": [
+              "Imp"
+            ],
+            "Number": [
+              "Sing",
+              "Plur",
+              "Dual"
+            ],
+            "Definite": [
+              "Cons"
+            ],
+            "Case": [
+              "Lat"
+            ],
+            "NumType": [
+              "Card"
+            ]
+          },
+          "citation": {
+            "NOUN": {
+              "Number": "Sing"
+            }
+          },
+          "requires": {
+            "VERB": [
+              "Mood"
+            ],
+            "NOUN": [
+              "Number"
+            ]
+          },
+          "notation": {
+            "sets": {
+              "C": "[bcdfghjklmnpqrstvwxyz]"
+            }
+          },
+          "realisation": [
+            {
+              "id": "rule:zz-construct",
+              "when": {
+                "pos": "NOUN",
+                "class": "same",
+                "feats": {
+                  "Definite": "Cons",
+                  "Number": "Sing"
+                }
+              },
+              "blocks": [
+                {
+                  "suffix": [
+                    {
+                      "branch": "same",
+                      "add": ""
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "phonology": [
+            {
+              "id": "rule:zz-final-y",
+              "find": "y",
+              "at": "end",
+              "to": "i"
+            }
+          ],
+          "classes": [
+            {
+              "id": "same",
+              "pos": "NOUN"
+            }
+          ]
+        },
+        "lexicon": {
+          "language": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@merge-fixture-hbo",
+            "status": "draft"
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:dir",
+              "realises": {
+                "Case": "Lat"
+              },
+              "on": {
+                "at": "after"
+              },
+              "allomorphs": [
+                {
+                  "form": "h"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:dom",
+              "pos": "NOUN",
+              "form": "dom",
+              "forms": [
+                {
+                  "feats": {
+                    "Number": "Plur"
+                  },
+                  "form": "domy",
+                  "status": "pinned"
+                },
+                {
+                  "feats": {
+                    "Number": "Plur"
+                  },
+                  "form": "domye",
+                  "before": {
+                    "startsIn": "k"
+                  },
+                  "status": "pinned"
+                },
+                {
+                  "feats": {
+                    "Number": "Dual"
+                  },
+                  "form": "domaim",
+                  "before": {
+                    "startsIn": "k"
+                  },
+                  "status": "pinned"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:cons",
+              "realises": {
+                "Definite": "Cons"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NOUN"
+                ],
+                "needs": [
+                  "Number"
+                ]
+              },
+              "allomorphs": [
+                {
+                  "form": "",
+                  "after": {
+                    "class": "same"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "lexeme:du",
+              "realises": {
+                "Number": "Dual"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NOUN"
+                ]
+              }
+            },
+            {
+              "id": "lexeme:k",
+              "pos": "PRON",
+              "on": {
+                "at": "after",
+                "complete": true
+              },
+              "allomorphs": [
+                {
+                  "form": "k"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:pl",
+              "realises": {
+                "Number": "Plur"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NOUN"
+                ]
+              },
+              "allomorphs": [
+                {
+                  "form": "a"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:rom",
+              "pos": "PROPN",
+              "form": "rom",
+              "forms": [
+                {
+                  "form": "roma",
+                  "before": {
+                    "startsIn": "h"
+                  },
+                  "status": "pinned"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:ruk",
+              "pos": "NOUN",
+              "form": "ruk",
+              "classes": [
+                "same"
+              ]
+            },
+            {
+              "id": "lexeme:sg",
+              "realises": {
+                "Number": "Sing"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NOUN"
+                ]
+              },
+              "allomorphs": [
+                {
+                  "form": ""
+                }
+              ]
+            },
+            {
+              "id": "lexeme:tri",
+              "pos": "NUM",
+              "feats": {
+                "NumType": "Card"
+              },
+              "form": "tri",
+              "forms": [
+                {
+                  "form": "tri",
+                  "status": "pinned",
+                  "free": true
+                },
+                {
+                  "form": "tre",
+                  "status": "pinned",
+                  "free": true
+                }
+              ]
+            }
+          ]
+        },
+        "lexemes": [
+          {
+            "lexeme": "lexeme:dom",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:pl"
+          }
+        ]
+      },
+      "note": "A whole stored form with nothing joined to it (pl is in it) is final, as a lexeme alone is: domy, rule:zz-final-y not run over it.",
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "domy",
+          "status": "pinned",
+          "steps": []
+        }
+      }
+    },
+    {
+      "id": "realise/merge/citation/merged",
+      "op": "realise-token",
+      "args": {
+        "language": {
+          "id": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@merge-fixture-hbo",
+            "status": "draft"
+          },
+          "dimensions": {
+            "VERB": [
+              "Mood",
+              "Number"
+            ],
+            "NOUN": [
+              "Number",
+              "Definite"
+            ]
+          },
+          "features": {
+            "Mood": [
+              "Imp"
+            ],
+            "Number": [
+              "Sing",
+              "Plur",
+              "Dual"
+            ],
+            "Definite": [
+              "Cons"
+            ],
+            "Case": [
+              "Lat"
+            ],
+            "NumType": [
+              "Card"
+            ]
+          },
+          "citation": {
+            "NOUN": {
+              "Number": "Sing"
+            }
+          },
+          "requires": {
+            "VERB": [
+              "Mood"
+            ],
+            "NOUN": [
+              "Number"
+            ]
+          },
+          "notation": {
+            "sets": {
+              "C": "[bcdfghjklmnpqrstvwxyz]"
+            }
+          },
+          "realisation": [
+            {
+              "id": "rule:zz-construct",
+              "when": {
+                "pos": "NOUN",
+                "class": "same",
+                "feats": {
+                  "Definite": "Cons",
+                  "Number": "Sing"
+                }
+              },
+              "blocks": [
+                {
+                  "suffix": [
+                    {
+                      "branch": "same",
+                      "add": ""
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "phonology": [
+            {
+              "id": "rule:zz-final-y",
+              "find": "y",
+              "at": "end",
+              "to": "i"
+            }
+          ],
+          "classes": [
+            {
+              "id": "same",
+              "pos": "NOUN"
+            }
+          ]
+        },
+        "lexicon": {
+          "language": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@merge-fixture-hbo",
+            "status": "draft"
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:dir",
+              "realises": {
+                "Case": "Lat"
+              },
+              "on": {
+                "at": "after"
+              },
+              "allomorphs": [
+                {
+                  "form": "h"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:dom",
+              "pos": "NOUN",
+              "form": "dom",
+              "forms": [
+                {
+                  "feats": {
+                    "Number": "Plur"
+                  },
+                  "form": "domy",
+                  "status": "pinned"
+                },
+                {
+                  "feats": {
+                    "Number": "Plur"
+                  },
+                  "form": "domye",
+                  "before": {
+                    "startsIn": "k"
+                  },
+                  "status": "pinned"
+                },
+                {
+                  "feats": {
+                    "Number": "Dual"
+                  },
+                  "form": "domaim",
+                  "before": {
+                    "startsIn": "k"
+                  },
+                  "status": "pinned"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:cons",
+              "realises": {
+                "Definite": "Cons"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NOUN"
+                ],
+                "needs": [
+                  "Number"
+                ]
+              },
+              "allomorphs": [
+                {
+                  "form": "",
+                  "after": {
+                    "class": "same"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "lexeme:du",
+              "realises": {
+                "Number": "Dual"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NOUN"
+                ]
+              }
+            },
+            {
+              "id": "lexeme:k",
+              "pos": "PRON",
+              "on": {
+                "at": "after",
+                "complete": true
+              },
+              "allomorphs": [
+                {
+                  "form": "k"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:pl",
+              "realises": {
+                "Number": "Plur"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NOUN"
+                ]
+              },
+              "allomorphs": [
+                {
+                  "form": "a"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:rom",
+              "pos": "PROPN",
+              "form": "rom",
+              "forms": [
+                {
+                  "form": "roma",
+                  "before": {
+                    "startsIn": "h"
+                  },
+                  "status": "pinned"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:ruk",
+              "pos": "NOUN",
+              "form": "ruk",
+              "classes": [
+                "same"
+              ]
+            },
+            {
+              "id": "lexeme:sg",
+              "realises": {
+                "Number": "Sing"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NOUN"
+                ]
+              },
+              "allomorphs": [
+                {
+                  "form": ""
+                }
+              ]
+            },
+            {
+              "id": "lexeme:tri",
+              "pos": "NUM",
+              "feats": {
+                "NumType": "Card"
+              },
+              "form": "tri",
+              "forms": [
+                {
+                  "form": "tri",
+                  "status": "pinned",
+                  "free": true
+                },
+                {
+                  "form": "tre",
+                  "status": "pinned",
+                  "free": true
+                }
+              ]
+            }
+          ]
+        },
+        "lexemes": [
+          {
+            "lexeme": "lexeme:ruk",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:cons"
+          }
+        ]
+      },
+      "note": "A word is in its citation cell by all its values, those its lexemes bring with them: ruk in the construct is no citation, and the rule that says its construct is its stem runs (hbo's construct-same nouns).",
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "ruk",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:zz-construct",
+              "branch": "same"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "realise/merge/conditional/holds",
+      "op": "realise-token",
+      "args": {
+        "language": {
+          "id": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@merge-fixture-hbo",
+            "status": "draft"
+          },
+          "dimensions": {
+            "VERB": [
+              "Mood",
+              "Number"
+            ],
+            "NOUN": [
+              "Number",
+              "Definite"
+            ]
+          },
+          "features": {
+            "Mood": [
+              "Imp"
+            ],
+            "Number": [
+              "Sing",
+              "Plur",
+              "Dual"
+            ],
+            "Definite": [
+              "Cons"
+            ],
+            "Case": [
+              "Lat"
+            ],
+            "NumType": [
+              "Card"
+            ]
+          },
+          "citation": {
+            "NOUN": {
+              "Number": "Sing"
+            }
+          },
+          "requires": {
+            "VERB": [
+              "Mood"
+            ],
+            "NOUN": [
+              "Number"
+            ]
+          },
+          "notation": {
+            "sets": {
+              "C": "[bcdfghjklmnpqrstvwxyz]"
+            }
+          },
+          "realisation": [
+            {
+              "id": "rule:zz-construct",
+              "when": {
+                "pos": "NOUN",
+                "class": "same",
+                "feats": {
+                  "Definite": "Cons",
+                  "Number": "Sing"
+                }
+              },
+              "blocks": [
+                {
+                  "suffix": [
+                    {
+                      "branch": "same",
+                      "add": ""
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "phonology": [
+            {
+              "id": "rule:zz-final-y",
+              "find": "y",
+              "at": "end",
+              "to": "i"
+            }
+          ],
+          "classes": [
+            {
+              "id": "same",
+              "pos": "NOUN"
+            }
+          ]
+        },
+        "lexicon": {
+          "language": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@merge-fixture-hbo",
+            "status": "draft"
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:dir",
+              "realises": {
+                "Case": "Lat"
+              },
+              "on": {
+                "at": "after"
+              },
+              "allomorphs": [
+                {
+                  "form": "h"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:dom",
+              "pos": "NOUN",
+              "form": "dom",
+              "forms": [
+                {
+                  "feats": {
+                    "Number": "Plur"
+                  },
+                  "form": "domy",
+                  "status": "pinned"
+                },
+                {
+                  "feats": {
+                    "Number": "Plur"
+                  },
+                  "form": "domye",
+                  "before": {
+                    "startsIn": "k"
+                  },
+                  "status": "pinned"
+                },
+                {
+                  "feats": {
+                    "Number": "Dual"
+                  },
+                  "form": "domaim",
+                  "before": {
+                    "startsIn": "k"
+                  },
+                  "status": "pinned"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:cons",
+              "realises": {
+                "Definite": "Cons"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NOUN"
+                ],
+                "needs": [
+                  "Number"
+                ]
+              },
+              "allomorphs": [
+                {
+                  "form": "",
+                  "after": {
+                    "class": "same"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "lexeme:du",
+              "realises": {
+                "Number": "Dual"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NOUN"
+                ]
+              }
+            },
+            {
+              "id": "lexeme:k",
+              "pos": "PRON",
+              "on": {
+                "at": "after",
+                "complete": true
+              },
+              "allomorphs": [
+                {
+                  "form": "k"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:pl",
+              "realises": {
+                "Number": "Plur"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NOUN"
+                ]
+              },
+              "allomorphs": [
+                {
+                  "form": "a"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:rom",
+              "pos": "PROPN",
+              "form": "rom",
+              "forms": [
+                {
+                  "form": "roma",
+                  "before": {
+                    "startsIn": "h"
+                  },
+                  "status": "pinned"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:ruk",
+              "pos": "NOUN",
+              "form": "ruk",
+              "classes": [
+                "same"
+              ]
+            },
+            {
+              "id": "lexeme:sg",
+              "realises": {
+                "Number": "Sing"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NOUN"
+                ]
+              },
+              "allomorphs": [
+                {
+                  "form": ""
+                }
+              ]
+            },
+            {
+              "id": "lexeme:tri",
+              "pos": "NUM",
+              "feats": {
+                "NumType": "Card"
+              },
+              "form": "tri",
+              "forms": [
+                {
+                  "form": "tri",
+                  "status": "pinned",
+                  "free": true
+                },
+                {
+                  "form": "tre",
+                  "status": "pinned",
+                  "free": true
+                }
+              ]
+            }
+          ]
+        },
+        "lexemes": [
+          {
+            "lexeme": "lexeme:ruk",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:cons"
+          }
+        ]
+      },
+      "note": "A lexeme each of whose forms is chosen by what stands beside it is chosen with the others: cons's zero after a noun of the class same.",
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "ruk"
+        }
+      }
+    },
+    {
+      "id": "realise/merge/conditional/none",
+      "op": "realise-token",
+      "args": {
+        "language": {
+          "id": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@merge-fixture-hbo",
+            "status": "draft"
+          },
+          "dimensions": {
+            "VERB": [
+              "Mood",
+              "Number"
+            ],
+            "NOUN": [
+              "Number",
+              "Definite"
+            ]
+          },
+          "features": {
+            "Mood": [
+              "Imp"
+            ],
+            "Number": [
+              "Sing",
+              "Plur",
+              "Dual"
+            ],
+            "Definite": [
+              "Cons"
+            ],
+            "Case": [
+              "Lat"
+            ],
+            "NumType": [
+              "Card"
+            ]
+          },
+          "citation": {
+            "NOUN": {
+              "Number": "Sing"
+            }
+          },
+          "requires": {
+            "VERB": [
+              "Mood"
+            ],
+            "NOUN": [
+              "Number"
+            ]
+          },
+          "notation": {
+            "sets": {
+              "C": "[bcdfghjklmnpqrstvwxyz]"
+            }
+          },
+          "realisation": [
+            {
+              "id": "rule:zz-construct",
+              "when": {
+                "pos": "NOUN",
+                "class": "same",
+                "feats": {
+                  "Definite": "Cons",
+                  "Number": "Sing"
+                }
+              },
+              "blocks": [
+                {
+                  "suffix": [
+                    {
+                      "branch": "same",
+                      "add": ""
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "phonology": [
+            {
+              "id": "rule:zz-final-y",
+              "find": "y",
+              "at": "end",
+              "to": "i"
+            }
+          ],
+          "classes": [
+            {
+              "id": "same",
+              "pos": "NOUN"
+            }
+          ]
+        },
+        "lexicon": {
+          "language": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@merge-fixture-hbo",
+            "status": "draft"
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:dir",
+              "realises": {
+                "Case": "Lat"
+              },
+              "on": {
+                "at": "after"
+              },
+              "allomorphs": [
+                {
+                  "form": "h"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:dom",
+              "pos": "NOUN",
+              "form": "dom",
+              "forms": [
+                {
+                  "feats": {
+                    "Number": "Plur"
+                  },
+                  "form": "domy",
+                  "status": "pinned"
+                },
+                {
+                  "feats": {
+                    "Number": "Plur"
+                  },
+                  "form": "domye",
+                  "before": {
+                    "startsIn": "k"
+                  },
+                  "status": "pinned"
+                },
+                {
+                  "feats": {
+                    "Number": "Dual"
+                  },
+                  "form": "domaim",
+                  "before": {
+                    "startsIn": "k"
+                  },
+                  "status": "pinned"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:cons",
+              "realises": {
+                "Definite": "Cons"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NOUN"
+                ],
+                "needs": [
+                  "Number"
+                ]
+              },
+              "allomorphs": [
+                {
+                  "form": "",
+                  "after": {
+                    "class": "same"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "lexeme:du",
+              "realises": {
+                "Number": "Dual"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NOUN"
+                ]
+              }
+            },
+            {
+              "id": "lexeme:k",
+              "pos": "PRON",
+              "on": {
+                "at": "after",
+                "complete": true
+              },
+              "allomorphs": [
+                {
+                  "form": "k"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:pl",
+              "realises": {
+                "Number": "Plur"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NOUN"
+                ]
+              },
+              "allomorphs": [
+                {
+                  "form": "a"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:rom",
+              "pos": "PROPN",
+              "form": "rom",
+              "forms": [
+                {
+                  "form": "roma",
+                  "before": {
+                    "startsIn": "h"
+                  },
+                  "status": "pinned"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:ruk",
+              "pos": "NOUN",
+              "form": "ruk",
+              "classes": [
+                "same"
+              ]
+            },
+            {
+              "id": "lexeme:sg",
+              "realises": {
+                "Number": "Sing"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NOUN"
+                ]
+              },
+              "allomorphs": [
+                {
+                  "form": ""
+                }
+              ]
+            },
+            {
+              "id": "lexeme:tri",
+              "pos": "NUM",
+              "feats": {
+                "NumType": "Card"
+              },
+              "form": "tri",
+              "forms": [
+                {
+                  "form": "tri",
+                  "status": "pinned",
+                  "free": true
+                },
+                {
+                  "form": "tre",
+                  "status": "pinned",
+                  "free": true
+                }
+              ]
+            }
+          ]
+        },
+        "lexemes": [
+          {
+            "lexeme": "lexeme:dom",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:cons"
+          }
+        ]
+      },
+      "note": "Where none of its forms holds and no stored form covers it, the lexeme has no form there: dom has no construct of its own.",
+      "expected": {
+        "ok": false,
+        "error": {
+          "kind": "form",
+          "lexeme": "lexeme:cons"
+        }
+      }
+    },
+    {
+      "id": "realise/merge/formless/before",
+      "op": "realise-token",
+      "args": {
+        "language": {
+          "id": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@merge-fixture-hbo",
+            "status": "draft"
+          },
+          "dimensions": {
+            "VERB": [
+              "Mood",
+              "Number"
+            ],
+            "NOUN": [
+              "Number",
+              "Definite"
+            ]
+          },
+          "features": {
+            "Mood": [
+              "Imp"
+            ],
+            "Number": [
+              "Sing",
+              "Plur",
+              "Dual"
+            ],
+            "Definite": [
+              "Cons"
+            ],
+            "Case": [
+              "Lat"
+            ],
+            "NumType": [
+              "Card"
+            ]
+          },
+          "citation": {
+            "NOUN": {
+              "Number": "Sing"
+            }
+          },
+          "requires": {
+            "VERB": [
+              "Mood"
+            ],
+            "NOUN": [
+              "Number"
+            ]
+          },
+          "notation": {
+            "sets": {
+              "C": "[bcdfghjklmnpqrstvwxyz]"
+            }
+          },
+          "realisation": [
+            {
+              "id": "rule:zz-construct",
+              "when": {
+                "pos": "NOUN",
+                "class": "same",
+                "feats": {
+                  "Definite": "Cons",
+                  "Number": "Sing"
+                }
+              },
+              "blocks": [
+                {
+                  "suffix": [
+                    {
+                      "branch": "same",
+                      "add": ""
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "phonology": [
+            {
+              "id": "rule:zz-final-y",
+              "find": "y",
+              "at": "end",
+              "to": "i"
+            }
+          ],
+          "classes": [
+            {
+              "id": "same",
+              "pos": "NOUN"
+            }
+          ]
+        },
+        "lexicon": {
+          "language": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@merge-fixture-hbo",
+            "status": "draft"
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:dir",
+              "realises": {
+                "Case": "Lat"
+              },
+              "on": {
+                "at": "after"
+              },
+              "allomorphs": [
+                {
+                  "form": "h"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:dom",
+              "pos": "NOUN",
+              "form": "dom",
+              "forms": [
+                {
+                  "feats": {
+                    "Number": "Plur"
+                  },
+                  "form": "domy",
+                  "status": "pinned"
+                },
+                {
+                  "feats": {
+                    "Number": "Plur"
+                  },
+                  "form": "domye",
+                  "before": {
+                    "startsIn": "k"
+                  },
+                  "status": "pinned"
+                },
+                {
+                  "feats": {
+                    "Number": "Dual"
+                  },
+                  "form": "domaim",
+                  "before": {
+                    "startsIn": "k"
+                  },
+                  "status": "pinned"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:cons",
+              "realises": {
+                "Definite": "Cons"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NOUN"
+                ],
+                "needs": [
+                  "Number"
+                ]
+              },
+              "allomorphs": [
+                {
+                  "form": "",
+                  "after": {
+                    "class": "same"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "lexeme:du",
+              "realises": {
+                "Number": "Dual"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NOUN"
+                ]
+              }
+            },
+            {
+              "id": "lexeme:k",
+              "pos": "PRON",
+              "on": {
+                "at": "after",
+                "complete": true
+              },
+              "allomorphs": [
+                {
+                  "form": "k"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:pl",
+              "realises": {
+                "Number": "Plur"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NOUN"
+                ]
+              },
+              "allomorphs": [
+                {
+                  "form": "a"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:rom",
+              "pos": "PROPN",
+              "form": "rom",
+              "forms": [
+                {
+                  "form": "roma",
+                  "before": {
+                    "startsIn": "h"
+                  },
+                  "status": "pinned"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:ruk",
+              "pos": "NOUN",
+              "form": "ruk",
+              "classes": [
+                "same"
+              ]
+            },
+            {
+              "id": "lexeme:sg",
+              "realises": {
+                "Number": "Sing"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NOUN"
+                ]
+              },
+              "allomorphs": [
+                {
+                  "form": ""
+                }
+              ]
+            },
+            {
+              "id": "lexeme:tri",
+              "pos": "NUM",
+              "feats": {
+                "NumType": "Card"
+              },
+              "form": "tri",
+              "forms": [
+                {
+                  "form": "tri",
+                  "status": "pinned",
+                  "free": true
+                },
+                {
+                  "form": "tre",
+                  "status": "pinned",
+                  "free": true
+                }
+              ]
+            }
+          ]
+        },
+        "lexemes": [
+          {
+            "lexeme": "lexeme:dom",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:du"
+          },
+          {
+            "lexeme": "lexeme:k"
+          }
+        ]
+      },
+      "note": "A merging lexeme with no form of its own (du: the noun's stored dual stands for it) writes nothing a stored form's `before` reads: domaim before k (hbo's plural before a suffix).",
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "domaim+k",
+          "status": "pinned"
+        }
+      }
+    },
+    {
+      "id": "realise/merge/formless/none",
+      "op": "realise-token",
+      "args": {
+        "language": {
+          "id": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@merge-fixture-hbo",
+            "status": "draft"
+          },
+          "dimensions": {
+            "VERB": [
+              "Mood",
+              "Number"
+            ],
+            "NOUN": [
+              "Number",
+              "Definite"
+            ]
+          },
+          "features": {
+            "Mood": [
+              "Imp"
+            ],
+            "Number": [
+              "Sing",
+              "Plur",
+              "Dual"
+            ],
+            "Definite": [
+              "Cons"
+            ],
+            "Case": [
+              "Lat"
+            ],
+            "NumType": [
+              "Card"
+            ]
+          },
+          "citation": {
+            "NOUN": {
+              "Number": "Sing"
+            }
+          },
+          "requires": {
+            "VERB": [
+              "Mood"
+            ],
+            "NOUN": [
+              "Number"
+            ]
+          },
+          "notation": {
+            "sets": {
+              "C": "[bcdfghjklmnpqrstvwxyz]"
+            }
+          },
+          "realisation": [
+            {
+              "id": "rule:zz-construct",
+              "when": {
+                "pos": "NOUN",
+                "class": "same",
+                "feats": {
+                  "Definite": "Cons",
+                  "Number": "Sing"
+                }
+              },
+              "blocks": [
+                {
+                  "suffix": [
+                    {
+                      "branch": "same",
+                      "add": ""
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "phonology": [
+            {
+              "id": "rule:zz-final-y",
+              "find": "y",
+              "at": "end",
+              "to": "i"
+            }
+          ],
+          "classes": [
+            {
+              "id": "same",
+              "pos": "NOUN"
+            }
+          ]
+        },
+        "lexicon": {
+          "language": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@merge-fixture-hbo",
+            "status": "draft"
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:dir",
+              "realises": {
+                "Case": "Lat"
+              },
+              "on": {
+                "at": "after"
+              },
+              "allomorphs": [
+                {
+                  "form": "h"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:dom",
+              "pos": "NOUN",
+              "form": "dom",
+              "forms": [
+                {
+                  "feats": {
+                    "Number": "Plur"
+                  },
+                  "form": "domy",
+                  "status": "pinned"
+                },
+                {
+                  "feats": {
+                    "Number": "Plur"
+                  },
+                  "form": "domye",
+                  "before": {
+                    "startsIn": "k"
+                  },
+                  "status": "pinned"
+                },
+                {
+                  "feats": {
+                    "Number": "Dual"
+                  },
+                  "form": "domaim",
+                  "before": {
+                    "startsIn": "k"
+                  },
+                  "status": "pinned"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:cons",
+              "realises": {
+                "Definite": "Cons"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NOUN"
+                ],
+                "needs": [
+                  "Number"
+                ]
+              },
+              "allomorphs": [
+                {
+                  "form": "",
+                  "after": {
+                    "class": "same"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "lexeme:du",
+              "realises": {
+                "Number": "Dual"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NOUN"
+                ]
+              }
+            },
+            {
+              "id": "lexeme:k",
+              "pos": "PRON",
+              "on": {
+                "at": "after",
+                "complete": true
+              },
+              "allomorphs": [
+                {
+                  "form": "k"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:pl",
+              "realises": {
+                "Number": "Plur"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NOUN"
+                ]
+              },
+              "allomorphs": [
+                {
+                  "form": "a"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:rom",
+              "pos": "PROPN",
+              "form": "rom",
+              "forms": [
+                {
+                  "form": "roma",
+                  "before": {
+                    "startsIn": "h"
+                  },
+                  "status": "pinned"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:ruk",
+              "pos": "NOUN",
+              "form": "ruk",
+              "classes": [
+                "same"
+              ]
+            },
+            {
+              "id": "lexeme:sg",
+              "realises": {
+                "Number": "Sing"
+              },
+              "on": {
+                "at": "after",
+                "pos": [
+                  "NOUN"
+                ]
+              },
+              "allomorphs": [
+                {
+                  "form": ""
+                }
+              ]
+            },
+            {
+              "id": "lexeme:tri",
+              "pos": "NUM",
+              "feats": {
+                "NumType": "Card"
+              },
+              "form": "tri",
+              "forms": [
+                {
+                  "form": "tri",
+                  "status": "pinned",
+                  "free": true
+                },
+                {
+                  "form": "tre",
+                  "status": "pinned",
+                  "free": true
+                }
+              ]
+            }
+          ]
+        },
+        "lexemes": [
+          {
+            "lexeme": "lexeme:dom",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:du"
+          }
+        ]
+      },
+      "note": "Where no stored form covers it, it has no form there: dom has no dual of its own.",
+      "expected": {
+        "ok": false,
+        "error": {
+          "kind": "form",
+          "lexeme": "lexeme:du"
+        }
+      }
     }
   ]
 }

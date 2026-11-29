@@ -570,9 +570,17 @@ interface Built {
 }
 
 /**
+ * What follows a base in its token, as its lexemes' own forms give it, for a form of the base with `before`: given the
+ * form's values, the lexemes after the base it does not cover. In a language that merges lexemes (ADR 0158) a stored
+ * form stands for the lexemes whose values it has, so what follows it is what follows them (hbo's הַגְמִיאִי, the
+ * imperative's fs, before the suffix -nî: not its own -î).
+ */
+type Following = (feats: UdFeatures | undefined) => readonly Unit[];
+
+/**
  * Everything but the rewrite rules: blocking, the stem, the affix blocks. `following`: what follows
- * the lexeme in its token, as its lexemes' own forms give it (a form's `before`); none for a lexeme
- * realised alone. `asWord`: a phrase's word, as its lexeme.
+ * the lexeme in its token (a form's `before`); none for a lexeme realised alone. `asWord`: a phrase's
+ * word, as its lexeme.
  */
 /** What a token's other lexemes bring to its base, where the language merges lexemes (ADR 0158). */
 interface Merged {
@@ -580,9 +588,11 @@ interface Merged {
   readonly selects?: StemChoice;
   /** The values the other lexemes bring: an exponent of a rule that writes only those is theirs, not the rule's. */
   readonly brought: UdFeatures;
+  /** In a language that merges lexemes, the features the word requires: its base's category's and its lexemes'. */
+  readonly required?: ReadonlySet<string>;
 }
 
-const build = (lang: CompiledLanguage, id: string, cell: UdFeatures, options: RealiseOptions, following?: readonly Unit[], asWord?: Lexeme, merged?: Merged): Result<Built, RealiseError> => {
+const build = (lang: CompiledLanguage, id: string, cell: UdFeatures, options: RealiseOptions, following?: Following, asWord?: Lexeme, merged?: Merged): Result<Built, RealiseError> => {
   const blocking = options.blocking ?? true;
   const lexeme = asWord ?? lang.lexemes.get(lexemeId(id));
   if (lexeme === undefined) return err({ kind: "unknown-lexeme", lexeme: id });
@@ -600,10 +610,15 @@ const build = (lang: CompiledLanguage, id: string, cell: UdFeatures, options: Re
   const kept = (f: LexemeForm): boolean => (blocking || f.status === "pinned") && (options.pinned !== false || f.status !== "pinned");
   // A form with `before` fits only where what follows in the token holds it, and is then more
   // specific than one of the same values without it.
-  const follows = (f: LexemeForm): boolean => f.before === undefined || (following !== undefined && contextHolds(lang, f.before, following, undefined));
+  const follows = (f: LexemeForm): boolean => f.before === undefined || (following !== undefined && contextHolds(lang, f.before, following(f.feats), undefined));
   const weight = (f: LexemeForm): number => 2 * sizeOf(f.feats) + (f.before === undefined ? 0 : 1);
-  // A form that names no values is for a token that chooses none (an uninflected word's), never a cell.
-  const fits = (f: LexemeForm): boolean => (f.feats === undefined ? Object.keys(blockCell).length === 0 : hasValues(blockCell, f.feats));
+  // A form that names no values is for a token that chooses none (an uninflected word's), never a cell. In a language
+  // that merges lexemes a word's cell holds its own values too (a name's gender, a pronoun's type), and those of the
+  // lexemes no requirement of the word asks for (hbo's directional -â on a name): choosing none is having no others.
+  const ownValues = strictMerge ? (lang.own.get(lexeme.id) ?? lexeme.feats ?? {}) : {};
+  const required = merged?.required;
+  const choosesNone = Object.entries(blockCell).every(([k, v]) => ownValues[k] === v || (required !== undefined && !required.has(k)));
+  const fits = (f: LexemeForm): boolean => (f.feats === undefined ? choosesNone : hasValues(blockCell, f.feats));
   const candidates = (lexeme.forms ?? []).filter((f) => kept(f) && lexical(f) && fits(f) && follows(f));
   const most = Math.max(-1, ...candidates.map(weight));
   const winners = candidates.filter((f) => weight(f) === most);
@@ -641,8 +656,10 @@ const build = (lang: CompiledLanguage, id: string, cell: UdFeatures, options: Re
   // A rule that takes off the ending the form is cited with (`strip`: grc's λόγος, -ος) realises the
   // citation cell too, as `stemmed` has a category's realised.
   const strips = winner?.stem === undefined && typeof form === "string" && rule?.source.strip !== undefined;
-  // Whether the base stands in its citation cell is read off the values it chooses itself.
-  const isCitation = !strips && Object.entries(chosenCell).every(([k, v]) => citation?.[k] === v);
+  // Whether the base stands in its citation cell is read off the values it chooses itself; in a language that merges
+  // lexemes, off the whole word, whose values its lexemes bring (its citation is a merge, ADR 0158 §5a): a construct
+  // brought by a zero is no citation, and a rule may say something of it (hbo's construct singular).
+  const isCitation = !strips && Object.entries(strictMerge ? cell : chosenCell).every(([k, v]) => citation?.[k] === v);
   const stemmed = lexeme.pos !== undefined && (lang.declared.stemmed ?? []).includes(lexeme.pos);
   if (winner?.stem === undefined && typeof form === "string" && isCitation && lexeme.pos !== undefined && !stemmed) return ok({ units: unitsOf(form), status: "given", steps: [], whole: false, lexeme });
   if (rule === undefined && (merged !== undefined || lang.declared.requires !== undefined)) {
@@ -1155,7 +1172,7 @@ const mergeOf = (
   for (let k = 0; k < written.length; k++) if (k !== baseAt) for (const f of lang.lexemes.get(lexemeId((written[k] as WrittenLexeme).lexeme))?.requires ?? []) required.add(f);
   const has = cell;
   const missing = [...required].filter((f) => has[f] === undefined);
-  return ok({ cell, merged, ...(missing.length > 0 && { missing }) });
+  return ok({ cell, merged: { ...merged, required }, ...(missing.length > 0 && { missing }) });
 };
 
 /**
@@ -1179,16 +1196,33 @@ export const realiseToken = (lang: CompiledLanguage, written: readonly WrittenLe
   if (baseAt < 0) return written.length > 1 && options.word === undefined ? equals(lang, written, options) : err({ kind: "no-rule", cell: {} });
   const base = written[baseAt] as WrittenLexeme;
   // What follows the base in the token, each lexeme in its own form, for a form of the base with
-  // `before` (a stem before a suffixed pronoun): asked only of a base that has one.
-  let following: readonly Unit[] | undefined;
+  // `before` (a stem before a suffixed pronoun): asked only of a base that has one. In a language that
+  // merges lexemes, past the lexemes the form covers (`Following`).
+  let following: Following | undefined;
   if ((lang.lexemes.get(lexemeId(base.lexeme))?.forms ?? []).some((f) => f.before !== undefined)) {
-    following = [];
+    const pieces: { readonly units: readonly Unit[]; readonly realises: UdFeatures | undefined }[] = [];
     for (let k = baseAt + 1; k < written.length; k++) {
       const lx = lang.lexemes.get(lexemeId((written[k] as WrittenLexeme).lexeme));
       const f = lx === undefined ? undefined : allomorphOf(lang, lx, [], []);
-      if (f === undefined) break;
-      following = following.length === 0 ? unitsOf(f) : join(lang, following, unitsOf(f), "suffix");
+      if (f === undefined) {
+        // A merging lexeme with no form of its own here (hbo's pl: the noun's stored plural stands for it) writes
+        // nothing a form's `before` reads.
+        if (lx?.on === undefined) break;
+        pieces.push({ units: [], realises: lx.realises });
+        continue;
+      }
+      pieces.push({ units: unitsOf(f), realises: lx?.realises });
     }
+    const strict = lang.declared.requires !== undefined;
+    following = (feats) => {
+      let units: readonly Unit[] = [];
+      for (const p of pieces) {
+        const brings = Object.keys(p.realises ?? {});
+        if (strict && feats !== undefined && brings.length > 0 && brings.every((f) => feats[f] !== undefined)) continue;
+        units = units.length === 0 ? p.units : join(lang, units, p.units, "suffix");
+      }
+      return units;
+    };
   }
   const merging = mergeOf(lang, written, baseAt);
   if (!merging.ok) return merging;
@@ -1252,7 +1286,15 @@ export const realiseToken = (lang: CompiledLanguage, written: readonly WrittenLe
       continue;
     }
     const f = allomorphOf(lang, lexemes[k] as Lexeme, [], []);
-    if (f === undefined) return err({ kind: "form", lexeme: (lexemes[k] as Lexeme).id });
+    if (f === undefined) {
+      // A lexeme each of whose forms is chosen by what stands beside it (hbo's cons: a zero after a noun whose
+      // construct is its absolute) is chosen with the others, below.
+      if (((lexemes[k] as Lexeme).allomorphs ?? []).some((a) => a.form !== undefined && a.free !== true)) {
+        initial.push([]);
+        continue;
+      }
+      return err({ kind: "form", lexeme: (lexemes[k] as Lexeme).id });
+    }
     initial.push(unitsOf(f));
   }
   const joinedIn = (pieces: readonly (readonly Unit[])[], from: number, to: number): readonly Unit[] => {
@@ -1308,12 +1350,18 @@ export const realiseToken = (lang: CompiledLanguage, written: readonly WrittenLe
     for (let k = baseAt - 1; k >= 0; k--) units = join(lang, pieces[k] as readonly Unit[], units, "prefix");
     return units;
   };
-  const finish = (units: readonly Unit[]): { readonly units: readonly Unit[]; readonly steps: readonly Step[] } => {
-    if (built.value.whole && written.length === 1) return { units, steps: built.value.steps };
+  // A whole form from blocking is final where nothing is joined to it: no rule runs over it, as over a lexeme alone. In
+  // a language that merges lexemes, its token's other lexemes may all write nothing here (the zeros and the lexemes it
+  // covers: hbo's אֱכֹל, akhal with inf), and nothing is joined either.
+  const alone = (pieces: readonly (readonly Unit[])[]): boolean =>
+    written.length === 1 || (lang.declared.requires !== undefined && pieces.every((p, k) => k === baseAt || p.length === 0));
+  const finish = (pieces: readonly (readonly Unit[])[]): { readonly units: readonly Unit[]; readonly steps: readonly Step[] } => {
+    const units = assemble(pieces);
+    if (built.value.whole && alone(pieces)) return { units, steps: built.value.steps };
     const rewritten = rewrite(lang, units, built.value.lexeme, cell, options.blocking ?? true, options.context, present);
     return { units: rewritten.units, steps: [...built.value.steps, ...ownSteps, ...rewritten.steps] };
   };
-  const chosen = finish(assemble(forms));
+  const chosen = finish(forms);
   const made: Realisation = {
     ...realisation(built.value, chosen.units, chosen.steps),
     ...(merging.value.missing !== undefined && { missing: merging.value.missing }),
@@ -1360,7 +1408,7 @@ export const realiseToken = (lang: CompiledLanguage, written: readonly WrittenLe
       fixed,
     );
     if (!around.ok) continue;
-    const variant = finish(assemble(around.value));
+    const variant = finish(around.value);
     const form = textOf(variant.units);
     if (seen.has(form)) continue;
     seen.add(form);
