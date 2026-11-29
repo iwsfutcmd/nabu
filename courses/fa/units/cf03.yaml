@@ -1,0 +1,461 @@
+# Persian (fa), the closed-first track (ADR 0162), unit 3: the ezafe after a consonant, a silent -e and ā (کلیدِ,
+# نامهٔ, صدای), the six possessive suffixes (-am, -at, -ash, -emān, -etān, -eshān) on the same three, مالِ for
+# "mine", and خود (Yousef 2018, chapter 4 and sections 5.2-5.3, pp. 48-69). New hosts: کلید, صدا, مال.
+# Written by the track's generator (library: nabu/notes/fa/generator); drafted by an LLM: every sentence awaits review.
+id: cf03
+title:
+  en: 'My key, your letter: the ezafe and the possessives'
+cefr: A1
+nodes:
+- id: fa.cf03.ezafe
+  kind: lesson
+  introduces:
+  - lexeme:kelid
+  - lexeme:ezafe
+  - lexeme:seda
+- id: fa.cf03.adjective
+  kind: lesson
+  introduces: []
+- id: fa.cf03.my
+  kind: lesson
+  introduces:
+  - lexeme:poss-1sg
+  - lexeme:poss-2sg
+  - lexeme:poss-3sg
+- id: fa.cf03.our
+  kind: lesson
+  introduces:
+  - lexeme:poss-1pl
+  - lexeme:poss-2pl
+  - lexeme:poss-3pl
+- id: fa.cf03.mine
+  kind: lesson
+  introduces:
+  - lexeme:mal
+  - lexeme:khod
+sentences:
+- id: s.cf03.1
+  node: fa.cf03.ezafe
+  forms:
+    fa-Arab/standard:
+      text: کلیدِ من
+      tokens: [{surface: کلیدِ, lexemes: [{lexeme: kelid, surface: کلیدِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: kelid-e}}, {surface: من, lexeme: man, readings: {persian-transcription: man}}]
+      reverse: کلیدِ من
+  translations:
+    en: my key
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf03.2
+  node: fa.cf03.ezafe
+  forms:
+    fa-Arab/standard:
+      text: نامهٔ تو
+      tokens: [{surface: نامهٔ, lexemes: [{lexeme: name, surface: نامهٔ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: nāme-ye}}, {surface: تو, lexeme: to, readings: {persian-transcription: to}}]
+      reverse: |-
+        نامهٔ تو
+        نامهٔ شما
+  translations:
+    en: your letter
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf03.3
+  node: fa.cf03.ezafe
+  forms:
+    fa-Arab/standard:
+      text: کلیدِ او اینجاست.
+      tokens: [{surface: کلیدِ, lexemes: [{lexeme: kelid, surface: کلیدِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: kelid-e}}, {surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: اینجاست, lexemes: [{lexeme: inja, surface: اینجا,
+              base: true}, {lexeme: budan, surface: ست}], readings: {persian-transcription: injāst}}]
+      reverse: کلیدِ او اینجاست
+  translations:
+    en: |-
+      His key is here.
+      Her key is here.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf03.4
+  node: fa.cf03.ezafe
+  forms:
+    fa-Arab/standard:
+      text: نامهٔ ما کجاست؟
+      tokens: [{surface: نامهٔ, lexemes: [{lexeme: name, surface: نامهٔ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: nāme-ye}}, {surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: کجاست, lexemes: [{lexeme: koja, surface: کجا, base: true},
+            {lexeme: budan, surface: ست}], readings: {persian-transcription: kojāst}}]
+      reverse: نامهٔ ما کجاست
+  translations:
+    en: |-
+      Where is our letter?
+      Where's our letter?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf03.5
+  node: fa.cf03.ezafe
+  forms:
+    fa-Arab/standard:
+      text: صدای شما
+      tokens: [{surface: صدای, lexemes: [{lexeme: seda, surface: صدا, base: true}, {lexeme: ezafe, surface: ی}], readings: {persian-transcription: sedā-ye}}, {surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}]
+      reverse: |-
+        صدای شما
+        صدای تو
+  translations:
+    en: your voice
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf03.6
+  node: fa.cf03.ezafe
+  forms:
+    fa-Arab/standard:
+      text: این صدای کاوه است.
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: صدای, lexemes: [{lexeme: seda, surface: صدا, base: true}, {lexeme: ezafe, surface: ی}], readings: {persian-transcription: sedā-ye}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: است, lexemes: [{lexeme: budan,
+              base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: این صدای کاوه است
+  translations:
+    en: |-
+      This is Kaveh's voice.
+      This is the voice of Kaveh.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf03.7
+  node: fa.cf03.adjective
+  forms:
+    fa-Arab/standard:
+      text: مردِ خسته
+      tokens: [{surface: مردِ, lexemes: [{lexeme: mard, surface: مردِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: mard-e}}, {surface: خسته, lexeme: khaste, readings: {persian-transcription: xaste}}]
+      reverse: مردِ خسته
+  translations:
+    en: |-
+      the tired man
+      a tired man
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf03.8
+  node: fa.cf03.adjective
+  forms:
+    fa-Arab/standard:
+      text: این مردِ خسته کاوه است.
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: مردِ, lexemes: [{lexeme: mard, surface: مردِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: mard-e}}, {surface: خسته, lexeme: khaste, readings: {persian-transcription: xaste}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}},
+        {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: این مردِ خسته کاوه است
+  translations:
+    en: This tired man is Kaveh.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf03.9
+  node: fa.cf03.adjective
+  forms:
+    fa-Arab/standard:
+      text: آن زنِ شاد نسرین است.
+      tokens: [{surface: آن, lexeme: an, readings: {persian-transcription: ān}}, {surface: زنِ, lexemes: [{lexeme: zan, surface: زنِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: zan-e}}, {surface: شاد, lexeme: shad, readings: {persian-transcription: šād}}, {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}},
+        {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: آن زنِ شاد نسرین است
+  translations:
+    en: That happy woman is Nasrin.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf03.10
+  node: fa.cf03.adjective
+  forms:
+    fa-Arab/standard:
+      text: نامهٔ نسرین اینجاست.
+      tokens: [{surface: نامهٔ, lexemes: [{lexeme: name, surface: نامهٔ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: nāme-ye}}, {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: اینجاست, lexemes: [{lexeme: inja, surface: اینجا,
+              base: true}, {lexeme: budan, surface: ست}], readings: {persian-transcription: injāst}}]
+      reverse: نامهٔ نسرین اینجاست
+  translations:
+    en: |-
+      Nasrin's letter is here.
+      The letter of Nasrin is here.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf03.11
+  node: fa.cf03.adjective
+  forms:
+    fa-Arab/standard:
+      text: "کلیدِ آن\u200cها کجاست؟"
+      tokens: [{surface: کلیدِ, lexemes: [{lexeme: kelid, surface: کلیدِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: kelid-e}}, {surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl,
+              surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: کجاست, lexemes: [{lexeme: koja, surface: کجا, base: true}, {lexeme: budan, surface: ست}], readings: {persian-transcription: kojāst}}]
+      reverse: "کلیدِ آن\u200cها کجاست\nکلیدِ ایشان کجاست"
+  translations:
+    en: |-
+      Where is their key?
+      Where's their key?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf03.12
+  node: fa.cf03.my
+  forms:
+    fa-Arab/standard:
+      text: کلیدم اینجاست.
+      tokens: [{surface: کلیدم, lexemes: [{lexeme: kelid, surface: کلید, base: true}, {lexeme: poss-1sg, surface: م}], readings: {persian-transcription: kelid-am}}, {surface: اینجاست, lexemes: [{lexeme: inja, surface: اینجا, base: true}, {lexeme: budan,
+              surface: ست}], readings: {persian-transcription: injāst}}]
+      reverse: |-
+        کلیدم اینجاست
+        کلیدِ من اینجاست
+  translations:
+    en: |-
+      My key is here.
+      My key's here.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf03.13
+  node: fa.cf03.my
+  forms:
+    fa-Arab/standard:
+      text: "نامه\u200cات کجاست؟"
+      tokens: [{surface: "نامه\u200cات", lexemes: [{lexeme: name, surface: "نامه\u200c", base: true}, {lexeme: poss-2sg, surface: ات}], readings: {persian-transcription: nāme-at}}, {surface: کجاست, lexemes: [{lexeme: koja, surface: کجا, base: true}, {lexeme: budan,
+              surface: ست}], readings: {persian-transcription: kojāst}}]
+      reverse: "نامه\u200cات کجاست\nنامهٔ تو کجاست"
+  translations:
+    en: |-
+      Where is your letter?
+      Where's your letter?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf03.14
+  node: fa.cf03.my
+  forms:
+    fa-Arab/standard:
+      text: صدایم
+      tokens: [{surface: صدایم, lexemes: [{lexeme: seda, surface: صدا, base: true}, {lexeme: poss-1sg, surface: یم}], readings: {persian-transcription: sedā-yam}}]
+      reverse: |-
+        صدایم
+        صدای من
+  translations:
+    en: my voice
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf03.15
+  node: fa.cf03.my
+  forms:
+    fa-Arab/standard:
+      text: کلیدش آنجاست.
+      tokens: [{surface: کلیدش, lexemes: [{lexeme: kelid, surface: کلید, base: true}, {lexeme: poss-3sg, surface: ش}], readings: {persian-transcription: kelid-aš}}, {surface: آنجاست, lexemes: [{lexeme: anja, surface: آنجا, base: true}, {lexeme: budan,
+              surface: ست}], readings: {persian-transcription: ānjāst}}]
+      reverse: |-
+        کلیدش آنجاست
+        کلیدِ او آنجاست
+  translations:
+    en: |-
+      His key is there.
+      Her key is there.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf03.16
+  node: fa.cf03.my
+  forms:
+    fa-Arab/standard:
+      text: "نامه\u200cاش اینجاست."
+      tokens: [{surface: "نامه\u200cاش", lexemes: [{lexeme: name, surface: "نامه\u200c", base: true}, {lexeme: poss-3sg, surface: اش}], readings: {persian-transcription: nāme-aš}}, {surface: اینجاست, lexemes: [{lexeme: inja, surface: اینجا, base: true}, {
+              lexeme: budan, surface: ست}], readings: {persian-transcription: injāst}}]
+      reverse: "نامه\u200cاش اینجاست\nنامهٔ او اینجاست"
+  translations:
+    en: |-
+      His letter is here.
+      Her letter is here.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf03.17
+  node: fa.cf03.my
+  forms:
+    fa-Arab/standard:
+      text: صدایت
+      tokens: [{surface: صدایت, lexemes: [{lexeme: seda, surface: صدا, base: true}, {lexeme: poss-2sg, surface: یت}], readings: {persian-transcription: sedā-yat}}]
+      reverse: |-
+        صدایت
+        صدای تو
+  translations:
+    en: your voice
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf03.18
+  node: fa.cf03.our
+  forms:
+    fa-Arab/standard:
+      text: کلیدمان اینجاست.
+      tokens: [{surface: کلیدمان, lexemes: [{lexeme: kelid, surface: کلید, base: true}, {lexeme: poss-1pl, surface: مان}], readings: {persian-transcription: kelid-emān}}, {surface: اینجاست, lexemes: [{lexeme: inja, surface: اینجا, base: true}, {lexeme: budan,
+              surface: ست}], readings: {persian-transcription: injāst}}]
+      reverse: |-
+        کلیدمان اینجاست
+        کلیدِ ما اینجاست
+  translations:
+    en: |-
+      Our key is here.
+      Our key's here.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf03.19
+  node: fa.cf03.our
+  forms:
+    fa-Arab/standard:
+      text: "نامه\u200cتان کجاست؟"
+      tokens: [{surface: "نامه\u200cتان", lexemes: [{lexeme: name, surface: "نامه\u200c", base: true}, {lexeme: poss-2pl, surface: تان}], readings: {persian-transcription: nāme-tān}}, {surface: کجاست, lexemes: [{lexeme: koja, surface: کجا, base: true}, {lexeme: budan,
+              surface: ست}], readings: {persian-transcription: kojāst}}]
+      reverse: "نامه\u200cتان کجاست\nنامهٔ شما کجاست"
+  translations:
+    en: |-
+      Where is your letter?
+      Where's your letter?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf03.20
+  node: fa.cf03.our
+  forms:
+    fa-Arab/standard:
+      text: صدایشان
+      tokens: [{surface: صدایشان, lexemes: [{lexeme: seda, surface: صدا, base: true}, {lexeme: poss-3pl, surface: یشان}], readings: {persian-transcription: sedā-yešān}}]
+      reverse: "صدایشان\nصدای آن\u200cها\nصدای ایشان"
+  translations:
+    en: |-
+      their voice
+      their voices
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf03.21
+  node: fa.cf03.our
+  forms:
+    fa-Arab/standard:
+      text: "نامه\u200cمان کجاست؟"
+      tokens: [{surface: "نامه\u200cمان", lexemes: [{lexeme: name, surface: "نامه\u200c", base: true}, {lexeme: poss-1pl, surface: مان}], readings: {persian-transcription: nāme-mān}}, {surface: کجاست, lexemes: [{lexeme: koja, surface: کجا, base: true}, {lexeme: budan,
+              surface: ست}], readings: {persian-transcription: kojāst}}]
+      reverse: "نامه\u200cمان کجاست\nنامهٔ ما کجاست"
+  translations:
+    en: |-
+      Where is our letter?
+      Where's our letter?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf03.22
+  node: fa.cf03.our
+  forms:
+    fa-Arab/standard:
+      text: کلیدشان آنجاست.
+      tokens: [{surface: کلیدشان, lexemes: [{lexeme: kelid, surface: کلید, base: true}, {lexeme: poss-3pl, surface: شان}], readings: {persian-transcription: kelid-ešān}}, {surface: آنجاست, lexemes: [{lexeme: anja, surface: آنجا, base: true}, {lexeme: budan,
+              surface: ست}], readings: {persian-transcription: ānjāst}}]
+      reverse: "کلیدشان آنجاست\nکلیدِ آن\u200cها آنجاست\nکلیدِ ایشان آنجاست"
+  translations:
+    en: |-
+      Their key is there.
+      Their key's there.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf03.23
+  node: fa.cf03.our
+  forms:
+    fa-Arab/standard:
+      text: صدایتان
+      tokens: [{surface: صدایتان, lexemes: [{lexeme: seda, surface: صدا, base: true}, {lexeme: poss-2pl, surface: یتان}], readings: {persian-transcription: sedā-yetān}}]
+      reverse: |-
+        صدایتان
+        صدای شما
+  translations:
+    en: your voice
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf03.24
+  node: fa.cf03.mine
+  forms:
+    fa-Arab/standard:
+      text: این کلید مالِ من است.
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: کلید, lexeme: kelid, readings: {persian-transcription: kelid}}, {surface: مالِ, lexemes: [{lexeme: mal, surface: مالِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: māl-e}}, {surface: من, lexeme: man, readings: {persian-transcription: man}},
+        {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: این کلید مالِ من است
+  translations:
+    en: This key is mine.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf03.25
+  node: fa.cf03.mine
+  forms:
+    fa-Arab/standard:
+      text: آن نامه مالِ کاوه است.
+      tokens: [{surface: آن, lexeme: an, readings: {persian-transcription: ān}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: مالِ, lexemes: [{lexeme: mal, surface: مالِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: māl-e}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}},
+        {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: آن نامه مالِ کاوه است
+  translations:
+    en: |-
+      That letter is Kaveh's.
+      That letter belongs to Kaveh.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf03.26
+  node: fa.cf03.mine
+  forms:
+    fa-Arab/standard:
+      text: این نامه مالِ تو نیست.
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: مالِ, lexemes: [{lexeme: mal, surface: مالِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: māl-e}}, {surface: تو, lexeme: to, readings: {persian-transcription: to}}, {
+          surface: نیست, lexemes: [{lexeme: neg}, {lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: nist}}]
+      reverse: |-
+        این نامه مالِ تو نیست
+        این نامه مالِ شما نیست
+  translations:
+    en: |-
+      This letter is not yours.
+      This letter isn't yours.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf03.27
+  node: fa.cf03.mine
+  forms:
+    fa-Arab/standard:
+      text: خودم اینجا هستم.
+      tokens: [{surface: خودم, lexemes: [{lexeme: khod, surface: خود, base: true}, {lexeme: poss-1sg, surface: م}], readings: {persian-transcription: xod-am}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: هستم, lexemes: [{lexeme: budan, surface: هست,
+              base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: hástam}}]
+      reverse: خودم اینجا هستم
+  translations:
+    en: |-
+      I myself am here.
+      I am here myself.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf03.28
+  node: fa.cf03.mine
+  forms:
+    fa-Arab/standard:
+      text: نامهٔ خودم اینجاست.
+      tokens: [{surface: نامهٔ, lexemes: [{lexeme: name, surface: نامهٔ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: nāme-ye}}, {surface: خودم, lexemes: [{lexeme: khod, surface: خود, base: true}, {lexeme: poss-1sg,
+              surface: م}], readings: {persian-transcription: xod-am}}, {surface: اینجاست, lexemes: [{lexeme: inja, surface: اینجا, base: true}, {lexeme: budan, surface: ست}], readings: {persian-transcription: injāst}}]
+      reverse: نامهٔ خودم اینجاست
+  translations:
+    en: My own letter is here.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf03.29
+  node: fa.cf03.mine
+  forms:
+    fa-Arab/standard:
+      text: کلیدِ خودتان کجاست؟
+      tokens: [{surface: کلیدِ, lexemes: [{lexeme: kelid, surface: کلیدِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: kelid-e}}, {surface: خودتان, lexemes: [{lexeme: khod, surface: خود, base: true}, {lexeme: poss-2pl,
+              surface: تان}], readings: {persian-transcription: xod-etān}}, {surface: کجاست, lexemes: [{lexeme: koja, surface: کجا, base: true}, {lexeme: budan, surface: ست}], readings: {persian-transcription: kojāst}}]
+      reverse: |-
+        کلیدِ خودتان کجاست
+        کلیدِ خودت کجاست
+  translations:
+    en: Where is your own key?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft

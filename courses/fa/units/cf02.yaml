@@ -1,0 +1,379 @@
+# Persian (fa), the closed-first track (ADR 0162), unit 2: here and there (اینجا, آنجا, and the copula's -st after
+# them), the question words کجا, کی, کیست, چیست, چرا, چطور, چقدر, کدام, چند and the formal question particle آیا,
+# answered with بله and نه (Yousef 2018, sections 5.5 and 11.2, pp. 70-75, 175-176). New host: نامه.
+# Written by the track's generator (library: nabu/notes/fa/generator); drafted by an LLM: every sentence awaits review.
+id: cf02
+title:
+  en: 'Where, who, what, why: asking'
+cefr: A1
+nodes:
+- id: fa.cf02.here
+  kind: lesson
+  introduces:
+  - lexeme:inja
+  - lexeme:anja
+- id: fa.cf02.where
+  kind: lesson
+  introduces:
+  - lexeme:koja
+  - lexeme:kist
+  - lexeme:chist
+  - lexeme:name
+- id: fa.cf02.why
+  kind: lesson
+  introduces:
+  - lexeme:chera
+  - lexeme:chetor
+  - lexeme:aya
+  - lexeme:bale
+  - lexeme:na
+  - lexeme:cheghadr
+- id: fa.cf02.which
+  kind: lesson
+  introduces:
+  - lexeme:kodam
+  - lexeme:ki
+  - lexeme:chand
+sentences:
+- id: s.cf02.1
+  node: fa.cf02.here
+  forms:
+    fa-Arab/standard:
+      text: کاوه اینجاست.
+      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: اینجاست, lexemes: [{lexeme: inja, surface: اینجا, base: true}, {lexeme: budan, surface: ست}], readings: {persian-transcription: injāst}}]
+      reverse: کاوه اینجاست
+  translations:
+    en: |-
+      Kaveh is here.
+      Kaveh's here.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf02.2
+  node: fa.cf02.here
+  forms:
+    fa-Arab/standard:
+      text: نسرین آنجاست.
+      tokens: [{surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: آنجاست, lexemes: [{lexeme: anja, surface: آنجا, base: true}, {lexeme: budan, surface: ست}], readings: {persian-transcription: ānjāst}}]
+      reverse: نسرین آنجاست
+  translations:
+    en: |-
+      Nasrin is there.
+      Nasrin's there.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf02.3
+  node: fa.cf02.here
+  forms:
+    fa-Arab/standard:
+      text: من اینجا هستم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: هستم, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: hástam}}]
+      reverse: '[من] اینجا هستم'
+  translations:
+    en: |-
+      I am here.
+      I'm here.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf02.4
+  node: fa.cf02.here
+  forms:
+    fa-Arab/standard:
+      text: ما آنجا نیستیم.
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: آنجا, lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: نیستیم, lexemes: [{lexeme: neg}, {lexeme: budan, surface: نیست, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: nístim}}]
+      reverse: '[ما] آنجا نیستیم'
+  translations:
+    en: |-
+      We are not there.
+      We aren't there.
+      We're not there.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf02.5
+  node: fa.cf02.here
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها اینجا هستند؟"
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: هستند, lexemes: [{lexeme: budan, surface: هست,
+              base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
+      reverse: "آن\u200cها اینجا هستند\nایشان اینجا هستند"
+  translations:
+    en: Are they here?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf02.6
+  node: fa.cf02.here
+  forms:
+    fa-Arab/standard:
+      text: تو اینجا هستی؟
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: هستی, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: hásti}}]
+      reverse: |-
+        [تو] اینجا هستی
+        [شما] اینجا هستید
+  translations:
+    en: Are you here?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf02.7
+  node: fa.cf02.where
+  forms:
+    fa-Arab/standard:
+      text: کاوه کجاست؟
+      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: کجاست, lexemes: [{lexeme: koja, surface: کجا, base: true}, {lexeme: budan, surface: ست}], readings: {persian-transcription: kojāst}}]
+      reverse: کاوه کجاست
+  translations:
+    en: |-
+      Where is Kaveh?
+      Where's Kaveh?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf02.8
+  node: fa.cf02.where
+  forms:
+    fa-Arab/standard:
+      text: نسرین کجاست؟ او آنجاست.
+      tokens: [{surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: کجاست, lexemes: [{lexeme: koja, surface: کجا, base: true}, {lexeme: budan, surface: ست}], readings: {persian-transcription: kojāst}}, {surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: آنجاست, lexemes: [
+            {lexeme: anja, surface: آنجا, base: true}, {lexeme: budan, surface: ست}], readings: {persian-transcription: ānjāst}}]
+      reverse: نسرین کجاست او آنجاست
+  translations:
+    en: |-
+      Where is Nasrin? She is there.
+      Where's Nasrin? She's there.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf02.9
+  node: fa.cf02.where
+  forms:
+    fa-Arab/standard:
+      text: این کیست؟ این کاوه است.
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: کیست, lexeme: kist, readings: {persian-transcription: kist}}, {surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres},
+            {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: این کیست این کاوه است
+  translations:
+    en: |-
+      Who is this? This is Kaveh.
+      Who's this? This is Kaveh.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf02.10
+  node: fa.cf02.where
+  forms:
+    fa-Arab/standard:
+      text: آن زن کیست؟
+      tokens: [{surface: آن, lexeme: an, readings: {persian-transcription: ān}}, {surface: زن, lexeme: zan, readings: {persian-transcription: zan}}, {surface: کیست, lexeme: kist, readings: {persian-transcription: kist}}]
+      reverse: آن زن کیست
+  translations:
+    en: |-
+      Who is that woman?
+      Who's that woman?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf02.11
+  node: fa.cf02.where
+  forms:
+    fa-Arab/standard:
+      text: این چیست؟ این نامه است.
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: چیست, lexeme: chist, readings: {persian-transcription: čist}}, {surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres},
+            {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: این چیست این نامه است
+  translations:
+    en: |-
+      What is this? This is a letter.
+      What's this? It's a letter.
+      What is this? It is a letter.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf02.12
+  node: fa.cf02.where
+  forms:
+    fa-Arab/standard:
+      text: نامه کجاست؟
+      tokens: [{surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: کجاست, lexemes: [{lexeme: koja, surface: کجا, base: true}, {lexeme: budan, surface: ست}], readings: {persian-transcription: kojāst}}]
+      reverse: نامه کجاست
+  translations:
+    en: |-
+      Where is the letter?
+      Where's the letter?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf02.13
+  node: fa.cf02.why
+  forms:
+    fa-Arab/standard:
+      text: چرا خسته هستی؟
+      tokens: [{surface: چرا, lexeme: chera, readings: {persian-transcription: čerā}}, {surface: خسته, lexeme: khaste, readings: {persian-transcription: xaste}}, {surface: هستی, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: hásti}}]
+      reverse: |-
+        چرا خسته هستی
+        چرا خسته هستید
+  translations:
+    en: Why are you tired?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf02.14
+  node: fa.cf02.why
+  forms:
+    fa-Arab/standard:
+      text: شما چطور هستید؟
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: چطور, lexeme: chetor, readings: {persian-transcription: četor}}, {surface: هستید, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: hástid}}]
+      reverse: |-
+        [شما] چطور هستید
+        [تو] چطور هستی
+  translations:
+    en: How are you?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf02.15
+  node: fa.cf02.why
+  forms:
+    fa-Arab/standard:
+      text: آیا او شاد است؟
+      tokens: [{surface: آیا, lexeme: aya, readings: {persian-transcription: āyā}}, {surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: شاد, lexeme: shad, readings: {persian-transcription: šād}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: |-
+        آیا او شاد است
+        او شاد است
+  translations:
+    en: |-
+      Is he happy?
+      Is she happy?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf02.16
+  node: fa.cf02.why
+  forms:
+    fa-Arab/standard:
+      text: بله، او شاد است.
+      tokens: [{surface: بله, lexeme: bale, readings: {persian-transcription: bále}}, {surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: شاد, lexeme: shad, readings: {persian-transcription: šād}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: بله او شاد است
+  translations:
+    en: |-
+      Yes, he is happy.
+      Yes, she is happy.
+      Yes, he's happy.
+      Yes, she's happy.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf02.17
+  node: fa.cf02.why
+  forms:
+    fa-Arab/standard:
+      text: نه، من خسته نیستم.
+      tokens: [{surface: نه, lexeme: na, vocalized: نَه, readings: {persian-transcription: na}}, {surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: خسته, lexeme: khaste, readings: {persian-transcription: xaste}}, {surface: نیستم, lexemes: [{lexeme: neg}, {lexeme: budan, surface: نیست, base: true},
+            {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: nístam}}]
+      reverse: نه [من] خسته نیستم
+  translations:
+    en: |-
+      No, I am not tired.
+      No, I'm not tired.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf02.18
+  node: fa.cf02.why
+  forms:
+    fa-Arab/standard:
+      text: چقدر خسته هستید؟
+      tokens: [{surface: چقدر, lexeme: cheghadr, readings: {persian-transcription: čeqadr}}, {surface: خسته, lexeme: khaste, readings: {persian-transcription: xaste}}, {surface: هستید, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: hástid}}]
+      reverse: |-
+        چقدر خسته هستید
+        چقدر خسته هستی
+  translations:
+    en: How tired are you?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf02.19
+  node: fa.cf02.which
+  forms:
+    fa-Arab/standard:
+      text: کدام زن نسرین است؟
+      tokens: [{surface: کدام, lexeme: kodam, readings: {persian-transcription: kodām}}, {surface: زن, lexeme: zan, readings: {persian-transcription: zan}}, {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: کدام زن نسرین است
+  translations:
+    en: Which woman is Nasrin?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf02.20
+  node: fa.cf02.which
+  forms:
+    fa-Arab/standard:
+      text: کدام مرد کاوه است؟
+      tokens: [{surface: کدام, lexeme: kodam, readings: {persian-transcription: kodām}}, {surface: مرد, lexeme: mard, readings: {persian-transcription: mard}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: کدام مرد کاوه است
+  translations:
+    en: Which man is Kaveh?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf02.21
+  node: fa.cf02.which
+  forms:
+    fa-Arab/standard:
+      text: کی اینجاست؟
+      tokens: [{surface: کی, lexeme: ki, readings: {persian-transcription: ki}}, {surface: اینجاست, lexemes: [{lexeme: inja, surface: اینجا, base: true}, {lexeme: budan, surface: ست}], readings: {persian-transcription: injāst}}]
+      reverse: کی اینجاست
+  translations:
+    en: |-
+      Who is here?
+      Who's here?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf02.22
+  node: fa.cf02.which
+  forms:
+    fa-Arab/standard:
+      text: چند مرد اینجا هستند؟
+      tokens: [{surface: چند, lexeme: chand, readings: {persian-transcription: čand}}, {surface: مرد, lexeme: mard, readings: {persian-transcription: mard}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: هستند, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl,
+              surface: ند}], readings: {persian-transcription: hástand}}]
+      reverse: چند مرد اینجا هستند
+  translations:
+    en: How many men are here?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf02.23
+  node: fa.cf02.which
+  forms:
+    fa-Arab/standard:
+      text: چند زن آنجا هستند؟
+      tokens: [{surface: چند, lexeme: chand, readings: {persian-transcription: čand}}, {surface: زن, lexeme: zan, readings: {persian-transcription: zan}}, {surface: آنجا, lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: هستند, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl,
+              surface: ند}], readings: {persian-transcription: hástand}}]
+      reverse: چند زن آنجا هستند
+  translations:
+    en: How many women are there?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf02.24
+  node: fa.cf02.which
+  forms:
+    fa-Arab/standard:
+      text: آیا نسرین آنجاست؟ نه، او اینجاست.
+      tokens: [{surface: آیا, lexeme: aya, readings: {persian-transcription: āyā}}, {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: آنجاست, lexemes: [{lexeme: anja, surface: آنجا, base: true}, {lexeme: budan, surface: ست}], readings: {persian-transcription: ānjāst}}, {surface: نه, lexeme: na,
+          vocalized: نَه, readings: {persian-transcription: na}}, {surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: اینجاست, lexemes: [{lexeme: inja, surface: اینجا, base: true}, {lexeme: budan, surface: ست}], readings: {persian-transcription: injāst}}]
+      reverse: |-
+        آیا نسرین آنجاست نه او اینجاست
+        نسرین آنجاست نه او اینجاست
+  translations:
+    en: |-
+      Is Nasrin there? No, she is here.
+      Is Nasrin there? No, she's here.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft

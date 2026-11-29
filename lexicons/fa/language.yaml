@@ -23,6 +23,12 @@ requires:
 # A verb's lexical form is its infinitive, which its tense's stem rules below take apart: every cell, the citation's
 # too, is the rules' (the tense comes from a merged zero, so the base chooses nothing itself).
 stemmed: [VERB, AUX]
+# The closed classes (ADR 0162), which the closed-first track teaches before its vocabulary: these parts of speech,
+# every bound lexeme, and the words the owner counts with them (2026-11-29: have, want, can, must; the light verbs;
+# the pronominal adverbs; every numeral). docs/rules/fa-closed.md lists them with Yousef's (2018) pages. REVIEW.
+closed:
+  pos: [ADP, AUX, CCONJ, DET, NUM, PART, PRON, SCONJ]
+  also: ['lexeme:alan', 'lexeme:anja', 'lexeme:cheghadr', 'lexeme:chera', 'lexeme:chetor', 'lexeme:dadan', 'lexeme:dashtan', 'lexeme:gereftan', 'lexeme:inja', 'lexeme:kardan', 'lexeme:khastan', 'lexeme:koja', 'lexeme:tavanestan']
 features:
   Aspect: [Imp]
   Definite: [Ind]
@@ -33,7 +39,7 @@ features:
   Person: ['1', '2', '3']
   Polarity: [Neg]
   Poss: ['Yes']
-  PronType: [Dem, Int, Prs, Tot]
+  PronType: [Dem, Int, Neg, Prs, Tot]
   Tense: [Past, Pres]
   # REVIEW: the copula's independent version (هست, hast: Yousef 2018 p. 183-185), which the three
   # existential هست tokens choose; its short version (است) is the unmarked one. Not UD's universal list: a

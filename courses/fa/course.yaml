@@ -59,6 +59,9 @@ provenance:
   status: draft
 # Every reading is fixed by its word's spelling, sense, form and morphs (ADR 0135): one read otherwise is an error.
 consistentReadings: true
+# Two new parts a sentence (ADR 0162): the closed-first track's pronoun and its person ending (من … هستم), a host
+# noun and the ending it shows, arrive together. Only the compiler reads it: the main track's lessons are as before.
+iPlusOne: 2
 # The course asks words by their parts (ADR 0152): a word built from its own word and the forms it
 # carries (parts-whole), and a word's parts picked out (whole-parts). REVIEW: the forms its tokens
 # carry, and the glossary entries that name them, have not been checked for this by a reader.
@@ -74,6 +77,22 @@ units:
 - units/u08-city.yaml
 - units/u09-shopping.yaml
 - units/u10-past.yaml
+# A second path through the course (ADR 0162): the language's closed classes first (pronouns, endings, the copula,
+# prepositions, conjunctions, question words, numbers, the auxiliaries and light verbs), with as few nouns and verbs
+# as their forms need, then vocabulary units of its own. Drafted by an LLM: every unit awaits review.
+tracks:
+- id: closed-first
+  kind: closed-first
+  names:
+    en:
+      track: Grammar words first
+      blurb: The pronouns, endings and small words of Persian first, then the vocabulary.
+      provenance: {author: 'llm:claude@fa-closed-first-v1', status: draft}
+  units:
+  - units/cf01.yaml
+  - units/cf02.yaml
+  - units/cf03.yaml
+  - units/cf04.yaml
 # Vowel marks (ADR 0053): the compiler marks each word from vocalization.yaml, so "Show vowel marks" has marks to show.
 vocalization:
 - vocalization.yaml

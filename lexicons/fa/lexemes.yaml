@@ -160,6 +160,16 @@ lexemes:
   gloss: {en: late afternoon; early evening}
   form: عَصر
   spelled: {fa-Arab/standard: [عصر]}
+- id: lexeme:aya
+  pos: PART
+  gloss:
+    en: (asks a yes-or-no question; formal)
+  notes:
+    en: آیا او خسته است؟ Is he tired? Speech asks by the voice alone (Yousef 2018 p. 175).
+  form: آیا
+  spelled:
+    fa-Arab/standard:
+    - آیا
 - id: lexeme:az
   pos: ADP
   gloss: {en: from; than}
@@ -324,6 +334,18 @@ lexemes:
   notes: {en: 'Spoken: چقدره؟ (cheqadre?) How much is it?'}
   form: چِقَدر
   spelled: {fa-Arab/standard: [چقدر]}
+- id: lexeme:chera
+  pos: ADV
+  feats:
+    PronType: Int
+  gloss:
+    en: why
+  notes:
+    en: Also "of course" in answer to a negative question (Yousef 2018 p. 175).
+  form: چِرا
+  spelled:
+    fa-Arab/standard:
+    - چرا
 - id: lexeme:chetor
   pos: ADV
   feats: {PronType: Int}
@@ -637,6 +659,18 @@ lexemes:
   notes: {en: 'It follows the word it adds to: سارا هم, Sara too.'}
   form: هَم
   spelled: {fa-Arab/standard: [هم]}
+- id: lexeme:hame
+  pos: PRON
+  feats:
+    PronType: Tot
+  gloss:
+    en: all; everyone; everything
+  notes:
+    en: "همهٔ نامه\u200cها, all the letters; همه اینجا هستند, everyone is here (Yousef 2018 section 5.6, pp. 75-77)."
+  form: "هَمِه\u06df"
+  spelled:
+    fa-Arab/standard:
+    - همه
 - id: lexeme:hamishe
   pos: ADV
   gloss: {en: always}
@@ -666,6 +700,42 @@ lexemes:
   gloss: {en: thousand}
   form: هِزار
   spelled: {fa-Arab/standard: [هزار]}
+- id: lexeme:hich
+  pos: DET
+  feats:
+    PronType: Neg
+  gloss:
+    en: no; not any
+  notes:
+    en: "With a negative verb: هیچ نامه\u200cای نیست, there is no letter (Yousef 2018 pp. 75-77)."
+  form: هیچ
+  spelled:
+    fa-Arab/standard:
+    - هیچ
+- id: lexeme:hichchiz
+  pos: PRON
+  feats:
+    PronType: Neg
+  gloss:
+    en: nothing
+  notes:
+    en: "With a negative verb: هیچ\u200cچیز اینجا نیست, nothing is here."
+  form: "هیچ\u200cچیز"
+  spelled:
+    fa-Arab/standard:
+    - "هیچ\u200cچیز"
+- id: lexeme:hichkas
+  pos: PRON
+  feats:
+    PronType: Neg
+  gloss:
+    en: nobody; no one
+  notes:
+    en: "With a negative verb: هیچ\u200cکس اینجا نیست, nobody is here."
+  form: "هیچ\u200cکَس"
+  spelled:
+    fa-Arab/standard:
+    - "هیچ\u200cکس"
 - id: lexeme:in
   pos: DET
   feats: {PronType: Dem}
@@ -700,6 +770,18 @@ lexemes:
   gloss: {en: Iranian}
   form: ایرانی
   spelled: {fa-Arab/standard: [ایرانی]}
+- id: lexeme:ishan
+  pos: PRON
+  feats:
+    PronType: Prs
+  gloss:
+    en: they (of people); he, she (polite)
+  notes:
+    en: 'Yousef 2018 p. 64-65: the polite third person, singular or plural; its verb is plural (ایشان آمدند, he came / they came).'
+  form: ایشان
+  spelled:
+    fa-Arab/standard:
+    - ایشان
 - id: lexeme:istgah
   pos: NOUN
   gloss: {en: station; stop}
@@ -749,11 +831,27 @@ lexemes:
   allomorphs:
   - {spelled: {fa-Arab/standard: [کن]}}
   - {spelled: {fa-Arab/standard: [کرد]}}
+- id: lexeme:kaveh
+  pos: PROPN
+  gloss:
+    en: Kaveh (a name)
+  form: "کاوِه\u06df"
+  spelled:
+    fa-Arab/standard:
+    - کاوه
 - id: lexeme:kelas
   pos: NOUN
   gloss: {en: class}
   form: کِلاس
   spelled: {fa-Arab/standard: [کلاس]}
+- id: lexeme:kelid
+  pos: NOUN
+  gloss:
+    en: key
+  form: کِلید
+  spelled:
+    fa-Arab/standard:
+    - کلید
 - id: lexeme:kenar
   pos: ADP
   gloss: {en: next to; beside; by}
@@ -826,6 +924,14 @@ lexemes:
   - {feats: {Tense: Pres}, form: "خو\u06dfاه", status: listed, statement: {author: 'llm:claude@rules-fa', status: draft}}
   allomorphs:
   - {spelled: {fa-Arab/standard: [خواه]}}
+- id: lexeme:khaste
+  pos: ADJ
+  gloss:
+    en: tired
+  form: "خَستِه\u06df"
+  spelled:
+    fa-Arab/standard:
+    - خسته
 - id: lexeme:kheyli
   pos: ADV
   gloss: {en: very; a lot (of)}
@@ -836,6 +942,18 @@ lexemes:
   gloss: {en: street; avenue}
   form: خیابان
   spelled: {fa-Arab/standard: [خیابان]}
+- id: lexeme:khod
+  pos: PRON
+  feats:
+    PronType: Prs
+  gloss:
+    en: self; own
+  notes:
+    en: خودم, myself; خودِ او, he himself; نامهٔ خودم, my own letter (Yousef 2018 section 5.3, pp. 65-69).
+  form: خُود
+  spelled:
+    fa-Arab/standard:
+    - خود
 - id: lexeme:khodahafez
   pos: INTJ
   gloss: {en: goodbye}
@@ -874,6 +992,18 @@ lexemes:
   image: {file: ../../courses/images/smile.svg, license: CC0-1.0, provenance: {author: 'llm:claude@d6c9379209cc', status: draft}, source: Drawn for Nabu (courses/images)}
   form: خوب
   spelled: {fa-Arab/standard: [خوب]}
+- id: lexeme:ki
+  pos: PRON
+  feats:
+    PronType: Int
+  gloss:
+    en: who
+  notes:
+    en: کیست is کی + است, who is (Yousef 2018 p. 70).
+  form: کی
+  spelled:
+    fa-Arab/standard:
+    - کی
 - id: lexeme:kif
   pos: NOUN
   gloss: {en: bag; handbag}
@@ -886,6 +1016,18 @@ lexemes:
   notes: {en: 'کی + است. Spoken: کیه (kiye)?'}
   form: کیست
   spelled: {fa-Arab/standard: [کیست]}
+- id: lexeme:kodam
+  pos: DET
+  feats:
+    PronType: Int
+  gloss:
+    en: which
+  notes:
+    en: 'Before a noun: کدام زن؟ which woman? (Yousef 2018 p. 70-75)'
+  form: کُدام
+  spelled:
+    fa-Arab/standard:
+    - کدام
 - id: lexeme:koja
   pos: ADV
   feats: {PronType: Int}
@@ -938,6 +1080,16 @@ lexemes:
   gloss: {en: shop; store}
   form: "مَغازِه\u06df"
   spelled: {fa-Arab/standard: [مغازه]}
+- id: lexeme:mal
+  pos: NOUN
+  gloss:
+    en: 'property; (with the ezafe) belonging to: مالِ من, mine'
+  notes:
+    en: مالِ من, mine; مالِ شما, yours (Yousef 2018 pp. 56-57). Never مالتان.
+  form: مال
+  spelled:
+    fa-Arab/standard:
+    - مال
 - id: lexeme:mamnun
   pos: INTJ
   gloss: {en: thank you; thanks}
@@ -955,6 +1107,14 @@ lexemes:
   gloss: {en: I; me; my (after a noun)}
   form: مَن
   spelled: {fa-Arab/standard: [من]}
+- id: lexeme:mard
+  pos: NOUN
+  gloss:
+    en: man
+  form: مَرد
+  spelled:
+    fa-Arab/standard:
+    - مرد
 - id: lexeme:maryam
   pos: PROPN
   gloss: {en: Maryam (a name)}
@@ -1029,12 +1189,28 @@ lexemes:
   gloss: {en: lunch}
   form: ناهار
   spelled: {fa-Arab/standard: [ناهار]}
+- id: lexeme:name
+  pos: NOUN
+  gloss:
+    en: letter (that one writes)
+  form: "نامِه\u06df"
+  spelled:
+    fa-Arab/standard:
+    - نامه
 - id: lexeme:nan
   pos: NOUN
   gloss: {en: bread}
   notes: {en: 'Spoken Tehrani: نون (nun).'}
   form: نان
   spelled: {fa-Arab/standard: [نان]}
+- id: lexeme:nasrin
+  pos: PROPN
+  gloss:
+    en: Nasrin (a name)
+  form: نَسرین
+  spelled:
+    fa-Arab/standard:
+    - نسرین
 - id: lexeme:nazdik
   pos: ADJ
   gloss: {en: near; close}
@@ -1185,6 +1361,29 @@ lexemes:
   gloss: {en: orange}
   form: پُرتِقال
   spelled: {fa-Arab/standard: [پرتقال]}
+- id: lexeme:poss-1pl
+  pos: PRON
+  feats:
+    Number: Plur
+    Person: '1'
+    Poss: 'Yes'
+    PronType: Prs
+  gloss:
+    en: '-emān: our (joined to a noun)'
+  notes:
+    en: "کلیدمان, our key; after a silent -e it is written \u200cمان: نامه\u200cمان (Yousef 2018 p. 55)."
+  clitic: true
+  allomorphs:
+  - form: "\u200cمان"
+    after:
+      endsIn: "ه\u06df"
+  - form: یِمان
+    after:
+      endsIn: .[او]
+  - form: ـِمان
+    spelled:
+      fa-Arab/standard:
+      - مان
 - id: lexeme:poss-1sg
   pos: PRON
   feats: {Number: Sing, Person: '1', Poss: 'Yes', PronType: Prs}
@@ -1195,6 +1394,29 @@ lexemes:
   - {form: "\u200cاَم", after: {endsIn: "ه\u06df"}}
   - {form: یَم, after: {endsIn: '.[او]'}}
   - {form: "ـَم", spelled: {fa-Arab/standard: [م]}}
+- id: lexeme:poss-2pl
+  pos: PRON
+  feats:
+    Number: Plur
+    Person: '2'
+    Poss: 'Yes'
+    PronType: Prs
+  gloss:
+    en: '-etān: your (polite, or of more than one; joined to a noun)'
+  notes:
+    en: 'کلیدتان, your key (Yousef 2018 p. 55-57: عمویتان, your uncle).'
+  clitic: true
+  allomorphs:
+  - form: "\u200cتان"
+    after:
+      endsIn: "ه\u06df"
+  - form: یِتان
+    after:
+      endsIn: .[او]
+  - form: ـِتان
+    spelled:
+      fa-Arab/standard:
+      - تان
 - id: lexeme:poss-2sg
   pos: PRON
   feats: {Number: Sing, Person: '2', Poss: 'Yes', PronType: Prs}
@@ -1205,6 +1427,52 @@ lexemes:
   - {form: "\u200cاَت", after: {endsIn: "ه\u06df"}}
   - {form: یَت, after: {endsIn: '.[او]'}}
   - {form: "ـَت", spelled: {fa-Arab/standard: [ت]}}
+- id: lexeme:poss-3pl
+  pos: PRON
+  feats:
+    Number: Plur
+    Person: '3'
+    Poss: 'Yes'
+    PronType: Prs
+  gloss:
+    en: '-eshān: their (joined to a noun)'
+  notes:
+    en: کلیدشان, their key (Yousef 2018 p. 55).
+  clitic: true
+  allomorphs:
+  - form: "\u200cشان"
+    after:
+      endsIn: "ه\u06df"
+  - form: یِشان
+    after:
+      endsIn: .[او]
+  - form: ـِشان
+    spelled:
+      fa-Arab/standard:
+      - شان
+- id: lexeme:poss-3sg
+  pos: PRON
+  feats:
+    Number: Sing
+    Person: '3'
+    Poss: 'Yes'
+    PronType: Prs
+  gloss:
+    en: '-ash: his, her, its (joined to a noun)'
+  notes:
+    en: "نامه\u200cاش, his or her letter; کلیدش, his or her key (Yousef 2018 pp. 55-56)."
+  clitic: true
+  allomorphs:
+  - form: "\u200cاَش"
+    after:
+      endsIn: "ه\u06df"
+  - form: یَش
+    after:
+      endsIn: .[او]
+  - form: ـَش
+    spelled:
+      fa-Arab/standard:
+      - ش
 - id: lexeme:pres
   realises: {Tense: Pres, VerbForm: Fin}
   'on': {at: after, pos: [VERB, AUX], lacks: [Tense, VerbForm]}
@@ -1321,6 +1589,14 @@ lexemes:
   gloss: {en: three}
   form: "سِه\u06df"
   spelled: {fa-Arab/standard: [سه]}
+- id: lexeme:seda
+  pos: NOUN
+  gloss:
+    en: voice; sound
+  form: صِدا
+  spelled:
+    fa-Arab/standard:
+    - صدا
 - id: lexeme:sefid
   pos: ADJ
   gloss: {en: white}
@@ -1337,6 +1613,14 @@ lexemes:
   notes: {en: 'شب بخیر: good night.'}
   form: شَب
   spelled: {fa-Arab/standard: [شب]}
+- id: lexeme:shad
+  pos: ADJ
+  gloss:
+    en: happy; glad
+  form: شاد
+  spelled:
+    fa-Arab/standard:
+    - شاد
 - id: lexeme:shahr
   pos: NOUN
   gloss: {en: city; town}
@@ -1539,6 +1823,14 @@ lexemes:
   gloss: {en: Sunday}
   form: "یِکشَنبِه\u06df"
   spelled: {fa-Arab/standard: [یکشنبه]}
+- id: lexeme:zan
+  pos: NOUN
+  gloss:
+    en: woman; wife
+  form: زَن
+  spelled:
+    fa-Arab/standard:
+    - زن
 - id: lexeme:zemestan
   pos: NOUN
   gloss: {en: winter}
