@@ -14,7 +14,7 @@
  * as its messages are, so the visual matrix still sees names grow and mirror. It never shows the
  * names of the language its tag starts with (ar-XB is not Arabic).
  */
-import type { CourseNames, SchemeNames } from "@nabu/schema";
+import type { CourseNames, SchemeNames, TrackNames } from "@nabu/schema";
 import { DEFAULT_UI_LOCALE, isPseudoLocale, PSEUDO_SOURCE, type Translator } from "./catalog.ts";
 import { cldrLocaleId, parentChain, parseTag, scriptOf } from "./locale.ts";
 import { pseudoLocalizeText } from "./pseudo.ts";
@@ -108,3 +108,9 @@ export const schemeName = (t: Translator, names: SchemeNamesByLanguage | undefin
 
 /** What the app calls a tone's pitch, from its scheme's data: high level, low rising. */
 export const toneName = (t: Translator, names: SchemeNamesByLanguage | undefined, tone: string): string | undefined => pick(t, names, (n) => n.tones?.[tone]);
+
+/** What the app calls one of a course's tracks (ADR 0162), from its data, or undefined: Grammar words first. */
+export const trackName = (t: Translator, names: TrackNames | undefined): string | undefined => pick(t, names, (n) => n.track);
+
+/** One line on what a track does, as the course gives it, if it gives one. */
+export const trackBlurb = (t: Translator, names: TrackNames | undefined): string | undefined => pick(t, names, (n) => n.blurb);

@@ -90,7 +90,7 @@ answer could have held one of them.**
    lexemes (shrebt is perf-1sg and perf-2ms): the pairing takes the competitor of each typed lexeme. A typed word in
    another form misses only the lexemes that differ and the values they bring that the typed ones do not (the stem
    and the tense of shrebna for sherbo stay right). Still to do: a broken `on`.
-   **Lexemes the only parts** (2026-11-29, bundle format 8; the owner: "feature values shouldn't exist, except as a
+   **Lexemes the only parts** (2026-11-29, bundle format 9: 8 was taken by the tracks, ADR 0162; the owner: "feature values shouldn't exist, except as a
    way to indicate which lexeme can/need to merge with which other ones"). In every language that merges (apc, chg,
    uz, fa, hbo, bar, sk, grc) no feature value is a part, a node introduces none (`curriculum.feature-value`), and a
    sentence's parts are its lexemes and those merged into its bases:

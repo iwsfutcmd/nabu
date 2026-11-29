@@ -185,6 +185,23 @@ class Language:
             f"{entry.id}|{feature}" for feature in self.own_features(entry) if feature in stored
         ]
 
+    def is_closed(self, entry: Lexeme) -> bool:
+        """Whether a lexeme is closed-class (ADR 0162): a value or function head (`realises`,
+        `head`), of a part of speech language.yaml's `closed` names, or named in its `also`; never
+        one in its `except`. Core's twin is @nabu/core/lexicon `isClosed`. A language with no
+        `closed` states no closed class but its heads."""
+        closed = self.declared.closed
+        ident = str(entry.id)
+        if closed is not None and ident in {str(x) for x in closed.except_ or []}:
+            return False
+        if entry.realises is not None or entry.head is not None:
+            return True
+        if closed is None:
+            return False
+        if ident in {str(x) for x in closed.also or []}:
+            return True
+        return entry.pos is not None and str(entry.pos) in {str(p) for p in closed.pos}
+
 
 @dataclass
 class LexiconError:

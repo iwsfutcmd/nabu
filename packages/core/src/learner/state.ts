@@ -115,7 +115,15 @@ export interface LearnerState {
    * that say what they displayed count (`displayed`): nothing logged before seen was logged does.
    */
   readonly seen: Readonly<Record<LexemeId, Readonly<Record<FormKey, string>>>>;
+  /**
+   * The track the learner last chose (ADR 0162: `track_chosen`, latest by device time), `main` until
+   * they choose. A setting, not progress: starting the course over keeps it.
+   */
+  readonly track: string;
 }
+
+/** The main track's id (ADR 0162): the course's own units, which no track lists. */
+export const MAIN_TRACK = "main";
 
 /** How often a correspondence was missed, and when last (an answer's device time). */
 export interface LetterMisses {
@@ -163,6 +171,7 @@ export const emptyLearnerState = (): LearnerState => ({
   recent: [],
   letters: {},
   seen: {},
+  track: MAIN_TRACK,
 });
 
 /**
@@ -259,6 +268,7 @@ interface Draft {
   recent: boolean[];
   letters: Record<string, { missed: number; last: string }>;
   seen: Record<LexemeId, Record<FormKey, string>>;
+  track: string;
 }
 
 const draftOf = (s: LearnerState): Draft => structuredClone(s) as Draft;
@@ -478,6 +488,9 @@ const applyOne = (d: Draft, e: LearnerEvent): void => {
     case "progress_reset":
       startOver(d);
       return;
+    case "track_chosen":
+      d.track = e.track;
+      return;
     // What a card or a story line displayed (ADR 0146): the pairs seen, and nothing else.
     case "exercise_presented":
     case "story_line_read":
@@ -527,6 +540,7 @@ const FOLDS: Readonly<Record<LearnerEvent["type"], boolean>> = {
   outcome_revised: false,
   goal_set: false,
   story_line_read: false,
+  track_chosen: true,
 };
 
 /** Whether an event displayed anything at all. */

@@ -77,7 +77,7 @@ describe("the fold in place equals the fold that copied (ADR 0119)", () => {
   describe("on every kind of event the fold reads, in any order", () => {
     const course = loadCourse("fa");
     // A simulated month (it sets no goal: every event belongs to a session).
-    const base = simulated("fa", 5, 1.0).filter((e): e is Exclude<LearnerEvent, { type: "goal_set" }> => e.type !== "goal_set");
+    const base = simulated("fa", 5, 1.0).filter((e): e is Exclude<LearnerEvent, { type: "goal_set" | "track_chosen" }> => e.type !== "goal_set" && e.type !== "track_chosen");
     const answers = base.filter((e): e is AnswerSubmitted => e.type === "answer_submitted");
     const nodes = lessonNodes(course).map((n) => n.node.id);
     const at = (iso: string, seconds: number): string => new Date(Date.parse(iso) + seconds * 1000).toISOString();

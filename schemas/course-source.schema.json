@@ -57,11 +57,18 @@
       "minimum": 1
     },
     "units": {
+      "description": "The main track's units, in path order.",
       "type": "array",
       "minItems": 1,
       "items": {
         "oneOf": [{ "type": "string", "description": "Path to a unit file, relative to course.yaml." }, { "$ref": "#/$defs/UnitSource" }]
       }
+    },
+    "tracks": {
+      "description": "Other paths through the course (ADR 0162), each of units of its own, in its order. Every unit is on one track: the main track's are `units`. The tracks share the course's lexicon, profiles, voices and audio, and the learner's state.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/TrackSource" }
     },
     "drills": {
       "type": "array",
@@ -103,6 +110,25 @@
     }
   },
   "$defs": {
+    "TrackSource": {
+      "title": "TrackSource",
+      "description": "A track (ADR 0162): its id (never `main`, the main track's), what it is checked as, its names, and its units in path order.",
+      "type": "object",
+      "required": ["id", "kind", "names", "units"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "allOf": [{ "$ref": "common.schema.json#/$defs/Slug" }, { "not": { "const": "main" } }] },
+        "kind": { "$ref": "common.schema.json#/$defs/TrackKind" },
+        "names": { "$ref": "common.schema.json#/$defs/TrackNames" },
+        "units": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [{ "type": "string", "description": "Path to a unit file, relative to course.yaml." }, { "$ref": "#/$defs/UnitSource" }]
+      }
+    }
+      }
+    },
     "UnitSource": {
       "title": "UnitSource",
       "type": "object",
@@ -116,6 +142,7 @@
           "additionalProperties": { "type": "string", "minLength": 1 }
         },
         "cefr": { "$ref": "#/$defs/Cefr" },
+        "phase": { "$ref": "common.schema.json#/$defs/UnitPhase" },
         "nodes": {
           "type": "array",
           "minItems": 1,

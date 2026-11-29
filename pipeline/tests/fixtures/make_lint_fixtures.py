@@ -605,6 +605,102 @@ def _unused(c: Course) -> None:
     unit(c)["nodes"][0]["introduces"].append("lexeme:kitob")
 
 
+def track_sentence(ident: str, node: str, words: list[tuple[str, str]], en: str) -> dict[str, Any]:
+    text = ", ".join(w for w, _ in words) + "!"
+    return {
+        "id": ident,
+        "node": node,
+        "forms": {
+            "uz-Latn/standard": {
+                "text": text,
+                "tokens": [{"surface": w, "lexeme": lex} for w, lex in words],
+                "reverse": text.rstrip("!"),
+            }
+        },
+        "translations": {"en": en},
+    }
+
+
+def with_track(c: Course, closed: bool = True) -> dict[str, Any]:
+    """A closed-first track (ADR 0162) of two units of its own: its closed phase teaches men (a
+    pronoun) with salom (an open host), its vocabulary phase talaba."""
+    if closed:
+        language(c)["closed"] = {"pos": ["PRON"]}
+    track: dict[str, Any] = {
+        "id": "closed-first",
+        "kind": "closed-first",
+        "names": {"en": {"track": "Grammar words first"}},
+        "units": [
+            {
+                "id": "cf01",
+                "nodes": [
+                    {"id": "cf01.1", "kind": "lesson", "introduces": ["lexeme:salom", "lexeme:men"]}
+                ],
+                "sentences": [
+                    track_sentence("s.cf.1", "cf01.1", [("Salom", "salom")], "Hello!"),
+                    track_sentence(
+                        "s.cf.2", "cf01.1", [("Salom", "salom"), ("men", "men")], "Hello, me!"
+                    ),
+                ],
+            },
+            {
+                "id": "cf02",
+                "phase": "vocabulary",
+                "nodes": [{"id": "cf02.1", "kind": "lesson", "introduces": ["lexeme:talaba"]}],
+                "sentences": [
+                    track_sentence(
+                        "s.cf.3",
+                        "cf02.1",
+                        [("Salom", "salom"), ("talaba", "talaba")],
+                        "Hello, student!",
+                    )
+                ],
+            },
+        ],
+    }
+    c["tracks"] = [track]
+    return track
+
+
+def tracked(c: Course) -> None:
+    """The clean course with a closed-first track (`with_track`)."""
+    with_track(c)
+
+
+def tracked_without_closed(c: Course) -> None:
+    """A closed-first track, and a language that states no closed classes."""
+    with_track(c, closed=False)
+
+
+def _closed_late(c: Course) -> None:
+    """men waits for the vocabulary phase."""
+    track = with_track(c)
+    track["units"][0]["nodes"][0]["introduces"] = ["lexeme:salom"]
+    track["units"][0]["sentences"] = track["units"][0]["sentences"][:1]
+    track["units"][1]["nodes"][0]["introduces"].append("lexeme:men")
+    track["units"][1]["sentences"].append(
+        track_sentence("s.cf.4", "cf02.1", [("Salom", "salom"), ("men", "men")], "Hello, me!")
+    )
+
+
+def _closed_untaught(c: Course) -> None:
+    """The lexicon has siz, a pronoun the track never teaches."""
+    with_track(c)
+    add_lexeme(
+        c,
+        {
+            "id": "lexeme:siz",
+            "pos": "PRON",
+            "gloss": {"en": "you"},
+            "spelled": {"uz-Latn/standard": ["siz"]},
+        },
+    )
+
+
+def _track_script_node(c: Course) -> None:
+    with_track(c)["units"][0]["nodes"].append({"id": "cf01.abc", "kind": "script"})
+
+
 def _unknown_feature(c: Course) -> None:
     """talaba in the plural, a value the fixture's language does not declare."""
     uz_form(c, 2)["tokens"][1]["feats"] = {"Number": "Plur"}
@@ -1273,6 +1369,27 @@ FIXTURES: dict[str, tuple[str, Callable[[], Course]]] = {
         m(set_(["units", 0, "sentences", 0, "tags"], [{"persons": {"speaker": "m"}}])),
     ),
     "curriculum.unused": ("lexeme:kitob is introduced but never used.", m(_unused)),
+    "track.open-lexeme": (
+        "A closed-first track's closed phase needs salom, an open lexeme, as a host (ADR 0162).",
+        m(tracked),
+    ),
+    "track.closed-late": (
+        "A closed-first track teaches men in its vocabulary phase.",
+        m(_closed_late),
+    ),
+    "track.closed-untaught": (
+        "A closed-first track never teaches siz, a pronoun of the lexicon.",
+        m(_closed_untaught),
+    ),
+    "track.no-closed-classes": (
+        "A closed-first track, and a language that states no closed classes.",
+        m(tracked_without_closed),
+    ),
+    "track.phase": (
+        "A main-track unit with a phase.",
+        m(set_(["units", 0, "phase"], "vocabulary")),
+    ),
+    "track.script-node": ("A script node on a track's unit.", m(_track_script_node)),
     "grading.accept-syntax": (
         "An unclosed parenthesis.",
         m(lambda c: uz_form(c).update(reverse="Salom (dunyo")),

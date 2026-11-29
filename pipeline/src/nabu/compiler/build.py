@@ -60,6 +60,8 @@ from nabu.schemes import plugins, schemes
 #: What counts towards a sentence's new material (i+1): lexemes, the feature values a node
 #: introduces and rules. A script track's letters do not.
 I_PLUS_ONE_KINDS = ("lexeme", "feature", "rule")
+#: The main track's id (ADR 0162): the course source's `units`.
+MAIN_TRACK = "main"
 CORRECT = ("CORRECT", "CORRECT_ALT")
 
 
@@ -83,6 +85,8 @@ class Unit:
     source: UnitSource
     #: A drill the compiler made (stage 4), not authored text: its forms are not linted as prose.
     generated: bool = False
+    #: The track the unit is on (ADR 0162): `main`, or a track of the course source's `tracks`.
+    track: str = MAIN_TRACK
 
 
 @dataclass
@@ -837,19 +841,30 @@ def compile_course(
         analyzers if analyzers is not None else analyzers_by_tool(),
         language,
     )
-    units: list[Unit] = []
-    for i, item in enumerate(course.units):
-        if isinstance(item, str):
-            unit_path = course_file.parent / item
-            udoc = load_doc(unit_path, display(unit_path))
-            source = _validate(UnitSource, udoc, diags)
-            if source is not None:
-                units.append(Unit(udoc, source))
-        else:
-            units.append(Unit(doc.sub("units", i), item))
+
+    def load_units(items: list[Any], at: tuple[str | int, ...], track: str) -> list[Unit]:
+        out: list[Unit] = []
+        for i, item in enumerate(items):
+            if isinstance(item, str):
+                unit_path = course_file.parent / item
+                udoc = load_doc(unit_path, display(unit_path))
+                source = _validate(UnitSource, udoc, diags)
+                if source is not None:
+                    out.append(Unit(udoc, source, track=track))
+            else:
+                out.append(Unit(doc.sub(*at, i), item, track=track))
+        return out
+
+    units = load_units(list(course.units), ("units",), MAIN_TRACK)
+    # Each track's units follow the main track's (and its drills), track by track (ADR 0162).
+    track_units = [
+        unit
+        for ti, track in enumerate(course.tracks or [])
+        for unit in load_units(list(track.units), ("tracks", ti, "units"), track.id)
+    ]
     if diags.errors:
         return diags, None
-    _fold_merged(ctx, units)
+    _fold_merged(ctx, [*units, *track_units])
 
     for orth in [*course.orthographies, *course.support]:
         if orth not in ctx.profiles:
@@ -864,6 +879,7 @@ def compile_course(
     _load_vocalization(ctx, course, course_file, display, doc)
     _names(ctx, course, doc)
     _drills(ctx, course, doc, units)
+    units += track_units
     _duplicates(ctx, units)
     for unit in units:
         for si, s in enumerate(unit.source.sentences):
@@ -901,6 +917,7 @@ def compile_course(
 
     # ---- stage 5: curriculum
     taught = _taught(ctx, units)
+    _tracks(ctx, course, doc, units, taught)
     sentence_parts = _curriculum(ctx, course, units, compiled_forms, taught)
     stories = compile_stories(ctx, course, units, compiled_forms, taught)
     scenarios = compile_scenarios(ctx, course, units)
@@ -1737,23 +1754,36 @@ def _drills(ctx: Ctx, course: CourseSource, doc: Doc, units: list[Unit]) -> None
 
 @dataclass
 class Taught:
-    """What the course's nodes introduce, and where on the path."""
+    """What the course's nodes introduce, and where on each track's path (ADR 0162). Places are
+    numbered across the course, track after track, so a place names its track; what a node there
+    has been taught is what its own track's nodes up to it introduce."""
 
-    #: Each node's place on the path.
+    #: Each node's place.
     node_pos: dict[str, int] = field(default_factory=lambda: {})
-    #: Each teachable and the place of the node that introduces it.
-    introduced: dict[str, int] = field(default_factory=lambda: {})
-    #: Where each is introduced, for a diagnostic.
-    where: dict[str, Loc] = field(default_factory=lambda: {})
+    #: The track of each place.
+    track_of: list[str] = field(default_factory=lambda: [])
+    #: Each track's teachables and the place of the node that introduces it there.
+    on: dict[str, dict[str, int]] = field(default_factory=lambda: {})
+    #: Where each is introduced on each track, for a diagnostic.
+    where_on: dict[str, dict[str, Loc]] = field(default_factory=lambda: {})
+
+    def introduced_at(self, teachable: str, position: int) -> int | None:
+        """The place where the track of `position` introduces a teachable, or None."""
+        return self.on.get(self.track_of[position], {}).get(teachable)
+
+    @property
+    def introduced(self) -> set[str]:
+        """Every teachable some track introduces."""
+        return {t for by in self.on.values() for t in by}
 
     def values(self, position: int) -> set[str]:
-        """The feature values the course has taught by a place on the path: those a node there
-        or before it introduces. A token names every value it has; these are the ones a learner
-        is taught and credited. One a later node introduces is, until then, only how the token
-        is written: a jussive is met before the imperfect it is a form of is taught."""
-        return {
-            t for t, at in self.introduced.items() if lx.kind_of(t) == "feature" and at <= position
-        }
+        """The feature values the course has taught by a place on its track's path: those a node
+        of the track there or before it introduces. A token names every value it has; these are
+        the ones a learner is taught and credited. One a later node introduces is, until then,
+        only how the token is written: a jussive is met before the imperfect it is a form of is
+        taught."""
+        on = self.on.get(self.track_of[position], {})
+        return {t for t, at in on.items() if lx.kind_of(t) == "feature" and at <= position}
 
 
 def _taught(ctx: Ctx, units: list[Unit]) -> Taught:
@@ -1778,8 +1808,11 @@ def _taught(ctx: Ctx, units: list[Unit]) -> Taught:
     out = Taught()
     position = 0
     for unit in units:
+        introduced = out.on.setdefault(unit.track, {})
+        where = out.where_on.setdefault(unit.track, {})
         for ni, node in enumerate(unit.source.nodes):
             out.node_pos[node.id] = position
+            out.track_of.append(unit.track)
             loc = unit.doc.loc("nodes", ni)
             for teachable in [*(node.introduces or []), *(node.reinforces or [])]:
                 wrong = known(str(teachable))
@@ -1793,9 +1826,9 @@ def _taught(ctx: Ctx, units: list[Unit]) -> Taught:
                         loc,
                     )
             for teachable in node.introduces or []:
-                if str(teachable) not in out.introduced:
-                    out.introduced[str(teachable)] = position
-                    out.where[str(teachable)] = loc
+                if str(teachable) not in introduced:
+                    introduced[str(teachable)] = position
+                    where[str(teachable)] = loc
             position += 1
     return out
 
@@ -1829,7 +1862,7 @@ def parts_of(
                 *(
                     m
                     for m in heard(part)
-                    if (at := taught.introduced.get(m)) is not None and at <= position
+                    if (at := taught.introduced_at(m, position)) is not None and at <= position
                 ),
             ]
         else:
@@ -1894,6 +1927,80 @@ def _relations(ctx: Ctx, name: str, tokens: list[dict[str, Any]], loc: Loc) -> N
             )
 
 
+def _tracks(ctx: Ctx, course: CourseSource, doc: Doc, units: list[Unit], taught: Taught) -> None:
+    """The tracks' own checks (ADR 0162): the script row is the main track's; a `phase` is a
+    closed-first track's; and a closed-first track teaches every closed lexeme of its language,
+    each before its vocabulary phase, with the open lexemes its closed phase needs listed."""
+    diags = ctx.diags
+    kinds = {t.id: t.kind for t in course.tracks or []}
+    for unit in units:
+        for ni, node in enumerate(unit.source.nodes):
+            if node.kind == "script" and unit.track != MAIN_TRACK:
+                diags.report(
+                    "track.script-node",
+                    f"{node.id}: a script node on the {unit.track} track; the script row is the "
+                    "main track's",
+                    unit.doc.loc("nodes", ni),
+                )
+        if unit.source.phase is not None and kinds.get(unit.track) != "closed-first":
+            diags.report(
+                "track.phase",
+                f"unit {unit.source.id} has a phase and is on no closed-first track",
+                unit.doc.loc("phase"),
+            )
+    for ti, track in enumerate(course.tracks or []):
+        if track.kind != "closed-first":
+            continue
+        own = [u for u in units if u.track == track.id]
+        if ctx.lang.declared.closed is None:
+            diags.report(
+                "track.no-closed-classes",
+                f"track {track.id} is closed-first, and {ctx.lang.code}'s language.yaml states no "
+                "`closed`",
+                doc.loc("tracks", ti, "kind"),
+            )
+            continue
+        vocabulary = next((i for i, u in enumerate(own) if u.source.phase == "vocabulary"), None)
+        if vocabulary == 0:
+            diags.report(
+                "track.phase",
+                f"track {track.id} begins with a vocabulary unit: it has no closed phase",
+                own[0].doc.loc("phase"),
+            )
+            continue
+        ends = (
+            None
+            if vocabulary is None
+            else min(taught.node_pos[n.id] for n in own[vocabulary].source.nodes)
+        )
+        introduced = taught.on.get(track.id, {})
+        where = taught.where_on.get(track.id, {})
+        for teachable, at in sorted(introduced.items(), key=lambda kv: kv[1]):
+            entry = ctx.lang.get(teachable) if lx.kind_of(teachable) == "lexeme" else None
+            if entry is None:
+                continue
+            closed_phase = ends is None or at < ends
+            if ctx.lang.is_closed(entry) and not closed_phase:
+                diags.report(
+                    "track.closed-late",
+                    f"{track.id} introduces the closed lexeme {teachable} in its vocabulary phase",
+                    where[teachable],
+                )
+            elif not ctx.lang.is_closed(entry) and closed_phase:
+                diags.report(
+                    "track.open-lexeme",
+                    f"{track.id}'s closed phase introduces the open lexeme {teachable}",
+                    where[teachable],
+                )
+        for entry in ctx.lang.lexicon.lexemes:
+            if ctx.lang.is_closed(entry) and str(entry.id) not in introduced:
+                diags.report(
+                    "track.closed-untaught",
+                    f"{track.id} never introduces the closed lexeme {entry.id}",
+                    ctx.lang.loc(str(entry.id)),
+                )
+
+
 def _curriculum(
     ctx: Ctx,
     course: CourseSource,
@@ -1926,11 +2033,13 @@ def _curriculum(
                 parts_of(ctx, taught, taught.node_pos[s.node], tokens, parts)
                 _relations(ctx, s.id, tokens, unit.doc.loc("sentences", si, "forms", orth))
                 # A lexeme merged into a word, met before the node that teaches it, is still to be
-                # taught by some node (ADR 0159).
+                # taught by some node of the sentence's track (ADR 0159, 0162).
+                position = taught.node_pos[s.node]
                 for t in tokens:
                     for part in tk.lexemes_of(t):
                         for m in heard(part):
-                            if m not in taught.introduced and (s.id, m) not in untaught:
+                            unknown = taught.introduced_at(m, position) is None
+                            if unknown and (s.id, m) not in untaught:
                                 untaught.add((s.id, m))
                                 diags.report(
                                     "curriculum.never-introduced",
@@ -1941,10 +2050,12 @@ def _curriculum(
             out[(ui, si)] = parts
             ordered.append((taught.node_pos[s.node], ui, si))
 
-    seen: set[str] = set()
-    used: set[str] = set()
+    seen_on: dict[str, set[str]] = {}
+    used_on: dict[str, set[str]] = {}
     for pos, ui, si in sorted(ordered):
         unit = units[ui]
+        seen = seen_on.setdefault(unit.track, set())
+        used = used_on.setdefault(unit.track, set())
         s = unit.source.sentences[si]
         loc = unit.doc.loc("sentences", si)
         # A lexeme's own part (lexeme:mano|Gender) is taught with its lexeme, never apart.
@@ -1960,13 +2071,13 @@ def _curriculum(
                     f"{s.id} uses {part}, which the language's lexicon does not have",
                     loc,
                 )
-            elif part not in taught.introduced:
+            elif (at := taught.introduced_at(part, pos)) is None:
                 diags.report(
                     "curriculum.never-introduced",
-                    f"{s.id} uses {part}, which no node introduces",
+                    f"{s.id} uses {part}, which no node of its track introduces",
                     loc,
                 )
-            elif taught.introduced[part] > pos:
+            elif at > pos:
                 diags.report(
                     "curriculum.introduced-late",
                     f"{s.id} (node {s.node}) uses {part} before the node that introduces it",
@@ -1989,9 +2100,11 @@ def _curriculum(
             )
         seen.update(named)
 
-    for teachable, loc in taught.where.items():
-        if teachable not in used and lx.kind_of(teachable) in I_PLUS_ONE_KINDS:
-            diags.report("curriculum.unused", f"{teachable} is never used in a sentence", loc)
+    for track, where in taught.where_on.items():
+        used = used_on.get(track, set())
+        for teachable, loc in where.items():
+            if teachable not in used and lx.kind_of(teachable) in I_PLUS_ONE_KINDS:
+                diags.report("curriculum.unused", f"{teachable} is never used in a sentence", loc)
     _one_gender(units, diags)
     return out
 
@@ -2520,6 +2633,10 @@ def _bundle_unit(
         graphemes.append(g)
 
     out: dict[str, Any] = {"id": src.id, "nodes": nodes, "sentences": sentences}
+    if unit.track != MAIN_TRACK:
+        out["track"] = unit.track
+    if src.phase is not None:
+        out["phase"] = str(src.phase)
     if graphemes:
         out["graphemes"] = graphemes
     if src.cefr is not None:

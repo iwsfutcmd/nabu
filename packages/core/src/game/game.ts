@@ -396,7 +396,7 @@ const gateOf = (sorted: readonly GameInput[], modes: ReadonlyMap<string, Mode>, 
   for (const { event: e } of sorted) {
     const t = Date.parse(e.clientTime);
     regen(t);
-    const mode = e.type === "session_completed" ? e.mode : e.type === "goal_set" ? undefined : modes.get(e.session);
+    const mode = e.type === "session_completed" ? e.mode : "session" in e ? modes.get(e.session) : undefined;
     const practice = mode === "review" || mode === "mistakes";
     if (e.type === "session_completed" && e.summary.completed && practice && (policy.policy === "energy" || policy.refillByPractice)) {
       // Practising always restores the gate (§12.3).
@@ -467,7 +467,7 @@ export const replayGame = (inputs: readonly GameInput[], config: GameConfig, clo
     // `counts` is worked out only if a rule reads it.
     const ctx: RuleContext = {
       config,
-      mode: input.event.type === "goal_set" ? undefined : modes.get(input.event.session),
+      mode: "session" in input.event ? modes.get(input.event.session) : undefined,
       get counts() {
         return counts(i);
       },

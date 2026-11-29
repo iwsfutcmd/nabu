@@ -240,6 +240,35 @@
         "reviewedAt": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
       }
     },
+    "TrackNames": {
+      "title": "TrackNames",
+      "description": "What the app calls a track and what it says of it, by the language it is written in (a BCP 47 tag; ADR 0109, 0162). Course data, never app messages.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "$ref": "#/$defs/LangTag" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["track"],
+        "additionalProperties": false,
+        "properties": {
+          "track": { "description": "The track's name: Grammar words first.", "type": "string", "minLength": 1 },
+          "blurb": { "description": "One line on what the track does, shown before the learner chooses it.", "type": "string", "minLength": 1 },
+          "provenance": { "$ref": "#/$defs/Provenance" }
+        }
+      }
+    },
+    "TrackKind": {
+      "title": "TrackKind",
+      "description": "What a track is checked as (ADR 0162). closed-first: its closed phase (the units before its first `phase: vocabulary` unit) teaches the language's closed lexemes, and every one before its vocabulary phase.",
+      "type": "string",
+      "enum": ["closed-first"]
+    },
+    "UnitPhase": {
+      "title": "UnitPhase",
+      "description": "A unit's phase on a closed-first track (ADR 0162): the units before the first `vocabulary` unit are its closed phase.",
+      "type": "string",
+      "enum": ["vocabulary"]
+    },
     "Slug": { "title": "Slug", "type": "string", "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*$" },
     "Spdx": {
       "title": "Spdx",

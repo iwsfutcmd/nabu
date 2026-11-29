@@ -530,19 +530,52 @@
   box-shadow: inset 0 0 0 1px var(--nabu-color-accent);
 }
 
-/* A word and its parts (ADR 0152). The parts of a word to build stand in the word's own order, in
-   the target's direction: its own word with what it means, then each form or clitic it carries. */
+/* A word and its parts (ADR 0152), as a sum: one part a line, top to bottom in the order they join,
+   each after the first marked +, all in one box, so they read as one word put together, never as
+   options. A long name wraps inside its own line, and the order reads alike in either direction: the
+   lines take the word's (its own word with what it means, then each form or clitic it carries). */
 .parts {
   display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
-  gap: var(--nabu-space-2);
+  flex-direction: column;
+  gap: var(--nabu-space-1);
   margin: 0;
-  padding: 0;
+  padding-block: var(--nabu-space-2);
+  padding-inline: var(--nabu-space-3);
   list-style: none;
+  background-color: var(--nabu-color-tile);
+  border: 1px solid var(--nabu-color-tile-border);
+  border-radius: var(--nabu-radius-tile);
 }
 
-.part,
+.part {
+  display: flex;
+  align-items: baseline;
+  gap: var(--nabu-space-2);
+  text-align: start;
+}
+
+/* The + that joins a part to those before it; the first part keeps the room, so the parts line up. */
+.part::before {
+  flex: 0 0 1em;
+  color: var(--nabu-color-muted);
+  font-weight: 700;
+  text-align: center;
+  content: "";
+}
+
+.part + .part::before {
+  content: "+";
+}
+
+/* A part's word and what it means, on one line while they fit. */
+.partBody {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--nabu-space-2);
+  min-inline-size: 0;
+}
+
 .partTile {
   display: flex;
   flex-direction: column;
@@ -550,14 +583,6 @@
   align-items: flex-start;
   gap: var(--nabu-space-1);
   text-align: start;
-}
-
-.part {
-  padding-block: var(--nabu-space-2);
-  padding-inline: var(--nabu-space-3);
-  background-color: var(--nabu-color-tile);
-  border: 1px solid var(--nabu-color-tile-border);
-  border-radius: var(--nabu-radius-tile);
 }
 
 /* Parts to pick (whole-parts): tiles that keep their place and say, once the card is answered, which
@@ -583,7 +608,10 @@
 /* A form the word has of itself (the Data page): listed, but nothing is built with it. Said in
    words too, never by the border alone. */
 .part[data-of-itself] {
-  border-style: dashed;
+  margin-inline: calc(-1 * var(--nabu-space-2));
+  padding-inline: var(--nabu-space-2);
+  border: 1px dashed var(--nabu-color-tile-border);
+  border-radius: var(--nabu-radius-tile);
 }
 
 .partNote {

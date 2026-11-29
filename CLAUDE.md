@@ -715,6 +715,22 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   a form with no letter is `script.no-letter` (ADR 0124). A word no sentence spells needs its lexicon entry's
   `readings` (`script.missing-reading`): an entry may give the reading of a spelling no token spells (ADR 0133).
 
+## Tracks notes (see docs/adr/0162)
+- A course may have other paths through it (`tracks:` in course.yaml: id, `kind`, `names`, its own `units`); `units`
+  is the main track (`main`). Every unit is on one track; tracks share the lexicon, profiles, voices, audio and the
+  learner's state (memories keyed by part and skill), never units, nodes or sentences. Ids are unique across the course.
+- The compiler numbers places track after track (`Taught.track_of`); "taught by then", i+1, `introduced-late`,
+  `story.ahead` and story distractor pools look only at the item's own track (`Taught.introduced_at`). Bundles (format 8)
+  carry the manifest's `tracks` and a unit's `track` and `phase`.
+- Core reads a course on a track through `onTrack(course, track)` (@nabu/core/lesson): its units are the track's (after
+  the main track's script nodes); every order-reading function then reads the track. Pass the view, never a track id;
+  web: `onLearnersTrack(loaded, state.track)` (apps/web/src/track.ts) for the course page, sessions, Home and words.
+- The choice is a `track_chosen` event (no session, no bundle: test `"session" in e`, never `type !== "goal_set"`); the
+  fold keeps `state.track`, which a reset keeps. Switching undoes nothing.
+- Closed classes are language.yaml's `closed` (`pos`, `also`, `except`; heads always): `Language.is_closed`. A
+  `kind: closed-first` track's units before its first `phase: vocabulary` unit are its closed phase: `track.closed-late`,
+  `track.closed-untaught`, `track.open-lexeme` (the open hosts, for a reviewer). fa is the first (ADR 0162, 8).
+
 ## Chaghatay notes (see docs/adr/0128-0129)
 - courses/chg is Chaghatay (literary Turki), read and written only (no audio; the script facets are its alphabet track's). One
   orthography, chg-Arab/standard, set in Nastaliq (Noto Nastaliq Urdu). Every word token pins `readings: {schluessel:
@@ -830,6 +846,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   sentence teaches every one, and the parts offered beside it are lexemes, a named one first. A word with no form gets no card. Never credit a part
   whose text the card shows, and never make a built word the card hands over (its own word typed as shown and accepted:
   fa's unwritten ezafe).
+- A word's parts are listed as a sum (`PartsList`, ADR 0152 amendment): one a line in the order they join, each after
+  the first marked +, in one box, in the word's direction; never chips in a row that wraps.
 - Other parts offered (`otherParts`): from the unit or earlier, at least one a form, never a form whose label overlaps
   the one the word stands in (`overlapping`: feminine beside feminine plural; REVIEW). What the sentence means shows
   only once answered.
@@ -918,7 +936,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   never a card, and nothing logged before 2026-11-22 counts. A lemma shown as the lexicon spells it is logged with no
   `feats` (the bundle does not say which cell a lemma is).
 - A token of letters is of kind `lexical` (beside `punct`, `space`, `number`, `symbol`); the UI writes it as
-  `data-kind`. A bundle's `formatVersion` is 8 (`BUNDLE_FORMAT` in core, `FORMAT_VERSION` in the compiler): raise both
+  `data-kind`. A bundle's `formatVersion` is 9 (`BUNDLE_FORMAT` in core, `FORMAT_VERSION` in the compiler): raise both
   when a bundle's shape or a token's changes, so a device refuses a cached bundle it cannot read and fetches the new
   one. A session kept part-way is tied to its bundle and starts afresh.
 - Tags, features and relations are Universal Dependencies' and a gloss's abbreviations the Leipzig Glossing Rules'
@@ -1083,7 +1101,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   (core `lexemeSwaps`: -na: we in place of -t: I); a typed word in another form misses only those lexemes, and the
   values they bring that the typed ones do not (credit.ts `swappedValues`: shrebna for sherbo misses Person=3, never
   the past).
-  Lexemes the only parts (format 8, 2026-11-29; the owner: "feature values shouldn't exist, except as a way to
+  Lexemes the only parts (format 9, 2026-11-29; the owner: "feature values shouldn't exist, except as a way to
   indicate which lexeme can/need to merge with which other ones"): in every merging language a sentence's parts are its
   lexemes and those merged into its bases, but a zero no one can hear there (`silent` on the base: the compiler's
   `silent_zeros` has core make the word with the zero's values changed, and every word so made is its own: bar's case

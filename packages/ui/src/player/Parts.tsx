@@ -38,7 +38,10 @@ interface PartsListProps {
   readonly note?: string | undefined;
 }
 
-/** A word's parts in the word's own order, in its language's direction whatever the chrome's. */
+/**
+ * A word's parts as a sum, one a line in the order they join (the word's own order), each after the
+ * first marked +; the lines in the word's language's direction whatever the chrome's.
+ */
 export const PartsList = ({ parts, lang, label, ruby, marks, id, ofItself, note }: PartsListProps): JSX.Element => (
   <ul className={styles.parts} dir={directionOf(lang)} aria-label={label} id={id} data-parts="">
     {parts.map((part) => (
@@ -49,8 +52,10 @@ export const PartsList = ({ parts, lang, label, ruby, marks, id, ofItself, note 
         data-part-own={part.base === true ? "" : undefined}
         data-of-itself={part.id === ofItself ? "" : undefined}
       >
-        <PartLabel part={part} ruby={ruby} marks={marks} />
-        {part.id === ofItself && note !== undefined && <span className={styles.partNote}>{note}</span>}
+        <span className={styles.partBody}>
+          <PartLabel part={part} ruby={ruby} marks={marks} />
+          {part.id === ofItself && note !== undefined && <span className={styles.partNote}>{note}</span>}
+        </span>
       </li>
     ))}
   </ul>

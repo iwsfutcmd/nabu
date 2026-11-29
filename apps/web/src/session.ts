@@ -131,3 +131,16 @@ export const resetEvent = (course: CourseView, bundle: string, device: string): 
   const now = new Date();
   return progressResetOf(course, { id: uuidv7(now.getTime()), clientTime: localIso(now), localDate: localDate(now), tz: timeZone(), device, session: uuidv7(now.getTime()), bundle });
 };
+
+/** The learner chose a track of the course (ADR 0162: track_chosen), stamped like any event this device records. */
+export const trackEvent = (course: CourseView, track: string, device: string, now: Date = new Date()): LearnerEvent => ({
+  type: "track_chosen",
+  id: uuidv7(now.getTime()),
+  schema: 2,
+  device,
+  course: course.id,
+  track,
+  clientTime: localIso(now),
+  localDate: localDate(now),
+  tz: timeZone(),
+});

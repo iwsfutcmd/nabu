@@ -1186,3 +1186,36 @@
   color: var(--nabu-color-muted);
   cursor: default;
 }
+
+/* The choice of track (ADR 0162): each option its name, and the line under it. */
+.trackChoice {
+  display: grid;
+  gap: var(--nabu-space-2);
+  margin-block: var(--nabu-space-4);
+  padding-block: var(--nabu-space-3);
+  padding-inline: var(--nabu-space-4);
+  border: 1px solid var(--nabu-color-border);
+  border-radius: var(--nabu-radius-tile);
+}
+
+.trackChoice legend {
+  padding-inline: var(--nabu-space-1);
+  font-weight: 600;
+}
+
+.track {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--nabu-space-2);
+  align-items: baseline;
+}
+
+.trackName {
+  font-weight: 600;
+}
+
+.trackBlurb {
+  grid-column: 2;
+  font-size: 0.875rem;
+  color: var(--nabu-color-muted);
+}

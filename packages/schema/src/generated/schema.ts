@@ -83,6 +83,13 @@ export type Facet = "recognize" | "produce" | "listen" | "speak" | "read-script"
  */
 export type CreditId = string;
 /**
+ * What a track is checked as (ADR 0162). closed-first: its closed phase (the units before its first `phase: vocabulary` unit) teaches the language's closed lexemes, and every one before its vocabulary phase.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "TrackKind".
+ */
+export type TrackKind = "closed-first";
+/**
  * A language as a lexicon is kept for it (ADR 0145: one lexicon per language): its BCP 47 language subtag, with no script, region or variant.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
@@ -152,6 +159,13 @@ export type RuleId = string;
  * via the `definition` "BundleCell".
  */
 export type BundleCell = string;
+/**
+ * A unit's phase on a closed-first track (ADR 0162): the units before the first `vocabulary` unit are its closed phase.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "UnitPhase".
+ */
+export type UnitPhase = "vocabulary";
 /**
  * What a path node may introduce: a lexeme, a feature value, a rule, or a letter of a script track (ADR 0149: a grapheme stays the track's).
  *
@@ -494,7 +508,8 @@ export type LearnerEvent =
   | ProgressReset
   | SentenceReported
   | GoalSet
-  | StoryLineRead;
+  | StoryLineRead
+  | TrackChosen;
 /**
  * UUIDv7, generated on the device. Uploads are idempotent on it.
  */
@@ -565,6 +580,10 @@ export type Uuid14 = string;
  */
 export type Uuid15 = string;
 /**
+ * UUIDv7, generated on the device. Uploads are idempotent on it.
+ */
+export type Uuid16 = string;
+/**
  * A learner event as it was logged before the lexical model (schema 1), read only by `upgrade`, which rewrites it as an event of learner-event.schema.json, and by the restore of an old download.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
@@ -584,11 +603,11 @@ export type LearnerEventV1 =
 /**
  * UUIDv7, generated on the device. Uploads are idempotent on it.
  */
-export type Uuid16 = string;
+export type Uuid17 = string;
 /**
  * UUIDv7, generated on the device. Uploads are idempotent on it.
  */
-export type Uuid17 = string;
+export type Uuid18 = string;
 /**
  * A knowledge-component id: its kind (§7.1), a colon, and an authored slug.
  */
@@ -604,10 +623,6 @@ export type SchemeId2 = string & { readonly __brand: "SchemeId" };
 /**
  * UUIDv7, generated on the device. Uploads are idempotent on it.
  */
-export type Uuid18 = string;
-/**
- * UUIDv7, generated on the device. Uploads are idempotent on it.
- */
 export type Uuid19 = string;
 /**
  * UUIDv7, generated on the device. Uploads are idempotent on it.
@@ -618,37 +633,41 @@ export type Uuid20 = string;
  */
 export type Uuid21 = string;
 /**
- * The id of the answer_submitted event this revises.
+ * UUIDv7, generated on the device. Uploads are idempotent on it.
  */
 export type Uuid22 = string;
 /**
- * UUIDv7, generated on the device. Uploads are idempotent on it.
+ * The id of the answer_submitted event this revises.
  */
 export type Uuid23 = string;
 /**
- * The id of the answer_submitted event reported.
+ * UUIDv7, generated on the device. Uploads are idempotent on it.
  */
 export type Uuid24 = string;
 /**
- * UUIDv7, generated on the device. Uploads are idempotent on it.
+ * The id of the answer_submitted event reported.
  */
 export type Uuid25 = string;
 /**
- * Id of the reset itself (a session of one event), so every event names a session.
+ * UUIDv7, generated on the device. Uploads are idempotent on it.
  */
 export type Uuid26 = string;
 /**
- * UUIDv7, generated on the device. Uploads are idempotent on it.
+ * Id of the reset itself (a session of one event), so every event names a session.
  */
 export type Uuid27 = string;
 /**
- * The session the learner was in, or a session of this one event (the sentence list).
+ * UUIDv7, generated on the device. Uploads are idempotent on it.
  */
 export type Uuid28 = string;
 /**
- * UUIDv7, generated on the device. Uploads are idempotent on it.
+ * The session the learner was in, or a session of this one event (the sentence list).
  */
 export type Uuid29 = string;
+/**
+ * UUIDv7, generated on the device. Uploads are idempotent on it.
+ */
+export type Uuid30 = string;
 /**
  * Dotted lowercase key, e.g. exercise.action.check.
  *
@@ -910,6 +929,7 @@ export interface NabuSchemaIndex {
   readonly BundleStoryLine: BundleStoryLine;
   readonly BundleAudio: BundleAudio;
   readonly CreditId: CreditId2;
+  readonly BundleTrack: BundleTrack;
   readonly BundleManifestUnit: BundleManifestUnit;
   readonly BundleScenario: BundleScenario;
   readonly BundleAudioItem: BundleAudioItem;
@@ -943,6 +963,9 @@ export interface NabuSchemaIndex {
   readonly MissLabel: MissLabel;
   readonly Question: Question;
   readonly Provenance: Provenance;
+  readonly TrackNames: TrackNames;
+  readonly TrackKind: TrackKind;
+  readonly UnitPhase: UnitPhase;
   readonly Slug: Slug;
   readonly Spdx: Spdx;
   readonly ImageAsset: ImageAsset;
@@ -953,6 +976,7 @@ export interface NabuSchemaIndex {
   readonly CorrectionStatus: CorrectionStatus;
   readonly SentenceCorrection: SentenceCorrection;
   readonly CourseSource: CourseSource;
+  readonly TrackSource: TrackSource;
   readonly UnitSource: UnitSource;
   readonly GraphemeSource: GraphemeSource;
   readonly PathNodeSource: PathNodeSource;
@@ -1006,6 +1030,7 @@ export interface NabuSchemaIndex {
   readonly AnswerReported: AnswerReported;
   readonly ProgressReset: ProgressReset;
   readonly SentenceReported: SentenceReported;
+  readonly TrackChosen: TrackChosen;
   readonly GoalSet: GoalSet;
   readonly StoryLineRead: StoryLineRead;
   readonly Uuid: Uuid1;
@@ -1764,9 +1789,9 @@ export interface AudioVerdict {
  */
 export interface BundleManifest {
   /**
-   * 8: 7 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, and a base names the zeros no one can hear there (a token's `silent`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.
+   * 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.
    */
-  readonly formatVersion: 8;
+  readonly formatVersion: 9;
   /**
    * sha256 of the manifest without this field.
    */
@@ -1819,9 +1844,13 @@ export interface BundleManifest {
     readonly [k: string]: string;
   };
   /**
-   * The units in path order. Each is a download unit for offline use (gameplan §16 Phase 10): its JSON is part of the course, which every device keeps, and `assets` are the media (audio and images) its items use, downloaded per unit.
+   * Every track's units, the main track's first, each track's in its path order (ADR 0162: a unit's `track`). Each is a download unit for offline use (gameplan §16 Phase 10): its JSON is part of the course, which every device keeps, and `assets` are the media (audio and images) its items use, downloaded per unit.
    */
   readonly units: readonly BundleManifestUnit[];
+  /**
+   * The course's other tracks (ADR 0162), in the course source's order; absent where it has none. The main track (`main`) is the units with no `track`.
+   */
+  readonly tracks?: readonly BundleTrack[];
   /**
    * SPDX expression → number of content items.
    */
@@ -1915,11 +1944,49 @@ export interface BundleFile {
  */
 export interface BundleManifestUnit {
   readonly id: string;
+  /**
+   * The track the unit is on (ADR 0162); absent: the main track.
+   */
+  readonly track?: string;
   readonly file: string;
   /**
    * Paths of the media files (roles audio and image) the unit's items use, sorted. A file shared by units is listed in each.
    */
   readonly assets: readonly string[];
+}
+/**
+ * A track (ADR 0162): its id, kind and names, and its units' ids in path order.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "BundleTrack".
+ */
+export interface BundleTrack {
+  readonly id: string;
+  readonly kind: TrackKind;
+  readonly names: TrackNames;
+  /**
+   * @minItems 1
+   */
+  readonly units: readonly string[];
+}
+/**
+ * What the app calls a track and what it says of it, by the language it is written in (a BCP 47 tag; ADR 0109, 0162). Course data, never app messages.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "TrackNames".
+ */
+export interface TrackNames {
+  readonly [k: string]: {
+    /**
+     * The track's name: Grammar words first.
+     */
+    readonly track: string;
+    /**
+     * One line on what the track does, shown before the learner chooses it.
+     */
+    readonly blurb?: string;
+    readonly provenance?: Provenance;
+  };
 }
 /**
  * The course's part of its language's lexicon (role lexicon): every lexeme a node of the course introduces or a token of it writes, in one list sorted by id. It is flat (the owner, 2026-11-20): no entry says which unit teaches it, and a unit's nodes point at it. With it, what a learner is shown for the feature values the course's tokens carry and for the rules its nodes and sentences name.
@@ -2129,6 +2196,11 @@ export interface BundleGrapheme {
 export interface BundleUnit {
   readonly id: string;
   readonly cefr?: string;
+  /**
+   * The track the unit is on (ADR 0162); absent: the main track.
+   */
+  readonly track?: string;
+  readonly phase?: UnitPhase;
   readonly title?: {
     readonly [k: string]: TaggedText;
   };
@@ -2575,9 +2647,17 @@ export interface CourseSource {
    */
   readonly iPlusOne?: number;
   /**
+   * The main track's units, in path order.
+   *
    * @minItems 1
    */
   readonly units: readonly (string | UnitSource)[];
+  /**
+   * Other paths through the course (ADR 0162), each of units of its own, in its order. Every unit is on one track: the main track's are `units`. The tracks share the course's lexicon, profiles, voices and audio, and the learner's state.
+   *
+   * @minItems 1
+   */
+  readonly tracks?: readonly TrackSource[];
   readonly drills?: readonly DrillSpec[];
   readonly audio?: CourseAudio;
   /**
@@ -2649,6 +2729,7 @@ export interface UnitSource {
     readonly [k: string]: string;
   };
   readonly cefr?: Cefr;
+  readonly phase?: UnitPhase;
   /**
    * @minItems 1
    */
@@ -3008,6 +3089,21 @@ export interface GraphemeSource {
   readonly notes?: {
     readonly [k: string]: string;
   };
+}
+/**
+ * A track (ADR 0162): its id (never `main`, the main track's), what it is checked as, its names, and its units in path order.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "TrackSource".
+ */
+export interface TrackSource {
+  readonly id: Slug;
+  readonly kind: TrackKind;
+  readonly names: TrackNames;
+  /**
+   * @minItems 1
+   */
+  readonly units: readonly (string | UnitSource)[];
 }
 /**
  * A generated drill family (§7.6). numbers: cardinals spelled out with CLDR RBNF.
@@ -3702,6 +3798,7 @@ export interface LanguageDeclaration {
      */
     readonly [k: string]: readonly string[];
   };
+  readonly closed?: ClosedClasses;
   /**
    * For each category, the cells shown after its lemma wherever a word is presented as itself, in order (docs/rules-design.md, stage 4; the owner's answer 1: an apc verb is cited by its he-past, the he-present beside it). The compiler lists each among the category's cells and spells it from the rules; a lexeme the rules give no form for there shows none.
    */
@@ -3759,6 +3856,14 @@ export interface LanguageDeclaration {
    * Its ordered rewrite rules over the whole lexical form, boundaries kept (docs/rules-design.md, section 2): each applied once, in order, at every place it matches.
    */
   readonly phonology?: readonly Rewrite[];
+}
+/**
+ * Which lexemes are closed-class (ADR 0162): those of these parts of speech, every bound lexeme (`realises`), and those named in `also` (copulas, have, modals, light verbs, pronominal adverbs: the owner's choice per language), less those in `except`. A closed-first track teaches them before its vocabulary phase.
+ */
+export interface ClosedClasses {
+  readonly pos: readonly PartOfSpeech[];
+  readonly also?: readonly LexemeId[];
+  readonly except?: readonly LexemeId[];
 }
 /**
  * One default: where `when` holds of a lexeme, it has `gives` unless its entry says otherwise.
@@ -4862,6 +4967,42 @@ export interface StoryLineRead {
   readonly displayed: readonly DisplayedLexeme[];
 }
 /**
+ * The learner chose a track of a course (ADR 0162): the course's path follows it from then on. Nothing else changes: memories, nodes done and mistakes stay. The latest by device time, then id, holds.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "TrackChosen".
+ */
+export interface TrackChosen {
+  readonly type: "track_chosen";
+  readonly id: Uuid16;
+  readonly schema: 2;
+  /**
+   * Random id of the device (installation) that recorded the event.
+   */
+  readonly device: string;
+  /**
+   * Account id, once the learner has one. Absent for events recorded without an account.
+   */
+  readonly user?: string;
+  readonly course: string;
+  /**
+   * The track's id; `main` is the course's main track.
+   */
+  readonly track: string;
+  /**
+   * Device clock at the event, ISO 8601 with offset.
+   */
+  readonly clientTime: string;
+  /**
+   * The learner's local date at the event.
+   */
+  readonly localDate: string;
+  /**
+   * IANA time zone of the device.
+   */
+  readonly tz: string;
+}
+/**
  * A session began: a lesson (one path node), review, mistakes or placement.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
@@ -4869,7 +5010,7 @@ export interface StoryLineRead {
  */
 export interface SessionStartedV1 {
   readonly type: "session_started";
-  readonly id: Uuid16;
+  readonly id: Uuid17;
   readonly schema: 1;
   /**
    * Random id of the device (installation) that recorded the event.
@@ -4919,7 +5060,7 @@ export interface SessionStartedV1 {
  */
 export interface ExercisePresentedV1 {
   readonly type: "exercise_presented";
-  readonly id: Uuid17;
+  readonly id: Uuid18;
   readonly schema: 1;
   /**
    * Random id of the device (installation) that recorded the event.
@@ -5012,7 +5153,7 @@ export interface ExerciseRefV1 {
  */
 export interface AnswerSubmittedV1 {
   readonly type: "answer_submitted";
-  readonly id: Uuid18;
+  readonly id: Uuid19;
   readonly schema: 1;
   /**
    * Random id of the device (installation) that recorded the event.
@@ -5101,7 +5242,7 @@ export interface KcCreditV1 {
  */
 export interface ExerciseSkippedV1 {
   readonly type: "exercise_skipped";
-  readonly id: Uuid19;
+  readonly id: Uuid20;
   readonly schema: 1;
   /**
    * Random id of the device (installation) that recorded the event.
@@ -5146,7 +5287,7 @@ export interface ExerciseSkippedV1 {
  */
 export interface SessionCompletedV1 {
   readonly type: "session_completed";
-  readonly id: Uuid20;
+  readonly id: Uuid21;
   readonly schema: 1;
   /**
    * Random id of the device (installation) that recorded the event.
@@ -5199,7 +5340,7 @@ export interface SessionCompletedV1 {
  */
 export interface OutcomeRevisedV1 {
   readonly type: "outcome_revised";
-  readonly id: Uuid21;
+  readonly id: Uuid22;
   readonly schema: 1;
   /**
    * Random id of the device (installation) that recorded the event.
@@ -5232,7 +5373,7 @@ export interface OutcomeRevisedV1 {
    * IANA time zone of the device.
    */
   readonly tz: string;
-  readonly answer: Uuid22;
+  readonly answer: Uuid23;
   readonly outcome: {
     readonly kind:
       | "CORRECT"
@@ -5269,7 +5410,7 @@ export interface OutcomeRevisedV1 {
  */
 export interface AnswerReportedV1 {
   readonly type: "answer_reported";
-  readonly id: Uuid23;
+  readonly id: Uuid24;
   readonly schema: 1;
   /**
    * Random id of the device (installation) that recorded the event.
@@ -5302,7 +5443,7 @@ export interface AnswerReportedV1 {
    * IANA time zone of the device.
    */
   readonly tz: string;
-  readonly answer: Uuid24;
+  readonly answer: Uuid25;
   readonly exercise: ExerciseRefV1;
   /**
    * The answer as the learner settled it. Personal data.
@@ -5325,7 +5466,7 @@ export interface AnswerReportedV1 {
  */
 export interface ProgressResetV1 {
   readonly type: "progress_reset";
-  readonly id: Uuid25;
+  readonly id: Uuid26;
   readonly schema: 1;
   /**
    * Random id of the device (installation) that recorded the event.
@@ -5345,7 +5486,7 @@ export interface ProgressResetV1 {
    * The bundle's manifest id (sha256).
    */
   readonly bundle: string;
-  readonly session: Uuid26;
+  readonly session: Uuid27;
   /**
    * Device clock at the event, ISO 8601 with offset.
    */
@@ -5367,7 +5508,7 @@ export interface ProgressResetV1 {
  */
 export interface SentenceReportedV1 {
   readonly type: "sentence_reported";
-  readonly id: Uuid27;
+  readonly id: Uuid28;
   readonly schema: 1;
   /**
    * Random id of the device (installation) that recorded the event.
@@ -5387,7 +5528,7 @@ export interface SentenceReportedV1 {
    * The bundle's manifest id (sha256).
    */
   readonly bundle: string;
-  readonly session: Uuid28;
+  readonly session: Uuid29;
   /**
    * Device clock at the event, ISO 8601 with offset.
    */
@@ -5447,7 +5588,7 @@ export interface CorrectionFields4 {
  */
 export interface GoalSetV1 {
   readonly type: "goal_set";
-  readonly id: Uuid29;
+  readonly id: Uuid30;
   readonly schema: 1;
   /**
    * Random id of the device (installation) that recorded the event.

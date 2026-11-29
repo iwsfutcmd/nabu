@@ -112,6 +112,9 @@ declare const styles: {
   readonly timeSegment: string;
   readonly toolsStatus: string;
   readonly track: string;
+  readonly trackBlurb: string;
+  readonly trackChoice: string;
+  readonly trackName: string;
   readonly unit: string;
   readonly unitAdvice: string;
   readonly unitHead: string;

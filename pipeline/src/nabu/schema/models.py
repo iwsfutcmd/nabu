@@ -412,6 +412,10 @@ class BundleManifestUnit(BaseModel):
         frozen=True,
     )
     id: str
+    track: Annotated[
+        str | None,
+        Field(description="The track the unit is on (ADR 0162); absent: the main track."),
+    ] = None
     file: str
     assets: Annotated[
         list[str],
@@ -786,6 +790,50 @@ class Provenance(BaseModel):
     status: Literal["draft", "reviewed", "published"]
     reviewedBy: Annotated[str | None, Field(min_length=1)] = None
     reviewedAt: Annotated[str | None, Field(pattern="^[0-9]{4}-[0-9]{2}-[0-9]{2}$")] = None
+
+
+class TrackNames1(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    track: Annotated[str, Field(description="The track's name: Grammar words first.", min_length=1)]
+    blurb: Annotated[
+        str | None,
+        Field(
+            description="One line on what the track does, shown before the learner chooses it.",
+            min_length=1,
+        ),
+    ] = None
+    provenance: Provenance | None = None
+
+
+type TrackNames = Annotated[
+    dict[LangTag, TrackNames1],
+    Field(
+        description="What the app calls a track and what it says of it, by the language it is written in (a BCP 47 tag; ADR 0109, 0162). Course data, never app messages.",
+        min_length=1,
+        title="TrackNames",
+    ),
+]
+
+
+type TrackKind = Annotated[
+    Literal["closed-first"],
+    Field(
+        description="What a track is checked as (ADR 0162). closed-first: its closed phase (the units before its first `phase: vocabulary` unit) teaches the language's closed lexemes, and every one before its vocabulary phase.",
+        title="TrackKind",
+    ),
+]
+
+
+type UnitPhase = Annotated[
+    Literal["vocabulary"],
+    Field(
+        description="A unit's phase on a closed-first track (ADR 0162): the units before the first `vocabulary` unit are its closed phase.",
+        title="UnitPhase",
+    ),
+]
 
 
 type Slug = Annotated[str, Field(pattern="^[a-z0-9]+([.-][a-z0-9]+)*$", title="Slug")]
@@ -1485,6 +1533,20 @@ type UnmarkedAdditionalPropertyItem = Annotated[str, Field(pattern="^[A-Z0-9][A-
 type UnmarkedAdditionalProperty = Annotated[
     list[UnmarkedAdditionalPropertyItem], Field(min_length=1)
 ]
+
+
+class ClosedClasses(BaseModel):
+    """
+    Which lexemes are closed-class (ADR 0162): those of these parts of speech, every bound lexeme (`realises`), and those named in `also` (copulas, have, modals, light verbs, pronominal adverbs: the owner's choice per language), less those in `except`. A closed-first track teaches them before its vocabulary phase.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    pos: list[PartOfSpeech]
+    also: list[LexemeId] | None = None
+    except_: Annotated[list[LexemeId] | None, Field(alias="except")] = None
 
 
 type PrincipalPartsAdditionalProperty1 = Annotated[list[UdFeatures], Field(min_length=1)]
@@ -4235,6 +4297,21 @@ class BundleTag3(BaseModel):
     variety: LangTag
 
 
+class BundleTrack(BaseModel):
+    """
+    A track (ADR 0162): its id, kind and names, and its units' ids in path order.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    id: str
+    kind: TrackKind
+    names: TrackNames
+    units: Annotated[list[str], Field(min_length=1)]
+
+
 class BundleAudioItem(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
@@ -5200,6 +5277,58 @@ class SentenceReported(BaseModel):
         str | None,
         Field(description="Optional words from the learner. Personal data.", max_length=1000),
     ] = None
+
+
+class TrackChosen(BaseModel):
+    """
+    The learner chose a track of a course (ADR 0162): the course's path follows it from then on. Nothing else changes: memories, nodes done and mistakes stay. The latest by device time, then id, holds.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    type: Literal["track_chosen"]
+    id: Annotated[
+        Uuid, Field(description="UUIDv7, generated on the device. Uploads are idempotent on it.")
+    ]
+    schema_: Annotated[Literal[2], Field(alias="schema")]
+    device: Annotated[
+        str,
+        Field(
+            description="Random id of the device (installation) that recorded the event.",
+            min_length=1,
+        ),
+    ]
+    user: Annotated[
+        str | None,
+        Field(
+            description="Account id, once the learner has one. Absent for events recorded without an account.",
+            min_length=1,
+        ),
+    ] = None
+    course: Annotated[str, Field(pattern="^[a-z0-9]+([.-][a-z0-9]+)*$")]
+    track: Annotated[
+        str,
+        Field(
+            description="The track's id; `main` is the course's main track.",
+            pattern="^[a-z0-9]+([.-][a-z0-9]+)*$",
+        ),
+    ]
+    clientTime: Annotated[
+        str,
+        Field(
+            description="Device clock at the event, ISO 8601 with offset.",
+            pattern="^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$",
+        ),
+    ]
+    localDate: Annotated[
+        str,
+        Field(
+            description="The learner's local date at the event.", pattern="^\\d{4}-\\d{2}-\\d{2}$"
+        ),
+    ]
+    tz: Annotated[str, Field(description="IANA time zone of the device.", min_length=1)]
 
 
 class GoalSet(BaseModel):
@@ -6275,9 +6404,9 @@ class BundleManifest(BaseModel):
         frozen=True,
     )
     formatVersion: Annotated[
-        Literal[8],
+        Literal[9],
         Field(
-            description="8: 7 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, and a base names the zeros no one can hear there (a token's `silent`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated."
+            description="9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated."
         ),
     ]
     id: Annotated[
@@ -6354,9 +6483,15 @@ class BundleManifest(BaseModel):
     units: Annotated[
         list[BundleManifestUnit],
         Field(
-            description="The units in path order. Each is a download unit for offline use (gameplan §16 Phase 10): its JSON is part of the course, which every device keeps, and `assets` are the media (audio and images) its items use, downloaded per unit."
+            description="Every track's units, the main track's first, each track's in its path order (ADR 0162: a unit's `track`). Each is a download unit for offline use (gameplan §16 Phase 10): its JSON is part of the course, which every device keeps, and `assets` are the media (audio and images) its items use, downloaded per unit."
         ),
     ]
+    tracks: Annotated[
+        list[BundleTrack] | None,
+        Field(
+            description="The course's other tracks (ADR 0162), in the course source's order; absent where it has none. The main track (`main`) is the units with no `track`."
+        ),
+    ] = None
     licenses: Annotated[
         dict[str, int], Field(description="SPDX expression → number of content items.")
     ]
@@ -6498,7 +6633,8 @@ type LearnerEvent = Annotated[
     | ProgressReset
     | SentenceReported
     | GoalSet
-    | StoryLineRead,
+    | StoryLineRead
+    | TrackChosen,
     Field(
         description="A learner event of schema 2 (docs/migration-design.md, deliverable 1): credit is per part and skill, a miss carries its labels, what was shown is logged, and an event of schema 1 (learner-event.v1.schema.json) is upgraded to it once.",
         title="LearnerEvent",
@@ -7272,6 +7408,13 @@ class LanguageDeclaration(BaseModel):
             min_length=1,
         ),
     ] = None
+    closed: Annotated[
+        ClosedClasses | None,
+        Field(
+            description="Which lexemes are closed-class (ADR 0162): those of these parts of speech, every bound lexeme (`realises`), and those named in `also` (copulas, have, modals, light verbs, pronominal adverbs: the owner's choice per language), less those in `except`. A closed-first track teaches them before its vocabulary phase.",
+            title="ClosedClasses",
+        ),
+    ] = None
     principalParts: Annotated[
         dict[PartOfSpeech, PrincipalPartsAdditionalProperty1] | None,
         Field(
@@ -7579,6 +7722,7 @@ class UnitSource(BaseModel):
         ),
     ] = None
     cefr: Cefr | None = None
+    phase: UnitPhase | None = None
     nodes: Annotated[list[PathNodeSource], Field(min_length=1)]
     sentences: list[SentenceSource]
     stories: Annotated[
@@ -7610,12 +7754,32 @@ class BundleUnit(BaseModel):
     )
     id: str
     cefr: str | None = None
+    track: Annotated[
+        str | None,
+        Field(description="The track the unit is on (ADR 0162); absent: the main track."),
+    ] = None
+    phase: UnitPhase | None = None
     title: dict[str, TaggedText] | None = None
     graphemes: list[BundleGrapheme] | None = None
     nodes: list[BundleNode]
     sentences: list[BundleSentence]
     stories: list[BundleStory] | None = None
     scenarios: list[BundleScenario] | None = None
+
+
+class TrackSource(BaseModel):
+    """
+    A track (ADR 0162): its id (never `main`, the main track's), what it is checked as, its names, and its units in path order.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    id: Slug
+    kind: TrackKind
+    names: TrackNames
+    units: Annotated[list[str | UnitSource], Field(min_length=1)]
 
 
 class CourseSource(BaseModel):
@@ -7684,7 +7848,17 @@ class CourseSource(BaseModel):
             ge=1,
         ),
     ] = None
-    units: Annotated[list[str | UnitSource], Field(min_length=1)]
+    units: Annotated[
+        list[str | UnitSource],
+        Field(description="The main track's units, in path order.", min_length=1),
+    ]
+    tracks: Annotated[
+        list[TrackSource] | None,
+        Field(
+            description="Other paths through the course (ADR 0162), each of units of its own, in its order. Every unit is on one track: the main track's are `units`. The tracks share the course's lexicon, profiles, voices and audio, and the learner's state.",
+            min_length=1,
+        ),
+    ] = None
     drills: list[DrillSpec] | None = None
     audio: CourseAudio | None = None
     vocalization: Annotated[
