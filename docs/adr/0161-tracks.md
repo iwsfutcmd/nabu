@@ -17,6 +17,7 @@
   - the language's whole closed inventory, not only what the course uses;
   - one course first, and that course fa;
   - "this track should have entirely new lessons", going on to vocabulary lessons of its own, with all new sentences;
+  - no stories in the closed-class phase;
   - the host words "new, chosen for the forms";
   - light verbs, pronominal adverbs, every numeral, and have, want, can, must count with the closed classes.
 
@@ -98,7 +99,9 @@ is known on both.
    docs/rules/fa-closed.md gives each lexeme its class and its page. New lexemes get lexical forms and pass the token
    check like the others (Rules notes). Every unit, sentence and story is an LLM draft for the owner (`llm:`
    provenance, status draft). In about this order:
-   1. **The closed phase.**
+   1. **The closed phase.** Lessons only, with no stories (the owner, 2026-11-29): with few nouns to say things with,
+      a story would need open words the phase leaves out. Its units' paths are lessons, and the stories start in the
+      vocabulary phase.
       1. personal pronouns and the copula (من … ایشان, آنها; -am … -and; است, هست, نیست); این, آن; the ezafe;
       2. the noun's closed morphology: -hā, -ān, the indefinite -i, یک, را; the possessive clitics (all six) beside the
          ezafe + pronoun; خود, همدیگر;
@@ -121,7 +124,7 @@ is known on both.
       Each appears in `track.open-lexeme`.
    3. **The vocabulary phase.** These are units of the track's own, marked `phase: vocabulary`, by topic, as the main
       track's are. Their sentences are new; they may use every closed lexeme from the first unit, so each sentence's
-      new parts are open words. They follow ADR 0085 and ADR 0075 (every person exercised) like any other unit.
+      new parts are open words. Each has its story, as the main track's units do. They follow ADR 0085 and ADR 0075 (every person exercised) like any other unit.
 
    fa's clips come from its Piper voice (ADR 0065), as before.
 9. **Tests.** The simulation (test/simulation.test.ts) and the planner's golden files run per track of every course that
