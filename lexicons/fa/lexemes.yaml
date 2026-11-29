@@ -218,6 +218,16 @@ lexemes:
   notes: {en: "باران می\u200cآید: it's raining (literally 'rain comes')."}
   form: باران
   spelled: {fa-Arab/standard: [باران]}
+- id: lexeme:baraye
+  pos: ADP
+  gloss:
+    en: for
+  notes:
+    en: برای تو, for you (Yousef 2018 p. 133).
+  form: بَرای
+  spelled:
+    fa-Arab/standard:
+    - برای
 - id: lexeme:barf
   pos: NOUN
   gloss: {en: snow}
@@ -252,6 +262,26 @@ lexemes:
   notes: {en: Plain steamed rice is چلو (chelow); rice cooked with other ingredients is پلو (polow).}
   form: بِرِنج
   spelled: {fa-Arab/standard: [برنج]}
+- id: lexeme:beyn
+  pos: ADP
+  gloss:
+    en: 'between; among (with the ezafe: بینِ)'
+  notes:
+    en: "بینِ نامه\u200cها, among the letters."
+  form: بِین
+  spelled:
+    fa-Arab/standard:
+    - بین
+- id: lexeme:bi
+  pos: ADP
+  gloss:
+    en: without
+  notes:
+    en: بی کلید, without a key (Yousef 2018 p. 134; بدونِ is its synonym).
+  form: بی
+  spelled:
+    fa-Arab/standard:
+    - بی
 - id: lexeme:bist
   pos: NUM
   feats: {NumType: Card}
@@ -405,12 +435,47 @@ lexemes:
   image: {file: ../../courses/images/student.svg, license: CC0-1.0, provenance: {author: 'llm:claude@db6a47561192', status: draft}, source: Drawn for Nabu (courses/images)}
   form: دانِشجو
   spelled: {fa-Arab/standard: [دانشجو]}
+- id: lexeme:danestan
+  pos: VERB
+  gloss:
+    en: to know (a fact; present stem دان-)
+  notes:
+    en: 'Yousef 2018 p. 205: dān.'
+  form: دانِستَن
+  spelled:
+    fa-Arab/standard:
+    - دانستن
+  forms:
+  - feats:
+      Tense: Pres
+    form: دان
+    status: listed
+    statement:
+      author: llm:claude@fa-closed-first-v1
+      status: draft
+  allomorphs:
+  - spelled:
+      fa-Arab/standard:
+      - دان
+  - spelled:
+      fa-Arab/standard:
+      - دانست
 - id: lexeme:dar
   pos: ADP
   gloss: {en: in; at}
   notes: {en: 'Everyday speech uses توی or تو (tu): توی آشپزخانه, in the kitchen.'}
   form: دَر
   spelled: {fa-Arab/standard: [در]}
+- id: lexeme:darbare
+  pos: ADP
+  gloss:
+    en: 'about, concerning (with the ezafe: دربارهٔ)'
+  notes:
+    en: دربارهٔ نسرین, about Nasrin (Yousef 2018 p. 135).
+  form: "دَربارِه\u06df"
+  spelled:
+    fa-Arab/standard:
+    - درباره
 - id: lexeme:dars
   pos: NOUN
   gloss: {en: lesson; studies}
@@ -622,6 +687,31 @@ lexemes:
   gloss: {en: price}
   form: قِیمَت
   spelled: {fa-Arab/standard: [قیمت]}
+- id: lexeme:goftan
+  pos: VERB
+  gloss:
+    en: to say; to tell (present stem گو-, گوی-)
+  notes:
+    en: "به کسی گفتن, to tell someone; Yousef 2018 p. 211: gu (می\u200cگویم)."
+  form: گُفتَن
+  spelled:
+    fa-Arab/standard:
+    - گفتن
+  forms:
+  - feats:
+      Tense: Pres
+    form: گو
+    status: listed
+    statement:
+      author: llm:claude@fa-closed-first-v1
+      status: draft
+  allomorphs:
+  - spelled:
+      fa-Arab/standard:
+      - گو
+  - spelled:
+      fa-Arab/standard:
+      - گفت
 - id: lexeme:gozashtan
   pos: VERB
   citation: {Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}  # its lemma is its 3sg past (گذشت), as the course teaches it: خوش گذشت
@@ -787,16 +877,44 @@ lexemes:
   gloss: {en: station; stop}
   form: ایستگاه
   spelled: {fa-Arab/standard: [ایستگاه]}
+- id: lexeme:jabe
+  pos: NOUN
+  gloss:
+    en: box
+  form: "جَعبِه\u06df"
+  spelled:
+    fa-Arab/standard:
+    - جعبه
 - id: lexeme:jadid
   pos: ADJ
   gloss: {en: new}
   form: جَدید
   spelled: {fa-Arab/standard: [جدید]}
+- id: lexeme:jelo
+  pos: ADP
+  gloss:
+    en: 'in front of (with the ezafe: جلوی)'
+  notes:
+    en: 'جلوی جعبه, in front of the box (Yousef 2018 p. 135: jelow-e).'
+  form: جِلُو
+  spelled:
+    fa-Arab/standard:
+    - جلو
 - id: lexeme:jome
   pos: PROPN
   gloss: {en: Friday}
   form: "جُمعِه\u06df"
   spelled: {fa-Arab/standard: [جمعه]}
+- id: lexeme:joz
+  pos: ADP
+  gloss:
+    en: except; but
+  notes:
+    en: همه جز کاوه, everyone but Kaveh (Yousef 2018 p. 134).
+  form: جُز
+  spelled:
+    fa-Arab/standard:
+    - جز
 - id: lexeme:kabab
   pos: NOUN
   gloss: {en: kebab}
@@ -864,6 +982,18 @@ lexemes:
   image: {file: ../../courses/images/book.svg, license: CC0-1.0, provenance: {author: 'llm:claude@3b5a77ff7369', status: draft}, source: Drawn for Nabu (courses/images)}
   form: کِتاب
   spelled: {fa-Arab/standard: [کتاب]}
+- id: lexeme:key
+  pos: ADV
+  feats:
+    PronType: Int
+  gloss:
+    en: when
+  notes:
+    en: 'Spelled as کی "who": کِی, key (Yousef 2018 p. 70).'
+  form: کِی
+  spelled:
+    fa-Arab/standard:
+    - کی
 - id: lexeme:khabidan
   pos: VERB
   gloss: {en: to sleep; to go to bed (present stem خواب-)}
@@ -1130,6 +1260,16 @@ lexemes:
   gloss: {en: kind}
   form: مِهرَبان
   spelled: {fa-Arab/standard: [مهربان]}
+- id: lexeme:mesl
+  pos: ADP
+  gloss:
+    en: 'like (with the ezafe: مثلِ)'
+  notes:
+    en: مثلِ تو, like you (Yousef 2018 p. 136).
+  form: مِثل
+  spelled:
+    fa-Arab/standard:
+    - مثل
 - id: lexeme:metro
   pos: NOUN
   gloss: {en: metro; subway}
@@ -1225,6 +1365,31 @@ lexemes:
   allomorphs:
   - {form: نِ, before: {startsIn: "می\u200c"}, spelled: {fa-Arab/standard: [ن]}}
   - {form: نَ, spelled: {fa-Arab/standard: [ن]}}
+- id: lexeme:neveshtan
+  pos: VERB
+  gloss:
+    en: to write (present stem نویس-)
+  notes:
+    en: 'Yousef 2018 p. 213: nevis.'
+  form: نِوِشتَن
+  spelled:
+    fa-Arab/standard:
+    - نوشتن
+  forms:
+  - feats:
+      Tense: Pres
+    form: نِویس
+    status: listed
+    statement:
+      author: llm:claude@fa-closed-first-v1
+      status: draft
+  allomorphs:
+  - spelled:
+      fa-Arab/standard:
+      - نویس
+  - spelled:
+      fa-Arab/standard:
+      - نوشت
 - id: lexeme:nim
   pos: NUM
   feats: {NumType: Card}
@@ -1330,6 +1495,16 @@ lexemes:
   gloss: {en: shirt; dress}
   form: پیراهَن
   spelled: {fa-Arab/standard: [پیراهن]}
+- id: lexeme:pish
+  pos: ADP
+  gloss:
+    en: 'with, at the place of (a person; with the ezafe: پیشِ)'
+  notes:
+    en: 'پیشِ نسرین, at Nasrin''s, with Nasrin (Yousef 2018 p. 134: like French chez).'
+  form: پیش
+  spelled:
+    fa-Arab/standard:
+    - پیش
 - id: lexeme:piyade
   pos: ADV
   gloss: {en: on foot}
@@ -1361,6 +1536,16 @@ lexemes:
   gloss: {en: orange}
   form: پُرتِقال
   spelled: {fa-Arab/standard: [پرتقال]}
+- id: lexeme:posht
+  pos: ADP
+  gloss:
+    en: 'behind (with the ezafe: پشتِ)'
+  notes:
+    en: پشتِ جعبه, behind the box (Yousef 2018 p. 134).
+  form: پُشت
+  spelled:
+    fa-Arab/standard:
+    - پشت
 - id: lexeme:poss-1pl
   pos: PRON
   feats:
@@ -1481,6 +1666,23 @@ lexemes:
   notes: {en: "A Persian verb shows its tense by its stem (Yousef 2018 p. 158-159): خور in می\u200cخورم, خورد in خوردم. The present is a zero that chooses the present stem; the person ending comes after it."}
   allomorphs:
   - {form: ""}  # REVIEW: the tense is the stem's (Yousef p. 158)
+- id: lexeme:pursidan
+  pos: VERB
+  gloss:
+    en: to ask (present stem پرس-)
+  notes:
+    en: 'از کسی پرسیدن, to ask someone (Yousef 2018 p. 159: a regular -idan verb).'
+  form: پُرسیدَن
+  spelled:
+    fa-Arab/standard:
+    - پرسیدن
+  allomorphs:
+  - spelled:
+      fa-Arab/standard:
+      - پرس
+  - spelled:
+      fa-Arab/standard:
+      - پرسید
 - id: lexeme:ra
   pos: PART
   gloss: {en: 'را: marks a definite object'}

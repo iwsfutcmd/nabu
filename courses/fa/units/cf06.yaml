@@ -1,0 +1,441 @@
+# Persian (fa), the closed-first track (ADR 0162), unit 6: the present (mi- + present stem + person ending), its six
+# endings, the negative ne-mi-, را for a definite object, به, چه, کی "when" and الان (Yousef 2018 sections 12.2 and
+# 3.4.3, pp. 224-227, 40-43). New host verbs, one of each kind of present stem: پرسیدن (regular -idan), نوشتن
+# (نویس), گفتن (گو, with its glide) and دانستن (دان).
+# Written by the track's generator (library: nabu/notes/fa/generator); drafted by an LLM: every sentence awaits review.
+id: cf06
+title:
+  en: 'I write, you know: the present'
+cefr: A1
+nodes:
+- id: fa.cf06.write
+  kind: lesson
+  introduces:
+  - lexeme:mi
+  - lexeme:neveshtan
+  - lexeme:3sg
+- id: fa.cf06.know
+  kind: lesson
+  introduces:
+  - lexeme:danestan
+- id: fa.cf06.the-letter
+  kind: lesson
+  introduces:
+  - lexeme:ra
+  - lexeme:che
+  - lexeme:goftan
+- id: fa.cf06.tell
+  kind: lesson
+  introduces:
+  - lexeme:be
+  - lexeme:pursidan
+- id: fa.cf06.when
+  kind: lesson
+  introduces:
+  - lexeme:key
+  - lexeme:alan
+sentences:
+- id: s.cf06.1
+  node: fa.cf06.write
+  forms:
+    fa-Arab/standard:
+      text: "من نامه می\u200cنویسم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: "می\u200cنویسم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: neveshtan, surface: نویس, base: true}, {lexeme: pres}, {
+              lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-nevisam}}]
+      reverse: "[من] نامه می\u200cنویسم"
+  translations:
+    en: |-
+      I am writing a letter.
+      I write a letter.
+      I'm writing a letter.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf06.2
+  node: fa.cf06.write
+  forms:
+    fa-Arab/standard:
+      text: "تو نامه می\u200cنویسی؟"
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: "می\u200cنویسی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: neveshtan, surface: نویس, base: true}, {lexeme: pres}, {lexeme: 2sg,
+              surface: ی}], readings: {persian-transcription: mí-nevisi}}]
+      reverse: "[تو] نامه می\u200cنویسی\n[شما] نامه می\u200cنویسید"
+  translations:
+    en: |-
+      Are you writing a letter?
+      Do you write letters?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf06.3
+  node: fa.cf06.write
+  forms:
+    fa-Arab/standard:
+      text: "کاوه نامه می\u200cنویسد."
+      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: "می\u200cنویسد", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: neveshtan, surface: نویس, base: true}, {lexeme: pres},
+            {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-nevisad}}]
+      reverse: "کاوه نامه می\u200cنویسد"
+  translations:
+    en: |-
+      Kaveh is writing a letter.
+      Kaveh writes a letter.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf06.4
+  node: fa.cf06.write
+  forms:
+    fa-Arab/standard:
+      text: "ما نامه\u200cها می\u200cنویسیم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: "نامه\u200cها", lexemes: [{lexeme: name, surface: "نامه\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: nāme-hā}}, {surface: "می\u200cنویسیم", lexemes: [{lexeme: mi, surface: "می\u200c"},
+            {lexeme: neveshtan, surface: نویس, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-nevisim}}]
+      reverse: "[ما] نامه\u200cها می\u200cنویسیم"
+  translations:
+    en: |-
+      We are writing letters.
+      We write letters.
+      We're writing letters.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf06.5
+  node: fa.cf06.write
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها نامه می\u200cنویسند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: "می\u200cنویسند", lexemes: [{lexeme: mi, surface: "می\u200c"},
+            {lexeme: neveshtan, surface: نویس, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: mí-nevisand}}]
+      reverse: "آن\u200cها نامه می\u200cنویسند\nایشان نامه می\u200cنویسند"
+  translations:
+    en: |-
+      They are writing a letter.
+      They write a letter.
+      They're writing a letter.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf06.6
+  node: fa.cf06.know
+  forms:
+    fa-Arab/standard:
+      text: "من می\u200cدانم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: "می\u200cدانم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: danestan, surface: دان, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-dānam}}]
+      reverse: "[من] می\u200cدانم"
+  translations:
+    en: I know.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf06.7
+  node: fa.cf06.know
+  forms:
+    fa-Arab/standard:
+      text: "شما می\u200cدانید؟"
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: "می\u200cدانید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: danestan, surface: دان, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-dānid}}]
+      reverse: "[شما] می\u200cدانید\n[تو] می\u200cدانی"
+  translations:
+    en: Do you know?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf06.8
+  node: fa.cf06.know
+  forms:
+    fa-Arab/standard:
+      text: "نسرین می\u200cداند."
+      tokens: [{surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: "می\u200cداند", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: danestan, surface: دان, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-dānad}}]
+      reverse: "نسرین می\u200cداند"
+  translations:
+    en: Nasrin knows.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf06.9
+  node: fa.cf06.know
+  forms:
+    fa-Arab/standard:
+      text: "من نمی\u200cدانم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: "نمی\u200cدانم", lexemes: [{lexeme: neg, surface: ن}, {lexeme: mi, surface: "می\u200c"}, {lexeme: danestan, surface: دان, base: true}, {lexeme: pres}, {lexeme: 1sg,
+              surface: م}], readings: {persian-transcription: né-mi-dānam}}]
+      reverse: "[من] نمی\u200cدانم"
+  translations:
+    en: |-
+      I don't know.
+      I do not know.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf06.10
+  node: fa.cf06.know
+  forms:
+    fa-Arab/standard:
+      text: "کاوه نامه نمی\u200cنویسد."
+      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: "نمی\u200cنویسد", lexemes: [{lexeme: neg, surface: ن}, {lexeme: mi, surface: "می\u200c"}, {lexeme: neveshtan, surface: نویس,
+              base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: né-mi-nevisad}}]
+      reverse: "کاوه نامه نمی\u200cنویسد"
+  translations:
+    en: |-
+      Kaveh doesn't write letters.
+      Kaveh isn't writing a letter.
+      Kaveh does not write a letter.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf06.11
+  node: fa.cf06.know
+  forms:
+    fa-Arab/standard:
+      text: "ما نمی\u200cدانیم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: "نمی\u200cدانیم", lexemes: [{lexeme: neg, surface: ن}, {lexeme: mi, surface: "می\u200c"}, {lexeme: danestan, surface: دان, base: true}, {lexeme: pres}, {lexeme: 1pl,
+              surface: یم}], readings: {persian-transcription: né-mi-dānim}}]
+      reverse: "[ما] نمی\u200cدانیم"
+  translations:
+    en: |-
+      We don't know.
+      We do not know.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf06.12
+  node: fa.cf06.the-letter
+  forms:
+    fa-Arab/standard:
+      text: "من نامه را می\u200cنویسم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: "می\u200cنویسم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: neveshtan, surface: نویس, base: true},
+            {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-nevisam}}]
+      reverse: "[من] نامه را می\u200cنویسم"
+  translations:
+    en: |-
+      I am writing the letter.
+      I'm writing the letter.
+      I write the letter.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf06.13
+  node: fa.cf06.the-letter
+  forms:
+    fa-Arab/standard:
+      text: "کاوه نامه\u200cاش را می\u200cنویسد."
+      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: "نامه\u200cاش", lexemes: [{lexeme: name, surface: "نامه\u200c", base: true}, {lexeme: poss-3sg, surface: اش}], readings: {persian-transcription: nāme-aš}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: "می\u200cنویسد",
+          lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: neveshtan, surface: نویس, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-nevisad}}]
+      reverse: "کاوه نامه\u200cاش را می\u200cنویسد\nکاوه نامهٔ خودش را می\u200cنویسد"
+  translations:
+    en: |-
+      Kaveh is writing his letter.
+      Kaveh writes his letter.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf06.14
+  node: fa.cf06.the-letter
+  forms:
+    fa-Arab/standard:
+      text: "چه می\u200cنویسی؟"
+      tokens: [{surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: "می\u200cنویسی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: neveshtan, surface: نویس, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-nevisi}}]
+      reverse: "چه می\u200cنویسی\nچه می\u200cنویسید"
+  translations:
+    en: |-
+      What are you writing?
+      What do you write?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf06.15
+  node: fa.cf06.the-letter
+  forms:
+    fa-Arab/standard:
+      text: "چه می\u200cگویید؟"
+      tokens: [{surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: "می\u200cگویید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: goftan, surface: گوی, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-guyid}}]
+      reverse: "چه می\u200cگویید\nچه می\u200cگویی"
+  translations:
+    en: |-
+      What are you saying?
+      What do you say?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf06.16
+  node: fa.cf06.the-letter
+  forms:
+    fa-Arab/standard:
+      text: "نسرین چه می\u200cگوید؟"
+      tokens: [{surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: "می\u200cگوید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: goftan, surface: گوی, base: true}, {lexeme: pres}, {lexeme: 3sg,
+              surface: د}], readings: {persian-transcription: mí-guyad}}]
+      reverse: "نسرین چه می\u200cگوید"
+  translations:
+    en: |-
+      What is Nasrin saying?
+      What does Nasrin say?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf06.17
+  node: fa.cf06.the-letter
+  forms:
+    fa-Arab/standard:
+      text: "من این را نمی\u200cدانم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: "نمی\u200cدانم", lexemes: [{lexeme: neg, surface: ن}, {lexeme: mi, surface: "می\u200c"}, {lexeme: danestan,
+              surface: دان, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: né-mi-dānam}}]
+      reverse: "[من] این را نمی\u200cدانم"
+  translations:
+    en: |-
+      I don't know this.
+      I don't know that.
+      I do not know this.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf06.18
+  node: fa.cf06.tell
+  forms:
+    fa-Arab/standard:
+      text: "من به کاوه می\u200cگویم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: "می\u200cگویم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: goftan, surface: گوی, base: true},
+            {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-guyam}}]
+      reverse: "[من] به کاوه می\u200cگویم"
+  translations:
+    en: |-
+      I'll tell Kaveh.
+      I am telling Kaveh.
+      I tell Kaveh.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf06.19
+  node: fa.cf06.tell
+  forms:
+    fa-Arab/standard:
+      text: "نسرین به ما می\u200cگوید."
+      tokens: [{surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: "می\u200cگوید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: goftan, surface: گوی, base: true},
+            {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-guyad}}]
+      reverse: "نسرین به ما می\u200cگوید"
+  translations:
+    en: |-
+      Nasrin tells us.
+      Nasrin is telling us.
+      Nasrin will tell us.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf06.20
+  node: fa.cf06.tell
+  forms:
+    fa-Arab/standard:
+      text: "من از کاوه می\u200cپرسم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: از, lexeme: az, readings: {persian-transcription: az}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: "می\u200cپرسم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: pursidan, surface: پرس, base: true},
+            {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-porsam}}]
+      reverse: "[من] از کاوه می\u200cپرسم"
+  translations:
+    en: |-
+      I'll ask Kaveh.
+      I am asking Kaveh.
+      I ask Kaveh.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf06.21
+  node: fa.cf06.tell
+  forms:
+    fa-Arab/standard:
+      text: "چرا از او نمی\u200cپرسی؟"
+      tokens: [{surface: چرا, lexeme: chera, readings: {persian-transcription: čerā}}, {surface: از, lexeme: az, readings: {persian-transcription: az}}, {surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: "نمی\u200cپرسی", lexemes: [{lexeme: neg, surface: ن}, {lexeme: mi, surface: "می\u200c"}, {lexeme: pursidan,
+              surface: پرس, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: né-mi-porsi}}]
+      reverse: "چرا از او نمی\u200cپرسی\nچرا از او نمی\u200cپرسید"
+  translations:
+    en: |-
+      Why don't you ask him?
+      Why don't you ask her?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf06.22
+  node: fa.cf06.tell
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها از نسرین می\u200cپرسند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: از, lexeme: az, readings: {persian-transcription: az}}, {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: "می\u200cپرسند", lexemes: [
+            {lexeme: mi, surface: "می\u200c"}, {lexeme: pursidan, surface: پرس, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: mí-porsand}}]
+      reverse: "آن\u200cها از نسرین می\u200cپرسند\nایشان از نسرین می\u200cپرسند"
+  translations:
+    en: |-
+      They are asking Nasrin.
+      They ask Nasrin.
+      They're asking Nasrin.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf06.23
+  node: fa.cf06.when
+  forms:
+    fa-Arab/standard:
+      text: "کی نامه می\u200cنویسی؟"
+      tokens: [{surface: کی, lexeme: key, vocalized: کِی, readings: {persian-transcription: key}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: "می\u200cنویسی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: neveshtan, surface: نویس, base: true}, {
+              lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-nevisi}}]
+      reverse: "کی نامه می\u200cنویسی\nکی نامه می\u200cنویسید"
+  translations:
+    en: |-
+      When are you writing the letter?
+      When do you write the letter?
+      When will you write the letter?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf06.24
+  node: fa.cf06.when
+  forms:
+    fa-Arab/standard:
+      text: "الان نامه می\u200cنویسم."
+      tokens: [{surface: الان, lexeme: alan, readings: {persian-transcription: alān}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: "می\u200cنویسم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: neveshtan, surface: نویس, base: true}, {lexeme: pres},
+            {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-nevisam}}]
+      reverse: "الان نامه می\u200cنویسم\nمن الان نامه می\u200cنویسم"
+  translations:
+    en: |-
+      I am writing a letter now.
+      I'm writing a letter now.
+      Now I am writing a letter.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf06.25
+  node: fa.cf06.when
+  forms:
+    fa-Arab/standard:
+      text: "شما کی به او می\u200cگویید؟"
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: کی, lexeme: key, vocalized: کِی, readings: {persian-transcription: key}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: "می\u200cگویید", lexemes: [{lexeme: mi, surface: "می\u200c"},
+            {lexeme: goftan, surface: گوی, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-guyid}}]
+      reverse: "[شما] کی به او می\u200cگویید\n[تو] کی به او می\u200cگویی"
+  translations:
+    en: |-
+      When are you telling him?
+      When are you telling her?
+      When will you tell him?
+      When will you tell her?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf06.26
+  node: fa.cf06.when
+  forms:
+    fa-Arab/standard:
+      text: "الان می\u200cدانم."
+      tokens: [{surface: الان, lexeme: alan, readings: {persian-transcription: alān}}, {surface: "می\u200cدانم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: danestan, surface: دان, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-dānam}}]
+      reverse: "الان می\u200cدانم"
+  translations:
+    en: |-
+      Now I know.
+      I know now.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf06.27
+  node: fa.cf06.when
+  forms:
+    fa-Arab/standard:
+      text: "کی می\u200cداند؟"
+      tokens: [{surface: کی, lexeme: ki, vocalized: کی, readings: {persian-transcription: ki}}, {surface: "می\u200cداند", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: danestan, surface: دان, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-dānad}}]
+      reverse: "کی می\u200cداند"
+  translations:
+    en: Who knows?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft

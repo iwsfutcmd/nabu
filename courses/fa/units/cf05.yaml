@@ -1,0 +1,397 @@
+# Persian (fa), the closed-first track (ADR 0162), unit 5: the prepositions در, روی, زیرِ, کنارِ, پشتِ, جلوی,
+# نزدیکِ, بینِ, از, تا, با, بی, برای, پیشِ, مثلِ, دربارهٔ and جز, with nouns and pronouns (Yousef 2018 section
+# 9.1, pp. 132-137). New host: جعبه. به waits for the verbs (unit 6).
+# Written by the track's generator (library: nabu/notes/fa/generator); drafted by an LLM: every sentence awaits review.
+id: cf05
+title:
+  en: 'In the box, behind the box: prepositions'
+cefr: A1
+nodes:
+- id: fa.cf05.in
+  kind: lesson
+  introduces:
+  - lexeme:dar
+  - lexeme:jabe
+  - lexeme:ruye
+  - lexeme:zir
+  - lexeme:kenar
+- id: fa.cf05.behind
+  kind: lesson
+  introduces:
+  - lexeme:posht
+  - lexeme:jelo
+  - lexeme:nazdik
+  - lexeme:beyn
+- id: fa.cf05.from
+  kind: lesson
+  introduces:
+  - lexeme:az
+  - lexeme:ba
+  - lexeme:bi
+  - lexeme:ta
+- id: fa.cf05.for
+  kind: lesson
+  introduces:
+  - lexeme:baraye
+  - lexeme:pish
+- id: fa.cf05.like
+  kind: lesson
+  introduces:
+  - lexeme:mesl
+  - lexeme:darbare
+  - lexeme:joz
+sentences:
+- id: s.cf05.1
+  node: fa.cf05.in
+  forms:
+    fa-Arab/standard:
+      text: نامه در جعبه است.
+      tokens: [{surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: جعبه, lexeme: jabe, readings: {persian-transcription: jaʿbe}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: نامه در جعبه است
+  translations:
+    en: |-
+      The letter is in the box.
+      The letter's in the box.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf05.2
+  node: fa.cf05.in
+  forms:
+    fa-Arab/standard:
+      text: کلید روی جعبه است.
+      tokens: [{surface: کلید, lexeme: kelid, readings: {persian-transcription: kelid}}, {surface: روی, lexeme: ruye, readings: {persian-transcription: ru-ye}}, {surface: جعبه, lexeme: jabe, readings: {persian-transcription: jaʿbe}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: کلید روی جعبه است
+  translations:
+    en: |-
+      The key is on the box.
+      The key's on the box.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf05.3
+  node: fa.cf05.in
+  forms:
+    fa-Arab/standard:
+      text: "کلید\u200cها زیرِ جعبه هستند."
+      tokens: [{surface: "کلید\u200cها", lexemes: [{lexeme: kelid, surface: "کلید\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: kelid-hā}}, {surface: زیرِ, lexemes: [{lexeme: zir, surface: زیرِ, base: true}, {lexeme: ezafe,
+              surface: ''}], readings: {persian-transcription: zir-e}}, {surface: جعبه, lexeme: jabe, readings: {persian-transcription: jaʿbe}}, {surface: هستند, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
+      reverse: "کلید\u200cها زیرِ جعبه هستند\nکلید\u200cها زیرِ جعبه است"
+  translations:
+    en: The keys are under the box.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf05.4
+  node: fa.cf05.in
+  forms:
+    fa-Arab/standard:
+      text: "جعبه کنارِ نامه\u200cها است."
+      tokens: [{surface: جعبه, lexeme: jabe, readings: {persian-transcription: jaʿbe}}, {surface: کنارِ, lexemes: [{lexeme: kenar, surface: کنارِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: kenār-e}}, {surface: "نامه\u200cها", lexemes: [{lexeme: name, surface: "نامه\u200c",
+              base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: nāme-hā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: "جعبه کنارِ نامه\u200cها است"
+  translations:
+    en: |-
+      The box is next to the letters.
+      The box is beside the letters.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf05.5
+  node: fa.cf05.in
+  forms:
+    fa-Arab/standard:
+      text: "نامه\u200cام در جعبه نیست."
+      tokens: [{surface: "نامه\u200cام", lexemes: [{lexeme: name, surface: "نامه\u200c", base: true}, {lexeme: poss-1sg, surface: ام}], readings: {persian-transcription: nāme-am}}, {surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: جعبه, lexeme: jabe, readings: {persian-transcription: jaʿbe}}, {surface: نیست,
+          lexemes: [{lexeme: neg}, {lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: nist}}]
+      reverse: "نامه\u200cام در جعبه نیست\nنامهٔ من در جعبه نیست"
+  translations:
+    en: |-
+      My letter is not in the box.
+      My letter isn't in the box.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf05.6
+  node: fa.cf05.behind
+  forms:
+    fa-Arab/standard:
+      text: کاوه پشتِ جعبه است.
+      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: پشتِ, lexemes: [{lexeme: posht, surface: پشتِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: pošt-e}}, {surface: جعبه, lexeme: jabe, readings: {persian-transcription: jaʿbe}}, {surface: است, lexemes: [
+            {lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: کاوه پشتِ جعبه است
+  translations:
+    en: Kaveh is behind the box.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf05.7
+  node: fa.cf05.behind
+  forms:
+    fa-Arab/standard:
+      text: نسرین جلوِ جعبه است.
+      tokens: [{surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: جلوِ, lexemes: [{lexeme: jelo, surface: جلوِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: jelo-e}}, {surface: جعبه, lexeme: jabe, readings: {persian-transcription: jaʿbe}}, {surface: است, lexemes: [
+            {lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: نسرین جلوِ جعبه است
+  translations:
+    en: Nasrin is in front of the box.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf05.8
+  node: fa.cf05.behind
+  forms:
+    fa-Arab/standard:
+      text: جعبه نزدیکِ کاوه است.
+      tokens: [{surface: جعبه, lexeme: jabe, readings: {persian-transcription: jaʿbe}}, {surface: نزدیکِ, lexemes: [{lexeme: nazdik, surface: نزدیکِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: nazdik-e}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: است, lexemes: [
+            {lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: جعبه نزدیکِ کاوه است
+  translations:
+    en: |-
+      The box is near Kaveh.
+      The box is close to Kaveh.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf05.9
+  node: fa.cf05.behind
+  forms:
+    fa-Arab/standard:
+      text: "کلیدش بینِ نامه\u200cها است."
+      tokens: [{surface: کلیدش, lexemes: [{lexeme: kelid, surface: کلید, base: true}, {lexeme: poss-3sg, surface: ش}], readings: {persian-transcription: kelid-aš}}, {surface: بینِ, lexemes: [{lexeme: beyn, surface: بینِ, base: true}, {lexeme: ezafe,
+              surface: ''}], readings: {persian-transcription: beyn-e}}, {surface: "نامه\u200cها", lexemes: [{lexeme: name, surface: "نامه\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: nāme-hā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres},
+            {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: "کلیدش بینِ نامه\u200cها است\nکلیدِ او بینِ نامه\u200cها است"
+  translations:
+    en: |-
+      His key is among the letters.
+      Her key is among the letters.
+      His key is between the letters.
+      Her key is between the letters.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf05.10
+  node: fa.cf05.behind
+  forms:
+    fa-Arab/standard:
+      text: ما پشتِ مردان هستیم.
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: پشتِ, lexemes: [{lexeme: posht, surface: پشتِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: pošt-e}}, {surface: مردان, lexemes: [{lexeme: mard, surface: مرد, base: true},
+            {lexeme: pl-an, surface: ان}], readings: {persian-transcription: mardān}}, {surface: هستیم, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: hástim}}]
+      reverse: "[ما] پشتِ مردان هستیم\n[ما] پشتِ مرد\u200cها هستیم"
+  translations:
+    en: |-
+      We are behind the men.
+      We're behind the men.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf05.11
+  node: fa.cf05.from
+  forms:
+    fa-Arab/standard:
+      text: این نامه از کاوه است.
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: از, lexeme: az, readings: {persian-transcription: az}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres},
+            {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: این نامه از کاوه است
+  translations:
+    en: This letter is from Kaveh.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf05.12
+  node: fa.cf05.from
+  forms:
+    fa-Arab/standard:
+      text: شما از کجا هستید؟
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: از, lexeme: az, readings: {persian-transcription: az}}, {surface: کجا, lexeme: koja, readings: {persian-transcription: kojā}}, {surface: هستید, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 2pl,
+              surface: ید}], readings: {persian-transcription: hástid}}]
+      reverse: |-
+        [شما] از کجا هستید
+        [تو] از کجا هستی
+  translations:
+    en: Where are you from?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf05.13
+  node: fa.cf05.from
+  forms:
+    fa-Arab/standard:
+      text: نسرین با کاوه است.
+      tokens: [{surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: با, lexeme: ba, readings: {persian-transcription: bā}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: نسرین با کاوه است
+  translations:
+    en: Nasrin is with Kaveh.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf05.14
+  node: fa.cf05.from
+  forms:
+    fa-Arab/standard:
+      text: کاوه بی کلید است.
+      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: بی, lexeme: bi, readings: {persian-transcription: bi}}, {surface: کلید, lexeme: kelid, readings: {persian-transcription: kelid}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: کاوه بی کلید است
+  translations:
+    en: |-
+      Kaveh is without a key.
+      Kaveh has no key.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf05.15
+  node: fa.cf05.from
+  forms:
+    fa-Arab/standard:
+      text: از اینجا تا آنجا
+      tokens: [{surface: از, lexeme: az, readings: {persian-transcription: az}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: تا, lexeme: ta, readings: {persian-transcription: tā}}, {surface: آنجا, lexeme: anja, readings: {persian-transcription: ānjā}}]
+      reverse: از اینجا تا آنجا
+  translations:
+    en: |-
+      from here to there
+      from here as far as there
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf05.16
+  node: fa.cf05.from
+  forms:
+    fa-Arab/standard:
+      text: من با تو هستم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: با, lexeme: ba, readings: {persian-transcription: bā}}, {surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: هستم, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: hástam}}]
+      reverse: |-
+        [من] با تو هستم
+        [من] با شما هستم
+  translations:
+    en: |-
+      I am with you.
+      I'm with you.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf05.17
+  node: fa.cf05.for
+  forms:
+    fa-Arab/standard:
+      text: این نامه برای تو است.
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: برای, lexeme: baraye, readings: {persian-transcription: barāy}}, {surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres},
+            {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: |-
+        این نامه برای تو است
+        این نامه برای شما است
+  translations:
+    en: This letter is for you.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf05.18
+  node: fa.cf05.for
+  forms:
+    fa-Arab/standard:
+      text: جعبه برای نسرین است.
+      tokens: [{surface: جعبه, lexeme: jabe, readings: {persian-transcription: jaʿbe}}, {surface: برای, lexeme: baraye, readings: {persian-transcription: barāy}}, {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: جعبه برای نسرین است
+  translations:
+    en: The box is for Nasrin.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf05.19
+  node: fa.cf05.for
+  forms:
+    fa-Arab/standard:
+      text: "نامه\u200cتان پیشِ من است."
+      tokens: [{surface: "نامه\u200cتان", lexemes: [{lexeme: name, surface: "نامه\u200c", base: true}, {lexeme: poss-2pl, surface: تان}], readings: {persian-transcription: nāme-tān}}, {surface: پیشِ, lexemes: [{lexeme: pish, surface: پیشِ, base: true}, {lexeme: ezafe,
+              surface: ''}], readings: {persian-transcription: piš-e}}, {surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: "نامه\u200cتان پیشِ من است\nنامه\u200cات پیشِ من است"
+  translations:
+    en: |-
+      Your letter is with me.
+      Your letter is at my place.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf05.20
+  node: fa.cf05.for
+  forms:
+    fa-Arab/standard:
+      text: کاوه پیشِ نسرین است.
+      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: پیشِ, lexemes: [{lexeme: pish, surface: پیشِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: piš-e}}, {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: است, lexemes: [
+            {lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: کاوه پیشِ نسرین است
+  translations:
+    en: |-
+      Kaveh is at Nasrin's.
+      Kaveh is with Nasrin.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf05.21
+  node: fa.cf05.like
+  forms:
+    fa-Arab/standard:
+      text: صدایش مثلِ صدای کاوه است.
+      tokens: [{surface: صدایش, lexemes: [{lexeme: seda, surface: صدا, base: true}, {lexeme: poss-3sg, surface: یش}], readings: {persian-transcription: sedā-yaš}}, {surface: مثلِ, lexemes: [{lexeme: mesl, surface: مثلِ, base: true}, {lexeme: ezafe,
+              surface: ''}], readings: {persian-transcription: mesl-e}}, {surface: صدای, lexemes: [{lexeme: seda, surface: صدا, base: true}, {lexeme: ezafe, surface: ی}], readings: {persian-transcription: sedā-ye}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: است, lexemes: [{lexeme: budan,
+              base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: |-
+        صدایش مثلِ صدای کاوه است
+        صدای او مثلِ صدای کاوه است
+  translations:
+    en: |-
+      His voice is like Kaveh's voice.
+      Her voice is like Kaveh's voice.
+      His voice is like Kaveh's.
+      Her voice is like Kaveh's.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf05.22
+  node: fa.cf05.like
+  forms:
+    fa-Arab/standard:
+      text: تو مثلِ من هستی.
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: مثلِ, lexemes: [{lexeme: mesl, surface: مثلِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: mesl-e}}, {surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: هستی, lexemes: [{lexeme: budan,
+              surface: هست, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: hásti}}]
+      reverse: |-
+        [تو] مثلِ من هستی
+        [شما] مثلِ من هستید
+  translations:
+    en: |-
+      You are like me.
+      You're like me.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf05.23
+  node: fa.cf05.like
+  forms:
+    fa-Arab/standard:
+      text: این نامه دربارهٔ نسرین است.
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: دربارهٔ, lexemes: [{lexeme: darbare, surface: دربارهٔ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: darbāre-ye}}, {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}},
+        {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: این نامه دربارهٔ نسرین است
+  translations:
+    en: This letter is about Nasrin.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf05.24
+  node: fa.cf05.like
+  forms:
+    fa-Arab/standard:
+      text: همه اینجا هستند جز کاوه.
+      tokens: [{surface: همه, lexeme: hame, readings: {persian-transcription: hame}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: هستند, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}, {surface: جز,
+          lexeme: joz, readings: {persian-transcription: joz}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}]
+      reverse: |-
+        همه اینجا هستند جز کاوه
+        همه جز کاوه اینجا هستند
+  translations:
+    en: |-
+      Everyone is here except Kaveh.
+      Everyone is here but Kaveh.
+      Everybody is here except Kaveh.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
