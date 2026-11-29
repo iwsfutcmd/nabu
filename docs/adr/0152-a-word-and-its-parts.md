@@ -258,3 +258,16 @@ what stands for each (CLAUDE.md, "Word parts notes"):
 What it leaves open stays open, and acceptance freezes none of it: how hard the two cards are taken to be
 (`prior`, the simulator's truth) waits for real logs; each course's labels and glosses on cards want a
 reader's eye (REVIEW).
+
+## Amendment (2026-11-29): the parts as a sum
+
+The owner, 2026-11-29, on a built word's chips wrapping across rows ("the stack of lexemes to be combined is split on
+multiple rows"), approved Claude's proposal: a word's parts are a sum, not a row of chips. Wherever they are listed
+(`PartsList`: the built word's card, the feedback and the end of a session after a word taken apart, the Data page),
+they stand one a line, top to bottom in the order they join, each after the first marked +, in one box. A long name
+(chg's -dur, with its note on -tur) wraps inside its own line instead of dropping onto a line of its own as if it were
+another item, two boxes no longer read as two options, and the order reads the same in either direction: the lines
+take the word's (a right-to-left word's + stands on the right), which "The views" above set for the row.
+
+The built word's card keeps the room for its answer's audio buttons (P15) last, after the field, so the sentence, its
+parts and the field stand together; the other cards keep theirs after the prompt.
