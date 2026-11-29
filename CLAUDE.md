@@ -679,10 +679,11 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   no sentence spells gets `readings: {attic: …}` on its lexicon entry (ἀγορά: ᾰ̓γορᾱ́), with the lengths its inflected
   tokens show.
 - A noun's gender is its lexeme's (stored where language.yaml's `defaults` do not give it; παῖς `chooses: [Gender]`);
-  its tokens choose case and number. Adjectives, pronouns and the article choose gender, case and number (ADR 0132
-  amendment), every value written: ὁ `{Case: Nom, Gender: Masc, Number: Sing}`, τὴν `{Case: Acc, Gender: Fem, Number:
-  Sing}`, τὸ `{Case: 'Acc,Nom,Voc', Gender: Neut, Number: Sing}` (a neuter is one form as subject, object or address).
-  A new sentence's tokens need them; ἐγώ, σύ choose case and number only.
+  its tokens list the lexeme that brings case and number (ADR 0158: `{lexeme: logos, base: true}, {lexeme: gen.sg}`).
+  Adjectives, pronouns and the article list a gender zero before it (ADR 0132 amendment): ὁ `[ho, masc, nom.sg]`,
+  τὴν `[ho, fem, acc.sg]`, τὸ `[ho, neut, dir.sg]` (a neuter is one form as subject, object or address: `dir.sg`,
+  Acc,Nom,Voc). A new sentence's tokens need them; ἐγώ, σύ, ἡμεῖς, ὑμεῖς choose case and number (their number is
+  their own).
 
 ## Voice quality notes (see docs/adr/0091)
 - A course's `audio.quality` says how far learners may rely on its clips. good (default): everywhere. iffy (a stopgap
@@ -1006,7 +1007,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   merges: a token is incomplete while a requirement is unmet (`Realisation.missing`), a lexeme merged where its `on`
   fails is `attach`, a feature brought twice `twice`; a form stored for the merged word covers the lexemes whose
   values it has (a broken plural). Feature values are abstract: learners learn lexemes. The citation form is a
-  mnemonic, a named merge. Stage 1 (the engine, conformance/realise-merge.json) is built; apc, chg, uz, fa, hbo, bar and sk are converted (below), es next.
+  mnemonic, a named merge. Stage 1 (the engine, conformance/realise-merge.json) is built; apc, chg, uz, fa, hbo, bar, sk and grc are converted (below), es next.
 - apc merges (2026-11-28, ADR 0159 step 2; docs/rules/apc.md): its tokens list the lexemes that bring a verb's,
   adjective's or noun's values (`{lexeme: ind}, {lexeme: impf-3}, {lexeme: shereb, base: true}, {lexeme: pl.verb}`);
   one merged into its base has no `surface`, nor has a base that writes the whole token. The compiler folds them into
@@ -1049,6 +1050,16 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   `neg` ne- before it (no rewrite); by `cnd`. A defective class is `none` (plural-only, no-degree, no-imperative; poď
   is `imperative-only`). The pronouns still choose their values (ja's number is its own; kto has no number). A new sk
   token lists its lexemes, never `feats` on its base (but a pronoun's).
+- grc merges (2026-11-29, docs/rules/grc.md): its 35 realisation rules are affixes' allomorphs, written from them in
+  the rules' order; the rules left only take a lemma's cited ending off (`strip`). An allomorph's `base` reads its
+  token's base lexeme's own form, the lemma (`ends`, `endsIn`), with blocking off too (it is no class): the middle
+  endings after a verb cited in -ομαι, a declension by -ος, -η/-ᾱ, -ᾰ, -ης, -ον. A verb takes `pres`, `impf`, `aor`,
+  `aor.sub` (-σ-, or nothing by class), `fut` or `perf`, then `1sg` … `3pl`; or `imp.2sg`/`imp.2pl`, `inf`, `ptcp`;
+  `mid` for Voice=Mid. A nominal takes a case and number (`nom.sg` … `dat.pl`; a neuter's `dir.sg`, `dir.pl`), an
+  agreeing word (and παῖς) a gender zero first (`masc`, `fem`, `neut`), a comparable adjective `cmp`; the second
+  declension is a word's with a gender of its own, before the adjective's (else ὁδός declines as ὁδή). The personal
+  pronouns ἐγώ, σύ, ἡμεῖς, ὑμεῖς still choose their case, their number their own (REVIEW). A new grc token lists its
+  lexemes, never `feats` on its base (but a personal pronoun's).
 - What is learned (ADR 0159, the owner, 2026-11-28): lexemes only, zero ones included, never a feature value (values are
   names: labels, groupings, feedback's words); a rule branch is a memory under its lexeme. A card credits a lexeme only
   where the prompt decides it against the lexemes that could stand in its place (those merging onto the same word and

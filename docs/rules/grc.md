@@ -10,6 +10,9 @@ do not give (said so). Nothing a learner sees of the course changed: no token, a
 reading, accept set or clip. What a learner gets new is stage 4's: a verb shown with its aorist and future beside its
 lemma, and the paradigms grading and the Data page read.
 
+Since 2026-11-29 grc merges lexemes (ADR 0158; the last section): the realisation rules described below are the
+allomorphs of its affix lexemes now, and its tokens list those lexemes. The counts below are as built on 2026-11-25.
+
 ## Counts
 
 - **Lexemes:** 170, every one with a form (all strings: Greek has no radical forms). `form.projection` is at zero:
@@ -204,27 +207,84 @@ stem ignored): many are what a learner would over-regularise (βαρβάρα, �
 - `pnpm bundles` was not run in this branch: the committed grc bundle is stale (its lexicon and its profile's
   `exemplarsExtra` change; units and audio do not).
 
-## Toward the merge (ADR 0158; tried 2026-11-29, not done)
+## grc merges lexemes (ADR 0158; 2026-11-29)
 
-grc is not converted to the merge model yet. Two things stand in the way, and neither is a token's to fix:
+grc is the eighth course language in the merge model, after apc, chg, uz, fa, hbo, bar and sk. Its tokens chose every
+value on their base; now lexemes merged with the base bring them, and the 35 realisation rules are cut to the stems
+they took off: their exponents are the allomorphs of 32 affix lexemes (376 allomorphs), written from the rules by a
+converter, rule by rule in the order they were tried, each allomorph with its rule's condition (its class, its part of
+speech, the lemma's ending, the cell's values) and its exponent's values; a rule that held with no exponent for a
+lexeme's values is an allomorph that is `none`, and a row an earlier one always shadows is left out. Each line names the
+rule and branch it was, with its CGCG sections. The 88 rewrites and accent rules stay, as they were. Every line is
+REVIEW (drafted, as everything here: the owner has not signed off the rules).
 
-- **Its endings are chosen by the lemma's ending.** A verb takes the middle endings because its lemma ends in -ομαι
-  (`ends: ομαι` on six rules), a noun or an adjective its declension because its lemma ends in -ος, -ον, -η/-ᾱ, -ᾰ
-  or -ης/-ᾱς (`endsIn`, `ends` on six). In the merge those endings are allomorphs of affix lexemes, and an
-  allomorph's condition reads what stands before it (the stem the rule's `strip` leaves: no -ομαι, no -ος) and the
-  base's class, never its lemma. A class per ending (middle, second declension, …) would say it, but a class is
-  passed over with blocking off, where a rule's `ends` holds: every deponent's and every noun's `regularised` cells
-  would change. So the engine needs an allomorph condition on the base's own form, honoured as a rule's `ends` is
-  (with its schema key and vectors), before the rules can become lexemes.
-- **Its nouns' own gender joins their cell** once the language merges (a word's own values are in its cell, ADR
-  0158), and `rule:grc-adjective` is chosen by a Gender value and the lemma's -ος: with only `requires` declared,
-  ὁδός (a feminine of the second declension) declines as an adjective's feminine (ὁδή, ὁδῇ: s.03.29, s.03.30). The
-  nominal rules would need their part of speech, and DET's ἐμός a rule of its own.
+- **The engine** (its own commit, additive): an allomorph's `base` reads its token's base lexeme's own lexical form, the
+  lemma (`ends`, `endsIn`), as a rule's `when` reads a lexeme's. grc's endings are chosen by the ending a lemma is
+  cited with (the middle endings after -ομαι; a declension by -ος, -ον, -η/-ᾱ, -ᾰ, -ης/-ᾱς), which the stem a rule's
+  `strip` leaves no longer shows (παιδευ-), and which a listed stem never did. It holds with blocking off as a rule's
+  `ends` does: a lemma's ending is no class to pass over, so every regularised form stayed. Vectors on zz
+  (conformance/realise-allomorphs.json, `realise/allomorphs/base/*`); every other course's token check and bundle are
+  byte for byte what they were.
+- **What a word requires** (language.yaml `requires`): a verb or εἰμί its form (VerbForm), and a finite one, which its
+  tense lexeme brings, a person and number; a noun, a name or a pronoun a case and number; an adjective or a
+  determiner a gender too, which a zero brings. τί requires nothing: the course writes it in one form.
+- **The stems** (`realisation`, ten rules that add nothing): a verb cited in -ομαι or -ω in a finite or infinitive cell,
+  a contracted adjective's -οῦς, a nominal's -ος, -η/-ᾱ, -ᾰ, -ης/-ᾱς/-ής, -ον taken off; the third declension's
+  nominative is its lemma and its other stems are listed (nothing taken off). They are the old rules' strips, one where
+  several took the same ending off (the comparative's, the pronominal and the two-ending adjective's -ος are the second
+  declension's; a σ-stem's -ής is the first declension's -ης), so every stem is what it was.
+- **Verbs** (CGCG 11-15): a tense and mood lexeme, then the person. `pres` and `impf` are zeros (the augment is still
+  the past indicative's rewrite); `aor` and `aor.sub` are -σ-, nothing after a second, root or liquid aorist (the verb's
+  class: its stem is listed), and `fut` -σ-, nothing after an Attic future; `perf` brings the perfect (Aspect=Perf, no
+  tense, as the course tags it) and has no form of its own: the course stores each perfect it writes. The person,
+  `1sg` … `3pl`, has its endings by tense, mood, class, voice and the lemma's -ομαι (`base`), 22 allomorphs each, as
+  the rules had them. The command is `imp.2sg` and `imp.2pl` (-ε, -ετε; -ου, -εσθε after -ομαι), the infinitive `inf`
+  (-ειν, -εσθαι), the participle `ptcp` (VerbForm=Part, stored forms only: no rule makes one yet), the middle-passive of
+  an active verb `mid`, a zero (the course's Voice=Mid: the person's middle ending says it).
+- **Nominals** (CGCG 4-7): a case and number is one ending, `nom.sg`, `voc.sg`, `acc.sg`, `gen.sg`, `dat.sg`, `nom.pl`
+  (the course's Nom,Voc), `acc.pl`, `gen.pl`, `dat.pl`, and a neuter's one form as subject, object and when called
+  is a lexeme of its own, `dir.sg` (Acc,Nom,Voc) and `dir.pl` (Acc,Nom), merging only onto a neuter. Their allomorphs
+  go by declension: a class (third, third-neuter, comparable, pronominal, sigma-stem, sigma-name, contracted,
+  two-ending) or the lemma's ending (`base`), and on an agreeing word by its gender, a zero merged before the ending
+  (`masc`, `fem`, `neut`: an adjective's, a determiner's, a pronoun's, and παῖς's, which is a boy or a girl). `cmp` is
+  -οτερ- after a comparable adjective, `none` after any other (what `rule:grc-no-comparative` did); the case's ending
+  follows it. A case merges onto an agreeing word only once it has a gender.
+- **ὁδός**: once a language merges, a noun's own gender is in its cell, and the adjective's rule in -ος (chosen by a
+  gender and the lemma's -ος) would have declined ὁδός, a feminine of the second declension, as an adjective's
+  feminine (ὁδή, ὁδῇ). The second declension's allomorphs are for a word with a gender of its own (a noun or a name:
+  `own`), and stand before the adjective's; an agreeing word in -ος, which has none, takes the adjective's as before.
+- **Where no declension takes a word**, the old engine gave its lemma in its citation cell. So does `nom.sg`, after
+  every declension: nothing after a masculine or feminine noun or an agreeing word in the masculine (βαθύς, ὅδε,
+  οὐδείς, τίς), `none` for an agreeing word in the feminine or neuter, or a neuter noun; and `dir.sg` nothing after a
+  neuter noun (ἄστυ, cited so).
+- **Still choosing** (REVIEW): the personal pronouns ἐγώ, σύ, ἡμεῖς, ὑμεῖς, 40 tokens. They have no gender, so no case
+  merges onto them, their number is their own (stored now: ἐγώ and σύ singular, ἡμεῖς and ὑμεῖς plural), and no ending
+  gives their forms (each nominative is the lemma, the rest listed: με, μοι, ἡμᾶς).
+- **The tokens**: a converter asked core's `mergeFor` which lexemes bring each set of values a token chose (263 sets)
+  and rewrote 903 tokens (VERB 218, NOUN 207, DET 162, PROPN 111, AUX 99, ADJ 61, PRON 45), a token's `n`, `head`
+  and `rel` moving to its base. The token check gives the same report, every token's form, status, verdict and
+  spellings as before, only the realisation rules' steps gone: **1,282 tokens, 839 given exactly, 443 by a listed or
+  pinned form, 0 unaccounted**. Every token is complete, and every token's lexemes, picked in any order, merge back as
+  written (packages/core/test/merge-order-grc.test.ts). No pinned reading or clip changed.
+- **What ships**: the units are byte-identical but for format 6's `merged` on each base. The lexicon gained the
+  affixes and, with them, a few paradigm cells, all of them forms the course stores: εἰμί's eight (its forms are
+  listed; AUX merges now), and the perfect's you (one person) for ἀφικνέομαι, οἶδα and συνταράττω. The personal
+  pronouns, choosing, have no paradigm (ἐγώ's and σύ's were their lemma in two nominative cells and με, σε as a
+  feminine and a masculine accusative); the other pronouns no longer show their lemma in a nominative cell with no
+  gender, a cell only ἐγώ's tokens made (nor αὐτός's and οὗτος's regularised forms there). No other paradigm or
+  regularised form changed. Five labels were added, so every paradigm cell a form stands in is named: the nominative
+  and the vocative singular, the genitive singular and plural (each with no gender of its own), the future's I.
+- **conformance/realise-grc.json**: each `realise/grc/*` vector (one per old branch) lists the lexemes its cell is made
+  of; nine cells tagged a plural's Nom take `nom.pl`'s Nom,Voc. Every expected form and status is unchanged.
 
-What a conversion would then be, as hbo's was (docs/rules/hbo.md): the tense and mood as lexemes (pres ∅, impf ∅
-with the augment's rewrite, aor and fut σ or ∅ by class, impv, inf -ειν/-εσθαι, Voice=Mid a zero), the person
-endings with their allomorphs by tense, mood, class and voice, the case-number endings shared by every nominal with
-their allomorphs by declension and, on a word that agrees, by its gender lexeme (m, f, n zeros), -οτερ as the
-comparative's; the stem rules keep their `strip`. The course's tags shape the lexemes and stay REVIEW: the aorist
-Tense=Past with no aspect, participles VerbForm=Part alone, the neuter's case written 'Acc,Nom,Voc' in the singular and
-'Acc,Nom' in the plural, Voice=Mid on some tokens only.
+### For the owner
+
+1. A case and number as one ending (`gen.sg`), shared by nouns, adjectives, the article and the pronouns, its
+   allomorphs by declension and by the agreeing word's gender, a zero (`masc`, `fem`, `neut`); and a neuter's
+   subject-and-object form as a lexeme of its own (`dir.sg`, `dir.pl`), as the course tags it (Acc,Nom,Voc).
+2. The tense and mood lexemes: `pres`, `impf`, `aor`, `aor.sub`, `fut`, `perf`; the aorist's and the future's σ as
+   theirs, nothing where a class says the stem is the verb's own; the augment still a rule of the past indicative.
+3. The personal pronouns still choosing, their number their own.
+4. The lemma as the nominative where no declension takes a word (βαθύς, ὅδε, οὐδείς, τίς): an allomorph after them all.
+5. The second declension's endings for a word with a gender of its own, before the adjective's.
+6. εἰμί's paradigm (its stored forms), the five new labels.

@@ -19,7 +19,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὁ πατήρ.
-      tokens: [{surface: ὁ, lexeme: ho, feats: {Case: Nom, Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det, readings: {attic: ὁ}}, {surface: πατήρ, lexeme: pater, feats: {Case: Nom, Number: Sing}, n: 2, readings: {attic: πᾰτήρ}}]
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: πατήρ, lexemes: [{lexeme: pater, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: πᾰτήρ}}]
       reverse: ὁ πατήρ
   translations:
     en: The father.
@@ -28,7 +28,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἡ μήτηρ.
-      tokens: [{surface: ἡ, lexeme: ho, feats: {Case: Nom, Gender: Fem, Number: Sing}, n: 1, head: 2, rel: det, readings: {attic: ἡ}}, {surface: μήτηρ, lexeme: meter, feats: {Case: Nom, Number: Sing}, n: 2, readings: {attic: μήτηρ}}]
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: μήτηρ, lexemes: [{lexeme: meter, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: μήτηρ}}]
       reverse: ἡ μήτηρ
   translations:
     en: The mother.
@@ -37,7 +37,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὁ πατὴρ καὶ ἡ μήτηρ.
-      tokens: [{surface: ὁ, lexeme: ho, feats: {Case: Nom, Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det, readings: {attic: ὁ}}, {surface: πατὴρ, lexeme: pater, feats: {Case: Nom, Number: Sing}, n: 2, readings: {attic: πᾰτὴρ}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: ἡ, lexeme: ho, feats: {Case: Nom, Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det, readings: {attic: ἡ}}, {surface: μήτηρ, lexeme: meter, feats: {Case: Nom, Number: Sing}, n: 5, readings: {attic: μήτηρ}}]
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: πατὴρ, lexemes: [{lexeme: pater, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: πᾰτὴρ}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: μήτηρ, lexemes: [{lexeme: meter, base: true, n: 5}, {lexeme: nom.sg}], readings: {attic: μήτηρ}}]
       reverse: ὁ πατὴρ καὶ ἡ μήτηρ
   translations:
     en: The father and (the|) mother.
@@ -46,7 +46,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὁ παῖς.
-      tokens: [{surface: ὁ, lexeme: ho, feats: {Case: Nom, Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det, readings: {attic: ὁ}}, {surface: παῖς, lexeme: pais, feats: {Case: Nom, Gender: Masc, Number: Sing}, n: 2, readings: {attic: παῖς}}]
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: παῖς, lexemes: [{lexeme: pais, base: true, n: 2}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: παῖς}}]
       reverse: ὁ παῖς
   translations:
     en: The (boy|child|son).
@@ -55,7 +55,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἡ παῖς.
-      tokens: [{surface: ἡ, lexeme: ho, feats: {Case: Nom, Gender: Fem, Number: Sing}, n: 1, head: 2, rel: det, readings: {attic: ἡ}}, {surface: παῖς, lexeme: pais, feats: {Case: Nom, Gender: Fem, Number: Sing}, n: 2, readings: {attic: παῖς}}]
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: παῖς, lexemes: [{lexeme: pais, base: true, n: 2}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: παῖς}}]
       reverse: ἡ παῖς
   translations:
     en: The (girl|daughter|child).
@@ -64,7 +64,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὁ υἱός.
-      tokens: [{surface: ὁ, lexeme: ho, feats: {Case: Nom, Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det, readings: {attic: ὁ}}, {surface: υἱός, lexeme: hyios, feats: {Case: Nom, Number: Sing}, n: 2, readings: {attic: υἱός}}]
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: υἱός, lexemes: [{lexeme: hyios, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: υἱός}}]
       reverse: ὁ υἱός
   translations:
     en: The son.
@@ -73,7 +73,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἡ θυγάτηρ.
-      tokens: [{surface: ἡ, lexeme: ho, feats: {Case: Nom, Gender: Fem, Number: Sing}, n: 1, head: 2, rel: det, readings: {attic: ἡ}}, {surface: θυγάτηρ, lexeme: thygater, feats: {Case: Nom, Number: Sing}, n: 2, readings: {attic: θῠγᾰ́τηρ}}]
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: θυγάτηρ, lexemes: [{lexeme: thygater, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: θῠγᾰ́τηρ}}]
       reverse: ἡ θυγάτηρ
   translations:
     en: The daughter.
@@ -82,7 +82,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὁ υἱὸς καὶ ἡ θυγάτηρ.
-      tokens: [{surface: ὁ, lexeme: ho, feats: {Case: Nom, Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det, readings: {attic: ὁ}}, {surface: υἱὸς, lexeme: hyios, feats: {Case: Nom, Number: Sing}, n: 2, readings: {attic: υἱὸς}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: ἡ, lexeme: ho, feats: {Case: Nom, Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det, readings: {attic: ἡ}}, {surface: θυγάτηρ, lexeme: thygater, feats: {Case: Nom, Number: Sing}, n: 5, readings: {attic: θῠγᾰ́τηρ}}]
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: υἱὸς, lexemes: [{lexeme: hyios, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: υἱὸς}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: θυγάτηρ, lexemes: [{lexeme: thygater, base: true, n: 5}, {lexeme: nom.sg}], readings: {attic: θῠγᾰ́τηρ}}]
       reverse: ὁ υἱὸς καὶ ἡ θυγάτηρ
   translations:
     en: The son and (the|) daughter.
@@ -91,7 +91,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τὸ τέκνον.
-      tokens: [{surface: τὸ, lexeme: ho, feats: {Case: 'Acc,Nom,Voc', Gender: Neut, Number: Sing}, n: 1, head: 2, rel: det, readings: {attic: τὸ}}, {surface: τέκνον, lexeme: teknon, feats: {Case: 'Acc,Nom,Voc', Number: Sing}, n: 2, readings: {attic: τέκνον}}]
+      tokens: [{surface: τὸ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: τέκνον, lexemes: [{lexeme: teknon, base: true, n: 2}, {lexeme: dir.sg}], readings: {attic: τέκνον}}]
       reverse: τὸ τέκνον
   translations:
     en: The child.
@@ -100,7 +100,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἡ μήτηρ καὶ τὸ τέκνον.
-      tokens: [{surface: ἡ, lexeme: ho, feats: {Case: Nom, Gender: Fem, Number: Sing}, n: 1, head: 2, rel: det, readings: {attic: ἡ}}, {surface: μήτηρ, lexeme: meter, feats: {Case: Nom, Number: Sing}, n: 2, readings: {attic: μήτηρ}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: τὸ, lexeme: ho, feats: {Case: 'Acc,Nom,Voc', Gender: Neut, Number: Sing}, n: 4, head: 5, rel: det, readings: {attic: τὸ}}, {surface: τέκνον, lexeme: teknon, feats: {Case: 'Acc,Nom,Voc', Number: Sing}, n: 5, readings: {attic: τέκνον}}]
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: μήτηρ, lexemes: [{lexeme: meter, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: μήτηρ}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: τὸ, lexemes: [{lexeme: ho, base: true, n: 4, head: 5, rel: det}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: τέκνον, lexemes: [{lexeme: teknon, base: true, n: 5}, {lexeme: dir.sg}], readings: {attic: τέκνον}}]
       reverse: ἡ μήτηρ καὶ τὸ τέκνον
   translations:
     en: The mother and (the|her) child.
@@ -109,7 +109,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Ξανθίππη μήτηρ ἐστίν.
-      tokens: [{surface: Ξανθίππη, lexeme: xanthippe, feats: {Case: Nom, Number: Sing}, readings: {attic: Ξᾰνθῐ́ππη}}, {surface: μήτηρ, lexeme: meter, feats: {Case: Nom, Number: Sing}, readings: {attic: μήτηρ}}, {surface: ἐστίν, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἐστῐ́ν}}]
+      tokens: [{surface: Ξανθίππη, lexemes: [{lexeme: xanthippe, base: true}, {lexeme: nom.sg}], readings: {attic: Ξᾰνθῐ́ππη}}, {surface: μήτηρ, lexemes: [{lexeme: meter, base: true}, {lexeme: nom.sg}], readings: {attic: μήτηρ}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
       reverse: |-
         Ξανθίππη μήτηρ ἐστίν
         ἡ Ξανθίππη μήτηρ ἐστί[ν]
@@ -122,7 +122,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὁ ἀδελφός.
-      tokens: [{surface: ὁ, lexeme: ho, feats: {Case: Nom, Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det, readings: {attic: ὁ}}, {surface: ἀδελφός, lexeme: adelphos, feats: {Case: Nom, Number: Sing}, n: 2, readings: {attic: ᾰ̓δελφός}}]
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: ἀδελφός, lexemes: [{lexeme: adelphos, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: ᾰ̓δελφός}}]
       reverse: ὁ ἀδελφός
   translations:
     en: The brother.
@@ -131,7 +131,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἡ ἀδελφή.
-      tokens: [{surface: ἡ, lexeme: ho, feats: {Case: Nom, Gender: Fem, Number: Sing}, n: 1, head: 2, rel: det, readings: {attic: ἡ}}, {surface: ἀδελφή, lexeme: adelphe, feats: {Case: Nom, Number: Sing}, n: 2, readings: {attic: ᾰ̓δελφή}}]
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: ἀδελφή, lexemes: [{lexeme: adelphe, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: ᾰ̓δελφή}}]
       reverse: ἡ ἀδελφή
   translations:
     en: The sister.
@@ -140,7 +140,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἀδελφὸν ἔχω.
-      tokens: [{surface: ἀδελφὸν, lexeme: adelphos, feats: {Case: Acc, Number: Sing}, readings: {attic: ᾰ̓δελφὸν}}, {surface: ἔχω, lexeme: echo, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: ἔχω}}]
+      tokens: [{surface: ἀδελφὸν, lexemes: [{lexeme: adelphos, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓δελφὸν}}, {surface: ἔχω, lexemes: [{lexeme: echo, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ἔχω}}]
       reverse: |-
         ἀδελφὸν ἔχω
         ἔχω ἀδελφόν
@@ -151,7 +151,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἀδελφὴν ἔχω.
-      tokens: [{surface: ἀδελφὴν, lexeme: adelphe, feats: {Case: Acc, Number: Sing}, readings: {attic: ᾰ̓δελφὴν}}, {surface: ἔχω, lexeme: echo, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: ἔχω}}]
+      tokens: [{surface: ἀδελφὴν, lexemes: [{lexeme: adelphe, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓δελφὴν}}, {surface: ἔχω, lexemes: [{lexeme: echo, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ἔχω}}]
       reverse: |-
         ἀδελφὴν ἔχω
         ἔχω ἀδελφήν
@@ -164,7 +164,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἀδελφὸν ἔχεις;
-      tokens: [{surface: ἀδελφὸν, lexeme: adelphos, feats: {Case: Acc, Number: Sing}, readings: {attic: ᾰ̓δελφὸν}}, {surface: ἔχεις, lexeme: echo, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}, readings: {attic: ἔχεις}}]
+      tokens: [{surface: ἀδελφὸν, lexemes: [{lexeme: adelphos, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓δελφὸν}}, {surface: ἔχεις, lexemes: [{lexeme: echo, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: ἔχεις}}]
       reverse: |-
         ἀδελφὸν ἔχεις
         ἔχεις ἀδελφόν
@@ -175,7 +175,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἀδελφὴν ἔχει.
-      tokens: [{surface: ἀδελφὴν, lexeme: adelphe, feats: {Case: Acc, Number: Sing}, readings: {attic: ᾰ̓δελφὴν}}, {surface: ἔχει, lexeme: echo, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἔχει}}]
+      tokens: [{surface: ἀδελφὴν, lexemes: [{lexeme: adelphe, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓δελφὴν}}, {surface: ἔχει, lexemes: [{lexeme: echo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἔχει}}]
       reverse: |-
         ἀδελφὴν ἔχει
         ἔχει ἀδελφήν
@@ -186,7 +186,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἔχω ἀδελφὸν καὶ ἀδελφήν.
-      tokens: [{surface: ἔχω, lexeme: echo, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: ἔχω}}, {surface: ἀδελφὸν, lexeme: adelphos, feats: {Case: Acc, Number: Sing}, readings: {attic: ᾰ̓δελφὸν}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: ἀδελφήν, lexeme: adelphe, feats: {Case: Acc, Number: Sing}, readings: {attic: ᾰ̓δελφήν}}]
+      tokens: [{surface: ἔχω, lexemes: [{lexeme: echo, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ἔχω}}, {surface: ἀδελφὸν, lexemes: [{lexeme: adelphos, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓δελφὸν}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: ἀδελφήν, lexemes: [{lexeme: adelphe, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓δελφήν}}]
       reverse: |-
         ἔχω ἀδελφὸν καὶ ἀδελφήν
         ἀδελφὸν καὶ ἀδελφὴν ἔχω
@@ -197,7 +197,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: οὐκ ἔχω ἀδελφόν.
-      tokens: [{surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: ἔχω, lexeme: echo, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: ἔχω}}, {surface: ἀδελφόν, lexeme: adelphos, feats: {Case: Acc, Number: Sing}, readings: {attic: ᾰ̓δελφόν}}]
+      tokens: [{surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: ἔχω, lexemes: [{lexeme: echo, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ἔχω}}, {surface: ἀδελφόν, lexemes: [{lexeme: adelphos, base: true}, {lexeme: acc.sg}], readings: {attic: ᾰ̓δελφόν}}]
       reverse: |-
         οὐκ ἔχω ἀδελφόν
         ἀδελφὸν οὐκ ἔχω
@@ -208,7 +208,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὁ πατὴρ υἱὸν ἔχει.
-      tokens: [{surface: ὁ, lexeme: ho, feats: {Case: Nom, Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det, readings: {attic: ὁ}}, {surface: πατὴρ, lexeme: pater, feats: {Case: Nom, Number: Sing}, n: 2, readings: {attic: πᾰτὴρ}}, {surface: υἱὸν, lexeme: hyios, feats: {Case: Acc, Number: Sing}, readings: {attic: υἱὸν}}, {surface: ἔχει, lexeme: echo, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἔχει}}]
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: πατὴρ, lexemes: [{lexeme: pater, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: πᾰτὴρ}}, {surface: υἱὸν, lexemes: [{lexeme: hyios, base: true}, {lexeme: acc.sg}], readings: {attic: υἱὸν}}, {surface: ἔχει, lexemes: [{lexeme: echo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἔχει}}]
       reverse: |-
         ὁ πατὴρ υἱὸν ἔχει
         υἱὸν ἔχει ὁ πατήρ
@@ -223,7 +223,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἡ μήτηρ θυγατέρα ἔχει.
-      tokens: [{surface: ἡ, lexeme: ho, feats: {Case: Nom, Gender: Fem, Number: Sing}, n: 1, head: 2, rel: det, readings: {attic: ἡ}}, {surface: μήτηρ, lexeme: meter, feats: {Case: Nom, Number: Sing}, n: 2, readings: {attic: μήτηρ}}, {surface: θυγατέρα, lexeme: thygater, feats: {Case: Acc, Number: Sing}, readings: {attic: θῠγᾰτέρᾰ}}, {surface: ἔχει, lexeme: echo, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἔχει}}]
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: μήτηρ, lexemes: [{lexeme: meter, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: μήτηρ}}, {surface: θυγατέρα, lexemes: [{lexeme: thygater, base: true}, {lexeme: acc.sg}], readings: {attic: θῠγᾰτέρᾰ}}, {surface: ἔχει, lexemes: [{lexeme: echo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἔχει}}]
       reverse: |-
         ἡ μήτηρ θυγατέρα ἔχει
         θυγατέρα ἔχει ἡ μήτηρ
@@ -238,7 +238,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: δύο παῖδες.
-      tokens: [{surface: δύο, lexeme: dyo, readings: {attic: δῠ́ο}}, {surface: παῖδες, lexeme: pais, feats: {Case: 'Nom,Voc', Gender: Masc, Number: Plur}, readings: {attic: παῖδες}}]
+      tokens: [{surface: δύο, lexeme: dyo, readings: {attic: δῠ́ο}}, {surface: παῖδες, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: παῖδες}}]
       reverse: δύο παῖδες
   translations:
     en: Two (children|boys|sons).
@@ -247,7 +247,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τρεῖς ἀδελφοί.
-      tokens: [{surface: τρεῖς, lexeme: treis, readings: {attic: τρεῖς}}, {surface: ἀδελφοί, lexeme: adelphos, feats: {Case: 'Nom,Voc', Number: Plur}, readings: {attic: ᾰ̓δελφοί}}]
+      tokens: [{surface: τρεῖς, lexeme: treis, readings: {attic: τρεῖς}}, {surface: ἀδελφοί, lexemes: [{lexeme: adelphos, base: true}, {lexeme: nom.pl}], readings: {attic: ᾰ̓δελφοί}}]
       reverse: τρεῖς ἀδελφοί
   translations:
     en: Three brothers.
@@ -256,7 +256,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τρεῖς παῖδας ἔχω.
-      tokens: [{surface: τρεῖς, lexeme: treis, readings: {attic: τρεῖς}}, {surface: παῖδας, lexeme: pais, feats: {Case: Acc, Gender: Masc, Number: Plur}, readings: {attic: παῖδᾰς}}, {surface: ἔχω, lexeme: echo, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: ἔχω}}]
+      tokens: [{surface: τρεῖς, lexeme: treis, readings: {attic: τρεῖς}}, {surface: παῖδας, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: acc.pl}], readings: {attic: παῖδᾰς}}, {surface: ἔχω, lexemes: [{lexeme: echo, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ἔχω}}]
       reverse: |-
         τρεῖς παῖδας ἔχω
         ἔχω τρεῖς παῖδας
@@ -267,7 +267,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Σωκράτης τρεῖς παῖδας ἔχει.
-      tokens: [{surface: Σωκράτης, lexeme: sokrates, feats: {Case: Nom, Number: Sing}, readings: {attic: Σωκρᾰ́της}}, {surface: τρεῖς, lexeme: treis, readings: {attic: τρεῖς}}, {surface: παῖδας, lexeme: pais, feats: {Case: Acc, Gender: Masc, Number: Plur}, readings: {attic: παῖδᾰς}}, {surface: ἔχει, lexeme: echo, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἔχει}}]
+      tokens: [{surface: Σωκράτης, lexemes: [{lexeme: sokrates, base: true}, {lexeme: nom.sg}], readings: {attic: Σωκρᾰ́της}}, {surface: τρεῖς, lexeme: treis, readings: {attic: τρεῖς}}, {surface: παῖδας, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: acc.pl}], readings: {attic: παῖδᾰς}}, {surface: ἔχει, lexemes: [{lexeme: echo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἔχει}}]
       reverse: |-
         Σωκράτης τρεῖς παῖδας ἔχει
         [ὁ] Σωκράτης ἔχει τρεῖς παῖδας
@@ -285,7 +285,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: δύο ἀδελφὰς ἔχεις;
-      tokens: [{surface: δύο, lexeme: dyo, readings: {attic: δῠ́ο}}, {surface: ἀδελφὰς, lexeme: adelphe, feats: {Case: Acc, Number: Plur}, readings: {attic: ᾰ̓δελφᾱ̀ς}}, {surface: ἔχεις, lexeme: echo, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}, readings: {attic: ἔχεις}}]
+      tokens: [{surface: δύο, lexeme: dyo, readings: {attic: δῠ́ο}}, {surface: ἀδελφὰς, lexemes: [{lexeme: adelphe, base: true}, {lexeme: acc.pl}], readings: {attic: ᾰ̓δελφᾱ̀ς}}, {surface: ἔχεις, lexemes: [{lexeme: echo, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: ἔχεις}}]
       reverse: |-
         δύο ἀδελφὰς ἔχεις
         ἔχεις δύο ἀδελφάς
@@ -296,7 +296,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: παῖδες γίγνονται.
-      tokens: [{surface: παῖδες, lexeme: pais, feats: {Case: 'Nom,Voc', Gender: Masc, Number: Plur}, readings: {attic: παῖδες}}, {surface: γίγνονται, lexeme: gignomai, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: γῐ́γνονται}}]
+      tokens: [{surface: παῖδες, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: παῖδες}}, {surface: γίγνονται, lexemes: [{lexeme: gignomai, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: γῐ́γνονται}}]
       reverse: |-
         παῖδες γίγνονται
         γίγνονται παῖδες
@@ -307,7 +307,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: δύο παῖδες γίγνονται.
-      tokens: [{surface: δύο, lexeme: dyo, readings: {attic: δῠ́ο}}, {surface: παῖδες, lexeme: pais, feats: {Case: 'Nom,Voc', Gender: Masc, Number: Plur}, readings: {attic: παῖδες}}, {surface: γίγνονται, lexeme: gignomai, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: γῐ́γνονται}}]
+      tokens: [{surface: δύο, lexeme: dyo, readings: {attic: δῠ́ο}}, {surface: παῖδες, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: παῖδες}}, {surface: γίγνονται, lexemes: [{lexeme: gignomai, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: γῐ́γνονται}}]
       reverse: |-
         δύο παῖδες γίγνονται
         γίγνονται παῖδες δύο
@@ -320,7 +320,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἀδελφοί εἰσιν.
-      tokens: [{surface: ἀδελφοί, lexeme: adelphos, feats: {Case: 'Nom,Voc', Number: Plur}, readings: {attic: ᾰ̓δελφοί}}, {surface: εἰσιν, lexeme: eimi, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: εἰσῐν}}]
+      tokens: [{surface: ἀδελφοί, lexemes: [{lexeme: adelphos, base: true}, {lexeme: nom.pl}], readings: {attic: ᾰ̓δελφοί}}, {surface: εἰσιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: εἰσῐν}}]
       reverse: |-
         ἀδελφοί εἰσιν
         ἀδελφοί εἰσι
@@ -332,7 +332,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Δαρεῖος.
-      tokens: [{surface: Δαρεῖος, lexeme: dareios, feats: {Case: Nom, Number: Sing}, readings: {attic: Δᾱρεῖος}}]
+      tokens: [{surface: Δαρεῖος, lexemes: [{lexeme: dareios, base: true}, {lexeme: nom.sg}], readings: {attic: Δᾱρεῖος}}]
       reverse: Δαρεῖος
   translations:
     en: Darius.
@@ -341,7 +341,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὁ Δαρείου υἱός.
-      tokens: [{surface: ὁ, lexeme: ho, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {attic: ὁ}}, {surface: Δαρείου, lexeme: dareios, feats: {Case: Gen, Number: Sing}, readings: {attic: Δᾱρείου}}, {surface: υἱός, lexeme: hyios, feats: {Case: Nom, Number: Sing}, readings: {attic: υἱός}}]
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: Δαρείου, lexemes: [{lexeme: dareios, base: true}, {lexeme: gen.sg}], readings: {attic: Δᾱρείου}}, {surface: υἱός, lexemes: [{lexeme: hyios, base: true}, {lexeme: nom.sg}], readings: {attic: υἱός}}]
       reverse: |-
         ὁ Δαρείου υἱός
         ὁ υἱὸς ὁ Δαρείου
@@ -353,7 +353,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Κῦρος ὁ Δαρείου.
-      tokens: [{surface: Κῦρος, lexeme: kyros, feats: {Case: Nom, Number: Sing}, readings: {attic: Κῦρος}}, {surface: ὁ, lexeme: ho, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {attic: ὁ}}, {surface: Δαρείου, lexeme: dareios, feats: {Case: Gen, Number: Sing}, readings: {attic: Δᾱρείου}}]
+      tokens: [{surface: Κῦρος, lexemes: [{lexeme: kyros, base: true}, {lexeme: nom.sg}], readings: {attic: Κῦρος}}, {surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: Δαρείου, lexemes: [{lexeme: dareios, base: true}, {lexeme: gen.sg}], readings: {attic: Δᾱρείου}}]
       reverse: Κῦρος ὁ Δαρείου
   translations:
     en: Cyrus, (son of Darius|Darius's son|the son of Darius).
@@ -362,7 +362,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἡ Κύρου μήτηρ Παρύσατίς ἐστιν.
-      tokens: [{surface: ἡ, lexeme: ho, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {attic: ἡ}}, {surface: Κύρου, lexeme: kyros, feats: {Case: Gen, Number: Sing}, readings: {attic: Κῡ́ρου}}, {surface: μήτηρ, lexeme: meter, feats: {Case: Nom, Number: Sing}, readings: {attic: μήτηρ}}, {surface: Παρύσατίς, lexeme: parysatis, feats: {Case: Nom, Number: Sing}, readings: {attic: Πᾰρῠ́σᾰτῐ́ς}}, {surface: ἐστιν, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἐστῐν}}]
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: Κύρου, lexemes: [{lexeme: kyros, base: true}, {lexeme: gen.sg}], readings: {attic: Κῡ́ρου}}, {surface: μήτηρ, lexemes: [{lexeme: meter, base: true}, {lexeme: nom.sg}], readings: {attic: μήτηρ}}, {surface: Παρύσατίς, lexemes: [{lexeme: parysatis, base: true}, {lexeme: nom.sg}], readings: {attic: Πᾰρῠ́σᾰτῐ́ς}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
       reverse: |-
         ἡ Κύρου μήτηρ Παρύσατίς ἐστιν
         ἡ μήτηρ ἡ Κύρου Παρύσατίς ἐστι[ν]
@@ -375,7 +375,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Ἀρταξέρξης καὶ Κῦρος ἀδελφοί εἰσιν.
-      tokens: [{surface: Ἀρταξέρξης, lexeme: artaxerxes, feats: {Case: Nom, Number: Sing}, readings: {attic: Ᾰ̓ρτᾰξέρξης}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: Κῦρος, lexeme: kyros, feats: {Case: Nom, Number: Sing}, readings: {attic: Κῦρος}}, {surface: ἀδελφοί, lexeme: adelphos, feats: {Case: 'Nom,Voc', Number: Plur}, readings: {attic: ᾰ̓δελφοί}}, {surface: εἰσιν, lexeme: eimi, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: εἰσῐν}}]
+      tokens: [{surface: Ἀρταξέρξης, lexemes: [{lexeme: artaxerxes, base: true}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓ρτᾰξέρξης}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: Κῦρος, lexemes: [{lexeme: kyros, base: true}, {lexeme: nom.sg}], readings: {attic: Κῦρος}}, {surface: ἀδελφοί, lexemes: [{lexeme: adelphos, base: true}, {lexeme: nom.pl}], readings: {attic: ᾰ̓δελφοί}}, {surface: εἰσιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: εἰσῐν}}]
       reverse: |-
         Ἀρταξέρξης καὶ Κῦρος ἀδελφοί εἰσιν
         Ἀρταξέρξης καὶ Κῦρος ἀδελφοί εἰσι
@@ -387,7 +387,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Δαρείου καὶ Παρυσάτιδος παῖδες δύο.
-      tokens: [{surface: Δαρείου, lexeme: dareios, feats: {Case: Gen, Number: Sing}, readings: {attic: Δᾱρείου}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: Παρυσάτιδος, lexeme: parysatis, feats: {Case: Gen, Number: Sing}, readings: {attic: Πᾰρῠσᾰ́τῐδος}}, {surface: παῖδες, lexeme: pais, feats: {Case: 'Nom,Voc', Gender: Masc, Number: Plur}, readings: {attic: παῖδες}}, {surface: δύο, lexeme: dyo, readings: {attic: δῠ́ο}}]
+      tokens: [{surface: Δαρείου, lexemes: [{lexeme: dareios, base: true}, {lexeme: gen.sg}], readings: {attic: Δᾱρείου}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: Παρυσάτιδος, lexemes: [{lexeme: parysatis, base: true}, {lexeme: gen.sg}], readings: {attic: Πᾰρῠσᾰ́τῐδος}}, {surface: παῖδες, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: παῖδες}}, {surface: δύο, lexeme: dyo, readings: {attic: δῠ́ο}}]
       reverse: |-
         Δαρείου καὶ Παρυσάτιδος παῖδες δύο
         δύο παῖδες Δαρείου καὶ Παρυσάτιδος
@@ -402,7 +402,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὁ τοῦ Κρίτωνος υἱός.
-      tokens: [{surface: ὁ, lexeme: ho, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {attic: ὁ}}, {surface: τοῦ, lexeme: ho, feats: {Case: Gen, Gender: Masc, Number: Sing}, n: 2, head: 3, rel: det, readings: {attic: τοῦ}}, {surface: Κρίτωνος, lexeme: kriton, feats: {Case: Gen, Number: Sing}, n: 3, readings: {attic: Κρῐ́τωνος}}, {surface: υἱός, lexeme: hyios, feats: {Case: Nom, Number: Sing}, readings: {attic: υἱός}}]
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: τοῦ, lexemes: [{lexeme: ho, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: gen.sg}], readings: {attic: τοῦ}}, {surface: Κρίτωνος, lexemes: [{lexeme: kriton, base: true, n: 3}, {lexeme: gen.sg}], readings: {attic: Κρῐ́τωνος}}, {surface: υἱός, lexemes: [{lexeme: hyios, base: true}, {lexeme: nom.sg}], readings: {attic: υἱός}}]
       reverse: |-
         ὁ τοῦ Κρίτωνος υἱός
         ὁ υἱὸς ὁ τοῦ Κρίτωνος
@@ -415,7 +415,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: πρεσβύτερος.
-      tokens: [{surface: πρεσβύτερος, lexeme: presbyteros, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {attic: πρεσβῠ́τερος}}]
+      tokens: [{surface: πρεσβύτερος, lexemes: [{lexeme: presbyteros, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: πρεσβῠ́τερος}}]
       reverse: πρεσβύτερος
   translations:
     en: (Older|The elder).
@@ -424,7 +424,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: νεώτερος.
-      tokens: [{surface: νεώτερος, lexeme: neoteros, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {attic: νεώτερος}}]
+      tokens: [{surface: νεώτερος, lexemes: [{lexeme: neoteros, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: νεώτερος}}]
       reverse: νεώτερος
   translations:
     en: (Younger|The younger).
@@ -433,7 +433,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Ἀρταξέρξης πρεσβύτερός ἐστιν.
-      tokens: [{surface: Ἀρταξέρξης, lexeme: artaxerxes, feats: {Case: Nom, Number: Sing}, n: 1, readings: {attic: Ᾰ̓ρτᾰξέρξης}}, {surface: πρεσβύτερός, lexeme: presbyteros, feats: {Case: Nom, Gender: Masc, Number: Sing}, n: 2, head: 1, rel: amod, readings: {attic: πρεσβῠ́τερός}}, {surface: ἐστιν, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἐστῐν}}]
+      tokens: [{surface: Ἀρταξέρξης, lexemes: [{lexeme: artaxerxes, base: true, n: 1}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓ρτᾰξέρξης}}, {surface: πρεσβύτερός, lexemes: [{lexeme: presbyteros, base: true, n: 2, head: 1, rel: amod}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: πρεσβῠ́τερός}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
       reverse: |-
         Ἀρταξέρξης πρεσβύτερός ἐστιν
         Ἀρταξέρξης πρεσβύτερός ἐστι
@@ -446,7 +446,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Κῦρος νεώτερός ἐστιν.
-      tokens: [{surface: Κῦρος, lexeme: kyros, feats: {Case: Nom, Number: Sing}, n: 1, readings: {attic: Κῦρος}}, {surface: νεώτερός, lexeme: neoteros, feats: {Case: Nom, Gender: Masc, Number: Sing}, n: 2, head: 1, rel: amod, readings: {attic: νεώτερός}}, {surface: ἐστιν, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἐστῐν}}]
+      tokens: [{surface: Κῦρος, lexemes: [{lexeme: kyros, base: true, n: 1}, {lexeme: nom.sg}], readings: {attic: Κῦρος}}, {surface: νεώτερός, lexemes: [{lexeme: neoteros, base: true, n: 2, head: 1, rel: amod}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: νεώτερός}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
       reverse: |-
         Κῦρος νεώτερός ἐστιν
         Κῦρος νεώτερός ἐστι
@@ -459,7 +459,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: πρεσβύτερος μὲν Ἀρταξέρξης, νεώτερος δὲ Κῦρος.
-      tokens: [{surface: πρεσβύτερος, lexeme: presbyteros, feats: {Case: Nom, Gender: Masc, Number: Sing}, n: 1, head: 3, rel: amod, readings: {attic: πρεσβῠ́τερος}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: Ἀρταξέρξης, lexeme: artaxerxes, feats: {Case: Nom, Number: Sing}, n: 3, readings: {attic: Ᾰ̓ρτᾰξέρξης}}, {surface: νεώτερος, lexeme: neoteros, feats: {Case: Nom, Gender: Masc, Number: Sing}, n: 4, head: 6, rel: amod, readings: {attic: νεώτερος}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: Κῦρος, lexeme: kyros, feats: {Case: Nom, Number: Sing}, n: 6, readings: {attic: Κῦρος}}]
+      tokens: [{surface: πρεσβύτερος, lexemes: [{lexeme: presbyteros, base: true, n: 1, head: 3, rel: amod}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: πρεσβῠ́τερος}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: Ἀρταξέρξης, lexemes: [{lexeme: artaxerxes, base: true, n: 3}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓ρτᾰξέρξης}}, {surface: νεώτερος, lexemes: [{lexeme: neoteros, base: true, n: 4, head: 6, rel: amod}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: νεώτερος}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: Κῦρος, lexemes: [{lexeme: kyros, base: true, n: 6}, {lexeme: nom.sg}], readings: {attic: Κῦρος}}]
       reverse: |-
         πρεσβύτερος μὲν Ἀρταξέρξης νεώτερος δὲ Κῦρος
         Ἀρταξέρξης μὲν πρεσβύτερος Κῦρος δὲ νεώτερος
@@ -474,7 +474,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἐγὼ μὲν πρεσβύτερός εἰμι, σὺ δὲ νεώτερος.
-      tokens: [{surface: ἐγὼ, lexeme: ego, feats: {Case: Nom, Number: Sing}, readings: {attic: ἐγὼ}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: πρεσβύτερός, lexeme: presbyteros, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {attic: πρεσβῠ́τερός}}, {surface: εἰμι, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: εἰμῐ}}, {surface: σὺ, lexeme: sy, feats: {Case: Nom, Number: Sing}, readings: {attic: σῠ̀}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: νεώτερος, lexeme: neoteros, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {attic: νεώτερος}}]
+      tokens: [{surface: ἐγὼ, lexeme: ego, feats: {Case: Nom, Number: Sing}, readings: {attic: ἐγὼ}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: πρεσβύτερός, lexemes: [{lexeme: presbyteros, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: πρεσβῠ́τερός}}, {surface: εἰμι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ}}, {surface: σὺ, lexeme: sy, feats: {Case: Nom, Number: Sing}, readings: {attic: σῠ̀}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: νεώτερος, lexemes: [{lexeme: neoteros, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: νεώτερος}}]
       reverse: |-
         ἐγὼ μὲν πρεσβύτερός εἰμι σὺ δὲ νεώτερος
         πρεσβύτερος μὲν ἐγώ εἰμι σὺ δὲ νεώτερος
@@ -489,7 +489,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἐγὼ μὲν πρεσβυτέρα εἰμί, σὺ δὲ νεωτέρα.
-      tokens: [{surface: ἐγὼ, lexeme: ego, feats: {Case: Nom, Number: Sing}, readings: {attic: ἐγὼ}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: πρεσβυτέρα, lexeme: presbyteros, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {attic: πρεσβῠτέρᾱ}}, {surface: εἰμί, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: εἰμῐ́}}, {surface: σὺ, lexeme: sy, feats: {Case: Nom, Number: Sing}, readings: {attic: σῠ̀}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: νεωτέρα, lexeme: neoteros, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {attic: νεωτέρᾱ}}]
+      tokens: [{surface: ἐγὼ, lexeme: ego, feats: {Case: Nom, Number: Sing}, readings: {attic: ἐγὼ}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: πρεσβυτέρα, lexemes: [{lexeme: presbyteros, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: πρεσβῠτέρᾱ}}, {surface: εἰμί, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ́}}, {surface: σὺ, lexeme: sy, feats: {Case: Nom, Number: Sing}, readings: {attic: σῠ̀}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: νεωτέρα, lexemes: [{lexeme: neoteros, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: νεωτέρᾱ}}]
       reverse: |-
         ἐγὼ μὲν πρεσβυτέρα εἰμί σὺ δὲ νεωτέρα
         πρεσβυτέρα μὲν ἐγώ εἰμι σὺ δὲ νεωτέρα
@@ -502,7 +502,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἡ ἀδελφὴ νεωτέρα ἐστίν.
-      tokens: [{surface: ἡ, lexeme: ho, feats: {Case: Nom, Gender: Fem, Number: Sing}, n: 1, head: 2, rel: det, readings: {attic: ἡ}}, {surface: ἀδελφὴ, lexeme: adelphe, feats: {Case: Nom, Number: Sing}, n: 2, readings: {attic: ᾰ̓δελφὴ}}, {surface: νεωτέρα, lexeme: neoteros, feats: {Case: Nom, Gender: Fem, Number: Sing}, n: 3, head: 2, rel: amod, readings: {attic: νεωτέρᾱ}}, {surface: ἐστίν, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἐστῐ́ν}}]
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: ἀδελφὴ, lexemes: [{lexeme: adelphe, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: ᾰ̓δελφὴ}}, {surface: νεωτέρα, lexemes: [{lexeme: neoteros, base: true, n: 3, head: 2, rel: amod}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: νεωτέρᾱ}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
       reverse: |-
         ἡ ἀδελφὴ νεωτέρα ἐστίν
         ἡ ἀδελφὴ νεωτέρα ἐστί
@@ -514,7 +514,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὁ μὲν πρεσβύτερος, ὁ δὲ νεώτερος.
-      tokens: [{surface: ὁ, lexeme: ho, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {attic: ὁ}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: πρεσβύτερος, lexeme: presbyteros, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {attic: πρεσβῠ́τερος}}, {surface: ὁ, lexeme: ho, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {attic: ὁ}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: νεώτερος, lexeme: neoteros, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {attic: νεώτερος}}]
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: πρεσβύτερος, lexemes: [{lexeme: presbyteros, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: πρεσβῠ́τερος}}, {surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: νεώτερος, lexemes: [{lexeme: neoteros, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: νεώτερος}}]
       reverse: ὁ μὲν πρεσβύτερος ὁ δὲ νεώτερος
   translations:
     en: One (is|was) older, the other younger.
@@ -525,7 +525,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: σὺ δὲ τίς εἶ;
-      tokens: [{surface: σὺ, lexeme: sy, feats: {Case: Nom, Number: Sing}, readings: {attic: σῠ̀}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: τίς, lexeme: tis, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {attic: τῐ́ς}}, {surface: εἶ, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}, readings: {attic: εἶ}}]
+      tokens: [{surface: σὺ, lexeme: sy, feats: {Case: Nom, Number: Sing}, readings: {attic: σῠ̀}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: τίς, lexemes: [{lexeme: tis, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: τῐ́ς}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
       reverse: |-
         σὺ δὲ τίς εἶ
         τίς δὲ σὺ εἶ
@@ -543,7 +543,7 @@ stories:
       forms:
         grc-Grek/polytonic:
           text: Δαρείου καὶ Παρυσάτιδος γίγνονται παῖδες δύο,
-          tokens: [{surface: Δαρείου, lexeme: dareios, feats: {Case: Gen, Number: Sing}, readings: {attic: Δᾱρείου}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: Παρυσάτιδος, lexeme: parysatis, feats: {Case: Gen, Number: Sing}, readings: {attic: Πᾰρῠσᾰ́τῐδος}}, {surface: γίγνονται, lexeme: gignomai, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: γῐ́γνονται}}, {surface: παῖδες, lexeme: pais, feats: {Case: 'Nom,Voc', Gender: Masc, Number: Plur}, readings: {attic: παῖδες}}, {surface: δύο, lexeme: dyo, readings: {attic: δῠ́ο}}]
+          tokens: [{surface: Δαρείου, lexemes: [{lexeme: dareios, base: true}, {lexeme: gen.sg}], readings: {attic: Δᾱρείου}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: Παρυσάτιδος, lexemes: [{lexeme: parysatis, base: true}, {lexeme: gen.sg}], readings: {attic: Πᾰρῠσᾰ́τῐδος}}, {surface: γίγνονται, lexemes: [{lexeme: gignomai, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: γῐ́γνονται}}, {surface: παῖδες, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: παῖδες}}, {surface: δύο, lexeme: dyo, readings: {attic: δῠ́ο}}]
       translations:
         en: Darius and Parysatis had two sons,
   - line:
@@ -555,7 +555,7 @@ stories:
       forms:
         grc-Grek/polytonic:
           text: πρεσβύτερος μὲν Ἀρταξέρξης, νεώτερος δὲ Κῦρος.
-          tokens: [{surface: πρεσβύτερος, lexeme: presbyteros, feats: {Case: Nom, Gender: Masc, Number: Sing}, n: 1, head: 3, rel: amod, readings: {attic: πρεσβῠ́τερος}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: Ἀρταξέρξης, lexeme: artaxerxes, feats: {Case: Nom, Number: Sing}, n: 3, readings: {attic: Ᾰ̓ρτᾰξέρξης}}, {surface: νεώτερος, lexeme: neoteros, feats: {Case: Nom, Gender: Masc, Number: Sing}, n: 4, head: 6, rel: amod, readings: {attic: νεώτερος}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: Κῦρος, lexeme: kyros, feats: {Case: Nom, Number: Sing}, n: 6, readings: {attic: Κῦρος}}]
+          tokens: [{surface: πρεσβύτερος, lexemes: [{lexeme: presbyteros, base: true, n: 1, head: 3, rel: amod}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: πρεσβῠ́τερος}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: Ἀρταξέρξης, lexemes: [{lexeme: artaxerxes, base: true, n: 3}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓ρτᾰξέρξης}}, {surface: νεώτερος, lexemes: [{lexeme: neoteros, base: true, n: 4, head: 6, rel: amod}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: νεώτερος}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: Κῦρος, lexemes: [{lexeme: kyros, base: true, n: 6}, {lexeme: nom.sg}], readings: {attic: Κῦρος}}]
       translations:
         en: Artaxerxes the elder, and Cyrus the younger.
   - choose:

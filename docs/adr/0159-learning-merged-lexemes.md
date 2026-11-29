@@ -75,6 +75,11 @@ answer could have held one of them.**
    and number one ending by declension, an agreeing word's gender and animacy zeros, a tense's zero and the person by
    paradigm, the superlative a circumfix, the defective classes `none`); its units stayed byte-identical, and its
    pronouns still choose their values.
+   grc followed (docs/rules/grc.md, 2026-11-29): its realisation rules became affixes' allomorphs in their order (a
+   tense and mood, then the person; a case and number one ending by declension, an agreeing word's gender a zero before
+   it; the comparative), chosen by the stem's class and by the ending its lemma is cited with (an allomorph's `base`,
+   new: the stem a rule's `strip` leaves does not show it); the rules left take that ending off. Its units stayed
+   byte-identical but for format 6's `merged`; its personal pronouns still choose their case, their number their own.
 3. **A typed word read back as lexemes**: the bundle's paradigm keyed by the lexemes merged, not by cell, so the
    device looks a word up and never realises (Rules notes). Credit and misses per lexeme; feedback names the lexeme
    that stood in another's place, and a word that breaks an `on` condition says which.
