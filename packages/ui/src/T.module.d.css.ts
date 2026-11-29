@@ -2,6 +2,7 @@
 declare const styles: {
   readonly focus: string;
   readonly pressable: string;
+  readonly quote: string;
   readonly ruby: string;
   readonly text: string;
   readonly token: string;

@@ -866,3 +866,43 @@ def test_chaghatay_alphabet_track(core_cli: CoreCli) -> None:
         assert len(alphabet["lexemes"]) >= 4, node["id"]
         words += len(alphabet["lexemes"])
     assert words >= 40
+
+
+def _quoted(text: dict[str, Any]) -> list[tuple[str, dict[str, str]]]:
+    """A text's runs that quote the language taught (ADR 0161), each with its quote."""
+    runs: list[tuple[str, dict[str, str]]] = []
+    previous: dict[str, str] | None = None
+    for t in cast(list[dict[str, Any]], text["tokens"]):
+        quote = cast(dict[str, str] | None, t.get("quote"))
+        if quote is not None and quote == previous:
+            runs[-1] = (runs[-1][0] + str(t["surface"]), quote)
+        elif quote is not None:
+            runs.append((str(t["surface"]), quote))
+        previous = quote
+    return runs
+
+
+def test_english_quoting_persian_marks_the_persian_as_persian(core_cli: CoreCli) -> None:
+    """A form's name in English that cites Persian (ADR 0161): the cited words, a hyphen joined to
+    one and what stands between two of them are Persian, in fa-Arab/standard; the English around
+    them is not; and the language taught's own text quotes nothing."""
+    _, compiled = build(core_cli, "fa")
+    labels = cast(list[dict[str, Any]], lexicon_json(compiled.lexicon)["labels"])
+    names = {
+        "".join(str(t["surface"]) for t in label["gloss"]["en"]["tokens"]): label["gloss"]["en"]
+        for label in labels
+    }
+    persian = {"lang": "fa-Arab-IR", "orthography": "fa-Arab/standard"}
+    assert _quoted(names["was (بود-): we"]) == [("بود-", persian)]
+    cited = next(t for n, t in names.items() if n.startswith("present without mi- ("))
+    assert _quoted(cited) == [("دارم, خواهم", persian)]
+    for s in sentences(compiled):
+        for form in cast(dict[str, dict[str, Any]], s["forms"]).values():
+            assert not any("quote" in t for t in form["text"]["tokens"]), s["id"]
+
+
+def test_support_text_citing_no_other_script_quotes_nothing(core_cli: CoreCli) -> None:
+    _, compiled = build(core_cli, "uz")
+    for s in sentences(compiled):
+        for translation in cast(dict[str, dict[str, Any]], s.get("translations", {})).values():
+            assert not any("quote" in t for t in translation["text"]["tokens"]), s["id"]

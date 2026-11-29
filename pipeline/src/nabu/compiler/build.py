@@ -12,6 +12,7 @@ import json
 import unicodedata
 from collections.abc import Callable, Iterator, Mapping
 from dataclasses import dataclass, field
+from itertools import pairwise
 from pathlib import Path
 from typing import Any, cast
 
@@ -721,7 +722,44 @@ def support_text(ctx: Ctx, orth: str, text: str, target: str) -> dict[str, Any]:
     toks = tx.auto_tokens(text, None, _script(ctx, orth))
     for i, t in enumerate(x for x in toks if x["kind"] in ("lexical", "number")):
         t["tileGroup"] = i
+    _quote(ctx, orth, toks, target)
     return {"lang": _lang_for(profile, target), "orthography": orth, "tokens": toks}
+
+
+def _quote(ctx: Ctx, orth: str, toks: list[dict[str, Any]], target: str) -> None:
+    """Marks the language taught where a text in another language quotes it (ADR 0161): a form's
+    name in English citing Persian (was (بود-): we), a note quoting a sentence. Each word in
+    another script than the text's takes the course orthography written in that script
+    (`quote`), as do the punctuation and spaces between two words quoted alike and a hyphen
+    joined to one (a cited stem or ending), so <T> sets the run apart in that orthography's
+    face and direction. A word no orthography of the language writes stays as it is. Never in
+    the language taught's own text: a Latin "OK" in Cantonese is Cantonese."""
+    language = target.split("-")[0]
+    if ctx.profiles[orth].lang.split("-")[0] == language:
+        return
+    own = _script(ctx, orth)
+    others = [o for o, p in ctx.profiles.items() if o != orth and p.lang.split("-")[0] == language]
+    found: dict[int, dict[str, str]] = {}
+    for i, t in enumerate(toks):
+        if t["kind"] != "lexical" or not tx.foreign_letters(t["surface"], own):
+            continue
+        quoted = next(
+            (o for o in others if not tx.foreign_letters(t["surface"], _script(ctx, o))), None
+        )
+        if quoted is not None:
+            found[i] = {"lang": _lang_for(ctx.profiles[quoted], target), "orthography": quoted}
+    words = sorted(found)
+    for a, b in pairwise(words):
+        between = toks[a + 1 : b]
+        if found[a] == found[b] and all(t["kind"] in ("punct", "space") for t in between):
+            for j in range(a + 1, b):
+                found[j] = found[a]
+    for i in words:
+        for j in (i - 1, i + 1):
+            if 0 <= j < len(toks) and j not in found and tx.is_hyphen(toks[j]["surface"]):
+                found[j] = found[i]
+    for i, quote in found.items():
+        toks[i]["quote"] = dict(quote)
 
 
 # ------------------------------------------------------------ the compiler

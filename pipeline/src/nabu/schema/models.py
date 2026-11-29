@@ -3747,6 +3747,19 @@ type TokenKind = Annotated[
 ]
 
 
+class Quote(BaseModel):
+    """
+    A token of the language taught that a text in another language quotes (ADR 0161): a form's name or a note in English citing Persian (was (بود-): we). The course orthography it is written in, and its tag: <T> sets each run of tokens quoting alike apart, isolated, in that orthography's face and direction. The compiler marks every word of the text in another script than the text's, the punctuation and spaces between two of them, and a hyphen joined to one (a cited stem or ending).
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    lang: ScriptedLangTag
+    orthography: OrthographyId
+
+
 class WrittenLexeme(BaseModel):
     """
     One lexeme a token writes, as a bundle has it: a course source's token lexeme, with its full id.
@@ -6210,6 +6223,7 @@ class TokenModel(BaseModel):
             min_length=1,
         ),
     ] = None
+    quote: Quote | None = None
 
 
 class AliasTable(BaseModel):
@@ -6254,9 +6268,9 @@ class BundleManifest(BaseModel):
         frozen=True,
     )
     formatVersion: Annotated[
-        Literal[6],
+        Literal[7],
         Field(
-            description="6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated."
+            description="7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated."
         ),
     ]
     id: Annotated[

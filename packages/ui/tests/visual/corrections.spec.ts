@@ -11,6 +11,7 @@ import { comparesPixels, expectNoClipping, platformFonts, settle } from "./check
 import { cellGlobals, cells, storyUrl } from "./matrix.ts";
 
 const JYUTPING = "yue-Latn-HK-jyutping";
+const READING: Readonly<Record<string, string>> = { "yue-Hant-HK": JYUTPING, fa: "fa-Latn" };
 const SECOND_ORTHOGRAPHY: Readonly<Record<string, string>> = { "uz-Latn": "uz-Cyrl", "apc-Arab": "apc-Latn", "yue-Hant-HK": "yue-Latn" };
 
 for (const cell of cells().filter((c) => c.writingMode === "horizontal-tb")) {
@@ -33,10 +34,12 @@ for (const cell of cells().filter((c) => c.writingMode === "horizontal-tb")) {
     if (second !== undefined) expect((await texts.nth(1).getAttribute("lang"))?.startsWith(second)).toBe(true);
     await expect(form.locator("[data-field=correction-translation]")).toHaveAttribute("dir", "ltr");
     await expect(form.locator("[data-field=correction-note]")).toHaveAttribute("dir", "auto");
+    // Each word's reading where the orthography pins one: Jyutping, and fa's transcription (ADR 0160), in Latin.
     const readings = form.locator("[data-field=correction-reading]");
-    if (cell.target === "yue-Hant-HK") {
+    const reading = READING[cell.target];
+    if (reading !== undefined) {
       expect(await readings.count()).toBeGreaterThan(1);
-      await expect(readings.first()).toHaveAttribute("lang", JYUTPING);
+      await expect(readings.first()).toHaveAttribute("lang", reading);
       await expect(readings.first()).toHaveAttribute("dir", "ltr");
     } else await expect(readings).toHaveCount(0);
 

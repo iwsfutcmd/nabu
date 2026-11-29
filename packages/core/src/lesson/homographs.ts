@@ -5,7 +5,7 @@
  * and a tap names the other readings with what they mean.
  */
 import type { LexemeId, SchemeId, TaggedText, Token } from "@nabu/schema";
-import { readingScheme, readingTag } from "../profile/schemes.ts";
+import { readingScheme, shownReadingTag } from "../profile/schemes.ts";
 import { allSentences, lexemesById, type CourseView } from "./course.ts";
 import { baseIdOf, lexemeIdsOf } from "./lexemes.ts";
 import { cardGloss } from "./templates.ts";
@@ -64,9 +64,12 @@ export const homographsOf = (course: CourseView, scheme: SchemeId): ReadonlyMap<
   return out;
 };
 
-/** A reading in a scheme as text of its own: tagged as the scheme's answer (zh-Latn-pinyin, chg-Latn). */
-export const readingAsText = (scheme: SchemeId, reading: string, fallback: Pick<TaggedText, "lang" | "orthography">): TaggedText => ({
-  ...(readingTag(scheme) ?? fallback),
+/**
+ * A reading in a scheme as text of its own, tagged by `shownReadingTag`: as the scheme's answer
+ * (zh-Latn-pinyin, chg-Latn), else in the scheme's language (fa-Latn), else as the text it reads.
+ */
+export const readingAsText = (scheme: SchemeId, reading: string, text: Pick<TaggedText, "lang" | "orthography">): TaggedText => ({
+  ...shownReadingTag(scheme, text),
   tokens: [{ surface: reading, kind: "lexical" }],
 });
 
