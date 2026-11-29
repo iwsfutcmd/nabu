@@ -3497,13 +3497,21 @@ export interface Condition {
   readonly context?: Slug4;
 }
 /**
- * One form of a lexeme by context. With no condition it is the one used elsewhere, or one whose condition no one has stated yet. It has `form`, or the spellings pinned until its language has a lexical-form notation.
+ * One form of a lexeme by context. With no condition it is the one used elsewhere, or one whose condition no one has stated yet. It has `form`, or the spellings pinned until its language has a lexical-form notation; or it is `none`.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "Allomorph".
  */
 export interface Allomorph {
   readonly form?: string;
+  /**
+   * Of a circumfix (ADR 0158), a lexeme after its base: its part before the base, written before the word as it stands where the lexeme merges, where this allomorph is chosen (bar's participle g-…-t, sk's superlative naj-…-š-).
+   */
+  readonly prefix?: string;
+  /**
+   * true: where its conditions hold the lexeme has no form, and the word cannot be made (a defective paradigm: a plural-only noun's singular, an adjective with no comparative). No `form`, `prefix` or `free`.
+   */
+  readonly none?: true;
   readonly after?: Condition1;
   readonly before?: Condition2;
   /**

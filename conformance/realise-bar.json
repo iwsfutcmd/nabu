@@ -1,5 +1,5 @@
 {
- "$comment": "South Tyrolean's rules (docs/rules/bar.md; lexicons/bar/language.yaml, lexemes.yaml): realise/bar runs bar's own rules and lexicon, a vector per branch of every realisation rule and rewrite, the listed and pinned forms, and the tokens that write two lexemes (afn, geat's), with `spellings: false` as the compiler's token check asks; each from a form the course writes, where the note names it, or else Moser's or Claude's (said so).",
+ "$comment": "South Tyrolean's rules (docs/rules/bar.md; lexicons/bar/language.yaml, lexemes.yaml): realise/bar runs bar's own rules and lexicon, a vector per branch of every realisation rule and rewrite, the listed and pinned forms, and the tokens that write two lexemes (afn, geat's), with `spellings: false` as the compiler's token check asks; each from a form the course writes, where the note names it, or else Moser's or Claude's (said so). Since bar merges lexemes (ADR 0158, 2026-11-29), a token's tense, person, number, case and gender are the lexemes that bring them (the person endings; the zeros pres, past, sub, nom, acc, dat; ms, fs, ns, sg, pl, inf; ptcp, the participle's g- … -t a circumfix); every expected form is unchanged, and what was a realisation rule's branch is an affix's allomorph.",
  "vectors": [
   {
    "id": "realise/bar/present/1sg",
@@ -10,14 +10,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:redn",
-      "base": true,
-      "feats": {
-       "Mood": "Ind",
-       "Tense": "Pres",
-       "VerbForm": "Fin",
-       "Person": "1",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:1sg"
      }
     ]
    },
@@ -26,12 +25,14 @@
     "value": {
      "form": "red",
      "status": "given",
-     "steps": [
-      {
-       "rule": "rule:bar-present",
-       "branch": "1sg"
-      }
-     ]
+     "steps": [],
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "1"
+     }
     }
    },
    "note": "u02: I red deitsch (s.u02)."
@@ -45,14 +46,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:redn",
-      "base": true,
-      "feats": {
-       "Mood": "Ind",
-       "Tense": "Pres",
-       "VerbForm": "Fin",
-       "Person": "2",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:2sg"
      }
     ]
    },
@@ -61,12 +61,15 @@
     "value": {
      "form": "red+sch",
      "status": "given",
-     "steps": [
-      {
-       "rule": "rule:bar-present",
-       "branch": "2sg"
-      }
-     ]
+     "steps": [],
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "2"
+     },
+     "inflected": true
     }
    },
    "note": "u02: Redsch du walsch?"
@@ -80,14 +83,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:redn",
-      "base": true,
-      "feats": {
-       "Mood": "Ind",
-       "Tense": "Pres",
-       "VerbForm": "Fin",
-       "Person": "3",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:3sg"
      }
     ]
    },
@@ -96,12 +98,15 @@
     "value": {
      "form": "red+t",
      "status": "given",
-     "steps": [
-      {
-       "rule": "rule:bar-present",
-       "branch": "3sg"
-      }
-     ]
+     "steps": [],
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "3"
+     },
+     "inflected": true
     }
    },
    "note": "the course: redt."
@@ -115,14 +120,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:redn",
-      "base": true,
-      "feats": {
-       "Mood": "Ind",
-       "Tense": "Pres",
-       "VerbForm": "Fin",
-       "Person": "2",
-       "Number": "Plur"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:2pl"
      }
     ]
    },
@@ -131,12 +135,15 @@
     "value": {
      "form": "red+ts",
      "status": "given",
-     "steps": [
-      {
-       "rule": "rule:bar-present",
-       "branch": "2pl"
-      }
-     ]
+     "steps": [],
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Plur",
+      "Person": "2"
+     },
+     "inflected": true
     }
    },
    "note": "the course: Redts es …?"
@@ -150,14 +157,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:redn",
-      "base": true,
-      "feats": {
-       "Mood": "Ind",
-       "Tense": "Pres",
-       "VerbForm": "Fin",
-       "Person": "1",
-       "Number": "Plur"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:1pl"
      }
     ]
    },
@@ -166,12 +172,15 @@
     "value": {
      "form": "red+n",
      "status": "given",
-     "steps": [
-      {
-       "rule": "rule:bar-present",
-       "branch": "pl"
-      }
-     ]
+     "steps": [],
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Plur",
+      "Person": "1"
+     },
+     "inflected": true
     }
    },
    "note": "the course: mir redn."
@@ -185,14 +194,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:kinnen",
-      "base": true,
-      "feats": {
-       "Mood": "Ind",
-       "Tense": "Pres",
-       "VerbForm": "Fin",
-       "Person": "1",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:1sg"
      }
     ]
    },
@@ -201,12 +209,15 @@
     "value": {
      "form": "konn",
      "status": "listed",
-     "steps": [
-      {
-       "rule": "rule:bar-modal",
-       "branch": "sg"
-      }
-     ]
+     "steps": [],
+     "listed": "lexeme:kinnen|stem:konn",
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "1"
+     }
     }
    },
    "note": "the course: i konn; the listed singular stem konn."
@@ -220,14 +231,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:miassn",
-      "base": true,
-      "feats": {
-       "Mood": "Ind",
-       "Tense": "Pres",
-       "VerbForm": "Fin",
-       "Person": "3",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:3sg"
      }
     ]
    },
@@ -236,12 +246,16 @@
     "value": {
      "form": "muaß",
      "status": "listed",
-     "steps": [
-      {
-       "rule": "rule:bar-modal",
-       "branch": "sg"
-      }
-     ]
+     "steps": [],
+     "listed": "lexeme:miassn|stem:muaß",
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "3"
+     },
+     "inflected": true
     }
    },
    "note": "no -t for he (Moser: muaß [akrat]); the course writes no 3sg of a modal."
@@ -255,14 +269,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:megn",
-      "base": true,
-      "feats": {
-       "Mood": "Ind",
-       "Tense": "Pres",
-       "VerbForm": "Fin",
-       "Person": "2",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:2sg"
      }
     ]
    },
@@ -271,12 +284,16 @@
     "value": {
      "form": "mog+sch",
      "status": "listed",
-     "steps": [
-      {
-       "rule": "rule:bar-modal",
-       "branch": "2sg"
-      }
-     ]
+     "steps": [],
+     "listed": "lexeme:megn|stem:mog",
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "2"
+     },
+     "inflected": true
     }
    },
    "note": "the course: Mogsch …?"
@@ -290,14 +307,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:welln",
-      "base": true,
-      "feats": {
-       "Mood": "Ind",
-       "Tense": "Pres",
-       "VerbForm": "Fin",
-       "Person": "2",
-       "Number": "Plur"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:2pl"
      }
     ]
    },
@@ -306,12 +322,15 @@
     "value": {
      "form": "well+ts",
      "status": "given",
-     "steps": [
-      {
-       "rule": "rule:bar-modal",
-       "branch": "2pl"
-      }
-     ]
+     "steps": [],
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Plur",
+      "Person": "2"
+     },
+     "inflected": true
     }
    },
    "note": "the course: wellts."
@@ -325,14 +344,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:kinnen",
-      "base": true,
-      "feats": {
-       "Mood": "Ind",
-       "Tense": "Pres",
-       "VerbForm": "Fin",
-       "Person": "1",
-       "Number": "Plur"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:1pl"
      }
     ]
    },
@@ -343,13 +361,17 @@
      "status": "given",
      "steps": [
       {
-       "rule": "rule:bar-modal",
-       "branch": "pl"
-      },
-      {
        "rule": "rule:bar-nasal"
       }
-     ]
+     ],
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Plur",
+      "Person": "1"
+     },
+     "inflected": true
     }
    },
    "note": "the course: mir kinnen; -en after a nasal."
@@ -363,14 +385,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:sein",
-      "base": true,
-      "feats": {
-       "Mood": "Ind",
-       "Tense": "Past",
-       "VerbForm": "Fin",
-       "Person": "3",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:past"
+     },
+     {
+      "lexeme": "lexeme:3sg"
      }
     ]
    },
@@ -379,12 +400,16 @@
     "value": {
      "form": "wor",
      "status": "listed",
-     "steps": [
-      {
-       "rule": "rule:bar-past",
-       "branch": "sg"
-      }
-     ]
+     "steps": [],
+     "listed": "lexeme:sein|stem:wor",
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Past",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "3"
+     },
+     "inflected": true
     }
    },
    "note": "the course: Wia wor dei Wochnend?"
@@ -398,14 +423,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:sein",
-      "base": true,
-      "feats": {
-       "Mood": "Ind",
-       "Tense": "Past",
-       "VerbForm": "Fin",
-       "Person": "2",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:past"
+     },
+     {
+      "lexeme": "lexeme:2sg"
      }
     ]
    },
@@ -414,12 +438,16 @@
     "value": {
      "form": "wor+sch",
      "status": "listed",
-     "steps": [
-      {
-       "rule": "rule:bar-past",
-       "branch": "2sg"
-      }
-     ]
+     "steps": [],
+     "listed": "lexeme:sein|stem:wor",
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Past",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "2"
+     },
+     "inflected": true
     }
    },
    "note": "the course: worsch."
@@ -433,14 +461,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:sein",
-      "base": true,
-      "feats": {
-       "Mood": "Ind",
-       "Tense": "Past",
-       "VerbForm": "Fin",
-       "Person": "1",
-       "Number": "Plur"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:past"
+     },
+     {
+      "lexeme": "lexeme:1pl"
      }
     ]
    },
@@ -449,12 +476,16 @@
     "value": {
      "form": "wor+n",
      "status": "listed",
-     "steps": [
-      {
-       "rule": "rule:bar-past",
-       "branch": "pl"
-      }
-     ]
+     "steps": [],
+     "listed": "lexeme:sein|stem:wor",
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Past",
+      "VerbForm": "Fin",
+      "Number": "Plur",
+      "Person": "1"
+     },
+     "inflected": true
     }
    },
    "note": "the course: mir worn."
@@ -468,14 +499,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:sein",
-      "base": true,
-      "feats": {
-       "Mood": "Ind",
-       "Tense": "Past",
-       "VerbForm": "Fin",
-       "Person": "2",
-       "Number": "Plur"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:past"
+     },
+     {
+      "lexeme": "lexeme:2pl"
      }
     ]
    },
@@ -484,12 +514,16 @@
     "value": {
      "form": "wor+ts",
      "status": "listed",
-     "steps": [
-      {
-       "rule": "rule:bar-past",
-       "branch": "2pl"
-      }
-     ]
+     "steps": [],
+     "listed": "lexeme:sein|stem:wor",
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Past",
+      "VerbForm": "Fin",
+      "Number": "Plur",
+      "Person": "2"
+     },
+     "inflected": true
     }
    },
    "note": "Claude's: es worts; the course writes none."
@@ -503,14 +537,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:tian",
-      "base": true,
-      "feats": {
-       "Mood": "Sub",
-       "Tense": "Past",
-       "VerbForm": "Fin",
-       "Person": "1",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:sub"
+     },
+     {
+      "lexeme": "lexeme:1sg"
      }
     ]
    },
@@ -519,12 +552,15 @@
     "value": {
      "form": "tat",
      "status": "listed",
-     "steps": [
-      {
-       "rule": "rule:bar-subjunctive",
-       "branch": "sg"
-      }
-     ]
+     "steps": [],
+     "listed": "lexeme:tian|stem:tat",
+     "feats": {
+      "Mood": "Sub",
+      "Tense": "Past",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "1"
+     }
     }
    },
    "note": "the course: I tat gearn kemmen."
@@ -538,14 +574,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:hobm",
-      "base": true,
-      "feats": {
-       "Mood": "Sub",
-       "Tense": "Past",
-       "VerbForm": "Fin",
-       "Person": "2",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:sub"
+     },
+     {
+      "lexeme": "lexeme:2sg"
      }
     ]
    },
@@ -554,12 +589,16 @@
     "value": {
      "form": "hatt+sch",
      "status": "listed",
-     "steps": [
-      {
-       "rule": "rule:bar-subjunctive",
-       "branch": "2sg"
-      }
-     ]
+     "steps": [],
+     "listed": "lexeme:hobm|stem:hatt",
+     "feats": {
+      "Mood": "Sub",
+      "Tense": "Past",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "2"
+     },
+     "inflected": true
     }
    },
    "note": "the course: Hattsch du gearn an Krapfn?"
@@ -573,14 +612,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:hobm",
-      "base": true,
-      "feats": {
-       "Mood": "Sub",
-       "Tense": "Past",
-       "VerbForm": "Fin",
-       "Person": "1",
-       "Number": "Plur"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:sub"
+     },
+     {
+      "lexeme": "lexeme:1pl"
      }
     ]
    },
@@ -589,12 +627,16 @@
     "value": {
      "form": "hatt+n",
      "status": "listed",
-     "steps": [
-      {
-       "rule": "rule:bar-subjunctive",
-       "branch": "pl"
-      }
-     ]
+     "steps": [],
+     "listed": "lexeme:hobm|stem:hatt",
+     "feats": {
+      "Mood": "Sub",
+      "Tense": "Past",
+      "VerbForm": "Fin",
+      "Number": "Plur",
+      "Person": "1"
+     },
+     "inflected": true
     }
    },
    "note": "the course: mir hattn."
@@ -608,14 +650,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:tian",
-      "base": true,
-      "feats": {
-       "Mood": "Sub",
-       "Tense": "Past",
-       "VerbForm": "Fin",
-       "Person": "2",
-       "Number": "Plur"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:sub"
+     },
+     {
+      "lexeme": "lexeme:2pl"
      }
     ]
    },
@@ -626,14 +667,19 @@
      "status": "listed",
      "steps": [
       {
-       "rule": "rule:bar-subjunctive",
-       "branch": "2pl"
-      },
-      {
        "rule": "rule:bar-epenthesis",
        "branch": "t"
       }
-     ]
+     ],
+     "listed": "lexeme:tian|stem:tat",
+     "feats": {
+      "Mood": "Sub",
+      "Tense": "Past",
+      "VerbForm": "Fin",
+      "Number": "Plur",
+      "Person": "2"
+     },
+     "inflected": true
     }
    },
    "note": "Claude's: es tatets (-et after t); the course writes none."
@@ -647,13 +693,10 @@
     "lexemes": [
      {
       "lexeme": "lexeme:schaugn",
-      "base": true,
-      "feats": {
-       "Mood": "Imp",
-       "Number": "Sing",
-       "Person": "2",
-       "VerbForm": "Fin"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:imp.sg"
      }
     ]
    },
@@ -662,12 +705,13 @@
     "value": {
      "form": "schaug",
      "status": "given",
-     "steps": [
-      {
-       "rule": "rule:bar-imperative",
-       "branch": "2sg"
-      }
-     ]
+     "steps": [],
+     "feats": {
+      "Mood": "Imp",
+      "Number": "Sing",
+      "Person": "2",
+      "VerbForm": "Fin"
+     }
     }
    },
    "note": "the course: Schaug!"
@@ -681,13 +725,10 @@
     "lexemes": [
      {
       "lexeme": "lexeme:kemmen",
-      "base": true,
-      "feats": {
-       "Mood": "Imp",
-       "Number": "Plur",
-       "Person": "2",
-       "VerbForm": "Fin"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:imp.pl"
      }
     ]
    },
@@ -696,12 +737,14 @@
     "value": {
      "form": "kemm+ts",
      "status": "given",
-     "steps": [
-      {
-       "rule": "rule:bar-imperative",
-       "branch": "2pl"
-      }
-     ]
+     "steps": [],
+     "feats": {
+      "Mood": "Imp",
+      "Number": "Plur",
+      "Person": "2",
+      "VerbForm": "Fin"
+     },
+     "inflected": true
     }
    },
    "note": "Moser: kemmts [umma]; the course writes none."
@@ -715,10 +758,10 @@
     "lexemes": [
      {
       "lexeme": "lexeme:fohrn",
-      "base": true,
-      "feats": {
-       "VerbForm": "Inf"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:inf"
      }
     ]
    },
@@ -727,12 +770,11 @@
     "value": {
      "form": "fohr+n",
      "status": "given",
-     "steps": [
-      {
-       "rule": "rule:bar-infinitive",
-       "branch": "inf"
-      }
-     ]
+     "steps": [],
+     "feats": {
+      "VerbForm": "Inf"
+     },
+     "inflected": true
     }
    },
    "note": "the course: noch Meran fohrn."
@@ -746,10 +788,10 @@
     "lexemes": [
      {
       "lexeme": "lexeme:mochn",
-      "base": true,
-      "feats": {
-       "VerbForm": "Part"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ptcp"
      }
     ]
    },
@@ -758,16 +800,11 @@
     "value": {
      "form": "g+moch+t",
      "status": "given",
-     "steps": [
-      {
-       "rule": "rule:bar-participle",
-       "branch": "ge"
-      },
-      {
-       "rule": "rule:bar-participle",
-       "branch": "t"
-      }
-     ]
+     "steps": [],
+     "feats": {
+      "VerbForm": "Part"
+     },
+     "inflected": true
     }
    },
    "note": "the course: gmocht."
@@ -781,10 +818,10 @@
     "lexemes": [
      {
       "lexeme": "lexeme:fohrn",
-      "base": true,
-      "feats": {
-       "VerbForm": "Part"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ptcp"
      }
     ]
    },
@@ -793,16 +830,11 @@
     "value": {
      "form": "g+fohr+n",
      "status": "given",
-     "steps": [
-      {
-       "rule": "rule:bar-participle-strong",
-       "branch": "ge"
-      },
-      {
-       "rule": "rule:bar-participle-strong",
-       "branch": "n"
-      }
-     ]
+     "steps": [],
+     "feats": {
+      "VerbForm": "Part"
+     },
+     "inflected": true
     }
    },
    "note": "the course: Ihr Freind isch noch Wien gfohrn."
@@ -816,10 +848,10 @@
     "lexemes": [
      {
       "lexeme": "lexeme:megn",
-      "base": true,
-      "feats": {
-       "VerbForm": "Part"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ptcp"
      }
     ]
    },
@@ -828,12 +860,11 @@
     "value": {
      "form": "meg+n",
      "status": "given",
-     "steps": [
-      {
-       "rule": "rule:bar-participle-modal",
-       "branch": "inf"
-      }
-     ]
+     "steps": [],
+     "feats": {
+      "VerbForm": "Part"
+     },
+     "inflected": true
     }
    },
    "note": "Moser: hat megn [megn]; the course writes none."
@@ -847,11 +878,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:kind",
-      "base": true,
-      "feats": {
-       "Case": "Nom",
-       "Number": "Plur"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pl"
+     },
+     {
+      "lexeme": "lexeme:nom"
      }
     ]
    },
@@ -860,12 +893,13 @@
     "value": {
      "form": "Kind+er",
      "status": "given",
-     "steps": [
-      {
-       "rule": "rule:bar-plural-er",
-       "branch": "pl"
-      }
-     ]
+     "steps": [],
+     "feats": {
+      "Gender": "Neut",
+      "Number": "Plur",
+      "Case": "Nom"
+     },
+     "inflected": true
     }
    },
    "note": "the course: Di Kinder sein untn."
@@ -879,11 +913,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:kind",
-      "base": true,
-      "feats": {
-       "Case": "Acc",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:sg"
+     },
+     {
+      "lexeme": "lexeme:acc"
      }
     ]
    },
@@ -892,12 +928,12 @@
     "value": {
      "form": "Kind",
      "status": "given",
-     "steps": [
-      {
-       "rule": "rule:bar-plural-er",
-       "branch": "sg"
-      }
-     ]
+     "steps": [],
+     "feats": {
+      "Gender": "Neut",
+      "Number": "Sing",
+      "Case": "Acc"
+     }
     }
    },
    "note": "the course: a Kind."
@@ -911,11 +947,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:keschtn",
-      "base": true,
-      "feats": {
-       "Case": "Acc",
-       "Number": "Plur"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pl"
+     },
+     {
+      "lexeme": "lexeme:acc"
      }
     ]
    },
@@ -926,13 +964,15 @@
      "status": "given",
      "steps": [
       {
-       "rule": "rule:bar-plural-n",
-       "branch": "pl"
-      },
-      {
        "rule": "rule:bar-degemination"
       }
-     ]
+     ],
+     "feats": {
+      "Gender": "Fem",
+      "Number": "Plur",
+      "Case": "Acc"
+     },
+     "inflected": true
     }
    },
    "note": "the course: Keschtn; -n and a final n are one (rule:bar-degemination)."
@@ -946,11 +986,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:tatte",
-      "base": true,
-      "feats": {
-       "Case": "Dat",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:sg"
+     },
+     {
+      "lexeme": "lexeme:dat"
      }
     ]
    },
@@ -959,12 +1001,12 @@
     "value": {
      "form": "Tatte",
      "status": "given",
-     "steps": [
-      {
-       "rule": "rule:bar-plural-n",
-       "branch": "sg"
-      }
-     ]
+     "steps": [],
+     "feats": {
+      "Gender": "Masc",
+      "Number": "Sing",
+      "Case": "Dat"
+     }
     }
    },
    "note": "a singular as it is: Tatte."
@@ -978,11 +1020,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:knedl",
-      "base": true,
-      "feats": {
-       "Case": "Acc",
-       "Number": "Plur"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pl"
+     },
+     {
+      "lexeme": "lexeme:acc"
      }
     ]
    },
@@ -991,12 +1035,13 @@
     "value": {
      "form": "Knedl",
      "status": "given",
-     "steps": [
-      {
-       "rule": "rule:bar-plural-zero",
-       "branch": "pl"
-      }
-     ]
+     "steps": [],
+     "feats": {
+      "Gender": "Masc",
+      "Number": "Plur",
+      "Case": "Acc"
+     },
+     "inflected": true
     }
    },
    "note": "the course: I iss gearn Knedl."
@@ -1010,11 +1055,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:hund",
-      "base": true,
-      "feats": {
-       "Case": "Acc",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:sg"
+     },
+     {
+      "lexeme": "lexeme:acc"
      }
     ]
    },
@@ -1023,12 +1070,12 @@
     "value": {
      "form": "Hund",
      "status": "given",
-     "steps": [
-      {
-       "rule": "rule:bar-plural-zero",
-       "branch": "sg"
-      }
-     ]
+     "steps": [],
+     "feats": {
+      "Gender": "Masc",
+      "Number": "Sing",
+      "Case": "Acc"
+     }
     }
    },
    "note": "the course: Mir hobm koan Hund."
@@ -1042,11 +1089,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:leit",
-      "base": true,
-      "feats": {
-       "Case": "Dat",
-       "Number": "Plur"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pl"
+     },
+     {
+      "lexeme": "lexeme:dat"
      }
     ]
    },
@@ -1055,12 +1104,12 @@
     "value": {
      "form": "Leit",
      "status": "given",
-     "steps": [
-      {
-       "rule": "rule:bar-plural-only",
-       "branch": "pl"
-      }
-     ]
+     "steps": [],
+     "feats": {
+      "Number": "Plur",
+      "Case": "Dat"
+     },
+     "inflected": true
     }
    },
    "note": "Leit, with no singular; the course writes only its citation (Nom)."
@@ -1074,11 +1123,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:kuchl",
-      "base": true,
-      "feats": {
-       "Case": "Dat",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:sg"
+     },
+     {
+      "lexeme": "lexeme:dat"
      }
     ]
    },
@@ -1087,12 +1138,12 @@
     "value": {
      "form": "Kuchl",
      "status": "given",
-     "steps": [
-      {
-       "rule": "rule:bar-noun",
-       "branch": "sg"
-      }
-     ]
+     "steps": [],
+     "feats": {
+      "Gender": "Fem",
+      "Number": "Sing",
+      "Case": "Dat"
+     }
     }
    },
    "note": "the course: in der Kuchl."
@@ -1106,11 +1157,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:bozn",
-      "base": true,
-      "feats": {
-       "Case": "Dat",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:sg"
+     },
+     {
+      "lexeme": "lexeme:dat"
      }
     ]
    },
@@ -1119,12 +1172,12 @@
     "value": {
      "form": "Bozn",
      "status": "given",
-     "steps": [
-      {
-       "rule": "rule:bar-name",
-       "branch": "sg"
-      }
-     ]
+     "steps": [],
+     "feats": {
+      "Gender": "Neut",
+      "Number": "Sing",
+      "Case": "Dat"
+     }
     }
    },
    "note": "the course: va Bozn."
@@ -1138,12 +1191,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:schian",
-      "base": true,
-      "feats": {
-       "Case": "Nom",
-       "Gender": "Masc",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ms"
+     },
+     {
+      "lexeme": "lexeme:nom"
      }
     ]
    },
@@ -1152,12 +1206,13 @@
     "value": {
      "form": "schian+er",
      "status": "given",
-     "steps": [
-      {
-       "rule": "rule:bar-adjective",
-       "branch": "m"
-      }
-     ]
+     "steps": [],
+     "feats": {
+      "Gender": "Masc",
+      "Number": "Sing",
+      "Case": "Nom"
+     },
+     "inflected": true
     }
    },
    "note": "the course: Do isch a schianer See."
@@ -1171,12 +1226,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:groaß",
-      "base": true,
-      "feats": {
-       "Case": "Acc",
-       "Gender": "Masc",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ms"
+     },
+     {
+      "lexeme": "lexeme:acc"
      }
     ]
    },
@@ -1185,12 +1241,13 @@
     "value": {
      "form": "groaß+n",
      "status": "given",
-     "steps": [
-      {
-       "rule": "rule:bar-adjective",
-       "branch": "m-acc"
-      }
-     ]
+     "steps": [],
+     "feats": {
+      "Gender": "Masc",
+      "Number": "Sing",
+      "Case": "Acc"
+     },
+     "inflected": true
     }
    },
    "note": "the course: an groaßn Morkt."
@@ -1204,12 +1261,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:liab",
-      "base": true,
-      "feats": {
-       "Case": "Nom",
-       "Gender": "Fem",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:fs"
+     },
+     {
+      "lexeme": "lexeme:nom"
      }
     ]
    },
@@ -1218,12 +1276,13 @@
     "value": {
      "form": "liab+e",
      "status": "given",
-     "steps": [
-      {
-       "rule": "rule:bar-adjective",
-       "branch": "f"
-      }
-     ]
+     "steps": [],
+     "feats": {
+      "Gender": "Fem",
+      "Number": "Sing",
+      "Case": "Nom"
+     },
+     "inflected": true
     }
    },
    "note": "the course: a liabe Frau."
@@ -1237,12 +1296,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:kolt",
-      "base": true,
-      "feats": {
-       "Case": "Acc",
-       "Gender": "Neut",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ns"
+     },
+     {
+      "lexeme": "lexeme:acc"
      }
     ]
    },
@@ -1251,12 +1311,13 @@
     "value": {
      "form": "kolt+s",
      "status": "given",
-     "steps": [
-      {
-       "rule": "rule:bar-adjective",
-       "branch": "n"
-      }
-     ]
+     "steps": [],
+     "feats": {
+      "Gender": "Neut",
+      "Number": "Sing",
+      "Case": "Acc"
+     },
+     "inflected": true
     }
    },
    "note": "the course: a kolts Bier."
@@ -1270,12 +1331,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:a",
-      "base": true,
-      "feats": {
-       "Case": "Acc",
-       "Gender": "Masc",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ms"
+     },
+     {
+      "lexeme": "lexeme:acc"
      }
     ]
    },
@@ -1284,12 +1346,15 @@
     "value": {
      "form": "a+n",
      "status": "given",
-     "steps": [
-      {
-       "rule": "rule:bar-ein",
-       "branch": "m-acc"
-      }
-     ]
+     "steps": [],
+     "feats": {
+      "Definite": "Ind",
+      "PronType": "Art",
+      "Gender": "Masc",
+      "Number": "Sing",
+      "Case": "Acc"
+     },
+     "inflected": true
     }
    },
    "note": "the course: I hon an Bruader."
@@ -1303,12 +1368,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:a",
-      "base": true,
-      "feats": {
-       "Case": "Dat",
-       "Gender": "Neut",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ns"
+     },
+     {
+      "lexeme": "lexeme:dat"
      }
     ]
    },
@@ -1317,12 +1383,15 @@
     "value": {
      "form": "a+n",
      "status": "given",
-     "steps": [
-      {
-       "rule": "rule:bar-ein",
-       "branch": "n-dat"
-      }
-     ]
+     "steps": [],
+     "feats": {
+      "Definite": "Ind",
+      "PronType": "Art",
+      "Gender": "Neut",
+      "Number": "Sing",
+      "Case": "Dat"
+     },
+     "inflected": true
     }
    },
    "note": "the course: in an Kondominium."
@@ -1336,12 +1405,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:mei",
-      "base": true,
-      "feats": {
-       "Case": "Nom",
-       "Gender": "Fem",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:fs"
+     },
+     {
+      "lexeme": "lexeme:nom"
      }
     ]
    },
@@ -1350,12 +1420,17 @@
     "value": {
      "form": "mei",
      "status": "given",
-     "steps": [
-      {
-       "rule": "rule:bar-ein",
-       "branch": "nom"
-      }
-     ]
+     "steps": [],
+     "feats": {
+      "Number[psor]": "Sing",
+      "Person[psor]": "1",
+      "Poss": "Yes",
+      "PronType": "Prs",
+      "Gender": "Fem",
+      "Number": "Sing",
+      "Case": "Nom"
+     },
+     "inflected": true
     }
    },
    "note": "the course: mei Oma."
@@ -1369,12 +1444,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:a",
-      "base": true,
-      "feats": {
-       "Case": "Acc",
-       "Gender": "Neut",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ns"
+     },
+     {
+      "lexeme": "lexeme:acc"
      }
     ]
    },
@@ -1383,12 +1459,15 @@
     "value": {
      "form": "a",
      "status": "given",
-     "steps": [
-      {
-       "rule": "rule:bar-ein",
-       "branch": "acc"
-      }
-     ]
+     "steps": [],
+     "feats": {
+      "Definite": "Ind",
+      "PronType": "Art",
+      "Gender": "Neut",
+      "Number": "Sing",
+      "Case": "Acc"
+     },
+     "inflected": true
     }
    },
    "note": "the course: a Bier."
@@ -1402,14 +1481,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:kemmen",
-      "base": true,
-      "feats": {
-       "Mood": "Ind",
-       "Tense": "Pres",
-       "VerbForm": "Fin",
-       "Person": "1",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:1sg"
      }
     ]
    },
@@ -1420,13 +1498,16 @@
      "status": "given",
      "steps": [
       {
-       "rule": "rule:bar-present",
-       "branch": "1sg"
-      },
-      {
        "rule": "rule:bar-e-i"
       }
-     ]
+     ],
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "1"
+     }
     }
    },
    "note": "the course: i kimm."
@@ -1440,13 +1521,10 @@
     "lexemes": [
      {
       "lexeme": "lexeme:gebm",
-      "base": true,
-      "feats": {
-       "Mood": "Imp",
-       "Number": "Sing",
-       "Person": "2",
-       "VerbForm": "Fin"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:imp.sg"
      }
     ]
    },
@@ -1457,13 +1535,15 @@
      "status": "given",
      "steps": [
       {
-       "rule": "rule:bar-imperative",
-       "branch": "2sg"
-      },
-      {
        "rule": "rule:bar-e-i"
       }
-     ]
+     ],
+     "feats": {
+      "Mood": "Imp",
+      "Number": "Sing",
+      "Person": "2",
+      "VerbForm": "Fin"
+     }
     }
    },
    "note": "the course: Gib mir …"
@@ -1477,14 +1557,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:essn",
-      "base": true,
-      "feats": {
-       "Mood": "Ind",
-       "Tense": "Pres",
-       "VerbForm": "Fin",
-       "Person": "3",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:3sg"
      }
     ]
    },
@@ -1495,13 +1574,17 @@
      "status": "given",
      "steps": [
       {
-       "rule": "rule:bar-present",
-       "branch": "3sg"
-      },
-      {
        "rule": "rule:bar-e-i"
       }
-     ]
+     ],
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "3"
+     },
+     "inflected": true
     }
    },
    "note": "the course: er isst."
@@ -1515,11 +1598,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:apfl",
-      "base": true,
-      "feats": {
-       "Case": "Acc",
-       "Number": "Plur"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pl"
+     },
+     {
+      "lexeme": "lexeme:acc"
      }
     ]
    },
@@ -1530,14 +1615,16 @@
      "status": "given",
      "steps": [
       {
-       "rule": "rule:bar-plural-zero",
-       "branch": "pl"
-      },
-      {
        "rule": "rule:bar-umlaut",
        "branch": "vowel"
       }
-     ]
+     ],
+     "feats": {
+      "Gender": "Masc",
+      "Number": "Plur",
+      "Case": "Acc"
+     },
+     "inflected": true
     }
    },
    "note": "the course: Epfl."
@@ -1551,11 +1638,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:tog",
-      "base": true,
-      "feats": {
-       "Case": "Acc",
-       "Number": "Plur"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pl"
+     },
+     {
+      "lexeme": "lexeme:acc"
      }
     ]
    },
@@ -1566,14 +1655,16 @@
      "status": "given",
      "steps": [
       {
-       "rule": "rule:bar-plural-zero",
-       "branch": "pl"
-      },
-      {
        "rule": "rule:bar-umlaut",
        "branch": "vowel"
       }
-     ]
+     ],
+     "feats": {
+      "Gender": "Masc",
+      "Number": "Plur",
+      "Case": "Acc"
+     },
+     "inflected": true
     }
    },
    "note": "the course: Teg."
@@ -1587,11 +1678,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:haus",
-      "base": true,
-      "feats": {
-       "Case": "Nom",
-       "Number": "Plur"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pl"
+     },
+     {
+      "lexeme": "lexeme:nom"
      }
     ]
    },
@@ -1602,14 +1695,16 @@
      "status": "given",
      "steps": [
       {
-       "rule": "rule:bar-plural-er",
-       "branch": "pl"
-      },
-      {
        "rule": "rule:bar-umlaut",
        "branch": "au"
       }
-     ]
+     ],
+     "feats": {
+      "Gender": "Neut",
+      "Number": "Plur",
+      "Case": "Nom"
+     },
+     "inflected": true
     }
    },
    "note": "the course's notes: Plural Heiser (haus)."
@@ -1623,11 +1718,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:bruader",
-      "base": true,
-      "feats": {
-       "Case": "Nom",
-       "Number": "Plur"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pl"
+     },
+     {
+      "lexeme": "lexeme:nom"
      }
     ]
    },
@@ -1638,14 +1735,16 @@
      "status": "given",
      "steps": [
       {
-       "rule": "rule:bar-plural-zero",
-       "branch": "pl"
-      },
-      {
        "rule": "rule:bar-umlaut",
        "branch": "ua"
       }
-     ]
+     ],
+     "feats": {
+      "Gender": "Masc",
+      "Number": "Plur",
+      "Case": "Nom"
+     },
+     "inflected": true
     }
    },
    "note": "the course's notes: Briader (bruader)."
@@ -1659,10 +1758,10 @@
     "lexemes": [
      {
       "lexeme": "lexeme:kafn",
-      "base": true,
-      "feats": {
-       "VerbForm": "Part"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ptcp"
      }
     ]
    },
@@ -1673,18 +1772,14 @@
      "status": "given",
      "steps": [
       {
-       "rule": "rule:bar-participle",
-       "branch": "ge"
-      },
-      {
-       "rule": "rule:bar-participle",
-       "branch": "t"
-      },
-      {
        "rule": "rule:bar-ge",
        "branch": "plosive"
       }
-     ]
+     ],
+     "feats": {
+      "VerbForm": "Part"
+     },
+     "inflected": true
     }
    },
    "note": "the course: kaft."
@@ -1698,10 +1793,10 @@
     "lexemes": [
      {
       "lexeme": "lexeme:kemmen",
-      "base": true,
-      "feats": {
-       "VerbForm": "Part"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ptcp"
      }
     ]
    },
@@ -1712,21 +1807,17 @@
      "status": "given",
      "steps": [
       {
-       "rule": "rule:bar-participle-strong",
-       "branch": "ge"
-      },
-      {
-       "rule": "rule:bar-participle-strong",
-       "branch": "n"
-      },
-      {
        "rule": "rule:bar-ge",
        "branch": "plosive"
       },
       {
        "rule": "rule:bar-nasal"
       }
-     ]
+     ],
+     "feats": {
+      "VerbForm": "Part"
+     },
+     "inflected": true
     }
    },
    "note": "the course: i bin kemmen (with -en after a nasal)."
@@ -1740,10 +1831,10 @@
     "lexemes": [
      {
       "lexeme": "lexeme:versteahn",
-      "base": true,
-      "feats": {
-       "VerbForm": "Part"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ptcp"
      }
     ]
    },
@@ -1754,18 +1845,15 @@
      "status": "listed",
      "steps": [
       {
-       "rule": "rule:bar-participle-strong",
-       "branch": "ge"
-      },
-      {
-       "rule": "rule:bar-participle-strong",
-       "branch": "n"
-      },
-      {
        "rule": "rule:bar-ge",
        "branch": "ver"
       }
-     ]
+     ],
+     "listed": "lexeme:versteahn|stem:verstond",
+     "feats": {
+      "VerbForm": "Part"
+     },
+     "inflected": true
     }
    },
    "note": "Claude's: verstondn (a listed stem); no ge- before ver-."
@@ -1779,10 +1867,10 @@
     "lexemes": [
      {
       "lexeme": "lexeme:kemmen",
-      "base": true,
-      "feats": {
-       "VerbForm": "Inf"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:inf"
      }
     ]
    },
@@ -1793,13 +1881,13 @@
      "status": "given",
      "steps": [
       {
-       "rule": "rule:bar-infinitive",
-       "branch": "inf"
-      },
-      {
        "rule": "rule:bar-nasal"
       }
-     ]
+     ],
+     "feats": {
+      "VerbForm": "Inf"
+     },
+     "inflected": true
     }
    },
    "note": "the course: kemmen."
@@ -1813,14 +1901,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:singen",
-      "base": true,
-      "feats": {
-       "Mood": "Ind",
-       "Tense": "Pres",
-       "VerbForm": "Fin",
-       "Person": "1",
-       "Number": "Plur"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:1pl"
      }
     ]
    },
@@ -1831,13 +1918,17 @@
      "status": "given",
      "steps": [
       {
-       "rule": "rule:bar-present",
-       "branch": "pl"
-      },
-      {
        "rule": "rule:bar-nasal"
       }
-     ]
+     ],
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Plur",
+      "Person": "1"
+     },
+     "inflected": true
     }
    },
    "note": "the course: mir singen."
@@ -1851,14 +1942,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:hobm",
-      "base": true,
-      "feats": {
-       "Mood": "Ind",
-       "Tense": "Pres",
-       "VerbForm": "Fin",
-       "Person": "1",
-       "Number": "Plur"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:1pl"
      }
     ]
    },
@@ -1869,13 +1959,17 @@
      "status": "given",
      "steps": [
       {
-       "rule": "rule:bar-present",
-       "branch": "pl"
-      },
-      {
        "rule": "rule:bar-assimilation"
       }
-     ]
+     ],
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Plur",
+      "Person": "1"
+     },
+     "inflected": true
     }
    },
    "note": "the course: mir hobm."
@@ -1889,10 +1983,10 @@
     "lexemes": [
      {
       "lexeme": "lexeme:hobm",
-      "base": true,
-      "feats": {
-       "VerbForm": "Inf"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:inf"
      }
     ]
    },
@@ -1903,13 +1997,13 @@
      "status": "given",
      "steps": [
       {
-       "rule": "rule:bar-infinitive",
-       "branch": "inf"
-      },
-      {
        "rule": "rule:bar-assimilation"
       }
-     ]
+     ],
+     "feats": {
+      "VerbForm": "Inf"
+     },
+     "inflected": true
     }
    },
    "note": "the lemma hobm (Moser: gloubm; Fachausdrücke: Assimilation)."
@@ -1923,14 +2017,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:orbatn",
-      "base": true,
-      "feats": {
-       "Mood": "Ind",
-       "Tense": "Pres",
-       "VerbForm": "Fin",
-       "Person": "3",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:3sg"
      }
     ]
    },
@@ -1941,14 +2034,18 @@
      "status": "given",
      "steps": [
       {
-       "rule": "rule:bar-present",
-       "branch": "3sg"
-      },
-      {
        "rule": "rule:bar-epenthesis",
        "branch": "t"
       }
-     ]
+     ],
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "3"
+     },
+     "inflected": true
     }
    },
    "note": "the course: orbatet."
@@ -1962,10 +2059,10 @@
     "lexemes": [
      {
       "lexeme": "lexeme:orbatn",
-      "base": true,
-      "feats": {
-       "VerbForm": "Part"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ptcp"
      }
     ]
    },
@@ -1976,18 +2073,14 @@
      "status": "given",
      "steps": [
       {
-       "rule": "rule:bar-participle",
-       "branch": "ge"
-      },
-      {
-       "rule": "rule:bar-participle",
-       "branch": "t"
-      },
-      {
        "rule": "rule:bar-epenthesis",
        "branch": "t"
       }
-     ]
+     ],
+     "feats": {
+      "VerbForm": "Part"
+     },
+     "inflected": true
     }
    },
    "note": "the course: gorbatet."
@@ -2001,14 +2094,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:regnen",
-      "base": true,
-      "feats": {
-       "Mood": "Ind",
-       "Tense": "Pres",
-       "VerbForm": "Fin",
-       "Person": "3",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:3sg"
      }
     ]
    },
@@ -2019,14 +2111,18 @@
      "status": "given",
      "steps": [
       {
-       "rule": "rule:bar-present",
-       "branch": "3sg"
-      },
-      {
        "rule": "rule:bar-epenthesis",
        "branch": "nasal"
       }
-     ]
+     ],
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "3"
+     },
+     "inflected": true
     }
    },
    "note": "the course: es regnet."
@@ -2040,14 +2136,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:lernen",
-      "base": true,
-      "feats": {
-       "Mood": "Ind",
-       "Tense": "Pres",
-       "VerbForm": "Fin",
-       "Person": "3",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:3sg"
      }
     ]
    },
@@ -2056,12 +2151,15 @@
     "value": {
      "form": "lern+t",
      "status": "given",
-     "steps": [
-      {
-       "rule": "rule:bar-present",
-       "branch": "3sg"
-      }
-     ]
+     "steps": [],
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "3"
+     },
+     "inflected": true
     }
    },
    "note": "the course: lernt."
@@ -2075,14 +2173,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:kostn",
-      "base": true,
-      "feats": {
-       "Mood": "Ind",
-       "Tense": "Pres",
-       "VerbForm": "Fin",
-       "Person": "3",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:3sg"
      }
     ]
    },
@@ -2093,17 +2190,21 @@
      "status": "given",
      "steps": [
       {
-       "rule": "rule:bar-present",
-       "branch": "3sg"
-      },
-      {
        "rule": "rule:bar-epenthesis",
        "branch": "t"
       },
       {
        "rule": "rule:bar-scht"
       }
-     ]
+     ],
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "3"
+     },
+     "inflected": true
     }
    },
    "note": "the course: Wiaviel koschtet …?"
@@ -2117,14 +2218,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:miassn",
-      "base": true,
-      "feats": {
-       "Mood": "Ind",
-       "Tense": "Pres",
-       "VerbForm": "Fin",
-       "Person": "2",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:2sg"
      }
     ]
    },
@@ -2135,14 +2235,19 @@
      "status": "listed",
      "steps": [
       {
-       "rule": "rule:bar-modal",
-       "branch": "2sg"
-      },
-      {
        "rule": "rule:bar-sibilant",
        "branch": "sz"
       }
-     ]
+     ],
+     "listed": "lexeme:miassn|stem:muaß",
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "2"
+     },
+     "inflected": true
     }
    },
    "note": "Moser: muasch(e) [-sche]; the course writes none."
@@ -2156,14 +2261,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:essn",
-      "base": true,
-      "feats": {
-       "Mood": "Ind",
-       "Tense": "Pres",
-       "VerbForm": "Fin",
-       "Person": "2",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:2sg"
      }
     ]
    },
@@ -2174,17 +2278,21 @@
      "status": "given",
      "steps": [
       {
-       "rule": "rule:bar-present",
-       "branch": "2sg"
-      },
-      {
        "rule": "rule:bar-e-i"
       },
       {
        "rule": "rule:bar-sibilant",
        "branch": "ss"
       }
-     ]
+     ],
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "2"
+     },
+     "inflected": true
     }
    },
    "note": "Claude's: du isch; the course writes none (for the owner)."
@@ -2198,14 +2306,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:ratschn",
-      "base": true,
-      "feats": {
-       "Mood": "Ind",
-       "Tense": "Pres",
-       "VerbForm": "Fin",
-       "Person": "2",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:2sg"
      }
     ]
    },
@@ -2216,14 +2323,18 @@
      "status": "given",
      "steps": [
       {
-       "rule": "rule:bar-present",
-       "branch": "2sg"
-      },
-      {
        "rule": "rule:bar-sibilant",
        "branch": "sch"
       }
-     ]
+     ],
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "2"
+     },
+     "inflected": true
     }
    },
    "note": "Claude's: du ratsch; the course writes none."
@@ -2237,12 +2348,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:groaß",
-      "base": true,
-      "feats": {
-       "Case": "Acc",
-       "Gender": "Neut",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ns"
+     },
+     {
+      "lexeme": "lexeme:acc"
      }
     ]
    },
@@ -2253,13 +2365,15 @@
      "status": "given",
      "steps": [
       {
-       "rule": "rule:bar-adjective",
-       "branch": "n"
-      },
-      {
        "rule": "rule:bar-adjective-e"
       }
-     ]
+     ],
+     "feats": {
+      "Gender": "Neut",
+      "Number": "Sing",
+      "Case": "Acc"
+     },
+     "inflected": true
     }
    },
    "note": "the course: a groaßes Haus."
@@ -2273,12 +2387,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:frisch",
-      "base": true,
-      "feats": {
-       "Case": "Nom",
-       "Gender": "Neut",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ns"
+     },
+     {
+      "lexeme": "lexeme:nom"
      }
     ]
    },
@@ -2289,13 +2404,15 @@
      "status": "given",
      "steps": [
       {
-       "rule": "rule:bar-adjective",
-       "branch": "n"
-      },
-      {
        "rule": "rule:bar-adjective-e"
       }
-     ]
+     ],
+     "feats": {
+      "Gender": "Neut",
+      "Number": "Sing",
+      "Case": "Nom"
+     },
+     "inflected": true
     }
    },
    "note": "the course: A frisches Brot."
@@ -2309,11 +2426,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:tatte",
-      "base": true,
-      "feats": {
-       "Case": "Nom",
-       "Number": "Plur"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pl"
+     },
+     {
+      "lexeme": "lexeme:nom"
      }
     ]
    },
@@ -2324,13 +2443,15 @@
      "status": "given",
      "steps": [
       {
-       "rule": "rule:bar-plural-n",
-       "branch": "pl"
-      },
-      {
        "rule": "rule:bar-plural-e"
       }
-     ]
+     ],
+     "feats": {
+      "Gender": "Masc",
+      "Number": "Plur",
+      "Case": "Nom"
+     },
+     "inflected": true
     }
    },
    "note": "Moser: Tatte, pl. Tattn [Tatte]; the course writes none."
@@ -2344,12 +2465,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:koan",
-      "base": true,
-      "feats": {
-       "Case": "Acc",
-       "Gender": "Masc",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ms"
+     },
+     {
+      "lexeme": "lexeme:acc"
      }
     ]
    },
@@ -2360,13 +2482,16 @@
      "status": "given",
      "steps": [
       {
-       "rule": "rule:bar-ein",
-       "branch": "m-acc"
-      },
-      {
        "rule": "rule:bar-degemination"
       }
-     ]
+     ],
+     "feats": {
+      "PronType": "Neg",
+      "Gender": "Masc",
+      "Number": "Sing",
+      "Case": "Acc"
+     },
+     "inflected": true
     }
    },
    "note": "the course: Mir hobm koan Hund."
@@ -2380,14 +2505,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:sein",
-      "base": true,
-      "feats": {
-       "Mood": "Ind",
-       "Tense": "Pres",
-       "VerbForm": "Fin",
-       "Person": "1",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:1sg"
      }
     ]
    },
@@ -2396,7 +2520,15 @@
     "value": {
      "form": "bin",
      "status": "listed",
-     "steps": []
+     "steps": [],
+     "listed": "lexeme:sein|form:Mood=Ind;Number=Sing;Person=1;Tense=Pres;VerbForm=Fin",
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "1"
+     }
     }
    },
    "note": "Moser: bin; listed."
@@ -2410,14 +2542,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:hobm",
-      "base": true,
-      "feats": {
-       "Mood": "Ind",
-       "Tense": "Pres",
-       "VerbForm": "Fin",
-       "Person": "2",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:2sg"
      }
     ]
    },
@@ -2426,12 +2557,16 @@
     "value": {
      "form": "ho+sch",
      "status": "listed",
-     "steps": [
-      {
-       "rule": "rule:bar-present",
-       "branch": "2sg"
-      }
-     ]
+     "steps": [],
+     "listed": "lexeme:hobm|stem:ho",
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "2"
+     },
+     "inflected": true
     }
    },
    "note": "the listed stem ho and -sch; the course: hosch."
@@ -2445,14 +2580,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:hobm",
-      "base": true,
-      "feats": {
-       "Mood": "Ind",
-       "Tense": "Pres",
-       "VerbForm": "Fin",
-       "Person": "1",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:1sg"
      }
     ]
    },
@@ -2461,7 +2595,15 @@
     "value": {
      "form": "hon",
      "status": "listed",
-     "steps": []
+     "steps": [],
+     "listed": "lexeme:hobm|form:Mood=Ind;Number=Sing;Person=1;Tense=Pres;VerbForm=Fin",
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "1"
+     }
     }
    },
    "note": "the listed form hon, more specific than the stem ho."
@@ -2475,10 +2617,10 @@
     "lexemes": [
      {
       "lexeme": "lexeme:gian",
-      "base": true,
-      "feats": {
-       "VerbForm": "Part"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ptcp"
      }
     ]
    },
@@ -2489,21 +2631,18 @@
      "status": "listed",
      "steps": [
       {
-       "rule": "rule:bar-participle-strong",
-       "branch": "ge"
-      },
-      {
-       "rule": "rule:bar-participle-strong",
-       "branch": "n"
-      },
-      {
        "rule": "rule:bar-ge",
        "branch": "plosive"
       },
       {
        "rule": "rule:bar-nasal"
       }
-     ]
+     ],
+     "listed": "lexeme:gian|stem:gong",
+     "feats": {
+      "VerbForm": "Part"
+     },
+     "inflected": true
     }
    },
    "note": "the listed stem gong, no ge- before g, -en after ng."
@@ -2517,10 +2656,10 @@
     "lexemes": [
      {
       "lexeme": "lexeme:gian",
-      "base": true,
-      "feats": {
-       "VerbForm": "Inf"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:inf"
      }
     ]
    },
@@ -2529,7 +2668,12 @@
     "value": {
      "form": "gian",
      "status": "listed",
-     "steps": []
+     "steps": [],
+     "listed": "lexeme:gian|form:VerbForm=Inf",
+     "feats": {
+      "VerbForm": "Inf"
+     },
+     "inflected": true
     }
    },
    "note": "the listed infinitive (Moser: gian)."
@@ -2543,14 +2687,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:hoaßn",
-      "base": true,
-      "feats": {
-       "Mood": "Ind",
-       "Tense": "Pres",
-       "VerbForm": "Fin",
-       "Person": "2",
-       "Number": "Sing"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:2sg"
      }
     ]
    },
@@ -2559,7 +2702,15 @@
     "value": {
      "form": "hoaß+t",
      "status": "pinned",
-     "steps": []
+     "steps": [],
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "2"
+     },
+     "inflected": true
     }
    },
    "note": "pinned: the course's hoaßt; the rules give hoasch (for the owner)."
@@ -2573,10 +2724,10 @@
     "lexemes": [
      {
       "lexeme": "lexeme:törggelen",
-      "base": true,
-      "feats": {
-       "VerbForm": "Inf"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:inf"
      }
     ]
    },
@@ -2585,7 +2736,11 @@
     "value": {
      "form": "törggel+en",
      "status": "pinned",
-     "steps": []
+     "steps": [],
+     "feats": {
+      "VerbForm": "Inf"
+     },
+     "inflected": true
     }
    },
    "note": "pinned: the course writes -en after l."
@@ -2616,7 +2771,8 @@
     "value": {
      "form": "af+n",
      "status": "given",
-     "steps": []
+     "steps": [],
+     "feats": {}
     }
    },
    "note": "the course: afn Tisch; der's n written onto the preposition."
@@ -2647,7 +2803,8 @@
     "value": {
      "form": "mit+n",
      "status": "given",
-     "steps": []
+     "steps": [],
+     "feats": {}
     }
    },
    "note": "the course: mitn Zug."
@@ -2661,14 +2818,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:gian",
-      "feats": {
-       "Mood": "Ind",
-       "Tense": "Pres",
-       "VerbForm": "Fin",
-       "Person": "3",
-       "Number": "Sing"
-      },
       "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:3sg"
      },
      {
       "lexeme": "lexeme:es.it",
@@ -2683,12 +2839,15 @@
     "value": {
      "form": "gea+t+'s",
      "status": "given",
-     "steps": [
-      {
-       "rule": "rule:bar-present",
-       "branch": "3sg"
-      }
-     ]
+     "steps": [],
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "3"
+     },
+     "inflected": true
     }
    },
    "note": "the course: Wia geat's?"
@@ -2702,14 +2861,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:gebm",
-      "feats": {
-       "Mood": "Ind",
-       "Tense": "Pres",
-       "VerbForm": "Fin",
-       "Person": "3",
-       "Number": "Sing"
-      },
       "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:3sg"
      },
      {
       "lexeme": "lexeme:es.it",
@@ -2724,7 +2882,16 @@
     "value": {
      "form": "gip+'s",
      "status": "listed",
-     "steps": []
+     "steps": [],
+     "listed": "lexeme:gebm|form:Mood=Ind;Number=Sing;Person=3;Tense=Pres;VerbForm=Fin",
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "3"
+     },
+     "inflected": true
     }
    },
    "note": "the course: Do gip's …; gip listed (Moser: gip [gebm])."
@@ -2738,14 +2905,13 @@
     "lexemes": [
      {
       "lexeme": "lexeme:regnen",
-      "feats": {
-       "Mood": "Ind",
-       "Tense": "Pres",
-       "VerbForm": "Fin",
-       "Person": "3",
-       "Number": "Sing"
-      },
       "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:3sg"
      },
      {
       "lexeme": "lexeme:es.it",
@@ -2762,14 +2928,18 @@
      "status": "given",
      "steps": [
       {
-       "rule": "rule:bar-present",
-       "branch": "3sg"
-      },
-      {
        "rule": "rule:bar-epenthesis",
        "branch": "nasal"
       }
-     ]
+     ],
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "3"
+     },
+     "inflected": true
     }
    },
    "note": "the course: regnet's."

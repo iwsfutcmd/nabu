@@ -17,8 +17,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Iatz isch Herbscht.
-      tokens: [{surface: Iatz, lexeme: iatz}, {surface: isch, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: Herbscht, lexeme: herbscht, feats: {Case: Nom,
-            Number: Sing}}]
+      tokens: [{surface: Iatz, lexeme: iatz}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Herbscht, lexemes: [{lexeme: herbscht, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: (Iatz isch Herbscht|Iatz isch der Herbscht do)
   translations:
     en: |-
@@ -29,8 +28,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mir gian törggelen.
-      tokens: [{surface: Mir, lexeme: mir, feats: {Case: Nom}}, {surface: gian, lexeme: gian, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: törggelen, lexeme: törggelen,
-          feats: {VerbForm: Inf}}]
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: gian, lexemes: [{lexeme: gian, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: törggelen, lexemes: [{lexeme: törggelen, base: true}, {lexeme: inf}]}]
       reverse: Mir gian törggelen
   translations:
     en: |-
@@ -42,8 +40,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Di Keschtn sein fein.
-      tokens: [{surface: Di, lexeme: der, feats: {Case: Nom, Number: Plur}}, {surface: Keschtn, lexeme: keschtn, feats: {Case: Nom, Number: Plur}}, {surface: sein, lexeme: sein, feats: {Mood: Ind, Number: Plur,
-            Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: fein, lexeme: fein}]
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: Keschtn, lexemes: [{lexeme: keschtn, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: fein, lexeme: fein}]
       reverse: Di Keschtn sein fein
   translations:
     en: The chestnuts are (tasty|delicious).
@@ -52,9 +49,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mir essn Keschtn und trinkn Wein.
-      tokens: [{surface: Mir, lexeme: mir, feats: {Case: Nom}}, {surface: essn, lexeme: essn, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: Keschtn, lexeme: keschtn,
-          feats: {Case: Acc, Number: Plur}}, {surface: und, lexeme: und}, {surface: trinkn, lexeme: trinkn, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: Wein, lexeme: wein,
-          feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: essn, lexemes: [{lexeme: essn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: Keschtn, lexemes: [{lexeme: keschtn, base: true}, {lexeme: pl}, {lexeme: acc}]}, {surface: und, lexeme: und}, {surface: trinkn, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: Wein, lexemes: [{lexeme: wein, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Mir essn Keschtn und trinkn Wein
   translations:
     en: |-
@@ -65,8 +60,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: '''s Goschthaus isch olt.'
-      tokens: [{surface: '''s', lexeme: der, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: Goschthaus, lexeme: goschthaus, feats: {Case: Nom, Number: Sing}}, {surface: isch, lexeme: sein, feats: {
-            Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: olt, lexeme: olt}]
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Goschthaus, lexemes: [{lexeme: goschthaus, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: olt, lexeme: olt}]
       reverse: '''s Goschthaus isch olt'
   translations:
     en: The inn is old.
@@ -75,8 +69,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Der Herbscht isch schian in Sidtirol.
-      tokens: [{surface: Der, lexeme: der, feats: {Case: Nom, Gender: Masc, Number: Sing}}, {surface: Herbscht, lexeme: herbscht, feats: {Case: Nom, Number: Sing}}, {surface: isch, lexeme: sein, feats: {
-            Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: schian, lexeme: schian}, {surface: in, lexeme: in}, {surface: Sidtirol, lexeme: sidtirol, feats: {Case: Dat, Number: Sing}}]
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Herbscht, lexemes: [{lexeme: herbscht, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: schian, lexeme: schian}, {surface: in, lexeme: in}, {surface: Sidtirol, lexemes: [{lexeme: sidtirol, base: true}, {lexeme: sg}, {lexeme: dat}]}]
       reverse: (Der Herbscht isch schian in Sidtirol|In Sidtirol isch der Herbscht schian)
   translations:
     en: |-
@@ -87,8 +80,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: I hatt gearn a Wosser.
-      tokens: [{surface: I, lexeme: i, feats: {Case: Nom}}, {surface: hatt, lexeme: hobm, feats: {Mood: Sub, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: gearn, lexeme: gearn}, {surface: a,
-          lexeme: a, feats: {Case: Acc, Gender: Neut, Number: Sing}}, {surface: Wosser, lexeme: wosser, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hatt, lexemes: [{lexeme: hobm, base: true}, {lexeme: sub}, {lexeme: 1sg}]}, {surface: gearn, lexeme: gearn}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: I hatt gearn a Wosser
   translations:
     en: |-
@@ -99,8 +91,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Hattsch du gearn an Krapfn?
-      tokens: [{surface: Hattsch, lexeme: hobm, feats: {Mood: Sub, Number: Sing, Person: '2', Tense: Past, VerbForm: Fin}}, {surface: du, lexeme: du, feats: {Case: Nom}}, {surface: gearn, lexeme: gearn},
-        {surface: an, lexeme: a, feats: {Case: Acc, Gender: Masc, Number: Sing}}, {surface: Krapfn, lexeme: krapfn, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Hattsch, lexemes: [{lexeme: hobm, base: true}, {lexeme: sub}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: gearn, lexeme: gearn}, {surface: an, lexemes: [{lexeme: a, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Krapfn, lexemes: [{lexeme: krapfn, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: (Hattsch du|Du hattsch) gearn an Krapfn
   translations:
     en: Would you like a (Krapfen|doughnut)?
@@ -109,8 +100,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mir hattn gearn nou Wein.
-      tokens: [{surface: Mir, lexeme: mir, feats: {Case: Nom}}, {surface: hattn, lexeme: hobm, feats: {Mood: Sub, Number: Plur, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: gearn, lexeme: gearn},
-        {surface: nou, lexeme: nou}, {surface: Wein, lexeme: wein, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: hattn, lexemes: [{lexeme: hobm, base: true}, {lexeme: sub}, {lexeme: 1pl}]}, {surface: gearn, lexeme: gearn}, {surface: nou, lexeme: nou}, {surface: Wein, lexemes: [{lexeme: wein, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Mir hattn gearn nou Wein
   translations:
     en: |-
@@ -121,8 +111,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Der Wirt bringt Krapfn.
-      tokens: [{surface: Der, lexeme: der, feats: {Case: Nom, Gender: Masc, Number: Sing}}, {surface: Wirt, lexeme: wirt, feats: {Case: Nom, Number: Sing}}, {surface: bringt, lexeme: bringen, feats: {Mood: Ind,
-            Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: Krapfn, lexeme: krapfn, feats: {Case: Acc, Number: Plur}}]
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Wirt, lexemes: [{lexeme: wirt, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: bringt, lexemes: [{lexeme: bringen, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Krapfn, lexemes: [{lexeme: krapfn, base: true}, {lexeme: pl}, {lexeme: acc}]}]
       reverse: Der Wirt bringt Krapfn
   translations:
     en: |-
@@ -135,8 +124,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Wos hattn Sie gearn?
-      tokens: [{surface: Wos, lexeme: wos}, {surface: hattn, lexeme: hobm, feats: {Mood: Sub, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: Sie, lexeme: sie.formal, feats: {Case: Nom}},
-        {surface: gearn, lexeme: gearn}]
+      tokens: [{surface: Wos, lexeme: wos}, {surface: hattn, lexemes: [{lexeme: hobm, base: true}, {lexeme: sub}, {lexeme: 3pl}]}, {surface: Sie, lexemes: [{lexeme: sie.formal, base: true}, {lexeme: nom}]}, {surface: gearn, lexeme: gearn}]
       reverse: Wos hattn Sie gearn
   translations:
     en: What would you like?
@@ -145,8 +133,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: I hatt gearn Keschtn, bitte.
-      tokens: [{surface: I, lexeme: i, feats: {Case: Nom}}, {surface: hatt, lexeme: hobm, feats: {Mood: Sub, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: gearn, lexeme: gearn}, {surface: Keschtn,
-          lexeme: keschtn, feats: {Case: Acc, Number: Plur}}, {surface: bitte, lexeme: bitte}]
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hatt, lexemes: [{lexeme: hobm, base: true}, {lexeme: sub}, {lexeme: 1sg}]}, {surface: gearn, lexeme: gearn}, {surface: Keschtn, lexemes: [{lexeme: keschtn, base: true}, {lexeme: pl}, {lexeme: acc}]}, {surface: bitte, lexeme: bitte}]
       reverse: I hatt gearn Keschtn bitte
   translations:
     en: |-
@@ -159,8 +146,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: I tat gearn kemmen.
-      tokens: [{surface: I, lexeme: i, feats: {Case: Nom}}, {surface: tat, lexeme: tian, feats: {Mood: Sub, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: gearn, lexeme: gearn}, {surface: kemmen,
-          lexeme: kemmen, feats: {VerbForm: Inf}}]
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: tat, lexemes: [{lexeme: tian, base: true}, {lexeme: sub}, {lexeme: 1sg}]}, {surface: gearn, lexeme: gearn}, {surface: kemmen, lexemes: [{lexeme: kemmen, base: true}, {lexeme: inf}]}]
       reverse: I tat gearn kemmen
   translations:
     en: |-
@@ -173,8 +159,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Tatsch du a kemmen?
-      tokens: [{surface: Tatsch, lexeme: tian, feats: {Mood: Sub, Number: Sing, Person: '2', Tense: Past, VerbForm: Fin}}, {surface: du, lexeme: du, feats: {Case: Nom}}, {surface: a, lexeme: a.auch}, {
-          surface: kemmen, lexeme: kemmen, feats: {VerbForm: Inf}}]
+      tokens: [{surface: Tatsch, lexemes: [{lexeme: tian, base: true}, {lexeme: sub}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: a, lexeme: a.auch}, {surface: kemmen, lexemes: [{lexeme: kemmen, base: true}, {lexeme: inf}]}]
       reverse: (Tatsch du|Du tatsch) a kemmen
   translations:
     en: |-
@@ -186,8 +171,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mir tatn gearn törggelen gian.
-      tokens: [{surface: Mir, lexeme: mir, feats: {Case: Nom}}, {surface: tatn, lexeme: tian, feats: {Mood: Sub, Number: Plur, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: gearn, lexeme: gearn},
-        {surface: törggelen, lexeme: törggelen, feats: {VerbForm: Inf}}, {surface: gian, lexeme: gian, feats: {VerbForm: Inf}}]
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: tatn, lexemes: [{lexeme: tian, base: true}, {lexeme: sub}, {lexeme: 1pl}]}, {surface: gearn, lexeme: gearn}, {surface: törggelen, lexemes: [{lexeme: törggelen, base: true}, {lexeme: inf}]}, {surface: gian, lexemes: [{lexeme: gian, base: true}, {lexeme: inf}]}]
       reverse: Mir tatn gearn törggelen gian
   translations:
     en: |-
@@ -199,8 +183,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Wos tatsch du gearn essn?
-      tokens: [{surface: Wos, lexeme: wos}, {surface: tatsch, lexeme: tian, feats: {Mood: Sub, Number: Sing, Person: '2', Tense: Past, VerbForm: Fin}}, {surface: du, lexeme: du, feats: {Case: Nom}}, {surface: gearn,
-          lexeme: gearn}, {surface: essn, lexeme: essn, feats: {VerbForm: Inf}}]
+      tokens: [{surface: Wos, lexeme: wos}, {surface: tatsch, lexemes: [{lexeme: tian, base: true}, {lexeme: sub}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: gearn, lexeme: gearn}, {surface: essn, lexemes: [{lexeme: essn, base: true}, {lexeme: inf}]}]
       reverse: Wos tatsch du gearn essn
   translations:
     en: What would you like to eat?
@@ -210,8 +193,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: I tat Knedl essn.
-      tokens: [{surface: I, lexeme: i, feats: {Case: Nom}}, {surface: tat, lexeme: tian, feats: {Mood: Sub, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: Knedl, lexeme: knedl, feats: {
-            Case: Acc, Number: Plur}}, {surface: essn, lexeme: essn, feats: {VerbForm: Inf}}]
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: tat, lexemes: [{lexeme: tian, base: true}, {lexeme: sub}, {lexeme: 1sg}]}, {surface: Knedl, lexemes: [{lexeme: knedl, base: true}, {lexeme: pl}, {lexeme: acc}]}, {surface: essn, lexemes: [{lexeme: essn, base: true}, {lexeme: inf}]}]
       reverse: I tat Knedl essn
   translations:
     en: |-
@@ -223,8 +205,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Des tat mir gfolln.
-      tokens: [{surface: Des, lexeme: des}, {surface: tat, lexeme: tian, feats: {Mood: Sub, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: mir, lexeme: i, feats: {Case: Dat}}, {surface: gfolln,
-          lexeme: gfolln, feats: {VerbForm: Inf}}]
+      tokens: [{surface: Des, lexeme: des}, {surface: tat, lexemes: [{lexeme: tian, base: true}, {lexeme: sub}, {lexeme: 3sg}]}, {surface: mir, lexemes: [{lexeme: i, base: true}, {lexeme: dat}]}, {surface: gfolln, lexemes: [{lexeme: gfolln, base: true}, {lexeme: inf}]}]
       reverse: Des tat mir gfolln
   translations:
     en: |-
@@ -235,7 +216,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mir feiern heint.
-      tokens: [{surface: Mir, lexeme: mir, feats: {Case: Nom}}, {surface: feiern, lexeme: feiern, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: heint, lexeme: heint}]
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: feiern, lexemes: [{lexeme: feiern, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: heint, lexeme: heint}]
       reverse: Mir feiern heint
   translations:
     en: (We're celebrating|We celebrate) today.
@@ -244,8 +225,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Di Leit singen.
-      tokens: [{surface: Di, lexeme: der, feats: {Case: Nom, Number: Plur}}, {surface: Leit, lexeme: leit, feats: {Case: Nom, Number: Plur}}, {surface: singen, lexeme: singen, feats: {Mood: Ind, Number: Plur,
-            Person: '3', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: Leit, lexemes: [{lexeme: leit, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: singen, lexemes: [{lexeme: singen, base: true}, {lexeme: pres}, {lexeme: 3pl}]}]
       reverse: Di Leit singen
   translations:
     en: |-
@@ -256,8 +236,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Di Musig gfollt mir.
-      tokens: [{surface: Di, lexeme: der, feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: Musig, lexeme: musig, feats: {Case: Nom, Number: Sing}}, {surface: gfollt, lexeme: gfolln, feats: {Mood: Ind,
-            Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mir, lexeme: i, feats: {Case: Dat}}]
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Musig, lexemes: [{lexeme: musig, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: gfollt, lexemes: [{lexeme: gfolln, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mir, lexemes: [{lexeme: i, base: true}, {lexeme: dat}]}]
       reverse: Di Musig gfollt mir
   translations:
     en: |-
@@ -268,8 +247,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Gfollt dir 's Goschthaus?
-      tokens: [{surface: Gfollt, lexeme: gfolln, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: dir, lexeme: du, feats: {Case: Dat}}, {surface: '''s', lexeme: der,
-          feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: Goschthaus, lexeme: goschthaus, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Gfollt, lexemes: [{lexeme: gfolln, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dir, lexemes: [{lexeme: du, base: true}, {lexeme: dat}]}, {surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Goschthaus, lexemes: [{lexeme: goschthaus, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Gfollt dir 's Goschthaus
   translations:
     en: Do you like the inn?
@@ -278,8 +256,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Jo, es gfollt mir sehr.
-      tokens: [{surface: Jo, lexeme: jo}, {surface: es, lexeme: es.it, feats: {Case: Nom}}, {surface: gfollt, lexeme: gfolln, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}},
-        {surface: mir, lexeme: i, feats: {Case: Dat}}, {surface: sehr, lexeme: sehr}]
+      tokens: [{surface: Jo, lexeme: jo}, {surface: es, lexemes: [{lexeme: es.it, base: true}, {lexeme: nom}]}, {surface: gfollt, lexemes: [{lexeme: gfolln, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mir, lexemes: [{lexeme: i, base: true}, {lexeme: dat}]}, {surface: sehr, lexeme: sehr}]
       reverse: Jo (es|'s) gfollt mir sehr
   translations:
     en: Yes, I like it (very much|a lot).
@@ -288,8 +265,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mir singen und feiern zomm.
-      tokens: [{surface: Mir, lexeme: mir, feats: {Case: Nom}}, {surface: singen, lexeme: singen, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: und, lexeme: und},
-        {surface: feiern, lexeme: feiern, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: zomm, lexeme: zomm}]
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: singen, lexemes: [{lexeme: singen, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: und, lexeme: und}, {surface: feiern, lexemes: [{lexeme: feiern, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: zomm, lexeme: zomm}]
       reverse: Mir singen und feiern zomm
   translations:
     en: |-
@@ -335,8 +311,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Heint gian mir törggelen!
-          tokens: [{surface: Heint, lexeme: heint}, {surface: gian, lexeme: gian, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: mir, lexeme: mir, feats: {Case: Nom}},
-            {surface: törggelen, lexeme: törggelen, feats: {VerbForm: Inf}}]
+          tokens: [{surface: Heint, lexeme: heint}, {surface: gian, lexemes: [{lexeme: gian, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: törggelen, lexemes: [{lexeme: törggelen, base: true}, {lexeme: inf}]}]
       translations:
         en: Today we're going törggelen!
   - line:
@@ -344,8 +319,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Wos mochn mir do?
-          tokens: [{surface: Wos, lexeme: wos}, {surface: mochn, lexeme: mochn, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: mir, lexeme: mir, feats: {Case: Nom}},
-            {surface: do, lexeme: do}]
+          tokens: [{surface: Wos, lexeme: wos}, {surface: mochn, lexemes: [{lexeme: mochn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: do, lexeme: do}]
       translations:
         en: What do we do there?
   - line:
@@ -353,9 +327,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Mir essn Keschtn und trinkn Wein.
-          tokens: [{surface: Mir, lexeme: mir, feats: {Case: Nom}}, {surface: essn, lexeme: essn, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: Keschtn, lexeme: keschtn,
-              feats: {Case: Acc, Number: Plur}}, {surface: und, lexeme: und}, {surface: trinkn, lexeme: trinkn, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: Wein,
-              lexeme: wein, feats: {Case: Acc, Number: Sing}}]
+          tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: essn, lexemes: [{lexeme: essn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: Keschtn, lexemes: [{lexeme: keschtn, base: true}, {lexeme: pl}, {lexeme: acc}]}, {surface: und, lexeme: und}, {surface: trinkn, lexemes: [{lexeme: trinkn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: Wein, lexemes: [{lexeme: wein, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       translations:
         en: We eat chestnuts and drink wine.
   - line:
@@ -363,8 +335,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Griaß enk! Wos wellts es?
-          tokens: [{surface: Griaß, lexeme: griaß-enk}, {surface: enk, lexeme: griaß-enk}, {surface: Wos, lexeme: wos}, {surface: wellts, lexeme: welln, feats: {Mood: Ind, Number: Plur, Person: '2', Tense: Pres,
-                VerbForm: Fin}}, {surface: es, lexeme: es, feats: {Case: Nom}}]
+          tokens: [{surface: Griaß, lexeme: griaß-enk}, {surface: enk, lexeme: griaß-enk}, {surface: Wos, lexeme: wos}, {surface: wellts, lexemes: [{lexeme: welln, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: es, lexemes: [{lexeme: es, base: true}, {lexeme: nom}]}]
       translations:
         en: Hello, everyone! What would you like?
   - line:
@@ -372,8 +343,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Mir hattn gearn Keschtn und Krapfn.
-          tokens: [{surface: Mir, lexeme: mir, feats: {Case: Nom}}, {surface: hattn, lexeme: hobm, feats: {Mood: Sub, Number: Plur, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: gearn, lexeme: gearn},
-            {surface: Keschtn, lexeme: keschtn, feats: {Case: Acc, Number: Plur}}, {surface: und, lexeme: und}, {surface: Krapfn, lexeme: krapfn, feats: {Case: Acc, Number: Plur}}]
+          tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: hattn, lexemes: [{lexeme: hobm, base: true}, {lexeme: sub}, {lexeme: 1pl}]}, {surface: gearn, lexeme: gearn}, {surface: Keschtn, lexemes: [{lexeme: keschtn, base: true}, {lexeme: pl}, {lexeme: acc}]}, {surface: und, lexeme: und}, {surface: Krapfn, lexemes: [{lexeme: krapfn, base: true}, {lexeme: pl}, {lexeme: acc}]}]
       translations:
         en: We'd like chestnuts and Krapfen.
   - line:
@@ -382,8 +352,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: I hatt gearn a Wosser, bitte.
-          tokens: [{surface: I, lexeme: i, feats: {Case: Nom}}, {surface: hatt, lexeme: hobm, feats: {Mood: Sub, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: gearn, lexeme: gearn},
-            {surface: a, lexeme: a, feats: {Case: Acc, Gender: Neut, Number: Sing}}, {surface: Wosser, lexeme: wosser, feats: {Case: Acc, Number: Sing}}, {surface: bitte, lexeme: bitte}]
+          tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hatt, lexemes: [{lexeme: hobm, base: true}, {lexeme: sub}, {lexeme: 1sg}]}, {surface: gearn, lexeme: gearn}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Wosser, lexemes: [{lexeme: wosser, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: bitte, lexeme: bitte}]
       translations:
         en: I'd like a water, please.
   - choose:
@@ -407,8 +376,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Di Musig gfollt mir.
-          tokens: [{surface: Di, lexeme: der, feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: Musig, lexeme: musig, feats: {Case: Nom, Number: Sing}}, {surface: gfollt, lexeme: gfolln, feats: {
-                Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mir, lexeme: i, feats: {Case: Dat}}]
+          tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Musig, lexemes: [{lexeme: musig, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: gfollt, lexemes: [{lexeme: gfolln, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mir, lexemes: [{lexeme: i, base: true}, {lexeme: dat}]}]
       translations:
         en: I like the music.
   - line:
@@ -416,9 +384,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Mir a! Des isch a schians Fescht.
-          tokens: [{surface: Mir, lexeme: i, feats: {Case: Dat}}, {surface: a, lexeme: a.auch}, {surface: Des, lexeme: des}, {surface: isch, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres,
-                VerbForm: Fin}}, {surface: a, lexeme: a, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: schians, lexeme: schian, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: Fescht,
-              lexeme: fescht, feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: Mir, lexemes: [{lexeme: i, base: true}, {lexeme: dat}]}, {surface: a, lexeme: a.auch}, {surface: Des, lexeme: des}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: schians, lexemes: [{lexeme: schian, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Fescht, lexemes: [{lexeme: fescht, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       translations:
         en: Me too! This is a lovely party.
   - line:
@@ -426,8 +392,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Gfollt dir Sidtirol, Giulia?
-          tokens: [{surface: Gfollt, lexeme: gfolln, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: dir, lexeme: du, feats: {Case: Dat}}, {surface: Sidtirol, lexeme: sidtirol,
-              feats: {Case: Nom, Number: Sing}}, {surface: Giulia, lexeme: giulia, feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: Gfollt, lexemes: [{lexeme: gfolln, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dir, lexemes: [{lexeme: du, base: true}, {lexeme: dat}]}, {surface: Sidtirol, lexemes: [{lexeme: sidtirol, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Giulia, lexemes: [{lexeme: giulia, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       translations:
         en: Do you like South Tyrol, Giulia?
   - line:
@@ -435,9 +400,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Jo, sehr! Und iatz versteah i a a bissl Dialekt!
-          tokens: [{surface: Jo, lexeme: jo}, {surface: sehr, lexeme: sehr}, {surface: Und, lexeme: und}, {surface: iatz, lexeme: iatz}, {surface: versteah, lexeme: versteahn, feats: {Mood: Ind, Number: Sing,
-                Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: i, lexeme: i, feats: {Case: Nom}}, {surface: a, lexeme: a.auch}, {surface: a, lexeme: a-bissl}, {surface: bissl, lexeme: a-bissl}, {
-              surface: Dialekt, lexeme: dialekt, feats: {Case: Acc, Number: Sing}}]
+          tokens: [{surface: Jo, lexeme: jo}, {surface: sehr, lexeme: sehr}, {surface: Und, lexeme: und}, {surface: iatz, lexeme: iatz}, {surface: versteah, lexemes: [{lexeme: versteahn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: i, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: a, lexeme: a.auch}, {surface: a, lexeme: a-bissl}, {surface: bissl, lexeme: a-bissl}, {surface: Dialekt, lexemes: [{lexeme: dialekt, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       translations:
         en: Yes, very much! And now I understand a little dialect too!
   - choose:

@@ -18,8 +18,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Chcel by som kávu.
-      tokens: [{surface: Chcel, lexeme: chcieť, feats: {Gender: Masc, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: by, lexeme: by, feats: {Mood: Cnd}}, {surface: som, lexeme: byť, feats: {Mood: Ind,
-            Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: kávu, lexeme: káva, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Chcel, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pst.m}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: kávu, lexemes: [{lexeme: káva, base: true}, {lexeme: acc.sg}]}]
       reverse: (Chcel by som kávu|Ja by som chcel kávu)
   translations:
     en: (I'd|I would) like (a|some) coffee.
@@ -30,8 +29,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Chcela by som čaj.
-      tokens: [{surface: Chcela, lexeme: chcieť, feats: {Gender: Fem, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: by, lexeme: by, feats: {Mood: Cnd}}, {surface: som, lexeme: byť, feats: {Mood: Ind,
-            Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: čaj, lexeme: čaj, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Chcela, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pst.f}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: čaj, lexemes: [{lexeme: čaj, base: true}, {lexeme: acc.sg}]}]
       reverse: (Chcela by som čaj|Ja by som chcela čaj)
   translations:
     en: (I'd|I would) like (a|some) tea.
@@ -40,8 +38,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Mohli by ste mi pomôcť?
-      tokens: [{surface: Mohli, lexeme: môcť, feats: {Number: Plur, Tense: Past, VerbForm: Part}}, {surface: by, lexeme: by, feats: {Mood: Cnd}}, {surface: ste, lexeme: byť, feats: {Mood: Ind, Number: Plur,
-            Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: mi, lexeme: ja, feats: {Case: Dat, Number: Sing}}, {surface: pomôcť, lexeme: pomôcť, feats: {VerbForm: Inf}}]
+      tokens: [{surface: Mohli, lexemes: [{lexeme: môcť, base: true}, {lexeme: pst.pl}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: ste, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: mi, lexeme: ja, feats: {Case: Dat, Number: Sing}}, {surface: pomôcť, lexemes: [{lexeme: pomôcť, base: true}, {lexeme: inf}]}]
       reverse: (Mohli by ste mi pomôcť|Mohol by si mi pomôcť|Mohla by si mi pomôcť)
   translations:
     en: |-
@@ -52,8 +49,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Bolo by to pekné.
-      tokens: [{surface: Bolo, lexeme: byť, feats: {Gender: Neut, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: by, lexeme: by, feats: {Mood: Cnd}}, {surface: to, lexeme: ten, feats: {Case: Nom,
-            Gender: Neut, Number: Sing}}, {surface: pekné, lexeme: pekný, feats: {Case: Nom, Gender: Neut, Number: Sing}}]
+      tokens: [{surface: Bolo, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.n}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: pekné, lexemes: [{lexeme: pekný, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}]
       reverse: (Bolo by to pekné|To by bolo pekné)
   translations:
     en: |-
@@ -66,8 +62,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Rád by som cestoval.
-      tokens: [{surface: Rád, lexeme: rád, feats: {Animacy: Anim, Case: Nom, Gender: Masc, Number: Sing}}, {surface: by, lexeme: by, feats: {Mood: Cnd}}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing,
-            Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: cestoval, lexeme: cestovať, feats: {Gender: Masc, Number: Sing, Tense: Past, VerbForm: Part}}]
+      tokens: [{surface: Rád, lexemes: [{lexeme: rád, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cestoval, lexemes: [{lexeme: cestovať, base: true}, {lexeme: pst.m}]}]
       reverse: (Rád by som cestoval|Ja by som rád cestoval)
   translations:
     en: |-
@@ -78,8 +73,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Tereza by chcela ísť do Írska.
-      tokens: [{surface: Tereza, lexeme: tereza, feats: {Case: Nom, Number: Sing}}, {surface: by, lexeme: by, feats: {Mood: Cnd}}, {surface: chcela, lexeme: chcieť, feats: {Gender: Fem, Number: Sing, Tense: Past,
-            VerbForm: Part}}, {surface: ísť, lexeme: ísť, feats: {VerbForm: Inf}}, {surface: do, lexeme: do}, {surface: Írska, lexeme: írsko, feats: {Case: Gen, Number: Sing}}]
+      tokens: [{surface: Tereza, lexemes: [{lexeme: tereza, base: true}, {lexeme: nom.sg}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: chcela, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pst.f}]}, {surface: ísť, lexemes: [{lexeme: ísť, base: true}, {lexeme: inf}]}, {surface: do, lexeme: do}, {surface: Írska, lexemes: [{lexeme: írsko, base: true}, {lexeme: gen.sg}]}]
       reverse: Tereza by chcela ísť do Írska
   translations:
     en: Tereza would like to go to Ireland.
@@ -90,8 +84,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čo by si robil?
-      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: by, lexeme: by, feats: {Mood: Cnd}}, {surface: si, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}},
-        {surface: robil, lexeme: robiť, feats: {Gender: Masc, Number: Sing, Tense: Past, VerbForm: Part}}]
+      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: robil, lexemes: [{lexeme: robiť, base: true}, {lexeme: pst.m}]}]
       reverse: Čo by si robil
   translations:
     en: What would you do?
@@ -102,8 +95,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čo by si robila?
-      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: by, lexeme: by, feats: {Mood: Cnd}}, {surface: si, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}},
-        {surface: robila, lexeme: robiť, feats: {Gender: Fem, Number: Sing, Tense: Past, VerbForm: Part}}]
+      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: robila, lexemes: [{lexeme: robiť, base: true}, {lexeme: pst.f}]}]
       reverse: Čo by si robila
   translations:
     en: What would you do?
@@ -114,10 +106,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Keby som mal čas, išiel by som do Tatier.
-      tokens: [{surface: Keby, lexeme: keby}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: mal, lexeme: mať, feats: {Gender: Masc, Number: Sing,
-            Tense: Past, VerbForm: Part}}, {surface: čas, lexeme: čas, feats: {Case: Acc, Number: Sing}}, {surface: išiel, lexeme: ísť, feats: {Gender: Masc, Number: Sing, Tense: Past, VerbForm: Part}},
-        {surface: by, lexeme: by, feats: {Mood: Cnd}}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: do, lexeme: do}, {surface: Tatier,
-          lexeme: tatry, feats: {Case: Gen, Number: Plur}}]
+      tokens: [{surface: Keby, lexeme: keby}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mal, lexemes: [{lexeme: mať, base: true}, {lexeme: pst.m}]}, {surface: čas, lexemes: [{lexeme: čas, base: true}, {lexeme: acc.sg}]}, {surface: išiel, lexemes: [{lexeme: ísť, base: true}, {lexeme: pst.m}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: do, lexeme: do}, {surface: Tatier, lexemes: [{lexeme: tatry, base: true}, {lexeme: gen.pl}]}]
       reverse: (Keby som mal čas išiel by som do Tatier|Išiel by som do Tatier keby som mal čas)
   translations:
     en: If I had (the |)time, (I'd|I would) go to the Tatras.
@@ -128,9 +117,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Keby som vyhrala v lotérii, cestovala by som.
-      tokens: [{surface: Keby, lexeme: keby}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: vyhrala, lexeme: vyhrať, feats: {Gender: Fem,
-            Number: Sing, Tense: Past, VerbForm: Part}}, {surface: v, lexeme: v}, {surface: lotérii, lexeme: lotéria, feats: {Case: Loc, Number: Sing}}, {surface: cestovala, lexeme: cestovať, feats: {Gender: Fem,
-            Number: Sing, Tense: Past, VerbForm: Part}}, {surface: by, lexeme: by, feats: {Mood: Cnd}}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Keby, lexeme: keby}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: vyhrala, lexemes: [{lexeme: vyhrať, base: true}, {lexeme: pst.f}]}, {surface: v, lexeme: v}, {surface: lotérii, lexemes: [{lexeme: lotéria, base: true}, {lexeme: loc.sg}]}, {surface: cestovala, lexemes: [{lexeme: cestovať, base: true}, {lexeme: pst.f}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: (Keby som vyhrala v lotérii cestovala by som|Cestovala by som keby som vyhrala v lotérii)
   translations:
     en: If I won the lottery, (I'd|I would) travel.
@@ -139,9 +126,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Keby bolo teplo, išli by sme k moru.
-      tokens: [{surface: Keby, lexeme: keby}, {surface: bolo, lexeme: byť, feats: {Gender: Neut, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: teplo, lexeme: teplo}, {surface: išli, lexeme: ísť,
-          feats: {Number: Plur, Tense: Past, VerbForm: Part}}, {surface: by, lexeme: by, feats: {Mood: Cnd}}, {surface: sme, lexeme: byť, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}},
-        {surface: k, lexeme: k}, {surface: moru, lexeme: more, feats: {Case: Dat, Number: Sing}}]
+      tokens: [{surface: Keby, lexeme: keby}, {surface: bolo, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.n}]}, {surface: teplo, lexeme: teplo}, {surface: išli, lexemes: [{lexeme: ísť, base: true}, {lexeme: pst.pl}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: sme, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: k, lexeme: k}, {surface: moru, lexemes: [{lexeme: more, base: true}, {lexeme: dat.sg}]}]
       reverse: (Keby bolo teplo išli by sme k moru|Išli by sme k moru keby bolo teplo)
   translations:
     en: |-
@@ -152,8 +137,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Nemám veľa peňazí.
-      tokens: [{surface: Nemám, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '1', Polarity: Neg, Tense: Pres, VerbForm: Fin}}, {surface: veľa, lexeme: veľa}, {surface: peňazí, lexeme: peniaze,
-          feats: {Case: Gen, Number: Plur}}]
+      tokens: [{surface: Nemám, lexemes: [{lexeme: neg}, {lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: veľa, lexeme: veľa}, {surface: peňazí, lexemes: [{lexeme: peniaze, base: true}, {lexeme: gen.pl}]}]
       reverse: (Nemám veľa peňazí|Ja nemám veľa peňazí)
   translations:
     en: |-
@@ -164,8 +148,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Slovensko nemá more.
-      tokens: [{surface: Slovensko, lexeme: slovensko, feats: {Case: Nom, Number: Sing}}, {surface: nemá, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '3', Polarity: Neg, Tense: Pres, VerbForm: Fin}},
-        {surface: more, lexeme: more, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Slovensko, lexemes: [{lexeme: slovensko, base: true}, {lexeme: nom.sg}]}, {surface: nemá, lexemes: [{lexeme: neg}, {lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: more, lexemes: [{lexeme: more, base: true}, {lexeme: acc.sg}]}]
       reverse: Slovensko nemá more
   translations:
     en: |-
@@ -178,8 +161,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: To by som určite chcel.
-      tokens: [{surface: To, lexeme: ten, feats: {Case: Acc, Gender: Neut, Number: Sing}}, {surface: by, lexeme: by, feats: {Mood: Cnd}}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1',
-            Tense: Pres, VerbForm: Fin}}, {surface: určite, lexeme: určite}, {surface: chcel, lexeme: chcieť, feats: {Gender: Masc, Number: Sing, Tense: Past, VerbForm: Part}}]
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: acc.sg}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: určite, lexeme: určite}, {surface: chcel, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pst.m}]}]
       reverse: (To by som určite chcel|Určite by som to chcel)
   translations:
     en: (I'd|I would) (certainly|definitely) like that.
@@ -188,8 +170,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Írsko je ďaleko.
-      tokens: [{surface: Írsko, lexeme: írsko, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: ďaleko,
-          lexeme: ďaleko}]
+      tokens: [{surface: Írsko, lexemes: [{lexeme: írsko, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ďaleko, lexeme: ďaleko}]
       reverse: (Írsko je ďaleko|Írsko je veľmi ďaleko)
   translations:
     en: Ireland is far (away).
@@ -198,7 +179,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Určite prídem.
-      tokens: [{surface: Určite, lexeme: určite}, {surface: prídem, lexeme: prísť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Určite, lexeme: určite}, {surface: prídem, lexemes: [{lexeme: prísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: (Určite prídem|Prídem určite)
   translations:
     en: (I'll|I will) (certainly|definitely) come.
@@ -209,8 +190,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Chcem, aby si prišiel.
-      tokens: [{surface: Chcem, lexeme: chcieť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: aby, lexeme: aby}, {surface: si, lexeme: byť, feats: {Mood: Ind, Number: Sing,
-            Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: prišiel, lexeme: prísť, feats: {Gender: Masc, Number: Sing, Tense: Past, VerbForm: Part}}]
+      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: aby, lexeme: aby}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: prišiel, lexemes: [{lexeme: prísť, base: true}, {lexeme: pst.m}]}]
       reverse: Chcem aby si prišiel
   translations:
     en: I want you to come.
@@ -221,8 +201,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Chcem, aby si prišla.
-      tokens: [{surface: Chcem, lexeme: chcieť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: aby, lexeme: aby}, {surface: si, lexeme: byť, feats: {Mood: Ind, Number: Sing,
-            Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: prišla, lexeme: prísť, feats: {Gender: Fem, Number: Sing, Tense: Past, VerbForm: Part}}]
+      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: aby, lexeme: aby}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: prišla, lexemes: [{lexeme: prísť, base: true}, {lexeme: pst.f}]}]
       reverse: Chcem aby si prišla
   translations:
     en: I want you to come.
@@ -233,9 +212,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Prišiel som, aby som ti pomohol.
-      tokens: [{surface: Prišiel, lexeme: prísť, feats: {Gender: Masc, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres,
-            VerbForm: Fin}}, {surface: aby, lexeme: aby}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: ti, lexeme: ty, feats: {Case: Dat,
-            Number: Sing}}, {surface: pomohol, lexeme: pomôcť, feats: {Gender: Masc, Number: Sing, Tense: Past, VerbForm: Part}}]
+      tokens: [{surface: Prišiel, lexemes: [{lexeme: prísť, base: true}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: aby, lexeme: aby}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ti, lexeme: ty, feats: {Case: Dat, Number: Sing}}, {surface: pomohol, lexemes: [{lexeme: pomôcť, base: true}, {lexeme: pst.m}]}]
       reverse: Prišiel som aby som ti pomohol
   translations:
     en: |-
@@ -248,9 +225,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Prišla som, aby som ti pomohla.
-      tokens: [{surface: Prišla, lexeme: prísť, feats: {Gender: Fem, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}},
-        {surface: aby, lexeme: aby}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: ti, lexeme: ty, feats: {Case: Dat, Number: Sing}},
-        {surface: pomohla, lexeme: pomôcť, feats: {Gender: Fem, Number: Sing, Tense: Past, VerbForm: Part}}]
+      tokens: [{surface: Prišla, lexemes: [{lexeme: prísť, base: true}, {lexeme: pst.f}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: aby, lexeme: aby}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ti, lexeme: ty, feats: {Case: Dat, Number: Sing}}, {surface: pomohla, lexemes: [{lexeme: pomôcť, base: true}, {lexeme: pst.f}]}]
       reverse: Prišla som aby som ti pomohla
   translations:
     en: |-
@@ -276,10 +251,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Tereza, čo by si robila, keby si vyhrala v lotérii?
-          tokens: [{surface: Tereza, lexeme: tereza, feats: {Case: Nom, Number: Sing}}, {surface: čo, lexeme: čo, feats: {Case: Acc}}, {surface: by, lexeme: by, feats: {Mood: Cnd}}, {surface: si, lexeme: byť,
-              feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: robila, lexeme: robiť, feats: {Gender: Fem, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: keby,
-              lexeme: keby}, {surface: si, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: vyhrala, lexeme: vyhrať, feats: {Gender: Fem, Number: Sing,
-                Tense: Past, VerbForm: Part}}, {surface: v, lexeme: v}, {surface: lotérii, lexeme: lotéria, feats: {Case: Loc, Number: Sing}}]
+          tokens: [{surface: Tereza, lexemes: [{lexeme: tereza, base: true}, {lexeme: nom.sg}]}, {surface: čo, lexeme: čo, feats: {Case: Acc}}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: robila, lexemes: [{lexeme: robiť, base: true}, {lexeme: pst.f}]}, {surface: keby, lexeme: keby}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: vyhrala, lexemes: [{lexeme: vyhrať, base: true}, {lexeme: pst.f}]}, {surface: v, lexeme: v}, {surface: lotérii, lexemes: [{lexeme: lotéria, base: true}, {lexeme: loc.sg}]}]
       translations:
         en: Tereza, what would you do if you won the lottery?
   - line:
@@ -287,10 +259,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Cestovala by som. Išla by som do Írska.
-          tokens: [{surface: Cestovala, lexeme: cestovať, feats: {Gender: Fem, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: by, lexeme: by, feats: {Mood: Cnd}}, {surface: som, lexeme: byť, feats: {
-                Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: Išla, lexeme: ísť, feats: {Gender: Fem, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: by, lexeme: by,
-              feats: {Mood: Cnd}}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: do, lexeme: do}, {surface: Írska, lexeme: írsko, feats: {
-                Case: Gen, Number: Sing}}]
+          tokens: [{surface: Cestovala, lexemes: [{lexeme: cestovať, base: true}, {lexeme: pst.f}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Išla, lexemes: [{lexeme: ísť, base: true}, {lexeme: pst.f}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: do, lexeme: do}, {surface: Írska, lexemes: [{lexeme: írsko, base: true}, {lexeme: gen.sg}]}]
       translations:
         en: I'd travel. I'd go to Ireland.
   - line:
@@ -306,8 +275,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Potom by som išla k moru.
-          tokens: [{surface: Potom, lexeme: potom}, {surface: by, lexeme: by, feats: {Mood: Cnd}}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}},
-            {surface: išla, lexeme: ísť, feats: {Gender: Fem, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: k, lexeme: k}, {surface: moru, lexeme: more, feats: {Case: Dat, Number: Sing}}]
+          tokens: [{surface: Potom, lexeme: potom}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: išla, lexemes: [{lexeme: ísť, base: true}, {lexeme: pst.f}]}, {surface: k, lexeme: k}, {surface: moru, lexemes: [{lexeme: more, base: true}, {lexeme: dat.sg}]}]
       translations:
         en: Then I'd go to the sea.
   - line:
@@ -320,8 +288,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ale Slovensko nemá more!
-          tokens: [{surface: Ale, lexeme: ale}, {surface: Slovensko, lexeme: slovensko, feats: {Case: Nom, Number: Sing}}, {surface: nemá, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '3', Polarity: Neg,
-                Tense: Pres, VerbForm: Fin}}, {surface: more, lexeme: more, feats: {Case: Acc, Number: Sing}}]
+          tokens: [{surface: Ale, lexeme: ale}, {surface: Slovensko, lexemes: [{lexeme: slovensko, base: true}, {lexeme: nom.sg}]}, {surface: nemá, lexemes: [{lexeme: neg}, {lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: more, lexemes: [{lexeme: more, base: true}, {lexeme: acc.sg}]}]
       translations:
         en: But Slovakia has no sea!
   - choose:
@@ -337,10 +304,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Dobre. Keby som mala peniaze, cestovala by som ďaleko.
-          tokens: [{surface: Dobre, lexeme: dobre}, {surface: Keby, lexeme: keby}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: mala,
-              lexeme: mať, feats: {Gender: Fem, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: peniaze, lexeme: peniaze, feats: {Case: Acc, Number: Plur}}, {surface: cestovala, lexeme: cestovať,
-              feats: {Gender: Fem, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: by, lexeme: by, feats: {Mood: Cnd}}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres,
-                VerbForm: Fin}}, {surface: ďaleko, lexeme: ďaleko}]
+          tokens: [{surface: Dobre, lexeme: dobre}, {surface: Keby, lexeme: keby}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mala, lexemes: [{lexeme: mať, base: true}, {lexeme: pst.f}]}, {surface: peniaze, lexemes: [{lexeme: peniaze, base: true}, {lexeme: acc.pl}]}, {surface: cestovala, lexemes: [{lexeme: cestovať, base: true}, {lexeme: pst.f}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ďaleko, lexeme: ďaleko}]
       translations:
         en: All right. If I had the money, I'd travel far.
   - line:
@@ -349,10 +313,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Keby som mala čas, išla by som s tebou.
-          tokens: [{surface: Keby, lexeme: keby}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: mala, lexeme: mať, feats: {Gender: Fem,
-                Number: Sing, Tense: Past, VerbForm: Part}}, {surface: čas, lexeme: čas, feats: {Case: Acc, Number: Sing}}, {surface: išla, lexeme: ísť, feats: {Gender: Fem, Number: Sing, Tense: Past, VerbForm: Part}},
-            {surface: by, lexeme: by, feats: {Mood: Cnd}}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: s, lexeme: s}, {surface: tebou,
-              lexeme: ty, feats: {Case: Ins, Number: Sing}}]
+          tokens: [{surface: Keby, lexeme: keby}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mala, lexemes: [{lexeme: mať, base: true}, {lexeme: pst.f}]}, {surface: čas, lexemes: [{lexeme: čas, base: true}, {lexeme: acc.sg}]}, {surface: išla, lexemes: [{lexeme: ísť, base: true}, {lexeme: pst.f}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: s, lexeme: s}, {surface: tebou, lexeme: ty, feats: {Case: Ins, Number: Sing}}]
       translations:
         en: If I had time, I'd go with you.
   - line:

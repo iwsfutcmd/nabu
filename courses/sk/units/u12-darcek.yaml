@@ -17,8 +17,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Páči sa mi Žilina.
-      tokens: [{surface: Páči, lexeme: páčiť-sa, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: sa, lexeme: sa}, {surface: mi, lexeme: ja, feats: {Case: Dat, Number: Sing}},
-        {surface: Žilina, lexeme: žilina, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Páči, lexemes: [{lexeme: páčiť-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sa, lexeme: sa}, {surface: mi, lexeme: ja, feats: {Case: Dat, Number: Sing}}, {surface: Žilina, lexemes: [{lexeme: žilina, base: true}, {lexeme: nom.sg}]}]
       reverse: (Páči sa mi Žilina|Žilina sa mi páči)
   translations:
     en: I like Žilina.
@@ -27,8 +26,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ako sa ti páči Bratislava?
-      tokens: [{surface: Ako, lexeme: ako}, {surface: sa, lexeme: sa}, {surface: ti, lexeme: ty, feats: {Case: Dat, Number: Sing}}, {surface: páči, lexeme: páčiť-sa, feats: {Mood: Ind, Number: Sing, Person: '3',
-            Tense: Pres, VerbForm: Fin}}, {surface: Bratislava, lexeme: bratislava, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Ako, lexeme: ako}, {surface: sa, lexeme: sa}, {surface: ti, lexeme: ty, feats: {Case: Dat, Number: Sing}}, {surface: páči, lexemes: [{lexeme: páčiť-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Bratislava, lexemes: [{lexeme: bratislava, base: true}, {lexeme: nom.sg}]}]
       reverse: Ako sa (ti|vám) páči Bratislava
   translations:
     en: |-
@@ -39,8 +37,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lucke sa páči Dominik.
-      tokens: [{surface: Lucke, lexeme: lucka, feats: {Case: Dat, Number: Sing}}, {surface: sa, lexeme: sa}, {surface: páči, lexeme: páčiť-sa, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres,
-            VerbForm: Fin}}, {surface: Dominik, lexeme: dominik, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Lucke, lexemes: [{lexeme: lucka, base: true}, {lexeme: dat.sg}]}, {surface: sa, lexeme: sa}, {surface: páči, lexemes: [{lexeme: páčiť-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}]
       reverse: (Lucke sa páči Dominik|Dominik sa páči Lucke)
   translations:
     en: Lucka likes Dominik.
@@ -49,8 +46,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Páči sa nám tu.
-      tokens: [{surface: Páči, lexeme: páčiť-sa, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: sa, lexeme: sa}, {surface: nám, lexeme: my, feats: {Case: Dat, Number: Plur}},
-        {surface: tu, lexeme: tu}]
+      tokens: [{surface: Páči, lexemes: [{lexeme: páčiť-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sa, lexeme: sa}, {surface: nám, lexeme: my, feats: {Case: Dat, Number: Plur}}, {surface: tu, lexeme: tu}]
       reverse: (Páči sa nám tu|Tu sa nám páči)
   translations:
     en: We like it here.
@@ -59,8 +55,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Nepáči sa mi to.
-      tokens: [{surface: Nepáči, lexeme: páčiť-sa, feats: {Mood: Ind, Number: Sing, Person: '3', Polarity: Neg, Tense: Pres, VerbForm: Fin}}, {surface: sa, lexeme: sa}, {surface: mi, lexeme: ja, feats: {
-            Case: Dat, Number: Sing}}, {surface: to, lexeme: ten, feats: {Case: Nom, Gender: Neut, Number: Sing}}]
+      tokens: [{surface: Nepáči, lexemes: [{lexeme: neg}, {lexeme: páčiť-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sa, lexeme: sa}, {surface: mi, lexeme: ja, feats: {Case: Dat, Number: Sing}}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}]
       reverse: (Nepáči sa mi to|To sa mi nepáči)
   translations:
     en: I (don't|do not) like (it|that).
@@ -69,8 +64,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Samkovi sa páči auto.
-      tokens: [{surface: Samkovi, lexeme: samko, feats: {Case: Dat, Number: Sing}}, {surface: sa, lexeme: sa}, {surface: páči, lexeme: páčiť-sa, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres,
-            VerbForm: Fin}}, {surface: auto, lexeme: auto, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Samkovi, lexemes: [{lexeme: samko, base: true}, {lexeme: dat.sg}]}, {surface: sa, lexeme: sa}, {surface: páči, lexemes: [{lexeme: páčiť-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: nom.sg}]}]
       reverse: (Samkovi sa páči auto|Auto sa páči Samkovi)
   translations:
     en: Samko likes the car.
@@ -79,8 +73,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Chutí mi polievka.
-      tokens: [{surface: Chutí, lexeme: chutiť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mi, lexeme: ja, feats: {Case: Dat, Number: Sing}}, {surface: polievka,
-          lexeme: polievka, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Chutí, lexemes: [{lexeme: chutiť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexeme: ja, feats: {Case: Dat, Number: Sing}}, {surface: polievka, lexemes: [{lexeme: polievka, base: true}, {lexeme: nom.sg}]}]
       reverse: (Chutí mi polievka|Polievka mi chutí)
   translations:
     en: |-
@@ -91,8 +84,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Chutia ti halušky?
-      tokens: [{surface: Chutia, lexeme: chutiť, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: ti, lexeme: ty, feats: {Case: Dat, Number: Sing}}, {surface: halušky,
-          lexeme: halušky, feats: {Case: Nom, Number: Plur}}]
+      tokens: [{surface: Chutia, lexemes: [{lexeme: chutiť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: ti, lexeme: ty, feats: {Case: Dat, Number: Sing}}, {surface: halušky, lexemes: [{lexeme: halušky, base: true}, {lexeme: nom.pl}]}]
       reverse: (Chutia ti halušky|Chutia vám halušky)
   translations:
     en: |-
@@ -103,8 +95,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Je mi zima.
-      tokens: [{surface: Je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mi, lexeme: ja, feats: {Case: Dat, Number: Sing}}, {surface: zima, lexeme: zima,
-          feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexeme: ja, feats: {Case: Dat, Number: Sing}}, {surface: zima, lexemes: [{lexeme: zima, base: true}, {lexeme: nom.sg}]}]
       reverse: (Je mi zima|Mne je zima)
   translations:
     en: (I'm|I am) cold.
@@ -113,7 +104,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Je ti teplo?
-      tokens: [{surface: Je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: ti, lexeme: ty, feats: {Case: Dat, Number: Sing}}, {surface: teplo, lexeme: teplo}]
+      tokens: [{surface: Je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ti, lexeme: ty, feats: {Case: Dat, Number: Sing}}, {surface: teplo, lexeme: teplo}]
       reverse: (Je ti teplo|Je vám teplo)
   translations:
     en: Are you warm?
@@ -122,8 +113,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Samkovi chutí kofola.
-      tokens: [{surface: Samkovi, lexeme: samko, feats: {Case: Dat, Number: Sing}}, {surface: chutí, lexeme: chutiť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: kofola,
-          lexeme: kofola, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Samkovi, lexemes: [{lexeme: samko, base: true}, {lexeme: dat.sg}]}, {surface: chutí, lexemes: [{lexeme: chutiť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kofola, lexemes: [{lexeme: kofola, base: true}, {lexeme: nom.sg}]}]
       reverse: (Samkovi chutí kofola|Kofola chutí Samkovi)
   translations:
     en: Samko likes Kofola.
@@ -132,8 +122,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Dám babke kvety.
-      tokens: [{surface: Dám, lexeme: dať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: babke, lexeme: babka, feats: {Case: Dat, Number: Sing}}, {surface: kvety,
-          lexeme: kvet, feats: {Case: Acc, Number: Plur}}]
+      tokens: [{surface: Dám, lexemes: [{lexeme: dať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: babke, lexemes: [{lexeme: babka, base: true}, {lexeme: dat.sg}]}, {surface: kvety, lexemes: [{lexeme: kvet, base: true}, {lexeme: acc.pl}]}]
       reverse: (Dám babke kvety|Dám kvety babke|Babke dám kvety)
   translations:
     en: |-
@@ -144,7 +133,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Idem k babke.
-      tokens: [{surface: Idem, lexeme: ísť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: k, lexeme: k}, {surface: babke, lexeme: babka, feats: {Case: Dat, Number: Sing}}]
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: babke, lexemes: [{lexeme: babka, base: true}, {lexeme: dat.sg}]}]
       reverse: (Idem|Ja idem) k babke
   translations:
     en: (I'm|I am) going to Grandma's.
@@ -153,8 +142,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Dedko býva s babkou.
-      tokens: [{surface: Dedko, lexeme: dedko, feats: {Case: Nom, Number: Sing}}, {surface: býva, lexeme: bývať, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: s,
-          lexeme: s}, {surface: babkou, lexeme: babka, feats: {Case: Ins, Number: Sing}}]
+      tokens: [{surface: Dedko, lexemes: [{lexeme: dedko, base: true}, {lexeme: nom.sg}]}, {surface: býva, lexemes: [{lexeme: bývať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: s, lexeme: s}, {surface: babkou, lexemes: [{lexeme: babka, base: true}, {lexeme: ins.sg}]}]
       reverse: Dedko býva s babkou
   translations:
     en: Grandpa lives with Grandma.
@@ -163,8 +151,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ideme k babke a dedkovi.
-      tokens: [{surface: Ideme, lexeme: ísť, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: k, lexeme: k}, {surface: babke, lexeme: babka, feats: {Case: Dat, Number: Sing}},
-        {surface: a, lexeme: a}, {surface: dedkovi, lexeme: dedko, feats: {Case: Dat, Number: Sing}}]
+      tokens: [{surface: Ideme, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: k, lexeme: k}, {surface: babke, lexemes: [{lexeme: babka, base: true}, {lexeme: dat.sg}]}, {surface: a, lexeme: a}, {surface: dedkovi, lexemes: [{lexeme: dedko, base: true}, {lexeme: dat.sg}]}]
       reverse: (Ideme|My ideme) k babke a dedkovi
   translations:
     en: (We're|We are) going to (Grandma and Grandpa's|Grandma's and Grandpa's).
@@ -175,8 +162,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Dal som mu darček.
-      tokens: [{surface: Dal, lexeme: dať, feats: {Gender: Masc, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}},
-        {surface: mu, lexeme: 'on', feats: {Animacy: Anim, Case: Dat, Gender: Masc, Number: Sing}}, {surface: darček, lexeme: darček, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Dal, lexemes: [{lexeme: dať, base: true}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mu, lexeme: 'on', feats: {Animacy: Anim, Case: Dat, Gender: Masc, Number: Sing}}, {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: acc.sg}]}]
       reverse: (Dal som mu darček|Ja som mu dal darček|Darček som mu dal)
   translations:
     en: I gave him a (present|gift).
@@ -185,7 +171,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Pomôžem ti.
-      tokens: [{surface: Pomôžem, lexeme: pomôcť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: ti, lexeme: ty, feats: {Case: Dat, Number: Sing}}]
+      tokens: [{surface: Pomôžem, lexemes: [{lexeme: pomôcť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ti, lexeme: ty, feats: {Case: Dat, Number: Sing}}]
       reverse: (Pomôžem ti|Ja ti pomôžem|Pomôžem vám|Ja vám pomôžem)
   translations:
     en: (I'll|I will) help you.
@@ -194,8 +180,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lucka pomáha babke v záhrade.
-      tokens: [{surface: Lucka, lexeme: lucka, feats: {Case: Nom, Number: Sing}}, {surface: pomáha, lexeme: pomáhať, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: babke,
-          lexeme: babka, feats: {Case: Dat, Number: Sing}}, {surface: v, lexeme: v}, {surface: záhrade, lexeme: záhrada, feats: {Case: Loc, Number: Sing}}]
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: pomáha, lexemes: [{lexeme: pomáhať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: babke, lexemes: [{lexeme: babka, base: true}, {lexeme: dat.sg}]}, {surface: v, lexeme: v}, {surface: záhrade, lexemes: [{lexeme: záhrada, base: true}, {lexeme: loc.sg}]}]
       reverse: Lucka pomáha babke v záhrade
   translations:
     en: Lucka (helps|is helping) Grandma in the garden.
@@ -204,8 +189,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Babka má dve vnučky.
-      tokens: [{surface: Babka, lexeme: babka, feats: {Case: Nom, Number: Sing}}, {surface: má, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: dve, lexeme: dva,
-          feats: {Case: Acc, Gender: Fem, Number: Plur}}, {surface: vnučky, lexeme: vnučka, feats: {Case: Acc, Number: Plur}}]
+      tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dve, lexemes: [{lexeme: dva, base: true}, {lexeme: fem}, {lexeme: acc.pl}]}, {surface: vnučky, lexemes: [{lexeme: vnučka, base: true}, {lexeme: acc.pl}]}]
       reverse: Babka má dve vnučky
   translations:
     en: Grandma has two granddaughters.
@@ -214,8 +198,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Babka má sliepky.
-      tokens: [{surface: Babka, lexeme: babka, feats: {Case: Nom, Number: Sing}}, {surface: má, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: sliepky,
-          lexeme: sliepka, feats: {Case: Acc, Number: Plur}}]
+      tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sliepky, lexemes: [{lexeme: sliepka, base: true}, {lexeme: acc.pl}]}]
       reverse: Babka má sliepky
   translations:
     en: Grandma (has|keeps) hens.
@@ -224,8 +207,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vajcia sú čerstvé.
-      tokens: [{surface: Vajcia, lexeme: vajce, feats: {Case: Nom, Number: Plur}}, {surface: sú, lexeme: byť, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: čerstvé,
-          lexeme: čerstvý, feats: {Case: Nom, Gender: Neut, Number: Plur}}]
+      tokens: [{surface: Vajcia, lexemes: [{lexeme: vajce, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: čerstvé, lexemes: [{lexeme: čerstvý, base: true}, {lexeme: neut}, {lexeme: nom.pl}]}]
       reverse: Vajcia sú čerstvé
   translations:
     en: The eggs are fresh.
@@ -234,8 +216,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ďakujem ti, babka!
-      tokens: [{surface: Ďakujem, lexeme: ďakovať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: ti, lexeme: ty, feats: {Case: Dat, Number: Sing}}, {surface: babka,
-          lexeme: babka, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Ďakujem, lexemes: [{lexeme: ďakovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ti, lexeme: ty, feats: {Case: Dat, Number: Sing}}, {surface: babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}]
       reverse: (Ďakujem ti babka|Ďakujem vám babka)
   translations:
     en: Thank you, Grandma!
@@ -263,7 +244,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ahoj, Lucka! Ahoj, Tereza!
-          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Lucka, lexeme: lucka, feats: {Case: Nom, Number: Sing}}, {surface: Ahoj, lexeme: ahoj}, {surface: Tereza, lexeme: tereza, feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: Ahoj, lexeme: ahoj}, {surface: Tereza, lexemes: [{lexeme: tereza, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: Hi, Lucka! Hi, Tereza!
   - line:
@@ -271,9 +252,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ahoj, babka! Toto sú kvety pre teba.
-          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: babka, lexeme: babka, feats: {Case: Nom, Number: Sing}}, {surface: Toto, lexeme: tento, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: sú,
-              lexeme: byť, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: kvety, lexeme: kvet, feats: {Case: Nom, Number: Plur}}, {surface: pre, lexeme: pre}, {surface: teba,
-              lexeme: ty, feats: {Case: Acc, Number: Sing}}]
+          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: Toto, lexemes: [{lexeme: tento, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: kvety, lexemes: [{lexeme: kvet, base: true}, {lexeme: nom.pl}]}, {surface: pre, lexeme: pre}, {surface: teba, lexeme: ty, feats: {Case: Acc, Number: Sing}}]
       translations:
         en: Hi, Grandma! These flowers are for you.
   - line:
@@ -286,9 +265,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ďakujem! Kvety sa mi veľmi páčia.
-          tokens: [{surface: Ďakujem, lexeme: ďakovať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: Kvety, lexeme: kvet, feats: {Case: Nom, Number: Plur}}, {surface: sa,
-              lexeme: sa}, {surface: mi, lexeme: ja, feats: {Case: Dat, Number: Sing}}, {surface: veľmi, lexeme: veľmi}, {surface: páčia, lexeme: páčiť-sa, feats: {Mood: Ind, Number: Plur, Person: '3',
-                Tense: Pres, VerbForm: Fin}}]
+          tokens: [{surface: Ďakujem, lexemes: [{lexeme: ďakovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Kvety, lexemes: [{lexeme: kvet, base: true}, {lexeme: nom.pl}]}, {surface: sa, lexeme: sa}, {surface: mi, lexeme: ja, feats: {Case: Dat, Number: Sing}}, {surface: veľmi, lexeme: veľmi}, {surface: páčia, lexemes: [{lexeme: páčiť-sa, base: true}, {lexeme: pres}, {lexeme: 3pl}]}]
       translations:
         en: Thank you! I like the flowers very much.
   - line:
@@ -296,8 +273,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Babka, môžeme ti pomôcť v záhrade?
-          tokens: [{surface: Babka, lexeme: babka, feats: {Case: Nom, Number: Sing}}, {surface: môžeme, lexeme: môcť, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: ti,
-              lexeme: ty, feats: {Case: Dat, Number: Sing}}, {surface: pomôcť, lexeme: pomôcť, feats: {VerbForm: Inf}}, {surface: v, lexeme: v}, {surface: záhrade, lexeme: záhrada, feats: {Case: Loc, Number: Sing}}]
+          tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: môžeme, lexemes: [{lexeme: môcť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: ti, lexeme: ty, feats: {Case: Dat, Number: Sing}}, {surface: pomôcť, lexemes: [{lexeme: pomôcť, base: true}, {lexeme: inf}]}, {surface: v, lexeme: v}, {surface: záhrade, lexemes: [{lexeme: záhrada, base: true}, {lexeme: loc.sg}]}]
       translations:
         en: Grandma, can we help you in the garden?
   - line:
@@ -305,8 +281,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Áno. A potom uvarím polievku.
-          tokens: [{surface: Áno, lexeme: áno}, {surface: A, lexeme: a}, {surface: potom, lexeme: potom}, {surface: uvarím, lexeme: uvariť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}},
-            {surface: polievku, lexeme: polievka, feats: {Case: Acc, Number: Sing}}]
+          tokens: [{surface: Áno, lexeme: áno}, {surface: A, lexeme: a}, {surface: potom, lexeme: potom}, {surface: uvarím, lexemes: [{lexeme: uvariť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: polievku, lexemes: [{lexeme: polievka, base: true}, {lexeme: acc.sg}]}]
       translations:
         en: Yes. And then I'll cook some soup.
   - choose:
@@ -323,8 +298,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Je vám zima?
-          tokens: [{surface: Je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: vám, lexeme: vy, feats: {Case: Dat, Number: Plur}}, {surface: zima, lexeme: zima,
-              feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: Je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vám, lexeme: vy, feats: {Case: Dat, Number: Plur}}, {surface: zima, lexemes: [{lexeme: zima, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: Are you cold?
   - line:
@@ -332,8 +306,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Nie, je nám teplo.
-          tokens: [{surface: Nie, lexeme: nie}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: nám, lexeme: my, feats: {Case: Dat, Number: Plur}},
-            {surface: teplo, lexeme: teplo}]
+          tokens: [{surface: Nie, lexeme: nie}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nám, lexeme: my, feats: {Case: Dat, Number: Plur}}, {surface: teplo, lexeme: teplo}]
       translations:
         en: No, we're warm.
   - choose:
@@ -349,8 +322,6 @@ stories:
       forms:
         sk-Latn/standard:
           text: Babka, tvoja polievka mi vždy chutí!
-          tokens: [{surface: Babka, lexeme: babka, feats: {Case: Nom, Number: Sing}}, {surface: tvoja, lexeme: tvoj, feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: polievka, lexeme: polievka,
-              feats: {Case: Nom, Number: Sing}}, {surface: mi, lexeme: ja, feats: {Case: Dat, Number: Sing}}, {surface: vždy, lexeme: vždy}, {surface: chutí, lexeme: chutiť, feats: {Mood: Ind, Number: Sing,
-                Person: '3', Tense: Pres, VerbForm: Fin}}]
+          tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: tvoja, lexemes: [{lexeme: tvoj, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: polievka, lexemes: [{lexeme: polievka, base: true}, {lexeme: nom.sg}]}, {surface: mi, lexeme: ja, feats: {Case: Dat, Number: Sing}}, {surface: vždy, lexeme: vždy}, {surface: chutí, lexemes: [{lexeme: chutiť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       translations:
         en: Grandma, I always love your soup!

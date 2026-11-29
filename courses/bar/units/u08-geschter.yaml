@@ -18,8 +18,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Geschter hon i gorbatet.
-      tokens: [{surface: Geschter, lexeme: geschter}, {surface: hon, lexeme: hobm, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: i, lexeme: i, feats: {Case: Nom}},
-        {surface: gorbatet, lexeme: orbatn, feats: {VerbForm: Part}}]
+      tokens: [{surface: Geschter, lexeme: geschter}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: i, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: gorbatet, lexemes: [{lexeme: orbatn, base: true}, {lexeme: ptcp}]}]
       reverse: (Geschter hon i|I hon geschter) gorbatet
   translations:
     en: |-
@@ -30,8 +29,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Wos hosch du geschter gmocht?
-      tokens: [{surface: Wos, lexeme: wos}, {surface: hosch, lexeme: hobm, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: du, lexeme: du, feats: {Case: Nom}}, {surface: geschter,
-          lexeme: geschter}, {surface: gmocht, lexeme: mochn, feats: {VerbForm: Part}}]
+      tokens: [{surface: Wos, lexeme: wos}, {surface: hosch, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: geschter, lexeme: geschter}, {surface: gmocht, lexemes: [{lexeme: mochn, base: true}, {lexeme: ptcp}]}]
       reverse: Wos hosch du geschter gmocht
   translations:
     en: What did you do yesterday?
@@ -40,8 +38,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: I hon Marende gmocht.
-      tokens: [{surface: I, lexeme: i, feats: {Case: Nom}}, {surface: hon, lexeme: hobm, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: Marende, lexeme: marende, feats: {
-            Case: Acc, Number: Sing}}, {surface: gmocht, lexeme: mochn, feats: {VerbForm: Part}}]
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Marende, lexemes: [{lexeme: marende, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: gmocht, lexemes: [{lexeme: mochn, base: true}, {lexeme: ptcp}]}]
       reverse: I hon Marende gmocht
   translations:
     en: I made (Marende|a snack|the afternoon snack).
@@ -50,8 +47,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mir hobm Knedl gessn.
-      tokens: [{surface: Mir, lexeme: mir, feats: {Case: Nom}}, {surface: hobm, lexeme: hobm, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: Knedl, lexeme: knedl,
-          feats: {Case: Acc, Number: Plur}}, {surface: gessn, lexeme: essn, feats: {VerbForm: Part}}]
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: Knedl, lexemes: [{lexeme: knedl, base: true}, {lexeme: pl}, {lexeme: acc}]}, {surface: gessn, lexemes: [{lexeme: essn, base: true}, {lexeme: ptcp}]}]
       reverse: Mir hobm Knedl gessn
   translations:
     en: |-
@@ -62,8 +58,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Er hot an Wein trunkn.
-      tokens: [{surface: Er, lexeme: er, feats: {Case: Nom}}, {surface: hot, lexeme: hobm, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: an, lexeme: a, feats: {Case: Acc,
-            Gender: Masc, Number: Sing}}, {surface: Wein, lexeme: wein, feats: {Case: Acc, Number: Sing}}, {surface: trunkn, lexeme: trinkn, feats: {VerbForm: Part}}]
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: hot, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: an, lexemes: [{lexeme: a, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Wein, lexemes: [{lexeme: wein, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: trunkn, lexemes: [{lexeme: trinkn, base: true}, {lexeme: ptcp}]}]
       reverse: Er hot an Wein trunkn
   translations:
     en: |-
@@ -75,8 +70,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Hosch du schun gessn?
-      tokens: [{surface: Hosch, lexeme: hobm, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: du, lexeme: du, feats: {Case: Nom}}, {surface: schun, lexeme: schun},
-        {surface: gessn, lexeme: essn, feats: {VerbForm: Part}}]
+      tokens: [{surface: Hosch, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: schun, lexeme: schun}, {surface: gessn, lexemes: [{lexeme: essn, base: true}, {lexeme: ptcp}]}]
       reverse: (Hosch du|Du hosch) schun gessn
   translations:
     en: |-
@@ -87,8 +81,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Na, i hon nou nix gessn.
-      tokens: [{surface: Na, lexeme: na}, {surface: i, lexeme: i, feats: {Case: Nom}}, {surface: hon, lexeme: hobm, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: nou,
-          lexeme: nou}, {surface: nix, lexeme: nix}, {surface: gessn, lexeme: essn, feats: {VerbForm: Part}}]
+      tokens: [{surface: Na, lexeme: na}, {surface: i, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: nou, lexeme: nou}, {surface: nix, lexeme: nix}, {surface: gessn, lexemes: [{lexeme: essn, base: true}, {lexeme: ptcp}]}]
       reverse: Na i hon nou nix gessn
   translations:
     en: No, I haven't eaten anything yet.
@@ -97,8 +90,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mir hobm viel gredt.
-      tokens: [{surface: Mir, lexeme: mir, feats: {Case: Nom}}, {surface: hobm, lexeme: hobm, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: viel, lexeme: viel}, {
-          surface: gredt, lexeme: redn, feats: {VerbForm: Part}}]
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: viel, lexeme: viel}, {surface: gredt, lexemes: [{lexeme: redn, base: true}, {lexeme: ptcp}]}]
       reverse: Mir hobm viel gredt
   translations:
     en: We talked a lot.
@@ -107,8 +99,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: I bin in di Stodt gongen.
-      tokens: [{surface: I, lexeme: i, feats: {Case: Nom}}, {surface: bin, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: in, lexeme: in}, {surface: di,
-          lexeme: der, feats: {Case: Acc, Gender: Fem, Number: Sing}}, {surface: Stodt, lexeme: stodt, feats: {Case: Acc, Number: Sing}}, {surface: gongen, lexeme: gian, feats: {VerbForm: Part}}]
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: in, lexeme: in}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Stodt, lexemes: [{lexeme: stodt, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: gongen, lexemes: [{lexeme: gian, base: true}, {lexeme: ptcp}]}]
       reverse: I bin in di Stodt gongen
   translations:
     en: I went (into|to) town.
@@ -117,8 +108,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Bisch du geschter in Meran gwesn?
-      tokens: [{surface: Bisch, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: du, lexeme: du, feats: {Case: Nom}}, {surface: geschter, lexeme: geschter},
-        {surface: in, lexeme: in}, {surface: Meran, lexeme: meran, feats: {Case: Dat, Number: Sing}}, {surface: gwesn, lexeme: sein, feats: {VerbForm: Part}}]
+      tokens: [{surface: Bisch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: geschter, lexeme: geschter}, {surface: in, lexeme: in}, {surface: Meran, lexemes: [{lexeme: meran, base: true}, {lexeme: sg}, {lexeme: dat}]}, {surface: gwesn, lexemes: [{lexeme: sein, base: true}, {lexeme: ptcp}]}]
       reverse: (Bisch du|Du bisch) geschter in Meran gwesn
   translations:
     en: Were you in Meran yesterday?
@@ -127,9 +117,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Jo, i bin mitn Zug gfohrn.
-      tokens: [{surface: Jo, lexeme: jo}, {surface: i, lexeme: i, feats: {Case: Nom}}, {surface: bin, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: mitn,
-          lexemes: [{lexeme: mit, surface: mit, base: true}, {lexeme: der, surface: n, feats: {Case: Dat, Gender: Masc, Number: Sing}}]}, {surface: Zug, lexeme: zug, feats: {Case: Dat, Number: Sing}}, {
-          surface: gfohrn, lexeme: fohrn, feats: {VerbForm: Part}}]
+      tokens: [{surface: Jo, lexeme: jo}, {surface: i, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mitn, lexemes: [{lexeme: mit, surface: mit, base: true}, {lexeme: der, surface: n, feats: {Case: Dat, Gender: Masc, Number: Sing}}]}, {surface: Zug, lexemes: [{lexeme: zug, base: true}, {lexeme: sg}, {lexeme: dat}]}, {surface: gfohrn, lexemes: [{lexeme: fohrn, base: true}, {lexeme: ptcp}]}]
       reverse: Jo i bin mitn Zug gfohrn
   translations:
     en: |-
@@ -140,8 +128,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Hannes isch geschter kemmen.
-      tokens: [{surface: Hannes, lexeme: hannes, feats: {Case: Nom, Number: Sing}}, {surface: isch, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: geschter,
-          lexeme: geschter}, {surface: kemmen, lexeme: kemmen, feats: {VerbForm: Part}}]
+      tokens: [{surface: Hannes, lexemes: [{lexeme: hannes, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: geschter, lexeme: geschter}, {surface: kemmen, lexemes: [{lexeme: kemmen, base: true}, {lexeme: ptcp}]}]
       reverse: (Hannes|Der Hannes) isch geschter kemmen
   translations:
     en: Hannes came yesterday.
@@ -150,8 +137,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mir sein dahoam gwesn.
-      tokens: [{surface: Mir, lexeme: mir, feats: {Case: Nom}}, {surface: sein, lexeme: sein, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: dahoam, lexeme: dahoam},
-        {surface: gwesn, lexeme: sein, feats: {VerbForm: Part}}]
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: dahoam, lexeme: dahoam}, {surface: gwesn, lexemes: [{lexeme: sein, base: true}, {lexeme: ptcp}]}]
       reverse: Mir sein dahoam gwesn
   translations:
     en: |-
@@ -162,8 +148,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Wo bisch du gwesn?
-      tokens: [{surface: Wo, lexeme: wo}, {surface: bisch, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: du, lexeme: du, feats: {Case: Nom}}, {surface: gwesn,
-          lexeme: sein, feats: {VerbForm: Part}}]
+      tokens: [{surface: Wo, lexeme: wo}, {surface: bisch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: gwesn, lexemes: [{lexeme: sein, base: true}, {lexeme: ptcp}]}]
       reverse: Wo bisch du gwesn
   translations:
     en: Where (were you|have you been)?
@@ -172,8 +157,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mei Freindin isch kronk gwesn.
-      tokens: [{surface: Mei, lexeme: mei, feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: Freindin, lexeme: freindin, feats: {Case: Nom, Number: Sing}}, {surface: isch, lexeme: sein, feats: {
-            Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: kronk, lexeme: kronk}, {surface: gwesn, lexeme: sein, feats: {VerbForm: Part}}]
+      tokens: [{surface: Mei, lexemes: [{lexeme: mei, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Freindin, lexemes: [{lexeme: freindin, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kronk, lexeme: kronk}, {surface: gwesn, lexemes: [{lexeme: sein, base: true}, {lexeme: ptcp}]}]
       reverse: Mei Freindin isch kronk gwesn
   translations:
     en: |-
@@ -184,9 +168,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Ihr Freind isch noch Wien gfohrn.
-      tokens: [{surface: Ihr, lexeme: ihr.poss, feats: {Case: Nom, Gender: Masc, Number: Sing}}, {surface: Freind, lexeme: freind, feats: {Case: Nom, Number: Sing}}, {surface: isch, lexeme: sein, feats: {
-            Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: noch, lexeme: noch}, {surface: Wien, lexeme: wien, feats: {Case: Dat, Number: Sing}}, {surface: gfohrn, lexeme: fohrn,
-          feats: {VerbForm: Part}}]
+      tokens: [{surface: Ihr, lexemes: [{lexeme: ihr.poss, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Freind, lexemes: [{lexeme: freind, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: noch, lexeme: noch}, {surface: Wien, lexemes: [{lexeme: wien, base: true}, {lexeme: sg}, {lexeme: dat}]}, {surface: gfohrn, lexemes: [{lexeme: fohrn, base: true}, {lexeme: ptcp}]}]
       reverse: Ihr Freind isch noch Wien gfohrn
   translations:
     en: |-
@@ -197,7 +179,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: I wor miad.
-      tokens: [{surface: I, lexeme: i, feats: {Case: Nom}}, {surface: wor, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: miad, lexeme: miad}]
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: wor, lexemes: [{lexeme: sein, base: true}, {lexeme: past}, {lexeme: 1sg}]}, {surface: miad, lexeme: miad}]
       reverse: (I wor miad|I bin miad gwesn)
   translations:
     en: I was tired.
@@ -206,7 +188,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Wo worsch du?
-      tokens: [{surface: Wo, lexeme: wo}, {surface: worsch, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Past, VerbForm: Fin}}, {surface: du, lexeme: du, feats: {Case: Nom}}]
+      tokens: [{surface: Wo, lexeme: wo}, {surface: worsch, lexemes: [{lexeme: sein, base: true}, {lexeme: past}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}]
       reverse: (Wo worsch du|Wo bisch du gwesn)
   translations:
     en: Where were you?
@@ -215,8 +197,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: '''s Fescht wor schian.'
-      tokens: [{surface: '''s', lexeme: der, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: Fescht, lexeme: fescht, feats: {Case: Nom, Number: Sing}}, {surface: wor, lexeme: sein, feats: {Mood: Ind,
-            Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: schian, lexeme: schian}]
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Fescht, lexemes: [{lexeme: fescht, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: wor, lexemes: [{lexeme: sein, base: true}, {lexeme: past}, {lexeme: 3sg}]}, {surface: schian, lexeme: schian}]
       reverse: ('s Fescht wor schian|'s Fescht isch schian gwesn)
   translations:
     en: The party was (nice|great|lovely).
@@ -225,7 +206,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mir worn zfriedn.
-      tokens: [{surface: Mir, lexeme: mir, feats: {Case: Nom}}, {surface: worn, lexeme: sein, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: zfriedn, lexeme: zfriedn}]
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: worn, lexemes: [{lexeme: sein, base: true}, {lexeme: past}, {lexeme: 1pl}]}, {surface: zfriedn, lexeme: zfriedn}]
       reverse: (Mir worn zfriedn|Mir sein zfriedn gwesn)
   translations:
     en: We were (happy|pleased|content).
@@ -234,8 +215,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Wia wor dei Wochnend?
-      tokens: [{surface: Wia, lexeme: wia}, {surface: wor, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: dei, lexeme: dei, feats: {Case: Nom, Gender: Neut,
-            Number: Sing}}, {surface: Wochnend, lexeme: wochnend, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Wia, lexeme: wia}, {surface: wor, lexemes: [{lexeme: sein, base: true}, {lexeme: past}, {lexeme: 3sg}]}, {surface: dei, lexemes: [{lexeme: dei, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Wochnend, lexemes: [{lexeme: wochnend, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: (Wia wor dei Wochnend|Wia isch dei Wochnend gwesn)
   translations:
     en: How was your weekend?
@@ -244,8 +224,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Es wor sehr schian.
-      tokens: [{surface: Es, lexeme: es.it, feats: {Case: Nom}}, {surface: wor, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: sehr, lexeme: sehr}, {
-          surface: schian, lexeme: schian}]
+      tokens: [{surface: Es, lexemes: [{lexeme: es.it, base: true}, {lexeme: nom}]}, {surface: wor, lexemes: [{lexeme: sein, base: true}, {lexeme: past}, {lexeme: 3sg}]}, {surface: sehr, lexeme: sehr}, {surface: schian, lexeme: schian}]
       reverse: (Es wor|'s wor) sehr schian
   translations:
     en: It was very (nice|beautiful|lovely).
@@ -254,8 +233,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Di Kinder worn miad.
-      tokens: [{surface: Di, lexeme: der, feats: {Case: Nom, Number: Plur}}, {surface: Kinder, lexeme: kind, feats: {Case: Nom, Number: Plur}}, {surface: worn, lexeme: sein, feats: {Mood: Ind, Number: Plur,
-            Person: '3', Tense: Past, VerbForm: Fin}}, {surface: miad, lexeme: miad}]
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: Kinder, lexemes: [{lexeme: kind, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: worn, lexemes: [{lexeme: sein, base: true}, {lexeme: past}, {lexeme: 3pl}]}, {surface: miad, lexeme: miad}]
       reverse: (Di Kinder worn miad|Di Kinder sein miad gwesn)
   translations:
     en: The children were tired.
@@ -264,8 +242,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: I hon an Film gsechn.
-      tokens: [{surface: I, lexeme: i, feats: {Case: Nom}}, {surface: hon, lexeme: hobm, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: an, lexeme: a, feats: {Case: Acc,
-            Gender: Masc, Number: Sing}}, {surface: Film, lexeme: film, feats: {Case: Acc, Number: Sing}}, {surface: gsechn, lexeme: sechn, feats: {VerbForm: Part}}]
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: an, lexemes: [{lexeme: a, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Film, lexemes: [{lexeme: film, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: gsechn, lexemes: [{lexeme: sechn, base: true}, {lexeme: ptcp}]}]
       reverse: I hon an Film gsechn
   translations:
     en: |-
@@ -276,8 +253,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Hosch du di Oma gsechn?
-      tokens: [{surface: Hosch, lexeme: hobm, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: du, lexeme: du, feats: {Case: Nom}}, {surface: di, lexeme: der, feats: {
-            Case: Acc, Gender: Fem, Number: Sing}}, {surface: Oma, lexeme: oma, feats: {Case: Acc, Number: Sing}}, {surface: gsechn, lexeme: sechn, feats: {VerbForm: Part}}]
+      tokens: [{surface: Hosch, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Oma, lexemes: [{lexeme: oma, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: gsechn, lexemes: [{lexeme: sechn, base: true}, {lexeme: ptcp}]}]
       reverse: (Hosch du|Du hosch) di Oma gsechn
   translations:
     en: |-
@@ -288,8 +264,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Schaug, do isch Flori!
-      tokens: [{surface: Schaug, lexeme: schaugn, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {surface: do, lexeme: do}, {surface: isch, lexeme: sein, feats: {Mood: Ind, Number: Sing,
-            Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: Flori, lexeme: flori, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Schaug, lexemes: [{lexeme: schaugn, base: true}, {lexeme: imp.sg}]}, {surface: do, lexeme: do}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Flori, lexemes: [{lexeme: flori, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Schaug do isch (Flori|der Flori)
   translations:
     en: Look, (there's|here's) Flori!
@@ -298,8 +273,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: I siach di nit.
-      tokens: [{surface: I, lexeme: i, feats: {Case: Nom}}, {surface: siach, lexeme: sechn, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: di, lexeme: du, feats: {
-            Case: Acc}}, {surface: nit, lexeme: nit}]
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: siach, lexemes: [{lexeme: sechn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: di, lexemes: [{lexeme: du, base: true}, {lexeme: acc}]}, {surface: nit, lexeme: nit}]
       reverse: I siach di (nit|net)
   translations:
     en: |-
@@ -310,8 +284,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Wos hot er gsogt?
-      tokens: [{surface: Wos, lexeme: wos}, {surface: hot, lexeme: hobm, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: er, lexeme: er, feats: {Case: Nom}}, {surface: gsogt,
-          lexeme: sogn, feats: {VerbForm: Part}}]
+      tokens: [{surface: Wos, lexeme: wos}, {surface: hot, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: gsogt, lexemes: [{lexeme: sogn, base: true}, {lexeme: ptcp}]}]
       reverse: Wos hot er gsogt
   translations:
     en: |-
@@ -322,8 +295,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Sie hot nix gsogt.
-      tokens: [{surface: Sie, lexeme: sie, feats: {Case: Nom}}, {surface: hot, lexeme: hobm, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: nix, lexeme: nix}, {surface: gsogt,
-          lexeme: sogn, feats: {VerbForm: Part}}]
+      tokens: [{surface: Sie, lexemes: [{lexeme: sie, base: true}, {lexeme: nom}]}, {surface: hot, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nix, lexeme: nix}, {surface: gsogt, lexemes: [{lexeme: sogn, base: true}, {lexeme: ptcp}]}]
       reverse: Sie hot nix gsogt
   translations:
     en: |-
@@ -334,8 +306,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: I hon di Mamme gfrogt.
-      tokens: [{surface: I, lexeme: i, feats: {Case: Nom}}, {surface: hon, lexeme: hobm, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: di, lexeme: der, feats: {Case: Acc,
-            Gender: Fem, Number: Sing}}, {surface: Mamme, lexeme: mamme, feats: {Case: Acc, Number: Sing}}, {surface: gfrogt, lexeme: frogn, feats: {VerbForm: Part}}]
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Mamme, lexemes: [{lexeme: mamme, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: gfrogt, lexemes: [{lexeme: frogn, base: true}, {lexeme: ptcp}]}]
       reverse: I hon di Mamme gfrogt
   translations:
     en: I asked (Mum|Mom|my mother).
@@ -344,8 +315,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mir hobm a Buach kaft.
-      tokens: [{surface: Mir, lexeme: mir, feats: {Case: Nom}}, {surface: hobm, lexeme: hobm, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, feats: {
-            Case: Acc, Gender: Neut, Number: Sing}}, {surface: Buach, lexeme: buach, feats: {Case: Acc, Number: Sing}}, {surface: kaft, lexeme: kafn, feats: {VerbForm: Part}}]
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Buach, lexemes: [{lexeme: buach, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: kaft, lexemes: [{lexeme: kafn, base: true}, {lexeme: ptcp}]}]
       reverse: Mir hobm a Buach kaft
   translations:
     en: We bought a book.
@@ -354,8 +324,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: I hon der Oma gholfn.
-      tokens: [{surface: I, lexeme: i, feats: {Case: Nom}}, {surface: hon, lexeme: hobm, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: der, lexeme: der, feats: {
-            Case: Dat, Gender: Fem, Number: Sing}}, {surface: Oma, lexeme: oma, feats: {Case: Dat, Number: Sing}}, {surface: gholfn, lexeme: helfn, feats: {VerbForm: Part}}]
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hon, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: dat}]}, {surface: Oma, lexemes: [{lexeme: oma, base: true}, {lexeme: sg}, {lexeme: dat}]}, {surface: gholfn, lexemes: [{lexeme: helfn, base: true}, {lexeme: ptcp}]}]
       reverse: I hon der Oma gholfn
   translations:
     en: I helped (Grandma|my grandma|my grandmother).
@@ -364,8 +333,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Flori hot mit di Kinder gspielt.
-      tokens: [{surface: Flori, lexeme: flori, feats: {Case: Nom, Number: Sing}}, {surface: hot, lexeme: hobm, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mit,
-          lexeme: mit}, {surface: di, lexeme: der, feats: {Case: Dat, Number: Plur}}, {surface: Kinder, lexeme: kind, feats: {Case: Dat, Number: Plur}}, {surface: gspielt, lexeme: spieln, feats: {VerbForm: Part}}]
+      tokens: [{surface: Flori, lexemes: [{lexeme: flori, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: hot, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mit, lexeme: mit}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: dat}]}, {surface: Kinder, lexemes: [{lexeme: kind, base: true}, {lexeme: pl}, {lexeme: dat}]}, {surface: gspielt, lexemes: [{lexeme: spieln, base: true}, {lexeme: ptcp}]}]
       reverse: (Flori|Der Flori) hot mit di Kinder gspielt
   translations:
     en: Flori played with the children.
@@ -374,8 +342,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mir hobm viel gratscht.
-      tokens: [{surface: Mir, lexeme: mir, feats: {Case: Nom}}, {surface: hobm, lexeme: hobm, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: viel, lexeme: viel}, {
-          surface: gratscht, lexeme: ratschn, feats: {VerbForm: Part}}]
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: viel, lexeme: viel}, {surface: gratscht, lexemes: [{lexeme: ratschn, base: true}, {lexeme: ptcp}]}]
       reverse: Mir hobm viel gratscht
   translations:
     en: |-
@@ -386,9 +353,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Er hot mir an Kaffee brocht.
-      tokens: [{surface: Er, lexeme: er, feats: {Case: Nom}}, {surface: hot, lexeme: hobm, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mir, lexeme: i, feats: {
-            Case: Dat}}, {surface: an, lexeme: a, feats: {Case: Acc, Gender: Masc, Number: Sing}}, {surface: Kaffee, lexeme: kaffee, feats: {Case: Acc, Number: Sing}}, {surface: brocht, lexeme: bringen,
-          feats: {VerbForm: Part}}]
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: hot, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mir, lexemes: [{lexeme: i, base: true}, {lexeme: dat}]}, {surface: an, lexemes: [{lexeme: a, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Kaffee, lexemes: [{lexeme: kaffee, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: brocht, lexemes: [{lexeme: bringen, base: true}, {lexeme: ptcp}]}]
       reverse: Er hot mir an Kaffee brocht
   translations:
     en: He brought me a coffee.
@@ -397,8 +362,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mei Freind hot mir gholfn.
-      tokens: [{surface: Mei, lexeme: mei, feats: {Case: Nom, Gender: Masc, Number: Sing}}, {surface: Freind, lexeme: freind, feats: {Case: Nom, Number: Sing}}, {surface: hot, lexeme: hobm, feats: {Mood: Ind,
-            Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mir, lexeme: i, feats: {Case: Dat}}, {surface: gholfn, lexeme: helfn, feats: {VerbForm: Part}}]
+      tokens: [{surface: Mei, lexemes: [{lexeme: mei, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Freind, lexemes: [{lexeme: freind, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: hot, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mir, lexemes: [{lexeme: i, base: true}, {lexeme: dat}]}, {surface: gholfn, lexemes: [{lexeme: helfn, base: true}, {lexeme: ptcp}]}]
       reverse: Mei Freind hot mir gholfn
   translations:
     en: My friend helped me.
@@ -407,8 +371,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Hosch du dei Freindin gsechn?
-      tokens: [{surface: Hosch, lexeme: hobm, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: du, lexeme: du, feats: {Case: Nom}}, {surface: dei, lexeme: dei, feats: {
-            Case: Acc, Gender: Fem, Number: Sing}}, {surface: Freindin, lexeme: freindin, feats: {Case: Acc, Number: Sing}}, {surface: gsechn, lexeme: sechn, feats: {VerbForm: Part}}]
+      tokens: [{surface: Hosch, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: dei, lexemes: [{lexeme: dei, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Freindin, lexemes: [{lexeme: freindin, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: gsechn, lexemes: [{lexeme: sechn, base: true}, {lexeme: ptcp}]}]
       reverse: (Hosch du|Du hosch) dei Freindin gsechn
   translations:
     en: |-
@@ -434,8 +397,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Servus, Lena! Wia wor dei Wochnend?
-          tokens: [{surface: Servus, lexeme: servus}, {surface: Lena, lexeme: lena, feats: {Case: Nom, Number: Sing}}, {surface: Wia, lexeme: wia}, {surface: wor, lexeme: sein, feats: {Mood: Ind, Number: Sing,
-                Person: '3', Tense: Past, VerbForm: Fin}}, {surface: dei, lexeme: dei, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: Wochnend, lexeme: wochnend, feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: Servus, lexeme: servus}, {surface: Lena, lexemes: [{lexeme: lena, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Wia, lexeme: wia}, {surface: wor, lexemes: [{lexeme: sein, base: true}, {lexeme: past}, {lexeme: 3sg}]}, {surface: dei, lexemes: [{lexeme: dei, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Wochnend, lexemes: [{lexeme: wochnend, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       translations:
         en: Hi, Lena! How was your weekend?
   - line:
@@ -443,9 +405,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Schian! I bin afn Ritten gfohrn.
-          tokens: [{surface: Schian, lexeme: schian}, {surface: I, lexeme: i, feats: {Case: Nom}}, {surface: bin, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}},
-            {surface: afn, lexemes: [{lexeme: af, surface: af, base: true}, {lexeme: der, surface: n, feats: {Case: Acc, Gender: Masc, Number: Sing}}]}, {surface: Ritten, lexeme: ritten, feats: {Case: Acc,
-                Number: Sing}}, {surface: gfohrn, lexeme: fohrn, feats: {VerbForm: Part}}]
+          tokens: [{surface: Schian, lexeme: schian}, {surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: afn, lexemes: [{lexeme: af, surface: af, base: true}, {lexeme: der, surface: n, feats: {Case: Acc, Gender: Masc, Number: Sing}}]}, {surface: Ritten, lexemes: [{lexeme: ritten, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: gfohrn, lexemes: [{lexeme: fohrn, base: true}, {lexeme: ptcp}]}]
       translations:
         en: Lovely! I went up to the Ritten.
   - line:
@@ -453,7 +413,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Za der Oma?
-          tokens: [{surface: Za, lexeme: za}, {surface: der, lexeme: der, feats: {Case: Dat, Gender: Fem, Number: Sing}}, {surface: Oma, lexeme: oma, feats: {Case: Dat, Number: Sing}}]
+          tokens: [{surface: Za, lexeme: za}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: dat}]}, {surface: Oma, lexemes: [{lexeme: oma, base: true}, {lexeme: sg}, {lexeme: dat}]}]
       translations:
         en: To your grandma's?
   - line:
@@ -461,9 +421,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Jo. Mir hobm Marende gmocht und viel gratscht.
-          tokens: [{surface: Jo, lexeme: jo}, {surface: Mir, lexeme: mir, feats: {Case: Nom}}, {surface: hobm, lexeme: hobm, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {
-              surface: Marende, lexeme: marende, feats: {Case: Acc, Number: Sing}}, {surface: gmocht, lexeme: mochn, feats: {VerbForm: Part}}, {surface: und, lexeme: und}, {surface: viel, lexeme: viel},
-            {surface: gratscht, lexeme: ratschn, feats: {VerbForm: Part}}]
+          tokens: [{surface: Jo, lexeme: jo}, {surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: Marende, lexemes: [{lexeme: marende, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: gmocht, lexemes: [{lexeme: mochn, base: true}, {lexeme: ptcp}]}, {surface: und, lexeme: und}, {surface: viel, lexeme: viel}, {surface: gratscht, lexemes: [{lexeme: ratschn, base: true}, {lexeme: ptcp}]}]
       translations:
         en: Yes. We made Marende and chatted a lot.
   - line:
@@ -472,8 +430,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Und wos hosch du gmocht?
-          tokens: [{surface: Und, lexeme: und}, {surface: wos, lexeme: wos}, {surface: hosch, lexeme: hobm, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: du, lexeme: du,
-              feats: {Case: Nom}}, {surface: gmocht, lexeme: mochn, feats: {VerbForm: Part}}]
+          tokens: [{surface: Und, lexeme: und}, {surface: wos, lexeme: wos}, {surface: hosch, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: gmocht, lexemes: [{lexeme: mochn, base: true}, {lexeme: ptcp}]}]
       translations:
         en: And what did you do?
   - line:
@@ -481,9 +438,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: I wor kronk. I bin dahoam gwesn.
-          tokens: [{surface: I, lexeme: i, feats: {Case: Nom}}, {surface: wor, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: kronk, lexeme: kronk},
-            {surface: I, lexeme: i, feats: {Case: Nom}}, {surface: bin, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: dahoam, lexeme: dahoam}, {surface: gwesn,
-              lexeme: sein, feats: {VerbForm: Part}}]
+          tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: wor, lexemes: [{lexeme: sein, base: true}, {lexeme: past}, {lexeme: 1sg}]}, {surface: kronk, lexeme: kronk}, {surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dahoam, lexeme: dahoam}, {surface: gwesn, lexemes: [{lexeme: sein, base: true}, {lexeme: ptcp}]}]
       translations:
         en: I was ill. I stayed at home.
   - choose:
@@ -499,8 +454,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Und iatz? Geat's dir guat?
-          tokens: [{surface: Und, lexeme: und}, {surface: iatz, lexeme: iatz}, {surface: Geat's, lexemes: [{lexeme: gian, surface: Geat, base: true, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres,
-                    VerbForm: Fin}}, {lexeme: es.it, surface: '''s', feats: {Case: Nom}}]}, {surface: dir, lexeme: du, feats: {Case: Dat}}, {surface: guat, lexeme: guat}]
+          tokens: [{surface: Und, lexeme: und}, {surface: iatz, lexeme: iatz}, {surface: Geat's, lexemes: [{lexeme: gian, surface: Geat, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s', feats: {Case: Nom}}]}, {surface: dir, lexemes: [{lexeme: du, base: true}, {lexeme: dat}]}, {surface: guat, lexeme: guat}]
       translations:
         en: And now? Are you all right?
   - line:
@@ -508,8 +462,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Jo, iatz geat's mir guat.
-          tokens: [{surface: Jo, lexeme: jo}, {surface: iatz, lexeme: iatz}, {surface: geat's, lexemes: [{lexeme: gian, surface: geat, base: true, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres,
-                    VerbForm: Fin}}, {lexeme: es.it, surface: '''s', feats: {Case: Nom}}]}, {surface: mir, lexeme: i, feats: {Case: Dat}}, {surface: guat, lexeme: guat}]
+          tokens: [{surface: Jo, lexeme: jo}, {surface: iatz, lexeme: iatz}, {surface: geat's, lexemes: [{lexeme: gian, surface: geat, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s', feats: {Case: Nom}}]}, {surface: mir, lexemes: [{lexeme: i, base: true}, {lexeme: dat}]}, {surface: guat, lexeme: guat}]
       translations:
         en: Yes, I'm fine now.
   - line:
@@ -522,8 +475,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Hannes hot mir Suppe brocht.
-          tokens: [{surface: Hannes, lexeme: hannes, feats: {Case: Nom, Number: Sing}}, {surface: hot, lexeme: hobm, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mir,
-              lexeme: i, feats: {Case: Dat}}, {surface: Suppe, lexeme: suppe, feats: {Case: Acc, Number: Sing}}, {surface: brocht, lexeme: bringen, feats: {VerbForm: Part}}]
+          tokens: [{surface: Hannes, lexemes: [{lexeme: hannes, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: hot, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mir, lexemes: [{lexeme: i, base: true}, {lexeme: dat}]}, {surface: Suppe, lexemes: [{lexeme: suppe, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: brocht, lexemes: [{lexeme: bringen, base: true}, {lexeme: ptcp}]}]
       translations:
         en: Hannes brought me soup.
   - choose:

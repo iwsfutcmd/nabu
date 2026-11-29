@@ -24,8 +24,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Každý deň chodím do práce.
-      tokens: [{surface: Každý, lexeme: každý, feats: {Animacy: Inan, Case: Acc, Gender: Masc, Number: Sing}}, {surface: deň, lexeme: deň, feats: {Case: Acc, Number: Sing}}, {surface: chodím, lexeme: chodiť,
-          feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: do, lexeme: do}, {surface: práce, lexeme: práca, feats: {Case: Gen, Number: Sing}}]
+      tokens: [{surface: Každý, lexemes: [{lexeme: každý, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: acc.sg}]}, {surface: deň, lexemes: [{lexeme: deň, base: true}, {lexeme: acc.sg}]}, {surface: chodím, lexemes: [{lexeme: chodiť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: do, lexeme: do}, {surface: práce, lexemes: [{lexeme: práca, base: true}, {lexeme: gen.sg}]}]
       reverse: (Každý deň chodím do práce|Do práce chodím každý deň|Chodím do práce každý deň)
   translations:
     en: |-
@@ -36,8 +35,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Rudo vozí ľudí trolejbusom.
-      tokens: [{surface: Rudo, lexeme: rudo, feats: {Case: Nom, Number: Sing}}, {surface: vozí, lexeme: voziť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: ľudí,
-          lexeme: človek, feats: {Case: Acc, Number: Plur}}, {surface: trolejbusom, lexeme: trolejbus, feats: {Case: Ins, Number: Sing}}]
+      tokens: [{surface: Rudo, lexemes: [{lexeme: rudo, base: true}, {lexeme: nom.sg}]}, {surface: vozí, lexemes: [{lexeme: voziť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ľudí, lexemes: [{lexeme: človek, base: true}, {lexeme: acc.pl}]}, {surface: trolejbusom, lexemes: [{lexeme: trolejbus, base: true}, {lexeme: ins.sg}]}]
       reverse: Rudo vozí ľudí trolejbusom
   translations:
     en: Rudo (drives|takes|carries) people (in|on|by) (a|his|the) trolleybus.
@@ -46,8 +44,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Dominik vezie Lucku autom.
-      tokens: [{surface: Dominik, lexeme: dominik, feats: {Case: Nom, Number: Sing}}, {surface: vezie, lexeme: viezť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: Lucku,
-          lexeme: lucka, feats: {Case: Acc, Number: Sing}}, {surface: autom, lexeme: auto, feats: {Case: Ins, Number: Sing}}]
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: vezie, lexemes: [{lexeme: viezť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Lucku, lexemes: [{lexeme: lucka, base: true}, {lexeme: acc.sg}]}, {surface: autom, lexemes: [{lexeme: auto, base: true}, {lexeme: ins.sg}]}]
       reverse: (Dominik vezie Lucku autom|Dominik vezie Lucku v aute)
   translations:
     en: |-
@@ -58,8 +55,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Samko nosí knihy do školy.
-      tokens: [{surface: Samko, lexeme: samko, feats: {Case: Nom, Number: Sing}}, {surface: nosí, lexeme: nosiť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: knihy,
-          lexeme: kniha, feats: {Case: Acc, Number: Plur}}, {surface: do, lexeme: do}, {surface: školy, lexeme: škola, feats: {Case: Gen, Number: Sing}}]
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: nosí, lexemes: [{lexeme: nosiť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: knihy, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.pl}]}, {surface: do, lexeme: do}, {surface: školy, lexemes: [{lexeme: škola, base: true}, {lexeme: gen.sg}]}]
       reverse: Samko nosí knihy do školy
   translations:
     en: Samko (takes|carries) books to school.
@@ -68,8 +64,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čašník nesie kávu.
-      tokens: [{surface: Čašník, lexeme: čašník, feats: {Case: Nom, Number: Sing}}, {surface: nesie, lexeme: niesť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: kávu,
-          lexeme: káva, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Čašník, lexemes: [{lexeme: čašník, base: true}, {lexeme: nom.sg}]}, {surface: nesie, lexemes: [{lexeme: niesť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kávu, lexemes: [{lexeme: káva, base: true}, {lexeme: acc.sg}]}]
       reverse: Čašník nesie kávu
   translations:
     en: The waiter (is bringing|is carrying|brings) (a|the) coffee.
@@ -80,8 +75,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Rád cestujem vlakom.
-      tokens: [{surface: Rád, lexeme: rád, feats: {Animacy: Anim, Case: Nom, Gender: Masc, Number: Sing}}, {surface: cestujem, lexeme: cestovať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres,
-            VerbForm: Fin}}, {surface: vlakom, lexeme: vlak, feats: {Case: Ins, Number: Sing}}]
+      tokens: [{surface: Rád, lexemes: [{lexeme: rád, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: cestujem, lexemes: [{lexeme: cestovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: vlakom, lexemes: [{lexeme: vlak, base: true}, {lexeme: ins.sg}]}]
       reverse: (Rád cestujem vlakom|Cestujem rád vlakom|Vlakom cestujem rád)
   translations:
     en: I like (travelling|traveling|to travel) by train.
@@ -90,7 +84,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kedy prídeš?
-      tokens: [{surface: Kedy, lexeme: kedy}, {surface: prídeš, lexeme: prísť, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Kedy, lexeme: kedy}, {surface: prídeš, lexemes: [{lexeme: prísť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       reverse: Kedy (prídeš|prídete)
   translations:
     en: When (will you come|are you coming)?
@@ -99,7 +93,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Prídem zajtra.
-      tokens: [{surface: Prídem, lexeme: prísť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: zajtra, lexeme: zajtra}]
+      tokens: [{surface: Prídem, lexemes: [{lexeme: prísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: zajtra, lexeme: zajtra}]
       reverse: (Prídem zajtra|Zajtra prídem)
   translations:
     en: |-
@@ -110,8 +104,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vlak odíde o ôsmej.
-      tokens: [{surface: Vlak, lexeme: vlak, feats: {Case: Nom, Number: Sing}}, {surface: odíde, lexeme: odísť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: o, lexeme: o},
-        {surface: ôsmej, lexeme: ôsmy, feats: {Case: Loc, Gender: Fem, Number: Sing}}]
+      tokens: [{surface: Vlak, lexemes: [{lexeme: vlak, base: true}, {lexeme: nom.sg}]}, {surface: odíde, lexemes: [{lexeme: odísť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: o, lexeme: o}, {surface: ôsmej, lexemes: [{lexeme: ôsmy, base: true}, {lexeme: fem}, {lexeme: loc.sg}]}]
       reverse: (Vlak odíde o ôsmej|O ôsmej odíde vlak)
   translations:
     en: The train (leaves|will leave|departs) at eight.
@@ -120,8 +113,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Cesta je dlhá.
-      tokens: [{surface: Cesta, lexeme: cesta, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: dlhá, lexeme: dlhý,
-          feats: {Case: Nom, Gender: Fem, Number: Sing}}]
+      tokens: [{surface: Cesta, lexemes: [{lexeme: cesta, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dlhá, lexemes: [{lexeme: dlhý, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
       reverse: Cesta je dlhá
   translations:
     en: The (journey|way|trip) is long.
@@ -130,7 +122,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Idem do Popradu.
-      tokens: [{surface: Idem, lexeme: ísť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: do, lexeme: do}, {surface: Popradu, lexeme: poprad, feats: {Case: Gen, Number: Sing}}]
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: do, lexeme: do}, {surface: Popradu, lexemes: [{lexeme: poprad, base: true}, {lexeme: gen.sg}]}]
       reverse: (Idem|Ja idem) do Popradu
   translations:
     en: (I'm|I am) going to Poprad.
@@ -139,7 +131,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Pôjdem do Košíc.
-      tokens: [{surface: Pôjdem, lexeme: ísť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Fut, VerbForm: Fin}}, {surface: do, lexeme: do}, {surface: Košíc, lexeme: košice, feats: {Case: Gen, Number: Plur}}]
+      tokens: [{surface: Pôjdem, lexemes: [{lexeme: ísť, base: true}, {lexeme: fut}, {lexeme: 1sg}]}, {surface: do, lexeme: do}, {surface: Košíc, lexemes: [{lexeme: košice, base: true}, {lexeme: gen.pl}]}]
       reverse: (Pôjdem|Ja pôjdem) do Košíc
   translations:
     en: (I'll|I will) go to Košice.
@@ -150,8 +142,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Včera som prišla domov.
-      tokens: [{surface: Včera, lexeme: včera}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: prišla, lexeme: prísť, feats: {Gender: Fem,
-            Number: Sing, Tense: Past, VerbForm: Part}}, {surface: domov, lexeme: domov}]
+      tokens: [{surface: Včera, lexeme: včera}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: prišla, lexemes: [{lexeme: prísť, base: true}, {lexeme: pst.f}]}, {surface: domov, lexeme: domov}]
       reverse: (Včera som prišla domov|Prišla som domov včera|Domov som prišla včera)
   translations:
     en: |-
@@ -162,8 +153,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vajce ide v rozprávke na vandrovku.
-      tokens: [{surface: Vajce, lexeme: vajce, feats: {Case: Nom, Number: Sing}}, {surface: ide, lexeme: ísť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: v, lexeme: v},
-        {surface: rozprávke, lexeme: rozprávka, feats: {Case: Loc, Number: Sing}}, {surface: na, lexeme: na}, {surface: vandrovku, lexeme: vandrovka, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Vajce, lexemes: [{lexeme: vajce, base: true}, {lexeme: nom.sg}]}, {surface: ide, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: v, lexeme: v}, {surface: rozprávke, lexemes: [{lexeme: rozprávka, base: true}, {lexeme: loc.sg}]}, {surface: na, lexeme: na}, {surface: vandrovku, lexemes: [{lexeme: vandrovka, base: true}, {lexeme: acc.sg}]}]
       reverse: (Vajce ide v rozprávke na vandrovku|V rozprávke ide vajce na vandrovku)
   translations:
     en: In the tale, an egg goes off wandering.
@@ -172,8 +162,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vajce stretne raka.
-      tokens: [{surface: Vajce, lexeme: vajce, feats: {Case: Nom, Number: Sing}}, {surface: stretne, lexeme: stretnúť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: raka,
-          lexeme: rak, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Vajce, lexemes: [{lexeme: vajce, base: true}, {lexeme: nom.sg}]}, {surface: stretne, lexemes: [{lexeme: stretnúť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: raka, lexemes: [{lexeme: rak, base: true}, {lexeme: acc.sg}]}]
       reverse: Vajce stretne raka
   translations:
     en: The egg meets a crayfish.
@@ -182,8 +171,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Rak a kačica idú s ním.
-      tokens: [{surface: Rak, lexeme: rak, feats: {Case: Nom, Number: Sing}}, {surface: a, lexeme: a}, {surface: kačica, lexeme: kačica, feats: {Case: Nom, Number: Sing}}, {surface: idú, lexeme: ísť, feats: {
-            Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: s, lexeme: s}, {surface: ním, lexeme: ono, feats: {Case: Ins, Gender: Neut, Number: Sing}}]
+      tokens: [{surface: Rak, lexemes: [{lexeme: rak, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: kačica, lexemes: [{lexeme: kačica, base: true}, {lexeme: nom.sg}]}, {surface: idú, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: s, lexeme: s}, {surface: ním, lexeme: ono, feats: {Case: Ins, Gender: Neut, Number: Sing}}]
       reverse: Rak a kačica idú s ním
   translations:
     en: The crayfish and the duck go with it.
@@ -192,8 +180,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: „Kam ideš?“ rečie vajce.
-      tokens: [{surface: Kam, lexeme: kam}, {surface: ideš, lexeme: ísť, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: rečie, lexeme: riecť, feats: {Mood: Ind, Number: Sing,
-            Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: vajce, lexeme: vajce, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Kam, lexeme: kam}, {surface: ideš, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: rečie, lexemes: [{lexeme: riecť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vajce, lexemes: [{lexeme: vajce, base: true}, {lexeme: nom.sg}]}]
       reverse: Kam ideš rečie vajce
   translations:
     en: '"Where are you going?" says the egg.'
@@ -202,7 +189,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ideme teda spolu.
-      tokens: [{surface: Ideme, lexeme: ísť, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: teda, lexeme: teda}, {surface: spolu, lexeme: spolu}]
+      tokens: [{surface: Ideme, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: teda, lexeme: teda}, {surface: spolu, lexeme: spolu}]
       reverse: (Ideme teda spolu|Teda ideme spolu)
   translations:
     en: So (we go|we're going|we are going) together.
@@ -211,8 +198,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Veď je to len rozprávka.
-      tokens: [{surface: Veď, lexeme: veď}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: to, lexeme: ten, feats: {Case: Nom, Gender: Neut,
-            Number: Sing}}, {surface: len, lexeme: len}, {surface: rozprávka, lexeme: rozprávka, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Veď, lexeme: veď}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: len, lexeme: len}, {surface: rozprávka, lexemes: [{lexeme: rozprávka, base: true}, {lexeme: nom.sg}]}]
       reverse: Veď je to len rozprávka
   translations:
     en: (But|After all) (it's|it is) only a (story|tale|fairy tale).
@@ -221,8 +207,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ani ja nechcem ísť.
-      tokens: [{surface: Ani, lexeme: ani}, {surface: ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}, {surface: nechcem, lexeme: chcieť, feats: {Mood: Ind, Number: Sing, Person: '1', Polarity: Neg, Tense: Pres,
-            VerbForm: Fin}}, {surface: ísť, lexeme: ísť, feats: {VerbForm: Inf}}]
+      tokens: [{surface: Ani, lexeme: ani}, {surface: ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}, {surface: nechcem, lexemes: [{lexeme: neg}, {lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ísť, lexemes: [{lexeme: ísť, base: true}, {lexeme: inf}]}]
       reverse: (Ani ja nechcem ísť|Ja tiež nechcem ísť)
   translations:
     en: |-
@@ -233,8 +218,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Počasie je zlé.
-      tokens: [{surface: Počasie, lexeme: počasie, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: zlé,
-          lexeme: zlý, feats: {Case: Nom, Gender: Neut, Number: Sing}}]
+      tokens: [{surface: Počasie, lexemes: [{lexeme: počasie, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: zlé, lexemes: [{lexeme: zlý, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}]
       reverse: Počasie je zlé
   translations:
     en: The weather is bad.
@@ -243,7 +227,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Pôjdem i ja.
-      tokens: [{surface: Pôjdem, lexeme: ísť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Fut, VerbForm: Fin}}, {surface: i, lexeme: i}, {surface: ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Pôjdem, lexemes: [{lexeme: ísť, base: true}, {lexeme: fut}, {lexeme: 1sg}]}, {surface: i, lexeme: i}, {surface: ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}]
       reverse: Pôjdem (i|aj) ja
   translations:
     en: (I'll|I will) (go|come) too.
@@ -252,7 +236,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Prídem hneď.
-      tokens: [{surface: Prídem, lexeme: prísť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: hneď, lexeme: hneď}]
+      tokens: [{surface: Prídem, lexemes: [{lexeme: prísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: hneď, lexeme: hneď}]
       reverse: (Prídem hneď|Hneď prídem)
   translations:
     en: |-
@@ -263,7 +247,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Hovor smelo!
-      tokens: [{surface: Hovor, lexeme: hovoriť, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {surface: smelo, lexeme: smelo}]
+      tokens: [{surface: Hovor, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: imp.2sg}]}, {surface: smelo, lexeme: smelo}]
       reverse: (Hovor|Hovorte) smelo
   translations:
     en: Speak (up|boldly|freely)!
@@ -272,8 +256,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vajce sa opytuje kačice.
-      tokens: [{surface: Vajce, lexeme: vajce, feats: {Case: Nom, Number: Sing}}, {surface: sa, lexeme: sa}, {surface: opytuje, lexeme: opytovať-sa, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres,
-            VerbForm: Fin}}, {surface: kačice, lexeme: kačica, feats: {Case: Gen, Number: Sing}}]
+      tokens: [{surface: Vajce, lexemes: [{lexeme: vajce, base: true}, {lexeme: nom.sg}]}, {surface: sa, lexeme: sa}, {surface: opytuje, lexemes: [{lexeme: opytovať-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kačice, lexemes: [{lexeme: kačica, base: true}, {lexeme: gen.sg}]}]
       reverse: Vajce sa opytuje kačice
   translations:
     en: The egg asks the duck.
@@ -282,7 +265,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kačica pristala.
-      tokens: [{surface: Kačica, lexeme: kačica, feats: {Case: Nom, Number: Sing}}, {surface: pristala, lexeme: pristať, feats: {Gender: Fem, Number: Sing, Tense: Past, VerbForm: Part}}]
+      tokens: [{surface: Kačica, lexemes: [{lexeme: kačica, base: true}, {lexeme: nom.sg}]}, {surface: pristala, lexemes: [{lexeme: pristať, base: true}, {lexeme: pst.f}]}]
       reverse: Kačica pristala
   translations:
     en: |-
@@ -293,8 +276,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Všetko dobré do tretice!
-      tokens: [{surface: Všetko, lexeme: všetok, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: dobré, lexeme: dobrý, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: do, lexeme: do},
-        {surface: tretice, lexeme: tretica, feats: {Case: Gen, Number: Sing}}]
+      tokens: [{surface: Všetko, lexemes: [{lexeme: všetok, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: dobré, lexemes: [{lexeme: dobrý, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: do, lexeme: do}, {surface: tretice, lexemes: [{lexeme: tretica, base: true}, {lexeme: gen.sg}]}]
       reverse: Všetko dobré do tretice
   translations:
     en: |-
@@ -319,46 +301,35 @@ stories:
       forms:
         sk-Latn/standard:
           text: Za starých časov išlo teda vajce na vandrovku a stretlo tam raka.
-          tokens: [{surface: Za, lexeme: za}, {surface: starých, lexeme: starý, feats: {Animacy: Inan, Case: Gen, Gender: Masc, Number: Plur}}, {surface: časov, lexeme: čas, feats: {Case: Gen, Number: Plur}},
-            {surface: išlo, lexeme: ísť, feats: {Gender: Neut, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: teda, lexeme: teda}, {surface: vajce, lexeme: vajce, feats: {Case: Nom, Number: Sing}},
-            {surface: na, lexeme: na}, {surface: vandrovku, lexeme: vandrovka, feats: {Case: Acc, Number: Sing}}, {surface: a, lexeme: a}, {surface: stretlo, lexeme: stretnúť, feats: {Gender: Neut, Number: Sing,
-                Tense: Past, VerbForm: Part}}, {surface: tam, lexeme: tam}, {surface: raka, lexeme: rak, feats: {Case: Acc, Number: Sing}}]
+          tokens: [{surface: Za, lexeme: za}, {surface: starých, lexemes: [{lexeme: starý, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: gen.pl}]}, {surface: časov, lexemes: [{lexeme: čas, base: true}, {lexeme: gen.pl}]}, {surface: išlo, lexemes: [{lexeme: ísť, base: true}, {lexeme: pst.n}]}, {surface: teda, lexeme: teda}, {surface: vajce, lexemes: [{lexeme: vajce, base: true}, {lexeme: nom.sg}]}, {surface: na, lexeme: na}, {surface: vandrovku, lexemes: [{lexeme: vandrovka, base: true}, {lexeme: acc.sg}]}, {surface: a, lexeme: a}, {surface: stretlo, lexemes: [{lexeme: stretnúť, base: true}, {lexeme: pst.n}]}, {surface: tam, lexeme: tam}, {surface: raka, lexemes: [{lexeme: rak, base: true}, {lexeme: acc.sg}]}]
       translations:
         en: In the old days an egg went off wandering, and there it met a crayfish.
   - line:
       forms:
         sk-Latn/standard:
           text: „Kde ty ideš?“ rečie mu ono.
-          tokens: [{surface: Kde, lexeme: kde}, {surface: ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}, {surface: ideš, lexeme: ísť, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}},
-            {surface: rečie, lexeme: riecť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mu, lexeme: 'on', feats: {Animacy: Anim, Case: Dat, Gender: Masc, Number: Sing}},
-            {surface: ono, lexeme: ono, feats: {Case: Nom, Gender: Neut, Number: Sing}}]
+          tokens: [{surface: Kde, lexeme: kde}, {surface: ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}, {surface: ideš, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: rečie, lexemes: [{lexeme: riecť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mu, lexeme: 'on', feats: {Animacy: Anim, Case: Dat, Gender: Masc, Number: Sing}}, {surface: ono, lexeme: ono, feats: {Case: Nom, Gender: Neut, Number: Sing}}]
       translations:
         en: '"Where are you going?" it says to him.'
   - line:
       forms:
         sk-Latn/standard:
           text: „A ty že kde?“ rečie mu on.
-          tokens: [{surface: A, lexeme: a}, {surface: ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}, {surface: že, lexeme: že.part}, {surface: kde, lexeme: kde}, {surface: rečie, lexeme: riecť, feats: {
-                Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mu, lexeme: ono, feats: {Case: Dat, Gender: Neut, Number: Sing}}, {surface: 'on', lexeme: 'on', feats: {Animacy: Anim,
-                Case: Nom, Gender: Masc, Number: Sing}}]
+          tokens: [{surface: A, lexeme: a}, {surface: ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}, {surface: že, lexeme: že.part}, {surface: kde, lexeme: kde}, {surface: rečie, lexemes: [{lexeme: riecť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mu, lexeme: ono, feats: {Case: Dat, Gender: Neut, Number: Sing}}, {surface: 'on', lexeme: 'on', feats: {Animacy: Anim, Case: Nom, Gender: Masc, Number: Sing}}]
       translations:
         en: '"And where are you going?" he says to it.'
   - line:
       forms:
         sk-Latn/standard:
           text: „Ja idem na vandrovku!“
-          tokens: [{surface: Ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}, {surface: idem, lexeme: ísť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: na, lexeme: na},
-            {surface: vandrovku, lexeme: vandrovka, feats: {Case: Acc, Number: Sing}}]
+          tokens: [{surface: Ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}, {surface: idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: na, lexeme: na}, {surface: vandrovku, lexemes: [{lexeme: vandrovka, base: true}, {lexeme: acc.sg}]}]
       translations:
         en: '"I''m going off wandering!"'
   - line:
       forms:
         sk-Latn/standard:
           text: „A veď ani ja nechcem byť horší od teba; pôjdem i ja!“
-          tokens: [{surface: A, lexeme: a}, {surface: veď, lexeme: veď}, {surface: ani, lexeme: ani}, {surface: ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}, {surface: nechcem, lexeme: chcieť, feats: {
-                Mood: Ind, Number: Sing, Person: '1', Polarity: Neg, Tense: Pres, VerbForm: Fin}}, {surface: byť, lexeme: byť, feats: {VerbForm: Inf}}, {surface: horší, lexeme: zlý, feats: {Animacy: Anim,
-                Case: Nom, Degree: Cmp, Gender: Masc, Number: Sing}}, {surface: od, lexeme: od}, {surface: teba, lexeme: ty, feats: {Case: Gen, Number: Sing}}, {surface: pôjdem, lexeme: ísť, feats: {Mood: Ind,
-                Number: Sing, Person: '1', Tense: Fut, VerbForm: Fin}}, {surface: i, lexeme: i}, {surface: ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: A, lexeme: a}, {surface: veď, lexeme: veď}, {surface: ani, lexeme: ani}, {surface: ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}, {surface: nechcem, lexemes: [{lexeme: neg}, {lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: byť, lexemes: [{lexeme: byť, base: true}, {lexeme: inf}]}, {surface: horší, lexemes: [{lexeme: zlý, base: true}, {lexeme: cmp}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: od, lexeme: od}, {surface: teba, lexeme: ty, feats: {Case: Gen, Number: Sing}}, {surface: pôjdem, lexemes: [{lexeme: ísť, base: true}, {lexeme: fut}, {lexeme: 1sg}]}, {surface: i, lexeme: i}, {surface: ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}]
       translations:
         en: '"Well, I don''t want to be worse than you either; I''ll come too!"'
   - choose:
@@ -373,9 +344,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Už teda boli dvaja a bolo im hneď smelšie.
-          tokens: [{surface: Už, lexeme: už}, {surface: teda, lexeme: teda}, {surface: boli, lexeme: byť, feats: {Number: Plur, Tense: Past, VerbForm: Part}}, {surface: dvaja, lexeme: dva, feats: {Animacy: Anim,
-                Case: Nom, Gender: Masc, Number: Plur}}, {surface: a, lexeme: a}, {surface: bolo, lexeme: byť, feats: {Gender: Neut, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: im, lexeme: 'on',
-              feats: {Animacy: Anim, Case: Dat, Gender: Masc, Number: Plur}}, {surface: hneď, lexeme: hneď}, {surface: smelšie, lexeme: smelo, feats: {Degree: Cmp}}]
+          tokens: [{surface: Už, lexeme: už}, {surface: teda, lexeme: teda}, {surface: boli, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.pl}]}, {surface: dvaja, lexemes: [{lexeme: dva, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.pl}]}, {surface: a, lexeme: a}, {surface: bolo, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.n}]}, {surface: im, lexeme: 'on', feats: {Animacy: Anim, Case: Dat, Gender: Masc, Number: Plur}}, {surface: hneď, lexeme: hneď}, {surface: smelšie, lexemes: [{lexeme: smelo, base: true}, {lexeme: cmp}]}]
       translations:
         en: So now there were two of them, and at once they felt braver.
   - line:
@@ -387,34 +356,28 @@ stories:
       forms:
         sk-Latn/standard:
           text: Idú, idú; stretnú kačicu.
-          tokens: [{surface: Idú, lexeme: ísť, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: idú, lexeme: ísť, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres,
-                VerbForm: Fin}}, {surface: stretnú, lexeme: stretnúť, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: kačicu, lexeme: kačica, feats: {Case: Acc, Number: Sing}}]
+          tokens: [{surface: Idú, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: idú, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: stretnú, lexemes: [{lexeme: stretnúť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: kačicu, lexemes: [{lexeme: kačica, base: true}, {lexeme: acc.sg}]}]
       translations:
         en: On they go, on they go; they meet a duck.
   - line:
       forms:
         sk-Latn/standard:
           text: „Kde ty ideš?“ opytuje sa vajce.
-          tokens: [{surface: Kde, lexeme: kde}, {surface: ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}, {surface: ideš, lexeme: ísť, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}},
-            {surface: opytuje, lexeme: opytovať-sa, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: sa, lexeme: sa}, {surface: vajce, lexeme: vajce, feats: {Case: Nom,
-                Number: Sing}}]
+          tokens: [{surface: Kde, lexeme: kde}, {surface: ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}, {surface: ideš, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: opytuje, lexemes: [{lexeme: opytovať-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sa, lexeme: sa}, {surface: vajce, lexemes: [{lexeme: vajce, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: '"Where are you going?" asks the egg.'
   - line:
       forms:
         sk-Latn/standard:
           text: „A vy že kde?“ rečie táto.
-          tokens: [{surface: A, lexeme: a}, {surface: vy, lexeme: vy, feats: {Case: Nom, Number: Plur}}, {surface: že, lexeme: že.part}, {surface: kde, lexeme: kde}, {surface: rečie, lexeme: riecť, feats: {
-                Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: táto, lexeme: tento, feats: {Case: Nom, Gender: Fem, Number: Sing}}]
+          tokens: [{surface: A, lexeme: a}, {surface: vy, lexeme: vy, feats: {Case: Nom, Number: Plur}}, {surface: že, lexeme: že.part}, {surface: kde, lexeme: kde}, {surface: rečie, lexemes: [{lexeme: riecť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: táto, lexemes: [{lexeme: tento, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
       translations:
         en: '"And where are you going?" says she.'
   - line:
       forms:
         sk-Latn/standard:
           text: „My ideme na vandrovku; poď, budeme traja.“
-          tokens: [{surface: My, lexeme: my, feats: {Case: Nom, Number: Plur}}, {surface: ideme, lexeme: ísť, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: na, lexeme: na},
-            {surface: vandrovku, lexeme: vandrovka, feats: {Case: Acc, Number: Sing}}, {surface: poď, lexeme: poď, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {surface: budeme, lexeme: byť,
-              feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Fut, VerbForm: Fin}}, {surface: traja, lexeme: tri, feats: {Animacy: Anim, Case: Nom, Gender: Masc, Number: Plur}}]
+          tokens: [{surface: My, lexeme: my, feats: {Case: Nom, Number: Plur}}, {surface: ideme, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: na, lexeme: na}, {surface: vandrovku, lexemes: [{lexeme: vandrovka, base: true}, {lexeme: acc.sg}]}, {surface: poď, lexemes: [{lexeme: poď, base: true}, {lexeme: imp.2sg}]}, {surface: budeme, lexemes: [{lexeme: byť, base: true}, {lexeme: fut}, {lexeme: 1pl}]}, {surface: traja, lexemes: [{lexeme: tri, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.pl}]}]
       translations:
         en: '"We''re going off wandering; come, there''ll be three of us."'
   - line:
@@ -422,8 +385,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Kačica pristala; už boli traja.
-          tokens: [{surface: Kačica, lexeme: kačica, feats: {Case: Nom, Number: Sing}}, {surface: pristala, lexeme: pristať, feats: {Gender: Fem, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: už,
-              lexeme: už}, {surface: boli, lexeme: byť, feats: {Number: Plur, Tense: Past, VerbForm: Part}}, {surface: traja, lexeme: tri, feats: {Animacy: Anim, Case: Nom, Gender: Masc, Number: Plur}}]
+          tokens: [{surface: Kačica, lexemes: [{lexeme: kačica, base: true}, {lexeme: nom.sg}]}, {surface: pristala, lexemes: [{lexeme: pristať, base: true}, {lexeme: pst.f}]}, {surface: už, lexeme: už}, {surface: boli, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.pl}]}, {surface: traja, lexemes: [{lexeme: tri, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.pl}]}]
       translations:
         en: The duck agreed; now there were three of them.
   - choose:
@@ -438,8 +400,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Všetko dobré do tretice!
-          tokens: [{surface: Všetko, lexeme: všetok, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: dobré, lexeme: dobrý, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: do, lexeme: do},
-            {surface: tretice, lexeme: tretica, feats: {Case: Gen, Number: Sing}}]
+          tokens: [{surface: Všetko, lexemes: [{lexeme: všetok, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: dobré, lexemes: [{lexeme: dobrý, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: do, lexeme: do}, {surface: tretice, lexemes: [{lexeme: tretica, base: true}, {lexeme: gen.sg}]}]
       translations:
         en: All good things come in threes!
 scenarios:

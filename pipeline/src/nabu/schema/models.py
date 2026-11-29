@@ -1738,7 +1738,7 @@ class Condition(BaseModel):
     own: Annotated[
         UdFeatures | None,
         Field(
-            description="Of a realisation rule or a rewrite: the lexeme has these values of itself (a comma: one of them), as its entry stores them or else its language's defaults give them for a feature its category has of itself (`lexical`): a Slovak noun's gender and animacy, which choose its declension."
+            description="Of a realisation rule, a rewrite, or an allomorph (of the base it follows, or the next word): the lexeme has these values of itself (a comma: one of them), as its entry stores them or else its language's defaults give them for a feature its category has of itself (`lexical`): a Slovak noun's gender and animacy, which choose its declension (an agreeing word's cell has the same values, brought by its lexemes)."
         ),
     ] = None
     context: Annotated[
@@ -2682,7 +2682,7 @@ type SpelledAdditionalProperty2 = Annotated[
 
 class Allomorph(BaseModel):
     """
-    One form of a lexeme by context. With no condition it is the one used elsewhere, or one whose condition no one has stated yet. It has `form`, or the spellings pinned until its language has a lexical-form notation.
+    One form of a lexeme by context. With no condition it is the one used elsewhere, or one whose condition no one has stated yet. It has `form`, or the spellings pinned until its language has a lexical-form notation; or it is `none`.
     """
 
     model_config = ConfigDict(
@@ -2690,6 +2690,19 @@ class Allomorph(BaseModel):
         frozen=True,
     )
     form: str | None = None
+    prefix: Annotated[
+        str | None,
+        Field(
+            description="Of a circumfix (ADR 0158), a lexeme after its base: its part before the base, written before the word as it stands where the lexeme merges, where this allomorph is chosen (bar's participle g-…-t, sk's superlative naj-…-š-).",
+            min_length=1,
+        ),
+    ] = None
+    none: Annotated[
+        Literal[True] | None,
+        Field(
+            description="true: where its conditions hold the lexeme has no form, and the word cannot be made (a defective paradigm: a plural-only noun's singular, an adjective with no comparative). No `form`, `prefix` or `free`."
+        ),
+    ] = None
     after: Annotated[Condition | None, Field(description="What it stands after.")] = None
     before: Annotated[Condition | None, Field(description="What it stands before.")] = None
     free: Annotated[

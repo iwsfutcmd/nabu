@@ -18,7 +18,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ráno vstávam.
-      tokens: [{surface: Ráno, lexeme: ráno}, {surface: vstávam, lexeme: vstávať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Ráno, lexeme: ráno}, {surface: vstávam, lexemes: [{lexeme: vstávať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: (Ráno vstávam|Vstávam ráno|Ja vstávam ráno|Ráno ja vstávam)
   translations:
     en: |-
@@ -29,7 +29,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Umývam sa.
-      tokens: [{surface: Umývam, lexeme: umývať-sa, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: sa, lexeme: sa}]
+      tokens: [{surface: Umývam, lexemes: [{lexeme: umývať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexeme: sa}]
       reverse: (Umývam sa|Ja sa umývam)
   translations:
     en: |-
@@ -41,7 +41,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Potom sa obliekam.
-      tokens: [{surface: Potom, lexeme: potom}, {surface: sa, lexeme: sa}, {surface: obliekam, lexeme: obliekať-sa, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Potom, lexeme: potom}, {surface: sa, lexeme: sa}, {surface: obliekam, lexemes: [{lexeme: obliekať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: Potom sa obliekam
   translations:
     en: |-
@@ -52,7 +52,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Raňajkujem doma.
-      tokens: [{surface: Raňajkujem, lexeme: raňajkovať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: doma, lexeme: doma}]
+      tokens: [{surface: Raňajkujem, lexemes: [{lexeme: raňajkovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: doma, lexeme: doma}]
       reverse: (Raňajkujem doma|Ja raňajkujem doma|Doma raňajkujem)
   translations:
     en: |-
@@ -63,8 +63,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Samko sa umýva a oblieka.
-      tokens: [{surface: Samko, lexeme: samko, feats: {Case: Nom, Number: Sing}}, {surface: sa, lexeme: sa}, {surface: umýva, lexeme: umývať-sa, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres,
-            VerbForm: Fin}}, {surface: a, lexeme: a}, {surface: oblieka, lexeme: obliekať-sa, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: sa, lexeme: sa}, {surface: umýva, lexemes: [{lexeme: umývať-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a}, {surface: oblieka, lexemes: [{lexeme: obliekať-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       reverse: Samko sa umýva a oblieka
   translations:
     en: Samko (washes|is washing) and (gets|is getting) dressed.
@@ -73,8 +72,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Koľko je hodín?
-      tokens: [{surface: Koľko, lexeme: koľko}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: hodín, lexeme: hodina, feats: {Case: Gen,
-            Number: Plur}}]
+      tokens: [{surface: Koľko, lexeme: koľko}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: hodín, lexemes: [{lexeme: hodina, base: true}, {lexeme: gen.pl}]}]
       reverse: Koľko je hodín
   translations:
     en: |-
@@ -85,8 +83,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Je sedem hodín.
-      tokens: [{surface: Je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: sedem, lexeme: sedem}, {surface: hodín, lexeme: hodina, feats: {Case: Gen,
-            Number: Plur}}]
+      tokens: [{surface: Je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sedem, lexeme: sedem}, {surface: hodín, lexemes: [{lexeme: hodina, base: true}, {lexeme: gen.pl}]}]
       reverse: Je sedem hodín
   translations:
     en: (It's|It is) seven [o'clock].
@@ -95,8 +92,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Je jedna hodina.
-      tokens: [{surface: Je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: jedna, lexeme: jeden, feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: hodina,
-          lexeme: hodina, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jedna, lexemes: [{lexeme: jeden, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: hodina, lexemes: [{lexeme: hodina, base: true}, {lexeme: nom.sg}]}]
       reverse: Je jedna hodina
   translations:
     en: (It's|It is) one [o'clock].
@@ -105,8 +101,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Sú dve hodiny.
-      tokens: [{surface: Sú, lexeme: byť, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: dve, lexeme: dva, feats: {Case: Nom, Gender: Fem, Number: Plur}}, {surface: hodiny,
-          lexeme: hodina, feats: {Case: Nom, Number: Plur}}]
+      tokens: [{surface: Sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: dve, lexemes: [{lexeme: dva, base: true}, {lexeme: fem}, {lexeme: nom.pl}]}, {surface: hodiny, lexemes: [{lexeme: hodina, base: true}, {lexeme: nom.pl}]}]
       reverse: Sú dve hodiny
   translations:
     en: (It's|It is) two [o'clock].
@@ -115,8 +110,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vstávam o šiestej.
-      tokens: [{surface: Vstávam, lexeme: vstávať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: o, lexeme: o}, {surface: šiestej, lexeme: šiesty, feats: {Case: Loc,
-            Gender: Fem, Number: Sing}}]
+      tokens: [{surface: Vstávam, lexemes: [{lexeme: vstávať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: o, lexeme: o}, {surface: šiestej, lexemes: [{lexeme: šiesty, base: true}, {lexeme: fem}, {lexeme: loc.sg}]}]
       reverse: (Vstávam|Ja vstávam) o šiestej
   translations:
     en: I get up at six.
@@ -125,8 +119,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lucka ide do práce o siedmej.
-      tokens: [{surface: Lucka, lexeme: lucka, feats: {Case: Nom, Number: Sing}}, {surface: ide, lexeme: ísť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: do, lexeme: do},
-        {surface: práce, lexeme: práca, feats: {Case: Gen, Number: Sing}}, {surface: o, lexeme: o}, {surface: siedmej, lexeme: siedmy, feats: {Case: Loc, Gender: Fem, Number: Sing}}]
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: ide, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}, {surface: práce, lexemes: [{lexeme: práca, base: true}, {lexeme: gen.sg}]}, {surface: o, lexeme: o}, {surface: siedmej, lexemes: [{lexeme: siedmy, base: true}, {lexeme: fem}, {lexeme: loc.sg}]}]
       reverse: (Lucka ide do práce o siedmej|Lucka ide o siedmej do práce)
   translations:
     en: Lucka (goes|is going) to work at seven.
@@ -135,8 +128,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Samko ide do školy o ôsmej.
-      tokens: [{surface: Samko, lexeme: samko, feats: {Case: Nom, Number: Sing}}, {surface: ide, lexeme: ísť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: do, lexeme: do},
-        {surface: školy, lexeme: škola, feats: {Case: Gen, Number: Sing}}, {surface: o, lexeme: o}, {surface: ôsmej, lexeme: ôsmy, feats: {Case: Loc, Gender: Fem, Number: Sing}}]
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: ide, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}, {surface: školy, lexemes: [{lexeme: škola, base: true}, {lexeme: gen.sg}]}, {surface: o, lexeme: o}, {surface: ôsmej, lexemes: [{lexeme: ôsmy, base: true}, {lexeme: fem}, {lexeme: loc.sg}]}]
       reverse: (Samko ide do školy o ôsmej|Samko ide o ôsmej do školy)
   translations:
     en: Samko (goes|is going) to school at eight.
@@ -145,8 +137,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Dnes je pondelok.
-      tokens: [{surface: Dnes, lexeme: dnes}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: pondelok, lexeme: pondelok, feats: {Case: Nom,
-            Number: Sing}}]
+      tokens: [{surface: Dnes, lexeme: dnes}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pondelok, lexemes: [{lexeme: pondelok, base: true}, {lexeme: nom.sg}]}]
       reverse: (Dnes je pondelok|Je dnes pondelok)
   translations:
     en: |-
@@ -157,8 +148,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: V utorok pracujem.
-      tokens: [{surface: V, lexeme: v}, {surface: utorok, lexeme: utorok, feats: {Case: Acc, Number: Sing}}, {surface: pracujem, lexeme: pracovať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres,
-            VerbForm: Fin}}]
+      tokens: [{surface: V, lexeme: v}, {surface: utorok, lexemes: [{lexeme: utorok, base: true}, {lexeme: acc.sg}]}, {surface: pracujem, lexemes: [{lexeme: pracovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: (V utorok pracujem|Pracujem v utorok|V utorok ja pracujem)
   translations:
     en: |-
@@ -170,8 +160,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: V stredu a vo štvrtok som doma.
-      tokens: [{surface: V, lexeme: v}, {surface: stredu, lexeme: streda, feats: {Case: Acc, Number: Sing}}, {surface: a, lexeme: a}, {surface: vo, lexeme: v}, {surface: štvrtok, lexeme: štvrtok, feats: {
-            Case: Acc, Number: Sing}}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: doma, lexeme: doma}]
+      tokens: [{surface: V, lexeme: v}, {surface: stredu, lexemes: [{lexeme: streda, base: true}, {lexeme: acc.sg}]}, {surface: a, lexeme: a}, {surface: vo, lexeme: v}, {surface: štvrtok, lexemes: [{lexeme: štvrtok, base: true}, {lexeme: acc.sg}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: doma, lexeme: doma}]
       reverse: (V stredu a vo štvrtok som doma|Som doma v stredu a vo štvrtok)
   translations:
     en: |-
@@ -182,8 +171,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: V piatok idem do kaviarne.
-      tokens: [{surface: V, lexeme: v}, {surface: piatok, lexeme: piatok, feats: {Case: Acc, Number: Sing}}, {surface: idem, lexeme: ísť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}},
-        {surface: do, lexeme: do}, {surface: kaviarne, lexeme: kaviareň, feats: {Case: Gen, Number: Sing}}]
+      tokens: [{surface: V, lexeme: v}, {surface: piatok, lexemes: [{lexeme: piatok, base: true}, {lexeme: acc.sg}]}, {surface: idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: do, lexeme: do}, {surface: kaviarne, lexemes: [{lexeme: kaviareň, base: true}, {lexeme: gen.sg}]}]
       reverse: (V piatok idem do kaviarne|Idem do kaviarne v piatok)
   translations:
     en: |-
@@ -195,7 +183,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: V sobotu spím.
-      tokens: [{surface: V, lexeme: v}, {surface: sobotu, lexeme: sobota, feats: {Case: Acc, Number: Sing}}, {surface: spím, lexeme: spať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: V, lexeme: v}, {surface: sobotu, lexemes: [{lexeme: sobota, base: true}, {lexeme: acc.sg}]}, {surface: spím, lexemes: [{lexeme: spať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: (V sobotu spím|Spím v sobotu)
   translations:
     en: |-
@@ -206,8 +194,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: V nedeľu som doma.
-      tokens: [{surface: V, lexeme: v}, {surface: nedeľu, lexeme: nedeľa, feats: {Case: Acc, Number: Sing}}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}},
-        {surface: doma, lexeme: doma}]
+      tokens: [{surface: V, lexeme: v}, {surface: nedeľu, lexemes: [{lexeme: nedeľa, base: true}, {lexeme: acc.sg}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: doma, lexeme: doma}]
       reverse: (V nedeľu som doma|Som doma v nedeľu)
   translations:
     en: |-
@@ -218,8 +205,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Aký je dnes deň?
-      tokens: [{surface: Aký, lexeme: aký, feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}},
-        {surface: dnes, lexeme: dnes}, {surface: deň, lexeme: deň, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Aký, lexemes: [{lexeme: aký, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dnes, lexeme: dnes}, {surface: deň, lexemes: [{lexeme: deň, base: true}, {lexeme: nom.sg}]}]
       reverse: (Aký je dnes deň|Aký deň je dnes)
   translations:
     en: |-
@@ -230,7 +216,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidím Samka.
-      tokens: [{surface: Vidím, lexeme: vidieť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: Samka, lexeme: samko, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Samka, lexemes: [{lexeme: samko, base: true}, {lexeme: acc.sg}]}]
       reverse: (Vidím|Ja vidím) Samka
   translations:
     en: I (see|can see) Samko.
@@ -239,8 +225,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidíš ten dom?
-      tokens: [{surface: Vidíš, lexeme: vidieť, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: ten, lexeme: ten, feats: {Animacy: Inan, Case: Acc, Gender: Masc, Number: Sing}},
-        {surface: dom, lexeme: dom, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Vidíš, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: ten, lexemes: [{lexeme: ten, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: acc.sg}]}, {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: acc.sg}]}]
       reverse: (Vidíš|Ty vidíš|Vidíte|Vy vidíte) ten dom
   translations:
     en: (Do you see|Can you see) that house?
@@ -249,8 +234,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ráno stretnem Simonu.
-      tokens: [{surface: Ráno, lexeme: ráno}, {surface: stretnem, lexeme: stretnúť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: Simonu, lexeme: simona, feats: {
-            Case: Acc, Number: Sing}}]
+      tokens: [{surface: Ráno, lexeme: ráno}, {surface: stretnem, lexemes: [{lexeme: stretnúť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Simonu, lexemes: [{lexeme: simona, base: true}, {lexeme: acc.sg}]}]
       reverse: (Ráno stretnem Simonu|Stretnem Simonu ráno)
   translations:
     en: |-
@@ -261,8 +245,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lucka má dnes smenu.
-      tokens: [{surface: Lucka, lexeme: lucka, feats: {Case: Nom, Number: Sing}}, {surface: má, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: dnes, lexeme: dnes},
-        {surface: smenu, lexeme: smena, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dnes, lexeme: dnes}, {surface: smenu, lexemes: [{lexeme: smena, base: true}, {lexeme: acc.sg}]}]
       reverse: (Lucka má dnes smenu|Dnes má Lucka smenu)
   translations:
     en: Lucka (has a shift|is on shift|is working a shift) today.
@@ -271,7 +254,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Večer som doma.
-      tokens: [{surface: Večer, lexeme: večer}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: doma, lexeme: doma}]
+      tokens: [{surface: Večer, lexeme: večer}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: doma, lexeme: doma}]
       reverse: (Večer som doma|Som doma večer)
   translations:
     en: |-
@@ -282,7 +265,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vraciam sa domov.
-      tokens: [{surface: Vraciam, lexeme: vracať-sa, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: sa, lexeme: sa}, {surface: domov, lexeme: domov}]
+      tokens: [{surface: Vraciam, lexemes: [{lexeme: vracať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexeme: sa}, {surface: domov, lexeme: domov}]
       reverse: |-
         (Vraciam sa|Ja sa vraciam) domov
         Domov sa vraciam
@@ -295,7 +278,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ponáhľam sa!
-      tokens: [{surface: Ponáhľam, lexeme: ponáhľať-sa, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: sa, lexeme: sa}]
+      tokens: [{surface: Ponáhľam, lexemes: [{lexeme: ponáhľať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexeme: sa}]
       reverse: (Ponáhľam sa|Ja sa ponáhľam)
   translations:
     en: (I'm|I am) in a hurry!
@@ -319,8 +302,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ráno vstávam o šiestej.
-          tokens: [{surface: Ráno, lexeme: ráno}, {surface: vstávam, lexeme: vstávať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: o, lexeme: o}, {surface: šiestej,
-              lexeme: šiesty, feats: {Case: Loc, Gender: Fem, Number: Sing}}]
+          tokens: [{surface: Ráno, lexeme: ráno}, {surface: vstávam, lexemes: [{lexeme: vstávať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: o, lexeme: o}, {surface: šiestej, lexemes: [{lexeme: šiesty, base: true}, {lexeme: fem}, {lexeme: loc.sg}]}]
       translations:
         en: In the morning I get up at six.
   - line:
@@ -328,9 +310,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Umývam sa, obliekam sa a raňajkujem.
-          tokens: [{surface: Umývam, lexeme: umývať-sa, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: sa, lexeme: sa}, {surface: obliekam, lexeme: obliekať-sa, feats: {
-                Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: sa, lexeme: sa}, {surface: a, lexeme: a}, {surface: raňajkujem, lexeme: raňajkovať, feats: {Mood: Ind, Number: Sing,
-                Person: '1', Tense: Pres, VerbForm: Fin}}]
+          tokens: [{surface: Umývam, lexemes: [{lexeme: umývať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexeme: sa}, {surface: obliekam, lexemes: [{lexeme: obliekať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexeme: sa}, {surface: a, lexeme: a}, {surface: raňajkujem, lexemes: [{lexeme: raňajkovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       translations:
         en: I wash, get dressed and have breakfast.
   - line:
@@ -338,8 +318,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: O siedmej idem do práce.
-          tokens: [{surface: O, lexeme: o}, {surface: siedmej, lexeme: siedmy, feats: {Case: Loc, Gender: Fem, Number: Sing}}, {surface: idem, lexeme: ísť, feats: {Mood: Ind, Number: Sing, Person: '1',
-                Tense: Pres, VerbForm: Fin}}, {surface: do, lexeme: do}, {surface: práce, lexeme: práca, feats: {Case: Gen, Number: Sing}}]
+          tokens: [{surface: O, lexeme: o}, {surface: siedmej, lexemes: [{lexeme: siedmy, base: true}, {lexeme: fem}, {lexeme: loc.sg}]}, {surface: idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: do, lexeme: do}, {surface: práce, lexemes: [{lexeme: práca, base: true}, {lexeme: gen.sg}]}]
       translations:
         en: At seven I go to work.
   - choose:
@@ -356,8 +335,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Dnes mám smenu.
-          tokens: [{surface: Dnes, lexeme: dnes}, {surface: mám, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: smenu, lexeme: smena, feats: {Case: Acc,
-                Number: Sing}}]
+          tokens: [{surface: Dnes, lexeme: dnes}, {surface: mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: smenu, lexemes: [{lexeme: smena, base: true}, {lexeme: acc.sg}]}]
       translations:
         en: Today I have a shift.
   - line:
@@ -365,8 +343,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ahoj, Lucka! Ideš do práce?
-          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Lucka, lexeme: lucka, feats: {Case: Nom, Number: Sing}}, {surface: Ideš, lexeme: ísť, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres,
-                VerbForm: Fin}}, {surface: do, lexeme: do}, {surface: práce, lexeme: práca, feats: {Case: Gen, Number: Sing}}]
+          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: Ideš, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: do, lexeme: do}, {surface: práce, lexemes: [{lexeme: práca, base: true}, {lexeme: gen.sg}]}]
       translations:
         en: Hi, Lucka! Are you going to work?
   - line:
@@ -374,9 +351,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Áno, ponáhľam sa! A ty ideš do školy?
-          tokens: [{surface: Áno, lexeme: áno}, {surface: ponáhľam, lexeme: ponáhľať-sa, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: sa, lexeme: sa}, {surface: A,
-              lexeme: a}, {surface: ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}, {surface: ideš, lexeme: ísť, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: do,
-              lexeme: do}, {surface: školy, lexeme: škola, feats: {Case: Gen, Number: Sing}}]
+          tokens: [{surface: Áno, lexeme: áno}, {surface: ponáhľam, lexemes: [{lexeme: ponáhľať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexeme: sa}, {surface: A, lexeme: a}, {surface: ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}, {surface: ideš, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: do, lexeme: do}, {surface: školy, lexemes: [{lexeme: škola, base: true}, {lexeme: gen.sg}]}]
       translations:
         en: Yes, I'm in a hurry! And you're going to school?
   - line:
@@ -389,8 +364,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Áno, idem do školy o ôsmej.
-          tokens: [{surface: Áno, lexeme: áno}, {surface: idem, lexeme: ísť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: do, lexeme: do}, {surface: školy, lexeme: škola,
-              feats: {Case: Gen, Number: Sing}}, {surface: o, lexeme: o}, {surface: ôsmej, lexeme: ôsmy, feats: {Case: Loc, Gender: Fem, Number: Sing}}]
+          tokens: [{surface: Áno, lexeme: áno}, {surface: idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: do, lexeme: do}, {surface: školy, lexemes: [{lexeme: škola, base: true}, {lexeme: gen.sg}]}, {surface: o, lexeme: o}, {surface: ôsmej, lexemes: [{lexeme: ôsmy, base: true}, {lexeme: fem}, {lexeme: loc.sg}]}]
       translations:
         en: Yes, I'm going to school at eight.
   - line:
@@ -398,8 +372,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Večer som doma. A ty?
-          tokens: [{surface: Večer, lexeme: večer}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: doma, lexeme: doma}, {surface: A, lexeme: a},
-            {surface: ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: Večer, lexeme: večer}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: doma, lexeme: doma}, {surface: A, lexeme: a}, {surface: ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}]
       translations:
         en: In the evening I'm at home. And you?
   - line:

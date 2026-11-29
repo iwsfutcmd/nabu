@@ -17,7 +17,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Idem na trh.
-      tokens: [{surface: Idem, lexeme: ísť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: na, lexeme: na}, {surface: trh, lexeme: trh, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: na, lexeme: na}, {surface: trh, lexemes: [{lexeme: trh, base: true}, {lexeme: acc.sg}]}]
       reverse: (Idem|Ja idem) na trh
   translations:
     en: (I'm|I am) going to the market.
@@ -26,8 +26,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Na trhu sú jablká a hrušky.
-      tokens: [{surface: Na, lexeme: na}, {surface: trhu, lexeme: trh, feats: {Case: Loc, Number: Sing}}, {surface: sú, lexeme: byť, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}},
-        {surface: jablká, lexeme: jablko, feats: {Case: Nom, Number: Plur}}, {surface: a, lexeme: a}, {surface: hrušky, lexeme: hruška, feats: {Case: Nom, Number: Plur}}]
+      tokens: [{surface: Na, lexeme: na}, {surface: trhu, lexemes: [{lexeme: trh, base: true}, {lexeme: loc.sg}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: jablká, lexemes: [{lexeme: jablko, base: true}, {lexeme: nom.pl}]}, {surface: a, lexeme: a}, {surface: hrušky, lexemes: [{lexeme: hruška, base: true}, {lexeme: nom.pl}]}]
       reverse: (Na trhu sú jablká a hrušky|Jablká a hrušky sú na trhu)
   translations:
     en: |-
@@ -38,7 +37,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kupujem zemiaky.
-      tokens: [{surface: Kupujem, lexeme: kupovať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: zemiaky, lexeme: zemiak, feats: {Case: Acc, Number: Plur}}]
+      tokens: [{surface: Kupujem, lexemes: [{lexeme: kupovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: zemiaky, lexemes: [{lexeme: zemiak, base: true}, {lexeme: acc.pl}]}]
       reverse: (Kupujem|Ja kupujem) zemiaky
   translations:
     en: |-
@@ -49,8 +48,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Paradajky sú červené.
-      tokens: [{surface: Paradajky, lexeme: paradajka, feats: {Case: Nom, Number: Plur}}, {surface: sú, lexeme: byť, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: červené,
-          lexeme: červený, feats: {Case: Nom, Gender: Fem, Number: Plur}}]
+      tokens: [{surface: Paradajky, lexemes: [{lexeme: paradajka, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: červené, lexemes: [{lexeme: červený, base: true}, {lexeme: fem}, {lexeme: nom.pl}]}]
       reverse: Paradajky sú červené
   translations:
     en: The tomatoes are red.
@@ -59,8 +57,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Mám jablká, hrušky a cibuľu.
-      tokens: [{surface: Mám, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: jablká, lexeme: jablko, feats: {Case: Acc, Number: Plur}}, {surface: hrušky,
-          lexeme: hruška, feats: {Case: Acc, Number: Plur}}, {surface: a, lexeme: a}, {surface: cibuľu, lexeme: cibuľa, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: jablká, lexemes: [{lexeme: jablko, base: true}, {lexeme: acc.pl}]}, {surface: hrušky, lexemes: [{lexeme: hruška, base: true}, {lexeme: acc.pl}]}, {surface: a, lexeme: a}, {surface: cibuľu, lexemes: [{lexeme: cibuľa, base: true}, {lexeme: acc.sg}]}]
       reverse: (Mám|Ja mám) jablká hrušky a cibuľu
   translations:
     en: I have apples, pears and an onion.
@@ -69,8 +66,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Koľko to stojí?
-      tokens: [{surface: Koľko, lexeme: koľko}, {surface: to, lexeme: ten, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: stojí, lexeme: stáť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres,
-            VerbForm: Fin}}]
+      tokens: [{surface: Koľko, lexeme: koľko}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: stojí, lexemes: [{lexeme: stáť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       reverse: |-
         Koľko to stojí
         Koľko stojí to
@@ -81,8 +77,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Stojí to dve eurá.
-      tokens: [{surface: Stojí, lexeme: stáť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: to, lexeme: ten, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: dve,
-          lexeme: dva, feats: {Case: Acc, Gender: Neut, Number: Plur}}, {surface: eurá, lexeme: euro, feats: {Case: Acc, Number: Plur}}]
+      tokens: [{surface: Stojí, lexemes: [{lexeme: stáť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: dve, lexemes: [{lexeme: dva, base: true}, {lexeme: neut}, {lexeme: acc.pl}]}, {surface: eurá, lexemes: [{lexeme: euro, base: true}, {lexeme: acc.pl}]}]
       reverse: (Stojí to dve eurá|To stojí dve eurá)
   translations:
     en: |-
@@ -93,8 +88,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kilo jabĺk stojí jedno euro.
-      tokens: [{surface: Kilo, lexeme: kilo, feats: {Case: Nom, Number: Sing}}, {surface: jabĺk, lexeme: jablko, feats: {Case: Gen, Number: Plur}}, {surface: stojí, lexeme: stáť, feats: {Mood: Ind, Number: Sing,
-            Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: jedno, lexeme: jeden, feats: {Case: Acc, Gender: Neut, Number: Sing}}, {surface: euro, lexeme: euro, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Kilo, lexemes: [{lexeme: kilo, base: true}, {lexeme: nom.sg}]}, {surface: jabĺk, lexemes: [{lexeme: jablko, base: true}, {lexeme: gen.pl}]}, {surface: stojí, lexemes: [{lexeme: stáť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jedno, lexemes: [{lexeme: jeden, base: true}, {lexeme: neut}, {lexeme: acc.sg}]}, {surface: euro, lexemes: [{lexeme: euro, base: true}, {lexeme: acc.sg}]}]
       reverse: Kilo jabĺk stojí jedno euro
   translations:
     en: A kilo of apples (is|costs) one euro.
@@ -103,8 +97,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Prosím si kilo zemiakov.
-      tokens: [{surface: Prosím, lexeme: prosiť-si, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: si, lexeme: si.refl}, {surface: kilo, lexeme: kilo, feats: {Case: Acc,
-            Number: Sing}}, {surface: zemiakov, lexeme: zemiak, feats: {Case: Gen, Number: Plur}}]
+      tokens: [{surface: Prosím, lexemes: [{lexeme: prosiť-si, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: si, lexeme: si.refl}, {surface: kilo, lexemes: [{lexeme: kilo, base: true}, {lexeme: acc.sg}]}, {surface: zemiakov, lexemes: [{lexeme: zemiak, base: true}, {lexeme: gen.pl}]}]
       reverse: Prosím si kilo zemiakov
   translations:
     en: |-
@@ -115,8 +108,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Predavačka je milá.
-      tokens: [{surface: Predavačka, lexeme: predavačka, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: milá,
-          lexeme: milý, feats: {Case: Nom, Gender: Fem, Number: Sing}}]
+      tokens: [{surface: Predavačka, lexemes: [{lexeme: predavačka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: milá, lexemes: [{lexeme: milý, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
       reverse: Predavačka je milá
   translations:
     en: The (shop assistant|stallholder) is (nice|kind|friendly).
@@ -125,7 +117,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Päť eur, prosím.
-      tokens: [{surface: Päť, lexeme: päť}, {surface: eur, lexeme: euro, feats: {Case: Gen, Number: Plur}}, {surface: prosím, lexeme: prosiť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Päť, lexeme: päť}, {surface: eur, lexemes: [{lexeme: euro, base: true}, {lexeme: gen.pl}]}, {surface: prosím, lexemes: [{lexeme: prosiť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: Päť eur prosím
   translations:
     en: Five euros, please.
@@ -134,8 +126,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Jablká sú sladké a zrelé.
-      tokens: [{surface: Jablká, lexeme: jablko, feats: {Case: Nom, Number: Plur}}, {surface: sú, lexeme: byť, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: sladké,
-          lexeme: sladký, feats: {Case: Nom, Gender: Neut, Number: Plur}}, {surface: a, lexeme: a}, {surface: zrelé, lexeme: zrelý, feats: {Case: Nom, Gender: Neut, Number: Plur}}]
+      tokens: [{surface: Jablká, lexemes: [{lexeme: jablko, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: sladké, lexemes: [{lexeme: sladký, base: true}, {lexeme: neut}, {lexeme: nom.pl}]}, {surface: a, lexeme: a}, {surface: zrelé, lexemes: [{lexeme: zrelý, base: true}, {lexeme: neut}, {lexeme: nom.pl}]}]
       reverse: Jablká sú sladké a zrelé
   translations:
     en: The apples are sweet and ripe.
@@ -144,8 +135,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Na trhoch je veľa ľudí.
-      tokens: [{surface: Na, lexeme: na}, {surface: trhoch, lexeme: trh, feats: {Case: Loc, Number: Plur}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}},
-        {surface: veľa, lexeme: veľa}, {surface: ľudí, lexeme: človek, feats: {Case: Gen, Number: Plur}}]
+      tokens: [{surface: Na, lexeme: na}, {surface: trhoch, lexemes: [{lexeme: trh, base: true}, {lexeme: loc.pl}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľa, lexeme: veľa}, {surface: ľudí, lexemes: [{lexeme: človek, base: true}, {lexeme: gen.pl}]}]
       reverse: (Na trhoch je veľa ľudí|Na trhoch býva veľa ľudí)
   translations:
     en: (There are|There're) (many|a lot of|lots of) people at the markets.
@@ -154,8 +144,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Hovorím s predavačkami.
-      tokens: [{surface: Hovorím, lexeme: hovoriť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: s, lexeme: s}, {surface: predavačkami, lexeme: predavačka, feats: {
-            Case: Ins, Number: Plur}}]
+      tokens: [{surface: Hovorím, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: s, lexeme: s}, {surface: predavačkami, lexemes: [{lexeme: predavačka, base: true}, {lexeme: ins.pl}]}]
       reverse: (Hovorím|Ja hovorím) s predavačkami
   translations:
     en: (I'm|I am) talking to the (stallholders|shop assistants).
@@ -164,8 +153,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Dám deťom jablká.
-      tokens: [{surface: Dám, lexeme: dať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: deťom, lexeme: dieťa, feats: {Case: Dat, Number: Plur}}, {surface: jablká,
-          lexeme: jablko, feats: {Case: Acc, Number: Plur}}]
+      tokens: [{surface: Dám, lexemes: [{lexeme: dať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: deťom, lexemes: [{lexeme: dieťa, base: true}, {lexeme: dat.pl}]}, {surface: jablká, lexemes: [{lexeme: jablko, base: true}, {lexeme: acc.pl}]}]
       reverse: (Dám deťom jablká|Dám jablká deťom|Deťom dám jablká)
   translations:
     en: |-
@@ -176,8 +164,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kúpim dve fľaše vody.
-      tokens: [{surface: Kúpim, lexeme: kúpiť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: dve, lexeme: dva, feats: {Case: Acc, Gender: Fem, Number: Plur}}, {surface: fľaše,
-          lexeme: fľaša, feats: {Case: Acc, Number: Plur}}, {surface: vody, lexeme: voda, feats: {Case: Gen, Number: Sing}}]
+      tokens: [{surface: Kúpim, lexemes: [{lexeme: kúpiť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dve, lexemes: [{lexeme: dva, base: true}, {lexeme: fem}, {lexeme: acc.pl}]}, {surface: fľaše, lexemes: [{lexeme: fľaša, base: true}, {lexeme: acc.pl}]}, {surface: vody, lexemes: [{lexeme: voda, base: true}, {lexeme: gen.sg}]}]
       reverse: (Kúpim|Ja kúpim) dve fľaše vody
   translations:
     en: (I'll|I will) buy two bottles of water.
@@ -197,8 +184,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Nie, to je všetko.
-      tokens: [{surface: Nie, lexeme: nie}, {surface: to, lexeme: ten, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres,
-            VerbForm: Fin}}, {surface: všetko, lexeme: všetok, feats: {Case: Nom, Gender: Neut, Number: Sing}}]
+      tokens: [{surface: Nie, lexeme: nie}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: všetko, lexemes: [{lexeme: všetok, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}]
       reverse: Nie to je všetko
   translations:
     en: |-
@@ -209,8 +195,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Všetci sú na trhu.
-      tokens: [{surface: Všetci, lexeme: všetok, feats: {Animacy: Anim, Case: Nom, Gender: Masc, Number: Plur}}, {surface: sú, lexeme: byť, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}},
-        {surface: na, lexeme: na}, {surface: trhu, lexeme: trh, feats: {Case: Loc, Number: Sing}}]
+      tokens: [{surface: Všetci, lexemes: [{lexeme: všetok, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: na, lexeme: na}, {surface: trhu, lexemes: [{lexeme: trh, base: true}, {lexeme: loc.sg}]}]
       reverse: (Všetci sú na trhu|Na trhu sú všetci)
   translations:
     en: |-
@@ -221,8 +206,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Chcem niečo sladké.
-      tokens: [{surface: Chcem, lexeme: chcieť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: niečo, lexeme: niečo, feats: {Case: Acc}}, {surface: sladké, lexeme: sladký,
-          feats: {Case: Acc, Gender: Neut, Number: Sing}}]
+      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: niečo, lexeme: niečo, feats: {Case: Acc}}, {surface: sladké, lexemes: [{lexeme: sladký, base: true}, {lexeme: neut}, {lexeme: acc.sg}]}]
       reverse: (Chcem|Ja chcem) niečo sladké
   translations:
     en: I want something sweet.
@@ -250,8 +234,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Dobrý deň! Čo si prosíte?
-          tokens: [{surface: Dobrý, lexeme: dobrý-deň}, {surface: deň, lexeme: dobrý-deň}, {surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: si, lexeme: si.refl}, {surface: prosíte, lexeme: prosiť-si,
-              feats: {Mood: Ind, Number: Plur, Person: '2', Tense: Pres, VerbForm: Fin}}]
+          tokens: [{surface: Dobrý, lexeme: dobrý-deň}, {surface: deň, lexeme: dobrý-deň}, {surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: si, lexeme: si.refl}, {surface: prosíte, lexemes: [{lexeme: prosiť-si, base: true}, {lexeme: pres}, {lexeme: 2pl}]}]
       translations:
         en: Hello! What would you like?
   - line:
@@ -259,8 +242,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Dobrý deň. Prosím si kilo jabĺk.
-          tokens: [{surface: Dobrý, lexeme: dobrý-deň}, {surface: deň, lexeme: dobrý-deň}, {surface: Prosím, lexeme: prosiť-si, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}},
-            {surface: si, lexeme: si.refl}, {surface: kilo, lexeme: kilo, feats: {Case: Acc, Number: Sing}}, {surface: jabĺk, lexeme: jablko, feats: {Case: Gen, Number: Plur}}]
+          tokens: [{surface: Dobrý, lexeme: dobrý-deň}, {surface: deň, lexeme: dobrý-deň}, {surface: Prosím, lexemes: [{lexeme: prosiť-si, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: si, lexeme: si.refl}, {surface: kilo, lexemes: [{lexeme: kilo, base: true}, {lexeme: acc.sg}]}, {surface: jabĺk, lexemes: [{lexeme: jablko, base: true}, {lexeme: gen.pl}]}]
       translations:
         en: Hello. A kilo of apples, please.
   - line:
@@ -268,8 +250,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Jablká sú dnes veľmi sladké.
-          tokens: [{surface: Jablká, lexeme: jablko, feats: {Case: Nom, Number: Plur}}, {surface: sú, lexeme: byť, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: dnes,
-              lexeme: dnes}, {surface: veľmi, lexeme: veľmi}, {surface: sladké, lexeme: sladký, feats: {Case: Nom, Gender: Neut, Number: Plur}}]
+          tokens: [{surface: Jablká, lexemes: [{lexeme: jablko, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: dnes, lexeme: dnes}, {surface: veľmi, lexeme: veľmi}, {surface: sladké, lexemes: [{lexeme: sladký, base: true}, {lexeme: neut}, {lexeme: nom.pl}]}]
       translations:
         en: The apples are very sweet today.
   - line:
@@ -277,8 +258,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Mama, chcem aj hrušky!
-          tokens: [{surface: Mama, lexeme: mama, feats: {Case: Nom, Number: Sing}}, {surface: chcem, lexeme: chcieť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: aj,
-              lexeme: aj}, {surface: hrušky, lexeme: hruška, feats: {Case: Acc, Number: Plur}}]
+          tokens: [{surface: Mama, lexemes: [{lexeme: mama, base: true}, {lexeme: nom.sg}]}, {surface: chcem, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: aj, lexeme: aj}, {surface: hrušky, lexemes: [{lexeme: hruška, base: true}, {lexeme: acc.pl}]}]
       translations:
         en: Mum, I want pears too!
   - choose:
@@ -294,8 +274,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Dobre. A kilo hrušiek, prosím.
-          tokens: [{surface: Dobre, lexeme: dobre}, {surface: A, lexeme: a}, {surface: kilo, lexeme: kilo, feats: {Case: Acc, Number: Sing}}, {surface: hrušiek, lexeme: hruška, feats: {Case: Gen, Number: Plur}},
-            {surface: prosím, lexeme: prosiť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}]
+          tokens: [{surface: Dobre, lexeme: dobre}, {surface: A, lexeme: a}, {surface: kilo, lexemes: [{lexeme: kilo, base: true}, {lexeme: acc.sg}]}, {surface: hrušiek, lexemes: [{lexeme: hruška, base: true}, {lexeme: gen.pl}]}, {surface: prosím, lexemes: [{lexeme: prosiť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       translations:
         en: All right. And a kilo of pears, please.
   - line:
@@ -312,9 +291,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Nie, to je všetko. Koľko to stojí?
-          tokens: [{surface: Nie, lexeme: nie}, {surface: to, lexeme: ten, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres,
-                VerbForm: Fin}}, {surface: všetko, lexeme: všetok, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: Koľko, lexeme: koľko}, {surface: to, lexeme: ten, feats: {Case: Nom, Gender: Neut,
-                Number: Sing}}, {surface: stojí, lexeme: stáť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}]
+          tokens: [{surface: Nie, lexeme: nie}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: všetko, lexemes: [{lexeme: všetok, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: Koľko, lexeme: koľko}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: stojí, lexemes: [{lexeme: stáť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       translations:
         en: No, that's all. How much is it?
   - line:
@@ -327,8 +304,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Tri eurá, prosím.
-          tokens: [{surface: Tri, lexeme: tri, feats: {Case: Acc, Gender: Neut, Number: Plur}}, {surface: eurá, lexeme: euro, feats: {Case: Acc, Number: Plur}}, {surface: prosím, lexeme: prosiť, feats: {
-                Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}]
+          tokens: [{surface: Tri, lexemes: [{lexeme: tri, base: true}, {lexeme: neut}, {lexeme: acc.pl}]}, {surface: eurá, lexemes: [{lexeme: euro, base: true}, {lexeme: acc.pl}]}, {surface: prosím, lexemes: [{lexeme: prosiť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       translations:
         en: Three euros, please.
   - choose:
@@ -344,6 +320,6 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ďakujem, mama!
-          tokens: [{surface: Ďakujem, lexeme: ďakovať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: mama, lexeme: mama, feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: Ďakujem, lexemes: [{lexeme: ďakovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mama, lexemes: [{lexeme: mama, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: Thank you, Mum!

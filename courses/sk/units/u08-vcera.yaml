@@ -20,8 +20,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Včera som bola doma.
-      tokens: [{surface: Včera, lexeme: včera}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: bola, lexeme: byť, feats: {Gender: Fem,
-            Number: Sing, Tense: Past, VerbForm: Part}}, {surface: doma, lexeme: doma}]
+      tokens: [{surface: Včera, lexeme: včera}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bola, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.f}]}, {surface: doma, lexeme: doma}]
       reverse: (Včera som bola doma|Bola som včera doma|Bola som doma včera)
   translations:
     en: |-
@@ -34,8 +33,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Včera som bol doma.
-      tokens: [{surface: Včera, lexeme: včera}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: bol, lexeme: byť, feats: {Gender: Masc,
-            Number: Sing, Tense: Past, VerbForm: Part}}, {surface: doma, lexeme: doma}]
+      tokens: [{surface: Včera, lexeme: včera}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bol, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.m}]}, {surface: doma, lexeme: doma}]
       reverse: (Včera som bol doma|Bol som včera doma|Bol som doma včera)
   translations:
     en: |-
@@ -48,8 +46,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kde si bola včera?
-      tokens: [{surface: Kde, lexeme: kde}, {surface: si, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: bola, lexeme: byť, feats: {Gender: Fem, Number: Sing,
-            Tense: Past, VerbForm: Part}}, {surface: včera, lexeme: včera}]
+      tokens: [{surface: Kde, lexeme: kde}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: bola, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.f}]}, {surface: včera, lexeme: včera}]
       reverse: (Kde si bola včera|Kde si včera bola|Kde ste boli včera|Kde ste včera boli)
   translations:
     en: Where were you yesterday?
@@ -58,8 +55,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lucka bola v práci.
-      tokens: [{surface: Lucka, lexeme: lucka, feats: {Case: Nom, Number: Sing}}, {surface: bola, lexeme: byť, feats: {Gender: Fem, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: v, lexeme: v},
-        {surface: práci, lexeme: práca, feats: {Case: Loc, Number: Sing}}]
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: bola, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.f}]}, {surface: v, lexeme: v}, {surface: práci, lexemes: [{lexeme: práca, base: true}, {lexeme: loc.sg}]}]
       reverse: Lucka bola v práci
   translations:
     en: Lucka was at work.
@@ -68,7 +64,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Dominik bol doma.
-      tokens: [{surface: Dominik, lexeme: dominik, feats: {Case: Nom, Number: Sing}}, {surface: bol, lexeme: byť, feats: {Gender: Masc, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: doma, lexeme: doma}]
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: bol, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.m}]}, {surface: doma, lexeme: doma}]
       reverse: Dominik bol doma
   translations:
     en: Dominik was [at] home.
@@ -77,8 +73,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Boli sme v kolibe.
-      tokens: [{surface: Boli, lexeme: byť, feats: {Number: Plur, Tense: Past, VerbForm: Part}}, {surface: sme, lexeme: byť, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {
-          surface: v, lexeme: v}, {surface: kolibe, lexeme: koliba, feats: {Case: Loc, Number: Sing}}]
+      tokens: [{surface: Boli, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.pl}]}, {surface: sme, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: v, lexeme: v}, {surface: kolibe, lexemes: [{lexeme: koliba, base: true}, {lexeme: loc.sg}]}]
       reverse: (Boli sme v kolibe|My sme boli v kolibe|V kolibe sme boli)
   translations:
     en: We were at the koliba.
@@ -89,8 +84,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čo si robil?
-      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: si, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: robil, lexeme: robiť, feats: {
-            Gender: Masc, Number: Sing, Tense: Past, VerbForm: Part}}]
+      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: robil, lexemes: [{lexeme: robiť, base: true}, {lexeme: pst.m}]}]
       reverse: Čo (si robil|ste robili)
   translations:
     en: |-
@@ -103,7 +97,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Varila som.
-      tokens: [{surface: Varila, lexeme: variť, feats: {Gender: Fem, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Varila, lexemes: [{lexeme: variť, base: true}, {lexeme: pst.f}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: (Varila som|Ja som varila)
   translations:
     en: I (cooked|was cooking).
@@ -114,8 +108,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čítal som knihu.
-      tokens: [{surface: Čítal, lexeme: čítať, feats: {Gender: Masc, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}},
-        {surface: knihu, lexeme: kniha, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Čítal, lexemes: [{lexeme: čítať, base: true}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
       reverse: (Čítal som knihu|Ja som čítal knihu|Knihu som čítal)
   translations:
     en: I (read|was reading) a book.
@@ -124,8 +117,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Tereza pozerala film.
-      tokens: [{surface: Tereza, lexeme: tereza, feats: {Case: Nom, Number: Sing}}, {surface: pozerala, lexeme: pozerať, feats: {Gender: Fem, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: film,
-          lexeme: film, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Tereza, lexemes: [{lexeme: tereza, base: true}, {lexeme: nom.sg}]}, {surface: pozerala, lexemes: [{lexeme: pozerať, base: true}, {lexeme: pst.f}]}, {surface: film, lexemes: [{lexeme: film, base: true}, {lexeme: acc.sg}]}]
       reverse: Tereza pozerala film
   translations:
     en: Tereza (watched|was watching) a (film|movie).
@@ -134,8 +126,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Samko pozeral televíziu.
-      tokens: [{surface: Samko, lexeme: samko, feats: {Case: Nom, Number: Sing}}, {surface: pozeral, lexeme: pozerať, feats: {Gender: Masc, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: televíziu,
-          lexeme: televízia, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: pozeral, lexemes: [{lexeme: pozerať, base: true}, {lexeme: pst.m}]}, {surface: televíziu, lexemes: [{lexeme: televízia, base: true}, {lexeme: acc.sg}]}]
       reverse: Samko pozeral televíziu
   translations:
     en: Samko (watched|was watching) (TV|television).
@@ -144,8 +135,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lucka čítala knihu.
-      tokens: [{surface: Lucka, lexeme: lucka, feats: {Case: Nom, Number: Sing}}, {surface: čítala, lexeme: čítať, feats: {Gender: Fem, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: knihu, lexeme: kniha,
-          feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: čítala, lexemes: [{lexeme: čítať, base: true}, {lexeme: pst.f}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
       reverse: (Lucka čítala knihu|Knihu čítala Lucka)
   translations:
     en: Lucka (read|was reading) a book.
@@ -154,8 +144,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Rudo a Simona varili halušky.
-      tokens: [{surface: Rudo, lexeme: rudo, feats: {Case: Nom, Number: Sing}}, {surface: a, lexeme: a}, {surface: Simona, lexeme: simona, feats: {Case: Nom, Number: Sing}}, {surface: varili, lexeme: variť,
-          feats: {Number: Plur, Tense: Past, VerbForm: Part}}, {surface: halušky, lexeme: halušky, feats: {Case: Acc, Number: Plur}}]
+      tokens: [{surface: Rudo, lexemes: [{lexeme: rudo, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: varili, lexemes: [{lexeme: variť, base: true}, {lexeme: pst.pl}]}, {surface: halušky, lexemes: [{lexeme: halušky, base: true}, {lexeme: acc.pl}]}]
       reverse: Rudo a Simona varili halušky
   translations:
     en: Rudo and Simona (cooked|made|were cooking|were making) halušky.
@@ -166,8 +155,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Nebola som v škole.
-      tokens: [{surface: Nebola, lexeme: byť, feats: {Gender: Fem, Number: Sing, Polarity: Neg, Tense: Past, VerbForm: Part}}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres,
-            VerbForm: Fin}}, {surface: v, lexeme: v}, {surface: škole, lexeme: škola, feats: {Case: Loc, Number: Sing}}]
+      tokens: [{surface: Nebola, lexemes: [{lexeme: neg}, {lexeme: byť, base: true}, {lexeme: pst.f}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: v, lexeme: v}, {surface: škole, lexemes: [{lexeme: škola, base: true}, {lexeme: loc.sg}]}]
       reverse: (Nebola som v škole|Ja som nebola v škole|V škole som nebola)
   translations:
     en: I (wasn't|was not) at school.
@@ -178,8 +166,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Nič som nerobil.
-      tokens: [{surface: Nič, lexeme: nič, feats: {Case: Acc}}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: nerobil, lexeme: robiť,
-          feats: {Gender: Masc, Number: Sing, Polarity: Neg, Tense: Past, VerbForm: Part}}]
+      tokens: [{surface: Nič, lexeme: nič, feats: {Case: Acc}}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: nerobil, lexemes: [{lexeme: neg}, {lexeme: robiť, base: true}, {lexeme: pst.m}]}]
       reverse: (Nič som nerobil|Nerobil som nič|Ja som nič nerobil)
   translations:
     en: |-
@@ -190,8 +177,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Samko nejedol polievku.
-      tokens: [{surface: Samko, lexeme: samko, feats: {Case: Nom, Number: Sing}}, {surface: nejedol, lexeme: jesť, feats: {Gender: Masc, Number: Sing, Polarity: Neg, Tense: Past, VerbForm: Part}}, {surface: polievku,
-          lexeme: polievka, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: nejedol, lexemes: [{lexeme: neg}, {lexeme: jesť, base: true}, {lexeme: pst.m}]}, {surface: polievku, lexemes: [{lexeme: polievka, base: true}, {lexeme: acc.sg}]}]
       reverse: Samko nejedol polievku
   translations:
     en: Samko (didn't|did not) eat (the|his) soup.
@@ -202,8 +188,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Nebola si doma?
-      tokens: [{surface: Nebola, lexeme: byť, feats: {Gender: Fem, Number: Sing, Polarity: Neg, Tense: Past, VerbForm: Part}}, {surface: si, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres,
-            VerbForm: Fin}}, {surface: doma, lexeme: doma}]
+      tokens: [{surface: Nebola, lexemes: [{lexeme: neg}, {lexeme: byť, base: true}, {lexeme: pst.f}]}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: doma, lexeme: doma}]
       reverse: (Nebola si doma|Ty si nebola doma|Neboli ste doma|Vy ste neboli doma)
   translations:
     en: |-
@@ -214,8 +199,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lucka včera nepracovala.
-      tokens: [{surface: Lucka, lexeme: lucka, feats: {Case: Nom, Number: Sing}}, {surface: včera, lexeme: včera}, {surface: nepracovala, lexeme: pracovať, feats: {Gender: Fem, Number: Sing, Polarity: Neg,
-            Tense: Past, VerbForm: Part}}]
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: včera, lexeme: včera}, {surface: nepracovala, lexemes: [{lexeme: neg}, {lexeme: pracovať, base: true}, {lexeme: pst.f}]}]
       reverse: (Lucka včera nepracovala|Včera Lucka nepracovala|Lucka nepracovala včera)
   translations:
     en: Lucka (didn't|did not) work yesterday.
@@ -226,8 +210,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Už si jedol?
-      tokens: [{surface: Už, lexeme: už}, {surface: si, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: jedol, lexeme: jesť, feats: {Gender: Masc, Number: Sing,
-            Tense: Past, VerbForm: Part}}]
+      tokens: [{surface: Už, lexeme: už}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: jedol, lexemes: [{lexeme: jesť, base: true}, {lexeme: pst.m}]}]
       reverse: (Už si jedol|Jedol si už|Už ste jedli|Jedli ste už)
   translations:
     en: |-
@@ -249,8 +232,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Už som raňajkovala.
-      tokens: [{surface: Už, lexeme: už}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: raňajkovala, lexeme: raňajkovať, feats: {Gender: Fem,
-            Number: Sing, Tense: Past, VerbForm: Part}}]
+      tokens: [{surface: Už, lexeme: už}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: raňajkovala, lexemes: [{lexeme: raňajkovať, base: true}, {lexeme: pst.f}]}]
       reverse: (Už som raňajkovala|Raňajkovala som už|Ja som už raňajkovala)
   translations:
     en: |-
@@ -261,8 +243,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Cez víkend sme boli v Bratislave.
-      tokens: [{surface: Cez, lexeme: cez}, {surface: víkend, lexeme: víkend, feats: {Case: Acc, Number: Sing}}, {surface: sme, lexeme: byť, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}},
-        {surface: boli, lexeme: byť, feats: {Number: Plur, Tense: Past, VerbForm: Part}}, {surface: v, lexeme: v}, {surface: Bratislave, lexeme: bratislava, feats: {Case: Loc, Number: Sing}}]
+      tokens: [{surface: Cez, lexeme: cez}, {surface: víkend, lexemes: [{lexeme: víkend, base: true}, {lexeme: acc.sg}]}, {surface: sme, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: boli, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.pl}]}, {surface: v, lexeme: v}, {surface: Bratislave, lexemes: [{lexeme: bratislava, base: true}, {lexeme: loc.sg}]}]
       reverse: (Cez víkend sme boli v Bratislave|V Bratislave sme boli cez víkend)
   translations:
     en: |-
@@ -273,8 +254,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Minulý týždeň bol pekný.
-      tokens: [{surface: Minulý, lexeme: minulý, feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Sing}}, {surface: týždeň, lexeme: týždeň, feats: {Case: Nom, Number: Sing}}, {surface: bol, lexeme: byť,
-          feats: {Gender: Masc, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: pekný, lexeme: pekný, feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Sing}}]
+      tokens: [{surface: Minulý, lexemes: [{lexeme: minulý, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: týždeň, lexemes: [{lexeme: týždeň, base: true}, {lexeme: nom.sg}]}, {surface: bol, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.m}]}, {surface: pekný, lexemes: [{lexeme: pekný, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}]
       reverse: Minulý týždeň bol pekný
   translations:
     en: Last week was (nice|lovely|good).
@@ -283,7 +263,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Samko ešte spí.
-      tokens: [{surface: Samko, lexeme: samko, feats: {Case: Nom, Number: Sing}}, {surface: ešte, lexeme: ešte}, {surface: spí, lexeme: spať, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: ešte, lexeme: ešte}, {surface: spí, lexemes: [{lexeme: spať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       reverse: Samko ešte spí
   translations:
     en: Samko is still (sleeping|asleep).
@@ -294,8 +274,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Stretla som Martu.
-      tokens: [{surface: Stretla, lexeme: stretnúť, feats: {Gender: Fem, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres,
-            VerbForm: Fin}}, {surface: Martu, lexeme: marta, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Stretla, lexemes: [{lexeme: stretnúť, base: true}, {lexeme: pst.f}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Martu, lexemes: [{lexeme: marta, base: true}, {lexeme: acc.sg}]}]
       reverse: (Stretla som Martu|Martu som stretla|Ja som stretla Martu)
   translations:
     en: I met Marta.
@@ -306,8 +285,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kúpil som darček pre mamu.
-      tokens: [{surface: Kúpil, lexeme: kúpiť, feats: {Gender: Masc, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}},
-        {surface: darček, lexeme: darček, feats: {Case: Acc, Number: Sing}}, {surface: pre, lexeme: pre}, {surface: mamu, lexeme: mama, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Kúpil, lexemes: [{lexeme: kúpiť, base: true}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: acc.sg}]}, {surface: pre, lexeme: pre}, {surface: mamu, lexemes: [{lexeme: mama, base: true}, {lexeme: acc.sg}]}]
       reverse: (Kúpil som darček pre mamu|Ja som kúpil darček pre mamu)
   translations:
     en: I bought a (present|gift) for (Mum|Mom|my mum|my mom).
@@ -316,8 +294,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Samko dostal auto.
-      tokens: [{surface: Samko, lexeme: samko, feats: {Case: Nom, Number: Sing}}, {surface: dostal, lexeme: dostať, feats: {Gender: Masc, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: auto, lexeme: auto,
-          feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: dostal, lexemes: [{lexeme: dostať, base: true}, {lexeme: pst.m}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]}]
       reverse: Samko dostal auto
   translations:
     en: Samko (got|was given|received) a car.
@@ -326,7 +303,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čo povedal?
-      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: povedal, lexeme: povedať, feats: {Gender: Masc, Number: Sing, Tense: Past, VerbForm: Part}}]
+      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: povedal, lexemes: [{lexeme: povedať, base: true}, {lexeme: pst.m}]}]
       reverse: Čo povedal
   translations:
     en: What did he say?
@@ -335,8 +312,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Povedala, že je unavená.
-      tokens: [{surface: Povedala, lexeme: povedať, feats: {Gender: Fem, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: že, lexeme: že}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing,
-            Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: unavená, lexeme: unavený, feats: {Case: Nom, Gender: Fem, Number: Sing}}]
+      tokens: [{surface: Povedala, lexemes: [{lexeme: povedať, base: true}, {lexeme: pst.f}]}, {surface: že, lexeme: že}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: unavená, lexemes: [{lexeme: unavený, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
       reverse: Povedala že je unavená
   translations:
     en: |-
@@ -362,9 +338,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ahoj, Lucka! Kde si bola cez víkend?
-          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Lucka, lexeme: lucka, feats: {Case: Nom, Number: Sing}}, {surface: Kde, lexeme: kde}, {surface: si, lexeme: byť, feats: {Mood: Ind, Number: Sing,
-                Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: bola, lexeme: byť, feats: {Gender: Fem, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: cez, lexeme: cez}, {surface: víkend, lexeme: víkend,
-              feats: {Case: Acc, Number: Sing}}]
+          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: Kde, lexeme: kde}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: bola, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.f}]}, {surface: cez, lexeme: cez}, {surface: víkend, lexemes: [{lexeme: víkend, base: true}, {lexeme: acc.sg}]}]
       translations:
         en: Hi, Lucka! Where were you at the weekend?
   - line:
@@ -372,9 +346,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Bola som v Bratislave. Tereza tam študuje.
-          tokens: [{surface: Bola, lexeme: byť, feats: {Gender: Fem, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}},
-            {surface: v, lexeme: v}, {surface: Bratislave, lexeme: bratislava, feats: {Case: Loc, Number: Sing}}, {surface: Tereza, lexeme: tereza, feats: {Case: Nom, Number: Sing}}, {surface: tam, lexeme: tam},
-            {surface: študuje, lexeme: študovať, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}]
+          tokens: [{surface: Bola, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.f}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: v, lexeme: v}, {surface: Bratislave, lexemes: [{lexeme: bratislava, base: true}, {lexeme: loc.sg}]}, {surface: Tereza, lexemes: [{lexeme: tereza, base: true}, {lexeme: nom.sg}]}, {surface: tam, lexeme: tam}, {surface: študuje, lexemes: [{lexeme: študovať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       translations:
         en: I was in Bratislava. Tereza studies there.
   - line:
@@ -382,8 +354,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: A čo ste robili?
-          tokens: [{surface: A, lexeme: a}, {surface: čo, lexeme: čo, feats: {Case: Acc}}, {surface: ste, lexeme: byť, feats: {Mood: Ind, Number: Plur, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: robili,
-              lexeme: robiť, feats: {Number: Plur, Tense: Past, VerbForm: Part}}]
+          tokens: [{surface: A, lexeme: a}, {surface: čo, lexeme: čo, feats: {Case: Acc}}, {surface: ste, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: robili, lexemes: [{lexeme: robiť, base: true}, {lexeme: pst.pl}]}]
       translations:
         en: And what did you do?
   - line:
@@ -391,9 +362,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Pozerali sme film a varili sme.
-          tokens: [{surface: Pozerali, lexeme: pozerať, feats: {Number: Plur, Tense: Past, VerbForm: Part}}, {surface: sme, lexeme: byť, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}},
-            {surface: film, lexeme: film, feats: {Case: Acc, Number: Sing}}, {surface: a, lexeme: a}, {surface: varili, lexeme: variť, feats: {Number: Plur, Tense: Past, VerbForm: Part}}, {surface: sme,
-              lexeme: byť, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}]
+          tokens: [{surface: Pozerali, lexemes: [{lexeme: pozerať, base: true}, {lexeme: pst.pl}]}, {surface: sme, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: film, lexemes: [{lexeme: film, base: true}, {lexeme: acc.sg}]}, {surface: a, lexeme: a}, {surface: varili, lexemes: [{lexeme: variť, base: true}, {lexeme: pst.pl}]}, {surface: sme, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}]
       translations:
         en: We watched a film and cooked.
   - choose:
@@ -409,8 +378,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: A ty? Čo si robil?
-          tokens: [{surface: A, lexeme: a}, {surface: ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}, {surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: si, lexeme: byť, feats: {Mood: Ind, Number: Sing,
-                Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: robil, lexeme: robiť, feats: {Gender: Masc, Number: Sing, Tense: Past, VerbForm: Part}}]
+          tokens: [{surface: A, lexeme: a}, {surface: ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}, {surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: robil, lexemes: [{lexeme: robiť, base: true}, {lexeme: pst.m}]}]
       translations:
         en: And you? What did you do?
   - line:
@@ -419,9 +387,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Bol som doma a čítal som knihu.
-          tokens: [{surface: Bol, lexeme: byť, feats: {Gender: Masc, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}},
-            {surface: doma, lexeme: doma}, {surface: a, lexeme: a}, {surface: čítal, lexeme: čítať, feats: {Gender: Masc, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: som, lexeme: byť, feats: {
-                Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: knihu, lexeme: kniha, feats: {Case: Acc, Number: Sing}}]
+          tokens: [{surface: Bol, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: doma, lexeme: doma}, {surface: a, lexeme: a}, {surface: čítal, lexemes: [{lexeme: čítať, base: true}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
       translations:
         en: I was at home and read a book.
   - line:
@@ -429,7 +395,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Akú knihu?
-          tokens: [{surface: Akú, lexeme: aký, feats: {Case: Acc, Gender: Fem, Number: Sing}}, {surface: knihu, lexeme: kniha, feats: {Case: Acc, Number: Sing}}]
+          tokens: [{surface: Akú, lexemes: [{lexeme: aký, base: true}, {lexeme: fem}, {lexeme: acc.sg}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
       translations:
         en: What book?
   - line:
@@ -437,8 +403,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Starú knihu o Žiline.
-          tokens: [{surface: Starú, lexeme: starý, feats: {Case: Acc, Gender: Fem, Number: Sing}}, {surface: knihu, lexeme: kniha, feats: {Case: Acc, Number: Sing}}, {surface: o, lexeme: o}, {surface: Žiline,
-              lexeme: žilina, feats: {Case: Loc, Number: Sing}}]
+          tokens: [{surface: Starú, lexemes: [{lexeme: starý, base: true}, {lexeme: fem}, {lexeme: acc.sg}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}, {surface: o, lexeme: o}, {surface: Žiline, lexemes: [{lexeme: žilina, base: true}, {lexeme: loc.sg}]}]
       translations:
         en: An old book about Žilina.
   - line:
@@ -451,9 +416,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Tereza varila halušky. Boli výborné!
-          tokens: [{surface: Tereza, lexeme: tereza, feats: {Case: Nom, Number: Sing}}, {surface: varila, lexeme: variť, feats: {Gender: Fem, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: halušky,
-              lexeme: halušky, feats: {Case: Acc, Number: Plur}}, {surface: Boli, lexeme: byť, feats: {Number: Plur, Tense: Past, VerbForm: Part}}, {surface: výborné, lexeme: výborný, feats: {Case: Nom,
-                Gender: Fem, Number: Plur}}]
+          tokens: [{surface: Tereza, lexemes: [{lexeme: tereza, base: true}, {lexeme: nom.sg}]}, {surface: varila, lexemes: [{lexeme: variť, base: true}, {lexeme: pst.f}]}, {surface: halušky, lexemes: [{lexeme: halušky, base: true}, {lexeme: acc.pl}]}, {surface: Boli, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.pl}]}, {surface: výborné, lexemes: [{lexeme: výborný, base: true}, {lexeme: fem}, {lexeme: nom.pl}]}]
       translations:
         en: Tereza cooked halušky. They were delicious!
   - choose:
@@ -469,7 +432,6 @@ stories:
       forms:
         sk-Latn/standard:
           text: Mám rád halušky!
-          tokens: [{surface: Mám, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: rád, lexeme: rád, feats: {Animacy: Anim, Case: Nom, Gender: Masc, Number: Sing}},
-            {surface: halušky, lexeme: halušky, feats: {Case: Acc, Number: Plur}}]
+          tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: rád, lexemes: [{lexeme: rád, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: halušky, lexemes: [{lexeme: halušky, base: true}, {lexeme: acc.pl}]}]
       translations:
         en: I like halušky!

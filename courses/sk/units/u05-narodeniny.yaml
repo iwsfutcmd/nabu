@@ -19,8 +19,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Mám malú izbu.
-      tokens: [{surface: Mám, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: malú, lexeme: malý, feats: {Case: Acc, Gender: Fem, Number: Sing}}, {surface: izbu,
-          lexeme: izba, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: malú, lexemes: [{lexeme: malý, base: true}, {lexeme: fem}, {lexeme: acc.sg}]}, {surface: izbu, lexemes: [{lexeme: izba, base: true}, {lexeme: acc.sg}]}]
       reverse: (Mám|Ja mám) malú izbu
   translations:
     en: I have a (small|little) room.
@@ -29,8 +28,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Tereza má novú posteľ.
-      tokens: [{surface: Tereza, lexeme: tereza, feats: {Case: Nom, Number: Sing}}, {surface: má, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: novú,
-          lexeme: nový, feats: {Case: Acc, Gender: Fem, Number: Sing}}, {surface: posteľ, lexeme: posteľ, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Tereza, lexemes: [{lexeme: tereza, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: novú, lexemes: [{lexeme: nový, base: true}, {lexeme: fem}, {lexeme: acc.sg}]}, {surface: posteľ, lexemes: [{lexeme: posteľ, base: true}, {lexeme: acc.sg}]}]
       reverse: Tereza má novú posteľ
   translations:
     en: Tereza has a new bed.
@@ -39,7 +37,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Mám knihu.
-      tokens: [{surface: Mám, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: knihu, lexeme: kniha, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
       reverse: (Mám|Ja mám) knihu
   translations:
     en: I have a book.
@@ -48,8 +46,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Máš novú lampu?
-      tokens: [{surface: Máš, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: novú, lexeme: nový, feats: {Case: Acc, Gender: Fem, Number: Sing}}, {surface: lampu,
-          lexeme: lampa, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Máš, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: novú, lexemes: [{lexeme: nový, base: true}, {lexeme: fem}, {lexeme: acc.sg}]}, {surface: lampu, lexemes: [{lexeme: lampa, base: true}, {lexeme: acc.sg}]}]
       reverse: (Máš|Ty máš|Máte|Vy máte) novú lampu
   translations:
     en: |-
@@ -60,8 +57,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Mám brata a sestru.
-      tokens: [{surface: Mám, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: brata, lexeme: brat, feats: {Case: Acc, Number: Sing}}, {surface: a, lexeme: a},
-        {surface: sestru, lexeme: sestra, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}, {surface: a, lexeme: a}, {surface: sestru, lexemes: [{lexeme: sestra, base: true}, {lexeme: acc.sg}]}]
       reverse: (Mám|Ja mám) brata a sestru
   translations:
     en: I have a brother and a sister.
@@ -70,8 +66,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lucka má sestru Terezu.
-      tokens: [{surface: Lucka, lexeme: lucka, feats: {Case: Nom, Number: Sing}}, {surface: má, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: sestru,
-          lexeme: sestra, feats: {Case: Acc, Number: Sing}}, {surface: Terezu, lexeme: tereza, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sestru, lexemes: [{lexeme: sestra, base: true}, {lexeme: acc.sg}]}, {surface: Terezu, lexemes: [{lexeme: tereza, base: true}, {lexeme: acc.sg}]}]
       reverse: Lucka má sestru Terezu
   translations:
     en: |-
@@ -82,8 +77,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Samko má narodeniny.
-      tokens: [{surface: Samko, lexeme: samko, feats: {Case: Nom, Number: Sing}}, {surface: má, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: narodeniny,
-          lexeme: narodeniny, feats: {Case: Acc, Number: Plur}}]
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: narodeniny, lexemes: [{lexeme: narodeniny, base: true}, {lexeme: acc.pl}]}]
       reverse: Samko má narodeniny
   translations:
     en: (It's|It is) Samko's birthday.
@@ -92,8 +86,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Mám darček pre Samka.
-      tokens: [{surface: Mám, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: darček, lexeme: darček, feats: {Case: Acc, Number: Sing}}, {surface: pre,
-          lexeme: pre}, {surface: Samka, lexeme: samko, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: acc.sg}]}, {surface: pre, lexeme: pre}, {surface: Samka, lexemes: [{lexeme: samko, base: true}, {lexeme: acc.sg}]}]
       reverse: (Mám|Ja mám) darček pre Samka
   translations:
     en: I have a (present|gift) for Samko.
@@ -102,8 +95,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Darček je pre teba.
-      tokens: [{surface: Darček, lexeme: darček, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: pre,
-          lexeme: pre}, {surface: teba, lexeme: ty, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Darček, lexemes: [{lexeme: darček, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pre, lexeme: pre}, {surface: teba, lexeme: ty, feats: {Case: Acc, Number: Sing}}]
       reverse: Darček je pre (teba|vás)
   translations:
     en: The (present|gift) is for you.
@@ -112,8 +104,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čo je to?
-      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Nom}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: to, lexeme: ten, feats: {Case: Nom,
-            Gender: Neut, Number: Sing}}]
+      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Nom}}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}]
       reverse: Čo (je to|to je)
   translations:
     en: (What's|What is) (that|this|it)?
@@ -122,8 +113,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: To je kniha pre Samka.
-      tokens: [{surface: To, lexeme: ten, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: kniha,
-          lexeme: kniha, feats: {Case: Nom, Number: Sing}}, {surface: pre, lexeme: pre}, {surface: Samka, lexeme: samko, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: pre, lexeme: pre}, {surface: Samka, lexemes: [{lexeme: samko, base: true}, {lexeme: acc.sg}]}]
       reverse: (To je|Je to) kniha pre Samka
   translations:
     en: (That's|That is|This is|It's|It is) a book for Samko.
@@ -132,8 +122,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Samko má rád autá.
-      tokens: [{surface: Samko, lexeme: samko, feats: {Case: Nom, Number: Sing}}, {surface: má, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: rád, lexeme: rád,
-          feats: {Animacy: Anim, Case: Nom, Gender: Masc, Number: Sing}}, {surface: autá, lexeme: auto, feats: {Case: Acc, Number: Plur}}]
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: rád, lexemes: [{lexeme: rád, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: autá, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.pl}]}]
       reverse: Samko má rád autá
   translations:
     en: Samko likes cars.
@@ -144,8 +133,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Mám rada knihy.
-      tokens: [{surface: Mám, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: rada, lexeme: rád, feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: knihy,
-          lexeme: kniha, feats: {Case: Acc, Number: Plur}}]
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: rada, lexemes: [{lexeme: rád, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: knihy, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.pl}]}]
       reverse: |-
         (Mám rada|Ja mám rada) knihy
         Knihy mám rada
@@ -158,8 +146,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Mám rád knihy.
-      tokens: [{surface: Mám, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: rád, lexeme: rád, feats: {Animacy: Anim, Case: Nom, Gender: Masc, Number: Sing}},
-        {surface: knihy, lexeme: kniha, feats: {Case: Acc, Number: Plur}}]
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: rád, lexemes: [{lexeme: rád, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: knihy, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.pl}]}]
       reverse: |-
         (Mám rád|Ja mám rád) knihy
         Knihy mám rád
@@ -172,8 +159,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Máš rád hry?
-      tokens: [{surface: Máš, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: rád, lexeme: rád, feats: {Animacy: Anim, Case: Nom, Gender: Masc, Number: Sing}},
-        {surface: hry, lexeme: hra, feats: {Case: Acc, Number: Plur}}]
+      tokens: [{surface: Máš, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: rád, lexemes: [{lexeme: rád, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: hry, lexemes: [{lexeme: hra, base: true}, {lexeme: acc.pl}]}]
       reverse: (Máš rád|Ty máš rád|Máte rád|Vy máte rád) hry
   translations:
     en: Do you like games?
@@ -182,9 +168,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lucka a Tereza majú rady knihy.
-      tokens: [{surface: Lucka, lexeme: lucka, feats: {Case: Nom, Number: Sing}}, {surface: a, lexeme: a}, {surface: Tereza, lexeme: tereza, feats: {Case: Nom, Number: Sing}}, {surface: majú, lexeme: mať,
-          feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: rady, lexeme: rád, feats: {Case: Nom, Gender: Fem, Number: Plur}}, {surface: knihy, lexeme: kniha, feats: {
-            Case: Acc, Number: Plur}}]
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: Tereza, lexemes: [{lexeme: tereza, base: true}, {lexeme: nom.sg}]}, {surface: majú, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: rady, lexemes: [{lexeme: rád, base: true}, {lexeme: fem}, {lexeme: nom.pl}]}, {surface: knihy, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.pl}]}]
       reverse: Lucka a Tereza majú rady knihy
   translations:
     en: Lucka and Tereza like books.
@@ -193,8 +177,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Samko chce loptu.
-      tokens: [{surface: Samko, lexeme: samko, feats: {Case: Nom, Number: Sing}}, {surface: chce, lexeme: chcieť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: loptu,
-          lexeme: lopta, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: chce, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: loptu, lexemes: [{lexeme: lopta, base: true}, {lexeme: acc.sg}]}]
       reverse: Samko chce loptu
   translations:
     en: Samko wants a ball.
@@ -203,8 +186,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Chcem kúpiť darček.
-      tokens: [{surface: Chcem, lexeme: chcieť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: kúpiť, lexeme: kúpiť, feats: {VerbForm: Inf}}, {surface: darček, lexeme: darček,
-          feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: kúpiť, lexemes: [{lexeme: kúpiť, base: true}, {lexeme: inf}]}, {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: acc.sg}]}]
       reverse: (Chcem|Ja chcem) kúpiť darček
   translations:
     en: I want to buy a (present|gift).
@@ -213,7 +195,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Môžem?
-      tokens: [{surface: Môžem, lexeme: môcť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Môžem, lexemes: [{lexeme: môcť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: Môžem
   translations:
     en: (Can|May) I?
@@ -222,8 +204,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Musím kúpiť knihu.
-      tokens: [{surface: Musím, lexeme: musieť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: kúpiť, lexeme: kúpiť, feats: {VerbForm: Inf}}, {surface: knihu, lexeme: kniha,
-          feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Musím, lexemes: [{lexeme: musieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: kúpiť, lexemes: [{lexeme: kúpiť, base: true}, {lexeme: inf}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
       reverse: (Musím|Ja musím) kúpiť knihu
   translations:
     en: I (must|have to|need to) buy a book.
@@ -232,8 +213,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Môžeš kúpiť loptu?
-      tokens: [{surface: Môžeš, lexeme: môcť, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: kúpiť, lexeme: kúpiť, feats: {VerbForm: Inf}}, {surface: loptu, lexeme: lopta,
-          feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Môžeš, lexemes: [{lexeme: môcť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: kúpiť, lexemes: [{lexeme: kúpiť, base: true}, {lexeme: inf}]}, {surface: loptu, lexemes: [{lexeme: lopta, base: true}, {lexeme: acc.sg}]}]
       reverse: (Môžeš|Ty môžeš|Môžete|Vy môžete) kúpiť loptu
   translations:
     en: Can you buy a ball?
@@ -242,7 +222,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Nechcem.
-      tokens: [{surface: Nechcem, lexeme: chcieť, feats: {Mood: Ind, Number: Sing, Person: '1', Polarity: Neg, Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Nechcem, lexemes: [{lexeme: neg}, {lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: (Nechcem|Ja nechcem)
   translations:
     en: |-
@@ -253,8 +233,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Aká je to farba?
-      tokens: [{surface: Aká, lexeme: aký, feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: to,
-          lexeme: ten, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: farba, lexeme: farba, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Aká, lexemes: [{lexeme: aký, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: farba, lexemes: [{lexeme: farba, base: true}, {lexeme: nom.sg}]}]
       reverse: Aká (je to|to je) farba
   translations:
     en: What (colour|color) is (that|this|it)?
@@ -263,8 +242,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lopta je červená.
-      tokens: [{surface: Lopta, lexeme: lopta, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: červená,
-          lexeme: červený, feats: {Case: Nom, Gender: Fem, Number: Sing}}]
+      tokens: [{surface: Lopta, lexemes: [{lexeme: lopta, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: červená, lexemes: [{lexeme: červený, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
       reverse: Lopta je červená
   translations:
     en: The ball is red.
@@ -273,8 +251,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Chcem modrú loptu.
-      tokens: [{surface: Chcem, lexeme: chcieť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: modrú, lexeme: modrý, feats: {Case: Acc, Gender: Fem, Number: Sing}},
-        {surface: loptu, lexeme: lopta, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: modrú, lexemes: [{lexeme: modrý, base: true}, {lexeme: fem}, {lexeme: acc.sg}]}, {surface: loptu, lexemes: [{lexeme: lopta, base: true}, {lexeme: acc.sg}]}]
       reverse: (Chcem|Ja chcem) modrú loptu
   translations:
     en: I want a blue ball.
@@ -283,8 +260,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Samko má zelené auto.
-      tokens: [{surface: Samko, lexeme: samko, feats: {Case: Nom, Number: Sing}}, {surface: má, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: zelené,
-          lexeme: zelený, feats: {Case: Acc, Gender: Neut, Number: Sing}}, {surface: auto, lexeme: auto, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: zelené, lexemes: [{lexeme: zelený, base: true}, {lexeme: neut}, {lexeme: acc.sg}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]}]
       reverse: Samko má zelené auto
   translations:
     en: Samko has a green car.
@@ -293,8 +269,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kniha je čierna a biela.
-      tokens: [{surface: Kniha, lexeme: kniha, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: čierna,
-          lexeme: čierny, feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: a, lexeme: a}, {surface: biela, lexeme: biely, feats: {Case: Nom, Gender: Fem, Number: Sing}}]
+      tokens: [{surface: Kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: čierna, lexemes: [{lexeme: čierny, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: biela, lexemes: [{lexeme: biely, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
       reverse: Kniha je čierna a biela
   translations:
     en: The book is black and white.
@@ -303,8 +278,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Chceš žltú alebo modrú loptu?
-      tokens: [{surface: Chceš, lexeme: chcieť, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: žltú, lexeme: žltý, feats: {Case: Acc, Gender: Fem, Number: Sing}},
-        {surface: alebo, lexeme: alebo}, {surface: modrú, lexeme: modrý, feats: {Case: Acc, Gender: Fem, Number: Sing}}, {surface: loptu, lexeme: lopta, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Chceš, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: žltú, lexemes: [{lexeme: žltý, base: true}, {lexeme: fem}, {lexeme: acc.sg}]}, {surface: alebo, lexeme: alebo}, {surface: modrú, lexemes: [{lexeme: modrý, base: true}, {lexeme: fem}, {lexeme: acc.sg}]}, {surface: loptu, lexemes: [{lexeme: lopta, base: true}, {lexeme: acc.sg}]}]
       reverse: (Chceš|Ty chceš|Chcete|Vy chcete) žltú alebo modrú loptu
   translations:
     en: |-
@@ -315,8 +289,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Idem na námestie.
-      tokens: [{surface: Idem, lexeme: ísť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: na, lexeme: na}, {surface: námestie, lexeme: námestie, feats: {Case: Acc,
-            Number: Sing}}]
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: na, lexeme: na}, {surface: námestie, lexemes: [{lexeme: námestie, base: true}, {lexeme: acc.sg}]}]
       reverse: (Idem|Ja idem) na námestie
   translations:
     en: (I'm|I am) going to the square.
@@ -325,8 +298,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ideme na narodeniny.
-      tokens: [{surface: Ideme, lexeme: ísť, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: na, lexeme: na}, {surface: narodeniny, lexeme: narodeniny, feats: {Case: Acc,
-            Number: Plur}}]
+      tokens: [{surface: Ideme, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: na, lexeme: na}, {surface: narodeniny, lexemes: [{lexeme: narodeniny, base: true}, {lexeme: acc.pl}]}]
       reverse: (Ideme|My ideme) na narodeniny
   translations:
     en: (We're|We are) going to a birthday party.
@@ -335,8 +307,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Mama a otec idú na námestie.
-      tokens: [{surface: Mama, lexeme: mama, feats: {Case: Nom, Number: Sing}}, {surface: a, lexeme: a}, {surface: otec, lexeme: otec, feats: {Case: Nom, Number: Sing}}, {surface: idú, lexeme: ísť, feats: {
-            Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: na, lexeme: na}, {surface: námestie, lexeme: námestie, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Mama, lexemes: [{lexeme: mama, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: otec, lexemes: [{lexeme: otec, base: true}, {lexeme: nom.sg}]}, {surface: idú, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: na, lexeme: na}, {surface: námestie, lexemes: [{lexeme: námestie, base: true}, {lexeme: acc.sg}]}]
       reverse: Mama a otec idú na námestie
   translations:
     en: (Mum|Mom) and Dad are going to the square.
@@ -345,9 +316,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Samko má rád mamu a otca.
-      tokens: [{surface: Samko, lexeme: samko, feats: {Case: Nom, Number: Sing}}, {surface: má, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: rád, lexeme: rád,
-          feats: {Animacy: Anim, Case: Nom, Gender: Masc, Number: Sing}}, {surface: mamu, lexeme: mama, feats: {Case: Acc, Number: Sing}}, {surface: a, lexeme: a}, {surface: otca, lexeme: otec, feats: {
-            Case: Acc, Number: Sing}}]
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: rád, lexemes: [{lexeme: rád, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: mamu, lexemes: [{lexeme: mama, base: true}, {lexeme: acc.sg}]}, {surface: a, lexeme: a}, {surface: otca, lexemes: [{lexeme: otec, base: true}, {lexeme: acc.sg}]}]
       reverse: Samko má rád mamu a otca
   translations:
     en: Samko (loves|likes) (his |)(mum|mom) and dad.
@@ -356,7 +325,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kam ideš?
-      tokens: [{surface: Kam, lexeme: kam}, {surface: ideš, lexeme: ísť, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Kam, lexeme: kam}, {surface: ideš, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       reverse: Kam (ideš|idete|ideš ty|idete vy)
   translations:
     en: Where are you going?
@@ -365,8 +334,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Idem kúpiť darček pre mamu.
-      tokens: [{surface: Idem, lexeme: ísť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: kúpiť, lexeme: kúpiť, feats: {VerbForm: Inf}}, {surface: darček, lexeme: darček,
-          feats: {Case: Acc, Number: Sing}}, {surface: pre, lexeme: pre}, {surface: mamu, lexeme: mama, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: kúpiť, lexemes: [{lexeme: kúpiť, base: true}, {lexeme: inf}]}, {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: acc.sg}]}, {surface: pre, lexeme: pre}, {surface: mamu, lexemes: [{lexeme: mama, base: true}, {lexeme: acc.sg}]}]
       reverse: (Idem|Ja idem) kúpiť darček pre mamu
   translations:
     en: (I'm|I am) going to buy a (present|gift) for (Mum|Mom|my mum|my mom).
@@ -394,8 +362,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Samko má narodeniny.
-          tokens: [{surface: Samko, lexeme: samko, feats: {Case: Nom, Number: Sing}}, {surface: má, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: narodeniny,
-              lexeme: narodeniny, feats: {Case: Acc, Number: Plur}}]
+          tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: narodeniny, lexemes: [{lexeme: narodeniny, base: true}, {lexeme: acc.pl}]}]
       translations:
         en: It's Samko's birthday.
   - line:
@@ -403,8 +370,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Čo chce Samko?
-          tokens: [{surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: chce, lexeme: chcieť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: Samko, lexeme: samko,
-              feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: chce, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: What does Samko want?
   - line:
@@ -412,8 +378,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Chce loptu alebo auto.
-          tokens: [{surface: Chce, lexeme: chcieť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: loptu, lexeme: lopta, feats: {Case: Acc, Number: Sing}}, {surface: alebo,
-              lexeme: alebo}, {surface: auto, lexeme: auto, feats: {Case: Acc, Number: Sing}}]
+          tokens: [{surface: Chce, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: loptu, lexemes: [{lexeme: lopta, base: true}, {lexeme: acc.sg}]}, {surface: alebo, lexeme: alebo}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]}]
       translations:
         en: He wants a ball or a car.
   - line:
@@ -421,8 +386,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Má rád autá?
-          tokens: [{surface: Má, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: rád, lexeme: rád, feats: {Animacy: Anim, Case: Nom, Gender: Masc, Number: Sing}},
-            {surface: autá, lexeme: auto, feats: {Case: Acc, Number: Plur}}]
+          tokens: [{surface: Má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: rád, lexemes: [{lexeme: rád, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: autá, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.pl}]}]
       translations:
         en: Does he like cars?
   - line:
@@ -446,8 +410,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Môžem kúpiť auto.
-          tokens: [{surface: Môžem, lexeme: môcť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: kúpiť, lexeme: kúpiť, feats: {VerbForm: Inf}}, {surface: auto, lexeme: auto,
-              feats: {Case: Acc, Number: Sing}}]
+          tokens: [{surface: Môžem, lexemes: [{lexeme: môcť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: kúpiť, lexemes: [{lexeme: kúpiť, base: true}, {lexeme: inf}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]}]
       translations:
         en: I can buy a car.
   - line:
@@ -460,8 +423,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ahoj, Samko! Tu je darček.
-          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Samko, lexeme: samko, feats: {Case: Nom, Number: Sing}}, {surface: Tu, lexeme: tu}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing,
-                Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: darček, lexeme: darček, feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: Tu, lexeme: tu}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: Hi, Samko! Here's a present.
   - line:
@@ -469,8 +431,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ďakujem! Je to auto?
-          tokens: [{surface: Ďakujem, lexeme: ďakovať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: Je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3',
-                Tense: Pres, VerbForm: Fin}}, {surface: to, lexeme: ten, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: auto, lexeme: auto, feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: Ďakujem, lexemes: [{lexeme: ďakovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: Thank you! Is it a car?
   - line:
@@ -479,8 +440,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Áno, červené auto pre teba.
-          tokens: [{surface: Áno, lexeme: áno}, {surface: červené, lexeme: červený, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: auto, lexeme: auto, feats: {Case: Nom, Number: Sing}}, {surface: pre,
-              lexeme: pre}, {surface: teba, lexeme: ty, feats: {Case: Acc, Number: Sing}}]
+          tokens: [{surface: Áno, lexeme: áno}, {surface: červené, lexemes: [{lexeme: červený, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: nom.sg}]}, {surface: pre, lexeme: pre}, {surface: teba, lexeme: ty, feats: {Case: Acc, Number: Sing}}]
       translations:
         en: Yes, a red car for you.
   - choose:
@@ -496,8 +456,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Mám rád červené autá!
-          tokens: [{surface: Mám, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: rád, lexeme: rád, feats: {Animacy: Anim, Case: Nom, Gender: Masc, Number: Sing}},
-            {surface: červené, lexeme: červený, feats: {Case: Acc, Gender: Neut, Number: Plur}}, {surface: autá, lexeme: auto, feats: {Case: Acc, Number: Plur}}]
+          tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: rád, lexemes: [{lexeme: rád, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: červené, lexemes: [{lexeme: červený, base: true}, {lexeme: neut}, {lexeme: acc.pl}]}, {surface: autá, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.pl}]}]
       translations:
         en: I like red cars!
   - choose:

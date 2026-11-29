@@ -436,6 +436,9 @@ export const compileLanguage = (declared: LanguageDeclaration, lexicon: Lexicon)
     for (const a of lexeme.allomorphs ?? []) {
       conditionPatterns(`${lexeme.id} allomorph`, a.after);
       conditionPatterns(`${lexeme.id} allomorph`, a.before);
+      // A circumfix's part before the base is of a lexeme after it; an allomorph that is no form has no part of one.
+      if (a.prefix !== undefined && lexeme.on?.at === "before") errors.push(`${lexeme.id}: an allomorph's prefix is a circumfix's, of a lexeme after its base`);
+      if (a.none === true && (a.form !== undefined || a.prefix !== undefined || a.free === true)) errors.push(`${lexeme.id}: an allomorph that is none has no form, prefix or free variant`);
     }
     for (const f of lexeme.forms ?? []) conditionPatterns(`${lexeme.id} form`, f.before);
   }
@@ -818,9 +821,11 @@ interface TokenBase {
  * Whether a condition on what stands beside an allomorph holds. Of the text beside it in its token
  * (`units`: what it follows, for `after`, or stands before, for `before`): `endsIn`, `startsIn`,
  * `ends`, `starts`. Of the word beside it (`word`: for `before`, the next word's base lexeme, where
- * nothing follows in the token): `pos`, `class`. Of the token's base (`base`): `feats`, its cell's
+ * nothing follows in the token): `pos`, `class`, `own`. Of the token's base (`base`): `feats`, its cell's
  * values (a suffix's series by its noun's number: hbo -ay, -êḵā); and, given its lexeme (for `after`,
- * of a lexeme that follows the base), `pos` and `class` (a preposition's suffixes). `context` never.
+ * of a lexeme that follows the base), `pos`, `class` (a preposition's suffixes) and `own`, the values
+ * it has of itself (a Slovak noun's ending by its gender and animacy, which an agreeing word's cell has
+ * too, brought by its lexemes). `context` never.
  */
 const contextHolds = (lang: CompiledLanguage, c: Condition, units: readonly Unit[], word: Lexeme | undefined, base?: TokenBase): boolean => {
   const textual = c.endsIn !== undefined || c.startsIn !== undefined || c.ends !== undefined || c.starts !== undefined;
@@ -841,6 +846,7 @@ const contextHolds = (lang: CompiledLanguage, c: Condition, units: readonly Unit
   // The base's stated class counts only with blocking on (a learner regularising akbar says akbara); the next word's always.
   const passedOver = base?.blocking === false && subject === base.lexeme;
   if (c.class !== undefined && (subject === undefined || passedOver || !(subject.classes ?? []).includes(c.class))) return false;
+  if (c.own !== undefined && (subject === undefined || !hasValues(lang.own.get(subject.id) ?? subject.feats ?? {}, c.own))) return false;
   if (c.feats !== undefined && (base === undefined || !hasValues(base.cell, c.feats))) return false;
   if (c.with !== undefined && (base?.lexemes === undefined || !c.with.every((id) => base.lexemes?.has(lexemeId(id)) === true))) return false;
   return c.context === undefined;
@@ -857,15 +863,31 @@ const allomorphHolds = (lang: CompiledLanguage, a: Allomorph, preceding: readonl
   (a.before === undefined || contextHolds(lang, a.before, following, following.length === 0 ? next : undefined, base === undefined ? undefined : { cell: base.cell, ...(base.lexemes !== undefined && { lexemes: base.lexemes }) }));
 
 /**
- * The allomorph of a lexeme written beside others: the first with a form whose conditions all hold
- * (`allomorphHolds`); else the one with no condition; else the lexeme's own form. A free allomorph
- * is never chosen (`freeOf` gives it).
+ * The allomorph of a lexeme written beside others: the first with a form, or that is none, whose
+ * conditions all hold (`allomorphHolds`); else the one with no condition. A free allomorph is never
+ * chosen (`freeOf` gives it).
+ */
+const chosenAllomorph = (lang: CompiledLanguage, lexeme: Lexeme, preceding: readonly Unit[], following: readonly Unit[], next?: Lexeme, base?: TokenBase): Allomorph | undefined => {
+  const all = (lexeme.allomorphs ?? []).filter((a) => (a.form !== undefined || a.none === true) && a.free !== true);
+  const holds = (a: Allomorph): boolean => (a.after !== undefined || a.before !== undefined) && allomorphHolds(lang, a, preceding, following, next, base);
+  return all.find(holds) ?? all.find((a) => a.after === undefined && a.before === undefined);
+};
+
+/**
+ * The form of a lexeme written beside others: its chosen allomorph's (`chosenAllomorph`), else the
+ * lexeme's own form. An allomorph that is none (`none`: a defective paradigm, sk's plural-only nouns'
+ * singular) gives no form, and the word cannot be made.
  */
 const allomorphOf = (lang: CompiledLanguage, lexeme: Lexeme, preceding: readonly Unit[], following: readonly Unit[], next?: Lexeme, base?: TokenBase): string | undefined => {
-  const all = (lexeme.allomorphs ?? []).filter((a) => a.form !== undefined && a.free !== true);
-  const holds = (a: Allomorph): boolean => (a.after !== undefined || a.before !== undefined) && allomorphHolds(lang, a, preceding, following, next, base);
-  const found = all.find(holds) ?? all.find((a) => a.after === undefined && a.before === undefined);
+  const found = chosenAllomorph(lang, lexeme, preceding, following, next, base);
+  if (found?.none === true) return undefined;
   return found?.form ?? (typeof lexeme.form === "string" ? lexeme.form : undefined);
+};
+
+/** A circumfix's part before the base (`prefix`: bar's participle g-…-t), where its chosen allomorph has one. */
+const prefixOf = (lang: CompiledLanguage, lexeme: Lexeme, preceding: readonly Unit[], following: readonly Unit[], next?: Lexeme, base?: TokenBase): readonly Unit[] => {
+  const found = chosenAllomorph(lang, lexeme, preceding, following, next, base);
+  return found?.none === true || found?.prefix === undefined ? [] : unitsOf(found.prefix);
 };
 
 /** A lexeme's free allomorphs whose conditions hold where it stands (a writer's other forms of it there). */
@@ -1292,11 +1314,14 @@ export const realiseToken = (lang: CompiledLanguage, written: readonly WrittenLe
       initial.push([]);
       continue;
     }
+    // A first guess, with no context: a lexeme whose every allomorph is chosen by its context (bar's plural by its
+    // noun's class) starts with nothing, and `choose` finds its form or refuses it.
     const f = allomorphOf(lang, lexemes[k] as Lexeme, [], []);
     if (f === undefined) {
       // A lexeme each of whose forms is chosen by what stands beside it (hbo's cons: a zero after a noun whose
-      // construct is its absolute) is chosen with the others, below.
-      if (((lexemes[k] as Lexeme).allomorphs ?? []).some((a) => a.form !== undefined && a.free !== true)) {
+      // construct is its absolute; bar's plural by its noun's class) is chosen with the others, below.
+      const allomorphs = (lexemes[k] as Lexeme).allomorphs ?? [];
+      if (allomorphs.some((a) => (a.form !== undefined && a.free !== true) || a.after !== undefined || a.before !== undefined)) {
         initial.push([]);
         continue;
       }
@@ -1321,16 +1346,25 @@ export const realiseToken = (lang: CompiledLanguage, written: readonly WrittenLe
     for (let j = k + 1; j < written.length; j++) if ((pieces[j] as readonly Unit[]).length > 0) return { units: pieces[j] as readonly Unit[], next: undefined };
     return { units: [], next };
   };
-  /** Every place's allomorph chosen by its conditions, twice over, but the places `fixed` keeps (a free variant's). */
-  const choose = (start: readonly (readonly Unit[])[], fixed: ReadonlySet<number>): Result<readonly (readonly Unit[])[], RealiseError> => {
+  /**
+   * Every place's allomorph chosen by its conditions, twice over, but the places `fixed` keeps (a free variant's);
+   * with the part before the base of each circumfix chosen (`around`: bar's participle g-…-t).
+   */
+  const choose = (
+    start: readonly (readonly Unit[])[],
+    fixed: ReadonlySet<number>,
+  ): Result<{ readonly pieces: readonly (readonly Unit[])[]; readonly around: readonly (readonly Unit[])[] }, RealiseError> => {
     const pieces = [...start];
+    const around: (readonly Unit[])[] = start.map(() => []);
     for (let pass = 0; pass < 2; pass++) {
       for (let k = baseAt + 1; k < written.length; k++) {
         if (fixed.has(k) || own[k] !== undefined || coveredAt(k)) continue;
         const a = after(pieces, k);
-        const f = allomorphOf(lang, lexemes[k] as Lexeme, joinedIn(pieces, 0, k), a.units, a.next, { lexeme: baseLexeme, cell, lexemes: present, blocking: options.blocking ?? true });
+        const of: TokenBase = { lexeme: baseLexeme, cell, lexemes: present, blocking: options.blocking ?? true };
+        const f = allomorphOf(lang, lexemes[k] as Lexeme, joinedIn(pieces, 0, k), a.units, a.next, of);
         if (f === undefined) return err({ kind: "form", lexeme: (lexemes[k] as Lexeme).id });
         pieces[k] = unitsOf(f);
+        around[k] = prefixOf(lang, lexemes[k] as Lexeme, joinedIn(pieces, 0, k), a.units, a.next, of);
       }
       // The base's own form chosen by what follows (bad- before -na; 7da3shar before a noun).
       if (ownBase && !fixed.has(baseAt)) {
@@ -1345,30 +1379,34 @@ export const realiseToken = (lang: CompiledLanguage, written: readonly WrittenLe
         pieces[k] = unitsOf(f);
       }
     }
-    return ok(pieces);
+    return ok({ pieces, around });
   };
   const settled = choose(initial, new Set());
   if (!settled.ok) return settled;
-  const forms = settled.value;
-  // Joined: the base and what follows it, then each lexeme before it, nearest first; then the rewrites.
-  const assemble = (pieces: readonly (readonly Unit[])[]): readonly Unit[] => {
+  const forms = settled.value.pieces;
+  // Joined: the base and what follows it, each circumfix's part before the base as its lexeme merges, then each
+  // lexeme before it, nearest first; then the rewrites.
+  const assemble = (pieces: readonly (readonly Unit[])[], around: readonly (readonly Unit[])[]): readonly Unit[] => {
     let units = pieces[baseAt] as readonly Unit[];
-    for (let k = baseAt + 1; k < written.length; k++) units = join(lang, units, pieces[k] as readonly Unit[], "suffix");
+    for (let k = baseAt + 1; k < written.length; k++) {
+      units = join(lang, units, pieces[k] as readonly Unit[], "suffix");
+      if ((around[k]?.length ?? 0) > 0) units = join(lang, around[k] as readonly Unit[], units, "prefix");
+    }
     for (let k = baseAt - 1; k >= 0; k--) units = join(lang, pieces[k] as readonly Unit[], units, "prefix");
     return units;
   };
   // A whole form from blocking is final where nothing is joined to it: no rule runs over it, as over a lexeme alone. In
   // a language that merges lexemes, its token's other lexemes may all write nothing here (the zeros and the lexemes it
   // covers: hbo's אֱכֹל, akhal with inf), and nothing is joined either.
-  const alone = (pieces: readonly (readonly Unit[])[]): boolean =>
-    written.length === 1 || (lang.declared.requires !== undefined && pieces.every((p, k) => k === baseAt || p.length === 0));
-  const finish = (pieces: readonly (readonly Unit[])[]): { readonly units: readonly Unit[]; readonly steps: readonly Step[] } => {
-    const units = assemble(pieces);
-    if (built.value.whole && alone(pieces)) return { units, steps: built.value.steps };
+  const alone = (pieces: readonly (readonly Unit[])[], around: readonly (readonly Unit[])[]): boolean =>
+    written.length === 1 || (lang.declared.requires !== undefined && pieces.every((p, k) => k === baseAt || p.length === 0) && around.every((a) => a.length === 0));
+  const finish = (pieces: readonly (readonly Unit[])[], around: readonly (readonly Unit[])[]): { readonly units: readonly Unit[]; readonly steps: readonly Step[] } => {
+    const units = assemble(pieces, around);
+    if (built.value.whole && alone(pieces, around)) return { units, steps: built.value.steps };
     const rewritten = rewrite(lang, units, built.value.lexeme, cell, options.blocking ?? true, options.context, present);
     return { units: rewritten.units, steps: [...built.value.steps, ...ownSteps, ...rewritten.steps] };
   };
-  const chosen = finish(forms);
+  const chosen = finish(forms, settled.value.around);
   const made: Realisation = {
     ...realisation(built.value, chosen.units, chosen.steps),
     ...(merging.value.missing !== undefined && { missing: merging.value.missing }),
@@ -1415,7 +1453,7 @@ export const realiseToken = (lang: CompiledLanguage, written: readonly WrittenLe
       fixed,
     );
     if (!around.ok) continue;
-    const variant = finish(around.value);
+    const variant = finish(around.value.pieces, around.value.around);
     const form = textOf(variant.units);
     if (seen.has(form)) continue;
     seen.add(form);

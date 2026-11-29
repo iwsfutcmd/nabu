@@ -138,6 +138,74 @@ alternatives. Both harnesses pass over every file of conformance/ (1,344 TS test
 - The 24 *sei*/*sein* labels: a grading question (which lexeme the expected token is), not a rule's.
 - *gean*, *tuan* as free variants rather than regularised forms.
 
+## bar merges lexemes (ADR 0158; 2026-11-29)
+
+bar is the fifth course language in the merge model, after apc, chg, uz and fa. Its tokens chose every value on their
+base (a verb's tense and person, a noun's case and number, an article's and an adjective's case, gender and number);
+now lexemes merged with the base bring them, and the realisation rules above are gone: each branch is an affix
+lexeme's allomorph, chosen by the base's class or part of speech and the word's values as the rule chose its branch.
+The rewrites stay and run over the merged word. Every line is REVIEW (the owner was asleep; these are the session's
+choices).
+
+- **What a word requires** (language.yaml `requires`): a verb or an auxiliary a form (VerbForm); a tense or a mood
+  then a person (`pres`, `past`, `sub` require Person and Number); a noun, a name or an article a number and a case.
+  An adjective and a pronoun require nothing: a predicative adjective is its lemma (the course's tokens of one choose
+  nothing), and a pronoun that never changes is its own (wos, nix).
+- **Verbs**: `pres` ∅ (the present), `past` ∅ (sein's wor, class `past`), `sub` ∅ (hatt, tat, class `subjunctive`),
+  each a zero with no form after a verb of another class, so no other verb gets a past or a subjunctive of its own (as
+  the rules' classes kept it); then the person: `1sg` ∅, `2sg` -sch, `3sg` -t (∅ after a past or a subjunctive, the old
+  preterite's, and in the modals: er konn), `1pl` and `3pl` -n, `2pl` -ts. The command is a lexeme of its own,
+  `imp.sg` ∅ and `imp.pl` -ts (it brings the person itself). `inf` -n. `ptcp` is a circumfix: g- … -t, g- … -n after
+  a strong verb, -n alone after a modal (its infinitive); the g- is the allomorph's `prefix` (the engine's, below),
+  and the rewrites drop it before b d g k p t z and ver- as they did.
+- **Nouns and names**: `sg` ∅ (none after Leit: an allomorph that is `none`, so its singular cannot be made), `pl` by
+  class (-er, -n, ∅; a noun of no class has no allomorph, so no plural the rules give, as before). The cases are
+  zeros, `nom`, `acc`, `dat` (Weiß 44–48: the noun marks no case, the article does), merged after the number on
+  nouns, names, adjectives and articles, and onto pronouns, whose listed forms hold them (mi, mir, Eana).
+- **Adjectives and articles**: their gender and number are a lexeme (the owner, ADR 0158 §1: an adjective is
+  underspecified for gender): `ms` (-er for the subject and -n otherwise on an adjective; -n for him and to him on
+  a, koan, mei; ∅ on an article for the subject), `fs` (-e on an adjective; ∅ on a, koan, mei), `ns` (-s on an
+  adjective, -es after an s-sound by the rewrite; -n to or for it on a, koan, mei), and `pl` (an article's plural, its
+  listed di and koane). der's forms are listed and hold the lexemes whose values they have (a form stored for the
+  merged word).
+- **olle** has a class of its own, `plural-det` (a determiner said only of several): `pl` is ∅ after it and `ms`
+  none, so its singular cells give nothing (the masculine's zero would have given olle).
+- **The tokens**: a converter listed the lexemes that bring each value set on 1,445 tokens (NOUN 330, AUX 276, PRON
+  273, VERB 226, DET 216, PROPN 104, ADJ 20); the compiler folds them back into the base's values, so every unit of the
+  bundle is byte-identical. The token check gives the same report as before, line for line but the affixes' own
+  (which have allomorphs only): **2,071 tokens, 1,669 given exactly, 402 by a listed or pinned form, 0 unaccounted**.
+  Every token is complete, and every token's lexemes, picked in any order, merge back as written
+  (packages/core/test/merge-order-bar.test.ts).
+- **Still choosing values** (REVIEW): what a fused token writes onto its base, a word of its own with no `on`: the
+  clitic 's (es.it, Case=Nom: geat's, gip's, isch's, regnet's, schneibt's; 23 tokens) and the article's n (der:
+  afn, mitn, with its case, gender and number; 16). A token has one base, and they are not it.
+- **What ships**: the units are byte-identical; the lexicon changed. NOUN lost its accusative and dative singular
+  cells and PROPN all its cells: a cell that only zeros stand in says nothing (core's strict paradigm, as apc's), and
+  a bar noun's case is a zero (the paradigm is its number now: Kind, Kinder). DET gained the dative feminine and the
+  three plurals: der's der and di, a's ar, koan's koane, olle's olle (a listed form that holds a lexeme which writes
+  letters elsewhere is an inflected cell). olle gained a paradigm (its plurals) and a regularised olle for the
+  masculine singular (its class passed over); Leit lost its regularised singulars. No verb's paradigm changed.
+- **Engine** (acbbcb8b, its own commit): an allomorph's `prefix` (a circumfix's part before the base), an allomorph
+  that is `none` (a defective paradigm), and `own` read by an allomorph's condition (for sk); an affix whose every
+  allomorph is chosen by its context (bar's plural) starts with no first guess. Vectors:
+  conformance/realise-allomorphs.json, on an invented language, in both harnesses.
+- **conformance/realise-bar.json** lists the lexemes so: every expected form and status is unchanged; the steps are
+  the rewrites' alone (merging a lexeme is no rule).
+
+### For the owner
+
+1. The person endings are one set for the present, sein's past and the subjunctive (3sg ∅ after a past, as the old
+   preterite had it), each tense and mood a zero; the alternative is an ending per tense (apc's perf-1sg).
+2. The command as lexemes of their own (`imp.sg` ∅, `imp.pl` -ts), not a mood zero with the person endings (2sg ∅
+   after it, -sch elsewhere).
+3. The participle as one circumfix lexeme (g- … -t), not two lexemes, one of which would bring nothing.
+4. The noun's case as zeros (the case a token chooses is its phrase's): the noun's paradigm no longer lists its
+   singular cases. Whether a noun should merge a case at all, or its tokens stop choosing one (a change to the units).
+5. `ms`, `fs`, `ns`: an adjective's and an article's gender and number as one lexeme each, the case a zero after it;
+   the alternative is a portmanteau per case (an article's an is ms + acc there).
+6. olle's class `plural-det`, and its regularised masculine singular.
+7. The clitic 's and the article's n in fused tokens still choose their values.
+
 ## Sources
 
 Moser, *Wörterbuch der Südtiroler Mundarten* (2015), by headword and appendix (Buchstaben und Lauten; Fachausdrücke:

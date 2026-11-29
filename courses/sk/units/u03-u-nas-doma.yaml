@@ -19,8 +19,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: To je byt.
-      tokens: [{surface: To, lexeme: ten, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: byt,
-          lexeme: byt, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}]
       reverse: (To je|Je to) byt
   translations:
     en: (That's|That is|This is|It's|It is) (a|the) (flat|apartment).
@@ -29,7 +28,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Tu je izba.
-      tokens: [{surface: Tu, lexeme: tu}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: izba, lexeme: izba, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Tu, lexeme: tu}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: izba, lexemes: [{lexeme: izba, base: true}, {lexeme: nom.sg}]}]
       reverse: (Tu je izba|Izba je tu)
   translations:
     en: |-
@@ -40,8 +39,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Tam je kuchyňa.
-      tokens: [{surface: Tam, lexeme: tam}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: kuchyňa, lexeme: kuchyňa, feats: {Case: Nom,
-            Number: Sing}}]
+      tokens: [{surface: Tam, lexeme: tam}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kuchyňa, lexemes: [{lexeme: kuchyňa, base: true}, {lexeme: nom.sg}]}]
       reverse: (Tam je kuchyňa|Kuchyňa je tam)
   translations:
     en: |-
@@ -52,8 +50,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kde je kúpeľňa?
-      tokens: [{surface: Kde, lexeme: kde}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: kúpeľňa, lexeme: kúpeľňa, feats: {Case: Nom,
-            Number: Sing}}]
+      tokens: [{surface: Kde, lexeme: kde}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kúpeľňa, lexemes: [{lexeme: kúpeľňa, base: true}, {lexeme: nom.sg}]}]
       reverse: Kde je kúpeľňa
   translations:
     en: (Where's|Where is) the bathroom?
@@ -62,8 +59,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kúpeľňa je tu.
-      tokens: [{surface: Kúpeľňa, lexeme: kúpeľňa, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: tu,
-          lexeme: tu}]
+      tokens: [{surface: Kúpeľňa, lexemes: [{lexeme: kúpeľňa, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}]
       reverse: (Kúpeľňa je tu|Tu je kúpeľňa)
   translations:
     en: |-
@@ -74,7 +70,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lucka je doma.
-      tokens: [{surface: Lucka, lexeme: lucka, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: doma, lexeme: doma}]
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma}]
       reverse: Lucka je doma
   translations:
     en: Lucka is [at] home.
@@ -83,8 +79,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Byt je pekný.
-      tokens: [{surface: Byt, lexeme: byt, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: pekný, lexeme: pekný,
-          feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Sing}}]
+      tokens: [{surface: Byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pekný, lexemes: [{lexeme: pekný, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}]
       reverse: Byt je pekný
   translations:
     en: The (flat|apartment) is (nice|lovely|pretty).
@@ -93,8 +88,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Izba je pekná.
-      tokens: [{surface: Izba, lexeme: izba, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: pekná, lexeme: pekný,
-          feats: {Case: Nom, Gender: Fem, Number: Sing}}]
+      tokens: [{surface: Izba, lexemes: [{lexeme: izba, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pekná, lexemes: [{lexeme: pekný, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
       reverse: Izba je pekná
   translations:
     en: The room is (nice|lovely|pretty).
@@ -103,8 +97,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kúpeľňa je malá.
-      tokens: [{surface: Kúpeľňa, lexeme: kúpeľňa, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: malá,
-          lexeme: malý, feats: {Case: Nom, Gender: Fem, Number: Sing}}]
+      tokens: [{surface: Kúpeľňa, lexemes: [{lexeme: kúpeľňa, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: malá, lexemes: [{lexeme: malý, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
       reverse: Kúpeľňa je malá
   translations:
     en: The bathroom is (small|little).
@@ -113,8 +106,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: To je veľký byt.
-      tokens: [{surface: To, lexeme: ten, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: veľký,
-          lexeme: veľký, feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Sing}}, {surface: byt, lexeme: byt, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľký, lexemes: [{lexeme: veľký, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}]
       reverse: (To je|Je to) veľký byt
   translations:
     en: (That's|That is|This is|It's|It is) a (big|large) (flat|apartment).
@@ -123,8 +115,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kuchyňa je nová.
-      tokens: [{surface: Kuchyňa, lexeme: kuchyňa, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: nová,
-          lexeme: nový, feats: {Case: Nom, Gender: Fem, Number: Sing}}]
+      tokens: [{surface: Kuchyňa, lexemes: [{lexeme: kuchyňa, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nová, lexemes: [{lexeme: nový, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
       reverse: Kuchyňa je nová
   translations:
     en: The kitchen is new.
@@ -133,8 +124,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Dom je starý.
-      tokens: [{surface: Dom, lexeme: dom, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: starý, lexeme: starý,
-          feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Sing}}]
+      tokens: [{surface: Dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: starý, lexemes: [{lexeme: starý, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}]
       reverse: Dom je starý
   translations:
     en: The house is old.
@@ -143,8 +133,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Okno je veľké.
-      tokens: [{surface: Okno, lexeme: okno, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: veľké, lexeme: veľký,
-          feats: {Case: Nom, Gender: Neut, Number: Sing}}]
+      tokens: [{surface: Okno, lexemes: [{lexeme: okno, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľké, lexemes: [{lexeme: veľký, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}]
       reverse: Okno je veľké
   translations:
     en: The window is (big|large).
@@ -153,8 +142,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Tu je stôl a stolička.
-      tokens: [{surface: Tu, lexeme: tu}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: stôl, lexeme: stôl, feats: {Case: Nom, Number: Sing}},
-        {surface: a, lexeme: a}, {surface: stolička, lexeme: stolička, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Tu, lexeme: tu}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: stôl, lexemes: [{lexeme: stôl, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: stolička, lexemes: [{lexeme: stolička, base: true}, {lexeme: nom.sg}]}]
       reverse: Tu je stôl a stolička
   translations:
     en: |-
@@ -165,8 +153,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Posteľ je nová.
-      tokens: [{surface: Posteľ, lexeme: posteľ, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: nová,
-          lexeme: nový, feats: {Case: Nom, Gender: Fem, Number: Sing}}]
+      tokens: [{surface: Posteľ, lexemes: [{lexeme: posteľ, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nová, lexemes: [{lexeme: nový, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
       reverse: Posteľ je nová
   translations:
     en: The bed is new.
@@ -175,8 +162,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lampa je malá.
-      tokens: [{surface: Lampa, lexeme: lampa, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: malá, lexeme: malý,
-          feats: {Case: Nom, Gender: Fem, Number: Sing}}]
+      tokens: [{surface: Lampa, lexemes: [{lexeme: lampa, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: malá, lexemes: [{lexeme: malý, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
       reverse: Lampa je malá
   translations:
     en: The lamp is (small|little).
@@ -185,8 +171,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: To je pekné kreslo.
-      tokens: [{surface: To, lexeme: ten, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: pekné,
-          lexeme: pekný, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: kreslo, lexeme: kreslo, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pekné, lexemes: [{lexeme: pekný, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: kreslo, lexemes: [{lexeme: kreslo, base: true}, {lexeme: nom.sg}]}]
       reverse: (To je|Je to) pekné kreslo
   translations:
     en: (That's|That is|This is|It's|It is) a (nice|lovely|pretty) armchair.
@@ -195,8 +180,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Gauč je veľký a pekný.
-      tokens: [{surface: Gauč, lexeme: gauč, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: veľký, lexeme: veľký,
-          feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Sing}}, {surface: a, lexeme: a}, {surface: pekný, lexeme: pekný, feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Sing}}]
+      tokens: [{surface: Gauč, lexemes: [{lexeme: gauč, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľký, lexemes: [{lexeme: veľký, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: pekný, lexemes: [{lexeme: pekný, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}]
       reverse: Gauč je veľký a pekný
   translations:
     en: The (sofa|couch) is (big|large) and (nice|lovely|pretty).
@@ -205,8 +189,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: To je môj byt.
-      tokens: [{surface: To, lexeme: ten, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: môj,
-          lexeme: môj, feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Sing}}, {surface: byt, lexeme: byt, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: môj, lexemes: [{lexeme: môj, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}]
       reverse: (To je|Je to) môj byt
   translations:
     en: (That's|That is|This is|It's|It is) my (flat|apartment).
@@ -215,8 +198,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Moja izba je malá.
-      tokens: [{surface: Moja, lexeme: môj, feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: izba, lexeme: izba, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind,
-            Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: malá, lexeme: malý, feats: {Case: Nom, Gender: Fem, Number: Sing}}]
+      tokens: [{surface: Moja, lexemes: [{lexeme: môj, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: izba, lexemes: [{lexeme: izba, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: malá, lexemes: [{lexeme: malý, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
       reverse: Moja izba je malá
   translations:
     en: My room is (small|little).
@@ -225,8 +207,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Je to tvoja kuchyňa?
-      tokens: [{surface: Je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: to, lexeme: ten, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: tvoja,
-          lexeme: tvoj, feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: kuchyňa, lexeme: kuchyňa, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: tvoja, lexemes: [{lexeme: tvoj, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: kuchyňa, lexemes: [{lexeme: kuchyňa, base: true}, {lexeme: nom.sg}]}]
       reverse: (Je to|To je) (tvoja|vaša) kuchyňa
   translations:
     en: Is (that|this|it) your kitchen?
@@ -235,8 +216,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: To je náš dom.
-      tokens: [{surface: To, lexeme: ten, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: náš,
-          lexeme: náš, feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Sing}}, {surface: dom, lexeme: dom, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: náš, lexemes: [{lexeme: náš, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}]
       reverse: (To je|Je to) náš dom
   translations:
     en: (That's|That is|This is|It's|It is) our house.
@@ -245,8 +225,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Váš byt je veľmi pekný.
-      tokens: [{surface: Váš, lexeme: váš, feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Sing}}, {surface: byt, lexeme: byt, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {
-            Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: veľmi, lexeme: veľmi}, {surface: pekný, lexeme: pekný, feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Sing}}]
+      tokens: [{surface: Váš, lexemes: [{lexeme: váš, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľmi, lexeme: veľmi}, {surface: pekný, lexemes: [{lexeme: pekný, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}]
       reverse: (Váš|Tvoj) byt je veľmi pekný
   translations:
     en: Your (flat|apartment) is very (nice|lovely|pretty).
@@ -255,8 +234,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Moje kreslo je staré.
-      tokens: [{surface: Moje, lexeme: môj, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: kreslo, lexeme: kreslo, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind,
-            Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: staré, lexeme: starý, feats: {Case: Nom, Gender: Neut, Number: Sing}}]
+      tokens: [{surface: Moje, lexemes: [{lexeme: môj, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: kreslo, lexemes: [{lexeme: kreslo, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: staré, lexemes: [{lexeme: starý, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}]
       reverse: Moje kreslo je staré
   translations:
     en: My armchair is old.
@@ -265,8 +243,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: To je jeho izba.
-      tokens: [{surface: To, lexeme: ten, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: jeho,
-          lexeme: jeho.poss}, {surface: izba, lexeme: izba, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jeho, lexeme: jeho.poss}, {surface: izba, lexemes: [{lexeme: izba, base: true}, {lexeme: nom.sg}]}]
       reverse: (To je|Je to) jeho izba
   translations:
     en: (That's|That is|This is|It's|It is) his room.
@@ -275,8 +252,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Jej posteľ je nová.
-      tokens: [{surface: Jej, lexeme: jej.poss}, {surface: posteľ, lexeme: posteľ, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres,
-            VerbForm: Fin}}, {surface: nová, lexeme: nový, feats: {Case: Nom, Gender: Fem, Number: Sing}}]
+      tokens: [{surface: Jej, lexeme: jej.poss}, {surface: posteľ, lexemes: [{lexeme: posteľ, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nová, lexemes: [{lexeme: nový, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
       reverse: Jej posteľ je nová
   translations:
     en: Her bed is new.
@@ -285,8 +261,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: To je ich dom.
-      tokens: [{surface: To, lexeme: ten, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: ich,
-          lexeme: ich.poss}, {surface: dom, lexeme: dom, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ich, lexeme: ich.poss}, {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}]
       reverse: (To je|Je to) ich dom
   translations:
     en: (That's|That is|This is|It's|It is) their house.
@@ -295,8 +270,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čí je to stôl?
-      tokens: [{surface: Čí, lexeme: čí, feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}},
-        {surface: to, lexeme: ten, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: stôl, lexeme: stôl, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Čí, lexemes: [{lexeme: čí, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: stôl, lexemes: [{lexeme: stôl, base: true}, {lexeme: nom.sg}]}]
       reverse: Čí (je to stôl|stôl je to)
   translations:
     en: Whose table is (that|this|it)?
@@ -305,8 +279,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čia je to lampa?
-      tokens: [{surface: Čia, lexeme: čí, feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: to,
-          lexeme: ten, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: lampa, lexeme: lampa, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Čia, lexemes: [{lexeme: čí, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: lampa, lexemes: [{lexeme: lampa, base: true}, {lexeme: nom.sg}]}]
       reverse: Čia (je to lampa|lampa je to)
   translations:
     en: Whose lamp is (that|this|it)?
@@ -315,8 +288,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: To je jej lampa.
-      tokens: [{surface: To, lexeme: ten, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: jej,
-          lexeme: jej.poss}, {surface: lampa, lexeme: lampa, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jej, lexeme: jej.poss}, {surface: lampa, lexemes: [{lexeme: lampa, base: true}, {lexeme: nom.sg}]}]
       reverse: (To je|Je to) jej lampa
   translations:
     en: (That's|That is|This is|It's|It is) her lamp.
@@ -325,8 +297,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Aký je tvoj byt?
-      tokens: [{surface: Aký, lexeme: aký, feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}},
-        {surface: tvoj, lexeme: tvoj, feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Sing}}, {surface: byt, lexeme: byt, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Aký, lexemes: [{lexeme: aký, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tvoj, lexemes: [{lexeme: tvoj, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}]
       reverse: Aký je (tvoj|váš) byt
   translations:
     en: (What's|What is) your (flat|apartment) like?
@@ -335,8 +306,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Je krásny a útulný.
-      tokens: [{surface: Je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: krásny, lexeme: krásny, feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Sing}},
-        {surface: a, lexeme: a}, {surface: útulný, lexeme: útulný, feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Sing}}]
+      tokens: [{surface: Je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: krásny, lexemes: [{lexeme: krásny, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: útulný, lexemes: [{lexeme: útulný, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}]
       reverse: Je krásny a útulný
   translations:
     en: (It's|It is) beautiful and (cosy|cozy).
@@ -345,8 +315,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ktorá izba je tvoja?
-      tokens: [{surface: Ktorá, lexeme: ktorý, feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: izba, lexeme: izba, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind,
-            Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: tvoja, lexeme: tvoj, feats: {Case: Nom, Gender: Fem, Number: Sing}}]
+      tokens: [{surface: Ktorá, lexemes: [{lexeme: ktorý, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: izba, lexemes: [{lexeme: izba, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tvoja, lexemes: [{lexeme: tvoj, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
       reverse: Ktorá izba je (tvoja|vaša)
   translations:
     en: Which room is yours?
@@ -355,7 +324,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Tá malá.
-      tokens: [{surface: Tá, lexeme: ten, feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: malá, lexeme: malý, feats: {Case: Nom, Gender: Fem, Number: Sing}}]
+      tokens: [{surface: Tá, lexemes: [{lexeme: ten, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: malá, lexemes: [{lexeme: malý, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
       reverse: Tá malá
   translations:
     en: |-
@@ -366,8 +335,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kuchyňa je veľká a svetlá.
-      tokens: [{surface: Kuchyňa, lexeme: kuchyňa, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: veľká,
-          lexeme: veľký, feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: a, lexeme: a}, {surface: svetlá, lexeme: svetlý, feats: {Case: Nom, Gender: Fem, Number: Sing}}]
+      tokens: [{surface: Kuchyňa, lexemes: [{lexeme: kuchyňa, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľká, lexemes: [{lexeme: veľký, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: svetlá, lexemes: [{lexeme: svetlý, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
       reverse: Kuchyňa je veľká a svetlá
   translations:
     en: The kitchen is (big|large) and (bright|light).
@@ -376,8 +344,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Izba je malá, ale útulná.
-      tokens: [{surface: Izba, lexeme: izba, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: malá, lexeme: malý,
-          feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: ale, lexeme: ale}, {surface: útulná, lexeme: útulný, feats: {Case: Nom, Gender: Fem, Number: Sing}}]
+      tokens: [{surface: Izba, lexemes: [{lexeme: izba, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: malá, lexemes: [{lexeme: malý, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: ale, lexeme: ale}, {surface: útulná, lexemes: [{lexeme: útulný, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
       reverse: Izba je malá ale útulná
   translations:
     en: The room is (small|little) but (cosy|cozy).
@@ -405,9 +372,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ahoj, Lucka! To je tvoj byt?
-          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Lucka, lexeme: lucka, feats: {Case: Nom, Number: Sing}}, {surface: To, lexeme: ten, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: je,
-              lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: tvoj, lexeme: tvoj, feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Sing}}, {surface: byt,
-              lexeme: byt, feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tvoj, lexemes: [{lexeme: tvoj, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: Hi, Lucka! Is this your flat?
   - line:
@@ -415,8 +380,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Áno, to je náš byt.
-          tokens: [{surface: Áno, lexeme: áno}, {surface: to, lexeme: ten, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres,
-                VerbForm: Fin}}, {surface: náš, lexeme: náš, feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Sing}}, {surface: byt, lexeme: byt, feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: Áno, lexeme: áno}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: náš, lexemes: [{lexeme: náš, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: Yes, this is our flat.
   - line:
@@ -424,8 +388,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Je veľmi pekný.
-          tokens: [{surface: Je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: veľmi, lexeme: veľmi}, {surface: pekný, lexeme: pekný, feats: {Animacy: Inan,
-                Case: Nom, Gender: Masc, Number: Sing}}]
+          tokens: [{surface: Je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľmi, lexeme: veľmi}, {surface: pekný, lexemes: [{lexeme: pekný, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}]
       translations:
         en: It's very nice.
   - line:
@@ -433,9 +396,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ďakujem. Tu je kuchyňa a tam je kúpeľňa.
-          tokens: [{surface: Ďakujem, lexeme: ďakovať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: Tu, lexeme: tu}, {surface: je, lexeme: byť, feats: {Mood: Ind,
-                Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: kuchyňa, lexeme: kuchyňa, feats: {Case: Nom, Number: Sing}}, {surface: a, lexeme: a}, {surface: tam, lexeme: tam}, {surface: je,
-              lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: kúpeľňa, lexeme: kúpeľňa, feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: Ďakujem, lexemes: [{lexeme: ďakovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Tu, lexeme: tu}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kuchyňa, lexemes: [{lexeme: kuchyňa, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: tam, lexeme: tam}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kúpeľňa, lexemes: [{lexeme: kúpeľňa, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: Thank you. Here's the kitchen, and there's the bathroom.
   - line:
@@ -443,8 +404,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Kuchyňa je veľká a svetlá.
-          tokens: [{surface: Kuchyňa, lexeme: kuchyňa, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: veľká,
-              lexeme: veľký, feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: a, lexeme: a}, {surface: svetlá, lexeme: svetlý, feats: {Case: Nom, Gender: Fem, Number: Sing}}]
+          tokens: [{surface: Kuchyňa, lexemes: [{lexeme: kuchyňa, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľká, lexemes: [{lexeme: veľký, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: svetlá, lexemes: [{lexeme: svetlý, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
       translations:
         en: The kitchen is big and bright.
   - choose:
@@ -460,8 +420,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: A ktorá izba je tvoja?
-          tokens: [{surface: A, lexeme: a}, {surface: ktorá, lexeme: ktorý, feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: izba, lexeme: izba, feats: {Case: Nom, Number: Sing}}, {surface: je,
-              lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: tvoja, lexeme: tvoj, feats: {Case: Nom, Gender: Fem, Number: Sing}}]
+          tokens: [{surface: A, lexeme: a}, {surface: ktorá, lexemes: [{lexeme: ktorý, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: izba, lexemes: [{lexeme: izba, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tvoja, lexemes: [{lexeme: tvoj, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
       translations:
         en: And which room is yours?
   - line:
@@ -470,9 +429,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Moja izba je malá, ale útulná.
-          tokens: [{surface: Moja, lexeme: môj, feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: izba, lexeme: izba, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind,
-                Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: malá, lexeme: malý, feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: ale, lexeme: ale}, {surface: útulná, lexeme: útulný,
-              feats: {Case: Nom, Gender: Fem, Number: Sing}}]
+          tokens: [{surface: Moja, lexemes: [{lexeme: môj, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: izba, lexemes: [{lexeme: izba, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: malá, lexemes: [{lexeme: malý, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: ale, lexeme: ale}, {surface: útulná, lexemes: [{lexeme: útulný, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
       translations:
         en: My room is small but cosy.
   - line:
@@ -480,9 +437,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ahoj, Dominik! Moja izba je veľká.
-          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Dominik, lexeme: dominik, feats: {Case: Nom, Number: Sing}}, {surface: Moja, lexeme: môj, feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: izba,
-              lexeme: izba, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: veľká, lexeme: veľký, feats: {
-                Case: Nom, Gender: Fem, Number: Sing}}]
+          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: Moja, lexemes: [{lexeme: môj, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: izba, lexemes: [{lexeme: izba, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľká, lexemes: [{lexeme: veľký, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
       translations:
         en: Hi, Dominik! My room is big.
   - line:
@@ -495,9 +450,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: To je moja posteľ. Je nová.
-          tokens: [{surface: To, lexeme: ten, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: moja,
-              lexeme: môj, feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: posteľ, lexeme: posteľ, feats: {Case: Nom, Number: Sing}}, {surface: Je, lexeme: byť, feats: {Mood: Ind, Number: Sing,
-                Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: nová, lexeme: nový, feats: {Case: Nom, Gender: Fem, Number: Sing}}]
+          tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: moja, lexemes: [{lexeme: môj, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: posteľ, lexemes: [{lexeme: posteľ, base: true}, {lexeme: nom.sg}]}, {surface: Je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nová, lexemes: [{lexeme: nový, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
       translations:
         en: This is my bed. It's new.
   - choose:
@@ -513,7 +466,6 @@ stories:
       forms:
         sk-Latn/standard:
           text: Váš byt je krásny!
-          tokens: [{surface: Váš, lexeme: váš, feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Sing}}, {surface: byt, lexeme: byt, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {
-                Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: krásny, lexeme: krásny, feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Sing}}]
+          tokens: [{surface: Váš, lexemes: [{lexeme: váš, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: krásny, lexemes: [{lexeme: krásny, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}]
       translations:
         en: Your flat is beautiful!

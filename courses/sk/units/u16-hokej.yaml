@@ -17,8 +17,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Dominik hrá hokej.
-      tokens: [{surface: Dominik, lexeme: dominik, feats: {Case: Nom, Number: Sing}}, {surface: hrá, lexeme: hrať, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: hokej,
-          lexeme: hokej, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: hrá, lexemes: [{lexeme: hrať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: hokej, lexemes: [{lexeme: hokej, base: true}, {lexeme: acc.sg}]}]
       reverse: Dominik hrá hokej
   translations:
     en: Dominik plays (hockey|ice hockey).
@@ -27,8 +26,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vo štvrtok hrá s kamarátmi.
-      tokens: [{surface: Vo, lexeme: v}, {surface: štvrtok, lexeme: štvrtok, feats: {Case: Acc, Number: Sing}}, {surface: hrá, lexeme: hrať, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}},
-        {surface: s, lexeme: s}, {surface: kamarátmi, lexeme: kamarát, feats: {Case: Ins, Number: Plur}}]
+      tokens: [{surface: Vo, lexeme: v}, {surface: štvrtok, lexemes: [{lexeme: štvrtok, base: true}, {lexeme: acc.sg}]}, {surface: hrá, lexemes: [{lexeme: hrať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: s, lexeme: s}, {surface: kamarátmi, lexemes: [{lexeme: kamarát, base: true}, {lexeme: ins.pl}]}]
       reverse: (Vo štvrtok hrá s kamarátmi|S kamarátmi hrá vo štvrtok)
   translations:
     en: '[On] Thursday(s|) he plays with (his |)friends.'
@@ -37,7 +35,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Dnes je zápas.
-      tokens: [{surface: Dnes, lexeme: dnes}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: zápas, lexeme: zápas, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Dnes, lexeme: dnes}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: zápas, lexemes: [{lexeme: zápas, base: true}, {lexeme: nom.sg}]}]
       reverse: (Dnes je zápas|Zápas je dnes)
   translations:
     en: |-
@@ -48,8 +46,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Náš tím dal gól!
-      tokens: [{surface: Náš, lexeme: náš, feats: {Animacy: Inan, Case: Acc, Gender: Masc, Number: Sing}}, {surface: tím, lexeme: tím, feats: {Case: Acc, Number: Sing}}, {surface: dal, lexeme: dať, feats: {
-            Gender: Masc, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: gól, lexeme: gól, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Náš, lexemes: [{lexeme: náš, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: acc.sg}]}, {surface: tím, lexemes: [{lexeme: tím, base: true}, {lexeme: acc.sg}]}, {surface: dal, lexemes: [{lexeme: dať, base: true}, {lexeme: pst.m}]}, {surface: gól, lexemes: [{lexeme: gól, base: true}, {lexeme: acc.sg}]}]
       reverse: Náš tím dal gól
   translations:
     en: Our team scored (a goal|)!
@@ -58,8 +55,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Samko chce hrať hokej.
-      tokens: [{surface: Samko, lexeme: samko, feats: {Case: Nom, Number: Sing}}, {surface: chce, lexeme: chcieť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: hrať,
-          lexeme: hrať, feats: {VerbForm: Inf}}, {surface: hokej, lexeme: hokej, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: chce, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: hrať, lexemes: [{lexeme: hrať, base: true}, {lexeme: inf}]}, {surface: hokej, lexemes: [{lexeme: hokej, base: true}, {lexeme: acc.sg}]}]
       reverse: Samko chce hrať hokej
   translations:
     en: Samko wants to play (hockey|ice hockey).
@@ -68,7 +64,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Fandíme Slovensku.
-      tokens: [{surface: Fandíme, lexeme: fandiť, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: Slovensku, lexeme: slovensko, feats: {Case: Dat, Number: Sing}}]
+      tokens: [{surface: Fandíme, lexemes: [{lexeme: fandiť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: Slovensku, lexemes: [{lexeme: slovensko, base: true}, {lexeme: dat.sg}]}]
       reverse: (Fandíme|My fandíme) Slovensku
   translations:
     en: |-
@@ -79,7 +75,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Slovensko vyhralo!
-      tokens: [{surface: Slovensko, lexeme: slovensko, feats: {Case: Nom, Number: Sing}}, {surface: vyhralo, lexeme: vyhrať, feats: {Gender: Neut, Number: Sing, Tense: Past, VerbForm: Part}}]
+      tokens: [{surface: Slovensko, lexemes: [{lexeme: slovensko, base: true}, {lexeme: nom.sg}]}, {surface: vyhralo, lexemes: [{lexeme: vyhrať, base: true}, {lexeme: pst.n}]}]
       reverse: Slovensko vyhralo
   translations:
     en: |-
@@ -90,8 +86,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Náš tím prehral.
-      tokens: [{surface: Náš, lexeme: náš, feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Sing}}, {surface: tím, lexeme: tím, feats: {Case: Nom, Number: Sing}}, {surface: prehral, lexeme: prehrať,
-          feats: {Gender: Masc, Number: Sing, Tense: Past, VerbForm: Part}}]
+      tokens: [{surface: Náš, lexemes: [{lexeme: náš, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: tím, lexemes: [{lexeme: tím, base: true}, {lexeme: nom.sg}]}, {surface: prehral, lexemes: [{lexeme: prehrať, base: true}, {lexeme: pst.m}]}]
       reverse: Náš tím prehral
   translations:
     en: Our team lost.
@@ -100,8 +95,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Včera sme prehrali.
-      tokens: [{surface: Včera, lexeme: včera}, {surface: sme, lexeme: byť, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: prehrali, lexeme: prehrať, feats: {Number: Plur,
-            Tense: Past, VerbForm: Part}}]
+      tokens: [{surface: Včera, lexeme: včera}, {surface: sme, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: prehrali, lexemes: [{lexeme: prehrať, base: true}, {lexeme: pst.pl}]}]
       reverse: (Včera sme prehrali|Prehrali sme včera|My sme včera prehrali)
   translations:
     en: |-
@@ -112,8 +106,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Samko má nové korčule.
-      tokens: [{surface: Samko, lexeme: samko, feats: {Case: Nom, Number: Sing}}, {surface: má, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: nové, lexeme: nový,
-          feats: {Case: Acc, Gender: Fem, Number: Plur}}, {surface: korčule, lexeme: korčule, feats: {Case: Acc, Number: Plur}}]
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nové, lexemes: [{lexeme: nový, base: true}, {lexeme: fem}, {lexeme: acc.pl}]}, {surface: korčule, lexemes: [{lexeme: korčule, base: true}, {lexeme: acc.pl}]}]
       reverse: Samko má nové korčule
   translations:
     en: Samko has new skates.
@@ -122,8 +115,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Na štadióne je veľa ľudí.
-      tokens: [{surface: Na, lexeme: na}, {surface: štadióne, lexeme: štadión, feats: {Case: Loc, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}},
-        {surface: veľa, lexeme: veľa}, {surface: ľudí, lexeme: človek, feats: {Case: Gen, Number: Plur}}]
+      tokens: [{surface: Na, lexeme: na}, {surface: štadióne, lexemes: [{lexeme: štadión, base: true}, {lexeme: loc.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľa, lexeme: veľa}, {surface: ľudí, lexemes: [{lexeme: človek, base: true}, {lexeme: gen.pl}]}]
       reverse: Na štadióne je veľa ľudí
   translations:
     en: (There are|There're) (many|a lot of|lots of) people at the (stadium|rink).
@@ -132,8 +124,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Slovensko bolo majstrom sveta.
-      tokens: [{surface: Slovensko, lexeme: slovensko, feats: {Case: Nom, Number: Sing}}, {surface: bolo, lexeme: byť, feats: {Gender: Neut, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: majstrom,
-          lexeme: majster, feats: {Case: Ins, Number: Sing}}, {surface: sveta, lexeme: svet, feats: {Case: Gen, Number: Sing}}]
+      tokens: [{surface: Slovensko, lexemes: [{lexeme: slovensko, base: true}, {lexeme: nom.sg}]}, {surface: bolo, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.n}]}, {surface: majstrom, lexemes: [{lexeme: majster, base: true}, {lexeme: ins.sg}]}, {surface: sveta, lexemes: [{lexeme: svet, base: true}, {lexeme: gen.sg}]}]
       reverse: Slovensko bolo majstrom sveta
   translations:
     en: |-
@@ -144,8 +135,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: To je pre mňa?
-      tokens: [{surface: To, lexeme: ten, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: pre,
-          lexeme: pre}, {surface: mňa, lexeme: ja, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pre, lexeme: pre}, {surface: mňa, lexeme: ja, feats: {Case: Acc, Number: Sing}}]
       reverse: (To je pre mňa|Je to pre mňa)
   translations:
     en: Is (that|this|it) for me?
@@ -154,8 +144,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Bez teba nejdem.
-      tokens: [{surface: Bez, lexeme: bez}, {surface: teba, lexeme: ty, feats: {Case: Gen, Number: Sing}}, {surface: nejdem, lexeme: ísť, feats: {Mood: Ind, Number: Sing, Person: '1', Polarity: Neg, Tense: Pres,
-            VerbForm: Fin}}]
+      tokens: [{surface: Bez, lexeme: bez}, {surface: teba, lexeme: ty, feats: {Case: Gen, Number: Sing}}, {surface: nejdem, lexemes: [{lexeme: neg}, {lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: (Bez teba nejdem|Nejdem bez teba)
   translations:
     en: (I'm not going|I won't go|I will not go) without you.
@@ -164,8 +153,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Hovoríme o ňom.
-      tokens: [{surface: Hovoríme, lexeme: hovoriť, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: o, lexeme: o}, {surface: ňom, lexeme: 'on', feats: {Animacy: Anim,
-            Case: Loc, Gender: Masc, Number: Sing}}]
+      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: o, lexeme: o}, {surface: ňom, lexeme: 'on', feats: {Animacy: Anim, Case: Loc, Gender: Masc, Number: Sing}}]
       reverse: (Hovoríme|My hovoríme) o ňom
   translations:
     en: (We're|We are) talking about him.
@@ -174,8 +162,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Idem k nej.
-      tokens: [{surface: Idem, lexeme: ísť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: k, lexeme: k}, {surface: nej, lexeme: ona, feats: {Case: Dat, Gender: Fem,
-            Number: Sing}}]
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: nej, lexeme: ona, feats: {Case: Dat, Gender: Fem, Number: Sing}}]
       reverse: (Idem|Ja idem) k nej
   translations:
     en: (I'm|I am) going to (see her|her place).
@@ -184,8 +171,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Som u neho.
-      tokens: [{surface: Som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: u, lexeme: u}, {surface: neho, lexeme: 'on', feats: {Animacy: Anim, Case: Gen,
-            Gender: Masc, Number: Sing}}]
+      tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: u, lexeme: u}, {surface: neho, lexeme: 'on', feats: {Animacy: Anim, Case: Gen, Gender: Masc, Number: Sing}}]
       reverse: (Som|Ja som) u neho
   translations:
     en: (I'm|I am) at his place.
@@ -194,7 +180,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ideš s nami?
-      tokens: [{surface: Ideš, lexeme: ísť, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: s, lexeme: s}, {surface: nami, lexeme: my, feats: {Case: Ins, Number: Plur}}]
+      tokens: [{surface: Ideš, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: s, lexeme: s}, {surface: nami, lexeme: my, feats: {Case: Ins, Number: Plur}}]
       reverse: (Ideš|Idete) s nami
   translations:
     en: Are you (coming|going) with us?
@@ -205,8 +191,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Dal som ti ho.
-      tokens: [{surface: Dal, lexeme: dať, feats: {Gender: Masc, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}},
-        {surface: ti, lexeme: ty, feats: {Case: Dat, Number: Sing}}, {surface: ho, lexeme: 'on', feats: {Animacy: Inan, Case: Acc, Gender: Masc, Number: Sing}}]
+      tokens: [{surface: Dal, lexemes: [{lexeme: dať, base: true}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ti, lexeme: ty, feats: {Case: Dat, Number: Sing}}, {surface: ho, lexeme: 'on', feats: {Animacy: Inan, Case: Acc, Gender: Masc, Number: Sing}}]
       reverse: (Dal som ti ho|Ja som ti ho dal)
   translations:
     en: I gave it to you.
@@ -215,7 +200,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidíš ho?
-      tokens: [{surface: Vidíš, lexeme: vidieť, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: ho, lexeme: 'on', feats: {Animacy: Anim, Case: Acc, Gender: Masc, Number: Sing}}]
+      tokens: [{surface: Vidíš, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: ho, lexeme: 'on', feats: {Animacy: Anim, Case: Acc, Gender: Masc, Number: Sing}}]
       reverse: (Vidíš|Vidíte) ho
   translations:
     en: (Do you see|Can you see) him?
@@ -226,8 +211,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Mám ťa rád.
-      tokens: [{surface: Mám, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: ťa, lexeme: ty, feats: {Case: Acc, Number: Sing}}, {surface: rád, lexeme: rád,
-          feats: {Animacy: Anim, Case: Nom, Gender: Masc, Number: Sing}}]
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ťa, lexeme: ty, feats: {Case: Acc, Number: Sing}}, {surface: rád, lexemes: [{lexeme: rád, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}]
       reverse: (Mám ťa rád|Ja ťa mám rád)
   translations:
     en: |-
@@ -240,8 +224,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Mám ťa rada.
-      tokens: [{surface: Mám, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: ťa, lexeme: ty, feats: {Case: Acc, Number: Sing}}, {surface: rada, lexeme: rád,
-          feats: {Case: Nom, Gender: Fem, Number: Sing}}]
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ťa, lexeme: ty, feats: {Case: Acc, Number: Sing}}, {surface: rada, lexemes: [{lexeme: rád, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
       reverse: (Mám ťa rada|Ja ťa mám rada)
   translations:
     en: |-
@@ -252,7 +235,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Poznáš ju?
-      tokens: [{surface: Poznáš, lexeme: poznať, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: ju, lexeme: ona, feats: {Case: Acc, Gender: Fem, Number: Sing}}]
+      tokens: [{surface: Poznáš, lexemes: [{lexeme: poznať, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: ju, lexeme: ona, feats: {Case: Acc, Gender: Fem, Number: Sing}}]
       reverse: (Poznáš|Poznáte) ju
   translations:
     en: Do you know her?
@@ -261,8 +244,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Nepoznám ich.
-      tokens: [{surface: Nepoznám, lexeme: poznať, feats: {Mood: Ind, Number: Sing, Person: '1', Polarity: Neg, Tense: Pres, VerbForm: Fin}}, {surface: ich, lexeme: 'on', feats: {Animacy: Anim, Case: Acc,
-            Gender: Masc, Number: Plur}}]
+      tokens: [{surface: Nepoznám, lexemes: [{lexeme: neg}, {lexeme: poznať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ich, lexeme: 'on', feats: {Animacy: Anim, Case: Acc, Gender: Masc, Number: Plur}}]
       reverse: (Nepoznám ich|Ja ich nepoznám)
   translations:
     en: I (don't|do not) know them.
@@ -290,8 +272,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Dominik, ideš na zápas?
-          tokens: [{surface: Dominik, lexeme: dominik, feats: {Case: Nom, Number: Sing}}, {surface: ideš, lexeme: ísť, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: na,
-              lexeme: na}, {surface: zápas, lexeme: zápas, feats: {Case: Acc, Number: Sing}}]
+          tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: ideš, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: na, lexeme: na}, {surface: zápas, lexemes: [{lexeme: zápas, base: true}, {lexeme: acc.sg}]}]
       translations:
         en: Dominik, are you going to the match?
   - line:
@@ -299,8 +280,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Áno. Ideš s nami?
-          tokens: [{surface: Áno, lexeme: áno}, {surface: Ideš, lexeme: ísť, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: s, lexeme: s}, {surface: nami, lexeme: my,
-              feats: {Case: Ins, Number: Plur}}]
+          tokens: [{surface: Áno, lexeme: áno}, {surface: Ideš, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: s, lexeme: s}, {surface: nami, lexeme: my, feats: {Case: Ins, Number: Plur}}]
       translations:
         en: Yes. Are you coming with us?
   - line:
@@ -308,8 +288,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Áno! Mám nové korčule.
-          tokens: [{surface: Áno, lexeme: áno}, {surface: Mám, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: nové, lexeme: nový, feats: {Case: Acc, Gender: Fem,
-                Number: Plur}}, {surface: korčule, lexeme: korčule, feats: {Case: Acc, Number: Plur}}]
+          tokens: [{surface: Áno, lexeme: áno}, {surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: nové, lexemes: [{lexeme: nový, base: true}, {lexeme: fem}, {lexeme: acc.pl}]}, {surface: korčule, lexemes: [{lexeme: korčule, base: true}, {lexeme: acc.pl}]}]
       translations:
         en: Yes! I have new skates.
   - line:
@@ -317,8 +296,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Samko, dnes nehráš. Dnes fandíš.
-          tokens: [{surface: Samko, lexeme: samko, feats: {Case: Nom, Number: Sing}}, {surface: dnes, lexeme: dnes}, {surface: nehráš, lexeme: hrať, feats: {Mood: Ind, Number: Sing, Person: '2', Polarity: Neg,
-                Tense: Pres, VerbForm: Fin}}, {surface: Dnes, lexeme: dnes}, {surface: fandíš, lexeme: fandiť, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
+          tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: dnes, lexeme: dnes}, {surface: nehráš, lexemes: [{lexeme: neg}, {lexeme: hrať, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: Dnes, lexeme: dnes}, {surface: fandíš, lexemes: [{lexeme: fandiť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       translations:
         en: Samko, you're not playing today. Today you're cheering.
   - choose:
@@ -334,8 +312,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Na štadióne je veľa ľudí.
-          tokens: [{surface: Na, lexeme: na}, {surface: štadióne, lexeme: štadión, feats: {Case: Loc, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres,
-                VerbForm: Fin}}, {surface: veľa, lexeme: veľa}, {surface: ľudí, lexeme: človek, feats: {Case: Gen, Number: Plur}}]
+          tokens: [{surface: Na, lexeme: na}, {surface: štadióne, lexemes: [{lexeme: štadión, base: true}, {lexeme: loc.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľa, lexeme: veľa}, {surface: ľudí, lexemes: [{lexeme: človek, base: true}, {lexeme: gen.pl}]}]
       translations:
         en: There are lots of people at the rink.
   - line:
@@ -344,8 +321,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Náš tím dal gól!
-          tokens: [{surface: Náš, lexeme: náš, feats: {Animacy: Inan, Case: Acc, Gender: Masc, Number: Sing}}, {surface: tím, lexeme: tím, feats: {Case: Acc, Number: Sing}}, {surface: dal, lexeme: dať,
-              feats: {Gender: Masc, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: gól, lexeme: gól, feats: {Case: Acc, Number: Sing}}]
+          tokens: [{surface: Náš, lexemes: [{lexeme: náš, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: acc.sg}]}, {surface: tím, lexemes: [{lexeme: tím, base: true}, {lexeme: acc.sg}]}, {surface: dal, lexemes: [{lexeme: dať, base: true}, {lexeme: pst.m}]}, {surface: gól, lexemes: [{lexeme: gól, base: true}, {lexeme: acc.sg}]}]
       translations:
         en: Our team scored!
   - line:
@@ -353,10 +329,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Vidíš ho? To je Liam, môj kamarát.
-          tokens: [{surface: Vidíš, lexeme: vidieť, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: ho, lexeme: 'on', feats: {Animacy: Anim, Case: Acc, Gender: Masc,
-                Number: Sing}}, {surface: To, lexeme: ten, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}},
-            {surface: Liam, lexeme: liam, feats: {Case: Nom, Number: Sing}}, {surface: môj, lexeme: môj, feats: {Animacy: Anim, Case: Nom, Gender: Masc, Number: Sing}}, {surface: kamarát, lexeme: kamarát,
-              feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: Vidíš, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: ho, lexeme: 'on', feats: {Animacy: Anim, Case: Acc, Gender: Masc, Number: Sing}}, {surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: môj, lexemes: [{lexeme: môj, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: kamarát, lexemes: [{lexeme: kamarát, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: Do you see him? That's Liam, my friend.
   - line:
@@ -368,8 +341,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: A vyhrali sme!
-          tokens: [{surface: A, lexeme: a}, {surface: vyhrali, lexeme: vyhrať, feats: {Number: Plur, Tense: Past, VerbForm: Part}}, {surface: sme, lexeme: byť, feats: {Mood: Ind, Number: Plur, Person: '1',
-                Tense: Pres, VerbForm: Fin}}]
+          tokens: [{surface: A, lexeme: a}, {surface: vyhrali, lexemes: [{lexeme: vyhrať, base: true}, {lexeme: pst.pl}]}, {surface: sme, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}]
       translations:
         en: And we won!
   - choose:
@@ -385,7 +357,6 @@ stories:
       forms:
         sk-Latn/standard:
           text: Samko, si dobrý kamarát.
-          tokens: [{surface: Samko, lexeme: samko, feats: {Case: Nom, Number: Sing}}, {surface: si, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: dobrý,
-              lexeme: dobrý, feats: {Animacy: Anim, Case: Nom, Gender: Masc, Number: Sing}}, {surface: kamarát, lexeme: kamarát, feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: dobrý, lexemes: [{lexeme: dobrý, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: kamarát, lexemes: [{lexeme: kamarát, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: Samko, you're a good friend.

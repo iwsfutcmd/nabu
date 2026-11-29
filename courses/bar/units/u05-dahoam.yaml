@@ -18,8 +18,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Des isch mei Haus.
-      tokens: [{surface: Des, lexeme: des}, {surface: isch, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mei, lexeme: mei, feats: {Case: Nom, Gender: Neut,
-            Number: Sing}}, {surface: Haus, lexeme: haus, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Des, lexeme: des}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mei, lexemes: [{lexeme: mei, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Haus, lexemes: [{lexeme: haus, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Des isch mei Haus
   translations:
     en: |-
@@ -30,7 +29,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: I bin dahoam.
-      tokens: [{surface: I, lexeme: i, feats: {Case: Nom}}, {surface: bin, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: dahoam, lexeme: dahoam}]
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dahoam, lexeme: dahoam}]
       reverse: I bin dahoam
   translations:
     en: (I'm|I am) (at home|home).
@@ -39,7 +38,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Bisch du dahoam?
-      tokens: [{surface: Bisch, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: du, lexeme: du, feats: {Case: Nom}}, {surface: dahoam, lexeme: dahoam}]
+      tokens: [{surface: Bisch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: dahoam, lexeme: dahoam}]
       reverse: (Bisch du|Du bisch) dahoam
   translations:
     en: Are you (at home|home)?
@@ -48,9 +47,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Di Mamme isch in der Kuchl.
-      tokens: [{surface: Di, lexeme: der, feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: Mamme, lexeme: mamme, feats: {Case: Nom, Number: Sing}}, {surface: isch, lexeme: sein, feats: {Mood: Ind,
-            Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: in, lexeme: in}, {surface: der, lexeme: der, feats: {Case: Dat, Gender: Fem, Number: Sing}}, {surface: Kuchl, lexeme: kuchl,
-          feats: {Case: Dat, Number: Sing}}]
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Mamme, lexemes: [{lexeme: mamme, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: in, lexeme: in}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: dat}]}, {surface: Kuchl, lexemes: [{lexeme: kuchl, base: true}, {lexeme: sg}, {lexeme: dat}]}]
       reverse: Di Mamme isch in der Kuchl
   translations:
     en: (Mum|Mom|Mother) is in the kitchen.
@@ -59,9 +56,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Der Tatte isch in der Stube.
-      tokens: [{surface: Der, lexeme: der, feats: {Case: Nom, Gender: Masc, Number: Sing}}, {surface: Tatte, lexeme: tatte, feats: {Case: Nom, Number: Sing}}, {surface: isch, lexeme: sein, feats: {Mood: Ind,
-            Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: in, lexeme: in}, {surface: der, lexeme: der, feats: {Case: Dat, Gender: Fem, Number: Sing}}, {surface: Stube, lexeme: stube,
-          feats: {Case: Dat, Number: Sing}}]
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Tatte, lexemes: [{lexeme: tatte, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: in, lexeme: in}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: dat}]}, {surface: Stube, lexemes: [{lexeme: stube, base: true}, {lexeme: sg}, {lexeme: dat}]}]
       reverse: Der Tatte isch in der Stube
   translations:
     en: |-
@@ -72,8 +67,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Wo isch der Gortn?
-      tokens: [{surface: Wo, lexeme: wo}, {surface: isch, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: der, lexeme: der, feats: {Case: Nom, Gender: Masc,
-            Number: Sing}}, {surface: Gortn, lexeme: gortn, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Wo, lexeme: wo}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Gortn, lexemes: [{lexeme: gortn, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Wo isch der Gortn
   translations:
     en: |-
@@ -84,8 +78,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mir hobm a groaßes Haus.
-      tokens: [{surface: Mir, lexeme: mir, feats: {Case: Nom}}, {surface: hobm, lexeme: hobm, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, feats: {
-            Case: Acc, Gender: Neut, Number: Sing}}, {surface: groaßes, lexeme: groaß, feats: {Case: Acc, Gender: Neut, Number: Sing}}, {surface: Haus, lexeme: haus, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: groaßes, lexemes: [{lexeme: groaß, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Haus, lexemes: [{lexeme: haus, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Mir hobm a groaßes Haus
   translations:
     en: |-
@@ -96,8 +89,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Wiaviel Zimmer hot dei Haus?
-      tokens: [{surface: Wiaviel, lexeme: wiaviel}, {surface: Zimmer, lexeme: zimmer, feats: {Case: Acc, Number: Plur}}, {surface: hot, lexeme: hobm, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres,
-            VerbForm: Fin}}, {surface: dei, lexeme: dei, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: Haus, lexeme: haus, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Wiaviel, lexeme: wiaviel}, {surface: Zimmer, lexemes: [{lexeme: zimmer, base: true}, {lexeme: pl}, {lexeme: acc}]}, {surface: hot, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dei, lexemes: [{lexeme: dei, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Haus, lexemes: [{lexeme: haus, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Wiaviel Zimmer hot dei Haus
   translations:
     en: |-
@@ -108,8 +100,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Es hot drei Zimmer.
-      tokens: [{surface: Es, lexeme: es.it, feats: {Case: Nom}}, {surface: hot, lexeme: hobm, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: drei, lexeme: drei}, {
-          surface: Zimmer, lexeme: zimmer, feats: {Case: Acc, Number: Plur}}]
+      tokens: [{surface: Es, lexemes: [{lexeme: es.it, base: true}, {lexeme: nom}]}, {surface: hot, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: drei, lexeme: drei}, {surface: Zimmer, lexemes: [{lexeme: zimmer, base: true}, {lexeme: pl}, {lexeme: acc}]}]
       reverse: (Es hot|'s hot) drei Zimmer
   translations:
     en: |-
@@ -120,8 +111,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Hannes isch obm.
-      tokens: [{surface: Hannes, lexeme: hannes, feats: {Case: Nom, Number: Sing}}, {surface: isch, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: obm,
-          lexeme: obm}]
+      tokens: [{surface: Hannes, lexemes: [{lexeme: hannes, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: obm, lexeme: obm}]
       reverse: (Hannes|Der Hannes) isch obm
   translations:
     en: |-
@@ -132,8 +122,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Di Kinder sein untn.
-      tokens: [{surface: Di, lexeme: der, feats: {Case: Nom, Number: Plur}}, {surface: Kinder, lexeme: kind, feats: {Case: Nom, Number: Plur}}, {surface: sein, lexeme: sein, feats: {Mood: Ind, Number: Plur,
-            Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: untn, lexeme: untn}]
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: Kinder, lexemes: [{lexeme: kind, base: true}, {lexeme: pl}, {lexeme: nom}]}, {surface: sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: untn, lexeme: untn}]
       reverse: Di Kinder sein untn
   translations:
     en: |-
@@ -144,9 +133,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: '''s Brot isch afn Tisch.'
-      tokens: [{surface: '''s', lexeme: der, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: Brot, lexeme: brot, feats: {Case: Nom, Number: Sing}}, {surface: isch, lexeme: sein, feats: {Mood: Ind,
-            Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: afn, lexemes: [{lexeme: af, surface: af, base: true}, {lexeme: der, surface: n, feats: {Case: Dat, Gender: Masc, Number: Sing}}]},
-        {surface: Tisch, lexeme: tisch, feats: {Case: Dat, Number: Sing}}]
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: afn, lexemes: [{lexeme: af, surface: af, base: true}, {lexeme: der, surface: n, feats: {Case: Dat, Gender: Masc, Number: Sing}}]}, {surface: Tisch, lexemes: [{lexeme: tisch, base: true}, {lexeme: sg}, {lexeme: dat}]}]
       reverse: '''s Brot isch afn Tisch'
   translations:
     en: The bread is on the table.
@@ -155,9 +142,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Di Milch isch a afn Tisch.
-      tokens: [{surface: Di, lexeme: der, feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: Milch, lexeme: milch, feats: {Case: Nom, Number: Sing}}, {surface: isch, lexeme: sein, feats: {Mood: Ind,
-            Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a.auch}, {surface: afn, lexemes: [{lexeme: af, surface: af, base: true}, {lexeme: der, surface: n, feats: {Case: Dat,
-                Gender: Masc, Number: Sing}}]}, {surface: Tisch, lexeme: tisch, feats: {Case: Dat, Number: Sing}}]
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Milch, lexemes: [{lexeme: milch, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a.auch}, {surface: afn, lexemes: [{lexeme: af, surface: af, base: true}, {lexeme: der, surface: n, feats: {Case: Dat, Gender: Masc, Number: Sing}}]}, {surface: Tisch, lexemes: [{lexeme: tisch, base: true}, {lexeme: sg}, {lexeme: dat}]}]
       reverse: Di Milch isch a afn Tisch
   translations:
     en: |-
@@ -168,8 +153,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mei Bett isch kloan.
-      tokens: [{surface: Mei, lexeme: mei, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: Bett, lexeme: bett, feats: {Case: Nom, Number: Sing}}, {surface: isch, lexeme: sein, feats: {Mood: Ind,
-            Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: kloan, lexeme: kloan}]
+      tokens: [{surface: Mei, lexemes: [{lexeme: mei, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Bett, lexemes: [{lexeme: bett, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kloan, lexeme: kloan}]
       reverse: Mei Bett isch kloan
   translations:
     en: My bed is small.
@@ -178,8 +162,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: '''s Fenschter isch groaß.'
-      tokens: [{surface: '''s', lexeme: der, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: Fenschter, lexeme: fenschter, feats: {Case: Nom, Number: Sing}}, {surface: isch, lexeme: sein, feats: {
-            Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: groaß, lexeme: groaß}]
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Fenschter, lexemes: [{lexeme: fenschter, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: groaß, lexeme: groaß}]
       reverse: '''s Fenschter isch groaß'
   translations:
     en: The window is big.
@@ -188,8 +171,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Wo isch dei Zimmer?
-      tokens: [{surface: Wo, lexeme: wo}, {surface: isch, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: dei, lexeme: dei, feats: {Case: Nom, Gender: Neut,
-            Number: Sing}}, {surface: Zimmer, lexeme: zimmer, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Wo, lexeme: wo}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dei, lexemes: [{lexeme: dei, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Zimmer, lexemes: [{lexeme: zimmer, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Wo isch dei Zimmer
   translations:
     en: |-
@@ -200,8 +182,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mei Zimmer isch obm.
-      tokens: [{surface: Mei, lexeme: mei, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: Zimmer, lexeme: zimmer, feats: {Case: Nom, Number: Sing}}, {surface: isch, lexeme: sein, feats: {Mood: Ind,
-            Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: obm, lexeme: obm}]
+      tokens: [{surface: Mei, lexemes: [{lexeme: mei, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Zimmer, lexemes: [{lexeme: zimmer, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: obm, lexeme: obm}]
       reverse: Mei Zimmer isch obm
   translations:
     en: My room is upstairs.
@@ -210,8 +191,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Do gip's an Gortn.
-      tokens: [{surface: Do, lexeme: do}, {surface: gip's, lexemes: [{lexeme: gebm, surface: gip, base: true, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {lexeme: es.it,
-              surface: '''s', feats: {Case: Nom}}]}, {surface: an, lexeme: a, feats: {Case: Acc, Gender: Masc, Number: Sing}}, {surface: Gortn, lexeme: gortn, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Do, lexeme: do}, {surface: gip's, lexemes: [{lexeme: gebm, surface: gip, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s', feats: {Case: Nom}}]}, {surface: an, lexemes: [{lexeme: a, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Gortn, lexemes: [{lexeme: gortn, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Do gip's an Gortn
   translations:
     en: There's a garden (here|there).
@@ -220,8 +200,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Gip's do a Kuchl?
-      tokens: [{surface: Gip's, lexemes: [{lexeme: gebm, surface: Gip, base: true, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {lexeme: es.it, surface: '''s', feats: {Case: Nom}}]},
-        {surface: do, lexeme: do}, {surface: a, lexeme: a, feats: {Case: Acc, Gender: Fem, Number: Sing}}, {surface: Kuchl, lexeme: kuchl, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Gip's, lexemes: [{lexeme: gebm, surface: Gip, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s', feats: {Case: Nom}}]}, {surface: do, lexeme: do}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Kuchl, lexemes: [{lexeme: kuchl, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Gip's do a Kuchl
   translations:
     en: Is there a kitchen (here|there)?
@@ -230,8 +209,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mei Oma hot an Hof.
-      tokens: [{surface: Mei, lexeme: mei, feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: Oma, lexeme: oma, feats: {Case: Nom, Number: Sing}}, {surface: hot, lexeme: hobm, feats: {Mood: Ind,
-            Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: an, lexeme: a, feats: {Case: Acc, Gender: Masc, Number: Sing}}, {surface: Hof, lexeme: hof, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Mei, lexemes: [{lexeme: mei, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Oma, lexemes: [{lexeme: oma, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: hot, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: an, lexemes: [{lexeme: a, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Hof, lexemes: [{lexeme: hof, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Mei Oma hot an Hof
   translations:
     en: |-
@@ -242,9 +220,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Der Hof isch afn Ritten.
-      tokens: [{surface: Der, lexeme: der, feats: {Case: Nom, Gender: Masc, Number: Sing}}, {surface: Hof, lexeme: hof, feats: {Case: Nom, Number: Sing}}, {surface: isch, lexeme: sein, feats: {Mood: Ind,
-            Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: afn, lexemes: [{lexeme: af, surface: af, base: true}, {lexeme: der, surface: n, feats: {Case: Dat, Gender: Masc, Number: Sing}}]},
-        {surface: Ritten, lexeme: ritten, feats: {Case: Dat, Number: Sing}}]
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Hof, lexemes: [{lexeme: hof, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: afn, lexemes: [{lexeme: af, surface: af, base: true}, {lexeme: der, surface: n, feats: {Case: Dat, Gender: Masc, Number: Sing}}]}, {surface: Ritten, lexemes: [{lexeme: ritten, base: true}, {lexeme: sg}, {lexeme: dat}]}]
       reverse: Der Hof isch afn Ritten
   translations:
     en: The farm is (on|up on) the Ritten.
@@ -253,10 +229,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Afn Hof gip's an Hund und a Kotz.
-      tokens: [{surface: Afn, lexemes: [{lexeme: af, surface: Af, base: true}, {lexeme: der, surface: n, feats: {Case: Dat, Gender: Masc, Number: Sing}}]}, {surface: Hof, lexeme: hof, feats: {Case: Dat,
-            Number: Sing}}, {surface: gip's, lexemes: [{lexeme: gebm, surface: gip, base: true, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {lexeme: es.it, surface: '''s',
-              feats: {Case: Nom}}]}, {surface: an, lexeme: a, feats: {Case: Acc, Gender: Masc, Number: Sing}}, {surface: Hund, lexeme: hund, feats: {Case: Acc, Number: Sing}}, {surface: und, lexeme: und},
-        {surface: a, lexeme: a, feats: {Case: Acc, Gender: Fem, Number: Sing}}, {surface: Kotz, lexeme: kotz, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Afn, lexemes: [{lexeme: af, surface: Af, base: true}, {lexeme: der, surface: n, feats: {Case: Dat, Gender: Masc, Number: Sing}}]}, {surface: Hof, lexemes: [{lexeme: hof, base: true}, {lexeme: sg}, {lexeme: dat}]}, {surface: gip's, lexemes: [{lexeme: gebm, surface: gip, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s', feats: {Case: Nom}}]}, {surface: an, lexemes: [{lexeme: a, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: und, lexeme: und}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: fs}, {lexeme: acc}]}, {surface: Kotz, lexemes: [{lexeme: kotz, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Afn Hof gip's an Hund und a Kotz
   translations:
     en: |-
@@ -267,8 +240,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mir hobm koan Hund.
-      tokens: [{surface: Mir, lexeme: mir, feats: {Case: Nom}}, {surface: hobm, lexeme: hobm, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: koan, lexeme: koan, feats: {
-            Case: Acc, Gender: Masc, Number: Sing}}, {surface: Hund, lexeme: hund, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: koan, lexemes: [{lexeme: koan, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Mir hobm koan Hund
   translations:
     en: |-
@@ -279,8 +251,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Di Kotz isch kloan.
-      tokens: [{surface: Di, lexeme: der, feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: Kotz, lexeme: kotz, feats: {Case: Nom, Number: Sing}}, {surface: isch, lexeme: sein, feats: {Mood: Ind,
-            Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: kloan, lexeme: kloan}]
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Kotz, lexemes: [{lexeme: kotz, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kloan, lexeme: kloan}]
       reverse: Di Kotz isch kloan
   translations:
     en: The cat is small.
@@ -289,8 +260,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mir wohnen in an Kondominium.
-      tokens: [{surface: Mir, lexeme: mir, feats: {Case: Nom}}, {surface: wohnen, lexeme: wohnen, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: in, lexeme: in}, {
-          surface: an, lexeme: a, feats: {Case: Dat, Gender: Neut, Number: Sing}}, {surface: Kondominium, lexeme: kondominium, feats: {Case: Dat, Number: Sing}}]
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: wohnen, lexemes: [{lexeme: wohnen, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: in, lexeme: in}, {surface: an, lexemes: [{lexeme: a, base: true}, {lexeme: ns}, {lexeme: dat}]}, {surface: Kondominium, lexemes: [{lexeme: kondominium, base: true}, {lexeme: sg}, {lexeme: dat}]}]
       reverse: Mir wohnen in an Kondominium
   translations:
     en: |-
@@ -301,8 +271,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Gib mir 's Brot, bitte.
-      tokens: [{surface: Gib, lexeme: gebm, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {surface: mir, lexeme: i, feats: {Case: Dat}}, {surface: '''s', lexeme: der, feats: {Case: Acc,
-            Gender: Neut, Number: Sing}}, {surface: Brot, lexeme: brot, feats: {Case: Acc, Number: Sing}}, {surface: bitte, lexeme: bitte}]
+      tokens: [{surface: Gib, lexemes: [{lexeme: gebm, base: true}, {lexeme: imp.sg}]}, {surface: mir, lexemes: [{lexeme: i, base: true}, {lexeme: dat}]}, {surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Brot, lexemes: [{lexeme: brot, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: bitte, lexeme: bitte}]
       reverse: Gib mir 's Brot bitte
   translations:
     en: |-
@@ -314,8 +283,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: '''s Haus isch schian.'
-      tokens: [{surface: '''s', lexeme: der, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: Haus, lexeme: haus, feats: {Case: Nom, Number: Sing}}, {surface: isch, lexeme: sein, feats: {Mood: Ind,
-            Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: schian, lexeme: schian}]
+      tokens: [{surface: '''s', lexemes: [{lexeme: der, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Haus, lexemes: [{lexeme: haus, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: schian, lexeme: schian}]
       reverse: '''s Haus isch schian'
   translations:
     en: The house is (beautiful|nice|lovely).
@@ -324,8 +292,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mir hobm a nuis Haus.
-      tokens: [{surface: Mir, lexeme: mir, feats: {Case: Nom}}, {surface: hobm, lexeme: hobm, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, feats: {
-            Case: Acc, Gender: Neut, Number: Sing}}, {surface: nuis, lexeme: nui, feats: {Case: Acc, Gender: Neut, Number: Sing}}, {surface: Haus, lexeme: haus, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: hobm, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: nuis, lexemes: [{lexeme: nui, base: true}, {lexeme: ns}, {lexeme: acc}]}, {surface: Haus, lexemes: [{lexeme: haus, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       reverse: Mir hobm a nuis Haus
   translations:
     en: |-
@@ -336,8 +303,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Des isch a schiane Kuchl.
-      tokens: [{surface: Des, lexeme: des}, {surface: isch, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, feats: {Case: Nom, Gender: Fem,
-            Number: Sing}}, {surface: schiane, lexeme: schian, feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: Kuchl, lexeme: kuchl, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Des, lexeme: des}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: schiane, lexemes: [{lexeme: schian, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Kuchl, lexemes: [{lexeme: kuchl, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Des isch a schiane Kuchl
   translations:
     en: (That's|This is) a (beautiful|nice|lovely) kitchen.
@@ -346,8 +312,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Di Stube isch olt, ober schian.
-      tokens: [{surface: Di, lexeme: der, feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: Stube, lexeme: stube, feats: {Case: Nom, Number: Sing}}, {surface: isch, lexeme: sein, feats: {Mood: Ind,
-            Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: olt, lexeme: olt}, {surface: ober, lexeme: ober}, {surface: schian, lexeme: schian}]
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Stube, lexemes: [{lexeme: stube, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: olt, lexeme: olt}, {surface: ober, lexeme: ober}, {surface: schian, lexeme: schian}]
       reverse: Di Stube isch olt ober schian
   translations:
     en: The (living room|Stube) is old, but (beautiful|nice|lovely).
@@ -356,8 +321,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Der Gortn isch schiach.
-      tokens: [{surface: Der, lexeme: der, feats: {Case: Nom, Gender: Masc, Number: Sing}}, {surface: Gortn, lexeme: gortn, feats: {Case: Nom, Number: Sing}}, {surface: isch, lexeme: sein, feats: {Mood: Ind,
-            Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: schiach, lexeme: schiach}]
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Gortn, lexemes: [{lexeme: gortn, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: schiach, lexeme: schiach}]
       reverse: Der Gortn isch schiach
   translations:
     en: The garden is ugly.
@@ -366,8 +330,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mei Zimmer isch nui.
-      tokens: [{surface: Mei, lexeme: mei, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: Zimmer, lexeme: zimmer, feats: {Case: Nom, Number: Sing}}, {surface: isch, lexeme: sein, feats: {Mood: Ind,
-            Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: nui, lexeme: nui}]
+      tokens: [{surface: Mei, lexemes: [{lexeme: mei, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Zimmer, lexemes: [{lexeme: zimmer, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nui, lexeme: nui}]
       reverse: Mei Zimmer isch nui
   translations:
     en: My room is new.
@@ -376,8 +339,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Des isch a schians Fenschter.
-      tokens: [{surface: Des, lexeme: des}, {surface: isch, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, feats: {Case: Nom, Gender: Neut,
-            Number: Sing}}, {surface: schians, lexeme: schian, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: Fenschter, lexeme: fenschter, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Des, lexeme: des}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: schians, lexemes: [{lexeme: schian, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Fenschter, lexemes: [{lexeme: fenschter, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Des isch a schians Fenschter
   translations:
     en: (That's|This is) a (beautiful|nice|lovely) window.
@@ -386,7 +348,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Huck di her!
-      tokens: [{surface: Huck, lexeme: huckn, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {surface: di, lexeme: du, feats: {Case: Acc}}, {surface: her, lexeme: her}]
+      tokens: [{surface: Huck, lexemes: [{lexeme: huckn, base: true}, {lexeme: imp.sg}]}, {surface: di, lexemes: [{lexeme: du, base: true}, {lexeme: acc}]}, {surface: her, lexeme: her}]
       reverse: Huck di her
   translations:
     en: |-
@@ -398,8 +360,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mir huckn in der Stube.
-      tokens: [{surface: Mir, lexeme: mir, feats: {Case: Nom}}, {surface: huckn, lexeme: huckn, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: in, lexeme: in}, {surface: der,
-          lexeme: der, feats: {Case: Dat, Gender: Fem, Number: Sing}}, {surface: Stube, lexeme: stube, feats: {Case: Dat, Number: Sing}}]
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: huckn, lexemes: [{lexeme: huckn, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: in, lexeme: in}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: dat}]}, {surface: Stube, lexemes: [{lexeme: stube, base: true}, {lexeme: sg}, {lexeme: dat}]}]
       reverse: Mir huckn in der Stube
   translations:
     en: (We're sitting|We sit) in the (living room|Stube).
@@ -408,7 +369,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Flori schloft.
-      tokens: [{surface: Flori, lexeme: flori, feats: {Case: Nom, Number: Sing}}, {surface: schloft, lexeme: schlofn, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Flori, lexemes: [{lexeme: flori, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: schloft, lexemes: [{lexeme: schlofn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       reverse: (Flori|Der Flori) schloft
   translations:
     en: |-
@@ -419,7 +380,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Wo schlofsch du?
-      tokens: [{surface: Wo, lexeme: wo}, {surface: schlofsch, lexeme: schlofn, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: du, lexeme: du, feats: {Case: Nom}}]
+      tokens: [{surface: Wo, lexeme: wo}, {surface: schlofsch, lexemes: [{lexeme: schlofn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}]
       reverse: Wo schlofsch du
   translations:
     en: |-
@@ -430,8 +391,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: I schlof bei der Oma.
-      tokens: [{surface: I, lexeme: i, feats: {Case: Nom}}, {surface: schlof, lexeme: schlofn, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: bei, lexeme: bei}, {
-          surface: der, lexeme: der, feats: {Case: Dat, Gender: Fem, Number: Sing}}, {surface: Oma, lexeme: oma, feats: {Case: Dat, Number: Sing}}]
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: schlof, lexemes: [{lexeme: schlofn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bei, lexeme: bei}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: dat}]}, {surface: Oma, lexemes: [{lexeme: oma, base: true}, {lexeme: sg}, {lexeme: dat}]}]
       reverse: I schlof bei der Oma
   translations:
     en: (I'm sleeping|I sleep|I'm staying) at (grandma's|my grandma's|my grandmother's).
@@ -440,7 +400,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mir gian hoam.
-      tokens: [{surface: Mir, lexeme: mir, feats: {Case: Nom}}, {surface: gian, lexeme: gian, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: hoam, lexeme: hoam}]
+      tokens: [{surface: Mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: gian, lexemes: [{lexeme: gian, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: hoam, lexeme: hoam}]
       reverse: Mir gian hoam
   translations:
     en: |-
@@ -451,7 +411,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Kimm za ins!
-      tokens: [{surface: Kimm, lexeme: kemmen, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {surface: za, lexeme: za}, {surface: ins, lexeme: mir, feats: {Case: Dat}}]
+      tokens: [{surface: Kimm, lexemes: [{lexeme: kemmen, base: true}, {lexeme: imp.sg}]}, {surface: za, lexeme: za}, {surface: ins, lexemes: [{lexeme: mir, base: true}, {lexeme: dat}]}]
       reverse: Kimm za ins
   translations:
     en: |-
@@ -463,9 +423,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Di Kotz huckt afn Tisch.
-      tokens: [{surface: Di, lexeme: der, feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: Kotz, lexeme: kotz, feats: {Case: Nom, Number: Sing}}, {surface: huckt, lexeme: huckn, feats: {Mood: Ind,
-            Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: afn, lexemes: [{lexeme: af, surface: af, base: true}, {lexeme: der, surface: n, feats: {Case: Dat, Gender: Masc, Number: Sing}}]},
-        {surface: Tisch, lexeme: tisch, feats: {Case: Dat, Number: Sing}}]
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Kotz, lexemes: [{lexeme: kotz, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: huckt, lexemes: [{lexeme: huckn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: afn, lexemes: [{lexeme: af, surface: af, base: true}, {lexeme: der, surface: n, feats: {Case: Dat, Gender: Masc, Number: Sing}}]}, {surface: Tisch, lexemes: [{lexeme: tisch, base: true}, {lexeme: sg}, {lexeme: dat}]}]
       reverse: Di Kotz huckt afn Tisch
   translations:
     en: |-
@@ -491,8 +449,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Griaß di, Giulia! Huck di her!
-          tokens: [{surface: Griaß, lexeme: griaß-di}, {surface: di, lexeme: griaß-di}, {surface: Giulia, lexeme: giulia, feats: {Case: Nom, Number: Sing}}, {surface: Huck, lexeme: huckn, feats: {Mood: Imp,
-                Number: Sing, Person: '2', VerbForm: Fin}}, {surface: di, lexeme: du, feats: {Case: Acc}}, {surface: her, lexeme: her}]
+          tokens: [{surface: Griaß, lexeme: griaß-di}, {surface: di, lexeme: griaß-di}, {surface: Giulia, lexemes: [{lexeme: giulia, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Huck, lexemes: [{lexeme: huckn, base: true}, {lexeme: imp.sg}]}, {surface: di, lexemes: [{lexeme: du, base: true}, {lexeme: acc}]}, {surface: her, lexeme: her}]
       translations:
         en: Hi, Giulia! Have a seat!
   - line:
@@ -500,8 +457,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Danke! Des isch a schiane Stube.
-          tokens: [{surface: Danke, lexeme: danke}, {surface: Des, lexeme: des}, {surface: isch, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a,
-              feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: schiane, lexeme: schian, feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: Stube, lexeme: stube, feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: Danke, lexeme: danke}, {surface: Des, lexeme: des}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexemes: [{lexeme: a, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: schiane, lexemes: [{lexeme: schian, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Stube, lexemes: [{lexeme: stube, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       translations:
         en: Thanks! What a lovely living room.
   - line:
@@ -509,8 +465,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Jo, ober mei Zimmer isch kloan.
-          tokens: [{surface: Jo, lexeme: jo}, {surface: ober, lexeme: ober}, {surface: mei, lexeme: mei, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: Zimmer, lexeme: zimmer, feats: {Case: Nom,
-                Number: Sing}}, {surface: isch, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: kloan, lexeme: kloan}]
+          tokens: [{surface: Jo, lexeme: jo}, {surface: ober, lexeme: ober}, {surface: mei, lexemes: [{lexeme: mei, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Zimmer, lexemes: [{lexeme: zimmer, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kloan, lexeme: kloan}]
       translations:
         en: Yes, but my room is small.
   - line:
@@ -518,8 +473,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Wo isch dei Zimmer?
-          tokens: [{surface: Wo, lexeme: wo}, {surface: isch, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: dei, lexeme: dei, feats: {Case: Nom, Gender: Neut,
-                Number: Sing}}, {surface: Zimmer, lexeme: zimmer, feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: Wo, lexeme: wo}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dei, lexemes: [{lexeme: dei, base: true}, {lexeme: ns}, {lexeme: nom}]}, {surface: Zimmer, lexemes: [{lexeme: zimmer, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       translations:
         en: Where's your room?
   - line:
@@ -527,8 +481,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Obm. Und untn isch di Kuchl.
-          tokens: [{surface: Obm, lexeme: obm}, {surface: Und, lexeme: und}, {surface: untn, lexeme: untn}, {surface: isch, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}},
-            {surface: di, lexeme: der, feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: Kuchl, lexeme: kuchl, feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: Obm, lexeme: obm}, {surface: Und, lexeme: und}, {surface: untn, lexeme: untn}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Kuchl, lexemes: [{lexeme: kuchl, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       translations:
         en: Upstairs. And the kitchen is downstairs.
   - line:
@@ -537,9 +490,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Gip's do a an Gortn?
-          tokens: [{surface: Gip's, lexemes: [{lexeme: gebm, surface: Gip, base: true, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {lexeme: es.it, surface: '''s', feats: {
-                    Case: Nom}}]}, {surface: do, lexeme: do}, {surface: a, lexeme: a.auch}, {surface: an, lexeme: a, feats: {Case: Acc, Gender: Masc, Number: Sing}}, {surface: Gortn, lexeme: gortn, feats: {
-                Case: Acc, Number: Sing}}]
+          tokens: [{surface: Gip's, lexemes: [{lexeme: gebm, surface: Gip, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s', feats: {Case: Nom}}]}, {surface: do, lexeme: do}, {surface: a, lexeme: a.auch}, {surface: an, lexemes: [{lexeme: a, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Gortn, lexemes: [{lexeme: gortn, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       translations:
         en: Is there a garden here too?
   - line:
@@ -547,8 +498,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Na, mir wohnen in an Kondominium.
-          tokens: [{surface: Na, lexeme: na}, {surface: mir, lexeme: mir, feats: {Case: Nom}}, {surface: wohnen, lexeme: wohnen, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}},
-            {surface: in, lexeme: in}, {surface: an, lexeme: a, feats: {Case: Dat, Gender: Neut, Number: Sing}}, {surface: Kondominium, lexeme: kondominium, feats: {Case: Dat, Number: Sing}}]
+          tokens: [{surface: Na, lexeme: na}, {surface: mir, lexemes: [{lexeme: mir, base: true}, {lexeme: nom}]}, {surface: wohnen, lexemes: [{lexeme: wohnen, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: in, lexeme: in}, {surface: an, lexemes: [{lexeme: a, base: true}, {lexeme: ns}, {lexeme: dat}]}, {surface: Kondominium, lexemes: [{lexeme: kondominium, base: true}, {lexeme: sg}, {lexeme: dat}]}]
       translations:
         en: No, we live in an apartment building.
   - choose:
@@ -564,10 +514,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Ober mei Oma hot an Hof afn Ritten.
-          tokens: [{surface: Ober, lexeme: ober}, {surface: mei, lexeme: mei, feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: Oma, lexeme: oma, feats: {Case: Nom, Number: Sing}}, {surface: hot,
-              lexeme: hobm, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: an, lexeme: a, feats: {Case: Acc, Gender: Masc, Number: Sing}}, {surface: Hof, lexeme: hof,
-              feats: {Case: Acc, Number: Sing}}, {surface: afn, lexemes: [{lexeme: af, surface: af, base: true}, {lexeme: der, surface: n, feats: {Case: Dat, Gender: Masc, Number: Sing}}]}, {surface: Ritten,
-              lexeme: ritten, feats: {Case: Dat, Number: Sing}}]
+          tokens: [{surface: Ober, lexeme: ober}, {surface: mei, lexemes: [{lexeme: mei, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Oma, lexemes: [{lexeme: oma, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: hot, lexemes: [{lexeme: hobm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: an, lexemes: [{lexeme: a, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Hof, lexemes: [{lexeme: hof, base: true}, {lexeme: sg}, {lexeme: acc}]}, {surface: afn, lexemes: [{lexeme: af, surface: af, base: true}, {lexeme: der, surface: n, feats: {Case: Dat, Gender: Masc, Number: Sing}}]}, {surface: Ritten, lexemes: [{lexeme: ritten, base: true}, {lexeme: sg}, {lexeme: dat}]}]
       translations:
         en: But my grandma has a farm up on the Ritten.
   - line:
@@ -580,9 +527,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Afn Hof gip's an Hund.
-          tokens: [{surface: Afn, lexemes: [{lexeme: af, surface: Af, base: true}, {lexeme: der, surface: n, feats: {Case: Dat, Gender: Masc, Number: Sing}}]}, {surface: Hof, lexeme: hof, feats: {Case: Dat,
-                Number: Sing}}, {surface: gip's, lexemes: [{lexeme: gebm, surface: gip, base: true, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {lexeme: es.it, surface: '''s',
-                  feats: {Case: Nom}}]}, {surface: an, lexeme: a, feats: {Case: Acc, Gender: Masc, Number: Sing}}, {surface: Hund, lexeme: hund, feats: {Case: Acc, Number: Sing}}]
+          tokens: [{surface: Afn, lexemes: [{lexeme: af, surface: Af, base: true}, {lexeme: der, surface: n, feats: {Case: Dat, Gender: Masc, Number: Sing}}]}, {surface: Hof, lexemes: [{lexeme: hof, base: true}, {lexeme: sg}, {lexeme: dat}]}, {surface: gip's, lexemes: [{lexeme: gebm, surface: gip, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s', feats: {Case: Nom}}]}, {surface: an, lexemes: [{lexeme: a, base: true}, {lexeme: ms}, {lexeme: acc}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: acc}]}]
       translations:
         en: There's a dog on the farm.
   - line:
@@ -590,8 +535,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Schian! I mog Hund.
-          tokens: [{surface: Schian, lexeme: schian}, {surface: I, lexeme: i, feats: {Case: Nom}}, {surface: mog, lexeme: megn, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}},
-            {surface: Hund, lexeme: hund, feats: {Case: Acc, Number: Plur}}]
+          tokens: [{surface: Schian, lexeme: schian}, {surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: mog, lexemes: [{lexeme: megn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: pl}, {lexeme: acc}]}]
       translations:
         en: Lovely! I like dogs.
   - choose:

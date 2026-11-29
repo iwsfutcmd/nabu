@@ -20,7 +20,7 @@ def test_a_stem_is_checked_through_its_citation_cell(core_cli: CoreCli) -> None:
     report = check(lang, [ORTH], load_profiles(), {}, core_cli)
     entries = {e.lexeme: e for e in report.entries}
     assert report.problems == []
-    # The stem red; its lemma redn as the rules give it (rule:bar-infinitive).
+    # The stem red; its lemma redn as the rules give it (red merged with inf, -n).
     redn = entries["lexeme:redn"]
     assert (redn.kind, redn.form) == ("stem", "red")
     checks = [(c.spelling, c.expected, c.found) for c in redn.checks]
