@@ -226,3 +226,28 @@ def test_an_unmarked_value_is_taught() -> None:
     )
     # The indicative 1sg, and apc's principal part (the he-present), indicative too.
     assert present in cells_of(marked, [site], taught, pos_of)["VERB"]
+
+
+def test_a_cell_says_what_it_is_made_of(core_cli: CoreCli, tmp_path: Path) -> None:
+    """In a language that merges lexemes (ADR 0159), the lexicon names the lexemes merged with a
+    base to make each cell (`merges`), and a token lists those merged into its base (`merged`):
+    what a typed word is read back as. A lexeme shipped for them though no token writes it alone."""
+    compiled = _compile(core_cli, tmp_path, copy.deepcopy(BASE))
+    lexicon = compiled.lexicon.model_dump(mode="json", by_alias=True, exclude_none=True)
+    assert lexicon["merges"] == {"VERB": [["lexeme:perf-1sg"]]}
+    assert "merges" not in _lexeme(compiled, "lexeme:shereb").model_dump(exclude_none=True)
+    assert "lexeme:perf-1sg" in {str(lx.id) for lx in compiled.lexicon.lexemes}
+    tokens = [
+        t
+        for unit in compiled.units
+        for s in unit.sentences
+        for form in s.forms.values()
+        for t in form.text.tokens
+        if t.surface == "shrebt"
+    ]
+    assert tokens
+    for t in tokens:
+        written: list[Any] = list(t.lexemes or [])
+        assert [lx.model_dump(exclude_none=True) for lx in written] == [
+            {"lexeme": "lexeme:shereb", "feats": PAST_1SG, "merged": ["lexeme:perf-1sg"]}
+        ]

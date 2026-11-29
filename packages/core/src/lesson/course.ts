@@ -79,8 +79,10 @@ export interface CourseFiles {
 }
 
 /**
- * The bundle format this build reads (the manifest's `formatVersion`): 5, format 4 with the lexicon's
- * `cells` and `principalParts` and each lexeme's `paradigm` and `regularised` (docs/rules-design.md,
+ * The bundle format this build reads (the manifest's `formatVersion`): 6, format 5 with the lexemes
+ * merged into each base (a token lexeme's `merged`) and making each cell (the lexicon's `merges`, a
+ * lexeme's own where they differ: ADR 0159, a typed word read back as lexemes). 5 was format 4 with the
+ * lexicon's `cells` and `principalParts` and each lexeme's `paradigm` and `regularised` (docs/rules-design.md,
  * stage 4: the compiler lists a lexeme's forms, the device looks them up). 4 was format 3 with the profiles'
  * and schemes' statements in place of `soundAlike` and `variants` and each lexeme's `leftovers` (ADR
  * 0148); 3 was format 2 (lexemes where a bundle had KCs, ADR 0145) with the token kind `lexical` where
@@ -88,7 +90,7 @@ export interface CourseFiles {
  * format is refused whole: one a device kept from before is fetched again, and one from a later
  * build asks for the app to be updated.
  */
-export const BUNDLE_FORMAT = 5;
+export const BUNDLE_FORMAT = 6;
 
 export type CourseError =
   | { readonly code: "format"; readonly version: unknown }
@@ -608,7 +610,7 @@ const buildSpellings = (course: CourseView, orthography: string): Spellings => {
         .map((l) => l.lexeme)
         .sort()
         .join("+");
-      if (fk !== undefined) write(k, lexemesOf(t).map((l) => ({ lexeme: l.lexeme, form: fk, ...(unwritten !== "" && { unwritten }) })));
+      if (fk !== undefined) write(k, lexemesOf(t).map((l) => ({ lexeme: l.lexeme, form: fk, ...(unwritten !== "" && { unwritten }), ...(l.merged !== undefined && { merged: l.merged }) })));
       const reading = scheme === undefined ? undefined : t.readings?.[scheme as SchemeId];
       if (reading !== undefined) readings.set(k, (readings.get(k) ?? new Set<string>()).add(reading.normalize("NFC")));
     }

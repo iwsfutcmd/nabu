@@ -49,6 +49,17 @@ const byWorst = (labels: Iterable<MissLabel>): readonly MissLabel[] => {
  * (accent-word), the ending that trades hablo for hablas (contrast-ending). A unit that is a miss
  * carries its labels (ADR 0148), worst first; a slip alone is a typo, accepted.
  */
+/**
+ * Another form of the expected word read back as lexemes (ADR 0159): the lexemes the expected word is
+ * made of that the typed one is not (`expected`), and those the typed one is made of in their place
+ * (`typed`): apc shrebna for shrebt, perf-1pl for perf-1sg. Either may be empty (a zero lexeme
+ * against an ending), never both.
+ */
+export interface LexemeSwap {
+  readonly expected: readonly string[];
+  readonly typed: readonly string[];
+}
+
 export type AlignOp =
   | {
       readonly op: "match";
@@ -60,8 +71,10 @@ export type AlignOp =
       readonly labels?: readonly MissLabel[];
       /** Written onto the next unit's `actual`, with no space: a joining word typed onto its word (lshay for el shay). */
       readonly joined?: boolean;
+      /** Where it is another form of the expected word, the lexemes that differ (ADR 0159). */
+      readonly lexemes?: LexemeSwap;
     }
-  | { readonly op: "substitute"; readonly expected: string; readonly actual: string; readonly note?: string; readonly labels?: readonly MissLabel[] }
+  | { readonly op: "substitute"; readonly expected: string; readonly actual: string; readonly note?: string; readonly labels?: readonly MissLabel[]; readonly lexemes?: LexemeSwap }
   | { readonly op: "insert"; readonly actual: string; readonly labels?: readonly MissLabel[] }
   | { readonly op: "delete"; readonly expected: string; readonly labels?: readonly MissLabel[] };
 
@@ -143,6 +156,12 @@ export interface GradeOptions {
 export interface LexemeForm {
   readonly lexeme: string;
   readonly form: string;
+  /**
+   * The lexemes merged into it to make the form (ADR 0159: a token's `merged`, a paradigm cell's
+   * `merges`), zero ones included: what the word is made of beside it, so another form is read back
+   * as the lexemes that differ.
+   */
+  readonly merged?: readonly string[];
   /**
    * The lexemes of the form the spelling leaves unwritten (ADR 0136: fa's ezafe after a word that
    * does not show it), joined by `+`; absent where it writes them all. Two spellings of one form are
@@ -596,9 +615,19 @@ export const grade = (set: CompiledAcceptSet, answer: string, options: GradeOpti
   // Each unit's op carries the note it raised, so feedback can say which words it is about
   // (cómo and como, W4), and its labels.
   const alignment: AlignOp[] = [];
+  /** What a word is made of (ADR 0159): each lexeme its forms write, and each merged into them. */
+  const madeOf = (unit: string): ReadonlySet<string> => new Set(formsOf(unit).flatMap((f) => [f.lexeme, ...(f.merged ?? [])]));
+  /** Another form of the expected word read back as lexemes: those that differ, where any does. */
+  const swapOf = (expected: string, actual: string): LexemeSwap | undefined => {
+    const own = madeOf(expected);
+    const typed = madeOf(actual);
+    const swap = { expected: [...own].filter((l) => !typed.has(l)).sort(), typed: [...typed].filter((l) => !own.has(l)).sort() };
+    return swap.expected.length > 0 || swap.typed.length > 0 ? swap : undefined;
+  };
   const done = (shown: AlignOp, miss?: Miss): void => {
     const at = alignment.length;
-    const labelled = miss === undefined ? shown : { ...shown, labels: byWorst(miss.labels) };
+    const swap = miss?.labels.includes("grammatical") === true && (shown.op === "match" || shown.op === "substitute") ? swapOf(shown.expected, shown.actual) : undefined;
+    const labelled = miss === undefined ? shown : { ...shown, labels: byWorst(miss.labels), ...(swap !== undefined && { lexemes: swap }) };
     alignment.push(raised === undefined || labelled.op === "insert" || labelled.op === "delete" ? labelled : { ...labelled, note: raised });
     if (miss === undefined) return;
     if (miss.labels.length === 1 && miss.labels[0] === "slip") slips.push("slip");

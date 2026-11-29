@@ -1259,6 +1259,12 @@ export interface WrittenLexeme {
    * Its Universal Dependencies relation to `head`.
    */
   readonly rel?: string;
+  /**
+   * On a base, in a language that merges lexemes (ADR 0158, 0159): the lexemes merged with it that write no letters apart from it, zero ones included, in the token's order (apc shrebt: perf-1sg; chg باردیم's base: none, its suffixes are lexemes of the token). Their values are in `feats`.
+   *
+   * @minItems 1
+   */
+  readonly merged?: readonly LexemeId[];
 }
 /**
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
@@ -1740,9 +1746,9 @@ export interface AudioVerdict {
  */
 export interface BundleManifest {
   /**
-   * 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.
+   * 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.
    */
-  readonly formatVersion: 5;
+  readonly formatVersion: 6;
   /**
    * sha256 of the manifest without this field.
    */
@@ -1930,6 +1936,15 @@ export interface BundleLexicon {
     readonly [k: string]: readonly BundleCell[];
   };
   /**
+   * In a language that merges lexemes (ADR 0158, 0159): for each category of `cells`, the lexemes merged with a base to make each cell, in the same order, in the order a token writes them (the base left out; zero ones included): what a form of a paradigm is made of, so a typed word is read back as lexemes. A lexeme whose own values make a cell otherwise lists its own (its `merges`).
+   */
+  readonly merges?: {
+    /**
+     * @minItems 1
+     */
+    readonly [k: string]: readonly LexemeId[][];
+  };
+  /**
    * For each category, the cells shown after a lemma wherever a word is presented as itself, in order (the language's `principalParts`): each one of its `cells`.
    */
   readonly principalParts?: {
@@ -1950,6 +1965,10 @@ export interface BundleLexeme {
   readonly pos?: PartOfSpeech;
   readonly realises?: UdFeatures1;
   readonly head?: FunctionHead;
+  /**
+   * A lexeme that merges before its base (its `on.at`: a prefix, apc's impf-3), so a word's merged lexemes stand in their order around it (a token's `merged`, the lexicon's `merges`). Absent: after it, or a lexeme that merges onto none.
+   */
+  readonly at?: "before";
   readonly feats?: UdFeatures2;
   /**
    * Lexical features of its category that its tokens choose instead (hermano, whose tokens are masculine or feminine).
@@ -1990,6 +2009,12 @@ export interface BundleLexeme {
      * @minItems 1
      */
     readonly [k: string]: readonly BundleParadigmForm[];
+  };
+  /**
+   * Where the lexemes merged with it to make a cell are not its category's (the lexicon's `merges`): those cells' lexemes, by cell.
+   */
+  readonly merges?: {
+    readonly [k: string]: readonly LexemeId[];
   };
   /**
    * Where realising with blocking off (no listed form or stated class: ADR 0145) gives another form than `paradigm`: per orthography, that form by cell. The regularised form a learner may build (tenió for tuvo). Absent: none differs.

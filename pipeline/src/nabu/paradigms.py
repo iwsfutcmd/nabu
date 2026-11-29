@@ -33,6 +33,7 @@ from __future__ import annotations
 
 import json
 import unicodedata
+from collections import Counter
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any, cast
@@ -329,6 +330,19 @@ def _realised(result: Any) -> tuple[str | None, bool]:
     return str(value.get("form")), bool(_items(value.get("steps"))) or bool(value.get("inflected"))
 
 
+def _merged(result: Any) -> list[str] | None:
+    """The lexemes a paradigm cell's realisation merged with its base (core's `merged`, ADR 0159),
+    before it then after it, as a token writes them; None where it merged none (a language that does
+    not merge, or a cell the rules gave no form)."""
+    r = _table(_table(result).get("result"))
+    if not r.get("ok"):
+        return None
+    merged = _table(_table(r.get("value")).get("merged"))
+    if not merged:
+        return None
+    return [str(x) for x in [*_items(merged.get("before")), *_items(merged.get("after"))]]
+
+
 def in_script(
     entry: str | list[str] | None,
     orth: str,
@@ -415,9 +429,12 @@ def paradigms(
             requests.append(request)
     answers = iter(cli.batch(requests))
     realised: dict[str, tuple[list[tuple[str | None, bool]], list[tuple[str | None, bool]]]] = {}
+    #: Per lexeme, the lexemes each cell merged with it (blocking on), where the language merges.
+    made_of: dict[str, list[list[str] | None]] = {}
     for lx in asked:
         on, off = _items(next(answers)), _items(next(answers))
         realised[str(lx.id)] = ([_realised(r) for r in on], [_realised(r) for r in off])
+        made_of[str(lx.id)] = [_merged(r) for r in on]
 
     # A cell no rule gives any lexeme (only citation forms stand in it: a noun's singular, a
     # plural-only noun's plural) says nothing the lexicon does not: kept only as the category's
@@ -483,10 +500,38 @@ def paradigms(
         return texts[0] if len(texts) == 1 else texts
 
     orths = list(dict.fromkeys(w.orth for w in wheres))
+    # What each cell is made of (ADR 0159): per category, the lexemes most of its lexemes merge to
+    # make it; a lexeme that merges others (its own values make the cell otherwise) lists its own.
+    merges: dict[str, list[list[str]]] = {}
+    for category, ks in kept.items():
+        column: list[list[str]] = []
+        for i, k in enumerate(ks):
+            seen = Counter(
+                tuple(m)
+                for lx in asked
+                if str(lx.pos) == category
+                and str(lx.id) in forms
+                and forms[str(lx.id)][0][i] is not None
+                and (m := made_of[str(lx.id)][k]) is not None
+            )
+            column.append(list(seen.most_common(1)[0][0]) if seen else [])
+        if any(column):
+            merges[category] = column
     lexemes: list[dict[str, Any]] = []
     for lx in lexicon.lexemes:
         ident = str(lx.id)
         data = _dumped(lx)
+        if ident in forms and str(lx.pos) in merges:
+            category = str(lx.pos)
+            own_merges = {
+                cell_key(cells[category][i]): made
+                for i, k in enumerate(kept[category])
+                if forms[ident][0][i] is not None
+                and (made := made_of[ident][k]) is not None
+                and made != merges[category][i]
+            }
+            if own_merges:
+                data["merges"] = own_merges
         if ident in forms:
             given, regular = forms[ident]
             listed = cells[str(lx.pos)]
@@ -532,6 +577,8 @@ def paradigms(
             principal[category] = [k for k in named if k in listed_keys]
     out = _dumped(lexicon) | {"lexemes": lexemes}
     out["cells"] = {category: [cell_key(c) for c in cs] for category, cs in cells.items()}
+    if merges:
+        out["merges"] = merges
     if principal:
         out["principalParts"] = principal
     return BundleLexicon.model_validate(out)

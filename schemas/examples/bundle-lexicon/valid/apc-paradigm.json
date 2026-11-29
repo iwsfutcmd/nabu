@@ -3,6 +3,9 @@
   "cells": {
     "VERB": ["Aspect=Imp;Gender=Masc;Mood=Ind;Number=Sing;Person=3", "Aspect=Perf;Number=Sing;Person=1", "Gender=Fem;Mood=Imp;Number=Sing;Person=2"]
   },
+  "merges": {
+    "VERB": [["lexeme:ind", "lexeme:impf-3", "lexeme:ms"], ["lexeme:perf-1sg"], ["lexeme:imp", "lexeme:fs"]]
+  },
   "principalParts": {
     "VERB": ["Aspect=Imp;Gender=Masc;Mood=Ind;Number=Sing;Person=3"]
   },
@@ -25,6 +28,9 @@
       "pos": "VERB",
       "paradigm": {
         "apc-Latn/arabizi": ["byib3at", "b3att", "eb3ati"]
+      },
+      "merges": {
+        "Gender=Fem;Mood=Imp;Number=Sing;Person=2": ["lexeme:imp.b3at", "lexeme:fs"]
       },
       "regularised": {
         "apc-Latn/arabizi": { "Aspect=Perf;Number=Sing;Person=1": "ba3att" }

@@ -40,6 +40,7 @@ export { analysed, askedOfToken, baseIdOf, baseOf, bound, effectiveFeats, featur
 export { displayedBefore, displayedIn, displayedWith, type Beside, type DisplayedLexeme } from "./displayed.ts";
 export { placedBy, runTest, type AdaptiveTest, type TestBlock, type TestRun, type TestStep } from "./adaptive.ts";
 export { answerDiff, closestAnswer, diffParts, nearMiss, otherWordsOf, solutionMarks, type AnswerDiff, type DiffPart } from "./diff.ts";
+export { lexemeSwaps, type LexemeSwapped } from "./swaps.ts";
 export * from "./exercise.ts";
 export {
   cameBack,
@@ -71,7 +72,7 @@ export {
 export { doneOf, firstTriesOf, resume, type Done } from "./resume.ts";
 export { seededRng, type Rng } from "./rng.ts";
 export { formCellAt, lexemeForms, type LexemeFormRow, type LexemeForms } from "./forms.ts";
-export { cellFeats, formsOfLexeme, paradigmForms, paradigmRows, paradigmWords, principalParts, type ParadigmForm, type ParadigmRow, type ParadigmWord } from "./paradigms.ts";
+export { cellFeats, formsOfLexeme, lexemesOfToken, mergedIn, paradigmForms, paradigmRows, paradigmWords, principalParts, type ParadigmForm, type ParadigmRow, type ParadigmWord } from "./paradigms.ts";
 export { answerTextOf, asksOf, cardGloss, chosenWordOf, formsOf, gradeExercise, LEXEME_LISTENING, LISTENING, makeListenSpeak, makePartsWhole, makeSpeakScored, makeToneIdentify, makeWholeParts, promptOf, rubySchemeOf, skillOf, skills, SPEAKING, solutionOf, TEMPLATES, type MakeContext, type TemplateInfo, type TokenParts } from "./templates.ts";
 export { chosenTraditionKey, profileTraditions, readingTradition, readingTraditions, traditionKey } from "./traditions.ts";
 export { courseHomophones, homophoneScheme, homophoneTable, otherSpellings, type Homophones } from "./spellings.ts";

@@ -11,7 +11,7 @@
  * What the miss is (ADR 0148): a line for each of its labels, the worst first, naming the words it is
  * about (`labelLines`); the headline says "a different word" only of a lexical miss.
  */
-import { answerDiff, chosenWordOf, closestAnswer, diffParts, isCorrect, nearMiss, otherWordsOf, solutionMarks, type AnswerDiff, type CourseView, type Exercise, type Outcome, type Response } from "@nabu/core/lesson";
+import { answerDiff, chosenWordOf, closestAnswer, diffParts, isCorrect, lexemeSwaps, nearMiss, otherWordsOf, solutionMarks, type AnswerDiff, type CourseView, type Exercise, type LexemeSwapped, type Outcome, type Response } from "@nabu/core/lesson";
 import type { AlignOp, MissLabel, Verdict } from "@nabu/core";
 import { formMeanings, wordMeanings, writtenMeanings, type FormMeanings, type WordMeaning } from "@nabu/core/story";
 import { textOfSurface } from "@nabu/core/text";
@@ -333,6 +333,11 @@ export const Feedback = ({ ex, outcome, response, course, ruby, marks, glossing,
     });
   };
   const base = outcome.solution;
+  // Another form told as the pieces that differ (ADR 0159): what the learner used in place of what the answer has.
+  const swapsOf = (expected: string, answer: string): readonly LexemeSwapped[] => {
+    const op = (outcome.alignment ?? []).find((o) => (o.op === "match" || o.op === "substitute") && o.expected === expected && o.actual === answer && o.lexemes !== undefined);
+    return op === undefined ? [] : lexemeSwaps(course, op);
+  };
   const lines = neutral ? [] : labelLines(outcome, (note) => notes.includes(`feedback.note.${note}` as MessageId), held);
   const solutionTaps = useTaps(glossing, "feedback-solution", showSolution ? outcome.solution : undefined);
   const closestTaps = useTaps(glossing, "feedback-closest", closest?.text);
@@ -354,6 +359,12 @@ export const Feedback = ({ ex, outcome, response, course, ruby, marks, glossing,
                   : pairs.map(([expected, answer]) => (
                       <span key={`${expected}\u0000${answer}`} className={styles.labelPair} data-label-pair="">
                         <WithWords id={paired} words={{ expected: textOfSurface(base, expected), answer: textOfSurface(base, answer) }} />
+                        {label === "grammatical" &&
+                          swapsOf(expected, answer).map((swap) => (
+                            <span key={`${swap.expected.id}\u0000${swap.typed.id}`} className={styles.labelPair} data-lexeme-swap={`${swap.typed.id} ${swap.expected.id}`}>
+                              <WithWords id="feedback.label.grammatical-lexemes" words={{ typed: swap.typedGloss, expected: swap.expectedGloss }} />
+                            </span>
+                          ))}
                       </span>
                     ))}
               </li>

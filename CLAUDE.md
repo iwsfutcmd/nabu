@@ -897,7 +897,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   never a card, and nothing logged before 2026-11-22 counts. A lemma shown as the lexicon spells it is logged with no
   `feats` (the bundle does not say which cell a lemma is).
 - A token of letters is of kind `lexical` (beside `punct`, `space`, `number`, `symbol`); the UI writes it as
-  `data-kind`. A bundle's `formatVersion` is 5 (`BUNDLE_FORMAT` in core, `FORMAT_VERSION` in the compiler): raise both
+  `data-kind`. A bundle's `formatVersion` is 6 (`BUNDLE_FORMAT` in core, `FORMAT_VERSION` in the compiler): raise both
   when a bundle's shape or a token's changes, so a device refuses a cached bundle it cannot read and fetches the new
   one. A session kept part-way is tied to its bundle and starts afresh.
 - Tags, features and relations are Universal Dependencies' and a gloss's abbreviations the Leipzig Glossing Rules'
@@ -1021,7 +1021,14 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   names: labels, groupings, feedback's words); a rule branch is a memory under its lexeme. A card credits a lexeme only
   where the prompt decides it against the lexemes that could stand in its place (those merging onto the same word and
   bringing the same features, from the rules) and the answer could have held one; a zero only beside an audible one.
-  Not built yet: the ADR's order of work is apc's tokens, a typed word read back as lexemes, cards from competitors.
+  Built so far (format 6, 2026-11-29): a base token lexeme lists the lexemes merged into it (`merged`, zero ones
+  included); the lexicon's `merges` (a lexeme's own where they differ) say what each paradigm cell is made of; a bound
+  lexeme merging before its base ships `at: before` (core `lexemesOfToken` orders them); a grade's "another form" pair
+  carries the lexemes that differ (`AlignOp.lexemes`, from `LexemeForm.merged`), and feedback names them by gloss
+  (core `lexemeSwaps`: -na: we in place of -t: I); a typed word in another form misses only those lexemes, and the
+  values they bring that the typed ones do not (credit.ts `swappedValues`: shrebna for sherbo misses Person=3, never
+  the past). Not built yet: apc's affixes as parts in place of its feature values, a word that breaks an `on`
+  condition, cards from competitors.
 - Modern Standard Arabic (lexicons/arb, profiles/arb-Arab.standard.yaml; docs/rules/arb.md) is written in the merge
   model from the start, verbs first, for the owner to check: no course uses it. It opens in the rules explorer from
   Home in debug mode (#/lexicon/arb/rules: core `lexiconCourse`, apps/web lexicon-source.ts serves a lexicon no course

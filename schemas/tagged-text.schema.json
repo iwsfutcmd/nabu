@@ -109,6 +109,12 @@
         "rel": {
           "description": "Its Universal Dependencies relation to `head`.",
           "$ref": "common.schema.json#/$defs/UdRelation"
+        },
+        "merged": {
+          "description": "On a base, in a language that merges lexemes (ADR 0158, 0159): the lexemes merged with it that write no letters apart from it, zero ones included, in the token's order (apc shrebt: perf-1sg; chg باردیم's base: none, its suffixes are lexemes of the token). Their values are in `feats`.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "common.schema.json#/$defs/LexemeId" }
         }
       }
     },

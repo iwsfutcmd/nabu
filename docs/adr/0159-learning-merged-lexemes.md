@@ -67,6 +67,14 @@ answer could have held one of them.**
 3. **A typed word read back as lexemes**: the bundle's paradigm keyed by the lexemes merged, not by cell, so the
    device looks a word up and never realises (Rules notes). Credit and misses per lexeme; feedback names the lexeme
    that stood in another's place, and a word that breaks an `on` condition says which.
+   Begun 2026-11-29 (bundle format 6): a token's base lists the lexemes merged into it (`merged`, zero ones included),
+   the lexicon says what each paradigm cell is made of (`merges`), a prefix ships `at: before`; a grade's another-form
+   pair carries the lexemes that differ (`AlignOp.lexemes`; conformance grade/paradigm/lexemes-that-differ), and
+   feedback names them by gloss ("-na: we in place of -t: I", `lexemeSwaps`). A homograph's readings are all its
+   lexemes (shrebt is perf-1sg and perf-2ms): the pairing takes the competitor of each typed lexeme. A typed word in
+   another form misses only the lexemes that differ and the values they bring that the typed ones do not (the stem
+   and the tense of shrebna for sherbo stay right). Still to do: apc's affix lexemes as parts in place of its
+   feature values (chg, uz and fa have theirs as parts already; zeros stay given), and a broken `on`.
 4. **Cards from competitors**: a gap-fill asks which lexeme goes in a place, its distractors that place's
    competitors; the word-parts cards pick and build lexemes. The gloss dialog shows a word's lexemes, ∅ where a zero
    stands, and can give a Leipzig line from their glosses.

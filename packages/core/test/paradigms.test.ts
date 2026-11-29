@@ -7,7 +7,9 @@
 import type { TaggedText } from "@nabu/schema";
 import { describe, expect, it } from "vitest";
 import { lexiconKey } from "../src/index.ts";
-import { cellFeats, displayedBefore, displayedWith, lexemeFormKey, lexemesById, lexiconData, paradigmForms, paradigmRows, principalParts, profileOf, sampleExercise, spellingsIn, type CourseView } from "../src/lesson/index.ts";
+import { compileAcceptSet, grade } from "../src/match/index.ts";
+import { allSentences, cellFeats, createGrader, displayedBefore, displayedWith, gradeExercise, lexemeFormKey, lexemesById, lexemesOfToken, lexiconData, mergedIn, paradigmForms, paradigmRows, principalParts, profileOf, sampleExercise, spellingsIn, type CourseView, type Exercise } from "../src/lesson/index.ts";
+import { creditOf } from "../src/learner/index.ts";
 import { courseGlossary, glossAt, glossLine } from "../src/story/index.ts";
 import { surfaceOf } from "../src/text/index.ts";
 import { loadCourse } from "./learner-fixtures.ts";
@@ -57,11 +59,53 @@ describe("apc's paradigms", () => {
     for (const f of unwritten.slice(0, 50)) {
       const key = lexiconKey(profile, f.spelling);
       expect(after.words.has(key)).toBe(true);
-      expect(after.lexemes.get(key)).toContainEqual({ lexeme: f.lexeme, form: lexemeFormKey(f.lexeme, f.feats) });
+      expect(after.lexemes.get(key)).toContainEqual(expect.objectContaining({ lexeme: f.lexeme, form: lexemeFormKey(f.lexeme, f.feats) }));
       expect(after.forms.get(key)?.some((w) => w.pos === f.pos && Object.entries(f.feats).every(([k, v]) => w.feats[k] === v))).toBe(true);
     }
     // What the course writes is known as before.
     for (const [key, forms] of before.lexemes) expect(after.lexemes.get(key)).toEqual(expect.arrayContaining([...forms]));
+  });
+
+  it("say what each cell is made of: the lexemes merged with the base (ADR 0159)", () => {
+    const shereb = lexemesById(latn).get("lexeme:shereb");
+    if (shereb === undefined) throw new Error("no shereb");
+    expect(mergedIn(latn.lexicon, shereb, HE_PRESENT)).toEqual(["lexeme:ind", "lexeme:impf-3", "lexeme:ms.verb"]);
+    expect(mergedIn(latn.lexicon, shereb, "Aspect=Perf;Number=Sing;Person=1")).toEqual(["lexeme:perf-1sg"]);
+    const forms = paradigmForms(latn.lexicon, latn.orthography).filter((f) => f.lexeme === "lexeme:shereb");
+    expect(forms.find((f) => f.spelling === "shrebna")?.merged).toEqual(["lexeme:perf-1pl"]);
+    // Every lexeme a cell is made of ships with the course.
+    const shipped = new Set(latn.lexicon.lexemes.map((l) => l.id));
+    for (const f of paradigmForms(latn.lexicon, latn.orthography)) for (const m of f.merged) expect(shipped.has(m), m).toBe(true);
+    // A prefix stands before its base, an ending after it.
+    expect(lexemesById(latn).get("lexeme:impf-3")?.at).toBe("before");
+    expect(lexemesById(latn).get("lexeme:pl.verb")?.at).toBeUndefined();
+  });
+
+  it("read a token back as the lexemes it writes, those merged into its base around it", () => {
+    const before = (id: string): boolean => lexemesById(latn).get(id)?.at === "before";
+    const tokens = latn.units.flatMap((u) => u.sentences.flatMap((s) => s.forms[latn.orthography]?.text.tokens ?? []));
+    const shrebt = tokens.find((t) => t.surface === "shrebt");
+    expect(shrebt?.lexemes).toEqual([{ lexeme: "lexeme:shereb", feats: cellFeats("Aspect=Perf;Number=Sing;Person=1"), merged: ["lexeme:perf-1sg"] }]);
+    expect(shrebt === undefined ? [] : lexemesOfToken(shrebt, before)).toEqual(["lexeme:shereb", "lexeme:perf-1sg"]);
+    const present = tokens.find((t) => t.lexemes?.some((l) => l.merged?.includes("lexeme:impf-3") === true));
+    if (present === undefined) throw new Error("no he-present token");
+    const ids = lexemesOfToken(present, before);
+    expect(ids.indexOf("lexeme:impf-3")).toBeLessThan(ids.findIndex((id) => present.lexemes?.some((l) => l.lexeme === id && l.merged !== undefined)));
+  });
+
+  it("grade another form as the lexemes that differ (ADR 0159): shrebna for sherbo", () => {
+    const profile = profileOf(latn, latn.orthography);
+    const spellings = spellingsIn(latn, latn.orthography);
+    const compiled = compileAcceptSet("sherbo", profile);
+    if (!compiled.ok) throw new Error("accept set");
+    const set = compiled.value;
+    const graded = grade(set, "shrebna", spellings);
+    expect(graded.labels).toContain("grammatical");
+    const op = graded.alignment.find((o) => o.op === "match" || o.op === "substitute");
+    expect(op !== undefined && "lexemes" in op ? op.lexemes : undefined).toEqual({ expected: ["lexeme:perf-3pl"], typed: ["lexeme:perf-1pl"] });
+    // The same word: nothing differs.
+    const right = grade(set, "sherbo", spellings);
+    expect(right.alignment.every((o) => !("lexemes" in o))).toBe(true);
   });
 
   it("gloss a tapped verb's lemma with its principal parts", () => {
@@ -106,5 +150,33 @@ describe("a course whose language has no rules", () => {
     expect(principalParts(tok.lexicon, verb, tok.orthography)).toEqual([]);
     // Its grading knows what its tokens write, nothing more.
     expect(spellingsIn(tok, tok.orthography).words).toEqual(spellingsIn(withoutParadigms(tok), tok.orthography).words);
+  });
+});
+
+describe("credit for another form read back as lexemes (ADR 0159)", () => {
+  const latn = loadCourse("apc", "apc-Latn/arabizi");
+  const grader = createGrader(latn);
+  const ORTH = "apc-Latn/arabizi";
+  const WE = "Aspect=Perf;Number=Plur;Person=1";
+  // A sentence whose verb is in the past, I (perf-1sg), its tense a part: typed with the we-ending.
+  const pick = allSentences(latn).flatMap((s) => {
+    const form = s.forms[ORTH];
+    if (!s.production || form?.reverse === undefined || !s.parts.includes("feature:Aspect=Perf")) return [];
+    const token = form.text.tokens.find((t) => t.lexemes?.length === 1 && t.lexemes[0]?.merged?.join() === "lexeme:perf-1sg");
+    const lexeme = token?.lexemes?.[0]?.lexeme;
+    const we = paradigmForms(latn.lexicon, ORTH).find((f) => f.lexeme === lexeme && f.cell === WE)?.spelling;
+    return token === undefined || lexeme === undefined || we === undefined || we === token.surface ? [] : [{ s, form, word: token.surface, we, lexeme }];
+  })[0];
+
+  it("misses only what the typed ending got wrong: the person, not the past or the verb", () => {
+    if (pick === undefined) throw new Error("apc has no such sentence");
+    const ex: Exercise = { template: "translate-type.l1-l2", id: `translate-type.l1-l2:${pick.s.id}`, item: pick.s.id, parts: pick.s.parts, orthography: ORTH, prompt: pick.s.translations[latn.supportKey]?.text as TaggedText, accept: pick.form.reverse as string, canonical: pick.form.text };
+    const typed = surfaceOf(pick.form.text).replace(pick.word, pick.we);
+    const outcome = gradeExercise(ex, { tag: "text", text: typed }, grader);
+    expect(outcome.labels).toContain("grammatical");
+    const credits = creditOf(ex, outcome, latn.profiles, lexemesById(latn));
+    expect(credits.find((c) => c.part === pick.lexeme)?.status).toBe("right");
+    // Both endings bring the past: the tense was right.
+    expect(credits.find((c) => c.part === "feature:Aspect=Perf")?.status).toBe("right");
   });
 });

@@ -5,13 +5,17 @@
  * `paradigm` holds, per orthography, each cell's spelling or, where the orthography has a marked
  * layer, the spelling and the marked text, or null where the rules give none.
  *
+ * In a language that merges lexemes (ADR 0158, 0159) each cell also says what it is made of: the
+ * lexemes merged with the base to make it (the lexicon's `merges` for the category, a lexeme's own
+ * where they differ), so a typed word in that form is read back as lexemes.
+ *
  * Read here and only here: what grading knows of a course's words (`paradigmForms`), the forms a
  * word is shown with after its lemma (`principalParts`), and the Data page's table (`paradigmRows`).
  * Nothing on the device realises or spells: the forms are the compiler's, checked there.
  *
  * Pure: the lexicon and the course are passed in.
  */
-import type { BundleLexeme, BundleLexicon, BundleParadigmForm, LexemeId, PartOfSpeech, TaggedText, UdFeatures } from "@nabu/schema";
+import type { BundleLexeme, BundleLexicon, BundleParadigmForm, LexemeId, PartOfSpeech, TaggedText, Token, UdFeatures } from "@nabu/schema";
 import type { WordForm } from "../match/compare.ts";
 import type { LexemeForm } from "../match/grade.ts";
 import { lexemeFormKey } from "./lexemes.ts";
@@ -36,7 +40,32 @@ export interface ParadigmForm {
   readonly spelling: string;
   /** The marked text, where the orthography has a marked layer (apc's vowel marks). */
   readonly marked?: string;
+  /**
+   * The lexemes merged with the base to make the cell (ADR 0159), zero ones included, in the order a
+   * token writes them, the base left out: empty where the language does not merge.
+   */
+  readonly merged: readonly LexemeId[];
 }
+
+/** The lexemes merged with a lexeme to make one of its cells (ADR 0159): its own, else its category's; none where the language does not merge. */
+export const mergedIn = (lexicon: Pick<BundleLexicon, "cells" | "merges">, lexeme: BundleLexeme, cell: string): readonly LexemeId[] => {
+  const own = lexeme.merges?.[cell];
+  if (own !== undefined) return own;
+  const pos = lexeme.pos;
+  const k = pos === undefined ? -1 : (lexicon.cells?.[pos]?.indexOf(cell) ?? -1);
+  return pos === undefined || k < 0 ? [] : (lexicon.merges?.[pos]?.[k] ?? []);
+};
+
+/**
+ * A word's lexemes in the order it writes them (ADR 0159): those its token lists, and around its base
+ * the lexemes merged into it (a token lexeme's `merged`, zero ones included), each that merges before
+ * the base (`before`: its bundle lexeme's `at`) ahead of it, the rest after it.
+ */
+export const lexemesOfToken = (token: Pick<Token, "lexemes">, before: (lexeme: LexemeId) => boolean): readonly LexemeId[] =>
+  (token.lexemes ?? []).flatMap((l) => {
+    const merged = l.merged ?? [];
+    return [...merged.filter(before), l.lexeme, ...merged.filter((m) => !before(m))];
+  });
 
 const formOf = (entry: BundleParadigmForm | undefined): { readonly spelling: string; readonly marked?: string } | undefined => {
   if (entry === null || entry === undefined) return undefined;
@@ -46,19 +75,19 @@ const formOf = (entry: BundleParadigmForm | undefined): { readonly spelling: str
 };
 
 /** A lexeme's forms in one orthography, cell by cell (those the rules give: none for a null). */
-export const formsOfLexeme = (lexicon: Pick<BundleLexicon, "cells">, lexeme: BundleLexeme, orthography: string): readonly ParadigmForm[] => {
+export const formsOfLexeme = (lexicon: Pick<BundleLexicon, "cells" | "merges">, lexeme: BundleLexeme, orthography: string): readonly ParadigmForm[] => {
   const row = lexeme.paradigm?.[orthography];
   const pos = lexeme.pos;
   const cells = pos === undefined ? undefined : lexicon.cells?.[pos];
   if (row === undefined || pos === undefined || cells === undefined) return [];
   return cells.flatMap((cell, k) => {
     const form = formOf(row[k]);
-    return form === undefined ? [] : [{ lexeme: lexeme.id, pos, cell, feats: cellFeats(cell), ...form }];
+    return form === undefined ? [] : [{ lexeme: lexeme.id, pos, cell, feats: cellFeats(cell), ...form, merged: mergedIn(lexicon, lexeme, cell) }];
   });
 };
 
 /** Every form the lexicon's paradigms list in an orthography: what grading adds to the words a course writes. */
-export const paradigmForms = (lexicon: Pick<BundleLexicon, "cells" | "lexemes">, orthography: string): readonly ParadigmForm[] =>
+export const paradigmForms = (lexicon: Pick<BundleLexicon, "cells" | "lexemes" | "merges">, orthography: string): readonly ParadigmForm[] =>
   lexicon.cells === undefined ? [] : lexicon.lexemes.flatMap((lexeme) => formsOfLexeme(lexicon, lexeme, orthography));
 
 /**
@@ -70,7 +99,7 @@ export const paradigmForms = (lexicon: Pick<BundleLexicon, "cells" | "lexemes">,
  * 0146). The marked text where the paradigm has one, as the lemma's own text carries its marks.
  * None where its category has none, or the rules give none of them.
  */
-export const principalParts = (lexicon: Pick<BundleLexicon, "cells" | "principalParts">, lexeme: BundleLexeme | undefined, orthography: string): readonly TaggedText[] => {
+export const principalParts = (lexicon: Pick<BundleLexicon, "cells" | "principalParts" | "merges">, lexeme: BundleLexeme | undefined, orthography: string): readonly TaggedText[] => {
   const pos = lexeme?.pos;
   if (lexeme === undefined || pos === undefined) return [];
   const parts = lexicon.principalParts?.[pos];
@@ -129,6 +158,8 @@ export interface ParadigmWord {
   readonly form: WordForm;
   /** Its lexeme and the form key of the cell (lexeme:shereb|form:Aspect=Imp;…), as a token in that form would give. */
   readonly written: LexemeForm;
+  /** The lexemes merged with its lexeme to make the form (ADR 0159), as `ParadigmForm.merged`. */
+  readonly merged: readonly LexemeId[];
 }
 
 /**
@@ -138,11 +169,11 @@ export interface ParadigmWord {
  * word that is an unwritten form of the answer's own lexeme is then another form of it (grammatical),
  * one of another lexeme's is another word (lexical), as for a form some token writes.
  */
-export const paradigmWords = (lexicon: Pick<BundleLexicon, "cells" | "lexemes">, orthography: string, keys: (text: string) => readonly string[]): readonly ParadigmWord[] => {
+export const paradigmWords = (lexicon: Pick<BundleLexicon, "cells" | "lexemes" | "merges">, orthography: string, keys: (text: string) => readonly string[]): readonly ParadigmWord[] => {
   const own = new Map(lexicon.lexemes.map((l) => [l.id, l.feats] as const));
   return paradigmForms(lexicon, orthography).flatMap((f) => {
     const ks = keys(f.spelling);
     if (ks.length !== 1) return [];
-    return [{ key: ks[0] as string, lexeme: f.lexeme, form: { pos: f.pos, feats: { ...(own.get(f.lexeme) ?? {}), ...f.feats } }, written: { lexeme: f.lexeme, form: lexemeFormKey(f.lexeme, f.feats) } }];
+    return [{ key: ks[0] as string, lexeme: f.lexeme, form: { pos: f.pos, feats: { ...(own.get(f.lexeme) ?? {}), ...f.feats } }, written: { lexeme: f.lexeme, form: lexemeFormKey(f.lexeme, f.feats), ...(f.merged.length > 0 && { merged: f.merged }) }, merged: f.merged }];
   });
 };

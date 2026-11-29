@@ -7803,6 +7803,180 @@
         ]
       },
       "note": "oa and ua are not stated free: ua is Bua's own diphthong, where oa is never said (ADR 0156)."
+    },
+    {
+      "id": "grade/paradigm/lexemes-that-differ",
+      "op": "grade",
+      "args": {
+        "profile": "apc-Latn/arabizi",
+        "accept": "sherbo",
+        "answer": "shrebna",
+        "paradigm": {
+          "cells": {
+            "VERB": [
+              "Aspect=Perf;Number=Plur;Person=1",
+              "Aspect=Perf;Number=Plur;Person=3",
+              "Aspect=Perf;Number=Sing;Person=1"
+            ]
+          },
+          "merges": {
+            "VERB": [
+              [
+                "lexeme:perf-1pl"
+              ],
+              [
+                "lexeme:perf-3pl"
+              ],
+              [
+                "lexeme:perf-1sg"
+              ]
+            ]
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:shereb",
+              "pos": "VERB",
+              "paradigm": {
+                "apc-Latn/arabizi": [
+                  "shrebna",
+                  "sherbo",
+                  "shrebt"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "labels": [
+          "grammatical",
+          "phonemic"
+        ],
+        "alignment": [
+          {
+            "op": "substitute",
+            "expected": "sherbo",
+            "actual": "shrebna",
+            "lexemes": {
+              "expected": [
+                "lexeme:perf-3pl"
+              ],
+              "typed": [
+                "lexeme:perf-1pl"
+              ]
+            }
+          }
+        ]
+      },
+      "note": "Another form of the answer's lexeme read back as lexemes (ADR 0159): shrebna (we drank) for sherbo (they drank) is shereb + perf-1pl where the answer is shereb + perf-3pl, as the paradigm's merges say."
+    },
+    {
+      "id": "grade/paradigm/lexemes-that-differ-two-ways",
+      "op": "grade",
+      "args": {
+        "profile": "apc-Latn/arabizi",
+        "accept": "shrebt",
+        "answer": "shrebna",
+        "paradigm": {
+          "cells": {
+            "VERB": [
+              "Aspect=Perf;Number=Plur;Person=1",
+              "Aspect=Perf;Number=Plur;Person=3",
+              "Aspect=Perf;Number=Sing;Person=1"
+            ]
+          },
+          "merges": {
+            "VERB": [
+              [
+                "lexeme:perf-1pl"
+              ],
+              [
+                "lexeme:perf-3pl"
+              ],
+              [
+                "lexeme:perf-1sg"
+              ]
+            ]
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:shereb",
+              "pos": "VERB",
+              "paradigm": {
+                "apc-Latn/arabizi": [
+                  "shrebna",
+                  "sherbo",
+                  "shrebt"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "labels": [
+          "grammatical",
+          "phonemic"
+        ],
+        "alignment": [
+          {
+            "lexemes": {
+              "expected": [
+                "lexeme:perf-1sg"
+              ],
+              "typed": [
+                "lexeme:perf-1pl"
+              ]
+            }
+          }
+        ]
+      },
+      "note": "The swap is by lexeme, not by spelling: shrebt is shereb + perf-1sg, shrebna shereb + perf-1pl."
+    },
+    {
+      "id": "grade/paradigm/no-merges-no-lexemes",
+      "op": "grade",
+      "args": {
+        "profile": "apc-Latn/arabizi",
+        "accept": "sherbo",
+        "answer": "shrebna",
+        "paradigm": {
+          "cells": {
+            "VERB": [
+              "Aspect=Perf;Number=Plur;Person=1",
+              "Aspect=Perf;Number=Plur;Person=3",
+              "Aspect=Perf;Number=Sing;Person=1"
+            ]
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:shereb",
+              "pos": "VERB",
+              "paradigm": {
+                "apc-Latn/arabizi": [
+                  "shrebna",
+                  "sherbo",
+                  "shrebt"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "labels": [
+          "grammatical",
+          "phonemic"
+        ],
+        "alignment": [
+          {
+            "op": "substitute",
+            "expected": "sherbo",
+            "actual": "shrebna"
+          }
+        ]
+      },
+      "note": "A paradigm that names no merges (a language that does not merge lexemes) gives another form as before, with no lexemes to tell apart."
     }
   ]
 }

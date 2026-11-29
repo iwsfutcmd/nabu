@@ -10,7 +10,7 @@
  */
 import type { BundleLexeme, PartCredit, PartId, SchemeId, TaggedText, Token } from "@nabu/schema";
 import { lexemesById, type CourseView } from "../lesson/course.ts";
-import type { AlignOp, MissLabel, Verdict } from "../match/grade.ts";
+import type { AlignOp, LexemeSwap, MissLabel, Verdict } from "../match/grade.ts";
 import type { CompiledProfile } from "../profile/compile.ts";
 import { isCorrect, type Exercise, type Facet, type Outcome, type SelfRating } from "../lesson/exercise.ts";
 import { asksOf, formsOf, skillOf, TEMPLATES } from "../lesson/templates.ts";
@@ -81,7 +81,7 @@ type WordStatus = "right" | "spelling" | "form" | "wrong";
  * Units are compared without vowel marks: the displayed words carry the marks a course's
  * vocalization adds (ADR 0053), while the accept sets they are matched against may not.
  */
-const wordStatuses = (canonical: TaggedText, alignment: readonly AlignOp[], profile: CompiledProfile): readonly { readonly token: Token; readonly status: WordStatus }[] => {
+const wordStatuses = (canonical: TaggedText, alignment: readonly AlignOp[], profile: CompiledProfile): readonly { readonly token: Token; readonly status: WordStatus; readonly swap?: LexemeSwap }[] => {
   const key = (unit: string): string => profile.marks?.strip(unit) ?? unit;
   const byUnit = new Map<string, AlignOp[]>();
   for (const op of alignment) {
@@ -89,13 +89,14 @@ const wordStatuses = (canonical: TaggedText, alignment: readonly AlignOp[], prof
     const k = key(op.expected);
     byUnit.set(k, [...(byUnit.get(k) ?? []), op]);
   }
-  const out: { token: Token; status: WordStatus }[] = [];
+  const out: { token: Token; status: WordStatus; swap?: LexemeSwap }[] = [];
   for (const token of canonical.tokens) {
     if (token.kind !== "lexical" && token.kind !== "number") continue;
     const units = profile.units(profile.normalize(token.surface)).map(key);
     const labels = new Set<MissLabel>();
     let found = units.length > 0;
     let matched = true;
+    let swap: LexemeSwap | undefined;
     for (const u of units) {
       const op = byUnit.get(u)?.shift();
       if (op === undefined) {
@@ -104,6 +105,7 @@ const wordStatuses = (canonical: TaggedText, alignment: readonly AlignOp[], prof
       }
       if (op.op !== "match") matched = false;
       for (const l of op.labels ?? []) labels.add(l);
+      if ((op.op === "match" || op.op === "substitute") && op.lexemes !== undefined) swap = op.lexemes;
     }
     const only = (allowed: readonly MissLabel[]): boolean => [...labels].every((l) => allowed.includes(l));
     const status: WordStatus = !found
@@ -115,9 +117,23 @@ const wordStatuses = (canonical: TaggedText, alignment: readonly AlignOp[], prof
           : labels.has("grammatical") && !labels.has("lexical")
             ? "form"
             : "wrong";
-    out.push({ token, status });
+    out.push({ token, status, ...(swap !== undefined && { swap }) });
   }
   return out;
+};
+
+/**
+ * The feature values a word read back as lexemes got wrong (ADR 0159): those the expected lexemes
+ * the answer lacks bring and the typed lexemes in their place do not (shrebna for sherbo: Person=3,
+ * never Aspect=Perf or Number=Plur, which both bring). Undefined where the lexicon does not say what
+ * they bring.
+ */
+const swappedValues = (swap: LexemeSwap, lexemes: ReadonlyMap<string, BundleLexeme> | undefined): Readonly<Record<string, string>> | undefined => {
+  if (lexemes === undefined) return undefined;
+  const brought = (ids: readonly string[]): Record<string, string> => Object.assign({}, ...ids.map((id) => lexemes.get(id)?.realises ?? {})) as Record<string, string>;
+  const expected = brought(swap.expected);
+  const typed = brought(swap.typed);
+  return Object.fromEntries(Object.entries(expected).filter(([name, value]) => typed[name] !== value));
 };
 
 
@@ -151,7 +167,7 @@ export const creditOf = (ex: Exercise, outcome: Outcome, profiles: ReadonlyMap<s
       };
       const script = new Map<PartId, "right" | "wrong">();
       const leftover = (part: PartId): boolean => (lexemes?.get(part)?.leftovers?.spelling as readonly string[] | undefined)?.includes(ex.orthography) === true;
-      for (const { token, status } of wordStatuses(ex.canonical, outcome.alignment, profile)) {
+      for (const { token, status, swap } of wordStatuses(ex.canonical, outcome.alignment, profile)) {
         const ids = lexemeIdsOf(token);
         const base = baseIdOf(token);
         if (status === "right" || status === "spelling") {
@@ -161,10 +177,15 @@ export const creditOf = (ex: Exercise, outcome: Outcome, profiles: ReadonlyMap<s
           // character too: yue's is a leftover where the course has another character read alike).
           if (status === "spelling" && base !== undefined && leftover(base)) script.set(base, "wrong");
         } else if (status === "form" && base !== undefined) {
-          // The right lexeme in another form: the form's values, and what else the token writes, missed.
+          // The right lexeme in another form: the form's values, and what else the token writes, missed;
+          // where the word is read back as lexemes (ADR 0159), only those the answer put another in place
+          // of, and the values they bring that the typed ones do not (the stem and a prefix got right stay right).
           mark(base, "right");
-          for (const id of ids) if (id !== base) mark(id, "wrong");
-          for (const [name, said] of Object.entries(baseOf(token)?.feats ?? {})) for (const value of said.split(",")) mark(featureId(name, value), "wrong");
+          const missed = swap === undefined ? undefined : new Set(swap.expected);
+          const values = swap === undefined ? undefined : swappedValues(swap, lexemes);
+          for (const id of ids) if (id !== base) mark(id, missed === undefined || missed.has(id) ? "wrong" : "right");
+          for (const [name, said] of Object.entries(baseOf(token)?.feats ?? {}))
+            for (const value of said.split(",")) mark(featureId(name, value), values === undefined || values[name] === value ? "wrong" : "right");
         } else for (const id of ids) mark(id, "wrong");
       }
       // What no word carries (a rule, a value no word missed) follows the answer: shown where the

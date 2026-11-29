@@ -3756,6 +3756,13 @@ class WrittenLexeme(BaseModel):
     rel: Annotated[
         UdRelation | None, Field(description="Its Universal Dependencies relation to `head`.")
     ] = None
+    merged: Annotated[
+        list[LexemeId] | None,
+        Field(
+            description="On a base, in a language that merges lexemes (ADR 0158, 0159): the lexemes merged with it that write no letters apart from it, zero ones included, in the token's order (apc shrebt: perf-1sg; chg باردیم's base: none, its suffixes are lexemes of the token). Their values are in `feats`.",
+            min_length=1,
+        ),
+    ] = None
 
 
 class RubySegment(BaseModel):
@@ -4106,6 +4113,9 @@ class BundleFile(BaseModel):
 
 
 type CellsAdditionalProperty = Annotated[list[BundleCell], Field(min_length=1)]
+
+
+type MergesAdditionalProperty = Annotated[list[list[LexemeId]], Field(min_length=1)]
 
 
 type PrincipalPartsAdditionalProperty = Annotated[list[BundleCell], Field(min_length=1)]
@@ -6208,9 +6218,9 @@ class BundleManifest(BaseModel):
         frozen=True,
     )
     formatVersion: Annotated[
-        Literal[5],
+        Literal[6],
         Field(
-            description="5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated."
+            description="6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated."
         ),
     ]
     id: Annotated[
@@ -6775,6 +6785,12 @@ class BundleLexeme(BaseModel):
     pos: PartOfSpeech | None = None
     realises: UdFeatures | None = None
     head: FunctionHead | None = None
+    at: Annotated[
+        Literal["before"] | None,
+        Field(
+            description="A lexeme that merges before its base (its `on.at`: a prefix, apc's impf-3), so a word's merged lexemes stand in their order around it (a token's `merged`, the lexicon's `merges`). Absent: after it, or a lexeme that merges onto none."
+        ),
+    ] = None
     feats: Annotated[
         UdFeatures | None,
         Field(
@@ -6811,6 +6827,13 @@ class BundleLexeme(BaseModel):
         dict[OrthographyId, ParadigmAdditionalProperty] | None,
         Field(
             description="Its forms in each course orthography, one for each of its category's `cells` in the lexicon's order (docs/rules-design.md, stage 4): what the rules give, or the lexeme's own pinned or listed form where it has one for the cell. The grader knows a typed word among them as this lexeme's form in that cell. Absent: its category has no cells.",
+            min_length=1,
+        ),
+    ] = None
+    merges: Annotated[
+        dict[BundleCell, list[LexemeId]] | None,
+        Field(
+            description="Where the lexemes merged with it to make a cell are not its category's (the lexicon's `merges`): those cells' lexemes, by cell.",
             min_length=1,
         ),
     ] = None
@@ -7329,6 +7352,13 @@ class BundleLexicon(BaseModel):
         dict[PartOfSpeech, CellsAdditionalProperty] | None,
         Field(
             description="For each category the language's rules inflect, the cells its lexemes' paradigms list, in order (docs/rules-design.md, stage 4): those the course's tokens choose on the category, each value of them one the course teaches (a node introduces it, the category's citation or bare cell has it, or the course teaches no value of its feature), with the principal parts' cells. A lexeme's `paradigm` follows this order. Absent: the language has no rules, or the course writes no such cell.",
+            min_length=1,
+        ),
+    ] = None
+    merges: Annotated[
+        dict[PartOfSpeech, MergesAdditionalProperty] | None,
+        Field(
+            description="In a language that merges lexemes (ADR 0158, 0159): for each category of `cells`, the lexemes merged with a base to make each cell, in the same order, in the order a token writes them (the base left out; zero ones included): what a form of a paradigm is made of, so a typed word is read back as lexemes. A lexeme whose own values make a cell otherwise lists its own (its `merges`).",
             min_length=1,
         ),
     ] = None

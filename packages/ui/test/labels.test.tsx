@@ -5,7 +5,7 @@
  * lexical, grammatical and order wait.
  */
 import type { AlignOp } from "@nabu/core";
-import { allSentences, createGrader, gradeExercise, profileOf, type Outcome, type TranslateType } from "@nabu/core/lesson";
+import { allSentences, createGrader, gradeExercise, paradigmForms, profileOf, type Outcome, type TranslateType } from "@nabu/core/lesson";
 import { surfaceOf } from "@nabu/core/text";
 import type { TaggedText } from "@nabu/schema";
 import { describe, expect, it } from "vitest";
@@ -167,5 +167,35 @@ describe("every label, the worst first, each with its words", () => {
     const html = render(<Feedback ex={ex} outcome={typo} course={es} ruby={false} marks="show" />);
     expect(linesOf(html)).toEqual([]);
     expect(html).toContain("Correct, but watch the typo.");
+  });
+});
+
+describe("another form told as the pieces that differ (ADR 0159)", () => {
+  const ORTH = "apc-Latn/arabizi";
+  const apc = loadCourse("apc", ORTH);
+  const apcGrader = createGrader(apc);
+  const WE = "Aspect=Perf;Number=Plur;Person=1";
+  // A sentence whose verb is in the past, I: typed with the we-ending instead.
+  const found = allSentences(apc).flatMap((s) => {
+    const form = s.forms[ORTH];
+    if (!s.production || form?.reverse === undefined) return [];
+    const token = form.text.tokens.find((t) => t.lexemes?.length === 1 && t.lexemes[0]?.merged?.join() === "lexeme:perf-1sg");
+    const lexeme = token?.lexemes?.[0]?.lexeme;
+    const we = paradigmForms(apc.lexicon, ORTH).find((f) => f.lexeme === lexeme && f.cell === WE)?.spelling;
+    return token === undefined || we === undefined || we === token.surface ? [] : [{ s, form, word: token.surface, we }];
+  });
+  const pick = found[0];
+  if (pick === undefined) throw new Error("apc has no past verb of the first person");
+  const ex: TranslateType = { template: "translate-type.l1-l2", id: `translate-type.l1-l2:${pick.s.id}`, item: pick.s.id, parts: pick.s.parts, orthography: ORTH, prompt: pick.s.translations[apc.supportKey]?.text as TaggedText, accept: pick.form.reverse as string, canonical: pick.form.text };
+  const typed = surfaceOf(pick.form.text).replace(pick.word, pick.we);
+  const outcome = gradeExercise(ex, { tag: "text", text: typed }, apcGrader);
+  const html = render(<Feedback ex={ex} outcome={outcome} response={{ tag: "text", text: typed }} course={apc} ruby={false} marks="show" />);
+
+  it("names the ending the learner used in place of the answer's, each by its gloss", () => {
+    expect(outcome.labels).toContain("grammatical");
+    expect(html).toContain('data-lexeme-swap="lexeme:perf-1pl lexeme:perf-1sg"');
+    const at = html.indexOf("data-lexeme-swap=");
+    const line = html.slice(at, html.indexOf("</li>", at)).replace(/<[^>]+>/gu, "");
+    expect(line).toMatch(/-na: we.*in place of.*-t: I/su);
   });
 });

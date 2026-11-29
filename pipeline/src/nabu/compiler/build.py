@@ -438,6 +438,14 @@ def compile_form(
                     doc.loc(*at, "tokens"),
                 )
             parts = tk.written(t)
+            merged = _merged_into_base(ctx, t, parts)
+            if merged:
+                base_at = next(
+                    (k for k, p in enumerate(parts) if p.get("base")),
+                    0 if len(parts) == 1 else None,
+                )
+                if base_at is not None:
+                    parts[base_at] = {**parts[base_at], "merged": merged}
             if parts:
                 d["lexemes"] = parts
             if t.readings:
@@ -838,7 +846,7 @@ def compile_course(
     # ---- stage 6: grading
     _grading(ctx, course, units)
     # ---- stage 7: glossary, tiles (script tracks once readings are pinned, below)
-    used = _used(units, compiled_forms, stories.lines, taught)
+    used = _used(units, compiled_forms, stories.lines, taught) | _merging_lexemes(ctx)
     _glossary(ctx, course, units, compiled_forms, stories.lines, used)
     # ---- stage 9: packaging lints
     compiled = Compiled(
@@ -1055,6 +1063,24 @@ def _fold_merged(ctx: Ctx, units: list[Unit]) -> None:
                 folded = _folded(ctx, t)
                 if folded is not None:
                     tokens[k] = folded
+
+
+def _merged_into_base(ctx: Ctx, t: SourceToken, parts: list[dict[str, Any]]) -> list[str]:
+    """The lexemes a folded token merged into its base (`_fold_merged`), zero ones included, in
+    the order it wrote them: what the bundle lists on the base (`merged`, ADR 0159). None where
+    the token merged none."""
+    wrote = ctx.merged.get(id(t))
+    if not wrote:
+        return []
+    left = [str(p["lexeme"]) for p in parts]
+    out: list[str] = []
+    for w in wrote:
+        ident = str(w["lexeme"])
+        if ident in left:
+            left.remove(ident)
+        else:
+            out.append(ident)
+    return out
 
 
 def _folded(ctx: Ctx, t: SourceToken) -> SourceToken | None:
@@ -1855,6 +1881,15 @@ def _used(
     return out
 
 
+def _merging_lexemes(ctx: Ctx) -> set[str]:
+    """In a language that merges lexemes (ADR 0158), every lexeme that merges onto a base (its
+    `on`), zero ones included: the bundle ships them, since a token's `merged` and the paradigms'
+    `merges` name them (ADR 0159: what a form is made of)."""
+    if ctx.lang.declared.requires is None:
+        return set()
+    return {str(e.id) for e in ctx.lang.lexicon.lexemes if e.on is not None}
+
+
 def _lexicon(ctx: Ctx, course: CourseSource, doc: Doc) -> None:
     """What a schema cannot say of a lexicon and its language (docs/migration-design.md, "Left
     to lints"): an entry is one kind of lexeme, a form says how it is written, a listed form
@@ -2405,6 +2440,8 @@ def _bundle_lexicon(
             k["realises"] = dict(entry.realises)
         if entry.head is not None:
             k["head"] = entry.head.model_dump(exclude_none=True)
+        if entry.on is not None and str(entry.on.at or "") == "before":
+            k["at"] = "before"
         feats = lang.lexical(entry)
         if feats:
             k["feats"] = feats

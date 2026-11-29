@@ -63,6 +63,12 @@ export interface Realisation {
    */
   readonly free?: readonly string[];
   /**
+   * Realised by cell in a language that merges lexemes (ADR 0158, 0159): the lexemes merged with the base to make
+   * the cell (`mergeFor`), before it and after it, in the order a token writes them; zero ones included. What a
+   * paradigm's form is made of, so a typed word is read back as lexemes.
+   */
+  readonly merged?: { readonly before: readonly string[]; readonly after: readonly string[] };
+  /**
    * In a language that merges lexemes (ADR 0158: its `requires`), the features a token still lacks:
    * those its base's category and its lexemes require that no lexeme of it brings. A token with any
    * is incomplete: its form is shown (the rules explorer) but it is no word to write.
@@ -763,7 +769,8 @@ export const realise = (lang: CompiledLanguage, lexeme: string, cell: UdFeatures
       found === undefined
         ? [{ lexeme, feats: cell, base: true }]
         : [...found.before.map((l) => ({ lexeme: l })), { lexeme, base: true }, ...found.after.map((l) => ({ lexeme: l }))];
-    const got = realiseToken(lang, written, options);
+    const realised = realiseToken(lang, written, options);
+    const got = realised.ok && found !== undefined ? ok({ ...realised.value, merged: { before: found.before, after: found.after } }) : realised;
     // Listed strict, a cell its lexemes say nothing of (none writes a letter or chooses the stem, no rewrite runs,
     // no stored form stands there) is no-rule, unless it is the citation cell: a noun's plural is never its singular.
     if (options.strict === true && found !== undefined && got.ok && got.value.inflected !== true && got.value.steps.length === 0 && got.value.status === "given") {

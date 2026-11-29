@@ -7,7 +7,7 @@
   "required": ["formatVersion", "id", "course", "target", "orthographies", "support", "lexicon", "versions", "files", "credits", "units", "licenses", "provenance"],
   "additionalProperties": false,
   "properties": {
-    "formatVersion": { "description": "5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.", "const": 5 },
+    "formatVersion": { "description": "6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.", "const": 6 },
     "id": { "description": "sha256 of the manifest without this field.", "type": "string", "pattern": "^[0-9a-f]{64}$" },
     "course": { "type": "string" },
     "target": { "$ref": "common.schema.json#/$defs/ScriptedLangTag" },
@@ -129,6 +129,13 @@
           "propertyNames": { "$ref": "common.schema.json#/$defs/PartOfSpeech" },
           "additionalProperties": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/BundleCell" } }
         },
+        "merges": {
+          "description": "In a language that merges lexemes (ADR 0158, 0159): for each category of `cells`, the lexemes merged with a base to make each cell, in the same order, in the order a token writes them (the base left out; zero ones included): what a form of a paradigm is made of, so a typed word is read back as lexemes. A lexeme whose own values make a cell otherwise lists its own (its `merges`).",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "$ref": "common.schema.json#/$defs/PartOfSpeech" },
+          "additionalProperties": { "type": "array", "minItems": 1, "items": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/LexemeId" } } }
+        },
         "principalParts": {
           "description": "For each category, the cells shown after a lemma wherever a word is presented as itself, in order (the language's `principalParts`): each one of its `cells`.",
           "type": "object",
@@ -164,6 +171,10 @@
         "pos": { "$ref": "common.schema.json#/$defs/PartOfSpeech" },
         "realises": { "$ref": "common.schema.json#/$defs/UdFeatures" },
         "head": { "$ref": "lexicon.schema.json#/$defs/FunctionHead" },
+        "at": {
+          "description": "A lexeme that merges before its base (its `on.at`: a prefix, apc's impf-3), so a word's merged lexemes stand in their order around it (a token's `merged`, the lexicon's `merges`). Absent: after it, or a lexeme that merges onto none.",
+          "const": "before"
+        },
         "feats": {
           "description": "Its lexical features, every one: what its entry stores and what a default of its language gives (mano and casa are both Gender Fem here). A choice that asks which lexeme offers only lexemes with the answer's part of speech and these, exactly (ADR 0132).",
           "$ref": "common.schema.json#/$defs/UdFeatures"
@@ -196,6 +207,13 @@
           "minProperties": 1,
           "propertyNames": { "$ref": "common.schema.json#/$defs/OrthographyId" },
           "additionalProperties": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/BundleParadigmForm" } }
+        },
+        "merges": {
+          "description": "Where the lexemes merged with it to make a cell are not its category's (the lexicon's `merges`): those cells' lexemes, by cell.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "$ref": "#/$defs/BundleCell" },
+          "additionalProperties": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/LexemeId" } }
         },
         "regularised": {
           "description": "Where realising with blocking off (no listed form or stated class: ADR 0145) gives another form than `paradigm`: per orthography, that form by cell. The regularised form a learner may build (tenió for tuvo). Absent: none differs.",
