@@ -133,7 +133,8 @@ learner turns it on, then over every word or the words whose vowels are still ne
 fa-Latn/transcription's `spell` (profiles/fa-Latn.transcription.yaml; every line REVIEW):
 
 - **Letters**: Tehran's vowels a e o, ā i u, ey; consonants b p t j č x d r z ž s š f q ġ k g l m n v h y, ʿ for ع.
-  Letters that say one sound share its Latin (ت ط t; ث س ص s; ذ ز ض ظ z; ح ه h); ق q and غ ġ stay apart. No capitals.
+  Letters that say one sound share its Latin (ت ط t; ث س ص s; ذ ز ض ظ z; ح ه h); ق q and غ ġ stay apart
+  (the owner, 2026-11-29: some dialects still tell them apart, though Tehran does not). No capitals.
 - **What the form leaves open** is read from its signs: و and ی are consonants before a vowel, at a word's start and
   after a short or long vowel, and و between a consonant and ā (šalvār); i before ā after a consonant takes the glide
   (siyāh, xiyābān, piyāde). Where that guess is wrong the form says so with a sign of no vowel inside the stem: دَرْیا
@@ -144,11 +145,17 @@ fa-Latn/transcription's `spell` (profiles/fa-Latn.transcription.yaml; every line
   spelling is as before (conformance/spell-fa.json). The transcription writes `=` as a hyphen: ketāb-e, pedar-am,
   xāne-ye, rang-i, ġazā-ye, ketāb-hā-ye.
 - **Hyphens** also stand for every half-space (ketāb-hā, se-šanbe, arzān-tar) and after a verb's prefix.
-- **Stress**: Persian stresses a word's last syllable, its clitics left out (the grammars' general rule, not yet checked against a page: REVIEW against Yousef 2018 and Windfuhr & Perry's chapter in Windfuhr 2009, both in the library),
-  and that is not marked (ketāb, raftam, ketāb-hā, ketāb-e). Marked with the acute: a verb's first prefix (mí-ravam,
-  bé-xaram, ná-raftam, né-mi-xoram, bí-yā), and seven words whose own stress is not final, which carry U+0301 on the
-  stressed vowel in their lexical forms (dropped by both Arabic spellings): bále, ámmā, lótfan, máʿmulan, kámi,
-  bébaxšid, béfarmāyid. REVIEW: each of the seven, and the days of the week (left final: šanbe, yekšanbe).
+- **Stress** (checked against Yousef 2018, section 2.1.4): a noun or adjective is stressed on its last syllable, and so
+  is a word a stress-bearing suffix makes (-hā, -ān, the derivational -i); the ezafe, the indefinite -i, the
+  possessives, the copula and a verb's person endings leave the stress where it was. Final stress is not marked
+  (ketāb, ketāb-hā, dustān-e, ketāb-e). Marked with the acute: a verb's first prefix, the negative before mi- (mí-ravam,
+  bé-xaram, ná-raftam, né-mi-xoram, bí-yā: Yousef's own examples); a verb with no prefix, on its stem's last syllable
+  before the person ending (ráftam, dā́ram, hástam, āmádid; āmad with no ending is final); and seven words whose own
+  stress is not final, which carry U+0301 on the stressed vowel in their lexical forms (dropped by both Arabic
+  spellings): bále (Yousef, table 11.1), kámi (its -i the unstressed indefinite, section 7.10), bébaxšid and
+  béfarmāyid (be- imperatives), and ámmā, lótfan, máʿmulan, which Yousef writes without a stress (REVIEW). Not modelled:
+  the vocative's initial stress (section 3.6), xéyli's in an affirmative sentence (section 7.9: the second syllable in a
+  negative one), and the days of the week, left final (šanbe, yekšanbe; REVIEW).
 - **Readings** are pinned on every token (`readings: {persian-transcription: …}`), written from the forms by
   `cd pipeline && uv run nabu readings ../courses/fa --scheme persian-transcription` (`--check` in tests); the compiler
   checks them against the forms (`form.reading`) and the readings consistency check (ADR 0135). A word of a phrase
