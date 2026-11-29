@@ -79,9 +79,10 @@ export interface CourseFiles {
 }
 
 /**
- * The bundle format this build reads (the manifest's `formatVersion`): 6, format 5 with the lexemes
- * merged into each base (a token lexeme's `merged`) and making each cell (the lexicon's `merges`, a
- * lexeme's own where they differ: ADR 0159, a typed word read back as lexemes). 5 was format 4 with the
+ * The bundle format this build reads (the manifest's `formatVersion`): 7, format 6 with the words of the
+ * language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6 was format 5
+ * with the lexemes merged into each base (a token lexeme's `merged`) and making each cell (the lexicon's
+ * `merges`, a lexeme's own where they differ: ADR 0159, a typed word read back as lexemes). 5 was format 4 with the
  * lexicon's `cells` and `principalParts` and each lexeme's `paradigm` and `regularised` (docs/rules-design.md,
  * stage 4: the compiler lists a lexeme's forms, the device looks them up). 4 was format 3 with the profiles'
  * and schemes' statements in place of `soundAlike` and `variants` and each lexeme's `leftovers` (ADR
@@ -90,7 +91,7 @@ export interface CourseFiles {
  * format is refused whole: one a device kept from before is fetched again, and one from a later
  * build asks for the app to be updated.
  */
-export const BUNDLE_FORMAT = 6;
+export const BUNDLE_FORMAT = 7;
 
 export type CourseError =
   | { readonly code: "format"; readonly version: unknown }

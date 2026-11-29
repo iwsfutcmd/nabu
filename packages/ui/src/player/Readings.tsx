@@ -8,7 +8,7 @@
  * Chaghatay) may show over every word or only over the words whose reading is still new; one such
  * layer is then a choice of three (All words, New words, Off), as vowel marks are.
  */
-import { hasOpenLetters, readingScheme, readingTag } from "@nabu/core";
+import { hasOpenLetters, readingScheme, shownReadingTag } from "@nabu/core";
 import { schemeName as nameOfScheme } from "@nabu/i18n";
 import type { AnnotationLayer, OrthographyProfile, SchemeId, TaggedText } from "@nabu/schema";
 import { useState, type JSX } from "react";
@@ -18,13 +18,13 @@ import styles from "./Player.module.css";
 
 /**
  * How a word's reading in a scheme is tagged as text of its own: the profile's reading layer names
- * its language (ADR 0071), else the scheme's data does (ADR 0109), else it takes the text it reads.
+ * its language (ADR 0071), else the scheme's data does (core `shownReadingTag`, ADR 0109), else it
+ * takes the text it reads.
  */
 export const readingTagIn = (profile: OrthographyProfile | undefined, scheme: string, base: Pick<TaggedText, "lang" | "orthography">): Pick<TaggedText, "lang" | "orthography"> => {
   const layer = profile?.annotations?.find((a) => a.kind === "reading" && a.scheme === scheme);
   if (layer?.lang !== undefined) return { lang: layer.lang, orthography: base.orthography };
-  const lang = readingScheme(scheme)?.lang;
-  return readingTag(scheme) ?? (lang === undefined ? base : { lang, orthography: base.orthography });
+  return shownReadingTag(scheme, base);
 };
 
 /** The profile's reading layers shown as ruby, in profile order. */

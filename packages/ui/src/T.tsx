@@ -6,9 +6,11 @@
  * - `dir` comes from the script (Intl-independent CLDR table), never from the
  *   language name or the surrounding UI. An element with `dir` is a bidi
  *   isolate, so target text never reorders the chrome around it.
- * - Fonts and line height come from the orthography profile, else the script. A
+ * - Fonts and line height come from the orthography profile, for text in its script, else the script. A
  *   family whose stylesheet loads with its text (fonts.ts: the Han families) is
  *   loaded when text first names it.
+ * - A run of the language taught that a text quotes (ADR 0161: Persian in an English form name) is
+ *   set apart: its own lang, dir (so an isolate) and face.
  * - Tokens are wrapped whole (§6.8): a cursive or conjunct-forming run is never
  *   split into per-letter elements. Ruby splits only at RubySegment bases.
  * - Vocalization (§6.6): text is stored vocalized; `marks="hide"` strips the
@@ -18,8 +20,8 @@ import { openLetters, schemeSpelling } from "@nabu/core";
 import { lexemeIdsOf } from "@nabu/core/lesson";
 import { graphemeCount, parseExemplarSet } from "@nabu/core/text";
 import { directionOf, fontStackFor, italicAllowed, scriptOf } from "@nabu/i18n";
-import type { SchemeId, TaggedText, Token } from "@nabu/schema";
-import { Fragment, useCallback, useMemo, useRef, type CSSProperties, type JSX } from "react";
+import type { Quote, SchemeId, TaggedText, Token } from "@nabu/schema";
+import { Fragment, useCallback, useMemo, useRef, type CSSProperties, type JSX, type ReactNode } from "react";
 import { useIsTarget, useOrthography } from "./context.tsx";
 import { useFonts } from "./fonts.ts";
 import { useHomograph, useOpenLettersKept, useReadingFaded, useWordStatus, type Marks } from "./marks.tsx";
@@ -188,6 +190,52 @@ export const useShowsRuby = (): ((text: TaggedText, scheme: SchemeId) => boolean
   return (text, scheme) => text.tokens.some((t) => (t.ruby?.[scheme]?.length ?? 0) > 0 && shows(t, scheme, text.orthography));
 };
 
+/** A text's tokens in runs: those it quotes alike (`quote`, ADR 0161) together, the rest as they come. */
+interface Run {
+  readonly quote: Quote | undefined;
+  readonly start: number;
+  readonly tokens: readonly Token[];
+}
+
+const runsOf = (tokens: readonly Token[]): readonly Run[] => {
+  const runs: { quote: Quote | undefined; start: number; tokens: Token[] }[] = [];
+  tokens.forEach((token, index) => {
+    const last = runs.at(-1);
+    const same = last !== undefined && last.quote?.lang === token.quote?.lang && last.quote?.orthography === token.quote?.orthography;
+    if (same) last.tokens.push(token);
+    else runs.push({ quote: token.quote, start: index, tokens: [token] });
+  });
+  return runs;
+};
+
+/**
+ * A run of the language taught that a text in another language quotes (ADR 0161: a form's name
+ * citing Persian, was (بود-): we): tagged with its own language, isolated by its own direction (an
+ * element with `dir` is a bidi isolate), set in its orthography's face where the course's profiles
+ * are at hand, else its script's, and upright where its script has no italic.
+ */
+const Quoted = ({ quote, children }: { readonly quote: Quote; readonly children: ReactNode }): JSX.Element => {
+  const profile = useOrthography(quote.orthography);
+  const font = fontStackFor(quote.lang, inScriptOf(quote) ? profile?.fonts : undefined);
+  useFonts(font.family);
+  return (
+    <span
+      lang={quote.lang}
+      dir={directionOf(quote.lang)}
+      className={styles.quote}
+      data-quote={quote.orthography}
+      data-script={scriptOf(quote.lang)}
+      data-upright={italicAllowed(quote.lang) ? undefined : ""}
+      style={{ "--nabu-text-font": font.family } as CSSProperties}
+    >
+      {children}
+    </span>
+  );
+};
+
+/** Whether a text is in its orthography's script (an orthography id starts with a tag that names one). */
+const inScriptOf = (text: { readonly lang: string; readonly orthography: string }): boolean => scriptOf(text.lang) === scriptOf(text.orthography.split("/")[0] ?? "");
+
 export const T = ({ text, as: Tag = "span", ruby = false, marks = "show", highlight, emphasis, current, focus, className, id, onTokenPress, pressed }: TProps): JSX.Element => {
   const profile = useOrthography(text.orthography);
   const target = useIsTarget(text.orthography);
@@ -206,7 +254,9 @@ export const T = ({ text, as: Tag = "span", ruby = false, marks = "show", highli
   // A faded reading goes, or keeps only what the script leaves unwritten (ADR 0141).
   const rubyOf = (token: Token, index: number): SchemeId | false => (fadedAt(token, index) && !keepOpen ? false : ruby);
   const stripOf = (token: Token): RegExp | undefined => (marks === "hide" || (marks === "new" && known(token)) ? strip : undefined);
-  const font = fontStackFor(text.lang, profile?.fonts);
+  // The orthography's faces are for text in its script: a reading in Latin letters tagged with the
+  // Persian it reads (fa-Latn in fa-Arab/standard) takes the Latin stack, not Vazirmatn.
+  const font = fontStackFor(text.lang, inScriptOf(text) ? profile?.fonts : undefined);
   useFonts(font.family);
   const rubyLang = ruby === false ? undefined : profile?.annotations?.find((a) => a.kind === "reading" && a.scheme === ruby)?.lang;
   // A layer in another script than its text loads that script's face too: the characters over
@@ -246,26 +296,38 @@ export const T = ({ text, as: Tag = "span", ruby = false, marks = "show", highli
       style={style}
       ref={setElement}
     >
-      {text.tokens.map((token, index) => (
-        <TokenView
-          key={index}
-          token={token}
-          index={index}
-          ruby={rubyOf(token, index)}
-          rubyLang={rubyLang}
-          strip={stripOf(token)}
-          lift={liftFor(token, index)}
-          highlighted={highlight?.includes(index) ?? false}
-          emphasized={emphasis?.includes(index) ?? false}
-          spoken={current === index}
-          focus={focus?.token === index ? focus.segment : undefined}
-          onPress={onTokenPress}
-          pressed={pressed === index}
-          open={keepOpen && fadedAt(token, index)}
-          homograph={token.kind === "lexical" && homograph(token.surface, text.orthography)}
-          orthography={text.orthography}
-        />
-      ))}
+      {runsOf(text.tokens).map(({ quote, start, tokens }) => {
+        const views = tokens.map((token, i) => {
+          const index = start + i;
+          return (
+            <TokenView
+              key={index}
+              token={token}
+              index={index}
+              ruby={rubyOf(token, index)}
+              rubyLang={rubyLang}
+              strip={stripOf(token)}
+              lift={liftFor(token, index)}
+              highlighted={highlight?.includes(index) ?? false}
+              emphasized={emphasis?.includes(index) ?? false}
+              spoken={current === index}
+              focus={focus?.token === index ? focus.segment : undefined}
+              onPress={onTokenPress}
+              pressed={pressed === index}
+              open={keepOpen && fadedAt(token, index)}
+              homograph={token.kind === "lexical" && homograph(token.surface, text.orthography)}
+              orthography={text.orthography}
+            />
+          );
+        });
+        return quote === undefined ? (
+          <Fragment key={start}>{views}</Fragment>
+        ) : (
+          <Quoted key={start} quote={quote}>
+            {views}
+          </Quoted>
+        );
+      })}
     </Tag>
   );
 };

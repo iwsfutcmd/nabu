@@ -54,6 +54,11 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - Visual baselines are only valid from the pinned container; never update them from a bare host run.
 - Lint rules and their fixtures live in packages/lint. A new rule needs a fixture that proves it fires.
 - Write invisible characters (ZWNJ, bidi controls) as \u escapes in source, never literally.
+- A text in another language that quotes the language taught (a form's name in English citing Persian, was (بود-):
+  we) carries it as a token's `quote` (ADR 0161: the course orthography and its tag), which the compiler sets
+  (`_quote`: words in another script, what stands between two, a hyphen joined to one); <T> sets each run apart,
+  isolated, in that orthography's face and direction. An orthography's faces are for text in its script only, and a
+  reading shown as text of its own is tagged by core `shownReadingTag` (fa's transcription is fa-Latn, never fa-Arab).
 - Italics only where the script has them (@nabu/i18n `italicAllowed`, data/script-overlay.json `italic`: Latin,
   Cyrillic, Greek, Armenian): <T> sets any other upright (`data-upright`), whatever its surroundings; chrome italics are
   `font-style: var(--nabu-italic, normal)`, which useChrome sets by the UI language's script. stylelint rejects a
@@ -907,7 +912,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   never a card, and nothing logged before 2026-11-22 counts. A lemma shown as the lexicon spells it is logged with no
   `feats` (the bundle does not say which cell a lemma is).
 - A token of letters is of kind `lexical` (beside `punct`, `space`, `number`, `symbol`); the UI writes it as
-  `data-kind`. A bundle's `formatVersion` is 6 (`BUNDLE_FORMAT` in core, `FORMAT_VERSION` in the compiler): raise both
+  `data-kind`. A bundle's `formatVersion` is 7 (`BUNDLE_FORMAT` in core, `FORMAT_VERSION` in the compiler): raise both
   when a bundle's shape or a token's changes, so a device refuses a cached bundle it cannot read and fetches the new
   one. A session kept part-way is tied to its bundle and starts afresh.
 - Tags, features and relations are Universal Dependencies' and a gloss's abbreviations the Leipzig Glossing Rules'

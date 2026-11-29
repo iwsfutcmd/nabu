@@ -1097,6 +1097,7 @@ export interface NabuSchemaIndex {
   readonly TaggedText: TaggedText;
   readonly TokenKind: TokenKind;
   readonly Token: Token;
+  readonly Quote: Quote;
   readonly WrittenLexeme: WrittenLexeme;
   readonly RubySegment: RubySegment;
 }
@@ -1229,6 +1230,7 @@ export interface Token {
    * @minItems 1
    */
   readonly lexemes?: readonly WrittenLexeme[];
+  readonly quote?: Quote;
 }
 /**
  * One lexeme a token writes, as a bundle has it: a course source's token lexeme, with its full id.
@@ -1265,6 +1267,16 @@ export interface WrittenLexeme {
    * @minItems 1
    */
   readonly merged?: readonly LexemeId[];
+}
+/**
+ * A token of the language taught that a text in another language quotes (ADR 0161): a form's name or a note in English citing Persian (was (بود-): we). The course orthography it is written in, and its tag: <T> sets each run of tokens quoting alike apart, isolated, in that orthography's face and direction. The compiler marks every word of the text in another script than the text's, the punctuation and spaces between two of them, and a hyphen joined to one (a cited stem or ending).
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "Quote".
+ */
+export interface Quote {
+  readonly lang: ScriptedLangTag;
+  readonly orthography: OrthographyId;
 }
 /**
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
@@ -1746,9 +1758,9 @@ export interface AudioVerdict {
  */
 export interface BundleManifest {
   /**
-   * 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.
+   * 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.
    */
-  readonly formatVersion: 6;
+  readonly formatVersion: 7;
   /**
    * sha256 of the manifest without this field.
    */

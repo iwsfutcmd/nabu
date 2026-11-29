@@ -11,6 +11,17 @@
   font-style: normal;
 }
 
+/* A run of the language taught that the text quotes (ADR 0161): in its own face, which <T> sets on it. */
+.quote {
+  font-family: var(--nabu-text-font);
+}
+
+.quote[data-upright] {
+  --nabu-italic: normal;
+
+  font-style: normal;
+}
+
 /* tate-chū-yoko: has no effect in horizontal text, so it can always be set */
 .token[data-tcy] {
   text-combine-upright: all;
