@@ -1,0 +1,436 @@
+# Persian (fa), the closed-first track (ADR 0162), its vocabulary phase, unit 4: the city, its places, getting about
+# (on foot, by bus, metro and taxi) and directions; a story.
+# Written by the track's generator (library: nabu/notes/fa/generator); drafted by an LLM: every sentence awaits review.
+id: cv04
+title:
+  en: In the city
+cefr: A1
+nodes:
+- id: fa.cv04.city
+  kind: lesson
+  introduces:
+  - lexeme:shahr
+  - lexeme:khiyaban
+  - lexeme:ghashang
+  - lexeme:park
+  - lexeme:meydan
+  - lexeme:bebakhshid
+  - lexeme:bank
+  - lexeme:maghaze
+- id: fa.cv04.go
+  kind: lesson
+  introduces:
+  - lexeme:raftan
+  - lexeme:amadan
+  - lexeme:piyade
+- id: fa.cv04.bus
+  kind: lesson
+  introduces:
+  - lexeme:otobus
+  - lexeme:istgah
+  - lexeme:metro
+  - lexeme:dur
+  - lexeme:taksi
+- id: fa.cv04.left
+  kind: lesson
+  introduces:
+  - lexeme:mostaghim
+  - lexeme:rast
+  - lexeme:pichidan
+  - lexeme:samt
+  - lexeme:chap
+- id: fa.cv04.story
+  kind: story
+sentences:
+- id: s.cv04.1
+  node: fa.cv04.city
+  forms:
+    fa-Arab/standard:
+      text: تهران شهرِ بزرگی است.
+      tokens: [{surface: تهران, lexeme: tehran, readings: {persian-transcription: tehrān}}, {surface: شهرِ, lexemes: [{lexeme: shahr, surface: شهرِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: šahr-e}}, {surface: بزرگی, lexemes: [{lexeme: bozorg, surface: بزرگ,
+              base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: bozorg-i}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: تهران شهرِ بزرگی است
+  translations:
+    en: Tehran is a big city.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv04.2
+  node: fa.cv04.city
+  forms:
+    fa-Arab/standard:
+      text: این خیابان خیلی قشنگ است.
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: خیابان, lexeme: khiyaban, readings: {persian-transcription: xiyābān}}, {surface: خیلی, lexeme: kheyli, readings: {persian-transcription: xeyli}}, {surface: قشنگ, lexeme: ghashang, readings: {persian-transcription: qašang}}, {surface: است, lexemes: [{lexeme: budan, base: true},
+            {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: این خیابان خیلی قشنگ است
+  translations:
+    en: |-
+      This street is very pretty.
+      This street is very beautiful.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv04.3
+  node: fa.cv04.city
+  forms:
+    fa-Arab/standard:
+      text: پارک در میدان است.
+      tokens: [{surface: پارک, lexeme: park, readings: {persian-transcription: pārk}}, {surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: میدان, lexeme: meydan, readings: {persian-transcription: meydān}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: پارک در میدان است
+  translations:
+    en: |-
+      The park is in the square.
+      The park is on the square.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv04.4
+  node: fa.cv04.city
+  forms:
+    fa-Arab/standard:
+      text: ببخشید، بانک کجاست؟
+      tokens: [{surface: ببخشید, lexeme: bebakhshid, readings: {persian-transcription: bébaxšid}}, {surface: بانک, lexeme: bank, readings: {persian-transcription: bānk}}, {surface: کجاست, lexemes: [{lexeme: koja, surface: کجا, base: true}, {lexeme: budan, surface: ست}], readings: {persian-transcription: kojāst}}]
+      reverse: ببخشید بانک کجاست
+  translations:
+    en: |-
+      Excuse me, where is the bank?
+      Excuse me, where's the bank?
+      Sorry, where is the bank?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv04.5
+  node: fa.cv04.city
+  forms:
+    fa-Arab/standard:
+      text: "مغازه\u200cها در این خیابان هستند."
+      tokens: [{surface: "مغازه\u200cها", lexemes: [{lexeme: maghaze, surface: "مغازه\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: maġāze-hā}}, {surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: خیابان, lexeme: khiyaban, readings: {persian-transcription: xiyābān}},
+        {surface: هستند, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
+      reverse: "مغازه\u200cها در این خیابان هستند"
+  translations:
+    en: |-
+      The shops are on this street.
+      The shops are in this street.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv04.6
+  node: fa.cv04.go
+  forms:
+    fa-Arab/standard:
+      text: "من به پارک می\u200cروم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: پارک, lexeme: park, readings: {persian-transcription: pārk}}, {surface: "می\u200cروم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: raftan, surface: رو, base: true},
+            {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-ravam}}]
+      reverse: "[من] به پارک می\u200cروم"
+  translations:
+    en: |-
+      I am going to the park.
+      I'm going to the park.
+      I go to the park.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv04.7
+  node: fa.cv04.go
+  forms:
+    fa-Arab/standard:
+      text: کاوه به بانک رفت.
+      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: بانک, lexeme: bank, readings: {persian-transcription: bānk}}, {surface: رفت, lexemes: [{lexeme: raftan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: raft}}]
+      reverse: کاوه به بانک رفت
+  translations:
+    en: Kaveh went to the bank.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv04.8
+  node: fa.cv04.go
+  forms:
+    fa-Arab/standard:
+      text: "شما کی به اینجا می\u200cآیید؟"
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: کی, lexeme: key, vocalized: کِی, readings: {persian-transcription: key}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: "می\u200cآیید", lexemes: [{lexeme: mi, surface: "می\u200c"},
+            {lexeme: amadan, surface: آی, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-āyid}}]
+      reverse: "[شما] کی به اینجا می\u200cآیید\n[تو] کی به اینجا می\u200cآیی"
+  translations:
+    en: |-
+      When are you coming here?
+      When do you come here?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv04.9
+  node: fa.cv04.go
+  forms:
+    fa-Arab/standard:
+      text: نسرین از رستوران آمد.
+      tokens: [{surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: از, lexeme: az, readings: {persian-transcription: az}}, {surface: رستوران, lexeme: restoran, readings: {persian-transcription: restorān}}, {surface: آمد, lexemes: [{lexeme: amadan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: āmad}}]
+      reverse: نسرین از رستوران آمد
+  translations:
+    en: Nasrin came from the restaurant.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv04.10
+  node: fa.cv04.go
+  forms:
+    fa-Arab/standard:
+      text: "ما پیاده می\u200cرویم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: پیاده, lexeme: piyade, readings: {persian-transcription: piyāde}}, {surface: "می\u200cرویم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: raftan, surface: رو, base: true}, {lexeme: pres}, {lexeme: 1pl,
+              surface: یم}], readings: {persian-transcription: mí-ravim}}]
+      reverse: "[ما] پیاده می\u200cرویم"
+  translations:
+    en: |-
+      We are going on foot.
+      We walk.
+      We're walking.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv04.11
+  node: fa.cv04.bus
+  forms:
+    fa-Arab/standard:
+      text: "با اتوبوس می\u200cروم."
+      tokens: [{surface: با, lexeme: ba, readings: {persian-transcription: bā}}, {surface: اتوبوس, lexeme: otobus, readings: {persian-transcription: otobus}}, {surface: "می\u200cروم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: raftan, surface: رو, base: true}, {lexeme: pres}, {lexeme: 1sg,
+              surface: م}], readings: {persian-transcription: mí-ravam}}]
+      reverse: "با اتوبوس می\u200cروم\nمن با اتوبوس می\u200cروم"
+  translations:
+    en: |-
+      I go by bus.
+      I'm going by bus.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv04.12
+  node: fa.cv04.bus
+  forms:
+    fa-Arab/standard:
+      text: ایستگاهِ مترو نزدیک است؟
+      tokens: [{surface: ایستگاهِ, lexemes: [{lexeme: istgah, surface: ایستگاهِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: istgāh-e}}, {surface: مترو, lexeme: metro, readings: {persian-transcription: metro}}, {surface: نزدیک, lexeme: nazdik, readings: {persian-transcription: nazdik}}, {surface: است,
+          lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: ایستگاهِ مترو نزدیک است
+  translations:
+    en: |-
+      Is the metro station near?
+      Is the metro station close?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv04.13
+  node: fa.cv04.bus
+  forms:
+    fa-Arab/standard:
+      text: نه، ایستگاه دور است.
+      tokens: [{surface: نه, lexeme: na, vocalized: نَه, readings: {persian-transcription: na}}, {surface: ایستگاه, lexeme: istgah, readings: {persian-transcription: istgāh}}, {surface: دور, lexeme: dur, readings: {persian-transcription: dur}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: نه ایستگاه دور است
+  translations:
+    en: |-
+      No, the station is far.
+      No, the station is far away.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv04.14
+  node: fa.cv04.bus
+  forms:
+    fa-Arab/standard:
+      text: با تاکسی رفتیم.
+      tokens: [{surface: با, lexeme: ba, readings: {persian-transcription: bā}}, {surface: تاکسی, lexeme: taksi, readings: {persian-transcription: tāksi}}, {surface: رفتیم, lexemes: [{lexeme: raftan, surface: رفت, base: true}, {lexeme: past}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: ráftim}}]
+      reverse: |-
+        با تاکسی رفتیم
+        ما با تاکسی رفتیم
+  translations:
+    en: |-
+      We went by taxi.
+      We took a taxi.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv04.15
+  node: fa.cv04.bus
+  forms:
+    fa-Arab/standard:
+      text: "اتوبوس کی می\u200cآید؟"
+      tokens: [{surface: اتوبوس, lexeme: otobus, readings: {persian-transcription: otobus}}, {surface: کی, lexeme: key, vocalized: کِی, readings: {persian-transcription: key}}, {surface: "می\u200cآید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: amadan, surface: آی, base: true}, {lexeme: pres},
+            {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-āyad}}]
+      reverse: "اتوبوس کی می\u200cآید"
+  translations:
+    en: |-
+      When does the bus come?
+      When is the bus coming?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv04.16
+  node: fa.cv04.left
+  forms:
+    fa-Arab/standard:
+      text: مستقیم بروید!
+      tokens: [{surface: مستقیم, lexeme: mostaghim, readings: {persian-transcription: mostaqim}}, {surface: بروید, lexemes: [{lexeme: subj, surface: ب}, {lexeme: raftan, surface: رو, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: bé-ravid}}]
+      reverse: |-
+        مستقیم بروید
+        مستقیم برو
+  translations:
+    en: |-
+      Go straight ahead!
+      Go straight!
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv04.17
+  node: fa.cv04.left
+  forms:
+    fa-Arab/standard:
+      text: به راست بپیچید!
+      tokens: [{surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: راست, lexeme: rast, readings: {persian-transcription: rāst}}, {surface: بپیچید, lexemes: [{lexeme: subj, surface: ب}, {lexeme: pichidan, surface: پیچ, base: true}, {lexeme: pres}, {lexeme: 2pl,
+              surface: ید}], readings: {persian-transcription: bé-pičid}}]
+      reverse: |-
+        به راست بپیچید
+        به راست بپیچ
+  translations:
+    en: |-
+      Turn right!
+      Turn to the right!
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv04.18
+  node: fa.cv04.left
+  forms:
+    fa-Arab/standard:
+      text: بانک سمتِ چپ است.
+      tokens: [{surface: بانک, lexeme: bank, readings: {persian-transcription: bānk}}, {surface: سمتِ, lexemes: [{lexeme: samt, surface: سمتِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: samt-e}}, {surface: چپ, lexeme: chap, readings: {persian-transcription: čap}}, {surface: است, lexemes: [
+            {lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: بانک سمتِ چپ است
+  translations:
+    en: |-
+      The bank is on the left.
+      The bank is on the left side.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv04.19
+  node: fa.cv04.left
+  forms:
+    fa-Arab/standard:
+      text: به چپ نپیچ!
+      tokens: [{surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: چپ, lexeme: chap, readings: {persian-transcription: čap}}, {surface: نپیچ, lexemes: [{lexeme: neg, surface: ن}, {lexeme: pichidan, surface: پیچ, base: true}, {lexeme: pres}, {lexeme: 2sg.imp}], readings: {persian-transcription: ná-pič}}]
+      reverse: |-
+        به چپ نپیچ
+        به چپ نپیچید
+  translations:
+    en: |-
+      Don't turn left!
+      Do not turn left!
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv04.20
+  node: fa.cv04.left
+  forms:
+    fa-Arab/standard:
+      text: رستوران پشتِ بانک است.
+      tokens: [{surface: رستوران, lexeme: restoran, readings: {persian-transcription: restorān}}, {surface: پشتِ, lexemes: [{lexeme: posht, surface: پشتِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: pošt-e}}, {surface: بانک, lexeme: bank, readings: {persian-transcription: bānk}}, {surface: است, lexemes: [
+            {lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: رستوران پشتِ بانک است
+  translations:
+    en: The restaurant is behind the bank.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+stories:
+- id: fa.story.cv04
+  node: fa.cv04.story
+  title:
+    en: Where is the bank?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+  characters:
+  - id: kaveh
+    speaker: m
+    name:
+      fa-Arab/standard: کاوه
+  - id: zan
+    speaker: f
+    name:
+      fa-Arab/standard: زن
+  steps:
+  - line:
+      speaker: kaveh
+      forms:
+        fa-Arab/standard:
+          text: ببخشید خانم، بانک کجاست؟
+          tokens: [{surface: ببخشید, lexeme: bebakhshid, readings: {persian-transcription: bébaxšid}}, {surface: خانم, lexeme: khanom, readings: {persian-transcription: xānom}}, {surface: بانک, lexeme: bank, readings: {persian-transcription: bānk}}, {surface: کجاست, lexemes: [{lexeme: koja, surface: کجا, base: true}, {lexeme: budan,
+                  surface: ست}], readings: {persian-transcription: kojāst}}]
+      translations:
+        en: Excuse me, madam, where is the bank?
+  - line:
+      speaker: zan
+      forms:
+        fa-Arab/standard:
+          text: مستقیم بروید، بعد به چپ بپیچید.
+          tokens: [{surface: مستقیم, lexeme: mostaghim, readings: {persian-transcription: mostaqim}}, {surface: بروید, lexemes: [{lexeme: subj, surface: ب}, {lexeme: raftan, surface: رو, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: bé-ravid}}, {
+              surface: بعد, lexeme: bad, readings: {persian-transcription: baʿd}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: چپ, lexeme: chap, readings: {persian-transcription: čap}}, {surface: بپیچید, lexemes: [{lexeme: subj, surface: ب}, {lexeme: pichidan, surface: پیچ, base: true}, {
+                  lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: bé-pičid}}]
+      translations:
+        en: Go straight, then turn left.
+  - line:
+      speaker: kaveh
+      forms:
+        fa-Arab/standard:
+          text: بانک دور است؟
+          tokens: [{surface: بانک, lexeme: bank, readings: {persian-transcription: bānk}}, {surface: دور, lexeme: dur, readings: {persian-transcription: dur}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      translations:
+        en: Is the bank far?
+  - line:
+      speaker: zan
+      forms:
+        fa-Arab/standard:
+          text: نه، نزدیک است. بانک کنارِ پارک است.
+          tokens: [{surface: نه, lexeme: na, vocalized: نَه, readings: {persian-transcription: na}}, {surface: نزدیک, lexeme: nazdik, readings: {persian-transcription: nazdik}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}, {surface: بانک,
+              lexeme: bank, readings: {persian-transcription: bānk}}, {surface: کنارِ, lexemes: [{lexeme: kenar, surface: کنارِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: kenār-e}}, {surface: پارک, lexeme: park, readings: {persian-transcription: pārk}}, {surface: است, lexemes: [{lexeme: budan,
+                  base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      translations:
+        en: No, it's near. The bank is next to the park.
+  - choose:
+      prompt:
+        en: Where is the bank?
+      options:
+      - en: next to the park
+      - en: behind the restaurant
+      - en: in the metro station
+      answer: 0
+  - line:
+      speaker: kaveh
+      forms:
+        fa-Arab/standard:
+          text: "پیاده می\u200cتوانم بروم؟"
+          tokens: [{surface: پیاده, lexeme: piyade, readings: {persian-transcription: piyāde}}, {surface: "می\u200cتوانم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: tavanestan, surface: توان, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-tavānam}},
+            {surface: بروم, lexemes: [{lexeme: subj, surface: ب}, {lexeme: raftan, surface: رو, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: bé-ravam}}]
+      translations:
+        en: Can I go on foot?
+  - line:
+      speaker: zan
+      forms:
+        fa-Arab/standard:
+          text: بله، پیاده بروید.
+          tokens: [{surface: بله, lexeme: bale, readings: {persian-transcription: bále}}, {surface: پیاده, lexeme: piyade, readings: {persian-transcription: piyāde}}, {surface: بروید, lexemes: [{lexeme: subj, surface: ب}, {lexeme: raftan, surface: رو, base: true}, {lexeme: pres}, {lexeme: 2pl,
+                  surface: ید}], readings: {persian-transcription: bé-ravid}}]
+      translations:
+        en: Yes, go on foot.
+  - line:
+      speaker: kaveh
+      forms:
+        fa-Arab/standard:
+          text: خیلی ممنون!
+          tokens: [{surface: خیلی, lexeme: kheyli, readings: {persian-transcription: xeyli}}, {surface: ممنون, lexeme: mamnun, readings: {persian-transcription: mamnun}}]
+      translations:
+        en: Thank you very much!
+  - choose:
+      prompt:
+        en: How does Kaveh go to the bank?
+      options:
+      - en: on foot
+      - en: by bus
+      - en: by taxi
+      answer: 0

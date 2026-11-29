@@ -1,0 +1,524 @@
+# Persian (fa), the closed-first track (ADR 0162), its vocabulary phase, unit 1: the family (parents, brothers and
+# sisters, children, friends, Mr and Mrs), with the closed classes the track has taught; a story.
+# Written by the track's generator (library: nabu/notes/fa/generator); drafted by an LLM: every sentence awaits review.
+id: cv01
+title:
+  en: My family
+cefr: A1
+phase: vocabulary
+nodes:
+- id: fa.cv01.parents
+  kind: lesson
+  introduces:
+  - lexeme:pedar
+  - lexeme:mehraban
+  - lexeme:madar
+  - lexeme:irani
+  - lexeme:esm
+  - lexeme:reza
+- id: fa.cv01.brothers
+  kind: lesson
+  introduces:
+  - lexeme:baradar
+  - lexeme:khahar
+  - lexeme:bozorg
+  - lexeme:kuchak
+  - lexeme:sal
+- id: fa.cv01.children
+  kind: lesson
+  introduces:
+  - lexeme:bachche
+  - lexeme:pesar
+  - lexeme:daneshju
+  - lexeme:dokhtar
+  - lexeme:khane
+- id: fa.cv01.friends
+  kind: lesson
+  introduces:
+  - lexeme:khanevade
+  - lexeme:tehran
+  - lexeme:doost
+  - lexeme:ali
+  - lexeme:aks
+  - lexeme:khub
+- id: fa.cv01.mr
+  kind: lesson
+  introduces:
+  - lexeme:khanom
+  - lexeme:agha
+  - lexeme:salam
+  - lexeme:mamnun
+  - lexeme:kheyli
+- id: fa.cv01.story
+  kind: story
+sentences:
+- id: s.cv01.1
+  node: fa.cv01.parents
+  forms:
+    fa-Arab/standard:
+      text: پدرم مهربان است.
+      tokens: [{surface: پدرم, lexemes: [{lexeme: pedar, surface: پدر, base: true}, {lexeme: poss-1sg, surface: م}], readings: {persian-transcription: pedar-am}}, {surface: مهربان, lexeme: mehraban, readings: {persian-transcription: mehrabān}}, {surface: است, lexemes: [{lexeme: budan, base: true},
+            {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: |-
+        پدرم مهربان است
+        پدرِ من مهربان است
+  translations:
+    en: |-
+      My father is kind.
+      My dad is kind.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv01.2
+  node: fa.cv01.parents
+  forms:
+    fa-Arab/standard:
+      text: مادرِ کاوه ایرانی است.
+      tokens: [{surface: مادرِ, lexemes: [{lexeme: madar, surface: مادرِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: mādar-e}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: ایرانی, lexeme: irani, readings: {persian-transcription: irāni}}, {surface: است, lexemes: [
+            {lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: مادرِ کاوه ایرانی است
+  translations:
+    en: |-
+      Kaveh's mother is Iranian.
+      Kaveh's mom is Iranian.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv01.3
+  node: fa.cv01.parents
+  forms:
+    fa-Arab/standard:
+      text: پدر و مادرم اینجا هستند.
+      tokens: [{surface: پدر, lexeme: pedar, readings: {persian-transcription: pedar}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: مادرم, lexemes: [{lexeme: madar, surface: مادر, base: true}, {lexeme: poss-1sg, surface: م}], readings: {persian-transcription: mādar-am}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}},
+        {surface: هستند, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
+      reverse: پدر و مادرم اینجا هستند
+  translations:
+    en: |-
+      My father and mother are here.
+      My parents are here.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv01.4
+  node: fa.cv01.parents
+  forms:
+    fa-Arab/standard:
+      text: اسمِ مادرت چیست؟
+      tokens: [{surface: اسمِ, lexemes: [{lexeme: esm, surface: اسمِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: esm-e}}, {surface: مادرت, lexemes: [{lexeme: madar, surface: مادر, base: true}, {lexeme: poss-2sg,
+              surface: ت}], readings: {persian-transcription: mādar-at}}, {surface: چیست, lexeme: chist, readings: {persian-transcription: čist}}]
+      reverse: |-
+        اسمِ مادرت چیست
+        اسمِ مادرتان چیست
+  translations:
+    en: |-
+      What is your mother's name?
+      What's your mother's name?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv01.5
+  node: fa.cv01.parents
+  forms:
+    fa-Arab/standard:
+      text: اسمِ پدرم رضا است.
+      tokens: [{surface: اسمِ, lexemes: [{lexeme: esm, surface: اسمِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: esm-e}}, {surface: پدرم, lexemes: [{lexeme: pedar, surface: پدر, base: true}, {lexeme: poss-1sg,
+              surface: م}], readings: {persian-transcription: pedar-am}}, {surface: رضا, lexeme: reza, readings: {persian-transcription: rezā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: اسمِ پدرم رضا است
+  translations:
+    en: My father's name is Reza.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv01.6
+  node: fa.cv01.brothers
+  forms:
+    fa-Arab/standard:
+      text: من یک برادر و دو خواهر دارم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: یک, lexeme: yek, readings: {persian-transcription: yek}}, {surface: برادر, lexeme: baradar, readings: {persian-transcription: barādar}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: دو, lexeme: do, readings: {persian-transcription: do}}, {surface: خواهر, lexeme: khahar, readings: {persian-transcription: xāhar}}, {surface: دارم,
+          lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: dā́ram}}]
+      reverse: '[من] یک برادر و دو خواهر دارم'
+  translations:
+    en: |-
+      I have one brother and two sisters.
+      I have a brother and two sisters.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv01.7
+  node: fa.cv01.brothers
+  forms:
+    fa-Arab/standard:
+      text: "برادرم از من بزرگ\u200cتر است."
+      tokens: [{surface: برادرم, lexemes: [{lexeme: baradar, surface: برادر, base: true}, {lexeme: poss-1sg, surface: م}], readings: {persian-transcription: barādar-am}}, {surface: از, lexeme: az, readings: {persian-transcription: az}}, {surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: "بزرگ\u200cتر", lexemes: [
+            {lexeme: bozorg, surface: "بزرگ\u200c", base: true}, {lexeme: comp, surface: تر}], readings: {persian-transcription: bozorg-tar}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: "برادرم از من بزرگ\u200cتر است\nبرادرِ من از من بزرگ\u200cتر است"
+  translations:
+    en: |-
+      My brother is older than me.
+      My brother is bigger than me.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv01.8
+  node: fa.cv01.brothers
+  forms:
+    fa-Arab/standard:
+      text: خواهرِ کوچکم ده سال دارد.
+      tokens: [{surface: خواهرِ, lexemes: [{lexeme: khahar, surface: خواهرِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: xāhar-e}}, {surface: کوچکم, lexemes: [{lexeme: kuchak, surface: کوچک, base: true}, {lexeme: poss-1sg,
+              surface: م}], readings: {persian-transcription: kučak-am}}, {surface: ده, lexeme: dah, readings: {persian-transcription: dah}}, {surface: سال, lexeme: sal, readings: {persian-transcription: sāl}}, {surface: دارد, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: dā́rad}}]
+      reverse: خواهرِ کوچکم ده سال دارد
+  translations:
+    en: |-
+      My little sister is ten years old.
+      My younger sister is ten.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv01.9
+  node: fa.cv01.brothers
+  forms:
+    fa-Arab/standard:
+      text: تو برادر داری؟
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: برادر, lexeme: baradar, readings: {persian-transcription: barādar}}, {surface: داری, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: dā́ri}}]
+      reverse: |-
+        [تو] برادر داری
+        [شما] برادر دارید
+  translations:
+    en: |-
+      Do you have a brother?
+      Do you have brothers?
+      Have you got a brother?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv01.10
+  node: fa.cv01.brothers
+  forms:
+    fa-Arab/standard:
+      text: "خواهر\u200cهایش کوچک هستند."
+      tokens: [{surface: "خواهر\u200cهایش", lexemes: [{lexeme: khahar, surface: "خواهر\u200c", base: true}, {lexeme: pl, surface: ها}, {lexeme: poss-3sg, surface: یش}], readings: {persian-transcription: xāhar-hā-yaš}}, {surface: کوچک, lexeme: kuchak, readings: {persian-transcription: kučak}}, {surface: هستند,
+          lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
+      reverse: "خواهر\u200cهایش کوچک هستند"
+  translations:
+    en: |-
+      His sisters are little.
+      Her sisters are young.
+      His sisters are young.
+      Her sisters are little.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv01.11
+  node: fa.cv01.children
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها سه بچه دارند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: سه, lexeme: se, readings: {persian-transcription: se}}, {surface: بچه, lexeme: bachche, readings: {persian-transcription: bačče}}, {surface: دارند, lexemes: [
+            {lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: dā́rand}}]
+      reverse: "آن\u200cها سه بچه دارند\nایشان سه بچه دارند"
+  translations:
+    en: |-
+      They have three children.
+      They have three kids.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv01.12
+  node: fa.cv01.children
+  forms:
+    fa-Arab/standard:
+      text: پسرش دانشجو است.
+      tokens: [{surface: پسرش, lexemes: [{lexeme: pesar, surface: پسر, base: true}, {lexeme: poss-3sg, surface: ش}], readings: {persian-transcription: pesar-aš}}, {surface: دانشجو, lexeme: daneshju, readings: {persian-transcription: dānešju}}, {surface: است, lexemes: [{lexeme: budan, base: true},
+            {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: |-
+        پسرش دانشجو است
+        پسرِ او دانشجو است
+  translations:
+    en: |-
+      His son is a student.
+      Her son is a student.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv01.13
+  node: fa.cv01.children
+  forms:
+    fa-Arab/standard:
+      text: دخترِ نسرین چهار سال دارد.
+      tokens: [{surface: دخترِ, lexemes: [{lexeme: dokhtar, surface: دخترِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: doxtar-e}}, {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: چهار, lexeme: chahar, readings: {persian-transcription: čahār}}, {surface: سال,
+          lexeme: sal, readings: {persian-transcription: sāl}}, {surface: دارد, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: dā́rad}}]
+      reverse: دخترِ نسرین چهار سال دارد
+  translations:
+    en: |-
+      Nasrin's daughter is four years old.
+      Nasrin's daughter is four.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv01.14
+  node: fa.cv01.children
+  forms:
+    fa-Arab/standard:
+      text: "بچه\u200cها در خانه هستند."
+      tokens: [{surface: "بچه\u200cها", lexemes: [{lexeme: bachche, surface: "بچه\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: bačče-hā}}, {surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: خانه, lexeme: khane, readings: {persian-transcription: xāne}}, {surface: هستند, lexemes: [
+            {lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
+      reverse: "بچه\u200cها در خانه هستند"
+  translations:
+    en: |-
+      The children are at home.
+      The kids are at home.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv01.15
+  node: fa.cv01.children
+  forms:
+    fa-Arab/standard:
+      text: چند بچه دارید؟
+      tokens: [{surface: چند, lexeme: chand, readings: {persian-transcription: čand}}, {surface: بچه, lexeme: bachche, readings: {persian-transcription: bačče}}, {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
+      reverse: |-
+        چند بچه دارید
+        چند بچه داری
+  translations:
+    en: How many children do you have?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv01.16
+  node: fa.cv01.friends
+  forms:
+    fa-Arab/standard:
+      text: "خانواده\u200cام در تهران است."
+      tokens: [{surface: "خانواده\u200cام", lexemes: [{lexeme: khanevade, surface: "خانواده\u200c", base: true}, {lexeme: poss-1sg, surface: ام}], readings: {persian-transcription: xānevāde-am}}, {surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: تهران, lexeme: tehran, readings: {persian-transcription: tehrān}}, {
+          surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: "خانواده\u200cام در تهران است\nخانوادهٔ من در تهران است"
+  translations:
+    en: My family is in Tehran.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv01.17
+  node: fa.cv01.friends
+  forms:
+    fa-Arab/standard:
+      text: این دوستِ من علی است.
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: دوستِ, lexemes: [{lexeme: doost, surface: دوستِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: dust-e}}, {surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: علی, lexeme: ali, readings: {persian-transcription: ʿali}},
+        {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: این دوستِ من علی است
+  translations:
+    en: |-
+      This friend of mine is Ali.
+      This is my friend Ali.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv01.18
+  node: fa.cv01.friends
+  forms:
+    fa-Arab/standard:
+      text: "این عکسِ خانواده\u200cام است."
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: عکسِ, lexemes: [{lexeme: aks, surface: عکسِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: ʿaks-e}}, {surface: "خانواده\u200cام", lexemes: [{lexeme: khanevade, surface: "خانواده\u200c",
+              base: true}, {lexeme: poss-1sg, surface: ام}], readings: {persian-transcription: xānevāde-am}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: "این عکسِ خانواده\u200cام است"
+  translations:
+    en: |-
+      This is a photo of my family.
+      This is my family's photo.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv01.19
+  node: fa.cv01.friends
+  forms:
+    fa-Arab/standard:
+      text: "دوست\u200cهایم مهربان هستند."
+      tokens: [{surface: "دوست\u200cهایم", lexemes: [{lexeme: doost, surface: "دوست\u200c", base: true}, {lexeme: pl, surface: ها}, {lexeme: poss-1sg, surface: یم}], readings: {persian-transcription: dust-hā-yam}}, {surface: مهربان, lexeme: mehraban, readings: {persian-transcription: mehrabān}}, {surface: هستند,
+          lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
+      reverse: "دوست\u200cهایم مهربان هستند\nدوست\u200cهای من مهربان هستند\nدوستانم مهربان هستند"
+  translations:
+    en: My friends are kind.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv01.20
+  node: fa.cv01.friends
+  forms:
+    fa-Arab/standard:
+      text: او دوستِ خوبی است.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: دوستِ, lexemes: [{lexeme: doost, surface: دوستِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: dust-e}}, {surface: خوبی, lexemes: [{lexeme: khub, surface: خوب, base: true},
+            {lexeme: indef, surface: ی}], readings: {persian-transcription: xub-i}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: او دوستِ خوبی است
+  translations:
+    en: |-
+      He is a good friend.
+      She is a good friend.
+      He's a good friend.
+      She's a good friend.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv01.21
+  node: fa.cv01.mr
+  forms:
+    fa-Arab/standard:
+      text: این خانم مادرِ نسرین است.
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: خانم, lexeme: khanom, readings: {persian-transcription: xānom}}, {surface: مادرِ, lexemes: [{lexeme: madar, surface: مادرِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: mādar-e}}, {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}},
+        {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: این خانم مادرِ نسرین است
+  translations:
+    en: |-
+      This lady is Nasrin's mother.
+      This woman is Nasrin's mother.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv01.22
+  node: fa.cv01.mr
+  forms:
+    fa-Arab/standard:
+      text: آن آقا پدرِ کاوه است.
+      tokens: [{surface: آن, lexeme: an, readings: {persian-transcription: ān}}, {surface: آقا, lexeme: agha, readings: {persian-transcription: āqā}}, {surface: پدرِ, lexemes: [{lexeme: pedar, surface: پدرِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: pedar-e}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}},
+        {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: آن آقا پدرِ کاوه است
+  translations:
+    en: |-
+      That gentleman is Kaveh's father.
+      That man is Kaveh's father.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv01.23
+  node: fa.cv01.mr
+  forms:
+    fa-Arab/standard:
+      text: سلام خانم! چطور هستید؟
+      tokens: [{surface: سلام, lexeme: salam, readings: {persian-transcription: salām}}, {surface: خانم, lexeme: khanom, readings: {persian-transcription: xānom}}, {surface: چطور, lexeme: chetor, readings: {persian-transcription: četor}}, {surface: هستید, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 2pl,
+              surface: ید}], readings: {persian-transcription: hástid}}]
+      reverse: سلام خانم چطور هستید
+  translations:
+    en: |-
+      Hello, madam! How are you?
+      Hello, ma'am! How are you?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv01.24
+  node: fa.cv01.mr
+  forms:
+    fa-Arab/standard:
+      text: ممنون آقا، خیلی خوب هستم.
+      tokens: [{surface: ممنون, lexeme: mamnun, readings: {persian-transcription: mamnun}}, {surface: آقا, lexeme: agha, readings: {persian-transcription: āqā}}, {surface: خیلی, lexeme: kheyli, readings: {persian-transcription: xeyli}}, {surface: خوب, lexeme: khub, readings: {persian-transcription: xub}}, {surface: هستم, lexemes: [{lexeme: budan, surface: هست, base: true},
+            {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: hástam}}]
+      reverse: ممنون آقا خیلی خوب هستم
+  translations:
+    en: |-
+      Thank you, sir, I'm very well.
+      Thanks, sir, I am very well.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+stories:
+- id: fa.story.cv01
+  node: fa.cv01.story
+  title:
+    en: A photo of the family
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+  characters:
+  - id: kaveh
+    speaker: m
+    name:
+      fa-Arab/standard: کاوه
+  - id: nasrin
+    speaker: f
+    name:
+      fa-Arab/standard: نسرین
+  steps:
+  - line:
+      speaker: nasrin
+      forms:
+        fa-Arab/standard:
+          text: کاوه، این عکس چیست؟
+          tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: عکس, lexeme: aks, readings: {persian-transcription: ʿaks}}, {surface: چیست, lexeme: chist, readings: {persian-transcription: čist}}]
+      translations:
+        en: Kaveh, what is this photo?
+  - line:
+      speaker: kaveh
+      forms:
+        fa-Arab/standard:
+          text: "این عکسِ خانواده\u200cام است."
+          tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: عکسِ, lexemes: [{lexeme: aks, surface: عکسِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: ʿaks-e}}, {surface: "خانواده\u200cام", lexemes: [{lexeme: khanevade, surface: "خانواده\u200c",
+                  base: true}, {lexeme: poss-1sg, surface: ام}], readings: {persian-transcription: xānevāde-am}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      translations:
+        en: This is a photo of my family.
+  - line:
+      speaker: nasrin
+      forms:
+        fa-Arab/standard:
+          text: این مرد کیست؟
+          tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: مرد, lexeme: mard, readings: {persian-transcription: mard}}, {surface: کیست, lexeme: kist, readings: {persian-transcription: kist}}]
+      translations:
+        en: Who is this man?
+  - line:
+      speaker: kaveh
+      forms:
+        fa-Arab/standard:
+          text: او پدرم است. اسمش رضا است.
+          tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: پدرم, lexemes: [{lexeme: pedar, surface: پدر, base: true}, {lexeme: poss-1sg, surface: م}], readings: {persian-transcription: pedar-am}}, {surface: است, lexemes: [{lexeme: budan, base: true},
+                {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}, {surface: اسمش, lexemes: [{lexeme: esm, surface: اسم, base: true}, {lexeme: poss-3sg, surface: ش}], readings: {persian-transcription: esm-aš}}, {surface: رضا, lexeme: reza, readings: {persian-transcription: rezā}}, {surface: است, lexemes: [
+                {lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      translations:
+        en: He is my father. His name is Reza.
+  - choose:
+      prompt:
+        en: What is Kaveh's father's name?
+      options:
+      - en: Reza
+      - en: Ali
+      - en: Kaveh
+      answer: 0
+  - line:
+      speaker: nasrin
+      forms:
+        fa-Arab/standard:
+          text: و این زن مادرت است؟
+          tokens: [{surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: زن, lexeme: zan, readings: {persian-transcription: zan}}, {surface: مادرت, lexemes: [{lexeme: madar, surface: مادر, base: true}, {lexeme: poss-2sg, surface: ت}], readings: {persian-transcription: mādar-at}},
+            {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      translations:
+        en: And is this woman your mother?
+  - line:
+      speaker: kaveh
+      forms:
+        fa-Arab/standard:
+          text: بله. مادرم خیلی مهربان است.
+          tokens: [{surface: بله, lexeme: bale, readings: {persian-transcription: bále}}, {surface: مادرم, lexemes: [{lexeme: madar, surface: مادر, base: true}, {lexeme: poss-1sg, surface: م}], readings: {persian-transcription: mādar-am}}, {surface: خیلی, lexeme: kheyli, readings: {persian-transcription: xeyli}}, {surface: مهربان,
+              lexeme: mehraban, readings: {persian-transcription: mehrabān}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      translations:
+        en: Yes. My mother is very kind.
+  - line:
+      speaker: nasrin
+      forms:
+        fa-Arab/standard:
+          text: تو برادر داری؟
+          tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: برادر, lexeme: baradar, readings: {persian-transcription: barādar}}, {surface: داری, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: dā́ri}}]
+      translations:
+        en: Do you have a brother?
+  - line:
+      speaker: kaveh
+      forms:
+        fa-Arab/standard:
+          text: "نه، ولی دو خواهر دارم. آن\u200cها کوچک هستند."
+          tokens: [{surface: نه, lexeme: na, vocalized: نَه, readings: {persian-transcription: na}}, {surface: ولی, lexeme: vali, readings: {persian-transcription: vali}}, {surface: دو, lexeme: do, readings: {persian-transcription: do}}, {surface: خواهر, lexeme: khahar, readings: {persian-transcription: xāhar}}, {surface: دارم, lexemes: [{lexeme: dashtan, surface: دار,
+                  base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: dā́ram}}, {surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: کوچک, lexeme: kuchak, readings: {persian-transcription: kučak}},
+            {surface: هستند, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
+      translations:
+        en: No, but I have two sisters. They are little.
+  - choose:
+      prompt:
+        en: Who does Kaveh have?
+      options:
+      - en: two little sisters
+      - en: a big brother
+      - en: three children
+      answer: 0

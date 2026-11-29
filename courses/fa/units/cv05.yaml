@@ -1,0 +1,408 @@
+# Persian (fa), the closed-first track (ADR 0162), its vocabulary phase, unit 5: the time of day, the clock, the days
+# of the week, today, tomorrow and yesterday, early, late and always; a story.
+# Written by the track's generator (library: nabu/notes/fa/generator); drafted by an LLM: every sentence awaits review.
+id: cv05
+title:
+  en: What time is it? Days and hours
+cefr: A1
+nodes:
+- id: fa.cv05.clock
+  kind: lesson
+  introduces:
+  - lexeme:saat
+  - lexeme:daghighe
+- id: fa.cv05.day
+  kind: lesson
+  introduces:
+  - lexeme:sobh
+  - lexeme:zohr
+  - lexeme:asr
+  - lexeme:shab
+  - lexeme:ruz
+- id: fa.cv05.week
+  kind: lesson
+  introduces:
+  - lexeme:doshanbe
+  - lexeme:farda
+  - lexeme:seshanbe
+  - lexeme:dirooz
+  - lexeme:yekshanbe
+  - lexeme:jome
+  - lexeme:tatil
+  - lexeme:hafte
+  - lexeme:gozashte
+- id: fa.cv05.early
+  kind: lesson
+  introduces:
+  - lexeme:hamishe
+  - lexeme:zud
+  - lexeme:mamulan
+  - lexeme:vaght
+  - lexeme:gozashtan
+- id: fa.cv05.story
+  kind: story
+sentences:
+- id: s.cv05.1
+  node: fa.cv05.clock
+  forms:
+    fa-Arab/standard:
+      text: ساعت چند است؟
+      tokens: [{surface: ساعت, lexeme: saat, readings: {persian-transcription: sāʿat}}, {surface: چند, lexeme: chand, readings: {persian-transcription: čand}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: ساعت چند است
+  translations:
+    en: |-
+      What time is it?
+      What's the time?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv05.2
+  node: fa.cv05.clock
+  forms:
+    fa-Arab/standard:
+      text: ساعت هشت است.
+      tokens: [{surface: ساعت, lexeme: saat, readings: {persian-transcription: sāʿat}}, {surface: هشت, lexeme: hasht, readings: {persian-transcription: hašt}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: ساعت هشت است
+  translations:
+    en: |-
+      It is eight o'clock.
+      It's eight.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv05.3
+  node: fa.cv05.clock
+  forms:
+    fa-Arab/standard:
+      text: ساعت ده و نیم است.
+      tokens: [{surface: ساعت, lexeme: saat, readings: {persian-transcription: sāʿat}}, {surface: ده, lexeme: dah, readings: {persian-transcription: dah}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: نیم, lexeme: nim, readings: {persian-transcription: nim}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: ساعت ده و نیم است
+  translations:
+    en: |-
+      It is half past ten.
+      It's ten thirty.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv05.4
+  node: fa.cv05.clock
+  forms:
+    fa-Arab/standard:
+      text: پنج دقیقه
+      tokens: [{surface: پنج, lexeme: panj, readings: {persian-transcription: panj}}, {surface: دقیقه, lexeme: daghighe, readings: {persian-transcription: daqiqe}}]
+      reverse: پنج دقیقه
+  translations:
+    en: five minutes
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv05.5
+  node: fa.cv05.clock
+  forms:
+    fa-Arab/standard:
+      text: ساعتِ سه
+      tokens: [{surface: ساعتِ, lexemes: [{lexeme: saat, surface: ساعتِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: sāʿat-e}}, {surface: سه, lexeme: se, readings: {persian-transcription: se}}]
+      reverse: ساعتِ سه
+  translations:
+    en: |-
+      at three o'clock
+      three o'clock
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv05.6
+  node: fa.cv05.day
+  forms:
+    fa-Arab/standard:
+      text: "صبح چای می\u200cخورم."
+      tokens: [{surface: صبح, lexeme: sobh, readings: {persian-transcription: sobh}}, {surface: چای, lexeme: chay, readings: {persian-transcription: čāy}}, {surface: "می\u200cخورم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khordan, surface: خور, base: true}, {lexeme: pres}, {lexeme: 1sg,
+              surface: م}], readings: {persian-transcription: mí-xoram}}]
+      reverse: "صبح چای می\u200cخورم\nمن صبح چای می\u200cخورم"
+  translations:
+    en: |-
+      I drink tea in the morning.
+      In the morning I drink tea.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv05.7
+  node: fa.cv05.day
+  forms:
+    fa-Arab/standard:
+      text: "ظهر ناهار می\u200cخوریم."
+      tokens: [{surface: ظهر, lexeme: zohr, readings: {persian-transcription: zohr}}, {surface: ناهار, lexeme: nahar, readings: {persian-transcription: nāhār}}, {surface: "می\u200cخوریم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khordan, surface: خور, base: true}, {lexeme: pres}, {
+              lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-xorim}}]
+      reverse: "ظهر ناهار می\u200cخوریم\nما ظهر ناهار می\u200cخوریم"
+  translations:
+    en: |-
+      We have lunch at noon.
+      At noon we eat lunch.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv05.8
+  node: fa.cv05.day
+  forms:
+    fa-Arab/standard:
+      text: "عصر به پارک می\u200cروند."
+      tokens: [{surface: عصر, lexeme: asr, readings: {persian-transcription: ʿasr}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: پارک, lexeme: park, readings: {persian-transcription: pārk}}, {surface: "می\u200cروند", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: raftan, surface: رو, base: true},
+            {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: mí-ravand}}]
+      reverse: "عصر به پارک می\u200cروند\nآن\u200cها عصر به پارک می\u200cروند"
+  translations:
+    en: |-
+      They go to the park in the afternoon.
+      In the late afternoon they go to the park.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv05.9
+  node: fa.cv05.day
+  forms:
+    fa-Arab/standard:
+      text: "شب دیر می\u200cخوابی؟"
+      tokens: [{surface: شب, lexeme: shab, readings: {persian-transcription: šab}}, {surface: دیر, lexeme: dir, readings: {persian-transcription: dir}}, {surface: "می\u200cخوابی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khabidan, surface: خواب, base: true}, {lexeme: pres}, {lexeme: 2sg,
+              surface: ی}], readings: {persian-transcription: mí-xābi}}]
+      reverse: "شب دیر می\u200cخوابی\nشب دیر می\u200cخوابید"
+  translations:
+    en: |-
+      Do you go to bed late at night?
+      Do you sleep late at night?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv05.10
+  node: fa.cv05.day
+  forms:
+    fa-Arab/standard:
+      text: روزِ خوبی بود.
+      tokens: [{surface: روزِ, lexemes: [{lexeme: ruz, surface: روزِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: ruz-e}}, {surface: خوبی, lexemes: [{lexeme: khub, surface: خوب, base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: xub-i}},
+        {surface: بود, lexemes: [{lexeme: budan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: bud}}]
+      reverse: روزِ خوبی بود
+  translations:
+    en: It was a good day.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv05.11
+  node: fa.cv05.week
+  forms:
+    fa-Arab/standard:
+      text: امروز دوشنبه است.
+      tokens: [{surface: امروز, lexeme: emruz, readings: {persian-transcription: emruz}}, {surface: دوشنبه, lexeme: doshanbe, readings: {persian-transcription: došanbe}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: امروز دوشنبه است
+  translations:
+    en: |-
+      Today is Monday.
+      It's Monday today.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv05.12
+  node: fa.cv05.week
+  forms:
+    fa-Arab/standard:
+      text: "فردا سه\u200cشنبه است."
+      tokens: [{surface: فردا, lexeme: farda, readings: {persian-transcription: fardā}}, {surface: "سه\u200cشنبه", lexeme: seshanbe, readings: {persian-transcription: se-šanbe}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: "فردا سه\u200cشنبه است"
+  translations:
+    en: Tomorrow is Tuesday.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv05.13
+  node: fa.cv05.week
+  forms:
+    fa-Arab/standard:
+      text: دیروز یکشنبه بود.
+      tokens: [{surface: دیروز, lexeme: dirooz, readings: {persian-transcription: diruz}}, {surface: یکشنبه, lexeme: yekshanbe, readings: {persian-transcription: yekšanbe}}, {surface: بود, lexemes: [{lexeme: budan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: bud}}]
+      reverse: دیروز یکشنبه بود
+  translations:
+    en: Yesterday was Sunday.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv05.14
+  node: fa.cv05.week
+  forms:
+    fa-Arab/standard:
+      text: جمعه تعطیل است.
+      tokens: [{surface: جمعه, lexeme: jome, readings: {persian-transcription: jomʿe}}, {surface: تعطیل, lexeme: tatil, readings: {persian-transcription: taʿtil}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: جمعه تعطیل است
+  translations:
+    en: |-
+      Friday is a holiday.
+      On Friday everything is closed.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv05.15
+  node: fa.cv05.week
+  forms:
+    fa-Arab/standard:
+      text: هفتهٔ گذشته اینجا بودیم.
+      tokens: [{surface: هفتهٔ, lexemes: [{lexeme: hafte, surface: هفتهٔ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: hafte-ye}}, {surface: گذشته, lexeme: gozashte, readings: {persian-transcription: gozašte}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: بودیم,
+          lexemes: [{lexeme: budan, surface: بود, base: true}, {lexeme: past}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: búdim}}]
+      reverse: هفتهٔ گذشته اینجا بودیم
+  translations:
+    en: |-
+      Last week we were here.
+      We were here last week.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv05.16
+  node: fa.cv05.early
+  forms:
+    fa-Arab/standard:
+      text: "من همیشه زود می\u200cآیم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: همیشه, lexeme: hamishe, readings: {persian-transcription: hamiše}}, {surface: زود, lexeme: zud, readings: {persian-transcription: zud}}, {surface: "می\u200cآیم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: amadan, surface: آی, base: true},
+            {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-āyam}}]
+      reverse: "[من] همیشه زود می\u200cآیم"
+  translations:
+    en: I always come early.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv05.17
+  node: fa.cv05.early
+  forms:
+    fa-Arab/standard:
+      text: کاوه دیر آمد.
+      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: دیر, lexeme: dir, readings: {persian-transcription: dir}}, {surface: آمد, lexemes: [{lexeme: amadan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: āmad}}]
+      reverse: کاوه دیر آمد
+  translations:
+    en: Kaveh came late.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv05.18
+  node: fa.cv05.early
+  forms:
+    fa-Arab/standard:
+      text: "معمولا صبح قهوه می\u200cخورد."
+      tokens: [{surface: معمولا, lexeme: mamulan, readings: {persian-transcription: máʿmulan}}, {surface: صبح, lexeme: sobh, readings: {persian-transcription: sobh}}, {surface: قهوه, lexeme: ghahve, readings: {persian-transcription: qahve}}, {surface: "می\u200cخورد", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khordan, surface: خور,
+              base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-xorad}}]
+      reverse: "معمولا صبح قهوه می\u200cخورد\nاو معمولا صبح قهوه می\u200cخورد"
+  translations:
+    en: |-
+      He usually drinks coffee in the morning.
+      She usually drinks coffee in the morning.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv05.19
+  node: fa.cv05.early
+  forms:
+    fa-Arab/standard:
+      text: وقت دارید؟
+      tokens: [{surface: وقت, lexeme: vaght, readings: {persian-transcription: vaqt}}, {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
+      reverse: |-
+        وقت دارید
+        وقت داری
+  translations:
+    en: |-
+      Do you have time?
+      Have you got time?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv05.20
+  node: fa.cv05.early
+  forms:
+    fa-Arab/standard:
+      text: یک سال گذشت.
+      tokens: [{surface: یک, lexeme: yek, readings: {persian-transcription: yek}}, {surface: سال, lexeme: sal, readings: {persian-transcription: sāl}}, {surface: گذشت, lexemes: [{lexeme: gozashtan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: gozašt}}]
+      reverse: یک سال گذشت
+  translations:
+    en: |-
+      A year went by.
+      One year passed.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+stories:
+- id: fa.story.cv05
+  node: fa.cv05.story
+  title:
+    en: Late for lunch
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+  characters:
+  - id: kaveh
+    speaker: m
+    name:
+      fa-Arab/standard: کاوه
+  - id: nasrin
+    speaker: f
+    name:
+      fa-Arab/standard: نسرین
+  steps:
+  - line:
+      speaker: nasrin
+      forms:
+        fa-Arab/standard:
+          text: کاوه، ساعت چند است؟
+          tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: ساعت, lexeme: saat, readings: {persian-transcription: sāʿat}}, {surface: چند, lexeme: chand, readings: {persian-transcription: čand}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      translations:
+        en: Kaveh, what time is it?
+  - line:
+      speaker: kaveh
+      forms:
+        fa-Arab/standard:
+          text: ساعت دو است.
+          tokens: [{surface: ساعت, lexeme: saat, readings: {persian-transcription: sāʿat}}, {surface: دو, lexeme: do, readings: {persian-transcription: do}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      translations:
+        en: It's two o'clock.
+  - line:
+      speaker: nasrin
+      forms:
+        fa-Arab/standard:
+          text: ساعت دو؟ ما دیر هستیم! ناهار ساعتِ یک بود.
+          tokens: [{surface: ساعت, lexeme: saat, readings: {persian-transcription: sāʿat}}, {surface: دو, lexeme: do, readings: {persian-transcription: do}}, {surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: دیر, lexeme: dir, readings: {persian-transcription: dir}}, {surface: هستیم, lexemes: [{lexeme: budan, surface: هست, base: true},
+                {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: hástim}}, {surface: ناهار, lexeme: nahar, readings: {persian-transcription: nāhār}}, {surface: ساعتِ, lexemes: [{lexeme: saat, surface: ساعتِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: sāʿat-e}}, {surface: یک,
+              lexeme: yek, readings: {persian-transcription: yek}}, {surface: بود, lexemes: [{lexeme: budan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: bud}}]
+      translations:
+        en: Two o'clock? We're late! Lunch was at one.
+  - choose:
+      prompt:
+        en: When was lunch?
+      options:
+      - en: at one o'clock
+      - en: at two o'clock
+      - en: at ten thirty
+      answer: 0
+  - line:
+      speaker: kaveh
+      forms:
+        fa-Arab/standard:
+          text: "ببخشید، من همیشه دیر می\u200cآیم."
+          tokens: [{surface: ببخشید, lexeme: bebakhshid, readings: {persian-transcription: bébaxšid}}, {surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: همیشه, lexeme: hamishe, readings: {persian-transcription: hamiše}}, {surface: دیر, lexeme: dir, readings: {persian-transcription: dir}}, {surface: "می\u200cآیم", lexemes: [{lexeme: mi, surface: "می\u200c"},
+                {lexeme: amadan, surface: آی, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-āyam}}]
+      translations:
+        en: Sorry, I always come late.
+  - line:
+      speaker: nasrin
+      forms:
+        fa-Arab/standard:
+          text: فردا زود بیا!
+          tokens: [{surface: فردا, lexeme: farda, readings: {persian-transcription: fardā}}, {surface: زود, lexeme: zud, readings: {persian-transcription: zud}}, {surface: بیا, lexemes: [{lexeme: subj, surface: بی}, {lexeme: amadan, surface: ا, base: true}, {lexeme: pres}, {lexeme: 2sg.imp}], readings: {persian-transcription: bí-yā}}]
+      translations:
+        en: Come early tomorrow!
+  - line:
+      speaker: kaveh
+      forms:
+        fa-Arab/standard:
+          text: "بله، فردا ساعتِ ده می\u200cآیم."
+          tokens: [{surface: بله, lexeme: bale, readings: {persian-transcription: bále}}, {surface: فردا, lexeme: farda, readings: {persian-transcription: fardā}}, {surface: ساعتِ, lexemes: [{lexeme: saat, surface: ساعتِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: sāʿat-e}}, {surface: ده, lexeme: dah, readings: {persian-transcription: dah}},
+            {surface: "می\u200cآیم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: amadan, surface: آی, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-āyam}}]
+      translations:
+        en: Yes, tomorrow I'll come at ten.
+  - choose:
+      prompt:
+        en: When will Kaveh come tomorrow?
+      options:
+      - en: at ten
+      - en: at two
+      - en: late
+      answer: 0

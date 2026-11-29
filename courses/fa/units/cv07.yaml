@@ -1,0 +1,428 @@
+# Persian (fa), the closed-first track (ADR 0162), its vocabulary phase, unit 7: shopping, prices and money, clothes,
+# colours, cheap and expensive; a story.
+# Written by the track's generator (library: nabu/notes/fa/generator); drafted by an LLM: every sentence awaits review.
+id: cv07
+title:
+  en: 'At the bazaar: shopping and colours'
+cefr: A1
+nodes:
+- id: fa.cv07.bazaar
+  kind: lesson
+  introduces:
+  - lexeme:bazar
+  - lexeme:gheymat
+  - lexeme:toman
+  - lexeme:pool
+  - lexeme:takhfif
+- id: fa.cv07.clothes
+  kind: lesson
+  introduces:
+  - lexeme:pirahan
+  - lexeme:shalvar
+  - lexeme:geran
+  - lexeme:kafsh
+  - lexeme:kif
+  - lexeme:lebas
+  - lexeme:arzan
+- id: fa.cv07.colours
+  kind: lesson
+  introduces:
+  - lexeme:rang
+  - lexeme:abi
+  - lexeme:siyah
+  - lexeme:sabz
+- id: fa.cv07.cheaper
+  kind: lesson
+  introduces: []
+- id: fa.cv07.story
+  kind: story
+sentences:
+- id: s.cv07.1
+  node: fa.cv07.bazaar
+  forms:
+    fa-Arab/standard:
+      text: "ما به بازار می\u200cرویم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: بازار, lexeme: bazar, readings: {persian-transcription: bāzār}}, {surface: "می\u200cرویم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: raftan, surface: رو, base: true},
+            {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-ravim}}]
+      reverse: "[ما] به بازار می\u200cرویم"
+  translations:
+    en: |-
+      We are going to the bazaar.
+      We go to the bazaar.
+      We're going to the market.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv07.2
+  node: fa.cv07.bazaar
+  forms:
+    fa-Arab/standard:
+      text: قیمتِ این چند است؟
+      tokens: [{surface: قیمتِ, lexemes: [{lexeme: gheymat, surface: قیمتِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: qeymat-e}}, {surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: چند, lexeme: chand, readings: {persian-transcription: čand}}, {surface: است, lexemes: [
+            {lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: قیمتِ این چند است
+  translations:
+    en: |-
+      How much is this?
+      What is the price of this?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv07.3
+  node: fa.cv07.bazaar
+  forms:
+    fa-Arab/standard:
+      text: پنجاه هزار تومان
+      tokens: [{surface: پنجاه, lexeme: panjah, readings: {persian-transcription: panjāh}}, {surface: هزار, lexeme: hezar, readings: {persian-transcription: hezār}}, {surface: تومان, lexeme: toman, readings: {persian-transcription: tomān}}]
+      reverse: پنجاه هزار تومان
+  translations:
+    en: fifty thousand tomans
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv07.4
+  node: fa.cv07.bazaar
+  forms:
+    fa-Arab/standard:
+      text: من پول ندارم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: پول, lexeme: pool, readings: {persian-transcription: pul}}, {surface: ندارم, lexemes: [{lexeme: neg, surface: ن}, {lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 1sg,
+              surface: م}], readings: {persian-transcription: ná-dāram}}]
+      reverse: '[من] پول ندارم'
+  translations:
+    en: |-
+      I don't have money.
+      I have no money.
+      I haven't got any money.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv07.5
+  node: fa.cv07.bazaar
+  forms:
+    fa-Arab/standard:
+      text: تخفیف دارید؟
+      tokens: [{surface: تخفیف, lexeme: takhfif, readings: {persian-transcription: taxfif}}, {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
+      reverse: |-
+        تخفیف دارید
+        تخفیف داری
+  translations:
+    en: |-
+      Do you have a discount?
+      Is there a discount?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv07.6
+  node: fa.cv07.clothes
+  forms:
+    fa-Arab/standard:
+      text: "یک پیراهن می\u200cخواهم."
+      tokens: [{surface: یک, lexeme: yek, readings: {persian-transcription: yek}}, {surface: پیراهن, lexeme: pirahan, readings: {persian-transcription: pirāhan}}, {surface: "می\u200cخواهم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
+            {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-xāham}}]
+      reverse: "یک پیراهن می\u200cخواهم\nمن یک پیراهن می\u200cخواهم\nپیراهنی می\u200cخواهم"
+  translations:
+    en: |-
+      I want a shirt.
+      I would like a shirt.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv07.7
+  node: fa.cv07.clothes
+  forms:
+    fa-Arab/standard:
+      text: این شلوار گران است.
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: شلوار, lexeme: shalvar, readings: {persian-transcription: šalvār}}, {surface: گران, lexeme: geran, readings: {persian-transcription: gerān}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: این شلوار گران است
+  translations:
+    en: |-
+      These trousers are expensive.
+      These pants are expensive.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv07.8
+  node: fa.cv07.clothes
+  forms:
+    fa-Arab/standard:
+      text: "کفش\u200cهایم کجا هستند؟"
+      tokens: [{surface: "کفش\u200cهایم", lexemes: [{lexeme: kafsh, surface: "کفش\u200c", base: true}, {lexeme: pl, surface: ها}, {lexeme: poss-1sg, surface: یم}], readings: {persian-transcription: kafš-hā-yam}}, {surface: کجا, lexeme: koja, readings: {persian-transcription: kojā}}, {surface: هستند,
+          lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
+      reverse: "کفش\u200cهایم کجا هستند"
+  translations:
+    en: Where are my shoes?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv07.9
+  node: fa.cv07.clothes
+  forms:
+    fa-Arab/standard:
+      text: نسرین یک کیفِ جدید خرید.
+      tokens: [{surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: یک, lexeme: yek, readings: {persian-transcription: yek}}, {surface: کیفِ, lexemes: [{lexeme: kif, surface: کیفِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: kif-e}}, {surface: جدید, lexeme: jadid, readings: {persian-transcription: jadid}},
+        {surface: خرید, lexemes: [{lexeme: kharidan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: xarid}}]
+      reverse: نسرین یک کیفِ جدید خرید
+  translations:
+    en: Nasrin bought a new bag.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv07.10
+  node: fa.cv07.clothes
+  forms:
+    fa-Arab/standard:
+      text: "لباس\u200cهای بچه\u200cها ارزان هستند."
+      tokens: [{surface: "لباس\u200cهای", lexemes: [{lexeme: lebas, surface: "لباس\u200c", base: true}, {lexeme: pl, surface: ها}, {lexeme: ezafe, surface: ی}], readings: {persian-transcription: lebās-hā-ye}}, {surface: "بچه\u200cها", lexemes: [{lexeme: bachche, surface: "بچه\u200c",
+              base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: bačče-hā}}, {surface: ارزان, lexeme: arzan, readings: {persian-transcription: arzān}}, {surface: هستند, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
+      reverse: "لباس\u200cهای بچه\u200cها ارزان هستند"
+  translations:
+    en: The children's clothes are cheap.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv07.11
+  node: fa.cv07.colours
+  forms:
+    fa-Arab/standard:
+      text: رنگِ پیراهنت چیست؟
+      tokens: [{surface: رنگِ, lexemes: [{lexeme: rang, surface: رنگِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: rang-e}}, {surface: پیراهنت, lexemes: [{lexeme: pirahan, surface: پیراهن, base: true}, {lexeme: poss-2sg,
+              surface: ت}], readings: {persian-transcription: pirāhan-at}}, {surface: چیست, lexeme: chist, readings: {persian-transcription: čist}}]
+      reverse: |-
+        رنگِ پیراهنت چیست
+        رنگِ پیراهنتان چیست
+  translations:
+    en: |-
+      What colour is your shirt?
+      What is the colour of your shirt?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv07.12
+  node: fa.cv07.colours
+  forms:
+    fa-Arab/standard:
+      text: پیراهنم آبی است.
+      tokens: [{surface: پیراهنم, lexemes: [{lexeme: pirahan, surface: پیراهن, base: true}, {lexeme: poss-1sg, surface: م}], readings: {persian-transcription: pirāhan-am}}, {surface: آبی, lexeme: abi, readings: {persian-transcription: ābi}}, {surface: است, lexemes: [{lexeme: budan, base: true},
+            {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: پیراهنم آبی است
+  translations:
+    en: My shirt is blue.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv07.13
+  node: fa.cv07.colours
+  forms:
+    fa-Arab/standard:
+      text: کفشِ سیاه و کیفِ سفید
+      tokens: [{surface: کفشِ, lexemes: [{lexeme: kafsh, surface: کفشِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: kafš-e}}, {surface: سیاه, lexeme: siyah, readings: {persian-transcription: siyāh}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: کیفِ, lexemes: [
+            {lexeme: kif, surface: کیفِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: kif-e}}, {surface: سفید, lexeme: sefid, readings: {persian-transcription: sefid}}]
+      reverse: کفشِ سیاه و کیفِ سفید
+  translations:
+    en: |-
+      black shoes and a white bag
+      the black shoes and the white bag
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv07.14
+  node: fa.cv07.colours
+  forms:
+    fa-Arab/standard:
+      text: من رنگِ سبز را دوست دارم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: رنگِ, lexemes: [{lexeme: rang, surface: رنگِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: rang-e}}, {surface: سبز, lexeme: sabz, readings: {persian-transcription: sabz}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {
+          surface: دوست, lexeme: doost, readings: {persian-transcription: dust}}, {surface: دارم, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: dā́ram}}]
+      reverse: |-
+        [من] رنگِ سبز را دوست دارم
+        [من] رنگِ سبز دوست دارم
+  translations:
+    en: |-
+      I like the colour green.
+      I like green.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv07.15
+  node: fa.cv07.colours
+  forms:
+    fa-Arab/standard:
+      text: "این کیف قرمز\u200cتر است."
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: کیف, lexeme: kif, readings: {persian-transcription: kif}}, {surface: "قرمز\u200cتر", lexemes: [{lexeme: ghermez, surface: "قرمز\u200c", base: true}, {lexeme: comp, surface: تر}], readings: {persian-transcription: qermez-tar}}, {surface: است, lexemes: [
+            {lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: "این کیف قرمز\u200cتر است"
+  translations:
+    en: This bag is redder.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv07.16
+  node: fa.cv07.cheaper
+  forms:
+    fa-Arab/standard:
+      text: "این کفش از آن کفش ارزان\u200cتر است."
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: کفش, lexeme: kafsh, readings: {persian-transcription: kafš}}, {surface: از, lexeme: az, readings: {persian-transcription: az}}, {surface: آن, lexeme: an, readings: {persian-transcription: ān}}, {surface: کفش, lexeme: kafsh, readings: {persian-transcription: kafš}}, {surface: "ارزان\u200cتر", lexemes: [{lexeme: arzan,
+              surface: "ارزان\u200c", base: true}, {lexeme: comp, surface: تر}], readings: {persian-transcription: arzān-tar}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: "این کفش از آن کفش ارزان\u200cتر است"
+  translations:
+    en: |-
+      These shoes are cheaper than those shoes.
+      This shoe is cheaper than that one.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv07.17
+  node: fa.cv07.cheaper
+  forms:
+    fa-Arab/standard:
+      text: "ارزان\u200cترین پیراهن را می\u200cخواهم."
+      tokens: [{surface: "ارزان\u200cترین", lexemes: [{lexeme: arzan, surface: "ارزان\u200c", base: true}, {lexeme: sup, surface: ترین}], readings: {persian-transcription: arzān-tarin}}, {surface: پیراهن, lexeme: pirahan, readings: {persian-transcription: pirāhan}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: "می\u200cخواهم",
+          lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-xāham}}]
+      reverse: "ارزان\u200cترین پیراهن را می\u200cخواهم\nمن ارزان\u200cترین پیراهن را می\u200cخواهم"
+  translations:
+    en: I want the cheapest shirt.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv07.18
+  node: fa.cv07.cheaper
+  forms:
+    fa-Arab/standard:
+      text: خیلی گران است! تخفیف بدهید!
+      tokens: [{surface: خیلی, lexeme: kheyli, readings: {persian-transcription: xeyli}}, {surface: گران, lexeme: geran, readings: {persian-transcription: gerān}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}, {surface: تخفیف, lexeme: takhfif, readings: {persian-transcription: taxfif}},
+        {surface: بدهید, lexemes: [{lexeme: subj, surface: ب}, {lexeme: dadan, surface: ده, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: bé-dahid}}]
+      reverse: |-
+        خیلی گران است تخفیف بدهید
+        خیلی گران است تخفیف بده
+  translations:
+    en: |-
+      It's very expensive! Give me a discount!
+      It is very expensive! Give a discount!
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv07.19
+  node: fa.cv07.cheaper
+  forms:
+    fa-Arab/standard:
+      text: بیست هزار تومان پول دادم.
+      tokens: [{surface: بیست, lexeme: bist, readings: {persian-transcription: bist}}, {surface: هزار, lexeme: hezar, readings: {persian-transcription: hezār}}, {surface: تومان, lexeme: toman, readings: {persian-transcription: tomān}}, {surface: پول, lexeme: pool, readings: {persian-transcription: pul}}, {surface: دادم, lexemes: [{lexeme: dadan, surface: داد, base: true},
+            {lexeme: past}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: dā́dam}}]
+      reverse: |-
+        بیست هزار تومان پول دادم
+        من بیست هزار تومان پول دادم
+  translations:
+    en: |-
+      I paid twenty thousand tomans.
+      I gave twenty thousand tomans.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv07.20
+  node: fa.cv07.cheaper
+  forms:
+    fa-Arab/standard:
+      text: "لباس\u200cهای این مغازه قشنگ هستند."
+      tokens: [{surface: "لباس\u200cهای", lexemes: [{lexeme: lebas, surface: "لباس\u200c", base: true}, {lexeme: pl, surface: ها}, {lexeme: ezafe, surface: ی}], readings: {persian-transcription: lebās-hā-ye}}, {surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: مغازه, lexeme: maghaze, readings: {persian-transcription: maġāze}},
+        {surface: قشنگ, lexeme: ghashang, readings: {persian-transcription: qašang}}, {surface: هستند, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
+      reverse: "لباس\u200cهای این مغازه قشنگ هستند"
+  translations:
+    en: |-
+      The clothes in this shop are pretty.
+      This shop's clothes are beautiful.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+stories:
+- id: fa.story.cv07
+  node: fa.cv07.story
+  title:
+    en: A blue shirt
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+  characters:
+  - id: nasrin
+    speaker: f
+    name:
+      fa-Arab/standard: نسرین
+  - id: mard
+    speaker: m
+    name:
+      fa-Arab/standard: مرد
+  steps:
+  - line:
+      speaker: nasrin
+      forms:
+        fa-Arab/standard:
+          text: "سلام آقا. یک پیراهنِ آبی می\u200cخواهم."
+          tokens: [{surface: سلام, lexeme: salam, readings: {persian-transcription: salām}}, {surface: آقا, lexeme: agha, readings: {persian-transcription: āqā}}, {surface: یک, lexeme: yek, readings: {persian-transcription: yek}}, {surface: پیراهنِ, lexemes: [{lexeme: pirahan, surface: پیراهنِ, base: true}, {lexeme: ezafe,
+                  surface: ''}], readings: {persian-transcription: pirāhan-e}}, {surface: آبی, lexeme: abi, readings: {persian-transcription: ābi}}, {surface: "می\u200cخواهم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-xāham}}]
+      translations:
+        en: Hello, sir. I would like a blue shirt.
+  - line:
+      speaker: mard
+      forms:
+        fa-Arab/standard:
+          text: بفرمایید. این پیراهن خیلی قشنگ است.
+          tokens: [{surface: بفرمایید, lexeme: befarmayid, readings: {persian-transcription: béfarmāyid}}, {surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: پیراهن, lexeme: pirahan, readings: {persian-transcription: pirāhan}}, {surface: خیلی, lexeme: kheyli, readings: {persian-transcription: xeyli}}, {surface: قشنگ, lexeme: ghashang, readings: {persian-transcription: qašang}}, {surface: است,
+              lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      translations:
+        en: Here you are. This shirt is very pretty.
+  - line:
+      speaker: nasrin
+      forms:
+        fa-Arab/standard:
+          text: قیمتش چند است؟
+          tokens: [{surface: قیمتش, lexemes: [{lexeme: gheymat, surface: قیمت, base: true}, {lexeme: poss-3sg, surface: ش}], readings: {persian-transcription: qeymat-aš}}, {surface: چند, lexeme: chand, readings: {persian-transcription: čand}}, {surface: است, lexemes: [{lexeme: budan, base: true},
+                {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      translations:
+        en: How much is it?
+  - line:
+      speaker: mard
+      forms:
+        fa-Arab/standard:
+          text: صد هزار تومان.
+          tokens: [{surface: صد, lexeme: sad, readings: {persian-transcription: sad}}, {surface: هزار, lexeme: hezar, readings: {persian-transcription: hezār}}, {surface: تومان, lexeme: toman, readings: {persian-transcription: tomān}}]
+      translations:
+        en: A hundred thousand tomans.
+  - choose:
+      prompt:
+        en: How much is the shirt?
+      options:
+      - en: a hundred thousand tomans
+      - en: fifty thousand tomans
+      - en: twenty thousand tomans
+      answer: 0
+  - line:
+      speaker: nasrin
+      forms:
+        fa-Arab/standard:
+          text: خیلی گران است! تخفیف دارید؟
+          tokens: [{surface: خیلی, lexeme: kheyli, readings: {persian-transcription: xeyli}}, {surface: گران, lexeme: geran, readings: {persian-transcription: gerān}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}, {surface: تخفیف, lexeme: takhfif, readings: {persian-transcription: taxfif}},
+            {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
+      translations:
+        en: It's very expensive! Do you have a discount?
+  - line:
+      speaker: mard
+      forms:
+        fa-Arab/standard:
+          text: بله، هشتاد هزار تومان.
+          tokens: [{surface: بله, lexeme: bale, readings: {persian-transcription: bále}}, {surface: هشتاد, lexeme: hashtad, readings: {persian-transcription: haštād}}, {surface: هزار, lexeme: hezar, readings: {persian-transcription: hezār}}, {surface: تومان, lexeme: toman, readings: {persian-transcription: tomān}}]
+      translations:
+        en: Yes, eighty thousand tomans.
+  - line:
+      speaker: nasrin
+      forms:
+        fa-Arab/standard:
+          text: "خوب، می\u200cخرم."
+          tokens: [{surface: خوب, lexeme: khub, readings: {persian-transcription: xub}}, {surface: "می\u200cخرم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: kharidan, surface: خر, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-xaram}}]
+      translations:
+        en: Good, I'll buy it.
+  - choose:
+      prompt:
+        en: What colour is the shirt Nasrin buys?
+      options:
+      - en: blue
+      - en: green
+      - en: black
+      answer: 0

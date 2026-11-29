@@ -1,0 +1,493 @@
+# Persian (fa), the closed-first track (ADR 0162), its vocabulary phase, unit 3: the house and its rooms, furniture,
+# living and sleeping; a story.
+# Written by the track's generator (library: nabu/notes/fa/generator); drafted by an LLM: every sentence awaits review.
+id: cv03
+title:
+  en: At home
+cefr: A1
+nodes:
+- id: fa.cv03.house
+  kind: lesson
+  introduces:
+  - lexeme:aparteman
+  - lexeme:zendegi
+  - lexeme:ghadimi
+  - lexeme:jadid
+- id: fa.cv03.rooms
+  kind: lesson
+  introduces:
+  - lexeme:otagh
+  - lexeme:ashpazkhane
+  - lexeme:dastshui
+- id: fa.cv03.furniture
+  kind: lesson
+  introduces:
+  - lexeme:miz
+  - lexeme:sandali
+  - lexeme:takht
+  - lexeme:panjere
+- id: fa.cv03.kitchen
+  kind: lesson
+  introduces:
+  - lexeme:yakhchal
+  - lexeme:sefid
+- id: fa.cv03.sleep
+  kind: lesson
+  introduces:
+  - lexeme:khabidan
+  - lexeme:dishab
+  - lexeme:dir
+- id: fa.cv03.story
+  kind: story
+sentences:
+- id: s.cv03.1
+  node: fa.cv03.house
+  forms:
+    fa-Arab/standard:
+      text: خانهٔ ما بزرگ است.
+      tokens: [{surface: خانهٔ, lexemes: [{lexeme: khane, surface: خانهٔ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: xāne-ye}}, {surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: بزرگ, lexeme: bozorg, readings: {persian-transcription: bozorg}}, {surface: است, lexemes: [
+            {lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: "خانهٔ ما بزرگ است\nخانه\u200cمان بزرگ است"
+  translations:
+    en: |-
+      Our house is big.
+      Our home is big.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv03.2
+  node: fa.cv03.house
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها در یک آپارتمانِ کوچک زندگی می\u200cکنند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: یک, lexeme: yek, readings: {persian-transcription: yek}}, {surface: آپارتمانِ, lexemes: [
+            {lexeme: aparteman, surface: آپارتمانِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: āpārtemān-e}}, {surface: کوچک, lexeme: kuchak, readings: {persian-transcription: kučak}}, {surface: زندگی, lexeme: zendegi, readings: {persian-transcription: zendegi}}, {surface: "می\u200cکنند", lexemes: [{lexeme: mi,
+              surface: "می\u200c"}, {lexeme: kardan, surface: کن, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: mí-konand}}]
+      reverse: "آن\u200cها در یک آپارتمانِ کوچک زندگی می\u200cکنند\nایشان در یک آپارتمانِ کوچک زندگی می\u200cکنند"
+  translations:
+    en: |-
+      They live in a small apartment.
+      They live in a small flat.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv03.3
+  node: fa.cv03.house
+  forms:
+    fa-Arab/standard:
+      text: "شما کجا زندگی می\u200cکنید؟"
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: کجا, lexeme: koja, readings: {persian-transcription: kojā}}, {surface: زندگی, lexeme: zendegi, readings: {persian-transcription: zendegi}}, {surface: "می\u200cکنید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: kardan, surface: کن,
+              base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-konid}}]
+      reverse: "[شما] کجا زندگی می\u200cکنید\n[تو] کجا زندگی می\u200cکنی"
+  translations:
+    en: Where do you live?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv03.4
+  node: fa.cv03.house
+  forms:
+    fa-Arab/standard:
+      text: خانهٔ پدرم قدیمی است.
+      tokens: [{surface: خانهٔ, lexemes: [{lexeme: khane, surface: خانهٔ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: xāne-ye}}, {surface: پدرم, lexemes: [{lexeme: pedar, surface: پدر, base: true}, {lexeme: poss-1sg,
+              surface: م}], readings: {persian-transcription: pedar-am}}, {surface: قدیمی, lexeme: ghadimi, readings: {persian-transcription: qadimi}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: خانهٔ پدرم قدیمی است
+  translations:
+    en: My father's house is old.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv03.5
+  node: fa.cv03.house
+  forms:
+    fa-Arab/standard:
+      text: این آپارتمان جدید است.
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: آپارتمان, lexeme: aparteman, readings: {persian-transcription: āpārtemān}}, {surface: جدید, lexeme: jadid, readings: {persian-transcription: jadid}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: این آپارتمان جدید است
+  translations:
+    en: |-
+      This apartment is new.
+      This flat is new.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv03.6
+  node: fa.cv03.rooms
+  forms:
+    fa-Arab/standard:
+      text: "خانه\u200cام سه اتاق دارد."
+      tokens: [{surface: "خانه\u200cام", lexemes: [{lexeme: khane, surface: "خانه\u200c", base: true}, {lexeme: poss-1sg, surface: ام}], readings: {persian-transcription: xāne-am}}, {surface: سه, lexeme: se, readings: {persian-transcription: se}}, {surface: اتاق, lexeme: otagh, readings: {persian-transcription: otāq}}, {surface: دارد,
+          lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: dā́rad}}]
+      reverse: "خانه\u200cام سه اتاق دارد\nخانهٔ من سه اتاق دارد"
+  translations:
+    en: |-
+      My house has three rooms.
+      My home has three rooms.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv03.7
+  node: fa.cv03.rooms
+  forms:
+    fa-Arab/standard:
+      text: آشپزخانه کنارِ اتاقم است.
+      tokens: [{surface: آشپزخانه, lexeme: ashpazkhane, readings: {persian-transcription: āšpazxāne}}, {surface: کنارِ, lexemes: [{lexeme: kenar, surface: کنارِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: kenār-e}}, {surface: اتاقم, lexemes: [{lexeme: otagh,
+              surface: اتاق, base: true}, {lexeme: poss-1sg, surface: م}], readings: {persian-transcription: otāq-am}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: آشپزخانه کنارِ اتاقم است
+  translations:
+    en: The kitchen is next to my room.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv03.8
+  node: fa.cv03.rooms
+  forms:
+    fa-Arab/standard:
+      text: دستشویی کجاست؟
+      tokens: [{surface: دستشویی, lexeme: dastshui, readings: {persian-transcription: dastšuyi}}, {surface: کجاست, lexemes: [{lexeme: koja, surface: کجا, base: true}, {lexeme: budan, surface: ست}], readings: {persian-transcription: kojāst}}]
+      reverse: دستشویی کجاست
+  translations:
+    en: |-
+      Where is the toilet?
+      Where's the bathroom?
+      Where is the restroom?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv03.9
+  node: fa.cv03.rooms
+  forms:
+    fa-Arab/standard:
+      text: "اتاقِ بچه\u200cها کوچک است."
+      tokens: [{surface: اتاقِ, lexemes: [{lexeme: otagh, surface: اتاقِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: otāq-e}}, {surface: "بچه\u200cها", lexemes: [{lexeme: bachche, surface: "بچه\u200c", base: true}, {lexeme: pl,
+              surface: ها}], readings: {persian-transcription: bačče-hā}}, {surface: کوچک, lexeme: kuchak, readings: {persian-transcription: kučak}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: "اتاقِ بچه\u200cها کوچک است"
+  translations:
+    en: |-
+      The children's room is small.
+      The kids' room is small.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv03.10
+  node: fa.cv03.rooms
+  forms:
+    fa-Arab/standard:
+      text: کاوه در آشپزخانه است.
+      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: آشپزخانه, lexeme: ashpazkhane, readings: {persian-transcription: āšpazxāne}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: کاوه در آشپزخانه است
+  translations:
+    en: Kaveh is in the kitchen.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv03.11
+  node: fa.cv03.furniture
+  forms:
+    fa-Arab/standard:
+      text: یک میز و چهار صندلی
+      tokens: [{surface: یک, lexeme: yek, readings: {persian-transcription: yek}}, {surface: میز, lexeme: miz, readings: {persian-transcription: miz}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: چهار, lexeme: chahar, readings: {persian-transcription: čahār}}, {surface: صندلی, lexeme: sandali, readings: {persian-transcription: sandali}}]
+      reverse: یک میز و چهار صندلی
+  translations:
+    en: a table and four chairs
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv03.12
+  node: fa.cv03.furniture
+  forms:
+    fa-Arab/standard:
+      text: نامه روی میز است.
+      tokens: [{surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: روی, lexeme: ruye, readings: {persian-transcription: ru-ye}}, {surface: میز, lexeme: miz, readings: {persian-transcription: miz}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: نامه روی میز است
+  translations:
+    en: |-
+      The letter is on the table.
+      The letter's on the table.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv03.13
+  node: fa.cv03.furniture
+  forms:
+    fa-Arab/standard:
+      text: کلیدم زیرِ صندلی است.
+      tokens: [{surface: کلیدم, lexemes: [{lexeme: kelid, surface: کلید, base: true}, {lexeme: poss-1sg, surface: م}], readings: {persian-transcription: kelid-am}}, {surface: زیرِ, lexemes: [{lexeme: zir, surface: زیرِ, base: true}, {lexeme: ezafe,
+              surface: ''}], readings: {persian-transcription: zir-e}}, {surface: صندلی, lexeme: sandali, readings: {persian-transcription: sandali}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: کلیدم زیرِ صندلی است
+  translations:
+    en: My key is under the chair.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv03.14
+  node: fa.cv03.furniture
+  uses:
+  - lexeme:existential-hast
+  forms:
+    fa-Arab/standard:
+      text: در اتاقش یک تختِ بزرگ هست.
+      tokens: [{surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: اتاقش, lexemes: [{lexeme: otagh, surface: اتاق, base: true}, {lexeme: poss-3sg, surface: ش}], readings: {persian-transcription: otāq-aš}}, {surface: یک, lexeme: yek, readings: {persian-transcription: yek}}, {surface: تختِ, lexemes: [
+            {lexeme: takht, surface: تختِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: taxt-e}}, {surface: بزرگ, lexeme: bozorg, readings: {persian-transcription: bozorg}}, {surface: هست, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: long},
+            {lexeme: 3sg.zero}], readings: {persian-transcription: hast}}]
+      reverse: در اتاقش یک تختِ بزرگ هست
+  translations:
+    en: |-
+      There is a big bed in his room.
+      There is a big bed in her room.
+      There's a big bed in his room.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv03.15
+  node: fa.cv03.furniture
+  forms:
+    fa-Arab/standard:
+      text: پنجرهٔ اتاق باز است.
+      tokens: [{surface: پنجرهٔ, lexemes: [{lexeme: panjere, surface: پنجرهٔ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: panjare-ye}}, {surface: اتاق, lexeme: otagh, readings: {persian-transcription: otāq}}, {surface: باز, lexeme: baz, readings: {persian-transcription: bāz}}, {surface: است, lexemes: [
+            {lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: پنجرهٔ اتاق باز است
+  translations:
+    en: |-
+      The room's window is open.
+      The window of the room is open.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv03.16
+  node: fa.cv03.kitchen
+  forms:
+    fa-Arab/standard:
+      text: یخچال در آشپزخانه است.
+      tokens: [{surface: یخچال, lexeme: yakhchal, readings: {persian-transcription: yaxčāl}}, {surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: آشپزخانه, lexeme: ashpazkhane, readings: {persian-transcription: āšpazxāne}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: یخچال در آشپزخانه است
+  translations:
+    en: |-
+      The fridge is in the kitchen.
+      The refrigerator is in the kitchen.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv03.17
+  node: fa.cv03.kitchen
+  forms:
+    fa-Arab/standard:
+      text: شیر در یخچال است.
+      tokens: [{surface: شیر, lexeme: shir, readings: {persian-transcription: šir}}, {surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: یخچال, lexeme: yakhchal, readings: {persian-transcription: yaxčāl}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: شیر در یخچال است
+  translations:
+    en: The milk is in the fridge.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv03.18
+  node: fa.cv03.kitchen
+  forms:
+    fa-Arab/standard:
+      text: پنجره را باز بکنید!
+      tokens: [{surface: پنجره, lexeme: panjere, readings: {persian-transcription: panjare}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: باز, lexeme: baz, readings: {persian-transcription: bāz}}, {surface: بکنید, lexemes: [{lexeme: subj, surface: ب}, {lexeme: kardan, surface: کن, base: true},
+            {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: bé-konid}}]
+      reverse: |-
+        پنجره را باز بکنید
+        پنجره را باز بکن
+  translations:
+    en: |-
+      Open the window!
+      Please open the window!
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv03.19
+  node: fa.cv03.kitchen
+  forms:
+    fa-Arab/standard:
+      text: "در یخچال هیچ\u200cچیز نیست."
+      tokens: [{surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: یخچال, lexeme: yakhchal, readings: {persian-transcription: yaxčāl}}, {surface: "هیچ\u200cچیز", lexeme: hichchiz, readings: {persian-transcription: hič-čiz}}, {surface: نیست, lexemes: [{lexeme: neg}, {lexeme: budan, base: true}, {lexeme: pres},
+            {lexeme: 3sg.zero}], readings: {persian-transcription: nist}}]
+      reverse: "در یخچال هیچ\u200cچیز نیست"
+  translations:
+    en: |-
+      There is nothing in the fridge.
+      There's nothing in the fridge.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv03.20
+  node: fa.cv03.kitchen
+  forms:
+    fa-Arab/standard:
+      text: میزِ آشپزخانه سفید است.
+      tokens: [{surface: میزِ, lexemes: [{lexeme: miz, surface: میزِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: miz-e}}, {surface: آشپزخانه, lexeme: ashpazkhane, readings: {persian-transcription: āšpazxāne}}, {surface: سفید, lexeme: sefid, readings: {persian-transcription: sefid}}, {surface: است,
+          lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: میزِ آشپزخانه سفید است
+  translations:
+    en: The kitchen table is white.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv03.21
+  node: fa.cv03.sleep
+  forms:
+    fa-Arab/standard:
+      text: "من خسته هستم، می\u200cخواهم بخوابم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: خسته, lexeme: khaste, readings: {persian-transcription: xaste}}, {surface: هستم, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: hástam}}, {surface: "می\u200cخواهم",
+          lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-xāham}}, {surface: بخوابم, lexemes: [{lexeme: subj, surface: ب}, {lexeme: khabidan,
+              surface: خواب, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: bé-xābam}}]
+      reverse: "[من] خسته هستم می\u200cخواهم بخوابم"
+  translations:
+    en: |-
+      I'm tired, I want to sleep.
+      I am tired, I want to go to bed.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv03.22
+  node: fa.cv03.sleep
+  forms:
+    fa-Arab/standard:
+      text: "بچه\u200cها الان می\u200cخوابند."
+      tokens: [{surface: "بچه\u200cها", lexemes: [{lexeme: bachche, surface: "بچه\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: bačče-hā}}, {surface: الان, lexeme: alan, readings: {persian-transcription: alān}}, {surface: "می\u200cخوابند", lexemes: [{lexeme: mi, surface: "می\u200c"},
+            {lexeme: khabidan, surface: خواب, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: mí-xāband}}]
+      reverse: "بچه\u200cها الان می\u200cخوابند"
+  translations:
+    en: |-
+      The children are sleeping now.
+      The kids are asleep now.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv03.23
+  node: fa.cv03.sleep
+  forms:
+    fa-Arab/standard:
+      text: "تو کی می\u200cخوابی؟"
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: کی, lexeme: key, vocalized: کِی, readings: {persian-transcription: key}}, {surface: "می\u200cخوابی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khabidan, surface: خواب, base: true}, {lexeme: pres},
+            {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-xābi}}]
+      reverse: "[تو] کی می\u200cخوابی\n[شما] کی می\u200cخوابید"
+  translations:
+    en: |-
+      When do you go to bed?
+      When do you sleep?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv03.24
+  node: fa.cv03.sleep
+  forms:
+    fa-Arab/standard:
+      text: دیشب دیر خوابیدم.
+      tokens: [{surface: دیشب, lexeme: dishab, readings: {persian-transcription: dišab}}, {surface: دیر, lexeme: dir, readings: {persian-transcription: dir}}, {surface: خوابیدم, lexemes: [{lexeme: khabidan, surface: خوابید, base: true}, {lexeme: past}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: xābídam}}]
+      reverse: |-
+        دیشب دیر خوابیدم
+        من دیشب دیر خوابیدم
+  translations:
+    en: |-
+      I went to bed late last night.
+      I slept late last night.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv03.25
+  node: fa.cv03.sleep
+  forms:
+    fa-Arab/standard:
+      text: تختِ من نزدیکِ پنجره است.
+      tokens: [{surface: تختِ, lexemes: [{lexeme: takht, surface: تختِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: taxt-e}}, {surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: نزدیکِ, lexemes: [{lexeme: nazdik, surface: نزدیکِ,
+              base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: nazdik-e}}, {surface: پنجره, lexeme: panjere, readings: {persian-transcription: panjare}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: |-
+        تختِ من نزدیکِ پنجره است
+        تختم نزدیکِ پنجره است
+  translations:
+    en: |-
+      My bed is near the window.
+      My bed is by the window.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+stories:
+- id: fa.story.cv03
+  node: fa.cv03.story
+  title:
+    en: Nasrin's new apartment
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+  characters:
+  - id: kaveh
+    speaker: m
+    name:
+      fa-Arab/standard: کاوه
+  - id: nasrin
+    speaker: f
+    name:
+      fa-Arab/standard: نسرین
+  steps:
+  - line:
+      speaker: nasrin
+      forms:
+        fa-Arab/standard:
+          text: این آپارتمانِ جدیدم است.
+          tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: آپارتمانِ, lexemes: [{lexeme: aparteman, surface: آپارتمانِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: āpārtemān-e}}, {surface: جدیدم, lexemes: [{lexeme: jadid,
+                  surface: جدید, base: true}, {lexeme: poss-1sg, surface: م}], readings: {persian-transcription: jadid-am}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      translations:
+        en: This is my new apartment.
+  - line:
+      speaker: kaveh
+      forms:
+        fa-Arab/standard:
+          text: چند اتاق دارد؟
+          tokens: [{surface: چند, lexeme: chand, readings: {persian-transcription: čand}}, {surface: اتاق, lexeme: otagh, readings: {persian-transcription: otāq}}, {surface: دارد, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: dā́rad}}]
+      translations:
+        en: How many rooms does it have?
+  - line:
+      speaker: nasrin
+      forms:
+        fa-Arab/standard:
+          text: دو اتاق و یک آشپزخانهٔ کوچک.
+          tokens: [{surface: دو, lexeme: do, readings: {persian-transcription: do}}, {surface: اتاق, lexeme: otagh, readings: {persian-transcription: otāq}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: یک, lexeme: yek, readings: {persian-transcription: yek}}, {surface: آشپزخانهٔ, lexemes: [{lexeme: ashpazkhane, surface: آشپزخانهٔ,
+                  base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: āšpazxāne-ye}}, {surface: کوچک, lexeme: kuchak, readings: {persian-transcription: kučak}}]
+      translations:
+        en: Two rooms and a small kitchen.
+  - choose:
+      prompt:
+        en: How many rooms does the apartment have?
+      options:
+      - en: two
+      - en: three
+      - en: four
+      answer: 0
+  - line:
+      speaker: kaveh
+      forms:
+        fa-Arab/standard:
+          text: تختت کجاست؟
+          tokens: [{surface: تختت, lexemes: [{lexeme: takht, surface: تخت, base: true}, {lexeme: poss-2sg, surface: ت}], readings: {persian-transcription: taxt-at}}, {surface: کجاست, lexemes: [{lexeme: koja, surface: کجا, base: true}, {lexeme: budan,
+                  surface: ست}], readings: {persian-transcription: kojāst}}]
+      translations:
+        en: Where is your bed?
+  - line:
+      speaker: nasrin
+      forms:
+        fa-Arab/standard:
+          text: در اتاقِ بزرگ، نزدیکِ پنجره.
+          tokens: [{surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: اتاقِ, lexemes: [{lexeme: otagh, surface: اتاقِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: otāq-e}}, {surface: بزرگ, lexeme: bozorg, readings: {persian-transcription: bozorg}}, {surface: نزدیکِ,
+              lexemes: [{lexeme: nazdik, surface: نزدیکِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: nazdik-e}}, {surface: پنجره, lexeme: panjere, readings: {persian-transcription: panjare}}]
+      translations:
+        en: In the big room, near the window.
+  - line:
+      speaker: kaveh
+      forms:
+        fa-Arab/standard:
+          text: آپارتمانت خیلی خوب است!
+          tokens: [{surface: آپارتمانت, lexemes: [{lexeme: aparteman, surface: آپارتمان, base: true}, {lexeme: poss-2sg, surface: ت}], readings: {persian-transcription: āpārtemān-at}}, {surface: خیلی, lexeme: kheyli, readings: {persian-transcription: xeyli}}, {surface: خوب, lexeme: khub, readings: {persian-transcription: xub}}, {surface: است,
+              lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      translations:
+        en: Your apartment is very nice!
+  - choose:
+      prompt:
+        en: Where is Nasrin's bed?
+      options:
+      - en: near the window
+      - en: in the kitchen
+      - en: under the table
+      answer: 0

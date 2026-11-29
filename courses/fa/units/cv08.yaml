@@ -1,0 +1,401 @@
+# Persian (fa), the closed-first track (ADR 0162), its vocabulary phase, unit 8: the weather, the seasons, Nowruz,
+# travel to the sea and to Shiraz and Isfahan; a story.
+# Written by the track's generator (library: nabu/notes/fa/generator); drafted by an LLM: every sentence awaits review.
+id: cv08
+title:
+  en: Weather, seasons and a trip
+cefr: A1
+nodes:
+- id: fa.cv08.weather
+  kind: lesson
+  introduces:
+  - lexeme:hava
+  - lexeme:abri
+  - lexeme:aftabi
+  - lexeme:baran
+- id: fa.cv08.seasons
+  kind: lesson
+  introduces:
+  - lexeme:zemestan
+  - lexeme:barf
+  - lexeme:tabestan
+  - lexeme:bahar
+  - lexeme:paeez
+  - lexeme:fasl
+  - lexeme:nowruz
+- id: fa.cv08.trip
+  kind: lesson
+  introduces:
+  - lexeme:shomal
+  - lexeme:safar
+  - lexeme:darya
+  - lexeme:shiraz
+  - lexeme:esfahan
+- id: fa.cv08.nowruz
+  kind: lesson
+  introduces:
+  - lexeme:mobarak
+- id: fa.cv08.story
+  kind: story
+sentences:
+- id: s.cv08.1
+  node: fa.cv08.weather
+  forms:
+    fa-Arab/standard:
+      text: هوا چطور است؟
+      tokens: [{surface: هوا, lexeme: hava, readings: {persian-transcription: havā}}, {surface: چطور, lexeme: chetor, readings: {persian-transcription: četor}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: هوا چطور است
+  translations:
+    en: |-
+      How is the weather?
+      What's the weather like?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv08.2
+  node: fa.cv08.weather
+  forms:
+    fa-Arab/standard:
+      text: هوا گرم است.
+      tokens: [{surface: هوا, lexeme: hava, readings: {persian-transcription: havā}}, {surface: گرم, lexeme: garm, readings: {persian-transcription: garm}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: هوا گرم است
+  translations:
+    en: |-
+      The weather is warm.
+      It's hot.
+      It is warm.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv08.3
+  node: fa.cv08.weather
+  forms:
+    fa-Arab/standard:
+      text: امروز هوا سرد و ابری است.
+      tokens: [{surface: امروز, lexeme: emruz, readings: {persian-transcription: emruz}}, {surface: هوا, lexeme: hava, readings: {persian-transcription: havā}}, {surface: سرد, lexeme: sard, readings: {persian-transcription: sard}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: ابری, lexeme: abri, readings: {persian-transcription: abri}}, {surface: است, lexemes: [{lexeme: budan,
+              base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: امروز هوا سرد و ابری است
+  translations:
+    en: |-
+      Today the weather is cold and cloudy.
+      It's cold and cloudy today.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv08.4
+  node: fa.cv08.weather
+  forms:
+    fa-Arab/standard:
+      text: فردا هوا آفتابی است.
+      tokens: [{surface: فردا, lexeme: farda, readings: {persian-transcription: fardā}}, {surface: هوا, lexeme: hava, readings: {persian-transcription: havā}}, {surface: آفتابی, lexeme: aftabi, readings: {persian-transcription: āftābi}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: فردا هوا آفتابی است
+  translations:
+    en: |-
+      Tomorrow it will be sunny.
+      Tomorrow the weather is sunny.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv08.5
+  node: fa.cv08.weather
+  forms:
+    fa-Arab/standard:
+      text: "باران می\u200cآید."
+      tokens: [{surface: باران, lexeme: baran, readings: {persian-transcription: bārān}}, {surface: "می\u200cآید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: amadan, surface: آی, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-āyad}}]
+      reverse: "باران می\u200cآید"
+  translations:
+    en: |-
+      It is raining.
+      It's raining.
+      It rains.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv08.6
+  node: fa.cv08.seasons
+  forms:
+    fa-Arab/standard:
+      text: "زمستان برف می\u200cآید."
+      tokens: [{surface: زمستان, lexeme: zemestan, readings: {persian-transcription: zemestān}}, {surface: برف, lexeme: barf, readings: {persian-transcription: barf}}, {surface: "می\u200cآید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: amadan, surface: آی, base: true}, {lexeme: pres}, {
+              lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-āyad}}]
+      reverse: "زمستان برف می\u200cآید"
+  translations:
+    en: |-
+      In winter it snows.
+      It snows in winter.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv08.7
+  node: fa.cv08.seasons
+  forms:
+    fa-Arab/standard:
+      text: تابستانِ تهران خیلی گرم است.
+      tokens: [{surface: تابستانِ, lexemes: [{lexeme: tabestan, surface: تابستانِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: tābestān-e}}, {surface: تهران, lexeme: tehran, readings: {persian-transcription: tehrān}}, {surface: خیلی, lexeme: kheyli, readings: {persian-transcription: xeyli}}, {surface: گرم,
+          lexeme: garm, readings: {persian-transcription: garm}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: تابستانِ تهران خیلی گرم است
+  translations:
+    en: |-
+      Summer in Tehran is very hot.
+      Tehran's summer is very hot.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv08.8
+  node: fa.cv08.seasons
+  forms:
+    fa-Arab/standard:
+      text: بهار و پاییز
+      tokens: [{surface: بهار, lexeme: bahar, readings: {persian-transcription: bahār}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: پاییز, lexeme: paeez, readings: {persian-transcription: pāyiz}}]
+      reverse: بهار و پاییز
+  translations:
+    en: |-
+      spring and autumn
+      spring and fall
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv08.9
+  node: fa.cv08.seasons
+  forms:
+    fa-Arab/standard:
+      text: تو کدام فصل را دوست داری؟
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: کدام, lexeme: kodam, readings: {persian-transcription: kodām}}, {surface: فصل, lexeme: fasl, readings: {persian-transcription: fasl}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: دوست, lexeme: doost, readings: {persian-transcription: dust}}, {surface: داری, lexemes: [{lexeme: dashtan,
+              surface: دار, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: dā́ri}}]
+      reverse: |-
+        [تو] کدام فصل را دوست داری
+        [شما] کدام فصل را دوست دارید
+  translations:
+    en: Which season do you like?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv08.10
+  node: fa.cv08.seasons
+  forms:
+    fa-Arab/standard:
+      text: نوروز اولین روزِ بهار است.
+      tokens: [{surface: نوروز, lexeme: nowruz, readings: {persian-transcription: noruz}}, {surface: اولین, lexeme: avvalin, readings: {persian-transcription: avvalin}}, {surface: روزِ, lexemes: [{lexeme: ruz, surface: روزِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: ruz-e}}, {surface: بهار, lexeme: bahar, readings: {persian-transcription: bahār}},
+        {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: نوروز اولین روزِ بهار است
+  translations:
+    en: Nowruz is the first day of spring.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv08.11
+  node: fa.cv08.trip
+  forms:
+    fa-Arab/standard:
+      text: "ما به شمال سفر می\u200cکنیم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: شمال, lexeme: shomal, readings: {persian-transcription: šomāl}}, {surface: سفر, lexeme: safar, readings: {persian-transcription: safar}}, {surface: "می\u200cکنیم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: kardan,
+              surface: کن, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-konim}}]
+      reverse: "[ما] به شمال سفر می\u200cکنیم"
+  translations:
+    en: |-
+      We are travelling to the north.
+      We're going on a trip to the north.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv08.12
+  node: fa.cv08.trip
+  forms:
+    fa-Arab/standard:
+      text: دریا خیلی قشنگ بود.
+      tokens: [{surface: دریا, lexeme: darya, readings: {persian-transcription: daryā}}, {surface: خیلی, lexeme: kheyli, readings: {persian-transcription: xeyli}}, {surface: قشنگ, lexeme: ghashang, readings: {persian-transcription: qašang}}, {surface: بود, lexemes: [{lexeme: budan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: bud}}]
+      reverse: دریا خیلی قشنگ بود
+  translations:
+    en: The sea was very beautiful.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv08.13
+  node: fa.cv08.trip
+  forms:
+    fa-Arab/standard:
+      text: "شما به شیراز رفته\u200cاید؟"
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: شیراز, lexeme: shiraz, readings: {persian-transcription: širāz}}, {surface: "رفته\u200cاید", lexemes: [{lexeme: raftan, surface: رفت, base: true}, {lexeme: ptcp, surface: "ه\u200c"},
+            {lexeme: 2pl, surface: اید}], readings: {persian-transcription: rafte-id}}]
+      reverse: "[شما] به شیراز رفته\u200cاید\n[تو] به شیراز رفته\u200cای"
+  translations:
+    en: |-
+      Have you been to Shiraz?
+      Have you gone to Shiraz?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv08.14
+  node: fa.cv08.trip
+  forms:
+    fa-Arab/standard:
+      text: من به اصفهان خواهم رفت.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: اصفهان, lexeme: esfahan, readings: {persian-transcription: esfahān}}, {surface: خواهم, lexemes: [{lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 1sg,
+              surface: م}], readings: {persian-transcription: xā́ham}}, {surface: رفت, lexemes: [{lexeme: raftan, base: true}, {lexeme: inf.short}], readings: {persian-transcription: raft}}]
+      reverse: '[من] به اصفهان خواهم رفت'
+  translations:
+    en: |-
+      I will go to Isfahan.
+      I'm going to go to Isfahan.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv08.15
+  node: fa.cv08.trip
+  forms:
+    fa-Arab/standard:
+      text: سفرتان چطور بود؟
+      tokens: [{surface: سفرتان, lexemes: [{lexeme: safar, surface: سفر, base: true}, {lexeme: poss-2pl, surface: تان}], readings: {persian-transcription: safar-etān}}, {surface: چطور, lexeme: chetor, readings: {persian-transcription: četor}}, {surface: بود, lexemes: [{lexeme: budan, base: true},
+            {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: bud}}]
+      reverse: |-
+        سفرتان چطور بود
+        سفرت چطور بود
+  translations:
+    en: How was your trip?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv08.16
+  node: fa.cv08.nowruz
+  forms:
+    fa-Arab/standard:
+      text: نوروز مبارک!
+      tokens: [{surface: نوروز, lexeme: nowruz, readings: {persian-transcription: noruz}}, {surface: مبارک, lexeme: mobarak, readings: {persian-transcription: mobārak}}]
+      reverse: نوروز مبارک
+  translations:
+    en: |-
+      Happy Nowruz!
+      Happy New Year!
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv08.17
+  node: fa.cv08.nowruz
+  forms:
+    fa-Arab/standard:
+      text: "در نوروز به خانهٔ خانواده می\u200cرویم."
+      tokens: [{surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: نوروز, lexeme: nowruz, readings: {persian-transcription: noruz}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: خانهٔ, lexemes: [{lexeme: khane, surface: خانهٔ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: xāne-ye}},
+        {surface: خانواده, lexeme: khanevade, readings: {persian-transcription: xānevāde}}, {surface: "می\u200cرویم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: raftan, surface: رو, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-ravim}}]
+      reverse: "در نوروز به خانهٔ خانواده می\u200cرویم\nما در نوروز به خانهٔ خانواده می\u200cرویم"
+  translations:
+    en: |-
+      At Nowruz we go to the family's house.
+      At Nowruz we visit family.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv08.18
+  node: fa.cv08.nowruz
+  forms:
+    fa-Arab/standard:
+      text: هوای بهار خوب است.
+      tokens: [{surface: هوای, lexemes: [{lexeme: hava, surface: هوا, base: true}, {lexeme: ezafe, surface: ی}], readings: {persian-transcription: havā-ye}}, {surface: بهار, lexeme: bahar, readings: {persian-transcription: bahār}}, {surface: خوب, lexeme: khub, readings: {persian-transcription: xub}}, {surface: است, lexemes: [
+            {lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: هوای بهار خوب است
+  translations:
+    en: |-
+      The spring weather is good.
+      Spring weather is nice.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv08.19
+  node: fa.cv08.nowruz
+  forms:
+    fa-Arab/standard:
+      text: "در تابستان به دریا می\u200cروند."
+      tokens: [{surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: تابستان, lexeme: tabestan, readings: {persian-transcription: tābestān}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: دریا, lexeme: darya, readings: {persian-transcription: daryā}}, {surface: "می\u200cروند", lexemes: [{lexeme: mi, surface: "می\u200c"}, {
+              lexeme: raftan, surface: رو, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: mí-ravand}}]
+      reverse: "در تابستان به دریا می\u200cروند\nآن\u200cها در تابستان به دریا می\u200cروند"
+  translations:
+    en: In summer they go to the sea.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+stories:
+- id: fa.story.cv08
+  node: fa.cv08.story
+  title:
+    en: A trip to the north
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+  characters:
+  - id: kaveh
+    speaker: m
+    name:
+      fa-Arab/standard: کاوه
+  - id: nasrin
+    speaker: f
+    name:
+      fa-Arab/standard: نسرین
+  steps:
+  - line:
+      speaker: nasrin
+      forms:
+        fa-Arab/standard:
+          text: کاوه، سفرت چطور بود؟
+          tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: سفرت, lexemes: [{lexeme: safar, surface: سفر, base: true}, {lexeme: poss-2sg, surface: ت}], readings: {persian-transcription: safar-at}}, {surface: چطور, lexeme: chetor, readings: {persian-transcription: četor}}, {surface: بود,
+              lexemes: [{lexeme: budan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: bud}}]
+      translations:
+        en: Kaveh, how was your trip?
+  - line:
+      speaker: kaveh
+      forms:
+        fa-Arab/standard:
+          text: خیلی خوب بود! به شمال رفتیم.
+          tokens: [{surface: خیلی, lexeme: kheyli, readings: {persian-transcription: xeyli}}, {surface: خوب, lexeme: khub, readings: {persian-transcription: xub}}, {surface: بود, lexemes: [{lexeme: budan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: bud}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {
+              surface: شمال, lexeme: shomal, readings: {persian-transcription: šomāl}}, {surface: رفتیم, lexemes: [{lexeme: raftan, surface: رفت, base: true}, {lexeme: past}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: ráftim}}]
+      translations:
+        en: It was very good! We went to the north.
+  - line:
+      speaker: nasrin
+      forms:
+        fa-Arab/standard:
+          text: هوا چطور بود؟
+          tokens: [{surface: هوا, lexeme: hava, readings: {persian-transcription: havā}}, {surface: چطور, lexeme: chetor, readings: {persian-transcription: četor}}, {surface: بود, lexemes: [{lexeme: budan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: bud}}]
+      translations:
+        en: How was the weather?
+  - line:
+      speaker: kaveh
+      forms:
+        fa-Arab/standard:
+          text: دو روز باران آمد، ولی دریا قشنگ بود.
+          tokens: [{surface: دو, lexeme: do, readings: {persian-transcription: do}}, {surface: روز, lexeme: ruz, readings: {persian-transcription: ruz}}, {surface: باران, lexeme: baran, readings: {persian-transcription: bārān}}, {surface: آمد, lexemes: [{lexeme: amadan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: āmad}}, {
+              surface: ولی, lexeme: vali, readings: {persian-transcription: vali}}, {surface: دریا, lexeme: darya, readings: {persian-transcription: daryā}}, {surface: قشنگ, lexeme: ghashang, readings: {persian-transcription: qašang}}, {surface: بود, lexemes: [{lexeme: budan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: bud}}]
+      translations:
+        en: It rained for two days, but the sea was beautiful.
+  - choose:
+      prompt:
+        en: Where did Kaveh go?
+      options:
+      - en: to the north
+      - en: to Shiraz
+      - en: to Isfahan
+      answer: 0
+  - line:
+      speaker: nasrin
+      forms:
+        fa-Arab/standard:
+          text: من تابستان به شیراز خواهم رفت.
+          tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: تابستان, lexeme: tabestan, readings: {persian-transcription: tābestān}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: شیراز, lexeme: shiraz, readings: {persian-transcription: širāz}}, {surface: خواهم, lexemes: [{lexeme: khastan, surface: خواه,
+                  base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: xā́ham}}, {surface: رفت, lexemes: [{lexeme: raftan, base: true}, {lexeme: inf.short}], readings: {persian-transcription: raft}}]
+      translations:
+        en: I will go to Shiraz in the summer.
+  - line:
+      speaker: kaveh
+      forms:
+        fa-Arab/standard:
+          text: تابستانِ شیراز خیلی گرم است!
+          tokens: [{surface: تابستانِ, lexemes: [{lexeme: tabestan, surface: تابستانِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: tābestān-e}}, {surface: شیراز, lexeme: shiraz, readings: {persian-transcription: širāz}}, {surface: خیلی, lexeme: kheyli, readings: {persian-transcription: xeyli}}, {surface: گرم,
+              lexeme: garm, readings: {persian-transcription: garm}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      translations:
+        en: Summer in Shiraz is very hot!
+  - choose:
+      prompt:
+        en: When will Nasrin go to Shiraz?
+      options:
+      - en: in summer
+      - en: in winter
+      - en: at Nowruz
+      answer: 0

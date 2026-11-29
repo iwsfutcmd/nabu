@@ -1,0 +1,515 @@
+# Persian (fa), the closed-first track (ADR 0162), its vocabulary phase, unit 2: food and drink, meals, the
+# restaurant; a story.
+# Written by the track's generator (library: nabu/notes/fa/generator); drafted by an LLM: every sentence awaits review.
+id: cv02
+title:
+  en: Breakfast, lunch and dinner
+cefr: A1
+nodes:
+- id: fa.cv02.breakfast
+  kind: lesson
+  introduces:
+  - lexeme:nan
+  - lexeme:panir
+  - lexeme:khordan
+  - lexeme:sobhane
+  - lexeme:chay
+  - lexeme:ghand
+  - lexeme:ghahve
+- id: fa.cv02.drinks
+  kind: lesson
+  introduces:
+  - lexeme:ab
+  - lexeme:sard
+  - lexeme:shir
+  - lexeme:garm
+  - lexeme:mast
+  - lexeme:khoshmaze
+- id: fa.cv02.fruit
+  kind: lesson
+  introduces:
+  - lexeme:sib
+  - lexeme:ghermez
+  - lexeme:porteghal
+  - lexeme:mive
+  - lexeme:kharidan
+- id: fa.cv02.lunch
+  kind: lesson
+  introduces:
+  - lexeme:nahar
+  - lexeme:berenj
+  - lexeme:morgh
+  - lexeme:sham
+  - lexeme:ghaza
+- id: fa.cv02.restaurant
+  kind: lesson
+  introduces:
+  - lexeme:restoran
+  - lexeme:kabab
+  - lexeme:befarmayid
+- id: fa.cv02.story
+  kind: story
+sentences:
+- id: s.cv02.1
+  node: fa.cv02.breakfast
+  forms:
+    fa-Arab/standard:
+      text: نان و پنیر
+      tokens: [{surface: نان, lexeme: nan, readings: {persian-transcription: nān}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: پنیر, lexeme: panir, readings: {persian-transcription: panir}}]
+      reverse: نان و پنیر
+  translations:
+    en: bread and cheese
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv02.2
+  node: fa.cv02.breakfast
+  forms:
+    fa-Arab/standard:
+      text: "من نان می\u200cخورم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: نان, lexeme: nan, readings: {persian-transcription: nān}}, {surface: "می\u200cخورم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khordan, surface: خور, base: true}, {lexeme: pres}, {lexeme: 1sg,
+              surface: م}], readings: {persian-transcription: mí-xoram}}]
+      reverse: "[من] نان می\u200cخورم"
+  translations:
+    en: |-
+      I am eating bread.
+      I eat bread.
+      I'm eating bread.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv02.3
+  node: fa.cv02.breakfast
+  forms:
+    fa-Arab/standard:
+      text: "صبحانه چای می\u200cخوریم."
+      tokens: [{surface: صبحانه, lexeme: sobhane, readings: {persian-transcription: sobhāne}}, {surface: چای, lexeme: chay, readings: {persian-transcription: čāy}}, {surface: "می\u200cخوریم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khordan, surface: خور, base: true}, {lexeme: pres},
+            {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-xorim}}]
+      reverse: "صبحانه چای می\u200cخوریم\nما صبحانه چای می\u200cخوریم"
+  translations:
+    en: |-
+      We drink tea at breakfast.
+      We have tea for breakfast.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv02.4
+  node: fa.cv02.breakfast
+  forms:
+    fa-Arab/standard:
+      text: چای با قند
+      tokens: [{surface: چای, lexeme: chay, readings: {persian-transcription: čāy}}, {surface: با, lexeme: ba, readings: {persian-transcription: bā}}, {surface: قند, lexeme: ghand, readings: {persian-transcription: qand}}]
+      reverse: چای با قند
+  translations:
+    en: |-
+      tea with sugar cubes
+      tea with sugar
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv02.5
+  node: fa.cv02.breakfast
+  forms:
+    fa-Arab/standard:
+      text: قهوه یا چای؟
+      tokens: [{surface: قهوه, lexeme: ghahve, readings: {persian-transcription: qahve}}, {surface: یا, lexeme: ya, readings: {persian-transcription: yā}}, {surface: چای, lexeme: chay, readings: {persian-transcription: čāy}}]
+      reverse: قهوه یا چای
+  translations:
+    en: Coffee or tea?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv02.6
+  node: fa.cv02.drinks
+  forms:
+    fa-Arab/standard:
+      text: آبِ سرد دارید؟
+      tokens: [{surface: آبِ, lexemes: [{lexeme: ab, surface: آبِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: āb-e}}, {surface: سرد, lexeme: sard, readings: {persian-transcription: sard}}, {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true},
+            {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
+      reverse: |-
+        آبِ سرد دارید
+        آبِ سرد داری
+  translations:
+    en: |-
+      Do you have cold water?
+      Have you got cold water?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv02.7
+  node: fa.cv02.drinks
+  forms:
+    fa-Arab/standard:
+      text: "شیرِ گرم می\u200cخواهم."
+      tokens: [{surface: شیرِ, lexemes: [{lexeme: shir, surface: شیرِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: šir-e}}, {surface: گرم, lexeme: garm, readings: {persian-transcription: garm}}, {surface: "می\u200cخواهم", lexemes: [{lexeme: mi, surface: "می\u200c"},
+            {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-xāham}}]
+      reverse: "شیرِ گرم می\u200cخواهم\nمن شیرِ گرم می\u200cخواهم"
+  translations:
+    en: |-
+      I want warm milk.
+      I'd like hot milk.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv02.8
+  node: fa.cv02.drinks
+  forms:
+    fa-Arab/standard:
+      text: من قهوه دوست دارم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: قهوه, lexeme: ghahve, readings: {persian-transcription: qahve}}, {surface: دوست, lexeme: doost, readings: {persian-transcription: dust}}, {surface: دارم, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 1sg,
+              surface: م}], readings: {persian-transcription: dā́ram}}]
+      reverse: '[من] قهوه دوست دارم'
+  translations:
+    en: |-
+      I like coffee.
+      I love coffee.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv02.9
+  node: fa.cv02.drinks
+  forms:
+    fa-Arab/standard:
+      text: نسرین چای دوست ندارد.
+      tokens: [{surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: چای, lexeme: chay, readings: {persian-transcription: čāy}}, {surface: دوست, lexeme: doost, readings: {persian-transcription: dust}}, {surface: ندارد, lexemes: [{lexeme: neg, surface: ن}, {lexeme: dashtan, surface: دار, base: true},
+            {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: ná-dārad}}]
+      reverse: نسرین چای دوست ندارد
+  translations:
+    en: |-
+      Nasrin doesn't like tea.
+      Nasrin does not like tea.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv02.10
+  node: fa.cv02.drinks
+  forms:
+    fa-Arab/standard:
+      text: ماست و نان خوشمزه است.
+      tokens: [{surface: ماست, lexeme: mast, readings: {persian-transcription: māst}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: نان, lexeme: nan, readings: {persian-transcription: nān}}, {surface: خوشمزه, lexeme: khoshmaze, readings: {persian-transcription: xošmaze}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres},
+            {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: |-
+        ماست و نان خوشمزه است
+        ماست و نان خوشمزه هستند
+  translations:
+    en: |-
+      Yogurt and bread are delicious.
+      Yogurt and bread is tasty.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv02.11
+  node: fa.cv02.fruit
+  forms:
+    fa-Arab/standard:
+      text: "سیب\u200cها قرمز هستند."
+      tokens: [{surface: "سیب\u200cها", lexemes: [{lexeme: sib, surface: "سیب\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: sib-hā}}, {surface: قرمز, lexeme: ghermez, readings: {persian-transcription: qermez}}, {surface: هستند, lexemes: [{lexeme: budan, surface: هست,
+              base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
+      reverse: "سیب\u200cها قرمز هستند"
+  translations:
+    en: The apples are red.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv02.12
+  node: fa.cv02.fruit
+  forms:
+    fa-Arab/standard:
+      text: "پرتقالی می\u200cخواهی؟"
+      tokens: [{surface: پرتقالی, lexemes: [{lexeme: porteghal, surface: پرتقال, base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: porteqāl-i}}, {surface: "می\u200cخواهی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan,
+              surface: خواه, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-xāhi}}]
+      reverse: "پرتقالی می\u200cخواهی\nیک پرتقال می\u200cخواهی\nپرتقالی می\u200cخواهید"
+  translations:
+    en: |-
+      Do you want an orange?
+      Would you like an orange?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv02.13
+  node: fa.cv02.fruit
+  forms:
+    fa-Arab/standard:
+      text: میوه خیلی دوست دارند.
+      tokens: [{surface: میوه, lexeme: mive, readings: {persian-transcription: mive}}, {surface: خیلی, lexeme: kheyli, readings: {persian-transcription: xeyli}}, {surface: دوست, lexeme: doost, readings: {persian-transcription: dust}}, {surface: دارند, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 3pl,
+              surface: ند}], readings: {persian-transcription: dā́rand}}]
+      reverse: "میوه خیلی دوست دارند\nآن\u200cها میوه خیلی دوست دارند"
+  translations:
+    en: |-
+      They like fruit a lot.
+      They love fruit.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv02.14
+  node: fa.cv02.fruit
+  forms:
+    fa-Arab/standard:
+      text: "این سیب از آن پرتقال خوشمزه\u200cتر است."
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: سیب, lexeme: sib, readings: {persian-transcription: sib}}, {surface: از, lexeme: az, readings: {persian-transcription: az}}, {surface: آن, lexeme: an, readings: {persian-transcription: ān}}, {surface: پرتقال, lexeme: porteghal, readings: {persian-transcription: porteqāl}}, {surface: "خوشمزه\u200cتر", lexemes: [{lexeme: khoshmaze,
+              surface: "خوشمزه\u200c", base: true}, {lexeme: comp, surface: تر}], readings: {persian-transcription: xošmaze-tar}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: "این سیب از آن پرتقال خوشمزه\u200cتر است"
+  translations:
+    en: |-
+      This apple is tastier than that orange.
+      This apple is more delicious than that orange.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv02.15
+  node: fa.cv02.fruit
+  forms:
+    fa-Arab/standard:
+      text: ما دو سیب و سه پرتقال خریدیم.
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: دو, lexeme: do, readings: {persian-transcription: do}}, {surface: سیب, lexeme: sib, readings: {persian-transcription: sib}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: سه, lexeme: se, readings: {persian-transcription: se}}, {surface: پرتقال, lexeme: porteghal, readings: {persian-transcription: porteqāl}}, {surface: خریدیم,
+          lexemes: [{lexeme: kharidan, surface: خرید, base: true}, {lexeme: past}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: xarídim}}]
+      reverse: '[ما] دو سیب و سه پرتقال خریدیم'
+  translations:
+    en: We bought two apples and three oranges.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv02.16
+  node: fa.cv02.lunch
+  forms:
+    fa-Arab/standard:
+      text: ناهار برنج خوردیم.
+      tokens: [{surface: ناهار, lexeme: nahar, readings: {persian-transcription: nāhār}}, {surface: برنج, lexeme: berenj, readings: {persian-transcription: berenj}}, {surface: خوردیم, lexemes: [{lexeme: khordan, surface: خورد, base: true}, {lexeme: past}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: xórdim}}]
+      reverse: |-
+        ناهار برنج خوردیم
+        ما ناهار برنج خوردیم
+  translations:
+    en: |-
+      We had rice for lunch.
+      We ate rice for lunch.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv02.17
+  node: fa.cv02.lunch
+  forms:
+    fa-Arab/standard:
+      text: برنج با مرغ
+      tokens: [{surface: برنج, lexeme: berenj, readings: {persian-transcription: berenj}}, {surface: با, lexeme: ba, readings: {persian-transcription: bā}}, {surface: مرغ, lexeme: morgh, readings: {persian-transcription: morġ}}]
+      reverse: برنج با مرغ
+  translations:
+    en: |-
+      rice with chicken
+      chicken and rice
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv02.18
+  node: fa.cv02.lunch
+  forms:
+    fa-Arab/standard:
+      text: "شام چه می\u200cخورید؟"
+      tokens: [{surface: شام, lexeme: sham, readings: {persian-transcription: šām}}, {surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: "می\u200cخورید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khordan, surface: خور, base: true}, {lexeme: pres}, {lexeme: 2pl,
+              surface: ید}], readings: {persian-transcription: mí-xorid}}]
+      reverse: "شام چه می\u200cخورید\nشام چه می\u200cخوری"
+  translations:
+    en: |-
+      What are you having for dinner?
+      What do you eat for dinner?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv02.19
+  node: fa.cv02.lunch
+  forms:
+    fa-Arab/standard:
+      text: غذای مادرم خیلی خوشمزه است.
+      tokens: [{surface: غذای, lexemes: [{lexeme: ghaza, surface: غذا, base: true}, {lexeme: ezafe, surface: ی}], readings: {persian-transcription: ġazā-ye}}, {surface: مادرم, lexemes: [{lexeme: madar, surface: مادر, base: true}, {lexeme: poss-1sg,
+              surface: م}], readings: {persian-transcription: mādar-am}}, {surface: خیلی, lexeme: kheyli, readings: {persian-transcription: xeyli}}, {surface: خوشمزه, lexeme: khoshmaze, readings: {persian-transcription: xošmaze}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: غذای مادرم خیلی خوشمزه است
+  translations:
+    en: |-
+      My mother's food is very tasty.
+      My mother's cooking is delicious.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv02.20
+  node: fa.cv02.lunch
+  forms:
+    fa-Arab/standard:
+      text: غذای گرم
+      tokens: [{surface: غذای, lexemes: [{lexeme: ghaza, surface: غذا, base: true}, {lexeme: ezafe, surface: ی}], readings: {persian-transcription: ġazā-ye}}, {surface: گرم, lexeme: garm, readings: {persian-transcription: garm}}]
+      reverse: غذای گرم
+  translations:
+    en: |-
+      hot food
+      warm food
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv02.21
+  node: fa.cv02.restaurant
+  forms:
+    fa-Arab/standard:
+      text: این رستوران کبابِ خوبی دارد.
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: رستوران, lexeme: restoran, readings: {persian-transcription: restorān}}, {surface: کبابِ, lexemes: [{lexeme: kabab, surface: کبابِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: kabāb-e}}, {surface: خوبی, lexemes: [
+            {lexeme: khub, surface: خوب, base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: xub-i}}, {surface: دارد, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: dā́rad}}]
+      reverse: این رستوران کبابِ خوبی دارد
+  translations:
+    en: |-
+      This restaurant has good kebab.
+      This restaurant has a good kebab.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv02.22
+  node: fa.cv02.restaurant
+  forms:
+    fa-Arab/standard:
+      text: بفرمایید، این کبابِ شما.
+      tokens: [{surface: بفرمایید, lexeme: befarmayid, readings: {persian-transcription: béfarmāyid}}, {surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: کبابِ, lexemes: [{lexeme: kabab, surface: کبابِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: kabāb-e}}, {surface: شما,
+          lexeme: shoma, readings: {persian-transcription: šomā}}]
+      reverse: بفرمایید این کبابِ شما
+  translations:
+    en: |-
+      Here you are, this is your kebab.
+      Here you are, your kebab.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv02.23
+  node: fa.cv02.restaurant
+  forms:
+    fa-Arab/standard:
+      text: "شما چه می\u200cخواهید؟"
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: "می\u200cخواهید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 2pl,
+              surface: ید}], readings: {persian-transcription: mí-xāhid}}]
+      reverse: "[شما] چه می\u200cخواهید\n[تو] چه می\u200cخواهی"
+  translations:
+    en: |-
+      What would you like?
+      What do you want?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv02.24
+  node: fa.cv02.restaurant
+  forms:
+    fa-Arab/standard:
+      text: "من کباب و یک چای می\u200cخواهم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: کباب, lexeme: kabab, readings: {persian-transcription: kabāb}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: یک, lexeme: yek, readings: {persian-transcription: yek}}, {surface: چای, lexeme: chay, readings: {persian-transcription: čāy}}, {surface: "می\u200cخواهم", lexemes: [{lexeme: mi,
+              surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-xāham}}]
+      reverse: "[من] کباب و یک چای می\u200cخواهم"
+  translations:
+    en: |-
+      I'd like kebab and a tea.
+      I want kebab and a tea.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv02.25
+  node: fa.cv02.restaurant
+  forms:
+    fa-Arab/standard:
+      text: غذا خوشمزه بود؟
+      tokens: [{surface: غذا, lexeme: ghaza, readings: {persian-transcription: ġazā}}, {surface: خوشمزه, lexeme: khoshmaze, readings: {persian-transcription: xošmaze}}, {surface: بود, lexemes: [{lexeme: budan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: bud}}]
+      reverse: غذا خوشمزه بود
+  translations:
+    en: |-
+      Was the food delicious?
+      Was the food good?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+stories:
+- id: fa.story.cv02
+  node: fa.cv02.story
+  title:
+    en: Lunch at the restaurant
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+  characters:
+  - id: kaveh
+    speaker: m
+    name:
+      fa-Arab/standard: کاوه
+  - id: nasrin
+    speaker: f
+    name:
+      fa-Arab/standard: نسرین
+  steps:
+  - line:
+      speaker: kaveh
+      forms:
+        fa-Arab/standard:
+          text: "نسرین، ناهار چه می\u200cخواهی؟"
+          tokens: [{surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: ناهار, lexeme: nahar, readings: {persian-transcription: nāhār}}, {surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: "می\u200cخواهی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه,
+                  base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-xāhi}}]
+      translations:
+        en: Nasrin, what do you want for lunch?
+  - line:
+      speaker: nasrin
+      forms:
+        fa-Arab/standard:
+          text: "من برنج با مرغ می\u200cخواهم."
+          tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: برنج, lexeme: berenj, readings: {persian-transcription: berenj}}, {surface: با, lexeme: ba, readings: {persian-transcription: bā}}, {surface: مرغ, lexeme: morgh, readings: {persian-transcription: morġ}}, {surface: "می\u200cخواهم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {
+                  lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-xāham}}]
+      translations:
+        en: I want rice with chicken.
+  - line:
+      speaker: kaveh
+      forms:
+        fa-Arab/standard:
+          text: "من کباب می\u200cخواهم. کبابِ این رستوران خوشمزه است."
+          tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: کباب, lexeme: kabab, readings: {persian-transcription: kabāb}}, {surface: "می\u200cخواهم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
+                {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-xāham}}, {surface: کبابِ, lexemes: [{lexeme: kabab, surface: کبابِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: kabāb-e}}, {surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: رستوران, lexeme: restoran, readings: {persian-transcription: restorān}},
+            {surface: خوشمزه, lexeme: khoshmaze, readings: {persian-transcription: xošmaze}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      translations:
+        en: I want kebab. This restaurant's kebab is tasty.
+  - choose:
+      prompt:
+        en: What does Nasrin want?
+      options:
+      - en: rice with chicken
+      - en: kebab
+      - en: bread and cheese
+      answer: 0
+  - line:
+      speaker: nasrin
+      forms:
+        fa-Arab/standard:
+          text: چای یا قهوه؟
+          tokens: [{surface: چای, lexeme: chay, readings: {persian-transcription: čāy}}, {surface: یا, lexeme: ya, readings: {persian-transcription: yā}}, {surface: قهوه, lexeme: ghahve, readings: {persian-transcription: qahve}}]
+      translations:
+        en: Tea or coffee?
+  - line:
+      speaker: kaveh
+      forms:
+        fa-Arab/standard:
+          text: چای. تو چای دوست داری؟
+          tokens: [{surface: چای, lexeme: chay, readings: {persian-transcription: čāy}}, {surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: چای, lexeme: chay, readings: {persian-transcription: čāy}}, {surface: دوست, lexeme: doost, readings: {persian-transcription: dust}}, {surface: داری, lexemes: [{lexeme: dashtan, surface: دار, base: true},
+                {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: dā́ri}}]
+      translations:
+        en: Tea. Do you like tea?
+  - line:
+      speaker: nasrin
+      forms:
+        fa-Arab/standard:
+          text: "نه، من آبِ سرد می\u200cخواهم."
+          tokens: [{surface: نه, lexeme: na, vocalized: نَه, readings: {persian-transcription: na}}, {surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: آبِ, lexemes: [{lexeme: ab, surface: آبِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: āb-e}}, {surface: سرد,
+              lexeme: sard, readings: {persian-transcription: sard}}, {surface: "می\u200cخواهم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-xāham}}]
+      translations:
+        en: No, I want cold water.
+  - line:
+      speaker: kaveh
+      forms:
+        fa-Arab/standard:
+          text: غذا خیلی خوشمزه بود!
+          tokens: [{surface: غذا, lexeme: ghaza, readings: {persian-transcription: ġazā}}, {surface: خیلی, lexeme: kheyli, readings: {persian-transcription: xeyli}}, {surface: خوشمزه, lexeme: khoshmaze, readings: {persian-transcription: xošmaze}}, {surface: بود, lexemes: [{lexeme: budan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: bud}}]
+      translations:
+        en: The food was very tasty!
+  - choose:
+      prompt:
+        en: What does Nasrin drink?
+      options:
+      - en: cold water
+      - en: tea
+      - en: coffee
+      answer: 0

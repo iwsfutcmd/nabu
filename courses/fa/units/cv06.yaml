@@ -1,0 +1,418 @@
+# Persian (fa), the closed-first track (ADR 0162), its vocabulary phase, unit 6: jobs, the university and school,
+# classes, books and reading, speaking Persian; a story.
+# Written by the track's generator (library: nabu/notes/fa/generator); drafted by an LLM: every sentence awaits review.
+id: cv06
+title:
+  en: Work and study
+cefr: A1
+nodes:
+- id: fa.cv06.job
+  kind: lesson
+  introduces:
+  - lexeme:kar
+  - lexeme:pezeshk
+  - lexeme:moallem
+  - lexeme:sherkat
+- id: fa.cv06.university
+  kind: lesson
+  introduces:
+  - lexeme:daneshgah
+  - lexeme:madrese
+  - lexeme:kelas
+  - lexeme:dars
+- id: fa.cv06.book
+  kind: lesson
+  introduces:
+  - lexeme:ketab
+  - lexeme:khandan
+  - lexeme:daftar
+  - lexeme:khodkar
+- id: fa.cv06.persian
+  kind: lesson
+  introduces:
+  - lexeme:farsi
+  - lexeme:sohbat
+  - lexeme:kami
+- id: fa.cv06.story
+  kind: story
+sentences:
+- id: s.cv06.1
+  node: fa.cv06.job
+  forms:
+    fa-Arab/standard:
+      text: "شما چه کار می\u200cکنید؟"
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: کار, lexeme: kar, readings: {persian-transcription: kār}}, {surface: "می\u200cکنید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: kardan, surface: کن, base: true},
+            {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-konid}}]
+      reverse: "[شما] چه کار می\u200cکنید\n[تو] چه کار می\u200cکنی"
+  translations:
+    en: |-
+      What do you do?
+      What is your job?
+      What work do you do?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv06.2
+  node: fa.cv06.job
+  forms:
+    fa-Arab/standard:
+      text: من پزشک هستم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: پزشک, lexeme: pezeshk, readings: {persian-transcription: pezešk}}, {surface: هستم, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: hástam}}]
+      reverse: '[من] پزشک هستم'
+  translations:
+    en: |-
+      I am a doctor.
+      I'm a doctor.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv06.3
+  node: fa.cv06.job
+  forms:
+    fa-Arab/standard:
+      text: نسرین معلم است.
+      tokens: [{surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: معلم, lexeme: moallem, readings: {persian-transcription: moʿallem}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: نسرین معلم است
+  translations:
+    en: Nasrin is a teacher.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv06.4
+  node: fa.cv06.job
+  forms:
+    fa-Arab/standard:
+      text: "کاوه در یک شرکت کار می\u200cکند."
+      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: یک, lexeme: yek, readings: {persian-transcription: yek}}, {surface: شرکت, lexeme: sherkat, readings: {persian-transcription: šerkat}}, {surface: کار, lexeme: kar, readings: {persian-transcription: kār}}, {surface: "می\u200cکند", lexemes: [{lexeme: mi,
+              surface: "می\u200c"}, {lexeme: kardan, surface: کن, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-konad}}]
+      reverse: "کاوه در یک شرکت کار می\u200cکند"
+  translations:
+    en: |-
+      Kaveh works at a company.
+      Kaveh works for a company.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv06.5
+  node: fa.cv06.job
+  forms:
+    fa-Arab/standard:
+      text: کارت سخت است؟
+      tokens: [{surface: کارت, lexemes: [{lexeme: kar, surface: کار, base: true}, {lexeme: poss-2sg, surface: ت}], readings: {persian-transcription: kār-at}}, {surface: سخت, lexeme: sakht, readings: {persian-transcription: saxt}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {
+              lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: |-
+        کارت سخت است
+        کارتان سخت است
+  translations:
+    en: |-
+      Is your work hard?
+      Is your job hard?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv06.6
+  node: fa.cv06.university
+  forms:
+    fa-Arab/standard:
+      text: من دانشجو هستم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: دانشجو, lexeme: daneshju, readings: {persian-transcription: dānešju}}, {surface: هستم, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: hástam}}]
+      reverse: '[من] دانشجو هستم'
+  translations:
+    en: |-
+      I am a student.
+      I'm a student.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv06.7
+  node: fa.cv06.university
+  forms:
+    fa-Arab/standard:
+      text: دانشگاهِ تهران بزرگ است.
+      tokens: [{surface: دانشگاهِ, lexemes: [{lexeme: daneshgah, surface: دانشگاهِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: dānešgāh-e}}, {surface: تهران, lexeme: tehran, readings: {persian-transcription: tehrān}}, {surface: بزرگ, lexeme: bozorg, readings: {persian-transcription: bozorg}}, {surface: است,
+          lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: دانشگاهِ تهران بزرگ است
+  translations:
+    en: |-
+      The University of Tehran is big.
+      Tehran University is big.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv06.8
+  node: fa.cv06.university
+  forms:
+    fa-Arab/standard:
+      text: "بچه\u200cها به مدرسه می\u200cروند."
+      tokens: [{surface: "بچه\u200cها", lexemes: [{lexeme: bachche, surface: "بچه\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: bačče-hā}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: مدرسه, lexeme: madrese, readings: {persian-transcription: madrese}}, {surface: "می\u200cروند",
+          lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: raftan, surface: رو, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: mí-ravand}}]
+      reverse: "بچه\u200cها به مدرسه می\u200cروند"
+  translations:
+    en: |-
+      The children go to school.
+      The kids are going to school.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv06.9
+  node: fa.cv06.university
+  forms:
+    fa-Arab/standard:
+      text: کلاس ساعتِ نه است.
+      tokens: [{surface: کلاس, lexeme: kelas, readings: {persian-transcription: kelās}}, {surface: ساعتِ, lexemes: [{lexeme: saat, surface: ساعتِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: sāʿat-e}}, {surface: نه, lexeme: noh, vocalized: نُه, readings: {persian-transcription: noh}}, {surface: است,
+          lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: کلاس ساعتِ نه است
+  translations:
+    en: |-
+      The class is at nine o'clock.
+      Class is at nine.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv06.10
+  node: fa.cv06.university
+  forms:
+    fa-Arab/standard:
+      text: درسِ امروز آسان بود.
+      tokens: [{surface: درسِ, lexemes: [{lexeme: dars, surface: درسِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: dars-e}}, {surface: امروز, lexeme: emruz, readings: {persian-transcription: emruz}}, {surface: آسان, lexeme: asan, readings: {persian-transcription: āsān}}, {surface: بود, lexemes: [
+            {lexeme: budan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: bud}}]
+      reverse: درسِ امروز آسان بود
+  translations:
+    en: Today's lesson was easy.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv06.11
+  node: fa.cv06.book
+  forms:
+    fa-Arab/standard:
+      text: "کتابت را می\u200cخوانم."
+      tokens: [{surface: کتابت, lexemes: [{lexeme: ketab, surface: کتاب, base: true}, {lexeme: poss-2sg, surface: ت}], readings: {persian-transcription: ketāb-at}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: "می\u200cخوانم", lexemes: [{lexeme: mi, surface: "می\u200c"},
+            {lexeme: khandan, surface: خوان, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-xānam}}]
+      reverse: "کتابت را می\u200cخوانم\nمن کتابت را می\u200cخوانم\nکتابتان را می\u200cخوانم"
+  translations:
+    en: |-
+      I am reading your book.
+      I'm reading your book.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv06.12
+  node: fa.cv06.book
+  forms:
+    fa-Arab/standard:
+      text: دفتر و خودکارم کجا هستند؟
+      tokens: [{surface: دفتر, lexeme: daftar, readings: {persian-transcription: daftar}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: خودکارم, lexemes: [{lexeme: khodkar, surface: خودکار, base: true}, {lexeme: poss-1sg, surface: م}], readings: {persian-transcription: xodkār-am}}, {surface: کجا, lexeme: koja, readings: {persian-transcription: kojā}},
+        {surface: هستند, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
+      reverse: دفتر و خودکارم کجا هستند
+  translations:
+    en: Where are my notebook and pen?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv06.13
+  node: fa.cv06.book
+  forms:
+    fa-Arab/standard:
+      text: "کاوه هر شب کتاب می\u200cخواند."
+      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: هر, lexeme: har, readings: {persian-transcription: har}}, {surface: شب, lexeme: shab, readings: {persian-transcription: šab}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: "می\u200cخواند", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khandan,
+              surface: خوان, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-xānad}}]
+      reverse: "کاوه هر شب کتاب می\u200cخواند"
+  translations:
+    en: |-
+      Kaveh reads books every night.
+      Kaveh reads a book every night.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv06.14
+  node: fa.cv06.book
+  forms:
+    fa-Arab/standard:
+      text: این کتاب را خواندی؟
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: خواندی, lexemes: [{lexeme: khandan, surface: خواند, base: true}, {lexeme: past}, {lexeme: 2sg,
+              surface: ی}], readings: {persian-transcription: xā́ndi}}]
+      reverse: |-
+        این کتاب را خواندی
+        این کتاب را خواندید
+  translations:
+    en: |-
+      Have you read this book?
+      Did you read this book?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv06.15
+  node: fa.cv06.book
+  forms:
+    fa-Arab/standard:
+      text: "ما برای کلاس درس می\u200cخوانیم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: برای, lexeme: baraye, readings: {persian-transcription: barāye}}, {surface: کلاس, lexeme: kelas, readings: {persian-transcription: kelās}}, {surface: درس, lexeme: dars, readings: {persian-transcription: dars}}, {surface: "می\u200cخوانیم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {
+              lexeme: khandan, surface: خوان, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-xānim}}]
+      reverse: "[ما] برای کلاس درس می\u200cخوانیم"
+  translations:
+    en: |-
+      We are studying for the class.
+      We study for the class.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv06.16
+  node: fa.cv06.persian
+  forms:
+    fa-Arab/standard:
+      text: "شما فارسی صحبت می\u200cکنید؟"
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: فارسی, lexeme: farsi, readings: {persian-transcription: fārsi}}, {surface: صحبت, lexeme: sohbat, readings: {persian-transcription: sohbat}}, {surface: "می\u200cکنید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: kardan, surface: کن,
+              base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-konid}}]
+      reverse: "[شما] فارسی صحبت می\u200cکنید\n[تو] فارسی صحبت می\u200cکنی"
+  translations:
+    en: Do you speak Persian?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv06.17
+  node: fa.cv06.persian
+  forms:
+    fa-Arab/standard:
+      text: "من کمی فارسی می\u200cدانم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: کمی, lexeme: kami, readings: {persian-transcription: kámi}}, {surface: فارسی, lexeme: farsi, readings: {persian-transcription: fārsi}}, {surface: "می\u200cدانم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: danestan, surface: دان, base: true},
+            {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-dānam}}]
+      reverse: "[من] کمی فارسی می\u200cدانم"
+  translations:
+    en: I know a little Persian.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv06.18
+  node: fa.cv06.persian
+  forms:
+    fa-Arab/standard:
+      text: "فارسی یاد می\u200cگیریم."
+      tokens: [{surface: فارسی, lexeme: farsi, readings: {persian-transcription: fārsi}}, {surface: یاد, lexeme: yad, readings: {persian-transcription: yād}}, {surface: "می\u200cگیریم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: gereftan, surface: گیر, base: true}, {lexeme: pres}, {
+              lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-girim}}]
+      reverse: "فارسی یاد می\u200cگیریم\nما فارسی یاد می\u200cگیریم"
+  translations:
+    en: |-
+      We are learning Persian.
+      We learn Persian.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv06.19
+  node: fa.cv06.persian
+  forms:
+    fa-Arab/standard:
+      text: نسرین با معلمش صحبت کرد.
+      tokens: [{surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: با, lexeme: ba, readings: {persian-transcription: bā}}, {surface: معلمش, lexemes: [{lexeme: moallem, surface: معلم, base: true}, {lexeme: poss-3sg, surface: ش}], readings: {persian-transcription: moʿallem-aš}}, {surface: صحبت, lexeme: sohbat, readings: {persian-transcription: sohbat}},
+        {surface: کرد, lexemes: [{lexeme: kardan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: kard}}]
+      reverse: نسرین با معلمش صحبت کرد
+  translations:
+    en: |-
+      Nasrin talked with her teacher.
+      Nasrin spoke to her teacher.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cv06.20
+  node: fa.cv06.persian
+  forms:
+    fa-Arab/standard:
+      text: فارسی سخت نیست.
+      tokens: [{surface: فارسی, lexeme: farsi, readings: {persian-transcription: fārsi}}, {surface: سخت, lexeme: sakht, readings: {persian-transcription: saxt}}, {surface: نیست, lexemes: [{lexeme: neg}, {lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: nist}}]
+      reverse: فارسی سخت نیست
+  translations:
+    en: |-
+      Persian is not hard.
+      Persian isn't difficult.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+stories:
+- id: fa.story.cv06
+  node: fa.cv06.story
+  title:
+    en: A new job
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+  characters:
+  - id: kaveh
+    speaker: m
+    name:
+      fa-Arab/standard: کاوه
+  - id: nasrin
+    speaker: f
+    name:
+      fa-Arab/standard: نسرین
+  steps:
+  - line:
+      speaker: nasrin
+      forms:
+        fa-Arab/standard:
+          text: کاوه، کارِ جدیدت چطور است؟
+          tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: کارِ, lexemes: [{lexeme: kar, surface: کارِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: kār-e}}, {surface: جدیدت, lexemes: [{lexeme: jadid, surface: جدید,
+                  base: true}, {lexeme: poss-2sg, surface: ت}], readings: {persian-transcription: jadid-at}}, {surface: چطور, lexeme: chetor, readings: {persian-transcription: četor}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      translations:
+        en: Kaveh, how is your new job?
+  - line:
+      speaker: kaveh
+      forms:
+        fa-Arab/standard:
+          text: "خوب است. در یک شرکتِ بزرگ کار می\u200cکنم."
+          tokens: [{surface: خوب, lexeme: khub, readings: {persian-transcription: xub}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}, {surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: یک, lexeme: yek, readings: {persian-transcription: yek}}, {surface: شرکتِ,
+              lexemes: [{lexeme: sherkat, surface: شرکتِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: šerkat-e}}, {surface: بزرگ, lexeme: bozorg, readings: {persian-transcription: bozorg}}, {surface: کار, lexeme: kar, readings: {persian-transcription: kār}}, {surface: "می\u200cکنم", lexemes: [{lexeme: mi,
+                  surface: "می\u200c"}, {lexeme: kardan, surface: کن, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-konam}}]
+      translations:
+        en: It's good. I work at a big company.
+  - line:
+      speaker: nasrin
+      forms:
+        fa-Arab/standard:
+          text: کارت سخت است؟
+          tokens: [{surface: کارت, lexemes: [{lexeme: kar, surface: کار, base: true}, {lexeme: poss-2sg, surface: ت}], readings: {persian-transcription: kār-at}}, {surface: سخت, lexeme: sakht, readings: {persian-transcription: saxt}}, {surface: است, lexemes: [{lexeme: budan, base: true},
+                {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      translations:
+        en: Is your work hard?
+  - line:
+      speaker: kaveh
+      forms:
+        fa-Arab/standard:
+          text: "کمی. ولی من خیلی یاد می\u200cگیرم."
+          tokens: [{surface: کمی, lexeme: kami, readings: {persian-transcription: kámi}}, {surface: ولی, lexeme: vali, readings: {persian-transcription: vali}}, {surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: خیلی, lexeme: kheyli, readings: {persian-transcription: xeyli}}, {surface: یاد, lexeme: yad, readings: {persian-transcription: yād}}, {surface: "می\u200cگیرم", lexemes: [{
+                  lexeme: mi, surface: "می\u200c"}, {lexeme: gereftan, surface: گیر, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-giram}}]
+      translations:
+        en: A little. But I am learning a lot.
+  - choose:
+      prompt:
+        en: Where does Kaveh work?
+      options:
+      - en: at a big company
+      - en: at a school
+      - en: at the university
+      answer: 0
+  - line:
+      speaker: kaveh
+      forms:
+        fa-Arab/standard:
+          text: "و تو؟ تو در مدرسه کار می\u200cکنی؟"
+          tokens: [{surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: مدرسه, lexeme: madrese, readings: {persian-transcription: madrese}}, {surface: کار, lexeme: kar, readings: {persian-transcription: kār}}, {surface: "می\u200cکنی",
+              lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: kardan, surface: کن, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-koni}}]
+      translations:
+        en: And you? Do you work at a school?
+  - line:
+      speaker: nasrin
+      forms:
+        fa-Arab/standard:
+          text: بله، من معلمِ فارسی هستم.
+          tokens: [{surface: بله, lexeme: bale, readings: {persian-transcription: bále}}, {surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: معلمِ, lexemes: [{lexeme: moallem, surface: معلمِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: moʿallem-e}}, {surface: فارسی, lexeme: farsi, readings: {persian-transcription: fārsi}},
+            {surface: هستم, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: hástam}}]
+      translations:
+        en: Yes, I am a Persian teacher.
+  - choose:
+      prompt:
+        en: What does Nasrin teach?
+      options:
+      - en: Persian
+      - en: English
+      - en: nothing
+      answer: 0
