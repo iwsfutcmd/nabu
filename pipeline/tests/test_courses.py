@@ -434,9 +434,12 @@ WORD_PARTS = {"apc", "bar", "chg", "es", "fa", "grc", "hbo", "sk", "uz"}
 
 
 def _token_forms(compiled: Compiled) -> set[str]:
-    """The forms a course's words carry: a feature value the course teaches, or a lexeme written
-    with a token's base that has no spelling of its own (an ending, a clitic written joined)."""
+    """The forms a course's words carry: a feature value the course teaches, a lexeme written
+    with a token's base that has no spelling of its own (an ending, a clitic written joined), or
+    one merged into its base that its sentence teaches and writes something (ADR 0159: a zero is
+    no part a card asks alone)."""
     spelled = {k["id"] for k in lexemes(compiled) if "forms" in k}
+    zeros = {k["id"] for k in lexemes(compiled) if k.get("zero")}
     forms: set[str] = set()
     for s in sentences(compiled):
         forms.update(p for p in s["parts"] if p.startswith("feature:"))
@@ -448,6 +451,10 @@ def _token_forms(compiled: Compiled) -> set[str]:
                     for m in token.get("lexemes", [])
                     if m["lexeme"] != base and m["lexeme"] not in spelled
                 )
+                for m in token.get("lexemes", []):
+                    forms.update(
+                        x for x in m.get("merged", []) if x in s["parts"] and x not in zeros
+                    )
     return forms
 
 
