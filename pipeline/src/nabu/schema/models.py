@@ -6558,6 +6558,12 @@ class Lexeme(BaseModel):
             min_length=1,
         ),
     ] = None
+    clitic: Annotated[
+        Literal[True] | None,
+        Field(
+            description="It joins the word it is written with as a clitic (the Leipzig Glossing Rules' =), not an affix: a realised token marks that join = where an affix's is +, and keeps the clitic's form apart from its host (no vowel carried onto the host's last letter, no sign of no vowel put there). A spelling drops = as it drops +; a statement with `boundaries` may name it (fa's transcription hyphenates the ezafe, the indefinite -i and the possessives, which are never stressed)."
+        ),
+    ] = None
     allomorphs: Annotated[
         list[Allomorph] | None,
         Field(

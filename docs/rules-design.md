@@ -515,7 +515,8 @@ kept, the rules' own sets added as K, W, IU, P, NUN, T, AYN, BACK, FEMA).
   (a whole form ends realisation, a stem continues, a tie errs unless both are free), the first rule whose
   `when` holds, the stem template (the one with the most conditions that fits), the blocks, allomorphs, the
   rewrites (each once, in order, at every place it matches). A pattern matches a letter with its marks
-  exactly, names every boundary (`+`, `+?`), and `#` is the form's edge.
+  exactly, names every boundary (`+`, `+?`), and `#` is the form's edge. A lexeme marked `clitic` (ADR 0160) is
+  joined at `=`, each piece kept as it is; `+` in a pattern names that boundary too, and a spelling drops it.
 - **Beyond the sketch:** `Stem.branch` (a template learned on its own: the hollow past's short stem), a list
   of stems to try, lists of contexts, the errors `unknown-lexeme`, `form`, `spelled-only`. The 1sg
   subjunctive's alef is a prefix (Kline p. 157) that a rewrite drops before a vowelled consonant, not a

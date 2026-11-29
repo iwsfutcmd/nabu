@@ -1,0 +1,23 @@
+# A scholarly Latin transcription of Persian as Tehran says it (ā e o i u a; x š ž č ġ q; ʿ), with the stress marked
+# where it is not on the word's last syllable before a clitic, and hyphens at the half-space, after a verb's prefix and
+# before a clitic (profiles/fa-Latn.transcription.yaml, which says how it is written; docs/rules/fa.md, "The
+# transcription"). The fa course shows it as ruby over its Arabic words, off until the learner turns it on, then over
+# every word or the words whose vowels are still new (the vocalized layer's fade). It is shown, never asked: no
+# `answer`, so no card offers or grades it. Its readings are pinned on every token from the token's lexical form
+# (`nabu readings ../courses/fa --scheme persian-transcription`), and the compiler checks them (`form.reading`).
+# Proposed by Claude, 2026-11-29: REVIEW.
+id: persian-transcription
+# What the UI calls the scheme, by language (ADR 0109). The translations are an LLM's drafts, made for the draft UI
+# catalogs (ADR 0070), and await review as those do.
+names:
+  en:
+    scheme: Transcription
+  fa:
+    scheme: "آوانویسی لاتین"
+    provenance: {author: 'llm:claude@fa-transcription', status: draft}
+language: fa
+lang: fa-Latn
+# The orthography whose `spell` writes a reading from a lexical form, against which the compiler checks the pinned ones.
+latin: fa-Latn/transcription
+# A Persian word's letters do not line up with its sounds (most short vowels are unwritten): one reading over the word.
+ruby: word

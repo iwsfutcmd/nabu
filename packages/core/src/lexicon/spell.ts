@@ -363,12 +363,12 @@ const plainer = (a: ReadonlySet<string>, b: ReadonlySet<string>): boolean =>
 
 /**
  * A lexical form spelled by a statement: its spelling, and the free spellings its alternatives give.
- * A realised form's boundaries (`+`) are dropped first: no orthography writes them. A statement
+ * A realised form's boundaries (`+`, and a clitic's `=`) are dropped first: no orthography writes them. A statement
  * with `boundaries` keeps them for its rules to name (where a suffix joins: a half-space) and drops
  * them after.
  */
 export const spell = (speller: Speller, form: string): Spelled => {
-  const kept = speller.boundaries === true ? form : form.replace(/\+/gu, "");
+  const kept = speller.boundaries === true ? form : form.replace(/[+=]/gu, "");
   let branches: Branch[] = [{ text: inOrder(kept.normalize(speller.decompose === true ? "NFD" : "NFC"), speller.order), by: new Set() }];
   for (const rule of speller.rules) {
     const next = new Map<string, Branch>();
@@ -380,7 +380,7 @@ export const spell = (speller: Speller, form: string): Spelled => {
     }
     branches = [...next.values()];
   }
-  const unbounded = (text: string): string => (speller.boundaries === true ? text.replace(/\+/gu, "") : text).normalize("NFC");
+  const unbounded = (text: string): string => (speller.boundaries === true ? text.replace(/[+=]/gu, "") : text).normalize("NFC");
   const spelling = unbounded((branches[0] as Branch).text);
   const alternatives = new Map<string, ReadonlySet<string>>();
   for (const b of branches.slice(1)) {

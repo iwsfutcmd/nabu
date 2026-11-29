@@ -55,12 +55,16 @@ correspondences:
 spell:
   from: lexical
   rules:
-    - {find: "[\u064b-\u0652\u0670\u06df]", to: ""}
+    - {find: "[\u064b-\u0652\u0670\u06df\u0640\u0301]", to: ""}
 annotations:
   # The marked text "Show vowel marks" shows: the form as it is, as courses/fa/vocalization.yaml marks the word,
   # less the signs of no vowel and of a silent letter. REVIEW.
   - { id: vocalized, kind: vocalization, toggle: true, default: on-for-new-words,
-      spell: { from: lexical, rules: [{find: "[\u0652\u06df]", to: ""}] } }
+      spell: { from: lexical, rules: [{find: "[\u0652\u06df\u0640\u0301]", to: ""}] } }
+  # A scholarly Latin transcription of each word, stress and clitics marked (the scheme persian-transcription), as ruby
+  # over the whole word: off until the learner turns it on, then over every word or the words whose vowels are still
+  # new, as the vowel marks fade. Its readings are pinned on the tokens from their lexical forms (`nabu readings`). REVIEW.
+  - { id: transcription, kind: reading, scheme: persian-transcription, lang: fa-Latn, toggle: true, default: "off", render: ruby, fade: by-facet }
 input:
   keyboard: cldr-kbd:fa
   extraKeys: ["\u200C"]          # ZWNJ on the special-character bar

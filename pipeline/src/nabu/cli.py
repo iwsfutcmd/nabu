@@ -331,6 +331,74 @@ def jyutping_command(
     typer.echo(f"✓ Jyutping {verb}; {len(set(report))} readings to check")
 
 
+@app.command("readings")
+def readings_command(
+    course: Annotated[Path, typer.Argument(exists=True, help="A course directory.")],
+    scheme: Annotated[
+        str, typer.Option("--scheme", help="The reading scheme to pin (persian-transcription).")
+    ],
+    check: Annotated[
+        bool, typer.Option("--check", help="Change nothing; fail if a unit is not up to date.")
+    ] = False,
+) -> None:
+    """Pin every token's reading in a scheme spelled from its lexical form (fa's transcription).
+
+    The scheme's `latin` orthography states `spell`: each token of an orthography showing the
+    scheme as a reading layer gets, in its `readings`, what that orthography spells from the form
+    the rules give the token (the compiler's token check; core-cli spells it). After a change to a
+    form, a rule or the spelling, run it again: the compiler reports a stale one (`form.reading`).
+    """
+    from nabu.analyzers import analyzers_by_tool
+    from nabu.compiler import compile_course, load_profiles
+    from nabu.corecli import CoreCli
+    from nabu.transcribe import rewrite_course
+
+    profiles = load_profiles()
+    # Compiled without the scheme's layer: a token with no reading in it yet is no error there.
+    without = {
+        orth: p.model_copy(
+            update={
+                "annotations": [
+                    a
+                    for a in p.annotations or []
+                    if not (a.kind == "reading" and str(a.scheme) == scheme)
+                ]
+                or None
+            }
+        )
+        for orth, p in profiles.items()
+    }
+    with CoreCli() as cli:
+        diags, compiled = compile_course(course, cli, without, analyzers_by_tool(), audio=False)
+        if compiled is None or compiled.tokens is None:
+            for d in diags.sorted():
+                typer.echo(d.format(), err=True)
+            typer.echo(f"✗ {course} does not compile, or its language has no rules", err=True)
+            raise typer.Exit(code=1)
+        try:
+            files = rewrite_course(course, scheme, compiled.tokens, profiles, cli)
+        except ValueError as e:
+            typer.echo(f"✗ {course}: {e}", err=True)
+            raise typer.Exit(code=1) from e
+    stale: list[str] = []
+    for done in files:
+        for line in done.skipped:
+            typer.echo(f"  ? {line}")
+        if done.new != done.old:
+            stale.append(done.path.name)
+            if not check:
+                done.path.write_text(done.new, encoding="utf-8")
+    if check and stale:
+        typer.echo(
+            f"✗ not up to date: {', '.join(stale)} "
+            f"(run `nabu readings {course} --scheme {scheme}`)",
+            err=True,
+        )
+        raise typer.Exit(code=1)
+    verb = "up to date" if not stale else f"written: {', '.join(stale)}"
+    typer.echo(f"✓ {scheme} readings {verb}")
+
+
 @app.command("projections")
 def projections_command(
     course: Annotated[Path, typer.Argument(exists=True, help="A course directory.")],

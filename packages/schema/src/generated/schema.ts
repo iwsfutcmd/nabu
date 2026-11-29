@@ -3278,6 +3278,10 @@ export interface Lexeme {
    */
   readonly forms?: readonly LexemeForm[];
   /**
+   * It joins the word it is written with as a clitic (the Leipzig Glossing Rules' =), not an affix: a realised token marks that join = where an affix's is +, and keeps the clitic's form apart from its host (no vowel carried onto the host's last letter, no sign of no vowel put there). A spelling drops = as it drops +; a statement with `boundaries` may name it (fa's transcription hyphenates the ezafe, the indefinite -i and the possessives, which are never stressed).
+   */
+  readonly clitic?: true;
+  /**
    * Its forms by context, where it has several and no rule gives them (uz -ga, -ka after k, -qa after q).
    *
    * @minItems 1

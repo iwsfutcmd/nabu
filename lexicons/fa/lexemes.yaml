@@ -123,7 +123,7 @@ lexemes:
   pos: CCONJ
   gloss: {en: but}
   notes: {en: ولی (vali) is a common alternative.}
-  form: اَمّا
+  form: "اَ\u0301مّا"
   spelled: {fa-Arab/standard: [اما]}
 - id: lexeme:an
   pos: DET
@@ -190,7 +190,7 @@ lexemes:
 - id: lexeme:bale
   pos: INTJ
   gloss: {en: 'yes'}
-  form: "بَلِه\u06df"
+  form: "بَ\u0301لِه\u06df"
   spelled: {fa-Arab/standard: [بله]}
 - id: lexeme:bank
   pos: NOUN
@@ -228,13 +228,13 @@ lexemes:
   pos: INTJ
   gloss: {en: excuse me; sorry}
   notes: {en: 'Used to get attention and to apologize. Spoken: ببخشین (bebakhshin).'}
-  form: بِبَخشید
+  form: "بِ\u0301بَخشید"
   spelled: {fa-Arab/standard: [ببخشید]}
 - id: lexeme:befarmayid
   pos: INTJ
   gloss: {en: please (go ahead); here you are; come in}
   notes: {en: 'The polite word for offering something, inviting someone in, or letting them go first.'}
-  form: بِفَرمایید
+  form: "بِ\u0301فَرمایید"
   spelled: {fa-Arab/standard: [بفرمایید]}
 - id: lexeme:berenj
   pos: NOUN
@@ -402,7 +402,7 @@ lexemes:
 - id: lexeme:darya
   pos: NOUN
   gloss: {en: sea}
-  form: دَریا
+  form: "دَر\u0652یا"
   spelled: {fa-Arab/standard: [دریا]}
 - id: lexeme:dashtan
   pos: VERB
@@ -515,6 +515,7 @@ lexemes:
   pos: PART
   gloss: {en: 'ezafe: the -e that links a noun to what describes or owns it'}
   notes: {en: "Usually unwritten after a consonant (کتاب من, ketāb-e man); written ی after -hā (کتاب\u200cهای من)."}
+  clitic: true
   allomorphs:
   - {form: "ـٔ", after: {endsIn: "ه\u06df"}}
   - {form: ی, after: {endsIn: '.[او]'}, spelled: {fa-Arab/standard: [ی]}}
@@ -676,6 +677,7 @@ lexemes:
   'on': {at: after, pos: [NOUN, ADJ, PROPN], lacks: [Definite]}
   gloss: {en: '-i: a, some, any (indefinite ending)'}
   notes: {en: 'رنگی: a colour; چه رنگی؟ what colour? On a noun with an adjective it goes on the adjective: شهرِ بزرگی, a big city.'}
+  clitic: true
   allomorphs:
   - {form: "\u200cای", after: {endsIn: "ه\u06df"}}
   - {form: یی, after: {endsIn: '.[او]'}}
@@ -727,7 +729,7 @@ lexemes:
 - id: lexeme:kami
   pos: ADV
   gloss: {en: a little; a bit}
-  form: کَمی
+  form: "کَ\u0301می"
   spelled: {fa-Arab/standard: [کمی]}
 - id: lexeme:kar
   pos: NOUN
@@ -912,7 +914,7 @@ lexemes:
   pos: INTJ
   gloss: {en: please}
   notes: {en: 'The ending -an is written ـاً, with a small mark over the alef.'}
-  form: لُطفاً
+  form: "لُ\u0301طفاً"
   spelled: {fa-Arab/standard: [لطفاً]}
 - id: lexeme:ma
   pos: PRON
@@ -945,7 +947,7 @@ lexemes:
   pos: ADV
   gloss: {en: usually}
   notes: {en: Written with ـاً like لطفاً.}
-  form: مَعمولاً
+  form: "مَ\u0301عمولاً"
   spelled: {fa-Arab/standard: [معمولاً]}
 - id: lexeme:man
   pos: PRON
@@ -1188,6 +1190,7 @@ lexemes:
   feats: {Number: Sing, Person: '1', Poss: 'Yes', PronType: Prs}
   gloss: {en: '-am: my (joined to a noun)'}
   notes: {en: "پدرم (pedar-am) means the same as پدرِ من. After a silent -e it is written \u200cام: خانه\u200cام."}
+  clitic: true
   allomorphs:
   - {form: "\u200cاَم", after: {endsIn: "ه\u06df"}}
   - {form: یَم, after: {endsIn: '.[او]'}}
@@ -1197,6 +1200,7 @@ lexemes:
   feats: {Number: Sing, Person: '2', Poss: 'Yes', PronType: Prs}
   gloss: {en: '-at: your (one person, familiar; joined to a noun)'}
   notes: {en: 'اتاقت (otāq-at) means the same as اتاقِ تو. Spoken: -et (otāqet).'}
+  clitic: true
   allomorphs:
   - {form: "\u200cاَت", after: {endsIn: "ه\u06df"}}
   - {form: یَت, after: {endsIn: '.[او]'}}

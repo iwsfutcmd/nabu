@@ -124,6 +124,37 @@ brought by lexemes, and the cells no ending writes are zeros. Every line is REVI
   Two gaps: the copula's 3sg present است is not listed (a zero and the base's own allomorph, so no rule runs there); the
   present without mi- is listed for every verb, because dāram and khāham have it (its label says so).
 
+## The transcription (ADR 0160; 2026-11-29)
+
+The owner asked for a romanized ruby, with the stress: a scholarly transcription, the acute where the stress is not
+final, hyphens at clitics and prefixes, shown and never asked. It is the scheme `persian-transcription`
+(profiles/schemes/persian-transcription.yaml), a reading layer of fa-Arab/standard (`transcription`, off until the
+learner turns it on, then over every word or the words whose vowels are still new), spelled from the lexical forms by
+fa-Latn/transcription's `spell` (profiles/fa-Latn.transcription.yaml; every line REVIEW):
+
+- **Letters**: Tehran's vowels a e o, ā i u, ey; consonants b p t j č x d r z ž s š f q ġ k g l m n v h y, ʿ for ع.
+  Letters that say one sound share its Latin (ت ط t; ث س ص s; ذ ز ض ظ z; ح ه h); ق q and غ ġ stay apart. No capitals.
+- **What the form leaves open** is read from its signs: و and ی are consonants before a vowel, at a word's start and
+  after a short or long vowel, and و between a consonant and ā (šalvār); i before ā after a consonant takes the glide
+  (siyāh, xiyābān, piyāde). Where that guess is wrong the form says so with a sign of no vowel inside the stem: دَرْیا
+  daryā (the one word so marked). و alone is va; روی is ru-ye (its ی is the ezafe's glide).
+- **Clitics**: the ezafe, the indefinite -i and the possessives are `clitic` (lexemes.yaml): a realised token joins
+  them with `=`, not `+`, and keeps each piece's form (the carrier's vowel stays the clitic's, no sign of no vowel on
+  the host: کِتاب=ـِ, پِدَر=ـَم, خانِه\u06df=ـٔ). The Arabic spellings drop `=` and the tatweel as they drop `+`: every
+  spelling is as before (conformance/spell-fa.json). The transcription writes `=` as a hyphen: ketāb-e, pedar-am,
+  xāne-ye, rang-i, ġazā-ye, ketāb-hā-ye.
+- **Hyphens** also stand for every half-space (ketāb-hā, se-šanbe, arzān-tar) and after a verb's prefix.
+- **Stress**: Persian stresses a word's last syllable, its clitics left out (the grammars' general rule, not yet checked against a page: REVIEW against Yousef 2018 and Windfuhr & Perry's chapter in Windfuhr 2009, both in the library),
+  and that is not marked (ketāb, raftam, ketāb-hā, ketāb-e). Marked with the acute: a verb's first prefix (mí-ravam,
+  bé-xaram, ná-raftam, né-mi-xoram, bí-yā), and seven words whose own stress is not final, which carry U+0301 on the
+  stressed vowel in their lexical forms (dropped by both Arabic spellings): bále, ámmā, lótfan, máʿmulan, kámi,
+  bébaxšid, béfarmāyid. REVIEW: each of the seven, and the days of the week (left final: šanbe, yekšanbe).
+- **Readings** are pinned on every token (`readings: {persian-transcription: …}`), written from the forms by
+  `cd pipeline && uv run nabu readings ../courses/fa --scheme persian-transcription` (`--check` in tests); the compiler
+  checks them against the forms (`form.reading`) and the readings consistency check (ADR 0135). A word of a phrase
+  lexeme reads as its word of the phrase (نوش of نوش جان: nuš). The numbers drill is generated and writes no lexemes:
+  its words have no transcription.
+
 ## For the owner
 
 1. Verb tokens choosing Tense (Pres or Past), and the gap-fill pools that split by it.
