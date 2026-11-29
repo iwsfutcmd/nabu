@@ -64,6 +64,10 @@ answer could have held one of them.**
    nominative, the past's third person and the bare imperative, and its paradigms gained labels.
    fa followed (docs/rules/fa.md): its tokens' chosen tense became zero lexemes that choose the stem, the copula's
    negative and independent version lexemes, and its paradigms gained labels.
+   bar followed (docs/rules/bar.md, 2026-11-29): its realisation rules became affixes' allomorphs (a tense's or mood's
+   zero and the person endings, a noun's number and a case zero, an adjective's and an article's gender and number);
+   its participle is a circumfix (an allomorph's `prefix`), a defective cell an allomorph that is `none`; its units
+   stayed byte-identical, and its nouns' paradigms are their number (a case zero says nothing).
 3. **A typed word read back as lexemes**: the bundle's paradigm keyed by the lexemes merged, not by cell, so the
    device looks a word up and never realises (Rules notes). Credit and misses per lexeme; feedback names the lexeme
    that stood in another's place, and a word that breaks an `on` condition says which.

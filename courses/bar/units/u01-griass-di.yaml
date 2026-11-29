@@ -81,7 +81,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Ciao, Lena!
-      tokens: [{surface: Ciao, lexeme: ciao}, {surface: Lena, lexeme: lena, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Ciao, lexeme: ciao}, {surface: Lena, lexemes: [{lexeme: lena, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: (Ciao|Servus|Griaß di) Lena
   translations:
     en: |-
@@ -92,7 +92,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Servus, Lena! Griaß di!
-      tokens: [{surface: Servus, lexeme: servus}, {surface: Lena, lexeme: lena, feats: {Case: Nom, Number: Sing}}, {surface: Griaß, lexeme: griaß-di}, {surface: di, lexeme: griaß-di}]
+      tokens: [{surface: Servus, lexeme: servus}, {surface: Lena, lexemes: [{lexeme: lena, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Griaß, lexeme: griaß-di}, {surface: di, lexeme: griaß-di}]
       reverse: (Servus|Ciao) Lena (Griaß di|Servus)
   translations:
     en: Hi, Lena! Hello!
@@ -172,7 +172,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Danke, Lena!
-      tokens: [{surface: Danke, lexeme: danke}, {surface: Lena, lexeme: lena, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Danke, lexeme: danke}, {surface: Lena, lexemes: [{lexeme: lena, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Danke Lena
   translations:
     en: (Thank you|Thanks), Lena!
@@ -181,8 +181,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: I hoaß Lena.
-      tokens: [{surface: I, lexeme: i, feats: {Case: Nom}}, {surface: hoaß, lexeme: hoaßn, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: Lena, lexeme: lena, feats: {
-            Case: Nom, Number: Sing}}]
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hoaß, lexemes: [{lexeme: hoaßn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Lena, lexemes: [{lexeme: lena, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: I hoaß Lena
   translations:
     en: |-
@@ -194,7 +193,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Und du?
-      tokens: [{surface: Und, lexeme: und}, {surface: du, lexeme: du, feats: {Case: Nom}}]
+      tokens: [{surface: Und, lexeme: und}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}]
       reverse: Und du
   translations:
     en: |-
@@ -205,7 +204,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Wia hoaßt du?
-      tokens: [{surface: Wia, lexeme: wia}, {surface: hoaßt, lexeme: hoaßn, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: du, lexeme: du, feats: {Case: Nom}}]
+      tokens: [{surface: Wia, lexeme: wia}, {surface: hoaßt, lexemes: [{lexeme: hoaßn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}]
       reverse: Wia hoaßt du
   translations:
     en: |-
@@ -216,8 +215,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: I hoaß Giulia.
-      tokens: [{surface: I, lexeme: i, feats: {Case: Nom}}, {surface: hoaß, lexeme: hoaßn, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: Giulia, lexeme: giulia, feats: {
-            Case: Nom, Number: Sing}}]
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hoaß, lexemes: [{lexeme: hoaßn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Giulia, lexemes: [{lexeme: giulia, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: I hoaß Giulia
   translations:
     en: |-
@@ -229,8 +227,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Du hoaßt Hannes?
-      tokens: [{surface: Du, lexeme: du, feats: {Case: Nom}}, {surface: hoaßt, lexeme: hoaßn, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: Hannes, lexeme: hannes,
-          feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: hoaßt, lexemes: [{lexeme: hoaßn, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: Hannes, lexemes: [{lexeme: hannes, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: (Du hoaßt|Hoaßt du) Hannes
   translations:
     en: |-
@@ -242,8 +239,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Jo, i hoaß Hannes.
-      tokens: [{surface: Jo, lexeme: jo}, {surface: i, lexeme: i, feats: {Case: Nom}}, {surface: hoaß, lexeme: hoaßn, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: Hannes,
-          lexeme: hannes, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Jo, lexeme: jo}, {surface: i, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hoaß, lexemes: [{lexeme: hoaßn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Hannes, lexemes: [{lexeme: hannes, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Jo i hoaß Hannes
   translations:
     en: |-
@@ -254,8 +250,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Griaß di, i hoaß Lena.
-      tokens: [{surface: Griaß, lexeme: griaß-di}, {surface: di, lexeme: griaß-di}, {surface: i, lexeme: i, feats: {Case: Nom}}, {surface: hoaß, lexeme: hoaßn, feats: {Mood: Ind, Number: Sing, Person: '1',
-            Tense: Pres, VerbForm: Fin}}, {surface: Lena, lexeme: lena, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Griaß, lexeme: griaß-di}, {surface: di, lexeme: griaß-di}, {surface: i, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hoaß, lexemes: [{lexeme: hoaßn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Lena, lexemes: [{lexeme: lena, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: (Griaß di|Servus|Ciao) i hoaß Lena
   translations:
     en: |-
@@ -266,8 +261,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Wia geat's?
-      tokens: [{surface: Wia, lexeme: wia}, {surface: geat's, lexemes: [{lexeme: gian, surface: geat, base: true, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {lexeme: es.it,
-              surface: '''s', feats: {Case: Nom}}]}]
+      tokens: [{surface: Wia, lexeme: wia}, {surface: geat's, lexemes: [{lexeme: gian, surface: geat, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s', feats: {Case: Nom}}]}]
       reverse: Wia geat's
   translations:
     en: |-
@@ -301,7 +295,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Und dir?
-      tokens: [{surface: Und, lexeme: und}, {surface: dir, lexeme: du, feats: {Case: Dat}}]
+      tokens: [{surface: Und, lexeme: und}, {surface: dir, lexemes: [{lexeme: du, base: true}, {lexeme: dat}]}]
       reverse: Und dir
   translations:
     en: |-
@@ -313,7 +307,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mir a.
-      tokens: [{surface: Mir, lexeme: i, feats: {Case: Dat}}, {surface: a, lexeme: a.auch}]
+      tokens: [{surface: Mir, lexemes: [{lexeme: i, base: true}, {lexeme: dat}]}, {surface: a, lexeme: a.auch}]
       reverse: Mir a
   translations:
     en: |-
@@ -325,8 +319,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Wia geat's dir?
-      tokens: [{surface: Wia, lexeme: wia}, {surface: geat's, lexemes: [{lexeme: gian, surface: geat, base: true, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {lexeme: es.it,
-              surface: '''s', feats: {Case: Nom}}]}, {surface: dir, lexeme: du, feats: {Case: Dat}}]
+      tokens: [{surface: Wia, lexeme: wia}, {surface: geat's, lexemes: [{lexeme: gian, surface: geat, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s', feats: {Case: Nom}}]}, {surface: dir, lexemes: [{lexeme: du, base: true}, {lexeme: dat}]}]
       reverse: Wia geat's dir
   translations:
     en: |-
@@ -337,8 +330,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Mir geat's guat.
-      tokens: [{surface: Mir, lexeme: i, feats: {Case: Dat}}, {surface: geat's, lexemes: [{lexeme: gian, surface: geat, base: true, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}},
-            {lexeme: es.it, surface: '''s', feats: {Case: Nom}}]}, {surface: guat, lexeme: guat}]
+      tokens: [{surface: Mir, lexemes: [{lexeme: i, base: true}, {lexeme: dat}]}, {surface: geat's, lexemes: [{lexeme: gian, surface: geat, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s', feats: {Case: Nom}}]}, {surface: guat, lexeme: guat}]
       reverse: Mir geat's guat
   translations:
     en: |-
@@ -349,8 +341,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: I bin Lena.
-      tokens: [{surface: I, lexeme: i, feats: {Case: Nom}}, {surface: bin, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: Lena, lexeme: lena, feats: {
-            Case: Nom, Number: Sing}}]
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Lena, lexemes: [{lexeme: lena, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: I bin Lena
   translations:
     en: (I'm|I am) Lena.
@@ -359,7 +350,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Wer bisch du?
-      tokens: [{surface: Wer, lexeme: wer}, {surface: bisch, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: du, lexeme: du, feats: {Case: Nom}}]
+      tokens: [{surface: Wer, lexeme: wer}, {surface: bisch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}]
       reverse: Wer bisch du
   translations:
     en: Who are you?
@@ -368,7 +359,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Wer isch des?
-      tokens: [{surface: Wer, lexeme: wer}, {surface: isch, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: des, lexeme: des}]
+      tokens: [{surface: Wer, lexeme: wer}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: des, lexeme: des}]
       reverse: Wer isch des
   translations:
     en: |-
@@ -380,8 +371,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Des isch Giulia.
-      tokens: [{surface: Des, lexeme: des}, {surface: isch, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: Giulia, lexeme: giulia, feats: {Case: Nom,
-            Number: Sing}}]
+      tokens: [{surface: Des, lexeme: des}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Giulia, lexemes: [{lexeme: giulia, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Des isch Giulia
   translations:
     en: (That's|That is|This is|It's) Giulia.
@@ -390,8 +380,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Sie isch Giulia.
-      tokens: [{surface: Sie, lexeme: sie, feats: {Case: Nom}}, {surface: isch, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: Giulia, lexeme: giulia,
-          feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Sie, lexemes: [{lexeme: sie, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Giulia, lexemes: [{lexeme: giulia, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Sie isch Giulia
   translations:
     en: (She's|She is) Giulia.
@@ -400,8 +389,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Er isch Luis.
-      tokens: [{surface: Er, lexeme: er, feats: {Case: Nom}}, {surface: isch, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: Luis, lexeme: luis, feats: {
-            Case: Nom, Number: Sing}}]
+      tokens: [{surface: Er, lexemes: [{lexeme: er, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Luis, lexemes: [{lexeme: luis, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Er isch Luis
   translations:
     en: (He's|He is) Luis.
@@ -410,8 +398,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Bisch du Hannes?
-      tokens: [{surface: Bisch, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: du, lexeme: du, feats: {Case: Nom}}, {surface: Hannes, lexeme: hannes,
-          feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Bisch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: du, lexemes: [{lexeme: du, base: true}, {lexeme: nom}]}, {surface: Hannes, lexemes: [{lexeme: hannes, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: (Bisch du|Du bisch) Hannes
   translations:
     en: Are you Hannes?
@@ -420,8 +407,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Jo, des bin i.
-      tokens: [{surface: Jo, lexeme: jo}, {surface: des, lexeme: des}, {surface: bin, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: i, lexeme: i, feats: {
-            Case: Nom}}]
+      tokens: [{surface: Jo, lexeme: jo}, {surface: des, lexeme: des}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: i, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}]
       reverse: Jo des bin i
   translations:
     en: |-
@@ -450,8 +436,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Griaß Gott, Frau Pichler!
-      tokens: [{surface: Griaß, lexeme: griaß-gott}, {surface: Gott, lexeme: griaß-gott}, {surface: Frau, lexeme: frau, feats: {Case: Nom, Number: Sing}}, {surface: Pichler, lexeme: pichler, feats: {Case: Nom,
-            Number: Sing}}]
+      tokens: [{surface: Griaß, lexeme: griaß-gott}, {surface: Gott, lexeme: griaß-gott}, {surface: Frau, lexemes: [{lexeme: frau, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Pichler, lexemes: [{lexeme: pichler, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Griaß Gott Frau Pichler
   translations:
     en: |-
@@ -464,7 +449,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Wia hoaßn Sie?
-      tokens: [{surface: Wia, lexeme: wia}, {surface: hoaßn, lexeme: hoaßn, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: Sie, lexeme: sie.formal, feats: {Case: Nom}}]
+      tokens: [{surface: Wia, lexeme: wia}, {surface: hoaßn, lexemes: [{lexeme: hoaßn, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: Sie, lexemes: [{lexeme: sie.formal, base: true}, {lexeme: nom}]}]
       reverse: Wia hoaßn Sie
   translations:
     en: |-
@@ -478,9 +463,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Wia geat's Eana, Frau Pichler?
-      tokens: [{surface: Wia, lexeme: wia}, {surface: geat's, lexemes: [{lexeme: gian, surface: geat, base: true, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {lexeme: es.it,
-              surface: '''s', feats: {Case: Nom}}]}, {surface: Eana, lexeme: sie.formal, feats: {Case: Dat}}, {surface: Frau, lexeme: frau, feats: {Case: Nom, Number: Sing}}, {surface: Pichler, lexeme: pichler,
-          feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Wia, lexeme: wia}, {surface: geat's, lexemes: [{lexeme: gian, surface: geat, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s', feats: {Case: Nom}}]}, {surface: Eana, lexemes: [{lexeme: sie.formal, base: true}, {lexeme: dat}]}, {surface: Frau, lexemes: [{lexeme: frau, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Pichler, lexemes: [{lexeme: pichler, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Wia geat's Eana Frau Pichler
   translations:
     en: How are you, Mrs Pichler?
@@ -491,7 +474,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Danke, guat. Und Eana?
-      tokens: [{surface: Danke, lexeme: danke}, {surface: guat, lexeme: guat}, {surface: Und, lexeme: und}, {surface: Eana, lexeme: sie.formal, feats: {Case: Dat}}]
+      tokens: [{surface: Danke, lexeme: danke}, {surface: guat, lexeme: guat}, {surface: Und, lexeme: und}, {surface: Eana, lexemes: [{lexeme: sie.formal, base: true}, {lexeme: dat}]}]
       reverse: Danke guat und Eana
   translations:
     en: |-
@@ -505,8 +488,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Sein Sie di Frau Pichler?
-      tokens: [{surface: Sein, lexeme: sein, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: Sie, lexeme: sie.formal, feats: {Case: Nom}}, {surface: di, lexeme: der,
-          feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: Frau, lexeme: frau, feats: {Case: Nom, Number: Sing}}, {surface: Pichler, lexeme: pichler, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: Sie, lexemes: [{lexeme: sie.formal, base: true}, {lexeme: nom}]}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Frau, lexemes: [{lexeme: frau, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Pichler, lexemes: [{lexeme: pichler, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Sein Sie di Frau Pichler
   translations:
     en: Are you Mrs Pichler?
@@ -517,8 +499,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Jo, i bin di Frau Pichler.
-      tokens: [{surface: Jo, lexeme: jo}, {surface: i, lexeme: i, feats: {Case: Nom}}, {surface: bin, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: di,
-          lexeme: der, feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: Frau, lexeme: frau, feats: {Case: Nom, Number: Sing}}, {surface: Pichler, lexeme: pichler, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Jo, lexeme: jo}, {surface: i, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Frau, lexemes: [{lexeme: frau, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Pichler, lexemes: [{lexeme: pichler, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Jo i bin di Frau Pichler
   translations:
     en: Yes, (I'm|I am) Mrs Pichler.
@@ -530,8 +511,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Pfiat enk, Frau Pichler!
-      tokens: [{surface: Pfiat, lexeme: pfiat-enk}, {surface: enk, lexeme: pfiat-enk}, {surface: Frau, lexeme: frau, feats: {Case: Nom, Number: Sing}}, {surface: Pichler, lexeme: pichler, feats: {Case: Nom,
-            Number: Sing}}]
+      tokens: [{surface: Pfiat, lexeme: pfiat-enk}, {surface: enk, lexeme: pfiat-enk}, {surface: Frau, lexemes: [{lexeme: frau, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Pichler, lexemes: [{lexeme: pichler, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Pfiat enk Frau Pichler
   translations:
     en: Goodbye, Mrs Pichler!
@@ -543,8 +523,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Griaß Gott, Herr Gruber!
-      tokens: [{surface: Griaß, lexeme: griaß-gott}, {surface: Gott, lexeme: griaß-gott}, {surface: Herr, lexeme: herr, feats: {Case: Nom, Number: Sing}}, {surface: Gruber, lexeme: gruber, feats: {Case: Nom,
-            Number: Sing}}]
+      tokens: [{surface: Griaß, lexeme: griaß-gott}, {surface: Gott, lexeme: griaß-gott}, {surface: Herr, lexemes: [{lexeme: herr, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Gruber, lexemes: [{lexeme: gruber, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Griaß Gott Herr Gruber
   translations:
     en: |-
@@ -558,9 +537,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Wia geat's Eana, Herr Gruber?
-      tokens: [{surface: Wia, lexeme: wia}, {surface: geat's, lexemes: [{lexeme: gian, surface: geat, base: true, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {lexeme: es.it,
-              surface: '''s', feats: {Case: Nom}}]}, {surface: Eana, lexeme: sie.formal, feats: {Case: Dat}}, {surface: Herr, lexeme: herr, feats: {Case: Nom, Number: Sing}}, {surface: Gruber, lexeme: gruber,
-          feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Wia, lexeme: wia}, {surface: geat's, lexemes: [{lexeme: gian, surface: geat, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s', feats: {Case: Nom}}]}, {surface: Eana, lexemes: [{lexeme: sie.formal, base: true}, {lexeme: dat}]}, {surface: Herr, lexemes: [{lexeme: herr, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Gruber, lexemes: [{lexeme: gruber, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Wia geat's Eana Herr Gruber
   translations:
     en: How are you, Mr Gruber?
@@ -571,8 +548,7 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Jo, i bin der Herr Gruber.
-      tokens: [{surface: Jo, lexeme: jo}, {surface: i, lexeme: i, feats: {Case: Nom}}, {surface: bin, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: der,
-          lexeme: der, feats: {Case: Nom, Gender: Masc, Number: Sing}}, {surface: Herr, lexeme: herr, feats: {Case: Nom, Number: Sing}}, {surface: Gruber, lexeme: gruber, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Jo, lexeme: jo}, {surface: i, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Herr, lexemes: [{lexeme: herr, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Gruber, lexemes: [{lexeme: gruber, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Jo i bin der Herr Gruber
   translations:
     en: Yes, (I'm|I am) Mr Gruber.
@@ -600,8 +576,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Griaß di! I hoaß Lena.
-          tokens: [{surface: Griaß, lexeme: griaß-di}, {surface: di, lexeme: griaß-di}, {surface: I, lexeme: i, feats: {Case: Nom}}, {surface: hoaß, lexeme: hoaßn, feats: {Mood: Ind, Number: Sing, Person: '1',
-                Tense: Pres, VerbForm: Fin}}, {surface: Lena, lexeme: lena, feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: Griaß, lexeme: griaß-di}, {surface: di, lexeme: griaß-di}, {surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: hoaß, lexemes: [{lexeme: hoaßn, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Lena, lexemes: [{lexeme: lena, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       translations:
         en: Hi! My name is Lena.
   - line:
@@ -609,8 +584,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Ciao, Lena! I bin Giulia.
-          tokens: [{surface: Ciao, lexeme: ciao}, {surface: Lena, lexeme: lena, feats: {Case: Nom, Number: Sing}}, {surface: I, lexeme: i, feats: {Case: Nom}}, {surface: bin, lexeme: sein, feats: {Mood: Ind,
-                Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: Giulia, lexeme: giulia, feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: Ciao, lexeme: ciao}, {surface: Lena, lexemes: [{lexeme: lena, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Giulia, lexemes: [{lexeme: giulia, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       translations:
         en: Hi, Lena! I'm Giulia.
   - line:
@@ -619,8 +593,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Wia geat's dir, Giulia?
-          tokens: [{surface: Wia, lexeme: wia}, {surface: geat's, lexemes: [{lexeme: gian, surface: geat, base: true, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {lexeme: es.it,
-                  surface: '''s', feats: {Case: Nom}}]}, {surface: dir, lexeme: du, feats: {Case: Dat}}, {surface: Giulia, lexeme: giulia, feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: Wia, lexeme: wia}, {surface: geat's, lexemes: [{lexeme: gian, surface: geat, base: true}, {lexeme: pres}, {lexeme: 3sg}, {lexeme: es.it, surface: '''s', feats: {Case: Nom}}]}, {surface: dir, lexemes: [{lexeme: du, base: true}, {lexeme: dat}]}, {surface: Giulia, lexemes: [{lexeme: giulia, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       translations:
         en: How are you, Giulia?
   - line:
@@ -628,7 +601,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Guat, danke. Und dir?
-          tokens: [{surface: Guat, lexeme: guat}, {surface: danke, lexeme: danke}, {surface: Und, lexeme: und}, {surface: dir, lexeme: du, feats: {Case: Dat}}]
+          tokens: [{surface: Guat, lexeme: guat}, {surface: danke, lexeme: danke}, {surface: Und, lexeme: und}, {surface: dir, lexemes: [{lexeme: du, base: true}, {lexeme: dat}]}]
       translations:
         en: Fine, thanks. And you?
   - line:
@@ -636,7 +609,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Mir a.
-          tokens: [{surface: Mir, lexeme: i, feats: {Case: Dat}}, {surface: a, lexeme: a.auch}]
+          tokens: [{surface: Mir, lexemes: [{lexeme: i, base: true}, {lexeme: dat}]}, {surface: a, lexeme: a.auch}]
       translations:
         en: Me too.
   - choose:
@@ -652,8 +625,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Griaß Gott! Wer sein Sie?
-          tokens: [{surface: Griaß, lexeme: griaß-gott}, {surface: Gott, lexeme: griaß-gott}, {surface: Wer, lexeme: wer}, {surface: sein, lexeme: sein, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres,
-                VerbForm: Fin}}, {surface: Sie, lexeme: sie.formal, feats: {Case: Nom}}]
+          tokens: [{surface: Griaß, lexeme: griaß-gott}, {surface: Gott, lexeme: griaß-gott}, {surface: Wer, lexeme: wer}, {surface: sein, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: Sie, lexemes: [{lexeme: sie.formal, base: true}, {lexeme: nom}]}]
       translations:
         en: Hello! Who are you?
   - line:
@@ -666,8 +638,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Griaß Gott! I bin Giulia.
-          tokens: [{surface: Griaß, lexeme: griaß-gott}, {surface: Gott, lexeme: griaß-gott}, {surface: I, lexeme: i, feats: {Case: Nom}}, {surface: bin, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '1',
-                Tense: Pres, VerbForm: Fin}}, {surface: Giulia, lexeme: giulia, feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: Griaß, lexeme: griaß-gott}, {surface: Gott, lexeme: griaß-gott}, {surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Giulia, lexemes: [{lexeme: giulia, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       translations:
         en: Hello! I'm Giulia.
   - line:
@@ -675,9 +646,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Griaß di, Giulia! I bin di Frau Pichler.
-          tokens: [{surface: Griaß, lexeme: griaß-di}, {surface: di, lexeme: griaß-di}, {surface: Giulia, lexeme: giulia, feats: {Case: Nom, Number: Sing}}, {surface: I, lexeme: i, feats: {Case: Nom}},
-            {surface: bin, lexeme: sein, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: di, lexeme: der, feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: Frau,
-              lexeme: frau, feats: {Case: Nom, Number: Sing}}, {surface: Pichler, lexeme: pichler, feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: Griaß, lexeme: griaß-di}, {surface: di, lexeme: griaß-di}, {surface: Giulia, lexemes: [{lexeme: giulia, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: bin, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Frau, lexemes: [{lexeme: frau, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Pichler, lexemes: [{lexeme: pichler, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       translations:
         en: Hello, Giulia! I'm Mrs Pichler.
   - line:
@@ -685,8 +654,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Pfiat enk, Frau Pichler!
-          tokens: [{surface: Pfiat, lexeme: pfiat-enk}, {surface: enk, lexeme: pfiat-enk}, {surface: Frau, lexeme: frau, feats: {Case: Nom, Number: Sing}}, {surface: Pichler, lexeme: pichler, feats: {Case: Nom,
-                Number: Sing}}]
+          tokens: [{surface: Pfiat, lexeme: pfiat-enk}, {surface: enk, lexeme: pfiat-enk}, {surface: Frau, lexemes: [{lexeme: frau, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Pichler, lexemes: [{lexeme: pichler, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       translations:
         en: Goodbye, Mrs Pichler!
   - line:
@@ -694,8 +662,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Pfiat di, Lena! Pfiat di, Giulia!
-          tokens: [{surface: Pfiat, lexeme: pfiat-di}, {surface: di, lexeme: pfiat-di}, {surface: Lena, lexeme: lena, feats: {Case: Nom, Number: Sing}}, {surface: Pfiat, lexeme: pfiat-di}, {surface: di,
-              lexeme: pfiat-di}, {surface: Giulia, lexeme: giulia, feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: Pfiat, lexeme: pfiat-di}, {surface: di, lexeme: pfiat-di}, {surface: Lena, lexemes: [{lexeme: lena, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Pfiat, lexeme: pfiat-di}, {surface: di, lexeme: pfiat-di}, {surface: Giulia, lexemes: [{lexeme: giulia, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       translations:
         en: Bye, Lena! Bye, Giulia!
   - choose:

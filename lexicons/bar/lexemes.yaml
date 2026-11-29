@@ -4,6 +4,50 @@ language: bar
 license: CC-BY-SA-4.0
 provenance: {author: 'llm:claude@bar-course-v1', status: draft}
 lexemes:
+- id: lexeme:1pl
+  realises: {Number: Plur, Person: '1'}
+  'on': {at: after, pos: [VERB, AUX], needs: [Mood], lacks: [Person]}
+  gloss: {en: '-n: we (mir redn, mir sein)'}
+  notes: {en: 'The same as the infinitive: mir sein, mir hobm, mir redn; -en after a nasal (mir kemmen).'}
+  allomorphs:
+  - {form: n}  # REVIEW: the present's -n (Moser: -en, the labels); the past's and the subjunctive's too (worn, hattn: the course)
+- id: lexeme:1sg
+  realises: {Number: Sing, Person: '1'}
+  'on': {at: after, pos: [VERB, AUX], needs: [Mood], lacks: [Person]}
+  gloss: {en: 'I: no ending (i red, i trink)'}
+  notes: {en: 'The bare stem: i red, i trink, i hatt. Some verbs have a form of their own: i bin, i hon.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: the bare stem (the labels; Moser: i måch)
+- id: lexeme:2pl
+  realises: {Number: Plur, Person: '2'}
+  'on': {at: after, pos: [VERB, AUX], needs: [Mood], lacks: [Person]}
+  gloss: {en: '-ts: you, several people (es redts)'}
+  notes: {en: 'Es seids, es hobts, es kemmts: the dialect''s ihr seid. The -ts is the pronoun es grown onto the verb (Moser).'}
+  allomorphs:
+  - {form: ts}  # REVIEW: Moser: es¹ (håbts); the past's and the subjunctive's are Claude's (worts, hattts)
+- id: lexeme:2sg
+  realises: {Number: Sing, Person: '2'}
+  'on': {at: after, pos: [VERB, AUX], needs: [Mood], lacks: [Person]}
+  gloss: {en: '-sch: you (du redsch)'}
+  notes: {en: 'Always -sch, where German has -st: du bisch, du hosch, du kimmsch, du redsch. Some write -scht.'}
+  allomorphs:
+  - {form: sch}  # REVIEW: Moser: -sche (geasch, machsch); worsch, hattsch (the course)
+- id: lexeme:3pl
+  realises: {Number: Plur, Person: '3'}
+  'on': {at: after, pos: [VERB, AUX], needs: [Mood], lacks: [Person]}
+  gloss: {en: '-n: they, and you politely (sie redn, Sie hobm)'}
+  notes: {en: 'The same as the infinitive: sie sein, Sie hobm.'}
+  allomorphs:
+  - {form: n}  # REVIEW: the labels; worn, hattn (the course)
+- id: lexeme:3sg
+  realises: {Number: Sing, Person: '3'}
+  'on': {at: after, pos: [VERB, AUX], needs: [Mood], lacks: [Person]}
+  gloss: {en: '-t: he, she, it (er redt)'}
+  notes: {en: 'Mostly -t: er hot, sie redt, es geat. No ending after wor, hatt and tat (er wor, er hatt), nor in the modals (er konn, er muaß).'}
+  allomorphs:
+  - {form: '', after: {feats: {Tense: Past}}}  # REVIEW: the old preterite's endings (wor, hatt, tat: the course; Moser: war [Tschach])
+  - {form: '', after: {class: modal}}  # REVIEW: er konn, er muaß (Moser: muaß [akrat], will [ochn, joa²])
+  - {form: t}  # REVIEW: geat (Moser: gian¹), hot
 - id: lexeme:a
   pos: DET
   feats: {Definite: Ind, PronType: Art}
@@ -25,6 +69,13 @@ lexemes:
   notes: {en: 'A is auch (also): mir a, me too. Not the article a (a, an), which it sounds like.'}
   spelled: {bar-Latn/moser: [a]}
   form: a
+- id: lexeme:acc
+  realises: {Case: Acc}
+  'on': {at: after, pos: [NOUN, PROPN, ADJ, DET], needs: [Number], lacks: [Case], or: [{pos: [PRON], lacks: [Case]}]}
+  gloss: {en: 'the object (accusative): no ending of its own'}
+  notes: {en: 'Who or what it is done to. The noun shows no case; only the masculine article does: der Hund, but i siach in Hund, i hon an Hund.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: the noun marks no case (Weiß 44–48); an article's or a pronoun's case is in its own forms (in, mi)
 - id: lexeme:af
   pos: ADP
   gloss: {en: on; onto; to (a place up high)}
@@ -163,6 +214,13 @@ lexemes:
   notes: {en: 'Vergelts Gott is the old, country way to thank someone.'}
   spelled: {bar-Latn/moser: [danke]}
   form: danke
+- id: lexeme:dat
+  realises: {Case: Dat}
+  'on': {at: after, pos: [NOUN, PROPN, ADJ, DET], needs: [Number], lacks: [Case], or: [{pos: [PRON], lacks: [Case]}]}
+  gloss: {en: 'to, for (dative): no ending of its own'}
+  notes: {en: 'The noun shows no case; the article does: mit der Mamme, va in Tatte, bei di Kinder.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: the noun marks no case (Weiß 44–48); an article's or a pronoun's case is in its own forms (in, der, mir)
 - id: lexeme:dei
   pos: DET
   feats: {'Number[psor]': Sing, 'Person[psor]': '2', Poss: 'Yes', PronType: Prs}
@@ -418,6 +476,15 @@ lexemes:
   gloss: {en: to ask}
   spelled: {bar-Latn/moser: [frogn]}
   form: frog
+- id: lexeme:fs
+  realises: {Gender: Fem, Number: Sing}
+  'on': {at: after, pos: [ADJ, DET], lacks: [Gender, Number, Case]}
+  requires: [Case]
+  gloss: {en: '-e: her, it (feminine), one (a guate Suppe)'}
+  notes: {en: 'Di Mamme, a liabe Mamme, a guate Suppe: an adjective before a feminine noun takes -e; a, koan and mei take nothing (a Suppe, mei Mamme).'}
+  allomorphs:
+  - {form: e, after: {pos: ADJ, feats: {Case: 'Acc,Nom'}}}  # REVIEW: Claude's, from the course's own (a guate Suppe, a liabe Mamme)
+  - {form: '', after: {class: ein, feats: {Case: 'Acc,Nom'}}}  # REVIEW: a, koan, mei as they are (Moser: a [a¹]); ar and koane are listed
 - id: lexeme:gach
   pos: ADJ
   gloss: {en: sudden; steep}
@@ -685,11 +752,31 @@ lexemes:
   gloss: {en: her; their}
   spelled: {bar-Latn/moser: [ihr]}
   form: ihr
+- id: lexeme:imp.pl
+  realises: {Mood: Imp, Number: Plur, Person: '2', VerbForm: Fin}
+  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  gloss: {en: '-ts: a command to several people (kemmts!)'}
+  allomorphs:
+  - {form: ts}  # REVIEW: Moser: kemmts [umma]
+- id: lexeme:imp.sg
+  realises: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}
+  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  gloss: {en: 'a command to one person: the bare stem (kimm! gea!)'}
+  notes: {en: 'The bare stem, to one person you say du to: kimm! gea! huck di her!'}
+  allomorphs:
+  - {form: ''}  # REVIEW: the bare stem (Moser: gea, kimm, gib, schaug)
 - id: lexeme:in
   pos: ADP
   gloss: {en: in; into}
   spelled: {bar-Latn/moser: [in]}
   form: in
+- id: lexeme:inf
+  realises: {VerbForm: Inf}
+  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  gloss: {en: '-n: the infinitive (redn, kemmen)'}
+  notes: {en: 'What a dictionary lists: sein, hobm, kemmen, redn. -en after a nasal (kemmen), -m after b (hobm).'}
+  allomorphs:
+  - {form: n}  # REVIEW: -n (Moser), -en after a nasal (Moser: kemmen; the course: lernen, wohnen), -m after b (Moser: Fachausdrücke, Assimilation)
 - id: lexeme:innsbruck
   pos: PROPN
   feats: {Gender: Neut}
@@ -1012,6 +1099,18 @@ lexemes:
   gloss: {en: market}
   spelled: {bar-Latn/moser: [Morkt]}
   form: Morkt
+- id: lexeme:ms
+  realises: {Gender: Masc, Number: Sing}
+  'on': {at: after, pos: [ADJ, DET], lacks: [Gender, Number, Case]}
+  requires: [Case]
+  gloss: {en: '-er, -n: him, it (masculine), one (a guater Wein, an groaßn Morkt)'}
+  notes: {en: 'Der Tatte, a guater Wein: an adjective before a masculine noun takes -er as the subject and -n otherwise (an groaßn Morkt); a, koan and mei take -n for him and to him (an Hund, mein Tatte).'}
+  allomorphs:
+  - {form: er, after: {pos: ADJ, feats: {Case: Nom}}}  # REVIEW: Claude's, from the course's own (a guater Wein, a groaßer Hund)
+  - {form: n, after: {pos: ADJ, feats: {Case: 'Acc,Dat'}}}  # REVIEW: Claude's, from the course's own (an groaßn Morkt)
+  - {form: n, after: {class: ein, feats: {Case: 'Acc,Dat'}}}  # REVIEW: Moser: an [a¹, an]; Weiß 46–48
+  - {none: true, after: {class: plural-det}}  # olle has no singular
+  - {form: '', after: {pos: DET, feats: {Case: Nom}}}  # der, a, mei as they are
 - id: lexeme:musig
   pos: NOUN
   feats: {Gender: Fem}
@@ -1062,6 +1161,13 @@ lexemes:
   notes: {en: Nohent is nahe.}
   spelled: {bar-Latn/moser: [nohent]}
   form: nohent
+- id: lexeme:nom
+  realises: {Case: Nom}
+  'on': {at: after, pos: [NOUN, PROPN, ADJ, DET], needs: [Number], lacks: [Case], or: [{pos: [PRON], lacks: [Case]}]}
+  gloss: {en: 'the subject (nominative): no ending'}
+  notes: {en: 'Who or what does it: der Tatte, di Mamme, ''s Kind.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: the noun marks no case (Weiß 44–48)
 - id: lexeme:nor
   pos: ADV
   gloss: {en: 'then, afterwards'}
@@ -1073,6 +1179,16 @@ lexemes:
   notes: {en: 'Nou a Kaffee: another coffee. Nou nit: not yet.'}
   spelled: {bar-Latn/moser: [nou]}
   form: nou
+- id: lexeme:ns
+  realises: {Gender: Neut, Number: Sing}
+  'on': {at: after, pos: [ADJ, DET], lacks: [Gender, Number, Case]}
+  requires: [Case]
+  gloss: {en: '-s: it (neuter), one (a schians Madl)'}
+  notes: {en: '''s Haus, a schians Madl: an adjective before a neuter noun takes -s (-es after an s-sound: a groaßes Haus); a, koan and mei take -n to or for it (in an Haus).'}
+  allomorphs:
+  - {form: s, after: {pos: ADJ, feats: {Case: 'Acc,Nom'}}}  # REVIEW: Claude's, from the course's own (a schians Madl, a nuis Buach)
+  - {form: n, after: {class: ein, feats: {Case: Dat}}}  # REVIEW: Moser: an [a¹, an]; Weiß 46–48
+  - {form: '', after: {class: ein, feats: {Case: 'Acc,Nom'}}}  # a, koan, mei as they are
 - id: lexeme:nui
   pos: ADJ
   gloss: {en: new}
@@ -1114,6 +1230,7 @@ lexemes:
 - id: lexeme:olle
   pos: DET
   feats: {PronType: Tot}
+  classes: [plural-det]
   citation: {Case: Nom, Number: Plur}
   gloss: {en: 'all, every'}
   spelled: {bar-Latn/moser: [olle]}
@@ -1154,6 +1271,14 @@ lexemes:
   gloss: {en: work; job}
   spelled: {bar-Latn/moser: [Orbet]}
   form: Orbet
+- id: lexeme:past
+  realises: {Mood: Ind, Tense: Past, VerbForm: Fin}
+  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  requires: [Number, Person]
+  gloss: {en: 'the past of sein: wor (was)'}
+  notes: {en: 'Sein is the one verb with a past of its own: i wor, du worsch, mir worn. Every other verb says the past with hobm or sein and its participle.'}
+  allomorphs:
+  - {form: '', after: {class: past}}  # REVIEW: sein alone (Moser: war [Tschach, zivil], which the course writes wor); its stem is listed
 - id: lexeme:pfiat-di
   pos: INTJ
   gloss: {en: goodbye (to one person)}
@@ -1179,12 +1304,40 @@ lexemes:
   notes: {en: 'The Frau Pichler of the course, the neighbour downstairs.'}
   spelled: {bar-Latn/moser: [Pichler]}
   form: Pichler
+- id: lexeme:pl
+  realises: {Number: Plur}
+  'on': {at: after, pos: [NOUN, DET], lacks: [Number, Case]}
+  gloss: {en: 'more than one (plural): -er, -n or no ending'}
+  notes: {en: 'Kinder, Heiser, Tattn, Keschtn; Hund and Knedl stay as they are. The article is di for every gender.'}
+  allomorphs:
+  - {form: er, after: {class: pl-er}}  # REVIEW: Kinder (the course), Heiser (the course's notes); Moser: Jecher [Joch]
+  - {form: n, after: {class: pl-n}}  # REVIEW: Tattn (Moser: Tatte), Keschtn (the course)
+  - {form: '', after: {class: pl-zero}}  # REVIEW: Hund, Berg, Knedl, Euro, Zimmer (the course); Moser: Feler, Fetzer
+  - {form: '', after: {class: plural-only}}  # REVIEW: Leit (the course)
+  - {form: '', after: {class: plural-det}}  # REVIEW: olle (the course)
 - id: lexeme:plotz
   pos: NOUN
   feats: {Gender: Masc}
   gloss: {en: square}
   spelled: {bar-Latn/moser: [Plotz]}
   form: Plotz
+- id: lexeme:pres
+  realises: {Mood: Ind, Tense: Pres, VerbForm: Fin}
+  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  requires: [Number, Person]
+  gloss: {en: 'the present: no ending of its own (i red, du redsch)'}
+  notes: {en: 'The present has no ending of its own: the person''s ending goes on the stem (i red, du redsch, er redt, mir redn, es redts).'}
+  allomorphs:
+  - {form: ''}  # REVIEW: the labels; Moser: -sche, es¹
+- id: lexeme:ptcp
+  realises: {VerbForm: Part}
+  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  gloss: {en: 'g- … -t, g- … -n: the participle (gmocht, gessn)'}
+  notes: {en: 'With hobm or sein it makes the past: i hon gessn (I ate), i bin gongen (I went). Most begin with g-, which is not written before b, d, g, k, p, t, z (kemmen, trunkn, kaft). A modal''s is its infinitive: hat megn.'}
+  allomorphs:
+  - {form: n, after: {class: modal}}  # REVIEW: a modal's participle is its infinitive (Weiß 50–54: the substitute infinitive; Moser: hat megn [megn])
+  - {form: n, prefix: g, after: {class: strong}}  # REVIEW: g- … -n (Moser: ge-, g-, gi- [ge-]; gebm, kemmen: the notes, §1.3; the course: gessn, gfohrn)
+  - {form: t, prefix: g}  # REVIEW: g- … -t (the course: gmocht, gredt, gfrogt; Moser: gsagt [gach], ghabt [hobm])
 - id: lexeme:ratschn
   pos: VERB
   gloss: {en: to chat}
@@ -1338,6 +1491,13 @@ lexemes:
   gloss: {en: hi; bye (among friends)}
   spelled: {bar-Latn/moser: [servus]}
   form: servus
+- id: lexeme:sg
+  realises: {Number: Sing}
+  'on': {at: after, pos: [NOUN, PROPN], lacks: [Number, Case]}
+  gloss: {en: 'one (singular): no ending'}
+  allomorphs:
+  - {none: true, after: {class: plural-only}}  # REVIEW: Leit has no singular (the course)
+  - {form: ''}
 - id: lexeme:sidtirol
   pos: PROPN
   feats: {Gender: Neut}
@@ -1435,6 +1595,14 @@ lexemes:
   gloss: {en: to look for}
   spelled: {bar-Latn/moser: [suachn]}
   form: suach
+- id: lexeme:sub
+  realises: {Mood: Sub, Tense: Past, VerbForm: Fin}
+  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  requires: [Number, Person]
+  gloss: {en: 'would (the subjunctive): hatt, tat'}
+  notes: {en: 'I tat gearn kemmen: I would like to come. I hatt gearn a Wosser: I would like some water. Hobm and tian have one of their own; every other verb says it with tat.'}
+  allomorphs:
+  - {form: '', after: {class: subjunctive}}  # REVIEW: hobm and tian alone (Moser: hatt [hobm, guatnkei]; tetn, Deutschn. [Fetz]); their stems are listed
 - id: lexeme:sunn
   pos: NOUN
   feats: {Gender: Fem}
