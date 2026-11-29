@@ -288,3 +288,10 @@ REVIEW (drafted, as everything here: the owner has not signed off the rules).
 4. The lemma as the nominative where no declension takes a word (βαθύς, ὅδε, οὐδείς, τίς): an allomorph after them all.
 5. The second declension's endings for a word with a gender of its own, before the adjective's.
 6. εἰμί's paradigm (its stored forms), the five new labels.
+
+The owner left these to Claude (2026-11-29); each was checked against CGCG (notes: `nabu/notes/grc/merge-review-2026-11-29.md`).
+1 to 5 stand. 6 changed: the enclitic present is cited accented, as CGCG's table gives it (12.36; 24.34), so each of
+its five cells lists the accented form first (εἰμῐ́, ἐστῐ́(ν), ἐσμέν, ἐστέ, εἰσῐ́(ν)) and the notation's grave form
+beside it, both `free`: the forms table shows εἰμί, ἐστίν, ἐσμέν, ἐστέ, εἰσίν (it showed them bare, beside the
+lemma εἰμί), and every token is accounted for as before. The genitive plural's label now says its example, τῶν
+ἀδελφῶν, is the brothers' or the sisters'.
