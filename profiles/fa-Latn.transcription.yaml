@@ -1,0 +1,96 @@
+# Persian (Iran) in a scholarly Latin transcription, written from each word's lexical form (lexicons/fa; docs/rules/fa.md,
+# "The transcription"). Not an orthography a learner can pick: the fa course shows it as ruby over its Arabic words (the
+# reading scheme `persian-transcription`, off until the learner turns it on), never asks for it and never grades it.
+# Proposed by Claude for the owner (2026-11-29: "scholarly", stress marked where it is not final, hyphens at clitics and
+# prefixes); every line is REVIEW.
+#  - Vowels as Tehran says them: a e o (the short vowels), ā i u (the long), the diphthong ey (خِیلی xeyli); ow is not
+#    kept apart (نُوروز noruz, رَو rav).
+#  - Consonants one letter a sound: b p t j č x d r z ž s š f q ġ k g l m n v h y, and ʿ for ع. The letters that say the
+#    same sound are not kept apart (ت ط t; ث س ص s; ذ ز ض ظ z; ح ه h): a transcription of the sound, not a transliteration.
+#    REVIEW: ق q and غ ġ are kept apart, as most transcriptions do, though Tehran says them alike.
+#  - A hyphen where the Arabic writes a half-space (کتاب\u200cها ketāb-hā, سه\u200cشنبه se-šanbe), after a verb's prefix (mí-ravam,
+#    bé-xaram, ná-raftam, né-mi-xoram) and before a clitic (a lexeme marked `clitic`: the ezafe ketāb-e, xāne-ye, ġazā-ye;
+#    the indefinite rang-i, xāne-i; the possessives pedar-am, otāq-at).
+#  - Stress, with an acute where it is not on the word's last syllable before any clitic: a verb's first prefix (mí-ravam,
+#    né-mi-xoram, bé-bin), and the few words whose own stress is not final, marked in their lexical forms with U+0301 on
+#    the stressed vowel (bále, ámmā, lótfan, máʿmulan, kámi, bébaxšid, béfarmāyid). Everything else is stressed on its
+#    last syllable (ketā́b, raftám, ketāb-hā́), which is not marked; a clitic is never stressed (ketā́b-e is ketāb-e).
+#  - No capitals: the ruby stands over each word, names too (ʿali, tehrān).
+id: fa-Latn/transcription
+lang: fa-Latn
+exemplars: cldr:en
+exemplarsExtra: ["ā", "č", "š", "ž", "ġ", "ʿ", "á", "é", "ó", "\u0301"]
+segmentation: { content: hand-pinned, runtime: grapheme }
+normalize:
+  - nfc
+  - whitespace: collapse
+match:
+  case: { locale: fa }
+# The transcription writes the sound: nothing is lost.
+sound: { from: spelling }
+correspondences: []
+layout: { vertical: none }
+spell:
+  from: lexical
+  boundaries: true
+  sets:
+    # K a consonant letter (not ا آ و ی); V a short vowel's mark; LV a long vowel already written in Latin.
+    K: "[ءأؤئبپتثجچحخدذرزژسشصضطظعغفقکگلمنه]"
+    V: "[\u064e\u064f\u0650]"
+    LV: "[āiu]"
+  rules:
+  # What the Arabic writes and does not say (U+06DF: the ه of a final -e, the و of خوا), and a clitic's tatweel.
+  - {find: "{L}\u06df", to: ""}
+  - {find: "\u0640", to: ""}
+  # A shadda: the letter twice, its vowel on the second (NFC puts the vowel's mark first).
+  - {find: "{V}\u0651", to: "\u0651{V}"}
+  - {find: "{L}\u0651", to: "{L}{L}"}
+  # The tanvin of an adverb (لطفاً lotfan).
+  - {find: "ا\u064b", to: "an"}
+  # A verb's prefix: the first is stressed (mí-, bé-, ná-, né-), na- and be- before ā take the glide (ná-yāmad, bí-yā).
+  - {find: "ن\u0650+", at: start, to: "né-"}
+  - {find: "ن\u064eی+", at: start, to: "ná-y"}
+  - {find: "ن\u064e+", at: start, to: "ná-"}
+  - {find: "ب\u0650+", at: start, to: "bé-"}
+  - {find: "بی+", at: start, to: "bí-y"}
+  - {find: "می\u200c+", at: start, to: "mí-"}
+  - {find: "می\u200c+", to: "mi-"}
+  # و alone is "and": va (REVIEW: o in speech).
+  - {find: "^و$", to: "va"}
+  # An alef that only carries a vowel: at a word's start, or a clitic's or a written-apart suffix's (=\u200cام, =\u200cای).
+  - {find: "ا{V}", at: start, to: "{V}"}
+  - {find: "ا{V}", after: "[+=\u200c]", to: "{V}"}
+  - {find: "ای", at: start, to: "i"}
+  - {find: "ای", after: "[+=\u200c]", to: "i"}
+  - {find: "او", at: start, to: "u"}
+  # و: a consonant before a vowel, at a word's start, after a short vowel (rav, havā, xānevāde) or a long one, and
+  # between a consonant and ā (šalvār); o after a damma (تُو to, خُورد xord); u elsewhere (خوب xub).
+  - {find: "و", before: "[\u064e\u064f\u0650]", to: "v"}
+  - {find: "و", at: start, to: "v"}
+  - {find: "\u064fو", to: "o"}
+  - {find: "و", after: "[\u064e\u0650]\u0301?", to: "v"}
+  - {find: "و", after: "{K}", before: "[اآ]", to: "v"}
+  - {find: "و", after: "[اآ]", to: "v"}
+  - {find: "و", to: "u"}
+  # The ezafe after a long vowel: -ye (غذای ġazā-ye, کتاب\u200cهای ketāb-hā-ye, دانشجوی dānešju-ye); روی "on" is ru-ye.
+  - {find: "=ی", after: "[اآu]", at: end, to: "=ye"}
+  - {find: "uی", after: "{K}", at: end, to: "u-ye"}
+  # ی: a consonant before a vowel, at a word's start, right after a sign of no vowel within a stem (دَرْیا daryā), after a
+  # short vowel (xeyli) or a long one (čāy, pāyiz, dastšuyi, -yi after ā); i before ā after a consonant takes the glide
+  # (سیاه siyāh, خیابان xiyābān); i elsewhere.
+  - {find: "ی", before: "[\u064e\u064f\u0650]", to: "y"}
+  - {find: "ی", at: start, to: "y"}
+  - {find: "ی", after: "\u0652", to: "y"}
+  - {find: "ی", after: "[\u064e\u064f\u0650]\u0301?", to: "y"}
+  - {find: "ی", after: "([اآ]|{LV})[=+]?", to: "y"}
+  - {find: "ی", after: "{K}", before: "[اآ]", to: "iy"}
+  - {find: "ی", to: "i"}
+  - {find: "[اآ]", to: "ā"}
+  # The ezafe's hamza after a silent -e (خانهٔ xāne-ye); the vowels; the sign of no vowel says nothing.
+  - {find: "\u0654", to: "ye"}
+  - {find: "[\u064e\u064f\u0650\u0652]", map: {"\u064e": a, "\u064f": o, "\u0650": e, "\u0652": ""}}
+  - find: "{K}"
+    map: {ء: ʾ, أ: ʾ, ؤ: ʾ, ئ: ʾ, ب: b, پ: p, ت: t, ث: s, ج: j, چ: č, ح: h, خ: x, د: d, ذ: z, ر: r, ز: z, ژ: ž, س: s,
+          ش: š, ص: s, ض: z, ط: t, ظ: z, ع: ʿ, غ: ġ, ف: f, ق: q, ک: k, گ: g, ل: l, م: m, ن: n, ه: h}
+  # A half-space, a clitic's join, or both: one hyphen. Other boundaries are dropped.
+  - {find: "[+=]?\u200c|=", to: "-"}

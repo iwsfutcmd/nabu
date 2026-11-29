@@ -1,5 +1,5 @@
 {
-  "$comment": "Spelling fa's lexical forms (docs/rules/fa.md): fa-Arab/standard's `spell` (the vowel marks, the sign of no vowel and U+06DF dropped; the ezafe's hamza kept) and its vocalized layer's (the signs of no vowel and of a silent letter dropped), over each realisation of realise-fa.json, against the course's spelling and its vocalization where it writes the token.",
+  "$comment": "Spelling fa's lexical forms (docs/rules/fa.md): fa-Arab/standard's `spell` (the vowel marks, the sign of no vowel and U+06DF dropped; the ezafe's hamza kept; a clitic's = and its tatweel dropped) and its vocalized layer's (the signs of no vowel and of a silent letter dropped), over each realisation of realise-fa.json, against the course's spelling and its vocalization where it writes the token. fa-Latn/transcription's (the persian-transcription readings, ADR 0160): each realisation of realise-fa.json and the lexical forms that show a rule of it, against what it writes, which a reviewer checks.",
   "vectors": [
     {
       "id": "spell/fa-arab/past/stem/vowel-ending",
@@ -963,7 +963,7 @@
       "op": "spell",
       "args": {
         "profile": "fa-Arab/standard",
-        "form": "کِتابِ",
+        "form": "کِتاب=\u0640ِ",
         "expected": "کتاب"
       },
       "expected": {
@@ -978,7 +978,7 @@
       "op": "spell",
       "args": {
         "profile": "fa-Arab/standard",
-        "form": "کِتابِ",
+        "form": "کِتاب=\u0640ِ",
         "layer": "vocalized",
         "expected": "کِتابِ"
       },
@@ -994,7 +994,7 @@
       "op": "spell",
       "args": {
         "profile": "fa-Arab/standard",
-        "form": "خانِهٔ\u06df",
+        "form": "خانِه\u06df=\u0640ٔ",
         "expected": "خانهٔ"
       },
       "expected": {
@@ -1009,7 +1009,7 @@
       "op": "spell",
       "args": {
         "profile": "fa-Arab/standard",
-        "form": "خانِهٔ\u06df",
+        "form": "خانِه\u06df=\u0640ٔ",
         "layer": "vocalized",
         "expected": "خانِهٔ"
       },
@@ -1025,7 +1025,7 @@
       "op": "spell",
       "args": {
         "profile": "fa-Arab/standard",
-        "form": "غَذاْ+ی",
+        "form": "غَذا=ی",
         "expected": "غذای"
       },
       "expected": {
@@ -1040,7 +1040,7 @@
       "op": "spell",
       "args": {
         "profile": "fa-Arab/standard",
-        "form": "غَذاْ+ی",
+        "form": "غَذا=ی",
         "layer": "vocalized",
         "expected": "غَذای"
       },
@@ -1056,7 +1056,7 @@
       "op": "spell",
       "args": {
         "profile": "fa-Arab/standard",
-        "form": "کِتابْ+\u200cهاْ+ی",
+        "form": "کِتابْ+\u200cها=ی",
         "expected": "کتاب\u200cهای"
       },
       "expected": {
@@ -1071,7 +1071,7 @@
       "op": "spell",
       "args": {
         "profile": "fa-Arab/standard",
-        "form": "کِتابْ+\u200cهاْ+ی",
+        "form": "کِتابْ+\u200cها=ی",
         "layer": "vocalized",
         "expected": "کِتاب\u200cهای"
       },
@@ -1087,7 +1087,7 @@
       "op": "spell",
       "args": {
         "profile": "fa-Arab/standard",
-        "form": "دانِشجوْ+ی",
+        "form": "دانِشجو=ی",
         "expected": "دانشجوی"
       },
       "expected": {
@@ -1133,7 +1133,7 @@
       "op": "spell",
       "args": {
         "profile": "fa-Arab/standard",
-        "form": "دوستْ+انِ",
+        "form": "دوستْ+ان=\u0640ِ",
         "expected": "دوستان"
       },
       "expected": {
@@ -1148,7 +1148,7 @@
       "op": "spell",
       "args": {
         "profile": "fa-Arab/standard",
-        "form": "دوستْ+انِ",
+        "form": "دوستْ+ان=\u0640ِ",
         "layer": "vocalized",
         "expected": "دوستانِ"
       },
@@ -1179,7 +1179,7 @@
       "op": "spell",
       "args": {
         "profile": "fa-Arab/standard",
-        "form": "رَنگْ+ی",
+        "form": "رَنگ=ی",
         "expected": "رنگی"
       },
       "expected": {
@@ -1194,7 +1194,7 @@
       "op": "spell",
       "args": {
         "profile": "fa-Arab/standard",
-        "form": "رَنگْ+ی",
+        "form": "رَنگ=ی",
         "layer": "vocalized",
         "expected": "رَنگی"
       },
@@ -1210,7 +1210,7 @@
       "op": "spell",
       "args": {
         "profile": "fa-Arab/standard",
-        "form": "خانِه\u06df+\u200cای",
+        "form": "خانِه\u06df=\u200cای",
         "expected": "خانه\u200cای"
       },
       "expected": {
@@ -1225,7 +1225,7 @@
       "op": "spell",
       "args": {
         "profile": "fa-Arab/standard",
-        "form": "غَذاْ+یی",
+        "form": "غَذا=یی",
         "expected": "غذایی"
       },
       "expected": {
@@ -1271,7 +1271,7 @@
       "op": "spell",
       "args": {
         "profile": "fa-Arab/standard",
-        "form": "پِدَرَ+م",
+        "form": "پِدَر=\u0640َم",
         "expected": "پدرم"
       },
       "expected": {
@@ -1286,7 +1286,7 @@
       "op": "spell",
       "args": {
         "profile": "fa-Arab/standard",
-        "form": "پِدَرَ+م",
+        "form": "پِدَر=\u0640َم",
         "layer": "vocalized",
         "expected": "پِدَرَم"
       },
@@ -1302,7 +1302,7 @@
       "op": "spell",
       "args": {
         "profile": "fa-Arab/standard",
-        "form": "خانِه\u06df+\u200cاَم",
+        "form": "خانِه\u06df=\u200cاَم",
         "expected": "خانه\u200cام"
       },
       "expected": {
@@ -1317,7 +1317,7 @@
       "op": "spell",
       "args": {
         "profile": "fa-Arab/standard",
-        "form": "آقاْ+یَم",
+        "form": "آقا=یَم",
         "expected": "آقایم"
       },
       "expected": {
@@ -1332,7 +1332,7 @@
       "op": "spell",
       "args": {
         "profile": "fa-Arab/standard",
-        "form": "اُتاقَ+ت",
+        "form": "اُتاق=\u0640َت",
         "expected": "اتاقت"
       },
       "expected": {
@@ -1347,7 +1347,7 @@
       "op": "spell",
       "args": {
         "profile": "fa-Arab/standard",
-        "form": "اُتاقَ+ت",
+        "form": "اُتاق=\u0640َت",
         "layer": "vocalized",
         "expected": "اُتاقَت"
       },
@@ -1363,7 +1363,7 @@
       "op": "spell",
       "args": {
         "profile": "fa-Arab/standard",
-        "form": "خانِه\u06df+\u200cاَت",
+        "form": "خانِه\u06df=\u200cاَت",
         "expected": "خانه\u200cات"
       },
       "expected": {
@@ -1378,7 +1378,7 @@
       "op": "spell",
       "args": {
         "profile": "fa-Arab/standard",
-        "form": "آقاْ+یَت",
+        "form": "آقا=یَت",
         "expected": "آقایت"
       },
       "expected": {
@@ -1387,6 +1387,1206 @@
         "expected": "spelling"
       },
       "note": "fa-Arab/standard: marks and U+06DF dropped. -yat after ā; the course writes none."
+    },
+    {
+      "id": "spell/fa-latn/past/stem/vowel-ending",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "رَفتَ+م",
+        "expected": "raftam"
+      },
+      "expected": {
+        "spelling": "raftam",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/past/stem/vowel-ending."
+    },
+    {
+      "id": "spell/fa-latn/past/stem/other-ending",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "خُوردْ+یم",
+        "expected": "xordim"
+      },
+      "expected": {
+        "spelling": "xordim",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/past/stem/other-ending."
+    },
+    {
+      "id": "spell/fa-latn/past/stem/alone",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "آمَدْ",
+        "expected": "āmad"
+      },
+      "expected": {
+        "spelling": "āmad",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/past/stem/alone."
+    },
+    {
+      "id": "spell/fa-latn/past/stem/negative",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "نَ+کَردَ+م",
+        "expected": "ná-kardam"
+      },
+      "expected": {
+        "spelling": "ná-kardam",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/past/stem/negative."
+    },
+    {
+      "id": "spell/fa-latn/past/stem/copula",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "بودَ+م",
+        "expected": "budam"
+      },
+      "expected": {
+        "spelling": "budam",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/past/stem/copula."
+    },
+    {
+      "id": "spell/fa-latn/past/citation",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "گُذَشت",
+        "expected": "gozašt"
+      },
+      "expected": {
+        "spelling": "gozašt",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/past/citation."
+    },
+    {
+      "id": "spell/fa-latn/present/idan/vowel-ending",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "می\u200c+خَرَ+م",
+        "expected": "mí-xaram"
+      },
+      "expected": {
+        "spelling": "mí-xaram",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/present/idan/vowel-ending."
+    },
+    {
+      "id": "spell/fa-latn/present/idan/other-ending",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "بِ+پیچْ+ید",
+        "expected": "bé-pičid"
+      },
+      "expected": {
+        "spelling": "bé-pičid",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/present/idan/other-ending."
+    },
+    {
+      "id": "spell/fa-latn/present/idan/alone",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "بِ+خَر",
+        "expected": "bé-xar"
+      },
+      "expected": {
+        "spelling": "bé-xar",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/present/idan/alone."
+    },
+    {
+      "id": "spell/fa-latn/present/idan/two-letters",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "می\u200c+خو\u06dfابَ+م",
+        "expected": "mí-xābam"
+      },
+      "expected": {
+        "spelling": "mí-xābam",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/present/idan/two-letters."
+    },
+    {
+      "id": "spell/fa-latn/present/andan/vowel-ending",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "می\u200c+خو\u06dfانَ+م",
+        "expected": "mí-xānam"
+      },
+      "expected": {
+        "spelling": "mí-xānam",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/present/andan/vowel-ending."
+    },
+    {
+      "id": "spell/fa-latn/present/andan/alone",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "بِ+خو\u06dfان",
+        "expected": "bé-xān"
+      },
+      "expected": {
+        "spelling": "bé-xān",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/present/andan/alone."
+    },
+    {
+      "id": "spell/fa-latn/present/listed/kardan",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "می\u200c+کُنَ+م",
+        "expected": "mí-konam"
+      },
+      "expected": {
+        "spelling": "mí-konam",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/present/listed/kardan."
+    },
+    {
+      "id": "spell/fa-latn/present/listed/dashtan",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "دارَ+ند",
+        "expected": "dārand"
+      },
+      "expected": {
+        "spelling": "dārand",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/present/listed/dashtan."
+    },
+    {
+      "id": "spell/fa-latn/present/listed/didan",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "بِ+بینَ+م",
+        "expected": "bé-binam"
+      },
+      "expected": {
+        "spelling": "bé-binam",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/present/listed/didan."
+    },
+    {
+      "id": "spell/fa-latn/present/listed/raftan",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "می\u200c+رَوَ+م",
+        "expected": "mí-ravam"
+      },
+      "expected": {
+        "spelling": "mí-ravam",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/present/listed/raftan."
+    },
+    {
+      "id": "spell/fa-latn/present/glide/vowel-ending",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "می\u200c+آْیَ+م",
+        "expected": "mí-āyam"
+      },
+      "expected": {
+        "spelling": "mí-āyam",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/present/glide/vowel-ending."
+    },
+    {
+      "id": "spell/fa-latn/present/glide/i-ending",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "می\u200c+آْیْ+ی",
+        "expected": "mí-āyi"
+      },
+      "expected": {
+        "spelling": "mí-āyi",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/present/glide/i-ending."
+    },
+    {
+      "id": "spell/fa-latn/present/prefix-y/be",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "بی+ا",
+        "expected": "bí-yā"
+      },
+      "expected": {
+        "spelling": "bí-yā",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/present/prefix-y/be."
+    },
+    {
+      "id": "spell/fa-latn/present/prefix-y/be-glide",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "بی+ایَ+م",
+        "expected": "bí-yāyam"
+      },
+      "expected": {
+        "spelling": "bí-yāyam",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/present/prefix-y/be-glide."
+    },
+    {
+      "id": "spell/fa-latn/past/prefix-y/na",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "نَی+امَدْ",
+        "expected": "ná-yāmad"
+      },
+      "expected": {
+        "spelling": "ná-yāmad",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/past/prefix-y/na."
+    },
+    {
+      "id": "spell/fa-latn/present/mi",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "می\u200c+خُورَ+م",
+        "expected": "mí-xoram"
+      },
+      "expected": {
+        "spelling": "mí-xoram",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/present/mi."
+    },
+    {
+      "id": "spell/fa-latn/present/neg/before-mi",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "نِ+می\u200c+کُنَ+م",
+        "expected": "né-mi-konam"
+      },
+      "expected": {
+        "spelling": "né-mi-konam",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/present/neg/before-mi."
+    },
+    {
+      "id": "spell/fa-latn/present/neg/elsewhere",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "نَ+دارَ+م",
+        "expected": "ná-dāram"
+      },
+      "expected": {
+        "spelling": "ná-dāram",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/present/neg/elsewhere."
+    },
+    {
+      "id": "spell/fa-latn/present/ending/3sg",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "می\u200c+کُنَ+د",
+        "expected": "mí-konad"
+      },
+      "expected": {
+        "spelling": "mí-konad",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/present/ending/3sg."
+    },
+    {
+      "id": "spell/fa-latn/present/ending/2pl",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "می\u200c+خو\u06dfاهْ+ید",
+        "expected": "mí-xāhid"
+      },
+      "expected": {
+        "spelling": "mí-xāhid",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/present/ending/2pl."
+    },
+    {
+      "id": "spell/fa-latn/infinitive",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "کَردَن",
+        "expected": "kardan"
+      },
+      "expected": {
+        "spelling": "kardan",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/infinitive."
+    },
+    {
+      "id": "spell/fa-latn/copula/short",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "اَست",
+        "expected": "ast"
+      },
+      "expected": {
+        "spelling": "ast",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/copula/short."
+    },
+    {
+      "id": "spell/fa-latn/copula/stem-before-ending",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "هَستَ+م",
+        "expected": "hastam"
+      },
+      "expected": {
+        "spelling": "hastam",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/copula/stem-before-ending."
+    },
+    {
+      "id": "spell/fa-latn/copula/st/a",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "اینجاْ+ست",
+        "expected": "injāst"
+      },
+      "expected": {
+        "spelling": "injāst",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/copula/st/a."
+    },
+    {
+      "id": "spell/fa-latn/copula/st/u",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "اوْ+ست",
+        "expected": "ust"
+      },
+      "expected": {
+        "spelling": "ust",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/copula/st/u."
+    },
+    {
+      "id": "spell/fa-latn/copula/st/i",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "ایرانیْ+ست",
+        "expected": "irānist"
+      },
+      "expected": {
+        "spelling": "irānist",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/copula/st/i."
+    },
+    {
+      "id": "spell/fa-latn/copula/listed/long",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "هَست",
+        "expected": "hast"
+      },
+      "expected": {
+        "spelling": "hast",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/copula/listed/long."
+    },
+    {
+      "id": "spell/fa-latn/copula/listed/negative",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "نیست",
+        "expected": "nist"
+      },
+      "expected": {
+        "spelling": "nist",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/copula/listed/negative."
+    },
+    {
+      "id": "spell/fa-latn/copula/listed/negative-ending",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "نیستَ+م",
+        "expected": "nistam"
+      },
+      "expected": {
+        "spelling": "nistam",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/copula/listed/negative-ending."
+    },
+    {
+      "id": "spell/fa-latn/ezafe/consonant",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "کِتاب=\u0640ِ",
+        "expected": "ketāb-e"
+      },
+      "expected": {
+        "spelling": "ketāb-e",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/ezafe/consonant."
+    },
+    {
+      "id": "spell/fa-latn/ezafe/silent-e",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "خانِه\u06df=\u0640ٔ",
+        "expected": "xāne-ye"
+      },
+      "expected": {
+        "spelling": "xāne-ye",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/ezafe/silent-e."
+    },
+    {
+      "id": "spell/fa-latn/ezafe/a",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "غَذا=ی",
+        "expected": "ġazā-ye"
+      },
+      "expected": {
+        "spelling": "ġazā-ye",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/ezafe/a."
+    },
+    {
+      "id": "spell/fa-latn/ezafe/plural",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "کِتابْ+\u200cها=ی",
+        "expected": "ketāb-hā-ye"
+      },
+      "expected": {
+        "spelling": "ketāb-hā-ye",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/ezafe/plural."
+    },
+    {
+      "id": "spell/fa-latn/ezafe/u",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "دانِشجو=ی",
+        "expected": "dānešju-ye"
+      },
+      "expected": {
+        "spelling": "dānešju-ye",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/ezafe/u."
+    },
+    {
+      "id": "spell/fa-latn/plural/ha",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "بَچِّه\u06df+\u200cها",
+        "expected": "bačče-hā"
+      },
+      "expected": {
+        "spelling": "bačče-hā",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/plural/ha."
+    },
+    {
+      "id": "spell/fa-latn/plural/an",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "دوستْ+ان=\u0640ِ",
+        "expected": "dustān-e"
+      },
+      "expected": {
+        "spelling": "dustān-e",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/plural/an."
+    },
+    {
+      "id": "spell/fa-latn/plural/an/a",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "آقاْ+یان",
+        "expected": "āqāiān"
+      },
+      "expected": {
+        "spelling": "āqāiān",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/plural/an/a."
+    },
+    {
+      "id": "spell/fa-latn/indefinite/consonant",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "رَنگ=ی",
+        "expected": "rang-i"
+      },
+      "expected": {
+        "spelling": "rang-i",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/indefinite/consonant."
+    },
+    {
+      "id": "spell/fa-latn/indefinite/silent-e",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "خانِه\u06df=\u200cای",
+        "expected": "xāne-i"
+      },
+      "expected": {
+        "spelling": "xāne-i",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/indefinite/silent-e."
+    },
+    {
+      "id": "spell/fa-latn/indefinite/a",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "غَذا=یی",
+        "expected": "ġazā-yi"
+      },
+      "expected": {
+        "spelling": "ġazā-yi",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/indefinite/a."
+    },
+    {
+      "id": "spell/fa-latn/comparative",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "گِرانْ+\u200cتَر",
+        "expected": "gerān-tar"
+      },
+      "expected": {
+        "spelling": "gerān-tar",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/comparative."
+    },
+    {
+      "id": "spell/fa-latn/possessive/1sg",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "پِدَر=\u0640َم",
+        "expected": "pedar-am"
+      },
+      "expected": {
+        "spelling": "pedar-am",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/possessive/1sg."
+    },
+    {
+      "id": "spell/fa-latn/possessive/1sg/silent-e",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "خانِه\u06df=\u200cاَم",
+        "expected": "xāne-am"
+      },
+      "expected": {
+        "spelling": "xāne-am",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/possessive/1sg/silent-e."
+    },
+    {
+      "id": "spell/fa-latn/possessive/1sg/a",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "آقا=یَم",
+        "expected": "āqā-yam"
+      },
+      "expected": {
+        "spelling": "āqā-yam",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/possessive/1sg/a."
+    },
+    {
+      "id": "spell/fa-latn/possessive/2sg",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "اُتاق=\u0640َت",
+        "expected": "otāq-at"
+      },
+      "expected": {
+        "spelling": "otāq-at",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/possessive/2sg."
+    },
+    {
+      "id": "spell/fa-latn/possessive/2sg/silent-e",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "خانِه\u06df=\u200cاَت",
+        "expected": "xāne-at"
+      },
+      "expected": {
+        "spelling": "xāne-at",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/possessive/2sg/silent-e."
+    },
+    {
+      "id": "spell/fa-latn/possessive/2sg/a",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "آقا=یَت",
+        "expected": "āqā-yat"
+      },
+      "expected": {
+        "spelling": "āqā-yat",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the realisation of realise/fa/possessive/2sg/a."
+    },
+    {
+      "id": "spell/fa-latn/lexeme/bale",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "بَ\u0301لِه\u06df",
+        "expected": "bále"
+      },
+      "expected": {
+        "spelling": "bále",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the acute of a word whose own stress is not final (U+0301 in its form)."
+    },
+    {
+      "id": "spell/fa-latn/lexeme/amma",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "اَ\u0301مّا",
+        "expected": "ámmā"
+      },
+      "expected": {
+        "spelling": "ámmā",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the acute; the shadda doubles."
+    },
+    {
+      "id": "spell/fa-latn/lexeme/lotfan",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "لُ\u0301طفاً",
+        "expected": "lótfan"
+      },
+      "expected": {
+        "spelling": "lótfan",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the tanvin: -an; the acute."
+    },
+    {
+      "id": "spell/fa-latn/lexeme/mamulan",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "مَ\u0301عمولاً",
+        "expected": "máʿmulan"
+      },
+      "expected": {
+        "spelling": "máʿmulan",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: ʿ for ع; the acute."
+    },
+    {
+      "id": "spell/fa-latn/lexeme/kami",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "کَ\u0301می",
+        "expected": "kámi"
+      },
+      "expected": {
+        "spelling": "kámi",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the acute: the indefinite -i of kam is unstressed."
+    },
+    {
+      "id": "spell/fa-latn/lexeme/bebakhshid",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "بِ\u0301بَخشید",
+        "expected": "bébaxšid"
+      },
+      "expected": {
+        "spelling": "bébaxšid",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the acute on a lexicalised be-."
+    },
+    {
+      "id": "spell/fa-latn/lexeme/darya",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "دَرْیا",
+        "expected": "daryā"
+      },
+      "expected": {
+        "spelling": "daryā",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: a sign of no vowel within the stem: ی a consonant (daryā)."
+    },
+    {
+      "id": "spell/fa-latn/lexeme/siyah",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "سیاه",
+        "expected": "siyāh"
+      },
+      "expected": {
+        "spelling": "siyāh",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: i before ā after a consonant takes the glide (siyāh)."
+    },
+    {
+      "id": "spell/fa-latn/lexeme/khiyaban",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "خیابان",
+        "expected": "xiyābān"
+      },
+      "expected": {
+        "spelling": "xiyābān",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the glide (xiyābān)."
+    },
+    {
+      "id": "spell/fa-latn/lexeme/shalvar",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "شَلوار",
+        "expected": "šalvār"
+      },
+      "expected": {
+        "spelling": "šalvār",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: و between a consonant and ā: v (šalvār)."
+    },
+    {
+      "id": "spell/fa-latn/lexeme/khanevade",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "خانِوادِه\u06df",
+        "expected": "xānevāde"
+      },
+      "expected": {
+        "spelling": "xānevāde",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: و after a short vowel: v."
+    },
+    {
+      "id": "spell/fa-latn/lexeme/ruye",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "روی",
+        "expected": "ru-ye"
+      },
+      "expected": {
+        "spelling": "ru-ye",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: روی: ru-ye, its ی the ezafe's glide."
+    },
+    {
+      "id": "spell/fa-latn/lexeme/va",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "و",
+        "expected": "va"
+      },
+      "expected": {
+        "spelling": "va",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: و alone: va."
+    },
+    {
+      "id": "spell/fa-latn/lexeme/kheyli",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "خِیلی",
+        "expected": "xeyli"
+      },
+      "expected": {
+        "spelling": "xeyli",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: ی after a short vowel: ey."
+    },
+    {
+      "id": "spell/fa-latn/lexeme/otobus",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "اُتُوبوس",
+        "expected": "otobus"
+      },
+      "expected": {
+        "spelling": "otobus",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: و after a damma: o; elsewhere u."
+    },
+    {
+      "id": "spell/fa-latn/lexeme/moallem",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "مُعَلِّم",
+        "expected": "moʿallem"
+      },
+      "expected": {
+        "spelling": "moʿallem",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the shadda doubles, its vowel on the second."
+    },
+    {
+      "id": "spell/fa-latn/lexeme/bachche",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "بَچِّه\u06df",
+        "expected": "bačče"
+      },
+      "expected": {
+        "spelling": "bačče",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the shadda; a silent final ه."
+    },
+    {
+      "id": "spell/fa-latn/lexeme/khahar",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "خو\u06dfاهَر",
+        "expected": "xāhar"
+      },
+      "expected": {
+        "spelling": "xāhar",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: the silent و of خوا."
+    },
+    {
+      "id": "spell/fa-latn/lexeme/paeez",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "پاییز",
+        "expected": "pāyiz"
+      },
+      "expected": {
+        "spelling": "pāyiz",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: ی after ā: y, then i."
+    },
+    {
+      "id": "spell/fa-latn/lexeme/dastshui",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "دَستشویی",
+        "expected": "dastšuyi"
+      },
+      "expected": {
+        "spelling": "dastšuyi",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: ی after u: y."
+    },
+    {
+      "id": "spell/fa-latn/lexeme/chay",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "چای",
+        "expected": "čāy"
+      },
+      "expected": {
+        "spelling": "čāy",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: ی after ā at the end: y."
+    },
+    {
+      "id": "spell/fa-latn/lexeme/nowruz",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "نُوروز",
+        "expected": "noruz"
+      },
+      "expected": {
+        "spelling": "noruz",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: damma + و: o."
+    },
+    {
+      "id": "spell/fa-latn/lexeme/hava",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "هَوا",
+        "expected": "havā"
+      },
+      "expected": {
+        "spelling": "havā",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: و after a fatha before ā: v."
+    },
+    {
+      "id": "spell/fa-latn/lexeme/in",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "این",
+        "expected": "in"
+      },
+      "expected": {
+        "spelling": "in",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: an initial ای: i."
+    },
+    {
+      "id": "spell/fa-latn/lexeme/u",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "او",
+        "expected": "u"
+      },
+      "expected": {
+        "spelling": "u",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: an initial او: u."
+    },
+    {
+      "id": "spell/fa-latn/lexeme/esm",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "اِسم",
+        "expected": "esm"
+      },
+      "expected": {
+        "spelling": "esm",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: an initial اِ: e."
+    },
+    {
+      "id": "spell/fa-latn/lexeme/seshanbe",
+      "op": "spell",
+      "args": {
+        "profile": "fa-Latn/transcription",
+        "form": "سِه\u06df\u200cشَنبِه\u06df",
+        "expected": "se-šanbe"
+      },
+      "expected": {
+        "spelling": "se-šanbe",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "fa-Latn/transcription: a half-space: a hyphen."
     }
   ]
 }

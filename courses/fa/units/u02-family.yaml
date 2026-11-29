@@ -21,7 +21,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: این پدرِ من است.
-      tokens: [{surface: این, lexeme: in}, {surface: پدرِ, lexemes: [{lexeme: pedar, surface: پدرِ, base: true}, {lexeme: ezafe, surface: ''}]}, {surface: من, lexeme: man}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}]
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: پدرِ, lexemes: [{lexeme: pedar, surface: پدرِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: pedar-e}}, {surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: این (پدر من است|پدرم است|پدر منه|پدرمه)
   translations:
     en: This is my (father|dad).
@@ -30,7 +30,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: این مادرِ من است.
-      tokens: [{surface: این, lexeme: in}, {surface: مادرِ, lexemes: [{lexeme: madar, surface: مادرِ, base: true}, {lexeme: ezafe, surface: ''}]}, {surface: من, lexeme: man}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}]
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: مادرِ, lexemes: [{lexeme: madar, surface: مادرِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: mādar-e}}, {surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: این (مادر من است|مادرم است|مادر منه|مادرمه)
   translations:
     en: This is my (mother|mom|mum).
@@ -39,7 +39,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: اسمِ مادرِ من مریم است.
-      tokens: [{surface: اسمِ, lexemes: [{lexeme: esm, surface: اسمِ, base: true}, {lexeme: ezafe, surface: ''}]}, {surface: مادرِ, lexemes: [{lexeme: madar, surface: مادرِ, base: true}, {lexeme: ezafe, surface: ''}]}, {surface: من, lexeme: man}, {surface: مریم, lexeme: maryam}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}]
+      tokens: [{surface: اسمِ, lexemes: [{lexeme: esm, surface: اسمِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: esm-e}}, {surface: مادرِ, lexemes: [{lexeme: madar, surface: مادرِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: mādar-e}}, {surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: مریم, lexeme: maryam, readings: {persian-transcription: maryam}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: اسم (مادر من|مادرم) (مریم است|مریمه)
   translations:
     en: |-
@@ -50,7 +50,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: او مادرِ علی است.
-      tokens: [{surface: او, lexeme: u}, {surface: مادرِ, lexemes: [{lexeme: madar, surface: مادرِ, base: true}, {lexeme: ezafe, surface: ''}]}, {surface: علی, lexeme: ali}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}]
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: مادرِ, lexemes: [{lexeme: madar, surface: مادرِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: mādar-e}}, {surface: علی, lexeme: ali, readings: {persian-transcription: ʿali}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: |-
         [او] مادر علی است
         او مادر علیه
@@ -61,7 +61,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: مادرم خوب است.
-      tokens: [{surface: مادرم, lexemes: [{lexeme: madar, surface: مادر, base: true}, {lexeme: poss-1sg, surface: م}]}, {surface: خوب, lexeme: khub}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}]
+      tokens: [{surface: مادرم, lexemes: [{lexeme: madar, surface: مادر, base: true}, {lexeme: poss-1sg, surface: م}], readings: {persian-transcription: mādar-am}}, {surface: خوب, lexeme: khub, readings: {persian-transcription: xub}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: |-
         (مادرم|مادر من) (خوب است|خوبه)
         حال مادرم خوب است
@@ -72,7 +72,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: پدر و مادرم خوب هستند.
-      tokens: [{surface: پدر, lexeme: pedar}, {surface: و, lexeme: va}, {surface: مادرم, lexemes: [{lexeme: madar, surface: مادر, base: true}, {lexeme: poss-1sg, surface: م}]}, {surface: خوب, lexeme: khub}, {surface: هستند, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}]}]
+      tokens: [{surface: پدر, lexeme: pedar, readings: {persian-transcription: pedar}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: مادرم, lexemes: [{lexeme: madar, surface: مادر, base: true}, {lexeme: poss-1sg, surface: م}], readings: {persian-transcription: mādar-am}}, {surface: خوب, lexeme: khub, readings: {persian-transcription: xub}}, {surface: هستند, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hastand}}]
       reverse: |-
         (پدر و مادرم|پدر و مادر من|(پدرم|پدر من) و (مادرم|مادر من)) (خوب هستند|خوبند)
         حال پدر و مادرم خوب است
@@ -86,7 +86,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: این برادرِ من است.
-      tokens: [{surface: این, lexeme: in}, {surface: برادرِ, lexemes: [{lexeme: baradar, surface: برادرِ, base: true}, {lexeme: ezafe, surface: ''}]}, {surface: من, lexeme: man}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}]
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: برادرِ, lexemes: [{lexeme: baradar, surface: برادرِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: barādar-e}}, {surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: این (برادر من است|برادرم است|برادر منه|برادرمه)
   translations:
     en: This is my brother.
@@ -95,7 +95,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: این خواهرم است.
-      tokens: [{surface: این, lexeme: in}, {surface: خواهرم, lexemes: [{lexeme: khahar, surface: خواهر, base: true}, {lexeme: poss-1sg, surface: م}]}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}]
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: خواهرم, lexemes: [{lexeme: khahar, surface: خواهر, base: true}, {lexeme: poss-1sg, surface: م}], readings: {persian-transcription: xāhar-am}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: این (خواهرم است|خواهر من است|خواهرمه|خواهر منه)
   translations:
     en: This is my sister.
@@ -104,7 +104,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: اسمِ برادرم علی است.
-      tokens: [{surface: اسمِ, lexemes: [{lexeme: esm, surface: اسمِ, base: true}, {lexeme: ezafe, surface: ''}]}, {surface: برادرم, lexemes: [{lexeme: baradar, surface: برادر, base: true}, {lexeme: poss-1sg, surface: م}]}, {surface: علی, lexeme: ali}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}]
+      tokens: [{surface: اسمِ, lexemes: [{lexeme: esm, surface: اسمِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: esm-e}}, {surface: برادرم, lexemes: [{lexeme: baradar, surface: برادر, base: true}, {lexeme: poss-1sg, surface: م}], readings: {persian-transcription: barādar-am}}, {surface: علی, lexeme: ali, readings: {persian-transcription: ʿali}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: |-
         اسم (برادرم|برادر من) علی است
         اسم برادرم علیه
@@ -117,7 +117,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: این کتابِ ما است.
-      tokens: [{surface: این, lexeme: in}, {surface: کتابِ, lexemes: [{lexeme: ketab, surface: کتابِ, base: true}, {lexeme: ezafe, surface: ''}]}, {surface: ما, lexeme: ma}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}]
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: کتابِ, lexemes: [{lexeme: ketab, surface: کتابِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: ketāb-e}}, {surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: |-
         این کتاب (ما است|ماست)
         این کتابمان است
@@ -128,7 +128,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: ما خوب هستیم.
-      tokens: [{surface: ما, lexeme: ma}, {surface: خوب, lexeme: khub}, {surface: هستیم, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}]}]
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: خوب, lexeme: khub, readings: {persian-transcription: xub}}, {surface: هستیم, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: hastim}}]
       reverse: |-
         [ما] (خوب هستیم|خوبیم)
         حال ما خوب است
@@ -140,7 +140,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: ما خواهر و برادر هستیم.
-      tokens: [{surface: ما, lexeme: ma}, {surface: خواهر, lexeme: khahar}, {surface: و, lexeme: va}, {surface: برادر, lexeme: baradar}, {surface: هستیم, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}]}]
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: خواهر, lexeme: khahar, readings: {persian-transcription: xāhar}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: برادر, lexeme: baradar, readings: {persian-transcription: barādar}}, {surface: هستیم, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: hastim}}]
       reverse: '[ما] (خواهر و برادر هستیم|برادر و خواهر هستیم|خواهر و برادریم|برادر و خواهریم)'
   translations:
     en: We('re| are) (sister and brother|brother and sister|siblings).
@@ -149,7 +149,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: این کیست؟
-      tokens: [{surface: این, lexeme: in}, {surface: کیست, lexeme: kist}]
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: کیست, lexeme: kist, readings: {persian-transcription: kist}}]
       reverse: این (کیست|کیه)
   translations:
     en: Who('s| is) this?
@@ -158,7 +158,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: این رضا است.
-      tokens: [{surface: این, lexeme: in}, {surface: رضا, lexeme: reza}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}]
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: رضا, lexeme: reza, readings: {persian-transcription: rezā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: این (رضا است|رضاست)
   translations:
     en: This is Reza.
@@ -167,7 +167,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: رضا برادرِ مریم است.
-      tokens: [{surface: رضا, lexeme: reza}, {surface: برادرِ, lexemes: [{lexeme: baradar, surface: برادرِ, base: true}, {lexeme: ezafe, surface: ''}]}, {surface: مریم, lexeme: maryam}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}]
+      tokens: [{surface: رضا, lexeme: reza, readings: {persian-transcription: rezā}}, {surface: برادرِ, lexemes: [{lexeme: baradar, surface: برادرِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: barādar-e}}, {surface: مریم, lexeme: maryam, readings: {persian-transcription: maryam}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: |-
         رضا برادر مریم است
         رضا برادر مریمه
@@ -178,7 +178,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: این سارا است.
-      tokens: [{surface: این, lexeme: in}, {surface: سارا, lexeme: sara}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}]
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: سارا, lexeme: sara, readings: {persian-transcription: sārā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: این (سارا است|ساراست)
   translations:
     en: This is Sara.
@@ -187,7 +187,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: آن کتابِ سارا است.
-      tokens: [{surface: آن, lexeme: an}, {surface: کتابِ, lexemes: [{lexeme: ketab, surface: کتابِ, base: true}, {lexeme: ezafe, surface: ''}]}, {surface: سارا, lexeme: sara}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}]
+      tokens: [{surface: آن, lexeme: an, readings: {persian-transcription: ān}}, {surface: کتابِ, lexemes: [{lexeme: ketab, surface: کتابِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: ketāb-e}}, {surface: سارا, lexeme: sara, readings: {persian-transcription: sārā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: آن کتاب (سارا است|ساراست)
   translations:
     en: That('s| is) Sara's book.
@@ -196,7 +196,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: او کیست؟
-      tokens: [{surface: او, lexeme: u}, {surface: کیست, lexeme: kist}]
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: کیست, lexeme: kist, readings: {persian-transcription: kist}}]
       reverse: او (کیست|کیه)
   translations:
     en: Who('s| is) (she|he)?
@@ -205,7 +205,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: رضا دوستِ من است.
-      tokens: [{surface: رضا, lexeme: reza}, {surface: دوستِ, lexemes: [{lexeme: doost, surface: دوستِ, base: true}, {lexeme: ezafe, surface: ''}]}, {surface: من, lexeme: man}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}]
+      tokens: [{surface: رضا, lexeme: reza, readings: {persian-transcription: rezā}}, {surface: دوستِ, lexemes: [{lexeme: doost, surface: دوستِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: dust-e}}, {surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: رضا (دوست من است|دوستم است|دوست منه|دوستمه)
   translations:
     en: |-
@@ -216,7 +216,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: سارا هم دوستِ من است.
-      tokens: [{surface: سارا, lexeme: sara}, {surface: هم, lexeme: ham}, {surface: دوستِ, lexemes: [{lexeme: doost, surface: دوستِ, base: true}, {lexeme: ezafe, surface: ''}]}, {surface: من, lexeme: man}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}]
+      tokens: [{surface: سارا, lexeme: sara, readings: {persian-transcription: sārā}}, {surface: هم, lexeme: ham, readings: {persian-transcription: ham}}, {surface: دوستِ, lexemes: [{lexeme: doost, surface: دوستِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: dust-e}}, {surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: سارا هم (دوست من است|دوستم است|دوست منه|دوستمه)
   translations:
     en: Sara( is|'s) (also my friend|my friend too|my friend as well|also a friend of mine|a friend of mine too).
@@ -225,7 +225,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: این کتابِ من نیست.
-      tokens: [{surface: این, lexeme: in}, {surface: کتابِ, lexemes: [{lexeme: ketab, surface: کتابِ, base: true}, {lexeme: ezafe, surface: ''}]}, {surface: من, lexeme: man}, {surface: نیست, lexemes: [{lexeme: neg}, {lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}]
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: کتابِ, lexemes: [{lexeme: ketab, surface: کتابِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: ketāb-e}}, {surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: نیست, lexemes: [{lexeme: neg}, {lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: nist}}]
       reverse: این (کتاب من|کتابم) نیست
   translations:
     en: This (isn't|is not) my book.
@@ -236,7 +236,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: حالِ شما خوب است؟
-      tokens: [{surface: حالِ, lexemes: [{lexeme: hal, surface: حالِ, base: true}, {lexeme: ezafe, surface: ''}]}, {surface: شما, lexeme: shoma}, {surface: خوب, lexeme: khub}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}]
+      tokens: [{surface: حالِ, lexemes: [{lexeme: hal, surface: حالِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: hāl-e}}, {surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: خوب, lexeme: khub, readings: {persian-transcription: xub}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: |-
         حال شما (خوب است|خوبه)
         (حالتان|حال تو|حالت) (خوب است|خوبه)
@@ -254,7 +254,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: حالِ شما چطور است؟
-      tokens: [{surface: حالِ, lexemes: [{lexeme: hal, surface: حالِ, base: true}, {lexeme: ezafe, surface: ''}]}, {surface: شما, lexeme: shoma}, {surface: چطور, lexeme: chetor}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}]
+      tokens: [{surface: حالِ, lexemes: [{lexeme: hal, surface: حالِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: hāl-e}}, {surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: چطور, lexeme: chetor, readings: {persian-transcription: četor}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: |-
         حال شما (چطور است|چطوره)
         (حالتان|حال تو|حالت) (چطور است|چطوره)
@@ -271,7 +271,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: رضا و سارا دوستانِ ما هستند.
-      tokens: [{surface: رضا, lexeme: reza}, {surface: و, lexeme: va}, {surface: سارا, lexeme: sara}, {surface: دوستانِ, lexemes: [{lexeme: doost, surface: دوست, base: true}, {lexeme: pl-an, surface: انِ}, {lexeme: ezafe, surface: ''}]}, {surface: ما, lexeme: ma}, {surface: هستند, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}]}]
+      tokens: [{surface: رضا, lexeme: reza, readings: {persian-transcription: rezā}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: سارا, lexeme: sara, readings: {persian-transcription: sārā}}, {surface: دوستانِ, lexemes: [{lexeme: doost, surface: دوست, base: true}, {lexeme: pl-an, surface: انِ}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: dustān-e}}, {surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: هستند, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hastand}}]
       reverse: "رضا و سارا (دوستان|دوست\u200cهای) ما هستند\nرضا و سارا دوستانمان هستند\nرضا و سارا دوست\u200cهایمان هستند"
   translations:
     en: |-
@@ -282,7 +282,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: این پسرِ من است.
-      tokens: [{surface: این, lexeme: in}, {surface: پسرِ, lexemes: [{lexeme: pesar, surface: پسرِ, base: true}, {lexeme: ezafe, surface: ''}]}, {surface: من, lexeme: man}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}]
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: پسرِ, lexemes: [{lexeme: pesar, surface: پسرِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: pesar-e}}, {surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: این (پسر من است|پسرم است|پسر منه|پسرمه)
   translations:
     en: This is my (son|boy).
@@ -291,7 +291,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: آن دختر کیست؟
-      tokens: [{surface: آن, lexeme: an}, {surface: دختر, lexeme: dokhtar}, {surface: کیست, lexeme: kist}]
+      tokens: [{surface: آن, lexeme: an, readings: {persian-transcription: ān}}, {surface: دختر, lexeme: dokhtar, readings: {persian-transcription: doxtar}}, {surface: کیست, lexeme: kist, readings: {persian-transcription: kist}}]
       reverse: آن دختر (کیست|کیه)
   translations:
     en: Who('s| is) that girl?
@@ -300,7 +300,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: او دخترِ سارا است.
-      tokens: [{surface: او, lexeme: u}, {surface: دخترِ, lexemes: [{lexeme: dokhtar, surface: دخترِ, base: true}, {lexeme: ezafe, surface: ''}]}, {surface: سارا, lexeme: sara}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}]
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: دخترِ, lexemes: [{lexeme: dokhtar, surface: دخترِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: doxtar-e}}, {surface: سارا, lexeme: sara, readings: {persian-transcription: sārā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: '[او] دختر (سارا است|ساراست)'
   translations:
     en: She('s| is) Sara's daughter.
@@ -309,7 +309,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "بچه\u200cها خوب هستند."
-      tokens: [{surface: "بچه\u200cها", lexemes: [{lexeme: bachche, surface: "بچه\u200c", base: true}, {lexeme: pl, surface: ها}]}, {surface: خوب, lexeme: khub}, {surface: هستند, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}]}]
+      tokens: [{surface: "بچه\u200cها", lexemes: [{lexeme: bachche, surface: "بچه\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: bačče-hā}}, {surface: خوب, lexeme: khub, readings: {persian-transcription: xub}}, {surface: هستند, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hastand}}]
       reverse: "بچه\u200cها (خوب هستند|خوبند)\nحال بچه\u200cها خوب است"
   translations:
     en: The (children|kids) are (well|fine|good|OK|okay|all right).
@@ -318,7 +318,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: این خانوادهٔ من است.
-      tokens: [{surface: این, lexeme: in}, {surface: خانوادهٔ, lexemes: [{lexeme: khanevade, surface: خانوادهٔ, base: true}, {lexeme: ezafe, surface: ''}]}, {surface: من, lexeme: man}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}]
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: خانوادهٔ, lexemes: [{lexeme: khanevade, surface: خانوادهٔ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: xānevāde-ye}}, {surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: "این خانواد(هٔ|ه\u200cی|ه) من است\nاین خانواده\u200cام است\nاین خانواده\u200cی منه"
   translations:
     en: This is my family.
@@ -329,7 +329,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: خانوادهٔ شما خوب هستند؟
-      tokens: [{surface: خانوادهٔ, lexemes: [{lexeme: khanevade, surface: خانوادهٔ, base: true}, {lexeme: ezafe, surface: ''}]}, {surface: شما, lexeme: shoma}, {surface: خوب, lexeme: khub}, {surface: هستند, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}]}]
+      tokens: [{surface: خانوادهٔ, lexemes: [{lexeme: khanevade, surface: خانوادهٔ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: xānevāde-ye}}, {surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: خوب, lexeme: khub, readings: {persian-transcription: xub}}, {surface: هستند, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hastand}}]
       reverse: "خانواد(هٔ|ه\u200cی|ه) (شما|تو) (خوب هستند|خوبند|خوب است|خوبه)\n(خانواده\u200cتان|خانواده\u200cات) (خوب هستند|خوبند|خوب است|خوبه)\nآیا خانواده شما خوب هستند\nحال خانواده\u200cتان خوب است"
   translations:
     en: |-
@@ -340,7 +340,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: من دانشجو هستم.
-      tokens: [{surface: من, lexeme: man}, {surface: دانشجو, lexeme: daneshju}, {surface: هستم, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}]}]
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: دانشجو, lexeme: daneshju, readings: {persian-transcription: dānešju}}, {surface: هستم, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: hastam}}]
       reverse: '[من] (دانشجو هستم|دانشجویم)'
   translations:
     en: |-
@@ -351,7 +351,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: مادرم معلم است.
-      tokens: [{surface: مادرم, lexemes: [{lexeme: madar, surface: مادر, base: true}, {lexeme: poss-1sg, surface: م}]}, {surface: معلم, lexeme: moallem}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}]
+      tokens: [{surface: مادرم, lexemes: [{lexeme: madar, surface: مادر, base: true}, {lexeme: poss-1sg, surface: م}], readings: {persian-transcription: mādar-am}}, {surface: معلم, lexeme: moallem, readings: {persian-transcription: moʿallem}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: (مادرم|مادر من) (معلم است|معلمه)
   translations:
     en: My (mother|mom|mum) is a teacher.
@@ -360,7 +360,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: پدرِ سارا پزشک است.
-      tokens: [{surface: پدرِ, lexemes: [{lexeme: pedar, surface: پدرِ, base: true}, {lexeme: ezafe, surface: ''}]}, {surface: سارا, lexeme: sara}, {surface: پزشک, lexeme: pezeshk}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}]
+      tokens: [{surface: پدرِ, lexemes: [{lexeme: pedar, surface: پدرِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: pedar-e}}, {surface: سارا, lexeme: sara, readings: {persian-transcription: sārā}}, {surface: پزشک, lexeme: pezeshk, readings: {persian-transcription: pezešk}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: |-
         پدر سارا (پزشک|دکتر) است
         پدر سارا پزشکه
@@ -373,7 +373,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: شما هم دانشجو هستید؟
-      tokens: [{surface: شما, lexeme: shoma}, {surface: هم, lexeme: ham}, {surface: دانشجو, lexeme: daneshju}, {surface: هستید, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}]}]
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: هم, lexeme: ham, readings: {persian-transcription: ham}}, {surface: دانشجو, lexeme: daneshju, readings: {persian-transcription: dānešju}}, {surface: هستید, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: hastid}}]
       reverse: |-
         [شما] هم (دانشجو هستید|دانشجویید)
         [تو] هم (دانشجو هستی|دانشجویی)
@@ -387,7 +387,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: این آقا پزشک است.
-      tokens: [{surface: این, lexeme: in}, {surface: آقا, lexeme: agha}, {surface: پزشک, lexeme: pezeshk}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}]
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: آقا, lexeme: agha, readings: {persian-transcription: āqā}}, {surface: پزشک, lexeme: pezeshk, readings: {persian-transcription: pezešk}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: |-
         این آقا (پزشک|دکتر) است
         این آقا پزشکه
@@ -398,7 +398,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: آن خانم معلم است.
-      tokens: [{surface: آن, lexeme: an}, {surface: خانم, lexeme: khanom}, {surface: معلم, lexeme: moallem}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}]
+      tokens: [{surface: آن, lexeme: an, readings: {persian-transcription: ān}}, {surface: خانم, lexeme: khanom, readings: {persian-transcription: xānom}}, {surface: معلم, lexeme: moallem, readings: {persian-transcription: moʿallem}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: آن خانم (معلم است|معلمه)
   translations:
     en: That (lady|woman) is a teacher.
@@ -407,7 +407,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: معلمِ ما خیلی مهربان است.
-      tokens: [{surface: معلمِ, lexemes: [{lexeme: moallem, surface: معلمِ, base: true}, {lexeme: ezafe, surface: ''}]}, {surface: ما, lexeme: ma}, {surface: خیلی, lexeme: kheyli}, {surface: مهربان, lexeme: mehraban}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}]
+      tokens: [{surface: معلمِ, lexemes: [{lexeme: moallem, surface: معلمِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: moʿallem-e}}, {surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: خیلی, lexeme: kheyli, readings: {persian-transcription: xeyli}}, {surface: مهربان, lexeme: mehraban, readings: {persian-transcription: mehrabān}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: |-
         معلم ما خیلی مهربان است
         معلممان خیلی مهربان است
@@ -435,7 +435,7 @@ stories:
       forms:
         fa-Arab/standard:
           text: سلام سارا! این خانوادهٔ من است.
-          tokens: [{surface: سلام, lexeme: salam}, {surface: سارا, lexeme: sara}, {surface: این, lexeme: in}, {surface: خانوادهٔ, lexemes: [{lexeme: khanevade, surface: خانوادهٔ, base: true}, {lexeme: ezafe, surface: ''}]}, {surface: من, lexeme: man}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}]
+          tokens: [{surface: سلام, lexeme: salam, readings: {persian-transcription: salām}}, {surface: سارا, lexeme: sara, readings: {persian-transcription: sārā}}, {surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: خانوادهٔ, lexemes: [{lexeme: khanevade, surface: خانوادهٔ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: xānevāde-ye}}, {surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       translations:
         en: Hi Sara! This is my family.
   - line:
@@ -443,7 +443,7 @@ stories:
       forms:
         fa-Arab/standard:
           text: سلام! این کیست؟
-          tokens: [{surface: سلام, lexeme: salam}, {surface: این, lexeme: in}, {surface: کیست, lexeme: kist}]
+          tokens: [{surface: سلام, lexeme: salam, readings: {persian-transcription: salām}}, {surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: کیست, lexeme: kist, readings: {persian-transcription: kist}}]
       translations:
         en: Hi! Who's this?
   - line:
@@ -451,7 +451,7 @@ stories:
       forms:
         fa-Arab/standard:
           text: این پدرم است. او پزشک است.
-          tokens: [{surface: این, lexeme: in}, {surface: پدرم, lexemes: [{lexeme: pedar, surface: پدر, base: true}, {lexeme: poss-1sg, surface: م}]}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}, {surface: او, lexeme: u}, {surface: پزشک, lexeme: pezeshk}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}]
+          tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: پدرم, lexemes: [{lexeme: pedar, surface: پدر, base: true}, {lexeme: poss-1sg, surface: م}], readings: {persian-transcription: pedar-am}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}, {surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: پزشک, lexeme: pezeshk, readings: {persian-transcription: pezešk}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       translations:
         en: This is my father. He's a doctor.
   - line:
@@ -459,7 +459,7 @@ stories:
       forms:
         fa-Arab/standard:
           text: و این مادرِ تو است؟
-          tokens: [{surface: و, lexeme: va}, {surface: این, lexeme: in}, {surface: مادرِ, lexemes: [{lexeme: madar, surface: مادرِ, base: true}, {lexeme: ezafe, surface: ''}]}, {surface: تو, lexeme: to}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}]
+          tokens: [{surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: مادرِ, lexemes: [{lexeme: madar, surface: مادرِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: mādar-e}}, {surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       translations:
         en: And is this your mother?
   - line:
@@ -467,7 +467,7 @@ stories:
       forms:
         fa-Arab/standard:
           text: بله. مادرم معلم است. او خیلی مهربان است.
-          tokens: [{surface: بله, lexeme: bale}, {surface: مادرم, lexemes: [{lexeme: madar, surface: مادر, base: true}, {lexeme: poss-1sg, surface: م}]}, {surface: معلم, lexeme: moallem}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}, {surface: او, lexeme: u}, {surface: خیلی, lexeme: kheyli}, {surface: مهربان, lexeme: mehraban}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}]
+          tokens: [{surface: بله, lexeme: bale, readings: {persian-transcription: bále}}, {surface: مادرم, lexemes: [{lexeme: madar, surface: مادر, base: true}, {lexeme: poss-1sg, surface: م}], readings: {persian-transcription: mādar-am}}, {surface: معلم, lexeme: moallem, readings: {persian-transcription: moʿallem}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}, {surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: خیلی, lexeme: kheyli, readings: {persian-transcription: xeyli}}, {surface: مهربان, lexeme: mehraban, readings: {persian-transcription: mehrabān}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       translations:
         en: Yes. My mother is a teacher. She's very kind.
   - choose:
@@ -483,7 +483,7 @@ stories:
       forms:
         fa-Arab/standard:
           text: آن پسر کیست؟
-          tokens: [{surface: آن, lexeme: an}, {surface: پسر, lexeme: pesar}, {surface: کیست, lexeme: kist}]
+          tokens: [{surface: آن, lexeme: an, readings: {persian-transcription: ān}}, {surface: پسر, lexeme: pesar, readings: {persian-transcription: pesar}}, {surface: کیست, lexeme: kist, readings: {persian-transcription: kist}}]
       translations:
         en: Who's that boy?
   - line:
@@ -496,7 +496,7 @@ stories:
       forms:
         fa-Arab/standard:
           text: او برادرِ من است. اسمِ او رضا است.
-          tokens: [{surface: او, lexeme: u}, {surface: برادرِ, lexemes: [{lexeme: baradar, surface: برادرِ, base: true}, {lexeme: ezafe, surface: ''}]}, {surface: من, lexeme: man}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}, {surface: اسمِ, lexemes: [{lexeme: esm, surface: اسمِ, base: true}, {lexeme: ezafe, surface: ''}]}, {surface: او, lexeme: u}, {surface: رضا, lexeme: reza}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}]
+          tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: برادرِ, lexemes: [{lexeme: baradar, surface: برادرِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: barādar-e}}, {surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}, {surface: اسمِ, lexemes: [{lexeme: esm, surface: اسمِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: esm-e}}, {surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: رضا, lexeme: reza, readings: {persian-transcription: rezā}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       translations:
         en: He's my brother. His name is Reza.
   - line:
@@ -504,7 +504,7 @@ stories:
       forms:
         fa-Arab/standard:
           text: رضا هم پزشک است؟
-          tokens: [{surface: رضا, lexeme: reza}, {surface: هم, lexeme: ham}, {surface: پزشک, lexeme: pezeshk}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}]
+          tokens: [{surface: رضا, lexeme: reza, readings: {persian-transcription: rezā}}, {surface: هم, lexeme: ham, readings: {persian-transcription: ham}}, {surface: پزشک, lexeme: pezeshk, readings: {persian-transcription: pezešk}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       translations:
         en: Is Reza a doctor too?
   - line:
@@ -512,7 +512,7 @@ stories:
       forms:
         fa-Arab/standard:
           text: نه، او پزشک نیست. رضا دانشجو است.
-          tokens: [{surface: نه, lexeme: na, vocalized: نَه}, {surface: او, lexeme: u}, {surface: پزشک, lexeme: pezeshk}, {surface: نیست, lexemes: [{lexeme: neg}, {lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}, {surface: رضا, lexeme: reza}, {surface: دانشجو, lexeme: daneshju}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}]
+          tokens: [{surface: نه, lexeme: na, vocalized: نَه, readings: {persian-transcription: na}}, {surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: پزشک, lexeme: pezeshk, readings: {persian-transcription: pezešk}}, {surface: نیست, lexemes: [{lexeme: neg}, {lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: nist}}, {surface: رضا, lexeme: reza, readings: {persian-transcription: rezā}}, {surface: دانشجو, lexeme: daneshju, readings: {persian-transcription: dānešju}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       translations:
         en: No, he isn't a doctor. Reza is a student.
   - choose:
@@ -529,7 +529,7 @@ stories:
       forms:
         fa-Arab/standard:
           text: خانوادهٔ تو خیلی مهربان است!
-          tokens: [{surface: خانوادهٔ, lexemes: [{lexeme: khanevade, surface: خانوادهٔ, base: true}, {lexeme: ezafe, surface: ''}]}, {surface: تو, lexeme: to}, {surface: خیلی, lexeme: kheyli}, {surface: مهربان, lexeme: mehraban}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}]}]
+          tokens: [{surface: خانوادهٔ, lexemes: [{lexeme: khanevade, surface: خانوادهٔ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: xānevāde-ye}}, {surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: خیلی, lexeme: kheyli, readings: {persian-transcription: xeyli}}, {surface: مهربان, lexeme: mehraban, readings: {persian-transcription: mehrabān}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       translations:
         en: Your family is very kind!
   - line:
@@ -537,6 +537,6 @@ stories:
       forms:
         fa-Arab/standard:
           text: ممنون، سارا!
-          tokens: [{surface: ممنون, lexeme: mamnun}, {surface: سارا, lexeme: sara}]
+          tokens: [{surface: ممنون, lexeme: mamnun, readings: {persian-transcription: mamnun}}, {surface: سارا, lexeme: sara, readings: {persian-transcription: sārā}}]
       translations:
         en: Thanks, Sara!

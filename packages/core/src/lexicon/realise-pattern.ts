@@ -15,17 +15,23 @@ const FORMAT = /^\p{Cf}$/u;
 /** A modifier letter (the Arabic tatweel): an affix's first unit that carries its vowel to the letter it joins. */
 const CARRIER = /^\p{Lm}$/u;
 
-/** One unit of a lexical form: a letter (or a format character) with the marks on it, or a boundary. */
-export type Unit = { readonly kind: "letter"; readonly base: string; readonly marks: readonly string[] } | { readonly kind: "boundary" };
+/**
+ * One unit of a lexical form: a letter (or a format character) with the marks on it, or a boundary: `+` where an affix
+ * joins, `=` where a clitic does (a lexeme's `clitic`, the Leipzig Glossing Rules' sign).
+ */
+export type Unit = { readonly kind: "letter"; readonly base: string; readonly marks: readonly string[] } | { readonly kind: "boundary"; readonly clitic?: true };
 
 export const BOUNDARY: Unit = { kind: "boundary" };
+
+/** Where a clitic joins its host (`=`): a boundary every pattern's `+` names too. */
+export const CLITIC_BOUNDARY: Unit = { kind: "boundary", clitic: true };
 
 /** A set of marks as one comparable key: its code points, sorted. */
 export const markKey = (marks: Iterable<string>): string => [...marks].sort().join("");
 
 const letter = (base: string, marks: Iterable<string>): Unit => ({ kind: "letter", base, marks: [...marks].sort() });
 
-/** A lexical form's units: each grapheme cluster split into its letter and its marks, `+` a boundary. */
+/** A lexical form's units: each grapheme cluster split into its letter and its marks, `+` a boundary, `=` a clitic's. */
 export const unitsOf = (form: string): readonly Unit[] => {
   const out: Unit[] = [];
   for (const cluster of graphemes(form.normalize("NFC"))) {
@@ -38,9 +44,9 @@ export const unitsOf = (form: string): readonly Unit[] => {
     };
     // Within one cluster, by code point: only to tell its letter from its marks.
     for (const c of cluster) {
-      if (c === "+") {
+      if (c === "+" || c === "=") {
         flush();
-        out.push(BOUNDARY);
+        out.push(c === "=" ? CLITIC_BOUNDARY : BOUNDARY);
       } else if (MARK.test(c)) marks.push(c);
       else if (FORMAT.test(c)) {
         flush();
@@ -56,7 +62,7 @@ export const unitsOf = (form: string): readonly Unit[] => {
 };
 
 /** Units written out again, NFC. */
-export const textOf = (units: readonly Unit[]): string => units.map((u) => (u.kind === "boundary" ? "+" : u.base + u.marks.join(""))).join("").normalize("NFC");
+export const textOf = (units: readonly Unit[]): string => units.map((u) => (u.kind === "boundary" ? (u.clitic === true ? "=" : "+") : u.base + u.marks.join(""))).join("").normalize("NFC");
 
 export const isCarrier = (u: Unit | undefined): boolean => u !== undefined && u.kind === "letter" && CARRIER.test(u.base);
 

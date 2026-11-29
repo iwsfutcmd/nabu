@@ -492,6 +492,11 @@ def compile_form(
             guessed = analyzer.reading(scheme, t["surface"]) if analyzer is not None else None
             if pinned is None:
                 if guessed is None:
+                    # A scheme whose readings are spelled from the forms (fa's transcription): a
+                    # token the rules give a form must pin one, checked with the forms
+                    # (`_token_forms`); a drill, or a word with no form, has none.
+                    if _spelled_latin(ctx, scheme) is not None:
+                        continue
                     diags.report("enrich.missing-reading", f"no {scheme} for {t['surface']!r}", loc)
                     continue
                 t.setdefault("readings", {})[scheme] = guessed
@@ -685,6 +690,10 @@ def mark_vowels(
                 part["surface"] = piece
         t["_written"] = surface
         t["surface"] = marked
+        # A reading over the whole word (`ruby: word`: fa's transcription) stands over it marked.
+        for segments in cast(dict[str, list[dict[str, str]]], t.get("ruby") or {}).values():
+            if len(segments) == 1 and segments[0]["base"] == surface:
+                segments[0]["base"] = marked
 
 
 def marked(ctx: Ctx, orth: str, text: dict[str, Any], lexeme: str | None) -> dict[str, Any]:
@@ -1330,6 +1339,30 @@ def _token_forms(
             f"{form or 'nothing'}: {gave}",
             Loc(site.file, site.line),
         )
+    # A token the rules give a form, in an orthography showing a scheme whose readings are spelled
+    # from forms: its reading pinned (`nabu readings` writes them).
+    spelled: dict[str, list[tuple[str, str]]] = {}
+    for orth in {c.site.orth for c in report.checks}:
+        profile = ctx.profiles.get(orth)
+        spelled[orth] = [
+            (str(a.scheme), latin)
+            for a in (profile.annotations or [] if profile is not None else [])
+            if a.kind == "reading"
+            and a.scheme is not None
+            and (latin := _spelled_latin(ctx, str(a.scheme))) is not None
+        ]
+    for c in report.checks:
+        if c.verdict == "unaccounted" or (c.variant or c.form) is None:
+            continue
+        pinned = {latin for latin, _ in c.site.readings}
+        for scheme, latin in spelled.get(c.site.orth, []):
+            if latin not in pinned:
+                ctx.diags.report(
+                    "enrich.missing-reading",
+                    f"no {scheme} for {c.site.surface!r} ({c.site.item}): run `nabu readings "
+                    f"<course> --scheme {scheme}`",
+                    Loc(c.site.file, c.site.line),
+                )
     for c in report.checks:
         if c.verdict == "unaccounted":
             continue

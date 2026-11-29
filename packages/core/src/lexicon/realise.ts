@@ -17,6 +17,7 @@ import { graphemes } from "../text/graphemes.ts";
 import {
   applyRewrite,
   BOUNDARY,
+  CLITIC_BOUNDARY,
   checkRewrite,
   compileNotation,
   compilePattern,
@@ -539,11 +540,13 @@ const isLength = (lang: CompiledLanguage, units: readonly Unit[], k: number): bo
  * the letter it joins in place of its vowel (a stem that begins with one, on the prefix's last
  * letter). Where a suffix follows, a letter left bare before it gets the sign of no vowel (the
  * notation leaves only a word's last consonant bare), unless it is a length letter; a prefix's own
- * letters are left as they are, for the rewrite rules to give their vowel.
+ * letters are left as they are, for the rewrite rules to give their vowel. A clitic (`clitic`) is
+ * set beside its host at a clitic boundary (`=`), each piece as it is: a carrier stays the clitic's.
  */
-const join = (lang: CompiledLanguage, left: readonly Unit[], right: readonly Unit[], side: "prefix" | "suffix"): readonly Unit[] => {
+const join = (lang: CompiledLanguage, left: readonly Unit[], right: readonly Unit[], side: "prefix" | "suffix", clitic = false): readonly Unit[] => {
   if (left.length === 0) return right;
   if (right.length === 0) return left;
+  if (clitic) return [...left, CLITIC_BOUNDARY, ...right];
   const out = [...left];
   let rest = right;
   const last = out.length - 1;
@@ -1262,9 +1265,11 @@ export const realiseToken = (lang: CompiledLanguage, written: readonly WrittenLe
     if (f === undefined) return err({ kind: "form", lexeme: (lexemes[k] as Lexeme).id });
     initial.push(unitsOf(f));
   }
+  /** Whether the lexeme at place k is a clitic: its join to its neighbour toward the base is `=`. */
+  const clitic = (k: number): boolean => lexemes[k]?.clitic === true;
   const joinedIn = (pieces: readonly (readonly Unit[])[], from: number, to: number): readonly Unit[] => {
     let units: readonly Unit[] = [];
-    for (let k = from; k < to; k++) units = units.length === 0 ? (pieces[k] as readonly Unit[]) : join(lang, units, pieces[k] as readonly Unit[], k <= baseAt ? "prefix" : "suffix");
+    for (let k = from; k < to; k++) units = units.length === 0 ? (pieces[k] as readonly Unit[]) : join(lang, units, pieces[k] as readonly Unit[], k <= baseAt ? "prefix" : "suffix", k <= baseAt ? clitic(k - 1) : clitic(k));
     return units;
   };
   const baseLexeme = lexemes[baseAt] as Lexeme;
@@ -1311,8 +1316,8 @@ export const realiseToken = (lang: CompiledLanguage, written: readonly WrittenLe
   // Joined: the base and what follows it, then each lexeme before it, nearest first; then the rewrites.
   const assemble = (pieces: readonly (readonly Unit[])[]): readonly Unit[] => {
     let units = pieces[baseAt] as readonly Unit[];
-    for (let k = baseAt + 1; k < written.length; k++) units = join(lang, units, pieces[k] as readonly Unit[], "suffix");
-    for (let k = baseAt - 1; k >= 0; k--) units = join(lang, pieces[k] as readonly Unit[], units, "prefix");
+    for (let k = baseAt + 1; k < written.length; k++) units = join(lang, units, pieces[k] as readonly Unit[], "suffix", clitic(k));
+    for (let k = baseAt - 1; k >= 0; k--) units = join(lang, pieces[k] as readonly Unit[], units, "prefix", clitic(k));
     return units;
   };
   const finish = (units: readonly Unit[]): { readonly units: readonly Unit[]; readonly steps: readonly Step[] } => {

@@ -754,6 +754,16 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   grapheme's chg-Latn/schluessel form (the scheme's `latin`, ADR 0133; that profile is the track's Latin side, not a
   course orthography); no verb stems (their hyphen).
 
+## Persian notes (see docs/adr/0160)
+- fa shows a Latin transcription as ruby (scheme `persian-transcription`, off until chosen): spelled from the lexical
+  forms by profiles/fa-Latn.transcription.yaml, never typed or graded. Its readings are pinned on every token by
+  `cd pipeline && uv run nabu readings ../courses/fa --scheme persian-transcription`: after changing a fa sentence, a
+  lexeme's form or a rule, run it (the compiler's `enrich.missing-reading` and `form.reading` say when), never by hand.
+- A clitic is a lexeme marked `clitic` (fa: the ezafe, the indefinite -i, the possessives): the realiser joins it `=`
+  and keeps its form apart (no carrier merged into the host). The transcription hyphenates it and stresses the word
+  before it. A word whose own stress is not final carries U+0301 on that vowel in its form (bále); a ی or و the
+  transcription would misread has a sign of no vowel before it in the form (دَرْیا). All REVIEW.
+
 ## Slovak notes (see docs/adr/0155)
 - courses/sk is standard Slovak for English speakers, A1 to early B1 in twenty units: forms from Mistrík (1988), the
   order from Krížom-krážom A1 (2009) and Naughton (2012); notes in `nabu/notes/sk/`; the brief is courses/sk/README.md.
