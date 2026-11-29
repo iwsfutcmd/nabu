@@ -6,7 +6,7 @@
 import { describe, expect, it } from "vitest";
 import type { LearnerEvent } from "@nabu/schema";
 import { learnedWords, replay, wordCounts } from "../src/learner/index.ts";
-import { allLexemes, allSentences, lessonNodes } from "../src/lesson/index.ts";
+import { allLexemes, allSentences, lessonNodes, onTrack } from "../src/lesson/index.ts";
 import { loadCourse } from "./learner-fixtures.ts";
 import { simulate } from "./simulator.ts";
 
@@ -23,13 +23,13 @@ const SIMULATION_TIMEOUT_MS = 300_000;
 const MORE_LEARNERS = [100, 200];
 
 /** A learner's month on the path, with its log. */
-const month = (course: string, orthography: string | undefined, seed: number, ability: number): { readonly r: ReturnType<typeof simulate>; readonly log: LearnerEvent[] } => {
+const month = (course: string, orthography: string | undefined, seed: number, ability: number, track?: string): { readonly r: ReturnType<typeof simulate>; readonly log: LearnerEvent[] } => {
   const log: LearnerEvent[] = [];
-  return { r: simulate(course, orthography, seed, ability, (e) => log.push(e)), log };
+  return { r: simulate(course, orthography, seed, ability, (e) => log.push(e), track === undefined ? {} : { track }), log };
 };
 
 describe("planner: 30 simulated days", () => {
-  const RUNS: readonly (readonly [string, string | undefined, number, number])[] = [
+  const RUNS: readonly (readonly [string, string | undefined, number, number, string?])[] = [
     ["fa", undefined, 1, 1.0],
     ["fa", undefined, 2, 1.6],
     ["yue", undefined, 3, 1.3],
@@ -64,9 +64,13 @@ describe("planner: 30 simulated days", () => {
     // South Tyrolean (ADR 0156): a dialect with no norm, its everyday spellings free.
     ["bar", undefined, 24, 1.0],
     ["bar", undefined, 25, 2.0],
+    // Persian's closed-first track (ADR 0162): the closed classes first, in units of its own.
+    ["fa", undefined, 26, 1.0, "closed-first"],
+    ["fa", undefined, 27, 2.0, "closed-first"],
   ];
-  for (const [course, orthography, seed, ability] of RUNS) {
-    it(`${course} ${orthography ?? ""} (seed ${seed}, ability ${ability}) stays within ±5pp of 85%`, () => {
+  for (const [course, orthography, seed, ability, track] of RUNS) {
+    const on = track === undefined ? {} : { track };
+    it(`${course} ${orthography ?? ""}${track === undefined ? "" : ` on ${track}`} (seed ${seed}, ability ${ability}) stays within ±5pp of 85%`, () => {
       // Which parts each lesson session presented: every new part an exercise can carry must appear.
       const presented = new Map<string, Set<string>>();
       const log: LearnerEvent[] = [];
@@ -77,8 +81,8 @@ describe("planner: 30 simulated days", () => {
         // A word is presented by a card credited to it: not as the context of another word's card.
         if (e.type === "answer_submitted" && node !== "")
           for (const { part, status } of e.outcome.parts) if (status !== "given") (presented.get(node) ?? presented.set(node, new Set()).get(node))?.add(part);
-      });
-      const view = loadCourse(course, orthography);
+      }, on);
+      const view = track === undefined ? loadCourse(course, orthography) : onTrack(loadCourse(course, orthography), track);
       const carried = new Set<string>([...allSentences(view).flatMap((s) => s.parts), ...allLexemes(view).filter((k) => (k.forms?.[view.orthography]?.length ?? 0) > 0).map((k) => k.id)]);
       const skipped = lessonNodes(view).flatMap(({ node: n }) => (presented.has(n.id) ? n.introduces.filter((part) => carried.has(part) && !presented.get(n.id)?.has(part)).map((part) => `${n.id} ${part}`) : []));
       expect(skipped.filter((s) => !s.startsWith("drill."))).toEqual([]);
@@ -93,7 +97,7 @@ describe("planner: 30 simulated days", () => {
       // draws them all again (the lexical model's did: this run's Uzbek learner went from 80.6% to
       // 79.3%, five such learners from 83.0% to 82.4%). So a weak learner's checks are three
       // learners', as the pacing check's rate is; a stronger one's is far from either bound.
-      const others = ability <= 1 ? MORE_LEARNERS.map((d) => month(course, orthography, seed + d, ability)) : [];
+      const others = ability <= 1 ? MORE_LEARNERS.map((d) => month(course, orthography, seed + d, ability, track)) : [];
       const rates = [rate, ...others.map((o) => o.r.correct / o.r.firstTries)];
       expect(Math.abs(rates.reduce((a, x) => a + x, 0) / rates.length - 0.85)).toBeLessThanOrEqual(0.05);
       // Words get typed (ADR 0101): every learner is asked to produce, and some word shows it can be

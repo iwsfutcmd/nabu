@@ -9,7 +9,7 @@
 import type { LearnerEvent } from "@nabu/schema";
 import { creditedParts } from "../src/learner/credit.ts";
 import { applyEvents, dueFacets, emptyLearnerState, paceOf, PERFORMANCE_MODEL, plan, practiceFirst, type LearnerState } from "../src/learner/index.ts";
-import { lessonNodes, seededRng, skillOf, type Exercise, type Rng, type TemplateId } from "../src/lesson/index.ts";
+import { lessonNodes, onTrack, seededRng, skillOf, type Exercise, type Rng, type TemplateId } from "../src/lesson/index.ts";
 import { eventFactory, loadCourse, manifestOf } from "./learner-fixtures.ts";
 
 const DAY = 86_400_000;
@@ -118,6 +118,8 @@ export interface SimulationOptions {
   readonly days?: number;
   /** The hours (UTC) of the day's sessions: two, at 9:00 and 19:00, unless a run asks for more. */
   readonly hours?: readonly number[];
+  /** The track the learner follows (ADR 0162); the main track where unset. */
+  readonly track?: string;
   /** Card kinds every plan leaves out: a learner on a break from them, or a month without a kind, to compare with. */
   readonly exclude?: ReadonlySet<TemplateId>;
 }
@@ -131,7 +133,7 @@ export const simulate = (
   onEvent?: (e: LearnerEvent) => void,
   options: SimulationOptions = {},
 ): Result => {
-  const course = loadCourse(courseId, orthography);
+  const course = options.track === undefined ? loadCourse(courseId, orthography) : onTrack(loadCourse(courseId, orthography), options.track);
   const events = eventFactory(course, manifestOf(courseId).id);
   const rng = seededRng(seed);
   const truth: Truth = { theta: ability + 0.2 * gauss(rng), learning: options.learning ?? 1, template: TRUE_TEMPLATE, part: new Map(), memory: new Map() };

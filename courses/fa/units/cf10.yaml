@@ -1,0 +1,600 @@
+# Persian (fa), the closed-first track (ADR 0162), unit 10: the numbers from صفر to میلیارد, joined by و (always
+# said -o), a number before a singular noun, the ordinals after their noun (-om: نامهٔ دوم) and before it (-omin:
+# دومین نامه), اول, آخرین, چندم and چندشنبه (Yousef 2018 chapter 8, pp. 123-131). The weekday and امروز are the
+# main track's words.
+# Written by the track's generator (library: nabu/notes/fa/generator); drafted by an LLM: every sentence awaits review.
+id: cf10
+title:
+  en: 'From zero to a billion: numbers'
+cefr: A1
+nodes:
+- id: fa.cf10.ten
+  kind: lesson
+  introduces:
+  - lexeme:do
+  - lexeme:se
+  - lexeme:chahar
+  - lexeme:panj
+  - lexeme:shesh
+  - lexeme:haft
+  - lexeme:hasht
+  - lexeme:noh
+  - lexeme:sefr
+  - lexeme:dah
+  - lexeme:nim
+- id: fa.cf10.teens
+  kind: lesson
+  introduces:
+  - lexeme:yazdah
+  - lexeme:davazdah
+  - lexeme:sizdah
+  - lexeme:chahardah
+  - lexeme:panzdah
+  - lexeme:shanzdah
+  - lexeme:hefdah
+  - lexeme:hejdah
+  - lexeme:nuzdah
+- id: fa.cf10.tens
+  kind: lesson
+  introduces:
+  - lexeme:bist
+  - lexeme:si
+  - lexeme:chehel
+  - lexeme:panjah
+  - lexeme:shast
+  - lexeme:haftad
+  - lexeme:hashtad
+  - lexeme:navad
+- id: fa.cf10.hundreds
+  kind: lesson
+  introduces:
+  - lexeme:sad
+  - lexeme:devist
+  - lexeme:sisad
+  - lexeme:chaharsad
+  - lexeme:pansad
+  - lexeme:sheshsad
+  - lexeme:haftsad
+  - lexeme:hashtsad
+  - lexeme:nohsad
+  - lexeme:hezar
+  - lexeme:milyun
+  - lexeme:milyard
+- id: fa.cf10.first
+  kind: lesson
+  introduces:
+  - lexeme:avval
+  - lexeme:dovvom
+  - lexeme:sevvom
+  - lexeme:avvalin
+  - lexeme:akharin
+  - lexeme:dovvomin
+- id: fa.cf10.which
+  kind: lesson
+  introduces:
+  - lexeme:chandom
+  - lexeme:chaharom
+  - lexeme:panjom
+  - lexeme:dahom
+  - lexeme:emruz
+  - lexeme:chandshanbe
+  - lexeme:shanbe
+sentences:
+- id: s.cf10.1
+  node: fa.cf10.ten
+  forms:
+    fa-Arab/standard:
+      text: دو نامه و سه کلید
+      tokens: [{surface: دو, lexeme: do, readings: {persian-transcription: do}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: سه, lexeme: se, readings: {persian-transcription: se}}, {surface: کلید, lexeme: kelid, readings: {persian-transcription: kelid}}]
+      reverse: دو نامه و سه کلید
+  translations:
+    en: two letters and three keys
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.2
+  node: fa.cf10.ten
+  forms:
+    fa-Arab/standard:
+      text: چهار زن و پنج مرد
+      tokens: [{surface: چهار, lexeme: chahar, readings: {persian-transcription: čahār}}, {surface: زن, lexeme: zan, readings: {persian-transcription: zan}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: پنج, lexeme: panj, readings: {persian-transcription: panj}}, {surface: مرد, lexeme: mard, readings: {persian-transcription: mard}}]
+      reverse: چهار زن و پنج مرد
+  translations:
+    en: four women and five men
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.3
+  node: fa.cf10.ten
+  forms:
+    fa-Arab/standard:
+      text: من شش کلید دارم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: شش, lexeme: shesh, readings: {persian-transcription: šeš}}, {surface: کلید, lexeme: kelid, readings: {persian-transcription: kelid}}, {surface: دارم, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 1sg,
+              surface: م}], readings: {persian-transcription: dā́ram}}]
+      reverse: '[من] شش کلید دارم'
+  translations:
+    en: |-
+      I have six keys.
+      I've got six keys.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.4
+  node: fa.cf10.ten
+  forms:
+    fa-Arab/standard:
+      text: هفت نامه در جعبه است.
+      tokens: [{surface: هفت, lexeme: haft, readings: {persian-transcription: haft}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: جعبه, lexeme: jabe, readings: {persian-transcription: jaʿbe}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres},
+            {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: |-
+        هفت نامه در جعبه است
+        هفت نامه در جعبه هستند
+  translations:
+    en: |-
+      There are seven letters in the box.
+      Seven letters are in the box.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.5
+  node: fa.cf10.ten
+  forms:
+    fa-Arab/standard:
+      text: هشت یا نه؟
+      tokens: [{surface: هشت, lexeme: hasht, readings: {persian-transcription: hašt}}, {surface: یا, lexeme: ya, readings: {persian-transcription: yā}}, {surface: نه, lexeme: noh, vocalized: نُه, readings: {persian-transcription: noh}}]
+      reverse: هشت یا نه
+  translations:
+    en: Eight or nine?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.6
+  node: fa.cf10.ten
+  forms:
+    fa-Arab/standard:
+      text: از صفر تا ده
+      tokens: [{surface: از, lexeme: az, readings: {persian-transcription: az}}, {surface: صفر, lexeme: sefr, readings: {persian-transcription: sefr}}, {surface: تا, lexeme: ta, readings: {persian-transcription: tā}}, {surface: ده, lexeme: dah, readings: {persian-transcription: dah}}]
+      reverse: از صفر تا ده
+  translations:
+    en: from zero to ten
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.7
+  node: fa.cf10.ten
+  forms:
+    fa-Arab/standard:
+      text: دو و نیم
+      tokens: [{surface: دو, lexeme: do, readings: {persian-transcription: do}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: نیم, lexeme: nim, readings: {persian-transcription: nim}}]
+      reverse: دو و نیم
+  translations:
+    en: two and a half
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.8
+  node: fa.cf10.teens
+  forms:
+    fa-Arab/standard:
+      text: یازده نامه و دوازده کلید
+      tokens: [{surface: یازده, lexeme: yazdah, readings: {persian-transcription: yāzdah}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: دوازده, lexeme: davazdah, readings: {persian-transcription: davāzdah}}, {surface: کلید, lexeme: kelid, readings: {persian-transcription: kelid}}]
+      reverse: یازده نامه و دوازده کلید
+  translations:
+    en: eleven letters and twelve keys
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.9
+  node: fa.cf10.teens
+  forms:
+    fa-Arab/standard:
+      text: سیزده زن و چهارده مرد
+      tokens: [{surface: سیزده, lexeme: sizdah, readings: {persian-transcription: sizdah}}, {surface: زن, lexeme: zan, readings: {persian-transcription: zan}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: چهارده, lexeme: chahardah, readings: {persian-transcription: čahārdah}}, {surface: مرد, lexeme: mard, readings: {persian-transcription: mard}}]
+      reverse: سیزده زن و چهارده مرد
+  translations:
+    en: thirteen women and fourteen men
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.10
+  node: fa.cf10.teens
+  forms:
+    fa-Arab/standard:
+      text: پانزده یا شانزده؟
+      tokens: [{surface: پانزده, lexeme: panzdah, readings: {persian-transcription: pānzdah}}, {surface: یا, lexeme: ya, readings: {persian-transcription: yā}}, {surface: شانزده, lexeme: shanzdah, readings: {persian-transcription: šānzdah}}]
+      reverse: پانزده یا شانزده
+  translations:
+    en: Fifteen or sixteen?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.11
+  node: fa.cf10.teens
+  forms:
+    fa-Arab/standard:
+      text: هفده یا هجده؟
+      tokens: [{surface: هفده, lexeme: hefdah, readings: {persian-transcription: hefdah}}, {surface: یا, lexeme: ya, readings: {persian-transcription: yā}}, {surface: هجده, lexeme: hejdah, readings: {persian-transcription: hejdah}}]
+      reverse: هفده یا هجده
+  translations:
+    en: Seventeen or eighteen?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.12
+  node: fa.cf10.teens
+  forms:
+    fa-Arab/standard:
+      text: نوزده نامه در جعبه است.
+      tokens: [{surface: نوزده, lexeme: nuzdah, readings: {persian-transcription: nuzdah}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: جعبه, lexeme: jabe, readings: {persian-transcription: jaʿbe}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres},
+            {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: |-
+        نوزده نامه در جعبه است
+        نوزده نامه در جعبه هستند
+  translations:
+    en: |-
+      There are nineteen letters in the box.
+      Nineteen letters are in the box.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.13
+  node: fa.cf10.tens
+  forms:
+    fa-Arab/standard:
+      text: بیست و یک
+      tokens: [{surface: بیست, lexeme: bist, readings: {persian-transcription: bist}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: یک, lexeme: yek, readings: {persian-transcription: yek}}]
+      reverse: بیست و یک
+  translations:
+    en: twenty-one
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.14
+  node: fa.cf10.tens
+  forms:
+    fa-Arab/standard:
+      text: سی و دو کلید
+      tokens: [{surface: سی, lexeme: si, readings: {persian-transcription: si}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: دو, lexeme: do, readings: {persian-transcription: do}}, {surface: کلید, lexeme: kelid, readings: {persian-transcription: kelid}}]
+      reverse: سی و دو کلید
+  translations:
+    en: thirty-two keys
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.15
+  node: fa.cf10.tens
+  forms:
+    fa-Arab/standard:
+      text: چهل و سه مرد اینجا هستند.
+      tokens: [{surface: چهل, lexeme: chehel, readings: {persian-transcription: čehel}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: سه, lexeme: se, readings: {persian-transcription: se}}, {surface: مرد, lexeme: mard, readings: {persian-transcription: mard}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: هستند, lexemes: [{lexeme: budan,
+              surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
+      reverse: چهل و سه مرد اینجا هستند
+  translations:
+    en: |-
+      Forty-three men are here.
+      There are forty-three men here.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.16
+  node: fa.cf10.tens
+  forms:
+    fa-Arab/standard:
+      text: پنجاه و پنج یا شصت و شش؟
+      tokens: [{surface: پنجاه, lexeme: panjah, readings: {persian-transcription: panjāh}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: پنج, lexeme: panj, readings: {persian-transcription: panj}}, {surface: یا, lexeme: ya, readings: {persian-transcription: yā}}, {surface: شصت, lexeme: shast, readings: {persian-transcription: šast}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: شش,
+          lexeme: shesh, readings: {persian-transcription: šeš}}]
+      reverse: پنجاه و پنج یا شصت و شش
+  translations:
+    en: Fifty-five or sixty-six?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.17
+  node: fa.cf10.tens
+  forms:
+    fa-Arab/standard:
+      text: هفتاد و هفت
+      tokens: [{surface: هفتاد, lexeme: haftad, readings: {persian-transcription: haftād}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: هفت, lexeme: haft, readings: {persian-transcription: haft}}]
+      reverse: هفتاد و هفت
+  translations:
+    en: seventy-seven
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.18
+  node: fa.cf10.tens
+  forms:
+    fa-Arab/standard:
+      text: هشتاد یا نود؟
+      tokens: [{surface: هشتاد, lexeme: hashtad, readings: {persian-transcription: haštād}}, {surface: یا, lexeme: ya, readings: {persian-transcription: yā}}, {surface: نود, lexeme: navad, readings: {persian-transcription: navad}}]
+      reverse: هشتاد یا نود
+  translations:
+    en: Eighty or ninety?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.19
+  node: fa.cf10.hundreds
+  forms:
+    fa-Arab/standard:
+      text: صد و بیست نامه
+      tokens: [{surface: صد, lexeme: sad, readings: {persian-transcription: sad}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: بیست, lexeme: bist, readings: {persian-transcription: bist}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}]
+      reverse: صد و بیست نامه
+  translations:
+    en: |-
+      a hundred and twenty letters
+      one hundred and twenty letters
+      120 letters
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.20
+  node: fa.cf10.hundreds
+  forms:
+    fa-Arab/standard:
+      text: دویست و سی کلید
+      tokens: [{surface: دویست, lexeme: devist, readings: {persian-transcription: devist}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: سی, lexeme: si, readings: {persian-transcription: si}}, {surface: کلید, lexeme: kelid, readings: {persian-transcription: kelid}}]
+      reverse: دویست و سی کلید
+  translations:
+    en: |-
+      two hundred and thirty keys
+      230 keys
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.21
+  node: fa.cf10.hundreds
+  forms:
+    fa-Arab/standard:
+      text: سیصد یا چهارصد؟
+      tokens: [{surface: سیصد, lexeme: sisad, readings: {persian-transcription: sisad}}, {surface: یا, lexeme: ya, readings: {persian-transcription: yā}}, {surface: چهارصد, lexeme: chaharsad, readings: {persian-transcription: čahārsad}}]
+      reverse: سیصد یا چهارصد
+  translations:
+    en: Three hundred or four hundred?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.22
+  node: fa.cf10.hundreds
+  forms:
+    fa-Arab/standard:
+      text: پانصد و پنجاه
+      tokens: [{surface: پانصد, lexeme: pansad, readings: {persian-transcription: pānsad}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: پنجاه, lexeme: panjah, readings: {persian-transcription: panjāh}}]
+      reverse: پانصد و پنجاه
+  translations:
+    en: |-
+      five hundred and fifty
+      550
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.23
+  node: fa.cf10.hundreds
+  forms:
+    fa-Arab/standard:
+      text: ششصد یا هفتصد؟
+      tokens: [{surface: ششصد, lexeme: sheshsad, readings: {persian-transcription: šešsad}}, {surface: یا, lexeme: ya, readings: {persian-transcription: yā}}, {surface: هفتصد, lexeme: haftsad, readings: {persian-transcription: haftsad}}]
+      reverse: ششصد یا هفتصد
+  translations:
+    en: Six hundred or seven hundred?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.24
+  node: fa.cf10.hundreds
+  forms:
+    fa-Arab/standard:
+      text: هشتصد یا نهصد؟
+      tokens: [{surface: هشتصد, lexeme: hashtsad, readings: {persian-transcription: haštsad}}, {surface: یا, lexeme: ya, readings: {persian-transcription: yā}}, {surface: نهصد, lexeme: nohsad, readings: {persian-transcription: nohsad}}]
+      reverse: هشتصد یا نهصد
+  translations:
+    en: Eight hundred or nine hundred?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.25
+  node: fa.cf10.hundreds
+  forms:
+    fa-Arab/standard:
+      text: هزار و سیصد
+      tokens: [{surface: هزار, lexeme: hezar, readings: {persian-transcription: hezār}}, {surface: و, lexeme: va, readings: {persian-transcription: va}}, {surface: سیصد, lexeme: sisad, readings: {persian-transcription: sisad}}]
+      reverse: هزار و سیصد
+  translations:
+    en: |-
+      one thousand three hundred
+      a thousand three hundred
+      thirteen hundred
+      1,300
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.26
+  node: fa.cf10.hundreds
+  forms:
+    fa-Arab/standard:
+      text: دو میلیون یا سه میلیارد؟
+      tokens: [{surface: دو, lexeme: do, readings: {persian-transcription: do}}, {surface: میلیون, lexeme: milyun, readings: {persian-transcription: miliun}}, {surface: یا, lexeme: ya, readings: {persian-transcription: yā}}, {surface: سه, lexeme: se, readings: {persian-transcription: se}}, {surface: میلیارد, lexeme: milyard, readings: {persian-transcription: miliyārd}}]
+      reverse: دو میلیون یا سه میلیارد
+  translations:
+    en: Two million or three billion?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.27
+  node: fa.cf10.first
+  forms:
+    fa-Arab/standard:
+      text: نامهٔ اول
+      tokens: [{surface: نامهٔ, lexemes: [{lexeme: name, surface: نامهٔ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: nāme-ye}}, {surface: اول, lexeme: avval, readings: {persian-transcription: avval}}]
+      reverse: |-
+        نامهٔ اول
+        اولین نامه
+  translations:
+    en: the first letter
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.28
+  node: fa.cf10.first
+  forms:
+    fa-Arab/standard:
+      text: نامهٔ دوم کجاست؟
+      tokens: [{surface: نامهٔ, lexemes: [{lexeme: name, surface: نامهٔ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: nāme-ye}}, {surface: دوم, lexeme: dovvom, readings: {persian-transcription: dovom}}, {surface: کجاست, lexemes: [{lexeme: koja, surface: کجا,
+              base: true}, {lexeme: budan, surface: ست}], readings: {persian-transcription: kojāst}}]
+      reverse: |-
+        نامهٔ دوم کجاست
+        دومین نامه کجاست
+  translations:
+    en: |-
+      Where is the second letter?
+      Where's the second letter?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.29
+  node: fa.cf10.first
+  forms:
+    fa-Arab/standard:
+      text: کلیدِ سوم اینجاست.
+      tokens: [{surface: کلیدِ, lexemes: [{lexeme: kelid, surface: کلیدِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: kelid-e}}, {surface: سوم, lexeme: sevvom, readings: {persian-transcription: sevvom}}, {surface: اینجاست, lexemes: [{lexeme: inja, surface: اینجا,
+              base: true}, {lexeme: budan, surface: ست}], readings: {persian-transcription: injāst}}]
+      reverse: کلیدِ سوم اینجاست
+  translations:
+    en: |-
+      The third key is here.
+      The third key's here.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.30
+  node: fa.cf10.first
+  forms:
+    fa-Arab/standard:
+      text: اولین نامه از کاوه بود.
+      tokens: [{surface: اولین, lexeme: avvalin, readings: {persian-transcription: avvalin}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: از, lexeme: az, readings: {persian-transcription: az}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: بود, lexemes: [{lexeme: budan, base: true}, {lexeme: past},
+            {lexeme: 3sg.zero}], readings: {persian-transcription: bud}}]
+      reverse: |-
+        اولین نامه از کاوه بود
+        نامهٔ اول از کاوه بود
+  translations:
+    en: The first letter was from Kaveh.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.31
+  node: fa.cf10.first
+  forms:
+    fa-Arab/standard:
+      text: آخرین نامه مالِ نسرین است.
+      tokens: [{surface: آخرین, lexeme: akharin, readings: {persian-transcription: āxarin}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: مالِ, lexemes: [{lexeme: mal, surface: مالِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: māl-e}}, {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}},
+        {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: آخرین نامه مالِ نسرین است
+  translations:
+    en: |-
+      The last letter is Nasrin's.
+      The last letter belongs to Nasrin.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.32
+  node: fa.cf10.first
+  forms:
+    fa-Arab/standard:
+      text: دومین نامه را نوشتم.
+      tokens: [{surface: دومین, lexeme: dovvomin, readings: {persian-transcription: dovomin}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: نوشتم, lexemes: [{lexeme: neveshtan, surface: نوشت, base: true}, {lexeme: past}, {
+              lexeme: 1sg, surface: م}], readings: {persian-transcription: nevéštam}}]
+      reverse: |-
+        دومین نامه را نوشتم
+        نامهٔ دوم را نوشتم
+  translations:
+    en: I wrote the second letter.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.33
+  node: fa.cf10.which
+  forms:
+    fa-Arab/standard:
+      text: این نامهٔ چندم است؟
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: نامهٔ, lexemes: [{lexeme: name, surface: نامهٔ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: nāme-ye}}, {surface: چندم, lexeme: chandom, readings: {persian-transcription: čandom}}, {surface: است, lexemes: [
+            {lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: این نامهٔ چندم است
+  translations:
+    en: |-
+      Which letter is this (in order)?
+      What number letter is this?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.34
+  node: fa.cf10.which
+  forms:
+    fa-Arab/standard:
+      text: این نامهٔ چهارم است.
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: نامهٔ, lexemes: [{lexeme: name, surface: نامهٔ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: nāme-ye}}, {surface: چهارم, lexeme: chaharom, readings: {persian-transcription: čahārom}}, {surface: است, lexemes: [
+            {lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: این نامهٔ چهارم است
+  translations:
+    en: This is the fourth letter.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.35
+  node: fa.cf10.which
+  forms:
+    fa-Arab/standard:
+      text: کلیدِ پنجم کجاست؟
+      tokens: [{surface: کلیدِ, lexemes: [{lexeme: kelid, surface: کلیدِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: kelid-e}}, {surface: پنجم, lexeme: panjom, readings: {persian-transcription: panjom}}, {surface: کجاست, lexemes: [{lexeme: koja, surface: کجا,
+              base: true}, {lexeme: budan, surface: ست}], readings: {persian-transcription: kojāst}}]
+      reverse: کلیدِ پنجم کجاست
+  translations:
+    en: |-
+      Where is the fifth key?
+      Where's the fifth key?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.36
+  node: fa.cf10.which
+  forms:
+    fa-Arab/standard:
+      text: نامهٔ دهم اینجا نیست.
+      tokens: [{surface: نامهٔ, lexemes: [{lexeme: name, surface: نامهٔ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: nāme-ye}}, {surface: دهم, lexeme: dahom, readings: {persian-transcription: dahom}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: نیست, lexemes: [
+            {lexeme: neg}, {lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: nist}}]
+      reverse: نامهٔ دهم اینجا نیست
+  translations:
+    en: |-
+      The tenth letter is not here.
+      The tenth letter isn't here.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.37
+  node: fa.cf10.which
+  forms:
+    fa-Arab/standard:
+      text: امروز چندشنبه است؟
+      tokens: [{surface: امروز, lexeme: emruz, readings: {persian-transcription: emruz}}, {surface: چندشنبه, lexeme: chandshanbe, readings: {persian-transcription: čandšanbe}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: امروز چندشنبه است
+  translations:
+    en: |-
+      What day is it today?
+      What day of the week is it today?
+      What day is today?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf10.38
+  node: fa.cf10.which
+  forms:
+    fa-Arab/standard:
+      text: امروز شنبه است.
+      tokens: [{surface: امروز, lexeme: emruz, readings: {persian-transcription: emruz}}, {surface: شنبه, lexeme: shanbe, readings: {persian-transcription: šanbe}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: امروز شنبه است
+  translations:
+    en: |-
+      Today is Saturday.
+      It's Saturday today.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft

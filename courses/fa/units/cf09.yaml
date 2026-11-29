@@ -1,0 +1,454 @@
+# Persian (fa), the closed-first track (ADR 0162), unit 9: the conjunctions یا, اما, ولی, پس, بلکه, هم … هم,
+# نه … نه, که (that; who after a noun), اگر, چون, وقتی and تا (so that), the comparative -tar with از, the
+# superlative -tarin, and هست "there is" (Yousef 2018 sections 9.2, 6.10, 13.2-13.13, pp. 95-98, 138-141, 265-303).
+# Written by the track's generator (library: nabu/notes/fa/generator); drafted by an LLM: every sentence awaits review.
+id: cf09
+title:
+  en: 'If, because, but: joining sentences; more and most'
+cefr: A1
+nodes:
+- id: fa.cf09.or
+  kind: lesson
+  introduces:
+  - lexeme:ya
+  - lexeme:amma
+  - lexeme:vali
+  - lexeme:pas
+- id: fa.cf09.that
+  kind: lesson
+  introduces:
+  - lexeme:ke
+  - lexeme:agar
+- id: fa.cf09.because
+  kind: lesson
+  introduces:
+  - lexeme:chon
+  - lexeme:vaghti
+  - lexeme:ta.conj
+- id: fa.cf09.both
+  kind: lesson
+  introduces:
+  - lexeme:ham
+  - lexeme:na.conj
+  - lexeme:balke
+- id: fa.cf09.more
+  kind: lesson
+  introduces:
+  - lexeme:comp
+  - lexeme:sup
+- id: fa.cf09.there-is
+  kind: lesson
+  introduces:
+  - lexeme:long
+  - lexeme:existential-hast
+sentences:
+- id: s.cf09.1
+  node: fa.cf09.or
+  forms:
+    fa-Arab/standard:
+      text: کاوه اینجاست یا نسرین؟
+      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: اینجاست, lexemes: [{lexeme: inja, surface: اینجا, base: true}, {lexeme: budan, surface: ست}], readings: {persian-transcription: injāst}}, {surface: یا, lexeme: ya, readings: {persian-transcription: yā}}, {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}]
+      reverse: کاوه اینجاست یا نسرین
+  translations:
+    en: |-
+      Is Kaveh here or Nasrin?
+      Is it Kaveh who is here, or Nasrin?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf09.2
+  node: fa.cf09.or
+  forms:
+    fa-Arab/standard:
+      text: نامه یا جعبه؟
+      tokens: [{surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: یا, lexeme: ya, readings: {persian-transcription: yā}}, {surface: جعبه, lexeme: jabe, readings: {persian-transcription: jaʿbe}}]
+      reverse: نامه یا جعبه
+  translations:
+    en: The letter or the box?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf09.3
+  node: fa.cf09.or
+  forms:
+    fa-Arab/standard:
+      text: من خسته هستم اما شاد هستم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: خسته, lexeme: khaste, readings: {persian-transcription: xaste}}, {surface: هستم, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: hástam}}, {surface: اما,
+          lexeme: amma, readings: {persian-transcription: ámmā}}, {surface: شاد, lexeme: shad, readings: {persian-transcription: šād}}, {surface: هستم, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: hástam}}]
+      reverse: '[من] خسته هستم اما شاد هستم'
+  translations:
+    en: |-
+      I am tired but I am happy.
+      I'm tired but happy.
+      I'm tired, but I'm happy.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf09.4
+  node: fa.cf09.or
+  forms:
+    fa-Arab/standard:
+      text: کاوه نامه نوشت ولی نسرین ننوشت.
+      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: نوشت, lexemes: [{lexeme: neveshtan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: nevešt}}, {surface: ولی, lexeme: vali, readings: {persian-transcription: vali}},
+        {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: ننوشت, lexemes: [{lexeme: neg, surface: ن}, {lexeme: neveshtan, surface: نوشت, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: ná-nevešt}}]
+      reverse: کاوه نامه نوشت ولی نسرین ننوشت
+  translations:
+    en: |-
+      Kaveh wrote a letter but Nasrin didn't.
+      Kaveh wrote a letter, but Nasrin did not write one.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf09.5
+  node: fa.cf09.or
+  forms:
+    fa-Arab/standard:
+      text: خسته بودم، پس نامه ننوشتم.
+      tokens: [{surface: خسته, lexeme: khaste, readings: {persian-transcription: xaste}}, {surface: بودم, lexemes: [{lexeme: budan, surface: بود, base: true}, {lexeme: past}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: búdam}}, {surface: پس, lexeme: pas, readings: {persian-transcription: pas}}, {surface: نامه,
+          lexeme: name, readings: {persian-transcription: nāme}}, {surface: ننوشتم, lexemes: [{lexeme: neg, surface: ن}, {lexeme: neveshtan, surface: نوشت, base: true}, {lexeme: past}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: ná-neveštam}}]
+      reverse: خسته بودم پس نامه ننوشتم
+  translations:
+    en: |-
+      I was tired, so I didn't write a letter.
+      I was tired, so I did not write the letter.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf09.6
+  node: fa.cf09.that
+  forms:
+    fa-Arab/standard:
+      text: "می\u200cدانم که او اینجاست."
+      tokens: [{surface: "می\u200cدانم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: danestan, surface: دان, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-dānam}}, {surface: که, lexeme: ke, readings: {persian-transcription: ke}}, {surface: او,
+          lexeme: u, readings: {persian-transcription: u}}, {surface: اینجاست, lexemes: [{lexeme: inja, surface: اینجا, base: true}, {lexeme: budan, surface: ست}], readings: {persian-transcription: injāst}}]
+      reverse: "می\u200cدانم که او اینجاست\nمن می\u200cدانم که او اینجاست"
+  translations:
+    en: |-
+      I know that he is here.
+      I know that she is here.
+      I know he's here.
+      I know she's here.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf09.7
+  node: fa.cf09.that
+  forms:
+    fa-Arab/standard:
+      text: کاوه گفت که خسته است.
+      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: گفت, lexemes: [{lexeme: goftan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: goft}}, {surface: که, lexeme: ke, readings: {persian-transcription: ke}}, {surface: خسته, lexeme: khaste, readings: {persian-transcription: xaste}}, {
+          surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: کاوه گفت که خسته است
+  translations:
+    en: |-
+      Kaveh said that he is tired.
+      Kaveh said he was tired.
+      Kaveh said that he was tired.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf09.8
+  node: fa.cf09.that
+  forms:
+    fa-Arab/standard:
+      text: مردی که اینجاست کاوه است.
+      tokens: [{surface: مردی, lexemes: [{lexeme: mard, surface: مرد, base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: mard-i}}, {surface: که, lexeme: ke, readings: {persian-transcription: ke}}, {surface: اینجاست, lexemes: [{lexeme: inja, surface: اینجا, base: true},
+            {lexeme: budan, surface: ست}], readings: {persian-transcription: injāst}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: مردی که اینجاست کاوه است
+  translations:
+    en: The man who is here is Kaveh.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf09.9
+  node: fa.cf09.that
+  forms:
+    fa-Arab/standard:
+      text: "نامه\u200cای که نوشتی اینجاست."
+      tokens: [{surface: "نامه\u200cای", lexemes: [{lexeme: name, surface: "نامه\u200c", base: true}, {lexeme: indef, surface: ای}], readings: {persian-transcription: nāme-i}}, {surface: که, lexeme: ke, readings: {persian-transcription: ke}}, {surface: نوشتی, lexemes: [{lexeme: neveshtan, surface: نوشت,
+              base: true}, {lexeme: past}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: nevéšti}}, {surface: اینجاست, lexemes: [{lexeme: inja, surface: اینجا, base: true}, {lexeme: budan, surface: ست}], readings: {persian-transcription: injāst}}]
+      reverse: "نامه\u200cای که نوشتی اینجاست\nنامه\u200cای که نوشتید اینجاست"
+  translations:
+    en: |-
+      The letter you wrote is here.
+      The letter that you wrote is here.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf09.10
+  node: fa.cf09.that
+  forms:
+    fa-Arab/standard:
+      text: اگر خسته هستی، نامه ننویس.
+      tokens: [{surface: اگر, lexeme: agar, readings: {persian-transcription: agar}}, {surface: خسته, lexeme: khaste, readings: {persian-transcription: xaste}}, {surface: هستی, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: hásti}}, {surface: نامه,
+          lexeme: name, readings: {persian-transcription: nāme}}, {surface: ننویس, lexemes: [{lexeme: neg, surface: ن}, {lexeme: neveshtan, surface: نویس, base: true}, {lexeme: pres}, {lexeme: 2sg.imp}], readings: {persian-transcription: ná-nevis}}]
+      reverse: |-
+        اگر خسته هستی نامه ننویس
+        اگر خسته هستید نامه ننویسید
+  translations:
+    en: |-
+      If you are tired, don't write the letter.
+      If you're tired, don't write a letter.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf09.11
+  node: fa.cf09.because
+  forms:
+    fa-Arab/standard:
+      text: چون خسته بودم، نامه ننوشتم.
+      tokens: [{surface: چون, lexeme: chon, readings: {persian-transcription: čun}}, {surface: خسته, lexeme: khaste, readings: {persian-transcription: xaste}}, {surface: بودم, lexemes: [{lexeme: budan, surface: بود, base: true}, {lexeme: past}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: búdam}}, {surface: نامه,
+          lexeme: name, readings: {persian-transcription: nāme}}, {surface: ننوشتم, lexemes: [{lexeme: neg, surface: ن}, {lexeme: neveshtan, surface: نوشت, base: true}, {lexeme: past}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: ná-neveštam}}]
+      reverse: چون خسته بودم نامه ننوشتم
+  translations:
+    en: |-
+      Because I was tired, I didn't write the letter.
+      Since I was tired, I did not write a letter.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf09.12
+  node: fa.cf09.because
+  forms:
+    fa-Arab/standard:
+      text: وقتی نسرین اینجا بود، کاوه آنجا بود.
+      tokens: [{surface: وقتی, lexeme: vaghti, readings: {persian-transcription: vaqti}}, {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: بود, lexemes: [{lexeme: budan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: bud}},
+        {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: آنجا, lexeme: anja, readings: {persian-transcription: ānjā}}, {surface: بود, lexemes: [{lexeme: budan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: bud}}]
+      reverse: وقتی نسرین اینجا بود کاوه آنجا بود
+  translations:
+    en: When Nasrin was here, Kaveh was there.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf09.13
+  node: fa.cf09.because
+  forms:
+    fa-Arab/standard:
+      text: "نامه می\u200cنویسم تا کاوه بداند."
+      tokens: [{surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: "می\u200cنویسم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: neveshtan, surface: نویس, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-nevisam}}, {
+          surface: تا, lexeme: ta.conj, readings: {persian-transcription: tā}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: بداند, lexemes: [{lexeme: subj, surface: ب}, {lexeme: danestan, surface: دان, base: true}, {lexeme: pres}, {lexeme: 3sg,
+              surface: د}], readings: {persian-transcription: bé-dānad}}]
+      reverse: "نامه می\u200cنویسم تا کاوه بداند\nمن نامه می\u200cنویسم تا کاوه بداند"
+  translations:
+    en: |-
+      I am writing a letter so that Kaveh knows.
+      I'm writing a letter so Kaveh will know.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf09.14
+  node: fa.cf09.because
+  forms:
+    fa-Arab/standard:
+      text: اگر بدانید، به ما بگویید.
+      tokens: [{surface: اگر, lexeme: agar, readings: {persian-transcription: agar}}, {surface: بدانید, lexemes: [{lexeme: subj, surface: ب}, {lexeme: danestan, surface: دان, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: bé-dānid}}, {surface: به,
+          lexeme: be, readings: {persian-transcription: be}}, {surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: بگویید, lexemes: [{lexeme: subj, surface: ب}, {lexeme: goftan, surface: گوی, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: bé-guyid}}]
+      reverse: |-
+        اگر بدانید به ما بگویید
+        اگر بدانی به ما بگو
+  translations:
+    en: |-
+      If you know, tell us.
+      If you know, please tell us.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf09.15
+  node: fa.cf09.because
+  forms:
+    fa-Arab/standard:
+      text: "چرا نگفتی؟ چون نمی\u200cدانستم."
+      tokens: [{surface: چرا, lexeme: chera, readings: {persian-transcription: čerā}}, {surface: نگفتی, lexemes: [{lexeme: neg, surface: ن}, {lexeme: goftan, surface: گفت, base: true}, {lexeme: past}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: ná-gofti}}, {surface: چون,
+          lexeme: chon, readings: {persian-transcription: čun}}, {surface: "نمی\u200cدانستم", lexemes: [{lexeme: neg, surface: ن}, {lexeme: mi, surface: "می\u200c"}, {lexeme: danestan, surface: دانست, base: true}, {lexeme: past}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: né-mi-dānestam}}]
+      reverse: "چرا نگفتی چون نمی\u200cدانستم\nچرا نگفتید چون نمی\u200cدانستم"
+  translations:
+    en: |-
+      Why didn't you say? Because I didn't know.
+      Why didn't you tell? Because I did not know.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf09.16
+  node: fa.cf09.both
+  forms:
+    fa-Arab/standard:
+      text: هم کاوه اینجاست هم نسرین.
+      tokens: [{surface: هم, lexeme: ham, readings: {persian-transcription: ham}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: اینجاست, lexemes: [{lexeme: inja, surface: اینجا, base: true}, {lexeme: budan, surface: ست}], readings: {persian-transcription: injāst}}, {surface: هم, lexeme: ham, readings: {persian-transcription: ham}},
+        {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}]
+      reverse: هم کاوه اینجاست هم نسرین
+  translations:
+    en: |-
+      Both Kaveh and Nasrin are here.
+      Kaveh is here and so is Nasrin.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf09.17
+  node: fa.cf09.both
+  forms:
+    fa-Arab/standard:
+      text: "نه کاوه می\u200cداند نه نسرین."
+      tokens: [{surface: نه, lexeme: na.conj, vocalized: نَه, readings: {persian-transcription: na}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: "می\u200cداند", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: danestan, surface: دان, base: true},
+            {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-dānad}}, {surface: نه, lexeme: na.conj, vocalized: نَه, readings: {persian-transcription: na}}, {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}]
+      reverse: "نه کاوه می\u200cداند نه نسرین"
+  translations:
+    en: |-
+      Neither Kaveh nor Nasrin knows.
+      Neither Kaveh knows nor Nasrin.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf09.18
+  node: fa.cf09.both
+  forms:
+    fa-Arab/standard:
+      text: او خسته نیست بلکه شاد است.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: خسته, lexeme: khaste, readings: {persian-transcription: xaste}}, {surface: نیست, lexemes: [{lexeme: neg}, {lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: nist}}, {surface: بلکه, lexeme: balke, readings: {persian-transcription: balke}},
+        {surface: شاد, lexeme: shad, readings: {persian-transcription: šād}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: او خسته نیست بلکه شاد است
+  translations:
+    en: |-
+      He is not tired but happy.
+      She is not tired but happy.
+      He isn't tired, he's happy.
+      She isn't tired, she's happy.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf09.19
+  node: fa.cf09.both
+  forms:
+    fa-Arab/standard:
+      text: هم نامه نوشتم هم زنگ زدم.
+      tokens: [{surface: هم, lexeme: ham, readings: {persian-transcription: ham}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: نوشتم, lexemes: [{lexeme: neveshtan, surface: نوشت, base: true}, {lexeme: past}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: nevéštam}}, {surface: هم,
+          lexeme: ham, readings: {persian-transcription: ham}}, {surface: زنگ, lexeme: zang, readings: {persian-transcription: zang}}, {surface: زدم, lexemes: [{lexeme: zadan, surface: زد, base: true}, {lexeme: past}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: zádam}}]
+      reverse: هم نامه نوشتم هم زنگ زدم
+  translations:
+    en: |-
+      I both wrote a letter and called.
+      I wrote a letter and also called.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf09.20
+  node: fa.cf09.more
+  forms:
+    fa-Arab/standard:
+      text: "این نامه سخت\u200cتر است."
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: "سخت\u200cتر", lexemes: [{lexeme: sakht, surface: "سخت\u200c", base: true}, {lexeme: comp, surface: تر}], readings: {persian-transcription: saxt-tar}}, {surface: است, lexemes: [
+            {lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: "این نامه سخت\u200cتر است"
+  translations:
+    en: |-
+      This letter is harder.
+      This letter is more difficult.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf09.21
+  node: fa.cf09.more
+  forms:
+    fa-Arab/standard:
+      text: "نسرین از کاوه شاد\u200cتر است."
+      tokens: [{surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: از, lexeme: az, readings: {persian-transcription: az}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: "شاد\u200cتر", lexemes: [{lexeme: shad, surface: "شاد\u200c", base: true}, {lexeme: comp, surface: تر}], readings: {persian-transcription: šād-tar}},
+        {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: "نسرین از کاوه شاد\u200cتر است"
+  translations:
+    en: Nasrin is happier than Kaveh.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf09.22
+  node: fa.cf09.more
+  forms:
+    fa-Arab/standard:
+      text: "نوشتن از گفتن سخت\u200cتر است."
+      tokens: [{surface: نوشتن, lexemes: [{lexeme: neveshtan, base: true}, {lexeme: inf}], readings: {persian-transcription: neveštan}}, {surface: از, lexeme: az, readings: {persian-transcription: az}}, {surface: گفتن, lexemes: [{lexeme: goftan, base: true}, {lexeme: inf}], readings: {persian-transcription: goftan}}, {surface: "سخت\u200cتر",
+          lexemes: [{lexeme: sakht, surface: "سخت\u200c", base: true}, {lexeme: comp, surface: تر}], readings: {persian-transcription: saxt-tar}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: "نوشتن از گفتن سخت\u200cتر است"
+  translations:
+    en: |-
+      Writing is harder than saying.
+      Writing is harder than speaking.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf09.23
+  node: fa.cf09.more
+  forms:
+    fa-Arab/standard:
+      text: "این سخت\u200cترین نامه است."
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: "سخت\u200cترین", lexemes: [{lexeme: sakht, surface: "سخت\u200c", base: true}, {lexeme: sup, surface: ترین}], readings: {persian-transcription: saxt-tarin}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: است, lexemes: [
+            {lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: "این سخت\u200cترین نامه است"
+  translations:
+    en: |-
+      This is the hardest letter.
+      This is the most difficult letter.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf09.24
+  node: fa.cf09.more
+  forms:
+    fa-Arab/standard:
+      text: "من خسته\u200cتر هستم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: "خسته\u200cتر", lexemes: [{lexeme: khaste, surface: "خسته\u200c", base: true}, {lexeme: comp, surface: تر}], readings: {persian-transcription: xaste-tar}}, {surface: هستم, lexemes: [{lexeme: budan, surface: هست,
+              base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: hástam}}]
+      reverse: "[من] خسته\u200cتر هستم"
+  translations:
+    en: |-
+      I am more tired.
+      I'm more tired.
+      I am wearier.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf09.25
+  node: fa.cf09.there-is
+  uses:
+  - lexeme:existential-hast
+  forms:
+    fa-Arab/standard:
+      text: یک کلید اینجا هست.
+      tokens: [{surface: یک, lexeme: yek, readings: {persian-transcription: yek}}, {surface: کلید, lexeme: kelid, readings: {persian-transcription: kelid}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: هست, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: long}, {lexeme: 3sg.zero}], readings: {persian-transcription: hast}}]
+      reverse: |-
+        یک کلید اینجا هست
+        کلیدی اینجا هست
+  translations:
+    en: |-
+      There is a key here.
+      There's a key here.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf09.26
+  node: fa.cf09.there-is
+  uses:
+  - lexeme:existential-hast
+  forms:
+    fa-Arab/standard:
+      text: "در جعبه نامه\u200cای هست؟"
+      tokens: [{surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: جعبه, lexeme: jabe, readings: {persian-transcription: jaʿbe}}, {surface: "نامه\u200cای", lexemes: [{lexeme: name, surface: "نامه\u200c", base: true}, {lexeme: indef, surface: ای}], readings: {persian-transcription: nāme-i}}, {surface: هست, lexemes: [
+            {lexeme: budan, base: true}, {lexeme: pres}, {lexeme: long}, {lexeme: 3sg.zero}], readings: {persian-transcription: hast}}]
+      reverse: "در جعبه نامه\u200cای هست\nدر جعبه یک نامه هست"
+  translations:
+    en: Is there a letter in the box?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf09.27
+  node: fa.cf09.there-is
+  forms:
+    fa-Arab/standard:
+      text: "نه، در جعبه هیچ\u200cچیز نیست."
+      tokens: [{surface: نه, lexeme: na, vocalized: نَه, readings: {persian-transcription: na}}, {surface: در, lexeme: dar, readings: {persian-transcription: dar}}, {surface: جعبه, lexeme: jabe, readings: {persian-transcription: jaʿbe}}, {surface: "هیچ\u200cچیز", lexeme: hichchiz, readings: {persian-transcription: hič-čiz}}, {surface: نیست, lexemes: [{lexeme: neg}, {lexeme: budan,
+              base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: nist}}]
+      reverse: "نه در جعبه هیچ\u200cچیز نیست"
+  translations:
+    en: |-
+      No, there is nothing in the box.
+      No, there's nothing in the box.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft

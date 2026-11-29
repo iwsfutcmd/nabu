@@ -5,27 +5,31 @@ provenance: {author: 'llm:claude@83a16c835c32', status: draft}
 lexemes:
 - id: lexeme:1pl
   realises: {Number: Plur, Person: '1'}
-  'on': {at: after, pos: [VERB, AUX], needs: [Tense], lacks: [Person]}
+  'on': {at: after, pos: [VERB, AUX], needs: [Tense], lacks: [Person], or: [{pos: [VERB], has: {VerbForm: Part}, lacks: [Person]}]}
   gloss: {en: '-im: we (verb ending; هستیم: we are)'}
   allomorphs:
+  - {form: "\u200cایم", after: {endsIn: "ه\u06df"}}  # REVIEW: نوشته‌ایم
   - {form: یم, spelled: {fa-Arab/standard: [یم]}}
 - id: lexeme:1sg
   realises: {Number: Sing, Person: '1'}
-  'on': {at: after, pos: [VERB, AUX], needs: [Tense], lacks: [Person]}
+  'on': {at: after, pos: [VERB, AUX], needs: [Tense], lacks: [Person], or: [{pos: [VERB], has: {VerbForm: Part}, lacks: [Person]}]}
   gloss: {en: '-am: I (verb ending)'}
   allomorphs:
+  - {form: "\u200cاَم", after: {endsIn: "ه\u06df"}}  # REVIEW: the perfect after the participle: نوشته‌ام (Yousef 2018 section 12.6, p. 238)
   - {form: "ـَم", spelled: {fa-Arab/standard: [م]}}
 - id: lexeme:2pl
   realises: {Number: Plur, Person: '2'}
-  'on': {at: after, pos: [VERB, AUX], needs: [Tense], lacks: [Person]}
+  'on': {at: after, pos: [VERB, AUX], needs: [Tense], lacks: [Person], or: [{pos: [VERB], has: {VerbForm: Part}, lacks: [Person]}]}
   gloss: {en: '-id: you, polite or more than one (verb ending)'}
   allomorphs:
+  - {form: "\u200cاید", after: {endsIn: "ه\u06df"}}  # REVIEW: نوشته‌اید
   - {form: ید, spelled: {fa-Arab/standard: [ید]}}
 - id: lexeme:2sg
   realises: {Number: Sing, Person: '2'}
-  'on': {at: after, pos: [VERB, AUX], needs: [Tense], lacks: [Person]}
+  'on': {at: after, pos: [VERB, AUX], needs: [Tense], lacks: [Person], or: [{pos: [VERB], has: {VerbForm: Part}, lacks: [Person]}]}
   gloss: {en: '-i: you, one person (verb ending)'}
   allomorphs:
+  - {form: "\u200cای", after: {endsIn: "ه\u06df"}}  # REVIEW: نوشته‌ای
   - {form: ی, spelled: {fa-Arab/standard: [ی]}}
 - id: lexeme:2sg.imp
   realises: {Number: Sing, Person: '2'}
@@ -37,9 +41,10 @@ lexemes:
   - {form: ""}  # REVIEW: Yousef p. 244
 - id: lexeme:3pl
   realises: {Number: Plur, Person: '3'}
-  'on': {at: after, pos: [VERB, AUX], needs: [Tense], lacks: [Person]}
+  'on': {at: after, pos: [VERB, AUX], needs: [Tense], lacks: [Person], or: [{pos: [VERB], has: {VerbForm: Part}, lacks: [Person]}]}
   gloss: {en: '-and: they (verb ending)'}
   allomorphs:
+  - {form: "\u200cاَند", after: {endsIn: "ه\u06df"}}  # REVIEW: نوشته‌اند
   - {form: "ـَند", spelled: {fa-Arab/standard: [ند]}}
 - id: lexeme:3sg
   realises: {Number: Sing, Person: '3'}
@@ -77,6 +82,16 @@ lexemes:
   notes: {en: 'From آفتاب, sunshine.'}
   form: آفتابی
   spelled: {fa-Arab/standard: [آفتابی]}
+- id: lexeme:agar
+  pos: SCONJ
+  gloss:
+    en: if
+  notes:
+    en: Yousef 2018 section 13.2, p. 268.
+  form: اَگَر
+  spelled:
+    fa-Arab/standard:
+    - اگر
 - id: lexeme:agha
   pos: NOUN
   gloss: {en: Mr.; sir; gentleman}
@@ -94,6 +109,18 @@ lexemes:
   notes: {en: 'آخرِ هفته: the weekend.'}
   form: آخَر
   spelled: {fa-Arab/standard: [آخر]}
+- id: lexeme:akharin
+  pos: ADJ
+  feats:
+    NumType: Ord
+  gloss:
+    en: 'last (before its noun: آخرین نامه)'
+  notes:
+    en: Yousef 2018 section 8.1.2.1, p. 126.
+  form: آخَرین
+  spelled:
+    fa-Arab/standard:
+    - آخرین
 - id: lexeme:aks
   pos: NOUN
   gloss: {en: photo; picture}
@@ -169,6 +196,30 @@ lexemes:
   gloss: {en: late afternoon; early evening}
   form: عَصر
   spelled: {fa-Arab/standard: [عصر]}
+- id: lexeme:avval
+  pos: ADJ
+  feats:
+    NumType: Ord
+  gloss:
+    en: 'first (after its noun: نامهٔ اول)'
+  notes:
+    en: 'Yousef 2018 section 8.1.2.1, table 8.2: avval, the first of the three with forms of their own.'
+  form: اَوَّل
+  spelled:
+    fa-Arab/standard:
+    - اول
+- id: lexeme:avvalin
+  pos: ADJ
+  feats:
+    NumType: Ord
+  gloss:
+    en: 'first (before its noun: اولین نامه)'
+  notes:
+    en: -in before the noun, with no ezafe (Yousef 2018 section 8.1.2, type A).
+  form: اَوَّلین
+  spelled:
+    fa-Arab/standard:
+    - اولین
 - id: lexeme:aya
   pos: PART
   gloss:
@@ -211,6 +262,16 @@ lexemes:
   gloss: {en: 'yes'}
   form: "بَ\u0301لِه\u06df"
   spelled: {fa-Arab/standard: [بله]}
+- id: lexeme:balke
+  pos: CCONJ
+  gloss:
+    en: but rather; but (after a negative)
+  notes:
+    en: نه تنها … بلکه, not only … but also (Yousef 2018 p. 141).
+  form: "بَلکِه\u06df"
+  spelled:
+    fa-Arab/standard:
+    - بلکه
 - id: lexeme:bank
   pos: NOUN
   gloss: {en: bank}
@@ -233,7 +294,7 @@ lexemes:
     en: for
   notes:
     en: برای تو, for you (Yousef 2018 p. 133).
-  form: بَرای
+  form: بَرایِ
   spelled:
     fa-Arab/standard:
     - برای
@@ -347,6 +408,38 @@ lexemes:
   gloss: {en: four}
   form: چَهار
   spelled: {fa-Arab/standard: [چهار]}
+- id: lexeme:chahardah
+  pos: NUM
+  feats:
+    NumType: Card
+  gloss:
+    en: fourteen
+  form: چَهاردَه
+  spelled:
+    fa-Arab/standard:
+    - چهارده
+- id: lexeme:chaharom
+  pos: ADJ
+  feats:
+    NumType: Ord
+  gloss:
+    en: fourth (after its noun)
+  notes:
+    en: The number and -om (Yousef 2018 section 8.1.2, type B).
+  form: چَهارُم
+  spelled:
+    fa-Arab/standard:
+    - چهارم
+- id: lexeme:chaharsad
+  pos: NUM
+  feats:
+    NumType: Card
+  gloss:
+    en: four hundred
+  form: چَهارصَد
+  spelled:
+    fa-Arab/standard:
+    - چهارصد
 - id: lexeme:chaharshanbe
   pos: PROPN
   gloss: {en: Wednesday}
@@ -359,6 +452,18 @@ lexemes:
   notes: {en: 'Spoken: چند تا (chand tā), how many. ساعت چند؟ what time?'}
   form: چَند
   spelled: {fa-Arab/standard: [چند]}
+- id: lexeme:chandom
+  pos: ADJ
+  feats:
+    NumType: Ord
+  gloss:
+    en: 'which (in order)? (after its noun: نامهٔ چندم؟)'
+  notes:
+    en: The question word of the ordinals.
+  form: چَندُم
+  spelled:
+    fa-Arab/standard:
+    - چندم
 - id: lexeme:chandshanbe
   pos: PRON
   feats: {PronType: Int}
@@ -392,6 +497,16 @@ lexemes:
   notes: {en: 'Spoken: چقدره؟ (cheqadre?) How much is it?'}
   form: چِقَدر
   spelled: {fa-Arab/standard: [چقدر]}
+- id: lexeme:chehel
+  pos: NUM
+  feats:
+    NumType: Card
+  gloss:
+    en: forty
+  form: چِهِل
+  spelled:
+    fa-Arab/standard:
+    - چهل
 - id: lexeme:chera
   pos: ADV
   feats:
@@ -417,6 +532,16 @@ lexemes:
   gloss: {en: 'what is …?'}
   form: چیست
   spelled: {fa-Arab/standard: [چیست]}
+- id: lexeme:chon
+  pos: SCONJ
+  gloss:
+    en: because; since
+  notes:
+    en: Yousef 2018 section 13.9.1, p. 294.
+  form: چون
+  spelled:
+    fa-Arab/standard:
+    - چون
 - id: lexeme:comp
   realises: {Degree: Cmp}
   'on': {at: after, pos: [ADJ, ADV], lacks: [Degree, Number, Definite]}
@@ -451,6 +576,18 @@ lexemes:
   gloss: {en: ten}
   form: دَه
   spelled: {fa-Arab/standard: [ده]}
+- id: lexeme:dahom
+  pos: ADJ
+  feats:
+    NumType: Ord
+  gloss:
+    en: tenth (after its noun)
+  notes:
+    en: The number and -om (Yousef 2018 section 8.1.2, type B).
+  form: دَهُم
+  spelled:
+    fa-Arab/standard:
+    - دهم
 - id: lexeme:daneshgah
   pos: NOUN
   gloss: {en: university}
@@ -539,6 +676,26 @@ lexemes:
   notes: {en: Literally 'hand-washing'. The bathroom with a shower is حمام (hammām).}
   form: دَستشویی
   spelled: {fa-Arab/standard: [دستشویی]}
+- id: lexeme:davazdah
+  pos: NUM
+  feats:
+    NumType: Card
+  gloss:
+    en: twelve
+  form: دَوازدَه
+  spelled:
+    fa-Arab/standard:
+    - دوازده
+- id: lexeme:devist
+  pos: NUM
+  feats:
+    NumType: Card
+  gloss:
+    en: two hundred
+  form: دِویست
+  spelled:
+    fa-Arab/standard:
+    - دویست
 - id: lexeme:didan
   pos: VERB
   gloss: {en: to see (present stem بین-)}
@@ -598,6 +755,30 @@ lexemes:
   gloss: {en: Monday}
   form: "دُوشَنبِه\u06df"
   spelled: {fa-Arab/standard: [دوشنبه]}
+- id: lexeme:dovvom
+  pos: ADJ
+  feats:
+    NumType: Ord
+  gloss:
+    en: second (after its noun)
+  notes:
+    en: 'Yousef 2018 table 8.2: dovvom.'
+  form: دُوُّم
+  spelled:
+    fa-Arab/standard:
+    - دوم
+- id: lexeme:dovvomin
+  pos: ADJ
+  feats:
+    NumType: Ord
+  gloss:
+    en: second (before its noun)
+  notes:
+    en: Yousef 2018 section 8.1.2, type A.
+  form: دُوُّمین
+  spelled:
+    fa-Arab/standard:
+    - دومین
 - id: lexeme:dur
   pos: ADJ
   gloss: {en: far}
@@ -779,11 +960,31 @@ lexemes:
   gloss: {en: seven}
   form: هَفت
   spelled: {fa-Arab/standard: [هفت]}
+- id: lexeme:haftad
+  pos: NUM
+  feats:
+    NumType: Card
+  gloss:
+    en: seventy
+  form: هَفتاد
+  spelled:
+    fa-Arab/standard:
+    - هفتاد
 - id: lexeme:hafte
   pos: NOUN
   gloss: {en: week}
   form: "هَفتِه\u06df"
   spelled: {fa-Arab/standard: [هفته, هفتهٔ]}
+- id: lexeme:haftsad
+  pos: NUM
+  feats:
+    NumType: Card
+  gloss:
+    en: seven hundred
+  form: هَفتصَد
+  spelled:
+    fa-Arab/standard:
+    - هفتصد
 - id: lexeme:hal
   pos: NOUN
   gloss: {en: 'state; how someone is (حالِ شما: how you are)'}
@@ -824,12 +1025,52 @@ lexemes:
   gloss: {en: eight}
   form: هَشت
   spelled: {fa-Arab/standard: [هشت]}
+- id: lexeme:hashtad
+  pos: NUM
+  feats:
+    NumType: Card
+  gloss:
+    en: eighty
+  form: هَشتاد
+  spelled:
+    fa-Arab/standard:
+    - هشتاد
+- id: lexeme:hashtsad
+  pos: NUM
+  feats:
+    NumType: Card
+  gloss:
+    en: eight hundred
+  form: هَشتصَد
+  spelled:
+    fa-Arab/standard:
+    - هشتصد
 - id: lexeme:hava
   pos: NOUN
   gloss: {en: weather; air}
   notes: {en: 'هوا چطور است؟ What''s the weather like?'}
   form: هَوا
   spelled: {fa-Arab/standard: [هوا]}
+- id: lexeme:hefdah
+  pos: NUM
+  feats:
+    NumType: Card
+  gloss:
+    en: seventeen
+  form: هِفدَه
+  spelled:
+    fa-Arab/standard:
+    - هفده
+- id: lexeme:hejdah
+  pos: NUM
+  feats:
+    NumType: Card
+  gloss:
+    en: eighteen
+  form: هِجدَه
+  spelled:
+    fa-Arab/standard:
+    - هجده
 - id: lexeme:hezar
   pos: NUM
   feats: {NumType: Card}
@@ -894,6 +1135,23 @@ lexemes:
   gloss: {en: 'the infinitive: the verb as it is cited (خوردن, to eat)'}
   allomorphs:
   - {form: ""}  # REVIEW: the lexical form is the infinitive (Yousef p. 158)
+- id: lexeme:inf.short
+  realises:
+    VerbForm: Inf
+    Variant: Short
+  'on':
+    at: after
+    pos:
+    - VERB
+    lacks:
+    - Tense
+    - VerbForm
+  gloss:
+    en: 'the short infinitive: the past stem (رفت in خواهم رفت, I will go)'
+  notes:
+    en: 'After خواه- in the future: خواهم نوشت, I will write (Yousef 2018 sections 10.1.6 and 12.3, pp. 164, 229).'
+  allomorphs:
+  - form: ''
 - id: lexeme:inja
   pos: ADV
   feats: {PronType: Dem}
@@ -1003,6 +1261,16 @@ lexemes:
   spelled:
     fa-Arab/standard:
     - کاوه
+- id: lexeme:ke
+  pos: SCONJ
+  gloss:
+    en: that; who, which (after a noun)
+  notes:
+    en: "می\u200cدانم که اینجاست, I know that he is here; مردی که اینجاست, the man who is here (Yousef 2018 sections 13.7 and 13.13)."
+  form: "کِه\u06df"
+  spelled:
+    fa-Arab/standard:
+    - که
 - id: lexeme:kelas
   pos: NOUN
   gloss: {en: class}
@@ -1333,6 +1601,26 @@ lexemes:
   notes: {en: "Joined with a ZWNJ: می\u200cکنم. The present also means 'I am doing' and often 'I will do'."}
   allomorphs:
   - {form: "می\u200c", spelled: {fa-Arab/standard: ["می\u200c"]}}
+- id: lexeme:milyard
+  pos: NUM
+  feats:
+    NumType: Card
+  gloss:
+    en: billion; thousand million
+  form: میلیارد
+  spelled:
+    fa-Arab/standard:
+    - میلیارد
+- id: lexeme:milyun
+  pos: NUM
+  feats:
+    NumType: Card
+  gloss:
+    en: million
+  form: میلیون
+  spelled:
+    fa-Arab/standard:
+    - میلیون
 - id: lexeme:mive
   pos: NOUN
   gloss: {en: fruit}
@@ -1370,6 +1658,16 @@ lexemes:
   gloss: {en: 'no'}
   form: "نَه\u06df"
   spelled: {fa-Arab/standard: [نه]}
+- id: lexeme:na.conj
+  pos: CCONJ
+  gloss:
+    en: neither … nor (نه … نه)
+  notes:
+    en: "نه کاوه می\u200cداند نه نسرین, neither Kaveh nor Nasrin knows (Yousef 2018 p. 140)."
+  form: "نَه\u06df"
+  spelled:
+    fa-Arab/standard:
+    - نه
 - id: lexeme:nahar
   pos: NOUN
   gloss: {en: lunch}
@@ -1397,6 +1695,16 @@ lexemes:
   spelled:
     fa-Arab/standard:
     - نسرین
+- id: lexeme:navad
+  pos: NUM
+  feats:
+    NumType: Card
+  gloss:
+    en: ninety
+  form: نَوَد
+  spelled:
+    fa-Arab/standard:
+    - نود
 - id: lexeme:nazdik
   pos: ADJ
   gloss: {en: near; close}
@@ -1443,6 +1751,26 @@ lexemes:
   notes: {en: 'ده و نیم: half past ten.'}
   form: نیم
   spelled: {fa-Arab/standard: [نیم]}
+- id: lexeme:noh
+  pos: NUM
+  feats:
+    NumType: Card
+  gloss:
+    en: nine
+  form: نُه
+  spelled:
+    fa-Arab/standard:
+    - نه
+- id: lexeme:nohsad
+  pos: NUM
+  feats:
+    NumType: Card
+  gloss:
+    en: nine hundred
+  form: نُهصَد
+  spelled:
+    fa-Arab/standard:
+    - نهصد
 - id: lexeme:nooshjan
   pos: INTJ
   gloss: {en: Enjoy! (to someone eating or drinking)}
@@ -1455,6 +1783,16 @@ lexemes:
   notes: {en: 'Celebrated at the spring equinox, around 21 March.'}
   form: نُوروز
   spelled: {fa-Arab/standard: [نوروز]}
+- id: lexeme:nuzdah
+  pos: NUM
+  feats:
+    NumType: Card
+  gloss:
+    en: nineteen
+  form: نوزدَه
+  spelled:
+    fa-Arab/standard:
+    - نوزده
 - id: lexeme:otagh
   pos: NOUN
   gloss: {en: room}
@@ -1493,17 +1831,57 @@ lexemes:
   gloss: {en: window}
   form: "پَنجَرِه\u06df"
   spelled: {fa-Arab/standard: [پنجره]}
+- id: lexeme:panjom
+  pos: ADJ
+  feats:
+    NumType: Ord
+  gloss:
+    en: fifth (after its noun)
+  notes:
+    en: The number and -om (Yousef 2018 section 8.1.2, type B).
+  form: پَنجُم
+  spelled:
+    fa-Arab/standard:
+    - پنجم
 - id: lexeme:panjshanbe
   pos: PROPN
   gloss: {en: Thursday}
   notes: {en: "Also written پنج\u200cشنبه."}
   form: "پَنجشَنبِه\u06df"
   spelled: {fa-Arab/standard: [پنجشنبه]}
+- id: lexeme:pansad
+  pos: NUM
+  feats:
+    NumType: Card
+  gloss:
+    en: five hundred
+  form: پانصَد
+  spelled:
+    fa-Arab/standard:
+    - پانصد
+- id: lexeme:panzdah
+  pos: NUM
+  feats:
+    NumType: Card
+  gloss:
+    en: fifteen
+  form: پانزدَه
+  spelled:
+    fa-Arab/standard:
+    - پانزده
 - id: lexeme:park
   pos: NOUN
   gloss: {en: park}
   form: پارک
   spelled: {fa-Arab/standard: [پارک]}
+- id: lexeme:pas
+  pos: CCONJ
+  gloss:
+    en: so; then
+  form: پَس
+  spelled:
+    fa-Arab/standard:
+    - پس
 - id: lexeme:past
   realises: {Tense: Past, VerbForm: Fin}
   'on': {at: after, pos: [VERB, AUX], lacks: [Tense, VerbForm]}
@@ -1712,6 +2090,26 @@ lexemes:
   notes: {en: "A Persian verb shows its tense by its stem (Yousef 2018 p. 158-159): خور in می\u200cخورم, خورد in خوردم. The present is a zero that chooses the present stem; the person ending comes after it."}
   allomorphs:
   - {form: ""}  # REVIEW: the tense is the stem's (Yousef p. 158)
+- id: lexeme:ptcp
+  realises:
+    VerbForm: Part
+  'on':
+    at: after
+    pos:
+    - VERB
+    - AUX
+    lacks:
+    - Tense
+    - VerbForm
+  gloss:
+    en: '-e: the past participle (نوشته, written)'
+  notes:
+    en: "The past stem and -e (Yousef 2018 section 11.12, p. 198). With بودن it makes the perfect (نوشته است, نوشته\u200cام) and the pluperfect (نوشته بودم); with شدن the passive (نوشته شد)."
+  allomorphs:
+  - form: "ـِه\u06df"
+    spelled:
+      fa-Arab/standard:
+      - ه
 - id: lexeme:pursidan
   pos: VERB
   gloss:
@@ -1858,11 +2256,33 @@ lexemes:
   gloss: {en: white}
   form: سِفید
   spelled: {fa-Arab/standard: [سفید]}
+- id: lexeme:sefr
+  pos: NUM
+  feats:
+    NumType: Card
+  gloss:
+    en: zero
+  form: صِفر
+  spelled:
+    fa-Arab/standard:
+    - صفر
 - id: lexeme:seshanbe
   pos: PROPN
   gloss: {en: Tuesday}
   form: "سِه\u06df\u200cشَنبِه\u06df"
   spelled: {fa-Arab/standard: ["سه\u200cشنبه"]}
+- id: lexeme:sevvom
+  pos: ADJ
+  feats:
+    NumType: Ord
+  gloss:
+    en: third (after its noun)
+  notes:
+    en: 'Yousef 2018 table 8.2: sevvom.'
+  form: سِوُّم
+  spelled:
+    fa-Arab/standard:
+    - سوم
 - id: lexeme:shab
   pos: NOUN
   gloss: {en: night; evening}
@@ -1898,6 +2318,26 @@ lexemes:
   notes: {en: The Iranian week starts on Saturday; Friday is the weekly day off.}
   form: "شَنبِه\u06df"
   spelled: {fa-Arab/standard: [شنبه]}
+- id: lexeme:shanzdah
+  pos: NUM
+  feats:
+    NumType: Card
+  gloss:
+    en: sixteen
+  form: شانزدَه
+  spelled:
+    fa-Arab/standard:
+    - شانزده
+- id: lexeme:shast
+  pos: NUM
+  feats:
+    NumType: Card
+  gloss:
+    en: sixty
+  form: شَصت
+  spelled:
+    fa-Arab/standard:
+    - شصت
 - id: lexeme:shayad
   pos: ADV
   gloss:
@@ -1919,6 +2359,16 @@ lexemes:
   gloss: {en: six}
   form: شِش
   spelled: {fa-Arab/standard: [شش]}
+- id: lexeme:sheshsad
+  pos: NUM
+  feats:
+    NumType: Card
+  gloss:
+    en: six hundred
+  form: شِشصَد
+  spelled:
+    fa-Arab/standard:
+    - ششصد
 - id: lexeme:shir
   pos: NOUN
   gloss: {en: milk}
@@ -1978,11 +2428,31 @@ lexemes:
   gloss: {en: apple}
   form: سیب
   spelled: {fa-Arab/standard: [سیب]}
+- id: lexeme:sisad
+  pos: NUM
+  feats:
+    NumType: Card
+  gloss:
+    en: three hundred
+  form: سیصَد
+  spelled:
+    fa-Arab/standard:
+    - سیصد
 - id: lexeme:siyah
   pos: ADJ
   gloss: {en: black}
   form: سیاه
   spelled: {fa-Arab/standard: [سیاه]}
+- id: lexeme:sizdah
+  pos: NUM
+  feats:
+    NumType: Card
+  gloss:
+    en: thirteen
+  form: سیزدَه
+  spelled:
+    fa-Arab/standard:
+    - سیزده
 - id: lexeme:sobh
   pos: NOUN
   gloss: {en: morning}
@@ -2009,12 +2479,43 @@ lexemes:
   notes: {en: 'بروید: go (polite)! بپیچید: turn! برو: go (to a friend)! The same form follows verbs like ''want'' and ''can''.'}
   allomorphs:
   - {form: بِ, spelled: {fa-Arab/standard: [ب]}}
+- id: lexeme:sup
+  realises:
+    Degree: Sup
+  'on':
+    at: after
+    pos:
+    - ADJ
+    - ADV
+    lacks:
+    - Degree
+    - Number
+    - Definite
+  gloss:
+    en: '-tarin: -est, most (superlative)'
+  notes:
+    en: "Before its noun, with no ezafe: سخت\u200cترین نامه, the hardest letter (Yousef 2018 section 6.10.2, p. 97)."
+  allomorphs:
+  - form: "\u200cتَرین"
+    spelled:
+      fa-Arab/standard:
+      - "\u200cترین"
 - id: lexeme:ta
   pos: ADP
   gloss: {en: until; to (a time or place)}
   notes: {en: تا فردا! See you tomorrow!}
   form: تا
   spelled: {fa-Arab/standard: [تا]}
+- id: lexeme:ta.conj
+  pos: SCONJ
+  gloss:
+    en: so that; until (a clause, with the subjunctive)
+  notes:
+    en: "می\u200cنویسم تا بداند, I am writing so that he knows (Yousef 2018 section 13.6, p. 287)."
+  form: تا
+  spelled:
+    fa-Arab/standard:
+    - تا
 - id: lexeme:tabestan
   pos: NOUN
   gloss: {en: summer}
@@ -2092,6 +2593,26 @@ lexemes:
   notes: {en: 'وقت دارید؟ Do you have time? Clock time is ساعت.'}
   form: وَقت
   spelled: {fa-Arab/standard: [وقت]}
+- id: lexeme:vaghti
+  pos: SCONJ
+  gloss:
+    en: 'when (a clause: when he came)'
+  notes:
+    en: Often وقتی که (Yousef 2018 section 13.4.1, p. 280); کی asks "when?".
+  form: وَقتی
+  spelled:
+    fa-Arab/standard:
+    - وقتی
+- id: lexeme:vali
+  pos: CCONJ
+  gloss:
+    en: but
+  notes:
+    en: The same as اما (Yousef 2018 p. 139).
+  form: وَلی
+  spelled:
+    fa-Arab/standard:
+    - ولی
 - id: lexeme:ya
   pos: CCONJ
   gloss: {en: or}
@@ -2111,6 +2632,16 @@ lexemes:
   notes: {en: 'Literally ''ice pit'', the old desert ice-houses.'}
   form: یَخچال
   spelled: {fa-Arab/standard: [یخچال]}
+- id: lexeme:yazdah
+  pos: NUM
+  feats:
+    NumType: Card
+  gloss:
+    en: eleven
+  form: یازدَه
+  spelled:
+    fa-Arab/standard:
+    - یازده
 - id: lexeme:yek
   pos: NUM
   feats: {NumType: Card}

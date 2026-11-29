@@ -8,7 +8,7 @@ registers: [formal, neutral, colloquial]
 dimensions:
   NOUN: [Number, Definite]
   ADJ: [Degree, Number, Definite]
-  VERB: [VerbForm, Polarity, Mood, Aspect, Tense, Person, Number]
+  VERB: [VerbForm, Variant, Polarity, Mood, Aspect, Tense, Person, Number]
   AUX: [VerbForm, Polarity, Variant, Tense, Person, Number]
 # A verb is cited by its infinitive (the lexical form itself: خوردن), the merge of inf (ADR 0158).
 citation:
@@ -28,13 +28,13 @@ stemmed: [VERB, AUX]
 # the pronominal adverbs; every numeral). docs/rules/fa-closed.md lists them with Yousef's (2018) pages. REVIEW.
 closed:
   pos: [ADP, AUX, CCONJ, DET, NUM, PART, PRON, SCONJ]
-  also: ['lexeme:alan', 'lexeme:anja', 'lexeme:bad', 'lexeme:cheghadr', 'lexeme:chera', 'lexeme:chetor', 'lexeme:dadan', 'lexeme:dashtan', 'lexeme:gereftan', 'lexeme:ghabl', 'lexeme:inja', 'lexeme:kardan', 'lexeme:key', 'lexeme:khastan', 'lexeme:koja', 'lexeme:shayad', 'lexeme:shodan', 'lexeme:tavanestan', 'lexeme:zadan']
+  also: ['lexeme:akharin', 'lexeme:alan', 'lexeme:anja', 'lexeme:avval', 'lexeme:avvalin', 'lexeme:bad', 'lexeme:chandom', 'lexeme:chaharom', 'lexeme:dahom', 'lexeme:dovvom', 'lexeme:dovvomin', 'lexeme:panjom', 'lexeme:sevvom', 'lexeme:cheghadr', 'lexeme:chera', 'lexeme:chetor', 'lexeme:dadan', 'lexeme:dashtan', 'lexeme:gereftan', 'lexeme:ghabl', 'lexeme:ham', 'lexeme:inja', 'lexeme:kardan', 'lexeme:key', 'lexeme:khastan', 'lexeme:koja', 'lexeme:shayad', 'lexeme:shodan', 'lexeme:tavanestan', 'lexeme:zadan']
 features:
   Aspect: [Imp]
   Definite: [Ind]
-  Degree: [Cmp]
+  Degree: [Cmp, Sup]
   Mood: [Sub]
-  NumType: [Card]
+  NumType: [Card, Ord]
   Number: [Plur, Sing]
   Person: ['1', '2', '3']
   Polarity: [Neg]
@@ -44,8 +44,8 @@ features:
   # REVIEW: the copula's independent version (هست, hast: Yousef 2018 p. 183-185), which the three
   # existential هست tokens choose; its short version (است) is the unmarked one. Not UD's universal list: a
   # language-specific feature, as UD's Variant is elsewhere (Czech short and long forms).
-  Variant: [Long]
-  VerbForm: [Fin, Inf]
+  Variant: [Long, Short]
+  VerbForm: [Fin, Inf, Part]
 rules:
 - {id: 'rule:past', gloss: {en: 'the simple past: past stem + ending (رفتم, I went)'}, notes: {en: 'Each verb has a past stem: رفت- (go), آمد- (come), خورد- (eat), کرد- (do), خرید- (buy), دید- (see). He/she has no ending: رفت, he went. The negative adds na-: نرفتم.'}, was: 'construction:past'}
 - {id: 'rule:subjunctive', gloss: {en: 'the subjunctive: be- + present stem + ending after ''want'' and ''can'''}, notes: {en: "می\u200cخواهم یک کتاب بخرم: I want to buy a book. می\u200cتوانم ببینم؟ Can I see?"}, was: 'construction:subjunctive'}
@@ -92,6 +92,14 @@ labels:
 - {feats: {Aspect: Imp, Number: Sing, Person: '1', Polarity: Neg, Tense: Pres, VerbForm: Fin}, gloss: {en: 'negative present (mi-): I'}}
 - {feats: {Aspect: Imp, Number: Plur, Person: '2', Polarity: Neg, Tense: Pres, VerbForm: Fin}, gloss: {en: 'negative present (mi-): you (to several, or politely)'}}
 - {feats: {VerbForm: Inf}, gloss: {en: 'infinitive'}}
+- {feats: {Variant: Short, VerbForm: Inf}, gloss: {en: 'short infinitive (the past stem; after خواه- in the future)'}}
+- {feats: {VerbForm: Part}, gloss: {en: 'past participle (-e)'}}
+- {feats: {Number: Sing, Person: '1', VerbForm: Part}, gloss: {en: 'present perfect (-e + -am): I'}}
+- {feats: {Number: Sing, Person: '2', VerbForm: Part}, gloss: {en: 'present perfect (-e + -i): you (to one)'}}
+- {feats: {Number: Plur, Person: '1', VerbForm: Part}, gloss: {en: 'present perfect (-e + -im): we'}}
+- {feats: {Number: Plur, Person: '2', VerbForm: Part}, gloss: {en: 'present perfect (-e + -id): you (to several, or politely)'}}
+- {feats: {Number: Plur, Person: '3', VerbForm: Part}, gloss: {en: 'present perfect (-e + -and): they'}}
+- {feats: {Polarity: Neg, VerbForm: Part}, gloss: {en: 'negative past participle (na- … -e)'}}
 # How fa writes a lexical form (docs/rules/fa.md), read by @nabu/core `compileSpeller` for the profile's `spell`
 # and by `realise`; never shipped. A form is the word as courses/fa/vocalization.yaml marks it: the short vowels
 # a fatha, a kasra (a final -e's too) and a damma, a shadda, a tanvin; a long vowel its letter alone; a consonant
@@ -107,7 +115,7 @@ notation:
   sets:
     L: "[ء-يپچژکگی]"
     DT: "[دت]"
-    NV: "[\u064e\u0652]"
+    NV: "[\u064e\u0650\u0652]"
     AA: "[اآ]"
 # Rules in a lexicon (docs/rules-design.md; docs/rules/fa.md, which counts what they give). fa merges lexemes (ADR
 # 0158, 2026-11-28): a token's other lexemes (mi-, be-, na-, the person endings, -hā, -ān, -i, -tar, and the zeros:
@@ -121,6 +129,16 @@ realisation:
   blocks:
   - suffix:
     - {branch: stem, add: ""}  # the stem alone: the endings and na- are the token's own lexemes
+- id: 'rule:fa-participle'  # the past participle's stem is the past stem (Yousef 2018 section 11.12, p. 198: raft-e, gone)
+  when: {feats: {VerbForm: Part}, endsIn: "{DT}َن"}
+  blocks:
+  - suffix:
+    - {branch: stem, add: ""}
+- id: 'rule:fa-short-infinitive'  # the short infinitive is the past stem: the future's رفت in خواهم رفت (Yousef p. 164, 229)
+  when: {feats: {Variant: Short}, endsIn: "{DT}َن"}
+  blocks:
+  - suffix:
+    - {branch: stem, add: ""}
 - id: 'rule:fa-present-idan'  # an -idan verb's present stem: what remains once -idan goes (Yousef p. 159: residan, res), unless a single letter would (didan, bin: the verb lists its own)
   when: {pos: VERB, feats: {Tense: Pres}, endsIn: ".*.*یدَن"}
   blocks: []
@@ -132,6 +150,8 @@ realisation:
 phonology:
 - {id: 'rule:fa-past', branch: an, when: {feats: {Tense: Past}}, find: "{DT}َن{NV}", before: "+", to: "{DT}{NV}"}  # raftan + -am: raftam
 - {id: 'rule:fa-past', branch: an, when: {feats: {Tense: Past}}, find: "{DT}َن", at: end, to: "{DT}ْ"}  # āmadan: āmad
+- {id: 'rule:fa-participle', branch: an, when: {feats: {VerbForm: Part}}, find: "{DT}َن{NV}", before: "+", to: "{DT}{NV}"}  # neveshtan + -e: neveshte
+- {id: 'rule:fa-short-infinitive', branch: an, when: {feats: {Variant: Short}}, find: "{DT}َن", at: end, to: "{DT}ْ"}  # khāham nevesht
 - {id: 'rule:fa-present-idan', branch: stem, when: {pos: VERB, feats: {Tense: Pres}, endsIn: ".*.*یدَن"}, find: "{L}یدَن{NV}", before: "+", to: "{L}{NV}"}  # kharidan: mi-kharam
 - {id: 'rule:fa-present-idan', branch: stem, when: {pos: VERB, feats: {Tense: Pres}, endsIn: ".*.*یدَن"}, find: "{L}یدَن", at: end, to: "{L}"}  # bekhar
 - {id: 'rule:fa-present-andan', branch: stem, when: {pos: VERB, feats: {Tense: Pres}, endsIn: "اندَن"}, find: "اندَن{NV}", before: "+", to: "ان{NV}"}  # khāndan: mi-khānam

@@ -1,0 +1,384 @@
+# Persian (fa), the closed-first track (ADR 0162), unit 11: the past participle (-e on the past stem), the present
+# perfect (participle + است, or the person ending joined after a ZWNJ: نوشته‌ام), the pluperfect (participle + بود-),
+# the future (خواه- without mi- + the short infinitive: خواهم نوشت) and the passive (participle + شدن) (Yousef
+# 2018 sections 11.12, 12.3, 12.6, 12.8 and 12.13, pp. 198, 229, 238, 244, 258).
+# Written by the track's generator (library: nabu/notes/fa/generator); drafted by an LLM: every sentence awaits review.
+id: cf11
+title:
+  en: 'I have written, I will write: the perfect, the future and the passive'
+cefr: A1
+nodes:
+- id: fa.cf11.has-written
+  kind: lesson
+  introduces:
+  - lexeme:ptcp
+- id: fa.cf11.persons
+  kind: lesson
+  introduces: []
+- id: fa.cf11.had
+  kind: lesson
+  introduces: []
+- id: fa.cf11.will
+  kind: lesson
+  introduces:
+  - lexeme:inf.short
+- id: fa.cf11.was-written
+  kind: lesson
+  introduces: []
+sentences:
+- id: s.cf11.1
+  node: fa.cf11.has-written
+  forms:
+    fa-Arab/standard:
+      text: کاوه نامه نوشته است.
+      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: نوشته, lexemes: [{lexeme: neveshtan, surface: نوشت, base: true}, {lexeme: ptcp, surface: ه}], readings: {persian-transcription: nevešte}}, {surface: است, lexemes: [
+            {lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: کاوه نامه نوشته است
+  translations:
+    en: |-
+      Kaveh has written a letter.
+      Kaveh has written the letter.
+      Kaveh wrote a letter.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf11.2
+  node: fa.cf11.has-written
+  forms:
+    fa-Arab/standard:
+      text: نسرین به ما گفته است.
+      tokens: [{surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: گفته, lexemes: [{lexeme: goftan, surface: گفت, base: true}, {lexeme: ptcp, surface: ه}], readings: {persian-transcription: gofte}},
+        {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: نسرین به ما گفته است
+  translations:
+    en: |-
+      Nasrin has told us.
+      Nasrin told us.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf11.3
+  node: fa.cf11.has-written
+  forms:
+    fa-Arab/standard:
+      text: او از کاوه پرسیده است.
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: از, lexeme: az, readings: {persian-transcription: az}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: پرسیده, lexemes: [{lexeme: pursidan, surface: پرسید, base: true}, {lexeme: ptcp, surface: ه}], readings: {persian-transcription: porside}},
+        {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: او از کاوه پرسیده است
+  translations:
+    en: |-
+      He has asked Kaveh.
+      She has asked Kaveh.
+      He asked Kaveh.
+      She asked Kaveh.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf11.4
+  node: fa.cf11.has-written
+  forms:
+    fa-Arab/standard:
+      text: "من نامه نوشته\u200cام."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: "نوشته\u200cام", lexemes: [{lexeme: neveshtan, surface: نوشت, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 1sg, surface: ام}], readings: {persian-transcription: nevešte-am}}]
+      reverse: "[من] نامه نوشته\u200cام"
+  translations:
+    en: |-
+      I have written a letter.
+      I've written a letter.
+      I have written the letter.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf11.5
+  node: fa.cf11.has-written
+  forms:
+    fa-Arab/standard:
+      text: "شما از کاوه پرسیده\u200cاید؟"
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: از, lexeme: az, readings: {persian-transcription: az}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: "پرسیده\u200cاید", lexemes: [{lexeme: pursidan, surface: پرسید, base: true}, {lexeme: ptcp,
+              surface: "ه\u200c"}, {lexeme: 2pl, surface: اید}], readings: {persian-transcription: porside-id}}]
+      reverse: "[شما] از کاوه پرسیده\u200cاید\n[تو] از کاوه پرسیده\u200cای"
+  translations:
+    en: |-
+      Have you asked Kaveh?
+      Did you ask Kaveh?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf11.6
+  node: fa.cf11.persons
+  forms:
+    fa-Arab/standard:
+      text: "ما نامه\u200cها را نوشته\u200cایم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: "نامه\u200cها", lexemes: [{lexeme: name, surface: "نامه\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: nāme-hā}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: "نوشته\u200cایم", lexemes: [
+            {lexeme: neveshtan, surface: نوشت, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 1pl, surface: ایم}], readings: {persian-transcription: nevešte-im}}]
+      reverse: "[ما] نامه\u200cها را نوشته\u200cایم"
+  translations:
+    en: |-
+      We have written the letters.
+      We've written the letters.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf11.7
+  node: fa.cf11.persons
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها به نسرین گفته\u200cاند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: "گفته\u200cاند", lexemes: [
+            {lexeme: goftan, surface: گفت, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 3pl, surface: اند}], readings: {persian-transcription: gofte-and}}]
+      reverse: "آن\u200cها به نسرین گفته\u200cاند\nایشان به نسرین گفته\u200cاند"
+  translations:
+    en: |-
+      They have told Nasrin.
+      They've told Nasrin.
+      They told Nasrin.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf11.8
+  node: fa.cf11.persons
+  forms:
+    fa-Arab/standard:
+      text: "تو این را دانسته\u200cای؟"
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: "دانسته\u200cای", lexemes: [{lexeme: danestan, surface: دانست, base: true}, {lexeme: ptcp, surface: "ه\u200c"},
+            {lexeme: 2sg, surface: ای}], readings: {persian-transcription: dāneste-i}}]
+      reverse: "[تو] این را دانسته\u200cای\n[شما] این را دانسته\u200cاید"
+  translations:
+    en: |-
+      Have you known this?
+      Did you know this?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf11.9
+  node: fa.cf11.persons
+  forms:
+    fa-Arab/standard:
+      text: "من هیچ\u200cچیز نگفته\u200cام."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: "هیچ\u200cچیز", lexeme: hichchiz, readings: {persian-transcription: hič-čiz}}, {surface: "نگفته\u200cام", lexemes: [{lexeme: neg, surface: ن}, {lexeme: goftan, surface: گفت, base: true}, {lexeme: ptcp, surface: "ه\u200c"},
+            {lexeme: 1sg, surface: ام}], readings: {persian-transcription: ná-gofte-am}}]
+      reverse: "[من] هیچ\u200cچیز نگفته\u200cام"
+  translations:
+    en: |-
+      I haven't said anything.
+      I have said nothing.
+      I have not said anything.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf11.10
+  node: fa.cf11.persons
+  forms:
+    fa-Arab/standard:
+      text: کاوه نامه ننوشته است.
+      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: ننوشته, lexemes: [{lexeme: neg, surface: ن}, {lexeme: neveshtan, surface: نوشت, base: true}, {lexeme: ptcp, surface: ه}], readings: {persian-transcription: ná-nevešte}},
+        {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: کاوه نامه ننوشته است
+  translations:
+    en: |-
+      Kaveh hasn't written a letter.
+      Kaveh has not written the letter.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf11.11
+  node: fa.cf11.had
+  forms:
+    fa-Arab/standard:
+      text: من نامه نوشته بودم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: نوشته, lexemes: [{lexeme: neveshtan, surface: نوشت, base: true}, {lexeme: ptcp, surface: ه}], readings: {persian-transcription: nevešte}}, {surface: بودم, lexemes: [
+            {lexeme: budan, surface: بود, base: true}, {lexeme: past}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: búdam}}]
+      reverse: '[من] نامه نوشته بودم'
+  translations:
+    en: |-
+      I had written a letter.
+      I'd written a letter.
+      I had written the letter.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf11.12
+  node: fa.cf11.had
+  forms:
+    fa-Arab/standard:
+      text: کاوه قبل از نسرین گفته بود.
+      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: قبل, lexeme: ghabl, readings: {persian-transcription: qabl}}, {surface: از, lexeme: az, readings: {persian-transcription: az}}, {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: گفته, lexemes: [{lexeme: goftan, surface: گفت, base: true},
+            {lexeme: ptcp, surface: ه}], readings: {persian-transcription: gofte}}, {surface: بود, lexemes: [{lexeme: budan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: bud}}]
+      reverse: کاوه قبل از نسرین گفته بود
+  translations:
+    en: |-
+      Kaveh had said it before Nasrin.
+      Kaveh had told before Nasrin.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf11.13
+  node: fa.cf11.had
+  forms:
+    fa-Arab/standard:
+      text: ما از او نپرسیده بودیم.
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: از, lexeme: az, readings: {persian-transcription: az}}, {surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: نپرسیده, lexemes: [{lexeme: neg, surface: ن}, {lexeme: pursidan, surface: پرسید, base: true}, {lexeme: ptcp,
+              surface: ه}], readings: {persian-transcription: ná-porside}}, {surface: بودیم, lexemes: [{lexeme: budan, surface: بود, base: true}, {lexeme: past}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: búdim}}]
+      reverse: '[ما] از او نپرسیده بودیم'
+  translations:
+    en: |-
+      We had not asked him.
+      We hadn't asked her.
+      We had not asked her.
+      We hadn't asked him.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf11.14
+  node: fa.cf11.had
+  forms:
+    fa-Arab/standard:
+      text: "وقتی کاوه اینجا بود، نسرین نامه\u200cاش را نوشته بود."
+      tokens: [{surface: وقتی, lexeme: vaghti, readings: {persian-transcription: vaqti}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: بود, lexemes: [{lexeme: budan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: bud}},
+        {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: "نامه\u200cاش", lexemes: [{lexeme: name, surface: "نامه\u200c", base: true}, {lexeme: poss-3sg, surface: اش}], readings: {persian-transcription: nāme-aš}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: نوشته, lexemes: [
+            {lexeme: neveshtan, surface: نوشت, base: true}, {lexeme: ptcp, surface: ه}], readings: {persian-transcription: nevešte}}, {surface: بود, lexemes: [{lexeme: budan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: bud}}]
+      reverse: "وقتی کاوه اینجا بود نسرین نامه\u200cاش را نوشته بود"
+  translations:
+    en: |-
+      When Kaveh was here, Nasrin had written her letter.
+      When Kaveh was here, Nasrin had already written her letter.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf11.15
+  node: fa.cf11.will
+  forms:
+    fa-Arab/standard:
+      text: من نامه خواهم نوشت.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: خواهم, lexemes: [{lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: xā́ham}}, {surface: نوشت,
+          lexemes: [{lexeme: neveshtan, base: true}, {lexeme: inf.short}], readings: {persian-transcription: nevešt}}]
+      reverse: '[من] نامه خواهم نوشت'
+  translations:
+    en: |-
+      I will write a letter.
+      I'll write a letter.
+      I will write the letter.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf11.16
+  node: fa.cf11.will
+  forms:
+    fa-Arab/standard:
+      text: کاوه به نسرین خواهد گفت.
+      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: خواهد, lexemes: [{lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 3sg,
+              surface: د}], readings: {persian-transcription: xā́had}}, {surface: گفت, lexemes: [{lexeme: goftan, base: true}, {lexeme: inf.short}], readings: {persian-transcription: goft}}]
+      reverse: کاوه به نسرین خواهد گفت
+  translations:
+    en: |-
+      Kaveh will tell Nasrin.
+      Kaveh is going to tell Nasrin.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf11.17
+  node: fa.cf11.will
+  forms:
+    fa-Arab/standard:
+      text: ما از او نخواهیم پرسید.
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: از, lexeme: az, readings: {persian-transcription: az}}, {surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: نخواهیم, lexemes: [{lexeme: neg, surface: ن}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
+            {lexeme: 1pl, surface: یم}], readings: {persian-transcription: ná-xāhim}}, {surface: پرسید, lexemes: [{lexeme: pursidan, base: true}, {lexeme: inf.short}], readings: {persian-transcription: porsid}}]
+      reverse: '[ما] از او نخواهیم پرسید'
+  translations:
+    en: |-
+      We will not ask him.
+      We won't ask her.
+      We will not ask her.
+      We won't ask him.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf11.18
+  node: fa.cf11.will
+  forms:
+    fa-Arab/standard:
+      text: شما کی نامه خواهید نوشت؟
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: کی, lexeme: key, vocalized: کِی, readings: {persian-transcription: key}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: خواهید, lexemes: [{lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
+            {lexeme: 2pl, surface: ید}], readings: {persian-transcription: xā́hid}}, {surface: نوشت, lexemes: [{lexeme: neveshtan, base: true}, {lexeme: inf.short}], readings: {persian-transcription: nevešt}}]
+      reverse: |-
+        [شما] کی نامه خواهید نوشت
+        [تو] کی نامه خواهی نوشت
+  translations:
+    en: |-
+      When will you write the letter?
+      When are you going to write the letter?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf11.19
+  node: fa.cf11.will
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها خواهند دانست."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: خواهند, lexemes: [{lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
+            {lexeme: 3pl, surface: ند}], readings: {persian-transcription: xā́hand}}, {surface: دانست, lexemes: [{lexeme: danestan, base: true}, {lexeme: inf.short}], readings: {persian-transcription: dānest}}]
+      reverse: "آن\u200cها خواهند دانست\nایشان خواهند دانست"
+  translations:
+    en: |-
+      They will know.
+      They'll know.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf11.20
+  node: fa.cf11.was-written
+  forms:
+    fa-Arab/standard:
+      text: نامه نوشته شد.
+      tokens: [{surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: نوشته, lexemes: [{lexeme: neveshtan, surface: نوشت, base: true}, {lexeme: ptcp, surface: ه}], readings: {persian-transcription: nevešte}}, {surface: شد, lexemes: [{lexeme: shodan, base: true},
+            {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: šod}}]
+      reverse: نامه نوشته شد
+  translations:
+    en: |-
+      The letter was written.
+      The letter has been written.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf11.21
+  node: fa.cf11.was-written
+  forms:
+    fa-Arab/standard:
+      text: "نامه\u200cها نوشته می\u200cشوند."
+      tokens: [{surface: "نامه\u200cها", lexemes: [{lexeme: name, surface: "نامه\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: nāme-hā}}, {surface: نوشته, lexemes: [{lexeme: neveshtan, surface: نوشت, base: true}, {lexeme: ptcp,
+              surface: ه}], readings: {persian-transcription: nevešte}}, {surface: "می\u200cشوند", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: shodan, surface: شو, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: mí-šavand}}]
+      reverse: "نامه\u200cها نوشته می\u200cشوند\nنامه\u200cها نوشته می\u200cشود"
+  translations:
+    en: |-
+      The letters are being written.
+      The letters are written.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf11.22
+  node: fa.cf11.was-written
+  forms:
+    fa-Arab/standard:
+      text: این نامه برای نسرین نوشته شد.
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: برای, lexeme: baraye, readings: {persian-transcription: barāye}}, {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: نوشته, lexemes: [{lexeme: neveshtan, surface: نوشت,
+              base: true}, {lexeme: ptcp, surface: ه}], readings: {persian-transcription: nevešte}}, {surface: شد, lexemes: [{lexeme: shodan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: šod}}]
+      reverse: این نامه برای نسرین نوشته شد
+  translations:
+    en: This letter was written for Nasrin.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf11.23
+  node: fa.cf11.was-written
+  forms:
+    fa-Arab/standard:
+      text: جعبه باز شد.
+      tokens: [{surface: جعبه, lexeme: jabe, readings: {persian-transcription: jaʿbe}}, {surface: باز, lexeme: baz, readings: {persian-transcription: bāz}}, {surface: شد, lexemes: [{lexeme: shodan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: šod}}]
+      reverse: جعبه باز شد
+  translations:
+    en: |-
+      The box opened.
+      The box was opened.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
