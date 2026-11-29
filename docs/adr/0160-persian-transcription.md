@@ -1,6 +1,6 @@
 # 0160. A Latin transcription of Persian as ruby, with its stress, spelled from the lexical forms
 
-- Status: Proposed
+- Status: Accepted (2026-11-29, the owner: "Ya that's good")
 - Date: 2026-11-29
 - Builds on [0109](0109-names-and-schemes-are-data.md) (reading schemes are data), [0129](0129-chaghatay-arabic-with-word-ruby.md)
   (a reading over the whole word, checked against the form), [0131](0131-readings-on-new-words.md) (readings on new
