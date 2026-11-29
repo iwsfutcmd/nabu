@@ -69,6 +69,7 @@ declare const styles: {
   readonly pairColumn: string;
   readonly pairs: string;
   readonly part: string;
+  readonly partBody: string;
   readonly partGloss: string;
   readonly partName: string;
   readonly partNote: string;

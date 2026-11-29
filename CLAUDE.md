@@ -843,6 +843,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   sentence teaches; `askedParts`); a word the card shows is given. A word with no form gets no card. Never credit a part
   whose text the card shows, and never make a built word the card hands over (its own word typed as shown and accepted:
   fa's unwritten ezafe).
+- A word's parts are listed as a sum (`PartsList`, ADR 0152 amendment): one a line in the order they join, each after
+  the first marked +, in one box, in the word's direction; never chips in a row that wraps.
 - Other parts offered (`otherParts`): from the unit or earlier, at least one a form, never a form whose label overlaps
   the one the word stands in (`overlapping`: feminine beside feminine plural; REVIEW). What the sentence means shows
   only once answered.

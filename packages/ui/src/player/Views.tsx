@@ -1153,8 +1153,8 @@ const builtFill = (
 
 /**
  * Parts to whole (ADR 0152): what the sentence means, the sentence with one word left out, that
- * word's parts in its own order (in the target's direction), and a field to type the word in. The
- * field is described by all three, so a screen reader hears the parts as focus lands on it.
+ * word's parts as a sum in its own order (in the target's direction), and a field to type the word
+ * in. The field is described by all three, so a screen reader hears the parts as focus lands on it.
  */
 export const PartsWholeView = (props: Props<PartsWhole>): JSX.Element => {
   const { ex } = props;
@@ -1170,7 +1170,6 @@ export const PartsWholeView = (props: Props<PartsWhole>): JSX.Element => {
         <T as="p" text={ex.hint} />
         <PersonsNote persons={ex.persons} prompt={ex.hint} />
       </div>
-      <AnswerAudio props={props} />
       <GapSentence
         before={ex.before}
         after={ex.after}
@@ -1192,6 +1191,8 @@ export const PartsWholeView = (props: Props<PartsWhole>): JSX.Element => {
         answer={ex.whole}
         parts={["hint", "gap", "prompt"]}
       />
+      {/* Last, where the room kept for it (P15) leaves the sentence, its parts and the field together. */}
+      <AnswerAudio props={props} />
     </div>
   );
 };
