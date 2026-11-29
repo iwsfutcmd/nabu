@@ -383,7 +383,7 @@
           "items": { "$ref": "common.schema.json#/$defs/LexemeId" }
         },
         "own": {
-          "description": "Of a realisation rule or a rewrite: the lexeme has these values of itself (a comma: one of them), as its entry stores them or else its language's defaults give them for a feature its category has of itself (`lexical`): a Slovak noun's gender and animacy, which choose its declension.",
+          "description": "Of a realisation rule, a rewrite, or an allomorph (of the base it follows, or the next word): the lexeme has these values of itself (a comma: one of them), as its entry stores them or else its language's defaults give them for a feature its category has of itself (`lexical`): a Slovak noun's gender and animacy, which choose its declension (an agreeing word's cell has the same values, brought by its lexemes).",
           "$ref": "common.schema.json#/$defs/UdFeatures"
         },
         "context": {

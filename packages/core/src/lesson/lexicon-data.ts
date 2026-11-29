@@ -292,7 +292,8 @@ const childMode = (mode: Mode, key: string, value: unknown): Mode => {
       if (key === "regularised") return "regularised";
       if (key === "readings") return "readings";
       if (key === "gloss" || key === "notes") return "support";
-      if (key === "form" || key === "stem") return typeof value === "string" || isObject(value) ? "lexical" : "auto";
+      // A circumfix's part before the base (an allomorph's `prefix`) is a lexical form as its `form` is.
+      if (key === "form" || key === "stem" || key === "prefix") return typeof value === "string" || isObject(value) ? "lexical" : "auto";
       if (key === "after" || key === "before" || key === "when") return "condition";
       if (key === "notation") return "notation";
       return CODE_KEYS.has(key) ? "code" : "auto";

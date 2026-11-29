@@ -1,0 +1,4518 @@
+{
+ "$comment": "A merging language's allomorphs (ADR 0158) on zz, an invented fixture language given whole: an allomorph's `prefix` is a circumfix's part before the base (bar's participle g-…-t, sk's superlative naj-…-š-), written before the word as it stands where its lexeme merges, and the rewrites run over the whole; an allomorph that is `none` leaves the lexeme no form where its conditions hold (a defective paradigm: a plural-only noun's singular); an allomorph's `own` reads the values its base has of itself, which an agreeing word's cell has only as brought by its lexemes; an affix whose every allomorph is chosen by its context is chosen where one holds, and the word cannot be made where none does.",
+ "vectors": [
+  {
+   "id": "realise/allomorphs/circumfix",
+   "op": "realise-token",
+   "args": {
+    "language": {
+     "id": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "dimensions": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Case",
+       "Number"
+      ],
+      "ADJ": [
+       "Case",
+       "Gender",
+       "Number"
+      ]
+     },
+     "lexical": {
+      "NOUN": [
+       "Gender"
+      ]
+     },
+     "features": {
+      "VerbForm": [
+       "Inf",
+       "Part"
+      ],
+      "Case": [
+       "Nom",
+       "Gen"
+      ],
+      "Number": [
+       "Sing",
+       "Plur"
+      ],
+      "Gender": [
+       "Fem",
+       "Masc"
+      ]
+     },
+     "requires": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Number"
+      ]
+     },
+     "classes": [
+      {
+       "id": "strong",
+       "pos": "VERB",
+       "gloss": {
+        "en": "participle in -n"
+       }
+      },
+      {
+       "id": "modal",
+       "pos": "VERB",
+       "gloss": {
+        "en": "participle with no ge-"
+       }
+      },
+      {
+       "id": "plural-only",
+       "pos": "NOUN",
+       "gloss": {
+        "en": "no singular"
+       }
+      },
+      {
+       "id": "er",
+       "pos": "NOUN",
+       "gloss": {
+        "en": "plural in -er"
+       }
+      }
+     ],
+     "notation": {
+      "sets": {
+       "C": "[bcdfghjklmnpqrstvwxz]"
+      }
+     },
+     "phonology": [
+      {
+       "id": "rule:zz-ge",
+       "find": "ge+",
+       "at": "start",
+       "before": "g",
+       "to": ""
+      }
+     ]
+    },
+    "lexicon": {
+     "language": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "lexemes": [
+      {
+       "id": "lexeme:fem",
+       "realises": {
+        "Gender": "Fem"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "ADJ"
+        ],
+        "lacks": [
+         "Gender",
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gen",
+       "realises": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN",
+         "ADJ"
+        ],
+        "lacks": [
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "es",
+         "after": {
+          "own": {
+           "Gender": "Fem"
+          }
+         }
+        },
+        {
+         "form": "er",
+         "after": {
+          "pos": "ADJ",
+          "feats": {
+           "Gender": "Fem"
+          }
+         }
+        },
+        {
+         "form": "s"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gor",
+       "pos": "VERB",
+       "classes": [
+        "strong"
+       ],
+       "form": "gor"
+      },
+      {
+       "id": "lexeme:hus",
+       "pos": "NOUN",
+       "classes": [
+        "er"
+       ],
+       "form": "hus"
+      },
+      {
+       "id": "lexeme:kat",
+       "pos": "VERB",
+       "form": "kat"
+      },
+      {
+       "id": "lexeme:lauf",
+       "pos": "VERB",
+       "classes": [
+        "strong"
+       ],
+       "form": "lauf"
+      },
+      {
+       "id": "lexeme:leut",
+       "pos": "NOUN",
+       "classes": [
+        "plural-only"
+       ],
+       "form": "leut"
+      },
+      {
+       "id": "lexeme:mog",
+       "pos": "VERB",
+       "classes": [
+        "modal"
+       ],
+       "form": "mog"
+      },
+      {
+       "id": "lexeme:nar",
+       "pos": "NOUN",
+       "feats": {
+        "Gender": "Fem"
+       },
+       "form": "nar"
+      },
+      {
+       "id": "lexeme:pl",
+       "realises": {
+        "Number": "Plur"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Number"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "er",
+         "after": {
+          "class": "er"
+         }
+        },
+        {
+         "form": "",
+         "after": {
+          "class": "plural-only"
+         }
+        }
+       ]
+      },
+      {
+       "id": "lexeme:ptcp",
+       "realises": {
+        "VerbForm": "Part"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "n",
+         "after": {
+          "class": "modal"
+         }
+        },
+        {
+         "form": "n",
+         "prefix": "ge",
+         "after": {
+          "class": "strong"
+         }
+        },
+        {
+         "form": "t",
+         "prefix": "ge"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:rot",
+       "pos": "ADJ",
+       "form": "rot"
+      },
+      {
+       "id": "lexeme:sg",
+       "realises": {
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Number"
+        ]
+       },
+       "allomorphs": [
+        {
+         "none": true,
+         "after": {
+          "class": "plural-only"
+         }
+        },
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:tor",
+       "pos": "NOUN",
+       "form": "tor"
+      }
+     ]
+    },
+    "lexemes": [
+     {
+      "lexeme": "lexeme:kat",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ptcp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ge+kat+t",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "VerbForm": "Part"
+     },
+     "inflected": true
+    }
+   },
+   "note": "the participle's g-…-t: its prefix written before the word as the lexeme merges onto it"
+  },
+  {
+   "id": "realise/allomorphs/circumfix/class",
+   "op": "realise-token",
+   "args": {
+    "language": {
+     "id": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "dimensions": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Case",
+       "Number"
+      ],
+      "ADJ": [
+       "Case",
+       "Gender",
+       "Number"
+      ]
+     },
+     "lexical": {
+      "NOUN": [
+       "Gender"
+      ]
+     },
+     "features": {
+      "VerbForm": [
+       "Inf",
+       "Part"
+      ],
+      "Case": [
+       "Nom",
+       "Gen"
+      ],
+      "Number": [
+       "Sing",
+       "Plur"
+      ],
+      "Gender": [
+       "Fem",
+       "Masc"
+      ]
+     },
+     "requires": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Number"
+      ]
+     },
+     "classes": [
+      {
+       "id": "strong",
+       "pos": "VERB",
+       "gloss": {
+        "en": "participle in -n"
+       }
+      },
+      {
+       "id": "modal",
+       "pos": "VERB",
+       "gloss": {
+        "en": "participle with no ge-"
+       }
+      },
+      {
+       "id": "plural-only",
+       "pos": "NOUN",
+       "gloss": {
+        "en": "no singular"
+       }
+      },
+      {
+       "id": "er",
+       "pos": "NOUN",
+       "gloss": {
+        "en": "plural in -er"
+       }
+      }
+     ],
+     "notation": {
+      "sets": {
+       "C": "[bcdfghjklmnpqrstvwxz]"
+      }
+     },
+     "phonology": [
+      {
+       "id": "rule:zz-ge",
+       "find": "ge+",
+       "at": "start",
+       "before": "g",
+       "to": ""
+      }
+     ]
+    },
+    "lexicon": {
+     "language": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "lexemes": [
+      {
+       "id": "lexeme:fem",
+       "realises": {
+        "Gender": "Fem"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "ADJ"
+        ],
+        "lacks": [
+         "Gender",
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gen",
+       "realises": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN",
+         "ADJ"
+        ],
+        "lacks": [
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "es",
+         "after": {
+          "own": {
+           "Gender": "Fem"
+          }
+         }
+        },
+        {
+         "form": "er",
+         "after": {
+          "pos": "ADJ",
+          "feats": {
+           "Gender": "Fem"
+          }
+         }
+        },
+        {
+         "form": "s"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gor",
+       "pos": "VERB",
+       "classes": [
+        "strong"
+       ],
+       "form": "gor"
+      },
+      {
+       "id": "lexeme:hus",
+       "pos": "NOUN",
+       "classes": [
+        "er"
+       ],
+       "form": "hus"
+      },
+      {
+       "id": "lexeme:kat",
+       "pos": "VERB",
+       "form": "kat"
+      },
+      {
+       "id": "lexeme:lauf",
+       "pos": "VERB",
+       "classes": [
+        "strong"
+       ],
+       "form": "lauf"
+      },
+      {
+       "id": "lexeme:leut",
+       "pos": "NOUN",
+       "classes": [
+        "plural-only"
+       ],
+       "form": "leut"
+      },
+      {
+       "id": "lexeme:mog",
+       "pos": "VERB",
+       "classes": [
+        "modal"
+       ],
+       "form": "mog"
+      },
+      {
+       "id": "lexeme:nar",
+       "pos": "NOUN",
+       "feats": {
+        "Gender": "Fem"
+       },
+       "form": "nar"
+      },
+      {
+       "id": "lexeme:pl",
+       "realises": {
+        "Number": "Plur"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Number"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "er",
+         "after": {
+          "class": "er"
+         }
+        },
+        {
+         "form": "",
+         "after": {
+          "class": "plural-only"
+         }
+        }
+       ]
+      },
+      {
+       "id": "lexeme:ptcp",
+       "realises": {
+        "VerbForm": "Part"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "n",
+         "after": {
+          "class": "modal"
+         }
+        },
+        {
+         "form": "n",
+         "prefix": "ge",
+         "after": {
+          "class": "strong"
+         }
+        },
+        {
+         "form": "t",
+         "prefix": "ge"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:rot",
+       "pos": "ADJ",
+       "form": "rot"
+      },
+      {
+       "id": "lexeme:sg",
+       "realises": {
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Number"
+        ]
+       },
+       "allomorphs": [
+        {
+         "none": true,
+         "after": {
+          "class": "plural-only"
+         }
+        },
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:tor",
+       "pos": "NOUN",
+       "form": "tor"
+      }
+     ]
+    },
+    "lexemes": [
+     {
+      "lexeme": "lexeme:lauf",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ptcp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ge+lauf+n",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "VerbForm": "Part"
+     },
+     "inflected": true
+    }
+   },
+   "note": "a strong verb's participle: the allomorph its class chooses, with its own prefix (ge-…-n)"
+  },
+  {
+   "id": "realise/allomorphs/circumfix/rewrite",
+   "op": "realise-token",
+   "args": {
+    "language": {
+     "id": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "dimensions": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Case",
+       "Number"
+      ],
+      "ADJ": [
+       "Case",
+       "Gender",
+       "Number"
+      ]
+     },
+     "lexical": {
+      "NOUN": [
+       "Gender"
+      ]
+     },
+     "features": {
+      "VerbForm": [
+       "Inf",
+       "Part"
+      ],
+      "Case": [
+       "Nom",
+       "Gen"
+      ],
+      "Number": [
+       "Sing",
+       "Plur"
+      ],
+      "Gender": [
+       "Fem",
+       "Masc"
+      ]
+     },
+     "requires": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Number"
+      ]
+     },
+     "classes": [
+      {
+       "id": "strong",
+       "pos": "VERB",
+       "gloss": {
+        "en": "participle in -n"
+       }
+      },
+      {
+       "id": "modal",
+       "pos": "VERB",
+       "gloss": {
+        "en": "participle with no ge-"
+       }
+      },
+      {
+       "id": "plural-only",
+       "pos": "NOUN",
+       "gloss": {
+        "en": "no singular"
+       }
+      },
+      {
+       "id": "er",
+       "pos": "NOUN",
+       "gloss": {
+        "en": "plural in -er"
+       }
+      }
+     ],
+     "notation": {
+      "sets": {
+       "C": "[bcdfghjklmnpqrstvwxz]"
+      }
+     },
+     "phonology": [
+      {
+       "id": "rule:zz-ge",
+       "find": "ge+",
+       "at": "start",
+       "before": "g",
+       "to": ""
+      }
+     ]
+    },
+    "lexicon": {
+     "language": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "lexemes": [
+      {
+       "id": "lexeme:fem",
+       "realises": {
+        "Gender": "Fem"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "ADJ"
+        ],
+        "lacks": [
+         "Gender",
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gen",
+       "realises": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN",
+         "ADJ"
+        ],
+        "lacks": [
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "es",
+         "after": {
+          "own": {
+           "Gender": "Fem"
+          }
+         }
+        },
+        {
+         "form": "er",
+         "after": {
+          "pos": "ADJ",
+          "feats": {
+           "Gender": "Fem"
+          }
+         }
+        },
+        {
+         "form": "s"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gor",
+       "pos": "VERB",
+       "classes": [
+        "strong"
+       ],
+       "form": "gor"
+      },
+      {
+       "id": "lexeme:hus",
+       "pos": "NOUN",
+       "classes": [
+        "er"
+       ],
+       "form": "hus"
+      },
+      {
+       "id": "lexeme:kat",
+       "pos": "VERB",
+       "form": "kat"
+      },
+      {
+       "id": "lexeme:lauf",
+       "pos": "VERB",
+       "classes": [
+        "strong"
+       ],
+       "form": "lauf"
+      },
+      {
+       "id": "lexeme:leut",
+       "pos": "NOUN",
+       "classes": [
+        "plural-only"
+       ],
+       "form": "leut"
+      },
+      {
+       "id": "lexeme:mog",
+       "pos": "VERB",
+       "classes": [
+        "modal"
+       ],
+       "form": "mog"
+      },
+      {
+       "id": "lexeme:nar",
+       "pos": "NOUN",
+       "feats": {
+        "Gender": "Fem"
+       },
+       "form": "nar"
+      },
+      {
+       "id": "lexeme:pl",
+       "realises": {
+        "Number": "Plur"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Number"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "er",
+         "after": {
+          "class": "er"
+         }
+        },
+        {
+         "form": "",
+         "after": {
+          "class": "plural-only"
+         }
+        }
+       ]
+      },
+      {
+       "id": "lexeme:ptcp",
+       "realises": {
+        "VerbForm": "Part"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "n",
+         "after": {
+          "class": "modal"
+         }
+        },
+        {
+         "form": "n",
+         "prefix": "ge",
+         "after": {
+          "class": "strong"
+         }
+        },
+        {
+         "form": "t",
+         "prefix": "ge"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:rot",
+       "pos": "ADJ",
+       "form": "rot"
+      },
+      {
+       "id": "lexeme:sg",
+       "realises": {
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Number"
+        ]
+       },
+       "allomorphs": [
+        {
+         "none": true,
+         "after": {
+          "class": "plural-only"
+         }
+        },
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:tor",
+       "pos": "NOUN",
+       "form": "tor"
+      }
+     ]
+    },
+    "lexemes": [
+     {
+      "lexeme": "lexeme:gor",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ptcp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "gor+n",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:zz-ge"
+      }
+     ],
+     "feats": {
+      "VerbForm": "Part"
+     },
+     "inflected": true
+    }
+   },
+   "note": "the rewrites run over the whole: ge- goes before g (ge+gor+n is gorn)"
+  },
+  {
+   "id": "realise/allomorphs/circumfix/none",
+   "op": "realise-token",
+   "args": {
+    "language": {
+     "id": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "dimensions": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Case",
+       "Number"
+      ],
+      "ADJ": [
+       "Case",
+       "Gender",
+       "Number"
+      ]
+     },
+     "lexical": {
+      "NOUN": [
+       "Gender"
+      ]
+     },
+     "features": {
+      "VerbForm": [
+       "Inf",
+       "Part"
+      ],
+      "Case": [
+       "Nom",
+       "Gen"
+      ],
+      "Number": [
+       "Sing",
+       "Plur"
+      ],
+      "Gender": [
+       "Fem",
+       "Masc"
+      ]
+     },
+     "requires": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Number"
+      ]
+     },
+     "classes": [
+      {
+       "id": "strong",
+       "pos": "VERB",
+       "gloss": {
+        "en": "participle in -n"
+       }
+      },
+      {
+       "id": "modal",
+       "pos": "VERB",
+       "gloss": {
+        "en": "participle with no ge-"
+       }
+      },
+      {
+       "id": "plural-only",
+       "pos": "NOUN",
+       "gloss": {
+        "en": "no singular"
+       }
+      },
+      {
+       "id": "er",
+       "pos": "NOUN",
+       "gloss": {
+        "en": "plural in -er"
+       }
+      }
+     ],
+     "notation": {
+      "sets": {
+       "C": "[bcdfghjklmnpqrstvwxz]"
+      }
+     },
+     "phonology": [
+      {
+       "id": "rule:zz-ge",
+       "find": "ge+",
+       "at": "start",
+       "before": "g",
+       "to": ""
+      }
+     ]
+    },
+    "lexicon": {
+     "language": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "lexemes": [
+      {
+       "id": "lexeme:fem",
+       "realises": {
+        "Gender": "Fem"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "ADJ"
+        ],
+        "lacks": [
+         "Gender",
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gen",
+       "realises": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN",
+         "ADJ"
+        ],
+        "lacks": [
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "es",
+         "after": {
+          "own": {
+           "Gender": "Fem"
+          }
+         }
+        },
+        {
+         "form": "er",
+         "after": {
+          "pos": "ADJ",
+          "feats": {
+           "Gender": "Fem"
+          }
+         }
+        },
+        {
+         "form": "s"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gor",
+       "pos": "VERB",
+       "classes": [
+        "strong"
+       ],
+       "form": "gor"
+      },
+      {
+       "id": "lexeme:hus",
+       "pos": "NOUN",
+       "classes": [
+        "er"
+       ],
+       "form": "hus"
+      },
+      {
+       "id": "lexeme:kat",
+       "pos": "VERB",
+       "form": "kat"
+      },
+      {
+       "id": "lexeme:lauf",
+       "pos": "VERB",
+       "classes": [
+        "strong"
+       ],
+       "form": "lauf"
+      },
+      {
+       "id": "lexeme:leut",
+       "pos": "NOUN",
+       "classes": [
+        "plural-only"
+       ],
+       "form": "leut"
+      },
+      {
+       "id": "lexeme:mog",
+       "pos": "VERB",
+       "classes": [
+        "modal"
+       ],
+       "form": "mog"
+      },
+      {
+       "id": "lexeme:nar",
+       "pos": "NOUN",
+       "feats": {
+        "Gender": "Fem"
+       },
+       "form": "nar"
+      },
+      {
+       "id": "lexeme:pl",
+       "realises": {
+        "Number": "Plur"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Number"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "er",
+         "after": {
+          "class": "er"
+         }
+        },
+        {
+         "form": "",
+         "after": {
+          "class": "plural-only"
+         }
+        }
+       ]
+      },
+      {
+       "id": "lexeme:ptcp",
+       "realises": {
+        "VerbForm": "Part"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "n",
+         "after": {
+          "class": "modal"
+         }
+        },
+        {
+         "form": "n",
+         "prefix": "ge",
+         "after": {
+          "class": "strong"
+         }
+        },
+        {
+         "form": "t",
+         "prefix": "ge"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:rot",
+       "pos": "ADJ",
+       "form": "rot"
+      },
+      {
+       "id": "lexeme:sg",
+       "realises": {
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Number"
+        ]
+       },
+       "allomorphs": [
+        {
+         "none": true,
+         "after": {
+          "class": "plural-only"
+         }
+        },
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:tor",
+       "pos": "NOUN",
+       "form": "tor"
+      }
+     ]
+    },
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mog",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ptcp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "mog+n",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "VerbForm": "Part"
+     },
+     "inflected": true
+    }
+   },
+   "note": "a modal's participle: the allomorph its class chooses has no prefix"
+  },
+  {
+   "id": "realise/allomorphs/circumfix/blocking-off",
+   "op": "realise-token",
+   "args": {
+    "language": {
+     "id": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "dimensions": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Case",
+       "Number"
+      ],
+      "ADJ": [
+       "Case",
+       "Gender",
+       "Number"
+      ]
+     },
+     "lexical": {
+      "NOUN": [
+       "Gender"
+      ]
+     },
+     "features": {
+      "VerbForm": [
+       "Inf",
+       "Part"
+      ],
+      "Case": [
+       "Nom",
+       "Gen"
+      ],
+      "Number": [
+       "Sing",
+       "Plur"
+      ],
+      "Gender": [
+       "Fem",
+       "Masc"
+      ]
+     },
+     "requires": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Number"
+      ]
+     },
+     "classes": [
+      {
+       "id": "strong",
+       "pos": "VERB",
+       "gloss": {
+        "en": "participle in -n"
+       }
+      },
+      {
+       "id": "modal",
+       "pos": "VERB",
+       "gloss": {
+        "en": "participle with no ge-"
+       }
+      },
+      {
+       "id": "plural-only",
+       "pos": "NOUN",
+       "gloss": {
+        "en": "no singular"
+       }
+      },
+      {
+       "id": "er",
+       "pos": "NOUN",
+       "gloss": {
+        "en": "plural in -er"
+       }
+      }
+     ],
+     "notation": {
+      "sets": {
+       "C": "[bcdfghjklmnpqrstvwxz]"
+      }
+     },
+     "phonology": [
+      {
+       "id": "rule:zz-ge",
+       "find": "ge+",
+       "at": "start",
+       "before": "g",
+       "to": ""
+      }
+     ]
+    },
+    "lexicon": {
+     "language": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "lexemes": [
+      {
+       "id": "lexeme:fem",
+       "realises": {
+        "Gender": "Fem"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "ADJ"
+        ],
+        "lacks": [
+         "Gender",
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gen",
+       "realises": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN",
+         "ADJ"
+        ],
+        "lacks": [
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "es",
+         "after": {
+          "own": {
+           "Gender": "Fem"
+          }
+         }
+        },
+        {
+         "form": "er",
+         "after": {
+          "pos": "ADJ",
+          "feats": {
+           "Gender": "Fem"
+          }
+         }
+        },
+        {
+         "form": "s"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gor",
+       "pos": "VERB",
+       "classes": [
+        "strong"
+       ],
+       "form": "gor"
+      },
+      {
+       "id": "lexeme:hus",
+       "pos": "NOUN",
+       "classes": [
+        "er"
+       ],
+       "form": "hus"
+      },
+      {
+       "id": "lexeme:kat",
+       "pos": "VERB",
+       "form": "kat"
+      },
+      {
+       "id": "lexeme:lauf",
+       "pos": "VERB",
+       "classes": [
+        "strong"
+       ],
+       "form": "lauf"
+      },
+      {
+       "id": "lexeme:leut",
+       "pos": "NOUN",
+       "classes": [
+        "plural-only"
+       ],
+       "form": "leut"
+      },
+      {
+       "id": "lexeme:mog",
+       "pos": "VERB",
+       "classes": [
+        "modal"
+       ],
+       "form": "mog"
+      },
+      {
+       "id": "lexeme:nar",
+       "pos": "NOUN",
+       "feats": {
+        "Gender": "Fem"
+       },
+       "form": "nar"
+      },
+      {
+       "id": "lexeme:pl",
+       "realises": {
+        "Number": "Plur"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Number"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "er",
+         "after": {
+          "class": "er"
+         }
+        },
+        {
+         "form": "",
+         "after": {
+          "class": "plural-only"
+         }
+        }
+       ]
+      },
+      {
+       "id": "lexeme:ptcp",
+       "realises": {
+        "VerbForm": "Part"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "n",
+         "after": {
+          "class": "modal"
+         }
+        },
+        {
+         "form": "n",
+         "prefix": "ge",
+         "after": {
+          "class": "strong"
+         }
+        },
+        {
+         "form": "t",
+         "prefix": "ge"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:rot",
+       "pos": "ADJ",
+       "form": "rot"
+      },
+      {
+       "id": "lexeme:sg",
+       "realises": {
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Number"
+        ]
+       },
+       "allomorphs": [
+        {
+         "none": true,
+         "after": {
+          "class": "plural-only"
+         }
+        },
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:tor",
+       "pos": "NOUN",
+       "form": "tor"
+      }
+     ]
+    },
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mog",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ptcp"
+     }
+    ],
+    "blocking": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ge+mog+t",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "VerbForm": "Part"
+     },
+     "inflected": true
+    }
+   },
+   "note": "blocking off passes the class over: the elsewhere allomorph, with its prefix"
+  },
+  {
+   "id": "realise/allomorphs/none",
+   "op": "realise-token",
+   "args": {
+    "language": {
+     "id": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "dimensions": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Case",
+       "Number"
+      ],
+      "ADJ": [
+       "Case",
+       "Gender",
+       "Number"
+      ]
+     },
+     "lexical": {
+      "NOUN": [
+       "Gender"
+      ]
+     },
+     "features": {
+      "VerbForm": [
+       "Inf",
+       "Part"
+      ],
+      "Case": [
+       "Nom",
+       "Gen"
+      ],
+      "Number": [
+       "Sing",
+       "Plur"
+      ],
+      "Gender": [
+       "Fem",
+       "Masc"
+      ]
+     },
+     "requires": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Number"
+      ]
+     },
+     "classes": [
+      {
+       "id": "strong",
+       "pos": "VERB",
+       "gloss": {
+        "en": "participle in -n"
+       }
+      },
+      {
+       "id": "modal",
+       "pos": "VERB",
+       "gloss": {
+        "en": "participle with no ge-"
+       }
+      },
+      {
+       "id": "plural-only",
+       "pos": "NOUN",
+       "gloss": {
+        "en": "no singular"
+       }
+      },
+      {
+       "id": "er",
+       "pos": "NOUN",
+       "gloss": {
+        "en": "plural in -er"
+       }
+      }
+     ],
+     "notation": {
+      "sets": {
+       "C": "[bcdfghjklmnpqrstvwxz]"
+      }
+     },
+     "phonology": [
+      {
+       "id": "rule:zz-ge",
+       "find": "ge+",
+       "at": "start",
+       "before": "g",
+       "to": ""
+      }
+     ]
+    },
+    "lexicon": {
+     "language": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "lexemes": [
+      {
+       "id": "lexeme:fem",
+       "realises": {
+        "Gender": "Fem"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "ADJ"
+        ],
+        "lacks": [
+         "Gender",
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gen",
+       "realises": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN",
+         "ADJ"
+        ],
+        "lacks": [
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "es",
+         "after": {
+          "own": {
+           "Gender": "Fem"
+          }
+         }
+        },
+        {
+         "form": "er",
+         "after": {
+          "pos": "ADJ",
+          "feats": {
+           "Gender": "Fem"
+          }
+         }
+        },
+        {
+         "form": "s"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gor",
+       "pos": "VERB",
+       "classes": [
+        "strong"
+       ],
+       "form": "gor"
+      },
+      {
+       "id": "lexeme:hus",
+       "pos": "NOUN",
+       "classes": [
+        "er"
+       ],
+       "form": "hus"
+      },
+      {
+       "id": "lexeme:kat",
+       "pos": "VERB",
+       "form": "kat"
+      },
+      {
+       "id": "lexeme:lauf",
+       "pos": "VERB",
+       "classes": [
+        "strong"
+       ],
+       "form": "lauf"
+      },
+      {
+       "id": "lexeme:leut",
+       "pos": "NOUN",
+       "classes": [
+        "plural-only"
+       ],
+       "form": "leut"
+      },
+      {
+       "id": "lexeme:mog",
+       "pos": "VERB",
+       "classes": [
+        "modal"
+       ],
+       "form": "mog"
+      },
+      {
+       "id": "lexeme:nar",
+       "pos": "NOUN",
+       "feats": {
+        "Gender": "Fem"
+       },
+       "form": "nar"
+      },
+      {
+       "id": "lexeme:pl",
+       "realises": {
+        "Number": "Plur"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Number"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "er",
+         "after": {
+          "class": "er"
+         }
+        },
+        {
+         "form": "",
+         "after": {
+          "class": "plural-only"
+         }
+        }
+       ]
+      },
+      {
+       "id": "lexeme:ptcp",
+       "realises": {
+        "VerbForm": "Part"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "n",
+         "after": {
+          "class": "modal"
+         }
+        },
+        {
+         "form": "n",
+         "prefix": "ge",
+         "after": {
+          "class": "strong"
+         }
+        },
+        {
+         "form": "t",
+         "prefix": "ge"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:rot",
+       "pos": "ADJ",
+       "form": "rot"
+      },
+      {
+       "id": "lexeme:sg",
+       "realises": {
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Number"
+        ]
+       },
+       "allomorphs": [
+        {
+         "none": true,
+         "after": {
+          "class": "plural-only"
+         }
+        },
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:tor",
+       "pos": "NOUN",
+       "form": "tor"
+      }
+     ]
+    },
+    "lexemes": [
+     {
+      "lexeme": "lexeme:leut",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "form",
+     "lexeme": "lexeme:sg"
+    }
+   },
+   "note": "an allomorph that is none: a plural-only noun has no singular"
+  },
+  {
+   "id": "realise/allomorphs/none/elsewhere",
+   "op": "realise-token",
+   "args": {
+    "language": {
+     "id": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "dimensions": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Case",
+       "Number"
+      ],
+      "ADJ": [
+       "Case",
+       "Gender",
+       "Number"
+      ]
+     },
+     "lexical": {
+      "NOUN": [
+       "Gender"
+      ]
+     },
+     "features": {
+      "VerbForm": [
+       "Inf",
+       "Part"
+      ],
+      "Case": [
+       "Nom",
+       "Gen"
+      ],
+      "Number": [
+       "Sing",
+       "Plur"
+      ],
+      "Gender": [
+       "Fem",
+       "Masc"
+      ]
+     },
+     "requires": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Number"
+      ]
+     },
+     "classes": [
+      {
+       "id": "strong",
+       "pos": "VERB",
+       "gloss": {
+        "en": "participle in -n"
+       }
+      },
+      {
+       "id": "modal",
+       "pos": "VERB",
+       "gloss": {
+        "en": "participle with no ge-"
+       }
+      },
+      {
+       "id": "plural-only",
+       "pos": "NOUN",
+       "gloss": {
+        "en": "no singular"
+       }
+      },
+      {
+       "id": "er",
+       "pos": "NOUN",
+       "gloss": {
+        "en": "plural in -er"
+       }
+      }
+     ],
+     "notation": {
+      "sets": {
+       "C": "[bcdfghjklmnpqrstvwxz]"
+      }
+     },
+     "phonology": [
+      {
+       "id": "rule:zz-ge",
+       "find": "ge+",
+       "at": "start",
+       "before": "g",
+       "to": ""
+      }
+     ]
+    },
+    "lexicon": {
+     "language": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "lexemes": [
+      {
+       "id": "lexeme:fem",
+       "realises": {
+        "Gender": "Fem"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "ADJ"
+        ],
+        "lacks": [
+         "Gender",
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gen",
+       "realises": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN",
+         "ADJ"
+        ],
+        "lacks": [
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "es",
+         "after": {
+          "own": {
+           "Gender": "Fem"
+          }
+         }
+        },
+        {
+         "form": "er",
+         "after": {
+          "pos": "ADJ",
+          "feats": {
+           "Gender": "Fem"
+          }
+         }
+        },
+        {
+         "form": "s"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gor",
+       "pos": "VERB",
+       "classes": [
+        "strong"
+       ],
+       "form": "gor"
+      },
+      {
+       "id": "lexeme:hus",
+       "pos": "NOUN",
+       "classes": [
+        "er"
+       ],
+       "form": "hus"
+      },
+      {
+       "id": "lexeme:kat",
+       "pos": "VERB",
+       "form": "kat"
+      },
+      {
+       "id": "lexeme:lauf",
+       "pos": "VERB",
+       "classes": [
+        "strong"
+       ],
+       "form": "lauf"
+      },
+      {
+       "id": "lexeme:leut",
+       "pos": "NOUN",
+       "classes": [
+        "plural-only"
+       ],
+       "form": "leut"
+      },
+      {
+       "id": "lexeme:mog",
+       "pos": "VERB",
+       "classes": [
+        "modal"
+       ],
+       "form": "mog"
+      },
+      {
+       "id": "lexeme:nar",
+       "pos": "NOUN",
+       "feats": {
+        "Gender": "Fem"
+       },
+       "form": "nar"
+      },
+      {
+       "id": "lexeme:pl",
+       "realises": {
+        "Number": "Plur"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Number"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "er",
+         "after": {
+          "class": "er"
+         }
+        },
+        {
+         "form": "",
+         "after": {
+          "class": "plural-only"
+         }
+        }
+       ]
+      },
+      {
+       "id": "lexeme:ptcp",
+       "realises": {
+        "VerbForm": "Part"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "n",
+         "after": {
+          "class": "modal"
+         }
+        },
+        {
+         "form": "n",
+         "prefix": "ge",
+         "after": {
+          "class": "strong"
+         }
+        },
+        {
+         "form": "t",
+         "prefix": "ge"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:rot",
+       "pos": "ADJ",
+       "form": "rot"
+      },
+      {
+       "id": "lexeme:sg",
+       "realises": {
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Number"
+        ]
+       },
+       "allomorphs": [
+        {
+         "none": true,
+         "after": {
+          "class": "plural-only"
+         }
+        },
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:tor",
+       "pos": "NOUN",
+       "form": "tor"
+      }
+     ]
+    },
+    "lexemes": [
+     {
+      "lexeme": "lexeme:tor",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "tor",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Number": "Sing"
+     }
+    }
+   },
+   "note": "another noun's singular, the elsewhere allomorph"
+  },
+  {
+   "id": "realise/allomorphs/none/plural",
+   "op": "realise-token",
+   "args": {
+    "language": {
+     "id": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "dimensions": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Case",
+       "Number"
+      ],
+      "ADJ": [
+       "Case",
+       "Gender",
+       "Number"
+      ]
+     },
+     "lexical": {
+      "NOUN": [
+       "Gender"
+      ]
+     },
+     "features": {
+      "VerbForm": [
+       "Inf",
+       "Part"
+      ],
+      "Case": [
+       "Nom",
+       "Gen"
+      ],
+      "Number": [
+       "Sing",
+       "Plur"
+      ],
+      "Gender": [
+       "Fem",
+       "Masc"
+      ]
+     },
+     "requires": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Number"
+      ]
+     },
+     "classes": [
+      {
+       "id": "strong",
+       "pos": "VERB",
+       "gloss": {
+        "en": "participle in -n"
+       }
+      },
+      {
+       "id": "modal",
+       "pos": "VERB",
+       "gloss": {
+        "en": "participle with no ge-"
+       }
+      },
+      {
+       "id": "plural-only",
+       "pos": "NOUN",
+       "gloss": {
+        "en": "no singular"
+       }
+      },
+      {
+       "id": "er",
+       "pos": "NOUN",
+       "gloss": {
+        "en": "plural in -er"
+       }
+      }
+     ],
+     "notation": {
+      "sets": {
+       "C": "[bcdfghjklmnpqrstvwxz]"
+      }
+     },
+     "phonology": [
+      {
+       "id": "rule:zz-ge",
+       "find": "ge+",
+       "at": "start",
+       "before": "g",
+       "to": ""
+      }
+     ]
+    },
+    "lexicon": {
+     "language": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "lexemes": [
+      {
+       "id": "lexeme:fem",
+       "realises": {
+        "Gender": "Fem"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "ADJ"
+        ],
+        "lacks": [
+         "Gender",
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gen",
+       "realises": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN",
+         "ADJ"
+        ],
+        "lacks": [
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "es",
+         "after": {
+          "own": {
+           "Gender": "Fem"
+          }
+         }
+        },
+        {
+         "form": "er",
+         "after": {
+          "pos": "ADJ",
+          "feats": {
+           "Gender": "Fem"
+          }
+         }
+        },
+        {
+         "form": "s"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gor",
+       "pos": "VERB",
+       "classes": [
+        "strong"
+       ],
+       "form": "gor"
+      },
+      {
+       "id": "lexeme:hus",
+       "pos": "NOUN",
+       "classes": [
+        "er"
+       ],
+       "form": "hus"
+      },
+      {
+       "id": "lexeme:kat",
+       "pos": "VERB",
+       "form": "kat"
+      },
+      {
+       "id": "lexeme:lauf",
+       "pos": "VERB",
+       "classes": [
+        "strong"
+       ],
+       "form": "lauf"
+      },
+      {
+       "id": "lexeme:leut",
+       "pos": "NOUN",
+       "classes": [
+        "plural-only"
+       ],
+       "form": "leut"
+      },
+      {
+       "id": "lexeme:mog",
+       "pos": "VERB",
+       "classes": [
+        "modal"
+       ],
+       "form": "mog"
+      },
+      {
+       "id": "lexeme:nar",
+       "pos": "NOUN",
+       "feats": {
+        "Gender": "Fem"
+       },
+       "form": "nar"
+      },
+      {
+       "id": "lexeme:pl",
+       "realises": {
+        "Number": "Plur"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Number"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "er",
+         "after": {
+          "class": "er"
+         }
+        },
+        {
+         "form": "",
+         "after": {
+          "class": "plural-only"
+         }
+        }
+       ]
+      },
+      {
+       "id": "lexeme:ptcp",
+       "realises": {
+        "VerbForm": "Part"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "n",
+         "after": {
+          "class": "modal"
+         }
+        },
+        {
+         "form": "n",
+         "prefix": "ge",
+         "after": {
+          "class": "strong"
+         }
+        },
+        {
+         "form": "t",
+         "prefix": "ge"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:rot",
+       "pos": "ADJ",
+       "form": "rot"
+      },
+      {
+       "id": "lexeme:sg",
+       "realises": {
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Number"
+        ]
+       },
+       "allomorphs": [
+        {
+         "none": true,
+         "after": {
+          "class": "plural-only"
+         }
+        },
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:tor",
+       "pos": "NOUN",
+       "form": "tor"
+      }
+     ]
+    },
+    "lexemes": [
+     {
+      "lexeme": "lexeme:leut",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "leut",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Number": "Plur"
+     },
+     "inflected": true
+    }
+   },
+   "note": "the plural-only noun's plural"
+  },
+  {
+   "id": "realise/allomorphs/context-only",
+   "op": "realise-token",
+   "args": {
+    "language": {
+     "id": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "dimensions": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Case",
+       "Number"
+      ],
+      "ADJ": [
+       "Case",
+       "Gender",
+       "Number"
+      ]
+     },
+     "lexical": {
+      "NOUN": [
+       "Gender"
+      ]
+     },
+     "features": {
+      "VerbForm": [
+       "Inf",
+       "Part"
+      ],
+      "Case": [
+       "Nom",
+       "Gen"
+      ],
+      "Number": [
+       "Sing",
+       "Plur"
+      ],
+      "Gender": [
+       "Fem",
+       "Masc"
+      ]
+     },
+     "requires": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Number"
+      ]
+     },
+     "classes": [
+      {
+       "id": "strong",
+       "pos": "VERB",
+       "gloss": {
+        "en": "participle in -n"
+       }
+      },
+      {
+       "id": "modal",
+       "pos": "VERB",
+       "gloss": {
+        "en": "participle with no ge-"
+       }
+      },
+      {
+       "id": "plural-only",
+       "pos": "NOUN",
+       "gloss": {
+        "en": "no singular"
+       }
+      },
+      {
+       "id": "er",
+       "pos": "NOUN",
+       "gloss": {
+        "en": "plural in -er"
+       }
+      }
+     ],
+     "notation": {
+      "sets": {
+       "C": "[bcdfghjklmnpqrstvwxz]"
+      }
+     },
+     "phonology": [
+      {
+       "id": "rule:zz-ge",
+       "find": "ge+",
+       "at": "start",
+       "before": "g",
+       "to": ""
+      }
+     ]
+    },
+    "lexicon": {
+     "language": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "lexemes": [
+      {
+       "id": "lexeme:fem",
+       "realises": {
+        "Gender": "Fem"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "ADJ"
+        ],
+        "lacks": [
+         "Gender",
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gen",
+       "realises": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN",
+         "ADJ"
+        ],
+        "lacks": [
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "es",
+         "after": {
+          "own": {
+           "Gender": "Fem"
+          }
+         }
+        },
+        {
+         "form": "er",
+         "after": {
+          "pos": "ADJ",
+          "feats": {
+           "Gender": "Fem"
+          }
+         }
+        },
+        {
+         "form": "s"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gor",
+       "pos": "VERB",
+       "classes": [
+        "strong"
+       ],
+       "form": "gor"
+      },
+      {
+       "id": "lexeme:hus",
+       "pos": "NOUN",
+       "classes": [
+        "er"
+       ],
+       "form": "hus"
+      },
+      {
+       "id": "lexeme:kat",
+       "pos": "VERB",
+       "form": "kat"
+      },
+      {
+       "id": "lexeme:lauf",
+       "pos": "VERB",
+       "classes": [
+        "strong"
+       ],
+       "form": "lauf"
+      },
+      {
+       "id": "lexeme:leut",
+       "pos": "NOUN",
+       "classes": [
+        "plural-only"
+       ],
+       "form": "leut"
+      },
+      {
+       "id": "lexeme:mog",
+       "pos": "VERB",
+       "classes": [
+        "modal"
+       ],
+       "form": "mog"
+      },
+      {
+       "id": "lexeme:nar",
+       "pos": "NOUN",
+       "feats": {
+        "Gender": "Fem"
+       },
+       "form": "nar"
+      },
+      {
+       "id": "lexeme:pl",
+       "realises": {
+        "Number": "Plur"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Number"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "er",
+         "after": {
+          "class": "er"
+         }
+        },
+        {
+         "form": "",
+         "after": {
+          "class": "plural-only"
+         }
+        }
+       ]
+      },
+      {
+       "id": "lexeme:ptcp",
+       "realises": {
+        "VerbForm": "Part"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "n",
+         "after": {
+          "class": "modal"
+         }
+        },
+        {
+         "form": "n",
+         "prefix": "ge",
+         "after": {
+          "class": "strong"
+         }
+        },
+        {
+         "form": "t",
+         "prefix": "ge"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:rot",
+       "pos": "ADJ",
+       "form": "rot"
+      },
+      {
+       "id": "lexeme:sg",
+       "realises": {
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Number"
+        ]
+       },
+       "allomorphs": [
+        {
+         "none": true,
+         "after": {
+          "class": "plural-only"
+         }
+        },
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:tor",
+       "pos": "NOUN",
+       "form": "tor"
+      }
+     ]
+    },
+    "lexemes": [
+     {
+      "lexeme": "lexeme:hus",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "hus+er",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Number": "Plur"
+     },
+     "inflected": true
+    }
+   },
+   "note": "an affix whose every allomorph is chosen by its context: chosen where one holds"
+  },
+  {
+   "id": "realise/allomorphs/context-only/none-holds",
+   "op": "realise-token",
+   "args": {
+    "language": {
+     "id": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "dimensions": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Case",
+       "Number"
+      ],
+      "ADJ": [
+       "Case",
+       "Gender",
+       "Number"
+      ]
+     },
+     "lexical": {
+      "NOUN": [
+       "Gender"
+      ]
+     },
+     "features": {
+      "VerbForm": [
+       "Inf",
+       "Part"
+      ],
+      "Case": [
+       "Nom",
+       "Gen"
+      ],
+      "Number": [
+       "Sing",
+       "Plur"
+      ],
+      "Gender": [
+       "Fem",
+       "Masc"
+      ]
+     },
+     "requires": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Number"
+      ]
+     },
+     "classes": [
+      {
+       "id": "strong",
+       "pos": "VERB",
+       "gloss": {
+        "en": "participle in -n"
+       }
+      },
+      {
+       "id": "modal",
+       "pos": "VERB",
+       "gloss": {
+        "en": "participle with no ge-"
+       }
+      },
+      {
+       "id": "plural-only",
+       "pos": "NOUN",
+       "gloss": {
+        "en": "no singular"
+       }
+      },
+      {
+       "id": "er",
+       "pos": "NOUN",
+       "gloss": {
+        "en": "plural in -er"
+       }
+      }
+     ],
+     "notation": {
+      "sets": {
+       "C": "[bcdfghjklmnpqrstvwxz]"
+      }
+     },
+     "phonology": [
+      {
+       "id": "rule:zz-ge",
+       "find": "ge+",
+       "at": "start",
+       "before": "g",
+       "to": ""
+      }
+     ]
+    },
+    "lexicon": {
+     "language": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "lexemes": [
+      {
+       "id": "lexeme:fem",
+       "realises": {
+        "Gender": "Fem"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "ADJ"
+        ],
+        "lacks": [
+         "Gender",
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gen",
+       "realises": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN",
+         "ADJ"
+        ],
+        "lacks": [
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "es",
+         "after": {
+          "own": {
+           "Gender": "Fem"
+          }
+         }
+        },
+        {
+         "form": "er",
+         "after": {
+          "pos": "ADJ",
+          "feats": {
+           "Gender": "Fem"
+          }
+         }
+        },
+        {
+         "form": "s"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gor",
+       "pos": "VERB",
+       "classes": [
+        "strong"
+       ],
+       "form": "gor"
+      },
+      {
+       "id": "lexeme:hus",
+       "pos": "NOUN",
+       "classes": [
+        "er"
+       ],
+       "form": "hus"
+      },
+      {
+       "id": "lexeme:kat",
+       "pos": "VERB",
+       "form": "kat"
+      },
+      {
+       "id": "lexeme:lauf",
+       "pos": "VERB",
+       "classes": [
+        "strong"
+       ],
+       "form": "lauf"
+      },
+      {
+       "id": "lexeme:leut",
+       "pos": "NOUN",
+       "classes": [
+        "plural-only"
+       ],
+       "form": "leut"
+      },
+      {
+       "id": "lexeme:mog",
+       "pos": "VERB",
+       "classes": [
+        "modal"
+       ],
+       "form": "mog"
+      },
+      {
+       "id": "lexeme:nar",
+       "pos": "NOUN",
+       "feats": {
+        "Gender": "Fem"
+       },
+       "form": "nar"
+      },
+      {
+       "id": "lexeme:pl",
+       "realises": {
+        "Number": "Plur"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Number"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "er",
+         "after": {
+          "class": "er"
+         }
+        },
+        {
+         "form": "",
+         "after": {
+          "class": "plural-only"
+         }
+        }
+       ]
+      },
+      {
+       "id": "lexeme:ptcp",
+       "realises": {
+        "VerbForm": "Part"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "n",
+         "after": {
+          "class": "modal"
+         }
+        },
+        {
+         "form": "n",
+         "prefix": "ge",
+         "after": {
+          "class": "strong"
+         }
+        },
+        {
+         "form": "t",
+         "prefix": "ge"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:rot",
+       "pos": "ADJ",
+       "form": "rot"
+      },
+      {
+       "id": "lexeme:sg",
+       "realises": {
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Number"
+        ]
+       },
+       "allomorphs": [
+        {
+         "none": true,
+         "after": {
+          "class": "plural-only"
+         }
+        },
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:tor",
+       "pos": "NOUN",
+       "form": "tor"
+      }
+     ]
+    },
+    "lexemes": [
+     {
+      "lexeme": "lexeme:tor",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "form",
+     "lexeme": "lexeme:pl"
+    }
+   },
+   "note": "and the word cannot be made where none holds"
+  },
+  {
+   "id": "realise/allomorphs/own",
+   "op": "realise-token",
+   "args": {
+    "language": {
+     "id": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "dimensions": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Case",
+       "Number"
+      ],
+      "ADJ": [
+       "Case",
+       "Gender",
+       "Number"
+      ]
+     },
+     "lexical": {
+      "NOUN": [
+       "Gender"
+      ]
+     },
+     "features": {
+      "VerbForm": [
+       "Inf",
+       "Part"
+      ],
+      "Case": [
+       "Nom",
+       "Gen"
+      ],
+      "Number": [
+       "Sing",
+       "Plur"
+      ],
+      "Gender": [
+       "Fem",
+       "Masc"
+      ]
+     },
+     "requires": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Number"
+      ]
+     },
+     "classes": [
+      {
+       "id": "strong",
+       "pos": "VERB",
+       "gloss": {
+        "en": "participle in -n"
+       }
+      },
+      {
+       "id": "modal",
+       "pos": "VERB",
+       "gloss": {
+        "en": "participle with no ge-"
+       }
+      },
+      {
+       "id": "plural-only",
+       "pos": "NOUN",
+       "gloss": {
+        "en": "no singular"
+       }
+      },
+      {
+       "id": "er",
+       "pos": "NOUN",
+       "gloss": {
+        "en": "plural in -er"
+       }
+      }
+     ],
+     "notation": {
+      "sets": {
+       "C": "[bcdfghjklmnpqrstvwxz]"
+      }
+     },
+     "phonology": [
+      {
+       "id": "rule:zz-ge",
+       "find": "ge+",
+       "at": "start",
+       "before": "g",
+       "to": ""
+      }
+     ]
+    },
+    "lexicon": {
+     "language": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "lexemes": [
+      {
+       "id": "lexeme:fem",
+       "realises": {
+        "Gender": "Fem"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "ADJ"
+        ],
+        "lacks": [
+         "Gender",
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gen",
+       "realises": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN",
+         "ADJ"
+        ],
+        "lacks": [
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "es",
+         "after": {
+          "own": {
+           "Gender": "Fem"
+          }
+         }
+        },
+        {
+         "form": "er",
+         "after": {
+          "pos": "ADJ",
+          "feats": {
+           "Gender": "Fem"
+          }
+         }
+        },
+        {
+         "form": "s"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gor",
+       "pos": "VERB",
+       "classes": [
+        "strong"
+       ],
+       "form": "gor"
+      },
+      {
+       "id": "lexeme:hus",
+       "pos": "NOUN",
+       "classes": [
+        "er"
+       ],
+       "form": "hus"
+      },
+      {
+       "id": "lexeme:kat",
+       "pos": "VERB",
+       "form": "kat"
+      },
+      {
+       "id": "lexeme:lauf",
+       "pos": "VERB",
+       "classes": [
+        "strong"
+       ],
+       "form": "lauf"
+      },
+      {
+       "id": "lexeme:leut",
+       "pos": "NOUN",
+       "classes": [
+        "plural-only"
+       ],
+       "form": "leut"
+      },
+      {
+       "id": "lexeme:mog",
+       "pos": "VERB",
+       "classes": [
+        "modal"
+       ],
+       "form": "mog"
+      },
+      {
+       "id": "lexeme:nar",
+       "pos": "NOUN",
+       "feats": {
+        "Gender": "Fem"
+       },
+       "form": "nar"
+      },
+      {
+       "id": "lexeme:pl",
+       "realises": {
+        "Number": "Plur"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Number"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "er",
+         "after": {
+          "class": "er"
+         }
+        },
+        {
+         "form": "",
+         "after": {
+          "class": "plural-only"
+         }
+        }
+       ]
+      },
+      {
+       "id": "lexeme:ptcp",
+       "realises": {
+        "VerbForm": "Part"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "n",
+         "after": {
+          "class": "modal"
+         }
+        },
+        {
+         "form": "n",
+         "prefix": "ge",
+         "after": {
+          "class": "strong"
+         }
+        },
+        {
+         "form": "t",
+         "prefix": "ge"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:rot",
+       "pos": "ADJ",
+       "form": "rot"
+      },
+      {
+       "id": "lexeme:sg",
+       "realises": {
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Number"
+        ]
+       },
+       "allomorphs": [
+        {
+         "none": true,
+         "after": {
+          "class": "plural-only"
+         }
+        },
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:tor",
+       "pos": "NOUN",
+       "form": "tor"
+      }
+     ]
+    },
+    "lexemes": [
+     {
+      "lexeme": "lexeme:nar",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:gen"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "nar+es",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Gender": "Fem",
+      "Case": "Gen",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "an allomorph that reads the base's own values: a feminine noun's genitive"
+  },
+  {
+   "id": "realise/allomorphs/own/agreeing",
+   "op": "realise-token",
+   "args": {
+    "language": {
+     "id": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "dimensions": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Case",
+       "Number"
+      ],
+      "ADJ": [
+       "Case",
+       "Gender",
+       "Number"
+      ]
+     },
+     "lexical": {
+      "NOUN": [
+       "Gender"
+      ]
+     },
+     "features": {
+      "VerbForm": [
+       "Inf",
+       "Part"
+      ],
+      "Case": [
+       "Nom",
+       "Gen"
+      ],
+      "Number": [
+       "Sing",
+       "Plur"
+      ],
+      "Gender": [
+       "Fem",
+       "Masc"
+      ]
+     },
+     "requires": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Number"
+      ]
+     },
+     "classes": [
+      {
+       "id": "strong",
+       "pos": "VERB",
+       "gloss": {
+        "en": "participle in -n"
+       }
+      },
+      {
+       "id": "modal",
+       "pos": "VERB",
+       "gloss": {
+        "en": "participle with no ge-"
+       }
+      },
+      {
+       "id": "plural-only",
+       "pos": "NOUN",
+       "gloss": {
+        "en": "no singular"
+       }
+      },
+      {
+       "id": "er",
+       "pos": "NOUN",
+       "gloss": {
+        "en": "plural in -er"
+       }
+      }
+     ],
+     "notation": {
+      "sets": {
+       "C": "[bcdfghjklmnpqrstvwxz]"
+      }
+     },
+     "phonology": [
+      {
+       "id": "rule:zz-ge",
+       "find": "ge+",
+       "at": "start",
+       "before": "g",
+       "to": ""
+      }
+     ]
+    },
+    "lexicon": {
+     "language": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "lexemes": [
+      {
+       "id": "lexeme:fem",
+       "realises": {
+        "Gender": "Fem"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "ADJ"
+        ],
+        "lacks": [
+         "Gender",
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gen",
+       "realises": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN",
+         "ADJ"
+        ],
+        "lacks": [
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "es",
+         "after": {
+          "own": {
+           "Gender": "Fem"
+          }
+         }
+        },
+        {
+         "form": "er",
+         "after": {
+          "pos": "ADJ",
+          "feats": {
+           "Gender": "Fem"
+          }
+         }
+        },
+        {
+         "form": "s"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gor",
+       "pos": "VERB",
+       "classes": [
+        "strong"
+       ],
+       "form": "gor"
+      },
+      {
+       "id": "lexeme:hus",
+       "pos": "NOUN",
+       "classes": [
+        "er"
+       ],
+       "form": "hus"
+      },
+      {
+       "id": "lexeme:kat",
+       "pos": "VERB",
+       "form": "kat"
+      },
+      {
+       "id": "lexeme:lauf",
+       "pos": "VERB",
+       "classes": [
+        "strong"
+       ],
+       "form": "lauf"
+      },
+      {
+       "id": "lexeme:leut",
+       "pos": "NOUN",
+       "classes": [
+        "plural-only"
+       ],
+       "form": "leut"
+      },
+      {
+       "id": "lexeme:mog",
+       "pos": "VERB",
+       "classes": [
+        "modal"
+       ],
+       "form": "mog"
+      },
+      {
+       "id": "lexeme:nar",
+       "pos": "NOUN",
+       "feats": {
+        "Gender": "Fem"
+       },
+       "form": "nar"
+      },
+      {
+       "id": "lexeme:pl",
+       "realises": {
+        "Number": "Plur"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Number"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "er",
+         "after": {
+          "class": "er"
+         }
+        },
+        {
+         "form": "",
+         "after": {
+          "class": "plural-only"
+         }
+        }
+       ]
+      },
+      {
+       "id": "lexeme:ptcp",
+       "realises": {
+        "VerbForm": "Part"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "n",
+         "after": {
+          "class": "modal"
+         }
+        },
+        {
+         "form": "n",
+         "prefix": "ge",
+         "after": {
+          "class": "strong"
+         }
+        },
+        {
+         "form": "t",
+         "prefix": "ge"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:rot",
+       "pos": "ADJ",
+       "form": "rot"
+      },
+      {
+       "id": "lexeme:sg",
+       "realises": {
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Number"
+        ]
+       },
+       "allomorphs": [
+        {
+         "none": true,
+         "after": {
+          "class": "plural-only"
+         }
+        },
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:tor",
+       "pos": "NOUN",
+       "form": "tor"
+      }
+     ]
+    },
+    "lexemes": [
+     {
+      "lexeme": "lexeme:rot",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:fem"
+     },
+     {
+      "lexeme": "lexeme:gen"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "rot+er",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Gender": "Fem",
+      "Case": "Gen",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "an adjective made feminine by a lexeme has the value in its cell, not of itself: the next allomorph"
+  },
+  {
+   "id": "realise/allomorphs/own/elsewhere",
+   "op": "realise-token",
+   "args": {
+    "language": {
+     "id": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "dimensions": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Case",
+       "Number"
+      ],
+      "ADJ": [
+       "Case",
+       "Gender",
+       "Number"
+      ]
+     },
+     "lexical": {
+      "NOUN": [
+       "Gender"
+      ]
+     },
+     "features": {
+      "VerbForm": [
+       "Inf",
+       "Part"
+      ],
+      "Case": [
+       "Nom",
+       "Gen"
+      ],
+      "Number": [
+       "Sing",
+       "Plur"
+      ],
+      "Gender": [
+       "Fem",
+       "Masc"
+      ]
+     },
+     "requires": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Number"
+      ]
+     },
+     "classes": [
+      {
+       "id": "strong",
+       "pos": "VERB",
+       "gloss": {
+        "en": "participle in -n"
+       }
+      },
+      {
+       "id": "modal",
+       "pos": "VERB",
+       "gloss": {
+        "en": "participle with no ge-"
+       }
+      },
+      {
+       "id": "plural-only",
+       "pos": "NOUN",
+       "gloss": {
+        "en": "no singular"
+       }
+      },
+      {
+       "id": "er",
+       "pos": "NOUN",
+       "gloss": {
+        "en": "plural in -er"
+       }
+      }
+     ],
+     "notation": {
+      "sets": {
+       "C": "[bcdfghjklmnpqrstvwxz]"
+      }
+     },
+     "phonology": [
+      {
+       "id": "rule:zz-ge",
+       "find": "ge+",
+       "at": "start",
+       "before": "g",
+       "to": ""
+      }
+     ]
+    },
+    "lexicon": {
+     "language": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "lexemes": [
+      {
+       "id": "lexeme:fem",
+       "realises": {
+        "Gender": "Fem"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "ADJ"
+        ],
+        "lacks": [
+         "Gender",
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gen",
+       "realises": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN",
+         "ADJ"
+        ],
+        "lacks": [
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "es",
+         "after": {
+          "own": {
+           "Gender": "Fem"
+          }
+         }
+        },
+        {
+         "form": "er",
+         "after": {
+          "pos": "ADJ",
+          "feats": {
+           "Gender": "Fem"
+          }
+         }
+        },
+        {
+         "form": "s"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gor",
+       "pos": "VERB",
+       "classes": [
+        "strong"
+       ],
+       "form": "gor"
+      },
+      {
+       "id": "lexeme:hus",
+       "pos": "NOUN",
+       "classes": [
+        "er"
+       ],
+       "form": "hus"
+      },
+      {
+       "id": "lexeme:kat",
+       "pos": "VERB",
+       "form": "kat"
+      },
+      {
+       "id": "lexeme:lauf",
+       "pos": "VERB",
+       "classes": [
+        "strong"
+       ],
+       "form": "lauf"
+      },
+      {
+       "id": "lexeme:leut",
+       "pos": "NOUN",
+       "classes": [
+        "plural-only"
+       ],
+       "form": "leut"
+      },
+      {
+       "id": "lexeme:mog",
+       "pos": "VERB",
+       "classes": [
+        "modal"
+       ],
+       "form": "mog"
+      },
+      {
+       "id": "lexeme:nar",
+       "pos": "NOUN",
+       "feats": {
+        "Gender": "Fem"
+       },
+       "form": "nar"
+      },
+      {
+       "id": "lexeme:pl",
+       "realises": {
+        "Number": "Plur"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Number"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "er",
+         "after": {
+          "class": "er"
+         }
+        },
+        {
+         "form": "",
+         "after": {
+          "class": "plural-only"
+         }
+        }
+       ]
+      },
+      {
+       "id": "lexeme:ptcp",
+       "realises": {
+        "VerbForm": "Part"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "n",
+         "after": {
+          "class": "modal"
+         }
+        },
+        {
+         "form": "n",
+         "prefix": "ge",
+         "after": {
+          "class": "strong"
+         }
+        },
+        {
+         "form": "t",
+         "prefix": "ge"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:rot",
+       "pos": "ADJ",
+       "form": "rot"
+      },
+      {
+       "id": "lexeme:sg",
+       "realises": {
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Number"
+        ]
+       },
+       "allomorphs": [
+        {
+         "none": true,
+         "after": {
+          "class": "plural-only"
+         }
+        },
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:tor",
+       "pos": "NOUN",
+       "form": "tor"
+      }
+     ]
+    },
+    "lexemes": [
+     {
+      "lexeme": "lexeme:tor",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:gen"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "tor+s",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Case": "Gen",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "a noun with no gender of its own: the elsewhere allomorph"
+  }
+ ]
+}
