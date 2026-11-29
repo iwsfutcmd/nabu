@@ -314,40 +314,40 @@ _LINTS = [
         "error",
         5,
         "A unit of a track other than the main one has a script node: the script row is one row "
-        "beside every track (ADR 0161), so its nodes are the main track's.",
+        "beside every track (ADR 0162), so its nodes are the main track's.",
     ),
     Lint(
         "track.phase",
         "error",
         5,
         "A unit has a `phase` but is on no closed-first track, or a closed-first track has no "
-        "closed phase (its first unit is of the vocabulary phase) (ADR 0161).",
+        "closed phase (its first unit is of the vocabulary phase) (ADR 0162).",
     ),
     Lint(
         "track.no-closed-classes",
         "error",
         5,
         "A course has a closed-first track, and its language's language.yaml states no `closed` "
-        "(ADR 0161).",
+        "(ADR 0162).",
     ),
     Lint(
         "track.closed-late",
         "error",
         5,
-        "A closed-first track first introduces a closed lexeme in its vocabulary phase (ADR 0161).",
+        "A closed-first track first introduces a closed lexeme in its vocabulary phase (ADR 0162).",
     ),
     Lint(
         "track.closed-untaught",
         "warning",
         5,
         "A closed lexeme of the language's lexicon that a closed-first track never introduces "
-        "(ADR 0161): the track teaches every closed lexeme.",
+        "(ADR 0162): the track teaches every closed lexeme.",
     ),
     Lint(
         "track.open-lexeme",
         "info",
         5,
-        "An open lexeme a closed-first track introduces in its closed phase (ADR 0161): the open "
+        "An open lexeme a closed-first track introduces in its closed phase (ADR 0162): the open "
         "budget, one line a lexeme, for a reviewer to read.",
     ),
     Lint(

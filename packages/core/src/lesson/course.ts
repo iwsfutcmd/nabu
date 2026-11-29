@@ -20,14 +20,14 @@ export interface CourseView {
   /** What the app calls the course and its orthographies, by language (ADR 0109). */
   readonly names?: CourseNames | undefined;
   /**
-   * The units of the track the view is on (ADR 0161), in its order: every function that reads the
+   * The units of the track the view is on (ADR 0162), in its order: every function that reads the
    * course's order reads this. On a track other than the main one, the main track's script row comes
    * first, as units holding its script nodes alone (the row is one row beside every track).
    */
   readonly units: readonly BundleUnit[];
   /** The track the view is on (`onTrack`); undefined: the main track. */
   readonly track?: string | undefined;
-  /** The course's other tracks (ADR 0161), where it has any. */
+  /** The course's other tracks (ADR 0162), where it has any. */
   readonly tracks?: readonly BundleTrack[] | undefined;
   /** Every unit of the course, every track's, the main track's first; undefined: `units` is all of them. */
   readonly allUnits?: readonly BundleUnit[] | undefined;
@@ -90,10 +90,11 @@ export interface CourseFiles {
 }
 
 /**
- * The bundle format this build reads (the manifest's `formatVersion`): 7, format 6 with the course's
- * tracks (ADR 0161: the manifest's `tracks`, a unit's `track` and `phase`). 6 was format 5 with the lexemes
- * merged into each base (a token lexeme's `merged`) and making each cell (the lexicon's `merges`, a
- * lexeme's own where they differ: ADR 0159, a typed word read back as lexemes). 5 was format 4 with the
+ * The bundle format this build reads (the manifest's `formatVersion`): 8, format 7 with the course's
+ * tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7 was format 6 with the words of
+ * the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6 was format 5
+ * with the lexemes merged into each base (a token lexeme's `merged`) and making each cell (the lexicon's
+ * `merges`, a lexeme's own where they differ: ADR 0159, a typed word read back as lexemes). 5 was format 4 with the
  * lexicon's `cells` and `principalParts` and each lexeme's `paradigm` and `regularised` (docs/rules-design.md,
  * stage 4: the compiler lists a lexeme's forms, the device looks them up). 4 was format 3 with the profiles'
  * and schemes' statements in place of `soundAlike` and `variants` and each lexeme's `leftovers` (ADR
@@ -102,7 +103,7 @@ export interface CourseFiles {
  * format is refused whole: one a device kept from before is fetched again, and one from a later
  * build asks for the app to be updated.
  */
-export const BUNDLE_FORMAT = 7;
+export const BUNDLE_FORMAT = 8;
 
 export type CourseError =
   | { readonly code: "format"; readonly version: unknown }
@@ -219,7 +220,7 @@ export const assembleCourse = (bundle: CourseFiles, orthography?: string): Resul
   });
 };
 
-/** The main track's id (ADR 0161). */
+/** The main track's id (ADR 0162). */
 const MAIN = "main";
 
 const views = new WeakMap<CourseView, Map<string, CourseView>>();
@@ -227,7 +228,7 @@ const views = new WeakMap<CourseView, Map<string, CourseView>>();
 const wholeOf = new WeakMap<CourseView, CourseView>();
 
 /**
- * The course on a track (ADR 0161): its units are that track's, in its order, so every function that
+ * The course on a track (ADR 0162): its units are that track's, in its order, so every function that
  * reads the order (the path, distractors, review, placement, the word list) reads the track's. A track
  * the bundle does not have (a choice logged before a build dropped it) is the main track. The same
  * view comes back for the same course and track, so what is cached per view is kept.

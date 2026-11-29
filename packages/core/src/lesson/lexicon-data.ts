@@ -218,7 +218,7 @@ type Mode =
   | "support"
   /** A lexical form (`form`, `stem`, an allomorph's): the language's own script, in its notation (docs/lexical-forms). */
   | "lexical"
-  /** A condition (`after`, `before`, a default's `when`): `ends` and `starts` are lexical forms, the rest code. */
+  /** A condition (`after`, `before`, an allomorph's `base`, a default's `when`): `ends` and `starts` are lexical forms, the rest code. */
   | "condition"
   /** A language's `notation`: its signs are lexical forms, its `order` and `sets` UnicodeSets (code), its notes support text. */
   | "notation"
@@ -295,6 +295,8 @@ const childMode = (mode: Mode, key: string, value: unknown): Mode => {
       // A circumfix's part before the base (an allomorph's `prefix`) is a lexical form as its `form` is.
       if (key === "form" || key === "stem" || key === "prefix") return typeof value === "string" || isObject(value) ? "lexical" : "auto";
       if (key === "after" || key === "before" || key === "when") return "condition";
+      // An allomorph's `base` is a condition on its base's form (a derived word's `base` is a lexeme id: code).
+      if (key === "base" && isObject(value)) return "condition";
       if (key === "notation") return "notation";
       return CODE_KEYS.has(key) ? "code" : "auto";
   }

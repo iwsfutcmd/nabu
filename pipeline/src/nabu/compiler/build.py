@@ -12,6 +12,7 @@ import json
 import unicodedata
 from collections.abc import Callable, Iterator, Mapping
 from dataclasses import dataclass, field
+from itertools import pairwise
 from pathlib import Path
 from typing import Any, cast
 
@@ -59,7 +60,7 @@ from nabu.schemes import plugins, schemes
 #: What counts towards a sentence's new material (i+1): lexemes, the feature values a node
 #: introduces and rules. A script track's letters do not.
 I_PLUS_ONE_KINDS = ("lexeme", "feature", "rule")
-#: The main track's id (ADR 0161): the course source's `units`.
+#: The main track's id (ADR 0162): the course source's `units`.
 MAIN_TRACK = "main"
 CORRECT = ("CORRECT", "CORRECT_ALT")
 
@@ -84,7 +85,7 @@ class Unit:
     source: UnitSource
     #: A drill the compiler made (stage 4), not authored text: its forms are not linted as prose.
     generated: bool = False
-    #: The track the unit is on (ADR 0161): `main`, or a track of the course source's `tracks`.
+    #: The track the unit is on (ADR 0162): `main`, or a track of the course source's `tracks`.
     track: str = MAIN_TRACK
 
 
@@ -725,7 +726,44 @@ def support_text(ctx: Ctx, orth: str, text: str, target: str) -> dict[str, Any]:
     toks = tx.auto_tokens(text, None, _script(ctx, orth))
     for i, t in enumerate(x for x in toks if x["kind"] in ("lexical", "number")):
         t["tileGroup"] = i
+    _quote(ctx, orth, toks, target)
     return {"lang": _lang_for(profile, target), "orthography": orth, "tokens": toks}
+
+
+def _quote(ctx: Ctx, orth: str, toks: list[dict[str, Any]], target: str) -> None:
+    """Marks the language taught where a text in another language quotes it (ADR 0161): a form's
+    name in English citing Persian (was (بود-): we), a note quoting a sentence. Each word in
+    another script than the text's takes the course orthography written in that script
+    (`quote`), as do the punctuation and spaces between two words quoted alike and a hyphen
+    joined to one (a cited stem or ending), so <T> sets the run apart in that orthography's
+    face and direction. A word no orthography of the language writes stays as it is. Never in
+    the language taught's own text: a Latin "OK" in Cantonese is Cantonese."""
+    language = target.split("-")[0]
+    if ctx.profiles[orth].lang.split("-")[0] == language:
+        return
+    own = _script(ctx, orth)
+    others = [o for o, p in ctx.profiles.items() if o != orth and p.lang.split("-")[0] == language]
+    found: dict[int, dict[str, str]] = {}
+    for i, t in enumerate(toks):
+        if t["kind"] != "lexical" or not tx.foreign_letters(t["surface"], own):
+            continue
+        quoted = next(
+            (o for o in others if not tx.foreign_letters(t["surface"], _script(ctx, o))), None
+        )
+        if quoted is not None:
+            found[i] = {"lang": _lang_for(ctx.profiles[quoted], target), "orthography": quoted}
+    words = sorted(found)
+    for a, b in pairwise(words):
+        between = toks[a + 1 : b]
+        if found[a] == found[b] and all(t["kind"] in ("punct", "space") for t in between):
+            for j in range(a + 1, b):
+                found[j] = found[a]
+    for i in words:
+        for j in (i - 1, i + 1):
+            if 0 <= j < len(toks) and j not in found and tx.is_hyphen(toks[j]["surface"]):
+                found[j] = found[i]
+    for i, quote in found.items():
+        toks[i]["quote"] = dict(quote)
 
 
 # ------------------------------------------------------------ the compiler
@@ -808,7 +846,7 @@ def compile_course(
         return out
 
     units = load_units(list(course.units), ("units",), MAIN_TRACK)
-    # Each track's units follow the main track's (and its drills), track by track (ADR 0161).
+    # Each track's units follow the main track's (and its drills), track by track (ADR 0162).
     track_units = [
         unit
         for ti, track in enumerate(course.tracks or [])
@@ -1701,7 +1739,7 @@ def _drills(ctx: Ctx, course: CourseSource, doc: Doc, units: list[Unit]) -> None
 
 @dataclass
 class Taught:
-    """What the course's nodes introduce, and where on each track's path (ADR 0161). Places are
+    """What the course's nodes introduce, and where on each track's path (ADR 0162). Places are
     numbered across the course, track after track, so a place names its track; what a node there
     has been taught is what its own track's nodes up to it introduce."""
 
@@ -1842,7 +1880,7 @@ def _relations(ctx: Ctx, name: str, tokens: list[dict[str, Any]], loc: Loc) -> N
 
 
 def _tracks(ctx: Ctx, course: CourseSource, doc: Doc, units: list[Unit], taught: Taught) -> None:
-    """The tracks' own checks (ADR 0161): the script row is the main track's; a `phase` is a
+    """The tracks' own checks (ADR 0162): the script row is the main track's; a `phase` is a
     closed-first track's; and a closed-first track teaches every closed lexeme of its language,
     each before its vocabulary phase, with the open lexemes its closed phase needs listed."""
     diags = ctx.diags

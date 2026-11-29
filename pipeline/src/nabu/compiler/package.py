@@ -42,7 +42,7 @@ from nabu.schema.models import (
 #: place of `soundAlike` and `variants`, and each lexeme's `leftovers` (ADR 0148). 3: 2 with the
 #: token kind `lexical` (it was `word`). 2: lexemes where a bundle had KCs (ADR 0145). 1 defined
 #: credits once (ADR 0110).
-FORMAT_VERSION = 7
+FORMAT_VERSION = 8
 
 
 def canonical(data: Any) -> bytes:
@@ -85,7 +85,7 @@ def names_of(course: CourseSource) -> dict[str, Any]:
 
 
 def tracks_of(course: CourseSource, compiled: Compiled) -> list[dict[str, Any]]:
-    """The course's other tracks (ADR 0161) as the manifest carries them: each with the units it
+    """The course's other tracks (ADR 0162) as the manifest carries them: each with the units it
     ships, in its order. A track a release build leaves no unit of is not shipped."""
     out: list[dict[str, Any]] = []
     for track in course.tracks or []:
@@ -362,7 +362,7 @@ def write_bundle(
         "files": sorted(files, key=lambda f: f["path"]),
         "credits": dict(sorted(credit.texts.items())),
         "units": units,
-        # Only where the course has other tracks (ADR 0161).
+        # Only where the course has other tracks (ADR 0162).
         **({"tracks": tracks} if (tracks := tracks_of(course, compiled)) else {}),
         "licenses": dict(sorted(compiled.licenses.items())),
         "provenance": dict(sorted(compiled.provenance.items())),

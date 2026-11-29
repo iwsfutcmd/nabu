@@ -622,7 +622,7 @@ def track_sentence(ident: str, node: str, words: list[tuple[str, str]], en: str)
 
 
 def with_track(c: Course, closed: bool = True) -> dict[str, Any]:
-    """A closed-first track (ADR 0161) of two units of its own: its closed phase teaches men (a
+    """A closed-first track (ADR 0162) of two units of its own: its closed phase teaches men (a
     pronoun) with salom (an open host), its vocabulary phase talaba."""
     if closed:
         language(c)["closed"] = {"pos": ["PRON"]}
@@ -1357,7 +1357,7 @@ FIXTURES: dict[str, tuple[str, Callable[[], Course]]] = {
     ),
     "curriculum.unused": ("lexeme:kitob is introduced but never used.", m(_unused)),
     "track.open-lexeme": (
-        "A closed-first track's closed phase needs salom, an open lexeme, as a host (ADR 0161).",
+        "A closed-first track's closed phase needs salom, an open lexeme, as a host (ADR 0162).",
         m(tracked),
     ),
     "track.closed-late": (

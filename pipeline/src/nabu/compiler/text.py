@@ -262,6 +262,12 @@ def _letters_of(scripts: tuple[str, ...]) -> regex.Pattern[str]:
     return regex.compile("[" + "".join(rf"\p{{Script_Extensions={s}}}" for s in scripts) + "]")
 
 
+def is_hyphen(surface: str) -> bool:
+    """A token that is a hyphen or dash alone (Unicode's Dash_Punctuation), as a cited stem or
+    ending is written with one (بود-, -ام)."""
+    return len(surface) == 1 and unicodedata.category(surface) == "Pd"
+
+
 def foreign_letters(word: str, script: Script) -> list[str]:
     """Letters in `word` from a script other than the orthography's (mixed-script confusables).
     A letter is the orthography's when it is Common or Inherited, when its Script_Extensions has

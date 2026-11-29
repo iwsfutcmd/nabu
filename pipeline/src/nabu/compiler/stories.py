@@ -147,7 +147,7 @@ class _Compiler:
         self.attested: dict[str, list[Attested]] = {}
         self.pending: list[_Pending] = []
         self.unit = 0
-        # Each unit's track (ADR 0161): options come from the gap's own track.
+        # Each unit's track (ADR 0162): options come from the gap's own track.
         self.track_of_unit = [unit.track for unit in units]
         for ui, unit in enumerate(units):
             for si, sentence in enumerate(unit.source.sentences):

@@ -19,7 +19,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὁ ἄνθρωπος.
-      tokens: [{surface: ὁ, lexeme: ho, feats: {Case: Nom, Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det, readings: {attic: ὁ}}, {surface: ἄνθρωπος, lexeme: anthropos, feats: {Case: Nom, Number: Sing}, n: 2, readings: {attic: ᾰ̓́νθρωπος}}]
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: ἄνθρωπος, lexemes: [{lexeme: anthropos, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: ᾰ̓́νθρωπος}}]
       reverse: ὁ ἄνθρωπος
   translations:
     en: The (man|person|human being).
@@ -28,7 +28,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: οὗτος ὁ ἄνθρωπος.
-      tokens: [{surface: οὗτος, lexeme: houtos, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {attic: οὗτος}}, {surface: ὁ, lexeme: ho, feats: {Case: Nom, Gender: Masc, Number: Sing}, n: 2, head: 3, rel: det, readings: {attic: ὁ}}, {surface: ἄνθρωπος, lexeme: anthropos, feats: {Case: Nom, Number: Sing}, n: 3, readings: {attic: ᾰ̓́νθρωπος}}]
+      tokens: [{surface: οὗτος, lexemes: [{lexeme: houtos, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: οὗτος}}, {surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: ἄνθρωπος, lexemes: [{lexeme: anthropos, base: true, n: 3}, {lexeme: nom.sg}], readings: {attic: ᾰ̓́νθρωπος}}]
       reverse: |-
         οὗτος ὁ ἄνθρωπος
         ὁ ἄνθρωπος οὗτος
@@ -39,7 +39,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: σοφός.
-      tokens: [{surface: σοφός, lexeme: sophos, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {attic: σοφός}}]
+      tokens: [{surface: σοφός, lexemes: [{lexeme: sophos, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφός}}]
       reverse: σοφός
   translations:
     en: (Wise|Clever).
@@ -48,7 +48,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὁ Σωκράτης σοφός ἐστιν.
-      tokens: [{surface: ὁ, lexeme: ho, feats: {Case: Nom, Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det, readings: {attic: ὁ}}, {surface: Σωκράτης, lexeme: sokrates, feats: {Case: Nom, Number: Sing}, n: 2, readings: {attic: Σωκρᾰ́της}}, {surface: σοφός, lexeme: sophos, feats: {Case: Nom, Gender: Masc, Number: Sing}, n: 3, head: 2, rel: amod, readings: {attic: σοφός}}, {surface: ἐστιν, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἐστῐν}}]
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: Σωκράτης, lexemes: [{lexeme: sokrates, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: Σωκρᾰ́της}}, {surface: σοφός, lexemes: [{lexeme: sophos, base: true, n: 3, head: 2, rel: amod}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφός}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
       reverse: |-
         ὁ Σωκράτης σοφός ἐστιν
         σοφός ἐστι[ν] [ὁ] Σωκράτης
@@ -62,7 +62,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: σοφώτερος.
-      tokens: [{surface: σοφώτερος, lexeme: sophos, feats: {Case: Nom, Degree: Cmp, Gender: Masc, Number: Sing}, readings: {attic: σοφώτερος}}]
+      tokens: [{surface: σοφώτερος, lexemes: [{lexeme: sophos, base: true}, {lexeme: cmp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφώτερος}}]
       reverse: σοφώτερος
   translations:
     en: (Wiser|Cleverer).
@@ -73,7 +73,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἐγὼ σοφώτερός εἰμι.
-      tokens: [{surface: ἐγὼ, lexeme: ego, feats: {Case: Nom, Number: Sing}, readings: {attic: ἐγὼ}}, {surface: σοφώτερός, lexeme: sophos, feats: {Case: Nom, Degree: Cmp, Gender: Masc, Number: Sing}, readings: {attic: σοφώτερός}}, {surface: εἰμι, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: εἰμῐ}}]
+      tokens: [{surface: ἐγὼ, lexeme: ego, feats: {Case: Nom, Number: Sing}, readings: {attic: ἐγὼ}}, {surface: σοφώτερός, lexemes: [{lexeme: sophos, base: true}, {lexeme: cmp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφώτερός}}, {surface: εἰμι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ}}]
       reverse: |-
         ἐγὼ σοφώτερός εἰμι
         σοφώτερός εἰμι
@@ -88,7 +88,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἐγὼ σοφωτέρα εἰμί.
-      tokens: [{surface: ἐγὼ, lexeme: ego, feats: {Case: Nom, Number: Sing}, readings: {attic: ἐγὼ}}, {surface: σοφωτέρα, lexeme: sophos, feats: {Case: Nom, Degree: Cmp, Gender: Fem, Number: Sing}, readings: {attic: σοφωτέρᾱ}}, {surface: εἰμί, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: εἰμῐ́}}]
+      tokens: [{surface: ἐγὼ, lexeme: ego, feats: {Case: Nom, Number: Sing}, readings: {attic: ἐγὼ}}, {surface: σοφωτέρα, lexemes: [{lexeme: sophos, base: true}, {lexeme: cmp}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: σοφωτέρᾱ}}, {surface: εἰμί, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ́}}]
       reverse: |-
         ἐγὼ σοφωτέρα εἰμί
         σοφωτέρα εἰμί
@@ -103,7 +103,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τούτου τοῦ ἀνθρώπου σοφώτερός εἰμι.
-      tokens: [{surface: τούτου, lexeme: houtos, feats: {Case: Gen, Gender: Masc, Number: Sing}, readings: {attic: τούτου}}, {surface: τοῦ, lexeme: ho, feats: {Case: Gen, Gender: Masc, Number: Sing}, n: 2, head: 3, rel: det, readings: {attic: τοῦ}}, {surface: ἀνθρώπου, lexeme: anthropos, feats: {Case: Gen, Number: Sing}, n: 3, readings: {attic: ᾰ̓νθρώπου}}, {surface: σοφώτερός, lexeme: sophos, feats: {Case: Nom, Degree: Cmp, Gender: Masc, Number: Sing}, readings: {attic: σοφώτερός}}, {surface: εἰμι, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: εἰμῐ}}]
+      tokens: [{surface: τούτου, lexemes: [{lexeme: houtos, base: true}, {lexeme: masc}, {lexeme: gen.sg}], readings: {attic: τούτου}}, {surface: τοῦ, lexemes: [{lexeme: ho, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: gen.sg}], readings: {attic: τοῦ}}, {surface: ἀνθρώπου, lexemes: [{lexeme: anthropos, base: true, n: 3}, {lexeme: gen.sg}], readings: {attic: ᾰ̓νθρώπου}}, {surface: σοφώτερός, lexemes: [{lexeme: sophos, base: true}, {lexeme: cmp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφώτερός}}, {surface: εἰμι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ}}]
       reverse: |-
         τούτου τοῦ ἀνθρώπου σοφώτερός εἰμι
         σοφώτερός εἰμι τούτου τοῦ ἀνθρώπου
@@ -116,7 +116,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὁ ἀνήρ.
-      tokens: [{surface: ὁ, lexeme: ho, feats: {Case: Nom, Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det, readings: {attic: ὁ}}, {surface: ἀνήρ, lexeme: aner, feats: {Case: Nom, Number: Sing}, n: 2, readings: {attic: ᾰ̓νήρ}}]
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: ἀνήρ, lexemes: [{lexeme: aner, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: ᾰ̓νήρ}}]
       reverse: ὁ ἀνήρ
   translations:
     en: The (man|husband).
@@ -125,7 +125,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὦ ἄνδρες Ἀθηναῖοι.
-      tokens: [{surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: ἄνδρες, lexeme: aner, feats: {Case: 'Nom,Voc', Number: Plur}, n: 2, readings: {attic: ᾰ̓́νδρες}}, {surface: Ἀθηναῖοι, lexeme: athenaios, feats: {Case: 'Nom,Voc', Gender: Masc, Number: Plur}, n: 3, head: 2, rel: amod, readings: {attic: Ᾰ̓θηναῖοι}}]
+      tokens: [{surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: ἄνδρες, lexemes: [{lexeme: aner, base: true, n: 2}, {lexeme: nom.pl}], readings: {attic: ᾰ̓́νδρες}}, {surface: Ἀθηναῖοι, lexemes: [{lexeme: athenaios, base: true, n: 3, head: 2, rel: amod}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: Ᾰ̓θηναῖοι}}]
       reverse: |-
         ὦ ἄνδρες Ἀθηναῖοι
         ἄνδρες Ἀθηναῖοι
@@ -136,7 +136,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὁ παῖς σοφώτερός ἐστι τοῦ πατρός.
-      tokens: [{surface: ὁ, lexeme: ho, feats: {Case: Nom, Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det, readings: {attic: ὁ}}, {surface: παῖς, lexeme: pais, feats: {Case: Nom, Gender: Masc, Number: Sing}, n: 2, readings: {attic: παῖς}}, {surface: σοφώτερός, lexeme: sophos, feats: {Case: Nom, Degree: Cmp, Gender: Masc, Number: Sing}, n: 3, head: 2, rel: amod, readings: {attic: σοφώτερός}}, {surface: ἐστι, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἐστῐ}}, {surface: τοῦ, lexeme: ho, feats: {Case: Gen, Gender: Masc, Number: Sing}, n: 5, head: 6, rel: det, readings: {attic: τοῦ}}, {surface: πατρός, lexeme: pater, feats: {Case: Gen, Number: Sing}, n: 6, readings: {attic: πᾰτρός}}]
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: παῖς, lexemes: [{lexeme: pais, base: true, n: 2}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: παῖς}}, {surface: σοφώτερός, lexemes: [{lexeme: sophos, base: true, n: 3, head: 2, rel: amod}, {lexeme: cmp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφώτερός}}, {surface: ἐστι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ}}, {surface: τοῦ, lexemes: [{lexeme: ho, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: gen.sg}], readings: {attic: τοῦ}}, {surface: πατρός, lexemes: [{lexeme: pater, base: true, n: 6}, {lexeme: gen.sg}], readings: {attic: πᾰτρός}}]
       reverse: |-
         ὁ παῖς σοφώτερός ἐστι τοῦ πατρός
         ὁ παῖς τοῦ πατρὸς σοφώτερός ἐστι[ν]
@@ -149,7 +149,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: οἶδα.
-      tokens: [{surface: οἶδα, lexeme: oida, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: οἶδᾰ}}]
+      tokens: [{surface: οἶδα, lexemes: [{lexeme: oida, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: οἶδᾰ}}]
       reverse: οἶδα
   translations:
     en: I know.
@@ -158,7 +158,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: οὐκ οἶδα.
-      tokens: [{surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: οἶδα, lexeme: oida, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: οἶδᾰ}}]
+      tokens: [{surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: οἶδα, lexemes: [{lexeme: oida, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: οἶδᾰ}}]
       reverse: οὐκ οἶδα
   translations:
     en: (I do not|I don't) know.
@@ -169,7 +169,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: οἶσθα;
-      tokens: [{surface: οἶσθα, lexeme: oida, feats: {Aspect: Perf, Mood: Ind, Number: Sing, Person: '2', VerbForm: Fin}, readings: {attic: οἶσθᾰ}}]
+      tokens: [{surface: οἶσθα, lexemes: [{lexeme: oida, base: true}, {lexeme: perf}, {lexeme: 2sg}], readings: {attic: οἶσθᾰ}}]
       reverse: οἶσθα
   translations:
     en: Do you know?
@@ -178,7 +178,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: οὐδὲ οἶδα.
-      tokens: [{surface: οὐδὲ, lexeme: oude, readings: {attic: οὐδὲ}}, {surface: οἶδα, lexeme: oida, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: οἶδᾰ}}]
+      tokens: [{surface: οὐδὲ, lexeme: oude, readings: {attic: οὐδὲ}}, {surface: οἶδα, lexemes: [{lexeme: oida, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: οἶδᾰ}}]
       reverse: οὐδὲ οἶδα
   translations:
     en: (Nor do I know|(I do not|I don't) know either|Neither do I know).
@@ -187,7 +187,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τοῦτο οὐκ οἶδα.
-      tokens: [{surface: τοῦτο, lexeme: houtos, feats: {Case: 'Acc,Nom,Voc', Gender: Neut, Number: Sing}, readings: {attic: τοῦτο}}, {surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: οἶδα, lexeme: oida, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: οἶδᾰ}}]
+      tokens: [{surface: τοῦτο, lexemes: [{lexeme: houtos, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τοῦτο}}, {surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: οἶδα, lexemes: [{lexeme: oida, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: οἶδᾰ}}]
       reverse: |-
         τοῦτο οὐκ οἶδα
         οὐκ οἶδα τοῦτο
@@ -198,7 +198,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: οὐκ οἶδα, ὦ Σώκρατες.
-      tokens: [{surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: οἶδα, lexeme: oida, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: οἶδᾰ}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Σώκρατες, lexeme: sokrates, feats: {Case: Voc, Number: Sing}, readings: {attic: Σώκρᾰτες}}]
+      tokens: [{surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: οἶδα, lexemes: [{lexeme: oida, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: οἶδᾰ}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Σώκρατες, lexemes: [{lexeme: sokrates, base: true}, {lexeme: voc.sg}], readings: {attic: Σώκρᾰτες}}]
       reverse: |-
         οὐκ οἶδα ὦ Σώκρατες
         οὐκ οἶδα Σώκρατες
@@ -210,7 +210,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: οἴομαι.
-      tokens: [{surface: οἴομαι, lexeme: oiomai, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: οἴομαι}}]
+      tokens: [{surface: οἴομαι, lexemes: [{lexeme: oiomai, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: οἴομαι}}]
       reverse: οἴομαι
   translations:
     en: I (think|suppose|believe) (so|).
@@ -219,7 +219,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: οὐκ οἴομαι.
-      tokens: [{surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: οἴομαι, lexeme: oiomai, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: οἴομαι}}]
+      tokens: [{surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: οἴομαι, lexemes: [{lexeme: oiomai, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: οἴομαι}}]
       reverse: οὐκ οἴομαι
   translations:
     en: (I do not|I don't) (think|suppose|believe) so.
@@ -228,7 +228,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: εἰδέναι.
-      tokens: [{surface: εἰδέναι, lexeme: oida, feats: {VerbForm: Inf}, readings: {attic: εἰδέναι}}]
+      tokens: [{surface: εἰδέναι, lexemes: [{lexeme: oida, base: true}, {lexeme: inf}], readings: {attic: εἰδέναι}}]
       reverse: εἰδέναι
   translations:
     en: To know.
@@ -237,7 +237,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: οὗτος οἴεταί τι εἰδέναι.
-      tokens: [{surface: οὗτος, lexeme: houtos, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {attic: οὗτος}}, {surface: οἴεταί, lexeme: oiomai, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: οἴεταί}}, {surface: τι, lexeme: tis.indef, feats: {Case: 'Acc,Nom,Voc', Gender: Neut, Number: Sing}, readings: {attic: τῐ}}, {surface: εἰδέναι, lexeme: oida, feats: {VerbForm: Inf}, readings: {attic: εἰδέναι}}]
+      tokens: [{surface: οὗτος, lexemes: [{lexeme: houtos, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: οὗτος}}, {surface: οἴεταί, lexemes: [{lexeme: oiomai, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: οἴεταί}}, {surface: τι, lexemes: [{lexeme: tis.indef, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ}}, {surface: εἰδέναι, lexemes: [{lexeme: oida, base: true}, {lexeme: inf}], readings: {attic: εἰδέναι}}]
       reverse: |-
         οὗτος οἴεταί τι εἰδέναι
         οὗτος οἴεται εἰδέναι τι
@@ -248,7 +248,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: οὐκ εἰδώς.
-      tokens: [{surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: εἰδώς, lexeme: oida, feats: {VerbForm: Part}, readings: {attic: εἰδώς}}]
+      tokens: [{surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: εἰδώς, lexemes: [{lexeme: oida, base: true}, {lexeme: ptcp}], readings: {attic: εἰδώς}}]
       reverse: οὐκ εἰδώς
   translations:
     en: (Not knowing|Without knowing).
@@ -257,7 +257,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: οἴεταί τι εἰδέναι οὐκ εἰδώς.
-      tokens: [{surface: οἴεταί, lexeme: oiomai, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: οἴεταί}}, {surface: τι, lexeme: tis.indef, feats: {Case: 'Acc,Nom,Voc', Gender: Neut, Number: Sing}, readings: {attic: τῐ}}, {surface: εἰδέναι, lexeme: oida, feats: {VerbForm: Inf}, readings: {attic: εἰδέναι}}, {surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: εἰδώς, lexeme: oida, feats: {VerbForm: Part}, readings: {attic: εἰδώς}}]
+      tokens: [{surface: οἴεταί, lexemes: [{lexeme: oiomai, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: οἴεταί}}, {surface: τι, lexemes: [{lexeme: tis.indef, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ}}, {surface: εἰδέναι, lexemes: [{lexeme: oida, base: true}, {lexeme: inf}], readings: {attic: εἰδέναι}}, {surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: εἰδώς, lexemes: [{lexeme: oida, base: true}, {lexeme: ptcp}], readings: {attic: εἰδώς}}]
       reverse: οἴεταί τι εἰδέναι οὐκ εἰδώς
   translations:
     en: |-
@@ -280,7 +280,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὥσπερ ὁ πατήρ.
-      tokens: [{surface: ὥσπερ, lexeme: hosper, readings: {attic: ὥσπερ}}, {surface: ὁ, lexeme: ho, feats: {Case: Nom, Gender: Masc, Number: Sing}, n: 2, head: 3, rel: det, readings: {attic: ὁ}}, {surface: πατήρ, lexeme: pater, feats: {Case: Nom, Number: Sing}, n: 3, readings: {attic: πᾰτήρ}}]
+      tokens: [{surface: ὥσπερ, lexeme: hosper, readings: {attic: ὥσπερ}}, {surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: πατήρ, lexemes: [{lexeme: pater, base: true, n: 3}, {lexeme: nom.sg}], readings: {attic: πᾰτήρ}}]
       reverse: ὥσπερ ὁ πατήρ
   translations:
     en: (Just like|Like|Just as) (the|my|his|her) father.
@@ -289,7 +289,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὥσπερ οὐκ οἶδα.
-      tokens: [{surface: ὥσπερ, lexeme: hosper, readings: {attic: ὥσπερ}}, {surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: οἶδα, lexeme: oida, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: οἶδᾰ}}]
+      tokens: [{surface: ὥσπερ, lexeme: hosper, readings: {attic: ὥσπερ}}, {surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: οἶδα, lexemes: [{lexeme: oida, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: οἶδᾰ}}]
       reverse: ὥσπερ οὐκ οἶδα
   translations:
     en: (Just as|As) (I do not|I don't) know.
@@ -298,7 +298,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἐγὼ δέ, ὥσπερ οὖν οὐκ οἶδα, οὐδὲ οἴομαι.
-      tokens: [{surface: ἐγὼ, lexeme: ego, feats: {Case: Nom, Number: Sing}, readings: {attic: ἐγὼ}}, {surface: δέ, lexeme: de, readings: {attic: δέ}}, {surface: ὥσπερ, lexeme: hosper, readings: {attic: ὥσπερ}}, {surface: οὖν, lexeme: oun, readings: {attic: οὖν}}, {surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: οἶδα, lexeme: oida, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: οἶδᾰ}}, {surface: οὐδὲ, lexeme: oude, readings: {attic: οὐδὲ}}, {surface: οἴομαι, lexeme: oiomai, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: οἴομαι}}]
+      tokens: [{surface: ἐγὼ, lexeme: ego, feats: {Case: Nom, Number: Sing}, readings: {attic: ἐγὼ}}, {surface: δέ, lexeme: de, readings: {attic: δέ}}, {surface: ὥσπερ, lexeme: hosper, readings: {attic: ὥσπερ}}, {surface: οὖν, lexeme: oun, readings: {attic: οὖν}}, {surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: οἶδα, lexemes: [{lexeme: oida, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: οἶδᾰ}}, {surface: οὐδὲ, lexeme: oude, readings: {attic: οὐδὲ}}, {surface: οἴομαι, lexemes: [{lexeme: oiomai, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: οἴομαι}}]
       reverse: |-
         ἐγὼ δέ ὥσπερ οὖν οὐκ οἶδα οὐδὲ οἴομαι
         ἐγὼ δέ ὥσπερ οὐκ οἶδα οὐδὲ οἴομαι
@@ -326,7 +326,7 @@ stories:
       forms:
         grc-Grek/polytonic:
           text: τούτου μὲν τοῦ ἀνθρώπου ἐγὼ σοφώτερός εἰμι·
-          tokens: [{surface: τούτου, lexeme: houtos, feats: {Case: Gen, Gender: Masc, Number: Sing}, readings: {attic: τούτου}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: τοῦ, lexeme: ho, feats: {Case: Gen, Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det, readings: {attic: τοῦ}}, {surface: ἀνθρώπου, lexeme: anthropos, feats: {Case: Gen, Number: Sing}, n: 4, readings: {attic: ᾰ̓νθρώπου}}, {surface: ἐγὼ, lexeme: ego, feats: {Case: Nom, Number: Sing}, readings: {attic: ἐγὼ}}, {surface: σοφώτερός, lexeme: sophos, feats: {Case: Nom, Degree: Cmp, Gender: Masc, Number: Sing}, readings: {attic: σοφώτερός}}, {surface: εἰμι, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: εἰμῐ}}]
+          tokens: [{surface: τούτου, lexemes: [{lexeme: houtos, base: true}, {lexeme: masc}, {lexeme: gen.sg}], readings: {attic: τούτου}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: τοῦ, lexemes: [{lexeme: ho, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: gen.sg}], readings: {attic: τοῦ}}, {surface: ἀνθρώπου, lexemes: [{lexeme: anthropos, base: true, n: 4}, {lexeme: gen.sg}], readings: {attic: ᾰ̓νθρώπου}}, {surface: ἐγὼ, lexeme: ego, feats: {Case: Nom, Number: Sing}, readings: {attic: ἐγὼ}}, {surface: σοφώτερός, lexemes: [{lexeme: sophos, base: true}, {lexeme: cmp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφώτερός}}, {surface: εἰμι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ}}]
       translations:
         en: '“I am wiser than this man:'
   - line:
@@ -334,7 +334,7 @@ stories:
       forms:
         grc-Grek/polytonic:
           text: ἀλλ’ οὗτος μὲν οἴεταί τι εἰδέναι οὐκ εἰδώς,
-          tokens: [{surface: ἀλλ’, lexeme: alla, readings: {attic: ᾰ̓λλ’}}, {surface: οὗτος, lexeme: houtos, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {attic: οὗτος}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: οἴεταί, lexeme: oiomai, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: οἴεταί}}, {surface: τι, lexeme: tis.indef, feats: {Case: 'Acc,Nom,Voc', Gender: Neut, Number: Sing}, readings: {attic: τῐ}}, {surface: εἰδέναι, lexeme: oida, feats: {VerbForm: Inf}, readings: {attic: εἰδέναι}}, {surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: εἰδώς, lexeme: oida, feats: {VerbForm: Part}, readings: {attic: εἰδώς}}]
+          tokens: [{surface: ἀλλ’, lexeme: alla, readings: {attic: ᾰ̓λλ’}}, {surface: οὗτος, lexemes: [{lexeme: houtos, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: οὗτος}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: οἴεταί, lexemes: [{lexeme: oiomai, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: οἴεταί}}, {surface: τι, lexemes: [{lexeme: tis.indef, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ}}, {surface: εἰδέναι, lexemes: [{lexeme: oida, base: true}, {lexeme: inf}], readings: {attic: εἰδέναι}}, {surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: εἰδώς, lexemes: [{lexeme: oida, base: true}, {lexeme: ptcp}], readings: {attic: εἰδώς}}]
       translations:
         en: he thinks he knows something when he does not,
   - line:
@@ -343,7 +343,7 @@ stories:
       forms:
         grc-Grek/polytonic:
           text: ἐγὼ δέ, ὥσπερ οὖν οὐκ οἶδα, οὐδὲ οἴομαι.
-          tokens: [{surface: ἐγὼ, lexeme: ego, feats: {Case: Nom, Number: Sing}, readings: {attic: ἐγὼ}}, {surface: δέ, lexeme: de, readings: {attic: δέ}}, {surface: ὥσπερ, lexeme: hosper, readings: {attic: ὥσπερ}}, {surface: οὖν, lexeme: oun, readings: {attic: οὖν}}, {surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: οἶδα, lexeme: oida, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: οἶδᾰ}}, {surface: οὐδὲ, lexeme: oude, readings: {attic: οὐδὲ}}, {surface: οἴομαι, lexeme: oiomai, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: οἴομαι}}]
+          tokens: [{surface: ἐγὼ, lexeme: ego, feats: {Case: Nom, Number: Sing}, readings: {attic: ἐγὼ}}, {surface: δέ, lexeme: de, readings: {attic: δέ}}, {surface: ὥσπερ, lexeme: hosper, readings: {attic: ὥσπερ}}, {surface: οὖν, lexeme: oun, readings: {attic: οὖν}}, {surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: οἶδα, lexemes: [{lexeme: oida, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: οἶδᾰ}}, {surface: οὐδὲ, lexeme: oude, readings: {attic: οὐδὲ}}, {surface: οἴομαι, lexemes: [{lexeme: oiomai, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: οἴομαι}}]
       translations:
         en: but I, as I do not know, do not think I know either.”
   - choose:

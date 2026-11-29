@@ -34,6 +34,46 @@ describe("<T>", () => {
     expect(fa).toContain("--nabu-text-line-height:1.9");
   });
 
+  it("keeps an orthography's faces for text in its script: a Latin reading of Persian takes the Latin stack", () => {
+    const fa = demoExercise("fa").answer;
+    const reading = { lang: "fa-Latn", orthography: fa.orthography, tokens: [{ surface: "\u02bfali", kind: "lexical" }] } as unknown as TaggedText;
+    const html = render(<T text={reading} />);
+    expect(html).toContain("--nabu-text-font:&quot;Noto Sans&quot;, sans-serif");
+    expect(attr(html, "dir")).toBe("ltr");
+  });
+
+  it("sets a run of the language taught that a text quotes apart: its tag, its direction, its face (ADR 0161)", () => {
+    const quote = { lang: "fa-Arab-IR", orthography: "fa-Arab/standard" };
+    // A form's name in English citing Persian: was (بود-): we.
+    const label = {
+      lang: "en-Latn",
+      orthography: "en-Latn/standard",
+      tokens: [
+        { surface: "was", kind: "lexical" },
+        { surface: " ", kind: "space" },
+        { surface: "(", kind: "punct" },
+        { surface: "\u0628\u0648\u062f", kind: "lexical", quote },
+        { surface: "-", kind: "punct", quote },
+        { surface: ")", kind: "punct" },
+        { surface: ":", kind: "punct" },
+        { surface: " ", kind: "space" },
+        { surface: "we", kind: "lexical" },
+      ],
+    } as unknown as TaggedText;
+    const html = render(<T text={label} highlight={[3]} />);
+    const run = /<span lang="fa-Arab-IR" dir="rtl"[^>]*data-quote="fa-Arab\/standard"[^>]*>(.*?)<\/span><\/span>/u.exec(html);
+    expect(run).not.toBeNull();
+    // The cited stem and its hyphen, and nothing of the English around them; each token keeps its index.
+    expect(run?.[0]).toContain('data-index="3"');
+    expect(run?.[0]).toContain(">-<");
+    expect(run?.[0]).not.toContain("(");
+    expect(run?.[0]).toContain("--nabu-text-font:&quot;Vazirmatn&quot;, &quot;Noto Naskh Arabic&quot;, sans-serif");
+    expect(run?.[0]).toContain('data-upright=""');
+    // The text around it stays English, in its own face.
+    expect(attr(html, "lang")).toBe("en-Latn");
+    expect(html).toContain("--nabu-text-font:&quot;Noto Sans&quot;, sans-serif");
+  });
+
   it("falls back to the script's stack without a profile", () => {
     expect(render(<T text={demoExercise("uz-Latn").prompt} />)).toContain("--nabu-text-font:&quot;Noto Sans&quot;, sans-serif");
   });

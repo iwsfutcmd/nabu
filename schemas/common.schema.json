@@ -242,7 +242,7 @@
     },
     "TrackNames": {
       "title": "TrackNames",
-      "description": "What the app calls a track and what it says of it, by the language it is written in (a BCP 47 tag; ADR 0109, 0161). Course data, never app messages.",
+      "description": "What the app calls a track and what it says of it, by the language it is written in (a BCP 47 tag; ADR 0109, 0162). Course data, never app messages.",
       "type": "object",
       "minProperties": 1,
       "propertyNames": { "$ref": "#/$defs/LangTag" },
@@ -259,13 +259,13 @@
     },
     "TrackKind": {
       "title": "TrackKind",
-      "description": "What a track is checked as (ADR 0161). closed-first: its closed phase (the units before its first `phase: vocabulary` unit) teaches the language's closed lexemes, and every one before its vocabulary phase.",
+      "description": "What a track is checked as (ADR 0162). closed-first: its closed phase (the units before its first `phase: vocabulary` unit) teaches the language's closed lexemes, and every one before its vocabulary phase.",
       "type": "string",
       "enum": ["closed-first"]
     },
     "UnitPhase": {
       "title": "UnitPhase",
-      "description": "A unit's phase on a closed-first track (ADR 0161): the units before the first `vocabulary` unit are its closed phase.",
+      "description": "A unit's phase on a closed-first track (ADR 0162): the units before the first `vocabulary` unit are its closed phase.",
       "type": "string",
       "enum": ["vocabulary"]
     },

@@ -28,6 +28,20 @@ export const readingTag = (id: string): Pick<TaggedText, "lang" | "orthography">
   return scheme?.answer === undefined || scheme.lang === undefined ? undefined : { lang: scheme.lang, orthography: scheme.answer };
 };
 
+/**
+ * How a reading in the scheme is tagged where it is shown as text of its own (the Data page, a
+ * homograph's other readings): as its answer where it has one (`readingTag`); else in the scheme's
+ * language, in its Latin orthography where it names one (fa's transcription: fa-Latn), else in the
+ * orthography of the text it reads (hbo's tiberian: hbo-Latn over hbo-Hebr); a scheme that names no
+ * language is tagged as that text. Never the text's language for a reading in another script: a
+ * Latin reading tagged as Persian would be set right to left, in a Persian face.
+ */
+export const shownReadingTag = (id: string, text: Pick<TaggedText, "lang" | "orthography">): Pick<TaggedText, "lang" | "orthography"> => {
+  const scheme = SCHEMES.get(id);
+  if (scheme === undefined) return text;
+  return readingTag(id) ?? (scheme.lang === undefined ? text : { lang: scheme.lang, orthography: scheme.latin ?? text.orthography });
+};
+
 const projections = new Map<string, ReadingProjection>();
 
 /**

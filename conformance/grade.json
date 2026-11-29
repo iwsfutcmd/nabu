@@ -4470,6 +4470,7 @@
             {
               "pos": "VERB",
               "feats": {
+                "Aspect": "Perf",
                 "Gender": "Masc",
                 "Mood": "Ind",
                 "Number": "Plur",
@@ -4581,6 +4582,7 @@
             {
               "pos": "VERB",
               "feats": {
+                "Aspect": "Perf",
                 "Gender": "Masc",
                 "Mood": "Ind",
                 "Number": "Plur",
@@ -4599,6 +4601,98 @@
         ]
       },
       "note": "he for they: the plural ending dropped from a wayyiqtol"
+    },
+    {
+      "id": "grade/hbo/perfect-ending-not-on-a-wayyiqtol",
+      "op": "grade",
+      "args": {
+        "profile": "hbo-Hebr/tiberian",
+        "accept": "ויאמר",
+        "answer": "ויאמרת",
+        "forms": {
+          "ויאמר": [
+            {
+              "pos": "VERB",
+              "feats": {
+                "Aspect": "Perf",
+                "Gender": "Masc",
+                "Mood": "Ind",
+                "Number": "Sing",
+                "Person": "3",
+                "Tense": "Past",
+                "VerbForm": "Fin"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "verdict": "CORRECT_WITH_TYPO",
+        "notes": []
+      },
+      "note": "a wayyiqtol is perfective, but the perfect's endings are not its own (that condition lacks Tense): a letter added stays a typo"
+    },
+    {
+      "id": "grade/hbo/perfect-ending-on-a-weqatal",
+      "op": "grade",
+      "args": {
+        "profile": "hbo-Hebr/tiberian",
+        "accept": "ושמרת",
+        "answer": "ושמרתי",
+        "forms": {
+          "ושמרת": [
+            {
+              "pos": "VERB",
+              "feats": {
+                "Aspect": "Imp",
+                "Gender": "Masc",
+                "Mood": "Ind",
+                "Number": "Sing",
+                "Person": "2",
+                "Tense": "Fut",
+                "VerbForm": "Fin"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "verdict": "WRONG_WORD",
+        "notes": [
+          "contrast-person"
+        ]
+      },
+      "note": "I for you on a weqatal: the perfect's endings, though it is imperfective"
+    },
+    {
+      "id": "grade/hbo/imperfect-ending-not-on-a-weqatal",
+      "op": "grade",
+      "args": {
+        "profile": "hbo-Hebr/tiberian",
+        "accept": "והשמיע",
+        "answer": "והשמיעי",
+        "forms": {
+          "והשמיע": [
+            {
+              "pos": "VERB",
+              "feats": {
+                "Aspect": "Imp",
+                "Gender": "Masc",
+                "Mood": "Ind",
+                "Number": "Sing",
+                "Person": "3",
+                "Tense": "Fut",
+                "VerbForm": "Fin"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "verdict": "CORRECT_WITH_TYPO",
+        "notes": []
+      },
+      "note": "a weqatal is imperfective, but the imperfect's -î is not its ending (that condition lacks Tense): a letter added to וְהִשְׁמִיעַ stays a typo"
     },
     {
       "id": "grade/hbo/agreement",

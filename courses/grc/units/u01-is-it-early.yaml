@@ -21,7 +21,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: χαῖρε.
-      tokens: [{surface: χαῖρε, lexeme: chairo, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, readings: {attic: χαῖρε}}]
+      tokens: [{surface: χαῖρε, lexemes: [{lexeme: chairo, base: true}, {lexeme: imp.2sg}], readings: {attic: χαῖρε}}]
       reverse: χαῖρε
   translations:
     en: (Hello|Hi|Greetings|Good day|Good morning|Goodbye|Farewell)!
@@ -32,7 +32,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: χαίρετε.
-      tokens: [{surface: χαίρετε, lexeme: chairo, feats: {Mood: Imp, Number: Plur, Person: '2', VerbForm: Fin}, readings: {attic: χαίρετε}}]
+      tokens: [{surface: χαίρετε, lexemes: [{lexeme: chairo, base: true}, {lexeme: imp.2pl}], readings: {attic: χαίρετε}}]
       reverse: χαίρετε
   translations:
     en: (Hello|Hi|Greetings|Good day|Good morning|Goodbye|Farewell)!
@@ -41,7 +41,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Σωκράτης.
-      tokens: [{surface: Σωκράτης, lexeme: sokrates, feats: {Case: Nom, Number: Sing}, readings: {attic: Σωκρᾰ́της}}]
+      tokens: [{surface: Σωκράτης, lexemes: [{lexeme: sokrates, base: true}, {lexeme: nom.sg}], readings: {attic: Σωκρᾰ́της}}]
       reverse: Σωκράτης
   translations:
     en: Socrates.
@@ -50,7 +50,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Σωκράτης καὶ Κρίτων.
-      tokens: [{surface: Σωκράτης, lexeme: sokrates, feats: {Case: Nom, Number: Sing}, readings: {attic: Σωκρᾰ́της}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: Κρίτων, lexeme: kriton, feats: {Case: Nom, Number: Sing}, readings: {attic: Κρῐ́των}}]
+      tokens: [{surface: Σωκράτης, lexemes: [{lexeme: sokrates, base: true}, {lexeme: nom.sg}], readings: {attic: Σωκρᾰ́της}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}]
       reverse: Σωκράτης καὶ Κρίτων
   translations:
     en: Socrates and Crito.
@@ -59,7 +59,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: χαῖρε, ὦ Σώκρατες.
-      tokens: [{surface: χαῖρε, lexeme: chairo, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, readings: {attic: χαῖρε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Σώκρατες, lexeme: sokrates, feats: {Case: Voc, Number: Sing}, readings: {attic: Σώκρᾰτες}}]
+      tokens: [{surface: χαῖρε, lexemes: [{lexeme: chairo, base: true}, {lexeme: imp.2sg}], readings: {attic: χαῖρε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Σώκρατες, lexemes: [{lexeme: sokrates, base: true}, {lexeme: voc.sg}], readings: {attic: Σώκρᾰτες}}]
       reverse: |-
         χαῖρε ὦ Σώκρατες
         χαῖρε Σώκρατες
@@ -71,7 +71,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: χαῖρε, ὦ Κρίτων.
-      tokens: [{surface: χαῖρε, lexeme: chairo, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, readings: {attic: χαῖρε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Κρίτων, lexeme: kriton, feats: {Case: Voc, Number: Sing}, readings: {attic: Κρῐ́των}}]
+      tokens: [{surface: χαῖρε, lexemes: [{lexeme: chairo, base: true}, {lexeme: imp.2sg}], readings: {attic: χαῖρε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {lexeme: voc.sg}], readings: {attic: Κρῐ́των}}]
       reverse: |-
         χαῖρε ὦ Κρίτων
         χαῖρε Κρίτων
@@ -83,7 +83,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: χαῖρε, ὦ Ξανθίππη.
-      tokens: [{surface: χαῖρε, lexeme: chairo, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, readings: {attic: χαῖρε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Ξανθίππη, lexeme: xanthippe, feats: {Case: Voc, Number: Sing}, readings: {attic: Ξᾰνθῐ́ππη}}]
+      tokens: [{surface: χαῖρε, lexemes: [{lexeme: chairo, base: true}, {lexeme: imp.2sg}], readings: {attic: χαῖρε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Ξανθίππη, lexemes: [{lexeme: xanthippe, base: true}, {lexeme: voc.sg}], readings: {attic: Ξᾰνθῐ́ππη}}]
       reverse: |-
         χαῖρε ὦ Ξανθίππη
         χαῖρε Ξανθίππη
@@ -95,7 +95,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Ξανθίππη καὶ Κρίτων.
-      tokens: [{surface: Ξανθίππη, lexeme: xanthippe, feats: {Case: Nom, Number: Sing}, readings: {attic: Ξᾰνθῐ́ππη}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: Κρίτων, lexeme: kriton, feats: {Case: Nom, Number: Sing}, readings: {attic: Κρῐ́των}}]
+      tokens: [{surface: Ξανθίππη, lexemes: [{lexeme: xanthippe, base: true}, {lexeme: nom.sg}], readings: {attic: Ξᾰνθῐ́ππη}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}]
       reverse: Ξανθίππη καὶ Κρίτων
   translations:
     en: Xanthippe and Crito.
@@ -104,7 +104,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Σωκράτης καὶ Ξανθίππη.
-      tokens: [{surface: Σωκράτης, lexeme: sokrates, feats: {Case: Nom, Number: Sing}, readings: {attic: Σωκρᾰ́της}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: Ξανθίππη, lexeme: xanthippe, feats: {Case: Nom, Number: Sing}, readings: {attic: Ξᾰνθῐ́ππη}}]
+      tokens: [{surface: Σωκράτης, lexemes: [{lexeme: sokrates, base: true}, {lexeme: nom.sg}], readings: {attic: Σωκρᾰ́της}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: Ξανθίππη, lexemes: [{lexeme: xanthippe, base: true}, {lexeme: nom.sg}], readings: {attic: Ξᾰνθῐ́ππη}}]
       reverse: Σωκράτης καὶ Ξανθίππη
   translations:
     en: Socrates and Xanthippe.
@@ -113,7 +113,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: χαίρετε, ὦ Σώκρατες καὶ Κρίτων.
-      tokens: [{surface: χαίρετε, lexeme: chairo, feats: {Mood: Imp, Number: Plur, Person: '2', VerbForm: Fin}, readings: {attic: χαίρετε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Σώκρατες, lexeme: sokrates, feats: {Case: Voc, Number: Sing}, readings: {attic: Σώκρᾰτες}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: Κρίτων, lexeme: kriton, feats: {Case: Voc, Number: Sing}, readings: {attic: Κρῐ́των}}]
+      tokens: [{surface: χαίρετε, lexemes: [{lexeme: chairo, base: true}, {lexeme: imp.2pl}], readings: {attic: χαίρετε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Σώκρατες, lexemes: [{lexeme: sokrates, base: true}, {lexeme: voc.sg}], readings: {attic: Σώκρᾰτες}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {lexeme: voc.sg}], readings: {attic: Κρῐ́των}}]
       reverse: |-
         χαίρετε ὦ Σώκρατες καὶ Κρίτων
         χαίρετε Σώκρατες καὶ Κρίτων
@@ -125,7 +125,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: χαίρετε, ὦ Κρίτων καὶ Ξανθίππη.
-      tokens: [{surface: χαίρετε, lexeme: chairo, feats: {Mood: Imp, Number: Plur, Person: '2', VerbForm: Fin}, readings: {attic: χαίρετε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Κρίτων, lexeme: kriton, feats: {Case: Voc, Number: Sing}, readings: {attic: Κρῐ́των}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: Ξανθίππη, lexeme: xanthippe, feats: {Case: Voc, Number: Sing}, readings: {attic: Ξᾰνθῐ́ππη}}]
+      tokens: [{surface: χαίρετε, lexemes: [{lexeme: chairo, base: true}, {lexeme: imp.2pl}], readings: {attic: χαίρετε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {lexeme: voc.sg}], readings: {attic: Κρῐ́των}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: Ξανθίππη, lexemes: [{lexeme: xanthippe, base: true}, {lexeme: voc.sg}], readings: {attic: Ξᾰνθῐ́ππη}}]
       reverse: |-
         χαίρετε ὦ Κρίτων καὶ Ξανθίππη
         χαίρετε Κρίτων καὶ Ξανθίππη
@@ -137,7 +137,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Σωκράτης εἰμί.
-      tokens: [{surface: Σωκράτης, lexeme: sokrates, feats: {Case: Nom, Number: Sing}, readings: {attic: Σωκρᾰ́της}}, {surface: εἰμί, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: εἰμῐ́}}]
+      tokens: [{surface: Σωκράτης, lexemes: [{lexeme: sokrates, base: true}, {lexeme: nom.sg}], readings: {attic: Σωκρᾰ́της}}, {surface: εἰμί, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ́}}]
       reverse: |-
         Σωκράτης εἰμί
         εἰμὶ Σωκράτης
@@ -151,7 +151,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Κρίτων εἰμί.
-      tokens: [{surface: Κρίτων, lexeme: kriton, feats: {Case: Nom, Number: Sing}, readings: {attic: Κρῐ́των}}, {surface: εἰμί, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: εἰμῐ́}}]
+      tokens: [{surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}, {surface: εἰμί, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ́}}]
       reverse: |-
         Κρίτων εἰμί
         εἰμὶ Κρίτων
@@ -165,7 +165,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Ξανθίππη εἰμί.
-      tokens: [{surface: Ξανθίππη, lexeme: xanthippe, feats: {Case: Nom, Number: Sing}, readings: {attic: Ξᾰνθῐ́ππη}}, {surface: εἰμί, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: εἰμῐ́}}]
+      tokens: [{surface: Ξανθίππη, lexemes: [{lexeme: xanthippe, base: true}, {lexeme: nom.sg}], readings: {attic: Ξᾰνθῐ́ππη}}, {surface: εἰμί, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ́}}]
       reverse: |-
         Ξανθίππη εἰμί
         εἰμὶ Ξανθίππη
@@ -181,7 +181,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τίς εἶ;
-      tokens: [{surface: τίς, lexeme: tis, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {attic: τῐ́ς}}, {surface: εἶ, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}, readings: {attic: εἶ}}]
+      tokens: [{surface: τίς, lexemes: [{lexeme: tis, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: τῐ́ς}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
       reverse: |-
         τίς εἶ
         τίς εἶ σύ
@@ -196,7 +196,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τίς εἶ σύ;
-      tokens: [{surface: τίς, lexeme: tis, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {attic: τῐ́ς}}, {surface: εἶ, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}, readings: {attic: εἶ}}, {surface: σύ, lexeme: sy, feats: {Case: Nom, Number: Sing}, readings: {attic: σῠ́}}]
+      tokens: [{surface: τίς, lexemes: [{lexeme: tis, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: τῐ́ς}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}, {surface: σύ, lexeme: sy, feats: {Case: Nom, Number: Sing}, readings: {attic: σῠ́}}]
       reverse: |-
         τίς εἶ σύ
         τίς εἶ
@@ -211,7 +211,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: σὺ Κρίτων εἶ.
-      tokens: [{surface: σὺ, lexeme: sy, feats: {Case: Nom, Number: Sing}, readings: {attic: σῠ̀}}, {surface: Κρίτων, lexeme: kriton, feats: {Case: Nom, Number: Sing}, readings: {attic: Κρῐ́των}}, {surface: εἶ, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}, readings: {attic: εἶ}}]
+      tokens: [{surface: σὺ, lexeme: sy, feats: {Case: Nom, Number: Sing}, readings: {attic: σῠ̀}}, {surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
       reverse: |-
         σὺ Κρίτων εἶ
         Κρίτων εἶ
@@ -228,7 +228,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: σὺ Σωκράτης εἶ;
-      tokens: [{surface: σὺ, lexeme: sy, feats: {Case: Nom, Number: Sing}, readings: {attic: σῠ̀}}, {surface: Σωκράτης, lexeme: sokrates, feats: {Case: Nom, Number: Sing}, readings: {attic: Σωκρᾰ́της}}, {surface: εἶ, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}, readings: {attic: εἶ}}]
+      tokens: [{surface: σὺ, lexeme: sy, feats: {Case: Nom, Number: Sing}, readings: {attic: σῠ̀}}, {surface: Σωκράτης, lexemes: [{lexeme: sokrates, base: true}, {lexeme: nom.sg}], readings: {attic: Σωκρᾰ́της}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
       reverse: |-
         σὺ Σωκράτης εἶ
         Σωκράτης εἶ
@@ -242,7 +242,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τίς ἐστιν;
-      tokens: [{surface: τίς, lexeme: tis, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {attic: τῐ́ς}}, {surface: ἐστιν, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἐστῐν}}]
+      tokens: [{surface: τίς, lexemes: [{lexeme: tis, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: τῐ́ς}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
       reverse: |-
         τίς ἐστιν
         τίς ἐστι
@@ -256,7 +256,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Κρίτων ἐστίν.
-      tokens: [{surface: Κρίτων, lexeme: kriton, feats: {Case: Nom, Number: Sing}, readings: {attic: Κρῐ́των}}, {surface: ἐστίν, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἐστῐ́ν}}]
+      tokens: [{surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
       reverse: |-
         Κρίτων ἐστίν
         Κρίτων ἐστί
@@ -267,7 +267,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Ξανθίππη ἐστίν.
-      tokens: [{surface: Ξανθίππη, lexeme: xanthippe, feats: {Case: Nom, Number: Sing}, readings: {attic: Ξᾰνθῐ́ππη}}, {surface: ἐστίν, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἐστῐ́ν}}]
+      tokens: [{surface: Ξανθίππη, lexemes: [{lexeme: xanthippe, base: true}, {lexeme: nom.sg}], readings: {attic: Ξᾰνθῐ́ππη}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
       reverse: |-
         Ξανθίππη ἐστίν
         Ξανθίππη ἐστί
@@ -278,7 +278,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἐγὼ Σωκράτης εἰμί.
-      tokens: [{surface: ἐγὼ, lexeme: ego, feats: {Case: Nom, Number: Sing}, readings: {attic: ἐγὼ}}, {surface: Σωκράτης, lexeme: sokrates, feats: {Case: Nom, Number: Sing}, readings: {attic: Σωκρᾰ́της}}, {surface: εἰμί, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: εἰμῐ́}}]
+      tokens: [{surface: ἐγὼ, lexeme: ego, feats: {Case: Nom, Number: Sing}, readings: {attic: ἐγὼ}}, {surface: Σωκράτης, lexemes: [{lexeme: sokrates, base: true}, {lexeme: nom.sg}], readings: {attic: Σωκρᾰ́της}}, {surface: εἰμί, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ́}}]
       reverse: |-
         ἐγὼ Σωκράτης εἰμί
         Σωκράτης εἰμί
@@ -323,7 +323,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: νύξ ἐστιν.
-      tokens: [{surface: νύξ, lexeme: nyx, feats: {Case: Nom, Number: Sing}, readings: {attic: νῠ́ξ}}, {surface: ἐστιν, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἐστῐν}}]
+      tokens: [{surface: νύξ, lexemes: [{lexeme: nyx, base: true}, {lexeme: nom.sg}], readings: {attic: νῠ́ξ}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
       reverse: |-
         νύξ ἐστιν
         νύξ ἐστι
@@ -334,7 +334,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἡμέρα ἐστίν.
-      tokens: [{surface: ἡμέρα, lexeme: hemera, feats: {Case: Nom, Number: Sing}, readings: {attic: ἡμέρᾱ}}, {surface: ἐστίν, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἐστῐ́ν}}]
+      tokens: [{surface: ἡμέρα, lexemes: [{lexeme: hemera, base: true}, {lexeme: nom.sg}], readings: {attic: ἡμέρᾱ}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
       reverse: |-
         ἡμέρα ἐστίν
         ἡμέρα ἐστί
@@ -345,7 +345,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: νὺξ οὐκ ἔστιν.
-      tokens: [{surface: νὺξ, lexeme: nyx, feats: {Case: Nom, Number: Sing}, readings: {attic: νῠ̀ξ}}, {surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: ἔστιν, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἔστῐν}}]
+      tokens: [{surface: νὺξ, lexemes: [{lexeme: nyx, base: true}, {lexeme: nom.sg}], readings: {attic: νῠ̀ξ}}, {surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: ἔστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἔστῐν}}]
       reverse: |-
         νὺξ οὐκ ἔστιν
         οὐκ ἔστι[ν] νύξ
@@ -357,7 +357,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: οὐχ ἡμέρα ἐστίν.
-      tokens: [{surface: οὐχ, lexeme: ou, readings: {attic: οὐχ}}, {surface: ἡμέρα, lexeme: hemera, feats: {Case: Nom, Number: Sing}, readings: {attic: ἡμέρᾱ}}, {surface: ἐστίν, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἐστῐ́ν}}]
+      tokens: [{surface: οὐχ, lexeme: ou, readings: {attic: οὐχ}}, {surface: ἡμέρα, lexemes: [{lexeme: hemera, base: true}, {lexeme: nom.sg}], readings: {attic: ἡμέρᾱ}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
       reverse: |-
         οὐχ ἡμέρα ἐστίν
         ἡμέρα οὐκ ἔστι[ν]
@@ -369,7 +369,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: νῦν νύξ ἐστιν.
-      tokens: [{surface: νῦν, lexeme: nyn, readings: {attic: νῦν}}, {surface: νύξ, lexeme: nyx, feats: {Case: Nom, Number: Sing}, readings: {attic: νῠ́ξ}}, {surface: ἐστιν, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἐστῐν}}]
+      tokens: [{surface: νῦν, lexeme: nyn, readings: {attic: νῦν}}, {surface: νύξ, lexemes: [{lexeme: nyx, base: true}, {lexeme: nom.sg}], readings: {attic: νῠ́ξ}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
       reverse: |-
         νῦν νύξ ἐστιν
         νύξ ἐστι[ν] νῦν
@@ -384,7 +384,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἤδη ἡμέρα ἐστίν.
-      tokens: [{surface: ἤδη, lexeme: ede, readings: {attic: ἤδη}}, {surface: ἡμέρα, lexeme: hemera, feats: {Case: Nom, Number: Sing}, readings: {attic: ἡμέρᾱ}}, {surface: ἐστίν, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἐστῐ́ν}}]
+      tokens: [{surface: ἤδη, lexeme: ede, readings: {attic: ἤδη}}, {surface: ἡμέρα, lexemes: [{lexeme: hemera, base: true}, {lexeme: nom.sg}], readings: {attic: ἡμέρᾱ}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
       reverse: |-
         ἤδη ἡμέρα ἐστίν
         ἡμέρα ἤδη ἐστί[ν]
@@ -397,7 +397,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἔτι νύξ ἐστιν.
-      tokens: [{surface: ἔτι, lexeme: eti, readings: {attic: ἔτῐ}}, {surface: νύξ, lexeme: nyx, feats: {Case: Nom, Number: Sing}, readings: {attic: νῠ́ξ}}, {surface: ἐστιν, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἐστῐν}}]
+      tokens: [{surface: ἔτι, lexeme: eti, readings: {attic: ἔτῐ}}, {surface: νύξ, lexemes: [{lexeme: nyx, base: true}, {lexeme: nom.sg}], readings: {attic: νῠ́ξ}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
       reverse: |-
         ἔτι νύξ ἐστιν
         νὺξ ἔτι ἐστί[ν]
@@ -410,7 +410,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ναί, νῦν ἡμέρα ἐστίν.
-      tokens: [{surface: ναί, lexeme: nai, readings: {attic: ναί}}, {surface: νῦν, lexeme: nyn, readings: {attic: νῦν}}, {surface: ἡμέρα, lexeme: hemera, feats: {Case: Nom, Number: Sing}, readings: {attic: ἡμέρᾱ}}, {surface: ἐστίν, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἐστῐ́ν}}]
+      tokens: [{surface: ναί, lexeme: nai, readings: {attic: ναί}}, {surface: νῦν, lexeme: nyn, readings: {attic: νῦν}}, {surface: ἡμέρα, lexemes: [{lexeme: hemera, base: true}, {lexeme: nom.sg}], readings: {attic: ἡμέρᾱ}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
       reverse: |-
         ναί νῦν ἡμέρα ἐστίν
         ναί ἡμέρα ἐστὶ[ν] νῦν
@@ -425,7 +425,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: οὔ· ἔτι νύξ ἐστιν.
-      tokens: [{surface: οὔ, lexeme: ou, readings: {attic: οὔ}}, {surface: ἔτι, lexeme: eti, readings: {attic: ἔτῐ}}, {surface: νύξ, lexeme: nyx, feats: {Case: Nom, Number: Sing}, readings: {attic: νῠ́ξ}}, {surface: ἐστιν, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἐστῐν}}]
+      tokens: [{surface: οὔ, lexeme: ou, readings: {attic: οὔ}}, {surface: ἔτι, lexeme: eti, readings: {attic: ἔτῐ}}, {surface: νύξ, lexemes: [{lexeme: nyx, base: true}, {lexeme: nom.sg}], readings: {attic: νῠ́ξ}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
       reverse: |-
         οὔ ἔτι νύξ ἐστιν
         οὔ νὺξ ἔτι ἐστί[ν]
@@ -438,7 +438,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: πρῴ ἐστιν.
-      tokens: [{surface: πρῴ, lexeme: proi, readings: {attic: πρῴ}}, {surface: ἐστιν, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἐστῐν}}]
+      tokens: [{surface: πρῴ, lexeme: proi, readings: {attic: πρῴ}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
       reverse: |-
         πρῴ ἐστιν
         πρῴ ἐστι
@@ -449,7 +449,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: πάνυ πρῴ ἐστιν.
-      tokens: [{surface: πάνυ, lexeme: pany, readings: {attic: πᾰ́νῠ}}, {surface: πρῴ, lexeme: proi, readings: {attic: πρῴ}}, {surface: ἐστιν, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἐστῐν}}]
+      tokens: [{surface: πάνυ, lexeme: pany, readings: {attic: πᾰ́νῠ}}, {surface: πρῴ, lexeme: proi, readings: {attic: πρῴ}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
       reverse: |-
         πάνυ πρῴ ἐστιν
         πάνυ πρῴ ἐστι
@@ -460,7 +460,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἔτι πρῴ ἐστιν.
-      tokens: [{surface: ἔτι, lexeme: eti, readings: {attic: ἔτῐ}}, {surface: πρῴ, lexeme: proi, readings: {attic: πρῴ}}, {surface: ἐστιν, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἐστῐν}}]
+      tokens: [{surface: ἔτι, lexeme: eti, readings: {attic: ἔτῐ}}, {surface: πρῴ, lexeme: proi, readings: {attic: πρῴ}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
       reverse: |-
         ἔτι πρῴ ἐστιν
         πρῴ ἐστι[ν] ἔτι
@@ -473,7 +473,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: οὐ πρῴ ἐστιν.
-      tokens: [{surface: οὐ, lexeme: ou, readings: {attic: οὐ}}, {surface: πρῴ, lexeme: proi, readings: {attic: πρῴ}}, {surface: ἐστιν, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἐστῐν}}]
+      tokens: [{surface: οὐ, lexeme: ou, readings: {attic: οὐ}}, {surface: πρῴ, lexeme: proi, readings: {attic: πρῴ}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
       reverse: |-
         οὐ πρῴ ἐστιν
         οὐκ ἔστι[ν] πρῴ
@@ -485,7 +485,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: πηνίκα ἐστίν;
-      tokens: [{surface: πηνίκα, lexeme: penika, readings: {attic: πηνῐ́κᾰ}}, {surface: ἐστίν, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἐστῐ́ν}}]
+      tokens: [{surface: πηνίκα, lexeme: penika, readings: {attic: πηνῐ́κᾰ}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
       reverse: |-
         πηνίκα ἐστίν
         πηνίκα ἐστί
@@ -512,7 +512,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὄρθρος ἐστίν.
-      tokens: [{surface: ὄρθρος, lexeme: orthros, feats: {Case: Nom, Number: Sing}, readings: {attic: ὄρθρος}}, {surface: ἐστίν, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἐστῐ́ν}}]
+      tokens: [{surface: ὄρθρος, lexemes: [{lexeme: orthros, base: true}, {lexeme: nom.sg}], readings: {attic: ὄρθρος}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
       reverse: |-
         ὄρθρος ἐστίν
         ὄρθρος ἐστί
@@ -523,7 +523,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὄρθρος βαθύς.
-      tokens: [{surface: ὄρθρος, lexeme: orthros, feats: {Case: Nom, Number: Sing}, n: 1, readings: {attic: ὄρθρος}}, {surface: βαθύς, lexeme: bathys, feats: {Case: Nom, Gender: Masc, Number: Sing}, n: 2, head: 1, rel: amod, readings: {attic: βᾰθῠ́ς}}]
+      tokens: [{surface: ὄρθρος, lexemes: [{lexeme: orthros, base: true, n: 1}, {lexeme: nom.sg}], readings: {attic: ὄρθρος}}, {surface: βαθύς, lexemes: [{lexeme: bathys, base: true, n: 2, head: 1, rel: amod}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: βᾰθῠ́ς}}]
       reverse: ὄρθρος βαθύς
   translations:
     en: |-
@@ -536,7 +536,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: νὺξ ἢ ἡμέρα;
-      tokens: [{surface: νὺξ, lexeme: nyx, feats: {Case: Nom, Number: Sing}, readings: {attic: νῠ̀ξ}}, {surface: ἢ, lexeme: e, readings: {attic: ἢ}}, {surface: ἡμέρα, lexeme: hemera, feats: {Case: Nom, Number: Sing}, readings: {attic: ἡμέρᾱ}}]
+      tokens: [{surface: νὺξ, lexemes: [{lexeme: nyx, base: true}, {lexeme: nom.sg}], readings: {attic: νῠ̀ξ}}, {surface: ἢ, lexeme: e, readings: {attic: ἢ}}, {surface: ἡμέρα, lexemes: [{lexeme: hemera, base: true}, {lexeme: nom.sg}], readings: {attic: ἡμέρᾱ}}]
       reverse: νὺξ ἢ ἡμέρα
   translations:
     en: Night or day?
@@ -545,7 +545,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἡμέρα ἐστὶν ἢ νύξ;
-      tokens: [{surface: ἡμέρα, lexeme: hemera, feats: {Case: Nom, Number: Sing}, readings: {attic: ἡμέρᾱ}}, {surface: ἐστὶν, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἐστῐ̀ν}}, {surface: ἢ, lexeme: e, readings: {attic: ἢ}}, {surface: νύξ, lexeme: nyx, feats: {Case: Nom, Number: Sing}, readings: {attic: νῠ́ξ}}]
+      tokens: [{surface: ἡμέρα, lexemes: [{lexeme: hemera, base: true}, {lexeme: nom.sg}], readings: {attic: ἡμέρᾱ}}, {surface: ἐστὶν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ̀ν}}, {surface: ἢ, lexeme: e, readings: {attic: ἢ}}, {surface: νύξ, lexemes: [{lexeme: nyx, base: true}, {lexeme: nom.sg}], readings: {attic: νῠ́ξ}}]
       reverse: |-
         ἡμέρα ἐστὶν ἢ νύξ
         ἡμέρα ἢ νύξ ἐστι[ν]
@@ -556,7 +556,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἢ οὐ πρῴ ἐστιν;
-      tokens: [{surface: ἢ, lexeme: e, readings: {attic: ἢ}}, {surface: οὐ, lexeme: ou, readings: {attic: οὐ}}, {surface: πρῴ, lexeme: proi, readings: {attic: πρῴ}}, {surface: ἐστιν, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἐστῐν}}]
+      tokens: [{surface: ἢ, lexeme: e, readings: {attic: ἢ}}, {surface: οὐ, lexeme: ou, readings: {attic: οὐ}}, {surface: πρῴ, lexeme: proi, readings: {attic: πρῴ}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
       reverse: |-
         ἢ οὐ πρῴ ἐστιν
         ἢ οὐ πρῴ ἐστι
@@ -578,7 +578,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τί ἀφῖξαι;
-      tokens: [{surface: τί, lexeme: ti, readings: {attic: τῐ́}}, {surface: ἀφῖξαι, lexeme: aphikneomai, feats: {Aspect: Perf, Mood: Ind, Number: Sing, Person: '2', VerbForm: Fin}, readings: {attic: ᾰ̓φῖξαι}}]
+      tokens: [{surface: τί, lexeme: ti, readings: {attic: τῐ́}}, {surface: ἀφῖξαι, lexemes: [{lexeme: aphikneomai, base: true}, {lexeme: perf}, {lexeme: 2sg}], readings: {attic: ᾰ̓φῖξαι}}]
       reverse: τί ἀφῖξαι
   translations:
     en: (Why have you come|Why are you here|What have you come for|What are you here for)?
@@ -589,7 +589,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τί τηνικάδε ἀφῖξαι;
-      tokens: [{surface: τί, lexeme: ti, readings: {attic: τῐ́}}, {surface: τηνικάδε, lexeme: tenikade, readings: {attic: τηνῐκᾰ́δε}}, {surface: ἀφῖξαι, lexeme: aphikneomai, feats: {Aspect: Perf, Mood: Ind, Number: Sing, Person: '2', VerbForm: Fin}, readings: {attic: ᾰ̓φῖξαι}}]
+      tokens: [{surface: τί, lexeme: ti, readings: {attic: τῐ́}}, {surface: τηνικάδε, lexeme: tenikade, readings: {attic: τηνῐκᾰ́δε}}, {surface: ἀφῖξαι, lexemes: [{lexeme: aphikneomai, base: true}, {lexeme: perf}, {lexeme: 2sg}], readings: {attic: ᾰ̓φῖξαι}}]
       reverse: |-
         τί τηνικάδε ἀφῖξαι
         τί ἀφῖξαι τηνικάδε
@@ -600,7 +600,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἀφῖξαι, ὦ Κρίτων;
-      tokens: [{surface: ἀφῖξαι, lexeme: aphikneomai, feats: {Aspect: Perf, Mood: Ind, Number: Sing, Person: '2', VerbForm: Fin}, readings: {attic: ᾰ̓φῖξαι}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Κρίτων, lexeme: kriton, feats: {Case: Voc, Number: Sing}, readings: {attic: Κρῐ́των}}]
+      tokens: [{surface: ἀφῖξαι, lexemes: [{lexeme: aphikneomai, base: true}, {lexeme: perf}, {lexeme: 2sg}], readings: {attic: ᾰ̓φῖξαι}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {lexeme: voc.sg}], readings: {attic: Κρῐ́των}}]
       reverse: |-
         ἀφῖξαι ὦ Κρίτων
         ἀφῖξαι Κρίτων
@@ -612,7 +612,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τί ἀφῖξαι, ὦ Ξανθίππη;
-      tokens: [{surface: τί, lexeme: ti, readings: {attic: τῐ́}}, {surface: ἀφῖξαι, lexeme: aphikneomai, feats: {Aspect: Perf, Mood: Ind, Number: Sing, Person: '2', VerbForm: Fin}, readings: {attic: ᾰ̓φῖξαι}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Ξανθίππη, lexeme: xanthippe, feats: {Case: Voc, Number: Sing}, readings: {attic: Ξᾰνθῐ́ππη}}]
+      tokens: [{surface: τί, lexeme: ti, readings: {attic: τῐ́}}, {surface: ἀφῖξαι, lexemes: [{lexeme: aphikneomai, base: true}, {lexeme: perf}, {lexeme: 2sg}], readings: {attic: ᾰ̓φῖξαι}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Ξανθίππη, lexemes: [{lexeme: xanthippe, base: true}, {lexeme: voc.sg}], readings: {attic: Ξᾰνθῐ́ππη}}]
       reverse: |-
         τί ἀφῖξαι ὦ Ξανθίππη
         τί ἀφῖξαι Ξανθίππη
@@ -635,7 +635,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τί οὖν ἀφῖξαι;
-      tokens: [{surface: τί, lexeme: ti, readings: {attic: τῐ́}}, {surface: οὖν, lexeme: oun, readings: {attic: οὖν}}, {surface: ἀφῖξαι, lexeme: aphikneomai, feats: {Aspect: Perf, Mood: Ind, Number: Sing, Person: '2', VerbForm: Fin}, readings: {attic: ᾰ̓φῖξαι}}]
+      tokens: [{surface: τί, lexeme: ti, readings: {attic: τῐ́}}, {surface: οὖν, lexeme: oun, readings: {attic: οὖν}}, {surface: ἀφῖξαι, lexemes: [{lexeme: aphikneomai, base: true}, {lexeme: perf}, {lexeme: 2sg}], readings: {attic: ᾰ̓φῖξαι}}]
       reverse: τί οὖν ἀφῖξαι
   translations:
     en: |-
@@ -669,7 +669,7 @@ stories:
       forms:
         grc-Grek/polytonic:
           text: τί τηνικάδε ἀφῖξαι, ὦ Κρίτων;
-          tokens: [{surface: τί, lexeme: ti, readings: {attic: τῐ́}}, {surface: τηνικάδε, lexeme: tenikade, readings: {attic: τηνῐκᾰ́δε}}, {surface: ἀφῖξαι, lexeme: aphikneomai, feats: {Aspect: Perf, Mood: Ind, Number: Sing, Person: '2', VerbForm: Fin}, readings: {attic: ᾰ̓φῖξαι}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Κρίτων, lexeme: kriton, feats: {Case: Voc, Number: Sing}, readings: {attic: Κρῐ́των}}]
+          tokens: [{surface: τί, lexeme: ti, readings: {attic: τῐ́}}, {surface: τηνικάδε, lexeme: tenikade, readings: {attic: τηνῐκᾰ́δε}}, {surface: ἀφῖξαι, lexemes: [{lexeme: aphikneomai, base: true}, {lexeme: perf}, {lexeme: 2sg}], readings: {attic: ᾰ̓φῖξαι}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {lexeme: voc.sg}], readings: {attic: Κρῐ́των}}]
       translations:
         en: “Why have you come at this hour, Crito?
   - line:
@@ -682,7 +682,7 @@ stories:
       forms:
         grc-Grek/polytonic:
           text: ἢ οὐ πρῲ ἔτι ἐστίν;
-          tokens: [{surface: ἢ, lexeme: e, readings: {attic: ἢ}}, {surface: οὐ, lexeme: ou, readings: {attic: οὐ}}, {surface: πρῲ, lexeme: proi, readings: {attic: πρῲ}}, {surface: ἔτι, lexeme: eti, readings: {attic: ἔτῐ}}, {surface: ἐστίν, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἐστῐ́ν}}]
+          tokens: [{surface: ἢ, lexeme: e, readings: {attic: ἢ}}, {surface: οὐ, lexeme: ou, readings: {attic: οὐ}}, {surface: πρῲ, lexeme: proi, readings: {attic: πρῲ}}, {surface: ἔτι, lexeme: eti, readings: {attic: ἔτῐ}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
       translations:
         en: Or isn't it still early?”
   - line:
@@ -715,7 +715,7 @@ stories:
       forms:
         grc-Grek/polytonic:
           text: ὄρθρος βαθύς.
-          tokens: [{surface: ὄρθρος, lexeme: orthros, feats: {Case: Nom, Number: Sing}, n: 1, readings: {attic: ὄρθρος}}, {surface: βαθύς, lexeme: bathys, feats: {Case: Nom, Gender: Masc, Number: Sing}, n: 2, head: 1, rel: amod, readings: {attic: βᾰθῠ́ς}}]
+          tokens: [{surface: ὄρθρος, lexemes: [{lexeme: orthros, base: true, n: 1}, {lexeme: nom.sg}], readings: {attic: ὄρθρος}}, {surface: βαθύς, lexemes: [{lexeme: bathys, base: true, n: 2, head: 1, rel: amod}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: βᾰθῠ́ς}}]
       translations:
         en: “First light, before dawn.”
   - choose:

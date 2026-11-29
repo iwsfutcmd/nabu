@@ -634,7 +634,7 @@ const unitListId = (unit: string): string => `unit-lessons-${unit}`;
 const lettersListId = (unit: string): string => `letter-lessons-${unit}`;
 
 /**
- * The choice of track (ADR 0161): the course's own path and each track it names, with what each does,
+ * The choice of track (ADR 0162): the course's own path and each track it names, with what each does,
  * before the learner picks. A choice is logged (track_chosen) and changes nothing done or learned.
  */
 const TrackChoice = ({ course, chosen, onChoose }: { course: CourseView; chosen: string; onChoose: (track: string) => void }): JSX.Element => {
@@ -685,7 +685,7 @@ const CoursePath = ({
   /** The game state: XP comes from it alone, with the deployment's rules and quests (ADR 0107). */
   game: GameState | null;
   onReset: () => void;
-  /** The learner chose a track (ADR 0161). */
+  /** The learner chose a track (ADR 0162). */
   onTrack: (track: string) => void;
   /** The link to Your reports, beside the sentence list's (ADR 0115). */
   reports: JSX.Element;
@@ -1753,7 +1753,7 @@ export const App = (): JSX.Element => {
         ? undefined
         : {
             ...resumeAt,
-            // On the learner's track (ADR 0161), as the course page's Continue is.
+            // On the learner's track (ADR 0162), as the course page's Continue is.
             course: loaded !== null && loaded.key === courseKey && "value" in loaded ? (log?.course === resumeAt.entry.id ? onLearnersTrack(loaded.value, log.state.track) : loaded.value).course : undefined,
             state: log?.course === resumeAt.entry.id ? log.state : undefined,
           };
@@ -1789,7 +1789,7 @@ export const App = (): JSX.Element => {
   }
   if (route.tag === "course") {
     const offline: OfflineProps = { online, synced: account !== undefined };
-    // The path on the learner's track (ADR 0161).
+    // The path on the learner's track (ADR 0162).
     const value = onLearnersTrack(loaded.value, log.state.track);
     const onReset = (): void => record(resetEvent(value.course, value.manifest.id, store.device));
     // The path's words and titles take the course's profiles (fonts, target text size), as its pages do.
@@ -1902,7 +1902,7 @@ export const App = (): JSX.Element => {
       </CourseUiProvider>
     );
   }
-  // Sessions plan on the learner's track (ADR 0161): its lessons, and review and distractors from its units. A
+  // Sessions plan on the learner's track (ADR 0162): its lessons, and review and distractors from its units. A
   // lesson or story of another track (a link, a reminder, a session left open before a switch) plans on its own.
   const sessionNode = route.tag === "story" ? route.node : route.tag === "session" && route.request.mode === "lesson" ? route.request.node : undefined;
   const sessionBase = playable ?? loaded.value;

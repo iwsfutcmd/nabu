@@ -31,6 +31,20 @@ bare:
   DET: {Gender: Masc, Case: Nom, Number: Sing}
   PRON: {Gender: Masc, Case: Nom, Number: Sing}
   VERB: {Mood: Ind, Tense: Pres, Person: '1', Number: Sing, VerbForm: Fin}
+# What a word must have before it is written (ADR 0158): a verb its form (VerbForm), and a finite one, whose tense
+# lexeme brings it (pres, impf, aor, fut …), its person and number; a noun, a name or a pronoun its case and number;
+# an adjective and a determiner their gender too, which a zero brings (masc, fem, neut). τί, which the course writes
+# in one form, requires nothing. Every token lists the lexemes that bring its values (docs/rules/grc.md), but the
+# personal pronouns' (ἐγώ, σύ, ἡμεῖς, ὑμεῖς), which still choose their case and number: they have no gender, a case
+# merges onto a pronoun only after one, and no ending gives their forms (each is the lemma or listed). REVIEW.
+requires:
+  VERB: [VerbForm]
+  AUX: [VerbForm]
+  NOUN: [Case, Number]
+  PROPN: [Case, Number]
+  ADJ: [Gender, Case, Number]
+  DET: [Gender, Case, Number]
+  PRON: [Case, Number]
 # A verb is shown with its aorist and future after its present, the first of the principal parts CGCG lists (22.1:
 # λέγω, εἶπον, ἐρῶ); the rules give them for every verb with a stem of each (docs/rules/grc.md). REVIEW: the course's
 # aorist is Tense=Past with no Aspect (its imperfect is Aspect=Imp); the perfects and passives are not taught.
@@ -108,6 +122,11 @@ labels:
 - {feats: {Case: Acc, Number: Sing}, gloss: {en: 'the accusative (masculine; also με, σε): the object of a verb (ἀδελφὸν ἔχω, I have a brother)'}, was: 'form:acc'}
 - {feats: {Case: Dat, Number: Sing}, gloss: {en: 'the dative (masculine; also μοι, σοι): to, for (τῷ Ἀσκληπιῷ, to Asclepius; ὄνομά μοι, my name is)'}, was: 'form:dat'}
 - {feats: {Case: Dat, Number: Plur}, gloss: {en: 'the dative plural (masculine; also ἡμῖν): to, for (ἡμῖν, to us)'}, was: 'form:dat-pl'}
+- {feats: {Case: Nom, Number: Sing}, gloss: {en: 'the nominative: the subject (ὁ ἀδελφός, the brother; σοφός, wise)'}}
+- {feats: {Case: Voc, Number: Sing}, gloss: {en: 'the vocative: the form for calling someone (ὦ παῖ, child!)'}}
+- {feats: {Case: Gen, Number: Sing}, gloss: {en: 'the genitive: of, ''s (τοῦ παιδός, of the child)'}}
+- {feats: {Case: Gen, Number: Plur}, gloss: {en: 'the genitive plural: of (the) … (τῶν ἀδελφῶν, of the brothers, or of the sisters)'}}
+- {feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Fut, VerbForm: Fin}, gloss: {en: 'the future, I: I will do (ἀκούσομαι, I will hear)'}}
 rules:
 - {id: 'rule:esti-moi', gloss: {en: 'ἔστι μοι + a noun: I have (word for word, there is to me)'}, was: 'construction:esti-moi'}
 # Rules in a lexicon (docs/rules-design.md; docs/rules/grc.md): what grc's lexical forms are, and the rules that realise
@@ -132,7 +151,7 @@ classes:
 - {id: sigma-stem, pos: ADJ, gloss: {en: 'a stem in σ: -ής, -ές, genitive -οῦς (ἀληθής, οἰκογενής)'}, notes: {en: 'REVIEW: CGCG 5.28-5.29; the contracted endings as the grammar gives them.'}}
 - {id: sigma-name, pos: PROPN, gloss: {en: 'a name in -ης on a stem in σ: genitive -ους, vocative -ες (Σωκράτης, Σωκράτους, Σώκρατες)'}, notes: {en: 'REVIEW: CGCG 4.65-4.66 (no plural), 24.26 (recessive: the vocative shows it).'}}
 - {id: contracted, pos: ADJ, gloss: {en: 'contracted: -οῦς, -ῆ, -οῦν (διπλοῦς, χρυσοῦς)'}, notes: {en: 'REVIEW: CGCG 5.5-5.6. The forms after ε, ι, ρ (ἀργυροῦς, -ᾶ) are not written: no lexeme of the course has them.'}}
-- {id: comparable, pos: ADJ, gloss: {en: 'compared with -ότερος, -ώτερος (σοφώτερος)'}, notes: {en: 'REVIEW: CGCG 5.36-5.38. An adjective not stated comparable has no comparative here (ordinals, ethnics, comparatives themselves): rule:grc-no-comparative.'}}
+- {id: comparable, pos: ADJ, gloss: {en: 'compared with -ότερος, -ώτερος (σοφώτερος)'}, notes: {en: 'REVIEW: CGCG 5.36-5.38. An adjective not stated comparable has no comparative here (ordinals, ethnics, comparatives themselves): `cmp` has no form after it.'}}
 # How grc writes a lexical form. A lexeme's form is its lemma as its Attic reading writes it (profiles/schemes/attic.yaml):
 # every α, ι, υ outside a diphthong marked long (ᾱ) or short (ᾰ) unless a circumflex or the iota subscript settles it,
 # the accents as the lemma has them (an acute where the course writes a grave). Three signs of the notation's own:
@@ -174,417 +193,49 @@ notation:
     SH: "[εέὲοόὸᾰῐῠ]"
     EA: "[εέᾰ]"
 realisation:
-# ---- Verbs (CGCG 11-15). A verb's form is its lemma, "-" where the augment goes; `strip` takes off its -ω or -ομαι.
-# Stems the language has no rule for (a second aorist's, a future's) are listed on the lexeme; the endings are these.
-# The course's cells: a finite verb's Mood, Tense (the aorist is Tense=Past with no Aspect, the imperfect Aspect=Imp,
-# the perfect Aspect=Perf with no Tense), Person and Number; the imperative names no aspect (the present's endings).
-- id: 'rule:grc-imperfect-middle'  # CGCG 11.22-11.30, 12.4: the secondary middle endings
-  when: {pos: VERB, ends: ομαι, feats: {Aspect: Imp, Tense: Past}}
+# The stems (ADR 0158). A word's endings are the lexemes merged with its stem (lexemes.yaml: a verb's tense, then its
+# person and number, pres + 1sg; a nominal's gender, if it agrees, then its case and number, fem + gen.sg; the
+# comparative, cmp), each chosen by the stem's class and by the ending its lemma is cited with (an allomorph's
+# `base`). A lemma is cited with an ending: these rules take it off (`strip`) and add nothing. A stem listed on the
+# lexeme (a second aorist's, a third declension's genitive) stands for the stem. Every rule is REVIEW.
+- id: 'rule:grc-verb-middle'  # a verb cited in -ομαι (CGCG 12.4: παιδεύομαι, παιδευ-)
+  when: {pos: VERB, ends: ομαι, feats: {VerbForm: 'Fin,Inf'}}
   strip: [ομαι]
-  blocks:
-  - suffix:
-    - {branch: 1sg, feats: {Person: '1', Number: Sing}, add: ομην}
-    - {branch: 2sg, feats: {Person: '2', Number: Sing}, add: ου}
-    - {branch: 3sg, feats: {Person: '3', Number: Sing}, add: ετο}
-    - {branch: 1pl, feats: {Person: '1', Number: Plur}, add: ομεθᾰ}
-    - {branch: 2pl, feats: {Person: '2', Number: Plur}, add: εσθε}
-    - {branch: 3pl, feats: {Person: '3', Number: Plur}, add: οντο}
-- id: 'rule:grc-imperfect'  # CGCG 12.3, 12.8: ἐπαίδευον
-  when: {pos: VERB, feats: {Aspect: Imp, Tense: Past}}
+  blocks: []
+- id: 'rule:grc-verb'  # a verb cited in -ω (CGCG 12.3: παιδεύω, παιδευ-)
+  when: {pos: VERB, feats: {VerbForm: 'Fin,Inf'}}
   strip: [ω]
-  blocks:
-  - suffix:
-    - {branch: 1sg, feats: {Person: '1', Number: Sing}, add: ον}
-    - {branch: 2sg, feats: {Person: '2', Number: Sing}, add: ες}
-    - {branch: 3sg, feats: {Person: '3', Number: Sing}, add: ε(ν)}
-    - {branch: 1pl, feats: {Person: '1', Number: Plur}, add: ομεν}
-    - {branch: 2pl, feats: {Person: '2', Number: Plur}, add: ετε}
-    - {branch: 3pl, feats: {Person: '3', Number: Plur}, add: ον}
-- id: 'rule:grc-root-aorist'  # CGCG 13.39-13.40 (ἔβην), 14.2-14.3 (ἐπαιδεύθην, ἐχάρην): a listed stem in a long vowel
-  when: {pos: VERB, class: root-aorist, feats: {Tense: Past}}
-  blocks:
-  - suffix:
-    - {branch: 1sg, feats: {Mood: Ind, Person: '1', Number: Sing}, add: ν}
-    - {branch: 2sg, feats: {Mood: Ind, Person: '2', Number: Sing}, add: ς}
-    - {branch: 3sg, feats: {Mood: Ind, Person: '3', Number: Sing}, add: ''}
-    - {branch: 1pl, feats: {Mood: Ind, Person: '1', Number: Plur}, add: μεν}
-    - {branch: 2pl, feats: {Mood: Ind, Person: '2', Number: Plur}, add: τε}
-    - {branch: 3pl, feats: {Mood: Ind, Person: '3', Number: Plur}, add: σᾰν}
-    - {branch: sub-1sg, feats: {Mood: Sub, Person: '1', Number: Sing}, add: ω}
-    - {branch: sub-2sg, feats: {Mood: Sub, Person: '2', Number: Sing}, add: ῃς}
-    - {branch: sub-3sg, feats: {Mood: Sub, Person: '3', Number: Sing}, add: ῃ}
-    - {branch: sub-1pl, feats: {Mood: Sub, Person: '1', Number: Plur}, add: ωμεν}
-    - {branch: sub-2pl, feats: {Mood: Sub, Person: '2', Number: Plur}, add: ητε}
-    - {branch: sub-3pl, feats: {Mood: Sub, Person: '3', Number: Plur}, add: ωσῐ(ν)}
-- id: 'rule:grc-second-aorist-middle'  # CGCG 13.28: ἐγενόμην
-  when: {pos: VERB, class: second-aorist-middle, feats: {Tense: Past}}
-  blocks:
-  - suffix:
-    - {branch: 1sg, feats: {Mood: Ind, Person: '1', Number: Sing}, add: ομην}
-    - {branch: 2sg, feats: {Mood: Ind, Person: '2', Number: Sing}, add: ου}
-    - {branch: 3sg, feats: {Mood: Ind, Person: '3', Number: Sing}, add: ετο}
-    - {branch: 1pl, feats: {Mood: Ind, Person: '1', Number: Plur}, add: ομεθᾰ}
-    - {branch: 2pl, feats: {Mood: Ind, Person: '2', Number: Plur}, add: εσθε}
-    - {branch: 3pl, feats: {Mood: Ind, Person: '3', Number: Plur}, add: οντο}
-    - {branch: sub-1sg, feats: {Mood: Sub, Person: '1', Number: Sing}, add: ωμαι}
-    - {branch: sub-2sg, feats: {Mood: Sub, Person: '2', Number: Sing}, add: ῃ}
-    - {branch: sub-3sg, feats: {Mood: Sub, Person: '3', Number: Sing}, add: ηται}
-    - {branch: sub-1pl, feats: {Mood: Sub, Person: '1', Number: Plur}, add: ωμεθᾰ}
-    - {branch: sub-2pl, feats: {Mood: Sub, Person: '2', Number: Plur}, add: ησθε}
-    - {branch: sub-3pl, feats: {Mood: Sub, Person: '3', Number: Plur}, add: ωνται}
-- id: 'rule:grc-second-aorist'  # CGCG 13.27: ἔλιπον, the imperfect's endings on the aorist stem
-  when: {pos: VERB, class: second-aorist, feats: {Tense: Past}}
-  blocks:
-  - suffix:
-    - {branch: 1sg, feats: {Mood: Ind, Person: '1', Number: Sing}, add: ον}
-    - {branch: 2sg, feats: {Mood: Ind, Person: '2', Number: Sing}, add: ες}
-    - {branch: 3sg, feats: {Mood: Ind, Person: '3', Number: Sing}, add: ε(ν)}
-    - {branch: 1pl, feats: {Mood: Ind, Person: '1', Number: Plur}, add: ομεν}
-    - {branch: 2pl, feats: {Mood: Ind, Person: '2', Number: Plur}, add: ετε}
-    - {branch: 3pl, feats: {Mood: Ind, Person: '3', Number: Plur}, add: ον}
-    - {branch: sub-1sg, feats: {Mood: Sub, Person: '1', Number: Sing}, add: ω}
-    - {branch: sub-2sg, feats: {Mood: Sub, Person: '2', Number: Sing}, add: ῃς}
-    - {branch: sub-3sg, feats: {Mood: Sub, Person: '3', Number: Sing}, add: ῃ}
-    - {branch: sub-1pl, feats: {Mood: Sub, Person: '1', Number: Plur}, add: ωμεν}
-    - {branch: sub-2pl, feats: {Mood: Sub, Person: '2', Number: Plur}, add: ητε}
-    - {branch: sub-3pl, feats: {Mood: Sub, Person: '3', Number: Plur}, add: ωσῐ(ν)}
-- id: 'rule:grc-liquid-aorist'  # CGCG 13.24-13.26: ἔμεινα, a listed stem, no σ
-  when: {pos: VERB, class: liquid-aorist, feats: {Tense: Past}}
-  blocks:
-  - suffix:
-    - {branch: 1sg, feats: {Mood: Ind, Person: '1', Number: Sing}, add: ᾰ}
-    - {branch: 2sg, feats: {Mood: Ind, Person: '2', Number: Sing}, add: ᾰς}
-    - {branch: 3sg, feats: {Mood: Ind, Person: '3', Number: Sing}, add: ε(ν)}
-    - {branch: 1pl, feats: {Mood: Ind, Person: '1', Number: Plur}, add: ᾰμεν}
-    - {branch: 2pl, feats: {Mood: Ind, Person: '2', Number: Plur}, add: ᾰτε}
-    - {branch: 3pl, feats: {Mood: Ind, Person: '3', Number: Plur}, add: ᾰν}
-    - {branch: sub-1sg, feats: {Mood: Sub, Person: '1', Number: Sing}, add: ω}
-    - {branch: sub-2sg, feats: {Mood: Sub, Person: '2', Number: Sing}, add: ῃς}
-    - {branch: sub-3sg, feats: {Mood: Sub, Person: '3', Number: Sing}, add: ῃ}
-    - {branch: sub-1pl, feats: {Mood: Sub, Person: '1', Number: Plur}, add: ωμεν}
-    - {branch: sub-2pl, feats: {Mood: Sub, Person: '2', Number: Plur}, add: ητε}
-    - {branch: sub-3pl, feats: {Mood: Sub, Person: '3', Number: Plur}, add: ωσῐ(ν)}
-- id: 'rule:grc-aorist-middle'  # CGCG 13.5: ἐπαιδευσάμην
-  when: {pos: VERB, ends: ομαι, feats: {Tense: Past}}
-  strip: [ομαι]
-  blocks:
-  - suffix:
-    - {branch: s, add: σ}
-  - suffix:
-    - {branch: 1sg, feats: {Mood: Ind, Person: '1', Number: Sing}, add: ᾰμην}
-    - {branch: 2sg, feats: {Mood: Ind, Person: '2', Number: Sing}, add: ω}
-    - {branch: 3sg, feats: {Mood: Ind, Person: '3', Number: Sing}, add: ᾰτο}
-    - {branch: 1pl, feats: {Mood: Ind, Person: '1', Number: Plur}, add: ᾰμεθᾰ}
-    - {branch: 2pl, feats: {Mood: Ind, Person: '2', Number: Plur}, add: ᾰσθε}
-    - {branch: 3pl, feats: {Mood: Ind, Person: '3', Number: Plur}, add: ᾰντο}
-    - {branch: sub-1sg, feats: {Mood: Sub, Person: '1', Number: Sing}, add: ωμαι}
-    - {branch: sub-2sg, feats: {Mood: Sub, Person: '2', Number: Sing}, add: ῃ}
-    - {branch: sub-3sg, feats: {Mood: Sub, Person: '3', Number: Sing}, add: ηται}
-    - {branch: sub-1pl, feats: {Mood: Sub, Person: '1', Number: Plur}, add: ωμεθᾰ}
-    - {branch: sub-2pl, feats: {Mood: Sub, Person: '2', Number: Plur}, add: ησθε}
-    - {branch: sub-3pl, feats: {Mood: Sub, Person: '3', Number: Plur}, add: ωνται}
-- id: 'rule:grc-aorist'  # CGCG 13.4, 13.6-13.7: ἐπαίδευσα, the σ and the α
-  when: {pos: VERB, feats: {Tense: Past}}
-  strip: [ω]
-  blocks:
-  - suffix:
-    - {branch: s, add: σ}
-  - suffix:
-    - {branch: 1sg, feats: {Mood: Ind, Person: '1', Number: Sing}, add: ᾰ}
-    - {branch: 2sg, feats: {Mood: Ind, Person: '2', Number: Sing}, add: ᾰς}
-    - {branch: 3sg, feats: {Mood: Ind, Person: '3', Number: Sing}, add: ε(ν)}
-    - {branch: 1pl, feats: {Mood: Ind, Person: '1', Number: Plur}, add: ᾰμεν}
-    - {branch: 2pl, feats: {Mood: Ind, Person: '2', Number: Plur}, add: ᾰτε}
-    - {branch: 3pl, feats: {Mood: Ind, Person: '3', Number: Plur}, add: ᾰν}
-    - {branch: sub-1sg, feats: {Mood: Sub, Person: '1', Number: Sing}, add: ω}
-    - {branch: sub-2sg, feats: {Mood: Sub, Person: '2', Number: Sing}, add: ῃς}
-    - {branch: sub-3sg, feats: {Mood: Sub, Person: '3', Number: Sing}, add: ῃ}
-    - {branch: sub-1pl, feats: {Mood: Sub, Person: '1', Number: Plur}, add: ωμεν}
-    - {branch: sub-2pl, feats: {Mood: Sub, Person: '2', Number: Plur}, add: ητε}
-    - {branch: sub-3pl, feats: {Mood: Sub, Person: '3', Number: Plur}, add: ωσῐ(ν)}
-- id: 'rule:grc-attic-future-middle'  # CGCG 15.32-15.36: βαδιοῦμαι, a listed stem in ε, no σ, contracted
-  when: {pos: VERB, class: attic-future-middle, feats: {Tense: Fut}}
-  blocks:
-  - suffix: &middle
-    - {branch: 1sg, feats: {Mood: Ind, Person: '1', Number: Sing}, add: ομαι}
-    - {branch: 2sg, feats: {Mood: Ind, Person: '2', Number: Sing}, add: ῃ}
-    - {branch: 3sg, feats: {Mood: Ind, Person: '3', Number: Sing}, add: εται}
-    - {branch: 1pl, feats: {Mood: Ind, Person: '1', Number: Plur}, add: ομεθᾰ}
-    - {branch: 2pl, feats: {Mood: Ind, Person: '2', Number: Plur}, add: εσθε}
-    - {branch: 3pl, feats: {Mood: Ind, Person: '3', Number: Plur}, add: ονται}
-- id: 'rule:grc-attic-future'  # CGCG 15.32-15.36: μενῶ, ἐρῶ, νομιῶ
-  when: {pos: VERB, class: attic-future, feats: {Tense: Fut}}
-  blocks:
-  - suffix: &active
-    - {branch: 1sg, feats: {Mood: Ind, Person: '1', Number: Sing}, add: ω}
-    - {branch: 2sg, feats: {Mood: Ind, Person: '2', Number: Sing}, add: εις}
-    - {branch: 3sg, feats: {Mood: Ind, Person: '3', Number: Sing}, add: ει}
-    - {branch: 1pl, feats: {Mood: Ind, Person: '1', Number: Plur}, add: ομεν}
-    - {branch: 2pl, feats: {Mood: Ind, Person: '2', Number: Plur}, add: ετε}
-    - {branch: 3pl, feats: {Mood: Ind, Person: '3', Number: Plur}, add: ουσῐ(ν)}
-- id: 'rule:grc-future-middle'  # CGCG 15.3: a middle verb's future, σ and the middle endings
-  when: {pos: VERB, ends: ομαι, feats: {Tense: Fut}}
-  strip: [ομαι]
-  blocks:
-  - suffix:
-    - {branch: s, add: σ}
-  - suffix: *middle
-- id: 'rule:grc-middle-future'  # CGCG 15.14, 15.40: an active verb's middle future (ἀκούσομαι)
-  when: {pos: VERB, class: future-middle, feats: {Tense: Fut}}
-  strip: [ω]
-  blocks:
-  - suffix:
-    - {branch: s, add: σ}
-  - suffix: *middle
-- id: 'rule:grc-future'  # CGCG 15.2: παιδεύσω
-  when: {pos: VERB, feats: {Tense: Fut}}
-  strip: [ω]
-  blocks:
-  - suffix:
-    - {branch: s, add: σ}
-  - suffix: *active
-- id: 'rule:grc-present-middle'  # CGCG 12.4: a middle verb's present (παιδεύομαι; -ῃ, 11.23)
-  when: {pos: VERB, ends: ομαι, feats: {Tense: Pres}}
-  strip: [ομαι]
-  blocks:
-  - suffix: *middle
-- id: 'rule:grc-present-mp'  # CGCG 12.4: the middle-passive of an active verb, in a cell that says so (Voice=Mid)
-  when: {pos: VERB, feats: {Tense: Pres, Voice: Mid}}
-  strip: [ω]
-  blocks:
-  - suffix: *middle
-- id: 'rule:grc-present'  # CGCG 12.3, 12.7: παιδεύω
-  when: {pos: VERB, feats: {Tense: Pres}}
-  strip: [ω]
-  blocks:
-  - suffix: *active
-- id: 'rule:grc-imperative-middle'  # CGCG 11.29: παιδεύου (-ου from -εσο), παιδεύεσθε
-  when: {pos: VERB, ends: ομαι, feats: {Mood: Imp}}
-  strip: [ομαι]
-  blocks:
-  - suffix:
-    - {branch: 2sg, feats: {Person: '2', Number: Sing}, add: ου}
-    - {branch: 2pl, feats: {Person: '2', Number: Plur}, add: εσθε}
-- id: 'rule:grc-imperative'  # CGCG 11.29: παίδευε, παιδεύετε
-  when: {pos: VERB, feats: {Mood: Imp}}
-  strip: [ω]
-  blocks:
-  - suffix:
-    - {branch: 2sg, feats: {Person: '2', Number: Sing}, add: ε}
-    - {branch: 2pl, feats: {Person: '2', Number: Plur}, add: ετε}
-- id: 'rule:grc-infinitive-middle'  # CGCG 11.32: παιδεύεσθαι
-  when: {pos: VERB, ends: ομαι, feats: {VerbForm: Inf}}
-  strip: [ομαι]
-  blocks:
-  - suffix:
-    - {branch: present, add: εσθαι}
-- id: 'rule:grc-infinitive'  # CGCG 11.31: παιδεύειν (-ε-εν, a spurious diphthong: 12.12, 12.16)
-  when: {pos: VERB, feats: {VerbForm: Inf}}
-  strip: [ω]
-  blocks:
-  - suffix:
-    - {branch: present, add: ειν}
-# ---- Nouns, adjectives, pronouns, the article. A rule names no part of speech: it is chosen by a class, the lemma's
-# ending and the cell (a noun's cell has Case and Number; an adjective's, a pronoun's and the article's Gender too).
-- id: 'rule:grc-third'  # CGCG 4.31-4.35: a listed stem (the genitive's) and the endings; the nominative is the lemma
+  blocks: []
+- id: 'rule:grc-third'  # CGCG 4.31-4.35: the nominative is the lemma, the other stems are listed; nothing taken off
   when: {class: third, feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}}
-  blocks:
-  - suffix:
-    - {branch: nom-sg, feats: {Case: Nom, Number: Sing}, add: ''}
-    - {branch: gen-sg, feats: {Case: Gen, Number: Sing}, add: ος}
-    - {branch: dat-sg, feats: {Case: Dat, Number: Sing}, add: ῐ}
-    - {branch: acc-sg, feats: {Case: Acc, Number: Sing}, add: ᾰ}
-    - {branch: voc-sg, feats: {Case: Voc, Number: Sing}, add: ''}
-    - {branch: nom-pl, feats: {Case: 'Nom,Voc', Number: Plur}, add: ες}
-    - {branch: gen-pl, feats: {Case: Gen, Number: Plur}, add: ων}
-    - {branch: dat-pl, feats: {Case: Dat, Number: Plur}, add: σῐ(ν)}
-    - {branch: acc-pl, feats: {Case: Acc, Number: Plur}, add: ᾰς}
-- id: 'rule:grc-third-neuter'  # CGCG 4.40 (πρᾶγμα), 4.65 (γένος)
+  blocks: []
+- id: 'rule:grc-third-neuter'  # CGCG 4.40 (πρᾶγμα), 4.65 (γένος): as the third declension's
   when: {class: third-neuter, feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}}
-  blocks:
-  - suffix:
-    - {branch: sg, feats: {Case: 'Acc,Nom,Voc', Number: Sing}, add: ''}
-    - {branch: gen-sg, feats: {Case: Gen, Number: Sing}, add: ος}
-    - {branch: dat-sg, feats: {Case: Dat, Number: Sing}, add: ῐ}
-    - {branch: pl, feats: {Case: 'Acc,Nom,Voc', Number: Plur}, add: ᾰ}
-    - {branch: gen-pl, feats: {Case: Gen, Number: Plur}, add: ων}
-    - {branch: dat-pl, feats: {Case: Dat, Number: Plur}, add: σῐ(ν)}
-- id: 'rule:grc-comparative'  # CGCG 5.36, 5.38: -ότερος, -ώτερος after a short syllable (rule:grc-comparative|omega)
-  when: {class: comparable, feats: {Degree: Cmp}}
-  strip: [ος, ός]
-  blocks:
-  - suffix:
-    - {branch: cmp, add: οτερ}
-  - suffix: &masculine
-    - {branch: nom-sg-m, feats: {Case: Nom, Gender: Masc, Number: Sing}, add: ος}
-    - {branch: voc-sg-m, feats: {Case: Voc, Gender: Masc, Number: Sing}, add: ε}
-    - {branch: acc-sg-m, feats: {Case: Acc, Gender: Masc, Number: Sing}, add: ον}
-    - {branch: gen-sg-mn, feats: {Case: Gen, Gender: 'Masc,Neut', Number: Sing}, add: ου}
-    - {branch: dat-sg-mn, feats: {Case: Dat, Gender: 'Masc,Neut', Number: Sing}, add: ῳ}
-    - {branch: nom-pl-m, feats: {Case: 'Nom,Voc', Gender: Masc, Number: Plur}, add: οι}
-    - {branch: acc-pl-m, feats: {Case: Acc, Gender: Masc, Number: Plur}, add: ους}
-    - {branch: dat-pl-mn, feats: {Case: Dat, Gender: 'Masc,Neut', Number: Plur}, add: οις}
-    - {branch: gen-pl, feats: {Case: Gen, Number: Plur}, add: ων}
-  - suffix: &feminine
-    - {branch: nom-sg-f, feats: {Case: 'Nom,Voc', Gender: Fem, Number: Sing}, add: η}
-    - {branch: gen-sg-f, feats: {Case: Gen, Gender: Fem, Number: Sing}, add: ης}
-    - {branch: dat-sg-f, feats: {Case: Dat, Gender: Fem, Number: Sing}, add: ῃ}
-    - {branch: acc-sg-f, feats: {Case: Acc, Gender: Fem, Number: Sing}, add: ην}
-    - {branch: nom-pl-f, feats: {Case: 'Nom,Voc', Gender: Fem, Number: Plur}, add: αι}
-    - {branch: dat-pl-f, feats: {Case: Dat, Gender: Fem, Number: Plur}, add: αις}
-    - {branch: acc-pl-f, feats: {Case: Acc, Gender: Fem, Number: Plur}, add: ᾱς}
-  - suffix: &neuter
-    - {branch: sg-n, feats: {Case: 'Acc,Nom,Voc', Gender: Neut, Number: Sing}, add: ον}
-    - {branch: pl-n, feats: {Case: 'Acc,Nom,Voc', Gender: Neut, Number: Plur}, add: ᾰ}
-- id: 'rule:grc-no-comparative'  # REVIEW: an adjective not stated comparable has no comparative: no branch names a cell
-  when: {feats: {Degree: Cmp}}
-  blocks:
-  - suffix:
-    - {branch: none, feats: {Degree: Sup}, add: ''}
-- id: 'rule:grc-pronominal'  # CGCG 7.10 (αὐτός, αὐτή, αὐτό; ἄλλος, ἄλλο as it), 3.1 (the article on its stem τ-)
-  when: {class: pronominal, feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}}
-  strip: [ος, ός]
-  blocks:
-  - suffix: *masculine
-  - suffix: *feminine
-  - suffix:
-    - {branch: sg-n, feats: {Case: 'Acc,Nom,Voc', Gender: Neut, Number: Sing}, add: ο}
-    - {branch: pl-n, feats: {Case: 'Acc,Nom,Voc', Gender: Neut, Number: Plur}, add: ᾰ}
-- id: 'rule:grc-sigma-adjective'  # CGCG 5.28-5.29: ἀληθής, ἀληθές, its endings contracted (ε-ος > οῦς)
-  when: {class: sigma-stem, feats: {Gender: 'Fem,Masc,Neut'}}
-  strip: [ής, ης]
-  blocks:
-  - suffix:
-    - {branch: nom-sg-mf, feats: {Case: Nom, Gender: 'Fem,Masc', Number: Sing}, add: ής}
-    - {branch: voc-sg-mf, feats: {Case: Voc, Gender: 'Fem,Masc', Number: Sing}, add: ές}
-    - {branch: acc-sg-mf, feats: {Case: Acc, Gender: 'Fem,Masc', Number: Sing}, add: ῆ}
-    - {branch: gen-sg, feats: {Case: Gen, Number: Sing}, add: οῦς}
-    - {branch: dat-sg, feats: {Case: Dat, Number: Sing}, add: εῖ}
-    - {branch: nom-pl-mf, feats: {Case: 'Nom,Voc', Gender: 'Fem,Masc', Number: Plur}, add: εῖς}
-    - {branch: acc-pl-mf, feats: {Case: Acc, Gender: 'Fem,Masc', Number: Plur}, add: εῖς}
-    - {branch: gen-pl, feats: {Case: Gen, Number: Plur}, add: ῶν}
-    - {branch: dat-pl, feats: {Case: Dat, Number: Plur}, add: έσῐ(ν)}
-    - {branch: sg-n, feats: {Case: 'Acc,Nom,Voc', Gender: Neut, Number: Sing}, add: ές}
-    - {branch: pl-n, feats: {Case: 'Acc,Nom,Voc', Gender: Neut, Number: Plur}, add: ῆ}
-- id: 'rule:grc-sigma-name'  # CGCG 4.65-4.66: Σωκράτης, Σωκράτους, Σωκράτει, Σωκράτη, Σώκρατες; no plural
-  when: {class: sigma-name, feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}}
-  strip: [ης]
-  blocks:
-  - suffix:
-    - {branch: nom-sg, feats: {Case: Nom, Number: Sing}, add: ης}
-    - {branch: gen-sg, feats: {Case: Gen, Number: Sing}, add: ους}
-    - {branch: dat-sg, feats: {Case: Dat, Number: Sing}, add: ει}
-    - {branch: acc-sg, feats: {Case: Acc, Number: Sing}, add: η}
-    - {branch: voc-sg, feats: {Case: Voc, Number: Sing}, add: ες}
-- id: 'rule:grc-contracted'  # CGCG 5.5-5.6: χρυσοῦς, -ῆ, -οῦν, the endings contracted with the stem's ε or ο
-  when: {class: contracted, feats: {Gender: 'Fem,Masc,Neut'}}
+  blocks: []
+- id: 'rule:grc-contracted'  # CGCG 5.5-5.6: χρυσοῦς, χρυσ-
+  when: {class: contracted, feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}}
   strip: [οῦς]
-  blocks:
-  - suffix:
-    - {branch: nom-sg-m, feats: {Case: 'Nom,Voc', Gender: Masc, Number: Sing}, add: οῦς}
-    - {branch: acc-sg-m, feats: {Case: Acc, Gender: Masc, Number: Sing}, add: οῦν}
-    - {branch: gen-sg-mn, feats: {Case: Gen, Gender: 'Masc,Neut', Number: Sing}, add: οῦ}
-    - {branch: dat-sg-mn, feats: {Case: Dat, Gender: 'Masc,Neut', Number: Sing}, add: ῷ}
-    - {branch: nom-pl-m, feats: {Case: 'Nom,Voc', Gender: Masc, Number: Plur}, add: οῖ}
-    - {branch: acc-pl-m, feats: {Case: Acc, Gender: Masc, Number: Plur}, add: οῦς}
-    - {branch: dat-pl-mn, feats: {Case: Dat, Gender: 'Masc,Neut', Number: Plur}, add: οῖς}
-    - {branch: gen-pl, feats: {Case: Gen, Number: Plur}, add: ῶν}
-    - {branch: nom-sg-f, feats: {Case: 'Nom,Voc', Gender: Fem, Number: Sing}, add: ῆ}
-    - {branch: gen-sg-f, feats: {Case: Gen, Gender: Fem, Number: Sing}, add: ῆς}
-    - {branch: dat-sg-f, feats: {Case: Dat, Gender: Fem, Number: Sing}, add: ῇ}
-    - {branch: acc-sg-f, feats: {Case: Acc, Gender: Fem, Number: Sing}, add: ῆν}
-    - {branch: nom-pl-f, feats: {Case: 'Nom,Voc', Gender: Fem, Number: Plur}, add: αῖ}
-    - {branch: dat-pl-f, feats: {Case: Dat, Gender: Fem, Number: Plur}, add: αῖς}
-    - {branch: acc-pl-f, feats: {Case: Acc, Gender: Fem, Number: Plur}, add: ᾶς}
-    - {branch: sg-n, feats: {Case: 'Acc,Nom,Voc', Gender: Neut, Number: Sing}, add: οῦν}
-    - {branch: pl-n, feats: {Case: 'Acc,Nom,Voc', Gender: Neut, Number: Plur}, add: ᾶ}
-- id: 'rule:grc-two-ending'  # CGCG 5.7-5.8: ὁ καὶ ἡ βάρβαρος
-  when: {class: two-ending, feats: {Gender: 'Fem,Masc,Neut'}}
-  strip: [ος, ός]
-  blocks:
-  - suffix:
-    - {branch: nom-sg-mf, feats: {Case: Nom, Gender: 'Fem,Masc', Number: Sing}, add: ος}
-    - {branch: voc-sg-mf, feats: {Case: Voc, Gender: 'Fem,Masc', Number: Sing}, add: ε}
-    - {branch: acc-sg-mf, feats: {Case: Acc, Gender: 'Fem,Masc', Number: Sing}, add: ον}
-    - {branch: gen-sg, feats: {Case: Gen, Number: Sing}, add: ου}
-    - {branch: dat-sg, feats: {Case: Dat, Number: Sing}, add: ῳ}
-    - {branch: nom-pl-mf, feats: {Case: 'Nom,Voc', Gender: 'Fem,Masc', Number: Plur}, add: οι}
-    - {branch: acc-pl-mf, feats: {Case: Acc, Gender: 'Fem,Masc', Number: Plur}, add: ους}
-    - {branch: dat-pl, feats: {Case: Dat, Number: Plur}, add: οις}
-    - {branch: gen-pl, feats: {Case: Gen, Number: Plur}, add: ων}
-  - suffix: *neuter
-- id: 'rule:grc-adjective'  # CGCG 5.1-5.3: ἀγαθός, -ή, -όν; δίκαιος, -ᾱ, -ον (rule:grc-alpha)
-  when: {feats: {Gender: 'Fem,Masc,Neut'}, endsIn: '{OS}*ς'}
-  strip: [ος, ός]
-  blocks:
-  - suffix: *masculine
-  - suffix: *feminine
-  - suffix: *neuter
-- id: 'rule:grc-first'  # CGCG 4.3-4.6: τύχη, χώρᾱ (ᾱ after ε, ι, ρ: rule:grc-alpha)
-  when: {feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}, endsIn: '{FA}*'}
-  strip: [η, ή, ᾱ, ᾱ́]
-  blocks:
-  - suffix:
-    - {branch: nom-sg, feats: {Case: 'Nom,Voc', Number: Sing}, add: η}
-    - {branch: gen-sg, feats: {Case: Gen, Number: Sing}, add: ης}
-    - {branch: dat-sg, feats: {Case: Dat, Number: Sing}, add: ῃ}
-    - {branch: acc-sg, feats: {Case: Acc, Number: Sing}, add: ην}
-    - {branch: nom-pl, feats: {Case: 'Nom,Voc', Number: Plur}, add: αι}
-    - {branch: gen-pl, feats: {Case: Gen, Number: Plur}, add: ῶν}
-    - {branch: dat-pl, feats: {Case: Dat, Number: Plur}, add: αις}
-    - {branch: acc-pl, feats: {Case: Acc, Number: Plur}, add: ᾱς}
-- id: 'rule:grc-first-short'  # CGCG 4.3-4.5: θάλαττᾰ, θαλάττης
-  when: {feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}, ends: ᾰ}
-  strip: [ᾰ]
-  blocks:
-  - suffix:
-    - {branch: nom-sg, feats: {Case: 'Nom,Voc', Number: Sing}, add: ᾰ}
-    - {branch: gen-sg, feats: {Case: Gen, Number: Sing}, add: ης}
-    - {branch: dat-sg, feats: {Case: Dat, Number: Sing}, add: ῃ}
-    - {branch: acc-sg, feats: {Case: Acc, Number: Sing}, add: ᾰν}
-    - {branch: nom-pl, feats: {Case: 'Nom,Voc', Number: Plur}, add: αι}
-    - {branch: gen-pl, feats: {Case: Gen, Number: Plur}, add: ῶν}
-    - {branch: dat-pl, feats: {Case: Dat, Number: Plur}, add: αις}
-    - {branch: acc-pl, feats: {Case: Acc, Number: Plur}, add: ᾱς}
-- id: 'rule:grc-first-masculine'  # CGCG 4.8-4.12: πολίτης, νεανίᾱς; the vocative of -της in -ᾰ (rule:grc-first-vocative)
-  when: {feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}, endsIn: '{FA}*ς'}
-  strip: [ης, ής, ᾱς]
-  blocks:
-  - suffix:
-    - {branch: nom-sg, feats: {Case: Nom, Number: Sing}, add: ης}
-    - {branch: gen-sg, feats: {Case: Gen, Number: Sing}, add: ου}
-    - {branch: dat-sg, feats: {Case: Dat, Number: Sing}, add: ῃ}
-    - {branch: acc-sg, feats: {Case: Acc, Number: Sing}, add: ην}
-    - {branch: voc-sg, feats: {Case: Voc, Number: Sing}, add: η}
-    - {branch: nom-pl, feats: {Case: 'Nom,Voc', Number: Plur}, add: αι}
-    - {branch: gen-pl, feats: {Case: Gen, Number: Plur}, add: ῶν}
-    - {branch: dat-pl, feats: {Case: Dat, Number: Plur}, add: αις}
-    - {branch: acc-pl, feats: {Case: Acc, Number: Plur}, add: ᾱς}
-- id: 'rule:grc-second'  # CGCG 4.19-4.22: ἄνθρωπος, θεός (and feminines: ἡ ὁδός)
+  blocks: []
+- id: 'rule:grc-o-stem'  # -ος: the second declension (CGCG 4.19-4.22: λόγος, λογ-), an adjective's (5.1-5.3: σοφός), a pronoun's (7.10: αὐτός)
   when: {feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}, endsIn: '{OS}*ς'}
   strip: [ος, ός]
-  blocks:
-  - suffix:
-    - {branch: nom-sg, feats: {Case: Nom, Number: Sing}, add: ος}
-    - {branch: gen-sg, feats: {Case: Gen, Number: Sing}, add: ου}
-    - {branch: dat-sg, feats: {Case: Dat, Number: Sing}, add: ῳ}
-    - {branch: acc-sg, feats: {Case: Acc, Number: Sing}, add: ον}
-    - {branch: voc-sg, feats: {Case: Voc, Number: Sing}, add: ε}
-    - {branch: nom-pl, feats: {Case: 'Nom,Voc', Number: Plur}, add: οι}
-    - {branch: gen-pl, feats: {Case: Gen, Number: Plur}, add: ων}
-    - {branch: dat-pl, feats: {Case: Dat, Number: Plur}, add: οις}
-    - {branch: acc-pl, feats: {Case: Acc, Number: Plur}, add: ους}
-- id: 'rule:grc-second-neuter'  # CGCG 4.24: δῶρον
+  blocks: []
+- id: 'rule:grc-first'  # CGCG 4.3-4.6: τύχη, χώρᾱ
+  when: {feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}, endsIn: '{FA}*'}
+  strip: [η, ή, ᾱ, ᾱ́]
+  blocks: []
+- id: 'rule:grc-first-short'  # CGCG 4.3-4.5: θάλαττᾰ
+  when: {feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}, ends: ᾰ}
+  strip: [ᾰ]
+  blocks: []
+- id: 'rule:grc-first-masculine'  # CGCG 4.8-4.12: πολίτης, νεανίᾱς; and the σ-stems in -ής, -ης (5.28: ἀληθής; 4.65: Σωκράτης)
+  when: {feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}, endsIn: '{FA}*ς'}
+  strip: [ης, ής, ᾱς]
+  blocks: []
+- id: 'rule:grc-second-neuter'  # CGCG 4.24: δῶρον, δωρ-
   when: {feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}, endsIn: '{OS}*ν'}
   strip: [ον, όν]
-  blocks:
-  - suffix:
-    - {branch: sg, feats: {Case: 'Acc,Nom,Voc', Number: Sing}, add: ον}
-    - {branch: gen-sg, feats: {Case: Gen, Number: Sing}, add: ου}
-    - {branch: dat-sg, feats: {Case: Dat, Number: Sing}, add: ῳ}
-    - {branch: pl, feats: {Case: 'Acc,Nom,Voc', Number: Plur}, add: ᾰ}
-    - {branch: gen-pl, feats: {Case: Gen, Number: Plur}, add: ων}
-    - {branch: dat-pl, feats: {Case: Dat, Number: Plur}, add: οις}
+  blocks: []
 phonology:  # in order, each once over the whole form
 # The augment, in the indicative of the past tenses (CGCG 11.35-11.40), where the form's "-" is: ε- before a
 # consonant; a vowel or diphthong lengthened (11.37-11.38). After a compound's preverb first (11.51), with no breathing

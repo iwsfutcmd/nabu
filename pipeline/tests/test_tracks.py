@@ -1,4 +1,4 @@
-"""Tracks (ADR 0161): another path through one course, of units of its own, compiled in its own
+"""Tracks (ADR 0162): another path through one course, of units of its own, compiled in its own
 order and shipped with the manifest's `tracks`."""
 
 from __future__ import annotations
@@ -45,7 +45,7 @@ def test_the_manifest_lists_the_track_and_each_unit_says_its_own(
     _, out = compiled(core_cli, m(tracked)(), tmp_path)
     assert out is not None
     manifest = write_bundle(out, PROFILES, ANALYZERS, tmp_path / "bundle")
-    assert manifest["formatVersion"] == 7
+    assert manifest["formatVersion"] == 8
     assert manifest["tracks"] == [
         {
             "id": "closed-first",

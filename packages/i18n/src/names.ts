@@ -109,7 +109,7 @@ export const schemeName = (t: Translator, names: SchemeNamesByLanguage | undefin
 /** What the app calls a tone's pitch, from its scheme's data: high level, low rising. */
 export const toneName = (t: Translator, names: SchemeNamesByLanguage | undefined, tone: string): string | undefined => pick(t, names, (n) => n.tones?.[tone]);
 
-/** What the app calls one of a course's tracks (ADR 0161), from its data, or undefined: Grammar words first. */
+/** What the app calls one of a course's tracks (ADR 0162), from its data, or undefined: Grammar words first. */
 export const trackName = (t: Translator, names: TrackNames | undefined): string | undefined => pick(t, names, (n) => n.track);
 
 /** One line on what a track does, as the course gives it, if it gives one. */

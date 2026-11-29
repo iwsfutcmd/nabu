@@ -36,9 +36,10 @@ match:
     # (pl.), -nû we. אתה/את stay one member: apart, a plene 2ms perfect (קראתה) would read as the pronoun.
     contrasts:
       - { id: pronoun, note: contrast-pronoun, members: [[אני, אנכי], [אתה, את], הוא, היא, [אנחנו, נחנו], אתם, [הם, המה], [הן, הנה]] }
-      # The forms it is asked of: the perfect, and the perfect after vav (weqatal, Tense Fut).
+      # The forms it is asked of: the perfect (Aspect Perf, no Tense: the wayyiqtol is perfective too, and past),
+      # and the perfect after vav (weqatal, Tense Fut).
       - { id: person, note: contrast-person,
-          forms: [{ feats: { Aspect: Perf, VerbForm: Fin } }, { feats: { Tense: Fut, VerbForm: Fin } }],
+          forms: [{ feats: { Aspect: Perf, VerbForm: Fin }, lacks: [Tense] }, { feats: { Tense: Fut, VerbForm: Fin } }],
           members: ["", ה, [ת, תה], תי, ו, תם, תן, נו] }
       - { id: suffix, note: contrast-possessive, members: [י, [ך, כה], [ו, הו], ה, נו, כם, [הם, ם]] }
       # REVIEW (ADR 0084): a verb's person prefix (Joüon-Muraoka § 44, P2), on verbs only (a noun's first letter stays
@@ -51,10 +52,10 @@ match:
       # REVIEW (ADR 0084): the prefix conjugation's endings (§ 44d-f): none, -î (you, to a woman), -û (they, you
       # pl.), -nâ (they f., you f. pl.), with paragogic -ûn/-în and -n for -nâ as the same member. The cohortative and
       # long imperative -â is no member: it changes no person.
-      # The forms it is asked of: the imperfect with the jussive and the cohortative (Aspect Imp), the
-      # wayyiqtol (Tense Past) and the imperative.
+      # The forms it is asked of: the imperfect with the jussive and the cohortative (Aspect Imp, no Tense: the
+      # weqatal is imperfective too, and future), the wayyiqtol (Tense Past) and the imperative.
       - { id: verb-ending, note: contrast-person,
-          forms: [{ feats: { Aspect: Imp, VerbForm: Fin } }, { feats: { Tense: Past, VerbForm: Fin } }, { feats: { Mood: Imp } }],
+          forms: [{ feats: { Aspect: Imp, VerbForm: Fin }, lacks: [Tense] }, { feats: { Tense: Past, VerbForm: Fin } }, { feats: { Mood: Imp } }],
           members: ["", [י, ין], [ו, ון], [נה, ן]] }
       # REVIEW (ADR 0084): agreement and number (§ 89-90): none, the feminine -â/-eṯ (one member: a participle takes
       # either), the plurals -îm and -ôṯ, on words whose sense the course pins as feminine, participle or plural.

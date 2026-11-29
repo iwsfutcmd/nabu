@@ -1,5 +1,5 @@
 /**
- * The course on the learner's track (ADR 0161): the path, sessions and the word list read the
+ * The course on the learner's track (ADR 0162): the path, sessions and the word list read the
  * track's units in its order. One object per load and track, so a session's grader keeps its course
  * across renders.
  */
@@ -24,7 +24,7 @@ export const onLearnersTrack = (loaded: LoadedCourse, track: string): LoadedCour
   return view;
 };
 
-/** The track a node is on (ADR 0161): `main`, a track's id, or undefined for a node the course does not have. */
+/** The track a node is on (ADR 0162): `main`, a track's id, or undefined for a node the course does not have. */
 export const trackOfNode = (course: CourseView, node: string): string | undefined => {
   const unit = (course.allUnits ?? course.units).find((u) => u.nodes.some((n) => n.id === node));
   return unit === undefined ? undefined : (unit.track ?? MAIN_TRACK);

@@ -40,7 +40,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: δεῦρο πρόσελθε.
-      tokens: [{surface: δεῦρο, lexeme: deuro, readings: {attic: δεῦρο}}, {surface: πρόσελθε, lexeme: proserchomai, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, readings: {attic: πρόσελθε}}]
+      tokens: [{surface: δεῦρο, lexeme: deuro, readings: {attic: δεῦρο}}, {surface: πρόσελθε, lexemes: [{lexeme: proserchomai, base: true}, {lexeme: imp.2sg}], readings: {attic: πρόσελθε}}]
       reverse: |-
         δεῦρο πρόσελθε
         πρόσελθε δεῦρο
@@ -51,7 +51,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: πρόσελθε, ὦ παῖ.
-      tokens: [{surface: πρόσελθε, lexeme: proserchomai, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, readings: {attic: πρόσελθε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: παῖ, lexeme: pais, feats: {Case: Voc, Gender: Masc, Number: Sing}, readings: {attic: παῖ}}]
+      tokens: [{surface: πρόσελθε, lexemes: [{lexeme: proserchomai, base: true}, {lexeme: imp.2sg}], readings: {attic: πρόσελθε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: παῖ, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: voc.sg}], readings: {attic: παῖ}}]
       reverse: |-
         πρόσελθε ὦ παῖ
         [ὦ] παῖ πρόσελθε
@@ -63,7 +63,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὦ Μένων, δεῦρο πρόσελθε.
-      tokens: [{surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Μένων, lexeme: menon, feats: {Case: Voc, Number: Sing}, readings: {attic: Μένων}}, {surface: δεῦρο, lexeme: deuro, readings: {attic: δεῦρο}}, {surface: πρόσελθε, lexeme: proserchomai, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, readings: {attic: πρόσελθε}}]
+      tokens: [{surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Μένων, lexemes: [{lexeme: menon, base: true}, {lexeme: voc.sg}], readings: {attic: Μένων}}, {surface: δεῦρο, lexeme: deuro, readings: {attic: δεῦρο}}, {surface: πρόσελθε, lexemes: [{lexeme: proserchomai, base: true}, {lexeme: imp.2sg}], readings: {attic: πρόσελθε}}]
       reverse: |-
         ὦ Μένων δεῦρο πρόσελθε
         δεῦρο πρόσελθε [ὦ] Μένων
@@ -77,7 +77,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: δεῦρο πρόσελθε, ὦ Ξανθίππη.
-      tokens: [{surface: δεῦρο, lexeme: deuro, readings: {attic: δεῦρο}}, {surface: πρόσελθε, lexeme: proserchomai, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, readings: {attic: πρόσελθε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Ξανθίππη, lexeme: xanthippe, feats: {Case: Voc, Number: Sing}, readings: {attic: Ξᾰνθῐ́ππη}}]
+      tokens: [{surface: δεῦρο, lexeme: deuro, readings: {attic: δεῦρο}}, {surface: πρόσελθε, lexemes: [{lexeme: proserchomai, base: true}, {lexeme: imp.2sg}], readings: {attic: πρόσελθε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Ξανθίππη, lexemes: [{lexeme: xanthippe, base: true}, {lexeme: voc.sg}], readings: {attic: Ξᾰνθῐ́ππη}}]
       reverse: |-
         δεῦρο πρόσελθε ὦ Ξανθίππη
         [ὦ] Ξανθίππη δεῦρο πρόσελθε
@@ -90,7 +90,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: χαίρετε, ὦ παῖδες.
-      tokens: [{surface: χαίρετε, lexeme: chairo, feats: {Mood: Imp, Number: Plur, Person: '2', VerbForm: Fin}, readings: {attic: χαίρετε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: παῖδες, lexeme: pais, feats: {Case: 'Nom,Voc', Gender: Masc, Number: Plur}, readings: {attic: παῖδες}}]
+      tokens: [{surface: χαίρετε, lexemes: [{lexeme: chairo, base: true}, {lexeme: imp.2pl}], readings: {attic: χαίρετε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: παῖδες, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: παῖδες}}]
       reverse: |-
         χαίρετε ὦ παῖδες
         χαίρετε παῖδες
@@ -102,7 +102,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Ἕλλην εἰμί.
-      tokens: [{surface: Ἕλλην, lexeme: hellen, feats: {Case: Nom, Number: Sing}, readings: {attic: Ἕλλην}}, {surface: εἰμί, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: εἰμῐ́}}]
+      tokens: [{surface: Ἕλλην, lexemes: [{lexeme: hellen, base: true}, {lexeme: nom.sg}], readings: {attic: Ἕλλην}}, {surface: εἰμί, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ́}}]
       reverse: |-
         Ἕλλην εἰμί
         εἰμὶ Ἕλλην
@@ -117,7 +117,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Ἕλλην εἶ;
-      tokens: [{surface: Ἕλλην, lexeme: hellen, feats: {Case: Nom, Number: Sing}, readings: {attic: Ἕλλην}}, {surface: εἶ, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}, readings: {attic: εἶ}}]
+      tokens: [{surface: Ἕλλην, lexemes: [{lexeme: hellen, base: true}, {lexeme: nom.sg}], readings: {attic: Ἕλλην}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
       reverse: |-
         Ἕλλην εἶ
         σὺ Ἕλλην εἶ
@@ -130,7 +130,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἑλληνίζω.
-      tokens: [{surface: ἑλληνίζω, lexeme: hellenizo, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: ἑλληνῐ́ζω}}]
+      tokens: [{surface: ἑλληνίζω, lexemes: [{lexeme: hellenizo, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ἑλληνῐ́ζω}}]
       reverse: ἑλληνίζω
   translations:
     en: I (speak|can speak) Greek.
@@ -141,7 +141,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἑλληνίζεις;
-      tokens: [{surface: ἑλληνίζεις, lexeme: hellenizo, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}, readings: {attic: ἑλληνῐ́ζεις}}]
+      tokens: [{surface: ἑλληνίζεις, lexemes: [{lexeme: hellenizo, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: ἑλληνῐ́ζεις}}]
       reverse: |-
         ἑλληνίζεις
         ἆρα ἑλληνίζεις
@@ -154,7 +154,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Ἕλλην μέν ἐστι καὶ ἑλληνίζει;
-      tokens: [{surface: Ἕλλην, lexeme: hellen, feats: {Case: Nom, Number: Sing}, readings: {attic: Ἕλλην}}, {surface: μέν, lexeme: men, readings: {attic: μέν}}, {surface: ἐστι, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἐστῐ}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: ἑλληνίζει, lexeme: hellenizo, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἑλληνῐ́ζει}}]
+      tokens: [{surface: Ἕλλην, lexemes: [{lexeme: hellen, base: true}, {lexeme: nom.sg}], readings: {attic: Ἕλλην}}, {surface: μέν, lexeme: men, readings: {attic: μέν}}, {surface: ἐστι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: ἑλληνίζει, lexemes: [{lexeme: hellenizo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἑλληνῐ́ζει}}]
       reverse: |-
         Ἕλλην μέν ἐστι καὶ ἑλληνίζει
         Ἕλλην ἐστὶ[ν] καὶ ἑλληνίζει
@@ -168,7 +168,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Ἀθηναῖος εἰμί.
-      tokens: [{surface: Ἀθηναῖος, lexeme: athenaios, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {attic: Ᾰ̓θηναῖος}}, {surface: εἰμί, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: εἰμῐ́}}]
+      tokens: [{surface: Ἀθηναῖος, lexemes: [{lexeme: athenaios, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓θηναῖος}}, {surface: εἰμί, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ́}}]
       reverse: |-
         Ἀθηναῖος εἰμί
         εἰμὶ Ἀθηναῖος
@@ -183,7 +183,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Ἀθηναία εἰμί.
-      tokens: [{surface: Ἀθηναία, lexeme: athenaios, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {attic: Ᾰ̓θηναίᾱ}}, {surface: εἰμί, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: εἰμῐ́}}]
+      tokens: [{surface: Ἀθηναία, lexemes: [{lexeme: athenaios, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓θηναίᾱ}}, {surface: εἰμί, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ́}}]
       reverse: |-
         Ἀθηναία εἰμί
         εἰμὶ Ἀθηναία
@@ -198,7 +198,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἆρα βάρβαρος εἶ;
-      tokens: [{surface: ἆρα, lexeme: ara, readings: {attic: ἆρᾰ}}, {surface: βάρβαρος, lexeme: barbaros, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {attic: βᾰ́ρβᾰρος}}, {surface: εἶ, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}, readings: {attic: εἶ}}]
+      tokens: [{surface: ἆρα, lexeme: ara, readings: {attic: ἆρᾰ}}, {surface: βάρβαρος, lexemes: [{lexeme: barbaros, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: βᾰ́ρβᾰρος}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
       reverse: |-
         ἆρα βάρβαρος εἶ
         βάρβαρος εἶ
@@ -214,7 +214,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: οὐκ εἰμὶ βάρβαρος.
-      tokens: [{surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: εἰμὶ, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: εἰμῐ̀}}, {surface: βάρβαρος, lexeme: barbaros, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {attic: βᾰ́ρβᾰρος}}]
+      tokens: [{surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: εἰμὶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: εἰμῐ̀}}, {surface: βάρβαρος, lexemes: [{lexeme: barbaros, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: βᾰ́ρβᾰρος}}]
       reverse: |-
         οὐκ εἰμὶ βάρβαρος
         βάρβαρος οὐκ εἰμί
@@ -228,7 +228,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἆρα Ἀθηναῖος εἶ;
-      tokens: [{surface: ἆρα, lexeme: ara, readings: {attic: ἆρᾰ}}, {surface: Ἀθηναῖος, lexeme: athenaios, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {attic: Ᾰ̓θηναῖος}}, {surface: εἶ, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}, readings: {attic: εἶ}}]
+      tokens: [{surface: ἆρα, lexeme: ara, readings: {attic: ἆρᾰ}}, {surface: Ἀθηναῖος, lexemes: [{lexeme: athenaios, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓θηναῖος}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
       reverse: |-
         ἆρα Ἀθηναῖος εἶ
         Ἀθηναῖος εἶ
@@ -243,7 +243,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἆρα Ἀθηναία εἶ;
-      tokens: [{surface: ἆρα, lexeme: ara, readings: {attic: ἆρᾰ}}, {surface: Ἀθηναία, lexeme: athenaios, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {attic: Ᾰ̓θηναίᾱ}}, {surface: εἶ, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}, readings: {attic: εἶ}}]
+      tokens: [{surface: ἆρα, lexeme: ara, readings: {attic: ἆρᾰ}}, {surface: Ἀθηναία, lexemes: [{lexeme: athenaios, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓θηναίᾱ}}, {surface: εἶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: εἶ}}]
       reverse: |-
         ἆρα Ἀθηναία εἶ
         Ἀθηναία εἶ
@@ -256,7 +256,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Κρίτων Ἀθηναῖός ἐστιν.
-      tokens: [{surface: Κρίτων, lexeme: kriton, feats: {Case: Nom, Number: Sing}, n: 1, readings: {attic: Κρῐ́των}}, {surface: Ἀθηναῖός, lexeme: athenaios, feats: {Case: Nom, Gender: Masc, Number: Sing}, n: 2, head: 1, rel: amod, readings: {attic: Ᾰ̓θηναῖός}}, {surface: ἐστιν, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἐστῐν}}]
+      tokens: [{surface: Κρίτων, lexemes: [{lexeme: kriton, base: true, n: 1}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}, {surface: Ἀθηναῖός, lexemes: [{lexeme: athenaios, base: true, n: 2, head: 1, rel: amod}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: Ᾰ̓θηναῖός}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
       reverse: |-
         Κρίτων Ἀθηναῖός ἐστιν
         ὁ Κρίτων Ἀθηναῖός ἐστι[ν]
@@ -269,7 +269,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἡμεῖς ἑλληνίζομεν.
-      tokens: [{surface: ἡμεῖς, lexeme: hemeis, feats: {Case: 'Nom,Voc', Number: Plur}, readings: {attic: ἡμεῖς}}, {surface: ἑλληνίζομεν, lexeme: hellenizo, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: ἑλληνῐ́ζομεν}}]
+      tokens: [{surface: ἡμεῖς, lexeme: hemeis, feats: {Case: 'Nom,Voc', Number: Plur}, readings: {attic: ἡμεῖς}}, {surface: ἑλληνίζομεν, lexemes: [{lexeme: hellenizo, base: true}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: ἑλληνῐ́ζομεν}}]
       reverse: |-
         ἡμεῖς ἑλληνίζομεν
         ἑλληνίζομεν
@@ -283,7 +283,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὑμεῖς ἑλληνίζετε;
-      tokens: [{surface: ὑμεῖς, lexeme: hymeis, feats: {Case: 'Nom,Voc', Number: Plur}, readings: {attic: ῡ̔μεῖς}}, {surface: ἑλληνίζετε, lexeme: hellenizo, feats: {Mood: Ind, Number: Plur, Person: '2', Tense: Pres, VerbForm: Fin}, readings: {attic: ἑλληνῐ́ζετε}}]
+      tokens: [{surface: ὑμεῖς, lexeme: hymeis, feats: {Case: 'Nom,Voc', Number: Plur}, readings: {attic: ῡ̔μεῖς}}, {surface: ἑλληνίζετε, lexemes: [{lexeme: hellenizo, base: true}, {lexeme: pres}, {lexeme: 2pl}], readings: {attic: ἑλληνῐ́ζετε}}]
       reverse: |-
         ὑμεῖς ἑλληνίζετε
         ἑλληνίζετε
@@ -299,7 +299,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τί λέγεις;
-      tokens: [{surface: τί, lexeme: ti, readings: {attic: τῐ́}}, {surface: λέγεις, lexeme: lego, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}, readings: {attic: λέγεις}}]
+      tokens: [{surface: τί, lexeme: ti, readings: {attic: τῐ́}}, {surface: λέγεις, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: λέγεις}}]
       reverse: |-
         τί λέγεις
         τί σὺ λέγεις
@@ -313,7 +313,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τί λέγετε;
-      tokens: [{surface: τί, lexeme: ti, readings: {attic: τῐ́}}, {surface: λέγετε, lexeme: lego, feats: {Mood: Ind, Number: Plur, Person: '2', Tense: Pres, VerbForm: Fin}, readings: {attic: λέγετε}}]
+      tokens: [{surface: τί, lexeme: ti, readings: {attic: τῐ́}}, {surface: λέγετε, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 2pl}], readings: {attic: λέγετε}}]
       reverse: |-
         τί λέγετε
         τί ὑμεῖς λέγετε
@@ -325,7 +325,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: οἱ Ἀθηναῖοι ἑλληνίζουσιν.
-      tokens: [{surface: οἱ, lexeme: ho, feats: {Case: 'Nom,Voc', Gender: Masc, Number: Plur}, readings: {attic: οἱ}}, {surface: Ἀθηναῖοι, lexeme: athenaios, feats: {Case: 'Nom,Voc', Gender: Masc, Number: Plur}, readings: {attic: Ᾰ̓θηναῖοι}}, {surface: ἑλληνίζουσιν, lexeme: hellenizo, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἑλληνῐ́ζουσῐν}}]
+      tokens: [{surface: οἱ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: οἱ}}, {surface: Ἀθηναῖοι, lexemes: [{lexeme: athenaios, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: Ᾰ̓θηναῖοι}}, {surface: ἑλληνίζουσιν, lexemes: [{lexeme: hellenizo, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: ἑλληνῐ́ζουσῐν}}]
       reverse: |-
         οἱ Ἀθηναῖοι ἑλληνίζουσιν
         ἑλληνίζουσι[ν] οἱ Ἀθηναῖοι
@@ -337,7 +337,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἡμεῖς Ἀθηναῖοί ἐσμεν.
-      tokens: [{surface: ἡμεῖς, lexeme: hemeis, feats: {Case: 'Nom,Voc', Number: Plur}, readings: {attic: ἡμεῖς}}, {surface: Ἀθηναῖοί, lexeme: athenaios, feats: {Case: 'Nom,Voc', Gender: Masc, Number: Plur}, readings: {attic: Ᾰ̓θηναῖοί}}, {surface: ἐσμεν, lexeme: eimi, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: ἐσμεν}}]
+      tokens: [{surface: ἡμεῖς, lexeme: hemeis, feats: {Case: 'Nom,Voc', Number: Plur}, readings: {attic: ἡμεῖς}}, {surface: Ἀθηναῖοί, lexemes: [{lexeme: athenaios, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: Ᾰ̓θηναῖοί}}, {surface: ἐσμεν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: ἐσμεν}}]
       reverse: |-
         ἡμεῖς Ἀθηναῖοί ἐσμεν
         Ἀθηναῖοί ἐσμεν
@@ -352,7 +352,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὑμεῖς Ἕλληνές ἐστε.
-      tokens: [{surface: ὑμεῖς, lexeme: hymeis, feats: {Case: 'Nom,Voc', Number: Plur}, readings: {attic: ῡ̔μεῖς}}, {surface: Ἕλληνές, lexeme: hellen, feats: {Case: 'Nom,Voc', Number: Plur}, readings: {attic: Ἕλληνές}}, {surface: ἐστε, lexeme: eimi, feats: {Mood: Ind, Number: Plur, Person: '2', Tense: Pres, VerbForm: Fin}, readings: {attic: ἐστε}}]
+      tokens: [{surface: ὑμεῖς, lexeme: hymeis, feats: {Case: 'Nom,Voc', Number: Plur}, readings: {attic: ῡ̔μεῖς}}, {surface: Ἕλληνές, lexemes: [{lexeme: hellen, base: true}, {lexeme: nom.pl}], readings: {attic: Ἕλληνές}}, {surface: ἐστε, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 2pl}], readings: {attic: ἐστε}}]
       reverse: |-
         ὑμεῖς Ἕλληνές ἐστε
         Ἕλληνές ἐστε
@@ -365,7 +365,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἡ γλῶττα.
-      tokens: [{surface: ἡ, lexeme: ho, feats: {Case: Nom, Gender: Fem, Number: Sing}, n: 1, head: 2, rel: det, readings: {attic: ἡ}}, {surface: γλῶττα, lexeme: glotta, feats: {Case: Nom, Number: Sing}, n: 2, readings: {attic: γλῶττᾰ}}]
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: γλῶττα, lexemes: [{lexeme: glotta, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: γλῶττᾰ}}]
       reverse: ἡ γλῶττα
   translations:
     en: The (tongue|language).
@@ -374,7 +374,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τί λέγει ὁ παῖς;
-      tokens: [{surface: τί, lexeme: ti, readings: {attic: τῐ́}}, {surface: λέγει, lexeme: lego, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: λέγει}}, {surface: ὁ, lexeme: ho, feats: {Case: Nom, Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det, readings: {attic: ὁ}}, {surface: παῖς, lexeme: pais, feats: {Case: Nom, Gender: Masc, Number: Sing}, n: 4, readings: {attic: παῖς}}]
+      tokens: [{surface: τί, lexeme: ti, readings: {attic: τῐ́}}, {surface: λέγει, lexemes: [{lexeme: lego, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: λέγει}}, {surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: παῖς, lexemes: [{lexeme: pais, base: true, n: 4}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: παῖς}}]
       reverse: |-
         τί λέγει ὁ παῖς
         τί ὁ παῖς λέγει
@@ -385,7 +385,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἀκούω.
-      tokens: [{surface: ἀκούω, lexeme: akouo, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: ᾰ̓κούω}}]
+      tokens: [{surface: ἀκούω, lexemes: [{lexeme: akouo, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ᾰ̓κούω}}]
       reverse: ἀκούω
   translations:
     en: I (hear|am listening|'m listening).
@@ -396,7 +396,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἀκούεις;
-      tokens: [{surface: ἀκούεις, lexeme: akouo, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}, readings: {attic: ᾰ̓κούεις}}]
+      tokens: [{surface: ἀκούεις, lexemes: [{lexeme: akouo, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: ᾰ̓κούεις}}]
       reverse: ἀκούεις
   translations:
     en: (Do you hear|Can you hear|Are you listening)?
@@ -405,7 +405,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἀκούετε, ὦ παῖδες;
-      tokens: [{surface: ἀκούετε, lexeme: akouo, feats: {Mood: Ind, Number: Plur, Person: '2', Tense: Pres, VerbForm: Fin}, readings: {attic: ᾰ̓κούετε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: παῖδες, lexeme: pais, feats: {Case: 'Nom,Voc', Gender: Masc, Number: Plur}, readings: {attic: παῖδες}}]
+      tokens: [{surface: ἀκούετε, lexemes: [{lexeme: akouo, base: true}, {lexeme: pres}, {lexeme: 2pl}], readings: {attic: ᾰ̓κούετε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: παῖδες, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: παῖδες}}]
       reverse: |-
         ἀκούετε ὦ παῖδες
         ἀκούετε παῖδες
@@ -417,7 +417,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: μανθάνω.
-      tokens: [{surface: μανθάνω, lexeme: manthano, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: μᾰνθᾰ́νω}}]
+      tokens: [{surface: μανθάνω, lexemes: [{lexeme: manthano, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: μᾰνθᾰ́νω}}]
       reverse: μανθάνω
   translations:
     en: I (understand|see|am learning).
@@ -428,7 +428,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: μανθάνεις;
-      tokens: [{surface: μανθάνεις, lexeme: manthano, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}, readings: {attic: μᾰνθᾰ́νεις}}]
+      tokens: [{surface: μανθάνεις, lexemes: [{lexeme: manthano, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: μᾰνθᾰ́νεις}}]
       reverse: μανθάνεις
   translations:
     en: (Do you understand|Do you see|Are you learning)?
@@ -437,7 +437,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: οὐ μανθάνω.
-      tokens: [{surface: οὐ, lexeme: ou, readings: {attic: οὐ}}, {surface: μανθάνω, lexeme: manthano, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: μᾰνθᾰ́νω}}]
+      tokens: [{surface: οὐ, lexeme: ou, readings: {attic: οὐ}}, {surface: μανθάνω, lexemes: [{lexeme: manthano, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: μᾰνθᾰ́νω}}]
       reverse: οὐ μανθάνω
   translations:
     en: (I do not|I don't) understand.
@@ -446,7 +446,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: τὴν γλῶτταν μανθάνομεν.
-      tokens: [{surface: τὴν, lexeme: ho, feats: {Case: Acc, Gender: Fem, Number: Sing}, n: 1, head: 2, rel: det, readings: {attic: τὴν}}, {surface: γλῶτταν, lexeme: glotta, feats: {Case: Acc, Number: Sing}, n: 2, readings: {attic: γλῶττᾰν}}, {surface: μανθάνομεν, lexeme: manthano, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: μᾰνθᾰ́νομεν}}]
+      tokens: [{surface: τὴν, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: τὴν}}, {surface: γλῶτταν, lexemes: [{lexeme: glotta, base: true, n: 2}, {lexeme: acc.sg}], readings: {attic: γλῶττᾰν}}, {surface: μανθάνομεν, lexemes: [{lexeme: manthano, base: true}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: μᾰνθᾰ́νομεν}}]
       reverse: |-
         τὴν γλῶτταν μανθάνομεν
         μανθάνομεν τὴν γλῶτταν
@@ -457,7 +457,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: γράφω.
-      tokens: [{surface: γράφω, lexeme: grapho, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, readings: {attic: γρᾰ́φω}}]
+      tokens: [{surface: γράφω, lexemes: [{lexeme: grapho, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: γρᾰ́φω}}]
       reverse: γράφω
   translations:
     en: I (am writing|'m writing|write).
@@ -466,7 +466,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὁ παῖς γράφει.
-      tokens: [{surface: ὁ, lexeme: ho, feats: {Case: Nom, Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det, readings: {attic: ὁ}}, {surface: παῖς, lexeme: pais, feats: {Case: Nom, Gender: Masc, Number: Sing}, n: 2, readings: {attic: παῖς}}, {surface: γράφει, lexeme: grapho, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: γρᾰ́φει}}]
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: παῖς, lexemes: [{lexeme: pais, base: true, n: 2}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: παῖς}}, {surface: γράφει, lexemes: [{lexeme: grapho, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: γρᾰ́φει}}]
       reverse: |-
         ὁ παῖς γράφει
         γράφει ὁ παῖς
@@ -486,7 +486,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: οἰκογενής ἐστιν.
-      tokens: [{surface: οἰκογενής, lexeme: oikogenes, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {attic: οἰκογενής}}, {surface: ἐστιν, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἐστῐν}}]
+      tokens: [{surface: οἰκογενής, lexemes: [{lexeme: oikogenes, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: οἰκογενής}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
       reverse: |-
         οἰκογενής ἐστιν
         οἰκογενής ἐστι
@@ -507,7 +507,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὁ παῖς Ἕλλην ἐστίν.
-      tokens: [{surface: ὁ, lexeme: ho, feats: {Case: Nom, Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det, readings: {attic: ὁ}}, {surface: παῖς, lexeme: pais, feats: {Case: Nom, Gender: Masc, Number: Sing}, n: 2, readings: {attic: παῖς}}, {surface: Ἕλλην, lexeme: hellen, feats: {Case: Nom, Number: Sing}, readings: {attic: Ἕλλην}}, {surface: ἐστίν, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἐστῐ́ν}}]
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: παῖς, lexemes: [{lexeme: pais, base: true, n: 2}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: παῖς}}, {surface: Ἕλλην, lexemes: [{lexeme: hellen, base: true}, {lexeme: nom.sg}], readings: {attic: Ἕλλην}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
       reverse: |-
         ὁ παῖς Ἕλλην ἐστίν
         Ἕλλην ἐστὶ[ν] ὁ παῖς
@@ -532,7 +532,7 @@ stories:
       forms:
         grc-Grek/polytonic:
           text: πάνυ γε. δεῦρο πρόσελθε.
-          tokens: [{surface: πάνυ, lexeme: pany, readings: {attic: πᾰ́νῠ}}, {surface: γε, lexeme: ge, readings: {attic: γε}}, {surface: δεῦρο, lexeme: deuro, readings: {attic: δεῦρο}}, {surface: πρόσελθε, lexeme: proserchomai, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, readings: {attic: πρόσελθε}}]
+          tokens: [{surface: πάνυ, lexeme: pany, readings: {attic: πᾰ́νῠ}}, {surface: γε, lexeme: ge, readings: {attic: γε}}, {surface: δεῦρο, lexeme: deuro, readings: {attic: δεῦρο}}, {surface: πρόσελθε, lexemes: [{lexeme: proserchomai, base: true}, {lexeme: imp.2sg}], readings: {attic: πρόσελθε}}]
       translations:
         en: “Certainly. Come here, you.”
   - line:
@@ -546,7 +546,7 @@ stories:
       forms:
         grc-Grek/polytonic:
           text: Ἕλλην μέν ἐστι καὶ ἑλληνίζει;
-          tokens: [{surface: Ἕλλην, lexeme: hellen, feats: {Case: Nom, Number: Sing}, readings: {attic: Ἕλλην}}, {surface: μέν, lexeme: men, readings: {attic: μέν}}, {surface: ἐστι, lexeme: eimi, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἐστῐ}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: ἑλληνίζει, lexeme: hellenizo, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, readings: {attic: ἑλληνῐ́ζει}}]
+          tokens: [{surface: Ἕλλην, lexemes: [{lexeme: hellen, base: true}, {lexeme: nom.sg}], readings: {attic: Ἕλλην}}, {surface: μέν, lexeme: men, readings: {attic: μέν}}, {surface: ἐστι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ}}, {surface: καὶ, lexeme: kai, readings: {attic: καὶ}}, {surface: ἑλληνίζει, lexemes: [{lexeme: hellenizo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἑλληνῐ́ζει}}]
       translations:
         en: “He is Greek, and speaks Greek?”
   - line:
@@ -555,7 +555,7 @@ stories:
       forms:
         grc-Grek/polytonic:
           text: πάνυ γε σφόδρα, οἰκογενής γε.
-          tokens: [{surface: πάνυ, lexeme: pany, readings: {attic: πᾰ́νῠ}}, {surface: γε, lexeme: ge, readings: {attic: γε}}, {surface: σφόδρα, lexeme: sphodra, readings: {attic: σφόδρᾰ}}, {surface: οἰκογενής, lexeme: oikogenes, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {attic: οἰκογενής}}, {surface: γε, lexeme: ge, readings: {attic: γε}}]
+          tokens: [{surface: πάνυ, lexeme: pany, readings: {attic: πᾰ́νῠ}}, {surface: γε, lexeme: ge, readings: {attic: γε}}, {surface: σφόδρα, lexeme: sphodra, readings: {attic: σφόδρᾰ}}, {surface: οἰκογενής, lexemes: [{lexeme: oikogenes, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: οἰκογενής}}, {surface: γε, lexeme: ge, readings: {attic: γε}}]
       translations:
         en: '“Very much so: he was born in my house.”'
   - choose:

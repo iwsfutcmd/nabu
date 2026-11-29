@@ -116,13 +116,13 @@ export interface LearnerState {
    */
   readonly seen: Readonly<Record<LexemeId, Readonly<Record<FormKey, string>>>>;
   /**
-   * The track the learner last chose (ADR 0161: `track_chosen`, latest by device time), `main` until
+   * The track the learner last chose (ADR 0162: `track_chosen`, latest by device time), `main` until
    * they choose. A setting, not progress: starting the course over keeps it.
    */
   readonly track: string;
 }
 
-/** The main track's id (ADR 0161): the course's own units, which no track lists. */
+/** The main track's id (ADR 0162): the course's own units, which no track lists. */
 export const MAIN_TRACK = "main";
 
 /** How often a correspondence was missed, and when last (an answer's device time). */

@@ -414,7 +414,7 @@ class BundleManifestUnit(BaseModel):
     id: str
     track: Annotated[
         str | None,
-        Field(description="The track the unit is on (ADR 0161); absent: the main track."),
+        Field(description="The track the unit is on (ADR 0162); absent: the main track."),
     ] = None
     file: str
     assets: Annotated[
@@ -811,7 +811,7 @@ class TrackNames1(BaseModel):
 type TrackNames = Annotated[
     dict[LangTag, TrackNames1],
     Field(
-        description="What the app calls a track and what it says of it, by the language it is written in (a BCP 47 tag; ADR 0109, 0161). Course data, never app messages.",
+        description="What the app calls a track and what it says of it, by the language it is written in (a BCP 47 tag; ADR 0109, 0162). Course data, never app messages.",
         min_length=1,
         title="TrackNames",
     ),
@@ -821,7 +821,7 @@ type TrackNames = Annotated[
 type TrackKind = Annotated[
     Literal["closed-first"],
     Field(
-        description="What a track is checked as (ADR 0161). closed-first: its closed phase (the units before its first `phase: vocabulary` unit) teaches the language's closed lexemes, and every one before its vocabulary phase.",
+        description="What a track is checked as (ADR 0162). closed-first: its closed phase (the units before its first `phase: vocabulary` unit) teaches the language's closed lexemes, and every one before its vocabulary phase.",
         title="TrackKind",
     ),
 ]
@@ -830,7 +830,7 @@ type TrackKind = Annotated[
 type UnitPhase = Annotated[
     Literal["vocabulary"],
     Field(
-        description="A unit's phase on a closed-first track (ADR 0161): the units before the first `vocabulary` unit are its closed phase.",
+        description="A unit's phase on a closed-first track (ADR 0162): the units before the first `vocabulary` unit are its closed phase.",
         title="UnitPhase",
     ),
 ]
@@ -1537,7 +1537,7 @@ type UnmarkedAdditionalProperty = Annotated[
 
 class ClosedClasses(BaseModel):
     """
-    Which lexemes are closed-class (ADR 0161): those of these parts of speech, every bound lexeme (`realises`), and those named in `also` (copulas, have, modals, light verbs, pronominal adverbs: the owner's choice per language), less those in `except`. A closed-first track teaches them before its vocabulary phase.
+    Which lexemes are closed-class (ADR 0162): those of these parts of speech, every bound lexeme (`realises`), and those named in `also` (copulas, have, modals, light verbs, pronominal adverbs: the owner's choice per language), less those in `except`. A closed-first track teaches them before its vocabulary phase.
     """
 
     model_config = ConfigDict(
@@ -2734,6 +2734,19 @@ type SpelledAdditionalProperty1 = Annotated[
 ]
 
 
+class BaseForm(BaseModel):
+    """
+    Of its token's base lexeme (ADR 0158), on either side of it: its lexical form ends so (`ends`), or in what this pattern matches (`endsIn`), as a realisation rule's `when` reads a lexeme's form (whole, or up to its first boundary), whatever stem a rule's `strip` or a listed form makes of it, and with blocking off too: a lemma's ending is no class to pass over (grc's middle endings after a verb cited in -ομαι, a second-declension ending after a noun cited in -ος).
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    ends: Annotated[str | None, Field(min_length=1)] = None
+    endsIn: Annotated[str | None, Field(min_length=1)] = None
+
+
 type SpelledAdditionalProperty2Item = Annotated[str, Field(min_length=1)]
 
 
@@ -2744,7 +2757,7 @@ type SpelledAdditionalProperty2 = Annotated[
 
 class Allomorph(BaseModel):
     """
-    One form of a lexeme by context. With no condition it is the one used elsewhere, or one whose condition no one has stated yet. It has `form`, or the spellings pinned until its language has a lexical-form notation; or it is `none`.
+    One form of a lexeme by context (`after`, `before`, `base`). With no condition it is the one used elsewhere, or one whose condition no one has stated yet. It has `form`, or the spellings pinned until its language has a lexical-form notation; or it is `none`.
     """
 
     model_config = ConfigDict(
@@ -2767,6 +2780,13 @@ class Allomorph(BaseModel):
     ] = None
     after: Annotated[Condition | None, Field(description="What it stands after.")] = None
     before: Annotated[Condition | None, Field(description="What it stands before.")] = None
+    base: Annotated[
+        BaseForm | None,
+        Field(
+            description="Of its token's base lexeme (ADR 0158), on either side of it: its lexical form ends so (`ends`), or in what this pattern matches (`endsIn`), as a realisation rule's `when` reads a lexeme's form (whole, or up to its first boundary), whatever stem a rule's `strip` or a listed form makes of it, and with blocking off too: a lemma's ending is no class to pass over (grc's middle endings after a verb cited in -ομαι, a second-declension ending after a noun cited in -ος).",
+            title="BaseForm",
+        ),
+    ] = None
     free: Annotated[
         bool | None,
         Field(
@@ -3530,7 +3550,7 @@ class Stress(BaseModel):
 
 class FormCondition(BaseModel):
     """
-    A form a token may stand in: its base lexeme's part of speech (any, where none is given) and feature values it has there, chosen on the token or its lexeme's own. Every feature named must have one of the values given (several, separated by commas: any of them). The perfect of a Hebrew verb: {feats: {Aspect: Perf, VerbForm: Fin}}; a feminine noun or adjective: {pos: [NOUN, ADJ], feats: {Gender: Fem}}.
+    A form a token may stand in: its base lexeme's part of speech (any, where none is given) and feature values it has there, chosen on the token or its lexeme's own. Every feature named must have one of the values given (several, separated by commas: any of them). Every feature `lacks` names must have no value. The perfect of a Hebrew verb, not the wayyiqtol (perfective too, and past): {feats: {Aspect: Perf, VerbForm: Fin}, lacks: [Tense]}; a feminine noun or adjective: {pos: [NOUN, ADJ], feats: {Gender: Fem}}.
     """
 
     model_config = ConfigDict(
@@ -3539,6 +3559,9 @@ class FormCondition(BaseModel):
     )
     pos: Annotated[list[PartOfSpeech] | None, Field(min_length=1)] = None
     feats: UdFeatures | None = None
+    lacks: Annotated[
+        list[str] | None, Field(description="Features the form has no value for.", min_length=1)
+    ] = None
 
 
 class Bound(BaseModel):
@@ -3784,6 +3807,19 @@ class SignOff(BaseModel):
 type TokenKind = Annotated[
     Literal["lexical", "punct", "space", "number", "symbol"], Field(title="TokenKind")
 ]
+
+
+class Quote(BaseModel):
+    """
+    A token of the language taught that a text in another language quotes (ADR 0161): a form's name or a note in English citing Persian (was (بود-): we). The course orthography it is written in, and its tag: <T> sets each run of tokens quoting alike apart, isolated, in that orthography's face and direction. The compiler marks every word of the text in another script than the text's, the punctuation and spaces between two of them, and a hyphen joined to one (a cited stem or ending).
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    lang: ScriptedLangTag
+    orthography: OrthographyId
 
 
 class WrittenLexeme(BaseModel):
@@ -4256,7 +4292,7 @@ class BundleTag3(BaseModel):
 
 class BundleTrack(BaseModel):
     """
-    A track (ADR 0161): its id, kind and names, and its units' ids in path order.
+    A track (ADR 0162): its id, kind and names, and its units' ids in path order.
     """
 
     model_config = ConfigDict(
@@ -5238,7 +5274,7 @@ class SentenceReported(BaseModel):
 
 class TrackChosen(BaseModel):
     """
-    The learner chose a track of a course (ADR 0161): the course's path follows it from then on. Nothing else changes: memories, nodes done and mistakes stay. The latest by device time, then id, holds.
+    The learner chose a track of a course (ADR 0162): the course's path follows it from then on. Nothing else changes: memories, nodes done and mistakes stay. The latest by device time, then id, holds.
     """
 
     model_config = ConfigDict(
@@ -6316,6 +6352,7 @@ class TokenModel(BaseModel):
             min_length=1,
         ),
     ] = None
+    quote: Quote | None = None
 
 
 class AliasTable(BaseModel):
@@ -6360,9 +6397,9 @@ class BundleManifest(BaseModel):
         frozen=True,
     )
     formatVersion: Annotated[
-        Literal[7],
+        Literal[8],
         Field(
-            description="7: 6 with the course's tracks (ADR 0161: the manifest's `tracks`, a unit's `track` and `phase`). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated."
+            description="8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated."
         ),
     ]
     id: Annotated[
@@ -6439,13 +6476,13 @@ class BundleManifest(BaseModel):
     units: Annotated[
         list[BundleManifestUnit],
         Field(
-            description="Every track's units, the main track's first, each track's in its path order (ADR 0161: a unit's `track`). Each is a download unit for offline use (gameplan §16 Phase 10): its JSON is part of the course, which every device keeps, and `assets` are the media (audio and images) its items use, downloaded per unit."
+            description="Every track's units, the main track's first, each track's in its path order (ADR 0162: a unit's `track`). Each is a download unit for offline use (gameplan §16 Phase 10): its JSON is part of the course, which every device keeps, and `assets` are the media (audio and images) its items use, downloaded per unit."
         ),
     ]
     tracks: Annotated[
         list[BundleTrack] | None,
         Field(
-            description="The course's other tracks (ADR 0161), in the course source's order; absent where it has none. The main track (`main`) is the units with no `track`."
+            description="The course's other tracks (ADR 0162), in the course source's order; absent where it has none. The main track (`main`) is the units with no `track`."
         ),
     ] = None
     licenses: Annotated[
@@ -7361,7 +7398,7 @@ class LanguageDeclaration(BaseModel):
     closed: Annotated[
         ClosedClasses | None,
         Field(
-            description="Which lexemes are closed-class (ADR 0161): those of these parts of speech, every bound lexeme (`realises`), and those named in `also` (copulas, have, modals, light verbs, pronominal adverbs: the owner's choice per language), less those in `except`. A closed-first track teaches them before its vocabulary phase.",
+            description="Which lexemes are closed-class (ADR 0162): those of these parts of speech, every bound lexeme (`realises`), and those named in `also` (copulas, have, modals, light verbs, pronominal adverbs: the owner's choice per language), less those in `except`. A closed-first track teaches them before its vocabulary phase.",
             title="ClosedClasses",
         ),
     ] = None
@@ -7706,7 +7743,7 @@ class BundleUnit(BaseModel):
     cefr: str | None = None
     track: Annotated[
         str | None,
-        Field(description="The track the unit is on (ADR 0161); absent: the main track."),
+        Field(description="The track the unit is on (ADR 0162); absent: the main track."),
     ] = None
     phase: UnitPhase | None = None
     title: dict[str, TaggedText] | None = None
@@ -7719,7 +7756,7 @@ class BundleUnit(BaseModel):
 
 class TrackSource(BaseModel):
     """
-    A track (ADR 0161): its id (never `main`, the main track's), what it is checked as, its names, and its units in path order.
+    A track (ADR 0162): its id (never `main`, the main track's), what it is checked as, its names, and its units in path order.
     """
 
     model_config = ConfigDict(
@@ -7805,7 +7842,7 @@ class CourseSource(BaseModel):
     tracks: Annotated[
         list[TrackSource] | None,
         Field(
-            description="Other paths through the course (ADR 0161), each of units of its own, in its order. Every unit is on one track: the main track's are `units`. The tracks share the course's lexicon, profiles, voices and audio, and the learner's state.",
+            description="Other paths through the course (ADR 0162), each of units of its own, in its order. Every unit is on one track: the main track's are `units`. The tracks share the course's lexicon, profiles, voices and audio, and the learner's state.",
             min_length=1,
         ),
     ] = None

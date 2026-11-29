@@ -1,5 +1,5 @@
 /**
- * The course on the learner's track (ADR 0161): one object per load and track, a node's own track for
+ * The course on the learner's track (ADR 0162): one object per load and track, a node's own track for
  * a session of another, and the choice logged as an event the API's schema takes.
  */
 import { readFileSync } from "node:fs";

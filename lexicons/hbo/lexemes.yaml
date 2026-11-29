@@ -92,7 +92,7 @@ lexemes:
   - {feats: {Aspect: Perf, Gender: Masc, Mood: Ind, Number: Sing, Person: '2', VerbForm: Fin}, form: אָכַלְתָּ, status: pinned, free: true}
   - {feats: {Aspect: Perf, Gender: Masc, Mood: Ind, Number: Sing, Person: '2', VerbForm: Fin}, form: אָכָלְתָּ, status: pinned, free: true}
   - {feats: {Gender: Masc, Number: Sing, VerbForm: Part, Voice: Pass}, form: אֻכָּל, status: pinned}
-  - {feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}, form: וָאֹכֵל, status: pinned}
+  - {feats: {Aspect: Perf, Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}, form: וָאֹכֵל, status: pinned}
   - {feats: {VerbForm: Inf}, form: אֱכֹל, status: pinned, free: true}
   - {feats: {VerbForm: Inf}, form: אֲכָל, status: pinned, free: true}
 - id: lexeme:al
@@ -291,8 +291,8 @@ lexemes:
   form: {radicals: [ב, כ, ה], form: qal, source: course}
   spelled: {hbo-Hebr/tiberian: [בָּכָה]}
   forms:
-  - {feats: {Gender: Fem, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַתֵּבְךּ, status: pinned}
-  - {feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַיֵּבְךּ, status: pinned}
+  - {feats: {Aspect: Perf, Gender: Fem, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַתֵּבְךּ, status: pinned}
+  - {feats: {Aspect: Perf, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַיֵּבְךּ, status: pinned}
 - id: lexeme:banah
   pos: VERB
   gloss: {en: to build}
@@ -805,13 +805,13 @@ lexemes:
   - {feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Sing, Person: '2', VerbForm: Fin}, form: תֵלֵך, status: listed, statement: {author: 'llm:claude@hbo-rules-1', status: draft}}
   - {feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '1', VerbForm: Fin}, form: אֵלֵך, status: listed, statement: {author: 'llm:claude@hbo-rules-1', status: draft}}
   - {feats: {Gender: Fem, Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, form: לְכִי, status: listed, statement: {author: 'llm:claude@hbo-rules-1', status: draft}}
-  - {feats: {Gender: Fem, Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}, form: וַתֵּלַכְנָה, status: listed, statement: {author: 'llm:claude@hbo-rules-1', status: draft}}
+  - {feats: {Aspect: Perf, Gender: Fem, Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}, form: וַתֵּלַכְנָה, status: listed, statement: {author: 'llm:claude@hbo-rules-1', status: draft}}
   - {feats: {Gender: Masc, Mood: Imp, Number: Plur, Person: '2', VerbForm: Fin}, form: לְכוּ, status: listed, statement: {author: 'llm:claude@hbo-rules-1', status: draft}}
   - {feats: {Gender: Masc, Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, form: לֶך, status: listed, statement: {author: 'llm:claude@hbo-rules-1', status: draft}, free: true}
   - {feats: {Gender: Masc, Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, form: לֵך, status: listed, statement: {author: 'llm:claude@hbo-rules-1', status: draft}, free: true}
   - {feats: {Gender: Masc, Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, form: לְכָה, status: listed, statement: {author: 'llm:claude@hbo-rules-1', status: draft}, free: true}
-  - {feats: {Gender: Masc, Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}, form: וַיֵּלְכוּ, status: listed, statement: {author: 'llm:claude@hbo-rules-1', status: draft}}
-  - {feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַיֵּלֶך, status: listed, statement: {author: 'llm:claude@hbo-rules-1', status: draft}}
+  - {feats: {Aspect: Perf, Gender: Masc, Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}, form: וַיֵּלְכוּ, status: listed, statement: {author: 'llm:claude@hbo-rules-1', status: draft}}
+  - {feats: {Aspect: Perf, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַיֵּלֶך, status: listed, statement: {author: 'llm:claude@hbo-rules-1', status: draft}}
   - {feats: {VerbForm: Inf}, form: לֶכְתְּ, before: {startsIn: "ך\u05B8"}, status: listed, statement: {author: 'llm:claude@hbo-rules-1', status: draft}}
 - id: lexeme:halom
   pos: ADV
@@ -848,7 +848,7 @@ lexemes:
   form: {radicals: [ה, ר, ג], form: qal, vowels: {perf: a, impf: o}, source: course}
   spelled: {hbo-Hebr/tiberian: [הָרַג]}
   forms:
-  - {feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַיַּהַרְגֵ, before: {startsIn: "ـ"}, status: pinned}
+  - {feats: {Aspect: Perf, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַיַּהַרְגֵ, before: {startsIn: "ـ"}, status: pinned}
 - id: lexeme:hasar
   pos: VERB
   gloss: {en: 'to lack, be in want'}
@@ -877,7 +877,7 @@ lexemes:
   forms:
   - {feats: {Aspect: Imp, Mood: Jus, VerbForm: Fin}, spelled: {hbo-Hebr/tiberian: [יְהִי]}, status: pinned}
   - {feats: {Aspect: Imp, Mood: Jus, VerbForm: Fin}, form: יְהִי, status: pinned}
-  - {feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַיְהִי, status: pinned}
+  - {feats: {Aspect: Perf, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַיְהִי, status: pinned}
 - id: lexeme:heelah
   pos: VERB
   gloss: {en: to offer up; to bring up (hiphil of עָלָה)}
@@ -1051,8 +1051,8 @@ lexemes:
   form: {radicals: [שׁ, ק, ה], form: hiphil, source: course}
   spelled: {hbo-Hebr/tiberian: [הִשְׁקָה]}
   forms:
-  - {feats: {Gender: Fem, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, spelled: {hbo-Hebr/tiberian: [וַתַּשְׁקֵ]}, status: pinned}
-  - {feats: {Gender: Fem, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַתַּשְׁקֵ, before: {startsIn: "ـ"}, status: pinned}
+  - {feats: {Aspect: Perf, Gender: Fem, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, spelled: {hbo-Hebr/tiberian: [וַתַּשְׁקֵ]}, status: pinned}
+  - {feats: {Aspect: Perf, Gender: Fem, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַתַּשְׁקֵ, before: {startsIn: "ـ"}, status: pinned}
 - id: lexeme:histir
   pos: VERB
   gloss: {en: to hide (hiphil)}
@@ -1074,7 +1074,7 @@ lexemes:
   form: {radicals: [י, צ, ב], form: hithpael, source: course}
   spelled: {hbo-Hebr/tiberian: [הִתְיַצֵּב]}
   forms:
-  - {feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַיִּתְיַצַּב, status: pinned}
+  - {feats: {Aspect: Perf, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַיִּתְיַצַּב, status: pinned}
 - id: lexeme:horid
   pos: VERB
   gloss: {en: 'to lower, bring down (hiphil of יָרַד)'}
@@ -1449,7 +1449,7 @@ lexemes:
   form: {radicals: [מ, צ, א], form: qal, vowels: {perf: aa, impf: a}, source: course}
   spelled: {hbo-Hebr/tiberian: [מָצָא]}
   forms:
-  - {feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַיִּמְצָאֵ, before: {startsIn: "ـ"}, status: pinned}
+  - {feats: {Aspect: Perf, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַיִּמְצָאֵ, before: {startsIn: "ـ"}, status: pinned}
 - id: lexeme:mawet
   pos: NOUN
   feats: {Gender: Masc}
@@ -1690,9 +1690,9 @@ lexemes:
   form: {radicals: [נ, ת, נ], form: qal, vowels: {perf: a, impf: ee}, source: course}
   spelled: {hbo-Hebr/tiberian: [נָתַן]}
   forms:
-  - {feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Fut, VerbForm: Fin}, spelled: {hbo-Hebr/tiberian: [נָתַן]}, status: pinned}
-  - {feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Fut, VerbForm: Fin}, form: וְנָתַנ, status: pinned, free: true}
-  - {feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Fut, VerbForm: Fin}, form: נָתַן, status: pinned, free: true}
+  - {feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Fut, VerbForm: Fin}, spelled: {hbo-Hebr/tiberian: [נָתַן]}, status: pinned}
+  - {feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Fut, VerbForm: Fin}, form: וְנָתַנ, status: pinned, free: true}
+  - {feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Fut, VerbForm: Fin}, form: נָתַן, status: pinned, free: true}
 - id: lexeme:nefesh
   pos: NOUN
   feats: {Gender: Fem}
@@ -1824,63 +1824,63 @@ lexemes:
   - {feats: {Number: Plur}, form: פְלִשְׁתִּים, status: pinned}
 - id: lexeme:perf-1cp
   realises: {Person: '1', Number: Plur}
-  'on': {at: after, has: {Aspect: Perf}, or: [{has: {Tense: Fut}}]}  # the perfect (qatal) or its converted form (weqatal)
+  'on': {at: after, has: {Aspect: Perf}, lacks: [Tense], or: [{has: {Tense: Fut}}]}  # the perfect (qatal), never the wayyiqtol (perfective, past), or its converted form (weqatal)
   selects: [perf-c, perf]
   gloss: {en: '-nû: we (the perfect)'}
   allomorphs:
   - {form: "נו\u05BC"}
 - id: lexeme:perf-1cs
   realises: {Person: '1', Number: Sing}
-  'on': {at: after, has: {Aspect: Perf}, or: [{has: {Tense: Fut}}]}  # the perfect (qatal) or its converted form (weqatal)
+  'on': {at: after, has: {Aspect: Perf}, lacks: [Tense], or: [{has: {Tense: Fut}}]}  # the perfect (qatal), never the wayyiqtol (perfective, past), or its converted form (weqatal)
   selects: [perf-c, perf]
   gloss: {en: '-tî: I (the perfect)'}
   allomorphs:
   - {form: "ת\u05B4י"}
 - id: lexeme:perf-2fp
   realises: {Person: '2', Gender: Fem, Number: Plur}
-  'on': {at: after, has: {Aspect: Perf}, or: [{has: {Tense: Fut}}]}  # the perfect (qatal) or its converted form (weqatal)
+  'on': {at: after, has: {Aspect: Perf}, lacks: [Tense], or: [{has: {Tense: Fut}}]}  # the perfect (qatal), never the wayyiqtol (perfective, past), or its converted form (weqatal)
   selects: [perf-h, perf-c, perf]
   gloss: {en: '-ten: you, several women (the perfect)'}
   allomorphs:
   - {form: "ת\u05B6ן"}
 - id: lexeme:perf-2fs
   realises: {Person: '2', Gender: Fem, Number: Sing}
-  'on': {at: after, has: {Aspect: Perf}, or: [{has: {Tense: Fut}}]}  # the perfect (qatal) or its converted form (weqatal)
+  'on': {at: after, has: {Aspect: Perf}, lacks: [Tense], or: [{has: {Tense: Fut}}]}  # the perfect (qatal), never the wayyiqtol (perfective, past), or its converted form (weqatal)
   selects: [perf-c, perf]
   gloss: {en: '-t: you, a woman (the perfect)'}
   allomorphs:
   - {form: "ת"}
 - id: lexeme:perf-2mp
   realises: {Person: '2', Gender: Masc, Number: Plur}
-  'on': {at: after, has: {Aspect: Perf}, or: [{has: {Tense: Fut}}]}  # the perfect (qatal) or its converted form (weqatal)
+  'on': {at: after, has: {Aspect: Perf}, lacks: [Tense], or: [{has: {Tense: Fut}}]}  # the perfect (qatal), never the wayyiqtol (perfective, past), or its converted form (weqatal)
   selects: [perf-h, perf-c, perf]
   gloss: {en: '-tem: you, several (the perfect)'}
   allomorphs:
   - {form: "ת\u05B6ם"}
 - id: lexeme:perf-2ms
   realises: {Person: '2', Gender: Masc, Number: Sing}
-  'on': {at: after, has: {Aspect: Perf}, or: [{has: {Tense: Fut}}]}  # the perfect (qatal) or its converted form (weqatal)
+  'on': {at: after, has: {Aspect: Perf}, lacks: [Tense], or: [{has: {Tense: Fut}}]}  # the perfect (qatal), never the wayyiqtol (perfective, past), or its converted form (weqatal)
   selects: [perf-c, perf]
   gloss: {en: '-tā: you, a man (the perfect)'}
   allomorphs:
   - {form: "ת\u05B8"}
 - id: lexeme:perf-3cp
   realises: {Person: '3', Number: Plur}
-  'on': {at: after, has: {Aspect: Perf}, or: [{has: {Tense: Fut}}]}  # the perfect (qatal) or its converted form (weqatal)
+  'on': {at: after, has: {Aspect: Perf}, lacks: [Tense], or: [{has: {Tense: Fut}}]}  # the perfect (qatal), never the wayyiqtol (perfective, past), or its converted form (weqatal)
   selects: [perf-v, perf]
   gloss: {en: '-û: they (the perfect)'}
   allomorphs:
   - {form: "ـו\u05BC"}
 - id: lexeme:perf-3fs
   realises: {Person: '3', Gender: Fem, Number: Sing}
-  'on': {at: after, has: {Aspect: Perf}, or: [{has: {Tense: Fut}}]}  # the perfect (qatal) or its converted form (weqatal)
+  'on': {at: after, has: {Aspect: Perf}, lacks: [Tense], or: [{has: {Tense: Fut}}]}  # the perfect (qatal), never the wayyiqtol (perfective, past), or its converted form (weqatal)
   selects: [perf-3fs, perf-v, perf]
   gloss: {en: '-â: she (the perfect)'}
   allomorphs:
   - {form: "ـ\u05B8ה"}
 - id: lexeme:perf-3ms
   realises: {Person: '3', Gender: Masc, Number: Sing}
-  'on': {at: after, has: {Aspect: Perf}, or: [{has: {Tense: Fut}}]}  # the perfect (qatal) or its converted form (weqatal)
+  'on': {at: after, has: {Aspect: Perf}, lacks: [Tense], or: [{has: {Tense: Fut}}]}  # the perfect (qatal), never the wayyiqtol (perfective, past), or its converted form (weqatal)
   selects: perf
   gloss: {en: 'he (the perfect): the stem alone, a zero'}
   allomorphs:
@@ -1958,7 +1958,7 @@ lexemes:
   forms:
   - {feats: {Aspect: Imp, Mood: Opt, VerbForm: Fin}, spelled: {hbo-Hebr/tiberian: [אֶרְאֶה]}, status: pinned}
   - {feats: {Aspect: Imp, Mood: Opt, VerbForm: Fin}, form: אֶרְאֶה, status: pinned}
-  - {feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַיַּרְא, status: pinned}
+  - {feats: {Aspect: Perf, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַיַּרְא, status: pinned}
 - id: lexeme:raah.evil
   pos: NOUN
   chooses: [Gender]
@@ -2195,7 +2195,7 @@ lexemes:
   form: {radicals: [שׁ, א, ל], form: qal, vowels: {perf: a, impf: a}, source: course}
   spelled: {hbo-Hebr/tiberian: [שָׁאַל]}
   forms:
-  - {feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַיִּשְׁאָלֵ, before: {startsIn: "ـ"}, status: pinned}
+  - {feats: {Aspect: Perf, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַיִּשְׁאָלֵ, before: {startsIn: "ـ"}, status: pinned}
 - id: lexeme:shaav
   pos: VERB
   gloss: {en: to draw (water)}
@@ -2210,8 +2210,8 @@ lexemes:
   spelled: {hbo-Hebr/tiberian: [שָׁכַב]}
   forms:
   - {feats: {Gender: Masc, Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, form: שְׁכָב, status: pinned}
-  - {feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַיִּשְׁכַּב, status: pinned, free: true}
-  - {feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַיִּשְׁכָּב, status: pinned, free: true}
+  - {feats: {Aspect: Perf, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַיִּשְׁכַּב, status: pinned, free: true}
+  - {feats: {Aspect: Perf, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַיִּשְׁכָּב, status: pinned, free: true}
   - {feats: {VerbForm: Inf}, form: שָׁכְבְּ, before: {startsIn: "ך\u05B8"}, status: pinned}
 - id: lexeme:shalach
   pos: VERB
@@ -2220,7 +2220,7 @@ lexemes:
   spelled: {hbo-Hebr/tiberian: [שָׁלַח]}
   forms:
   - {feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '1', VerbForm: Fin}, form: אֶשְׁלָחֲ, before: {startsIn: "ך\u05B8"}, status: pinned}
-  - {feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַיִּשְׁלָחֵ, before: {startsIn: "ـ"}, status: pinned}
+  - {feats: {Aspect: Perf, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַיִּשְׁלָחֵ, before: {startsIn: "ـ"}, status: pinned}
 - id: lexeme:shalom
   pos: NOUN
   gloss: {en: 'peace; welfare, well-being'}
@@ -2316,8 +2316,8 @@ lexemes:
   form: {radicals: [שׁ, נ, נ], form: piel, vowels: {perf: ee}, source: course}
   spelled: {hbo-Hebr/tiberian: [שִׁנֵּן]}
   forms:
-  - {feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '2', Tense: Fut, VerbForm: Fin}, spelled: {hbo-Hebr/tiberian: [וְשִׁנַּנְתָּ]}, status: pinned}
-  - {feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '2', Tense: Fut, VerbForm: Fin}, form: וְשִׁנַּנְתָּ, before: {startsIn: "ם"}, status: pinned}
+  - {feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Sing, Person: '2', Tense: Fut, VerbForm: Fin}, spelled: {hbo-Hebr/tiberian: [וְשִׁנַּנְתָּ]}, status: pinned}
+  - {feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Sing, Person: '2', Tense: Fut, VerbForm: Fin}, form: וְשִׁנַּנְתָּ, before: {startsIn: "ם"}, status: pinned}
 - id: lexeme:shmuel
   pos: PROPN
   gloss: {en: Samuel}
@@ -2461,10 +2461,10 @@ lexemes:
   form: צֹאן
   spelled: {hbo-Hebr/tiberian: [צֹאן]}
 - id: lexeme:wayyiqtol
-  realises: {Tense: Past, Mood: Ind, VerbForm: Fin}
+  realises: {Aspect: Perf, Tense: Past, Mood: Ind, VerbForm: Fin}
   'on': {at: before, needs: [Person], lacks: [VerbForm]}
   gloss: {en: 'wa-: and … did, the narrative past (wayyiqtol)'}
-  notes: {en: 'JM § 47, pp. 128-130: the vav before the prefix, which it doubles (rule:hbo-wayyiqtol), and the short form of the imperfect.'}
+  notes: {en: 'JM § 47, pp. 128-130: the vav before the prefix, which it doubles (rule:hbo-wayyiqtol), and the short form of the imperfect. It has the values of the perfect (qatal), past and a single action (JM § 117a, § 118, p. 367), so it brings the perfective aspect with the past.'}
   allomorphs:
   - {form: "ו\u05B7"}
 - id: lexeme:we
@@ -2475,11 +2475,11 @@ lexemes:
   form: וְ
   spelled: {hbo-Hebr/tiberian: [וְ]}
 - id: lexeme:weqatal
-  realises: {Tense: Fut, Mood: Ind, VerbForm: Fin}
+  realises: {Aspect: Imp, Tense: Fut, Mood: Ind, VerbForm: Fin}
   'on': {at: before, pos: [VERB], lacks: [Person, VerbForm]}
   requires: [Person, Number]
   gloss: {en: 'wə-: and (then) … shall, the converted perfect (weqatal)'}
-  notes: {en: 'JM § 43, p. 119: the vav before the perfect; its endings say who. וּ, וִ as וְ is (rule:hbo-conjunction).'}
+  notes: {en: 'JM § 43, p. 119: the vav before the perfect; its endings say who. וּ, וִ as וְ is (rule:hbo-conjunction). It has the values of the imperfect (yiqtol), the future and what is repeated (JM § 117a, § 119), so it brings the imperfective aspect with the future.'}
   allomorphs:
   - {form: "ו\u05B0"}
 - id: lexeme:yaaqov
@@ -2555,11 +2555,11 @@ lexemes:
   - {feats: {Aspect: Imp, Mood: Jus, VerbForm: Fin}, spelled: {hbo-Hebr/tiberian: [תִּירָא]}, status: pinned}
   - {feats: {Aspect: Imp, Mood: Jus, VerbForm: Fin}, spelled: {hbo-Hebr/tiberian: [תִּירָאוּ]}, status: pinned}
   - {feats: {Aspect: Imp, Mood: Jus, VerbForm: Fin}, spelled: {hbo-Hebr/tiberian: [תִּירְאִי]}, status: pinned}
-  - {feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}, spelled: {hbo-Hebr/tiberian: [וָאִירָא]}, status: pinned}
+  - {feats: {Aspect: Perf, Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}, spelled: {hbo-Hebr/tiberian: [וָאִירָא]}, status: pinned}
   - {feats: {Aspect: Imp, Mood: Jus, VerbForm: Fin}, form: תִירָא, status: pinned, free: true}
   - {feats: {Aspect: Imp, Mood: Jus, VerbForm: Fin}, form: תִירְאִי, status: pinned, free: true}
   - {feats: {Aspect: Imp, Mood: Jus, VerbForm: Fin}, form: תִירָאוּ, status: pinned, free: true}
-  - {feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}, form: וָאִירָא, status: pinned}
+  - {feats: {Aspect: Perf, Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}, form: וָאִירָא, status: pinned}
 - id: lexeme:yashav
   pos: VERB
   gloss: {en: 'to sit; to dwell, live'}

@@ -83,7 +83,7 @@ export type Facet = "recognize" | "produce" | "listen" | "speak" | "read-script"
  */
 export type CreditId = string;
 /**
- * What a track is checked as (ADR 0161). closed-first: its closed phase (the units before its first `phase: vocabulary` unit) teaches the language's closed lexemes, and every one before its vocabulary phase.
+ * What a track is checked as (ADR 0162). closed-first: its closed phase (the units before its first `phase: vocabulary` unit) teaches the language's closed lexemes, and every one before its vocabulary phase.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "TrackKind".
@@ -160,7 +160,7 @@ export type RuleId = string;
  */
 export type BundleCell = string;
 /**
- * A unit's phase on a closed-first track (ADR 0161): the units before the first `vocabulary` unit are its closed phase.
+ * A unit's phase on a closed-first track (ADR 0162): the units before the first `vocabulary` unit are its closed phase.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "UnitPhase".
@@ -1122,6 +1122,7 @@ export interface NabuSchemaIndex {
   readonly TaggedText: TaggedText;
   readonly TokenKind: TokenKind;
   readonly Token: Token;
+  readonly Quote: Quote;
   readonly WrittenLexeme: WrittenLexeme;
   readonly RubySegment: RubySegment;
 }
@@ -1254,6 +1255,7 @@ export interface Token {
    * @minItems 1
    */
   readonly lexemes?: readonly WrittenLexeme[];
+  readonly quote?: Quote;
 }
 /**
  * One lexeme a token writes, as a bundle has it: a course source's token lexeme, with its full id.
@@ -1290,6 +1292,16 @@ export interface WrittenLexeme {
    * @minItems 1
    */
   readonly merged?: readonly LexemeId[];
+}
+/**
+ * A token of the language taught that a text in another language quotes (ADR 0161): a form's name or a note in English citing Persian (was (بود-): we). The course orthography it is written in, and its tag: <T> sets each run of tokens quoting alike apart, isolated, in that orthography's face and direction. The compiler marks every word of the text in another script than the text's, the punctuation and spaces between two of them, and a hyphen joined to one (a cited stem or ending).
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "Quote".
+ */
+export interface Quote {
+  readonly lang: ScriptedLangTag;
+  readonly orthography: OrthographyId;
 }
 /**
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
@@ -1771,9 +1783,9 @@ export interface AudioVerdict {
  */
 export interface BundleManifest {
   /**
-   * 7: 6 with the course's tracks (ADR 0161: the manifest's `tracks`, a unit's `track` and `phase`). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.
+   * 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.
    */
-  readonly formatVersion: 7;
+  readonly formatVersion: 8;
   /**
    * sha256 of the manifest without this field.
    */
@@ -1826,11 +1838,11 @@ export interface BundleManifest {
     readonly [k: string]: string;
   };
   /**
-   * Every track's units, the main track's first, each track's in its path order (ADR 0161: a unit's `track`). Each is a download unit for offline use (gameplan §16 Phase 10): its JSON is part of the course, which every device keeps, and `assets` are the media (audio and images) its items use, downloaded per unit.
+   * Every track's units, the main track's first, each track's in its path order (ADR 0162: a unit's `track`). Each is a download unit for offline use (gameplan §16 Phase 10): its JSON is part of the course, which every device keeps, and `assets` are the media (audio and images) its items use, downloaded per unit.
    */
   readonly units: readonly BundleManifestUnit[];
   /**
-   * The course's other tracks (ADR 0161), in the course source's order; absent where it has none. The main track (`main`) is the units with no `track`.
+   * The course's other tracks (ADR 0162), in the course source's order; absent where it has none. The main track (`main`) is the units with no `track`.
    */
   readonly tracks?: readonly BundleTrack[];
   /**
@@ -1927,7 +1939,7 @@ export interface BundleFile {
 export interface BundleManifestUnit {
   readonly id: string;
   /**
-   * The track the unit is on (ADR 0161); absent: the main track.
+   * The track the unit is on (ADR 0162); absent: the main track.
    */
   readonly track?: string;
   readonly file: string;
@@ -1937,7 +1949,7 @@ export interface BundleManifestUnit {
   readonly assets: readonly string[];
 }
 /**
- * A track (ADR 0161): its id, kind and names, and its units' ids in path order.
+ * A track (ADR 0162): its id, kind and names, and its units' ids in path order.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "BundleTrack".
@@ -1952,7 +1964,7 @@ export interface BundleTrack {
   readonly units: readonly string[];
 }
 /**
- * What the app calls a track and what it says of it, by the language it is written in (a BCP 47 tag; ADR 0109, 0161). Course data, never app messages.
+ * What the app calls a track and what it says of it, by the language it is written in (a BCP 47 tag; ADR 0109, 0162). Course data, never app messages.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "TrackNames".
@@ -2175,7 +2187,7 @@ export interface BundleUnit {
   readonly id: string;
   readonly cefr?: string;
   /**
-   * The track the unit is on (ADR 0161); absent: the main track.
+   * The track the unit is on (ADR 0162); absent: the main track.
    */
   readonly track?: string;
   readonly phase?: UnitPhase;
@@ -2631,7 +2643,7 @@ export interface CourseSource {
    */
   readonly units: readonly (string | UnitSource)[];
   /**
-   * Other paths through the course (ADR 0161), each of units of its own, in its order. Every unit is on one track: the main track's are `units`. The tracks share the course's lexicon, profiles, voices and audio, and the learner's state.
+   * Other paths through the course (ADR 0162), each of units of its own, in its order. Every unit is on one track: the main track's are `units`. The tracks share the course's lexicon, profiles, voices and audio, and the learner's state.
    *
    * @minItems 1
    */
@@ -3069,7 +3081,7 @@ export interface GraphemeSource {
   };
 }
 /**
- * A track (ADR 0161): its id (never `main`, the main track's), what it is checked as, its names, and its units in path order.
+ * A track (ADR 0162): its id (never `main`, the main track's), what it is checked as, its names, and its units in path order.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "TrackSource".
@@ -3597,7 +3609,7 @@ export interface Condition {
   readonly context?: Slug4;
 }
 /**
- * One form of a lexeme by context. With no condition it is the one used elsewhere, or one whose condition no one has stated yet. It has `form`, or the spellings pinned until its language has a lexical-form notation; or it is `none`.
+ * One form of a lexeme by context (`after`, `before`, `base`). With no condition it is the one used elsewhere, or one whose condition no one has stated yet. It has `form`, or the spellings pinned until its language has a lexical-form notation; or it is `none`.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "Allomorph".
@@ -3614,6 +3626,7 @@ export interface Allomorph {
   readonly none?: true;
   readonly after?: Condition1;
   readonly before?: Condition2;
+  readonly base?: BaseForm;
   /**
    * true: a form the language's writers use beside the one the conditions choose, where its own conditions hold (anywhere, with none): a scribe's other spelling of a suffix (chg's locative دا beside ده), or a form the course writes where no condition tells it from the other (hbo בַּ, the preposition with an article its tokens do not list). Never the one chosen: a token's realisation gives it as an alternative.
    */
@@ -3697,6 +3710,13 @@ export interface Condition2 {
   readonly with?: readonly LexemeId[];
   readonly own?: UdFeatures8;
   readonly context?: Slug4;
+}
+/**
+ * Of its token's base lexeme (ADR 0158), on either side of it: its lexical form ends so (`ends`), or in what this pattern matches (`endsIn`), as a realisation rule's `when` reads a lexeme's form (whole, or up to its first boundary), whatever stem a rule's `strip` or a listed form makes of it, and with blocking off too: a lemma's ending is no class to pass over (grc's middle endings after a verb cited in -ομαι, a second-declension ending after a noun cited in -ος).
+ */
+export interface BaseForm {
+  readonly ends?: string;
+  readonly endsIn?: string;
 }
 /**
  * What a language declares beside its lexicon (lexicons/<lang>/language.yaml; ADR 0145, 0148): the varieties and registers a scope ranges over, the dimensions of each category, the features and values its tokens and lexemes carry, its defaults and its classes. A category is a UD tag: no category system is declared (the owner, round 6). Every statement here is content: drafted `llm:` and REVIEW until signed off.
@@ -3828,7 +3848,7 @@ export interface LanguageDeclaration {
   readonly phonology?: readonly Rewrite[];
 }
 /**
- * Which lexemes are closed-class (ADR 0161): those of these parts of speech, every bound lexeme (`realises`), and those named in `also` (copulas, have, modals, light verbs, pronominal adverbs: the owner's choice per language), less those in `except`. A closed-first track teaches them before its vocabulary phase.
+ * Which lexemes are closed-class (ADR 0162): those of these parts of speech, every bound lexeme (`realises`), and those named in `also` (copulas, have, modals, light verbs, pronominal adverbs: the owner's choice per language), less those in `except`. A closed-first track teaches them before its vocabulary phase.
  */
 export interface ClosedClasses {
   readonly pos: readonly PartOfSpeech[];
@@ -4937,7 +4957,7 @@ export interface StoryLineRead {
   readonly displayed: readonly DisplayedLexeme[];
 }
 /**
- * The learner chose a track of a course (ADR 0161): the course's path follows it from then on. Nothing else changes: memories, nodes done and mistakes stay. The latest by device time, then id, holds.
+ * The learner chose a track of a course (ADR 0162): the course's path follows it from then on. Nothing else changes: memories, nodes done and mistakes stay. The latest by device time, then id, holds.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "TrackChosen".
@@ -5976,7 +5996,7 @@ export interface Contrast {
   readonly note?: string;
 }
 /**
- * A form a token may stand in: its base lexeme's part of speech (any, where none is given) and feature values it has there, chosen on the token or its lexeme's own. Every feature named must have one of the values given (several, separated by commas: any of them). The perfect of a Hebrew verb: {feats: {Aspect: Perf, VerbForm: Fin}}; a feminine noun or adjective: {pos: [NOUN, ADJ], feats: {Gender: Fem}}.
+ * A form a token may stand in: its base lexeme's part of speech (any, where none is given) and feature values it has there, chosen on the token or its lexeme's own. Every feature named must have one of the values given (several, separated by commas: any of them). Every feature `lacks` names must have no value. The perfect of a Hebrew verb, not the wayyiqtol (perfective too, and past): {feats: {Aspect: Perf, VerbForm: Fin}, lacks: [Tense]}; a feminine noun or adjective: {pos: [NOUN, ADJ], feats: {Gender: Fem}}.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "FormCondition".
@@ -5987,6 +6007,12 @@ export interface FormCondition {
    */
   readonly pos?: readonly PartOfSpeech[];
   readonly feats?: UdFeatures1;
+  /**
+   * Features the form has no value for.
+   *
+   * @minItems 1
+   */
+  readonly lacks?: readonly string[];
 }
 /**
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema

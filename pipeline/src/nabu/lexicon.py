@@ -186,7 +186,7 @@ class Language:
         ]
 
     def is_closed(self, entry: Lexeme) -> bool:
-        """Whether a lexeme is closed-class (ADR 0161): a value or function head (`realises`,
+        """Whether a lexeme is closed-class (ADR 0162): a value or function head (`realises`,
         `head`), of a part of speech language.yaml's `closed` names, or named in its `also`; never
         one in its `except`. Core's twin is @nabu/core/lexicon `isClosed`. A language with no
         `closed` states no closed class but its heads."""

@@ -54,6 +54,11 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - Visual baselines are only valid from the pinned container; never update them from a bare host run.
 - Lint rules and their fixtures live in packages/lint. A new rule needs a fixture that proves it fires.
 - Write invisible characters (ZWNJ, bidi controls) as \u escapes in source, never literally.
+- A text in another language that quotes the language taught (a form's name in English citing Persian, was (بود-):
+  we) carries it as a token's `quote` (ADR 0161: the course orthography and its tag), which the compiler sets
+  (`_quote`: words in another script, what stands between two, a hyphen joined to one); <T> sets each run apart,
+  isolated, in that orthography's face and direction. An orthography's faces are for text in its script only, and a
+  reading shown as text of its own is tagged by core `shownReadingTag` (fa's transcription is fa-Latn, never fa-Arab).
 - Italics only where the script has them (@nabu/i18n `italicAllowed`, data/script-overlay.json `italic`: Latin,
   Cyrillic, Greek, Armenian): <T> sets any other upright (`data-upright`), whatever its surroundings; chrome italics are
   `font-style: var(--nabu-italic, normal)`, which useChrome sets by the UI language's script. stylelint rejects a
@@ -679,10 +684,11 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   no sentence spells gets `readings: {attic: …}` on its lexicon entry (ἀγορά: ᾰ̓γορᾱ́), with the lengths its inflected
   tokens show.
 - A noun's gender is its lexeme's (stored where language.yaml's `defaults` do not give it; παῖς `chooses: [Gender]`);
-  its tokens choose case and number. Adjectives, pronouns and the article choose gender, case and number (ADR 0132
-  amendment), every value written: ὁ `{Case: Nom, Gender: Masc, Number: Sing}`, τὴν `{Case: Acc, Gender: Fem, Number:
-  Sing}`, τὸ `{Case: 'Acc,Nom,Voc', Gender: Neut, Number: Sing}` (a neuter is one form as subject, object or address).
-  A new sentence's tokens need them; ἐγώ, σύ choose case and number only.
+  its tokens list the lexeme that brings case and number (ADR 0158: `{lexeme: logos, base: true}, {lexeme: gen.sg}`).
+  Adjectives, pronouns and the article list a gender zero before it (ADR 0132 amendment): ὁ `[ho, masc, nom.sg]`,
+  τὴν `[ho, fem, acc.sg]`, τὸ `[ho, neut, dir.sg]` (a neuter is one form as subject, object or address: `dir.sg`,
+  Acc,Nom,Voc). A new sentence's tokens need them; ἐγώ, σύ, ἡμεῖς, ὑμεῖς choose case and number (their number is
+  their own).
 
 ## Voice quality notes (see docs/adr/0091)
 - A course's `audio.quality` says how far learners may rely on its clips. good (default): everywhere. iffy (a stopgap
@@ -708,12 +714,12 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   a form with no letter is `script.no-letter` (ADR 0124). A word no sentence spells needs its lexicon entry's
   `readings` (`script.missing-reading`): an entry may give the reading of a spelling no token spells (ADR 0133).
 
-## Tracks notes (see docs/adr/0161)
+## Tracks notes (see docs/adr/0162)
 - A course may have other paths through it (`tracks:` in course.yaml: id, `kind`, `names`, its own `units`); `units`
   is the main track (`main`). Every unit is on one track; tracks share the lexicon, profiles, voices, audio and the
   learner's state (memories keyed by part and skill), never units, nodes or sentences. Ids are unique across the course.
 - The compiler numbers places track after track (`Taught.track_of`); "taught by then", i+1, `introduced-late`,
-  `story.ahead` and story distractor pools look only at the item's own track (`Taught.introduced_at`). Bundles (format 7)
+  `story.ahead` and story distractor pools look only at the item's own track (`Taught.introduced_at`). Bundles (format 8)
   carry the manifest's `tracks` and a unit's `track` and `phase`.
 - Core reads a course on a track through `onTrack(course, track)` (@nabu/core/lesson): its units are the track's (after
   the main track's script nodes); every order-reading function then reads the track. Pass the view, never a track id;
@@ -722,7 +728,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   fold keeps `state.track`, which a reset keeps. Switching undoes nothing.
 - Closed classes are language.yaml's `closed` (`pos`, `also`, `except`; heads always): `Language.is_closed`. A
   `kind: closed-first` track's units before its first `phase: vocabulary` unit are its closed phase: `track.closed-late`,
-  `track.closed-untaught`, `track.open-lexeme` (the open hosts, for a reviewer). fa is the first (ADR 0161, 8).
+  `track.closed-untaught`, `track.open-lexeme` (the open hosts, for a reviewer). fa is the first (ADR 0162, 8).
 
 ## Chaghatay notes (see docs/adr/0128-0129)
 - courses/chg is Chaghatay (literary Turki), read and written only (no audio; the script facets are its alphabet track's). One
@@ -923,7 +929,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   never a card, and nothing logged before 2026-11-22 counts. A lemma shown as the lexicon spells it is logged with no
   `feats` (the bundle does not say which cell a lemma is).
 - A token of letters is of kind `lexical` (beside `punct`, `space`, `number`, `symbol`); the UI writes it as
-  `data-kind`. A bundle's `formatVersion` is 6 (`BUNDLE_FORMAT` in core, `FORMAT_VERSION` in the compiler): raise both
+  `data-kind`. A bundle's `formatVersion` is 8 (`BUNDLE_FORMAT` in core, `FORMAT_VERSION` in the compiler): raise both
   when a bundle's shape or a token's changes, so a device refuses a cached bundle it cannot read and fetches the new
   one. A session kept part-way is tied to its bundle and starts afresh.
 - Tags, features and relations are Universal Dependencies' and a gloss's abbreviations the Leipzig Glossing Rules'
@@ -1022,7 +1028,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   merges: a token is incomplete while a requirement is unmet (`Realisation.missing`), a lexeme merged where its `on`
   fails is `attach`, a feature brought twice `twice`; a form stored for the merged word covers the lexemes whose
   values it has (a broken plural). Feature values are abstract: learners learn lexemes. The citation form is a
-  mnemonic, a named merge. Stage 1 (the engine, conformance/realise-merge.json) is built; apc, chg, uz, fa, hbo, bar and sk are converted (below), es next.
+  mnemonic, a named merge. Stage 1 (the engine, conformance/realise-merge.json) is built; apc, chg, uz, fa, hbo, bar, sk and grc are converted (below), es next.
 - apc merges (2026-11-28, ADR 0159 step 2; docs/rules/apc.md): its tokens list the lexemes that bring a verb's,
   adjective's or noun's values (`{lexeme: ind}, {lexeme: impf-3}, {lexeme: shereb, base: true}, {lexeme: pl.verb}`);
   one merged into its base has no `surface`, nor has a base that writes the whole token. The compiler folds them into
@@ -1043,12 +1049,14 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   the bare imperative `2sg.imp`, the infinitive `inf`; نیست is neg + budan (its listed form covers neg), هست budan +
   `long`; داشتن stores `Aspect: Imp` (no mi- or be-: Yousef p. 210). The ezafe and the possessives are words of their
   own (no `on`). A new fa verb token lists its tense's zero.
-- hbo merges (2026-11-29, docs/rules/hbo.md): the conjugation is a lexeme of its own (the course's wayyiqtol and
-  weqatal have no aspect): `qatal` ∅ or the weqatal's וְ before the perfect's endings (`perf-1cs` … `perf-3cp`),
+- hbo merges (2026-11-29, docs/rules/hbo.md): the conjugation is a lexeme of its own (the wayyiqtol perfective and
+  past, the weqatal imperfective and future: JM § 117-119): `qatal` ∅ or the weqatal's וְ before the perfect's endings (`perf-1cs` … `perf-3cp`),
   `yiqtol` ∅ or the wayyiqtol's וַ with the prefixes (`impf-1cs`, `impf-1cp`, `impf-2`, `impf-3`, `impf-3fs`) and the
   endings the imperfect and the imperative share (`fs.verb`, `mp.verb`, `fp.verb`, `ms.verb` ∅); `impv`, `inf`, `ptc`,
   `pass` zeros; agreement `fs`, `mp`, `fp`, `ms`; a noun's `sg` ∅, and `pl`, `du`, `cons` with no form of their own
-  (the noun stores them). The stems name the values they hold of (wayy Tense=Past, impv Mood=Imp). `jus`, `coh`
+  (the noun stores them). The stems name the values they hold of (wayy Tense=Past, impv Mood=Imp). The perfect's
+  shape is named apart from the wayyiqtol's: its endings and dagesh lene onto Aspect=Perf with no tense or Tense=Fut
+  (`lacks`, rewrites' `with`), the profile's contrasts by a form condition's `lacks`. `jus`, `coh`
   stand for whole stored forms (no person named); pronouns and demonstratives still choose values (REVIEW).
 - bar merges (2026-11-29, docs/rules/bar.md): its realisation rules are affixes' allomorphs now. A verb's tense or mood
   is a zero (`pres`; `past` and `sub` only after their classes' verbs) and the person an ending (`1sg` … `3pl`; 3sg ∅
@@ -1065,6 +1073,16 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   `neg` ne- before it (no rewrite); by `cnd`. A defective class is `none` (plural-only, no-degree, no-imperative; poď
   is `imperative-only`). The pronouns still choose their values (ja's number is its own; kto has no number). A new sk
   token lists its lexemes, never `feats` on its base (but a pronoun's).
+- grc merges (2026-11-29, docs/rules/grc.md): its 35 realisation rules are affixes' allomorphs, written from them in
+  the rules' order; the rules left only take a lemma's cited ending off (`strip`). An allomorph's `base` reads its
+  token's base lexeme's own form, the lemma (`ends`, `endsIn`), with blocking off too (it is no class): the middle
+  endings after a verb cited in -ομαι, a declension by -ος, -η/-ᾱ, -ᾰ, -ης, -ον. A verb takes `pres`, `impf`, `aor`,
+  `aor.sub` (-σ-, or nothing by class), `fut` or `perf`, then `1sg` … `3pl`; or `imp.2sg`/`imp.2pl`, `inf`, `ptcp`;
+  `mid` for Voice=Mid. A nominal takes a case and number (`nom.sg` … `dat.pl`; a neuter's `dir.sg`, `dir.pl`), an
+  agreeing word (and παῖς) a gender zero first (`masc`, `fem`, `neut`), a comparable adjective `cmp`; the second
+  declension is a word's with a gender of its own, before the adjective's (else ὁδός declines as ὁδή). The personal
+  pronouns ἐγώ, σύ, ἡμεῖς, ὑμεῖς still choose their case, their number their own (REVIEW). A new grc token lists its
+  lexemes, never `feats` on its base (but a personal pronoun's).
 - What is learned (ADR 0159, the owner, 2026-11-28): lexemes only, zero ones included, never a feature value (values are
   names: labels, groupings, feedback's words); a rule branch is a memory under its lexeme. A card credits a lexeme only
   where the prompt decides it against the lexemes that could stand in its place (those merging onto the same word and
@@ -1161,7 +1179,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   course appears there by itself.
 - ADRs 0013–0143 are Accepted (2026-11-18, the owner), and 0145–0151 (2026-11-20: the lexical model; the older ADRs
   they amend say so in their headers), and 0144, 0152 and 0153 (2026-11-22: the owner's answers to that day's open
-  questions; 0144 is not built). 0154 is Proposed. A new ADR is Proposed until the owner accepts it.
+  questions; 0144 is not built). 0160 was accepted on 2026-11-29. 0154 is Proposed. A new ADR is Proposed until the owner accepts it.
   docs/gameplan-errata.md lists where the gameplan was wrong.
 - The lexical model follows docs/migration-design.md, which the owner approved on 2026-11-20 with three changes: the
   lexicon is flat (lexicons/<lang>/lexemes.yaml; units point at it, it is never arranged by unit), old events may be
