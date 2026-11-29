@@ -3501,7 +3501,7 @@ export interface Condition {
   readonly context?: Slug4;
 }
 /**
- * One form of a lexeme by context. With no condition it is the one used elsewhere, or one whose condition no one has stated yet. It has `form`, or the spellings pinned until its language has a lexical-form notation; or it is `none`.
+ * One form of a lexeme by context (`after`, `before`, `base`). With no condition it is the one used elsewhere, or one whose condition no one has stated yet. It has `form`, or the spellings pinned until its language has a lexical-form notation; or it is `none`.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "Allomorph".
@@ -3518,6 +3518,7 @@ export interface Allomorph {
   readonly none?: true;
   readonly after?: Condition1;
   readonly before?: Condition2;
+  readonly base?: BaseForm;
   /**
    * true: a form the language's writers use beside the one the conditions choose, where its own conditions hold (anywhere, with none): a scribe's other spelling of a suffix (chg's locative دا beside ده), or a form the course writes where no condition tells it from the other (hbo בַּ, the preposition with an article its tokens do not list). Never the one chosen: a token's realisation gives it as an alternative.
    */
@@ -3601,6 +3602,13 @@ export interface Condition2 {
   readonly with?: readonly LexemeId[];
   readonly own?: UdFeatures8;
   readonly context?: Slug4;
+}
+/**
+ * Of its token's base lexeme (ADR 0158), on either side of it: its lexical form ends so (`ends`), or in what this pattern matches (`endsIn`), as a realisation rule's `when` reads a lexeme's form (whole, or up to its first boundary), whatever stem a rule's `strip` or a listed form makes of it, and with blocking off too: a lemma's ending is no class to pass over (grc's middle endings after a verb cited in -ομαι, a second-declension ending after a noun cited in -ος).
+ */
+export interface BaseForm {
+  readonly ends?: string;
+  readonly endsIn?: string;
 }
 /**
  * What a language declares beside its lexicon (lexicons/<lang>/language.yaml; ADR 0145, 0148): the varieties and registers a scope ranges over, the dimensions of each category, the features and values its tokens and lexemes carry, its defaults and its classes. A category is a UD tag: no category system is declared (the owner, round 6). Every statement here is content: drafted `llm:` and REVIEW until signed off.

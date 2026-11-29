@@ -2672,6 +2672,19 @@ type SpelledAdditionalProperty1 = Annotated[
 ]
 
 
+class BaseForm(BaseModel):
+    """
+    Of its token's base lexeme (ADR 0158), on either side of it: its lexical form ends so (`ends`), or in what this pattern matches (`endsIn`), as a realisation rule's `when` reads a lexeme's form (whole, or up to its first boundary), whatever stem a rule's `strip` or a listed form makes of it, and with blocking off too: a lemma's ending is no class to pass over (grc's middle endings after a verb cited in -ομαι, a second-declension ending after a noun cited in -ος).
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    ends: Annotated[str | None, Field(min_length=1)] = None
+    endsIn: Annotated[str | None, Field(min_length=1)] = None
+
+
 type SpelledAdditionalProperty2Item = Annotated[str, Field(min_length=1)]
 
 
@@ -2682,7 +2695,7 @@ type SpelledAdditionalProperty2 = Annotated[
 
 class Allomorph(BaseModel):
     """
-    One form of a lexeme by context. With no condition it is the one used elsewhere, or one whose condition no one has stated yet. It has `form`, or the spellings pinned until its language has a lexical-form notation; or it is `none`.
+    One form of a lexeme by context (`after`, `before`, `base`). With no condition it is the one used elsewhere, or one whose condition no one has stated yet. It has `form`, or the spellings pinned until its language has a lexical-form notation; or it is `none`.
     """
 
     model_config = ConfigDict(
@@ -2705,6 +2718,13 @@ class Allomorph(BaseModel):
     ] = None
     after: Annotated[Condition | None, Field(description="What it stands after.")] = None
     before: Annotated[Condition | None, Field(description="What it stands before.")] = None
+    base: Annotated[
+        BaseForm | None,
+        Field(
+            description="Of its token's base lexeme (ADR 0158), on either side of it: its lexical form ends so (`ends`), or in what this pattern matches (`endsIn`), as a realisation rule's `when` reads a lexeme's form (whole, or up to its first boundary), whatever stem a rule's `strip` or a listed form makes of it, and with blocking off too: a lemma's ending is no class to pass over (grc's middle endings after a verb cited in -ομαι, a second-declension ending after a noun cited in -ος).",
+            title="BaseForm",
+        ),
+    ] = None
     free: Annotated[
         bool | None,
         Field(

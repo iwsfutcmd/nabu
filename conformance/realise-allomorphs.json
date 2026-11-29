@@ -1,5 +1,5 @@
 {
- "$comment": "A merging language's allomorphs (ADR 0158) on zz, an invented fixture language given whole: an allomorph's `prefix` is a circumfix's part before the base (bar's participle g-…-t, sk's superlative naj-…-š-), written before the word as it stands where its lexeme merges, and the rewrites run over the whole; an allomorph that is `none` leaves the lexeme no form where its conditions hold (a defective paradigm: a plural-only noun's singular); an allomorph's `own` reads the values its base has of itself, which an agreeing word's cell has only as brought by its lexemes; an affix whose every allomorph is chosen by its context is chosen where one holds, and the word cannot be made where none does.",
+ "$comment": "A merging language's allomorphs (ADR 0158) on zz, an invented fixture language given whole: an allomorph's `prefix` is a circumfix's part before the base (bar's participle g-…-t, sk's superlative naj-…-š-), written before the word as it stands where its lexeme merges, and the rewrites run over the whole; an allomorph that is `none` leaves the lexeme no form where its conditions hold (a defective paradigm: a plural-only noun's singular); an allomorph's `own` reads the values its base has of itself, which an agreeing word's cell has only as brought by its lexemes; an affix whose every allomorph is chosen by its context is chosen where one holds, and the word cannot be made where none does. An allomorph's `base` reads its token's base lexeme's own lexical form (`ends`, `endsIn`: its lemma, which the stem a rule's `strip` or a listed form leaves need not show), on either side of the base and with blocking off too, as a rule's `ends` is read, where a class is passed over; an allomorph with only `base` is conditioned, never the one used elsewhere.",
  "vectors": [
   {
    "id": "realise/allomorphs/circumfix",
@@ -4513,6 +4513,6047 @@
     }
    },
    "note": "a noun with no gender of its own: the elsewhere allomorph"
+  },
+  {
+   "id": "realise/allomorphs/base",
+   "op": "realise-token",
+   "args": {
+    "language": {
+     "id": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "dimensions": {
+      "VERB": [
+       "Tense",
+       "Person",
+       "Number",
+       "VerbForm",
+       "Polarity"
+      ],
+      "NOUN": [
+       "Case",
+       "Number"
+      ]
+     },
+     "lexical": {
+      "NOUN": [
+       "Gender"
+      ]
+     },
+     "features": {
+      "Tense": [
+       "Past",
+       "Pres"
+      ],
+      "Person": [
+       "1",
+       "3"
+      ],
+      "Number": [
+       "Sing"
+      ],
+      "VerbForm": [
+       "Fin"
+      ],
+      "Polarity": [
+       "Neg"
+      ],
+      "Case": [
+       "Gen",
+       "Nom"
+      ],
+      "Gender": [
+       "Fem",
+       "Masc"
+      ]
+     },
+     "requires": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Case"
+      ]
+     },
+     "classes": [
+      {
+       "id": "middle",
+       "pos": "VERB",
+       "gloss": {
+        "en": "middle endings on a lemma in -o"
+       }
+      }
+     ],
+     "notation": {
+      "sets": {
+       "C": "[bcdfghklmnprstvz]",
+       "O": "[oō]"
+      }
+     },
+     "realisation": [
+      {
+       "id": "rule:zz-middle",
+       "when": {
+        "pos": "VERB",
+        "ends": "omai",
+        "feats": {
+         "VerbForm": "Fin"
+        }
+       },
+       "strip": [
+        "omai"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-active",
+       "when": {
+        "pos": "VERB",
+        "feats": {
+         "VerbForm": "Fin"
+        }
+       },
+       "strip": [
+        "o"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-o-noun",
+       "when": {
+        "pos": "NOUN",
+        "endsIn": "{O}s",
+        "feats": {
+         "Case": "Gen,Nom"
+        }
+       },
+       "strip": [
+        "os",
+        "ōs"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-a-noun",
+       "when": {
+        "pos": "NOUN",
+        "ends": "a",
+        "feats": {
+         "Case": "Gen,Nom"
+        }
+       },
+       "strip": [
+        "a"
+       ],
+       "blocks": []
+      }
+     ]
+    },
+    "lexicon": {
+     "language": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "lexemes": [
+      {
+       "id": "lexeme:1sg",
+       "realises": {
+        "Person": "1",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "has": {
+         "VerbForm": "Fin"
+        },
+        "lacks": [
+         "Person"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "omēn",
+         "after": {
+          "feats": {
+           "Tense": "Past"
+          }
+         },
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "on",
+         "after": {
+          "feats": {
+           "Tense": "Past"
+          }
+         }
+        },
+        {
+         "form": "omai",
+         "after": {
+          "class": "middle"
+         }
+        },
+        {
+         "form": "omai",
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "o"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:3sg",
+       "realises": {
+        "Person": "3",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "has": {
+         "VerbForm": "Fin"
+        },
+        "lacks": [
+         "Person"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "etai",
+         "base": {
+          "ends": "omai"
+         }
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gen",
+       "realises": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "ou",
+         "base": {
+          "endsIn": "{O}s"
+         }
+        },
+        {
+         "form": "ās"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:khora",
+       "pos": "NOUN",
+       "form": "khōra"
+      },
+      {
+       "id": "lexeme:legomai",
+       "pos": "VERB",
+       "form": "legomai",
+       "forms": [
+        {
+         "feats": {
+          "Tense": "Past"
+         },
+         "stem": "elek",
+         "status": "listed"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:logos",
+       "pos": "NOUN",
+       "form": "logos"
+      },
+      {
+       "id": "lexeme:luo",
+       "pos": "VERB",
+       "form": "luo"
+      },
+      {
+       "id": "lexeme:mainomai",
+       "pos": "VERB",
+       "form": "mainomai"
+      },
+      {
+       "id": "lexeme:ne",
+       "realises": {
+        "Polarity": "Neg"
+       },
+       "on": {
+        "at": "before",
+        "pos": [
+         "VERB"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "mē",
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "ou"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:past",
+       "realises": {
+        "Tense": "Past",
+        "VerbForm": "Fin"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "requires": [
+        "Person",
+        "Number"
+       ],
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:pheugo",
+       "pos": "VERB",
+       "classes": [
+        "middle"
+       ],
+       "form": "pheugo"
+      },
+      {
+       "id": "lexeme:pres",
+       "realises": {
+        "Tense": "Pres",
+        "VerbForm": "Fin"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "requires": [
+        "Person",
+        "Number"
+       ],
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      }
+     ]
+    },
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mainomai",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "main+omai",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Person": "1",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "the ending reads its base's lemma, -omai, which the stem the rule's strip leaves (main) does not show"
+  },
+  {
+   "id": "realise/allomorphs/base/elsewhere",
+   "op": "realise-token",
+   "args": {
+    "language": {
+     "id": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "dimensions": {
+      "VERB": [
+       "Tense",
+       "Person",
+       "Number",
+       "VerbForm",
+       "Polarity"
+      ],
+      "NOUN": [
+       "Case",
+       "Number"
+      ]
+     },
+     "lexical": {
+      "NOUN": [
+       "Gender"
+      ]
+     },
+     "features": {
+      "Tense": [
+       "Past",
+       "Pres"
+      ],
+      "Person": [
+       "1",
+       "3"
+      ],
+      "Number": [
+       "Sing"
+      ],
+      "VerbForm": [
+       "Fin"
+      ],
+      "Polarity": [
+       "Neg"
+      ],
+      "Case": [
+       "Gen",
+       "Nom"
+      ],
+      "Gender": [
+       "Fem",
+       "Masc"
+      ]
+     },
+     "requires": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Case"
+      ]
+     },
+     "classes": [
+      {
+       "id": "middle",
+       "pos": "VERB",
+       "gloss": {
+        "en": "middle endings on a lemma in -o"
+       }
+      }
+     ],
+     "notation": {
+      "sets": {
+       "C": "[bcdfghklmnprstvz]",
+       "O": "[oō]"
+      }
+     },
+     "realisation": [
+      {
+       "id": "rule:zz-middle",
+       "when": {
+        "pos": "VERB",
+        "ends": "omai",
+        "feats": {
+         "VerbForm": "Fin"
+        }
+       },
+       "strip": [
+        "omai"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-active",
+       "when": {
+        "pos": "VERB",
+        "feats": {
+         "VerbForm": "Fin"
+        }
+       },
+       "strip": [
+        "o"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-o-noun",
+       "when": {
+        "pos": "NOUN",
+        "endsIn": "{O}s",
+        "feats": {
+         "Case": "Gen,Nom"
+        }
+       },
+       "strip": [
+        "os",
+        "ōs"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-a-noun",
+       "when": {
+        "pos": "NOUN",
+        "ends": "a",
+        "feats": {
+         "Case": "Gen,Nom"
+        }
+       },
+       "strip": [
+        "a"
+       ],
+       "blocks": []
+      }
+     ]
+    },
+    "lexicon": {
+     "language": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "lexemes": [
+      {
+       "id": "lexeme:1sg",
+       "realises": {
+        "Person": "1",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "has": {
+         "VerbForm": "Fin"
+        },
+        "lacks": [
+         "Person"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "omēn",
+         "after": {
+          "feats": {
+           "Tense": "Past"
+          }
+         },
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "on",
+         "after": {
+          "feats": {
+           "Tense": "Past"
+          }
+         }
+        },
+        {
+         "form": "omai",
+         "after": {
+          "class": "middle"
+         }
+        },
+        {
+         "form": "omai",
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "o"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:3sg",
+       "realises": {
+        "Person": "3",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "has": {
+         "VerbForm": "Fin"
+        },
+        "lacks": [
+         "Person"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "etai",
+         "base": {
+          "ends": "omai"
+         }
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gen",
+       "realises": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "ou",
+         "base": {
+          "endsIn": "{O}s"
+         }
+        },
+        {
+         "form": "ās"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:khora",
+       "pos": "NOUN",
+       "form": "khōra"
+      },
+      {
+       "id": "lexeme:legomai",
+       "pos": "VERB",
+       "form": "legomai",
+       "forms": [
+        {
+         "feats": {
+          "Tense": "Past"
+         },
+         "stem": "elek",
+         "status": "listed"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:logos",
+       "pos": "NOUN",
+       "form": "logos"
+      },
+      {
+       "id": "lexeme:luo",
+       "pos": "VERB",
+       "form": "luo"
+      },
+      {
+       "id": "lexeme:mainomai",
+       "pos": "VERB",
+       "form": "mainomai"
+      },
+      {
+       "id": "lexeme:ne",
+       "realises": {
+        "Polarity": "Neg"
+       },
+       "on": {
+        "at": "before",
+        "pos": [
+         "VERB"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "mē",
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "ou"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:past",
+       "realises": {
+        "Tense": "Past",
+        "VerbForm": "Fin"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "requires": [
+        "Person",
+        "Number"
+       ],
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:pheugo",
+       "pos": "VERB",
+       "classes": [
+        "middle"
+       ],
+       "form": "pheugo"
+      },
+      {
+       "id": "lexeme:pres",
+       "realises": {
+        "Tense": "Pres",
+        "VerbForm": "Fin"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "requires": [
+        "Person",
+        "Number"
+       ],
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      }
+     ]
+    },
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:luo",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "lu+o",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Person": "1",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "a lemma in -o: the allomorph that reads the base's form is conditioned, never the one used elsewhere"
+  },
+  {
+   "id": "realise/allomorphs/base/with-after",
+   "op": "realise-token",
+   "args": {
+    "language": {
+     "id": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "dimensions": {
+      "VERB": [
+       "Tense",
+       "Person",
+       "Number",
+       "VerbForm",
+       "Polarity"
+      ],
+      "NOUN": [
+       "Case",
+       "Number"
+      ]
+     },
+     "lexical": {
+      "NOUN": [
+       "Gender"
+      ]
+     },
+     "features": {
+      "Tense": [
+       "Past",
+       "Pres"
+      ],
+      "Person": [
+       "1",
+       "3"
+      ],
+      "Number": [
+       "Sing"
+      ],
+      "VerbForm": [
+       "Fin"
+      ],
+      "Polarity": [
+       "Neg"
+      ],
+      "Case": [
+       "Gen",
+       "Nom"
+      ],
+      "Gender": [
+       "Fem",
+       "Masc"
+      ]
+     },
+     "requires": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Case"
+      ]
+     },
+     "classes": [
+      {
+       "id": "middle",
+       "pos": "VERB",
+       "gloss": {
+        "en": "middle endings on a lemma in -o"
+       }
+      }
+     ],
+     "notation": {
+      "sets": {
+       "C": "[bcdfghklmnprstvz]",
+       "O": "[oō]"
+      }
+     },
+     "realisation": [
+      {
+       "id": "rule:zz-middle",
+       "when": {
+        "pos": "VERB",
+        "ends": "omai",
+        "feats": {
+         "VerbForm": "Fin"
+        }
+       },
+       "strip": [
+        "omai"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-active",
+       "when": {
+        "pos": "VERB",
+        "feats": {
+         "VerbForm": "Fin"
+        }
+       },
+       "strip": [
+        "o"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-o-noun",
+       "when": {
+        "pos": "NOUN",
+        "endsIn": "{O}s",
+        "feats": {
+         "Case": "Gen,Nom"
+        }
+       },
+       "strip": [
+        "os",
+        "ōs"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-a-noun",
+       "when": {
+        "pos": "NOUN",
+        "ends": "a",
+        "feats": {
+         "Case": "Gen,Nom"
+        }
+       },
+       "strip": [
+        "a"
+       ],
+       "blocks": []
+      }
+     ]
+    },
+    "lexicon": {
+     "language": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "lexemes": [
+      {
+       "id": "lexeme:1sg",
+       "realises": {
+        "Person": "1",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "has": {
+         "VerbForm": "Fin"
+        },
+        "lacks": [
+         "Person"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "omēn",
+         "after": {
+          "feats": {
+           "Tense": "Past"
+          }
+         },
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "on",
+         "after": {
+          "feats": {
+           "Tense": "Past"
+          }
+         }
+        },
+        {
+         "form": "omai",
+         "after": {
+          "class": "middle"
+         }
+        },
+        {
+         "form": "omai",
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "o"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:3sg",
+       "realises": {
+        "Person": "3",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "has": {
+         "VerbForm": "Fin"
+        },
+        "lacks": [
+         "Person"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "etai",
+         "base": {
+          "ends": "omai"
+         }
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gen",
+       "realises": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "ou",
+         "base": {
+          "endsIn": "{O}s"
+         }
+        },
+        {
+         "form": "ās"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:khora",
+       "pos": "NOUN",
+       "form": "khōra"
+      },
+      {
+       "id": "lexeme:legomai",
+       "pos": "VERB",
+       "form": "legomai",
+       "forms": [
+        {
+         "feats": {
+          "Tense": "Past"
+         },
+         "stem": "elek",
+         "status": "listed"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:logos",
+       "pos": "NOUN",
+       "form": "logos"
+      },
+      {
+       "id": "lexeme:luo",
+       "pos": "VERB",
+       "form": "luo"
+      },
+      {
+       "id": "lexeme:mainomai",
+       "pos": "VERB",
+       "form": "mainomai"
+      },
+      {
+       "id": "lexeme:ne",
+       "realises": {
+        "Polarity": "Neg"
+       },
+       "on": {
+        "at": "before",
+        "pos": [
+         "VERB"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "mē",
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "ou"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:past",
+       "realises": {
+        "Tense": "Past",
+        "VerbForm": "Fin"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "requires": [
+        "Person",
+        "Number"
+       ],
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:pheugo",
+       "pos": "VERB",
+       "classes": [
+        "middle"
+       ],
+       "form": "pheugo"
+      },
+      {
+       "id": "lexeme:pres",
+       "realises": {
+        "Tense": "Pres",
+        "VerbForm": "Fin"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "requires": [
+        "Person",
+        "Number"
+       ],
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      }
+     ]
+    },
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mainomai",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:past"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "main+omēn",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Tense": "Past",
+      "VerbForm": "Fin",
+      "Person": "1",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "both conditions: after the past, on a base cited in -omai"
+  },
+  {
+   "id": "realise/allomorphs/base/with-after/active",
+   "op": "realise-token",
+   "args": {
+    "language": {
+     "id": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "dimensions": {
+      "VERB": [
+       "Tense",
+       "Person",
+       "Number",
+       "VerbForm",
+       "Polarity"
+      ],
+      "NOUN": [
+       "Case",
+       "Number"
+      ]
+     },
+     "lexical": {
+      "NOUN": [
+       "Gender"
+      ]
+     },
+     "features": {
+      "Tense": [
+       "Past",
+       "Pres"
+      ],
+      "Person": [
+       "1",
+       "3"
+      ],
+      "Number": [
+       "Sing"
+      ],
+      "VerbForm": [
+       "Fin"
+      ],
+      "Polarity": [
+       "Neg"
+      ],
+      "Case": [
+       "Gen",
+       "Nom"
+      ],
+      "Gender": [
+       "Fem",
+       "Masc"
+      ]
+     },
+     "requires": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Case"
+      ]
+     },
+     "classes": [
+      {
+       "id": "middle",
+       "pos": "VERB",
+       "gloss": {
+        "en": "middle endings on a lemma in -o"
+       }
+      }
+     ],
+     "notation": {
+      "sets": {
+       "C": "[bcdfghklmnprstvz]",
+       "O": "[oō]"
+      }
+     },
+     "realisation": [
+      {
+       "id": "rule:zz-middle",
+       "when": {
+        "pos": "VERB",
+        "ends": "omai",
+        "feats": {
+         "VerbForm": "Fin"
+        }
+       },
+       "strip": [
+        "omai"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-active",
+       "when": {
+        "pos": "VERB",
+        "feats": {
+         "VerbForm": "Fin"
+        }
+       },
+       "strip": [
+        "o"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-o-noun",
+       "when": {
+        "pos": "NOUN",
+        "endsIn": "{O}s",
+        "feats": {
+         "Case": "Gen,Nom"
+        }
+       },
+       "strip": [
+        "os",
+        "ōs"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-a-noun",
+       "when": {
+        "pos": "NOUN",
+        "ends": "a",
+        "feats": {
+         "Case": "Gen,Nom"
+        }
+       },
+       "strip": [
+        "a"
+       ],
+       "blocks": []
+      }
+     ]
+    },
+    "lexicon": {
+     "language": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "lexemes": [
+      {
+       "id": "lexeme:1sg",
+       "realises": {
+        "Person": "1",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "has": {
+         "VerbForm": "Fin"
+        },
+        "lacks": [
+         "Person"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "omēn",
+         "after": {
+          "feats": {
+           "Tense": "Past"
+          }
+         },
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "on",
+         "after": {
+          "feats": {
+           "Tense": "Past"
+          }
+         }
+        },
+        {
+         "form": "omai",
+         "after": {
+          "class": "middle"
+         }
+        },
+        {
+         "form": "omai",
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "o"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:3sg",
+       "realises": {
+        "Person": "3",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "has": {
+         "VerbForm": "Fin"
+        },
+        "lacks": [
+         "Person"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "etai",
+         "base": {
+          "ends": "omai"
+         }
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gen",
+       "realises": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "ou",
+         "base": {
+          "endsIn": "{O}s"
+         }
+        },
+        {
+         "form": "ās"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:khora",
+       "pos": "NOUN",
+       "form": "khōra"
+      },
+      {
+       "id": "lexeme:legomai",
+       "pos": "VERB",
+       "form": "legomai",
+       "forms": [
+        {
+         "feats": {
+          "Tense": "Past"
+         },
+         "stem": "elek",
+         "status": "listed"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:logos",
+       "pos": "NOUN",
+       "form": "logos"
+      },
+      {
+       "id": "lexeme:luo",
+       "pos": "VERB",
+       "form": "luo"
+      },
+      {
+       "id": "lexeme:mainomai",
+       "pos": "VERB",
+       "form": "mainomai"
+      },
+      {
+       "id": "lexeme:ne",
+       "realises": {
+        "Polarity": "Neg"
+       },
+       "on": {
+        "at": "before",
+        "pos": [
+         "VERB"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "mē",
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "ou"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:past",
+       "realises": {
+        "Tense": "Past",
+        "VerbForm": "Fin"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "requires": [
+        "Person",
+        "Number"
+       ],
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:pheugo",
+       "pos": "VERB",
+       "classes": [
+        "middle"
+       ],
+       "form": "pheugo"
+      },
+      {
+       "id": "lexeme:pres",
+       "realises": {
+        "Tense": "Pres",
+        "VerbForm": "Fin"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "requires": [
+        "Person",
+        "Number"
+       ],
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      }
+     ]
+    },
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:luo",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:past"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "lu+on",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Tense": "Past",
+      "VerbForm": "Fin",
+      "Person": "1",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "the past, a base cited in -o: the allomorph after the past alone"
+  },
+  {
+   "id": "realise/allomorphs/base/listed-stem",
+   "op": "realise-token",
+   "args": {
+    "language": {
+     "id": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "dimensions": {
+      "VERB": [
+       "Tense",
+       "Person",
+       "Number",
+       "VerbForm",
+       "Polarity"
+      ],
+      "NOUN": [
+       "Case",
+       "Number"
+      ]
+     },
+     "lexical": {
+      "NOUN": [
+       "Gender"
+      ]
+     },
+     "features": {
+      "Tense": [
+       "Past",
+       "Pres"
+      ],
+      "Person": [
+       "1",
+       "3"
+      ],
+      "Number": [
+       "Sing"
+      ],
+      "VerbForm": [
+       "Fin"
+      ],
+      "Polarity": [
+       "Neg"
+      ],
+      "Case": [
+       "Gen",
+       "Nom"
+      ],
+      "Gender": [
+       "Fem",
+       "Masc"
+      ]
+     },
+     "requires": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Case"
+      ]
+     },
+     "classes": [
+      {
+       "id": "middle",
+       "pos": "VERB",
+       "gloss": {
+        "en": "middle endings on a lemma in -o"
+       }
+      }
+     ],
+     "notation": {
+      "sets": {
+       "C": "[bcdfghklmnprstvz]",
+       "O": "[oō]"
+      }
+     },
+     "realisation": [
+      {
+       "id": "rule:zz-middle",
+       "when": {
+        "pos": "VERB",
+        "ends": "omai",
+        "feats": {
+         "VerbForm": "Fin"
+        }
+       },
+       "strip": [
+        "omai"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-active",
+       "when": {
+        "pos": "VERB",
+        "feats": {
+         "VerbForm": "Fin"
+        }
+       },
+       "strip": [
+        "o"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-o-noun",
+       "when": {
+        "pos": "NOUN",
+        "endsIn": "{O}s",
+        "feats": {
+         "Case": "Gen,Nom"
+        }
+       },
+       "strip": [
+        "os",
+        "ōs"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-a-noun",
+       "when": {
+        "pos": "NOUN",
+        "ends": "a",
+        "feats": {
+         "Case": "Gen,Nom"
+        }
+       },
+       "strip": [
+        "a"
+       ],
+       "blocks": []
+      }
+     ]
+    },
+    "lexicon": {
+     "language": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "lexemes": [
+      {
+       "id": "lexeme:1sg",
+       "realises": {
+        "Person": "1",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "has": {
+         "VerbForm": "Fin"
+        },
+        "lacks": [
+         "Person"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "omēn",
+         "after": {
+          "feats": {
+           "Tense": "Past"
+          }
+         },
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "on",
+         "after": {
+          "feats": {
+           "Tense": "Past"
+          }
+         }
+        },
+        {
+         "form": "omai",
+         "after": {
+          "class": "middle"
+         }
+        },
+        {
+         "form": "omai",
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "o"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:3sg",
+       "realises": {
+        "Person": "3",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "has": {
+         "VerbForm": "Fin"
+        },
+        "lacks": [
+         "Person"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "etai",
+         "base": {
+          "ends": "omai"
+         }
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gen",
+       "realises": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "ou",
+         "base": {
+          "endsIn": "{O}s"
+         }
+        },
+        {
+         "form": "ās"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:khora",
+       "pos": "NOUN",
+       "form": "khōra"
+      },
+      {
+       "id": "lexeme:legomai",
+       "pos": "VERB",
+       "form": "legomai",
+       "forms": [
+        {
+         "feats": {
+          "Tense": "Past"
+         },
+         "stem": "elek",
+         "status": "listed"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:logos",
+       "pos": "NOUN",
+       "form": "logos"
+      },
+      {
+       "id": "lexeme:luo",
+       "pos": "VERB",
+       "form": "luo"
+      },
+      {
+       "id": "lexeme:mainomai",
+       "pos": "VERB",
+       "form": "mainomai"
+      },
+      {
+       "id": "lexeme:ne",
+       "realises": {
+        "Polarity": "Neg"
+       },
+       "on": {
+        "at": "before",
+        "pos": [
+         "VERB"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "mē",
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "ou"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:past",
+       "realises": {
+        "Tense": "Past",
+        "VerbForm": "Fin"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "requires": [
+        "Person",
+        "Number"
+       ],
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:pheugo",
+       "pos": "VERB",
+       "classes": [
+        "middle"
+       ],
+       "form": "pheugo"
+      },
+      {
+       "id": "lexeme:pres",
+       "realises": {
+        "Tense": "Pres",
+        "VerbForm": "Fin"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "requires": [
+        "Person",
+        "Number"
+       ],
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      }
+     ]
+    },
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:legomai",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:past"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "elek+omēn",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:legomai|stem:elek",
+     "feats": {
+      "Tense": "Past",
+      "VerbForm": "Fin",
+      "Person": "1",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "a listed stem (elek) stands for the base: the ending still reads the lemma, legomai"
+  },
+  {
+   "id": "realise/allomorphs/base/class",
+   "op": "realise-token",
+   "args": {
+    "language": {
+     "id": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "dimensions": {
+      "VERB": [
+       "Tense",
+       "Person",
+       "Number",
+       "VerbForm",
+       "Polarity"
+      ],
+      "NOUN": [
+       "Case",
+       "Number"
+      ]
+     },
+     "lexical": {
+      "NOUN": [
+       "Gender"
+      ]
+     },
+     "features": {
+      "Tense": [
+       "Past",
+       "Pres"
+      ],
+      "Person": [
+       "1",
+       "3"
+      ],
+      "Number": [
+       "Sing"
+      ],
+      "VerbForm": [
+       "Fin"
+      ],
+      "Polarity": [
+       "Neg"
+      ],
+      "Case": [
+       "Gen",
+       "Nom"
+      ],
+      "Gender": [
+       "Fem",
+       "Masc"
+      ]
+     },
+     "requires": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Case"
+      ]
+     },
+     "classes": [
+      {
+       "id": "middle",
+       "pos": "VERB",
+       "gloss": {
+        "en": "middle endings on a lemma in -o"
+       }
+      }
+     ],
+     "notation": {
+      "sets": {
+       "C": "[bcdfghklmnprstvz]",
+       "O": "[oō]"
+      }
+     },
+     "realisation": [
+      {
+       "id": "rule:zz-middle",
+       "when": {
+        "pos": "VERB",
+        "ends": "omai",
+        "feats": {
+         "VerbForm": "Fin"
+        }
+       },
+       "strip": [
+        "omai"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-active",
+       "when": {
+        "pos": "VERB",
+        "feats": {
+         "VerbForm": "Fin"
+        }
+       },
+       "strip": [
+        "o"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-o-noun",
+       "when": {
+        "pos": "NOUN",
+        "endsIn": "{O}s",
+        "feats": {
+         "Case": "Gen,Nom"
+        }
+       },
+       "strip": [
+        "os",
+        "ōs"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-a-noun",
+       "when": {
+        "pos": "NOUN",
+        "ends": "a",
+        "feats": {
+         "Case": "Gen,Nom"
+        }
+       },
+       "strip": [
+        "a"
+       ],
+       "blocks": []
+      }
+     ]
+    },
+    "lexicon": {
+     "language": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "lexemes": [
+      {
+       "id": "lexeme:1sg",
+       "realises": {
+        "Person": "1",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "has": {
+         "VerbForm": "Fin"
+        },
+        "lacks": [
+         "Person"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "omēn",
+         "after": {
+          "feats": {
+           "Tense": "Past"
+          }
+         },
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "on",
+         "after": {
+          "feats": {
+           "Tense": "Past"
+          }
+         }
+        },
+        {
+         "form": "omai",
+         "after": {
+          "class": "middle"
+         }
+        },
+        {
+         "form": "omai",
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "o"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:3sg",
+       "realises": {
+        "Person": "3",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "has": {
+         "VerbForm": "Fin"
+        },
+        "lacks": [
+         "Person"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "etai",
+         "base": {
+          "ends": "omai"
+         }
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gen",
+       "realises": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "ou",
+         "base": {
+          "endsIn": "{O}s"
+         }
+        },
+        {
+         "form": "ās"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:khora",
+       "pos": "NOUN",
+       "form": "khōra"
+      },
+      {
+       "id": "lexeme:legomai",
+       "pos": "VERB",
+       "form": "legomai",
+       "forms": [
+        {
+         "feats": {
+          "Tense": "Past"
+         },
+         "stem": "elek",
+         "status": "listed"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:logos",
+       "pos": "NOUN",
+       "form": "logos"
+      },
+      {
+       "id": "lexeme:luo",
+       "pos": "VERB",
+       "form": "luo"
+      },
+      {
+       "id": "lexeme:mainomai",
+       "pos": "VERB",
+       "form": "mainomai"
+      },
+      {
+       "id": "lexeme:ne",
+       "realises": {
+        "Polarity": "Neg"
+       },
+       "on": {
+        "at": "before",
+        "pos": [
+         "VERB"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "mē",
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "ou"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:past",
+       "realises": {
+        "Tense": "Past",
+        "VerbForm": "Fin"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "requires": [
+        "Person",
+        "Number"
+       ],
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:pheugo",
+       "pos": "VERB",
+       "classes": [
+        "middle"
+       ],
+       "form": "pheugo"
+      },
+      {
+       "id": "lexeme:pres",
+       "realises": {
+        "Tense": "Pres",
+        "VerbForm": "Fin"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "requires": [
+        "Person",
+        "Number"
+       ],
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      }
+     ]
+    },
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:pheugo",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "pheug+omai",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Person": "1",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "a class chooses the middle ending of a lemma in -o"
+  },
+  {
+   "id": "realise/allomorphs/base/class/blocking-off",
+   "op": "realise-token",
+   "args": {
+    "language": {
+     "id": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "dimensions": {
+      "VERB": [
+       "Tense",
+       "Person",
+       "Number",
+       "VerbForm",
+       "Polarity"
+      ],
+      "NOUN": [
+       "Case",
+       "Number"
+      ]
+     },
+     "lexical": {
+      "NOUN": [
+       "Gender"
+      ]
+     },
+     "features": {
+      "Tense": [
+       "Past",
+       "Pres"
+      ],
+      "Person": [
+       "1",
+       "3"
+      ],
+      "Number": [
+       "Sing"
+      ],
+      "VerbForm": [
+       "Fin"
+      ],
+      "Polarity": [
+       "Neg"
+      ],
+      "Case": [
+       "Gen",
+       "Nom"
+      ],
+      "Gender": [
+       "Fem",
+       "Masc"
+      ]
+     },
+     "requires": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Case"
+      ]
+     },
+     "classes": [
+      {
+       "id": "middle",
+       "pos": "VERB",
+       "gloss": {
+        "en": "middle endings on a lemma in -o"
+       }
+      }
+     ],
+     "notation": {
+      "sets": {
+       "C": "[bcdfghklmnprstvz]",
+       "O": "[oō]"
+      }
+     },
+     "realisation": [
+      {
+       "id": "rule:zz-middle",
+       "when": {
+        "pos": "VERB",
+        "ends": "omai",
+        "feats": {
+         "VerbForm": "Fin"
+        }
+       },
+       "strip": [
+        "omai"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-active",
+       "when": {
+        "pos": "VERB",
+        "feats": {
+         "VerbForm": "Fin"
+        }
+       },
+       "strip": [
+        "o"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-o-noun",
+       "when": {
+        "pos": "NOUN",
+        "endsIn": "{O}s",
+        "feats": {
+         "Case": "Gen,Nom"
+        }
+       },
+       "strip": [
+        "os",
+        "ōs"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-a-noun",
+       "when": {
+        "pos": "NOUN",
+        "ends": "a",
+        "feats": {
+         "Case": "Gen,Nom"
+        }
+       },
+       "strip": [
+        "a"
+       ],
+       "blocks": []
+      }
+     ]
+    },
+    "lexicon": {
+     "language": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "lexemes": [
+      {
+       "id": "lexeme:1sg",
+       "realises": {
+        "Person": "1",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "has": {
+         "VerbForm": "Fin"
+        },
+        "lacks": [
+         "Person"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "omēn",
+         "after": {
+          "feats": {
+           "Tense": "Past"
+          }
+         },
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "on",
+         "after": {
+          "feats": {
+           "Tense": "Past"
+          }
+         }
+        },
+        {
+         "form": "omai",
+         "after": {
+          "class": "middle"
+         }
+        },
+        {
+         "form": "omai",
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "o"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:3sg",
+       "realises": {
+        "Person": "3",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "has": {
+         "VerbForm": "Fin"
+        },
+        "lacks": [
+         "Person"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "etai",
+         "base": {
+          "ends": "omai"
+         }
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gen",
+       "realises": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "ou",
+         "base": {
+          "endsIn": "{O}s"
+         }
+        },
+        {
+         "form": "ās"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:khora",
+       "pos": "NOUN",
+       "form": "khōra"
+      },
+      {
+       "id": "lexeme:legomai",
+       "pos": "VERB",
+       "form": "legomai",
+       "forms": [
+        {
+         "feats": {
+          "Tense": "Past"
+         },
+         "stem": "elek",
+         "status": "listed"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:logos",
+       "pos": "NOUN",
+       "form": "logos"
+      },
+      {
+       "id": "lexeme:luo",
+       "pos": "VERB",
+       "form": "luo"
+      },
+      {
+       "id": "lexeme:mainomai",
+       "pos": "VERB",
+       "form": "mainomai"
+      },
+      {
+       "id": "lexeme:ne",
+       "realises": {
+        "Polarity": "Neg"
+       },
+       "on": {
+        "at": "before",
+        "pos": [
+         "VERB"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "mē",
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "ou"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:past",
+       "realises": {
+        "Tense": "Past",
+        "VerbForm": "Fin"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "requires": [
+        "Person",
+        "Number"
+       ],
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:pheugo",
+       "pos": "VERB",
+       "classes": [
+        "middle"
+       ],
+       "form": "pheugo"
+      },
+      {
+       "id": "lexeme:pres",
+       "realises": {
+        "Tense": "Pres",
+        "VerbForm": "Fin"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "requires": [
+        "Person",
+        "Number"
+       ],
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      }
+     ]
+    },
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:pheugo",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ],
+    "blocking": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "pheug+o",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Person": "1",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "blocking off passes the class over: the regularised form"
+  },
+  {
+   "id": "realise/allomorphs/base/blocking-off",
+   "op": "realise-token",
+   "args": {
+    "language": {
+     "id": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "dimensions": {
+      "VERB": [
+       "Tense",
+       "Person",
+       "Number",
+       "VerbForm",
+       "Polarity"
+      ],
+      "NOUN": [
+       "Case",
+       "Number"
+      ]
+     },
+     "lexical": {
+      "NOUN": [
+       "Gender"
+      ]
+     },
+     "features": {
+      "Tense": [
+       "Past",
+       "Pres"
+      ],
+      "Person": [
+       "1",
+       "3"
+      ],
+      "Number": [
+       "Sing"
+      ],
+      "VerbForm": [
+       "Fin"
+      ],
+      "Polarity": [
+       "Neg"
+      ],
+      "Case": [
+       "Gen",
+       "Nom"
+      ],
+      "Gender": [
+       "Fem",
+       "Masc"
+      ]
+     },
+     "requires": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Case"
+      ]
+     },
+     "classes": [
+      {
+       "id": "middle",
+       "pos": "VERB",
+       "gloss": {
+        "en": "middle endings on a lemma in -o"
+       }
+      }
+     ],
+     "notation": {
+      "sets": {
+       "C": "[bcdfghklmnprstvz]",
+       "O": "[oō]"
+      }
+     },
+     "realisation": [
+      {
+       "id": "rule:zz-middle",
+       "when": {
+        "pos": "VERB",
+        "ends": "omai",
+        "feats": {
+         "VerbForm": "Fin"
+        }
+       },
+       "strip": [
+        "omai"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-active",
+       "when": {
+        "pos": "VERB",
+        "feats": {
+         "VerbForm": "Fin"
+        }
+       },
+       "strip": [
+        "o"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-o-noun",
+       "when": {
+        "pos": "NOUN",
+        "endsIn": "{O}s",
+        "feats": {
+         "Case": "Gen,Nom"
+        }
+       },
+       "strip": [
+        "os",
+        "ōs"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-a-noun",
+       "when": {
+        "pos": "NOUN",
+        "ends": "a",
+        "feats": {
+         "Case": "Gen,Nom"
+        }
+       },
+       "strip": [
+        "a"
+       ],
+       "blocks": []
+      }
+     ]
+    },
+    "lexicon": {
+     "language": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "lexemes": [
+      {
+       "id": "lexeme:1sg",
+       "realises": {
+        "Person": "1",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "has": {
+         "VerbForm": "Fin"
+        },
+        "lacks": [
+         "Person"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "omēn",
+         "after": {
+          "feats": {
+           "Tense": "Past"
+          }
+         },
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "on",
+         "after": {
+          "feats": {
+           "Tense": "Past"
+          }
+         }
+        },
+        {
+         "form": "omai",
+         "after": {
+          "class": "middle"
+         }
+        },
+        {
+         "form": "omai",
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "o"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:3sg",
+       "realises": {
+        "Person": "3",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "has": {
+         "VerbForm": "Fin"
+        },
+        "lacks": [
+         "Person"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "etai",
+         "base": {
+          "ends": "omai"
+         }
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gen",
+       "realises": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "ou",
+         "base": {
+          "endsIn": "{O}s"
+         }
+        },
+        {
+         "form": "ās"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:khora",
+       "pos": "NOUN",
+       "form": "khōra"
+      },
+      {
+       "id": "lexeme:legomai",
+       "pos": "VERB",
+       "form": "legomai",
+       "forms": [
+        {
+         "feats": {
+          "Tense": "Past"
+         },
+         "stem": "elek",
+         "status": "listed"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:logos",
+       "pos": "NOUN",
+       "form": "logos"
+      },
+      {
+       "id": "lexeme:luo",
+       "pos": "VERB",
+       "form": "luo"
+      },
+      {
+       "id": "lexeme:mainomai",
+       "pos": "VERB",
+       "form": "mainomai"
+      },
+      {
+       "id": "lexeme:ne",
+       "realises": {
+        "Polarity": "Neg"
+       },
+       "on": {
+        "at": "before",
+        "pos": [
+         "VERB"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "mē",
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "ou"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:past",
+       "realises": {
+        "Tense": "Past",
+        "VerbForm": "Fin"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "requires": [
+        "Person",
+        "Number"
+       ],
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:pheugo",
+       "pos": "VERB",
+       "classes": [
+        "middle"
+       ],
+       "form": "pheugo"
+      },
+      {
+       "id": "lexeme:pres",
+       "realises": {
+        "Tense": "Pres",
+        "VerbForm": "Fin"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "requires": [
+        "Person",
+        "Number"
+       ],
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      }
+     ]
+    },
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mainomai",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ],
+    "blocking": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "main+omai",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Person": "1",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "blocking off keeps the lemma's ending, as a rule's `ends` is kept: it is no class"
+  },
+  {
+   "id": "realise/allomorphs/base/only",
+   "op": "realise-token",
+   "args": {
+    "language": {
+     "id": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "dimensions": {
+      "VERB": [
+       "Tense",
+       "Person",
+       "Number",
+       "VerbForm",
+       "Polarity"
+      ],
+      "NOUN": [
+       "Case",
+       "Number"
+      ]
+     },
+     "lexical": {
+      "NOUN": [
+       "Gender"
+      ]
+     },
+     "features": {
+      "Tense": [
+       "Past",
+       "Pres"
+      ],
+      "Person": [
+       "1",
+       "3"
+      ],
+      "Number": [
+       "Sing"
+      ],
+      "VerbForm": [
+       "Fin"
+      ],
+      "Polarity": [
+       "Neg"
+      ],
+      "Case": [
+       "Gen",
+       "Nom"
+      ],
+      "Gender": [
+       "Fem",
+       "Masc"
+      ]
+     },
+     "requires": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Case"
+      ]
+     },
+     "classes": [
+      {
+       "id": "middle",
+       "pos": "VERB",
+       "gloss": {
+        "en": "middle endings on a lemma in -o"
+       }
+      }
+     ],
+     "notation": {
+      "sets": {
+       "C": "[bcdfghklmnprstvz]",
+       "O": "[oō]"
+      }
+     },
+     "realisation": [
+      {
+       "id": "rule:zz-middle",
+       "when": {
+        "pos": "VERB",
+        "ends": "omai",
+        "feats": {
+         "VerbForm": "Fin"
+        }
+       },
+       "strip": [
+        "omai"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-active",
+       "when": {
+        "pos": "VERB",
+        "feats": {
+         "VerbForm": "Fin"
+        }
+       },
+       "strip": [
+        "o"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-o-noun",
+       "when": {
+        "pos": "NOUN",
+        "endsIn": "{O}s",
+        "feats": {
+         "Case": "Gen,Nom"
+        }
+       },
+       "strip": [
+        "os",
+        "ōs"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-a-noun",
+       "when": {
+        "pos": "NOUN",
+        "ends": "a",
+        "feats": {
+         "Case": "Gen,Nom"
+        }
+       },
+       "strip": [
+        "a"
+       ],
+       "blocks": []
+      }
+     ]
+    },
+    "lexicon": {
+     "language": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "lexemes": [
+      {
+       "id": "lexeme:1sg",
+       "realises": {
+        "Person": "1",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "has": {
+         "VerbForm": "Fin"
+        },
+        "lacks": [
+         "Person"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "omēn",
+         "after": {
+          "feats": {
+           "Tense": "Past"
+          }
+         },
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "on",
+         "after": {
+          "feats": {
+           "Tense": "Past"
+          }
+         }
+        },
+        {
+         "form": "omai",
+         "after": {
+          "class": "middle"
+         }
+        },
+        {
+         "form": "omai",
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "o"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:3sg",
+       "realises": {
+        "Person": "3",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "has": {
+         "VerbForm": "Fin"
+        },
+        "lacks": [
+         "Person"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "etai",
+         "base": {
+          "ends": "omai"
+         }
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gen",
+       "realises": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "ou",
+         "base": {
+          "endsIn": "{O}s"
+         }
+        },
+        {
+         "form": "ās"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:khora",
+       "pos": "NOUN",
+       "form": "khōra"
+      },
+      {
+       "id": "lexeme:legomai",
+       "pos": "VERB",
+       "form": "legomai",
+       "forms": [
+        {
+         "feats": {
+          "Tense": "Past"
+         },
+         "stem": "elek",
+         "status": "listed"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:logos",
+       "pos": "NOUN",
+       "form": "logos"
+      },
+      {
+       "id": "lexeme:luo",
+       "pos": "VERB",
+       "form": "luo"
+      },
+      {
+       "id": "lexeme:mainomai",
+       "pos": "VERB",
+       "form": "mainomai"
+      },
+      {
+       "id": "lexeme:ne",
+       "realises": {
+        "Polarity": "Neg"
+       },
+       "on": {
+        "at": "before",
+        "pos": [
+         "VERB"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "mē",
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "ou"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:past",
+       "realises": {
+        "Tense": "Past",
+        "VerbForm": "Fin"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "requires": [
+        "Person",
+        "Number"
+       ],
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:pheugo",
+       "pos": "VERB",
+       "classes": [
+        "middle"
+       ],
+       "form": "pheugo"
+      },
+      {
+       "id": "lexeme:pres",
+       "realises": {
+        "Tense": "Pres",
+        "VerbForm": "Fin"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "requires": [
+        "Person",
+        "Number"
+       ],
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      }
+     ]
+    },
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mainomai",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:3sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "main+etai",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Person": "3",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "an affix whose one allomorph reads the base's form"
+  },
+  {
+   "id": "realise/allomorphs/base/only/none-holds",
+   "op": "realise-token",
+   "args": {
+    "language": {
+     "id": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "dimensions": {
+      "VERB": [
+       "Tense",
+       "Person",
+       "Number",
+       "VerbForm",
+       "Polarity"
+      ],
+      "NOUN": [
+       "Case",
+       "Number"
+      ]
+     },
+     "lexical": {
+      "NOUN": [
+       "Gender"
+      ]
+     },
+     "features": {
+      "Tense": [
+       "Past",
+       "Pres"
+      ],
+      "Person": [
+       "1",
+       "3"
+      ],
+      "Number": [
+       "Sing"
+      ],
+      "VerbForm": [
+       "Fin"
+      ],
+      "Polarity": [
+       "Neg"
+      ],
+      "Case": [
+       "Gen",
+       "Nom"
+      ],
+      "Gender": [
+       "Fem",
+       "Masc"
+      ]
+     },
+     "requires": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Case"
+      ]
+     },
+     "classes": [
+      {
+       "id": "middle",
+       "pos": "VERB",
+       "gloss": {
+        "en": "middle endings on a lemma in -o"
+       }
+      }
+     ],
+     "notation": {
+      "sets": {
+       "C": "[bcdfghklmnprstvz]",
+       "O": "[oō]"
+      }
+     },
+     "realisation": [
+      {
+       "id": "rule:zz-middle",
+       "when": {
+        "pos": "VERB",
+        "ends": "omai",
+        "feats": {
+         "VerbForm": "Fin"
+        }
+       },
+       "strip": [
+        "omai"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-active",
+       "when": {
+        "pos": "VERB",
+        "feats": {
+         "VerbForm": "Fin"
+        }
+       },
+       "strip": [
+        "o"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-o-noun",
+       "when": {
+        "pos": "NOUN",
+        "endsIn": "{O}s",
+        "feats": {
+         "Case": "Gen,Nom"
+        }
+       },
+       "strip": [
+        "os",
+        "ōs"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-a-noun",
+       "when": {
+        "pos": "NOUN",
+        "ends": "a",
+        "feats": {
+         "Case": "Gen,Nom"
+        }
+       },
+       "strip": [
+        "a"
+       ],
+       "blocks": []
+      }
+     ]
+    },
+    "lexicon": {
+     "language": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "lexemes": [
+      {
+       "id": "lexeme:1sg",
+       "realises": {
+        "Person": "1",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "has": {
+         "VerbForm": "Fin"
+        },
+        "lacks": [
+         "Person"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "omēn",
+         "after": {
+          "feats": {
+           "Tense": "Past"
+          }
+         },
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "on",
+         "after": {
+          "feats": {
+           "Tense": "Past"
+          }
+         }
+        },
+        {
+         "form": "omai",
+         "after": {
+          "class": "middle"
+         }
+        },
+        {
+         "form": "omai",
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "o"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:3sg",
+       "realises": {
+        "Person": "3",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "has": {
+         "VerbForm": "Fin"
+        },
+        "lacks": [
+         "Person"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "etai",
+         "base": {
+          "ends": "omai"
+         }
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gen",
+       "realises": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "ou",
+         "base": {
+          "endsIn": "{O}s"
+         }
+        },
+        {
+         "form": "ās"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:khora",
+       "pos": "NOUN",
+       "form": "khōra"
+      },
+      {
+       "id": "lexeme:legomai",
+       "pos": "VERB",
+       "form": "legomai",
+       "forms": [
+        {
+         "feats": {
+          "Tense": "Past"
+         },
+         "stem": "elek",
+         "status": "listed"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:logos",
+       "pos": "NOUN",
+       "form": "logos"
+      },
+      {
+       "id": "lexeme:luo",
+       "pos": "VERB",
+       "form": "luo"
+      },
+      {
+       "id": "lexeme:mainomai",
+       "pos": "VERB",
+       "form": "mainomai"
+      },
+      {
+       "id": "lexeme:ne",
+       "realises": {
+        "Polarity": "Neg"
+       },
+       "on": {
+        "at": "before",
+        "pos": [
+         "VERB"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "mē",
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "ou"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:past",
+       "realises": {
+        "Tense": "Past",
+        "VerbForm": "Fin"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "requires": [
+        "Person",
+        "Number"
+       ],
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:pheugo",
+       "pos": "VERB",
+       "classes": [
+        "middle"
+       ],
+       "form": "pheugo"
+      },
+      {
+       "id": "lexeme:pres",
+       "realises": {
+        "Tense": "Pres",
+        "VerbForm": "Fin"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "requires": [
+        "Person",
+        "Number"
+       ],
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      }
+     ]
+    },
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:luo",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:3sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "form",
+     "lexeme": "lexeme:3sg"
+    }
+   },
+   "note": "where that allomorph's base condition does not hold there is no form"
+  },
+  {
+   "id": "realise/allomorphs/base/before",
+   "op": "realise-token",
+   "args": {
+    "language": {
+     "id": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "dimensions": {
+      "VERB": [
+       "Tense",
+       "Person",
+       "Number",
+       "VerbForm",
+       "Polarity"
+      ],
+      "NOUN": [
+       "Case",
+       "Number"
+      ]
+     },
+     "lexical": {
+      "NOUN": [
+       "Gender"
+      ]
+     },
+     "features": {
+      "Tense": [
+       "Past",
+       "Pres"
+      ],
+      "Person": [
+       "1",
+       "3"
+      ],
+      "Number": [
+       "Sing"
+      ],
+      "VerbForm": [
+       "Fin"
+      ],
+      "Polarity": [
+       "Neg"
+      ],
+      "Case": [
+       "Gen",
+       "Nom"
+      ],
+      "Gender": [
+       "Fem",
+       "Masc"
+      ]
+     },
+     "requires": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Case"
+      ]
+     },
+     "classes": [
+      {
+       "id": "middle",
+       "pos": "VERB",
+       "gloss": {
+        "en": "middle endings on a lemma in -o"
+       }
+      }
+     ],
+     "notation": {
+      "sets": {
+       "C": "[bcdfghklmnprstvz]",
+       "O": "[oō]"
+      }
+     },
+     "realisation": [
+      {
+       "id": "rule:zz-middle",
+       "when": {
+        "pos": "VERB",
+        "ends": "omai",
+        "feats": {
+         "VerbForm": "Fin"
+        }
+       },
+       "strip": [
+        "omai"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-active",
+       "when": {
+        "pos": "VERB",
+        "feats": {
+         "VerbForm": "Fin"
+        }
+       },
+       "strip": [
+        "o"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-o-noun",
+       "when": {
+        "pos": "NOUN",
+        "endsIn": "{O}s",
+        "feats": {
+         "Case": "Gen,Nom"
+        }
+       },
+       "strip": [
+        "os",
+        "ōs"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-a-noun",
+       "when": {
+        "pos": "NOUN",
+        "ends": "a",
+        "feats": {
+         "Case": "Gen,Nom"
+        }
+       },
+       "strip": [
+        "a"
+       ],
+       "blocks": []
+      }
+     ]
+    },
+    "lexicon": {
+     "language": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "lexemes": [
+      {
+       "id": "lexeme:1sg",
+       "realises": {
+        "Person": "1",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "has": {
+         "VerbForm": "Fin"
+        },
+        "lacks": [
+         "Person"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "omēn",
+         "after": {
+          "feats": {
+           "Tense": "Past"
+          }
+         },
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "on",
+         "after": {
+          "feats": {
+           "Tense": "Past"
+          }
+         }
+        },
+        {
+         "form": "omai",
+         "after": {
+          "class": "middle"
+         }
+        },
+        {
+         "form": "omai",
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "o"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:3sg",
+       "realises": {
+        "Person": "3",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "has": {
+         "VerbForm": "Fin"
+        },
+        "lacks": [
+         "Person"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "etai",
+         "base": {
+          "ends": "omai"
+         }
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gen",
+       "realises": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "ou",
+         "base": {
+          "endsIn": "{O}s"
+         }
+        },
+        {
+         "form": "ās"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:khora",
+       "pos": "NOUN",
+       "form": "khōra"
+      },
+      {
+       "id": "lexeme:legomai",
+       "pos": "VERB",
+       "form": "legomai",
+       "forms": [
+        {
+         "feats": {
+          "Tense": "Past"
+         },
+         "stem": "elek",
+         "status": "listed"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:logos",
+       "pos": "NOUN",
+       "form": "logos"
+      },
+      {
+       "id": "lexeme:luo",
+       "pos": "VERB",
+       "form": "luo"
+      },
+      {
+       "id": "lexeme:mainomai",
+       "pos": "VERB",
+       "form": "mainomai"
+      },
+      {
+       "id": "lexeme:ne",
+       "realises": {
+        "Polarity": "Neg"
+       },
+       "on": {
+        "at": "before",
+        "pos": [
+         "VERB"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "mē",
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "ou"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:past",
+       "realises": {
+        "Tense": "Past",
+        "VerbForm": "Fin"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "requires": [
+        "Person",
+        "Number"
+       ],
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:pheugo",
+       "pos": "VERB",
+       "classes": [
+        "middle"
+       ],
+       "form": "pheugo"
+      },
+      {
+       "id": "lexeme:pres",
+       "realises": {
+        "Tense": "Pres",
+        "VerbForm": "Fin"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "requires": [
+        "Person",
+        "Number"
+       ],
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      }
+     ]
+    },
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ne"
+     },
+     {
+      "lexeme": "lexeme:mainomai",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "mē+main+omai",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Polarity": "Neg",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Person": "1",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "a lexeme before its base reads the base's form too"
+  },
+  {
+   "id": "realise/allomorphs/base/before/elsewhere",
+   "op": "realise-token",
+   "args": {
+    "language": {
+     "id": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "dimensions": {
+      "VERB": [
+       "Tense",
+       "Person",
+       "Number",
+       "VerbForm",
+       "Polarity"
+      ],
+      "NOUN": [
+       "Case",
+       "Number"
+      ]
+     },
+     "lexical": {
+      "NOUN": [
+       "Gender"
+      ]
+     },
+     "features": {
+      "Tense": [
+       "Past",
+       "Pres"
+      ],
+      "Person": [
+       "1",
+       "3"
+      ],
+      "Number": [
+       "Sing"
+      ],
+      "VerbForm": [
+       "Fin"
+      ],
+      "Polarity": [
+       "Neg"
+      ],
+      "Case": [
+       "Gen",
+       "Nom"
+      ],
+      "Gender": [
+       "Fem",
+       "Masc"
+      ]
+     },
+     "requires": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Case"
+      ]
+     },
+     "classes": [
+      {
+       "id": "middle",
+       "pos": "VERB",
+       "gloss": {
+        "en": "middle endings on a lemma in -o"
+       }
+      }
+     ],
+     "notation": {
+      "sets": {
+       "C": "[bcdfghklmnprstvz]",
+       "O": "[oō]"
+      }
+     },
+     "realisation": [
+      {
+       "id": "rule:zz-middle",
+       "when": {
+        "pos": "VERB",
+        "ends": "omai",
+        "feats": {
+         "VerbForm": "Fin"
+        }
+       },
+       "strip": [
+        "omai"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-active",
+       "when": {
+        "pos": "VERB",
+        "feats": {
+         "VerbForm": "Fin"
+        }
+       },
+       "strip": [
+        "o"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-o-noun",
+       "when": {
+        "pos": "NOUN",
+        "endsIn": "{O}s",
+        "feats": {
+         "Case": "Gen,Nom"
+        }
+       },
+       "strip": [
+        "os",
+        "ōs"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-a-noun",
+       "when": {
+        "pos": "NOUN",
+        "ends": "a",
+        "feats": {
+         "Case": "Gen,Nom"
+        }
+       },
+       "strip": [
+        "a"
+       ],
+       "blocks": []
+      }
+     ]
+    },
+    "lexicon": {
+     "language": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "lexemes": [
+      {
+       "id": "lexeme:1sg",
+       "realises": {
+        "Person": "1",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "has": {
+         "VerbForm": "Fin"
+        },
+        "lacks": [
+         "Person"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "omēn",
+         "after": {
+          "feats": {
+           "Tense": "Past"
+          }
+         },
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "on",
+         "after": {
+          "feats": {
+           "Tense": "Past"
+          }
+         }
+        },
+        {
+         "form": "omai",
+         "after": {
+          "class": "middle"
+         }
+        },
+        {
+         "form": "omai",
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "o"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:3sg",
+       "realises": {
+        "Person": "3",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "has": {
+         "VerbForm": "Fin"
+        },
+        "lacks": [
+         "Person"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "etai",
+         "base": {
+          "ends": "omai"
+         }
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gen",
+       "realises": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "ou",
+         "base": {
+          "endsIn": "{O}s"
+         }
+        },
+        {
+         "form": "ās"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:khora",
+       "pos": "NOUN",
+       "form": "khōra"
+      },
+      {
+       "id": "lexeme:legomai",
+       "pos": "VERB",
+       "form": "legomai",
+       "forms": [
+        {
+         "feats": {
+          "Tense": "Past"
+         },
+         "stem": "elek",
+         "status": "listed"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:logos",
+       "pos": "NOUN",
+       "form": "logos"
+      },
+      {
+       "id": "lexeme:luo",
+       "pos": "VERB",
+       "form": "luo"
+      },
+      {
+       "id": "lexeme:mainomai",
+       "pos": "VERB",
+       "form": "mainomai"
+      },
+      {
+       "id": "lexeme:ne",
+       "realises": {
+        "Polarity": "Neg"
+       },
+       "on": {
+        "at": "before",
+        "pos": [
+         "VERB"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "mē",
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "ou"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:past",
+       "realises": {
+        "Tense": "Past",
+        "VerbForm": "Fin"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "requires": [
+        "Person",
+        "Number"
+       ],
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:pheugo",
+       "pos": "VERB",
+       "classes": [
+        "middle"
+       ],
+       "form": "pheugo"
+      },
+      {
+       "id": "lexeme:pres",
+       "realises": {
+        "Tense": "Pres",
+        "VerbForm": "Fin"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "requires": [
+        "Person",
+        "Number"
+       ],
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      }
+     ]
+    },
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ne"
+     },
+     {
+      "lexeme": "lexeme:luo",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ou+lu+o",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Polarity": "Neg",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Person": "1",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "before a base cited otherwise: the allomorph used elsewhere"
+  },
+  {
+   "id": "realise/allomorphs/base/ends-in",
+   "op": "realise-token",
+   "args": {
+    "language": {
+     "id": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "dimensions": {
+      "VERB": [
+       "Tense",
+       "Person",
+       "Number",
+       "VerbForm",
+       "Polarity"
+      ],
+      "NOUN": [
+       "Case",
+       "Number"
+      ]
+     },
+     "lexical": {
+      "NOUN": [
+       "Gender"
+      ]
+     },
+     "features": {
+      "Tense": [
+       "Past",
+       "Pres"
+      ],
+      "Person": [
+       "1",
+       "3"
+      ],
+      "Number": [
+       "Sing"
+      ],
+      "VerbForm": [
+       "Fin"
+      ],
+      "Polarity": [
+       "Neg"
+      ],
+      "Case": [
+       "Gen",
+       "Nom"
+      ],
+      "Gender": [
+       "Fem",
+       "Masc"
+      ]
+     },
+     "requires": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Case"
+      ]
+     },
+     "classes": [
+      {
+       "id": "middle",
+       "pos": "VERB",
+       "gloss": {
+        "en": "middle endings on a lemma in -o"
+       }
+      }
+     ],
+     "notation": {
+      "sets": {
+       "C": "[bcdfghklmnprstvz]",
+       "O": "[oō]"
+      }
+     },
+     "realisation": [
+      {
+       "id": "rule:zz-middle",
+       "when": {
+        "pos": "VERB",
+        "ends": "omai",
+        "feats": {
+         "VerbForm": "Fin"
+        }
+       },
+       "strip": [
+        "omai"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-active",
+       "when": {
+        "pos": "VERB",
+        "feats": {
+         "VerbForm": "Fin"
+        }
+       },
+       "strip": [
+        "o"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-o-noun",
+       "when": {
+        "pos": "NOUN",
+        "endsIn": "{O}s",
+        "feats": {
+         "Case": "Gen,Nom"
+        }
+       },
+       "strip": [
+        "os",
+        "ōs"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-a-noun",
+       "when": {
+        "pos": "NOUN",
+        "ends": "a",
+        "feats": {
+         "Case": "Gen,Nom"
+        }
+       },
+       "strip": [
+        "a"
+       ],
+       "blocks": []
+      }
+     ]
+    },
+    "lexicon": {
+     "language": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "lexemes": [
+      {
+       "id": "lexeme:1sg",
+       "realises": {
+        "Person": "1",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "has": {
+         "VerbForm": "Fin"
+        },
+        "lacks": [
+         "Person"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "omēn",
+         "after": {
+          "feats": {
+           "Tense": "Past"
+          }
+         },
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "on",
+         "after": {
+          "feats": {
+           "Tense": "Past"
+          }
+         }
+        },
+        {
+         "form": "omai",
+         "after": {
+          "class": "middle"
+         }
+        },
+        {
+         "form": "omai",
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "o"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:3sg",
+       "realises": {
+        "Person": "3",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "has": {
+         "VerbForm": "Fin"
+        },
+        "lacks": [
+         "Person"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "etai",
+         "base": {
+          "ends": "omai"
+         }
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gen",
+       "realises": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "ou",
+         "base": {
+          "endsIn": "{O}s"
+         }
+        },
+        {
+         "form": "ās"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:khora",
+       "pos": "NOUN",
+       "form": "khōra"
+      },
+      {
+       "id": "lexeme:legomai",
+       "pos": "VERB",
+       "form": "legomai",
+       "forms": [
+        {
+         "feats": {
+          "Tense": "Past"
+         },
+         "stem": "elek",
+         "status": "listed"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:logos",
+       "pos": "NOUN",
+       "form": "logos"
+      },
+      {
+       "id": "lexeme:luo",
+       "pos": "VERB",
+       "form": "luo"
+      },
+      {
+       "id": "lexeme:mainomai",
+       "pos": "VERB",
+       "form": "mainomai"
+      },
+      {
+       "id": "lexeme:ne",
+       "realises": {
+        "Polarity": "Neg"
+       },
+       "on": {
+        "at": "before",
+        "pos": [
+         "VERB"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "mē",
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "ou"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:past",
+       "realises": {
+        "Tense": "Past",
+        "VerbForm": "Fin"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "requires": [
+        "Person",
+        "Number"
+       ],
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:pheugo",
+       "pos": "VERB",
+       "classes": [
+        "middle"
+       ],
+       "form": "pheugo"
+      },
+      {
+       "id": "lexeme:pres",
+       "realises": {
+        "Tense": "Pres",
+        "VerbForm": "Fin"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "requires": [
+        "Person",
+        "Number"
+       ],
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      }
+     ]
+    },
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:logos",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:gen"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "log+ou",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Case": "Gen",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "endsIn: the base's form ends in what the pattern matches ({O}s), though the stem is log"
+  },
+  {
+   "id": "realise/allomorphs/base/ends-in/elsewhere",
+   "op": "realise-token",
+   "args": {
+    "language": {
+     "id": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "dimensions": {
+      "VERB": [
+       "Tense",
+       "Person",
+       "Number",
+       "VerbForm",
+       "Polarity"
+      ],
+      "NOUN": [
+       "Case",
+       "Number"
+      ]
+     },
+     "lexical": {
+      "NOUN": [
+       "Gender"
+      ]
+     },
+     "features": {
+      "Tense": [
+       "Past",
+       "Pres"
+      ],
+      "Person": [
+       "1",
+       "3"
+      ],
+      "Number": [
+       "Sing"
+      ],
+      "VerbForm": [
+       "Fin"
+      ],
+      "Polarity": [
+       "Neg"
+      ],
+      "Case": [
+       "Gen",
+       "Nom"
+      ],
+      "Gender": [
+       "Fem",
+       "Masc"
+      ]
+     },
+     "requires": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Case"
+      ]
+     },
+     "classes": [
+      {
+       "id": "middle",
+       "pos": "VERB",
+       "gloss": {
+        "en": "middle endings on a lemma in -o"
+       }
+      }
+     ],
+     "notation": {
+      "sets": {
+       "C": "[bcdfghklmnprstvz]",
+       "O": "[oō]"
+      }
+     },
+     "realisation": [
+      {
+       "id": "rule:zz-middle",
+       "when": {
+        "pos": "VERB",
+        "ends": "omai",
+        "feats": {
+         "VerbForm": "Fin"
+        }
+       },
+       "strip": [
+        "omai"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-active",
+       "when": {
+        "pos": "VERB",
+        "feats": {
+         "VerbForm": "Fin"
+        }
+       },
+       "strip": [
+        "o"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-o-noun",
+       "when": {
+        "pos": "NOUN",
+        "endsIn": "{O}s",
+        "feats": {
+         "Case": "Gen,Nom"
+        }
+       },
+       "strip": [
+        "os",
+        "ōs"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-a-noun",
+       "when": {
+        "pos": "NOUN",
+        "ends": "a",
+        "feats": {
+         "Case": "Gen,Nom"
+        }
+       },
+       "strip": [
+        "a"
+       ],
+       "blocks": []
+      }
+     ]
+    },
+    "lexicon": {
+     "language": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "lexemes": [
+      {
+       "id": "lexeme:1sg",
+       "realises": {
+        "Person": "1",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "has": {
+         "VerbForm": "Fin"
+        },
+        "lacks": [
+         "Person"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "omēn",
+         "after": {
+          "feats": {
+           "Tense": "Past"
+          }
+         },
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "on",
+         "after": {
+          "feats": {
+           "Tense": "Past"
+          }
+         }
+        },
+        {
+         "form": "omai",
+         "after": {
+          "class": "middle"
+         }
+        },
+        {
+         "form": "omai",
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "o"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:3sg",
+       "realises": {
+        "Person": "3",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "has": {
+         "VerbForm": "Fin"
+        },
+        "lacks": [
+         "Person"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "etai",
+         "base": {
+          "ends": "omai"
+         }
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gen",
+       "realises": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "ou",
+         "base": {
+          "endsIn": "{O}s"
+         }
+        },
+        {
+         "form": "ās"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:khora",
+       "pos": "NOUN",
+       "form": "khōra"
+      },
+      {
+       "id": "lexeme:legomai",
+       "pos": "VERB",
+       "form": "legomai",
+       "forms": [
+        {
+         "feats": {
+          "Tense": "Past"
+         },
+         "stem": "elek",
+         "status": "listed"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:logos",
+       "pos": "NOUN",
+       "form": "logos"
+      },
+      {
+       "id": "lexeme:luo",
+       "pos": "VERB",
+       "form": "luo"
+      },
+      {
+       "id": "lexeme:mainomai",
+       "pos": "VERB",
+       "form": "mainomai"
+      },
+      {
+       "id": "lexeme:ne",
+       "realises": {
+        "Polarity": "Neg"
+       },
+       "on": {
+        "at": "before",
+        "pos": [
+         "VERB"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "mē",
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "ou"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:past",
+       "realises": {
+        "Tense": "Past",
+        "VerbForm": "Fin"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "requires": [
+        "Person",
+        "Number"
+       ],
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:pheugo",
+       "pos": "VERB",
+       "classes": [
+        "middle"
+       ],
+       "form": "pheugo"
+      },
+      {
+       "id": "lexeme:pres",
+       "realises": {
+        "Tense": "Pres",
+        "VerbForm": "Fin"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "requires": [
+        "Person",
+        "Number"
+       ],
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      }
+     ]
+    },
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:khora",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:gen"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "khōr+ās",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Case": "Gen",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "a base the pattern does not match"
+  },
+  {
+   "id": "realise/allomorphs/base/cell",
+   "op": "realise",
+   "args": {
+    "language": {
+     "id": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "dimensions": {
+      "VERB": [
+       "Tense",
+       "Person",
+       "Number",
+       "VerbForm",
+       "Polarity"
+      ],
+      "NOUN": [
+       "Case",
+       "Number"
+      ]
+     },
+     "lexical": {
+      "NOUN": [
+       "Gender"
+      ]
+     },
+     "features": {
+      "Tense": [
+       "Past",
+       "Pres"
+      ],
+      "Person": [
+       "1",
+       "3"
+      ],
+      "Number": [
+       "Sing"
+      ],
+      "VerbForm": [
+       "Fin"
+      ],
+      "Polarity": [
+       "Neg"
+      ],
+      "Case": [
+       "Gen",
+       "Nom"
+      ],
+      "Gender": [
+       "Fem",
+       "Masc"
+      ]
+     },
+     "requires": {
+      "VERB": [
+       "VerbForm"
+      ],
+      "NOUN": [
+       "Case"
+      ]
+     },
+     "classes": [
+      {
+       "id": "middle",
+       "pos": "VERB",
+       "gloss": {
+        "en": "middle endings on a lemma in -o"
+       }
+      }
+     ],
+     "notation": {
+      "sets": {
+       "C": "[bcdfghklmnprstvz]",
+       "O": "[oō]"
+      }
+     },
+     "realisation": [
+      {
+       "id": "rule:zz-middle",
+       "when": {
+        "pos": "VERB",
+        "ends": "omai",
+        "feats": {
+         "VerbForm": "Fin"
+        }
+       },
+       "strip": [
+        "omai"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-active",
+       "when": {
+        "pos": "VERB",
+        "feats": {
+         "VerbForm": "Fin"
+        }
+       },
+       "strip": [
+        "o"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-o-noun",
+       "when": {
+        "pos": "NOUN",
+        "endsIn": "{O}s",
+        "feats": {
+         "Case": "Gen,Nom"
+        }
+       },
+       "strip": [
+        "os",
+        "ōs"
+       ],
+       "blocks": []
+      },
+      {
+       "id": "rule:zz-a-noun",
+       "when": {
+        "pos": "NOUN",
+        "ends": "a",
+        "feats": {
+         "Case": "Gen,Nom"
+        }
+       },
+       "strip": [
+        "a"
+       ],
+       "blocks": []
+      }
+     ]
+    },
+    "lexicon": {
+     "language": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@allomorph-fixture",
+      "status": "draft"
+     },
+     "lexemes": [
+      {
+       "id": "lexeme:1sg",
+       "realises": {
+        "Person": "1",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "has": {
+         "VerbForm": "Fin"
+        },
+        "lacks": [
+         "Person"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "omēn",
+         "after": {
+          "feats": {
+           "Tense": "Past"
+          }
+         },
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "on",
+         "after": {
+          "feats": {
+           "Tense": "Past"
+          }
+         }
+        },
+        {
+         "form": "omai",
+         "after": {
+          "class": "middle"
+         }
+        },
+        {
+         "form": "omai",
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "o"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:3sg",
+       "realises": {
+        "Person": "3",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "has": {
+         "VerbForm": "Fin"
+        },
+        "lacks": [
+         "Person"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "etai",
+         "base": {
+          "ends": "omai"
+         }
+        }
+       ]
+      },
+      {
+       "id": "lexeme:gen",
+       "realises": {
+        "Case": "Gen",
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Case"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "ou",
+         "base": {
+          "endsIn": "{O}s"
+         }
+        },
+        {
+         "form": "ās"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:khora",
+       "pos": "NOUN",
+       "form": "khōra"
+      },
+      {
+       "id": "lexeme:legomai",
+       "pos": "VERB",
+       "form": "legomai",
+       "forms": [
+        {
+         "feats": {
+          "Tense": "Past"
+         },
+         "stem": "elek",
+         "status": "listed"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:logos",
+       "pos": "NOUN",
+       "form": "logos"
+      },
+      {
+       "id": "lexeme:luo",
+       "pos": "VERB",
+       "form": "luo"
+      },
+      {
+       "id": "lexeme:mainomai",
+       "pos": "VERB",
+       "form": "mainomai"
+      },
+      {
+       "id": "lexeme:ne",
+       "realises": {
+        "Polarity": "Neg"
+       },
+       "on": {
+        "at": "before",
+        "pos": [
+         "VERB"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "mē",
+         "base": {
+          "ends": "omai"
+         }
+        },
+        {
+         "form": "ou"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:past",
+       "realises": {
+        "Tense": "Past",
+        "VerbForm": "Fin"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "requires": [
+        "Person",
+        "Number"
+       ],
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:pheugo",
+       "pos": "VERB",
+       "classes": [
+        "middle"
+       ],
+       "form": "pheugo"
+      },
+      {
+       "id": "lexeme:pres",
+       "realises": {
+        "Tense": "Pres",
+        "VerbForm": "Fin"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "VERB"
+        ],
+        "lacks": [
+         "VerbForm"
+        ]
+       },
+       "requires": [
+        "Person",
+        "Number"
+       ],
+       "allomorphs": [
+        {
+         "form": ""
+        }
+       ]
+      }
+     ]
+    },
+    "lexeme": "lexeme:mainomai",
+    "cell": {
+     "Tense": "Past",
+     "VerbForm": "Fin",
+     "Person": "1",
+     "Number": "Sing"
+    },
+    "spellings": false,
+    "strict": true
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "main+omēn",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Tense": "Past",
+      "VerbForm": "Fin",
+      "Person": "1",
+      "Number": "Sing"
+     },
+     "inflected": true,
+     "merged": {
+      "before": [],
+      "after": [
+       "lexeme:past",
+       "lexeme:1sg"
+      ]
+     }
+    }
+   },
+   "note": "a cell realised as a paradigm lists it: the lexemes found for it, the ending by the lemma"
   }
  ]
 }
