@@ -29,7 +29,8 @@ lexemes:
   - {form: ی, spelled: {fa-Arab/standard: [ی]}}
 - id: lexeme:2sg.imp
   realises: {Number: Sing, Person: '2'}
-  'on': {at: after, pos: [VERB], has: {Mood: Sub}, lacks: [Person]}
+  # REVIEW: the negative imperative is na- in be-'s place (Yousef 2018 p. 245: ننویس, don't write!).
+  'on': {at: after, pos: [VERB], has: {Mood: Sub}, lacks: [Person], or: [{pos: [VERB], has: {Polarity: Neg, Tense: Pres}, lacks: [Person, Aspect]}]}
   gloss: {en: 'you, telling one person: no ending (ببین, look!)'}
   notes: {en: 'The imperative to one person is be- and the present stem alone (Yousef 2018 p. 244); to several it takes -id, as the subjunctive does: ببینید. The course writes the imperative with the subjunctive''s be- (subj), so this zero stands where the subjunctive has -i (ببینی).'}
   allomorphs:
@@ -149,6 +150,14 @@ lexemes:
   gloss: {en: cheap; inexpensive}
   form: اَرزان
   spelled: {fa-Arab/standard: [ارزان]}
+- id: lexeme:asan
+  pos: ADJ
+  gloss:
+    en: easy
+  form: آسان
+  spelled:
+    fa-Arab/standard:
+    - آسان
 - id: lexeme:ashpazkhane
   pos: NOUN
   gloss: {en: kitchen}
@@ -234,6 +243,25 @@ lexemes:
   notes: {en: "برف می\u200cآید: it's snowing."}
   form: بَرف
   spelled: {fa-Arab/standard: [برف]}
+- id: lexeme:bayad
+  pos: AUX
+  gloss:
+    en: must; have to; should
+  notes:
+    en: 'It never changes; the verb after it is subjunctive: باید بروم, I must go (Yousef 2018 section 11.10.1, p. 189).'
+  requires: []
+  form: بایَد
+  spelled:
+    fa-Arab/standard:
+    - باید
+- id: lexeme:baz
+  pos: ADJ
+  gloss:
+    en: 'open (باز کردن: to open)'
+  form: باز
+  spelled:
+    fa-Arab/standard:
+    - باز
 - id: lexeme:bazar
   pos: NOUN
   gloss: {en: bazaar; market}
@@ -303,7 +331,7 @@ lexemes:
   forms:
   # REVIEW: the copula's negative, of both versions (Yousef 2018 p. 183: nist, nistam), and its
   # independent version's 3sg present (hast, p. 183-185: existence, emphasis), which its tokens choose.
-  - {feats: {Polarity: Neg}, form: نیست, status: listed, statement: {author: 'llm:claude@rules-fa', status: draft}}
+  - {feats: {Polarity: Neg, Tense: Pres}, form: نیست, status: listed, statement: {author: 'llm:claude@rules-fa', status: draft}}  # the present's: the past is na- + bud- (نبود)
   - {feats: {Variant: Long}, form: هَست, status: listed, statement: {author: 'llm:claude@rules-fa', status: draft}}
   # REVIEW: the copula's infinitive is its form (its allomorphs are its present's: است, هست, ست)
   - {feats: {VerbForm: Inf}, form: بودَن, status: listed, statement: {author: 'llm:claude@rules-fa', status: draft}}
@@ -648,6 +676,16 @@ lexemes:
   - {feats: {Tense: Pres}, form: گیر, status: listed, statement: {author: 'llm:claude@rules-fa', status: draft}}
   allomorphs:
   - {spelled: {fa-Arab/standard: [گرفت]}}
+- id: lexeme:ghabl
+  pos: ADV
+  gloss:
+    en: 'before; earlier (قبل از: before)'
+  notes:
+    en: قبل از کاوه, before Kaveh; پیش از is its formal synonym (Yousef 2018 p. 134).
+  form: قَبل
+  spelled:
+    fa-Arab/standard:
+    - قبل
 - id: lexeme:ghadimi
   pos: ADJ
   gloss: {en: old (of things)}
@@ -727,6 +765,14 @@ lexemes:
   gloss: {en: 'last; past (هفتهٔ گذشته: last week)'}
   form: "گُذَشتِه\u06df"
   spelled: {fa-Arab/standard: [گذشته]}
+- id: lexeme:gush
+  pos: NOUN
+  gloss:
+    en: 'ear (گوش دادن: to listen)'
+  form: گوش
+  spelled:
+    fa-Arab/standard:
+    - گوش
 - id: lexeme:haft
   pos: NUM
   feats: {NumType: Card}
@@ -1753,6 +1799,14 @@ lexemes:
   gloss: {en: trip; journey; travel}
   form: سَفَر
   spelled: {fa-Arab/standard: [سفر]}
+- id: lexeme:sakht
+  pos: ADJ
+  gloss:
+    en: hard; difficult
+  form: سَخت
+  spelled:
+    fa-Arab/standard:
+    - سخت
 - id: lexeme:sal
   pos: NOUN
   gloss: {en: year; years (of age)}
@@ -1844,6 +1898,16 @@ lexemes:
   notes: {en: The Iranian week starts on Saturday; Friday is the weekly day off.}
   form: "شَنبِه\u06df"
   spelled: {fa-Arab/standard: [شنبه]}
+- id: lexeme:shayad
+  pos: ADV
+  gloss:
+    en: maybe; perhaps
+  notes:
+    en: 'With the subjunctive: شاید بداند, maybe he knows (Yousef 2018 p. 249).'
+  form: شایَد
+  spelled:
+    fa-Arab/standard:
+    - شاید
 - id: lexeme:sherkat
   pos: NOUN
   gloss: {en: company; firm}
@@ -1866,6 +1930,31 @@ lexemes:
   gloss: {en: Shiraz}
   form: شیراز
   spelled: {fa-Arab/standard: [شیراز]}
+- id: lexeme:shodan
+  pos: VERB
+  gloss:
+    en: to become; to get (present stem شو-)
+  notes:
+    en: 'A light verb: خسته شدن, to get tired; it makes the passive (Yousef 2018 sections 11.10.4, 12.13; p. 215: show, shav).'
+  form: شُدَن
+  spelled:
+    fa-Arab/standard:
+    - شدن
+  forms:
+  - feats:
+      Tense: Pres
+    form: شَو
+    status: listed
+    statement:
+      author: llm:claude@fa-closed-first-v1
+      status: draft
+  allomorphs:
+  - spelled:
+      fa-Arab/standard:
+      - شو
+  - spelled:
+      fa-Arab/standard:
+      - شد
 - id: lexeme:shoma
   pos: PRON
   feats: {PronType: Prs}
@@ -2008,6 +2097,14 @@ lexemes:
   gloss: {en: or}
   form: یا
   spelled: {fa-Arab/standard: [یا]}
+- id: lexeme:yad
+  pos: NOUN
+  gloss:
+    en: 'memory (یاد گرفتن: to learn)'
+  form: یاد
+  spelled:
+    fa-Arab/standard:
+    - یاد
 - id: lexeme:yakhchal
   pos: NOUN
   gloss: {en: fridge; refrigerator}
@@ -2025,6 +2122,31 @@ lexemes:
   gloss: {en: Sunday}
   form: "یِکشَنبِه\u06df"
   spelled: {fa-Arab/standard: [یکشنبه]}
+- id: lexeme:zadan
+  pos: VERB
+  gloss:
+    en: to hit; (with a noun) to make, do (present stem زن-)
+  notes:
+    en: 'A light verb: زنگ زدن, to ring, to call (Yousef 2018 p. 214: zan).'
+  form: زَدَن
+  spelled:
+    fa-Arab/standard:
+    - زدن
+  forms:
+  - feats:
+      Tense: Pres
+    form: زَن
+    status: listed
+    statement:
+      author: llm:claude@fa-closed-first-v1
+      status: draft
+  allomorphs:
+  - spelled:
+      fa-Arab/standard:
+      - زن
+  - spelled:
+      fa-Arab/standard:
+      - زد
 - id: lexeme:zan
   pos: NOUN
   gloss:
@@ -2033,6 +2155,14 @@ lexemes:
   spelled:
     fa-Arab/standard:
     - زن
+- id: lexeme:zang
+  pos: NOUN
+  gloss:
+    en: 'bell; ring (زنگ زدن: to ring, to call)'
+  form: زَنگ
+  spelled:
+    fa-Arab/standard:
+    - زنگ
 - id: lexeme:zemestan
   pos: NOUN
   gloss: {en: winter}

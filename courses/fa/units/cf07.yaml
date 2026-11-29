@@ -1,0 +1,421 @@
+# Persian (fa), the closed-first track (ADR 0162), unit 7: داشتن (have: no mi- in the present), خواستن and توانستن
+# with the subjunctive (be- + present stem + ending), باید and شاید, the imperative (be- + stem; -id to several;
+# na- in the negative) and the infinitive as a noun (Yousef 2018 sections 11.9-11.10, 12.10-12.11 and 10.1.3, pp.
+# 160, 188-193, 244-255). New hosts: سخت, آسان.
+# Written by the track's generator (library: nabu/notes/fa/generator); drafted by an LLM: every sentence awaits review.
+id: cf07
+title:
+  en: I have, I want, I can, I must
+cefr: A1
+nodes:
+- id: fa.cf07.have
+  kind: lesson
+  introduces:
+  - lexeme:dashtan
+- id: fa.cf07.want
+  kind: lesson
+  introduces:
+  - lexeme:khastan
+  - lexeme:subj
+- id: fa.cf07.can
+  kind: lesson
+  introduces:
+  - lexeme:tavanestan
+- id: fa.cf07.must
+  kind: lesson
+  introduces:
+  - lexeme:bayad
+  - lexeme:shayad
+- id: fa.cf07.write
+  kind: lesson
+  introduces:
+  - lexeme:2sg.imp
+  - lexeme:inf
+  - lexeme:sakht
+  - lexeme:asan
+sentences:
+- id: s.cf07.1
+  node: fa.cf07.have
+  forms:
+    fa-Arab/standard:
+      text: من یک کلید دارم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: یک, lexeme: yek, readings: {persian-transcription: yek}}, {surface: کلید, lexeme: kelid, readings: {persian-transcription: kelid}}, {surface: دارم, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 1sg,
+              surface: م}], readings: {persian-transcription: dā́ram}}]
+      reverse: |-
+        [من] یک کلید دارم
+        [من] کلیدی دارم
+  translations:
+    en: |-
+      I have a key.
+      I've got a key.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf07.2
+  node: fa.cf07.have
+  forms:
+    fa-Arab/standard:
+      text: تو نامه داری؟
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: داری, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: dā́ri}}]
+      reverse: |-
+        [تو] نامه داری
+        [شما] نامه دارید
+  translations:
+    en: |-
+      Do you have a letter?
+      Have you got a letter?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf07.3
+  node: fa.cf07.have
+  forms:
+    fa-Arab/standard:
+      text: کاوه کلید ندارد.
+      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: کلید, lexeme: kelid, readings: {persian-transcription: kelid}}, {surface: ندارد, lexemes: [{lexeme: neg, surface: ن}, {lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 3sg,
+              surface: د}], readings: {persian-transcription: ná-dārad}}]
+      reverse: کاوه کلید ندارد
+  translations:
+    en: |-
+      Kaveh doesn't have a key.
+      Kaveh has no key.
+      Kaveh hasn't got a key.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf07.4
+  node: fa.cf07.have
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها یک جعبه دارند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: یک, lexeme: yek, readings: {persian-transcription: yek}}, {surface: جعبه, lexeme: jabe, readings: {persian-transcription: jaʿbe}}, {surface: دارند, lexemes: [
+            {lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: dā́rand}}]
+      reverse: "آن\u200cها یک جعبه دارند\nایشان یک جعبه دارند\nآن\u200cها جعبه\u200cای دارند"
+  translations:
+    en: |-
+      They have a box.
+      They've got a box.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf07.5
+  node: fa.cf07.have
+  forms:
+    fa-Arab/standard:
+      text: "ما هیچ\u200cچیز نداریم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: "هیچ\u200cچیز", lexeme: hichchiz, readings: {persian-transcription: hič-čiz}}, {surface: نداریم, lexemes: [{lexeme: neg, surface: ن}, {lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 1pl,
+              surface: یم}], readings: {persian-transcription: ná-dārim}}]
+      reverse: "[ما] هیچ\u200cچیز نداریم"
+  translations:
+    en: |-
+      We have nothing.
+      We don't have anything.
+      We haven't got anything.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf07.6
+  node: fa.cf07.want
+  forms:
+    fa-Arab/standard:
+      text: "من می\u200cخواهم یک نامه بنویسم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: "می\u200cخواهم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-xāham}}, {surface: یک,
+          lexeme: yek, readings: {persian-transcription: yek}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: بنویسم, lexemes: [{lexeme: subj, surface: ب}, {lexeme: neveshtan, surface: نویس, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: bé-nevisam}}]
+      reverse: "[من] می\u200cخواهم یک نامه بنویسم\n[من] می\u200cخواهم نامه بنویسم"
+  translations:
+    en: I want to write a letter.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf07.7
+  node: fa.cf07.want
+  forms:
+    fa-Arab/standard:
+      text: "چه می\u200cخواهی بگویی؟"
+      tokens: [{surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: "می\u200cخواهی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-xāhi}}, {surface: بگویی,
+          lexemes: [{lexeme: subj, surface: ب}, {lexeme: goftan, surface: گوی, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: bé-guyi}}]
+      reverse: "چه می\u200cخواهی بگویی\nچه می\u200cخواهید بگویید"
+  translations:
+    en: What do you want to say?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf07.8
+  node: fa.cf07.want
+  forms:
+    fa-Arab/standard:
+      text: "نسرین می\u200cخواهد بداند."
+      tokens: [{surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: "می\u200cخواهد", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-xāhad}},
+        {surface: بداند, lexemes: [{lexeme: subj, surface: ب}, {lexeme: danestan, surface: دان, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: bé-dānad}}]
+      reverse: "نسرین می\u200cخواهد بداند"
+  translations:
+    en: Nasrin wants to know.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf07.9
+  node: fa.cf07.want
+  forms:
+    fa-Arab/standard:
+      text: "ما می\u200cخواهیم از کاوه بپرسیم."
+      tokens: [{surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: "می\u200cخواهیم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: mí-xāhim}}, {surface: از,
+          lexeme: az, readings: {persian-transcription: az}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: بپرسیم, lexemes: [{lexeme: subj, surface: ب}, {lexeme: pursidan, surface: پرس, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: یم}], readings: {persian-transcription: bé-porsim}}]
+      reverse: "[ما] می\u200cخواهیم از کاوه بپرسیم"
+  translations:
+    en: We want to ask Kaveh.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf07.10
+  node: fa.cf07.want
+  forms:
+    fa-Arab/standard:
+      text: "من نمی\u200cخواهم بدانم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: "نمی\u200cخواهم", lexemes: [{lexeme: neg, surface: ن}, {lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 1sg,
+              surface: م}], readings: {persian-transcription: né-mi-xāham}}, {surface: بدانم, lexemes: [{lexeme: subj, surface: ب}, {lexeme: danestan, surface: دان, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: bé-dānam}}]
+      reverse: "[من] نمی\u200cخواهم بدانم"
+  translations:
+    en: |-
+      I don't want to know.
+      I do not want to know.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf07.11
+  node: fa.cf07.can
+  forms:
+    fa-Arab/standard:
+      text: "من می\u200cتوانم بپرسم؟"
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: "می\u200cتوانم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: tavanestan, surface: توان, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-tavānam}}, {surface: بپرسم,
+          lexemes: [{lexeme: subj, surface: ب}, {lexeme: pursidan, surface: پرس, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: bé-porsam}}]
+      reverse: "[من] می\u200cتوانم بپرسم"
+  translations:
+    en: |-
+      Can I ask?
+      May I ask?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf07.12
+  node: fa.cf07.can
+  forms:
+    fa-Arab/standard:
+      text: "تو می\u200cتوانی به او بگویی؟"
+      tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: "می\u200cتوانی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: tavanestan, surface: توان, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-tavāni}}, {surface: به,
+          lexeme: be, readings: {persian-transcription: be}}, {surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: بگویی, lexemes: [{lexeme: subj, surface: ب}, {lexeme: goftan, surface: گوی, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: bé-guyi}}]
+      reverse: "[تو] می\u200cتوانی به او بگویی\n[شما] می\u200cتوانید به او بگویید"
+  translations:
+    en: |-
+      Can you tell him?
+      Can you tell her?
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf07.13
+  node: fa.cf07.can
+  forms:
+    fa-Arab/standard:
+      text: "نسرین نمی\u200cتواند نامه بنویسد."
+      tokens: [{surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: "نمی\u200cتواند", lexemes: [{lexeme: neg, surface: ن}, {lexeme: mi, surface: "می\u200c"}, {lexeme: tavanestan, surface: توان, base: true}, {lexeme: pres},
+            {lexeme: 3sg, surface: د}], readings: {persian-transcription: né-mi-tavānad}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: بنویسد, lexemes: [{lexeme: subj, surface: ب}, {lexeme: neveshtan, surface: نویس, base: true}, {lexeme: pres}, {lexeme: 3sg,
+              surface: د}], readings: {persian-transcription: bé-nevisad}}]
+      reverse: "نسرین نمی\u200cتواند نامه بنویسد"
+  translations:
+    en: |-
+      Nasrin can't write a letter.
+      Nasrin cannot write the letter.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf07.14
+  node: fa.cf07.can
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها می\u200cتوانند بدانند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: "می\u200cتوانند", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: tavanestan, surface: توان,
+              base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: mí-tavānand}}, {surface: بدانند, lexemes: [{lexeme: subj, surface: ب}, {lexeme: danestan, surface: دان, base: true}, {lexeme: pres}, {lexeme: 3pl,
+              surface: ند}], readings: {persian-transcription: bé-dānand}}]
+      reverse: "آن\u200cها می\u200cتوانند بدانند\nایشان می\u200cتوانند بدانند"
+  translations:
+    en: |-
+      They can know.
+      They are able to know.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf07.15
+  node: fa.cf07.must
+  forms:
+    fa-Arab/standard:
+      text: من باید به کاوه بگویم.
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: باید, lexeme: bayad, readings: {persian-transcription: bāyad}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: بگویم, lexemes: [{lexeme: subj, surface: ب}, {lexeme: goftan,
+              surface: گوی, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: bé-guyam}}]
+      reverse: '[من] باید به کاوه بگویم'
+  translations:
+    en: |-
+      I must tell Kaveh.
+      I have to tell Kaveh.
+      I should tell Kaveh.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf07.16
+  node: fa.cf07.must
+  forms:
+    fa-Arab/standard:
+      text: شما باید نامه بنویسید.
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: باید, lexeme: bayad, readings: {persian-transcription: bāyad}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: بنویسید, lexemes: [{lexeme: subj, surface: ب}, {lexeme: neveshtan, surface: نویس, base: true},
+            {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: bé-nevisid}}]
+      reverse: |-
+        [شما] باید نامه بنویسید
+        [تو] باید نامه بنویسی
+  translations:
+    en: |-
+      You must write a letter.
+      You have to write a letter.
+      You should write a letter.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf07.17
+  node: fa.cf07.must
+  forms:
+    fa-Arab/standard:
+      text: کاوه باید بداند.
+      tokens: [{surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: باید, lexeme: bayad, readings: {persian-transcription: bāyad}}, {surface: بداند, lexemes: [{lexeme: subj, surface: ب}, {lexeme: danestan, surface: دان, base: true}, {lexeme: pres}, {lexeme: 3sg,
+              surface: د}], readings: {persian-transcription: bé-dānad}}]
+      reverse: کاوه باید بداند
+  translations:
+    en: |-
+      Kaveh must know.
+      Kaveh has to know.
+      Kaveh should know.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf07.18
+  node: fa.cf07.must
+  forms:
+    fa-Arab/standard:
+      text: شاید او بداند.
+      tokens: [{surface: شاید, lexeme: shayad, readings: {persian-transcription: šāyad}}, {surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: بداند, lexemes: [{lexeme: subj, surface: ب}, {lexeme: danestan, surface: دان, base: true}, {lexeme: pres}, {lexeme: 3sg,
+              surface: د}], readings: {persian-transcription: bé-dānad}}]
+      reverse: شاید او بداند
+  translations:
+    en: |-
+      Maybe he knows.
+      Maybe she knows.
+      Perhaps he knows.
+      Perhaps she knows.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf07.19
+  node: fa.cf07.must
+  forms:
+    fa-Arab/standard:
+      text: شاید نسرین اینجاست.
+      tokens: [{surface: شاید, lexeme: shayad, readings: {persian-transcription: šāyad}}, {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: اینجاست, lexemes: [{lexeme: inja, surface: اینجا, base: true}, {lexeme: budan, surface: ست}], readings: {persian-transcription: injāst}}]
+      reverse: شاید نسرین اینجاست
+  translations:
+    en: |-
+      Maybe Nasrin is here.
+      Perhaps Nasrin is here.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf07.20
+  node: fa.cf07.write
+  forms:
+    fa-Arab/standard:
+      text: بنویس!
+      tokens: [{surface: بنویس, lexemes: [{lexeme: subj, surface: ب}, {lexeme: neveshtan, surface: نویس, base: true}, {lexeme: pres}, {lexeme: 2sg.imp}], readings: {persian-transcription: bé-nevis}}]
+      reverse: |-
+        بنویس
+        بنویسید
+  translations:
+    en: Write!
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf07.21
+  node: fa.cf07.write
+  forms:
+    fa-Arab/standard:
+      text: بگویید!
+      tokens: [{surface: بگویید, lexemes: [{lexeme: subj, surface: ب}, {lexeme: goftan, surface: گوی, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: bé-guyid}}]
+      reverse: |-
+        بگویید
+        بگو
+  translations:
+    en: |-
+      Say it!
+      Tell me!
+      Speak!
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf07.22
+  node: fa.cf07.write
+  forms:
+    fa-Arab/standard:
+      text: نگو!
+      tokens: [{surface: نگو, lexemes: [{lexeme: neg, surface: ن}, {lexeme: goftan, surface: گو, base: true}, {lexeme: pres}, {lexeme: 2sg.imp}], readings: {persian-transcription: ná-gu}}]
+      reverse: |-
+        نگو
+        نگویید
+  translations:
+    en: |-
+      Don't say it!
+      Don't tell!
+      Don't say!
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf07.23
+  node: fa.cf07.write
+  forms:
+    fa-Arab/standard:
+      text: به نسرین نامه بنویسید!
+      tokens: [{surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: بنویسید, lexemes: [{lexeme: subj, surface: ب}, {lexeme: neveshtan, surface: نویس, base: true},
+            {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: bé-nevisid}}]
+      reverse: |-
+        به نسرین نامه بنویسید
+        به نسرین نامه بنویس
+  translations:
+    en: |-
+      Write Nasrin a letter!
+      Write a letter to Nasrin!
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf07.24
+  node: fa.cf07.write
+  forms:
+    fa-Arab/standard:
+      text: نوشتن سخت است.
+      tokens: [{surface: نوشتن, lexemes: [{lexeme: neveshtan, base: true}, {lexeme: inf}], readings: {persian-transcription: neveštan}}, {surface: سخت, lexeme: sakht, readings: {persian-transcription: saxt}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: نوشتن سخت است
+  translations:
+    en: |-
+      Writing is hard.
+      Writing is difficult.
+      To write is hard.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf07.25
+  node: fa.cf07.write
+  forms:
+    fa-Arab/standard:
+      text: گفتن آسان است.
+      tokens: [{surface: گفتن, lexemes: [{lexeme: goftan, base: true}, {lexeme: inf}], readings: {persian-transcription: goftan}}, {surface: آسان, lexeme: asan, readings: {persian-transcription: āsān}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: گفتن آسان است
+  translations:
+    en: |-
+      Saying it is easy.
+      Saying is easy.
+      To say is easy.
+  provenance:
+    author: llm:claude@fa-closed-first-v1
+    status: draft
