@@ -765,8 +765,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   says the future (its label's note); reflexives cited with their clitic (`volať-sa`, spelled `volať sa`); a
   pronoun is one lexeme with every form (ja: mňa, ma, mi, mne, mnou); vocalized prepositions are spelled variants
   (v, vo). A masculine noun stores its animacy (no ending gives it); animals decline as things in the plural.
-- Tokens choose as es's do: a noun case and number; an agreeing word gender, case, number and, in the masculine,
-  animacy. Comparatives and superlatives are the adjective's (or adverb's) forms (`Degree`); the passive
+- A token's values are as es's (brought by lexemes since sk merges: Merging lexemes notes): a noun's case and
+  number; an agreeing word's gender, case, number and, in the masculine, animacy. Comparatives and superlatives are the adjective's (or adverb's) forms (`Degree`); the passive
   participle is its verb's, declined (`VerbForm: Part, Voice: Pass` with the agreement); `by` is AUX
   `{Mood: Cnd}`, the -l form beside it keeps `Tense: Past` (UD's way). Accept sets keep the clitics second.
 - The voice is Piper's `sk_SK-lili-medium` (CC-BY-4.0, one woman's voice for every line). After a sentence changes,
@@ -788,7 +788,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   in bar-Latn.moser.yaml (-n/-en, ia/ie, ß/ss, -sch/-scht), never accept-set alternatives; oa/ua is left out (it would
   take Boa for Bua). A new free variant needs vectors and a check that no two course words newly compare alike.
 - Central forms canonical (koan, isch, kemmen, gian, nit); other valleys' are notes. Standard German answers are wrong.
-- Nouns store gender (no defaults); tokens choose case and number, a noun's case its phrase's. Predicative adjectives
+- Nouns store gender (no defaults); a token's case and number (lexemes since bar merges), a noun's case its phrase's. Predicative adjectives
   carry no features. Fused forms are one token writing two lexemes: geat's, gip's (verb + 's), afn, mitn (preposition +
   the article written as n). The past is the perfect; wor is sein's past; tat + infinitive is `rule:tian-would`.
 - Voices: OmniVoice cloning two VinKo Corpus speakers (CC BY-NC-SA 4.0: U0430 Bozen, U1810 Meran), `language: de`;
@@ -996,7 +996,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   merges: a token is incomplete while a requirement is unmet (`Realisation.missing`), a lexeme merged where its `on`
   fails is `attach`, a feature brought twice `twice`; a form stored for the merged word covers the lexemes whose
   values it has (a broken plural). Feature values are abstract: learners learn lexemes. The citation form is a
-  mnemonic, a named merge. Stage 1 (the engine, conformance/realise-merge.json) is built; apc, chg, uz, fa and bar are converted (below), es next.
+  mnemonic, a named merge. Stage 1 (the engine, conformance/realise-merge.json) is built; apc, chg, uz, fa, bar and sk are converted (below), es next.
 - apc merges (2026-11-28, ADR 0159 step 2; docs/rules/apc.md): its tokens list the lexemes that bring a verb's,
   adjective's or noun's values (`{lexeme: ind}, {lexeme: impf-3}, {lexeme: shereb, base: true}, {lexeme: pl.verb}`);
   one merged into its base has no `surface`, nor has a base that writes the whole token. The compiler folds them into
@@ -1024,6 +1024,14 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   adjective or article its gender and number (`ms`, `fs`, `ns`; an article's `pl`), then the case; a pronoun the case.
   Leit's singular and olle's (class `plural-det`) are `none`. The clitic 's and the article's n in fused tokens (geat's,
   afn) still choose their values. A new bar token lists its lexemes, never `feats` on its base.
+- sk merges (2026-11-29, docs/rules/sk.md): its 38 realisation rules are affixes' allomorphs, written from them in the
+  rules' order, each with its rule's condition (`own` is read by an allomorph now). A case and number is one ending
+  (`nom.sg` … `ins.pl`) by declension, or by an agreeing word's gender (`masc`, `fem`, `neut`) and a masculine's
+  animacy (`anim`, `inan`), zeros before it; `cmp` -š-, `sup` naj- … -š- (a circumfix). A verb takes `pres` or `fut`
+  (byť, ísť) and a person ending by paradigm, or `imp.2sg`/`imp.2pl`/`imp.1pl`, `pst.m`/`f`/`n`/`pl`, `pass`, `inf`;
+  `neg` ne- before it (no rewrite); by `cnd`. A defective class is `none` (plural-only, no-degree, no-imperative; poď
+  is `imperative-only`). The pronouns still choose their values (ja's number is its own; kto has no number). A new sk
+  token lists its lexemes, never `feats` on its base (but a pronoun's).
 - What is learned (ADR 0159, the owner, 2026-11-28): lexemes only, zero ones included, never a feature value (values are
   names: labels, groupings, feedback's words); a rule branch is a memory under its lexeme. A card credits a lexeme only
   where the prompt decides it against the lexemes that could stand in its place (those merging onto the same word and

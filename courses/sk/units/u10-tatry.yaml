@@ -17,7 +17,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ideme na výlet.
-      tokens: [{surface: Ideme, lexeme: ísť, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: na, lexeme: na}, {surface: výlet, lexeme: výlet, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Ideme, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: na, lexeme: na}, {surface: výlet, lexemes: [{lexeme: výlet, base: true}, {lexeme: acc.sg}]}]
       reverse: (Ideme|My ideme) na výlet
   translations:
     en: |-
@@ -28,7 +28,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ideme do Tatier.
-      tokens: [{surface: Ideme, lexeme: ísť, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: do, lexeme: do}, {surface: Tatier, lexeme: tatry, feats: {Case: Gen, Number: Plur}}]
+      tokens: [{surface: Ideme, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: do, lexeme: do}, {surface: Tatier, lexemes: [{lexeme: tatry, base: true}, {lexeme: gen.pl}]}]
       reverse: (Ideme|My ideme) do Tatier
   translations:
     en: (We're|We are) going to the Tatras.
@@ -37,8 +37,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Tatry sú vysoké hory.
-      tokens: [{surface: Tatry, lexeme: tatry, feats: {Case: Nom, Number: Plur}}, {surface: sú, lexeme: byť, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: vysoké,
-          lexeme: vysoký, feats: {Case: Nom, Gender: Fem, Number: Plur}}, {surface: hory, lexeme: hora, feats: {Case: Nom, Number: Plur}}]
+      tokens: [{surface: Tatry, lexemes: [{lexeme: tatry, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: vysoké, lexemes: [{lexeme: vysoký, base: true}, {lexeme: fem}, {lexeme: nom.pl}]}, {surface: hory, lexemes: [{lexeme: hora, base: true}, {lexeme: nom.pl}]}]
       reverse: Tatry sú vysoké hory
   translations:
     en: The Tatras are high mountains.
@@ -47,7 +46,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Spíme na chate.
-      tokens: [{surface: Spíme, lexeme: spať, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: na, lexeme: na}, {surface: chate, lexeme: chata, feats: {Case: Loc, Number: Sing}}]
+      tokens: [{surface: Spíme, lexemes: [{lexeme: spať, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: na, lexeme: na}, {surface: chate, lexemes: [{lexeme: chata, base: true}, {lexeme: loc.sg}]}]
       reverse: (Spíme|My spíme) na chate
   translations:
     en: We (sleep|are sleeping) (in|at) a (mountain hut|hut|cottage).
@@ -56,8 +55,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Chata je vedľa jazera.
-      tokens: [{surface: Chata, lexeme: chata, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: vedľa,
-          lexeme: vedľa}, {surface: jazera, lexeme: jazero, feats: {Case: Gen, Number: Sing}}]
+      tokens: [{surface: Chata, lexemes: [{lexeme: chata, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vedľa, lexeme: vedľa}, {surface: jazera, lexemes: [{lexeme: jazero, base: true}, {lexeme: gen.sg}]}]
       reverse: Chata je vedľa jazera
   translations:
     en: The (hut|cottage) is next to the lake.
@@ -66,7 +64,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Som zo Žiliny.
-      tokens: [{surface: Som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: zo, lexeme: z}, {surface: Žiliny, lexeme: žilina, feats: {Case: Gen, Number: Sing}}]
+      tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: zo, lexeme: z}, {surface: Žiliny, lexemes: [{lexeme: žilina, base: true}, {lexeme: gen.sg}]}]
       reverse: (Som|Ja som) zo Žiliny
   translations:
     en: (I'm|I am) from Žilina.
@@ -75,7 +73,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Idem do mesta.
-      tokens: [{surface: Idem, lexeme: ísť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: do, lexeme: do}, {surface: mesta, lexeme: mesto, feats: {Case: Gen, Number: Sing}}]
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: do, lexeme: do}, {surface: mesta, lexemes: [{lexeme: mesto, base: true}, {lexeme: gen.sg}]}]
       reverse: (Idem|Ja idem) do mesta
   translations:
     en: |-
@@ -86,8 +84,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ideme do centra.
-      tokens: [{surface: Ideme, lexeme: ísť, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: do, lexeme: do}, {surface: centra, lexeme: centrum, feats: {Case: Gen,
-            Number: Sing}}]
+      tokens: [{surface: Ideme, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: do, lexeme: do}, {surface: centra, lexemes: [{lexeme: centrum, base: true}, {lexeme: gen.sg}]}]
       reverse: (Ideme|My ideme) do centra
   translations:
     en: |-
@@ -98,7 +95,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Sme u babky.
-      tokens: [{surface: Sme, lexeme: byť, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: u, lexeme: u}, {surface: babky, lexeme: babka, feats: {Case: Gen, Number: Sing}}]
+      tokens: [{surface: Sme, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: u, lexeme: u}, {surface: babky, lexemes: [{lexeme: babka, base: true}, {lexeme: gen.sg}]}]
       reverse: (Sme|My sme) u babky
   translations:
     en: |-
@@ -109,8 +106,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Babka býva v dedine.
-      tokens: [{surface: Babka, lexeme: babka, feats: {Case: Nom, Number: Sing}}, {surface: býva, lexeme: bývať, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: v,
-          lexeme: v}, {surface: dedine, lexeme: dedina, feats: {Case: Loc, Number: Sing}}]
+      tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: býva, lexemes: [{lexeme: bývať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: v, lexeme: v}, {surface: dedine, lexemes: [{lexeme: dedina, base: true}, {lexeme: loc.sg}]}]
       reverse: Babka býva v dedine
   translations:
     en: Grandma lives in a village.
@@ -119,8 +115,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Mám darček od Simony.
-      tokens: [{surface: Mám, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: darček, lexeme: darček, feats: {Case: Acc, Number: Sing}}, {surface: od,
-          lexeme: od}, {surface: Simony, lexeme: simona, feats: {Case: Gen, Number: Sing}}]
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: acc.sg}]}, {surface: od, lexeme: od}, {surface: Simony, lexemes: [{lexeme: simona, base: true}, {lexeme: gen.sg}]}]
       reverse: (Mám|Ja mám) darček od Simony
   translations:
     en: I have a (present|gift) from Simona.
@@ -129,8 +124,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Pijem kávu bez cukru.
-      tokens: [{surface: Pijem, lexeme: piť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: kávu, lexeme: káva, feats: {Case: Acc, Number: Sing}}, {surface: bez, lexeme: bez},
-        {surface: cukru, lexeme: cukor, feats: {Case: Gen, Number: Sing}}]
+      tokens: [{surface: Pijem, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: kávu, lexemes: [{lexeme: káva, base: true}, {lexeme: acc.sg}]}, {surface: bez, lexeme: bez}, {surface: cukru, lexemes: [{lexeme: cukor, base: true}, {lexeme: gen.sg}]}]
       reverse: (Pijem|Ja pijem) kávu bez cukru
   translations:
     en: I (drink|take) [my] coffee without sugar.
@@ -139,8 +133,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ideme okolo jazera.
-      tokens: [{surface: Ideme, lexeme: ísť, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: okolo, lexeme: okolo}, {surface: jazera, lexeme: jazero, feats: {Case: Gen,
-            Number: Sing}}]
+      tokens: [{surface: Ideme, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: okolo, lexeme: okolo}, {surface: jazera, lexemes: [{lexeme: jazero, base: true}, {lexeme: gen.sg}]}]
       reverse: (Ideme|My ideme) okolo jazera
   translations:
     en: |-
@@ -151,8 +144,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Dom je vedľa hotela.
-      tokens: [{surface: Dom, lexeme: dom, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: vedľa, lexeme: vedľa},
-        {surface: hotela, lexeme: hotel, feats: {Case: Gen, Number: Sing}}]
+      tokens: [{surface: Dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vedľa, lexeme: vedľa}, {surface: hotela, lexemes: [{lexeme: hotel, base: true}, {lexeme: gen.sg}]}]
       reverse: Dom je vedľa hotela
   translations:
     en: The house is next to the hotel.
@@ -161,8 +153,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Aké je počasie?
-      tokens: [{surface: Aké, lexeme: aký, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: počasie,
-          lexeme: počasie, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Aké, lexemes: [{lexeme: aký, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: počasie, lexemes: [{lexeme: počasie, base: true}, {lexeme: nom.sg}]}]
       reverse: Aké je počasie
   translations:
     en: |-
@@ -173,7 +164,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Je teplo.
-      tokens: [{surface: Je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: teplo, lexeme: teplo}]
+      tokens: [{surface: Je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: teplo, lexeme: teplo}]
       reverse: Je teplo
   translations:
     en: (It's|It is) warm.
@@ -182,8 +173,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: V horách je zima.
-      tokens: [{surface: V, lexeme: v}, {surface: horách, lexeme: hora, feats: {Case: Loc, Number: Plur}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}},
-        {surface: zima, lexeme: zima, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: V, lexeme: v}, {surface: horách, lexemes: [{lexeme: hora, base: true}, {lexeme: loc.pl}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: zima, lexemes: [{lexeme: zima, base: true}, {lexeme: nom.sg}]}]
       reverse: (V horách je zima|Je zima v horách)
   translations:
     en: (It's|It is) cold in the mountains.
@@ -192,7 +182,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Svieti slnko.
-      tokens: [{surface: Svieti, lexeme: svietiť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: slnko, lexeme: slnko, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Svieti, lexemes: [{lexeme: svietiť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: slnko, lexemes: [{lexeme: slnko, base: true}, {lexeme: nom.sg}]}]
       reverse: (Svieti slnko|Slnko svieti)
   translations:
     en: |-
@@ -203,7 +193,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Prší.
-      tokens: [{surface: Prší, lexeme: pršať, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Prší, lexemes: [{lexeme: pršať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       reverse: Prší
   translations:
     en: (It's|It is) raining.
@@ -212,7 +202,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: V Tatrách sneží.
-      tokens: [{surface: V, lexeme: v}, {surface: Tatrách, lexeme: tatry, feats: {Case: Loc, Number: Plur}}, {surface: sneží, lexeme: snežiť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: V, lexeme: v}, {surface: Tatrách, lexemes: [{lexeme: tatry, base: true}, {lexeme: loc.pl}]}, {surface: sneží, lexemes: [{lexeme: snežiť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       reverse: (V Tatrách sneží|Sneží v Tatrách)
   translations:
     en: (It's|It is) snowing in the Tatras.
@@ -221,7 +211,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Včera pršalo.
-      tokens: [{surface: Včera, lexeme: včera}, {surface: pršalo, lexeme: pršať, feats: {Gender: Neut, Number: Sing, Tense: Past, VerbForm: Part}}]
+      tokens: [{surface: Včera, lexeme: včera}, {surface: pršalo, lexemes: [{lexeme: pršať, base: true}, {lexeme: pst.n}]}]
       reverse: (Včera pršalo|Pršalo včera)
   translations:
     en: |-
@@ -233,8 +223,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: V lete je teplo.
-      tokens: [{surface: V, lexeme: v}, {surface: lete, lexeme: leto, feats: {Case: Loc, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}},
-        {surface: teplo, lexeme: teplo}]
+      tokens: [{surface: V, lexeme: v}, {surface: lete, lexemes: [{lexeme: leto, base: true}, {lexeme: loc.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: teplo, lexeme: teplo}]
       reverse: (V lete je teplo|Je teplo v lete)
   translations:
     en: |-
@@ -245,7 +234,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: V zime sneží.
-      tokens: [{surface: V, lexeme: v}, {surface: zime, lexeme: zima, feats: {Case: Loc, Number: Sing}}, {surface: sneží, lexeme: snežiť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: V, lexeme: v}, {surface: zime, lexemes: [{lexeme: zima, base: true}, {lexeme: loc.sg}]}, {surface: sneží, lexemes: [{lexeme: snežiť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       reverse: (V zime sneží|Sneží v zime)
   translations:
     en: |-
@@ -256,8 +245,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Na jar je pekne.
-      tokens: [{surface: Na, lexeme: na}, {surface: jar, lexeme: jar, feats: {Case: Acc, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}},
-        {surface: pekne, lexeme: pekne}]
+      tokens: [{surface: Na, lexeme: na}, {surface: jar, lexemes: [{lexeme: jar, base: true}, {lexeme: acc.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pekne, lexeme: pekne}]
       reverse: (Na jar je pekne|Je pekne na jar)
   translations:
     en: In [the] spring (it's|it is) (nice|lovely).
@@ -266,7 +254,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Na jeseň prší.
-      tokens: [{surface: Na, lexeme: na}, {surface: jeseň, lexeme: jeseň, feats: {Case: Acc, Number: Sing}}, {surface: prší, lexeme: pršať, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Na, lexeme: na}, {surface: jeseň, lexemes: [{lexeme: jeseň, base: true}, {lexeme: acc.sg}]}, {surface: prší, lexemes: [{lexeme: pršať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       reverse: (Na jeseň prší|Prší na jeseň)
   translations:
     en: |-
@@ -277,8 +265,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Šálku čaju, prosím.
-      tokens: [{surface: Šálku, lexeme: šálka, feats: {Case: Acc, Number: Sing}}, {surface: čaju, lexeme: čaj, feats: {Case: Gen, Number: Sing}}, {surface: prosím, lexeme: prosiť, feats: {Mood: Ind, Number: Sing,
-            Person: '1', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Šálku, lexemes: [{lexeme: šálka, base: true}, {lexeme: acc.sg}]}, {surface: čaju, lexemes: [{lexeme: čaj, base: true}, {lexeme: gen.sg}]}, {surface: prosím, lexemes: [{lexeme: prosiť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: Šálku čaju prosím
   translations:
     en: A cup of tea, please.
@@ -289,8 +276,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Mám rada leto.
-      tokens: [{surface: Mám, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: rada, lexeme: rád, feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: leto,
-          lexeme: leto, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: rada, lexemes: [{lexeme: rád, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: leto, lexemes: [{lexeme: leto, base: true}, {lexeme: acc.sg}]}]
       reverse: (Mám rada leto|Leto mám rada|Ja mám rada leto)
   translations:
     en: I like summer.
@@ -318,8 +304,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ideme do Tatier!
-          tokens: [{surface: Ideme, lexeme: ísť, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: do, lexeme: do}, {surface: Tatier, lexeme: tatry, feats: {Case: Gen,
-                Number: Plur}}]
+          tokens: [{surface: Ideme, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: do, lexeme: do}, {surface: Tatier, lexemes: [{lexeme: tatry, base: true}, {lexeme: gen.pl}]}]
       translations:
         en: We're going to the Tatras!
   - line:
@@ -327,8 +312,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Aké je počasie?
-          tokens: [{surface: Aké, lexeme: aký, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: počasie,
-              lexeme: počasie, feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: Aké, lexemes: [{lexeme: aký, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: počasie, lexemes: [{lexeme: počasie, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: What's the weather like?
   - line:
@@ -336,8 +320,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Svieti slnko a je teplo.
-          tokens: [{surface: Svieti, lexeme: svietiť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: slnko, lexeme: slnko, feats: {Case: Nom, Number: Sing}}, {surface: a,
-              lexeme: a}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: teplo, lexeme: teplo}]
+          tokens: [{surface: Svieti, lexemes: [{lexeme: svietiť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: slnko, lexemes: [{lexeme: slnko, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: teplo, lexeme: teplo}]
       translations:
         en: The sun is shining and it's warm.
   - line:
@@ -345,8 +328,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ale v horách je zima.
-          tokens: [{surface: Ale, lexeme: ale}, {surface: v, lexeme: v}, {surface: horách, lexeme: hora, feats: {Case: Loc, Number: Plur}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3',
-                Tense: Pres, VerbForm: Fin}}, {surface: zima, lexeme: zima, feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: Ale, lexeme: ale}, {surface: v, lexeme: v}, {surface: horách, lexemes: [{lexeme: hora, base: true}, {lexeme: loc.pl}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: zima, lexemes: [{lexeme: zima, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: But it's cold in the mountains.
   - choose:
@@ -362,8 +344,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Spíme na chate vedľa jazera.
-          tokens: [{surface: Spíme, lexeme: spať, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: na, lexeme: na}, {surface: chate, lexeme: chata, feats: {Case: Loc,
-                Number: Sing}}, {surface: vedľa, lexeme: vedľa}, {surface: jazera, lexeme: jazero, feats: {Case: Gen, Number: Sing}}]
+          tokens: [{surface: Spíme, lexemes: [{lexeme: spať, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: na, lexeme: na}, {surface: chate, lexemes: [{lexeme: chata, base: true}, {lexeme: loc.sg}]}, {surface: vedľa, lexeme: vedľa}, {surface: jazera, lexemes: [{lexeme: jazero, base: true}, {lexeme: gen.sg}]}]
       translations:
         en: We're sleeping at a hut next to the lake.
   - line:
@@ -372,8 +353,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Je chata blízko?
-          tokens: [{surface: Je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: chata, lexeme: chata, feats: {Case: Nom, Number: Sing}}, {surface: blízko,
-              lexeme: blízko}]
+          tokens: [{surface: Je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: chata, lexemes: [{lexeme: chata, base: true}, {lexeme: nom.sg}]}, {surface: blízko, lexeme: blízko}]
       translations:
         en: Is the hut close?
   - line:
@@ -381,7 +361,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Áno, je blízko.
-          tokens: [{surface: Áno, lexeme: áno}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: blízko, lexeme: blízko}]
+          tokens: [{surface: Áno, lexeme: áno}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: blízko, lexeme: blízko}]
       translations:
         en: Yes, it's close.
   - line:
@@ -394,9 +374,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Chata je vedľa jazera, nie vedľa hotela.
-          tokens: [{surface: Chata, lexeme: chata, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: vedľa,
-              lexeme: vedľa}, {surface: jazera, lexeme: jazero, feats: {Case: Gen, Number: Sing}}, {surface: nie, lexeme: nie}, {surface: vedľa, lexeme: vedľa}, {surface: hotela, lexeme: hotel, feats: {
-                Case: Gen, Number: Sing}}]
+          tokens: [{surface: Chata, lexemes: [{lexeme: chata, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vedľa, lexeme: vedľa}, {surface: jazera, lexemes: [{lexeme: jazero, base: true}, {lexeme: gen.sg}]}, {surface: nie, lexeme: nie}, {surface: vedľa, lexeme: vedľa}, {surface: hotela, lexemes: [{lexeme: hotel, base: true}, {lexeme: gen.sg}]}]
       translations:
         en: The hut is next to the lake, not next to the hotel.
   - choose:
@@ -412,6 +390,6 @@ stories:
       forms:
         sk-Latn/standard:
           text: Dobre, ideme!
-          tokens: [{surface: Dobre, lexeme: dobre}, {surface: ideme, lexeme: ísť, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}]
+          tokens: [{surface: Dobre, lexeme: dobre}, {surface: ideme, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}]
       translations:
         en: Good, let's go!

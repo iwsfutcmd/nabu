@@ -17,7 +17,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Veselé Vianoce!
-      tokens: [{surface: Veselé, lexeme: veselý, feats: {Case: Nom, Gender: Fem, Number: Plur}}, {surface: Vianoce, lexeme: vianoce, feats: {Case: Nom, Number: Plur}}]
+      tokens: [{surface: Veselé, lexemes: [{lexeme: veselý, base: true}, {lexeme: fem}, {lexeme: nom.pl}]}, {surface: Vianoce, lexemes: [{lexeme: vianoce, base: true}, {lexeme: nom.pl}]}]
       reverse: Veselé Vianoce
   translations:
     en: (Merry|Happy) Christmas!
@@ -26,8 +26,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Na Štedrý večer jeme kapra.
-      tokens: [{surface: Na, lexeme: na}, {surface: Štedrý, lexeme: štedrý-večer}, {surface: večer, lexeme: štedrý-večer}, {surface: jeme, lexeme: jesť, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres,
-            VerbForm: Fin}}, {surface: kapra, lexeme: kapor, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Na, lexeme: na}, {surface: Štedrý, lexeme: štedrý-večer}, {surface: večer, lexeme: štedrý-večer}, {surface: jeme, lexemes: [{lexeme: jesť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: kapra, lexemes: [{lexeme: kapor, base: true}, {lexeme: acc.sg}]}]
       reverse: (Na Štedrý večer jeme kapra|Kapra jeme na Štedrý večer)
   translations:
     en: On Christmas Eve we eat carp.
@@ -36,8 +35,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Máme aj oblátky s medom.
-      tokens: [{surface: Máme, lexeme: mať, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: aj, lexeme: aj}, {surface: oblátky, lexeme: oblátka, feats: {Case: Acc,
-            Number: Plur}}, {surface: s, lexeme: s}, {surface: medom, lexeme: med, feats: {Case: Ins, Number: Sing}}]
+      tokens: [{surface: Máme, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: aj, lexeme: aj}, {surface: oblátky, lexemes: [{lexeme: oblátka, base: true}, {lexeme: acc.pl}]}, {surface: s, lexeme: s}, {surface: medom, lexemes: [{lexeme: med, base: true}, {lexeme: ins.sg}]}]
       reverse: (Máme|My máme) aj oblátky s medom
   translations:
     en: We also have (Christmas |)wafers with honey.
@@ -46,8 +44,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Stromček je krásny.
-      tokens: [{surface: Stromček, lexeme: stromček, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: krásny,
-          lexeme: krásny, feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Sing}}]
+      tokens: [{surface: Stromček, lexemes: [{lexeme: stromček, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: krásny, lexemes: [{lexeme: krásny, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}]
       reverse: Stromček je krásny
   translations:
     en: The (Christmas |)tree is beautiful.
@@ -56,8 +53,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Na Vianoce sme u babky.
-      tokens: [{surface: Na, lexeme: na}, {surface: Vianoce, lexeme: vianoce, feats: {Case: Acc, Number: Plur}}, {surface: sme, lexeme: byť, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}},
-        {surface: u, lexeme: u}, {surface: babky, lexeme: babka, feats: {Case: Gen, Number: Sing}}]
+      tokens: [{surface: Na, lexeme: na}, {surface: Vianoce, lexemes: [{lexeme: vianoce, base: true}, {lexeme: acc.pl}]}, {surface: sme, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: u, lexeme: u}, {surface: babky, lexemes: [{lexeme: babka, base: true}, {lexeme: gen.sg}]}]
       reverse: (Na Vianoce sme u babky|Sme u babky na Vianoce)
   translations:
     en: |-
@@ -68,8 +64,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Na námestí je veľa stromčekov.
-      tokens: [{surface: Na, lexeme: na}, {surface: námestí, lexeme: námestie, feats: {Case: Loc, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}},
-        {surface: veľa, lexeme: veľa}, {surface: stromčekov, lexeme: stromček, feats: {Case: Gen, Number: Plur}}]
+      tokens: [{surface: Na, lexeme: na}, {surface: námestí, lexemes: [{lexeme: námestie, base: true}, {lexeme: loc.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľa, lexeme: veľa}, {surface: stromčekov, lexemes: [{lexeme: stromček, base: true}, {lexeme: gen.pl}]}]
       reverse: (Na námestí je veľa stromčekov|Veľa stromčekov je na námestí)
   translations:
     en: (There are|There're) (many|a lot of|lots of) (Christmas |)trees on the square.
@@ -78,8 +73,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Mám päť darčekov.
-      tokens: [{surface: Mám, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: päť, lexeme: päť}, {surface: darčekov, lexeme: darček, feats: {Case: Gen,
-            Number: Plur}}]
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: päť, lexeme: päť}, {surface: darčekov, lexemes: [{lexeme: darček, base: true}, {lexeme: gen.pl}]}]
       reverse: (Mám|Ja mám) päť darčekov
   translations:
     en: I have five (presents|gifts).
@@ -88,8 +82,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Na stole je veľa kníh.
-      tokens: [{surface: Na, lexeme: na}, {surface: stole, lexeme: stôl, feats: {Case: Loc, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}},
-        {surface: veľa, lexeme: veľa}, {surface: kníh, lexeme: kniha, feats: {Case: Gen, Number: Plur}}]
+      tokens: [{surface: Na, lexeme: na}, {surface: stole, lexemes: [{lexeme: stôl, base: true}, {lexeme: loc.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľa, lexeme: veľa}, {surface: kníh, lexemes: [{lexeme: kniha, base: true}, {lexeme: gen.pl}]}]
       reverse: Na stole je veľa kníh
   translations:
     en: (There are|There're) (many|a lot of|lots of) books on the table.
@@ -98,8 +91,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: U babky je veľa ľudí.
-      tokens: [{surface: U, lexeme: u}, {surface: babky, lexeme: babka, feats: {Case: Gen, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}},
-        {surface: veľa, lexeme: veľa}, {surface: ľudí, lexeme: človek, feats: {Case: Gen, Number: Plur}}]
+      tokens: [{surface: U, lexeme: u}, {surface: babky, lexemes: [{lexeme: babka, base: true}, {lexeme: gen.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľa, lexeme: veľa}, {surface: ľudí, lexemes: [{lexeme: človek, base: true}, {lexeme: gen.pl}]}]
       reverse: U babky je veľa ľudí
   translations:
     en: (There are|There're) (many|a lot of|lots of) people at Grandma's.
@@ -108,7 +100,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Mám málo času.
-      tokens: [{surface: Mám, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: málo, lexeme: málo}, {surface: času, lexeme: čas, feats: {Case: Gen, Number: Sing}}]
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: málo, lexeme: málo}, {surface: času, lexemes: [{lexeme: čas, base: true}, {lexeme: gen.sg}]}]
       reverse: (Mám|Ja mám) málo času
   translations:
     en: |-
@@ -119,7 +111,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Koľko máš rokov?
-      tokens: [{surface: Koľko, lexeme: koľko}, {surface: máš, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: rokov, lexeme: rok, feats: {Case: Gen, Number: Plur}}]
+      tokens: [{surface: Koľko, lexeme: koľko}, {surface: máš, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: rokov, lexemes: [{lexeme: rok, base: true}, {lexeme: gen.pl}]}]
       reverse: Koľko (máš|máte) rokov
   translations:
     en: How old are you?
@@ -128,8 +120,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Samko má deväť rokov.
-      tokens: [{surface: Samko, lexeme: samko, feats: {Case: Nom, Number: Sing}}, {surface: má, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: deväť,
-          lexeme: deväť}, {surface: rokov, lexeme: rok, feats: {Case: Gen, Number: Plur}}]
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: deväť, lexeme: deväť}, {surface: rokov, lexemes: [{lexeme: rok, base: true}, {lexeme: gen.pl}]}]
       reverse: Samko má deväť rokov
   translations:
     en: Samko is nine [years old].
@@ -138,8 +129,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Pani Tóthová má sedemdesiat rokov.
-      tokens: [{surface: Pani, lexeme: pani, feats: {Case: Nom, Number: Sing}}, {surface: Tóthová, lexeme: tóthová, feats: {Case: Nom, Number: Sing}}, {surface: má, lexeme: mať, feats: {Mood: Ind, Number: Sing,
-            Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: sedemdesiat, lexeme: sedemdesiat}, {surface: rokov, lexeme: rok, feats: {Case: Gen, Number: Plur}}]
+      tokens: [{surface: Pani, lexemes: [{lexeme: pani, base: true}, {lexeme: nom.sg}]}, {surface: Tóthová, lexemes: [{lexeme: tóthová, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sedemdesiat, lexeme: sedemdesiat}, {surface: rokov, lexemes: [{lexeme: rok, base: true}, {lexeme: gen.pl}]}]
       reverse: Pani Tóthová má sedemdesiat rokov
   translations:
     en: Mrs Tóthová is seventy [years old].
@@ -148,8 +138,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Celá rodina je doma.
-      tokens: [{surface: Celá, lexeme: celý, feats: {Case: Nom, Gender: Fem, Number: Sing}}, {surface: rodina, lexeme: rodina, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind,
-            Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: doma, lexeme: doma}]
+      tokens: [{surface: Celá, lexemes: [{lexeme: celý, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: rodina, lexemes: [{lexeme: rodina, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma}]
       reverse: Celá rodina je doma
   translations:
     en: The whole family is [at] home.
@@ -158,7 +147,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Deti sú doma.
-      tokens: [{surface: Deti, lexeme: dieťa, feats: {Case: Nom, Number: Plur}}, {surface: sú, lexeme: byť, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: doma, lexeme: doma}]
+      tokens: [{surface: Deti, lexemes: [{lexeme: dieťa, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: doma, lexeme: doma}]
       reverse: Deti sú doma
   translations:
     en: |-
@@ -169,9 +158,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Simona a Rudo majú jedno dieťa.
-      tokens: [{surface: Simona, lexeme: simona, feats: {Case: Nom, Number: Sing}}, {surface: a, lexeme: a}, {surface: Rudo, lexeme: rudo, feats: {Case: Nom, Number: Sing}}, {surface: majú, lexeme: mať,
-          feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: jedno, lexeme: jeden, feats: {Case: Acc, Gender: Neut, Number: Sing}}, {surface: dieťa, lexeme: dieťa, feats: {
-            Case: Acc, Number: Sing}}]
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: Rudo, lexemes: [{lexeme: rudo, base: true}, {lexeme: nom.sg}]}, {surface: majú, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: jedno, lexemes: [{lexeme: jeden, base: true}, {lexeme: neut}, {lexeme: acc.sg}]}, {surface: dieťa, lexemes: [{lexeme: dieťa, base: true}, {lexeme: acc.sg}]}]
       reverse: Simona a Rudo majú jedno dieťa
   translations:
     en: Simona and Rudo have one child.
@@ -180,7 +167,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Spievame koledy.
-      tokens: [{surface: Spievame, lexeme: spievať, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: koledy, lexeme: koleda, feats: {Case: Acc, Number: Plur}}]
+      tokens: [{surface: Spievame, lexemes: [{lexeme: spievať, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: koledy, lexemes: [{lexeme: koleda, base: true}, {lexeme: acc.pl}]}]
       reverse: (Spievame|My spievame) koledy
   translations:
     en: |-
@@ -191,8 +178,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Na Vianoce je veľa darčekov pre deti.
-      tokens: [{surface: Na, lexeme: na}, {surface: Vianoce, lexeme: vianoce, feats: {Case: Acc, Number: Plur}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}},
-        {surface: veľa, lexeme: veľa}, {surface: darčekov, lexeme: darček, feats: {Case: Gen, Number: Plur}}, {surface: pre, lexeme: pre}, {surface: deti, lexeme: dieťa, feats: {Case: Acc, Number: Plur}}]
+      tokens: [{surface: Na, lexeme: na}, {surface: Vianoce, lexemes: [{lexeme: vianoce, base: true}, {lexeme: acc.pl}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľa, lexeme: veľa}, {surface: darčekov, lexemes: [{lexeme: darček, base: true}, {lexeme: gen.pl}]}, {surface: pre, lexeme: pre}, {surface: deti, lexemes: [{lexeme: dieťa, base: true}, {lexeme: acc.pl}]}]
       reverse: (Na Vianoce je veľa darčekov pre deti|Na Vianoce je pre deti veľa darčekov)
   translations:
     en: At Christmas (there are|there're) (many|a lot of|lots of) (presents|gifts) for (the |)children.
@@ -201,8 +187,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Koľko je tu ľudí?
-      tokens: [{surface: Koľko, lexeme: koľko}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: tu, lexeme: tu}, {surface: ľudí, lexeme: človek,
-          feats: {Case: Gen, Number: Plur}}]
+      tokens: [{surface: Koľko, lexeme: koľko}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}, {surface: ľudí, lexemes: [{lexeme: človek, base: true}, {lexeme: gen.pl}]}]
       reverse: Koľko (je tu ľudí|ľudí je tu)
   translations:
     en: How many people are (here|there)?
@@ -211,8 +196,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Desať a desať je dvadsať.
-      tokens: [{surface: Desať, lexeme: desať}, {surface: a, lexeme: a}, {surface: desať, lexeme: desať}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}},
-        {surface: dvadsať, lexeme: dvadsať}]
+      tokens: [{surface: Desať, lexeme: desať}, {surface: a, lexeme: a}, {surface: desať, lexeme: desať}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dvadsať, lexeme: dvadsať}]
       reverse: Desať a desať je dvadsať
   translations:
     en: Ten (and|plus) ten (is|makes) twenty.
@@ -221,8 +205,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Dvadsať a tridsať je päťdesiat.
-      tokens: [{surface: Dvadsať, lexeme: dvadsať}, {surface: a, lexeme: a}, {surface: tridsať, lexeme: tridsať}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}},
-        {surface: päťdesiat, lexeme: päťdesiat}]
+      tokens: [{surface: Dvadsať, lexeme: dvadsať}, {surface: a, lexeme: a}, {surface: tridsať, lexeme: tridsať}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: päťdesiat, lexeme: päťdesiat}]
       reverse: Dvadsať a tridsať je päťdesiat
   translations:
     en: Twenty (and|plus) thirty (is|makes) fifty.
@@ -231,8 +214,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Päťdesiat a päťdesiat je sto.
-      tokens: [{surface: Päťdesiat, lexeme: päťdesiat}, {surface: a, lexeme: a}, {surface: päťdesiat, lexeme: päťdesiat}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres,
-            VerbForm: Fin}}, {surface: sto, lexeme: sto}]
+      tokens: [{surface: Päťdesiat, lexeme: päťdesiat}, {surface: a, lexeme: a}, {surface: päťdesiat, lexeme: päťdesiat}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sto, lexeme: sto}]
       reverse: Päťdesiat a päťdesiat je sto
   translations:
     en: |-
@@ -266,7 +248,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Veselé Vianoce!
-          tokens: [{surface: Veselé, lexeme: veselý, feats: {Case: Nom, Gender: Fem, Number: Plur}}, {surface: Vianoce, lexeme: vianoce, feats: {Case: Nom, Number: Plur}}]
+          tokens: [{surface: Veselé, lexemes: [{lexeme: veselý, base: true}, {lexeme: fem}, {lexeme: nom.pl}]}, {surface: Vianoce, lexemes: [{lexeme: vianoce, base: true}, {lexeme: nom.pl}]}]
       translations:
         en: Merry Christmas!
   - line:
@@ -274,9 +256,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Veselé Vianoce, babka! Tu je Dominik.
-          tokens: [{surface: Veselé, lexeme: veselý, feats: {Case: Nom, Gender: Fem, Number: Plur}}, {surface: Vianoce, lexeme: vianoce, feats: {Case: Nom, Number: Plur}}, {surface: babka, lexeme: babka,
-              feats: {Case: Nom, Number: Sing}}, {surface: Tu, lexeme: tu}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: Dominik, lexeme: dominik,
-              feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: Veselé, lexemes: [{lexeme: veselý, base: true}, {lexeme: fem}, {lexeme: nom.pl}]}, {surface: Vianoce, lexemes: [{lexeme: vianoce, base: true}, {lexeme: nom.pl}]}, {surface: babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: Tu, lexeme: tu}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: Merry Christmas, Grandma! Here's Dominik.
   - line:
@@ -284,8 +264,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Dobrý večer. Máte krásny stromček!
-          tokens: [{surface: Dobrý, lexeme: dobrý-večer}, {surface: večer, lexeme: dobrý-večer}, {surface: Máte, lexeme: mať, feats: {Mood: Ind, Number: Plur, Person: '2', Tense: Pres, VerbForm: Fin}},
-            {surface: krásny, lexeme: krásny, feats: {Animacy: Inan, Case: Acc, Gender: Masc, Number: Sing}}, {surface: stromček, lexeme: stromček, feats: {Case: Acc, Number: Sing}}]
+          tokens: [{surface: Dobrý, lexeme: dobrý-večer}, {surface: večer, lexeme: dobrý-večer}, {surface: Máte, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: krásny, lexemes: [{lexeme: krásny, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: acc.sg}]}, {surface: stromček, lexemes: [{lexeme: stromček, base: true}, {lexeme: acc.sg}]}]
       translations:
         en: Good evening. You have a beautiful tree!
   - line:
@@ -293,9 +272,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ďakujem. Na stole sú oblátky s medom.
-          tokens: [{surface: Ďakujem, lexeme: ďakovať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: Na, lexeme: na}, {surface: stole, lexeme: stôl, feats: {Case: Loc,
-                Number: Sing}}, {surface: sú, lexeme: byť, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: oblátky, lexeme: oblátka, feats: {Case: Nom, Number: Plur}},
-            {surface: s, lexeme: s}, {surface: medom, lexeme: med, feats: {Case: Ins, Number: Sing}}]
+          tokens: [{surface: Ďakujem, lexemes: [{lexeme: ďakovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Na, lexeme: na}, {surface: stole, lexemes: [{lexeme: stôl, base: true}, {lexeme: loc.sg}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: oblátky, lexemes: [{lexeme: oblátka, base: true}, {lexeme: nom.pl}]}, {surface: s, lexeme: s}, {surface: medom, lexemes: [{lexeme: med, base: true}, {lexeme: ins.sg}]}]
       translations:
         en: Thank you. There are wafers with honey on the table.
   - choose:
@@ -311,8 +288,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: A potom kapustnica a kapor!
-          tokens: [{surface: A, lexeme: a}, {surface: potom, lexeme: potom}, {surface: kapustnica, lexeme: kapustnica, feats: {Case: Nom, Number: Sing}}, {surface: a, lexeme: a}, {surface: kapor, lexeme: kapor,
-              feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: A, lexeme: a}, {surface: potom, lexeme: potom}, {surface: kapustnica, lexemes: [{lexeme: kapustnica, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: kapor, lexemes: [{lexeme: kapor, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: And then sauerkraut soup and carp!
   - line:
@@ -321,8 +297,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Na Štedrý večer jeme kapra?
-          tokens: [{surface: Na, lexeme: na}, {surface: Štedrý, lexeme: štedrý-večer}, {surface: večer, lexeme: štedrý-večer}, {surface: jeme, lexeme: jesť, feats: {Mood: Ind, Number: Plur, Person: '1',
-                Tense: Pres, VerbForm: Fin}}, {surface: kapra, lexeme: kapor, feats: {Case: Acc, Number: Sing}}]
+          tokens: [{surface: Na, lexeme: na}, {surface: Štedrý, lexeme: štedrý-večer}, {surface: večer, lexeme: štedrý-večer}, {surface: jeme, lexemes: [{lexeme: jesť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: kapra, lexemes: [{lexeme: kapor, base: true}, {lexeme: acc.sg}]}]
       translations:
         en: Do we eat carp on Christmas Eve?
   - line:
@@ -343,8 +318,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Pod stromčekom je veľa darčekov!
-          tokens: [{surface: Pod, lexeme: pod}, {surface: stromčekom, lexeme: stromček, feats: {Case: Ins, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres,
-                VerbForm: Fin}}, {surface: veľa, lexeme: veľa}, {surface: darčekov, lexeme: darček, feats: {Case: Gen, Number: Plur}}]
+          tokens: [{surface: Pod, lexeme: pod}, {surface: stromčekom, lexemes: [{lexeme: stromček, base: true}, {lexeme: ins.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľa, lexeme: veľa}, {surface: darčekov, lexemes: [{lexeme: darček, base: true}, {lexeme: gen.pl}]}]
       translations:
         en: There are lots of presents under the tree!
   - choose:
@@ -360,7 +334,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Spievame koledy!
-          tokens: [{surface: Spievame, lexeme: spievať, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: koledy, lexeme: koleda, feats: {Case: Acc, Number: Plur}}]
+          tokens: [{surface: Spievame, lexemes: [{lexeme: spievať, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: koledy, lexemes: [{lexeme: koleda, base: true}, {lexeme: acc.pl}]}]
       translations:
         en: We're singing carols!
 scenarios:

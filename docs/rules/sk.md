@@ -167,6 +167,88 @@ rules give 7,430 cells the same. The rest:
 - Determiners are listed only in the cells the bundle ships, not their full declension.
 - The genitive plural of a feminine in -ola (kofôl) is left to the general lengthening and was not checked.
 
+## sk merges lexemes (ADR 0158; 2026-11-29)
+
+sk is the sixth course language in the merge model, after apc, chg, uz, fa and bar. Its tokens chose every value on
+their base; now lexemes merged with the base bring them, and the 38 realisation rules are gone: each rule's exponents
+are the allomorphs of the affixes that bring those values, written from the rules by a converter, rule by rule in the
+order they were tried, each allomorph with its rule's condition (the base's part of speech, class, own gender and
+animacy, the ending of what it follows, the word's values) and its exponent's values, the most specific first, as a
+rule chose its exponent. A rule that held and had no exponent for a cell is an allomorph that is `none` (the word
+cannot be made). The 70 rewrites stay and run over the merged word; the negative's, which wrote ne-, is a lexeme now.
+Every line is REVIEW (the owner was asleep; these are the session's choices).
+
+- **What a word requires** (language.yaml `requires`): a noun, a name, an adjective or a determiner a case and a
+  number; a verb or an auxiliary a form (VerbForm); a tense then a person (`pres`, `fut`); an agreeing word's
+  masculine an animacy. A pronoun and a numeral require nothing (the pronouns still choose; most numerals never
+  change); `by` requires its mood; jej (her), Veľká noc and Štedrý večer require nothing (the course writes them as they
+  are).
+- **A case and a number are one ending** (fusional: Mistrík's tables), twelve lexemes `nom.sg` … `ins.pl`, each with its
+  allomorphs by declension: a passive participle's and an adjective's by gender and animacy (hard, soft, short, the
+  comparative's soft endings), a surname's (Tajovský, Tóthová), a noun's by its own gender and animacy, its lemma's
+  ending and its class (chlap, dub, stroj, žena, ulica, dlaň, kosť, mesto, srdce, vysvedčenie, dievča; animal, gen-u,
+  …). A noun's nominative singular keeps its lemma's ending; žena's and ulica's say -a (Mistrík p. 34-38), which gives
+  halušky and korčule, cited in the plural, their singular (haluška, korčuľa), where the rules gave none.
+- **An agreeing word's gender** is a lexeme of its own (ADR 0158 §1: an adjective is underspecified for gender):
+  `masc`, `fem`, `neut`, zeros, and a masculine's animacy `anim`, `inan`, zeros; the case and number's ending reads
+  them. On adjectives, determiners, numerals and a passive participle.
+- **Degree**: `cmp` -š- (-šie on an adverb), `sup` naj- … -š- (a circumfix: the allomorph's `prefix`), `none` after an
+  adjective of class no-degree; the case's ending follows. The rule asked an adverb to end in -o or -e; the allomorph
+  asks only that it is an adverb, since a listed stem (lep-, bliž-) has no ending to ask about.
+- **Verbs**: `pres` and `fut` (a zero only after a verb of class future: byť, ísť), then the person (`1sg` … `3pl`, by
+  class first, then by the infinitive's ending: the paradigms of Mistrík p. 78-94); the command `imp.2sg`, `imp.2pl`,
+  `imp.1pl` (`none` after a verb of class no-imperative); the -l form `pst.m`, `pst.f`, `pst.n`, `pst.pl` (-l, -la,
+  -lo, -li); `pass` -n- (class passive-ny), then a gender and the case's ending; `inf` (the lexical form is the
+  infinitive); `neg` ne- before the verb (what the rewrite rule:sk-negative did); `cnd` for by. The rule for the -l
+  form asked that the form end in ť, which a listed past stem (iš, bo, moh) does not: the -l form merges onto a verb
+  with an aspect instead (`on.needs: [Aspect]`: by, the conditional, has none), and is `none` after poď.
+- **What a rule's condition became**: a rule's `when.own` is the allomorph's `own` (the engine reads it now: an agreeing
+  word's cell has a gender too, brought by its lexeme, and a noun's ending must not take it for the noun's own); its
+  `ends` and `endsIn` read what the ending follows, which is the base's lexical form, or its listed stem where one is
+  listed. Every verb whose present or command stem is listed has a class, which the allomorphs ask first, so no
+  paradigm by ending reads a stem. Four conditions changed, each said where it is: the -l form's `ends: ť` (above), the
+  adverb's -o or -e (above), a noun's nominative singular where no declension takes the noun (an allomorph after them
+  all, the lemma: only pani's), and poď, cited in its command, which no paradigm takes: a class of its own,
+  `imperative-only` (it is its command; no negative command, no past, as the rules gave it none).
+- **The tokens**: a converter listed the lexemes that bring each value set on 1,965 tokens (NOUN 595, VERB 470, AUX
+  396, PROPN 223, ADJ 156, DET 96, NUM 25, ADV 4); the compiler folds them back into the base's values, so every unit
+  of the bundle is byte-identical. The token check gives the same report as before, line for line but the affixes' own
+  (which have allomorphs only): **2,873 tokens, 2,140 given exactly, 733 by a listed form, 0 unaccounted**. Every token
+  is complete, and every token's lexemes, picked in any order, merge back as written
+  (packages/core/test/merge-order-sk.test.ts).
+- **Still choosing values** (REVIEW): the pronouns, 144 tokens. ja, ty, my and vy choose a number they have of
+  themselves (ja is singular), which a case and number's ending would bring again; kto, čo, nikto, niečo and nič a case
+  with no number at all; on, ona and ono could merge (a gender, an animacy and the ending, their forms listed), but
+  with the others choosing, PRON stays out of the paradigms as before. A case lexeme with no number, and the personal
+  pronouns' number as their own, would let them merge: for the owner.
+- **What ships**: the units are byte-identical; the lexicon changed. byť's present (som … sú, listed whole) ships now,
+  and so do the numerals' listed forms (dva, dve, dvaja; tri, traja; štyri, štyria; jeden, jedna, jedno): a listed form
+  that holds an ending which writes letters elsewhere is an inflected cell, where no rule gave it before. halušky and
+  korčule gained their nominative singular (haluška, korčuľa). Blocking off (a learner's regularised forms), the
+  plural-only nouns gained a singular in -a (Tatra, Vianoca, Košica, narodenina), peniaze a plural in -y and its lemma
+  as a singular, and poď an -l form (poďol): their class is passed over there. No other paradigm changed.
+- **Engine** (acbbcb8b, its own commit, as bar's): the circumfix (`prefix`), the allomorph that is `none`, and `own`
+  read by an allomorph's condition.
+- **conformance/realise-sk.json**: the vectors list the lexemes so; a vector whose cell was one of several values (a
+  comma) takes the first, a plural with no gender the feminine, and a masculine with no animacy the inanimate (no branch
+  it pins asks otherwise); the dievča vectors, on a lexicon of their own, carry the case lexeme their cell merges. Every
+  expected form and status is unchanged.
+
+### For the owner
+
+1. Case and number as one ending (`gen.sg`), shared by nouns, adjectives, determiners, numerals and the passive
+   participle, its allomorphs by declension and by the agreeing word's gender; the alternative is an adjective's
+   endings as lexemes of their own.
+2. An agreeing word's gender and animacy as zeros (`masc`, `fem`, `neut`; `anim`, `inan`), the ending reading them.
+3. The present's person endings by paradigm (`1sg` … `3pl`, the future's too), the tense a zero (`pres`, `fut` for byť
+   and ísť alone); the command and the -l form as endings of their own (`imp.2sg`, `pst.f` …).
+4. The superlative as one circumfix lexeme (naj- … -š-), beside `cmp` -š-.
+5. žena's and ulica's nominative -a, and with it haluška and korčuľa.
+6. The pronouns still choosing (above).
+7. `poď`'s class `imperative-only`; `by`'s `requires: [Mood]` and the -l form's need for an aspect (by has none);
+   Veľká noc, Štedrý večer and jej never inflecting (`requires: []`).
+8. The new regularised forms (Tatra, Vianoca, peniazy, poďol).
+
 ## Sources
 
 Mistrík, *A Grammar of Contemporary Slovak* (1988), printed pages:

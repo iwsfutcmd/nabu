@@ -20,7 +20,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Odkiaľ si?
-      tokens: [{surface: Odkiaľ, lexeme: odkiaľ}, {surface: si, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Odkiaľ, lexeme: odkiaľ}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       reverse: Odkiaľ (si|ste|si ty|ste vy)
   translations:
     en: Where are you from?
@@ -29,8 +29,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Som zo Slovenska.
-      tokens: [{surface: Som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: zo, lexeme: z}, {surface: Slovenska, lexeme: slovensko, feats: {Case: Gen,
-            Number: Sing}}]
+      tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: zo, lexeme: z}, {surface: Slovenska, lexemes: [{lexeme: slovensko, base: true}, {lexeme: gen.sg}]}]
       reverse: (Som|Ja som) zo Slovenska
   translations:
     en: (I'm|I am) from Slovakia.
@@ -39,8 +38,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lucka je zo Slovenska.
-      tokens: [{surface: Lucka, lexeme: lucka, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: zo, lexeme: z},
-        {surface: Slovenska, lexeme: slovensko, feats: {Case: Gen, Number: Sing}}]
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: zo, lexeme: z}, {surface: Slovenska, lexemes: [{lexeme: slovensko, base: true}, {lexeme: gen.sg}]}]
       reverse: Lucka je zo Slovenska
   translations:
     en: Lucka is from Slovakia.
@@ -49,8 +47,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Marta je z Poľska.
-      tokens: [{surface: Marta, lexeme: marta, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: z, lexeme: z},
-        {surface: Poľska, lexeme: poľsko, feats: {Case: Gen, Number: Sing}}]
+      tokens: [{surface: Marta, lexemes: [{lexeme: marta, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: z, lexeme: z}, {surface: Poľska, lexemes: [{lexeme: poľsko, base: true}, {lexeme: gen.sg}]}]
       reverse: Marta je z Poľska
   translations:
     en: Marta is from Poland.
@@ -59,7 +56,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Si z Anglicka?
-      tokens: [{surface: Si, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: z, lexeme: z}, {surface: Anglicka, lexeme: anglicko, feats: {Case: Gen, Number: Sing}}]
+      tokens: [{surface: Si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: z, lexeme: z}, {surface: Anglicka, lexemes: [{lexeme: anglicko, base: true}, {lexeme: gen.sg}]}]
       reverse: (Si|Ty si|Ste|Vy ste) z Anglicka
   translations:
     en: Are you from England?
@@ -68,8 +65,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Nie, som z Írska.
-      tokens: [{surface: Nie, lexeme: nie}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: z, lexeme: z}, {surface: Írska, lexeme: írsko,
-          feats: {Case: Gen, Number: Sing}}]
+      tokens: [{surface: Nie, lexeme: nie}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: z, lexeme: z}, {surface: Írska, lexemes: [{lexeme: írsko, base: true}, {lexeme: gen.sg}]}]
       reverse: Nie (som|ja som) z Írska
   translations:
     en: No, (I'm|I am) from Ireland.
@@ -80,7 +76,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Som Slovenka.
-      tokens: [{surface: Som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: Slovenka, lexeme: slovenka, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Slovenka, lexemes: [{lexeme: slovenka, base: true}, {lexeme: nom.sg}]}]
       reverse: (Som|Ja som) Slovenka
   translations:
     en: (I'm|I am) Slovak.
@@ -91,7 +87,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Som Slovák.
-      tokens: [{surface: Som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: Slovák, lexeme: slovák, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Slovák, lexemes: [{lexeme: slovák, base: true}, {lexeme: nom.sg}]}]
       reverse: (Som|Ja som) Slovák
   translations:
     en: (I'm|I am) Slovak.
@@ -100,8 +96,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Marta je Poľka.
-      tokens: [{surface: Marta, lexeme: marta, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: Poľka,
-          lexeme: poľka, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Marta, lexemes: [{lexeme: marta, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Poľka, lexemes: [{lexeme: poľka, base: true}, {lexeme: nom.sg}]}]
       reverse: Marta je Poľka
   translations:
     en: Marta is (Polish|a Pole).
@@ -110,8 +105,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Gábor je Maďar.
-      tokens: [{surface: Gábor, lexeme: gábor, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: Maďar,
-          lexeme: maďar, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Gábor, lexemes: [{lexeme: gábor, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Maďar, lexemes: [{lexeme: maďar, base: true}, {lexeme: nom.sg}]}]
       reverse: Gábor je Maďar
   translations:
     en: Gábor is Hungarian.
@@ -120,8 +114,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Liam je Ír.
-      tokens: [{surface: Liam, lexeme: liam, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: Ír, lexeme: ír,
-          feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Ír, lexemes: [{lexeme: ír, base: true}, {lexeme: nom.sg}]}]
       reverse: Liam je Ír
   translations:
     en: Liam is (Irish|an Irishman).
@@ -130,8 +123,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Tereza je tiež Slovenka.
-      tokens: [{surface: Tereza, lexeme: tereza, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: tiež,
-          lexeme: tiež}, {surface: Slovenka, lexeme: slovenka, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Tereza, lexemes: [{lexeme: tereza, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tiež, lexeme: tiež}, {surface: Slovenka, lexemes: [{lexeme: slovenka, base: true}, {lexeme: nom.sg}]}]
       reverse: |-
         Tereza je tiež Slovenka
         Aj Tereza je Slovenka
@@ -142,7 +134,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Hovorím po slovensky.
-      tokens: [{surface: Hovorím, lexeme: hovoriť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: po, lexeme: po-slovensky}, {surface: slovensky, lexeme: po-slovensky}]
+      tokens: [{surface: Hovorím, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: po, lexeme: po-slovensky}, {surface: slovensky, lexeme: po-slovensky}]
       reverse: (Hovorím|Ja hovorím) po slovensky
   translations:
     en: I speak Slovak.
@@ -151,7 +143,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Hovoríš po anglicky?
-      tokens: [{surface: Hovoríš, lexeme: hovoriť, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: po, lexeme: po-anglicky}, {surface: anglicky, lexeme: po-anglicky}]
+      tokens: [{surface: Hovoríš, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: po, lexeme: po-anglicky}, {surface: anglicky, lexeme: po-anglicky}]
       reverse: (Hovoríš|Ty hovoríš|Hovoríte|Vy hovoríte) po anglicky
   translations:
     en: Do you speak English?
@@ -160,8 +152,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Hovorím trochu po slovensky.
-      tokens: [{surface: Hovorím, lexeme: hovoriť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: trochu, lexeme: trochu}, {surface: po, lexeme: po-slovensky}, {surface: slovensky,
-          lexeme: po-slovensky}]
+      tokens: [{surface: Hovorím, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: trochu, lexeme: trochu}, {surface: po, lexeme: po-slovensky}, {surface: slovensky, lexeme: po-slovensky}]
       reverse: (Hovorím|Ja hovorím) (trochu po slovensky|po slovensky trochu)
   translations:
     en: |-
@@ -172,7 +163,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Rozumieš?
-      tokens: [{surface: Rozumieš, lexeme: rozumieť, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Rozumieš, lexemes: [{lexeme: rozumieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       reverse: (Rozumieš|Rozumiete)
   translations:
     en: Do you understand?
@@ -181,7 +172,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Áno, rozumiem.
-      tokens: [{surface: Áno, lexeme: áno}, {surface: rozumiem, lexeme: rozumieť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Áno, lexeme: áno}, {surface: rozumiem, lexemes: [{lexeme: rozumieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: (Áno|Hej) (rozumiem|ja rozumiem)
   translations:
     en: |-
@@ -192,8 +183,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Marta hovorí po poľsky.
-      tokens: [{surface: Marta, lexeme: marta, feats: {Case: Nom, Number: Sing}}, {surface: hovorí, lexeme: hovoriť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: po,
-          lexeme: po-poľsky}, {surface: poľsky, lexeme: po-poľsky}]
+      tokens: [{surface: Marta, lexemes: [{lexeme: marta, base: true}, {lexeme: nom.sg}]}, {surface: hovorí, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: po, lexeme: po-poľsky}, {surface: poľsky, lexeme: po-poľsky}]
       reverse: Marta hovorí po poľsky
   translations:
     en: Marta speaks Polish.
@@ -202,8 +192,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Gábor hovorí po maďarsky.
-      tokens: [{surface: Gábor, lexeme: gábor, feats: {Case: Nom, Number: Sing}}, {surface: hovorí, lexeme: hovoriť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: po,
-          lexeme: po-maďarsky}, {surface: maďarsky, lexeme: po-maďarsky}]
+      tokens: [{surface: Gábor, lexemes: [{lexeme: gábor, base: true}, {lexeme: nom.sg}]}, {surface: hovorí, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: po, lexeme: po-maďarsky}, {surface: maďarsky, lexeme: po-maďarsky}]
       reverse: Gábor hovorí po maďarsky
   translations:
     en: Gábor speaks Hungarian.
@@ -212,7 +201,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Nerozumiem.
-      tokens: [{surface: Nerozumiem, lexeme: rozumieť, feats: {Mood: Ind, Number: Sing, Person: '1', Polarity: Neg, Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Nerozumiem, lexemes: [{lexeme: neg}, {lexeme: rozumieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: (Nerozumiem|Ja nerozumiem)
   translations:
     en: I (don't|do not) understand.
@@ -221,7 +210,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Nehovorím po maďarsky.
-      tokens: [{surface: Nehovorím, lexeme: hovoriť, feats: {Mood: Ind, Number: Sing, Person: '1', Polarity: Neg, Tense: Pres, VerbForm: Fin}}, {surface: po, lexeme: po-maďarsky}, {surface: maďarsky, lexeme: po-maďarsky}]
+      tokens: [{surface: Nehovorím, lexemes: [{lexeme: neg}, {lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: po, lexeme: po-maďarsky}, {surface: maďarsky, lexeme: po-maďarsky}]
       reverse: (Nehovorím|Ja nehovorím) po maďarsky
   translations:
     en: I (don't|do not) speak Hungarian.
@@ -232,7 +221,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Nie som Poľka.
-      tokens: [{surface: Nie, lexeme: nie}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: Poľka, lexeme: poľka, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Nie, lexeme: nie}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Poľka, lexemes: [{lexeme: poľka, base: true}, {lexeme: nom.sg}]}]
       reverse: (Nie som|Ja nie som) Poľka
   translations:
     en: (I'm not|I am not) (Polish|a Pole).
@@ -241,8 +230,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Liam nie je Angličan.
-      tokens: [{surface: Liam, lexeme: liam, feats: {Case: Nom, Number: Sing}}, {surface: nie, lexeme: nie}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}},
-        {surface: Angličan, lexeme: angličan, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: nie, lexeme: nie}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Angličan, lexemes: [{lexeme: angličan, base: true}, {lexeme: nom.sg}]}]
       reverse: Liam nie je Angličan
   translations:
     en: Liam (isn't|is not) English.
@@ -253,8 +241,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ty nie si Slovák?
-      tokens: [{surface: Ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}, {surface: nie, lexeme: nie}, {surface: si, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}},
-        {surface: Slovák, lexeme: slovák, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}, {surface: nie, lexeme: nie}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: Slovák, lexemes: [{lexeme: slovák, base: true}, {lexeme: nom.sg}]}]
       reverse: (Ty nie si|Nie si|Vy nie ste|Nie ste) Slovák
   translations:
     en: |-
@@ -265,7 +252,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Nehovoríš po nemecky?
-      tokens: [{surface: Nehovoríš, lexeme: hovoriť, feats: {Mood: Ind, Number: Sing, Person: '2', Polarity: Neg, Tense: Pres, VerbForm: Fin}}, {surface: po, lexeme: po-nemecky}, {surface: nemecky, lexeme: po-nemecky}]
+      tokens: [{surface: Nehovoríš, lexemes: [{lexeme: neg}, {lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: po, lexeme: po-nemecky}, {surface: nemecky, lexeme: po-nemecky}]
       reverse: (Nehovoríš|Ty nehovoríš|Nehovoríte|Vy nehovoríte) po nemecky
   translations:
     en: |-
@@ -276,8 +263,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Hovorím len po slovensky.
-      tokens: [{surface: Hovorím, lexeme: hovoriť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: len, lexeme: len}, {surface: po, lexeme: po-slovensky}, {surface: slovensky,
-          lexeme: po-slovensky}]
+      tokens: [{surface: Hovorím, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: len, lexeme: len}, {surface: po, lexeme: po-slovensky}, {surface: slovensky, lexeme: po-slovensky}]
       reverse: (Hovorím|Ja hovorím) len po slovensky
   translations:
     en: I (only speak|speak only) Slovak.
@@ -286,7 +272,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Študuješ?
-      tokens: [{surface: Študuješ, lexeme: študovať, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Študuješ, lexemes: [{lexeme: študovať, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       reverse: (Študuješ|Študujete)
   translations:
     en: (Do you study|Are you studying|Are you a student)?
@@ -295,7 +281,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Áno, študujem.
-      tokens: [{surface: Áno, lexeme: áno}, {surface: študujem, lexeme: študovať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Áno, lexeme: áno}, {surface: študujem, lexemes: [{lexeme: študovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: (Áno|Hej) (študujem|ja študujem)
   translations:
     en: |-
@@ -306,8 +292,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Tereza študuje v Bratislave.
-      tokens: [{surface: Tereza, lexeme: tereza, feats: {Case: Nom, Number: Sing}}, {surface: študuje, lexeme: študovať, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: v,
-          lexeme: v}, {surface: Bratislave, lexeme: bratislava, feats: {Case: Loc, Number: Sing}}]
+      tokens: [{surface: Tereza, lexemes: [{lexeme: tereza, base: true}, {lexeme: nom.sg}]}, {surface: študuje, lexemes: [{lexeme: študovať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: v, lexeme: v}, {surface: Bratislave, lexemes: [{lexeme: bratislava, base: true}, {lexeme: loc.sg}]}]
       reverse: Tereza študuje v Bratislave
   translations:
     en: Tereza (studies|is studying) in Bratislava.
@@ -316,8 +301,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Učím sa po slovensky.
-      tokens: [{surface: Učím, lexeme: učiť-sa, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: sa, lexeme: sa}, {surface: po, lexeme: po-slovensky}, {surface: slovensky,
-          lexeme: po-slovensky}]
+      tokens: [{surface: Učím, lexemes: [{lexeme: učiť-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexeme: sa}, {surface: po, lexeme: po-slovensky}, {surface: slovensky, lexeme: po-slovensky}]
       reverse: (Učím sa|Ja sa učím) po slovensky
   translations:
     en: |-
@@ -328,7 +312,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čo študuješ?
-      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: študuješ, lexeme: študovať, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: študuješ, lexemes: [{lexeme: študovať, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       reverse: Čo (študuješ|študujete)
   translations:
     en: |-
@@ -339,8 +323,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Marta sa učí po slovensky.
-      tokens: [{surface: Marta, lexeme: marta, feats: {Case: Nom, Number: Sing}}, {surface: sa, lexeme: sa}, {surface: učí, lexeme: učiť-sa, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}},
-        {surface: po, lexeme: po-slovensky}, {surface: slovensky, lexeme: po-slovensky}]
+      tokens: [{surface: Marta, lexemes: [{lexeme: marta, base: true}, {lexeme: nom.sg}]}, {surface: sa, lexeme: sa}, {surface: učí, lexemes: [{lexeme: učiť-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: po, lexeme: po-slovensky}, {surface: slovensky, lexeme: po-slovensky}]
       reverse: Marta sa učí po slovensky
   translations:
     en: Marta (is learning|is studying|learns|studies) Slovak.
@@ -349,7 +332,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Jeden, dva.
-      tokens: [{surface: Jeden, lexeme: jeden, feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Sing}}, {surface: dva, lexeme: dva, feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Plur}}]
+      tokens: [{surface: Jeden, lexemes: [{lexeme: jeden, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: dva, lexemes: [{lexeme: dva, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.pl}]}]
       reverse: Jeden dva
   translations:
     en: One, two.
@@ -358,7 +341,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Tri, štyri.
-      tokens: [{surface: Tri, lexeme: tri, feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Plur}}, {surface: štyri, lexeme: štyri, feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Plur}}]
+      tokens: [{surface: Tri, lexemes: [{lexeme: tri, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.pl}]}, {surface: štyri, lexemes: [{lexeme: štyri, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.pl}]}]
       reverse: Tri štyri
   translations:
     en: Three, four.
@@ -394,8 +377,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Koľko je dva a tri? Päť.
-      tokens: [{surface: Koľko, lexeme: koľko}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: dva, lexeme: dva, feats: {Animacy: Inan,
-            Case: Nom, Gender: Masc, Number: Plur}}, {surface: a, lexeme: a}, {surface: tri, lexeme: tri, feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Plur}}, {surface: Päť, lexeme: päť}]
+      tokens: [{surface: Koľko, lexeme: koľko}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dva, lexemes: [{lexeme: dva, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.pl}]}, {surface: a, lexeme: a}, {surface: tri, lexemes: [{lexeme: tri, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.pl}]}, {surface: Päť, lexeme: päť}]
       reverse: Koľko je dva a tri päť
   translations:
     en: (How much is|What's|What is) two (and|plus) three? Five.
@@ -404,8 +386,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Koľko je šesť a štyri? Desať.
-      tokens: [{surface: Koľko, lexeme: koľko}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: šesť, lexeme: šesť}, {surface: a, lexeme: a},
-        {surface: štyri, lexeme: štyri, feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Plur}}, {surface: Desať, lexeme: desať}]
+      tokens: [{surface: Koľko, lexeme: koľko}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: šesť, lexeme: šesť}, {surface: a, lexeme: a}, {surface: štyri, lexemes: [{lexeme: štyri, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.pl}]}, {surface: Desať, lexeme: desať}]
       reverse: Koľko je šesť a štyri desať
   translations:
     en: (How much is|What's|What is) six (and|plus) four? Ten.
@@ -433,8 +414,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ahoj! Ja som Marta. A ty?
-          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}},
-            {surface: Marta, lexeme: marta, feats: {Case: Nom, Number: Sing}}, {surface: A, lexeme: a}, {surface: ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Marta, lexemes: [{lexeme: marta, base: true}, {lexeme: nom.sg}]}, {surface: A, lexeme: a}, {surface: ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}]
       translations:
         en: Hi! I'm Marta. And you?
   - line:
@@ -442,9 +422,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ahoj, Marta. Volám sa Tereza. Odkiaľ si?
-          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Marta, lexeme: marta, feats: {Case: Nom, Number: Sing}}, {surface: Volám, lexeme: volať-sa, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres,
-                VerbForm: Fin}}, {surface: sa, lexeme: sa}, {surface: Tereza, lexeme: tereza, feats: {Case: Nom, Number: Sing}}, {surface: Odkiaľ, lexeme: odkiaľ}, {surface: si, lexeme: byť, feats: {Mood: Ind,
-                Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
+          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Marta, lexemes: [{lexeme: marta, base: true}, {lexeme: nom.sg}]}, {surface: Volám, lexemes: [{lexeme: volať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexeme: sa}, {surface: Tereza, lexemes: [{lexeme: tereza, base: true}, {lexeme: nom.sg}]}, {surface: Odkiaľ, lexeme: odkiaľ}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       translations:
         en: Hi, Marta. My name is Tereza. Where are you from?
   - line:
@@ -452,9 +430,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Som z Poľska. A ty si zo Slovenska?
-          tokens: [{surface: Som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: z, lexeme: z}, {surface: Poľska, lexeme: poľsko, feats: {Case: Gen, Number: Sing}},
-            {surface: A, lexeme: a}, {surface: ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}, {surface: si, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {
-              surface: zo, lexeme: z}, {surface: Slovenska, lexeme: slovensko, feats: {Case: Gen, Number: Sing}}]
+          tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: z, lexeme: z}, {surface: Poľska, lexemes: [{lexeme: poľsko, base: true}, {lexeme: gen.sg}]}, {surface: A, lexeme: a}, {surface: ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: zo, lexeme: z}, {surface: Slovenska, lexemes: [{lexeme: slovensko, base: true}, {lexeme: gen.sg}]}]
       translations:
         en: I'm from Poland. And you're from Slovakia?
   - line:
@@ -462,8 +438,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Áno, som Slovenka.
-          tokens: [{surface: Áno, lexeme: áno}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: Slovenka, lexeme: slovenka, feats: {Case: Nom,
-                Number: Sing}}]
+          tokens: [{surface: Áno, lexeme: áno}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Slovenka, lexemes: [{lexeme: slovenka, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: Yes, I'm Slovak.
   - choose:
@@ -479,9 +454,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ahoj! Ja som Liam. Hovoríte po anglicky?
-          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}},
-            {surface: Liam, lexeme: liam, feats: {Case: Nom, Number: Sing}}, {surface: Hovoríte, lexeme: hovoriť, feats: {Mood: Ind, Number: Plur, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: po,
-              lexeme: po-anglicky}, {surface: anglicky, lexeme: po-anglicky}]
+          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: Hovoríte, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: po, lexeme: po-anglicky}, {surface: anglicky, lexeme: po-anglicky}]
       translations:
         en: Hi! I'm Liam. Do you speak English?
   - line:
@@ -489,8 +462,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Áno, trochu. Ty nie si Angličan?
-          tokens: [{surface: Áno, lexeme: áno}, {surface: trochu, lexeme: trochu}, {surface: Ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}, {surface: nie, lexeme: nie}, {surface: si, lexeme: byť, feats: {
-                Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: Angličan, lexeme: angličan, feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: Áno, lexeme: áno}, {surface: trochu, lexeme: trochu}, {surface: Ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}, {surface: nie, lexeme: nie}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: Angličan, lexemes: [{lexeme: angličan, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: Yes, a little. Aren't you English?
   - line:
@@ -503,8 +475,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Nie, som Ír. Som z Írska.
-          tokens: [{surface: Nie, lexeme: nie}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: Ír, lexeme: ír, feats: {Case: Nom, Number: Sing}},
-            {surface: Som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: z, lexeme: z}, {surface: Írska, lexeme: írsko, feats: {Case: Gen, Number: Sing}}]
+          tokens: [{surface: Nie, lexeme: nie}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Ír, lexemes: [{lexeme: ír, base: true}, {lexeme: nom.sg}]}, {surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: z, lexeme: z}, {surface: Írska, lexemes: [{lexeme: írsko, base: true}, {lexeme: gen.sg}]}]
       translations:
         en: No, I'm Irish. I'm from Ireland.
   - line:
@@ -512,8 +483,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Liam hovorí po slovensky veľmi dobre.
-          tokens: [{surface: Liam, lexeme: liam, feats: {Case: Nom, Number: Sing}}, {surface: hovorí, lexeme: hovoriť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: po,
-              lexeme: po-slovensky}, {surface: slovensky, lexeme: po-slovensky}, {surface: veľmi, lexeme: veľmi}, {surface: dobre, lexeme: dobre}]
+          tokens: [{surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: hovorí, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: po, lexeme: po-slovensky}, {surface: slovensky, lexeme: po-slovensky}, {surface: veľmi, lexeme: veľmi}, {surface: dobre, lexeme: dobre}]
       translations:
         en: Liam speaks Slovak very well.
   - line:
@@ -522,8 +492,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Nie, hovorím len trochu.
-          tokens: [{surface: Nie, lexeme: nie}, {surface: hovorím, lexeme: hovoriť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: len, lexeme: len}, {surface: trochu,
-              lexeme: trochu}]
+          tokens: [{surface: Nie, lexeme: nie}, {surface: hovorím, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: len, lexeme: len}, {surface: trochu, lexeme: trochu}]
       translations:
         en: No, I only speak a little.
   - choose:
@@ -539,8 +508,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Rozumiem. Ja nehovorím po poľsky.
-          tokens: [{surface: Rozumiem, lexeme: rozumieť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: Ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}, {surface: nehovorím,
-              lexeme: hovoriť, feats: {Mood: Ind, Number: Sing, Person: '1', Polarity: Neg, Tense: Pres, VerbForm: Fin}}, {surface: po, lexeme: po-poľsky}, {surface: poľsky, lexeme: po-poľsky}]
+          tokens: [{surface: Rozumiem, lexemes: [{lexeme: rozumieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}, {surface: nehovorím, lexemes: [{lexeme: neg}, {lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: po, lexeme: po-poľsky}, {surface: poľsky, lexeme: po-poľsky}]
       translations:
         en: I see. I don't speak Polish.
   - line:
@@ -553,8 +521,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ja sa učím po slovensky.
-          tokens: [{surface: Ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}, {surface: sa, lexeme: sa}, {surface: učím, lexeme: učiť-sa, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}},
-            {surface: po, lexeme: po-slovensky}, {surface: slovensky, lexeme: po-slovensky}]
+          tokens: [{surface: Ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}, {surface: sa, lexeme: sa}, {surface: učím, lexemes: [{lexeme: učiť-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: po, lexeme: po-slovensky}, {surface: slovensky, lexeme: po-slovensky}]
       translations:
         en: I'm learning Slovak.
   - choose:

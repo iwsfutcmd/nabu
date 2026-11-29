@@ -18,7 +18,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kde bývaš?
-      tokens: [{surface: Kde, lexeme: kde}, {surface: bývaš, lexeme: bývať, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Kde, lexeme: kde}, {surface: bývaš, lexemes: [{lexeme: bývať, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       reverse: Kde (bývaš|bývate|ty bývaš|vy bývate)
   translations:
     en: Where do you live?
@@ -27,7 +27,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Bývam v Žiline.
-      tokens: [{surface: Bývam, lexeme: bývať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: v, lexeme: v}, {surface: Žiline, lexeme: žilina, feats: {Case: Loc, Number: Sing}}]
+      tokens: [{surface: Bývam, lexemes: [{lexeme: bývať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: v, lexeme: v}, {surface: Žiline, lexemes: [{lexeme: žilina, base: true}, {lexeme: loc.sg}]}]
       reverse: (Bývam v Žiline|Ja bývam v Žiline|V Žiline bývam)
   translations:
     en: I live in Žilina.
@@ -36,8 +36,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Tereza býva v Bratislave.
-      tokens: [{surface: Tereza, lexeme: tereza, feats: {Case: Nom, Number: Sing}}, {surface: býva, lexeme: bývať, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: v,
-          lexeme: v}, {surface: Bratislave, lexeme: bratislava, feats: {Case: Loc, Number: Sing}}]
+      tokens: [{surface: Tereza, lexemes: [{lexeme: tereza, base: true}, {lexeme: nom.sg}]}, {surface: býva, lexemes: [{lexeme: bývať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: v, lexeme: v}, {surface: Bratislave, lexemes: [{lexeme: bratislava, base: true}, {lexeme: loc.sg}]}]
       reverse: (Tereza býva v Bratislave|V Bratislave býva Tereza)
   translations:
     en: Tereza lives in Bratislava.
@@ -46,8 +45,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Bývame v centre.
-      tokens: [{surface: Bývame, lexeme: bývať, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: v, lexeme: v}, {surface: centre, lexeme: centrum, feats: {Case: Loc,
-            Number: Sing}}]
+      tokens: [{surface: Bývame, lexemes: [{lexeme: bývať, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: v, lexeme: v}, {surface: centre, lexemes: [{lexeme: centrum, base: true}, {lexeme: loc.sg}]}]
       reverse: (Bývame|My bývame) v centre
   translations:
     en: |-
@@ -58,8 +56,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Liam býva v Košiciach.
-      tokens: [{surface: Liam, lexeme: liam, feats: {Case: Nom, Number: Sing}}, {surface: býva, lexeme: bývať, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: v, lexeme: v},
-        {surface: Košiciach, lexeme: košice, feats: {Case: Loc, Number: Plur}}]
+      tokens: [{surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: býva, lexemes: [{lexeme: bývať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: v, lexeme: v}, {surface: Košiciach, lexemes: [{lexeme: košice, base: true}, {lexeme: loc.pl}]}]
       reverse: (Liam býva v Košiciach|V Košiciach býva Liam)
   translations:
     en: Liam lives in Košice.
@@ -68,8 +65,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lucka je v nemocnici.
-      tokens: [{surface: Lucka, lexeme: lucka, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: v, lexeme: v},
-        {surface: nemocnici, lexeme: nemocnica, feats: {Case: Loc, Number: Sing}}]
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: v, lexeme: v}, {surface: nemocnici, lexemes: [{lexeme: nemocnica, base: true}, {lexeme: loc.sg}]}]
       reverse: Lucka je v nemocnici
   translations:
     en: Lucka is (in|at) the hospital.
@@ -78,8 +74,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Samko je v škole.
-      tokens: [{surface: Samko, lexeme: samko, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: v, lexeme: v},
-        {surface: škole, lexeme: škola, feats: {Case: Loc, Number: Sing}}]
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: v, lexeme: v}, {surface: škole, lexemes: [{lexeme: škola, base: true}, {lexeme: loc.sg}]}]
       reverse: Samko je v škole
   translations:
     en: Samko is at school.
@@ -88,8 +83,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Hľadám byt v Bratislave.
-      tokens: [{surface: Hľadám, lexeme: hľadať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: byt, lexeme: byt, feats: {Case: Acc, Number: Sing}}, {surface: v, lexeme: v},
-        {surface: Bratislave, lexeme: bratislava, feats: {Case: Loc, Number: Sing}}]
+      tokens: [{surface: Hľadám, lexemes: [{lexeme: hľadať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: acc.sg}]}, {surface: v, lexeme: v}, {surface: Bratislave, lexemes: [{lexeme: bratislava, base: true}, {lexeme: loc.sg}]}]
       reverse: (Hľadám|Ja hľadám) byt v Bratislave
   translations:
     en: (I'm|I am) looking for a (flat|apartment) in Bratislava.
@@ -98,8 +92,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Byt je na treťom poschodí.
-      tokens: [{surface: Byt, lexeme: byt, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: na, lexeme: na},
-        {surface: treťom, lexeme: tretí, feats: {Case: Loc, Gender: Neut, Number: Sing}}, {surface: poschodí, lexeme: poschodie, feats: {Case: Loc, Number: Sing}}]
+      tokens: [{surface: Byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: na, lexeme: na}, {surface: treťom, lexemes: [{lexeme: tretí, base: true}, {lexeme: neut}, {lexeme: loc.sg}]}, {surface: poschodí, lexemes: [{lexeme: poschodie, base: true}, {lexeme: loc.sg}]}]
       reverse: Byt je na treťom poschodí
   translations:
     en: The (flat|apartment) is on the third floor.
@@ -108,7 +101,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Je tam výťah?
-      tokens: [{surface: Je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: tam, lexeme: tam}, {surface: výťah, lexeme: výťah, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tam, lexeme: tam}, {surface: výťah, lexemes: [{lexeme: výťah, base: true}, {lexeme: nom.sg}]}]
       reverse: (Je tam výťah|Je výťah tam)
   translations:
     en: Is there a (lift|elevator)?
@@ -117,8 +110,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Na balkóne je stôl.
-      tokens: [{surface: Na, lexeme: na}, {surface: balkóne, lexeme: balkón, feats: {Case: Loc, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}},
-        {surface: stôl, lexeme: stôl, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Na, lexeme: na}, {surface: balkóne, lexemes: [{lexeme: balkón, base: true}, {lexeme: loc.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: stôl, lexemes: [{lexeme: stôl, base: true}, {lexeme: nom.sg}]}]
       reverse: (Na balkóne je stôl|Stôl je na balkóne)
   translations:
     en: |-
@@ -129,8 +121,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Bývam na prvom poschodí.
-      tokens: [{surface: Bývam, lexeme: bývať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: na, lexeme: na}, {surface: prvom, lexeme: prvý, feats: {Case: Loc, Gender: Neut,
-            Number: Sing}}, {surface: poschodí, lexeme: poschodie, feats: {Case: Loc, Number: Sing}}]
+      tokens: [{surface: Bývam, lexemes: [{lexeme: bývať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: na, lexeme: na}, {surface: prvom, lexemes: [{lexeme: prvý, base: true}, {lexeme: neut}, {lexeme: loc.sg}]}, {surface: poschodí, lexemes: [{lexeme: poschodie, base: true}, {lexeme: loc.sg}]}]
       reverse: (Bývam|Ja bývam) na prvom poschodí
   translations:
     en: I live on the first floor.
@@ -139,9 +130,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Pani Tóthová býva na druhom poschodí.
-      tokens: [{surface: Pani, lexeme: pani, feats: {Case: Nom, Number: Sing}}, {surface: Tóthová, lexeme: tóthová, feats: {Case: Nom, Number: Sing}}, {surface: býva, lexeme: bývať, feats: {Mood: Ind, Number: Sing,
-            Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: na, lexeme: na}, {surface: druhom, lexeme: druhý, feats: {Case: Loc, Gender: Neut, Number: Sing}}, {surface: poschodí, lexeme: poschodie,
-          feats: {Case: Loc, Number: Sing}}]
+      tokens: [{surface: Pani, lexemes: [{lexeme: pani, base: true}, {lexeme: nom.sg}]}, {surface: Tóthová, lexemes: [{lexeme: tóthová, base: true}, {lexeme: nom.sg}]}, {surface: býva, lexemes: [{lexeme: bývať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: na, lexeme: na}, {surface: druhom, lexemes: [{lexeme: druhý, base: true}, {lexeme: neut}, {lexeme: loc.sg}]}, {surface: poschodí, lexemes: [{lexeme: poschodie, base: true}, {lexeme: loc.sg}]}]
       reverse: Pani Tóthová býva na druhom poschodí
   translations:
     en: Mrs Tóthová lives on the second floor.
@@ -150,8 +139,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Idem na námestie.
-      tokens: [{surface: Idem, lexeme: ísť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: na, lexeme: na}, {surface: námestie, lexeme: námestie, feats: {Case: Acc,
-            Number: Sing}}]
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: na, lexeme: na}, {surface: námestie, lexemes: [{lexeme: námestie, base: true}, {lexeme: acc.sg}]}]
       reverse: (Idem|Ja idem) na námestie
   translations:
     en: (I'm|I am) going to the square.
@@ -160,8 +148,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Som na námestí.
-      tokens: [{surface: Som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: na, lexeme: na}, {surface: námestí, lexeme: námestie, feats: {Case: Loc,
-            Number: Sing}}]
+      tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: na, lexeme: na}, {surface: námestí, lexemes: [{lexeme: námestie, base: true}, {lexeme: loc.sg}]}]
       reverse: (Som|Ja som) na námestí
   translations:
     en: (I'm|I am) (on|in|at) the square.
@@ -170,8 +157,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Byt v centre je drahý.
-      tokens: [{surface: Byt, lexeme: byt, feats: {Case: Nom, Number: Sing}}, {surface: v, lexeme: v}, {surface: centre, lexeme: centrum, feats: {Case: Loc, Number: Sing}}, {surface: je, lexeme: byť, feats: {
-            Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: drahý, lexeme: drahý, feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Sing}}]
+      tokens: [{surface: Byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}, {surface: v, lexeme: v}, {surface: centre, lexemes: [{lexeme: centrum, base: true}, {lexeme: loc.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: drahý, lexemes: [{lexeme: drahý, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}]
       reverse: Byt v centre je drahý
   translations:
     en: |-
@@ -182,8 +168,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ten byt je lacný.
-      tokens: [{surface: Ten, lexeme: ten, feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Sing}}, {surface: byt, lexeme: byt, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {
-            Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: lacný, lexeme: lacný, feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Sing}}]
+      tokens: [{surface: Ten, lexemes: [{lexeme: ten, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lacný, lexemes: [{lexeme: lacný, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}]
       reverse: Ten byt je lacný
   translations:
     en: That (flat|apartment) is cheap.
@@ -192,8 +177,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Tento byt je lacný.
-      tokens: [{surface: Tento, lexeme: tento, feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Sing}}, {surface: byt, lexeme: byt, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {
-            Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: lacný, lexeme: lacný, feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Sing}}]
+      tokens: [{surface: Tento, lexemes: [{lexeme: tento, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lacný, lexemes: [{lexeme: lacný, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}]
       reverse: Tento byt je lacný
   translations:
     en: This (flat|apartment) is cheap.
@@ -202,8 +186,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Teraz bývam v Bratislave.
-      tokens: [{surface: Teraz, lexeme: teraz}, {surface: bývam, lexeme: bývať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: v, lexeme: v}, {surface: Bratislave,
-          lexeme: bratislava, feats: {Case: Loc, Number: Sing}}]
+      tokens: [{surface: Teraz, lexeme: teraz}, {surface: bývam, lexemes: [{lexeme: bývať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: v, lexeme: v}, {surface: Bratislave, lexemes: [{lexeme: bratislava, base: true}, {lexeme: loc.sg}]}]
       reverse: (Teraz bývam v Bratislave|Teraz ja bývam v Bratislave|V Bratislave teraz bývam)
   translations:
     en: |-
@@ -214,9 +197,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ideš do kaviarne? Som v kaviarni.
-      tokens: [{surface: Ideš, lexeme: ísť, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: do, lexeme: do}, {surface: kaviarne, lexeme: kaviareň, feats: {Case: Gen,
-            Number: Sing}}, {surface: Som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: v, lexeme: v}, {surface: kaviarni, lexeme: kaviareň, feats: {
-            Case: Loc, Number: Sing}}]
+      tokens: [{surface: Ideš, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: do, lexeme: do}, {surface: kaviarne, lexemes: [{lexeme: kaviareň, base: true}, {lexeme: gen.sg}]}, {surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: v, lexeme: v}, {surface: kaviarni, lexemes: [{lexeme: kaviareň, base: true}, {lexeme: loc.sg}]}]
       reverse: (Ideš do kaviarne som v kaviarni|Idete do kaviarne som v kaviarni)
   translations:
     en: Are you going to the café? (I'm|I am) in the café.
@@ -225,8 +206,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Hovoríme o Samkovi.
-      tokens: [{surface: Hovoríme, lexeme: hovoriť, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: o, lexeme: o}, {surface: Samkovi, lexeme: samko, feats: {Case: Loc,
-            Number: Sing}}]
+      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: o, lexeme: o}, {surface: Samkovi, lexemes: [{lexeme: samko, base: true}, {lexeme: loc.sg}]}]
       reverse: (Hovoríme|My hovoríme) o Samkovi
   translations:
     en: (We're|We are) talking about Samko.
@@ -235,8 +215,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Po práci idem domov.
-      tokens: [{surface: Po, lexeme: po}, {surface: práci, lexeme: práca, feats: {Case: Loc, Number: Sing}}, {surface: idem, lexeme: ísť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}},
-        {surface: domov, lexeme: domov}]
+      tokens: [{surface: Po, lexeme: po}, {surface: práci, lexemes: [{lexeme: práca, base: true}, {lexeme: loc.sg}]}, {surface: idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: domov, lexeme: domov}]
       reverse: (Po práci idem domov|Idem domov po práci)
   translations:
     en: |-
@@ -248,8 +227,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kaviareň je pri univerzite.
-      tokens: [{surface: Kaviareň, lexeme: kaviareň, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: pri,
-          lexeme: pri}, {surface: univerzite, lexeme: univerzita, feats: {Case: Loc, Number: Sing}}]
+      tokens: [{surface: Kaviareň, lexemes: [{lexeme: kaviareň, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pri, lexeme: pri}, {surface: univerzite, lexemes: [{lexeme: univerzita, base: true}, {lexeme: loc.sg}]}]
       reverse: Kaviareň je pri univerzite
   translations:
     en: The café is (near|by|next to) the university.
@@ -258,8 +236,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Univerzita je blízko.
-      tokens: [{surface: Univerzita, lexeme: univerzita, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: blízko,
-          lexeme: blízko}]
+      tokens: [{surface: Univerzita, lexemes: [{lexeme: univerzita, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: blízko, lexeme: blízko}]
       reverse: Univerzita je blízko
   translations:
     en: The university is (near|close|nearby|close by).
@@ -268,8 +245,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Po meste ideme autobusom.
-      tokens: [{surface: Po, lexeme: po}, {surface: meste, lexeme: mesto, feats: {Case: Loc, Number: Sing}}, {surface: ideme, lexeme: ísť, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}},
-        {surface: autobusom, lexeme: autobus, feats: {Case: Ins, Number: Sing}}]
+      tokens: [{surface: Po, lexeme: po}, {surface: meste, lexemes: [{lexeme: mesto, base: true}, {lexeme: loc.sg}]}, {surface: ideme, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: autobusom, lexemes: [{lexeme: autobus, base: true}, {lexeme: ins.sg}]}]
       reverse: (Po meste ideme autobusom|Ideme po meste autobusom)
   translations:
     en: |-
@@ -280,8 +256,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Narodeniny mám v máji.
-      tokens: [{surface: Narodeniny, lexeme: narodeniny, feats: {Case: Acc, Number: Plur}}, {surface: mám, lexeme: mať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: v,
-          lexeme: v}, {surface: máji, lexeme: máj, feats: {Case: Loc, Number: Sing}}]
+      tokens: [{surface: Narodeniny, lexemes: [{lexeme: narodeniny, base: true}, {lexeme: acc.pl}]}, {surface: mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: v, lexeme: v}, {surface: máji, lexemes: [{lexeme: máj, base: true}, {lexeme: loc.sg}]}]
       reverse: (Narodeniny mám v máji|Mám narodeniny v máji|V máji mám narodeniny)
   translations:
     en: |-
@@ -294,8 +269,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: V januári som bol v Košiciach.
-      tokens: [{surface: V, lexeme: v}, {surface: januári, lexeme: január, feats: {Case: Loc, Number: Sing}}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}},
-        {surface: bol, lexeme: byť, feats: {Gender: Masc, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: v, lexeme: v}, {surface: Košiciach, lexeme: košice, feats: {Case: Loc, Number: Plur}}]
+      tokens: [{surface: V, lexeme: v}, {surface: januári, lexemes: [{lexeme: január, base: true}, {lexeme: loc.sg}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bol, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.m}]}, {surface: v, lexeme: v}, {surface: Košiciach, lexemes: [{lexeme: košice, base: true}, {lexeme: loc.pl}]}]
       reverse: (V januári som bol v Košiciach|Bol som v Košiciach v januári)
   translations:
     en: |-
@@ -308,8 +282,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: V júli som bola v Bratislave.
-      tokens: [{surface: V, lexeme: v}, {surface: júli, lexeme: júl, feats: {Case: Loc, Number: Sing}}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}},
-        {surface: bola, lexeme: byť, feats: {Gender: Fem, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: v, lexeme: v}, {surface: Bratislave, lexeme: bratislava, feats: {Case: Loc, Number: Sing}}]
+      tokens: [{surface: V, lexeme: v}, {surface: júli, lexemes: [{lexeme: júl, base: true}, {lexeme: loc.sg}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bola, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.f}]}, {surface: v, lexeme: v}, {surface: Bratislave, lexemes: [{lexeme: bratislava, base: true}, {lexeme: loc.sg}]}]
       reverse: (V júli som bola v Bratislave|Bola som v Bratislave v júli)
   translations:
     en: |-
@@ -320,8 +293,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: August je pekný mesiac.
-      tokens: [{surface: August, lexeme: august, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: pekný,
-          lexeme: pekný, feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Sing}}, {surface: mesiac, lexeme: mesiac, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: August, lexemes: [{lexeme: august, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pekný, lexemes: [{lexeme: pekný, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: mesiac, lexemes: [{lexeme: mesiac, base: true}, {lexeme: nom.sg}]}]
       reverse: August je pekný mesiac
   translations:
     en: August is a (nice|lovely|good) month.
@@ -330,8 +302,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: V septembri ide Samko do školy.
-      tokens: [{surface: V, lexeme: v}, {surface: septembri, lexeme: september, feats: {Case: Loc, Number: Sing}}, {surface: ide, lexeme: ísť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres,
-            VerbForm: Fin}}, {surface: Samko, lexeme: samko, feats: {Case: Nom, Number: Sing}}, {surface: do, lexeme: do}, {surface: školy, lexeme: škola, feats: {Case: Gen, Number: Sing}}]
+      tokens: [{surface: V, lexeme: v}, {surface: septembri, lexemes: [{lexeme: september, base: true}, {lexeme: loc.sg}]}, {surface: ide, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: do, lexeme: do}, {surface: školy, lexemes: [{lexeme: škola, base: true}, {lexeme: gen.sg}]}]
       reverse: (V septembri ide Samko do školy|Samko ide do školy v septembri)
   translations:
     en: |-
@@ -342,8 +313,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: V decembri som doma.
-      tokens: [{surface: V, lexeme: v}, {surface: decembri, lexeme: december, feats: {Case: Loc, Number: Sing}}, {surface: som, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}},
-        {surface: doma, lexeme: doma}]
+      tokens: [{surface: V, lexeme: v}, {surface: decembri, lexemes: [{lexeme: december, base: true}, {lexeme: loc.sg}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: doma, lexeme: doma}]
       reverse: (V decembri som doma|Som doma v decembri)
   translations:
     en: |-
@@ -369,8 +339,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Dobrý deň! Hľadám byt v Bratislave.
-          tokens: [{surface: Dobrý, lexeme: dobrý-deň}, {surface: deň, lexeme: dobrý-deň}, {surface: Hľadám, lexeme: hľadať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {
-              surface: byt, lexeme: byt, feats: {Case: Acc, Number: Sing}}, {surface: v, lexeme: v}, {surface: Bratislave, lexeme: bratislava, feats: {Case: Loc, Number: Sing}}]
+          tokens: [{surface: Dobrý, lexeme: dobrý-deň}, {surface: deň, lexeme: dobrý-deň}, {surface: Hľadám, lexemes: [{lexeme: hľadať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: acc.sg}]}, {surface: v, lexeme: v}, {surface: Bratislave, lexemes: [{lexeme: bratislava, base: true}, {lexeme: loc.sg}]}]
       translations:
         en: Hello! I'm looking for a flat in Bratislava.
   - line:
@@ -378,9 +347,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Dobrý deň. Tento byt je v centre.
-          tokens: [{surface: Dobrý, lexeme: dobrý-deň}, {surface: deň, lexeme: dobrý-deň}, {surface: Tento, lexeme: tento, feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Sing}}, {surface: byt,
-              lexeme: byt, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: v, lexeme: v}, {surface: centre,
-              lexeme: centrum, feats: {Case: Loc, Number: Sing}}]
+          tokens: [{surface: Dobrý, lexeme: dobrý-deň}, {surface: deň, lexeme: dobrý-deň}, {surface: Tento, lexemes: [{lexeme: tento, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: v, lexeme: v}, {surface: centre, lexemes: [{lexeme: centrum, base: true}, {lexeme: loc.sg}]}]
       translations:
         en: Hello. This flat is in the centre.
   - line:
@@ -388,7 +355,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Na ktorom poschodí?
-          tokens: [{surface: Na, lexeme: na}, {surface: ktorom, lexeme: ktorý, feats: {Case: Loc, Gender: Neut, Number: Sing}}, {surface: poschodí, lexeme: poschodie, feats: {Case: Loc, Number: Sing}}]
+          tokens: [{surface: Na, lexeme: na}, {surface: ktorom, lexemes: [{lexeme: ktorý, base: true}, {lexeme: neut}, {lexeme: loc.sg}]}, {surface: poschodí, lexemes: [{lexeme: poschodie, base: true}, {lexeme: loc.sg}]}]
       translations:
         en: On which floor?
   - line:
@@ -396,9 +363,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Na treťom poschodí. Je tam aj výťah.
-          tokens: [{surface: Na, lexeme: na}, {surface: treťom, lexeme: tretí, feats: {Case: Loc, Gender: Neut, Number: Sing}}, {surface: poschodí, lexeme: poschodie, feats: {Case: Loc, Number: Sing}},
-            {surface: Je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: tam, lexeme: tam}, {surface: aj, lexeme: aj}, {surface: výťah, lexeme: výťah,
-              feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: Na, lexeme: na}, {surface: treťom, lexemes: [{lexeme: tretí, base: true}, {lexeme: neut}, {lexeme: loc.sg}]}, {surface: poschodí, lexemes: [{lexeme: poschodie, base: true}, {lexeme: loc.sg}]}, {surface: Je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tam, lexeme: tam}, {surface: aj, lexeme: aj}, {surface: výťah, lexemes: [{lexeme: výťah, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: On the third floor. There's a lift too.
   - choose:
@@ -414,8 +379,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Je tam balkón?
-          tokens: [{surface: Je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: tam, lexeme: tam}, {surface: balkón, lexeme: balkón, feats: {Case: Nom,
-                Number: Sing}}]
+          tokens: [{surface: Je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tam, lexeme: tam}, {surface: balkón, lexemes: [{lexeme: balkón, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: Is there a balcony?
   - line:
@@ -423,8 +387,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Áno, je. Na balkóne je stôl.
-          tokens: [{surface: Áno, lexeme: áno}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: Na, lexeme: na}, {surface: balkóne, lexeme: balkón,
-              feats: {Case: Loc, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: stôl, lexeme: stôl, feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: Áno, lexeme: áno}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Na, lexeme: na}, {surface: balkóne, lexemes: [{lexeme: balkón, base: true}, {lexeme: loc.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: stôl, lexemes: [{lexeme: stôl, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: Yes, there is. There's a table on the balcony.
   - line:
@@ -433,8 +396,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Je byt drahý?
-          tokens: [{surface: Je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: byt, lexeme: byt, feats: {Case: Nom, Number: Sing}}, {surface: drahý,
-              lexeme: drahý, feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Sing}}]
+          tokens: [{surface: Je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}, {surface: drahý, lexemes: [{lexeme: drahý, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}]
       translations:
         en: Is the flat expensive?
   - line:
@@ -442,9 +404,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Nie je lacný, ale je v centre.
-          tokens: [{surface: Nie, lexeme: nie}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: lacný, lexeme: lacný, feats: {Animacy: Inan,
-                Case: Nom, Gender: Masc, Number: Sing}}, {surface: ale, lexeme: ale}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: v,
-              lexeme: v}, {surface: centre, lexeme: centrum, feats: {Case: Loc, Number: Sing}}]
+          tokens: [{surface: Nie, lexeme: nie}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lacný, lexemes: [{lexeme: lacný, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: ale, lexeme: ale}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: v, lexeme: v}, {surface: centre, lexemes: [{lexeme: centrum, base: true}, {lexeme: loc.sg}]}]
       translations:
         en: It isn't cheap, but it's in the centre.
   - line:
@@ -457,9 +417,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Byt v centre je dobrý. Univerzita je blízko.
-          tokens: [{surface: Byt, lexeme: byt, feats: {Case: Nom, Number: Sing}}, {surface: v, lexeme: v}, {surface: centre, lexeme: centrum, feats: {Case: Loc, Number: Sing}}, {surface: je, lexeme: byť,
-              feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: dobrý, lexeme: dobrý, feats: {Animacy: Inan, Case: Nom, Gender: Masc, Number: Sing}}, {surface: Univerzita,
-              lexeme: univerzita, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: blízko, lexeme: blízko}]
+          tokens: [{surface: Byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}, {surface: v, lexeme: v}, {surface: centre, lexemes: [{lexeme: centrum, base: true}, {lexeme: loc.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dobrý, lexemes: [{lexeme: dobrý, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: Univerzita, lexemes: [{lexeme: univerzita, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: blízko, lexeme: blízko}]
       translations:
         en: A flat in the centre is good. The university is near.
   - choose:
@@ -475,8 +433,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ďakujem. Môžem ho vidieť?
-          tokens: [{surface: Ďakujem, lexeme: ďakovať, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: Môžem, lexeme: môcť, feats: {Mood: Ind, Number: Sing, Person: '1',
-                Tense: Pres, VerbForm: Fin}}, {surface: ho, lexeme: 'on', feats: {Animacy: Inan, Case: Acc, Gender: Masc, Number: Sing}}, {surface: vidieť, lexeme: vidieť, feats: {VerbForm: Inf}}]
+          tokens: [{surface: Ďakujem, lexemes: [{lexeme: ďakovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Môžem, lexemes: [{lexeme: môcť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ho, lexeme: 'on', feats: {Animacy: Inan, Case: Acc, Gender: Masc, Number: Sing}}, {surface: vidieť, lexemes: [{lexeme: vidieť, base: true}, {lexeme: inf}]}]
       translations:
         en: Thank you. Can I see it?
 scenarios:

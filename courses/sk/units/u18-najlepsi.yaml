@@ -16,8 +16,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Bratislava je väčšia než Žilina.
-      tokens: [{surface: Bratislava, lexeme: bratislava, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: väčšia,
-          lexeme: veľký, feats: {Case: Nom, Degree: Cmp, Gender: Fem, Number: Sing}}, {surface: než, lexeme: než}, {surface: Žilina, lexeme: žilina, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Bratislava, lexemes: [{lexeme: bratislava, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: väčšia, lexemes: [{lexeme: veľký, base: true}, {lexeme: cmp}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: než, lexeme: než}, {surface: Žilina, lexemes: [{lexeme: žilina, base: true}, {lexeme: nom.sg}]}]
       reverse: (Bratislava je väčšia než Žilina|Bratislava je väčšia ako Žilina)
   translations:
     en: Bratislava is bigger than Žilina.
@@ -26,8 +25,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Žilina je menšia ako Košice.
-      tokens: [{surface: Žilina, lexeme: žilina, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: menšia,
-          lexeme: malý, feats: {Case: Nom, Degree: Cmp, Gender: Fem, Number: Sing}}, {surface: ako, lexeme: ako}, {surface: Košice, lexeme: košice, feats: {Case: Nom, Number: Plur}}]
+      tokens: [{surface: Žilina, lexemes: [{lexeme: žilina, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: menšia, lexemes: [{lexeme: malý, base: true}, {lexeme: cmp}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: ako, lexeme: ako}, {surface: Košice, lexemes: [{lexeme: košice, base: true}, {lexeme: nom.pl}]}]
       reverse: (Žilina je menšia ako Košice|Žilina je menšia než Košice)
   translations:
     en: Žilina is smaller than Košice.
@@ -36,8 +34,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Liam je vyšší než Samko.
-      tokens: [{surface: Liam, lexeme: liam, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: vyšší, lexeme: vysoký,
-          feats: {Animacy: Anim, Case: Nom, Degree: Cmp, Gender: Masc, Number: Sing}}, {surface: než, lexeme: než}, {surface: Samko, lexeme: samko, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vyšší, lexemes: [{lexeme: vysoký, base: true}, {lexeme: cmp}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: než, lexeme: než}, {surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}]
       reverse: (Liam je vyšší než Samko|Liam je vyšší ako Samko)
   translations:
     en: Liam is taller than Samko.
@@ -46,8 +43,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Babka je staršia ako dedko.
-      tokens: [{surface: Babka, lexeme: babka, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: staršia,
-          lexeme: starý, feats: {Case: Nom, Degree: Cmp, Gender: Fem, Number: Sing}}, {surface: ako, lexeme: ako}, {surface: dedko, lexeme: dedko, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: staršia, lexemes: [{lexeme: starý, base: true}, {lexeme: cmp}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: ako, lexeme: ako}, {surface: dedko, lexemes: [{lexeme: dedko, base: true}, {lexeme: nom.sg}]}]
       reverse: (Babka je staršia ako dedko|Babka je staršia než dedko)
   translations:
     en: (Grandma|Granny) is older than (Grandpa|Grandad).
@@ -56,8 +52,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vlak je lacnejší než auto.
-      tokens: [{surface: Vlak, lexeme: vlak, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: lacnejší,
-          lexeme: lacný, feats: {Animacy: Inan, Case: Nom, Degree: Cmp, Gender: Masc, Number: Sing}}, {surface: než, lexeme: než}, {surface: auto, lexeme: auto, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Vlak, lexemes: [{lexeme: vlak, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lacnejší, lexemes: [{lexeme: lacný, base: true}, {lexeme: cmp}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: než, lexeme: než}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: nom.sg}]}]
       reverse: (Vlak je lacnejší než auto|Vlak je lacnejší ako auto)
   translations:
     en: |-
@@ -68,8 +63,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Tu je káva lepšia.
-      tokens: [{surface: Tu, lexeme: tu}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: káva, lexeme: káva, feats: {Case: Nom, Number: Sing}},
-        {surface: lepšia, lexeme: dobrý, feats: {Case: Nom, Degree: Cmp, Gender: Fem, Number: Sing}}]
+      tokens: [{surface: Tu, lexeme: tu}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: káva, lexemes: [{lexeme: káva, base: true}, {lexeme: nom.sg}]}, {surface: lepšia, lexemes: [{lexeme: dobrý, base: true}, {lexeme: cmp}, {lexeme: fem}, {lexeme: nom.sg}]}]
       reverse: (Tu je káva lepšia|Káva je tu lepšia)
   translations:
     en: |-
@@ -80,7 +74,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Mám sa lepšie.
-      tokens: [{surface: Mám, lexeme: mať-sa, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: sa, lexeme: sa}, {surface: lepšie, lexeme: dobre, feats: {Degree: Cmp}}]
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexeme: sa}, {surface: lepšie, lexemes: [{lexeme: dobre, base: true}, {lexeme: cmp}]}]
       reverse: (Mám sa lepšie|Ja sa mám lepšie)
   translations:
     en: |-
@@ -91,8 +85,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Dnes je tu viac ľudí.
-      tokens: [{surface: Dnes, lexeme: dnes}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: tu, lexeme: tu}, {surface: viac, lexeme: veľa,
-          feats: {Degree: Cmp}}, {surface: ľudí, lexeme: človek, feats: {Case: Gen, Number: Plur}}]
+      tokens: [{surface: Dnes, lexeme: dnes}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}, {surface: viac, lexemes: [{lexeme: veľa, base: true}, {lexeme: cmp}]}, {surface: ľudí, lexemes: [{lexeme: človek, base: true}, {lexeme: gen.pl}]}]
       reverse: (Dnes je tu viac ľudí|Tu je dnes viac ľudí)
   translations:
     en: |-
@@ -103,8 +96,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Toto auto je drahšie.
-      tokens: [{surface: Toto, lexeme: tento, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: auto, lexeme: auto, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind,
-            Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: drahšie, lexeme: drahý, feats: {Case: Nom, Degree: Cmp, Gender: Neut, Number: Sing}}]
+      tokens: [{surface: Toto, lexemes: [{lexeme: tento, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: drahšie, lexemes: [{lexeme: drahý, base: true}, {lexeme: cmp}, {lexeme: neut}, {lexeme: nom.sg}]}]
       reverse: Toto auto je drahšie
   translations:
     en: This car is more expensive.
@@ -113,8 +105,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kofola je najlepšia!
-      tokens: [{surface: Kofola, lexeme: kofola, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: najlepšia,
-          lexeme: dobrý, feats: {Case: Nom, Degree: Sup, Gender: Fem, Number: Sing}}]
+      tokens: [{surface: Kofola, lexemes: [{lexeme: kofola, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: najlepšia, lexemes: [{lexeme: dobrý, base: true}, {lexeme: sup}, {lexeme: fem}, {lexeme: nom.sg}]}]
       reverse: Kofola je najlepšia
   translations:
     en: Kofola is the best!
@@ -123,9 +114,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Tatry sú najvyššie hory na Slovensku.
-      tokens: [{surface: Tatry, lexeme: tatry, feats: {Case: Nom, Number: Plur}}, {surface: sú, lexeme: byť, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: najvyššie,
-          lexeme: vysoký, feats: {Case: Nom, Degree: Sup, Gender: Fem, Number: Plur}}, {surface: hory, lexeme: hora, feats: {Case: Nom, Number: Plur}}, {surface: na, lexeme: na}, {surface: Slovensku, lexeme: slovensko,
-          feats: {Case: Loc, Number: Sing}}]
+      tokens: [{surface: Tatry, lexemes: [{lexeme: tatry, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: najvyššie, lexemes: [{lexeme: vysoký, base: true}, {lexeme: sup}, {lexeme: fem}, {lexeme: nom.pl}]}, {surface: hory, lexemes: [{lexeme: hora, base: true}, {lexeme: nom.pl}]}, {surface: na, lexeme: na}, {surface: Slovensku, lexemes: [{lexeme: slovensko, base: true}, {lexeme: loc.sg}]}]
       reverse: Tatry sú najvyššie hory na Slovensku
   translations:
     en: The Tatras are the highest mountains in Slovakia.
@@ -134,9 +123,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Váh je najdlhšia rieka na Slovensku.
-      tokens: [{surface: Váh, lexeme: váh, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: najdlhšia,
-          lexeme: dlhý, feats: {Case: Nom, Degree: Sup, Gender: Fem, Number: Sing}}, {surface: rieka, lexeme: rieka, feats: {Case: Nom, Number: Sing}}, {surface: na, lexeme: na}, {surface: Slovensku, lexeme: slovensko,
-          feats: {Case: Loc, Number: Sing}}]
+      tokens: [{surface: Váh, lexemes: [{lexeme: váh, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: najdlhšia, lexemes: [{lexeme: dlhý, base: true}, {lexeme: sup}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: rieka, lexemes: [{lexeme: rieka, base: true}, {lexeme: nom.sg}]}, {surface: na, lexeme: na}, {surface: Slovensku, lexemes: [{lexeme: slovensko, base: true}, {lexeme: loc.sg}]}]
       reverse: Váh je najdlhšia rieka na Slovensku
   translations:
     en: The Váh is the longest river in Slovakia.
@@ -145,8 +132,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Žilina je na Váhu.
-      tokens: [{surface: Žilina, lexeme: žilina, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: na, lexeme: na},
-        {surface: Váhu, lexeme: váh, feats: {Case: Loc, Number: Sing}}]
+      tokens: [{surface: Žilina, lexemes: [{lexeme: žilina, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: na, lexeme: na}, {surface: Váhu, lexemes: [{lexeme: váh, base: true}, {lexeme: loc.sg}]}]
       reverse: Žilina je na Váhu
   translations:
     en: Žilina is on the Váh.
@@ -155,9 +141,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidíš tú rieku? To je Váh.
-      tokens: [{surface: Vidíš, lexeme: vidieť, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: tú, lexeme: ten, feats: {Case: Acc, Gender: Fem, Number: Sing}}, {surface: rieku,
-          lexeme: rieka, feats: {Case: Acc, Number: Sing}}, {surface: To, lexeme: ten, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3',
-            Tense: Pres, VerbForm: Fin}}, {surface: Váh, lexeme: váh, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Vidíš, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: tú, lexemes: [{lexeme: ten, base: true}, {lexeme: fem}, {lexeme: acc.sg}]}, {surface: rieku, lexemes: [{lexeme: rieka, base: true}, {lexeme: acc.sg}]}, {surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Váh, lexemes: [{lexeme: váh, base: true}, {lexeme: nom.sg}]}]
       reverse: (Vidíš|Vidíte) tú rieku To je Váh
   translations:
     en: (Do you see|Can you see) that river? (That's|That is) the Váh.
@@ -166,8 +150,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ktoré mesto je najkrajšie?
-      tokens: [{surface: Ktoré, lexeme: ktorý, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: mesto, lexeme: mesto, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind,
-            Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: najkrajšie, lexeme: pekný, feats: {Case: Nom, Degree: Sup, Gender: Neut, Number: Sing}}]
+      tokens: [{surface: Ktoré, lexemes: [{lexeme: ktorý, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: mesto, lexemes: [{lexeme: mesto, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: najkrajšie, lexemes: [{lexeme: pekný, base: true}, {lexeme: sup}, {lexeme: neut}, {lexeme: nom.sg}]}]
       reverse: Ktoré mesto je najkrajšie
   translations:
     en: Which (town|city) is the (most beautiful|prettiest|nicest)?
@@ -176,8 +159,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Pre mňa je najkrajšia Žilina.
-      tokens: [{surface: Pre, lexeme: pre}, {surface: mňa, lexeme: ja, feats: {Case: Acc, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}},
-        {surface: najkrajšia, lexeme: pekný, feats: {Case: Nom, Degree: Sup, Gender: Fem, Number: Sing}}, {surface: Žilina, lexeme: žilina, feats: {Case: Nom, Number: Sing}}]
+      tokens: [{surface: Pre, lexeme: pre}, {surface: mňa, lexeme: ja, feats: {Case: Acc, Number: Sing}}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: najkrajšia, lexemes: [{lexeme: pekný, base: true}, {lexeme: sup}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: Žilina, lexemes: [{lexeme: žilina, base: true}, {lexeme: nom.sg}]}]
       reverse: (Pre mňa je najkrajšia Žilina|Pre mňa je Žilina najkrajšia)
   translations:
     en: |-
@@ -188,8 +170,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Košice sú na východe.
-      tokens: [{surface: Košice, lexeme: košice, feats: {Case: Nom, Number: Plur}}, {surface: sú, lexeme: byť, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: na, lexeme: na},
-        {surface: východe, lexeme: východ, feats: {Case: Loc, Number: Sing}}]
+      tokens: [{surface: Košice, lexemes: [{lexeme: košice, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: na, lexeme: na}, {surface: východe, lexemes: [{lexeme: východ, base: true}, {lexeme: loc.sg}]}]
       reverse: Košice sú na východe
   translations:
     en: Košice (is|are) in the east.
@@ -198,8 +179,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Bratislava je na západe.
-      tokens: [{surface: Bratislava, lexeme: bratislava, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: na,
-          lexeme: na}, {surface: západe, lexeme: západ, feats: {Case: Loc, Number: Sing}}]
+      tokens: [{surface: Bratislava, lexemes: [{lexeme: bratislava, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: na, lexeme: na}, {surface: západe, lexemes: [{lexeme: západ, base: true}, {lexeme: loc.sg}]}]
       reverse: Bratislava je na západe
   translations:
     en: Bratislava is in the west.
@@ -208,8 +188,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Tatry sú na severe.
-      tokens: [{surface: Tatry, lexeme: tatry, feats: {Case: Nom, Number: Plur}}, {surface: sú, lexeme: byť, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: na, lexeme: na},
-        {surface: severe, lexeme: sever, feats: {Case: Loc, Number: Sing}}]
+      tokens: [{surface: Tatry, lexemes: [{lexeme: tatry, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: na, lexeme: na}, {surface: severe, lexemes: [{lexeme: sever, base: true}, {lexeme: loc.sg}]}]
       reverse: Tatry sú na severe
   translations:
     en: The Tatras are in the north.
@@ -218,8 +197,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Na juhu je teplejšie.
-      tokens: [{surface: Na, lexeme: na}, {surface: juhu, lexeme: juh, feats: {Case: Loc, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}},
-        {surface: teplejšie, lexeme: teplo, feats: {Degree: Cmp}}]
+      tokens: [{surface: Na, lexeme: na}, {surface: juhu, lexemes: [{lexeme: juh, base: true}, {lexeme: loc.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: teplejšie, lexemes: [{lexeme: teplo, base: true}, {lexeme: cmp}]}]
       reverse: (Na juhu je teplejšie|Teplejšie je na juhu)
   translations:
     en: |-
@@ -230,8 +208,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Radšej pijem čaj.
-      tokens: [{surface: Radšej, lexeme: radšej}, {surface: pijem, lexeme: piť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: čaj, lexeme: čaj, feats: {Case: Acc,
-            Number: Sing}}]
+      tokens: [{surface: Radšej, lexeme: radšej}, {surface: pijem, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: čaj, lexemes: [{lexeme: čaj, base: true}, {lexeme: acc.sg}]}]
       reverse: (Radšej pijem čaj|Ja radšej pijem čaj)
   translations:
     en: |-
@@ -242,8 +219,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Radšej pôjdem vlakom.
-      tokens: [{surface: Radšej, lexeme: radšej}, {surface: pôjdem, lexeme: ísť, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Fut, VerbForm: Fin}}, {surface: vlakom, lexeme: vlak, feats: {Case: Ins,
-            Number: Sing}}]
+      tokens: [{surface: Radšej, lexeme: radšej}, {surface: pôjdem, lexemes: [{lexeme: ísť, base: true}, {lexeme: fut}, {lexeme: 1sg}]}, {surface: vlakom, lexemes: [{lexeme: vlak, base: true}, {lexeme: ins.sg}]}]
       reverse: (Radšej pôjdem vlakom|Pôjdem radšej vlakom)
   translations:
     en: |-
@@ -254,8 +230,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čo piješ radšej, kávu alebo čaj?
-      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: piješ, lexeme: piť, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: radšej, lexeme: radšej},
-        {surface: kávu, lexeme: káva, feats: {Case: Acc, Number: Sing}}, {surface: alebo, lexeme: alebo}, {surface: čaj, lexeme: čaj, feats: {Case: Acc, Number: Sing}}]
+      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: piješ, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: radšej, lexeme: radšej}, {surface: kávu, lexemes: [{lexeme: káva, base: true}, {lexeme: acc.sg}]}, {surface: alebo, lexeme: alebo}, {surface: čaj, lexemes: [{lexeme: čaj, base: true}, {lexeme: acc.sg}]}]
       reverse: (Čo piješ radšej kávu alebo čaj|Čo pijete radšej kávu alebo čaj)
   translations:
     en: |-
@@ -281,9 +256,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Liam, ktoré mesto je najkrajšie?
-          tokens: [{surface: Liam, lexeme: liam, feats: {Case: Nom, Number: Sing}}, {surface: ktoré, lexeme: ktorý, feats: {Case: Nom, Gender: Neut, Number: Sing}}, {surface: mesto, lexeme: mesto, feats: {
-                Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: najkrajšie, lexeme: pekný, feats: {Case: Nom,
-                Degree: Sup, Gender: Neut, Number: Sing}}]
+          tokens: [{surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: ktoré, lexemes: [{lexeme: ktorý, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: mesto, lexemes: [{lexeme: mesto, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: najkrajšie, lexemes: [{lexeme: pekný, base: true}, {lexeme: sup}, {lexeme: neut}, {lexeme: nom.sg}]}]
       translations:
         en: Liam, which town is the prettiest?
   - line:
@@ -291,9 +264,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Bratislava je väčšia, ale Žilina je krajšia.
-          tokens: [{surface: Bratislava, lexeme: bratislava, feats: {Case: Nom, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: väčšia,
-              lexeme: veľký, feats: {Case: Nom, Degree: Cmp, Gender: Fem, Number: Sing}}, {surface: ale, lexeme: ale}, {surface: Žilina, lexeme: žilina, feats: {Case: Nom, Number: Sing}}, {surface: je,
-              lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: krajšia, lexeme: pekný, feats: {Case: Nom, Degree: Cmp, Gender: Fem, Number: Sing}}]
+          tokens: [{surface: Bratislava, lexemes: [{lexeme: bratislava, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: väčšia, lexemes: [{lexeme: veľký, base: true}, {lexeme: cmp}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: ale, lexeme: ale}, {surface: Žilina, lexemes: [{lexeme: žilina, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: krajšia, lexemes: [{lexeme: pekný, base: true}, {lexeme: cmp}, {lexeme: fem}, {lexeme: nom.sg}]}]
       translations:
         en: Bratislava is bigger, but Žilina is prettier.
   - line:
@@ -301,7 +272,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: A Košice?
-          tokens: [{surface: A, lexeme: a}, {surface: Košice, lexeme: košice, feats: {Case: Nom, Number: Plur}}]
+          tokens: [{surface: A, lexeme: a}, {surface: Košice, lexemes: [{lexeme: košice, base: true}, {lexeme: nom.pl}]}]
       translations:
         en: And Košice?
   - line:
@@ -314,9 +285,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Košice sú tiež pekné. Sú na východe.
-          tokens: [{surface: Košice, lexeme: košice, feats: {Case: Nom, Number: Plur}}, {surface: sú, lexeme: byť, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: tiež,
-              lexeme: tiež}, {surface: pekné, lexeme: pekný, feats: {Case: Nom, Gender: Fem, Number: Plur}}, {surface: Sú, lexeme: byť, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}},
-            {surface: na, lexeme: na}, {surface: východe, lexeme: východ, feats: {Case: Loc, Number: Sing}}]
+          tokens: [{surface: Košice, lexemes: [{lexeme: košice, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tiež, lexeme: tiež}, {surface: pekné, lexemes: [{lexeme: pekný, base: true}, {lexeme: fem}, {lexeme: nom.pl}]}, {surface: Sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: na, lexeme: na}, {surface: východe, lexemes: [{lexeme: východ, base: true}, {lexeme: loc.sg}]}]
       translations:
         en: Košice is nice too. It's in the east.
   - choose:
@@ -333,8 +302,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Pre mňa je najkrajšia Žilina.
-          tokens: [{surface: Pre, lexeme: pre}, {surface: mňa, lexeme: ja, feats: {Case: Acc, Number: Sing}}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}},
-            {surface: najkrajšia, lexeme: pekný, feats: {Case: Nom, Degree: Sup, Gender: Fem, Number: Sing}}, {surface: Žilina, lexeme: žilina, feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: Pre, lexeme: pre}, {surface: mňa, lexeme: ja, feats: {Case: Acc, Number: Sing}}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: najkrajšia, lexemes: [{lexeme: pekný, base: true}, {lexeme: sup}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: Žilina, lexemes: [{lexeme: žilina, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: For me, Žilina is the prettiest.
   - line:
@@ -342,8 +310,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: A kde je najlepšia káva?
-          tokens: [{surface: A, lexeme: a}, {surface: kde, lexeme: kde}, {surface: je, lexeme: byť, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: najlepšia, lexeme: dobrý,
-              feats: {Case: Nom, Degree: Sup, Gender: Fem, Number: Sing}}, {surface: káva, lexeme: káva, feats: {Case: Nom, Number: Sing}}]
+          tokens: [{surface: A, lexeme: a}, {surface: kde, lexeme: kde}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: najlepšia, lexemes: [{lexeme: dobrý, base: true}, {lexeme: sup}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: káva, lexemes: [{lexeme: káva, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: And where's the best coffee?
   - line:
@@ -351,9 +318,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: U babky! Babka varí najlepšiu kávu.
-          tokens: [{surface: U, lexeme: u}, {surface: babky, lexeme: babka, feats: {Case: Gen, Number: Sing}}, {surface: Babka, lexeme: babka, feats: {Case: Nom, Number: Sing}}, {surface: varí, lexeme: variť,
-              feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: najlepšiu, lexeme: dobrý, feats: {Case: Acc, Degree: Sup, Gender: Fem, Number: Sing}}, {surface: kávu,
-              lexeme: káva, feats: {Case: Acc, Number: Sing}}]
+          tokens: [{surface: U, lexeme: u}, {surface: babky, lexemes: [{lexeme: babka, base: true}, {lexeme: gen.sg}]}, {surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: varí, lexemes: [{lexeme: variť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: najlepšiu, lexemes: [{lexeme: dobrý, base: true}, {lexeme: sup}, {lexeme: fem}, {lexeme: acc.sg}]}, {surface: kávu, lexemes: [{lexeme: káva, base: true}, {lexeme: acc.sg}]}]
       translations:
         en: At my grandma's! Grandma makes the best coffee.
   - choose:
@@ -369,7 +334,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ideme k babke!
-          tokens: [{surface: Ideme, lexeme: ísť, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: k, lexeme: k}, {surface: babke, lexeme: babka, feats: {Case: Dat, Number: Sing}}]
+          tokens: [{surface: Ideme, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: k, lexeme: k}, {surface: babke, lexemes: [{lexeme: babka, base: true}, {lexeme: dat.sg}]}]
       translations:
         en: Let's go to your grandma's!
 scenarios:

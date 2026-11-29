@@ -4,6 +4,120 @@ language: sk
 license: CC-BY-SA-4.0
 provenance: {author: 'llm:claude@sk-course-v1', status: draft}
 lexemes:
+- id: lexeme:1pl
+  realises: {Number: Plur, Person: '1'}
+  'on': {at: after, pos: [VERB, AUX], has: {Mood: Ind}, needs: [Tense], lacks: [Person]}
+  gloss: {en: 'we: the present''s (and the future''s) ending'}
+  allomorphs:
+  - {form: eme, after: {class: future, feats: {Tense: Fut}}}  # REVIEW: rule:sk-future|1pl (Mistrík p. 88)
+  - {form: me, after: {class: athematic, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-athematic|1pl (Mistrík p. 85-86)
+  - {form: eme, after: {class: e-present, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-e|1pl (Mistrík p. 85-86, 88)
+  - {form: eme, after: {class: cesat, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-cesat|1pl (Mistrík p. 78, 81)
+  - {form: jeme, after: {class: zut, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-zut|1pl (Mistrík p. 78, 82)
+  - {form: ieme, after: {class: niest, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-niest|1pl (Mistrík p. 78, 80)
+  - {form: ieme, after: {class: triet, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-triet|1pl (Mistrík p. 78, 81)
+  - {form: íme, after: {class: vidiet, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-vidiet|1pl (Mistrík p. 78, 83-84)
+  - {form: íme, after: {class: kricat, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-kricat|1pl (Mistrík p. 78, 84)
+  - {form: eme, after: {ends: ov+a+ť, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-pracovat|1pl (Mistrík p. 78, 83)
+  - {form: eme, after: {endsIn: '{C}n+ú+ť', feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-chudnut|1pl (Mistrík p. 78, 82)
+  - {form: ieme, after: {ends: +ie+ť, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-rozumiet|1pl (Mistrík p. 78-80)
+  - {form: íme, after: {ends: +i+ť, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-robit|1pl (Mistrík p. 78, 83)
+  - {form: áme, after: {ends: +a+ť, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-chytat|1pl (Mistrík p. 78-79)
+- id: lexeme:1sg
+  realises: {Number: Sing, Person: '1'}
+  'on': {at: after, pos: [VERB, AUX], has: {Mood: Ind}, needs: [Tense], lacks: [Person]}
+  gloss: {en: 'I: the present''s (and the future''s) ending'}
+  allomorphs:
+  - {form: em, after: {class: future, feats: {Tense: Fut}}}  # REVIEW: rule:sk-future|1sg (Mistrík p. 88)
+  - {form: m, after: {class: athematic, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-athematic|1sg (Mistrík p. 85-86)
+  - {form: em, after: {class: e-present, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-e|1sg (Mistrík p. 85-86, 88)
+  - {form: em, after: {class: cesat, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-cesat|1sg (Mistrík p. 78, 81)
+  - {form: jem, after: {class: zut, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-zut|1sg (Mistrík p. 78, 82)
+  - {form: iem, after: {class: niest, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-niest|1sg (Mistrík p. 78, 80)
+  - {form: iem, after: {class: triet, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-triet|1sg (Mistrík p. 78, 81)
+  - {form: ím, after: {class: vidiet, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-vidiet|1sg (Mistrík p. 78, 83-84)
+  - {form: ím, after: {class: kricat, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-kricat|1sg (Mistrík p. 78, 84)
+  - {form: em, after: {ends: ov+a+ť, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-pracovat|1sg (Mistrík p. 78, 83)
+  - {form: em, after: {endsIn: '{C}n+ú+ť', feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-chudnut|1sg (Mistrík p. 78, 82)
+  - {form: iem, after: {ends: +ie+ť, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-rozumiet|1sg (Mistrík p. 78-80)
+  - {form: ím, after: {ends: +i+ť, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-robit|1sg (Mistrík p. 78, 83)
+  - {form: ám, after: {ends: +a+ť, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-chytat|1sg (Mistrík p. 78-79)
+- id: lexeme:2pl
+  realises: {Number: Plur, Person: '2'}
+  'on': {at: after, pos: [VERB, AUX], has: {Mood: Ind}, needs: [Tense], lacks: [Person]}
+  gloss: {en: 'you (vy): the present''s (and the future''s) ending'}
+  allomorphs:
+  - {form: ete, after: {class: future, feats: {Tense: Fut}}}  # REVIEW: rule:sk-future|2pl (Mistrík p. 88)
+  - {form: te, after: {class: athematic, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-athematic|2pl (Mistrík p. 85-86)
+  - {form: ete, after: {class: e-present, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-e|2pl (Mistrík p. 85-86, 88)
+  - {form: ete, after: {class: cesat, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-cesat|2pl (Mistrík p. 78, 81)
+  - {form: jete, after: {class: zut, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-zut|2pl (Mistrík p. 78, 82)
+  - {form: iete, after: {class: niest, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-niest|2pl (Mistrík p. 78, 80)
+  - {form: iete, after: {class: triet, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-triet|2pl (Mistrík p. 78, 81)
+  - {form: íte, after: {class: vidiet, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-vidiet|2pl (Mistrík p. 78, 83-84)
+  - {form: íte, after: {class: kricat, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-kricat|2pl (Mistrík p. 78, 84)
+  - {form: ete, after: {ends: ov+a+ť, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-pracovat|2pl (Mistrík p. 78, 83)
+  - {form: ete, after: {endsIn: '{C}n+ú+ť', feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-chudnut|2pl (Mistrík p. 78, 82)
+  - {form: iete, after: {ends: +ie+ť, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-rozumiet|2pl (Mistrík p. 78-80)
+  - {form: íte, after: {ends: +i+ť, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-robit|2pl (Mistrík p. 78, 83)
+  - {form: áte, after: {ends: +a+ť, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-chytat|2pl (Mistrík p. 78-79)
+- id: lexeme:2sg
+  realises: {Number: Sing, Person: '2'}
+  'on': {at: after, pos: [VERB, AUX], has: {Mood: Ind}, needs: [Tense], lacks: [Person]}
+  gloss: {en: 'you (ty): the present''s (and the future''s) ending'}
+  allomorphs:
+  - {form: eš, after: {class: future, feats: {Tense: Fut}}}  # REVIEW: rule:sk-future|2sg (Mistrík p. 88)
+  - {form: š, after: {class: athematic, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-athematic|2sg (Mistrík p. 85-86)
+  - {form: eš, after: {class: e-present, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-e|2sg (Mistrík p. 85-86, 88)
+  - {form: eš, after: {class: cesat, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-cesat|2sg (Mistrík p. 78, 81)
+  - {form: ješ, after: {class: zut, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-zut|2sg (Mistrík p. 78, 82)
+  - {form: ieš, after: {class: niest, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-niest|2sg (Mistrík p. 78, 80)
+  - {form: ieš, after: {class: triet, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-triet|2sg (Mistrík p. 78, 81)
+  - {form: íš, after: {class: vidiet, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-vidiet|2sg (Mistrík p. 78, 83-84)
+  - {form: íš, after: {class: kricat, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-kricat|2sg (Mistrík p. 78, 84)
+  - {form: eš, after: {ends: ov+a+ť, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-pracovat|2sg (Mistrík p. 78, 83)
+  - {form: eš, after: {endsIn: '{C}n+ú+ť', feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-chudnut|2sg (Mistrík p. 78, 82)
+  - {form: ieš, after: {ends: +ie+ť, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-rozumiet|2sg (Mistrík p. 78-80)
+  - {form: íš, after: {ends: +i+ť, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-robit|2sg (Mistrík p. 78, 83)
+  - {form: áš, after: {ends: +a+ť, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-chytat|2sg (Mistrík p. 78-79)
+- id: lexeme:3pl
+  realises: {Number: Plur, Person: '3'}
+  'on': {at: after, pos: [VERB, AUX], has: {Mood: Ind}, needs: [Tense], lacks: [Person]}
+  gloss: {en: 'they: the present''s (and the future''s) ending'}
+  allomorphs:
+  - {form: ú, after: {class: future, feats: {Tense: Fut}}}  # REVIEW: rule:sk-future|3pl (Mistrík p. 88)
+  - {form: ia, after: {class: athematic, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-athematic|3pl (Mistrík p. 85-86)
+  - {form: ú, after: {class: e-present, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-e|3pl (Mistrík p. 85-86, 88)
+  - {form: ú, after: {class: cesat, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-cesat|3pl (Mistrík p. 78, 81)
+  - {form: jú, after: {class: zut, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-zut|3pl (Mistrík p. 78, 82)
+  - {form: ú, after: {class: niest, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-niest|3pl (Mistrík p. 78, 80)
+  - {form: ú, after: {class: triet, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-triet|3pl (Mistrík p. 78, 81)
+  - {form: ia, after: {class: vidiet, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-vidiet|3pl (Mistrík p. 78, 83-84)
+  - {form: ia, after: {class: kricat, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-kricat|3pl (Mistrík p. 78, 84)
+  - {form: ú, after: {ends: ov+a+ť, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-pracovat|3pl (Mistrík p. 78, 83)
+  - {form: ú, after: {endsIn: '{C}n+ú+ť', feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-chudnut|3pl (Mistrík p. 78, 82)
+  - {form: ejú, after: {ends: +ie+ť, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-rozumiet|3pl (Mistrík p. 78-80)
+  - {form: ia, after: {ends: +i+ť, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-robit|3pl (Mistrík p. 78, 83)
+  - {form: ajú, after: {ends: +a+ť, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-chytat|3pl (Mistrík p. 78-79)
+- id: lexeme:3sg
+  realises: {Number: Sing, Person: '3'}
+  'on': {at: after, pos: [VERB, AUX], has: {Mood: Ind}, needs: [Tense], lacks: [Person]}
+  gloss: {en: 'he, she, it: the present''s (and the future''s) ending'}
+  allomorphs:
+  - {form: e, after: {class: future, feats: {Tense: Fut}}}  # REVIEW: rule:sk-future|3sg (Mistrík p. 88)
+  - {form: '', after: {class: athematic, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-athematic|3sg (Mistrík p. 85-86)
+  - {form: e, after: {class: e-present, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-e|3sg (Mistrík p. 85-86, 88)
+  - {form: e, after: {class: cesat, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-cesat|3sg (Mistrík p. 78, 81)
+  - {form: je, after: {class: zut, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-zut|3sg (Mistrík p. 78, 82)
+  - {form: ie, after: {class: niest, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-niest|3sg (Mistrík p. 78, 80)
+  - {form: ie, after: {class: triet, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-triet|3sg (Mistrík p. 78, 81)
+  - {form: í, after: {class: vidiet, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-vidiet|3sg (Mistrík p. 78, 83-84)
+  - {form: í, after: {class: kricat, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-kricat|3sg (Mistrík p. 78, 84)
+  - {form: e, after: {ends: ov+a+ť, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-pracovat|3sg (Mistrík p. 78, 83)
+  - {form: e, after: {endsIn: '{C}n+ú+ť', feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-chudnut|3sg (Mistrík p. 78, 82)
+  - {form: ie, after: {ends: +ie+ť, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-rozumiet|3sg (Mistrík p. 78-80)
+  - {form: í, after: {ends: +i+ť, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-robit|3sg (Mistrík p. 78, 83)
+  - {form: á, after: {ends: +a+ť, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-chytat|3sg (Mistrík p. 78-79)
 - id: lexeme:a
   pos: CCONJ
   gloss: {en: and}
@@ -15,6 +129,69 @@ lexemes:
   notes: {en: 'Chcem, aby si prišiel: I want you to come.'}
   form: aby
   spelled: {sk-Latn/standard: [aby]}
+- id: lexeme:acc.pl
+  realises: {Case: Acc, Number: Plur}
+  'on': {at: after, pos: [NOUN, PROPN], lacks: [Case, Number], or: [{pos: [ADJ, DET, NUM], needs: [Gender], lacks: [Case, Number]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender], lacks: [Case, Number]}]}
+  gloss: {en: 'the object (accusative), more than one: its ending'}
+  allomorphs:
+  - {form: ých, after: {class: passive-ny, feats: {Voice: Pass, Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-passive|acc-pl-anim (Mistrík p. 94)
+  - {form: é, after: {class: passive-ny, feats: {Voice: Pass}}}  # REVIEW: rule:sk-passive|nom-pl (Mistrík p. 94)
+  - {form: ích, after: {pos: ADJ, feats: {Degree: 'Cmp,Sup', Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-comparative|acc-pl-anim
+  - {form: ie, after: {pos: ADJ, feats: {Degree: 'Cmp,Sup'}}}  # REVIEW: rule:sk-comparative|nom-pl
+  - {form: ých, after: {pos: PROPN, ends: +ý}}  # REVIEW: rule:sk-name-adjectival|gen-pl (Mistrík p. 45, 52)
+  - {none: true, after: {pos: PROPN, ends: +á}}  # REVIEW: rule:sk-name-adjectival-f: none (Mistrík p. 45, 52)
+  - {form: y, after: {class: animal, own: {Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-noun-animal|nom-pl (Mistrík p. 29, 30)
+  - {form: ov, after: {own: {Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-noun-chlap|acc-pl (Mistrík p. 27-29)
+  - {form: e, after: {own: {Animacy: Inan, Gender: Masc}, endsIn: '{SOFT}'}}  # REVIEW: rule:sk-noun-stroj|nom-pl (Mistrík p. 32-33)
+  - {form: y, after: {own: {Animacy: Inan, Gender: Masc}}}  # REVIEW: rule:sk-noun-dub|nom-pl (Mistrík p. 30-32)
+  - {form: atá, after: {own: {Gender: Neut}, endsIn: '+[aä]'}}  # REVIEW: rule:sk-noun-dievca|nom-pl (Mistrík p. 41, 44-45)
+  - {form: ia, after: {own: {Gender: Neut}, ends: +ie}}  # REVIEW: rule:sk-noun-vysvedcenie|nom-pl (Mistrík p. 41, 44)
+  - {form: ia, after: {own: {Gender: Neut}, ends: +e}}  # REVIEW: rule:sk-noun-srdce|nom-pl (Mistrík p. 41, 43-44)
+  - {form: á, after: {own: {Gender: Neut}}}  # REVIEW: rule:sk-noun-mesto|nom-pl (Mistrík p. 41-43)
+  - {form: i, after: {class: kost, own: {Gender: Fem}}}  # REVIEW: rule:sk-noun-kost|nom-pl (Mistrík p. 34, 39)
+  - {form: e, after: {own: {Gender: Fem}, endsIn: '{SOFTI}+[ae]'}}  # REVIEW: rule:sk-noun-ulica|nom-pl (Mistrík p. 34, 37-38)
+  - {form: y, after: {own: {Gender: Fem}, endsIn: '+[ay]'}}  # REVIEW: rule:sk-noun-zena|nom-pl (Mistrík p. 34-36)
+  - {form: e, after: {own: {Gender: Fem}, endsIn: '{C}'}}  # REVIEW: rule:sk-noun-dlan|nom-pl (Mistrík p. 34, 38-39)
+  - {form: ích, after: {endsIn: '+[íi]', feats: {Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-adjective-soft|acc-pl-anim (Mistrík p. 52-53)
+  - {form: ie, after: {endsIn: '+[íi]'}}  # REVIEW: rule:sk-adjective-soft|nom-pl (Mistrík p. 52-53)
+  - {form: ých, after: {endsIn: '+[ýy]', feats: {Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-adjective|acc-pl-anim (Mistrík p. 52)
+  - {form: é, after: {endsIn: '+[ýy]'}}  # REVIEW: rule:sk-adjective|nom-pl (Mistrík p. 52)
+- id: lexeme:acc.sg
+  realises: {Case: Acc, Number: Sing}
+  'on': {at: after, pos: [NOUN, PROPN], lacks: [Case, Number], or: [{pos: [ADJ, DET, NUM], needs: [Gender], lacks: [Case, Number]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender], lacks: [Case, Number]}]}
+  gloss: {en: 'the object (accusative), one: its ending'}
+  allomorphs:
+  - {form: ého, after: {class: passive-ny, feats: {Voice: Pass, Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-passive|acc-m-anim (Mistrík p. 94)
+  - {form: ý, after: {class: passive-ny, feats: {Voice: Pass, Gender: Masc}}}  # REVIEW: rule:sk-passive|acc-m (Mistrík p. 94)
+  - {form: é, after: {class: passive-ny, feats: {Voice: Pass, Gender: Neut}}}  # REVIEW: rule:sk-passive|nom-n (Mistrík p. 94)
+  - {form: ú, after: {class: passive-ny, feats: {Voice: Pass, Gender: Fem}}}  # REVIEW: rule:sk-passive|acc-f (Mistrík p. 94)
+  - {form: ieho, after: {pos: ADJ, feats: {Degree: 'Cmp,Sup', Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-comparative|acc-m-anim
+  - {form: í, after: {pos: ADJ, feats: {Degree: 'Cmp,Sup', Gender: Masc}}}  # REVIEW: rule:sk-comparative|acc-m
+  - {form: ie, after: {pos: ADJ, feats: {Degree: 'Cmp,Sup', Gender: Neut}}}  # REVIEW: rule:sk-comparative|nom-n
+  - {form: iu, after: {pos: ADJ, feats: {Degree: 'Cmp,Sup', Gender: Fem}}}  # REVIEW: rule:sk-comparative|acc-f
+  - {none: true, after: {class: plural-only}}  # REVIEW: rule:sk-plural-only: none
+  - {form: ého, after: {pos: PROPN, ends: +ý}}  # REVIEW: rule:sk-name-adjectival|gen-sg (Mistrík p. 45, 52)
+  - {form: ú, after: {pos: PROPN, ends: +á}}  # REVIEW: rule:sk-name-adjectival-f|acc-sg (Mistrík p. 45, 52)
+  - {form: a, after: {class: animal, own: {Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-noun-animal|acc-sg (Mistrík p. 29, 30)
+  - {form: a, after: {own: {Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-noun-chlap|acc-sg (Mistrík p. 27-29)
+  - {form: '', after: {own: {Animacy: Inan, Gender: Masc}, endsIn: '{SOFT}'}}  # REVIEW: rule:sk-noun-stroj|acc-sg (Mistrík p. 32-33)
+  - {form: '', after: {own: {Animacy: Inan, Gender: Masc}}}  # REVIEW: rule:sk-noun-dub|acc-sg (Mistrík p. 30-32)
+  - {form: '', after: {own: {Gender: Neut}, endsIn: '+[aä]'}}  # REVIEW: rule:sk-noun-dievca|acc-sg (Mistrík p. 41, 44-45)
+  - {form: '', after: {own: {Gender: Neut}, ends: +ie}}  # REVIEW: rule:sk-noun-vysvedcenie|acc-sg (Mistrík p. 41, 44)
+  - {form: '', after: {own: {Gender: Neut}, ends: +e}}  # REVIEW: rule:sk-noun-srdce|acc-sg (Mistrík p. 41, 43-44)
+  - {form: '', after: {own: {Gender: Neut}}}  # REVIEW: rule:sk-noun-mesto|acc-sg (Mistrík p. 41-43)
+  - {form: '', after: {class: kost, own: {Gender: Fem}}}  # REVIEW: rule:sk-noun-kost|acc-sg (Mistrík p. 34, 39)
+  - {form: u, after: {own: {Gender: Fem}, endsIn: '{SOFTI}+[ae]'}}  # REVIEW: rule:sk-noun-ulica|acc-sg (Mistrík p. 34, 37-38)
+  - {form: u, after: {own: {Gender: Fem}, endsIn: '+[ay]'}}  # REVIEW: rule:sk-noun-zena|acc-sg (Mistrík p. 34-36)
+  - {form: '', after: {own: {Gender: Fem}, endsIn: '{C}'}}  # REVIEW: rule:sk-noun-dlan|acc-sg (Mistrík p. 34, 38-39)
+  - {form: ieho, after: {endsIn: '+[íi]', feats: {Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-adjective-soft|acc-m-anim (Mistrík p. 52-53)
+  - {form: í, after: {endsIn: '+[íi]', feats: {Gender: Masc}}}  # REVIEW: rule:sk-adjective-soft|acc-m (Mistrík p. 52-53)
+  - {form: ie, after: {endsIn: '+[íi]', feats: {Gender: Neut}}}  # REVIEW: rule:sk-adjective-soft|nom-n (Mistrík p. 52-53)
+  - {form: iu, after: {endsIn: '+[íi]', feats: {Gender: Fem}}}  # REVIEW: rule:sk-adjective-soft|acc-f (Mistrík p. 52-53)
+  - {form: ého, after: {endsIn: '+[ýy]', feats: {Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-adjective|acc-m-anim (Mistrík p. 52)
+  - {form: ý, after: {endsIn: '+[ýy]', feats: {Gender: Masc}}}  # REVIEW: rule:sk-adjective|acc-m (Mistrík p. 52)
+  - {form: é, after: {endsIn: '+[ýy]', feats: {Gender: Neut}}}  # REVIEW: rule:sk-adjective|nom-n (Mistrík p. 52)
+  - {form: ú, after: {endsIn: '+[ýy]', feats: {Gender: Fem}}}  # REVIEW: rule:sk-adjective|acc-f (Mistrík p. 52)
 - id: lexeme:ahoj
   pos: INTJ
   gloss: {en: hi; bye (to friends and family)}
@@ -67,6 +244,13 @@ lexemes:
   notes: {en: 'Ani ja: me neither. Ani … ani: neither … nor.'}
   form: ani
   spelled: {sk-Latn/standard: [ani]}
+- id: lexeme:anim
+  realises: {Animacy: Anim}
+  'on': {at: after, pos: [ADJ, DET, NUM, VERB], has: {Gender: Masc}, lacks: [Animacy, Case]}
+  gloss: {en: 'of a man or a male animal: no ending of its own (dobrého brata)'}
+  notes: {en: 'A masculine noun for a person or an animal is animate, and the words with it say so: vidím dobrého brata (but dobrý dom), dobrí študenti (but dobré stoly).'}
+  allomorphs:
+  - {form: ''}  # REVIEW: the ending is the case's (Mistrík p. 27-29, 52)
 - id: lexeme:august
   pos: NOUN
   feats: {Animacy: Inan, Gender: Masc}
@@ -146,6 +330,7 @@ lexemes:
   spelled: {sk-Latn/standard: [budúci]}
 - id: lexeme:by
   pos: AUX
+  requires: [Mood]  # the conditional: by + cnd, no verb form of its own
   gloss: {en: 'would (with the -l form: the conditional)'}
   notes: {en: 'Išiel by som: I would go. Chcela by som kávu: I''d like a coffee. By comes before som, si, sme, ste.'}
   form: by
@@ -254,6 +439,22 @@ lexemes:
   gloss: {en: onion}
   form: cibuľ+a
   spelled: {sk-Latn/standard: [cibuľa]}
+- id: lexeme:cmp
+  realises: {Degree: Cmp}
+  'on': {at: after, pos: [ADJ, ADV], lacks: [Degree, Gender, Case]}
+  gloss: {en: '-ší, -ejší: more, -er (the comparative)'}
+  notes: {en: 'Väčší (bigger), krajší (more beautiful), lepší (better); an adverb takes -šie, -ejšie (lepšie, teplejšie).'}
+  allomorphs:
+  - {none: true, after: {class: no-degree}}  # REVIEW: rule:sk-no-degree: an adjective with no degrees (Mistrík p. 49)
+  - {form: š+ie, after: {pos: ADV}}  # REVIEW: rule:sk-adverb-comparative|cmp, |adverb: an adverb from an adjective (Mistrík p. 96-97); not asked whether it ends in -o or -e, as the rule was: a listed stem (lep-, bliž-) has no ending
+  - {form: š}  # REVIEW: rule:sk-comparative|cmp (Mistrík p. 49-50); -ejší by the rewrites
+- id: lexeme:cnd
+  realises: {Mood: Cnd}
+  'on': {at: after, pos: [AUX], lacks: [Mood]}
+  gloss: {en: 'would (the conditional): by'}
+  notes: {en: 'By with the -l form, as in the past: išiel by som, I would go; chcela by som, I would like (a woman speaking).'}
+  allomorphs:
+  - {form: ''}  # REVIEW: by is the conditional (Mistrík p. 88-89); it never changes
 - id: lexeme:cukor
   pos: NOUN
   feats: {Animacy: Inan}
@@ -267,6 +468,57 @@ lexemes:
   gloss: {en: 'present, gift'}
   form: darček
   spelled: {sk-Latn/standard: [darček]}
+- id: lexeme:dat.pl
+  realises: {Case: Dat, Number: Plur}
+  'on': {at: after, pos: [NOUN, PROPN], lacks: [Case, Number], or: [{pos: [ADJ, DET, NUM], needs: [Gender], lacks: [Case, Number]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender], lacks: [Case, Number]}]}
+  gloss: {en: 'to, for (dative), more than one: its ending'}
+  allomorphs:
+  - {form: ým, after: {class: passive-ny, feats: {Voice: Pass}}}  # REVIEW: rule:sk-passive|dat-pl (Mistrík p. 94)
+  - {form: ím, after: {pos: ADJ, feats: {Degree: 'Cmp,Sup'}}}  # REVIEW: rule:sk-comparative|dat-pl
+  - {form: ým, after: {pos: PROPN, ends: +ý}}  # REVIEW: rule:sk-name-adjectival|dat-pl (Mistrík p. 45, 52)
+  - {none: true, after: {pos: PROPN, ends: +á}}  # REVIEW: rule:sk-name-adjectival-f: none (Mistrík p. 45, 52)
+  - {form: om, after: {class: animal, own: {Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-noun-animal|dat-pl (Mistrík p. 29, 30)
+  - {form: om, after: {own: {Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-noun-chlap|dat-pl (Mistrík p. 27-29)
+  - {form: om, after: {own: {Animacy: Inan, Gender: Masc}, endsIn: '{SOFT}'}}  # REVIEW: rule:sk-noun-stroj|dat-pl (Mistrík p. 32-33)
+  - {form: om, after: {own: {Animacy: Inan, Gender: Masc}}}  # REVIEW: rule:sk-noun-dub|dat-pl (Mistrík p. 30-32)
+  - {form: atám, after: {own: {Gender: Neut}, endsIn: '+[aä]'}}  # REVIEW: rule:sk-noun-dievca|dat-pl (Mistrík p. 41, 44-45)
+  - {form: iam, after: {own: {Gender: Neut}, ends: +ie}}  # REVIEW: rule:sk-noun-vysvedcenie|dat-pl (Mistrík p. 41, 44)
+  - {form: iam, after: {own: {Gender: Neut}, ends: +e}}  # REVIEW: rule:sk-noun-srdce|dat-pl (Mistrík p. 41, 43-44)
+  - {form: ám, after: {own: {Gender: Neut}}}  # REVIEW: rule:sk-noun-mesto|dat-pl (Mistrík p. 41-43)
+  - {form: iam, after: {class: kost, own: {Gender: Fem}}}  # REVIEW: rule:sk-noun-kost|dat-pl (Mistrík p. 34, 39)
+  - {form: iam, after: {own: {Gender: Fem}, endsIn: '{SOFTI}+[ae]'}}  # REVIEW: rule:sk-noun-ulica|dat-pl (Mistrík p. 34, 37-38)
+  - {form: ám, after: {own: {Gender: Fem}, endsIn: '+[ay]'}}  # REVIEW: rule:sk-noun-zena|dat-pl (Mistrík p. 34-36)
+  - {form: iam, after: {own: {Gender: Fem}, endsIn: '{C}'}}  # REVIEW: rule:sk-noun-dlan|dat-pl (Mistrík p. 34, 38-39)
+  - {form: ím, after: {endsIn: '+[íi]'}}  # REVIEW: rule:sk-adjective-soft|dat-pl (Mistrík p. 52-53)
+  - {form: ým, after: {endsIn: '+[ýy]'}}  # REVIEW: rule:sk-adjective|dat-pl (Mistrík p. 52)
+- id: lexeme:dat.sg
+  realises: {Case: Dat, Number: Sing}
+  'on': {at: after, pos: [NOUN, PROPN], lacks: [Case, Number], or: [{pos: [ADJ, DET, NUM], needs: [Gender], lacks: [Case, Number]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender], lacks: [Case, Number]}]}
+  gloss: {en: 'to, for (dative), one: its ending'}
+  allomorphs:
+  - {form: ému, after: {class: passive-ny, feats: {Voice: Pass, Gender: 'Masc,Neut'}}}  # REVIEW: rule:sk-passive|dat-mn (Mistrík p. 94)
+  - {form: ej, after: {class: passive-ny, feats: {Voice: Pass, Gender: Fem}}}  # REVIEW: rule:sk-passive|gen-f (Mistrík p. 94)
+  - {form: iemu, after: {pos: ADJ, feats: {Degree: 'Cmp,Sup', Gender: 'Masc,Neut'}}}  # REVIEW: rule:sk-comparative|dat-mn
+  - {form: ej, after: {pos: ADJ, feats: {Degree: 'Cmp,Sup', Gender: Fem}}}  # REVIEW: rule:sk-comparative|gen-f
+  - {none: true, after: {class: plural-only}}  # REVIEW: rule:sk-plural-only: none
+  - {form: ému, after: {pos: PROPN, ends: +ý}}  # REVIEW: rule:sk-name-adjectival|dat-sg (Mistrík p. 45, 52)
+  - {form: ej, after: {pos: PROPN, ends: +á}}  # REVIEW: rule:sk-name-adjectival-f|gen-sg (Mistrík p. 45, 52)
+  - {form: ovi, after: {class: animal, own: {Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-noun-animal|dat-sg (Mistrík p. 29, 30)
+  - {form: ovi, after: {own: {Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-noun-chlap|dat-sg (Mistrík p. 27-29)
+  - {form: u, after: {own: {Animacy: Inan, Gender: Masc}, endsIn: '{SOFT}'}}  # REVIEW: rule:sk-noun-stroj|dat-sg (Mistrík p. 32-33)
+  - {form: u, after: {own: {Animacy: Inan, Gender: Masc}}}  # REVIEW: rule:sk-noun-dub|dat-sg (Mistrík p. 30-32)
+  - {form: aťu, after: {own: {Gender: Neut}, endsIn: '+[aä]'}}  # REVIEW: rule:sk-noun-dievca|dat-sg (Mistrík p. 41, 44-45)
+  - {form: iu, after: {own: {Gender: Neut}, ends: +ie}}  # REVIEW: rule:sk-noun-vysvedcenie|dat-sg (Mistrík p. 41, 44)
+  - {form: u, after: {own: {Gender: Neut}, ends: +e}}  # REVIEW: rule:sk-noun-srdce|dat-sg (Mistrík p. 41, 43-44)
+  - {form: u, after: {own: {Gender: Neut}}}  # REVIEW: rule:sk-noun-mesto|dat-sg (Mistrík p. 41-43)
+  - {form: i, after: {class: kost, own: {Gender: Fem}}}  # REVIEW: rule:sk-noun-kost|gen-sg (Mistrík p. 34, 39)
+  - {form: i, after: {own: {Gender: Fem}, endsIn: '{SOFTI}+[ae]'}}  # REVIEW: rule:sk-noun-ulica|dat-sg (Mistrík p. 34, 37-38)
+  - {form: e, after: {own: {Gender: Fem}, endsIn: '+[ay]'}}  # REVIEW: rule:sk-noun-zena|dat-sg (Mistrík p. 34-36)
+  - {form: i, after: {own: {Gender: Fem}, endsIn: '{C}'}}  # REVIEW: rule:sk-noun-dlan|dat-sg (Mistrík p. 34, 38-39)
+  - {form: iemu, after: {endsIn: '+[íi]', feats: {Gender: 'Masc,Neut'}}}  # REVIEW: rule:sk-adjective-soft|dat-mn (Mistrík p. 52-53)
+  - {form: ej, after: {endsIn: '+[íi]', feats: {Gender: Fem}}}  # REVIEW: rule:sk-adjective-soft|gen-f (Mistrík p. 52-53)
+  - {form: ému, after: {endsIn: '+[ýy]', feats: {Gender: 'Masc,Neut'}}}  # REVIEW: rule:sk-adjective|dat-mn (Mistrík p. 52)
+  - {form: ej, after: {endsIn: '+[ýy]', feats: {Gender: Fem}}}  # REVIEW: rule:sk-adjective|gen-f (Mistrík p. 52)
 - id: lexeme:dať
   pos: VERB
   feats: {Aspect: Perf}
@@ -508,6 +760,14 @@ lexemes:
   gloss: {en: colour}
   form: farb+a
   spelled: {sk-Latn/standard: [farba]}
+- id: lexeme:fem
+  realises: {Gender: Fem}
+  'on': {at: after, pos: [ADJ, DET, NUM], lacks: [Gender, Case], or: [{pos: [VERB], has: {Voice: Pass}, lacks: [Gender, Case]}]}
+  requires: [Case, Number]
+  gloss: {en: 'feminine: no ending of its own (pekná žena)'}
+  notes: {en: 'The words with a feminine noun take its gender: pekná žena, tá žena, moja sestra.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: the ending is the case's (Mistrík p. 52-53)
 - id: lexeme:film
   pos: NOUN
   feats: {Animacy: Inan}
@@ -515,6 +775,14 @@ lexemes:
   gloss: {en: 'film, movie'}
   form: film
   spelled: {sk-Latn/standard: [film]}
+- id: lexeme:fut
+  realises: {Mood: Ind, Tense: Fut, VerbForm: Fin}
+  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  requires: [Number, Person]
+  gloss: {en: 'will (the future of byť and ísť): budem, pôjdem'}
+  notes: {en: 'Budem doma: I will be at home. With an imperfective infinitive it makes the future: budem robiť. A perfective verb needs no budem: urobím, I will do.'}
+  allomorphs:
+  - {form: '', after: {class: future}}  # REVIEW: rule:sk-future: byť and ísť alone (Mistrík p. 88); their stems are listed
 - id: lexeme:fľaša
   pos: NOUN
   gloss: {en: bottle}
@@ -526,6 +794,57 @@ lexemes:
   gloss: {en: 'sofa, couch'}
   form: gauč
   spelled: {sk-Latn/standard: [gauč]}
+- id: lexeme:gen.pl
+  realises: {Case: Gen, Number: Plur}
+  'on': {at: after, pos: [NOUN, PROPN], lacks: [Case, Number], or: [{pos: [ADJ, DET, NUM], needs: [Gender], lacks: [Case, Number]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender], lacks: [Case, Number]}]}
+  gloss: {en: 'of (genitive), more than one: its ending'}
+  allomorphs:
+  - {form: ých, after: {class: passive-ny, feats: {Voice: Pass}}}  # REVIEW: rule:sk-passive|gen-pl (Mistrík p. 94)
+  - {form: ích, after: {pos: ADJ, feats: {Degree: 'Cmp,Sup'}}}  # REVIEW: rule:sk-comparative|gen-pl
+  - {form: ých, after: {pos: PROPN, ends: +ý}}  # REVIEW: rule:sk-name-adjectival|gen-pl (Mistrík p. 45, 52)
+  - {none: true, after: {pos: PROPN, ends: +á}}  # REVIEW: rule:sk-name-adjectival-f: none (Mistrík p. 45, 52)
+  - {form: ov, after: {class: animal, own: {Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-noun-animal|gen-pl (Mistrík p. 29, 30)
+  - {form: ov, after: {own: {Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-noun-chlap|gen-pl (Mistrík p. 27-29)
+  - {form: ov, after: {own: {Animacy: Inan, Gender: Masc}, endsIn: '{SOFT}'}}  # REVIEW: rule:sk-noun-stroj|gen-pl (Mistrík p. 32-33)
+  - {form: ov, after: {own: {Animacy: Inan, Gender: Masc}}}  # REVIEW: rule:sk-noun-dub|gen-pl (Mistrík p. 30-32)
+  - {form: at, after: {own: {Gender: Neut}, endsIn: '+[aä]'}}  # REVIEW: rule:sk-noun-dievca|gen-pl (Mistrík p. 41, 44-45)
+  - {form: í, after: {own: {Gender: Neut}, ends: +ie}}  # REVIEW: rule:sk-noun-vysvedcenie|gen-pl (Mistrík p. 41, 44)
+  - {form: í, after: {own: {Gender: Neut}, ends: +e}}  # REVIEW: rule:sk-noun-srdce|gen-pl (Mistrík p. 41, 43-44)
+  - {form: '', after: {own: {Gender: Neut}}}  # REVIEW: rule:sk-noun-mesto|gen-pl (Mistrík p. 41-43)
+  - {form: í, after: {class: kost, own: {Gender: Fem}}}  # REVIEW: rule:sk-noun-kost|gen-pl (Mistrík p. 34, 39)
+  - {form: '', after: {own: {Gender: Fem}, endsIn: '{SOFTI}+[ae]'}}  # REVIEW: rule:sk-noun-ulica|gen-pl (Mistrík p. 34, 37-38)
+  - {form: '', after: {own: {Gender: Fem}, endsIn: '+[ay]'}}  # REVIEW: rule:sk-noun-zena|gen-pl (Mistrík p. 34-36)
+  - {form: í, after: {own: {Gender: Fem}, endsIn: '{C}'}}  # REVIEW: rule:sk-noun-dlan|gen-pl (Mistrík p. 34, 38-39)
+  - {form: ích, after: {endsIn: '+[íi]'}}  # REVIEW: rule:sk-adjective-soft|gen-pl (Mistrík p. 52-53)
+  - {form: ých, after: {endsIn: '+[ýy]'}}  # REVIEW: rule:sk-adjective|gen-pl (Mistrík p. 52)
+- id: lexeme:gen.sg
+  realises: {Case: Gen, Number: Sing}
+  'on': {at: after, pos: [NOUN, PROPN], lacks: [Case, Number], or: [{pos: [ADJ, DET, NUM], needs: [Gender], lacks: [Case, Number]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender], lacks: [Case, Number]}]}
+  gloss: {en: 'of (genitive), one: its ending'}
+  allomorphs:
+  - {form: ého, after: {class: passive-ny, feats: {Voice: Pass, Gender: 'Masc,Neut'}}}  # REVIEW: rule:sk-passive|gen-mn (Mistrík p. 94)
+  - {form: ej, after: {class: passive-ny, feats: {Voice: Pass, Gender: Fem}}}  # REVIEW: rule:sk-passive|gen-f (Mistrík p. 94)
+  - {form: ieho, after: {pos: ADJ, feats: {Degree: 'Cmp,Sup', Gender: 'Masc,Neut'}}}  # REVIEW: rule:sk-comparative|gen-mn
+  - {form: ej, after: {pos: ADJ, feats: {Degree: 'Cmp,Sup', Gender: Fem}}}  # REVIEW: rule:sk-comparative|gen-f
+  - {none: true, after: {class: plural-only}}  # REVIEW: rule:sk-plural-only: none
+  - {form: ého, after: {pos: PROPN, ends: +ý}}  # REVIEW: rule:sk-name-adjectival|gen-sg (Mistrík p. 45, 52)
+  - {form: ej, after: {pos: PROPN, ends: +á}}  # REVIEW: rule:sk-name-adjectival-f|gen-sg (Mistrík p. 45, 52)
+  - {form: a, after: {class: animal, own: {Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-noun-animal|gen-sg (Mistrík p. 29, 30)
+  - {form: a, after: {own: {Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-noun-chlap|gen-sg (Mistrík p. 27-29)
+  - {form: a, after: {own: {Animacy: Inan, Gender: Masc}, endsIn: '{SOFT}'}}  # REVIEW: rule:sk-noun-stroj|gen-sg (Mistrík p. 32-33)
+  - {form: a, after: {own: {Animacy: Inan, Gender: Masc}}}  # REVIEW: rule:sk-noun-dub|gen-sg (Mistrík p. 30-32)
+  - {form: aťa, after: {own: {Gender: Neut}, endsIn: '+[aä]'}}  # REVIEW: rule:sk-noun-dievca|gen-sg (Mistrík p. 41, 44-45)
+  - {form: ia, after: {own: {Gender: Neut}, ends: +ie}}  # REVIEW: rule:sk-noun-vysvedcenie|gen-sg (Mistrík p. 41, 44)
+  - {form: a, after: {own: {Gender: Neut}, ends: +e}}  # REVIEW: rule:sk-noun-srdce|gen-sg (Mistrík p. 41, 43-44)
+  - {form: a, after: {own: {Gender: Neut}}}  # REVIEW: rule:sk-noun-mesto|gen-sg (Mistrík p. 41-43)
+  - {form: i, after: {class: kost, own: {Gender: Fem}}}  # REVIEW: rule:sk-noun-kost|gen-sg (Mistrík p. 34, 39)
+  - {form: e, after: {own: {Gender: Fem}, endsIn: '{SOFTI}+[ae]'}}  # REVIEW: rule:sk-noun-ulica|gen-sg (Mistrík p. 34, 37-38)
+  - {form: y, after: {own: {Gender: Fem}, endsIn: '+[ay]'}}  # REVIEW: rule:sk-noun-zena|gen-sg (Mistrík p. 34-36)
+  - {form: e, after: {own: {Gender: Fem}, endsIn: '{C}'}}  # REVIEW: rule:sk-noun-dlan|gen-sg (Mistrík p. 34, 38-39)
+  - {form: ieho, after: {endsIn: '+[íi]', feats: {Gender: 'Masc,Neut'}}}  # REVIEW: rule:sk-adjective-soft|gen-mn (Mistrík p. 52-53)
+  - {form: ej, after: {endsIn: '+[íi]', feats: {Gender: Fem}}}  # REVIEW: rule:sk-adjective-soft|gen-f (Mistrík p. 52-53)
+  - {form: ého, after: {endsIn: '+[ýy]', feats: {Gender: 'Masc,Neut'}}}  # REVIEW: rule:sk-adjective|gen-mn (Mistrík p. 52)
+  - {form: ej, after: {endsIn: '+[ýy]', feats: {Gender: Fem}}}  # REVIEW: rule:sk-adjective|gen-f (Mistrík p. 52)
 - id: lexeme:gábor
   pos: PROPN
   feats: {Animacy: Anim}
@@ -620,6 +939,128 @@ lexemes:
   notes: {en: 'It never changes: ich byt, ich izba.'}
   form: ich
   spelled: {sk-Latn/standard: [ich]}
+- id: lexeme:imp.1pl
+  realises: {Mood: Imp, Number: Plur, Person: '1', VerbForm: Fin}
+  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  gloss: {en: let's}
+  allomorphs:
+  - {none: true, after: {class: no-imperative}}  # REVIEW: rule:sk-no-imperative: none
+  - {form: me, after: {class: athematic}}  # REVIEW: rule:sk-present-athematic|imp-1pl (Mistrík p. 85-86)
+  - {form: me, after: {class: e-present}}  # REVIEW: rule:sk-present-e|imp-1pl (Mistrík p. 85-86, 88)
+  - {form: me, after: {class: cesat}}  # REVIEW: rule:sk-present-cesat|imp-1pl (Mistrík p. 78, 81)
+  - {form: me, after: {class: zut}}  # REVIEW: rule:sk-present-zut|imp-1pl (Mistrík p. 78, 82)
+  - {form: me, after: {class: niest}}  # REVIEW: rule:sk-present-niest|imp-1pl (Mistrík p. 78, 80)
+  - {form: me, after: {class: triet}}  # REVIEW: rule:sk-present-triet|imp-1pl (Mistrík p. 78, 81)
+  - {form: me, after: {class: vidiet}}  # REVIEW: rule:sk-present-vidiet|imp-1pl (Mistrík p. 78, 83-84)
+  - {form: me, after: {class: kricat}}  # REVIEW: rule:sk-present-kricat|imp-1pl (Mistrík p. 78, 84)
+  - {form: me, after: {ends: ov+a+ť}}  # REVIEW: rule:sk-present-pracovat|imp-1pl (Mistrík p. 78, 83)
+  - {form: me, after: {endsIn: '{C}n+ú+ť'}}  # REVIEW: rule:sk-present-chudnut|imp-1pl (Mistrík p. 78, 82)
+  - {form: ejme, after: {ends: +ie+ť}}  # REVIEW: rule:sk-present-rozumiet|imp-1pl (Mistrík p. 78-80)
+  - {form: me, after: {ends: +i+ť}}  # REVIEW: rule:sk-present-robit|imp-1pl (Mistrík p. 78, 83)
+  - {form: ajme, after: {ends: +a+ť}}  # REVIEW: rule:sk-present-chytat|imp-1pl (Mistrík p. 78-79)
+- id: lexeme:imp.2pl
+  realises: {Mood: Imp, Number: Plur, Person: '2', VerbForm: Fin}
+  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  gloss: {en: 'a command to several, or politely (vy)'}
+  allomorphs:
+  - {none: true, after: {class: no-imperative}}  # REVIEW: rule:sk-no-imperative: none
+  - {form: te, after: {class: athematic}}  # REVIEW: rule:sk-present-athematic|imp-2pl (Mistrík p. 85-86)
+  - {form: te, after: {class: e-present}}  # REVIEW: rule:sk-present-e|imp-2pl (Mistrík p. 85-86, 88)
+  - {form: te, after: {class: cesat}}  # REVIEW: rule:sk-present-cesat|imp-2pl (Mistrík p. 78, 81)
+  - {form: te, after: {class: zut}}  # REVIEW: rule:sk-present-zut|imp-2pl (Mistrík p. 78, 82)
+  - {form: te, after: {class: niest}}  # REVIEW: rule:sk-present-niest|imp-2pl (Mistrík p. 78, 80)
+  - {form: te, after: {class: triet}}  # REVIEW: rule:sk-present-triet|imp-2pl (Mistrík p. 78, 81)
+  - {form: te, after: {class: vidiet}}  # REVIEW: rule:sk-present-vidiet|imp-2pl (Mistrík p. 78, 83-84)
+  - {form: te, after: {class: kricat}}  # REVIEW: rule:sk-present-kricat|imp-2pl (Mistrík p. 78, 84)
+  - {form: te, after: {ends: ov+a+ť}}  # REVIEW: rule:sk-present-pracovat|imp-2pl (Mistrík p. 78, 83)
+  - {form: te, after: {endsIn: '{C}n+ú+ť'}}  # REVIEW: rule:sk-present-chudnut|imp-2pl (Mistrík p. 78, 82)
+  - {form: ejte, after: {ends: +ie+ť}}  # REVIEW: rule:sk-present-rozumiet|imp-2pl (Mistrík p. 78-80)
+  - {form: te, after: {ends: +i+ť}}  # REVIEW: rule:sk-present-robit|imp-2pl (Mistrík p. 78, 83)
+  - {form: ajte, after: {ends: +a+ť}}  # REVIEW: rule:sk-present-chytat|imp-2pl (Mistrík p. 78-79)
+- id: lexeme:imp.2sg
+  realises: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}
+  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  gloss: {en: a command to one person (ty)}
+  allomorphs:
+  - {none: true, after: {class: no-imperative}}  # REVIEW: rule:sk-no-imperative: none
+  - {none: true, after: {class: imperative-only, feats: {Polarity: Neg}}}  # REVIEW: poď has no negative command (the course)
+  - {form: '', after: {class: imperative-only}}  # REVIEW: poď is its command (the course)
+  - {form: '', after: {class: athematic}}  # REVIEW: rule:sk-present-athematic|imp-2sg (Mistrík p. 85-86)
+  - {form: '', after: {class: e-present}}  # REVIEW: rule:sk-present-e|imp-2sg (Mistrík p. 85-86, 88)
+  - {form: '', after: {class: cesat}}  # REVIEW: rule:sk-present-cesat|imp-2sg (Mistrík p. 78, 81)
+  - {form: '', after: {class: zut}}  # REVIEW: rule:sk-present-zut|imp-2sg (Mistrík p. 78, 82)
+  - {form: '', after: {class: niest}}  # REVIEW: rule:sk-present-niest|imp-2sg (Mistrík p. 78, 80)
+  - {form: '', after: {class: triet}}  # REVIEW: rule:sk-present-triet|imp-2sg (Mistrík p. 78, 81)
+  - {form: '', after: {class: vidiet}}  # REVIEW: rule:sk-present-vidiet|imp-2sg (Mistrík p. 78, 83-84)
+  - {form: '', after: {class: kricat}}  # REVIEW: rule:sk-present-kricat|imp-2sg (Mistrík p. 78, 84)
+  - {form: '', after: {ends: ov+a+ť}}  # REVIEW: rule:sk-present-pracovat|imp-2sg (Mistrík p. 78, 83)
+  - {form: '', after: {endsIn: '{C}n+ú+ť'}}  # REVIEW: rule:sk-present-chudnut|imp-2sg (Mistrík p. 78, 82)
+  - {form: ej, after: {ends: +ie+ť}}  # REVIEW: rule:sk-present-rozumiet|imp-2sg (Mistrík p. 78-80)
+  - {form: '', after: {ends: +i+ť}}  # REVIEW: rule:sk-present-robit|imp-2sg (Mistrík p. 78, 83)
+  - {form: aj, after: {ends: +a+ť}}  # REVIEW: rule:sk-present-chytat|imp-2sg (Mistrík p. 78-79)
+- id: lexeme:inan
+  realises: {Animacy: Inan}
+  'on': {at: after, pos: [ADJ, DET, NUM, VERB], has: {Gender: Masc}, lacks: [Animacy, Case]}
+  gloss: {en: 'of a masculine thing: no ending of its own (dobrý dom)'}
+  allomorphs:
+  - {form: ''}  # REVIEW: the ending is the case's (Mistrík p. 30-33, 52)
+- id: lexeme:inf
+  realises: {VerbForm: Inf}
+  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  gloss: {en: 'the infinitive: to … (robiť), as the verb is cited'}
+  allomorphs:
+  - {form: ''}  # REVIEW: the lexical form is the infinitive, its theme and -ť (Mistrík p. 77-78)
+- id: lexeme:ins.pl
+  realises: {Case: Ins, Number: Plur}
+  'on': {at: after, pos: [NOUN, PROPN], lacks: [Case, Number], or: [{pos: [ADJ, DET, NUM], needs: [Gender], lacks: [Case, Number]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender], lacks: [Case, Number]}]}
+  gloss: {en: 'with, by (instrumental), more than one: its ending'}
+  allomorphs:
+  - {form: ými, after: {class: passive-ny, feats: {Voice: Pass}}}  # REVIEW: rule:sk-passive|ins-pl (Mistrík p. 94)
+  - {form: ími, after: {pos: ADJ, feats: {Degree: 'Cmp,Sup'}}}  # REVIEW: rule:sk-comparative|ins-pl
+  - {form: ými, after: {pos: PROPN, ends: +ý}}  # REVIEW: rule:sk-name-adjectival|ins-pl (Mistrík p. 45, 52)
+  - {none: true, after: {pos: PROPN, ends: +á}}  # REVIEW: rule:sk-name-adjectival-f: none (Mistrík p. 45, 52)
+  - {form: mi, after: {class: animal, own: {Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-noun-animal|ins-pl (Mistrík p. 29, 30)
+  - {form: mi, after: {own: {Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-noun-chlap|ins-pl (Mistrík p. 27-29)
+  - {form: mi, after: {own: {Animacy: Inan, Gender: Masc}, endsIn: '{SOFT}'}}  # REVIEW: rule:sk-noun-stroj|ins-pl (Mistrík p. 32-33)
+  - {form: mi, after: {own: {Animacy: Inan, Gender: Masc}}}  # REVIEW: rule:sk-noun-dub|ins-pl (Mistrík p. 30-32)
+  - {form: atami, after: {own: {Gender: Neut}, endsIn: '+[aä]'}}  # REVIEW: rule:sk-noun-dievca|ins-pl (Mistrík p. 41, 44-45)
+  - {form: iami, after: {own: {Gender: Neut}, ends: +ie}}  # REVIEW: rule:sk-noun-vysvedcenie|ins-pl (Mistrík p. 41, 44)
+  - {form: ami, after: {own: {Gender: Neut}, ends: +e}}  # REVIEW: rule:sk-noun-srdce|ins-pl (Mistrík p. 41, 43-44)
+  - {form: ami, after: {own: {Gender: Neut}}}  # REVIEW: rule:sk-noun-mesto|ins-pl (Mistrík p. 41-43)
+  - {form: ami, after: {class: kost, own: {Gender: Fem}}}  # REVIEW: rule:sk-noun-kost|ins-pl (Mistrík p. 34, 39)
+  - {form: ami, after: {own: {Gender: Fem}, endsIn: '{SOFTI}+[ae]'}}  # REVIEW: rule:sk-noun-ulica|ins-pl (Mistrík p. 34, 37-38)
+  - {form: ami, after: {own: {Gender: Fem}, endsIn: '+[ay]'}}  # REVIEW: rule:sk-noun-zena|ins-pl (Mistrík p. 34-36)
+  - {form: ami, after: {own: {Gender: Fem}, endsIn: '{C}'}}  # REVIEW: rule:sk-noun-dlan|ins-pl (Mistrík p. 34, 38-39)
+  - {form: ími, after: {endsIn: '+[íi]'}}  # REVIEW: rule:sk-adjective-soft|ins-pl (Mistrík p. 52-53)
+  - {form: ými, after: {endsIn: '+[ýy]'}}  # REVIEW: rule:sk-adjective|ins-pl (Mistrík p. 52)
+- id: lexeme:ins.sg
+  realises: {Case: Ins, Number: Sing}
+  'on': {at: after, pos: [NOUN, PROPN], lacks: [Case, Number], or: [{pos: [ADJ, DET, NUM], needs: [Gender], lacks: [Case, Number]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender], lacks: [Case, Number]}]}
+  gloss: {en: 'with, by (instrumental), one: its ending'}
+  allomorphs:
+  - {form: ým, after: {class: passive-ny, feats: {Voice: Pass, Gender: 'Masc,Neut'}}}  # REVIEW: rule:sk-passive|ins-mn (Mistrík p. 94)
+  - {form: ou, after: {class: passive-ny, feats: {Voice: Pass, Gender: Fem}}}  # REVIEW: rule:sk-passive|ins-f (Mistrík p. 94)
+  - {form: ím, after: {pos: ADJ, feats: {Degree: 'Cmp,Sup', Gender: 'Masc,Neut'}}}  # REVIEW: rule:sk-comparative|ins-mn
+  - {form: ou, after: {pos: ADJ, feats: {Degree: 'Cmp,Sup', Gender: Fem}}}  # REVIEW: rule:sk-comparative|ins-f
+  - {none: true, after: {class: plural-only}}  # REVIEW: rule:sk-plural-only: none
+  - {form: ým, after: {pos: PROPN, ends: +ý}}  # REVIEW: rule:sk-name-adjectival|ins-sg (Mistrík p. 45, 52)
+  - {form: ou, after: {pos: PROPN, ends: +á}}  # REVIEW: rule:sk-name-adjectival-f|ins-sg (Mistrík p. 45, 52)
+  - {form: om, after: {class: animal, own: {Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-noun-animal|ins-sg (Mistrík p. 29, 30)
+  - {form: om, after: {own: {Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-noun-chlap|ins-sg (Mistrík p. 27-29)
+  - {form: om, after: {own: {Animacy: Inan, Gender: Masc}, endsIn: '{SOFT}'}}  # REVIEW: rule:sk-noun-stroj|ins-sg (Mistrík p. 32-33)
+  - {form: om, after: {own: {Animacy: Inan, Gender: Masc}}}  # REVIEW: rule:sk-noun-dub|ins-sg (Mistrík p. 30-32)
+  - {form: aťom, after: {own: {Gender: Neut}, endsIn: '+[aä]'}}  # REVIEW: rule:sk-noun-dievca|ins-sg (Mistrík p. 41, 44-45)
+  - {form: ím, after: {own: {Gender: Neut}, ends: +ie}}  # REVIEW: rule:sk-noun-vysvedcenie|ins-sg (Mistrík p. 41, 44)
+  - {form: om, after: {own: {Gender: Neut}, ends: +e}}  # REVIEW: rule:sk-noun-srdce|ins-sg (Mistrík p. 41, 43-44)
+  - {form: om, after: {own: {Gender: Neut}}}  # REVIEW: rule:sk-noun-mesto|ins-sg (Mistrík p. 41-43)
+  - {form: ou, after: {class: kost, own: {Gender: Fem}}}  # REVIEW: rule:sk-noun-kost|ins-sg (Mistrík p. 34, 39)
+  - {form: ou, after: {own: {Gender: Fem}, endsIn: '{SOFTI}+[ae]'}}  # REVIEW: rule:sk-noun-ulica|ins-sg (Mistrík p. 34, 37-38)
+  - {form: ou, after: {own: {Gender: Fem}, endsIn: '+[ay]'}}  # REVIEW: rule:sk-noun-zena|ins-sg (Mistrík p. 34-36)
+  - {form: ou, after: {own: {Gender: Fem}, endsIn: '{C}'}}  # REVIEW: rule:sk-noun-dlan|ins-sg (Mistrík p. 34, 38-39)
+  - {form: ím, after: {endsIn: '+[íi]', feats: {Gender: 'Masc,Neut'}}}  # REVIEW: rule:sk-adjective-soft|ins-mn (Mistrík p. 52-53)
+  - {form: ou, after: {endsIn: '+[íi]', feats: {Gender: Fem}}}  # REVIEW: rule:sk-adjective-soft|ins-f (Mistrík p. 52-53)
+  - {form: ým, after: {endsIn: '+[ýy]', feats: {Gender: 'Masc,Neut'}}}  # REVIEW: rule:sk-adjective|ins-mn (Mistrík p. 52)
+  - {form: ou, after: {endsIn: '+[ýy]', feats: {Gender: Fem}}}  # REVIEW: rule:sk-adjective|ins-f (Mistrík p. 52)
 - id: lexeme:izba
   pos: NOUN
   gloss: {en: room}
@@ -691,6 +1132,7 @@ lexemes:
   spelled: {sk-Latn/standard: [jeho]}
 - id: lexeme:jej.poss
   pos: DET
+  requires: []  # REVIEW: her (possessive) never changes
   feats: {Poss: 'Yes', PronType: Prs}
   gloss: {en: her; hers}
   notes: {en: 'It never changes: jej byt, jej izba.'}
@@ -980,6 +1422,57 @@ lexemes:
   gloss: {en: letter; leaf}
   form: list
   spelled: {sk-Latn/standard: [list]}
+- id: lexeme:loc.pl
+  realises: {Case: Loc, Number: Plur}
+  'on': {at: after, pos: [NOUN, PROPN], lacks: [Case, Number], or: [{pos: [ADJ, DET, NUM], needs: [Gender], lacks: [Case, Number]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender], lacks: [Case, Number]}]}
+  gloss: {en: 'after v, na, o, po, pri (locative), more than one: its ending'}
+  allomorphs:
+  - {form: ých, after: {class: passive-ny, feats: {Voice: Pass}}}  # REVIEW: rule:sk-passive|gen-pl (Mistrík p. 94)
+  - {form: ích, after: {pos: ADJ, feats: {Degree: 'Cmp,Sup'}}}  # REVIEW: rule:sk-comparative|gen-pl
+  - {form: ých, after: {pos: PROPN, ends: +ý}}  # REVIEW: rule:sk-name-adjectival|gen-pl (Mistrík p. 45, 52)
+  - {none: true, after: {pos: PROPN, ends: +á}}  # REVIEW: rule:sk-name-adjectival-f: none (Mistrík p. 45, 52)
+  - {form: och, after: {class: animal, own: {Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-noun-animal|loc-pl (Mistrík p. 29, 30)
+  - {form: och, after: {own: {Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-noun-chlap|loc-pl (Mistrík p. 27-29)
+  - {form: och, after: {own: {Animacy: Inan, Gender: Masc}, endsIn: '{SOFT}'}}  # REVIEW: rule:sk-noun-stroj|loc-pl (Mistrík p. 32-33)
+  - {form: och, after: {own: {Animacy: Inan, Gender: Masc}}}  # REVIEW: rule:sk-noun-dub|loc-pl (Mistrík p. 30-32)
+  - {form: atách, after: {own: {Gender: Neut}, endsIn: '+[aä]'}}  # REVIEW: rule:sk-noun-dievca|loc-pl (Mistrík p. 41, 44-45)
+  - {form: iach, after: {own: {Gender: Neut}, ends: +ie}}  # REVIEW: rule:sk-noun-vysvedcenie|loc-pl (Mistrík p. 41, 44)
+  - {form: iach, after: {own: {Gender: Neut}, ends: +e}}  # REVIEW: rule:sk-noun-srdce|loc-pl (Mistrík p. 41, 43-44)
+  - {form: ách, after: {own: {Gender: Neut}}}  # REVIEW: rule:sk-noun-mesto|loc-pl (Mistrík p. 41-43)
+  - {form: iach, after: {class: kost, own: {Gender: Fem}}}  # REVIEW: rule:sk-noun-kost|loc-pl (Mistrík p. 34, 39)
+  - {form: iach, after: {own: {Gender: Fem}, endsIn: '{SOFTI}+[ae]'}}  # REVIEW: rule:sk-noun-ulica|loc-pl (Mistrík p. 34, 37-38)
+  - {form: ách, after: {own: {Gender: Fem}, endsIn: '+[ay]'}}  # REVIEW: rule:sk-noun-zena|loc-pl (Mistrík p. 34-36)
+  - {form: iach, after: {own: {Gender: Fem}, endsIn: '{C}'}}  # REVIEW: rule:sk-noun-dlan|loc-pl (Mistrík p. 34, 38-39)
+  - {form: ích, after: {endsIn: '+[íi]'}}  # REVIEW: rule:sk-adjective-soft|gen-pl (Mistrík p. 52-53)
+  - {form: ých, after: {endsIn: '+[ýy]'}}  # REVIEW: rule:sk-adjective|gen-pl (Mistrík p. 52)
+- id: lexeme:loc.sg
+  realises: {Case: Loc, Number: Sing}
+  'on': {at: after, pos: [NOUN, PROPN], lacks: [Case, Number], or: [{pos: [ADJ, DET, NUM], needs: [Gender], lacks: [Case, Number]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender], lacks: [Case, Number]}]}
+  gloss: {en: 'after v, na, o, po, pri (locative), one: its ending'}
+  allomorphs:
+  - {form: om, after: {class: passive-ny, feats: {Voice: Pass, Gender: 'Masc,Neut'}}}  # REVIEW: rule:sk-passive|loc-mn (Mistrík p. 94)
+  - {form: ej, after: {class: passive-ny, feats: {Voice: Pass, Gender: Fem}}}  # REVIEW: rule:sk-passive|gen-f (Mistrík p. 94)
+  - {form: om, after: {pos: ADJ, feats: {Degree: 'Cmp,Sup', Gender: 'Masc,Neut'}}}  # REVIEW: rule:sk-comparative|loc-mn
+  - {form: ej, after: {pos: ADJ, feats: {Degree: 'Cmp,Sup', Gender: Fem}}}  # REVIEW: rule:sk-comparative|gen-f
+  - {none: true, after: {class: plural-only}}  # REVIEW: rule:sk-plural-only: none
+  - {form: om, after: {pos: PROPN, ends: +ý}}  # REVIEW: rule:sk-name-adjectival|loc-sg (Mistrík p. 45, 52)
+  - {form: ej, after: {pos: PROPN, ends: +á}}  # REVIEW: rule:sk-name-adjectival-f|gen-sg (Mistrík p. 45, 52)
+  - {form: ovi, after: {class: animal, own: {Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-noun-animal|loc-sg (Mistrík p. 29, 30)
+  - {form: ovi, after: {own: {Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-noun-chlap|loc-sg (Mistrík p. 27-29)
+  - {form: i, after: {own: {Animacy: Inan, Gender: Masc}, endsIn: '{SOFT}'}}  # REVIEW: rule:sk-noun-stroj|loc-sg (Mistrík p. 32-33)
+  - {form: e, after: {own: {Animacy: Inan, Gender: Masc}}}  # REVIEW: rule:sk-noun-dub|loc-sg (Mistrík p. 30-32)
+  - {form: ati, after: {own: {Gender: Neut}, endsIn: '+[aä]'}}  # REVIEW: rule:sk-noun-dievca|loc-sg (Mistrík p. 41, 44-45)
+  - {form: í, after: {own: {Gender: Neut}, ends: +ie}}  # REVIEW: rule:sk-noun-vysvedcenie|loc-sg (Mistrík p. 41, 44)
+  - {form: i, after: {own: {Gender: Neut}, ends: +e}}  # REVIEW: rule:sk-noun-srdce|loc-sg (Mistrík p. 41, 43-44)
+  - {form: e, after: {own: {Gender: Neut}}}  # REVIEW: rule:sk-noun-mesto|loc-sg (Mistrík p. 41-43)
+  - {form: i, after: {class: kost, own: {Gender: Fem}}}  # REVIEW: rule:sk-noun-kost|gen-sg (Mistrík p. 34, 39)
+  - {form: i, after: {own: {Gender: Fem}, endsIn: '{SOFTI}+[ae]'}}  # REVIEW: rule:sk-noun-ulica|dat-sg (Mistrík p. 34, 37-38)
+  - {form: e, after: {own: {Gender: Fem}, endsIn: '+[ay]'}}  # REVIEW: rule:sk-noun-zena|dat-sg (Mistrík p. 34-36)
+  - {form: i, after: {own: {Gender: Fem}, endsIn: '{C}'}}  # REVIEW: rule:sk-noun-dlan|dat-sg (Mistrík p. 34, 38-39)
+  - {form: om, after: {endsIn: '+[íi]', feats: {Gender: 'Masc,Neut'}}}  # REVIEW: rule:sk-adjective-soft|loc-mn (Mistrík p. 52-53)
+  - {form: ej, after: {endsIn: '+[íi]', feats: {Gender: Fem}}}  # REVIEW: rule:sk-adjective-soft|gen-f (Mistrík p. 52-53)
+  - {form: om, after: {endsIn: '+[ýy]', feats: {Gender: 'Masc,Neut'}}}  # REVIEW: rule:sk-adjective|loc-mn (Mistrík p. 52)
+  - {form: ej, after: {endsIn: '+[ýy]', feats: {Gender: Fem}}}  # REVIEW: rule:sk-adjective|gen-f (Mistrík p. 52)
 - id: lexeme:lopta
   pos: NOUN
   gloss: {en: ball}
@@ -1034,6 +1527,14 @@ lexemes:
   gloss: {en: 'Martin (a town on the Váh, once Turčiansky Svätý Martin)'}
   form: Martin
   spelled: {sk-Latn/standard: [Martin]}
+- id: lexeme:masc
+  realises: {Gender: Masc}
+  'on': {at: after, pos: [ADJ, DET, NUM], lacks: [Gender, Case], or: [{pos: [VERB], has: {Voice: Pass}, lacks: [Gender, Case]}]}
+  requires: [Animacy, Case, Number]
+  gloss: {en: 'masculine: no ending of its own (pekný dom)'}
+  notes: {en: 'The words with a masculine noun take its gender, and its animacy: pekný dom, dobrý brat, vidím dobrého brata.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: the ending is the case's (Mistrík p. 52-53)
 - id: lexeme:mačka
   pos: NOUN
   gloss: {en: cat}
@@ -1221,11 +1722,25 @@ lexemes:
   gloss: {en: Sunday}
   form: nedeľ+a
   spelled: {sk-Latn/standard: [nedeľa]}
+- id: lexeme:neg
+  realises: {Polarity: Neg}
+  'on': {at: before, pos: [VERB, AUX]}
+  gloss: {en: 'ne-: not (nerobím)'}
+  notes: {en: 'Ne- is written together with the verb: nemám, nerozumiem, nerobil som. Byť takes nie apart in the present: nie som, nie je; but nebol som, nebudem.'}
+  allomorphs:
+  - {form: ne}  # REVIEW: Mistrík p. 106 (what was the rewrite rule:sk-negative)
 - id: lexeme:nemocnica
   pos: NOUN
   gloss: {en: hospital}
   form: nemocnic+a
   spelled: {sk-Latn/standard: [nemocnica]}
+- id: lexeme:neut
+  realises: {Gender: Neut}
+  'on': {at: after, pos: [ADJ, DET, NUM], lacks: [Gender, Case], or: [{pos: [VERB], has: {Voice: Pass}, lacks: [Gender, Case]}]}
+  requires: [Case, Number]
+  gloss: {en: 'neuter: no ending of its own (pekné mesto)'}
+  allomorphs:
+  - {form: ''}  # REVIEW: the ending is the case's (Mistrík p. 52-53)
 - id: lexeme:než
   pos: SCONJ
   gloss: {en: than}
@@ -1279,6 +1794,71 @@ lexemes:
   spelled: {sk-Latn/standard: [nič]}
   forms:
   - {feats: {Case: Acc}, form: nič, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+- id: lexeme:nom.pl
+  realises: {Case: Nom, Number: Plur}
+  'on': {at: after, pos: [NOUN, PROPN], lacks: [Case, Number], or: [{pos: [ADJ, DET, NUM], needs: [Gender], lacks: [Case, Number]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender], lacks: [Case, Number]}]}
+  gloss: {en: 'the subject (nominative), more than one: its ending'}
+  allomorphs:
+  - {form: í, after: {class: passive-ny, feats: {Voice: Pass, Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-passive|nom-pl-anim (Mistrík p. 94)
+  - {form: é, after: {class: passive-ny, feats: {Voice: Pass}}}  # REVIEW: rule:sk-passive|nom-pl (Mistrík p. 94)
+  - {form: i, after: {class: short, feats: {Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-adjective-short|nom-pl-anim
+  - {form: y, after: {class: short}}  # REVIEW: rule:sk-adjective-short|nom-pl
+  - {form: í, after: {pos: ADJ, feats: {Degree: 'Cmp,Sup', Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-comparative|nom-pl-anim
+  - {form: ie, after: {pos: ADJ, feats: {Degree: 'Cmp,Sup'}}}  # REVIEW: rule:sk-comparative|nom-pl
+  - {form: í, after: {pos: PROPN, ends: +ý}}  # REVIEW: rule:sk-name-adjectival|nom-pl (Mistrík p. 45, 52)
+  - {none: true, after: {pos: PROPN, ends: +á}}  # REVIEW: rule:sk-name-adjectival-f: none (Mistrík p. 45, 52)
+  - {form: y, after: {class: animal, own: {Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-noun-animal|nom-pl (Mistrík p. 29, 30)
+  - {form: i, after: {own: {Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-noun-chlap|nom-pl (Mistrík p. 27-29)
+  - {form: e, after: {own: {Animacy: Inan, Gender: Masc}, endsIn: '{SOFT}'}}  # REVIEW: rule:sk-noun-stroj|nom-pl (Mistrík p. 32-33)
+  - {form: y, after: {own: {Animacy: Inan, Gender: Masc}}}  # REVIEW: rule:sk-noun-dub|nom-pl (Mistrík p. 30-32)
+  - {form: atá, after: {own: {Gender: Neut}, endsIn: '+[aä]'}}  # REVIEW: rule:sk-noun-dievca|nom-pl (Mistrík p. 41, 44-45)
+  - {form: ia, after: {own: {Gender: Neut}, ends: +ie}}  # REVIEW: rule:sk-noun-vysvedcenie|nom-pl (Mistrík p. 41, 44)
+  - {form: ia, after: {own: {Gender: Neut}, ends: +e}}  # REVIEW: rule:sk-noun-srdce|nom-pl (Mistrík p. 41, 43-44)
+  - {form: á, after: {own: {Gender: Neut}}}  # REVIEW: rule:sk-noun-mesto|nom-pl (Mistrík p. 41-43)
+  - {form: i, after: {class: kost, own: {Gender: Fem}}}  # REVIEW: rule:sk-noun-kost|nom-pl (Mistrík p. 34, 39)
+  - {form: e, after: {own: {Gender: Fem}, endsIn: '{SOFTI}+[ae]'}}  # REVIEW: rule:sk-noun-ulica|nom-pl (Mistrík p. 34, 37-38)
+  - {form: y, after: {own: {Gender: Fem}, endsIn: '+[ay]'}}  # REVIEW: rule:sk-noun-zena|nom-pl (Mistrík p. 34-36)
+  - {form: e, after: {own: {Gender: Fem}, endsIn: '{C}'}}  # REVIEW: rule:sk-noun-dlan|nom-pl (Mistrík p. 34, 38-39)
+  - {form: í, after: {endsIn: '+[íi]', feats: {Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-adjective-soft|nom-pl-anim (Mistrík p. 52-53)
+  - {form: ie, after: {endsIn: '+[íi]'}}  # REVIEW: rule:sk-adjective-soft|nom-pl (Mistrík p. 52-53)
+  - {form: í, after: {endsIn: '+[ýy]', feats: {Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-adjective|nom-pl-anim (Mistrík p. 52)
+  - {form: é, after: {endsIn: '+[ýy]'}}  # REVIEW: rule:sk-adjective|nom-pl (Mistrík p. 52)
+- id: lexeme:nom.sg
+  realises: {Case: Nom, Number: Sing}
+  'on': {at: after, pos: [NOUN, PROPN], lacks: [Case, Number], or: [{pos: [ADJ, DET, NUM], needs: [Gender], lacks: [Case, Number]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender], lacks: [Case, Number]}]}
+  gloss: {en: 'the subject (nominative), one: its ending'}
+  allomorphs:
+  - {form: ý, after: {class: passive-ny, feats: {Voice: Pass, Gender: Masc}}}  # REVIEW: rule:sk-passive|nom-m (Mistrík p. 94)
+  - {form: é, after: {class: passive-ny, feats: {Voice: Pass, Gender: Neut}}}  # REVIEW: rule:sk-passive|nom-n (Mistrík p. 94)
+  - {form: á, after: {class: passive-ny, feats: {Voice: Pass, Gender: Fem}}}  # REVIEW: rule:sk-passive|nom-f (Mistrík p. 94)
+  - {form: '', after: {class: short, feats: {Gender: Masc}}}  # REVIEW: rule:sk-adjective-short|nom-m
+  - {form: a, after: {class: short, feats: {Gender: Fem}}}  # REVIEW: rule:sk-adjective-short|nom-f
+  - {form: o, after: {class: short, feats: {Gender: Neut}}}  # REVIEW: rule:sk-adjective-short|nom-n
+  - {form: í, after: {pos: ADJ, feats: {Degree: 'Cmp,Sup', Gender: Masc}}}  # REVIEW: rule:sk-comparative|nom-m
+  - {form: ie, after: {pos: ADJ, feats: {Degree: 'Cmp,Sup', Gender: Neut}}}  # REVIEW: rule:sk-comparative|nom-n
+  - {form: ia, after: {pos: ADJ, feats: {Degree: 'Cmp,Sup', Gender: Fem}}}  # REVIEW: rule:sk-comparative|nom-f
+  - {none: true, after: {class: plural-only}}  # REVIEW: rule:sk-plural-only: none
+  - {form: '', after: {pos: PROPN, ends: +ý}}  # REVIEW: rule:sk-name-adjectival: the lemma's own ending (Mistrík p. 45, 52)
+  - {form: '', after: {pos: PROPN, ends: +á}}  # REVIEW: rule:sk-name-adjectival-f: the lemma's own ending (Mistrík p. 45, 52)
+  - {form: '', after: {class: animal, own: {Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-noun-animal: the lemma's own ending (Mistrík p. 29, 30)
+  - {form: '', after: {own: {Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-noun-chlap: the lemma's own ending (Mistrík p. 27-29)
+  - {form: '', after: {own: {Animacy: Inan, Gender: Masc}, endsIn: '{SOFT}'}}  # REVIEW: rule:sk-noun-stroj: the lemma's own ending (Mistrík p. 32-33)
+  - {form: '', after: {own: {Animacy: Inan, Gender: Masc}}}  # REVIEW: rule:sk-noun-dub: the lemma's own ending (Mistrík p. 30-32)
+  - {form: '', after: {own: {Gender: Neut}, endsIn: '+[aä]'}}  # REVIEW: rule:sk-noun-dievca: the lemma's own ending (Mistrík p. 41, 44-45)
+  - {form: '', after: {own: {Gender: Neut}, ends: +ie}}  # REVIEW: rule:sk-noun-vysvedcenie: the lemma's own ending (Mistrík p. 41, 44)
+  - {form: '', after: {own: {Gender: Neut}, ends: +e}}  # REVIEW: rule:sk-noun-srdce: the lemma's own ending (Mistrík p. 41, 43-44)
+  - {form: '', after: {own: {Gender: Neut}}}  # REVIEW: rule:sk-noun-mesto: the lemma's own ending (Mistrík p. 41-43)
+  - {form: '', after: {class: kost, own: {Gender: Fem}}}  # REVIEW: rule:sk-noun-kost: the lemma's own ending (Mistrík p. 34, 39)
+  - {form: a, after: {own: {Gender: Fem}, endsIn: '{SOFTI}+[ae]'}}  # REVIEW: rule:sk-noun-ulica|nom-sg: -a, the nominative's (Mistrík p. 34, 37-38)
+  - {form: a, after: {own: {Gender: Fem}, endsIn: '+[ay]'}}  # REVIEW: rule:sk-noun-zena|nom-sg: -a, the nominative's (Mistrík p. 34-36)
+  - {form: '', after: {own: {Gender: Fem}, endsIn: '{C}'}}  # REVIEW: rule:sk-noun-dlan: the lemma's own ending (Mistrík p. 34, 38-39)
+  - {form: í, after: {endsIn: '+[íi]', feats: {Gender: Masc}}}  # REVIEW: rule:sk-adjective-soft|nom-m (Mistrík p. 52-53)
+  - {form: ie, after: {endsIn: '+[íi]', feats: {Gender: Neut}}}  # REVIEW: rule:sk-adjective-soft|nom-n (Mistrík p. 52-53)
+  - {form: ia, after: {endsIn: '+[íi]', feats: {Gender: Fem}}}  # REVIEW: rule:sk-adjective-soft|nom-f (Mistrík p. 52-53)
+  - {form: ý, after: {endsIn: '+[ýy]', feats: {Gender: Masc}}}  # REVIEW: rule:sk-adjective|nom-m (Mistrík p. 52)
+  - {form: é, after: {endsIn: '+[ýy]', feats: {Gender: Neut}}}  # REVIEW: rule:sk-adjective|nom-n (Mistrík p. 52)
+  - {form: á, after: {endsIn: '+[ýy]', feats: {Gender: Fem}}}  # REVIEW: rule:sk-adjective|nom-f (Mistrík p. 52)
+  - {form: '', after: {pos: NOUN}}  # REVIEW: a noun's lemma: its nominative singular
 - id: lexeme:nosiť
   pos: VERB
   feats: {Aspect: Imp}
@@ -1501,6 +2081,14 @@ lexemes:
   gloss: {en: park}
   form: park
   spelled: {sk-Latn/standard: [park]}
+- id: lexeme:pass
+  realises: {VerbForm: Part, Voice: Pass}
+  'on': {at: after, pos: [VERB], lacks: [VerbForm]}
+  requires: [Case, Gender, Number]
+  gloss: {en: '-ný: the passive participle (napísaný)'}
+  notes: {en: 'Dom bol postavený v roku 1907: the house was built in 1907. Declined as pekný: napísaná kniha.'}
+  allomorphs:
+  - {form: n, after: {class: passive-ny}}  # REVIEW: rule:sk-passive|ny (Mistrík p. 94): only verbs whose passive the course writes (no transitivity is stored)
 - id: lexeme:pekne
   pos: ADV
   gloss: {en: 'nicely; nice (je pekne: it''s nice weather)'}
@@ -1698,14 +2286,15 @@ lexemes:
 - id: lexeme:poď
   pos: VERB
   feats: {Aspect: Imp}
+  classes: [imperative-only]
   gloss: {en: 'come! (and poďme: let''s go)'}
   notes: {en: 'The command come!, from the verb ísť: poď sem, come here; poďme, let''s go.'}
   form: poď
   citation: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}
   spelled: {sk-Latn/standard: [poď]}
   forms:
-  - {feats: {Mood: Imp, Number: Plur, Person: '2'}, form: poďte, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Mood: Imp, Number: Plur, Person: '1'}, form: poďme, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+  - {feats: {Mood: Imp, Number: Plur, Person: '2', VerbForm: Fin}, form: poďte, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+  - {feats: {Mood: Imp, Number: Plur, Person: '1', VerbForm: Fin}, form: poďme, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
 - id: lexeme:poľka
   pos: NOUN
   gloss: {en: 'Pole, Polish (a woman)'}
@@ -1762,6 +2351,14 @@ lexemes:
   gloss: {en: 'to forgive; prepáč, prepáčte: sorry, excuse me'}
   form: prepáč+i+ť
   spelled: {sk-Latn/standard: [prepáčiť]}
+- id: lexeme:pres
+  realises: {Mood: Ind, Tense: Pres, VerbForm: Fin}
+  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  requires: [Number, Person]
+  gloss: {en: 'the present: no ending of its own (robím, robíš)'}
+  notes: {en: 'The person''s ending says it: robím, robíš, robí. With a perfective verb (urobiť, kúpiť) the present says the future: urobím, I will do.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: Mistrík p. 79-84: the present is its endings
 - id: lexeme:prečítať
   pos: VERB
   feats: {Aspect: Perf}
@@ -1828,6 +2425,34 @@ lexemes:
   gloss: {en: 'to rain (prší: it''s raining)'}
   form: prš+a+ť
   spelled: {sk-Latn/standard: [pršať]}
+- id: lexeme:pst.f
+  realises: {Tense: Past, VerbForm: Part, Gender: Fem, Number: Sing}
+  'on': {at: after, pos: [VERB, AUX], needs: [Aspect], lacks: [VerbForm]}
+  gloss: {en: 'the past (a woman, or a feminine word: -la)'}
+  allomorphs:
+  - {none: true, after: {class: imperative-only}}  # REVIEW: poď has no past (the course)
+  - {form: la}  # REVIEW: rule:sk-past|f (Mistrík p. 86-87)
+- id: lexeme:pst.m
+  realises: {Tense: Past, VerbForm: Part, Gender: Masc, Number: Sing}
+  'on': {at: after, pos: [VERB, AUX], needs: [Aspect], lacks: [VerbForm]}
+  gloss: {en: 'the past (a man, or a masculine word: -l)'}
+  allomorphs:
+  - {none: true, after: {class: imperative-only}}  # REVIEW: poď has no past (the course)
+  - {form: l}  # REVIEW: rule:sk-past|m (Mistrík p. 86-87)
+- id: lexeme:pst.n
+  realises: {Tense: Past, VerbForm: Part, Gender: Neut, Number: Sing}
+  'on': {at: after, pos: [VERB, AUX], needs: [Aspect], lacks: [VerbForm]}
+  gloss: {en: 'the past (a neuter word: -lo)'}
+  allomorphs:
+  - {none: true, after: {class: imperative-only}}  # REVIEW: poď has no past (the course)
+  - {form: lo}  # REVIEW: rule:sk-past|n (Mistrík p. 86-87)
+- id: lexeme:pst.pl
+  realises: {Tense: Past, VerbForm: Part, Number: Plur}
+  'on': {at: after, pos: [VERB, AUX], needs: [Aspect], lacks: [VerbForm]}
+  gloss: {en: 'the past (several: -li)'}
+  allomorphs:
+  - {none: true, after: {class: imperative-only}}  # REVIEW: poď has no past (the course)
+  - {form: li}  # REVIEW: rule:sk-past|pl (Mistrík p. 86-87)
 - id: lexeme:pán
   pos: NOUN
   feats: {Animacy: Anim}
@@ -2192,6 +2817,15 @@ lexemes:
   gloss: {en: table}
   form: stôl
   spelled: {sk-Latn/standard: [stôl]}
+- id: lexeme:sup
+  realises: {Degree: Sup}
+  'on': {at: after, pos: [ADJ, ADV], lacks: [Degree, Gender, Case]}
+  gloss: {en: 'naj- … -ší: most, -est (the superlative)'}
+  notes: {en: 'Naj- before the comparative: najväčší, najkrajší, najlepší; an adverb najlepšie.'}
+  allomorphs:
+  - {none: true, after: {class: no-degree}}  # REVIEW: rule:sk-no-degree: an adjective with no degrees (Mistrík p. 49)
+  - {form: š+ie, prefix: naj, after: {pos: ADV}}  # REVIEW: rule:sk-adverb-comparative|sup, |cmp, |adverb (Mistrík p. 96-97)
+  - {form: š, prefix: naj}  # REVIEW: rule:sk-comparative|sup, |cmp (Mistrík p. 49-50): a circumfix, naj- … -š-
 - id: lexeme:svet
   pos: NOUN
   feats: {Animacy: Inan, Gender: Masc}
@@ -2556,6 +3190,7 @@ lexemes:
   - {feats: {Degree: Sup}, form: najviac, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
 - id: lexeme:veľká-noc
   pos: NOUN
+  requires: []  # REVIEW: the course writes the phrase as it is
   gloss: {en: Easter}
   notes: {en: 'Veľkonočný pondelok, Easter Monday: boys splash girls with water.'}
   form: Veľká noc
@@ -3036,6 +3671,7 @@ lexemes:
   spelled: {sk-Latn/standard: [štadión]}
 - id: lexeme:štedrý-večer
   pos: NOUN
+  requires: []  # REVIEW: the course writes the phrase as it is
   gloss: {en: Christmas Eve}
   notes: {en: 'The evening of 24 December, when Slovak families eat their Christmas dinner and open presents.'}
   form: Štedrý večer
