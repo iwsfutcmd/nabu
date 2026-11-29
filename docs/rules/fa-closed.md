@@ -37,6 +37,11 @@ token's lexical form and spellings; the readings are pinned by `nabu readings`.
 | cf10 | the numbers from صفر to میلیارد, the ordinals, چندشنبه | 8 (pp. 123-131) |
 | cf11 | the past participle, the present perfect, the pluperfect, the future, the passive | 11.12, 12.3, 12.6, 12.8, 12.13 |
 
+Then the vocabulary phase (`phase: vocabulary` from `cv01.yaml`): eight units of its own, 35 lessons and 173 new
+sentences over the course's vocabulary (the main track's words, shared through the lexicon), each with a story: the
+family, food and drink, the home, the city, time and days, work and study, shopping and colours, the weather, the
+seasons and travel.
+
 The open words the closed phase needs (the compiler's `track.open-lexeme` list): the hosts chosen for the forms
 they show (مرد, زن; خسته, شاد; نامه, کلید, صدا, جعبه; مال; سخت, آسان; گوش, یاد, زنگ, باز; the verbs پرسیدن,
 نوشتن, گفتن, دانستن, one of each kind of present stem), two names (کاوه, نسرین), بله and نه, نزدیک, and three of

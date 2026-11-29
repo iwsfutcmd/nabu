@@ -730,6 +730,11 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - Closed classes are language.yaml's `closed` (`pos`, `also`, `except`; heads always): `Language.is_closed`. A
   `kind: closed-first` track's units before its first `phase: vocabulary` unit are its closed phase: `track.closed-late`,
   `track.closed-untaught`, `track.open-lexeme` (the open hosts, for a reviewer). fa is the first (ADR 0162, 8).
+- fa's closed-first track: units/cf01-cf11 (the closed phase, no stories) and cv01-cv08 (vocabulary, a story each),
+  written by its generator in the reference library (`nabu/notes/fa/generator`: `gen.py`, which asks core-cli for
+  each token's pieces, spellings and vowel marks, over one spec a unit; then `nabu readings`); docs/rules/fa-closed.md lists
+  every closed lexeme with Yousef's page and the unit that teaches it. Edit the units directly, or the spec and run
+  the generator over every spec in order (introductions are counted across them).
 
 ## Chaghatay notes (see docs/adr/0128-0129)
 - courses/chg is Chaghatay (literary Turki), read and written only (no audio; the script facets are its alphabet track's). One
