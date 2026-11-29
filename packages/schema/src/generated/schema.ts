@@ -5843,7 +5843,7 @@ export interface Contrast {
   readonly note?: string;
 }
 /**
- * A form a token may stand in: its base lexeme's part of speech (any, where none is given) and feature values it has there, chosen on the token or its lexeme's own. Every feature named must have one of the values given (several, separated by commas: any of them). The perfect of a Hebrew verb: {feats: {Aspect: Perf, VerbForm: Fin}}; a feminine noun or adjective: {pos: [NOUN, ADJ], feats: {Gender: Fem}}.
+ * A form a token may stand in: its base lexeme's part of speech (any, where none is given) and feature values it has there, chosen on the token or its lexeme's own. Every feature named must have one of the values given (several, separated by commas: any of them). Every feature `lacks` names must have no value. The perfect of a Hebrew verb, not the wayyiqtol (perfective too, and past): {feats: {Aspect: Perf, VerbForm: Fin}, lacks: [Tense]}; a feminine noun or adjective: {pos: [NOUN, ADJ], feats: {Gender: Fem}}.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "FormCondition".
@@ -5854,6 +5854,12 @@ export interface FormCondition {
    */
   readonly pos?: readonly PartOfSpeech[];
   readonly feats?: UdFeatures1;
+  /**
+   * Features the form has no value for.
+   *
+   * @minItems 1
+   */
+  readonly lacks?: readonly string[];
 }
 /**
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema

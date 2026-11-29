@@ -168,9 +168,9 @@ no longer choose a verb's, an adjective's or a noun's values: they list the lexe
 realisation rules that added text by feature value are those lexemes' allomorphs. Every lexeme is REVIEW (JM's
 sections as above); every form, spelling, reading, pointing, context and clip is as it was.
 
-- **The verb forms** (lexicons/hbo/lexemes.yaml): the course tags the perfect Aspect=Perf and the imperfect Aspect=Imp,
-  but the wayyiqtol Tense=Past and the weqatal Tense=Fut with no aspect (Mood=Ind and VerbForm=Fin on all four), so
-  the conjugation is its own lexeme and the person affixes are shared: `qatal` (∅, beside the weqatal's vav) and
+- **The verb forms** (lexicons/hbo/lexemes.yaml): the course tagged the perfect Aspect=Perf and the imperfect
+  Aspect=Imp, but the wayyiqtol Tense=Past and the weqatal Tense=Fut with no aspect (Mood=Ind and VerbForm=Fin on all
+  four; for the aspect they carry since, see "The vavs' aspect" below), so the conjugation is its own lexeme and the person affixes are shared: `qatal` (∅, beside the weqatal's vav) and
   `weqatal` (וְ, JM § 43) before the perfect's endings; `yiqtol` (∅) and `wayyiqtol` (וַ, which rule:hbo-wayyiqtol's
   rewrites double after, JM § 47) with the prefixes. `jus` and `coh` are zeros whose tokens are stored whole (they
   name no person, below); `impv` (∅, the imperfect's stem with no prefix, JM § 48), `inf`, `infabs`, `ptc` (all ∅)
@@ -194,9 +194,9 @@ sections as above); every form, spelling, reading, pointing, context and clip is
 - **What a word requires** (language.yaml `requires`): a verb a form, a noun a number, an adjective a gender and a
   number; a conjugation, the imperative and the participle require a person or a number. אֵין, יֵשׁ and לִקְרַאת never
   inflect (`requires: []`). The order is each lexeme's `on`: the conjugation onto a bare verb, the person after it
-  (the perfect's endings onto a word with Aspect=Perf or Tense=Fut); a prefix before the stem, the wayyiqtol's vav
-  onto a word with a person and no form yet; the endings onto a word with a person; the noun's number, then its
-  state. The clitics state their side (וְ, הַ, הֲ onto a complete word; בְּ, לְ, כְּ, מִן, שֶׁ before), and so do the
+  (the perfect's endings onto a word with Aspect=Perf and no tense, or Tense=Fut); a prefix before the stem, the
+  wayyiqtol's vav onto a word with a person and no form yet; the endings onto a word with a person; the noun's number,
+  then its state. The clitics state their side (וְ, הַ, הֲ onto a complete word; בְּ, לְ, כְּ, מִן, שֶׁ before), and so do the
   suffixed pronouns and the directional -â (after, onto a complete word).
 - **The tokens**: a converter asked core's `mergeFor` which lexemes bring each value set the tokens chose (419, all
   found) and rewrote 1,624 tokens: 209 wayyiqtol, 97 yiqtol, 82 qatal, 18 weqatal, 91 imperatives, 25 jussives, 10
@@ -216,6 +216,29 @@ sections as above); every form, spelling, reading, pointing, context and clip is
   form's `before` reads past the lexemes it covers; a whole stored form nothing is joined to is final; a word is in
   its citation cell by all its values; a lexeme whose forms are all chosen by their neighbours is chosen with them.
 
+### The vavs' aspect (2026-11-29)
+
+The owner: the wayyiqtol and the weqatal "should carry the aspect, if they convey it". They do: the wayyiqtol has the
+values of the perfect, a past and a single action, and the weqatal those of the imperfect, the future and what is
+repeated (JM § 117a, § 118, p. 367, § 119). So `wayyiqtol` brings Aspect=Perf with Tense=Past and `weqatal`
+Aspect=Imp with Tense=Fut; the qatal and yiqtol keep their aspect and no tense. Where the perfect's shape was named by
+its aspect, it is now named so that the wayyiqtol stays out:
+
+- the perfect's endings merge onto a word with Aspect=Perf and no tense (the qatal), or with Tense=Fut (the weqatal);
+- rule:hbo-dagesh-lene (שָׁמַרְתָּ, וְשָׁמַרְתָּ) is the perfect's, in a token that writes `qatal` or `weqatal` (a rewrite's
+  `with`), where it was Aspect=Perf;
+- the profile's contrast sets keep their reach by a form condition's new `lacks` (a feature the form has no value
+  for): the perfect's person endings on Aspect=Perf with no tense, or Tense=Fut; the imperfect's endings on Aspect=Imp
+  with no tense, Tense=Past or Mood=Imp. conformance/grade.json pins both (ויאמרת for ויאמר, והשמיעי for והשמיע: still
+  typos);
+- the wayyiqtol's and weqatal's form names, their stored forms and two story distractors name the aspect too (each
+  name is then more specific than the qatal's or yiqtol's, and wins: every verb cell the bundle ships has its own).
+
+The perfective is now first chosen in u01's god-said (וַיְהִי־אוֹר, put before וַיֹּאמֶר אֱלֹהִים so that the
+wayyiqtol's two values come in one sentence and "say" in the next); god-called no longer introduces it. The token
+check is as it was (2,452: 1,543 given exactly, 909 by a pinned or listed form, 70 of them by a free variant, none
+unaccounted).
+
 ### Still choosing values (REVIEW)
 
 - The pronouns and demonstratives (אַתְּ, הֵם, זֹאת, אֵלֶּה: 33 tokens) choose their gender and number, as apc's do.
@@ -225,8 +248,8 @@ sections as above); every form, spelling, reading, pointing, context and clip is
 
 ## For the owner
 
-- The merge: the conjugation as a lexeme of its own beside shared person affixes (the course's tags give the wayyiqtol
-  and weqatal no aspect); `qatal` and `yiqtol` as zeros beside the vavs; `pl`, `du`, `cons` with no form of their own.
+- The merge: the conjugation as a lexeme of its own beside shared person affixes (the wayyiqtol perfective and past,
+  the weqatal imperfective and future, 2026-11-29); `qatal` and `yiqtol` as zeros beside the vavs; `pl`, `du`, `cons` with no form of their own.
 - Every rule above, and the notation's two decisions: the shewa is one sign; a word's first begadkefat is written
   without its dagesh, the spelling's to add.
 - Whether pausal forms written otherwise should be labelled `context: pause` (a pause rule could then replace

@@ -1028,12 +1028,14 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   the bare imperative `2sg.imp`, the infinitive `inf`; نیست is neg + budan (its listed form covers neg), هست budan +
   `long`; داشتن stores `Aspect: Imp` (no mi- or be-: Yousef p. 210). The ezafe and the possessives are words of their
   own (no `on`). A new fa verb token lists its tense's zero.
-- hbo merges (2026-11-29, docs/rules/hbo.md): the conjugation is a lexeme of its own (the course's wayyiqtol and
-  weqatal have no aspect): `qatal` ∅ or the weqatal's וְ before the perfect's endings (`perf-1cs` … `perf-3cp`),
+- hbo merges (2026-11-29, docs/rules/hbo.md): the conjugation is a lexeme of its own (the wayyiqtol perfective and
+  past, the weqatal imperfective and future: JM § 117-119): `qatal` ∅ or the weqatal's וְ before the perfect's endings (`perf-1cs` … `perf-3cp`),
   `yiqtol` ∅ or the wayyiqtol's וַ with the prefixes (`impf-1cs`, `impf-1cp`, `impf-2`, `impf-3`, `impf-3fs`) and the
   endings the imperfect and the imperative share (`fs.verb`, `mp.verb`, `fp.verb`, `ms.verb` ∅); `impv`, `inf`, `ptc`,
   `pass` zeros; agreement `fs`, `mp`, `fp`, `ms`; a noun's `sg` ∅, and `pl`, `du`, `cons` with no form of their own
-  (the noun stores them). The stems name the values they hold of (wayy Tense=Past, impv Mood=Imp). `jus`, `coh`
+  (the noun stores them). The stems name the values they hold of (wayy Tense=Past, impv Mood=Imp). The perfect's
+  shape is named apart from the wayyiqtol's: its endings and dagesh lene onto Aspect=Perf with no tense or Tense=Fut
+  (`lacks`, rewrites' `with`), the profile's contrasts by a form condition's `lacks`. `jus`, `coh`
   stand for whole stored forms (no person named); pronouns and demonstratives still choose values (REVIEW).
 - bar merges (2026-11-29, docs/rules/bar.md): its realisation rules are affixes' allomorphs now. A verb's tense or mood
   is a zero (`pres`; `past` and `sub` only after their classes' verbs) and the person an ending (`1sg` … `3pl`; 3sg ∅

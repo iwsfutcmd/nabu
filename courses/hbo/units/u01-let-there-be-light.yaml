@@ -9,9 +9,9 @@ cefr: A1
 nodes:
 - {id: hbo.u01.light, kind: lesson, introduces: ['lexeme:or', 'lexeme:hoshekh', 'lexeme:we', 'lexeme:yom', 'lexeme:layla']}
 - {id: hbo.u01.the-day, kind: lesson, introduces: ['lexeme:ha', 'lexeme:tov', 'rule:nominal', 'lexeme:erev', 'lexeme:boqer']}
-- {id: hbo.u01.god-said, kind: lesson, introduces: ['lexeme:elohim', 'lexeme:amar', 'feature:Tense=Past', 'lexeme:hayah', 'feature:Mood=Jus']}
+- {id: hbo.u01.god-said, kind: lesson, introduces: ['lexeme:elohim', 'lexeme:hayah', 'feature:Mood=Jus', 'feature:Tense=Past', 'feature:Aspect=Perf', 'lexeme:amar']}
 - {id: hbo.u01.god-saw, kind: lesson, introduces: ['lexeme:raah', 'lexeme:et', 'lexeme:ki']}
-- {id: hbo.u01.god-called, kind: lesson, introduces: ['lexeme:qara', 'lexeme:le', 'feature:Aspect=Perf', 'lexeme:ehad', 'lexeme:beyn', 'lexeme:badal']}
+- {id: hbo.u01.god-called, kind: lesson, introduces: ['lexeme:qara', 'lexeme:le', 'lexeme:ehad', 'lexeme:beyn', 'lexeme:badal']}
 - {id: hbo.u01.story, kind: story}
 sentences:
 - id: s.01.1
@@ -171,15 +171,6 @@ sentences:
       reverse: (אלהים|אלוהים)
   translations:
     en: God
-- id: s.01.16
-  node: hbo.u01.god-said
-  forms:
-    hbo-Hebr/tiberian:
-      text: וַיֹּאמֶר אֱלֹהִים׃
-      tokens: [{surface: וַיֹּאמֶר, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: amar, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyṓʾmer}}, {surface: אֱלֹהִים, lexemes: [{lexeme: elohim, base: true}, {lexeme: sg}], readings: {tiberian: ʾĕlōhîm}}]
-      reverse: ויאמר אלהים
-  translations:
-    en: '[(And|Then)] God said.'
 - id: s.01.17
   node: hbo.u01.god-said
   forms:
@@ -211,6 +202,15 @@ sentences:
       reverse: ויהי אור
   translations:
     en: '[(And|Then|So)] there was light.'
+- id: s.01.16
+  node: hbo.u01.god-said
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיֹּאמֶר אֱלֹהִים׃
+      tokens: [{surface: וַיֹּאמֶר, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: amar, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyṓʾmer}}, {surface: אֱלֹהִים, lexemes: [{lexeme: elohim, base: true}, {lexeme: sg}], readings: {tiberian: ʾĕlōhîm}}]
+      reverse: ויאמר אלהים
+  translations:
+    en: '[(And|Then)] God said.'
 - id: s.01.20
   node: hbo.u01.god-said
   forms:

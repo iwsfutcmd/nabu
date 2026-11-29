@@ -54,7 +54,7 @@ defaults:
 - {id: gender-none, when: {pos: NOUN}, gives: {Gender: Masc}}
 - {id: gender-none-name, when: {pos: PROPN}, gives: {Gender: Masc}}
 labels:
-- {feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, gloss: {en: 'and he did: the narrative past (wayyiqtol), he or it'}, was: 'form:wayyiqtol-3ms'}
+- {feats: {Aspect: Perf, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, gloss: {en: 'and he did: the narrative past (wayyiqtol), he or it'}, was: 'form:wayyiqtol-3ms'}
 - {feats: {Aspect: Imp, Mood: Jus, VerbForm: Fin}, gloss: {en: 'let him (it) do: the jussive; with אַל, ''do not …!'''}, was: 'form:juss'}
 - {feats: {Aspect: Perf, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', VerbForm: Fin}, gloss: {en: 'he did: the perfect (qatal), he or it'}, was: 'form:qatal-3ms'}
 - {feats: {Aspect: Perf, Gender: Fem, Mood: Ind, Number: Sing, Person: '3', VerbForm: Fin}, gloss: {en: 'she did: the perfect (qatal), she or it (f.)'}, was: 'form:qatal-3fs'}
@@ -65,15 +65,15 @@ labels:
 - {feats: {Gender: Masc, Number: Plur}, gloss: {en: 'plural, masculine (-îm, some -ôṯ: גּוֹרָלוֹת ''lots''); also nouns always plural (שָׁמַיִם ''heaven'', מַיִם ''water'')'}, was: 'form:pl'}
 - {feats: {Number: Plur}, pos: DET, gloss: {en: 'plural, masculine (-îm, some -ôṯ: גּוֹרָלוֹת ''lots''); also nouns always plural (שָׁמַיִם ''heaven'', מַיִם ''water'')'}, was: 'form:pl'}
 - {feats: {Definite: Cons, Gender: Fem, Number: Sing}, gloss: {en: 'feminine construct: ''X of …'', the noun bound to the next (רוּחַ אֱלֹהִים ''the spirit of God''; -â becomes -aṯ: אַדְמַת ''the ground of'')'}, was: 'form:f-cstr'}
-- {feats: {Gender: Masc, Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}, gloss: {en: 'and they did: the narrative past, they'}, was: 'form:wayyiqtol-3mp'}
+- {feats: {Aspect: Perf, Gender: Masc, Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}, gloss: {en: 'and they did: the narrative past, they'}, was: 'form:wayyiqtol-3mp'}
 - {feats: {Aspect: Perf, Mood: Ind, Number: Sing, Person: '1', VerbForm: Fin}, gloss: {en: 'I did: the perfect (qatal), I (-tî)'}, was: 'form:qatal-1cs'}
 - {feats: {Gender: Masc, Number: Sing, VerbForm: Part}, gloss: {en: 'participle, masculine singular: he/it is doing; one who does (of a verb of state, its adjective: יָרֵא ''afraid'')'}, was: 'form:ptc-ms'}
-- {feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}, gloss: {en: 'and I did: the narrative past, I'}, was: 'form:wayyiqtol-1cs'}
+- {feats: {Aspect: Perf, Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}, gloss: {en: 'and I did: the narrative past, I'}, was: 'form:wayyiqtol-1cs'}
 - {feats: {Definite: Cons, Gender: Masc, Number: Sing}, gloss: {en: 'construct state: ''X of …'', the noun bound to the next (בְּתוֹךְ הַגָּן ''in the middle of the garden''; דְּבַר יְהוָה ''the word of the LORD'')'}, was: 'form:cstr'}
 - {feats: {Aspect: Perf, Gender: Masc, Mood: Ind, Number: Sing, Person: '2', VerbForm: Fin}, gloss: {en: 'you did: the perfect (qatal), you (to a man: -tā)'}, was: 'form:qatal-2ms'}
 - {feats: {VerbForm: Inf}, gloss: {en: 'infinitive (construct): to do; doing (לֶאֱכֹל ''to eat'')'}, was: 'form:inf'}
 - {feats: {Aspect: Perf, Gender: Fem, Mood: Ind, Number: Sing, Person: '2', VerbForm: Fin}, gloss: {en: 'you did: the perfect (qatal), you (to a woman: -t)'}, was: 'form:qatal-2fs'}
-- {feats: {Gender: Fem, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, gloss: {en: 'and she did: the narrative past, she or it (f.)'}, was: 'form:wayyiqtol-3fs'}
+- {feats: {Aspect: Perf, Gender: Fem, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, gloss: {en: 'and she did: the narrative past, she or it (f.)'}, was: 'form:wayyiqtol-3fs'}
 - {feats: {Gender: Masc, Number: Plur, VerbForm: Part}, gloss: {en: 'participle, masculine plural: they are doing; ones who do'}, was: 'form:ptc-mp'}
 - {feats: {Gender: Masc, Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, gloss: {en: 'imperative, to a man: do!'}, was: 'form:impv-ms'}
 - {feats: {Gender: Fem, Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, gloss: {en: 'imperative, to a woman: do!'}, was: 'form:impv-fs'}
@@ -90,11 +90,11 @@ labels:
 - {feats: {VerbForm: InfAbs}, gloss: {en: 'the infinitive absolute: in laws, ''you shall …'' (כַּבֵּד ''honour''); before its own verb, ''surely'''}, was: 'form:inf-abs'}
 - {feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Plur, Person: '3', VerbForm: Fin}, gloss: {en: 'they will do: the imperfect (yiqtol), they'}, was: 'form:yiqtol-3mp'}
 - {feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Plur, Person: '2', VerbForm: Fin}, gloss: {en: 'you will do: the imperfect (yiqtol), you (to several people)'}, was: 'form:yiqtol-2mp'}
-- {feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '2', Tense: Fut, VerbForm: Fin}, gloss: {en: 'and you shall do: the converted perfect (weqatal), you'}, was: 'form:weqatal-2ms'}
-- {feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Fut, VerbForm: Fin}, gloss: {en: 'and they shall: the converted perfect (weqatal), they'}, was: 'form:weqatal-3cp'}
-- {feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Fut, VerbForm: Fin}, gloss: {en: 'and he shall; and it will be: the converted perfect (weqatal), he or it'}, was: 'form:weqatal-3ms'}
+- {feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Sing, Person: '2', Tense: Fut, VerbForm: Fin}, gloss: {en: 'and you shall do: the converted perfect (weqatal), you'}, was: 'form:weqatal-2ms'}
+- {feats: {Aspect: Imp, Mood: Ind, Number: Plur, Person: '3', Tense: Fut, VerbForm: Fin}, gloss: {en: 'and they shall: the converted perfect (weqatal), they'}, was: 'form:weqatal-3cp'}
+- {feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Fut, VerbForm: Fin}, gloss: {en: 'and he shall; and it will be: the converted perfect (weqatal), he or it'}, was: 'form:weqatal-3ms'}
 - {feats: {Definite: Cons, Gender: Fem, Number: Plur}, gloss: {en: 'feminine plural construct (-ôṯ): ''the …s of'' (מַעַרְכוֹת יִשְׂרָאֵל ''the ranks of Israel'')'}, was: 'form:f-pl-cstr'}
-- {feats: {Gender: Fem, Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}, gloss: {en: 'and they (f.) did: the narrative past, they (women)'}, was: 'form:wayyiqtol-3fp'}
+- {feats: {Aspect: Perf, Gender: Fem, Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}, gloss: {en: 'and they (f.) did: the narrative past, they (women)'}, was: 'form:wayyiqtol-3fp'}
 - {feats: {Gender: Fem, Number: Sing, VerbForm: Part, Voice: Pass}, gloss: {en: 'passive participle, feminine singular: done, -ed, of a woman (בְּרוּכָה ''blessed'')'}, was: 'form:ptc-pass-fs'}
 - {feats: {Definite: Cons}, gloss: {en: 'construct state: ''X of …'', the noun bound to the next (בְּתוֹךְ הַגָּן ''in the middle of the garden''; דְּבַר יְהוָה ''the word of the LORD'')'}, was: 'form:cstr'}
 rules:
@@ -418,7 +418,8 @@ phonology:
 # in a verb only (a noun's form writes its own)
 - {id: 'rule:hbo-dagesh-lene', when: {pos: VERB}, find: "{BGD}*", after: [".{SHORT}{L}{SHVND}+", ".{SHORT}+{L}{SHVND}"], to: "{BGD}\u05BC"}
 # and inside a perfect's stem (הִבְדִּיל, נִקְבַּר, נֶחְבָּא); never in a qal imperative's, whose shewa stood for a vowel (שִׁכְבִי: JM § 8e)
-- {id: 'rule:hbo-dagesh-lene', when: {pos: VERB, feats: {Aspect: Perf}}, find: "{BGD}*", after: ".{SHORT}{L}{SHVND}", to: "{BGD}\u05BC"}
+- {id: 'rule:hbo-dagesh-lene', when: {pos: VERB, with: ['lexeme:qatal']}, find: "{BGD}*", after: ".{SHORT}{L}{SHVND}", to: "{BGD}\u05BC"}  # the perfect's (qatal, weqatal: not the wayyiqtol, perfective too)
+- {id: 'rule:hbo-dagesh-lene', when: {pos: VERB, with: ['lexeme:weqatal']}, find: "{BGD}*", after: ".{SHORT}{L}{SHVND}", to: "{BGD}\u05BC"}
 # A guttural before the 2fs -t takes a helping patah, the -t its shewa (יָדַעַתְּ: JM § 70)
 - {id: 'rule:hbo-guttural', branch: helping-vowel, when: {feats: {Person: '2', Gender: Fem, Number: Sing}}, find: "{GF}{SHV}+{T}*", at: end, to: "{GF}\u05B7+{T}\u05B0\u05BC"}
 # The energic nun of a stem before a suffix goes into the suffix's ך (JM § 61f: אַרְאֶךָּ, יְחֻנֶּךָּ)
