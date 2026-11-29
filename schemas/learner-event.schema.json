@@ -14,7 +14,8 @@
     { "$ref": "#/$defs/ProgressReset" },
     { "$ref": "#/$defs/SentenceReported" },
     { "$ref": "#/$defs/GoalSet" },
-    { "$ref": "#/$defs/StoryLineRead" }
+    { "$ref": "#/$defs/StoryLineRead" },
+    { "$ref": "#/$defs/TrackChosen" }
   ],
   "$defs": {
     "ExerciseRef": {
@@ -890,6 +891,52 @@
           "description": "Optional words from the learner. Personal data.",
           "type": "string",
           "maxLength": 1000
+        }
+      }
+    },
+    "TrackChosen": {
+      "title": "TrackChosen",
+      "description": "The learner chose a track of a course (ADR 0161): the course's path follows it from then on. Nothing else changes: memories, nodes done and mistakes stay. The latest by device time, then id, holds.",
+      "type": "object",
+      "required": ["id", "type", "schema", "device", "course", "track", "clientTime", "localDate", "tz"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "track_chosen" },
+        "id": {
+          "description": "UUIDv7, generated on the device. Uploads are idempotent on it.",
+          "$ref": "#/$defs/Uuid"
+        },
+        "schema": { "const": 2 },
+        "device": {
+          "description": "Random id of the device (installation) that recorded the event.",
+          "type": "string",
+          "minLength": 1
+        },
+        "user": {
+          "description": "Account id, once the learner has one. Absent for events recorded without an account.",
+          "type": "string",
+          "minLength": 1
+        },
+        "course": { "type": "string", "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*$" },
+        "track": {
+          "description": "The track's id; `main` is the course's main track.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*$"
+        },
+        "clientTime": {
+          "description": "Device clock at the event, ISO 8601 with offset.",
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "localDate": {
+          "description": "The learner's local date at the event.",
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "tz": {
+          "description": "IANA time zone of the device.",
+          "type": "string",
+          "minLength": 1
         }
       }
     },

@@ -708,6 +708,22 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   a form with no letter is `script.no-letter` (ADR 0124). A word no sentence spells needs its lexicon entry's
   `readings` (`script.missing-reading`): an entry may give the reading of a spelling no token spells (ADR 0133).
 
+## Tracks notes (see docs/adr/0161)
+- A course may have other paths through it (`tracks:` in course.yaml: id, `kind`, `names`, its own `units`); `units`
+  is the main track (`main`). Every unit is on one track; tracks share the lexicon, profiles, voices, audio and the
+  learner's state (memories keyed by part and skill), never units, nodes or sentences. Ids are unique across the course.
+- The compiler numbers places track after track (`Taught.track_of`); "taught by then", i+1, `introduced-late`,
+  `story.ahead` and story distractor pools look only at the item's own track (`Taught.introduced_at`). Bundles (format 7)
+  carry the manifest's `tracks` and a unit's `track` and `phase`.
+- Core reads a course on a track through `onTrack(course, track)` (@nabu/core/lesson): its units are the track's (after
+  the main track's script nodes); every order-reading function then reads the track. Pass the view, never a track id;
+  web: `onLearnersTrack(loaded, state.track)` (apps/web/src/track.ts) for the course page, sessions, Home and words.
+- The choice is a `track_chosen` event (no session, no bundle: test `"session" in e`, never `type !== "goal_set"`); the
+  fold keeps `state.track`, which a reset keeps. Switching undoes nothing.
+- Closed classes are language.yaml's `closed` (`pos`, `also`, `except`; heads always): `Language.is_closed`. A
+  `kind: closed-first` track's units before its first `phase: vocabulary` unit are its closed phase: `track.closed-late`,
+  `track.closed-untaught`, `track.open-lexeme` (the open hosts, for a reviewer). fa is the first (ADR 0161, 8).
+
 ## Chaghatay notes (see docs/adr/0128-0129)
 - courses/chg is Chaghatay (literary Turki), read and written only (no audio; the script facets are its alphabet track's). One
   orthography, chg-Arab/standard, set in Nastaliq (Noto Nastaliq Urdu). Every word token pins `readings: {schluessel:

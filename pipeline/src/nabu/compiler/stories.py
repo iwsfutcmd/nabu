@@ -147,6 +147,8 @@ class _Compiler:
         self.attested: dict[str, list[Attested]] = {}
         self.pending: list[_Pending] = []
         self.unit = 0
+        # Each unit's track (ADR 0161): options come from the gap's own track.
+        self.track_of_unit = [unit.track for unit in units]
         for ui, unit in enumerate(units):
             for si, sentence in enumerate(unit.source.sentences):
                 if sentence.id.startswith("drill."):
@@ -300,7 +302,6 @@ class _Compiler:
         parts: list[str] = []
         for tagged in forms.values():
             self.parts_of(self.ctx, self.taught, position, tagged["tokens"], parts)
-        introduced = self.taught.introduced
         for part in parts:
             if "|" in part:
                 continue  # a lexeme's own part is taught with its lexeme
@@ -311,14 +312,14 @@ class _Compiler:
                     doc,
                     at,
                 )
-            elif part not in introduced:
+            elif (introduced := self.taught.introduced_at(part, position)) is None:
                 self.report(
                     "curriculum.never-introduced",
-                    f"{story.id} uses {part}, which no node introduces",
+                    f"{story.id} uses {part}, which no node of its track introduces",
                     doc,
                     at,
                 )
-            elif introduced[part] > position:
+            elif introduced > position:
                 self.report(
                     "story.ahead",
                     f"{story.id} (node {story.node}) uses {part} before the node that introduces "
@@ -434,7 +435,12 @@ class _Compiler:
             )
 
         def pool(orth: str) -> list[Attested]:
-            return [a for a in self.attested.get(orth, []) if a.unit <= p.unit and a.item != p.item]
+            track = self.track_of_unit[p.unit]
+            return [
+                a
+                for a in self.attested.get(orth, [])
+                if a.unit <= p.unit and self.track_of_unit[a.unit] == track and a.item != p.item
+            ]
 
         def unlike(orth: str) -> Callable[[Attested], bool]:
             """Whether a token's capital differs from the gap's: case must not mark the answer."""

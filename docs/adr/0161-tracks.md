@@ -1,6 +1,6 @@
 # 0161. Tracks: a second path of one course, and a closed-classes-first track (fa first)
 
-- Status: Proposed
+- Status: Accepted (2026-11-29, the owner: "Accepted, go ahead and build the engine"); the engine built the same day
 - Date: 2026-11-29
 - Amends: [0050](0050-ten-unit-courses.md) (distractors from the item's unit or an earlier one: of its track),
   [0077](0077-adaptive-placement.md) (a block per unit: per unit of the learner's track),
@@ -71,23 +71,27 @@ is known on both.
    `BUNDLE_FORMAT` and `FORMAT_VERSION` go to 7; a course without `tracks` changes only in that number.
 4. **Core reads a course on a track as a view.** `onTrack(course, track): CourseView` returns only that track's units,
    in its order. Every function that reads the order (the list in Context) then reads it right without change, and
-   none takes a track id of its own. The planner's request names the track, and `plan` plans on its view; placement,
-   `continueOf`, the session end's names ("Unit 3, lesson 2" numbers the track's units), the word list's order and the
-   Data page follow it. The view is made where the course is loaded for a session or a page: code handed the whole
-   course would mix tracks. The script row (ADR 0088) is one row beside every track.
+   none takes a track id of its own: the caller passes the view, and `plan` plans on it. Placement, `continueOf`, the
+   session end's names ("Unit 3, lesson 2" numbers the track's units) and the word list's order follow it; the debug
+   pages (Data, rules explorer, sentence list, audio check) show the whole course. The view is made where the course is
+   loaded for a session or a page (web: `onLearnersTrack`, apps/web/src/track.ts): code handed the main track's course
+   reads the main track. The script row (ADR 0088) is one row beside every track: a track's view begins with the main
+   track's script nodes, in units of their own, and a track's own units have none (`track.script-node`).
 5. **The learner chooses the track, and the choice is logged.** A `track_chosen` event (`{course, track}`, the main
-   track's id being `main`) is the learner's. The fold keeps each course's latest (`state.tracks`), so a choice syncs
+   track's id being `main`) is the learner's. The fold keeps the latest (`state.track`; a state is one course's), so a choice syncs
    and a replay agrees. A switch changes nothing else: every memory stays, and so do the nodes done, which are the other
    track's. The new track's path starts at its first unit, and placement is offered on it as on any path that is not
    done (ADR 0077). Since the memories carry over, a learner who knows the words places quickly. The course page offers
    the choice, and says what each track does before the learner picks; a course with no `tracks` shows none.
 6. **Closed classes are language data.** language.yaml states `closed: {pos: […], also: [lexeme ids], except: [lexeme
-   ids]}`. Every bound lexeme (`realises`) is closed. Core's `isClosed(lexicon, lexeme)` and the compiler's twin read
-   it; no list of parts of speech is kept in code. For fa (REVIEW):
+   ids]}`. Every value or function head (`realises`, `head`) is closed. The compiler reads it (`Language.is_closed`);
+   bundles do not carry it, since no device needs it yet. No list of parts of speech is kept in code. For fa (REVIEW):
    - `pos`: ADP, AUX, CCONJ, DET, NUM, PART, PRON, SCONJ, every numeral and the ordinals;
    - `also`: داشتن, خواستن, توانستن, بایَد; the light verbs کردن, شدن, دادن, زدن, گرفتن; and the pronominal adverbs
      کجا, اینجا, آنجا, چطور, کِی, چرا, حالا.
-7. **A `kind: closed-first` track is checked as one.**
+7. **A `kind: closed-first` track is checked as one.** (A `phase` on a unit of no closed-first track, or a closed-first
+   track that begins with its vocabulary phase, is `track.phase`; a closed-first track in a language with no `closed`
+   is `track.no-closed-classes`.)
    - `track.closed-late` (error): a closed lexeme first introduced on the track after its closed phase. The closed phase
      is the units before the first one marked `phase: vocabulary`.
    - `track.open-lexeme` (info, one per lexeme): an open lexeme introduced in the closed phase. The open budget is a list

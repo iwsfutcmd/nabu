@@ -58,6 +58,7 @@ const emptyLearnerState = (): LearnerState => ({
   recent: [],
   letters: {},
   seen: {},
+  track: "main",
 });
 
 const scheduler: FSRS = fsrs(generatorParameters({ request_retention: DESIRED_RETENTION, enable_fuzz: false }));
@@ -113,6 +114,7 @@ interface Draft {
   recent: boolean[];
   letters: Record<string, { missed: number; last: string }>;
   seen: Record<string, Record<string, string>>;
+  track: string;
 }
 
 const draftOf = (s: LearnerState): Draft => structuredClone(s) as Draft;
@@ -257,6 +259,9 @@ const applyOne = (d: Draft, e: LearnerEvent): void => {
     case "progress_reset":
       startOver(d);
       return;
+    case "track_chosen":
+      d.track = e.track;
+      return;
     case "exercise_presented":
     case "story_line_read":
       see(d, e);
@@ -288,6 +293,7 @@ const FOLDS: Readonly<Record<LearnerEvent["type"], boolean>> = {
   outcome_revised: false,
   goal_set: false,
   story_line_read: true,
+  track_chosen: true,
 };
 
 /** `applyEvents` before ADR 0119. */

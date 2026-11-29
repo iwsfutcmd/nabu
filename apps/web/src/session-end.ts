@@ -175,7 +175,7 @@ export const useSessionEnd = ({ store, config, course, session, ended, state, ga
   useEffect(() => {
     if (!ended || session === undefined || config === null) return;
     let live = true;
-    const others = (e: LearnerEvent): boolean => e.type === "goal_set" || e.session !== session;
+    const others = (e: LearnerEvent): boolean => !("session" in e) || e.session !== session;
     void Promise.all([store.eventsOf(course.id), gameOf(store, config, new Date(), others)]).then(([events, gameBefore]) => {
       if (live) setBefore({ state: replay(events.filter(others)), game: gameBefore });
     });

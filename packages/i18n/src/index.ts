@@ -17,7 +17,7 @@ export { parseDigits } from "./digits.ts";
 export { keyboardLanguages } from "./keyboard.ts";
 export { fontStackFor, uiFontStack, type FontStack } from "./fonts.ts";
 export { cldrLocaleId, formatTag, maximize, parentChain, parentOf, parseTag, sameLocale, scriptOf, type ParsedTag } from "./locale.ts";
-export { courseBlurb, courseName, orthographyHint, orthographyName, schemeName, toneName, type Named, type SchemeNamesByLanguage } from "./names.ts";
+export { courseBlurb, courseName, orthographyHint, orthographyName, schemeName, toneName, trackBlurb, trackName, type Named, type SchemeNamesByLanguage } from "./names.ts";
 export { negotiateLocale, parseAcceptLanguage, type Negotiated, type NegotiationInput } from "./negotiate.ts";
 export { pseudoLocalizeMessage, pseudoLocalizeText, type PseudoLocale } from "./pseudo.ts";
 export { directionOf, engineDirectionOf, italicAllowed, scriptInfo, type Direction, type ScriptInfo, type VerticalMode } from "./script.ts";

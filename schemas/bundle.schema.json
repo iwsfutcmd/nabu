@@ -7,7 +7,7 @@
   "required": ["formatVersion", "id", "course", "target", "orthographies", "support", "lexicon", "versions", "files", "credits", "units", "licenses", "provenance"],
   "additionalProperties": false,
   "properties": {
-    "formatVersion": { "description": "6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.", "const": 6 },
+    "formatVersion": { "description": "7: 6 with the course's tracks (ADR 0161: the manifest's `tracks`, a unit's `track` and `phase`). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.", "const": 7 },
     "id": { "description": "sha256 of the manifest without this field.", "type": "string", "pattern": "^[0-9a-f]{64}$" },
     "course": { "type": "string" },
     "target": { "$ref": "common.schema.json#/$defs/ScriptedLangTag" },
@@ -70,9 +70,14 @@
       "additionalProperties": { "type": "string", "minLength": 1 }
     },
     "units": {
-      "description": "The units in path order. Each is a download unit for offline use (gameplan §16 Phase 10): its JSON is part of the course, which every device keeps, and `assets` are the media (audio and images) its items use, downloaded per unit.",
+      "description": "Every track's units, the main track's first, each track's in its path order (ADR 0161: a unit's `track`). Each is a download unit for offline use (gameplan §16 Phase 10): its JSON is part of the course, which every device keeps, and `assets` are the media (audio and images) its items use, downloaded per unit.",
       "type": "array",
       "items": { "$ref": "#/$defs/BundleManifestUnit" }
+    },
+    "tracks": {
+      "description": "The course's other tracks (ADR 0161), in the course source's order; absent where it has none. The main track (`main`) is the units with no `track`.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/BundleTrack" }
     },
     "licenses": { "description": "SPDX expression → number of content items.", "type": "object", "additionalProperties": { "type": "integer" } },
     "provenance": { "description": "Counts by status and author kind.", "type": "object", "additionalProperties": { "type": "integer" } },
@@ -304,6 +309,8 @@
       "properties": {
         "id": { "type": "string" },
         "cefr": { "type": "string" },
+        "track": { "description": "The track the unit is on (ADR 0161); absent: the main track.", "type": "string" },
+        "phase": { "$ref": "common.schema.json#/$defs/UnitPhase" },
         "title": { "type": "object", "additionalProperties": { "$ref": "tagged-text.schema.json" } },
         "graphemes": { "type": "array", "items": { "$ref": "#/$defs/BundleGrapheme" } },
         "nodes": { "type": "array", "items": { "$ref": "#/$defs/BundleNode" } },
@@ -530,6 +537,19 @@
       "type": "string",
       "pattern": "^[0-9a-f]{8}$"
     },
+    "BundleTrack": {
+      "title": "BundleTrack",
+      "description": "A track (ADR 0161): its id, kind and names, and its units' ids in path order.",
+      "type": "object",
+      "required": ["id", "kind", "names", "units"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "$ref": "common.schema.json#/$defs/TrackKind" },
+        "names": { "$ref": "common.schema.json#/$defs/TrackNames" },
+        "units": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+      }
+    },
     "BundleManifestUnit": {
       "title": "BundleManifestUnit",
       "type": "object",
@@ -537,6 +557,7 @@
       "additionalProperties": false,
       "properties": {
         "id": { "type": "string" },
+        "track": { "description": "The track the unit is on (ADR 0161); absent: the main track.", "type": "string" },
         "file": { "type": "string" },
         "assets": {
           "description": "Paths of the media files (roles audio and image) the unit's items use, sorted. A file shared by units is listed in each.",

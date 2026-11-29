@@ -3,7 +3,7 @@
  * for one taught orthography and one support language. Assembling it is pure;
  * the shell fetches the files (gameplan §7.5 stage 9) and passes them in.
  */
-import type { BundleAudio, BundleAudioItem, BundleClip, BundleFile, BundleGrapheme, BundleLabel, BundleLexeme, BundleLexicon, BundleManifest, BundleRule, BundleSentence, BundleUnit, CourseNames, DataTable, Facet, KeyboardLayout, OrthographyProfile, PartId, PlacementPolicy, SchemeId, TaggedText, Token, UdFeatures } from "@nabu/schema";
+import type { BundleAudio, BundleAudioItem, BundleClip, BundleFile, BundleGrapheme, BundleLabel, BundleLexeme, BundleLexicon, BundleManifest, BundleRule, BundleSentence, BundleTrack, BundleUnit, CourseNames, DataTable, Facet, KeyboardLayout, OrthographyProfile, PartId, PlacementPolicy, SchemeId, TaggedText, Token, UdFeatures } from "@nabu/schema";
 import { keyboardDistance, type WordForm } from "../match/compare.ts";
 import { compileAcceptSet, grade, lexiconKey, type CompiledAcceptSet, type Grade, type LexemeForm } from "../match/grade.ts";
 import { compileProfile, type CompiledProfile } from "../profile/compile.ts";
@@ -19,7 +19,18 @@ export interface CourseView {
   readonly target?: string | undefined;
   /** What the app calls the course and its orthographies, by language (ADR 0109). */
   readonly names?: CourseNames | undefined;
+  /**
+   * The units of the track the view is on (ADR 0161), in its order: every function that reads the
+   * course's order reads this. On a track other than the main one, the main track's script row comes
+   * first, as units holding its script nodes alone (the row is one row beside every track).
+   */
   readonly units: readonly BundleUnit[];
+  /** The track the view is on (`onTrack`); undefined: the main track. */
+  readonly track?: string | undefined;
+  /** The course's other tracks (ADR 0161), where it has any. */
+  readonly tracks?: readonly BundleTrack[] | undefined;
+  /** Every unit of the course, every track's, the main track's first; undefined: `units` is all of them. */
+  readonly allUnits?: readonly BundleUnit[] | undefined;
   /**
    * The lexicon of the course's language, as far as the course uses it (ADR 0145): its lexemes in
    * one flat list, what the language calls its forms, and its rules. No entry names a unit: the
@@ -79,7 +90,8 @@ export interface CourseFiles {
 }
 
 /**
- * The bundle format this build reads (the manifest's `formatVersion`): 6, format 5 with the lexemes
+ * The bundle format this build reads (the manifest's `formatVersion`): 7, format 6 with the course's
+ * tracks (ADR 0161: the manifest's `tracks`, a unit's `track` and `phase`). 6 was format 5 with the lexemes
  * merged into each base (a token lexeme's `merged`) and making each cell (the lexicon's `merges`, a
  * lexeme's own where they differ: ADR 0159, a typed word read back as lexemes). 5 was format 4 with the
  * lexicon's `cells` and `principalParts` and each lexeme's `paradigm` and `regularised` (docs/rules-design.md,
@@ -90,7 +102,7 @@ export interface CourseFiles {
  * format is refused whole: one a device kept from before is fetched again, and one from a later
  * build asks for the app to be updated.
  */
-export const BUNDLE_FORMAT = 6;
+export const BUNDLE_FORMAT = 7;
 
 export type CourseError =
   | { readonly code: "format"; readonly version: unknown }
@@ -183,14 +195,16 @@ export const assembleCourse = (bundle: CourseFiles, orthography?: string): Resul
     profiles.set(raw.id, compiled.value);
   }
   const support = manifest.support[0] as string;
-  const units = manifest.units.map((u) => files.get(u.file) as BundleUnit);
+  const allUnits = manifest.units.map((u) => files.get(u.file) as BundleUnit);
+  const units = allUnits.filter((u) => u.track === undefined);
   const lexicon = (read("lexicon")[0] as BundleLexicon | undefined) ?? { language: manifest.lexicon, lexemes: [] };
-  const audio = audioFor((read("audio-index")[0] as BundleAudio | undefined)?.items ?? {}, units, lexicon, chosen);
+  const audio = audioFor((read("audio-index")[0] as BundleAudio | undefined)?.items ?? {}, allUnits, lexicon, chosen);
   return ok({
     id: manifest.course,
     target: manifest.target,
     ...(manifest.names === undefined ? {} : { names: manifest.names }),
     units,
+    ...(manifest.tracks === undefined ? {} : { tracks: manifest.tracks, allUnits }),
     lexicon,
     orthography: chosen,
     support,
@@ -203,6 +217,39 @@ export const assembleCourse = (bundle: CourseFiles, orthography?: string): Resul
     ...(manifest.wordParts === true ? { wordParts: true as const } : {}),
     ...(manifest.registers === undefined ? {} : { registers: manifest.registers }),
   });
+};
+
+/** The main track's id (ADR 0161). */
+const MAIN = "main";
+
+const views = new WeakMap<CourseView, Map<string, CourseView>>();
+/** The course a view was made from: the course as assembled, on its main track. */
+const wholeOf = new WeakMap<CourseView, CourseView>();
+
+/**
+ * The course on a track (ADR 0161): its units are that track's, in its order, so every function that
+ * reads the order (the path, distractors, review, placement, the word list) reads the track's. A track
+ * the bundle does not have (a choice logged before a build dropped it) is the main track. The same
+ * view comes back for the same course and track, so what is cached per view is kept.
+ */
+export const onTrack = (course: CourseView, track: string): CourseView => {
+  if (track === (course.track ?? MAIN) || course.allUnits === undefined) return course;
+  const whole = wholeOf.get(course) ?? course;
+  let byTrack = views.get(whole);
+  if (byTrack === undefined) {
+    byTrack = new Map([[course.track ?? MAIN, whole]]);
+    views.set(whole, byTrack);
+  }
+  const known = byTrack.get(track);
+  if (known !== undefined) return known;
+  const all = course.allUnits;
+  const main = all.filter((u) => u.track === undefined);
+  const own = all.filter((u) => u.track === track);
+  const script = main.filter((u) => u.nodes.some((n) => n.kind === "script")).map((u) => ({ ...u, nodes: u.nodes.filter((n) => n.kind === "script"), sentences: [], stories: [], scenarios: [] }));
+  const view: CourseView = own.length === 0 || track === MAIN ? { ...course, track: undefined, units: main } : { ...course, track, units: [...script, ...own] };
+  byTrack.set(track, view);
+  wholeOf.set(view, whole);
+  return view;
 };
 
 export const profileOf = (course: CourseView, orthography: string): CompiledProfile => {

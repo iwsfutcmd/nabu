@@ -191,7 +191,7 @@ export const append = async (db: Db, user: string, batch: readonly LearnerEvent[
     type: e.type,
     schema: e.schema,
     course: e.type === "goal_set" ? "" : e.course,
-    bundle: e.type === "goal_set" ? "" : e.bundle,
+    bundle: "bundle" in e ? e.bundle : "",
     clientTime: new Date(e.clientTime),
     localDate: e.localDate,
     tz: e.tz,

@@ -76,7 +76,7 @@ export const eventFactory = (course: CourseView, bundle: string): EventFactory =
     schema: 2 as const,
     device: "test",
     course: course.id,
-    orthography: course.orthography as Exclude<LearnerEvent, { type: "goal_set" }>["orthography"],
+    orthography: course.orthography as Exclude<LearnerEvent, { type: "goal_set" | "track_chosen" }>["orthography"],
     support: course.supportKey,
     bundle,
     session,

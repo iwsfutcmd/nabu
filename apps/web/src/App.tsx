@@ -27,6 +27,7 @@ import {
   plannable,
   practicableMistakes,
   readingsShown,
+  MAIN_TRACK,
   replay,
   scriptPathOf,
   wordCounts,
@@ -44,7 +45,7 @@ import { correctablesOf, draftCount } from "@nabu/core/corrections";
 import { restrictMedia } from "@nabu/core/offline";
 import { wordIndexes } from "@nabu/core/text";
 import { prepareMeanings, storyAt, storyScript } from "@nabu/core/story";
-import { courseBlurb, courseName, directionOf, orthographyHint, orthographyName, type Named } from "@nabu/i18n";
+import { courseBlurb, courseName, directionOf, orthographyHint, orthographyName, trackBlurb, trackName, type Named } from "@nabu/i18n";
 import type { AnswerSubmitted, BundleNode, BundleUnit, LearnerEvent, SentenceReported, TaggedText } from "@nabu/schema";
 import { CorrectIcon, CourseUiProvider, ExpandIcon, LockIcon, T, useTranslator } from "@nabu/ui";
 import { fetchCourse, fetchCourseIndex, LessonPlayer, type CourseIndexEntry, type LoadedCourse, type NextStep } from "@nabu/ui/player";
@@ -86,7 +87,8 @@ import { closeOpen, keepOpen, reopen, type OpenSession } from "./open-session.ts
 import { mostQuestions, PlacementIntro, PlacementResult } from "./Placement.tsx";
 import { isNative } from "./platform.ts";
 import { LeaguePanel } from "./social.tsx";
-import { presentedIn, recorder, resetEvent, storyRecorder } from "./session.ts";
+import { presentedIn, recorder, resetEvent, storyRecorder, trackEvent } from "./session.ts";
+import { onLearnersTrack, trackOfNode } from "./track.ts";
 import { nextStepOf, practises, useSessionEnd } from "./session-end.ts";
 import { focusScreen, Loading, ScreenHeading, sessionName, titleOf, useScreen } from "./screen.tsx";
 import { StartOver } from "./StartOver.tsx";
@@ -632,6 +634,32 @@ const unitListId = (unit: string): string => `unit-lessons-${unit}`;
 const lettersListId = (unit: string): string => `letter-lessons-${unit}`;
 
 /**
+ * The choice of track (ADR 0161): the course's own path and each track it names, with what each does,
+ * before the learner picks. A choice is logged (track_chosen) and changes nothing done or learned.
+ */
+const TrackChoice = ({ course, chosen, onChoose }: { course: CourseView; chosen: string; onChoose: (track: string) => void }): JSX.Element => {
+  const t = useTranslator();
+  const tracks = [
+    { id: MAIN_TRACK, name: t.format("app.track.main"), blurb: t.format("app.track.main.blurb") },
+    ...(course.tracks ?? []).map((track) => ({ id: track.id, name: trackName(t, track.names) ?? track.id, blurb: trackBlurb(t, track.names) })),
+  ];
+  const current = tracks.some((track) => track.id === chosen) ? chosen : MAIN_TRACK;
+  return (
+    <fieldset className={styles.trackChoice} data-tracks="" data-track={current}>
+      <legend>{t.format("app.track.legend")}</legend>
+      {tracks.map((track) => (
+        <label key={track.id} className={styles.track} data-track-option={track.id}>
+          <input type="radio" name="track" value={track.id} checked={track.id === current} onChange={() => onChoose(track.id)} />
+          <span className={styles.trackName}>{track.name}</span>
+          {track.blurb !== undefined && <span className={styles.trackBlurb}>{track.blurb}</span>}
+        </label>
+      ))}
+      <p className={styles.paceLine}>{t.format("app.track.kept")}</p>
+    </fieldset>
+  );
+};
+
+/**
  * The course's path (§11.1): Continue, practice, XP, and the lessons in order, each done, open or
  * locked. Its other pages are linked near the top, finished units fold away, and on arrival the page
  * brings Continue's lesson into view (S2, through screen.tsx's `data-arrival`).
@@ -645,6 +673,7 @@ const CoursePath = ({
   speechTiers,
   game,
   onReset,
+  onTrack,
   reports,
 }: {
   loaded: LoadedCourse;
@@ -656,6 +685,8 @@ const CoursePath = ({
   /** The game state: XP comes from it alone, with the deployment's rules and quests (ADR 0107). */
   game: GameState | null;
   onReset: () => void;
+  /** The learner chose a track (ADR 0161). */
+  onTrack: (track: string) => void;
   /** The link to Your reports, beside the sentence list's (ADR 0115). */
   reports: JSX.Element;
 }): JSX.Element => {
@@ -787,6 +818,8 @@ const CoursePath = ({
       )}
       {off.listening !== undefined && <OffNotice modality="listening" why={off.listening} onChange={(why) => setOff({ ...off, listening: why })} />}
       {off.speaking !== undefined && <OffNotice modality="speaking" why={off.speaking} onChange={(why) => setOff({ ...off, speaking: why })} />}
+
+      {course.tracks !== undefined && course.tracks.length > 0 && <TrackChoice course={course} chosen={state.track} onChoose={onTrack} />}
 
       {/* Placement can be taken again (S5): it only ever adds lessons done, so it is offered until all are. */}
       {[...status.values()].some((s) => s !== "done") && (
@@ -1720,7 +1753,8 @@ export const App = (): JSX.Element => {
         ? undefined
         : {
             ...resumeAt,
-            course: loaded !== null && loaded.key === courseKey && "value" in loaded ? loaded.value.course : undefined,
+            // On the learner's track (ADR 0161), as the course page's Continue is.
+            course: loaded !== null && loaded.key === courseKey && "value" in loaded ? (log?.course === resumeAt.entry.id ? onLearnersTrack(loaded.value, log.state.track) : loaded.value).course : undefined,
             state: log?.course === resumeAt.entry.id ? log.state : undefined,
           };
     return <Home courses={index} store={store} sync={sync} game={game} gameConfig={gameConfig} version={version} online={online} onGoal={setGoal} studied={studied} leftOff={leftOff} />;
@@ -1755,13 +1789,25 @@ export const App = (): JSX.Element => {
   }
   if (route.tag === "course") {
     const offline: OfflineProps = { online, synced: account !== undefined };
-    const value = loaded.value;
+    // The path on the learner's track (ADR 0161).
+    const value = onLearnersTrack(loaded.value, log.state.track);
     const onReset = (): void => record(resetEvent(value.course, value.manifest.id, store.device));
     // The path's words and titles take the course's profiles (fonts, target text size), as its pages do.
     const reports = <ReportsLink loaded={value} store={store} version={version} href={href({ tag: "reports", course: value.course.id, orthography: value.course.orthography })} />;
     return (
       <CourseUiProvider course={value.course}>
-        <CoursePath loaded={value} state={log.state} persistent={store.persistent} ai={ai} offline={offline} speechTiers={speechTiers} game={game} onReset={onReset} reports={reports} />
+        <CoursePath
+          loaded={value}
+          state={log.state}
+          persistent={store.persistent}
+          ai={ai}
+          offline={offline}
+          speechTiers={speechTiers}
+          game={game}
+          onReset={onReset}
+          onTrack={(track) => record(trackEvent(value.course, track, store.device))}
+          reports={reports}
+        />
       </CourseUiProvider>
     );
   }
@@ -1835,7 +1881,7 @@ export const App = (): JSX.Element => {
     const { course } = loaded.value;
     return (
       <CourseUiProvider course={course}>
-        <WordsPage loaded={loaded.value} state={log.state} back={href({ tag: "course", course: course.id, orthography: course.orthography })} />
+        <WordsPage loaded={onLearnersTrack(loaded.value, log.state.track)} state={log.state} back={href({ tag: "course", course: course.id, orthography: course.orthography })} />
       </CourseUiProvider>
     );
   }
@@ -1856,7 +1902,11 @@ export const App = (): JSX.Element => {
       </CourseUiProvider>
     );
   }
-  const sessionCourse = playable ?? loaded.value;
+  // Sessions plan on the learner's track (ADR 0161): its lessons, and review and distractors from its units. A
+  // lesson or story of another track (a link, a reminder, a session left open before a switch) plans on its own.
+  const sessionNode = route.tag === "story" ? route.node : route.tag === "session" && route.request.mode === "lesson" ? route.request.node : undefined;
+  const sessionBase = playable ?? loaded.value;
+  const sessionCourse = onLearnersTrack(sessionBase, (sessionNode === undefined ? undefined : trackOfNode(sessionBase.course, sessionNode)) ?? log.state.track);
   if (route.tag === "roleplay") {
     const back = href({ tag: "course", course: route.course, orthography: route.orthography });
     return (

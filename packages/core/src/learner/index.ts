@@ -12,6 +12,7 @@ export {
   compareEvents,
   DESIRED_RETENTION,
   emptyLearnerState,
+  MAIN_TRACK,
   formsSeen,
   meanRetrievability,
   parseCardKey,

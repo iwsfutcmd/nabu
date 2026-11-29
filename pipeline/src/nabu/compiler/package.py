@@ -42,7 +42,7 @@ from nabu.schema.models import (
 #: place of `soundAlike` and `variants`, and each lexeme's `leftovers` (ADR 0148). 3: 2 with the
 #: token kind `lexical` (it was `word`). 2: lexemes where a bundle had KCs (ADR 0145). 1 defined
 #: credits once (ADR 0110).
-FORMAT_VERSION = 6
+FORMAT_VERSION = 7
 
 
 def canonical(data: Any) -> bytes:
@@ -82,6 +82,24 @@ def names_of(course: CourseSource) -> dict[str, Any]:
     }
     text = unicodedata.normalize("NFC", json.dumps(data, ensure_ascii=False))
     return cast(dict[str, Any], json.loads(text))
+
+
+def tracks_of(course: CourseSource, compiled: Compiled) -> list[dict[str, Any]]:
+    """The course's other tracks (ADR 0161) as the manifest carries them: each with the units it
+    ships, in its order. A track a release build leaves no unit of is not shipped."""
+    out: list[dict[str, Any]] = []
+    for track in course.tracks or []:
+        own = [u.id for u in compiled.units if u.track == track.id]
+        if not own:
+            continue
+        names = {
+            tag: n.model_dump(mode="json", exclude_none=True) for tag, n in track.names.items()
+        }
+        text = unicodedata.normalize("NFC", json.dumps(names, ensure_ascii=False))
+        out.append(
+            {"id": track.id, "kind": str(track.kind), "names": json.loads(text), "units": own}
+        )
+    return out
 
 
 def _shipped(profile: OrthographyProfile) -> dict[str, Any]:
@@ -230,7 +248,10 @@ def write_bundle(
     units: list[dict[str, Any]] = []
     for unit in compiled.units:
         rel = put("unit", unit.id, canonical(unit_json(unit)), course.license or "NOASSERTION")
-        units.append({"id": unit.id, "file": rel, "assets": unit_assets(unit, compiled)})
+        units.append(
+            {"id": unit.id, "file": rel, "assets": unit_assets(unit, compiled)}
+            | ({"track": unit.track} if unit.track is not None else {})
+        )
     put(
         "lexicon",
         "lexicon",
@@ -341,6 +362,8 @@ def write_bundle(
         "files": sorted(files, key=lambda f: f["path"]),
         "credits": dict(sorted(credit.texts.items())),
         "units": units,
+        # Only where the course has other tracks (ADR 0161).
+        **({"tracks": tracks} if (tracks := tracks_of(course, compiled)) else {}),
         "licenses": dict(sorted(compiled.licenses.items())),
         "provenance": dict(sorted(compiled.provenance.items())),
     }
