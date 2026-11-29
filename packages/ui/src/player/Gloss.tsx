@@ -48,7 +48,7 @@ export interface GlossEntryProps {
   readonly note?: ReactNode;
 }
 
-/** One meaning, in a GlossList: the entry's form, then what it means and how much of the word it covers. */
+/** One meaning, in a GlossList: the entry's form, then what it means, and whether it is a phrase the word is in. */
 export const GlossEntry = ({ gloss: g, ruby, marks, note }: GlossEntryProps): JSX.Element => {
   const t = useTranslator();
   return (
@@ -64,7 +64,8 @@ export const GlossEntry = ({ gloss: g, ruby, marks, note }: GlossEntryProps): JS
       </dt>
       <dd>
         {g.meaning !== undefined && <T text={g.meaning} />}
-        {g.span !== "whole" && <span className={styles.glossNote}>{t.format(g.span === "part" ? "story.gloss.part" : "story.gloss.phrase")}</span>}
+        {/* A part of the word needs no note: the dialog's heading is the word, its entries its parts. */}
+        {g.span === "phrase" && <span className={styles.glossNote}>{t.format("story.gloss.phrase")}</span>}
         {g.lemma !== undefined && (
           <span className={styles.glossNote} data-gloss-lemma="">
             {t.format("story.gloss.lemma")} <Headword text={g.lemma} parts={g.principalParts ?? []} ruby={ruby} marks={marks} />
