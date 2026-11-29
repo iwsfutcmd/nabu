@@ -624,8 +624,9 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   Sing}`; הֵם, אֵלֶּה plural. A new sentence's nouns need them; the agreement contrast (`forms: [{pos: [NOUN, …], feats:
   {Gender: Fem}}, …]`) reaches them.
 - Units read a Bible passage (the WLC, public domain) as their story; lessons teach its words. Verbs are lexemes by
-  stem (hithallekh beside halakh); prefixes and suffixes are lexemes the token writes (הַ ha in הַשָּׁמַיִם); verb forms
-  are feature values by conjugation and person (iPlusOne 2).
+  stem (hithallekh beside halakh); prefixes and suffixes are lexemes the token writes (הַ ha in הַשָּׁמַיִם); a verb's
+  form is the lexemes merged into it, the conjugation's and the person's, each taught where the course taught its
+  values (iPlusOne 2).
 - A sentence's `reverse` lists its own order, then the other order of subject and predicate where Biblical Hebrew has
   both and the English translation would be the same (ADR 0084): nominal and participle clauses, plain qatal/yiqtol,
   a distinct jussive. Never a subject before wayyiqtol or weqatal; not identity clauses (קין אחי), the blessing
@@ -742,8 +743,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   (docs/rules/chg.md).
 - chg merges (2026-11-28, docs/rules/chg.md): its suffixes say what they merge onto (`on`, `lacks` for the order: stem +
   plural + possessive + case, S 3.4), a noun, name or pronoun requires a case, a verb a form, a finite tense a person;
-  the unmarked cells are zeros a token lists with no surface (`nom`, `p3`, `imp.sg`), folded into the base's values
-  and never a part. The present's -dur is the verb's person (`p3.dur`); a predicate's person is the copula's, a word of
+  the unmarked cells are zeros a token lists with no surface (`nom`, `p3`, `imp.sg`), folded into the base's values;
+  each a part where it is heard (ADR 0159: Merging lexemes notes), never scheduled alone. The present's -dur is the verb's person (`p3.dur`); a predicate's person is the copula's, a word of
   its own (`dur`, `cop.1s` …, `cop.3pl` -durlar); -iŋizlar is `poss2pl`. A new chg token lists its zeros. Its labels
   (language.yaml) name every paradigm cell: a new cell needs one.
 - Schluessel's book is CC BY-NC-ND: take facts from it (letters, suffixes, spellings, glosses), never his example
@@ -824,7 +825,9 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   lesson/templates.ts) and a form's name from its label in language.yaml: never a list of forms, endings or genders in
   code.
 - The cards ask and credit forms only (`formsOf`: bound lexemes, and the feature values a named form chooses that the
-  sentence teaches; `askedParts`); a word the card shows is given. A word with no form gets no card. Never credit a part
+  sentence teaches; `askedParts`); a word the card shows is given. A word made by merging lexemes (ADR 0159) has those
+  for its form, never a form's name: its tiles are its heard merged lexemes (`partIdsOf`), it is asked only where its
+  sentence teaches every one, and the parts offered beside it are lexemes, a named one first. A word with no form gets no card. Never credit a part
   whose text the card shows, and never make a built word the card hands over (its own word typed as shown and accepted:
   fa's unwritten ezafe).
 - Other parts offered (`otherParts`): from the unit or earlier, at least one a form, never a form whose label overlaps
@@ -885,11 +888,13 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   (schemas/language.schema.json; a category is a UD tag). Letters are a unit's `graphemes`; a sentence names the rules
   it is an example of in `uses`. A token names the `lexeme` it writes and the `feats` chosen there, or its `lexemes`
   (each with `surface`, `base`, `feats`), with `n`, `head`, `rel` where agreement or government matters.
-- A lexeme, a rule or a letter is known by the facets' skills; a feature value by `read-off` (credited by a recognize or
-  listen card) and `choose` (a produce or speak card). A read-script or write-script card gives a feature value no
+- A lexeme, a rule or a letter is known by the facets' skills; a feature value, in a language that does not merge (es),
+  by `read-off` (credited by a recognize or listen card) and `choose` (a produce or speak card). In one that merges no
+  value is a part (ADR 0159, Merging lexemes notes). A read-script or write-script card gives a feature value no
   credit. A card key is "part|skill", a script skill's with its orthography (Phase 4 notes).
-- A node's `introduces` holds lexemes, feature values, rules and letters. A feature value is introduced by the first
-  node whose own sentences choose it on a token (a noun's own gender is no token's choice). The compiler lists a
+- A node's `introduces` holds lexemes, feature values (never in a language that merges: `curriculum.feature-value`),
+  rules and letters. A feature value is introduced by the first node whose own sentences choose it on a token (a
+  noun's own gender is no token's choice). The compiler lists a
   sentence's `parts`: its lexemes, the feature values its node has taught by then, its `uses`, a lexeme's own part where
   an agreeing token shows it (la mano). `iPlusOne` counts new lexemes, feature values and rules.
 - The lexicon is flat (the owner): one list a language, sorted by id. No entry names a unit; a unit's nodes point at it
@@ -913,7 +918,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   never a card, and nothing logged before 2026-11-22 counts. A lemma shown as the lexicon spells it is logged with no
   `feats` (the bundle does not say which cell a lemma is).
 - A token of letters is of kind `lexical` (beside `punct`, `space`, `number`, `symbol`); the UI writes it as
-  `data-kind`. A bundle's `formatVersion` is 7 (`BUNDLE_FORMAT` in core, `FORMAT_VERSION` in the compiler): raise both
+  `data-kind`. A bundle's `formatVersion` is 8 (`BUNDLE_FORMAT` in core, `FORMAT_VERSION` in the compiler): raise both
   when a bundle's shape or a token's changes, so a device refuses a cached bundle it cannot read and fetches the new
   one. A session kept part-way is tied to its bundle and starts afresh.
 - Tags, features and relations are Universal Dependencies' and a gloss's abbreviations the Leipzig Glossing Rules'
@@ -1077,8 +1082,19 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   carries the lexemes that differ (`AlignOp.lexemes`, from `LexemeForm.merged`), and feedback names them by gloss
   (core `lexemeSwaps`: -na: we in place of -t: I); a typed word in another form misses only those lexemes, and the
   values they bring that the typed ones do not (credit.ts `swappedValues`: shrebna for sherbo misses Person=3, never
-  the past). Not built yet: apc's affixes as parts in place of its feature values, a word that breaks an `on`
-  condition, cards from competitors.
+  the past).
+  Lexemes the only parts (format 8, 2026-11-29; the owner: "feature values shouldn't exist, except as a way to
+  indicate which lexeme can/need to merge with which other ones"): in every merging language a sentence's parts are its
+  lexemes and those merged into its bases, but a zero no one can hear there (`silent` on the base: the compiler's
+  `silent_zeros` has core make the word with the zero's values changed, and every word so made is its own: bar's case
+  on a noun). A merged lexeme is a part from the node that introduces it (before, it is how the word is written: sk's
+  genitive met in unit 2, taught in unit 10); one a sentence uses that no node introduces is never-introduced. i+1
+  counts no zero (it comes in beside what writes in its place), nor does the planner's (a zero counts as met). A zero is
+  marked in the bundle (`zero`): credited where a card shows it, never asked or due on its own (`skillsAsked`,
+  `askable`), no word-parts tile. Credit reads a token's heard merged lexemes (core `partIdsOf`, a blank's
+  `wordLexemesOf`); a card about a word's letters credits the lexemes it writes; the word list lists affixes met among
+  its rules and forms (`ruleEntries`, kind `lexeme`).
+  Not built yet: a word that breaks an `on` condition, cards from competitors (zeros asked beside them).
 - Modern Standard Arabic (lexicons/arb, profiles/arb-Arab.standard.yaml; docs/rules/arb.md) is written in the merge
   model from the start, verbs first, for the owner to check: no course uses it. It opens in the rules explorer from
   Home in debug mode (#/lexicon/arb/rules: core `lexiconCourse`, apps/web lexicon-source.ts serves a lexicon no course

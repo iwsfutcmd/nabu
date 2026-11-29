@@ -360,7 +360,9 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
   const reading = readingTradition(course, options.reading);
   const traditionCards = traditionKey(course, reading);
   const key = (part: string, skill: Skill): string => cardKey(part, skill, orthography, skill === "read-script" ? traditionCards : undefined);
-  const seen = seenParts(state);
+  // A zero (ADR 0159) counts as met: it comes in beside what writes in its place, which is what a
+  // sentence brings in (the compiler's i+1 counts no zero), and nothing schedules it alone.
+  const seen = new Set([...seenParts(state), ...course.lexicon.lexemes.filter((l) => l.zero === true).map((l) => l.id)]);
   // What is due and what words are asked, without the facets the learner turned off for good (D41).
   const facetsOff = options.facetsOff ?? NONE_OFF;
   const due = new Map(dueFacets(course, state, now, desired, facetsOff, reading).map((f) => [f.key, f.r]));

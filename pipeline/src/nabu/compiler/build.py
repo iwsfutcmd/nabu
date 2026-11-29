@@ -39,7 +39,7 @@ from nabu.corecli import CoreCli
 from nabu.drills.rbnf import icu_version, spellout, transform
 from nabu.items import Content
 from nabu.lexicon import LEXEME
-from nabu.paradigms import Refused, paradigms
+from nabu.paradigms import Refused, cell_key, is_zero, paradigms, silent_zeros, zero_cell
 from nabu.paths import I18N_GENERATED, PROFILES
 from nabu.projections import leftovers, unaccounted
 from nabu.schema.models import (
@@ -146,6 +146,9 @@ class Ctx:
     #: Tokens whose source lists lexemes merged into their base (ADR 0158: written with no surface),
     #: by id(token): every lexeme they write, as the token check realises them (`_fold_merged`).
     merged: dict[int, list[dict[str, Any]]] = field(default_factory=lambda: {})
+    #: The zero lexemes no learner can hear where they stand, as (base, zero, cell key)
+    #: (`silent_zeros`, ADR 0159): given, never a part.
+    silent: set[tuple[str, str, str]] = field(default_factory=lambda: set())
     #: Rules the compiler names itself (a drill's), with what a learner is shown for each.
     made_rules: dict[str, dict[str, Any]] = field(default_factory=lambda: {})
     vocalization: dict[str, Vocalized] = field(default_factory=lambda: {})
@@ -446,7 +449,14 @@ def compile_form(
                     0 if len(parts) == 1 else None,
                 )
                 if base_at is not None:
-                    parts[base_at] = {**parts[base_at], "merged": merged}
+                    base = parts[base_at]
+                    cell = cell_key(zero_cell([base]))
+                    silent = [m for m in merged if (str(base["lexeme"]), m, cell) in ctx.silent]
+                    parts[base_at] = {
+                        **base,
+                        "merged": merged,
+                        **({"silent": silent} if silent else {}),
+                    }
             if parts:
                 d["lexemes"] = parts
             if t.readings:
@@ -870,6 +880,11 @@ def compile_course(
     # A form pinned once fills its other tokens' readings (ADR 0135).
     ctx.observed.prepare(units)
     consistency.check_own(diags, ctx.lang, list(course.orthographies))
+
+    # The zeros no one can hear where they stand (ADR 0159), before tokens are compiled: a base
+    # lists them (`silent`), and they are no parts.
+    if ctx.lang.declared.requires is not None:
+        ctx.silent = silent_zeros(ctx.lang, _token_sites(ctx, units), ctx.cli)
 
     # ---- stages 2–3: forms → TaggedText
     compiled_forms: dict[tuple[int, int], dict[str, dict[str, Any]]] = {}
@@ -1759,6 +1774,7 @@ def _taught(ctx: Ctx, units: list[Unit]) -> Taught:
             return None if teachable in values else "is no value the language declares"
         return None if teachable in letters else "is no letter a unit lists"
 
+    merging = lang.declared.requires is not None
     out = Taught()
     position = 0
     for unit in units:
@@ -1769,6 +1785,13 @@ def _taught(ctx: Ctx, units: list[Unit]) -> Taught:
                 wrong = known(str(teachable))
                 if wrong is not None:
                     ctx.diags.report("curriculum.unknown", f"{teachable} {wrong}", loc)
+                elif merging and lx.kind_of(str(teachable)) == "feature":
+                    ctx.diags.report(
+                        "curriculum.feature-value",
+                        f"{node.id} introduces {teachable}: in {lang.code}, which merges lexemes, "
+                        "introduce the lexeme that brings it",
+                        loc,
+                    )
             for teachable in node.introduces or []:
                 if str(teachable) not in out.introduced:
                     out.introduced[str(teachable)] = position
@@ -1787,12 +1810,30 @@ def parts_of(
     """The parts a form's tokens can give evidence of (ADR 0146), each once, in the order the
     tokens write them: each lexeme, the feature values chosen on it that the course has taught
     by the form's place on the path (`position`), and a lexeme's own part where a token that
-    agrees with it shows it (the article of la mano)."""
+    agrees with it shows it (the article of la mano).
+
+    In a language that merges lexemes (ADR 0158) what is learned is lexemes alone (ADR 0159), and
+    no feature value is a part: values only say what merges with what. A base's parts are then
+    the lexemes merged into it that can be heard (`heard`) and the course has taught by the form's
+    place, as a value was: one a later node introduces is, until then, only how the word is
+    written (sk's genitive in zo Slovenska, met before the node that teaches it)."""
     out: list[str] = [] if into is None else into
     written = [part for t in tokens for part in tk.lexemes_of(t)]
     values = taught.values(position)
+    merging = ctx.lang.declared.requires is not None
     for part in written:
-        refs = [str(part["lexeme"]), *lx.taught_values(tk.feats_of(part), values)]
+        ident = str(part["lexeme"])
+        if merging:
+            refs = [
+                ident,
+                *(
+                    m
+                    for m in heard(part)
+                    if (at := taught.introduced.get(m)) is not None and at <= position
+                ),
+            ]
+        else:
+            refs = [ident, *lx.taught_values(tk.feats_of(part), values)]
         out += [r for r in refs if r not in out]
     numbered = {int(part["n"]): part for part in written if "n" in part}
     for part in written:
@@ -1806,6 +1847,13 @@ def parts_of(
             if tk.feats_of(part).get(feature) == str(stored.get(feature)) and own not in out:
                 out.append(own)
     return out
+
+
+def heard(part: Mapping[str, Any]) -> list[str]:
+    """The lexemes merged into a compiled base (`merged`) that a learner can hear: all but its
+    `silent` zeros (ADR 0159)."""
+    silent = {str(m) for m in cast(list[Any], part.get("silent") or [])}
+    return [str(m) for m in cast(list[Any], part.get("merged") or []) if str(m) not in silent]
 
 
 def _relations(ctx: Ctx, name: str, tokens: list[dict[str, Any]], loc: Loc) -> None:
@@ -1862,6 +1910,7 @@ def _curriculum(
     k = course.iPlusOne or 1
     out: dict[tuple[int, int], list[str]] = {}
     ordered: list[tuple[int, int, int]] = []
+    untaught: set[tuple[str, str]] = set()
     for ui, unit in enumerate(units):
         for si, s in enumerate(unit.source.sentences):
             if s.node not in taught.node_pos:
@@ -1876,6 +1925,18 @@ def _curriculum(
                 tokens = forms.get((ui, si), {}).get(orth, {}).get("tokens", [])
                 parts_of(ctx, taught, taught.node_pos[s.node], tokens, parts)
                 _relations(ctx, s.id, tokens, unit.doc.loc("sentences", si, "forms", orth))
+                # A lexeme merged into a word, met before the node that teaches it, is still to be
+                # taught by some node (ADR 0159).
+                for t in tokens:
+                    for part in tk.lexemes_of(t):
+                        for m in heard(part):
+                            if m not in taught.introduced and (s.id, m) not in untaught:
+                                untaught.add((s.id, m))
+                                diags.report(
+                                    "curriculum.never-introduced",
+                                    f"{s.id} uses {m}, which no node introduces",
+                                    unit.doc.loc("sentences", si),
+                                )
             parts += [u for u in dict.fromkeys(str(u) for u in s.uses or []) if u not in parts]
             out[(ui, si)] = parts
             ordered.append((taught.node_pos[s.node], ui, si))
@@ -1911,7 +1972,15 @@ def _curriculum(
                     f"{s.id} (node {s.node}) uses {part} before the node that introduces it",
                     loc,
                 )
-        new = [part for part in named if lx.kind_of(part) in I_PLUS_ONE_KINDS and part not in seen]
+        # A zero (ADR 0159: hbo's qatal, a noun's singular) is learned by contrast, beside the
+        # lexemes that write something in its place: those are what a sentence brings in.
+        new = [
+            part
+            for part in named
+            if lx.kind_of(part) in I_PLUS_ONE_KINDS
+            and part not in seen
+            and not ((entry := lang.get(part)) is not None and is_zero(entry))
+        ]
         if len(new) > k:
             diags.report(
                 "curriculum.i-plus-one",
@@ -2513,6 +2582,9 @@ def _bundle_lexicon(
             k["head"] = entry.head.model_dump(exclude_none=True)
         if entry.on is not None and str(entry.on.at or "") == "before":
             k["at"] = "before"
+        # A lexeme that writes nothing (ADR 0159): heard only by contrast, never scheduled alone.
+        if is_zero(entry):
+            k["zero"] = True
         feats = lang.lexical(entry)
         if feats:
             k["feats"] = feats

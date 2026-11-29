@@ -19,8 +19,8 @@
  */
 import type { PartId, SchemeId, TaggedText } from "@nabu/schema";
 import { courseExclusions } from "../lesson/exclusions.ts";
-import { glossOfPart, introducedAt, lexemeOf, lexemesInOrder, unitIndexOf, type CourseView } from "../lesson/course.ts";
-import { kindOf } from "../lesson/lexemes.ts";
+import { glossOfPart, introducedAt, lexemeOf, lexemesById, lexemesInOrder, unitIndexOf, type CourseView } from "../lesson/course.ts";
+import { bound, kindOf } from "../lesson/lexemes.ts";
 import type { Facet, Skill, TemplateId } from "../lesson/exercise.ts";
 import { textMatcher } from "../lesson/search.ts";
 import { TEMPLATES } from "../lesson/templates.ts";
@@ -103,7 +103,11 @@ const skillsOf = (course: CourseView, off: ReadonlySet<AskedSkill>): ((part: str
   const recognize = plans("recognize");
   const produce = plans("produce");
   const listen = plans("listen");
+  // A zero (ADR 0159: a lexeme that writes nothing) is heard only beside what could stand in its
+  // place: credited where a card shows it, and no skill asked of it on its own.
+  const zeros = new Set(course.lexicon.lexemes.filter((l) => l.zero === true).map((l) => l.id));
   return (part) => {
+    if (zeros.has(part)) return [];
     if (lexemes.has(part)) return [...(recognize ? (["recognize"] as const) : []), ...(produce && written.has(part) ? (["produce"] as const) : []), ...(listen && heard.has(part) ? (["listen"] as const) : [])];
     if (kindOf(part) === "feature" && !part.includes("|") && written.has(part)) return [...(recognize ? (["read-off"] as const) : []), ...(produce ? (["choose"] as const) : [])];
     return [];
@@ -304,8 +308,9 @@ export const partsOf = (course: CourseView, state: LearnerState, lexemeId: strin
 /** A rule or a taught feature value the learner has met (ADR 0146): its entry in the word list. */
 export interface RuleEntry {
   readonly part: PartId;
-  readonly kind: "rule" | "feature";
-  /** What the course calls it, in the support language: a rule's gloss, a feature value's label (`labelOf`). */
+  /** A rule, a feature value, or a lexeme written only inside words (an affix: ADR 0159, what a word's form is made of). */
+  readonly kind: "rule" | "feature" | "lexeme";
+  /** What the course calls it, in the support language: a rule's or an affix's gloss, a feature value's label (`labelOf`). */
   readonly label: TaggedText | undefined;
   /**
    * The skills asked of it, each shown or not: those `skillsAsked` asks (a feature value read off and
@@ -317,9 +322,10 @@ export interface RuleEntry {
 }
 
 /**
- * Every rule and every feature value the course teaches that the learner has met (the fold's
- * `met`), in the order the course introduces them, with its label and how many of the skills asked
- * of it are shown ("3 of 5").
+ * Every rule, every feature value and every affix (a lexeme written only inside words, `bound`: no
+ * word of its own to list) the course teaches that the learner has met (the fold's `met`), in the
+ * order the course introduces them, with its label and how many of the skills asked of it are shown
+ * ("3 of 5").
  */
 export const ruleEntries = (course: CourseView, state: LearnerState, facetsOff: ReadonlySet<Facet> = NONE_OFF): readonly RuleEntry[] => {
   const order = introducedAt(course);
@@ -331,14 +337,17 @@ export const ruleEntries = (course: CourseView, state: LearnerState, facetsOff: 
     if (card.reps > 0) (practised.get(ref.part) ?? practised.set(ref.part, new Set()).get(ref.part))?.add(ref.skill);
   }
   const out: RuleEntry[] = [];
+  const lexemes = lexemesById(course);
   for (const part of Object.keys(state.met)) {
     const kind = kindOf(part);
-    if ((kind !== "rule" && kind !== "feature") || part.includes("|") || !order.has(part)) continue;
+    const entry = kind === "lexeme" ? lexemes.get(part) : undefined;
+    const affix = entry !== undefined && bound(entry);
+    if ((kind !== "rule" && kind !== "feature" && !affix) || part.includes("|") || !order.has(part)) continue;
     const own: readonly Skill[] = asked(part);
     const skills: readonly Skill[] =
       kind === "rule" ? [...new Set([...own, ...languageSkills(part).filter((k) => practised.get(part)?.has(k) === true && !off.has(k))])] : own;
     const shown = skills.map((skill) => ({ skill, shown: state.shown[cardKey(part, skill, course.orthography)] !== undefined }));
-    out.push({ part, kind, label: glossOfPart(course, part), skills: shown, shown: shown.filter((k) => k.shown).length });
+    out.push({ part, kind: kind === "rule" ? "rule" : kind === "feature" ? "feature" : "lexeme", label: glossOfPart(course, part), skills: shown, shown: shown.filter((k) => k.shown).length });
   }
   return out.sort((a, b) => (order.get(a.part) ?? 0) - (order.get(b.part) ?? 0) || (a.part < b.part ? -1 : a.part > b.part ? 1 : 0));
 };

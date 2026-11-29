@@ -7,7 +7,7 @@
   "required": ["formatVersion", "id", "course", "target", "orthographies", "support", "lexicon", "versions", "files", "credits", "units", "licenses", "provenance"],
   "additionalProperties": false,
   "properties": {
-    "formatVersion": { "description": "7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.", "const": 7 },
+    "formatVersion": { "description": "8: 7 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, and a base names the zeros no one can hear there (a token's `silent`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.", "const": 8 },
     "id": { "description": "sha256 of the manifest without this field.", "type": "string", "pattern": "^[0-9a-f]{64}$" },
     "course": { "type": "string" },
     "target": { "$ref": "common.schema.json#/$defs/ScriptedLangTag" },
@@ -174,6 +174,10 @@
         "at": {
           "description": "A lexeme that merges before its base (its `on.at`: a prefix, apc's impf-3), so a word's merged lexemes stand in their order around it (a token's `merged`, the lexicon's `merges`). Absent: after it, or a lexeme that merges onto none.",
           "const": "before"
+        },
+        "zero": {
+          "description": "A lexeme that merges and writes nothing in any allomorph (ADR 0159: hbo's qatal, a noun's singular): heard only by contrast with what could stand in its place, so it is credited where a card shows it and never asked or due on its own.",
+          "const": true
         },
         "feats": {
           "description": "Its lexical features, every one: what its entry stores and what a default of its language gives (mano and casa are both Gender Fem here). A choice that asks which lexeme offers only lexemes with the answer's part of speech and these, exactly (ADR 0132).",

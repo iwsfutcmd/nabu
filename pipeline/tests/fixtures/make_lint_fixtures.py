@@ -714,6 +714,8 @@ def _apc_shereb(c: Course, writes: str, form: dict[str, Any] | None = None) -> N
     """apc's rules (lexicons/apc/language.yaml) and a verb, shereb (ش ر ب, past i, present a),
     whose past 1sg the rules give shrebt (shereb merged with perf-1sg, ADR 0158); a sentence
     writes it `writes`, and shereb keeps `form` (a pinned form of that cell), if given."""
+    # apc's own limit: a verb and the ending it is first met with are two new things.
+    c["iPlusOne"] = 2
     language = c["own"]["language"]
     for key in ("rootClasses", "stems", "phonology"):
         language[key] = APC_LANGUAGE[key]
@@ -737,7 +739,7 @@ def _apc_shereb(c: Course, writes: str, form: dict[str, Any] | None = None) -> N
         shereb["forms"] = [{"feats": cell, "status": "pinned", **form}]
     c["own"]["lexicon"]["lexemes"].append(shereb)
     u = unit(c)
-    u["nodes"][0]["introduces"].append("lexeme:shereb")
+    u["nodes"][0]["introduces"] += ["lexeme:shereb", "lexeme:perf-1sg"]
     u["sentences"].append(
         {
             "id": "s.2",
@@ -772,6 +774,13 @@ def _apc_redundant(c: Course) -> None:
 def _apc_pinned_differs(c: Course) -> None:
     """shereb's past 1sg pinned as shrobt, which no token writes (the sentence writes shrebt)."""
     _apc_shereb(c, "shrebt", {"spelled": {APC_ORTH: ["shrobt"]}})
+
+
+def _apc_feature_value(c: Course) -> None:
+    """A node of apc, which merges lexemes, introduces the past's feature value, where it should
+    introduce perf-1sg, the lexeme that brings it (ADR 0159)."""
+    _apc_shereb(c, "shrebt")
+    unit(c)["nodes"][0]["introduces"].append("feature:Aspect=Perf")
 
 
 def _apc_rule_debt(c: Course) -> None:
@@ -1251,6 +1260,10 @@ FIXTURES: dict[str, tuple[str, Callable[[], Course]]] = {
     ),
     "curriculum.never-introduced": ("lexeme:talaba is used but no node introduces it.", m(_never)),
     "curriculum.introduced-late": ("A node-1 sentence uses a lexeme node 2 introduces.", m(_late)),
+    "curriculum.feature-value": (
+        "A node of apc, which merges lexemes, introduces feature:Aspect=Perf.",
+        m(_apc_feature_value, APC),
+    ),
     "curriculum.i-plus-one": (
         "Men talabaman brings in lexeme:talaba and the copula's rule at once.",
         m(_iplus),

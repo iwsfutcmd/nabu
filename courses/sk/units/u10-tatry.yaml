@@ -6,9 +6,9 @@ title:
   en: Výlet do Tatier A trip to the Tatras
 cefr: A2
 nodes:
-- {id: sk.u10.vylet, kind: lesson, introduces: ['lexeme:výlet', 'feature:Case=Gen', 'lexeme:tatry', 'lexeme:vysoký', 'lexeme:hora', 'lexeme:chata', 'lexeme:vedľa', 'lexeme:jazero']}
+- {id: sk.u10.vylet, kind: lesson, introduces: ['lexeme:výlet', 'lexeme:gen.sg', 'lexeme:gen.pl', 'lexeme:tatry', 'lexeme:vysoký', 'lexeme:hora', 'lexeme:chata', 'lexeme:vedľa', 'lexeme:jazero']}
 - {id: sk.u10.gen, kind: lesson, introduces: ['lexeme:u', 'lexeme:babka', 'lexeme:dedina', 'lexeme:od', 'lexeme:bez', 'lexeme:okolo', 'lexeme:hotel']}
-- {id: sk.u10.pocasie, kind: lesson, introduces: ['lexeme:počasie', 'lexeme:teplo', 'lexeme:zima', 'lexeme:svietiť', 'lexeme:slnko', 'lexeme:pršať', 'lexeme:snežiť']}
+- {id: sk.u10.pocasie, kind: lesson, introduces: ['lexeme:počasie', 'lexeme:teplo', 'lexeme:zima', 'lexeme:svietiť', 'lexeme:slnko', 'lexeme:pršať', 'lexeme:snežiť', 'lexeme:pst.n']}
 - {id: sk.u10.rok, kind: lesson, introduces: ['lexeme:leto', 'lexeme:jar', 'lexeme:pekne', 'lexeme:jeseň', 'lexeme:šálka']}
 - {id: sk.u10.story, kind: story}
 sentences:
@@ -50,15 +50,6 @@ sentences:
       reverse: (Spíme|My spíme) na chate
   translations:
     en: We (sleep|are sleeping) (in|at) a (mountain hut|hut|cottage).
-- id: s.u10.5
-  node: sk.u10.vylet
-  forms:
-    sk-Latn/standard:
-      text: Chata je vedľa jazera.
-      tokens: [{surface: Chata, lexemes: [{lexeme: chata, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vedľa, lexeme: vedľa}, {surface: jazera, lexemes: [{lexeme: jazero, base: true}, {lexeme: gen.sg}]}]
-      reverse: Chata je vedľa jazera
-  translations:
-    en: The (hut|cottage) is next to the lake.
 - id: s.u10.6
   node: sk.u10.vylet
   forms:
@@ -68,6 +59,15 @@ sentences:
       reverse: (Som|Ja som) zo Žiliny
   translations:
     en: (I'm|I am) from Žilina.
+- id: s.u10.5
+  node: sk.u10.vylet
+  forms:
+    sk-Latn/standard:
+      text: Chata je vedľa jazera.
+      tokens: [{surface: Chata, lexemes: [{lexeme: chata, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vedľa, lexeme: vedľa}, {surface: jazera, lexemes: [{lexeme: jazero, base: true}, {lexeme: gen.sg}]}]
+      reverse: Chata je vedľa jazera
+  translations:
+    en: The (hut|cottage) is next to the lake.
 - id: s.u10.7
   node: sk.u10.vylet
   forms:

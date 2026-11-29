@@ -47,6 +47,34 @@ export const lexemesOf = (token: Token): readonly WrittenLexeme[] => token.lexem
 /** The ids of the lexemes a token writes, each once, in order. */
 export const lexemeIdsOf = (token: Token): readonly LexemeId[] => [...new Set(lexemesOf(token).map((l) => l.lexeme))];
 
+/**
+ * The ids of the lexemes a token gives evidence of (ADR 0159: what is learned is lexemes), each once,
+ * in the word's order: those it writes, and those merged into its base (`merged`, zero ones included)
+ * but the zeros no one can hear there (`silent`); one that merges before its base (`before`) before it.
+ */
+export const partIdsOf = (token: Token, before: (lexeme: LexemeId) => boolean = () => false): readonly LexemeId[] => {
+  const out: LexemeId[] = [];
+  for (const l of lexemesOf(token)) {
+    const silent = new Set(l.silent ?? []);
+    const merged = (l.merged ?? []).filter((m) => !silent.has(m));
+    out.push(...merged.filter(before), l.lexeme, ...merged.filter((m) => !before(m)));
+  }
+  return [...new Set(out)];
+};
+
+/**
+ * What a card about one word credits of it (a blank, its marks, its reading, its spelling): the
+ * lexemes it writes, and those merged into it that its sentence teaches (`taught`, the sentence's
+ * parts: a merged lexeme a later node introduces is, until then, only how the word is written).
+ */
+export const wordLexemesOf = (token: Token, taught: ReadonlySet<PartId>): readonly LexemeId[] => {
+  const written = new Set(lexemeIdsOf(token));
+  return partIdsOf(token).filter((id) => written.has(id) || taught.has(id));
+};
+
+/** Whether a token's base is made by merging lexemes (ADR 0158): its form is those lexemes, never a feature value of its own. */
+export const mergedBase = (token: Token): boolean => lexemesOf(token).some((l) => l.merged !== undefined);
+
 /** The lexeme a token's others are merged onto: the one marked, or its only one. A token of two equals has none. */
 export const baseOf = (token: Token): WrittenLexeme | undefined => {
   const lexemes = lexemesOf(token);
@@ -130,9 +158,8 @@ export const formSignature = (token: Token, lexeme: BundleLexeme | undefined): r
  */
 export const formPartsOf = (token: Token, taught: ReadonlySet<PartId>): readonly PartId[] => {
   const base = baseOf(token);
-  const others = lexemesOf(token)
-    .filter((l) => l !== base)
-    .map((l) => l.lexeme);
+  // Its other lexemes: those written with it, and those merged into it that can be heard (ADR 0159).
+  const others = partIdsOf(token).filter((id) => id !== base?.lexeme);
   const values = Object.entries(base?.feats ?? {}).flatMap(([name, said]) => said.split(",").map((value) => featureId(name, value)));
   return [...new Set([...others, ...values.filter((v) => taught.has(v))])].sort();
 };

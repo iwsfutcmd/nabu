@@ -69,15 +69,23 @@ describe("a lexeme with a paradigm (apc)", () => {
     expect(participle?.texts[0]?.tokens[0]?.readings).toBeDefined();
   });
 
-  it("adds the forms the course writes outside the paradigm's cells after them, in the order of the language's labels (ra7's participle)", () => {
+  it("lists every cell the course's tokens make (ra7's participle): no cell waits for a value to be taught (ADR 0159)", () => {
     const forms = lexemeForms(latn, "lexeme:ra7");
     const cells = latn.lexicon.cells?.["VERB"] ?? [];
+    expect(forms?.rows.slice(0, cells.length).map((r) => r.cell)).toEqual(cells);
+    expect(forms?.rows.slice(0, cells.length).some((r) => r.feats["Aspect"] === "Part" && r.attested)).toBe(true);
+  });
+
+  it("adds the forms the course writes outside the paradigm's cells after them (hbo בַּיִת with the directional -â)", () => {
+    const hbo = loadCourse("hbo");
+    const forms = lexemeForms(hbo, "lexeme:bayit");
+    const cells = hbo.lexicon.cells?.["NOUN"] ?? [];
     expect(forms?.rows.slice(0, cells.length).map((r) => r.cell)).toEqual(cells);
     const outside = forms?.rows.slice(cells.length) ?? [];
     expect(outside.length).toBeGreaterThan(0);
     for (const row of outside) {
       expect(row.attested).toBe(true);
-      expect(row.feats["Aspect"]).toBe("Part");
+      expect(row.feats["Case"]).toBe("Lat");
     }
   });
 

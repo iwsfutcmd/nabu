@@ -198,7 +198,9 @@ export const askable = (course: CourseView, facetsOff: ReadonlySet<Facet> = NONE
     if (cached !== undefined) return cached;
     const ref = parseCardKey(key);
     const sentences = sentencesCarrying(course).get(ref.part) ?? [];
+    // A zero (ADR 0159) is never due on its own: no card asks it apart from what it contrasts with.
     const yes =
+      lexemesById(course).get(ref.part)?.zero !== true &&
       !(facetsOff as ReadonlySet<string>).has(ref.skill) &&
       (ref.skill !== "read-script" || ref.reading === tradition) &&
       (readByWhole(course, exclude, ref.part, ref.skill, sentences) || cardCrediting(ctx, key, sentences, exclude) !== undefined);

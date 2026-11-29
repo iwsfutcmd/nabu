@@ -89,13 +89,42 @@ answer could have held one of them.**
    feedback names them by gloss ("-na: we in place of -t: I", `lexemeSwaps`). A homograph's readings are all its
    lexemes (shrebt is perf-1sg and perf-2ms): the pairing takes the competitor of each typed lexeme. A typed word in
    another form misses only the lexemes that differ and the values they bring that the typed ones do not (the stem
-   and the tense of shrebna for sherbo stay right). Still to do: apc's affix lexemes as parts in place of its
-   feature values (chg, uz and fa have theirs as parts already; zeros stay given), and a broken `on`.
+   and the tense of shrebna for sherbo stay right). Still to do: a broken `on`.
+   **Lexemes the only parts** (2026-11-29, bundle format 8; the owner: "feature values shouldn't exist, except as a
+   way to indicate which lexeme can/need to merge with which other ones"). In every language that merges (apc, chg,
+   uz, fa, hbo, bar, sk, grc) no feature value is a part, a node introduces none (`curriculum.feature-value`), and a
+   sentence's parts are its lexemes and those merged into its bases:
+   - **Heard by contrast.** A zero merged into a word is a part unless no one can hear it there: the compiler has
+     @nabu/core make the word with each of the zero's values changed for another, and where every word so made is
+     the word itself (bar's case on a noun: Hund in every case) the zero is `silent` on that base, given. hbo's
+     qatal against the yiqtol, a noun's singular against its plural, the jussive (whose cells name no person, so no
+     other value makes a word of it) are heard.
+   - **Taught where the course taught their values.** A merged lexeme is a part from the node that introduces it,
+     as a value was: before, it is how the word is written (sk's genitive in zo Slovenska, met in unit 2, taught in
+     unit 10). Each was introduced by the first lesson, at or after the one that introduced the value that marks it
+     out (the value the fewest lexemes bring: the jussive's Mood=Jus, not the Aspect=Imp it shares), whose sentences
+     use it; one whose values no lesson taught (apc's persons), by its first use. A heard merged lexeme no node
+     introduces is `curriculum.never-introduced`.
+   - **i+1 counts what writes something.** A zero comes in beside the lexemes that write in its place, which are
+     counted; a zero is not. Four sentences were reordered within their lessons (sk), and bar's 3sg -t is taught with
+     sein, after the greeting Wia geat's? met whole.
+   - **A zero is never scheduled alone.** The bundle marks it (`zero`): credited where a card shows it, no skill
+     asked of it (`skillsAsked`), never due (`askable`), met for a sentence to be shown (the planner's i+1, as the
+     compiler's), and no tile of a word-parts card. Contrast cards (step 4) will ask zeros beside their competitors.
+   - **What reads them.** Credit (typed and spoken words, a blank, a form question) reads a token's lexemes with the
+     heard ones merged into it (core `partIdsOf`; a blank those its sentence teaches, `wordLexemesOf`); a card about
+     a word's letters (its spelling, marks, reading) credits the lexemes it writes; the word-parts cards lay a merged word out as its lexemes (no form
+     name), ask a word only where its sentence teaches every lexeme it carries, and offer lexemes beside it, a named
+     one first; the word list's rules and forms list the affixes met (`ruleEntries`, kind `lexeme`). Paradigms keep
+     every cell the tokens make (no cell waits for a value to be taught). aliases.yaml maps each old id that had
+     become feature values to the lexemes that bring them in its own item. A log's `feature:` parts from before are
+     left as they are: nothing plans or schedules them again.
 4. **Cards from competitors**: a gap-fill asks which lexeme goes in a place, its distractors that place's
    competitors; the word-parts cards pick and build lexemes. The gloss dialog shows a word's lexemes, ∅ where a zero
    stands, and can give a Leipzig line from their glosses.
 5. **The planner and the simulation re-tuned**: affixes are in nearly every sentence and will dominate exposure and
    what is due unless the review weighs it (`CALIBRATION_WEIGHT`, the golden files, against test/simulation.test.ts).
+   Begun with step 3's parts: zeros are never scheduled alone, which keeps every course's simulation in its band.
    Then es the same way.
 
 ## Consequences

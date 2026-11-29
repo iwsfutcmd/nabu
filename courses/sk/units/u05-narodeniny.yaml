@@ -6,12 +6,12 @@ title:
   en: Narodeniny The birthday
 cefr: A1
 nodes:
-- {id: sk.u05.akuzativ, kind: lesson, introduces: ['feature:Case=Acc', 'lexeme:kniha', 'lexeme:brat']}
-- {id: sk.u05.narodeniny, kind: lesson, introduces: ['lexeme:narodeniny', 'lexeme:samko', 'lexeme:darček', 'lexeme:pre']}
+- {id: sk.u05.akuzativ, kind: lesson, introduces: ['lexeme:acc.sg', 'lexeme:kniha', 'lexeme:brat']}
+- {id: sk.u05.narodeniny, kind: lesson, introduces: ['lexeme:narodeniny', 'lexeme:samko', 'lexeme:darček', 'lexeme:pre', 'lexeme:acc.pl']}
 - {id: sk.u05.rad, kind: lesson, introduces: ['lexeme:rád', 'lexeme:auto', 'lexeme:hra']}
-- {id: sk.u05.chciet, kind: lesson, introduces: ['lexeme:chcieť', 'lexeme:lopta', 'lexeme:kúpiť', 'lexeme:môcť', 'lexeme:musieť']}
+- {id: sk.u05.chciet, kind: lesson, introduces: ['lexeme:chcieť', 'lexeme:lopta', 'lexeme:kúpiť', 'lexeme:môcť', 'lexeme:musieť', 'lexeme:inf']}
 - {id: sk.u05.farby, kind: lesson, introduces: ['lexeme:farba', 'lexeme:červený', 'lexeme:modrý', 'lexeme:zelený', 'lexeme:čierny', 'lexeme:biely', 'lexeme:žltý', 'lexeme:alebo']}
-- {id: sk.u05.ist, kind: lesson, introduces: ['lexeme:ísť', 'lexeme:na', 'lexeme:mama', 'lexeme:otec', 'lexeme:kam']}
+- {id: sk.u05.ist, kind: lesson, introduces: ['lexeme:ísť', 'lexeme:na', 'lexeme:mama', 'lexeme:otec', 'lexeme:kam', 'lexeme:1pl']}
 - {id: sk.u05.story, kind: story}
 sentences:
 - id: s.u05.1
@@ -72,24 +72,6 @@ sentences:
     en: |-
       Lucka has a sister, Tereza.
       Lucka has a sister (called|named) Tereza.
-- id: s.u05.7
-  node: sk.u05.narodeniny
-  forms:
-    sk-Latn/standard:
-      text: Samko má narodeniny.
-      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: narodeniny, lexemes: [{lexeme: narodeniny, base: true}, {lexeme: acc.pl}]}]
-      reverse: Samko má narodeniny
-  translations:
-    en: (It's|It is) Samko's birthday.
-- id: s.u05.8
-  node: sk.u05.narodeniny
-  forms:
-    sk-Latn/standard:
-      text: Mám darček pre Samka.
-      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: acc.sg}]}, {surface: pre, lexeme: pre}, {surface: Samka, lexemes: [{lexeme: samko, base: true}, {lexeme: acc.sg}]}]
-      reverse: (Mám|Ja mám) darček pre Samka
-  translations:
-    en: I have a (present|gift) for Samko.
 - id: s.u05.9
   node: sk.u05.narodeniny
   forms:
@@ -99,6 +81,24 @@ sentences:
       reverse: Darček je pre (teba|vás)
   translations:
     en: The (present|gift) is for you.
+- id: s.u05.8
+  node: sk.u05.narodeniny
+  forms:
+    sk-Latn/standard:
+      text: Mám darček pre Samka.
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: acc.sg}]}, {surface: pre, lexeme: pre}, {surface: Samka, lexemes: [{lexeme: samko, base: true}, {lexeme: acc.sg}]}]
+      reverse: (Mám|Ja mám) darček pre Samka
+  translations:
+    en: I have a (present|gift) for Samko.
+- id: s.u05.7
+  node: sk.u05.narodeniny
+  forms:
+    sk-Latn/standard:
+      text: Samko má narodeniny.
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: narodeniny, lexemes: [{lexeme: narodeniny, base: true}, {lexeme: acc.pl}]}]
+      reverse: Samko má narodeniny
+  translations:
+    en: (It's|It is) Samko's birthday.
 - id: s.u05.10
   node: sk.u05.narodeniny
   forms:

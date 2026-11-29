@@ -291,6 +291,14 @@ _LINTS = [
         "A sentence writes a lexeme or names a rule that no node introduces.",
     ),
     Lint(
+        "curriculum.feature-value",
+        "error",
+        5,
+        "In a language that merges lexemes, a node introduces a feature value: what is learned is"
+        " lexemes (ADR 0159), and values only say what merges with what. Introduce the lexeme that"
+        " brings it.",
+    ),
+    Lint(
         "curriculum.introduced-late",
         "error",
         5,

@@ -158,7 +158,8 @@ with respect: `poss2pl`; S 6.1 gives the 2nd plural as -Vŋlar), pādišāhiŋiz
 noun's plural; the aorist with a case after it is its participle (`aor.ptcp`: alurda "while taking").
 
 **The tokens** list the zeros (`{lexeme: nom}`, `{lexeme: p3}`: no surface; the compiler folds them into the base's
-values, given, never a part: no node introduces a chg value). A converter wrote them: 1,048 noun, name and pronoun
+values; since 2026-11-29 each is a part where it is heard, by contrast with the suffixes in its place, and introduced
+by its first lesson, never scheduled alone: ADR 0159). A converter wrote them: 1,048 noun, name and pronoun
 tokens took `nom`, 283 finite verbs `p3`, 41 present -dur became `p3.dur`, 12 predicates' persons the copula's, 2
 aorists the participle, 4 -iŋizlar the possessive. Every token gives the same surface (the token check: all 2,690
 given); every token's lexemes, picked in any order, merge back into the order it writes them

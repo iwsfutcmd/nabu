@@ -14,7 +14,7 @@ import type { AlignOp, LexemeSwap, MissLabel, Verdict } from "../match/grade.ts"
 import type { CompiledProfile } from "../profile/compile.ts";
 import { isCorrect, type Exercise, type Facet, type Outcome, type SelfRating } from "../lesson/exercise.ts";
 import { asksOf, formsOf, skillOf, TEMPLATES } from "../lesson/templates.ts";
-import { askedOfToken, baseIdOf, baseOf, featureId, lexemeIdsOf } from "../lesson/lexemes.ts";
+import { askedOfToken, baseIdOf, baseOf, featureId, lexemeIdsOf, partIdsOf, wordLexemesOf } from "../lesson/lexemes.ts";
 
 export type Rating = "again" | "hard" | "good" | "easy";
 
@@ -42,7 +42,7 @@ export const readingOf = (ex: Exercise): SchemeId | undefined =>
 export const askedParts = (ex: Exercise): readonly PartId[] | undefined => {
   if (ex.template === "complete-translation") {
     const token = firstToken(ex.blank);
-    return token === undefined ? undefined : lexemeIdsOf(token);
+    return token === undefined ? undefined : wordLexemesOf(token, new Set(ex.parts));
   }
   // A fill-in asks one thing (ADR 0132): which lexeme (the token's base; every option had the form)
   // or which form (what its form credits, of what the line teaches; every option was the lexeme).
@@ -52,6 +52,8 @@ export const askedParts = (ex: Exercise): readonly PartId[] | undefined => {
     return ex.asks === undefined || ex.asks === "use" ? lexemeIdsOf(token) : askedOfToken(token, ex.asks, new Set(ex.parts));
   }
   // A spelling choice (ADR 0142) asks how one word is written: the word the gap's right option is.
+  // A card about a word's letters (its spelling, marks or reading) credits the lexemes it writes: a
+  // lexeme merged into it has no letters of its own there (a zero none at all).
   if (ex.template === "spelling-choice") {
     const token = firstToken(ex.options[ex.answer]);
     return token === undefined ? undefined : lexemeIdsOf(token);
@@ -168,7 +170,8 @@ export const creditOf = (ex: Exercise, outcome: Outcome, profiles: ReadonlyMap<s
       const script = new Map<PartId, "right" | "wrong">();
       const leftover = (part: PartId): boolean => (lexemes?.get(part)?.leftovers?.spelling as readonly string[] | undefined)?.includes(ex.orthography) === true;
       for (const { token, status, swap } of wordStatuses(ex.canonical, outcome.alignment, profile)) {
-        const ids = lexemeIdsOf(token);
+        // The word's lexemes, those merged into its base too (ADR 0159).
+        const ids = partIdsOf(token);
         const base = baseIdOf(token);
         if (status === "right" || status === "spelling") {
           for (const id of ids) mark(id, "right");
@@ -200,8 +203,8 @@ export const creditOf = (ex: Exercise, outcome: Outcome, profiles: ReadonlyMap<s
   // Speech (Phase 9): the words said wrong are debited, the words said well credited, even when the
   // whole was only close. Parts not tied to a word follow the verdict.
   if ((ex.template === "speak" || ex.template === "listen-speak") && outcome.offTokens !== undefined && outcome.verdict !== "WRONG") {
-    const off = new Set(outcome.offTokens.flatMap((i) => (ex.prompt.tokens[i] === undefined ? [] : lexemeIdsOf(ex.prompt.tokens[i]))));
-    const said = new Set(ex.prompt.tokens.flatMap((t) => lexemeIdsOf(t)));
+    const off = new Set(outcome.offTokens.flatMap((i) => (ex.prompt.tokens[i] === undefined ? [] : partIdsOf(ex.prompt.tokens[i]))));
+    const said = new Set(ex.prompt.tokens.flatMap((t) => partIdsOf(t)));
     return ex.parts.map((part) => credit(part, off.has(part) ? "wrong" : said.has(part) ? "right" : right ? "right" : "wrong"));
   }
   return ex.parts.map((part) => credit(part, right ? "right" : "wrong"));

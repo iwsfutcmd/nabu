@@ -6,11 +6,11 @@ title:
   en: Ahoj! Hello!
 cefr: A1
 nodes:
-- {id: sk.u01.ahoj, kind: lesson, introduces: ['lexeme:ahoj', 'lexeme:dobrý-deň', 'lexeme:dobré-ráno', 'lexeme:dobrý-večer', 'lexeme:dovidenia', 'lexeme:lucka']}
-- {id: sk.u01.dakujem, kind: lesson, introduces: ['lexeme:ďakovať', 'lexeme:prosiť', 'lexeme:áno', 'lexeme:nie']}
-- {id: sk.u01.volam-sa, kind: lesson, introduces: ['lexeme:volať-sa', 'lexeme:sa', 'lexeme:ako', 'lexeme:ja', 'lexeme:ty', 'lexeme:dominik', 'lexeme:a']}
+- {id: sk.u01.ahoj, kind: lesson, introduces: ['lexeme:ahoj', 'lexeme:dobrý-deň', 'lexeme:dobré-ráno', 'lexeme:dobrý-večer', 'lexeme:dovidenia', 'lexeme:lucka', 'lexeme:nom.sg']}
+- {id: sk.u01.dakujem, kind: lesson, introduces: ['lexeme:ďakovať', 'lexeme:prosiť', 'lexeme:áno', 'lexeme:nie', 'lexeme:1sg', 'lexeme:pres']}
+- {id: sk.u01.volam-sa, kind: lesson, introduces: ['lexeme:volať-sa', 'lexeme:sa', 'lexeme:ako', 'lexeme:ja', 'lexeme:ty', 'lexeme:dominik', 'lexeme:a', 'lexeme:2sg']}
 - {id: sk.u01.ako-sa-mas, kind: lesson, introduces: ['lexeme:mať-sa', 'lexeme:dobre', 'lexeme:veľmi', 'lexeme:aj']}
-- {id: sk.u01.som, kind: lesson, introduces: ['lexeme:byť', 'lexeme:kto', 'lexeme:ten', 'lexeme:tereza', 'lexeme:on', 'lexeme:ona']}
+- {id: sk.u01.som, kind: lesson, introduces: ['lexeme:byť', 'lexeme:kto', 'lexeme:ten', 'lexeme:tereza', 'lexeme:on', 'lexeme:ona', 'lexeme:3sg']}
 - {id: sk.u01.vy, kind: lesson, introduces: ['lexeme:vy', 'lexeme:pani', 'lexeme:tóthová', 'lexeme:pán', 'lexeme:baláž', 'lexeme:simona', 'lexeme:rudo']}
 - {id: sk.u01.story, kind: story}
 sentences:
@@ -279,6 +279,33 @@ sentences:
       reverse: (Ja som|Som) Lucka
   translations:
     en: (I'm|I am) Lucka.
+- id: s.u01.29
+  node: sk.u01.som
+  forms:
+    sk-Latn/standard:
+      text: Si Lucka?
+      tokens: [{surface: Si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}]
+      reverse: (Si|Ty si|Ste|Vy ste) Lucka
+  translations:
+    en: Are you Lucka?
+- id: s.u01.30
+  node: sk.u01.som
+  forms:
+    sk-Latn/standard:
+      text: Áno, som.
+      tokens: [{surface: Áno, lexeme: áno}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: (Áno|Hej) som
+  translations:
+    en: Yes, I am.
+- id: s.u01.31
+  node: sk.u01.som
+  forms:
+    sk-Latn/standard:
+      text: Kto si?
+      tokens: [{surface: Kto, lexeme: kto, feats: {Case: Nom}}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      reverse: Kto (si|ste|si ty|ste vy)
+  translations:
+    en: Who are you?
 - id: s.u01.25
   node: sk.u01.som
   forms:
@@ -320,33 +347,6 @@ sentences:
       reverse: On je Dominik
   translations:
     en: (He's|He is) Dominik.
-- id: s.u01.29
-  node: sk.u01.som
-  forms:
-    sk-Latn/standard:
-      text: Si Lucka?
-      tokens: [{surface: Si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}]
-      reverse: (Si|Ty si|Ste|Vy ste) Lucka
-  translations:
-    en: Are you Lucka?
-- id: s.u01.30
-  node: sk.u01.som
-  forms:
-    sk-Latn/standard:
-      text: Áno, som.
-      tokens: [{surface: Áno, lexeme: áno}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
-      reverse: (Áno|Hej) som
-  translations:
-    en: Yes, I am.
-- id: s.u01.31
-  node: sk.u01.som
-  forms:
-    sk-Latn/standard:
-      text: Kto si?
-      tokens: [{surface: Kto, lexeme: kto, feats: {Case: Nom}}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
-      reverse: Kto (si|ste|si ty|ste vy)
-  translations:
-    en: Who are you?
 - id: s.u01.32
   node: sk.u01.vy
   tags:

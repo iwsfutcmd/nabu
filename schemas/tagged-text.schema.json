@@ -127,6 +127,12 @@
           "type": "array",
           "minItems": 1,
           "items": { "$ref": "common.schema.json#/$defs/LexemeId" }
+        },
+        "silent": {
+          "description": "On a base (ADR 0159): the zero lexemes of `merged` no learner can hear here, since every other value of theirs gives the same word (bar's case on a noun: Hund in every case). Given, never a part: what is learned of a token is its lexemes and the rest of `merged`.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "common.schema.json#/$defs/LexemeId" }
         }
       }
     },

@@ -16,7 +16,7 @@ import { tilesOf } from "./tiles.ts";
 import { courseHomophones, otherSpellings } from "./spellings.ts";
 import { readingTradition, traditionKey } from "./traditions.ts";
 import { allSentences, labelOf, lexemesById, lexemesInOrder, marked, profileOf, spellingsIn, unitIndexOf, type CourseView, type Grader } from "./course.ts";
-import { askedOfToken, baseIdOf, baseOf, bound, effectiveFeats, featureId, formPartsOf, formSignature, kindOf, lexemeIdsOf, lexemesOf, sameKind, sentencePersons } from "./lexemes.ts";
+import { askedOfToken, baseIdOf, baseOf, bound, effectiveFeats, featureId, formPartsOf, formSignature, kindOf, lexemeIdsOf, mergedBase, partIdsOf, sameKind, sentencePersons, wordLexemesOf } from "./lexemes.ts";
 import type {
   CharRead,
   ChooseTranslation,
@@ -215,12 +215,14 @@ const taughtIn = (s: BundleSentence): ReadonlySet<PartId> => {
 };
 
 /**
- * Whether a token is the word a mistake asks again (`MakeContext.ask`): exactly its lexemes, or, for
- * a fill-in's mistake (`MakeContext.asks`), exactly what that question credits of it in its sentence.
+ * Whether a token is the word a mistake asks again (`MakeContext.ask`): exactly what the card credits
+ * of it (`credits`: a typed blank its lexemes with those merged into it that the sentence teaches; a
+ * card about its letters the lexemes it writes, `letters`), or, for a fill-in's mistake
+ * (`MakeContext.asks`), exactly what that question credits of it in its sentence.
  */
-const asked = (ctx: MakeContext, s: BundleSentence, token: Token): boolean => {
+const asked = (ctx: MakeContext, s: BundleSentence, token: Token, credits: (token: Token, taught: ReadonlySet<PartId>) => readonly string[] = wordLexemesOf): boolean => {
   if (ctx.ask === undefined) return false;
-  const parts = [...new Set((ctx.asks === undefined ? lexemeIdsOf(token) : askedOfToken(token, ctx.asks, taughtIn(s))).map(String))].sort();
+  const parts = [...new Set((ctx.asks === undefined ? credits(token, taughtIn(s)) : askedOfToken(token, ctx.asks, taughtIn(s))).map(String))].sort();
   return parts.length > 0 && parts.length === ctx.ask.length && parts.every((part, i) => part === ctx.ask?.[i]);
 };
 
@@ -1124,9 +1126,12 @@ const laidOut = (course: CourseView, token: Token): { readonly lexemes: readonly
   if (token.kind !== "lexical" || base === undefined) return undefined;
   const lemma = lexemesById(course).get(base.lexeme)?.forms?.[course.orthography]?.[0];
   if (lemma === undefined) return undefined;
-  const ids = lexemeIdsOf(token);
-  const form = formPart(course, token);
-  const ofItself = Object.keys(base.feats ?? {}).length > 0 && ownFormsOf(course, base.lexeme, surfaceOf(lemma)).has(featsKey(base.feats ?? {}));
+  // A base made by merging lexemes (ADR 0159) has those lexemes for its form, the ones that can be heard;
+  // a zero among them is no tile (it is asked only beside what could stand in its place, never alone).
+  const merges = mergedBase(token);
+  const ids = merges ? audible(course, partIdsOf(token, before(course))) : lexemeIdsOf(token);
+  const form = merges ? undefined : formPart(course, token);
+  const ofItself = !merges && Object.keys(base.feats ?? {}).length > 0 && ownFormsOf(course, base.lexeme, surfaceOf(lemma)).has(featsKey(base.feats ?? {}));
   return { lexemes: ids.map((id) => lexemePart(course, id, id === base.lexeme)), form, ofItself };
 };
 
@@ -1141,8 +1146,9 @@ const partsOfWord = (course: CourseView, token: Token): readonly WordPart[] | un
   const laid = laidOut(course, token);
   if (laid === undefined || laid.lexemes.some((p) => p === undefined)) return undefined;
   const base = baseOf(token);
-  // A form the token chooses and the language has no name for is a part the course has no entry for.
-  const unnamed = laid.form === undefined && !laid.ofItself && Object.keys(base?.feats ?? {}).length > 0 && bareOf(course, token) === false;
+  // A form the token chooses and the language has no name for is a part the course has no entry for
+  // (a word made by merging lexemes has those for its form, ADR 0159: nothing to name).
+  const unnamed = !mergedBase(token) && laid.form === undefined && !laid.ofItself && Object.keys(base?.feats ?? {}).length > 0 && bareOf(course, token) === false;
   if (unnamed) return undefined;
   const parts = ordered(laid.lexemes as readonly WordPart[], laid.ofItself ? undefined : laid.form);
   return parts.length >= 2 && parts.some((p) => p.text === undefined) ? parts : undefined;
@@ -1216,10 +1222,15 @@ const partsWords = (ctx: MakeContext, s: BundleSentence, text: TaggedText): read
   const all = alone(text).flatMap((at): PartsWord[] => {
     const token = text.tokens[at] as Token;
     const parts = wordPartsOf(ctx.course, token);
-    return parts === undefined || formsOf(parts, taught).length === 0 ? [] : [{ at, token, parts }];
+    // A word with a lexeme merged into it that its sentence does not teach yet (ADR 0159: only how
+    // the word is written there) is asked by no parts card: the card could neither ask nor give it.
+    const untaught = parts?.some((p) => p.text === undefined && p.parts.some((part) => kindOf(part) === "lexeme" && !taught.has(part))) === true;
+    return parts === undefined || untaught || formsOf(parts, taught).length === 0 ? [] : [{ at, token, parts }];
   });
   const asked = ctx.ask;
-  if (asked !== undefined) return all.filter((w) => sameParts(formsOf(w.parts, taught), asked)).slice(0, 1);
+  // A mistake's word again: every word with its parts (each credited alike), from the last as a first
+  // pick goes, so that a word a card would give away (its lemma, typed as shown) leaves the next.
+  if (asked !== undefined) return all.filter((w) => sameParts(formsOf(w.parts, taught), asked)).reverse();
   const rank = (w: PartsWord): number => {
     const forms = formsOf(w.parts, taught);
     if (forms.some((part) => ctx.focus?.has(part) === true)) return 3;
@@ -1326,14 +1337,28 @@ const carriedOf = (course: CourseView, token: Token): Carried => {
   const base = baseOf(token);
   const lexemes = lexemesById(course);
   const entry = lexemes.get(base?.lexeme ?? "");
-  const chooses = Object.keys(base?.feats ?? {}).length > 0;
+  const merges = mergedBase(token);
+  const chooses = !merges && Object.keys(base?.feats ?? {}).length > 0;
   return {
-    lexemes: lexemesOf(token)
-      .filter((l) => l !== base)
-      .map((l) => l.lexeme),
+    lexemes: (merges ? audible(course, partIdsOf(token, before(course))) : lexemeIdsOf(token)).filter((id) => id !== base?.lexeme),
     label: chooses ? labelOf(course, effectiveFeats(token, entry), entry?.pos) : undefined,
   };
 };
+
+/** What a card about a word's letters credits of it (its spelling, marks or reading): the lexemes it writes. */
+const letters = (token: Token): readonly string[] => lexemeIdsOf(token);
+
+/** Lexemes but the zeros among them (the lexicon's `zero`, ADR 0159): what a word's parts card can lay out. */
+const audible = (course: CourseView, ids: readonly string[]): readonly string[] => {
+  const lexemes = lexemesById(course);
+  return ids.filter((id) => lexemes.get(id)?.zero !== true);
+};
+
+/** Whether a bound lexeme merges before its base (the lexicon's `at: before`, a prefix). */
+const before =
+  (course: CourseView) =>
+  (lexeme: string): boolean =>
+    lexemesById(course).get(lexeme)?.at === "before";
 
 /**
  * Parts a word does not have, to offer beside its own (ADR 0152), from its unit or earlier (ADR
@@ -1379,11 +1404,13 @@ const otherParts = (ctx: MakeContext, s: BundleSentence, token: Token, whole: Ta
     offered.set(part.id, part);
     if ((nearness.get(part.id) ?? -1) < near) nearness.set(part.id, near);
   };
+  // A word made by merging lexemes (ADR 0159) is offered lexemes alone: a form's name is no part of it.
+  const merges = mergedBase(token);
   for (const [other, attestedWords] of attested.byLexeme) {
     const near = other === lexeme ? 2 : sameKind(kind, lexemes.get(other)) ? 1 : 0;
     for (const w of attestedWords) {
       for (const id of w.carried.lexemes) consider(lexemePart(course, id, false), near);
-      const label = w.carried.label;
+      const label = merges ? undefined : w.carried.label;
       const gloss = label?.gloss[course.supportKey];
       if (label === undefined || gloss === undefined) continue;
       if (carried.label !== undefined && overlapping(course, carried.label, label, kind?.pos)) continue;
@@ -1405,7 +1432,10 @@ const otherParts = (ctx: MakeContext, s: BundleSentence, token: Token, whole: Ta
     .sort((a, b) => b.score - a.score);
   const formParts: WordPart[] = [];
   const shown = new Set<string>([...parts, ...words].map((p) => surfaceOf(p.text ?? p.gloss)));
-  for (const { id } of order) {
+  // A form first (a part no orthography spells, named): a card asks which forms a word has, and
+  // offering clitics alone beside its own would say so. Then the rest, nearest first.
+  const named = order.filter(({ id }) => offered.get(id)?.text === undefined);
+  for (const { id } of [...named.slice(0, 1), ...order]) {
     if (formParts.length === 3) break;
     const part = offered.get(id);
     const label = part === undefined ? undefined : surfaceOf(part.text ?? part.gloss);
@@ -1472,7 +1502,7 @@ export const makeSpellingChoice = (ctx: MakeContext, s: BundleSentence): GapFill
   // leave a wrong answer once those the accept set takes are set aside.
   const candidates = [...tokens.keys()].filter((i) => askable(tokens[i] as Token));
   const order = [
-    ...new Set([...candidates.filter((i) => asked(ctx, s, tokens[i] as Token)), ...candidates.filter((i) => introduces(ctx, tokens[i] as Token)), ...candidates]),
+    ...new Set([...candidates.filter((i) => asked(ctx, s, tokens[i] as Token, letters)), ...candidates.filter((i) => introduces(ctx, tokens[i] as Token)), ...candidates]),
   ];
   for (const at of order) {
     const target = tokens[at] as Token;
@@ -1585,7 +1615,7 @@ export const makeCharRead = (ctx: MakeContext, s: BundleSentence): CharRead | un
   const form = formOf(ctx.course, s);
   if (scheme === undefined || form === undefined) return undefined;
   const readable = (t: Token): boolean => t.kind === "lexical" && t.readings?.[scheme] !== undefined;
-  const again = form.text.tokens.findIndex((t) => readable(t) && asked(ctx, s, t));
+  const again = form.text.tokens.findIndex((t) => readable(t) && asked(ctx, s, t, letters));
   const fresh = form.text.tokens.findIndex((t) => readable(t) && introduces(ctx, t));
   const word = again >= 0 ? again : fresh >= 0 ? fresh : form.text.tokens.findIndex(readable);
   const target = form.text.tokens[word];
@@ -1647,7 +1677,7 @@ export const makeReadingFeature = (ctx: MakeContext, s: BundleSentence): CharRea
     t.kind === "lexical" && t.readings?.[scheme] !== undefined ? readingFeatures(scheme, t.readings[scheme], attested, schemeSpelling(scheme, ctx.course.orthography, t.surface)).filter((f) => f.length >= 2) : [],
   );
   const askable = (t: Token): boolean => (places[form.text.tokens.indexOf(t)]?.length ?? 0) > 0;
-  const again = form.text.tokens.findIndex((t) => askable(t) && asked(ctx, s, t));
+  const again = form.text.tokens.findIndex((t) => askable(t) && asked(ctx, s, t, letters));
   const fresh = form.text.tokens.findIndex((t) => askable(t) && introduces(ctx, t));
   const word = again >= 0 ? again : fresh >= 0 ? fresh : form.text.tokens.findIndex(askable);
   const target = form.text.tokens[word];
@@ -1941,7 +1971,7 @@ const pronouncedWord = (ctx: MakeContext, s: BundleSentence, text: TaggedText, q
     return fresh ?? pool.at(-1);
   };
   // A mistake's word is asked again wherever it qualifies, preferred or not.
-  return all.find((i) => asked(ctx, s, text.tokens[i] as Token)) ?? pick(all.filter(preferred)) ?? pick(all);
+  return all.find((i) => asked(ctx, s, text.tokens[i] as Token, letters)) ?? pick(all.filter(preferred)) ?? pick(all);
 };
 
 /**

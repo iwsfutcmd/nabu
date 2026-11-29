@@ -3812,6 +3812,13 @@ class WrittenLexeme(BaseModel):
             min_length=1,
         ),
     ] = None
+    silent: Annotated[
+        list[LexemeId] | None,
+        Field(
+            description="On a base (ADR 0159): the zero lexemes of `merged` no learner can hear here, since every other value of theirs gives the same word (bar's case on a noun: Hund in every case). Given, never a part: what is learned of a token is its lexemes and the rest of `merged`.",
+            min_length=1,
+        ),
+    ] = None
 
 
 class RubySegment(BaseModel):
@@ -6268,9 +6275,9 @@ class BundleManifest(BaseModel):
         frozen=True,
     )
     formatVersion: Annotated[
-        Literal[7],
+        Literal[8],
         Field(
-            description="7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated."
+            description="8: 7 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, and a base names the zeros no one can hear there (a token's `silent`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated."
         ),
     ]
     id: Annotated[
@@ -6845,6 +6852,12 @@ class BundleLexeme(BaseModel):
         Literal["before"] | None,
         Field(
             description="A lexeme that merges before its base (its `on.at`: a prefix, apc's impf-3), so a word's merged lexemes stand in their order around it (a token's `merged`, the lexicon's `merges`). Absent: after it, or a lexeme that merges onto none."
+        ),
+    ] = None
+    zero: Annotated[
+        Literal[True] | None,
+        Field(
+            description="A lexeme that merges and writes nothing in any allomorph (ADR 0159: hbo's qatal, a noun's singular): heard only by contrast with what could stand in its place, so it is credited where a card shows it and never asked or due on its own."
         ),
     ] = None
     feats: Annotated[

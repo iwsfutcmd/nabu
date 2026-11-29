@@ -341,11 +341,12 @@ describe("rules and forms have entries (ruleEntries)", () => {
     expect(entries.filter(ruleMatcher(apc, "zzzzqq"))).toEqual([]);
   });
 
-  it("apc: a rule the learner met, with its gloss", () => {
+  it("apc: a rule and an affix the learner met, each with its gloss; no feature value (ADR 0159)", () => {
     const apc = loadCourse("apc");
     const { state } = twoDays(apc, 20);
-    const rules = ruleEntries(apc, state).filter((e) => e.kind === "rule");
-    for (const r of rules) expect(r.label, r.part).toBeDefined();
-    expect(rules.length + ruleEntries(apc, state).filter((e) => e.kind === "feature").length).toBeGreaterThan(0);
+    const entries = ruleEntries(apc, state);
+    for (const e of entries) if (e.kind !== "feature") expect(e.label, e.part).toBeDefined();
+    expect(entries.filter((e) => e.kind === "lexeme").length).toBeGreaterThan(0);
+    expect(entries.filter((e) => e.kind === "feature")).toEqual([]);
   });
 });

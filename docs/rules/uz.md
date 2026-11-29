@@ -129,8 +129,8 @@ are the session's choices).
 - **Pronoun stems**: with the merge, pronouns have paradigms (the cases the course writes on them), so u and bu take
   un-, bun- before a case beginning with d or g (unga, unda, undan, ungacha; bunga …), and men, sen take -i for the
   accusative (meni) as they take -ing for the genitive (Sjoberg pp. 88-90). shu is not in the lexicon.
-- **The tokens** list the zeros with no surface; the compiler folds them into the base's values, given, never a part
-  (no node introduces a uz value). A converter wrote them: 1,002 nominal tokens took `nom` (728 written alone), 14
+- **The tokens** list the zeros with no surface; the compiler folds them into the base's values (since 2026-11-29 each
+  is a part where it is heard, introduced by its first lesson, never scheduled alone: ADR 0159). A converter wrote them: 1,002 nominal tokens took `nom` (728 written alone), 14
   past verbs and edi `p3`, the two bare stems `imp.sg`. The token check gives all 2,504 tokens as before (2,502 by the
   rules, hamma's hammasi by its pinned form); every token is complete (none `missing`); every token's lexemes, picked
   in any order, merge back as written (packages/core/test/merge-order-uz.test.ts; -mi's tokens left out, as -mu's in

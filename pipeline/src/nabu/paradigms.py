@@ -41,7 +41,7 @@ from typing import Any, cast
 from nabu.corecli import CoreCli
 from nabu.forms import Site, language_args
 from nabu.lexicon import Language
-from nabu.schema.models import BundleLexicon, BundleUnit, OrthographyProfile
+from nabu.schema.models import BundleLexicon, BundleUnit, Lexeme, OrthographyProfile
 
 Feats = dict[str, str]
 
@@ -140,6 +140,86 @@ def _merging_affixes(lang: Language) -> dict[str, Feats]:
         for entry in lang.lexicon.lexemes
         if entry.on is not None and entry.realises
     }
+
+
+def is_zero(entry: Lexeme) -> bool:
+    """Whether a merging lexeme writes nothing in any allomorph (hbo's qatal, a noun's singular):
+    a zero, heard only by contrast with what could stand in its place (ADR 0159)."""
+    return entry.on is not None and not any(a.form or a.prefix for a in entry.allomorphs or [])
+
+
+def zero_cell(written: Sequence[Mapping[str, Any]]) -> Feats:
+    """The cell a token's base stands in: its values, those its merged lexemes bring folded in
+    (`_fold_merged`). What `silent_zeros` and the compiler's parts read a token by."""
+    base = _base(written)
+    return {} if base is None else _feats(base.get("feats"))
+
+
+def silent_zeros(lang: Language, sites: Iterable[Site], cli: CoreCli) -> set[tuple[str, str, str]]:
+    """The zero lexemes the course's tokens merge that no learner can hear (ADR 0159: a zero is
+    learned by contrast), as (base, zero, cell key) for a base in that cell: where the base, with
+    any of the zero's values changed for another the language declares, is made by merging (by
+    @nabu/core, not strict: a cell only zeros make is still a word, Frau in the accusative) and
+    every form so made is its own (bar's case on a noun: Hund in every case). A zero some other
+    value changes is heard (hbo's qatal against the yiqtol, a noun's singular against its plural);
+    so is one no other value makes a word of, which nothing shows silent (hbo's jussive, whose
+    cells name no person: a cell nothing merges for is the citation form, no word of that cell)."""
+    if not merging(lang):
+        return set()
+    values = _names(_dumped(lang.declared).get("features"))
+    # (base, cell key) -> the cell, and every (base, zero, cell key) with its other cells.
+    cells: dict[tuple[str, str], Feats] = {}
+    asked: dict[tuple[str, str, str], list[str]] = {}
+    for site in sites:
+        base = _base(site.written)
+        if base is None or not site.merged:
+            continue
+        ident = _lexeme_id(base.get("lexeme"))
+        cell = zero_cell(site.written)
+        key = cell_key(cell)
+        cells.setdefault((ident, key), cell)
+        for w in site.merged:
+            zero = _lexeme_id(w.get("lexeme"))
+            entry = lang.get(zero)
+            if entry is None or w.get("base") or not is_zero(entry) or (ident, zero, key) in asked:
+                continue
+            others: list[str] = []
+            for name, value in dict(entry.realises or {}).items():
+                if str(name) not in cell:
+                    continue
+                for other in values.get(str(name), []):
+                    if other != str(value):
+                        changed = {**cell, str(name): other}
+                        cells.setdefault((ident, cell_key(changed)), changed)
+                        others.append(cell_key(changed))
+            asked[(ident, zero, key)] = others
+    by_base: dict[str, list[str]] = {}
+    for ident, key in cells:
+        by_base.setdefault(ident, []).append(key)
+    requests = [
+        {
+            "op": "paradigm",
+            **language_args(lang),
+            "lexeme": ident,
+            "cells": [cells[(ident, k)] for k in keys],
+            "spellings": False,
+            "strict": False,
+        }
+        for ident, keys in by_base.items()
+    ]
+    #: Each cell's form where lexemes were merged to make it (None otherwise).
+    form: dict[tuple[str, str], str | None] = {}
+    for (ident, keys), answer in zip(by_base.items(), cli.batch(requests), strict=True):
+        for k, r in zip(keys, _items(answer), strict=True):
+            form[(ident, k)] = _realised(r)[0] if _merged(r) else None
+    silent: set[tuple[str, str, str]] = set()
+    for (ident, zero, key), others in asked.items():
+        own = form.get((ident, key))
+        made = [form.get((ident, k)) for k in others]
+        made = [f for f in made if f is not None]
+        if own is not None and made and all(f == own for f in made):
+            silent.add((ident, zero, key))
+    return silent
 
 
 def merging_categories(lang: Language) -> list[str]:

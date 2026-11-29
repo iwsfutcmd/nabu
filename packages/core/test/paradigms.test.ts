@@ -158,17 +158,18 @@ describe("credit for another form read back as lexemes (ADR 0159)", () => {
   const grader = createGrader(latn);
   const ORTH = "apc-Latn/arabizi";
   const WE = "Aspect=Perf;Number=Plur;Person=1";
-  // A sentence whose verb is in the past, I (perf-1sg), its tense a part: typed with the we-ending.
+  // A sentence whose verb is in the past, I (perf-1sg, a part: what is learned is lexemes): typed
+  // with the we-ending.
   const pick = allSentences(latn).flatMap((s) => {
     const form = s.forms[ORTH];
-    if (!s.production || form?.reverse === undefined || !s.parts.includes("feature:Aspect=Perf")) return [];
+    if (!s.production || form?.reverse === undefined || !s.parts.includes("lexeme:perf-1sg")) return [];
     const token = form.text.tokens.find((t) => t.lexemes?.length === 1 && t.lexemes[0]?.merged?.join() === "lexeme:perf-1sg");
     const lexeme = token?.lexemes?.[0]?.lexeme;
     const we = paradigmForms(latn.lexicon, ORTH).find((f) => f.lexeme === lexeme && f.cell === WE)?.spelling;
     return token === undefined || lexeme === undefined || we === undefined || we === token.surface ? [] : [{ s, form, word: token.surface, we, lexeme }];
   })[0];
 
-  it("misses only what the typed ending got wrong: the person, not the past or the verb", () => {
+  it("misses only the lexeme the typed ending put another in place of: -t, not the verb", () => {
     if (pick === undefined) throw new Error("apc has no such sentence");
     const ex: Exercise = { template: "translate-type.l1-l2", id: `translate-type.l1-l2:${pick.s.id}`, item: pick.s.id, parts: pick.s.parts, orthography: ORTH, prompt: pick.s.translations[latn.supportKey]?.text as TaggedText, accept: pick.form.reverse as string, canonical: pick.form.text };
     const typed = surfaceOf(pick.form.text).replace(pick.word, pick.we);
@@ -176,7 +177,8 @@ describe("credit for another form read back as lexemes (ADR 0159)", () => {
     expect(outcome.labels).toContain("grammatical");
     const credits = creditOf(ex, outcome, latn.profiles, lexemesById(latn));
     expect(credits.find((c) => c.part === pick.lexeme)?.status).toBe("right");
-    // Both endings bring the past: the tense was right.
-    expect(credits.find((c) => c.part === "feature:Aspect=Perf")?.status).toBe("right");
+    expect(credits.find((c) => c.part === "lexeme:perf-1sg")?.status).toBe("wrong");
+    // No feature value is a part (ADR 0159): nothing is credited by a value.
+    expect(credits.filter((c) => c.part.startsWith("feature:"))).toEqual([]);
   });
 });

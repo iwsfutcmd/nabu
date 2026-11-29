@@ -18,7 +18,6 @@ import {
   isCorrect,
   labelOf,
   lessonNodes,
-  lexemeIdsOf,
   lexemesById,
   makePartsWhole,
   makeWholeParts,
@@ -34,7 +33,7 @@ import {
   type WordPart,
 } from "../src/lesson/index.ts";
 import { labelId } from "../src/lesson/templates.ts";
-import { effectiveFeats } from "../src/lesson/lexemes.ts";
+import { effectiveFeats, mergedBase, partIdsOf } from "../src/lesson/lexemes.ts";
 import { surfaceOf } from "../src/text/index.ts";
 import { rightAnswer, wrongAnswer } from "./answers.ts";
 import { eventFactory, loadCourse, manifestOf } from "./learner-fixtures.ts";
@@ -202,8 +201,9 @@ describe.each(COURSES)("the parts cards of %s (%s)", (id, orthography, forms) =>
       // beside feminine plural): it might be true of the word too. No other part is a lexeme the word writes.
       const base = token === undefined ? undefined : baseOf(token);
       const entry = lexemesById(course).get(base?.lexeme ?? "");
-      const carried = token === undefined || Object.keys(base?.feats ?? {}).length === 0 ? undefined : labelOf(course, effectiveFeats(token, entry), entry?.pos);
-      const written = token === undefined ? [] : lexemeIdsOf(token);
+      // A word made by merging lexemes stands in no named form: its lexemes are its form (ADR 0159).
+      const carried = token === undefined || mergedBase(token) || Object.keys(base?.feats ?? {}).length === 0 ? undefined : labelOf(course, effectiveFeats(token, entry), entry?.pos);
+      const written = token === undefined ? [] : partIdsOf(token);
       for (const [i, option] of apart.options.entries()) {
         if (apart.solution.includes(i)) continue;
         expect(option.base, sentence.id).toBeUndefined();
