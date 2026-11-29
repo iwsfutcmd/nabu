@@ -437,6 +437,7 @@ export const compileLanguage = (declared: LanguageDeclaration, lexicon: Lexicon)
     for (const a of lexeme.allomorphs ?? []) {
       conditionPatterns(`${lexeme.id} allomorph`, a.after);
       conditionPatterns(`${lexeme.id} allomorph`, a.before);
+      conditionPatterns(`${lexeme.id} allomorph`, a.base);
       // A circumfix's part before the base is of a lexeme after it; an allomorph that is no form has no part of one.
       if (a.prefix !== undefined && lexeme.on?.at === "before") errors.push(`${lexeme.id}: an allomorph's prefix is a circumfix's, of a lexeme after its base`);
       if (a.none === true && (a.form !== undefined || a.prefix !== undefined || a.free === true)) errors.push(`${lexeme.id}: an allomorph that is none has no form, prefix or free variant`);
@@ -468,12 +469,21 @@ const conditionHolds = (lang: CompiledLanguage, when: Condition | undefined, lex
   if (when.feats !== undefined && !hasValues(cell, when.feats)) return false;
   if (when.own !== undefined && !hasValues(lang.own.get(lexeme.id) ?? lexeme.feats ?? {}, when.own)) return false;
   if (when.class !== undefined && !(blocking && (lexeme.classes ?? []).includes(when.class))) return false;
+  return formHolds(lang, when, lexeme);
+};
+
+/**
+ * Whether a lexeme's lexical form ends so (`ends`), begins so (`starts`) or ends in what a pattern matches (`endsIn`),
+ * read whole or up to its first boundary: a rule's `when`, and an allomorph's `base` (of its token's base lexeme: its
+ * lemma, whatever stem a `strip` or a listed form makes of it). The form is no class: it holds with blocking off too.
+ */
+const formHolds = (lang: CompiledLanguage, c: { readonly ends?: string; readonly starts?: string; readonly endsIn?: string }, lexeme: Lexeme): boolean => {
   const whole = typeof lexeme.form === "string" ? lexeme.form.normalize("NFC") : undefined;
   const readings = whole === undefined ? [] : whole.includes("+") ? [whole, whole.split("+")[0] as string] : [whole];
-  if (when.ends !== undefined && !readings.some((f) => f.endsWith((when.ends as string).normalize("NFC")))) return false;
-  if (when.starts !== undefined && !readings.some((f) => f.startsWith((when.starts as string).normalize("NFC")))) return false;
-  if (when.endsIn !== undefined) {
-    const p = lang.patterns.get(when.endsIn);
+  if (c.ends !== undefined && !readings.some((f) => f.endsWith((c.ends as string).normalize("NFC")))) return false;
+  if (c.starts !== undefined && !readings.some((f) => f.startsWith((c.starts as string).normalize("NFC")))) return false;
+  if (c.endsIn !== undefined) {
+    const p = lang.patterns.get(c.endsIn);
     if (p === undefined || !readings.some((f) => endsIn(p, unitsOf(f)))) return false;
   }
   return true;
@@ -692,7 +702,7 @@ const build = (lang: CompiledLanguage, id: string, cell: UdFeatures, options: Re
     // No rule: a stem in its citation cell; an affix's own form, always.
     if (winner?.stem !== undefined) return isCitation ? ok({ units: unitsOf(winner.stem), status: winner.status, steps: [], whole: false, lexeme }) : err({ kind: "no-rule", cell });
     if (lexeme.pos === undefined) {
-      const own = typeof form === "string" ? form : (lexeme.allomorphs ?? []).find((a) => a.after === undefined && a.before === undefined && a.form !== undefined && a.free !== true)?.form;
+      const own = typeof form === "string" ? form : (lexeme.allomorphs ?? []).find((a) => !conditioned(a) && a.form !== undefined && a.free !== true)?.form;
       return own === undefined ? err({ kind: "form", lexeme: lexeme.id }) : ok({ units: unitsOf(own), status: "given", steps: [], whole: false, lexeme });
     }
     return err({ kind: typeof form === "string" || isRadical(form) ? "no-rule" : "form", ...(typeof form === "string" || isRadical(form) ? { cell } : { lexeme: lexeme.id }) } as RealiseError);
@@ -818,6 +828,8 @@ interface TokenBase {
   readonly lexemes?: ReadonlySet<string>;
   /** false: its stated classes passed over, as blocking off passes them over in rules (ADR 0145: what a learner would regularise). */
   readonly blocking?: boolean;
+  /** The token's base lexeme, on whichever side the lexeme stands: what an allomorph's `base` reads (its lexical form). */
+  readonly of?: Lexeme;
 }
 
 /**
@@ -859,11 +871,16 @@ const contextHolds = (lang: CompiledLanguage, c: Condition, units: readonly Unit
  * Whether an allomorph's conditions hold where it would stand: `after` of what it follows
  * (`preceding`), `before` of what it stands before (`following`, or the next word, `next`, where
  * nothing follows in the token); both of the token's base (`base`: its cell, and its lexeme given
- * only where this lexeme follows it, for `after`).
+ * only where this lexeme follows it, for `after`); `base` of the base lexeme's own lexical form
+ * (`formHolds`), on either side.
  */
 const allomorphHolds = (lang: CompiledLanguage, a: Allomorph, preceding: readonly Unit[], following: readonly Unit[], next?: Lexeme, base?: TokenBase): boolean =>
   (a.after === undefined || contextHolds(lang, a.after, preceding, undefined, base)) &&
-  (a.before === undefined || contextHolds(lang, a.before, following, following.length === 0 ? next : undefined, base === undefined ? undefined : { cell: base.cell, ...(base.lexemes !== undefined && { lexemes: base.lexemes }) }));
+  (a.before === undefined || contextHolds(lang, a.before, following, following.length === 0 ? next : undefined, base === undefined ? undefined : { cell: base.cell, ...(base.lexemes !== undefined && { lexemes: base.lexemes }) })) &&
+  (a.base === undefined || (base?.of !== undefined && formHolds(lang, a.base, base.of)));
+
+/** Whether an allomorph states a condition (`after`, `before`, `base`): else it is the one used elsewhere. */
+const conditioned = (a: Allomorph): boolean => a.after !== undefined || a.before !== undefined || a.base !== undefined;
 
 /**
  * The allomorph of a lexeme written beside others: the first with a form, or that is none, whose
@@ -872,8 +889,8 @@ const allomorphHolds = (lang: CompiledLanguage, a: Allomorph, preceding: readonl
  */
 const chosenAllomorph = (lang: CompiledLanguage, lexeme: Lexeme, preceding: readonly Unit[], following: readonly Unit[], next?: Lexeme, base?: TokenBase): Allomorph | undefined => {
   const all = (lexeme.allomorphs ?? []).filter((a) => (a.form !== undefined || a.none === true) && a.free !== true);
-  const holds = (a: Allomorph): boolean => (a.after !== undefined || a.before !== undefined) && allomorphHolds(lang, a, preceding, following, next, base);
-  return all.find(holds) ?? all.find((a) => a.after === undefined && a.before === undefined);
+  const holds = (a: Allomorph): boolean => conditioned(a) && allomorphHolds(lang, a, preceding, following, next, base);
+  return all.find(holds) ?? all.find((a) => !conditioned(a));
 };
 
 /**
@@ -1324,7 +1341,7 @@ export const realiseToken = (lang: CompiledLanguage, written: readonly WrittenLe
       // A lexeme each of whose forms is chosen by what stands beside it (hbo's cons: a zero after a noun whose
       // construct is its absolute; bar's plural by its noun's class) is chosen with the others, below.
       const allomorphs = (lexemes[k] as Lexeme).allomorphs ?? [];
-      if (allomorphs.some((a) => (a.form !== undefined && a.free !== true) || a.after !== undefined || a.before !== undefined)) {
+      if (allomorphs.some((a) => (a.form !== undefined && a.free !== true) || conditioned(a))) {
         initial.push([]);
         continue;
       }
@@ -1365,7 +1382,7 @@ export const realiseToken = (lang: CompiledLanguage, written: readonly WrittenLe
       for (let k = baseAt + 1; k < written.length; k++) {
         if (fixed.has(k) || own[k] !== undefined || coveredAt(k)) continue;
         const a = after(pieces, k);
-        const of: TokenBase = { lexeme: baseLexeme, cell, lexemes: present, blocking: options.blocking ?? true };
+        const of: TokenBase = { lexeme: baseLexeme, cell, lexemes: present, blocking: options.blocking ?? true, of: baseLexeme };
         const f = allomorphOf(lang, lexemes[k] as Lexeme, joinedIn(pieces, 0, k), a.units, a.next, of);
         if (f === undefined) return err({ kind: "form", lexeme: (lexemes[k] as Lexeme).id });
         pieces[k] = unitsOf(f);
@@ -1374,12 +1391,12 @@ export const realiseToken = (lang: CompiledLanguage, written: readonly WrittenLe
       // The base's own form chosen by what follows (bad- before -na; 7da3shar before a noun).
       if (ownBase && !fixed.has(baseAt)) {
         const a = after(pieces, baseAt);
-        const f = allomorphOf(lang, baseLexeme, [], a.units, a.next, { cell, lexemes: present });
+        const f = allomorphOf(lang, baseLexeme, [], a.units, a.next, { cell, lexemes: present, of: baseLexeme });
         if (f !== undefined) pieces[baseAt] = unitsOf(f);
       }
       for (let k = baseAt - 1; k >= 0; k--) {
         if (fixed.has(k) || own[k] !== undefined || coveredAt(k)) continue;
-        const f = allomorphOf(lang, lexemes[k] as Lexeme, joinedIn(pieces, 0, k), joinedIn(pieces, k + 1, written.length), undefined, { cell, lexemes: present });
+        const f = allomorphOf(lang, lexemes[k] as Lexeme, joinedIn(pieces, 0, k), joinedIn(pieces, k + 1, written.length), undefined, { cell, lexemes: present, of: baseLexeme });
         if (f === undefined) return err({ kind: "form", lexeme: (lexemes[k] as Lexeme).id });
         pieces[k] = unitsOf(f);
       }
@@ -1432,7 +1449,7 @@ export const realiseToken = (lang: CompiledLanguage, written: readonly WrittenLe
     const following = k < baseAt ? joinedIn(forms, k + 1, written.length) : a.units;
     const nextWord = k >= baseAt ? a.next : undefined;
     // The token's base, as `choose` gives it to each place.
-    const of: TokenBase = k > baseAt ? { lexeme: baseLexeme, cell, lexemes: present, blocking: options.blocking ?? true } : { cell, lexemes: present };
+    const of: TokenBase = k > baseAt ? { lexeme: baseLexeme, cell, lexemes: present, blocking: options.blocking ?? true, of: baseLexeme } : { cell, lexemes: present, of: baseLexeme };
     return freeOf(lang, lexemes[k] as Lexeme, preceding, following, nextWord, of)
       .map(unitsOf)
       .filter((u) => textOf(u) !== textOf(f));

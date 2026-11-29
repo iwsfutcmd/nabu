@@ -7,12 +7,13 @@
 #    kept apart (نُوروز noruz, رَو rav).
 #  - Consonants one letter a sound: b p t j č x d r z ž s š f q ġ k g l m n v h y, and ʿ for ع. The letters that say the
 #    same sound are not kept apart (ت ط t; ث س ص s; ذ ز ض ظ z; ح ه h): a transcription of the sound, not a transliteration.
-#    REVIEW: ق q and غ ġ are kept apart, as most transcriptions do, though Tehran says them alike.
+#    ق q and غ ġ are kept apart: Tehran says them alike, but some dialects still tell them apart (the owner, 2026-11-29).
 #  - A hyphen where the Arabic writes a half-space (کتاب\u200cها ketāb-hā, سه\u200cشنبه se-šanbe), after a verb's prefix (mí-ravam,
 #    bé-xaram, ná-raftam, né-mi-xoram) and before a clitic (a lexeme marked `clitic`: the ezafe ketāb-e, xāne-ye, ġazā-ye;
 #    the indefinite rang-i, xāne-i; the possessives pedar-am, otāq-at).
 #  - Stress, with an acute where it is not on the word's last syllable before any clitic: a verb's first prefix (mí-ravam,
-#    né-mi-xoram, bé-bin), and the few words whose own stress is not final, marked in their lexical forms with U+0301 on
+#    né-mi-xoram, bé-bin), else its stem's last syllable before its person ending (ráftam, dā́ram: Yousef 2018, 2.1.4),
+#    and the few words whose own stress is not final, marked in their lexical forms with U+0301 on
 #    the stressed vowel (bále, ámmā, lótfan, máʿmulan, kámi, bébaxšid, béfarmāyid). Everything else is stressed on its
 #    last syllable (ketā́b, raftám, ketāb-hā́), which is not marked; a clitic is never stressed (ketā́b-e is ketāb-e).
 #  - No capitals: the ruby stands over each word, names too (ʿali, tehrān).
@@ -38,6 +39,9 @@ spell:
     K: "[ءأؤئبپتثجچحخدذرزژسشصضطظعغفقکگلمنه]"
     V: "[\u064e\u064f\u0650]"
     LV: "[āiu]"
+    # LA a vowel and LC a consonant once written in Latin (for the verb's stress).
+    LA: "[aeiouā]"
+    LC: "[bpjčxdrzžsšfqġkglmnvhytʿʾ]"
   rules:
   # What the Arabic writes and does not say (U+06DF: the ه of a final -e, the و of خوا), and a clitic's tatweel.
   - {find: "{L}\u06df", to: ""}
@@ -92,5 +96,9 @@ spell:
   - find: "{K}"
     map: {ء: ʾ, أ: ʾ, ؤ: ʾ, ئ: ʾ, ب: b, پ: p, ت: t, ث: s, ج: j, چ: č, ح: h, خ: x, د: d, ذ: z, ر: r, ز: z, ژ: ž, س: s,
           ش: š, ص: s, ض: z, ط: t, ظ: z, ع: ʿ, غ: ġ, ف: f, ق: q, ک: k, گ: g, ل: l, م: m, ن: n, ه: h}
+  # A verb's person endings take no stress (Yousef 2018, 2.1.4): with no prefix, the stress is on the stem's last
+  # syllable, before the ending (ráftam, dā́ram, hástam, āmádid; āmad, with none, is final). After the clitics' change
+  # to `=`, a `+` before m d nd im id i at a word's end is only ever such an ending; a prefix has taken the stress.
+  - {find: "{LA}", after: "^{LC}*([aeiouā]{LC}*)*", before: "{LC}{LC}*[aeo]?+(m|d|nd|im|id|i)$", to: "{LA}\u0301"}
   # A half-space, a clitic's join, or both: one hyphen. Other boundaries are dropped.
   - {find: "[+=]?\u200c|=", to: "-"}

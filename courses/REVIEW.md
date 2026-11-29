@@ -169,11 +169,11 @@ With an account on a server, corrections also reach the review queue at `/admin/
     accept sets drop the تو forms. Should colloquial شماها also be accepted? The singular stays
     untagged: شما is also the polite singular, so a "to one person" tag would rule nothing out until
     register (T–V) is modelled.
-13. **The transcription** ([ADR 0160](../docs/adr/0160-persian-transcription.md), Proposed; docs/rules/fa.md, "The
+13. **The transcription** ([ADR 0160](../docs/adr/0160-persian-transcription.md), accepted 2026-11-29; docs/rules/fa.md, "The
     transcription"). A Latin ruby, off until chosen, written from the lexical forms. Check:
-    - the stress: unmarked on the last syllable before a clitic, an acute on a verb's first prefix (mí-ravam,
-      né-mi-xoram) and on bále, ámmā, lótfan, máʿmulan, kámi, bébaxšid, béfarmāyid; the days of the week left final;
-    - ق q beside غ ġ (Tehran says them alike), ʿ for every ع, no capitals;
+    - the stress (its rules checked against Yousef 2018, 2.1.4): ámmā, lótfan, máʿmulan, which he leaves unmarked, and
+      the days of the week left final;
+    - ʿ for every ع, no capitals (ق q and غ ġ stay apart: the owner);
     - the guesses where the form leaves a letter open: siyāh, xiyābān, piyāde with a glide, daryā without (its form now
       carries a sign of no vowel), šalvār, ru-ye, va;
     - the hyphens: the ezafe, the indefinite and the possessives (ketāb-e, rang-i, pedar-am), every half-space
