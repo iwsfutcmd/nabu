@@ -161,8 +161,72 @@ cells and paradigms.
   (the ketiv); הֵמָּה beside הֵם; אֵין beside the lemma אַיִן; מָה, מַה, מֶה; נׇעֳמִי (lexicon, qamets qatan) beside
   נָעֳמִי (tokens). Each is a free variant of its cell.
 
+## hbo merges lexemes (ADR 0158; 2026-11-29)
+
+hbo is the fifth course language in the merge model (after apc, chg, uz and fa), as ADR 0159 step 2 asks. Its tokens
+no longer choose a verb's, an adjective's or a noun's values: they list the lexemes that bring them, and the
+realisation rules that added text by feature value are those lexemes' allomorphs. Every lexeme is REVIEW (JM's
+sections as above); every form, spelling, reading, pointing, context and clip is as it was.
+
+- **The verb forms** (lexicons/hbo/lexemes.yaml): the course tags the perfect Aspect=Perf and the imperfect Aspect=Imp,
+  but the wayyiqtol Tense=Past and the weqatal Tense=Fut with no aspect (Mood=Ind and VerbForm=Fin on all four), so
+  the conjugation is its own lexeme and the person affixes are shared: `qatal` (∅, beside the weqatal's vav) and
+  `weqatal` (וְ, JM § 43) before the perfect's endings; `yiqtol` (∅) and `wayyiqtol` (וַ, which rule:hbo-wayyiqtol's
+  rewrites double after, JM § 47) with the prefixes. `jus` and `coh` are zeros whose tokens are stored whole (they
+  name no person, below); `impv` (∅, the imperfect's stem with no prefix, JM § 48), `inf`, `infabs`, `ptc` (all ∅)
+  choose their stems.
+- **The persons**: the perfect's endings `perf-1cs` -tî … `perf-3cp` -û (`perf-3ms` ∅), onto the perfect or the
+  weqatal, each choosing the perfect's stem (perf-c, perf-h, perf-v, perf-3fs as the rule's branches did); the
+  prefixes `impf-1cs` ʾe-, `impf-1cp` ni-, `impf-2` ti-, `impf-3` yi- (ti- before -nâ: the 3fp, JM § 44), `impf-3fs`
+  ti-, onto a bare verb, choosing the imperfect's stem or, in the wayyiqtol, its short form; the endings the imperfect
+  and the imperative share, `fs.verb` -î, `mp.verb` -û, `fp.verb` -nâ, `ms.verb` ∅.
+- **Agreement** (JM § 89): `fs` -â (the active participle's -et is its stem, ptc-fs), `mp` -îm, `fp` -ôṯ, `ms` ∅, onto
+  an adjective, a noun that takes either gender (עִבְרִי, רָעָה) or a verb as its participle; `pass` (∅) after them
+  chooses the passive participle's stem (ptcp in the masculine singular, else ptcp-v).
+- **A noun's number and state**: `sg` ∅; `pl`, `du` and `cons` have no form of their own, the noun storing its plural,
+  dual and construct as before (a bare -îm would ship a wrong plural for most nouns); `cons` is a zero after a noun of
+  the class construct-same, whose construct singular rule:hbo-construct, now a stem rule, gives. עַם, חֶרֶב and
+  שֶׁקֶר joined that class (JM § 92: a monosyllable whose vowel does not reduce, segolates).
+- **The stems name the word's values** they hold of (language.yaml): the short form (wayy) Tense=Past, the
+  imperative's Mood=Imp, the imperfect's Mood Ind, Jus or Opt, the passive participle's Voice=Pass (ptcp also the
+  masculine singular). So an ending the imperfect and the imperative share takes each only in its own, and no verb
+  without an imperative or a passive participle gets one from another stem.
+- **What a word requires** (language.yaml `requires`): a verb a form, a noun a number, an adjective a gender and a
+  number; a conjugation, the imperative and the participle require a person or a number. אֵין, יֵשׁ and לִקְרַאת never
+  inflect (`requires: []`). The order is each lexeme's `on`: the conjugation onto a bare verb, the person after it
+  (the perfect's endings onto a word with Aspect=Perf or Tense=Fut); a prefix before the stem, the wayyiqtol's vav
+  onto a word with a person and no form yet; the endings onto a word with a person; the noun's number, then its
+  state. The clitics state their side (וְ, הַ, הֲ onto a complete word; בְּ, לְ, כְּ, מִן, שֶׁ before), and so do the
+  suffixed pronouns and the directional -â (after, onto a complete word).
+- **The tokens**: a converter asked core's `mergeFor` which lexemes bring each value set the tokens chose (419, all
+  found) and rewrote 1,624 tokens: 209 wayyiqtol, 97 yiqtol, 82 qatal, 18 weqatal, 91 imperatives, 25 jussives, 10
+  cohortatives, 68 infinitives, 74 participles (8 passive), 753 singular nouns, 125 plural, 6 dual, 97 construct, and
+  an agreement ending on 140 (adjectives, participles, the two nouns of either gender). Every token, folded as the compiler folds it, is the token it was; the token check
+  gives every token the same verdict, form, status and spellings (2,452: 1,543 given exactly, 909 by a pinned or
+  listed form, 70 of them by a free variant, none unaccounted); every token is complete but לִשְׂחוֹק, whose verb
+  form the course leaves unnamed; every token's merging lexemes, picked in any order, merge back as written
+  (packages/core/test/merge-order-hbo.test.ts). conformance/realise-hbo.json lists the tokens so; every form is
+  unchanged, and the realisation rules' steps are gone (merging a lexeme is no rule; the rewrites remain).
+- **What ships**: the units are byte for byte as they were. The lexicon's paradigms lost four construct singulars
+  that were wrong: a stored singular had stood for the construct of אָב, חֵצִי, לַיְלָה and אֳנִיָּה (their constructs
+  are אֲבִי, חֲצִי, לֵיל, אֳנִיַּת; none is stored, so none is shipped now). `nabu forms prune` removed one spelled-only
+  copy the agreement ending now gives (עִבְרִיָּה's letters).
+- **Engine** (commit `feat(core): what a merged word's stored forms and zeros say`): a form that names no values fits
+  a word whose values are its own or of no requirement's (יְהֹוָה beside יְהוָה, a name's stem before -â); a stored
+  form's `before` reads past the lexemes it covers; a whole stored form nothing is joined to is final; a word is in
+  its citation cell by all its values; a lexeme whose forms are all chosen by their neighbours is chosen with them.
+
+### Still choosing values (REVIEW)
+
+- The pronouns and demonstratives (אַתְּ, הֵם, זֹאת, אֵלֶּה: 33 tokens) choose their gender and number, as apc's do.
+- The jussive's and cohortative's tokens name no person (above): `jus` and `coh` stand for their whole stored forms;
+  naming the person would let the prefixes merge with them.
+- לִשְׂחוֹק (u20) names nothing, so its verb has no form (incomplete): an infinitive, `inf`, if the owner agrees.
+
 ## For the owner
 
+- The merge: the conjugation as a lexeme of its own beside shared person affixes (the course's tags give the wayyiqtol
+  and weqatal no aspect); `qatal` and `yiqtol` as zeros beside the vavs; `pl`, `du`, `cons` with no form of their own.
 - Every rule above, and the notation's two decisions: the shewa is one sign; a word's first begadkefat is written
   without its dagesh, the spelling's to add.
 - Whether pausal forms written otherwise should be labelled `context: pause` (a pause rule could then replace

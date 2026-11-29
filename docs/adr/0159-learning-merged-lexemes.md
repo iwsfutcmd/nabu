@@ -64,6 +64,9 @@ answer could have held one of them.**
    nominative, the past's third person and the bare imperative, and its paradigms gained labels.
    fa followed (docs/rules/fa.md): its tokens' chosen tense became zero lexemes that choose the stem, the copula's
    negative and independent version lexemes, and its paradigms gained labels.
+   hbo followed on 2026-11-29 (docs/rules/hbo.md): its realisation rules became lexemes (the conjugation, with the
+   wayyiqtol's and weqatal's vavs; the person affixes; agreement; a noun's number and state), its stems name the
+   values they hold of, and its bundle is as it was but for four wrong construct singulars no longer shipped.
 3. **A typed word read back as lexemes**: the bundle's paradigm keyed by the lexemes merged, not by cell, so the
    device looks a word up and never realises (Rules notes). Credit and misses per lexeme; feedback names the lexeme
    that stood in another's place, and a word that breaks an `on` condition says which.

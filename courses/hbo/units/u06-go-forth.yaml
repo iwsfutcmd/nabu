@@ -29,7 +29,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: וַיֵּלֶךְ אַבְרָם׃
-      tokens: [{surface: וַיֵּלֶךְ, lexeme: halakh, feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, readings: {tiberian: wayyḗleḵ}}, {surface: אַבְרָם, lexeme: avram, readings: {tiberian: ʾaḇrām}}]
+      tokens: [{surface: וַיֵּלֶךְ, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: halakh, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyḗleḵ}}, {surface: אַבְרָם, lexeme: avram, readings: {tiberian: ʾaḇrām}}]
       reverse: וילך אברם
   translations:
     en: |-
@@ -42,7 +42,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: לֵךְ׃
-      tokens: [{surface: לֵךְ, lexeme: halakh, feats: {Gender: Masc, Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, readings: {tiberian: lēḵ}}]
+      tokens: [{surface: לֵךְ, lexemes: [{lexeme: halakh, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: lēḵ}}]
       reverse: לך
   translations:
     en: Go!
@@ -53,7 +53,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: לֶךְ־לְךָ׃
-      tokens: [{surface: לֶךְ, lexeme: halakh, feats: {Gender: Masc, Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, readings: {tiberian: leḵ-}}, {surface: לְךָ, lexemes: [{lexeme: le, surface: לְ, base: true, n: 2, head: 3, rel: case}, {lexeme: sfx-2ms, surface: ךָ, n: 3}], readings: {tiberian: ləḵā}}]
+      tokens: [{surface: לֶךְ, lexemes: [{lexeme: halakh, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: leḵ-}}, {surface: לְךָ, lexemes: [{lexeme: le, surface: לְ, base: true, n: 2, head: 3, rel: case}, {lexeme: sfx-2ms, surface: ךָ, n: 3}], readings: {tiberian: ləḵā}}]
       reverse: לך לך
   translations:
     en: |-
@@ -67,7 +67,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: לְכִי׃
-      tokens: [{surface: לְכִי, lexeme: halakh, feats: {Gender: Fem, Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, readings: {tiberian: ləḵî}}]
+      tokens: [{surface: לְכִי, lexemes: [{lexeme: halakh, base: true}, {lexeme: impv}, {lexeme: fs.verb}], readings: {tiberian: ləḵî}}]
       reverse: לכי
   translations:
     en: Go!
@@ -78,7 +78,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: לְכוּ׃
-      tokens: [{surface: לְכוּ, lexeme: halakh, feats: {Gender: Masc, Mood: Imp, Number: Plur, Person: '2', VerbForm: Fin}, readings: {tiberian: ləḵû}}]
+      tokens: [{surface: לְכוּ, lexemes: [{lexeme: halakh, base: true}, {lexeme: impv}, {lexeme: mp.verb}], readings: {tiberian: ləḵû}}]
       reverse: לכו
   translations:
     en: Go!
@@ -89,7 +89,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: לֵךְ אֶל־הַשָּׂדֶה׃
-      tokens: [{surface: לֵךְ, lexeme: halakh, feats: {Gender: Masc, Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, readings: {tiberian: lēḵ}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הַשָּׂדֶה, lexemes: [{lexeme: ha, surface: הַ, n: 3, head: 4, rel: det}, {lexeme: sadeh, surface: שָּׂדֶה, base: true, feats: {Number: Sing}, n: 4}], readings: {tiberian: haśśāḏeh}}]
+      tokens: [{surface: לֵךְ, lexemes: [{lexeme: halakh, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: lēḵ}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הַשָּׂדֶה, lexemes: [{lexeme: ha, surface: הַ, n: 3, head: 4, rel: det}, {lexeme: sadeh, surface: שָּׂדֶה, base: true, n: 4}, {lexeme: sg}], readings: {tiberian: haśśāḏeh}}]
       reverse: לך אל השדה
   translations:
     en: Go to the field!
@@ -100,7 +100,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: לְכִי אֶל־הַשָּׂדֶה׃
-      tokens: [{surface: לְכִי, lexeme: halakh, feats: {Gender: Fem, Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, readings: {tiberian: ləḵî}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הַשָּׂדֶה, lexemes: [{lexeme: ha, surface: הַ, n: 3, head: 4, rel: det}, {lexeme: sadeh, surface: שָּׂדֶה, base: true, feats: {Number: Sing}, n: 4}], readings: {tiberian: haśśāḏeh}}]
+      tokens: [{surface: לְכִי, lexemes: [{lexeme: halakh, base: true}, {lexeme: impv}, {lexeme: fs.verb}], readings: {tiberian: ləḵî}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הַשָּׂדֶה, lexemes: [{lexeme: ha, surface: הַ, n: 3, head: 4, rel: det}, {lexeme: sadeh, surface: שָּׂדֶה, base: true, n: 4}, {lexeme: sg}], readings: {tiberian: haśśāḏeh}}]
       reverse: לכי אל השדה
   translations:
     en: Go to the field!
@@ -111,7 +111,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: לְכוּ אֶל־הַשָּׂדֶה׃
-      tokens: [{surface: לְכוּ, lexeme: halakh, feats: {Gender: Masc, Mood: Imp, Number: Plur, Person: '2', VerbForm: Fin}, readings: {tiberian: ləḵû}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הַשָּׂדֶה, lexemes: [{lexeme: ha, surface: הַ, n: 3, head: 4, rel: det}, {lexeme: sadeh, surface: שָּׂדֶה, base: true, feats: {Number: Sing}, n: 4}], readings: {tiberian: haśśāḏeh}}]
+      tokens: [{surface: לְכוּ, lexemes: [{lexeme: halakh, base: true}, {lexeme: impv}, {lexeme: mp.verb}], readings: {tiberian: ləḵû}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הַשָּׂדֶה, lexemes: [{lexeme: ha, surface: הַ, n: 3, head: 4, rel: det}, {lexeme: sadeh, surface: שָּׂדֶה, base: true, n: 4}, {lexeme: sg}], readings: {tiberian: haśśāḏeh}}]
       reverse: לכו אל השדה
   translations:
     en: Go to the field!
@@ -120,7 +120,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: וַיֵּלֶךְ אַבְרָם אֶל־הָאָרֶץ׃
-      tokens: [{surface: וַיֵּלֶךְ, lexeme: halakh, feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, readings: {tiberian: wayyḗleḵ}}, {surface: אַבְרָם, lexeme: avram, readings: {tiberian: ʾaḇrām}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הָאָרֶץ, lexemes: [{lexeme: ha, surface: הָ, n: 4, head: 5, rel: det}, {lexeme: erets, surface: אָרֶץ, base: true, feats: {Number: Sing}, n: 5}], readings: {tiberian: hāʾā́reṣ}}]
+      tokens: [{surface: וַיֵּלֶךְ, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: halakh, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyḗleḵ}}, {surface: אַבְרָם, lexeme: avram, readings: {tiberian: ʾaḇrām}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הָאָרֶץ, lexemes: [{lexeme: ha, surface: הָ, n: 4, head: 5, rel: det}, {lexeme: erets, surface: אָרֶץ, base: true, n: 5}, {lexeme: sg}], readings: {tiberian: hāʾā́reṣ}}]
       reverse: וילך אברם אל הארץ
   translations:
     en: '[(And|So|Then)] Abram went to the land.'
@@ -129,7 +129,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: בַּיִת
-      tokens: [{surface: בַּיִת, lexeme: bayit, feats: {Number: Sing}, readings: {tiberian: báyiṯ}}]
+      tokens: [{surface: בַּיִת, lexemes: [{lexeme: bayit, base: true}, {lexeme: sg}], readings: {tiberian: báyiṯ}}]
       reverse: בית
   translations:
     en: |-
@@ -140,7 +140,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הַבַּיִת
-      tokens: [{surface: הַבַּיִת, lexemes: [{lexeme: ha, surface: הַ, n: 1, head: 2, rel: det}, {lexeme: bayit, surface: בַּיִת, base: true, feats: {Number: Sing}, n: 2}], readings: {tiberian: habbáyiṯ}}]
+      tokens: [{surface: הַבַּיִת, lexemes: [{lexeme: ha, surface: הַ, n: 1, head: 2, rel: det}, {lexeme: bayit, surface: בַּיִת, base: true, n: 2}, {lexeme: sg}], readings: {tiberian: habbáyiṯ}}]
       reverse: הבית
   translations:
     en: the house
@@ -150,7 +150,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אָבִי בַּבַּיִת׃
-      tokens: [{surface: אָבִי, lexeme: av, feats: {Number: Sing}, readings: {tiberian: ʾāḇî}}, {surface: בַּבַּיִת, lexemes: [{lexeme: be, surface: בַּ, n: 2, head: 3, rel: case}, {lexeme: bayit, surface: בַּיִת, base: true, feats: {Number: Sing}, n: 3}], readings: {tiberian: babbáyiṯ}}]
+      tokens: [{surface: אָבִי, lexemes: [{lexeme: av, base: true}, {lexeme: sg}], readings: {tiberian: ʾāḇî}}, {surface: בַּבַּיִת, lexemes: [{lexeme: be, surface: בַּ, n: 2, head: 3, rel: case}, {lexeme: bayit, surface: בַּיִת, base: true, n: 3}, {lexeme: sg}], readings: {tiberian: babbáyiṯ}}]
       reverse: אבי בבית
   translations:
     en: |-
@@ -163,7 +163,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: בֵּית אָבִיךָ
-      tokens: [{surface: בֵּית, lexeme: bayit, feats: {Number: Sing}, readings: {tiberian: bêṯ}}, {surface: אָבִיךָ, lexemes: [{lexeme: av, surface: אָבִי, base: true, feats: {Number: Sing}}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ʾāḇî́ḵā}}]
+      tokens: [{surface: בֵּית, lexemes: [{lexeme: bayit, base: true}, {lexeme: sg}], readings: {tiberian: bêṯ}}, {surface: אָבִיךָ, lexemes: [{lexeme: av, surface: אָבִי, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ʾāḇî́ḵā}}]
       reverse: בית אביך
   translations:
     en: |-
@@ -177,7 +177,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: בֵּית אָבִיךְ
-      tokens: [{surface: בֵּית, lexeme: bayit, feats: {Number: Sing}, readings: {tiberian: bêṯ}}, {surface: אָבִיךְ, lexemes: [{lexeme: av, surface: אָבִי, base: true, feats: {Number: Sing}}, {lexeme: sfx-2fs, surface: ךְ}], readings: {tiberian: ʾāḇîḵ}}]
+      tokens: [{surface: בֵּית, lexemes: [{lexeme: bayit, base: true}, {lexeme: sg}], readings: {tiberian: bêṯ}}, {surface: אָבִיךְ, lexemes: [{lexeme: av, surface: אָבִי, base: true}, {lexeme: sg}, {lexeme: sfx-2fs, surface: ךְ}], readings: {tiberian: ʾāḇîḵ}}]
       reverse: בית אביך
   translations:
     en: |-
@@ -191,7 +191,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אַרְצְךָ
-      tokens: [{surface: אַרְצְךָ, lexemes: [{lexeme: erets, surface: אַרְצְ, base: true, feats: {Number: Sing}}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ʾarṣəḵā}}]
+      tokens: [{surface: אַרְצְךָ, lexemes: [{lexeme: erets, surface: אַרְצְ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ʾarṣəḵā}}]
       reverse: ארצך
   translations:
     en: your (land|country)
@@ -202,7 +202,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: לֶךְ־לְךָ מֵאַרְצְךָ׃
-      tokens: [{surface: לֶךְ, lexeme: halakh, feats: {Gender: Masc, Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, readings: {tiberian: leḵ-}}, {surface: לְךָ, lexemes: [{lexeme: le, surface: לְ, base: true, n: 2, head: 3, rel: case}, {lexeme: sfx-2ms, surface: ךָ, n: 3}], readings: {tiberian: ləḵā}}, {surface: מֵאַרְצְךָ, lexemes: [{lexeme: min, surface: מֵ, n: 4, head: 5, rel: case}, {lexeme: erets, surface: אַרְצְ, base: true, feats: {Number: Sing}, n: 5}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: mēʾarṣəḵā}}]
+      tokens: [{surface: לֶךְ, lexemes: [{lexeme: halakh, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: leḵ-}}, {surface: לְךָ, lexemes: [{lexeme: le, surface: לְ, base: true, n: 2, head: 3, rel: case}, {lexeme: sfx-2ms, surface: ךָ, n: 3}], readings: {tiberian: ləḵā}}, {surface: מֵאַרְצְךָ, lexemes: [{lexeme: min, surface: מֵ, n: 4, head: 5, rel: case}, {lexeme: erets, surface: אַרְצְ, base: true, n: 5}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: mēʾarṣəḵā}}]
       reverse: לך לך מארצך
   translations:
     en: |-
@@ -215,7 +215,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: לֶךְ־לְךָ מֵאַרְצְךָ וּמִמּוֹלַדְתְּךָ וּמִבֵּית אָבִיךָ׃
-      tokens: [{surface: לֶךְ, lexeme: halakh, feats: {Gender: Masc, Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, readings: {tiberian: leḵ-}}, {surface: לְךָ, lexemes: [{lexeme: le, surface: לְ, base: true, n: 2, head: 3, rel: case}, {lexeme: sfx-2ms, surface: ךָ, n: 3}], readings: {tiberian: ləḵā}}, {surface: מֵאַרְצְךָ, lexemes: [{lexeme: min, surface: מֵ, n: 4, head: 5, rel: case}, {lexeme: erets, surface: אַרְצְ, base: true, feats: {Number: Sing}, n: 5}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: mēʾarṣəḵā}}, {surface: וּמִמּוֹלַדְתְּךָ, lexemes: [{lexeme: we, surface: וּ}, {lexeme: min, surface: מִ, n: 8, head: 9, rel: case}, {lexeme: moledet, surface: מּוֹלַדְתְּ, base: true, feats: {Number: Sing}, n: 9}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ûmimmôlaḏtəḵā}}, {surface: וּמִבֵּית, lexemes: [{lexeme: we, surface: וּ}, {lexeme: min, surface: מִ, n: 12, head: 13, rel: case}, {lexeme: bayit, surface: בֵּית, base: true, feats: {Number: Sing}, n: 13}], readings: {tiberian: ûmibbêṯ}}, {surface: אָבִיךָ, lexemes: [{lexeme: av, surface: אָבִי, base: true, feats: {Number: Sing}}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ʾāḇî́ḵā}}]
+      tokens: [{surface: לֶךְ, lexemes: [{lexeme: halakh, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: leḵ-}}, {surface: לְךָ, lexemes: [{lexeme: le, surface: לְ, base: true, n: 2, head: 3, rel: case}, {lexeme: sfx-2ms, surface: ךָ, n: 3}], readings: {tiberian: ləḵā}}, {surface: מֵאַרְצְךָ, lexemes: [{lexeme: min, surface: מֵ, n: 4, head: 5, rel: case}, {lexeme: erets, surface: אַרְצְ, base: true, n: 5}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: mēʾarṣəḵā}}, {surface: וּמִמּוֹלַדְתְּךָ, lexemes: [{lexeme: we, surface: וּ}, {lexeme: min, surface: מִ, n: 8, head: 9, rel: case}, {lexeme: moledet, surface: מּוֹלַדְתְּ, base: true, n: 9}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ûmimmôlaḏtəḵā}}, {surface: וּמִבֵּית, lexemes: [{lexeme: we, surface: וּ}, {lexeme: min, surface: מִ, n: 12, head: 13, rel: case}, {lexeme: bayit, surface: בֵּית, base: true, n: 13}, {lexeme: sg}], readings: {tiberian: ûmibbêṯ}}, {surface: אָבִיךָ, lexemes: [{lexeme: av, surface: אָבִי, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ʾāḇî́ḵā}}]
       reverse: לך לך מארצך וממולדתך ומבית אביך
   translations:
     en: |-
@@ -228,7 +228,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אֶל־הָאָרֶץ אֲשֶׁר אַרְאֶךָּ
-      tokens: [{surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הָאָרֶץ, lexemes: [{lexeme: ha, surface: הָ, n: 2, head: 3, rel: det}, {lexeme: erets, surface: אָרֶץ, base: true, feats: {Number: Sing}, n: 3}], readings: {tiberian: hāʾā́reṣ}}, {surface: אֲשֶׁר, lexeme: asher, readings: {tiberian: ʾăšer}}, {surface: אַרְאֶךָּ, lexemes: [{lexeme: hirah, surface: אַרְאֶ, base: true, feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '1', VerbForm: Fin}}, {lexeme: sfx-2ms, surface: ךָּ}], readings: {tiberian: ʾarʾékkā}}]
+      tokens: [{surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הָאָרֶץ, lexemes: [{lexeme: ha, surface: הָ, n: 2, head: 3, rel: det}, {lexeme: erets, surface: אָרֶץ, base: true, n: 3}, {lexeme: sg}], readings: {tiberian: hāʾā́reṣ}}, {surface: אֲשֶׁר, lexeme: asher, readings: {tiberian: ʾăšer}}, {surface: אַרְאֶךָּ, lexemes: [{lexeme: impf-1cs}, {lexeme: hirah, surface: אַרְאֶ, base: true}, {lexeme: yiqtol}, {lexeme: sfx-2ms, surface: ךָּ}], readings: {tiberian: ʾarʾékkā}}]
       reverse: אל הארץ אשר אראך
   translations:
     en: to the land (that|which) I will show you
@@ -237,7 +237,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אֵלֵךְ אֶל־הַשָּׂדֶה׃
-      tokens: [{surface: אֵלֵךְ, lexeme: halakh, feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '1', VerbForm: Fin}, readings: {tiberian: ʾēlēḵ}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הַשָּׂדֶה, lexemes: [{lexeme: ha, surface: הַ, n: 3, head: 4, rel: det}, {lexeme: sadeh, surface: שָּׂדֶה, base: true, feats: {Number: Sing}, n: 4}], readings: {tiberian: haśśāḏeh}}]
+      tokens: [{surface: אֵלֵךְ, lexemes: [{lexeme: impf-1cs}, {lexeme: halakh, base: true}, {lexeme: yiqtol}], readings: {tiberian: ʾēlēḵ}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הַשָּׂדֶה, lexemes: [{lexeme: ha, surface: הַ, n: 3, head: 4, rel: det}, {lexeme: sadeh, surface: שָּׂדֶה, base: true, n: 4}, {lexeme: sg}], readings: {tiberian: haśśāḏeh}}]
       reverse: |-
         אלך אל השדה
         (אני|אנכי) אלך אל השדה
@@ -250,7 +250,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: לֹא אֹכַל׃
-      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: אֹכַל, lexeme: akhal, feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '1', VerbForm: Fin}, readings: {tiberian: ʾōḵal}}]
+      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: אֹכַל, lexemes: [{lexeme: impf-1cs}, {lexeme: akhal, base: true}, {lexeme: yiqtol}], readings: {tiberian: ʾōḵal}}]
       reverse: (לא|לוא) (אכל|אוכל)
   translations:
     en: |-
@@ -261,7 +261,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אֶשְׁמַע׃
-      tokens: [{surface: אֶשְׁמַע, lexeme: shama, feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '1', VerbForm: Fin}, readings: {tiberian: ʾešmaʿ}}]
+      tokens: [{surface: אֶשְׁמַע, lexemes: [{lexeme: impf-1cs}, {lexeme: shama, base: true}, {lexeme: yiqtol}], readings: {tiberian: ʾešmaʿ}}]
       reverse: |-
         אשמע
         (אני|אנכי) אשמע
@@ -274,7 +274,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: לֹא אֵלֵךְ׃
-      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: אֵלֵךְ, lexeme: halakh, feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '1', VerbForm: Fin}, readings: {tiberian: ʾēlēḵ}}]
+      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: אֵלֵךְ, lexemes: [{lexeme: impf-1cs}, {lexeme: halakh, base: true}, {lexeme: yiqtol}], readings: {tiberian: ʾēlēḵ}}]
       reverse: (לא|לוא) אלך
   translations:
     en: |-
@@ -285,7 +285,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: גּוֹי
-      tokens: [{surface: גּוֹי, lexeme: goy, feats: {Number: Sing}, readings: {tiberian: gôy}}]
+      tokens: [{surface: גּוֹי, lexemes: [{lexeme: goy, base: true}, {lexeme: sg}], readings: {tiberian: gôy}}]
       reverse: גוי
   translations:
     en: |-
@@ -296,7 +296,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: גּוֹי גָּדוֹל
-      tokens: [{surface: גּוֹי, lexeme: goy, feats: {Number: Sing}, n: 1, readings: {tiberian: gôy}}, {surface: גָּדוֹל, lexeme: gadol, feats: {Gender: Masc, Number: Sing}, n: 2, head: 1, rel: amod, readings: {tiberian: gāḏôl}}]
+      tokens: [{surface: גּוֹי, lexemes: [{lexeme: goy, base: true, n: 1}, {lexeme: sg}], readings: {tiberian: gôy}}, {surface: גָּדוֹל, lexemes: [{lexeme: gadol, base: true, n: 2, head: 1, rel: amod}, {lexeme: ms}], readings: {tiberian: gāḏôl}}]
       reverse: גוי גדול
   translations:
     en: |-
@@ -309,7 +309,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: וְאֶעֶשְׂךָ לְגוֹי גָּדוֹל׃
-      tokens: [{surface: וְאֶעֶשְׂךָ, lexemes: [{lexeme: we, surface: וְ}, {lexeme: asah, surface: אֶעֶשְׂ, base: true, feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '1', VerbForm: Fin}}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: wəʾeʿeśḵā}}, {surface: לְגוֹי, lexemes: [{lexeme: le, surface: לְ, n: 4, head: 5, rel: case}, {lexeme: goy, surface: גוֹי, base: true, feats: {Number: Sing}, n: 5}], readings: {tiberian: ləḡôy}}, {surface: גָּדוֹל, lexeme: gadol, feats: {Gender: Masc, Number: Sing}, n: 6, head: 5, rel: amod, readings: {tiberian: gāḏôl}}]
+      tokens: [{surface: וְאֶעֶשְׂךָ, lexemes: [{lexeme: we, surface: וְ}, {lexeme: impf-1cs}, {lexeme: asah, surface: אֶעֶשְׂ, base: true}, {lexeme: yiqtol}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: wəʾeʿeśḵā}}, {surface: לְגוֹי, lexemes: [{lexeme: le, surface: לְ, n: 4, head: 5, rel: case}, {lexeme: goy, surface: גוֹי, base: true, n: 5}, {lexeme: sg}], readings: {tiberian: ləḡôy}}, {surface: גָּדוֹל, lexemes: [{lexeme: gadol, base: true, n: 6, head: 5, rel: amod}, {lexeme: ms}], readings: {tiberian: gāḏôl}}]
       reverse: ואעשך לגוי גדול
   translations:
     en: And I will make (you into|of you|you) a great nation.
@@ -318,7 +318,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: שְׁמִי
-      tokens: [{surface: שְׁמִי, lexemes: [{lexeme: shem, surface: שְׁמִ, base: true, feats: {Number: Sing}}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: šəmî}}]
+      tokens: [{surface: שְׁמִי, lexemes: [{lexeme: shem, surface: שְׁמִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: šəmî}}]
       reverse: שמי
   translations:
     en: my name
@@ -329,7 +329,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: מַה־שְּׁמֶךָ׃
-      tokens: [{surface: מַה, lexeme: mah, readings: {tiberian: mah-}}, {surface: שְּׁמֶךָ, lexemes: [{lexeme: shem, surface: שְּׁמֶ, base: true, feats: {Number: Sing}}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: šəméḵā}}]
+      tokens: [{surface: מַה, lexeme: mah, readings: {tiberian: mah-}}, {surface: שְּׁמֶךָ, lexemes: [{lexeme: shem, surface: שְּׁמֶ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: šəméḵā}}]
       reverse: מה שמך
   translations:
     en: |-
@@ -341,7 +341,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: שְׁמוֹ גָּדוֹל׃
-      tokens: [{surface: שְׁמוֹ, lexemes: [{lexeme: shem, surface: שְׁמ, base: true, feats: {Number: Sing}}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: šəmô}}, {surface: גָּדוֹל, lexeme: gadol, feats: {Gender: Masc, Number: Sing}, readings: {tiberian: gāḏôl}}]
+      tokens: [{surface: שְׁמוֹ, lexemes: [{lexeme: shem, surface: שְׁמ, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: šəmô}}, {surface: גָּדוֹל, lexemes: [{lexeme: gadol, base: true}, {lexeme: ms}], readings: {tiberian: gāḏôl}}]
       reverse: |-
         שמו גדול
         גדול שמו
@@ -352,7 +352,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: בְּרָכָה
-      tokens: [{surface: בְּרָכָה, lexeme: berakhah, feats: {Number: Sing}, readings: {tiberian: bərāḵâ}}]
+      tokens: [{surface: בְּרָכָה, lexemes: [{lexeme: berakhah, base: true}, {lexeme: sg}], readings: {tiberian: bərāḵâ}}]
       reverse: ברכה
   translations:
     en: |-
@@ -365,7 +365,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: וֶהְיֵה בְּרָכָה׃
-      tokens: [{surface: וֶהְיֵה, lexemes: [{lexeme: we, surface: וֶ}, {lexeme: hayah, surface: הְיֵה, base: true, feats: {Gender: Masc, Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}], readings: {tiberian: wehyēh}}, {surface: בְּרָכָה, lexeme: berakhah, feats: {Number: Sing}, readings: {tiberian: bərāḵâ}}]
+      tokens: [{surface: וֶהְיֵה, lexemes: [{lexeme: we, surface: וֶ}, {lexeme: hayah, surface: הְיֵה, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: wehyēh}}, {surface: בְּרָכָה, lexemes: [{lexeme: berakhah, base: true}, {lexeme: sg}], readings: {tiberian: bərāḵâ}}]
       reverse: והיה ברכה
   translations:
     en: |-
@@ -378,7 +378,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: וַאֲבָרֶכְךָ׃
-      tokens: [{surface: וַאֲבָרֶכְךָ, lexemes: [{lexeme: we, surface: וַ}, {lexeme: barakh, surface: אֲבָרֶכְ, base: true, feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '1', VerbForm: Fin}}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: waʾăḇāreḵḵā}}]
+      tokens: [{surface: וַאֲבָרֶכְךָ, lexemes: [{lexeme: we, surface: וַ}, {lexeme: impf-1cs}, {lexeme: barakh, surface: אֲבָרֶכְ, base: true}, {lexeme: yiqtol}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: waʾăḇāreḵḵā}}]
       reverse: ואברכך
   translations:
     en: |-
@@ -391,7 +391,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: וַאֲגַדְּלָה שְׁמֶךָ׃
-      tokens: [{surface: וַאֲגַדְּלָה, lexemes: [{lexeme: we, surface: וַ}, {lexeme: gadal, surface: אֲגַדְּלָה, base: true, feats: {Aspect: Imp, Mood: Opt, VerbForm: Fin}}], readings: {tiberian: waʾăḡaddəlâ}}, {surface: שְׁמֶךָ, lexemes: [{lexeme: shem, surface: שְׁמֶ, base: true, feats: {Number: Sing}}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: šəméḵā}}]
+      tokens: [{surface: וַאֲגַדְּלָה, lexemes: [{lexeme: we, surface: וַ}, {lexeme: gadal, surface: אֲגַדְּלָה, base: true}, {lexeme: coh}], readings: {tiberian: waʾăḡaddəlâ}}, {surface: שְׁמֶךָ, lexemes: [{lexeme: shem, surface: שְׁמֶ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: šəméḵā}}]
       reverse: ואגדלה שמך
   translations:
     en: |-
@@ -402,7 +402,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: כַּיּוֹם
-      tokens: [{surface: כַּיּוֹם, lexemes: [{lexeme: ke, surface: כַּ, n: 1, head: 2, rel: case}, {lexeme: yom, surface: יּוֹם, base: true, feats: {Number: Sing}, n: 2}], readings: {tiberian: kayyôm}}]
+      tokens: [{surface: כַּיּוֹם, lexemes: [{lexeme: ke, surface: כַּ, n: 1, head: 2, rel: case}, {lexeme: yom, surface: יּוֹם, base: true, n: 2}, {lexeme: sg}], readings: {tiberian: kayyôm}}]
       reverse: כיום
   translations:
     en: |-
@@ -414,7 +414,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הַלַּיְלָה כַּיּוֹם׃
-      tokens: [{surface: הַלַּיְלָה, lexemes: [{lexeme: ha, surface: הַ, n: 1, head: 2, rel: det}, {lexeme: layla, surface: לַּיְלָה, base: true, feats: {Number: Sing}, n: 2}], readings: {tiberian: halláylâ}}, {surface: כַּיּוֹם, lexemes: [{lexeme: ke, surface: כַּ, n: 3, head: 4, rel: case}, {lexeme: yom, surface: יּוֹם, base: true, feats: {Number: Sing}, n: 4}], readings: {tiberian: kayyôm}}]
+      tokens: [{surface: הַלַּיְלָה, lexemes: [{lexeme: ha, surface: הַ, n: 1, head: 2, rel: det}, {lexeme: layla, surface: לַּיְלָה, base: true, n: 2}, {lexeme: sg}], readings: {tiberian: halláylâ}}, {surface: כַּיּוֹם, lexemes: [{lexeme: ke, surface: כַּ, n: 3, head: 4, rel: case}, {lexeme: yom, surface: יּוֹם, base: true, n: 4}, {lexeme: sg}], readings: {tiberian: kayyôm}}]
       reverse: הלילה כיום
   translations:
     en: |-
@@ -436,7 +436,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: דִּבֶּר
-      tokens: [{surface: דִּבֶּר, lexeme: dibber, feats: {Aspect: Perf, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', VerbForm: Fin}, readings: {tiberian: dibber}}]
+      tokens: [{surface: דִּבֶּר, lexemes: [{lexeme: dibber, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: dibber}}]
       reverse: |-
         דבר
         הוא דבר
@@ -449,7 +449,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: וַיְדַבֵּר יְהוָה אֶל־אַבְרָם׃
-      tokens: [{surface: וַיְדַבֵּר, lexeme: dibber, feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, readings: {tiberian: wayḏabbēr}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: אַבְרָם, lexeme: avram, readings: {tiberian: ʾaḇrām}}]
+      tokens: [{surface: וַיְדַבֵּר, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: dibber, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayḏabbēr}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: אַבְרָם, lexeme: avram, readings: {tiberian: ʾaḇrām}}]
       reverse: |-
         וידבר יהוה אל אברם
         יהוה דבר אל אברם
@@ -462,7 +462,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: וַיֵּלֶךְ אַבְרָם כַּאֲשֶׁר דִּבֶּר אֵלָיו יְהוָה׃
-      tokens: [{surface: וַיֵּלֶךְ, lexeme: halakh, feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, readings: {tiberian: wayyḗleḵ}}, {surface: אַבְרָם, lexeme: avram, readings: {tiberian: ʾaḇrām}}, {surface: כַּאֲשֶׁר, lexemes: [{lexeme: ke, surface: כַּ}, {lexeme: asher, surface: אֲשֶׁר, base: true}], readings: {tiberian: kaʾăšer}}, {surface: דִּבֶּר, lexeme: dibber, feats: {Aspect: Perf, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', VerbForm: Fin}, readings: {tiberian: dibber}}, {surface: אֵלָיו, lexemes: [{lexeme: el, surface: אֵלָי, base: true, n: 6, head: 7, rel: case}, {lexeme: sfx-3ms, surface: ו, n: 7}], readings: {tiberian: ʾēlāyw}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}]
+      tokens: [{surface: וַיֵּלֶךְ, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: halakh, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyḗleḵ}}, {surface: אַבְרָם, lexeme: avram, readings: {tiberian: ʾaḇrām}}, {surface: כַּאֲשֶׁר, lexemes: [{lexeme: ke, surface: כַּ}, {lexeme: asher, surface: אֲשֶׁר, base: true}], readings: {tiberian: kaʾăšer}}, {surface: דִּבֶּר, lexemes: [{lexeme: dibber, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: dibber}}, {surface: אֵלָיו, lexemes: [{lexeme: el, surface: אֵלָי, base: true, n: 6, head: 7, rel: case}, {lexeme: sfx-3ms, surface: ו, n: 7}], readings: {tiberian: ʾēlāyw}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}]
       reverse: וילך אברם כאשר דבר אליו יהוה
   translations:
     en: |-
@@ -482,7 +482,7 @@ stories:
       forms:
         hbo-Hebr/tiberian:
           text: וַיֹּאמֶר יְהוָה אֶל־אַבְרָם
-          tokens: [{surface: וַיֹּאמֶר, lexeme: amar, feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, readings: {tiberian: wayyṓʾmer}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: אַבְרָם, lexeme: avram, readings: {tiberian: ʾaḇrām}}]
+          tokens: [{surface: וַיֹּאמֶר, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: amar, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyṓʾmer}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: אַבְרָם, lexeme: avram, readings: {tiberian: ʾaḇrām}}]
       translations:
         en: And the LORD said to Abram,
   - line:
@@ -495,7 +495,7 @@ stories:
       forms:
         hbo-Hebr/tiberian:
           text: לֶךְ־לְךָ מֵאַרְצְךָ וּמִמּוֹלַדְתְּךָ וּמִבֵּית אָבִיךָ
-          tokens: [{surface: לֶךְ, lexeme: halakh, feats: {Gender: Masc, Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, readings: {tiberian: leḵ-}}, {surface: לְךָ, lexemes: [{lexeme: le, surface: לְ, base: true, n: 2, head: 3, rel: case}, {lexeme: sfx-2ms, surface: ךָ, n: 3}], readings: {tiberian: ləḵā}}, {surface: מֵאַרְצְךָ, lexemes: [{lexeme: min, surface: מֵ, n: 4, head: 5, rel: case}, {lexeme: erets, surface: אַרְצְ, base: true, feats: {Number: Sing}, n: 5}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: mēʾarṣəḵā}}, {surface: וּמִמּוֹלַדְתְּךָ, lexemes: [{lexeme: we, surface: וּ}, {lexeme: min, surface: מִ, n: 8, head: 9, rel: case}, {lexeme: moledet, surface: מּוֹלַדְתְּ, base: true, feats: {Number: Sing}, n: 9}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ûmimmôlaḏtəḵā}}, {surface: וּמִבֵּית, lexemes: [{lexeme: we, surface: וּ}, {lexeme: min, surface: מִ, n: 12, head: 13, rel: case}, {lexeme: bayit, surface: בֵּית, base: true, feats: {Definite: Cons, Number: Sing}, n: 13}], readings: {tiberian: ûmibbêṯ}}, {surface: אָבִיךָ, lexemes: [{lexeme: av, surface: אָבִי, base: true, feats: {Number: Sing}}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ʾāḇî́ḵā}}]
+          tokens: [{surface: לֶךְ, lexemes: [{lexeme: halakh, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: leḵ-}}, {surface: לְךָ, lexemes: [{lexeme: le, surface: לְ, base: true, n: 2, head: 3, rel: case}, {lexeme: sfx-2ms, surface: ךָ, n: 3}], readings: {tiberian: ləḵā}}, {surface: מֵאַרְצְךָ, lexemes: [{lexeme: min, surface: מֵ, n: 4, head: 5, rel: case}, {lexeme: erets, surface: אַרְצְ, base: true, n: 5}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: mēʾarṣəḵā}}, {surface: וּמִמּוֹלַדְתְּךָ, lexemes: [{lexeme: we, surface: וּ}, {lexeme: min, surface: מִ, n: 8, head: 9, rel: case}, {lexeme: moledet, surface: מּוֹלַדְתְּ, base: true, n: 9}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ûmimmôlaḏtəḵā}}, {surface: וּמִבֵּית, lexemes: [{lexeme: we, surface: וּ}, {lexeme: min, surface: מִ, n: 12, head: 13, rel: case}, {lexeme: bayit, surface: בֵּית, base: true, n: 13}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: ûmibbêṯ}}, {surface: אָבִיךָ, lexemes: [{lexeme: av, surface: אָבִי, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ʾāḇî́ḵā}}]
       translations:
         en: “Go from your country, your kindred and your father's house
   - line:
@@ -504,7 +504,7 @@ stories:
       forms:
         hbo-Hebr/tiberian:
           text: אֶל־הָאָרֶץ אֲשֶׁר אַרְאֶךָּ׃
-          tokens: [{surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הָאָרֶץ, lexemes: [{lexeme: ha, surface: הָ, n: 2, head: 3, rel: det}, {lexeme: erets, surface: אָרֶץ, base: true, feats: {Number: Sing}, n: 3}], readings: {tiberian: hāʾā́reṣ}}, {surface: אֲשֶׁר, lexeme: asher, readings: {tiberian: ʾăšer}}, {surface: אַרְאֶךָּ, lexemes: [{lexeme: hirah, surface: אַרְאֶ, base: true, feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '1', VerbForm: Fin}}, {lexeme: sfx-2ms, surface: ךָּ}], readings: {tiberian: ʾarʾékkā}}]
+          tokens: [{surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הָאָרֶץ, lexemes: [{lexeme: ha, surface: הָ, n: 2, head: 3, rel: det}, {lexeme: erets, surface: אָרֶץ, base: true, n: 3}, {lexeme: sg}], readings: {tiberian: hāʾā́reṣ}}, {surface: אֲשֶׁר, lexeme: asher, readings: {tiberian: ʾăšer}}, {surface: אַרְאֶךָּ, lexemes: [{lexeme: impf-1cs}, {lexeme: hirah, surface: אַרְאֶ, base: true}, {lexeme: yiqtol}, {lexeme: sfx-2ms, surface: ךָּ}], readings: {tiberian: ʾarʾékkā}}]
       translations:
         en: to the land that I will show you.
   - choose:
@@ -520,7 +520,7 @@ stories:
       forms:
         hbo-Hebr/tiberian:
           text: וְאֶעֶשְׂךָ לְגוֹי גָּדוֹל
-          tokens: [{surface: וְאֶעֶשְׂךָ, lexemes: [{lexeme: we, surface: וְ}, {lexeme: asah, surface: אֶעֶשְׂ, base: true, feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '1', VerbForm: Fin}}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: wəʾeʿeśḵā}}, {surface: לְגוֹי, lexemes: [{lexeme: le, surface: לְ, n: 4, head: 5, rel: case}, {lexeme: goy, surface: גוֹי, base: true, feats: {Number: Sing}, n: 5}], readings: {tiberian: ləḡôy}}, {surface: גָּדוֹל, lexeme: gadol, feats: {Gender: Masc, Number: Sing}, n: 6, head: 5, rel: amod, readings: {tiberian: gāḏôl}}]
+          tokens: [{surface: וְאֶעֶשְׂךָ, lexemes: [{lexeme: we, surface: וְ}, {lexeme: impf-1cs}, {lexeme: asah, surface: אֶעֶשְׂ, base: true}, {lexeme: yiqtol}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: wəʾeʿeśḵā}}, {surface: לְגוֹי, lexemes: [{lexeme: le, surface: לְ, n: 4, head: 5, rel: case}, {lexeme: goy, surface: גוֹי, base: true, n: 5}, {lexeme: sg}], readings: {tiberian: ləḡôy}}, {surface: גָּדוֹל, lexemes: [{lexeme: gadol, base: true, n: 6, head: 5, rel: amod}, {lexeme: ms}], readings: {tiberian: gāḏôl}}]
       translations:
         en: And I will make you a great nation,
   - line:
@@ -533,7 +533,7 @@ stories:
       forms:
         hbo-Hebr/tiberian:
           text: וַאֲבָרֶכְךָ וַאֲגַדְּלָה שְׁמֶךָ וֶהְיֵה בְּרָכָה׃
-          tokens: [{surface: וַאֲבָרֶכְךָ, lexemes: [{lexeme: we, surface: וַ}, {lexeme: barakh, surface: אֲבָרֶכְ, base: true, feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '1', VerbForm: Fin}}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: waʾăḇāreḵḵā}}, {surface: וַאֲגַדְּלָה, lexemes: [{lexeme: we, surface: וַ}, {lexeme: gadal, surface: אֲגַדְּלָה, base: true, feats: {Aspect: Imp, Mood: Opt, VerbForm: Fin}}], readings: {tiberian: waʾăḡaddəlâ}}, {surface: שְׁמֶךָ, lexemes: [{lexeme: shem, surface: שְׁמֶ, base: true, feats: {Number: Sing}}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: šəméḵā}}, {surface: וֶהְיֵה, lexemes: [{lexeme: we, surface: וֶ}, {lexeme: hayah, surface: הְיֵה, base: true, feats: {Gender: Masc, Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}], readings: {tiberian: wehyēh}}, {surface: בְּרָכָה, lexeme: berakhah, feats: {Number: Sing}, readings: {tiberian: bərāḵâ}}]
+          tokens: [{surface: וַאֲבָרֶכְךָ, lexemes: [{lexeme: we, surface: וַ}, {lexeme: impf-1cs}, {lexeme: barakh, surface: אֲבָרֶכְ, base: true}, {lexeme: yiqtol}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: waʾăḇāreḵḵā}}, {surface: וַאֲגַדְּלָה, lexemes: [{lexeme: we, surface: וַ}, {lexeme: gadal, surface: אֲגַדְּלָה, base: true}, {lexeme: coh}], readings: {tiberian: waʾăḡaddəlâ}}, {surface: שְׁמֶךָ, lexemes: [{lexeme: shem, surface: שְׁמֶ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: šəméḵā}}, {surface: וֶהְיֵה, lexemes: [{lexeme: we, surface: וֶ}, {lexeme: hayah, surface: הְיֵה, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: wehyēh}}, {surface: בְּרָכָה, lexemes: [{lexeme: berakhah, base: true}, {lexeme: sg}], readings: {tiberian: bərāḵâ}}]
       translations:
         en: and I will bless you and make your name great, and you will be a blessing.”
   - line:
@@ -541,7 +541,7 @@ stories:
       forms:
         hbo-Hebr/tiberian:
           text: וַיֵּלֶךְ אַבְרָם כַּאֲשֶׁר דִּבֶּר אֵלָיו יְהוָה׃
-          tokens: [{surface: וַיֵּלֶךְ, lexeme: halakh, feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, readings: {tiberian: wayyḗleḵ}}, {surface: אַבְרָם, lexeme: avram, readings: {tiberian: ʾaḇrām}}, {surface: כַּאֲשֶׁר, lexemes: [{lexeme: ke, surface: כַּ}, {lexeme: asher, surface: אֲשֶׁר, base: true}], readings: {tiberian: kaʾăšer}}, {surface: דִּבֶּר, lexeme: dibber, feats: {Aspect: Perf, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', VerbForm: Fin}, readings: {tiberian: dibber}}, {surface: אֵלָיו, lexemes: [{lexeme: el, surface: אֵלָי, base: true, n: 6, head: 7, rel: case}, {lexeme: sfx-3ms, surface: ו, n: 7}], readings: {tiberian: ʾēlāyw}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}]
+          tokens: [{surface: וַיֵּלֶךְ, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: halakh, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyḗleḵ}}, {surface: אַבְרָם, lexeme: avram, readings: {tiberian: ʾaḇrām}}, {surface: כַּאֲשֶׁר, lexemes: [{lexeme: ke, surface: כַּ}, {lexeme: asher, surface: אֲשֶׁר, base: true}], readings: {tiberian: kaʾăšer}}, {surface: דִּבֶּר, lexemes: [{lexeme: dibber, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: dibber}}, {surface: אֵלָיו, lexemes: [{lexeme: el, surface: אֵלָי, base: true, n: 6, head: 7, rel: case}, {lexeme: sfx-3ms, surface: ו, n: 7}], readings: {tiberian: ʾēlāyw}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}]
       translations:
         en: So Abram went, as the LORD had told him.
   - choose:

@@ -157,9 +157,11 @@ describe("a cell's defaults", () => {
     return found;
   };
 
-  it("opens a lexeme in its citation cell: es the infinitive, hbo the 3ms perfect, apc's as the lexemes of its merge", () => {
+  it("opens a lexeme in its citation cell: es the infinitive, hbo's 3ms perfect and apc's as the lexemes of their merge", () => {
     expect(lexeme(es(), "lexeme:tener").citation).toEqual({ VerbForm: "Inf" });
-    expect(lexeme(hbo(), "lexeme:halakh").citation).toMatchObject({ Aspect: "Perf", Person: "3", Gender: "Masc", Number: "Sing" });
+    // hbo merges lexemes (docs/rules/hbo.md): its 3ms perfect is qatal's zero and the zero 3ms ending.
+    const y = hbo();
+    expect(opening(y, lexeme(y, "lexeme:halakh"))).toEqual({ feats: {}, before: [], after: [{ lexeme: "lexeme:qatal" }, { lexeme: "lexeme:perf-3ms" }] });
     // apc merges lexemes: its citation is a merge (ADR 0158 §5a), the he-past's zero; a lexeme's own, the participle's.
     const x = apc();
     expect(opening(x, lexeme(x, "lexeme:shereb"))).toEqual({ feats: {}, before: [], after: [{ lexeme: "lexeme:perf-3ms" }] });
