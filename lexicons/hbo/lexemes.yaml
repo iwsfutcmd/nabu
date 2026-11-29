@@ -120,7 +120,7 @@ lexemes:
   pos: NOUN
   gloss: {en: 'people, nation'}
   form: עַם
-  classes: [qamets-after-article]
+  classes: [construct-same, qamets-after-article]
   spelled: {hbo-Hebr/tiberian: [עַם]}
   forms:
   - {feats: {Number: Sing}, form: עַם, status: pinned, free: true}
@@ -349,6 +349,7 @@ lexemes:
   - {feats: {Number: Sing}, form: בֵיתֶ, before: {startsIn: "ך\u05B8"}, status: pinned}
 - id: lexeme:be
   pos: ADP
+  'on': {at: before}
   gloss: {en: 'in; at; with, by (written joined to the next word)'}
   notes: {en: 'בְּ bə- is written on its noun; with the article it takes the article''s vowel: בַּיּוֹם bayyôm ''in the day''.'}
   form: בְ
@@ -441,6 +442,20 @@ lexemes:
   forms:
   - {feats: {Gender: Masc, Number: Sing}, form: חַי, status: pinned, free: true}
   - {feats: {Gender: Masc, Number: Sing}, form: חָי, status: pinned, free: true}
+- id: lexeme:coh
+  realises: {Aspect: Imp, Mood: Opt, VerbForm: Fin}
+  'on': {at: after, pos: [VERB], lacks: [Person, VerbForm]}
+  gloss: {en: 'the cohortative: let me, let us … (-â; a zero: its forms are stored)'}
+  notes: {en: 'REVIEW: the course''s cohortative tokens name no person (docs/rules/hbo.md), so each form is stored whole with its -â (JM § 45).'}
+  allomorphs:
+  - {form: ''}
+- id: lexeme:cons
+  realises: {Definite: Cons}
+  'on': {at: after, pos: [NOUN], needs: [Number]}
+  gloss: {en: 'the construct state: X of …, the noun''s own stored form (JM § 92)'}
+  notes: {en: 'A zero after a noun whose construct singular is its absolute (construct-same: rule:hbo-construct); else no form of its own, the noun storing its construct (REVIEW).'}
+  allomorphs:
+  - {form: '', after: {class: construct-same}}
 - id: lexeme:dam
   pos: NOUN
   gloss: {en: 'blood (plural: bloodshed)'}
@@ -480,9 +495,15 @@ lexemes:
   spelled: {hbo-Hebr/tiberian: [דִּבֶּר]}
 - id: lexeme:dir
   realises: {Case: Lat}
+  'on': {at: after, complete: true}
   gloss: {en: 'toward: the directional -â (שְׁכֶמָה ''to Shechem'', הַבַּיְתָה ''home'')'}
   allomorphs:
   - {form: "ה", spelled: {hbo-Hebr/tiberian: [ה]}}
+- id: lexeme:du
+  realises: {Number: Dual}
+  'on': {at: after, pos: [NOUN]}
+  gloss: {en: 'two of a pair (a noun): its dual is the noun''s own stored form (-áyim: JM § 91)'}
+  notes: {en: 'No form of its own, as the plural (REVIEW).'}
 - id: lexeme:ed
   pos: NOUN
   gloss: {en: witness}
@@ -635,6 +656,7 @@ lexemes:
   - {feats: {Number: Sing}, form: עַבְדְּ, before: {startsIn: "ך\u05B8"}, status: pinned, free: true}
 - id: lexeme:eyn
   pos: VERB
+  requires: []  # there is not: never inflects (REVIEW)
   gloss: {en: 'there is not; is not (אֵין, with suffixes אֵינֶנּוּ ''he is not'')'}
   form: אַיִן
   spelled: {hbo-Hebr/tiberian: [אַיִן]}
@@ -644,6 +666,36 @@ lexemes:
   - {form: אֵינֶ, before: {startsIn: "ـ"}, status: pinned}
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [אֵינֶ]}}
+- id: lexeme:fp
+  realises: {Gender: Fem, Number: Plur}
+  'on': {at: after, pos: [ADJ, NOUN], or: [{pos: [VERB], has: {VerbForm: Part}}]}  # a verb only as its participle
+  selects: [ptc-v, ptc]
+  gloss: {en: '-ôṯ: several women, several feminine things (an adjective, a participle)'}
+  allomorphs:
+  - {form: "ـו\u05B9ת"}
+- id: lexeme:fp.verb
+  realises: {Gender: Fem, Number: Plur}
+  'on': {at: after, has: {Person: '2,3'}}
+  selects: [impv, impf]
+  gloss: {en: '-nâ: you, they, several women (the imperfect, the imperative)'}
+  allomorphs:
+  - {form: "נ\u05B8ה"}
+- id: lexeme:fs
+  realises: {Gender: Fem, Number: Sing}
+  'on': {at: after, pos: [ADJ, NOUN], or: [{pos: [VERB], has: {VerbForm: Part}}]}  # a verb only as its participle
+  selects: ptc-fs  # the passive participle's stem is pass's
+  gloss: {en: '-â, -et: one woman, one feminine thing (an adjective, a participle)'}
+  allomorphs:
+  - {form: "ـ\u05B8ה", after: {feats: {Voice: Pass}}}  # בְּרוּכָה
+  - {form: '', after: {feats: {VerbForm: Part}}}  # the active participle's -et is its stem (יֹשֶׁבֶת: ptc-fs)
+  - {form: "ـ\u05B8ה"}  # טוֹבָה
+- id: lexeme:fs.verb
+  realises: {Gender: Fem, Number: Sing}
+  'on': {at: after, has: {Person: '2'}}
+  selects: [impv-v, impv, impf-v, impf]
+  gloss: {en: '-î: you, a woman (the imperfect, the imperative)'}
+  allomorphs:
+  - {form: "ـ\u05B4י"}
 - id: lexeme:gadal
   pos: VERB
   gloss: {en: 'to make great, magnify; to bring up (a child) (piel)'}
@@ -729,12 +781,14 @@ lexemes:
   spelled: {hbo-Hebr/tiberian: [גּוֹי]}
 - id: lexeme:ha
   pos: DET
+  'on': {at: before, complete: true}
   gloss: {en: the (written joined to the next word)}
   notes: {en: 'The article הַ ha- doubles the next letter (a dagesh): הַיּוֹם hayyôm ''the day''. Before א ע ר, which do not double, it is הָ hā-: הָאוֹר.'}
   form: הַ
   spelled: {hbo-Hebr/tiberian: [הַ]}
 - id: lexeme:ha.q
   pos: PART
+  'on': {at: before, complete: true}
   feats: {PartType: Int}
   gloss: {en: '(marks a yes-no question: הֲ, written joined to the next word)'}
   notes: {en: 'הֲ hă- turns a sentence into a question: הֲמִן־הָעֵץ אָכַלְתָּ ''did you eat from the tree?''.'}
@@ -884,6 +938,7 @@ lexemes:
   gloss: {en: sword}
   image: {file: ../../courses/images/sword.svg, license: CC0-1.0, provenance: {author: 'llm:claude@974a394d608f', status: draft}, source: Drawn for Nabu (courses/images)}
   form: חֶרֶב
+  classes: [construct-same]
   spelled: {hbo-Hebr/tiberian: [חֶרֶב]}
   forms:
   - {feats: {Number: Sing}, form: חֶרֶב, status: pinned, free: true}
@@ -1080,6 +1135,66 @@ lexemes:
   gloss: {en: 'with (only with suffixes: עִמָּדִי ''with me'')'}
   form: עִמָּד
   spelled: {hbo-Hebr/tiberian: [עִמָּד]}
+- id: lexeme:impf-1cp
+  realises: {Person: '1', Number: Plur}
+  'on': {at: before, pos: [VERB], lacks: [Person, VerbForm]}
+  selects: [wayy, impf]  # the short form after the wayyiqtol's vav (its templates name Tense=Past), else the imperfect
+  gloss: {en: 'ni-: we (the imperfect, the wayyiqtol)'}
+  allomorphs:
+  - {form: נ}
+- id: lexeme:impf-1cs
+  realises: {Person: '1', Number: Sing}
+  'on': {at: before, pos: [VERB], lacks: [Person, VerbForm]}
+  selects: [wayy, impf]  # the short form after the wayyiqtol's vav (its templates name Tense=Past), else the imperfect
+  gloss: {en: 'ʾe-: I (the imperfect, the wayyiqtol)'}
+  allomorphs:
+  - {form: א}
+- id: lexeme:impf-2
+  realises: {Person: '2'}
+  'on': {at: before, pos: [VERB], lacks: [Person, VerbForm]}
+  requires: [Number]
+  selects: [wayy, impf]  # the short form after the wayyiqtol's vav (its templates name Tense=Past), else the imperfect
+  gloss: {en: 'ti-: you (the imperfect, the wayyiqtol)'}
+  allomorphs:
+  - {form: ת}
+- id: lexeme:impf-3
+  realises: {Person: '3'}
+  'on': {at: before, pos: [VERB], lacks: [Person, VerbForm]}
+  requires: [Number]
+  selects: [wayy, impf]  # the short form after the wayyiqtol's vav (its templates name Tense=Past), else the imperfect
+  gloss: {en: 'yi-: he, they (the imperfect, the wayyiqtol); ti- with -nâ, they (women)'}
+  allomorphs:
+  - {form: ת, before: {feats: {Gender: Fem, Number: Plur}}}  # they, women: ti- before -nâ (JM § 44c; yi- is rare)
+  - {form: י}
+- id: lexeme:impf-3fs
+  realises: {Person: '3', Gender: Fem, Number: Sing}
+  'on': {at: before, pos: [VERB], lacks: [Person, VerbForm]}
+  selects: [wayy, impf]  # the short form after the wayyiqtol's vav (its templates name Tense=Past), else the imperfect
+  gloss: {en: 'ti-: she (the imperfect, the wayyiqtol)'}
+  allomorphs:
+  - {form: ת}
+- id: lexeme:impv
+  realises: {Mood: Imp, Person: '2', VerbForm: Fin}
+  'on': {at: after, pos: [VERB], lacks: [Person, VerbForm]}
+  requires: [Number]
+  selects: impv
+  gloss: {en: 'the imperative: the imperfect''s stem with no prefix, a zero (JM § 48)'}
+  allomorphs:
+  - {form: ''}
+- id: lexeme:inf
+  realises: {VerbForm: Inf}
+  'on': {at: after, pos: [VERB], lacks: [Person, VerbForm]}
+  selects: inf
+  gloss: {en: 'the infinitive construct: to …, a zero (JM § 49)'}
+  allomorphs:
+  - {form: ''}
+- id: lexeme:infabs
+  realises: {VerbForm: InfAbs}
+  'on': {at: after, pos: [VERB], lacks: [Person, VerbForm]}
+  selects: infabs
+  gloss: {en: 'the infinitive absolute, a zero (JM § 49)'}
+  allomorphs:
+  - {form: ''}
 - id: lexeme:ir
   pos: NOUN
   feats: {Gender: Fem}
@@ -1110,8 +1225,14 @@ lexemes:
   form: עִבְרִי
   spelled: {hbo-Hebr/tiberian: [עִבְרִי]}
   forms:
-  - {feats: {Gender: Fem, Number: Sing}, spelled: {hbo-Hebr/tiberian: [עִבְרִיָּה]}, status: pinned}
   - {feats: {Gender: Fem, Number: Sing}, form: עִבְרִיָּה, status: pinned}
+- id: lexeme:jus
+  realises: {Aspect: Imp, Mood: Jus, VerbForm: Fin}
+  'on': {at: after, pos: [VERB], lacks: [Person, VerbForm]}
+  gloss: {en: 'the jussive: let him (it) …; with אַל, do not …! (a zero: its forms are stored)'}
+  notes: {en: 'REVIEW: the course''s jussive tokens name no person (docs/rules/hbo.md), so each form is stored whole (JM § 46).'}
+  allomorphs:
+  - {form: ''}
 - id: lexeme:kad
   pos: NOUN
   feats: {Gender: Fem}
@@ -1123,6 +1244,7 @@ lexemes:
   - {feats: {Number: Sing}, form: כַדָּ, before: {startsIn: "ה\u05BC"}, status: pinned}
 - id: lexeme:ke
   pos: ADP
+  'on': {at: before}
   gloss: {en: 'like, as (written joined to the next word)'}
   notes: {en: 'כְּ kə- is written on its noun: כַּיּוֹם ''like the day''. כַּאֲשֶׁר kaʾăšer: ''as, just as''.'}
   form: כְ
@@ -1201,6 +1323,7 @@ lexemes:
   - {feats: {Number: Sing}, form: לָיְלָה, status: pinned, free: true}
 - id: lexeme:le
   pos: ADP
+  'on': {at: before}
   gloss: {en: 'to, for (written joined to the next word)'}
   notes: {en: 'לְ lə- is written on its noun; with the article it takes the article''s vowel: לָאוֹר lāʾôr ''to the light''.'}
   form: לְ
@@ -1238,6 +1361,7 @@ lexemes:
   - {feats: {Number: Sing}, form: לְבָבֶ, before: {startsIn: "ך\u05B8"}, status: pinned, free: true}
 - id: lexeme:liqrat
   pos: VERB
+  requires: []  # an infinitive become a preposition: never inflects (REVIEW)
   gloss: {en: 'to meet; toward, against (לִקְרַאת: the infinitive of קָרָא ''to meet'')'}
   form: קִרְאָה
   spelled: {hbo-Hebr/tiberian: [קִרְאָה]}
@@ -1393,6 +1517,7 @@ lexemes:
   spelled: {hbo-Hebr/tiberian: [מִלְחָמָה]}
 - id: lexeme:min
   pos: ADP
+  'on': {at: before}
   gloss: {en: 'from; out of; than (מִן־, or מִ- joined to the word)'}
   notes: {en: 'Written apart as מִן־ min-, or joined with the next letter doubled: מִפְּנֵי mippənê ''from before''. Before a guttural it is מֵ mē-.'}
   form: מִן
@@ -1440,6 +1565,32 @@ lexemes:
   gloss: {en: Moses}
   form: מֹשֶׁה
   spelled: {hbo-Hebr/tiberian: [מֹשֶׁה]}
+- id: lexeme:mp
+  realises: {Gender: Masc, Number: Plur}
+  'on': {at: after, pos: [ADJ, NOUN], or: [{pos: [VERB], has: {VerbForm: Part}}]}  # a verb only as its participle
+  selects: [ptc-v, ptc]
+  gloss: {en: '-îm: several (an adjective, a participle)'}
+  allomorphs:
+  - {form: "ـ\u05B4ים"}
+- id: lexeme:mp.verb
+  realises: {Gender: Masc, Number: Plur}
+  'on': {at: after, has: {Person: '2,3'}}
+  selects: [impv-v, impv, impf-v, impf]
+  gloss: {en: '-û: you, they, several (the imperfect, the imperative)'}
+  allomorphs:
+  - {form: "ـו\u05BC"}
+- id: lexeme:ms
+  realises: {Gender: Masc, Number: Sing}
+  'on': {at: after, pos: [ADJ, NOUN], or: [{pos: [VERB], has: {VerbForm: Part}}]}  # a verb only as its participle
+  gloss: {en: 'one man, one masculine thing: no ending, a zero'}
+  allomorphs:
+  - {form: ''}
+- id: lexeme:ms.verb
+  realises: {Gender: Masc, Number: Sing}
+  'on': {at: after, has: {Person: '2,3'}}
+  gloss: {en: 'one man (the imperfect, the imperative): no ending, a zero'}
+  allomorphs:
+  - {form: ''}
 - id: lexeme:mut
   pos: VERB
   gloss: {en: to die}
@@ -1657,6 +1808,13 @@ lexemes:
   gloss: {en: 'to break down, break through'}
   form: {radicals: [פ, ר, צ], form: qal, vowels: {perf: a, impf: o}, source: course}
   spelled: {hbo-Hebr/tiberian: [פָּרַץ]}
+- id: lexeme:pass
+  realises: {Voice: Pass}
+  'on': {at: after, has: {VerbForm: Part}, needs: [Number]}  # after the agreement ending, whose stem it chooses
+  selects: [ptcp, ptcp-v]  # the short stem in the masculine singular (בָּרוּךְ), else before the ending's vowel (בְּרוּכָה)
+  gloss: {en: 'the passive participle: …ed, a zero (JM § 50c)'}
+  allomorphs:
+  - {form: ''}
 - id: lexeme:pelishti
   pos: NOUN
   gloss: {en: Philistine}
@@ -1664,6 +1822,82 @@ lexemes:
   spelled: {hbo-Hebr/tiberian: [פְּלִשְׁתִּי]}
   forms:
   - {feats: {Number: Plur}, form: פְלִשְׁתִּים, status: pinned}
+- id: lexeme:perf-1cp
+  realises: {Person: '1', Number: Plur}
+  'on': {at: after, has: {Aspect: Perf}, or: [{has: {Tense: Fut}}]}  # the perfect (qatal) or its converted form (weqatal)
+  selects: [perf-c, perf]
+  gloss: {en: '-nû: we (the perfect)'}
+  allomorphs:
+  - {form: "נו\u05BC"}
+- id: lexeme:perf-1cs
+  realises: {Person: '1', Number: Sing}
+  'on': {at: after, has: {Aspect: Perf}, or: [{has: {Tense: Fut}}]}  # the perfect (qatal) or its converted form (weqatal)
+  selects: [perf-c, perf]
+  gloss: {en: '-tî: I (the perfect)'}
+  allomorphs:
+  - {form: "ת\u05B4י"}
+- id: lexeme:perf-2fp
+  realises: {Person: '2', Gender: Fem, Number: Plur}
+  'on': {at: after, has: {Aspect: Perf}, or: [{has: {Tense: Fut}}]}  # the perfect (qatal) or its converted form (weqatal)
+  selects: [perf-h, perf-c, perf]
+  gloss: {en: '-ten: you, several women (the perfect)'}
+  allomorphs:
+  - {form: "ת\u05B6ן"}
+- id: lexeme:perf-2fs
+  realises: {Person: '2', Gender: Fem, Number: Sing}
+  'on': {at: after, has: {Aspect: Perf}, or: [{has: {Tense: Fut}}]}  # the perfect (qatal) or its converted form (weqatal)
+  selects: [perf-c, perf]
+  gloss: {en: '-t: you, a woman (the perfect)'}
+  allomorphs:
+  - {form: "ת"}
+- id: lexeme:perf-2mp
+  realises: {Person: '2', Gender: Masc, Number: Plur}
+  'on': {at: after, has: {Aspect: Perf}, or: [{has: {Tense: Fut}}]}  # the perfect (qatal) or its converted form (weqatal)
+  selects: [perf-h, perf-c, perf]
+  gloss: {en: '-tem: you, several (the perfect)'}
+  allomorphs:
+  - {form: "ת\u05B6ם"}
+- id: lexeme:perf-2ms
+  realises: {Person: '2', Gender: Masc, Number: Sing}
+  'on': {at: after, has: {Aspect: Perf}, or: [{has: {Tense: Fut}}]}  # the perfect (qatal) or its converted form (weqatal)
+  selects: [perf-c, perf]
+  gloss: {en: '-tā: you, a man (the perfect)'}
+  allomorphs:
+  - {form: "ת\u05B8"}
+- id: lexeme:perf-3cp
+  realises: {Person: '3', Number: Plur}
+  'on': {at: after, has: {Aspect: Perf}, or: [{has: {Tense: Fut}}]}  # the perfect (qatal) or its converted form (weqatal)
+  selects: [perf-v, perf]
+  gloss: {en: '-û: they (the perfect)'}
+  allomorphs:
+  - {form: "ـו\u05BC"}
+- id: lexeme:perf-3fs
+  realises: {Person: '3', Gender: Fem, Number: Sing}
+  'on': {at: after, has: {Aspect: Perf}, or: [{has: {Tense: Fut}}]}  # the perfect (qatal) or its converted form (weqatal)
+  selects: [perf-3fs, perf-v, perf]
+  gloss: {en: '-â: she (the perfect)'}
+  allomorphs:
+  - {form: "ـ\u05B8ה"}
+- id: lexeme:perf-3ms
+  realises: {Person: '3', Gender: Masc, Number: Sing}
+  'on': {at: after, has: {Aspect: Perf}, or: [{has: {Tense: Fut}}]}  # the perfect (qatal) or its converted form (weqatal)
+  selects: perf
+  gloss: {en: 'he (the perfect): the stem alone, a zero'}
+  allomorphs:
+  - {form: ""}
+- id: lexeme:pl
+  realises: {Number: Plur}
+  'on': {at: after, pos: [NOUN]}
+  gloss: {en: 'several (a noun): its plural is the noun''s own stored form (-îm, -ôṯ: JM §§ 90, 96-97)'}
+  notes: {en: 'No form of its own: the stem changes are each noun''s (docs/rules/hbo.md), so a noun with no stored plural has none (REVIEW).'}
+- id: lexeme:ptc
+  realises: {VerbForm: Part}
+  'on': {at: after, pos: [VERB], lacks: [Person, VerbForm]}
+  requires: [Number]
+  selects: ptc
+  gloss: {en: 'the participle: one who …, …ing, a zero (JM § 50)'}
+  allomorphs:
+  - {form: ''}
 - id: lexeme:qahal
   pos: NOUN
   gloss: {en: 'assembly, gathering'}
@@ -1682,6 +1916,13 @@ lexemes:
   forms:
   - {feats: {Aspect: Imp, Mood: Jus, VerbForm: Fin}, spelled: {hbo-Hebr/tiberian: [תִּקְרַב]}, status: pinned}
   - {feats: {Aspect: Imp, Mood: Jus, VerbForm: Fin}, form: תִקְרַב, status: pinned}
+- id: lexeme:qatal
+  realises: {Aspect: Perf, Mood: Ind, VerbForm: Fin}
+  'on': {at: after, pos: [VERB], lacks: [Person, VerbForm]}
+  requires: [Person, Number]
+  gloss: {en: 'the perfect (qatal): its endings say who, a zero beside the weqatal''s vav'}
+  allomorphs:
+  - {form: ''}
 - id: lexeme:qayin
   pos: PROPN
   gloss: {en: Cain}
@@ -1866,6 +2107,7 @@ lexemes:
   spelled: {hbo-Hebr/tiberian: [סְנֶה]}
 - id: lexeme:sfx-1cp
   pos: PRON
+  'on': {at: after, complete: true}
   feats: {Number: Plur, Person: '1', PronType: Prs}
   gloss: {en: 'our; us (the suffix -ēnû, -nû)'}
   allomorphs:
@@ -1873,6 +2115,7 @@ lexemes:
   - {form: "נו\u05BC", spelled: {hbo-Hebr/tiberian: [נו]}}
 - id: lexeme:sfx-1cs
   pos: PRON
+  'on': {at: after, complete: true}
   feats: {Number: Sing, Person: '1', PronType: Prs}
   gloss: {en: 'my; me (the suffix -î, -nî)'}
   allomorphs:
@@ -1886,6 +2129,7 @@ lexemes:
   - {form: "י\u05B7", free: true}  # REVIEW: the pausal -āya (פָּנָיַ, Ex 20:3; Dt 5:7), where no condition says pause
 - id: lexeme:sfx-2fs
   pos: PRON
+  'on': {at: after, complete: true}
   feats: {Gender: Fem, Number: Sing, Person: '2', PronType: Prs}
   gloss: {en: 'your; you (said to a woman: the suffix -ēḵ, -ḵ)'}
   allomorphs:
@@ -1893,6 +2137,7 @@ lexemes:
   - {form: "ך", spelled: {hbo-Hebr/tiberian: [ך]}}
 - id: lexeme:sfx-2mp
   pos: PRON
+  'on': {at: after, complete: true}
   feats: {Gender: Masc, Number: Plur, Person: '2', PronType: Prs}
   gloss: {en: 'your; you (said to several people: the suffix -ḵem)'}
   allomorphs:
@@ -1900,6 +2145,7 @@ lexemes:
   - {form: "כ\u05B6ם", spelled: {hbo-Hebr/tiberian: [כם]}}
 - id: lexeme:sfx-2ms
   pos: PRON
+  'on': {at: after, complete: true}
   feats: {Gender: Masc, Number: Sing, Person: '2', PronType: Prs}
   gloss: {en: 'your; you (said to a man: the suffix -ḵā)'}
   allomorphs:
@@ -1909,6 +2155,7 @@ lexemes:
   - {form: "ך\u05B8", spelled: {hbo-Hebr/tiberian: [ך]}}
 - id: lexeme:sfx-3fs
   pos: PRON
+  'on': {at: after, complete: true}
   feats: {Gender: Fem, Number: Sing, Person: '3', PronType: Prs}
   gloss: {en: 'her; it (f.) (the suffix -āh, -hā)'}
   allomorphs:
@@ -1917,6 +2164,7 @@ lexemes:
   - {form: "ה\u05BC", spelled: {hbo-Hebr/tiberian: [ה]}}
 - id: lexeme:sfx-3mp
   pos: PRON
+  'on': {at: after, complete: true}
   feats: {Gender: Masc, Number: Plur, Person: '3', PronType: Prs}
   gloss: {en: 'their; them (the suffix -ām, -hem)'}
   allomorphs:
@@ -1926,6 +2174,7 @@ lexemes:
   - {form: "ם", spelled: {hbo-Hebr/tiberian: [ם]}}
 - id: lexeme:sfx-3ms
   pos: PRON
+  'on': {at: after, complete: true}
   feats: {Gender: Masc, Number: Sing, Person: '3', PronType: Prs}
   gloss: {en: 'his; him (the suffix -ô, -w, -hû)'}
   allomorphs:
@@ -1934,6 +2183,12 @@ lexemes:
   - {form: "הו\u05BC", after: {endsIn: ".{QIB}"}, spelled: {hbo-Hebr/tiberian: [הו]}}
   - {form: "נ\u05BCו\u05BC", after: {endsIn: ".{SEG}"}, spelled: {hbo-Hebr/tiberian: [נו]}}
   - {form: "ـו\u05B9", spelled: {hbo-Hebr/tiberian: [ו]}}
+- id: lexeme:sg
+  realises: {Number: Sing}
+  'on': {at: after, pos: [NOUN]}
+  gloss: {en: 'one (a noun): no ending, a zero'}
+  allomorphs:
+  - {form: ''}
 - id: lexeme:shaal
   pos: VERB
   gloss: {en: to ask}
@@ -2012,6 +2267,7 @@ lexemes:
   spelled: {hbo-Hebr/tiberian: [שָׁתָה]}
 - id: lexeme:she
   pos: SCONJ
+  'on': {at: before}
   gloss: {en: 'who, which, that (the short relative, written joined: שֶׁ־)'}
   form: שֶׁ
   spelled: {hbo-Hebr/tiberian: [שֶׁ]}
@@ -2042,6 +2298,7 @@ lexemes:
   pos: NOUN
   gloss: {en: 'lie, falsehood (עֵד שָׁקֶר: a false witness)'}
   form: שֶׁקֶר
+  classes: [construct-same]
   spelled: {hbo-Hebr/tiberian: [שֶׁקֶר]}
   forms:
   - {feats: {Number: Sing}, form: שֶׁקֶר, status: pinned, free: true}
@@ -2203,12 +2460,28 @@ lexemes:
   gloss: {en: flock; sheep and goats}
   form: צֹאן
   spelled: {hbo-Hebr/tiberian: [צֹאן]}
+- id: lexeme:wayyiqtol
+  realises: {Tense: Past, Mood: Ind, VerbForm: Fin}
+  'on': {at: before, needs: [Person], lacks: [VerbForm]}
+  gloss: {en: 'wa-: and … did, the narrative past (wayyiqtol)'}
+  notes: {en: 'JM § 47, pp. 128-130: the vav before the prefix, which it doubles (rule:hbo-wayyiqtol), and the short form of the imperfect.'}
+  allomorphs:
+  - {form: "ו\u05B7"}
 - id: lexeme:we
   pos: CCONJ
+  'on': {at: before, complete: true}
   gloss: {en: and (written joined to the next word)}
   notes: {en: 'וְ wə- is written on the word it joins: וְחֹשֶׁךְ ''and darkness''. Before a stressed first syllable it is often וָ wā- (יוֹם וָלַיְלָה), before b, m, p and a shewa וּ û-.'}
   form: וְ
   spelled: {hbo-Hebr/tiberian: [וְ]}
+- id: lexeme:weqatal
+  realises: {Tense: Fut, Mood: Ind, VerbForm: Fin}
+  'on': {at: before, pos: [VERB], lacks: [Person, VerbForm]}
+  requires: [Person, Number]
+  gloss: {en: 'wə-: and (then) … shall, the converted perfect (weqatal)'}
+  notes: {en: 'JM § 43, p. 119: the vav before the perfect; its endings say who. וּ, וִ as וְ is (rule:hbo-conjunction).'}
+  allomorphs:
+  - {form: "ו\u05B0"}
 - id: lexeme:yaaqov
   pos: PROPN
   gloss: {en: Jacob}
@@ -2306,6 +2579,7 @@ lexemes:
   spelled: {hbo-Hebr/tiberian: [יֶלֶד]}
 - id: lexeme:yesh
   pos: VERB
+  requires: []  # there is: never inflects (REVIEW)
   gloss: {en: 'there is, there are'}
   form: יֵשׁ
   spelled: {hbo-Hebr/tiberian: [יֵשׁ]}
@@ -2327,6 +2601,12 @@ lexemes:
   forms:
   - {form: יְהוָה, status: pinned, free: true}
   - {form: יְהֹוָה, status: pinned, free: true}
+- id: lexeme:yiqtol
+  realises: {Aspect: Imp, Mood: Ind, VerbForm: Fin}
+  'on': {at: after, needs: [Person], lacks: [VerbForm]}
+  gloss: {en: 'the imperfect (yiqtol): its prefix says who, a zero beside the wayyiqtol''s vav'}
+  allomorphs:
+  - {form: ''}
 - id: lexeme:yisrael
   pos: PROPN
   gloss: {en: Israel (Jacob's other name; the people)}

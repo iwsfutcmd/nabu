@@ -19,7 +19,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אָח
-      tokens: [{surface: אָח, lexeme: ah, feats: {Number: Sing}, readings: {tiberian: ʾāḥ}}]
+      tokens: [{surface: אָח, lexemes: [{lexeme: ah, base: true}, {lexeme: sg}], readings: {tiberian: ʾāḥ}}]
       reverse: אח
   translations:
     en: |-
@@ -30,7 +30,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אָחִי
-      tokens: [{surface: אָחִי, lexemes: [{lexeme: ah, surface: אָחִ, base: true, feats: {Number: Sing}}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾāḥî}}]
+      tokens: [{surface: אָחִי, lexemes: [{lexeme: ah, surface: אָחִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾāḥî}}]
       reverse: אחי
   translations:
     en: my brother
@@ -41,7 +41,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אָחִיךָ
-      tokens: [{surface: אָחִיךָ, lexemes: [{lexeme: ah, surface: אָחִי, base: true, feats: {Number: Sing}}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ʾāḥî́ḵā}}]
+      tokens: [{surface: אָחִיךָ, lexemes: [{lexeme: ah, surface: אָחִי, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ʾāḥî́ḵā}}]
       reverse: אחיך
   translations:
     en: your brother
@@ -50,7 +50,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אָחִיו
-      tokens: [{surface: אָחִיו, lexemes: [{lexeme: ah, surface: אָחִי, base: true, feats: {Number: Sing}}, {lexeme: sfx-3ms, surface: ו}], readings: {tiberian: ʾāḥîw}}]
+      tokens: [{surface: אָחִיו, lexemes: [{lexeme: ah, surface: אָחִי, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: ו}], readings: {tiberian: ʾāḥîw}}]
       reverse: אחיו
   translations:
     en: his brother
@@ -68,7 +68,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הֶבֶל אָחִיו
-      tokens: [{surface: הֶבֶל, lexeme: hevel, readings: {tiberian: héḇel}}, {surface: אָחִיו, lexemes: [{lexeme: ah, surface: אָחִי, base: true, feats: {Number: Sing}}, {lexeme: sfx-3ms, surface: ו}], readings: {tiberian: ʾāḥîw}}]
+      tokens: [{surface: הֶבֶל, lexeme: hevel, readings: {tiberian: héḇel}}, {surface: אָחִיו, lexemes: [{lexeme: ah, surface: אָחִי, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: ו}], readings: {tiberian: ʾāḥîw}}]
       reverse: הבל אחיו
   translations:
     en: |-
@@ -80,7 +80,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: קַיִן אָחִי׃
-      tokens: [{surface: קַיִן, lexeme: qayin, readings: {tiberian: qáyin}}, {surface: אָחִי, lexemes: [{lexeme: ah, surface: אָחִ, base: true, feats: {Number: Sing}}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾāḥî}}]
+      tokens: [{surface: קַיִן, lexeme: qayin, readings: {tiberian: qáyin}}, {surface: אָחִי, lexemes: [{lexeme: ah, surface: אָחִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾāḥî}}]
       reverse: קין אחי
   translations:
     en: Cain is my brother.
@@ -89,7 +89,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אֲחֹתִי
-      tokens: [{surface: אֲחֹתִי, lexemes: [{lexeme: ahot, surface: אֲחֹתִ, base: true, feats: {Number: Sing}}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾăḥōṯî}}]
+      tokens: [{surface: אֲחֹתִי, lexemes: [{lexeme: ahot, surface: אֲחֹתִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾăḥōṯî}}]
       reverse: (אחתי|אחותי)
   translations:
     en: my sister
@@ -100,7 +100,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אָחִיךְ
-      tokens: [{surface: אָחִיךְ, lexemes: [{lexeme: ah, surface: אָחִי, base: true, feats: {Number: Sing}}, {lexeme: sfx-2fs, surface: ךְ}], readings: {tiberian: ʾāḥîḵ}}]
+      tokens: [{surface: אָחִיךְ, lexemes: [{lexeme: ah, surface: אָחִי, base: true}, {lexeme: sg}, {lexeme: sfx-2fs, surface: ךְ}], readings: {tiberian: ʾāḥîḵ}}]
       reverse: אחיך
   translations:
     en: your brother
@@ -110,7 +110,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אֲחֹתִי בַּגָּן׃
-      tokens: [{surface: אֲחֹתִי, lexemes: [{lexeme: ahot, surface: אֲחֹתִ, base: true, feats: {Number: Sing}}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾăḥōṯî}}, {surface: בַּגָּן, lexemes: [{lexeme: be, surface: בַּ, n: 3, head: 4, rel: case}, {lexeme: gan, surface: גָּן, base: true, feats: {Number: Sing}, n: 4}], readings: {tiberian: baggān}}]
+      tokens: [{surface: אֲחֹתִי, lexemes: [{lexeme: ahot, surface: אֲחֹתִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾăḥōṯî}}, {surface: בַּגָּן, lexemes: [{lexeme: be, surface: בַּ, n: 3, head: 4, rel: case}, {lexeme: gan, surface: גָּן, base: true, n: 4}, {lexeme: sg}], readings: {tiberian: baggān}}]
       reverse: (אחתי|אחותי) בגן
   translations:
     en: My sister is in the garden.
@@ -119,7 +119,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הַשָּׂדֶה
-      tokens: [{surface: הַשָּׂדֶה, lexemes: [{lexeme: ha, surface: הַ, n: 1, head: 2, rel: det}, {lexeme: sadeh, surface: שָּׂדֶה, base: true, feats: {Number: Sing}, n: 2}], readings: {tiberian: haśśāḏeh}}]
+      tokens: [{surface: הַשָּׂדֶה, lexemes: [{lexeme: ha, surface: הַ, n: 1, head: 2, rel: det}, {lexeme: sadeh, surface: שָּׂדֶה, base: true, n: 2}, {lexeme: sg}], readings: {tiberian: haśśāḏeh}}]
       reverse: השדה
   translations:
     en: the field
@@ -128,7 +128,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: בַּשָּׂדֶה
-      tokens: [{surface: בַּשָּׂדֶה, lexemes: [{lexeme: be, surface: בַּ, n: 1, head: 2, rel: case}, {lexeme: sadeh, surface: שָּׂדֶה, base: true, feats: {Number: Sing}, n: 2}], readings: {tiberian: baśśāḏeh}}]
+      tokens: [{surface: בַּשָּׂדֶה, lexemes: [{lexeme: be, surface: בַּ, n: 1, head: 2, rel: case}, {lexeme: sadeh, surface: שָּׂדֶה, base: true, n: 2}, {lexeme: sg}], readings: {tiberian: baśśāḏeh}}]
       reverse: בשדה
   translations:
     en: |-
@@ -140,7 +140,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הֶבֶל בַּשָּׂדֶה׃
-      tokens: [{surface: הֶבֶל, lexeme: hevel, readings: {tiberian: héḇel}}, {surface: בַּשָּׂדֶה, lexemes: [{lexeme: be, surface: בַּ, n: 2, head: 3, rel: case}, {lexeme: sadeh, surface: שָּׂדֶה, base: true, feats: {Number: Sing}, n: 3}], readings: {tiberian: baśśāḏeh}}]
+      tokens: [{surface: הֶבֶל, lexeme: hevel, readings: {tiberian: héḇel}}, {surface: בַּשָּׂדֶה, lexemes: [{lexeme: be, surface: בַּ, n: 2, head: 3, rel: case}, {lexeme: sadeh, surface: שָּׂדֶה, base: true, n: 3}, {lexeme: sg}], readings: {tiberian: baśśāḏeh}}]
       reverse: הבל בשדה
   translations:
     en: Abel is in the field.
@@ -149,7 +149,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: וַיָּקָם קַיִן׃
-      tokens: [{surface: וַיָּקָם, lexeme: qum, feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, readings: {tiberian: wayyā́qom}}, {surface: קַיִן, lexeme: qayin, readings: {tiberian: qáyin}}]
+      tokens: [{surface: וַיָּקָם, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: qum, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyā́qom}}, {surface: קַיִן, lexeme: qayin, readings: {tiberian: qáyin}}]
       reverse: |-
         ויקם קין
         קין קם
@@ -162,7 +162,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: וַיַּהַרְגֵהוּ׃
-      tokens: [{surface: וַיַּהַרְגֵהוּ, lexemes: [{lexeme: harag, surface: וַיַּהַרְגֵ, base: true, feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {lexeme: sfx-3ms, surface: הוּ}], readings: {tiberian: wayyaharḡḗhû}}]
+      tokens: [{surface: וַיַּהַרְגֵהוּ, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: harag, surface: וַיַּהַרְגֵ, base: true}, {lexeme: ms.verb}, {lexeme: sfx-3ms, surface: הוּ}], readings: {tiberian: wayyaharḡḗhû}}]
       reverse: ויהרגהו
   translations:
     en: |-
@@ -173,7 +173,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: וַיָּקָם קַיִן אֶל־הֶבֶל אָחִיו וַיַּהַרְגֵהוּ׃
-      tokens: [{surface: וַיָּקָם, lexeme: qum, feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, readings: {tiberian: wayyā́qom}}, {surface: קַיִן, lexeme: qayin, readings: {tiberian: qáyin}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הֶבֶל, lexeme: hevel, readings: {tiberian: héḇel}}, {surface: אָחִיו, lexemes: [{lexeme: ah, surface: אָחִי, base: true, feats: {Number: Sing}}, {lexeme: sfx-3ms, surface: ו}], readings: {tiberian: ʾāḥîw}}, {surface: וַיַּהַרְגֵהוּ, lexemes: [{lexeme: harag, surface: וַיַּהַרְגֵ, base: true, feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {lexeme: sfx-3ms, surface: הוּ}], readings: {tiberian: wayyaharḡḗhû}}]
+      tokens: [{surface: וַיָּקָם, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: qum, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyā́qom}}, {surface: קַיִן, lexeme: qayin, readings: {tiberian: qáyin}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הֶבֶל, lexeme: hevel, readings: {tiberian: héḇel}}, {surface: אָחִיו, lexemes: [{lexeme: ah, surface: אָחִי, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: ו}], readings: {tiberian: ʾāḥîw}}, {surface: וַיַּהַרְגֵהוּ, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: harag, surface: וַיַּהַרְגֵ, base: true}, {lexeme: ms.verb}, {lexeme: sfx-3ms, surface: הוּ}], readings: {tiberian: wayyaharḡḗhû}}]
       reverse: ויקם קין אל הבל אחיו ויהרגהו
   translations:
     en: |-
@@ -184,7 +184,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: וַיֹּאמֶר קַיִן אֶל־הֶבֶל אָחִיו׃
-      tokens: [{surface: וַיֹּאמֶר, lexeme: amar, feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, readings: {tiberian: wayyṓʾmer}}, {surface: קַיִן, lexeme: qayin, readings: {tiberian: qáyin}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הֶבֶל, lexeme: hevel, readings: {tiberian: héḇel}}, {surface: אָחִיו, lexemes: [{lexeme: ah, surface: אָחִי, base: true, feats: {Number: Sing}}, {lexeme: sfx-3ms, surface: ו}], readings: {tiberian: ʾāḥîw}}]
+      tokens: [{surface: וַיֹּאמֶר, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: amar, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyṓʾmer}}, {surface: קַיִן, lexeme: qayin, readings: {tiberian: qáyin}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הֶבֶל, lexeme: hevel, readings: {tiberian: héḇel}}, {surface: אָחִיו, lexemes: [{lexeme: ah, surface: אָחִי, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: ו}], readings: {tiberian: ʾāḥîw}}]
       reverse: |-
         (ויאמר|ויואמר) קין אל הבל אחיו
         קין אמר אל הבל אחיו
@@ -210,7 +210,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: יָדַעְתִּי׃
-      tokens: [{surface: יָדַעְתִּי, lexeme: yada, feats: {Aspect: Perf, Mood: Ind, Number: Sing, Person: '1', VerbForm: Fin}, readings: {tiberian: yāḏáʿtî}}]
+      tokens: [{surface: יָדַעְתִּי, lexemes: [{lexeme: yada, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: yāḏáʿtî}}]
       reverse: |-
         ידעתי
         (אני|אנכי) ידעתי
@@ -224,7 +224,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: לֹא יָדַעְתִּי׃
-      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: יָדַעְתִּי, lexeme: yada, feats: {Aspect: Perf, Mood: Ind, Number: Sing, Person: '1', VerbForm: Fin}, readings: {tiberian: yāḏáʿtî}}]
+      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: יָדַעְתִּי, lexemes: [{lexeme: yada, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: yāḏáʿtî}}]
       reverse: (לא|לוא) ידעתי
   translations:
     en: |-
@@ -237,7 +237,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: יָדַעְתָּ׃
-      tokens: [{surface: יָדַעְתָּ, lexeme: yada, feats: {Aspect: Perf, Gender: Masc, Mood: Ind, Number: Sing, Person: '2', VerbForm: Fin}, readings: {tiberian: yāḏáʿtā}}]
+      tokens: [{surface: יָדַעְתָּ, lexemes: [{lexeme: yada, base: true}, {lexeme: qatal}, {lexeme: perf-2ms}], readings: {tiberian: yāḏáʿtā}}]
       reverse: |-
         ידעת
         אתה ידעת
@@ -252,7 +252,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: יָדַעַתְּ׃
-      tokens: [{surface: יָדַעַתְּ, lexeme: yada, feats: {Aspect: Perf, Gender: Fem, Mood: Ind, Number: Sing, Person: '2', VerbForm: Fin}, readings: {tiberian: yāḏáʿatt}}]
+      tokens: [{surface: יָדַעַתְּ, lexemes: [{lexeme: yada, base: true}, {lexeme: qatal}, {lexeme: perf-2fs}], readings: {tiberian: yāḏáʿatt}}]
       reverse: |-
         ידעת
         את ידעת
@@ -265,7 +265,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: לֹא אָכַלְתִּי׃
-      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: אָכַלְתִּי, lexeme: akhal, feats: {Aspect: Perf, Mood: Ind, Number: Sing, Person: '1', VerbForm: Fin}, readings: {tiberian: ʾāḵáltî}}]
+      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: אָכַלְתִּי, lexemes: [{lexeme: akhal, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: ʾāḵáltî}}]
       reverse: (לא|לוא) אכלתי
   translations:
     en: |-
@@ -278,7 +278,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אֵי הֶבֶל אָחִיךָ׃
-      tokens: [{surface: אֵי, lexeme: ay, readings: {tiberian: ʾê}}, {surface: הֶבֶל, lexeme: hevel, readings: {tiberian: héḇel}}, {surface: אָחִיךָ, lexemes: [{lexeme: ah, surface: אָחִי, base: true, feats: {Number: Sing}}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ʾāḥî́ḵā}}]
+      tokens: [{surface: אֵי, lexeme: ay, readings: {tiberian: ʾê}}, {surface: הֶבֶל, lexeme: hevel, readings: {tiberian: héḇel}}, {surface: אָחִיךָ, lexemes: [{lexeme: ah, surface: אָחִי, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ʾāḥî́ḵā}}]
       reverse: אי הבל אחיך
   translations:
     en: |-
@@ -291,7 +291,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אֵי אָחִיךְ׃
-      tokens: [{surface: אֵי, lexeme: ay, readings: {tiberian: ʾê}}, {surface: אָחִיךְ, lexemes: [{lexeme: ah, surface: אָחִי, base: true, feats: {Number: Sing}}, {lexeme: sfx-2fs, surface: ךְ}], readings: {tiberian: ʾāḥîḵ}}]
+      tokens: [{surface: אֵי, lexeme: ay, readings: {tiberian: ʾê}}, {surface: אָחִיךְ, lexemes: [{lexeme: ah, surface: אָחִי, base: true}, {lexeme: sg}, {lexeme: sfx-2fs, surface: ךְ}], readings: {tiberian: ʾāḥîḵ}}]
       reverse: אי אחיך
   translations:
     en: Where is your brother?
@@ -300,7 +300,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: שֹׁמֵר
-      tokens: [{surface: שֹׁמֵר, lexeme: shamar, feats: {Gender: Masc, Number: Sing, VerbForm: Part}, readings: {tiberian: šōmēr}}]
+      tokens: [{surface: שֹׁמֵר, lexemes: [{lexeme: shamar, base: true}, {lexeme: ptc}, {lexeme: ms}], readings: {tiberian: šōmēr}}]
       reverse: (שמר|שומר)
   translations:
     en: (a keeper|a guard|keeping|guarding|watching)
@@ -311,7 +311,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הֲשֹׁמֵר אָחִי אָנֹכִי׃
-      tokens: [{surface: הֲשֹׁמֵר, lexemes: [{lexeme: ha.q, surface: הֲ}, {lexeme: shamar, surface: שֹׁמֵר, base: true, feats: {Gender: Masc, Number: Sing, VerbForm: Part}}], readings: {tiberian: hăšōmēr}}, {surface: אָחִי, lexemes: [{lexeme: ah, surface: אָחִ, base: true, feats: {Number: Sing}}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾāḥî}}, {surface: אָנֹכִי, lexeme: anokhi, readings: {tiberian: ʾānōḵî}}]
+      tokens: [{surface: הֲשֹׁמֵר, lexemes: [{lexeme: ha.q, surface: הֲ}, {lexeme: shamar, surface: שֹׁמֵר, base: true}, {lexeme: ptc}, {lexeme: ms}], readings: {tiberian: hăšōmēr}}, {surface: אָחִי, lexemes: [{lexeme: ah, surface: אָחִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾāḥî}}, {surface: אָנֹכִי, lexeme: anokhi, readings: {tiberian: ʾānōḵî}}]
       reverse: (השמר|השומר) אחי (אנכי|אנוכי)
   translations:
     en: |-
@@ -324,7 +324,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: אָנֹכִי שֹׁמֵר אֶת־הַגָּן׃
-      tokens: [{surface: אָנֹכִי, lexeme: anokhi, readings: {tiberian: ʾānōḵî}}, {surface: שֹׁמֵר, lexeme: shamar, feats: {Gender: Masc, Number: Sing, VerbForm: Part}, readings: {tiberian: šōmēr}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הַגָּן, lexemes: [{lexeme: ha, surface: הַ, n: 4, head: 5, rel: det}, {lexeme: gan, surface: גָּן, base: true, feats: {Number: Sing}, n: 5}], readings: {tiberian: haggān}}]
+      tokens: [{surface: אָנֹכִי, lexeme: anokhi, readings: {tiberian: ʾānōḵî}}, {surface: שֹׁמֵר, lexemes: [{lexeme: shamar, base: true}, {lexeme: ptc}, {lexeme: ms}], readings: {tiberian: šōmēr}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הַגָּן, lexemes: [{lexeme: ha, surface: הַ, n: 4, head: 5, rel: det}, {lexeme: gan, surface: גָּן, base: true, n: 5}, {lexeme: sg}], readings: {tiberian: haggān}}]
       reverse: |-
         (אנכי|אנוכי) (שמר|שומר) את הגן
         (שמר|שומר) (אנכי|אנוכי) את הגן
@@ -337,7 +337,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: דָּם
-      tokens: [{surface: דָּם, lexeme: dam, feats: {Number: Sing}, readings: {tiberian: dām}}]
+      tokens: [{surface: דָּם, lexemes: [{lexeme: dam, base: true}, {lexeme: sg}], readings: {tiberian: dām}}]
       reverse: דם
   translations:
     en: blood
@@ -347,7 +347,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הַדָּם בָּאֲדָמָה׃
-      tokens: [{surface: הַדָּם, lexemes: [{lexeme: ha, surface: הַ, n: 1, head: 2, rel: det}, {lexeme: dam, surface: דָּם, base: true, feats: {Number: Sing}, n: 2}], readings: {tiberian: haddām}}, {surface: בָּאֲדָמָה, lexemes: [{lexeme: be, surface: בָּ, n: 3, head: 4, rel: case}, {lexeme: adamah, surface: אֲדָמָה, base: true, feats: {Number: Sing}, n: 4}], readings: {tiberian: bāʾăḏāmâ}}]
+      tokens: [{surface: הַדָּם, lexemes: [{lexeme: ha, surface: הַ, n: 1, head: 2, rel: det}, {lexeme: dam, surface: דָּם, base: true, n: 2}, {lexeme: sg}], readings: {tiberian: haddām}}, {surface: בָּאֲדָמָה, lexemes: [{lexeme: be, surface: בָּ, n: 3, head: 4, rel: case}, {lexeme: adamah, surface: אֲדָמָה, base: true, n: 4}, {lexeme: sg}], readings: {tiberian: bāʾăḏāmâ}}]
       reverse: |-
         הדם באדמה
         באדמה הדם
@@ -360,7 +360,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: דְּמֵי אָחִיךָ
-      tokens: [{surface: דְּמֵי, lexeme: dam, feats: {Definite: Cons, Number: Plur}, readings: {tiberian: dəmê}}, {surface: אָחִיךָ, lexemes: [{lexeme: ah, surface: אָחִי, base: true, feats: {Number: Sing}}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ʾāḥî́ḵā}}]
+      tokens: [{surface: דְּמֵי, lexemes: [{lexeme: dam, base: true}, {lexeme: pl}, {lexeme: cons}], readings: {tiberian: dəmê}}, {surface: אָחִיךָ, lexemes: [{lexeme: ah, surface: אָחִי, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ʾāḥî́ḵā}}]
       reverse: דמי אחיך
   translations:
     en: |-
@@ -371,7 +371,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: צֹעֲקִים
-      tokens: [{surface: צֹעֲקִים, lexeme: tsaaq, feats: {Gender: Masc, Number: Plur, VerbForm: Part}, readings: {tiberian: ṣōʿăqîm}}]
+      tokens: [{surface: צֹעֲקִים, lexemes: [{lexeme: tsaaq, base: true}, {lexeme: ptc}, {lexeme: mp}], readings: {tiberian: ṣōʿăqîm}}]
       reverse: (צעקים|צועקים)
   translations:
     en: (crying out|crying|shouting)
@@ -380,7 +380,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הָאֲדָמָה
-      tokens: [{surface: הָאֲדָמָה, lexemes: [{lexeme: ha, surface: הָ, n: 1, head: 2, rel: det}, {lexeme: adamah, surface: אֲדָמָה, base: true, feats: {Number: Sing}, n: 2}], readings: {tiberian: hāʾăḏāmâ}}]
+      tokens: [{surface: הָאֲדָמָה, lexemes: [{lexeme: ha, surface: הָ, n: 1, head: 2, rel: det}, {lexeme: adamah, surface: אֲדָמָה, base: true, n: 2}, {lexeme: sg}], readings: {tiberian: hāʾăḏāmâ}}]
       reverse: האדמה
   translations:
     en: the (ground|soil|earth|land)
@@ -391,7 +391,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: קוֹל דְּמֵי אָחִיךָ צֹעֲקִים אֵלַי׃
-      tokens: [{surface: קוֹל, lexeme: qol, feats: {Number: Sing}, readings: {tiberian: qôl}}, {surface: דְּמֵי, lexeme: dam, feats: {Definite: Cons, Number: Plur}, readings: {tiberian: dəmê}}, {surface: אָחִיךָ, lexemes: [{lexeme: ah, surface: אָחִי, base: true, feats: {Number: Sing}}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ʾāḥî́ḵā}}, {surface: צֹעֲקִים, lexeme: tsaaq, feats: {Gender: Masc, Number: Plur, VerbForm: Part}, readings: {tiberian: ṣōʿăqîm}}, {surface: אֵלַי, lexemes: [{lexeme: el, surface: אֵלַ, base: true, n: 6, head: 7, rel: case}, {lexeme: sfx-1cs, surface: י, n: 7}], readings: {tiberian: ʾēlay}}]
+      tokens: [{surface: קוֹל, lexemes: [{lexeme: qol, base: true}, {lexeme: sg}], readings: {tiberian: qôl}}, {surface: דְּמֵי, lexemes: [{lexeme: dam, base: true}, {lexeme: pl}, {lexeme: cons}], readings: {tiberian: dəmê}}, {surface: אָחִיךָ, lexemes: [{lexeme: ah, surface: אָחִי, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ʾāḥî́ḵā}}, {surface: צֹעֲקִים, lexemes: [{lexeme: tsaaq, base: true}, {lexeme: ptc}, {lexeme: mp}], readings: {tiberian: ṣōʿăqîm}}, {surface: אֵלַי, lexemes: [{lexeme: el, surface: אֵלַ, base: true, n: 6, head: 7, rel: case}, {lexeme: sfx-1cs, surface: י, n: 7}], readings: {tiberian: ʾēlay}}]
       reverse: קול דמי אחיך (צעקים|צועקים) אלי
   translations:
     en: |-
@@ -402,7 +402,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: צֹעֲקִים אֵלַי מִן־הָאֲדָמָה׃
-      tokens: [{surface: צֹעֲקִים, lexeme: tsaaq, feats: {Gender: Masc, Number: Plur, VerbForm: Part}, readings: {tiberian: ṣōʿăqîm}}, {surface: אֵלַי, lexemes: [{lexeme: el, surface: אֵלַ, base: true, n: 2, head: 3, rel: case}, {lexeme: sfx-1cs, surface: י, n: 3}], readings: {tiberian: ʾēlay}}, {surface: מִן, lexeme: min, readings: {tiberian: min-}}, {surface: הָאֲדָמָה, lexemes: [{lexeme: ha, surface: הָ, n: 5, head: 6, rel: det}, {lexeme: adamah, surface: אֲדָמָה, base: true, feats: {Number: Sing}, n: 6}], readings: {tiberian: hāʾăḏāmâ}}]
+      tokens: [{surface: צֹעֲקִים, lexemes: [{lexeme: tsaaq, base: true}, {lexeme: ptc}, {lexeme: mp}], readings: {tiberian: ṣōʿăqîm}}, {surface: אֵלַי, lexemes: [{lexeme: el, surface: אֵלַ, base: true, n: 2, head: 3, rel: case}, {lexeme: sfx-1cs, surface: י, n: 3}], readings: {tiberian: ʾēlay}}, {surface: מִן, lexeme: min, readings: {tiberian: min-}}, {surface: הָאֲדָמָה, lexemes: [{lexeme: ha, surface: הָ, n: 5, head: 6, rel: det}, {lexeme: adamah, surface: אֲדָמָה, base: true, n: 6}, {lexeme: sg}], readings: {tiberian: hāʾăḏāmâ}}]
       reverse: (צעקים|צועקים) אלי מן האדמה
   translations:
     en: |-
@@ -413,7 +413,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: וַיְהִי בִּהְיוֹתָם בַּשָּׂדֶה׃
-      tokens: [{surface: וַיְהִי, lexeme: hayah, feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, readings: {tiberian: wayhî}}, {surface: בִּהְיוֹתָם, lexemes: [{lexeme: be, surface: בִּ}, {lexeme: hayah, surface: הְיוֹתָ, base: true, feats: {VerbForm: Inf}}, {lexeme: sfx-3mp, surface: ם}], readings: {tiberian: bihyôṯām}}, {surface: בַּשָּׂדֶה, lexemes: [{lexeme: be, surface: בַּ, n: 5, head: 6, rel: case}, {lexeme: sadeh, surface: שָּׂדֶה, base: true, feats: {Number: Sing}, n: 6}], readings: {tiberian: baśśāḏeh}}]
+      tokens: [{surface: וַיְהִי, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: hayah, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayhî}}, {surface: בִּהְיוֹתָם, lexemes: [{lexeme: be, surface: בִּ}, {lexeme: hayah, surface: הְיוֹתָ, base: true}, {lexeme: inf}, {lexeme: sfx-3mp, surface: ם}], readings: {tiberian: bihyôṯām}}, {surface: בַּשָּׂדֶה, lexemes: [{lexeme: be, surface: בַּ, n: 5, head: 6, rel: case}, {lexeme: sadeh, surface: שָּׂדֶה, base: true, n: 6}, {lexeme: sg}], readings: {tiberian: baśśāḏeh}}]
       reverse: ויהי בהיותם בשדה
   translations:
     en: |-
@@ -437,14 +437,14 @@ stories:
       forms:
         hbo-Hebr/tiberian:
           text: וַיֹּאמֶר קַיִן אֶל־הֶבֶל׃
-          tokens: [{surface: וַיֹּאמֶר, lexeme: amar, feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, readings: {tiberian: wayyṓʾmer}}, {surface: קַיִן, lexeme: qayin, readings: {tiberian: qáyin}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הֶבֶל, lexeme: hevel, readings: {tiberian: héḇel}}]
+          tokens: [{surface: וַיֹּאמֶר, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: amar, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyṓʾmer}}, {surface: קַיִן, lexeme: qayin, readings: {tiberian: qáyin}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הֶבֶל, lexeme: hevel, readings: {tiberian: héḇel}}]
       translations:
         en: And Cain spoke to his brother Abel.
   - line:
       forms:
         hbo-Hebr/tiberian:
           text: אָחִיו וַיְהִי בִּהְיוֹתָם
-          tokens: [{surface: אָחִיו, lexemes: [{lexeme: ah, surface: אָחִי, base: true, feats: {Number: Sing}}, {lexeme: sfx-3ms, surface: ו}], readings: {tiberian: ʾāḥîw}}, {surface: וַיְהִי, lexeme: hayah, feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, readings: {tiberian: wayhî}}, {surface: בִּהְיוֹתָם, lexemes: [{lexeme: be, surface: בִּ}, {lexeme: hayah, surface: הְיוֹתָ, base: true, feats: {VerbForm: Inf}}, {lexeme: sfx-3mp, surface: ם}], readings: {tiberian: bihyôṯām}}]
+          tokens: [{surface: אָחִיו, lexemes: [{lexeme: ah, surface: אָחִי, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: ו}], readings: {tiberian: ʾāḥîw}}, {surface: וַיְהִי, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: hayah, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayhî}}, {surface: בִּהְיוֹתָם, lexemes: [{lexeme: be, surface: בִּ}, {lexeme: hayah, surface: הְיוֹתָ, base: true}, {lexeme: inf}, {lexeme: sfx-3mp, surface: ם}], readings: {tiberian: bihyôṯām}}]
       translations:
         en: And when they were in the field,
   - line:
@@ -457,7 +457,7 @@ stories:
       forms:
         hbo-Hebr/tiberian:
           text: בַּשָּׂדֶה וַיָּקָם קַיִן אֶל־הֶבֶל אָחִיו וַיַּהַרְגֵהוּ׃
-          tokens: [{surface: בַּשָּׂדֶה, lexemes: [{lexeme: be, surface: בַּ, n: 1, head: 2, rel: case}, {lexeme: sadeh, surface: שָּׂדֶה, base: true, feats: {Number: Sing}, n: 2}], readings: {tiberian: baśśāḏeh}}, {surface: וַיָּקָם, lexeme: qum, feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, readings: {tiberian: wayyā́qom}}, {surface: קַיִן, lexeme: qayin, readings: {tiberian: qáyin}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הֶבֶל, lexeme: hevel, readings: {tiberian: héḇel}}, {surface: אָחִיו, lexemes: [{lexeme: ah, surface: אָחִי, base: true, feats: {Number: Sing}}, {lexeme: sfx-3ms, surface: ו}], readings: {tiberian: ʾāḥîw}}, {surface: וַיַּהַרְגֵהוּ, lexemes: [{lexeme: harag, surface: וַיַּהַרְגֵ, base: true, feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {lexeme: sfx-3ms, surface: הוּ}], readings: {tiberian: wayyaharḡḗhû}}]
+          tokens: [{surface: בַּשָּׂדֶה, lexemes: [{lexeme: be, surface: בַּ, n: 1, head: 2, rel: case}, {lexeme: sadeh, surface: שָּׂדֶה, base: true, n: 2}, {lexeme: sg}], readings: {tiberian: baśśāḏeh}}, {surface: וַיָּקָם, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: qum, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyā́qom}}, {surface: קַיִן, lexeme: qayin, readings: {tiberian: qáyin}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הֶבֶל, lexeme: hevel, readings: {tiberian: héḇel}}, {surface: אָחִיו, lexemes: [{lexeme: ah, surface: אָחִי, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: ו}], readings: {tiberian: ʾāḥîw}}, {surface: וַיַּהַרְגֵהוּ, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: harag, surface: וַיַּהַרְגֵ, base: true}, {lexeme: ms.verb}, {lexeme: sfx-3ms, surface: הוּ}], readings: {tiberian: wayyaharḡḗhû}}]
       translations:
         en: Cain rose up against his brother Abel and killed him.
   - choose:
@@ -472,7 +472,7 @@ stories:
       forms:
         hbo-Hebr/tiberian:
           text: וַיֹּאמֶר יְהוָה אֶל־קַיִן
-          tokens: [{surface: וַיֹּאמֶר, lexeme: amar, feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, readings: {tiberian: wayyṓʾmer}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: קַיִן, lexeme: qayin, readings: {tiberian: qáyin}}]
+          tokens: [{surface: וַיֹּאמֶר, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: amar, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyṓʾmer}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: קַיִן, lexeme: qayin, readings: {tiberian: qáyin}}]
       translations:
         en: And the LORD said to Cain,
   - line:
@@ -480,14 +480,14 @@ stories:
       forms:
         hbo-Hebr/tiberian:
           text: אֵי הֶבֶל אָחִיךָ
-          tokens: [{surface: אֵי, lexeme: ay, readings: {tiberian: ʾê}}, {surface: הֶבֶל, lexeme: hevel, readings: {tiberian: héḇel}}, {surface: אָחִיךָ, lexemes: [{lexeme: ah, surface: אָחִי, base: true, feats: {Number: Sing}}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ʾāḥî́ḵā}}]
+          tokens: [{surface: אֵי, lexeme: ay, readings: {tiberian: ʾê}}, {surface: הֶבֶל, lexeme: hevel, readings: {tiberian: héḇel}}, {surface: אָחִיךָ, lexemes: [{lexeme: ah, surface: אָחִי, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ʾāḥî́ḵā}}]
       translations:
         en: “Where is your brother Abel?”
   - line:
       forms:
         hbo-Hebr/tiberian:
           text: וַיֹּאמֶר
-          tokens: [{surface: וַיֹּאמֶר, lexeme: amar, feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, readings: {tiberian: wayyṓʾmer}}]
+          tokens: [{surface: וַיֹּאמֶר, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: amar, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyṓʾmer}}]
       translations:
         en: And he said,
   - line:
@@ -496,14 +496,14 @@ stories:
       forms:
         hbo-Hebr/tiberian:
           text: לֹא יָדַעְתִּי הֲשֹׁמֵר אָחִי אָנֹכִי׃
-          tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: יָדַעְתִּי, lexeme: yada, feats: {Aspect: Perf, Mood: Ind, Number: Sing, Person: '1', VerbForm: Fin}, readings: {tiberian: yāḏáʿtî}}, {surface: הֲשֹׁמֵר, lexemes: [{lexeme: ha.q, surface: הֲ}, {lexeme: shamar, surface: שֹׁמֵר, base: true, feats: {Gender: Masc, Number: Sing, VerbForm: Part}}], readings: {tiberian: hăšōmēr}}, {surface: אָחִי, lexemes: [{lexeme: ah, surface: אָחִ, base: true, feats: {Number: Sing}}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾāḥî}}, {surface: אָנֹכִי, lexeme: anokhi, readings: {tiberian: ʾānṓḵî}, context: pause}]
+          tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: יָדַעְתִּי, lexemes: [{lexeme: yada, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: yāḏáʿtî}}, {surface: הֲשֹׁמֵר, lexemes: [{lexeme: ha.q, surface: הֲ}, {lexeme: shamar, surface: שֹׁמֵר, base: true}, {lexeme: ptc}, {lexeme: ms}], readings: {tiberian: hăšōmēr}}, {surface: אָחִי, lexemes: [{lexeme: ah, surface: אָחִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾāḥî}}, {surface: אָנֹכִי, lexeme: anokhi, readings: {tiberian: ʾānṓḵî}, context: pause}]
       translations:
         en: “I do not know. Am I my brother's keeper?”
   - line:
       forms:
         hbo-Hebr/tiberian:
           text: וַיֹּאמֶר
-          tokens: [{surface: וַיֹּאמֶר, lexeme: amar, feats: {Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, readings: {tiberian: wayyṓʾmer}}]
+          tokens: [{surface: וַיֹּאמֶר, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: amar, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyṓʾmer}}]
       translations:
         en: And he said,
   - line:
@@ -516,7 +516,7 @@ stories:
       forms:
         hbo-Hebr/tiberian:
           text: מֶה עָשִׂיתָ קוֹל דְּמֵי אָחִיךָ צֹעֲקִים אֵלַי מִן־הָאֲדָמָה׃
-          tokens: [{surface: מֶה, lexeme: mah, readings: {tiberian: meh}}, {surface: עָשִׂיתָ, lexeme: asah, feats: {Aspect: Perf, Gender: Masc, Mood: Ind, Number: Sing, Person: '2', VerbForm: Fin}, readings: {tiberian: ʿāśî́ṯā}}, {surface: קוֹל, lexeme: qol, feats: {Definite: Cons, Number: Sing}, readings: {tiberian: qôl}}, {surface: דְּמֵי, lexeme: dam, feats: {Definite: Cons, Number: Plur}, readings: {tiberian: dəmê}}, {surface: אָחִיךָ, lexemes: [{lexeme: ah, surface: אָחִי, base: true, feats: {Number: Sing}}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ʾāḥî́ḵā}}, {surface: צֹעֲקִים, lexeme: tsaaq, feats: {Gender: Masc, Number: Plur, VerbForm: Part}, readings: {tiberian: ṣōʿăqîm}}, {surface: אֵלַי, lexemes: [{lexeme: el, surface: אֵלַ, base: true, n: 8, head: 9, rel: case}, {lexeme: sfx-1cs, surface: י, n: 9}], readings: {tiberian: ʾēlay}}, {surface: מִן, lexeme: min, readings: {tiberian: min-}}, {surface: הָאֲדָמָה, lexemes: [{lexeme: ha, surface: הָ, n: 11, head: 12, rel: det}, {lexeme: adamah, surface: אֲדָמָה, base: true, feats: {Number: Sing}, n: 12}], readings: {tiberian: hāʾăḏāmâ}}]
+          tokens: [{surface: מֶה, lexeme: mah, readings: {tiberian: meh}}, {surface: עָשִׂיתָ, lexemes: [{lexeme: asah, base: true}, {lexeme: qatal}, {lexeme: perf-2ms}], readings: {tiberian: ʿāśî́ṯā}}, {surface: קוֹל, lexemes: [{lexeme: qol, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: qôl}}, {surface: דְּמֵי, lexemes: [{lexeme: dam, base: true}, {lexeme: pl}, {lexeme: cons}], readings: {tiberian: dəmê}}, {surface: אָחִיךָ, lexemes: [{lexeme: ah, surface: אָחִי, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ʾāḥî́ḵā}}, {surface: צֹעֲקִים, lexemes: [{lexeme: tsaaq, base: true}, {lexeme: ptc}, {lexeme: mp}], readings: {tiberian: ṣōʿăqîm}}, {surface: אֵלַי, lexemes: [{lexeme: el, surface: אֵלַ, base: true, n: 8, head: 9, rel: case}, {lexeme: sfx-1cs, surface: י, n: 9}], readings: {tiberian: ʾēlay}}, {surface: מִן, lexeme: min, readings: {tiberian: min-}}, {surface: הָאֲדָמָה, lexemes: [{lexeme: ha, surface: הָ, n: 11, head: 12, rel: det}, {lexeme: adamah, surface: אֲדָמָה, base: true, n: 12}, {lexeme: sg}], readings: {tiberian: hāʾăḏāmâ}}]
       translations:
         en: “What have you done? The voice of your brother's blood is crying out to me from the ground.”
   - choose:

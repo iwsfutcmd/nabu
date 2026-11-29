@@ -203,3 +203,28 @@ stem ignored): many are what a learner would over-regularise (βαρβάρα, �
   in a verb (γιγνσόμεθα in `regularised`).
 - `pnpm bundles` was not run in this branch: the committed grc bundle is stale (its lexicon and its profile's
   `exemplarsExtra` change; units and audio do not).
+
+## Toward the merge (ADR 0158; tried 2026-11-29, not done)
+
+grc is not converted to the merge model yet. Two things stand in the way, and neither is a token's to fix:
+
+- **Its endings are chosen by the lemma's ending.** A verb takes the middle endings because its lemma ends in -ομαι
+  (`ends: ομαι` on six rules), a noun or an adjective its declension because its lemma ends in -ος, -ον, -η/-ᾱ, -ᾰ
+  or -ης/-ᾱς (`endsIn`, `ends` on six). In the merge those endings are allomorphs of affix lexemes, and an
+  allomorph's condition reads what stands before it (the stem the rule's `strip` leaves: no -ομαι, no -ος) and the
+  base's class, never its lemma. A class per ending (middle, second declension, …) would say it, but a class is
+  passed over with blocking off, where a rule's `ends` holds: every deponent's and every noun's `regularised` cells
+  would change. So the engine needs an allomorph condition on the base's own form, honoured as a rule's `ends` is
+  (with its schema key and vectors), before the rules can become lexemes.
+- **Its nouns' own gender joins their cell** once the language merges (a word's own values are in its cell, ADR
+  0158), and `rule:grc-adjective` is chosen by a Gender value and the lemma's -ος: with only `requires` declared,
+  ὁδός (a feminine of the second declension) declines as an adjective's feminine (ὁδή, ὁδῇ: s.03.29, s.03.30). The
+  nominal rules would need their part of speech, and DET's ἐμός a rule of its own.
+
+What a conversion would then be, as hbo's was (docs/rules/hbo.md): the tense and mood as lexemes (pres ∅, impf ∅
+with the augment's rewrite, aor and fut σ or ∅ by class, impv, inf -ειν/-εσθαι, Voice=Mid a zero), the person
+endings with their allomorphs by tense, mood, class and voice, the case-number endings shared by every nominal with
+their allomorphs by declension and, on a word that agrees, by its gender lexeme (m, f, n zeros), -οτερ as the
+comparative's; the stem rules keep their `strip`. The course's tags shape the lexemes and stay REVIEW: the aorist
+Tense=Past with no aspect, participles VerbForm=Part alone, the neuter's case written 'Acc,Nom,Voc' in the singular and
+'Acc,Nom' in the plural, Voice=Mid on some tokens only.

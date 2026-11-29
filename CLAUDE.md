@@ -614,8 +614,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   feature values, `FormCondition`) carry the verb's person prefixes and endings and agreement; a noun's first letter
   and an infinitive's -ôṯ stay typos.
 - A noun's gender is its lexeme's, stored only where language.yaml's `defaults` (-â, -t feminine) do not give it; its
-  token chooses number and state (ADR 0132 amendment): `{Number: Sing}`, `{Number: Plur}`, `{Definite: Cons, Number:
-  Sing}`; nouns always plural choose Plur (מַיִם), אֱלֹהִים as God Sing. הִיא, אַתְּ, זֹאת `{Gender: Fem, Number:
+  token lists its number and state (ADR 0132 amendment, ADR 0158): `sg`, `pl`, `sg` + `cons`; nouns always plural
+  list `pl` (מַיִם), אֱלֹהִים as God `sg`. הִיא, אַתְּ, זֹאת still choose `{Gender: Fem, Number:
   Sing}`; הֵם, אֵלֶּה plural. A new sentence's nouns need them; the agreement contrast (`forms: [{pos: [NOUN, …], feats:
   {Gender: Fem}}, …]`) reaches them.
 - Units read a Bible passage (the WLC, public domain) as their story; lessons teach its words. Verbs are lexemes by
@@ -996,7 +996,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   merges: a token is incomplete while a requirement is unmet (`Realisation.missing`), a lexeme merged where its `on`
   fails is `attach`, a feature brought twice `twice`; a form stored for the merged word covers the lexemes whose
   values it has (a broken plural). Feature values are abstract: learners learn lexemes. The citation form is a
-  mnemonic, a named merge. Stage 1 (the engine, conformance/realise-merge.json) is built; apc, chg, uz and fa are converted (below), es next.
+  mnemonic, a named merge. Stage 1 (the engine, conformance/realise-merge.json) is built; apc, chg, uz, fa and hbo are converted (below), es next.
 - apc merges (2026-11-28, ADR 0159 step 2; docs/rules/apc.md): its tokens list the lexemes that bring a verb's,
   adjective's or noun's values (`{lexeme: ind}, {lexeme: impf-3}, {lexeme: shereb, base: true}, {lexeme: pl.verb}`);
   one merged into its base has no `surface`, nor has a base that writes the whole token. The compiler folds them into
@@ -1017,6 +1017,13 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   the bare imperative `2sg.imp`, the infinitive `inf`; نیست is neg + budan (its listed form covers neg), هست budan +
   `long`; داشتن stores `Aspect: Imp` (no mi- or be-: Yousef p. 210). The ezafe and the possessives are words of their
   own (no `on`). A new fa verb token lists its tense's zero.
+- hbo merges (2026-11-29, docs/rules/hbo.md): the conjugation is a lexeme of its own (the course's wayyiqtol and
+  weqatal have no aspect): `qatal` ∅ or the weqatal's וְ before the perfect's endings (`perf-1cs` … `perf-3cp`),
+  `yiqtol` ∅ or the wayyiqtol's וַ with the prefixes (`impf-1cs`, `impf-1cp`, `impf-2`, `impf-3`, `impf-3fs`) and the
+  endings the imperfect and the imperative share (`fs.verb`, `mp.verb`, `fp.verb`, `ms.verb` ∅); `impv`, `inf`, `ptc`,
+  `pass` zeros; agreement `fs`, `mp`, `fp`, `ms`; a noun's `sg` ∅, and `pl`, `du`, `cons` with no form of their own
+  (the noun stores them). The stems name the values they hold of (wayy Tense=Past, impv Mood=Imp). `jus`, `coh`
+  stand for whole stored forms (no person named); pronouns and demonstratives still choose values (REVIEW).
 - What is learned (ADR 0159, the owner, 2026-11-28): lexemes only, zero ones included, never a feature value (values are
   names: labels, groupings, feedback's words); a rule branch is a memory under its lexeme. A card credits a lexeme only
   where the prompt decides it against the lexemes that could stand in its place (those merging onto the same word and

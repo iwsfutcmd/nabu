@@ -20,7 +20,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: מִזְמוֹר
-      tokens: [{surface: מִזְמוֹר, lexeme: mizmor, feats: {Number: Sing}, readings: {tiberian: mizmôr}}]
+      tokens: [{surface: מִזְמוֹר, lexemes: [{lexeme: mizmor, base: true}, {lexeme: sg}], readings: {tiberian: mizmôr}}]
       reverse: מזמור
   translations:
     en: |-
@@ -31,7 +31,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: מִזְמוֹר לְדָוִד
-      tokens: [{surface: מִזְמוֹר, lexeme: mizmor, feats: {Number: Sing}, readings: {tiberian: mizmôr}}, {surface: לְדָוִד, lexemes: [{lexeme: le, surface: לְ, n: 2, head: 3, rel: case}, {lexeme: david, surface: דָוִד, base: true, n: 3}], readings: {tiberian: ləḏāwiḏ}}]
+      tokens: [{surface: מִזְמוֹר, lexemes: [{lexeme: mizmor, base: true}, {lexeme: sg}], readings: {tiberian: mizmôr}}, {surface: לְדָוִד, lexemes: [{lexeme: le, surface: לְ, n: 2, head: 3, rel: case}, {lexeme: david, surface: דָוִד, base: true, n: 3}], readings: {tiberian: ləḏāwiḏ}}]
       reverse: מזמור לדוד
   translations:
     en: |-
@@ -42,7 +42,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: רֹעִי
-      tokens: [{surface: רֹעִי, lexemes: [{lexeme: raah.graze, surface: רֹעִ, base: true, feats: {Gender: Masc, Number: Sing, VerbForm: Part}}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: rōʿî}}]
+      tokens: [{surface: רֹעִי, lexemes: [{lexeme: raah.graze, surface: רֹעִ, base: true}, {lexeme: ptc}, {lexeme: ms}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: rōʿî}}]
       reverse: (רעי|רועי)
   translations:
     en: my shepherd
@@ -52,7 +52,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: יְהוָה רֹעִי׃
-      tokens: [{surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: רֹעִי, lexemes: [{lexeme: raah.graze, surface: רֹעִ, base: true, feats: {Gender: Masc, Number: Sing, VerbForm: Part}}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: rōʿî}}]
+      tokens: [{surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: רֹעִי, lexemes: [{lexeme: raah.graze, surface: רֹעִ, base: true}, {lexeme: ptc}, {lexeme: ms}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: rōʿî}}]
       reverse: יהוה (רעי|רועי)
   translations:
     en: The LORD is my shepherd.
@@ -61,7 +61,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: לֹא אֶחְסָר׃
-      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: אֶחְסָר, lexeme: hasar, feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '1', VerbForm: Fin}, readings: {tiberian: ʾeḥsār}}]
+      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: אֶחְסָר, lexemes: [{lexeme: impf-1cs}, {lexeme: hasar, base: true}, {lexeme: yiqtol}], readings: {tiberian: ʾeḥsār}}]
       reverse: (לא|לוא) אחסר
   translations:
     en: |-
@@ -73,7 +73,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: יְהוָה רֹעִי לֹא אֶחְסָר׃
-      tokens: [{surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: רֹעִי, lexemes: [{lexeme: raah.graze, surface: רֹעִ, base: true, feats: {Gender: Masc, Number: Sing, VerbForm: Part}}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: rōʿî}}, {surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: אֶחְסָר, lexeme: hasar, feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '1', VerbForm: Fin}, readings: {tiberian: ʾeḥsār}}]
+      tokens: [{surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: רֹעִי, lexemes: [{lexeme: raah.graze, surface: רֹעִ, base: true}, {lexeme: ptc}, {lexeme: ms}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: rōʿî}}, {surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: אֶחְסָר, lexemes: [{lexeme: impf-1cs}, {lexeme: hasar, base: true}, {lexeme: yiqtol}], readings: {tiberian: ʾeḥsār}}]
       reverse: יהוה (רעי|רועי) (לא|לוא) אחסר
   translations:
     en: |-
@@ -84,7 +84,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: דֶּשֶׁא
-      tokens: [{surface: דֶּשֶׁא, lexeme: deshe, feats: {Number: Sing}, readings: {tiberian: déšeʾ}}]
+      tokens: [{surface: דֶּשֶׁא, lexemes: [{lexeme: deshe, base: true}, {lexeme: sg}], readings: {tiberian: déšeʾ}}]
       reverse: דשא
   translations:
     en: |-
@@ -95,7 +95,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: בִּנְאוֹת דֶּשֶׁא
-      tokens: [{surface: בִּנְאוֹת, lexemes: [{lexeme: be, surface: בִּ, n: 1, head: 2, rel: case}, {lexeme: naah, surface: נְאוֹת, base: true, feats: {Definite: Cons, Number: Plur}, n: 2}], readings: {tiberian: binʾôṯ}}, {surface: דֶּשֶׁא, lexeme: deshe, feats: {Number: Sing}, readings: {tiberian: déšeʾ}}]
+      tokens: [{surface: בִּנְאוֹת, lexemes: [{lexeme: be, surface: בִּ, n: 1, head: 2, rel: case}, {lexeme: naah, surface: נְאוֹת, base: true, n: 2}, {lexeme: pl}, {lexeme: cons}], readings: {tiberian: binʾôṯ}}, {surface: דֶּשֶׁא, lexemes: [{lexeme: deshe, base: true}, {lexeme: sg}], readings: {tiberian: déšeʾ}}]
       reverse: בנאות דשא
   translations:
     en: in (green|grassy) (pastures|meadows)
@@ -104,7 +104,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: יַרְבִּיצֵנִי
-      tokens: [{surface: יַרְבִּיצֵנִי, lexemes: [{lexeme: hirbits, surface: יַרְבִּיצֵ, base: true, feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', VerbForm: Fin}}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: yarbîṣḗnî}}]
+      tokens: [{surface: יַרְבִּיצֵנִי, lexemes: [{lexeme: impf-3}, {lexeme: hirbits, surface: יַרְבִּיצֵ, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: yarbîṣḗnî}}]
       reverse: ירביצני
   translations:
     en: |-
@@ -115,7 +115,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: בִּנְאוֹת דֶּשֶׁא יַרְבִּיצֵנִי׃
-      tokens: [{surface: בִּנְאוֹת, lexemes: [{lexeme: be, surface: בִּ, n: 1, head: 2, rel: case}, {lexeme: naah, surface: נְאוֹת, base: true, feats: {Definite: Cons, Number: Plur}, n: 2}], readings: {tiberian: binʾôṯ}}, {surface: דֶּשֶׁא, lexeme: deshe, feats: {Number: Sing}, readings: {tiberian: déšeʾ}}, {surface: יַרְבִּיצֵנִי, lexemes: [{lexeme: hirbits, surface: יַרְבִּיצֵ, base: true, feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', VerbForm: Fin}}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: yarbîṣḗnî}}]
+      tokens: [{surface: בִּנְאוֹת, lexemes: [{lexeme: be, surface: בִּ, n: 1, head: 2, rel: case}, {lexeme: naah, surface: נְאוֹת, base: true, n: 2}, {lexeme: pl}, {lexeme: cons}], readings: {tiberian: binʾôṯ}}, {surface: דֶּשֶׁא, lexemes: [{lexeme: deshe, base: true}, {lexeme: sg}], readings: {tiberian: déšeʾ}}, {surface: יַרְבִּיצֵנִי, lexemes: [{lexeme: impf-3}, {lexeme: hirbits, surface: יַרְבִּיצֵ, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: yarbîṣḗnî}}]
       reverse: בנאות דשא ירביצני
   translations:
     en: |-
@@ -126,7 +126,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: מֵי מְנֻחוֹת
-      tokens: [{surface: מֵי, lexeme: mayim, feats: {Definite: Cons, Number: Plur}, readings: {tiberian: mê}}, {surface: מְנֻחוֹת, lexeme: menuchah, feats: {Number: Plur}, readings: {tiberian: mənuḥôṯ}}]
+      tokens: [{surface: מֵי, lexemes: [{lexeme: mayim, base: true}, {lexeme: pl}, {lexeme: cons}], readings: {tiberian: mê}}, {surface: מְנֻחוֹת, lexemes: [{lexeme: menuchah, base: true}, {lexeme: pl}], readings: {tiberian: mənuḥôṯ}}]
       reverse: מי (מנחות|מנוחות)
   translations:
     en: |-
@@ -138,7 +138,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: יְנַהֲלֵנִי
-      tokens: [{surface: יְנַהֲלֵנִי, lexemes: [{lexeme: nihel, surface: יְנַהֲלֵ, base: true, feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', VerbForm: Fin}}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: yənahălḗnî}}]
+      tokens: [{surface: יְנַהֲלֵנִי, lexemes: [{lexeme: impf-3}, {lexeme: nihel, surface: יְנַהֲלֵ, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: yənahălḗnî}}]
       reverse: ינהלני
   translations:
     en: |-
@@ -149,7 +149,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: עַל־מֵי מְנֻחוֹת יְנַהֲלֵנִי׃
-      tokens: [{surface: עַל, lexeme: al, readings: {tiberian: ʿal-}}, {surface: מֵי, lexeme: mayim, feats: {Definite: Cons, Number: Plur}, readings: {tiberian: mê}}, {surface: מְנֻחוֹת, lexeme: menuchah, feats: {Number: Plur}, readings: {tiberian: mənuḥôṯ}}, {surface: יְנַהֲלֵנִי, lexemes: [{lexeme: nihel, surface: יְנַהֲלֵ, base: true, feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', VerbForm: Fin}}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: yənahălḗnî}}]
+      tokens: [{surface: עַל, lexeme: al, readings: {tiberian: ʿal-}}, {surface: מֵי, lexemes: [{lexeme: mayim, base: true}, {lexeme: pl}, {lexeme: cons}], readings: {tiberian: mê}}, {surface: מְנֻחוֹת, lexemes: [{lexeme: menuchah, base: true}, {lexeme: pl}], readings: {tiberian: mənuḥôṯ}}, {surface: יְנַהֲלֵנִי, lexemes: [{lexeme: impf-3}, {lexeme: nihel, surface: יְנַהֲלֵ, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: yənahălḗnî}}]
       reverse: על מי (מנחות|מנוחות) ינהלני
   translations:
     en: He (leads|guides) me (beside|to) (still|quiet|restful) waters.
@@ -158,7 +158,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: צֶדֶק
-      tokens: [{surface: צֶדֶק, lexeme: tsedeq, feats: {Number: Sing}, readings: {tiberian: ṣéḏeq}}]
+      tokens: [{surface: צֶדֶק, lexemes: [{lexeme: tsedeq, base: true}, {lexeme: sg}], readings: {tiberian: ṣéḏeq}}]
       reverse: צדק
   translations:
     en: |-
@@ -169,7 +169,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: נַפְשִׁי יְשׁוֹבֵב׃
-      tokens: [{surface: נַפְשִׁי, lexemes: [{lexeme: nefesh, surface: נַפְשִׁ, base: true, feats: {Number: Sing}}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: nap̄šî}}, {surface: יְשׁוֹבֵב, lexeme: shovev, feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', VerbForm: Fin}, readings: {tiberian: yəšôḇēḇ}}]
+      tokens: [{surface: נַפְשִׁי, lexemes: [{lexeme: nefesh, surface: נַפְשִׁ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: nap̄šî}}, {surface: יְשׁוֹבֵב, lexemes: [{lexeme: impf-3}, {lexeme: shovev, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}], readings: {tiberian: yəšôḇēḇ}}]
       reverse: |-
         נפשי ישובב
         ישובב נפשי
@@ -182,7 +182,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: יַנְחֵנִי
-      tokens: [{surface: יַנְחֵנִי, lexemes: [{lexeme: hinchah, surface: יַנְחֵ, base: true, feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', VerbForm: Fin}}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: yanḥḗnî}}]
+      tokens: [{surface: יַנְחֵנִי, lexemes: [{lexeme: impf-3}, {lexeme: hinchah, surface: יַנְחֵ, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: yanḥḗnî}}]
       reverse: ינחני
   translations:
     en: |-
@@ -193,7 +193,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: יַנְחֵנִי בְמַעְגְּלֵי־צֶדֶק׃
-      tokens: [{surface: יַנְחֵנִי, lexemes: [{lexeme: hinchah, surface: יַנְחֵ, base: true, feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', VerbForm: Fin}}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: yanḥḗnî}}, {surface: בְמַעְגְּלֵי, lexemes: [{lexeme: be, surface: בְ, n: 3, head: 4, rel: case}, {lexeme: magal, surface: מַעְגְּלֵי, base: true, feats: {Definite: Cons, Number: Plur}, n: 4}], readings: {tiberian: ḇəmaʿgəlê-}}, {surface: צֶדֶק, lexeme: tsedeq, feats: {Number: Sing}, readings: {tiberian: ṣéḏeq}}]
+      tokens: [{surface: יַנְחֵנִי, lexemes: [{lexeme: impf-3}, {lexeme: hinchah, surface: יַנְחֵ, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: yanḥḗnî}}, {surface: בְמַעְגְּלֵי, lexemes: [{lexeme: be, surface: בְ, n: 3, head: 4, rel: case}, {lexeme: magal, surface: מַעְגְּלֵי, base: true, n: 4}, {lexeme: pl}, {lexeme: cons}], readings: {tiberian: ḇəmaʿgəlê-}}, {surface: צֶדֶק, lexemes: [{lexeme: tsedeq, base: true}, {lexeme: sg}], readings: {tiberian: ṣéḏeq}}]
       reverse: ינחני במעגלי צדק
   translations:
     en: |-
@@ -204,7 +204,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: לְמַעַן שְׁמוֹ
-      tokens: [{surface: לְמַעַן, lexeme: lemaan, readings: {tiberian: ləmáʿan}}, {surface: שְׁמוֹ, lexemes: [{lexeme: shem, surface: שְׁמ, base: true, feats: {Number: Sing}}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: šəmô}}]
+      tokens: [{surface: לְמַעַן, lexeme: lemaan, readings: {tiberian: ləmáʿan}}, {surface: שְׁמוֹ, lexemes: [{lexeme: shem, surface: שְׁמ, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: šəmô}}]
       reverse: למען שמו
   translations:
     en: |-
@@ -215,7 +215,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: בְּגֵיא צַלְמָוֶת
-      tokens: [{surface: בְּגֵיא, lexemes: [{lexeme: be, surface: בְּ, n: 1, head: 2, rel: case}, {lexeme: gay, surface: גֵיא, base: true, feats: {Number: Sing}, n: 2}], readings: {tiberian: bəḡêʾ}}, {surface: צַלְמָוֶת, lexeme: tsalmawet, feats: {Number: Sing}, readings: {tiberian: ṣalmā́weṯ}}]
+      tokens: [{surface: בְּגֵיא, lexemes: [{lexeme: be, surface: בְּ, n: 1, head: 2, rel: case}, {lexeme: gay, surface: גֵיא, base: true, n: 2}, {lexeme: sg}], readings: {tiberian: bəḡêʾ}}, {surface: צַלְמָוֶת, lexemes: [{lexeme: tsalmawet, base: true}, {lexeme: sg}], readings: {tiberian: ṣalmā́weṯ}}]
       reverse: בגיא צלמות
   translations:
     en: |-
@@ -227,7 +227,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: גַּם כִּי־אֵלֵךְ בְּגֵיא צַלְמָוֶת
-      tokens: [{surface: גַּם, lexeme: gam, readings: {tiberian: gam}}, {surface: כִּי, lexeme: ki, readings: {tiberian: kî-}}, {surface: אֵלֵךְ, lexeme: halakh, feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '1', VerbForm: Fin}, readings: {tiberian: ʾēlēḵ}}, {surface: בְּגֵיא, lexemes: [{lexeme: be, surface: בְּ, n: 4, head: 5, rel: case}, {lexeme: gay, surface: גֵיא, base: true, feats: {Number: Sing}, n: 5}], readings: {tiberian: bəḡêʾ}}, {surface: צַלְמָוֶת, lexeme: tsalmawet, feats: {Number: Sing}, readings: {tiberian: ṣalmā́weṯ}}]
+      tokens: [{surface: גַּם, lexeme: gam, readings: {tiberian: gam}}, {surface: כִּי, lexeme: ki, readings: {tiberian: kî-}}, {surface: אֵלֵךְ, lexemes: [{lexeme: impf-1cs}, {lexeme: halakh, base: true}, {lexeme: yiqtol}], readings: {tiberian: ʾēlēḵ}}, {surface: בְּגֵיא, lexemes: [{lexeme: be, surface: בְּ, n: 4, head: 5, rel: case}, {lexeme: gay, surface: גֵיא, base: true, n: 5}, {lexeme: sg}], readings: {tiberian: bəḡêʾ}}, {surface: צַלְמָוֶת, lexemes: [{lexeme: tsalmawet, base: true}, {lexeme: sg}], readings: {tiberian: ṣalmā́weṯ}}]
       reverse: גם כי אלך בגיא צלמות
   translations:
     en: |-
@@ -238,7 +238,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: לֹא אִירָא׃
-      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: אִירָא, lexeme: yare, feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '1', VerbForm: Fin}, readings: {tiberian: ʾîrāʾ}}]
+      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: אִירָא, lexemes: [{lexeme: impf-1cs}, {lexeme: yare, base: true}, {lexeme: yiqtol}], readings: {tiberian: ʾîrāʾ}}]
       reverse: (לא|לוא) אירא
   translations:
     en: |-
@@ -249,7 +249,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: לֹא אִירָא רָע׃
-      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: אִירָא, lexeme: yare, feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '1', VerbForm: Fin}, readings: {tiberian: ʾîrāʾ}}, {surface: רָע, lexeme: raah.evil, feats: {Gender: Masc, Number: Sing}, readings: {tiberian: rāʿ}}]
+      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: אִירָא, lexemes: [{lexeme: impf-1cs}, {lexeme: yare, base: true}, {lexeme: yiqtol}], readings: {tiberian: ʾîrāʾ}}, {surface: רָע, lexemes: [{lexeme: raah.evil, base: true}, {lexeme: ms}], readings: {tiberian: rāʿ}}]
       reverse: (לא|לוא) אירא רע
   translations:
     en: I (will|shall) (fear no|not fear any) (evil|harm).
@@ -284,7 +284,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: שֵׁבֶט
-      tokens: [{surface: שֵׁבֶט, lexeme: shevet, feats: {Number: Sing}, readings: {tiberian: šḗḇeṭ}}]
+      tokens: [{surface: שֵׁבֶט, lexemes: [{lexeme: shevet, base: true}, {lexeme: sg}], readings: {tiberian: šḗḇeṭ}}]
       reverse: שבט
   translations:
     en: |-
@@ -297,7 +297,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: שִׁבְטְךָ וּמִשְׁעַנְתֶּךָ
-      tokens: [{surface: שִׁבְטְךָ, lexemes: [{lexeme: shevet, surface: שִׁבְטְ, base: true, feats: {Number: Sing}}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: šiḇṭəḵā}}, {surface: וּמִשְׁעַנְתֶּךָ, lexemes: [{lexeme: we, surface: וּ}, {lexeme: mishenet, surface: מִשְׁעַנְתֶּ, base: true, feats: {Number: Sing}}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ûmišʿantéḵā}}]
+      tokens: [{surface: שִׁבְטְךָ, lexemes: [{lexeme: shevet, surface: שִׁבְטְ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: šiḇṭəḵā}}, {surface: וּמִשְׁעַנְתֶּךָ, lexemes: [{lexeme: we, surface: וּ}, {lexeme: mishenet, surface: מִשְׁעַנְתֶּ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ûmišʿantéḵā}}]
       reverse: שבטך ומשענתך
   translations:
     en: your rod and your staff
@@ -306,7 +306,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הֵמָּה יְנַחֲמֻנִי׃
-      tokens: [{surface: הֵמָּה, lexeme: hem, feats: {Gender: Masc, Number: Plur}, readings: {tiberian: hḗmmâ}}, {surface: יְנַחֲמֻנִי, lexemes: [{lexeme: nicham, surface: יְנַחֲמֻ, base: true, feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Plur, Person: '3', VerbForm: Fin}}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: yənaḥămúnî}}]
+      tokens: [{surface: הֵמָּה, lexeme: hem, feats: {Gender: Masc, Number: Plur}, readings: {tiberian: hḗmmâ}}, {surface: יְנַחֲמֻנִי, lexemes: [{lexeme: impf-3}, {lexeme: nicham, surface: יְנַחֲמֻ, base: true}, {lexeme: yiqtol}, {lexeme: mp.verb}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: yənaḥămúnî}}]
       reverse: |-
         המה (ינחמני|ינחמוני)
         (ינחמני|ינחמוני) המה
@@ -321,7 +321,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: נַחֲמוּ נַחֲמוּ עַמִּי׃
-      tokens: [{surface: נַחֲמוּ, lexeme: nicham, feats: {Gender: Masc, Mood: Imp, Number: Plur, Person: '2', VerbForm: Fin}, readings: {tiberian: naḥămû}}, {surface: נַחֲמוּ, lexeme: nicham, feats: {Gender: Masc, Mood: Imp, Number: Plur, Person: '2', VerbForm: Fin}, readings: {tiberian: naḥămû}}, {surface: עַמִּי, lexeme: am, feats: {Number: Sing}, readings: {tiberian: ʿammî}}]
+      tokens: [{surface: נַחֲמוּ, lexemes: [{lexeme: nicham, base: true}, {lexeme: impv}, {lexeme: mp.verb}], readings: {tiberian: naḥămû}}, {surface: נַחֲמוּ, lexemes: [{lexeme: nicham, base: true}, {lexeme: impv}, {lexeme: mp.verb}], readings: {tiberian: naḥămû}}, {surface: עַמִּי, lexemes: [{lexeme: am, base: true}, {lexeme: sg}], readings: {tiberian: ʿammî}}]
       reverse: נחמו נחמו עמי
   translations:
     en: |-
@@ -342,7 +342,7 @@ stories:
       forms:
         hbo-Hebr/tiberian:
           text: מִזְמוֹר לְדָוִד
-          tokens: [{surface: מִזְמוֹר, lexeme: mizmor, feats: {Number: Sing}, readings: {tiberian: mizmôr}}, {surface: לְדָוִד, lexemes: [{lexeme: le, surface: לְ, n: 2, head: 3, rel: case}, {lexeme: david, surface: דָוִד, base: true, n: 3}], readings: {tiberian: ləḏāwiḏ}}]
+          tokens: [{surface: מִזְמוֹר, lexemes: [{lexeme: mizmor, base: true}, {lexeme: sg}], readings: {tiberian: mizmôr}}, {surface: לְדָוִד, lexemes: [{lexeme: le, surface: לְ, n: 2, head: 3, rel: case}, {lexeme: david, surface: דָוִד, base: true, n: 3}], readings: {tiberian: ləḏāwiḏ}}]
       translations:
         en: A psalm of David.
   - line:
@@ -351,7 +351,7 @@ stories:
       forms:
         hbo-Hebr/tiberian:
           text: יְהוָה רֹעִי לֹא אֶחְסָר׃
-          tokens: [{surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: רֹעִי, lexemes: [{lexeme: raah.graze, surface: רֹעִ, base: true, feats: {Gender: Masc, Number: Sing, VerbForm: Part}}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: rōʿî}}, {surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: אֶחְסָר, lexeme: hasar, feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '1', VerbForm: Fin}, readings: {tiberian: ʾeḥsār}}]
+          tokens: [{surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: רֹעִי, lexemes: [{lexeme: raah.graze, surface: רֹעִ, base: true}, {lexeme: ptc}, {lexeme: ms}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: rōʿî}}, {surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: אֶחְסָר, lexemes: [{lexeme: impf-1cs}, {lexeme: hasar, base: true}, {lexeme: yiqtol}], readings: {tiberian: ʾeḥsār}}]
       translations:
         en: The LORD is my shepherd; I shall not want.
   - line:
@@ -364,7 +364,7 @@ stories:
       forms:
         hbo-Hebr/tiberian:
           text: בִּנְאוֹת דֶּשֶׁא יַרְבִּיצֵנִי עַל־מֵי מְנֻחוֹת יְנַהֲלֵנִי׃
-          tokens: [{surface: בִּנְאוֹת, lexemes: [{lexeme: be, surface: בִּ, n: 1, head: 2, rel: case}, {lexeme: naah, surface: נְאוֹת, base: true, feats: {Definite: Cons, Number: Plur}, n: 2}], readings: {tiberian: binʾôṯ}}, {surface: דֶּשֶׁא, lexeme: deshe, feats: {Number: Sing}, readings: {tiberian: déšeʾ}}, {surface: יַרְבִּיצֵנִי, lexemes: [{lexeme: hirbits, surface: יַרְבִּיצֵ, base: true, feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', VerbForm: Fin}}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: yarbîṣḗnî}}, {surface: עַל, lexeme: al, readings: {tiberian: ʿal-}}, {surface: מֵי, lexeme: mayim, feats: {Definite: Cons, Number: Plur}, readings: {tiberian: mê}}, {surface: מְנֻחוֹת, lexeme: menuchah, feats: {Number: Plur}, readings: {tiberian: mənuḥôṯ}}, {surface: יְנַהֲלֵנִי, lexemes: [{lexeme: nihel, surface: יְנַהֲלֵ, base: true, feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', VerbForm: Fin}}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: yənahălḗnî}}]
+          tokens: [{surface: בִּנְאוֹת, lexemes: [{lexeme: be, surface: בִּ, n: 1, head: 2, rel: case}, {lexeme: naah, surface: נְאוֹת, base: true, n: 2}, {lexeme: pl}, {lexeme: cons}], readings: {tiberian: binʾôṯ}}, {surface: דֶּשֶׁא, lexemes: [{lexeme: deshe, base: true}, {lexeme: sg}], readings: {tiberian: déšeʾ}}, {surface: יַרְבִּיצֵנִי, lexemes: [{lexeme: impf-3}, {lexeme: hirbits, surface: יַרְבִּיצֵ, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: yarbîṣḗnî}}, {surface: עַל, lexeme: al, readings: {tiberian: ʿal-}}, {surface: מֵי, lexemes: [{lexeme: mayim, base: true}, {lexeme: pl}, {lexeme: cons}], readings: {tiberian: mê}}, {surface: מְנֻחוֹת, lexemes: [{lexeme: menuchah, base: true}, {lexeme: pl}], readings: {tiberian: mənuḥôṯ}}, {surface: יְנַהֲלֵנִי, lexemes: [{lexeme: impf-3}, {lexeme: nihel, surface: יְנַהֲלֵ, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: yənahălḗnî}}]
       translations:
         en: He makes me lie down in green pastures; he leads me beside still waters.
   - line:
@@ -372,7 +372,7 @@ stories:
       forms:
         hbo-Hebr/tiberian:
           text: נַפְשִׁי יְשׁוֹבֵב יַנְחֵנִי בְמַעְגְּלֵי־צֶדֶק לְמַעַן שְׁמוֹ׃
-          tokens: [{surface: נַפְשִׁי, lexemes: [{lexeme: nefesh, surface: נַפְשִׁ, base: true, feats: {Number: Sing}}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: nap̄šî}}, {surface: יְשׁוֹבֵב, lexeme: shovev, feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', VerbForm: Fin}, readings: {tiberian: yəšôḇēḇ}}, {surface: יַנְחֵנִי, lexemes: [{lexeme: hinchah, surface: יַנְחֵ, base: true, feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', VerbForm: Fin}}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: yanḥḗnî}}, {surface: בְמַעְגְּלֵי, lexemes: [{lexeme: be, surface: בְ, n: 6, head: 7, rel: case}, {lexeme: magal, surface: מַעְגְּלֵי, base: true, feats: {Definite: Cons, Number: Plur}, n: 7}], readings: {tiberian: ḇəmaʿgəlê-}}, {surface: צֶדֶק, lexeme: tsedeq, feats: {Number: Sing}, readings: {tiberian: ṣéḏeq}}, {surface: לְמַעַן, lexeme: lemaan, readings: {tiberian: ləmáʿan}}, {surface: שְׁמוֹ, lexemes: [{lexeme: shem, surface: שְׁמ, base: true, feats: {Number: Sing}}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: šəmô}}]
+          tokens: [{surface: נַפְשִׁי, lexemes: [{lexeme: nefesh, surface: נַפְשִׁ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: nap̄šî}}, {surface: יְשׁוֹבֵב, lexemes: [{lexeme: impf-3}, {lexeme: shovev, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}], readings: {tiberian: yəšôḇēḇ}}, {surface: יַנְחֵנִי, lexemes: [{lexeme: impf-3}, {lexeme: hinchah, surface: יַנְחֵ, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: yanḥḗnî}}, {surface: בְמַעְגְּלֵי, lexemes: [{lexeme: be, surface: בְ, n: 6, head: 7, rel: case}, {lexeme: magal, surface: מַעְגְּלֵי, base: true, n: 7}, {lexeme: pl}, {lexeme: cons}], readings: {tiberian: ḇəmaʿgəlê-}}, {surface: צֶדֶק, lexemes: [{lexeme: tsedeq, base: true}, {lexeme: sg}], readings: {tiberian: ṣéḏeq}}, {surface: לְמַעַן, lexeme: lemaan, readings: {tiberian: ləmáʿan}}, {surface: שְׁמוֹ, lexemes: [{lexeme: shem, surface: שְׁמ, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: šəmô}}]
       translations:
         en: He restores my soul. He leads me in paths of righteousness for his name's sake.
   - choose:
@@ -393,7 +393,7 @@ stories:
       forms:
         hbo-Hebr/tiberian:
           text: גַּם כִּי־אֵלֵךְ בְּגֵיא צַלְמָוֶת לֹא־אִירָא רָע כִּי־אַתָּה עִמָּדִי שִׁבְטְךָ וּמִשְׁעַנְתֶּךָ הֵמָּה יְנַחֲמֻנִי׃
-          tokens: [{surface: גַּם, lexeme: gam, readings: {tiberian: gam}}, {surface: כִּי, lexeme: ki, readings: {tiberian: kî-}}, {surface: אֵלֵךְ, lexeme: halakh, feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '1', VerbForm: Fin}, readings: {tiberian: ʾēlēḵ}}, {surface: בְּגֵיא, lexemes: [{lexeme: be, surface: בְּ, n: 4, head: 5, rel: case}, {lexeme: gay, surface: גֵיא, base: true, feats: {Definite: Cons, Number: Sing}, n: 5}], readings: {tiberian: bəḡêʾ}}, {surface: צַלְמָוֶת, lexeme: tsalmawet, feats: {Number: Sing}, readings: {tiberian: ṣalmā́weṯ}}, {surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ-}}, {surface: אִירָא, lexeme: yare, feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '1', VerbForm: Fin}, readings: {tiberian: ʾîrāʾ}}, {surface: רָע, lexeme: raah.evil, feats: {Gender: Masc, Number: Sing}, readings: {tiberian: rāʿ}}, {surface: כִּי, lexeme: ki, readings: {tiberian: kî-}}, {surface: אַתָּה, lexeme: atta, readings: {tiberian: ʾattâ}}, {surface: עִמָּדִי, lexemes: [{lexeme: immad, surface: עִמָּדִ, base: true, n: 12, head: 13, rel: case}, {lexeme: sfx-1cs, surface: י, n: 13}], readings: {tiberian: ʿimmāḏî}}, {surface: שִׁבְטְךָ, lexemes: [{lexeme: shevet, surface: שִׁבְטְ, base: true, feats: {Number: Sing}}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: šiḇṭəḵā}}, {surface: וּמִשְׁעַנְתֶּךָ, lexemes: [{lexeme: we, surface: וּ}, {lexeme: mishenet, surface: מִשְׁעַנְתֶּ, base: true, feats: {Number: Sing}}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ûmišʿantéḵā}}, {surface: הֵמָּה, lexeme: hem, feats: {Gender: Masc, Number: Plur}, readings: {tiberian: hḗmmâ}}, {surface: יְנַחֲמֻנִי, lexemes: [{lexeme: nicham, surface: יְנַחֲמֻ, base: true, feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Plur, Person: '3', VerbForm: Fin}}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: yənaḥămúnî}}]
+          tokens: [{surface: גַּם, lexeme: gam, readings: {tiberian: gam}}, {surface: כִּי, lexeme: ki, readings: {tiberian: kî-}}, {surface: אֵלֵךְ, lexemes: [{lexeme: impf-1cs}, {lexeme: halakh, base: true}, {lexeme: yiqtol}], readings: {tiberian: ʾēlēḵ}}, {surface: בְּגֵיא, lexemes: [{lexeme: be, surface: בְּ, n: 4, head: 5, rel: case}, {lexeme: gay, surface: גֵיא, base: true, n: 5}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: bəḡêʾ}}, {surface: צַלְמָוֶת, lexemes: [{lexeme: tsalmawet, base: true}, {lexeme: sg}], readings: {tiberian: ṣalmā́weṯ}}, {surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ-}}, {surface: אִירָא, lexemes: [{lexeme: impf-1cs}, {lexeme: yare, base: true}, {lexeme: yiqtol}], readings: {tiberian: ʾîrāʾ}}, {surface: רָע, lexemes: [{lexeme: raah.evil, base: true}, {lexeme: ms}], readings: {tiberian: rāʿ}}, {surface: כִּי, lexeme: ki, readings: {tiberian: kî-}}, {surface: אַתָּה, lexeme: atta, readings: {tiberian: ʾattâ}}, {surface: עִמָּדִי, lexemes: [{lexeme: immad, surface: עִמָּדִ, base: true, n: 12, head: 13, rel: case}, {lexeme: sfx-1cs, surface: י, n: 13}], readings: {tiberian: ʿimmāḏî}}, {surface: שִׁבְטְךָ, lexemes: [{lexeme: shevet, surface: שִׁבְטְ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: šiḇṭəḵā}}, {surface: וּמִשְׁעַנְתֶּךָ, lexemes: [{lexeme: we, surface: וּ}, {lexeme: mishenet, surface: מִשְׁעַנְתֶּ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ûmišʿantéḵā}}, {surface: הֵמָּה, lexeme: hem, feats: {Gender: Masc, Number: Plur}, readings: {tiberian: hḗmmâ}}, {surface: יְנַחֲמֻנִי, lexemes: [{lexeme: impf-3}, {lexeme: nicham, surface: יְנַחֲמֻ, base: true}, {lexeme: yiqtol}, {lexeme: mp.verb}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: yənaḥămúnî}}]
       translations:
         en: Even though I walk through the valley of the shadow of death, I will fear no evil, for you are with me; your rod and your staff, they comfort me.
   - choose:
