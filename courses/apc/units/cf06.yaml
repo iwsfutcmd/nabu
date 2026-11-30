@@ -1,0 +1,611 @@
+# apc's closed-first track (ADR 0162), unit 6: the present (b- with the person prefixes and endings, for every person),
+# ma before it (not), and 3am with the verb without its b- (right now). Five verbs chosen for their shapes: katab (sound),
+# shal (hollow), masha (weak last letter), shadd (doubled), rattab (Form II) (Kline p. 74-104, 120).
+# Written by the track's generator (reference library: nabu/notes/apc/closed); drafted by an LLM, every sentence REVIEW.
+id: cf06
+title:
+  en: I write, she walks
+cefr: A1
+nodes:
+- id: apc.cf06.i-you
+  kind: lesson
+  introduces:
+  - lexeme:katab
+  - lexeme:perf-3ms
+  - lexeme:mesha
+  - lexeme:ind
+  - lexeme:impf-1sg
+  - lexeme:impf-2
+  - lexeme:ms.verb
+  - lexeme:fs.verb
+- id: apc.cf06.he-she
+  kind: lesson
+  introduces:
+  - lexeme:impf-3
+  - lexeme:impf-3fs
+  - lexeme:shal
+  - lexeme:rattab
+  - lexeme:shadd
+- id: apc.cf06.we-they
+  kind: lesson
+  introduces:
+  - lexeme:impf-1pl
+  - lexeme:pl.verb
+  - lexeme:sawa
+- id: apc.cf06.not
+  kind: lesson
+  introduces: []
+- id: apc.cf06.right-now
+  kind: lesson
+  introduces:
+  - lexeme:3am
+  - lexeme:sub
+  - lexeme:3an
+sentences:
+- id: s.cf06.1
+  node: apc.cf06.i-you
+  forms:
+    apc-Arab/standard:
+      text: رامي كتب.
+      tokens: [{surface: رامي, lexeme: rami}, {surface: كتب, lexemes: [{lexeme: katab, base: true}, {lexeme: perf-3ms}], vocalized: كَتَب}]
+      reverse: رامي كتب
+    apc-Latn/arabizi:
+      text: Rami katab.
+      tokens: [{surface: Rami, lexeme: rami}, {surface: katab, lexemes: [{lexeme: katab, base: true}, {lexeme: perf-3ms}]}]
+      reverse: Rami katab
+  translations:
+    en: |-
+      Rami wrote.
+      Rami has written.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf06.2
+  node: apc.cf06.i-you
+  forms:
+    apc-Arab/standard:
+      text: رامي مشى.
+      tokens: [{surface: رامي, lexeme: rami}, {surface: مشى, lexemes: [{lexeme: mesha, base: true}, {lexeme: perf-3ms}]}]
+      reverse: رامي مشى
+    apc-Latn/arabizi:
+      text: Rami masha.
+      tokens: [{surface: Rami, lexeme: rami}, {surface: masha, lexemes: [{lexeme: mesha, base: true}, {lexeme: perf-3ms}]}]
+      reverse: Rami masha
+  translations:
+    en: |-
+      Rami walked.
+      Rami has walked.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf06.3
+  node: apc.cf06.i-you
+  forms:
+    apc-Arab/standard:
+      text: أنا بكتب.
+      tokens: [{surface: أنا, lexeme: ana}, {surface: بكتب, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: katab, base: true}]}]
+      reverse: أنا بكتب
+    apc-Latn/arabizi:
+      text: ana bektob.
+      tokens: [{surface: ana, lexeme: ana}, {surface: bektob, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: katab, base: true}]}]
+      reverse: ana bektob
+  translations:
+    en: |-
+      I write.
+      I'm writing.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf06.4
+  node: apc.cf06.i-you
+  forms:
+    apc-Arab/standard:
+      text: بكتب بالدفتر.
+      tokens: [{surface: بكتب, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: katab, base: true}]}, {surface: بالدفتر, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: dafter,
+              surface: دفتر, base: true}, {lexeme: sg}]}]
+      reverse: بكتب بالدفتر
+    apc-Latn/arabizi:
+      text: bektob bel daftar.
+      tokens: [{surface: bektob, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: katab, base: true}]}, {surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {
+          surface: daftar, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}]
+      reverse: bektob bel daftar
+  translations:
+    en: |-
+      I write in the notebook.
+      I'm writing in the notebook.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf06.5
+  node: apc.cf06.i-you
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: بتكتب؟
+      tokens: [{surface: بتكتب, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: katab, base: true}, {lexeme: ms.verb}]}]
+      reverse: بتكتب
+    apc-Latn/arabizi:
+      text: btektob?
+      tokens: [{surface: btektob, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: katab, base: true}, {lexeme: ms.verb}]}]
+      reverse: btektob
+  translations:
+    en: |-
+      Do you write?
+      Are you writing?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf06.6
+  node: apc.cf06.i-you
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: بتكتبي بالدفتر؟
+      tokens: [{surface: بتكتبي, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: katab, base: true}, {lexeme: fs.verb}]}, {surface: بالدفتر, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال},
+            {lexeme: dafter, surface: دفتر, base: true}, {lexeme: sg}]}]
+      reverse: بتكتبي بالدفتر
+    apc-Latn/arabizi:
+      text: btektbi bel daftar?
+      tokens: [{surface: btektbi, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: katab, base: true}, {lexeme: fs.verb}]}, {surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el,
+              surface: el}]}, {surface: daftar, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}]
+      reverse: btektbi bel daftar
+  translations:
+    en: Do you write in the notebook?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf06.7
+  node: apc.cf06.i-you
+  forms:
+    apc-Arab/standard:
+      text: أنا بمشي.
+      tokens: [{surface: أنا, lexeme: ana}, {surface: بمشي, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: mesha, base: true}]}]
+      reverse: أنا بمشي
+    apc-Latn/arabizi:
+      text: ana bemshi.
+      tokens: [{surface: ana, lexeme: ana}, {surface: bemshi, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: mesha, base: true}]}]
+      reverse: ana bemshi
+  translations:
+    en: |-
+      I walk.
+      I'm walking.
+      I'll walk.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf06.8
+  node: apc.cf06.i-you
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: بتمشي مع نور؟
+      tokens: [{surface: بتمشي, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: mesha, base: true}, {lexeme: fs.verb}]}, {surface: مع, lexeme: ma3}, {surface: نور, lexeme: nour}]
+      reverse: بتمشي مع نور
+    apc-Latn/arabizi:
+      text: btemshi ma3 Nour?
+      tokens: [{surface: btemshi, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: mesha, base: true}, {lexeme: fs.verb}]}, {surface: ma3, lexeme: ma3}, {surface: Nour, lexeme: nour}]
+      reverse: btemshi ma3 Nour
+  translations:
+    en: |-
+      Do you walk with Nour?
+      Are you walking with Nour?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf06.9
+  node: apc.cf06.he-she
+  forms:
+    apc-Arab/standard:
+      text: رامي بيكتب.
+      tokens: [{surface: رامي, lexeme: rami}, {surface: بيكتب, lexemes: [{lexeme: ind}, {lexeme: impf-3}, {lexeme: katab, base: true}, {lexeme: ms.verb}]}]
+      reverse: رامي بيكتب
+    apc-Latn/arabizi:
+      text: Rami byektob.
+      tokens: [{surface: Rami, lexeme: rami}, {surface: byektob, lexemes: [{lexeme: ind}, {lexeme: impf-3}, {lexeme: katab, base: true}, {lexeme: ms.verb}]}]
+      reverse: Rami byektob
+  translations:
+    en: |-
+      Rami writes.
+      Rami is writing.
+      Rami's writing.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf06.10
+  node: apc.cf06.he-she
+  forms:
+    apc-Arab/standard:
+      text: نور بتمشي.
+      tokens: [{surface: نور, lexeme: nour}, {surface: بتمشي, lexemes: [{lexeme: ind}, {lexeme: impf-3fs}, {lexeme: mesha, base: true}]}]
+      reverse: نور بتمشي
+    apc-Latn/arabizi:
+      text: Nour btemshi.
+      tokens: [{surface: Nour, lexeme: nour}, {surface: btemshi, lexemes: [{lexeme: ind}, {lexeme: impf-3fs}, {lexeme: mesha, base: true}]}]
+      reverse: Nour btemshi
+  translations:
+    en: |-
+      Nour walks.
+      Nour is walking.
+      Nour's walking.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf06.11
+  node: apc.cf06.he-she
+  forms:
+    apc-Arab/standard:
+      text: هوّ بيشيل العلبة.
+      tokens: [{surface: هوّ, lexeme: huwwe}, {surface: بيشيل, lexemes: [{lexeme: ind}, {lexeme: impf-3}, {lexeme: shal, base: true}, {lexeme: ms.verb}]}, {surface: العلبة, lexemes: [{lexeme: el, surface: ال},
+            {lexeme: 3elbe, surface: علبة, base: true}, {lexeme: sg}]}]
+      reverse: هوّ بيشيل العلبة
+    apc-Latn/arabizi:
+      text: huwwe byshil el 3elbe.
+      tokens: [{surface: huwwe, lexeme: huwwe}, {surface: byshil, lexemes: [{lexeme: ind}, {lexeme: impf-3}, {lexeme: shal, base: true}, {lexeme: ms.verb}]}, {surface: el, lexeme: el}, {surface: 3elbe,
+          lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}]
+      reverse: huwwe byshil el 3elbe
+  translations:
+    en: |-
+      He takes the box away.
+      He's taking the box away.
+      He carries the box.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf06.12
+  node: apc.cf06.he-she
+  forms:
+    apc-Arab/standard:
+      text: هيّ بترتّب الدفاتر.
+      tokens: [{surface: هيّ, lexeme: hiyye}, {surface: بترتّب, lexemes: [{lexeme: ind}, {lexeme: impf-3fs}, {lexeme: rattab, base: true}]}, {surface: الدفاتر, lexemes: [{lexeme: el, surface: ال}, {lexeme: dafter,
+              surface: دفاتر, base: true}, {lexeme: pl.noun}]}]
+      reverse: هيّ بترتّب الدفاتر
+    apc-Latn/arabizi:
+      text: hiyye btratteb el dafeter.
+      tokens: [{surface: hiyye, lexeme: hiyye}, {surface: btratteb, lexemes: [{lexeme: ind}, {lexeme: impf-3fs}, {lexeme: rattab, base: true}]}, {surface: el, lexeme: el}, {surface: dafeter, lexemes: [
+            {lexeme: dafter, base: true}, {lexeme: pl.noun}]}]
+      reverse: hiyye btratteb el dafeter
+  translations:
+    en: |-
+      She tidies the notebooks.
+      She's tidying the notebooks.
+      She puts the notebooks in order.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf06.13
+  node: apc.cf06.he-she
+  forms:
+    apc-Arab/standard:
+      text: رامي بيشدّ العلبة.
+      tokens: [{surface: رامي, lexeme: rami}, {surface: بيشدّ, lexemes: [{lexeme: ind}, {lexeme: impf-3}, {lexeme: shadd, base: true}, {lexeme: ms.verb}]}, {surface: العلبة, lexemes: [{lexeme: el, surface: ال},
+            {lexeme: 3elbe, surface: علبة, base: true}, {lexeme: sg}]}]
+      reverse: رامي بيشدّ العلبة
+    apc-Latn/arabizi:
+      text: Rami byshedd el 3elbe.
+      tokens: [{surface: Rami, lexeme: rami}, {surface: byshedd, lexemes: [{lexeme: ind}, {lexeme: impf-3}, {lexeme: shadd, base: true}, {lexeme: ms.verb}]}, {surface: el, lexeme: el}, {surface: 3elbe,
+          lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}]
+      reverse: Rami byshedd el 3elbe
+  translations:
+    en: |-
+      Rami pulls the box.
+      Rami is pulling the box.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf06.14
+  node: apc.cf06.we-they
+  forms:
+    apc-Arab/standard:
+      text: نحنا منمشي.
+      tokens: [{surface: نحنا, lexeme: nehna}, {surface: منمشي, lexemes: [{lexeme: ind}, {lexeme: impf-1pl}, {lexeme: mesha, base: true}]}]
+      reverse: نحنا منمشي
+    apc-Latn/arabizi:
+      text: ne7na mnemshi.
+      tokens: [{surface: ne7na, lexeme: nehna}, {surface: mnemshi, lexemes: [{lexeme: ind}, {lexeme: impf-1pl}, {lexeme: mesha, base: true}]}]
+      reverse: ne7na mnemshi
+  translations:
+    en: |-
+      We walk.
+      We're walking.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf06.15
+  node: apc.cf06.we-they
+  forms:
+    apc-Arab/standard:
+      text: هنّ بيكتبوا.
+      tokens: [{surface: هنّ, lexeme: henne}, {surface: بيكتبوا, lexemes: [{lexeme: ind}, {lexeme: impf-3}, {lexeme: katab, base: true}, {lexeme: pl.verb}]}]
+      reverse: هنّ بيكتبوا
+    apc-Latn/arabizi:
+      text: henne byektbo.
+      tokens: [{surface: henne, lexeme: henne}, {surface: byektbo, lexemes: [{lexeme: ind}, {lexeme: impf-3}, {lexeme: katab, base: true}, {lexeme: pl.verb}]}]
+      reverse: henne byektbo
+  translations:
+    en: |-
+      They write.
+      They're writing.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf06.16
+  node: apc.cf06.we-they
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    apc-Arab/standard:
+      text: بترتّبوا العلب؟
+      tokens: [{surface: بترتّبوا, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: rattab, base: true}, {lexeme: pl.verb}]}, {surface: العلب, lexemes: [{lexeme: el, surface: ال}, {lexeme: 3elbe, surface: علب,
+              base: true}, {lexeme: pl.noun}]}]
+      reverse: بترتّبوا العلب
+    apc-Latn/arabizi:
+      text: btrattbo el 3elab?
+      tokens: [{surface: btrattbo, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: rattab, base: true}, {lexeme: pl.verb}]}, {surface: el, lexeme: el}, {surface: 3elab, lexemes: [{lexeme: 3elbe, base: true},
+            {lexeme: pl.noun}]}]
+      reverse: btrattbo el 3elab
+  translations:
+    en: |-
+      Do you tidy the boxes?
+      Are you tidying the boxes?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf06.17
+  node: apc.cf06.we-they
+  forms:
+    apc-Arab/standard:
+      text: منشيل العلبة.
+      tokens: [{surface: منشيل, lexemes: [{lexeme: ind}, {lexeme: impf-1pl}, {lexeme: shal, base: true}]}, {surface: العلبة, lexemes: [{lexeme: el, surface: ال}, {lexeme: 3elbe, surface: علبة, base: true},
+            {lexeme: sg}]}]
+      reverse: منشيل العلبة
+    apc-Latn/arabizi:
+      text: mnshil el 3elbe.
+      tokens: [{surface: mnshil, lexemes: [{lexeme: ind}, {lexeme: impf-1pl}, {lexeme: shal, base: true}]}, {surface: el, lexeme: el}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}]
+      reverse: mnshil el 3elbe
+  translations:
+    en: |-
+      We take the box away.
+      We're taking the box away.
+      We carry the box.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf06.18
+  node: apc.cf06.we-they
+  forms:
+    apc-Arab/standard:
+      text: رامي ونور بيمشوا سوا.
+      tokens: [{surface: رامي, lexeme: rami}, {surface: ونور, lexemes: [{lexeme: w, surface: و}, {lexeme: nour, surface: نور, base: true}]}, {surface: بيمشوا, lexemes: [{lexeme: ind}, {lexeme: impf-3},
+            {lexeme: mesha, base: true}, {lexeme: pl.verb}]}, {surface: سوا, lexeme: sawa}]
+      reverse: رامي ونور بيمشوا سوا
+    apc-Latn/arabizi:
+      text: Rami w Nour byemsho sawa.
+      tokens: [{surface: Rami, lexeme: rami}, {surface: w, lexeme: w}, {surface: Nour, lexeme: nour}, {surface: byemsho, lexemes: [{lexeme: ind}, {lexeme: impf-3}, {lexeme: mesha, base: true}, {lexeme: pl.verb}]},
+        {surface: sawa, lexeme: sawa}]
+      reverse: Rami w Nour byemsho sawa
+  translations:
+    en: |-
+      Rami and Nour walk together.
+      Rami and Nour are walking together.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf06.19
+  node: apc.cf06.not
+  forms:
+    apc-Arab/standard:
+      text: ما بكتب.
+      tokens: [{surface: ما, lexeme: ma}, {surface: بكتب, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: katab, base: true}]}]
+      reverse: ما بكتب
+    apc-Latn/arabizi:
+      text: ma bektob.
+      tokens: [{surface: ma, lexeme: ma}, {surface: bektob, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: katab, base: true}]}]
+      reverse: ma bektob
+  translations:
+    en: |-
+      I don't write.
+      I'm not writing.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf06.20
+  node: apc.cf06.not
+  forms:
+    apc-Arab/standard:
+      text: رامي ما بيمشي.
+      tokens: [{surface: رامي, lexeme: rami}, {surface: ما, lexeme: ma}, {surface: بيمشي, lexemes: [{lexeme: ind}, {lexeme: impf-3}, {lexeme: mesha, base: true}, {lexeme: ms.verb}]}]
+      reverse: رامي ما بيمشي
+    apc-Latn/arabizi:
+      text: Rami ma byemshi.
+      tokens: [{surface: Rami, lexeme: rami}, {surface: ma, lexeme: ma}, {surface: byemshi, lexemes: [{lexeme: ind}, {lexeme: impf-3}, {lexeme: mesha, base: true}, {lexeme: ms.verb}]}]
+      reverse: Rami ma byemshi
+  translations:
+    en: |-
+      Rami doesn't walk.
+      Rami isn't walking.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf06.21
+  node: apc.cf06.not
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: ليش ما بترتّب العلبة؟
+      tokens: [{surface: ليش, lexeme: lesh}, {surface: ما, lexeme: ma}, {surface: بترتّب, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: rattab, base: true}, {lexeme: ms.verb}]}, {surface: العلبة,
+          lexemes: [{lexeme: el, surface: ال}, {lexeme: 3elbe, surface: علبة, base: true}, {lexeme: sg}]}]
+      reverse: ليش ما بترتّب العلبة
+    apc-Latn/arabizi:
+      text: lesh ma btratteb el 3elbe?
+      tokens: [{surface: lesh, lexeme: lesh}, {surface: ma, lexeme: ma}, {surface: btratteb, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: rattab, base: true}, {lexeme: ms.verb}]}, {surface: el, lexeme: el},
+        {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}]
+      reverse: lesh ma btratteb el 3elbe
+  translations:
+    en: |-
+      Why don't you tidy the box?
+      Why aren't you tidying the box?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf06.22
+  node: apc.cf06.not
+  forms:
+    apc-Arab/standard:
+      text: هنّ ما بيشدّوا.
+      tokens: [{surface: هنّ, lexeme: henne}, {surface: ما, lexeme: ma}, {surface: بيشدّوا, lexemes: [{lexeme: ind}, {lexeme: impf-3}, {lexeme: shadd, base: true}, {lexeme: pl.verb}]}]
+      reverse: هنّ ما بيشدّوا
+    apc-Latn/arabizi:
+      text: henne ma bysheddo.
+      tokens: [{surface: henne, lexeme: henne}, {surface: ma, lexeme: ma}, {surface: bysheddo, lexemes: [{lexeme: ind}, {lexeme: impf-3}, {lexeme: shadd, base: true}, {lexeme: pl.verb}]}]
+      reverse: henne ma bysheddo
+  translations:
+    en: |-
+      They don't pull.
+      They aren't pulling.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf06.23
+  node: apc.cf06.not
+  forms:
+    apc-Arab/standard:
+      text: نور ما بتكتب بالدفتر.
+      tokens: [{surface: نور, lexeme: nour}, {surface: ما, lexeme: ma}, {surface: بتكتب, lexemes: [{lexeme: ind}, {lexeme: impf-3fs}, {lexeme: katab, base: true}]}, {surface: بالدفتر, lexemes: [{lexeme: b,
+              surface: ب}, {lexeme: el, surface: ال}, {lexeme: dafter, surface: دفتر, base: true}, {lexeme: sg}]}]
+      reverse: نور ما بتكتب بالدفتر
+    apc-Latn/arabizi:
+      text: Nour ma btektob bel daftar.
+      tokens: [{surface: Nour, lexeme: nour}, {surface: ma, lexeme: ma}, {surface: btektob, lexemes: [{lexeme: ind}, {lexeme: impf-3fs}, {lexeme: katab, base: true}]}, {surface: bel, lexemes: [{lexeme: b,
+              surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: daftar, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}]
+      reverse: Nour ma btektob bel daftar
+  translations:
+    en: |-
+      Nour doesn't write in the notebook.
+      Nour isn't writing in the notebook.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf06.24
+  node: apc.cf06.right-now
+  forms:
+    apc-Arab/standard:
+      text: عم اكتب.
+      tokens: [{surface: عم, lexeme: 3am}, {surface: اكتب, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: katab, base: true}]}]
+      reverse: عم اكتب
+    apc-Latn/arabizi:
+      text: 3am ektob.
+      tokens: [{surface: 3am, lexeme: 3am}, {surface: ektob, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: katab, base: true}]}]
+      reverse: 3am ektob
+  translations:
+    en: |-
+      I'm writing.
+      I am writing.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf06.25
+  node: apc.cf06.right-now
+  forms:
+    apc-Arab/standard:
+      text: رامي عم يمشي.
+      tokens: [{surface: رامي, lexeme: rami}, {surface: عم, lexeme: 3am}, {surface: يمشي, lexemes: [{lexeme: sub}, {lexeme: impf-3}, {lexeme: mesha, base: true}, {lexeme: ms.verb}]}]
+      reverse: رامي عم يمشي
+    apc-Latn/arabizi:
+      text: Rami 3am yemshi.
+      tokens: [{surface: Rami, lexeme: rami}, {surface: 3am, lexeme: 3am}, {surface: yemshi, lexemes: [{lexeme: sub}, {lexeme: impf-3}, {lexeme: mesha, base: true}, {lexeme: ms.verb}]}]
+      reverse: Rami 3am yemshi
+  translations:
+    en: |-
+      Rami is walking.
+      Rami's walking.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf06.26
+  node: apc.cf06.right-now
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: شو عم تكتبي؟
+      tokens: [{surface: شو, lexeme: shu}, {surface: عم, lexeme: 3am}, {surface: تكتبي, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: katab, base: true}, {lexeme: fs.verb}]}]
+      reverse: شو عم تكتبي
+    apc-Latn/arabizi:
+      text: shu 3am tektbi?
+      tokens: [{surface: shu, lexeme: shu}, {surface: 3am, lexeme: 3am}, {surface: tektbi, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: katab, base: true}, {lexeme: fs.verb}]}]
+      reverse: shu 3am tektbi
+  translations:
+    en: What are you writing?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf06.27
+  node: apc.cf06.right-now
+  forms:
+    apc-Arab/standard:
+      text: هنّ عم يرتّبوا الدفاتر.
+      tokens: [{surface: هنّ, lexeme: henne}, {surface: عم, lexeme: 3am}, {surface: يرتّبوا, lexemes: [{lexeme: sub}, {lexeme: impf-3}, {lexeme: rattab, base: true}, {lexeme: pl.verb}]}, {surface: الدفاتر,
+          lexemes: [{lexeme: el, surface: ال}, {lexeme: dafter, surface: دفاتر, base: true}, {lexeme: pl.noun}]}]
+      reverse: هنّ عم يرتّبوا الدفاتر
+    apc-Latn/arabizi:
+      text: henne 3am yrattbo el dafeter.
+      tokens: [{surface: henne, lexeme: henne}, {surface: 3am, lexeme: 3am}, {surface: yrattbo, lexemes: [{lexeme: sub}, {lexeme: impf-3}, {lexeme: rattab, base: true}, {lexeme: pl.verb}]}, {surface: el,
+          lexeme: el}, {surface: dafeter, lexemes: [{lexeme: dafter, base: true}, {lexeme: pl.noun}]}]
+      reverse: henne 3am yrattbo el dafeter
+  translations:
+    en: |-
+      They're tidying the notebooks.
+      They are tidying the notebooks.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf06.28
+  node: apc.cf06.right-now
+  forms:
+    apc-Arab/standard:
+      text: عم اكتب عنّه.
+      tokens: [{surface: عم, lexeme: 3am}, {surface: اكتب, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: katab, base: true}]}, {surface: عنّه, lexemes: [{lexeme: 3an, surface: عنّ, base: true},
+            {lexeme: poss-3ms, surface: ه}]}]
+      reverse: عم اكتب عنّه
+    apc-Latn/arabizi:
+      text: 3am ektob 3anno.
+      tokens: [{surface: 3am, lexeme: 3am}, {surface: ektob, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: katab, base: true}]}, {surface: 3anno, lexemes: [{lexeme: 3an, surface: 3anno, base: true},
+            {lexeme: poss-3ms, surface: ''}]}]
+      reverse: 3am ektob 3anno
+  translations:
+    en: |-
+      I'm writing about him.
+      I am writing about him.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf06.29
+  node: apc.cf06.right-now
+  forms:
+    apc-Arab/standard:
+      text: نور عم تكتب عن رامي.
+      tokens: [{surface: نور, lexeme: nour}, {surface: عم, lexeme: 3am}, {surface: تكتب, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: katab, base: true}]}, {surface: عن, lexeme: 3an}, {surface: رامي,
+          lexeme: rami}]
+      reverse: نور عم تكتب عن رامي
+    apc-Latn/arabizi:
+      text: Nour 3am tektob 3an Rami.
+      tokens: [{surface: Nour, lexeme: nour}, {surface: 3am, lexeme: 3am}, {surface: tektob, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: katab, base: true}]}, {surface: 3an, lexeme: 3an}, {surface: Rami,
+          lexeme: rami}]
+      reverse: Nour 3am tektob 3an Rami
+  translations:
+    en: |-
+      Nour is writing about Rami.
+      Nour's writing about Rami.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
