@@ -100,3 +100,14 @@ units:
 - units/u17-where-are-you-from.yaml
 - units/u18-the-first-smith.yaml
 - units/u19-the-red-tent.yaml
+# Another path through the course (ADR 0162): the closed classes first (docs/rules/chg-closed.md), then the vocabulary.
+tracks:
+- id: closed-first
+  kind: closed-first
+  names:
+    en:
+      track: Grammar words first
+      blurb: The pronouns, suffixes and small words of Chaghatay first, then the vocabulary.
+      provenance: {author: 'llm:claude@chg-closed-first-v1', status: draft}
+  units:
+  - units/cf01.yaml
