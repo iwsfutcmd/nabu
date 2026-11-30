@@ -193,3 +193,19 @@ fold witnesses it.
 - The Decision's last bullet now reads: lzh's layers (since ADR 0138) and tok's lasina fade; yue-Latn's
   characters do not.
 
+
+## Amendment: a reading card shows its sentence's readings (2026-11-30)
+
+The project owner opened a Chaghatay transcribe card and saw no readings at all, before or after answering.
+The reading cards (char-read, reading-feature, transcribe) took every reading off their sentence, so that the
+asked word's would not give the answer, and showed the sentence with readings off.
+
+- **The card keeps its sentence's readings,** and the view shows them by the learner's choice, as any
+  sentence in a lesson: all words, new words or the unwritten letters.
+- **Until it is answered,** the sentence leaves off the reading of the asked word and of every word whose
+  readings stand over the same bases (the same word again; for readings over characters, a word sharing a
+  character): core `answerReadingHidden`.
+- **Once answered,** the asked word shows its reading even where readings fade, as a corrected or tapped
+  word does (`emphasis` joins `highlight` and `pressed` in <T>).
+- vocalize and vocalize-build still show their sentence bare: they take the marks off its letters, which the
+  readings' bases spell.

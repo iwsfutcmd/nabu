@@ -248,8 +248,9 @@ export const T = ({ text, as: Tag = "span", ruby = false, marks = "show", highli
   // "new": a word the learner knows loses its marks; one still being learned (or unknown) keeps them.
   const known = (token: Token): boolean => status !== null && !status.isNew(lexemeIdsOf(token), token.surface, text.orthography);
   // Readings on new words only (ADR 0131): a word whose reading the learner has shown goes without,
-  // unless it is marked (the word feedback corrects) or tapped (the word looked up): those show it.
-  const looked = (index: number): boolean => highlight?.includes(index) === true || pressed === index;
+  // unless it is marked (the word feedback corrects), tapped (the word looked up) or the word a card asks
+  // about (emphasis; a reading card hides its reading until answered, answerReadingHidden): those show it.
+  const looked = (index: number): boolean => highlight?.includes(index) === true || pressed === index || emphasis?.includes(index) === true;
   const fadedAt = (token: Token, index: number): boolean => ruby !== false && !looked(index) && faded(lexemeIdsOf(token), token.surface, text.orthography);
   // A faded reading goes, or keeps only what the script leaves unwritten (ADR 0141).
   const rubyOf = (token: Token, index: number): SchemeId | false => (fadedAt(token, index) && !keepOpen ? false : ruby);

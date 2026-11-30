@@ -225,7 +225,10 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - Readings on new words only (ADR 0131): the fold witnesses the read-script facet too (`WITNESSED_FACETS`, by D2's rule);
   it is never a skill a word is known by. A reading layer with `fade: by-facet` shows over all words or new ones
   (`DisplayChoice.readings`); <T> fades a word's ruby only inside `FadeReadings` (lessons, stories), by core
-  `readingsShown`: never in a tapped word's gloss or the word list, nor on a word tapped (`pressed`) or marked (`highlight`).
+  `readingsShown`: never in a tapped word's gloss or the word list, nor on a word tapped (`pressed`), marked (`highlight`)
+  or asked about (`emphasis`). A reading card (char-read, reading-feature, transcribe) keeps its sentence's readings and
+  shows them by the learner's choice; until answered, core `answerReadingHidden` leaves off the asked word's and those
+  over the same bases.
   Pass `readingsShown` wherever `known` goes. A gloss always shows a reading, readings off or not (`glossRuby`); a word
   glossed by its parts heads its panel with its own reading. The feedback's right answer is tappable too (a right sentence
   typed whole comes again to tap), and so are an answered word bank's tiles.
