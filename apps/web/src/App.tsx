@@ -31,6 +31,7 @@ import {
   replay,
   scriptPathOf,
   wordCounts,
+  hasClosedClasses,
   type LearnerState,
   type NodeStatus,
   type PaceChoice,
@@ -63,6 +64,7 @@ import { SentencesPage, useCorrections } from "./Corrections.tsx";
 import { LineReport } from "./Report.tsx";
 import { ReviewHome, ReviewPage, useReviewer } from "./Review.tsx";
 import { WordsPage } from "./Words.tsx";
+import { GrammarPage } from "./Grammar.tsx";
 import { storedReading, storedTradition, storeReading } from "./readings.ts";
 import { reportIntake, reportsThrough } from "./reports.ts";
 import { ReportsLink, ReportsPage } from "./YourReports.tsx";
@@ -127,6 +129,7 @@ export type Route =
   | { readonly tag: "rules"; readonly course: string; readonly orthography: string; readonly request?: string | undefined }
   | { readonly tag: "lexicon-rules"; readonly lexicon: string; readonly request?: string | undefined }
   | { readonly tag: "words"; readonly course: string; readonly orthography: string }
+  | { readonly tag: "grammar"; readonly course: string; readonly orthography: string }
   | { readonly tag: "reports"; readonly course: string; readonly orthography: string }
   | { readonly tag: "offline"; readonly course: string; readonly orthography: string }
   | { readonly tag: "review" }
@@ -159,6 +162,7 @@ const parse = (hash: string): Route => {
   // The rules explorer and what it explores (#/apc/apc-Arab.standard/rules/b%3Dlexeme%253Ashereb…).
   if (session === "rules") return { tag: "rules", course, orthography: unslug(orthography), request: node };
   if (session === "words") return { tag: "words", course, orthography: unslug(orthography) };
+  if (session === "grammar") return { tag: "grammar", course, orthography: unslug(orthography) };
   if (session === "reports") return { tag: "reports", course, orthography: unslug(orthography) };
   if (session === "offline") return { tag: "offline", course, orthography: unslug(orthography) };
   if (session === "story" && node !== undefined) return { tag: "story", course, orthography: unslug(orthography), node };
@@ -191,7 +195,7 @@ export const href = (route: Route): string =>
             ? `#/${route.course}/${slug(route.orthography)}/data${route.view === undefined ? "" : `/${encodeURIComponent(route.view)}${route.entry === undefined ? "" : `/${encodeURIComponent(route.entry)}`}`}`
           : route.tag === "rules"
             ? `#/${route.course}/${slug(route.orthography)}/rules${route.request === undefined ? "" : `/${encodeURIComponent(route.request)}`}`
-          : route.tag === "sentences" || route.tag === "cards" || route.tag === "audio" || route.tag === "words" || route.tag === "reports" || route.tag === "offline"
+          : route.tag === "sentences" || route.tag === "cards" || route.tag === "audio" || route.tag === "words" || route.tag === "grammar" || route.tag === "reports" || route.tag === "offline"
             ? `#/${route.course}/${slug(route.orthography)}/${route.tag}`
             : `#/${route.course}/${slug(route.orthography)}/${segmentOf(route.request)}`;
 
@@ -784,6 +788,12 @@ const CoursePath = ({
           {t.format("words.title")}
           {studied && <span className={styles.count}>{t.format("app.practice.known", { count: known })}</span>}
         </a>
+        {/* How far through the grammar words (ADR 0162 amendment), in a course with a grammar-first path. */}
+        {course.tracks?.some((tr) => tr.kind === "closed-first") === true && hasClosedClasses(course) && (
+          <a href={href({ tag: "grammar", course: course.id, orthography })} data-grammar-link="">
+            {t.format("grammar.title")}
+          </a>
+        )}
         {/* The course's sentences to correct, and what came of the learner's reports (ADR 0115). */}
         <a href={href({ tag: "sentences", course: course.id, orthography })} data-sentences-link="">
           {t.format("corrections.page.open")}
@@ -1882,6 +1892,14 @@ export const App = (): JSX.Element => {
     return (
       <CourseUiProvider course={course}>
         <WordsPage loaded={onLearnersTrack(loaded.value, log.state.track)} state={log.state} back={href({ tag: "course", course: course.id, orthography: course.orthography })} />
+      </CourseUiProvider>
+    );
+  }
+  if (route.tag === "grammar") {
+    const { course } = loaded.value;
+    return (
+      <CourseUiProvider course={course}>
+        <GrammarPage loaded={onLearnersTrack(loaded.value, log.state.track)} state={log.state} back={href({ tag: "course", course: course.id, orthography: course.orthography })} />
       </CourseUiProvider>
     );
   }

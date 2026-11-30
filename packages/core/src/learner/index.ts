@@ -53,3 +53,4 @@ export {
 } from "./words.ts";
 export { continueOf, PACE, paceOf, practiceFirst, type ContinueTo, type Pace, type PaceBand, type PaceChoice, type PaceSettings } from "./pacing.ts";
 export { isStart, studiedCourses, type Studied } from "./studied.ts";
+export { closedPhaseUnits, closedProgress, hasClosedClasses, type ClosedGroup, type ClosedItem, type ClosedProgress, type ClosedStatus, type ClosedUnit } from "./closed.ts";
