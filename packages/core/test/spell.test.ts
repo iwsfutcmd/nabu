@@ -140,9 +140,10 @@ describe("apc's statements over its lexicon", () => {
  * too), e/ei, an initial ق written 2 or not, and the helping vowel in a final cluster (130 more).
  * Then 11 fewer (stage 3 of rules in a lexicon): the words the statement spells whole (bus, bas, nos,
  * sa77tein…) have no alternatives, the teens alone end in a silent r, and the clitics (el, b, w, hal)
- * have their forms. Then 40 more: the lexemes of apc's units 21 to 30.
+ * have their forms. Then 40 more: the lexemes of apc's units 21 to 30; then 21 more, the closed-first
+ * track's (ADR 0162: its hosts, prepositions, numerals and ordinals).
  */
-const FREE = 347;
+const FREE = 368;
 /**
  * Alternatives that took the article's forms (stated 2026-11-23 as the profile's join, `joins`: the
  * owner's answer to question 6) and grade as the same word, word by word: a statement of sounds compares
@@ -175,9 +176,10 @@ const WAITING: Readonly<Record<string, number>> = {
   "article+final-e-i+u-ou": 1,
   "article+i-ee": 1,
   "article+u-ou": 1,
-  "e-i+helping-vowel": 3,
-  "helping-vowel": 19,
+  "e-i+helping-vowel": 5,
+  "e-i+q-initial": 1,
+  "helping-vowel": 22,
   "helping-vowel+o-u": 5,
   "helping-vowel+q-initial": 1,
-  "q-initial": 1,
+  "q-initial": 2,
 };

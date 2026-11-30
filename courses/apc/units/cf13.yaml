@@ -112,7 +112,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: هنّ صاروا فرحانين.
-      tokens: [{surface: هنّ, lexeme: henne}, {surface: صاروا, lexemes: [{lexeme: sar, base: true}, {lexeme: perf-3pl}]}, {surface: فرحانين, lexemes: [{lexeme: fer7an, base: true}, {lexeme: pl}]}]
+      tokens: [{surface: هنّ, lexeme: henne, vocalized: هِنّ}, {surface: صاروا, lexemes: [{lexeme: sar, base: true}, {lexeme: perf-3pl}]}, {surface: فرحانين, lexemes: [{lexeme: fer7an, base: true}, {lexeme: pl}]}]
       reverse: هنّ صاروا فرحانين
     apc-Latn/arabizi:
       text: henne saro fer7anin.
@@ -146,8 +146,8 @@ sentences:
   forms:
     apc-Arab/standard:
       text: رامي ضلّ يكتب.
-      tokens: [{surface: رامي, lexeme: rami}, {surface: ضلّ, lexemes: [{lexeme: dall, base: true}, {lexeme: perf-3ms}]}, {surface: يكتب, lexemes: [{lexeme: sub}, {lexeme: impf-3}, {lexeme: katab, base: true},
-            {lexeme: ms.verb}]}]
+      tokens: [{surface: رامي, lexeme: rami}, {surface: ضلّ, lexemes: [{lexeme: dall, base: true}, {lexeme: perf-3ms}], vocalized: ضَلّ}, {surface: يكتب, lexemes: [{lexeme: sub}, {lexeme: impf-3}, {lexeme: katab,
+              base: true}, {lexeme: ms.verb}]}]
       reverse: رامي ضلّ يكتب
     apc-Latn/arabizi:
       text: Rami dall yektob.
@@ -169,7 +169,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: ضلّ هون!
-      tokens: [{surface: ضلّ, lexemes: [{lexeme: dall, base: true}, {lexeme: imp}, {lexeme: ms.verb}]}, {surface: هون, lexeme: hon}]
+      tokens: [{surface: ضلّ, lexemes: [{lexeme: dall, base: true}, {lexeme: imp}, {lexeme: ms.verb}], vocalized: ضَلّ}, {surface: هون, lexeme: hon}]
       reverse: ضلّ هون
     apc-Latn/arabizi:
       text: dall hon!
@@ -356,7 +356,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: هنّ ماشيين.
-      tokens: [{surface: هنّ, lexeme: henne}, {surface: ماشيين, lexemes: [{lexeme: mesha, base: true}, {lexeme: ptcp}, {lexeme: pl}]}]
+      tokens: [{surface: هنّ, lexeme: henne, vocalized: هِنّ}, {surface: ماشيين, lexemes: [{lexeme: mesha, base: true}, {lexeme: ptcp}, {lexeme: pl}]}]
       reverse: هنّ ماشيين
     apc-Latn/arabizi:
       text: henne meshyin.
