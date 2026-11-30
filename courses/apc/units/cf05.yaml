@@ -37,6 +37,7 @@ nodes:
   kind: lesson
   introduces:
   - lexeme:3end
+  - lexeme:bidoun
   - lexeme:bala
 sentences:
 - id: s.cf05.1
@@ -545,6 +546,25 @@ sentences:
   node: apc.cf05.have
   forms:
     apc-Arab/standard:
+      text: نور بدون علبة.
+      tokens: [{surface: نور, lexeme: nour}, {surface: بدون, lexeme: bidoun}, {surface: علبة, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}]
+      reverse: نور بدون علبة
+    apc-Latn/arabizi:
+      text: Nour bedun 3elbe.
+      tokens: [{surface: Nour, lexeme: nour}, {surface: bedun, lexeme: bidoun}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}]
+      reverse: Nour bedun 3elbe
+  translations:
+    en: |-
+      Nour is without a box.
+      Nour has no box.
+      Nour doesn't have a box.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf05.28
+  node: apc.cf05.have
+  forms:
+    apc-Arab/standard:
       text: رامي بلا مفتاح.
       tokens: [{surface: رامي, lexeme: rami}, {surface: بلا, lexeme: bala}, {surface: مفتاح, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}]
       reverse: رامي بلا مفتاح
@@ -560,7 +580,7 @@ sentences:
   provenance:
     author: llm:claude@apc-closed-first-v1
     status: draft
-- id: s.cf05.28
+- id: s.cf05.29
   node: apc.cf05.have
   forms:
     apc-Arab/standard:
