@@ -744,6 +744,9 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   orthographies from one line of lexemes, Arabizi's proclitics apart; `run.sh` regenerates every spec from main's
   vocalization.yaml); docs/rules/apc-closed.md lists every closed lexeme with Kline's page. Its tokens pin their own
   vowel marks for a word the main track writes, so no main-track clip goes stale.
+- chg's closed-first track: units/cf01-cf11 and cv01-cv08, by its generator (`nabu/notes/chg/closed`: `gen.py`, a
+  token's Arabic and its Schluessel reading from one form; a vocabulary unit names its passage, `story_from`, copied
+  as its story); docs/rules/chg-closed.md lists every closed lexeme with Schluessel's page.
 
 ## Chaghatay notes (see docs/adr/0128-0129)
 - courses/chg is Chaghatay (literary Turki), read and written only (no audio; the script facets are its alphabet track's). One

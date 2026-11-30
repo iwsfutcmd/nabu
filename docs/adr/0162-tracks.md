@@ -170,3 +170,5 @@ is known on both.
   10. Inferring it from the units of the closed phase would count the hosts.
 - apc is the second course with a closed-first track (thirteen closed units, eight of vocabulary;
   docs/rules/apc-closed.md).
+- chg is the third (2026-11-30: eleven closed units, eight of vocabulary; docs/rules/chg-closed.md). Its vocabulary
+  units take the course's public-domain passages for their stories, as chg's own units do, never drafted ones.
