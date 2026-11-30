@@ -1,0 +1,666 @@
+# apc's closed-first track (ADR 0162), vocabulary phase, unit 6: clothes, colours, money, the market.
+# Written by the track's generator (reference library: nabu/notes/apc/closed); drafted by an LLM, every sentence REVIEW.
+id: cv06
+title:
+  en: Shopping
+cefr: A1
+phase: vocabulary
+nodes:
+- id: apc.cv06.clothes
+  kind: lesson
+  introduces:
+  - lexeme:2amis
+  - lexeme:jdid
+  - lexeme:bantalon
+  - lexeme:fostan
+  - lexeme:sobbat
+  - lexeme:tyeb
+  - lexeme:shanta
+- id: apc.cv06.colours
+  kind: lesson
+  introduces:
+  - lexeme:lon
+  - lexeme:abyad
+  - lexeme:aswad
+  - lexeme:a7mar
+  - lexeme:azra2
+  - lexeme:akhdar
+- id: apc.cv06.try-on
+  kind: lesson
+  introduces:
+  - lexeme:jarrab
+  - lexeme:2yes
+  - lexeme:akbar
+  - lexeme:azghar
+  - lexeme:lebes
+- id: apc.cv06.money
+  kind: lesson
+  introduces:
+  - lexeme:7a22
+  - lexeme:dollar
+  - lexeme:ghali
+  - lexeme:arkhas
+  - lexeme:rkhis
+  - lexeme:masari
+- id: apc.cv06.market
+  kind: lesson
+  introduces:
+  - lexeme:eshtara
+  - lexeme:sou2
+  - lexeme:7sab
+  - lexeme:3mol-ma3rouf
+- id: apc.cv06.story
+  kind: story
+sentences:
+- id: s.cv06.1
+  node: apc.cv06.clothes
+  forms:
+    apc-Arab/standard:
+      text: بدّي قميص جديد.
+      tokens: [{surface: بدّي, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: قميص, lexemes: [{lexeme: 2amis, base: true}, {lexeme: sg}]}, {surface: جديد,
+          lexemes: [{lexeme: jdid, base: true}, {lexeme: ms}]}]
+      reverse: بدّي قميص جديد
+    apc-Latn/arabizi:
+      text: baddi 2amis jdid.
+      tokens: [{surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: 2amis, lexemes: [{lexeme: 2amis, base: true}, {lexeme: sg}]}, {surface: jdid,
+          lexemes: [{lexeme: jdid, base: true}, {lexeme: ms}]}]
+      reverse: baddi 2amis jdid
+  translations:
+    en: |-
+      I want a new shirt.
+      I'd like a new shirt.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv06.2
+  node: apc.cv06.clothes
+  forms:
+    apc-Arab/standard:
+      text: هيدا البنطلون حلو.
+      tokens: [{surface: هيدا, lexeme: hayda}, {surface: البنطلون, lexemes: [{lexeme: el, surface: ال}, {lexeme: bantalon, surface: بنطلون, base: true}, {lexeme: sg}]}, {surface: حلو, lexemes: [{lexeme: 7elo,
+              base: true}, {lexeme: ms}]}]
+      reverse: هيدا البنطلون حلو
+    apc-Latn/arabizi:
+      text: hayda el bantalon 7elo.
+      tokens: [{surface: hayda, lexeme: hayda}, {surface: el, lexeme: el}, {surface: bantalon, lexemes: [{lexeme: bantalon, base: true}, {lexeme: sg}]}, {surface: 7elo, lexemes: [{lexeme: 7elo, base: true},
+            {lexeme: ms}]}]
+      reverse: hayda el bantalon 7elo
+  translations:
+    en: |-
+      These trousers are nice.
+      These pants are nice.
+      This pair of trousers is nice.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv06.3
+  node: apc.cv06.clothes
+  forms:
+    apc-Arab/standard:
+      text: نور بدّها فستان.
+      tokens: [{surface: نور, lexeme: nour}, {surface: بدّها, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-3fs, surface: ها}]}, {surface: فستان, lexemes: [{lexeme: fostan, base: true},
+            {lexeme: sg}]}]
+      reverse: نور بدّها فستان
+    apc-Latn/arabizi:
+      text: Nour badda fostan.
+      tokens: [{surface: Nour, lexeme: nour}, {surface: badda, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-3fs, surface: a}]}, {surface: fostan, lexemes: [{lexeme: fostan, base: true},
+            {lexeme: sg}]}]
+      reverse: Nour badda fostan
+  translations:
+    en: Nour wants a dress.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv06.4
+  node: apc.cv06.clothes
+  forms:
+    apc-Arab/standard:
+      text: وين الصبّاط؟
+      tokens: [{surface: وين, lexeme: wen}, {surface: الصبّاط, lexemes: [{lexeme: el, surface: ال}, {lexeme: sobbat, surface: صبّاط, base: true}, {lexeme: sg}]}]
+      reverse: وين الصبّاط
+    apc-Latn/arabizi:
+      text: wen el sobbat?
+      tokens: [{surface: wen, lexeme: wen}, {surface: el, lexeme: el}, {surface: sobbat, lexemes: [{lexeme: sobbat, base: true}, {lexeme: sg}]}]
+      reverse: wen el sobbat
+  translations:
+    en: |-
+      Where are the shoes?
+      Where's the shoe?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv06.5
+  node: apc.cv06.clothes
+  forms:
+    apc-Arab/standard:
+      text: تيابي بالشنطة.
+      tokens: [{surface: تيابي, lexemes: [{lexeme: tyeb, surface: تياب, base: true}, {lexeme: pl.noun}, {lexeme: poss-1sg, surface: ي}]}, {surface: بالشنطة, lexemes: [{lexeme: b, surface: ب}, {lexeme: el,
+              surface: ال}, {lexeme: shanta, surface: شنطة, base: true}, {lexeme: sg}]}]
+      reverse: تيابي بالشنطة
+    apc-Latn/arabizi:
+      text: tyebi bel shanta.
+      tokens: [{surface: tyebi, lexemes: [{lexeme: tyeb, surface: tyeb, base: true}, {lexeme: pl.noun}, {lexeme: poss-1sg, surface: i}]}, {surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {
+              lexeme: el, surface: el}]}, {surface: shanta, lexemes: [{lexeme: shanta, base: true}, {lexeme: sg}]}]
+      reverse: tyebi bel shanta
+  translations:
+    en: |-
+      My clothes are in the bag.
+      My clothes are in the suitcase.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv06.6
+  node: apc.cv06.colours
+  forms:
+    apc-Arab/standard:
+      text: شو لونه؟
+      tokens: [{surface: شو, lexeme: shu}, {surface: لونه, lexemes: [{lexeme: lon, surface: لون, base: true}, {lexeme: poss-3ms, surface: ه}, {lexeme: sg}]}]
+      reverse: شو لونه
+    apc-Latn/arabizi:
+      text: shu lono?
+      tokens: [{surface: shu, lexeme: shu}, {surface: lono, lexemes: [{lexeme: lon, surface: lono, base: true}, {lexeme: poss-3ms, surface: ''}, {lexeme: sg}]}]
+      reverse: shu lono
+  translations:
+    en: |-
+      What colour is it?
+      What color is it?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv06.7
+  node: apc.cv06.colours
+  forms:
+    apc-Arab/standard:
+      text: القميص أبيض.
+      tokens: [{surface: القميص, lexemes: [{lexeme: el, surface: ال}, {lexeme: 2amis, surface: قميص, base: true}, {lexeme: sg}]}, {surface: أبيض, lexemes: [{lexeme: abyad, base: true}, {lexeme: ms}]}]
+      reverse: القميص أبيض
+    apc-Latn/arabizi:
+      text: el 2amis abyad.
+      tokens: [{surface: el, lexeme: el}, {surface: 2amis, lexemes: [{lexeme: 2amis, base: true}, {lexeme: sg}]}, {surface: abyad, lexemes: [{lexeme: abyad, base: true}, {lexeme: ms}]}]
+      reverse: el 2amis abyad
+  translations:
+    en: |-
+      The shirt is white.
+      The shirt's white.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv06.8
+  node: apc.cv06.colours
+  forms:
+    apc-Arab/standard:
+      text: البنطلون أسود.
+      tokens: [{surface: البنطلون, lexemes: [{lexeme: el, surface: ال}, {lexeme: bantalon, surface: بنطلون, base: true}, {lexeme: sg}]}, {surface: أسود, lexemes: [{lexeme: aswad, base: true}, {lexeme: ms}]}]
+      reverse: البنطلون أسود
+    apc-Latn/arabizi:
+      text: el bantalon aswad.
+      tokens: [{surface: el, lexeme: el}, {surface: bantalon, lexemes: [{lexeme: bantalon, base: true}, {lexeme: sg}]}, {surface: aswad, lexemes: [{lexeme: aswad, base: true}, {lexeme: ms}]}]
+      reverse: el bantalon aswad
+  translations:
+    en: |-
+      The trousers are black.
+      The pants are black.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv06.9
+  node: apc.cv06.colours
+  forms:
+    apc-Arab/standard:
+      text: بدّي قميص أحمر أو أزرق.
+      tokens: [{surface: بدّي, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: قميص, lexemes: [{lexeme: 2amis, base: true}, {lexeme: sg}]}, {surface: أحمر,
+          lexemes: [{lexeme: a7mar, base: true}, {lexeme: ms}]}, {surface: أو, lexeme: aw}, {surface: أزرق, lexemes: [{lexeme: azra2, base: true}, {lexeme: ms}]}]
+      reverse: بدّي قميص أحمر أو أزرق
+    apc-Latn/arabizi:
+      text: baddi 2amis a7mar aw azra2.
+      tokens: [{surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: 2amis, lexemes: [{lexeme: 2amis, base: true}, {lexeme: sg}]}, {surface: a7mar,
+          lexemes: [{lexeme: a7mar, base: true}, {lexeme: ms}]}, {surface: aw, lexeme: aw}, {surface: azra2, lexemes: [{lexeme: azra2, base: true}, {lexeme: ms}]}]
+      reverse: baddi 2amis a7mar aw azra2
+  translations:
+    en: |-
+      I want a red or blue shirt.
+      I want a red shirt or a blue one.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv06.10
+  node: apc.cv06.colours
+  forms:
+    apc-Arab/standard:
+      text: الفستان أخضر؟
+      tokens: [{surface: الفستان, lexemes: [{lexeme: el, surface: ال}, {lexeme: fostan, surface: فستان, base: true}, {lexeme: sg}]}, {surface: أخضر, lexemes: [{lexeme: akhdar, base: true}, {lexeme: ms}]}]
+      reverse: الفستان أخضر
+    apc-Latn/arabizi:
+      text: el fostan akhdar?
+      tokens: [{surface: el, lexeme: el}, {surface: fostan, lexemes: [{lexeme: fostan, base: true}, {lexeme: sg}]}, {surface: akhdar, lexemes: [{lexeme: akhdar, base: true}, {lexeme: ms}]}]
+      reverse: el fostan akhdar
+  translations:
+    en: Is the dress green?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv06.11
+  node: apc.cv06.try-on
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: فيك تجرّبه.
+      tokens: [{surface: فيك, lexemes: [{lexeme: fi.can, surface: في, base: true}, {lexeme: poss-2ms, surface: ك}]}, {surface: تجرّبه, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: jarrab, surface: تجرّب,
+              base: true}, {lexeme: ms.verb}, {lexeme: obj-3ms, surface: ه}]}]
+      reverse: فيك تجرّبه
+    apc-Latn/arabizi:
+      text: fik tjarrbo.
+      tokens: [{surface: fik, lexemes: [{lexeme: fi.can, surface: fi, base: true}, {lexeme: poss-2ms, surface: k}]}, {surface: tjarrbo, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: jarrab, surface: tjarrbo,
+              base: true}, {lexeme: ms.verb}, {lexeme: obj-3ms, surface: ''}]}]
+      reverse: fik tjarrbo
+  translations:
+    en: You can try it on.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv06.12
+  node: apc.cv06.try-on
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: شو قياسك؟
+      tokens: [{surface: شو, lexeme: shu}, {surface: قياسك, lexemes: [{lexeme: 2yes, surface: قياس, base: true}, {lexeme: poss-2ms, surface: ك}, {lexeme: sg}]}]
+      reverse: شو قياسك
+    apc-Latn/arabizi:
+      text: shu 2yesak?
+      tokens: [{surface: shu, lexeme: shu}, {surface: 2yesak, lexemes: [{lexeme: 2yes, surface: 2yesa, base: true}, {lexeme: poss-2ms, surface: k}, {lexeme: sg}]}]
+      reverse: shu 2yesak
+  translations:
+    en: |-
+      What's your size?
+      What size are you?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv06.13
+  node: apc.cv06.try-on
+  forms:
+    apc-Arab/standard:
+      text: هيدا أكبر، وهيدا أزغر.
+      tokens: [{surface: هيدا, lexeme: hayda}, {surface: أكبر, lexeme: akbar}, {surface: وهيدا, lexemes: [{lexeme: w, surface: و}, {lexeme: hayda, surface: هيدا, base: true}]}, {surface: أزغر, lexeme: azghar}]
+      reverse: هيدا أكبر وهيدا أزغر
+    apc-Latn/arabizi:
+      text: hayda akbar, w hayda azghar.
+      tokens: [{surface: hayda, lexeme: hayda}, {surface: akbar, lexeme: akbar}, {surface: w, lexeme: w}, {surface: hayda, lexeme: hayda}, {surface: azghar, lexeme: azghar}]
+      reverse: hayda akbar w hayda azghar
+  translations:
+    en: This one is bigger, and this one is smaller.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv06.14
+  node: apc.cv06.try-on
+  forms:
+    apc-Arab/standard:
+      text: رح البس القميص الأبيض.
+      tokens: [{surface: رح, lexeme: ra7.fut}, {surface: البس, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: lebes, base: true}]}, {surface: القميص, lexemes: [{lexeme: el, surface: ال}, {lexeme: 2amis,
+              surface: قميص, base: true}, {lexeme: sg}]}, {surface: الأبيض, lexemes: [{lexeme: el, surface: ال}, {lexeme: abyad, surface: أبيض, base: true}, {lexeme: ms}]}]
+      reverse: رح البس القميص الأبيض
+    apc-Latn/arabizi:
+      text: ra7 elbos el 2amis el abyad.
+      tokens: [{surface: ra7, lexeme: ra7.fut}, {surface: elbos, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: lebes, base: true}]}, {surface: el, lexeme: el}, {surface: 2amis, lexemes: [{lexeme: 2amis,
+              base: true}, {lexeme: sg}]}, {surface: el, lexeme: el}, {surface: abyad, lexemes: [{lexeme: abyad, base: true}, {lexeme: ms}]}]
+      reverse: ra7 elbos el 2amis el abyad
+  translations:
+    en: |-
+      I'll wear the white shirt.
+      I'm going to wear the white shirt.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv06.15
+  node: apc.cv06.try-on
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: شو رح تلبسي؟
+      tokens: [{surface: شو, lexeme: shu}, {surface: رح, lexeme: ra7.fut}, {surface: تلبسي, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: lebes, base: true}, {lexeme: fs.verb}]}]
+      reverse: شو رح تلبسي
+    apc-Latn/arabizi:
+      text: shu ra7 telbsi?
+      tokens: [{surface: shu, lexeme: shu}, {surface: ra7, lexeme: ra7.fut}, {surface: telbsi, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: lebes, base: true}, {lexeme: fs.verb}]}]
+      reverse: shu ra7 telbsi
+  translations:
+    en: |-
+      What are you going to wear?
+      What will you wear?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv06.16
+  node: apc.cv06.money
+  forms:
+    apc-Arab/standard:
+      text: قدّيش حقّه؟
+      tokens: [{surface: قدّيش, lexeme: 2addesh}, {surface: حقّه, lexemes: [{lexeme: 7a22, surface: حقّ, base: true}, {lexeme: poss-3ms, surface: ه}, {lexeme: sg}]}]
+      reverse: قدّيش حقّه
+    apc-Latn/arabizi:
+      text: 2addesh 7a22o?
+      tokens: [{surface: 2addesh, lexeme: 2addesh}, {surface: 7a22o, lexemes: [{lexeme: 7a22, surface: 7a22o, base: true}, {lexeme: poss-3ms, surface: ''}, {lexeme: sg}]}]
+      reverse: 2addesh 7a22o
+  translations:
+    en: |-
+      How much is it?
+      How much does it cost?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv06.17
+  node: apc.cv06.money
+  forms:
+    apc-Arab/standard:
+      text: خمسين دولار.
+      tokens: [{surface: خمسين, lexeme: khamsin}, {surface: دولار, lexemes: [{lexeme: dollar, base: true}, {lexeme: sg}]}]
+      reverse: خمسين دولار
+    apc-Latn/arabizi:
+      text: khamsin dollar.
+      tokens: [{surface: khamsin, lexeme: khamsin}, {surface: dollar, lexemes: [{lexeme: dollar, base: true}, {lexeme: sg}]}]
+      reverse: khamsin dollar
+  translations:
+    en: Fifty dollars.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv06.18
+  node: apc.cv06.money
+  forms:
+    apc-Arab/standard:
+      text: غالي كتير! في شي أرخص؟
+      tokens: [{surface: غالي, lexemes: [{lexeme: ghali, base: true}, {lexeme: ms}]}, {surface: كتير, lexeme: ktir}, {surface: في, lexeme: fi}, {surface: شي, lexeme: shi}, {surface: أرخص, lexemes: [{lexeme: arkhas,
+              base: true}, {lexeme: ms}]}]
+      reverse: غالي كتير في شي أرخص
+    apc-Latn/arabizi:
+      text: ghali ktir! fi shi arkhas?
+      tokens: [{surface: ghali, lexemes: [{lexeme: ghali, base: true}, {lexeme: ms}]}, {surface: ktir, lexeme: ktir}, {surface: fi, lexeme: fi}, {surface: shi, lexeme: shi}, {surface: arkhas, lexemes: [
+            {lexeme: arkhas, base: true}, {lexeme: ms}]}]
+      reverse: ghali ktir fi shi arkhas
+  translations:
+    en: |-
+      It's very expensive! Is there anything cheaper?
+      Too expensive! Is there something cheaper?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv06.19
+  node: apc.cv06.money
+  forms:
+    apc-Arab/standard:
+      text: هيدا رخيص، بسّ مش حلو.
+      tokens: [{surface: هيدا, lexeme: hayda}, {surface: رخيص, lexemes: [{lexeme: rkhis, base: true}, {lexeme: ms}]}, {surface: بسّ, lexeme: bas}, {surface: مش, lexeme: mish}, {surface: حلو, lexemes: [
+            {lexeme: 7elo, base: true}, {lexeme: ms}]}]
+      reverse: هيدا رخيص بسّ مش حلو
+    apc-Latn/arabizi:
+      text: hayda rkhis, bas mish 7elo.
+      tokens: [{surface: hayda, lexeme: hayda}, {surface: rkhis, lexemes: [{lexeme: rkhis, base: true}, {lexeme: ms}]}, {surface: bas, lexeme: bas}, {surface: mish, lexeme: mish}, {surface: 7elo, lexemes: [
+            {lexeme: 7elo, base: true}, {lexeme: ms}]}]
+      reverse: hayda rkhis bas mish 7elo
+  translations:
+    en: |-
+      This one is cheap, but not nice.
+      This is cheap, but it isn't nice.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv06.20
+  node: apc.cv06.money
+  forms:
+    apc-Arab/standard:
+      text: ما معي مصاري.
+      tokens: [{surface: ما, lexeme: ma}, {surface: معي, lexemes: [{lexeme: ma3, surface: مع, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: مصاري, lexemes: [{lexeme: masari, base: true}, {lexeme: sg}]}]
+      reverse: ما معي مصاري
+    apc-Latn/arabizi:
+      text: ma ma3i masari.
+      tokens: [{surface: ma, lexeme: ma}, {surface: ma3i, lexemes: [{lexeme: ma3, surface: ma3, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: masari, lexemes: [{lexeme: masari, base: true}, {
+              lexeme: sg}]}]
+      reverse: ma ma3i masari
+  translations:
+    en: |-
+      I don't have money on me.
+      I have no money with me.
+      I don't have any money.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv06.21
+  node: apc.cv06.market
+  forms:
+    apc-Arab/standard:
+      text: اشتريت قميص من السوق.
+      tokens: [{surface: اشتريت, lexemes: [{lexeme: eshtara, base: true}, {lexeme: perf-1sg}]}, {surface: قميص, lexemes: [{lexeme: 2amis, base: true}, {lexeme: sg}]}, {surface: من, lexeme: men}, {surface: السوق,
+          lexemes: [{lexeme: el, surface: ال}, {lexeme: sou2, surface: سوق, base: true}, {lexeme: sg}]}]
+      reverse: اشتريت قميص من السوق
+    apc-Latn/arabizi:
+      text: eshtarit 2amis men el sou2.
+      tokens: [{surface: eshtarit, lexemes: [{lexeme: eshtara, base: true}, {lexeme: perf-1sg}]}, {surface: 2amis, lexemes: [{lexeme: 2amis, base: true}, {lexeme: sg}]}, {surface: men, lexeme: men}, {surface: el,
+          lexeme: el}, {surface: sou2, lexemes: [{lexeme: sou2, base: true}, {lexeme: sg}]}]
+      reverse: eshtarit 2amis men el sou2
+  translations:
+    en: |-
+      I bought a shirt at the market.
+      I bought a shirt from the market.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv06.22
+  node: apc.cv06.market
+  forms:
+    apc-Arab/standard:
+      text: شو اشترت نور؟
+      tokens: [{surface: شو, lexeme: shu}, {surface: اشترت, lexemes: [{lexeme: eshtara, base: true}, {lexeme: perf-3fs}]}, {surface: نور, lexeme: nour}]
+      reverse: شو اشترت نور
+    apc-Latn/arabizi:
+      text: shu eshtaret Nour?
+      tokens: [{surface: shu, lexeme: shu}, {surface: eshtaret, lexemes: [{lexeme: eshtara, base: true}, {lexeme: perf-3fs}]}, {surface: Nour, lexeme: nour}]
+      reverse: shu eshtaret Nour
+  translations:
+    en: What did Nour buy?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv06.23
+  node: apc.cv06.market
+  forms:
+    apc-Arab/standard:
+      text: منروح عالسوق نهار السبت.
+      tokens: [{surface: منروح, lexemes: [{lexeme: ind}, {lexeme: impf-1pl}, {lexeme: ra7, base: true}]}, {surface: عالسوق, lexemes: [{lexeme: 3a, surface: ع}, {lexeme: el, surface: ال}, {lexeme: sou2,
+              surface: سوق, base: true}, {lexeme: sg}]}, {surface: نهار, lexemes: [{lexeme: nhar, base: true}, {lexeme: sg}]}, {surface: السبت, lexemes: [{lexeme: el, surface: ال}, {lexeme: sabt, surface: سبت,
+              base: true}, {lexeme: sg}]}]
+      reverse: منروح عالسوق نهار السبت
+    apc-Latn/arabizi:
+      text: mnru7 3al sou2 nhar el sabt.
+      tokens: [{surface: mnru7, lexemes: [{lexeme: ind}, {lexeme: impf-1pl}, {lexeme: ra7, base: true}]}, {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a, base: true}, {lexeme: el, surface: l}]}, {surface: sou2,
+          lexemes: [{lexeme: sou2, base: true}, {lexeme: sg}]}, {surface: nhar, lexemes: [{lexeme: nhar, base: true}, {lexeme: sg}]}, {surface: el, lexeme: el}, {surface: sabt, lexemes: [{lexeme: sabt,
+              base: true}, {lexeme: sg}]}]
+      reverse: mnru7 3al sou2 nhar el sabt
+  translations:
+    en: |-
+      We go to the market on Saturday.
+      We're going to the market on Saturday.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv06.24
+  node: apc.cv06.market
+  forms:
+    apc-Arab/standard:
+      text: الحساب، لو سمحت.
+      tokens: [{surface: الحساب, lexemes: [{lexeme: el, surface: ال}, {lexeme: 7sab, surface: حساب, base: true}, {lexeme: sg}]}, {surface: لو, lexeme: law-sama7t}, {surface: سمحت, lexeme: law-sama7t}]
+      reverse: الحساب لو سمحت
+    apc-Latn/arabizi:
+      text: el 7sab, law sama7t.
+      tokens: [{surface: el, lexeme: el}, {surface: 7sab, lexemes: [{lexeme: 7sab, base: true}, {lexeme: sg}]}, {surface: law, lexeme: law-sama7t}, {surface: sama7t, lexeme: law-sama7t}]
+      reverse: el 7sab law sama7t
+  translations:
+    en: |-
+      The bill, please.
+      The check, please.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv06.25
+  node: apc.cv06.market
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: عمول معروف، قدّيش هيدا؟
+      tokens: [{surface: عمول, lexeme: 3mol-ma3rouf}, {surface: معروف, lexeme: 3mol-ma3rouf}, {surface: قدّيش, lexeme: 2addesh}, {surface: هيدا, lexeme: hayda}]
+      reverse: عمول معروف قدّيش هيدا
+    apc-Latn/arabizi:
+      text: 3mol ma3rouf, 2addesh hayda?
+      tokens: [{surface: 3mol, lexeme: 3mol-ma3rouf}, {surface: ma3rouf, lexeme: 3mol-ma3rouf}, {surface: 2addesh, lexeme: 2addesh}, {surface: hayda, lexeme: hayda}]
+      reverse: 3mol ma3rouf 2addesh hayda
+  translations:
+    en: |-
+      Please, how much is this?
+      Excuse me, how much is this?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+stories:
+- id: apc.story.cv06
+  node: apc.cv06.story
+  title:
+    en: A new shirt
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+  characters:
+  - id: rami
+    speaker: m
+    name:
+      apc-Arab/standard: رامي
+      apc-Latn/arabizi: Rami
+  - id: nour
+    speaker: f
+    name:
+      apc-Arab/standard: نور
+      apc-Latn/arabizi: Nour
+  steps:
+  - line:
+      speaker: rami
+      forms:
+        apc-Arab/standard:
+          text: نور، بدّي قميص جديد.
+          tokens: [{surface: نور, lexeme: nour}, {surface: بدّي, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: قميص, lexemes: [{lexeme: 2amis, base: true},
+                {lexeme: sg}]}, {surface: جديد, lexemes: [{lexeme: jdid, base: true}, {lexeme: ms}]}]
+        apc-Latn/arabizi:
+          text: Nour, baddi 2amis jdid.
+          tokens: [{surface: Nour, lexeme: nour}, {surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: 2amis, lexemes: [{lexeme: 2amis, base: true},
+                {lexeme: sg}]}, {surface: jdid, lexemes: [{lexeme: jdid, base: true}, {lexeme: ms}]}]
+      translations:
+        en: Nour, I want a new shirt.
+  - line:
+      speaker: nour
+      forms:
+        apc-Arab/standard:
+          text: شو لون؟ أبيض؟
+          tokens: [{surface: شو, lexeme: shu}, {surface: لون, lexemes: [{lexeme: lon, base: true}, {lexeme: sg}]}, {surface: أبيض, lexemes: [{lexeme: abyad, base: true}, {lexeme: ms}]}]
+        apc-Latn/arabizi:
+          text: shu lon? abyad?
+          tokens: [{surface: shu, lexeme: shu}, {surface: lon, lexemes: [{lexeme: lon, base: true}, {lexeme: sg}]}, {surface: abyad, lexemes: [{lexeme: abyad, base: true}, {lexeme: ms}]}]
+      translations:
+        en: What colour? White?
+  - line:
+      speaker: rami
+      forms:
+        apc-Arab/standard:
+          text: لأ، بحبّ الأزرق أكتر.
+          tokens: [{surface: لأ, lexeme: la2}, {surface: بحبّ, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: 7abb, base: true}]}, {surface: الأزرق, lexemes: [{lexeme: el, surface: ال}, {lexeme: azra2,
+                  surface: أزرق, base: true}, {lexeme: ms}]}, {surface: أكتر, lexeme: aktar}]
+        apc-Latn/arabizi:
+          text: la2, b7ebb el azra2 aktar.
+          tokens: [{surface: la2, lexeme: la2}, {surface: b7ebb, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: 7abb, base: true}]}, {surface: el, lexeme: el}, {surface: azra2, lexemes: [{lexeme: azra2,
+                  base: true}, {lexeme: ms}]}, {surface: aktar, lexeme: aktar}]
+      translations:
+        en: No, I like blue more.
+  - choose:
+      prompt:
+        en: What colour does Rami want?
+      options:
+      - en: Blue
+      - en: White
+      - en: Black
+      answer: 0
+  - line:
+      speaker: nour
+      forms:
+        apc-Arab/standard:
+          text: شوفي هيدا! قدّيش حقّه؟
+          tokens: [{surface: شوفي, lexemes: [{lexeme: shef, base: true}, {lexeme: imp}, {lexeme: fs.verb}]}, {surface: هيدا, lexeme: hayda}, {surface: قدّيش, lexeme: 2addesh}, {surface: حقّه, lexemes: [
+                {lexeme: 7a22, surface: حقّ, base: true}, {lexeme: poss-3ms, surface: ه}, {lexeme: sg}]}]
+        apc-Latn/arabizi:
+          text: shufi hayda! 2addesh 7a22o?
+          tokens: [{surface: shufi, lexemes: [{lexeme: shef, base: true}, {lexeme: imp}, {lexeme: fs.verb}]}, {surface: hayda, lexeme: hayda}, {surface: 2addesh, lexeme: 2addesh}, {surface: 7a22o, lexemes: [
+                {lexeme: 7a22, surface: 7a22o, base: true}, {lexeme: poss-3ms, surface: ''}, {lexeme: sg}]}]
+      translations:
+        en: Look at this one! How much is it?
+  - line:
+      speaker: rami
+      forms:
+        apc-Arab/standard:
+          text: سبعين دولار. غالي كتير!
+          tokens: [{surface: سبعين, lexeme: sab3in}, {surface: دولار, lexemes: [{lexeme: dollar, base: true}, {lexeme: sg}]}, {surface: غالي, lexemes: [{lexeme: ghali, base: true}, {lexeme: ms}]}, {surface: كتير,
+              lexeme: ktir}]
+        apc-Latn/arabizi:
+          text: sab3in dollar. ghali ktir!
+          tokens: [{surface: sab3in, lexeme: sab3in}, {surface: dollar, lexemes: [{lexeme: dollar, base: true}, {lexeme: sg}]}, {surface: ghali, lexemes: [{lexeme: ghali, base: true}, {lexeme: ms}]}, {
+              surface: ktir, lexeme: ktir}]
+      translations:
+        en: Seventy dollars. It's very expensive!
+  - line:
+      speaker: nour
+      forms:
+        apc-Arab/standard:
+          text: وهيدا؟ هيدا أرخص.
+          tokens: [{surface: وهيدا, lexemes: [{lexeme: w, surface: و}, {lexeme: hayda, surface: هيدا, base: true}]}, {surface: هيدا, lexeme: hayda}, {surface: أرخص, lexemes: [{lexeme: arkhas, base: true},
+                {lexeme: ms}]}]
+        apc-Latn/arabizi:
+          text: w hayda? hayda arkhas.
+          tokens: [{surface: w, lexeme: w}, {surface: hayda, lexeme: hayda}, {surface: hayda, lexeme: hayda}, {surface: arkhas, lexemes: [{lexeme: arkhas, base: true}, {lexeme: ms}]}]
+      translations:
+        en: And this one? This one is cheaper.
+  - line:
+      speaker: rami
+      forms:
+        apc-Arab/standard:
+          text: إيه، هيدا حلو.
+          tokens: [{surface: إيه, lexeme: eh}, {surface: هيدا, lexeme: hayda}, {surface: حلو, lexemes: [{lexeme: 7elo, base: true}, {lexeme: ms}]}]
+        apc-Latn/arabizi:
+          text: eh, hayda 7elo.
+          tokens: [{surface: eh, lexeme: eh}, {surface: hayda, lexeme: hayda}, {surface: 7elo, lexemes: [{lexeme: 7elo, base: true}, {lexeme: ms}]}]
+      translations:
+        en: Yes, this one is nice.
+  - line:
+      speaker: nour
+      forms:
+        apc-Arab/standard:
+          text: فيك تجرّبه هونيك.
+          tokens: [{surface: فيك, lexemes: [{lexeme: fi.can, surface: في, base: true}, {lexeme: poss-2ms, surface: ك}]}, {surface: تجرّبه, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: jarrab, surface: تجرّب,
+                  base: true}, {lexeme: ms.verb}, {lexeme: obj-3ms, surface: ه}]}, {surface: هونيك, lexeme: honik}]
+        apc-Latn/arabizi:
+          text: fik tjarrbo honik.
+          tokens: [{surface: fik, lexemes: [{lexeme: fi.can, surface: fi, base: true}, {lexeme: poss-2ms, surface: k}]}, {surface: tjarrbo, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: jarrab, surface: tjarrbo,
+                  base: true}, {lexeme: ms.verb}, {lexeme: obj-3ms, surface: ''}]}, {surface: honik, lexeme: honik}]
+      translations:
+        en: You can try it on over there.
+  - choose:
+      prompt:
+        en: Which shirt does Rami try on?
+      options:
+      - en: The cheaper one
+      - en: The seventy-dollar one
+      - en: A white one
+      answer: 0
