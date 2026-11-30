@@ -1,0 +1,423 @@
+# apc's closed-first track (ADR 0162), unit 9: the object endings on a verb (-ni, -ak, -ik, -o, -a, -na, -kon, -on)
+# and the dative -l- endings (-li, -lak, -lo, -la, -lon: to me, for him …) (Kline p. 42-43, 113).
+# Not here (the rules do not give them yet): an object after the plural's -o (katabouha) or the woman's -i (shiliya).
+# Written by the track's generator (reference library: nabu/notes/apc/closed); drafted by an LLM, every sentence REVIEW.
+id: cf09
+title:
+  en: Him, her, to me
+cefr: A1
+nodes:
+- id: apc.cf09.it
+  kind: lesson
+  introduces:
+  - lexeme:obj-3ms
+  - lexeme:obj-3fs
+  - lexeme:obj-3pl
+- id: apc.cf09.me-you
+  kind: lesson
+  introduces:
+  - lexeme:obj-1sg
+  - lexeme:obj-2ms
+  - lexeme:obj-2fs
+  - lexeme:obj-1pl
+  - lexeme:obj-2pl
+- id: apc.cf09.command
+  kind: lesson
+  introduces: []
+- id: apc.cf09.to-me
+  kind: lesson
+  introduces:
+  - lexeme:la-1sg
+  - lexeme:la-3ms
+  - lexeme:la-2ms
+  - lexeme:bukra
+  - lexeme:la-3fs
+  - lexeme:la-3pl
+sentences:
+- id: s.cf09.1
+  node: apc.cf09.it
+  forms:
+    apc-Arab/standard:
+      text: كتبته.
+      tokens: [{surface: كتبته, lexemes: [{lexeme: katab, surface: كتبت, base: true}, {lexeme: perf-1sg}, {lexeme: obj-3ms, surface: ه}]}]
+      reverse: كتبته
+    apc-Latn/arabizi:
+      text: katabto.
+      tokens: [{surface: katabto, lexemes: [{lexeme: katab, surface: katabto, base: true}, {lexeme: perf-1sg}, {lexeme: obj-3ms, surface: ''}]}]
+      reverse: katabto
+  translations:
+    en: I wrote it.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf09.2
+  node: apc.cf09.it
+  forms:
+    apc-Arab/standard:
+      text: العلبة؟ شلتها.
+      tokens: [{surface: العلبة, lexemes: [{lexeme: el, surface: ال}, {lexeme: 3elbe, surface: علبة, base: true}, {lexeme: sg}]}, {surface: شلتها, lexemes: [{lexeme: shal, surface: شلت, base: true}, {lexeme: perf-1sg},
+            {lexeme: obj-3fs, surface: ها}]}]
+      reverse: العلبة شلتها
+    apc-Latn/arabizi:
+      text: el 3elbe? shelta.
+      tokens: [{surface: el, lexeme: el}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}, {surface: shelta, lexemes: [{lexeme: shal, surface: shelt, base: true}, {lexeme: perf-1sg},
+            {lexeme: obj-3fs, surface: a}]}]
+      reverse: el 3elbe shelta
+  translations:
+    en: |-
+      The box? I took it away.
+      The box? I carried it.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf09.3
+  node: apc.cf09.it
+  forms:
+    apc-Arab/standard:
+      text: الدفاتر؟ برتّبهن.
+      tokens: [{surface: الدفاتر, lexemes: [{lexeme: el, surface: ال}, {lexeme: dafter, surface: دفاتر, base: true}, {lexeme: pl.noun}]}, {surface: برتّبهن, lexemes: [{lexeme: ind}, {lexeme: impf-1sg},
+            {lexeme: rattab, surface: برتّب, base: true}, {lexeme: obj-3pl, surface: هن}]}]
+      reverse: الدفاتر برتّبهن
+    apc-Latn/arabizi:
+      text: el dafeter? brattbon.
+      tokens: [{surface: el, lexeme: el}, {surface: dafeter, lexemes: [{lexeme: dafter, base: true}, {lexeme: pl.noun}]}, {surface: brattbon, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: rattab,
+              surface: brattbo, base: true}, {lexeme: obj-3pl, surface: n}]}]
+      reverse: el dafeter brattbon
+  translations:
+    en: |-
+      The notebooks? I tidy them.
+      The notebooks? I'll tidy them.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf09.4
+  node: apc.cf09.it
+  forms:
+    apc-Arab/standard:
+      text: المفتاح؟ بشيله.
+      tokens: [{surface: المفتاح, lexemes: [{lexeme: el, surface: ال}, {lexeme: mefte7, surface: مفتاح, base: true}, {lexeme: sg}]}, {surface: بشيله, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: shal,
+              surface: بشيل, base: true}, {lexeme: obj-3ms, surface: ه}]}]
+      reverse: المفتاح بشيله
+    apc-Latn/arabizi:
+      text: el mefte7? bshilo.
+      tokens: [{surface: el, lexeme: el}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}, {surface: bshilo, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: shal, surface: bshilo,
+              base: true}, {lexeme: obj-3ms, surface: ''}]}]
+      reverse: el mefte7 bshilo
+  translations:
+    en: |-
+      The key? I'll take it.
+      The key? I take it.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf09.5
+  node: apc.cf09.it
+  forms:
+    apc-Arab/standard:
+      text: كتبتهن بالدفتر.
+      tokens: [{surface: كتبتهن, lexemes: [{lexeme: katab, surface: كتبت, base: true}, {lexeme: perf-1sg}, {lexeme: obj-3pl, surface: هن}]}, {surface: بالدفتر, lexemes: [{lexeme: b, surface: ب}, {lexeme: el,
+              surface: ال}, {lexeme: dafter, surface: دفتر, base: true}, {lexeme: sg}]}]
+      reverse: كتبتهن بالدفتر
+    apc-Latn/arabizi:
+      text: katabton bel daftar.
+      tokens: [{surface: katabton, lexemes: [{lexeme: katab, surface: katabto, base: true}, {lexeme: perf-1sg}, {lexeme: obj-3pl, surface: n}]}, {surface: bel, lexemes: [{lexeme: b, surface: b, base: true},
+            {lexeme: el, surface: el}]}, {surface: daftar, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}]
+      reverse: katabton bel daftar
+  translations:
+    en: I wrote them in the notebook.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf09.6
+  node: apc.cf09.me-you
+  forms:
+    apc-Arab/standard:
+      text: رامي شالني.
+      tokens: [{surface: رامي, lexeme: rami}, {surface: شالني, lexemes: [{lexeme: shal, surface: شال, base: true}, {lexeme: perf-3ms}, {lexeme: obj-1sg, surface: ني}]}]
+      reverse: رامي شالني
+    apc-Latn/arabizi:
+      text: Rami shalni.
+      tokens: [{surface: Rami, lexeme: rami}, {surface: shalni, lexemes: [{lexeme: shal, surface: shal, base: true}, {lexeme: perf-3ms}, {lexeme: obj-1sg, surface: ni}]}]
+      reverse: Rami shalni
+  translations:
+    en: |-
+      Rami carried me.
+      Rami picked me up.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf09.7
+  node: apc.cf09.me-you
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: نور بتشدّك.
+      tokens: [{surface: نور, lexeme: nour}, {surface: بتشدّك, lexemes: [{lexeme: ind}, {lexeme: impf-3fs}, {lexeme: shadd, surface: بتشدّ, base: true}, {lexeme: obj-2ms, surface: ك}], vocalized: بْتْشِدَّك}]
+      reverse: نور بتشدّك
+    apc-Latn/arabizi:
+      text: Nour btsheddak.
+      tokens: [{surface: Nour, lexeme: nour}, {surface: btsheddak, lexemes: [{lexeme: ind}, {lexeme: impf-3fs}, {lexeme: shadd, surface: btshedda, base: true}, {lexeme: obj-2ms, surface: k}]}]
+      reverse: Nour btsheddak
+  translations:
+    en: |-
+      Nour is pulling you.
+      Nour pulls you.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf09.8
+  node: apc.cf09.me-you
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: نور بتشدّك.
+      tokens: [{surface: نور, lexeme: nour}, {surface: بتشدّك, lexemes: [{lexeme: ind}, {lexeme: impf-3fs}, {lexeme: shadd, surface: بتشدّ, base: true}, {lexeme: obj-2fs, surface: ك}], vocalized: بْتْشِدِّك}]
+      reverse: نور بتشدّك
+    apc-Latn/arabizi:
+      text: Nour btsheddek.
+      tokens: [{surface: Nour, lexeme: nour}, {surface: btsheddek, lexemes: [{lexeme: ind}, {lexeme: impf-3fs}, {lexeme: shadd, surface: btshedde, base: true}, {lexeme: obj-2fs, surface: k}]}]
+      reverse: Nour btsheddek
+  translations:
+    en: |-
+      Nour is pulling you.
+      Nour pulls you.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf09.9
+  node: apc.cf09.me-you
+  forms:
+    apc-Arab/standard:
+      text: هوّ بيشيلنا.
+      tokens: [{surface: هوّ, lexeme: huwwe}, {surface: بيشيلنا, lexemes: [{lexeme: ind}, {lexeme: impf-3}, {lexeme: shal, surface: بيشيل, base: true}, {lexeme: ms.verb}, {lexeme: obj-1pl, surface: نا}]}]
+      reverse: هوّ بيشيلنا
+    apc-Latn/arabizi:
+      text: huwwe byshilna.
+      tokens: [{surface: huwwe, lexeme: huwwe}, {surface: byshilna, lexemes: [{lexeme: ind}, {lexeme: impf-3}, {lexeme: shal, surface: byshil, base: true}, {lexeme: ms.verb}, {lexeme: obj-1pl, surface: na}]}]
+      reverse: huwwe byshilna
+  translations:
+    en: |-
+      He carries us.
+      He's carrying us.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf09.10
+  node: apc.cf09.me-you
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    apc-Arab/standard:
+      text: شلتكن.
+      tokens: [{surface: شلتكن, lexemes: [{lexeme: shal, surface: شلت, base: true}, {lexeme: perf-1sg}, {lexeme: obj-2pl, surface: كن}]}]
+      reverse: شلتكن
+    apc-Latn/arabizi:
+      text: sheletkon.
+      tokens: [{surface: sheletkon, lexemes: [{lexeme: shal, surface: shelet, base: true}, {lexeme: perf-1sg}, {lexeme: obj-2pl, surface: kon}]}]
+      reverse: sheletkon
+  translations:
+    en: I carried you.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf09.11
+  node: apc.cf09.command
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: العلبة؟ شيلها!
+      tokens: [{surface: العلبة, lexemes: [{lexeme: el, surface: ال}, {lexeme: 3elbe, surface: علبة, base: true}, {lexeme: sg}]}, {surface: شيلها, lexemes: [{lexeme: shal, surface: شيل, base: true}, {lexeme: imp},
+            {lexeme: ms.verb}, {lexeme: obj-3fs, surface: ها}]}]
+      reverse: العلبة شيلها
+    apc-Latn/arabizi:
+      text: el 3elbe? shila!
+      tokens: [{surface: el, lexeme: el}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}, {surface: shila, lexemes: [{lexeme: shal, surface: shil, base: true}, {lexeme: imp}, {lexeme: ms.verb},
+            {lexeme: obj-3fs, surface: a}]}]
+      reverse: el 3elbe shila
+  translations:
+    en: |-
+      The box? Take it away!
+      The box? Carry it!
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf09.12
+  node: apc.cf09.command
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: شيله!
+      tokens: [{surface: شيله, lexemes: [{lexeme: shal, surface: شيل, base: true}, {lexeme: imp}, {lexeme: ms.verb}, {lexeme: obj-3ms, surface: ه}]}]
+      reverse: شيله
+    apc-Latn/arabizi:
+      text: shilo!
+      tokens: [{surface: shilo, lexemes: [{lexeme: shal, surface: shilo, base: true}, {lexeme: imp}, {lexeme: ms.verb}, {lexeme: obj-3ms, surface: ''}]}]
+      reverse: shilo
+  translations:
+    en: |-
+      Take it away!
+      Carry it!
+      Take him away!
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf09.13
+  node: apc.cf09.command
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: رتّبهن!
+      tokens: [{surface: رتّبهن, lexemes: [{lexeme: rattab, surface: رتّب, base: true}, {lexeme: imp}, {lexeme: ms.verb}, {lexeme: obj-3pl, surface: هن}]}]
+      reverse: رتّبهن
+    apc-Latn/arabizi:
+      text: rattbon!
+      tokens: [{surface: rattbon, lexemes: [{lexeme: rattab, surface: rattbo, base: true}, {lexeme: imp}, {lexeme: ms.verb}, {lexeme: obj-3pl, surface: n}]}]
+      reverse: rattbon
+  translations:
+    en: |-
+      Tidy them!
+      Put them in order!
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf09.14
+  node: apc.cf09.command
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: ما تشدّني!
+      tokens: [{surface: ما, lexeme: ma}, {surface: تشدّني, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: shadd, surface: تشدّ, base: true}, {lexeme: ms.verb}, {lexeme: obj-1sg, surface: ني}]}]
+      reverse: ما تشدّني
+    apc-Latn/arabizi:
+      text: ma tsheddni!
+      tokens: [{surface: ma, lexeme: ma}, {surface: tsheddni, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: shadd, surface: tshedd, base: true}, {lexeme: ms.verb}, {lexeme: obj-1sg, surface: ni}]}]
+      reverse: ma tsheddni
+  translations:
+    en: Don't pull me!
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf09.15
+  node: apc.cf09.to-me
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: بتكتبلي؟
+      tokens: [{surface: بتكتبلي, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: katab, surface: بتكتب, base: true}, {lexeme: ms.verb}, {lexeme: la-1sg, surface: لي}]}]
+      reverse: بتكتبلي
+    apc-Latn/arabizi:
+      text: btektobli?
+      tokens: [{surface: btektobli, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: katab, surface: btektob, base: true}, {lexeme: ms.verb}, {lexeme: la-1sg, surface: li}]}]
+      reverse: btektobli
+  translations:
+    en: |-
+      Will you write to me?
+      Do you write to me?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf09.16
+  node: apc.cf09.to-me
+  forms:
+    apc-Arab/standard:
+      text: نور كتبتله.
+      tokens: [{surface: نور, lexeme: nour}, {surface: كتبتله, lexemes: [{lexeme: katab, surface: كتبت, base: true}, {lexeme: perf-3fs}, {lexeme: la-3ms, surface: له}]}]
+      reverse: نور كتبتله
+    apc-Latn/arabizi:
+      text: Nour katbetlo.
+      tokens: [{surface: Nour, lexeme: nour}, {surface: katbetlo, lexemes: [{lexeme: katab, surface: katbet, base: true}, {lexeme: perf-3fs}, {lexeme: la-3ms, surface: lo}]}]
+      reverse: Nour katbetlo
+  translations:
+    en: |-
+      Nour wrote to him.
+      Nour wrote him a letter.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf09.17
+  node: apc.cf09.to-me
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: كتبلي!
+      tokens: [{surface: كتبلي, lexemes: [{lexeme: katab, surface: كتب, base: true}, {lexeme: imp}, {lexeme: ms.verb}, {lexeme: la-1sg, surface: لي}]}]
+      reverse: كتبلي
+    apc-Latn/arabizi:
+      text: ktobli!
+      tokens: [{surface: ktobli, lexemes: [{lexeme: katab, surface: ktob, base: true}, {lexeme: imp}, {lexeme: ms.verb}, {lexeme: la-1sg, surface: li}]}]
+      reverse: ktobli
+  translations:
+    en: Write to me!
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf09.18
+  node: apc.cf09.to-me
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: بكتبلك بكرا.
+      tokens: [{surface: بكتبلك, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: katab, surface: بكتب, base: true}, {lexeme: la-2ms, surface: لك}]}, {surface: بكرا, lexeme: bukra}]
+      reverse: بكتبلك بكرا
+    apc-Latn/arabizi:
+      text: bektoblak bukra.
+      tokens: [{surface: bektoblak, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: katab, surface: bektob, base: true}, {lexeme: la-2ms, surface: lak}]}, {surface: bukra, lexeme: bukra}]
+      reverse: bektoblak bukra
+  translations:
+    en: I'll write to you tomorrow.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf09.19
+  node: apc.cf09.to-me
+  forms:
+    apc-Arab/standard:
+      text: كتبنالها.
+      tokens: [{surface: كتبنالها, lexemes: [{lexeme: katab, surface: كتبنا, base: true}, {lexeme: perf-1pl}, {lexeme: la-3fs, surface: لها}]}]
+      reverse: كتبنالها
+    apc-Latn/arabizi:
+      text: katabnala.
+      tokens: [{surface: katabnala, lexemes: [{lexeme: katab, surface: katabna, base: true}, {lexeme: perf-1pl}, {lexeme: la-3fs, surface: la}]}]
+      reverse: katabnala
+  translations:
+    en: We wrote to her.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf09.20
+  node: apc.cf09.to-me
+  forms:
+    apc-Arab/standard:
+      text: بكتبلهن.
+      tokens: [{surface: بكتبلهن, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: katab, surface: بكتب, base: true}, {lexeme: la-3pl, surface: لهن}]}]
+      reverse: بكتبلهن
+    apc-Latn/arabizi:
+      text: bektoblon.
+      tokens: [{surface: bektoblon, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: katab, surface: bektob, base: true}, {lexeme: la-3pl, surface: lon}]}]
+      reverse: bektoblon
+  translations:
+    en: |-
+      I'll write to them.
+      I write to them.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
