@@ -1,0 +1,464 @@
+# chg's closed-first track (ADR 0162), unit 4: the present-future (-a/-ä, -y after a vowel) with its person endings
+# (-män, -sän, -siz, -miz, -sizlär; -dur, -durlar for he, she, it and they), its negative -ma-, -mu with each person,
+# ammā and häm, qačan and nečük. Four verbs for their shapes: ač- (back), kät- (front), kül- (rounded), yu- (a vowel)
+# (Schluessel 5.2-5.7, p. 27-31).
+# Written by the track's generator (reference library: nabu/notes/chg/closed); drafted by an LLM, every sentence REVIEW.
+id: cf04
+title:
+  en: I go, she laughs
+cefr: A1
+nodes:
+- id: chg.cf04.i-you
+  kind: lesson
+  introduces:
+  - lexeme:kat
+  - lexeme:imp.sg
+  - lexeme:pres
+  - lexeme:p1s
+  - lexeme:p2s
+  - lexeme:kul
+  - lexeme:p2
+  - lexeme:ach
+- id: chg.cf04.he-they
+  kind: lesson
+  introduces:
+  - lexeme:p3.dur
+  - lexeme:p3pl
+  - lexeme:yu
+  - lexeme:p1p
+  - lexeme:p2pl
+- id: chg.cf04.not
+  kind: lesson
+  introduces:
+  - lexeme:neg
+- id: chg.cf04.do-you
+  kind: lesson
+  introduces:
+  - lexeme:qachan
+- id: chg.cf04.but-also
+  kind: lesson
+  introduces:
+  - lexeme:amma
+  - lexeme:ham
+  - lexeme:nechuk
+sentences:
+- id: s.cf04.1
+  node: chg.cf04.i-you
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    chg-Arab/standard:
+      text: کت!
+      tokens: [{surface: کت, lexemes: [{lexeme: kat, base: true}, {lexeme: imp.sg}], readings: {schluessel: kät}}]
+      reverse: کت
+  translations:
+    en: |-
+      Leave!
+      Go away!
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf04.2
+  node: chg.cf04.i-you
+  forms:
+    chg-Arab/standard:
+      text: من کتامن.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: کتامن, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: pres, surface: ا},
+            {lexeme: p1s, surface: من}], readings: {schluessel: kätämän}}]
+      reverse: من کتامن
+  translations:
+    en: |-
+      I am leaving.
+      I leave.
+      I will leave.
+      I'm going away.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf04.3
+  node: chg.cf04.i-you
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    chg-Arab/standard:
+      text: سن کتاسن.
+      tokens: [{surface: سن, lexemes: [{lexeme: san, base: true}, {lexeme: nom}], readings: {schluessel: sän}}, {surface: کتاسن, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: pres, surface: ا},
+            {lexeme: p2s, surface: سن}], readings: {schluessel: kätäsän}}]
+      reverse: سن کتاسن
+  translations:
+    en: |-
+      You are leaving.
+      You leave.
+      You will leave.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf04.4
+  node: chg.cf04.i-you
+  forms:
+    chg-Arab/standard:
+      text: سیز کولاسیز.
+      tokens: [{surface: سیز, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}], readings: {schluessel: siz}}, {surface: کولاسیز, lexemes: [{lexeme: kul, surface: کول, base: true}, {lexeme: pres, surface: ا},
+            {lexeme: p2, surface: سیز}], readings: {schluessel: küläsiz}}]
+      reverse: سیز کولاسیز
+  translations:
+    en: |-
+      You laugh.
+      You are laughing.
+      You will laugh.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf04.5
+  node: chg.cf04.i-you
+  forms:
+    chg-Arab/standard:
+      text: من کولامن.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: کولامن, lexemes: [{lexeme: kul, surface: کول, base: true}, {lexeme: pres, surface: ا},
+            {lexeme: p1s, surface: من}], readings: {schluessel: külämän}}]
+      reverse: من کولامن
+  translations:
+    en: |-
+      I laugh.
+      I am laughing.
+      I'll laugh.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf04.6
+  node: chg.cf04.i-you
+  forms:
+    chg-Arab/standard:
+      text: من اچامن.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: اچامن, lexemes: [{lexeme: ach, surface: اچ, base: true}, {lexeme: pres, surface: ا},
+            {lexeme: p1s, surface: من}], readings: {schluessel: ačamän}}]
+      reverse: من اچامن
+  translations:
+    en: |-
+      I open (it).
+      I will open it.
+      I'm opening it.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf04.7
+  node: chg.cf04.he-they
+  forms:
+    chg-Arab/standard:
+      text: اینی کتادور.
+      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: کتادور, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: pres, surface: ا},
+            {lexeme: p3.dur, surface: دور}], readings: {schluessel: kätädur}}]
+      reverse: اینی کتادور
+  translations:
+    en: |-
+      The younger brother leaves.
+      The younger brother is leaving.
+      The younger brother will leave.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf04.8
+  node: chg.cf04.he-they
+  forms:
+    chg-Arab/standard:
+      text: سنکل کولادور.
+      tokens: [{surface: سنکل, lexemes: [{lexeme: singil, base: true}, {lexeme: nom}], readings: {schluessel: siŋil}}, {surface: کولادور, lexemes: [{lexeme: kul, surface: کول, base: true}, {lexeme: pres,
+              surface: ا}, {lexeme: p3.dur, surface: دور}], readings: {schluessel: külädur}}]
+      reverse: سنکل کولادور
+  translations:
+    en: |-
+      The younger sister laughs.
+      The younger sister is laughing.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf04.9
+  node: chg.cf04.he-they
+  forms:
+    chg-Arab/standard:
+      text: اولار کتادورلار.
+      tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: کتادورلار, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: pres,
+              surface: ا}, {lexeme: p3.dur, surface: دور}, {lexeme: p3pl, surface: لار}], readings: {schluessel: kätädurlar}}]
+      reverse: اولار کتادورلار
+  translations:
+    en: |-
+      They leave.
+      They are leaving.
+      They will leave.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf04.10
+  node: chg.cf04.he-they
+  forms:
+    chg-Arab/standard:
+      text: بیز یویمیز.
+      tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: یویمیز, lexemes: [{lexeme: yu, surface: یو, base: true}, {lexeme: pres, surface: ی},
+            {lexeme: p1p, surface: میز}], readings: {schluessel: yuymiz}}]
+      reverse: بیز یویمیز
+  translations:
+    en: |-
+      We wash.
+      We will wash.
+      We're washing.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf04.11
+  node: chg.cf04.he-they
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    chg-Arab/standard:
+      text: سیزلار کولاسیزلار.
+      tokens: [{surface: سیزلار, lexemes: [{lexeme: sizlar, base: true}, {lexeme: nom}], readings: {schluessel: sizlär}}, {surface: کولاسیزلار, lexemes: [{lexeme: kul, surface: کول, base: true}, {lexeme: pres,
+              surface: ا}, {lexeme: p2pl, surface: سیزلار}], readings: {schluessel: küläsizlär}}]
+      reverse: سیزلار کولاسیزلار
+  translations:
+    en: |-
+      You laugh.
+      You are laughing.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf04.12
+  node: chg.cf04.not
+  forms:
+    chg-Arab/standard:
+      text: من کتمایمن.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: کتمایمن, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: neg, surface: ما},
+            {lexeme: pres, surface: ی}, {lexeme: p1s, surface: من}], readings: {schluessel: kätmäymän}}]
+      reverse: من کتمایمن
+  translations:
+    en: |-
+      I am not leaving.
+      I won't leave.
+      I don't leave.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf04.13
+  node: chg.cf04.not
+  forms:
+    chg-Arab/standard:
+      text: اول کولمایدور.
+      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: کولمایدور, lexemes: [{lexeme: kul, surface: کول, base: true}, {lexeme: neg, surface: ما},
+            {lexeme: pres, surface: ی}, {lexeme: p3.dur, surface: دور}], readings: {schluessel: külmäydur}}]
+      reverse: اول کولمایدور
+  translations:
+    en: |-
+      He doesn't laugh.
+      She isn't laughing.
+      He won't laugh.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf04.14
+  node: chg.cf04.not
+  forms:
+    chg-Arab/standard:
+      text: بیز اچمایمیز.
+      tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: اچمایمیز, lexemes: [{lexeme: ach, surface: اچ, base: true}, {lexeme: neg, surface: ما},
+            {lexeme: pres, surface: ی}, {lexeme: p1p, surface: میز}], readings: {schluessel: ačmaymiz}}]
+      reverse: بیز اچمایمیز
+  translations:
+    en: |-
+      We don't open it.
+      We won't open it.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf04.15
+  node: chg.cf04.not
+  forms:
+    chg-Arab/standard:
+      text: اولار یومایدورلار.
+      tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: یومایدورلار, lexemes: [{lexeme: yu, surface: یو, base: true}, {lexeme: neg,
+              surface: ما}, {lexeme: pres, surface: ی}, {lexeme: p3.dur, surface: دور}, {lexeme: p3pl, surface: لار}], readings: {schluessel: yumaydurlar}}]
+      reverse: اولار یومایدورلار
+  translations:
+    en: |-
+      They don't wash.
+      They won't wash.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf04.16
+  node: chg.cf04.not
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    chg-Arab/standard:
+      text: سن کتمایسن.
+      tokens: [{surface: سن, lexemes: [{lexeme: san, base: true}, {lexeme: nom}], readings: {schluessel: sän}}, {surface: کتمایسن, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: neg, surface: ما},
+            {lexeme: pres, surface: ی}, {lexeme: p2s, surface: سن}], readings: {schluessel: kätmäysän}}]
+      reverse: سن کتمایسن
+  translations:
+    en: |-
+      You are not leaving.
+      You won't leave.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf04.17
+  node: chg.cf04.do-you
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    chg-Arab/standard:
+      text: سن کتاموسن؟
+      tokens: [{surface: سن, lexemes: [{lexeme: san, base: true}, {lexeme: nom}], readings: {schluessel: sän}}, {surface: کتاموسن, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: pres, surface: ا},
+            {lexeme: q, surface: مو}, {lexeme: p2s, surface: سن}], readings: {schluessel: kätämusän}}]
+      reverse: سن کتاموسن
+  translations:
+    en: |-
+      Are you leaving?
+      Will you leave?
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf04.18
+  node: chg.cf04.do-you
+  forms:
+    chg-Arab/standard:
+      text: من کتامنمو؟
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: کتامنمو, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: pres, surface: ا},
+            {lexeme: p1s, surface: من}, {lexeme: q, surface: مو}], readings: {schluessel: kätämänmu}}]
+      reverse: من کتامنمو
+  translations:
+    en: |-
+      Am I leaving?
+      Shall I leave?
+      Should I go?
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf04.19
+  node: chg.cf04.do-you
+  forms:
+    chg-Arab/standard:
+      text: سیز کولاموسیز؟
+      tokens: [{surface: سیز, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}], readings: {schluessel: siz}}, {surface: کولاموسیز, lexemes: [{lexeme: kul, surface: کول, base: true}, {lexeme: pres, surface: ا},
+            {lexeme: q, surface: مو}, {lexeme: p2, surface: سیز}], readings: {schluessel: külämusiz}}]
+      reverse: سیز کولاموسیز
+  translations:
+    en: |-
+      Do you laugh?
+      Are you laughing?
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf04.20
+  node: chg.cf04.do-you
+  forms:
+    chg-Arab/standard:
+      text: اینی یویدورمو؟
+      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: یویدورمو, lexemes: [{lexeme: yu, surface: یو, base: true}, {lexeme: pres, surface: ی},
+            {lexeme: p3.dur, surface: دور}, {lexeme: q, surface: مو}], readings: {schluessel: yuydurmu}}]
+      reverse: اینی یویدورمو
+  translations:
+    en: |-
+      Does the younger brother wash?
+      Is the younger brother washing?
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf04.21
+  node: chg.cf04.do-you
+  forms:
+    chg-Arab/standard:
+      text: قچان کتاسیز؟
+      tokens: [{surface: قچان, lexeme: qachan, readings: {schluessel: qačan}}, {surface: کتاسیز, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: pres, surface: ا}, {lexeme: p2, surface: سیز}],
+          readings: {schluessel: kätäsiz}}]
+      reverse: قچان کتاسیز
+  translations:
+    en: |-
+      When are you leaving?
+      When will you leave?
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf04.22
+  node: chg.cf04.but-also
+  forms:
+    chg-Arab/standard:
+      text: اینی کولادور، اما سنکل کولمایدور.
+      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: کولادور, lexemes: [{lexeme: kul, surface: کول, base: true}, {lexeme: pres, surface: ا},
+            {lexeme: p3.dur, surface: دور}], readings: {schluessel: külädur}}, {surface: اما, lexeme: amma, readings: {schluessel: ammā}}, {surface: سنکل, lexemes: [{lexeme: singil, base: true}, {lexeme: nom}],
+          readings: {schluessel: siŋil}}, {surface: کولمایدور, lexemes: [{lexeme: kul, surface: کول, base: true}, {lexeme: neg, surface: ما}, {lexeme: pres, surface: ی}, {lexeme: p3.dur, surface: دور}],
+          readings: {schluessel: külmäydur}}]
+      reverse: اینی کولادور اما سنکل کولمایدور
+  translations:
+    en: |-
+      The younger brother laughs, but the younger sister doesn't laugh.
+      The younger brother is laughing, but the younger sister isn't.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf04.23
+  node: chg.cf04.but-also
+  forms:
+    chg-Arab/standard:
+      text: من هم کتامن.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: هم, lexeme: ham, readings: {schluessel: häm}}, {surface: کتامن, lexemes: [{lexeme: kat,
+              surface: کت, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1s, surface: من}], readings: {schluessel: kätämän}}]
+      reverse: من هم کتامن
+  translations:
+    en: |-
+      I am leaving too.
+      I'll leave too.
+      I also leave.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf04.24
+  node: chg.cf04.but-also
+  forms:
+    chg-Arab/standard:
+      text: نیچوک کولاسیز؟
+      tokens: [{surface: نیچوک, lexeme: nechuk, readings: {schluessel: nečük}}, {surface: کولاسیز, lexemes: [{lexeme: kul, surface: کول, base: true}, {lexeme: pres, surface: ا}, {lexeme: p2, surface: سیز}],
+          readings: {schluessel: küläsiz}}]
+      reverse: نیچوک کولاسیز
+  translations:
+    en: |-
+      Why are you laughing?
+      Why do you laugh?
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf04.25
+  node: chg.cf04.but-also
+  forms:
+    chg-Arab/standard:
+      text: اولار قچان کتادورلار؟
+      tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: قچان, lexeme: qachan, readings: {schluessel: qačan}}, {surface: کتادورلار,
+          lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: pres, surface: ا}, {lexeme: p3.dur, surface: دور}, {lexeme: p3pl, surface: لار}], readings: {schluessel: kätädurlar}}]
+      reverse: اولار قچان کتادورلار
+  translations:
+    en: |-
+      When do they leave?
+      When will they leave?
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf04.26
+  node: chg.cf04.but-also
+  forms:
+    chg-Arab/standard:
+      text: "من مونده\u200cمن، اما اول انده\u200cدور."
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: "مونده\u200cمن", lexemes: [{lexeme: bu, surface: مون, base: true}, {lexeme: loc, surface: "ده\u200c"},
+            {lexeme: cop.1s, surface: من}], readings: {schluessel: munda·män}}, {surface: اما, lexeme: amma, readings: {schluessel: ammā}}, {surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}],
+          readings: {schluessel: ul}}, {surface: "انده\u200cدور", lexemes: [{lexeme: ul, surface: ان, base: true}, {lexeme: loc, surface: "ده\u200c"}, {lexeme: dur, surface: دور}], readings: {schluessel: anda·dur}}]
+      reverse: "من مونده\u200cمن اما اول انده\u200cدور"
+  translations:
+    en: |-
+      I am here, but he is there.
+      I'm here but she's there.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
