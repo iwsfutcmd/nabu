@@ -84,11 +84,13 @@ sentences:
       Who's that?
 - id: s.u02.7
   node: es.u02.mami-y-papi
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Ella es tu mami?
       tokens: [{surface: Ella, lexeme: ella, feats: {Gender: Fem, Number: Sing}}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: tu, lexeme: tu, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: mami, lexeme: mami, feats: {Number: Sing}, n: 4}]
-      reverse: (Ella es|Es [ella]) (tu|su) (mami|mamá)
+      reverse: (Ella es|Es [ella]) tu (mami|mamá)
   translations:
     en: |-
       Is she your (mom|mommy|mother|mum|mama)?
@@ -133,11 +135,13 @@ sentences:
       My sister is (called|named) Lili.
 - id: s.u02.11
   node: es.u02.tengo
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Tú tienes hermanos?
       tokens: [{surface: Tú, lexeme: tú}, {surface: tienes, lexeme: tener, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: hermanos, lexeme: hermano, feats: {Gender: Masc, Number: Plur}}]
-      reverse: (Tú tienes hermanos|Tienes [tú] hermanos|Usted tiene hermanos|Tiene [usted] hermanos|Ustedes tienen hermanos|Tienen [ustedes] hermanos)
+      reverse: (Tú tienes hermanos|Tienes [tú] hermanos)
   translations:
     en: |-
       Do you have (siblings|brothers and sisters|any siblings|any brothers and sisters|brothers|any brothers)?
@@ -158,14 +162,15 @@ sentences:
       Lili has got a brother.
 - id: s.u02.13
   node: es.u02.tengo
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Cómo se llama tu hermano?
       tokens: [{surface: Cómo, lexeme: cómo}, {surface: se, lexeme: se}, {surface: llama, lexeme: llamarse, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: tu, lexeme: tu, feats: {Gender: Masc, Number: Sing}, n: 4, head: 5, rel: det}, {surface: hermano, lexeme: hermano, feats: {Gender: Masc, Number: Sing}, n: 5}]
       reverse: |-
-        (Cómo se llama (tu|su) hermano|Cuál es el nombre de (tu|su) hermano)
+        (Cómo se llama tu hermano|Cuál es el nombre de tu hermano)
         ¿Tu hermano cómo se llama?
-        ¿Su hermano cómo se llama?
   translations:
     en: |-
       What's your brother's name?
@@ -221,14 +226,15 @@ sentences:
       Pepe's (her|his|their|your) (grandfather|grandpa|granddad|grandad).
 - id: s.u02.18
   node: es.u02.abuelo-pepe
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Tu abuelo es de Cuba?
       tokens: [{surface: Tu, lexeme: tu, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: abuelo, lexeme: abuelo, feats: {Number: Sing}, n: 2}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: de, lexeme: de, n: 4, head: 5, rel: case}, {surface: Cuba, lexeme: cuba, n: 5}]
       reverse: |-
-        ((Tu|Su) abuelo es de Cuba|Es (tu|su) abuelo de Cuba)
+        (Tu abuelo es de Cuba|Es tu abuelo de Cuba)
         ¿Es de Cuba tu abuelo?
-        ¿Es de Cuba su abuelo?
   translations:
     en: |-
       Is your (grandfather|grandpa|granddad|grandad) from Cuba?
@@ -404,14 +410,15 @@ sentences:
       Have you got (children|kids|any children|any kids)?
 - id: s.u02.32
   node: es.u02.los-puros
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Tus padres son de Cuba?
       tokens: [{surface: Tus, lexeme: tu, feats: {Gender: Masc, Number: Plur}, n: 1, head: 2, rel: det}, {surface: padres, lexeme: padre, feats: {Number: Plur}, n: 2}, {surface: son, lexeme: ser, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: de, lexeme: de, n: 4, head: 5, rel: case}, {surface: Cuba, lexeme: cuba, n: 5}]
       reverse: |-
-        ((Tus|Sus) (padres|papás) son de Cuba|Son (tus|sus) (padres|papás) de Cuba)
+        (Tus (padres|papás) son de Cuba|Son tus (padres|papás) de Cuba)
         ¿Son de Cuba tus padres?
-        ¿Son de Cuba sus padres?
         ¿Son de Cuba tus papás?
   translations:
     en: |-
@@ -458,7 +465,7 @@ sentences:
 - id: s.u02.36
   node: es.u02.los-puros
   tags:
-  - {persons: {addressee: f}}
+  - {persons: {addressee: f, address: familiar}}
   forms:
     es-Latn/standard:
       text: Mi'ja, ¿cómo están tus padres?

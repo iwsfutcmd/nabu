@@ -59,6 +59,8 @@ sentences:
       Have some tea!
 - id: s.food.4
   node: uz.food.tea
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Choy iching!
@@ -78,6 +80,8 @@ sentences:
       [Please] drink [the|your|some] tea!
 - id: s.food.5
   node: uz.food.tea
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Marhamat, choy iching.
@@ -104,6 +108,8 @@ sentences:
     en: Here('s| is) (the|some) bread.
 - id: s.food.7
   node: uz.food.tea
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Marhamat, non yeng.
@@ -132,20 +138,20 @@ sentences:
       I('ll| will) (have|drink) tea.
 - id: s.food.9
   node: uz.food.drink
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Siz qahva ichasizmi?
       tokens: [{surface: Siz, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: qahva, lexemes: [{lexeme: qahva, base: true}, {lexeme: nom}]}, {surface: ichasizmi, lexemes: [{lexeme: ichmoq, surface: ich, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-2, surface: siz}, {lexeme: q, surface: mi}]}]
       reverse: |-
         [Siz] qahva ichasizmi
-        [Sen] qahva ichasanmi
         Siz kofe ichasizmi
     uz-Cyrl/standard:
       text: Сиз қаҳва ичасизми?
       tokens: [{surface: Сиз, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: қаҳва, lexemes: [{lexeme: qahva, base: true}, {lexeme: nom}]}, {surface: ичасизми, lexemes: [{lexeme: ichmoq, surface: ич, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-2, surface: сиз}, {lexeme: q, surface: ми}]}]
       reverse: |-
         [Сиз] қаҳва ичасизми
-        [Сен] қаҳва ичасанми
         Сиз кофе ичасизми
   translations:
     en: |-
@@ -301,13 +307,14 @@ sentences:
       We('ll| will) (eat|have) (plov|pilaf|palov).
 - id: s.food.19
   node: uz.food.take
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Choyingizni iching.
       tokens: [{surface: Choyingizni, lexemes: [{lexeme: choy, surface: Choy, base: true}, {lexeme: poss-2, surface: ingiz}, {lexeme: acc, surface: ni}]}, {surface: iching, lexemes: [{lexeme: ichmoq, surface: ich, base: true}, {lexeme: imp, surface: ing}]}]
       reverse: |-
         [Sizning] choyingizni iching
-        [Sening] choyingni ich
         Iltimos, choyingizni iching
         Marhamat, choyingizni iching
     uz-Cyrl/standard:
@@ -315,13 +322,14 @@ sentences:
       tokens: [{surface: Чойингизни, lexemes: [{lexeme: choy, surface: Чой, base: true}, {lexeme: poss-2, surface: ингиз}, {lexeme: acc, surface: ни}]}, {surface: ичинг, lexemes: [{lexeme: ichmoq, surface: ич, base: true}, {lexeme: imp, surface: инг}]}]
       reverse: |-
         [Сизнинг] чойингизни ичинг
-        [Сенинг] чойингни ич
         Илтимос, чойингизни ичинг
         Марҳамат, чойингизни ичинг
   translations:
     en: '[Please] (drink|have) your tea.'
 - id: s.food.20
   node: uz.food.take
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Non oling.
@@ -343,6 +351,8 @@ sentences:
       Help yourself to (some|the) bread.
 - id: s.food.21
   node: uz.food.take
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Marhamat, olma oling.
@@ -465,6 +475,8 @@ sentences:
       Have you got any water?
 - id: s.food.29
   node: uz.food.please
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Suv bering.
@@ -487,6 +499,8 @@ sentences:
       Water, please.
 - id: s.food.30
   node: uz.food.please
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Iltimos, non bering.
@@ -525,6 +539,8 @@ sentences:
       Have you got any cold water?
 - id: s.food.32
   node: uz.food.please
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Yana choy iching!

@@ -53,11 +53,13 @@ sentences:
       I am going to the bodega.
 - id: s.u06.4
   node: es.u06.voy
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Tú vas a la bodega?
       tokens: [{surface: Tú, lexeme: tú}, {surface: vas, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 3, head: 5, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: bodega, lexeme: bodega, feats: {Number: Sing}, n: 5}]
-      reverse: (Tú vas|Vas [tú]|Usted va|Va [usted]|Ustedes van|Van [ustedes]) a la bodega
+      reverse: (Tú vas|Vas [tú]) a la bodega
   translations:
     en: (Are you going|Do you go) to the (bodega|corner store|store|grocery store)?
 - id: s.u06.5
@@ -184,12 +186,14 @@ sentences:
     en: I live in Hialeah.
 - id: s.u06.16
   node: es.u06.el-barrio
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Dónde tú vives?
       tokens: [{surface: Dónde, lexeme: dónde}, {surface: tú, lexeme: tú}, {surface: vives, lexeme: vivir, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
       reverse: |-
-        (Dónde tú vives|Dónde vives [tú]|Dónde usted vive|Dónde vive [usted]|Dónde ustedes viven|Dónde viven [ustedes])
+        (Dónde tú vives|Dónde vives [tú])
         ¿Tú dónde vives?
   translations:
     en: Where do you live?
@@ -233,13 +237,15 @@ sentences:
       I ride the bus.
 - id: s.u06.21
   node: es.u06.la-guagua
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Tú coges la guagua aquí?
       tokens: [{surface: Tú, lexeme: tú}, {surface: coges, lexeme: coger, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: guagua, lexeme: guagua, feats: {Number: Sing}, n: 4}, {surface: aquí, lexeme: aquí}]
       reverse: |-
-        (Tú coges|Coges [tú]|Usted coge|Coge [usted]|Ustedes cogen|Cogen [ustedes]) (la guagua|el autobús|el bus) (aquí|acá)
-        (Tú tomas|Tomas [tú]|Usted toma|Toma [usted]|Ustedes toman|Toman [ustedes]) (la guagua|el autobús|el bus) (aquí|acá)
+        (Tú coges|Coges [tú]) (la guagua|el autobús|el bus) (aquí|acá)
+        (Tú tomas|Tomas [tú]) (la guagua|el autobús|el bus) (aquí|acá)
   translations:
     en: (Do you take|Do you catch|Are you taking|Are you catching|Do you get) the bus here?
 - id: s.u06.22
@@ -366,12 +372,14 @@ sentences:
     en: I work (on|in) (Calle Ocho|Eighth Street|8th Street).
 - id: s.u06.33
   node: es.u06.trabajo
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Dónde tú trabajas?
       tokens: [{surface: Dónde, lexeme: dónde}, {surface: tú, lexeme: tú}, {surface: trabajas, lexeme: trabajar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
       reverse: |-
-        (Dónde tú trabajas|Dónde trabajas [tú]|Dónde usted trabaja|Dónde trabaja [usted]|Dónde ustedes trabajan|Dónde trabajan [ustedes])
+        (Dónde tú trabajas|Dónde trabajas [tú])
         ¿Tú dónde trabajas?
   translations:
     en: Where do you work?

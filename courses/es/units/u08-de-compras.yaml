@@ -35,11 +35,13 @@ sentences:
     en: Yes, I need a bag.
 - id: s.u08.3
   node: es.u08.la-jaba
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Tú necesitas una jaba?
       tokens: [{surface: Tú, lexeme: tú}, {surface: necesitas, lexeme: necesitar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: una, lexeme: un, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: jaba, lexeme: jaba, feats: {Number: Sing}, n: 4}]
-      reverse: (Tú necesitas|Necesitas [tú]|Usted necesita|Necesita [usted]|Ustedes necesitan|Necesitan [ustedes]) una (jaba|bolsa)
+      reverse: (Tú necesitas|Necesitas [tú]) una (jaba|bolsa)
   translations:
     en: Do you need a bag?
 - id: s.u08.4
@@ -76,11 +78,13 @@ sentences:
     en: Daniel (buys|is buying|will buy) the bag and the (bottle|jar).
 - id: s.u08.7
   node: es.u08.la-jaba
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Tú compras las jabas?
       tokens: [{surface: Tú, lexeme: tú}, {surface: compras, lexeme: comprar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: las, lexeme: el, feats: {Gender: Fem, Number: Plur}, n: 3, head: 4, rel: det}, {surface: jabas, lexeme: jaba, feats: {Number: Plur}, n: 4}]
-      reverse: (Tú compras|Compras [tú]|Usted compra|Compra [usted]|Ustedes compran|Compran [ustedes]) las (jabas|bolsas)
+      reverse: (Tú compras|Compras [tú]) las (jabas|bolsas)
   translations:
     en: |-
       Are you buying the bags?
@@ -158,12 +162,14 @@ sentences:
       (One|A) peso? (That's|That is|It's|It is) (so|really|very) cheap!
 - id: s.u08.14
   node: es.u08.cuanto-cuesta
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Qué tú necesitas?
       tokens: [{surface: Qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: necesitas, lexeme: necesitar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
       reverse: |-
-        (Qué tú necesitas|Qué necesitas [tú]|Qué usted necesita|Qué necesita [usted]|Qué ustedes necesitan|Qué necesitan [ustedes])
+        (Qué tú necesitas|Qué necesitas [tú])
         ¿Tú qué necesitas?
   translations:
     en: What do you need?
@@ -232,12 +238,14 @@ sentences:
     en: The blue bag is (cheap|inexpensive).
 - id: s.u08.21
   node: es.u08.los-colores
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Tú compras esa jaba roja?
       tokens: [{surface: Tú, lexeme: tú}, {surface: compras, lexeme: comprar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: esa, lexeme: ese, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: jaba, lexeme: jaba, feats: {Number: Sing}, n: 4}, {surface: roja, lexeme: rojo, feats: {Gender: Fem, Number: Sing}, n: 5, head: 4, rel: amod}]
       reverse: |-
-        (Tú compras|Compras [tú]|Usted compra|Compra [usted]|Ustedes compran|Compran [ustedes]) esa (jaba|bolsa) roja
+        (Tú compras|Compras [tú]) esa (jaba|bolsa) roja
         ¿Tú compras aquella jaba roja?
   translations:
     en: |-

@@ -27,7 +27,7 @@ sentences:
 - id: s.u21.2
   node: es.u21.quiero-que
   tags:
-  - {persons: {addressee: m}}
+  - {persons: {addressee: m, address: familiar}}
   forms:
     es-Latn/standard:
       text: Mi'jo, quiero que me llames todos los domingos.
@@ -46,26 +46,24 @@ sentences:
     en: (Grandma|Grandmother|Abuela|My grandma|My grandmother) has (advice|a piece of advice|some advice|a tip) for everything.
 - id: s.u21.4
   node: es.u21.quiero-que
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Quiero que estudies mucho, como tu hermana.
       tokens: [{surface: Quiero, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: que, lexeme: que}, {surface: estudies, lexeme: estudiar, feats: {Mood: Sub, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: mucho, lexeme: mucho}, {surface: como, lexeme: como.like}, {surface: tu, lexeme: tu, feats: {Gender: Fem, Number: Sing}, n: 6, head: 7, rel: det}, {surface: hermana, lexeme: hermano, feats: {Gender: Fem, Number: Sing}, n: 7}]
-      reverse: |-
-        [Yo] quiero que estudies mucho como tu hermana
-        Quiero que estudie mucho, como su hermana
-        Quiero que estudien mucho, como su hermana
+      reverse: '[Yo] quiero que estudies mucho como tu hermana'
   translations:
     en: I want you to study (hard|a lot), (like|just like) your sister.
 - id: s.u21.5
   node: es.u21.quiero-que
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Te aconsejo que hables con tu padre esta noche.
       tokens: [{surface: Te, lexeme: te}, {surface: aconsejo, lexeme: aconsejar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: que, lexeme: que}, {surface: hables, lexeme: hablar, feats: {Mood: Sub, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: con, lexeme: con, n: 5, head: 7, rel: case}, {surface: tu, lexeme: tu, feats: {Gender: Masc, Number: Sing}, n: 6, head: 7, rel: det}, {surface: padre, lexeme: padre, feats: {Number: Sing}, n: 7}, {surface: esta, lexeme: este, feats: {Gender: Fem, Number: Sing}, n: 8, head: 9, rel: det}, {surface: noche, lexeme: noche, feats: {Number: Sing}, n: 9}]
-      reverse: |-
-        [Yo] te aconsejo que hables con tu (padre|papá|papi) esta noche
-        Le aconsejo que hable con su padre esta noche
-        Les aconsejo que hablen con su padre esta noche
+      reverse: '[Yo] te aconsejo que hables con tu (padre|papá|papi) esta noche'
   translations:
     en: |-
       I advise you to (talk|speak) (to|with) your (father|dad) tonight.
@@ -73,7 +71,7 @@ sentences:
 - id: s.u21.6
   node: es.u21.quiero-que
   tags:
-  - {persons: {addressee: m}}
+  - {persons: {addressee: m, address: familiar}}
   forms:
     es-Latn/standard:
       text: No quiero que olvides tu español, mi'jo.
@@ -97,7 +95,7 @@ sentences:
 - id: s.u21.8
   node: es.u21.ojala
   tags:
-  - {persons: {addressee: m}}
+  - {persons: {addressee: m, address: familiar}}
   forms:
     es-Latn/standard:
       text: Ojalá que estés bien y que comas bien, mi'jo.
@@ -109,12 +107,14 @@ sentences:
     en: (I hope|Hopefully) (you're|you are) (well|okay|OK|all right|alright|doing well) and (eating well|you're eating well|you are eating well), (son|honey|sweetie|sweetheart|dear|mijo).
 - id: s.u21.9
   node: es.u21.ojala
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Espero que tengas un buen día en el trabajo.
       tokens: [{surface: Espero, lexeme: esperar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: que, lexeme: que}, {surface: tengas, lexeme: tener, feats: {Mood: Sub, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 4, head: 6, rel: det}, {surface: buen, lexeme: bueno, feats: {Gender: Masc, Number: Sing}, n: 5, head: 6, rel: amod}, {surface: día, lexeme: día, feats: {Number: Sing}, n: 6}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 8, head: 9, rel: det}, {surface: trabajo, lexeme: trabajo, feats: {Number: Sing}, n: 9}]
       reverse: |-
-        [Yo] espero que (tengas|tenga|tengan) un buen día en el trabajo
+        [Yo] espero que tengas un buen día en el trabajo
         Ojalá que tengas un buen día en el trabajo
   translations:
     en: I hope you have a (good|nice|great) day at work.
@@ -142,14 +142,14 @@ sentences:
     en: I hope (Aunt Marisol|my aunt Marisol|Tía Marisol) and Yunior (come|will come|can come) to Miami soon.
 - id: s.u21.12
   node: es.u21.ojala
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Espero que sepas cocinar el congrí como yo.
       tokens: [{surface: Espero, lexeme: esperar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: que, lexeme: que}, {surface: sepas, lexeme: saber, feats: {Mood: Sub, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: cocinar, lexeme: cocinar, feats: {VerbForm: Inf}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 5, head: 6, rel: det}, {surface: congrí, lexeme: congrí, feats: {Number: Sing}, n: 6}, {surface: como, lexeme: como.like}, {surface: yo, lexeme: yo}]
       reverse: |-
         [Yo] espero que sepas (cocinar|hacer) el congrí como yo
-        Espero que sepa cocinar el congrí como yo
-        Espero que sepan cocinar el congrí como yo
         Ojalá que sepas cocinar el congrí como yo
   translations:
     en: |-
@@ -158,7 +158,7 @@ sentences:
 - id: s.u21.13
   node: es.u21.el-amor
   tags:
-  - {persons: {addressee: m}}
+  - {persons: {addressee: m, address: familiar}}
   forms:
     es-Latn/standard:
       text: Ojalá que encuentres una muchacha buena, mi'jo.
@@ -170,6 +170,8 @@ sentences:
     en: (I hope|Hopefully) you find a (good|nice) (girl|woman|young woman), (son|honey|sweetie|sweetheart|dear|mijo).
 - id: s.u21.14
   node: es.u21.el-amor
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Quiero que sea una muchacha seria y que te quiera mucho.
@@ -181,6 +183,8 @@ sentences:
       I want her to be a (serious|responsible|sensible) (girl|woman|young woman) who loves you (a lot|very much|so much).
 - id: s.u21.15
   node: es.u21.el-amor
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Mi amor, no quiero que sufras por una muchacha.
@@ -192,31 +196,32 @@ sentences:
       My love, I do not want you to suffer over a girl.
 - id: s.u21.16
   node: es.u21.el-amor
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: 'Quiero que me digas la verdad: ¿tú tienes novia?'
       tokens: [{surface: Quiero, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: que, lexeme: que}, {surface: me, lexeme: me}, {surface: digas, lexeme: decir, feats: {Mood: Sub, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 5, head: 6, rel: det}, {surface: verdad, lexeme: verdad, feats: {Number: Sing}, n: 6}, {surface: tú, lexeme: tú}, {surface: tienes, lexeme: tener, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: novia, lexeme: novio, feats: {Gender: Fem, Number: Sing}}]
-      reverse: |-
-        [Yo] quiero que me digas la verdad (tú tienes novia|tienes [tú] novia)
-        Quiero que me diga la verdad: ¿usted tiene novia?
+      reverse: '[Yo] quiero que me digas la verdad (tú tienes novia|tienes [tú] novia)'
   translations:
     en: 'I want you to tell me the truth: (do you have|have you got) a girlfriend?'
 - id: s.u21.17
   node: es.u21.el-amor
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: No quiero que te cases muy joven, como yo.
       tokens: [{surface: 'No', lexeme: 'no'}, {surface: quiero, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: que, lexeme: que}, {surface: te, lexeme: te}, {surface: cases, lexeme: casarse, feats: {Mood: Sub, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: muy, lexeme: muy}, {surface: joven, lexeme: joven, feats: {Gender: Masc, Number: Sing}}, {surface: como, lexeme: como.like}, {surface: yo, lexeme: yo}]
-      reverse: |-
-        [Yo] no quiero que te cases muy joven como yo
-        No quiero que se case muy joven, como yo
-        No quiero que se casen muy jóvenes, como yo
+      reverse: '[Yo] no quiero que te cases muy joven como yo'
   translations:
     en: |-
       I don't want you to (get married|marry) (too|very|so) young, (like I did|like me|the way I did).
       I do not want you to get married too young, like I did.
 - id: s.u21.18
   node: es.u21.el-amor
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Ojalá que te quiera como tu abuelo me quiere a mí.
@@ -228,11 +233,13 @@ sentences:
     en: (I hope|Hopefully) she loves you (like|the way|as much as) your (grandfather|grandpa) loves me.
 - id: s.u21.19
   node: es.u21.el-trabajo
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Es importante que llegues temprano al trabajo.
       tokens: [{surface: Es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: importante, lexeme: importante, feats: {Gender: Masc, Number: Sing}}, {surface: que, lexeme: que}, {surface: llegues, lexeme: llegar, feats: {Mood: Sub, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: temprano, lexeme: temprano}, {surface: al, lexeme: al, n: 6, head: 7, rel: case}, {surface: trabajo, lexeme: trabajo, feats: {Number: Sing}, n: 7}]
-      reverse: Es importante que (llegues|llegue|lleguen) (temprano al trabajo|al trabajo temprano)
+      reverse: Es importante que llegues (temprano al trabajo|al trabajo temprano)
   translations:
     en: (It's|It is) important (that you|for you to|to) (get to work|arrive at work|be at work) early.
 - id: s.u21.20
@@ -247,7 +254,7 @@ sentences:
 - id: s.u21.21
   node: es.u21.el-trabajo
   tags:
-  - {persons: {addressee: m}}
+  - {persons: {addressee: m, address: familiar}}
   forms:
     es-Latn/standard:
       text: Te aconsejo que seas trabajador, como tu abuelo.
@@ -260,7 +267,7 @@ sentences:
 - id: s.u21.22
   node: es.u21.el-trabajo
   tags:
-  - {persons: {addressee: m}}
+  - {persons: {addressee: m, address: familiar}}
   forms:
     es-Latn/standard:
       text: Es importante que hagas bien tu trabajo, mi'jo.
@@ -270,14 +277,13 @@ sentences:
     en: (It's|It is) important (that you do|for you to do|to do) your (job|work) well, (son|honey|sweetie|sweetheart|dear|mijo).
 - id: s.u21.23
   node: es.u21.el-trabajo
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: 'No quiero que trabajes todas las noches: tienes que descansar.'
       tokens: [{surface: 'No', lexeme: 'no'}, {surface: quiero, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: que, lexeme: que}, {surface: trabajes, lexeme: trabajar, feats: {Mood: Sub, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: todas, lexeme: todo, feats: {Gender: Fem, Number: Plur}, n: 5, head: 7, rel: det}, {surface: las, lexeme: el, feats: {Gender: Fem, Number: Plur}, n: 6, head: 7, rel: det}, {surface: noches, lexeme: noche, feats: {Number: Plur}, n: 7}, {surface: tienes, lexeme: tener-que, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: que, lexeme: tener-que}, {surface: descansar, lexeme: descansar, feats: {VerbForm: Inf}}]
-      reverse: |-
-        [Yo] no quiero que trabajes todas las noches [tú] tienes que descansar
-        No quiero que trabaje todas las noches: tiene que descansar
-        No quiero que trabajen todas las noches: tienen que descansar
+      reverse: '[Yo] no quiero que trabajes todas las noches [tú] tienes que descansar'
   translations:
     en: |-
       I don't want you to work every night: you (have to|need to|must|have got to) rest.
@@ -306,37 +312,37 @@ sentences:
     en: (Grandpa|Grandfather|Abuelo|My grandpa|My grandfather) wants me to be a mechanic like him, but I want to study.
 - id: s.u21.25
   node: es.u21.el-dinero
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Es importante que ahorres un poco de dinero.
       tokens: [{surface: Es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: importante, lexeme: importante, feats: {Gender: Masc, Number: Sing}}, {surface: que, lexeme: que}, {surface: ahorres, lexeme: ahorrar, feats: {Mood: Sub, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}}, {surface: poco, lexeme: poco}, {surface: de, lexeme: de, n: 7, head: 8, rel: case}, {surface: dinero, lexeme: dinero, feats: {Number: Sing}, n: 8}]
-      reverse: Es importante que (ahorres|ahorre|ahorren) un poco de dinero
+      reverse: Es importante que ahorres un poco de dinero
   translations:
     en: (It's|It is) important (that you save|for you to save|to save) (a little|some|a bit of|a little bit of) money.
 - id: s.u21.26
   node: es.u21.el-dinero
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: No quiero que gastes todo tu dinero en ropa.
       tokens: [{surface: 'No', lexeme: 'no'}, {surface: quiero, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: que, lexeme: que}, {surface: gastes, lexeme: gastar, feats: {Mood: Sub, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: todo, lexeme: todo, feats: {Gender: Masc, Number: Sing}, n: 5, head: 7, rel: det}, {surface: tu, lexeme: tu, feats: {Gender: Masc, Number: Sing}, n: 6, head: 7, rel: det}, {surface: dinero, lexeme: dinero, feats: {Number: Sing}, n: 7}, {surface: en, lexeme: en, n: 8, head: 9, rel: case}, {surface: ropa, lexeme: ropa, feats: {Number: Sing}, n: 9}]
-      reverse: |-
-        [Yo] no quiero que gastes todo tu dinero en ropa
-        No quiero que gaste todo su dinero en ropa
-        No quiero que gasten todo su dinero en ropa
+      reverse: '[Yo] no quiero que gastes todo tu dinero en ropa'
   translations:
     en: |-
       I don't want you to spend all [of] your money on (clothes|clothing).
       I do not want you to spend all of your money on clothes.
 - id: s.u21.27
   node: es.u21.el-dinero
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Te aconsejo que guardes el dinero en el banco.
       tokens: [{surface: Te, lexeme: te}, {surface: aconsejo, lexeme: aconsejar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: que, lexeme: que}, {surface: guardes, lexeme: guardar, feats: {Mood: Sub, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 5, head: 6, rel: det}, {surface: dinero, lexeme: dinero, feats: {Number: Sing}, n: 6}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 8, head: 9, rel: det}, {surface: banco, lexeme: banco, feats: {Number: Sing}, n: 9}]
-      reverse: |-
-        [Yo] te aconsejo que guardes (el|tu) dinero en el banco
-        Le aconsejo que guarde el dinero en el banco
-        Les aconsejo que guarden el dinero en el banco
+      reverse: '[Yo] te aconsejo que guardes (el|tu) dinero en el banco'
   translations:
     en: |-
       I advise you to (keep|put) (the|your) money in the bank.
@@ -362,7 +368,7 @@ sentences:
 - id: s.u21.30
   node: es.u21.el-dinero
   tags:
-  - {persons: {addressee: m}}
+  - {persons: {addressee: m, address: familiar}}
   forms:
     es-Latn/standard:
       text: Ahorra ahora, para que tengas dinero cuando seas viejo.
@@ -392,39 +398,38 @@ sentences:
     en: I want (you|you all|you guys) to eat together ([on] Sundays|every Sunday).
 - id: s.u21.33
   node: es.u21.la-familia
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: No quiero que tú y tu hermana peleen.
       tokens: [{surface: 'No', lexeme: 'no'}, {surface: quiero, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: que, lexeme: que}, {surface: tú, lexeme: tú}, {surface: y, lexeme: y}, {surface: tu, lexeme: tu, feats: {Gender: Fem, Number: Sing}, n: 6, head: 7, rel: det}, {surface: hermana, lexeme: hermano, feats: {Gender: Fem, Number: Sing}, n: 7}, {surface: peleen, lexeme: pelear, feats: {Mood: Sub, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}]
-      reverse: |-
-        [Yo] no quiero que tú y tu hermana [se] peleen
-        No quiero que usted y su hermana peleen
+      reverse: '[Yo] no quiero que tú y tu hermana [se] peleen'
   translations:
     en: |-
       I don't want you and your sister to (fight|argue|quarrel).
       I do not want you and your sister to fight.
 - id: s.u21.34
   node: es.u21.la-familia
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Es importante que ayudes a tus padres cuando sean viejos.
       tokens: [{surface: Es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: importante, lexeme: importante, feats: {Gender: Masc, Number: Sing}}, {surface: que, lexeme: que}, {surface: ayudes, lexeme: ayudar, feats: {Mood: Sub, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 5, head: 7, rel: case}, {surface: tus, lexeme: tu, feats: {Gender: Masc, Number: Plur}, n: 6, head: 7, rel: det}, {surface: padres, lexeme: padre, feats: {Number: Plur}, n: 7}, {surface: cuando, lexeme: cuando}, {surface: sean, lexeme: ser, feats: {Mood: Sub, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: viejos, lexeme: viejo, feats: {Gender: Masc, Number: Plur}}]
-      reverse: |-
-        Es importante que ayudes a tus padres cuando sean (viejos|mayores)
-        Es importante que ayude a sus padres cuando sean viejos
-        Es importante que ayuden a sus padres cuando sean viejos
+      reverse: Es importante que ayudes a tus padres cuando sean (viejos|mayores)
   translations:
     en: (It's|It is) important (that you help|for you to help|to help) your parents when (they're|they are|they get) old.
 - id: s.u21.35
   node: es.u21.la-familia
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Ojalá que nunca olvides de dónde vienes.
       tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: que, lexeme: que}, {surface: nunca, lexeme: nunca}, {surface: olvides, lexeme: olvidar, feats: {Mood: Sub, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: de, lexeme: de}, {surface: dónde, lexeme: dónde}, {surface: vienes, lexeme: venir, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
       reverse: |-
         Ojalá [que] nunca (olvides|te olvides) de dónde vienes
-        Ojalá que nunca olvide de dónde viene
-        Ojalá que nunca olviden de dónde vienen
         Espero que nunca olvides de dónde vienes
         Ojalá que no olvides nunca de dónde vienes
   translations:
@@ -432,7 +437,7 @@ sentences:
 - id: s.u21.36
   node: es.u21.la-familia
   tags:
-  - {persons: {addressee: m}}
+  - {persons: {addressee: m, address: familiar}}
   forms:
     es-Latn/standard:
       text: Cuídate mucho y pórtate bien, mi'jo.

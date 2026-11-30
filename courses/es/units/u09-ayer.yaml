@@ -55,11 +55,13 @@ sentences:
       Grandma bought some mangoes.
 - id: s.u09.4
   node: es.u09.ayer
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Tú compraste el pomo?
       tokens: [{surface: Tú, lexeme: tú}, {surface: compraste, lexeme: comprar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Past, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: pomo, lexeme: pomo, feats: {Number: Sing}, n: 4}]
-      reverse: (Tú compraste|Compraste [tú]|Usted compró|Compró [usted]|Ustedes compraron|Compraron [ustedes]) (el (pomo|frasco)|la botella)
+      reverse: (Tú compraste|Compraste [tú]) (el (pomo|frasco)|la botella)
   translations:
     en: |-
       Did you buy the (bottle|jar)?
@@ -75,13 +77,15 @@ sentences:
     en: I (talked|spoke) (to|with) (my grandma|my grandmother|my granny|Grandma|Abuela).
 - id: s.u09.6
   node: es.u09.ayer
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Tú hablaste con Yasiel ayer?
       tokens: [{surface: Tú, lexeme: tú}, {surface: hablaste, lexeme: hablar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Past, VerbForm: Fin}}, {surface: con, lexeme: con, n: 3, head: 4, rel: case}, {surface: Yasiel, lexeme: yasiel, n: 4}, {surface: ayer, lexeme: ayer}]
       reverse: |-
-        (Tú hablaste|Hablaste [tú]|Usted habló|Habló [usted]|Ustedes hablaron|Hablaron [ustedes]) con Yasiel ayer
-        Ayer (tú hablaste|hablaste [tú]|usted habló|habló [usted]|ustedes hablaron|hablaron [ustedes]) con Yasiel
+        (Tú hablaste|Hablaste [tú]) con Yasiel ayer
+        Ayer (tú hablaste|hablaste [tú]) con Yasiel
   translations:
     en: Did you (talk|speak) (to|with) Yasiel yesterday?
 - id: s.u09.7
@@ -108,11 +112,13 @@ sentences:
     en: Yasiel went to Cuba.
 - id: s.u09.9
   node: es.u09.fui
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Tú fuiste a Cuba?
       tokens: [{surface: Tú, lexeme: tú}, {surface: fuiste, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Past, VerbForm: Fin}}, {surface: a, lexeme: a, n: 3, head: 4, rel: case}, {surface: Cuba, lexeme: cuba, n: 4}]
-      reverse: (Tú fuiste|Fuiste [tú]|Usted fue|Fue [usted]|Ustedes fueron|Fueron [ustedes]) a Cuba
+      reverse: (Tú fuiste|Fuiste [tú]) a Cuba
   translations:
     en: Did you go to Cuba?
 - id: s.u09.10
@@ -210,11 +216,13 @@ sentences:
     en: I (didn't|did not) win.
 - id: s.u09.19
   node: es.u09.domino
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Tú jugaste dominó el fin de semana?
       tokens: [{surface: Tú, lexeme: tú}, {surface: jugaste, lexeme: jugar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Past, VerbForm: Fin}}, {surface: dominó, lexeme: dominó, feats: {Number: Sing}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 4, head: 5, rel: det}, {surface: fin, lexeme: fin-de-semana, n: 5}, {surface: de, lexeme: fin-de-semana}, {surface: semana, lexeme: fin-de-semana}]
-      reverse: (Tú jugaste|Jugaste [tú]|Usted jugó|Jugó [usted]|Ustedes jugaron|Jugaron [ustedes]) [al] dominó el fin de semana
+      reverse: (Tú jugaste|Jugaste [tú]) [al] dominó el fin de semana
   translations:
     en: |-
       Did you play (dominoes|domino) (on the|over the|last) weekend?
@@ -305,12 +313,14 @@ sentences:
       Last night Cuba won.
 - id: s.u09.27
   node: es.u09.que-hiciste
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Qué tú hiciste ayer?
       tokens: [{surface: Qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: hiciste, lexeme: hacer, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Past, VerbForm: Fin}}, {surface: ayer, lexeme: ayer}]
       reverse: |-
-        (Qué tú hiciste|Qué hiciste [tú]|Qué usted hizo|Qué hizo [usted]|Qué ustedes hicieron|Qué hicieron [ustedes]) ayer
+        (Qué tú hiciste|Qué hiciste [tú]) ayer
         ¿Ayer qué tú hiciste?
         ¿Tú qué hiciste ayer?
   translations:

@@ -75,6 +75,8 @@ sentences:
     en: Yasiel (overslept|fell asleep|dozed off) and (someone else|somebody else|another guy|another person) (got|took) the job.
 - id: s.u23.6
   node: es.u23.por-o-para
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Gracias por el cafecito, abuela. Este regalo es para ti.
@@ -146,11 +148,13 @@ sentences:
       (Grandma's|Grandmother's|Abuela's|My grandma's|My grandmother's) coffee is the best in Miami, (for me|to me|in my opinion).
 - id: s.u23.12
   node: es.u23.para-que
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Lo hago por ti, no por mí.
       tokens: [{surface: Lo, lexeme: lo}, {surface: hago, lexeme: hacer, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: por, lexeme: por, n: 3, head: 4, rel: case}, {surface: ti, lexeme: ti, n: 4}, {surface: 'no', lexeme: 'no'}, {surface: por, lexeme: por, n: 6, head: 7, rel: case}, {surface: mí, lexeme: mí, n: 7}]
-      reverse: '[Yo] lo hago por (ti|usted|ustedes) no por mí'
+      reverse: '[Yo] lo hago por ti no por mí'
   translations:
     en: |-
       (I do it|I'm doing it|I am doing it) for you, not for me.
@@ -166,14 +170,13 @@ sentences:
     en: (Grandma|Grandmother|Abuela|My grandma|My grandmother) (talks|speaks) in (sayings|proverbs|refranes) so [that] we (learn|will learn|can learn).
 - id: s.u23.14
   node: es.u23.para-que
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Te lo digo por tu bien, para que aprendas.
       tokens: [{surface: Te, lexeme: te}, {surface: lo, lexeme: lo}, {surface: digo, lexeme: decir, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: por, lexeme: por}, {surface: tu, lexeme: tu, feats: {Gender: Masc, Number: Sing}}, {surface: bien, lexeme: bien}, {surface: para, lexeme: para}, {surface: que, lexeme: que}, {surface: aprendas, lexeme: aprender, feats: {Mood: Sub, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
-      reverse: |-
-        [Yo] te lo digo por tu bien para que [tú] aprendas
-        [Yo] se lo digo por su bien para que [usted] aprenda
-        [Yo] se lo digo por su bien para que [ustedes] aprendan
+      reverse: '[Yo] te lo digo por tu bien para que [tú] aprendas'
   translations:
     en: |-
       (I'm telling you|I tell you) [this] for your own good, so [that] you (learn|will learn|can learn).
@@ -298,6 +301,8 @@ sentences:
       [On] Saturdays Daniel (hangs out|goes around|walks around) with Yasiel (on|along|around) Calle Ocho.
 - id: s.u23.25
   node: es.u23.dime-con-quien
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Dime con quién andas y te diré quién eres.
@@ -334,6 +339,8 @@ sentences:
       If you do not ask, you do not get.
 - id: s.u23.28
   node: es.u23.dime-con-quien
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Pásame el cuchillo para picar la cebolla.
@@ -396,7 +403,7 @@ sentences:
 - id: s.u23.33
   node: es.u23.en-talla
   tags:
-  - {persons: {addressee: m}}
+  - {persons: {addressee: m, address: familiar}}
   - {register: colloquial}
   forms:
     es-Latn/standard:
@@ -412,7 +419,7 @@ sentences:
 - id: s.u23.34
   node: es.u23.en-talla
   tags:
-  - {persons: {addressee: m}}
+  - {persons: {addressee: m, address: familiar}}
   - {register: colloquial}
   forms:
     es-Latn/standard:

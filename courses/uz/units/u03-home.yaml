@@ -68,19 +68,17 @@ sentences:
     en: This house is old.
 - id: s.home.5
   node: uz.home.house
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Uyingiz juda chiroyli!
       tokens: [{surface: Uyingiz, lexemes: [{lexeme: uy, surface: Uy, base: true}, {lexeme: poss-2, surface: ingiz}, {lexeme: nom}]}, {surface: juda, lexeme: juda}, {surface: chiroyli, lexeme: chiroyli}]
-      reverse: |-
-        [Sizning] uyingiz juda chiroyli
-        [Sening] uying juda chiroyli
+      reverse: '[Sizning] uyingiz juda chiroyli'
     uz-Cyrl/standard:
       text: Уйингиз жуда чиройли!
       tokens: [{surface: Уйингиз, lexemes: [{lexeme: uy, surface: Уй, base: true}, {lexeme: poss-2, surface: ингиз}, {lexeme: nom}]}, {surface: жуда, lexeme: juda}, {surface: чиройли, lexeme: chiroyli}]
-      reverse: |-
-        [Сизнинг] уйингиз жуда чиройли
-        [Сенинг] уйинг жуда чиройли
+      reverse: '[Сизнинг] уйингиз жуда чиройли'
   translations:
     en: Your (house|home) is very (beautiful|nice|pretty|lovely)!
 - id: s.home.6
@@ -111,19 +109,17 @@ sentences:
     en: I('m| am) (at home|home).
 - id: s.home.8
   node: uz.home.at-home
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Otangiz uydami?
       tokens: [{surface: Otangiz, lexemes: [{lexeme: ota, surface: Ota, base: true}, {lexeme: poss-2, surface: ngiz}, {lexeme: nom}]}, {surface: uydami, lexemes: [{lexeme: uy, surface: uy, base: true}, {lexeme: loc, surface: da}, {lexeme: q, surface: mi}]}]
-      reverse: |-
-        [Sizning] (otangiz|dadangiz) (uydami|uydalarmi)
-        [Sening] (otang|dadang) uydami
+      reverse: '[Sizning] (otangiz|dadangiz) (uydami|uydalarmi)'
     uz-Cyrl/standard:
       text: Отангиз уйдами?
       tokens: [{surface: Отангиз, lexemes: [{lexeme: ota, surface: Ота, base: true}, {lexeme: poss-2, surface: нгиз}, {lexeme: nom}]}, {surface: уйдами, lexemes: [{lexeme: uy, surface: уй, base: true}, {lexeme: loc, surface: да}, {lexeme: q, surface: ми}]}]
-      reverse: |-
-        [Сизнинг] (отангиз|дадангиз) (уйдами|уйдаларми)
-        [Сенинг] (отанг|даданг) уйдами
+      reverse: '[Сизнинг] (отангиз|дадангиз) (уйдами|уйдаларми)'
   translations:
     en: Is your (father|dad) (at home|home)?
 - id: s.home.9
@@ -154,19 +150,17 @@ sentences:
     en: Who('s| is) (at home|home)?
 - id: s.home.11
   node: uz.home.where
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Siz qayerdasiz?
       tokens: [{surface: Siz, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: qayerdasiz, lexemes: [{lexeme: qayer, surface: qayer, base: true}, {lexeme: loc, surface: da}, {lexeme: cop-2, surface: siz}]}]
-      reverse: |-
-        [Siz] qayerdasiz
-        [Sen] qayerdasan
+      reverse: '[Siz] qayerdasiz'
     uz-Cyrl/standard:
       text: Сиз қаердасиз?
       tokens: [{surface: Сиз, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: қаердасиз, lexemes: [{lexeme: qayer, surface: қаер, base: true}, {lexeme: loc, surface: да}, {lexeme: cop-2, surface: сиз}]}]
-      reverse: |-
-        [Сиз] қаердасиз
-        [Сен] қаердасан
+      reverse: '[Сиз] қаердасиз'
   translations:
     en: Where are you?
 - id: s.home.12
@@ -214,19 +208,17 @@ sentences:
     en: Where('s| is) my book?
 - id: s.home.15
   node: uz.home.where
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Kitobingiz bu yerda.
       tokens: [{surface: Kitobingiz, lexemes: [{lexeme: kitob, surface: Kitob, base: true}, {lexeme: poss-2, surface: ingiz}, {lexeme: nom}]}, {surface: bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: yerda, lexemes: [{lexeme: yer, surface: yer, base: true}, {lexeme: loc, surface: da}]}]
-      reverse: |-
-        [Sizning] kitobingiz (bu|shu) yerda
-        [Sening] kitobing (bu|shu) yerda
+      reverse: '[Sizning] kitobingiz (bu|shu) yerda'
     uz-Cyrl/standard:
       text: Китобингиз бу ерда.
       tokens: [{surface: Китобингиз, lexemes: [{lexeme: kitob, surface: Китоб, base: true}, {lexeme: poss-2, surface: ингиз}, {lexeme: nom}]}, {surface: бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: ерда, lexemes: [{lexeme: yer, surface: ер, base: true}, {lexeme: loc, surface: да}]}]
-      reverse: |-
-        [Сизнинг] китобингиз (бу|шу) ерда
-        [Сенинг] китобинг (бу|шу) ерда
+      reverse: '[Сизнинг] китобингиз (бу|шу) ерда'
   translations:
     en: Your book is here.
 - id: s.home.16
@@ -358,19 +350,17 @@ sentences:
     en: Where('s| is) my (phone|telephone)?
 - id: s.home.25
   node: uz.home.things
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Telefoningiz stol ustida.
       tokens: [{surface: Telefoningiz, lexemes: [{lexeme: telefon, surface: Telefon, base: true}, {lexeme: poss-2, surface: ingiz}, {lexeme: nom}]}, {surface: stol, lexemes: [{lexeme: stol, base: true}, {lexeme: nom}]}, {surface: ustida, lexemes: [{lexeme: ust, surface: ust, base: true}, {lexeme: poss-3, surface: i}, {lexeme: loc, surface: da}]}]
-      reverse: |-
-        [Sizning] telefoningiz (stol ustida|stolda)
-        [Sening] telefoning (stol ustida|stolda)
+      reverse: '[Sizning] telefoningiz (stol ustida|stolda)'
     uz-Cyrl/standard:
       text: Телефонингиз стол устида.
       tokens: [{surface: Телефонингиз, lexemes: [{lexeme: telefon, surface: Телефон, base: true}, {lexeme: poss-2, surface: ингиз}, {lexeme: nom}]}, {surface: стол, lexemes: [{lexeme: stol, base: true}, {lexeme: nom}]}, {surface: устида, lexemes: [{lexeme: ust, surface: уст, base: true}, {lexeme: poss-3, surface: и}, {lexeme: loc, surface: да}]}]
-      reverse: |-
-        [Сизнинг] телефонингиз (стол устида|столда)
-        [Сенинг] телефонинг (стол устида|столда)
+      reverse: '[Сизнинг] телефонингиз (стол устида|столда)'
   translations:
     en: Your (phone|telephone) is on the table.
 - id: s.home.26

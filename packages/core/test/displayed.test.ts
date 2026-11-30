@@ -41,8 +41,8 @@ const NAMED: readonly (readonly [string, string | undefined, string, readonly st
   // Word cards: the words as the lexicon spells them, the wrong ones too; the glosses are English.
   ["es", undefined, "match-pairs:lexeme:buenas-tardes+lexeme:gracias+lexeme:sí+lexeme:no+lexeme:buenos-días", ["lexeme:buenas-tardes", "lexeme:gracias", "lexeme:sí", "lexeme:no", "lexeme:buenos-días"], []],
   ["es", undefined, "select-image:lexeme:hola", ["lexeme:buenos-días", "lexeme:hola", "lexeme:bien"], []],
-  // ¿Tú estás bien? with its gap, and the options (estás among él, tú, me).
-  ["es", undefined, "gap-fill:s.u01.20", [ESTAR_2S, "lexeme:bien", "lexeme:él", "lexeme:tú", "lexeme:me"], []],
+  // ¿Tú estás bien? with its gap, and the options (tú, él, yo).
+  ["es", undefined, "gap-fill:s.u01.20", [ESTAR_2S, "lexeme:bien", "lexeme:tú", "lexeme:él", "lexeme:yo"], []],
   // A spelling card: only the right spelling is a form of the word (No, gracias).
   ["es", undefined, "spelling-choice:s.u01.6:gracias", ["lexeme:no", "lexeme:gracias"], []],
   // Soy Daniel., and the parts offered as the lexicon spells them.

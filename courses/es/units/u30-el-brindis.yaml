@@ -77,12 +77,12 @@ sentences:
 - id: s.u30.6
   node: es.u30.los-ochenta
   tags:
-  - {persons: {addressee: f}}
+  - {persons: {addressee: f, address: familiar}}
   forms:
     es-Latn/standard:
       text: Abuela, ¡qué linda estás esta noche!
       tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: qué, lexeme: qué}, {surface: linda, lexeme: lindo, feats: {Gender: Fem, Number: Sing}}, {surface: estás, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: esta, lexeme: este, feats: {Gender: Fem, Number: Sing}, n: 5, head: 6, rel: det}, {surface: noche, lexeme: noche, feats: {Number: Sing}, n: 6}]
-      reverse: (Abuela|Abuelita) qué linda (estás [tú]|tú estás|está [usted]|usted está) esta noche
+      reverse: (Abuela|Abuelita) qué linda (estás [tú]|tú estás) esta noche
   translations:
     en: |-
       (Grandma|Grandmother|Abuela), you look (so|really|very) (lovely|beautiful|pretty) tonight!
@@ -213,21 +213,25 @@ sentences:
     en: (Grandpa and Grandma|Grandfather and Grandmother|My grandparents|The grandparents) (fought|struggled|worked) (hard|so hard|a lot) for this family.
 - id: s.u30.18
   node: es.u30.sin-embargo
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Gracias por todos tus sacrificios, abuela.
       tokens: [{surface: Gracias, lexeme: gracias}, {surface: por, lexeme: por, n: 2, head: 5, rel: case}, {surface: todos, lexeme: todo, feats: {Gender: Masc, Number: Plur}, n: 3, head: 5, rel: det}, {surface: tus, lexeme: tu, feats: {Gender: Masc, Number: Plur}, n: 4, head: 5, rel: det}, {surface: sacrificios, lexeme: sacrificio, feats: {Number: Plur}, n: 5}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}}]
-      reverse: '[Muchas] gracias por todos (tus|sus) sacrificios (abuela|abuelita)'
+      reverse: '[Muchas] gracias por todos tus sacrificios (abuela|abuelita)'
   translations:
     en: Thank you for all your sacrifices, (Grandma|Grandmother|Abuela).
 - id: s.u30.19
   node: es.u30.sin-embargo
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Aunque pasen los años, nunca vamos a olvidar lo que hiciste.
       tokens: [{surface: Aunque, lexeme: aunque}, {surface: pasen, lexeme: pasar, feats: {Mood: Sub, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 3, head: 4, rel: det}, {surface: años, lexeme: año, feats: {Number: Plur}, n: 4}, {surface: nunca, lexeme: nunca}, {surface: vamos, lexeme: ir, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a}, {surface: olvidar, lexeme: olvidar, feats: {VerbForm: Inf}}, {surface: lo, lexeme: lo-que}, {surface: que, lexeme: lo-que}, {surface: hiciste, lexeme: hacer, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Past, VerbForm: Fin}}]
       reverse: |-
-        Aunque pasen los años nunca (vamos a olvidar|olvidaremos) lo que (hiciste|hizo|hicieron)
+        Aunque pasen los años nunca (vamos a olvidar|olvidaremos) lo que hiciste
         Aunque pasen los años, no vamos a olvidar nunca lo que hiciste
         Aunque pasen los años, nosotros nunca vamos a olvidar lo que hiciste
         Nunca vamos a olvidar lo que hiciste, aunque pasen los años
@@ -347,18 +351,18 @@ sentences:
 - id: s.u30.31
   node: es.u30.raices
   tags:
-  - {persons: {speaker: m}}
+  - {persons: {speaker: m, addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Estoy orgulloso de ser tu nieto, abuela.
       tokens: [{surface: Estoy, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: orgulloso, lexeme: orgulloso, feats: {Gender: Masc, Number: Sing}}, {surface: de, lexeme: de}, {surface: ser, lexeme: ser, feats: {VerbForm: Inf}}, {surface: tu, lexeme: tu, feats: {Gender: Masc, Number: Sing}, n: 5, head: 6, rel: det}, {surface: nieto, lexeme: nieto, feats: {Number: Sing}, n: 6}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}}]
-      reverse: '[Yo] estoy orgulloso de ser (tu|su) nieto (abuela|abuelita)'
+      reverse: '[Yo] estoy orgulloso de ser tu nieto (abuela|abuelita)'
   translations:
     en: (I'm|I am) proud (to be|of being) your grandson, (Grandma|Grandmother|Abuela).
 - id: s.u30.32
   node: es.u30.raices
   tags:
-  - {persons: {speaker: f, addressee: m}}
+  - {persons: {speaker: f, addressee: m, address: familiar}}
   forms:
     es-Latn/standard:
       text: Y yo estoy orgullosa de ser tu abuela, mi'jo.
@@ -401,6 +405,8 @@ sentences:
     en: Let's (drink|toast|make a toast) to (Grandma|Grandmother|Abuela), to the family and to the future!
 - id: s.u30.36
   node: es.u30.levantemos
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¡Felicidades, abuela! ¡Que cumplas muchos más!

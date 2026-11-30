@@ -120,14 +120,13 @@ sentences:
 - id: s.u12.6
   node: es.u12.cuando-era-nino
   tags:
-  - {persons: {addressee: m}}
+  - {persons: {addressee: m, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Dónde tú vivías cuando eras niño?
       tokens: [{surface: Dónde, lexeme: dónde}, {surface: tú, lexeme: tú}, {surface: vivías, lexeme: vivir, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Imp, VerbForm: Fin}}, {surface: cuando, lexeme: cuando}, {surface: eras, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Imp, VerbForm: Fin}}, {surface: niño, lexeme: niño, feats: {Gender: Masc, Number: Sing}}]
       reverse: |-
         (Dónde tú vivías|Dónde vivías [tú]) cuando (eras|tú eras) (niño|chiquito|pequeño)
-        (Dónde usted vivía|Dónde vivía [usted]) cuando (era|usted era) (niño|chiquito|pequeño)
         ¿Tú dónde vivías cuando eras niño?
   translations:
     en: Where did you (live|use to live) when you were (a child|a kid|a boy|little|young|small)?
@@ -328,14 +327,13 @@ sentences:
 - id: s.u12.23
   node: es.u12.los-juegos
   tags:
-  - {persons: {addressee: m}}
+  - {persons: {addressee: m, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Tú empinabas papalote cuando eras niño?
       tokens: [{surface: Tú, lexeme: tú}, {surface: empinabas, lexeme: empinar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Imp, VerbForm: Fin}}, {surface: papalote, lexeme: papalote, feats: {Number: Sing}}, {surface: cuando, lexeme: cuando}, {surface: eras, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Imp, VerbForm: Fin}}, {surface: niño, lexeme: niño, feats: {Gender: Masc, Number: Sing}}]
       reverse: |-
         (Tú empinabas|Empinabas [tú]) (papalote|papalotes) cuando (eras|tú eras) (niño|chiquito|pequeño)
-        (Usted empinaba|Empinaba [usted]) (papalote|papalotes) cuando (era|usted era) (niño|chiquito|pequeño)
         ¿Tú volabas papalotes cuando eras niño?
         ¿Tú volabas papalote cuando eras niño?
   translations:
@@ -426,12 +424,14 @@ sentences:
     en: (Now|These days) I speak more Spanish than (before|I used to|I did before).
 - id: s.u12.30
   node: es.u12.antes
+  tags:
+  - {persons: {addressee: pl}}
   forms:
     es-Latn/standard:
       text: ¿Qué hacían ustedes cuando no había luz?
       tokens: [{surface: Qué, lexeme: qué}, {surface: hacían, lexeme: hacer, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Imp, VerbForm: Fin}}, {surface: ustedes, lexeme: ustedes, feats: {Number: Plur}}, {surface: cuando, lexeme: cuando}, {surface: 'no', lexeme: 'no'}, {surface: había, lexeme: hay, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: luz, lexeme: luz, feats: {Number: Sing}}]
       reverse: |-
-        (Qué hacían [ustedes]|Qué ustedes hacían|Qué hacías [tú]|Qué tú hacías|Qué hacía [usted]|Qué usted hacía) cuando no había (luz|electricidad|corriente)
+        (Qué hacían [ustedes]|Qué ustedes hacían) cuando no había (luz|electricidad|corriente)
         ¿Ustedes qué hacían cuando no había luz?
   translations:
     en: What did you (do|use to do) when there was no (electricity|power|light)?

@@ -182,19 +182,17 @@ sentences:
     en: My (older|elder|big) brother's name('s| is) Bobur.
 - id: s.family.13
   node: uz.family.who
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Onangizning ismi nima?
       tokens: [{surface: Onangizning, lexemes: [{lexeme: ona, surface: Ona, base: true}, {lexeme: poss-2, surface: ngiz}, {lexeme: gen, surface: ning}]}, {surface: ismi, lexemes: [{lexeme: ism, surface: ism, base: true}, {lexeme: poss-3, surface: i}, {lexeme: nom}]}, {surface: nima, lexemes: [{lexeme: nima, base: true}, {lexeme: nom}]}]
-      reverse: |-
-        [Sizning] (onangizning|oyingizning) (ismi|ismlari) nima
-        [Sening] (onangning|oyingning) ismi nima
+      reverse: '[Sizning] (onangizning|oyingizning) (ismi|ismlari) nima'
     uz-Cyrl/standard:
       text: Онангизнинг исми нима?
       tokens: [{surface: Онангизнинг, lexemes: [{lexeme: ona, surface: Она, base: true}, {lexeme: poss-2, surface: нгиз}, {lexeme: gen, surface: нинг}]}, {surface: исми, lexemes: [{lexeme: ism, surface: исм, base: true}, {lexeme: poss-3, surface: и}, {lexeme: nom}]}, {surface: нима, lexemes: [{lexeme: nima, base: true}, {lexeme: nom}]}]
-      reverse: |-
-        [Сизнинг] (онангизнинг|ойингизнинг) (исми|исмлари) нима
-        [Сенинг] (онангнинг|ойингнинг) исми нима
+      reverse: '[Сизнинг] (онангизнинг|ойингизнинг) (исми|исмлари) нима'
   translations:
     en: What('s| is) your (mother's|mom's|mum's) name?
 - id: s.family.14
@@ -258,19 +256,17 @@ sentences:
       I haven't got a younger brother.
 - id: s.family.18
   node: uz.family.siblings
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Opangiz bormi?
       tokens: [{surface: Opangiz, lexemes: [{lexeme: opa, surface: Opa, base: true}, {lexeme: poss-2, surface: ngiz}, {lexeme: nom}]}, {surface: bormi, lexemes: [{lexeme: bor, surface: bor, base: true}, {lexeme: q, surface: mi}]}]
-      reverse: |-
-        [Sizning] opangiz bormi
-        [Sening] opang bormi
+      reverse: '[Sizning] opangiz bormi'
     uz-Cyrl/standard:
       text: Опангиз борми?
       tokens: [{surface: Опангиз, lexemes: [{lexeme: opa, surface: Опа, base: true}, {lexeme: poss-2, surface: нгиз}, {lexeme: nom}]}, {surface: борми, lexemes: [{lexeme: bor, surface: бор, base: true}, {lexeme: q, surface: ми}]}]
-      reverse: |-
-        [Сизнинг] опангиз борми
-        [Сенинг] опанг борми
+      reverse: '[Сизнинг] опангиз борми'
   translations:
     en: |-
       Do you have (an older|an elder|a big) sister?
@@ -292,25 +288,23 @@ sentences:
       I('ve| have) got (older|elder|big) brothers.
 - id: s.family.20
   node: uz.family.we
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Yaxshimisiz?
       tokens: [{surface: Yaxshimisiz, lexemes: [{lexeme: yaxshi, surface: Yaxshi, base: true}, {lexeme: q, surface: mi}, {lexeme: cop-2, surface: siz}]}]
       reverse: |-
         [Siz] (yaxshimisiz|qalaysiz|qandaysiz)
-        [Sen] (yaxshimisan|qalaysan|qandaysan)
         Ahvolingiz qanday
         Ahvolingiz qalay
-        Ahvoling qalay
     uz-Cyrl/standard:
       text: Яхшимисиз?
       tokens: [{surface: Яхшимисиз, lexemes: [{lexeme: yaxshi, surface: Яхши, base: true}, {lexeme: q, surface: ми}, {lexeme: cop-2, surface: сиз}]}]
       reverse: |-
         [Сиз] (яхшимисиз|қалайсиз|қандайсиз)
-        [Сен] (яхшимисан|қалайсан|қандайсан)
         Аҳволингиз қандай
         Аҳволингиз қалай
-        Аҳволинг қалай
   translations:
     en: |-
       How are you?
@@ -454,6 +448,8 @@ sentences:
     en: My (younger|little) brother is a good (boy|kid|child).
 - id: s.family.30
   node: uz.family.and-you
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Yaxshi, rahmat. Sizchi?
@@ -473,23 +469,21 @@ sentences:
       I('m| am) (fine|good|well|OK|okay), (thank you|thanks). (And you|What about you|How about you)?
 - id: s.family.31
   node: uz.family.and-you
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Oilangiz yaxshimi?
       tokens: [{surface: Oilangiz, lexemes: [{lexeme: oila, surface: Oila, base: true}, {lexeme: poss-2, surface: ngiz}, {lexeme: nom}]}, {surface: yaxshimi, lexemes: [{lexeme: yaxshi, surface: yaxshi, base: true}, {lexeme: q, surface: mi}]}]
       reverse: |-
         [Sizning] oilangiz yaxshimi
-        [Sening] oilang yaxshimi
         Oilangiz qalay
-        Oilang qalay
     uz-Cyrl/standard:
       text: Оилангиз яхшими?
       tokens: [{surface: Оилангиз, lexemes: [{lexeme: oila, surface: Оила, base: true}, {lexeme: poss-2, surface: нгиз}, {lexeme: nom}]}, {surface: яхшими, lexemes: [{lexeme: yaxshi, surface: яхши, base: true}, {lexeme: q, surface: ми}]}]
       reverse: |-
         [Сизнинг] оилангиз яхшими
-        [Сенинг] оиланг яхшими
         Оилангиз қалай
-        Оиланг қалай
   translations:
     en: |-
       How('s| is) your family?

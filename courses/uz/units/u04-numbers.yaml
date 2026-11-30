@@ -136,6 +136,8 @@ sentences:
       I('ve| have) got two books.
 - id: s.numbers.8
   node: uz.numbers.how-many
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Sizda nechta kitob bor?
@@ -143,35 +145,29 @@ sentences:
       reverse: |-
         Sizda (nechta|necha) kitob bor
         [Sizning] (nechta|necha) kitobingiz bor
-        Senda (nechta|necha) kitob bor
-        [Sening] (nechta|necha) kitobing bor
     uz-Cyrl/standard:
       text: Сизда нечта китоб бор?
       tokens: [{surface: Сизда, lexemes: [{lexeme: siz, surface: Сиз, base: true}, {lexeme: loc, surface: да}]}, {surface: нечта, lexemes: [{lexeme: necha, surface: неч, base: true}, {lexeme: count, surface: та}]}, {surface: китоб, lexemes: [{lexeme: kitob, base: true}, {lexeme: nom}]}, {surface: бор, lexeme: bor}]
       reverse: |-
         Сизда (нечта|неча) китоб бор
         [Сизнинг] (нечта|неча) китобингиз бор
-        Сенда (нечта|неча) китоб бор
-        [Сенинг] (нечта|неча) китобинг бор
   translations:
     en: |-
       How many books do you have?
       How many books have you got?
 - id: s.numbers.9
   node: uz.numbers.how-many
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Nechta akangiz bor?
       tokens: [{surface: Nechta, lexemes: [{lexeme: necha, surface: Nech, base: true}, {lexeme: count, surface: ta}]}, {surface: akangiz, lexemes: [{lexeme: aka, surface: aka, base: true}, {lexeme: poss-2, surface: ngiz}, {lexeme: nom}]}, {surface: bor, lexeme: bor}]
-      reverse: |-
-        [Sizning] (nechta|necha) akangiz bor
-        [Sening] (nechta|necha) akang bor
+      reverse: '[Sizning] (nechta|necha) akangiz bor'
     uz-Cyrl/standard:
       text: Нечта акангиз бор?
       tokens: [{surface: Нечта, lexemes: [{lexeme: necha, surface: Неч, base: true}, {lexeme: count, surface: та}]}, {surface: акангиз, lexemes: [{lexeme: aka, surface: ака, base: true}, {lexeme: poss-2, surface: нгиз}, {lexeme: nom}]}, {surface: бор, lexeme: bor}]
-      reverse: |-
-        [Сизнинг] (нечта|неча) акангиз бор
-        [Сенинг] (нечта|неча) аканг бор
+      reverse: '[Сизнинг] (нечта|неча) акангиз бор'
   translations:
     en: |-
       How many (older|elder|big) brothers do you have?
@@ -240,6 +236,8 @@ sentences:
     en: My (younger|little) brother is (eight|8) [years old].
 - id: s.numbers.14
   node: uz.numbers.age
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Siz necha yoshdasiz?
@@ -247,20 +245,14 @@ sentences:
       reverse: |-
         [Siz] necha yoshdasiz
         Yoshingiz nechada
-        [Sen] necha yoshdasan
-        Yoshing nechada
         Sizning yoshingiz nechada
-        Sening yoshing nechada
     uz-Cyrl/standard:
       text: Сиз неча ёшдасиз?
       tokens: [{surface: Сиз, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: неча, lexeme: necha}, {surface: ёшдасиз, lexemes: [{lexeme: yosh, surface: ёш, base: true}, {lexeme: loc, surface: да}, {lexeme: cop-2, surface: сиз}]}]
       reverse: |-
         [Сиз] неча ёшдасиз
         Ёшингиз нечада
-        [Сен] неча ёшдасан
-        Ёшинг нечада
         Сизнинг ёшингиз нечада
-        Сенинг ёшинг нечада
   translations:
     en: How old are you?
 - id: s.numbers.15
@@ -519,19 +511,17 @@ sentences:
     en: (Her|His) daughter is (five|5) [years old].
 - id: s.numbers.32
   node: uz.numbers.children
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Nechta farzandingiz bor?
       tokens: [{surface: Nechta, lexemes: [{lexeme: necha, surface: Nech, base: true}, {lexeme: count, surface: ta}]}, {surface: farzandingiz, lexemes: [{lexeme: farzand, surface: farzand, base: true}, {lexeme: poss-2, surface: ingiz}, {lexeme: nom}]}, {surface: bor, lexeme: bor}]
-      reverse: |-
-        [Sizning] (nechta|necha) (farzandingiz|bolangiz) bor
-        [Sening] (nechta|necha) (farzanding|bolang) bor
+      reverse: '[Sizning] (nechta|necha) (farzandingiz|bolangiz) bor'
     uz-Cyrl/standard:
       text: Нечта фарзандингиз бор?
       tokens: [{surface: Нечта, lexemes: [{lexeme: necha, surface: Неч, base: true}, {lexeme: count, surface: та}]}, {surface: фарзандингиз, lexemes: [{lexeme: farzand, surface: фарзанд, base: true}, {lexeme: poss-2, surface: ингиз}, {lexeme: nom}]}, {surface: бор, lexeme: bor}]
-      reverse: |-
-        [Сизнинг] (нечта|неча) (фарзандингиз|болангиз) бор
-        [Сенинг] (нечта|неча) (фарзандинг|боланг) бор
+      reverse: '[Сизнинг] (нечта|неча) (фарзандингиз|болангиз) бор'
   translations:
     en: |-
       How many children do you have?

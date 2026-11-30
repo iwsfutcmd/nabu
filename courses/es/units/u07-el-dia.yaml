@@ -35,11 +35,13 @@ sentences:
     en: I (get up|wake up) early.
 - id: s.u07.3
   node: es.u07.me-levanto
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Tú te levantas temprano?
       tokens: [{surface: Tú, lexeme: tú}, {surface: te, lexeme: te}, {surface: levantas, lexeme: levantarse, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: temprano, lexeme: temprano}]
-      reverse: (Tú te levantas|Te levantas [tú]|Usted se levanta|Se levanta [usted]|Ustedes se levantan|Se levantan [ustedes]) temprano
+      reverse: (Tú te levantas|Te levantas [tú]) temprano
   translations:
     en: Do you (get up|wake up) early?
 - id: s.u07.4
@@ -198,13 +200,15 @@ sentences:
       [On] Wednesday, I( work|'m working).
 - id: s.u07.17
   node: es.u07.los-dias
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Qué tú haces los lunes?
       tokens: [{surface: Qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: haces, lexeme: hacer, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 4, head: 5, rel: det}, {surface: lunes, lexeme: lunes, feats: {Number: Plur}, n: 5}]
       reverse: |-
-        (Qué tú haces|Qué haces [tú]|Qué usted hace|Qué hace [usted]|Qué ustedes hacen|Qué hacen [ustedes]) los lunes
-        Los lunes (qué tú haces|qué haces [tú]|qué usted hace|qué hace [usted]|qué ustedes hacen|qué hacen [ustedes])
+        (Qué tú haces|Qué haces [tú]) los lunes
+        Los lunes (qué tú haces|qué haces [tú])
         ¿Tú qué haces los lunes?
   translations:
     en: |-
@@ -289,12 +293,14 @@ sentences:
     en: (Grandma|Grandmother|Granny|My grandma|My grandmother|My granny) (watches|is watching) the (soap opera|soap|novela|telenovela).
 - id: s.u07.24
   node: es.u07.la-novela
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Tú ves la novela?
       tokens: [{surface: Tú, lexeme: tú}, {surface: ves, lexeme: ver, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: novela, lexeme: novela, feats: {Number: Sing}, n: 4}]
       reverse: |-
-        (Tú ves|Ves [tú]|Usted ve|Ve [usted]|Ustedes ven|Ven [ustedes]) la (novela|telenovela)
+        (Tú ves|Ves [tú]) la (novela|telenovela)
         ¿Tú miras la novela?
   translations:
     en: (Do you watch|Are you watching) the (soap opera|soap|novela|telenovela)?
@@ -372,12 +378,14 @@ sentences:
       Not right now, I'm working.
 - id: s.u07.31
   node: es.u07.estoy-trabajando
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Qué tú estás haciendo?
       tokens: [{surface: Qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: estás, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: haciendo, lexeme: hacer, feats: {VerbForm: Ger}}]
       reverse: |-
-        (Qué tú estás haciendo|Qué estás haciendo [tú]|Qué usted está haciendo|Qué está haciendo [usted]|Qué ustedes están haciendo|Qué están haciendo [ustedes]|Qué tú haces|Qué haces [tú])
+        (Qué tú estás haciendo|Qué estás haciendo [tú]|Qué tú haces|Qué haces [tú])
         ¿Tú qué estás haciendo?
   translations:
     en: What are you doing?

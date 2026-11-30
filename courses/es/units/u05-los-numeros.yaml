@@ -36,11 +36,13 @@ sentences:
       (I'd like|I would like) three (tostones|fried plantains).
 - id: s.u05.3
   node: es.u05.dos-cafecitos
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Cuántos tostones tú quieres?
       tokens: [{surface: Cuántos, lexeme: cuánto, feats: {Gender: Masc, Number: Plur}}, {surface: tostones, lexeme: tostón, feats: {Number: Plur}}, {surface: tú, lexeme: tú}, {surface: quieres, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
-      reverse: Cuántos tostones (tú quieres|quieres [tú]|usted quiere|quiere [usted]|ustedes quieren|quieren [ustedes])
+      reverse: Cuántos tostones (tú quieres|quieres [tú])
   translations:
     en: |-
       How many (tostones|fried plantains) do you want?
@@ -135,12 +137,14 @@ sentences:
     en: Ten (tostones|fried plantains) and a colada, please.
 - id: s.u05.12
   node: es.u05.seis-diez
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Abuela, ¿cuántos cafecitos tú tomas?
       tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: cuántos, lexeme: cuánto, feats: {Gender: Masc, Number: Plur}}, {surface: cafecitos, lexeme: cafecito, feats: {Number: Plur}}, {surface: tú, lexeme: tú}, {surface: tomas, lexeme: tomar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
       reverse: |-
-        Abuela cuántos (cafecitos|cafés) (tú tomas|tomas [tú]|usted toma|toma [usted])
+        Abuela cuántos (cafecitos|cafés) (tú tomas|tomas [tú])
         ¿Cuántos cafecitos tú tomas, abuela?
   translations:
     en: |-
@@ -213,12 +217,14 @@ sentences:
       We have lunch at one [o'clock].
 - id: s.u05.19
   node: es.u05.que-hora-es
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿A qué hora tú comes?
       tokens: [{surface: A, lexeme: a, n: 1, head: 2, rel: case}, {surface: qué, lexeme: qué, n: 2}, {surface: hora, lexeme: hora, feats: {Number: Sing}}, {surface: tú, lexeme: tú}, {surface: comes, lexeme: comer, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
       reverse: |-
-        A qué hora (tú comes|comes [tú]|usted come|come [usted]|ustedes comen|comen [ustedes])
+        A qué hora (tú comes|comes [tú])
         ¿Tú a qué hora comes?
   translations:
     en: |-
@@ -227,12 +233,14 @@ sentences:
       When do you eat?
 - id: s.u05.20
   node: es.u05.cuantos-anos
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Cuántos años tú tienes?
       tokens: [{surface: Cuántos, lexeme: cuánto, feats: {Gender: Masc, Number: Plur}}, {surface: años, lexeme: año, feats: {Number: Plur}}, {surface: tú, lexeme: tú}, {surface: tienes, lexeme: tener, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
       reverse: |-
-        Cuántos años (tú tienes|tienes [tú]|usted tiene|tiene [usted]|ustedes tienen|tienen [ustedes])
+        Cuántos años (tú tienes|tienes [tú])
         ¿Tú cuántos años tienes?
   translations:
     en: How old are you?
@@ -268,6 +276,7 @@ sentences:
 - id: s.u05.24
   node: es.u05.cuantos-anos
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   forms:
     es-Latn/standard:

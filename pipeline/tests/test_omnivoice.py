@@ -246,7 +246,8 @@ def test_a_new_reference_makes_the_clips_cloned_from_the_old_one_stale(
     assert all(c.license == "CC-BY-NC-4.0" for c in index.clips)
     diags, compiled = compile_course(course, core_cli)
     assert compiled is not None, [d.format() for d in diags.items if d.severity == "error"]
-    assert not [d for d in diags.items if d.lint.startswith("audio.")]
+    # Fresh clips nobody has heard yet: only that is said of them.
+    assert [d.lint for d in diags.items if d.lint.startswith("audio.")] == ["audio.unchecked"]
 
     # Cast again with another seed: a different voice, so every clip is stale.
     cast_reference(course, v, "مَرْحَبا! أَنا سامي.", "male, young adult", 8, designer)

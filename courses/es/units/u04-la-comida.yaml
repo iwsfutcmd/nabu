@@ -35,11 +35,13 @@ sentences:
     en: Daniel (eats|is eating) (chicken and rice|rice with chicken|arroz con pollo).
 - id: s.u04.3
   node: es.u04.arroz-con-pollo
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Tú comes pollo?
       tokens: [{surface: Tú, lexeme: tú}, {surface: comes, lexeme: comer, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: pollo, lexeme: pollo, feats: {Number: Sing}}]
-      reverse: (Tú comes pollo|Comes [tú] pollo|Usted come pollo|Come [usted] pollo|Ustedes comen pollo|Comen [ustedes] pollo)
+      reverse: (Tú comes pollo|Comes [tú] pollo)
   translations:
     en: |-
       Do you eat chicken?
@@ -57,11 +59,13 @@ sentences:
       (I'm|I am) eating (rice and black beans|rice with black beans|black beans and rice).
 - id: s.u04.5
   node: es.u04.arroz-con-pollo
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Tú comes congrí?
       tokens: [{surface: Tú, lexeme: tú}, {surface: comes, lexeme: comer, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: congrí, lexeme: congrí, feats: {Number: Sing}}]
-      reverse: (Tú comes congrí|Comes [tú] congrí|Usted come congrí|Come [usted] congrí|Ustedes comen congrí|Comen [ustedes] congrí)
+      reverse: (Tú comes congrí|Comes [tú] congrí)
   translations:
     en: |-
       Do you eat (congrí|rice and beans)?
@@ -69,6 +73,7 @@ sentences:
 - id: s.u04.6
   node: es.u04.arroz-con-pollo
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   forms:
     es-Latn/standard:
@@ -110,11 +115,13 @@ sentences:
       I like [the] congrí very much.
 - id: s.u04.9
   node: es.u04.me-gusta
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Te gusta el pollo?
       tokens: [{surface: Te, lexeme: te}, {surface: gusta, lexeme: gustar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: pollo, lexeme: pollo, feats: {Number: Sing}, n: 4}]
-      reverse: (Te gusta el pollo|A ti te gusta el pollo|Le gusta el pollo|A usted le gusta el pollo|Les gusta el pollo|A ustedes les gusta el pollo)
+      reverse: (Te gusta el pollo|A ti te gusta el pollo)
   translations:
     en: |-
       Do you like chicken?
@@ -144,11 +151,13 @@ sentences:
       I like [the] (fried sweet plantains|fried ripe plantains).
 - id: s.u04.12
   node: es.u04.me-gusta
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Te gustan los tostones?
       tokens: [{surface: Te, lexeme: te}, {surface: gustan, lexeme: gustar, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 3, head: 4, rel: det}, {surface: tostones, lexeme: tostón, feats: {Number: Plur}, n: 4}]
-      reverse: (Te gustan los tostones|A ti te gustan los tostones|Le gustan los tostones|A usted le gustan los tostones|Les gustan los tostones|A ustedes les gustan los tostones)
+      reverse: (Te gustan los tostones|A ti te gustan los tostones)
   translations:
     en: |-
       Do you like (tostones|fried green plantains|fried plantains)?
@@ -167,12 +176,14 @@ sentences:
       Yes, I like them very much.
 - id: s.u04.14
   node: es.u04.que-tu-quieres
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Qué tú quieres?
       tokens: [{surface: Qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: quieres, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
       reverse: |-
-        (Qué tú quieres|Qué quieres [tú]|Qué usted quiere|Qué quiere [usted]|Qué ustedes quieren|Qué quieren [ustedes])
+        (Qué tú quieres|Qué quieres [tú])
         ¿Tú qué quieres?
   translations:
     en: |-
@@ -200,11 +211,13 @@ sentences:
     en: (Water|Some water|A water|A glass of water), please.
 - id: s.u04.17
   node: es.u04.que-tu-quieres
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Tú quieres un tostón?
       tokens: [{surface: Tú, lexeme: tú}, {surface: quieres, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: tostón, lexeme: tostón, feats: {Number: Sing}, n: 4}]
-      reverse: (Tú quieres un tostón|Quieres [tú] un tostón|Usted quiere un tostón|Quiere [usted] un tostón|Ustedes quieren un tostón|Quieren [ustedes] un tostón)
+      reverse: (Tú quieres un tostón|Quieres [tú] un tostón)
   translations:
     en: |-
       Do you want a (tostón|fried plantain)?
@@ -278,13 +291,13 @@ sentences:
     en: A (café con leche|coffee with milk|milky coffee|latte), please.
 - id: s.u04.24
   node: es.u04.cafecito
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Tú tomas café con leche?
       tokens: [{surface: Tú, lexeme: tú}, {surface: tomas, lexeme: tomar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: café, lexeme: café, feats: {Number: Sing}}, {surface: con, lexeme: con, n: 4, head: 5, rel: case}, {surface: leche, lexeme: leche, feats: {Number: Sing}, n: 5}]
-      reverse: |-
-        (Tú (tomas|bebes)|(Tomas|Bebes) [tú]|Usted (toma|bebe)|(Toma|Bebe) [usted]) café con leche
-        (Ustedes (toman|beben)|(Toman|Beben) [ustedes]) café con leche
+      reverse: (Tú (tomas|bebes)|(Tomas|Bebes) [tú]) café con leche
   translations:
     en: |-
       Do you drink (café con leche|coffee with milk)?
@@ -301,13 +314,14 @@ sentences:
     en: Daniel (wants|would like) a colada.
 - id: s.u04.26
   node: es.u04.cafecito
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Qué tú quieres tomar?
       tokens: [{surface: Qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: quieres, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: tomar, lexeme: tomar, feats: {VerbForm: Inf}}]
       reverse: |-
-        Qué (tú quieres|quieres [tú]|usted quiere|quiere [usted]) (tomar|beber)
-        Qué (ustedes quieren|quieren [ustedes]) (tomar|beber)
+        Qué (tú quieres|quieres [tú]) (tomar|beber)
         ¿Tú qué quieres tomar?
   translations:
     en: |-
@@ -339,11 +353,13 @@ sentences:
       (Grandma|Grandmother|Granny|My grandma|My grandmother) and I are drinking coffee.
 - id: s.u04.29
   node: es.u04.tengo-hambre
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Tú tienes hambre?
       tokens: [{surface: Tú, lexeme: tú}, {surface: tienes, lexeme: tener, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: hambre, lexeme: hambre, feats: {Number: Sing}}]
-      reverse: (Tú tienes hambre|Tienes [tú] hambre|Usted tiene hambre|Tiene [usted] hambre|Ustedes tienen hambre|Tienen [ustedes] hambre)
+      reverse: (Tú tienes hambre|Tienes [tú] hambre)
   translations:
     en: Are you hungry?
 - id: s.u04.30

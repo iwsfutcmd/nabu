@@ -304,7 +304,7 @@ sentences:
 - id: s.u27.28
   node: es.u27.guantanamera
   tags:
-  - {persons: {addressee: f}}
+  - {persons: {addressee: f, address: familiar}}
   forms:
     es-Latn/standard:
       text: Lili, ¿tú te sabías los versos de memoria cuando eras niña?
@@ -332,11 +332,13 @@ sentences:
     en: In Miami (it's|it is) hot (in January and [in] July|in July and [in] January).
 - id: s.u27.31
   node: es.u27.rosa-blanca
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Un amigo sincero te da la mano cuando la necesitas.
       tokens: [{surface: Un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: amigo, lexeme: amigo, feats: {Number: Sing}, n: 2}, {surface: sincero, lexeme: sincero, feats: {Gender: Masc, Number: Sing}, n: 3, head: 2, rel: amod}, {surface: te, lexeme: te}, {surface: da, lexeme: dar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 6, head: 7, rel: det}, {surface: mano, lexeme: mano, feats: {Number: Sing}, n: 7}, {surface: cuando, lexeme: cuando}, {surface: la, lexeme: lo, feats: {Gender: Fem, Number: Sing}}, {surface: necesitas, lexeme: necesitar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
-      reverse: Un amigo sincero (te da la mano cuando la necesitas|le da la mano cuando la necesita)
+      reverse: Un amigo sincero te da la mano cuando la necesitas
   translations:
     en: A (sincere|true|real) friend (gives you a hand|lends you a hand|helps you) when you need it.
 - id: s.u27.32
@@ -353,7 +355,7 @@ sentences:
 - id: s.u27.33
   node: es.u27.rosa-blanca
   tags:
-  - {persons: {speaker: m}}
+  - {persons: {speaker: m, addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Para serte franco, abuela, yo nunca había leído a Martí.
@@ -367,7 +369,7 @@ sentences:
 - id: s.u27.34
   node: es.u27.rosa-blanca
   tags:
-  - {persons: {speaker: f, addressee: m}}
+  - {persons: {speaker: f, addressee: m, address: familiar}}
   forms:
     es-Latn/standard:
       text: Para serte franca, mi'jo, yo lloro cuando leo ese poema.

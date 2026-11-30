@@ -30,6 +30,8 @@ sentences:
       We (make|do|have) a video call to Havana ([on] Sundays|every Sunday).
 - id: s.u22.2
   node: es.u22.la-videollamada
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Tía, ¿tú me oyes? Yo no te oigo bien.
@@ -55,14 +57,13 @@ sentences:
       Today the connection is (really|very) bad.
 - id: s.u22.4
   node: es.u22.la-videollamada
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Tú tienes wifi en la casa, o estás en el parque?
       tokens: [{surface: Tú, lexeme: tú}, {surface: tienes, lexeme: tener, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: wifi, lexeme: wifi, feats: {Number: Sing}}, {surface: en, lexeme: en, n: 4, head: 6, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 5, head: 6, rel: det}, {surface: casa, lexeme: casa, feats: {Number: Sing}, n: 6}, {surface: o, lexeme: o}, {surface: estás, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: en, lexeme: en, n: 9, head: 11, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 10, head: 11, rel: det}, {surface: parque, lexeme: parque, feats: {Number: Sing}, n: 11}]
-      reverse: |-
-        (Tú tienes|Tienes [tú]) wifi en [la] casa o (tú estás|estás [tú]) en el parque
-        (Usted tiene|Tiene [usted]) wifi en [la] casa o (usted está|está [usted]) en el parque
-        ¿Ustedes tienen wifi en la casa, o están en el parque?
+      reverse: (Tú tienes|Tienes [tú]) wifi en [la] casa o (tú estás|estás [tú]) en el parque
   translations:
     en: (Do you have|Have you got) wifi at home, or are you (in|at) the park?
 - id: s.u22.5
@@ -94,6 +95,7 @@ sentences:
 - id: s.u22.7
   node: es.u22.la-videollamada
   tags:
+  - {persons: {addressee: sg, address: familiar}}
   - {register: colloquial}
   forms:
     es-Latn/standard:
@@ -113,6 +115,8 @@ sentences:
     en: The call (dropped|cut out|got cut off) (when|while) Yunior was talking about baseball.
 - id: s.u22.9
   node: es.u22.se-cayo
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Tía, te congelaste. No te veo.
@@ -147,6 +151,8 @@ sentences:
     en: The power went (out|off), and (in|with) this heat (there's|there is) no fan.
 - id: s.u22.12
   node: es.u22.se-cayo
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: No te oigo nada, Yunior. ¿Ya vino la corriente?
@@ -156,6 +162,8 @@ sentences:
     en: I (can't|cannot) hear (you at all|anything), Yunior. (Is the power back|Has the power come back|Did the power come back|Is the power on) [yet]?
 - id: s.u22.13
   node: es.u22.se-cayo
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: No cuelgues todavía, Yunior. Abuela quiere hablar con Marisol.
@@ -178,6 +186,8 @@ sentences:
       With the blackouts, Marisol cannot sleep because of the heat.
 - id: s.u22.15
   node: es.u22.me-alegra
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Me alegra que estés bien, tía.
@@ -189,14 +199,14 @@ sentences:
       I am glad that you're well, Auntie.
 - id: s.u22.16
   node: es.u22.me-alegra
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¡Qué bueno que vengas a vernos en el verano!
       tokens: [{surface: Qué, lexeme: qué}, {surface: bueno, lexeme: bueno, feats: {Gender: Masc, Number: Sing}}, {surface: que, lexeme: que}, {surface: vengas, lexeme: venir, feats: {Mood: Sub, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a}, {surface: vernos, lexemes: [{lexeme: ver, surface: ver, base: true, feats: {VerbForm: Inf}}, {lexeme: nos, surface: nos, feats: {Number: Plur}}]}, {surface: en, lexeme: en, n: 8, head: 10, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 9, head: 10, rel: det}, {surface: verano, lexeme: verano, feats: {Number: Sing}, n: 10}]
       reverse: |-
         (Qué bueno|Qué bien|Qué alegría) que vengas a vernos (en el verano|este verano)
-        ¡Qué bueno que venga a vernos en el verano!
-        ¡Qué bueno que vengan a vernos en el verano!
         ¡Qué bueno que nos vengas a ver en el verano!
   translations:
     en: |-
@@ -206,6 +216,8 @@ sentences:
       I am so glad that you're coming to see us in the summer!
 - id: s.u22.17
   node: es.u22.me-alegra
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Siento que no puedas venir a la Nochebuena, tía.
@@ -217,6 +229,8 @@ sentences:
       I am sorry that you cannot come to Christmas Eve, Auntie.
 - id: s.u22.18
   node: es.u22.me-alegra
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: A Abuela le alegra mucho que la llames.
@@ -224,8 +238,6 @@ sentences:
       reverse: |-
         A (Abuela|la abuela|mi abuela) le alegra mucho que la llames
         Abuela se alegra mucho de que la llames
-        A Abuela le alegra mucho que la llame
-        A Abuela le alegra mucho que la llamen
   translations:
     en: |-
       (Grandma|Grandmother|Abuela|My grandma|My grandmother) is (very|really|so) (glad|happy) [that] you call her.
@@ -241,13 +253,14 @@ sentences:
     en: (How great|How wonderful|How nice|It's great|That's great|It's so good) [that] Yunior has a new job!
 - id: s.u22.20
   node: es.u22.me-alegra
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Yo también te extraño, y siento que estemos tan lejos.
       tokens: [{surface: Yo, lexeme: yo}, {surface: también, lexeme: también}, {surface: te, lexeme: te}, {surface: extraño, lexeme: extrañar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: y, lexeme: y}, {surface: siento, lexeme: sentir, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: que, lexeme: que}, {surface: estemos, lexeme: estar, feats: {Mood: Sub, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: tan, lexeme: tan}, {surface: lejos, lexeme: lejos}]
       reverse: |-
         [Yo] también te extraño y siento que estemos tan lejos
-        Yo también los extraño, y siento que estemos tan lejos
         Yo también te extraño, y lamento que estemos tan lejos
         Yo también te echo de menos, y siento que estemos tan lejos
   translations:
@@ -318,14 +331,14 @@ sentences:
       I am worried that the package won't arrive before Christmas.
 - id: s.u22.26
   node: es.u22.me-preocupa
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Te mandé una recarga para que puedas llamarnos.
       tokens: [{surface: Te, lexeme: te}, {surface: mandé, lexeme: mandar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: una, lexeme: un, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: recarga, lexeme: recarga, feats: {Number: Sing}, n: 4}, {surface: para, lexeme: para}, {surface: que, lexeme: que}, {surface: puedas, lexeme: poder, feats: {Mood: Sub, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: llamarnos, lexemes: [{lexeme: llamar, surface: llamar, base: true, feats: {VerbForm: Inf}}, {lexeme: nos, surface: nos, feats: {Number: Plur}}]}]
       reverse: |-
         [Yo] te mandé una recarga para que (puedas llamarnos|nos puedas llamar)
-        Le mandé una recarga para que pueda llamarnos
-        Les mandé una recarga para que puedan llamarnos
         Te envié una recarga para que puedas llamarnos
   translations:
     en: I sent you (a top-up|a recharge|some phone credit|phone credit) (so|so that) you can call us.
@@ -342,6 +355,8 @@ sentences:
       Grandma is worried that Marisol does not have medicine for her blood pressure.
 - id: s.u22.28
   node: es.u22.me-preocupa
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: 'No te preocupes, tía: el paquete llega la semana que viene.'

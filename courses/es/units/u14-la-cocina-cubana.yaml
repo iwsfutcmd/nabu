@@ -16,12 +16,14 @@ nodes:
 sentences:
 - id: s.u14.1
   node: es.u14.ven-a-la-cocina
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Daniel, ven a la cocina con tu hermana.
       tokens: [{surface: Daniel, lexeme: daniel}, {surface: ven, lexeme: venir, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {surface: a, lexeme: a, n: 3, head: 5, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: cocina, lexeme: cocina, feats: {Number: Sing}, n: 5}, {surface: con, lexeme: con, n: 6, head: 8, rel: case}, {surface: tu, lexeme: tu, feats: {Gender: Fem, Number: Sing}, n: 7, head: 8, rel: det}, {surface: hermana, lexeme: hermano, feats: {Gender: Fem, Number: Sing}, n: 8}]
       reverse: |-
-        Daniel (ven a la cocina con tu hermana|venga a la cocina con su hermana)
+        Daniel ven a la cocina con tu hermana
         Ven a la cocina con tu hermana, Daniel.
   translations:
     en: |-
@@ -43,20 +45,24 @@ sentences:
       (We're|We are) going to (cook|make) picadillo today[, (darling|honey|sweetheart|my love|dear)].
 - id: s.u14.3
   node: es.u14.ven-a-la-cocina
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Primero, pica esta cebolla.
       tokens: [{surface: Primero, lexeme: primero, feats: {Gender: Masc, Number: Sing}}, {surface: pica, lexeme: picar, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {surface: esta, lexeme: este, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: cebolla, lexeme: cebolla, feats: {Number: Sing}, n: 4}]
-      reverse: Primero (pica|pique|piquen) esta cebolla
+      reverse: Primero pica esta cebolla
   translations:
     en: First, (chop|dice|cut up) this onion.
 - id: s.u14.4
   node: es.u14.ven-a-la-cocina
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Pica el ajo también, pero bien chiquito.
       tokens: [{surface: Pica, lexeme: picar, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 2, head: 3, rel: det}, {surface: ajo, lexeme: ajo, feats: {Number: Sing}, n: 3}, {surface: también, lexeme: también}, {surface: pero, lexeme: pero}, {surface: bien, lexeme: bien}, {surface: chiquito, lexeme: chiquito, feats: {Gender: Masc, Number: Sing}}]
-      reverse: (Pica|Pique|Piquen) el ajo también pero (bien chiquito|bien chiquitico|muy chiquito|muy pequeño|bien fino|muy fino)
+      reverse: Pica el ajo también pero (bien chiquito|bien chiquitico|muy chiquito|muy pequeño|bien fino|muy fino)
   translations:
     en: (Chop|Dice|Cut up) the garlic too, but (really|very) (small|fine|finely).
 - id: s.u14.5
@@ -84,6 +90,8 @@ sentences:
       Picadillo's made with meat, onion and garlic.
 - id: s.u14.7
   node: es.u14.ven-a-la-cocina
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Toma, mi'jo, pica tú la cebolla y yo pico el ajo.
@@ -141,13 +149,14 @@ sentences:
       You make sofrito with garlic, (onion|onions) and (pepper|bell pepper|green pepper).
 - id: s.u14.12
   node: es.u14.asi-se-hace
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Ahora échale la carne al sofrito.
       tokens: [{surface: Ahora, lexeme: ahora}, {surface: échale, lexemes: [{lexeme: echar, surface: écha, base: true, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {lexeme: le, surface: le}]}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: carne, lexeme: carne, feats: {Number: Sing}, n: 5}, {surface: al, lexeme: al, n: 6, head: 7, rel: case}, {surface: sofrito, lexeme: sofrito, feats: {Number: Sing}, n: 7}]
       reverse: |-
-        Ahora (échale|echa|échele|eche|agrégale|agrega|ponle|pon) la carne al sofrito
-        Ahora agréguele la carne al sofrito.
+        Ahora (échale|echa|agrégale|agrega|ponle|pon) la carne al sofrito
         Ahora añádele la carne al sofrito.
   translations:
     en: Now (add|put) the (meat|beef) (to|into|in) the sofrito.
@@ -168,12 +177,14 @@ sentences:
       (Then|Next|After that|Afterwards) (a little|a bit of|some) salt is added.
 - id: s.u14.14
   node: es.u14.asi-se-hace
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Échale comino también, pero no mucho.
       tokens: [{surface: Échale, lexemes: [{lexeme: echar, surface: Écha, base: true, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {lexeme: le, surface: le}]}, {surface: comino, lexeme: comino, feats: {Number: Sing}}, {surface: también, lexeme: también}, {surface: pero, lexeme: pero}, {surface: 'no', lexeme: 'no'}, {surface: mucho, lexeme: mucho, feats: {Gender: Masc, Number: Sing}}]
       reverse: |-
-        (Échale|Echa|Échele|Eche|Ponle|Pon) comino también pero no (mucho|demasiado)
+        (Échale|Echa|Ponle|Pon) comino también pero no (mucho|demasiado)
         Agrega comino también, pero no mucho.
         Agrégale comino también, pero no mucho.
         Añádele comino también, pero no mucho.
@@ -216,34 +227,40 @@ sentences:
     en: In Miami (they sell mojo|mojo is sold|you can buy mojo) in (bottles|jars), but (Grandma|Abuela|my grandma) makes it [herself].
 - id: s.u14.18
   node: es.u14.yuca-con-mojo
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Pica el ajo y échalo en la naranja agria.
       tokens: [{surface: Pica, lexeme: picar, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 2, head: 3, rel: det}, {surface: ajo, lexeme: ajo, feats: {Number: Sing}, n: 3}, {surface: y, lexeme: y}, {surface: échalo, lexemes: [{lexeme: echar, surface: écha, base: true, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {lexeme: lo, surface: lo}]}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 8, head: 9, rel: det}, {surface: naranja, lexeme: naranja-agria, n: 9}, {surface: agria, lexeme: naranja-agria}]
       reverse: |-
-        (Pica el ajo y échalo|Pique el ajo y échelo|Piquen el ajo y échenlo) en la naranja agria
+        Pica el ajo y échalo en la naranja agria
         Pica el ajo y ponlo en la naranja agria.
         Pica el ajo y agrégalo a la naranja agria.
   translations:
     en: (Chop|Dice) the garlic and (put|add) it (to|into|in) the (sour orange|bitter orange|Seville orange) [juice].
 - id: s.u14.19
   node: es.u14.yuca-con-mojo
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Después, fríe el ajo un poco en el aceite.
       tokens: [{surface: Después, lexeme: después}, {surface: fríe, lexeme: freír, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: ajo, lexeme: ajo, feats: {Number: Sing}, n: 4}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}}, {surface: poco, lexeme: poco}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 8, head: 9, rel: det}, {surface: aceite, lexeme: aceite, feats: {Number: Sing}, n: 9}]
       reverse: |-
-        Después (fríe|fría|frían) el ajo un poco en [el] aceite
-        Después (fríe|fría|frían) un poco el ajo en [el] aceite
+        Después fríe el ajo un poco en [el] aceite
+        Después fríe un poco el ajo en [el] aceite
   translations:
     en: (Then|Next|After that|Afterwards) fry the garlic (a little|a bit|for a bit) in [the] oil.
 - id: s.u14.20
   node: es.u14.yuca-con-mojo
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Ahora échale el mojo a la yuca.
       tokens: [{surface: Ahora, lexeme: ahora}, {surface: échale, lexemes: [{lexeme: echar, surface: écha, base: true, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {lexeme: le, surface: le}]}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 4, head: 5, rel: det}, {surface: mojo, lexeme: mojo, feats: {Number: Sing}, n: 5}, {surface: a, lexeme: a, n: 6, head: 8, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 7, head: 8, rel: det}, {surface: yuca, lexeme: yuca, feats: {Number: Sing}, n: 8}]
-      reverse: Ahora (échale|echa|échele|eche|ponle|pon) el mojo a la yuca
+      reverse: Ahora (échale|echa|ponle|pon) el mojo a la yuca
   translations:
     en: Now (pour|put) the mojo (on|over) the (yuca|cassava).
 - id: s.u14.21
@@ -286,6 +303,7 @@ sentences:
 - id: s.u14.24
   node: es.u14.coman
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   forms:
     es-Latn/standard:
@@ -301,6 +319,7 @@ sentences:
 - id: s.u14.25
   node: es.u14.coman
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   forms:
     es-Latn/standard:
@@ -314,6 +333,7 @@ sentences:
 - id: s.u14.26
   node: es.u14.coman
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   forms:
     es-Latn/standard:
@@ -338,6 +358,7 @@ sentences:
 - id: s.u14.28
   node: es.u14.coman
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   forms:
     es-Latn/standard:
@@ -350,40 +371,48 @@ sentences:
     en: (Doña Ofelia|Mrs. Ofelia|Miss Ofelia|Ms. Ofelia), take (some|a little) picadillo home [with you].
 - id: s.u14.29
   node: es.u14.no-abras
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: No eches mucha sal al picadillo.
       tokens: [{surface: 'No', lexeme: 'no'}, {surface: eches, lexeme: echar, feats: {Mood: Imp, Number: Sing, Person: '2', Polarity: Neg, VerbForm: Fin}}, {surface: mucha, lexeme: mucho, feats: {Gender: Fem, Number: Sing}}, {surface: sal, lexeme: sal, feats: {Number: Sing}}, {surface: al, lexeme: al, n: 5, head: 6, rel: case}, {surface: picadillo, lexeme: picadillo, feats: {Number: Sing}, n: 6}]
       reverse: |-
-        No (le eches|eches|le eche|eche|le echen|echen|le pongas|pongas) (mucha|tanta|demasiada) sal al picadillo
+        No (le eches|eches|le pongas|pongas) (mucha|tanta|demasiada) sal al picadillo
         No eches mucha sal en el picadillo.
   translations:
     en: (Don't|Do not) (put|add) (too much|a lot of|much|so much) salt (in|to|into|on) the picadillo.
 - id: s.u14.30
   node: es.u14.no-abras
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Revuelve el picadillo, pero no revuelvas el arroz.
       tokens: [{surface: Revuelve, lexeme: revolver, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 2, head: 3, rel: det}, {surface: picadillo, lexeme: picadillo, feats: {Number: Sing}, n: 3}, {surface: pero, lexeme: pero}, {surface: 'no', lexeme: 'no'}, {surface: revuelvas, lexeme: revolver, feats: {Mood: Imp, Number: Sing, Person: '2', Polarity: Neg, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 7, head: 8, rel: det}, {surface: arroz, lexeme: arroz, feats: {Number: Sing}, n: 8}]
-      reverse: (Revuelve el picadillo pero no revuelvas|Revuelva el picadillo pero no revuelva|Revuelvan el picadillo pero no revuelvan) el arroz
+      reverse: Revuelve el picadillo pero no revuelvas el arroz
   translations:
     en: Stir the picadillo, but (don't|do not) stir the rice.
 - id: s.u14.31
   node: es.u14.no-abras
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Pon los frijoles negros en la olla de presión.
       tokens: [{surface: Pon, lexeme: poner, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {surface: los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 2, head: 3, rel: det}, {surface: frijoles, lexeme: frijol, feats: {Number: Plur}, n: 3}, {surface: negros, lexeme: negro, feats: {Gender: Masc, Number: Plur}, n: 4, head: 3, rel: amod}, {surface: en, lexeme: en, n: 5, head: 7, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 6, head: 7, rel: det}, {surface: olla, lexeme: olla-de-presión, n: 7}, {surface: de, lexeme: olla-de-presión}, {surface: presión, lexeme: olla-de-presión}]
-      reverse: (Pon|Ponga|Pongan|Echa|Eche|Echen) los frijoles negros en la olla de presión
+      reverse: (Pon|Echa) los frijoles negros en la olla de presión
   translations:
     en: Put the black beans (in|into) the pressure cooker.
 - id: s.u14.32
   node: es.u14.no-abras
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: No abras la olla de presión ahora, mi vida.
       tokens: [{surface: 'No', lexeme: 'no'}, {surface: abras, lexeme: abrir, feats: {Mood: Imp, Number: Sing, Person: '2', Polarity: Neg, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: olla, lexeme: olla-de-presión, n: 4}, {surface: de, lexeme: olla-de-presión}, {surface: presión, lexeme: olla-de-presión}, {surface: ahora, lexeme: ahora}, {surface: mi, lexeme: mi, feats: {Gender: Fem, Number: Sing}, n: 8, head: 9, rel: det}, {surface: vida, lexeme: vida, feats: {Number: Sing}, n: 9}]
-      reverse: No (abras|abra|abran) la olla de presión ahora [mi (vida|amor|cielo)]
+      reverse: No abras la olla de presión ahora [mi (vida|amor|cielo)]
   translations:
     en: |-
       (Don't|Do not) open the pressure cooker (now|yet), (darling|honey|sweetheart|my love|dear).
@@ -391,6 +420,7 @@ sentences:
 - id: s.u14.33
   node: es.u14.no-abras
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   forms:
     es-Latn/standard:
@@ -406,11 +436,13 @@ sentences:
       (Doña Ofelia|Mrs. Ofelia|Miss Ofelia|Ms. Ofelia), (don't|do not) open the pressure cooker, please.
 - id: s.u14.34
   node: es.u14.no-abras
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Haz los frijoles hoy y cómelos mañana.
       tokens: [{surface: Haz, lexeme: hacer, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {surface: los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 2, head: 3, rel: det}, {surface: frijoles, lexeme: frijol, feats: {Number: Plur}, n: 3}, {surface: hoy, lexeme: hoy}, {surface: y, lexeme: y}, {surface: cómelos, lexemes: [{lexeme: comer, surface: cóme, base: true, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {lexeme: lo, surface: los, feats: {Number: Plur}}]}, {surface: mañana, lexeme: mañana}]
-      reverse: (Haz los frijoles hoy y cómelos|Haga los frijoles hoy y cómalos|Hagan los frijoles hoy y cómanlos) mañana
+      reverse: Haz los frijoles hoy y cómelos mañana
   translations:
     en: (Make|Cook) the beans today and eat them tomorrow.
 - id: s.u14.35

@@ -46,13 +46,14 @@ sentences:
       Daniel's writing a letter to his aunt in Cuba.
 - id: s.u15.3
   node: es.u15.querida-tia
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: 'Querida tía: ¿cómo estás? Te extraño mucho.'
       tokens: [{surface: Querida, lexeme: querido, feats: {Gender: Fem, Number: Sing}, n: 1, head: 2, rel: amod}, {surface: tía, lexeme: tío, feats: {Gender: Fem, Number: Sing}, n: 2}, {surface: cómo, lexeme: cómo}, {surface: estás, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: Te, lexeme: te}, {surface: extraño, lexeme: extrañar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: mucho, lexeme: mucho}]
       reverse: |-
         Querida tía (cómo estás [tú]|cómo tú estás|qué tal) [yo] te extraño mucho
-        Querida tía (cómo está [usted]|cómo usted está) [yo] la extraño mucho
         Querida tía (cómo estás [tú]|cómo tú estás|qué tal) [yo] te echo mucho de menos
   translations:
     en: |-
@@ -60,13 +61,15 @@ sentences:
       Dear Tía, how are you? I miss you so much.
 - id: s.u15.4
   node: es.u15.querida-tia
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Aquí en Miami te extrañamos mucho.
       tokens: [{surface: Aquí, lexeme: aquí}, {surface: en, lexeme: en, n: 2, head: 3, rel: case}, {surface: Miami, lexeme: miami, n: 3}, {surface: te, lexeme: te}, {surface: extrañamos, lexeme: extrañar, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: mucho, lexeme: mucho}]
       reverse: |-
-        Aquí en Miami [nosotros|nosotras] (te|lo|la|los|las) extrañamos mucho
-        [Nosotros|Nosotras] (te|lo|la|los|las) extrañamos mucho aquí en Miami
+        Aquí en Miami [nosotros|nosotras] te extrañamos mucho
+        [Nosotros|Nosotras] te extrañamos mucho aquí en Miami
   translations:
     en: |-
       Here in Miami we miss you (so much|a lot|very much).
@@ -173,12 +176,14 @@ sentences:
     en: I (got there|arrived|was) late, but I sent the (package|parcel).
 - id: s.u15.13
   node: es.u15.la-hache
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: A ver, ¿qué tú le mandas a Yunior?
       tokens: [{surface: A, lexeme: a}, {surface: ver, lexeme: ver, feats: {VerbForm: Inf}}, {surface: qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: le, lexeme: le}, {surface: mandas, lexeme: mandar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 7, head: 8, rel: case}, {surface: Yunior, lexeme: yunior, n: 8}]
       reverse: |-
-        (A ver|Vamos a ver) (qué tú le mandas|qué le mandas [tú]|qué usted le manda|qué le manda [usted]|qué ustedes le mandan|qué le mandan [ustedes]) a Yunior
+        (A ver|Vamos a ver) (qué tú le mandas|qué le mandas [tú]) a Yunior
         A ver, ¿tú qué le mandas a Yunior?
   translations:
     en: Let's see, what are you sending (Yunior|to Yunior)?
@@ -251,22 +256,26 @@ sentences:
     en: (Great|Wonderful|How nice|That's great|Good)! The (package|parcel) (has arrived|already arrived|has already arrived|arrived|is here).
 - id: s.u15.20
   node: es.u15.b-y-v
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Mis viejos te mandan muchos besos.
       tokens: [{surface: Mis, lexeme: mi, feats: {Gender: Masc, Number: Plur}}, {surface: viejos, lexeme: viejo, feats: {Gender: Masc, Number: Plur}}, {surface: te, lexeme: te}, {surface: mandan, lexeme: mandar, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: muchos, lexeme: mucho, feats: {Gender: Masc, Number: Plur}}, {surface: besos, lexeme: beso, feats: {Number: Plur}}]
-      reverse: Mis (viejos|padres|papás) (te|le|les) (mandan|envían) muchos besos
+      reverse: Mis (viejos|padres|papás) te (mandan|envían) muchos besos
   translations:
     en: |-
       My (parents|folks|old folks) send you (lots of|many|a lot of) kisses.
       My (parents|folks|old folks) send you (lots of love|their love|all their love).
 - id: s.u15.21
   node: es.u15.b-y-v
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Te mando una foto de la familia.
       tokens: [{surface: Te, lexeme: te}, {surface: mando, lexeme: mandar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: una, lexeme: un, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: foto, lexeme: foto, feats: {Number: Sing}, n: 4}, {surface: de, lexeme: de, n: 5, head: 7, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 6, head: 7, rel: det}, {surface: familia, lexeme: familia, feats: {Number: Sing}, n: 7}]
-      reverse: '[Yo] (te|le|les) (mando|envío) una foto de la familia'
+      reverse: '[Yo] te (mando|envío) una foto de la familia'
   translations:
     en: (I'm sending|I am sending|I send|I'll send) you a (photo|picture) of the family.
 - id: s.u15.22
@@ -302,11 +311,13 @@ sentences:
       Grandpa's getting old, but he's very well.
 - id: s.u15.24
   node: es.u15.b-y-v
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Vivimos bien, pero te extrañamos.
       tokens: [{surface: Vivimos, lexeme: vivir, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: bien, lexeme: bien}, {surface: pero, lexeme: pero}, {surface: te, lexeme: te}, {surface: extrañamos, lexeme: extrañar, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}]
-      reverse: '[Nosotros|Nosotras] vivimos bien pero (te|lo|la|los|las) extrañamos'
+      reverse: '[Nosotros|Nosotras] vivimos bien pero te extrañamos'
   translations:
     en: |-
       We (live|are living) well, but we miss you.
@@ -314,6 +325,7 @@ sentences:
 - id: s.u15.25
   node: es.u15.ll-y-y
   tags:
+  - {persons: {addressee: sg, address: familiar}}
   - {register: colloquial}
   forms:
     es-Latn/standard:
@@ -321,8 +333,6 @@ sentences:
       tokens: [{surface: Ayer, lexeme: ayer}, {surface: te, lexeme: te}, {surface: llamé, lexeme: llamar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: pero, lexeme: pero}, {surface: 'no', lexeme: 'no'}, {surface: cogiste, lexeme: coger, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Past, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 7, head: 8, rel: det}, {surface: tubo, lexeme: tubo, feats: {Number: Sing}, n: 8}]
       reverse: |-
         (Ayer te llamé|Te llamé ayer) pero no (cogiste el (tubo|teléfono)|contestaste|me contestaste)
-        (Ayer (lo|la) llamé|(Lo|La) llamé ayer) pero no (cogió el (tubo|teléfono)|contestó|me contestó)
-        (Ayer (los|las) llamé|(Los|Las) llamé ayer) pero no (cogieron el (tubo|teléfono)|contestaron|me contestaron)
         Yo te llamé ayer, pero no cogiste el tubo.
         Ayer te llamé, pero tú no cogiste el tubo.
   translations:
@@ -424,13 +434,15 @@ sentences:
       I am putting the shoes in the package.
 - id: s.u15.34
   node: es.u15.suena-igual
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¡Hecho! Mañana te mando las fotos.
       tokens: [{surface: Hecho, lexeme: hecho}, {surface: Mañana, lexeme: mañana}, {surface: te, lexeme: te}, {surface: mando, lexeme: mandar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: las, lexeme: el, feats: {Gender: Fem, Number: Plur}, n: 5, head: 6, rel: det}, {surface: fotos, lexeme: foto, feats: {Number: Plur}, n: 6}]
       reverse: |-
-        Hecho mañana [yo] (te|le|les) (mando|envío) las fotos
-        Hecho [yo] (te|le|les) (mando|envío) las fotos mañana
+        Hecho mañana [yo] te (mando|envío) las fotos
+        Hecho [yo] te (mando|envío) las fotos mañana
   translations:
     en: |-
       (Deal|Done|It's a deal|You got it)! (I'll send|I'm sending|I will send) you the (photos|pictures) tomorrow.
