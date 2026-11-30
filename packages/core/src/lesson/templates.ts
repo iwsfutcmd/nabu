@@ -1063,6 +1063,26 @@ const lexemePart = (course: CourseView, id: string, base: boolean): WordPart | u
 };
 
 /**
+ * What a lexeme is made of, where the lexicon lists it (ADR 0163: the bundle's `madeOf`): its bases and
+ * its pattern in the order the word writes them, each as a part of a word is shown (a base as the course
+ * writes it, with what it means; a pattern by its gloss). Undefined where it lists none, or where a part
+ * is missing from the bundle. The gloss dialog lists them.
+ */
+export const madeOf = (course: CourseView, id: string): readonly WordPart[] | undefined => {
+  const byId = lexemesById(course);
+  const ids = byId.get(id)?.madeOf;
+  if (ids === undefined) return undefined;
+  // Each gloss whole, not cut for a card: a verb's names the stem the word is made with (جستن "to seek
+  // (present stem جو-)" in دانشجو).
+  const parts = ids.map((part) => {
+    const shown = lexemePart(course, part, false);
+    const gloss = byId.get(part)?.gloss?.[course.supportKey];
+    return shown === undefined || gloss === undefined ? undefined : { ...shown, gloss };
+  });
+  return parts.every((p) => p !== undefined) ? parts : undefined;
+};
+
+/**
  * The form a token's base stands in, as a part of the word (ADR 0152): what the language calls its
  * feature values there (`labelOf`: those chosen on the token and its lexeme's own), credited to the
  * values chosen on the token. Undefined for a token that chooses none, or whose form has no name.

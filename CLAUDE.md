@@ -800,6 +800,9 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   and keeps its form apart (no carrier merged into the host). The transcription hyphenates it and stresses the word
   before it. A word whose own stress is not final carries U+0301 on that vowel in its form (bále); a ی or و the
   transcription would misread has a sign of no vowel before it in the form (دَرْیا). All REVIEW.
+- What a word is made of (ADR 0163, Proposed): a derivative's `base` and `pattern`, a compound's `base` list (دانشجو:
+  دانش + جستن), a prefix pattern's `head.at: before`; the bundle's `madeOf` (compiler `made_of`, one level), core
+  `madeOf`, listed in the gloss dialog as a sum (`PartsList`). Synchronic formations only (never تابستان); all REVIEW.
 
 ## Slovak notes (see docs/adr/0155)
 - courses/sk is standard Slovak for English speakers, A1 to early B1 in twenty units: forms from Mistrík (1988), the

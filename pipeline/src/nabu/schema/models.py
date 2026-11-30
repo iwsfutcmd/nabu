@@ -2614,6 +2614,15 @@ class On(BaseModel):
 type Require = Annotated[str, Field(pattern="^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$")]
 
 
+type Base = Annotated[
+    list[LexemeId],
+    Field(
+        description="A derivative's base lexeme, where something about the derivative is listed (ADR 0145: m3allem, from 3allam); a compound's bases, in the order the word writes them (ADR 0163: دانشجو, دانش + جستن). The glossary shows them (the bundle's `madeOf`).",
+        min_length=2,
+    ),
+]
+
+
 type SpelledAdditionalPropertyItem = Annotated[str, Field(min_length=1)]
 
 
@@ -2635,6 +2644,12 @@ class FunctionHead(BaseModel):
     takes: Annotated[list[PartOfSpeech], Field(min_length=1)]
     makes: PartOfSpeech
     sets: UdFeatures | None = None
+    at: Annotated[
+        Literal["before", "after"] | None,
+        Field(
+            description="Which side of its base it is written on: before for a prefix (ADR 0163: di- in دیروز); after when left out."
+        ),
+    ] = None
 
 
 type LexicalForm1 = Annotated[
@@ -6410,9 +6425,9 @@ class BundleManifest(BaseModel):
         frozen=True,
     )
     formatVersion: Annotated[
-        Literal[10],
+        Literal[11],
         Field(
-            description="10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated."
+            description="11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated."
         ),
     ]
     id: Annotated[
@@ -6760,13 +6775,16 @@ class Lexeme(BaseModel):
     scope: Scope | None = None
     concept: ConceptId | None = None
     base: Annotated[
-        LexemeId | None,
+        LexemeId | Base | None,
         Field(
-            description="A derivative's base lexeme, where something about the derivative is listed (ADR 0145: m3allem, from 3allam)."
+            description="A derivative's base lexeme, where something about the derivative is listed (ADR 0145: m3allem, from 3allam); a compound's bases, in the order the word writes them (ADR 0163: دانشجو, دانش + جستن). The glossary shows them (the bundle's `madeOf`)."
         ),
     ] = None
     pattern: Annotated[
-        LexemeId | None, Field(description="A derivative's function head (the agentive pattern).")
+        LexemeId | None,
+        Field(
+            description="A derivative's function head (the agentive pattern), written after its base unless its `head` says `at: before` (ADR 0163)."
+        ),
     ] = None
     spelled: Annotated[
         dict[OrthographyId, SpelledAdditionalProperty] | None,
@@ -7026,6 +7044,13 @@ class BundleLexeme(BaseModel):
         Field(
             description="Its parts beyond itself (ADR 0146: every part no rule gives): a lexical feature no default gives (lexeme:mano|Gender), a listed form or stem, a class, a leftover of an orthography. A lexeme with none is learned once itself is.",
             min_length=1,
+        ),
+    ] = None
+    madeOf: Annotated[
+        list[LexemeId] | None,
+        Field(
+            description="What it is made of, where the lexicon lists it (ADR 0163): its bases and its pattern, in the order the word writes them (دانشگاه: lexeme:danesh, lexeme:gah). One level: each is a lexeme of this lexicon.",
+            min_length=2,
         ),
     ] = None
     gloss: Annotated[

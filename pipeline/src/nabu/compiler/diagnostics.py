@@ -92,6 +92,13 @@ _LINTS = [
         "declare (lexicons/<lang>/language.yaml).",
     ),
     Lint(
+        "lexicon.part",
+        "error",
+        1,
+        "A lexeme is made of a base or a pattern that is not in the lexicon, or its pattern is a "
+        "free lexeme, not a head (ADR 0163: the glossary lists what a word is made of).",
+    ),
+    Lint(
         "lexicon.order",
         "error",
         1,

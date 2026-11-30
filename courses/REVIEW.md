@@ -185,6 +185,13 @@ With an account on a server, corrections also reach the review queue at `/admin/
     strangers as polite; تولدت مبارک and the family questions in unit 2 as the course wrote them. Audio: 595 clips
     the round trip had never heard were checked (47 fail and are held back; 203 await a listener); تو مرد هستی fails
     again in its second take, as short sentences in this voice often do.
+15. **What a word is made of** ([ADR 0163](../docs/adr/0163-word-formation-in-the-glossary.md), proposed 2026-11-30).
+    A tapped word's dialog lists its parts where lexicons/fa/lexemes.yaml gives them (`base`, `pattern`), all drafted:
+    compounds (دانشجو دانش + جستن, آشپزخانه آشپز + خانه, داروخانه, دستشویی دست + شستن + -i, خودکار, خوشمزه,
+    یخچال), derivatives (دانشگاه and ایستگاه with -gāh, دانش with -eš, آبی ابری آفتابی ایرانی قدیمی فارسی with -i,
+    زندگی, صبحانه with -āne, the ordinals with -om and -in, دیروز دیشب with di-, امروز with em-). Check each split
+    and each new gloss (the bases دانش, جستن, آش, پختن, دارو, دست, شستن, ایستادن, مزه, یخ, چال, ابر, آفتاب, ایران,
+    فارس, قدیم, زنده); left out as no longer heard as parts: تابستان, زمستان, خانواده, مهربان, پیاده.
 
 ## yue (Cantonese)
 

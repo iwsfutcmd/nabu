@@ -67,18 +67,36 @@ lexemes:
 - id: lexeme:abi
   pos: ADJ
   gloss: {en: blue}
+  base: lexeme:ab  # REVIEW: word formation drafted
+  pattern: lexeme:i.adj
   notes: {en: 'From آب, water.'}
   form: آبی
   spelled: {fa-Arab/standard: [آبی]}
+- id: lexeme:abr
+  pos: NOUN
+  gloss: {en: cloud}
+  form: اَبر
+  spelled: {fa-Arab/standard: [ابر]}
+  readings: {persian-transcription: abr}
 - id: lexeme:abri
   pos: ADJ
   gloss: {en: cloudy}
+  base: lexeme:abr  # REVIEW: word formation drafted
+  pattern: lexeme:i.adj
   notes: {en: 'From ابر, cloud.'}
   form: اَبری
   spelled: {fa-Arab/standard: [ابری]}
+- id: lexeme:aftab
+  pos: NOUN
+  gloss: {en: sun; sunshine}
+  form: آفتاب
+  spelled: {fa-Arab/standard: [آفتاب]}
+  readings: {persian-transcription: āftāb}
 - id: lexeme:aftabi
   pos: ADJ
   gloss: {en: sunny}
+  base: lexeme:aftab  # REVIEW: word formation drafted
+  pattern: lexeme:i.adj
   notes: {en: 'From آفتاب, sunshine.'}
   form: آفتابی
   spelled: {fa-Arab/standard: [آفتابی]}
@@ -115,6 +133,8 @@ lexemes:
     NumType: Ord
   gloss:
     en: 'last (before its noun: آخرین نامه)'
+  base: lexeme:akhar  # REVIEW: word formation drafted
+  pattern: lexeme:in.ord
   notes:
     en: Yousef 2018 section 8.1.2.1, p. 126.
   form: آخَرین
@@ -160,6 +180,10 @@ lexemes:
   notes: {en: 'Spoken Tehrani: اون (un), اونا (unā).'}
   form: آن
   spelled: {fa-Arab/standard: [آن]}
+- id: lexeme:ane
+  head: {takes: [NOUN, ADJ], makes: NOUN}
+  gloss: {en: '-āne: of, for (صبحانه, breakfast: the morning meal)'}
+  form: "انِه\u06df"
 - id: lexeme:anja
   pos: ADV
   feats: {PronType: Dem}
@@ -185,9 +209,23 @@ lexemes:
   spelled:
     fa-Arab/standard:
     - آسان
+- id: lexeme:ash
+  pos: NOUN
+  gloss: {en: soup; pottage}
+  form: آش
+  spelled: {fa-Arab/standard: [آش]}
+  readings: {persian-transcription: āš}
+- id: lexeme:ashpaz
+  pos: NOUN
+  gloss: {en: cook (a person)}
+  base: [lexeme:ash, lexeme:pokhtan]  # REVIEW: one who cooks soup
+  form: آشپَز
+  spelled: {fa-Arab/standard: [آشپز]}
+  readings: {persian-transcription: āšpaz}
 - id: lexeme:ashpazkhane
   pos: NOUN
   gloss: {en: kitchen}
+  base: [lexeme:ashpaz, lexeme:khane]  # REVIEW: word formation drafted
   notes: {en: Literally 'cook-house'.}
   form: "آشپَزخانِه\u06df"
   spelled: {fa-Arab/standard: [آشپزخانه]}
@@ -214,6 +252,8 @@ lexemes:
     NumType: Ord
   gloss:
     en: 'first (before its noun: اولین نامه)'
+  base: lexeme:avval  # REVIEW: word formation drafted
+  pattern: lexeme:in.ord
   notes:
     en: -in before the noun, with no ezafe (Yousef 2018 section 8.1.2, type A).
   form: اَوَّلین
@@ -424,6 +464,8 @@ lexemes:
     NumType: Ord
   gloss:
     en: fourth (after its noun)
+  base: lexeme:chahar  # REVIEW: word formation drafted
+  pattern: lexeme:om
   notes:
     en: The number and -om (Yousef 2018 section 8.1.2, type B).
   form: چَهارُم
@@ -445,6 +487,12 @@ lexemes:
   gloss: {en: Wednesday}
   form: "چَهارشَنبِه\u06df"
   spelled: {fa-Arab/standard: [چهارشنبه]}
+- id: lexeme:chal
+  pos: NOUN
+  gloss: {en: pit; hollow}
+  form: چال
+  spelled: {fa-Arab/standard: [چال]}
+  readings: {persian-transcription: čāl}
 - id: lexeme:chand
   pos: NUM
   feats: {NumType: Card}
@@ -458,6 +506,8 @@ lexemes:
     NumType: Ord
   gloss:
     en: 'which (in order)? (after its noun: نامهٔ چندم؟)'
+  base: lexeme:chand  # REVIEW: word formation drafted
+  pattern: lexeme:om
   notes:
     en: The question word of the ordinals.
   form: چَندُم
@@ -582,20 +632,33 @@ lexemes:
     NumType: Ord
   gloss:
     en: tenth (after its noun)
+  base: lexeme:dah  # REVIEW: word formation drafted
+  pattern: lexeme:om
   notes:
     en: The number and -om (Yousef 2018 section 8.1.2, type B).
   form: دَهُم
   spelled:
     fa-Arab/standard:
     - دهم
+- id: lexeme:danesh
+  pos: NOUN
+  gloss: {en: knowledge}
+  base: lexeme:danestan  # REVIEW: word formation drafted
+  pattern: lexeme:esh
+  form: دانِش
+  spelled: {fa-Arab/standard: [دانش]}
+  readings: {persian-transcription: dāneš}
 - id: lexeme:daneshgah
   pos: NOUN
   gloss: {en: university}
+  base: lexeme:danesh  # REVIEW: word formation drafted
+  pattern: lexeme:gah
   form: دانِشگاه
   spelled: {fa-Arab/standard: [دانشگاه]}
 - id: lexeme:daneshju
   pos: NOUN
   gloss: {en: (university) student}
+  base: [lexeme:danesh, lexeme:jostan]  # REVIEW: word formation drafted
   notes: {en: "A school pupil is دانش\u200cآموز."}
   image: {file: ../../courses/images/student.svg, license: CC0-1.0, provenance: {author: 'llm:claude@db6a47561192', status: draft}, source: Drawn for Nabu (courses/images)}
   form: دانِشجو
@@ -646,9 +709,16 @@ lexemes:
   gloss: {en: lesson; studies}
   form: دَرس
   spelled: {fa-Arab/standard: [درس]}
+- id: lexeme:daru
+  pos: NOUN
+  gloss: {en: medicine; drug}
+  form: دارو
+  spelled: {fa-Arab/standard: [دارو]}
+  readings: {persian-transcription: dāru}
 - id: lexeme:darukhane
   pos: NOUN
   gloss: {en: pharmacy; chemist's}
+  base: [lexeme:daru, lexeme:khane]  # REVIEW: word formation drafted
   form: "داروخانِه\u06df"
   spelled: {fa-Arab/standard: [داروخانه]}
 - id: lexeme:darya
@@ -670,9 +740,17 @@ lexemes:
   - {feats: {Tense: Pres}, form: دار, status: listed, statement: {author: 'llm:claude@rules-fa', status: draft}}
   allomorphs:
   - {spelled: {fa-Arab/standard: [دار]}}
+- id: lexeme:dast
+  pos: NOUN
+  gloss: {en: hand}
+  form: دَست
+  spelled: {fa-Arab/standard: [دست]}
+  readings: {persian-transcription: dast}
 - id: lexeme:dastshui
   pos: NOUN
   gloss: {en: toilet; restroom}
+  base: [lexeme:dast, lexeme:shostan]  # REVIEW: word formation drafted
+  pattern: lexeme:i.noun
   notes: {en: Literally 'hand-washing'. The bathroom with a shower is حمام (hammām).}
   form: دَستشویی
   spelled: {fa-Arab/standard: [دستشویی]}
@@ -696,6 +774,10 @@ lexemes:
   spelled:
     fa-Arab/standard:
     - دویست
+- id: lexeme:di
+  head: {takes: [NOUN], makes: ADV, at: before}
+  gloss: {en: 'di-: the last, yester- (دیروز, yesterday; دیشب, last night)'}
+  form: دی
 - id: lexeme:didan
   pos: VERB
   gloss: {en: to see (present stem بین-)}
@@ -721,11 +803,15 @@ lexemes:
 - id: lexeme:dirooz
   pos: ADV
   gloss: {en: yesterday}
+  base: lexeme:ruz  # REVIEW: word formation drafted
+  pattern: lexeme:di
   form: دیروز
   spelled: {fa-Arab/standard: [دیروز]}
 - id: lexeme:dishab
   pos: ADV
   gloss: {en: last night}
+  base: lexeme:shab  # REVIEW: word formation drafted
+  pattern: lexeme:di
   form: دیشَب
   spelled: {fa-Arab/standard: [دیشب]}
 - id: lexeme:do
@@ -761,6 +847,8 @@ lexemes:
     NumType: Ord
   gloss:
     en: second (after its noun)
+  base: lexeme:do  # REVIEW: word formation drafted
+  pattern: lexeme:om
   notes:
     en: 'Yousef 2018 table 8.2: dovvom.'
   form: دُوُّم
@@ -773,6 +861,8 @@ lexemes:
     NumType: Ord
   gloss:
     en: second (before its noun)
+  base: lexeme:dovvom  # REVIEW: word formation drafted
+  pattern: lexeme:in.ord
   notes:
     en: Yousef 2018 section 8.1.2, type A.
   form: دُوُّمین
@@ -784,9 +874,15 @@ lexemes:
   gloss: {en: far}
   form: دور
   spelled: {fa-Arab/standard: [دور]}
+- id: lexeme:em
+  head: {takes: [NOUN], makes: ADV, at: before}
+  gloss: {en: 'em-: this (امروز, today)'}
+  form: اِم
 - id: lexeme:emruz
   pos: ADV
   gloss: {en: today}
+  base: lexeme:ruz  # REVIEW: word formation drafted
+  pattern: lexeme:em
   form: اِمروز
   spelled: {fa-Arab/standard: [امروز]}
 - id: lexeme:esfahan
@@ -794,6 +890,10 @@ lexemes:
   gloss: {en: Isfahan (Esfahan)}
   form: اِصفَهان
   spelled: {fa-Arab/standard: [اصفهان]}
+- id: lexeme:esh
+  head: {takes: [VERB], makes: NOUN}
+  gloss: {en: '-eš: makes a noun of a verb (on its present stem: دانش, knowledge)'}
+  form: ِش
 - id: lexeme:esm
   pos: NOUN
   gloss: {en: name}
@@ -821,9 +921,17 @@ lexemes:
   gloss: {en: tomorrow}
   form: فَردا
   spelled: {fa-Arab/standard: [فردا]}
+- id: lexeme:fars
+  pos: PROPN
+  gloss: {en: Fars (the province)}
+  form: فارس
+  spelled: {fa-Arab/standard: [فارس]}
+  readings: {persian-transcription: fārs}
 - id: lexeme:farsi
   pos: NOUN
   gloss: {en: Persian (the language)}
+  base: lexeme:fars  # REVIEW: word formation drafted
+  pattern: lexeme:i.adj
   form: فارسی
   spelled: {fa-Arab/standard: [فارسی]}
 - id: lexeme:fasl
@@ -836,6 +944,10 @@ lexemes:
   gloss: {en: film; movie}
   form: فیلم
   spelled: {fa-Arab/standard: [فیلم]}
+- id: lexeme:gah
+  head: {takes: [NOUN, VERB], makes: NOUN}
+  gloss: {en: '-gāh: place of (دانشگاه, a university: a place of knowledge)'}
+  form: گاه
 - id: lexeme:garm
   pos: ADJ
   gloss: {en: warm; hot}
@@ -867,9 +979,17 @@ lexemes:
   spelled:
     fa-Arab/standard:
     - قبل
+- id: lexeme:ghadim
+  pos: ADJ
+  gloss: {en: ancient; of old}
+  form: قَدیم
+  spelled: {fa-Arab/standard: [قدیم]}
+  readings: {persian-transcription: qadim}
 - id: lexeme:ghadimi
   pos: ADJ
   gloss: {en: old (of things)}
+  base: lexeme:ghadim  # REVIEW: word formation drafted
+  pattern: lexeme:i.adj
   notes: {en: 'For people, old is پیر (pir).'}
   form: قَدیمی
   spelled: {fa-Arab/standard: [قدیمی]}
@@ -1113,12 +1233,24 @@ lexemes:
   spelled:
     fa-Arab/standard:
     - "هیچ\u200cکس"
+- id: lexeme:i.adj
+  head: {takes: [NOUN, PROPN, ADJ], makes: ADJ}
+  gloss: {en: '-i: of, from, like (makes an adjective: آبی, blue: the colour of water)'}
+  form: ی
+- id: lexeme:i.noun
+  head: {takes: [ADJ, NOUN, VERB], makes: NOUN}
+  gloss: {en: '-i, -gi after a silent -e: makes a noun (زندگی, life; دستشویی, a place to wash hands)'}
+  form: ی
 - id: lexeme:in
   pos: DET
   feats: {PronType: Dem}
   gloss: {en: this; these}
   form: این
   spelled: {fa-Arab/standard: [این]}
+- id: lexeme:in.ord
+  head: {takes: [ADJ], makes: ADJ}
+  gloss: {en: '-in: the ordinal that stands before its noun (اولین نامه, the first letter)'}
+  form: ین
 - id: lexeme:indef
   realises: {Definite: Ind}
   'on': {at: after, pos: [NOUN, ADJ, PROPN], lacks: [Definite]}
@@ -1159,9 +1291,17 @@ lexemes:
   notes: {en: 'اینجاست = اینجا + است. Spoken: اینجاس (injās).'}
   form: اینجا
   spelled: {fa-Arab/standard: [اینجا]}
+- id: lexeme:iran
+  pos: PROPN
+  gloss: {en: Iran}
+  form: ایران
+  spelled: {fa-Arab/standard: [ایران]}
+  readings: {persian-transcription: irān}
 - id: lexeme:irani
   pos: ADJ
   gloss: {en: Iranian}
+  base: lexeme:iran  # REVIEW: word formation drafted
+  pattern: lexeme:i.adj
   form: ایرانی
   spelled: {fa-Arab/standard: [ایرانی]}
 - id: lexeme:ishan
@@ -1176,9 +1316,19 @@ lexemes:
   spelled:
     fa-Arab/standard:
     - ایشان
+- id: lexeme:istadan
+  pos: VERB
+  gloss: {en: to stand; to stop (present stem ایست-)}
+  form: ایستادَن
+  spelled: {fa-Arab/standard: [ایستادن]}
+  readings: {persian-transcription: istādan}
+  forms:
+  - {feats: {Tense: Pres}, form: ایست, status: listed, statement: {author: 'llm:claude@word-formation', status: draft}}
 - id: lexeme:istgah
   pos: NOUN
   gloss: {en: station; stop}
+  base: lexeme:istadan  # REVIEW: word formation drafted
+  pattern: lexeme:gah
   form: ایستگاه
   spelled: {fa-Arab/standard: [ایستگاه]}
 - id: lexeme:jabe
@@ -1209,6 +1359,14 @@ lexemes:
   gloss: {en: Friday}
   form: "جُمعِه\u06df"
   spelled: {fa-Arab/standard: [جمعه]}
+- id: lexeme:jostan
+  pos: VERB
+  gloss: {en: to seek; to look for (present stem جو-)}
+  form: جُستَن
+  spelled: {fa-Arab/standard: [جستن]}
+  readings: {persian-transcription: jostan}
+  forms:
+  - {feats: {Tense: Pres}, form: جو, status: listed, statement: {author: 'llm:claude@word-formation', status: draft}}
 - id: lexeme:joz
   pos: ADP
   gloss:
@@ -1406,6 +1564,7 @@ lexemes:
 - id: lexeme:khodkar
   pos: NOUN
   gloss: {en: (ballpoint) pen}
+  base: [lexeme:khod, lexeme:kar]  # REVIEW: word formation drafted
   form: خُودکار
   spelled: {fa-Arab/standard: [خودکار]}
 - id: lexeme:khordan
@@ -1428,6 +1587,7 @@ lexemes:
 - id: lexeme:khoshmaze
   pos: ADJ
   gloss: {en: delicious; tasty}
+  base: [lexeme:khosh, lexeme:maze]  # REVIEW: word formation drafted
   form: "خُوشمَزِه\u06df"
   spelled: {fa-Arab/standard: [خوشمزه]}
 - id: lexeme:khub
@@ -1569,6 +1729,12 @@ lexemes:
   gloss: {en: yogurt}
   form: ماست
   spelled: {fa-Arab/standard: [ماست]}
+- id: lexeme:maze
+  pos: NOUN
+  gloss: {en: taste; flavour}
+  form: "مَزِه\u06df"
+  spelled: {fa-Arab/standard: [مزه]}
+  readings: {persian-transcription: maze}
 - id: lexeme:mehraban
   pos: ADJ
   gloss: {en: kind}
@@ -1793,6 +1959,10 @@ lexemes:
   spelled:
     fa-Arab/standard:
     - نوزده
+- id: lexeme:om
+  head: {takes: [NUM], makes: ADJ}
+  gloss: {en: '-om, -vom after a vowel: -th (ordinal, after its noun)'}
+  form: ُم
 - id: lexeme:otagh
   pos: NOUN
   gloss: {en: room}
@@ -1837,6 +2007,8 @@ lexemes:
     NumType: Ord
   gloss:
     en: fifth (after its noun)
+  base: lexeme:panj  # REVIEW: word formation drafted
+  pattern: lexeme:om
   notes:
     en: The number and -om (Yousef 2018 section 8.1.2, type B).
   form: پَنجُم
@@ -1950,6 +2122,14 @@ lexemes:
   allomorphs:
   - {form: یان, after: {endsIn: '.ا'}}
   - {form: ان, spelled: {fa-Arab/standard: [ان]}}
+- id: lexeme:pokhtan
+  pos: VERB
+  gloss: {en: to cook (present stem پز-)}
+  form: پُختَن
+  spelled: {fa-Arab/standard: [پختن]}
+  readings: {persian-transcription: poxtan}
+  forms:
+  - {feats: {Tense: Pres}, form: پَز, status: listed, statement: {author: 'llm:claude@word-formation', status: draft}}
 - id: lexeme:pool
   pos: NOUN
   gloss: {en: money}
@@ -2277,6 +2457,8 @@ lexemes:
     NumType: Ord
   gloss:
     en: third (after its noun)
+  base: lexeme:se  # REVIEW: word formation drafted
+  pattern: lexeme:om
   notes:
     en: 'Yousef 2018 table 8.2: sevvom.'
   form: سِوُّم
@@ -2417,6 +2599,14 @@ lexemes:
   notes: {en: In Iran 'the north' usually means the green Caspian coast.}
   form: شُمال
   spelled: {fa-Arab/standard: [شمال]}
+- id: lexeme:shostan
+  pos: VERB
+  gloss: {en: 'to wash (present stem شو-, شوی-)'}
+  form: شُستَن
+  spelled: {fa-Arab/standard: [شستن]}
+  readings: {persian-transcription: šostan}
+  forms:
+  - {feats: {Tense: Pres}, form: شو, status: listed, statement: {author: 'llm:claude@word-formation', status: draft}}
 - id: lexeme:si
   pos: NUM
   feats: {NumType: Card}
@@ -2463,6 +2653,8 @@ lexemes:
 - id: lexeme:sobhane
   pos: NOUN
   gloss: {en: breakfast}
+  base: lexeme:sobh  # REVIEW: word formation drafted
+  pattern: lexeme:ane
   notes: {en: 'A classic Iranian breakfast: bread, cheese and tea.'}
   form: "صُبحانِه\u06df"
   spelled: {fa-Arab/standard: [صبحانه, صبحانهٔ]}
@@ -2626,9 +2818,16 @@ lexemes:
   spelled:
     fa-Arab/standard:
     - یاد
+- id: lexeme:yakh
+  pos: NOUN
+  gloss: {en: ice}
+  form: یَخ
+  spelled: {fa-Arab/standard: [یخ]}
+  readings: {persian-transcription: yax}
 - id: lexeme:yakhchal
   pos: NOUN
   gloss: {en: fridge; refrigerator}
+  base: [lexeme:yakh, lexeme:chal]  # REVIEW: word formation drafted
   notes: {en: 'Literally ''ice pit'', the old desert ice-houses.'}
   form: یَخچال
   spelled: {fa-Arab/standard: [یخچال]}
@@ -2699,9 +2898,17 @@ lexemes:
   gloss: {en: winter}
   form: زِمِستان
   spelled: {fa-Arab/standard: [زمستان]}
+- id: lexeme:zende
+  pos: ADJ
+  gloss: {en: alive; living}
+  form: "زِندِه\u06df"
+  spelled: {fa-Arab/standard: [زنده]}
+  readings: {persian-transcription: zende}
 - id: lexeme:zendegi
   pos: NOUN
   gloss: {en: 'life (زندگی کردن: to live)'}
+  base: lexeme:zende  # REVIEW: word formation drafted
+  pattern: lexeme:i.noun
   form: زِندِگی
   spelled: {fa-Arab/standard: [زندگی]}
 - id: lexeme:zir
