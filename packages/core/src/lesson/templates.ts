@@ -1603,6 +1603,27 @@ const stripRuby = (token: Token): Token => {
   return rest;
 };
 
+const withoutTile = (token: Token): Token => {
+  const { tileGroup: _tile, ...rest } = token;
+  return rest;
+};
+
+/**
+ * A reading card's sentence before it is answered: every word keeps its readings but the one asked about and any
+ * word whose readings stand over the same bases (the same word again, or for readings over characters, a word
+ * with one of its characters), since those would give the answer. The card keeps them all; once answered, the
+ * sentence shows them as the learner's readings choice does.
+ */
+export const answerReadingHidden = (sentence: TaggedText, word: number): TaggedText => {
+  const asked = sentence.tokens[word];
+  if (asked === undefined) return sentence;
+  const bases = new Set(Object.values(asked.ruby ?? {}).flatMap((segments) => segments.map((segment) => segment.base.normalize("NFC"))));
+  const surface = asked.surface.normalize("NFC");
+  const gives = (t: Token, i: number): boolean =>
+    i === word || t.surface.normalize("NFC") === surface || Object.values(t.ruby ?? {}).some((segments) => segments.some((segment) => bases.has(segment.base.normalize("NFC"))));
+  return { ...sentence, tokens: sentence.tokens.map((t, i) => (gives(t, i) ? stripRuby(t) : t)) };
+};
+
 /** Every syllable the course's readings use in a scheme (ADR 0098): what tone distractors may be. Per course. */
 const syllablesOf = new WeakMap<CourseView, Map<string, ReadonlySet<string>>>();
 const courseSyllables = (course: CourseView, scheme: SchemeId): ReadonlySet<string> => {
@@ -1696,7 +1717,7 @@ export const makeCharRead = (ctx: MakeContext, s: BundleSentence): CharRead | un
     parts: s.parts,
     ...personsOf(s),
     orthography: options[0]?.orthography ?? ctx.course.orthography,
-    prompt: { ...form.text, tokens: form.text.tokens.map(stripRuby) },
+    prompt: { ...form.text, tokens: form.text.tokens.map(withoutTile) },
     word,
     ...(translation === undefined ? {} : { translation: translation.text }),
     options,
@@ -1740,7 +1761,7 @@ export const makeReadingFeature = (ctx: MakeContext, s: BundleSentence): CharRea
     parts: s.parts,
     ...personsOf(s),
     orthography: options[0]?.orthography ?? ctx.course.orthography,
-    prompt: { ...form.text, tokens: form.text.tokens.map(stripRuby) },
+    prompt: { ...form.text, tokens: form.text.tokens.map(withoutTile) },
     word,
     ...(translation === undefined ? {} : { translation: translation.text }),
     options,
@@ -2197,7 +2218,7 @@ export const makeTranscribe = (ctx: MakeContext, s: BundleSentence): Transcribe 
     parts: s.parts,
     ...personsOf(s),
     orthography: reading.orthography,
-    prompt: { ...form.text, tokens: form.text.tokens.map(stripRuby) },
+    prompt: { ...form.text, tokens: form.text.tokens.map(withoutTile) },
     word,
     translation: translation.text,
     scheme,

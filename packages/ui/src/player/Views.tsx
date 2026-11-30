@@ -35,7 +35,7 @@ import type {
   TranslateType,
   WholeParts,
 } from "@nabu/core/lesson";
-import { isCorrect } from "@nabu/core/lesson";
+import { answerReadingHidden, isCorrect } from "@nabu/core/lesson";
 import {
   hearOnDevice,
   toneSystemById,
@@ -51,7 +51,7 @@ import {
   toneName,
   type MessageId,
 } from "@nabu/i18n";
-import type { Persons, TaggedText } from "@nabu/schema";
+import type { Persons, SchemeId, TaggedText } from "@nabu/schema";
 import {
   useEffect,
   useId,
@@ -502,11 +502,11 @@ export const CharReadView = (
         // A word in its sentence (ADR 0098): the sentence decides the reading.
         <>
           <WordInSentence
-            sentence={ex.prompt}
+            sentence={props.outcome === undefined ? answerReadingHidden(ex.prompt, ex.word) : ex.prompt}
             word={ex.word}
             translation={ex.translation ?? ex.prompt}
             persons={ex.persons}
-            ruby={false}
+            ruby={props.ruby}
             ids={props.ids}
             taps={tapsOn(props, "sentence", ex.prompt, "answered")}
           />
@@ -1309,7 +1309,8 @@ const WordInSentence = ({
   translation: TaggedText;
   /** Who speaks and who is spoken to: a word's marks or reading can be its person (كيفَك, كيفِك). */
   persons: Persons | undefined;
-  ruby: false | undefined;
+  /** The reading layer shown (the learner's choice), or none: cards that ask a word's marks show the sentence bare. */
+  ruby: SchemeId | false;
   ids: ViewProps["ids"];
   /** Tap-for-gloss on the sentence, once answered (P1): a gloss shows the word's marks and reading. */
   taps: Pick<TProps, "onTokenPress" | "pressed">;
@@ -1330,7 +1331,7 @@ const WordInSentence = ({
           text={sentence}
           emphasis={[word]}
           marks="show"
-          {...(ruby === false ? { ruby: false } : {})}
+          ruby={ruby}
           {...taps}
         />
       </div>
@@ -1382,7 +1383,7 @@ export const VocalizeView = (props: Props<Vocalize>): JSX.Element => {
         word={ex.word}
         translation={ex.translation}
         persons={ex.persons}
-        ruby={undefined}
+        ruby={false}
         ids={props.ids}
         taps={tapsOn(props, "sentence", ex.prompt, "answered")}
       />
@@ -1604,11 +1605,11 @@ export const TranscribeView = (props: Props<Transcribe>): JSX.Element => {
   return (
     <div className={styles.body}>
       <WordInSentence
-        sentence={ex.prompt}
+        sentence={props.outcome === undefined ? answerReadingHidden(ex.prompt, ex.word) : ex.prompt}
         word={ex.word}
         translation={ex.translation}
         persons={ex.persons}
-        ruby={false}
+        ruby={props.ruby}
         ids={props.ids}
         taps={tapsOn(props, "sentence", ex.prompt, "answered")}
       />

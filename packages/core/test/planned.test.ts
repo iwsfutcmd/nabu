@@ -12,6 +12,7 @@ import { lessonCandidates } from "../src/lesson/candidates.ts";
 import {
   allLexemes,
   allSentences,
+  answerReadingHidden,
   createGrader,
   displayedBefore,
   displayedWith,
@@ -35,6 +36,18 @@ import { gradeVowels, withoutMarks } from "../src/match/pronounce.ts";
 import { graphemes, surfaceOf } from "../src/text/index.ts";
 import { rightAnswer, wrongAnswer } from "./answers.ts";
 import { loadCourse } from "./learner-fixtures.ts";
+
+/**
+ * A reading card keeps its sentence's readings (shown as the learner's readings choice says) and, until answered,
+ * shows none over the word asked about or a word whose readings stand over the same bases (answerReadingHidden).
+ */
+const hidesOnlyTheAnswer = (prompt: TaggedText, word: number): boolean => {
+  const asked = prompt.tokens[word];
+  const bases = new Set(Object.values(asked?.ruby ?? {}).flatMap((segments) => segments.map((s) => s.base)));
+  const before = answerReadingHidden(prompt, word);
+  const shown = before.tokens.flatMap((t) => Object.values(t.ruby ?? {}).flatMap((segments) => segments.map((s) => s.base)));
+  return asked?.ruby !== undefined && before.tokens[word]?.ruby === undefined && shown.every((base) => !bases.has(base));
+};
 import { plannedCards, walkPath, type PlannedSession } from "./planned.ts";
 
 /** Every fixture course, in each orthography it is learned in. */
@@ -436,14 +449,14 @@ describe("a word's pronunciation in its sentence (ADR 0054, 0095, 0098)", () => 
     expect(personal.length).toBeGreaterThan(0);
   });
 
-  it("and Cantonese a word's Jyutping to type: the sentence without ruby, every tone counting", () => {
+  it("and Cantonese a word's Jyutping to type: no reading gives the answer before it is given, every tone counting", () => {
     const { course } = walked("yue");
     const grader = createGrader(course);
     const cards = planned("yue", undefined, "transcribe");
     expect(cards.length).toBeGreaterThan(0);
     for (const ex of cards) {
       if (ex.template !== "transcribe") continue;
-      expect(ex.prompt.tokens.every((t) => t.ruby === undefined && t.readings === undefined), ex.id).toBe(true);
+      expect(hidesOnlyTheAnswer(ex.prompt, ex.word), ex.id).toBe(true);
       expect(ex.prompt.tokens[ex.word]?.kind, ex.id).toBe("lexical");
       expect([ex.reading.lang, ex.orthography], ex.id).toEqual(["yue-Latn-HK-jyutping", "yue-Latn/jyutping"]);
       const reading = surfaceOf(ex.reading);
@@ -501,7 +514,7 @@ describe("Toki Pona in sitelen pona (ADR 0086)", () => {
       expect(ex.options.every((o) => o.orthography === "tok-Latn/standard"), ex.id).toBe(true);
       // In its sentence (ADR 0098): the word asked about is one whole token, a cartouche included.
       expect(ex.word === undefined ? undefined : ex.prompt.tokens[ex.word]?.kind, ex.id).toBe("lexical");
-      expect(ex.prompt.tokens.every((t) => t.ruby === undefined), ex.id).toBe(true);
+      if (ex.word !== undefined) expect(hidesOnlyTheAnswer(ex.prompt, ex.word), ex.id).toBe(true);
     }
     for (const s of course.units.flatMap((u) => u.sentences)) {
       for (const t of s.forms[course.orthography]?.text.tokens ?? []) {
