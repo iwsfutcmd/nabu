@@ -1,0 +1,506 @@
+# apc's closed-first track (ADR 0162), unit 4: the possessive endings (-i, -ak, -ik, -o, -a, -na, -kon, -on), the ة
+# said t before them (3elbti), and a noun before a name, Rami's key (Kline p. 41, 55-57).
+# Written by the track's generator (reference library: nabu/notes/apc/closed); drafted by an LLM, every sentence REVIEW.
+id: cf04
+title:
+  en: My, your, his, her
+cefr: A1
+nodes:
+- id: apc.cf04.my-your
+  kind: lesson
+  introduces:
+  - lexeme:poss-1sg
+  - lexeme:poss-2ms
+  - lexeme:poss-2fs
+- id: apc.cf04.his-her
+  kind: lesson
+  introduces:
+  - lexeme:poss-3ms
+  - lexeme:poss-3fs
+- id: apc.cf04.our-their
+  kind: lesson
+  introduces:
+  - lexeme:poss-1pl
+  - lexeme:poss-2pl
+  - lexeme:poss-3pl
+- id: apc.cf04.ramis
+  kind: lesson
+  introduces: []
+- id: apc.cf04.plural
+  kind: lesson
+  introduces:
+  - lexeme:ma3
+sentences:
+- id: s.cf04.1
+  node: apc.cf04.my-your
+  forms:
+    apc-Arab/standard:
+      text: هيدا مفتاحي.
+      tokens: [{surface: هيدا, lexeme: hayda}, {surface: مفتاحي, lexemes: [{lexeme: mefte7, surface: مفتاح, base: true}, {lexeme: poss-1sg, surface: ي}, {lexeme: sg}]}]
+      reverse: هيدا مفتاحي
+    apc-Latn/arabizi:
+      text: hayda mefte7i.
+      tokens: [{surface: hayda, lexeme: hayda}, {surface: mefte7i, lexemes: [{lexeme: mefte7, surface: mefte7, base: true}, {lexeme: poss-1sg, surface: i}, {lexeme: sg}]}]
+      reverse: hayda mefte7i
+  translations:
+    en: This is my key.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf04.2
+  node: apc.cf04.my-your
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: وين مفتاحك؟
+      tokens: [{surface: وين, lexeme: wen}, {surface: مفتاحك, lexemes: [{lexeme: mefte7, surface: مفتاح, base: true}, {lexeme: poss-2ms, surface: ك}, {lexeme: sg}]}]
+      reverse: وين مفتاحك
+    apc-Latn/arabizi:
+      text: wen mefte7ak?
+      tokens: [{surface: wen, lexeme: wen}, {surface: mefte7ak, lexemes: [{lexeme: mefte7, surface: mefte7a, base: true}, {lexeme: poss-2ms, surface: k}, {lexeme: sg}]}]
+      reverse: wen mefte7ak
+  translations:
+    en: |-
+      Where's your key?
+      Where is your key?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf04.3
+  node: apc.cf04.my-your
+  forms:
+    apc-Arab/standard:
+      text: هيدي علبتي.
+      tokens: [{surface: هيدي, lexeme: hayde}, {surface: علبتي, lexemes: [{lexeme: 3elbe, surface: علبت, base: true}, {lexeme: poss-1sg, surface: ي}, {lexeme: sg}]}]
+      reverse: هيدي علبتي
+    apc-Latn/arabizi:
+      text: hayde 3elbti.
+      tokens: [{surface: hayde, lexeme: hayde}, {surface: 3elbti, lexemes: [{lexeme: 3elbe, surface: 3elbt, base: true}, {lexeme: poss-1sg, surface: i}, {lexeme: sg}]}]
+      reverse: hayde 3elbti
+  translations:
+    en: This is my box.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf04.4
+  node: apc.cf04.my-your
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: وين علبتك؟
+      tokens: [{surface: وين, lexeme: wen}, {surface: علبتك, lexemes: [{lexeme: 3elbe, surface: علبت, base: true}, {lexeme: poss-2fs, surface: ك}, {lexeme: sg}]}]
+      reverse: وين علبتك
+    apc-Latn/arabizi:
+      text: wen 3elbtek?
+      tokens: [{surface: wen, lexeme: wen}, {surface: 3elbtek, lexemes: [{lexeme: 3elbe, surface: 3elbte, base: true}, {lexeme: poss-2fs, surface: k}, {lexeme: sg}]}]
+      reverse: wen 3elbtek
+  translations:
+    en: |-
+      Where's your box?
+      Where is your box?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf04.5
+  node: apc.cf04.my-your
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: هيدا دفترك؟
+      tokens: [{surface: هيدا, lexeme: hayda}, {surface: دفترك, lexemes: [{lexeme: dafter, surface: دفتر, base: true}, {lexeme: poss-2ms, surface: ك}, {lexeme: sg}]}]
+      reverse: هيدا دفترك
+    apc-Latn/arabizi:
+      text: hayda daftarak?
+      tokens: [{surface: hayda, lexeme: hayda}, {surface: daftarak, lexemes: [{lexeme: dafter, surface: daftara, base: true}, {lexeme: poss-2ms, surface: k}, {lexeme: sg}]}]
+      reverse: hayda daftarak
+  translations:
+    en: Is this your notebook?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf04.6
+  node: apc.cf04.my-your
+  forms:
+    apc-Arab/standard:
+      text: لأ، هيدا مش دفتري.
+      tokens: [{surface: لأ, lexeme: la2}, {surface: هيدا, lexeme: hayda}, {surface: مش, lexeme: mish}, {surface: دفتري, lexemes: [{lexeme: dafter, surface: دفتر, base: true}, {lexeme: poss-1sg, surface: ي},
+            {lexeme: sg}]}]
+      reverse: لأ هيدا مش دفتري
+    apc-Latn/arabizi:
+      text: la2, hayda mish daftari.
+      tokens: [{surface: la2, lexeme: la2}, {surface: hayda, lexeme: hayda}, {surface: mish, lexeme: mish}, {surface: daftari, lexemes: [{lexeme: dafter, surface: daftar, base: true}, {lexeme: poss-1sg,
+              surface: i}, {lexeme: sg}]}]
+      reverse: la2 hayda mish daftari
+  translations:
+    en: |-
+      No, this isn't my notebook.
+      No, this is not my notebook.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf04.7
+  node: apc.cf04.his-her
+  forms:
+    apc-Arab/standard:
+      text: هيدا مفتاحه.
+      tokens: [{surface: هيدا, lexeme: hayda}, {surface: مفتاحه, lexemes: [{lexeme: mefte7, surface: مفتاح, base: true}, {lexeme: poss-3ms, surface: ه}, {lexeme: sg}]}]
+      reverse: هيدا مفتاحه
+    apc-Latn/arabizi:
+      text: hayda mefte7o.
+      tokens: [{surface: hayda, lexeme: hayda}, {surface: mefte7o, lexemes: [{lexeme: mefte7, surface: mefte7o, base: true}, {lexeme: poss-3ms, surface: ''}, {lexeme: sg}]}]
+      reverse: hayda mefte7o
+  translations:
+    en: This is his key.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf04.8
+  node: apc.cf04.his-her
+  forms:
+    apc-Arab/standard:
+      text: هيدي علبتها.
+      tokens: [{surface: هيدي, lexeme: hayde}, {surface: علبتها, lexemes: [{lexeme: 3elbe, surface: علبت, base: true}, {lexeme: poss-3fs, surface: ها}, {lexeme: sg}]}]
+      reverse: هيدي علبتها
+    apc-Latn/arabizi:
+      text: hayde 3elbta.
+      tokens: [{surface: hayde, lexeme: hayde}, {surface: 3elbta, lexemes: [{lexeme: 3elbe, surface: 3elbt, base: true}, {lexeme: poss-3fs, surface: a}, {lexeme: sg}]}]
+      reverse: hayde 3elbta
+  translations:
+    en: This is her box.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf04.9
+  node: apc.cf04.his-her
+  forms:
+    apc-Arab/standard:
+      text: وين دفترها؟
+      tokens: [{surface: وين, lexeme: wen}, {surface: دفترها, lexemes: [{lexeme: dafter, surface: دفتر, base: true}, {lexeme: poss-3fs, surface: ها}, {lexeme: sg}]}]
+      reverse: وين دفترها
+    apc-Latn/arabizi:
+      text: wen daftara?
+      tokens: [{surface: wen, lexeme: wen}, {surface: daftara, lexemes: [{lexeme: dafter, surface: daftar, base: true}, {lexeme: poss-3fs, surface: a}, {lexeme: sg}]}]
+      reverse: wen daftara
+  translations:
+    en: |-
+      Where's her notebook?
+      Where is her notebook?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf04.10
+  node: apc.cf04.his-her
+  forms:
+    apc-Arab/standard:
+      text: مفتاحه هون، بسّ علبته هونيك.
+      tokens: [{surface: مفتاحه, lexemes: [{lexeme: mefte7, surface: مفتاح, base: true}, {lexeme: poss-3ms, surface: ه}, {lexeme: sg}]}, {surface: هون, lexeme: hon}, {surface: بسّ, lexeme: bas}, {surface: علبته,
+          lexemes: [{lexeme: 3elbe, surface: علبت, base: true}, {lexeme: poss-3ms, surface: ه}, {lexeme: sg}]}, {surface: هونيك, lexeme: honik}]
+      reverse: مفتاحه هون بسّ علبته هونيك
+    apc-Latn/arabizi:
+      text: mefte7o hon, bas 3elbto honik.
+      tokens: [{surface: mefte7o, lexemes: [{lexeme: mefte7, surface: mefte7o, base: true}, {lexeme: poss-3ms, surface: ''}, {lexeme: sg}]}, {surface: hon, lexeme: hon}, {surface: bas, lexeme: bas}, {surface: 3elbto,
+          lexemes: [{lexeme: 3elbe, surface: 3elbto, base: true}, {lexeme: poss-3ms, surface: ''}, {lexeme: sg}]}, {surface: honik, lexeme: honik}]
+      reverse: mefte7o hon bas 3elbto honik
+  translations:
+    en: |-
+      His key is here, but his box is over there.
+      His key is here but his box is there.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf04.11
+  node: apc.cf04.his-her
+  forms:
+    apc-Arab/standard:
+      text: هيداك مش دفتره، هيداك دفترها.
+      tokens: [{surface: هيداك, lexeme: haydek}, {surface: مش, lexeme: mish}, {surface: دفتره, lexemes: [{lexeme: dafter, surface: دفتر, base: true}, {lexeme: poss-3ms, surface: ه}, {lexeme: sg}]}, {surface: هيداك,
+          lexeme: haydek}, {surface: دفترها, lexemes: [{lexeme: dafter, surface: دفتر, base: true}, {lexeme: poss-3fs, surface: ها}, {lexeme: sg}]}]
+      reverse: هيداك مش دفتره هيداك دفترها
+    apc-Latn/arabizi:
+      text: haydek mish daftaro, haydek daftara.
+      tokens: [{surface: haydek, lexeme: haydek}, {surface: mish, lexeme: mish}, {surface: daftaro, lexemes: [{lexeme: dafter, surface: daftaro, base: true}, {lexeme: poss-3ms, surface: ''}, {lexeme: sg}]},
+        {surface: haydek, lexeme: haydek}, {surface: daftara, lexemes: [{lexeme: dafter, surface: daftar, base: true}, {lexeme: poss-3fs, surface: a}, {lexeme: sg}]}]
+      reverse: haydek mish daftaro haydek daftara
+  translations:
+    en: |-
+      That isn't his notebook, that's her notebook.
+      That's not his notebook, it's hers.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf04.12
+  node: apc.cf04.our-their
+  forms:
+    apc-Arab/standard:
+      text: هيدا مفتاحنا.
+      tokens: [{surface: هيدا, lexeme: hayda}, {surface: مفتاحنا, lexemes: [{lexeme: mefte7, surface: مفتاح, base: true}, {lexeme: poss-1pl, surface: نا}, {lexeme: sg}]}]
+      reverse: هيدا مفتاحنا
+    apc-Latn/arabizi:
+      text: hayda mefte7na.
+      tokens: [{surface: hayda, lexeme: hayda}, {surface: mefte7na, lexemes: [{lexeme: mefte7, surface: mefte7, base: true}, {lexeme: poss-1pl, surface: na}, {lexeme: sg}]}]
+      reverse: hayda mefte7na
+  translations:
+    en: This is our key.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf04.13
+  node: apc.cf04.our-their
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    apc-Arab/standard:
+      text: وين علبتكن؟
+      tokens: [{surface: وين, lexeme: wen}, {surface: علبتكن, lexemes: [{lexeme: 3elbe, surface: علبت, base: true}, {lexeme: poss-2pl, surface: كن}, {lexeme: sg}]}]
+      reverse: وين علبتكن
+    apc-Latn/arabizi:
+      text: wen 3elbetkon?
+      tokens: [{surface: wen, lexeme: wen}, {surface: 3elbetkon, lexemes: [{lexeme: 3elbe, surface: 3elbet, base: true}, {lexeme: poss-2pl, surface: kon}, {lexeme: sg}]}]
+      reverse: wen 3elbetkon
+  translations:
+    en: |-
+      Where's your box?
+      Where is your box?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf04.14
+  node: apc.cf04.our-their
+  forms:
+    apc-Arab/standard:
+      text: هيداك دفترهن.
+      tokens: [{surface: هيداك, lexeme: haydek}, {surface: دفترهن, lexemes: [{lexeme: dafter, surface: دفتر, base: true}, {lexeme: poss-3pl, surface: هن}, {lexeme: sg}]}]
+      reverse: هيداك دفترهن
+    apc-Latn/arabizi:
+      text: haydek daftaron.
+      tokens: [{surface: haydek, lexeme: haydek}, {surface: daftaron, lexemes: [{lexeme: dafter, surface: daftaro, base: true}, {lexeme: poss-3pl, surface: n}, {lexeme: sg}]}]
+      reverse: haydek daftaron
+  translations:
+    en: |-
+      That's their notebook.
+      That is their notebook.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf04.15
+  node: apc.cf04.our-their
+  forms:
+    apc-Arab/standard:
+      text: هيدي مش علبتنا.
+      tokens: [{surface: هيدي, lexeme: hayde}, {surface: مش, lexeme: mish}, {surface: علبتنا, lexemes: [{lexeme: 3elbe, surface: علبت, base: true}, {lexeme: poss-1pl, surface: نا}, {lexeme: sg}]}]
+      reverse: هيدي مش علبتنا
+    apc-Latn/arabizi:
+      text: hayde mish 3elbetna.
+      tokens: [{surface: hayde, lexeme: hayde}, {surface: mish, lexeme: mish}, {surface: 3elbetna, lexemes: [{lexeme: 3elbe, surface: 3elbet, base: true}, {lexeme: poss-1pl, surface: na}, {lexeme: sg}]}]
+      reverse: hayde mish 3elbetna
+  translations:
+    en: |-
+      This isn't our box.
+      This is not our box.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf04.16
+  node: apc.cf04.our-their
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    apc-Arab/standard:
+      text: مفتاحكن هون.
+      tokens: [{surface: مفتاحكن, lexemes: [{lexeme: mefte7, surface: مفتاح, base: true}, {lexeme: poss-2pl, surface: كن}, {lexeme: sg}]}, {surface: هون, lexeme: hon}]
+      reverse: مفتاحكن هون
+    apc-Latn/arabizi:
+      text: mefte7kon hon.
+      tokens: [{surface: mefte7kon, lexemes: [{lexeme: mefte7, surface: mefte7, base: true}, {lexeme: poss-2pl, surface: kon}, {lexeme: sg}]}, {surface: hon, lexeme: hon}]
+      reverse: mefte7kon hon
+  translations:
+    en: Your key is here.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf04.17
+  node: apc.cf04.ramis
+  forms:
+    apc-Arab/standard:
+      text: هيدا مفتاح رامي.
+      tokens: [{surface: هيدا, lexeme: hayda}, {surface: مفتاح, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}, {surface: رامي, lexeme: rami}]
+      reverse: هيدا مفتاح رامي
+    apc-Latn/arabizi:
+      text: hayda mefte7 Rami.
+      tokens: [{surface: hayda, lexeme: hayda}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}, {surface: Rami, lexeme: rami}]
+      reverse: hayda mefte7 Rami
+  translations:
+    en: This is Rami's key.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf04.18
+  node: apc.cf04.ramis
+  forms:
+    apc-Arab/standard:
+      text: وين دفتر نور؟
+      tokens: [{surface: وين, lexeme: wen}, {surface: دفتر, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}, {surface: نور, lexeme: nour}]
+      reverse: وين دفتر نور
+    apc-Latn/arabizi:
+      text: wen daftar Nour?
+      tokens: [{surface: wen, lexeme: wen}, {surface: daftar, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}, {surface: Nour, lexeme: nour}]
+      reverse: wen daftar Nour
+  translations:
+    en: |-
+      Where's Nour's notebook?
+      Where is Nour's notebook?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf04.19
+  node: apc.cf04.ramis
+  forms:
+    apc-Arab/standard:
+      text: هيداك مش مفتاح رامي، هيداك مفتاحي.
+      tokens: [{surface: هيداك, lexeme: haydek}, {surface: مش, lexeme: mish}, {surface: مفتاح, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}, {surface: رامي, lexeme: rami}, {surface: هيداك, lexeme: haydek},
+        {surface: مفتاحي, lexemes: [{lexeme: mefte7, surface: مفتاح, base: true}, {lexeme: poss-1sg, surface: ي}, {lexeme: sg}]}]
+      reverse: هيداك مش مفتاح رامي هيداك مفتاحي
+    apc-Latn/arabizi:
+      text: haydek mish mefte7 Rami, haydek mefte7i.
+      tokens: [{surface: haydek, lexeme: haydek}, {surface: mish, lexeme: mish}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}, {surface: Rami, lexeme: rami}, {surface: haydek,
+          lexeme: haydek}, {surface: mefte7i, lexemes: [{lexeme: mefte7, surface: mefte7, base: true}, {lexeme: poss-1sg, surface: i}, {lexeme: sg}]}]
+      reverse: haydek mish mefte7 Rami haydek mefte7i
+  translations:
+    en: |-
+      That isn't Rami's key, that's my key.
+      That's not Rami's key, it's mine.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf04.20
+  node: apc.cf04.ramis
+  forms:
+    apc-Arab/standard:
+      text: مين دفتر هيدا؟
+      tokens: [{surface: مين, lexeme: meen}, {surface: دفتر, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}, {surface: هيدا, lexeme: hayda}]
+      reverse: مين دفتر هيدا
+    apc-Latn/arabizi:
+      text: meen daftar hayda?
+      tokens: [{surface: meen, lexeme: meen}, {surface: daftar, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}, {surface: hayda, lexeme: hayda}]
+      reverse: meen daftar hayda
+  translations:
+    en: Whose notebook is this?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf04.21
+  node: apc.cf04.ramis
+  forms:
+    apc-Arab/standard:
+      text: دفتر نور هون.
+      tokens: [{surface: دفتر, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}, {surface: نور, lexeme: nour}, {surface: هون, lexeme: hon}]
+      reverse: دفتر نور هون
+    apc-Latn/arabizi:
+      text: daftar Nour hon.
+      tokens: [{surface: daftar, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}, {surface: Nour, lexeme: nour}, {surface: hon, lexeme: hon}]
+      reverse: daftar Nour hon
+  translations:
+    en: Nour's notebook is here.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf04.22
+  node: apc.cf04.plural
+  forms:
+    apc-Arab/standard:
+      text: هيدول دفاتري.
+      tokens: [{surface: هيدول, lexeme: haydol}, {surface: دفاتري, lexemes: [{lexeme: dafter, surface: دفاتر, base: true}, {lexeme: pl.noun}, {lexeme: poss-1sg, surface: ي}]}]
+      reverse: هيدول دفاتري
+    apc-Latn/arabizi:
+      text: haydol dafetri.
+      tokens: [{surface: haydol, lexeme: haydol}, {surface: dafetri, lexemes: [{lexeme: dafter, surface: dafetr, base: true}, {lexeme: pl.noun}, {lexeme: poss-1sg, surface: i}]}]
+      reverse: haydol dafetri
+  translations:
+    en: These are my notebooks.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf04.23
+  node: apc.cf04.plural
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: وين مفاتيحك؟
+      tokens: [{surface: وين, lexeme: wen}, {surface: مفاتيحك, lexemes: [{lexeme: mefte7, surface: مفاتيح, base: true}, {lexeme: pl.noun}, {lexeme: poss-2ms, surface: ك}]}]
+      reverse: وين مفاتيحك
+    apc-Latn/arabizi:
+      text: wen mfeti7ak?
+      tokens: [{surface: wen, lexeme: wen}, {surface: mfeti7ak, lexemes: [{lexeme: mefte7, surface: mfeti7a, base: true}, {lexeme: pl.noun}, {lexeme: poss-2ms, surface: k}]}]
+      reverse: wen mfeti7ak
+  translations:
+    en: Where are your keys?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf04.24
+  node: apc.cf04.plural
+  forms:
+    apc-Arab/standard:
+      text: هوليك علبهن.
+      tokens: [{surface: هوليك, lexeme: holik}, {surface: علبهن, lexemes: [{lexeme: 3elbe, surface: علب, base: true}, {lexeme: pl.noun}, {lexeme: poss-3pl, surface: هن}]}]
+      reverse: هوليك علبهن
+    apc-Latn/arabizi:
+      text: holik 3elabon.
+      tokens: [{surface: holik, lexeme: holik}, {surface: 3elabon, lexemes: [{lexeme: 3elbe, surface: 3elabo, base: true}, {lexeme: pl.noun}, {lexeme: poss-3pl, surface: n}]}]
+      reverse: holik 3elabon
+  translations:
+    en: Those are their boxes.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf04.25
+  node: apc.cf04.plural
+  forms:
+    apc-Arab/standard:
+      text: مفاتيحنا مش هون.
+      tokens: [{surface: مفاتيحنا, lexemes: [{lexeme: mefte7, surface: مفاتيح, base: true}, {lexeme: pl.noun}, {lexeme: poss-1pl, surface: نا}]}, {surface: مش, lexeme: mish}, {surface: هون, lexeme: hon}]
+      reverse: مفاتيحنا مش هون
+    apc-Latn/arabizi:
+      text: mfeti7na mish hon.
+      tokens: [{surface: mfeti7na, lexemes: [{lexeme: mefte7, surface: mfeti7, base: true}, {lexeme: pl.noun}, {lexeme: poss-1pl, surface: na}]}, {surface: mish, lexeme: mish}, {surface: hon, lexeme: hon}]
+      reverse: mfeti7na mish hon
+  translations:
+    en: |-
+      Our keys aren't here.
+      Our keys are not here.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf04.26
+  node: apc.cf04.plural
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: كم دفتر معك؟
+      tokens: [{surface: كم, lexeme: kam}, {surface: دفتر, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}, {surface: معك, lexemes: [{lexeme: ma3, surface: مع, base: true}, {lexeme: poss-2fs, surface: ك}],
+          vocalized: مَعِك}]
+      reverse: كم دفتر معك
+    apc-Latn/arabizi:
+      text: kam daftar ma3ek?
+      tokens: [{surface: kam, lexeme: kam}, {surface: daftar, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}, {surface: ma3ek, lexemes: [{lexeme: ma3, surface: ma3e, base: true}, {lexeme: poss-2fs,
+              surface: k}]}]
+      reverse: kam daftar ma3ek
+  translations:
+    en: |-
+      How many notebooks do you have with you?
+      How many notebooks have you got with you?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft

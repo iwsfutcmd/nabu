@@ -1,0 +1,813 @@
+# apc's closed-first track (ADR 0162), unit 11: the numbers from sefr to alf; 3-10 in their short form before a plural
+# noun (tlet mfeti7), 11-19 with their r and 20 up before a singular one, two as the dual's -en; the ordinals awwal to
+# 3asher before their noun (Kline p. 171-176).
+# Written by the track's generator (reference library: nabu/notes/apc/closed); drafted by an LLM, every sentence REVIEW.
+id: cf11
+title:
+  en: Numbers
+cefr: A1
+nodes:
+- id: apc.cf11.one-to-ten
+  kind: lesson
+  introduces:
+  - lexeme:wa7ad
+  - lexeme:tnen
+  - lexeme:tlete
+  - lexeme:arb3a
+  - lexeme:khamse
+  - lexeme:sette
+  - lexeme:sab3a
+  - lexeme:tmene
+  - lexeme:tes3a
+  - lexeme:3ashra
+  - lexeme:sefr
+  - lexeme:dual
+- id: apc.cf11.three-keys
+  kind: lesson
+  introduces: []
+- id: apc.cf11.eleven-up
+  kind: lesson
+  introduces:
+  - lexeme:7da3sh
+  - lexeme:tna3sh
+  - lexeme:tleta3sh
+  - lexeme:arba3ta3sh
+  - lexeme:khamsta3sh
+  - lexeme:setta3sh
+  - lexeme:saba3ta3sh
+  - lexeme:tmenta3sh
+  - lexeme:tsa3ta3sh
+  - lexeme:3eshrin
+- id: apc.cf11.tens
+  kind: lesson
+  introduces:
+  - lexeme:tleten
+  - lexeme:arb3in
+  - lexeme:khamsin
+  - lexeme:sittin
+  - lexeme:sab3in
+  - lexeme:tmenin
+  - lexeme:tes3in
+  - lexeme:miyye
+  - lexeme:alf
+- id: apc.cf11.first-second
+  kind: lesson
+  introduces:
+  - lexeme:awwal
+  - lexeme:tene
+  - lexeme:telet
+  - lexeme:rabe3
+  - lexeme:khames
+- id: apc.cf11.sixth-tenth
+  kind: lesson
+  introduces:
+  - lexeme:sedes
+  - lexeme:sebe3
+  - lexeme:temen
+  - lexeme:tese3
+  - lexeme:3asher
+sentences:
+- id: s.cf11.1
+  node: apc.cf11.one-to-ten
+  forms:
+    apc-Arab/standard:
+      text: واحد، تنين.
+      tokens: [{surface: واحد, lexeme: wa7ad}, {surface: تنين, lexeme: tnen}]
+      reverse: واحد تنين
+    apc-Latn/arabizi:
+      text: wa7ad, tnen.
+      tokens: [{surface: wa7ad, lexeme: wa7ad}, {surface: tnen, lexeme: tnen}]
+      reverse: wa7ad tnen
+  translations:
+    en: One, two.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.2
+  node: apc.cf11.one-to-ten
+  forms:
+    apc-Arab/standard:
+      text: تلاتة، أربعة.
+      tokens: [{surface: تلاتة, lexeme: tlete}, {surface: أربعة, lexeme: arb3a}]
+      reverse: تلاتة أربعة
+    apc-Latn/arabizi:
+      text: tlete, arb3a.
+      tokens: [{surface: tlete, lexeme: tlete}, {surface: arb3a, lexeme: arb3a}]
+      reverse: tlete arb3a
+  translations:
+    en: Three, four.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.3
+  node: apc.cf11.one-to-ten
+  forms:
+    apc-Arab/standard:
+      text: خمسة، ستّة.
+      tokens: [{surface: خمسة, lexeme: khamse}, {surface: ستّة, lexeme: sette, vocalized: سِتِّة}]
+      reverse: خمسة ستّة
+    apc-Latn/arabizi:
+      text: khamse, sette.
+      tokens: [{surface: khamse, lexeme: khamse}, {surface: sette, lexeme: sette}]
+      reverse: khamse sette
+  translations:
+    en: Five, six.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.4
+  node: apc.cf11.one-to-ten
+  forms:
+    apc-Arab/standard:
+      text: سبعة، تمانة.
+      tokens: [{surface: سبعة, lexeme: sab3a}, {surface: تمانة, lexeme: tmene}]
+      reverse: سبعة تمانة
+    apc-Latn/arabizi:
+      text: sab3a, tmene.
+      tokens: [{surface: sab3a, lexeme: sab3a}, {surface: tmene, lexeme: tmene}]
+      reverse: sab3a tmene
+  translations:
+    en: Seven, eight.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.5
+  node: apc.cf11.one-to-ten
+  forms:
+    apc-Arab/standard:
+      text: تسعة، عشرة.
+      tokens: [{surface: تسعة, lexeme: tes3a}, {surface: عشرة, lexeme: 3ashra}]
+      reverse: تسعة عشرة
+    apc-Latn/arabizi:
+      text: tes3a, 3ashra.
+      tokens: [{surface: tes3a, lexeme: tes3a}, {surface: 3ashra, lexeme: 3ashra}]
+      reverse: tes3a 3ashra
+  translations:
+    en: Nine, ten.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.6
+  node: apc.cf11.one-to-ten
+  forms:
+    apc-Arab/standard:
+      text: كم مفتاح في؟ تلاتة.
+      tokens: [{surface: كم, lexeme: kam}, {surface: مفتاح, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}, {surface: في, lexeme: fi}, {surface: تلاتة, lexeme: tlete}]
+      reverse: كم مفتاح في تلاتة
+    apc-Latn/arabizi:
+      text: kam mefte7 fi? tlete.
+      tokens: [{surface: kam, lexeme: kam}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}, {surface: fi, lexeme: fi}, {surface: tlete, lexeme: tlete}]
+      reverse: kam mefte7 fi tlete
+  translations:
+    en: How many keys are there? Three.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.7
+  node: apc.cf11.one-to-ten
+  forms:
+    apc-Arab/standard:
+      text: كم علبة في؟ صفر.
+      tokens: [{surface: كم, lexeme: kam}, {surface: علبة, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}, {surface: في, lexeme: fi}, {surface: صفر, lexeme: sefr}]
+      reverse: كم علبة في صفر
+    apc-Latn/arabizi:
+      text: kam 3elbe fi? sefr.
+      tokens: [{surface: kam, lexeme: kam}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}, {surface: fi, lexeme: fi}, {surface: sefr, lexeme: sefr}]
+      reverse: kam 3elbe fi sefr
+  translations:
+    en: |-
+      How many boxes are there? Zero.
+      How many boxes are there? None.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.8
+  node: apc.cf11.one-to-ten
+  forms:
+    apc-Arab/standard:
+      text: عندي مفتاح واحد.
+      tokens: [{surface: عندي, lexemes: [{lexeme: 3end, surface: عند, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: مفتاح, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}, {surface: واحد,
+          lexeme: wa7ad}]
+      reverse: عندي مفتاح واحد
+    apc-Latn/arabizi:
+      text: 3endi mefte7 wa7ad.
+      tokens: [{surface: 3endi, lexemes: [{lexeme: 3end, surface: 3end, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}, {surface: wa7ad,
+          lexeme: wa7ad}]
+      reverse: 3endi mefte7 wa7ad
+  translations:
+    en: |-
+      I have one key.
+      I've got one key.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.9
+  node: apc.cf11.one-to-ten
+  forms:
+    apc-Arab/standard:
+      text: عندي مفتاحين.
+      tokens: [{surface: عندي, lexemes: [{lexeme: 3end, surface: عند, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: مفتاحين, lexemes: [{lexeme: mefte7, surface: مفتاح, base: true}, {lexeme: dual,
+              surface: ين}]}]
+      reverse: عندي مفتاحين
+    apc-Latn/arabizi:
+      text: 3endi mefte7en.
+      tokens: [{surface: 3endi, lexemes: [{lexeme: 3end, surface: 3end, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: mefte7en, lexemes: [{lexeme: mefte7, surface: mefte7, base: true}, {lexeme: dual,
+              surface: en}]}]
+      reverse: 3endi mefte7en
+  translations:
+    en: |-
+      I have two keys.
+      I've got two keys.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.10
+  node: apc.cf11.three-keys
+  forms:
+    apc-Arab/standard:
+      text: عندي تلات مفاتيح.
+      tokens: [{surface: عندي, lexemes: [{lexeme: 3end, surface: عند, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: تلات, lexeme: tlete}, {surface: مفاتيح, lexemes: [{lexeme: mefte7, base: true},
+            {lexeme: pl.noun}]}]
+      reverse: عندي تلات مفاتيح
+    apc-Latn/arabizi:
+      text: 3endi tlet mfeti7.
+      tokens: [{surface: 3endi, lexemes: [{lexeme: 3end, surface: 3end, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: tlet, lexeme: tlete}, {surface: mfeti7, lexemes: [{lexeme: mefte7, base: true},
+            {lexeme: pl.noun}]}]
+      reverse: 3endi tlet mfeti7
+  translations:
+    en: |-
+      I have three keys.
+      I've got three keys.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.11
+  node: apc.cf11.three-keys
+  forms:
+    apc-Arab/standard:
+      text: في خمس دفاتر بالعلبة.
+      tokens: [{surface: في, lexeme: fi}, {surface: خمس, lexeme: khamse}, {surface: دفاتر, lexemes: [{lexeme: dafter, base: true}, {lexeme: pl.noun}]}, {surface: بالعلبة, lexemes: [{lexeme: b, surface: ب},
+            {lexeme: el, surface: ال}, {lexeme: 3elbe, surface: علبة, base: true}, {lexeme: sg}]}]
+      reverse: في خمس دفاتر بالعلبة
+    apc-Latn/arabizi:
+      text: fi khams dafeter bel 3elbe.
+      tokens: [{surface: fi, lexeme: fi}, {surface: khams, lexeme: khamse}, {surface: dafeter, lexemes: [{lexeme: dafter, base: true}, {lexeme: pl.noun}]}, {surface: bel, lexemes: [{lexeme: b, surface: b,
+              base: true}, {lexeme: el, surface: el}]}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}]
+      reverse: fi khams dafeter bel 3elbe
+  translations:
+    en: There are five notebooks in the box.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.12
+  node: apc.cf11.three-keys
+  forms:
+    apc-Arab/standard:
+      text: بدّي أربع علب.
+      tokens: [{surface: بدّي, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: أربع, lexeme: arb3a}, {surface: علب, lexemes: [{lexeme: 3elbe, base: true},
+            {lexeme: pl.noun}]}]
+      reverse: بدّي أربع علب
+    apc-Latn/arabizi:
+      text: baddi arba3 3elab.
+      tokens: [{surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: arba3, lexeme: arb3a}, {surface: 3elab, lexemes: [{lexeme: 3elbe, base: true},
+            {lexeme: pl.noun}]}]
+      reverse: baddi arba3 3elab
+  translations:
+    en: I want four boxes.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.13
+  node: apc.cf11.three-keys
+  forms:
+    apc-Arab/standard:
+      text: رتّبت عشر دفاتر.
+      tokens: [{surface: رتّبت, lexemes: [{lexeme: rattab, base: true}, {lexeme: perf-1sg}]}, {surface: عشر, lexeme: 3ashra}, {surface: دفاتر, lexemes: [{lexeme: dafter, base: true}, {lexeme: pl.noun}]}]
+      reverse: رتّبت عشر دفاتر
+    apc-Latn/arabizi:
+      text: rattabt 3ashr dafeter.
+      tokens: [{surface: rattabt, lexemes: [{lexeme: rattab, base: true}, {lexeme: perf-1sg}]}, {surface: 3ashr, lexeme: 3ashra}, {surface: dafeter, lexemes: [{lexeme: dafter, base: true}, {lexeme: pl.noun}]}]
+      reverse: rattabt 3ashr dafeter
+  translations:
+    en: I tidied ten notebooks.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.14
+  node: apc.cf11.three-keys
+  forms:
+    apc-Arab/standard:
+      text: معه تمان مفاتيح.
+      tokens: [{surface: معه, lexemes: [{lexeme: ma3, surface: مع, base: true}, {lexeme: poss-3ms, surface: ه}]}, {surface: تمان, lexeme: tmene}, {surface: مفاتيح, lexemes: [{lexeme: mefte7, base: true},
+            {lexeme: pl.noun}]}]
+      reverse: معه تمان مفاتيح
+    apc-Latn/arabizi:
+      text: ma3o tmen mfeti7.
+      tokens: [{surface: ma3o, lexemes: [{lexeme: ma3, surface: ma3o, base: true}, {lexeme: poss-3ms, surface: ''}]}, {surface: tmen, lexeme: tmene}, {surface: mfeti7, lexemes: [{lexeme: mefte7, base: true},
+            {lexeme: pl.noun}]}]
+      reverse: ma3o tmen mfeti7
+  translations:
+    en: |-
+      He has eight keys with him.
+      He has eight keys on him.
+      He's got eight keys.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.15
+  node: apc.cf11.three-keys
+  forms:
+    apc-Arab/standard:
+      text: في ستّ علب جوّى، وسبعة برّى.
+      tokens: [{surface: في, lexeme: fi}, {surface: ستّ, lexeme: sette}, {surface: علب, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: pl.noun}]}, {surface: جوّى, lexeme: jouwwa}, {surface: وسبعة, lexemes: [
+            {lexeme: w, surface: و}, {lexeme: sab3a, surface: سبعة, base: true}]}, {surface: برّى, lexeme: barra}]
+      reverse: في ستّ علب جوّى وسبعة برّى
+    apc-Latn/arabizi:
+      text: fi sett 3elab juwwa, w sab3a barra.
+      tokens: [{surface: fi, lexeme: fi}, {surface: sett, lexeme: sette}, {surface: 3elab, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: pl.noun}]}, {surface: juwwa, lexeme: jouwwa}, {surface: w, lexeme: w},
+        {surface: sab3a, lexeme: sab3a}, {surface: barra, lexeme: barra}]
+      reverse: fi sett 3elab juwwa w sab3a barra
+  translations:
+    en: There are six boxes inside, and seven outside.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.16
+  node: apc.cf11.three-keys
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: كم دفتر كتبتي؟ تسع دفاتر.
+      tokens: [{surface: كم, lexeme: kam}, {surface: دفتر, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}, {surface: كتبتي, lexemes: [{lexeme: katab, base: true}, {lexeme: perf-2fs}]}, {surface: تسع,
+          lexeme: tes3a}, {surface: دفاتر, lexemes: [{lexeme: dafter, base: true}, {lexeme: pl.noun}]}]
+      reverse: كم دفتر كتبتي تسع دفاتر
+    apc-Latn/arabizi:
+      text: kam daftar katabti? tese3 dafeter.
+      tokens: [{surface: kam, lexeme: kam}, {surface: daftar, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}, {surface: katabti, lexemes: [{lexeme: katab, base: true}, {lexeme: perf-2fs}]}, {surface: tese3,
+          lexeme: tes3a}, {surface: dafeter, lexemes: [{lexeme: dafter, base: true}, {lexeme: pl.noun}]}]
+      reverse: kam daftar katabti tese3 dafeter
+  translations:
+    en: How many notebooks did you write? Nine notebooks.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.17
+  node: apc.cf11.eleven-up
+  forms:
+    apc-Arab/standard:
+      text: عندنا حدعشر مفتاح.
+      tokens: [{surface: عندنا, lexemes: [{lexeme: 3end, surface: عند, base: true}, {lexeme: poss-1pl, surface: نا}]}, {surface: حدعشر, lexeme: 7da3sh}, {surface: مفتاح, lexemes: [{lexeme: mefte7, base: true},
+            {lexeme: sg}]}]
+      reverse: عندنا حدعشر مفتاح
+    apc-Latn/arabizi:
+      text: 3enna 7da3shar mefte7.
+      tokens: [{surface: 3enna, lexemes: [{lexeme: 3end, surface: 3en, base: true}, {lexeme: poss-1pl, surface: na}]}, {surface: 7da3shar, lexeme: 7da3sh}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true},
+            {lexeme: sg}]}]
+      reverse: 3enna 7da3shar mefte7
+  translations:
+    en: |-
+      We have eleven keys.
+      We've got eleven keys.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.18
+  node: apc.cf11.eleven-up
+  forms:
+    apc-Arab/standard:
+      text: في تنعشر دفتر بالعلبة.
+      tokens: [{surface: في, lexeme: fi}, {surface: تنعشر, lexeme: tna3sh}, {surface: دفتر, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}, {surface: بالعلبة, lexemes: [{lexeme: b, surface: ب},
+            {lexeme: el, surface: ال}, {lexeme: 3elbe, surface: علبة, base: true}, {lexeme: sg}]}]
+      reverse: في تنعشر دفتر بالعلبة
+    apc-Latn/arabizi:
+      text: fi tna3shar daftar bel 3elbe.
+      tokens: [{surface: fi, lexeme: fi}, {surface: tna3shar, lexeme: tna3sh}, {surface: daftar, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}, {surface: bel, lexemes: [{lexeme: b, surface: b,
+              base: true}, {lexeme: el, surface: el}]}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}]
+      reverse: fi tna3shar daftar bel 3elbe
+  translations:
+    en: There are twelve notebooks in the box.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.19
+  node: apc.cf11.eleven-up
+  forms:
+    apc-Arab/standard:
+      text: في تلاتعشر مفتاح وأربعتعشر علبة.
+      tokens: [{surface: في, lexeme: fi}, {surface: تلاتعشر, lexeme: tleta3sh}, {surface: مفتاح, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}, {surface: وأربعتعشر, lexemes: [{lexeme: w, surface: و},
+            {lexeme: arba3ta3sh, surface: أربعتعشر, base: true}]}, {surface: علبة, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}]
+      reverse: في تلاتعشر مفتاح وأربعتعشر علبة
+    apc-Latn/arabizi:
+      text: fi tleta3shar mefte7 w arba3ta3shar 3elbe.
+      tokens: [{surface: fi, lexeme: fi}, {surface: tleta3shar, lexeme: tleta3sh}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}, {surface: w, lexeme: w}, {surface: arba3ta3shar,
+          lexeme: arba3ta3sh}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}]
+      reverse: fi tleta3shar mefte7 w arba3ta3shar 3elbe
+  translations:
+    en: There are thirteen keys and fourteen boxes.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.20
+  node: apc.cf11.eleven-up
+  forms:
+    apc-Arab/standard:
+      text: عنده خمستعشر دفتر وستّعشر مفتاح.
+      tokens: [{surface: عنده, lexemes: [{lexeme: 3end, surface: عند, base: true}, {lexeme: poss-3ms, surface: ه}]}, {surface: خمستعشر, lexeme: khamsta3sh}, {surface: دفتر, lexemes: [{lexeme: dafter, base: true},
+            {lexeme: sg}]}, {surface: وستّعشر, lexemes: [{lexeme: w, surface: و}, {lexeme: setta3sh, surface: ستّعشر, base: true}]}, {surface: مفتاح, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}]
+      reverse: عنده خمستعشر دفتر وستّعشر مفتاح
+    apc-Latn/arabizi:
+      text: 3endo khamsta3shar daftar w setta3shar mefte7.
+      tokens: [{surface: 3endo, lexemes: [{lexeme: 3end, surface: 3endo, base: true}, {lexeme: poss-3ms, surface: ''}]}, {surface: khamsta3shar, lexeme: khamsta3sh}, {surface: daftar, lexemes: [{lexeme: dafter,
+              base: true}, {lexeme: sg}]}, {surface: w, lexeme: w}, {surface: setta3shar, lexeme: setta3sh}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}]
+      reverse: 3endo khamsta3shar daftar w setta3shar mefte7
+  translations:
+    en: |-
+      He has fifteen notebooks and sixteen keys.
+      He's got fifteen notebooks and sixteen keys.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.21
+  node: apc.cf11.eleven-up
+  forms:
+    apc-Arab/standard:
+      text: رتّبنا سبعتعشر علبة.
+      tokens: [{surface: رتّبنا, lexemes: [{lexeme: rattab, base: true}, {lexeme: perf-1pl}]}, {surface: سبعتعشر, lexeme: saba3ta3sh}, {surface: علبة, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}]
+      reverse: رتّبنا سبعتعشر علبة
+    apc-Latn/arabizi:
+      text: rattabna saba3ta3shar 3elbe.
+      tokens: [{surface: rattabna, lexemes: [{lexeme: rattab, base: true}, {lexeme: perf-1pl}]}, {surface: saba3ta3shar, lexeme: saba3ta3sh}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}]
+      reverse: rattabna saba3ta3shar 3elbe
+  translations:
+    en: We tidied seventeen boxes.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.22
+  node: apc.cf11.eleven-up
+  forms:
+    apc-Arab/standard:
+      text: بدّي تمانتعشر دفتر، مش تسعتعشر دفتر.
+      tokens: [{surface: بدّي, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: تمانتعشر, lexeme: tmenta3sh}, {surface: دفتر, lexemes: [{lexeme: dafter, base: true},
+            {lexeme: sg}]}, {surface: مش, lexeme: mish}, {surface: تسعتعشر, lexeme: tsa3ta3sh}, {surface: دفتر, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}]
+      reverse: بدّي تمانتعشر دفتر مش تسعتعشر دفتر
+    apc-Latn/arabizi:
+      text: baddi tmenta3shar daftar, mish tsa3ta3shar daftar.
+      tokens: [{surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: tmenta3shar, lexeme: tmenta3sh}, {surface: daftar, lexemes: [{lexeme: dafter,
+              base: true}, {lexeme: sg}]}, {surface: mish, lexeme: mish}, {surface: tsa3ta3shar, lexeme: tsa3ta3sh}, {surface: daftar, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}]
+      reverse: baddi tmenta3shar daftar mish tsa3ta3shar daftar
+  translations:
+    en: |-
+      I want eighteen notebooks, not nineteen notebooks.
+      I want eighteen notebooks, not nineteen.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.23
+  node: apc.cf11.eleven-up
+  forms:
+    apc-Arab/standard:
+      text: في عشرين دفتر جوّى.
+      tokens: [{surface: في, lexeme: fi}, {surface: عشرين, lexeme: 3eshrin}, {surface: دفتر, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}, {surface: جوّى, lexeme: jouwwa}]
+      reverse: في عشرين دفتر جوّى
+    apc-Latn/arabizi:
+      text: fi 3eshrin daftar juwwa.
+      tokens: [{surface: fi, lexeme: fi}, {surface: 3eshrin, lexeme: 3eshrin}, {surface: daftar, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}, {surface: juwwa, lexeme: jouwwa}]
+      reverse: fi 3eshrin daftar juwwa
+  translations:
+    en: There are twenty notebooks inside.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.24
+  node: apc.cf11.eleven-up
+  forms:
+    apc-Arab/standard:
+      text: معها واحد وعشرين مفتاح.
+      tokens: [{surface: معها, lexemes: [{lexeme: ma3, surface: مع, base: true}, {lexeme: poss-3fs, surface: ها}]}, {surface: واحد, lexeme: wa7ad}, {surface: وعشرين, lexemes: [{lexeme: w, surface: و}, {
+              lexeme: 3eshrin, surface: عشرين, base: true}]}, {surface: مفتاح, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}]
+      reverse: معها واحد وعشرين مفتاح
+    apc-Latn/arabizi:
+      text: ma3a wa7ad w 3eshrin mefte7.
+      tokens: [{surface: ma3a, lexemes: [{lexeme: ma3, surface: ma3, base: true}, {lexeme: poss-3fs, surface: a}]}, {surface: wa7ad, lexeme: wa7ad}, {surface: w, lexeme: w}, {surface: 3eshrin, lexeme: 3eshrin},
+        {surface: mefte7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}]
+      reverse: ma3a wa7ad w 3eshrin mefte7
+  translations:
+    en: |-
+      She has twenty-one keys with her.
+      She has twenty-one keys.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.25
+  node: apc.cf11.tens
+  forms:
+    apc-Arab/standard:
+      text: تلاتين، أربعين.
+      tokens: [{surface: تلاتين, lexeme: tleten}, {surface: أربعين, lexeme: arb3in}]
+      reverse: تلاتين أربعين
+    apc-Latn/arabizi:
+      text: tleten, arb3in.
+      tokens: [{surface: tleten, lexeme: tleten}, {surface: arb3in, lexeme: arb3in}]
+      reverse: tleten arb3in
+  translations:
+    en: Thirty, forty.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.26
+  node: apc.cf11.tens
+  forms:
+    apc-Arab/standard:
+      text: خمسين، ستّين.
+      tokens: [{surface: خمسين, lexeme: khamsin}, {surface: ستّين, lexeme: sittin}]
+      reverse: خمسين ستّين
+    apc-Latn/arabizi:
+      text: khamsin, sittin.
+      tokens: [{surface: khamsin, lexeme: khamsin}, {surface: sittin, lexeme: sittin}]
+      reverse: khamsin sittin
+  translations:
+    en: Fifty, sixty.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.27
+  node: apc.cf11.tens
+  forms:
+    apc-Arab/standard:
+      text: سبعين، تمانين.
+      tokens: [{surface: سبعين, lexeme: sab3in}, {surface: تمانين, lexeme: tmenin}]
+      reverse: سبعين تمانين
+    apc-Latn/arabizi:
+      text: sab3in, tmenin.
+      tokens: [{surface: sab3in, lexeme: sab3in}, {surface: tmenin, lexeme: tmenin}]
+      reverse: sab3in tmenin
+  translations:
+    en: Seventy, eighty.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.28
+  node: apc.cf11.tens
+  forms:
+    apc-Arab/standard:
+      text: تسعين، مية.
+      tokens: [{surface: تسعين, lexeme: tes3in}, {surface: مية, lexeme: miyye, vocalized: مِية}]
+      reverse: تسعين مية
+    apc-Latn/arabizi:
+      text: tes3in, mit.
+      tokens: [{surface: tes3in, lexeme: tes3in}, {surface: mit, lexeme: miyye}]
+      reverse: tes3in mit
+  translations:
+    en: |-
+      Ninety, a hundred.
+      Ninety, one hundred.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.29
+  node: apc.cf11.tens
+  forms:
+    apc-Arab/standard:
+      text: قدّيش العلبة؟ خمسين.
+      tokens: [{surface: قدّيش, lexeme: 2addesh}, {surface: العلبة, lexemes: [{lexeme: el, surface: ال}, {lexeme: 3elbe, surface: علبة, base: true}, {lexeme: sg}]}, {surface: خمسين, lexeme: khamsin}]
+      reverse: قدّيش العلبة خمسين
+    apc-Latn/arabizi:
+      text: 2addesh el 3elbe? khamsin.
+      tokens: [{surface: 2addesh, lexeme: 2addesh}, {surface: el, lexeme: el}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}, {surface: khamsin, lexeme: khamsin}]
+      reverse: 2addesh el 3elbe khamsin
+  translations:
+    en: How much is the box? Fifty.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.30
+  node: apc.cf11.tens
+  forms:
+    apc-Arab/standard:
+      text: رامي عنده مية دفتر.
+      tokens: [{surface: رامي, lexeme: rami}, {surface: عنده, lexemes: [{lexeme: 3end, surface: عند, base: true}, {lexeme: poss-3ms, surface: ه}]}, {surface: مية, lexeme: miyye, vocalized: مِية}, {surface: دفتر,
+          lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}]
+      reverse: رامي عنده مية دفتر
+    apc-Latn/arabizi:
+      text: Rami 3endo mit daftar.
+      tokens: [{surface: Rami, lexeme: rami}, {surface: 3endo, lexemes: [{lexeme: 3end, surface: 3endo, base: true}, {lexeme: poss-3ms, surface: ''}]}, {surface: mit, lexeme: miyye}, {surface: daftar, lexemes: [
+            {lexeme: dafter, base: true}, {lexeme: sg}]}]
+      reverse: Rami 3endo mit daftar
+  translations:
+    en: |-
+      Rami has a hundred notebooks.
+      Rami has one hundred notebooks.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.31
+  node: apc.cf11.tens
+  forms:
+    apc-Arab/standard:
+      text: في ألف مفتاح هون!
+      tokens: [{surface: في, lexeme: fi}, {surface: ألف, lexeme: alf}, {surface: مفتاح, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}, {surface: هون, lexeme: hon}]
+      reverse: في ألف مفتاح هون
+    apc-Latn/arabizi:
+      text: fi alf mefte7 hon!
+      tokens: [{surface: fi, lexeme: fi}, {surface: alf, lexeme: alf}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}, {surface: hon, lexeme: hon}]
+      reverse: fi alf mefte7 hon
+  translations:
+    en: There are a thousand keys here!
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.32
+  node: apc.cf11.tens
+  forms:
+    apc-Arab/standard:
+      text: كم علبة؟ تلاتين أو أربعين؟
+      tokens: [{surface: كم, lexeme: kam}, {surface: علبة, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}, {surface: تلاتين, lexeme: tleten}, {surface: أو, lexeme: aw}, {surface: أربعين, lexeme: arb3in}]
+      reverse: كم علبة تلاتين أو أربعين
+    apc-Latn/arabizi:
+      text: kam 3elbe? tleten aw arb3in?
+      tokens: [{surface: kam, lexeme: kam}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}, {surface: tleten, lexeme: tleten}, {surface: aw, lexeme: aw}, {surface: arb3in, lexeme: arb3in}]
+      reverse: kam 3elbe tleten aw arb3in
+  translations:
+    en: How many boxes? Thirty or forty?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.33
+  node: apc.cf11.first-second
+  forms:
+    apc-Arab/standard:
+      text: هيدا أوّل مفتاح.
+      tokens: [{surface: هيدا, lexeme: hayda}, {surface: أوّل, lexeme: awwal, vocalized: أَوَّل}, {surface: مفتاح, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}]
+      reverse: هيدا أوّل مفتاح
+    apc-Latn/arabizi:
+      text: hayda awwal mefte7.
+      tokens: [{surface: hayda, lexeme: hayda}, {surface: awwal, lexeme: awwal}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}]
+      reverse: hayda awwal mefte7
+  translations:
+    en: This is the first key.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.34
+  node: apc.cf11.first-second
+  forms:
+    apc-Arab/standard:
+      text: هيدي تاني علبة.
+      tokens: [{surface: هيدي, lexeme: hayde}, {surface: تاني, lexeme: tene}, {surface: علبة, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}]
+      reverse: هيدي تاني علبة
+    apc-Latn/arabizi:
+      text: hayde tene 3elbe.
+      tokens: [{surface: hayde, lexeme: hayde}, {surface: tene, lexeme: tene}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}]
+      reverse: hayde tene 3elbe
+  translations:
+    en: |-
+      This is the second box.
+      This is another box.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.35
+  node: apc.cf11.first-second
+  forms:
+    apc-Arab/standard:
+      text: هيداك تالت دفتر.
+      tokens: [{surface: هيداك, lexeme: haydek}, {surface: تالت, lexeme: telet}, {surface: دفتر, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}]
+      reverse: هيداك تالت دفتر
+    apc-Latn/arabizi:
+      text: haydek telet daftar.
+      tokens: [{surface: haydek, lexeme: haydek}, {surface: telet, lexeme: telet}, {surface: daftar, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}]
+      reverse: haydek telet daftar
+  translations:
+    en: |-
+      That's the third notebook.
+      That is the third notebook.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.36
+  node: apc.cf11.first-second
+  forms:
+    apc-Arab/standard:
+      text: وين رابع مفتاح؟
+      tokens: [{surface: وين, lexeme: wen}, {surface: رابع, lexeme: rabe3}, {surface: مفتاح, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}]
+      reverse: وين رابع مفتاح
+    apc-Latn/arabizi:
+      text: wen rabe3 mefte7?
+      tokens: [{surface: wen, lexeme: wen}, {surface: rabe3, lexeme: rabe3}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}]
+      reverse: wen rabe3 mefte7
+  translations:
+    en: |-
+      Where's the fourth key?
+      Where is the fourth key?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.37
+  node: apc.cf11.first-second
+  forms:
+    apc-Arab/standard:
+      text: هيدي خامس علبة.
+      tokens: [{surface: هيدي, lexeme: hayde}, {surface: خامس, lexeme: khames}, {surface: علبة, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}]
+      reverse: هيدي خامس علبة
+    apc-Latn/arabizi:
+      text: hayde khames 3elbe.
+      tokens: [{surface: hayde, lexeme: hayde}, {surface: khames, lexeme: khames}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}]
+      reverse: hayde khames 3elbe
+  translations:
+    en: This is the fifth box.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.38
+  node: apc.cf11.sixth-tenth
+  forms:
+    apc-Arab/standard:
+      text: هيدا سادس دفتر.
+      tokens: [{surface: هيدا, lexeme: hayda}, {surface: سادس, lexeme: sedes}, {surface: دفتر, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}]
+      reverse: هيدا سادس دفتر
+    apc-Latn/arabizi:
+      text: hayda sedes daftar.
+      tokens: [{surface: hayda, lexeme: hayda}, {surface: sedes, lexeme: sedes}, {surface: daftar, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}]
+      reverse: hayda sedes daftar
+  translations:
+    en: This is the sixth notebook.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.39
+  node: apc.cf11.sixth-tenth
+  forms:
+    apc-Arab/standard:
+      text: وين سابع مفتاح؟
+      tokens: [{surface: وين, lexeme: wen}, {surface: سابع, lexeme: sebe3}, {surface: مفتاح, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}]
+      reverse: وين سابع مفتاح
+    apc-Latn/arabizi:
+      text: wen sebe3 mefte7?
+      tokens: [{surface: wen, lexeme: wen}, {surface: sebe3, lexeme: sebe3}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}]
+      reverse: wen sebe3 mefte7
+  translations:
+    en: |-
+      Where's the seventh key?
+      Where is the seventh key?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.40
+  node: apc.cf11.sixth-tenth
+  forms:
+    apc-Arab/standard:
+      text: هيديك تامن علبة.
+      tokens: [{surface: هيديك, lexeme: haydik}, {surface: تامن, lexeme: temen}, {surface: علبة, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}]
+      reverse: هيديك تامن علبة
+    apc-Latn/arabizi:
+      text: haydik temen 3elbe.
+      tokens: [{surface: haydik, lexeme: haydik}, {surface: temen, lexeme: temen}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}]
+      reverse: haydik temen 3elbe
+  translations:
+    en: |-
+      That's the eighth box.
+      That is the eighth box.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.41
+  node: apc.cf11.sixth-tenth
+  forms:
+    apc-Arab/standard:
+      text: تاسع دفتر بالعلبة.
+      tokens: [{surface: تاسع, lexeme: tese3}, {surface: دفتر, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}, {surface: بالعلبة, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {
+              lexeme: 3elbe, surface: علبة, base: true}, {lexeme: sg}]}]
+      reverse: تاسع دفتر بالعلبة
+    apc-Latn/arabizi:
+      text: tese3 daftar bel 3elbe.
+      tokens: [{surface: tese3, lexeme: tese3}, {surface: daftar, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}, {surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]},
+        {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}]
+      reverse: tese3 daftar bel 3elbe
+  translations:
+    en: The ninth notebook is in the box.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf11.42
+  node: apc.cf11.sixth-tenth
+  forms:
+    apc-Arab/standard:
+      text: هيدا عاشر مفتاح، مش تاسع مفتاح.
+      tokens: [{surface: هيدا, lexeme: hayda}, {surface: عاشر, lexeme: 3asher}, {surface: مفتاح, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}, {surface: مش, lexeme: mish}, {surface: تاسع, lexeme: tese3},
+        {surface: مفتاح, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}]
+      reverse: هيدا عاشر مفتاح مش تاسع مفتاح
+    apc-Latn/arabizi:
+      text: hayda 3asher mefte7, mish tese3 mefte7.
+      tokens: [{surface: hayda, lexeme: hayda}, {surface: 3asher, lexeme: 3asher}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}, {surface: mish, lexeme: mish}, {surface: tese3,
+          lexeme: tese3}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}]
+      reverse: hayda 3asher mefte7 mish tese3 mefte7
+  translations:
+    en: |-
+      This is the tenth key, not the ninth key.
+      This is the tenth key, not the ninth.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft

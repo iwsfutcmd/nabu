@@ -1,0 +1,661 @@
+# apc's closed-first track (ADR 0162), vocabulary phase, unit 3: the home, the street, the way there, where people live.
+# Written by the track's generator (reference library: nabu/notes/apc/closed); drafted by an LLM, every sentence REVIEW.
+id: cv03
+title:
+  en: Home and the street
+cefr: A1
+phase: vocabulary
+nodes:
+- id: apc.cv03.house
+  kind: lesson
+  introduces:
+  - lexeme:bet
+  - lexeme:ghorfe
+  - lexeme:salon
+  - lexeme:matbakh
+  - lexeme:7ammem
+- id: apc.cv03.room
+  kind: lesson
+  introduces:
+  - lexeme:tawle
+  - lexeme:beb
+  - lexeme:sakkar
+  - lexeme:shebbek
+  - lexeme:fata7
+- id: apc.cv03.street
+  kind: lesson
+  introduces:
+  - lexeme:dekkene
+  - lexeme:2arib
+  - lexeme:b3id
+  - lexeme:madrase
+  - lexeme:shere3
+- id: apc.cv03.the-way
+  kind: lesson
+  introduces:
+  - lexeme:ra7
+  - lexeme:dighri
+  - lexeme:yamin
+  - lexeme:shmel
+- id: apc.cv03.live
+  kind: lesson
+  introduces:
+  - lexeme:seken
+  - lexeme:jar
+  - lexeme:jiren
+  - lexeme:lebnen
+- id: apc.cv03.story
+  kind: story
+sentences:
+- id: s.cv03.1
+  node: apc.cv03.house
+  forms:
+    apc-Arab/standard:
+      text: هيدا بيتي.
+      tokens: [{surface: هيدا, lexeme: hayda}, {surface: بيتي, lexemes: [{lexeme: bet, surface: بيت, base: true}, {lexeme: poss-1sg, surface: ي}, {lexeme: sg}]}]
+      reverse: هيدا بيتي
+    apc-Latn/arabizi:
+      text: hayda beti.
+      tokens: [{surface: hayda, lexeme: hayda}, {surface: beti, lexemes: [{lexeme: bet, surface: bet, base: true}, {lexeme: poss-1sg, surface: i}, {lexeme: sg}]}]
+      reverse: hayda beti
+  translations:
+    en: |-
+      This is my house.
+      This is my home.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv03.2
+  node: apc.cv03.house
+  forms:
+    apc-Arab/standard:
+      text: البيت كبير، في غرفة وصالون.
+      tokens: [{surface: البيت, lexemes: [{lexeme: el, surface: ال}, {lexeme: bet, surface: بيت, base: true}, {lexeme: sg}]}, {surface: كبير, lexemes: [{lexeme: kbir, base: true}, {lexeme: ms}]}, {surface: في,
+          lexeme: fi}, {surface: غرفة, lexemes: [{lexeme: ghorfe, base: true}, {lexeme: sg}]}, {surface: وصالون, lexemes: [{lexeme: w, surface: و}, {lexeme: salon, surface: صالون, base: true}, {lexeme: sg}]}]
+      reverse: البيت كبير في غرفة وصالون
+    apc-Latn/arabizi:
+      text: el bet kbir, fi ghorfe w salon.
+      tokens: [{surface: el, lexeme: el}, {surface: bet, lexemes: [{lexeme: bet, base: true}, {lexeme: sg}]}, {surface: kbir, lexemes: [{lexeme: kbir, base: true}, {lexeme: ms}]}, {surface: fi, lexeme: fi},
+        {surface: ghorfe, lexemes: [{lexeme: ghorfe, base: true}, {lexeme: sg}]}, {surface: w, lexeme: w}, {surface: salon, lexemes: [{lexeme: salon, base: true}, {lexeme: sg}]}]
+      reverse: el bet kbir fi ghorfe w salon
+  translations:
+    en: |-
+      The house is big, there's a bedroom and a living room.
+      The house is big: there's a room and a living room.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv03.3
+  node: apc.cv03.house
+  forms:
+    apc-Arab/standard:
+      text: المطبخ زغير.
+      tokens: [{surface: المطبخ, lexemes: [{lexeme: el, surface: ال}, {lexeme: matbakh, surface: مطبخ, base: true}, {lexeme: sg}]}, {surface: زغير, lexemes: [{lexeme: zghir, base: true}, {lexeme: ms}]}]
+      reverse: المطبخ زغير
+    apc-Latn/arabizi:
+      text: el matbakh zghir.
+      tokens: [{surface: el, lexeme: el}, {surface: matbakh, lexemes: [{lexeme: matbakh, base: true}, {lexeme: sg}]}, {surface: zghir, lexemes: [{lexeme: zghir, base: true}, {lexeme: ms}]}]
+      reverse: el matbakh zghir
+  translations:
+    en: |-
+      The kitchen is small.
+      The kitchen's small.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv03.4
+  node: apc.cv03.house
+  forms:
+    apc-Arab/standard:
+      text: وين الحمّام؟
+      tokens: [{surface: وين, lexeme: wen}, {surface: الحمّام, lexemes: [{lexeme: el, surface: ال}, {lexeme: 7ammem, surface: حمّام, base: true}, {lexeme: sg}]}]
+      reverse: وين الحمّام
+    apc-Latn/arabizi:
+      text: wen el 7ammem?
+      tokens: [{surface: wen, lexeme: wen}, {surface: el, lexeme: el}, {surface: 7ammem, lexemes: [{lexeme: 7ammem, base: true}, {lexeme: sg}]}]
+      reverse: wen el 7ammem
+  translations:
+    en: |-
+      Where's the bathroom?
+      Where is the bathroom?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv03.5
+  node: apc.cv03.house
+  forms:
+    apc-Arab/standard:
+      text: الحمّام حدّ الغرفة.
+      tokens: [{surface: الحمّام, lexemes: [{lexeme: el, surface: ال}, {lexeme: 7ammem, surface: حمّام, base: true}, {lexeme: sg}]}, {surface: حدّ, lexeme: 7add}, {surface: الغرفة, lexemes: [{lexeme: el,
+              surface: ال}, {lexeme: ghorfe, surface: غرفة, base: true}, {lexeme: sg}]}]
+      reverse: الحمّام حدّ الغرفة
+    apc-Latn/arabizi:
+      text: el 7ammem 7add el ghorfe.
+      tokens: [{surface: el, lexeme: el}, {surface: 7ammem, lexemes: [{lexeme: 7ammem, base: true}, {lexeme: sg}]}, {surface: 7add, lexeme: 7add}, {surface: el, lexeme: el}, {surface: ghorfe, lexemes: [
+            {lexeme: ghorfe, base: true}, {lexeme: sg}]}]
+      reverse: el 7ammem 7add el ghorfe
+  translations:
+    en: |-
+      The bathroom is next to the bedroom.
+      The bathroom is next to the room.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv03.6
+  node: apc.cv03.room
+  forms:
+    apc-Arab/standard:
+      text: المفاتيح عالطاولة.
+      tokens: [{surface: المفاتيح, lexemes: [{lexeme: el, surface: ال}, {lexeme: mefte7, surface: مفاتيح, base: true}, {lexeme: pl.noun}]}, {surface: عالطاولة, lexemes: [{lexeme: 3a, surface: ع}, {lexeme: el,
+              surface: ال}, {lexeme: tawle, surface: طاولة, base: true}, {lexeme: sg}]}]
+      reverse: المفاتيح عالطاولة
+    apc-Latn/arabizi:
+      text: el mfeti7 3al tawle.
+      tokens: [{surface: el, lexeme: el}, {surface: mfeti7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: pl.noun}]}, {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a, base: true}, {lexeme: el, surface: l}]},
+        {surface: tawle, lexemes: [{lexeme: tawle, base: true}, {lexeme: sg}]}]
+      reverse: el mfeti7 3al tawle
+  translations:
+    en: The keys are on the table.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv03.7
+  node: apc.cv03.room
+  forms:
+    apc-Arab/standard:
+      text: الباب مسكّر.
+      tokens: [{surface: الباب, lexemes: [{lexeme: el, surface: ال}, {lexeme: beb, surface: باب, base: true}, {lexeme: sg}]}, {surface: مسكّر, lexemes: [{lexeme: sakkar, base: true}, {lexeme: ptcp}, {lexeme: ms},
+            {lexeme: pass}]}]
+      reverse: الباب مسكّر
+    apc-Latn/arabizi:
+      text: el beb msakkar.
+      tokens: [{surface: el, lexeme: el}, {surface: beb, lexemes: [{lexeme: beb, base: true}, {lexeme: sg}]}, {surface: msakkar, lexemes: [{lexeme: sakkar, base: true}, {lexeme: ptcp}, {lexeme: ms}, {lexeme: pass}]}]
+      reverse: el beb msakkar
+  translations:
+    en: |-
+      The door is closed.
+      The door is shut.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv03.8
+  node: apc.cv03.room
+  forms:
+    apc-Arab/standard:
+      text: الشبّاك مفتوح.
+      tokens: [{surface: الشبّاك, lexemes: [{lexeme: el, surface: ال}, {lexeme: shebbek, surface: شبّاك, base: true}, {lexeme: sg}]}, {surface: مفتوح, lexemes: [{lexeme: fata7, base: true}, {lexeme: ptcp},
+            {lexeme: ms}, {lexeme: pass}]}]
+      reverse: الشبّاك مفتوح
+    apc-Latn/arabizi:
+      text: el shebbek maftu7.
+      tokens: [{surface: el, lexeme: el}, {surface: shebbek, lexemes: [{lexeme: shebbek, base: true}, {lexeme: sg}]}, {surface: maftu7, lexemes: [{lexeme: fata7, base: true}, {lexeme: ptcp}, {lexeme: ms},
+            {lexeme: pass}]}]
+      reverse: el shebbek maftu7
+  translations:
+    en: The window is open.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv03.9
+  node: apc.cv03.room
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: فتحي الشبّاك!
+      tokens: [{surface: فتحي, lexemes: [{lexeme: fata7, base: true}, {lexeme: imp}, {lexeme: fs.verb}]}, {surface: الشبّاك, lexemes: [{lexeme: el, surface: ال}, {lexeme: shebbek, surface: شبّاك, base: true},
+            {lexeme: sg}]}]
+      reverse: فتحي الشبّاك
+    apc-Latn/arabizi:
+      text: fta7i el shebbek!
+      tokens: [{surface: fta7i, lexemes: [{lexeme: fata7, base: true}, {lexeme: imp}, {lexeme: fs.verb}]}, {surface: el, lexeme: el}, {surface: shebbek, lexemes: [{lexeme: shebbek, base: true}, {lexeme: sg}]}]
+      reverse: fta7i el shebbek
+  translations:
+    en: Open the window!
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv03.10
+  node: apc.cv03.room
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: سكّر الباب، لو سمحت.
+      tokens: [{surface: سكّر, lexemes: [{lexeme: sakkar, base: true}, {lexeme: imp}, {lexeme: ms.verb}], vocalized: سَكِّر}, {surface: الباب, lexemes: [{lexeme: el, surface: ال}, {lexeme: beb, surface: باب,
+              base: true}, {lexeme: sg}]}, {surface: لو, lexeme: law-sama7t}, {surface: سمحت, lexeme: law-sama7t}]
+      reverse: سكّر الباب لو سمحت
+    apc-Latn/arabizi:
+      text: sakker el beb, law sama7t.
+      tokens: [{surface: sakker, lexemes: [{lexeme: sakkar, base: true}, {lexeme: imp}, {lexeme: ms.verb}]}, {surface: el, lexeme: el}, {surface: beb, lexemes: [{lexeme: beb, base: true}, {lexeme: sg}]},
+        {surface: law, lexeme: law-sama7t}, {surface: sama7t, lexeme: law-sama7t}]
+      reverse: sakker el beb law sama7t
+  translations:
+    en: |-
+      Close the door, please.
+      Shut the door, please.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv03.11
+  node: apc.cv03.street
+  forms:
+    apc-Arab/standard:
+      text: الدكّانة قريبة؟
+      tokens: [{surface: الدكّانة, lexemes: [{lexeme: el, surface: ال}, {lexeme: dekkene, surface: دكّانة, base: true}, {lexeme: sg}]}, {surface: قريبة, lexemes: [{lexeme: 2arib, base: true}, {lexeme: fs}]}]
+      reverse: الدكّانة قريبة
+    apc-Latn/arabizi:
+      text: el dekkene 2aribe?
+      tokens: [{surface: el, lexeme: el}, {surface: dekkene, lexemes: [{lexeme: dekkene, base: true}, {lexeme: sg}]}, {surface: 2aribe, lexemes: [{lexeme: 2arib, base: true}, {lexeme: fs}]}]
+      reverse: el dekkene 2aribe
+  translations:
+    en: |-
+      Is the shop near?
+      Is the shop close?
+      Is the shop nearby?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv03.12
+  node: apc.cv03.street
+  forms:
+    apc-Arab/standard:
+      text: لأ، هي بعيدة شوي.
+      tokens: [{surface: لأ, lexeme: la2}, {surface: هي, lexeme: hiyye}, {surface: بعيدة, lexemes: [{lexeme: b3id, base: true}, {lexeme: fs}]}, {surface: شوي, lexeme: shway}]
+      reverse: لأ هي بعيدة شوي
+    apc-Latn/arabizi:
+      text: la2, hiyye b3ide shway.
+      tokens: [{surface: la2, lexeme: la2}, {surface: hiyye, lexeme: hiyye}, {surface: b3ide, lexemes: [{lexeme: b3id, base: true}, {lexeme: fs}]}, {surface: shway, lexeme: shway}]
+      reverse: la2 hiyye b3ide shway
+  translations:
+    en: |-
+      No, it's a bit far.
+      No, it's a little far.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv03.13
+  node: apc.cv03.street
+  forms:
+    apc-Arab/standard:
+      text: المدرسة بهالشارع.
+      tokens: [{surface: المدرسة, lexemes: [{lexeme: el, surface: ال}, {lexeme: madrase, surface: مدرسة, base: true}, {lexeme: sg}]}, {surface: بهالشارع, lexemes: [{lexeme: b, surface: ب}, {lexeme: hal,
+              surface: هال}, {lexeme: shere3, surface: شارع, base: true}, {lexeme: sg}]}]
+      reverse: المدرسة بهالشارع
+    apc-Latn/arabizi:
+      text: el madrase b hal shere3.
+      tokens: [{surface: el, lexeme: el}, {surface: madrase, lexemes: [{lexeme: madrase, base: true}, {lexeme: sg}]}, {surface: b, lexeme: b}, {surface: hal, lexeme: hal}, {surface: shere3, lexemes: [{
+              lexeme: shere3, base: true}, {lexeme: sg}]}]
+      reverse: el madrase b hal shere3
+  translations:
+    en: |-
+      The school is on this street.
+      The school's on this street.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv03.14
+  node: apc.cv03.street
+  forms:
+    apc-Arab/standard:
+      text: في دكّانة قدّام المدرسة.
+      tokens: [{surface: في, lexeme: fi}, {surface: دكّانة, lexemes: [{lexeme: dekkene, base: true}, {lexeme: sg}]}, {surface: قدّام, lexeme: 2eddem}, {surface: المدرسة, lexemes: [{lexeme: el, surface: ال},
+            {lexeme: madrase, surface: مدرسة, base: true}, {lexeme: sg}]}]
+      reverse: في دكّانة قدّام المدرسة
+    apc-Latn/arabizi:
+      text: fi dekkene 2eddem el madrase.
+      tokens: [{surface: fi, lexeme: fi}, {surface: dekkene, lexemes: [{lexeme: dekkene, base: true}, {lexeme: sg}]}, {surface: 2eddem, lexeme: 2eddem}, {surface: el, lexeme: el}, {surface: madrase, lexemes: [
+            {lexeme: madrase, base: true}, {lexeme: sg}]}]
+      reverse: fi dekkene 2eddem el madrase
+  translations:
+    en: |-
+      There's a shop in front of the school.
+      There is a shop in front of the school.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv03.15
+  node: apc.cv03.street
+  forms:
+    apc-Arab/standard:
+      text: الشارع كبير وبعيد.
+      tokens: [{surface: الشارع, lexemes: [{lexeme: el, surface: ال}, {lexeme: shere3, surface: شارع, base: true}, {lexeme: sg}]}, {surface: كبير, lexemes: [{lexeme: kbir, base: true}, {lexeme: ms}]}, {
+          surface: وبعيد, lexemes: [{lexeme: w, surface: و}, {lexeme: b3id, surface: بعيد, base: true}, {lexeme: ms}]}]
+      reverse: الشارع كبير وبعيد
+    apc-Latn/arabizi:
+      text: el shere3 kbir w b3id.
+      tokens: [{surface: el, lexeme: el}, {surface: shere3, lexemes: [{lexeme: shere3, base: true}, {lexeme: sg}]}, {surface: kbir, lexemes: [{lexeme: kbir, base: true}, {lexeme: ms}]}, {surface: w, lexeme: w},
+        {surface: b3id, lexemes: [{lexeme: b3id, base: true}, {lexeme: ms}]}]
+      reverse: el shere3 kbir w b3id
+  translations:
+    en: |-
+      The street is big and far.
+      The street is long and far away.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv03.16
+  node: apc.cv03.the-way
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: روح دغري!
+      tokens: [{surface: روح, lexemes: [{lexeme: ra7, base: true}, {lexeme: imp}, {lexeme: ms.verb}]}, {surface: دغري, lexeme: dighri}]
+      reverse: روح دغري
+    apc-Latn/arabizi:
+      text: ru7 dighri!
+      tokens: [{surface: ru7, lexemes: [{lexeme: ra7, base: true}, {lexeme: imp}, {lexeme: ms.verb}]}, {surface: dighri, lexeme: dighri}]
+      reverse: ru7 dighri
+  translations:
+    en: |-
+      Go straight on!
+      Go straight ahead!
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv03.17
+  node: apc.cv03.the-way
+  forms:
+    apc-Arab/standard:
+      text: الدكّانة عاليمين.
+      tokens: [{surface: الدكّانة, lexemes: [{lexeme: el, surface: ال}, {lexeme: dekkene, surface: دكّانة, base: true}, {lexeme: sg}]}, {surface: عاليمين, lexemes: [{lexeme: 3a, surface: ع}, {lexeme: el,
+              surface: ال}, {lexeme: yamin, surface: يمين, base: true}, {lexeme: sg}]}]
+      reverse: الدكّانة عاليمين
+    apc-Latn/arabizi:
+      text: el dekkene 3al yamin.
+      tokens: [{surface: el, lexeme: el}, {surface: dekkene, lexemes: [{lexeme: dekkene, base: true}, {lexeme: sg}]}, {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a, base: true}, {lexeme: el, surface: l}]},
+        {surface: yamin, lexemes: [{lexeme: yamin, base: true}, {lexeme: sg}]}]
+      reverse: el dekkene 3al yamin
+  translations:
+    en: |-
+      The shop is on the right.
+      The shop's on the right.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv03.18
+  node: apc.cv03.the-way
+  forms:
+    apc-Arab/standard:
+      text: المدرسة عالشمال.
+      tokens: [{surface: المدرسة, lexemes: [{lexeme: el, surface: ال}, {lexeme: madrase, surface: مدرسة, base: true}, {lexeme: sg}]}, {surface: عالشمال, lexemes: [{lexeme: 3a, surface: ع}, {lexeme: el,
+              surface: ال}, {lexeme: shmel, surface: شمال, base: true}, {lexeme: sg}]}]
+      reverse: المدرسة عالشمال
+    apc-Latn/arabizi:
+      text: el madrase 3al shmel.
+      tokens: [{surface: el, lexeme: el}, {surface: madrase, lexemes: [{lexeme: madrase, base: true}, {lexeme: sg}]}, {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a, base: true}, {lexeme: el, surface: l}]},
+        {surface: shmel, lexemes: [{lexeme: shmel, base: true}, {lexeme: sg}]}]
+      reverse: el madrase 3al shmel
+  translations:
+    en: |-
+      The school is on the left.
+      The school's on the left.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv03.19
+  node: apc.cv03.the-way
+  forms:
+    apc-Arab/standard:
+      text: وين البيت؟ دغري، بعدين عاليمين.
+      tokens: [{surface: وين, lexeme: wen}, {surface: البيت, lexemes: [{lexeme: el, surface: ال}, {lexeme: bet, surface: بيت, base: true}, {lexeme: sg}]}, {surface: دغري, lexeme: dighri}, {surface: بعدين,
+          lexeme: ba3dein}, {surface: عاليمين, lexemes: [{lexeme: 3a, surface: ع}, {lexeme: el, surface: ال}, {lexeme: yamin, surface: يمين, base: true}, {lexeme: sg}]}]
+      reverse: وين البيت دغري بعدين عاليمين
+    apc-Latn/arabizi:
+      text: wen el bet? dighri, ba3dein 3al yamin.
+      tokens: [{surface: wen, lexeme: wen}, {surface: el, lexeme: el}, {surface: bet, lexemes: [{lexeme: bet, base: true}, {lexeme: sg}]}, {surface: dighri, lexeme: dighri}, {surface: ba3dein, lexeme: ba3dein},
+        {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a, base: true}, {lexeme: el, surface: l}]}, {surface: yamin, lexemes: [{lexeme: yamin, base: true}, {lexeme: sg}]}]
+      reverse: wen el bet dighri ba3dein 3al yamin
+  translations:
+    en: |-
+      Where's the house? Straight on, then to the right.
+      Where is the house? Straight ahead, then right.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv03.20
+  node: apc.cv03.the-way
+  forms:
+    apc-Arab/standard:
+      text: البيت حدّ الدكّانة، عالشمال.
+      tokens: [{surface: البيت, lexemes: [{lexeme: el, surface: ال}, {lexeme: bet, surface: بيت, base: true}, {lexeme: sg}]}, {surface: حدّ, lexeme: 7add}, {surface: الدكّانة, lexemes: [{lexeme: el, surface: ال},
+            {lexeme: dekkene, surface: دكّانة, base: true}, {lexeme: sg}]}, {surface: عالشمال, lexemes: [{lexeme: 3a, surface: ع}, {lexeme: el, surface: ال}, {lexeme: shmel, surface: شمال, base: true},
+            {lexeme: sg}]}]
+      reverse: البيت حدّ الدكّانة عالشمال
+    apc-Latn/arabizi:
+      text: el bet 7add el dekkene, 3al shmel.
+      tokens: [{surface: el, lexeme: el}, {surface: bet, lexemes: [{lexeme: bet, base: true}, {lexeme: sg}]}, {surface: 7add, lexeme: 7add}, {surface: el, lexeme: el}, {surface: dekkene, lexemes: [{lexeme: dekkene,
+              base: true}, {lexeme: sg}]}, {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a, base: true}, {lexeme: el, surface: l}]}, {surface: shmel, lexemes: [{lexeme: shmel, base: true}, {lexeme: sg}]}]
+      reverse: el bet 7add el dekkene 3al shmel
+  translations:
+    en: The house is next to the shop, on the left.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv03.21
+  node: apc.cv03.live
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    apc-Arab/standard:
+      text: أنا ساكن ببيروت.
+      tokens: [{surface: أنا, lexeme: ana}, {surface: ساكن, lexemes: [{lexeme: seken, base: true}, {lexeme: ptcp}, {lexeme: ms}]}, {surface: ببيروت, lexemes: [{lexeme: b, surface: ب}, {lexeme: beirut, surface: بيروت,
+              base: true}]}]
+      reverse: أنا ساكن ببيروت
+    apc-Latn/arabizi:
+      text: ana seken b Beirut.
+      tokens: [{surface: ana, lexeme: ana}, {surface: seken, lexemes: [{lexeme: seken, base: true}, {lexeme: ptcp}, {lexeme: ms}]}, {surface: b, lexeme: b}, {surface: Beirut, lexeme: beirut}]
+      reverse: ana seken b Beirut
+  translations:
+    en: I live in Beirut.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv03.22
+  node: apc.cv03.live
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: وين ساكنة؟
+      tokens: [{surface: وين, lexeme: wen}, {surface: ساكنة, lexemes: [{lexeme: seken, base: true}, {lexeme: ptcp}, {lexeme: fs}]}]
+      reverse: وين ساكنة
+    apc-Latn/arabizi:
+      text: wen sekne?
+      tokens: [{surface: wen, lexeme: wen}, {surface: sekne, lexemes: [{lexeme: seken, base: true}, {lexeme: ptcp}, {lexeme: fs}]}]
+      reverse: wen sekne
+  translations:
+    en: Where do you live?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv03.23
+  node: apc.cv03.live
+  forms:
+    apc-Arab/standard:
+      text: جاري منيح كتير.
+      tokens: [{surface: جاري, lexemes: [{lexeme: jar, surface: جار, base: true}, {lexeme: poss-1sg, surface: ي}, {lexeme: sg}]}, {surface: منيح, lexemes: [{lexeme: mni7, base: true}, {lexeme: ms}]}, {
+          surface: كتير, lexeme: ktir}]
+      reverse: جاري منيح كتير
+    apc-Latn/arabizi:
+      text: jari mni7 ktir.
+      tokens: [{surface: jari, lexemes: [{lexeme: jar, surface: jar, base: true}, {lexeme: poss-1sg, surface: i}, {lexeme: sg}]}, {surface: mni7, lexemes: [{lexeme: mni7, base: true}, {lexeme: ms}]}, {
+          surface: ktir, lexeme: ktir}]
+      reverse: jari mni7 ktir
+  translations:
+    en: |-
+      My neighbour is very nice.
+      My neighbor is very nice.
+      My neighbour's really nice.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv03.24
+  node: apc.cv03.live
+  forms:
+    apc-Arab/standard:
+      text: الجيران ساكنين فوق.
+      tokens: [{surface: الجيران, lexemes: [{lexeme: el, surface: ال}, {lexeme: jiren, surface: جيران, base: true}, {lexeme: pl.noun}]}, {surface: ساكنين, lexemes: [{lexeme: seken, base: true}, {lexeme: ptcp},
+            {lexeme: pl}]}, {surface: فوق, lexeme: fo2}]
+      reverse: الجيران ساكنين فوق
+    apc-Latn/arabizi:
+      text: el jiren seknin fo2.
+      tokens: [{surface: el, lexeme: el}, {surface: jiren, lexemes: [{lexeme: jiren, base: true}, {lexeme: pl.noun}]}, {surface: seknin, lexemes: [{lexeme: seken, base: true}, {lexeme: ptcp}, {lexeme: pl}]},
+        {surface: fo2, lexeme: fo2}]
+      reverse: el jiren seknin fo2
+  translations:
+    en: |-
+      The neighbours live upstairs.
+      The neighbors live upstairs.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv03.25
+  node: apc.cv03.live
+  forms:
+    apc-Arab/standard:
+      text: لبنان حلو كتير.
+      tokens: [{surface: لبنان, lexeme: lebnen}, {surface: حلو, lexemes: [{lexeme: 7elo, base: true}, {lexeme: ms}]}, {surface: كتير, lexeme: ktir}]
+      reverse: لبنان حلو كتير
+    apc-Latn/arabizi:
+      text: Lebnen 7elo ktir.
+      tokens: [{surface: Lebnen, lexeme: lebnen}, {surface: 7elo, lexemes: [{lexeme: 7elo, base: true}, {lexeme: ms}]}, {surface: ktir, lexeme: ktir}]
+      reverse: Lebnen 7elo ktir
+  translations:
+    en: |-
+      Lebanon is very beautiful.
+      Lebanon's really beautiful.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+stories:
+- id: apc.story.cv03
+  node: apc.cv03.story
+  title:
+    en: Where is the shop?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+  characters:
+  - id: rami
+    speaker: m
+    name:
+      apc-Arab/standard: رامي
+      apc-Latn/arabizi: Rami
+  - id: nour
+    speaker: f
+    name:
+      apc-Arab/standard: نور
+      apc-Latn/arabizi: Nour
+  steps:
+  - line:
+      speaker: nour
+      forms:
+        apc-Arab/standard:
+          text: رامي، في دكّانة قريبة؟
+          tokens: [{surface: رامي, lexeme: rami}, {surface: في, lexeme: fi}, {surface: دكّانة, lexemes: [{lexeme: dekkene, base: true}, {lexeme: sg}]}, {surface: قريبة, lexemes: [{lexeme: 2arib, base: true},
+                {lexeme: fs}]}]
+        apc-Latn/arabizi:
+          text: Rami, fi dekkene 2aribe?
+          tokens: [{surface: Rami, lexeme: rami}, {surface: fi, lexeme: fi}, {surface: dekkene, lexemes: [{lexeme: dekkene, base: true}, {lexeme: sg}]}, {surface: 2aribe, lexemes: [{lexeme: 2arib, base: true},
+                {lexeme: fs}]}]
+      translations:
+        en: Rami, is there a shop nearby?
+  - line:
+      speaker: rami
+      forms:
+        apc-Arab/standard:
+          text: إيه، في دكّانة بهالشارع.
+          tokens: [{surface: إيه, lexeme: eh}, {surface: في, lexeme: fi}, {surface: دكّانة, lexemes: [{lexeme: dekkene, base: true}, {lexeme: sg}]}, {surface: بهالشارع, lexemes: [{lexeme: b, surface: ب},
+                {lexeme: hal, surface: هال}, {lexeme: shere3, surface: شارع, base: true}, {lexeme: sg}]}]
+        apc-Latn/arabizi:
+          text: eh, fi dekkene b hal shere3.
+          tokens: [{surface: eh, lexeme: eh}, {surface: fi, lexeme: fi}, {surface: dekkene, lexemes: [{lexeme: dekkene, base: true}, {lexeme: sg}]}, {surface: b, lexeme: b}, {surface: hal, lexeme: hal},
+            {surface: shere3, lexemes: [{lexeme: shere3, base: true}, {lexeme: sg}]}]
+      translations:
+        en: Yes, there's a shop on this street.
+  - line:
+      speaker: nour
+      forms:
+        apc-Arab/standard:
+          text: بعيدة؟
+          tokens: [{surface: بعيدة, lexemes: [{lexeme: b3id, base: true}, {lexeme: fs}]}]
+        apc-Latn/arabizi:
+          text: b3ide?
+          tokens: [{surface: b3ide, lexemes: [{lexeme: b3id, base: true}, {lexeme: fs}]}]
+      translations:
+        en: Is it far?
+  - line:
+      speaker: rami
+      forms:
+        apc-Arab/standard:
+          text: لأ، مش بعيدة. روحي دغري، بعدين عاليمين.
+          tokens: [{surface: لأ, lexeme: la2}, {surface: مش, lexeme: mish}, {surface: بعيدة, lexemes: [{lexeme: b3id, base: true}, {lexeme: fs}]}, {surface: روحي, lexemes: [{lexeme: ra7, base: true}, {
+                  lexeme: imp}, {lexeme: fs.verb}]}, {surface: دغري, lexeme: dighri}, {surface: بعدين, lexeme: ba3dein}, {surface: عاليمين, lexemes: [{lexeme: 3a, surface: ع}, {lexeme: el, surface: ال},
+                {lexeme: yamin, surface: يمين, base: true}, {lexeme: sg}]}]
+        apc-Latn/arabizi:
+          text: la2, mish b3ide. ru7i dighri, ba3dein 3al yamin.
+          tokens: [{surface: la2, lexeme: la2}, {surface: mish, lexeme: mish}, {surface: b3ide, lexemes: [{lexeme: b3id, base: true}, {lexeme: fs}]}, {surface: ru7i, lexemes: [{lexeme: ra7, base: true},
+                {lexeme: imp}, {lexeme: fs.verb}]}, {surface: dighri, lexeme: dighri}, {surface: ba3dein, lexeme: ba3dein}, {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a, base: true}, {lexeme: el, surface: l}]},
+            {surface: yamin, lexemes: [{lexeme: yamin, base: true}, {lexeme: sg}]}]
+      translations:
+        en: No, it's not far. Go straight on, then to the right.
+  - choose:
+      prompt:
+        en: How does Nour get to the shop?
+      options:
+      - en: Straight on, then right
+      - en: Left, then straight on
+      - en: Upstairs
+      answer: 0
+  - line:
+      speaker: nour
+      forms:
+        apc-Arab/standard:
+          text: الدكّانة قدّام المدرسة؟
+          tokens: [{surface: الدكّانة, lexemes: [{lexeme: el, surface: ال}, {lexeme: dekkene, surface: دكّانة, base: true}, {lexeme: sg}]}, {surface: قدّام, lexeme: 2eddem}, {surface: المدرسة, lexemes: [
+                {lexeme: el, surface: ال}, {lexeme: madrase, surface: مدرسة, base: true}, {lexeme: sg}]}]
+        apc-Latn/arabizi:
+          text: el dekkene 2eddem el madrase?
+          tokens: [{surface: el, lexeme: el}, {surface: dekkene, lexemes: [{lexeme: dekkene, base: true}, {lexeme: sg}]}, {surface: 2eddem, lexeme: 2eddem}, {surface: el, lexeme: el}, {surface: madrase,
+              lexemes: [{lexeme: madrase, base: true}, {lexeme: sg}]}]
+      translations:
+        en: Is the shop in front of the school?
+  - line:
+      speaker: rami
+      forms:
+        apc-Arab/standard:
+          text: لأ، الدكّانة حدّ المدرسة.
+          tokens: [{surface: لأ, lexeme: la2}, {surface: الدكّانة, lexemes: [{lexeme: el, surface: ال}, {lexeme: dekkene, surface: دكّانة, base: true}, {lexeme: sg}]}, {surface: حدّ, lexeme: 7add}, {surface: المدرسة,
+              lexemes: [{lexeme: el, surface: ال}, {lexeme: madrase, surface: مدرسة, base: true}, {lexeme: sg}]}]
+        apc-Latn/arabizi:
+          text: la2, el dekkene 7add el madrase.
+          tokens: [{surface: la2, lexeme: la2}, {surface: el, lexeme: el}, {surface: dekkene, lexemes: [{lexeme: dekkene, base: true}, {lexeme: sg}]}, {surface: 7add, lexeme: 7add}, {surface: el, lexeme: el},
+            {surface: madrase, lexemes: [{lexeme: madrase, base: true}, {lexeme: sg}]}]
+      translations:
+        en: No, the shop is next to the school.
+  - choose:
+      prompt:
+        en: Where is the shop?
+      options:
+      - en: Next to the school
+      - en: In front of the school
+      - en: Behind Rami's house
+      answer: 0
+  - line:
+      speaker: nour
+      forms:
+        apc-Arab/standard:
+          text: شكرا، رامي!
+          tokens: [{surface: شكرا, lexeme: shukran}, {surface: رامي, lexeme: rami}]
+        apc-Latn/arabizi:
+          text: shukran, Rami!
+          tokens: [{surface: shukran, lexeme: shukran}, {surface: Rami, lexeme: rami}]
+      translations:
+        en: Thanks, Rami!

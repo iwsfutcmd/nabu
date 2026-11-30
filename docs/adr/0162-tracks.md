@@ -155,3 +155,18 @@ is known on both.
   their endings as feature values: a closed-first track there teaches feature values, not lexemes, until they merge.
 - Not decided here: tracks of other kinds (by topic, reading only), a track that shares units with another, and
   colloquial fa's closed forms (-ro, mi-ram), which wait for the colloquial register.
+
+## Amendment (2026-11-30): the grammar words page, and apc's track
+
+- Status: Proposed (the owner asked for the page, 2026-11-30: "build away").
+- A closed-first track has a definite end: the closed inventory. A course with one links a page, "Grammar words"
+  (`#/<course>/<orth>/grammar`, apps/web/src/Grammar.tsx), from its course page. It lists every closed lexeme, grouped by
+  part of speech (bound lexemes together) in the order the learner's track teaches them, each known, being learned
+  or not met yet, and counts how many are known of all of them. A lexeme is known as the word list counts one (ADR
+  0100: every skill the course asks of it shown); a zero (ADR 0159) is listed as shown with its word and never
+  counted, since it is never asked alone. The page also counts the closed phase's lessons done, unit by unit. Core
+  `closedProgress` lays it out from the log; nothing is recorded.
+- The bundle says which lexemes are closed: a bundle lexeme's `closed` (the compiler's `Language.is_closed`), format
+  10. Inferring it from the units of the closed phase would count the hosts.
+- apc is the second course with a closed-first track (thirteen closed units, eight of vocabulary;
+  docs/rules/apc-closed.md).

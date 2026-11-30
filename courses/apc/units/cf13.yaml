@@ -1,0 +1,511 @@
+# apc's closed-first track (ADR 0162), unit 13: ken's sisters (sar: become; dall: stay, keep on; ba3d with an ending:
+# still; ma 3ad: no longer), the participle (meshi, sheyel: walking, carrying) and the passive participle (maktub,
+# mrattab: written, tidy) (Kline p. 35-36, 60-73, 122-145).
+# Written by the track's generator (reference library: nabu/notes/apc/closed); drafted by an LLM, every sentence REVIEW.
+id: cf13
+title:
+  en: Become, stay, still
+cefr: A1
+nodes:
+- id: apc.cf13.become
+  kind: lesson
+  introduces:
+  - lexeme:sar
+- id: apc.cf13.stay
+  kind: lesson
+  introduces:
+  - lexeme:dall
+- id: apc.cf13.still
+  kind: lesson
+  introduces:
+  - lexeme:ba3d.still
+  - lexeme:ma-3ad
+- id: apc.cf13.walking
+  kind: lesson
+  introduces:
+  - lexeme:ptcp
+- id: apc.cf13.written
+  kind: lesson
+  introduces:
+  - lexeme:pass
+sentences:
+- id: s.cf13.1
+  node: apc.cf13.become
+  forms:
+    apc-Arab/standard:
+      text: رامي صار نعسان.
+      tokens: [{surface: رامي, lexeme: rami}, {surface: صار, lexemes: [{lexeme: sar, base: true}, {lexeme: perf-3ms}]}, {surface: نعسان, lexemes: [{lexeme: na3san, base: true}, {lexeme: ms}]}]
+      reverse: رامي صار نعسان
+    apc-Latn/arabizi:
+      text: Rami sar na3san.
+      tokens: [{surface: Rami, lexeme: rami}, {surface: sar, lexemes: [{lexeme: sar, base: true}, {lexeme: perf-3ms}]}, {surface: na3san, lexemes: [{lexeme: na3san, base: true}, {lexeme: ms}]}]
+      reverse: Rami sar na3san
+  translations:
+    en: |-
+      Rami got sleepy.
+      Rami became sleepy.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf13.2
+  node: apc.cf13.become
+  forms:
+    apc-Arab/standard:
+      text: نور صارت فرحانة.
+      tokens: [{surface: نور, lexeme: nour}, {surface: صارت, lexemes: [{lexeme: sar, base: true}, {lexeme: perf-3fs}]}, {surface: فرحانة, lexemes: [{lexeme: fer7an, base: true}, {lexeme: fs}]}]
+      reverse: نور صارت فرحانة
+    apc-Latn/arabizi:
+      text: Nour saret fer7ane.
+      tokens: [{surface: Nour, lexeme: nour}, {surface: saret, lexemes: [{lexeme: sar, base: true}, {lexeme: perf-3fs}]}, {surface: fer7ane, lexemes: [{lexeme: fer7an, base: true}, {lexeme: fs}]}]
+      reverse: Nour saret fer7ane
+  translations:
+    en: |-
+      Nour became happy.
+      Nour got happy.
+      Nour became glad.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf13.3
+  node: apc.cf13.become
+  tags:
+  - persons:
+      speaker: f
+  forms:
+    apc-Arab/standard:
+      text: صرت نعسانة.
+      tokens: [{surface: صرت, lexemes: [{lexeme: sar, base: true}, {lexeme: perf-1sg}]}, {surface: نعسانة, lexemes: [{lexeme: na3san, base: true}, {lexeme: fs}]}]
+      reverse: صرت نعسانة
+    apc-Latn/arabizi:
+      text: sert na3sane.
+      tokens: [{surface: sert, lexemes: [{lexeme: sar, base: true}, {lexeme: perf-1sg}]}, {surface: na3sane, lexemes: [{lexeme: na3san, base: true}, {lexeme: fs}]}]
+      reverse: sert na3sane
+  translations:
+    en: |-
+      I got sleepy.
+      I became sleepy.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf13.4
+  node: apc.cf13.become
+  forms:
+    apc-Arab/standard:
+      text: العلبة صارت جوّى.
+      tokens: [{surface: العلبة, lexemes: [{lexeme: el, surface: ال}, {lexeme: 3elbe, surface: علبة, base: true}, {lexeme: sg}]}, {surface: صارت, lexemes: [{lexeme: sar, base: true}, {lexeme: perf-3fs}]},
+        {surface: جوّى, lexeme: jouwwa}]
+      reverse: العلبة صارت جوّى
+    apc-Latn/arabizi:
+      text: el 3elbe saret juwwa.
+      tokens: [{surface: el, lexeme: el}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}, {surface: saret, lexemes: [{lexeme: sar, base: true}, {lexeme: perf-3fs}]}, {surface: juwwa,
+          lexeme: jouwwa}]
+      reverse: el 3elbe saret juwwa
+  translations:
+    en: |-
+      The box ended up inside.
+      The box is inside now.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf13.5
+  node: apc.cf13.become
+  forms:
+    apc-Arab/standard:
+      text: هنّ صاروا فرحانين.
+      tokens: [{surface: هنّ, lexeme: henne, vocalized: هِنّ}, {surface: صاروا, lexemes: [{lexeme: sar, base: true}, {lexeme: perf-3pl}]}, {surface: فرحانين, lexemes: [{lexeme: fer7an, base: true}, {lexeme: pl}]}]
+      reverse: '[هنّ] صاروا فرحانين'
+    apc-Latn/arabizi:
+      text: henne saro fer7anin.
+      tokens: [{surface: henne, lexeme: henne}, {surface: saro, lexemes: [{lexeme: sar, base: true}, {lexeme: perf-3pl}]}, {surface: fer7anin, lexemes: [{lexeme: fer7an, base: true}, {lexeme: pl}]}]
+      reverse: '[henne] saro fer7anin'
+  translations:
+    en: |-
+      They became happy.
+      They got happy.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf13.6
+  node: apc.cf13.stay
+  forms:
+    apc-Arab/standard:
+      text: ضلّيت هون.
+      tokens: [{surface: ضلّيت, lexemes: [{lexeme: dall, base: true}, {lexeme: perf-1sg}]}, {surface: هون, lexeme: hon}]
+      reverse: ضلّيت هون
+    apc-Latn/arabizi:
+      text: dallet hon.
+      tokens: [{surface: dallet, lexemes: [{lexeme: dall, base: true}, {lexeme: perf-1sg}]}, {surface: hon, lexeme: hon}]
+      reverse: dallet hon
+  translations:
+    en: I stayed here.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf13.7
+  node: apc.cf13.stay
+  forms:
+    apc-Arab/standard:
+      text: رامي ضلّ يكتب.
+      tokens: [{surface: رامي, lexeme: rami}, {surface: ضلّ, lexemes: [{lexeme: dall, base: true}, {lexeme: perf-3ms}], vocalized: ضَلّ}, {surface: يكتب, lexemes: [{lexeme: sub}, {lexeme: impf-3}, {lexeme: katab,
+              base: true}, {lexeme: ms.verb}]}]
+      reverse: رامي ضلّ يكتب
+    apc-Latn/arabizi:
+      text: Rami dall yektob.
+      tokens: [{surface: Rami, lexeme: rami}, {surface: dall, lexemes: [{lexeme: dall, base: true}, {lexeme: perf-3ms}]}, {surface: yektob, lexemes: [{lexeme: sub}, {lexeme: impf-3}, {lexeme: katab, base: true},
+            {lexeme: ms.verb}]}]
+      reverse: Rami dall yektob
+  translations:
+    en: |-
+      Rami kept writing.
+      Rami kept on writing.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf13.8
+  node: apc.cf13.stay
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: ضلّ هون!
+      tokens: [{surface: ضلّ, lexemes: [{lexeme: dall, base: true}, {lexeme: imp}, {lexeme: ms.verb}], vocalized: ضَلّ}, {surface: هون, lexeme: hon}]
+      reverse: ضلّ هون
+    apc-Latn/arabizi:
+      text: dall hon!
+      tokens: [{surface: dall, lexemes: [{lexeme: dall, base: true}, {lexeme: imp}, {lexeme: ms.verb}]}, {surface: hon, lexeme: hon}]
+      reverse: dall hon
+  translations:
+    en: Stay here!
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf13.9
+  node: apc.cf13.stay
+  forms:
+    apc-Arab/standard:
+      text: نور ضلّت جوّى.
+      tokens: [{surface: نور, lexeme: nour}, {surface: ضلّت, lexemes: [{lexeme: dall, base: true}, {lexeme: perf-3fs}]}, {surface: جوّى, lexeme: jouwwa}]
+      reverse: نور ضلّت جوّى
+    apc-Latn/arabizi:
+      text: Nour dallet juwwa.
+      tokens: [{surface: Nour, lexeme: nour}, {surface: dallet, lexemes: [{lexeme: dall, base: true}, {lexeme: perf-3fs}]}, {surface: juwwa, lexeme: jouwwa}]
+      reverse: Nour dallet juwwa
+  translations:
+    en: Nour stayed inside.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf13.10
+  node: apc.cf13.stay
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    apc-Arab/standard:
+      text: ليش ضلّيتوا برّى؟
+      tokens: [{surface: ليش, lexeme: lesh}, {surface: ضلّيتوا, lexemes: [{lexeme: dall, base: true}, {lexeme: perf-2pl}]}, {surface: برّى, lexeme: barra}]
+      reverse: ليش ضلّيتوا برّى
+    apc-Latn/arabizi:
+      text: lesh dallayto barra?
+      tokens: [{surface: lesh, lexeme: lesh}, {surface: dallayto, lexemes: [{lexeme: dall, base: true}, {lexeme: perf-2pl}]}, {surface: barra, lexeme: barra}]
+      reverse: lesh dallayto barra
+  translations:
+    en: Why did you stay outside?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf13.11
+  node: apc.cf13.still
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    apc-Arab/standard:
+      text: بعدني نعسان.
+      tokens: [{surface: بعدني, lexemes: [{lexeme: ba3d.still, surface: بعد, base: true}, {lexeme: obj-1sg, surface: ني}]}, {surface: نعسان, lexemes: [{lexeme: na3san, base: true}, {lexeme: ms}]}]
+      reverse: بعدني نعسان
+    apc-Latn/arabizi:
+      text: ba3dni na3san.
+      tokens: [{surface: ba3dni, lexemes: [{lexeme: ba3d.still, surface: ba3d, base: true}, {lexeme: obj-1sg, surface: ni}]}, {surface: na3san, lexemes: [{lexeme: na3san, base: true}, {lexeme: ms}]}]
+      reverse: ba3dni na3san
+  translations:
+    en: |-
+      I'm still sleepy.
+      I am still sleepy.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf13.12
+  node: apc.cf13.still
+  forms:
+    apc-Arab/standard:
+      text: بعده هون؟
+      tokens: [{surface: بعده, lexemes: [{lexeme: ba3d.still, surface: بعد, base: true}, {lexeme: obj-3ms, surface: ه}]}, {surface: هون, lexeme: hon}]
+      reverse: بعده هون
+    apc-Latn/arabizi:
+      text: ba3do hon?
+      tokens: [{surface: ba3do, lexemes: [{lexeme: ba3d.still, surface: ba3do, base: true}, {lexeme: obj-3ms, surface: ''}]}, {surface: hon, lexeme: hon}]
+      reverse: ba3do hon
+  translations:
+    en: Is he still here?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf13.13
+  node: apc.cf13.still
+  forms:
+    apc-Arab/standard:
+      text: ما عاد بكتب.
+      tokens: [{surface: ما, lexeme: ma-3ad}, {surface: عاد, lexeme: ma-3ad}, {surface: بكتب, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: katab, base: true}]}]
+      reverse: ما عاد بكتب
+    apc-Latn/arabizi:
+      text: ma 3ad bektob.
+      tokens: [{surface: ma, lexeme: ma-3ad}, {surface: 3ad, lexeme: ma-3ad}, {surface: bektob, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: katab, base: true}]}]
+      reverse: ma 3ad bektob
+  translations:
+    en: |-
+      I don't write anymore.
+      I no longer write.
+      I don't write any more.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf13.14
+  node: apc.cf13.still
+  forms:
+    apc-Arab/standard:
+      text: رامي ما عاد هون.
+      tokens: [{surface: رامي, lexeme: rami}, {surface: ما, lexeme: ma-3ad}, {surface: عاد, lexeme: ma-3ad}, {surface: هون, lexeme: hon}]
+      reverse: رامي ما عاد هون
+    apc-Latn/arabizi:
+      text: Rami ma 3ad hon.
+      tokens: [{surface: Rami, lexeme: rami}, {surface: ma, lexeme: ma-3ad}, {surface: 3ad, lexeme: ma-3ad}, {surface: hon, lexeme: hon}]
+      reverse: Rami ma 3ad hon
+  translations:
+    en: |-
+      Rami isn't here anymore.
+      Rami is no longer here.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf13.15
+  node: apc.cf13.still
+  forms:
+    apc-Arab/standard:
+      text: نور ما عاد بتمشي معنا.
+      tokens: [{surface: نور, lexeme: nour}, {surface: ما, lexeme: ma-3ad}, {surface: عاد, lexeme: ma-3ad}, {surface: بتمشي, lexemes: [{lexeme: ind}, {lexeme: impf-3fs}, {lexeme: mesha, base: true}]}, {
+          surface: معنا, lexemes: [{lexeme: ma3, surface: مع, base: true}, {lexeme: poss-1pl, surface: نا}]}]
+      reverse: نور ما عاد بتمشي معنا
+    apc-Latn/arabizi:
+      text: Nour ma 3ad btemshi ma3na.
+      tokens: [{surface: Nour, lexeme: nour}, {surface: ma, lexeme: ma-3ad}, {surface: 3ad, lexeme: ma-3ad}, {surface: btemshi, lexemes: [{lexeme: ind}, {lexeme: impf-3fs}, {lexeme: mesha, base: true}]},
+        {surface: ma3na, lexemes: [{lexeme: ma3, surface: ma3, base: true}, {lexeme: poss-1pl, surface: na}]}]
+      reverse: Nour ma 3ad btemshi ma3na
+  translations:
+    en: |-
+      Nour doesn't walk with us anymore.
+      Nour no longer walks with us.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf13.16
+  node: apc.cf13.walking
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    apc-Arab/standard:
+      text: أنا ماشي.
+      tokens: [{surface: أنا, lexeme: ana}, {surface: ماشي, lexemes: [{lexeme: mesha, base: true}, {lexeme: ptcp}, {lexeme: ms}]}]
+      reverse: أنا ماشي
+    apc-Latn/arabizi:
+      text: ana meshi.
+      tokens: [{surface: ana, lexeme: ana}, {surface: meshi, lexemes: [{lexeme: mesha, base: true}, {lexeme: ptcp}, {lexeme: ms}]}]
+      reverse: ana meshi
+  translations:
+    en: |-
+      I'm walking.
+      I'm leaving.
+      I'm off.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf13.17
+  node: apc.cf13.walking
+  forms:
+    apc-Arab/standard:
+      text: نور شايلة العلبة.
+      tokens: [{surface: نور, lexeme: nour}, {surface: شايلة, lexemes: [{lexeme: shal, base: true}, {lexeme: ptcp}, {lexeme: fs}]}, {surface: العلبة, lexemes: [{lexeme: el, surface: ال}, {lexeme: 3elbe,
+              surface: علبة, base: true}, {lexeme: sg}]}]
+      reverse: نور شايلة العلبة
+    apc-Latn/arabizi:
+      text: Nour sheyle el 3elbe.
+      tokens: [{surface: Nour, lexeme: nour}, {surface: sheyle, lexemes: [{lexeme: shal, base: true}, {lexeme: ptcp}, {lexeme: fs}]}, {surface: el, lexeme: el}, {surface: 3elbe, lexemes: [{lexeme: 3elbe,
+              base: true}, {lexeme: sg}]}]
+      reverse: Nour sheyle el 3elbe
+  translations:
+    en: |-
+      Nour is carrying the box.
+      Nour's carrying the box.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf13.18
+  node: apc.cf13.walking
+  forms:
+    apc-Arab/standard:
+      text: هنّ ماشيين.
+      tokens: [{surface: هنّ, lexeme: henne, vocalized: هِنّ}, {surface: ماشيين, lexemes: [{lexeme: mesha, base: true}, {lexeme: ptcp}, {lexeme: pl}]}]
+      reverse: هنّ ماشيين
+    apc-Latn/arabizi:
+      text: henne meshyin.
+      tokens: [{surface: henne, lexeme: henne}, {surface: meshyin, lexemes: [{lexeme: mesha, base: true}, {lexeme: ptcp}, {lexeme: pl}]}]
+      reverse: henne meshyin
+  translations:
+    en: |-
+      They're walking.
+      They're leaving.
+      They are on their way.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf13.19
+  node: apc.cf13.walking
+  forms:
+    apc-Arab/standard:
+      text: رامي شايل المفاتيح.
+      tokens: [{surface: رامي, lexeme: rami}, {surface: شايل, lexemes: [{lexeme: shal, base: true}, {lexeme: ptcp}, {lexeme: ms}]}, {surface: المفاتيح, lexemes: [{lexeme: el, surface: ال}, {lexeme: mefte7,
+              surface: مفاتيح, base: true}, {lexeme: pl.noun}]}]
+      reverse: رامي شايل المفاتيح
+    apc-Latn/arabizi:
+      text: Rami sheyel el mfeti7.
+      tokens: [{surface: Rami, lexeme: rami}, {surface: sheyel, lexemes: [{lexeme: shal, base: true}, {lexeme: ptcp}, {lexeme: ms}]}, {surface: el, lexeme: el}, {surface: mfeti7, lexemes: [{lexeme: mefte7,
+              base: true}, {lexeme: pl.noun}]}]
+      reverse: Rami sheyel el mfeti7
+  translations:
+    en: |-
+      Rami is carrying the keys.
+      Rami has the keys on him.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf13.20
+  node: apc.cf13.walking
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: إنتي ماشية؟
+      tokens: [{surface: إنتي, lexeme: enti}, {surface: ماشية, lexemes: [{lexeme: mesha, base: true}, {lexeme: ptcp}, {lexeme: fs}]}]
+      reverse: إنتي ماشية
+    apc-Latn/arabizi:
+      text: enti meshye?
+      tokens: [{surface: enti, lexeme: enti}, {surface: meshye, lexemes: [{lexeme: mesha, base: true}, {lexeme: ptcp}, {lexeme: fs}]}]
+      reverse: enti meshye
+  translations:
+    en: |-
+      Are you leaving?
+      Are you walking?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf13.21
+  node: apc.cf13.written
+  forms:
+    apc-Arab/standard:
+      text: الدفتر مكتوب.
+      tokens: [{surface: الدفتر, lexemes: [{lexeme: el, surface: ال}, {lexeme: dafter, surface: دفتر, base: true}, {lexeme: sg}]}, {surface: مكتوب, lexemes: [{lexeme: katab, base: true}, {lexeme: ptcp},
+            {lexeme: ms}, {lexeme: pass}]}]
+      reverse: الدفتر مكتوب
+    apc-Latn/arabizi:
+      text: el daftar maktub.
+      tokens: [{surface: el, lexeme: el}, {surface: daftar, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}, {surface: maktub, lexemes: [{lexeme: katab, base: true}, {lexeme: ptcp}, {lexeme: ms},
+            {lexeme: pass}]}]
+      reverse: el daftar maktub
+  translations:
+    en: |-
+      The notebook is written.
+      The notebook has been written in.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf13.22
+  node: apc.cf13.written
+  forms:
+    apc-Arab/standard:
+      text: العلبة مرتّبة.
+      tokens: [{surface: العلبة, lexemes: [{lexeme: el, surface: ال}, {lexeme: 3elbe, surface: علبة, base: true}, {lexeme: sg}]}, {surface: مرتّبة, lexemes: [{lexeme: rattab, base: true}, {lexeme: ptcp},
+            {lexeme: fs}, {lexeme: pass}]}]
+      reverse: العلبة مرتّبة
+    apc-Latn/arabizi:
+      text: el 3elbe mrattabe.
+      tokens: [{surface: el, lexeme: el}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}, {surface: mrattabe, lexemes: [{lexeme: rattab, base: true}, {lexeme: ptcp}, {lexeme: fs},
+            {lexeme: pass}]}]
+      reverse: el 3elbe mrattabe
+  translations:
+    en: |-
+      The box is tidy.
+      The box is in order.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf13.23
+  node: apc.cf13.written
+  forms:
+    apc-Arab/standard:
+      text: الدفاتر مرتّبين.
+      tokens: [{surface: الدفاتر, lexemes: [{lexeme: el, surface: ال}, {lexeme: dafter, surface: دفاتر, base: true}, {lexeme: pl.noun}]}, {surface: مرتّبين, lexemes: [{lexeme: rattab, base: true}, {lexeme: ptcp},
+            {lexeme: pl}, {lexeme: pass}]}]
+      reverse: الدفاتر مرتّبين
+    apc-Latn/arabizi:
+      text: el dafeter mrattabin.
+      tokens: [{surface: el, lexeme: el}, {surface: dafeter, lexemes: [{lexeme: dafter, base: true}, {lexeme: pl.noun}]}, {surface: mrattabin, lexemes: [{lexeme: rattab, base: true}, {lexeme: ptcp}, {lexeme: pl},
+            {lexeme: pass}]}]
+      reverse: el dafeter mrattabin
+  translations:
+    en: |-
+      The notebooks are tidy.
+      The notebooks are in order.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf13.24
+  node: apc.cf13.written
+  forms:
+    apc-Arab/standard:
+      text: شو مكتوب هون؟
+      tokens: [{surface: شو, lexeme: shu}, {surface: مكتوب, lexemes: [{lexeme: katab, base: true}, {lexeme: ptcp}, {lexeme: ms}, {lexeme: pass}]}, {surface: هون, lexeme: hon}]
+      reverse: شو مكتوب هون
+    apc-Latn/arabizi:
+      text: shu maktub hon?
+      tokens: [{surface: shu, lexeme: shu}, {surface: maktub, lexemes: [{lexeme: katab, base: true}, {lexeme: ptcp}, {lexeme: ms}, {lexeme: pass}]}, {surface: hon, lexeme: hon}]
+      reverse: shu maktub hon
+  translations:
+    en: |-
+      What's written here?
+      What is written here?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf13.25
+  node: apc.cf13.written
+  forms:
+    apc-Arab/standard:
+      text: العلبة مش مرتّبة.
+      tokens: [{surface: العلبة, lexemes: [{lexeme: el, surface: ال}, {lexeme: 3elbe, surface: علبة, base: true}, {lexeme: sg}]}, {surface: مش, lexeme: mish}, {surface: مرتّبة, lexemes: [{lexeme: rattab,
+              base: true}, {lexeme: ptcp}, {lexeme: fs}, {lexeme: pass}]}]
+      reverse: العلبة مش مرتّبة
+    apc-Latn/arabizi:
+      text: el 3elbe mish mrattabe.
+      tokens: [{surface: el, lexeme: el}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}, {surface: mish, lexeme: mish}, {surface: mrattabe, lexemes: [{lexeme: rattab, base: true},
+            {lexeme: ptcp}, {lexeme: fs}, {lexeme: pass}]}]
+      reverse: el 3elbe mish mrattabe
+  translations:
+    en: |-
+      The box isn't tidy.
+      The box is not in order.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft

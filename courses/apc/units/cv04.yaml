@@ -1,0 +1,738 @@
+# apc's closed-first track (ADR 0162), vocabulary phase, unit 4: the day, the time, the days of the week.
+# Written by the track's generator (reference library: nabu/notes/apc/closed); drafted by an LLM, every sentence REVIEW.
+id: cv04
+title:
+  en: My day
+cefr: A1
+phase: vocabulary
+nodes:
+- id: apc.cv04.morning
+  kind: lesson
+  introduces:
+  - lexeme:fi2
+  - lexeme:bakkir
+  - lexeme:sob7
+  - lexeme:m2akhkhar
+  - lexeme:shoghl
+- id: apc.cv04.work
+  kind: lesson
+  introduces:
+  - lexeme:eshteghel
+  - lexeme:2ara
+  - lexeme:masa
+  - lexeme:lel
+  - lexeme:nem
+- id: apc.cv04.time
+  kind: lesson
+  introduces:
+  - lexeme:sa3a
+  - lexeme:nos
+  - lexeme:rebe3
+  - lexeme:stanna
+  - lexeme:da2i2a
+- id: apc.cv04.days
+  kind: lesson
+  introduces:
+  - lexeme:fadi
+  - lexeme:mbere7
+  - lexeme:mashghoul
+  - lexeme:nhar
+  - lexeme:sabt
+  - lexeme:3otle
+  - lexeme:a7ad
+  - lexeme:khamis
+  - lexeme:akid
+- id: apc.cv04.noon
+  kind: lesson
+  introduces:
+  - lexeme:dohr
+  - lexeme:yom
+  - lexeme:mazbout
+- id: apc.cv04.story
+  kind: story
+sentences:
+- id: s.cv04.1
+  node: apc.cv04.morning
+  forms:
+    apc-Arab/standard:
+      text: بفيق بكّير.
+      tokens: [{surface: بفيق, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: fi2, base: true}]}, {surface: بكّير, lexeme: bakkir}]
+      reverse: بفيق بكّير
+    apc-Latn/arabizi:
+      text: bfi2 bakkir.
+      tokens: [{surface: bfi2, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: fi2, base: true}]}, {surface: bakkir, lexeme: bakkir}]
+      reverse: bfi2 bakkir
+  translations:
+    en: |-
+      I wake up early.
+      I get up early.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv04.2
+  node: apc.cv04.morning
+  forms:
+    apc-Arab/standard:
+      text: بالصبح بشرب قهوة.
+      tokens: [{surface: بالصبح, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: sob7, surface: صبح, base: true}, {lexeme: sg}]}, {surface: بشرب, lexemes: [{lexeme: ind}, {lexeme: impf-1sg},
+            {lexeme: shereb, base: true}]}, {surface: قهوة, lexemes: [{lexeme: ahwe, base: true}, {lexeme: sg}]}]
+      reverse: بالصبح بشرب قهوة
+    apc-Latn/arabizi:
+      text: bel sob7 bishrab ahwe.
+      tokens: [{surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: sob7, lexemes: [{lexeme: sob7, base: true}, {lexeme: sg}]}, {surface: bishrab, lexemes: [
+            {lexeme: ind}, {lexeme: impf-1sg}, {lexeme: shereb, base: true}]}, {surface: ahwe, lexemes: [{lexeme: ahwe, base: true}, {lexeme: sg}]}]
+      reverse: bel sob7 bishrab ahwe
+  translations:
+    en: |-
+      In the morning I drink coffee.
+      I drink coffee in the morning.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv04.3
+  node: apc.cv04.morning
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: إمتى بتفيقي؟
+      tokens: [{surface: إمتى, lexeme: emta}, {surface: بتفيقي, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: fi2, base: true}, {lexeme: fs.verb}]}]
+      reverse: إمتى بتفيقي
+    apc-Latn/arabizi:
+      text: emta btfi2i?
+      tokens: [{surface: emta, lexeme: emta}, {surface: btfi2i, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: fi2, base: true}, {lexeme: fs.verb}]}]
+      reverse: emta btfi2i
+  translations:
+    en: |-
+      When do you wake up?
+      When do you get up?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv04.4
+  node: apc.cv04.morning
+  forms:
+    apc-Arab/standard:
+      text: رامي بيفيق مأخّر.
+      tokens: [{surface: رامي, lexeme: rami}, {surface: بيفيق, lexemes: [{lexeme: ind}, {lexeme: impf-3}, {lexeme: fi2, base: true}, {lexeme: ms.verb}]}, {surface: مأخّر, lexemes: [{lexeme: m2akhkhar, base: true},
+            {lexeme: ms}]}]
+      reverse: رامي بيفيق مأخّر
+    apc-Latn/arabizi:
+      text: Rami byfi2 m2akhkhar.
+      tokens: [{surface: Rami, lexeme: rami}, {surface: byfi2, lexemes: [{lexeme: ind}, {lexeme: impf-3}, {lexeme: fi2, base: true}, {lexeme: ms.verb}]}, {surface: m2akhkhar, lexemes: [{lexeme: m2akhkhar,
+              base: true}, {lexeme: ms}]}]
+      reverse: Rami byfi2 m2akhkhar
+  translations:
+    en: |-
+      Rami wakes up late.
+      Rami gets up late.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv04.5
+  node: apc.cv04.morning
+  forms:
+    apc-Arab/standard:
+      text: منروح عالشغل سوا.
+      tokens: [{surface: منروح, lexemes: [{lexeme: ind}, {lexeme: impf-1pl}, {lexeme: ra7, base: true}]}, {surface: عالشغل, lexemes: [{lexeme: 3a, surface: ع}, {lexeme: el, surface: ال}, {lexeme: shoghl,
+              surface: شغل, base: true}, {lexeme: sg}]}, {surface: سوا, lexeme: sawa}]
+      reverse: منروح عالشغل سوا
+    apc-Latn/arabizi:
+      text: mnru7 3al shoghl sawa.
+      tokens: [{surface: mnru7, lexemes: [{lexeme: ind}, {lexeme: impf-1pl}, {lexeme: ra7, base: true}]}, {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a, base: true}, {lexeme: el, surface: l}]}, {surface: shoghl,
+          lexemes: [{lexeme: shoghl, base: true}, {lexeme: sg}]}, {surface: sawa, lexeme: sawa}]
+      reverse: mnru7 3al shoghl sawa
+  translations:
+    en: |-
+      We go to work together.
+      We're going to work together.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv04.6
+  node: apc.cv04.work
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: وين بتشتغل؟
+      tokens: [{surface: وين, lexeme: wen}, {surface: بتشتغل, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: eshteghel, base: true}, {lexeme: ms.verb}]}]
+      reverse: وين بتشتغل
+    apc-Latn/arabizi:
+      text: wen btishteghel?
+      tokens: [{surface: wen, lexeme: wen}, {surface: btishteghel, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: eshteghel, base: true}, {lexeme: ms.verb}]}]
+      reverse: wen btishteghel
+  translations:
+    en: Where do you work?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv04.7
+  node: apc.cv04.work
+  forms:
+    apc-Arab/standard:
+      text: بشتغل ببيروت.
+      tokens: [{surface: بشتغل, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: eshteghel, base: true}]}, {surface: ببيروت, lexemes: [{lexeme: b, surface: ب}, {lexeme: beirut, surface: بيروت, base: true}]}]
+      reverse: بشتغل ببيروت
+    apc-Latn/arabizi:
+      text: bishteghel b Beirut.
+      tokens: [{surface: bishteghel, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: eshteghel, base: true}]}, {surface: b, lexeme: b}, {surface: Beirut, lexeme: beirut}]
+      reverse: bishteghel b Beirut
+  translations:
+    en: I work in Beirut.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv04.8
+  node: apc.cv04.work
+  forms:
+    apc-Arab/standard:
+      text: نور بتقرا كتير.
+      tokens: [{surface: نور, lexeme: nour}, {surface: بتقرا, lexemes: [{lexeme: ind}, {lexeme: impf-3fs}, {lexeme: 2ara, base: true}]}, {surface: كتير, lexeme: ktir}]
+      reverse: نور بتقرا كتير
+    apc-Latn/arabizi:
+      text: Nour bte2ra ktir.
+      tokens: [{surface: Nour, lexeme: nour}, {surface: bte2ra, lexemes: [{lexeme: ind}, {lexeme: impf-3fs}, {lexeme: 2ara, base: true}]}, {surface: ktir, lexeme: ktir}]
+      reverse: Nour bte2ra ktir
+  translations:
+    en: |-
+      Nour reads a lot.
+      Nour reads a great deal.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv04.9
+  node: apc.cv04.work
+  forms:
+    apc-Arab/standard:
+      text: بالمسا بقرا شوي.
+      tokens: [{surface: بالمسا, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: masa, surface: مسا, base: true}, {lexeme: sg}]}, {surface: بقرا, lexemes: [{lexeme: ind}, {lexeme: impf-1sg},
+            {lexeme: 2ara, base: true}]}, {surface: شوي, lexeme: shway}]
+      reverse: بالمسا بقرا شوي
+    apc-Latn/arabizi:
+      text: bel masa be2ra shway.
+      tokens: [{surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: masa, lexemes: [{lexeme: masa, base: true}, {lexeme: sg}]}, {surface: be2ra, lexemes: [
+            {lexeme: ind}, {lexeme: impf-1sg}, {lexeme: 2ara, base: true}]}, {surface: shway, lexeme: shway}]
+      reverse: bel masa be2ra shway
+  translations:
+    en: |-
+      In the evening I read a little.
+      I read a bit in the evening.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv04.10
+  node: apc.cv04.work
+  forms:
+    apc-Arab/standard:
+      text: بالليل مننام بكّير.
+      tokens: [{surface: بالليل, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: lel, surface: ليل, base: true}, {lexeme: sg}]}, {surface: مننام, lexemes: [{lexeme: ind}, {lexeme: impf-1pl},
+            {lexeme: nem, base: true}]}, {surface: بكّير, lexeme: bakkir}]
+      reverse: بالليل مننام بكّير
+    apc-Latn/arabizi:
+      text: bel lel mnnem bakkir.
+      tokens: [{surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: lel, lexemes: [{lexeme: lel, base: true}, {lexeme: sg}]}, {surface: mnnem, lexemes: [
+            {lexeme: ind}, {lexeme: impf-1pl}, {lexeme: nem, base: true}]}, {surface: bakkir, lexeme: bakkir}]
+      reverse: bel lel mnnem bakkir
+  translations:
+    en: |-
+      At night we go to sleep early.
+      We sleep early at night.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv04.11
+  node: apc.cv04.time
+  forms:
+    apc-Arab/standard:
+      text: قدّيش الساعة؟
+      tokens: [{surface: قدّيش, lexeme: 2addesh}, {surface: الساعة, lexemes: [{lexeme: el, surface: ال}, {lexeme: sa3a, surface: ساعة, base: true}, {lexeme: sg}]}]
+      reverse: قدّيش الساعة
+    apc-Latn/arabizi:
+      text: 2addesh el sa3a?
+      tokens: [{surface: 2addesh, lexeme: 2addesh}, {surface: el, lexeme: el}, {surface: sa3a, lexemes: [{lexeme: sa3a, base: true}, {lexeme: sg}]}]
+      reverse: 2addesh el sa3a
+  translations:
+    en: |-
+      What time is it?
+      What's the time?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv04.12
+  node: apc.cv04.time
+  forms:
+    apc-Arab/standard:
+      text: الساعة تلاتة.
+      tokens: [{surface: الساعة, lexemes: [{lexeme: el, surface: ال}, {lexeme: sa3a, surface: ساعة, base: true}, {lexeme: sg}]}, {surface: تلاتة, lexeme: tlete}]
+      reverse: الساعة تلاتة
+    apc-Latn/arabizi:
+      text: el sa3a tlete.
+      tokens: [{surface: el, lexeme: el}, {surface: sa3a, lexemes: [{lexeme: sa3a, base: true}, {lexeme: sg}]}, {surface: tlete, lexeme: tlete}]
+      reverse: el sa3a tlete
+  translations:
+    en: |-
+      It's three o'clock.
+      It is three o'clock.
+      It's three.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv04.13
+  node: apc.cv04.time
+  forms:
+    apc-Arab/standard:
+      text: الساعة خمسة ونصّ.
+      tokens: [{surface: الساعة, lexemes: [{lexeme: el, surface: ال}, {lexeme: sa3a, surface: ساعة, base: true}, {lexeme: sg}]}, {surface: خمسة, lexeme: khamse}, {surface: ونصّ, lexemes: [{lexeme: w, surface: و},
+            {lexeme: nos, surface: نصّ, base: true}, {lexeme: sg}], vocalized: ونُصّ}]
+      reverse: الساعة خمسة ونصّ
+    apc-Latn/arabizi:
+      text: el sa3a khamse w nos.
+      tokens: [{surface: el, lexeme: el}, {surface: sa3a, lexemes: [{lexeme: sa3a, base: true}, {lexeme: sg}]}, {surface: khamse, lexeme: khamse}, {surface: w, lexeme: w}, {surface: nos, lexemes: [{lexeme: nos,
+              base: true}, {lexeme: sg}]}]
+      reverse: el sa3a khamse w nos
+  translations:
+    en: |-
+      It's half past five.
+      It's five thirty.
+      It is half past five.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv04.14
+  node: apc.cv04.time
+  forms:
+    apc-Arab/standard:
+      text: الساعة سبعة وربع.
+      tokens: [{surface: الساعة, lexemes: [{lexeme: el, surface: ال}, {lexeme: sa3a, surface: ساعة, base: true}, {lexeme: sg}]}, {surface: سبعة, lexeme: sab3a}, {surface: وربع, lexemes: [{lexeme: w, surface: و},
+            {lexeme: rebe3, surface: ربع, base: true}, {lexeme: sg}]}]
+      reverse: الساعة سبعة وربع
+    apc-Latn/arabizi:
+      text: el sa3a sab3a w rebe3.
+      tokens: [{surface: el, lexeme: el}, {surface: sa3a, lexemes: [{lexeme: sa3a, base: true}, {lexeme: sg}]}, {surface: sab3a, lexeme: sab3a}, {surface: w, lexeme: w}, {surface: rebe3, lexemes: [{lexeme: rebe3,
+              base: true}, {lexeme: sg}]}]
+      reverse: el sa3a sab3a w rebe3
+  translations:
+    en: |-
+      It's a quarter past seven.
+      It's seven fifteen.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv04.15
+  node: apc.cv04.time
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: استنّى دقيقة!
+      tokens: [{surface: استنّى, lexemes: [{lexeme: stanna, base: true}, {lexeme: imp}, {lexeme: ms.verb}]}, {surface: دقيقة, lexemes: [{lexeme: da2i2a, base: true}, {lexeme: sg}]}]
+      reverse: استنّى دقيقة
+    apc-Latn/arabizi:
+      text: stanna da2i2a!
+      tokens: [{surface: stanna, lexemes: [{lexeme: stanna, base: true}, {lexeme: imp}, {lexeme: ms.verb}]}, {surface: da2i2a, lexemes: [{lexeme: da2i2a, base: true}, {lexeme: sg}]}]
+      reverse: stanna da2i2a
+  translations:
+    en: |-
+      Wait a minute!
+      Just a minute!
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv04.16
+  node: apc.cv04.days
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    apc-Arab/standard:
+      text: بكرا أنا فاضي.
+      tokens: [{surface: بكرا, lexeme: bukra}, {surface: أنا, lexeme: ana}, {surface: فاضي, lexemes: [{lexeme: fadi, base: true}, {lexeme: ms}]}]
+      reverse: بكرا أنا فاضي
+    apc-Latn/arabizi:
+      text: bukra ana fadi.
+      tokens: [{surface: bukra, lexeme: bukra}, {surface: ana, lexeme: ana}, {surface: fadi, lexemes: [{lexeme: fadi, base: true}, {lexeme: ms}]}]
+      reverse: bukra ana fadi
+  translations:
+    en: |-
+      Tomorrow I'm free.
+      I'm free tomorrow.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv04.17
+  node: apc.cv04.days
+  tags:
+  - persons:
+      speaker: f
+  forms:
+    apc-Arab/standard:
+      text: مبارح كنت مشغولة كتير.
+      tokens: [{surface: مبارح, lexeme: mbere7}, {surface: كنت, lexemes: [{lexeme: kan, base: true}, {lexeme: perf-1sg}]}, {surface: مشغولة, lexemes: [{lexeme: mashghoul, base: true}, {lexeme: fs}]}, {
+          surface: كتير, lexeme: ktir}]
+      reverse: مبارح كنت مشغولة كتير
+    apc-Latn/arabizi:
+      text: mbere7 kent mashghoule ktir.
+      tokens: [{surface: mbere7, lexeme: mbere7}, {surface: kent, lexemes: [{lexeme: kan, base: true}, {lexeme: perf-1sg}]}, {surface: mashghoule, lexemes: [{lexeme: mashghoul, base: true}, {lexeme: fs}]},
+        {surface: ktir, lexeme: ktir}]
+      reverse: mbere7 kent mashghoule ktir
+  translations:
+    en: |-
+      Yesterday I was very busy.
+      I was very busy yesterday.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv04.18
+  node: apc.cv04.days
+  tags:
+  - persons:
+      speaker: f
+  forms:
+    apc-Arab/standard:
+      text: نهار السبت أنا فاضية.
+      tokens: [{surface: نهار, lexemes: [{lexeme: nhar, base: true}, {lexeme: sg}]}, {surface: السبت, lexemes: [{lexeme: el, surface: ال}, {lexeme: sabt, surface: سبت, base: true}, {lexeme: sg}]}, {surface: أنا,
+          lexeme: ana}, {surface: فاضية, lexemes: [{lexeme: fadi, base: true}, {lexeme: fs}]}]
+      reverse: نهار السبت أنا فاضية
+    apc-Latn/arabizi:
+      text: nhar el sabt ana fadye.
+      tokens: [{surface: nhar, lexemes: [{lexeme: nhar, base: true}, {lexeme: sg}]}, {surface: el, lexeme: el}, {surface: sabt, lexemes: [{lexeme: sabt, base: true}, {lexeme: sg}]}, {surface: ana, lexeme: ana},
+        {surface: fadye, lexemes: [{lexeme: fadi, base: true}, {lexeme: fs}]}]
+      reverse: nhar el sabt ana fadye
+  translations:
+    en: |-
+      On Saturday I'm free.
+      I'm free on Saturday.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv04.19
+  node: apc.cv04.days
+  forms:
+    apc-Arab/standard:
+      text: بكرا عطلة!
+      tokens: [{surface: بكرا, lexeme: bukra}, {surface: عطلة, lexemes: [{lexeme: 3otle, base: true}, {lexeme: sg}]}]
+      reverse: بكرا عطلة
+    apc-Latn/arabizi:
+      text: bukra 3otle!
+      tokens: [{surface: bukra, lexeme: bukra}, {surface: 3otle, lexemes: [{lexeme: 3otle, base: true}, {lexeme: sg}]}]
+      reverse: bukra 3otle
+  translations:
+    en: |-
+      Tomorrow is a holiday!
+      Tomorrow's a day off!
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv04.20
+  node: apc.cv04.days
+  forms:
+    apc-Arab/standard:
+      text: نهار الأحد مناكل عند تيتا.
+      tokens: [{surface: نهار, lexemes: [{lexeme: nhar, base: true}, {lexeme: sg}]}, {surface: الأحد, lexemes: [{lexeme: el, surface: ال}, {lexeme: a7ad, surface: أحد, base: true}, {lexeme: sg}]}, {surface: مناكل,
+          lexemes: [{lexeme: ind}, {lexeme: impf-1pl}, {lexeme: akal, base: true}]}, {surface: عند, lexeme: 3end}, {surface: تيتا, lexemes: [{lexeme: teta, base: true}, {lexeme: sg}]}]
+      reverse: نهار الأحد مناكل عند تيتا
+    apc-Latn/arabizi:
+      text: nhar el a7ad mnekol 3end teta.
+      tokens: [{surface: nhar, lexemes: [{lexeme: nhar, base: true}, {lexeme: sg}]}, {surface: el, lexeme: el}, {surface: a7ad, lexemes: [{lexeme: a7ad, base: true}, {lexeme: sg}]}, {surface: mnekol, lexemes: [
+            {lexeme: ind}, {lexeme: impf-1pl}, {lexeme: akal, base: true}]}, {surface: 3end, lexeme: 3end}, {surface: teta, lexemes: [{lexeme: teta, base: true}, {lexeme: sg}]}]
+      reverse: nhar el a7ad mnekol 3end teta
+  translations:
+    en: |-
+      On Sunday we eat at grandma's.
+      On Sundays we eat at grandma's.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv04.21
+  node: apc.cv04.days
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    apc-Arab/standard:
+      text: هلّق أنا مشغول، بسّ الخميس فاضي.
+      tokens: [{surface: هلّق, lexeme: hala2}, {surface: أنا, lexeme: ana}, {surface: مشغول, lexemes: [{lexeme: mashghoul, base: true}, {lexeme: ms}]}, {surface: بسّ, lexeme: bas}, {surface: الخميس, lexemes: [
+            {lexeme: el, surface: ال}, {lexeme: khamis, surface: خميس, base: true}, {lexeme: sg}]}, {surface: فاضي, lexemes: [{lexeme: fadi, base: true}, {lexeme: ms}]}]
+      reverse: هلّق أنا مشغول بسّ الخميس فاضي
+    apc-Latn/arabizi:
+      text: hala2 ana mashghoul, bas el khamis fadi.
+      tokens: [{surface: hala2, lexeme: hala2}, {surface: ana, lexeme: ana}, {surface: mashghoul, lexemes: [{lexeme: mashghoul, base: true}, {lexeme: ms}]}, {surface: bas, lexeme: bas}, {surface: el, lexeme: el},
+        {surface: khamis, lexemes: [{lexeme: khamis, base: true}, {lexeme: sg}]}, {surface: fadi, lexemes: [{lexeme: fadi, base: true}, {lexeme: ms}]}]
+      reverse: hala2 ana mashghoul bas el khamis fadi
+  translations:
+    en: |-
+      Now I'm busy, but on Thursday I'm free.
+      I'm busy now, but Thursday I'm free.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv04.22
+  node: apc.cv04.days
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: إنت فاضي بكرا؟ أكيد.
+      tokens: [{surface: إنت, lexeme: enta}, {surface: فاضي, lexemes: [{lexeme: fadi, base: true}, {lexeme: ms}]}, {surface: بكرا, lexeme: bukra}, {surface: أكيد, lexeme: akid}]
+      reverse: إنت فاضي بكرا أكيد
+    apc-Latn/arabizi:
+      text: enta fadi bukra? akid.
+      tokens: [{surface: enta, lexeme: enta}, {surface: fadi, lexemes: [{lexeme: fadi, base: true}, {lexeme: ms}]}, {surface: bukra, lexeme: bukra}, {surface: akid, lexeme: akid}]
+      reverse: enta fadi bukra akid
+  translations:
+    en: |-
+      Are you free tomorrow? Of course.
+      Are you free tomorrow? Sure.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv04.23
+  node: apc.cv04.noon
+  forms:
+    apc-Arab/standard:
+      text: عالضهر باكل مع بيّي.
+      tokens: [{surface: عالضهر, lexemes: [{lexeme: 3a, surface: ع}, {lexeme: el, surface: ال}, {lexeme: dohr, surface: ضهر, base: true}, {lexeme: sg}]}, {surface: باكل, lexemes: [{lexeme: ind}, {lexeme: impf-1sg},
+            {lexeme: akal, base: true}]}, {surface: مع, lexeme: ma3}, {surface: بيّي, lexemes: [{lexeme: bayy, surface: بيّ, base: true}, {lexeme: poss-1sg, surface: ي}, {lexeme: sg}], vocalized: بَيّي}]
+      reverse: عالضهر باكل مع بيّي
+    apc-Latn/arabizi:
+      text: 3al dohr bekol ma3 bayyi.
+      tokens: [{surface: 3al, lexemes: [{lexeme: 3a, surface: 3a, base: true}, {lexeme: el, surface: l}]}, {surface: dohr, lexemes: [{lexeme: dohr, base: true}, {lexeme: sg}]}, {surface: bekol, lexemes: [
+            {lexeme: ind}, {lexeme: impf-1sg}, {lexeme: akal, base: true}]}, {surface: ma3, lexeme: ma3}, {surface: bayyi, lexemes: [{lexeme: bayy, surface: bayy, base: true}, {lexeme: poss-1sg, surface: i},
+            {lexeme: sg}]}]
+      reverse: 3al dohr bekol ma3 bayyi
+  translations:
+    en: |-
+      At noon I eat with my dad.
+      At lunchtime I eat with my father.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv04.24
+  node: apc.cv04.noon
+  forms:
+    apc-Arab/standard:
+      text: بعد الضهر بنام شوي.
+      tokens: [{surface: بعد, lexeme: ba3d}, {surface: الضهر, lexemes: [{lexeme: el, surface: ال}, {lexeme: dohr, surface: ضهر, base: true}, {lexeme: sg}]}, {surface: بنام, lexemes: [{lexeme: ind}, {lexeme: impf-1sg},
+            {lexeme: nem, base: true}]}, {surface: شوي, lexeme: shway}]
+      reverse: بعد الضهر بنام شوي
+    apc-Latn/arabizi:
+      text: ba3d el dohr bnem shway.
+      tokens: [{surface: ba3d, lexeme: ba3d}, {surface: el, lexeme: el}, {surface: dohr, lexemes: [{lexeme: dohr, base: true}, {lexeme: sg}]}, {surface: bnem, lexemes: [{lexeme: ind}, {lexeme: impf-1sg},
+            {lexeme: nem, base: true}]}, {surface: shway, lexeme: shway}]
+      reverse: ba3d el dohr bnem shway
+  translations:
+    en: |-
+      In the afternoon I sleep a little.
+      After noon I have a little nap.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv04.25
+  node: apc.cv04.noon
+  forms:
+    apc-Arab/standard:
+      text: كلّ يوم بشرب قهوة.
+      tokens: [{surface: كلّ, lexeme: kell}, {surface: يوم, lexemes: [{lexeme: yom, base: true}, {lexeme: sg}]}, {surface: بشرب, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: shereb, base: true}]},
+        {surface: قهوة, lexemes: [{lexeme: ahwe, base: true}, {lexeme: sg}]}]
+      reverse: كلّ يوم بشرب قهوة
+    apc-Latn/arabizi:
+      text: kell yom bishrab ahwe.
+      tokens: [{surface: kell, lexeme: kell}, {surface: yom, lexemes: [{lexeme: yom, base: true}, {lexeme: sg}]}, {surface: bishrab, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: shereb, base: true}]},
+        {surface: ahwe, lexemes: [{lexeme: ahwe, base: true}, {lexeme: sg}]}]
+      reverse: kell yom bishrab ahwe
+  translations:
+    en: |-
+      Every day I drink coffee.
+      I drink coffee every day.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv04.26
+  node: apc.cv04.noon
+  forms:
+    apc-Arab/standard:
+      text: اليوم السبت.
+      tokens: [{surface: اليوم, lexemes: [{lexeme: el, surface: ال}, {lexeme: yom, surface: يوم, base: true}, {lexeme: sg}]}, {surface: السبت, lexemes: [{lexeme: el, surface: ال}, {lexeme: sabt, surface: سبت,
+              base: true}, {lexeme: sg}]}]
+      reverse: اليوم السبت
+    apc-Latn/arabizi:
+      text: el yom el sabt.
+      tokens: [{surface: el, lexeme: el}, {surface: yom, lexemes: [{lexeme: yom, base: true}, {lexeme: sg}]}, {surface: el, lexeme: el}, {surface: sabt, lexemes: [{lexeme: sabt, base: true}, {lexeme: sg}]}]
+      reverse: el yom el sabt
+  translations:
+    en: |-
+      Today is Saturday.
+      Today's Saturday.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv04.27
+  node: apc.cv04.noon
+  forms:
+    apc-Arab/standard:
+      text: مزبوط، اليوم السبت.
+      tokens: [{surface: مزبوط, lexeme: mazbout}, {surface: اليوم, lexemes: [{lexeme: el, surface: ال}, {lexeme: yom, surface: يوم, base: true}, {lexeme: sg}]}, {surface: السبت, lexemes: [{lexeme: el, surface: ال},
+            {lexeme: sabt, surface: سبت, base: true}, {lexeme: sg}]}]
+      reverse: مزبوط اليوم السبت
+    apc-Latn/arabizi:
+      text: mazbout, el yom el sabt.
+      tokens: [{surface: mazbout, lexeme: mazbout}, {surface: el, lexeme: el}, {surface: yom, lexemes: [{lexeme: yom, base: true}, {lexeme: sg}]}, {surface: el, lexeme: el}, {surface: sabt, lexemes: [{
+              lexeme: sabt, base: true}, {lexeme: sg}]}]
+      reverse: mazbout el yom el sabt
+  translations:
+    en: |-
+      Right, today is Saturday.
+      That's right, today's Saturday.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv04.28
+  node: apc.cv04.noon
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    apc-Arab/standard:
+      text: كم ساعة بتشتغلوا؟
+      tokens: [{surface: كم, lexeme: kam}, {surface: ساعة, lexemes: [{lexeme: sa3a, base: true}, {lexeme: sg}]}, {surface: بتشتغلوا, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: eshteghel, base: true},
+            {lexeme: pl.verb}]}]
+      reverse: كم ساعة بتشتغلوا
+    apc-Latn/arabizi:
+      text: kam sa3a bteshteghlo?
+      tokens: [{surface: kam, lexeme: kam}, {surface: sa3a, lexemes: [{lexeme: sa3a, base: true}, {lexeme: sg}]}, {surface: bteshteghlo, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: eshteghel, base: true},
+            {lexeme: pl.verb}]}]
+      reverse: kam sa3a bteshteghlo
+  translations:
+    en: How many hours do you work?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+stories:
+- id: apc.story.cv04
+  node: apc.cv04.story
+  title:
+    en: Are you free tomorrow?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+  characters:
+  - id: rami
+    speaker: m
+    name:
+      apc-Arab/standard: رامي
+      apc-Latn/arabizi: Rami
+  - id: nour
+    speaker: f
+    name:
+      apc-Arab/standard: نور
+      apc-Latn/arabizi: Nour
+  steps:
+  - line:
+      speaker: rami
+      forms:
+        apc-Arab/standard:
+          text: نور، إنتي فاضية بكرا؟
+          tokens: [{surface: نور, lexeme: nour}, {surface: إنتي, lexeme: enti}, {surface: فاضية, lexemes: [{lexeme: fadi, base: true}, {lexeme: fs}]}, {surface: بكرا, lexeme: bukra}]
+        apc-Latn/arabizi:
+          text: Nour, enti fadye bukra?
+          tokens: [{surface: Nour, lexeme: nour}, {surface: enti, lexeme: enti}, {surface: fadye, lexemes: [{lexeme: fadi, base: true}, {lexeme: fs}]}, {surface: bukra, lexeme: bukra}]
+      translations:
+        en: Nour, are you free tomorrow?
+  - line:
+      speaker: nour
+      forms:
+        apc-Arab/standard:
+          text: لأ، بكرا أنا مشغولة. بشتغل بالصبح.
+          tokens: [{surface: لأ, lexeme: la2}, {surface: بكرا, lexeme: bukra}, {surface: أنا, lexeme: ana}, {surface: مشغولة, lexemes: [{lexeme: mashghoul, base: true}, {lexeme: fs}]}, {surface: بشتغل,
+              lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: eshteghel, base: true}]}, {surface: بالصبح, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: sob7, surface: صبح,
+                  base: true}, {lexeme: sg}]}]
+        apc-Latn/arabizi:
+          text: la2, bukra ana mashghoule. bishteghel bel sob7.
+          tokens: [{surface: la2, lexeme: la2}, {surface: bukra, lexeme: bukra}, {surface: ana, lexeme: ana}, {surface: mashghoule, lexemes: [{lexeme: mashghoul, base: true}, {lexeme: fs}]}, {surface: bishteghel,
+              lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: eshteghel, base: true}]}, {surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: sob7, lexemes: [
+                {lexeme: sob7, base: true}, {lexeme: sg}]}]
+      translations:
+        en: No, tomorrow I'm busy. I work in the morning.
+  - line:
+      speaker: rami
+      forms:
+        apc-Arab/standard:
+          text: وبعد الضهر؟
+          tokens: [{surface: وبعد, lexemes: [{lexeme: w, surface: و}, {lexeme: ba3d, surface: بعد, base: true}]}, {surface: الضهر, lexemes: [{lexeme: el, surface: ال}, {lexeme: dohr, surface: ضهر, base: true},
+                {lexeme: sg}]}]
+        apc-Latn/arabizi:
+          text: w ba3d el dohr?
+          tokens: [{surface: w, lexeme: w}, {surface: ba3d, lexeme: ba3d}, {surface: el, lexeme: el}, {surface: dohr, lexemes: [{lexeme: dohr, base: true}, {lexeme: sg}]}]
+      translations:
+        en: And in the afternoon?
+  - line:
+      speaker: nour
+      forms:
+        apc-Arab/standard:
+          text: بعد الضهر فاضية، بعد الساعة تلاتة.
+          tokens: [{surface: بعد, lexeme: ba3d}, {surface: الضهر, lexemes: [{lexeme: el, surface: ال}, {lexeme: dohr, surface: ضهر, base: true}, {lexeme: sg}]}, {surface: فاضية, lexemes: [{lexeme: fadi,
+                  base: true}, {lexeme: fs}]}, {surface: بعد, lexeme: ba3d}, {surface: الساعة, lexemes: [{lexeme: el, surface: ال}, {lexeme: sa3a, surface: ساعة, base: true}, {lexeme: sg}]}, {surface: تلاتة,
+              lexeme: tlete}]
+        apc-Latn/arabizi:
+          text: ba3d el dohr fadye, ba3d el sa3a tlete.
+          tokens: [{surface: ba3d, lexeme: ba3d}, {surface: el, lexeme: el}, {surface: dohr, lexemes: [{lexeme: dohr, base: true}, {lexeme: sg}]}, {surface: fadye, lexemes: [{lexeme: fadi, base: true},
+                {lexeme: fs}]}, {surface: ba3d, lexeme: ba3d}, {surface: el, lexeme: el}, {surface: sa3a, lexemes: [{lexeme: sa3a, base: true}, {lexeme: sg}]}, {surface: tlete, lexeme: tlete}]
+      translations:
+        en: In the afternoon I'm free, after three o'clock.
+  - choose:
+      prompt:
+        en: When is Nour free tomorrow?
+      options:
+      - en: In the afternoon, after three
+      - en: In the morning
+      - en: Not at all
+      answer: 0
+  - line:
+      speaker: rami
+      forms:
+        apc-Arab/standard:
+          text: تا نشرب قهوة سوا؟
+          tokens: [{surface: تا, lexeme: ta}, {surface: نشرب, lexemes: [{lexeme: sub}, {lexeme: impf-1pl}, {lexeme: shereb, base: true}]}, {surface: قهوة, lexemes: [{lexeme: ahwe, base: true}, {lexeme: sg}]},
+            {surface: سوا, lexeme: sawa}]
+        apc-Latn/arabizi:
+          text: ta neshrab ahwe sawa?
+          tokens: [{surface: ta, lexeme: ta}, {surface: neshrab, lexemes: [{lexeme: sub}, {lexeme: impf-1pl}, {lexeme: shereb, base: true}]}, {surface: ahwe, lexemes: [{lexeme: ahwe, base: true}, {lexeme: sg}]},
+            {surface: sawa, lexeme: sawa}]
+      translations:
+        en: Shall we drink coffee together?
+  - line:
+      speaker: nour
+      forms:
+        apc-Arab/standard:
+          text: إيه، أكيد! الساعة أربعة؟
+          tokens: [{surface: إيه, lexeme: eh}, {surface: أكيد, lexeme: akid}, {surface: الساعة, lexemes: [{lexeme: el, surface: ال}, {lexeme: sa3a, surface: ساعة, base: true}, {lexeme: sg}]}, {surface: أربعة,
+              lexeme: arb3a}]
+        apc-Latn/arabizi:
+          text: eh, akid! el sa3a arb3a?
+          tokens: [{surface: eh, lexeme: eh}, {surface: akid, lexeme: akid}, {surface: el, lexeme: el}, {surface: sa3a, lexemes: [{lexeme: sa3a, base: true}, {lexeme: sg}]}, {surface: arb3a, lexeme: arb3a}]
+      translations:
+        en: Yes, of course! At four?
+  - line:
+      speaker: rami
+      forms:
+        apc-Arab/standard:
+          text: مزبوط. الساعة أربعة.
+          tokens: [{surface: مزبوط, lexeme: mazbout}, {surface: الساعة, lexemes: [{lexeme: el, surface: ال}, {lexeme: sa3a, surface: ساعة, base: true}, {lexeme: sg}]}, {surface: أربعة, lexeme: arb3a}]
+        apc-Latn/arabizi:
+          text: mazbout. el sa3a arb3a.
+          tokens: [{surface: mazbout, lexeme: mazbout}, {surface: el, lexeme: el}, {surface: sa3a, lexemes: [{lexeme: sa3a, base: true}, {lexeme: sg}]}, {surface: arb3a, lexeme: arb3a}]
+      translations:
+        en: Right. At four.
+  - choose:
+      prompt:
+        en: What will Rami and Nour do?
+      options:
+      - en: Have coffee at four
+      - en: Work in the morning
+      - en: Eat at grandma's
+      answer: 0

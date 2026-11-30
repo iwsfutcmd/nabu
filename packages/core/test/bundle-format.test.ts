@@ -40,7 +40,9 @@ describe("the bundle format a build reads", () => {
       expect(course.ok).toBe(true);
       if (!course.ok) return;
       expect(course.value.lexicon.lexemes.length).toBeGreaterThan(0);
-      expect(course.value.units.length).toBe(manifest.units.length);
+      // The course assembles on its main track; a track's units (ADR 0162) are in allUnits too.
+      expect(course.value.units.length).toBe(manifest.units.filter((u) => u.track === undefined).length);
+      expect(course.value.allUnits?.length ?? course.value.units.length).toBe(manifest.units.length);
     });
 
     it(`${id}: a bundle of another format is refused, by its version, whatever else it holds`, () => {

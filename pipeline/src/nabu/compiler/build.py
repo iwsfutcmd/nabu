@@ -2702,6 +2702,9 @@ def _bundle_lexicon(
         # A lexeme that writes nothing (ADR 0159): heard only by contrast, never scheduled alone.
         if is_zero(entry):
             k["zero"] = True
+        # A closed-class lexeme (ADR 0162): the grammar words page counts these.
+        if lang.is_closed(entry):
+            k["closed"] = True
         feats = lang.lexical(entry)
         if feats:
             k["feats"] = feats

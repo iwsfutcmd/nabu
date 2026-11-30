@@ -1,0 +1,572 @@
+# apc's closed-first track (ADR 0162), vocabulary phase, unit 7: the weather, the seasons, going up to the village.
+# Written by the track's generator (reference library: nabu/notes/apc/closed); drafted by an LLM, every sentence REVIEW.
+id: cv07
+title:
+  en: Weather and travel
+cefr: A1
+phase: vocabulary
+nodes:
+- id: apc.cv07.weather
+  kind: lesson
+  introduces:
+  - lexeme:ta2s
+  - lexeme:shams
+  - lexeme:dafi
+  - lexeme:hawa
+  - lexeme:2awi
+  - lexeme:ghaym
+  - lexeme:bared
+- id: apc.cv07.rain
+  kind: lesson
+  introduces:
+  - lexeme:shatta
+  - lexeme:talj
+  - lexeme:akhad
+  - lexeme:shamsiyye
+  - lexeme:bardan
+- id: apc.cv07.seasons
+  kind: lesson
+  introduces:
+  - lexeme:rabi3
+  - lexeme:shiti
+  - lexeme:sayfiyye
+  - lexeme:shob
+  - lexeme:kharif
+  - lexeme:sokhn
+- id: apc.cv07.village
+  kind: lesson
+  introduces:
+  - lexeme:tele3
+  - lexeme:day3a
+  - lexeme:nezel
+  - lexeme:siyyara
+  - lexeme:safar
+- id: apc.cv07.story
+  kind: story
+sentences:
+- id: s.cv07.1
+  node: apc.cv07.weather
+  forms:
+    apc-Arab/standard:
+      text: كيف الطقس هلّق؟
+      tokens: [{surface: كيف, lexeme: kif}, {surface: الطقس, lexemes: [{lexeme: el, surface: ال}, {lexeme: ta2s, surface: طقس, base: true}, {lexeme: sg}]}, {surface: هلّق, lexeme: hala2}]
+      reverse: كيف الطقس هلّق
+    apc-Latn/arabizi:
+      text: kif el ta2s hala2?
+      tokens: [{surface: kif, lexeme: kif}, {surface: el, lexeme: el}, {surface: ta2s, lexemes: [{lexeme: ta2s, base: true}, {lexeme: sg}]}, {surface: hala2, lexeme: hala2}]
+      reverse: kif el ta2s hala2
+  translations:
+    en: |-
+      How's the weather now?
+      What's the weather like now?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv07.2
+  node: apc.cv07.weather
+  forms:
+    apc-Arab/standard:
+      text: في شمس، والطقس دافي.
+      tokens: [{surface: في, lexeme: fi}, {surface: شمس, lexemes: [{lexeme: shams, base: true}, {lexeme: sg}]}, {surface: والطقس, lexemes: [{lexeme: w, surface: و}, {lexeme: el, surface: ال}, {lexeme: ta2s,
+              surface: طقس, base: true}, {lexeme: sg}]}, {surface: دافي, lexemes: [{lexeme: dafi, base: true}, {lexeme: ms}]}]
+      reverse: في شمس والطقس دافي
+    apc-Latn/arabizi:
+      text: fi shams, w el ta2s dafi.
+      tokens: [{surface: fi, lexeme: fi}, {surface: shams, lexemes: [{lexeme: shams, base: true}, {lexeme: sg}]}, {surface: w, lexeme: w}, {surface: el, lexeme: el}, {surface: ta2s, lexemes: [{lexeme: ta2s,
+              base: true}, {lexeme: sg}]}, {surface: dafi, lexemes: [{lexeme: dafi, base: true}, {lexeme: ms}]}]
+      reverse: fi shams w el ta2s dafi
+  translations:
+    en: |-
+      It's sunny, and the weather is warm.
+      There's sun, and it's warm.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv07.3
+  node: apc.cv07.weather
+  forms:
+    apc-Arab/standard:
+      text: في هوا قوي برّى.
+      tokens: [{surface: في, lexeme: fi}, {surface: هوا, lexemes: [{lexeme: hawa, base: true}, {lexeme: sg}]}, {surface: قوي, lexemes: [{lexeme: 2awi, base: true}, {lexeme: ms}]}, {surface: برّى, lexeme: barra}]
+      reverse: في هوا قوي برّى
+    apc-Latn/arabizi:
+      text: fi hawa 2awi barra.
+      tokens: [{surface: fi, lexeme: fi}, {surface: hawa, lexemes: [{lexeme: hawa, base: true}, {lexeme: sg}]}, {surface: 2awi, lexemes: [{lexeme: 2awi, base: true}, {lexeme: ms}]}, {surface: barra, lexeme: barra}]
+      reverse: fi hawa 2awi barra
+  translations:
+    en: |-
+      There's a strong wind outside.
+      It's very windy outside.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv07.4
+  node: apc.cv07.weather
+  forms:
+    apc-Arab/standard:
+      text: في غيم كتير هلّق.
+      tokens: [{surface: في, lexeme: fi}, {surface: غيم, lexemes: [{lexeme: ghaym, base: true}, {lexeme: sg}]}, {surface: كتير, lexeme: ktir}, {surface: هلّق, lexeme: hala2}]
+      reverse: في غيم كتير هلّق
+    apc-Latn/arabizi:
+      text: fi ghaym ktir hala2.
+      tokens: [{surface: fi, lexeme: fi}, {surface: ghaym, lexemes: [{lexeme: ghaym, base: true}, {lexeme: sg}]}, {surface: ktir, lexeme: ktir}, {surface: hala2, lexeme: hala2}]
+      reverse: fi ghaym ktir hala2
+  translations:
+    en: |-
+      It's very cloudy now.
+      There are a lot of clouds now.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv07.5
+  node: apc.cv07.weather
+  forms:
+    apc-Arab/standard:
+      text: البحر بارد، مش دافي.
+      tokens: [{surface: البحر, lexemes: [{lexeme: el, surface: ال}, {lexeme: ba7r, surface: بحر, base: true}, {lexeme: sg}]}, {surface: بارد, lexemes: [{lexeme: bared, base: true}, {lexeme: ms}]}, {surface: مش,
+          lexeme: mish}, {surface: دافي, lexemes: [{lexeme: dafi, base: true}, {lexeme: ms}]}]
+      reverse: البحر بارد مش دافي
+    apc-Latn/arabizi:
+      text: el ba7r bared, mish dafi.
+      tokens: [{surface: el, lexeme: el}, {surface: ba7r, lexemes: [{lexeme: ba7r, base: true}, {lexeme: sg}]}, {surface: bared, lexemes: [{lexeme: bared, base: true}, {lexeme: ms}]}, {surface: mish, lexeme: mish},
+        {surface: dafi, lexemes: [{lexeme: dafi, base: true}, {lexeme: ms}]}]
+      reverse: el ba7r bared mish dafi
+  translations:
+    en: |-
+      The sea is cold, not warm.
+      The water is cold, not warm.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv07.6
+  node: apc.cv07.rain
+  forms:
+    apc-Arab/standard:
+      text: رح تشتّي بكرا؟
+      tokens: [{surface: رح, lexeme: ra7.fut}, {surface: تشتّي, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: shatta, base: true}]}, {surface: بكرا, lexeme: bukra}]
+      reverse: رح تشتّي بكرا
+    apc-Latn/arabizi:
+      text: ra7 tshatti bukra?
+      tokens: [{surface: ra7, lexeme: ra7.fut}, {surface: tshatti, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: shatta, base: true}]}, {surface: bukra, lexeme: bukra}]
+      reverse: ra7 tshatti bukra
+  translations:
+    en: |-
+      Will it rain tomorrow?
+      Is it going to rain tomorrow?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv07.7
+  node: apc.cv07.rain
+  forms:
+    apc-Arab/standard:
+      text: مبارح شتّت كتير.
+      tokens: [{surface: مبارح, lexeme: mbere7}, {surface: شتّت, lexemes: [{lexeme: shatta, base: true}, {lexeme: perf-3fs}]}, {surface: كتير, lexeme: ktir}]
+      reverse: مبارح شتّت كتير
+    apc-Latn/arabizi:
+      text: mbere7 shattet ktir.
+      tokens: [{surface: mbere7, lexeme: mbere7}, {surface: shattet, lexemes: [{lexeme: shatta, base: true}, {lexeme: perf-3fs}]}, {surface: ktir, lexeme: ktir}]
+      reverse: mbere7 shattet ktir
+  translations:
+    en: |-
+      Yesterday it rained a lot.
+      It rained a lot yesterday.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv07.8
+  node: apc.cv07.rain
+  forms:
+    apc-Arab/standard:
+      text: في تلج عالجبل.
+      tokens: [{surface: في, lexeme: fi}, {surface: تلج, lexemes: [{lexeme: talj, base: true}, {lexeme: sg}]}, {surface: عالجبل, lexemes: [{lexeme: 3a, surface: ع}, {lexeme: el, surface: ال}, {lexeme: jabal,
+              surface: جبل, base: true}, {lexeme: sg}]}]
+      reverse: في تلج عالجبل
+    apc-Latn/arabizi:
+      text: fi talj 3al jabal.
+      tokens: [{surface: fi, lexeme: fi}, {surface: talj, lexemes: [{lexeme: talj, base: true}, {lexeme: sg}]}, {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a, base: true}, {lexeme: el, surface: l}]},
+        {surface: jabal, lexemes: [{lexeme: jabal, base: true}, {lexeme: sg}]}]
+      reverse: fi talj 3al jabal
+  translations:
+    en: |-
+      There's snow on the mountain.
+      There is snow in the mountains.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv07.9
+  node: apc.cv07.rain
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: خود الشمسيّة!
+      tokens: [{surface: خود, lexemes: [{lexeme: akhad, base: true}, {lexeme: imp}, {lexeme: ms.verb}]}, {surface: الشمسيّة, lexemes: [{lexeme: el, surface: ال}, {lexeme: shamsiyye, surface: شمسيّة, base: true},
+            {lexeme: sg}]}]
+      reverse: خود الشمسيّة
+    apc-Latn/arabizi:
+      text: khod el shamseyye!
+      tokens: [{surface: khod, lexemes: [{lexeme: akhad, base: true}, {lexeme: imp}, {lexeme: ms.verb}]}, {surface: el, lexeme: el}, {surface: shamseyye, lexemes: [{lexeme: shamsiyye, base: true}, {lexeme: sg}]}]
+      reverse: khod el shamseyye
+  translations:
+    en: Take the umbrella!
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv07.10
+  node: apc.cv07.rain
+  tags:
+  - persons:
+      speaker: f
+  forms:
+    apc-Arab/standard:
+      text: أنا بردانة كتير.
+      tokens: [{surface: أنا, lexeme: ana}, {surface: بردانة, lexemes: [{lexeme: bardan, base: true}, {lexeme: fs}]}, {surface: كتير, lexeme: ktir}]
+      reverse: أنا بردانة كتير
+    apc-Latn/arabizi:
+      text: ana bardane ktir.
+      tokens: [{surface: ana, lexeme: ana}, {surface: bardane, lexemes: [{lexeme: bardan, base: true}, {lexeme: fs}]}, {surface: ktir, lexeme: ktir}]
+      reverse: ana bardane ktir
+  translations:
+    en: |-
+      I'm very cold.
+      I'm really cold.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv07.11
+  node: apc.cv07.seasons
+  forms:
+    apc-Arab/standard:
+      text: بحبّ الربيع أكتر.
+      tokens: [{surface: بحبّ, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: 7abb, base: true}]}, {surface: الربيع, lexemes: [{lexeme: el, surface: ال}, {lexeme: rabi3, surface: ربيع, base: true},
+            {lexeme: sg}]}, {surface: أكتر, lexeme: aktar}]
+      reverse: بحبّ الربيع أكتر
+    apc-Latn/arabizi:
+      text: b7ebb el rabi3 aktar.
+      tokens: [{surface: b7ebb, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: 7abb, base: true}]}, {surface: el, lexeme: el}, {surface: rabi3, lexemes: [{lexeme: rabi3, base: true}, {lexeme: sg}]},
+        {surface: aktar, lexeme: aktar}]
+      reverse: b7ebb el rabi3 aktar
+  translations:
+    en: |-
+      I like spring more.
+      I like spring best.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv07.12
+  node: apc.cv07.seasons
+  forms:
+    apc-Arab/standard:
+      text: بالشتي الطقس بارد.
+      tokens: [{surface: بالشتي, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: shiti, surface: شتي, base: true}, {lexeme: sg}]}, {surface: الطقس, lexemes: [{lexeme: el, surface: ال},
+            {lexeme: ta2s, surface: طقس, base: true}, {lexeme: sg}]}, {surface: بارد, lexemes: [{lexeme: bared, base: true}, {lexeme: ms}]}]
+      reverse: بالشتي الطقس بارد
+    apc-Latn/arabizi:
+      text: bel sheti el ta2s bared.
+      tokens: [{surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: sheti, lexemes: [{lexeme: shiti, base: true}, {lexeme: sg}]}, {surface: el, lexeme: el},
+        {surface: ta2s, lexemes: [{lexeme: ta2s, base: true}, {lexeme: sg}]}, {surface: bared, lexemes: [{lexeme: bared, base: true}, {lexeme: ms}]}]
+      reverse: bel sheti el ta2s bared
+  translations:
+    en: |-
+      In winter the weather is cold.
+      In the winter it's cold.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv07.13
+  node: apc.cv07.seasons
+  forms:
+    apc-Arab/standard:
+      text: بالصيفيّة في شوب كتير.
+      tokens: [{surface: بالصيفيّة, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: sayfiyye, surface: صيفيّة, base: true}, {lexeme: sg}], vocalized: بِالصَّيْفِيِّة}, {surface: في,
+          lexeme: fi}, {surface: شوب, lexemes: [{lexeme: shob, base: true}, {lexeme: sg}]}, {surface: كتير, lexeme: ktir}]
+      reverse: بالصيفيّة في شوب كتير
+    apc-Latn/arabizi:
+      text: bel sayfiyye fi shob ktir.
+      tokens: [{surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: sayfiyye, lexemes: [{lexeme: sayfiyye, base: true}, {lexeme: sg}]}, {surface: fi, lexeme: fi},
+        {surface: shob, lexemes: [{lexeme: shob, base: true}, {lexeme: sg}]}, {surface: ktir, lexeme: ktir}]
+      reverse: bel sayfiyye fi shob ktir
+  translations:
+    en: |-
+      In summer it's very hot.
+      In the summer it's really hot.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv07.14
+  node: apc.cv07.seasons
+  forms:
+    apc-Arab/standard:
+      text: الخريف حلو بلبنان.
+      tokens: [{surface: الخريف, lexemes: [{lexeme: el, surface: ال}, {lexeme: kharif, surface: خريف, base: true}, {lexeme: sg}]}, {surface: حلو, lexemes: [{lexeme: 7elo, base: true}, {lexeme: ms}]}, {
+          surface: بلبنان, lexemes: [{lexeme: b, surface: ب}, {lexeme: lebnen, surface: لبنان, base: true}]}]
+      reverse: الخريف حلو بلبنان
+    apc-Latn/arabizi:
+      text: el kharif 7elo b Lebnen.
+      tokens: [{surface: el, lexeme: el}, {surface: kharif, lexemes: [{lexeme: kharif, base: true}, {lexeme: sg}]}, {surface: 7elo, lexemes: [{lexeme: 7elo, base: true}, {lexeme: ms}]}, {surface: b, lexeme: b},
+        {surface: Lebnen, lexeme: lebnen}]
+      reverse: el kharif 7elo b Lebnen
+  translations:
+    en: |-
+      Autumn is beautiful in Lebanon.
+      The fall is nice in Lebanon.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv07.15
+  node: apc.cv07.seasons
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    apc-Arab/standard:
+      text: بدّي قهوة سخنة، أنا بردان.
+      tokens: [{surface: بدّي, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: قهوة, lexemes: [{lexeme: ahwe, base: true}, {lexeme: sg}]}, {surface: سخنة,
+          lexemes: [{lexeme: sokhn, base: true}, {lexeme: fs}]}, {surface: أنا, lexeme: ana}, {surface: بردان, lexemes: [{lexeme: bardan, base: true}, {lexeme: ms}]}]
+      reverse: بدّي قهوة سخنة أنا بردان
+    apc-Latn/arabizi:
+      text: baddi ahwe sokhne, ana bardan.
+      tokens: [{surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: ahwe, lexemes: [{lexeme: ahwe, base: true}, {lexeme: sg}]}, {surface: sokhne,
+          lexemes: [{lexeme: sokhn, base: true}, {lexeme: fs}]}, {surface: ana, lexeme: ana}, {surface: bardan, lexemes: [{lexeme: bardan, base: true}, {lexeme: ms}]}]
+      reverse: baddi ahwe sokhne ana bardan
+  translations:
+    en: |-
+      I want a hot coffee, I'm cold.
+      I'd like a hot coffee, I'm cold.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv07.16
+  node: apc.cv07.village
+  forms:
+    apc-Arab/standard:
+      text: بكرا رح نطلع عالضيعة.
+      tokens: [{surface: بكرا, lexeme: bukra}, {surface: رح, lexeme: ra7.fut}, {surface: نطلع, lexemes: [{lexeme: sub}, {lexeme: impf-1pl}, {lexeme: tele3, base: true}]}, {surface: عالضيعة, lexemes: [{
+              lexeme: 3a, surface: ع}, {lexeme: el, surface: ال}, {lexeme: day3a, surface: ضيعة, base: true}, {lexeme: sg}]}]
+      reverse: بكرا رح نطلع عالضيعة
+    apc-Latn/arabizi:
+      text: bukra ra7 netla3 3al day3a.
+      tokens: [{surface: bukra, lexeme: bukra}, {surface: ra7, lexeme: ra7.fut}, {surface: netla3, lexemes: [{lexeme: sub}, {lexeme: impf-1pl}, {lexeme: tele3, base: true}]}, {surface: 3al, lexemes: [{
+              lexeme: 3a, surface: 3a, base: true}, {lexeme: el, surface: l}]}, {surface: day3a, lexemes: [{lexeme: day3a, base: true}, {lexeme: sg}]}]
+      reverse: bukra ra7 netla3 3al day3a
+  translations:
+    en: |-
+      Tomorrow we'll go up to the village.
+      We're going up to the village tomorrow.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv07.17
+  node: apc.cv07.village
+  forms:
+    apc-Arab/standard:
+      text: الضيعة حلوة كتير بالصيفيّة.
+      tokens: [{surface: الضيعة, lexemes: [{lexeme: el, surface: ال}, {lexeme: day3a, surface: ضيعة, base: true}, {lexeme: sg}]}, {surface: حلوة, lexemes: [{lexeme: 7elo, base: true}, {lexeme: fs}]}, {
+          surface: كتير, lexeme: ktir}, {surface: بالصيفيّة, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: sayfiyye, surface: صيفيّة, base: true}, {lexeme: sg}], vocalized: بِالصَّيْفِيِّة}]
+      reverse: الضيعة حلوة كتير بالصيفيّة
+    apc-Latn/arabizi:
+      text: el day3a 7elwe ktir bel sayfiyye.
+      tokens: [{surface: el, lexeme: el}, {surface: day3a, lexemes: [{lexeme: day3a, base: true}, {lexeme: sg}]}, {surface: 7elwe, lexemes: [{lexeme: 7elo, base: true}, {lexeme: fs}]}, {surface: ktir, lexeme: ktir},
+        {surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: sayfiyye, lexemes: [{lexeme: sayfiyye, base: true}, {lexeme: sg}]}]
+      reverse: el day3a 7elwe ktir bel sayfiyye
+  translations:
+    en: |-
+      The village is very beautiful in summer.
+      The village is really nice in the summer.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv07.18
+  node: apc.cv07.village
+  forms:
+    apc-Arab/standard:
+      text: مننزل عبيروت بالسيّارة.
+      tokens: [{surface: مننزل, lexemes: [{lexeme: ind}, {lexeme: impf-1pl}, {lexeme: nezel, base: true}]}, {surface: عبيروت, lexemes: [{lexeme: 3a, surface: ع}, {lexeme: beirut, surface: بيروت, base: true}]},
+        {surface: بالسيّارة, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: siyyara, surface: سيّارة, base: true}, {lexeme: sg}], vocalized: بِالسِّيّارَة}]
+      reverse: مننزل عبيروت بالسيّارة
+    apc-Latn/arabizi:
+      text: mnenzal 3a Beirut bel siyyara.
+      tokens: [{surface: mnenzal, lexemes: [{lexeme: ind}, {lexeme: impf-1pl}, {lexeme: nezel, base: true}]}, {surface: 3a, lexeme: 3a}, {surface: Beirut, lexeme: beirut}, {surface: bel, lexemes: [{lexeme: b,
+              surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: siyyara, lexemes: [{lexeme: siyyara, base: true}, {lexeme: sg}]}]
+      reverse: mnenzal 3a Beirut bel siyyara
+  translations:
+    en: |-
+      We go down to Beirut by car.
+      We're driving down to Beirut.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv07.19
+  node: apc.cv07.village
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: إمتى رح تسافر؟
+      tokens: [{surface: إمتى, lexeme: emta}, {surface: رح, lexeme: ra7.fut}, {surface: تسافر, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: safar, base: true}, {lexeme: ms.verb}]}]
+      reverse: إمتى رح تسافر
+    apc-Latn/arabizi:
+      text: emta ra7 tsefer?
+      tokens: [{surface: emta, lexeme: emta}, {surface: ra7, lexeme: ra7.fut}, {surface: tsefer, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: safar, base: true}, {lexeme: ms.verb}]}]
+      reverse: emta ra7 tsefer
+  translations:
+    en: |-
+      When are you going to travel?
+      When will you go away?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv07.20
+  node: apc.cv07.village
+  forms:
+    apc-Arab/standard:
+      text: أخدت الشنطة والمفاتيح.
+      tokens: [{surface: أخدت, lexemes: [{lexeme: akhad, base: true}, {lexeme: perf-1sg}]}, {surface: الشنطة, lexemes: [{lexeme: el, surface: ال}, {lexeme: shanta, surface: شنطة, base: true}, {lexeme: sg}]},
+        {surface: والمفاتيح, lexemes: [{lexeme: w, surface: و}, {lexeme: el, surface: ال}, {lexeme: mefte7, surface: مفاتيح, base: true}, {lexeme: pl.noun}]}]
+      reverse: أخدت الشنطة والمفاتيح
+    apc-Latn/arabizi:
+      text: akhadt el shanta w el mfeti7.
+      tokens: [{surface: akhadt, lexemes: [{lexeme: akhad, base: true}, {lexeme: perf-1sg}]}, {surface: el, lexeme: el}, {surface: shanta, lexemes: [{lexeme: shanta, base: true}, {lexeme: sg}]}, {surface: w,
+          lexeme: w}, {surface: el, lexeme: el}, {surface: mfeti7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: pl.noun}]}]
+      reverse: akhadt el shanta w el mfeti7
+  translations:
+    en: |-
+      I took the bag and the keys.
+      I've taken the suitcase and the keys.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+stories:
+- id: apc.story.cv07
+  node: apc.cv07.story
+  title:
+    en: Up to the village
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+  characters:
+  - id: rami
+    speaker: m
+    name:
+      apc-Arab/standard: رامي
+      apc-Latn/arabizi: Rami
+  - id: nour
+    speaker: f
+    name:
+      apc-Arab/standard: نور
+      apc-Latn/arabizi: Nour
+  steps:
+  - line:
+      speaker: rami
+      forms:
+        apc-Arab/standard:
+          text: نور، بكرا رح اطلع عالضيعة. بدّك تطلعي معي؟
+          tokens: [{surface: نور, lexeme: nour}, {surface: بكرا, lexeme: bukra}, {surface: رح, lexeme: ra7.fut}, {surface: اطلع, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: tele3, base: true}]},
+            {surface: عالضيعة, lexemes: [{lexeme: 3a, surface: ع}, {lexeme: el, surface: ال}, {lexeme: day3a, surface: ضيعة, base: true}, {lexeme: sg}]}, {surface: بدّك, lexemes: [{lexeme: badd, surface: بدّ,
+                  base: true}, {lexeme: poss-2fs, surface: ك}], vocalized: بَدِّك}, {surface: تطلعي, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: tele3, base: true}, {lexeme: fs.verb}]}, {surface: معي,
+              lexemes: [{lexeme: ma3, surface: مع, base: true}, {lexeme: poss-1sg, surface: ي}]}]
+        apc-Latn/arabizi:
+          text: Nour, bukra ra7 etla3 3al day3a. baddik tetla3i ma3i?
+          tokens: [{surface: Nour, lexeme: nour}, {surface: bukra, lexeme: bukra}, {surface: ra7, lexeme: ra7.fut}, {surface: etla3, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: tele3, base: true}]},
+            {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a, base: true}, {lexeme: el, surface: l}]}, {surface: day3a, lexemes: [{lexeme: day3a, base: true}, {lexeme: sg}]}, {surface: baddik, lexemes: [
+                {lexeme: badd, surface: baddi, base: true}, {lexeme: poss-2fs, surface: k}]}, {surface: tetla3i, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: tele3, base: true}, {lexeme: fs.verb}]},
+            {surface: ma3i, lexemes: [{lexeme: ma3, surface: ma3, base: true}, {lexeme: poss-1sg, surface: i}]}]
+      translations:
+        en: Nour, tomorrow I'm going up to the village. Do you want to come up with me?
+  - line:
+      speaker: nour
+      forms:
+        apc-Arab/standard:
+          text: إيه! بسّ كيف الطقس هونيك؟
+          tokens: [{surface: إيه, lexeme: eh}, {surface: بسّ, lexeme: bas}, {surface: كيف, lexeme: kif}, {surface: الطقس, lexemes: [{lexeme: el, surface: ال}, {lexeme: ta2s, surface: طقس, base: true}, {
+                  lexeme: sg}]}, {surface: هونيك, lexeme: honik}]
+        apc-Latn/arabizi:
+          text: eh! bas kif el ta2s honik?
+          tokens: [{surface: eh, lexeme: eh}, {surface: bas, lexeme: bas}, {surface: kif, lexeme: kif}, {surface: el, lexeme: el}, {surface: ta2s, lexemes: [{lexeme: ta2s, base: true}, {lexeme: sg}]}, {
+              surface: honik, lexeme: honik}]
+      translations:
+        en: Yes! But how is the weather there?
+  - line:
+      speaker: rami
+      forms:
+        apc-Arab/standard:
+          text: بالجبل الطقس بارد، وفي تلج.
+          tokens: [{surface: بالجبل, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: jabal, surface: جبل, base: true}, {lexeme: sg}]}, {surface: الطقس, lexemes: [{lexeme: el, surface: ال},
+                {lexeme: ta2s, surface: طقس, base: true}, {lexeme: sg}]}, {surface: بارد, lexemes: [{lexeme: bared, base: true}, {lexeme: ms}]}, {surface: وفي, lexemes: [{lexeme: w, surface: و}, {lexeme: fi,
+                  surface: في, base: true}]}, {surface: تلج, lexemes: [{lexeme: talj, base: true}, {lexeme: sg}]}]
+        apc-Latn/arabizi:
+          text: bel jabal el ta2s bared, w fi talj.
+          tokens: [{surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: jabal, lexemes: [{lexeme: jabal, base: true}, {lexeme: sg}]}, {surface: el, lexeme: el},
+            {surface: ta2s, lexemes: [{lexeme: ta2s, base: true}, {lexeme: sg}]}, {surface: bared, lexemes: [{lexeme: bared, base: true}, {lexeme: ms}]}, {surface: w, lexeme: w}, {surface: fi, lexeme: fi},
+            {surface: talj, lexemes: [{lexeme: talj, base: true}, {lexeme: sg}]}]
+      translations:
+        en: In the mountains the weather is cold, and there's snow.
+  - choose:
+      prompt:
+        en: What is the weather like in the village?
+      options:
+      - en: Cold, with snow
+      - en: Hot and sunny
+      - en: Warm and windy
+      answer: 0
+  - line:
+      speaker: nour
+      forms:
+        apc-Arab/standard:
+          text: تلج! لازم آخد تياب دافية.
+          tokens: [{surface: تلج, lexemes: [{lexeme: talj, base: true}, {lexeme: sg}]}, {surface: لازم, lexeme: lezem}, {surface: آخد, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: akhad, base: true}]},
+            {surface: تياب, lexemes: [{lexeme: tyeb, base: true}, {lexeme: sg}]}, {surface: دافية, lexemes: [{lexeme: dafi, base: true}, {lexeme: fs}]}]
+        apc-Latn/arabizi:
+          text: talj! lezem ekhod tyeb dafye.
+          tokens: [{surface: talj, lexemes: [{lexeme: talj, base: true}, {lexeme: sg}]}, {surface: lezem, lexeme: lezem}, {surface: ekhod, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: akhad, base: true}]},
+            {surface: tyeb, lexemes: [{lexeme: tyeb, base: true}, {lexeme: sg}]}, {surface: dafye, lexemes: [{lexeme: dafi, base: true}, {lexeme: fs}]}]
+      translations:
+        en: Snow! I have to take warm clothes.
+  - line:
+      speaker: rami
+      forms:
+        apc-Arab/standard:
+          text: والشمسيّة كمان. ممكن تشتّي.
+          tokens: [{surface: والشمسيّة, lexemes: [{lexeme: w, surface: و}, {lexeme: el, surface: ال}, {lexeme: shamsiyye, surface: شمسيّة, base: true}, {lexeme: sg}]}, {surface: كمان, lexeme: kamen}, {
+              surface: ممكن, lexeme: mumken}, {surface: تشتّي, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: shatta, base: true}]}]
+        apc-Latn/arabizi:
+          text: w el shamseyye kamen. mumken tshatti.
+          tokens: [{surface: w, lexeme: w}, {surface: el, lexeme: el}, {surface: shamseyye, lexemes: [{lexeme: shamsiyye, base: true}, {lexeme: sg}]}, {surface: kamen, lexeme: kamen}, {surface: mumken,
+              lexeme: mumken}, {surface: tshatti, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: shatta, base: true}]}]
+      translations:
+        en: And the umbrella too. It might rain.
+  - line:
+      speaker: nour
+      forms:
+        apc-Arab/standard:
+          text: إمتى منطلع؟
+          tokens: [{surface: إمتى, lexeme: emta}, {surface: منطلع, lexemes: [{lexeme: ind}, {lexeme: impf-1pl}, {lexeme: tele3, base: true}]}]
+        apc-Latn/arabizi:
+          text: emta mnitla3?
+          tokens: [{surface: emta, lexeme: emta}, {surface: mnitla3, lexemes: [{lexeme: ind}, {lexeme: impf-1pl}, {lexeme: tele3, base: true}]}]
+      translations:
+        en: When are we going up?
+  - line:
+      speaker: rami
+      forms:
+        apc-Arab/standard:
+          text: بالصبح بكّير، بالسيّارة.
+          tokens: [{surface: بالصبح, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: sob7, surface: صبح, base: true}, {lexeme: sg}]}, {surface: بكّير, lexeme: bakkir}, {surface: بالسيّارة,
+              lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: siyyara, surface: سيّارة, base: true}, {lexeme: sg}], vocalized: بِالسِّيّارَة}]
+        apc-Latn/arabizi:
+          text: bel sob7 bakkir, bel siyyara.
+          tokens: [{surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: sob7, lexemes: [{lexeme: sob7, base: true}, {lexeme: sg}]}, {surface: bakkir, lexeme: bakkir},
+            {surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: siyyara, lexemes: [{lexeme: siyyara, base: true}, {lexeme: sg}]}]
+      translations:
+        en: Early in the morning, by car.
+  - choose:
+      prompt:
+        en: How will they go to the village?
+      options:
+      - en: By car, early in the morning
+      - en: By bus, in the evening
+      - en: On foot, at noon
+      answer: 0

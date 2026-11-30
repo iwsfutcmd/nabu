@@ -1219,3 +1219,61 @@
   font-size: 0.875rem;
   color: var(--nabu-color-muted);
 }
+
+/* The grammar words page (ADR 0162 amendment): the closed classes, each with its status. */
+.grammarSummary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nabu-space-1);
+  margin-block: var(--nabu-space-3);
+}
+
+.grammarTotal {
+  font-weight: 600;
+}
+
+.grammarUnits {
+  padding-inline-start: var(--nabu-space-4);
+}
+
+.grammarUnits li[data-done="true"] {
+  color: var(--nabu-color-muted);
+}
+
+.grammarList {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--nabu-space-1);
+}
+
+.grammarItem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--nabu-space-2);
+  padding-block: var(--nabu-space-1);
+  padding-inline: var(--nabu-space-2);
+  border-inline-start: 3px solid var(--nabu-color-border);
+}
+
+.grammarItem[data-status="known"] {
+  border-inline-start-color: var(--nabu-color-correct);
+}
+
+.grammarItem[data-status="learning"] {
+  border-inline-start-color: var(--nabu-color-accent);
+}
+
+.grammarForm {
+  font-weight: 600;
+}
+
+.grammarGloss {
+  color: var(--nabu-color-muted);
+}
+
+.grammarStatus {
+  margin-inline-start: auto;
+  font-size: 0.875rem;
+}

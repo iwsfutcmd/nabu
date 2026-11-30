@@ -598,6 +598,118 @@
       "message": "Whichever path you follow, the words you know count on both.",
       "description": "Under the choice of tracks (ADR 0162): switching keeps what the learner has learned; each path has its own lessons."
     },
+    "grammar.title": {
+      "message": "Grammar words",
+      "description": "The grammar words page (ADR 0162 amendment): its title, and the link to it on the course page of a course with a grammar-first path: the pronouns, endings, prepositions and other small words a language has a fixed set of."
+    },
+    "grammar.intro": {
+      "message": "The pronouns, endings and small words of the language: a fixed set, so this list has an end. A word is known once you have answered it right, on a later day, in every way the course asks it.",
+      "description": "The grammar words page (ADR 0162 amendment): one paragraph under the title saying what the page lists and when a word counts as known (ADR 0100)."
+    },
+    "grammar.known": {
+      "message": ".input {$known :number}\n.input {$total :number}\n{{{$known} of {$total} known}}",
+      "description": "The grammar words page (ADR 0162 amendment): how many of the grammar words the learner knows ($known) of all of them ($total), above the bar."
+    },
+    "grammar.learning": {
+      "message": ".input {$count :number}\n{{{$count} being learned}}",
+      "description": "The grammar words page (ADR 0162 amendment): how many grammar words the learner has practised and does not know yet. $count is a number."
+    },
+    "grammar.new": {
+      "message": ".input {$count :number}\n{{{$count} not met yet}}",
+      "description": "The grammar words page (ADR 0162 amendment): how many grammar words the learner has not practised yet. $count is a number."
+    },
+    "grammar.units": {
+      "message": ".input {$done :number}\n.input {$lessons :number}\n.match $lessons\none {{Grammar units: {$done} of {$lessons} lesson done}}\n* {{Grammar units: {$done} of {$lessons} lessons done}}",
+      "description": "The grammar words page (ADR 0162 amendment): heading of the list of the grammar-first path's grammar units, with how many of their lessons are done."
+    },
+    "grammar.unit.lessons": {
+      "message": ".input {$done :number}\n.input {$lessons :number}\n.match $lessons\none {{{$done} of {$lessons} lesson}}\n* {{{$done} of {$lessons} lessons}}",
+      "description": "The grammar words page (ADR 0162 amendment): beside a grammar unit's title: how many of its lessons are done ($done) of how many it has ($lessons)."
+    },
+    "grammar.group.known": {
+      "message": ".input {$known :number}\n.input {$count :number}\n{{{$known} of {$count} known}}",
+      "description": "The grammar words page (ADR 0162 amendment): beside a group's heading (pronouns, prepositions …): how many of its words are known."
+    },
+    "grammar.status.known": {
+      "message": "Known",
+      "description": "The grammar words page (ADR 0162 amendment): a grammar word the learner knows."
+    },
+    "grammar.status.learning": {
+      "message": "Being learned",
+      "description": "The grammar words page (ADR 0162 amendment): a grammar word the learner has practised and does not know yet."
+    },
+    "grammar.status.new": {
+      "message": "Not met yet",
+      "description": "The grammar words page (ADR 0162 amendment): a grammar word the learner has not practised yet."
+    },
+    "grammar.status.zero": {
+      "message": "Shown with its word",
+      "description": "The grammar words page (ADR 0162 amendment): an ending that writes and says nothing of its own (the he-form of a past verb, a singular noun): shown in the words it is part of, never asked alone, and not counted."
+    },
+    "grammar.group.PRON": {
+      "message": "Pronouns",
+      "description": "The grammar words page (ADR 0162 amendment): heading of a group of grammar words: words of the part of speech PRON (Universal Dependencies)."
+    },
+    "grammar.group.DET": {
+      "message": "Determiners (the, this, every)",
+      "description": "The grammar words page (ADR 0162 amendment): heading of a group of grammar words: words of the part of speech DET (Universal Dependencies)."
+    },
+    "grammar.group.ADP": {
+      "message": "Prepositions",
+      "description": "The grammar words page (ADR 0162 amendment): heading of a group of grammar words: words of the part of speech ADP (Universal Dependencies)."
+    },
+    "grammar.group.AUX": {
+      "message": "Helping words (was, will, -ing)",
+      "description": "The grammar words page (ADR 0162 amendment): heading of a group of grammar words: words of the part of speech AUX (Universal Dependencies)."
+    },
+    "grammar.group.CCONJ": {
+      "message": "Joining words (and, or, but)",
+      "description": "The grammar words page (ADR 0162 amendment): heading of a group of grammar words: words of the part of speech CCONJ (Universal Dependencies)."
+    },
+    "grammar.group.SCONJ": {
+      "message": "Joining sentences (because, if, when)",
+      "description": "The grammar words page (ADR 0162 amendment): heading of a group of grammar words: words of the part of speech SCONJ (Universal Dependencies)."
+    },
+    "grammar.group.PART": {
+      "message": "Particles (not, …)",
+      "description": "The grammar words page (ADR 0162 amendment): heading of a group of grammar words: words of the part of speech PART (Universal Dependencies)."
+    },
+    "grammar.group.NUM": {
+      "message": "Numbers",
+      "description": "The grammar words page (ADR 0162 amendment): heading of a group of grammar words: words of the part of speech NUM (Universal Dependencies)."
+    },
+    "grammar.group.ADV": {
+      "message": "Question and place words, and other small adverbs",
+      "description": "The grammar words page (ADR 0162 amendment): heading of a group of grammar words: words of the part of speech ADV (Universal Dependencies)."
+    },
+    "grammar.group.ADJ": {
+      "message": "Order words (first, second …)",
+      "description": "The grammar words page (ADR 0162 amendment): heading of a group of grammar words: words of the part of speech ADJ (Universal Dependencies)."
+    },
+    "grammar.group.VERB": {
+      "message": "Verbs that work as grammar (want, can, must, be)",
+      "description": "The grammar words page (ADR 0162 amendment): heading of a group of grammar words: words of the part of speech VERB (Universal Dependencies)."
+    },
+    "grammar.group.INTJ": {
+      "message": "Yes and no",
+      "description": "The grammar words page (ADR 0162 amendment): heading of a group of grammar words: words of the part of speech INTJ (Universal Dependencies)."
+    },
+    "grammar.group.NOUN": {
+      "message": "Nouns",
+      "description": "The grammar words page (ADR 0162 amendment): heading of a group of grammar words: words of the part of speech NOUN (Universal Dependencies)."
+    },
+    "grammar.group.PROPN": {
+      "message": "Names",
+      "description": "The grammar words page (ADR 0162 amendment): heading of a group of grammar words: words of the part of speech PROPN (Universal Dependencies)."
+    },
+    "grammar.group.bound": {
+      "message": "Endings and prefixes",
+      "description": "The grammar words page (ADR 0162 amendment): heading of a group of grammar words: the endings, prefixes and other parts of words (bound lexemes)."
+    },
+    "grammar.group.other": {
+      "message": "Other grammar words",
+      "description": "The grammar words page (ADR 0162 amendment): heading of a group of grammar words: grammar words of no other group."
+    },
     "app.pace.label": {
       "message": "Pace",
       "description": "Label of the choice of how fast new material comes in this course (ADR 0105, D5)."

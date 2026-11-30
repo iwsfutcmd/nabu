@@ -66,6 +66,12 @@ lexemes:
   gloss: {en: strong}
   form: قَوِي
   spelled: {apc-Arab/standard: [قوي], apc-Latn/arabizi: [2awi]}
+- id: lexeme:2eddem
+  pos: ADP
+  gloss: {en: in front of}
+  notes: {en: 'Kline p. 49: قدّام; 2eddema, in front of her (p. 51).'}
+  form: "قِدّٜام"
+  spelled: {apc-Arab/standard: [قدّام], apc-Latn/arabizi: [2eddem]}
 - id: lexeme:2yes
   pos: NOUN
   gloss: {en: size}
@@ -109,6 +115,14 @@ lexemes:
   notes: {en: '3am ta3mel: you''re doing (right now). The verb after 3am usually drops its b-; 3am bta3mel is heard too.'}
   form: "عَم"
   spelled: {apc-Arab/standard: [عم], apc-Latn/arabizi: [3am]}
+- id: lexeme:3an
+  pos: ADP
+  gloss: {en: about; away from}
+  notes: {en: 'With an ending its n doubles: 3anno, about him; 3anna, about her (Kline p. 49, 51).'}
+  form: "عَن"
+  spelled: {apc-Arab/standard: [عن], apc-Latn/arabizi: [3an]}
+  allomorphs:
+  - {form: "عَنّ", before: {startsIn: "ـ{V}"}, spelled: {apc-Arab/standard: [عنّ], apc-Latn/arabizi: [3ann]}}  # 3anno, 3anna (Kline p. 47, 51)
 - id: lexeme:3arabe
   pos: NOUN
   gloss: {en: Arabic}
@@ -131,12 +145,22 @@ lexemes:
   gloss: {en: dinner}
   form: "عَشَا"
   spelled: {apc-Arab/standard: [عشا], apc-Latn/arabizi: [3asha]}
+- id: lexeme:3asher
+  pos: ADJ
+  classes: [invariable]
+  feats: {NumType: Ord}
+  gloss: {en: tenth}
+  notes: {en: 'Before its noun it does not change (Kline p. 175).'}
+  form: "عَاش\u065cر"
+  spelled: {apc-Arab/standard: [عاشر], apc-Latn/arabizi: [3asher]}
 - id: lexeme:3ashra
   pos: NUM
   feats: {NumType: Card}
   gloss: {en: ten}
   form: "عَشْرَة"
   spelled: {apc-Arab/standard: [عشرة], apc-Latn/arabizi: [3ashra]}
+  allomorphs:
+  - {form: "عَشْر", free: true, before: {pos: NOUN}, spelled: {apc-Arab/standard: [عشر], apc-Latn/arabizi: [3ashr]}}  # before a counted noun (plural), its short form (Kline p. 171); free, since the course also says the long one before a noun (khamse w nos, 3ashra dolar). REVIEW
 - id: lexeme:3assoul
   pos: NOUN
   gloss: {en: sweetheart; honey (to a child or a loved one)}
@@ -168,6 +192,14 @@ lexemes:
   spelled: {apc-Arab/standard: [عزم], apc-Latn/arabizi: [3azam]}
   forms:
   - {feats: {Aspect: Imp, Mood: Sub, Number: Sing, Person: '1'}, spelled: {apc-Arab/standard: [اعزم], apc-Latn/arabizi: [a3zm]}, status: pinned}
+- id: lexeme:3elbe
+  pos: NOUN
+  gloss: {en: box; tin}
+  notes: {en: 'Plural: علب, 3elab. REVIEW (closed-first host).'}
+  form: "عِلْبٜة"
+  spelled: {apc-Arab/standard: [علبة], apc-Latn/arabizi: [3elbe]}
+  forms:
+  - {form: "عِلَب", feats: {Number: Plur}, spelled: {apc-Arab/standard: [علب], apc-Latn/arabizi: [3elab]}, status: pinned}
 - id: lexeme:3emel
   pos: VERB
   gloss: {en: do; make}
@@ -483,6 +515,15 @@ lexemes:
   gloss: {en: four}
   form: "أَرْبْعَة"
   spelled: {apc-Arab/standard: [أربعة], apc-Latn/arabizi: [arb3a]}
+  allomorphs:
+  - {form: "أَرْبَع", free: true, before: {pos: NOUN}, spelled: {apc-Arab/standard: [أربع], apc-Latn/arabizi: [arba3]}}  # before a counted noun (plural), its short form (Kline p. 171); free, since the course also says the long one before a noun (khamse w nos, 3ashra dolar). REVIEW
+- id: lexeme:arb3in
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: forty}
+  notes: {en: 'Kline p. 172.'}
+  form: "أَرْبْعِين"
+  spelled: {apc-Arab/standard: [أربعين], apc-Latn/arabizi: [arb3in]}
 - id: lexeme:arba3ta3sh
   pos: NUM
   feats: {NumType: Card}
@@ -523,6 +564,13 @@ lexemes:
   gloss: {en: September}
   form: "أَيْلُول"
   spelled: {apc-Arab/standard: [أيلول], apc-Latn/arabizi: [aylul]}
+- id: lexeme:ayya
+  pos: DET
+  feats: {PronType: Int}
+  gloss: {en: which}
+  notes: {en: 'ayya mefte7? which key? Kline (p. 46) writes it أيّ; also ayy. REVIEW.'}
+  form: "أَيَّا"
+  spelled: {apc-Arab/standard: [أيّا], apc-Latn/arabizi: [ayya]}
 - id: lexeme:ayyar
   pos: PROPN
   gloss: {en: May}
@@ -666,6 +714,12 @@ lexemes:
   notes: {en: 'Feminine: باردة, barde.'}
   form: بَارِد
   spelled: {apc-Arab/standard: [بارد], apc-Latn/arabizi: [bared]}
+- id: lexeme:barra
+  pos: ADV
+  gloss: {en: outside; out}
+  notes: {en: 'Kline p. 49 writes برّى.'}
+  form: "بَرَّى"
+  spelled: {apc-Arab/standard: [برّى], apc-Latn/arabizi: [barra]}
 - id: lexeme:bas
   pos: CCONJ
   gloss: {en: only; just; but}
@@ -692,6 +746,12 @@ lexemes:
   gloss: {en: door}
   form: "ب\u065cاب"
   spelled: {apc-Arab/standard: [باب], apc-Latn/arabizi: [beb]}
+- id: lexeme:bein
+  pos: ADP
+  gloss: {en: between}
+  notes: {en: 'Kline p. 49: beyn. With an ending it takes -et-: beynetna, between us (p. 51).'}
+  form: "بٜين"
+  spelled: {apc-Arab/standard: [بين], apc-Latn/arabizi: [bein]}
 - id: lexeme:beirut
   pos: PROPN
   feats: {Gender: Fem}
@@ -742,6 +802,14 @@ lexemes:
   notes: {en: 'A woman, or a feminine noun: دافية, dafye.'}
   form: دَافِي
   spelled: {apc-Arab/standard: [دافي], apc-Latn/arabizi: [dafi]}
+- id: lexeme:dafter
+  pos: NOUN
+  gloss: {en: notebook; exercise book}
+  notes: {en: 'Plural: دفاتر, dafeter. REVIEW (closed-first host).'}
+  form: "دَفْتَر"
+  spelled: {apc-Arab/standard: [دفتر], apc-Latn/arabizi: [daftar]}
+  forms:
+  - {form: "دَف\u065cاتِر", feats: {Number: Plur}, spelled: {apc-Arab/standard: [دفاتر], apc-Latn/arabizi: [dafeter]}, status: pinned}
 - id: lexeme:dakhl
   pos: INTJ
   gloss: {en: 'excuse me; please (with an ending: dakhlak to a man, dakhlkon to several people)'}
@@ -956,6 +1024,12 @@ lexemes:
   gloss: {en: cup (for coffee)}
   form: "فِنْج\u065cان"
   spelled: {apc-Arab/standard: [فنجان], apc-Latn/arabizi: [fenjen]}
+- id: lexeme:fer7an
+  pos: ADJ
+  gloss: {en: glad; happy}
+  notes: {en: 'A woman: فرحانة, fer7ane. REVIEW (closed-first host).'}
+  form: "فِرْحَان"
+  spelled: {apc-Arab/standard: [فرحان], apc-Latn/arabizi: [fer7an]}
 - id: lexeme:fi
   pos: VERB
   requires: []
@@ -1095,6 +1169,29 @@ lexemes:
   form: "هَيدِي"  # REVIEW: the course marks the glide bare (هَيدي, its reviewed clips), where it writes َيْ elsewhere
   citation: {Gender: Fem, Number: Sing}  # its tokens' values: a word of its own, cited there
   spelled: {apc-Arab/standard: [هيدي], apc-Latn/arabizi: [hayde]}
+- id: lexeme:haydek
+  pos: PRON
+  feats: {PronType: Dem}
+  gloss: {en: that (masculine)}
+  notes: {en: 'Feminine: هيديك, haydik (Kline p. 43).'}
+  form: "هَيدٜاك"
+  spelled: {apc-Arab/standard: [هيداك], apc-Latn/arabizi: [haydek]}
+- id: lexeme:haydik
+  pos: PRON
+  feats: {PronType: Dem}
+  gloss: {en: that (feminine)}
+  notes: {en: 'Also haydike (Kline p. 43).'}
+  form: "هَيدِيك"
+  citation: {Gender: Fem, Number: Sing}
+  spelled: {apc-Arab/standard: [هيديك], apc-Latn/arabizi: [haydik]}
+- id: lexeme:haydol
+  pos: PRON
+  feats: {PronType: Dem}
+  gloss: {en: these}
+  notes: {en: 'Also haydole (Kline p. 43). One form for men, women and things.'}
+  form: "هَيد\u065dول"
+  citation: {Number: Plur}
+  spelled: {apc-Arab/standard: [هيدول], apc-Latn/arabizi: [haydol]}
 - id: lexeme:hdiyye
   pos: NOUN
   gloss: {en: present; gift}
@@ -1119,6 +1216,14 @@ lexemes:
   form: "هِيِّ"
   citation: {Gender: Fem, Number: Sing}  # its tokens' values: a word of its own, cited there
   spelled: {apc-Arab/standard: [هي], apc-Latn/arabizi: [hiyye]}
+- id: lexeme:holik
+  pos: PRON
+  feats: {PronType: Dem}
+  gloss: {en: those}
+  notes: {en: 'Also hawdik (Kline p. 43).'}
+  form: "ه\u065dولِيك"
+  citation: {Number: Plur}
+  spelled: {apc-Arab/standard: [هوليك], apc-Latn/arabizi: [holik]}
 - id: lexeme:hon
   pos: ADV
   feats: {PronType: Dem}
@@ -1226,6 +1331,12 @@ lexemes:
   gloss: {en: mountain; the mountains}
   form: "جَبَل"
   spelled: {apc-Arab/standard: [جبل], apc-Latn/arabizi: [jabal]}
+- id: lexeme:janb
+  pos: ADP
+  gloss: {en: next to; beside}
+  notes: {en: 'Also said jamb (Kline p. 49, 53).'}
+  form: "جَنْب"
+  spelled: {apc-Arab/standard: [جنب], apc-Latn/arabizi: [janb]}
 - id: lexeme:jar
   pos: NOUN
   chooses: [Gender]
@@ -1294,6 +1405,12 @@ lexemes:
   gloss: {en: hungry}
   form: "جُوعَان"
   spelled: {apc-Arab/standard: [جوعان], apc-Latn/arabizi: [jou3an]}
+- id: lexeme:jouwwa
+  pos: ADV
+  gloss: {en: inside; in}
+  notes: {en: 'Kline p. 49 writes جوّى.'}
+  form: "جُوَّى"
+  spelled: {apc-Arab/standard: [جوّى], apc-Latn/arabizi: [juwwa]}
 - id: lexeme:kahraba
   pos: NOUN
   feats: {Gender: Fem}
@@ -1377,6 +1494,14 @@ lexemes:
   notes: {en: 'khallaset shoghli: I finished my work; khallast? are you done? (khelis, finish, is Form I: Kline p. 80).'}
   form: {radicals: [خ, ل, ص], form: II, source: kline 80}
   spelled: {apc-Arab/standard: [خلّص], apc-Latn/arabizi: [khallas]}
+- id: lexeme:khames
+  pos: ADJ
+  classes: [invariable]
+  feats: {NumType: Ord}
+  gloss: {en: fifth}
+  notes: {en: 'Before its noun it does not change (Kline p. 175).'}
+  form: "خَام\u065cس"
+  spelled: {apc-Arab/standard: [خامس], apc-Latn/arabizi: [khames]}
 - id: lexeme:khamis
   pos: NOUN
   gloss: {en: Thursday}
@@ -1388,6 +1513,8 @@ lexemes:
   gloss: {en: five}
   form: "خَمْس\u065cة"
   spelled: {apc-Arab/standard: [خمسة], apc-Latn/arabizi: [khamse]}
+  allomorphs:
+  - {form: "خَمْس", free: true, before: {pos: NOUN}, spelled: {apc-Arab/standard: [خمس], apc-Latn/arabizi: [khams]}}  # before a counted noun (plural), its short form (Kline p. 171); free, since the course also says the long one before a noun (khamse w nos, 3ashra dolar). REVIEW
 - id: lexeme:khamsin
   pos: NUM
   feats: {NumType: Card}
@@ -1804,6 +1931,14 @@ lexemes:
   gloss: {en: who}
   form: "مِين"
   spelled: {apc-Arab/standard: [مين], apc-Latn/arabizi: [meen]}
+- id: lexeme:mefte7
+  pos: NOUN
+  gloss: {en: key}
+  notes: {en: 'Plural: مفاتيح, mfeti7. REVIEW (closed-first host).'}
+  form: "مِفْت\u065cاح"
+  spelled: {apc-Arab/standard: [مفتاح], apc-Latn/arabizi: [mefte7]}
+  forms:
+  - {form: "مْف\u065cاتِيح", feats: {Number: Plur}, spelled: {apc-Arab/standard: [مفاتيح], apc-Latn/arabizi: [mfeti7]}, status: pinned}
 - id: lexeme:mele7
   pos: NOUN
   gloss: {en: salt}
@@ -1814,6 +1949,8 @@ lexemes:
   gloss: {en: from; of}
   form: "مِن"
   spelled: {apc-Arab/standard: [من], apc-Latn/arabizi: [men]}
+  allomorphs:
+  - {form: "مِنّ", before: {startsIn: "ـ{V}"}, spelled: {apc-Arab/standard: [منّ], apc-Latn/arabizi: [menn]}}  # menni, menno: its n doubles before an ending (Kline p. 14, 111)
 - id: lexeme:men.than
   pos: ADP
   gloss: {en: than}
@@ -1828,6 +1965,18 @@ lexemes:
   gloss: {en: thanks (from French)}
   form: "م\u065cيرْسِي"
   spelled: {apc-Arab/standard: [ميرسي], apc-Latn/arabizi: [merci]}
+- id: lexeme:mesha
+  pos: VERB
+  gloss: {en: walk}
+  notes: {en: 'byemshi: he walks. REVIEW (closed-first host).'}
+  form: {radicals: [م, ش, ي], form: I, vowels: {present: i}, source: deduced}
+  spelled: {apc-Arab/standard: [مشى], apc-Latn/arabizi: [masha]}
+- id: lexeme:metl
+  pos: ADP
+  gloss: {en: like}
+  notes: {en: 'metlo: like him; metli: like me (Kline p. 49, 51).'}
+  form: "مِتْل"
+  spelled: {apc-Arab/standard: [متل], apc-Latn/arabizi: [metl]}
 - id: lexeme:mhandes
   pos: NOUN
   chooses: [Gender]
@@ -1889,6 +2038,12 @@ lexemes:
   gloss: {en: music}
   form: "مُوسِيقَى"
   spelled: {apc-Arab/standard: [موسيقى], apc-Latn/arabizi: [musi2a]}
+- id: lexeme:na3san
+  pos: ADJ
+  gloss: {en: sleepy}
+  notes: {en: 'A woman: نعسانة, na3sane. REVIEW (closed-first host).'}
+  form: "نَعْسَان"
+  spelled: {apc-Arab/standard: [نعسان], apc-Latn/arabizi: [na3san]}
 - id: lexeme:nafs
   pos: DET
   gloss: {en: same}
@@ -1961,6 +2116,12 @@ lexemes:
   notes: {en: 'w nos: and a half (half past).'}
   form: "نُصّ"
   spelled: {apc-Arab/standard: [نصّ], apc-Latn/arabizi: [nos]}
+- id: lexeme:nour
+  pos: PROPN
+  feats: {Gender: Fem}
+  gloss: {en: Nour (a woman's name)}
+  form: "نُور"
+  spelled: {apc-Arab/standard: [نور], apc-Latn/arabizi: [Nour]}
 - id: lexeme:obj-1pl
   pos: PRON
   'on': {at: after, complete: true}
@@ -2017,6 +2178,14 @@ lexemes:
   notes: {en: 'shefto: I saw him; ba3rfo: I know him. Arabic script: ه (شفته), also written و (شفتو).'}
   allomorphs:
   - {form: "ـُه\u06df", spelled: {apc-Arab/standard: [ه], apc-Latn/arabizi: [o]}}
+- id: lexeme:obj-3pl
+  pos: PRON
+  'on': {at: after, complete: true}
+  feats: {Case: Acc, Number: Plur, Person: '3', PronType: Prs}
+  gloss: {en: '-on: them (on a verb)'}
+  notes: {en: 'shefton: I saw them (Kline p. 42). Arabic script: هن joined to the verb, its ه silent, as in -on (their).'}
+  allomorphs:
+  - {form: "ـُه۟ن", spelled: {apc-Arab/standard: [هن], apc-Latn/arabizi: ['on']}}
 - id: lexeme:pass
   realises: {Voice: Pass}
   'on': {at: after, has: {Aspect: Part}}
@@ -2202,16 +2371,35 @@ lexemes:
   notes: {en: 'ra7 ru7: I''ll go; ma ra7 ru7: I won''t go. The verb after ra7 has no b-. Also said la7, or 7a- (Kline 2022).'}
   form: "رَح"
   spelled: {apc-Arab/standard: [رح], apc-Latn/arabizi: [ra7]}
+- id: lexeme:rabe3
+  pos: ADJ
+  classes: [invariable]
+  feats: {NumType: Ord}
+  gloss: {en: fourth}
+  notes: {en: 'Before its noun it does not change (Kline p. 175).'}
+  form: "رَاب\u065cع"
+  spelled: {apc-Arab/standard: [رابع], apc-Latn/arabizi: [rabe3]}
 - id: lexeme:rabi3
   pos: NOUN
   gloss: {en: spring}
   form: رَبِيع
   spelled: {apc-Arab/standard: [ربيع], apc-Latn/arabizi: [rabi3]}
+- id: lexeme:rami
+  pos: PROPN
+  gloss: {en: Rami (a man's name)}
+  form: "رَامِي"
+  spelled: {apc-Arab/standard: [رامي], apc-Latn/arabizi: [Rami]}
 - id: lexeme:ras
   pos: NOUN
   gloss: {en: head}
   form: "رَاس"
   spelled: {apc-Arab/standard: [راس], apc-Latn/arabizi: [ras]}
+- id: lexeme:rattab
+  pos: VERB
+  gloss: {en: tidy; put in order}
+  notes: {en: 'byrattib: he tidies. REVIEW (closed-first host).'}
+  form: {radicals: [ر, ت, ب], form: II, source: deduced}
+  spelled: {apc-Arab/standard: [رتّب], apc-Latn/arabizi: [rattab]}
 - id: lexeme:rebe3
   pos: NOUN
   gloss: {en: quarter}
@@ -2303,6 +2491,15 @@ lexemes:
   gloss: {en: seven}
   form: "سَبْعَة"
   spelled: {apc-Arab/standard: [سبعة], apc-Latn/arabizi: [sab3a]}
+  allomorphs:
+  - {form: "سَب\u065cع", free: true, before: {pos: NOUN}, spelled: {apc-Arab/standard: [سبع], apc-Latn/arabizi: [sabe3]}}  # before a counted noun (plural), its short form (Kline p. 171); free, since the course also says the long one before a noun (khamse w nos, 3ashra dolar). REVIEW
+- id: lexeme:sab3in
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: seventy}
+  notes: {en: 'Kline p. 172 (saba3een).'}
+  form: "سَبْعِين"
+  spelled: {apc-Arab/standard: [سبعين], apc-Latn/arabizi: [sab3in]}
 - id: lexeme:saba3ta3sh
   pos: NUM
   feats: {NumType: Card}
@@ -2384,6 +2581,29 @@ lexemes:
   notes: {en: 'bel sayfiyye: in the summer.'}
   form: "صَيْفِيّ\u065cة"
   spelled: {apc-Arab/standard: [صيفيّة], apc-Latn/arabizi: [sayfiyye]}
+- id: lexeme:sebe3
+  pos: ADJ
+  classes: [invariable]
+  feats: {NumType: Ord}
+  gloss: {en: seventh}
+  notes: {en: 'Before its noun it does not change (Kline p. 175).'}
+  form: "س\u065cاب\u065cع"
+  spelled: {apc-Arab/standard: [سابع], apc-Latn/arabizi: [sebe3]}
+- id: lexeme:sedes
+  pos: ADJ
+  classes: [invariable]
+  feats: {NumType: Ord}
+  gloss: {en: sixth}
+  notes: {en: 'Before its noun it does not change (Kline p. 175).'}
+  form: "س\u065cاد\u065cس"
+  spelled: {apc-Arab/standard: [سادس], apc-Latn/arabizi: [sedes]}
+- id: lexeme:sefr
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: zero}
+  notes: {en: 'Kline does not list it (p. 171); REVIEW.'}
+  form: "صِفْر"
+  spelled: {apc-Arab/standard: [صفر], apc-Latn/arabizi: [sefr]}
 - id: lexeme:seken
   pos: VERB
   gloss: {en: 'living (somewhere): I live, you live'}
@@ -2428,6 +2648,8 @@ lexemes:
   gloss: {en: six}
   form: "سِتّ\u065cة"
   spelled: {apc-Arab/standard: [ستّة], apc-Latn/arabizi: [sette]}
+  allomorphs:
+  - {form: "سِتّ", free: true, before: {pos: NOUN}, spelled: {apc-Arab/standard: [ستّ], apc-Latn/arabizi: [sett]}}  # before a counted noun (plural), its short form (Kline p. 171); free, since the course also says the long one before a noun (khamse w nos, 3ashra dolar). REVIEW
 - id: lexeme:sg
   realises: {Number: Sing}
   'on': {at: after, pos: [NOUN]}
@@ -2440,11 +2662,23 @@ lexemes:
   form: "شَب\u065cاب"
   citation: {Number: Plur}  # its tokens' values: a word of its own, cited there
   spelled: {apc-Arab/standard: [شباب], apc-Latn/arabizi: [shabeb]}
+- id: lexeme:shadd
+  pos: VERB
+  gloss: {en: pull; tighten}
+  notes: {en: 'byshedd: he pulls. REVIEW (closed-first host).'}
+  form: {radicals: [ش, د, د], form: I, vowels: {present: u}, source: deduced}
+  spelled: {apc-Arab/standard: [شدّ], apc-Latn/arabizi: [shadd]}
 - id: lexeme:shahr
   pos: NOUN
   gloss: {en: month}
   form: "شَهْر"
   spelled: {apc-Arab/standard: [شهر], apc-Latn/arabizi: [shahr]}
+- id: lexeme:shal
+  pos: VERB
+  gloss: {en: take away; carry; lift}
+  notes: {en: 'byshil: he takes away; shil! REVIEW (closed-first host).'}
+  form: {radicals: [ش, ي, ل], form: I, vowels: {past: a, present: i}, source: deduced}
+  spelled: {apc-Arab/standard: [شال], apc-Latn/arabizi: [shal]}
 - id: lexeme:shams
   pos: NOUN
   feats: {Gender: Fem}
@@ -2558,6 +2792,13 @@ lexemes:
   gloss: {en: a little; a bit}
   form: "شْوَي"
   spelled: {apc-Arab/standard: [شوي], apc-Latn/arabizi: [shway]}
+- id: lexeme:sittin
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: sixty}
+  notes: {en: 'Kline p. 172.'}
+  form: "سِتِّين"
+  spelled: {apc-Arab/standard: [ستّين], apc-Latn/arabizi: [sittin]}
 - id: lexeme:siyyara
   pos: NOUN
   gloss: {en: car}
@@ -2690,6 +2931,22 @@ lexemes:
   gloss: {en: phone; phone call}
   form: "تِلِف\u065dون"
   spelled: {apc-Arab/standard: [تلفون], apc-Latn/arabizi: [telefon]}
+- id: lexeme:telet
+  pos: ADJ
+  classes: [invariable]
+  feats: {NumType: Ord}
+  gloss: {en: third}
+  notes: {en: 'Before its noun it does not change (Kline p. 175).'}
+  form: "ت\u065cال\u065cت"
+  spelled: {apc-Arab/standard: [تالت], apc-Latn/arabizi: [telet]}
+- id: lexeme:temen
+  pos: ADJ
+  classes: [invariable]
+  feats: {NumType: Ord}
+  gloss: {en: eighth}
+  notes: {en: 'Before its noun it does not change (Kline p. 175).'}
+  form: "ت\u065cام\u065cن"
+  spelled: {apc-Arab/standard: [تامن], apc-Latn/arabizi: [temen]}
 - id: lexeme:tene
   pos: ADJ
   classes: [invariable]
@@ -2708,6 +2965,23 @@ lexemes:
   gloss: {en: nine}
   form: "تِسْعَة"
   spelled: {apc-Arab/standard: [تسعة], apc-Latn/arabizi: [tes3a]}
+  allomorphs:
+  - {form: "تِس\u065cع", free: true, before: {pos: NOUN}, spelled: {apc-Arab/standard: [تسع], apc-Latn/arabizi: [tese3]}}  # before a counted noun (plural), its short form (Kline p. 171); free, since the course also says the long one before a noun (khamse w nos, 3ashra dolar). REVIEW
+- id: lexeme:tes3in
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: ninety}
+  notes: {en: 'Kline p. 172.'}
+  form: "تِسْعِين"
+  spelled: {apc-Arab/standard: [تسعين], apc-Latn/arabizi: [tes3in]}
+- id: lexeme:tese3
+  pos: ADJ
+  classes: [invariable]
+  feats: {NumType: Ord}
+  gloss: {en: ninth}
+  notes: {en: 'Before its noun it does not change (Kline p. 175).'}
+  form: "ت\u065cاس\u065cع"
+  spelled: {apc-Arab/standard: [تاسع], apc-Latn/arabizi: [tese3]}
 - id: lexeme:teta
   pos: NOUN
   feats: {Gender: Fem}
@@ -2752,6 +3026,8 @@ lexemes:
   gloss: {en: three}
   form: "تْل\u065cات\u065cة"
   spelled: {apc-Arab/standard: [تلاتة], apc-Latn/arabizi: [tlete]}
+  allomorphs:
+  - {form: "تْل\u065cات", free: true, before: {pos: NOUN}, spelled: {apc-Arab/standard: [تلات], apc-Latn/arabizi: [tlet]}}  # before a counted noun (plural), its short form (Kline p. 171); free, since the course also says the long one before a noun (khamse w nos, 3ashra dolar). REVIEW
 - id: lexeme:tleten
   pos: NUM
   feats: {NumType: Card}
@@ -2764,6 +3040,15 @@ lexemes:
   gloss: {en: eight}
   form: "تْم\u065cان\u065cة"
   spelled: {apc-Arab/standard: [تمانة], apc-Latn/arabizi: [tmene]}
+  allomorphs:
+  - {form: "تْم\u065cان", free: true, before: {pos: NOUN}, spelled: {apc-Arab/standard: [تمان], apc-Latn/arabizi: [tmen]}}  # before a counted noun (plural), its short form (Kline p. 171); free, since the course also says the long one before a noun (khamse w nos, 3ashra dolar). REVIEW
+- id: lexeme:tmenin
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: eighty}
+  notes: {en: 'Kline p. 172.'}
+  form: "تْم\u065cانِين"
+  spelled: {apc-Arab/standard: [تمانين], apc-Latn/arabizi: [tmenin]}
 - id: lexeme:tmenta3sh
   pos: NUM
   feats: {NumType: Card}
@@ -2852,6 +3137,12 @@ lexemes:
   gloss: {en: really; I swear}
   form: "وَالْلَه\u06df"
   spelled: {apc-Arab/standard: [والله], apc-Latn/arabizi: [walla]}
+- id: lexeme:wara
+  pos: ADP
+  gloss: {en: behind}
+  notes: {en: Kline p. 49.}
+  form: "وَرَا"
+  spelled: {apc-Arab/standard: [ورا], apc-Latn/arabizi: [wara]}
 - id: lexeme:wen
   pos: ADV
   feats: {PronType: Int}
