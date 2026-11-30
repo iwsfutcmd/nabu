@@ -23,6 +23,15 @@ citation:
   NOUN: {Case: Nom}
   PROPN: {Case: Nom}
   PRON: {Case: Nom}
+# The closed classes (ADR 0162), which the closed-first track teaches before its vocabulary: these parts of speech,
+# every bound lexeme but the derivational suffixes (a derived word is a lexeme of its own, the owner 2026-11-28), and
+# the words counted with them as fa's and apc's are: bar and yoq, bol-, the light verbs et- and qil-, want (istä-,
+# tilä-), de- (say, closing a quote), lāzim; the pronominal adverbs and the words of degree; every numeral and the
+# ordinals; ay, āri, yaq. docs/rules/chg-closed.md lists them with Schluessel's (2018) pages. REVIEW.
+closed:
+  pos: [ADP, AUX, CCONJ, DET, NUM, PART, PRON, SCONJ]
+  also: ['lexeme:andaq', 'lexeme:ari', 'lexeme:ay.voc', 'lexeme:bar', 'lexeme:bashinchi', 'lexeme:besyar', 'lexeme:bol', 'lexeme:chand', 'lexeme:daghi', 'lexeme:de', 'lexeme:et', 'lexeme:ham', 'lexeme:ikkinchi', 'lexeme:ista', 'lexeme:kop', 'lexeme:lazim', 'lexeme:munca', 'lexeme:nechuk', 'lexeme:qachan', 'lexeme:qani', 'lexeme:qayda', 'lexeme:qil', 'lexeme:tila', 'lexeme:tola', 'lexeme:tortunchi', 'lexeme:yana', 'lexeme:yaq', 'lexeme:yoq']
+  except: ['lexeme:ci', 'lexeme:cilik', 'lexeme:la', 'lexeme:liq', 'lexeme:nisba', 'lexeme:ord']
 requires:
   NOUN: [Case]
   PROPN: [Case]

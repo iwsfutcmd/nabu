@@ -1,0 +1,355 @@
+# chg's closed-first track (ADR 0162), unit 9: joining clauses: -p (and then), -may (without), -ǧač (as soon as),
+# -ǧali (in order to); the conditional -sa with its person endings (if, when) and ägär; čūnke (because), ägärčä
+# (although), wali and lekin (but), taqi (and also) (Schluessel 8.2, 9.6-9.8, 10.6, 12.11, 13.4, 15.5, p. 56, 70-73,
+# 78, 113, 126, 157).
+# Written by the track's generator (reference library: nabu/notes/chg/closed); drafted by an LLM, every sentence REVIEW.
+id: cf09
+title:
+  en: If, and then, because
+cefr: A1
+nodes:
+- id: chg.cf09.and-then
+  kind: lesson
+  introduces:
+  - lexeme:cv-p
+  - lexeme:ye
+  - lexeme:cv-may
+- id: chg.cf09.as-soon-as
+  kind: lesson
+  introduces:
+  - lexeme:gac
+  - lexeme:gali
+- id: chg.cf09.if
+  kind: lesson
+  introduces:
+  - lexeme:cond
+  - lexeme:agar
+- id: chg.cf09.because
+  kind: lesson
+  introduces:
+  - lexeme:chunke
+  - lexeme:agarcha
+  - lexeme:wali
+  - lexeme:lekin
+  - lexeme:taqi
+sentences:
+- id: s.cf09.1
+  node: chg.cf09.and-then
+  forms:
+    chg-Arab/standard:
+      text: "من المه\u200cنی یوب ییدیم."
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: "المه\u200cنی", lexemes: [{lexeme: alma, surface: "المه\u200c", base: true}, {lexeme: acc,
+              surface: نی}], readings: {schluessel: alma·ni}}, {surface: یوب, lexemes: [{lexeme: yu, surface: یو, base: true}, {lexeme: cv-p, surface: ب}], readings: {schluessel: yup}}, {surface: ییدیم,
+          lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: past, surface: دی}, {lexeme: pp1s, surface: م}], readings: {schluessel: yedim}}]
+      reverse: "من المه\u200cنی یوب ییدیم"
+  translations:
+    en: |-
+      I washed the apple and ate it.
+      I washed and ate the apple.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf09.2
+  node: chg.cf09.and-then
+  forms:
+    chg-Arab/standard:
+      text: اینی اویغه کلیب کولدی.
+      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: اویغه, lexemes: [{lexeme: oy, surface: اوی, base: true}, {lexeme: dat, surface: غه}],
+          readings: {schluessel: öygä}}, {surface: کلیب, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: cv-p, surface: یب}], readings: {schluessel: kelip}}, {surface: کولدی, lexemes: [{lexeme: kul,
+              surface: کول, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: küldi}}]
+      reverse: اینی اویغه کلیب کولدی
+  translations:
+    en: The younger brother came home and laughed.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf09.3
+  node: chg.cf09.and-then
+  forms:
+    chg-Arab/standard:
+      text: سنکل پچاقنی اچیب کوردی.
+      tokens: [{surface: سنکل, lexemes: [{lexeme: singil, base: true}, {lexeme: nom}], readings: {schluessel: siŋil}}, {surface: پچاقنی, lexemes: [{lexeme: pichaq, surface: پچاق, base: true}, {lexeme: acc,
+              surface: نی}], readings: {schluessel: pičaqni}}, {surface: اچیب, lexemes: [{lexeme: ach, surface: اچ, base: true}, {lexeme: cv-p, surface: یب}], readings: {schluessel: ačip}}, {surface: کوردی,
+          lexemes: [{lexeme: kor, surface: کور, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: kördi}}]
+      reverse: سنکل پچاقنی اچیب کوردی
+  translations:
+    en: |-
+      The younger sister opened the knife and looked.
+      The younger sister opened the knife and saw.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf09.4
+  node: chg.cf09.and-then
+  forms:
+    chg-Arab/standard:
+      text: اولار کولمای کتتیلار.
+      tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: کولمای, lexemes: [{lexeme: kul, surface: کول, base: true}, {lexeme: cv-may,
+              surface: مای}], readings: {schluessel: külmäy}}, {surface: کتتیلار, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: past, surface: تی}, {lexeme: p3}, {lexeme: p3pl, surface: لار}],
+          readings: {schluessel: kättilär}}]
+      reverse: اولار کولمای کتتیلار
+  translations:
+    en: They left without laughing.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf09.5
+  node: chg.cf09.and-then
+  forms:
+    chg-Arab/standard:
+      text: "بیز المه\u200cنی یومای ییدوق."
+      tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: "المه\u200cنی", lexemes: [{lexeme: alma, surface: "المه\u200c", base: true}, {lexeme: acc,
+              surface: نی}], readings: {schluessel: alma·ni}}, {surface: یومای, lexemes: [{lexeme: yu, surface: یو, base: true}, {lexeme: cv-may, surface: مای}], readings: {schluessel: yumay}}, {surface: ییدوق,
+          lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: yeduq}}]
+      reverse: "بیز المه\u200cنی یومای ییدوق"
+  translations:
+    en: We ate the apple without washing it.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf09.6
+  node: chg.cf09.as-soon-as
+  forms:
+    chg-Arab/standard:
+      text: اینی کلکاج سنکل کولدی.
+      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: کلکاج, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: gac, surface: کاج}],
+          readings: {schluessel: kälgäč}}, {surface: سنکل, lexemes: [{lexeme: singil, base: true}, {lexeme: nom}], readings: {schluessel: siŋil}}, {surface: کولدی, lexemes: [{lexeme: kul, surface: کول,
+              base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: küldi}}]
+      reverse: اینی کلکاج سنکل کولدی
+  translations:
+    en: As soon as the younger brother came, the younger sister laughed.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf09.7
+  node: chg.cf09.as-soon-as
+  forms:
+    chg-Arab/standard:
+      text: "من اویغه کلکاج المه\u200cنی یودیم."
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: اویغه, lexemes: [{lexeme: oy, surface: اوی, base: true}, {lexeme: dat, surface: غه}],
+          readings: {schluessel: öygä}}, {surface: کلکاج, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: gac, surface: کاج}], readings: {schluessel: kälgäč}}, {surface: "المه\u200cنی", lexemes: [
+            {lexeme: alma, surface: "المه\u200c", base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: alma·ni}}, {surface: یودیم, lexemes: [{lexeme: yu, surface: یو, base: true}, {lexeme: past,
+              surface: دی}, {lexeme: pp1s, surface: م}], readings: {schluessel: yudim}}]
+      reverse: "من اویغه کلکاج المه\u200cنی یودیم"
+  translations:
+    en: As soon as I came home, I washed the apple.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf09.8
+  node: chg.cf09.as-soon-as
+  forms:
+    chg-Arab/standard:
+      text: من انی کورکالی کلدیم.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: انی, lexemes: [{lexeme: ul, surface: ا, base: true}, {lexeme: acc, surface: نی}],
+          readings: {schluessel: ani}}, {surface: کورکالی, lexemes: [{lexeme: kor, surface: کور, base: true}, {lexeme: gali, surface: کالی}], readings: {schluessel: körgäli}}, {surface: کلدیم, lexemes: [
+            {lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: pp1s, surface: م}], readings: {schluessel: käldim}}]
+      reverse: من انی کورکالی کلدیم
+  translations:
+    en: |-
+      I came to see him.
+      I came in order to see her.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf09.9
+  node: chg.cf09.as-soon-as
+  forms:
+    chg-Arab/standard:
+      text: اولار المه الغالی باردیلار.
+      tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}},
+        {surface: الغالی, lexemes: [{lexeme: al, surface: ال, base: true}, {lexeme: gali, surface: غالی}], readings: {schluessel: alǧali}}, {surface: باردیلار, lexemes: [{lexeme: bar.go, surface: بار, base: true},
+            {lexeme: past, surface: دی}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: bardilar}}]
+      reverse: اولار المه الغالی باردیلار
+  translations:
+    en: |-
+      They went to buy apples.
+      They went to get an apple.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf09.10
+  node: chg.cf09.as-soon-as
+  forms:
+    chg-Arab/standard:
+      text: بیز کولکالی کلمادوق.
+      tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: کولکالی, lexemes: [{lexeme: kul, surface: کول, base: true}, {lexeme: gali, surface: کالی}],
+          readings: {schluessel: külgäli}}, {surface: کلمادوق, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: neg, surface: ما}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {
+            schluessel: kälmäduq}}]
+      reverse: بیز کولکالی کلمادوق
+  translations:
+    en: |-
+      We did not come to laugh.
+      We didn't come here to laugh.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf09.11
+  node: chg.cf09.if
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    chg-Arab/standard:
+      text: "کلسانک، من اویده\u200cمن."
+      tokens: [{surface: کلسانک, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: cond, surface: سا}, {lexeme: pp2s, surface: نک}], readings: {schluessel: kelsäŋ}}, {surface: من, lexemes: [{lexeme: man,
+              base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: "اویده\u200cمن", lexemes: [{lexeme: oy, surface: اوی, base: true}, {lexeme: loc, surface: "ده\u200c"}, {lexeme: cop.1s, surface: من}],
+          readings: {schluessel: öydä·män}}]
+      reverse: "کلسانک من اویده\u200cمن"
+  translations:
+    en: |-
+      If you come, I am at home.
+      When you come, I'll be at home.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf09.12
+  node: chg.cf09.if
+  forms:
+    chg-Arab/standard:
+      text: اگر اینی کلسه، بیز کتامیز.
+      tokens: [{surface: اگر, lexeme: agar, readings: {schluessel: ägär}}, {surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: کلسه, lexemes: [{
+              lexeme: kal, surface: کل, base: true}, {lexeme: cond, surface: سه}, {lexeme: p3}], readings: {schluessel: kälsä}}, {surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {
+            schluessel: biz}}, {surface: کتامیز, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1p, surface: میز}], readings: {schluessel: kätämiz}}]
+      reverse: اگر اینی کلسه بیز کتامیز
+  translations:
+    en: |-
+      If the younger brother comes, we will leave.
+      If the younger brother comes, we leave.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf09.13
+  node: chg.cf09.if
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    chg-Arab/standard:
+      text: من کتسام، سن کولاسن.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: کتسام, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: cond, surface: سا},
+            {lexeme: pp1s, surface: م}], readings: {schluessel: kätsäm}}, {surface: سن, lexemes: [{lexeme: san, base: true}, {lexeme: nom}], readings: {schluessel: sän}}, {surface: کولاسن, lexemes: [{lexeme: kul,
+              surface: کول, base: true}, {lexeme: pres, surface: ا}, {lexeme: p2s, surface: سن}], readings: {schluessel: küläsän}}]
+      reverse: من کتسام سن کولاسن
+  translations:
+    en: |-
+      If I leave, you will laugh.
+      If I go away, you'll laugh.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf09.14
+  node: chg.cf09.if
+  forms:
+    chg-Arab/standard:
+      text: المه بار بولسه، من یییمن.
+      tokens: [{surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}, {surface: بولسه, lexemes: [
+            {lexeme: bol, surface: بول, base: true}, {lexeme: cond, surface: سه}, {lexeme: p3}], readings: {schluessel: bolsa}}, {surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {
+            schluessel: män}}, {surface: یییمن, lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: pres, surface: ی}, {lexeme: p1s, surface: من}], readings: {schluessel: yeymän}}]
+      reverse: المه بار بولسه من یییمن
+  translations:
+    en: |-
+      If there is an apple, I will eat it.
+      If there's an apple, I'll eat it.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf09.15
+  node: chg.cf09.if
+  forms:
+    chg-Arab/standard:
+      text: اول کلماسه، بیز هم کلمایمیز.
+      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: کلماسه, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: neg, surface: ما},
+            {lexeme: cond, surface: سه}, {lexeme: p3}], readings: {schluessel: kälmäsä}}, {surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: هم,
+          lexeme: ham, readings: {schluessel: häm}}, {surface: کلمایمیز, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: neg, surface: ما}, {lexeme: pres, surface: ی}, {lexeme: p1p, surface: میز}],
+          readings: {schluessel: kälmäymiz}}]
+      reverse: اول کلماسه بیز هم کلمایمیز
+  translations:
+    en: |-
+      If he does not come, we will not come either.
+      If she doesn't come, we won't come either.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf09.16
+  node: chg.cf09.because
+  forms:
+    chg-Arab/standard:
+      text: من کتتیم، چونکه اینی کلمادی.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: کتتیم, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: past, surface: تی},
+            {lexeme: pp1s, surface: م}], readings: {schluessel: kättim}}, {surface: چونکه, lexeme: chunke, readings: {schluessel: čūnke}}, {surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}],
+          readings: {schluessel: ini}}, {surface: کلمادی, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: neg, surface: ما}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: kälmädi}}]
+      reverse: من کتتیم چونکه اینی کلمادی
+  translations:
+    en: |-
+      I left, because the younger brother did not come.
+      I left because the younger brother didn't come.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf09.17
+  node: chg.cf09.because
+  forms:
+    chg-Arab/standard:
+      text: اگرچه المه یخشی ایردی، من ییمادیم.
+      tokens: [{surface: اگرچه, lexeme: agarcha, readings: {schluessel: ägärčä}}, {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: یخشی, lexeme: yakhshi,
+          readings: {schluessel: yaḫši}}, {surface: ایردی, lexemes: [{lexeme: er, surface: ایر, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: erdi}}, {surface: من, lexemes: [
+            {lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: ییمادیم, lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: neg, surface: ما}, {lexeme: past, surface: دی},
+            {lexeme: pp1s, surface: م}], readings: {schluessel: yemädim}}]
+      reverse: اگرچه المه یخشی ایردی من ییمادیم
+  translations:
+    en: |-
+      Although the apple was good, I did not eat it.
+      Although the apple was good, I didn't eat it.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf09.18
+  node: chg.cf09.because
+  forms:
+    chg-Arab/standard:
+      text: اینی کولدی، ولی سنکل کولمادی.
+      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: کولدی, lexemes: [{lexeme: kul, surface: کول, base: true}, {lexeme: past, surface: دی},
+            {lexeme: p3}], readings: {schluessel: küldi}}, {surface: ولی, lexeme: wali, readings: {schluessel: walī}}, {surface: سنکل, lexemes: [{lexeme: singil, base: true}, {lexeme: nom}], readings: {
+            schluessel: siŋil}}, {surface: کولمادی, lexemes: [{lexeme: kul, surface: کول, base: true}, {lexeme: neg, surface: ما}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: külmädi}}]
+      reverse: اینی کولدی ولی سنکل کولمادی
+  translations:
+    en: |-
+      The younger brother laughed, but the younger sister did not.
+      The younger brother laughed, but the younger sister didn't laugh.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf09.19
+  node: chg.cf09.because
+  forms:
+    chg-Arab/standard:
+      text: من کلامن، لیکن سنکل کلمایدور.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: کلامن, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: pres, surface: ا},
+            {lexeme: p1s, surface: من}], readings: {schluessel: kälämän}}, {surface: لیکن, lexeme: lekin, readings: {schluessel: lekin}}, {surface: سنکل, lexemes: [{lexeme: singil, base: true}, {lexeme: nom}],
+          readings: {schluessel: siŋil}}, {surface: کلمایدور, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: neg, surface: ما}, {lexeme: pres, surface: ی}, {lexeme: p3.dur, surface: دور}], readings: {
+            schluessel: kälmäydur}}]
+      reverse: من کلامن لیکن سنکل کلمایدور
+  translations:
+    en: |-
+      I am coming, but the younger sister is not coming.
+      I'll come, but the younger sister won't.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf09.20
+  node: chg.cf09.because
+  forms:
+    chg-Arab/standard:
+      text: "اول المه\u200cنی یودی تقی ییدی."
+      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: "المه\u200cنی", lexemes: [{lexeme: alma, surface: "المه\u200c", base: true}, {lexeme: acc,
+              surface: نی}], readings: {schluessel: alma·ni}}, {surface: یودی, lexemes: [{lexeme: yu, surface: یو, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: yudi}},
+        {surface: تقی, lexeme: taqi, readings: {schluessel: taqi}}, {surface: ییدی, lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: yedi}}]
+      reverse: "اول المه\u200cنی یودی تقی ییدی"
+  translations:
+    en: |-
+      He washed the apple and also ate it.
+      She washed the apple and ate it too.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft

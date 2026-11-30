@@ -1,0 +1,442 @@
+# chg's closed-first track (ADR 0162), vocabulary phase, unit 3: kings, sultans, scholars and names. Its story is the
+# main track's unit 4's (the Tadhkira: do you have a king?); the lessons' sentences were drafted by an LLM (status
+# draft) and await a reviewer.
+# Written by the track's generator (reference library: nabu/notes/chg/closed).
+id: cv03
+title:
+  en: Kings and scholars
+cefr: A1
+phase: vocabulary
+nodes:
+- id: chg.cv03.king
+  kind: lesson
+  introduces:
+  - lexeme:padishah
+  - lexeme:sultan
+- id: chg.cv03.scholar
+  kind: lesson
+  introduces:
+  - lexeme:alim
+- id: chg.cv03.name
+  kind: lesson
+  introduces:
+  - lexeme:at.name
+  - lexeme:abu
+  - lexeme:qubays
+- id: chg.cv03.story
+  kind: story
+sentences:
+- id: s.cv03.1
+  node: chg.cv03.king
+  forms:
+    chg-Arab/standard:
+      text: پادشاه.
+      tokens: [{surface: پادشاه, lexemes: [{lexeme: padishah, base: true}, {lexeme: nom}], readings: {schluessel: pādišāh}}]
+      reverse: پادشاه
+  translations:
+    en: |-
+      A king.
+      The king.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv03.2
+  node: chg.cv03.king
+  forms:
+    chg-Arab/standard:
+      text: بیزنینک پادشاهیمیز بار.
+      tokens: [{surface: بیزنینک, lexemes: [{lexeme: biz, surface: بیز, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: bizniŋ}}, {surface: پادشاهیمیز, lexemes: [{lexeme: padishah, surface: پادشاه,
+              base: true}, {lexeme: poss1p, surface: یمیز}, {lexeme: nom}], readings: {schluessel: pādišāhimiz}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
+      reverse: بیزنینک پادشاهیمیز بار
+  translations:
+    en: |-
+      We have a king.
+      There is our king.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv03.3
+  node: chg.cv03.king
+  forms:
+    chg-Arab/standard:
+      text: پادشاهینکیز بارمو؟
+      tokens: [{surface: پادشاهینکیز, lexemes: [{lexeme: padishah, surface: پادشاه, base: true}, {lexeme: poss2, surface: ینکیز}, {lexeme: nom}], readings: {schluessel: pādišāhiŋiz}}, {surface: بارمو, lexemes: [
+            {lexeme: bar, surface: بار, base: true}, {lexeme: q, surface: مو}], readings: {schluessel: barmu}}]
+      reverse: پادشاهینکیز بارمو
+  translations:
+    en: |-
+      Do you have a king?
+      Is there your king?
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv03.4
+  node: chg.cv03.king
+  forms:
+    chg-Arab/standard:
+      text: سلطان.
+      tokens: [{surface: سلطان, lexemes: [{lexeme: sultan, base: true}, {lexeme: nom}], readings: {schluessel: sulṭān}}]
+      reverse: سلطان
+  translations:
+    en: |-
+      A sultan.
+      The sultan.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv03.5
+  node: chg.cv03.king
+  forms:
+    chg-Arab/standard:
+      text: "پادشاه سلطان\u200cدور."
+      tokens: [{surface: پادشاه, lexemes: [{lexeme: padishah, base: true}, {lexeme: nom}], readings: {schluessel: pādišāh}}, {surface: "سلطان\u200cدور", lexemes: [{lexeme: sultan, surface: "سلطان\u200c", base: true},
+            {lexeme: nom}, {lexeme: dur, surface: دور}], readings: {schluessel: sulṭān·dur}}]
+      reverse: "پادشاه سلطان\u200cدور"
+  translations:
+    en: The king is a sultan.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv03.6
+  node: chg.cv03.scholar
+  forms:
+    chg-Arab/standard:
+      text: عالم.
+      tokens: [{surface: عالم, lexemes: [{lexeme: alim, base: true}, {lexeme: nom}], readings: {schluessel: ʿālim}}]
+      reverse: عالم
+  translations:
+    en: |-
+      A scholar.
+      A learned man.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv03.7
+  node: chg.cv03.scholar
+  forms:
+    chg-Arab/standard:
+      text: "بو قصبه\u200cده عالملار بار."
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: "قصبه\u200cده", lexemes: [{lexeme: qasaba, surface: "قصبه\u200c", base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: qaṣaba·da}},
+        {surface: عالملار, lexemes: [{lexeme: alim, surface: عالم, base: true}, {lexeme: pl, surface: لار}, {lexeme: nom}], readings: {schluessel: ʿālimlar}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
+      reverse: "بو قصبه\u200cده عالملار بار"
+  translations:
+    en: There are scholars in this town.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv03.8
+  node: chg.cv03.scholar
+  forms:
+    chg-Arab/standard:
+      text: عالملارینکیز هم بارمو؟
+      tokens: [{surface: عالملارینکیز, lexemes: [{lexeme: alim, surface: عالم, base: true}, {lexeme: pl, surface: لار}, {lexeme: poss2, surface: ینکیز}, {lexeme: nom}], readings: {schluessel: ʿālimlariŋiz}},
+        {surface: هم, lexeme: ham, readings: {schluessel: häm}}, {surface: بارمو, lexemes: [{lexeme: bar, surface: بار, base: true}, {lexeme: q, surface: مو}], readings: {schluessel: barmu}}]
+      reverse: عالملارینکیز هم بارمو
+  translations:
+    en: |-
+      Do you have scholars too?
+      Are there your scholars too?
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv03.9
+  node: chg.cv03.scholar
+  forms:
+    chg-Arab/standard:
+      text: عالم پادشاه بیله کلدی.
+      tokens: [{surface: عالم, lexemes: [{lexeme: alim, base: true}, {lexeme: nom}], readings: {schluessel: ʿālim}}, {surface: پادشاه, lexemes: [{lexeme: padishah, base: true}, {lexeme: nom}], readings: {
+            schluessel: pādišāh}}, {surface: بیله, lexeme: bila, readings: {schluessel: bilä}}, {surface: کلدی, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}],
+          readings: {schluessel: käldi}}]
+      reverse: عالم پادشاه بیله کلدی
+  translations:
+    en: The scholar came with the king.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv03.10
+  node: chg.cv03.scholar
+  forms:
+    chg-Arab/standard:
+      text: بیز عالم ایماسمیز.
+      tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: عالم, lexemes: [{lexeme: alim, base: true}, {lexeme: nom}], readings: {schluessel: ʿālim}},
+        {surface: ایماسمیز, lexemes: [{lexeme: emas, surface: ایماس, base: true}, {lexeme: cop.1p, surface: میز}], readings: {schluessel: emäsmiz}}]
+      reverse: بیز عالم ایماسمیز
+  translations:
+    en: |-
+      We are not scholars.
+      We aren't learned men.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv03.11
+  node: chg.cv03.name
+  forms:
+    chg-Arab/standard:
+      text: "آتی نمه\u200cدور؟"
+      tokens: [{surface: آتی, lexemes: [{lexeme: at.name, surface: آت, base: true}, {lexeme: poss3, surface: ی}, {lexeme: nom}], readings: {schluessel: ati}}, {surface: "نمه\u200cدور", lexemes: [{lexeme: nema,
+              surface: "نمه\u200c", base: true}, {lexeme: nom}, {lexeme: dur, surface: دور}], readings: {schluessel: nemä·dur}}]
+      reverse: "آتی نمه\u200cدور"
+  translations:
+    en: |-
+      What is his name?
+      What's her name?
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv03.12
+  node: chg.cv03.name
+  forms:
+    chg-Arab/standard:
+      text: آتینی بیلمایمن.
+      tokens: [{surface: آتینی, lexemes: [{lexeme: at.name, surface: آت, base: true}, {lexeme: poss3, surface: ی}, {lexeme: acc, surface: نی}], readings: {schluessel: atini}}, {surface: بیلمایمن, lexemes: [
+            {lexeme: bil, surface: بیل, base: true}, {lexeme: neg, surface: ما}, {lexeme: pres, surface: ی}, {lexeme: p1s, surface: من}], readings: {schluessel: bilmäymän}}]
+      reverse: آتینی بیلمایمن
+  translations:
+    en: |-
+      I do not know his name.
+      I don't know her name.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv03.13
+  node: chg.cv03.name
+  forms:
+    chg-Arab/standard:
+      text: انی ابو دییدورلار.
+      tokens: [{surface: انی, lexemes: [{lexeme: ul, surface: ا, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: ani}}, {surface: ابو, lexemes: [{lexeme: abu, base: true}, {lexeme: nom}],
+          readings: {schluessel: Abū}}, {surface: دییدورلار, lexemes: [{lexeme: de, surface: دی, base: true}, {lexeme: pres, surface: ی}, {lexeme: p3.dur, surface: دور}, {lexeme: p3pl, surface: لار}], readings: {
+            schluessel: deydurlar}}]
+      reverse: انی ابو دییدورلار
+  translations:
+    en: They call him Abu.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv03.14
+  node: chg.cv03.name
+  forms:
+    chg-Arab/standard:
+      text: سلطاننینک آتی قبیس ایردی.
+      tokens: [{surface: سلطاننینک, lexemes: [{lexeme: sultan, surface: سلطان, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: sulṭānniŋ}}, {surface: آتی, lexemes: [{lexeme: at.name,
+              surface: آت, base: true}, {lexeme: poss3, surface: ی}, {lexeme: nom}], readings: {schluessel: ati}}, {surface: قبیس, lexemes: [{lexeme: qubays, base: true}, {lexeme: nom}], readings: {schluessel: Qubays}},
+        {surface: ایردی, lexemes: [{lexeme: er, surface: ایر, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: erdi}}]
+      reverse: سلطاننینک آتی قبیس ایردی
+  translations:
+    en: The sultan's name was Qubays.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv03.15
+  node: chg.cv03.name
+  forms:
+    chg-Arab/standard:
+      text: بیز انی بیلماسمیز.
+      tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: انی, lexemes: [{lexeme: ul, surface: ا, base: true}, {lexeme: acc, surface: نی}],
+          readings: {schluessel: ani}}, {surface: بیلماسمیز, lexemes: [{lexeme: bil, surface: بیل, base: true}, {lexeme: aor-neg, surface: ماس}, {lexeme: p1p, surface: میز}], readings: {schluessel: bilmäsmiz}}]
+      reverse: بیز انی بیلماسمیز
+  translations:
+    en: |-
+      We do not know that.
+      We don't know it.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+stories:
+- id: chg.story.cv03
+  node: chg.cv03.story
+  title:
+    en: Do you have a king? (The Tadhkira of Jalāl ud-Dīn Katakī)
+  characters:
+  - id: jamal
+    name:
+      chg-Arab/standard: جمال الدین
+      chg-Latn/schluessel: Jamāl ud-Dīn
+  - id: man
+    name:
+      chg-Arab/standard: بیر کشی
+      chg-Latn/schluessel: bir kiši
+  steps:
+  - line:
+      speaker: jamal
+      forms:
+        chg-Arab/standard:
+          text: فادشاهینکزلار بارمو؟
+          tokens:
+          - surface: فادشاهینکزلار
+            lexemes:
+            - lexeme: padishah
+              surface: فادشاه
+              base: true
+            - lexeme: poss2pl
+              surface: ینکزلار
+            - lexeme: nom
+            readings:
+              schluessel: ṗādišāhiŋizlar
+          - surface: بارمو
+            lexemes:
+            - lexeme: bar
+              surface: بار
+              base: true
+            - lexeme: q
+              surface: مو
+            readings:
+              schluessel: barmu
+      translations:
+        en: “Do you have a king?
+  - line:
+      speaker: jamal
+      forms:
+        chg-Arab/standard:
+          text: عالمینکزلار هم بارمو؟
+          tokens:
+          - surface: عالمینکزلار
+            lexemes:
+            - lexeme: alim
+              surface: عالم
+              base: true
+            - lexeme: poss2pl
+              surface: ینکزلار
+            - lexeme: nom
+            readings:
+              schluessel: ʿālimiŋizlar
+          - surface: هم
+            lexeme: ham
+            readings:
+              schluessel: häm
+          - surface: بارمو
+            lexemes:
+            - lexeme: bar
+              surface: بار
+              base: true
+            - lexeme: q
+              surface: مو
+            readings:
+              schluessel: barmu
+      translations:
+        en: Do you have scholars too?”
+  - line:
+      speaker: man
+      forms:
+        chg-Arab/standard:
+          text: فادشاهمز بار.
+          tokens:
+          - surface: فادشاهمز
+            lexemes:
+            - lexeme: padishah
+              surface: فادشاه
+              base: true
+            - lexeme: poss1p
+              surface: مز
+            - lexeme: nom
+            readings:
+              schluessel: ṗādišāhimiz
+          - surface: بار
+            lexeme: bar
+            readings:
+              schluessel: bar
+      translations:
+        en: “We have a king.
+  - line:
+      speaker: man
+      forms:
+        chg-Arab/standard:
+          text: "اتی\u200cنی سلطان ابو قبیس… دیرلار."
+          tokens:
+          - surface: "اتی\u200cنی"
+            lexemes:
+            - lexeme: at.name
+              surface: ات
+              base: true
+            - lexeme: poss3
+              surface: "ی\u200c"
+            - lexeme: acc
+              surface: نی
+            readings:
+              schluessel: ati·ni
+          - surface: سلطان
+            lexemes:
+            - lexeme: sultan
+              base: true
+            - lexeme: nom
+            readings:
+              schluessel: sulṭān
+          - surface: ابو
+            lexemes:
+            - lexeme: abu
+              base: true
+            - lexeme: nom
+            readings:
+              schluessel: Abū
+          - surface: قبیس
+            lexemes:
+            - lexeme: qubays
+              base: true
+            - lexeme: nom
+            readings:
+              schluessel: Qubays
+          - surface: دیرلار
+            lexemes:
+            - lexeme: de
+              surface: دی
+              base: true
+            - lexeme: aor
+              surface: ر
+            - lexeme: p3
+            - lexeme: p3pl
+              surface: لار
+            readings:
+              schluessel: derlär
+      translations:
+        en: They call him Sultan Abu Qubays …
+  - choose:
+      prompt:
+        en: What is the king called?
+      options:
+      - en: Sultan Abu Qubays
+      - en: Tokhta
+      - en: Jamal ud-Din
+      answer: 0
+  - line:
+      speaker: man
+      ask: arrange
+      forms:
+        chg-Arab/standard:
+          text: پز انی پلماسمز.
+          tokens:
+          - surface: پز
+            lexemes:
+            - lexeme: biz
+              base: true
+            - lexeme: nom
+            readings:
+              schluessel: biz
+          - surface: انی
+            lexemes:
+            - lexeme: ul
+              surface: ا
+              base: true
+            - lexeme: acc
+              surface: نی
+            readings:
+              schluessel: ani
+          - surface: پلماسمز
+            lexemes:
+            - lexeme: bil
+              surface: پل
+              base: true
+            - lexeme: aor-neg
+              surface: ماس
+            - lexeme: p1p
+              surface: مز
+            readings:
+              schluessel: bilmäsmiz
+      translations:
+        en: We do not know that.”
+  - choose:
+      prompt:
+        en: What do the two travellers ask the man?
+      options:
+      - en: Whether his people have a king and scholars
+      - en: Where the market is
+      - en: What his name is
+      answer: 0

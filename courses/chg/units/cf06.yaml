@@ -1,0 +1,346 @@
+# chg's closed-first track (ADR 0162), unit 6: the postpositions bilä (with), učun (for, because of; nemä učun, why),
+# -din keyin and -din soŋra (after); -čä (in the manner of, in a language) and -daki (that is in) (Schluessel 7.7,
+# 11.10, 12.17, 12.22, 14.8, p. 51, 100, 116, 118, 158).
+# Written by the track's generator (reference library: nabu/notes/chg/closed); drafted by an LLM, every sentence REVIEW.
+id: cf06
+title:
+  en: With, for, after
+cefr: A1
+nodes:
+- id: chg.cf06.with
+  kind: lesson
+  introduces: []
+- id: chg.cf06.for
+  kind: lesson
+  introduces:
+  - lexeme:ucun
+- id: chg.cf06.after
+  kind: lesson
+  introduces:
+  - lexeme:keyin
+  - lexeme:songra
+- id: chg.cf06.in-the-manner
+  kind: lesson
+  introduces:
+  - lexeme:turk
+  - lexeme:ca
+  - lexeme:daki
+sentences:
+- id: s.cf06.1
+  node: chg.cf06.with
+  forms:
+    chg-Arab/standard:
+      text: اینی سنکل بیله کلادور.
+      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: سنکل, lexemes: [{lexeme: singil, base: true}, {lexeme: nom}], readings: {schluessel: siŋil}},
+        {surface: بیله, lexeme: bila, readings: {schluessel: bilä}}, {surface: کلادور, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: pres, surface: ا}, {lexeme: p3.dur, surface: دور}], readings: {
+            schluessel: kelädur}}]
+      reverse: اینی سنکل بیله کلادور
+  translations:
+    en: |-
+      The younger brother comes with the younger sister.
+      The younger brother is coming with the younger sister.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf06.2
+  node: chg.cf06.with
+  forms:
+    chg-Arab/standard:
+      text: من پچاق بیله اچامن.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: پچاق, lexemes: [{lexeme: pichaq, base: true}, {lexeme: nom}], readings: {schluessel: pičaq}},
+        {surface: بیله, lexeme: bila, readings: {schluessel: bilä}}, {surface: اچامن, lexemes: [{lexeme: ach, surface: اچ, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1s, surface: من}], readings: {
+            schluessel: ačamän}}]
+      reverse: من پچاق بیله اچامن
+  translations:
+    en: |-
+      I open it with a knife.
+      I'll open it with the knife.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf06.3
+  node: chg.cf06.with
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    chg-Arab/standard:
+      text: سن کیم بیله باراسن؟
+      tokens: [{surface: سن, lexemes: [{lexeme: san, base: true}, {lexeme: nom}], readings: {schluessel: sän}}, {surface: کیم, lexemes: [{lexeme: kim, base: true}, {lexeme: nom}], readings: {schluessel: kim}},
+        {surface: بیله, lexeme: bila, readings: {schluessel: bilä}}, {surface: باراسن, lexemes: [{lexeme: bar.go, surface: بار, base: true}, {lexeme: pres, surface: ا}, {lexeme: p2s, surface: سن}], readings: {
+            schluessel: barasän}}]
+      reverse: سن کیم بیله باراسن
+  translations:
+    en: |-
+      Who are you going with?
+      With whom are you going?
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf06.4
+  node: chg.cf06.with
+  forms:
+    chg-Arab/standard:
+      text: بیز اولار بیله کتامیز.
+      tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}},
+        {surface: بیله, lexeme: bila, readings: {schluessel: bilä}}, {surface: کتامیز, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1p, surface: میز}], readings: {
+            schluessel: kätämiz}}]
+      reverse: بیز اولار بیله کتامیز
+  translations:
+    en: |-
+      We leave with them.
+      We are leaving with them.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf06.5
+  node: chg.cf06.with
+  forms:
+    chg-Arab/standard:
+      text: "اول اینیسی بیله اویده\u200cدور."
+      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: اینیسی, lexemes: [{lexeme: ini, surface: اینی, base: true}, {lexeme: poss3, surface: سی},
+            {lexeme: nom}], readings: {schluessel: inisi}}, {surface: بیله, lexeme: bila, readings: {schluessel: bilä}}, {surface: "اویده\u200cدور", lexemes: [{lexeme: oy, surface: اوی, base: true}, {lexeme: loc,
+              surface: "ده\u200c"}, {lexeme: dur, surface: دور}], readings: {schluessel: öydä·dur}}]
+      reverse: "اول اینیسی بیله اویده\u200cدور"
+  translations:
+    en: |-
+      She is at home with her younger brother.
+      He is in the house with his younger brother.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf06.6
+  node: chg.cf06.for
+  forms:
+    chg-Arab/standard:
+      text: بو المه اینی اوچون.
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: اینی, lexemes: [{lexeme: ini,
+              base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: اوچون, lexeme: ucun, readings: {schluessel: učun}}]
+      reverse: بو المه اینی اوچون
+  translations:
+    en: |-
+      This apple is for the younger brother.
+      This apple: for the younger brother.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf06.7
+  node: chg.cf06.for
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    chg-Arab/standard:
+      text: من سن اوچون کلامن.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: سن, lexemes: [{lexeme: san, base: true}, {lexeme: nom}], readings: {schluessel: sän}},
+        {surface: اوچون, lexeme: ucun, readings: {schluessel: učun}}, {surface: کلامن, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1s, surface: من}], readings: {
+            schluessel: kälämän}}]
+      reverse: من سن اوچون کلامن
+  translations:
+    en: |-
+      I am coming for you.
+      I'll come for you.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf06.8
+  node: chg.cf06.for
+  forms:
+    chg-Arab/standard:
+      text: نمه اوچون کولاسیز؟
+      tokens: [{surface: نمه, lexemes: [{lexeme: nema, base: true}, {lexeme: nom}], readings: {schluessel: nemä}}, {surface: اوچون, lexeme: ucun, readings: {schluessel: učun}}, {surface: کولاسیز, lexemes: [
+            {lexeme: kul, surface: کول, base: true}, {lexeme: pres, surface: ا}, {lexeme: p2, surface: سیز}], readings: {schluessel: küläsiz}}]
+      reverse: نمه اوچون کولاسیز
+  translations:
+    en: |-
+      Why are you laughing?
+      Why do you laugh?
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf06.9
+  node: chg.cf06.for
+  forms:
+    chg-Arab/standard:
+      text: اول پچاق بیز اوچون ایماس.
+      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: پچاق, lexemes: [{lexeme: pichaq, base: true}, {lexeme: nom}], readings: {schluessel: pičaq}},
+        {surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: اوچون, lexeme: ucun, readings: {schluessel: učun}}, {surface: ایماس, lexeme: emas, readings: {
+            schluessel: emäs}}]
+      reverse: اول پچاق بیز اوچون ایماس
+  translations:
+    en: |-
+      That knife is not for us.
+      That knife isn't for us.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf06.10
+  node: chg.cf06.for
+  forms:
+    chg-Arab/standard:
+      text: سنکل اولار اوچون المه الادور.
+      tokens: [{surface: سنکل, lexemes: [{lexeme: singil, base: true}, {lexeme: nom}], readings: {schluessel: siŋil}}, {surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {
+            schluessel: ular}}, {surface: اوچون, lexeme: ucun, readings: {schluessel: učun}}, {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: الادور,
+          lexemes: [{lexeme: al, surface: ال, base: true}, {lexeme: pres, surface: ا}, {lexeme: p3.dur, surface: دور}], readings: {schluessel: aladur}}]
+      reverse: سنکل اولار اوچون المه الادور
+  translations:
+    en: |-
+      The younger sister buys apples for them.
+      The younger sister gets an apple for them.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf06.11
+  node: chg.cf06.after
+  forms:
+    chg-Arab/standard:
+      text: اویدین کیین.
+      tokens: [{surface: اویدین, lexemes: [{lexeme: oy, surface: اوی, base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: öydin}}, {surface: کیین, lexeme: keyin, readings: {schluessel: keyin}}]
+      reverse: اویدین کیین
+  translations:
+    en: |-
+      After the house.
+      After home.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf06.12
+  node: chg.cf06.after
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    chg-Arab/standard:
+      text: من سندین کیین کتامن.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: سندین, lexemes: [{lexeme: san, surface: سن, base: true}, {lexeme: abl, surface: دین}],
+          readings: {schluessel: sändin}}, {surface: کیین, lexeme: keyin, readings: {schluessel: keyin}}, {surface: کتامن, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: pres, surface: ا}, {
+              lexeme: p1s, surface: من}], readings: {schluessel: kätämän}}]
+      reverse: من سندین کیین کتامن
+  translations:
+    en: |-
+      I will leave after you.
+      I leave after you.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf06.13
+  node: chg.cf06.after
+  forms:
+    chg-Arab/standard:
+      text: اینی اولاردین سونکره کلادور.
+      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: اولاردین, lexemes: [{lexeme: ular, surface: اولار, base: true}, {lexeme: abl,
+              surface: دین}], readings: {schluessel: ulardin}}, {surface: سونکره, lexeme: songra, readings: {schluessel: soŋra}}, {surface: کلادور, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: pres,
+              surface: ا}, {lexeme: p3.dur, surface: دور}], readings: {schluessel: kelädur}}]
+      reverse: اینی اولاردین سونکره کلادور
+  translations:
+    en: |-
+      The younger brother comes after them.
+      The younger brother will come after them.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf06.14
+  node: chg.cf06.after
+  forms:
+    chg-Arab/standard:
+      text: "بیز المه\u200cدین سونکره کتامیز."
+      tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: "المه\u200cدین", lexemes: [{lexeme: alma, surface: "المه\u200c", base: true}, {lexeme: abl,
+              surface: دین}], readings: {schluessel: alma·din}}, {surface: سونکره, lexeme: songra, readings: {schluessel: soŋra}}, {surface: کتامیز, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: pres,
+              surface: ا}, {lexeme: p1p, surface: میز}], readings: {schluessel: kätämiz}}]
+      reverse: "بیز المه\u200cدین سونکره کتامیز"
+  translations:
+    en: |-
+      We leave after the apple.
+      After the apple we leave.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf06.15
+  node: chg.cf06.after
+  forms:
+    chg-Arab/standard:
+      text: سیز کیمدین کیین کلاسیز؟
+      tokens: [{surface: سیز, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}], readings: {schluessel: siz}}, {surface: کیمدین, lexemes: [{lexeme: kim, surface: کیم, base: true}, {lexeme: abl, surface: دین}],
+          readings: {schluessel: kimdin}}, {surface: کیین, lexeme: keyin, readings: {schluessel: keyin}}, {surface: کلاسیز, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: pres, surface: ا},
+            {lexeme: p2, surface: سیز}], readings: {schluessel: käläsiz}}]
+      reverse: سیز کیمدین کیین کلاسیز
+  translations:
+    en: |-
+      Who are you coming after?
+      After whom do you come?
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf06.16
+  node: chg.cf06.in-the-manner
+  forms:
+    chg-Arab/standard:
+      text: تورکچه.
+      tokens: [{surface: تورکچه, lexemes: [{lexeme: turk, surface: تورک, base: true}, {lexeme: ca, surface: چه}], readings: {schluessel: Türkčä}}]
+      reverse: تورکچه
+  translations:
+    en: |-
+      In Turki.
+      In the Turkic way.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf06.17
+  node: chg.cf06.in-the-manner
+  forms:
+    chg-Arab/standard:
+      text: من تورکچه کولامن.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: تورکچه, lexemes: [{lexeme: turk, surface: تورک, base: true}, {lexeme: ca, surface: چه}],
+          readings: {schluessel: Türkčä}}, {surface: کولامن, lexemes: [{lexeme: kul, surface: کول, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1s, surface: من}], readings: {schluessel: külämän}}]
+      reverse: من تورکچه کولامن
+  translations:
+    en: |-
+      I laugh in the Turkic way.
+      I laugh like a Turk.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf06.18
+  node: chg.cf06.in-the-manner
+  forms:
+    chg-Arab/standard:
+      text: اول منچه ایماس.
+      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: منچه, lexemes: [{lexeme: man, surface: من, base: true}, {lexeme: ca, surface: چه}],
+          readings: {schluessel: mänčä}}, {surface: ایماس, lexeme: emas, readings: {schluessel: emäs}}]
+      reverse: اول منچه ایماس
+  translations:
+    en: |-
+      He is not like me.
+      That is not my way.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf06.19
+  node: chg.cf06.in-the-manner
+  forms:
+    chg-Arab/standard:
+      text: "اویداقی پچاق یخشی\u200cدور."
+      tokens: [{surface: اویداقی, lexemes: [{lexeme: oy, surface: اوی, base: true}, {lexeme: daki, surface: داقی}, {lexeme: nom}], readings: {schluessel: öydäqi}}, {surface: پچاق, lexemes: [{lexeme: pichaq,
+              base: true}, {lexeme: nom}], readings: {schluessel: pičaq}}, {surface: "یخشی\u200cدور", lexemes: [{lexeme: yakhshi, surface: "یخشی\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: yaḫši·dur}}]
+      reverse: "اویداقی پچاق یخشی\u200cدور"
+  translations:
+    en: |-
+      The knife in the house is good.
+      The knife (that is) in the house is good.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf06.20
+  node: chg.cf06.in-the-manner
+  forms:
+    chg-Arab/standard:
+      text: "اویداقی المه\u200cلار قسقه\u200cدور."
+      tokens: [{surface: اویداقی, lexemes: [{lexeme: oy, surface: اوی, base: true}, {lexeme: daki, surface: داقی}, {lexeme: nom}], readings: {schluessel: öydäqi}}, {surface: "المه\u200cلار", lexemes: [{lexeme: alma,
+              surface: "المه\u200c", base: true}, {lexeme: pl, surface: لار}, {lexeme: nom}], readings: {schluessel: alma·lar}}, {surface: "قسقه\u200cدور", lexemes: [{lexeme: qisqa, surface: "قسقه\u200c", base: true},
+            {lexeme: dur, surface: دور}], readings: {schluessel: qisqa·dur}}]
+      reverse: "اویداقی المه\u200cلار قسقه\u200cدور"
+  translations:
+    en: The apples in the house are small.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft

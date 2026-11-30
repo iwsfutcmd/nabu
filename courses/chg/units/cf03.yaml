@@ -1,0 +1,420 @@
+# chg's closed-first track (ADR 0162), unit 3: the plural -lar/-lär and its harmony; the locative -da (in, at) and
+# "X-da Y bar" (X has Y); the six possessive suffixes and the genitive -niŋ (mäniŋ, säniŋ, aniŋ …); öz (self, own)
+# (Schluessel 3.2-3.4, 4.5, 6.1-6.2, 6.5, 10.13, p. 12-17, 24-25, 34-39, 85-86).
+# Written by the track's generator (reference library: nabu/notes/chg/closed); drafted by an LLM, every sentence REVIEW.
+id: cf03
+title:
+  en: Mine, yours, theirs
+cefr: A1
+nodes:
+- id: chg.cf03.plural
+  kind: lesson
+  introduces:
+  - lexeme:pl
+  - lexeme:koz
+- id: chg.cf03.have
+  kind: lesson
+  introduces: []
+- id: chg.cf03.my-your
+  kind: lesson
+  introduces:
+  - lexeme:poss1s
+  - lexeme:poss2s
+  - lexeme:poss2
+- id: chg.cf03.his-our
+  kind: lesson
+  introduces:
+  - lexeme:poss3
+  - lexeme:poss1p
+  - lexeme:qara
+  - lexeme:poss2pl
+  - lexeme:oz
+- id: chg.cf03.of
+  kind: lesson
+  introduces:
+  - lexeme:gen
+  - lexeme:bila
+sentences:
+- id: s.cf03.1
+  node: chg.cf03.plural
+  forms:
+    chg-Arab/standard:
+      text: "المه\u200cلار."
+      tokens: [{surface: "المه\u200cلار", lexemes: [{lexeme: alma, surface: "المه\u200c", base: true}, {lexeme: pl, surface: لار}, {lexeme: nom}], readings: {schluessel: alma·lar}}]
+      reverse: "المه\u200cلار"
+  translations:
+    en: |-
+      Apples.
+      The apples.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf03.2
+  node: chg.cf03.plural
+  forms:
+    chg-Arab/standard:
+      text: پچاقلار مونده.
+      tokens: [{surface: پچاقلار, lexemes: [{lexeme: pichaq, surface: پچاق, base: true}, {lexeme: pl, surface: لار}, {lexeme: nom}], readings: {schluessel: pičaqlar}}, {surface: مونده, lexemes: [{lexeme: bu,
+              surface: مون, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: munda}}]
+      reverse: پچاقلار مونده
+  translations:
+    en: |-
+      The knives are here.
+      The knives are over here.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf03.3
+  node: chg.cf03.plural
+  forms:
+    chg-Arab/standard:
+      text: کوز.
+      tokens: [{surface: کوز, lexemes: [{lexeme: koz, base: true}, {lexeme: nom}], readings: {schluessel: köz}}]
+      reverse: کوز
+  translations:
+    en: |-
+      An eye.
+      Eye.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf03.4
+  node: chg.cf03.plural
+  forms:
+    chg-Arab/standard:
+      text: کوزلار.
+      tokens: [{surface: کوزلار, lexemes: [{lexeme: koz, surface: کوز, base: true}, {lexeme: pl, surface: لار}, {lexeme: nom}], readings: {schluessel: közlär}}]
+      reverse: کوزلار
+  translations:
+    en: |-
+      Eyes.
+      The eyes.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf03.5
+  node: chg.cf03.plural
+  forms:
+    chg-Arab/standard:
+      text: اولار اینیلاردورلار.
+      tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: اینیلاردورلار, lexemes: [{lexeme: ini, surface: اینی, base: true}, {lexeme: pl,
+              surface: لار}, {lexeme: nom}, {lexeme: cop.3pl, surface: دورلار}], readings: {schluessel: inilärdurlar}}]
+      reverse: اولار اینیلاردورلار
+  translations:
+    en: |-
+      They are younger brothers.
+      They're younger brothers.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf03.6
+  node: chg.cf03.have
+  forms:
+    chg-Arab/standard:
+      text: منده المه بار.
+      tokens: [{surface: منده, lexemes: [{lexeme: man, surface: من, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: mändä}}, {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}],
+          readings: {schluessel: alma}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
+      reverse: منده المه بار
+  translations:
+    en: |-
+      I have an apple.
+      I've got an apple.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf03.7
+  node: chg.cf03.have
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    chg-Arab/standard:
+      text: سنده پچاق بارمو؟
+      tokens: [{surface: سنده, lexemes: [{lexeme: san, surface: سن, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: sändä}}, {surface: پچاق, lexemes: [{lexeme: pichaq, base: true}, {lexeme: nom}],
+          readings: {schluessel: pičaq}}, {surface: بارمو, lexemes: [{lexeme: bar, surface: بار, base: true}, {lexeme: q, surface: مو}], readings: {schluessel: barmu}}]
+      reverse: سنده پچاق بارمو
+  translations:
+    en: |-
+      Do you have a knife?
+      Have you got a knife?
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf03.8
+  node: chg.cf03.have
+  forms:
+    chg-Arab/standard:
+      text: "اینیده المه\u200cلار بار."
+      tokens: [{surface: اینیده, lexemes: [{lexeme: ini, surface: اینی, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: inidä}}, {surface: "المه\u200cلار", lexemes: [{lexeme: alma, surface: "المه\u200c",
+              base: true}, {lexeme: pl, surface: لار}, {lexeme: nom}], readings: {schluessel: alma·lar}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
+      reverse: "اینیده المه\u200cلار بار"
+  translations:
+    en: |-
+      The younger brother has apples.
+      The younger brother has some apples.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf03.9
+  node: chg.cf03.have
+  forms:
+    chg-Arab/standard:
+      text: بیزده پچاق یوق.
+      tokens: [{surface: بیزده, lexemes: [{lexeme: biz, surface: بیز, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: bizdä}}, {surface: پچاق, lexemes: [{lexeme: pichaq, base: true}, {
+              lexeme: nom}], readings: {schluessel: pičaq}}, {surface: یوق, lexeme: yoq, readings: {schluessel: yoq}}]
+      reverse: بیزده پچاق یوق
+  translations:
+    en: |-
+      We have no knife.
+      We don't have a knife.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf03.10
+  node: chg.cf03.have
+  forms:
+    chg-Arab/standard:
+      text: انده نمه بار؟
+      tokens: [{surface: انده, lexemes: [{lexeme: ul, surface: ان, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: anda}}, {surface: نمه, lexemes: [{lexeme: nema, base: true}, {lexeme: nom}],
+          readings: {schluessel: nemä}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
+      reverse: انده نمه بار
+  translations:
+    en: |-
+      What does he have?
+      What does she have?
+      What has he got?
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf03.11
+  node: chg.cf03.my-your
+  forms:
+    chg-Arab/standard:
+      text: اینیم.
+      tokens: [{surface: اینیم, lexemes: [{lexeme: ini, surface: اینی, base: true}, {lexeme: poss1s, surface: م}, {lexeme: nom}], readings: {schluessel: inim}}]
+      reverse: اینیم
+  translations:
+    en: My younger brother.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf03.12
+  node: chg.cf03.my-your
+  forms:
+    chg-Arab/standard:
+      text: "بو اینیم\u200cدور."
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: "اینیم\u200cدور", lexemes: [{lexeme: ini, surface: اینی, base: true}, {lexeme: poss1s, surface: "م\u200c"}, {lexeme: nom}, {lexeme: dur,
+              surface: دور}], readings: {schluessel: inim·dur}}]
+      reverse: "بو اینیم\u200cدور"
+  translations:
+    en: |-
+      This is my younger brother.
+      This is my brother.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf03.13
+  node: chg.cf03.my-your
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    chg-Arab/standard:
+      text: سنکلینک قایده؟
+      tokens: [{surface: سنکلینک, lexemes: [{lexeme: singil, surface: سنکل, base: true}, {lexeme: poss2s, surface: ینک}, {lexeme: nom}], readings: {schluessel: siŋiliŋ}}, {surface: قایده, lexeme: qayda,
+          readings: {schluessel: qayda}}]
+      reverse: سنکلینک قایده
+  translations:
+    en: |-
+      Where is your younger sister?
+      Where's your younger sister?
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf03.14
+  node: chg.cf03.my-your
+  forms:
+    chg-Arab/standard:
+      text: پچاقینکیز مونده.
+      tokens: [{surface: پچاقینکیز, lexemes: [{lexeme: pichaq, surface: پچاق, base: true}, {lexeme: poss2, surface: ینکیز}, {lexeme: nom}], readings: {schluessel: pičaqiŋiz}}, {surface: مونده, lexemes: [
+            {lexeme: bu, surface: مون, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: munda}}]
+      reverse: پچاقینکیز مونده
+  translations:
+    en: |-
+      Your knife is here.
+      Your knife's here.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf03.15
+  node: chg.cf03.my-your
+  forms:
+    chg-Arab/standard:
+      text: کوزلاریم قسقه ایماس.
+      tokens: [{surface: کوزلاریم, lexemes: [{lexeme: koz, surface: کوز, base: true}, {lexeme: pl, surface: لار}, {lexeme: poss1s, surface: یم}, {lexeme: nom}], readings: {schluessel: közlärim}}, {surface: قسقه,
+          lexeme: qisqa, readings: {schluessel: qisqa}}, {surface: ایماس, lexeme: emas, readings: {schluessel: emäs}}]
+      reverse: کوزلاریم قسقه ایماس
+  translations:
+    en: |-
+      My eyes are not small.
+      My eyes aren't small.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf03.16
+  node: chg.cf03.his-our
+  forms:
+    chg-Arab/standard:
+      text: "المه\u200cسی یخشی\u200cدور."
+      tokens: [{surface: "المه\u200cسی", lexemes: [{lexeme: alma, surface: "المه\u200c", base: true}, {lexeme: poss3, surface: سی}, {lexeme: nom}], readings: {schluessel: alma·si}}, {surface: "یخشی\u200cدور", lexemes: [
+            {lexeme: yakhshi, surface: "یخشی\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: yaḫši·dur}}]
+      reverse: "المه\u200cسی یخشی\u200cدور"
+  translations:
+    en: |-
+      His apple is good.
+      Her apple is good.
+      Its apple is good.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf03.17
+  node: chg.cf03.his-our
+  forms:
+    chg-Arab/standard:
+      text: "پچاقیمیز انده\u200cدور."
+      tokens: [{surface: پچاقیمیز, lexemes: [{lexeme: pichaq, surface: پچاق, base: true}, {lexeme: poss1p, surface: یمیز}, {lexeme: nom}], readings: {schluessel: pičaqimiz}}, {surface: "انده\u200cدور", lexemes: [
+            {lexeme: ul, surface: ان, base: true}, {lexeme: loc, surface: "ده\u200c"}, {lexeme: dur, surface: دور}], readings: {schluessel: anda·dur}}]
+      reverse: "پچاقیمیز انده\u200cدور"
+  translations:
+    en: |-
+      Our knife is there.
+      Our knife's there.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf03.18
+  node: chg.cf03.his-our
+  forms:
+    chg-Arab/standard:
+      text: "کوزی قرا\u200cدور."
+      tokens: [{surface: کوزی, lexemes: [{lexeme: koz, surface: کوز, base: true}, {lexeme: poss3, surface: ی}, {lexeme: nom}], readings: {schluessel: közi}}, {surface: "قرا\u200cدور", lexemes: [{lexeme: qara,
+              surface: "قرا\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: qara·dur}}]
+      reverse: "کوزی قرا\u200cدور"
+  translations:
+    en: |-
+      His eye is black.
+      Her eyes are dark.
+      His eyes are black.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf03.19
+  node: chg.cf03.his-our
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    chg-Arab/standard:
+      text: اینینکیزلار قایده؟
+      tokens: [{surface: اینینکیزلار, lexemes: [{lexeme: ini, surface: اینی, base: true}, {lexeme: poss2pl, surface: نکیزلار}, {lexeme: nom}], readings: {schluessel: iniŋizlär}}, {surface: قایده, lexeme: qayda,
+          readings: {schluessel: qayda}}]
+      reverse: اینینکیزلار قایده
+  translations:
+    en: |-
+      Where is your younger brother?
+      Where's your younger brother?
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf03.20
+  node: chg.cf03.his-our
+  forms:
+    chg-Arab/standard:
+      text: من اوزوم مونده.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: اوزوم, lexemes: [{lexeme: oz, surface: اوز, base: true}, {lexeme: poss1s, surface: وم},
+            {lexeme: nom}], readings: {schluessel: özüm}}, {surface: مونده, lexemes: [{lexeme: bu, surface: مون, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: munda}}]
+      reverse: من اوزوم مونده
+  translations:
+    en: |-
+      I myself am here.
+      I am here myself.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf03.21
+  node: chg.cf03.of
+  forms:
+    chg-Arab/standard:
+      text: منینک اینیم.
+      tokens: [{surface: منینک, lexemes: [{lexeme: man, surface: من, base: true}, {lexeme: gen, surface: ینک}], readings: {schluessel: mäniŋ}}, {surface: اینیم, lexemes: [{lexeme: ini, surface: اینی, base: true},
+            {lexeme: poss1s, surface: م}, {lexeme: nom}], readings: {schluessel: inim}}]
+      reverse: منینک اینیم
+  translations:
+    en: |-
+      My younger brother.
+      My own younger brother.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf03.22
+  node: chg.cf03.of
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    chg-Arab/standard:
+      text: بو سنینک پچاقینکمو؟
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: سنینک, lexemes: [{lexeme: san, surface: سن, base: true}, {lexeme: gen, surface: ینک}], readings: {schluessel: säniŋ}}, {surface: پچاقینکمو,
+          lexemes: [{lexeme: pichaq, surface: پچاق, base: true}, {lexeme: poss2s, surface: ینک}, {lexeme: nom}, {lexeme: q, surface: مو}], readings: {schluessel: pičaqiŋmu}}]
+      reverse: بو سنینک پچاقینکمو
+  translations:
+    en: Is this your knife?
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf03.23
+  node: chg.cf03.of
+  forms:
+    chg-Arab/standard:
+      text: "اینینینک المه\u200cسی بار."
+      tokens: [{surface: اینینینک, lexemes: [{lexeme: ini, surface: اینی, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: ininiŋ}}, {surface: "المه\u200cسی", lexemes: [{lexeme: alma, surface: "المه\u200c",
+              base: true}, {lexeme: poss3, surface: سی}, {lexeme: nom}], readings: {schluessel: alma·si}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
+      reverse: "اینینینک المه\u200cسی بار"
+  translations:
+    en: |-
+      The younger brother's apple is there.
+      The younger brother has an apple.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf03.24
+  node: chg.cf03.of
+  forms:
+    chg-Arab/standard:
+      text: "انینک کوزلاری قرا\u200cدور."
+      tokens: [{surface: انینک, lexemes: [{lexeme: ul, surface: ا, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: aniŋ}}, {surface: کوزلاری, lexemes: [{lexeme: koz, surface: کوز, base: true},
+            {lexeme: pl, surface: لار}, {lexeme: poss3, surface: ی}, {lexeme: nom}], readings: {schluessel: közläri}}, {surface: "قرا\u200cدور", lexemes: [{lexeme: qara, surface: "قرا\u200c", base: true}, {lexeme: dur,
+              surface: دور}], readings: {schluessel: qara·dur}}]
+      reverse: "انینک کوزلاری قرا\u200cدور"
+  translations:
+    en: |-
+      His eyes are black.
+      Her eyes are dark.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf03.25
+  node: chg.cf03.of
+  forms:
+    chg-Arab/standard:
+      text: بیزنینک سنکلیمیز اولارنینک اینیسی بیله.
+      tokens: [{surface: بیزنینک, lexemes: [{lexeme: biz, surface: بیز, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: bizniŋ}}, {surface: سنکلیمیز, lexemes: [{lexeme: singil, surface: سنکل,
+              base: true}, {lexeme: poss1p, surface: یمیز}, {lexeme: nom}], readings: {schluessel: siŋilimiz}}, {surface: اولارنینک, lexemes: [{lexeme: ular, surface: اولار, base: true}, {lexeme: gen, surface: نینک}],
+          readings: {schluessel: ularniŋ}}, {surface: اینیسی, lexemes: [{lexeme: ini, surface: اینی, base: true}, {lexeme: poss3, surface: سی}, {lexeme: nom}], readings: {schluessel: inisi}}, {surface: بیله,
+          lexeme: bila, readings: {schluessel: bilä}}]
+      reverse: بیزنینک سنکلیمیز اولارنینک اینیسی بیله
+  translations:
+    en: Our younger sister is with their younger brother.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft

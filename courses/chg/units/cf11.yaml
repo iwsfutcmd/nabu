@@ -1,0 +1,610 @@
+# chg's closed-first track (ADR 0162), unit 11: the numbers bir to toqsan, yüz and miŋ (a noun after them stays
+# singular), the ordinals ikkinči, törtünči, bäšinči; här, hämmä, barčä, tamām, heč, näččä, čand, biräw (every, all,
+# no, some, someone); köp, tola, besyār, munčä, andaq (much, very, so); the comparative -raq with -din (than); daǧi,
+# häm, yänä (also, again); qaysi, qandaǧ, qančä (which, what kind, how much) (Schluessel ch. 12, appendix A,
+# p. 108-123, 175-176).
+# Written by the track's generator (reference library: nabu/notes/chg/closed); drafted by an LLM, every sentence REVIEW.
+id: cf11
+title:
+  en: One, two, all, more
+cefr: A1
+nodes:
+- id: chg.cf11.one-to-ten
+  kind: lesson
+  introduces:
+  - lexeme:ikki
+  - lexeme:uch
+  - lexeme:tort
+  - lexeme:bash
+  - lexeme:alta
+  - lexeme:yatti
+  - lexeme:sakkiz
+  - lexeme:toqquz
+  - lexeme:on
+- id: chg.cf11.tens
+  kind: lesson
+  introduces:
+  - lexeme:yigirma
+  - lexeme:ottuz
+  - lexeme:qirq
+  - lexeme:allik
+  - lexeme:yatmish
+  - lexeme:saksan
+  - lexeme:toqsan
+  - lexeme:yuz
+  - lexeme:ming
+- id: chg.cf11.second
+  kind: lesson
+  introduces:
+  - lexeme:ikkinchi
+  - lexeme:tortunchi
+  - lexeme:bashinchi
+  - lexeme:qaysi
+  - lexeme:qancha
+- id: chg.cf11.all-every
+  kind: lesson
+  introduces:
+  - lexeme:hamma
+  - lexeme:barcha
+  - lexeme:hech
+  - lexeme:nachcha
+  - lexeme:biraw
+- id: chg.cf11.more
+  kind: lesson
+  introduces:
+  - lexeme:kop
+  - lexeme:tola
+  - lexeme:cmp
+  - lexeme:yana
+  - lexeme:daghi
+  - lexeme:besyar
+  - lexeme:andaq
+- id: chg.cf11.how-many
+  kind: lesson
+  introduces:
+  - lexeme:chand
+  - lexeme:munca
+  - lexeme:qandagh
+  - lexeme:tamam
+  - lexeme:ikkawlan
+  - lexeme:shubu
+  - lexeme:tarikh
+  - lexeme:ezafe
+sentences:
+- id: s.cf11.1
+  node: chg.cf11.one-to-ten
+  forms:
+    chg-Arab/standard:
+      text: بیر المه.
+      tokens: [{surface: بیر, lexeme: bir, readings: {schluessel: bir}}, {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}]
+      reverse: بیر المه
+  translations:
+    en: |-
+      One apple.
+      An apple.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.2
+  node: chg.cf11.one-to-ten
+  forms:
+    chg-Arab/standard:
+      text: ایکی پچاق و اوچ المه.
+      tokens: [{surface: ایکی, lexeme: ikki, readings: {schluessel: ikki}}, {surface: پچاق, lexemes: [{lexeme: pichaq, base: true}, {lexeme: nom}], readings: {schluessel: pičaq}}, {surface: و, lexeme: wa,
+          readings: {schluessel: wä}}, {surface: اوچ, lexeme: uch, readings: {schluessel: üč}}, {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}]
+      reverse: ایکی پچاق و اوچ المه
+  translations:
+    en: Two knives and three apples.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.3
+  node: chg.cf11.one-to-ten
+  forms:
+    chg-Arab/standard:
+      text: منده تورت المه بار.
+      tokens: [{surface: منده, lexemes: [{lexeme: man, surface: من, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: mändä}}, {surface: تورت, lexeme: tort, readings: {schluessel: tört}},
+        {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
+      reverse: منده تورت المه بار
+  translations:
+    en: |-
+      I have four apples.
+      I've got four apples.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.4
+  node: chg.cf11.one-to-ten
+  forms:
+    chg-Arab/standard:
+      text: اینی بش المه ییدی.
+      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: بش, lexeme: bash, readings: {schluessel: bäš}}, {surface: المه, lexemes: [{lexeme: alma,
+              base: true}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: ییدی, lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: yedi}}]
+      reverse: اینی بش المه ییدی
+  translations:
+    en: The younger brother ate five apples.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.5
+  node: chg.cf11.one-to-ten
+  forms:
+    chg-Arab/standard:
+      text: الته و یتی.
+      tokens: [{surface: الته, lexeme: alta, readings: {schluessel: altä}}, {surface: و, lexeme: wa, readings: {schluessel: wä}}, {surface: یتی, lexeme: yatti, readings: {schluessel: yätti}}]
+      reverse: الته و یتی
+  translations:
+    en: Six and seven.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.6
+  node: chg.cf11.one-to-ten
+  forms:
+    chg-Arab/standard:
+      text: سکز و توقوز.
+      tokens: [{surface: سکز, lexeme: sakkiz, readings: {schluessel: säkkiz}}, {surface: و, lexeme: wa, readings: {schluessel: wä}}, {surface: توقوز, lexeme: toqquz, readings: {schluessel: toqquz}}]
+      reverse: سکز و توقوز
+  translations:
+    en: Eight and nine.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.7
+  node: chg.cf11.one-to-ten
+  forms:
+    chg-Arab/standard:
+      text: اون المه.
+      tokens: [{surface: اون, lexeme: 'on', readings: {schluessel: 'on'}}, {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}]
+      reverse: اون المه
+  translations:
+    en: Ten apples.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.8
+  node: chg.cf11.tens
+  forms:
+    chg-Arab/standard:
+      text: ییکرمه پچاق.
+      tokens: [{surface: ییکرمه, lexeme: yigirma, readings: {schluessel: yigirmä}}, {surface: پچاق, lexemes: [{lexeme: pichaq, base: true}, {lexeme: nom}], readings: {schluessel: pičaq}}]
+      reverse: ییکرمه پچاق
+  translations:
+    en: Twenty knives.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.9
+  node: chg.cf11.tens
+  forms:
+    chg-Arab/standard:
+      text: اوتوز و قیرق.
+      tokens: [{surface: اوتوز, lexeme: ottuz, readings: {schluessel: ottuz}}, {surface: و, lexeme: wa, readings: {schluessel: wä}}, {surface: قیرق, lexeme: qirq, readings: {schluessel: qirq}}]
+      reverse: اوتوز و قیرق
+  translations:
+    en: Thirty and forty.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.10
+  node: chg.cf11.tens
+  forms:
+    chg-Arab/standard:
+      text: الیک المه بار.
+      tokens: [{surface: الیک, lexeme: allik, readings: {schluessel: ällik}}, {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: بار, lexeme: bar,
+          readings: {schluessel: bar}}]
+      reverse: الیک المه بار
+  translations:
+    en: There are fifty apples.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.11
+  node: chg.cf11.tens
+  forms:
+    chg-Arab/standard:
+      text: یتمش و سکسان.
+      tokens: [{surface: یتمش, lexeme: yatmish, readings: {schluessel: yätmiš}}, {surface: و, lexeme: wa, readings: {schluessel: wä}}, {surface: سکسان, lexeme: saksan, readings: {schluessel: säksän}}]
+      reverse: یتمش و سکسان
+  translations:
+    en: Seventy and eighty.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.12
+  node: chg.cf11.tens
+  forms:
+    chg-Arab/standard:
+      text: توقسان و یوز.
+      tokens: [{surface: توقسان, lexeme: toqsan, readings: {schluessel: toqsan}}, {surface: و, lexeme: wa, readings: {schluessel: wä}}, {surface: یوز, lexeme: yuz, readings: {schluessel: yüz}}]
+      reverse: توقسان و یوز
+  translations:
+    en: |-
+      Ninety and a hundred.
+      Ninety and one hundred.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.13
+  node: chg.cf11.tens
+  forms:
+    chg-Arab/standard:
+      text: مینک المه.
+      tokens: [{surface: مینک, lexeme: ming, readings: {schluessel: miŋ}}, {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}]
+      reverse: مینک المه
+  translations:
+    en: |-
+      A thousand apples.
+      One thousand apples.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.14
+  node: chg.cf11.second
+  forms:
+    chg-Arab/standard:
+      text: ایکینچی المه.
+      tokens: [{surface: ایکینچی, lexeme: ikkinchi, readings: {schluessel: ikkinči}}, {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}]
+      reverse: ایکینچی المه
+  translations:
+    en: The second apple.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.15
+  node: chg.cf11.second
+  forms:
+    chg-Arab/standard:
+      text: "بو تورتونچی پچاق\u200cدور."
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: تورتونچی, lexeme: tortunchi, readings: {schluessel: törtünči}}, {surface: "پچاق\u200cدور", lexemes: [{lexeme: pichaq, surface: "پچاق\u200c",
+              base: true}, {lexeme: nom}, {lexeme: dur, surface: دور}], readings: {schluessel: pičaq·dur}}]
+      reverse: "بو تورتونچی پچاق\u200cدور"
+  translations:
+    en: This is the fourth knife.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.16
+  node: chg.cf11.second
+  forms:
+    chg-Arab/standard:
+      text: بیشینچی اینی کلدی.
+      tokens: [{surface: بیشینچی, lexeme: bashinchi, readings: {schluessel: bäšinči}}, {surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: کلدی,
+          lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}]
+      reverse: بیشینچی اینی کلدی
+  translations:
+    en: The fifth younger brother came.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.17
+  node: chg.cf11.second
+  forms:
+    chg-Arab/standard:
+      text: قایسی المه؟
+      tokens: [{surface: قایسی, lexeme: qaysi, readings: {schluessel: qaysi}}, {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}]
+      reverse: قایسی المه
+  translations:
+    en: Which apple?
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.18
+  node: chg.cf11.second
+  forms:
+    chg-Arab/standard:
+      text: قانچه المه ایستایسیز؟
+      tokens: [{surface: قانچه, lexeme: qancha, readings: {schluessel: qančä}}, {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: ایستایسیز,
+          lexemes: [{lexeme: ista, surface: ایستا, base: true}, {lexeme: pres, surface: ی}, {lexeme: p2, surface: سیز}], readings: {schluessel: istäysiz}}]
+      reverse: قانچه المه ایستایسیز
+  translations:
+    en: |-
+      How many apples do you want?
+      How much apple do you want?
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.19
+  node: chg.cf11.all-every
+  forms:
+    chg-Arab/standard:
+      text: هر اینی کلدی.
+      tokens: [{surface: هر, lexeme: har, readings: {schluessel: här}}, {surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: کلدی, lexemes: [{lexeme: kal,
+              surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}]
+      reverse: هر اینی کلدی
+  translations:
+    en: |-
+      Every younger brother came.
+      Each younger brother came.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.20
+  node: chg.cf11.all-every
+  forms:
+    chg-Arab/standard:
+      text: "همه المه\u200cلارنی ییدیم."
+      tokens: [{surface: همه, lexeme: hamma, readings: {schluessel: hämmä}}, {surface: "المه\u200cلارنی", lexemes: [{lexeme: alma, surface: "المه\u200c", base: true}, {lexeme: pl, surface: لار}, {lexeme: acc, surface: نی}],
+          readings: {schluessel: alma·larni}}, {surface: ییدیم, lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: past, surface: دی}, {lexeme: pp1s, surface: م}], readings: {schluessel: yedim}}]
+      reverse: "همه المه\u200cلارنی ییدیم"
+  translations:
+    en: I ate all the apples.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.21
+  node: chg.cf11.all-every
+  forms:
+    chg-Arab/standard:
+      text: بارچه کلدی.
+      tokens: [{surface: بارچه, lexeme: barcha, readings: {schluessel: barčä}}, {surface: کلدی, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {
+            schluessel: käldi}}]
+      reverse: بارچه کلدی
+  translations:
+    en: |-
+      Everyone came.
+      All came.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.22
+  node: chg.cf11.all-every
+  forms:
+    chg-Arab/standard:
+      text: هیچ المه یوق.
+      tokens: [{surface: هیچ, lexeme: hech, readings: {schluessel: heč}}, {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: یوق, lexeme: yoq,
+          readings: {schluessel: yoq}}]
+      reverse: هیچ المه یوق
+  translations:
+    en: |-
+      There is no apple at all.
+      There are no apples at all.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.23
+  node: chg.cf11.all-every
+  forms:
+    chg-Arab/standard:
+      text: نچه المه بار.
+      tokens: [{surface: نچه, lexeme: nachcha, readings: {schluessel: näččä}}, {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: بار, lexeme: bar,
+          readings: {schluessel: bar}}]
+      reverse: نچه المه بار
+  translations:
+    en: |-
+      There are some apples.
+      There are several apples.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.24
+  node: chg.cf11.all-every
+  forms:
+    chg-Arab/standard:
+      text: براو کلدی.
+      tokens: [{surface: براو, lexemes: [{lexeme: biraw, base: true}, {lexeme: nom}], readings: {schluessel: biräw}}, {surface: کلدی, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی},
+            {lexeme: p3}], readings: {schluessel: käldi}}]
+      reverse: براو کلدی
+  translations:
+    en: Someone came.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.25
+  node: chg.cf11.more
+  forms:
+    chg-Arab/standard:
+      text: منده المه کوب.
+      tokens: [{surface: منده, lexemes: [{lexeme: man, surface: من, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: mändä}}, {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}],
+          readings: {schluessel: alma}}, {surface: کوب, lexeme: kop, readings: {schluessel: köp}}]
+      reverse: منده المه کوب
+  translations:
+    en: |-
+      I have many apples.
+      I have a lot of apples.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.26
+  node: chg.cf11.more
+  forms:
+    chg-Arab/standard:
+      text: "بو المه تولا یخشی\u200cدور."
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: تولا, lexeme: tola, readings: {
+            schluessel: tola}}, {surface: "یخشی\u200cدور", lexemes: [{lexeme: yakhshi, surface: "یخشی\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: yaḫši·dur}}]
+      reverse: "بو المه تولا یخشی\u200cدور"
+  translations:
+    en: This apple is very good.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.27
+  node: chg.cf11.more
+  forms:
+    chg-Arab/standard:
+      text: بو پچاق اندین یخشیراق.
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: پچاق, lexemes: [{lexeme: pichaq, base: true}, {lexeme: nom}], readings: {schluessel: pičaq}}, {surface: اندین, lexemes: [
+            {lexeme: ul, surface: ان, base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: andin}}, {surface: یخشیراق, lexemes: [{lexeme: yakhshi, surface: یخشی, base: true}, {lexeme: cmp,
+              surface: راق}], readings: {schluessel: yaḫširaq}}]
+      reverse: بو پچاق اندین یخشیراق
+  translations:
+    en: |-
+      This knife is better than that one.
+      This knife is better than that.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.28
+  node: chg.cf11.more
+  forms:
+    chg-Arab/standard:
+      text: "اینی سنکلدین قسقه\u200cراق."
+      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: سنکلدین, lexemes: [{lexeme: singil, surface: سنکل, base: true}, {lexeme: abl,
+              surface: دین}], readings: {schluessel: siŋildin}}, {surface: "قسقه\u200cراق", lexemes: [{lexeme: qisqa, surface: "قسقه\u200c", base: true}, {lexeme: cmp, surface: راق}], readings: {schluessel: qisqa·raq}}]
+      reverse: "اینی سنکلدین قسقه\u200cراق"
+  translations:
+    en: The younger brother is shorter than the younger sister.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.29
+  node: chg.cf11.more
+  forms:
+    chg-Arab/standard:
+      text: من ینه کلامن.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: ینه, lexeme: yana, readings: {schluessel: yänä}}, {surface: کلامن, lexemes: [{lexeme: kal,
+              surface: کل, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1s, surface: من}], readings: {schluessel: kälämän}}]
+      reverse: من ینه کلامن
+  translations:
+    en: |-
+      I will come again.
+      I'm coming again.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.30
+  node: chg.cf11.more
+  forms:
+    chg-Arab/standard:
+      text: اول داغی کولدی.
+      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: داغی, lexeme: daghi, readings: {schluessel: daǧi}}, {surface: کولدی, lexemes: [{
+              lexeme: kul, surface: کول, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: küldi}}]
+      reverse: اول داغی کولدی
+  translations:
+    en: |-
+      He laughed too.
+      She also laughed.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.31
+  node: chg.cf11.more
+  forms:
+    chg-Arab/standard:
+      text: "بسیار یخشی\u200cدور."
+      tokens: [{surface: بسیار, lexeme: besyar, readings: {schluessel: besyār}}, {surface: "یخشی\u200cدور", lexemes: [{lexeme: yakhshi, surface: "یخشی\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {
+            schluessel: yaḫši·dur}}]
+      reverse: "بسیار یخشی\u200cدور"
+  translations:
+    en: |-
+      It is very good.
+      It's very good.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.32
+  node: chg.cf11.more
+  forms:
+    chg-Arab/standard:
+      text: انداق کلدی.
+      tokens: [{surface: انداق, lexeme: andaq, readings: {schluessel: andaq}}, {surface: کلدی, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}]
+      reverse: انداق کلدی
+  translations:
+    en: |-
+      He came like that.
+      She came so.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.33
+  node: chg.cf11.how-many
+  forms:
+    chg-Arab/standard:
+      text: چند المه بار؟
+      tokens: [{surface: چند, lexeme: chand, readings: {schluessel: čand}}, {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: بار, lexeme: bar,
+          readings: {schluessel: bar}}]
+      reverse: چند المه بار
+  translations:
+    en: How many apples are there?
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.34
+  node: chg.cf11.how-many
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    chg-Arab/standard:
+      text: "مونچه المه\u200cنی ییدینکمو؟"
+      tokens: [{surface: مونچه, lexeme: munca, readings: {schluessel: munčä}}, {surface: "المه\u200cنی", lexemes: [{lexeme: alma, surface: "المه\u200c", base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: alma·ni}},
+        {surface: ییدینکمو, lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: past, surface: دی}, {lexeme: pp2s, surface: نک}, {lexeme: q, surface: مو}], readings: {schluessel: yediŋmu}}]
+      reverse: "مونچه المه\u200cنی ییدینکمو"
+  translations:
+    en: |-
+      Did you eat this many apples?
+      Did you eat so many apples?
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.35
+  node: chg.cf11.how-many
+  forms:
+    chg-Arab/standard:
+      text: قانداغ المه؟
+      tokens: [{surface: قانداغ, lexeme: qandagh, readings: {schluessel: qandaǧ}}, {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}]
+      reverse: قانداغ المه
+  translations:
+    en: What kind of apple?
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.36
+  node: chg.cf11.how-many
+  forms:
+    chg-Arab/standard:
+      text: "اینی تمام المه\u200cنی ییدی."
+      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: تمام, lexeme: tamam, readings: {schluessel: tamām}}, {surface: "المه\u200cنی", lexemes: [
+            {lexeme: alma, surface: "المه\u200c", base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: alma·ni}}, {surface: ییدی, lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: past, surface: دی},
+            {lexeme: p3}], readings: {schluessel: yedi}}]
+      reverse: "اینی تمام المه\u200cنی ییدی"
+  translations:
+    en: The younger brother ate the whole apple.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.37
+  node: chg.cf11.how-many
+  forms:
+    chg-Arab/standard:
+      text: ایکاولان کلدیلار.
+      tokens: [{surface: ایکاولان, lexeme: ikkawlan, readings: {schluessel: ikkäwlän}}, {surface: کلدیلار, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}, {
+              lexeme: p3pl, surface: لار}], readings: {schluessel: käldilär}}]
+      reverse: ایکاولان کلدیلار
+  translations:
+    en: |-
+      The two of them came.
+      Both of them came.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.38
+  node: chg.cf11.how-many
+  forms:
+    chg-Arab/standard:
+      text: "شبو المه یخشی\u200cدور."
+      tokens: [{surface: شبو, lexeme: shubu, readings: {schluessel: šubu}}, {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: "یخشی\u200cدور", lexemes: [
+            {lexeme: yakhshi, surface: "یخشی\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: yaḫši·dur}}]
+      reverse: "شبو المه یخشی\u200cدور"
+  translations:
+    en: |-
+      This very apple is good.
+      This apple here is good.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.39
+  node: chg.cf11.how-many
+  forms:
+    chg-Arab/standard:
+      text: تاریخ توقوز یوز.
+      tokens: [{surface: تاریخ, lexemes: [{lexeme: tarikh, surface: تاریخ, base: true}, {lexeme: nom}, {lexeme: ezafe, surface: ''}], readings: {schluessel: tārīḫ-i}}, {surface: توقوز, lexeme: toqquz, readings: {
+            schluessel: toqquz}}, {surface: یوز, lexeme: yuz, readings: {schluessel: yüz}}]
+      reverse: تاریخ توقوز یوز
+  translations:
+    en: |-
+      The year nine hundred.
+      In the year nine hundred.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
