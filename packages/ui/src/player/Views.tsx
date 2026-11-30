@@ -923,6 +923,10 @@ const SPEAKER: Readonly<Record<NonNullable<Persons["speaker"]>, MessageId>> = {
   m: "player.persons.speaker.m",
   f: "player.persons.speaker.f",
 };
+const ADDRESS: Readonly<Record<NonNullable<Persons["address"]>, MessageId>> = {
+  familiar: "player.persons.address.familiar",
+  polite: "player.persons.address.polite",
+};
 const ADDRESSEE: Readonly<
   Record<NonNullable<Persons["addressee"]>, MessageId>
 > = {
@@ -936,7 +940,7 @@ const ADDRESSEE: Readonly<
 /**
  * Who speaks and who is spoken to, under a prompt in the support language, where the target
  * language marks it and the prompt cannot (a feminine or plural "you" in Arabic, a singular one
- * in Cantonese): the accept set holds only the forms that fit.
+ * in Cantonese, a familiar or polite one in Persian): the accept set holds only the forms that fit.
  */
 const PersonsNote = ({
   persons,
@@ -950,10 +954,12 @@ const PersonsNote = ({
   const tags = [
     ...(persons.speaker === undefined ? [] : [SPEAKER[persons.speaker]]),
     ...(persons.addressee === undefined ? [] : [ADDRESSEE[persons.addressee]]),
+    ...(persons.address === undefined ? [] : [ADDRESS[persons.address]]),
   ];
   const data = [
     persons.speaker === undefined ? [] : [`speaker:${persons.speaker}`],
     persons.addressee === undefined ? [] : [`addressee:${persons.addressee}`],
+    persons.address === undefined ? [] : [`address:${persons.address}`],
   ]
     .flat()
     .join(" ");

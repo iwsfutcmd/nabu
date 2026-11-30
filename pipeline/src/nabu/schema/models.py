@@ -596,6 +596,12 @@ class Persons(BaseModel):
             description="Who is spoken to: one man (m), one woman (f), one person where the language marks number but not gender (sg: Cantonese 你 against 你哋), two people where it has a dual (du), or several people (pl)."
         ),
     ] = None
+    address: Annotated[
+        Literal["familiar", "polite"] | None,
+        Field(
+            description='How the addressee is spoken to, where the target language\'s "you" tells familiar from polite and the support language does not (ADR 0147 amendment of 2026-11-30): fa تو and شما, uz sen and siz, es tú and usted. Kept apart from a sentence\'s register (its style of speech): a polite "you" can be colloquial (شما خوبین؟). Plural address takes no value where the language has one plural for both (Latin American ustedes).'
+        ),
+    ] = None
 
 
 type Facet = Annotated[
