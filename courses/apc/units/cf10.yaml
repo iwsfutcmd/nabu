@@ -1,0 +1,552 @@
+# apc's closed-first track (ADR 0162), unit 10: the words that join sentences: la2anno (because), enno (that), iza
+# and law (if), lamma (when), 2abelma and ba3dma (before, after) beside 2abel and ba3d, yalli (who, which, that), ella
+# and ghayr (except, other than), ta (so that) (Kline p. 34-35, 52, 63-68, 153-156, 179-187).
+# Written by the track's generator (reference library: nabu/notes/apc/closed); drafted by an LLM, every sentence REVIEW.
+id: cf10
+title:
+  en: Because, if, when
+cefr: A1
+nodes:
+- id: apc.cf10.because-that
+  kind: lesson
+  introduces:
+  - lexeme:la2anno
+  - lexeme:enno
+- id: apc.cf10.if
+  kind: lesson
+  introduces:
+  - lexeme:iza
+  - lexeme:law
+- id: apc.cf10.when
+  kind: lesson
+  introduces:
+  - lexeme:lamma
+  - lexeme:2abelma
+  - lexeme:ba3dma
+  - lexeme:2abel
+  - lexeme:ba3d
+- id: apc.cf10.who-which
+  kind: lesson
+  introduces:
+  - lexeme:yalli
+- id: apc.cf10.except
+  kind: lesson
+  introduces:
+  - lexeme:illa
+  - lexeme:ghayr
+sentences:
+- id: s.cf10.1
+  node: apc.cf10.because-that
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    apc-Arab/standard:
+      text: أنا فرحان لأنّه نور هون.
+      tokens: [{surface: أنا, lexeme: ana}, {surface: فرحان, lexemes: [{lexeme: fer7an, base: true}, {lexeme: ms}]}, {surface: لأنّه, lexeme: la2anno}, {surface: نور, lexeme: nour}, {surface: هون, lexeme: hon}]
+      reverse: أنا فرحان لأنّه نور هون
+    apc-Latn/arabizi:
+      text: ana fer7an la2anno Nour hon.
+      tokens: [{surface: ana, lexeme: ana}, {surface: fer7an, lexemes: [{lexeme: fer7an, base: true}, {lexeme: ms}]}, {surface: la2anno, lexeme: la2anno}, {surface: Nour, lexeme: nour}, {surface: hon, lexeme: hon}]
+      reverse: ana fer7an la2anno Nour hon
+  translations:
+    en: |-
+      I'm glad because Nour is here.
+      I am glad because Nour's here.
+      I'm happy because Nour is here.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf10.2
+  node: apc.cf10.because-that
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    apc-Arab/standard:
+      text: ما كتبت لأنّه كنت نعسان.
+      tokens: [{surface: ما, lexeme: ma}, {surface: كتبت, lexemes: [{lexeme: katab, base: true}, {lexeme: perf-1sg}], vocalized: كَتَبِت}, {surface: لأنّه, lexeme: la2anno}, {surface: كنت, lexemes: [{lexeme: kan,
+              base: true}, {lexeme: perf-1sg}]}, {surface: نعسان, lexemes: [{lexeme: na3san, base: true}, {lexeme: ms}]}]
+      reverse: ما كتبت لأنّه كنت نعسان
+    apc-Latn/arabizi:
+      text: ma katabt la2anno kent na3san.
+      tokens: [{surface: ma, lexeme: ma}, {surface: katabt, lexemes: [{lexeme: katab, base: true}, {lexeme: perf-1sg}]}, {surface: la2anno, lexeme: la2anno}, {surface: kent, lexemes: [{lexeme: kan, base: true},
+            {lexeme: perf-1sg}]}, {surface: na3san, lexemes: [{lexeme: na3san, base: true}, {lexeme: ms}]}]
+      reverse: ma katabt la2anno kent na3san
+  translations:
+    en: I didn't write because I was sleepy.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf10.3
+  node: apc.cf10.because-that
+  forms:
+    apc-Arab/standard:
+      text: رامي كتب إنّه هوّ نعسان.
+      tokens: [{surface: رامي, lexeme: rami}, {surface: كتب, lexemes: [{lexeme: katab, base: true}, {lexeme: perf-3ms}], vocalized: كَتَب}, {surface: إنّه, lexeme: enno}, {surface: هوّ, lexeme: huwwe},
+        {surface: نعسان, lexemes: [{lexeme: na3san, base: true}, {lexeme: ms}]}]
+      reverse: رامي كتب إنّه هوّ نعسان
+    apc-Latn/arabizi:
+      text: Rami katab enno huwwe na3san.
+      tokens: [{surface: Rami, lexeme: rami}, {surface: katab, lexemes: [{lexeme: katab, base: true}, {lexeme: perf-3ms}]}, {surface: enno, lexeme: enno}, {surface: huwwe, lexeme: huwwe}, {surface: na3san,
+          lexemes: [{lexeme: na3san, base: true}, {lexeme: ms}]}]
+      reverse: Rami katab enno huwwe na3san
+  translations:
+    en: |-
+      Rami wrote that he's sleepy.
+      Rami wrote that he is sleepy.
+      Rami wrote that he was sleepy.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf10.4
+  node: apc.cf10.because-that
+  forms:
+    apc-Arab/standard:
+      text: نور كتبتلي إنّه هيّ فرحانة.
+      tokens: [{surface: نور, lexeme: nour}, {surface: كتبتلي, lexemes: [{lexeme: katab, surface: كتبت, base: true}, {lexeme: perf-3fs}, {lexeme: la-1sg, surface: لي}]}, {surface: إنّه, lexeme: enno}, {
+          surface: هيّ, lexeme: hiyye}, {surface: فرحانة, lexemes: [{lexeme: fer7an, base: true}, {lexeme: fs}]}]
+      reverse: نور كتبتلي إنّه هيّ فرحانة
+    apc-Latn/arabizi:
+      text: Nour katbetli enno hiyye fer7ane.
+      tokens: [{surface: Nour, lexeme: nour}, {surface: katbetli, lexemes: [{lexeme: katab, surface: katbet, base: true}, {lexeme: perf-3fs}, {lexeme: la-1sg, surface: li}]}, {surface: enno, lexeme: enno},
+        {surface: hiyye, lexeme: hiyye}, {surface: fer7ane, lexemes: [{lexeme: fer7an, base: true}, {lexeme: fs}]}]
+      reverse: Nour katbetli enno hiyye fer7ane
+  translations:
+    en: |-
+      Nour wrote to me that she's glad.
+      Nour wrote to me that she is happy.
+      Nour wrote me that she was happy.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf10.5
+  node: apc.cf10.because-that
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: ليش إنتي هون؟ لأنّه بدّي المفتاح.
+      tokens: [{surface: ليش, lexeme: lesh}, {surface: إنتي, lexeme: enti}, {surface: هون, lexeme: hon}, {surface: لأنّه, lexeme: la2anno}, {surface: بدّي, lexemes: [{lexeme: badd, surface: بدّ, base: true},
+            {lexeme: poss-1sg, surface: ي}]}, {surface: المفتاح, lexemes: [{lexeme: el, surface: ال}, {lexeme: mefte7, surface: مفتاح, base: true}, {lexeme: sg}]}]
+      reverse: ليش إنتي هون لأنّه بدّي المفتاح
+    apc-Latn/arabizi:
+      text: lesh enti hon? la2anno baddi el mefte7.
+      tokens: [{surface: lesh, lexeme: lesh}, {surface: enti, lexeme: enti}, {surface: hon, lexeme: hon}, {surface: la2anno, lexeme: la2anno}, {surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true},
+            {lexeme: poss-1sg, surface: i}]}, {surface: el, lexeme: el}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}]
+      reverse: lesh enti hon la2anno baddi el mefte7
+  translations:
+    en: Why are you here? Because I want the key.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf10.6
+  node: apc.cf10.if
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    apc-Arab/standard:
+      text: إذا بدكن، منمشي سوا.
+      tokens: [{surface: إذا, lexeme: iza}, {surface: بدكن, lexemes: [{lexeme: badd, surface: بد, base: true}, {lexeme: poss-2pl, surface: كن}]}, {surface: منمشي, lexemes: [{lexeme: ind}, {lexeme: impf-1pl},
+            {lexeme: mesha, base: true}]}, {surface: سوا, lexeme: sawa}]
+      reverse: إذا بدكن منمشي سوا
+    apc-Latn/arabizi:
+      text: iza badkon, mnemshi sawa.
+      tokens: [{surface: iza, lexeme: iza}, {surface: badkon, lexemes: [{lexeme: badd, surface: bad, base: true}, {lexeme: poss-2pl, surface: kon}]}, {surface: mnemshi, lexemes: [{lexeme: ind}, {lexeme: impf-1pl},
+            {lexeme: mesha, base: true}]}, {surface: sawa, lexeme: sawa}]
+      reverse: iza badkon mnemshi sawa
+  translations:
+    en: |-
+      If you want, we'll walk together.
+      If you like, we'll walk together.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf10.7
+  node: apc.cf10.if
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: إذا ما فيكي، أنا برتّبهن.
+      tokens: [{surface: إذا, lexeme: iza}, {surface: ما, lexeme: ma}, {surface: فيكي, lexemes: [{lexeme: fi.can, surface: في, base: true}, {lexeme: poss-2fs, surface: كي}]}, {surface: أنا, lexeme: ana},
+        {surface: برتّبهن, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: rattab, surface: برتّب, base: true}, {lexeme: obj-3pl, surface: هن}]}]
+      reverse: إذا ما فيكي أنا برتّبهن
+    apc-Latn/arabizi:
+      text: iza ma fiki, ana brattbon.
+      tokens: [{surface: iza, lexeme: iza}, {surface: ma, lexeme: ma}, {surface: fiki, lexemes: [{lexeme: fi.can, surface: fi, base: true}, {lexeme: poss-2fs, surface: ki}]}, {surface: ana, lexeme: ana},
+        {surface: brattbon, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: rattab, surface: brattbo, base: true}, {lexeme: obj-3pl, surface: n}]}]
+      reverse: iza ma fiki ana brattbon
+  translations:
+    en: If you can't, I'll tidy them.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf10.8
+  node: apc.cf10.if
+  forms:
+    apc-Arab/standard:
+      text: إذا رامي مش هون، بكتبله.
+      tokens: [{surface: إذا, lexeme: iza}, {surface: رامي, lexeme: rami}, {surface: مش, lexeme: mish}, {surface: هون, lexeme: hon}, {surface: بكتبله, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: katab,
+              surface: بكتب, base: true}, {lexeme: la-3ms, surface: له}]}]
+      reverse: إذا رامي مش هون بكتبله
+    apc-Latn/arabizi:
+      text: iza Rami mish hon, bektoblo.
+      tokens: [{surface: iza, lexeme: iza}, {surface: Rami, lexeme: rami}, {surface: mish, lexeme: mish}, {surface: hon, lexeme: hon}, {surface: bektoblo, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {
+              lexeme: katab, surface: bektob, base: true}, {lexeme: la-3ms, surface: lo}]}]
+      reverse: iza Rami mish hon bektoblo
+  translations:
+    en: If Rami isn't here, I'll write to him.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf10.9
+  node: apc.cf10.if
+  forms:
+    apc-Arab/standard:
+      text: لو فيّي، بشيلها.
+      tokens: [{surface: لو, lexeme: law}, {surface: فيّي, lexemes: [{lexeme: fi.can, surface: فيّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: بشيلها, lexemes: [{lexeme: ind}, {lexeme: impf-1sg},
+            {lexeme: shal, surface: بشيل, base: true}, {lexeme: obj-3fs, surface: ها}]}]
+      reverse: لو فيّي بشيلها
+    apc-Latn/arabizi:
+      text: law fiyyi, bshila.
+      tokens: [{surface: law, lexeme: law}, {surface: fiyyi, lexemes: [{lexeme: fi.can, surface: fiyy, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: bshila, lexemes: [{lexeme: ind}, {lexeme: impf-1sg},
+            {lexeme: shal, surface: bshil, base: true}, {lexeme: obj-3fs, surface: a}]}]
+      reverse: law fiyyi bshila
+  translations:
+    en: |-
+      If I could, I'd carry it.
+      If I could, I would take it away.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf10.10
+  node: apc.cf10.if
+  forms:
+    apc-Arab/standard:
+      text: لو عندي المفتاح، بشيل العلبة.
+      tokens: [{surface: لو, lexeme: law}, {surface: عندي, lexemes: [{lexeme: 3end, surface: عند, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: المفتاح, lexemes: [{lexeme: el, surface: ال}, {
+              lexeme: mefte7, surface: مفتاح, base: true}, {lexeme: sg}]}, {surface: بشيل, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: shal, base: true}]}, {surface: العلبة, lexemes: [{lexeme: el,
+              surface: ال}, {lexeme: 3elbe, surface: علبة, base: true}, {lexeme: sg}]}]
+      reverse: لو عندي المفتاح بشيل العلبة
+    apc-Latn/arabizi:
+      text: law 3endi el mefte7, bshil el 3elbe.
+      tokens: [{surface: law, lexeme: law}, {surface: 3endi, lexemes: [{lexeme: 3end, surface: 3end, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: el, lexeme: el}, {surface: mefte7, lexemes: [
+            {lexeme: mefte7, base: true}, {lexeme: sg}]}, {surface: bshil, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: shal, base: true}]}, {surface: el, lexeme: el}, {surface: 3elbe, lexemes: [
+            {lexeme: 3elbe, base: true}, {lexeme: sg}]}]
+      reverse: law 3endi el mefte7 bshil el 3elbe
+  translations:
+    en: |-
+      If I had the key, I'd take the box away.
+      If I had the key, I would carry the box.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf10.11
+  node: apc.cf10.when
+  forms:
+    apc-Arab/standard:
+      text: لمّا كنت هون، كتبت بالدفتر.
+      tokens: [{surface: لمّا, lexeme: lamma}, {surface: كنت, lexemes: [{lexeme: kan, base: true}, {lexeme: perf-1sg}]}, {surface: هون, lexeme: hon}, {surface: كتبت, lexemes: [{lexeme: katab, base: true},
+            {lexeme: perf-1sg}], vocalized: كَتَبِت}, {surface: بالدفتر, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: dafter, surface: دفتر, base: true}, {lexeme: sg}]}]
+      reverse: لمّا كنت هون كتبت بالدفتر
+    apc-Latn/arabizi:
+      text: lamma kent hon, katabt bel daftar.
+      tokens: [{surface: lamma, lexeme: lamma}, {surface: kent, lexemes: [{lexeme: kan, base: true}, {lexeme: perf-1sg}]}, {surface: hon, lexeme: hon}, {surface: katabt, lexemes: [{lexeme: katab, base: true},
+            {lexeme: perf-1sg}]}, {surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: daftar, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}]
+      reverse: lamma kent hon katabt bel daftar
+  translations:
+    en: When I was here, I wrote in the notebook.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf10.12
+  node: apc.cf10.when
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: قبلما تمشي، شيل العلبة!
+      tokens: [{surface: قبلما, lexeme: 2abelma}, {surface: تمشي, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: mesha, base: true}, {lexeme: ms.verb}]}, {surface: شيل, lexemes: [{lexeme: shal, base: true},
+            {lexeme: imp}, {lexeme: ms.verb}]}, {surface: العلبة, lexemes: [{lexeme: el, surface: ال}, {lexeme: 3elbe, surface: علبة, base: true}, {lexeme: sg}]}]
+      reverse: قبلما تمشي شيل العلبة
+    apc-Latn/arabizi:
+      text: 2abelma temshi, shil el 3elbe!
+      tokens: [{surface: 2abelma, lexeme: 2abelma}, {surface: temshi, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: mesha, base: true}, {lexeme: ms.verb}]}, {surface: shil, lexemes: [{lexeme: shal,
+              base: true}, {lexeme: imp}, {lexeme: ms.verb}]}, {surface: el, lexeme: el}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}]
+      reverse: 2abelma temshi shil el 3elbe
+  translations:
+    en: |-
+      Before you walk, take the box away!
+      Before you go walking, take the box away!
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf10.13
+  node: apc.cf10.when
+  forms:
+    apc-Arab/standard:
+      text: بعدما رتّبنا الدفاتر، مشينا.
+      tokens: [{surface: بعدما, lexeme: ba3dma}, {surface: رتّبنا, lexemes: [{lexeme: rattab, base: true}, {lexeme: perf-1pl}]}, {surface: الدفاتر, lexemes: [{lexeme: el, surface: ال}, {lexeme: dafter,
+              surface: دفاتر, base: true}, {lexeme: pl.noun}]}, {surface: مشينا, lexemes: [{lexeme: mesha, base: true}, {lexeme: perf-1pl}]}]
+      reverse: بعدما رتّبنا الدفاتر مشينا
+    apc-Latn/arabizi:
+      text: ba3dma rattabna el dafeter, mashayna.
+      tokens: [{surface: ba3dma, lexeme: ba3dma}, {surface: rattabna, lexemes: [{lexeme: rattab, base: true}, {lexeme: perf-1pl}]}, {surface: el, lexeme: el}, {surface: dafeter, lexemes: [{lexeme: dafter,
+              base: true}, {lexeme: pl.noun}]}, {surface: mashayna, lexemes: [{lexeme: mesha, base: true}, {lexeme: perf-1pl}]}]
+      reverse: ba3dma rattabna el dafeter mashayna
+  translations:
+    en: |-
+      After we tidied the notebooks, we walked.
+      After we had tidied the notebooks, we walked.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf10.14
+  node: apc.cf10.when
+  forms:
+    apc-Arab/standard:
+      text: قبل رامي، أنا كنت هون.
+      tokens: [{surface: قبل, lexeme: 2abel}, {surface: رامي, lexeme: rami}, {surface: أنا, lexeme: ana}, {surface: كنت, lexemes: [{lexeme: kan, base: true}, {lexeme: perf-1sg}]}, {surface: هون, lexeme: hon}]
+      reverse: قبل رامي أنا كنت هون
+    apc-Latn/arabizi:
+      text: 2abel Rami, ana kent hon.
+      tokens: [{surface: 2abel, lexeme: 2abel}, {surface: Rami, lexeme: rami}, {surface: ana, lexeme: ana}, {surface: kent, lexemes: [{lexeme: kan, base: true}, {lexeme: perf-1sg}]}, {surface: hon, lexeme: hon}]
+      reverse: 2abel Rami ana kent hon
+  translations:
+    en: |-
+      Before Rami, I was here.
+      I was here before Rami.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf10.15
+  node: apc.cf10.when
+  forms:
+    apc-Arab/standard:
+      text: بعد العلبة، نور رتّبت الدفاتر.
+      tokens: [{surface: بعد, lexeme: ba3d}, {surface: العلبة, lexemes: [{lexeme: el, surface: ال}, {lexeme: 3elbe, surface: علبة, base: true}, {lexeme: sg}]}, {surface: نور, lexeme: nour}, {surface: رتّبت,
+          lexemes: [{lexeme: rattab, base: true}, {lexeme: perf-3fs}]}, {surface: الدفاتر, lexemes: [{lexeme: el, surface: ال}, {lexeme: dafter, surface: دفاتر, base: true}, {lexeme: pl.noun}]}]
+      reverse: بعد العلبة نور رتّبت الدفاتر
+    apc-Latn/arabizi:
+      text: ba3d el 3elbe, Nour rattabet el dafeter.
+      tokens: [{surface: ba3d, lexeme: ba3d}, {surface: el, lexeme: el}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}, {surface: Nour, lexeme: nour}, {surface: rattabet, lexemes: [
+            {lexeme: rattab, base: true}, {lexeme: perf-3fs}]}, {surface: el, lexeme: el}, {surface: dafeter, lexemes: [{lexeme: dafter, base: true}, {lexeme: pl.noun}]}]
+      reverse: ba3d el 3elbe Nour rattabet el dafeter
+  translations:
+    en: After the box, Nour tidied the notebooks.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf10.16
+  node: apc.cf10.who-which
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: هيدا المفتاح يلّي شلته؟
+      tokens: [{surface: هيدا, lexeme: hayda}, {surface: المفتاح, lexemes: [{lexeme: el, surface: ال}, {lexeme: mefte7, surface: مفتاح, base: true}, {lexeme: sg}]}, {surface: يلّي, lexeme: yalli}, {surface: شلته,
+          lexemes: [{lexeme: shal, surface: شلت, base: true}, {lexeme: perf-2ms}, {lexeme: obj-3ms, surface: ه}]}]
+      reverse: هيدا المفتاح يلّي شلته
+    apc-Latn/arabizi:
+      text: hayda el mefte7 yalli shelto?
+      tokens: [{surface: hayda, lexeme: hayda}, {surface: el, lexeme: el}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}, {surface: yalli, lexeme: yalli}, {surface: shelto, lexemes: [
+            {lexeme: shal, surface: shelto, base: true}, {lexeme: perf-2ms}, {lexeme: obj-3ms, surface: ''}]}]
+      reverse: hayda el mefte7 yalli shelto
+  translations:
+    en: |-
+      Is this the key you took?
+      Is this the key that you took?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf10.17
+  node: apc.cf10.who-which
+  forms:
+    apc-Arab/standard:
+      text: نور هيّ يلّي كتبتلي.
+      tokens: [{surface: نور, lexeme: nour}, {surface: هيّ, lexeme: hiyye}, {surface: يلّي, lexeme: yalli}, {surface: كتبتلي, lexemes: [{lexeme: katab, surface: كتبت, base: true}, {lexeme: perf-3fs}, {
+              lexeme: la-1sg, surface: لي}]}]
+      reverse: نور هيّ يلّي كتبتلي
+    apc-Latn/arabizi:
+      text: Nour hiyye yalli katbetli.
+      tokens: [{surface: Nour, lexeme: nour}, {surface: hiyye, lexeme: hiyye}, {surface: yalli, lexeme: yalli}, {surface: katbetli, lexemes: [{lexeme: katab, surface: katbet, base: true}, {lexeme: perf-3fs},
+            {lexeme: la-1sg, surface: li}]}]
+      reverse: Nour hiyye yalli katbetli
+  translations:
+    en: |-
+      Nour is the one who wrote to me.
+      It was Nour who wrote to me.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf10.18
+  node: apc.cf10.who-which
+  forms:
+    apc-Arab/standard:
+      text: وين الدفتر يلّي كان هون؟
+      tokens: [{surface: وين, lexeme: wen}, {surface: الدفتر, lexemes: [{lexeme: el, surface: ال}, {lexeme: dafter, surface: دفتر, base: true}, {lexeme: sg}]}, {surface: يلّي, lexeme: yalli}, {surface: كان,
+          lexemes: [{lexeme: kan, base: true}, {lexeme: perf-3ms}]}, {surface: هون, lexeme: hon}]
+      reverse: وين الدفتر يلّي كان هون
+    apc-Latn/arabizi:
+      text: wen el daftar yalli ken hon?
+      tokens: [{surface: wen, lexeme: wen}, {surface: el, lexeme: el}, {surface: daftar, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}, {surface: yalli, lexeme: yalli}, {surface: ken, lexemes: [
+            {lexeme: kan, base: true}, {lexeme: perf-3ms}]}, {surface: hon, lexeme: hon}]
+      reverse: wen el daftar yalli ken hon
+  translations:
+    en: |-
+      Where's the notebook that was here?
+      Where is the notebook that was here?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf10.19
+  node: apc.cf10.who-which
+  forms:
+    apc-Arab/standard:
+      text: مين يلّي عم يمشي؟
+      tokens: [{surface: مين, lexeme: meen}, {surface: يلّي, lexeme: yalli}, {surface: عم, lexeme: 3am}, {surface: يمشي, lexemes: [{lexeme: sub}, {lexeme: impf-3}, {lexeme: mesha, base: true}, {lexeme: ms.verb}]}]
+      reverse: مين يلّي عم يمشي
+    apc-Latn/arabizi:
+      text: meen yalli 3am yemshi?
+      tokens: [{surface: meen, lexeme: meen}, {surface: yalli, lexeme: yalli}, {surface: 3am, lexeme: 3am}, {surface: yemshi, lexemes: [{lexeme: sub}, {lexeme: impf-3}, {lexeme: mesha, base: true}, {lexeme: ms.verb}]}]
+      reverse: meen yalli 3am yemshi
+  translations:
+    en: |-
+      Who's the one walking?
+      Who is that walking?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf10.20
+  node: apc.cf10.who-which
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: العلب يلّي رتّبتهن جوّى.
+      tokens: [{surface: العلب, lexemes: [{lexeme: el, surface: ال}, {lexeme: 3elbe, surface: علب, base: true}, {lexeme: pl.noun}]}, {surface: يلّي, lexeme: yalli}, {surface: رتّبتهن, lexemes: [{lexeme: rattab,
+              surface: رتّبت, base: true}, {lexeme: perf-2fs}, {lexeme: obj-3pl, surface: هن}]}, {surface: جوّى, lexeme: jouwwa}]
+      reverse: العلب يلّي رتّبتهن جوّى
+    apc-Latn/arabizi:
+      text: el 3elab yalli rattabton juwwa.
+      tokens: [{surface: el, lexeme: el}, {surface: 3elab, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: pl.noun}]}, {surface: yalli, lexeme: yalli}, {surface: rattabton, lexemes: [{lexeme: rattab, surface: rattabto,
+              base: true}, {lexeme: perf-2fs}, {lexeme: obj-3pl, surface: n}]}, {surface: juwwa, lexeme: jouwwa}]
+      reverse: el 3elab yalli rattabton juwwa
+  translations:
+    en: |-
+      The boxes you tidied are inside.
+      The boxes that you tidied are inside.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf10.21
+  node: apc.cf10.except
+  forms:
+    apc-Arab/standard:
+      text: ما في حدا هون إلّا رامي.
+      tokens: [{surface: ما, lexeme: ma}, {surface: في, lexeme: fi}, {surface: حدا, lexeme: 7ada}, {surface: هون, lexeme: hon}, {surface: إلّا, lexeme: illa}, {surface: رامي, lexeme: rami}]
+      reverse: ما في حدا هون إلّا رامي
+    apc-Latn/arabizi:
+      text: ma fi 7ada hon ella Rami.
+      tokens: [{surface: ma, lexeme: ma}, {surface: fi, lexeme: fi}, {surface: 7ada, lexeme: 7ada}, {surface: hon, lexeme: hon}, {surface: ella, lexeme: illa}, {surface: Rami, lexeme: rami}]
+      reverse: ma fi 7ada hon ella Rami
+  translations:
+    en: |-
+      There's no one here except Rami.
+      There's nobody here but Rami.
+      Nobody is here except Rami.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf10.22
+  node: apc.cf10.except
+  forms:
+    apc-Arab/standard:
+      text: في شي غير هيدا؟
+      tokens: [{surface: في, lexeme: fi}, {surface: شي, lexeme: shi}, {surface: غير, lexeme: ghayr}, {surface: هيدا, lexeme: hayda}]
+      reverse: في شي غير هيدا
+    apc-Latn/arabizi:
+      text: fi shi ghayr hayda?
+      tokens: [{surface: fi, lexeme: fi}, {surface: shi, lexeme: shi}, {surface: ghayr, lexeme: ghayr}, {surface: hayda, lexeme: hayda}]
+      reverse: fi shi ghayr hayda
+  translations:
+    en: |-
+      Is there anything other than this?
+      Is there anything besides this?
+      Anything else?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf10.23
+  node: apc.cf10.except
+  forms:
+    apc-Arab/standard:
+      text: بدّي المفتاح تا شيل العلبة.
+      tokens: [{surface: بدّي, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: المفتاح, lexemes: [{lexeme: el, surface: ال}, {lexeme: mefte7, surface: مفتاح,
+              base: true}, {lexeme: sg}]}, {surface: تا, lexeme: ta}, {surface: شيل, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: shal, base: true}]}, {surface: العلبة, lexemes: [{lexeme: el, surface: ال},
+            {lexeme: 3elbe, surface: علبة, base: true}, {lexeme: sg}]}]
+      reverse: بدّي المفتاح تا شيل العلبة
+    apc-Latn/arabizi:
+      text: baddi el mefte7 ta shil el 3elbe.
+      tokens: [{surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: el, lexeme: el}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true},
+            {lexeme: sg}]}, {surface: ta, lexeme: ta}, {surface: shil, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: shal, base: true}]}, {surface: el, lexeme: el}, {surface: 3elbe, lexemes: [{
+              lexeme: 3elbe, base: true}, {lexeme: sg}]}]
+      reverse: baddi el mefte7 ta shil el 3elbe
+  translations:
+    en: |-
+      I want the key so that I can take the box away.
+      I want the key so I can carry the box.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf10.24
+  node: apc.cf10.except
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: رتّب الدفاتر تا نمشي!
+      tokens: [{surface: رتّب, lexemes: [{lexeme: rattab, base: true}, {lexeme: imp}, {lexeme: ms.verb}], vocalized: رَتِّب}, {surface: الدفاتر, lexemes: [{lexeme: el, surface: ال}, {lexeme: dafter, surface: دفاتر,
+              base: true}, {lexeme: pl.noun}]}, {surface: تا, lexeme: ta}, {surface: نمشي, lexemes: [{lexeme: sub}, {lexeme: impf-1pl}, {lexeme: mesha, base: true}]}]
+      reverse: رتّب الدفاتر تا نمشي
+    apc-Latn/arabizi:
+      text: ratteb el dafeter ta nemshi!
+      tokens: [{surface: ratteb, lexemes: [{lexeme: rattab, base: true}, {lexeme: imp}, {lexeme: ms.verb}]}, {surface: el, lexeme: el}, {surface: dafeter, lexemes: [{lexeme: dafter, base: true}, {lexeme: pl.noun}]},
+        {surface: ta, lexeme: ta}, {surface: nemshi, lexemes: [{lexeme: sub}, {lexeme: impf-1pl}, {lexeme: mesha, base: true}]}]
+      reverse: ratteb el dafeter ta nemshi
+  translations:
+    en: |-
+      Tidy the notebooks so we can walk!
+      Tidy the notebooks so that we can go for a walk!
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf10.25
+  node: apc.cf10.except
+  forms:
+    apc-Arab/standard:
+      text: ما عندي غير هالعلبة.
+      tokens: [{surface: ما, lexeme: ma}, {surface: عندي, lexemes: [{lexeme: 3end, surface: عند, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: غير, lexeme: ghayr}, {surface: هالعلبة, lexemes: [
+            {lexeme: hal, surface: هال}, {lexeme: 3elbe, surface: علبة, base: true}, {lexeme: sg}]}]
+      reverse: ما عندي غير هالعلبة
+    apc-Latn/arabizi:
+      text: ma 3endi ghayr hal 3elbe.
+      tokens: [{surface: ma, lexeme: ma}, {surface: 3endi, lexemes: [{lexeme: 3end, surface: 3end, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: ghayr, lexeme: ghayr}, {surface: hal, lexeme: hal},
+        {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}]
+      reverse: ma 3endi ghayr hal 3elbe
+  translations:
+    en: |-
+      I have only this box.
+      I've only got this box.
+      I don't have anything but this box.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
