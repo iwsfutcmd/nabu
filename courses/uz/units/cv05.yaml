@@ -1,0 +1,445 @@
+# uz's closed-first track (ADR 0162), vocabulary phase, unit 5: the day and the week. The main track's words; new
+# sentences and a story.
+# Written by the track's generator (reference library: nabu/notes/uz/closed); drafted by an LLM, every sentence REVIEW.
+id: cv05
+title:
+  en: My day
+cefr: A1
+phase: vocabulary
+nodes:
+- id: uz.cv05.morning
+  kind: lesson
+  introduces:
+  - lexeme:ertalab
+  - lexeme:nonushta
+  - lexeme:ishlamoq
+  - lexeme:tushlik
+- id: uz.cv05.evening
+  kind: lesson
+  introduces:
+  - lexeme:kechqurun
+  - lexeme:uxlamoq
+  - lexeme:bugun
+  - lexeme:kun
+- id: uz.cv05.week
+  kind: lesson
+  introduces:
+  - lexeme:juma
+  - lexeme:shanba
+  - lexeme:yakshanba
+  - lexeme:dam
+  - lexeme:ertaga
+  - lexeme:seshanba
+  - lexeme:chorshanba
+  - lexeme:payshanba
+- id: uz.cv05.story
+  kind: story
+sentences:
+- id: s.cv05.1
+  node: uz.cv05.morning
+  forms:
+    uz-Latn/standard:
+      text: Men ertalab turaman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: ertalab, lexeme: ertalab}, {surface: turaman, lexemes: [{lexeme: turmoq, surface: tur, base: true}, {lexeme: pres,
+              surface: a}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: Men ertalab turaman
+    uz-Cyrl/standard:
+      text: Мен эрталаб тураман.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: эрталаб, lexeme: ertalab}, {surface: тураман, lexemes: [{lexeme: turmoq, surface: тур, base: true}, {lexeme: pres,
+              surface: а}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: Мен эрталаб тураман
+  translations:
+    en: |-
+      I get up in the morning.
+      I'll get up in the morning.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv05.2
+  node: uz.cv05.morning
+  forms:
+    uz-Latn/standard:
+      text: Soat yettida nonushta qilamiz.
+      tokens: [{surface: Soat, lexemes: [{lexeme: soat, base: true}, {lexeme: nom}]}, {surface: yettida, lexemes: [{lexeme: yetti, surface: yetti, base: true}, {lexeme: loc, surface: da}]}, {surface: nonushta,
+          lexemes: [{lexeme: nonushta, base: true}, {lexeme: nom}]}, {surface: qilamiz, lexemes: [{lexeme: qilmoq, surface: qil, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1pl, surface: miz}]}]
+      reverse: Soat yettida nonushta qilamiz
+    uz-Cyrl/standard:
+      text: Соат еттида нонушта қиламиз.
+      tokens: [{surface: Соат, lexemes: [{lexeme: soat, base: true}, {lexeme: nom}]}, {surface: еттида, lexemes: [{lexeme: yetti, surface: етти, base: true}, {lexeme: loc, surface: да}]}, {surface: нонушта,
+          lexemes: [{lexeme: nonushta, base: true}, {lexeme: nom}]}, {surface: қиламиз, lexemes: [{lexeme: qilmoq, surface: қил, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-1pl, surface: миз}]}]
+      reverse: Соат еттида нонушта қиламиз
+  translations:
+    en: |-
+      We have breakfast at seven o'clock.
+      We eat breakfast at seven.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv05.3
+  node: uz.cv05.morning
+  forms:
+    uz-Latn/standard:
+      text: Otam ertalab ishlaydi.
+      tokens: [{surface: Otam, lexemes: [{lexeme: ota, surface: Ota, base: true}, {lexeme: poss-1sg, surface: m}, {lexeme: nom}]}, {surface: ertalab, lexeme: ertalab}, {surface: ishlaydi, lexemes: [{lexeme: ishlamoq,
+              surface: ishla, base: true}, {lexeme: pres, surface: y}, {lexeme: pres-3sg, surface: di}]}]
+      reverse: Otam ertalab ishlaydi
+    uz-Cyrl/standard:
+      text: Отам эрталаб ишлайди.
+      tokens: [{surface: Отам, lexemes: [{lexeme: ota, surface: Ота, base: true}, {lexeme: poss-1sg, surface: м}, {lexeme: nom}]}, {surface: эрталаб, lexeme: ertalab}, {surface: ишлайди, lexemes: [{lexeme: ishlamoq,
+              surface: ишла, base: true}, {lexeme: pres, surface: й}, {lexeme: pres-3sg, surface: ди}]}]
+      reverse: Отам эрталаб ишлайди
+  translations:
+    en: |-
+      My father works in the morning.
+      My dad works mornings.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv05.4
+  node: uz.cv05.morning
+  forms:
+    uz-Latn/standard:
+      text: Tushlik tayyormi?
+      tokens: [{surface: Tushlik, lexemes: [{lexeme: tushlik, base: true}, {lexeme: nom}]}, {surface: tayyormi, lexemes: [{lexeme: tayyor, surface: tayyor, base: true}, {lexeme: q, surface: mi}]}]
+      reverse: Tushlik tayyormi
+    uz-Cyrl/standard:
+      text: Тушлик тайёрми?
+      tokens: [{surface: Тушлик, lexemes: [{lexeme: tushlik, base: true}, {lexeme: nom}]}, {surface: тайёрми, lexemes: [{lexeme: tayyor, surface: тайёр, base: true}, {lexeme: q, surface: ми}]}]
+      reverse: Тушлик тайёрми
+  translations:
+    en: Is lunch ready?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv05.5
+  node: uz.cv05.morning
+  forms:
+    uz-Latn/standard:
+      text: Hozir tushlik qilaylik!
+      tokens: [{surface: Hozir, lexeme: hozir}, {surface: tushlik, lexemes: [{lexeme: tushlik, base: true}, {lexeme: nom}]}, {surface: qilaylik, lexemes: [{lexeme: qilmoq, surface: qil, base: true}, {lexeme: opt-1pl,
+              surface: aylik}]}]
+      reverse: Hozir tushlik qilaylik
+    uz-Cyrl/standard:
+      text: Ҳозир тушлик қилайлик!
+      tokens: [{surface: Ҳозир, lexeme: hozir}, {surface: тушлик, lexemes: [{lexeme: tushlik, base: true}, {lexeme: nom}]}, {surface: қилайлик, lexemes: [{lexeme: qilmoq, surface: қил, base: true}, {lexeme: opt-1pl,
+              surface: айлик}]}]
+      reverse: Ҳозир тушлик қилайлик
+  translations:
+    en: Let's have lunch now!
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv05.6
+  node: uz.cv05.evening
+  forms:
+    uz-Latn/standard:
+      text: Kechqurun kitob oʻqiyman.
+      tokens: [{surface: Kechqurun, lexeme: kechqurun}, {surface: kitob, lexemes: [{lexeme: kitob, base: true}, {lexeme: nom}]}, {surface: oʻqiyman, lexemes: [{lexeme: oqimoq, surface: oʻqi, base: true},
+            {lexeme: pres, surface: y}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: Kechqurun kitob oʻqiyman
+    uz-Cyrl/standard:
+      text: Кечқурун китоб ўқийман.
+      tokens: [{surface: Кечқурун, lexeme: kechqurun}, {surface: китоб, lexemes: [{lexeme: kitob, base: true}, {lexeme: nom}]}, {surface: ўқийман, lexemes: [{lexeme: oqimoq, surface: ўқи, base: true}, {
+              lexeme: pres, surface: й}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: Кечқурун китоб ўқийман
+  translations:
+    en: |-
+      In the evening I read a book.
+      I read books in the evening.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv05.7
+  node: uz.cv05.evening
+  forms:
+    uz-Latn/standard:
+      text: Bolalar soat toʻqqizda uxlaydi.
+      tokens: [{surface: Bolalar, lexemes: [{lexeme: bola, surface: Bola, base: true}, {lexeme: pl, surface: lar}, {lexeme: nom}]}, {surface: soat, lexemes: [{lexeme: soat, base: true}, {lexeme: nom}]},
+        {surface: toʻqqizda, lexemes: [{lexeme: toqqiz, surface: toʻqqiz, base: true}, {lexeme: loc, surface: da}]}, {surface: uxlaydi, lexemes: [{lexeme: uxlamoq, surface: uxla, base: true}, {lexeme: pres,
+              surface: y}, {lexeme: pres-3sg, surface: di}]}]
+      reverse: Bolalar soat toʻqqizda uxlaydi
+    uz-Cyrl/standard:
+      text: Болалар соат тўққизда ухлайди.
+      tokens: [{surface: Болалар, lexemes: [{lexeme: bola, surface: Бола, base: true}, {lexeme: pl, surface: лар}, {lexeme: nom}]}, {surface: соат, lexemes: [{lexeme: soat, base: true}, {lexeme: nom}]},
+        {surface: тўққизда, lexemes: [{lexeme: toqqiz, surface: тўққиз, base: true}, {lexeme: loc, surface: да}]}, {surface: ухлайди, lexemes: [{lexeme: uxlamoq, surface: ухла, base: true}, {lexeme: pres,
+              surface: й}, {lexeme: pres-3sg, surface: ди}]}]
+      reverse: Болалар соат тўққизда ухлайди
+  translations:
+    en: |-
+      The children sleep at nine o'clock.
+      The kids go to sleep at nine.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv05.8
+  node: uz.cv05.evening
+  forms:
+    uz-Latn/standard:
+      text: U hozir uxlayapti.
+      tokens: [{surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: hozir, lexeme: hozir}, {surface: uxlayapti, lexemes: [{lexeme: uxlamoq, surface: uxla, base: true}, {lexeme: prog,
+              surface: yap}, {lexeme: pres-3sg, surface: ti}]}]
+      reverse: U hozir uxlayapti
+    uz-Cyrl/standard:
+      text: У ҳозир ухлаяпти.
+      tokens: [{surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: ҳозир, lexeme: hozir}, {surface: ухлаяпти, lexemes: [{lexeme: uxlamoq, surface: ухла, base: true}, {lexeme: prog,
+              surface: яп}, {lexeme: pres-3sg, surface: ти}]}]
+      reverse: У ҳозир ухлаяпти
+  translations:
+    en: |-
+      He is sleeping now.
+      She's asleep now.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv05.9
+  node: uz.cv05.evening
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    uz-Latn/standard:
+      text: Bugun nima qilasan?
+      tokens: [{surface: Bugun, lexeme: bugun}, {surface: nima, lexemes: [{lexeme: nima, base: true}, {lexeme: nom}]}, {surface: qilasan, lexemes: [{lexeme: qilmoq, surface: qil, base: true}, {lexeme: pres,
+              surface: a}, {lexeme: cop-2sg, surface: san}]}]
+      reverse: Bugun nima qilasan
+    uz-Cyrl/standard:
+      text: Бугун нима қиласан?
+      tokens: [{surface: Бугун, lexeme: bugun}, {surface: нима, lexemes: [{lexeme: nima, base: true}, {lexeme: nom}]}, {surface: қиласан, lexemes: [{lexeme: qilmoq, surface: қил, base: true}, {lexeme: pres,
+              surface: а}, {lexeme: cop-2sg, surface: сан}]}]
+      reverse: Бугун нима қиласан
+  translations:
+    en: |-
+      What will you do today?
+      What are you doing today?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv05.10
+  node: uz.cv05.evening
+  forms:
+    uz-Latn/standard:
+      text: Bugun kun juda yaxshi.
+      tokens: [{surface: Bugun, lexeme: bugun}, {surface: kun, lexemes: [{lexeme: kun, base: true}, {lexeme: nom}]}, {surface: juda, lexeme: juda}, {surface: yaxshi, lexeme: yaxshi}]
+      reverse: Bugun kun juda yaxshi
+    uz-Cyrl/standard:
+      text: Бугун кун жуда яхши.
+      tokens: [{surface: Бугун, lexeme: bugun}, {surface: кун, lexemes: [{lexeme: kun, base: true}, {lexeme: nom}]}, {surface: жуда, lexeme: juda}, {surface: яхши, lexeme: yaxshi}]
+      reverse: Бугун кун жуда яхши
+  translations:
+    en: |-
+      Today is a very good day.
+      The day is very good today.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv05.11
+  node: uz.cv05.week
+  forms:
+    uz-Latn/standard:
+      text: Dushanbadan jumagacha ishlayman.
+      tokens: [{surface: Dushanbadan, lexemes: [{lexeme: dushanba, surface: Dushanba, base: true}, {lexeme: abl, surface: dan}]}, {surface: jumagacha, lexemes: [{lexeme: juma, surface: juma, base: true},
+            {lexeme: term, surface: gacha}]}, {surface: ishlayman, lexemes: [{lexeme: ishlamoq, surface: ishla, base: true}, {lexeme: pres, surface: y}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: Dushanbadan jumagacha ishlayman
+    uz-Cyrl/standard:
+      text: Душанбадан жумагача ишлайман.
+      tokens: [{surface: Душанбадан, lexemes: [{lexeme: dushanba, surface: Душанба, base: true}, {lexeme: abl, surface: дан}]}, {surface: жумагача, lexemes: [{lexeme: juma, surface: жума, base: true}, {
+              lexeme: term, surface: гача}]}, {surface: ишлайман, lexemes: [{lexeme: ishlamoq, surface: ишла, base: true}, {lexeme: pres, surface: й}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: Душанбадан жумагача ишлайман
+  translations:
+    en: |-
+      I work from Monday to Friday.
+      I work Monday to Friday.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv05.12
+  node: uz.cv05.week
+  forms:
+    uz-Latn/standard:
+      text: Shanba kuni bozorga boramiz.
+      tokens: [{surface: Shanba, lexemes: [{lexeme: shanba, base: true}, {lexeme: nom}]}, {surface: kuni, lexemes: [{lexeme: kun, surface: kun, base: true}, {lexeme: poss-3, surface: i}, {lexeme: nom}]},
+        {surface: bozorga, lexemes: [{lexeme: bozor, surface: bozor, base: true}, {lexeme: dat, surface: ga}]}, {surface: boramiz, lexemes: [{lexeme: bormoq, surface: bor, base: true}, {lexeme: pres, surface: a},
+            {lexeme: cop-1pl, surface: miz}]}]
+      reverse: Shanba kuni bozorga boramiz
+    uz-Cyrl/standard:
+      text: Шанба куни бозорга борамиз.
+      tokens: [{surface: Шанба, lexemes: [{lexeme: shanba, base: true}, {lexeme: nom}]}, {surface: куни, lexemes: [{lexeme: kun, surface: кун, base: true}, {lexeme: poss-3, surface: и}, {lexeme: nom}]},
+        {surface: бозорга, lexemes: [{lexeme: bozor, surface: бозор, base: true}, {lexeme: dat, surface: га}]}, {surface: борамиз, lexemes: [{lexeme: bormoq, surface: бор, base: true}, {lexeme: pres, surface: а},
+            {lexeme: cop-1pl, surface: миз}]}]
+      reverse: Шанба куни бозорга борамиз
+  translations:
+    en: |-
+      On Saturday we go to the bazaar.
+      On Saturdays we go to the market.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv05.13
+  node: uz.cv05.week
+  forms:
+    uz-Latn/standard:
+      text: Yakshanba dam olish kuni.
+      tokens: [{surface: Yakshanba, lexemes: [{lexeme: yakshanba, base: true}, {lexeme: nom}]}, {surface: dam, lexemes: [{lexeme: dam, base: true}, {lexeme: nom}]}, {surface: olish, lexemes: [{lexeme: olmoq,
+              surface: ol, base: true}, {lexeme: vn, surface: ish}]}, {surface: kuni, lexemes: [{lexeme: kun, surface: kun, base: true}, {lexeme: poss-3, surface: i}, {lexeme: nom}]}]
+      reverse: Yakshanba dam olish kuni
+    uz-Cyrl/standard:
+      text: Якшанба дам олиш куни.
+      tokens: [{surface: Якшанба, lexemes: [{lexeme: yakshanba, base: true}, {lexeme: nom}]}, {surface: дам, lexemes: [{lexeme: dam, base: true}, {lexeme: nom}]}, {surface: олиш, lexemes: [{lexeme: olmoq,
+              surface: ол, base: true}, {lexeme: vn, surface: иш}]}, {surface: куни, lexemes: [{lexeme: kun, surface: кун, base: true}, {lexeme: poss-3, surface: и}, {lexeme: nom}]}]
+      reverse: Якшанба дам олиш куни
+  translations:
+    en: |-
+      Sunday is a day off.
+      Sunday is a day of rest.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv05.14
+  node: uz.cv05.week
+  forms:
+    uz-Latn/standard:
+      text: Ertaga seshanbami?
+      tokens: [{surface: Ertaga, lexeme: ertaga}, {surface: seshanbami, lexemes: [{lexeme: seshanba, surface: seshanba, base: true}, {lexeme: nom}, {lexeme: q, surface: mi}]}]
+      reverse: Ertaga seshanbami
+    uz-Cyrl/standard:
+      text: Эртага сешанбами?
+      tokens: [{surface: Эртага, lexeme: ertaga}, {surface: сешанбами, lexemes: [{lexeme: seshanba, surface: сешанба, base: true}, {lexeme: nom}, {lexeme: q, surface: ми}]}]
+      reverse: Эртага сешанбами
+  translations:
+    en: Is tomorrow Tuesday?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv05.15
+  node: uz.cv05.week
+  forms:
+    uz-Latn/standard:
+      text: Yoʻq, ertaga chorshanba. Payshanbadan keyin juma.
+      tokens: [{surface: Yoʻq, lexeme: yoq}, {surface: ertaga, lexeme: ertaga}, {surface: chorshanba, lexemes: [{lexeme: chorshanba, base: true}, {lexeme: nom}]}, {surface: Payshanbadan, lexemes: [{lexeme: payshanba,
+              surface: Payshanba, base: true}, {lexeme: abl, surface: dan}]}, {surface: keyin, lexeme: keyin}, {surface: juma, lexemes: [{lexeme: juma, base: true}, {lexeme: nom}]}]
+      reverse: Yoʻq ertaga chorshanba Payshanbadan keyin juma
+    uz-Cyrl/standard:
+      text: Йўқ, эртага чоршанба. Пайшанбадан кейин жума.
+      tokens: [{surface: Йўқ, lexeme: yoq}, {surface: эртага, lexeme: ertaga}, {surface: чоршанба, lexemes: [{lexeme: chorshanba, base: true}, {lexeme: nom}]}, {surface: Пайшанбадан, lexemes: [{lexeme: payshanba,
+              surface: Пайшанба, base: true}, {lexeme: abl, surface: дан}]}, {surface: кейин, lexeme: keyin}, {surface: жума, lexemes: [{lexeme: juma, base: true}, {lexeme: nom}]}]
+      reverse: Йўқ эртага чоршанба Пайшанбадан кейин жума
+  translations:
+    en: |-
+      No, tomorrow is Wednesday. After Thursday comes Friday.
+      No, tomorrow is Wednesday. Friday is after Thursday.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+stories:
+- id: uz.story.cv05
+  node: uz.cv05.story
+  title:
+    en: Sunday
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+  characters:
+  - id: malika
+    speaker: f
+    name:
+      uz-Latn/standard: Malika
+      uz-Cyrl/standard: Малика
+  - id: bobur
+    speaker: m
+    name:
+      uz-Latn/standard: Bobur
+      uz-Cyrl/standard: Бобур
+  steps:
+  - line:
+      speaker: malika
+      forms:
+        uz-Latn/standard:
+          text: Bobur, bugun nima qilasan?
+          tokens: [{surface: Bobur, lexemes: [{lexeme: bobur, base: true}, {lexeme: nom}]}, {surface: bugun, lexeme: bugun}, {surface: nima, lexemes: [{lexeme: nima, base: true}, {lexeme: nom}]}, {surface: qilasan,
+              lexemes: [{lexeme: qilmoq, surface: qil, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-2sg, surface: san}]}]
+        uz-Cyrl/standard:
+          text: Бобур, бугун нима қиласан?
+          tokens: [{surface: Бобур, lexemes: [{lexeme: bobur, base: true}, {lexeme: nom}]}, {surface: бугун, lexeme: bugun}, {surface: нима, lexemes: [{lexeme: nima, base: true}, {lexeme: nom}]}, {surface: қиласан,
+              lexemes: [{lexeme: qilmoq, surface: қил, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-2sg, surface: сан}]}]
+      translations:
+        en: Bobur, what are you doing today?
+  - line:
+      speaker: bobur
+      forms:
+        uz-Latn/standard:
+          text: Bugun yakshanba. Men uxlayman!
+          tokens: [{surface: Bugun, lexeme: bugun}, {surface: yakshanba, lexemes: [{lexeme: yakshanba, base: true}, {lexeme: nom}]}, {surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]},
+            {surface: uxlayman, lexemes: [{lexeme: uxlamoq, surface: uxla, base: true}, {lexeme: pres, surface: y}, {lexeme: cop-1sg, surface: man}]}]
+        uz-Cyrl/standard:
+          text: Бугун якшанба. Мен ухлайман!
+          tokens: [{surface: Бугун, lexeme: bugun}, {surface: якшанба, lexemes: [{lexeme: yakshanba, base: true}, {lexeme: nom}]}, {surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {
+              surface: ухлайман, lexemes: [{lexeme: uxlamoq, surface: ухла, base: true}, {lexeme: pres, surface: й}, {lexeme: cop-1sg, surface: ман}]}]
+      translations:
+        en: Today is Sunday. I'm going to sleep!
+  - line:
+      speaker: malika
+      forms:
+        uz-Latn/standard:
+          text: Hozir soat oʻnmi?
+          tokens: [{surface: Hozir, lexeme: hozir}, {surface: soat, lexemes: [{lexeme: soat, base: true}, {lexeme: nom}]}, {surface: oʻnmi, lexemes: [{lexeme: 'on', surface: oʻn, base: true}, {lexeme: q,
+                  surface: mi}]}]
+        uz-Cyrl/standard:
+          text: Ҳозир соат ўнми?
+          tokens: [{surface: Ҳозир, lexeme: hozir}, {surface: соат, lexemes: [{lexeme: soat, base: true}, {lexeme: nom}]}, {surface: ўнми, lexemes: [{lexeme: 'on', surface: ўн, base: true}, {lexeme: q,
+                  surface: ми}]}]
+      translations:
+        en: Is it ten o'clock now?
+  - choose:
+      prompt:
+        en: What does Bobur want to do?
+      options:
+      - en: Sleep
+      - en: Work
+      - en: Go to school
+      answer: 0
+  - line:
+      speaker: malika
+      forms:
+        uz-Latn/standard:
+          text: Tur! Nonushta tayyor.
+          tokens: [{surface: Tur, lexemes: [{lexeme: turmoq, base: true}, {lexeme: imp.sg}]}, {surface: Nonushta, lexemes: [{lexeme: nonushta, base: true}, {lexeme: nom}]}, {surface: tayyor, lexeme: tayyor}]
+        uz-Cyrl/standard:
+          text: Тур! Нонушта тайёр.
+          tokens: [{surface: Тур, lexemes: [{lexeme: turmoq, base: true}, {lexeme: imp.sg}]}, {surface: Нонушта, lexemes: [{lexeme: nonushta, base: true}, {lexeme: nom}]}, {surface: тайёр, lexeme: tayyor}]
+      translations:
+        en: Get up! Breakfast is ready.
+  - line:
+      speaker: bobur
+      forms:
+        uz-Latn/standard:
+          text: Nonushtadan keyin kitob oʻqiyman.
+          tokens: [{surface: Nonushtadan, lexemes: [{lexeme: nonushta, surface: Nonushta, base: true}, {lexeme: abl, surface: dan}]}, {surface: keyin, lexeme: keyin}, {surface: kitob, lexemes: [{lexeme: kitob,
+                  base: true}, {lexeme: nom}]}, {surface: oʻqiyman, lexemes: [{lexeme: oqimoq, surface: oʻqi, base: true}, {lexeme: pres, surface: y}, {lexeme: cop-1sg, surface: man}]}]
+        uz-Cyrl/standard:
+          text: Нонуштадан кейин китоб ўқийман.
+          tokens: [{surface: Нонуштадан, lexemes: [{lexeme: nonushta, surface: Нонушта, base: true}, {lexeme: abl, surface: дан}]}, {surface: кейин, lexeme: keyin}, {surface: китоб, lexemes: [{lexeme: kitob,
+                  base: true}, {lexeme: nom}]}, {surface: ўқийман, lexemes: [{lexeme: oqimoq, surface: ўқи, base: true}, {lexeme: pres, surface: й}, {lexeme: cop-1sg, surface: ман}]}]
+      translations:
+        en: After breakfast I'll read a book.
+  - line:
+      speaker: malika
+      forms:
+        uz-Latn/standard:
+          text: Kechqurun bozorga boraylik.
+          tokens: [{surface: Kechqurun, lexeme: kechqurun}, {surface: bozorga, lexemes: [{lexeme: bozor, surface: bozor, base: true}, {lexeme: dat, surface: ga}]}, {surface: boraylik, lexemes: [{lexeme: bormoq,
+                  surface: bor, base: true}, {lexeme: opt-1pl, surface: aylik}]}]
+        uz-Cyrl/standard:
+          text: Кечқурун бозорга борайлик.
+          tokens: [{surface: Кечқурун, lexeme: kechqurun}, {surface: бозорга, lexemes: [{lexeme: bozor, surface: бозор, base: true}, {lexeme: dat, surface: га}]}, {surface: борайлик, lexemes: [{lexeme: bormoq,
+                  surface: бор, base: true}, {lexeme: opt-1pl, surface: айлик}]}]
+      translations:
+        en: In the evening let's go to the bazaar.
+  - choose:
+      prompt:
+        en: When will they go to the bazaar?
+      options:
+      - en: In the evening
+      - en: In the morning
+      - en: On Monday
+      answer: 0

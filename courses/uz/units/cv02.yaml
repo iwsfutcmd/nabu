@@ -1,0 +1,450 @@
+# uz's closed-first track (ADR 0162), vocabulary phase, unit 2: the house and its rooms. The main track's words;
+# new sentences and a story.
+# Written by the track's generator (reference library: nabu/notes/uz/closed); drafted by an LLM, every sentence REVIEW.
+id: cv02
+title:
+  en: At home
+cefr: A1
+phase: vocabulary
+nodes:
+- id: uz.cv02.house
+  kind: lesson
+  introduces:
+  - lexeme:yangi
+  - lexeme:eski
+  - lexeme:toshkent
+  - lexeme:samarqand
+- id: uz.cv02.rooms
+  kind: lesson
+  introduces:
+  - lexeme:xona
+  - lexeme:oshxona
+  - lexeme:toza
+  - lexeme:stol
+- id: uz.cv02.things
+  kind: lesson
+  introduces:
+  - lexeme:telefon
+  - lexeme:ust
+  - lexeme:mushuk
+  - lexeme:divan
+  - lexeme:kalit
+  - lexeme:deraza
+  - lexeme:yon
+- id: uz.cv02.story
+  kind: story
+sentences:
+- id: s.cv02.1
+  node: uz.cv02.house
+  forms:
+    uz-Latn/standard:
+      text: Bu uyimiz.
+      tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: uyimiz, lexemes: [{lexeme: uy, surface: uy, base: true}, {lexeme: poss-1pl, surface: imiz}, {lexeme: nom}]}]
+      reverse: Bu uyimiz
+    uz-Cyrl/standard:
+      text: Бу уйимиз.
+      tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: уйимиз, lexemes: [{lexeme: uy, surface: уй, base: true}, {lexeme: poss-1pl, surface: имиз}, {lexeme: nom}]}]
+      reverse: Бу уйимиз
+  translations:
+    en: |-
+      This is our house.
+      This is our home.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv02.2
+  node: uz.cv02.house
+  forms:
+    uz-Latn/standard:
+      text: Uyimiz yangi.
+      tokens: [{surface: Uyimiz, lexemes: [{lexeme: uy, surface: Uy, base: true}, {lexeme: poss-1pl, surface: imiz}, {lexeme: nom}]}, {surface: yangi, lexeme: yangi}]
+      reverse: Uyimiz yangi
+    uz-Cyrl/standard:
+      text: Уйимиз янги.
+      tokens: [{surface: Уйимиз, lexemes: [{lexeme: uy, surface: Уй, base: true}, {lexeme: poss-1pl, surface: имиз}, {lexeme: nom}]}, {surface: янги, lexeme: yangi}]
+      reverse: Уйимиз янги
+  translations:
+    en: Our house is new.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv02.3
+  node: uz.cv02.house
+  forms:
+    uz-Latn/standard:
+      text: Ularning uyi eski.
+      tokens: [{surface: Ularning, lexemes: [{lexeme: ular, surface: Ular, base: true}, {lexeme: gen, surface: ning}]}, {surface: uyi, lexemes: [{lexeme: uy, surface: uy, base: true}, {lexeme: poss-3, surface: i},
+            {lexeme: nom}]}, {surface: eski, lexeme: eski}]
+      reverse: Ularning uyi eski
+    uz-Cyrl/standard:
+      text: Уларнинг уйи эски.
+      tokens: [{surface: Уларнинг, lexemes: [{lexeme: ular, surface: Улар, base: true}, {lexeme: gen, surface: нинг}]}, {surface: уйи, lexemes: [{lexeme: uy, surface: уй, base: true}, {lexeme: poss-3, surface: и},
+            {lexeme: nom}]}, {surface: эски, lexeme: eski}]
+      reverse: Уларнинг уйи эски
+  translations:
+    en: Their house is old.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv02.4
+  node: uz.cv02.house
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Uyingiz Toshkentdami?
+      tokens: [{surface: Uyingiz, lexemes: [{lexeme: uy, surface: Uy, base: true}, {lexeme: poss-2, surface: ingiz}, {lexeme: nom}]}, {surface: Toshkentdami, lexemes: [{lexeme: toshkent, surface: Toshkent,
+              base: true}, {lexeme: loc, surface: da}, {lexeme: q, surface: mi}]}]
+      reverse: Uyingiz Toshkentdami
+    uz-Cyrl/standard:
+      text: Уйингиз Тошкентдами?
+      tokens: [{surface: Уйингиз, lexemes: [{lexeme: uy, surface: Уй, base: true}, {lexeme: poss-2, surface: ингиз}, {lexeme: nom}]}, {surface: Тошкентдами, lexemes: [{lexeme: toshkent, surface: Тошкент,
+              base: true}, {lexeme: loc, surface: да}, {lexeme: q, surface: ми}]}]
+      reverse: Уйингиз Тошкентдами
+  translations:
+    en: |-
+      Is your house in Tashkent?
+      Is your home in Tashkent?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv02.5
+  node: uz.cv02.house
+  forms:
+    uz-Latn/standard:
+      text: Yoʻq, Samarqandda.
+      tokens: [{surface: Yoʻq, lexeme: yoq}, {surface: Samarqandda, lexemes: [{lexeme: samarqand, surface: Samarqand, base: true}, {lexeme: loc, surface: da}]}]
+      reverse: Yoʻq Samarqandda
+    uz-Cyrl/standard:
+      text: Йўқ, Самарқандда.
+      tokens: [{surface: Йўқ, lexeme: yoq}, {surface: Самарқандда, lexemes: [{lexeme: samarqand, surface: Самарқанд, base: true}, {lexeme: loc, surface: да}]}]
+      reverse: Йўқ Самарқандда
+  translations:
+    en: |-
+      No, in Samarkand.
+      No, it's in Samarkand.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv02.6
+  node: uz.cv02.rooms
+  forms:
+    uz-Latn/standard:
+      text: Uyda uchta xona bor.
+      tokens: [{surface: Uyda, lexemes: [{lexeme: uy, surface: Uy, base: true}, {lexeme: loc, surface: da}]}, {surface: uchta, lexemes: [{lexeme: uch, surface: uch, base: true}, {lexeme: count, surface: ta}]},
+        {surface: xona, lexemes: [{lexeme: xona, base: true}, {lexeme: nom}]}, {surface: bor, lexeme: bor}]
+      reverse: Uyda uchta xona bor
+    uz-Cyrl/standard:
+      text: Уйда учта хона бор.
+      tokens: [{surface: Уйда, lexemes: [{lexeme: uy, surface: Уй, base: true}, {lexeme: loc, surface: да}]}, {surface: учта, lexemes: [{lexeme: uch, surface: уч, base: true}, {lexeme: count, surface: та}]},
+        {surface: хона, lexemes: [{lexeme: xona, base: true}, {lexeme: nom}]}, {surface: бор, lexeme: bor}]
+      reverse: Уйда учта хона бор
+  translations:
+    en: |-
+      There are three rooms in the house.
+      The house has three rooms.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv02.7
+  node: uz.cv02.rooms
+  forms:
+    uz-Latn/standard:
+      text: Oshxona toza.
+      tokens: [{surface: Oshxona, lexemes: [{lexeme: oshxona, base: true}, {lexeme: nom}]}, {surface: toza, lexeme: toza}]
+      reverse: Oshxona toza
+    uz-Cyrl/standard:
+      text: Ошхона тоза.
+      tokens: [{surface: Ошхона, lexemes: [{lexeme: oshxona, base: true}, {lexeme: nom}]}, {surface: тоза, lexeme: toza}]
+      reverse: Ошхона тоза
+  translations:
+    en: The kitchen is clean.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv02.8
+  node: uz.cv02.rooms
+  forms:
+    uz-Latn/standard:
+      text: Onam oshxonada.
+      tokens: [{surface: Onam, lexemes: [{lexeme: ona, surface: Ona, base: true}, {lexeme: poss-1sg, surface: m}, {lexeme: nom}]}, {surface: oshxonada, lexemes: [{lexeme: oshxona, surface: oshxona, base: true},
+            {lexeme: loc, surface: da}]}]
+      reverse: Onam oshxonada
+    uz-Cyrl/standard:
+      text: Онам ошхонада.
+      tokens: [{surface: Онам, lexemes: [{lexeme: ona, surface: Она, base: true}, {lexeme: poss-1sg, surface: м}, {lexeme: nom}]}, {surface: ошхонада, lexemes: [{lexeme: oshxona, surface: ошхона, base: true},
+            {lexeme: loc, surface: да}]}]
+      reverse: Онам ошхонада
+  translations:
+    en: |-
+      My mother is in the kitchen.
+      My mom is in the kitchen.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv02.9
+  node: uz.cv02.rooms
+  forms:
+    uz-Latn/standard:
+      text: Oshxonada stol bor.
+      tokens: [{surface: Oshxonada, lexemes: [{lexeme: oshxona, surface: Oshxona, base: true}, {lexeme: loc, surface: da}]}, {surface: stol, lexemes: [{lexeme: stol, base: true}, {lexeme: nom}]}, {surface: bor,
+          lexeme: bor}]
+      reverse: Oshxonada stol bor
+    uz-Cyrl/standard:
+      text: Ошхонада стол бор.
+      tokens: [{surface: Ошхонада, lexemes: [{lexeme: oshxona, surface: Ошхона, base: true}, {lexeme: loc, surface: да}]}, {surface: стол, lexemes: [{lexeme: stol, base: true}, {lexeme: nom}]}, {surface: бор,
+          lexeme: bor}]
+      reverse: Ошхонада стол бор
+  translations:
+    en: |-
+      There is a table in the kitchen.
+      The kitchen has a table.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv02.10
+  node: uz.cv02.rooms
+  forms:
+    uz-Latn/standard:
+      text: Xonalar katta va toza.
+      tokens: [{surface: Xonalar, lexemes: [{lexeme: xona, surface: Xona, base: true}, {lexeme: pl, surface: lar}, {lexeme: nom}]}, {surface: katta, lexeme: katta}, {surface: va, lexeme: va}, {surface: toza,
+          lexeme: toza}]
+      reverse: Xonalar katta va toza
+    uz-Cyrl/standard:
+      text: Хоналар катта ва тоза.
+      tokens: [{surface: Хоналар, lexemes: [{lexeme: xona, surface: Хона, base: true}, {lexeme: pl, surface: лар}, {lexeme: nom}]}, {surface: катта, lexeme: katta}, {surface: ва, lexeme: va}, {surface: тоза,
+          lexeme: toza}]
+      reverse: Хоналар катта ва тоза
+  translations:
+    en: The rooms are big and clean.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv02.11
+  node: uz.cv02.rooms
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    uz-Latn/standard:
+      text: Bu xonam, u xonang.
+      tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: xonam, lexemes: [{lexeme: xona, surface: xona, base: true}, {lexeme: poss-1sg, surface: m}, {lexeme: nom}]}, {
+          surface: u, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: xonang, lexemes: [{lexeme: xona, surface: xona, base: true}, {lexeme: poss-2sg, surface: ng}, {lexeme: nom}]}]
+      reverse: Bu xonam u xonang
+    uz-Cyrl/standard:
+      text: Бу хонам, у хонанг.
+      tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: хонам, lexemes: [{lexeme: xona, surface: хона, base: true}, {lexeme: poss-1sg, surface: м}, {lexeme: nom}]}, {
+          surface: у, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: хонанг, lexemes: [{lexeme: xona, surface: хона, base: true}, {lexeme: poss-2sg, surface: нг}, {lexeme: nom}]}]
+      reverse: Бу хонам у хонанг
+  translations:
+    en: |-
+      This is my room, that is your room.
+      This is my room, that one is yours.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv02.12
+  node: uz.cv02.things
+  forms:
+    uz-Latn/standard:
+      text: Telefon stol ustida.
+      tokens: [{surface: Telefon, lexemes: [{lexeme: telefon, base: true}, {lexeme: nom}]}, {surface: stol, lexemes: [{lexeme: stol, base: true}, {lexeme: nom}]}, {surface: ustida, lexemes: [{lexeme: ust,
+              surface: ust, base: true}, {lexeme: poss-3, surface: i}, {lexeme: loc, surface: da}]}]
+      reverse: Telefon stol ustida
+    uz-Cyrl/standard:
+      text: Телефон стол устида.
+      tokens: [{surface: Телефон, lexemes: [{lexeme: telefon, base: true}, {lexeme: nom}]}, {surface: стол, lexemes: [{lexeme: stol, base: true}, {lexeme: nom}]}, {surface: устида, lexemes: [{lexeme: ust,
+              surface: уст, base: true}, {lexeme: poss-3, surface: и}, {lexeme: loc, surface: да}]}]
+      reverse: Телефон стол устида
+  translations:
+    en: The phone is on the table.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv02.13
+  node: uz.cv02.things
+  forms:
+    uz-Latn/standard:
+      text: Mushuk divanda.
+      tokens: [{surface: Mushuk, lexemes: [{lexeme: mushuk, base: true}, {lexeme: nom}]}, {surface: divanda, lexemes: [{lexeme: divan, surface: divan, base: true}, {lexeme: loc, surface: da}]}]
+      reverse: Mushuk divanda
+    uz-Cyrl/standard:
+      text: Мушук диванда.
+      tokens: [{surface: Мушук, lexemes: [{lexeme: mushuk, base: true}, {lexeme: nom}]}, {surface: диванда, lexemes: [{lexeme: divan, surface: диван, base: true}, {lexeme: loc, surface: да}]}]
+      reverse: Мушук диванда
+  translations:
+    en: The cat is on the sofa.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv02.14
+  node: uz.cv02.things
+  forms:
+    uz-Latn/standard:
+      text: Kalitim qani?
+      tokens: [{surface: Kalitim, lexemes: [{lexeme: kalit, surface: Kalit, base: true}, {lexeme: poss-1sg, surface: im}, {lexeme: nom}]}, {surface: qani, lexeme: qani}]
+      reverse: Kalitim qani
+    uz-Cyrl/standard:
+      text: Калитим қани?
+      tokens: [{surface: Калитим, lexemes: [{lexeme: kalit, surface: Калит, base: true}, {lexeme: poss-1sg, surface: им}, {lexeme: nom}]}, {surface: қани, lexeme: qani}]
+      reverse: Калитим қани
+  translations:
+    en: |-
+      Where is my key?
+      Where's my key?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv02.15
+  node: uz.cv02.things
+  forms:
+    uz-Latn/standard:
+      text: Kalit deraza yonida.
+      tokens: [{surface: Kalit, lexemes: [{lexeme: kalit, base: true}, {lexeme: nom}]}, {surface: deraza, lexemes: [{lexeme: deraza, base: true}, {lexeme: nom}]}, {surface: yonida, lexemes: [{lexeme: yon,
+              surface: yon, base: true}, {lexeme: poss-3, surface: i}, {lexeme: loc, surface: da}]}]
+      reverse: Kalit deraza yonida
+    uz-Cyrl/standard:
+      text: Калит дераза ёнида.
+      tokens: [{surface: Калит, lexemes: [{lexeme: kalit, base: true}, {lexeme: nom}]}, {surface: дераза, lexemes: [{lexeme: deraza, base: true}, {lexeme: nom}]}, {surface: ёнида, lexemes: [{lexeme: yon,
+              surface: ён, base: true}, {lexeme: poss-3, surface: и}, {lexeme: loc, surface: да}]}]
+      reverse: Калит дераза ёнида
+  translations:
+    en: |-
+      The key is by the window.
+      The key is next to the window.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv02.16
+  node: uz.cv02.things
+  forms:
+    uz-Latn/standard:
+      text: Mushuklarimiz yoʻq.
+      tokens: [{surface: Mushuklarimiz, lexemes: [{lexeme: mushuk, surface: Mushuk, base: true}, {lexeme: pl, surface: lar}, {lexeme: poss-1pl, surface: imiz}, {lexeme: nom}]}, {surface: yoʻq, lexeme: yoq}]
+      reverse: Mushuklarimiz yoʻq
+    uz-Cyrl/standard:
+      text: Мушукларимиз йўқ.
+      tokens: [{surface: Мушукларимиз, lexemes: [{lexeme: mushuk, surface: Мушук, base: true}, {lexeme: pl, surface: лар}, {lexeme: poss-1pl, surface: имиз}, {lexeme: nom}]}, {surface: йўқ, lexeme: yoq}]
+      reverse: Мушукларимиз йўқ
+  translations:
+    en: |-
+      We have no cats.
+      We don't have cats.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+stories:
+- id: uz.story.cv02
+  node: uz.cv02.story
+  title:
+    en: Where is the key?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+  characters:
+  - id: bobur
+    speaker: m
+    name:
+      uz-Latn/standard: Bobur
+      uz-Cyrl/standard: Бобур
+  - id: malika
+    speaker: f
+    name:
+      uz-Latn/standard: Malika
+      uz-Cyrl/standard: Малика
+  steps:
+  - line:
+      speaker: bobur
+      forms:
+        uz-Latn/standard:
+          text: Malika, kalitim qani?
+          tokens: [{surface: Malika, lexemes: [{lexeme: malika, base: true}, {lexeme: nom}]}, {surface: kalitim, lexemes: [{lexeme: kalit, surface: kalit, base: true}, {lexeme: poss-1sg, surface: im}, {
+                  lexeme: nom}]}, {surface: qani, lexeme: qani}]
+        uz-Cyrl/standard:
+          text: Малика, калитим қани?
+          tokens: [{surface: Малика, lexemes: [{lexeme: malika, base: true}, {lexeme: nom}]}, {surface: калитим, lexemes: [{lexeme: kalit, surface: калит, base: true}, {lexeme: poss-1sg, surface: им}, {
+                  lexeme: nom}]}, {surface: қани, lexeme: qani}]
+      translations:
+        en: Malika, where is my key?
+  - line:
+      speaker: malika
+      forms:
+        uz-Latn/standard:
+          text: Stol ustida emasmi?
+          tokens: [{surface: Stol, lexemes: [{lexeme: stol, base: true}, {lexeme: nom}]}, {surface: ustida, lexemes: [{lexeme: ust, surface: ust, base: true}, {lexeme: poss-3, surface: i}, {lexeme: loc,
+                  surface: da}]}, {surface: emasmi, lexemes: [{lexeme: emas, surface: emas, base: true}, {lexeme: q, surface: mi}]}]
+        uz-Cyrl/standard:
+          text: Стол устида эмасми?
+          tokens: [{surface: Стол, lexemes: [{lexeme: stol, base: true}, {lexeme: nom}]}, {surface: устида, lexemes: [{lexeme: ust, surface: уст, base: true}, {lexeme: poss-3, surface: и}, {lexeme: loc,
+                  surface: да}]}, {surface: эмасми, lexemes: [{lexeme: emas, surface: эмас, base: true}, {lexeme: q, surface: ми}]}]
+      translations:
+        en: Isn't it on the table?
+  - line:
+      speaker: bobur
+      forms:
+        uz-Latn/standard:
+          text: Yoʻq, stol ustida telefon bor, kalit yoʻq.
+          tokens: [{surface: Yoʻq, lexeme: yoq}, {surface: stol, lexemes: [{lexeme: stol, base: true}, {lexeme: nom}]}, {surface: ustida, lexemes: [{lexeme: ust, surface: ust, base: true}, {lexeme: poss-3,
+                  surface: i}, {lexeme: loc, surface: da}]}, {surface: telefon, lexemes: [{lexeme: telefon, base: true}, {lexeme: nom}]}, {surface: bor, lexeme: bor}, {surface: kalit, lexemes: [{lexeme: kalit,
+                  base: true}, {lexeme: nom}]}, {surface: yoʻq, lexeme: yoq}]
+        uz-Cyrl/standard:
+          text: Йўқ, стол устида телефон бор, калит йўқ.
+          tokens: [{surface: Йўқ, lexeme: yoq}, {surface: стол, lexemes: [{lexeme: stol, base: true}, {lexeme: nom}]}, {surface: устида, lexemes: [{lexeme: ust, surface: уст, base: true}, {lexeme: poss-3,
+                  surface: и}, {lexeme: loc, surface: да}]}, {surface: телефон, lexemes: [{lexeme: telefon, base: true}, {lexeme: nom}]}, {surface: бор, lexeme: bor}, {surface: калит, lexemes: [{lexeme: kalit,
+                  base: true}, {lexeme: nom}]}, {surface: йўқ, lexeme: yoq}]
+      translations:
+        en: No, the phone is on the table, the key isn't there.
+  - choose:
+      prompt:
+        en: What is on the table?
+      options:
+      - en: The phone
+      - en: The key
+      - en: The cat
+      answer: 0
+  - line:
+      speaker: malika
+      forms:
+        uz-Latn/standard:
+          text: Oshxonadami?
+          tokens: [{surface: Oshxonadami, lexemes: [{lexeme: oshxona, surface: Oshxona, base: true}, {lexeme: loc, surface: da}, {lexeme: q, surface: mi}]}]
+        uz-Cyrl/standard:
+          text: Ошхонадами?
+          tokens: [{surface: Ошхонадами, lexemes: [{lexeme: oshxona, surface: Ошхона, base: true}, {lexeme: loc, surface: да}, {lexeme: q, surface: ми}]}]
+      translations:
+        en: In the kitchen?
+  - line:
+      speaker: bobur
+      forms:
+        uz-Latn/standard:
+          text: Oshxonada ham yoʻq.
+          tokens: [{surface: Oshxonada, lexemes: [{lexeme: oshxona, surface: Oshxona, base: true}, {lexeme: loc, surface: da}]}, {surface: ham, lexeme: ham}, {surface: yoʻq, lexeme: yoq}]
+        uz-Cyrl/standard:
+          text: Ошхонада ҳам йўқ.
+          tokens: [{surface: Ошхонада, lexemes: [{lexeme: oshxona, surface: Ошхона, base: true}, {lexeme: loc, surface: да}]}, {surface: ҳам, lexeme: ham}, {surface: йўқ, lexeme: yoq}]
+      translations:
+        en: Not in the kitchen either.
+  - line:
+      speaker: malika
+      forms:
+        uz-Latn/standard:
+          text: Mana! Divanda, mushuk yonida!
+          tokens: [{surface: Mana, lexeme: mana}, {surface: Divanda, lexemes: [{lexeme: divan, surface: Divan, base: true}, {lexeme: loc, surface: da}]}, {surface: mushuk, lexemes: [{lexeme: mushuk, base: true},
+                {lexeme: nom}]}, {surface: yonida, lexemes: [{lexeme: yon, surface: yon, base: true}, {lexeme: poss-3, surface: i}, {lexeme: loc, surface: da}]}]
+        uz-Cyrl/standard:
+          text: Мана! Диванда, мушук ёнида!
+          tokens: [{surface: Мана, lexeme: mana}, {surface: Диванда, lexemes: [{lexeme: divan, surface: Диван, base: true}, {lexeme: loc, surface: да}]}, {surface: мушук, lexemes: [{lexeme: mushuk, base: true},
+                {lexeme: nom}]}, {surface: ёнида, lexemes: [{lexeme: yon, surface: ён, base: true}, {lexeme: poss-3, surface: и}, {lexeme: loc, surface: да}]}]
+      translations:
+        en: Here! On the sofa, next to the cat!
+  - choose:
+      prompt:
+        en: Where was the key?
+      options:
+      - en: On the sofa
+      - en: In the kitchen
+      - en: By the window
+      answer: 0

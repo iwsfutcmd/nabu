@@ -1,0 +1,450 @@
+# uz's closed-first track (ADR 0162), vocabulary phase, unit 8: the weather, the seasons and a journey. The main track's
+# words; new sentences and a story.
+# Written by the track's generator (reference library: nabu/notes/uz/closed); drafted by an LLM, every sentence REVIEW.
+id: cv08
+title:
+  en: Weather and travel
+cefr: A1
+phase: vocabulary
+nodes:
+- id: uz.cv08.weather
+  kind: lesson
+  introduces:
+  - lexeme:havo
+  - lexeme:yomgir
+  - lexeme:yogmoq
+  - lexeme:qish
+  - lexeme:qor
+  - lexeme:yoz
+- id: uz.cv08.seasons
+  kind: lesson
+  introduces:
+  - lexeme:fasl
+  - lexeme:bahor
+  - lexeme:kuz
+  - lexeme:kelasi
+  - lexeme:xiva
+  - lexeme:buxoro
+- id: uz.cv08.trip
+  kind: lesson
+  introduces:
+  - lexeme:poyezd
+  - lexeme:bilet
+  - lexeme:samolyot
+  - lexeme:mehmonxona
+  - lexeme:yol
+- id: uz.cv08.story
+  kind: story
+sentences:
+- id: s.cv08.1
+  node: uz.cv08.weather
+  forms:
+    uz-Latn/standard:
+      text: Bugun havo qanday?
+      tokens: [{surface: Bugun, lexeme: bugun}, {surface: havo, lexemes: [{lexeme: havo, base: true}, {lexeme: nom}]}, {surface: qanday, lexeme: qanday}]
+      reverse: Bugun havo qanday
+    uz-Cyrl/standard:
+      text: Бугун ҳаво қандай?
+      tokens: [{surface: Бугун, lexeme: bugun}, {surface: ҳаво, lexemes: [{lexeme: havo, base: true}, {lexeme: nom}]}, {surface: қандай, lexeme: qanday}]
+      reverse: Бугун ҳаво қандай
+  translations:
+    en: |-
+      What is the weather like today?
+      How is the weather today?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv08.2
+  node: uz.cv08.weather
+  forms:
+    uz-Latn/standard:
+      text: Havo issiq.
+      tokens: [{surface: Havo, lexemes: [{lexeme: havo, base: true}, {lexeme: nom}]}, {surface: issiq, lexeme: issiq}]
+      reverse: Havo issiq
+    uz-Cyrl/standard:
+      text: Ҳаво иссиқ.
+      tokens: [{surface: Ҳаво, lexemes: [{lexeme: havo, base: true}, {lexeme: nom}]}, {surface: иссиқ, lexeme: issiq}]
+      reverse: Ҳаво иссиқ
+  translations:
+    en: |-
+      The weather is hot.
+      It's warm.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv08.3
+  node: uz.cv08.weather
+  forms:
+    uz-Latn/standard:
+      text: Yomgʻir yogʻyapti.
+      tokens: [{surface: Yomgʻir, lexemes: [{lexeme: yomgir, base: true}, {lexeme: nom}]}, {surface: yogʻyapti, lexemes: [{lexeme: yogmoq, surface: yogʻ, base: true}, {lexeme: prog, surface: yap}, {lexeme: pres-3sg,
+              surface: ti}]}]
+      reverse: Yomgʻir yogʻyapti
+    uz-Cyrl/standard:
+      text: Ёмғир ёғяпти.
+      tokens: [{surface: Ёмғир, lexemes: [{lexeme: yomgir, base: true}, {lexeme: nom}]}, {surface: ёғяпти, lexemes: [{lexeme: yogmoq, surface: ёғ, base: true}, {lexeme: prog, surface: яп}, {lexeme: pres-3sg,
+              surface: ти}]}]
+      reverse: Ёмғир ёғяпти
+  translations:
+    en: |-
+      It is raining.
+      It's raining.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv08.4
+  node: uz.cv08.weather
+  forms:
+    uz-Latn/standard:
+      text: Qishda qor yogʻadi.
+      tokens: [{surface: Qishda, lexemes: [{lexeme: qish, surface: Qish, base: true}, {lexeme: loc, surface: da}]}, {surface: qor, lexemes: [{lexeme: qor, base: true}, {lexeme: nom}]}, {surface: yogʻadi,
+          lexemes: [{lexeme: yogmoq, surface: yogʻ, base: true}, {lexeme: pres, surface: a}, {lexeme: pres-3sg, surface: di}]}]
+      reverse: Qishda qor yogʻadi
+    uz-Cyrl/standard:
+      text: Қишда қор ёғади.
+      tokens: [{surface: Қишда, lexemes: [{lexeme: qish, surface: Қиш, base: true}, {lexeme: loc, surface: да}]}, {surface: қор, lexemes: [{lexeme: qor, base: true}, {lexeme: nom}]}, {surface: ёғади, lexemes: [
+            {lexeme: yogmoq, surface: ёғ, base: true}, {lexeme: pres, surface: а}, {lexeme: pres-3sg, surface: ди}]}]
+      reverse: Қишда қор ёғади
+  translations:
+    en: |-
+      In winter it snows.
+      It snows in winter.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv08.5
+  node: uz.cv08.weather
+  forms:
+    uz-Latn/standard:
+      text: Yoz issiq, qish sovuq.
+      tokens: [{surface: Yoz, lexemes: [{lexeme: yoz, base: true}, {lexeme: nom}]}, {surface: issiq, lexeme: issiq}, {surface: qish, lexemes: [{lexeme: qish, base: true}, {lexeme: nom}]}, {surface: sovuq,
+          lexeme: sovuq}]
+      reverse: Yoz issiq qish sovuq
+    uz-Cyrl/standard:
+      text: Ёз иссиқ, қиш совуқ.
+      tokens: [{surface: Ёз, lexemes: [{lexeme: yoz, base: true}, {lexeme: nom}]}, {surface: иссиқ, lexeme: issiq}, {surface: қиш, lexemes: [{lexeme: qish, base: true}, {lexeme: nom}]}, {surface: совуқ,
+          lexeme: sovuq}]
+      reverse: Ёз иссиқ қиш совуқ
+  translations:
+    en: Summer is hot, winter is cold.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv08.6
+  node: uz.cv08.seasons
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Sizga qaysi fasl yoqadi?
+      tokens: [{surface: Sizga, lexemes: [{lexeme: siz, surface: Siz, base: true}, {lexeme: dat, surface: ga}]}, {surface: qaysi, lexeme: qaysi}, {surface: fasl, lexemes: [{lexeme: fasl, base: true}, {
+              lexeme: nom}]}, {surface: yoqadi, lexemes: [{lexeme: yoqmoq, surface: yoq, base: true}, {lexeme: pres, surface: a}, {lexeme: pres-3sg, surface: di}]}]
+      reverse: Sizga qaysi fasl yoqadi
+    uz-Cyrl/standard:
+      text: Сизга қайси фасл ёқади?
+      tokens: [{surface: Сизга, lexemes: [{lexeme: siz, surface: Сиз, base: true}, {lexeme: dat, surface: га}]}, {surface: қайси, lexeme: qaysi}, {surface: фасл, lexemes: [{lexeme: fasl, base: true}, {
+              lexeme: nom}]}, {surface: ёқади, lexemes: [{lexeme: yoqmoq, surface: ёқ, base: true}, {lexeme: pres, surface: а}, {lexeme: pres-3sg, surface: ди}]}]
+      reverse: Сизга қайси фасл ёқади
+  translations:
+    en: Which season do you like?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv08.7
+  node: uz.cv08.seasons
+  forms:
+    uz-Latn/standard:
+      text: Menga bahor yoqadi.
+      tokens: [{surface: Menga, lexemes: [{lexeme: men, surface: Men, base: true}, {lexeme: dat, surface: ga}]}, {surface: bahor, lexemes: [{lexeme: bahor, base: true}, {lexeme: nom}]}, {surface: yoqadi,
+          lexemes: [{lexeme: yoqmoq, surface: yoq, base: true}, {lexeme: pres, surface: a}, {lexeme: pres-3sg, surface: di}]}]
+      reverse: Menga bahor yoqadi
+    uz-Cyrl/standard:
+      text: Менга баҳор ёқади.
+      tokens: [{surface: Менга, lexemes: [{lexeme: men, surface: Мен, base: true}, {lexeme: dat, surface: га}]}, {surface: баҳор, lexemes: [{lexeme: bahor, base: true}, {lexeme: nom}]}, {surface: ёқади,
+          lexemes: [{lexeme: yoqmoq, surface: ёқ, base: true}, {lexeme: pres, surface: а}, {lexeme: pres-3sg, surface: ди}]}]
+      reverse: Менга баҳор ёқади
+  translations:
+    en: I like spring.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv08.8
+  node: uz.cv08.seasons
+  forms:
+    uz-Latn/standard:
+      text: Kuzda havo yaxshi.
+      tokens: [{surface: Kuzda, lexemes: [{lexeme: kuz, surface: Kuz, base: true}, {lexeme: loc, surface: da}]}, {surface: havo, lexemes: [{lexeme: havo, base: true}, {lexeme: nom}]}, {surface: yaxshi,
+          lexeme: yaxshi}]
+      reverse: Kuzda havo yaxshi
+    uz-Cyrl/standard:
+      text: Кузда ҳаво яхши.
+      tokens: [{surface: Кузда, lexemes: [{lexeme: kuz, surface: Куз, base: true}, {lexeme: loc, surface: да}]}, {surface: ҳаво, lexemes: [{lexeme: havo, base: true}, {lexeme: nom}]}, {surface: яхши, lexeme: yaxshi}]
+      reverse: Кузда ҳаво яхши
+  translations:
+    en: |-
+      In autumn the weather is good.
+      In the fall the weather is nice.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv08.9
+  node: uz.cv08.seasons
+  forms:
+    uz-Latn/standard:
+      text: Kelasi yil Xivaga bormoqchiman.
+      tokens: [{surface: Kelasi, lexeme: kelasi}, {surface: yil, lexemes: [{lexeme: yil, base: true}, {lexeme: nom}]}, {surface: Xivaga, lexemes: [{lexeme: xiva, surface: Xiva, base: true}, {lexeme: dat,
+              surface: ga}]}, {surface: bormoqchiman, lexemes: [{lexeme: bormoq, surface: bor, base: true}, {lexeme: want, surface: moqchi}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: Kelasi yil Xivaga bormoqchiman
+    uz-Cyrl/standard:
+      text: Келаси йил Хивага бормоқчиман.
+      tokens: [{surface: Келаси, lexeme: kelasi}, {surface: йил, lexemes: [{lexeme: yil, base: true}, {lexeme: nom}]}, {surface: Хивага, lexemes: [{lexeme: xiva, surface: Хива, base: true}, {lexeme: dat,
+              surface: га}]}, {surface: бормоқчиман, lexemes: [{lexeme: bormoq, surface: бор, base: true}, {lexeme: want, surface: моқчи}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: Келаси йил Хивага бормоқчиман
+  translations:
+    en: Next year I want to go to Khiva.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv08.10
+  node: uz.cv08.seasons
+  forms:
+    uz-Latn/standard:
+      text: Buxoro juda chiroyli shahar.
+      tokens: [{surface: Buxoro, lexemes: [{lexeme: buxoro, base: true}, {lexeme: nom}]}, {surface: juda, lexeme: juda}, {surface: chiroyli, lexeme: chiroyli}, {surface: shahar, lexemes: [{lexeme: shahar,
+              base: true}, {lexeme: nom}]}]
+      reverse: Buxoro juda chiroyli shahar
+    uz-Cyrl/standard:
+      text: Бухоро жуда чиройли шаҳар.
+      tokens: [{surface: Бухоро, lexemes: [{lexeme: buxoro, base: true}, {lexeme: nom}]}, {surface: жуда, lexeme: juda}, {surface: чиройли, lexeme: chiroyli}, {surface: шаҳар, lexemes: [{lexeme: shahar,
+              base: true}, {lexeme: nom}]}]
+      reverse: Бухоро жуда чиройли шаҳар
+  translations:
+    en: Bukhara is a very beautiful city.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv08.11
+  node: uz.cv08.trip
+  forms:
+    uz-Latn/standard:
+      text: Biz poyezdda boramiz.
+      tokens: [{surface: Biz, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: poyezdda, lexemes: [{lexeme: poyezd, surface: poyezd, base: true}, {lexeme: loc, surface: da}]}, {surface: boramiz,
+          lexemes: [{lexeme: bormoq, surface: bor, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1pl, surface: miz}]}]
+      reverse: Biz poyezdda boramiz
+    uz-Cyrl/standard:
+      text: Биз поездда борамиз.
+      tokens: [{surface: Биз, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: поездда, lexemes: [{lexeme: poyezd, surface: поезд, base: true}, {lexeme: loc, surface: да}]}, {surface: борамиз,
+          lexemes: [{lexeme: bormoq, surface: бор, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-1pl, surface: миз}]}]
+      reverse: Биз поездда борамиз
+  translations:
+    en: |-
+      We are going by train.
+      We'll go by train.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv08.12
+  node: uz.cv08.trip
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Biletingiz bormi?
+      tokens: [{surface: Biletingiz, lexemes: [{lexeme: bilet, surface: Bilet, base: true}, {lexeme: poss-2, surface: ingiz}, {lexeme: nom}]}, {surface: bormi, lexemes: [{lexeme: bor, surface: bor, base: true},
+            {lexeme: q, surface: mi}]}]
+      reverse: Biletingiz bormi
+    uz-Cyrl/standard:
+      text: Билетингиз борми?
+      tokens: [{surface: Билетингиз, lexemes: [{lexeme: bilet, surface: Билет, base: true}, {lexeme: poss-2, surface: ингиз}, {lexeme: nom}]}, {surface: борми, lexemes: [{lexeme: bor, surface: бор, base: true},
+            {lexeme: q, surface: ми}]}]
+      reverse: Билетингиз борми
+  translations:
+    en: |-
+      Do you have a ticket?
+      Have you got your ticket?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv08.13
+  node: uz.cv08.trip
+  forms:
+    uz-Latn/standard:
+      text: Samolyot qimmat, poyezd arzon.
+      tokens: [{surface: Samolyot, lexemes: [{lexeme: samolyot, base: true}, {lexeme: nom}]}, {surface: qimmat, lexeme: qimmat}, {surface: poyezd, lexemes: [{lexeme: poyezd, base: true}, {lexeme: nom}]},
+        {surface: arzon, lexeme: arzon}]
+      reverse: Samolyot qimmat poyezd arzon
+    uz-Cyrl/standard:
+      text: Самолёт қиммат, поезд арзон.
+      tokens: [{surface: Самолёт, lexemes: [{lexeme: samolyot, base: true}, {lexeme: nom}]}, {surface: қиммат, lexeme: qimmat}, {surface: поезд, lexemes: [{lexeme: poyezd, base: true}, {lexeme: nom}]},
+        {surface: арзон, lexeme: arzon}]
+      reverse: Самолёт қиммат поезд арзон
+  translations:
+    en: The plane is expensive, the train is cheap.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv08.14
+  node: uz.cv08.trip
+  forms:
+    uz-Latn/standard:
+      text: Mehmonxona shahar markazida.
+      tokens: [{surface: Mehmonxona, lexemes: [{lexeme: mehmonxona, base: true}, {lexeme: nom}]}, {surface: shahar, lexemes: [{lexeme: shahar, base: true}, {lexeme: nom}]}, {surface: markazida, lexemes: [
+            {lexeme: markaz, surface: markaz, base: true}, {lexeme: poss-3, surface: i}, {lexeme: loc, surface: da}]}]
+      reverse: Mehmonxona shahar markazida
+    uz-Cyrl/standard:
+      text: Меҳмонхона шаҳар марказида.
+      tokens: [{surface: Меҳмонхона, lexemes: [{lexeme: mehmonxona, base: true}, {lexeme: nom}]}, {surface: шаҳар, lexemes: [{lexeme: shahar, base: true}, {lexeme: nom}]}, {surface: марказида, lexemes: [
+            {lexeme: markaz, surface: марказ, base: true}, {lexeme: poss-3, surface: и}, {lexeme: loc, surface: да}]}]
+      reverse: Меҳмонхона шаҳар марказида
+  translations:
+    en: |-
+      The hotel is in the city centre.
+      The hotel is in the centre of town.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv08.15
+  node: uz.cv08.trip
+  forms:
+    uz-Latn/standard:
+      text: Yoʻlimiz uzoq.
+      tokens: [{surface: Yoʻlimiz, lexemes: [{lexeme: yol, surface: Yoʻl, base: true}, {lexeme: poss-1pl, surface: imiz}, {lexeme: nom}]}, {surface: uzoq, lexeme: uzoq}]
+      reverse: Yoʻlimiz uzoq
+    uz-Cyrl/standard:
+      text: Йўлимиз узоқ.
+      tokens: [{surface: Йўлимиз, lexemes: [{lexeme: yol, surface: Йўл, base: true}, {lexeme: poss-1pl, surface: имиз}, {lexeme: nom}]}, {surface: узоқ, lexeme: uzoq}]
+      reverse: Йўлимиз узоқ
+  translations:
+    en: |-
+      Our road is long.
+      We have a long way to go.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+stories:
+- id: uz.story.cv08
+  node: uz.cv08.story
+  title:
+    en: To Bukhara
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+  characters:
+  - id: bobur
+    speaker: m
+    name:
+      uz-Latn/standard: Bobur
+      uz-Cyrl/standard: Бобур
+  - id: malika
+    speaker: f
+    name:
+      uz-Latn/standard: Malika
+      uz-Cyrl/standard: Малика
+  steps:
+  - line:
+      speaker: malika
+      forms:
+        uz-Latn/standard:
+          text: Bobur, ertaga Buxoroga boramiz!
+          tokens: [{surface: Bobur, lexemes: [{lexeme: bobur, base: true}, {lexeme: nom}]}, {surface: ertaga, lexeme: ertaga}, {surface: Buxoroga, lexemes: [{lexeme: buxoro, surface: Buxoro, base: true},
+                {lexeme: dat, surface: ga}]}, {surface: boramiz, lexemes: [{lexeme: bormoq, surface: bor, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1pl, surface: miz}]}]
+        uz-Cyrl/standard:
+          text: Бобур, эртага Бухорога борамиз!
+          tokens: [{surface: Бобур, lexemes: [{lexeme: bobur, base: true}, {lexeme: nom}]}, {surface: эртага, lexeme: ertaga}, {surface: Бухорога, lexemes: [{lexeme: buxoro, surface: Бухоро, base: true},
+                {lexeme: dat, surface: га}]}, {surface: борамиз, lexemes: [{lexeme: bormoq, surface: бор, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-1pl, surface: миз}]}]
+      translations:
+        en: Bobur, tomorrow we're going to Bukhara!
+  - line:
+      speaker: bobur
+      forms:
+        uz-Latn/standard:
+          text: Samolyotdami?
+          tokens: [{surface: Samolyotdami, lexemes: [{lexeme: samolyot, surface: Samolyot, base: true}, {lexeme: loc, surface: da}, {lexeme: q, surface: mi}]}]
+        uz-Cyrl/standard:
+          text: Самолётдами?
+          tokens: [{surface: Самолётдами, lexemes: [{lexeme: samolyot, surface: Самолёт, base: true}, {lexeme: loc, surface: да}, {lexeme: q, surface: ми}]}]
+      translations:
+        en: By plane?
+  - line:
+      speaker: malika
+      forms:
+        uz-Latn/standard:
+          text: Yoʻq, poyezdda. Poyezd arzonroq.
+          tokens: [{surface: Yoʻq, lexeme: yoq}, {surface: poyezdda, lexemes: [{lexeme: poyezd, surface: poyezd, base: true}, {lexeme: loc, surface: da}]}, {surface: Poyezd, lexemes: [{lexeme: poyezd, base: true},
+                {lexeme: nom}]}, {surface: arzonroq, lexemes: [{lexeme: arzon, surface: arzon, base: true}, {lexeme: comp, surface: roq}]}]
+        uz-Cyrl/standard:
+          text: Йўқ, поездда. Поезд арзонроқ.
+          tokens: [{surface: Йўқ, lexeme: yoq}, {surface: поездда, lexemes: [{lexeme: poyezd, surface: поезд, base: true}, {lexeme: loc, surface: да}]}, {surface: Поезд, lexemes: [{lexeme: poyezd, base: true},
+                {lexeme: nom}]}, {surface: арзонроқ, lexemes: [{lexeme: arzon, surface: арзон, base: true}, {lexeme: comp, surface: роқ}]}]
+      translations:
+        en: No, by train. The train is cheaper.
+  - choose:
+      prompt:
+        en: How will they travel?
+      options:
+      - en: By train
+      - en: By plane
+      - en: By car
+      answer: 0
+  - line:
+      speaker: bobur
+      forms:
+        uz-Latn/standard:
+          text: Biletlar qani?
+          tokens: [{surface: Biletlar, lexemes: [{lexeme: bilet, surface: Bilet, base: true}, {lexeme: pl, surface: lar}, {lexeme: nom}]}, {surface: qani, lexeme: qani}]
+        uz-Cyrl/standard:
+          text: Билетлар қани?
+          tokens: [{surface: Билетлар, lexemes: [{lexeme: bilet, surface: Билет, base: true}, {lexeme: pl, surface: лар}, {lexeme: nom}]}, {surface: қани, lexeme: qani}]
+      translations:
+        en: Where are the tickets?
+  - line:
+      speaker: malika
+      forms:
+        uz-Latn/standard:
+          text: Mana, biletlar menda. Mehmonxona ham tayyor.
+          tokens: [{surface: Mana, lexeme: mana}, {surface: biletlar, lexemes: [{lexeme: bilet, surface: bilet, base: true}, {lexeme: pl, surface: lar}, {lexeme: nom}]}, {surface: menda, lexemes: [{lexeme: men,
+                  surface: men, base: true}, {lexeme: loc, surface: da}]}, {surface: Mehmonxona, lexemes: [{lexeme: mehmonxona, base: true}, {lexeme: nom}]}, {surface: ham, lexeme: ham}, {surface: tayyor,
+              lexeme: tayyor}]
+        uz-Cyrl/standard:
+          text: Мана, билетлар менда. Меҳмонхона ҳам тайёр.
+          tokens: [{surface: Мана, lexeme: mana}, {surface: билетлар, lexemes: [{lexeme: bilet, surface: билет, base: true}, {lexeme: pl, surface: лар}, {lexeme: nom}]}, {surface: менда, lexemes: [{lexeme: men,
+                  surface: мен, base: true}, {lexeme: loc, surface: да}]}, {surface: Меҳмонхона, lexemes: [{lexeme: mehmonxona, base: true}, {lexeme: nom}]}, {surface: ҳам, lexeme: ham}, {surface: тайёр,
+              lexeme: tayyor}]
+      translations:
+        en: Here, I have the tickets. The hotel is ready too.
+  - line:
+      speaker: bobur
+      forms:
+        uz-Latn/standard:
+          text: Buxoroda havo qanday?
+          tokens: [{surface: Buxoroda, lexemes: [{lexeme: buxoro, surface: Buxoro, base: true}, {lexeme: loc, surface: da}]}, {surface: havo, lexemes: [{lexeme: havo, base: true}, {lexeme: nom}]}, {surface: qanday,
+              lexeme: qanday}]
+        uz-Cyrl/standard:
+          text: Бухорода ҳаво қандай?
+          tokens: [{surface: Бухорода, lexemes: [{lexeme: buxoro, surface: Бухоро, base: true}, {lexeme: loc, surface: да}]}, {surface: ҳаво, lexemes: [{lexeme: havo, base: true}, {lexeme: nom}]}, {surface: қандай,
+              lexeme: qanday}]
+      translations:
+        en: What's the weather like in Bukhara?
+  - line:
+      speaker: malika
+      forms:
+        uz-Latn/standard:
+          text: Issiq. Yomgʻir yoʻq.
+          tokens: [{surface: Issiq, lexeme: issiq}, {surface: Yomgʻir, lexemes: [{lexeme: yomgir, base: true}, {lexeme: nom}]}, {surface: yoʻq, lexeme: yoq}]
+        uz-Cyrl/standard:
+          text: Иссиқ. Ёмғир йўқ.
+          tokens: [{surface: Иссиқ, lexeme: issiq}, {surface: Ёмғир, lexemes: [{lexeme: yomgir, base: true}, {lexeme: nom}]}, {surface: йўқ, lexeme: yoq}]
+      translations:
+        en: Hot. No rain.
+  - choose:
+      prompt:
+        en: What is the weather in Bukhara?
+      options:
+      - en: Hot, no rain
+      - en: Cold and snowy
+      - en: Rainy
+      answer: 0
