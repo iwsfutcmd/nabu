@@ -44,7 +44,7 @@ def _bundle_units(course: str) -> list[BundleUnit]:
 def test_the_fingerprint_text_is_pinned() -> None:
     [s1] = [s for u in _bundle_units("apc") for s in u.sentences if s.id == "s.1"]
     assert sentence_text(s1) == APC_S1.replace("@T", "\t").replace("@N", "\n")
-    # The first unit by file name with a story (the closed-first track's cf units have none: ADR 0162).
+    # The first unit by file name with a story (the closed-first track's have none: ADR 0162).
     story = next(u.stories for u in _bundle_units("apc") if u.stories)[0]
     text = story_text(story)
     assert text.startswith(f"story\t{story.id}\nline\t0\nform\t")

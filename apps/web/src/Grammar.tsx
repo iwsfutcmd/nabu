@@ -12,7 +12,7 @@ import { useMemo, type CSSProperties, type JSX } from "react";
 import styles from "./App.module.css";
 import { facetsOffOf, offNow } from "./breaks.ts";
 
-const STATUS_MESSAGE: Readonly<Record<ClosedStatus, string>> = {
+const STATUS_MESSAGE: Readonly<Record<ClosedStatus, MessageId>> = {
   known: "grammar.status.known",
   learning: "grammar.status.learning",
   new: "grammar.status.new",
