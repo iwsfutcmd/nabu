@@ -37,12 +37,12 @@ requires:
   VERB: [Number]
   AUX: [Number]
 # The closed classes (ADR 0162), which the closed-first track teaches before its vocabulary: these parts of speech,
-# every bound lexeme, and the words counted with them as fa's are (2026-11-29: have, want, can, must; ken and its
-# sisters; the pronominal adverbs; every numeral; yes and no). docs/rules/apc-closed.md lists them with Kline's
-# (2022) pages. REVIEW.
+# every bound lexeme, and the words counted with them as fa's are (2026-11-29): have, want, can, must; ken and its
+# sisters; the pronominal and place adverbs and aktar; every numeral and the ordinals; yes and no.
+# docs/rules/apc-closed.md lists them with Kline's (2022) pages. REVIEW.
 closed:
   pos: [ADP, AUX, CCONJ, DET, NUM, PART, PRON, SCONJ]
-  also: ['lexeme:2addesh', 'lexeme:abadan', 'lexeme:awwal', 'lexeme:ba3d.still', 'lexeme:ba3dein', 'lexeme:badd', 'lexeme:dall', 'lexeme:dayman', 'lexeme:eh', 'lexeme:emta', 'lexeme:fi', 'lexeme:fi.can', 'lexeme:hala2', 'lexeme:hek', 'lexeme:hon', 'lexeme:honik', 'lexeme:kamen', 'lexeme:kan', 'lexeme:kif', 'lexeme:ktir', 'lexeme:la2', 'lexeme:la7al', 'lexeme:lesh', 'lexeme:lezem', 'lexeme:ma-3ad', 'lexeme:mumken', 'lexeme:sar', 'lexeme:sawa', 'lexeme:shway', 'lexeme:tene', 'lexeme:wen']
+  also: ['lexeme:2addesh', 'lexeme:3asher', 'lexeme:abadan', 'lexeme:aktar', 'lexeme:awwal', 'lexeme:ba3d.still', 'lexeme:ba3dein', 'lexeme:badd', 'lexeme:barra', 'lexeme:dall', 'lexeme:dayman', 'lexeme:eh', 'lexeme:emta', 'lexeme:fi', 'lexeme:fi.can', 'lexeme:fo2', 'lexeme:hala2', 'lexeme:hek', 'lexeme:hon', 'lexeme:honik', 'lexeme:jouwwa', 'lexeme:kamen', 'lexeme:kan', 'lexeme:khames', 'lexeme:kif', 'lexeme:ktir', 'lexeme:la2', 'lexeme:la7al', 'lexeme:lesh', 'lexeme:lezem', 'lexeme:ma-3ad', 'lexeme:mumken', 'lexeme:rabe3', 'lexeme:sar', 'lexeme:sawa', 'lexeme:sebe3', 'lexeme:sedes', 'lexeme:shway', 'lexeme:ta7t', 'lexeme:telet', 'lexeme:temen', 'lexeme:tene', 'lexeme:tese3', 'lexeme:wen']
 features:
   Aspect: [Imp, Part, Perf]
   Case: [Acc, Dat]

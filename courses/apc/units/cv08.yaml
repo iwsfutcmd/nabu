@@ -1,0 +1,708 @@
+# apc's closed-first track (ADR 0162), vocabulary phase, unit 8: feeling ill, the doctor, phone calls and messages,
+# work and study.
+# Written by the track's generator (reference library: nabu/notes/apc/closed); drafted by an LLM, every sentence REVIEW.
+id: cv08
+title:
+  en: Health, the phone, work
+cefr: A1
+phase: vocabulary
+nodes:
+- id: apc.cv08.ill
+  kind: lesson
+  introduces:
+  - lexeme:mrid
+  - lexeme:wja3
+  - lexeme:ras
+  - lexeme:batn
+  - lexeme:salemtak
+  - lexeme:a7san
+- id: apc.cv08.doctor
+  kind: lesson
+  introduces:
+  - lexeme:7akim
+  - lexeme:2al
+  - lexeme:rte7
+  - lexeme:dawa
+  - lexeme:akl
+- id: apc.cv08.phone
+  kind: lesson
+  introduces:
+  - lexeme:telefon
+  - lexeme:alo
+  - lexeme:de22
+  - lexeme:b3at
+  - lexeme:resele
+  - lexeme:fehem
+- id: apc.cv08.work
+  kind: lesson
+  introduces:
+  - lexeme:mhandes
+  - lexeme:sherke
+  - lexeme:mudir
+  - lexeme:7aka
+  - lexeme:m3allem
+  - lexeme:daras
+  - lexeme:jem3a.uni
+  - lexeme:emte7an
+- id: apc.cv08.know
+  kind: lesson
+  introduces:
+  - lexeme:3eref
+  - lexeme:nisi
+  - lexeme:tilmiz
+  - lexeme:dars
+- id: apc.cv08.story
+  kind: story
+sentences:
+- id: s.cv08.1
+  node: apc.cv08.ill
+  tags:
+  - persons:
+      speaker: f
+  forms:
+    apc-Arab/standard:
+      text: أنا مريضة اليوم.
+      tokens: [{surface: أنا, lexeme: ana}, {surface: مريضة, lexemes: [{lexeme: mrid, base: true}, {lexeme: fs}]}, {surface: اليوم, lexemes: [{lexeme: el, surface: ال}, {lexeme: yom, surface: يوم, base: true},
+            {lexeme: sg}]}]
+      reverse: أنا مريضة اليوم
+    apc-Latn/arabizi:
+      text: ana mrida el yom.
+      tokens: [{surface: ana, lexeme: ana}, {surface: mrida, lexemes: [{lexeme: mrid, base: true}, {lexeme: fs}]}, {surface: el, lexeme: el}, {surface: yom, lexemes: [{lexeme: yom, base: true}, {lexeme: sg}]}]
+      reverse: ana mrida el yom
+  translations:
+    en: |-
+      I'm ill today.
+      I'm sick today.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv08.2
+  node: apc.cv08.ill
+  forms:
+    apc-Arab/standard:
+      text: معي وجع راس.
+      tokens: [{surface: معي, lexemes: [{lexeme: ma3, surface: مع, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: وجع, lexemes: [{lexeme: wja3, base: true}, {lexeme: sg}]}, {surface: راس, lexemes: [
+            {lexeme: ras, base: true}, {lexeme: sg}]}]
+      reverse: معي وجع راس
+    apc-Latn/arabizi:
+      text: ma3i wja3 ras.
+      tokens: [{surface: ma3i, lexemes: [{lexeme: ma3, surface: ma3, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: wja3, lexemes: [{lexeme: wja3, base: true}, {lexeme: sg}]}, {surface: ras, lexemes: [
+            {lexeme: ras, base: true}, {lexeme: sg}]}]
+      reverse: ma3i wja3 ras
+  translations:
+    en: |-
+      I have a headache.
+      I've got a headache.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv08.3
+  node: apc.cv08.ill
+  forms:
+    apc-Arab/standard:
+      text: رامي معه وجع بطن.
+      tokens: [{surface: رامي, lexeme: rami}, {surface: معه, lexemes: [{lexeme: ma3, surface: مع, base: true}, {lexeme: poss-3ms, surface: ه}]}, {surface: وجع, lexemes: [{lexeme: wja3, base: true}, {lexeme: sg}]},
+        {surface: بطن, lexemes: [{lexeme: batn, base: true}, {lexeme: sg}]}]
+      reverse: رامي معه وجع بطن
+    apc-Latn/arabizi:
+      text: Rami ma3o wja3 batn.
+      tokens: [{surface: Rami, lexeme: rami}, {surface: ma3o, lexemes: [{lexeme: ma3, surface: ma3o, base: true}, {lexeme: poss-3ms, surface: ''}]}, {surface: wja3, lexemes: [{lexeme: wja3, base: true},
+            {lexeme: sg}]}, {surface: batn, lexemes: [{lexeme: batn, base: true}, {lexeme: sg}]}]
+      reverse: Rami ma3o wja3 batn
+  translations:
+    en: |-
+      Rami has a stomach ache.
+      Rami's got a stomach ache.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv08.4
+  node: apc.cv08.ill
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: إنت مريض؟ سلامتك!
+      tokens: [{surface: إنت, lexeme: enta}, {surface: مريض, lexemes: [{lexeme: mrid, base: true}, {lexeme: ms}]}, {surface: سلامتك, lexeme: salemtak}]
+      reverse: إنت مريض سلامتك
+    apc-Latn/arabizi:
+      text: enta mrid? salemtak!
+      tokens: [{surface: enta, lexeme: enta}, {surface: mrid, lexemes: [{lexeme: mrid, base: true}, {lexeme: ms}]}, {surface: salemtak, lexeme: salemtak}]
+      reverse: enta mrid salemtak
+  translations:
+    en: |-
+      Are you ill? Get well soon!
+      Are you sick? Get well soon!
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv08.5
+  node: apc.cv08.ill
+  forms:
+    apc-Arab/standard:
+      text: أنا أحسن هلّق، الحمدلله.
+      tokens: [{surface: أنا, lexeme: ana}, {surface: أحسن, lexemes: [{lexeme: a7san, base: true}, {lexeme: ms}]}, {surface: هلّق, lexeme: hala2}, {surface: الحمدلله, lexeme: el7amdella}]
+      reverse: أنا أحسن هلّق الحمدلله
+    apc-Latn/arabizi:
+      text: ana a7san hala2, el7amdella.
+      tokens: [{surface: ana, lexeme: ana}, {surface: a7san, lexemes: [{lexeme: a7san, base: true}, {lexeme: ms}]}, {surface: hala2, lexeme: hala2}, {surface: el7amdella, lexeme: el7amdella}]
+      reverse: ana a7san hala2 el7amdella
+  translations:
+    en: |-
+      I'm better now, thank God.
+      I'm feeling better now, thank God.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv08.6
+  node: apc.cv08.doctor
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: لازم تروحي عالحكيم.
+      tokens: [{surface: لازم, lexeme: lezem}, {surface: تروحي, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: ra7, base: true}, {lexeme: fs.verb}]}, {surface: عالحكيم, lexemes: [{lexeme: 3a, surface: ع},
+            {lexeme: el, surface: ال}, {lexeme: 7akim, surface: حكيم, base: true}, {lexeme: sg}]}]
+      reverse: لازم تروحي عالحكيم
+    apc-Latn/arabizi:
+      text: lezem tru7i 3al 7akim.
+      tokens: [{surface: lezem, lexeme: lezem}, {surface: tru7i, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: ra7, base: true}, {lexeme: fs.verb}]}, {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a,
+              base: true}, {lexeme: el, surface: l}]}, {surface: 7akim, lexemes: [{lexeme: 7akim, base: true}, {lexeme: sg}]}]
+      reverse: lezem tru7i 3al 7akim
+  translations:
+    en: |-
+      You have to go to the doctor.
+      You should go to the doctor.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv08.7
+  node: apc.cv08.doctor
+  forms:
+    apc-Arab/standard:
+      text: الحكيم قال لازم ارتاح.
+      tokens: [{surface: الحكيم, lexemes: [{lexeme: el, surface: ال}, {lexeme: 7akim, surface: حكيم, base: true}, {lexeme: sg}]}, {surface: قال, lexemes: [{lexeme: 2al, base: true}, {lexeme: perf-3ms}]},
+        {surface: لازم, lexeme: lezem}, {surface: ارتاح, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: rte7, base: true}], vocalized: اِرْتاح}]
+      reverse: الحكيم قال لازم ارتاح
+    apc-Latn/arabizi:
+      text: el 7akim 2al lezem erte7.
+      tokens: [{surface: el, lexeme: el}, {surface: 7akim, lexemes: [{lexeme: 7akim, base: true}, {lexeme: sg}]}, {surface: 2al, lexemes: [{lexeme: 2al, base: true}, {lexeme: perf-3ms}]}, {surface: lezem,
+          lexeme: lezem}, {surface: erte7, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: rte7, base: true}]}]
+      reverse: el 7akim 2al lezem erte7
+  translations:
+    en: |-
+      The doctor said I have to rest.
+      The doctor said I must rest.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv08.8
+  node: apc.cv08.doctor
+  forms:
+    apc-Arab/standard:
+      text: بدّي دوا لوجع الراس.
+      tokens: [{surface: بدّي, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: دوا, lexemes: [{lexeme: dawa, base: true}, {lexeme: sg}]}, {surface: لوجع,
+          lexemes: [{lexeme: la, surface: ل}, {lexeme: wja3, surface: وجع, base: true}, {lexeme: sg}]}, {surface: الراس, lexemes: [{lexeme: el, surface: ال}, {lexeme: ras, surface: راس, base: true}, {lexeme: sg}]}]
+      reverse: بدّي دوا لوجع الراس
+    apc-Latn/arabizi:
+      text: baddi dawa la wja3 el ras.
+      tokens: [{surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: dawa, lexemes: [{lexeme: dawa, base: true}, {lexeme: sg}]}, {surface: la,
+          lexeme: la}, {surface: wja3, lexemes: [{lexeme: wja3, base: true}, {lexeme: sg}]}, {surface: el, lexeme: el}, {surface: ras, lexemes: [{lexeme: ras, base: true}, {lexeme: sg}]}]
+      reverse: baddi dawa la wja3 el ras
+  translations:
+    en: |-
+      I want medicine for the headache.
+      I need medicine for a headache.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv08.9
+  node: apc.cv08.doctor
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: خود الدوا بعد الأكل.
+      tokens: [{surface: خود, lexemes: [{lexeme: akhad, base: true}, {lexeme: imp}, {lexeme: ms.verb}]}, {surface: الدوا, lexemes: [{lexeme: el, surface: ال}, {lexeme: dawa, surface: دوا, base: true}, {
+              lexeme: sg}]}, {surface: بعد, lexeme: ba3d}, {surface: الأكل, lexemes: [{lexeme: el, surface: ال}, {lexeme: akl, surface: أكل, base: true}, {lexeme: sg}]}]
+      reverse: خود الدوا بعد الأكل
+    apc-Latn/arabizi:
+      text: khod el dawa ba3d el akl.
+      tokens: [{surface: khod, lexemes: [{lexeme: akhad, base: true}, {lexeme: imp}, {lexeme: ms.verb}]}, {surface: el, lexeme: el}, {surface: dawa, lexemes: [{lexeme: dawa, base: true}, {lexeme: sg}]},
+        {surface: ba3d, lexeme: ba3d}, {surface: el, lexeme: el}, {surface: akl, lexemes: [{lexeme: akl, base: true}, {lexeme: sg}]}]
+      reverse: khod el dawa ba3d el akl
+  translations:
+    en: |-
+      Take the medicine after the meal.
+      Take the medicine after eating.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv08.10
+  node: apc.cv08.doctor
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: رتاحي شوي!
+      tokens: [{surface: رتاحي, lexemes: [{lexeme: rte7, base: true}, {lexeme: imp}, {lexeme: fs.verb}]}, {surface: شوي, lexeme: shway}]
+      reverse: رتاحي شوي
+    apc-Latn/arabizi:
+      text: rte7i shway!
+      tokens: [{surface: rte7i, lexemes: [{lexeme: rte7, base: true}, {lexeme: imp}, {lexeme: fs.verb}]}, {surface: shway, lexeme: shway}]
+      reverse: rte7i shway
+  translations:
+    en: |-
+      Rest a little!
+      Get some rest!
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv08.11
+  node: apc.cv08.phone
+  forms:
+    apc-Arab/standard:
+      text: وين التلفون؟
+      tokens: [{surface: وين, lexeme: wen}, {surface: التلفون, lexemes: [{lexeme: el, surface: ال}, {lexeme: telefon, surface: تلفون, base: true}, {lexeme: sg}]}]
+      reverse: وين التلفون
+    apc-Latn/arabizi:
+      text: wen el telefon?
+      tokens: [{surface: wen, lexeme: wen}, {surface: el, lexeme: el}, {surface: telefon, lexemes: [{lexeme: telefon, base: true}, {lexeme: sg}]}]
+      reverse: wen el telefon
+  translations:
+    en: |-
+      Where's the phone?
+      Where is the phone?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv08.12
+  node: apc.cv08.phone
+  forms:
+    apc-Arab/standard:
+      text: ألو؟ مين معي؟
+      tokens: [{surface: ألو, lexeme: alo}, {surface: مين, lexeme: meen}, {surface: معي, lexemes: [{lexeme: ma3, surface: مع, base: true}, {lexeme: poss-1sg, surface: ي}]}]
+      reverse: ألو مين معي
+    apc-Latn/arabizi:
+      text: alo? meen ma3i?
+      tokens: [{surface: alo, lexeme: alo}, {surface: meen, lexeme: meen}, {surface: ma3i, lexemes: [{lexeme: ma3, surface: ma3, base: true}, {lexeme: poss-1sg, surface: i}]}]
+      reverse: alo meen ma3i
+  translations:
+    en: |-
+      Hello? Who's speaking?
+      Hello? Who is this?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv08.13
+  node: apc.cv08.phone
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: دقّلّي بكرا.
+      tokens: [{surface: دقّلّي, lexemes: [{lexeme: de22, surface: دقّ, base: true}, {lexeme: imp}, {lexeme: ms.verb}, {lexeme: la-1sg, surface: لّي}]}, {surface: بكرا, lexeme: bukra}]
+      reverse: دقّلّي بكرا
+    apc-Latn/arabizi:
+      text: de22elli bukra.
+      tokens: [{surface: de22elli, lexemes: [{lexeme: de22, surface: de22e, base: true}, {lexeme: imp}, {lexeme: ms.verb}, {lexeme: la-1sg, surface: lli}]}, {surface: bukra, lexeme: bukra}]
+      reverse: de22elli bukra
+  translations:
+    en: |-
+      Call me tomorrow.
+      Give me a ring tomorrow.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv08.14
+  node: apc.cv08.phone
+  forms:
+    apc-Arab/standard:
+      text: بعتتلها رسالة.
+      tokens: [{surface: بعتتلها, lexemes: [{lexeme: b3at, surface: بعتت, base: true}, {lexeme: perf-1sg}, {lexeme: la-3fs, surface: لها}]}, {surface: رسالة, lexemes: [{lexeme: resele, base: true}, {lexeme: sg}]}]
+      reverse: بعتتلها رسالة
+    apc-Latn/arabizi:
+      text: b3atetla resele.
+      tokens: [{surface: b3atetla, lexemes: [{lexeme: b3at, surface: b3atet, base: true}, {lexeme: perf-1sg}, {lexeme: la-3fs, surface: la}]}, {surface: resele, lexemes: [{lexeme: resele, base: true}, {
+              lexeme: sg}]}]
+      reverse: b3atetla resele
+  translations:
+    en: |-
+      I sent her a message.
+      I sent a message to her.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv08.15
+  node: apc.cv08.phone
+  forms:
+    apc-Arab/standard:
+      text: شو قال رامي؟
+      tokens: [{surface: شو, lexeme: shu}, {surface: قال, lexemes: [{lexeme: 2al, base: true}, {lexeme: perf-3ms}]}, {surface: رامي, lexeme: rami}]
+      reverse: شو قال رامي
+    apc-Latn/arabizi:
+      text: shu 2al Rami?
+      tokens: [{surface: shu, lexeme: shu}, {surface: 2al, lexemes: [{lexeme: 2al, base: true}, {lexeme: perf-3ms}]}, {surface: Rami, lexeme: rami}]
+      reverse: shu 2al Rami
+  translations:
+    en: What did Rami say?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv08.16
+  node: apc.cv08.phone
+  forms:
+    apc-Arab/standard:
+      text: ما فهمت شي.
+      tokens: [{surface: ما, lexeme: ma}, {surface: فهمت, lexemes: [{lexeme: fehem, base: true}, {lexeme: perf-1sg}]}, {surface: شي, lexeme: shi}]
+      reverse: ما فهمت شي
+    apc-Latn/arabizi:
+      text: ma fhemt shi.
+      tokens: [{surface: ma, lexeme: ma}, {surface: fhemt, lexemes: [{lexeme: fehem, base: true}, {lexeme: perf-1sg}]}, {surface: shi, lexeme: shi}]
+      reverse: ma fhemt shi
+  translations:
+    en: |-
+      I didn't understand anything.
+      I understood nothing.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv08.17
+  node: apc.cv08.work
+  forms:
+    apc-Arab/standard:
+      text: رامي مهندس بشركة كبيرة.
+      tokens: [{surface: رامي, lexeme: rami}, {surface: مهندس, lexemes: [{lexeme: mhandes, base: true}, {lexeme: sg}]}, {surface: بشركة, lexemes: [{lexeme: b, surface: ب}, {lexeme: sherke, surface: شركة,
+              base: true}, {lexeme: sg}]}, {surface: كبيرة, lexemes: [{lexeme: kbir, base: true}, {lexeme: fs}]}]
+      reverse: رامي مهندس بشركة كبيرة
+    apc-Latn/arabizi:
+      text: Rami mhandes b sherke kbire.
+      tokens: [{surface: Rami, lexeme: rami}, {surface: mhandes, lexemes: [{lexeme: mhandes, base: true}, {lexeme: sg}]}, {surface: b, lexeme: b}, {surface: sherke, lexemes: [{lexeme: sherke, base: true},
+            {lexeme: sg}]}, {surface: kbire, lexemes: [{lexeme: kbir, base: true}, {lexeme: fs}]}]
+      reverse: Rami mhandes b sherke kbire
+  translations:
+    en: |-
+      Rami is an engineer at a big company.
+      Rami's an engineer in a big firm.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv08.18
+  node: apc.cv08.work
+  forms:
+    apc-Arab/standard:
+      text: المدير عم يحكي عالتلفون.
+      tokens: [{surface: المدير, lexemes: [{lexeme: el, surface: ال}, {lexeme: mudir, surface: مدير, base: true}, {lexeme: sg}]}, {surface: عم, lexeme: 3am}, {surface: يحكي, lexemes: [{lexeme: sub}, {lexeme: impf-3},
+            {lexeme: 7aka, base: true}, {lexeme: ms.verb}]}, {surface: عالتلفون, lexemes: [{lexeme: 3a, surface: ع}, {lexeme: el, surface: ال}, {lexeme: telefon, surface: تلفون, base: true}, {lexeme: sg}]}]
+      reverse: المدير عم يحكي عالتلفون
+    apc-Latn/arabizi:
+      text: el mudir 3am ye7ki 3al telefon.
+      tokens: [{surface: el, lexeme: el}, {surface: mudir, lexemes: [{lexeme: mudir, base: true}, {lexeme: sg}]}, {surface: 3am, lexeme: 3am}, {surface: ye7ki, lexemes: [{lexeme: sub}, {lexeme: impf-3},
+            {lexeme: 7aka, base: true}, {lexeme: ms.verb}]}, {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a, base: true}, {lexeme: el, surface: l}]}, {surface: telefon, lexemes: [{lexeme: telefon, base: true},
+            {lexeme: sg}]}]
+      reverse: el mudir 3am ye7ki 3al telefon
+  translations:
+    en: |-
+      The boss is talking on the phone.
+      The manager is on the phone.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv08.19
+  node: apc.cv08.work
+  forms:
+    apc-Arab/standard:
+      text: نور معلّمة بمدرسة.
+      tokens: [{surface: نور, lexeme: nour}, {surface: معلّمة, lexemes: [{lexeme: m3allem, base: true}, {lexeme: fs}], vocalized: مْعَلّْمِة}, {surface: بمدرسة, lexemes: [{lexeme: b, surface: ب}, {lexeme: madrase,
+              surface: مدرسة, base: true}, {lexeme: sg}]}]
+      reverse: نور معلّمة بمدرسة
+    apc-Latn/arabizi:
+      text: Nour m3allme b madrase.
+      tokens: [{surface: Nour, lexeme: nour}, {surface: m3allme, lexemes: [{lexeme: m3allem, base: true}, {lexeme: fs}]}, {surface: b, lexeme: b}, {surface: madrase, lexemes: [{lexeme: madrase, base: true},
+            {lexeme: sg}]}]
+      reverse: Nour m3allme b madrase
+  translations:
+    en: |-
+      Nour is a teacher at a school.
+      Nour's a teacher in a school.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv08.20
+  node: apc.cv08.work
+  forms:
+    apc-Arab/standard:
+      text: بدرس بالجامعة.
+      tokens: [{surface: بدرس, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: daras, base: true}]}, {surface: بالجامعة, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: jem3a.uni,
+              surface: جامعة, base: true}, {lexeme: sg}]}]
+      reverse: بدرس بالجامعة
+    apc-Latn/arabizi:
+      text: bedros bel jem3a.
+      tokens: [{surface: bedros, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: daras, base: true}]}, {surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {
+          surface: jem3a, lexemes: [{lexeme: jem3a.uni, base: true}, {lexeme: sg}]}]
+      reverse: bedros bel jem3a
+  translations:
+    en: |-
+      I study at the university.
+      I'm studying at university.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv08.21
+  node: apc.cv08.work
+  forms:
+    apc-Arab/standard:
+      text: بكرا عندي امتحان، لازم ادرس.
+      tokens: [{surface: بكرا, lexeme: bukra}, {surface: عندي, lexemes: [{lexeme: 3end, surface: عند, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: امتحان, lexemes: [{lexeme: emte7an, base: true},
+            {lexeme: sg}]}, {surface: لازم, lexeme: lezem}, {surface: ادرس, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: daras, base: true}]}]
+      reverse: بكرا عندي امتحان لازم ادرس
+    apc-Latn/arabizi:
+      text: bukra 3endi emte7an, lezem edros.
+      tokens: [{surface: bukra, lexeme: bukra}, {surface: 3endi, lexemes: [{lexeme: 3end, surface: 3end, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: emte7an, lexemes: [{lexeme: emte7an, base: true},
+            {lexeme: sg}]}, {surface: lezem, lexeme: lezem}, {surface: edros, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: daras, base: true}]}]
+      reverse: bukra 3endi emte7an lezem edros
+  translations:
+    en: |-
+      Tomorrow I have an exam, I have to study.
+      I've got an exam tomorrow, I must study.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv08.22
+  node: apc.cv08.know
+  forms:
+    apc-Arab/standard:
+      text: نور بتعرف إنّه الامتحان بكرا.
+      tokens: [{surface: نور, lexeme: nour}, {surface: بتعرف, lexemes: [{lexeme: ind}, {lexeme: impf-3fs}, {lexeme: 3eref, base: true}]}, {surface: إنّه, lexeme: enno}, {surface: الامتحان, lexemes: [{lexeme: el,
+              surface: ال}, {lexeme: emte7an, surface: امتحان, base: true}, {lexeme: sg}]}, {surface: بكرا, lexeme: bukra}]
+      reverse: نور بتعرف إنّه الامتحان بكرا
+    apc-Latn/arabizi:
+      text: Nour bta3ref enno el emte7an bukra.
+      tokens: [{surface: Nour, lexeme: nour}, {surface: bta3ref, lexemes: [{lexeme: ind}, {lexeme: impf-3fs}, {lexeme: 3eref, base: true}]}, {surface: enno, lexeme: enno}, {surface: el, lexeme: el}, {surface: emte7an,
+          lexemes: [{lexeme: emte7an, base: true}, {lexeme: sg}]}, {surface: bukra, lexeme: bukra}]
+      reverse: Nour bta3ref enno el emte7an bukra
+  translations:
+    en: |-
+      Nour knows that the exam is tomorrow.
+      Nour knows the exam is tomorrow.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv08.23
+  node: apc.cv08.know
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: بتعرفي وين الحكيم؟
+      tokens: [{surface: بتعرفي, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: 3eref, base: true}, {lexeme: fs.verb}]}, {surface: وين, lexeme: wen}, {surface: الحكيم, lexemes: [{lexeme: el, surface: ال},
+            {lexeme: 7akim, surface: حكيم, base: true}, {lexeme: sg}]}]
+      reverse: بتعرفي وين الحكيم
+    apc-Latn/arabizi:
+      text: bta3rfi wen el 7akim?
+      tokens: [{surface: bta3rfi, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: 3eref, base: true}, {lexeme: fs.verb}]}, {surface: wen, lexeme: wen}, {surface: el, lexeme: el}, {surface: 7akim, lexemes: [
+            {lexeme: 7akim, base: true}, {lexeme: sg}]}]
+      reverse: bta3rfi wen el 7akim
+  translations:
+    en: Do you know where the doctor is?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv08.24
+  node: apc.cv08.know
+  forms:
+    apc-Arab/standard:
+      text: نسيت التلفون بالبيت!
+      tokens: [{surface: نسيت, lexemes: [{lexeme: nisi, base: true}, {lexeme: perf-1sg}]}, {surface: التلفون, lexemes: [{lexeme: el, surface: ال}, {lexeme: telefon, surface: تلفون, base: true}, {lexeme: sg}]},
+        {surface: بالبيت, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: bet, surface: بيت, base: true}, {lexeme: sg}]}]
+      reverse: نسيت التلفون بالبيت
+    apc-Latn/arabizi:
+      text: nsit el telefon bel bet!
+      tokens: [{surface: nsit, lexemes: [{lexeme: nisi, base: true}, {lexeme: perf-1sg}]}, {surface: el, lexeme: el}, {surface: telefon, lexemes: [{lexeme: telefon, base: true}, {lexeme: sg}]}, {surface: bel,
+          lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: bet, lexemes: [{lexeme: bet, base: true}, {lexeme: sg}]}]
+      reverse: nsit el telefon bel bet
+  translations:
+    en: |-
+      I forgot the phone at home!
+      I left my phone at home!
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv08.25
+  node: apc.cv08.know
+  forms:
+    apc-Arab/standard:
+      text: التلميذ ما فهم الدرس.
+      tokens: [{surface: التلميذ, lexemes: [{lexeme: el, surface: ال}, {lexeme: tilmiz, surface: تلميذ, base: true}, {lexeme: sg}]}, {surface: ما, lexeme: ma}, {surface: فهم, lexemes: [{lexeme: fehem, base: true},
+            {lexeme: perf-3ms}]}, {surface: الدرس, lexemes: [{lexeme: el, surface: ال}, {lexeme: dars, surface: درس, base: true}, {lexeme: sg}]}]
+      reverse: التلميذ ما فهم الدرس
+    apc-Latn/arabizi:
+      text: el telmiz ma fehem el dars.
+      tokens: [{surface: el, lexeme: el}, {surface: telmiz, lexemes: [{lexeme: tilmiz, base: true}, {lexeme: sg}]}, {surface: ma, lexeme: ma}, {surface: fehem, lexemes: [{lexeme: fehem, base: true}, {lexeme: perf-3ms}]},
+        {surface: el, lexeme: el}, {surface: dars, lexemes: [{lexeme: dars, base: true}, {lexeme: sg}]}]
+      reverse: el telmiz ma fehem el dars
+  translations:
+    en: |-
+      The student didn't understand the lesson.
+      The pupil didn't understand the lesson.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv08.26
+  node: apc.cv08.know
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: معليش، بدقّلك بعدين.
+      tokens: [{surface: معليش, lexeme: ma3lesh}, {surface: بدقّلك, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: de22, surface: بدقّ, base: true}, {lexeme: la-2ms, surface: لك}]}, {surface: بعدين,
+          lexeme: ba3dein}]
+      reverse: معليش بدقّلك بعدين
+    apc-Latn/arabizi:
+      text: ma3lesh, bde22lak ba3dein.
+      tokens: [{surface: ma3lesh, lexeme: ma3lesh}, {surface: bde22lak, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: de22, surface: bde22, base: true}, {lexeme: la-2ms, surface: lak}]}, {surface: ba3dein,
+          lexeme: ba3dein}]
+      reverse: ma3lesh bde22lak ba3dein
+  translations:
+    en: |-
+      Never mind, I'll call you later.
+      It's OK, I'll ring you later.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+stories:
+- id: apc.story.cv08
+  node: apc.cv08.story
+  title:
+    en: A phone call
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+  characters:
+  - id: rami
+    speaker: m
+    name:
+      apc-Arab/standard: رامي
+      apc-Latn/arabizi: Rami
+  - id: nour
+    speaker: f
+    name:
+      apc-Arab/standard: نور
+      apc-Latn/arabizi: Nour
+  steps:
+  - line:
+      speaker: nour
+      forms:
+        apc-Arab/standard:
+          text: ألو، رامي؟ كيفك؟
+          tokens: [{surface: ألو, lexeme: alo}, {surface: رامي, lexeme: rami}, {surface: كيفك, lexemes: [{lexeme: kif, surface: كيف, base: true}, {lexeme: poss-2ms, surface: ك}], vocalized: كيفَك}]
+        apc-Latn/arabizi:
+          text: alo, Rami? kifak?
+          tokens: [{surface: alo, lexeme: alo}, {surface: Rami, lexeme: rami}, {surface: kifak, lexemes: [{lexeme: kif, surface: kifa, base: true}, {lexeme: poss-2ms, surface: k}]}]
+      translations:
+        en: Hello, Rami? How are you?
+  - line:
+      speaker: rami
+      forms:
+        apc-Arab/standard:
+          text: مش منيح، أنا مريض. معي وجع راس.
+          tokens: [{surface: مش, lexeme: mish}, {surface: منيح, lexemes: [{lexeme: mni7, base: true}, {lexeme: ms}]}, {surface: أنا, lexeme: ana}, {surface: مريض, lexemes: [{lexeme: mrid, base: true}, {
+                  lexeme: ms}]}, {surface: معي, lexemes: [{lexeme: ma3, surface: مع, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: وجع, lexemes: [{lexeme: wja3, base: true}, {lexeme: sg}]}, {
+              surface: راس, lexemes: [{lexeme: ras, base: true}, {lexeme: sg}]}]
+        apc-Latn/arabizi:
+          text: mish mni7, ana mrid. ma3i wja3 ras.
+          tokens: [{surface: mish, lexeme: mish}, {surface: mni7, lexemes: [{lexeme: mni7, base: true}, {lexeme: ms}]}, {surface: ana, lexeme: ana}, {surface: mrid, lexemes: [{lexeme: mrid, base: true},
+                {lexeme: ms}]}, {surface: ma3i, lexemes: [{lexeme: ma3, surface: ma3, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: wja3, lexemes: [{lexeme: wja3, base: true}, {lexeme: sg}]},
+            {surface: ras, lexemes: [{lexeme: ras, base: true}, {lexeme: sg}]}]
+      translations:
+        en: Not well, I'm ill. I have a headache.
+  - line:
+      speaker: nour
+      forms:
+        apc-Arab/standard:
+          text: سلامتك! إنت بالبيت؟
+          tokens: [{surface: سلامتك, lexeme: salemtak}, {surface: إنت, lexeme: enta}, {surface: بالبيت, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: bet, surface: بيت, base: true},
+                {lexeme: sg}]}]
+        apc-Latn/arabizi:
+          text: salemtak! enta bel bet?
+          tokens: [{surface: salemtak, lexeme: salemtak}, {surface: enta, lexeme: enta}, {surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: bet, lexemes: [
+                {lexeme: bet, base: true}, {lexeme: sg}]}]
+      translations:
+        en: Get well soon! Are you at home?
+  - line:
+      speaker: rami
+      forms:
+        apc-Arab/standard:
+          text: إيه. ما فيّي روح عالشغل اليوم.
+          tokens: [{surface: إيه, lexeme: eh}, {surface: ما, lexeme: ma}, {surface: فيّي, lexemes: [{lexeme: fi.can, surface: فيّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: روح, lexemes: [
+                {lexeme: sub}, {lexeme: impf-1sg}, {lexeme: ra7, base: true}]}, {surface: عالشغل, lexemes: [{lexeme: 3a, surface: ع}, {lexeme: el, surface: ال}, {lexeme: shoghl, surface: شغل, base: true},
+                {lexeme: sg}]}, {surface: اليوم, lexemes: [{lexeme: el, surface: ال}, {lexeme: yom, surface: يوم, base: true}, {lexeme: sg}]}]
+        apc-Latn/arabizi:
+          text: eh. ma fiyyi ru7 3al shoghl el yom.
+          tokens: [{surface: eh, lexeme: eh}, {surface: ma, lexeme: ma}, {surface: fiyyi, lexemes: [{lexeme: fi.can, surface: fiyy, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: ru7, lexemes: [
+                {lexeme: sub}, {lexeme: impf-1sg}, {lexeme: ra7, base: true}]}, {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a, base: true}, {lexeme: el, surface: l}]}, {surface: shoghl, lexemes: [{
+                  lexeme: shoghl, base: true}, {lexeme: sg}]}, {surface: el, lexeme: el}, {surface: yom, lexemes: [{lexeme: yom, base: true}, {lexeme: sg}]}]
+      translations:
+        en: Yes. I can't go to work today.
+  - choose:
+      prompt:
+        en: Why is Rami at home?
+      options:
+      - en: He is ill
+      - en: It is a holiday
+      - en: He forgot his phone
+      answer: 0
+  - line:
+      speaker: nour
+      forms:
+        apc-Arab/standard:
+          text: لازم تروح عالحكيم.
+          tokens: [{surface: لازم, lexeme: lezem}, {surface: تروح, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: ra7, base: true}, {lexeme: ms.verb}]}, {surface: عالحكيم, lexemes: [{lexeme: 3a, surface: ع},
+                {lexeme: el, surface: ال}, {lexeme: 7akim, surface: حكيم, base: true}, {lexeme: sg}]}]
+        apc-Latn/arabizi:
+          text: lezem tru7 3al 7akim.
+          tokens: [{surface: lezem, lexeme: lezem}, {surface: tru7, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: ra7, base: true}, {lexeme: ms.verb}]}, {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a,
+                  base: true}, {lexeme: el, surface: l}]}, {surface: 7akim, lexemes: [{lexeme: 7akim, base: true}, {lexeme: sg}]}]
+      translations:
+        en: You have to go to the doctor.
+  - line:
+      speaker: rami
+      forms:
+        apc-Arab/standard:
+          text: ممكن بكرا. هلّق بدّي ارتاح.
+          tokens: [{surface: ممكن, lexeme: mumken}, {surface: بكرا, lexeme: bukra}, {surface: هلّق, lexeme: hala2}, {surface: بدّي, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-1sg,
+                  surface: ي}]}, {surface: ارتاح, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: rte7, base: true}], vocalized: اِرْتاح}]
+        apc-Latn/arabizi:
+          text: mumken bukra. hala2 baddi erte7.
+          tokens: [{surface: mumken, lexeme: mumken}, {surface: bukra, lexeme: bukra}, {surface: hala2, lexeme: hala2}, {surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-1sg,
+                  surface: i}]}, {surface: erte7, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: rte7, base: true}]}]
+      translations:
+        en: Maybe tomorrow. Now I want to rest.
+  - line:
+      speaker: nour
+      forms:
+        apc-Arab/standard:
+          text: معليش. بدقّلك بالمسا.
+          tokens: [{surface: معليش, lexeme: ma3lesh}, {surface: بدقّلك, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: de22, surface: بدقّ, base: true}, {lexeme: la-2ms, surface: لك}]}, {surface: بالمسا,
+              lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: masa, surface: مسا, base: true}, {lexeme: sg}]}]
+        apc-Latn/arabizi:
+          text: ma3lesh. bde22lak bel masa.
+          tokens: [{surface: ma3lesh, lexeme: ma3lesh}, {surface: bde22lak, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: de22, surface: bde22, base: true}, {lexeme: la-2ms, surface: lak}]}, {surface: bel,
+              lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: masa, lexemes: [{lexeme: masa, base: true}, {lexeme: sg}]}]
+      translations:
+        en: OK. I'll call you in the evening.
+  - choose:
+      prompt:
+        en: When will Nour call Rami?
+      options:
+      - en: In the evening
+      - en: Tomorrow morning
+      - en: At noon
+      answer: 0
