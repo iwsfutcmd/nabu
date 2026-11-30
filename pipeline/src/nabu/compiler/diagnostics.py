@@ -562,6 +562,13 @@ _LINTS = [
         "Clips that failed the round-trip check stay out of the bundle until reviewed.",
     ),
     Lint(
+        "audio.unchecked",
+        "info",
+        9,
+        "Synthesized clips that ship unheard: made with `generate --no-check`, never checked "
+        "since.",
+    ),
+    Lint(
         "package.unreviewed-published",
         "error",
         9,

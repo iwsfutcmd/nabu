@@ -933,9 +933,11 @@ def check_course(
     voices: Sequence[AudioVoice],
     check: Callable[[Item, Clip], dict[str, Any]],
     written: Written | None = None,
+    unchecked: bool = False,
 ) -> dict[str, int]:
     """The round trip run again on the course's synthetic clips, which stay as they are: for a
-    new recognizer or comparison. Only clips of the text their voice reads now; the index is
+    new recognizer or comparison. Only clips of the text their voice reads now (`unchecked`: only
+    those the round trip has never heard, as `generate --no-check` leaves them); the index is
     saved as it goes. Clips said alike share a file, heard once. Returns the clips by status."""
     adir = audio_dir(course_dir)
     index = read_index(adir)
@@ -949,6 +951,8 @@ def check_course(
     done = 0
     for k, clip in enumerate(clips):
         if not clip.synthetic or clip.speed != "normal" or clip.synthesis is None:
+            continue
+        if unchecked and clip.qa is not None and clip.qa.status is not None:
             continue
         item = reads.get((clip.synthesis.voice, clip.item))
         if item is None or clip.synthesis.input != item.input:
