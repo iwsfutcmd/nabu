@@ -291,6 +291,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   as listening cards do; never a card whose answer the clip would give (reading cards, gap-fill, into the target).
 - A clip said on answering waits for the feedback sound (`SAY_AFTER_ANSWER_MS`), never over it. Clip elements load with
   the card and are reused (`useClipElements`); never `new Audio()` at play time (choppy starts, Firefox on Android).
+  A clip plays once it can play through (`canplaythrough`, else after `READY_WAIT_MS`), never while still loading, and
+  the feedback tones' AudioContext is suspended once they are over (sound.ts): both made clips stutter over Bluetooth.
 - fa's voice (ADR 0065): Mana-Persian-Piper (Piper, pinned `model`, MIT). Its `carrier` says items of at most
   `maxWords` words inside "حالا این کلمه را تکرار کن، …" with durations set from the carrier (the graph split at
   /Ceil, nabu/audio/carrier.py) and cuts them out exactly; lone words otherwise collapse. Piper is seeded.

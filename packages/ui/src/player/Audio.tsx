@@ -7,6 +7,9 @@
  * Slow (ADR 0062): a clip's own slow recording when it has one; otherwise the same clip played
  * at SLOW_RATE with its pitch kept. The element's clock is media time, so karaoke follows either.
  *
+ * A clip is played only once it can play through (or after READY_WAIT_MS): a clip started while it
+ * is still loading plays in fits over Bluetooth (Firefox on Android).
+ *
  * Synthesized clips are labelled as synthetic (responsible-use marking of generated speech).
  */
 import type { AudioRef } from "@nabu/core/lesson";
@@ -21,6 +24,12 @@ export type Speed = "normal" | "slow";
 
 /** How fast "slow" plays a clip with no slow recording of its own: time-stretched, pitch kept. */
 export const SLOW_RATE = 0.75;
+
+/**
+ * How long a clip that has not loaded yet is waited for before it is played anyway (a card that says
+ * its clip as it opens, a clip not in the cache).
+ */
+export const READY_WAIT_MS = 1500;
 
 /** The token a clip is saying at `ms`, if any. */
 export const tokenAt = (clip: BundleClip, ms: number): number | undefined =>
@@ -79,8 +88,12 @@ export const useClipPlayer = (audio: AudioRef | undefined, url: (path: string) =
   const [playing, setPlaying] = useState<Speed | undefined>(undefined);
   const [token, setToken] = useState<number | undefined>(undefined);
   const clips = useClipElements();
+  // A play waiting for its clip to load, to be called off.
+  const waiting = useRef<(() => void) | undefined>(undefined);
 
   const stop = useCallback((): void => {
+    waiting.current?.();
+    waiting.current = undefined;
     cancelAnimationFrame(frame.current);
     element.current?.pause();
     setPlaying(undefined);
@@ -120,7 +133,28 @@ export const useClipPlayer = (audio: AudioRef | undefined, url: (path: string) =
         setToken(undefined);
       };
       setPlaying(speed);
-      void el.play().catch(() => setPlaying(undefined));
+      const start = (): void => {
+        void el.play().catch(() => setPlaying(undefined));
+      };
+      if (el.readyState >= HTMLMediaElement.HAVE_ENOUGH_DATA) {
+        start();
+        return;
+      }
+      // Not loaded yet (a card saying its clip as it opens, a clip not cached): started while it is
+      // still being fetched, it plays in fits (over Bluetooth, Firefox on Android). Play it once the
+      // browser can play it through, or after READY_WAIT_MS whatever it has.
+      const ready = (): void => {
+        clearTimeout(timer);
+        el.removeEventListener("canplaythrough", ready);
+        waiting.current = undefined;
+        start();
+      };
+      const timer = setTimeout(ready, READY_WAIT_MS);
+      el.addEventListener("canplaythrough", ready);
+      waiting.current = () => {
+        clearTimeout(timer);
+        el.removeEventListener("canplaythrough", ready);
+      };
     },
     [audio, elementFor, stop, url],
   );
