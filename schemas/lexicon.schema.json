@@ -132,11 +132,14 @@
         "scope": { "$ref": "#/$defs/Scope" },
         "concept": { "$ref": "common.schema.json#/$defs/ConceptId" },
         "base": {
-          "description": "A derivative's base lexeme, where something about the derivative is listed (ADR 0145: m3allem, from 3allam).",
-          "$ref": "common.schema.json#/$defs/LexemeId"
+          "description": "A derivative's base lexeme, where something about the derivative is listed (ADR 0145: m3allem, from 3allam); a compound's bases, in the order the word writes them (ADR 0163: دانشجو, دانش + جستن). The glossary shows them (the bundle's `madeOf`).",
+          "oneOf": [
+            { "$ref": "common.schema.json#/$defs/LexemeId" },
+            { "type": "array", "minItems": 2, "uniqueItems": true, "items": { "$ref": "common.schema.json#/$defs/LexemeId" } }
+          ]
         },
         "pattern": {
-          "description": "A derivative's function head (the agentive pattern).",
+          "description": "A derivative's function head (the agentive pattern), written after its base unless its `head` says `at: before` (ADR 0163).",
           "$ref": "common.schema.json#/$defs/LexemeId"
         },
         "spelled": {
@@ -172,7 +175,8 @@
           "items": { "$ref": "common.schema.json#/$defs/PartOfSpeech" }
         },
         "makes": { "$ref": "common.schema.json#/$defs/PartOfSpeech" },
-        "sets": { "$ref": "common.schema.json#/$defs/UdFeatures" }
+        "sets": { "$ref": "common.schema.json#/$defs/UdFeatures" },
+        "at": { "description": "Which side of its base it is written on: before for a prefix (ADR 0163: di- in دیروز); after when left out.", "enum": ["before", "after"] }
       }
     },
     "LexicalForm": {

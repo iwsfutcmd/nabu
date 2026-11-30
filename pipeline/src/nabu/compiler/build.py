@@ -926,6 +926,7 @@ def compile_course(
     _grading(ctx, course, units)
     # ---- stage 7: glossary, tiles (script tracks once readings are pinned, below)
     used = _used(units, compiled_forms, stories.lines, taught) | _merging_lexemes(ctx)
+    used |= {part for ident in used for part in made_of(ctx.lang, ident)}
     _glossary(ctx, course, units, compiled_forms, stories.lines, used)
     # ---- stage 9: packaging lints
     compiled = Compiled(
@@ -1993,6 +1994,10 @@ def _tracks(ctx: Ctx, course: CourseSource, doc: Doc, units: list[Unit], taught:
                     where[teachable],
                 )
         for entry in ctx.lang.lexicon.lexemes:
+            # A derivational pattern (a function head) is no token's: nothing introduces it
+            # (ADR 0163).
+            if entry.head is not None:
+                continue
             if ctx.lang.is_closed(entry) and str(entry.id) not in introduced:
                 diags.report(
                     "track.closed-untaught",
@@ -2134,6 +2139,22 @@ def _used(
     return out
 
 
+def made_of(lexicon: lx.Language, ident: str) -> list[str]:
+    """What a lexeme is made of, where the lexicon lists it (ADR 0163): its bases (a compound's, in
+    the order it writes them) and its pattern, which stands before them where its head says so.
+    Empty for a lexeme listing no base. One level: a part's own parts are not opened."""
+    entry = lexicon.get(ident)
+    if entry is None or entry.base is None:
+        return []
+    bases = [str(b) for b in entry.base] if isinstance(entry.base, list) else [str(entry.base)]
+    if entry.pattern is None:
+        return bases
+    pattern = str(entry.pattern)
+    head = lexicon.get(pattern)
+    before = head is not None and head.head is not None and str(head.head.at or "") == "before"
+    return [pattern, *bases] if before else [*bases, pattern]
+
+
 def _merging_lexemes(ctx: Ctx) -> set[str]:
     """In a language that merges lexemes (ADR 0158), every lexeme that merges onto a base (its
     `on`), zero ones included: the bundle ships them, since a token's `merged` and the paradigms'
@@ -2184,6 +2205,33 @@ def _lexicon(ctx: Ctx, course: CourseSource, doc: Doc) -> None:
             f"declaration of {declared.id}",
             lang.doc.loc("language"),
         )
+    # What a word is made of (ADR 0163): every base and pattern a lexeme of this lexicon, a pattern
+    # a head (a function head, or a value head: chg's ordinal -inči).
+    for entry in lang.lexicon.lexemes:
+        ident = str(entry.id)
+        bases = (
+            entry.base
+            if isinstance(entry.base, list)
+            else []
+            if entry.base is None
+            else [entry.base]
+        )
+        for part in [str(b) for b in bases]:
+            if lang.get(part) is None:
+                diags.report(
+                    "lexicon.part",
+                    f"{ident} is made of {part}, which is not in the lexicon",
+                    lang.loc(ident, "base"),
+                )
+        if entry.pattern is not None:
+            head = lang.get(str(entry.pattern))
+            if head is None or (head.head is None and head.realises is None):
+                diags.report(
+                    "lexicon.part",
+                    f"{ident}'s pattern {entry.pattern} is "
+                    + ("not in the lexicon" if head is None else "a free lexeme, not a head"),
+                    lang.loc(ident, "pattern"),
+                )
     ids = [str(entry.id) for entry in lang.lexicon.lexemes]
     if ids != sorted(ids):
         first = next(i for i, (a, b) in enumerate(zip(ids, sorted(ids), strict=True)) if a != b)
@@ -2481,7 +2529,11 @@ def _glossary(
             (str(entry.id), (entry.spelled or {}).get(orth, [""])[0])
             for entry in lang.lexicon.lexemes
         }
+        # A word's parts (ADR 0163) are reached through the word's entry, which lists them.
+        parts = {part for ident in annotated for part in made_of(lang, ident)}
         for ei, (ident, surface, _u, loc) in enumerate(entries):
+            if hits[ei] == 0 and ident in parts:
+                continue
             if hits[ei] == 0 and not ((ident, surface) in lemmas and ident in annotated):
                 diags.report(
                     "glossary.dead-entry",
@@ -2713,6 +2765,9 @@ def _bundle_lexicon(
         own = lang.parts(entry)
         if own:
             k["parts"] = own
+        made = made_of(lang, ident)
+        if made:
+            k["madeOf"] = made
         if entry.gloss:
             k["gloss"] = gloss_of(entry.gloss)
         orths = list(entry.spelled or {})

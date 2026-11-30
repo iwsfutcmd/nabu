@@ -7,7 +7,7 @@
  * marked. Matching and forms are core's, never redone here. A meaning's row (GlossEntry) also says,
  * in the feedback on a wrong answer, what a wrong word means (P3).
  */
-import { formCellAt, lexemeForms, otherReadingsAt, type CourseView, type LexemeForms } from "@nabu/core/lesson";
+import { formCellAt, lexemeForms, madeOf, otherReadingsAt, type CourseView, type LexemeForms, type WordPart } from "@nabu/core/lesson";
 import { courseGlossary, glossAt, glossLine, type Gloss } from "@nabu/core/story";
 import { wordAt } from "@nabu/core/text";
 import { directionOf } from "@nabu/i18n";
@@ -19,6 +19,7 @@ import { Headword } from "../Headword.tsx";
 import { CloseIcon } from "../icons.tsx";
 import { FadeReadings, type Marks } from "../marks.tsx";
 import { T } from "../T.tsx";
+import { PartsList } from "./Parts.tsx";
 import { chromeClass, useChrome } from "../UiRoot.tsx";
 import styles from "./Gloss.module.css";
 import playerStyles from "./Player.module.css";
@@ -177,6 +178,33 @@ const FormsTable = ({ entry, named, ruby, marks }: { readonly entry: EntryForms;
   );
 };
 
+/** What each entry the tapped word writes is made of, where the lexicon lists it (ADR 0163: core `madeOf`), each lexeme once. */
+export const useMadeOf = (course: CourseView, glosses: readonly Gloss[]): readonly { readonly gloss: Gloss; readonly parts: readonly WordPart[] }[] =>
+  useMemo(() => {
+    const seen = new Set<string>();
+    return glosses.flatMap((gloss) => {
+      if (gloss.span === "phrase" || gloss.unwritten === true || seen.has(gloss.id)) return [];
+      seen.add(gloss.id);
+      const parts = madeOf(course, gloss.id);
+      return parts === undefined ? [] : [{ gloss, parts }];
+    });
+  }, [course, glosses]);
+
+/** An entry's parts (ADR 0163), as a sum under a heading; named where the word writes several lexemes that have them. */
+const MadeOf = ({ gloss, parts, lang, named, ruby, marks }: { readonly gloss: Gloss; readonly parts: readonly WordPart[]; readonly lang: string; readonly named: boolean; readonly ruby: SchemeId | false; readonly marks: Marks }): JSX.Element => {
+  const t = useTranslator();
+  const heading = useId();
+  return (
+    <section className={styles.forms} aria-labelledby={heading} data-gloss-made-of={gloss.id}>
+      <h3 className={styles.formsHeading} id={heading}>
+        {t.format("story.gloss.made-of")}
+        {named && <T className={styles.formsOf} text={gloss.lemma ?? gloss.form} ruby={ruby} marks={marks} />}
+      </h3>
+      <PartsList parts={parts} lang={lang} label={t.format("story.gloss.made-of")} ruby={ruby} marks={marks} />
+    </section>
+  );
+};
+
 export interface GlossContentProps {
   readonly course: CourseView;
   /** The word tapped (its text and token), or none: the dialog is closed. */
@@ -195,13 +223,14 @@ export interface GlossContentProps {
  * What the dialog says of a tapped word, in the chrome's lang and dir (the dialog is portalled out
  * of the app's root); each text in it takes its own from its tag (<T>). Its title is the word as
  * tapped, with its reading even where readings fade (ADR 0131: this is where a word is looked up);
- * then each entry, the entries' forms, and the spelling's other readings.
+ * then each entry, what the entries are made of (ADR 0163), the entries' forms, and the spelling's other readings.
  */
 export const GlossContent = ({ course, tap, glosses, ruby, marks, also = [], onClose }: GlossContentProps): JSX.Element => {
   const t = useTranslator();
   const chrome = useChrome();
   const word = wordOf(tap);
   const forms = useEntryForms(course, tap, glosses);
+  const made = useMadeOf(course, glosses);
   return (
     <div className={styles.dialogBody} lang={chrome.lang} dir={chrome.dir}>
       <div className={styles.dialogHeader}>
@@ -228,6 +257,9 @@ export const GlossContent = ({ course, tap, glosses, ruby, marks, also = [], onC
               <GlossEntry key={i} gloss={g} ruby={ruby} marks={marks} />
             ))}
           </GlossList>
+          {made.map((m) => (
+            <MadeOf key={m.gloss.id} gloss={m.gloss} parts={m.parts} lang={tap?.text.lang ?? m.gloss.form.lang} named={made.length > 1} ruby={ruby} marks={marks} />
+          ))}
           {forms.map((entry) => (
             <FormsTable key={entry.gloss.id} entry={entry} named={forms.length > 1} ruby={ruby} marks={marks} />
           ))}

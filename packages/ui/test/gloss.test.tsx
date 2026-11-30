@@ -81,4 +81,19 @@ describe("a tapped word's dialog (ADR 0157)", () => {
     for (const [tag] of ways) expect(tag).toContain('dir="rtl"');
     expect(html).toMatch(/^<div[^>]*dir="ltr"/u);
   });
+
+  it("lists what a word is made of, in the word's direction (ADR 0163)", () => {
+    const fa = loadCourse("fa", "fa-Arab/standard");
+    const html = render(<Content course={fa} tap={tapOf(fa, "lexeme:daneshju")} />);
+    expect(html).toContain('data-gloss-made-of="lexeme:daneshju"');
+    const list = html.slice(html.indexOf("data-gloss-made-of"));
+    expect(list).toContain("Made of");
+    // دانش "knowledge" + جستن "to seek", in that order, the list right to left inside the chrome's left to right.
+    const parts = [...list.matchAll(/data-part="([^"]*)"/gu)].map((m) => m[1]);
+    expect(parts).toEqual(["lexeme:danesh", "lexeme:jostan"]);
+    expect(list).toMatch(/<ul[^>]*dir="rtl"/u);
+    expect(list.replace(/<[^>]+>/gu, " ")).toContain("knowledge");
+    // A word the lexicon lists no parts for has none.
+    expect(render(<Content course={fa} tap={tapOf(fa, "lexeme:ketab")} />)).not.toContain("data-gloss-made-of");
+  });
 });

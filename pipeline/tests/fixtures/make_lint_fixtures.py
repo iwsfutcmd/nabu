@@ -1342,6 +1342,10 @@ FIXTURES: dict[str, tuple[str, Callable[[], Course]]] = {
         "A token in the plural, which the language does not declare.",
         m(_unknown_feature),
     ),
+    "lexicon.part": (
+        "A lexeme made of a base the lexicon does not have.",
+        m(lambda c: entry(c, "lexeme:talaba").update(base="lexeme:nothing")),
+    ),
     "lexicon.order": (
         "A lexicon whose entries are not sorted by id.",
         m(lambda c: lexemes(c).reverse()),

@@ -1789,9 +1789,9 @@ export interface AudioVerdict {
  */
 export interface BundleManifest {
   /**
-   * 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.
+   * 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.
    */
-  readonly formatVersion: 10;
+  readonly formatVersion: 11;
   /**
    * sha256 of the manifest without this field.
    */
@@ -2076,6 +2076,12 @@ export interface BundleLexeme {
    */
   readonly parts?: readonly PartId[];
   /**
+   * What it is made of, where the lexicon lists it (ADR 0163): its bases and its pattern, in the order the word writes them (دانشگاه: lexeme:danesh, lexeme:gah). One level: each is a lexeme of this lexicon.
+   *
+   * @minItems 2
+   */
+  readonly madeOf?: readonly LexemeId[];
+  /**
    * Its meaning, per support language.
    */
   readonly gloss?: {
@@ -2147,6 +2153,10 @@ export interface FunctionHead {
   readonly takes: readonly PartOfSpeech[];
   readonly makes: PartOfSpeech;
   readonly sets?: UdFeatures1;
+  /**
+   * Which side of its base it is written on: before for a prefix (ADR 0163: di- in دیروز); after when left out.
+   */
+  readonly at?: "before" | "after";
 }
 /**
  * The name of a set of feature values (language.schema.json FeatureLabel), per support language: preterite, I (Tense=Past, Person=1, Number=Sing). `pos` narrows it to one category.
@@ -3416,9 +3426,9 @@ export interface Lexeme {
   readonly scope?: Scope;
   readonly concept?: ConceptId;
   /**
-   * A lexeme of a language's lexicon (ADR 0145): a meaning, a part of speech, lexical features and a paradigm; also a feature value with a meaning (PAST) and a function head (AGENT). Unique in its language.
+   * A derivative's base lexeme, where something about the derivative is listed (ADR 0145: m3allem, from 3allam); a compound's bases, in the order the word writes them (ADR 0163: دانشجو, دانش + جستن). The glossary shows them (the bundle's `madeOf`).
    */
-  readonly base?: string;
+  readonly base?: LexemeId | readonly LexemeId[];
   /**
    * A lexeme of a language's lexicon (ADR 0145): a meaning, a part of speech, lexical features and a paradigm; also a feature value with a meaning (PAST) and a function head (AGENT). Unique in its language.
    */
