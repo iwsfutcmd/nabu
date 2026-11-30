@@ -1,0 +1,431 @@
+# chg's closed-first track (ADR 0162), unit 8: the commands: the bare stem (to one), -iŋ (politely, or to several),
+# -ma- before them (don't!), -sun (let him, let them), -ali (let us), -ayin (let me); -ǧay (he may, he will); -a al-
+# (can); istä- and tilä- (want, ask for); bol- (become, be); lāzim (necessary) (Schluessel 6.6, 10.9-10.12, 15.4,
+# p. 39-41, 81-85, 154-156).
+# Written by the track's generator (reference library: nabu/notes/chg/closed); drafted by an LLM, every sentence REVIEW.
+id: cf08
+title:
+  en: Go! Let us go
+cefr: A1
+nodes:
+- id: chg.cf08.go
+  kind: lesson
+  introduces:
+  - lexeme:imp
+- id: chg.cf08.let
+  kind: lesson
+  introduces:
+  - lexeme:juss
+  - lexeme:let
+  - lexeme:vol-1s
+  - lexeme:gay
+- id: chg.cf08.can
+  kind: lesson
+  introduces:
+  - lexeme:cv-a
+- id: chg.cf08.want
+  kind: lesson
+  introduces:
+  - lexeme:ista
+  - lexeme:tila
+  - lexeme:lazim
+- id: chg.cf08.become
+  kind: lesson
+  introduces:
+  - lexeme:bol
+sentences:
+- id: s.cf08.1
+  node: chg.cf08.go
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    chg-Arab/standard:
+      text: کل!
+      tokens: [{surface: کل, lexemes: [{lexeme: kal, base: true}, {lexeme: imp.sg}], readings: {schluessel: käl}}]
+      reverse: کل
+  translations:
+    en: Come!
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf08.2
+  node: chg.cf08.go
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    chg-Arab/standard:
+      text: پچاقنی اچ!
+      tokens: [{surface: پچاقنی, lexemes: [{lexeme: pichaq, surface: پچاق, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: pičaqni}}, {surface: اچ, lexemes: [{lexeme: ach, base: true},
+            {lexeme: imp.sg}], readings: {schluessel: ač}}]
+      reverse: پچاقنی اچ
+  translations:
+    en: Open the knife!
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf08.3
+  node: chg.cf08.go
+  forms:
+    chg-Arab/standard:
+      text: کلینک!
+      tokens: [{surface: کلینک, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: imp, surface: ینک}], readings: {schluessel: käliŋ}}]
+      reverse: کلینک
+  translations:
+    en: |-
+      Come!
+      Please come!
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf08.4
+  node: chg.cf08.go
+  forms:
+    chg-Arab/standard:
+      text: "المه\u200cنی یوینک!"
+      tokens: [{surface: "المه\u200cنی", lexemes: [{lexeme: alma, surface: "المه\u200c", base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: alma·ni}}, {surface: یوینک, lexemes: [{lexeme: yu, surface: یو,
+              base: true}, {lexeme: imp, surface: ینک}], readings: {schluessel: yuiŋ}}]
+      reverse: "المه\u200cنی یوینک"
+  translations:
+    en: |-
+      Wash the apple!
+      Please wash the apple!
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf08.5
+  node: chg.cf08.go
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    chg-Arab/standard:
+      text: کولما!
+      tokens: [{surface: کولما, lexemes: [{lexeme: kul, surface: کول, base: true}, {lexeme: neg, surface: ما}, {lexeme: imp.sg}], readings: {schluessel: külmä}}]
+      reverse: کولما
+  translations:
+    en: Don't laugh!
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf08.6
+  node: chg.cf08.go
+  forms:
+    chg-Arab/standard:
+      text: کتماینک!
+      tokens: [{surface: کتماینک, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: neg, surface: ما}, {lexeme: imp, surface: ینک}], readings: {schluessel: kätmäiŋ}}]
+      reverse: کتماینک
+  translations:
+    en: |-
+      Don't leave!
+      Please don't go!
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf08.7
+  node: chg.cf08.let
+  forms:
+    chg-Arab/standard:
+      text: اینی کلسون.
+      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: کلسون, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: juss, surface: سون}],
+          readings: {schluessel: kälsun}}]
+      reverse: اینی کلسون
+  translations:
+    en: |-
+      Let the younger brother come.
+      May the younger brother come.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf08.8
+  node: chg.cf08.let
+  forms:
+    chg-Arab/standard:
+      text: اولار کتسون.
+      tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: کتسون, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: juss, surface: سون}],
+          readings: {schluessel: kätsun}}]
+      reverse: اولار کتسون
+  translations:
+    en: |-
+      Let them leave.
+      Let them go.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf08.9
+  node: chg.cf08.let
+  forms:
+    chg-Arab/standard:
+      text: اویغه بارالی!
+      tokens: [{surface: اویغه, lexemes: [{lexeme: oy, surface: اوی, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: öygä}}, {surface: بارالی, lexemes: [{lexeme: bar.go, surface: بار, base: true},
+            {lexeme: let, surface: الی}], readings: {schluessel: barali}}]
+      reverse: اویغه بارالی
+  translations:
+    en: |-
+      Let's go home!
+      Let us go to the house!
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf08.10
+  node: chg.cf08.let
+  forms:
+    chg-Arab/standard:
+      text: من اچاین.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: اچاین, lexemes: [{lexeme: ach, surface: اچ, base: true}, {lexeme: vol-1s, surface: این}],
+          readings: {schluessel: ačayin}}]
+      reverse: من اچاین
+  translations:
+    en: |-
+      Let me open it.
+      I shall open it.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf08.11
+  node: chg.cf08.let
+  forms:
+    chg-Arab/standard:
+      text: اینی کلکای.
+      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: کلکای, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: gay, surface: کای},
+            {lexeme: p3}], readings: {schluessel: kälgäy}}]
+      reverse: اینی کلکای
+  translations:
+    en: |-
+      The younger brother may come.
+      The younger brother will come.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf08.12
+  node: chg.cf08.can
+  forms:
+    chg-Arab/standard:
+      text: من کتا الامن.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: کتا, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: cv-a, surface: ا}],
+          readings: {schluessel: kätä}}, {surface: الامن, lexemes: [{lexeme: al, surface: ال, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1s, surface: من}], readings: {schluessel: alamän}}]
+      reverse: من کتا الامن
+  translations:
+    en: |-
+      I can leave.
+      I can go away.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf08.13
+  node: chg.cf08.can
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    chg-Arab/standard:
+      text: سن پچاقنی اچا الاسنمو؟
+      tokens: [{surface: سن, lexemes: [{lexeme: san, base: true}, {lexeme: nom}], readings: {schluessel: sän}}, {surface: پچاقنی, lexemes: [{lexeme: pichaq, surface: پچاق, base: true}, {lexeme: acc, surface: نی}],
+          readings: {schluessel: pičaqni}}, {surface: اچا, lexemes: [{lexeme: ach, surface: اچ, base: true}, {lexeme: cv-a, surface: ا}], readings: {schluessel: ača}}, {surface: الاسنمو, lexemes: [{lexeme: al,
+              surface: ال, base: true}, {lexeme: pres, surface: ا}, {lexeme: p2s, surface: سن}, {lexeme: q, surface: مو}], readings: {schluessel: alasänmu}}]
+      reverse: سن پچاقنی اچا الاسنمو
+  translations:
+    en: Can you open the knife?
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf08.14
+  node: chg.cf08.can
+  forms:
+    chg-Arab/standard:
+      text: اینی کولا المایدور.
+      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: کولا, lexemes: [{lexeme: kul, surface: کول, base: true}, {lexeme: cv-a, surface: ا}],
+          readings: {schluessel: külä}}, {surface: المایدور, lexemes: [{lexeme: al, surface: ال, base: true}, {lexeme: neg, surface: ما}, {lexeme: pres, surface: ی}, {lexeme: p3.dur, surface: دور}], readings: {
+            schluessel: almaydur}}]
+      reverse: اینی کولا المایدور
+  translations:
+    en: |-
+      The younger brother cannot laugh.
+      The younger brother can't laugh.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf08.15
+  node: chg.cf08.can
+  forms:
+    chg-Arab/standard:
+      text: بیز کلا الامیز.
+      tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: کلا, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: cv-a, surface: ا}],
+          readings: {schluessel: kälä}}, {surface: الامیز, lexemes: [{lexeme: al, surface: ال, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1p, surface: میز}], readings: {schluessel: alamiz}}]
+      reverse: بیز کلا الامیز
+  translations:
+    en: We can come.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf08.16
+  node: chg.cf08.can
+  forms:
+    chg-Arab/standard:
+      text: اولار یوی المادیلار.
+      tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: یوی, lexemes: [{lexeme: yu, surface: یو, base: true}, {lexeme: cv-a, surface: ی}],
+          readings: {schluessel: yuy}}, {surface: المادیلار, lexemes: [{lexeme: al, surface: ال, base: true}, {lexeme: neg, surface: ما}, {lexeme: past, surface: دی}, {lexeme: p3}, {lexeme: p3pl, surface: لار}],
+          readings: {schluessel: almadilar}}]
+      reverse: اولار یوی المادیلار
+  translations:
+    en: |-
+      They could not wash.
+      They couldn't wash it.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf08.17
+  node: chg.cf08.want
+  forms:
+    chg-Arab/standard:
+      text: من المه ایستایمن.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}},
+        {surface: ایستایمن, lexemes: [{lexeme: ista, surface: ایستا, base: true}, {lexeme: pres, surface: ی}, {lexeme: p1s, surface: من}], readings: {schluessel: istäymän}}]
+      reverse: من المه ایستایمن
+  translations:
+    en: |-
+      I want an apple.
+      I'd like an apple.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf08.18
+  node: chg.cf08.want
+  forms:
+    chg-Arab/standard:
+      text: اینی پچاق تیلادی.
+      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: پچاق, lexemes: [{lexeme: pichaq, base: true}, {lexeme: nom}], readings: {schluessel: pičaq}},
+        {surface: تیلادی, lexemes: [{lexeme: tila, surface: تیلا, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: tilädi}}]
+      reverse: اینی پچاق تیلادی
+  translations:
+    en: |-
+      The younger brother asked for a knife.
+      The younger brother wanted a knife.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf08.19
+  node: chg.cf08.want
+  forms:
+    chg-Arab/standard:
+      text: سیز نمه ایستایسیز؟
+      tokens: [{surface: سیز, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}], readings: {schluessel: siz}}, {surface: نمه, lexemes: [{lexeme: nema, base: true}, {lexeme: nom}], readings: {schluessel: nemä}},
+        {surface: ایستایسیز, lexemes: [{lexeme: ista, surface: ایستا, base: true}, {lexeme: pres, surface: ی}, {lexeme: p2, surface: سیز}], readings: {schluessel: istäysiz}}]
+      reverse: سیز نمه ایستایسیز
+  translations:
+    en: |-
+      What do you want?
+      What would you like?
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf08.20
+  node: chg.cf08.want
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    chg-Arab/standard:
+      text: من سندین المه تیلایمن.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: سندین, lexemes: [{lexeme: san, surface: سن, base: true}, {lexeme: abl, surface: دین}],
+          readings: {schluessel: sändin}}, {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: تیلایمن, lexemes: [{lexeme: tila, surface: تیلا,
+              base: true}, {lexeme: pres, surface: ی}, {lexeme: p1s, surface: من}], readings: {schluessel: tiläymän}}]
+      reverse: من سندین المه تیلایمن
+  translations:
+    en: |-
+      I ask you for an apple.
+      I'm asking you for an apple.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf08.21
+  node: chg.cf08.want
+  forms:
+    chg-Arab/standard:
+      text: پچاق لازم.
+      tokens: [{surface: پچاق, lexemes: [{lexeme: pichaq, base: true}, {lexeme: nom}], readings: {schluessel: pičaq}}, {surface: لازم, lexeme: lazim, readings: {schluessel: lāzim}}]
+      reverse: پچاق لازم
+  translations:
+    en: |-
+      A knife is necessary.
+      A knife is needed.
+      We need a knife.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf08.22
+  node: chg.cf08.become
+  forms:
+    chg-Arab/standard:
+      text: اول یخشی بولدی.
+      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: یخشی, lexeme: yakhshi, readings: {schluessel: yaḫši}}, {surface: بولدی, lexemes: [
+            {lexeme: bol, surface: بول, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: boldi}}]
+      reverse: اول یخشی بولدی
+  translations:
+    en: |-
+      It became good.
+      He got better.
+      She became good.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf08.23
+  node: chg.cf08.become
+  forms:
+    chg-Arab/standard:
+      text: المه قسقه بولادور.
+      tokens: [{surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: قسقه, lexeme: qisqa, readings: {schluessel: qisqa}}, {surface: بولادور, lexemes: [
+            {lexeme: bol, surface: بول, base: true}, {lexeme: pres, surface: ا}, {lexeme: p3.dur, surface: دور}], readings: {schluessel: boladur}}]
+      reverse: المه قسقه بولادور
+  translations:
+    en: |-
+      The apple becomes small.
+      The apple will be small.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf08.24
+  node: chg.cf08.become
+  forms:
+    chg-Arab/standard:
+      text: من اینی بولدوم.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}},
+        {surface: بولدوم, lexemes: [{lexeme: bol, surface: بول, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1s, surface: م}], readings: {schluessel: boldum}}]
+      reverse: من اینی بولدوم
+  translations:
+    en: I became a younger brother.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf08.25
+  node: chg.cf08.become
+  forms:
+    chg-Arab/standard:
+      text: مونده نمه بولدی؟
+      tokens: [{surface: مونده, lexemes: [{lexeme: bu, surface: مون, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: munda}}, {surface: نمه, lexemes: [{lexeme: nema, base: true}, {lexeme: nom}],
+          readings: {schluessel: nemä}}, {surface: بولدی, lexemes: [{lexeme: bol, surface: بول, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: boldi}}]
+      reverse: مونده نمه بولدی
+  translations:
+    en: |-
+      What happened here?
+      What became of it here?
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf08.26
+  node: chg.cf08.become
+  forms:
+    chg-Arab/standard:
+      text: اغه المه لازم بولدی.
+      tokens: [{surface: اغه, lexemes: [{lexeme: ul, surface: ا, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: aǧa}}, {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}],
+          readings: {schluessel: alma}}, {surface: لازم, lexeme: lazim, readings: {schluessel: lāzim}}, {surface: بولدی, lexemes: [{lexeme: bol, surface: بول, base: true}, {lexeme: past, surface: دی}, {
+              lexeme: p3}], readings: {schluessel: boldi}}]
+      reverse: اغه المه لازم بولدی
+  translations:
+    en: |-
+      He needed an apple.
+      An apple became necessary to her.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
