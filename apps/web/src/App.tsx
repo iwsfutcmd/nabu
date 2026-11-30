@@ -648,7 +648,7 @@ const TrackChoice = ({ course, chosen, onChoose }: { course: CourseView; chosen:
     <fieldset className={styles.trackChoice} data-tracks="" data-track={current}>
       <legend>{t.format("app.track.legend")}</legend>
       {tracks.map((track) => (
-        <label key={track.id} className={styles.track} data-track-option={track.id}>
+        <label key={track.id} className={styles.trackOption} data-track-option={track.id}>
           <input type="radio" name="track" value={track.id} checked={track.id === current} onChange={() => onChoose(track.id)} />
           <span className={styles.trackName}>{track.name}</span>
           {track.blurb !== undefined && <span className={styles.trackBlurb}>{track.blurb}</span>}

@@ -115,6 +115,7 @@ declare const styles: {
   readonly trackBlurb: string;
   readonly trackChoice: string;
   readonly trackName: string;
+  readonly trackOption: string;
   readonly unit: string;
   readonly unitAdvice: string;
   readonly unitHead: string;
