@@ -73,12 +73,14 @@ sentences:
     status: draft
 - id: s.cv03.3
   node: fa.cv03.house
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: "شما کجا زندگی می\u200cکنید؟"
       tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: کجا, lexeme: koja, readings: {persian-transcription: kojā}}, {surface: زندگی, lexeme: zendegi, readings: {persian-transcription: zendegi}}, {surface: "می\u200cکنید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: kardan, surface: کن,
               base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-konid}}]
-      reverse: "[شما] کجا زندگی می\u200cکنید\n[تو] کجا زندگی می\u200cکنی"
+      reverse: "[شما] کجا زندگی می\u200cکنید"
   translations:
     en: Where do you live?
   provenance:
@@ -282,14 +284,14 @@ sentences:
     status: draft
 - id: s.cv03.18
   node: fa.cv03.kitchen
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: پنجره را باز بکنید!
       tokens: [{surface: پنجره, lexeme: panjere, readings: {persian-transcription: panjare}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: باز, lexeme: baz, readings: {persian-transcription: bāz}}, {surface: بکنید, lexemes: [{lexeme: subj, surface: ب}, {lexeme: kardan, surface: کن, base: true},
             {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: bé-konid}}]
-      reverse: |-
-        پنجره را باز بکنید
-        پنجره را باز بکن
+      reverse: پنجره را باز بکنید
   translations:
     en: |-
       Open the window!
@@ -358,12 +360,14 @@ sentences:
     status: draft
 - id: s.cv03.23
   node: fa.cv03.sleep
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: "تو کی می\u200cخوابی؟"
       tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: کی, lexeme: key, vocalized: کِی, readings: {persian-transcription: key}}, {surface: "می\u200cخوابی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khabidan, surface: خواب, base: true}, {lexeme: pres},
             {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-xābi}}]
-      reverse: "[تو] کی می\u200cخوابی\n[شما] کی می\u200cخوابید"
+      reverse: "[تو] کی می\u200cخوابی"
   translations:
     en: |-
       When do you go to bed?

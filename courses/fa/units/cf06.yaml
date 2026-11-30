@@ -53,12 +53,14 @@ sentences:
     status: draft
 - id: s.cf06.2
   node: fa.cf06.write
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: "تو نامه می\u200cنویسی؟"
       tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: "می\u200cنویسی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: neveshtan, surface: نویس, base: true}, {lexeme: pres}, {lexeme: 2sg,
               surface: ی}], readings: {persian-transcription: mí-nevisi}}]
-      reverse: "[تو] نامه می\u200cنویسی\n[شما] نامه می\u200cنویسید"
+      reverse: "[تو] نامه می\u200cنویسی"
   translations:
     en: |-
       Are you writing a letter?
@@ -127,11 +129,13 @@ sentences:
     status: draft
 - id: s.cf06.7
   node: fa.cf06.know
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: "شما می\u200cدانید؟"
       tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: "می\u200cدانید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: danestan, surface: دان, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-dānid}}]
-      reverse: "[شما] می\u200cدانید\n[تو] می\u200cدانی"
+      reverse: "[شما] می\u200cدانید"
   translations:
     en: Do you know?
   provenance:
@@ -228,11 +232,13 @@ sentences:
     status: draft
 - id: s.cf06.14
   node: fa.cf06.the-letter
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: "چه می\u200cنویسی؟"
       tokens: [{surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: "می\u200cنویسی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: neveshtan, surface: نویس, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-nevisi}}]
-      reverse: "چه می\u200cنویسی\nچه می\u200cنویسید"
+      reverse: "چه می\u200cنویسی"
   translations:
     en: |-
       What are you writing?
@@ -242,11 +248,13 @@ sentences:
     status: draft
 - id: s.cf06.15
   node: fa.cf06.the-letter
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: "چه می\u200cگویید؟"
       tokens: [{surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: "می\u200cگویید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: goftan, surface: گوی, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-guyid}}]
-      reverse: "چه می\u200cگویید\nچه می\u200cگویی"
+      reverse: "چه می\u200cگویید"
   translations:
     en: |-
       What are you saying?
@@ -335,12 +343,14 @@ sentences:
     status: draft
 - id: s.cf06.21
   node: fa.cf06.tell
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: "چرا از او نمی\u200cپرسی؟"
       tokens: [{surface: چرا, lexeme: chera, readings: {persian-transcription: čerā}}, {surface: از, lexeme: az, readings: {persian-transcription: az}}, {surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: "نمی\u200cپرسی", lexemes: [{lexeme: neg, surface: ن}, {lexeme: mi, surface: "می\u200c"}, {lexeme: pursidan,
               surface: پرس, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: né-mi-porsi}}]
-      reverse: "چرا از او نمی\u200cپرسی\nچرا از او نمی\u200cپرسید"
+      reverse: "چرا از او نمی\u200cپرسی"
   translations:
     en: |-
       Why don't you ask him?
@@ -366,12 +376,14 @@ sentences:
     status: draft
 - id: s.cf06.23
   node: fa.cf06.when
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: "کی نامه می\u200cنویسی؟"
       tokens: [{surface: کی, lexeme: key, vocalized: کِی, readings: {persian-transcription: key}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: "می\u200cنویسی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: neveshtan, surface: نویس, base: true}, {
               lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-nevisi}}]
-      reverse: "کی نامه می\u200cنویسی\nکی نامه می\u200cنویسید"
+      reverse: "کی نامه می\u200cنویسی"
   translations:
     en: |-
       When are you writing the letter?
@@ -398,12 +410,14 @@ sentences:
     status: draft
 - id: s.cf06.25
   node: fa.cf06.when
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: "شما کی به او می\u200cگویید؟"
       tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: کی, lexeme: key, vocalized: کِی, readings: {persian-transcription: key}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: "می\u200cگویید", lexemes: [{lexeme: mi, surface: "می\u200c"},
             {lexeme: goftan, surface: گوی, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-guyid}}]
-      reverse: "[شما] کی به او می\u200cگویید\n[تو] کی به او می\u200cگویی"
+      reverse: "[شما] کی به او می\u200cگویید"
   translations:
     en: |-
       When are you telling him?

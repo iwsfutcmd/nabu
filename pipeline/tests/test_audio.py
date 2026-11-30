@@ -176,7 +176,8 @@ def test_course_audio_round_trip(core_cli: CoreCli, yue_copy: Path) -> None:
     assert (again.synthesized, again.kept) == (0, len(items))
     # The compiler packages them: every sentence clip's timings point at lexical tokens.
     diags, recompiled = _compiled(core_cli, yue_copy)
-    assert [d for d in diags.items if d.lint.startswith("audio.")] == []
+    # Made without the round trip, so they ship unheard, which the compiler notes (and nothing else).
+    assert [d.lint for d in diags.items if d.lint.startswith("audio.")] == ["audio.unchecked"]
     assert len(recompiled.audio_items) == len(items)
     sentence = recompiled.audio_items["s.1"]["normal"]
     assert sentence.synthetic and sentence.timings is not None

@@ -58,13 +58,14 @@ sentences:
       Reza's got (a|one) sister.
 - id: s.numbers.5
   node: fa.numbers.have
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: تو کتاب داری؟
       tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: داری, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: dā́ri}}]
       reverse: |-
         [تو] [یک] کتاب داری
-        [شما] [یک] کتاب دارید
         آیا تو کتاب داری
   translations:
     en: |-
@@ -206,13 +207,14 @@ sentences:
       He hasn't got any sisters.
 - id: s.numbers.17
   node: fa.numbers.none
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: تو خودکار داری؟
       tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: خودکار, lexeme: khodkar, readings: {persian-transcription: xodkār}}, {surface: داری, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: dā́ri}}]
       reverse: |-
         [تو] [یک] خودکار داری
-        [شما] [یک] خودکار دارید
         آیا تو خودکار داری
         تو قلم داری
   translations:
@@ -258,6 +260,7 @@ sentences:
 - id: s.numbers.21
   node: fa.numbers.age
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   forms:
     fa-Arab/standard:
@@ -265,10 +268,8 @@ sentences:
       tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: چند, lexeme: chand, readings: {persian-transcription: čand}}, {surface: سال, lexeme: sal, readings: {persian-transcription: sāl}}, {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
       reverse: |-
         [شما] چند سال دارید
-        (چند سالتان است|چند سالت است|چند سالته)
-        [تو] چند سال داری
+        (چند سالتان است|چند سالته)
         شما چند ساله هستید
-        تو چند ساله هستی
   translations:
     en: How old are you?
 - id: s.numbers.22
@@ -306,13 +307,13 @@ sentences:
     en: My (mother|mom|mum) is (fifty|50) [years old].
 - id: s.numbers.25
   node: fa.numbers.age
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: تو چند خواهر داری؟
       tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: چند, lexeme: chand, readings: {persian-transcription: čand}}, {surface: خواهر, lexeme: khahar, readings: {persian-transcription: xāhar}}, {surface: داری, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: dā́ri}}]
-      reverse: |-
-        [تو] چند [تا] خواهر داری
-        [شما] چند [تا] خواهر دارید
+      reverse: '[تو] چند [تا] خواهر داری'
   translations:
     en: |-
       How many sisters do you have?

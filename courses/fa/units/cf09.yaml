@@ -162,12 +162,14 @@ sentences:
     status: draft
 - id: s.cf09.9
   node: fa.cf09.that
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: "نامه\u200cای که نوشتی اینجاست."
       tokens: [{surface: "نامه\u200cای", lexemes: [{lexeme: name, surface: "نامه\u200c", base: true}, {lexeme: indef, surface: ای}], readings: {persian-transcription: nāme-i}}, {surface: که, lexeme: ke, readings: {persian-transcription: ke}}, {surface: نوشتی, lexemes: [{lexeme: neveshtan, surface: نوشت,
               base: true}, {lexeme: past}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: nevéšti}}, {surface: اینجاست, lexemes: [{lexeme: inja, surface: اینجا, base: true}, {lexeme: budan, surface: ست}], readings: {persian-transcription: injāst}}]
-      reverse: "نامه\u200cای که نوشتی اینجاست\nنامه\u200cای که نوشتید اینجاست"
+      reverse: "نامه\u200cای که نوشتی اینجاست"
   translations:
     en: |-
       The letter you wrote is here.
@@ -177,14 +179,14 @@ sentences:
     status: draft
 - id: s.cf09.10
   node: fa.cf09.that
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: اگر خسته هستی، نامه ننویس.
       tokens: [{surface: اگر, lexeme: agar, readings: {persian-transcription: agar}}, {surface: خسته, lexeme: khaste, readings: {persian-transcription: xaste}}, {surface: هستی, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: hásti}}, {surface: نامه,
           lexeme: name, readings: {persian-transcription: nāme}}, {surface: ننویس, lexemes: [{lexeme: neg, surface: ن}, {lexeme: neveshtan, surface: نویس, base: true}, {lexeme: pres}, {lexeme: 2sg.imp}], readings: {persian-transcription: ná-nevis}}]
-      reverse: |-
-        اگر خسته هستی نامه ننویس
-        اگر خسته هستید نامه ننویسید
+      reverse: اگر خسته هستی نامه ننویس
   translations:
     en: |-
       If you are tired, don't write the letter.
@@ -238,14 +240,14 @@ sentences:
     status: draft
 - id: s.cf09.14
   node: fa.cf09.because
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: اگر بدانید، به ما بگویید.
       tokens: [{surface: اگر, lexeme: agar, readings: {persian-transcription: agar}}, {surface: بدانید, lexemes: [{lexeme: subj, surface: ب}, {lexeme: danestan, surface: دان, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: bé-dānid}}, {surface: به,
           lexeme: be, readings: {persian-transcription: be}}, {surface: ما, lexeme: ma, readings: {persian-transcription: mā}}, {surface: بگویید, lexemes: [{lexeme: subj, surface: ب}, {lexeme: goftan, surface: گوی, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: bé-guyid}}]
-      reverse: |-
-        اگر بدانید به ما بگویید
-        اگر بدانی به ما بگو
+      reverse: اگر بدانید به ما بگویید
   translations:
     en: |-
       If you know, tell us.
@@ -255,12 +257,14 @@ sentences:
     status: draft
 - id: s.cf09.15
   node: fa.cf09.because
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: "چرا نگفتی؟ چون نمی\u200cدانستم."
       tokens: [{surface: چرا, lexeme: chera, readings: {persian-transcription: čerā}}, {surface: نگفتی, lexemes: [{lexeme: neg, surface: ن}, {lexeme: goftan, surface: گفت, base: true}, {lexeme: past}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: ná-gofti}}, {surface: چون,
           lexeme: chon, readings: {persian-transcription: čun}}, {surface: "نمی\u200cدانستم", lexemes: [{lexeme: neg, surface: ن}, {lexeme: mi, surface: "می\u200c"}, {lexeme: danestan, surface: دانست, base: true}, {lexeme: past}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: né-mi-dānestam}}]
-      reverse: "چرا نگفتی چون نمی\u200cدانستم\nچرا نگفتید چون نمی\u200cدانستم"
+      reverse: "چرا نگفتی چون نمی\u200cدانستم"
   translations:
     en: |-
       Why didn't you say? Because I didn't know.

@@ -62,6 +62,7 @@ sentences:
 - id: s.city.5
   node: fa.city.cities
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   forms:
     fa-Arab/standard:
@@ -70,7 +71,6 @@ sentences:
       reverse: |-
         [شما] اهل کجا هستید
         [شما] اهل کجایید
-        [تو] اهل (کجا هستی|کجایی)
         شما کجایی هستید
   translations:
     en: |-
@@ -207,12 +207,13 @@ sentences:
 - id: s.city.18
   node: fa.city.transport
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   forms:
     fa-Arab/standard:
       text: "با تاکسی می\u200cآیید؟"
       tokens: [{surface: با, lexeme: ba, readings: {persian-transcription: bā}}, {surface: تاکسی, lexeme: taksi, readings: {persian-transcription: tāksi}}, {surface: "می\u200cآیید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: amadan, surface: آی, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-āyid}}]
-      reverse: "[شما] با تاکسی می\u200cآیید\n[تو] با تاکسی می\u200cآیی\nآیا با تاکسی می\u200cآیید"
+      reverse: "[شما] با تاکسی می\u200cآیید\nآیا با تاکسی می\u200cآیید"
   translations:
     en: |-
       Are you coming by taxi?
@@ -251,52 +252,62 @@ sentences:
       I'll go on foot.
 - id: s.city.22
   node: fa.city.turns
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: با مترو بروید.
       tokens: [{surface: با, lexeme: ba, readings: {persian-transcription: bā}}, {surface: مترو, lexeme: metro, readings: {persian-transcription: metro}}, {surface: بروید, lexemes: [{lexeme: subj, surface: ب}, {lexeme: raftan, surface: رو, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: bé-ravid}}]
-      reverse: با مترو (بروید|برو)
+      reverse: با مترو بروید
   translations:
     en: |-
       Go by (metro|subway|underground).
       Take the (metro|subway|underground).
 - id: s.city.23
   node: fa.city.turns
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: مستقیم بروید.
       tokens: [{surface: مستقیم, lexeme: mostaghim, readings: {persian-transcription: mostaqim}}, {surface: بروید, lexemes: [{lexeme: subj, surface: ب}, {lexeme: raftan, surface: رو, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: bé-ravid}}]
-      reverse: مستقیم (بروید|برو)
+      reverse: مستقیم بروید
   translations:
     en: Go straight [ahead|on].
 - id: s.city.24
   node: fa.city.turns
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: اینجا بپیچید.
       tokens: [{surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: بپیچید, lexemes: [{lexeme: subj, surface: ب}, {lexeme: pichidan, surface: پیچ, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: bé-pičid}}]
-      reverse: اینجا (بپیچید|بپیچ)
+      reverse: اینجا بپیچید
   translations:
     en: Turn here.
 - id: s.city.25
   node: fa.city.turns
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: به راست بپیچید.
       tokens: [{surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: راست, lexeme: rast, readings: {persian-transcription: rāst}}, {surface: بپیچید, lexemes: [{lexeme: subj, surface: ب}, {lexeme: pichidan, surface: پیچ, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: bé-pičid}}]
       reverse: |-
-        (به راست|به سمت راست|راست) (بپیچید|بپیچ)
+        (به راست|به سمت راست|راست) بپیچید
         سمت راست بپیچید
   translations:
     en: Turn (right|to the right).
 - id: s.city.26
   node: fa.city.turns
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: به چپ بپیچید.
       tokens: [{surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: چپ, lexeme: chap, readings: {persian-transcription: čap}}, {surface: بپیچید, lexemes: [{lexeme: subj, surface: ب}, {lexeme: pichidan, surface: پیچ, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: bé-pičid}}]
       reverse: |-
-        (به چپ|به سمت چپ|چپ) (بپیچید|بپیچ)
+        (به چپ|به سمت چپ|چپ) بپیچید
         سمت چپ بپیچید
   translations:
     en: Turn (left|to the left).
@@ -316,13 +327,14 @@ sentences:
       The bank is to the left.
 - id: s.city.28
   node: fa.city.directions
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: مستقیم بروید، بعد به راست بپیچید.
       tokens: [{surface: مستقیم, lexeme: mostaghim, readings: {persian-transcription: mostaqim}}, {surface: بروید, lexemes: [{lexeme: subj, surface: ب}, {lexeme: raftan, surface: رو, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: bé-ravid}}, {surface: بعد, lexeme: bad, readings: {persian-transcription: baʿd}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: راست, lexeme: rast, readings: {persian-transcription: rāst}}, {surface: بپیچید, lexemes: [{lexeme: subj, surface: ب}, {lexeme: pichidan, surface: پیچ, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: bé-pičid}}]
       reverse: |-
         مستقیم بروید (بعد|بعدش) (به راست|به سمت راست|راست) بپیچید
-        مستقیم برو (بعد|بعدش) (به راست|به سمت راست|راست) بپیچ
         مستقیم بروید سپس به راست بپیچید
         مستقیم بروید بعد سمت راست بپیچید
   translations:

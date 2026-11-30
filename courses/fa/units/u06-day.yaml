@@ -64,12 +64,13 @@ sentences:
 - id: s.day.5
   node: fa.day.work
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   forms:
     fa-Arab/standard:
       text: "شما کجا کار می\u200cکنید؟"
       tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: کجا, lexeme: koja, readings: {persian-transcription: kojā}}, {surface: کار, lexeme: kar, readings: {persian-transcription: kār}}, {surface: "می\u200cکنید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: kardan, surface: کن, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-konid}}]
-      reverse: "[شما] کجا کار می\u200cکنید\n[تو] کجا کار می\u200cکنی"
+      reverse: "[شما] کجا کار می\u200cکنید"
   translations:
     en: |-
       Where do you work?
@@ -118,11 +119,13 @@ sentences:
     en: I('m going| am going| go) to [the] university.
 - id: s.day.10
   node: fa.day.go
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: "تو کجا می\u200cروی؟"
       tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: کجا, lexeme: koja, readings: {persian-transcription: kojā}}, {surface: "می\u200cروی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: raftan, surface: رو, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-ravi}}]
-      reverse: "[تو] کجا می\u200cروی\n[شما] کجا می\u200cروید\nکجا داری می\u200cروی\nداری کجا می\u200cروی\nشما کجا دارید می\u200cروید"
+      reverse: "[تو] کجا می\u200cروی\nکجا داری می\u200cروی\nداری کجا می\u200cروی"
   translations:
     en: |-
       Where are you going?
@@ -141,12 +144,13 @@ sentences:
 - id: s.day.12
   node: fa.day.go
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   forms:
     fa-Arab/standard:
       text: "شما هم می\u200cآیید؟"
       tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: هم, lexeme: ham, readings: {persian-transcription: ham}}, {surface: "می\u200cآیید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: amadan, surface: آی, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-āyid}}]
-      reverse: "[شما] هم می\u200cآیید\n[تو] هم می\u200cآیی\nآیا شما هم می\u200cآیید\nتو هم داری می\u200cآیی"
+      reverse: "[شما] هم می\u200cآیید\nآیا شما هم می\u200cآیید"
   translations:
     en: |-
       Are you coming too?
@@ -197,11 +201,13 @@ sentences:
       We're having dinner with the family.
 - id: s.day.17
   node: fa.day.meals
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: "تو چای می\u200cخوری؟"
       tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: چای, lexeme: chay, readings: {persian-transcription: čāy}}, {surface: "می\u200cخوری", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khordan, surface: خور, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-xori}}]
-      reverse: "[تو] چای می\u200cخوری\n[شما] چای می\u200cخورید\nآیا تو چای می\u200cخوری\nتو چای می\u200cنوشی"
+      reverse: "[تو] چای می\u200cخوری\nآیا تو چای می\u200cخوری\nتو چای می\u200cنوشی"
   translations:
     en: (Do you drink|Will you have|Would you like) [some] tea?
 - id: s.day.18
@@ -349,12 +355,13 @@ sentences:
 - id: s.day.32
   node: fa.day.study
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   forms:
     fa-Arab/standard:
       text: "شما فارسی صحبت می\u200cکنید؟"
       tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: فارسی, lexeme: farsi, readings: {persian-transcription: fārsi}}, {surface: صحبت, lexeme: sohbat, readings: {persian-transcription: sohbat}}, {surface: "می\u200cکنید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: kardan, surface: کن, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-konid}}]
-      reverse: "[شما] فارسی (صحبت می\u200cکنید|حرف می\u200cزنید)\n[تو] فارسی (صحبت می\u200cکنی|حرف می\u200cزنی)\nآیا شما فارسی صحبت می\u200cکنید"
+      reverse: "[شما] فارسی (صحبت می\u200cکنید|حرف می\u200cزنید)\nآیا شما فارسی صحبت می\u200cکنید"
   translations:
     en: Do you speak (Persian|Farsi)?
 - id: s.day.33

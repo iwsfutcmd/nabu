@@ -178,6 +178,13 @@ With an account on a server, corrections also reach the review queue at `/admin/
       carries a sign of no vowel), šalvār, ru-ye, va;
     - the hyphens: the ezafe, the indefinite and the possessives (ketāb-e, rang-i, pedar-am), every half-space
       (ketāb-hā, arzān-tar, se-šanbe), a verb's prefix (mí-, bé-, ná-).
+14. **Familiar and polite "you"** (ADR 0147 amendment, 2026-11-30). Every sentence that addresses "you" says how:
+    تو sentences `{addressee: sg, address: familiar}` ("to one person · familiar"), شما to one person `polite`, شما
+    to several `{addressee: pl}`; each accept set keeps only that form (126 narrowed by a script from the lines it
+    already had, every one read; the mixed groups by hand). Check: directions (با مترو بروید …) and greetings to
+    strangers as polite; تولدت مبارک and the family questions in unit 2 as the course wrote them. Audio: 595 clips
+    the round trip had never heard were checked (47 fail and are held back; 203 await a listener); تو مرد هستی fails
+    again in its second take, as short sentences in this voice often do.
 
 ## yue (Cantonese)
 

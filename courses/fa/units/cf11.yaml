@@ -91,12 +91,14 @@ sentences:
     status: draft
 - id: s.cf11.5
   node: fa.cf11.has-written
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: "شما از کاوه پرسیده\u200cاید؟"
       tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: از, lexeme: az, readings: {persian-transcription: az}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: "پرسیده\u200cاید", lexemes: [{lexeme: pursidan, surface: پرسید, base: true}, {lexeme: ptcp,
               surface: "ه\u200c"}, {lexeme: 2pl, surface: اید}], readings: {persian-transcription: porside-id}}]
-      reverse: "[شما] از کاوه پرسیده\u200cاید\n[تو] از کاوه پرسیده\u200cای"
+      reverse: "[شما] از کاوه پرسیده\u200cاید"
   translations:
     en: |-
       Have you asked Kaveh?
@@ -137,12 +139,14 @@ sentences:
     status: draft
 - id: s.cf11.8
   node: fa.cf11.persons
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: "تو این را دانسته\u200cای؟"
       tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: "دانسته\u200cای", lexemes: [{lexeme: danestan, surface: دانست, base: true}, {lexeme: ptcp, surface: "ه\u200c"},
             {lexeme: 2sg, surface: ای}], readings: {persian-transcription: dāneste-i}}]
-      reverse: "[تو] این را دانسته\u200cای\n[شما] این را دانسته\u200cاید"
+      reverse: "[تو] این را دانسته\u200cای"
   translations:
     en: |-
       Have you known this?
@@ -295,14 +299,14 @@ sentences:
     status: draft
 - id: s.cf11.18
   node: fa.cf11.will
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: شما کی نامه خواهید نوشت؟
       tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: کی, lexeme: key, vocalized: کِی, readings: {persian-transcription: key}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: خواهید, lexemes: [{lexeme: khastan, surface: خواه, base: true}, {lexeme: pres},
             {lexeme: 2pl, surface: ید}], readings: {persian-transcription: xā́hid}}, {surface: نوشت, lexemes: [{lexeme: neveshtan, base: true}, {lexeme: inf.short}], readings: {persian-transcription: nevešt}}]
-      reverse: |-
-        [شما] کی نامه خواهید نوشت
-        [تو] کی نامه خواهی نوشت
+      reverse: '[شما] کی نامه خواهید نوشت'
   translations:
     en: |-
       When will you write the letter?

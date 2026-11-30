@@ -87,11 +87,13 @@ sentences:
       Class is fifty minutes long.
 - id: s.time.7
   node: fa.time.today
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: "ساعتِ چند می\u200cآیی؟"
       tokens: [{surface: ساعتِ, lexemes: [{lexeme: saat, surface: ساعتِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: sāʿat-e}}, {surface: چند, lexeme: chand, readings: {persian-transcription: čand}}, {surface: "می\u200cآیی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: amadan, surface: آی, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-āyi}}]
-      reverse: "[تو] ساعت چند می\u200cآیی\n[شما] ساعت چند می\u200cآیید\nتو چه ساعتی می\u200cآیی"
+      reverse: "[تو] ساعت چند می\u200cآیی\nتو چه ساعتی می\u200cآیی"
   translations:
     en: |-
       (What time|When) are you coming?
@@ -125,6 +127,7 @@ sentences:
 - id: s.time.10
   node: fa.time.today
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   forms:
     fa-Arab/standard:
@@ -132,7 +135,6 @@ sentences:
       tokens: [{surface: امروز, lexeme: emruz, readings: {persian-transcription: emruz}}, {surface: وقت, lexeme: vaght, readings: {persian-transcription: vaqt}}, {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
       reverse: |-
         [شما] امروز وقت دارید
-        [تو] امروز وقت داری
         آیا امروز وقت دارید
         امروز شما وقت دارید
   translations:
@@ -315,11 +317,13 @@ sentences:
     en: I work from Saturday (to|until|till|through) Wednesday.
 - id: s.time.26
   node: fa.time.weekend
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: "آخرِ هفته کجا می\u200cروی؟"
       tokens: [{surface: آخرِ, lexemes: [{lexeme: akhar, surface: آخرِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: āxar-e}}, {surface: هفته, lexeme: hafte, readings: {persian-transcription: hafte}}, {surface: کجا, lexeme: koja, readings: {persian-transcription: kojā}}, {surface: "می\u200cروی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: raftan, surface: رو, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-ravi}}]
-      reverse: "[تو] آخر هفته کجا می\u200cروی\n[شما] آخر هفته کجا می\u200cروید\nآخر هفته تو کجا می\u200cروی\nآخر هفته شما کجا می\u200cروید"
+      reverse: "[تو] آخر هفته کجا می\u200cروی\nآخر هفته تو کجا می\u200cروی"
   translations:
     en: |-
       Where are you going (at the|on the|this) weekend?
@@ -336,11 +340,13 @@ sentences:
     en: My birthday is (on|this) Friday.
 - id: s.time.28
   node: fa.time.plans
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: تولدت مبارک!
       tokens: [{surface: تولدت, lexemes: [{lexeme: tavallod, surface: تولد, base: true}, {lexeme: poss-2sg, surface: ت}], readings: {persian-transcription: tavallod-at}}, {surface: مبارک, lexeme: mobarak, readings: {persian-transcription: mobārak}}]
-      reverse: (تولدت|تولد تو|تولدتان|تولد شما) مبارک
+      reverse: (تولدت|تولد تو) مبارک
   translations:
     en: Happy birthday!
 - id: s.time.29

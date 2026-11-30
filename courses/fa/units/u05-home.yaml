@@ -55,12 +55,13 @@ sentences:
 - id: s.home.5
   node: fa.home.house
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   forms:
     fa-Arab/standard:
       text: خانهٔ شما خیلی قشنگ است!
       tokens: [{surface: خانهٔ, lexemes: [{lexeme: khane, surface: خانهٔ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: xāne-ye}}, {surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: خیلی, lexeme: kheyli, readings: {persian-transcription: xeyli}}, {surface: قشنگ, lexeme: ghashang, readings: {persian-transcription: qašang}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
-      reverse: "خان(هٔ|ه\u200cی|ه) (شما|تو) خیلی (قشنگ است|قشنگه)\n(خانه\u200cتان|خانه\u200cات) خیلی (قشنگ است|قشنگه)\nخانه شما بسیار قشنگ است\nخانه شما خیلی زیبا است"
+      reverse: "خان(هٔ|ه\u200cی|ه) شما خیلی (قشنگ است|قشنگه)\nخانه\u200cتان خیلی (قشنگ است|قشنگه)\nخانه شما بسیار قشنگ است\nخانه شما خیلی زیبا است"
   translations:
     en: |-
       Your (house|home) is (very|really) (beautiful|pretty|lovely|nice)!
@@ -114,12 +115,14 @@ sentences:
     en: My room is (small|little), but it('s| is) (pretty|nice|beautiful|lovely).
 - id: s.home.10
   node: fa.home.rooms
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: اتاقت خیلی قشنگ است!
       tokens: [{surface: اتاقت, lexemes: [{lexeme: otagh, surface: اتاق, base: true}, {lexeme: poss-2sg, surface: ت}], readings: {persian-transcription: otāq-at}}, {surface: خیلی, lexeme: kheyli, readings: {persian-transcription: xeyli}}, {surface: قشنگ, lexeme: ghashang, readings: {persian-transcription: qašang}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: |-
-        (اتاقت|اتاق تو|اتاقتان|اتاق شما) خیلی (قشنگ است|قشنگه)
+        (اتاقت|اتاق تو) خیلی (قشنگ است|قشنگه)
         اتاقت بسیار قشنگ است
         اتاقت خیلی زیبا است
   translations:

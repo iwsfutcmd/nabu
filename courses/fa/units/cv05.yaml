@@ -157,12 +157,14 @@ sentences:
     status: draft
 - id: s.cv05.9
   node: fa.cv05.day
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: "شب دیر می\u200cخوابی؟"
       tokens: [{surface: شب, lexeme: shab, readings: {persian-transcription: šab}}, {surface: دیر, lexeme: dir, readings: {persian-transcription: dir}}, {surface: "می\u200cخوابی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khabidan, surface: خواب, base: true}, {lexeme: pres}, {lexeme: 2sg,
               surface: ی}], readings: {persian-transcription: mí-xābi}}]
-      reverse: "شب دیر می\u200cخوابی\nشب دیر می\u200cخوابید"
+      reverse: "شب دیر می\u200cخوابی"
   translations:
     en: |-
       Do you go to bed late at night?
@@ -292,13 +294,13 @@ sentences:
     status: draft
 - id: s.cv05.19
   node: fa.cv05.early
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: وقت دارید؟
       tokens: [{surface: وقت, lexeme: vaght, readings: {persian-transcription: vaqt}}, {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
-      reverse: |-
-        وقت دارید
-        وقت داری
+      reverse: وقت دارید
   translations:
     en: |-
       Do you have time?

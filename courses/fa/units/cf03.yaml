@@ -48,13 +48,13 @@ sentences:
     status: draft
 - id: s.cf03.2
   node: fa.cf03.ezafe
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: نامهٔ تو
       tokens: [{surface: نامهٔ, lexemes: [{lexeme: name, surface: نامهٔ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: nāme-ye}}, {surface: تو, lexeme: to, readings: {persian-transcription: to}}]
-      reverse: |-
-        نامهٔ تو
-        نامهٔ شما
+      reverse: نامهٔ تو
   translations:
     en: your letter
   provenance:
@@ -92,13 +92,13 @@ sentences:
     status: draft
 - id: s.cf03.5
   node: fa.cf03.ezafe
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: صدای شما
       tokens: [{surface: صدای, lexemes: [{lexeme: seda, surface: صدا, base: true}, {lexeme: ezafe, surface: ی}], readings: {persian-transcription: sedā-ye}}, {surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}]
-      reverse: |-
-        صدای شما
-        صدای تو
+      reverse: صدای شما
   translations:
     en: your voice
   provenance:
@@ -208,6 +208,8 @@ sentences:
     status: draft
 - id: s.cf03.13
   node: fa.cf03.my
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: "نامه\u200cات کجاست؟"
@@ -269,6 +271,8 @@ sentences:
     status: draft
 - id: s.cf03.17
   node: fa.cf03.my
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: صدایت
@@ -300,6 +304,8 @@ sentences:
     status: draft
 - id: s.cf03.19
   node: fa.cf03.our
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: "نامه\u200cتان کجاست؟"
@@ -359,6 +365,8 @@ sentences:
     status: draft
 - id: s.cf03.23
   node: fa.cf03.our
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: صدایتان
@@ -401,14 +409,14 @@ sentences:
     status: draft
 - id: s.cf03.26
   node: fa.cf03.mine
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: این نامه مالِ تو نیست.
       tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: مالِ, lexemes: [{lexeme: mal, surface: مالِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: māl-e}}, {surface: تو, lexeme: to, readings: {persian-transcription: to}}, {
           surface: نیست, lexemes: [{lexeme: neg}, {lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: nist}}]
-      reverse: |-
-        این نامه مالِ تو نیست
-        این نامه مالِ شما نیست
+      reverse: این نامه مالِ تو نیست
   translations:
     en: |-
       This letter is not yours.
@@ -446,14 +454,14 @@ sentences:
     status: draft
 - id: s.cf03.29
   node: fa.cf03.mine
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: کلیدِ خودتان کجاست؟
       tokens: [{surface: کلیدِ, lexemes: [{lexeme: kelid, surface: کلیدِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: kelid-e}}, {surface: خودتان, lexemes: [{lexeme: khod, surface: خود, base: true}, {lexeme: poss-2pl,
               surface: تان}], readings: {persian-transcription: xod-etān}}, {surface: کجاست, lexemes: [{lexeme: koja, surface: کجا, base: true}, {lexeme: budan, surface: ست}], readings: {persian-transcription: kojāst}}]
-      reverse: |-
-        کلیدِ خودتان کجاست
-        کلیدِ خودت کجاست
+      reverse: کلیدِ خودتان کجاست
   translations:
     en: Where is your own key?
   provenance:
