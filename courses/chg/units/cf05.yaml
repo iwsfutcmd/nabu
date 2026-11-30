@@ -1,0 +1,362 @@
+# chg's closed-first track (ADR 0162), unit 5: the cases with a verb: the accusative -ni (a definite object), the
+# dative -ǧa/-gä (to; maŋa, saŋa), the ablative -din (from), and the pronouns' forms (ani, bizni; mändin, andin)
+# (Schluessel 3.3, 9.5, 10.13, p. 13-17, 69, 85-86). Not here: män's accusative meni, which the rules do not give yet.
+# Written by the track's generator (reference library: nabu/notes/chg/closed); drafted by an LLM, every sentence REVIEW.
+id: cf05
+title:
+  en: To, from, the
+cefr: A1
+nodes:
+- id: chg.cf05.the-object
+  kind: lesson
+  introduces:
+  - lexeme:acc
+- id: chg.cf05.to
+  kind: lesson
+  introduces:
+  - lexeme:oy
+  - lexeme:dat
+  - lexeme:bar.go
+  - lexeme:kal
+  - lexeme:bar.give
+- id: chg.cf05.from
+  kind: lesson
+  introduces:
+  - lexeme:abl
+  - lexeme:al
+- id: chg.cf05.him-us
+  kind: lesson
+  introduces:
+  - lexeme:kor
+sentences:
+- id: s.cf05.1
+  node: chg.cf05.the-object
+  forms:
+    chg-Arab/standard:
+      text: من پچاقنی اچامن.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: پچاقنی, lexemes: [{lexeme: pichaq, surface: پچاق, base: true}, {lexeme: acc, surface: نی}],
+          readings: {schluessel: pičaqni}}, {surface: اچامن, lexemes: [{lexeme: ach, surface: اچ, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1s, surface: من}], readings: {schluessel: ačamän}}]
+      reverse: من پچاقنی اچامن
+  translations:
+    en: |-
+      I open the knife.
+      I'll open the knife.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf05.2
+  node: chg.cf05.the-object
+  forms:
+    chg-Arab/standard:
+      text: "من المه\u200cنی یویمن."
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: "المه\u200cنی", lexemes: [{lexeme: alma, surface: "المه\u200c", base: true}, {lexeme: acc,
+              surface: نی}], readings: {schluessel: alma·ni}}, {surface: یویمن, lexemes: [{lexeme: yu, surface: یو, base: true}, {lexeme: pres, surface: ی}, {lexeme: p1s, surface: من}], readings: {schluessel: yuymän}}]
+      reverse: "من المه\u200cنی یویمن"
+  translations:
+    en: |-
+      I wash the apple.
+      I'll wash the apple.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf05.3
+  node: chg.cf05.the-object
+  forms:
+    chg-Arab/standard:
+      text: "اینی المه\u200cسینی یویدور."
+      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: "المه\u200cسینی", lexemes: [{lexeme: alma, surface: "المه\u200c", base: true}, {lexeme: poss3,
+              surface: سی}, {lexeme: acc, surface: نی}], readings: {schluessel: alma·sini}}, {surface: یویدور, lexemes: [{lexeme: yu, surface: یو, base: true}, {lexeme: pres, surface: ی}, {lexeme: p3.dur,
+              surface: دور}], readings: {schluessel: yuydur}}]
+      reverse: "اینی المه\u200cسینی یویدور"
+  translations:
+    en: |-
+      The younger brother washes his apple.
+      The younger brother is washing his apple.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf05.4
+  node: chg.cf05.the-object
+  forms:
+    chg-Arab/standard:
+      text: سنکل انی اچمایدور.
+      tokens: [{surface: سنکل, lexemes: [{lexeme: singil, base: true}, {lexeme: nom}], readings: {schluessel: siŋil}}, {surface: انی, lexemes: [{lexeme: ul, surface: ا, base: true}, {lexeme: acc, surface: نی}],
+          readings: {schluessel: ani}}, {surface: اچمایدور, lexemes: [{lexeme: ach, surface: اچ, base: true}, {lexeme: neg, surface: ما}, {lexeme: pres, surface: ی}, {lexeme: p3.dur, surface: دور}], readings: {
+            schluessel: ačmaydur}}]
+      reverse: سنکل انی اچمایدور
+  translations:
+    en: |-
+      The younger sister doesn't open it.
+      The younger sister won't open it.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf05.5
+  node: chg.cf05.the-object
+  forms:
+    chg-Arab/standard:
+      text: بیز کوزلاریمیزنی یویمیز.
+      tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: کوزلاریمیزنی, lexemes: [{lexeme: koz, surface: کوز, base: true}, {lexeme: pl, surface: لار},
+            {lexeme: poss1p, surface: یمیز}, {lexeme: acc, surface: نی}], readings: {schluessel: közlärimizni}}, {surface: یویمیز, lexemes: [{lexeme: yu, surface: یو, base: true}, {lexeme: pres, surface: ی},
+            {lexeme: p1p, surface: میز}], readings: {schluessel: yuymiz}}]
+      reverse: بیز کوزلاریمیزنی یویمیز
+  translations:
+    en: |-
+      We wash our eyes.
+      We're washing our eyes.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf05.6
+  node: chg.cf05.to
+  forms:
+    chg-Arab/standard:
+      text: اوی.
+      tokens: [{surface: اوی, lexemes: [{lexeme: oy, base: true}, {lexeme: nom}], readings: {schluessel: öy}}]
+      reverse: اوی
+  translations:
+    en: |-
+      A house.
+      House.
+      A room.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf05.7
+  node: chg.cf05.to
+  forms:
+    chg-Arab/standard:
+      text: من اویغه بارامن.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: اویغه, lexemes: [{lexeme: oy, surface: اوی, base: true}, {lexeme: dat, surface: غه}],
+          readings: {schluessel: öygä}}, {surface: بارامن, lexemes: [{lexeme: bar.go, surface: بار, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1s, surface: من}], readings: {schluessel: baramän}}]
+      reverse: من اویغه بارامن
+  translations:
+    en: |-
+      I am going home.
+      I go to the house.
+      I'll go home.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf05.8
+  node: chg.cf05.to
+  forms:
+    chg-Arab/standard:
+      text: اینی اویغه کلادور.
+      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: اویغه, lexemes: [{lexeme: oy, surface: اوی, base: true}, {lexeme: dat, surface: غه}],
+          readings: {schluessel: öygä}}, {surface: کلادور, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: pres, surface: ا}, {lexeme: p3.dur, surface: دور}], readings: {schluessel: kälädur}}]
+      reverse: اینی اویغه کلادور
+  translations:
+    en: |-
+      The younger brother comes home.
+      The younger brother is coming to the house.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf05.9
+  node: chg.cf05.to
+  forms:
+    chg-Arab/standard:
+      text: "من المه\u200cنی اینیغه بیرامن."
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: "المه\u200cنی", lexemes: [{lexeme: alma, surface: "المه\u200c", base: true}, {lexeme: acc,
+              surface: نی}], readings: {schluessel: alma·ni}}, {surface: اینیغه, lexemes: [{lexeme: ini, surface: اینی, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: inigä}}, {surface: بیرامن,
+          lexemes: [{lexeme: bar.give, surface: بیر, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1s, surface: من}], readings: {schluessel: bärämän}}]
+      reverse: "من المه\u200cنی اینیغه بیرامن"
+  translations:
+    en: |-
+      I give the apple to the younger brother.
+      I'll give the younger brother the apple.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf05.10
+  node: chg.cf05.to
+  forms:
+    chg-Arab/standard:
+      text: سنکل منکا پچاق بیرادور.
+      tokens: [{surface: سنکل, lexemes: [{lexeme: singil, base: true}, {lexeme: nom}], readings: {schluessel: siŋil}}, {surface: منکا, lexemes: [{lexeme: man, surface: م, base: true}, {lexeme: dat, surface: نکا}],
+          readings: {schluessel: maŋa}}, {surface: پچاق, lexemes: [{lexeme: pichaq, base: true}, {lexeme: nom}], readings: {schluessel: pičaq}}, {surface: بیرادور, lexemes: [{lexeme: bar.give, surface: بیر,
+              base: true}, {lexeme: pres, surface: ا}, {lexeme: p3.dur, surface: دور}], readings: {schluessel: bärädur}}]
+      reverse: سنکل منکا پچاق بیرادور
+  translations:
+    en: |-
+      The younger sister gives me a knife.
+      The younger sister will give me a knife.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf05.11
+  node: chg.cf05.to
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    chg-Arab/standard:
+      text: من سنکا المه بیرامن.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: سنکا, lexemes: [{lexeme: san, surface: س, base: true}, {lexeme: dat, surface: نکا}],
+          readings: {schluessel: saŋa}}, {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: بیرامن, lexemes: [{lexeme: bar.give, surface: بیر,
+              base: true}, {lexeme: pres, surface: ا}, {lexeme: p1s, surface: من}], readings: {schluessel: bärämän}}]
+      reverse: من سنکا المه بیرامن
+  translations:
+    en: |-
+      I give you an apple.
+      I'll give you an apple.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf05.12
+  node: chg.cf05.from
+  forms:
+    chg-Arab/standard:
+      text: من اویدین کلامن.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: اویدین, lexemes: [{lexeme: oy, surface: اوی, base: true}, {lexeme: abl, surface: دین}],
+          readings: {schluessel: öydin}}, {surface: کلامن, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1s, surface: من}], readings: {schluessel: kälämän}}]
+      reverse: من اویدین کلامن
+  translations:
+    en: |-
+      I come from the house.
+      I'm coming from home.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf05.13
+  node: chg.cf05.from
+  forms:
+    chg-Arab/standard:
+      text: اینی مندین المه الادور.
+      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: مندین, lexemes: [{lexeme: man, surface: من, base: true}, {lexeme: abl, surface: دین}],
+          readings: {schluessel: mändin}}, {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: الادور, lexemes: [{lexeme: al, surface: ال, base: true},
+            {lexeme: pres, surface: ا}, {lexeme: p3.dur, surface: دور}], readings: {schluessel: aladur}}]
+      reverse: اینی مندین المه الادور
+  translations:
+    en: |-
+      The younger brother takes an apple from me.
+      The younger brother gets an apple from me.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf05.14
+  node: chg.cf05.from
+  forms:
+    chg-Arab/standard:
+      text: بیز اندین پچاق الامیز.
+      tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: اندین, lexemes: [{lexeme: ul, surface: ان, base: true}, {lexeme: abl, surface: دین}],
+          readings: {schluessel: andin}}, {surface: پچاق, lexemes: [{lexeme: pichaq, base: true}, {lexeme: nom}], readings: {schluessel: pičaq}}, {surface: الامیز, lexemes: [{lexeme: al, surface: ال, base: true},
+            {lexeme: pres, surface: ا}, {lexeme: p1p, surface: میز}], readings: {schluessel: alamiz}}]
+      reverse: بیز اندین پچاق الامیز
+  translations:
+    en: |-
+      We take a knife from him.
+      We'll get a knife from her.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf05.15
+  node: chg.cf05.from
+  forms:
+    chg-Arab/standard:
+      text: اولار اویدین کتادورلار.
+      tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: اویدین, lexemes: [{lexeme: oy, surface: اوی, base: true}, {lexeme: abl, surface: دین}],
+          readings: {schluessel: öydin}}, {surface: کتادورلار, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: pres, surface: ا}, {lexeme: p3.dur, surface: دور}, {lexeme: p3pl, surface: لار}],
+          readings: {schluessel: kätädurlar}}]
+      reverse: اولار اویدین کتادورلار
+  translations:
+    en: |-
+      They leave the house.
+      They are leaving the house.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf05.16
+  node: chg.cf05.from
+  forms:
+    chg-Arab/standard:
+      text: سنکل اندین کلادور.
+      tokens: [{surface: سنکل, lexemes: [{lexeme: singil, base: true}, {lexeme: nom}], readings: {schluessel: siŋil}}, {surface: اندین, lexemes: [{lexeme: ul, surface: ان, base: true}, {lexeme: abl, surface: دین}],
+          readings: {schluessel: andin}}, {surface: کلادور, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: pres, surface: ا}, {lexeme: p3.dur, surface: دور}], readings: {schluessel: kälädur}}]
+      reverse: سنکل اندین کلادور
+  translations:
+    en: |-
+      The younger sister comes from him.
+      The younger sister comes from there.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf05.17
+  node: chg.cf05.him-us
+  forms:
+    chg-Arab/standard:
+      text: من انی کورامن.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: انی, lexemes: [{lexeme: ul, surface: ا, base: true}, {lexeme: acc, surface: نی}],
+          readings: {schluessel: ani}}, {surface: کورامن, lexemes: [{lexeme: kor, surface: کور, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1s, surface: من}], readings: {schluessel: körämän}}]
+      reverse: من انی کورامن
+  translations:
+    en: |-
+      I see him.
+      I see her.
+      I see it.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf05.18
+  node: chg.cf05.him-us
+  forms:
+    chg-Arab/standard:
+      text: اینی بیزنی کورادور.
+      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: بیزنی, lexemes: [{lexeme: biz, surface: بیز, base: true}, {lexeme: acc, surface: نی}],
+          readings: {schluessel: bizni}}, {surface: کورادور, lexemes: [{lexeme: kor, surface: کور, base: true}, {lexeme: pres, surface: ا}, {lexeme: p3.dur, surface: دور}], readings: {schluessel: körädur}}]
+      reverse: اینی بیزنی کورادور
+  translations:
+    en: |-
+      The younger brother sees us.
+      The younger brother will see us.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf05.19
+  node: chg.cf05.him-us
+  forms:
+    chg-Arab/standard:
+      text: اولار بیزغه کلادورلار.
+      tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: بیزغه, lexemes: [{lexeme: biz, surface: بیز, base: true}, {lexeme: dat, surface: غه}],
+          readings: {schluessel: bizgä}}, {surface: کلادورلار, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: pres, surface: ا}, {lexeme: p3.dur, surface: دور}, {lexeme: p3pl, surface: لار}],
+          readings: {schluessel: kälädurlar}}]
+      reverse: اولار بیزغه کلادورلار
+  translations:
+    en: |-
+      They come to us.
+      They are coming to us.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf05.20
+  node: chg.cf05.him-us
+  forms:
+    chg-Arab/standard:
+      text: سیز بیزدین نمه الاسیز؟
+      tokens: [{surface: سیز, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}], readings: {schluessel: siz}}, {surface: بیزدین, lexemes: [{lexeme: biz, surface: بیز, base: true}, {lexeme: abl, surface: دین}],
+          readings: {schluessel: bizdin}}, {surface: نمه, lexemes: [{lexeme: nema, base: true}, {lexeme: nom}], readings: {schluessel: nemä}}, {surface: الاسیز, lexemes: [{lexeme: al, surface: ال, base: true},
+            {lexeme: pres, surface: ا}, {lexeme: p2, surface: سیز}], readings: {schluessel: alasiz}}]
+      reverse: سیز بیزدین نمه الاسیز
+  translations:
+    en: |-
+      What will you take from us?
+      What do you take from us?
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf05.21
+  node: chg.cf05.him-us
+  forms:
+    chg-Arab/standard:
+      text: انی کیم کورادور؟
+      tokens: [{surface: انی, lexemes: [{lexeme: ul, surface: ا, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: ani}}, {surface: کیم, lexemes: [{lexeme: kim, base: true}, {lexeme: nom}],
+          readings: {schluessel: kim}}, {surface: کورادور, lexemes: [{lexeme: kor, surface: کور, base: true}, {lexeme: pres, surface: ا}, {lexeme: p3.dur, surface: دور}], readings: {schluessel: körädur}}]
+      reverse: انی کیم کورادور
+  translations:
+    en: |-
+      Who sees him?
+      Who will see her?
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
