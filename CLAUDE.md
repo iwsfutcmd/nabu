@@ -737,6 +737,10 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   each token's pieces, spellings and vowel marks, over one spec a unit; then `nabu readings`); docs/rules/fa-closed.md lists
   every closed lexeme with Yousef's page and the unit that teaches it. Edit the units directly, or the spec and run
   the generator over every spec in order (introductions are counted across them).
+- apc's closed-first track: units/cf01-cf13 and cv01-cv08, by its generator (`nabu/notes/apc/closed`: `gen.py`, both
+  orthographies from one line of lexemes, Arabizi's proclitics apart; `run.sh` regenerates every spec from main's
+  vocalization.yaml); docs/rules/apc-closed.md lists every closed lexeme with Kline's page. Its tokens pin their own
+  vowel marks for a word the main track writes, so no main-track clip goes stale.
 
 ## Chaghatay notes (see docs/adr/0128-0129)
 - courses/chg is Chaghatay (literary Turki), read and written only (no audio; the script facets are its alphabet track's). One
