@@ -1,0 +1,409 @@
+# chg's closed-first track (ADR 0162), vocabulary phase, unit 1: a country, its towns, its fruit and its air. Its
+# story is Babur's own text (Bāburnāma: Ferghana and Osh), as Schluessel (2018, ch. 11) types it and the main
+# track's unit 1 has it; the lessons' sentences were drafted by an LLM (status draft) and await a reviewer.
+# Written by the track's generator (reference library: nabu/notes/chg/closed).
+id: cv01
+title:
+  en: A small country
+cefr: A1
+phase: vocabulary
+nodes:
+- id: chg.cv01.country
+  kind: lesson
+  introduces:
+  - lexeme:wilayat
+  - lexeme:mukhtasar
+  - lexeme:qasaba
+  - lexeme:osh
+- id: chg.cv01.fruit
+  kind: lesson
+  introduces:
+  - lexeme:mewa
+  - lexeme:farawan
+  - lexeme:ashligh
+- id: chg.cv01.air
+  kind: lesson
+  introduces:
+  - lexeme:hawa
+  - lexeme:khub
+  - lexeme:binafsha
+  - lexeme:latif
+- id: chg.cv01.story
+  kind: story
+sentences:
+- id: s.cv01.1
+  node: chg.cv01.country
+  forms:
+    chg-Arab/standard:
+      text: ولایت.
+      tokens: [{surface: ولایت, lexemes: [{lexeme: wilayat, base: true}, {lexeme: nom}], readings: {schluessel: wilāyat}}]
+      reverse: ولایت
+  translations:
+    en: |-
+      A country.
+      A province.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv01.2
+  node: chg.cv01.country
+  forms:
+    chg-Arab/standard:
+      text: بو ولایت مختصردور.
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: ولایت, lexemes: [{lexeme: wilayat, base: true}, {lexeme: nom}], readings: {schluessel: wilāyat}}, {surface: مختصردور, lexemes: [
+            {lexeme: mukhtasar, surface: مختصر, base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: muḫtaṣardur}}]
+      reverse: بو ولایت مختصردور
+  translations:
+    en: |-
+      This country is small.
+      This province is modest.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv01.3
+  node: chg.cv01.country
+  forms:
+    chg-Arab/standard:
+      text: قصبه.
+      tokens: [{surface: قصبه, lexemes: [{lexeme: qasaba, base: true}, {lexeme: nom}], readings: {schluessel: qaṣaba}}]
+      reverse: قصبه
+  translations:
+    en: |-
+      A town.
+      A fortress town.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv01.4
+  node: chg.cv01.country
+  forms:
+    chg-Arab/standard:
+      text: بو ولایتته ایکی قصبه بار.
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: ولایتته, lexemes: [{lexeme: wilayat, surface: ولایت, base: true}, {lexeme: loc, surface: ته}], readings: {schluessel: wilāyattä}},
+        {surface: ایکی, lexeme: ikki, readings: {schluessel: ikki}}, {surface: قصبه, lexemes: [{lexeme: qasaba, base: true}, {lexeme: nom}], readings: {schluessel: qaṣaba}}, {surface: بار, lexeme: bar,
+          readings: {schluessel: bar}}]
+      reverse: بو ولایتته ایکی قصبه بار
+  translations:
+    en: |-
+      There are two towns in this country.
+      This country has two towns.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv01.5
+  node: chg.cv01.country
+  forms:
+    chg-Arab/standard:
+      text: "اوش بیر قصبه\u200cدور."
+      tokens: [{surface: اوش, lexemes: [{lexeme: osh, base: true}, {lexeme: nom}], readings: {schluessel: Oš}}, {surface: بیر, lexeme: bir, readings: {schluessel: bir}}, {surface: "قصبه\u200cدور", lexemes: [
+            {lexeme: qasaba, surface: "قصبه\u200c", base: true}, {lexeme: nom}, {lexeme: dur, surface: دور}], readings: {schluessel: qaṣaba·dur}}]
+      reverse: "اوش بیر قصبه\u200cدور"
+  translations:
+    en: Osh is a town.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv01.6
+  node: chg.cv01.fruit
+  forms:
+    chg-Arab/standard:
+      text: میوه فراوان.
+      tokens: [{surface: میوه, lexemes: [{lexeme: mewa, base: true}, {lexeme: nom}], readings: {schluessel: mewä}}, {surface: فراوان, lexeme: farawan, readings: {schluessel: farāwān}}]
+      reverse: میوه فراوان
+  translations:
+    en: |-
+      Fruit is plentiful.
+      There is plenty of fruit.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv01.7
+  node: chg.cv01.fruit
+  forms:
+    chg-Arab/standard:
+      text: "اشلیغی فراوان\u200cدور."
+      tokens: [{surface: اشلیغی, lexemes: [{lexeme: ashligh, surface: اشلیغ, base: true}, {lexeme: poss3, surface: ی}, {lexeme: nom}], readings: {schluessel: ašliǧi}}, {surface: "فراوان\u200cدور", lexemes: [
+            {lexeme: farawan, surface: "فراوان\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: farāwān·dur}}]
+      reverse: "اشلیغی فراوان\u200cدور"
+  translations:
+    en: |-
+      Its grain is plentiful.
+      Its grain is abundant.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv01.8
+  node: chg.cv01.fruit
+  forms:
+    chg-Arab/standard:
+      text: اوشته میوه کوب.
+      tokens: [{surface: اوشته, lexemes: [{lexeme: osh, surface: اوش, base: true}, {lexeme: loc, surface: ته}], readings: {schluessel: Ošta}}, {surface: میوه, lexemes: [{lexeme: mewa, base: true}, {lexeme: nom}],
+          readings: {schluessel: mewä}}, {surface: کوب, lexeme: kop, readings: {schluessel: köp}}]
+      reverse: اوشته میوه کوب
+  translations:
+    en: |-
+      There is a lot of fruit in Osh.
+      Osh has much fruit.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv01.9
+  node: chg.cv01.fruit
+  forms:
+    chg-Arab/standard:
+      text: من میوه ایستایمن.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: میوه, lexemes: [{lexeme: mewa, base: true}, {lexeme: nom}], readings: {schluessel: mewä}},
+        {surface: ایستایمن, lexemes: [{lexeme: ista, surface: ایستا, base: true}, {lexeme: pres, surface: ی}, {lexeme: p1s, surface: من}], readings: {schluessel: istäymän}}]
+      reverse: من میوه ایستایمن
+  translations:
+    en: |-
+      I want fruit.
+      I'd like some fruit.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv01.10
+  node: chg.cv01.fruit
+  forms:
+    chg-Arab/standard:
+      text: "المه بیر میوه\u200cدور."
+      tokens: [{surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: بیر, lexeme: bir, readings: {schluessel: bir}}, {surface: "میوه\u200cدور", lexemes: [
+            {lexeme: mewa, surface: "میوه\u200c", base: true}, {lexeme: nom}, {lexeme: dur, surface: دور}], readings: {schluessel: mewä·dur}}]
+      reverse: "المه بیر میوه\u200cدور"
+  translations:
+    en: |-
+      The apple is a fruit.
+      An apple is a fruit.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv01.11
+  node: chg.cv01.air
+  forms:
+    chg-Arab/standard:
+      text: هوا خوب.
+      tokens: [{surface: هوا, lexemes: [{lexeme: hawa, base: true}, {lexeme: nom}], readings: {schluessel: hawā}}, {surface: خوب, lexeme: khub, readings: {schluessel: ḫūb}}]
+      reverse: هوا خوب
+  translations:
+    en: |-
+      The air is good.
+      The weather is fine.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv01.12
+  node: chg.cv01.air
+  forms:
+    chg-Arab/standard:
+      text: "اوشنینک هواسی خوب\u200cدور."
+      tokens: [{surface: اوشنینک, lexemes: [{lexeme: osh, surface: اوش, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: Ošniŋ}}, {surface: هواسی, lexemes: [{lexeme: hawa, surface: هوا,
+              base: true}, {lexeme: poss3, surface: سی}, {lexeme: nom}], readings: {schluessel: hawāsi}}, {surface: "خوب\u200cدور", lexemes: [{lexeme: khub, surface: "خوب\u200c", base: true}, {lexeme: dur, surface: دور}],
+          readings: {schluessel: ḫūb·dur}}]
+      reverse: "اوشنینک هواسی خوب\u200cدور"
+  translations:
+    en: |-
+      The air of Osh is good.
+      Osh's climate is good.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv01.13
+  node: chg.cv01.air
+  forms:
+    chg-Arab/standard:
+      text: بنفشه لطیف.
+      tokens: [{surface: بنفشه, lexemes: [{lexeme: binafsha, base: true}, {lexeme: nom}], readings: {schluessel: binafša}}, {surface: لطیف, lexeme: latif, readings: {schluessel: laṭīf}}]
+      reverse: بنفشه لطیف
+  translations:
+    en: |-
+      The violet is lovely.
+      Violets are lovely.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv01.14
+  node: chg.cv01.air
+  forms:
+    chg-Arab/standard:
+      text: "قصبه\u200cنینک بنفشه\u200cسی بسیار لطیف\u200cدور."
+      tokens: [{surface: "قصبه\u200cنینک", lexemes: [{lexeme: qasaba, surface: "قصبه\u200c", base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: qaṣaba·niŋ}}, {surface: "بنفشه\u200cسی", lexemes: [{lexeme: binafsha,
+              surface: "بنفشه\u200c", base: true}, {lexeme: poss3, surface: سی}, {lexeme: nom}], readings: {schluessel: binafša·si}}, {surface: بسیار, lexeme: besyar, readings: {schluessel: besyār}}, {surface: "لطیف\u200cدور",
+          lexemes: [{lexeme: latif, surface: "لطیف\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: laṭīf·dur}}]
+      reverse: "قصبه\u200cنینک بنفشه\u200cسی بسیار لطیف\u200cدور"
+  translations:
+    en: The town's violets are very lovely.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv01.15
+  node: chg.cv01.air
+  forms:
+    chg-Arab/standard:
+      text: بو ولایتنینک هواسی خوب ایماس.
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: ولایتنینک, lexemes: [{lexeme: wilayat, surface: ولایت, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: wilāyatniŋ}},
+        {surface: هواسی, lexemes: [{lexeme: hawa, surface: هوا, base: true}, {lexeme: poss3, surface: سی}, {lexeme: nom}], readings: {schluessel: hawāsi}}, {surface: خوب, lexeme: khub, readings: {schluessel: ḫūb}},
+        {surface: ایماس, lexeme: emas, readings: {schluessel: emäs}}]
+      reverse: بو ولایتنینک هواسی خوب ایماس
+  translations:
+    en: |-
+      This country's air is not good.
+      The climate of this country isn't good.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+stories:
+- id: chg.story.cv01
+  node: chg.cv01.story
+  title:
+    en: 'A small country (Babur, Bāburnāma: Ferghana and Osh)'
+  steps:
+  - line:
+      forms:
+        chg-Arab/standard:
+          text: مختصر ولایتتور.
+          tokens:
+          - surface: مختصر
+            lexeme: mukhtasar
+            readings:
+              schluessel: muḫtaṣar
+          - surface: ولایتتور
+            lexemes:
+            - lexeme: wilayat
+              surface: ولایت
+              base: true
+            - lexeme: nom
+            - lexeme: dur
+              surface: تور
+            readings:
+              schluessel: wilāyattur
+      translations:
+        en: It is a small country.
+  - line:
+      forms:
+        chg-Arab/standard:
+          text: "اشلیغ و میوه\u200cسی فراوان."
+          tokens:
+          - surface: اشلیغ
+            lexemes:
+            - lexeme: ashligh
+              base: true
+            - lexeme: nom
+            readings:
+              schluessel: ašliǧ
+          - surface: و
+            lexeme: wa
+            readings:
+              schluessel: wä
+          - surface: "میوه\u200cسی"
+            lexemes:
+            - lexeme: mewa
+              surface: "میوه\u200c"
+              base: true
+            - lexeme: poss3
+              surface: سی
+            - lexeme: nom
+            readings:
+              schluessel: mewä·si
+          - surface: فراوان
+            lexeme: farawan
+            readings:
+              schluessel: farāwān
+      translations:
+        en: Its grain and fruit are plentiful.
+  - choose:
+      prompt:
+        en: What does Babur say about Ferghana?
+      options:
+      - en: It is small, with plenty of grain and fruit.
+      - en: It is a large country with no fruit.
+      - en: It is cold and has little grain.
+      answer: 0
+  - line:
+      forms:
+        chg-Arab/standard:
+          text: "ینه بیر اوش قصبه\u200cسی\u200cدور."
+          tokens:
+          - surface: ینه
+            lexeme: yana
+            readings:
+              schluessel: yänä
+          - surface: بیر
+            lexeme: bir
+            readings:
+              schluessel: bir
+          - surface: اوش
+            lexemes:
+            - lexeme: osh
+              base: true
+            - lexeme: nom
+            readings:
+              schluessel: Oš
+          - surface: "قصبه\u200cسی\u200cدور"
+            lexemes:
+            - lexeme: qasaba
+              surface: "قصبه\u200c"
+              base: true
+            - lexeme: poss3
+              surface: "سی\u200c"
+            - lexeme: nom
+            - lexeme: dur
+              surface: دور
+            readings:
+              schluessel: qaṣaba·si·dur
+      translations:
+        en: Another is the town of Osh.
+  - line:
+      ask: arrange
+      forms:
+        chg-Arab/standard:
+          text: هواسی خوب.
+          tokens:
+          - surface: هواسی
+            lexemes:
+            - lexeme: hawa
+              surface: هوا
+              base: true
+            - lexeme: poss3
+              surface: سی
+            - lexeme: nom
+            readings:
+              schluessel: hawāsi
+          - surface: خوب
+            lexeme: khub
+            readings:
+              schluessel: ḫūb
+      translations:
+        en: Its air is good.
+  - line:
+      forms:
+        chg-Arab/standard:
+          text: "بنفشه\u200cسی بسیار لطیف."
+          tokens:
+          - surface: "بنفشه\u200cسی"
+            lexemes:
+            - lexeme: binafsha
+              surface: "بنفشه\u200c"
+              base: true
+            - lexeme: poss3
+              surface: سی
+            - lexeme: nom
+            readings:
+              schluessel: binafša·si
+          - surface: بسیار
+            lexeme: besyar
+            readings:
+              schluessel: besyār
+          - surface: لطیف
+            lexeme: latif
+            readings:
+              schluessel: laṭīf
+      translations:
+        en: Its violets are very lovely.
+  - choose:
+      prompt:
+        en: What is lovely in Osh?
+      options:
+      - en: Its violets
+      - en: Its mountains
+      - en: Its bread
+      answer: 0

@@ -1,0 +1,432 @@
+# chg's closed-first track (ADR 0162), vocabulary phase, unit 2: towns, rivers, gates, the sides of the world. Its
+# story is Babur's (Bāburnāma: the seven towns of Ferghana), as the main track's unit 2 has it; the lessons' sentences
+# were drafted by an LLM (status draft) and await a reviewer.
+# Written by the track's generator (reference library: nabu/notes/chg/closed).
+id: cv02
+title:
+  en: North and south
+cefr: A1
+phase: vocabulary
+nodes:
+- id: chg.cv02.towns
+  kind: lesson
+  introduces:
+  - lexeme:para
+  - lexeme:andijan
+  - lexeme:darwaza
+- id: chg.cv02.water
+  kind: lesson
+  introduces:
+  - lexeme:su
+  - lexeme:ich
+  - lexeme:sayhun
+  - lexeme:sawuq
+- id: chg.cv02.sides
+  kind: lesson
+  introduces:
+  - lexeme:janub
+  - lexeme:taraf
+  - lexeme:shimal
+  - lexeme:janib
+- id: chg.cv02.story
+  kind: story
+sentences:
+- id: s.cv02.1
+  node: chg.cv02.towns
+  forms:
+    chg-Arab/standard:
+      text: یتی پاره قصبه بار.
+      tokens: [{surface: یتی, lexeme: yatti, readings: {schluessel: yätti}}, {surface: پاره, lexemes: [{lexeme: para, base: true}, {lexeme: nom}], readings: {schluessel: pāra}}, {surface: قصبه, lexemes: [
+            {lexeme: qasaba, base: true}, {lexeme: nom}], readings: {schluessel: qaṣaba}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
+      reverse: یتی پاره قصبه بار
+  translations:
+    en: There are seven towns.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv02.2
+  node: chg.cv02.towns
+  forms:
+    chg-Arab/standard:
+      text: "اندجان بیر قصبه\u200cدور."
+      tokens: [{surface: اندجان, lexemes: [{lexeme: andijan, base: true}, {lexeme: nom}], readings: {schluessel: Andijān}}, {surface: بیر, lexeme: bir, readings: {schluessel: bir}}, {surface: "قصبه\u200cدور",
+          lexemes: [{lexeme: qasaba, surface: "قصبه\u200c", base: true}, {lexeme: nom}, {lexeme: dur, surface: دور}], readings: {schluessel: qaṣaba·dur}}]
+      reverse: "اندجان بیر قصبه\u200cدور"
+  translations:
+    en: Andijan is a town.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv02.3
+  node: chg.cv02.towns
+  forms:
+    chg-Arab/standard:
+      text: اندجانده اوچ دروازه بار.
+      tokens: [{surface: اندجانده, lexemes: [{lexeme: andijan, surface: اندجان, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: Andijānda}}, {surface: اوچ, lexeme: uch, readings: {schluessel: üč}},
+        {surface: دروازه, lexemes: [{lexeme: darwaza, base: true}, {lexeme: nom}], readings: {schluessel: darwāza}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
+      reverse: اندجانده اوچ دروازه بار
+  translations:
+    en: |-
+      There are three gates in Andijan.
+      Andijan has three gates.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv02.4
+  node: chg.cv02.towns
+  forms:
+    chg-Arab/standard:
+      text: "قصبه\u200cنینک دروازه\u200cسی قایده؟"
+      tokens: [{surface: "قصبه\u200cنینک", lexemes: [{lexeme: qasaba, surface: "قصبه\u200c", base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: qaṣaba·niŋ}}, {surface: "دروازه\u200cسی", lexemes: [{lexeme: darwaza,
+              surface: "دروازه\u200c", base: true}, {lexeme: poss3, surface: سی}, {lexeme: nom}], readings: {schluessel: darwāza·si}}, {surface: قایده, lexeme: qayda, readings: {schluessel: qayda}}]
+      reverse: "قصبه\u200cنینک دروازه\u200cسی قایده"
+  translations:
+    en: |-
+      Where is the town's gate?
+      Where is the gate of the town?
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv02.5
+  node: chg.cv02.towns
+  forms:
+    chg-Arab/standard:
+      text: "من دروازه\u200cدین کلدیم."
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: "دروازه\u200cدین", lexemes: [{lexeme: darwaza, surface: "دروازه\u200c", base: true}, {lexeme: abl,
+              surface: دین}], readings: {schluessel: darwāza·din}}, {surface: کلدیم, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: pp1s, surface: م}], readings: {
+            schluessel: käldim}}]
+      reverse: "من دروازه\u200cدین کلدیم"
+  translations:
+    en: |-
+      I came from the gate.
+      I came through the gate.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv02.6
+  node: chg.cv02.water
+  forms:
+    chg-Arab/standard:
+      text: سو.
+      tokens: [{surface: سو, lexemes: [{lexeme: su, base: true}, {lexeme: nom}], readings: {schluessel: su}}]
+      reverse: سو
+  translations:
+    en: Water.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv02.7
+  node: chg.cv02.water
+  forms:
+    chg-Arab/standard:
+      text: من سو ایچامن.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: سو, lexemes: [{lexeme: su, base: true}, {lexeme: nom}], readings: {schluessel: su}},
+        {surface: ایچامن, lexemes: [{lexeme: ich, surface: ایچ, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1s, surface: من}], readings: {schluessel: ičämän}}]
+      reverse: من سو ایچامن
+  translations:
+    en: |-
+      I drink water.
+      I'll drink water.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv02.8
+  node: chg.cv02.water
+  forms:
+    chg-Arab/standard:
+      text: سیحون بیر سودور.
+      tokens: [{surface: سیحون, lexemes: [{lexeme: sayhun, base: true}, {lexeme: nom}], readings: {schluessel: Sayḥūn}}, {surface: بیر, lexeme: bir, readings: {schluessel: bir}}, {surface: سودور, lexemes: [
+            {lexeme: su, surface: سو, base: true}, {lexeme: nom}, {lexeme: dur, surface: دور}], readings: {schluessel: sudur}}]
+      reverse: سیحون بیر سودور
+  translations:
+    en: |-
+      The Sayhun is a river.
+      The Sayhun is a water.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv02.9
+  node: chg.cv02.water
+  forms:
+    chg-Arab/standard:
+      text: "سیحوننینک سویی ساوق\u200cدور."
+      tokens: [{surface: سیحوننینک, lexemes: [{lexeme: sayhun, surface: سیحون, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: Sayḥūnniŋ}}, {surface: سویی, lexemes: [{lexeme: su, surface: سوی,
+              base: true}, {lexeme: poss3, surface: ی}, {lexeme: nom}], readings: {schluessel: suyi}}, {surface: "ساوق\u200cدور", lexemes: [{lexeme: sawuq, surface: "ساوق\u200c", base: true}, {lexeme: dur, surface: دور}],
+          readings: {schluessel: sawuq·dur}}]
+      reverse: "سیحوننینک سویی ساوق\u200cدور"
+  translations:
+    en: |-
+      The water of the Sayhun is cold.
+      The Sayhun's water is cold.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv02.10
+  node: chg.cv02.water
+  forms:
+    chg-Arab/standard:
+      text: سونی کوردوم.
+      tokens: [{surface: سونی, lexemes: [{lexeme: su, surface: سو, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: suni}}, {surface: کوردوم, lexemes: [{lexeme: kor, surface: کور, base: true},
+            {lexeme: past, surface: دو}, {lexeme: pp1s, surface: م}], readings: {schluessel: kördüm}}]
+      reverse: سونی کوردوم
+  translations:
+    en: |-
+      I saw the water.
+      I saw the river.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv02.11
+  node: chg.cv02.sides
+  forms:
+    chg-Arab/standard:
+      text: جنوب طرف.
+      tokens: [{surface: جنوب, lexemes: [{lexeme: janub, base: true}, {lexeme: nom}], readings: {schluessel: janūb}}, {surface: طرف, lexemes: [{lexeme: taraf, base: true}, {lexeme: nom}], readings: {schluessel: ṭaraf}}]
+      reverse: جنوب طرف
+  translations:
+    en: |-
+      The south side.
+      The southern side.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv02.12
+  node: chg.cv02.sides
+  forms:
+    chg-Arab/standard:
+      text: "قصبه جنوب طرفیده\u200cدور."
+      tokens: [{surface: قصبه, lexemes: [{lexeme: qasaba, base: true}, {lexeme: nom}], readings: {schluessel: qaṣaba}}, {surface: جنوب, lexemes: [{lexeme: janub, base: true}, {lexeme: nom}], readings: {
+            schluessel: janūb}}, {surface: "طرفیده\u200cدور", lexemes: [{lexeme: taraf, surface: طرف, base: true}, {lexeme: poss3, surface: ی}, {lexeme: loc, surface: "ده\u200c"}, {lexeme: dur, surface: دور}], readings: {
+            schluessel: ṭarafida·dur}}]
+      reverse: "قصبه جنوب طرفیده\u200cدور"
+  translations:
+    en: |-
+      The town is on the south side.
+      The town lies to the south.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv02.13
+  node: chg.cv02.sides
+  forms:
+    chg-Arab/standard:
+      text: شمال جانب.
+      tokens: [{surface: شمال, lexemes: [{lexeme: shimal, base: true}, {lexeme: nom}], readings: {schluessel: šimāl}}, {surface: جانب, lexemes: [{lexeme: janib, base: true}, {lexeme: nom}], readings: {
+            schluessel: jānib}}]
+      reverse: شمال جانب
+  translations:
+    en: |-
+      The north side.
+      The northern side.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv02.14
+  node: chg.cv02.sides
+  forms:
+    chg-Arab/standard:
+      text: اندجان سیحوننینک شمال جانبیده ایماس.
+      tokens: [{surface: اندجان, lexemes: [{lexeme: andijan, base: true}, {lexeme: nom}], readings: {schluessel: Andijān}}, {surface: سیحوننینک, lexemes: [{lexeme: sayhun, surface: سیحون, base: true}, {
+              lexeme: gen, surface: نینک}], readings: {schluessel: Sayḥūnniŋ}}, {surface: شمال, lexemes: [{lexeme: shimal, base: true}, {lexeme: nom}], readings: {schluessel: šimāl}}, {surface: جانبیده,
+          lexemes: [{lexeme: janib, surface: جانب, base: true}, {lexeme: poss3, surface: ی}, {lexeme: loc, surface: ده}], readings: {schluessel: jānibida}}, {surface: ایماس, lexeme: emas, readings: {schluessel: emäs}}]
+      reverse: اندجان سیحوننینک شمال جانبیده ایماس
+  translations:
+    en: Andijan is not on the north side of the Sayhun.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv02.15
+  node: chg.cv02.sides
+  forms:
+    chg-Arab/standard:
+      text: ایکی قصبه جنوبده، بیر قصبه شمالده.
+      tokens: [{surface: ایکی, lexeme: ikki, readings: {schluessel: ikki}}, {surface: قصبه, lexemes: [{lexeme: qasaba, base: true}, {lexeme: nom}], readings: {schluessel: qaṣaba}}, {surface: جنوبده, lexemes: [
+            {lexeme: janub, surface: جنوب, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: janūbda}}, {surface: بیر, lexeme: bir, readings: {schluessel: bir}}, {surface: قصبه, lexemes: [
+            {lexeme: qasaba, base: true}, {lexeme: nom}], readings: {schluessel: qaṣaba}}, {surface: شمالده, lexemes: [{lexeme: shimal, surface: شمال, base: true}, {lexeme: loc, surface: ده}], readings: {
+            schluessel: šimālda}}]
+      reverse: ایکی قصبه جنوبده بیر قصبه شمالده
+  translations:
+    en: Two towns are in the south, one town is in the north.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+stories:
+- id: chg.story.cv02
+  node: chg.cv02.story
+  title:
+    en: 'Seven towns (Babur, Bāburnāma: Ferghana)'
+  steps:
+  - line:
+      forms:
+        chg-Arab/standard:
+          text: "ییتی پاره قصبه\u200cسی بار."
+          tokens:
+          - surface: ییتی
+            lexeme: yatti
+            readings:
+              schluessel: yätti
+          - surface: پاره
+            lexemes:
+            - lexeme: para
+              base: true
+            - lexeme: nom
+            readings:
+              schluessel: pāra
+          - surface: "قصبه\u200cسی"
+            lexemes:
+            - lexeme: qasaba
+              surface: "قصبه\u200c"
+              base: true
+            - lexeme: poss3
+              surface: سی
+            - lexeme: nom
+            readings:
+              schluessel: qaṣaba·si
+          - surface: بار
+            lexeme: bar
+            readings:
+              schluessel: bar
+      translations:
+        en: It has seven towns.
+  - line:
+      forms:
+        chg-Arab/standard:
+          text: "بیشی سیحون سوی\u200cنینک جنوب طرفی."
+          tokens:
+          - surface: بیشی
+            lexemes:
+            - lexeme: bash
+              surface: بیش
+              base: true
+            - lexeme: poss3
+              surface: ی
+            readings:
+              schluessel: Beši
+          - surface: سیحون
+            lexemes:
+            - lexeme: sayhun
+              base: true
+            - lexeme: nom
+            readings:
+              schluessel: Sayḥūn
+          - surface: "سوی\u200cنینک"
+            lexemes:
+            - lexeme: su
+              surface: سو
+              base: true
+            - lexeme: poss3
+              surface: "ی\u200c"
+            - lexeme: gen
+              surface: نینک
+            readings:
+              schluessel: suyi·niŋ
+          - surface: جنوب
+            lexemes:
+            - lexeme: janub
+              base: true
+            - lexeme: nom
+            readings:
+              schluessel: janūb
+          - surface: طرفی
+            lexemes:
+            - lexeme: taraf
+              surface: طرف
+              base: true
+            - lexeme: poss3
+              surface: ی
+            - lexeme: nom
+            readings:
+              schluessel: ṭarafi
+      translations:
+        en: Five are on the south side of the Sayhun river.
+  - line:
+      forms:
+        chg-Arab/standard:
+          text: ایکی شمال جانبی.
+          tokens:
+          - surface: ایکی
+            lexeme: ikki
+            readings:
+              schluessel: ikki
+          - surface: شمال
+            lexemes:
+            - lexeme: shimal
+              base: true
+            - lexeme: nom
+            readings:
+              schluessel: šimāl
+          - surface: جانبی
+            lexemes:
+            - lexeme: janib
+              surface: جانب
+              base: true
+            - lexeme: poss3
+              surface: ی
+            - lexeme: nom
+            readings:
+              schluessel: jānibi
+      translations:
+        en: Two are on the north side.
+  - choose:
+      prompt:
+        en: Where are the seven towns of Ferghana?
+      options:
+      - en: Five south of the Sayhun, two north of it
+      - en: All seven on the river's north side
+      - en: Seven in the mountains
+      answer: 0
+  - line:
+      forms:
+        chg-Arab/standard:
+          text: "بیر اندجان\u200cدور."
+          tokens:
+          - surface: بیر
+            lexeme: bir
+            readings:
+              schluessel: bir
+          - surface: "اندجان\u200cدور"
+            lexemes:
+            - lexeme: andijan
+              surface: "اندجان\u200c"
+              base: true
+            - lexeme: nom
+            - lexeme: dur
+              surface: دور
+            readings:
+              schluessel: Andijān·dur
+      translations:
+        en: One is Andijan.
+  - line:
+      ask: arrange
+      forms:
+        chg-Arab/standard:
+          text: "اوچ دروازه\u200cسی بار."
+          tokens:
+          - surface: اوچ
+            lexeme: uch
+            readings:
+              schluessel: üč
+          - surface: "دروازه\u200cسی"
+            lexemes:
+            - lexeme: darwaza
+              surface: "دروازه\u200c"
+              base: true
+            - lexeme: poss3
+              surface: سی
+            - lexeme: nom
+            readings:
+              schluessel: darwāza·si
+          - surface: بار
+            lexeme: bar
+            readings:
+              schluessel: bar
+      translations:
+        en: It has three gates.
+  - choose:
+      prompt:
+        en: How many gates does Andijan have?
+      options:
+      - en: Three
+      - en: Seven
+      - en: Five
+      answer: 0
