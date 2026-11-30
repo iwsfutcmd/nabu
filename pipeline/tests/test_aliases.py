@@ -67,7 +67,8 @@ def test_a_table_fits_its_schema_and_names_what_its_course_has(course: str) -> N
     }
     # In a language that merges lexemes, what is learned is lexemes alone (ADR 0159): no id becomes
     # a feature value there.
-    values: set[str] = set() if language.declared.requires is not None else language.feature_values()
+    merges = language.declared.requires is not None
+    values: set[str] = set() if merges else language.feature_values()
     known = set(language.index) | set(language.rules()) | values | letters
     assert _lost(table, known) == []
 
