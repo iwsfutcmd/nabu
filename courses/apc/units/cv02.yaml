@@ -1,0 +1,661 @@
+# apc's closed-first track (ADR 0162), vocabulary phase, unit 2: food and drink.
+# Written by the track's generator (reference library: nabu/notes/apc/closed); drafted by an LLM, every sentence REVIEW.
+id: cv02
+title:
+  en: Food and drink
+cefr: A1
+phase: vocabulary
+nodes:
+- id: apc.cv02.hungry
+  kind: lesson
+  introduces:
+  - lexeme:jou3an
+  - lexeme:3atshan
+  - lexeme:may
+  - lexeme:law-sama7t
+  - lexeme:tfaddal
+- id: apc.cv02.eat
+  kind: lesson
+  introduces:
+  - lexeme:akal
+  - lexeme:khebz
+  - lexeme:jebne
+  - lexeme:man2oushe
+  - lexeme:za3tar
+  - lexeme:tayyeb
+  - lexeme:sa77tein
+  - lexeme:3a-albak
+- id: apc.cv02.drink
+  kind: lesson
+  introduces:
+  - lexeme:shereb
+  - lexeme:ahwe
+  - lexeme:shay
+  - lexeme:sukkar
+  - lexeme:fenjen
+  - lexeme:ma3lesh
+- id: apc.cv02.meals
+  kind: lesson
+  introduces:
+  - lexeme:terwi2a
+  - lexeme:laban
+  - lexeme:ghada
+  - lexeme:7ummus
+  - lexeme:tabbouleh
+  - lexeme:3asha
+  - lexeme:jeye
+  - lexeme:sa7n
+- id: apc.cv02.story
+  kind: story
+sentences:
+- id: s.cv02.1
+  node: apc.cv02.hungry
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    apc-Arab/standard:
+      text: أنا جوعان.
+      tokens: [{surface: أنا, lexeme: ana}, {surface: جوعان, lexemes: [{lexeme: jou3an, base: true}, {lexeme: ms}]}]
+      reverse: أنا جوعان
+    apc-Latn/arabizi:
+      text: ana jou3an.
+      tokens: [{surface: ana, lexeme: ana}, {surface: jou3an, lexemes: [{lexeme: jou3an, base: true}, {lexeme: ms}]}]
+      reverse: ana jou3an
+  translations:
+    en: |-
+      I'm hungry.
+      I am hungry.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv02.2
+  node: apc.cv02.hungry
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: إنتي عطشانة؟
+      tokens: [{surface: إنتي, lexeme: enti}, {surface: عطشانة, lexemes: [{lexeme: 3atshan, base: true}, {lexeme: fs}]}]
+      reverse: إنتي عطشانة
+    apc-Latn/arabizi:
+      text: enti 3atshane?
+      tokens: [{surface: enti, lexeme: enti}, {surface: 3atshane, lexemes: [{lexeme: 3atshan, base: true}, {lexeme: fs}]}]
+      reverse: enti 3atshane
+  translations:
+    en: Are you thirsty?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv02.3
+  node: apc.cv02.hungry
+  forms:
+    apc-Arab/standard:
+      text: بدّي مي، لو سمحت.
+      tokens: [{surface: بدّي, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: مي, lexemes: [{lexeme: may, base: true}, {lexeme: sg}]}, {surface: لو, lexeme: law-sama7t},
+        {surface: سمحت, lexeme: law-sama7t}]
+      reverse: بدّي مي لو سمحت
+    apc-Latn/arabizi:
+      text: baddi may, law sama7t.
+      tokens: [{surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: may, lexemes: [{lexeme: may, base: true}, {lexeme: sg}]}, {surface: law,
+          lexeme: law-sama7t}, {surface: sama7t, lexeme: law-sama7t}]
+      reverse: baddi may law sama7t
+  translations:
+    en: |-
+      I want water, please.
+      I'd like some water, please.
+      Water, please.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv02.4
+  node: apc.cv02.hungry
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: تفضّل!
+      tokens: [{surface: تفضّل, lexemes: [{lexeme: tfaddal, base: true}, {lexeme: imp}, {lexeme: ms.verb}]}]
+      reverse: تفضّل
+    apc-Latn/arabizi:
+      text: tfaddal!
+      tokens: [{surface: tfaddal, lexemes: [{lexeme: tfaddal, base: true}, {lexeme: imp}, {lexeme: ms.verb}]}]
+      reverse: tfaddal
+  translations:
+    en: |-
+      Here you are!
+      Please, go ahead!
+      Help yourself!
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv02.5
+  node: apc.cv02.hungry
+  forms:
+    apc-Arab/standard:
+      text: هنّ جوعانين وعطشانين.
+      tokens: [{surface: هنّ, lexeme: henne}, {surface: جوعانين, lexemes: [{lexeme: jou3an, base: true}, {lexeme: pl}]}, {surface: وعطشانين, lexemes: [{lexeme: w, surface: و}, {lexeme: 3atshan, surface: عطشانين,
+              base: true}, {lexeme: pl}]}]
+      reverse: هنّ جوعانين وعطشانين
+    apc-Latn/arabizi:
+      text: henne jou3anin w 3atshanin.
+      tokens: [{surface: henne, lexeme: henne}, {surface: jou3anin, lexemes: [{lexeme: jou3an, base: true}, {lexeme: pl}]}, {surface: w, lexeme: w}, {surface: 3atshanin, lexemes: [{lexeme: 3atshan, base: true},
+            {lexeme: pl}]}]
+      reverse: henne jou3anin w 3atshanin
+  translations:
+    en: |-
+      They're hungry and thirsty.
+      They are hungry and thirsty.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv02.6
+  node: apc.cv02.eat
+  forms:
+    apc-Arab/standard:
+      text: باكل خبز.
+      tokens: [{surface: باكل, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: akal, base: true}]}, {surface: خبز, lexemes: [{lexeme: khebz, base: true}, {lexeme: sg}]}]
+      reverse: باكل خبز
+    apc-Latn/arabizi:
+      text: bekol khebz.
+      tokens: [{surface: bekol, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: akal, base: true}]}, {surface: khebz, lexemes: [{lexeme: khebz, base: true}, {lexeme: sg}]}]
+      reverse: bekol khebz
+  translations:
+    en: |-
+      I eat bread.
+      I'm eating bread.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv02.7
+  node: apc.cv02.eat
+  forms:
+    apc-Arab/standard:
+      text: رامي بياكل خبز وجبنة.
+      tokens: [{surface: رامي, lexeme: rami}, {surface: بياكل, lexemes: [{lexeme: ind}, {lexeme: impf-3}, {lexeme: akal, base: true}, {lexeme: ms.verb}]}, {surface: خبز, lexemes: [{lexeme: khebz, base: true},
+            {lexeme: sg}]}, {surface: وجبنة, lexemes: [{lexeme: w, surface: و}, {lexeme: jebne, surface: جبنة, base: true}, {lexeme: sg}]}]
+      reverse: رامي بياكل خبز وجبنة
+    apc-Latn/arabizi:
+      text: Rami byekol khebz w jebne.
+      tokens: [{surface: Rami, lexeme: rami}, {surface: byekol, lexemes: [{lexeme: ind}, {lexeme: impf-3}, {lexeme: akal, base: true}, {lexeme: ms.verb}]}, {surface: khebz, lexemes: [{lexeme: khebz, base: true},
+            {lexeme: sg}]}, {surface: w, lexeme: w}, {surface: jebne, lexemes: [{lexeme: jebne, base: true}, {lexeme: sg}]}]
+      reverse: Rami byekol khebz w jebne
+  translations:
+    en: |-
+      Rami eats bread and cheese.
+      Rami is eating bread and cheese.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv02.8
+  node: apc.cv02.eat
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: شو بتاكل؟
+      tokens: [{surface: شو, lexeme: shu}, {surface: بتاكل, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: akal, base: true}, {lexeme: ms.verb}]}]
+      reverse: شو بتاكل
+    apc-Latn/arabizi:
+      text: shu btekol?
+      tokens: [{surface: shu, lexeme: shu}, {surface: btekol, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: akal, base: true}, {lexeme: ms.verb}]}]
+      reverse: shu btekol
+  translations:
+    en: |-
+      What do you eat?
+      What are you eating?
+      What will you eat?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv02.9
+  node: apc.cv02.eat
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: كلي منقوشة!
+      tokens: [{surface: كلي, lexemes: [{lexeme: akal, base: true}, {lexeme: imp}, {lexeme: fs.verb}]}, {surface: منقوشة, lexemes: [{lexeme: man2oushe, base: true}, {lexeme: sg}]}]
+      reverse: كلي منقوشة
+    apc-Latn/arabizi:
+      text: keli man2oushe!
+      tokens: [{surface: keli, lexemes: [{lexeme: akal, base: true}, {lexeme: imp}, {lexeme: fs.verb}]}, {surface: man2oushe, lexemes: [{lexeme: man2oushe, base: true}, {lexeme: sg}]}]
+      reverse: keli man2oushe
+  translations:
+    en: |-
+      Eat a man'oushe!
+      Have a man'oushe!
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv02.10
+  node: apc.cv02.eat
+  forms:
+    apc-Arab/standard:
+      text: المنقوشة بزعتر طيّبة كتير.
+      tokens: [{surface: المنقوشة, lexemes: [{lexeme: el, surface: ال}, {lexeme: man2oushe, surface: منقوشة, base: true}, {lexeme: sg}]}, {surface: بزعتر, lexemes: [{lexeme: b, surface: ب}, {lexeme: za3tar,
+              surface: زعتر, base: true}, {lexeme: sg}]}, {surface: طيّبة, lexemes: [{lexeme: tayyeb, base: true}, {lexeme: fs}]}, {surface: كتير, lexeme: ktir}]
+      reverse: المنقوشة بزعتر طيّبة كتير
+    apc-Latn/arabizi:
+      text: el man2oushe b za3tar tayybe ktir.
+      tokens: [{surface: el, lexeme: el}, {surface: man2oushe, lexemes: [{lexeme: man2oushe, base: true}, {lexeme: sg}]}, {surface: b, lexeme: b}, {surface: za3tar, lexemes: [{lexeme: za3tar, base: true},
+            {lexeme: sg}]}, {surface: tayybe, lexemes: [{lexeme: tayyeb, base: true}, {lexeme: fs}]}, {surface: ktir, lexeme: ktir}]
+      reverse: el man2oushe b za3tar tayybe ktir
+  translations:
+    en: |-
+      The man'oushe with thyme is really tasty.
+      The za'tar man'oushe is very good.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv02.11
+  node: apc.cv02.eat
+  forms:
+    apc-Arab/standard:
+      text: صحتين!
+      tokens: [{surface: صحتين, lexeme: sa77tein}]
+      reverse: صحتين
+    apc-Latn/arabizi:
+      text: sa77tein!
+      tokens: [{surface: sa77tein, lexeme: sa77tein}]
+      reverse: sa77tein
+  translations:
+    en: |-
+      Enjoy your meal!
+      Bon appétit!
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv02.12
+  node: apc.cv02.eat
+  forms:
+    apc-Arab/standard:
+      text: ع قلبك.
+      tokens: [{surface: ع, lexeme: 3a-albak}, {surface: قلبك, lexeme: 3a-albak, vocalized: قَلْبَك}]
+      reverse: ع قلبك
+    apc-Latn/arabizi:
+      text: 3a albak.
+      tokens: [{surface: 3a, lexeme: 3a-albak}, {surface: albak, lexeme: 3a-albak}]
+      reverse: 3a albak
+  translations:
+    en: |-
+      And to you.
+      Thank you, you too.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv02.13
+  node: apc.cv02.drink
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: بتشرب قهوة؟
+      tokens: [{surface: بتشرب, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: shereb, base: true}, {lexeme: ms.verb}]}, {surface: قهوة, lexemes: [{lexeme: ahwe, base: true}, {lexeme: sg}]}]
+      reverse: بتشرب قهوة
+    apc-Latn/arabizi:
+      text: bteshrab ahwe?
+      tokens: [{surface: bteshrab, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: shereb, base: true}, {lexeme: ms.verb}]}, {surface: ahwe, lexemes: [{lexeme: ahwe, base: true}, {lexeme: sg}]}]
+      reverse: bteshrab ahwe
+  translations:
+    en: |-
+      Do you drink coffee?
+      Will you have coffee?
+      Would you like coffee?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv02.14
+  node: apc.cv02.drink
+  forms:
+    apc-Arab/standard:
+      text: لأ، بشرب شاي.
+      tokens: [{surface: لأ, lexeme: la2}, {surface: بشرب, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: shereb, base: true}]}, {surface: شاي, lexemes: [{lexeme: shay, base: true}, {lexeme: sg}]}]
+      reverse: لأ بشرب شاي
+    apc-Latn/arabizi:
+      text: la2, bishrab shay.
+      tokens: [{surface: la2, lexeme: la2}, {surface: bishrab, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: shereb, base: true}]}, {surface: shay, lexemes: [{lexeme: shay, base: true}, {lexeme: sg}]}]
+      reverse: la2 bishrab shay
+  translations:
+    en: |-
+      No, I drink tea.
+      No, I'll have tea.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv02.15
+  node: apc.cv02.drink
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: بدّك سكّر؟
+      tokens: [{surface: بدّك, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-2fs, surface: ك}], vocalized: بَدِّك}, {surface: سكّر, lexemes: [{lexeme: sukkar, base: true}, {lexeme: sg}]}]
+      reverse: بدّك سكّر
+    apc-Latn/arabizi:
+      text: baddik sukkar?
+      tokens: [{surface: baddik, lexemes: [{lexeme: badd, surface: baddi, base: true}, {lexeme: poss-2fs, surface: k}]}, {surface: sukkar, lexemes: [{lexeme: sukkar, base: true}, {lexeme: sg}]}]
+      reverse: baddik sukkar
+  translations:
+    en: |-
+      Do you want sugar?
+      Would you like sugar?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv02.16
+  node: apc.cv02.drink
+  forms:
+    apc-Arab/standard:
+      text: شوي، شكرا.
+      tokens: [{surface: شوي, lexeme: shway}, {surface: شكرا, lexeme: shukran}]
+      reverse: شوي شكرا
+    apc-Latn/arabizi:
+      text: shway, shukran.
+      tokens: [{surface: shway, lexeme: shway}, {surface: shukran, lexeme: shukran}]
+      reverse: shway shukran
+  translations:
+    en: |-
+      A little, thanks.
+      Just a bit, thank you.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv02.17
+  node: apc.cv02.drink
+  forms:
+    apc-Arab/standard:
+      text: فنجان قهوة، لو سمحت.
+      tokens: [{surface: فنجان, lexemes: [{lexeme: fenjen, base: true}, {lexeme: sg}]}, {surface: قهوة, lexemes: [{lexeme: ahwe, base: true}, {lexeme: sg}]}, {surface: لو, lexeme: law-sama7t}, {surface: سمحت,
+          lexeme: law-sama7t}]
+      reverse: فنجان قهوة لو سمحت
+    apc-Latn/arabizi:
+      text: fenjen ahwe, law sama7t.
+      tokens: [{surface: fenjen, lexemes: [{lexeme: fenjen, base: true}, {lexeme: sg}]}, {surface: ahwe, lexemes: [{lexeme: ahwe, base: true}, {lexeme: sg}]}, {surface: law, lexeme: law-sama7t}, {surface: sama7t,
+          lexeme: law-sama7t}]
+      reverse: fenjen ahwe law sama7t
+  translations:
+    en: A cup of coffee, please.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv02.18
+  node: apc.cv02.drink
+  forms:
+    apc-Arab/standard:
+      text: ما في سكّر؟ معليش.
+      tokens: [{surface: ما, lexeme: ma}, {surface: في, lexeme: fi}, {surface: سكّر, lexemes: [{lexeme: sukkar, base: true}, {lexeme: sg}]}, {surface: معليش, lexeme: ma3lesh}]
+      reverse: ما في سكّر معليش
+    apc-Latn/arabizi:
+      text: ma fi sukkar? ma3lesh.
+      tokens: [{surface: ma, lexeme: ma}, {surface: fi, lexeme: fi}, {surface: sukkar, lexemes: [{lexeme: sukkar, base: true}, {lexeme: sg}]}, {surface: ma3lesh, lexeme: ma3lesh}]
+      reverse: ma fi sukkar ma3lesh
+  translations:
+    en: |-
+      There's no sugar? Never mind.
+      No sugar? It's OK.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv02.19
+  node: apc.cv02.meals
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    apc-Arab/standard:
+      text: شو أكلتوا عالترويقة؟
+      tokens: [{surface: شو, lexeme: shu}, {surface: أكلتوا, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-2pl}]}, {surface: عالترويقة, lexemes: [{lexeme: 3a, surface: ع}, {lexeme: el, surface: ال},
+            {lexeme: terwi2a, surface: ترويقة, base: true}, {lexeme: sg}]}]
+      reverse: شو أكلتوا عالترويقة
+    apc-Latn/arabizi:
+      text: shu akalto 3al terwi2a?
+      tokens: [{surface: shu, lexeme: shu}, {surface: akalto, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-2pl}]}, {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a, base: true}, {lexeme: el, surface: l}]},
+        {surface: terwi2a, lexemes: [{lexeme: terwi2a, base: true}, {lexeme: sg}]}]
+      reverse: shu akalto 3al terwi2a
+  translations:
+    en: |-
+      What did you eat for breakfast?
+      What did you have for breakfast?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv02.20
+  node: apc.cv02.meals
+  forms:
+    apc-Arab/standard:
+      text: أكلنا لبن وخبز.
+      tokens: [{surface: أكلنا, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-1pl}]}, {surface: لبن, lexemes: [{lexeme: laban, base: true}, {lexeme: sg}]}, {surface: وخبز, lexemes: [{lexeme: w, surface: و},
+            {lexeme: khebz, surface: خبز, base: true}, {lexeme: sg}]}]
+      reverse: أكلنا لبن وخبز
+    apc-Latn/arabizi:
+      text: akalna laban w khebz.
+      tokens: [{surface: akalna, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-1pl}]}, {surface: laban, lexemes: [{lexeme: laban, base: true}, {lexeme: sg}]}, {surface: w, lexeme: w}, {surface: khebz,
+          lexemes: [{lexeme: khebz, base: true}, {lexeme: sg}]}]
+      reverse: akalna laban w khebz
+  translations:
+    en: |-
+      We ate yoghurt and bread.
+      We had yoghurt and bread.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv02.21
+  node: apc.cv02.meals
+  forms:
+    apc-Arab/standard:
+      text: عالغدا في حمّص.
+      tokens: [{surface: عالغدا, lexemes: [{lexeme: 3a, surface: ع}, {lexeme: el, surface: ال}, {lexeme: ghada, surface: غدا, base: true}, {lexeme: sg}]}, {surface: في, lexeme: fi}, {surface: حمّص, lexemes: [
+            {lexeme: 7ummus, base: true}, {lexeme: sg}]}]
+      reverse: عالغدا في حمّص
+    apc-Latn/arabizi:
+      text: 3al ghada fi 7ummus.
+      tokens: [{surface: 3al, lexemes: [{lexeme: 3a, surface: 3a, base: true}, {lexeme: el, surface: l}]}, {surface: ghada, lexemes: [{lexeme: ghada, base: true}, {lexeme: sg}]}, {surface: fi, lexeme: fi},
+        {surface: 7ummus, lexemes: [{lexeme: 7ummus, base: true}, {lexeme: sg}]}]
+      reverse: 3al ghada fi 7ummus
+  translations:
+    en: |-
+      For lunch there's hummus.
+      There's hummus for lunch.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv02.22
+  node: apc.cv02.meals
+  forms:
+    apc-Arab/standard:
+      text: بدّي حمّص وتبّولة.
+      tokens: [{surface: بدّي, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: حمّص, lexemes: [{lexeme: 7ummus, base: true}, {lexeme: sg}]}, {surface: وتبّولة,
+          lexemes: [{lexeme: w, surface: و}, {lexeme: tabbouleh, surface: تبّولة, base: true}, {lexeme: sg}]}]
+      reverse: بدّي حمّص وتبّولة
+    apc-Latn/arabizi:
+      text: baddi 7ummus w tabboule.
+      tokens: [{surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: 7ummus, lexemes: [{lexeme: 7ummus, base: true}, {lexeme: sg}]}, {surface: w,
+          lexeme: w}, {surface: tabboule, lexemes: [{lexeme: tabbouleh, base: true}, {lexeme: sg}]}]
+      reverse: baddi 7ummus w tabboule
+  translations:
+    en: |-
+      I want hummus and tabbouleh.
+      I'd like hummus and tabbouleh.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv02.23
+  node: apc.cv02.meals
+  forms:
+    apc-Arab/standard:
+      text: العشا جاي.
+      tokens: [{surface: العشا, lexemes: [{lexeme: el, surface: ال}, {lexeme: 3asha, surface: عشا, base: true}, {lexeme: sg}]}, {surface: جاي, lexemes: [{lexeme: jeye, base: true}, {lexeme: ms}]}]
+      reverse: العشا جاي
+    apc-Latn/arabizi:
+      text: el 3asha jey.
+      tokens: [{surface: el, lexeme: el}, {surface: 3asha, lexemes: [{lexeme: 3asha, base: true}, {lexeme: sg}]}, {surface: jey, lexemes: [{lexeme: jeye, base: true}, {lexeme: ms}]}]
+      reverse: el 3asha jey
+  translations:
+    en: |-
+      Dinner is coming.
+      Dinner's on its way.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv02.24
+  node: apc.cv02.meals
+  forms:
+    apc-Arab/standard:
+      text: الصحن كبير كتير!
+      tokens: [{surface: الصحن, lexemes: [{lexeme: el, surface: ال}, {lexeme: sa7n, surface: صحن, base: true}, {lexeme: sg}]}, {surface: كبير, lexemes: [{lexeme: kbir, base: true}, {lexeme: ms}]}, {surface: كتير,
+          lexeme: ktir}]
+      reverse: الصحن كبير كتير
+    apc-Latn/arabizi:
+      text: el sa7n kbir ktir!
+      tokens: [{surface: el, lexeme: el}, {surface: sa7n, lexemes: [{lexeme: sa7n, base: true}, {lexeme: sg}]}, {surface: kbir, lexemes: [{lexeme: kbir, base: true}, {lexeme: ms}]}, {surface: ktir, lexeme: ktir}]
+      reverse: el sa7n kbir ktir
+  translations:
+    en: |-
+      The plate is very big!
+      The dish is really big!
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+stories:
+- id: apc.story.cv02
+  node: apc.cv02.story
+  title:
+    en: Breakfast
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+  characters:
+  - id: rami
+    speaker: m
+    name:
+      apc-Arab/standard: رامي
+      apc-Latn/arabizi: Rami
+  - id: nour
+    speaker: f
+    name:
+      apc-Arab/standard: نور
+      apc-Latn/arabizi: Nour
+  steps:
+  - line:
+      speaker: nour
+      forms:
+        apc-Arab/standard:
+          text: رامي، إنت جوعان؟
+          tokens: [{surface: رامي, lexeme: rami}, {surface: إنت, lexeme: enta}, {surface: جوعان, lexemes: [{lexeme: jou3an, base: true}, {lexeme: ms}]}]
+        apc-Latn/arabizi:
+          text: Rami, enta jou3an?
+          tokens: [{surface: Rami, lexeme: rami}, {surface: enta, lexeme: enta}, {surface: jou3an, lexemes: [{lexeme: jou3an, base: true}, {lexeme: ms}]}]
+      translations:
+        en: Rami, are you hungry?
+  - line:
+      speaker: rami
+      forms:
+        apc-Arab/standard:
+          text: إيه، كتير! شو في عالترويقة؟
+          tokens: [{surface: إيه, lexeme: eh}, {surface: كتير, lexeme: ktir}, {surface: شو, lexeme: shu}, {surface: في, lexeme: fi}, {surface: عالترويقة, lexemes: [{lexeme: 3a, surface: ع}, {lexeme: el,
+                  surface: ال}, {lexeme: terwi2a, surface: ترويقة, base: true}, {lexeme: sg}]}]
+        apc-Latn/arabizi:
+          text: eh, ktir! shu fi 3al terwi2a?
+          tokens: [{surface: eh, lexeme: eh}, {surface: ktir, lexeme: ktir}, {surface: shu, lexeme: shu}, {surface: fi, lexeme: fi}, {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a, base: true}, {lexeme: el,
+                  surface: l}]}, {surface: terwi2a, lexemes: [{lexeme: terwi2a, base: true}, {lexeme: sg}]}]
+      translations:
+        en: Yes, very! What is there for breakfast?
+  - line:
+      speaker: nour
+      forms:
+        apc-Arab/standard:
+          text: في منقوشة بزعتر، ولبن، وجبنة.
+          tokens: [{surface: في, lexeme: fi}, {surface: منقوشة, lexemes: [{lexeme: man2oushe, base: true}, {lexeme: sg}]}, {surface: بزعتر, lexemes: [{lexeme: b, surface: ب}, {lexeme: za3tar, surface: زعتر,
+                  base: true}, {lexeme: sg}]}, {surface: ولبن, lexemes: [{lexeme: w, surface: و}, {lexeme: laban, surface: لبن, base: true}, {lexeme: sg}]}, {surface: وجبنة, lexemes: [{lexeme: w, surface: و},
+                {lexeme: jebne, surface: جبنة, base: true}, {lexeme: sg}]}]
+        apc-Latn/arabizi:
+          text: fi man2oushe b za3tar, w laban, w jebne.
+          tokens: [{surface: fi, lexeme: fi}, {surface: man2oushe, lexemes: [{lexeme: man2oushe, base: true}, {lexeme: sg}]}, {surface: b, lexeme: b}, {surface: za3tar, lexemes: [{lexeme: za3tar, base: true},
+                {lexeme: sg}]}, {surface: w, lexeme: w}, {surface: laban, lexemes: [{lexeme: laban, base: true}, {lexeme: sg}]}, {surface: w, lexeme: w}, {surface: jebne, lexemes: [{lexeme: jebne, base: true},
+                {lexeme: sg}]}]
+      translations:
+        en: There's a thyme man'oushe, and yoghurt, and cheese.
+  - choose:
+      prompt:
+        en: What is there for breakfast?
+      options:
+      - en: A man'oushe, yoghurt and cheese
+      - en: Hummus and tabbouleh
+      - en: Only coffee
+      answer: 0
+  - line:
+      speaker: rami
+      forms:
+        apc-Arab/standard:
+          text: بدّي المنقوشة! وفي قهوة؟
+          tokens: [{surface: بدّي, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: المنقوشة, lexemes: [{lexeme: el, surface: ال}, {lexeme: man2oushe, surface: منقوشة,
+                  base: true}, {lexeme: sg}]}, {surface: وفي, lexemes: [{lexeme: w, surface: و}, {lexeme: fi, surface: في, base: true}]}, {surface: قهوة, lexemes: [{lexeme: ahwe, base: true}, {lexeme: sg}]}]
+        apc-Latn/arabizi:
+          text: baddi el man2oushe! w fi ahwe?
+          tokens: [{surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: el, lexeme: el}, {surface: man2oushe, lexemes: [{lexeme: man2oushe, base: true},
+                {lexeme: sg}]}, {surface: w, lexeme: w}, {surface: fi, lexeme: fi}, {surface: ahwe, lexemes: [{lexeme: ahwe, base: true}, {lexeme: sg}]}]
+      translations:
+        en: I want the man'oushe! And is there coffee?
+  - line:
+      speaker: nour
+      forms:
+        apc-Arab/standard:
+          text: لأ، ما في قهوة. في شاي.
+          tokens: [{surface: لأ, lexeme: la2}, {surface: ما, lexeme: ma}, {surface: في, lexeme: fi}, {surface: قهوة, lexemes: [{lexeme: ahwe, base: true}, {lexeme: sg}]}, {surface: في, lexeme: fi}, {surface: شاي,
+              lexemes: [{lexeme: shay, base: true}, {lexeme: sg}]}]
+        apc-Latn/arabizi:
+          text: la2, ma fi ahwe. fi shay.
+          tokens: [{surface: la2, lexeme: la2}, {surface: ma, lexeme: ma}, {surface: fi, lexeme: fi}, {surface: ahwe, lexemes: [{lexeme: ahwe, base: true}, {lexeme: sg}]}, {surface: fi, lexeme: fi}, {surface: shay,
+              lexemes: [{lexeme: shay, base: true}, {lexeme: sg}]}]
+      translations:
+        en: No, there's no coffee. There's tea.
+  - line:
+      speaker: rami
+      forms:
+        apc-Arab/standard:
+          text: معليش. بشرب شاي، بسّ بلا سكّر.
+          tokens: [{surface: معليش, lexeme: ma3lesh}, {surface: بشرب, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: shereb, base: true}]}, {surface: شاي, lexemes: [{lexeme: shay, base: true}, {
+                  lexeme: sg}]}, {surface: بسّ, lexeme: bas}, {surface: بلا, lexeme: bala}, {surface: سكّر, lexemes: [{lexeme: sukkar, base: true}, {lexeme: sg}]}]
+        apc-Latn/arabizi:
+          text: ma3lesh. bishrab shay, bas bala sukkar.
+          tokens: [{surface: ma3lesh, lexeme: ma3lesh}, {surface: bishrab, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: shereb, base: true}]}, {surface: shay, lexemes: [{lexeme: shay, base: true},
+                {lexeme: sg}]}, {surface: bas, lexeme: bas}, {surface: bala, lexeme: bala}, {surface: sukkar, lexemes: [{lexeme: sukkar, base: true}, {lexeme: sg}]}]
+      translations:
+        en: Never mind. I'll drink tea, but without sugar.
+  - choose:
+      prompt:
+        en: What will Rami drink?
+      options:
+      - en: Tea without sugar
+      - en: Coffee with sugar
+      - en: Water
+      answer: 0
+  - line:
+      speaker: nour
+      forms:
+        apc-Arab/standard:
+          text: تفضّل! صحتين!
+          tokens: [{surface: تفضّل, lexemes: [{lexeme: tfaddal, base: true}, {lexeme: imp}, {lexeme: ms.verb}]}, {surface: صحتين, lexeme: sa77tein}]
+        apc-Latn/arabizi:
+          text: tfaddal! sa77tein!
+          tokens: [{surface: tfaddal, lexemes: [{lexeme: tfaddal, base: true}, {lexeme: imp}, {lexeme: ms.verb}]}, {surface: sa77tein, lexeme: sa77tein}]
+      translations:
+        en: Here you are! Enjoy your meal!
+  - line:
+      speaker: rami
+      forms:
+        apc-Arab/standard:
+          text: ع قلبك!
+          tokens: [{surface: ع, lexeme: 3a-albak}, {surface: قلبك, lexeme: 3a-albak, vocalized: قَلْبَك}]
+        apc-Latn/arabizi:
+          text: 3a albak!
+          tokens: [{surface: 3a, lexeme: 3a-albak}, {surface: albak, lexeme: 3a-albak}]
+      translations:
+        en: And to you!
