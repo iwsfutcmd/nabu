@@ -30,14 +30,12 @@ sentences:
 - id: s.u29.2
   node: es.u29.de-donde
   tags:
-  - {persons: {addressee: m}}
+  - {persons: {addressee: m, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿De dónde tú eres? ¿Eres cubano o americano?
       tokens: [{surface: De, lexeme: de, n: 1, head: 3, rel: case}, {surface: dónde, lexeme: dónde}, {surface: tú, lexeme: tú, n: 3}, {surface: eres, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: Eres, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: cubano, lexeme: cubano, feats: {Gender: Masc, Number: Sing}}, {surface: o, lexeme: o}, {surface: americano, lexeme: americano, feats: {Gender: Masc, Number: Sing}}]
-      reverse: |-
-        (De dónde tú eres|De dónde eres) ([tú] eres|eres tú) cubano o americano
-        (De dónde usted es|De dónde es) ([usted] es|es usted) cubano o americano
+      reverse: (De dónde tú eres|De dónde eres) ([tú] eres|eres tú) cubano o americano
   translations:
     en: Where are you from? Are you Cuban or American?
 - id: s.u29.3
@@ -123,11 +121,13 @@ sentences:
       When I was a (girl|little girl|child|kid), I always (answered|used to answer) (Grandma|Grandmother|Abuela|my grandma|my grandmother) in English.
 - id: s.u29.10
   node: es.u29.espanglish
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: '¿Cuántos idiomas tú hablas? Dos, y a veces tres: el espanglish.'
       tokens: [{surface: Cuántos, lexeme: cuánto, feats: {Gender: Masc, Number: Plur}}, {surface: idiomas, lexeme: idioma, feats: {Number: Plur}}, {surface: tú, lexeme: tú}, {surface: hablas, lexeme: hablar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: Dos, lexeme: dos}, {surface: y, lexeme: y}, {surface: a, lexeme: a, n: 7, head: 8, rel: case}, {surface: veces, lexeme: vez, feats: {Number: Plur}, n: 8}, {surface: tres, lexeme: tres}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 10, head: 11, rel: det}, {surface: espanglish, lexeme: espanglish, feats: {Number: Sing}, n: 11}]
-      reverse: (Cuántos idiomas tú hablas|Cuántos idiomas hablas [tú]|Cuántos idiomas usted habla|Cuántos idiomas habla [usted]|Cuántos idiomas ustedes hablan|Cuántos idiomas hablan [ustedes]) dos y a veces tres [el] (espanglish|spanglish)
+      reverse: (Cuántos idiomas tú hablas|Cuántos idiomas hablas [tú]) dos y a veces tres [el] (espanglish|spanglish)
   translations:
     en: 'How many languages do you speak? Two, and sometimes three: Spanglish.'
 - id: s.u29.11
@@ -263,13 +263,15 @@ sentences:
     en: (I'm|I am) looking for a bilingual (job|position) because I speak English and Spanish.
 - id: s.u29.24
   node: es.u29.la-entrevista
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Antes de la entrevista, tienes que llenar esta planilla.
       tokens: [{surface: Antes, lexeme: antes}, {surface: de, lexeme: de, n: 2, head: 4, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: entrevista, lexeme: entrevista, feats: {Number: Sing}, n: 4}, {surface: tienes, lexeme: tener-que, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: que, lexeme: tener-que}, {surface: llenar, lexeme: llenar, feats: {VerbForm: Inf}}, {surface: esta, lexeme: este, feats: {Gender: Fem, Number: Sing}, n: 8, head: 9, rel: det}, {surface: planilla, lexeme: planilla, feats: {Number: Sing}, n: 9}]
       reverse: |-
-        Antes de la entrevista ([tú] tienes|[usted] tiene|[ustedes] tienen) que llenar (esta planilla|este formulario)
-        ([Tú] tienes|[Usted] tiene|[Ustedes] tienen) que llenar (esta planilla|este formulario) antes de la entrevista
+        Antes de la entrevista [tú] tienes que llenar (esta planilla|este formulario)
+        [Tú] tienes que llenar (esta planilla|este formulario) antes de la entrevista
   translations:
     en: |-
       Before the interview, you (have to|need to|must) fill (in|out) this form.
@@ -287,6 +289,8 @@ sentences:
       The bank called me, and I returned their call in the afternoon.
 - id: s.u29.26
   node: es.u29.te-devuelvo
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Decir te llamo para atrás es espanglish; en Cuba dicen te devuelvo la llamada.

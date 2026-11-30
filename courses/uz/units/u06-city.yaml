@@ -79,19 +79,17 @@ sentences:
       I go to the (bazaar|market).
 - id: s.city.5
   node: uz.city.go
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Siz qayerga borasiz?
       tokens: [{surface: Siz, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: qayerga, lexemes: [{lexeme: qayer, surface: qayer, base: true}, {lexeme: dat, surface: ga}]}, {surface: borasiz, lexemes: [{lexeme: bormoq, surface: bor, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-2, surface: siz}]}]
-      reverse: |-
-        [Siz] qayerga (borasiz|boryapsiz|ketyapsiz)
-        [Sen] qayerga (borasan|boryapsan|ketyapsan)
+      reverse: '[Siz] qayerga (borasiz|boryapsiz|ketyapsiz)'
     uz-Cyrl/standard:
       text: Сиз қаерга борасиз?
       tokens: [{surface: Сиз, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: қаерга, lexemes: [{lexeme: qayer, surface: қаер, base: true}, {lexeme: dat, surface: га}]}, {surface: борасиз, lexemes: [{lexeme: bormoq, surface: бор, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-2, surface: сиз}]}]
-      reverse: |-
-        [Сиз] қаерга (борасиз|боряпсиз|кетяпсиз)
-        [Сен] қаерга (борасан|боряпсан|кетяпсан)
+      reverse: '[Сиз] қаерга (борасиз|боряпсиз|кетяпсиз)'
   translations:
     en: |-
       Where are you going?
@@ -145,19 +143,17 @@ sentences:
       Aziz will come home.
 - id: s.city.9
   node: uz.city.from
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Siz qayerdansiz?
       tokens: [{surface: Siz, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: qayerdansiz, lexemes: [{lexeme: qayer, surface: qayer, base: true}, {lexeme: abl, surface: dan}, {lexeme: cop-2, surface: siz}]}]
-      reverse: |-
-        [Siz] (qayerdansiz|qayerliksiz)
-        [Sen] (qayerdansan|qayerliksan)
+      reverse: '[Siz] (qayerdansiz|qayerliksiz)'
     uz-Cyrl/standard:
       text: Сиз қаердансиз?
       tokens: [{surface: Сиз, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: қаердансиз, lexemes: [{lexeme: qayer, surface: қаер, base: true}, {lexeme: abl, surface: дан}, {lexeme: cop-2, surface: сиз}]}]
-      reverse: |-
-        [Сиз] (қаердансиз|қаерликсиз)
-        [Сен] (қаердансан|қаерликсан)
+      reverse: '[Сиз] (қаердансиз|қаерликсиз)'
   translations:
     en: Where are you from?
 - id: s.city.10
@@ -188,19 +184,17 @@ sentences:
     en: I('m| am) from Uzbekistan.
 - id: s.city.12
   node: uz.city.from
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Siz Angliyadanmisiz?
       tokens: [{surface: Siz, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: Angliyadanmisiz, lexemes: [{lexeme: angliya, surface: Angliya, base: true}, {lexeme: abl, surface: dan}, {lexeme: q, surface: mi}, {lexeme: cop-2, surface: siz}]}]
-      reverse: |-
-        [Siz] (Angliyadanmisiz|angliyalikmisiz)
-        [Sen] (Angliyadanmisan|angliyalikmisan)
+      reverse: '[Siz] (Angliyadanmisiz|angliyalikmisiz)'
     uz-Cyrl/standard:
       text: Сиз Англияданмисиз?
       tokens: [{surface: Сиз, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: Англияданмисиз, lexemes: [{lexeme: angliya, surface: Англия, base: true}, {lexeme: abl, surface: дан}, {lexeme: q, surface: ми}, {lexeme: cop-2, surface: сиз}]}]
-      reverse: |-
-        [Сиз] (Англияданмисиз|англияликмисиз)
-        [Сен] (Англияданмисан|англияликмисан)
+      reverse: '[Сиз] (Англияданмисиз|англияликмисиз)'
   translations:
     en: Are you from England?
 - id: s.city.13
@@ -312,6 +306,8 @@ sentences:
       I go with my (older|elder|big) brother.
 - id: s.city.19
   node: uz.city.asking
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Kechirasiz, bozor qayerda?
@@ -368,6 +364,8 @@ sentences:
     en: The school( isn't| is not|'s not) far from our (house|home).
 - id: s.city.23
   node: uz.city.directions
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Toʻgʻri boring.
@@ -394,6 +392,8 @@ sentences:
     en: The (bazaar|market) is (on|to) the left.
 - id: s.city.25
   node: uz.city.directions
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Chapga buriling.
@@ -407,6 +407,8 @@ sentences:
     en: Turn left.
 - id: s.city.26
   node: uz.city.directions
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Oʻngga buriling.
@@ -420,6 +422,8 @@ sentences:
     en: Turn right.
 - id: s.city.27
   node: uz.city.directions
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Keyin toʻgʻri boring.

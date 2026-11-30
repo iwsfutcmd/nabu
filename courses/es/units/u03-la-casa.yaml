@@ -48,11 +48,13 @@ sentences:
     en: I live in Hialeah.
 - id: s.u03.4
   node: es.u03.mi-casa
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Tú vives en Miami?
       tokens: [{surface: Tú, lexeme: tú}, {surface: vives, lexeme: vivir, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: en, lexeme: en, n: 3, head: 4, rel: case}, {surface: Miami, lexeme: miami, n: 4}]
-      reverse: (Tú vives en Miami|Vives [tú] en Miami|Usted vive en Miami|Vive [usted] en Miami|Ustedes viven en Miami|Viven [ustedes] en Miami)
+      reverse: (Tú vives en Miami|Vives [tú] en Miami)
   translations:
     en: Do you live in Miami?
 - id: s.u03.5
@@ -108,12 +110,14 @@ sentences:
       (Mom's|Mommy's|Mother's|Mum's|Mama's) here.
 - id: s.u03.10
   node: es.u03.donde
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Dónde tú vives?
       tokens: [{surface: Dónde, lexeme: dónde}, {surface: tú, lexeme: tú}, {surface: vives, lexeme: vivir, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
       reverse: |-
-        (Dónde tú vives|Dónde vives [tú]|Dónde usted vive|Dónde vive [usted]|Dónde ustedes viven|Dónde viven [ustedes])
+        (Dónde tú vives|Dónde vives [tú])
         ¿Tú dónde vives?
   translations:
     en: Where do you live?

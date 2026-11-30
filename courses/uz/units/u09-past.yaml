@@ -84,6 +84,8 @@ sentences:
       Yesterday I went to the (bazaar|market).
 - id: s.past.5
   node: uz.past.went
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Siz kecha qayerga bordingiz?
@@ -91,16 +93,12 @@ sentences:
       reverse: |-
         [Siz] kecha qayerga bordingiz
         Kecha [siz] qayerga bordingiz
-        [Sen] kecha qayerga bording
-        Kecha [sen] qayerga bording
     uz-Cyrl/standard:
       text: Сиз кеча қаерга бордингиз?
       tokens: [{surface: Сиз, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: кеча, lexeme: kecha}, {surface: қаерга, lexemes: [{lexeme: qayer, surface: қаер, base: true}, {lexeme: dat, surface: га}]}, {surface: бордингиз, lexemes: [{lexeme: bormoq, surface: бор, base: true}, {lexeme: past, surface: ди}, {lexeme: past-2, surface: нгиз}]}]
       reverse: |-
         [Сиз] кеча қаерга бордингиз
         Кеча [сиз] қаерга бордингиз
-        [Сен] кеча қаерга бординг
-        Кеча [сен] қаерга бординг
   translations:
     en: Where did you go yesterday?
 - id: s.past.6
@@ -139,6 +137,8 @@ sentences:
       Yesterday we went to the (cinema|movies).
 - id: s.past.8
   node: uz.past.did
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Kecha nima qildingiz?
@@ -146,16 +146,12 @@ sentences:
       reverse: |-
         Kecha [siz] nima qildingiz
         [Siz] kecha nima qildingiz
-        Kecha [sen] nima qilding
-        [Sen] kecha nima qilding
     uz-Cyrl/standard:
       text: Кеча нима қилдингиз?
       tokens: [{surface: Кеча, lexeme: kecha}, {surface: нима, lexemes: [{lexeme: nima, base: true}, {lexeme: nom}]}, {surface: қилдингиз, lexemes: [{lexeme: qilmoq, surface: қил, base: true}, {lexeme: past, surface: ди}, {lexeme: past-2, surface: нгиз}]}]
       reverse: |-
         Кеча [сиз] нима қилдингиз
         [Сиз] кеча нима қилдингиз
-        Кеча [сен] нима қилдинг
-        [Сен] кеча нима қилдинг
   translations:
     en: What did you do yesterday?
 - id: s.past.9
@@ -251,19 +247,17 @@ sentences:
     en: I (called|phoned|rang) my (older|elder|big) sister.
 - id: s.past.14
   node: uz.past.understand
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Tushundingizmi?
       tokens: [{surface: Tushundingizmi, lexemes: [{lexeme: tushunmoq, surface: Tushun, base: true}, {lexeme: past, surface: di}, {lexeme: past-2, surface: ngiz}, {lexeme: q, surface: mi}]}]
-      reverse: |-
-        [Siz] tushundingizmi
-        [Sen] tushundingmi
+      reverse: '[Siz] tushundingizmi'
     uz-Cyrl/standard:
       text: Тушундингизми?
       tokens: [{surface: Тушундингизми, lexemes: [{lexeme: tushunmoq, surface: Тушун, base: true}, {lexeme: past, surface: ди}, {lexeme: past-2, surface: нгиз}, {lexeme: q, surface: ми}]}]
-      reverse: |-
-        [Сиз] тушундингизми
-        [Сен] тушундингми
+      reverse: '[Сиз] тушундингизми'
   translations:
     en: |-
       Did you understand?
@@ -283,6 +277,8 @@ sentences:
     en: Yes, I (understood|understand|got it).
 - id: s.past.16
   node: uz.past.understand
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Kechirasiz, tushunmadim.
@@ -414,19 +410,17 @@ sentences:
     en: Bobur (left|has left|went away|has gone).
 - id: s.past.24
   node: uz.past.when
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Qachon keldingiz?
       tokens: [{surface: Qachon, lexeme: qachon}, {surface: keldingiz, lexemes: [{lexeme: kelmoq, surface: kel, base: true}, {lexeme: past, surface: di}, {lexeme: past-2, surface: ngiz}]}]
-      reverse: |-
-        [Siz] qachon keldingiz
-        [Sen] qachon kelding
+      reverse: '[Siz] qachon keldingiz'
     uz-Cyrl/standard:
       text: Қачон келдингиз?
       tokens: [{surface: Қачон, lexeme: qachon}, {surface: келдингиз, lexemes: [{lexeme: kelmoq, surface: кел, base: true}, {lexeme: past, surface: ди}, {lexeme: past-2, surface: нгиз}]}]
-      reverse: |-
-        [Сиз] қачон келдингиз
-        [Сен] қачон келдинг
+      reverse: '[Сиз] қачон келдингиз'
   translations:
     en: When did you (come|arrive|get here)?
 - id: s.past.25
@@ -469,19 +463,17 @@ sentences:
       Last year we went to Samarkand.
 - id: s.past.27
   node: uz.past.when
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Qachon qaytdingiz?
       tokens: [{surface: Qachon, lexeme: qachon}, {surface: qaytdingiz, lexemes: [{lexeme: qaytmoq, surface: qayt, base: true}, {lexeme: past, surface: di}, {lexeme: past-2, surface: ngiz}]}]
-      reverse: |-
-        [Siz] qachon qaytdingiz
-        [Sen] qachon qaytding
+      reverse: '[Siz] qachon qaytdingiz'
     uz-Cyrl/standard:
       text: Қачон қайтдингиз?
       tokens: [{surface: Қачон, lexeme: qachon}, {surface: қайтдингиз, lexemes: [{lexeme: qaytmoq, surface: қайт, base: true}, {lexeme: past, surface: ди}, {lexeme: past-2, surface: нгиз}]}]
-      reverse: |-
-        [Сиз] қачон қайтдингиз
-        [Сен] қачон қайтдинг
+      reverse: '[Сиз] қачон қайтдингиз'
   translations:
     en: When did you (come back|get back|return)?
 - id: s.past.28
@@ -505,6 +497,8 @@ sentences:
       Yesterday we went to the park.
 - id: s.past.29
   node: uz.past.was
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Kecha qayerda edingiz?
@@ -512,16 +506,12 @@ sentences:
       reverse: |-
         Kecha [siz] qayerda edingiz
         [Siz] kecha qayerda edingiz
-        Kecha [sen] qayerda eding
-        [Sen] kecha qayerda eding
     uz-Cyrl/standard:
       text: Кеча қаерда эдингиз?
       tokens: [{surface: Кеча, lexeme: kecha}, {surface: қаерда, lexemes: [{lexeme: qayer, surface: қаер, base: true}, {lexeme: loc, surface: да}]}, {surface: эдингиз, lexemes: [{lexeme: edi, surface: э, base: true}, {lexeme: past, surface: ди}, {lexeme: past-2, surface: нгиз}]}]
       reverse: |-
         Кеча [сиз] қаерда эдингиз
         [Сиз] кеча қаерда эдингиз
-        Кеча [сен] қаерда эдинг
-        [Сен] кеча қаерда эдинг
   translations:
     en: |-
       Where were you yesterday?

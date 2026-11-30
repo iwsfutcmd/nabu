@@ -109,6 +109,8 @@ sentences:
     en: It('s| is) (eight|8) [o'clock].
 - id: s.day.6
   node: uz.day.morning
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Ertalab nima qilasiz?
@@ -116,16 +118,12 @@ sentences:
       reverse: |-
         [Siz] ertalab nima qilasiz
         Ertalab [siz] nima qilasiz
-        [Sen] ertalab nima qilasan
-        Ertalab [sen] nima qilasan
     uz-Cyrl/standard:
       text: Эрталаб нима қиласиз?
       tokens: [{surface: Эрталаб, lexeme: ertalab}, {surface: нима, lexemes: [{lexeme: nima, base: true}, {lexeme: nom}]}, {surface: қиласиз, lexemes: [{lexeme: qilmoq, surface: қил, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-2, surface: сиз}]}]
       reverse: |-
         [Сиз] эрталаб нима қиласиз
         Эрталаб [сиз] нима қиласиз
-        [Сен] эрталаб нима қиласан
-        Эрталаб [сен] нима қиласан
   translations:
     en: What do you do in the morning?
 - id: s.day.7
@@ -160,19 +158,17 @@ sentences:
       I('ll| will) work.
 - id: s.day.9
   node: uz.day.work
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Siz qayerda ishlaysiz?
       tokens: [{surface: Siz, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: qayerda, lexemes: [{lexeme: qayer, surface: qayer, base: true}, {lexeme: loc, surface: da}]}, {surface: ishlaysiz, lexemes: [{lexeme: ishlamoq, surface: ishla, base: true}, {lexeme: pres, surface: y}, {lexeme: cop-2, surface: siz}]}]
-      reverse: |-
-        [Siz] qayerda ishlaysiz
-        [Sen] qayerda ishlaysan
+      reverse: '[Siz] qayerda ishlaysiz'
     uz-Cyrl/standard:
       text: Сиз қаерда ишлайсиз?
       tokens: [{surface: Сиз, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: қаерда, lexemes: [{lexeme: qayer, surface: қаер, base: true}, {lexeme: loc, surface: да}]}, {surface: ишлайсиз, lexemes: [{lexeme: ishlamoq, surface: ишла, base: true}, {lexeme: pres, surface: й}, {lexeme: cop-2, surface: сиз}]}]
-      reverse: |-
-        [Сиз] қаерда ишлайсиз
-        [Сен] қаерда ишлайсан
+      reverse: '[Сиз] қаерда ишлайсиз'
   translations:
     en: Where do you work?
 - id: s.day.10
@@ -540,19 +536,17 @@ sentences:
       [Right] now I('m| am) (at home|home).
 - id: s.day.30
   node: uz.day.now
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Nima qilyapsiz?
       tokens: [{surface: Nima, lexemes: [{lexeme: nima, base: true}, {lexeme: nom}]}, {surface: qilyapsiz, lexemes: [{lexeme: qilmoq, surface: qil, base: true}, {lexeme: prog, surface: yap}, {lexeme: cop-2, surface: siz}]}]
-      reverse: |-
-        [Siz] nima (qilyapsiz|qilayapsiz)
-        [Sen] nima (qilyapsan|qilayapsan)
+      reverse: '[Siz] nima (qilyapsiz|qilayapsiz)'
     uz-Cyrl/standard:
       text: Нима қиляпсиз?
       tokens: [{surface: Нима, lexemes: [{lexeme: nima, base: true}, {lexeme: nom}]}, {surface: қиляпсиз, lexemes: [{lexeme: qilmoq, surface: қил, base: true}, {lexeme: prog, surface: яп}, {lexeme: cop-2, surface: сиз}]}]
-      reverse: |-
-        [Сиз] нима (қиляпсиз|қилаяпсиз)
-        [Сен] нима (қиляпсан|қилаяпсан)
+      reverse: '[Сиз] нима (қиляпсиз|қилаяпсиз)'
   translations:
     en: What are you doing?
 - id: s.day.31

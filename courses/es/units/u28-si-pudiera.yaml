@@ -158,14 +158,14 @@ sentences:
     en: (I'm|I am) old, but if I could, (I'd|I would) (go back|return) to Matanzas.
 - id: s.u28.12
   node: es.u28.si-pudiera
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Qué tú harías si te ganaras la lotería?
       tokens: [{surface: Qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: harías, lexeme: hacer, feats: {Mood: Cnd, Number: Sing, Person: '2', VerbForm: Fin}}, {surface: si, lexeme: si}, {surface: te, lexeme: te}, {surface: ganaras, lexeme: ganar, feats: {Mood: Sub, Number: Sing, Person: '2', Tense: Imp, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 7, head: 8, rel: det}, {surface: lotería, lexeme: lotería, feats: {Number: Sing}, n: 8}]
       reverse: |-
         (Qué tú harías|Qué harías [tú]) si (te ganaras|te ganases|ganaras|ganases|te sacaras) la lotería
-        (Qué usted haría|Qué haría [usted]) si (se ganara|se ganase|ganara|ganase|se sacara) la lotería
-        (Qué ustedes harían|Qué harían [ustedes]) si (se ganaran|se ganasen|ganaran|ganasen|se sacaran) la lotería
         Si te ganaras la lotería, ¿qué tú harías?
         ¿Qué tú harías si te sacases la lotería?
   translations:
@@ -333,7 +333,7 @@ sentences:
 - id: s.u28.26
   node: es.u28.traer-a-marisol
   tags:
-  - {persons: {speaker: f, addressee: f}}
+  - {persons: {speaker: f, addressee: f, address: familiar}}
   forms:
     es-Latn/standard:
       text: Estoy muy orgullosa de ti, mi'ja.
@@ -344,7 +344,7 @@ sentences:
 - id: s.u28.27
   node: es.u28.el-futuro
   tags:
-  - {persons: {addressee: m}}
+  - {persons: {addressee: m, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Qué tú piensas hacer en el futuro, primo?
@@ -417,7 +417,7 @@ sentences:
 - id: s.u28.33
   node: es.u28.el-futuro
   tags:
-  - {persons: {addressee: m}}
+  - {persons: {addressee: m, address: familiar}}
   forms:
     es-Latn/standard:
       text: Si yo fuera tú, primo, estudiaría inglés.

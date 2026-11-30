@@ -158,13 +158,13 @@ sentences:
       (I'm|I am) very (well|good).
 - id: s.u01.13
   node: es.u01.que-bola
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Bien, ¿y tú?
       tokens: [{surface: Bien, lexeme: bien}, {surface: y, lexeme: y}, {surface: tú, lexeme: tú}]
-      reverse: |-
-        Bien [y] (tú|usted)
-        Bien, ¿y ustedes?
+      reverse: Bien [y] tú
   translations:
     en: |-
       Fine, and you?
@@ -172,13 +172,13 @@ sentences:
       (Fine|Good|Well|I'm fine|I'm good|I'm well), how about you?
 - id: s.u01.14
   node: es.u01.que-bola
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Muy bien, gracias. ¿Y tú?
       tokens: [{surface: Muy, lexeme: muy}, {surface: bien, lexeme: bien}, {surface: gracias, lexeme: gracias}, {surface: Y, lexeme: y}, {surface: tú, lexeme: tú}]
-      reverse: |-
-        Muy bien [muchas] gracias [y] (tú|usted)
-        Muy bien, gracias. ¿Y ustedes?
+      reverse: Muy bien [muchas] gracias [y] tú
   translations:
     en: (Very well|Very good|Really good), (thank you|thanks). (And you|How about you)?
 - id: s.u01.15
@@ -198,17 +198,15 @@ sentences:
       I'm all right.
 - id: s.u01.16
   node: es.u01.como-estas
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Cómo estás?
       tokens: [{surface: Cómo, lexeme: cómo}, {surface: estás, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
       reverse: |-
-        (Cómo estás [tú]|Cómo tú estás|Cómo está [usted]|Cómo usted está|Qué tal)
-        ¿Cómo están ustedes?
-        ¿Cómo están?
-        ¿Cómo ustedes están?
+        (Cómo estás [tú]|Cómo tú estás|Qué tal)
         ¿Tú cómo estás?
-        ¿Usted cómo está?
   translations:
     en: |-
       How are you?
@@ -228,6 +226,7 @@ sentences:
 - id: s.u01.18
   node: es.u01.como-estas
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   forms:
     es-Latn/standard:
@@ -243,6 +242,7 @@ sentences:
 - id: s.u01.19
   node: es.u01.como-estas
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   forms:
     es-Latn/standard:
@@ -253,14 +253,13 @@ sentences:
     en: (Very well|Very good|Really good|Really well), (and you|how about you)?
 - id: s.u01.20
   node: es.u01.como-estas
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Tú estás bien?
       tokens: [{surface: Tú, lexeme: tú}, {surface: estás, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: bien, lexeme: bien}]
-      reverse: |-
-        (Tú estás bien|Estás [tú] bien|Usted está bien|Está [usted] bien)
-        ¿Ustedes están bien?
-        ¿Están bien?
+      reverse: (Tú estás bien|Estás [tú] bien)
   translations:
     en: |-
       Are you okay?
@@ -300,11 +299,13 @@ sentences:
       I come from Miami.
 - id: s.u01.24
   node: es.u01.soy
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Tú eres de Cuba?
       tokens: [{surface: Tú, lexeme: tú}, {surface: eres, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: de, lexeme: de, n: 3, head: 4, rel: case}, {surface: Cuba, lexeme: cuba, n: 4}]
-      reverse: (Tú eres de Cuba|Eres [tú] de Cuba|Usted es de Cuba|Es [usted] de Cuba|Ustedes son de Cuba|Son [ustedes] de Cuba)
+      reverse: (Tú eres de Cuba|Eres [tú] de Cuba)
   translations:
     en: |-
       Are you from Cuba?
@@ -350,7 +351,7 @@ sentences:
 - id: s.u01.27
   node: es.u01.soy
   tags:
-  - {persons: {addressee: f}}
+  - {persons: {addressee: f, address: polite}}
   - {register: formal}
   forms:
     es-Latn/standard:
@@ -376,15 +377,15 @@ sentences:
       I am called Daniel.
 - id: s.u01.29
   node: es.u01.me-llamo
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Cómo te llamas?
       tokens: [{surface: Cómo, lexeme: cómo}, {surface: te, lexeme: te}, {surface: llamas, lexeme: llamarse, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
       reverse: |-
-        (Cómo te llamas [tú]|Cómo tú te llamas|Cómo se llama [usted]|Cómo usted se llama|Cuál es tu nombre)
-        ¿Cuál es su nombre?
+        (Cómo te llamas [tú]|Cómo tú te llamas|Cuál es tu nombre)
         ¿Tú cómo te llamas?
-        ¿Usted cómo se llama?
   translations:
     en: |-
       What's your name?
@@ -408,6 +409,7 @@ sentences:
 - id: s.u01.31
   node: es.u01.me-llamo
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   forms:
     es-Latn/standard:
@@ -519,7 +521,7 @@ sentences:
 - id: s.u01.39
   node: es.u01.mi-abuela
   tags:
-  - {persons: {speaker: m, addressee: f}}
+  - {persons: {speaker: m, addressee: f, address: polite}}
   - {register: formal}
   forms:
     es-Latn/standard:
@@ -537,7 +539,7 @@ sentences:
 - id: s.u01.44
   node: es.u01.mi-abuela
   tags:
-  - {persons: {speaker: f, addressee: f}}
+  - {persons: {speaker: f, addressee: f, address: polite}}
   - {register: formal}
   forms:
     es-Latn/standard:

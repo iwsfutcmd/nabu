@@ -268,36 +268,32 @@ sentences:
     en: I('m| am) a student.
 - id: s.17
   node: uz.i-am
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Talabasiz.
       tokens: [{surface: Talabasiz, lexemes: [{lexeme: talaba, surface: Talaba, base: true}, {lexeme: nom}, {lexeme: cop-2, surface: siz}]}]
-      reverse: |-
-        [Siz] talabasiz
-        [Sen] talabasan
+      reverse: '[Siz] talabasiz'
     uz-Cyrl/standard:
       text: Талабасиз.
       tokens: [{surface: Талабасиз, lexemes: [{lexeme: talaba, surface: Талаба, base: true}, {lexeme: nom}, {lexeme: cop-2, surface: сиз}]}]
-      reverse: |-
-        [Сиз] талабасиз
-        [Сен] талабасан
+      reverse: '[Сиз] талабасиз'
   translations:
     en: You('re| are) a student.
 - id: s.18
   node: uz.i-am
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Siz talabasiz.
       tokens: [{surface: Siz, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: talabasiz, lexemes: [{lexeme: talaba, surface: talaba, base: true}, {lexeme: nom}, {lexeme: cop-2, surface: siz}]}]
-      reverse: |-
-        [Siz] talabasiz
-        [Sen] talabasan
+      reverse: '[Siz] talabasiz'
     uz-Cyrl/standard:
       text: Сиз талабасиз.
       tokens: [{surface: Сиз, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: талабасиз, lexemes: [{lexeme: talaba, surface: талаба, base: true}, {lexeme: nom}, {lexeme: cop-2, surface: сиз}]}]
-      reverse: |-
-        [Сиз] талабасиз
-        [Сен] талабасан
+      reverse: '[Сиз] талабасиз'
   translations:
     en: You('re| are) a student.
 - id: s.19
@@ -393,6 +389,8 @@ sentences:
     en: My name('s| is) Aziz.
 - id: s.26
   node: uz.my
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Ismingiz nima?
@@ -400,14 +398,12 @@ sentences:
       reverse: |-
         Ismingiz nima
         Sizning ismingiz nima
-        [Sening] isming nima
     uz-Cyrl/standard:
       text: Исмингиз нима?
       tokens: [{surface: Исмингиз, lexemes: [{lexeme: ism, surface: Исм, base: true}, {lexeme: poss-2, surface: ингиз}, {lexeme: nom}]}, {surface: нима, lexemes: [{lexeme: nima, base: true}, {lexeme: nom}]}]
       reverse: |-
         Исмингиз нима
         Сизнинг исмингиз нима
-        [Сенинг] исминг нима
   translations:
     en: What('s| is) your name?
 stories:

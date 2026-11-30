@@ -214,19 +214,17 @@ sentences:
     en: Spring is a (beautiful|lovely|nice|pretty) season.
 - id: s.travel.12
   node: uz.weather.seasons
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Sizga qaysi fasl yoqadi?
       tokens: [{surface: Sizga, lexemes: [{lexeme: siz, surface: Siz, base: true}, {lexeme: dat, surface: ga}]}, {surface: qaysi, lexeme: qaysi}, {surface: fasl, lexemes: [{lexeme: fasl, base: true}, {lexeme: nom}]}, {surface: yoqadi, lexemes: [{lexeme: yoqmoq, surface: yoq, base: true}, {lexeme: pres, surface: a}, {lexeme: pres-3sg, surface: di}]}]
-      reverse: |-
-        Sizga qaysi fasl yoqadi
-        Senga qaysi fasl yoqadi
+      reverse: Sizga qaysi fasl yoqadi
     uz-Cyrl/standard:
       text: Сизга қайси фасл ёқади?
       tokens: [{surface: Сизга, lexemes: [{lexeme: siz, surface: Сиз, base: true}, {lexeme: dat, surface: га}]}, {surface: қайси, lexeme: qaysi}, {surface: фасл, lexemes: [{lexeme: fasl, base: true}, {lexeme: nom}]}, {surface: ёқади, lexemes: [{lexeme: yoqmoq, surface: ёқ, base: true}, {lexeme: pres, surface: а}, {lexeme: pres-3sg, surface: ди}]}]
-      reverse: |-
-        Сизга қайси фасл ёқади
-        Сенга қайси фасл ёқади
+      reverse: Сизга қайси фасл ёқади
   translations:
     en: (Which|What) season do you like?
 - id: s.travel.13
@@ -349,27 +347,25 @@ sentences:
       We('ll| will) take the train.
 - id: s.travel.20
   node: uz.travel.tickets
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Biletingiz bormi?
       tokens: [{surface: Biletingiz, lexemes: [{lexeme: bilet, surface: Bilet, base: true}, {lexeme: poss-2, surface: ingiz}, {lexeme: nom}]}, {surface: bormi, lexemes: [{lexeme: bor, surface: bor, base: true}, {lexeme: q, surface: mi}]}]
       reverse: |-
         [Sizning] biletingiz bormi
-        [Sening] bileting bormi
-        (Sizda|Senda) bilet bormi
+        Sizda bilet bormi
         Chiptangiz bormi
         Sizda chipta bormi
-        Chiptang bormi
     uz-Cyrl/standard:
       text: Билетингиз борми?
       tokens: [{surface: Билетингиз, lexemes: [{lexeme: bilet, surface: Билет, base: true}, {lexeme: poss-2, surface: ингиз}, {lexeme: nom}]}, {surface: борми, lexemes: [{lexeme: bor, surface: бор, base: true}, {lexeme: q, surface: ми}]}]
       reverse: |-
         [Сизнинг] билетингиз борми
-        [Сенинг] билетинг борми
-        (Сизда|Сенда) билет борми
+        Сизда билет борми
         Чиптангиз борми
         Сизда чипта борми
-        Чиптанг борми
   translations:
     en: |-
       Do you have a ticket?
@@ -377,6 +373,8 @@ sentences:
       Do you have your ticket?
 - id: s.travel.21
   node: uz.travel.tickets
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Ikkita bilet bering.

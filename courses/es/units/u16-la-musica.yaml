@@ -176,14 +176,13 @@ sentences:
       Grandma's from Matanzas, and so is danzón
 - id: s.u16.14
   node: es.u16.me-fascina
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Te molesta la música de Lili?
       tokens: [{surface: Te, lexeme: te}, {surface: molesta, lexeme: molestar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: música, lexeme: música, feats: {Number: Sing}, n: 4}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: Lili, lexeme: lili, n: 6}]
-      reverse: |-
-        [A ti] te molesta la música de Lili
-        [A usted] le molesta la música de Lili
-        [A ustedes] les molesta la música de Lili
+      reverse: '[A ti] te molesta la música de Lili'
   translations:
     en: |-
       Does Lili's music bother you?
@@ -256,11 +255,13 @@ sentences:
     en: (Grandpa|Grandfather|Granddad) plays (the maracas|maracas) and (Grandma|Grandmother|Granny) sings.
 - id: s.u16.20
   node: es.u16.el-bongo
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Tú quieres tocar la clave con nosotros?
       tokens: [{surface: Tú, lexeme: tú}, {surface: quieres, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: tocar, lexeme: tocar, feats: {VerbForm: Inf}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: clave, lexeme: clave, feats: {Number: Sing}, n: 5}, {surface: con, lexeme: con, n: 6, head: 7, rel: case}, {surface: nosotros, lexeme: nosotros, feats: {Number: Plur}, n: 7}]
-      reverse: (Tú quieres|Quieres [tú]|Usted quiere|Quiere [usted]|Ustedes quieren|Quieren [ustedes]) tocar (la clave|las claves) con (nosotros|nosotras)
+      reverse: (Tú quieres|Quieres [tú]) tocar (la clave|las claves) con (nosotros|nosotras)
   translations:
     en: |-
       Do you want to play (the claves|claves|the clave) with us?

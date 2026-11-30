@@ -224,14 +224,13 @@ sentences:
       Dad is going to buy the wine and the beer.
 - id: s.u20.18
   node: es.u20.la-mesa
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Tú vendrás con Yasiel?
       tokens: [{surface: Tú, lexeme: tú}, {surface: vendrás, lexeme: venir, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Fut, VerbForm: Fin}}, {surface: con, lexeme: con, n: 3, head: 4, rel: case}, {surface: Yasiel, lexeme: yasiel, n: 4}]
-      reverse: |-
-        (Tú vendrás|Vendrás [tú]|Tú vas a venir|Vas [tú] a venir|Usted vendrá|Vendrá [usted]|Ustedes vendrán|Vendrán [ustedes]) con Yasiel
-        ¿Usted va a venir con Yasiel?
-        ¿Ustedes van a venir con Yasiel?
+      reverse: (Tú vendrás|Vendrás [tú]|Tú vas a venir|Vas [tú] a venir) con Yasiel
   translations:
     en: |-
       Will you come with Yasiel?
@@ -361,15 +360,14 @@ sentences:
       On Three Kings Day, Grandma is going to have presents for everyone.
 - id: s.u20.28
   node: es.u20.los-reyes
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Qué regalo le comprarás a Lili?
       tokens: [{surface: Qué, lexeme: qué}, {surface: regalo, lexeme: regalo, feats: {Number: Sing}}, {surface: le, lexeme: le}, {surface: comprarás, lexeme: comprar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Fut, VerbForm: Fin}}, {surface: a, lexeme: a, n: 5, head: 6, rel: case}, {surface: Lili, lexeme: lili, n: 6}]
       reverse: |-
-        Qué regalo (le comprarás [tú]|tú le comprarás|le vas a comprar|tú le vas a comprar|le comprará [usted]|usted le comprará) a Lili
-        ¿Qué regalo le comprarán a Lili?
-        ¿Qué regalo le van a comprar a Lili?
-        ¿Qué regalo usted le va a comprar a Lili?
+        Qué regalo (le comprarás [tú]|tú le comprarás|le vas a comprar|tú le vas a comprar) a Lili
         ¿Qué regalo vas a comprarle a Lili?
   translations:
     en: |-

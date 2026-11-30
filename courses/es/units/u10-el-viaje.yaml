@@ -30,11 +30,13 @@ sentences:
       I go to Cuba.
 - id: s.u10.2
   node: es.u10.vamos
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Tú vas a Cuba?
       tokens: [{surface: Tú, lexeme: tú}, {surface: vas, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 3, head: 4, rel: case}, {surface: Cuba, lexeme: cuba, n: 4}]
-      reverse: (Tú vas|Vas [tú]|Usted va|Va [usted]|Ustedes van|Van [ustedes]) (a|para|pa') Cuba
+      reverse: (Tú vas|Vas [tú]) (a|para|pa') Cuba
   translations:
     en: |-
       Are you going to Cuba?
@@ -136,12 +138,12 @@ sentences:
 - id: s.u10.11
   node: es.u10.vamos-a-viajar
   tags:
-  - {persons: {speaker: m}}
+  - {persons: {speaker: m, addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Tú vienes con nosotros?
       tokens: [{surface: Tú, lexeme: tú}, {surface: vienes, lexeme: venir, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: con, lexeme: con, n: 3, head: 4, rel: case}, {surface: nosotros, lexeme: nosotros, feats: {Number: Plur}, n: 4}]
-      reverse: (Tú vienes|Vienes [tú]|Usted viene|Viene [usted]|Ustedes vienen|Vienen [ustedes]) con nosotros
+      reverse: (Tú vienes|Vienes [tú]) con nosotros
   translations:
     en: |-
       Are you coming with us?
@@ -216,11 +218,13 @@ sentences:
       (Dad|Daddy) goes to the airport with us.
 - id: s.u10.17
   node: es.u10.el-aeropuerto
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Tú tienes el pasaporte?
       tokens: [{surface: Tú, lexeme: tú}, {surface: tienes, lexeme: tener, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: pasaporte, lexeme: pasaporte, feats: {Number: Sing}, n: 4}]
-      reverse: (Tú tienes|Tienes [tú]|Usted tiene|Tiene [usted]|Ustedes tienen|Tienen [ustedes]) el pasaporte
+      reverse: (Tú tienes|Tienes [tú]) el pasaporte
   translations:
     en: |-
       Do you have the passport?
@@ -228,12 +232,14 @@ sentences:
       You have the passport?
 - id: s.u10.18
   node: es.u10.el-aeropuerto
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Dónde está tu pasaporte?
       tokens: [{surface: Dónde, lexeme: dónde}, {surface: está, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: tu, lexeme: tu, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: pasaporte, lexeme: pasaporte, feats: {Number: Sing}, n: 4}]
       reverse: |-
-        Dónde está (tu|su) pasaporte
+        Dónde está tu pasaporte
         ¿Tu pasaporte dónde está?
   translations:
     en: |-
@@ -263,11 +269,13 @@ sentences:
       (I'd|I would) like to go to the beach.
 - id: s.u10.21
   node: es.u10.quiero-ir
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Tú quieres ir a Varadero?
       tokens: [{surface: Tú, lexeme: tú}, {surface: quieres, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: ir, lexeme: ir, feats: {VerbForm: Inf}}, {surface: a, lexeme: a, n: 4, head: 5, rel: case}, {surface: Varadero, lexeme: varadero, n: 5}]
-      reverse: (Tú quieres|Quieres [tú]|Usted quiere|Quiere [usted]|Ustedes quieren|Quieren [ustedes]) ir a Varadero
+      reverse: (Tú quieres|Quieres [tú]) ir a Varadero
   translations:
     en: |-
       Do you want to go to Varadero?
@@ -441,13 +449,15 @@ sentences:
       Yunior's my cousin.
 - id: s.u10.35
   node: es.u10.para-marisol
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Qué tú vas a llevar para Yunior?
       tokens: [{surface: Qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: vas, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a}, {surface: llevar, lexeme: llevar, feats: {VerbForm: Inf}}, {surface: para, lexeme: para, n: 6, head: 7, rel: case}, {surface: Yunior, lexeme: yunior, n: 7}]
       reverse: |-
-        (Qué tú vas|Qué vas [tú]|Qué usted va|Qué va [usted]|Qué ustedes van|Qué van [ustedes]) a llevar (para|pa') Yunior
-        (Qué tú le vas|Qué le vas [tú]|Qué usted le va|Qué le va [usted]|Qué ustedes le van|Qué le van [ustedes]) a llevar a Yunior
+        (Qué tú vas|Qué vas [tú]) a llevar (para|pa') Yunior
+        (Qué tú le vas|Qué le vas [tú]) a llevar a Yunior
         ¿Tú qué vas a llevar para Yunior?
         ¿Qué tú vas a llevarle a Yunior?
   translations:

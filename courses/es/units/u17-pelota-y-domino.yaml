@@ -27,11 +27,13 @@ sentences:
     en: (I've|I have) played (dominoes|domino) with (Grandpa|Abuelo|Grandfather|my grandpa|my grandfather) Pepe.
 - id: s.u17.2
   node: es.u17.he-jugado
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Tú has jugado dominó en la Calle Ocho?
       tokens: [{surface: Tú, lexeme: tú}, {surface: has, lexeme: haber, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: jugado, lexeme: jugar, feats: {Tense: Past, VerbForm: Part}}, {surface: dominó, lexeme: dominó, feats: {Number: Sing}}, {surface: en, lexeme: en, n: 5, head: 7, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 6, head: 7, rel: det}, {surface: Calle, lexeme: calle-ocho, n: 7}, {surface: Ocho, lexeme: calle-ocho}]
-      reverse: (Tú has jugado|Has jugado [tú]|Usted ha jugado|Ha jugado [usted]|Ustedes han jugado|Han jugado [ustedes]) [al] dominó en [la] Calle Ocho
+      reverse: (Tú has jugado|Has jugado [tú]) [al] dominó en [la] Calle Ocho
   translations:
     en: |-
       Have you played (dominoes|domino) (on|in) Calle Ocho?
@@ -85,6 +87,8 @@ sentences:
       Today (I've|I have) been (very|really) lucky.
 - id: s.u17.7
   node: es.u17.ya-todavia
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Mi vida, ¿tú ya has comido?
@@ -159,22 +163,26 @@ sentences:
     en: (I've|I have) never (been|gone) to Cuba.
 - id: s.u17.13
   node: es.u17.has-visto
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Qué tú has hecho hoy?
       tokens: [{surface: Qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: has, lexeme: haber, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: hecho, lexeme: hacer, feats: {Tense: Past, VerbForm: Part}}, {surface: hoy, lexeme: hoy}]
       reverse: |-
-        (Qué tú has hecho|Qué has hecho [tú]|Qué usted ha hecho|Qué ha hecho [usted]|Qué ustedes han hecho|Qué han hecho [ustedes]) hoy
-        (Qué tú hiciste|Qué hiciste [tú]|Qué usted hizo|Qué hizo [usted]|Qué ustedes hicieron|Qué hicieron [ustedes]) hoy
+        (Qué tú has hecho|Qué has hecho [tú]) hoy
+        (Qué tú hiciste|Qué hiciste [tú]) hoy
   translations:
     en: What (have you done|did you do|have you been doing|have you been up to) today?
 - id: s.u17.14
   node: es.u17.has-visto
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Tú has visto a abuelo jugar dominó?
       tokens: [{surface: Tú, lexeme: tú}, {surface: has, lexeme: haber, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: visto, lexeme: ver, feats: {Tense: Past, VerbForm: Part}}, {surface: a, lexeme: a, n: 4, head: 5, rel: case}, {surface: abuelo, lexeme: abuelo, feats: {Number: Sing}, n: 5}, {surface: jugar, lexeme: jugar, feats: {VerbForm: Inf}}, {surface: dominó, lexeme: dominó, feats: {Number: Sing}}]
-      reverse: (Tú has visto|Has visto [tú]|Usted ha visto|Ha visto [usted]|Ustedes han visto|Han visto [ustedes]) (a abuelo|a mi abuelo|al abuelo) jugar [al] dominó
+      reverse: (Tú has visto|Has visto [tú]) (a abuelo|a mi abuelo|al abuelo) jugar [al] dominó
   translations:
     en: |-
       Have you (seen|watched) (Grandpa|Abuelo|Grandfather|my grandpa|my grandfather) play (dominoes|domino)?
@@ -182,28 +190,34 @@ sentences:
       Have you seen Grandpa playing dominoes?
 - id: s.u17.15
   node: es.u17.has-visto
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Qué te ha dicho abuelo?
       tokens: [{surface: Qué, lexeme: qué}, {surface: te, lexeme: te}, {surface: ha, lexeme: haber, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: dicho, lexeme: decir, feats: {Tense: Past, VerbForm: Part}}, {surface: abuelo, lexeme: abuelo, feats: {Number: Sing}}]
       reverse: |-
-        Qué (te|le|les) (ha dicho|dijo) (abuelo|mi abuelo|el abuelo)
-        Qué (abuelo|mi abuelo|el abuelo) (te|le|les) (ha dicho|dijo)
+        Qué te (ha dicho|dijo) (abuelo|mi abuelo|el abuelo)
+        Qué (abuelo|mi abuelo|el abuelo) te (ha dicho|dijo)
   translations:
     en: |-
       What has (Grandpa|Abuelo|Grandfather) (told|said to) you?
       What did (Grandpa|Abuelo|Grandfather) (tell|say to) you?
 - id: s.u17.16
   node: es.u17.has-visto
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Abuelo me ha dicho que tú juegas muy bien.
       tokens: [{surface: Abuelo, lexeme: abuelo, feats: {Number: Sing}}, {surface: me, lexeme: me}, {surface: ha, lexeme: haber, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: dicho, lexeme: decir, feats: {Tense: Past, VerbForm: Part}}, {surface: que, lexeme: que}, {surface: tú, lexeme: tú}, {surface: juegas, lexeme: jugar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: muy, lexeme: muy}, {surface: bien, lexeme: bien}]
-      reverse: (Abuelo|Mi abuelo|El abuelo) me (ha dicho|dijo) que (tú juegas|juegas [tú]|usted juega|juega [usted]|ustedes juegan|juegan [ustedes]) muy bien
+      reverse: (Abuelo|Mi abuelo|El abuelo) me (ha dicho|dijo) que (tú juegas|juegas [tú]) muy bien
   translations:
     en: (Grandpa|Abuelo|Grandfather|My grandpa|My grandfather) (has told|told) me [that] you play (very|really) well.
 - id: s.u17.17
   node: es.u17.has-visto
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Ya te he dicho que no, Lili.
@@ -238,11 +252,13 @@ sentences:
     en: Yunior has never (been|come) to Miami.
 - id: s.u17.20
   node: es.u17.la-pelota
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Tú has visto un juego de pelota en el estadio?
       tokens: [{surface: Tú, lexeme: tú}, {surface: has, lexeme: haber, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: visto, lexeme: ver, feats: {Tense: Past, VerbForm: Part}}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 4, head: 5, rel: det}, {surface: juego, lexeme: juego, feats: {Number: Sing}, n: 5}, {surface: de, lexeme: de, n: 6, head: 7, rel: case}, {surface: pelota, lexeme: pelota, feats: {Number: Sing}, n: 7}, {surface: en, lexeme: en, n: 8, head: 10, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 9, head: 10, rel: det}, {surface: estadio, lexeme: estadio, feats: {Number: Sing}, n: 10}]
-      reverse: (Tú has visto|Has visto [tú]|Usted ha visto|Ha visto [usted]|Ustedes han visto|Han visto [ustedes]) un juego de (pelota|béisbol) en el estadio
+      reverse: (Tú has visto|Has visto [tú]) un juego de (pelota|béisbol) en el estadio
   translations:
     en: |-
       Have you (seen|watched) a (baseball|ball) game at the (stadium|ballpark)?
@@ -343,6 +359,8 @@ sentences:
       Today Yasiel is my partner, and we'll win.
 - id: s.u17.29
   node: es.u17.el-domino
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Abuelo, ¿tú tienes el doble nueve?

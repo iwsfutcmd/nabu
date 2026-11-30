@@ -121,6 +121,8 @@ sentences:
       The apples here are cheap.
 - id: s.bazaar.7
   node: uz.bazaar.price
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Arzonroq qiling!
@@ -193,6 +195,8 @@ sentences:
     en: Is the melon sweet?
 - id: s.bazaar.11
   node: uz.bazaar.fruit
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Ikkita tarvuz bering.
@@ -243,19 +247,17 @@ sentences:
     en: I need [some] bread.
 - id: s.bazaar.14
   node: uz.bazaar.need
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Sizga nima kerak?
       tokens: [{surface: Sizga, lexemes: [{lexeme: siz, surface: Siz, base: true}, {lexeme: dat, surface: ga}]}, {surface: nima, lexemes: [{lexeme: nima, base: true}, {lexeme: nom}]}, {surface: kerak, lexeme: kerak}]
-      reverse: |-
-        Sizga nima kerak
-        Senga nima kerak
+      reverse: Sizga nima kerak
     uz-Cyrl/standard:
       text: Сизга нима керак?
       tokens: [{surface: Сизга, lexemes: [{lexeme: siz, surface: Сиз, base: true}, {lexeme: dat, surface: га}]}, {surface: нима, lexemes: [{lexeme: nima, base: true}, {lexeme: nom}]}, {surface: керак, lexeme: kerak}]
-      reverse: |-
-        Сизга нима керак
-        Сенга нима керак
+      reverse: Сизга нима керак
   translations:
     en: What do you need?
 - id: s.bazaar.15
@@ -334,19 +336,17 @@ sentences:
     en: I like grapes.
 - id: s.bazaar.20
   node: uz.bazaar.like
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Sizga qovun yoqadimi?
       tokens: [{surface: Sizga, lexemes: [{lexeme: siz, surface: Siz, base: true}, {lexeme: dat, surface: ga}]}, {surface: qovun, lexemes: [{lexeme: qovun, base: true}, {lexeme: nom}]}, {surface: yoqadimi, lexemes: [{lexeme: yoqmoq, surface: yoq, base: true}, {lexeme: pres, surface: a}, {lexeme: pres-3sg, surface: di}, {lexeme: q, surface: mi}]}]
-      reverse: |-
-        Sizga qovun yoqadimi
-        Senga qovun yoqadimi
+      reverse: Sizga qovun yoqadimi
     uz-Cyrl/standard:
       text: Сизга қовун ёқадими?
       tokens: [{surface: Сизга, lexemes: [{lexeme: siz, surface: Сиз, base: true}, {lexeme: dat, surface: га}]}, {surface: қовун, lexemes: [{lexeme: qovun, base: true}, {lexeme: nom}]}, {surface: ёқадими, lexemes: [{lexeme: yoqmoq, surface: ёқ, base: true}, {lexeme: pres, surface: а}, {lexeme: pres-3sg, surface: ди}, {lexeme: q, surface: ми}]}]
-      reverse: |-
-        Сизга қовун ёқадими
-        Сенга қовун ёқадими
+      reverse: Сизга қовун ёқадими
   translations:
     en: Do you like (melon|melons)?
 - id: s.bazaar.21
@@ -368,20 +368,20 @@ sentences:
     en: I (don't|do not) like (this|it|this one).
 - id: s.bazaar.22
   node: uz.bazaar.like
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Nima xohlaysiz?
       tokens: [{surface: Nima, lexemes: [{lexeme: nima, base: true}, {lexeme: nom}]}, {surface: xohlaysiz, lexemes: [{lexeme: xohlamoq, surface: xohla, base: true}, {lexeme: pres, surface: y}, {lexeme: cop-2, surface: siz}]}]
       reverse: |-
         [Siz] nima xohlaysiz
-        [Sen] nima xohlaysan
         Nima istaysiz
     uz-Cyrl/standard:
       text: Нима хоҳлайсиз?
       tokens: [{surface: Нима, lexemes: [{lexeme: nima, base: true}, {lexeme: nom}]}, {surface: хоҳлайсиз, lexemes: [{lexeme: xohlamoq, surface: хоҳла, base: true}, {lexeme: pres, surface: й}, {lexeme: cop-2, surface: сиз}]}]
       reverse: |-
         [Сиз] нима хоҳлайсиз
-        [Сен] нима хоҳлайсан
         Нима истайсиз
   translations:
     en: |-
@@ -409,6 +409,8 @@ sentences:
       I('m| am) going to buy [some] grapes.
 - id: s.bazaar.24
   node: uz.bazaar.want
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     uz-Latn/standard:
       text: Siz nima olmoqchisiz?
@@ -416,14 +418,12 @@ sentences:
       reverse: |-
         [Siz] nima olmoqchisiz
         [Siz] nima sotib olmoqchisiz
-        [Sen] nima [sotib] olmoqchisan
     uz-Cyrl/standard:
       text: Сиз нима олмоқчисиз?
       tokens: [{surface: Сиз, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: нима, lexemes: [{lexeme: nima, base: true}, {lexeme: nom}]}, {surface: олмоқчисиз, lexemes: [{lexeme: olmoq, surface: ол, base: true}, {lexeme: want, surface: моқчи}, {lexeme: cop-2, surface: сиз}]}]
       reverse: |-
         [Сиз] нима олмоқчисиз
         [Сиз] нима сотиб олмоқчисиз
-        [Сен] нима [сотиб] олмоқчисан
   translations:
     en: |-
       What do you want to buy?

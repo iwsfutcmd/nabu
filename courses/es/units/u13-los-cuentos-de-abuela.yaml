@@ -62,13 +62,13 @@ sentences:
       (Everyone|Everybody) (worked|used to work) (hard|a lot) in the (countryside|country).
 - id: s.u13.5
   node: es.u13.cuando-era-joven
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Yo tenía diecinueve años y tu abuelo, veinticuatro.
       tokens: [{surface: Yo, lexeme: yo}, {surface: tenía, lexeme: tener, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: diecinueve, lexeme: diecinueve}, {surface: años, lexeme: año, feats: {Number: Plur}}, {surface: y, lexeme: y}, {surface: tu, lexeme: tu, feats: {Gender: Masc, Number: Sing}, n: 6, head: 7, rel: det}, {surface: abuelo, lexeme: abuelo, feats: {Number: Sing}, n: 7}, {surface: veinticuatro, lexeme: veinticuatro}]
-      reverse: |-
-        [Yo] tenía diecinueve años y tu abuelo [tenía] veinticuatro [años]
-        Yo tenía diecinueve años y su abuelo, veinticuatro.
+      reverse: '[Yo] tenía diecinueve años y tu abuelo [tenía] veinticuatro [años]'
   translations:
     en: I was nineteen [years old] and your (grandfather|grandpa) [was] twenty-four.
 - id: s.u13.6
@@ -153,24 +153,24 @@ sentences:
       (Every Saturday|[On] Saturdays) my cousin and I (danced|used to dance|would dance).
 - id: s.u13.13
   node: es.u13.el-guateque
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Una noche, cuando yo estaba bailando con mi primo, llegó tu abuelo.
       tokens: [{surface: Una, lexeme: un, feats: {Gender: Fem, Number: Sing}, n: 1, head: 2, rel: det}, {surface: noche, lexeme: noche, feats: {Number: Sing}, n: 2}, {surface: cuando, lexeme: cuando}, {surface: yo, lexeme: yo}, {surface: estaba, lexeme: estar, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: bailando, lexeme: bailar, feats: {VerbForm: Ger}}, {surface: con, lexeme: con, n: 7, head: 9, rel: case}, {surface: mi, lexeme: mi, feats: {Gender: Masc, Number: Sing}, n: 8, head: 9, rel: det}, {surface: primo, lexeme: primo, feats: {Gender: Masc, Number: Sing}, n: 9}, {surface: llegó, lexeme: llegar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: tu, lexeme: tu, feats: {Gender: Masc, Number: Sing}, n: 11, head: 12, rel: det}, {surface: abuelo, lexeme: abuelo, feats: {Number: Sing}, n: 12}]
-      reverse: |-
-        Una noche (cuando|mientras) [yo] (estaba bailando|bailaba) con mi primo (llegó tu abuelo|tu abuelo llegó)
-        Una noche, cuando yo estaba bailando con mi primo, llegó su abuelo.
+      reverse: Una noche (cuando|mientras) [yo] (estaba bailando|bailaba) con mi primo (llegó tu abuelo|tu abuelo llegó)
   translations:
     en: One (night|evening), (when|while) I was dancing with my cousin, your (grandfather|grandpa) (arrived|came|showed up|got there).
 - id: s.u13.14
   node: es.u13.la-maquina
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Tu abuelo llegó en una máquina vieja.
       tokens: [{surface: Tu, lexeme: tu, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: abuelo, lexeme: abuelo, feats: {Number: Sing}, n: 2}, {surface: llegó, lexeme: llegar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: en, lexeme: en, n: 4, head: 6, rel: case}, {surface: una, lexeme: un, feats: {Gender: Fem, Number: Sing}, n: 5, head: 6, rel: det}, {surface: máquina, lexeme: máquina, feats: {Number: Sing}, n: 6}, {surface: vieja, lexeme: viejo, feats: {Gender: Fem, Number: Sing}, n: 7, head: 6, rel: amod}]
-      reverse: |-
-        Tu abuelo llegó en (una máquina vieja|un carro viejo|un auto viejo|un coche viejo)
-        Su abuelo llegó en una máquina vieja.
+      reverse: Tu abuelo llegó en (una máquina vieja|un carro viejo|un auto viejo|un coche viejo)
   translations:
     en: Your (grandfather|grandpa) (arrived|came|showed up|got there) in an old car.
 - id: s.u13.15
@@ -211,13 +211,13 @@ sentences:
       (Everyone|Everybody) (looked at|stared at|watched) him when he (arrived|got there|showed up|came).
 - id: s.u13.18
   node: es.u13.la-maquina
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Tu abuelo era mecánico y trabajaba en Matanzas.
       tokens: [{surface: Tu, lexeme: tu, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: abuelo, lexeme: abuelo, feats: {Number: Sing}, n: 2}, {surface: era, lexeme: ser, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: mecánico, lexeme: mecánico, feats: {Gender: Masc, Number: Sing}}, {surface: y, lexeme: y}, {surface: trabajaba, lexeme: trabajar, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: en, lexeme: en, n: 7, head: 8, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 8}]
-      reverse: |-
-        Tu abuelo era mecánico y trabajaba en Matanzas
-        Su abuelo era mecánico y trabajaba en Matanzas.
+      reverse: Tu abuelo era mecánico y trabajaba en Matanzas
   translations:
     en: Your (grandfather|grandpa) was a mechanic and (worked|used to work|was working) in Matanzas.
 - id: s.u13.19
@@ -248,6 +248,8 @@ sentences:
       While (everyone|everybody) (watched|was watching|looked on), Pepe (fixed|repaired) it.
 - id: s.u13.21
   node: es.u13.el-primer-baile
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Esa noche conocí a tu abuelo.
@@ -255,19 +257,20 @@ sentences:
       reverse: |-
         Esa noche [yo] conocí a tu abuelo
         [Yo] conocí a tu abuelo esa noche
-        Esa noche conocí a su abuelo.
   translations:
     en: |-
       That night I met your (grandfather|grandpa).
       I met your (grandfather|grandpa) that night.
 - id: s.u13.22
   node: es.u13.el-primer-baile
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Abuelo, ¿dónde tú conociste a Abuela?
       tokens: [{surface: Abuelo, lexeme: abuelo, feats: {Number: Sing}}, {surface: dónde, lexeme: dónde}, {surface: tú, lexeme: tú}, {surface: conociste, lexeme: conocer, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Past, VerbForm: Fin}}, {surface: a, lexeme: a, n: 5, head: 6, rel: case}, {surface: Abuela, lexeme: abuela, feats: {Number: Sing}, n: 6}]
       reverse: |-
-        [Abuelo] (dónde tú conociste|dónde conociste [tú]|dónde usted conoció|dónde conoció [usted]) a (Abuela|la abuela|mi abuela)
+        [Abuelo] (dónde tú conociste|dónde conociste [tú]) a (Abuela|la abuela|mi abuela)
         Abuelo, ¿tú dónde conociste a Abuela?
   translations:
     en: (Grandpa|Grandfather|Abuelo), where did you meet (Grandma|Grandmother|Abuela)?
@@ -282,13 +285,13 @@ sentences:
     en: I met her at a (guateque|country party|party) in Matanzas.
 - id: s.u13.24
   node: es.u13.el-primer-baile
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: Después, tu abuelo me sacó a bailar.
       tokens: [{surface: Después, lexeme: después}, {surface: tu, lexeme: tu, feats: {Gender: Masc, Number: Sing}, n: 2, head: 3, rel: det}, {surface: abuelo, lexeme: abuelo, feats: {Number: Sing}, n: 3}, {surface: me, lexeme: me}, {surface: sacó, lexeme: sacar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: a, lexeme: a}, {surface: bailar, lexeme: bailar, feats: {VerbForm: Inf}}]
-      reverse: |-
-        Después tu abuelo me (sacó|invitó) a bailar
-        Después, su abuelo me sacó a bailar.
+      reverse: Después tu abuelo me (sacó|invitó) a bailar
   translations:
     en: (Afterwards|Afterward|Later|Then|After that), your (grandfather|grandpa) asked me (to dance|for a dance).
 - id: s.u13.25
@@ -322,11 +325,13 @@ sentences:
       He (told me|said) [that] I was a (very|really) good dancer.
 - id: s.u13.28
   node: es.u13.el-primer-baile
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     es-Latn/standard:
       text: ¿Y qué tú dijiste, abuela?
       tokens: [{surface: Y, lexeme: y}, {surface: qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: dijiste, lexeme: decir, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Past, VerbForm: Fin}}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}}]
-      reverse: '[Y] (qué tú dijiste|qué dijiste [tú]|tú qué dijiste|qué usted dijo|qué dijo [usted]) [abuela]'
+      reverse: '[Y] (qué tú dijiste|qué dijiste [tú]|tú qué dijiste) [abuela]'
   translations:
     en: And what did you say, (Grandma|Grandmother|Abuela)?
 - id: s.u13.29
