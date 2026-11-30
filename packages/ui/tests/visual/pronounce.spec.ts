@@ -29,9 +29,14 @@ for (const cell of cells()) {
 
       const word = page.locator("[data-pronounce-word] [data-nabu-text]");
       await expect(word).toHaveAttribute("dir", cell.targetDir);
-      // The word is shown without what the learner is to write: no marks, no ruby.
+      // The word is shown without what the learner is to write: no marks, and no reading over the word asked
+      // about until it is answered (ADR 0131 amendment); a reading card's other words keep theirs. Cards that ask
+      // marks show the sentence bare.
       expect(HARAKAT.test((await word.textContent()) ?? "")).toBe(false);
-      await expect(word.locator("rt")).toHaveCount(0);
+      const asked = word.locator("[data-emphasis] rt");
+      if (reading && screen === "feedback") expect(await asked.count()).toBeGreaterThan(0);
+      else await expect(asked).toHaveCount(0);
+      if (!reading) await expect(word.locator("rt")).toHaveCount(0);
       await expect(page.locator("[data-pronounce-meaning] [data-nabu-text]")).toHaveAttribute("dir", "ltr");
 
       if (screen === "typing" && reading) {
