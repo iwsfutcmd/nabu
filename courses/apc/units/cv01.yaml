@@ -1,0 +1,583 @@
+# apc's closed-first track (ADR 0162), vocabulary phase, unit 1: greetings and the family, over the closed words the
+# track has taught. The main track's words (the lexicon is shared); new sentences and a story.
+# Written by the track's generator (reference library: nabu/notes/apc/closed); drafted by an LLM, every sentence REVIEW.
+id: cv01
+title:
+  en: Hello, family
+cefr: A1
+phase: vocabulary
+nodes:
+- id: apc.cv01.hello
+  kind: lesson
+  introduces:
+  - lexeme:marhaba
+  - lexeme:mni7
+  - lexeme:el7amdella
+  - lexeme:esm
+  - lexeme:shukran
+  - lexeme:ma3-essalame
+- id: apc.cv01.parents
+  kind: lesson
+  introduces:
+  - lexeme:bayy
+  - lexeme:emm
+  - lexeme:teta
+  - lexeme:jeddo
+- id: apc.cv01.brother-sister
+  kind: lesson
+  introduces:
+  - lexeme:khayy
+  - lexeme:ekht
+  - lexeme:kbir
+  - lexeme:zghir
+  - lexeme:7elo
+- id: apc.cv01.children
+  kind: lesson
+  introduces:
+  - lexeme:wlad
+  - lexeme:ebn
+  - lexeme:bent
+  - lexeme:3ayle
+  - lexeme:beirut
+- id: apc.cv01.story
+  kind: story
+sentences:
+- id: s.cv01.1
+  node: apc.cv01.hello
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: مرحبا، كيفك؟
+      tokens: [{surface: مرحبا, lexeme: marhaba}, {surface: كيفك, lexemes: [{lexeme: kif, surface: كيف, base: true}, {lexeme: poss-2ms, surface: ك}], vocalized: كيفَك}]
+      reverse: مرحبا كيفك
+    apc-Latn/arabizi:
+      text: mar7aba, kifak?
+      tokens: [{surface: mar7aba, lexeme: marhaba}, {surface: kifak, lexemes: [{lexeme: kif, surface: kifa, base: true}, {lexeme: poss-2ms, surface: k}]}]
+      reverse: mar7aba kifak
+  translations:
+    en: |-
+      Hello, how are you?
+      Hi, how are you?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv01.2
+  node: apc.cv01.hello
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    apc-Arab/standard:
+      text: منيح، الحمدلله.
+      tokens: [{surface: منيح, lexemes: [{lexeme: mni7, base: true}, {lexeme: ms}]}, {surface: الحمدلله, lexeme: el7amdella}]
+      reverse: منيح الحمدلله
+    apc-Latn/arabizi:
+      text: mni7, el7amdella.
+      tokens: [{surface: mni7, lexemes: [{lexeme: mni7, base: true}, {lexeme: ms}]}, {surface: el7amdella, lexeme: el7amdella}]
+      reverse: mni7 el7amdella
+  translations:
+    en: |-
+      Fine, thank God.
+      Good, thank God.
+      Well, thank God.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv01.3
+  node: apc.cv01.hello
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: شو اسمك؟
+      tokens: [{surface: شو, lexeme: shu}, {surface: اسمك, lexemes: [{lexeme: esm, surface: اسم, base: true}, {lexeme: poss-2fs, surface: ك}, {lexeme: sg}], vocalized: اِسْمِك}]
+      reverse: شو اسمك
+    apc-Latn/arabizi:
+      text: shu esmek?
+      tokens: [{surface: shu, lexeme: shu}, {surface: esmek, lexemes: [{lexeme: esm, surface: esme, base: true}, {lexeme: poss-2fs, surface: k}, {lexeme: sg}]}]
+      reverse: shu esmek
+  translations:
+    en: |-
+      What's your name?
+      What is your name?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv01.4
+  node: apc.cv01.hello
+  forms:
+    apc-Arab/standard:
+      text: اسمي نور.
+      tokens: [{surface: اسمي, lexemes: [{lexeme: esm, surface: اسم, base: true}, {lexeme: poss-1sg, surface: ي}, {lexeme: sg}]}, {surface: نور, lexeme: nour}]
+      reverse: اسمي نور
+    apc-Latn/arabizi:
+      text: esmi Nour.
+      tokens: [{surface: esmi, lexemes: [{lexeme: esm, surface: esm, base: true}, {lexeme: poss-1sg, surface: i}, {lexeme: sg}]}, {surface: Nour, lexeme: nour}]
+      reverse: esmi Nour
+  translations:
+    en: |-
+      My name is Nour.
+      My name's Nour.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv01.5
+  node: apc.cv01.hello
+  forms:
+    apc-Arab/standard:
+      text: شكرا، مع السلامة!
+      tokens: [{surface: شكرا, lexeme: shukran}, {surface: مع, lexeme: ma3-essalame}, {surface: السلامة, lexeme: ma3-essalame}]
+      reverse: شكرا مع السلامة
+    apc-Latn/arabizi:
+      text: shukran, ma3 essalame!
+      tokens: [{surface: shukran, lexeme: shukran}, {surface: ma3, lexeme: ma3-essalame}, {surface: essalame, lexeme: ma3-essalame}]
+      reverse: shukran ma3 essalame
+  translations:
+    en: |-
+      Thanks, goodbye!
+      Thank you, goodbye!
+      Thanks, bye!
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv01.6
+  node: apc.cv01.parents
+  forms:
+    apc-Arab/standard:
+      text: هيدا بيّي.
+      tokens: [{surface: هيدا, lexeme: hayda}, {surface: بيّي, lexemes: [{lexeme: bayy, surface: بيّ, base: true}, {lexeme: poss-1sg, surface: ي}, {lexeme: sg}], vocalized: بَيّي}]
+      reverse: هيدا بيّي
+    apc-Latn/arabizi:
+      text: hayda bayyi.
+      tokens: [{surface: hayda, lexeme: hayda}, {surface: bayyi, lexemes: [{lexeme: bayy, surface: bayy, base: true}, {lexeme: poss-1sg, surface: i}, {lexeme: sg}]}]
+      reverse: hayda bayyi
+  translations:
+    en: |-
+      This is my dad.
+      This is my father.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv01.7
+  node: apc.cv01.parents
+  forms:
+    apc-Arab/standard:
+      text: وهيدي إمّي.
+      tokens: [{surface: وهيدي, lexemes: [{lexeme: w, surface: و}, {lexeme: hayde, surface: هيدي, base: true}]}, {surface: إمّي, lexemes: [{lexeme: emm, surface: إمّ, base: true}, {lexeme: poss-1sg, surface: ي},
+            {lexeme: sg}], vocalized: إِمّي}]
+      reverse: وهيدي إمّي
+    apc-Latn/arabizi:
+      text: w hayde emmi.
+      tokens: [{surface: w, lexeme: w}, {surface: hayde, lexeme: hayde}, {surface: emmi, lexemes: [{lexeme: emm, surface: emm, base: true}, {lexeme: poss-1sg, surface: i}, {lexeme: sg}]}]
+      reverse: w hayde emmi
+  translations:
+    en: |-
+      And this is my mum.
+      And this is my mother.
+      And this is my mom.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv01.8
+  node: apc.cv01.parents
+  forms:
+    apc-Arab/standard:
+      text: بيّها منيح؟
+      tokens: [{surface: بيّها, lexemes: [{lexeme: bayy, surface: بيّ, base: true}, {lexeme: poss-3fs, surface: ها}, {lexeme: sg}]}, {surface: منيح, lexemes: [{lexeme: mni7, base: true}, {lexeme: ms}]}]
+      reverse: بيّها منيح
+    apc-Latn/arabizi:
+      text: bayya mni7?
+      tokens: [{surface: bayya, lexemes: [{lexeme: bayy, surface: bay, base: true}, {lexeme: poss-3fs, surface: ya}, {lexeme: sg}]}, {surface: mni7, lexemes: [{lexeme: mni7, base: true}, {lexeme: ms}]}]
+      reverse: bayya mni7
+  translations:
+    en: |-
+      Is her dad well?
+      Is her father well?
+      Is her father OK?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv01.9
+  node: apc.cv01.parents
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: إمّك هون؟
+      tokens: [{surface: إمّك, lexemes: [{lexeme: emm, surface: إمّ, base: true}, {lexeme: poss-2ms, surface: ك}, {lexeme: sg}]}, {surface: هون, lexeme: hon}]
+      reverse: إمّك هون
+    apc-Latn/arabizi:
+      text: emmak hon?
+      tokens: [{surface: emmak, lexemes: [{lexeme: emm, surface: emma, base: true}, {lexeme: poss-2ms, surface: k}, {lexeme: sg}]}, {surface: hon, lexeme: hon}]
+      reverse: emmak hon
+  translations:
+    en: |-
+      Is your mum here?
+      Is your mother here?
+      Is your mom here?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv01.10
+  node: apc.cv01.parents
+  forms:
+    apc-Arab/standard:
+      text: تيتا وجدّو هون.
+      tokens: [{surface: تيتا, lexemes: [{lexeme: teta, base: true}, {lexeme: sg}]}, {surface: وجدّو, lexemes: [{lexeme: w, surface: و}, {lexeme: jeddo, surface: جدّو, base: true}, {lexeme: sg}]}, {surface: هون,
+          lexeme: hon}]
+      reverse: تيتا وجدّو هون
+    apc-Latn/arabizi:
+      text: teta w jeddo hon.
+      tokens: [{surface: teta, lexemes: [{lexeme: teta, base: true}, {lexeme: sg}]}, {surface: w, lexeme: w}, {surface: jeddo, lexemes: [{lexeme: jeddo, base: true}, {lexeme: sg}]}, {surface: hon, lexeme: hon}]
+      reverse: teta w jeddo hon
+  translations:
+    en: |-
+      Grandma and grandpa are here.
+      Granny and grandad are here.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv01.11
+  node: apc.cv01.brother-sister
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: عندك خيّ؟
+      tokens: [{surface: عندك, lexemes: [{lexeme: 3end, surface: عند, base: true}, {lexeme: poss-2fs, surface: ك}], vocalized: عِنْدِك}, {surface: خيّ, lexemes: [{lexeme: khayy, base: true}, {lexeme: sg}]}]
+      reverse: عندك خيّ
+    apc-Latn/arabizi:
+      text: 3endik khayy?
+      tokens: [{surface: 3endik, lexemes: [{lexeme: 3end, surface: 3endi, base: true}, {lexeme: poss-2fs, surface: k}]}, {surface: khayy, lexemes: [{lexeme: khayy, base: true}, {lexeme: sg}]}]
+      reverse: 3endik khayy
+  translations:
+    en: |-
+      Do you have a brother?
+      Have you got a brother?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv01.12
+  node: apc.cv01.brother-sister
+  forms:
+    apc-Arab/standard:
+      text: إيه، عندي خيّ وإخت.
+      tokens: [{surface: إيه, lexeme: eh}, {surface: عندي, lexemes: [{lexeme: 3end, surface: عند, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: خيّ, lexemes: [{lexeme: khayy, base: true}, {lexeme: sg}]},
+        {surface: وإخت, lexemes: [{lexeme: w, surface: و}, {lexeme: ekht, surface: إخت, base: true}, {lexeme: sg}]}]
+      reverse: إيه عندي خيّ وإخت
+    apc-Latn/arabizi:
+      text: eh, 3endi khayy w ekht.
+      tokens: [{surface: eh, lexeme: eh}, {surface: 3endi, lexemes: [{lexeme: 3end, surface: 3end, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: khayy, lexemes: [{lexeme: khayy, base: true},
+            {lexeme: sg}]}, {surface: w, lexeme: w}, {surface: ekht, lexemes: [{lexeme: ekht, base: true}, {lexeme: sg}]}]
+      reverse: eh 3endi khayy w ekht
+  translations:
+    en: |-
+      Yes, I have a brother and a sister.
+      Yes, I've got a brother and a sister.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv01.13
+  node: apc.cv01.brother-sister
+  forms:
+    apc-Arab/standard:
+      text: خيّي كبير وإختي زغيرة.
+      tokens: [{surface: خيّي, lexemes: [{lexeme: khayy, surface: خيّ, base: true}, {lexeme: poss-1sg, surface: ي}, {lexeme: sg}], vocalized: خَيّي}, {surface: كبير, lexemes: [{lexeme: kbir, base: true},
+            {lexeme: ms}]}, {surface: وإختي, lexemes: [{lexeme: w, surface: و}, {lexeme: ekht, surface: إخت, base: true}, {lexeme: poss-1sg, surface: ي}, {lexeme: sg}]}, {surface: زغيرة, lexemes: [{lexeme: zghir,
+              base: true}, {lexeme: fs}]}]
+      reverse: خيّي كبير وإختي زغيرة
+    apc-Latn/arabizi:
+      text: khayyi kbir w ekhti zghire.
+      tokens: [{surface: khayyi, lexemes: [{lexeme: khayy, surface: khayy, base: true}, {lexeme: poss-1sg, surface: i}, {lexeme: sg}]}, {surface: kbir, lexemes: [{lexeme: kbir, base: true}, {lexeme: ms}]},
+        {surface: w, lexeme: w}, {surface: ekhti, lexemes: [{lexeme: ekht, surface: ekht, base: true}, {lexeme: poss-1sg, surface: i}, {lexeme: sg}]}, {surface: zghire, lexemes: [{lexeme: zghir, base: true},
+            {lexeme: fs}]}]
+      reverse: khayyi kbir w ekhti zghire
+  translations:
+    en: |-
+      My brother is older and my sister is younger.
+      My brother is big and my sister is little.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv01.14
+  node: apc.cv01.brother-sister
+  forms:
+    apc-Arab/standard:
+      text: إخته حلوة كتير.
+      tokens: [{surface: إخته, lexemes: [{lexeme: ekht, surface: إخت, base: true}, {lexeme: poss-3ms, surface: ه}, {lexeme: sg}]}, {surface: حلوة, lexemes: [{lexeme: 7elo, base: true}, {lexeme: fs}]}, {
+          surface: كتير, lexeme: ktir}]
+      reverse: إخته حلوة كتير
+    apc-Latn/arabizi:
+      text: ekhto 7elwe ktir.
+      tokens: [{surface: ekhto, lexemes: [{lexeme: ekht, surface: ekhto, base: true}, {lexeme: poss-3ms, surface: ''}, {lexeme: sg}]}, {surface: 7elwe, lexemes: [{lexeme: 7elo, base: true}, {lexeme: fs}]},
+        {surface: ktir, lexeme: ktir}]
+      reverse: ekhto 7elwe ktir
+  translations:
+    en: |-
+      His sister is very nice.
+      His sister is very pretty.
+      His sister is really sweet.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv01.15
+  node: apc.cv01.brother-sister
+  forms:
+    apc-Arab/standard:
+      text: مين خيّ رامي؟
+      tokens: [{surface: مين, lexeme: meen}, {surface: خيّ, lexemes: [{lexeme: khayy, base: true}, {lexeme: sg}]}, {surface: رامي, lexeme: rami}]
+      reverse: مين خيّ رامي
+    apc-Latn/arabizi:
+      text: meen khayy Rami?
+      tokens: [{surface: meen, lexeme: meen}, {surface: khayy, lexemes: [{lexeme: khayy, base: true}, {lexeme: sg}]}, {surface: Rami, lexeme: rami}]
+      reverse: meen khayy Rami
+  translations:
+    en: |-
+      Who is Rami's brother?
+      Who's Rami's brother?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv01.16
+  node: apc.cv01.children
+  forms:
+    apc-Arab/standard:
+      text: عندهن تلات ولاد.
+      tokens: [{surface: عندهن, lexemes: [{lexeme: 3end, surface: عند, base: true}, {lexeme: poss-3pl, surface: هن}]}, {surface: تلات, lexeme: tlete}, {surface: ولاد, lexemes: [{lexeme: wlad, base: true},
+            {lexeme: sg}]}]
+      reverse: عندهن تلات ولاد
+    apc-Latn/arabizi:
+      text: 3endon tlet wlad.
+      tokens: [{surface: 3endon, lexemes: [{lexeme: 3end, surface: 3endo, base: true}, {lexeme: poss-3pl, surface: n}]}, {surface: tlet, lexeme: tlete}, {surface: wlad, lexemes: [{lexeme: wlad, base: true},
+            {lexeme: sg}]}]
+      reverse: 3endon tlet wlad
+  translations:
+    en: |-
+      They have three children.
+      They've got three kids.
+      They have three kids.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv01.17
+  node: apc.cv01.children
+  forms:
+    apc-Arab/standard:
+      text: إبني زغير، وبنتي كبيرة.
+      tokens: [{surface: إبني, lexemes: [{lexeme: ebn, surface: إبن, base: true}, {lexeme: poss-1sg, surface: ي}, {lexeme: sg}]}, {surface: زغير, lexemes: [{lexeme: zghir, base: true}, {lexeme: ms}]}, {
+          surface: وبنتي, lexemes: [{lexeme: w, surface: و}, {lexeme: bent, surface: بنت, base: true}, {lexeme: poss-1sg, surface: ي}, {lexeme: sg}]}, {surface: كبيرة, lexemes: [{lexeme: kbir, base: true},
+            {lexeme: fs}]}]
+      reverse: إبني زغير وبنتي كبيرة
+    apc-Latn/arabizi:
+      text: ebni zghir, w benti kbire.
+      tokens: [{surface: ebni, lexemes: [{lexeme: ebn, surface: ebn, base: true}, {lexeme: poss-1sg, surface: i}, {lexeme: sg}]}, {surface: zghir, lexemes: [{lexeme: zghir, base: true}, {lexeme: ms}]},
+        {surface: w, lexeme: w}, {surface: benti, lexemes: [{lexeme: bent, surface: bent, base: true}, {lexeme: poss-1sg, surface: i}, {lexeme: sg}]}, {surface: kbire, lexemes: [{lexeme: kbir, base: true},
+            {lexeme: fs}]}]
+      reverse: ebni zghir w benti kbire
+  translations:
+    en: |-
+      My son is little, and my daughter is big.
+      My son is young, and my daughter is older.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv01.18
+  node: apc.cv01.children
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    apc-Arab/standard:
+      text: ولادكن هون؟
+      tokens: [{surface: ولادكن, lexemes: [{lexeme: wlad, surface: ولاد, base: true}, {lexeme: poss-2pl, surface: كن}, {lexeme: sg}]}, {surface: هون, lexeme: hon}]
+      reverse: ولادكن هون
+    apc-Latn/arabizi:
+      text: wladkon hon?
+      tokens: [{surface: wladkon, lexemes: [{lexeme: wlad, surface: wlad, base: true}, {lexeme: poss-2pl, surface: kon}, {lexeme: sg}]}, {surface: hon, lexeme: hon}]
+      reverse: wladkon hon
+  translations:
+    en: |-
+      Are your children here?
+      Are your kids here?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv01.19
+  node: apc.cv01.children
+  forms:
+    apc-Arab/standard:
+      text: العيلة كلّها ببيروت.
+      tokens: [{surface: العيلة, lexemes: [{lexeme: el, surface: ال}, {lexeme: 3ayle, surface: عيلة, base: true}, {lexeme: sg}]}, {surface: كلّها, lexemes: [{lexeme: kell, surface: كلّ, base: true}, {lexeme: poss-3fs,
+              surface: ها}]}, {surface: ببيروت, lexemes: [{lexeme: b, surface: ب}, {lexeme: beirut, surface: بيروت, base: true}]}]
+      reverse: العيلة كلّها ببيروت
+    apc-Latn/arabizi:
+      text: el 3ayle kella b Beirut.
+      tokens: [{surface: el, lexeme: el}, {surface: 3ayle, lexemes: [{lexeme: 3ayle, base: true}, {lexeme: sg}]}, {surface: kella, lexemes: [{lexeme: kell, surface: kell, base: true}, {lexeme: poss-3fs,
+              surface: a}]}, {surface: b, lexeme: b}, {surface: Beirut, lexeme: beirut}]
+      reverse: el 3ayle kella b Beirut
+  translations:
+    en: |-
+      The whole family is in Beirut.
+      All the family is in Beirut.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv01.20
+  node: apc.cv01.children
+  forms:
+    apc-Arab/standard:
+      text: عيلتي زغيرة، بسّ حلوة.
+      tokens: [{surface: عيلتي, lexemes: [{lexeme: 3ayle, surface: عيلت, base: true}, {lexeme: poss-1sg, surface: ي}, {lexeme: sg}]}, {surface: زغيرة, lexemes: [{lexeme: zghir, base: true}, {lexeme: fs}]},
+        {surface: بسّ, lexeme: bas}, {surface: حلوة, lexemes: [{lexeme: 7elo, base: true}, {lexeme: fs}]}]
+      reverse: عيلتي زغيرة بسّ حلوة
+    apc-Latn/arabizi:
+      text: 3ayelti zghire, bas 7elwe.
+      tokens: [{surface: 3ayelti, lexemes: [{lexeme: 3ayle, surface: 3ayelt, base: true}, {lexeme: poss-1sg, surface: i}, {lexeme: sg}]}, {surface: zghire, lexemes: [{lexeme: zghir, base: true}, {lexeme: fs}]},
+        {surface: bas, lexeme: bas}, {surface: 7elwe, lexemes: [{lexeme: 7elo, base: true}, {lexeme: fs}]}]
+      reverse: 3ayelti zghire bas 7elwe
+  translations:
+    en: |-
+      My family is small, but nice.
+      My family is small but lovely.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+stories:
+- id: apc.story.cv01
+  node: apc.cv01.story
+  title:
+    en: My family
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+  characters:
+  - id: rami
+    speaker: m
+    name:
+      apc-Arab/standard: رامي
+      apc-Latn/arabizi: Rami
+  - id: nour
+    speaker: f
+    name:
+      apc-Arab/standard: نور
+      apc-Latn/arabizi: Nour
+  steps:
+  - line:
+      speaker: nour
+      forms:
+        apc-Arab/standard:
+          text: رامي، شو هيدي؟
+          tokens: [{surface: رامي, lexeme: rami}, {surface: شو, lexeme: shu}, {surface: هيدي, lexeme: hayde}]
+        apc-Latn/arabizi:
+          text: Rami, shu hayde?
+          tokens: [{surface: Rami, lexeme: rami}, {surface: shu, lexeme: shu}, {surface: hayde, lexeme: hayde}]
+      translations:
+        en: Rami, what's this?
+  - line:
+      speaker: rami
+      forms:
+        apc-Arab/standard:
+          text: هيدي عيلتي.
+          tokens: [{surface: هيدي, lexeme: hayde}, {surface: عيلتي, lexemes: [{lexeme: 3ayle, surface: عيلت, base: true}, {lexeme: poss-1sg, surface: ي}, {lexeme: sg}]}]
+        apc-Latn/arabizi:
+          text: hayde 3ayelti.
+          tokens: [{surface: hayde, lexeme: hayde}, {surface: 3ayelti, lexemes: [{lexeme: 3ayle, surface: 3ayelt, base: true}, {lexeme: poss-1sg, surface: i}, {lexeme: sg}]}]
+      translations:
+        en: This is my family.
+  - line:
+      speaker: nour
+      forms:
+        apc-Arab/standard:
+          text: مين هيدا؟
+          tokens: [{surface: مين, lexeme: meen}, {surface: هيدا, lexeme: hayda}]
+        apc-Latn/arabizi:
+          text: meen hayda?
+          tokens: [{surface: meen, lexeme: meen}, {surface: hayda, lexeme: hayda}]
+      translations:
+        en: Who is this?
+  - line:
+      speaker: rami
+      forms:
+        apc-Arab/standard:
+          text: هيدا بيّي، وهيدي إمّي.
+          tokens: [{surface: هيدا, lexeme: hayda}, {surface: بيّي, lexemes: [{lexeme: bayy, surface: بيّ, base: true}, {lexeme: poss-1sg, surface: ي}, {lexeme: sg}], vocalized: بَيّي}, {surface: وهيدي,
+              lexemes: [{lexeme: w, surface: و}, {lexeme: hayde, surface: هيدي, base: true}]}, {surface: إمّي, lexemes: [{lexeme: emm, surface: إمّ, base: true}, {lexeme: poss-1sg, surface: ي}, {lexeme: sg}],
+              vocalized: إِمّي}]
+        apc-Latn/arabizi:
+          text: hayda bayyi, w hayde emmi.
+          tokens: [{surface: hayda, lexeme: hayda}, {surface: bayyi, lexemes: [{lexeme: bayy, surface: bayy, base: true}, {lexeme: poss-1sg, surface: i}, {lexeme: sg}]}, {surface: w, lexeme: w}, {surface: hayde,
+              lexeme: hayde}, {surface: emmi, lexemes: [{lexeme: emm, surface: emm, base: true}, {lexeme: poss-1sg, surface: i}, {lexeme: sg}]}]
+      translations:
+        en: This is my dad, and this is my mum.
+  - choose:
+      prompt:
+        en: Who is in the photo?
+      options:
+      - en: Rami's parents
+      - en: Rami's teachers
+      - en: Nour's family
+      answer: 0
+  - line:
+      speaker: nour
+      forms:
+        apc-Arab/standard:
+          text: وهيدول؟
+          tokens: [{surface: وهيدول, lexemes: [{lexeme: w, surface: و}, {lexeme: haydol, surface: هيدول, base: true}]}]
+        apc-Latn/arabizi:
+          text: w haydol?
+          tokens: [{surface: w, lexeme: w}, {surface: haydol, lexeme: haydol}]
+      translations:
+        en: And these?
+  - line:
+      speaker: rami
+      forms:
+        apc-Arab/standard:
+          text: هيدول خيّي وإختي. إختي زغيرة كتير.
+          tokens: [{surface: هيدول, lexeme: haydol}, {surface: خيّي, lexemes: [{lexeme: khayy, surface: خيّ, base: true}, {lexeme: poss-1sg, surface: ي}, {lexeme: sg}], vocalized: خَيّي}, {surface: وإختي,
+              lexemes: [{lexeme: w, surface: و}, {lexeme: ekht, surface: إخت, base: true}, {lexeme: poss-1sg, surface: ي}, {lexeme: sg}]}, {surface: إختي, lexemes: [{lexeme: ekht, surface: إخت, base: true},
+                {lexeme: poss-1sg, surface: ي}, {lexeme: sg}]}, {surface: زغيرة, lexemes: [{lexeme: zghir, base: true}, {lexeme: fs}]}, {surface: كتير, lexeme: ktir}]
+        apc-Latn/arabizi:
+          text: haydol khayyi w ekhti. ekhti zghire ktir.
+          tokens: [{surface: haydol, lexeme: haydol}, {surface: khayyi, lexemes: [{lexeme: khayy, surface: khayy, base: true}, {lexeme: poss-1sg, surface: i}, {lexeme: sg}]}, {surface: w, lexeme: w}, {
+              surface: ekhti, lexemes: [{lexeme: ekht, surface: ekht, base: true}, {lexeme: poss-1sg, surface: i}, {lexeme: sg}]}, {surface: ekhti, lexemes: [{lexeme: ekht, surface: ekht, base: true}, {
+                  lexeme: poss-1sg, surface: i}, {lexeme: sg}]}, {surface: zghire, lexemes: [{lexeme: zghir, base: true}, {lexeme: fs}]}, {surface: ktir, lexeme: ktir}]
+      translations:
+        en: These are my brother and my sister. My sister is very little.
+  - line:
+      speaker: nour
+      forms:
+        apc-Arab/standard:
+          text: ووين تيتا وجدّو؟
+          tokens: [{surface: ووين, lexemes: [{lexeme: w, surface: و}, {lexeme: wen, surface: وين, base: true}]}, {surface: تيتا, lexemes: [{lexeme: teta, base: true}, {lexeme: sg}]}, {surface: وجدّو, lexemes: [
+                {lexeme: w, surface: و}, {lexeme: jeddo, surface: جدّو, base: true}, {lexeme: sg}]}]
+        apc-Latn/arabizi:
+          text: w wen teta w jeddo?
+          tokens: [{surface: w, lexeme: w}, {surface: wen, lexeme: wen}, {surface: teta, lexemes: [{lexeme: teta, base: true}, {lexeme: sg}]}, {surface: w, lexeme: w}, {surface: jeddo, lexemes: [{lexeme: jeddo,
+                  base: true}, {lexeme: sg}]}]
+      translations:
+        en: And where are grandma and grandpa?
+  - line:
+      speaker: rami
+      forms:
+        apc-Arab/standard:
+          text: هنّ مش هون، هنّ ببيروت.
+          tokens: [{surface: هنّ, lexeme: henne}, {surface: مش, lexeme: mish}, {surface: هون, lexeme: hon}, {surface: هنّ, lexeme: henne}, {surface: ببيروت, lexemes: [{lexeme: b, surface: ب}, {lexeme: beirut,
+                  surface: بيروت, base: true}]}]
+        apc-Latn/arabizi:
+          text: henne mish hon, henne b Beirut.
+          tokens: [{surface: henne, lexeme: henne}, {surface: mish, lexeme: mish}, {surface: hon, lexeme: hon}, {surface: henne, lexeme: henne}, {surface: b, lexeme: b}, {surface: Beirut, lexeme: beirut}]
+      translations:
+        en: They aren't here, they're in Beirut.
+  - choose:
+      prompt:
+        en: Where are Rami's grandparents?
+      options:
+      - en: In Beirut
+      - en: Here, with Rami
+      - en: At Nour's house
+      answer: 0
