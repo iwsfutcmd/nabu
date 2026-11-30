@@ -90,7 +90,8 @@ export interface CourseFiles {
 }
 
 /**
- * The bundle format this build reads (the manifest's `formatVersion`): 8, format 7 with the course's
+ * The bundle format this build reads (the manifest's `formatVersion`): 10, format 9 with each closed-class
+ * lexeme marked (`closed`, ADR 0162 amendment: the grammar words page). 8 was format 7 with the course's
  * tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7 was format 6 with the words of
  * the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6 was format 5
  * with the lexemes merged into each base (a token lexeme's `merged`) and making each cell (the lexicon's
@@ -103,7 +104,7 @@ export interface CourseFiles {
  * format is refused whole: one a device kept from before is fetched again, and one from a later
  * build asks for the app to be updated.
  */
-export const BUNDLE_FORMAT = 9;
+export const BUNDLE_FORMAT = 10;
 
 export type CourseError =
   | { readonly code: "format"; readonly version: unknown }

@@ -38,6 +38,14 @@ declare const styles: {
   readonly goalChoice: string;
   readonly goalChoices: string;
   readonly goalProgress: string;
+  readonly grammarForm: string;
+  readonly grammarGloss: string;
+  readonly grammarItem: string;
+  readonly grammarList: string;
+  readonly grammarStatus: string;
+  readonly grammarSummary: string;
+  readonly grammarTotal: string;
+  readonly grammarUnits: string;
   readonly heading: string;
   readonly inlineButton: string;
   readonly input: string;
