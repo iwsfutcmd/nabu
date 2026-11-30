@@ -1,0 +1,571 @@
+# uz's closed-first track (ADR 0162), unit 11: the numbers bir to million; -ta (counting); the ordinals birinchi,
+# ikkinchi, uchinchi, beshinchi; yarim; hamma, barcha, har, hech, necha, qancha; juda, yana, qaysi; tur- (stand); the infinitive -moq (Hancock-Parmer pp. 27-28, 32, 69-70;
+# Sjoberg pp. 57, 73).
+# Written by the track's generator (reference library: nabu/notes/uz/closed); drafted by an LLM, every sentence REVIEW.
+id: cf11
+title:
+  en: One, two, all
+cefr: A1
+nodes:
+- id: uz.cf11.one-to-ten
+  kind: lesson
+  introduces:
+  - lexeme:bir
+  - lexeme:ikki
+  - lexeme:uch
+  - lexeme:count
+  - lexeme:tort
+  - lexeme:besh
+  - lexeme:olti
+  - lexeme:yetti
+  - lexeme:sakkiz
+  - lexeme:toqqiz
+  - lexeme:on
+- id: uz.cf11.tens
+  kind: lesson
+  introduces:
+  - lexeme:yigirma
+  - lexeme:ottiz
+  - lexeme:qirq
+  - lexeme:ellik
+  - lexeme:oltmish
+  - lexeme:yetmish
+  - lexeme:sakson
+  - lexeme:toqson
+  - lexeme:yuz
+  - lexeme:ming
+  - lexeme:million
+- id: uz.cf11.first
+  kind: lesson
+  introduces:
+  - lexeme:birinchi
+  - lexeme:ikkinchi
+  - lexeme:uchinchi
+  - lexeme:beshinchi
+  - lexeme:yarim
+  - lexeme:soat
+- id: uz.cf11.all
+  kind: lesson
+  introduces:
+  - lexeme:hamma
+  - lexeme:barcha
+  - lexeme:har
+  - lexeme:hech
+  - lexeme:necha
+  - lexeme:qancha
+- id: uz.cf11.more
+  kind: lesson
+  introduces:
+  - lexeme:juda
+  - lexeme:yana
+  - lexeme:qaysi
+  - lexeme:turmoq
+  - lexeme:inf
+sentences:
+- id: s.cf11.1
+  node: uz.cf11.one-to-ten
+  forms:
+    uz-Latn/standard:
+      text: Bir qalam.
+      tokens: [{surface: Bir, lexeme: bir}, {surface: qalam, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}]}]
+      reverse: Bir qalam
+    uz-Cyrl/standard:
+      text: Бир қалам.
+      tokens: [{surface: Бир, lexeme: bir}, {surface: қалам, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}]}]
+      reverse: Бир қалам
+  translations:
+    en: |-
+      One pen.
+      A pen.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf11.2
+  node: uz.cf11.one-to-ten
+  forms:
+    uz-Latn/standard:
+      text: Ikki quti.
+      tokens: [{surface: Ikki, lexeme: ikki}, {surface: quti, lexemes: [{lexeme: quti, base: true}, {lexeme: nom}]}]
+      reverse: Ikki quti
+    uz-Cyrl/standard:
+      text: Икки қути.
+      tokens: [{surface: Икки, lexeme: ikki}, {surface: қути, lexemes: [{lexeme: quti, base: true}, {lexeme: nom}]}]
+      reverse: Икки қути
+  translations:
+    en: Two boxes.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf11.3
+  node: uz.cf11.one-to-ten
+  forms:
+    uz-Latn/standard:
+      text: Uchta qalam bor.
+      tokens: [{surface: Uchta, lexemes: [{lexeme: uch, surface: Uch, base: true}, {lexeme: count, surface: ta}]}, {surface: qalam, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}]}, {surface: bor,
+          lexeme: bor}]
+      reverse: Uchta qalam bor
+    uz-Cyrl/standard:
+      text: Учта қалам бор.
+      tokens: [{surface: Учта, lexemes: [{lexeme: uch, surface: Уч, base: true}, {lexeme: count, surface: та}]}, {surface: қалам, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}]}, {surface: бор, lexeme: bor}]
+      reverse: Учта қалам бор
+  translations:
+    en: There are three pens.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf11.4
+  node: uz.cf11.one-to-ten
+  forms:
+    uz-Latn/standard:
+      text: Menga toʻrtta quti kerak.
+      tokens: [{surface: Menga, lexemes: [{lexeme: men, surface: Men, base: true}, {lexeme: dat, surface: ga}]}, {surface: toʻrtta, lexemes: [{lexeme: tort, surface: toʻrt, base: true}, {lexeme: count,
+              surface: ta}]}, {surface: quti, lexemes: [{lexeme: quti, base: true}, {lexeme: nom}]}, {surface: kerak, lexeme: kerak}]
+      reverse: Menga toʻrtta quti kerak
+    uz-Cyrl/standard:
+      text: Менга тўртта қути керак.
+      tokens: [{surface: Менга, lexemes: [{lexeme: men, surface: Мен, base: true}, {lexeme: dat, surface: га}]}, {surface: тўртта, lexemes: [{lexeme: tort, surface: тўрт, base: true}, {lexeme: count, surface: та}]},
+        {surface: қути, lexemes: [{lexeme: quti, base: true}, {lexeme: nom}]}, {surface: керак, lexeme: kerak}]
+      reverse: Менга тўртта қути керак
+  translations:
+    en: I need four boxes.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf11.5
+  node: uz.cf11.one-to-ten
+  forms:
+    uz-Latn/standard:
+      text: Besh va olti.
+      tokens: [{surface: Besh, lexeme: besh}, {surface: va, lexeme: va}, {surface: olti, lexeme: olti}]
+      reverse: Besh va olti
+    uz-Cyrl/standard:
+      text: Беш ва олти.
+      tokens: [{surface: Беш, lexeme: besh}, {surface: ва, lexeme: va}, {surface: олти, lexeme: olti}]
+      reverse: Беш ва олти
+  translations:
+    en: Five and six.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf11.6
+  node: uz.cf11.one-to-ten
+  forms:
+    uz-Latn/standard:
+      text: Yetti va sakkiz.
+      tokens: [{surface: Yetti, lexeme: yetti}, {surface: va, lexeme: va}, {surface: sakkiz, lexeme: sakkiz}]
+      reverse: Yetti va sakkiz
+    uz-Cyrl/standard:
+      text: Етти ва саккиз.
+      tokens: [{surface: Етти, lexeme: yetti}, {surface: ва, lexeme: va}, {surface: саккиз, lexeme: sakkiz}]
+      reverse: Етти ва саккиз
+  translations:
+    en: Seven and eight.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf11.7
+  node: uz.cf11.one-to-ten
+  forms:
+    uz-Latn/standard:
+      text: Toʻqqiz va oʻn.
+      tokens: [{surface: Toʻqqiz, lexeme: toqqiz}, {surface: va, lexeme: va}, {surface: oʻn, lexeme: 'on'}]
+      reverse: Toʻqqiz va oʻn
+    uz-Cyrl/standard:
+      text: Тўққиз ва ўн.
+      tokens: [{surface: Тўққиз, lexeme: toqqiz}, {surface: ва, lexeme: va}, {surface: ўн, lexeme: 'on'}]
+      reverse: Тўққиз ва ўн
+  translations:
+    en: Nine and ten.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf11.8
+  node: uz.cf11.tens
+  forms:
+    uz-Latn/standard:
+      text: Yigirma va oʻttiz.
+      tokens: [{surface: Yigirma, lexeme: yigirma}, {surface: va, lexeme: va}, {surface: oʻttiz, lexeme: ottiz}]
+      reverse: Yigirma va oʻttiz
+    uz-Cyrl/standard:
+      text: Йигирма ва ўттиз.
+      tokens: [{surface: Йигирма, lexeme: yigirma}, {surface: ва, lexeme: va}, {surface: ўттиз, lexeme: ottiz}]
+      reverse: Йигирма ва ўттиз
+  translations:
+    en: Twenty and thirty.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf11.9
+  node: uz.cf11.tens
+  forms:
+    uz-Latn/standard:
+      text: Qirq, ellik.
+      tokens: [{surface: Qirq, lexeme: qirq}, {surface: ellik, lexeme: ellik}]
+      reverse: Qirq ellik
+    uz-Cyrl/standard:
+      text: Қирқ, эллик.
+      tokens: [{surface: Қирқ, lexeme: qirq}, {surface: эллик, lexeme: ellik}]
+      reverse: Қирқ эллик
+  translations:
+    en: Forty, fifty.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf11.10
+  node: uz.cf11.tens
+  forms:
+    uz-Latn/standard:
+      text: Oltmish, yetmish.
+      tokens: [{surface: Oltmish, lexeme: oltmish}, {surface: yetmish, lexeme: yetmish}]
+      reverse: Oltmish yetmish
+    uz-Cyrl/standard:
+      text: Олтмиш, етмиш.
+      tokens: [{surface: Олтмиш, lexeme: oltmish}, {surface: етмиш, lexeme: yetmish}]
+      reverse: Олтмиш етмиш
+  translations:
+    en: Sixty, seventy.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf11.11
+  node: uz.cf11.tens
+  forms:
+    uz-Latn/standard:
+      text: Sakson, toʻqson.
+      tokens: [{surface: Sakson, lexeme: sakson}, {surface: toʻqson, lexeme: toqson}]
+      reverse: Sakson toʻqson
+    uz-Cyrl/standard:
+      text: Саксон, тўқсон.
+      tokens: [{surface: Саксон, lexeme: sakson}, {surface: тўқсон, lexeme: toqson}]
+      reverse: Саксон тўқсон
+  translations:
+    en: Eighty, ninety.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf11.12
+  node: uz.cf11.tens
+  forms:
+    uz-Latn/standard:
+      text: Yuz va ming.
+      tokens: [{surface: Yuz, lexeme: yuz}, {surface: va, lexeme: va}, {surface: ming, lexeme: ming}]
+      reverse: Yuz va ming
+    uz-Cyrl/standard:
+      text: Юз ва минг.
+      tokens: [{surface: Юз, lexeme: yuz}, {surface: ва, lexeme: va}, {surface: минг, lexeme: ming}]
+      reverse: Юз ва минг
+  translations:
+    en: |-
+      A hundred and a thousand.
+      Hundred and thousand.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf11.13
+  node: uz.cf11.tens
+  forms:
+    uz-Latn/standard:
+      text: Bir million.
+      tokens: [{surface: Bir, lexeme: bir}, {surface: million, lexeme: million}]
+      reverse: Bir million
+    uz-Cyrl/standard:
+      text: Бир миллион.
+      tokens: [{surface: Бир, lexeme: bir}, {surface: миллион, lexeme: million}]
+      reverse: Бир миллион
+  translations:
+    en: |-
+      One million.
+      A million.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf11.14
+  node: uz.cf11.first
+  forms:
+    uz-Latn/standard:
+      text: Birinchi eshik.
+      tokens: [{surface: Birinchi, lexeme: birinchi}, {surface: eshik, lexemes: [{lexeme: eshik, base: true}, {lexeme: nom}]}]
+      reverse: Birinchi eshik
+    uz-Cyrl/standard:
+      text: Биринчи эшик.
+      tokens: [{surface: Биринчи, lexeme: birinchi}, {surface: эшик, lexemes: [{lexeme: eshik, base: true}, {lexeme: nom}]}]
+      reverse: Биринчи эшик
+  translations:
+    en: The first door.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf11.15
+  node: uz.cf11.first
+  forms:
+    uz-Latn/standard:
+      text: Bu ikkinchi quti.
+      tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: ikkinchi, lexeme: ikkinchi}, {surface: quti, lexemes: [{lexeme: quti, base: true}, {lexeme: nom}]}]
+      reverse: Bu ikkinchi quti
+    uz-Cyrl/standard:
+      text: Бу иккинчи қути.
+      tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: иккинчи, lexeme: ikkinchi}, {surface: қути, lexemes: [{lexeme: quti, base: true}, {lexeme: nom}]}]
+      reverse: Бу иккинчи қути
+  translations:
+    en: This is the second box.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf11.16
+  node: uz.cf11.first
+  forms:
+    uz-Latn/standard:
+      text: Uchinchi qalam qani?
+      tokens: [{surface: Uchinchi, lexeme: uchinchi}, {surface: qalam, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}]}, {surface: qani, lexeme: qani}]
+      reverse: Uchinchi qalam qani
+    uz-Cyrl/standard:
+      text: Учинчи қалам қани?
+      tokens: [{surface: Учинчи, lexeme: uchinchi}, {surface: қалам, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}]}, {surface: қани, lexeme: qani}]
+      reverse: Учинчи қалам қани
+  translations:
+    en: Where is the third pen?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf11.17
+  node: uz.cf11.first
+  forms:
+    uz-Latn/standard:
+      text: U beshinchi boʻldi.
+      tokens: [{surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: beshinchi, lexeme: beshinchi}, {surface: boʻldi, lexemes: [{lexeme: bolmoq, surface: boʻl, base: true}, {lexeme: past,
+              surface: di}, {lexeme: p3}]}]
+      reverse: U beshinchi boʻldi
+    uz-Cyrl/standard:
+      text: У бешинчи бўлди.
+      tokens: [{surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: бешинчи, lexeme: beshinchi}, {surface: бўлди, lexemes: [{lexeme: bolmoq, surface: бўл, base: true}, {lexeme: past,
+              surface: ди}, {lexeme: p3}]}]
+      reverse: У бешинчи бўлди
+  translations:
+    en: |-
+      He was fifth.
+      She came fifth.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf11.18
+  node: uz.cf11.first
+  forms:
+    uz-Latn/standard:
+      text: Yarim soat.
+      tokens: [{surface: Yarim, lexeme: yarim}, {surface: soat, lexemes: [{lexeme: soat, base: true}, {lexeme: nom}]}]
+      reverse: Yarim soat
+    uz-Cyrl/standard:
+      text: Ярим соат.
+      tokens: [{surface: Ярим, lexeme: yarim}, {surface: соат, lexemes: [{lexeme: soat, base: true}, {lexeme: nom}]}]
+      reverse: Ярим соат
+  translations:
+    en: Half an hour.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf11.19
+  node: uz.cf11.all
+  forms:
+    uz-Latn/standard:
+      text: Hamma keldi.
+      tokens: [{surface: Hamma, lexemes: [{lexeme: hamma, base: true}, {lexeme: nom}]}, {surface: keldi, lexemes: [{lexeme: kelmoq, surface: kel, base: true}, {lexeme: past, surface: di}, {lexeme: p3}]}]
+      reverse: Hamma keldi
+    uz-Cyrl/standard:
+      text: Ҳамма келди.
+      tokens: [{surface: Ҳамма, lexemes: [{lexeme: hamma, base: true}, {lexeme: nom}]}, {surface: келди, lexemes: [{lexeme: kelmoq, surface: кел, base: true}, {lexeme: past, surface: ди}, {lexeme: p3}]}]
+      reverse: Ҳамма келди
+  translations:
+    en: |-
+      Everyone came.
+      Everybody came.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf11.20
+  node: uz.cf11.all
+  forms:
+    uz-Latn/standard:
+      text: Barcha qutilar bunda.
+      tokens: [{surface: Barcha, lexeme: barcha}, {surface: qutilar, lexemes: [{lexeme: quti, surface: quti, base: true}, {lexeme: pl, surface: lar}, {lexeme: nom}]}, {surface: bunda, lexemes: [{lexeme: bu,
+              surface: bun, base: true}, {lexeme: loc, surface: da}]}]
+      reverse: Barcha qutilar bunda
+    uz-Cyrl/standard:
+      text: Барча қутилар бунда.
+      tokens: [{surface: Барча, lexeme: barcha}, {surface: қутилар, lexemes: [{lexeme: quti, surface: қути, base: true}, {lexeme: pl, surface: лар}, {lexeme: nom}]}, {surface: бунда, lexemes: [{lexeme: bu,
+              surface: бун, base: true}, {lexeme: loc, surface: да}]}]
+      reverse: Барча қутилар бунда
+  translations:
+    en: All the boxes are here.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf11.21
+  node: uz.cf11.all
+  forms:
+    uz-Latn/standard:
+      text: Har kishi keldi.
+      tokens: [{surface: Har, lexeme: har}, {surface: kishi, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}]}, {surface: keldi, lexemes: [{lexeme: kelmoq, surface: kel, base: true}, {lexeme: past,
+              surface: di}, {lexeme: p3}]}]
+      reverse: Har kishi keldi
+    uz-Cyrl/standard:
+      text: Ҳар киши келди.
+      tokens: [{surface: Ҳар, lexeme: har}, {surface: киши, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}]}, {surface: келди, lexemes: [{lexeme: kelmoq, surface: кел, base: true}, {lexeme: past,
+              surface: ди}, {lexeme: p3}]}]
+      reverse: Ҳар киши келди
+  translations:
+    en: |-
+      Every person came.
+      Each person came.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf11.22
+  node: uz.cf11.all
+  forms:
+    uz-Latn/standard:
+      text: Hech kim kelmadi.
+      tokens: [{surface: Hech, lexeme: hech}, {surface: kim, lexemes: [{lexeme: kim, base: true}, {lexeme: nom}]}, {surface: kelmadi, lexemes: [{lexeme: kelmoq, surface: kel, base: true}, {lexeme: neg,
+              surface: ma}, {lexeme: past, surface: di}, {lexeme: p3}]}]
+      reverse: Hech kim kelmadi
+    uz-Cyrl/standard:
+      text: Ҳеч ким келмади.
+      tokens: [{surface: Ҳеч, lexeme: hech}, {surface: ким, lexemes: [{lexeme: kim, base: true}, {lexeme: nom}]}, {surface: келмади, lexemes: [{lexeme: kelmoq, surface: кел, base: true}, {lexeme: neg, surface: ма},
+            {lexeme: past, surface: ди}, {lexeme: p3}]}]
+      reverse: Ҳеч ким келмади
+  translations:
+    en: |-
+      No one came.
+      Nobody came.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf11.23
+  node: uz.cf11.all
+  forms:
+    uz-Latn/standard:
+      text: Nechta qalam bor?
+      tokens: [{surface: Nechta, lexemes: [{lexeme: necha, surface: Nech, base: true}, {lexeme: count, surface: ta}]}, {surface: qalam, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}]}, {surface: bor,
+          lexeme: bor}]
+      reverse: Nechta qalam bor
+    uz-Cyrl/standard:
+      text: Нечта қалам бор?
+      tokens: [{surface: Нечта, lexemes: [{lexeme: necha, surface: Неч, base: true}, {lexeme: count, surface: та}]}, {surface: қалам, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}]}, {surface: бор,
+          lexeme: bor}]
+      reverse: Нечта қалам бор
+  translations:
+    en: How many pens are there?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf11.24
+  node: uz.cf11.all
+  forms:
+    uz-Latn/standard:
+      text: Qancha?
+      tokens: [{surface: Qancha, lexeme: qancha}]
+      reverse: Qancha
+    uz-Cyrl/standard:
+      text: Қанча?
+      tokens: [{surface: Қанча, lexeme: qancha}]
+      reverse: Қанча
+  translations:
+    en: |-
+      How much?
+      How many?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf11.25
+  node: uz.cf11.more
+  forms:
+    uz-Latn/standard:
+      text: Bu juda yaxshi.
+      tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: juda, lexeme: juda}, {surface: yaxshi, lexeme: yaxshi}]
+      reverse: Bu juda yaxshi
+    uz-Cyrl/standard:
+      text: Бу жуда яхши.
+      tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: жуда, lexeme: juda}, {surface: яхши, lexeme: yaxshi}]
+      reverse: Бу жуда яхши
+  translations:
+    en: This is very good.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf11.26
+  node: uz.cf11.more
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Yana keling!
+      tokens: [{surface: Yana, lexeme: yana}, {surface: keling, lexemes: [{lexeme: kelmoq, surface: kel, base: true}, {lexeme: imp, surface: ing}]}]
+      reverse: Yana keling
+    uz-Cyrl/standard:
+      text: Яна келинг!
+      tokens: [{surface: Яна, lexeme: yana}, {surface: келинг, lexemes: [{lexeme: kelmoq, surface: кел, base: true}, {lexeme: imp, surface: инг}]}]
+      reverse: Яна келинг
+  translations:
+    en: |-
+      Come again!
+      Please come again!
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf11.27
+  node: uz.cf11.more
+  forms:
+    uz-Latn/standard:
+      text: Qaysi quti?
+      tokens: [{surface: Qaysi, lexeme: qaysi}, {surface: quti, lexemes: [{lexeme: quti, base: true}, {lexeme: nom}]}]
+      reverse: Qaysi quti
+    uz-Cyrl/standard:
+      text: Қайси қути?
+      tokens: [{surface: Қайси, lexeme: qaysi}, {surface: қути, lexemes: [{lexeme: quti, base: true}, {lexeme: nom}]}]
+      reverse: Қайси қути
+  translations:
+    en: Which box?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf11.28
+  node: uz.cf11.more
+  forms:
+    uz-Latn/standard:
+      text: U eshikda turdi.
+      tokens: [{surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: eshikda, lexemes: [{lexeme: eshik, surface: eshik, base: true}, {lexeme: loc, surface: da}]}, {surface: turdi, lexemes: [
+            {lexeme: turmoq, surface: tur, base: true}, {lexeme: past, surface: di}, {lexeme: p3}]}]
+      reverse: U eshikda turdi
+    uz-Cyrl/standard:
+      text: У эшикда турди.
+      tokens: [{surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: эшикда, lexemes: [{lexeme: eshik, surface: эшик, base: true}, {lexeme: loc, surface: да}]}, {surface: турди, lexemes: [
+            {lexeme: turmoq, surface: тур, base: true}, {lexeme: past, surface: ди}, {lexeme: p3}]}]
+      reverse: У эшикда турди
+  translations:
+    en: |-
+      He stood at the door.
+      She was standing at the door.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf11.29
+  node: uz.cf11.more
+  forms:
+    uz-Latn/standard:
+      text: Kitob oʻqimoq yaxshi.
+      tokens: [{surface: Kitob, lexemes: [{lexeme: kitob, base: true}, {lexeme: nom}]}, {surface: oʻqimoq, lexemes: [{lexeme: oqimoq, surface: oʻqi, base: true}, {lexeme: inf, surface: moq}]}, {surface: yaxshi,
+          lexeme: yaxshi}]
+      reverse: Kitob oʻqimoq yaxshi
+    uz-Cyrl/standard:
+      text: Китоб ўқимоқ яхши.
+      tokens: [{surface: Китоб, lexemes: [{lexeme: kitob, base: true}, {lexeme: nom}]}, {surface: ўқимоқ, lexemes: [{lexeme: oqimoq, surface: ўқи, base: true}, {lexeme: inf, surface: моқ}]}, {surface: яхши,
+          lexeme: yaxshi}]
+      reverse: Китоб ўқимоқ яхши
+  translations:
+    en: |-
+      Reading books is good.
+      To read books is good.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
