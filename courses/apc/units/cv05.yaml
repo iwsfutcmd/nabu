@@ -1,0 +1,594 @@
+# apc's closed-first track (ADR 0162), vocabulary phase, unit 5: likes, free time, going out.
+# Written by the track's generator (reference library: nabu/notes/apc/closed); drafted by an LLM, every sentence REVIEW.
+id: cv05
+title:
+  en: What I like
+cefr: A1
+phase: vocabulary
+nodes:
+- id: apc.cv05.like
+  kind: lesson
+  introduces:
+  - lexeme:7abb
+  - lexeme:ba7r
+  - lexeme:jabal
+  - lexeme:musi2a
+  - lexeme:football
+- id: apc.cv05.listen-watch
+  kind: lesson
+  introduces:
+  - lexeme:sama3
+  - lexeme:shef
+  - lexeme:film
+  - lexeme:ktab
+- id: apc.cv05.play
+  kind: lesson
+  introduces:
+  - lexeme:le3eb
+  - lexeme:ghanne
+  - lexeme:ra2as
+  - lexeme:3emel
+  - lexeme:a7la
+- id: apc.cv05.going-out
+  kind: lesson
+  introduces:
+  - lexeme:yalla
+  - lexeme:sahra
+  - lexeme:7afle
+  - lexeme:mabsout
+  - lexeme:ta3ban
+  - lexeme:shabeb
+- id: apc.cv05.story
+  kind: story
+sentences:
+- id: s.cv05.1
+  node: apc.cv05.like
+  forms:
+    apc-Arab/standard:
+      text: بحبّ البحر.
+      tokens: [{surface: بحبّ, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: 7abb, base: true}]}, {surface: البحر, lexemes: [{lexeme: el, surface: ال}, {lexeme: ba7r, surface: بحر, base: true},
+            {lexeme: sg}]}]
+      reverse: بحبّ البحر
+    apc-Latn/arabizi:
+      text: b7ebb el ba7r.
+      tokens: [{surface: b7ebb, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: 7abb, base: true}]}, {surface: el, lexeme: el}, {surface: ba7r, lexemes: [{lexeme: ba7r, base: true}, {lexeme: sg}]}]
+      reverse: b7ebb el ba7r
+  translations:
+    en: |-
+      I like the sea.
+      I love the sea.
+      I like the beach.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv05.2
+  node: apc.cv05.like
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: بتحبّي الجبل؟
+      tokens: [{surface: بتحبّي, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: 7abb, base: true}, {lexeme: fs.verb}], vocalized: بْتْحِبّي}, {surface: الجبل, lexemes: [{lexeme: el, surface: ال}, {
+              lexeme: jabal, surface: جبل, base: true}, {lexeme: sg}]}]
+      reverse: بتحبّي الجبل
+    apc-Latn/arabizi:
+      text: bt7ebbi el jabal?
+      tokens: [{surface: bt7ebbi, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: 7abb, base: true}, {lexeme: fs.verb}]}, {surface: el, lexeme: el}, {surface: jabal, lexemes: [{lexeme: jabal, base: true},
+            {lexeme: sg}]}]
+      reverse: bt7ebbi el jabal
+  translations:
+    en: |-
+      Do you like the mountains?
+      Do you like the mountain?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv05.3
+  node: apc.cv05.like
+  forms:
+    apc-Arab/standard:
+      text: رامي بيحبّ الموسيقى كتير.
+      tokens: [{surface: رامي, lexeme: rami}, {surface: بيحبّ, lexemes: [{lexeme: ind}, {lexeme: impf-3}, {lexeme: 7abb, base: true}, {lexeme: ms.verb}]}, {surface: الموسيقى, lexemes: [{lexeme: el, surface: ال},
+            {lexeme: musi2a, surface: موسيقى, base: true}, {lexeme: sg}]}, {surface: كتير, lexeme: ktir}]
+      reverse: رامي بيحبّ الموسيقى كتير
+    apc-Latn/arabizi:
+      text: Rami by7ebb el musi2a ktir.
+      tokens: [{surface: Rami, lexeme: rami}, {surface: by7ebb, lexemes: [{lexeme: ind}, {lexeme: impf-3}, {lexeme: 7abb, base: true}, {lexeme: ms.verb}]}, {surface: el, lexeme: el}, {surface: musi2a, lexemes: [
+            {lexeme: musi2a, base: true}, {lexeme: sg}]}, {surface: ktir, lexeme: ktir}]
+      reverse: Rami by7ebb el musi2a ktir
+  translations:
+    en: |-
+      Rami really likes music.
+      Rami loves music.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv05.4
+  node: apc.cv05.like
+  forms:
+    apc-Arab/standard:
+      text: ما بحبّ الفوتبول أبدا.
+      tokens: [{surface: ما, lexeme: ma}, {surface: بحبّ, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: 7abb, base: true}]}, {surface: الفوتبول, lexemes: [{lexeme: el, surface: ال}, {lexeme: football,
+              surface: فوتبول, base: true}, {lexeme: sg}]}, {surface: أبدا, lexeme: abadan}]
+      reverse: ما بحبّ الفوتبول أبدا
+    apc-Latn/arabizi:
+      text: ma b7ebb el football abadan.
+      tokens: [{surface: ma, lexeme: ma}, {surface: b7ebb, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: 7abb, base: true}]}, {surface: el, lexeme: el}, {surface: football, lexemes: [{lexeme: football,
+              base: true}, {lexeme: sg}]}, {surface: abadan, lexeme: abadan}]
+      reverse: ma b7ebb el football abadan
+  translations:
+    en: |-
+      I don't like football at all.
+      I don't like soccer at all.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv05.5
+  node: apc.cv05.like
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    apc-Arab/standard:
+      text: شو بتحبّوا أكتر؟
+      tokens: [{surface: شو, lexeme: shu}, {surface: بتحبّوا, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: 7abb, base: true}, {lexeme: pl.verb}]}, {surface: أكتر, lexeme: aktar}]
+      reverse: شو بتحبّوا أكتر
+    apc-Latn/arabizi:
+      text: shu bt7ebbo aktar?
+      tokens: [{surface: shu, lexeme: shu}, {surface: bt7ebbo, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: 7abb, base: true}, {lexeme: pl.verb}]}, {surface: aktar, lexeme: aktar}]
+      reverse: shu bt7ebbo aktar
+  translations:
+    en: |-
+      What do you like more?
+      What do you like best?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv05.6
+  node: apc.cv05.listen-watch
+  forms:
+    apc-Arab/standard:
+      text: بسمع موسيقى كلّ يوم.
+      tokens: [{surface: بسمع, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: sama3, base: true}]}, {surface: موسيقى, lexemes: [{lexeme: musi2a, base: true}, {lexeme: sg}]}, {surface: كلّ, lexeme: kell},
+        {surface: يوم, lexemes: [{lexeme: yom, base: true}, {lexeme: sg}]}]
+      reverse: بسمع موسيقى كلّ يوم
+    apc-Latn/arabizi:
+      text: bisma3 musi2a kell yom.
+      tokens: [{surface: bisma3, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: sama3, base: true}]}, {surface: musi2a, lexemes: [{lexeme: musi2a, base: true}, {lexeme: sg}]}, {surface: kell, lexeme: kell},
+        {surface: yom, lexemes: [{lexeme: yom, base: true}, {lexeme: sg}]}]
+      reverse: bisma3 musi2a kell yom
+  translations:
+    en: I listen to music every day.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv05.7
+  node: apc.cv05.listen-watch
+  forms:
+    apc-Arab/standard:
+      text: نور عم تسمع موسيقى.
+      tokens: [{surface: نور, lexeme: nour}, {surface: عم, lexeme: 3am}, {surface: تسمع, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: sama3, base: true}]}, {surface: موسيقى, lexemes: [{lexeme: musi2a,
+              base: true}, {lexeme: sg}]}]
+      reverse: نور عم تسمع موسيقى
+    apc-Latn/arabizi:
+      text: Nour 3am tesma3 musi2a.
+      tokens: [{surface: Nour, lexeme: nour}, {surface: 3am, lexeme: 3am}, {surface: tesma3, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: sama3, base: true}]}, {surface: musi2a, lexemes: [{lexeme: musi2a,
+              base: true}, {lexeme: sg}]}]
+      reverse: Nour 3am tesma3 musi2a
+  translations:
+    en: |-
+      Nour is listening to music.
+      Nour's listening to music.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv05.8
+  node: apc.cv05.listen-watch
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: شفت الفيلم؟
+      tokens: [{surface: شفت, lexemes: [{lexeme: shef, base: true}, {lexeme: perf-2ms}]}, {surface: الفيلم, lexemes: [{lexeme: el, surface: ال}, {lexeme: film, surface: فيلم, base: true}, {lexeme: sg}]}]
+      reverse: شفت الفيلم
+    apc-Latn/arabizi:
+      text: sheft el film?
+      tokens: [{surface: sheft, lexemes: [{lexeme: shef, base: true}, {lexeme: perf-2ms}]}, {surface: el, lexeme: el}, {surface: film, lexemes: [{lexeme: film, base: true}, {lexeme: sg}]}]
+      reverse: sheft el film
+  translations:
+    en: |-
+      Did you see the film?
+      Did you see the movie?
+      Have you seen the film?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv05.9
+  node: apc.cv05.listen-watch
+  forms:
+    apc-Arab/standard:
+      text: إيه، شفته مبارح.
+      tokens: [{surface: إيه, lexeme: eh}, {surface: شفته, lexemes: [{lexeme: shef, surface: شفت, base: true}, {lexeme: perf-1sg}, {lexeme: obj-3ms, surface: ه}]}, {surface: مبارح, lexeme: mbere7}]
+      reverse: إيه شفته مبارح
+    apc-Latn/arabizi:
+      text: eh, shefto mbere7.
+      tokens: [{surface: eh, lexeme: eh}, {surface: shefto, lexemes: [{lexeme: shef, surface: shefto, base: true}, {lexeme: perf-1sg}, {lexeme: obj-3ms, surface: ''}]}, {surface: mbere7, lexeme: mbere7}]
+      reverse: eh shefto mbere7
+  translations:
+    en: Yes, I saw it yesterday.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv05.10
+  node: apc.cv05.listen-watch
+  forms:
+    apc-Arab/standard:
+      text: هيدا الكتاب حلو كتير.
+      tokens: [{surface: هيدا, lexeme: hayda}, {surface: الكتاب, lexemes: [{lexeme: el, surface: ال}, {lexeme: ktab, surface: كتاب, base: true}, {lexeme: sg}]}, {surface: حلو, lexemes: [{lexeme: 7elo, base: true},
+            {lexeme: ms}]}, {surface: كتير, lexeme: ktir}]
+      reverse: هيدا الكتاب حلو كتير
+    apc-Latn/arabizi:
+      text: hayda el ktab 7elo ktir.
+      tokens: [{surface: hayda, lexeme: hayda}, {surface: el, lexeme: el}, {surface: ktab, lexemes: [{lexeme: ktab, base: true}, {lexeme: sg}]}, {surface: 7elo, lexemes: [{lexeme: 7elo, base: true}, {lexeme: ms}]},
+        {surface: ktir, lexeme: ktir}]
+      reverse: hayda el ktab 7elo ktir
+  translations:
+    en: |-
+      This book is very good.
+      This book is really nice.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv05.11
+  node: apc.cv05.play
+  forms:
+    apc-Arab/standard:
+      text: الولاد عم يلعبوا برّى.
+      tokens: [{surface: الولاد, lexemes: [{lexeme: el, surface: ال}, {lexeme: wlad, surface: ولاد, base: true}, {lexeme: sg}]}, {surface: عم, lexeme: 3am}, {surface: يلعبوا, lexemes: [{lexeme: sub}, {
+              lexeme: impf-3}, {lexeme: le3eb, base: true}, {lexeme: pl.verb}]}, {surface: برّى, lexeme: barra}]
+      reverse: الولاد عم يلعبوا برّى
+    apc-Latn/arabizi:
+      text: el wlad 3am yel3abo barra.
+      tokens: [{surface: el, lexeme: el}, {surface: wlad, lexemes: [{lexeme: wlad, base: true}, {lexeme: sg}]}, {surface: 3am, lexeme: 3am}, {surface: yel3abo, lexemes: [{lexeme: sub}, {lexeme: impf-3},
+            {lexeme: le3eb, base: true}, {lexeme: pl.verb}]}, {surface: barra, lexeme: barra}]
+      reverse: el wlad 3am yel3abo barra
+  translations:
+    en: |-
+      The children are playing outside.
+      The kids are playing outside.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv05.12
+  node: apc.cv05.play
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: بتلعب فوتبول؟
+      tokens: [{surface: بتلعب, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: le3eb, base: true}, {lexeme: ms.verb}]}, {surface: فوتبول, lexemes: [{lexeme: football, base: true}, {lexeme: sg}]}]
+      reverse: بتلعب فوتبول
+    apc-Latn/arabizi:
+      text: btil3ab football?
+      tokens: [{surface: btil3ab, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: le3eb, base: true}, {lexeme: ms.verb}]}, {surface: football, lexemes: [{lexeme: football, base: true}, {lexeme: sg}]}]
+      reverse: btil3ab football
+  translations:
+    en: |-
+      Do you play football?
+      Do you play soccer?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv05.13
+  node: apc.cv05.play
+  forms:
+    apc-Arab/standard:
+      text: نور بتغنّي حلو.
+      tokens: [{surface: نور, lexeme: nour}, {surface: بتغنّي, lexemes: [{lexeme: ind}, {lexeme: impf-3fs}, {lexeme: ghanne, base: true}]}, {surface: حلو, lexemes: [{lexeme: 7elo, base: true}, {lexeme: ms}]}]
+      reverse: نور بتغنّي حلو
+    apc-Latn/arabizi:
+      text: Nour btghanni 7elo.
+      tokens: [{surface: Nour, lexeme: nour}, {surface: btghanni, lexemes: [{lexeme: ind}, {lexeme: impf-3fs}, {lexeme: ghanne, base: true}]}, {surface: 7elo, lexemes: [{lexeme: 7elo, base: true}, {lexeme: ms}]}]
+      reverse: Nour btghanni 7elo
+  translations:
+    en: |-
+      Nour sings beautifully.
+      Nour sings well.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv05.14
+  node: apc.cv05.play
+  forms:
+    apc-Arab/standard:
+      text: تا نرقص!
+      tokens: [{surface: تا, lexeme: ta}, {surface: نرقص, lexemes: [{lexeme: sub}, {lexeme: impf-1pl}, {lexeme: ra2as, base: true}]}]
+      reverse: تا نرقص
+    apc-Latn/arabizi:
+      text: ta ner2os!
+      tokens: [{surface: ta, lexeme: ta}, {surface: ner2os, lexemes: [{lexeme: sub}, {lexeme: impf-1pl}, {lexeme: ra2as, base: true}]}]
+      reverse: ta ner2os
+  translations:
+    en: Let's dance!
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv05.15
+  node: apc.cv05.play
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: شو عم تعمل؟
+      tokens: [{surface: شو, lexeme: shu}, {surface: عم, lexeme: 3am}, {surface: تعمل, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: 3emel, base: true}, {lexeme: ms.verb}]}]
+      reverse: شو عم تعمل
+    apc-Latn/arabizi:
+      text: shu 3am ta3mel?
+      tokens: [{surface: shu, lexeme: shu}, {surface: 3am, lexeme: 3am}, {surface: ta3mel, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: 3emel, base: true}, {lexeme: ms.verb}]}]
+      reverse: shu 3am ta3mel
+  translations:
+    en: What are you doing?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv05.16
+  node: apc.cv05.play
+  forms:
+    apc-Arab/standard:
+      text: الموسيقى أحلى من الفوتبول.
+      tokens: [{surface: الموسيقى, lexemes: [{lexeme: el, surface: ال}, {lexeme: musi2a, surface: موسيقى, base: true}, {lexeme: sg}]}, {surface: أحلى, lexeme: a7la}, {surface: من, lexeme: men.than}, {surface: الفوتبول,
+          lexemes: [{lexeme: el, surface: ال}, {lexeme: football, surface: فوتبول, base: true}, {lexeme: sg}]}]
+      reverse: الموسيقى أحلى من الفوتبول
+    apc-Latn/arabizi:
+      text: el musi2a a7la men el football.
+      tokens: [{surface: el, lexeme: el}, {surface: musi2a, lexemes: [{lexeme: musi2a, base: true}, {lexeme: sg}]}, {surface: a7la, lexeme: a7la}, {surface: men, lexeme: men.than}, {surface: el, lexeme: el},
+        {surface: football, lexemes: [{lexeme: football, base: true}, {lexeme: sg}]}]
+      reverse: el musi2a a7la men el football
+  translations:
+    en: |-
+      Music is nicer than football.
+      Music is better than football.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv05.17
+  node: apc.cv05.going-out
+  forms:
+    apc-Arab/standard:
+      text: يلّا، تا نروح!
+      tokens: [{surface: يلّا, lexeme: yalla, vocalized: يَلّا}, {surface: تا, lexeme: ta}, {surface: نروح, lexemes: [{lexeme: sub}, {lexeme: impf-1pl}, {lexeme: ra7, base: true}]}]
+      reverse: يلّا تا نروح
+    apc-Latn/arabizi:
+      text: yalla, ta nru7!
+      tokens: [{surface: yalla, lexeme: yalla}, {surface: ta, lexeme: ta}, {surface: nru7, lexemes: [{lexeme: sub}, {lexeme: impf-1pl}, {lexeme: ra7, base: true}]}]
+      reverse: yalla ta nru7
+  translations:
+    en: |-
+      Come on, let's go!
+      OK, let's go!
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv05.18
+  node: apc.cv05.going-out
+  forms:
+    apc-Arab/standard:
+      text: في سهرة بكرا؟
+      tokens: [{surface: في, lexeme: fi}, {surface: سهرة, lexemes: [{lexeme: sahra, base: true}, {lexeme: sg}]}, {surface: بكرا, lexeme: bukra}]
+      reverse: في سهرة بكرا
+    apc-Latn/arabizi:
+      text: fi sahra bukra?
+      tokens: [{surface: fi, lexeme: fi}, {surface: sahra, lexemes: [{lexeme: sahra, base: true}, {lexeme: sg}]}, {surface: bukra, lexeme: bukra}]
+      reverse: fi sahra bukra
+  translations:
+    en: |-
+      Is there a party tomorrow?
+      Is there an evening out tomorrow?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv05.19
+  node: apc.cv05.going-out
+  forms:
+    apc-Arab/standard:
+      text: إيه، في حفلة عند رامي.
+      tokens: [{surface: إيه, lexeme: eh}, {surface: في, lexeme: fi}, {surface: حفلة, lexemes: [{lexeme: 7afle, base: true}, {lexeme: sg}]}, {surface: عند, lexeme: 3end}, {surface: رامي, lexeme: rami}]
+      reverse: إيه في حفلة عند رامي
+    apc-Latn/arabizi:
+      text: eh, fi 7afle 3end Rami.
+      tokens: [{surface: eh, lexeme: eh}, {surface: fi, lexeme: fi}, {surface: 7afle, lexemes: [{lexeme: 7afle, base: true}, {lexeme: sg}]}, {surface: 3end, lexeme: 3end}, {surface: Rami, lexeme: rami}]
+      reverse: eh fi 7afle 3end Rami
+  translations:
+    en: |-
+      Yes, there's a party at Rami's.
+      Yes, there is a party at Rami's place.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv05.20
+  node: apc.cv05.going-out
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: كنت مبسوط بالحفلة؟
+      tokens: [{surface: كنت, lexemes: [{lexeme: kan, base: true}, {lexeme: perf-2ms}]}, {surface: مبسوط, lexemes: [{lexeme: mabsout, base: true}, {lexeme: ms}]}, {surface: بالحفلة, lexemes: [{lexeme: b,
+              surface: ب}, {lexeme: el, surface: ال}, {lexeme: 7afle, surface: حفلة, base: true}, {lexeme: sg}]}]
+      reverse: كنت مبسوط بالحفلة
+    apc-Latn/arabizi:
+      text: kent mabsout bel 7afle?
+      tokens: [{surface: kent, lexemes: [{lexeme: kan, base: true}, {lexeme: perf-2ms}]}, {surface: mabsout, lexemes: [{lexeme: mabsout, base: true}, {lexeme: ms}]}, {surface: bel, lexemes: [{lexeme: b,
+              surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: 7afle, lexemes: [{lexeme: 7afle, base: true}, {lexeme: sg}]}]
+      reverse: kent mabsout bel 7afle
+  translations:
+    en: |-
+      Did you have a good time at the party?
+      Were you happy at the party?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv05.21
+  node: apc.cv05.going-out
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    apc-Arab/standard:
+      text: إيه، بسّ أنا تعبان هلّق.
+      tokens: [{surface: إيه, lexeme: eh}, {surface: بسّ, lexeme: bas}, {surface: أنا, lexeme: ana}, {surface: تعبان, lexemes: [{lexeme: ta3ban, base: true}, {lexeme: ms}]}, {surface: هلّق, lexeme: hala2}]
+      reverse: إيه بسّ أنا تعبان هلّق
+    apc-Latn/arabizi:
+      text: eh, bas ana ta3ban hala2.
+      tokens: [{surface: eh, lexeme: eh}, {surface: bas, lexeme: bas}, {surface: ana, lexeme: ana}, {surface: ta3ban, lexemes: [{lexeme: ta3ban, base: true}, {lexeme: ms}]}, {surface: hala2, lexeme: hala2}]
+      reverse: eh bas ana ta3ban hala2
+  translations:
+    en: |-
+      Yes, but I'm tired now.
+      Yes, but now I'm tired.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv05.22
+  node: apc.cv05.going-out
+  forms:
+    apc-Arab/standard:
+      text: الشباب كلّهن بالبحر.
+      tokens: [{surface: الشباب, lexemes: [{lexeme: el, surface: ال}, {lexeme: shabeb, surface: شباب, base: true}, {lexeme: sg}]}, {surface: كلّهن, lexemes: [{lexeme: kell, surface: كلّ, base: true}, {
+              lexeme: poss-3pl, surface: هن}], vocalized: كِلّْهُن}, {surface: بالبحر, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: ba7r, surface: بحر, base: true}, {lexeme: sg}]}]
+      reverse: الشباب كلّهن بالبحر
+    apc-Latn/arabizi:
+      text: el shabeb kellon bel ba7r.
+      tokens: [{surface: el, lexeme: el}, {surface: shabeb, lexemes: [{lexeme: shabeb, base: true}, {lexeme: sg}]}, {surface: kellon, lexemes: [{lexeme: kell, surface: kello, base: true}, {lexeme: poss-3pl,
+              surface: n}]}, {surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: ba7r, lexemes: [{lexeme: ba7r, base: true}, {lexeme: sg}]}]
+      reverse: el shabeb kellon bel ba7r
+  translations:
+    en: |-
+      The guys are all at the beach.
+      All the guys are at the beach.
+      All our friends are at the sea.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+stories:
+- id: apc.story.cv05
+  node: apc.cv05.story
+  title:
+    en: A day at the sea
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+  characters:
+  - id: rami
+    speaker: m
+    name:
+      apc-Arab/standard: رامي
+      apc-Latn/arabizi: Rami
+  - id: nour
+    speaker: f
+    name:
+      apc-Arab/standard: نور
+      apc-Latn/arabizi: Nour
+  steps:
+  - line:
+      speaker: rami
+      forms:
+        apc-Arab/standard:
+          text: نور، بتحبّي البحر؟
+          tokens: [{surface: نور, lexeme: nour}, {surface: بتحبّي, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: 7abb, base: true}, {lexeme: fs.verb}], vocalized: بْتْحِبّي}, {surface: البحر, lexemes: [
+                {lexeme: el, surface: ال}, {lexeme: ba7r, surface: بحر, base: true}, {lexeme: sg}]}]
+        apc-Latn/arabizi:
+          text: Nour, bt7ebbi el ba7r?
+          tokens: [{surface: Nour, lexeme: nour}, {surface: bt7ebbi, lexemes: [{lexeme: ind}, {lexeme: impf-2}, {lexeme: 7abb, base: true}, {lexeme: fs.verb}]}, {surface: el, lexeme: el}, {surface: ba7r,
+              lexemes: [{lexeme: ba7r, base: true}, {lexeme: sg}]}]
+      translations:
+        en: Nour, do you like the sea?
+  - line:
+      speaker: nour
+      forms:
+        apc-Arab/standard:
+          text: إيه، كتير! بسّ بحبّ الجبل أكتر.
+          tokens: [{surface: إيه, lexeme: eh}, {surface: كتير, lexeme: ktir}, {surface: بسّ, lexeme: bas}, {surface: بحبّ, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: 7abb, base: true}]}, {surface: الجبل,
+              lexemes: [{lexeme: el, surface: ال}, {lexeme: jabal, surface: جبل, base: true}, {lexeme: sg}]}, {surface: أكتر, lexeme: aktar}]
+        apc-Latn/arabizi:
+          text: eh, ktir! bas b7ebb el jabal aktar.
+          tokens: [{surface: eh, lexeme: eh}, {surface: ktir, lexeme: ktir}, {surface: bas, lexeme: bas}, {surface: b7ebb, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: 7abb, base: true}]}, {surface: el,
+              lexeme: el}, {surface: jabal, lexemes: [{lexeme: jabal, base: true}, {lexeme: sg}]}, {surface: aktar, lexeme: aktar}]
+      translations:
+        en: Yes, a lot! But I like the mountains more.
+  - choose:
+      prompt:
+        en: What does Nour like more?
+      options:
+      - en: The mountains
+      - en: The sea
+      - en: Football
+      answer: 0
+  - line:
+      speaker: rami
+      forms:
+        apc-Arab/standard:
+          text: الشباب كلّهن بالبحر اليوم. بدّك تروحي؟
+          tokens: [{surface: الشباب, lexemes: [{lexeme: el, surface: ال}, {lexeme: shabeb, surface: شباب, base: true}, {lexeme: sg}]}, {surface: كلّهن, lexemes: [{lexeme: kell, surface: كلّ, base: true},
+                {lexeme: poss-3pl, surface: هن}], vocalized: كِلّْهُن}, {surface: بالبحر, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: ba7r, surface: بحر, base: true}, {lexeme: sg}]},
+            {surface: اليوم, lexemes: [{lexeme: el, surface: ال}, {lexeme: yom, surface: يوم, base: true}, {lexeme: sg}]}, {surface: بدّك, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-2fs,
+                  surface: ك}], vocalized: بَدِّك}, {surface: تروحي, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: ra7, base: true}, {lexeme: fs.verb}]}]
+        apc-Latn/arabizi:
+          text: el shabeb kellon bel ba7r el yom. baddik tru7i?
+          tokens: [{surface: el, lexeme: el}, {surface: shabeb, lexemes: [{lexeme: shabeb, base: true}, {lexeme: sg}]}, {surface: kellon, lexemes: [{lexeme: kell, surface: kello, base: true}, {lexeme: poss-3pl,
+                  surface: n}]}, {surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: ba7r, lexemes: [{lexeme: ba7r, base: true}, {lexeme: sg}]}, {surface: el,
+              lexeme: el}, {surface: yom, lexemes: [{lexeme: yom, base: true}, {lexeme: sg}]}, {surface: baddik, lexemes: [{lexeme: badd, surface: baddi, base: true}, {lexeme: poss-2fs, surface: k}]}, {
+              surface: tru7i, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: ra7, base: true}, {lexeme: fs.verb}]}]
+      translations:
+        en: The guys are all at the beach today. Do you want to go?
+  - line:
+      speaker: nour
+      forms:
+        apc-Arab/standard:
+          text: شو رح نعمل هونيك؟
+          tokens: [{surface: شو, lexeme: shu}, {surface: رح, lexeme: ra7.fut}, {surface: نعمل, lexemes: [{lexeme: sub}, {lexeme: impf-1pl}, {lexeme: 3emel, base: true}]}, {surface: هونيك, lexeme: honik}]
+        apc-Latn/arabizi:
+          text: shu ra7 na3mel honik?
+          tokens: [{surface: shu, lexeme: shu}, {surface: ra7, lexeme: ra7.fut}, {surface: na3mel, lexemes: [{lexeme: sub}, {lexeme: impf-1pl}, {lexeme: 3emel, base: true}]}, {surface: honik, lexeme: honik}]
+      translations:
+        en: What will we do there?
+  - line:
+      speaker: rami
+      forms:
+        apc-Arab/standard:
+          text: منلعب فوتبول، ومنسمع موسيقى.
+          tokens: [{surface: منلعب, lexemes: [{lexeme: ind}, {lexeme: impf-1pl}, {lexeme: le3eb, base: true}]}, {surface: فوتبول, lexemes: [{lexeme: football, base: true}, {lexeme: sg}]}, {surface: ومنسمع,
+              lexemes: [{lexeme: w, surface: و}, {lexeme: ind}, {lexeme: impf-1pl}, {lexeme: sama3, surface: منسمع, base: true}]}, {surface: موسيقى, lexemes: [{lexeme: musi2a, base: true}, {lexeme: sg}]}]
+        apc-Latn/arabizi:
+          text: mnel3ab football, w mnesma3 musi2a.
+          tokens: [{surface: mnel3ab, lexemes: [{lexeme: ind}, {lexeme: impf-1pl}, {lexeme: le3eb, base: true}]}, {surface: football, lexemes: [{lexeme: football, base: true}, {lexeme: sg}]}, {surface: w,
+              lexeme: w}, {surface: mnesma3, lexemes: [{lexeme: ind}, {lexeme: impf-1pl}, {lexeme: sama3, base: true}]}, {surface: musi2a, lexemes: [{lexeme: musi2a, base: true}, {lexeme: sg}]}]
+      translations:
+        en: We'll play football, and we'll listen to music.
+  - line:
+      speaker: nour
+      forms:
+        apc-Arab/standard:
+          text: ما بحبّ الفوتبول، بسّ الموسيقى حلوة. يلّا!
+          tokens: [{surface: ما, lexeme: ma}, {surface: بحبّ, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: 7abb, base: true}]}, {surface: الفوتبول, lexemes: [{lexeme: el, surface: ال}, {lexeme: football,
+                  surface: فوتبول, base: true}, {lexeme: sg}]}, {surface: بسّ, lexeme: bas}, {surface: الموسيقى, lexemes: [{lexeme: el, surface: ال}, {lexeme: musi2a, surface: موسيقى, base: true}, {lexeme: sg}]},
+            {surface: حلوة, lexemes: [{lexeme: 7elo, base: true}, {lexeme: fs}]}, {surface: يلّا, lexeme: yalla, vocalized: يَلّا}]
+        apc-Latn/arabizi:
+          text: ma b7ebb el football, bas el musi2a 7elwe. yalla!
+          tokens: [{surface: ma, lexeme: ma}, {surface: b7ebb, lexemes: [{lexeme: ind}, {lexeme: impf-1sg}, {lexeme: 7abb, base: true}]}, {surface: el, lexeme: el}, {surface: football, lexemes: [{lexeme: football,
+                  base: true}, {lexeme: sg}]}, {surface: bas, lexeme: bas}, {surface: el, lexeme: el}, {surface: musi2a, lexemes: [{lexeme: musi2a, base: true}, {lexeme: sg}]}, {surface: 7elwe, lexemes: [
+                {lexeme: 7elo, base: true}, {lexeme: fs}]}, {surface: yalla, lexeme: yalla}]
+      translations:
+        en: I don't like football, but the music is nice. Let's go!
+  - choose:
+      prompt:
+        en: Why does Nour go?
+      options:
+      - en: For the music
+      - en: For the football
+      - en: Because she is tired
+      answer: 0
