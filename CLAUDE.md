@@ -183,7 +183,9 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - Calibration: `pnpm --filter @nabu/core simulate --out f.jsonl`, then `cd pipeline && uv run nabu calibration f.jsonl`
   or `uv run python notebooks/calibration.py f.jsonl`.
 - Count open mistakes with @nabu/core/learner `practicableMistakes` (the course page does), never `state.mistakes`:
-  a session leaves out templates on a break, items the course no longer makes, and items needing unseen parts.
+  a session leaves out templates on a break, items the course no longer makes, and items needing unseen parts. It
+  brings back a card that waits for a skill shown first (a typed reading, marks put on letters) all the same: missing
+  the card took that skill away, and held back it would be counted and never practised.
   A card about one word of its sentence keeps that word (`Mistake.ask`): the session asks it again (`MakeContext.ask`),
   and only an answer about it closes the mistake (ADR 0037 amendment).
 - The word list (`#/<course>/<orth>/words`): @nabu/core/learner `learnedWords` (lexemes with a reviewed card; script

@@ -10,7 +10,7 @@ import type { LearnerEvent, PartCredit } from "@nabu/schema";
 import { describe, expect, it } from "vitest";
 import { askedParts } from "../src/learner/credit.ts";
 import { cardKey, emptyLearnerState, parseCardKey, plan, practicableMistakes, readingSkill, replay, type LearnerState } from "../src/learner/index.ts";
-import { LISTENING, lessonNodes, skillOf, type Exercise } from "../src/lesson/index.ts";
+import { cardGallery, LISTENING, lessonNodes, skillOf, type Exercise } from "../src/lesson/index.ts";
 import { eventFactory, loadCourse, manifestOf } from "./learner-fixtures.ts";
 
 const NOW = "2026-03-01T08:00:00.000Z";
@@ -68,6 +68,39 @@ describe("the mistakes a session can practise", () => {
     if (card === undefined) throw new Error("the lesson made cards");
     const seenAll: LearnerState = { ...stale, cards: { ...stale.cards, ...Object.fromEntries(carded(unseen.parts).map((part) => [cardKey(part, readingSkill(part), fa.orthography), card])) } };
     expect(practicableMistakes(fa, seenAll).map((ex) => ex.item)).toContain(unseen.id);
+  });
+});
+
+describe("a mistake on a card that waits for a skill shown first", () => {
+  // A typed reading comes after the reading was chosen right, marks put on letters after they were
+  // chosen (ADR 0131, 0137). Missing the card takes that away (a reading missed); the mistakes session
+  // brings the card back all the same, so what the course page counts is what it holds.
+  const NEXT_DAY = "2026-03-02T08:00:00.000Z";
+  const cases = [
+    ["chg", "transcribe"],
+    ["lzh", "transcribe"],
+    ["apc", "vocalize-build"],
+    ["hbo", "vocalize-build"],
+  ] as const;
+  it.each(cases)("%s %s: counted and brought back", (id, template) => {
+    const course = loadCourse(id);
+    const ex = cardGallery(course, 7).find((c) => c.template === template)?.exercise;
+    if (ex === undefined) throw new Error(`${id}'s gallery has a ${template} card`);
+    // Its words met and carded the day before; the card's own skill not shown (it was just missed).
+    const first = lessonNodes(course)[0]?.node.id ?? "";
+    const events = eventFactory(course, manifestOf(id).id);
+    events.at(NOW);
+    const lesson = plan(course, emptyLearnerState(), { mode: "lesson", node: first }, { now: NOW, seed: 3 }).exercises;
+    const card = Object.values(replay([events.started("lesson", first, lesson.length), ...lesson.map((e) => events.answer(e, true, 1))]).cards)[0];
+    if (card === undefined) throw new Error("a lesson makes cards");
+    const asked = askedParts(ex);
+    const state: LearnerState = {
+      ...emptyLearnerState(),
+      cards: Object.fromEntries(ex.parts.map((part) => [cardKey(part, readingSkill(part), course.orthography), card])),
+      mistakes: [{ item: ex.item, template, at: NOW, ...(asked === undefined ? {} : { ask: [...new Set(asked.map(String))].sort() }) }],
+    };
+    expect(practicableMistakes(course, state).map((e) => e.id)).toEqual([ex.id]);
+    expect(plan(course, state, { mode: "mistakes" }, { now: NEXT_DAY, seed: 5 }).exercises.map((e) => e.id)).toEqual([ex.id]);
   });
 });
 

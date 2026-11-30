@@ -379,10 +379,13 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
     kept(PRONOUNCE.has(ex.template) || ex.template === "char-read" || ex.template === "reading-feature" || ex.template === "spelling-choice" ? (askedParts(ex) ?? ex.parts) : ex.parts);
   /** Whether the learner has shown what a card needs shown before it is asked (the fold's `shown`). */
   const readyFor = (ex: Exercise): boolean => {
+    // A mistakes session brings its mistakes back whatever has slipped since: the card was asked once,
+    // and missing it is what took away the skill it waited for (a typed reading missed is a reading
+    // missed). Held back, it would be counted and never practised (practicableMistakes).
+    if (request.mode === "mistakes") return true;
     // A word is built from its parts once each form asked was recognized right: read first, then
-    // written, as a reading is typed after it was chosen (ADR 0131). A mistakes session brings its
-    // mistakes back whatever has slipped since.
-    if (ex.template === "parts-whole" && request.mode !== "mistakes" && !(askedParts(ex) ?? []).every((part) => state.shown[key(part, readingSkill(part))] !== undefined)) return false;
+    // written, as a reading is typed after it was chosen (ADR 0131).
+    if (ex.template === "parts-whole" && !(askedParts(ex) ?? []).every((part) => state.shown[key(part, readingSkill(part))] !== undefined)) return false;
     // A reading typed as text (Schluessel, ADR 0131), or in one of several traditions (ADR 0138), is
     // asked only once the word was read right by choice: its reading shown, as the fold witnesses it.
     const typedAfterChoice = ex.template === "transcribe" && (typedByProfile(ex.scheme) || ex.tradition !== undefined);
