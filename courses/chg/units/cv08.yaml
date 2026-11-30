@@ -1,0 +1,596 @@
+# chg's closed-first track (ADR 0162), vocabulary phase, unit 8: birds and game, stew, people, the market, words and
+# writing. Its story is Babur's (Bāburnāma: the pheasants of Ferghana), as the main track's unit 7 has it; the lessons'
+# sentences were drafted by an LLM (status draft) and await a reviewer.
+# Written by the track's generator (reference library: nabu/notes/chg/closed).
+id: cv08
+title:
+  en: Four men and a pheasant
+cefr: A1
+phase: vocabulary
+nodes:
+- id: chg.cv08.birds
+  kind: lesson
+  introduces:
+  - lexeme:qush
+  - lexeme:awi
+  - lexeme:qirghawul
+  - lexeme:semiz
+  - lexeme:behadd
+- id: chg.cv08.stew
+  kind: lesson
+  introduces:
+  - lexeme:ishkina
+  - lexeme:kishi
+  - lexeme:tugat
+  - lexeme:riwayat
+- id: chg.cv08.speech
+  kind: lesson
+  introduces:
+  - lexeme:shahari
+  - lexeme:bazari
+  - lexeme:turki
+  - lexeme:lafaz
+  - lexeme:qalam
+  - lexeme:rast
+- id: chg.cv08.story
+  kind: story
+sentences:
+- id: s.cv08.1
+  node: chg.cv08.birds
+  forms:
+    chg-Arab/standard:
+      text: قوش.
+      tokens: [{surface: قوش, lexemes: [{lexeme: qush, base: true}, {lexeme: nom}], readings: {schluessel: quš}}]
+      reverse: قوش
+  translations:
+    en: |-
+      A bird.
+      Birds.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv08.2
+  node: chg.cv08.birds
+  forms:
+    chg-Arab/standard:
+      text: اوی قوشلار کوب.
+      tokens: [{surface: اوی, lexeme: awi, readings: {schluessel: awī}}, {surface: قوشلار, lexemes: [{lexeme: qush, surface: قوش, base: true}, {lexeme: pl, surface: لار}, {lexeme: nom}], readings: {schluessel: qušlar}},
+        {surface: کوب, lexeme: kop, readings: {schluessel: köp}}]
+      reverse: اوی قوشلار کوب
+  translations:
+    en: |-
+      There are many game birds.
+      Game birds are plentiful.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv08.3
+  node: chg.cv08.birds
+  forms:
+    chg-Arab/standard:
+      text: قیرغاول.
+      tokens: [{surface: قیرغاول, lexemes: [{lexeme: qirghawul, base: true}, {lexeme: nom}], readings: {schluessel: qirǧawul}}]
+      reverse: قیرغاول
+  translations:
+    en: A pheasant.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv08.4
+  node: chg.cv08.birds
+  forms:
+    chg-Arab/standard:
+      text: قیرغاول سیمیزدور.
+      tokens: [{surface: قیرغاول, lexemes: [{lexeme: qirghawul, base: true}, {lexeme: nom}], readings: {schluessel: qirǧawul}}, {surface: سیمیزدور, lexemes: [{lexeme: semiz, surface: سیمیز, base: true},
+            {lexeme: dur, surface: دور}], readings: {schluessel: semizdur}}]
+      reverse: قیرغاول سیمیزدور
+  translations:
+    en: The pheasant is fat.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv08.5
+  node: chg.cv08.birds
+  forms:
+    chg-Arab/standard:
+      text: بو ولایتنینک قیرغاولی بیحد سیمیز بولور.
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: ولایتنینک, lexemes: [{lexeme: wilayat, surface: ولایت, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: wilāyatniŋ}},
+        {surface: قیرغاولی, lexemes: [{lexeme: qirghawul, surface: قیرغاول, base: true}, {lexeme: poss3, surface: ی}, {lexeme: nom}], readings: {schluessel: qirǧawuli}}, {surface: بیحد, lexeme: behadd,
+          readings: {schluessel: bē-ḥadd}}, {surface: سیمیز, lexeme: semiz, readings: {schluessel: semiz}}, {surface: بولور, lexemes: [{lexeme: bol, surface: بول, base: true}, {lexeme: aor, surface: ور},
+            {lexeme: p3}], readings: {schluessel: bolur}}]
+      reverse: بو ولایتنینک قیرغاولی بیحد سیمیز بولور
+  translations:
+    en: |-
+      The pheasants of this country are endlessly fat.
+      This country's pheasants are fat beyond measure.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv08.6
+  node: chg.cv08.stew
+  forms:
+    chg-Arab/standard:
+      text: اشکنه.
+      tokens: [{surface: اشکنه, lexemes: [{lexeme: ishkina, base: true}, {lexeme: nom}], readings: {schluessel: iškina}}]
+      reverse: اشکنه
+  translations:
+    en: |-
+      Stew.
+      Soup.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv08.7
+  node: chg.cv08.stew
+  forms:
+    chg-Arab/standard:
+      text: کشی.
+      tokens: [{surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}]
+      reverse: کشی
+  translations:
+    en: |-
+      A person.
+      Someone.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv08.8
+  node: chg.cv08.stew
+  forms:
+    chg-Arab/standard:
+      text: تورت کشی بیر قیرغاول ییدیلار.
+      tokens: [{surface: تورت, lexeme: tort, readings: {schluessel: tört}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: بیر, lexeme: bir,
+          readings: {schluessel: bir}}, {surface: قیرغاول, lexemes: [{lexeme: qirghawul, base: true}, {lexeme: nom}], readings: {schluessel: qirǧawul}}, {surface: ییدیلار, lexemes: [{lexeme: ye, surface: یی,
+              base: true}, {lexeme: past, surface: دی}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: yedilär}}]
+      reverse: تورت کشی بیر قیرغاول ییدیلار
+  translations:
+    en: |-
+      Four men ate one pheasant.
+      Four people ate a pheasant.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv08.9
+  node: chg.cv08.stew
+  forms:
+    chg-Arab/standard:
+      text: "اولار اشکنه\u200cنی توکاتا المادیلار."
+      tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: "اشکنه\u200cنی", lexemes: [{lexeme: ishkina, surface: "اشکنه\u200c", base: true}, {lexeme: acc,
+              surface: نی}], readings: {schluessel: iškina·ni}}, {surface: توکاتا, lexemes: [{lexeme: tugat, surface: توکات, base: true}, {lexeme: cv-a, surface: ا}], readings: {schluessel: tügätä}}, {
+          surface: المادیلار, lexemes: [{lexeme: al, surface: ال, base: true}, {lexeme: neg, surface: ما}, {lexeme: past, surface: دی}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: almadilar}}]
+      reverse: "اولار اشکنه\u200cنی توکاتا المادیلار"
+  translations:
+    en: |-
+      They could not finish the stew.
+      They couldn't finish the soup.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv08.10
+  node: chg.cv08.stew
+  forms:
+    chg-Arab/standard:
+      text: روایت.
+      tokens: [{surface: روایت, lexemes: [{lexeme: riwayat, base: true}, {lexeme: nom}], readings: {schluessel: riwāyat}}]
+      reverse: روایت
+  translations:
+    en: |-
+      A story.
+      An account.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv08.11
+  node: chg.cv08.stew
+  forms:
+    chg-Arab/standard:
+      text: انداق روایت قیلدیلار کیم اول کلدی.
+      tokens: [{surface: انداق, lexeme: andaq, readings: {schluessel: andaq}}, {surface: روایت, lexemes: [{lexeme: riwayat, base: true}, {lexeme: nom}], readings: {schluessel: riwāyat}}, {surface: قیلدیلار,
+          lexemes: [{lexeme: qil, surface: قیل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: qildilar}}, {surface: کیم, lexeme: kim.that,
+          readings: {schluessel: kim}}, {surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: کلدی, lexemes: [{lexeme: kal, surface: کل, base: true},
+            {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}]
+      reverse: انداق روایت قیلدیلار کیم اول کلدی
+  translations:
+    en: |-
+      They tell that he came.
+      The story goes that she came.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv08.12
+  node: chg.cv08.speech
+  forms:
+    chg-Arab/standard:
+      text: شهری و بازاری.
+      tokens: [{surface: شهری, lexemes: [{lexeme: shahari, base: true}, {lexeme: nom}], readings: {schluessel: šaharī}}, {surface: و, lexeme: wa, readings: {schluessel: wä}}, {surface: بازاری, lexemes: [
+            {lexeme: bazari, base: true}, {lexeme: nom}], readings: {schluessel: bāzārī}}]
+      reverse: شهری و بازاری
+  translations:
+    en: |-
+      Townsmen and market people.
+      The city people and the people of the bazaar.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv08.13
+  node: chg.cv08.speech
+  forms:
+    chg-Arab/standard:
+      text: ترکی.
+      tokens: [{surface: ترکی, lexemes: [{lexeme: turki, base: true}, {lexeme: nom}], readings: {schluessel: Turkī}}]
+      reverse: ترکی
+  translations:
+    en: |-
+      Turki.
+      The Turkic language.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv08.14
+  node: chg.cv08.speech
+  forms:
+    chg-Arab/standard:
+      text: شهریلار ترکی بیلادورلار.
+      tokens: [{surface: شهریلار, lexemes: [{lexeme: shahari, surface: شهری, base: true}, {lexeme: pl, surface: لار}, {lexeme: nom}], readings: {schluessel: šaharīlar}}, {surface: ترکی, lexemes: [{lexeme: turki,
+              base: true}, {lexeme: nom}], readings: {schluessel: Turkī}}, {surface: بیلادورلار, lexemes: [{lexeme: bil, surface: بیل, base: true}, {lexeme: pres, surface: ا}, {lexeme: p3.dur, surface: دور},
+            {lexeme: p3pl, surface: لار}], readings: {schluessel: bilädurlar}}]
+      reverse: شهریلار ترکی بیلادورلار
+  translations:
+    en: The townsmen know Turki.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv08.15
+  node: chg.cv08.speech
+  forms:
+    chg-Arab/standard:
+      text: لفظ.
+      tokens: [{surface: لفظ, lexemes: [{lexeme: lafaz, base: true}, {lexeme: nom}], readings: {schluessel: lafaẓ}}]
+      reverse: لفظ
+  translations:
+    en: |-
+      Speech.
+      A word.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv08.16
+  node: chg.cv08.speech
+  forms:
+    chg-Arab/standard:
+      text: قلم.
+      tokens: [{surface: قلم, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}], readings: {schluessel: qalam}}]
+      reverse: قلم
+  translations:
+    en: |-
+      A pen.
+      Writing.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv08.17
+  node: chg.cv08.speech
+  forms:
+    chg-Arab/standard:
+      text: "ایلنینک لفظی قلم بیله راست\u200cدور."
+      tokens: [{surface: ایلنینک, lexemes: [{lexeme: el, surface: ایل, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: elniŋ}}, {surface: لفظی, lexemes: [{lexeme: lafaz, surface: لفظ,
+              base: true}, {lexeme: poss3, surface: ی}, {lexeme: nom}], readings: {schluessel: lafaẓi}}, {surface: قلم, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}], readings: {schluessel: qalam}},
+        {surface: بیله, lexeme: bila, readings: {schluessel: bilä}}, {surface: "راست\u200cدور", lexemes: [{lexeme: rast, surface: "راست\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: rāst·dur}}]
+      reverse: "ایلنینک لفظی قلم بیله راست\u200cدور"
+  translations:
+    en: |-
+      The people's speech is the same as the written word.
+      The people speak as they write.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+stories:
+- id: chg.story.cv08
+  node: chg.cv08.story
+  title:
+    en: 'Four men and a pheasant (Babur, Bāburnāma: Andijan)'
+  steps:
+  - line:
+      forms:
+        chg-Arab/standard:
+          text: اوی قوشی داغی کوب بولور.
+          tokens:
+          - surface: اوی
+            lexeme: awi
+            readings:
+              schluessel: awī
+          - surface: قوشی
+            lexemes:
+            - lexeme: qush
+              surface: قوش
+              base: true
+            - lexeme: poss3
+              surface: ی
+            - lexeme: nom
+            readings:
+              schluessel: quši
+          - surface: داغی
+            lexeme: daghi
+            readings:
+              schluessel: daǧi
+          - surface: کوب
+            lexeme: kop
+            readings:
+              schluessel: köp
+          - surface: بولور
+            lexemes:
+            - lexeme: bol
+              surface: بول
+              base: true
+            - lexeme: aor
+              surface: ور
+            - lexeme: p3
+            readings:
+              schluessel: bolur
+      translations:
+        en: Its game birds are also plentiful.
+  - line:
+      forms:
+        chg-Arab/standard:
+          text: قیرغاولی بیحد سیمیز بولور.
+          tokens:
+          - surface: قیرغاولی
+            lexemes:
+            - lexeme: qirghawul
+              surface: قیرغاول
+              base: true
+            - lexeme: poss3
+              surface: ی
+            - lexeme: nom
+            readings:
+              schluessel: qirǧawuli
+          - surface: بیحد
+            lexeme: behadd
+            readings:
+              schluessel: bē-ḥadd
+          - surface: سیمیز
+            lexeme: semiz
+            readings:
+              schluessel: semiz
+          - surface: بولور
+            lexemes:
+            - lexeme: bol
+              surface: بول
+              base: true
+            - lexeme: aor
+              surface: ور
+            - lexeme: p3
+            readings:
+              schluessel: bolur
+      translations:
+        en: Its pheasants are endlessly fat.
+  - line:
+      forms:
+        chg-Arab/standard:
+          text: "انداق روایت قیلدیلار کیم، بیر قیرغاولنی اشکنه\u200cسی بیله تورت کیشی ییب توکاتا المایدور."
+          tokens:
+          - surface: انداق
+            lexeme: andaq
+            readings:
+              schluessel: andaq
+          - surface: روایت
+            lexemes:
+            - lexeme: riwayat
+              base: true
+            - lexeme: nom
+            readings:
+              schluessel: riwāyat
+          - surface: قیلدیلار
+            lexemes:
+            - lexeme: qil
+              surface: قیل
+              base: true
+            - lexeme: past
+              surface: دی
+            - lexeme: p3
+            - lexeme: p3pl
+              surface: لار
+            readings:
+              schluessel: qildilar
+          - surface: کیم
+            lexeme: kim.that
+            readings:
+              schluessel: kim
+          - surface: بیر
+            lexeme: bir
+            readings:
+              schluessel: bir
+          - surface: قیرغاولنی
+            lexemes:
+            - lexeme: qirghawul
+              surface: قیرغاول
+              base: true
+            - lexeme: acc
+              surface: نی
+            readings:
+              schluessel: qirǧawulni
+          - surface: "اشکنه\u200cسی"
+            lexemes:
+            - lexeme: ishkina
+              surface: "اشکنه\u200c"
+              base: true
+            - lexeme: poss3
+              surface: سی
+            - lexeme: nom
+            readings:
+              schluessel: iškina·si
+          - surface: بیله
+            lexeme: bila
+            readings:
+              schluessel: bilä
+          - surface: تورت
+            lexeme: tort
+            readings:
+              schluessel: tört
+          - surface: کیشی
+            lexemes:
+            - lexeme: kishi
+              base: true
+            - lexeme: nom
+            readings:
+              schluessel: kiši
+          - surface: ییب
+            lexemes:
+            - lexeme: ye
+              surface: یی
+              base: true
+            - lexeme: cv-p
+              surface: ب
+            readings:
+              schluessel: yep
+          - surface: توکاتا
+            lexemes:
+            - lexeme: tugat
+              surface: توکات
+              base: true
+            - lexeme: cv-a
+              surface: ا
+            readings:
+              schluessel: tügätä
+          - surface: المایدور
+            lexemes:
+            - lexeme: al
+              surface: ال
+              base: true
+            - lexeme: neg
+              surface: ما
+            - lexeme: pres
+              surface: ی
+            - lexeme: p3.dur
+              surface: دور
+            readings:
+              schluessel: almaydur
+      translations:
+        en: They tell that four men cannot finish one pheasant with its stew.
+  - choose:
+      prompt:
+        en: What can four men not finish?
+      options:
+      - en: One pheasant with its stew
+      - en: A sack of pears
+      - en: A pot of tea
+      answer: 0
+  - line:
+      forms:
+        chg-Arab/standard:
+          text: "شهری و بازاری\u200cسیدا ترکی بیلماس کیشی یوقتور."
+          tokens:
+          - surface: شهری
+            lexemes:
+            - lexeme: shahari
+              base: true
+            - lexeme: nom
+            readings:
+              schluessel: šaharī
+          - surface: و
+            lexeme: wa
+            readings:
+              schluessel: wä
+          - surface: "بازاری\u200cسیدا"
+            lexemes:
+            - lexeme: bazari
+              surface: "بازاری\u200c"
+              base: true
+            - lexeme: poss3
+              surface: سی
+            - lexeme: loc
+              surface: دا
+            readings:
+              schluessel: bāzārī·sida
+          - surface: ترکی
+            lexemes:
+            - lexeme: turki
+              base: true
+            - lexeme: nom
+            readings:
+              schluessel: Turkī
+          - surface: بیلماس
+            lexemes:
+            - lexeme: bil
+              surface: بیل
+              base: true
+            - lexeme: aor-neg
+              surface: ماس
+            - lexeme: p3
+            readings:
+              schluessel: bilmäs
+          - surface: کیشی
+            lexemes:
+            - lexeme: kishi
+              base: true
+            - lexeme: nom
+            readings:
+              schluessel: kiši
+          - surface: یوقتور
+            lexemes:
+            - lexeme: yoq
+              surface: یوق
+              base: true
+            - lexeme: dur
+              surface: تور
+            readings:
+              schluessel: yoqtur
+      translations:
+        en: There is no one in its city or its market who does not know Turki.
+  - line:
+      ask: arrange
+      forms:
+        chg-Arab/standard:
+          text: "ایلی\u200cنینک لفظی قلم بیله راست\u200cتور."
+          tokens:
+          - surface: "ایلی\u200cنینک"
+            lexemes:
+            - lexeme: el
+              surface: ایل
+              base: true
+            - lexeme: poss3
+              surface: "ی\u200c"
+            - lexeme: gen
+              surface: نینک
+            readings:
+              schluessel: eli·niŋ
+          - surface: لفظی
+            lexemes:
+            - lexeme: lafaz
+              surface: لفظ
+              base: true
+            - lexeme: poss3
+              surface: ی
+            - lexeme: nom
+            readings:
+              schluessel: lafaẓi
+          - surface: قلم
+            lexemes:
+            - lexeme: qalam
+              base: true
+            - lexeme: nom
+            readings:
+              schluessel: qalam
+          - surface: بیله
+            lexeme: bila
+            readings:
+              schluessel: bilä
+          - surface: "راست\u200cتور"
+            lexemes:
+            - lexeme: rast
+              surface: "راست\u200c"
+              base: true
+            - lexeme: dur
+              surface: تور
+            readings:
+              schluessel: rāst·tur
+      translations:
+        en: The people's speech is the same as the written word.
+  - choose:
+      prompt:
+        en: What language do the people of Andijan speak?
+      options:
+      - en: Turki, as it is written
+      - en: Only Persian
+      - en: Arabic
+      answer: 0

@@ -1,0 +1,511 @@
+# chg's closed-first track (ADR 0162), vocabulary phase, unit 6: a capital, its grain, grapes and pears, a fortress and
+# its people. Its story is Babur's (Bāburnāma: Andijan), as the main track's unit 3 has it; the lessons' sentences
+# were drafted by an LLM (status draft) and await a reviewer.
+# Written by the track's generator (reference library: nabu/notes/chg/closed).
+id: cv06
+title:
+  en: The pears of Andijan
+cefr: A1
+phase: vocabulary
+nodes:
+- id: chg.cv06.capital
+  kind: lesson
+  introduces:
+  - lexeme:paytakht
+  - lexeme:wafir
+  - lexeme:el
+- id: chg.cv06.grapes-pears
+  kind: lesson
+  introduces:
+  - lexeme:uzum
+  - lexeme:nashpati
+- id: chg.cv06.fortress
+  kind: lesson
+  introduces:
+  - lexeme:qurghan
+  - lexeme:ulugh
+- id: chg.cv06.story
+  kind: story
+sentences:
+- id: s.cv06.1
+  node: chg.cv06.capital
+  forms:
+    chg-Arab/standard:
+      text: "پای\u200cتخت."
+      tokens: [{surface: "پای\u200cتخت", lexemes: [{lexeme: paytakht, base: true}, {lexeme: nom}], readings: {schluessel: pāy·taḫt}}]
+      reverse: "پای\u200cتخت"
+  translations:
+    en: |-
+      A capital.
+      The capital city.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv06.2
+  node: chg.cv06.capital
+  forms:
+    chg-Arab/standard:
+      text: "اندجان فرغانه\u200cنینک پای\u200cتختی\u200cدور."
+      tokens: [{surface: اندجان, lexemes: [{lexeme: andijan, base: true}, {lexeme: nom}], readings: {schluessel: Andijān}}, {surface: "فرغانه\u200cنینک", lexemes: [{lexeme: farghana, surface: "فرغانه\u200c", base: true},
+            {lexeme: gen, surface: نینک}], readings: {schluessel: Farǧāna·niŋ}}, {surface: "پای\u200cتختی\u200cدور", lexemes: [{lexeme: paytakht, surface: "پای\u200cتخت", base: true}, {lexeme: poss3, surface: "ی\u200c"}, {
+              lexeme: nom}, {lexeme: dur, surface: دور}], readings: {schluessel: pāy·taḫti·dur}}]
+      reverse: "اندجان فرغانه\u200cنینک پای\u200cتختی\u200cدور"
+  translations:
+    en: Andijan is the capital of Ferghana.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv06.3
+  node: chg.cv06.capital
+  forms:
+    chg-Arab/standard:
+      text: اشلیغ وافر.
+      tokens: [{surface: اشلیغ, lexemes: [{lexeme: ashligh, base: true}, {lexeme: nom}], readings: {schluessel: ašliǧ}}, {surface: وافر, lexeme: wafir, readings: {schluessel: wāfir}}]
+      reverse: اشلیغ وافر
+  translations:
+    en: |-
+      The grain is abundant.
+      Grain is ample.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv06.4
+  node: chg.cv06.capital
+  forms:
+    chg-Arab/standard:
+      text: "پای\u200cتختته اشلیغ وافردور."
+      tokens: [{surface: "پای\u200cتختته", lexemes: [{lexeme: paytakht, surface: "پای\u200cتخت", base: true}, {lexeme: loc, surface: ته}], readings: {schluessel: pāy·taḫtta}}, {surface: اشلیغ, lexemes: [{lexeme: ashligh,
+              base: true}, {lexeme: nom}], readings: {schluessel: ašliǧ}}, {surface: وافردور, lexemes: [{lexeme: wafir, surface: وافر, base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: wāfirdur}}]
+      reverse: "پای\u200cتختته اشلیغ وافردور"
+  translations:
+    en: In the capital the grain is abundant.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv06.5
+  node: chg.cv06.capital
+  forms:
+    chg-Arab/standard:
+      text: ایل.
+      tokens: [{surface: ایل, lexemes: [{lexeme: el, base: true}, {lexeme: nom}], readings: {schluessel: el}}]
+      reverse: ایل
+  translations:
+    en: |-
+      A people.
+      The people.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv06.6
+  node: chg.cv06.capital
+  forms:
+    chg-Arab/standard:
+      text: "ایلی تورک\u200cدور."
+      tokens: [{surface: ایلی, lexemes: [{lexeme: el, surface: ایل, base: true}, {lexeme: poss3, surface: ی}, {lexeme: nom}], readings: {schluessel: eli}}, {surface: "تورک\u200cدور", lexemes: [{lexeme: turk,
+              surface: "تورک\u200c", base: true}, {lexeme: nom}, {lexeme: dur, surface: دور}], readings: {schluessel: Türk·dur}}]
+      reverse: "ایلی تورک\u200cدور"
+  translations:
+    en: |-
+      Its people are Turks.
+      Its people are Turkic.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv06.7
+  node: chg.cv06.grapes-pears
+  forms:
+    chg-Arab/standard:
+      text: اوزوم.
+      tokens: [{surface: اوزوم, lexemes: [{lexeme: uzum, base: true}, {lexeme: nom}], readings: {schluessel: üzüm}}]
+      reverse: اوزوم
+  translations:
+    en: |-
+      Grapes.
+      A grape.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv06.8
+  node: chg.cv06.grapes-pears
+  forms:
+    chg-Arab/standard:
+      text: اوزوم یخشی بولور.
+      tokens: [{surface: اوزوم, lexemes: [{lexeme: uzum, base: true}, {lexeme: nom}], readings: {schluessel: üzüm}}, {surface: یخشی, lexeme: yakhshi, readings: {schluessel: yaḫši}}, {surface: بولور, lexemes: [
+            {lexeme: bol, surface: بول, base: true}, {lexeme: aor, surface: ور}, {lexeme: p3}], readings: {schluessel: bolur}}]
+      reverse: اوزوم یخشی بولور
+  translations:
+    en: |-
+      The grapes are good.
+      Grapes grow well.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv06.9
+  node: chg.cv06.grapes-pears
+  forms:
+    chg-Arab/standard:
+      text: ناشپاتی.
+      tokens: [{surface: ناشپاتی, lexemes: [{lexeme: nashpati, base: true}, {lexeme: nom}], readings: {schluessel: našpati}}]
+      reverse: ناشپاتی
+  translations:
+    en: |-
+      A pear.
+      Pears.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv06.10
+  node: chg.cv06.grapes-pears
+  forms:
+    chg-Arab/standard:
+      text: "اندجاننینک ناشپاتیسی یخشی\u200cدور."
+      tokens: [{surface: اندجاننینک, lexemes: [{lexeme: andijan, surface: اندجان, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: Andijānniŋ}}, {surface: ناشپاتیسی, lexemes: [{lexeme: nashpati,
+              surface: ناشپاتی, base: true}, {lexeme: poss3, surface: سی}, {lexeme: nom}], readings: {schluessel: našpatisi}}, {surface: "یخشی\u200cدور", lexemes: [{lexeme: yakhshi, surface: "یخشی\u200c", base: true},
+            {lexeme: dur, surface: دور}], readings: {schluessel: yaḫši·dur}}]
+      reverse: "اندجاننینک ناشپاتیسی یخشی\u200cدور"
+  translations:
+    en: |-
+      The pears of Andijan are good.
+      Andijan's pears are good.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv06.11
+  node: chg.cv06.grapes-pears
+  forms:
+    chg-Arab/standard:
+      text: "بو ناشپاتی اندین یخشیراق\u200cدور."
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: ناشپاتی, lexemes: [{lexeme: nashpati, base: true}, {lexeme: nom}], readings: {schluessel: našpati}}, {surface: اندین, lexemes: [
+            {lexeme: ul, surface: ان, base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: andin}}, {surface: "یخشیراق\u200cدور", lexemes: [{lexeme: yakhshi, surface: یخشی, base: true}, {lexeme: cmp,
+              surface: "راق\u200c"}, {lexeme: dur, surface: دور}], readings: {schluessel: yaḫširaq·dur}}]
+      reverse: "بو ناشپاتی اندین یخشیراق\u200cدور"
+  translations:
+    en: |-
+      This pear is better than that one.
+      This pear is better than that.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv06.12
+  node: chg.cv06.fortress
+  forms:
+    chg-Arab/standard:
+      text: قورغان.
+      tokens: [{surface: قورغان, lexemes: [{lexeme: qurghan, base: true}, {lexeme: nom}], readings: {schluessel: qurǧan}}]
+      reverse: قورغان
+  translations:
+    en: |-
+      A fortress.
+      A castle.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv06.13
+  node: chg.cv06.fortress
+  forms:
+    chg-Arab/standard:
+      text: اولوغ قورغان.
+      tokens: [{surface: اولوغ, lexeme: ulugh, readings: {schluessel: uluǧ}}, {surface: قورغان, lexemes: [{lexeme: qurghan, base: true}, {lexeme: nom}], readings: {schluessel: qurǧan}}]
+      reverse: اولوغ قورغان
+  translations:
+    en: |-
+      A great fortress.
+      A big castle.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv06.14
+  node: chg.cv06.fortress
+  forms:
+    chg-Arab/standard:
+      text: "بو قورغان اولوغراق\u200cدور."
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: قورغان, lexemes: [{lexeme: qurghan, base: true}, {lexeme: nom}], readings: {schluessel: qurǧan}}, {surface: "اولوغراق\u200cدور",
+          lexemes: [{lexeme: ulugh, surface: اولوغ, base: true}, {lexeme: cmp, surface: "راق\u200c"}, {lexeme: dur, surface: دور}], readings: {schluessel: uluǧraq·dur}}]
+      reverse: "بو قورغان اولوغراق\u200cدور"
+  translations:
+    en: |-
+      This fortress is greater.
+      This castle is bigger.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv06.15
+  node: chg.cv06.fortress
+  forms:
+    chg-Arab/standard:
+      text: موندین اولوغراق قورغان یوق.
+      tokens: [{surface: موندین, lexemes: [{lexeme: bu, surface: مون, base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: mundin}}, {surface: اولوغراق, lexemes: [{lexeme: ulugh, surface: اولوغ,
+              base: true}, {lexeme: cmp, surface: راق}], readings: {schluessel: uluǧraq}}, {surface: قورغان, lexemes: [{lexeme: qurghan, base: true}, {lexeme: nom}], readings: {schluessel: qurǧan}}, {surface: یوق,
+          lexeme: yoq, readings: {schluessel: yoq}}]
+      reverse: موندین اولوغراق قورغان یوق
+  translations:
+    en: |-
+      There is no greater fortress than this.
+      There is no fortress bigger than this one.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cv06.16
+  node: chg.cv06.fortress
+  forms:
+    chg-Arab/standard:
+      text: قورغاننینک ایلی قایده؟
+      tokens: [{surface: قورغاننینک, lexemes: [{lexeme: qurghan, surface: قورغان, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: qurǧanniŋ}}, {surface: ایلی, lexemes: [{lexeme: el, surface: ایل,
+              base: true}, {lexeme: poss3, surface: ی}, {lexeme: nom}], readings: {schluessel: eli}}, {surface: قایده, lexeme: qayda, readings: {schluessel: qayda}}]
+      reverse: قورغاننینک ایلی قایده
+  translations:
+    en: Where are the people of the fortress?
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+stories:
+- id: chg.story.cv06
+  node: chg.cv06.story
+  title:
+    en: 'The pears of Andijan (Babur, Bāburnāma: Andijan)'
+  steps:
+  - line:
+      forms:
+        chg-Arab/standard:
+          text: "فرغانه ولایتی\u200cنینک پای\u200cتختی\u200cدور."
+          tokens:
+          - surface: فرغانه
+            lexemes:
+            - lexeme: farghana
+              base: true
+            - lexeme: nom
+            readings:
+              schluessel: Farǧāna
+          - surface: "ولایتی\u200cنینک"
+            lexemes:
+            - lexeme: wilayat
+              surface: ولایت
+              base: true
+            - lexeme: poss3
+              surface: "ی\u200c"
+            - lexeme: gen
+              surface: نینک
+            readings:
+              schluessel: wilāyati·niŋ
+          - surface: "پای\u200cتختی\u200cدور"
+            lexemes:
+            - lexeme: paytakht
+              surface: "پای\u200cتخت"
+              base: true
+            - lexeme: poss3
+              surface: "ی\u200c"
+            - lexeme: nom
+            - lexeme: dur
+              surface: دور
+            readings:
+              schluessel: pāy·taḫti·dur
+      translations:
+        en: It is the capital of the country of Ferghana.
+  - line:
+      forms:
+        chg-Arab/standard:
+          text: اشلیغی وافر.
+          tokens:
+          - surface: اشلیغی
+            lexemes:
+            - lexeme: ashligh
+              surface: اشلیغ
+              base: true
+            - lexeme: poss3
+              surface: ی
+            - lexeme: nom
+            readings:
+              schluessel: ašliǧi
+          - surface: وافر
+            lexeme: wafir
+            readings:
+              schluessel: wāfir
+      translations:
+        en: Its grain is abundant.
+  - line:
+      forms:
+        chg-Arab/standard:
+          text: "میوه\u200cسی فراوان، و اوزومی یخشی بولور."
+          tokens:
+          - surface: "میوه\u200cسی"
+            lexemes:
+            - lexeme: mewa
+              surface: "میوه\u200c"
+              base: true
+            - lexeme: poss3
+              surface: سی
+            - lexeme: nom
+            readings:
+              schluessel: mewä·si
+          - surface: فراوان
+            lexeme: farawan
+            readings:
+              schluessel: farāwān
+          - surface: و
+            lexeme: wa
+            readings:
+              schluessel: wä
+          - surface: اوزومی
+            lexemes:
+            - lexeme: uzum
+              surface: اوزوم
+              base: true
+            - lexeme: poss3
+              surface: ی
+            - lexeme: nom
+            readings:
+              schluessel: üzümi
+          - surface: یخشی
+            lexeme: yakhshi
+            readings:
+              schluessel: yaḫši
+          - surface: بولور
+            lexemes:
+            - lexeme: bol
+              surface: بول
+              base: true
+            - lexeme: aor
+              surface: ور
+            - lexeme: p3
+            readings:
+              schluessel: bolur
+      translations:
+        en: Its fruit is plentiful, and its grapes are good.
+  - choose:
+      prompt:
+        en: What grows well in Andijan?
+      options:
+      - en: Grapes and other fruit
+      - en: Only grain
+      - en: 'Nothing: the land is poor'
+      answer: 0
+  - line:
+      forms:
+        chg-Arab/standard:
+          text: "اندجان\u200cنینک ناشپاتی\u200cسیدین یخشیراق ناشپاتی بولماس."
+          tokens:
+          - surface: "اندجان\u200cنینک"
+            lexemes:
+            - lexeme: andijan
+              surface: "اندجان\u200c"
+              base: true
+            - lexeme: gen
+              surface: نینک
+            readings:
+              schluessel: Andijān·niŋ
+          - surface: "ناشپاتی\u200cسیدین"
+            lexemes:
+            - lexeme: nashpati
+              surface: "ناشپاتی\u200c"
+              base: true
+            - lexeme: poss3
+              surface: سی
+            - lexeme: abl
+              surface: دین
+            readings:
+              schluessel: našpati·sidin
+          - surface: یخشیراق
+            lexemes:
+            - lexeme: yakhshi
+              surface: یخشی
+              base: true
+            - lexeme: cmp
+              surface: راق
+            readings:
+              schluessel: yaḫširaq
+          - surface: ناشپاتی
+            lexemes:
+            - lexeme: nashpati
+              base: true
+            - lexeme: nom
+            readings:
+              schluessel: našpati
+          - surface: بولماس
+            lexemes:
+            - lexeme: bol
+              surface: بول
+              base: true
+            - lexeme: aor-neg
+              surface: ماس
+            - lexeme: p3
+            readings:
+              schluessel: bolmas
+      translations:
+        en: There are no pears better than the pears of Andijan.
+  - line:
+      forms:
+        chg-Arab/standard:
+          text: موندین اولوغراق قورغان یوقتور.
+          tokens:
+          - surface: موندین
+            lexemes:
+            - lexeme: bu
+              surface: مون
+              base: true
+            - lexeme: abl
+              surface: دین
+            readings:
+              schluessel: mundin
+          - surface: اولوغراق
+            lexemes:
+            - lexeme: ulugh
+              surface: اولوغ
+              base: true
+            - lexeme: cmp
+              surface: راق
+            readings:
+              schluessel: uluǧraq
+          - surface: قورغان
+            lexemes:
+            - lexeme: qurghan
+              base: true
+            - lexeme: nom
+            readings:
+              schluessel: qurǧan
+          - surface: یوقتور
+            lexemes:
+            - lexeme: yoq
+              surface: یوق
+              base: true
+            - lexeme: dur
+              surface: تور
+            readings:
+              schluessel: yoqtur
+      translations:
+        en: There is no greater fortress than this one.
+  - choose:
+      prompt:
+        en: What does Babur say of Andijan's pears?
+      options:
+      - en: None are better.
+      - en: They are bitter.
+      - en: They come from Samarkand.
+      answer: 0
+  - line:
+      ask: arrange
+      forms:
+        chg-Arab/standard:
+          text: "ایلی تورک\u200cدور."
+          tokens:
+          - surface: ایلی
+            lexemes:
+            - lexeme: el
+              surface: ایل
+              base: true
+            - lexeme: poss3
+              surface: ی
+            - lexeme: nom
+            readings:
+              schluessel: eli
+          - surface: "تورک\u200cدور"
+            lexemes:
+            - lexeme: turk
+              surface: "تورک\u200c"
+              base: true
+            - lexeme: nom
+            - lexeme: dur
+              surface: دور
+            readings:
+              schluessel: Türk·dur
+      translations:
+        en: Its people are Turks.
