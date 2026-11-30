@@ -168,6 +168,14 @@ lexemes:
   spelled: {apc-Arab/standard: [عزم], apc-Latn/arabizi: [3azam]}
   forms:
   - {feats: {Aspect: Imp, Mood: Sub, Number: Sing, Person: '1'}, spelled: {apc-Arab/standard: [اعزم], apc-Latn/arabizi: [a3zm]}, status: pinned}
+- id: lexeme:3elbe
+  pos: NOUN
+  gloss: {en: box; tin}
+  notes: {en: 'Plural: علب, 3elab. REVIEW (closed-first host).'}
+  form: "عِلْبٜة"
+  spelled: {apc-Arab/standard: [علبة], apc-Latn/arabizi: [3elbe]}
+  forms:
+  - {form: "عِلَب", feats: {Number: Plur}, spelled: {apc-Arab/standard: [علب], apc-Latn/arabizi: [3elab]}, status: pinned}
 - id: lexeme:3emel
   pos: VERB
   gloss: {en: do; make}
@@ -523,6 +531,13 @@ lexemes:
   gloss: {en: September}
   form: "أَيْلُول"
   spelled: {apc-Arab/standard: [أيلول], apc-Latn/arabizi: [aylul]}
+- id: lexeme:ayya
+  pos: DET
+  feats: {PronType: Int}
+  gloss: {en: which}
+  notes: {en: 'ayya mefte7? which key? Kline (p. 46) writes it أيّ; also ayy. REVIEW.'}
+  form: "أَيَّا"
+  spelled: {apc-Arab/standard: [أيّا], apc-Latn/arabizi: [ayya]}
 - id: lexeme:ayyar
   pos: PROPN
   gloss: {en: May}
@@ -742,6 +757,14 @@ lexemes:
   notes: {en: 'A woman, or a feminine noun: دافية, dafye.'}
   form: دَافِي
   spelled: {apc-Arab/standard: [دافي], apc-Latn/arabizi: [dafi]}
+- id: lexeme:dafter
+  pos: NOUN
+  gloss: {en: notebook; exercise book}
+  notes: {en: 'Plural: دفاتر, dafeter. REVIEW (closed-first host).'}
+  form: "دَفْتَر"
+  spelled: {apc-Arab/standard: [دفتر], apc-Latn/arabizi: [daftar]}
+  forms:
+  - {form: "دَف\u065cاتِر", feats: {Number: Plur}, spelled: {apc-Arab/standard: [دفاتر], apc-Latn/arabizi: [dafeter]}, status: pinned}
 - id: lexeme:dakhl
   pos: INTJ
   gloss: {en: 'excuse me; please (with an ending: dakhlak to a man, dakhlkon to several people)'}
@@ -956,6 +979,12 @@ lexemes:
   gloss: {en: cup (for coffee)}
   form: "فِنْج\u065cان"
   spelled: {apc-Arab/standard: [فنجان], apc-Latn/arabizi: [fenjen]}
+- id: lexeme:fer7an
+  pos: ADJ
+  gloss: {en: glad; happy}
+  notes: {en: 'A woman: فرحانة, fer7ane. REVIEW (closed-first host).'}
+  form: "فِرْحَان"
+  spelled: {apc-Arab/standard: [فرحان], apc-Latn/arabizi: [fer7an]}
 - id: lexeme:fi
   pos: VERB
   requires: []
@@ -1095,6 +1124,29 @@ lexemes:
   form: "هَيدِي"  # REVIEW: the course marks the glide bare (هَيدي, its reviewed clips), where it writes َيْ elsewhere
   citation: {Gender: Fem, Number: Sing}  # its tokens' values: a word of its own, cited there
   spelled: {apc-Arab/standard: [هيدي], apc-Latn/arabizi: [hayde]}
+- id: lexeme:haydek
+  pos: PRON
+  feats: {PronType: Dem}
+  gloss: {en: that (masculine)}
+  notes: {en: 'Feminine: هيديك, haydik (Kline p. 43).'}
+  form: "هَيدٜاك"
+  spelled: {apc-Arab/standard: [هيداك], apc-Latn/arabizi: [haydek]}
+- id: lexeme:haydik
+  pos: PRON
+  feats: {PronType: Dem}
+  gloss: {en: that (feminine)}
+  notes: {en: 'Also haydike (Kline p. 43).'}
+  form: "هَيدِيك"
+  citation: {Gender: Fem, Number: Sing}
+  spelled: {apc-Arab/standard: [هيديك], apc-Latn/arabizi: [haydik]}
+- id: lexeme:haydol
+  pos: PRON
+  feats: {PronType: Dem}
+  gloss: {en: these}
+  notes: {en: 'Also haydole (Kline p. 43). One form for men, women and things.'}
+  form: "هَيد\u065dول"
+  citation: {Number: Plur}
+  spelled: {apc-Arab/standard: [هيدول], apc-Latn/arabizi: [haydol]}
 - id: lexeme:hdiyye
   pos: NOUN
   gloss: {en: present; gift}
@@ -1119,6 +1171,14 @@ lexemes:
   form: "هِيِّ"
   citation: {Gender: Fem, Number: Sing}  # its tokens' values: a word of its own, cited there
   spelled: {apc-Arab/standard: [هي], apc-Latn/arabizi: [hiyye]}
+- id: lexeme:holik
+  pos: PRON
+  feats: {PronType: Dem}
+  gloss: {en: those}
+  notes: {en: 'Also hawdik (Kline p. 43).'}
+  form: "ه\u065dولِيك"
+  citation: {Number: Plur}
+  spelled: {apc-Arab/standard: [هوليك], apc-Latn/arabizi: [holik]}
 - id: lexeme:hon
   pos: ADV
   feats: {PronType: Dem}
@@ -1804,6 +1864,14 @@ lexemes:
   gloss: {en: who}
   form: "مِين"
   spelled: {apc-Arab/standard: [مين], apc-Latn/arabizi: [meen]}
+- id: lexeme:mefte7
+  pos: NOUN
+  gloss: {en: key}
+  notes: {en: 'Plural: مفاتيح, mfeti7. REVIEW (closed-first host).'}
+  form: "مِفْت\u065cاح"
+  spelled: {apc-Arab/standard: [مفتاح], apc-Latn/arabizi: [mefte7]}
+  forms:
+  - {form: "مْف\u065cاتِيح", feats: {Number: Plur}, spelled: {apc-Arab/standard: [مفاتيح], apc-Latn/arabizi: [mfeti7]}, status: pinned}
 - id: lexeme:mele7
   pos: NOUN
   gloss: {en: salt}
@@ -1889,6 +1957,12 @@ lexemes:
   gloss: {en: music}
   form: "مُوسِيقَى"
   spelled: {apc-Arab/standard: [موسيقى], apc-Latn/arabizi: [musi2a]}
+- id: lexeme:na3san
+  pos: ADJ
+  gloss: {en: sleepy}
+  notes: {en: 'A woman: نعسانة, na3sane. REVIEW (closed-first host).'}
+  form: "نَعْسَان"
+  spelled: {apc-Arab/standard: [نعسان], apc-Latn/arabizi: [na3san]}
 - id: lexeme:nafs
   pos: DET
   gloss: {en: same}
@@ -1961,6 +2035,12 @@ lexemes:
   notes: {en: 'w nos: and a half (half past).'}
   form: "نُصّ"
   spelled: {apc-Arab/standard: [نصّ], apc-Latn/arabizi: [nos]}
+- id: lexeme:nour
+  pos: PROPN
+  feats: {Gender: Fem}
+  gloss: {en: Nour (a woman's name)}
+  form: "نُور"
+  spelled: {apc-Arab/standard: [نور], apc-Latn/arabizi: [Nour]}
 - id: lexeme:obj-1pl
   pos: PRON
   'on': {at: after, complete: true}
@@ -2207,6 +2287,11 @@ lexemes:
   gloss: {en: spring}
   form: رَبِيع
   spelled: {apc-Arab/standard: [ربيع], apc-Latn/arabizi: [rabi3]}
+- id: lexeme:rami
+  pos: PROPN
+  gloss: {en: Rami (a man's name)}
+  form: "رَامِي"
+  spelled: {apc-Arab/standard: [رامي], apc-Latn/arabizi: [Rami]}
 - id: lexeme:ras
   pos: NOUN
   gloss: {en: head}

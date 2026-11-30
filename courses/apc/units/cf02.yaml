@@ -1,0 +1,497 @@
+# apc's closed-first track (ADR 0162), unit 2: this and that (hayda, hayde, haydol; haydek, haydik, holik), the article
+# el and hal- (this, joined), a noun's plural, hon and honik, eh and la2 (Kline p. 8, 43-44, 58-59).
+# Written by the track's generator (reference library: nabu/notes/apc/closed); drafted by an LLM, every sentence REVIEW.
+id: cf02
+title:
+  en: This, that, the
+cefr: A1
+nodes:
+- id: apc.cf02.this
+  kind: lesson
+  introduces:
+  - lexeme:hayda
+  - lexeme:mefte7
+  - lexeme:sg
+  - lexeme:hayde
+  - lexeme:3elbe
+  - lexeme:dafter
+  - lexeme:eh
+  - lexeme:la2
+- id: apc.cf02.the
+  kind: lesson
+  introduces:
+  - lexeme:el
+  - lexeme:hon
+  - lexeme:honik
+  - lexeme:hal
+- id: apc.cf02.that
+  kind: lesson
+  introduces:
+  - lexeme:haydek
+  - lexeme:haydik
+- id: apc.cf02.these-those
+  kind: lesson
+  introduces:
+  - lexeme:haydol
+  - lexeme:pl.noun
+  - lexeme:holik
+- id: apc.cf02.here-there
+  kind: lesson
+  introduces: []
+sentences:
+- id: s.cf02.1
+  node: apc.cf02.this
+  forms:
+    apc-Arab/standard:
+      text: هيدا مفتاح.
+      tokens: [{surface: هيدا, lexeme: hayda}, {surface: مفتاح, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}]
+      reverse: هيدا مفتاح
+    apc-Latn/arabizi:
+      text: hayda mefte7.
+      tokens: [{surface: hayda, lexeme: hayda}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}]
+      reverse: hayda mefte7
+  translations:
+    en: This is a key.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf02.2
+  node: apc.cf02.this
+  forms:
+    apc-Arab/standard:
+      text: هيدي علبة.
+      tokens: [{surface: هيدي, lexeme: hayde}, {surface: علبة, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}]
+      reverse: هيدي علبة
+    apc-Latn/arabizi:
+      text: hayde 3elbe.
+      tokens: [{surface: hayde, lexeme: hayde}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}]
+      reverse: hayde 3elbe
+  translations:
+    en: This is a box.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf02.3
+  node: apc.cf02.this
+  forms:
+    apc-Arab/standard:
+      text: هيدا دفتر.
+      tokens: [{surface: هيدا, lexeme: hayda}, {surface: دفتر, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}]
+      reverse: هيدا دفتر
+    apc-Latn/arabizi:
+      text: hayda daftar.
+      tokens: [{surface: hayda, lexeme: hayda}, {surface: daftar, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}]
+      reverse: hayda daftar
+  translations:
+    en: This is a notebook.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf02.4
+  node: apc.cf02.this
+  forms:
+    apc-Arab/standard:
+      text: إيه، هيدا مفتاح.
+      tokens: [{surface: إيه, lexeme: eh}, {surface: هيدا, lexeme: hayda}, {surface: مفتاح, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}]
+      reverse: إيه هيدا مفتاح
+    apc-Latn/arabizi:
+      text: eh, hayda mefte7.
+      tokens: [{surface: eh, lexeme: eh}, {surface: hayda, lexeme: hayda}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}]
+      reverse: eh hayda mefte7
+  translations:
+    en: Yes, this is a key.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf02.5
+  node: apc.cf02.this
+  forms:
+    apc-Arab/standard:
+      text: لأ، هيدي مش علبة.
+      tokens: [{surface: لأ, lexeme: la2}, {surface: هيدي, lexeme: hayde}, {surface: مش, lexeme: mish}, {surface: علبة, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}]
+      reverse: لأ هيدي مش علبة
+    apc-Latn/arabizi:
+      text: la2, hayde mish 3elbe.
+      tokens: [{surface: la2, lexeme: la2}, {surface: hayde, lexeme: hayde}, {surface: mish, lexeme: mish}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}]
+      reverse: la2 hayde mish 3elbe
+  translations:
+    en: |-
+      No, this isn't a box.
+      No, this is not a box.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf02.6
+  node: apc.cf02.the
+  forms:
+    apc-Arab/standard:
+      text: هيدا المفتاح.
+      tokens: [{surface: هيدا, lexeme: hayda}, {surface: المفتاح, lexemes: [{lexeme: el, surface: ال}, {lexeme: mefte7, surface: مفتاح, base: true}, {lexeme: sg}]}]
+      reverse: هيدا المفتاح
+    apc-Latn/arabizi:
+      text: hayda el mefte7.
+      tokens: [{surface: hayda, lexeme: hayda}, {surface: el, lexeme: el}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}]
+      reverse: hayda el mefte7
+  translations:
+    en: This is the key.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf02.7
+  node: apc.cf02.the
+  forms:
+    apc-Arab/standard:
+      text: هيدي العلبة.
+      tokens: [{surface: هيدي, lexeme: hayde}, {surface: العلبة, lexemes: [{lexeme: el, surface: ال}, {lexeme: 3elbe, surface: علبة, base: true}, {lexeme: sg}]}]
+      reverse: هيدي العلبة
+    apc-Latn/arabizi:
+      text: hayde el 3elbe.
+      tokens: [{surface: hayde, lexeme: hayde}, {surface: el, lexeme: el}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}]
+      reverse: hayde el 3elbe
+  translations:
+    en: This is the box.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf02.8
+  node: apc.cf02.the
+  forms:
+    apc-Arab/standard:
+      text: المفتاح هون.
+      tokens: [{surface: المفتاح, lexemes: [{lexeme: el, surface: ال}, {lexeme: mefte7, surface: مفتاح, base: true}, {lexeme: sg}]}, {surface: هون, lexeme: hon}]
+      reverse: المفتاح هون
+    apc-Latn/arabizi:
+      text: el mefte7 hon.
+      tokens: [{surface: el, lexeme: el}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}, {surface: hon, lexeme: hon}]
+      reverse: el mefte7 hon
+  translations:
+    en: |-
+      The key is here.
+      The key's here.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf02.9
+  node: apc.cf02.the
+  forms:
+    apc-Arab/standard:
+      text: العلبة هونيك.
+      tokens: [{surface: العلبة, lexemes: [{lexeme: el, surface: ال}, {lexeme: 3elbe, surface: علبة, base: true}, {lexeme: sg}]}, {surface: هونيك, lexeme: honik}]
+      reverse: العلبة هونيك
+    apc-Latn/arabizi:
+      text: el 3elbe honik.
+      tokens: [{surface: el, lexeme: el}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}, {surface: honik, lexeme: honik}]
+      reverse: el 3elbe honik
+  translations:
+    en: |-
+      The box is there.
+      The box is over there.
+      The box's over there.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf02.10
+  node: apc.cf02.the
+  forms:
+    apc-Arab/standard:
+      text: هالدفتر هون.
+      tokens: [{surface: هالدفتر, lexemes: [{lexeme: hal, surface: هال}, {lexeme: dafter, surface: دفتر, base: true}, {lexeme: sg}]}, {surface: هون, lexeme: hon}]
+      reverse: هالدفتر هون
+    apc-Latn/arabizi:
+      text: hal daftar hon.
+      tokens: [{surface: hal, lexeme: hal}, {surface: daftar, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}, {surface: hon, lexeme: hon}]
+      reverse: hal daftar hon
+  translations:
+    en: |-
+      This notebook is here.
+      This notebook's here.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf02.11
+  node: apc.cf02.the
+  forms:
+    apc-Arab/standard:
+      text: هالعلبة مش هونيك.
+      tokens: [{surface: هالعلبة, lexemes: [{lexeme: hal, surface: هال}, {lexeme: 3elbe, surface: علبة, base: true}, {lexeme: sg}]}, {surface: مش, lexeme: mish}, {surface: هونيك, lexeme: honik}]
+      reverse: هالعلبة مش هونيك
+    apc-Latn/arabizi:
+      text: hal 3elbe mish honik.
+      tokens: [{surface: hal, lexeme: hal}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}, {surface: mish, lexeme: mish}, {surface: honik, lexeme: honik}]
+      reverse: hal 3elbe mish honik
+  translations:
+    en: |-
+      This box isn't there.
+      This box is not there.
+      This box isn't over there.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf02.12
+  node: apc.cf02.that
+  forms:
+    apc-Arab/standard:
+      text: هيداك الدفتر.
+      tokens: [{surface: هيداك, lexeme: haydek}, {surface: الدفتر, lexemes: [{lexeme: el, surface: ال}, {lexeme: dafter, surface: دفتر, base: true}, {lexeme: sg}]}]
+      reverse: هيداك الدفتر
+    apc-Latn/arabizi:
+      text: haydek el daftar.
+      tokens: [{surface: haydek, lexeme: haydek}, {surface: el, lexeme: el}, {surface: daftar, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}]
+      reverse: haydek el daftar
+  translations:
+    en: |-
+      That's the notebook.
+      That is the notebook.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf02.13
+  node: apc.cf02.that
+  forms:
+    apc-Arab/standard:
+      text: هيديك العلبة.
+      tokens: [{surface: هيديك, lexeme: haydik}, {surface: العلبة, lexemes: [{lexeme: el, surface: ال}, {lexeme: 3elbe, surface: علبة, base: true}, {lexeme: sg}]}]
+      reverse: هيديك العلبة
+    apc-Latn/arabizi:
+      text: haydik el 3elbe.
+      tokens: [{surface: haydik, lexeme: haydik}, {surface: el, lexeme: el}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}]
+      reverse: haydik el 3elbe
+  translations:
+    en: |-
+      That's the box.
+      That is the box.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf02.14
+  node: apc.cf02.that
+  forms:
+    apc-Arab/standard:
+      text: هيداك مش مفتاح.
+      tokens: [{surface: هيداك, lexeme: haydek}, {surface: مش, lexeme: mish}, {surface: مفتاح, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}]
+      reverse: هيداك مش مفتاح
+    apc-Latn/arabizi:
+      text: haydek mish mefte7.
+      tokens: [{surface: haydek, lexeme: haydek}, {surface: mish, lexeme: mish}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}]
+      reverse: haydek mish mefte7
+  translations:
+    en: |-
+      That isn't a key.
+      That's not a key.
+      That is not a key.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf02.15
+  node: apc.cf02.that
+  forms:
+    apc-Arab/standard:
+      text: هيديك نور.
+      tokens: [{surface: هيديك, lexeme: haydik}, {surface: نور, lexeme: nour}]
+      reverse: هيديك نور
+    apc-Latn/arabizi:
+      text: haydik Nour.
+      tokens: [{surface: haydik, lexeme: haydik}, {surface: Nour, lexeme: nour}]
+      reverse: haydik Nour
+  translations:
+    en: |-
+      That's Nour.
+      That is Nour.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf02.16
+  node: apc.cf02.that
+  forms:
+    apc-Arab/standard:
+      text: هيداك رامي، هوّ هونيك.
+      tokens: [{surface: هيداك, lexeme: haydek}, {surface: رامي, lexeme: rami}, {surface: هوّ, lexeme: huwwe}, {surface: هونيك, lexeme: honik}]
+      reverse: هيداك رامي هوّ هونيك
+    apc-Latn/arabizi:
+      text: haydek Rami, huwwe honik.
+      tokens: [{surface: haydek, lexeme: haydek}, {surface: Rami, lexeme: rami}, {surface: huwwe, lexeme: huwwe}, {surface: honik, lexeme: honik}]
+      reverse: haydek Rami huwwe honik
+  translations:
+    en: |-
+      That's Rami, he's over there.
+      That is Rami, he is over there.
+      That's Rami, he's there.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf02.17
+  node: apc.cf02.these-those
+  forms:
+    apc-Arab/standard:
+      text: هيدول مفاتيح.
+      tokens: [{surface: هيدول, lexeme: haydol}, {surface: مفاتيح, lexemes: [{lexeme: mefte7, base: true}, {lexeme: pl.noun}]}]
+      reverse: هيدول مفاتيح
+    apc-Latn/arabizi:
+      text: haydol mfeti7.
+      tokens: [{surface: haydol, lexeme: haydol}, {surface: mfeti7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: pl.noun}]}]
+      reverse: haydol mfeti7
+  translations:
+    en: These are keys.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf02.18
+  node: apc.cf02.these-those
+  forms:
+    apc-Arab/standard:
+      text: هوليك الدفاتر.
+      tokens: [{surface: هوليك, lexeme: holik}, {surface: الدفاتر, lexemes: [{lexeme: el, surface: ال}, {lexeme: dafter, surface: دفاتر, base: true}, {lexeme: pl.noun}]}]
+      reverse: هوليك الدفاتر
+    apc-Latn/arabizi:
+      text: holik el dafeter.
+      tokens: [{surface: holik, lexeme: holik}, {surface: el, lexeme: el}, {surface: dafeter, lexemes: [{lexeme: dafter, base: true}, {lexeme: pl.noun}]}]
+      reverse: holik el dafeter
+  translations:
+    en: Those are the notebooks.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf02.19
+  node: apc.cf02.these-those
+  forms:
+    apc-Arab/standard:
+      text: العلب هون.
+      tokens: [{surface: العلب, lexemes: [{lexeme: el, surface: ال}, {lexeme: 3elbe, surface: علب, base: true}, {lexeme: pl.noun}]}, {surface: هون, lexeme: hon}]
+      reverse: العلب هون
+    apc-Latn/arabizi:
+      text: el 3elab hon.
+      tokens: [{surface: el, lexeme: el}, {surface: 3elab, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: pl.noun}]}, {surface: hon, lexeme: hon}]
+      reverse: el 3elab hon
+  translations:
+    en: The boxes are here.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf02.20
+  node: apc.cf02.these-those
+  forms:
+    apc-Arab/standard:
+      text: هالمفاتيح مش هون.
+      tokens: [{surface: هالمفاتيح, lexemes: [{lexeme: hal, surface: هال}, {lexeme: mefte7, surface: مفاتيح, base: true}, {lexeme: pl.noun}]}, {surface: مش, lexeme: mish}, {surface: هون, lexeme: hon}]
+      reverse: هالمفاتيح مش هون
+    apc-Latn/arabizi:
+      text: hal mfeti7 mish hon.
+      tokens: [{surface: hal, lexeme: hal}, {surface: mfeti7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: pl.noun}]}, {surface: mish, lexeme: mish}, {surface: hon, lexeme: hon}]
+      reverse: hal mfeti7 mish hon
+  translations:
+    en: |-
+      These keys aren't here.
+      These keys are not here.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf02.21
+  node: apc.cf02.these-those
+  forms:
+    apc-Arab/standard:
+      text: هيدول المفاتيح، وهوليك العلب.
+      tokens: [{surface: هيدول, lexeme: haydol}, {surface: المفاتيح, lexemes: [{lexeme: el, surface: ال}, {lexeme: mefte7, surface: مفاتيح, base: true}, {lexeme: pl.noun}]}, {surface: وهوليك, lexemes: [
+            {lexeme: w, surface: و}, {lexeme: holik, surface: هوليك, base: true}]}, {surface: العلب, lexemes: [{lexeme: el, surface: ال}, {lexeme: 3elbe, surface: علب, base: true}, {lexeme: pl.noun}]}]
+      reverse: هيدول المفاتيح وهوليك العلب
+    apc-Latn/arabizi:
+      text: haydol el mfeti7, w holik el 3elab.
+      tokens: [{surface: haydol, lexeme: haydol}, {surface: el, lexeme: el}, {surface: mfeti7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: pl.noun}]}, {surface: w, lexeme: w}, {surface: holik, lexeme: holik},
+        {surface: el, lexeme: el}, {surface: 3elab, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: pl.noun}]}]
+      reverse: haydol el mfeti7 w holik el 3elab
+  translations:
+    en: These are the keys, and those are the boxes.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf02.22
+  node: apc.cf02.here-there
+  forms:
+    apc-Arab/standard:
+      text: أنا هون، ورامي هونيك.
+      tokens: [{surface: أنا, lexeme: ana}, {surface: هون, lexeme: hon}, {surface: ورامي, lexemes: [{lexeme: w, surface: و}, {lexeme: rami, surface: رامي, base: true}]}, {surface: هونيك, lexeme: honik}]
+      reverse: أنا هون ورامي هونيك
+    apc-Latn/arabizi:
+      text: ana hon, w Rami honik.
+      tokens: [{surface: ana, lexeme: ana}, {surface: hon, lexeme: hon}, {surface: w, lexeme: w}, {surface: Rami, lexeme: rami}, {surface: honik, lexeme: honik}]
+      reverse: ana hon w Rami honik
+  translations:
+    en: |-
+      I'm here, and Rami is there.
+      I'm here and Rami's over there.
+      I am here, and Rami is over there.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf02.23
+  node: apc.cf02.here-there
+  forms:
+    apc-Arab/standard:
+      text: نور مش هون، هيّ هونيك.
+      tokens: [{surface: نور, lexeme: nour}, {surface: مش, lexeme: mish}, {surface: هون, lexeme: hon}, {surface: هيّ, lexeme: hiyye}, {surface: هونيك, lexeme: honik}]
+      reverse: نور مش هون هيّ هونيك
+    apc-Latn/arabizi:
+      text: Nour mish hon, hiyye honik.
+      tokens: [{surface: Nour, lexeme: nour}, {surface: mish, lexeme: mish}, {surface: hon, lexeme: hon}, {surface: hiyye, lexeme: hiyye}, {surface: honik, lexeme: honik}]
+      reverse: Nour mish hon hiyye honik
+  translations:
+    en: |-
+      Nour isn't here, she's over there.
+      Nour is not here, she is there.
+      Nour isn't here, she's there.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf02.24
+  node: apc.cf02.here-there
+  forms:
+    apc-Arab/standard:
+      text: المفتاح هون أو هونيك؟
+      tokens: [{surface: المفتاح, lexemes: [{lexeme: el, surface: ال}, {lexeme: mefte7, surface: مفتاح, base: true}, {lexeme: sg}]}, {surface: هون, lexeme: hon}, {surface: أو, lexeme: aw}, {surface: هونيك,
+          lexeme: honik}]
+      reverse: المفتاح هون أو هونيك
+    apc-Latn/arabizi:
+      text: el mefte7 hon aw honik?
+      tokens: [{surface: el, lexeme: el}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}, {surface: hon, lexeme: hon}, {surface: aw, lexeme: aw}, {surface: honik, lexeme: honik}]
+      reverse: el mefte7 hon aw honik
+  translations:
+    en: |-
+      Is the key here or there?
+      Is the key here or over there?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf02.25
+  node: apc.cf02.here-there
+  forms:
+    apc-Arab/standard:
+      text: لأ، الدفاتر مش هون.
+      tokens: [{surface: لأ, lexeme: la2}, {surface: الدفاتر, lexemes: [{lexeme: el, surface: ال}, {lexeme: dafter, surface: دفاتر, base: true}, {lexeme: pl.noun}]}, {surface: مش, lexeme: mish}, {surface: هون,
+          lexeme: hon}]
+      reverse: لأ الدفاتر مش هون
+    apc-Latn/arabizi:
+      text: la2, el dafeter mish hon.
+      tokens: [{surface: la2, lexeme: la2}, {surface: el, lexeme: el}, {surface: dafeter, lexemes: [{lexeme: dafter, base: true}, {lexeme: pl.noun}]}, {surface: mish, lexeme: mish}, {surface: hon, lexeme: hon}]
+      reverse: la2 el dafeter mish hon
+  translations:
+    en: |-
+      No, the notebooks aren't here.
+      No, the notebooks are not here.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf02.26
+  node: apc.cf02.here-there
+  forms:
+    apc-Arab/standard:
+      text: إيه، هيدول العلب.
+      tokens: [{surface: إيه, lexeme: eh}, {surface: هيدول, lexeme: haydol}, {surface: العلب, lexemes: [{lexeme: el, surface: ال}, {lexeme: 3elbe, surface: علب, base: true}, {lexeme: pl.noun}]}]
+      reverse: إيه هيدول العلب
+    apc-Latn/arabizi:
+      text: eh, haydol el 3elab.
+      tokens: [{surface: eh, lexeme: eh}, {surface: haydol, lexeme: haydol}, {surface: el, lexeme: el}, {surface: 3elab, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: pl.noun}]}]
+      reverse: eh haydol el 3elab
+  translations:
+    en: Yes, these are the boxes.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft

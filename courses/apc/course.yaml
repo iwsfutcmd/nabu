@@ -109,6 +109,19 @@ units:
 - units/u28-except.yaml
 - units/u29-while.yaml
 - units/u30-mountains.yaml
+# Another path through the course (ADR 0162): the closed classes first (docs/rules/apc-closed.md), then the vocabulary.
+tracks:
+- id: closed-first
+  kind: closed-first
+  names:
+    en:
+      track: Grammar words first
+      blurb: The pronouns, endings and small words of Lebanese Arabic first, then the vocabulary.
+      provenance: {author: 'llm:claude@apc-closed-first-v1', status: draft}
+  units:
+  - units/cf01.yaml
+  - units/cf02.yaml
+  - units/cf03.yaml
 # Vowel marks (ADR 0053): the compiler marks each Arabic-script word from vocalization.yaml; Arabizi is untouched.
 vocalization:
 - vocalization.yaml

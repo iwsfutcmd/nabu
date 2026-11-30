@@ -1,0 +1,526 @@
+# apc's closed-first track (ADR 0162), unit 3: the question words (shu, meen, wen, kif, lesh, emta, 2addesh, kam,
+# ayya), fi (there is) and ma fi, 7ada and shi (Kline p. 45-46, 61).
+# Written by the track's generator (reference library: nabu/notes/apc/closed); drafted by an LLM, every sentence REVIEW.
+id: cf03
+title:
+  en: What, who, where?
+cefr: A1
+nodes:
+- id: apc.cf03.what-who
+  kind: lesson
+  introduces:
+  - lexeme:shu
+  - lexeme:meen
+- id: apc.cf03.where-how
+  kind: lesson
+  introduces:
+  - lexeme:wen
+  - lexeme:kif
+- id: apc.cf03.why-when
+  kind: lesson
+  introduces:
+  - lexeme:lesh
+  - lexeme:emta
+- id: apc.cf03.how-much
+  kind: lesson
+  introduces:
+  - lexeme:2addesh
+  - lexeme:kam
+  - lexeme:ayya
+- id: apc.cf03.there-is
+  kind: lesson
+  introduces:
+  - lexeme:fi
+  - lexeme:ma
+  - lexeme:7ada
+  - lexeme:shi
+sentences:
+- id: s.cf03.1
+  node: apc.cf03.what-who
+  forms:
+    apc-Arab/standard:
+      text: شو هيدا؟
+      tokens: [{surface: شو, lexeme: shu}, {surface: هيدا, lexeme: hayda}]
+      reverse: شو هيدا
+    apc-Latn/arabizi:
+      text: shu hayda?
+      tokens: [{surface: shu, lexeme: shu}, {surface: hayda, lexeme: hayda}]
+      reverse: shu hayda
+  translations:
+    en: |-
+      What's this?
+      What is this?
+      What's that?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf03.2
+  node: apc.cf03.what-who
+  forms:
+    apc-Arab/standard:
+      text: مين هيداك؟
+      tokens: [{surface: مين, lexeme: meen}, {surface: هيداك, lexeme: haydek}]
+      reverse: مين هيداك
+    apc-Latn/arabizi:
+      text: meen haydek?
+      tokens: [{surface: meen, lexeme: meen}, {surface: haydek, lexeme: haydek}]
+      reverse: meen haydek
+  translations:
+    en: |-
+      Who's that?
+      Who is that?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf03.3
+  node: apc.cf03.what-who
+  forms:
+    apc-Arab/standard:
+      text: شو هيديك؟
+      tokens: [{surface: شو, lexeme: shu}, {surface: هيديك, lexeme: haydik}]
+      reverse: شو هيديك
+    apc-Latn/arabizi:
+      text: shu haydik?
+      tokens: [{surface: shu, lexeme: shu}, {surface: haydik, lexeme: haydik}]
+      reverse: shu haydik
+  translations:
+    en: |-
+      What's that?
+      What is that?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf03.4
+  node: apc.cf03.what-who
+  forms:
+    apc-Arab/standard:
+      text: مين هيّ؟
+      tokens: [{surface: مين, lexeme: meen}, {surface: هيّ, lexeme: hiyye}]
+      reverse: مين هيّ
+    apc-Latn/arabizi:
+      text: meen hiyye?
+      tokens: [{surface: meen, lexeme: meen}, {surface: hiyye, lexeme: hiyye}]
+      reverse: meen hiyye
+  translations:
+    en: |-
+      Who is she?
+      Who's she?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf03.5
+  node: apc.cf03.what-who
+  forms:
+    apc-Arab/standard:
+      text: مين هنّ؟
+      tokens: [{surface: مين, lexeme: meen}, {surface: هنّ, lexeme: henne}]
+      reverse: مين هنّ
+    apc-Latn/arabizi:
+      text: meen henne?
+      tokens: [{surface: meen, lexeme: meen}, {surface: henne, lexeme: henne}]
+      reverse: meen henne
+  translations:
+    en: Who are they?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf03.6
+  node: apc.cf03.where-how
+  forms:
+    apc-Arab/standard:
+      text: وين المفتاح؟
+      tokens: [{surface: وين, lexeme: wen}, {surface: المفتاح, lexemes: [{lexeme: el, surface: ال}, {lexeme: mefte7, surface: مفتاح, base: true}, {lexeme: sg}]}]
+      reverse: وين المفتاح
+    apc-Latn/arabizi:
+      text: wen el mefte7?
+      tokens: [{surface: wen, lexeme: wen}, {surface: el, lexeme: el}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}]
+      reverse: wen el mefte7
+  translations:
+    en: |-
+      Where's the key?
+      Where is the key?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf03.7
+  node: apc.cf03.where-how
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: وين إنت؟
+      tokens: [{surface: وين, lexeme: wen}, {surface: إنت, lexeme: enta}]
+      reverse: وين إنت
+    apc-Latn/arabizi:
+      text: wen enta?
+      tokens: [{surface: wen, lexeme: wen}, {surface: enta, lexeme: enta}]
+      reverse: wen enta
+  translations:
+    en: Where are you?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf03.8
+  node: apc.cf03.where-how
+  forms:
+    apc-Arab/standard:
+      text: وين الدفاتر؟
+      tokens: [{surface: وين, lexeme: wen}, {surface: الدفاتر, lexemes: [{lexeme: el, surface: ال}, {lexeme: dafter, surface: دفاتر, base: true}, {lexeme: pl.noun}]}]
+      reverse: وين الدفاتر
+    apc-Latn/arabizi:
+      text: wen el dafeter?
+      tokens: [{surface: wen, lexeme: wen}, {surface: el, lexeme: el}, {surface: dafeter, lexemes: [{lexeme: dafter, base: true}, {lexeme: pl.noun}]}]
+      reverse: wen el dafeter
+  translations:
+    en: Where are the notebooks?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf03.9
+  node: apc.cf03.where-how
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: كيف إنتي؟
+      tokens: [{surface: كيف, lexeme: kif}, {surface: إنتي, lexeme: enti}]
+      reverse: كيف إنتي
+    apc-Latn/arabizi:
+      text: kif enti?
+      tokens: [{surface: kif, lexeme: kif}, {surface: enti, lexeme: enti}]
+      reverse: kif enti
+  translations:
+    en: How are you?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf03.10
+  node: apc.cf03.where-how
+  forms:
+    apc-Arab/standard:
+      text: كيف رامي ونور؟
+      tokens: [{surface: كيف, lexeme: kif}, {surface: رامي, lexeme: rami}, {surface: ونور, lexemes: [{lexeme: w, surface: و}, {lexeme: nour, surface: نور, base: true}]}]
+      reverse: كيف رامي ونور
+    apc-Latn/arabizi:
+      text: kif Rami w Nour?
+      tokens: [{surface: kif, lexeme: kif}, {surface: Rami, lexeme: rami}, {surface: w, lexeme: w}, {surface: Nour, lexeme: nour}]
+      reverse: kif Rami w Nour
+  translations:
+    en: How are Rami and Nour?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf03.11
+  node: apc.cf03.where-how
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    apc-Arab/standard:
+      text: إنتو وين؟
+      tokens: [{surface: إنتو, lexeme: ento}, {surface: وين, lexeme: wen}]
+      reverse: إنتو وين
+    apc-Latn/arabizi:
+      text: ento wen?
+      tokens: [{surface: ento, lexeme: ento}, {surface: wen, lexeme: wen}]
+      reverse: ento wen
+  translations:
+    en: |-
+      Where are you?
+      Where are you all?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf03.12
+  node: apc.cf03.why-when
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: ليش إنتي نعسانة؟
+      tokens: [{surface: ليش, lexeme: lesh}, {surface: إنتي, lexeme: enti}, {surface: نعسانة, lexemes: [{lexeme: na3san, base: true}, {lexeme: fs}]}]
+      reverse: ليش إنتي نعسانة
+    apc-Latn/arabizi:
+      text: lesh enti na3sane?
+      tokens: [{surface: lesh, lexeme: lesh}, {surface: enti, lexeme: enti}, {surface: na3sane, lexemes: [{lexeme: na3san, base: true}, {lexeme: fs}]}]
+      reverse: lesh enti na3sane
+  translations:
+    en: Why are you sleepy?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf03.13
+  node: apc.cf03.why-when
+  forms:
+    apc-Arab/standard:
+      text: ليش رامي مش هون؟
+      tokens: [{surface: ليش, lexeme: lesh}, {surface: رامي, lexeme: rami}, {surface: مش, lexeme: mish}, {surface: هون, lexeme: hon}]
+      reverse: ليش رامي مش هون
+    apc-Latn/arabizi:
+      text: lesh Rami mish hon?
+      tokens: [{surface: lesh, lexeme: lesh}, {surface: Rami, lexeme: rami}, {surface: mish, lexeme: mish}, {surface: hon, lexeme: hon}]
+      reverse: lesh Rami mish hon
+  translations:
+    en: |-
+      Why isn't Rami here?
+      Why is Rami not here?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf03.14
+  node: apc.cf03.why-when
+  forms:
+    apc-Arab/standard:
+      text: إمتى نور هون؟
+      tokens: [{surface: إمتى, lexeme: emta}, {surface: نور, lexeme: nour}, {surface: هون, lexeme: hon}]
+      reverse: إمتى نور هون
+    apc-Latn/arabizi:
+      text: emta Nour hon?
+      tokens: [{surface: emta, lexeme: emta}, {surface: Nour, lexeme: nour}, {surface: hon, lexeme: hon}]
+      reverse: emta Nour hon
+  translations:
+    en: |-
+      When is Nour here?
+      When's Nour here?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf03.15
+  node: apc.cf03.why-when
+  forms:
+    apc-Arab/standard:
+      text: ليش هوّ فرحان؟
+      tokens: [{surface: ليش, lexeme: lesh}, {surface: هوّ, lexeme: huwwe}, {surface: فرحان, lexemes: [{lexeme: fer7an, base: true}, {lexeme: ms}]}]
+      reverse: ليش هوّ فرحان
+    apc-Latn/arabizi:
+      text: lesh huwwe fer7an?
+      tokens: [{surface: lesh, lexeme: lesh}, {surface: huwwe, lexeme: huwwe}, {surface: fer7an, lexemes: [{lexeme: fer7an, base: true}, {lexeme: ms}]}]
+      reverse: lesh huwwe fer7an
+  translations:
+    en: |-
+      Why is he glad?
+      Why is he happy?
+      Why's he happy?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf03.16
+  node: apc.cf03.why-when
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    apc-Arab/standard:
+      text: إمتى إنتو هون؟
+      tokens: [{surface: إمتى, lexeme: emta}, {surface: إنتو, lexeme: ento}, {surface: هون, lexeme: hon}]
+      reverse: إمتى إنتو هون
+    apc-Latn/arabizi:
+      text: emta ento hon?
+      tokens: [{surface: emta, lexeme: emta}, {surface: ento, lexeme: ento}, {surface: hon, lexeme: hon}]
+      reverse: emta ento hon
+  translations:
+    en: When are you here?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf03.17
+  node: apc.cf03.how-much
+  forms:
+    apc-Arab/standard:
+      text: قدّيش العلبة؟
+      tokens: [{surface: قدّيش, lexeme: 2addesh}, {surface: العلبة, lexemes: [{lexeme: el, surface: ال}, {lexeme: 3elbe, surface: علبة, base: true}, {lexeme: sg}]}]
+      reverse: قدّيش العلبة
+    apc-Latn/arabizi:
+      text: 2addesh el 3elbe?
+      tokens: [{surface: 2addesh, lexeme: 2addesh}, {surface: el, lexeme: el}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}]
+      reverse: 2addesh el 3elbe
+  translations:
+    en: |-
+      How much is the box?
+      How much does the box cost?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf03.18
+  node: apc.cf03.how-much
+  forms:
+    apc-Arab/standard:
+      text: كم مفتاح؟
+      tokens: [{surface: كم, lexeme: kam}, {surface: مفتاح, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}]
+      reverse: كم مفتاح
+    apc-Latn/arabizi:
+      text: kam mefte7?
+      tokens: [{surface: kam, lexeme: kam}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}]
+      reverse: kam mefte7
+  translations:
+    en: How many keys?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf03.19
+  node: apc.cf03.how-much
+  forms:
+    apc-Arab/standard:
+      text: أيّا مفتاح؟
+      tokens: [{surface: أيّا, lexeme: ayya}, {surface: مفتاح, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}]
+      reverse: أيّا مفتاح
+    apc-Latn/arabizi:
+      text: ayya mefte7?
+      tokens: [{surface: ayya, lexeme: ayya}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}]
+      reverse: ayya mefte7
+  translations:
+    en: Which key?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf03.20
+  node: apc.cf03.how-much
+  forms:
+    apc-Arab/standard:
+      text: أيّا علبة هيّ؟
+      tokens: [{surface: أيّا, lexeme: ayya}, {surface: علبة, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}, {surface: هيّ, lexeme: hiyye}]
+      reverse: أيّا علبة هيّ
+    apc-Latn/arabizi:
+      text: ayya 3elbe hiyye?
+      tokens: [{surface: ayya, lexeme: ayya}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}, {surface: hiyye, lexeme: hiyye}]
+      reverse: ayya 3elbe hiyye
+  translations:
+    en: |-
+      Which box is it?
+      Which box?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf03.21
+  node: apc.cf03.how-much
+  forms:
+    apc-Arab/standard:
+      text: قدّيش هالدفتر؟
+      tokens: [{surface: قدّيش, lexeme: 2addesh}, {surface: هالدفتر, lexemes: [{lexeme: hal, surface: هال}, {lexeme: dafter, surface: دفتر, base: true}, {lexeme: sg}]}]
+      reverse: قدّيش هالدفتر
+    apc-Latn/arabizi:
+      text: 2addesh hal daftar?
+      tokens: [{surface: 2addesh, lexeme: 2addesh}, {surface: hal, lexeme: hal}, {surface: daftar, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}]
+      reverse: 2addesh hal daftar
+  translations:
+    en: |-
+      How much is this notebook?
+      How much does this notebook cost?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf03.22
+  node: apc.cf03.there-is
+  forms:
+    apc-Arab/standard:
+      text: في مفتاح هون.
+      tokens: [{surface: في, lexeme: fi}, {surface: مفتاح, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}, {surface: هون, lexeme: hon}]
+      reverse: في مفتاح هون
+    apc-Latn/arabizi:
+      text: fi mefte7 hon.
+      tokens: [{surface: fi, lexeme: fi}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}, {surface: hon, lexeme: hon}]
+      reverse: fi mefte7 hon
+  translations:
+    en: |-
+      There's a key here.
+      There is a key here.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf03.23
+  node: apc.cf03.there-is
+  forms:
+    apc-Arab/standard:
+      text: ما في حدا هونيك.
+      tokens: [{surface: ما, lexeme: ma}, {surface: في, lexeme: fi}, {surface: حدا, lexeme: 7ada}, {surface: هونيك, lexeme: honik}]
+      reverse: ما في حدا هونيك
+    apc-Latn/arabizi:
+      text: ma fi 7ada honik.
+      tokens: [{surface: ma, lexeme: ma}, {surface: fi, lexeme: fi}, {surface: 7ada, lexeme: 7ada}, {surface: honik, lexeme: honik}]
+      reverse: ma fi 7ada honik
+  translations:
+    en: |-
+      There's no one there.
+      There is nobody there.
+      There's nobody there.
+      There isn't anyone there.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf03.24
+  node: apc.cf03.there-is
+  forms:
+    apc-Arab/standard:
+      text: في شي؟
+      tokens: [{surface: في, lexeme: fi}, {surface: شي, lexeme: shi}]
+      reverse: في شي
+    apc-Latn/arabizi:
+      text: fi shi?
+      tokens: [{surface: fi, lexeme: fi}, {surface: shi, lexeme: shi}]
+      reverse: fi shi
+  translations:
+    en: |-
+      Is there something?
+      Is there anything?
+      Is something wrong?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf03.25
+  node: apc.cf03.there-is
+  forms:
+    apc-Arab/standard:
+      text: ما في شي هون.
+      tokens: [{surface: ما, lexeme: ma}, {surface: في, lexeme: fi}, {surface: شي, lexeme: shi}, {surface: هون, lexeme: hon}]
+      reverse: ما في شي هون
+    apc-Latn/arabizi:
+      text: ma fi shi hon.
+      tokens: [{surface: ma, lexeme: ma}, {surface: fi, lexeme: fi}, {surface: shi, lexeme: shi}, {surface: hon, lexeme: hon}]
+      reverse: ma fi shi hon
+  translations:
+    en: |-
+      There's nothing here.
+      There is nothing here.
+      There isn't anything here.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf03.26
+  node: apc.cf03.there-is
+  forms:
+    apc-Arab/standard:
+      text: كم علبة في؟
+      tokens: [{surface: كم, lexeme: kam}, {surface: علبة, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}, {surface: في, lexeme: fi}]
+      reverse: كم علبة في
+    apc-Latn/arabizi:
+      text: kam 3elbe fi?
+      tokens: [{surface: kam, lexeme: kam}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}, {surface: fi, lexeme: fi}]
+      reverse: kam 3elbe fi
+  translations:
+    en: How many boxes are there?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf03.27
+  node: apc.cf03.there-is
+  forms:
+    apc-Arab/standard:
+      text: في حدا؟
+      tokens: [{surface: في, lexeme: fi}, {surface: حدا, lexeme: 7ada}]
+      reverse: في حدا
+    apc-Latn/arabizi:
+      text: fi 7ada?
+      tokens: [{surface: fi, lexeme: fi}, {surface: 7ada, lexeme: 7ada}]
+      reverse: fi 7ada
+  translations:
+    en: |-
+      Is anyone there?
+      Is anybody there?
+      Is someone there?
+      Is there anyone?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft

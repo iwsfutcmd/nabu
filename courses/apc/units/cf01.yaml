@@ -1,0 +1,574 @@
+# apc's closed-first track (ADR 0162), unit 1: the personal pronouns, an adjective agreeing with them (-e for a woman,
+# -in for several), mish (not), w (and), aw (or), bas (but). No verb: "I am glad" is ana fer7an (Kline ch. 5, 7).
+# Written by the track's generator (reference library: nabu/notes/apc/closed); drafted by an LLM, every sentence REVIEW.
+id: cf01
+title:
+  en: I, you, he, she
+cefr: A1
+nodes:
+- id: apc.cf01.i-you
+  kind: lesson
+  introduces:
+  - lexeme:ana
+  - lexeme:fer7an
+  - lexeme:ms
+  - lexeme:fs
+  - lexeme:enta
+  - lexeme:enti
+  - lexeme:na3san
+- id: apc.cf01.he-she
+  kind: lesson
+  introduces:
+  - lexeme:huwwe
+  - lexeme:hiyye
+  - lexeme:rami
+  - lexeme:nour
+- id: apc.cf01.we-they
+  kind: lesson
+  introduces:
+  - lexeme:nehna
+  - lexeme:pl
+  - lexeme:henne
+  - lexeme:ento
+- id: apc.cf01.not
+  kind: lesson
+  introduces:
+  - lexeme:mish
+- id: apc.cf01.and-or-but
+  kind: lesson
+  introduces:
+  - lexeme:w
+  - lexeme:bas
+  - lexeme:aw
+sentences:
+- id: s.cf01.1
+  node: apc.cf01.i-you
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    apc-Arab/standard:
+      text: أنا فرحان.
+      tokens: [{surface: أنا, lexeme: ana}, {surface: فرحان, lexemes: [{lexeme: fer7an, base: true}, {lexeme: ms}]}]
+      reverse: أنا فرحان
+    apc-Latn/arabizi:
+      text: ana fer7an.
+      tokens: [{surface: ana, lexeme: ana}, {surface: fer7an, lexemes: [{lexeme: fer7an, base: true}, {lexeme: ms}]}]
+      reverse: ana fer7an
+  translations:
+    en: |-
+      I'm glad.
+      I am glad.
+      I'm happy.
+      I am happy.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf01.2
+  node: apc.cf01.i-you
+  tags:
+  - persons:
+      speaker: f
+  forms:
+    apc-Arab/standard:
+      text: أنا فرحانة.
+      tokens: [{surface: أنا, lexeme: ana}, {surface: فرحانة, lexemes: [{lexeme: fer7an, base: true}, {lexeme: fs}]}]
+      reverse: أنا فرحانة
+    apc-Latn/arabizi:
+      text: ana fer7ane.
+      tokens: [{surface: ana, lexeme: ana}, {surface: fer7ane, lexemes: [{lexeme: fer7an, base: true}, {lexeme: fs}]}]
+      reverse: ana fer7ane
+  translations:
+    en: |-
+      I'm glad.
+      I am glad.
+      I'm happy.
+      I am happy.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf01.3
+  node: apc.cf01.i-you
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: إنت فرحان؟
+      tokens: [{surface: إنت, lexeme: enta}, {surface: فرحان, lexemes: [{lexeme: fer7an, base: true}, {lexeme: ms}]}]
+      reverse: إنت فرحان
+    apc-Latn/arabizi:
+      text: enta fer7an?
+      tokens: [{surface: enta, lexeme: enta}, {surface: fer7an, lexemes: [{lexeme: fer7an, base: true}, {lexeme: ms}]}]
+      reverse: enta fer7an
+  translations:
+    en: |-
+      Are you glad?
+      Are you happy?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf01.4
+  node: apc.cf01.i-you
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: إنتي فرحانة؟
+      tokens: [{surface: إنتي, lexeme: enti}, {surface: فرحانة, lexemes: [{lexeme: fer7an, base: true}, {lexeme: fs}]}]
+      reverse: إنتي فرحانة
+    apc-Latn/arabizi:
+      text: enti fer7ane?
+      tokens: [{surface: enti, lexeme: enti}, {surface: fer7ane, lexemes: [{lexeme: fer7an, base: true}, {lexeme: fs}]}]
+      reverse: enti fer7ane
+  translations:
+    en: |-
+      Are you glad?
+      Are you happy?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf01.5
+  node: apc.cf01.i-you
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    apc-Arab/standard:
+      text: أنا نعسان.
+      tokens: [{surface: أنا, lexeme: ana}, {surface: نعسان, lexemes: [{lexeme: na3san, base: true}, {lexeme: ms}]}]
+      reverse: أنا نعسان
+    apc-Latn/arabizi:
+      text: ana na3san.
+      tokens: [{surface: ana, lexeme: ana}, {surface: na3san, lexemes: [{lexeme: na3san, base: true}, {lexeme: ms}]}]
+      reverse: ana na3san
+  translations:
+    en: |-
+      I'm sleepy.
+      I am sleepy.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf01.6
+  node: apc.cf01.i-you
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: إنتي نعسانة؟
+      tokens: [{surface: إنتي, lexeme: enti}, {surface: نعسانة, lexemes: [{lexeme: na3san, base: true}, {lexeme: fs}]}]
+      reverse: إنتي نعسانة
+    apc-Latn/arabizi:
+      text: enti na3sane?
+      tokens: [{surface: enti, lexeme: enti}, {surface: na3sane, lexemes: [{lexeme: na3san, base: true}, {lexeme: fs}]}]
+      reverse: enti na3sane
+  translations:
+    en: Are you sleepy?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf01.7
+  node: apc.cf01.he-she
+  forms:
+    apc-Arab/standard:
+      text: هوّ فرحان.
+      tokens: [{surface: هوّ, lexeme: huwwe}, {surface: فرحان, lexemes: [{lexeme: fer7an, base: true}, {lexeme: ms}]}]
+      reverse: هوّ فرحان
+    apc-Latn/arabizi:
+      text: huwwe fer7an.
+      tokens: [{surface: huwwe, lexeme: huwwe}, {surface: fer7an, lexemes: [{lexeme: fer7an, base: true}, {lexeme: ms}]}]
+      reverse: huwwe fer7an
+  translations:
+    en: |-
+      He's glad.
+      He is glad.
+      He's happy.
+      He is happy.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf01.8
+  node: apc.cf01.he-she
+  forms:
+    apc-Arab/standard:
+      text: هيّ نعسانة.
+      tokens: [{surface: هيّ, lexeme: hiyye}, {surface: نعسانة, lexemes: [{lexeme: na3san, base: true}, {lexeme: fs}]}]
+      reverse: هيّ نعسانة
+    apc-Latn/arabizi:
+      text: hiyye na3sane.
+      tokens: [{surface: hiyye, lexeme: hiyye}, {surface: na3sane, lexemes: [{lexeme: na3san, base: true}, {lexeme: fs}]}]
+      reverse: hiyye na3sane
+  translations:
+    en: |-
+      She's sleepy.
+      She is sleepy.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf01.9
+  node: apc.cf01.he-she
+  forms:
+    apc-Arab/standard:
+      text: رامي نعسان.
+      tokens: [{surface: رامي, lexeme: rami}, {surface: نعسان, lexemes: [{lexeme: na3san, base: true}, {lexeme: ms}]}]
+      reverse: رامي نعسان
+    apc-Latn/arabizi:
+      text: Rami na3san.
+      tokens: [{surface: Rami, lexeme: rami}, {surface: na3san, lexemes: [{lexeme: na3san, base: true}, {lexeme: ms}]}]
+      reverse: Rami na3san
+  translations:
+    en: |-
+      Rami is sleepy.
+      Rami's sleepy.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf01.10
+  node: apc.cf01.he-she
+  forms:
+    apc-Arab/standard:
+      text: نور فرحانة.
+      tokens: [{surface: نور, lexeme: nour}, {surface: فرحانة, lexemes: [{lexeme: fer7an, base: true}, {lexeme: fs}]}]
+      reverse: نور فرحانة
+    apc-Latn/arabizi:
+      text: Nour fer7ane.
+      tokens: [{surface: Nour, lexeme: nour}, {surface: fer7ane, lexemes: [{lexeme: fer7an, base: true}, {lexeme: fs}]}]
+      reverse: Nour fer7ane
+  translations:
+    en: |-
+      Nour is glad.
+      Nour's glad.
+      Nour is happy.
+      Nour's happy.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf01.11
+  node: apc.cf01.he-she
+  forms:
+    apc-Arab/standard:
+      text: هيّ فرحانة.
+      tokens: [{surface: هيّ, lexeme: hiyye}, {surface: فرحانة, lexemes: [{lexeme: fer7an, base: true}, {lexeme: fs}]}]
+      reverse: هيّ فرحانة
+    apc-Latn/arabizi:
+      text: hiyye fer7ane.
+      tokens: [{surface: hiyye, lexeme: hiyye}, {surface: fer7ane, lexemes: [{lexeme: fer7an, base: true}, {lexeme: fs}]}]
+      reverse: hiyye fer7ane
+  translations:
+    en: |-
+      She's glad.
+      She is glad.
+      She's happy.
+      She is happy.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf01.12
+  node: apc.cf01.we-they
+  forms:
+    apc-Arab/standard:
+      text: نحنا فرحانين.
+      tokens: [{surface: نحنا, lexeme: nehna}, {surface: فرحانين, lexemes: [{lexeme: fer7an, base: true}, {lexeme: pl}]}]
+      reverse: نحنا فرحانين
+    apc-Latn/arabizi:
+      text: ne7na fer7anin.
+      tokens: [{surface: ne7na, lexeme: nehna}, {surface: fer7anin, lexemes: [{lexeme: fer7an, base: true}, {lexeme: pl}]}]
+      reverse: ne7na fer7anin
+  translations:
+    en: |-
+      We're glad.
+      We are glad.
+      We're happy.
+      We are happy.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf01.13
+  node: apc.cf01.we-they
+  forms:
+    apc-Arab/standard:
+      text: هنّ نعسانين.
+      tokens: [{surface: هنّ, lexeme: henne}, {surface: نعسانين, lexemes: [{lexeme: na3san, base: true}, {lexeme: pl}]}]
+      reverse: هنّ نعسانين
+    apc-Latn/arabizi:
+      text: henne na3sanin.
+      tokens: [{surface: henne, lexeme: henne}, {surface: na3sanin, lexemes: [{lexeme: na3san, base: true}, {lexeme: pl}]}]
+      reverse: henne na3sanin
+  translations:
+    en: |-
+      They're sleepy.
+      They are sleepy.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf01.14
+  node: apc.cf01.we-they
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    apc-Arab/standard:
+      text: إنتو فرحانين؟
+      tokens: [{surface: إنتو, lexeme: ento}, {surface: فرحانين, lexemes: [{lexeme: fer7an, base: true}, {lexeme: pl}]}]
+      reverse: إنتو فرحانين
+    apc-Latn/arabizi:
+      text: ento fer7anin?
+      tokens: [{surface: ento, lexeme: ento}, {surface: fer7anin, lexemes: [{lexeme: fer7an, base: true}, {lexeme: pl}]}]
+      reverse: ento fer7anin
+  translations:
+    en: |-
+      Are you glad?
+      Are you happy?
+      Are you all glad?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf01.15
+  node: apc.cf01.we-they
+  forms:
+    apc-Arab/standard:
+      text: نحنا نعسانين.
+      tokens: [{surface: نحنا, lexeme: nehna}, {surface: نعسانين, lexemes: [{lexeme: na3san, base: true}, {lexeme: pl}]}]
+      reverse: نحنا نعسانين
+    apc-Latn/arabizi:
+      text: ne7na na3sanin.
+      tokens: [{surface: ne7na, lexeme: nehna}, {surface: na3sanin, lexemes: [{lexeme: na3san, base: true}, {lexeme: pl}]}]
+      reverse: ne7na na3sanin
+  translations:
+    en: |-
+      We're sleepy.
+      We are sleepy.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf01.16
+  node: apc.cf01.we-they
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    apc-Arab/standard:
+      text: إنتو نعسانين؟
+      tokens: [{surface: إنتو, lexeme: ento}, {surface: نعسانين, lexemes: [{lexeme: na3san, base: true}, {lexeme: pl}]}]
+      reverse: إنتو نعسانين
+    apc-Latn/arabizi:
+      text: ento na3sanin?
+      tokens: [{surface: ento, lexeme: ento}, {surface: na3sanin, lexemes: [{lexeme: na3san, base: true}, {lexeme: pl}]}]
+      reverse: ento na3sanin
+  translations:
+    en: |-
+      Are you sleepy?
+      Are you all sleepy?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf01.17
+  node: apc.cf01.not
+  tags:
+  - persons:
+      speaker: f
+  forms:
+    apc-Arab/standard:
+      text: أنا مش نعسانة.
+      tokens: [{surface: أنا, lexeme: ana}, {surface: مش, lexeme: mish}, {surface: نعسانة, lexemes: [{lexeme: na3san, base: true}, {lexeme: fs}]}]
+      reverse: أنا مش نعسانة
+    apc-Latn/arabizi:
+      text: ana mish na3sane.
+      tokens: [{surface: ana, lexeme: ana}, {surface: mish, lexeme: mish}, {surface: na3sane, lexemes: [{lexeme: na3san, base: true}, {lexeme: fs}]}]
+      reverse: ana mish na3sane
+  translations:
+    en: |-
+      I'm not sleepy.
+      I am not sleepy.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf01.18
+  node: apc.cf01.not
+  forms:
+    apc-Arab/standard:
+      text: هوّ مش فرحان.
+      tokens: [{surface: هوّ, lexeme: huwwe}, {surface: مش, lexeme: mish}, {surface: فرحان, lexemes: [{lexeme: fer7an, base: true}, {lexeme: ms}]}]
+      reverse: هوّ مش فرحان
+    apc-Latn/arabizi:
+      text: huwwe mish fer7an.
+      tokens: [{surface: huwwe, lexeme: huwwe}, {surface: mish, lexeme: mish}, {surface: fer7an, lexemes: [{lexeme: fer7an, base: true}, {lexeme: ms}]}]
+      reverse: huwwe mish fer7an
+  translations:
+    en: |-
+      He isn't glad.
+      He's not glad.
+      He is not glad.
+      He isn't happy.
+      He's not happy.
+      He is not happy.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf01.19
+  node: apc.cf01.not
+  forms:
+    apc-Arab/standard:
+      text: هنّ مش نعسانين.
+      tokens: [{surface: هنّ, lexeme: henne}, {surface: مش, lexeme: mish}, {surface: نعسانين, lexemes: [{lexeme: na3san, base: true}, {lexeme: pl}]}]
+      reverse: هنّ مش نعسانين
+    apc-Latn/arabizi:
+      text: henne mish na3sanin.
+      tokens: [{surface: henne, lexeme: henne}, {surface: mish, lexeme: mish}, {surface: na3sanin, lexemes: [{lexeme: na3san, base: true}, {lexeme: pl}]}]
+      reverse: henne mish na3sanin
+  translations:
+    en: |-
+      They aren't sleepy.
+      They're not sleepy.
+      They are not sleepy.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf01.20
+  node: apc.cf01.not
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: إنت مش فرحان؟
+      tokens: [{surface: إنت, lexeme: enta}, {surface: مش, lexeme: mish}, {surface: فرحان, lexemes: [{lexeme: fer7an, base: true}, {lexeme: ms}]}]
+      reverse: إنت مش فرحان
+    apc-Latn/arabizi:
+      text: enta mish fer7an?
+      tokens: [{surface: enta, lexeme: enta}, {surface: mish, lexeme: mish}, {surface: fer7an, lexemes: [{lexeme: fer7an, base: true}, {lexeme: ms}]}]
+      reverse: enta mish fer7an
+  translations:
+    en: |-
+      Aren't you glad?
+      Aren't you happy?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf01.21
+  node: apc.cf01.not
+  forms:
+    apc-Arab/standard:
+      text: نور مش نعسانة.
+      tokens: [{surface: نور, lexeme: nour}, {surface: مش, lexeme: mish}, {surface: نعسانة, lexemes: [{lexeme: na3san, base: true}, {lexeme: fs}]}]
+      reverse: نور مش نعسانة
+    apc-Latn/arabizi:
+      text: Nour mish na3sane.
+      tokens: [{surface: Nour, lexeme: nour}, {surface: mish, lexeme: mish}, {surface: na3sane, lexemes: [{lexeme: na3san, base: true}, {lexeme: fs}]}]
+      reverse: Nour mish na3sane
+  translations:
+    en: |-
+      Nour isn't sleepy.
+      Nour's not sleepy.
+      Nour is not sleepy.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf01.22
+  node: apc.cf01.and-or-but
+  forms:
+    apc-Arab/standard:
+      text: رامي ونور فرحانين.
+      tokens: [{surface: رامي, lexeme: rami}, {surface: ونور, lexemes: [{lexeme: w, surface: و}, {lexeme: nour, surface: نور, base: true}]}, {surface: فرحانين, lexemes: [{lexeme: fer7an, base: true}, {
+              lexeme: pl}]}]
+      reverse: رامي ونور فرحانين
+    apc-Latn/arabizi:
+      text: Rami w Nour fer7anin.
+      tokens: [{surface: Rami, lexeme: rami}, {surface: w, lexeme: w}, {surface: Nour, lexeme: nour}, {surface: fer7anin, lexemes: [{lexeme: fer7an, base: true}, {lexeme: pl}]}]
+      reverse: Rami w Nour fer7anin
+  translations:
+    en: |-
+      Rami and Nour are glad.
+      Rami and Nour are happy.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf01.23
+  node: apc.cf01.and-or-but
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    apc-Arab/standard:
+      text: أنا نعسان بسّ فرحان.
+      tokens: [{surface: أنا, lexeme: ana}, {surface: نعسان, lexemes: [{lexeme: na3san, base: true}, {lexeme: ms}]}, {surface: بسّ, lexeme: bas}, {surface: فرحان, lexemes: [{lexeme: fer7an, base: true},
+            {lexeme: ms}]}]
+      reverse: أنا نعسان بسّ فرحان
+    apc-Latn/arabizi:
+      text: ana na3san bas fer7an.
+      tokens: [{surface: ana, lexeme: ana}, {surface: na3san, lexemes: [{lexeme: na3san, base: true}, {lexeme: ms}]}, {surface: bas, lexeme: bas}, {surface: fer7an, lexemes: [{lexeme: fer7an, base: true},
+            {lexeme: ms}]}]
+      reverse: ana na3san bas fer7an
+  translations:
+    en: |-
+      I'm sleepy but glad.
+      I am sleepy but glad.
+      I'm sleepy but happy.
+      I am sleepy but happy.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf01.24
+  node: apc.cf01.and-or-but
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: إنتي فرحانة أو نعسانة؟
+      tokens: [{surface: إنتي, lexeme: enti}, {surface: فرحانة, lexemes: [{lexeme: fer7an, base: true}, {lexeme: fs}]}, {surface: أو, lexeme: aw}, {surface: نعسانة, lexemes: [{lexeme: na3san, base: true},
+            {lexeme: fs}]}]
+      reverse: إنتي فرحانة أو نعسانة
+    apc-Latn/arabizi:
+      text: enti fer7ane aw na3sane?
+      tokens: [{surface: enti, lexeme: enti}, {surface: fer7ane, lexemes: [{lexeme: fer7an, base: true}, {lexeme: fs}]}, {surface: aw, lexeme: aw}, {surface: na3sane, lexemes: [{lexeme: na3san, base: true},
+            {lexeme: fs}]}]
+      reverse: enti fer7ane aw na3sane
+  translations:
+    en: |-
+      Are you glad or sleepy?
+      Are you happy or sleepy?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf01.25
+  node: apc.cf01.and-or-but
+  forms:
+    apc-Arab/standard:
+      text: هوّ وهيّ نعسانين.
+      tokens: [{surface: هوّ, lexeme: huwwe}, {surface: وهيّ, lexemes: [{lexeme: w, surface: و}, {lexeme: hiyye, surface: هيّ, base: true}]}, {surface: نعسانين, lexemes: [{lexeme: na3san, base: true}, {
+              lexeme: pl}]}]
+      reverse: هوّ وهيّ نعسانين
+    apc-Latn/arabizi:
+      text: huwwe w hiyye na3sanin.
+      tokens: [{surface: huwwe, lexeme: huwwe}, {surface: w, lexeme: w}, {surface: hiyye, lexeme: hiyye}, {surface: na3sanin, lexemes: [{lexeme: na3san, base: true}, {lexeme: pl}]}]
+      reverse: huwwe w hiyye na3sanin
+  translations:
+    en: He and she are sleepy.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf01.26
+  node: apc.cf01.and-or-but
+  forms:
+    apc-Arab/standard:
+      text: نحنا مش نعسانين، نحنا فرحانين.
+      tokens: [{surface: نحنا, lexeme: nehna}, {surface: مش, lexeme: mish}, {surface: نعسانين, lexemes: [{lexeme: na3san, base: true}, {lexeme: pl}]}, {surface: نحنا, lexeme: nehna}, {surface: فرحانين,
+          lexemes: [{lexeme: fer7an, base: true}, {lexeme: pl}]}]
+      reverse: نحنا مش نعسانين نحنا فرحانين
+    apc-Latn/arabizi:
+      text: ne7na mish na3sanin, ne7na fer7anin.
+      tokens: [{surface: ne7na, lexeme: nehna}, {surface: mish, lexeme: mish}, {surface: na3sanin, lexemes: [{lexeme: na3san, base: true}, {lexeme: pl}]}, {surface: ne7na, lexeme: nehna}, {surface: fer7anin,
+          lexemes: [{lexeme: fer7an, base: true}, {lexeme: pl}]}]
+      reverse: ne7na mish na3sanin ne7na fer7anin
+  translations:
+    en: |-
+      We aren't sleepy, we're glad.
+      We're not sleepy, we're glad.
+      We're not sleepy, we're happy.
+      We aren't sleepy, we're happy.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
