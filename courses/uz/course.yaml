@@ -73,6 +73,9 @@ consistentReadings: true
 # carries (parts-whole), and a word's parts picked out (whole-parts). REVIEW: the forms its tokens
 # carry, and the glossary entries that name them, have not been checked for this by a reader.
 wordParts: true
+# A pronoun and its person ending come in together on the closed-first track (ADR 0162), as in fa: two new parts a
+# sentence. Only the compiler reads it.
+iPlusOne: 2
 units:
 - units/intro.yaml
 - units/u02-family.yaml
@@ -84,6 +87,18 @@ units:
 - units/u08-bazaar.yaml
 - units/u09-past.yaml
 - units/u10-travel.yaml
+# Another path through the course (ADR 0162): the closed classes first (docs/rules/uz-closed.md), then the vocabulary.
+tracks:
+- id: closed-first
+  kind: closed-first
+  names:
+    en:
+      track: Grammar words first
+      blurb: The pronouns, suffixes and small words of Uzbek first, then the vocabulary.
+      provenance: {author: 'llm:claude@uz-closed-first-v1', status: draft}
+  units:
+  - units/cf01.yaml
+  - units/cf02.yaml
 # Audio (§10.1): one recording per sentence, read from the Latin forms; the Cyrillic orthography shares it.
 # Navoiy (ADR 0059): a CosyVoice2 fine-tune for Uzbek, every clip cloning one cast reference
 # (audio/voices/toshkent-f.wav, `nabu audio cast`). Word timings by `nabu audio align`.

@@ -1,0 +1,562 @@
+# uz's closed-first track (ADR 0162), unit 1: the personal pronouns (men, sen, u, biz, siz, ular) and the predicate's
+# person endings (-man, -san, -miz, -siz), emas, the question's -mi, ha and yoʻq, va (Hancock-Parmer pp. 16-21, 44-46;
+# Sjoberg pp. 66, 88-90, 97).
+# Written by the track's generator (reference library: nabu/notes/uz/closed); drafted by an LLM, every sentence REVIEW.
+id: cf01
+title:
+  en: I am, you are
+cefr: A1
+nodes:
+- id: uz.cf01.i-you
+  kind: lesson
+  introduces:
+  - lexeme:xursand
+  - lexeme:men
+  - lexeme:nom
+  - lexeme:cop-1sg
+  - lexeme:sen
+  - lexeme:cop-2sg
+  - lexeme:siz
+  - lexeme:cop-2
+  - lexeme:band
+- id: uz.cf01.he-we-they
+  kind: lesson
+  introduces:
+  - lexeme:u
+  - lexeme:biz
+  - lexeme:cop-1pl
+  - lexeme:ular
+- id: uz.cf01.not
+  kind: lesson
+  introduces:
+  - lexeme:emas
+- id: uz.cf01.are-you
+  kind: lesson
+  introduces:
+  - lexeme:q
+  - lexeme:ha
+  - lexeme:yoq
+- id: uz.cf01.and
+  kind: lesson
+  introduces:
+  - lexeme:va
+sentences:
+- id: s.cf01.1
+  node: uz.cf01.i-you
+  forms:
+    uz-Latn/standard:
+      text: Xursand.
+      tokens: [{surface: Xursand, lexeme: xursand}]
+      reverse: Xursand
+    uz-Cyrl/standard:
+      text: Хурсанд.
+      tokens: [{surface: Хурсанд, lexeme: xursand}]
+      reverse: Хурсанд
+  translations:
+    en: |-
+      Glad.
+      Happy.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf01.2
+  node: uz.cf01.i-you
+  forms:
+    uz-Latn/standard:
+      text: Men xursandman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: xursandman, lexemes: [{lexeme: xursand, surface: xursand, base: true}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: Men xursandman
+    uz-Cyrl/standard:
+      text: Мен хурсандман.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: хурсандман, lexemes: [{lexeme: xursand, surface: хурсанд, base: true}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: Мен хурсандман
+  translations:
+    en: |-
+      I am glad.
+      I'm glad.
+      I'm happy.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf01.3
+  node: uz.cf01.i-you
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    uz-Latn/standard:
+      text: Sen xursandsan.
+      tokens: [{surface: Sen, lexemes: [{lexeme: sen, base: true}, {lexeme: nom}]}, {surface: xursandsan, lexemes: [{lexeme: xursand, surface: xursand, base: true}, {lexeme: cop-2sg, surface: san}]}]
+      reverse: Sen xursandsan
+    uz-Cyrl/standard:
+      text: Сен хурсандсан.
+      tokens: [{surface: Сен, lexemes: [{lexeme: sen, base: true}, {lexeme: nom}]}, {surface: хурсандсан, lexemes: [{lexeme: xursand, surface: хурсанд, base: true}, {lexeme: cop-2sg, surface: сан}]}]
+      reverse: Сен хурсандсан
+  translations:
+    en: |-
+      You are glad.
+      You're glad.
+      You're happy.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf01.4
+  node: uz.cf01.i-you
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Siz xursandsiz.
+      tokens: [{surface: Siz, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: xursandsiz, lexemes: [{lexeme: xursand, surface: xursand, base: true}, {lexeme: cop-2, surface: siz}]}]
+      reverse: Siz xursandsiz
+    uz-Cyrl/standard:
+      text: Сиз хурсандсиз.
+      tokens: [{surface: Сиз, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: хурсандсиз, lexemes: [{lexeme: xursand, surface: хурсанд, base: true}, {lexeme: cop-2, surface: сиз}]}]
+      reverse: Сиз хурсандсиз
+  translations:
+    en: |-
+      You are glad.
+      You're glad.
+      You're happy.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf01.5
+  node: uz.cf01.i-you
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Siz bandsiz.
+      tokens: [{surface: Siz, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: bandsiz, lexemes: [{lexeme: band, surface: band, base: true}, {lexeme: cop-2, surface: siz}]}]
+      reverse: Siz bandsiz
+    uz-Cyrl/standard:
+      text: Сиз бандсиз.
+      tokens: [{surface: Сиз, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: бандсиз, lexemes: [{lexeme: band, surface: банд, base: true}, {lexeme: cop-2, surface: сиз}]}]
+      reverse: Сиз бандсиз
+  translations:
+    en: |-
+      You are busy.
+      You're busy.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf01.6
+  node: uz.cf01.i-you
+  forms:
+    uz-Latn/standard:
+      text: Men bandman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: bandman, lexemes: [{lexeme: band, surface: band, base: true}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: Men bandman
+    uz-Cyrl/standard:
+      text: Мен бандман.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: бандман, lexemes: [{lexeme: band, surface: банд, base: true}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: Мен бандман
+  translations:
+    en: |-
+      I am busy.
+      I'm busy.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf01.7
+  node: uz.cf01.he-we-they
+  forms:
+    uz-Latn/standard:
+      text: U xursand.
+      tokens: [{surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: xursand, lexeme: xursand}]
+      reverse: U xursand
+    uz-Cyrl/standard:
+      text: У хурсанд.
+      tokens: [{surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: хурсанд, lexeme: xursand}]
+      reverse: У хурсанд
+  translations:
+    en: |-
+      He is glad.
+      She is glad.
+      He's happy.
+      She's happy.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf01.8
+  node: uz.cf01.he-we-they
+  forms:
+    uz-Latn/standard:
+      text: Biz bandmiz.
+      tokens: [{surface: Biz, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: bandmiz, lexemes: [{lexeme: band, surface: band, base: true}, {lexeme: cop-1pl, surface: miz}]}]
+      reverse: Biz bandmiz
+    uz-Cyrl/standard:
+      text: Биз бандмиз.
+      tokens: [{surface: Биз, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: бандмиз, lexemes: [{lexeme: band, surface: банд, base: true}, {lexeme: cop-1pl, surface: миз}]}]
+      reverse: Биз бандмиз
+  translations:
+    en: |-
+      We are busy.
+      We're busy.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf01.9
+  node: uz.cf01.he-we-they
+  forms:
+    uz-Latn/standard:
+      text: Ular xursand.
+      tokens: [{surface: Ular, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}]}, {surface: xursand, lexeme: xursand}]
+      reverse: Ular xursand
+    uz-Cyrl/standard:
+      text: Улар хурсанд.
+      tokens: [{surface: Улар, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}]}, {surface: хурсанд, lexeme: xursand}]
+      reverse: Улар хурсанд
+  translations:
+    en: |-
+      They are glad.
+      They're happy.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf01.10
+  node: uz.cf01.he-we-they
+  forms:
+    uz-Latn/standard:
+      text: U band.
+      tokens: [{surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: band, lexeme: band}]
+      reverse: U band
+    uz-Cyrl/standard:
+      text: У банд.
+      tokens: [{surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: банд, lexeme: band}]
+      reverse: У банд
+  translations:
+    en: |-
+      He is busy.
+      She is busy.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf01.11
+  node: uz.cf01.he-we-they
+  forms:
+    uz-Latn/standard:
+      text: Biz xursandmiz.
+      tokens: [{surface: Biz, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: xursandmiz, lexemes: [{lexeme: xursand, surface: xursand, base: true}, {lexeme: cop-1pl, surface: miz}]}]
+      reverse: Biz xursandmiz
+    uz-Cyrl/standard:
+      text: Биз хурсандмиз.
+      tokens: [{surface: Биз, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: хурсандмиз, lexemes: [{lexeme: xursand, surface: хурсанд, base: true}, {lexeme: cop-1pl, surface: миз}]}]
+      reverse: Биз хурсандмиз
+  translations:
+    en: |-
+      We are glad.
+      We're happy.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf01.12
+  node: uz.cf01.not
+  forms:
+    uz-Latn/standard:
+      text: Men band emasman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: band, lexeme: band}, {surface: emasman, lexemes: [{lexeme: emas, surface: emas, base: true}, {lexeme: cop-1sg,
+              surface: man}]}]
+      reverse: Men band emasman
+    uz-Cyrl/standard:
+      text: Мен банд эмасман.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: банд, lexeme: band}, {surface: эмасман, lexemes: [{lexeme: emas, surface: эмас, base: true}, {lexeme: cop-1sg,
+              surface: ман}]}]
+      reverse: Мен банд эмасман
+  translations:
+    en: |-
+      I am not busy.
+      I'm not busy.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf01.13
+  node: uz.cf01.not
+  forms:
+    uz-Latn/standard:
+      text: U xursand emas.
+      tokens: [{surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: xursand, lexeme: xursand}, {surface: emas, lexeme: emas}]
+      reverse: U xursand emas
+    uz-Cyrl/standard:
+      text: У хурсанд эмас.
+      tokens: [{surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: хурсанд, lexeme: xursand}, {surface: эмас, lexeme: emas}]
+      reverse: У хурсанд эмас
+  translations:
+    en: |-
+      He is not glad.
+      She isn't happy.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf01.14
+  node: uz.cf01.not
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    uz-Latn/standard:
+      text: Sen band emassan.
+      tokens: [{surface: Sen, lexemes: [{lexeme: sen, base: true}, {lexeme: nom}]}, {surface: band, lexeme: band}, {surface: emassan, lexemes: [{lexeme: emas, surface: emas, base: true}, {lexeme: cop-2sg,
+              surface: san}]}]
+      reverse: Sen band emassan
+    uz-Cyrl/standard:
+      text: Сен банд эмассан.
+      tokens: [{surface: Сен, lexemes: [{lexeme: sen, base: true}, {lexeme: nom}]}, {surface: банд, lexeme: band}, {surface: эмассан, lexemes: [{lexeme: emas, surface: эмас, base: true}, {lexeme: cop-2sg,
+              surface: сан}]}]
+      reverse: Сен банд эмассан
+  translations:
+    en: |-
+      You are not busy.
+      You aren't busy.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf01.15
+  node: uz.cf01.not
+  forms:
+    uz-Latn/standard:
+      text: Ular band emas.
+      tokens: [{surface: Ular, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}]}, {surface: band, lexeme: band}, {surface: emas, lexeme: emas}]
+      reverse: Ular band emas
+    uz-Cyrl/standard:
+      text: Улар банд эмас.
+      tokens: [{surface: Улар, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}]}, {surface: банд, lexeme: band}, {surface: эмас, lexeme: emas}]
+      reverse: Улар банд эмас
+  translations:
+    en: |-
+      They are not busy.
+      They aren't busy.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf01.16
+  node: uz.cf01.not
+  forms:
+    uz-Latn/standard:
+      text: Biz xursand emasmiz.
+      tokens: [{surface: Biz, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: xursand, lexeme: xursand}, {surface: emasmiz, lexemes: [{lexeme: emas, surface: emas, base: true}, {lexeme: cop-1pl,
+              surface: miz}]}]
+      reverse: Biz xursand emasmiz
+    uz-Cyrl/standard:
+      text: Биз хурсанд эмасмиз.
+      tokens: [{surface: Биз, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: хурсанд, lexeme: xursand}, {surface: эмасмиз, lexemes: [{lexeme: emas, surface: эмас, base: true}, {lexeme: cop-1pl,
+              surface: миз}]}]
+      reverse: Биз хурсанд эмасмиз
+  translations:
+    en: |-
+      We are not glad.
+      We aren't happy.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf01.17
+  node: uz.cf01.are-you
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Siz bandmisiz?
+      tokens: [{surface: Siz, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: bandmisiz, lexemes: [{lexeme: band, surface: band, base: true}, {lexeme: q, surface: mi}, {lexeme: cop-2, surface: siz}]}]
+      reverse: Siz bandmisiz
+    uz-Cyrl/standard:
+      text: Сиз бандмисиз?
+      tokens: [{surface: Сиз, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: бандмисиз, lexemes: [{lexeme: band, surface: банд, base: true}, {lexeme: q, surface: ми}, {lexeme: cop-2, surface: сиз}]}]
+      reverse: Сиз бандмисиз
+  translations:
+    en: Are you busy?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf01.18
+  node: uz.cf01.are-you
+  forms:
+    uz-Latn/standard:
+      text: Ha, men bandman.
+      tokens: [{surface: Ha, lexeme: ha}, {surface: men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: bandman, lexemes: [{lexeme: band, surface: band, base: true}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: Ha men bandman
+    uz-Cyrl/standard:
+      text: Ҳа, мен бандман.
+      tokens: [{surface: Ҳа, lexeme: ha}, {surface: мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: бандман, lexemes: [{lexeme: band, surface: банд, base: true}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: Ҳа мен бандман
+  translations:
+    en: |-
+      Yes, I am busy.
+      Yes, I'm busy.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf01.19
+  node: uz.cf01.are-you
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    uz-Latn/standard:
+      text: Sen xursandmisan?
+      tokens: [{surface: Sen, lexemes: [{lexeme: sen, base: true}, {lexeme: nom}]}, {surface: xursandmisan, lexemes: [{lexeme: xursand, surface: xursand, base: true}, {lexeme: q, surface: mi}, {lexeme: cop-2sg,
+              surface: san}]}]
+      reverse: Sen xursandmisan
+    uz-Cyrl/standard:
+      text: Сен хурсандмисан?
+      tokens: [{surface: Сен, lexemes: [{lexeme: sen, base: true}, {lexeme: nom}]}, {surface: хурсандмисан, lexemes: [{lexeme: xursand, surface: хурсанд, base: true}, {lexeme: q, surface: ми}, {lexeme: cop-2sg,
+              surface: сан}]}]
+      reverse: Сен хурсандмисан
+  translations:
+    en: |-
+      Are you glad?
+      Are you happy?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf01.20
+  node: uz.cf01.are-you
+  forms:
+    uz-Latn/standard:
+      text: Yoʻq, men xursand emasman.
+      tokens: [{surface: Yoʻq, lexeme: yoq}, {surface: men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: xursand, lexeme: xursand}, {surface: emasman, lexemes: [{lexeme: emas, surface: emas,
+              base: true}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: Yoʻq men xursand emasman
+    uz-Cyrl/standard:
+      text: Йўқ, мен хурсанд эмасман.
+      tokens: [{surface: Йўқ, lexeme: yoq}, {surface: мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: хурсанд, lexeme: xursand}, {surface: эмасман, lexemes: [{lexeme: emas, surface: эмас,
+              base: true}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: Йўқ мен хурсанд эмасман
+  translations:
+    en: |-
+      No, I am not glad.
+      No, I'm not happy.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf01.21
+  node: uz.cf01.are-you
+  forms:
+    uz-Latn/standard:
+      text: U bandmi?
+      tokens: [{surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: bandmi, lexemes: [{lexeme: band, surface: band, base: true}, {lexeme: q, surface: mi}]}]
+      reverse: U bandmi
+    uz-Cyrl/standard:
+      text: У бандми?
+      tokens: [{surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: бандми, lexemes: [{lexeme: band, surface: банд, base: true}, {lexeme: q, surface: ми}]}]
+      reverse: У бандми
+  translations:
+    en: |-
+      Is he busy?
+      Is she busy?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf01.22
+  node: uz.cf01.and
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    uz-Latn/standard:
+      text: Men va sen.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: va, lexeme: va}, {surface: sen, lexemes: [{lexeme: sen, base: true}, {lexeme: nom}]}]
+      reverse: Men va sen
+    uz-Cyrl/standard:
+      text: Мен ва сен.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: ва, lexeme: va}, {surface: сен, lexemes: [{lexeme: sen, base: true}, {lexeme: nom}]}]
+      reverse: Мен ва сен
+  translations:
+    en: |-
+      Me and you.
+      I and you.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf01.23
+  node: uz.cf01.and
+  forms:
+    uz-Latn/standard:
+      text: Men bandman, u xursand.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: bandman, lexemes: [{lexeme: band, surface: band, base: true}, {lexeme: cop-1sg, surface: man}]}, {surface: u,
+          lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: xursand, lexeme: xursand}]
+      reverse: Men bandman u xursand
+    uz-Cyrl/standard:
+      text: Мен бандман, у хурсанд.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: бандман, lexemes: [{lexeme: band, surface: банд, base: true}, {lexeme: cop-1sg, surface: ман}]}, {surface: у,
+          lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: хурсанд, lexeme: xursand}]
+      reverse: Мен бандман у хурсанд
+  translations:
+    en: |-
+      I am busy, he is glad.
+      I'm busy, she's happy.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf01.24
+  node: uz.cf01.and
+  forms:
+    uz-Latn/standard:
+      text: Biz va ular xursand.
+      tokens: [{surface: Biz, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: va, lexeme: va}, {surface: ular, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}]}, {surface: xursand, lexeme: xursand}]
+      reverse: Biz va ular xursand
+    uz-Cyrl/standard:
+      text: Биз ва улар хурсанд.
+      tokens: [{surface: Биз, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: ва, lexeme: va}, {surface: улар, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}]}, {surface: хурсанд, lexeme: xursand}]
+      reverse: Биз ва улар хурсанд
+  translations:
+    en: |-
+      We and they are glad.
+      We and they are happy.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf01.25
+  node: uz.cf01.and
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Siz xursandsiz, men bandman.
+      tokens: [{surface: Siz, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: xursandsiz, lexemes: [{lexeme: xursand, surface: xursand, base: true}, {lexeme: cop-2, surface: siz}]}, {surface: men,
+          lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: bandman, lexemes: [{lexeme: band, surface: band, base: true}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: Siz xursandsiz men bandman
+    uz-Cyrl/standard:
+      text: Сиз хурсандсиз, мен бандман.
+      tokens: [{surface: Сиз, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: хурсандсиз, lexemes: [{lexeme: xursand, surface: хурсанд, base: true}, {lexeme: cop-2, surface: сиз}]}, {surface: мен,
+          lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: бандман, lexemes: [{lexeme: band, surface: банд, base: true}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: Сиз хурсандсиз мен бандман
+  translations:
+    en: |-
+      You are glad, I am busy.
+      You're happy, I'm busy.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf01.26
+  node: uz.cf01.and
+  forms:
+    uz-Latn/standard:
+      text: U band emas, u xursand.
+      tokens: [{surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: band, lexeme: band}, {surface: emas, lexeme: emas}, {surface: u, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]},
+        {surface: xursand, lexeme: xursand}]
+      reverse: U band emas u xursand
+    uz-Cyrl/standard:
+      text: У банд эмас, у хурсанд.
+      tokens: [{surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: банд, lexeme: band}, {surface: эмас, lexeme: emas}, {surface: у, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]},
+        {surface: хурсанд, lexeme: xursand}]
+      reverse: У банд эмас у хурсанд
+  translations:
+    en: |-
+      He is not busy, he is glad.
+      She isn't busy, she's happy.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
