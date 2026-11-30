@@ -31,7 +31,7 @@ describe("pathUnits", () => {
       expect(last?.number, id).toBeUndefined();
       expect(last?.entries.map((e) => [e.node.kind, e.number]), id).toEqual([["practice", undefined]]);
       // As many numbered units as the course's own units: what the course list says it has.
-      expect(units.filter((u) => u.number !== undefined), id).toHaveLength(manifestOf(id).units.length - 1);
+      expect(units.filter((u) => u.number !== undefined), id).toHaveLength(manifestOf(id).units.filter((u) => u.track === undefined).length - 1);
     }
   });
 
