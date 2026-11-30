@@ -356,6 +356,21 @@ describe("tap-for-gloss on story lines", () => {
     expect(hits.filter((h) => h.unwritten !== true).every((h) => surfaceOf(h.form) !== "")).toBe(true);
   });
 
+  it("the stem of a word with an ezafe is its dictionary form: the kasra on its last letter is the ezafe's (ADR 0136)", () => {
+    const course = loadCourse("fa");
+    const glossary = courseGlossary(course);
+    // اسمِ تو چیست؟ (What's your name?): اسمِ is esm + the ezafe.
+    const s = allSentences(course).find((x) => x.id === "s.21");
+    const text = s?.forms[course.orthography]?.text;
+    if (text === undefined) throw new Error("no s.21");
+    const at = text.tokens.findIndex((t) => lexemesOf(t).some((l) => l.lexeme === "lexeme:ezafe"));
+    const hits = glossAt(course, glossary, glossLine(course, glossary, text), text, at);
+    const name = hits.find((h) => h.id === "lexeme:esm");
+    // Not "اسمِ, dictionary form: اسم": the stem is the word's own lexeme in its dictionary form.
+    expect(name?.lemma).toBeUndefined();
+    expect(surfaceOf(name?.form as TaggedText)).toBe(surfaceOf(allLexemes(course).find((l) => l.id === "lexeme:esm")?.forms?.[course.orthography]?.[0] as TaggedText));
+  });
+
   it("a stem written otherwise than its dictionary form names it (ADR 0061)", () => {
     const course = loadCourse("uz", "uz-Latn/standard");
     const glossary = courseGlossary(course);
