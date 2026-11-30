@@ -1,0 +1,468 @@
+# uz's closed-first track (ADR 0162), unit 5: the dative -ga, the ablative -dan and the terminative -gacha (to, from,
+# until); the pronouns' forms (menga, senga, unga, meni, undan); qayerga, qayerdan; bilan, uchun, kabi; -dan keyin,
+# -dan oldin, -dan beri (Hancock-Parmer pp. 59-61, 74-75, 82; Sjoberg pp. 58-59, 84-85, 89-94).
+# Written by the track's generator (reference library: nabu/notes/uz/closed); drafted by an LLM, every sentence REVIEW.
+id: cf05
+title:
+  en: To, from, with
+cefr: A1
+nodes:
+- id: uz.cf05.to
+  kind: lesson
+  introduces:
+  - lexeme:dat
+  - lexeme:bermoq
+- id: uz.cf05.from
+  kind: lesson
+  introduces:
+  - lexeme:abl
+  - lexeme:olmoq
+  - lexeme:kelmoq
+- id: uz.cf05.with-for
+  kind: lesson
+  introduces:
+  - lexeme:bilan
+  - lexeme:uchun
+  - lexeme:kabi
+- id: uz.cf05.after-before
+  kind: lesson
+  introduces:
+  - lexeme:oldin
+  - lexeme:term
+  - lexeme:dushanba
+  - lexeme:beri
+sentences:
+- id: s.cf05.1
+  node: uz.cf05.to
+  forms:
+    uz-Latn/standard:
+      text: Men eshikka ketaman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: eshikka, lexemes: [{lexeme: eshik, surface: eshik, base: true}, {lexeme: dat, surface: ka}]}, {surface: ketaman,
+          lexemes: [{lexeme: ketmoq, surface: ket, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: Men eshikka ketaman
+    uz-Cyrl/standard:
+      text: Мен эшикка кетаман.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: эшикка, lexemes: [{lexeme: eshik, surface: эшик, base: true}, {lexeme: dat, surface: ка}]}, {surface: кетаман,
+          lexemes: [{lexeme: ketmoq, surface: кет, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: Мен эшикка кетаман
+  translations:
+    en: |-
+      I go to the door.
+      I'm going to the door.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf05.2
+  node: uz.cf05.to
+  forms:
+    uz-Latn/standard:
+      text: U menga qalamni beradi.
+      tokens: [{surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: menga, lexemes: [{lexeme: men, surface: men, base: true}, {lexeme: dat, surface: ga}]}, {surface: qalamni, lexemes: [
+            {lexeme: qalam, surface: qalam, base: true}, {lexeme: acc, surface: ni}]}, {surface: beradi, lexemes: [{lexeme: bermoq, surface: ber, base: true}, {lexeme: pres, surface: a}, {lexeme: pres-3sg,
+              surface: di}]}]
+      reverse: U menga qalamni beradi
+    uz-Cyrl/standard:
+      text: У менга қаламни беради.
+      tokens: [{surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: менга, lexemes: [{lexeme: men, surface: мен, base: true}, {lexeme: dat, surface: га}]}, {surface: қаламни, lexemes: [
+            {lexeme: qalam, surface: қалам, base: true}, {lexeme: acc, surface: ни}]}, {surface: беради, lexemes: [{lexeme: bermoq, surface: бер, base: true}, {lexeme: pres, surface: а}, {lexeme: pres-3sg,
+              surface: ди}]}]
+      reverse: У менга қаламни беради
+  translations:
+    en: |-
+      He gives me the pen.
+      She will give me the pen.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf05.3
+  node: uz.cf05.to
+  forms:
+    uz-Latn/standard:
+      text: Men unga qutini beraman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: unga, lexemes: [{lexeme: u, surface: un, base: true}, {lexeme: dat, surface: ga}]}, {surface: qutini, lexemes: [
+            {lexeme: quti, surface: quti, base: true}, {lexeme: acc, surface: ni}]}, {surface: beraman, lexemes: [{lexeme: bermoq, surface: ber, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1sg,
+              surface: man}]}]
+      reverse: Men unga qutini beraman
+    uz-Cyrl/standard:
+      text: Мен унга қутини бераман.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: унга, lexemes: [{lexeme: u, surface: ун, base: true}, {lexeme: dat, surface: га}]}, {surface: қутини, lexemes: [
+            {lexeme: quti, surface: қути, base: true}, {lexeme: acc, surface: ни}]}, {surface: бераман, lexemes: [{lexeme: bermoq, surface: бер, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-1sg,
+              surface: ман}]}]
+      reverse: Мен унга қутини бераман
+  translations:
+    en: |-
+      I give him the box.
+      I'll give her the box.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf05.4
+  node: uz.cf05.to
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Qayerga ketasiz?
+      tokens: [{surface: Qayerga, lexemes: [{lexeme: qayer, surface: Qayer, base: true}, {lexeme: dat, surface: ga}]}, {surface: ketasiz, lexemes: [{lexeme: ketmoq, surface: ket, base: true}, {lexeme: pres,
+              surface: a}, {lexeme: cop-2, surface: siz}]}]
+      reverse: Qayerga ketasiz
+    uz-Cyrl/standard:
+      text: Қаерга кетасиз?
+      tokens: [{surface: Қаерга, lexemes: [{lexeme: qayer, surface: Қаер, base: true}, {lexeme: dat, surface: га}]}, {surface: кетасиз, lexemes: [{lexeme: ketmoq, surface: кет, base: true}, {lexeme: pres,
+              surface: а}, {lexeme: cop-2, surface: сиз}]}]
+      reverse: Қаерга кетасиз
+  translations:
+    en: |-
+      Where are you going?
+      Where will you go?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf05.5
+  node: uz.cf05.to
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    uz-Latn/standard:
+      text: Biz senga qalam beramiz.
+      tokens: [{surface: Biz, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: senga, lexemes: [{lexeme: sen, surface: sen, base: true}, {lexeme: dat, surface: ga}]}, {surface: qalam, lexemes: [
+            {lexeme: qalam, base: true}, {lexeme: nom}]}, {surface: beramiz, lexemes: [{lexeme: bermoq, surface: ber, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1pl, surface: miz}]}]
+      reverse: Biz senga qalam beramiz
+    uz-Cyrl/standard:
+      text: Биз сенга қалам берамиз.
+      tokens: [{surface: Биз, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: сенга, lexemes: [{lexeme: sen, surface: сен, base: true}, {lexeme: dat, surface: га}]}, {surface: қалам, lexemes: [
+            {lexeme: qalam, base: true}, {lexeme: nom}]}, {surface: берамиз, lexemes: [{lexeme: bermoq, surface: бер, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-1pl, surface: миз}]}]
+      reverse: Биз сенга қалам берамиз
+  translations:
+    en: |-
+      We will give you a pen.
+      We give you a pen.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf05.6
+  node: uz.cf05.from
+  forms:
+    uz-Latn/standard:
+      text: U eshikdan ketadi.
+      tokens: [{surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: eshikdan, lexemes: [{lexeme: eshik, surface: eshik, base: true}, {lexeme: abl, surface: dan}]}, {surface: ketadi,
+          lexemes: [{lexeme: ketmoq, surface: ket, base: true}, {lexeme: pres, surface: a}, {lexeme: pres-3sg, surface: di}]}]
+      reverse: U eshikdan ketadi
+    uz-Cyrl/standard:
+      text: У эшикдан кетади.
+      tokens: [{surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: эшикдан, lexemes: [{lexeme: eshik, surface: эшик, base: true}, {lexeme: abl, surface: дан}]}, {surface: кетади,
+          lexemes: [{lexeme: ketmoq, surface: кет, base: true}, {lexeme: pres, surface: а}, {lexeme: pres-3sg, surface: ди}]}]
+      reverse: У эшикдан кетади
+  translations:
+    en: |-
+      He leaves by the door.
+      She goes out of the door.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf05.7
+  node: uz.cf05.from
+  forms:
+    uz-Latn/standard:
+      text: Men qutidan qalamni olaman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: qutidan, lexemes: [{lexeme: quti, surface: quti, base: true}, {lexeme: abl, surface: dan}]}, {surface: qalamni,
+          lexemes: [{lexeme: qalam, surface: qalam, base: true}, {lexeme: acc, surface: ni}]}, {surface: olaman, lexemes: [{lexeme: olmoq, surface: ol, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1sg,
+              surface: man}]}]
+      reverse: Men qutidan qalamni olaman
+    uz-Cyrl/standard:
+      text: Мен қутидан қаламни оламан.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: қутидан, lexemes: [{lexeme: quti, surface: қути, base: true}, {lexeme: abl, surface: дан}]}, {surface: қаламни,
+          lexemes: [{lexeme: qalam, surface: қалам, base: true}, {lexeme: acc, surface: ни}]}, {surface: оламан, lexemes: [{lexeme: olmoq, surface: ол, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-1sg,
+              surface: ман}]}]
+      reverse: Мен қутидан қаламни оламан
+  translations:
+    en: |-
+      I take the pen from the box.
+      I'll take the pen out of the box.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf05.8
+  node: uz.cf05.from
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Qayerdan kelasiz?
+      tokens: [{surface: Qayerdan, lexemes: [{lexeme: qayer, surface: Qayer, base: true}, {lexeme: abl, surface: dan}]}, {surface: kelasiz, lexemes: [{lexeme: kelmoq, surface: kel, base: true}, {lexeme: pres,
+              surface: a}, {lexeme: cop-2, surface: siz}]}]
+      reverse: Qayerdan kelasiz
+    uz-Cyrl/standard:
+      text: Қаердан келасиз?
+      tokens: [{surface: Қаердан, lexemes: [{lexeme: qayer, surface: Қаер, base: true}, {lexeme: abl, surface: дан}]}, {surface: келасиз, lexemes: [{lexeme: kelmoq, surface: кел, base: true}, {lexeme: pres,
+              surface: а}, {lexeme: cop-2, surface: сиз}]}]
+      reverse: Қаердан келасиз
+  translations:
+    en: |-
+      Where are you coming from?
+      Where do you come from?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf05.9
+  node: uz.cf05.from
+  forms:
+    uz-Latn/standard:
+      text: Biz undan qalam olamiz.
+      tokens: [{surface: Biz, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: undan, lexemes: [{lexeme: u, surface: un, base: true}, {lexeme: abl, surface: dan}]}, {surface: qalam, lexemes: [
+            {lexeme: qalam, base: true}, {lexeme: nom}]}, {surface: olamiz, lexemes: [{lexeme: olmoq, surface: ol, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1pl, surface: miz}]}]
+      reverse: Biz undan qalam olamiz
+    uz-Cyrl/standard:
+      text: Биз ундан қалам оламиз.
+      tokens: [{surface: Биз, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: ундан, lexemes: [{lexeme: u, surface: ун, base: true}, {lexeme: abl, surface: дан}]}, {surface: қалам, lexemes: [
+            {lexeme: qalam, base: true}, {lexeme: nom}]}, {surface: оламиз, lexemes: [{lexeme: olmoq, surface: ол, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-1pl, surface: миз}]}]
+      reverse: Биз ундан қалам оламиз
+  translations:
+    en: |-
+      We take a pen from him.
+      We'll get a pen from her.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf05.10
+  node: uz.cf05.from
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    uz-Latn/standard:
+      text: Mendan nima olasan?
+      tokens: [{surface: Mendan, lexemes: [{lexeme: men, surface: Men, base: true}, {lexeme: abl, surface: dan}]}, {surface: nima, lexemes: [{lexeme: nima, base: true}, {lexeme: nom}]}, {surface: olasan,
+          lexemes: [{lexeme: olmoq, surface: ol, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-2sg, surface: san}]}]
+      reverse: Mendan nima olasan
+    uz-Cyrl/standard:
+      text: Мендан нима оласан?
+      tokens: [{surface: Мендан, lexemes: [{lexeme: men, surface: Мен, base: true}, {lexeme: abl, surface: дан}]}, {surface: нима, lexemes: [{lexeme: nima, base: true}, {lexeme: nom}]}, {surface: оласан,
+          lexemes: [{lexeme: olmoq, surface: ол, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-2sg, surface: сан}]}]
+      reverse: Мендан нима оласан
+  translations:
+    en: |-
+      What will you take from me?
+      What do you take from me?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf05.11
+  node: uz.cf05.with-for
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    uz-Latn/standard:
+      text: Men sen bilan ketaman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: sen, lexemes: [{lexeme: sen, base: true}, {lexeme: nom}]}, {surface: bilan, lexeme: bilan}, {surface: ketaman,
+          lexemes: [{lexeme: ketmoq, surface: ket, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: Men sen bilan ketaman
+    uz-Cyrl/standard:
+      text: Мен сен билан кетаман.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: сен, lexemes: [{lexeme: sen, base: true}, {lexeme: nom}]}, {surface: билан, lexeme: bilan}, {surface: кетаман,
+          lexemes: [{lexeme: ketmoq, surface: кет, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: Мен сен билан кетаман
+  translations:
+    en: |-
+      I am going with you.
+      I'll go with you.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf05.12
+  node: uz.cf05.with-for
+  forms:
+    uz-Latn/standard:
+      text: U qalam bilan oʻqiydi.
+      tokens: [{surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: qalam, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}]}, {surface: bilan, lexeme: bilan}, {surface: oʻqiydi,
+          lexemes: [{lexeme: oqimoq, surface: oʻqi, base: true}, {lexeme: pres, surface: y}, {lexeme: pres-3sg, surface: di}]}]
+      reverse: U qalam bilan oʻqiydi
+    uz-Cyrl/standard:
+      text: У қалам билан ўқийди.
+      tokens: [{surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: қалам, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}]}, {surface: билан, lexeme: bilan}, {surface: ўқийди,
+          lexemes: [{lexeme: oqimoq, surface: ўқи, base: true}, {lexeme: pres, surface: й}, {lexeme: pres-3sg, surface: ди}]}]
+      reverse: У қалам билан ўқийди
+  translations:
+    en: |-
+      He reads with a pen.
+      She reads with a pen.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf05.13
+  node: uz.cf05.with-for
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Bu quti siz uchun.
+      tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: quti, lexemes: [{lexeme: quti, base: true}, {lexeme: nom}]}, {surface: siz, lexemes: [{lexeme: siz, base: true},
+            {lexeme: nom}]}, {surface: uchun, lexeme: uchun}]
+      reverse: Bu quti siz uchun
+    uz-Cyrl/standard:
+      text: Бу қути сиз учун.
+      tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: қути, lexemes: [{lexeme: quti, base: true}, {lexeme: nom}]}, {surface: сиз, lexemes: [{lexeme: siz, base: true},
+            {lexeme: nom}]}, {surface: учун, lexeme: uchun}]
+      reverse: Бу қути сиз учун
+  translations:
+    en: This box is for you.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf05.14
+  node: uz.cf05.with-for
+  forms:
+    uz-Latn/standard:
+      text: Men u kabi kulaman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: u, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: kabi, lexeme: kabi}, {surface: kulaman, lexemes: [
+            {lexeme: kulmoq, surface: kul, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: Men u kabi kulaman
+    uz-Cyrl/standard:
+      text: Мен у каби куламан.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: у, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: каби, lexeme: kabi}, {surface: куламан, lexemes: [
+            {lexeme: kulmoq, surface: кул, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: Мен у каби куламан
+  translations:
+    en: |-
+      I laugh like him.
+      I laugh like her.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf05.15
+  node: uz.cf05.with-for
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Nima uchun ketasiz?
+      tokens: [{surface: Nima, lexemes: [{lexeme: nima, base: true}, {lexeme: nom}]}, {surface: uchun, lexeme: uchun}, {surface: ketasiz, lexemes: [{lexeme: ketmoq, surface: ket, base: true}, {lexeme: pres,
+              surface: a}, {lexeme: cop-2, surface: siz}]}]
+      reverse: Nima uchun ketasiz
+    uz-Cyrl/standard:
+      text: Нима учун кетасиз?
+      tokens: [{surface: Нима, lexemes: [{lexeme: nima, base: true}, {lexeme: nom}]}, {surface: учун, lexeme: uchun}, {surface: кетасиз, lexemes: [{lexeme: ketmoq, surface: кет, base: true}, {lexeme: pres,
+              surface: а}, {lexeme: cop-2, surface: сиз}]}]
+      reverse: Нима учун кетасиз
+  translations:
+    en: |-
+      Why are you leaving?
+      What are you leaving for?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf05.16
+  node: uz.cf05.after-before
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Sizdan keyin ketaman.
+      tokens: [{surface: Sizdan, lexemes: [{lexeme: siz, surface: Siz, base: true}, {lexeme: abl, surface: dan}]}, {surface: keyin, lexeme: keyin}, {surface: ketaman, lexemes: [{lexeme: ketmoq, surface: ket,
+              base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: Sizdan keyin ketaman
+    uz-Cyrl/standard:
+      text: Сиздан кейин кетаман.
+      tokens: [{surface: Сиздан, lexemes: [{lexeme: siz, surface: Сиз, base: true}, {lexeme: abl, surface: дан}]}, {surface: кейин, lexeme: keyin}, {surface: кетаман, lexemes: [{lexeme: ketmoq, surface: кет,
+              base: true}, {lexeme: pres, surface: а}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: Сиздан кейин кетаман
+  translations:
+    en: |-
+      I'll leave after you.
+      I leave after you.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf05.17
+  node: uz.cf05.after-before
+  forms:
+    uz-Latn/standard:
+      text: U bizdan oldin keladi.
+      tokens: [{surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: bizdan, lexemes: [{lexeme: biz, surface: biz, base: true}, {lexeme: abl, surface: dan}]}, {surface: oldin, lexeme: oldin},
+        {surface: keladi, lexemes: [{lexeme: kelmoq, surface: kel, base: true}, {lexeme: pres, surface: a}, {lexeme: pres-3sg, surface: di}]}]
+      reverse: U bizdan oldin keladi
+    uz-Cyrl/standard:
+      text: У биздан олдин келади.
+      tokens: [{surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: биздан, lexemes: [{lexeme: biz, surface: биз, base: true}, {lexeme: abl, surface: дан}]}, {surface: олдин, lexeme: oldin},
+        {surface: келади, lexemes: [{lexeme: kelmoq, surface: кел, base: true}, {lexeme: pres, surface: а}, {lexeme: pres-3sg, surface: ди}]}]
+      reverse: У биздан олдин келади
+  translations:
+    en: |-
+      He comes before us.
+      She will come before us.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf05.18
+  node: uz.cf05.after-before
+  forms:
+    uz-Latn/standard:
+      text: Men eshikkacha kelaman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: eshikkacha, lexemes: [{lexeme: eshik, surface: eshik, base: true}, {lexeme: term, surface: kacha}]}, {surface: kelaman,
+          lexemes: [{lexeme: kelmoq, surface: kel, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: Men eshikkacha kelaman
+    uz-Cyrl/standard:
+      text: Мен эшиккача келаман.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: эшиккача, lexemes: [{lexeme: eshik, surface: эшик, base: true}, {lexeme: term, surface: кача}]}, {surface: келаман,
+          lexemes: [{lexeme: kelmoq, surface: кел, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: Мен эшиккача келаман
+  translations:
+    en: |-
+      I will come up to the door.
+      I come as far as the door.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf05.19
+  node: uz.cf05.after-before
+  forms:
+    uz-Latn/standard:
+      text: Ular dushanbadan beri bunda.
+      tokens: [{surface: Ular, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}]}, {surface: dushanbadan, lexemes: [{lexeme: dushanba, surface: dushanba, base: true}, {lexeme: abl, surface: dan}]}, {
+          surface: beri, lexeme: beri}, {surface: bunda, lexemes: [{lexeme: bu, surface: bun, base: true}, {lexeme: loc, surface: da}]}]
+      reverse: Ular dushanbadan beri bunda
+    uz-Cyrl/standard:
+      text: Улар душанбадан бери бунда.
+      tokens: [{surface: Улар, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}]}, {surface: душанбадан, lexemes: [{lexeme: dushanba, surface: душанба, base: true}, {lexeme: abl, surface: дан}]}, {surface: бери,
+          lexeme: beri}, {surface: бунда, lexemes: [{lexeme: bu, surface: бун, base: true}, {lexeme: loc, surface: да}]}]
+      reverse: Улар душанбадан бери бунда
+  translations:
+    en: They have been here since Monday.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf05.20
+  node: uz.cf05.after-before
+  forms:
+    uz-Latn/standard:
+      text: Mendan keyin kim keladi?
+      tokens: [{surface: Mendan, lexemes: [{lexeme: men, surface: Men, base: true}, {lexeme: abl, surface: dan}]}, {surface: keyin, lexeme: keyin}, {surface: kim, lexemes: [{lexeme: kim, base: true}, {
+              lexeme: nom}]}, {surface: keladi, lexemes: [{lexeme: kelmoq, surface: kel, base: true}, {lexeme: pres, surface: a}, {lexeme: pres-3sg, surface: di}]}]
+      reverse: Mendan keyin kim keladi
+    uz-Cyrl/standard:
+      text: Мендан кейин ким келади?
+      tokens: [{surface: Мендан, lexemes: [{lexeme: men, surface: Мен, base: true}, {lexeme: abl, surface: дан}]}, {surface: кейин, lexeme: keyin}, {surface: ким, lexemes: [{lexeme: kim, base: true}, {
+              lexeme: nom}]}, {surface: келади, lexemes: [{lexeme: kelmoq, surface: кел, base: true}, {lexeme: pres, surface: а}, {lexeme: pres-3sg, surface: ди}]}]
+      reverse: Мендан кейин ким келади
+  translations:
+    en: |-
+      Who comes after me?
+      Who will come after me?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
