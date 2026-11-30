@@ -1,0 +1,345 @@
+# chg's closed-first track (ADR 0162), unit 10: the participle -ǧan/-gän before a noun (the brother who came); the
+# aorist -ur/-ar with its persons and -mas (does, will; does not); the reported past -miš and -ptur (it seems, they
+# say), ikän and turur (Schluessel 8.4-8.5, 10.7, 11.3-11.8, 12.14, 13.3, p. 59-61, 79-80, 92-95, 116, 125).
+# Not here (the rules do not give them yet): a participle with a possessive and a case (kälgänidä, when he came).
+# Written by the track's generator (reference library: nabu/notes/chg/closed); drafted by an LLM, every sentence REVIEW.
+id: cf10
+title:
+  en: The one who came
+cefr: A1
+nodes:
+- id: chg.cf10.who-came
+  kind: lesson
+  introduces:
+  - lexeme:pcp
+- id: chg.cf10.does
+  kind: lesson
+  introduces:
+  - lexeme:aor
+  - lexeme:har
+  - lexeme:kun
+  - lexeme:aor-neg
+- id: chg.cf10.they-say
+  kind: lesson
+  introduces:
+  - lexeme:mis
+  - lexeme:narr
+  - lexeme:ikan
+  - lexeme:turur
+- id: chg.cf10.was-washed
+  kind: lesson
+  introduces:
+  - lexeme:pass
+  - lexeme:aor.ptcp
+sentences:
+- id: s.cf10.1
+  node: chg.cf10.who-came
+  forms:
+    chg-Arab/standard:
+      text: کلکان اینی.
+      tokens: [{surface: کلکان, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: pcp, surface: کان}], readings: {schluessel: kälgän}}, {surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}],
+          readings: {schluessel: ini}}]
+      reverse: کلکان اینی
+  translations:
+    en: |-
+      The younger brother who came.
+      The younger brother who has come.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf10.2
+  node: chg.cf10.who-came
+  forms:
+    chg-Arab/standard:
+      text: اویغه کلکان اینی کولدی.
+      tokens: [{surface: اویغه, lexemes: [{lexeme: oy, surface: اوی, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: öygä}}, {surface: کلکان, lexemes: [{lexeme: kal, surface: کل, base: true},
+            {lexeme: pcp, surface: کان}], readings: {schluessel: kälgän}}, {surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: کولدی, lexemes: [
+            {lexeme: kul, surface: کول, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: küldi}}]
+      reverse: اویغه کلکان اینی کولدی
+  translations:
+    en: The younger brother who came home laughed.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf10.3
+  node: chg.cf10.who-came
+  forms:
+    chg-Arab/standard:
+      text: "من یوغان المه\u200cنی ییدیم."
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: یوغان, lexemes: [{lexeme: yu, surface: یو, base: true}, {lexeme: pcp, surface: غان}],
+          readings: {schluessel: yuǧan}}, {surface: "المه\u200cنی", lexemes: [{lexeme: alma, surface: "المه\u200c", base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: alma·ni}}, {surface: ییدیم, lexemes: [
+            {lexeme: ye, surface: یی, base: true}, {lexeme: past, surface: دی}, {lexeme: pp1s, surface: م}], readings: {schluessel: yedim}}]
+      reverse: "من یوغان المه\u200cنی ییدیم"
+  translations:
+    en: |-
+      I ate the apple that I had washed.
+      I ate the washed apple.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf10.4
+  node: chg.cf10.who-came
+  forms:
+    chg-Arab/standard:
+      text: کتکان سنکل قایده؟
+      tokens: [{surface: کتکان, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: pcp, surface: کان}], readings: {schluessel: kätkän}}, {surface: سنکل, lexemes: [{lexeme: singil, base: true}, {
+              lexeme: nom}], readings: {schluessel: siŋil}}, {surface: قایده, lexeme: qayda, readings: {schluessel: qayda}}]
+      reverse: کتکان سنکل قایده
+  translations:
+    en: |-
+      Where is the younger sister who left?
+      Where's the younger sister who went away?
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf10.5
+  node: chg.cf10.who-came
+  forms:
+    chg-Arab/standard:
+      text: اول کورکان پچاق یخشی ایردی.
+      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: کورکان, lexemes: [{lexeme: kor, surface: کور, base: true}, {lexeme: pcp, surface: کان}],
+          readings: {schluessel: körgän}}, {surface: پچاق, lexemes: [{lexeme: pichaq, base: true}, {lexeme: nom}], readings: {schluessel: pičaq}}, {surface: یخشی, lexeme: yakhshi, readings: {schluessel: yaḫši}},
+        {surface: ایردی, lexemes: [{lexeme: er, surface: ایر, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: erdi}}]
+      reverse: اول کورکان پچاق یخشی ایردی
+  translations:
+    en: |-
+      The knife he saw was good.
+      The knife that she saw was good.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf10.6
+  node: chg.cf10.does
+  forms:
+    chg-Arab/standard:
+      text: اینی کلور.
+      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: کلور, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: aor, surface: ور},
+            {lexeme: p3}], readings: {schluessel: kälür}}]
+      reverse: اینی کلور
+  translations:
+    en: |-
+      The younger brother comes.
+      The younger brother will come.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf10.7
+  node: chg.cf10.does
+  forms:
+    chg-Arab/standard:
+      text: اینی هر کون کلور.
+      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: هر, lexeme: har, readings: {schluessel: här}}, {surface: کون, lexemes: [{lexeme: kun,
+              base: true}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: کلور, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: aor, surface: ور}, {lexeme: p3}], readings: {schluessel: kälür}}]
+      reverse: اینی هر کون کلور
+  translations:
+    en: |-
+      The younger brother comes every day.
+      The younger brother will come every day.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf10.8
+  node: chg.cf10.does
+  forms:
+    chg-Arab/standard:
+      text: من پچاقنی اچارمن.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: پچاقنی, lexemes: [{lexeme: pichaq, surface: پچاق, base: true}, {lexeme: acc, surface: نی}],
+          readings: {schluessel: pičaqni}}, {surface: اچارمن, lexemes: [{lexeme: ach, surface: اچ, base: true}, {lexeme: aor, surface: ار}, {lexeme: p1s, surface: من}], readings: {schluessel: ačarmän}}]
+      reverse: من پچاقنی اچارمن
+  translations:
+    en: |-
+      I open the knife.
+      I will open the knife.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf10.9
+  node: chg.cf10.does
+  forms:
+    chg-Arab/standard:
+      text: اولار کولورلار.
+      tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: کولورلار, lexemes: [{lexeme: kul, surface: کول, base: true}, {lexeme: aor,
+              surface: ور}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: külürlär}}]
+      reverse: اولار کولورلار
+  translations:
+    en: |-
+      They laugh.
+      They will laugh.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf10.10
+  node: chg.cf10.does
+  forms:
+    chg-Arab/standard:
+      text: سنکل کلماس.
+      tokens: [{surface: سنکل, lexemes: [{lexeme: singil, base: true}, {lexeme: nom}], readings: {schluessel: siŋil}}, {surface: کلماس, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: aor-neg,
+              surface: ماس}, {lexeme: p3}], readings: {schluessel: kälmäs}}]
+      reverse: سنکل کلماس
+  translations:
+    en: |-
+      The younger sister does not come.
+      The younger sister won't come.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf10.11
+  node: chg.cf10.does
+  forms:
+    chg-Arab/standard:
+      text: من کتماسمن.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: کتماسمن, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: aor-neg, surface: ماس},
+            {lexeme: p1s, surface: من}], readings: {schluessel: kätmäsmän}}]
+      reverse: من کتماسمن
+  translations:
+    en: |-
+      I will not leave.
+      I don't leave.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf10.12
+  node: chg.cf10.they-say
+  forms:
+    chg-Arab/standard:
+      text: اینی کتمیش.
+      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: کتمیش, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: mis, surface: میش}],
+          readings: {schluessel: kätmiš}}]
+      reverse: اینی کتمیش
+  translations:
+    en: |-
+      The younger brother has left, it seems.
+      They say the younger brother left.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf10.13
+  node: chg.cf10.they-say
+  forms:
+    chg-Arab/standard:
+      text: سنکل اویغه کلیبتور.
+      tokens: [{surface: سنکل, lexemes: [{lexeme: singil, base: true}, {lexeme: nom}], readings: {schluessel: siŋil}}, {surface: اویغه, lexemes: [{lexeme: oy, surface: اوی, base: true}, {lexeme: dat, surface: غه}],
+          readings: {schluessel: öygä}}, {surface: کلیبتور, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: narr, surface: یبتور}, {lexeme: p3}], readings: {schluessel: käliptur}}]
+      reverse: سنکل اویغه کلیبتور
+  translations:
+    en: |-
+      The younger sister came home, it seems.
+      The younger sister has come home.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf10.14
+  node: chg.cf10.they-say
+  forms:
+    chg-Arab/standard:
+      text: اول یخشی ایرمیش.
+      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: یخشی, lexeme: yakhshi, readings: {schluessel: yaḫši}}, {surface: ایرمیش, lexemes: [
+            {lexeme: er, surface: ایر, base: true}, {lexeme: mis, surface: میش}], readings: {schluessel: ermiš}}]
+      reverse: اول یخشی ایرمیش
+  translations:
+    en: |-
+      He was good, they say.
+      It was good, it seems.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf10.15
+  node: chg.cf10.they-say
+  forms:
+    chg-Arab/standard:
+      text: المه یوق ایکان.
+      tokens: [{surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: یوق, lexeme: yoq, readings: {schluessel: yoq}}, {surface: ایکان, lexeme: ikan,
+          readings: {schluessel: ikän}}]
+      reverse: المه یوق ایکان
+  translations:
+    en: |-
+      It turns out there is no apple.
+      There's no apple, it seems.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf10.16
+  node: chg.cf10.they-say
+  forms:
+    chg-Arab/standard:
+      text: بو اوی تورور.
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: اوی, lexemes: [{lexeme: oy, base: true}, {lexeme: nom}], readings: {schluessel: öy}}, {surface: تورور, lexeme: turur, readings: {
+            schluessel: turur}}]
+      reverse: بو اوی تورور
+  translations:
+    en: |-
+      This is a house.
+      This is the house.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf10.17
+  node: chg.cf10.was-washed
+  forms:
+    chg-Arab/standard:
+      text: المه یویلدی.
+      tokens: [{surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: یویلدی, lexemes: [{lexeme: yu, surface: یو, base: true}, {lexeme: pass, surface: یل},
+            {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: yuildi}}]
+      reverse: المه یویلدی
+  translations:
+    en: The apple was washed.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf10.18
+  node: chg.cf10.was-washed
+  forms:
+    chg-Arab/standard:
+      text: پچاق اچیلدی.
+      tokens: [{surface: پچاق, lexemes: [{lexeme: pichaq, base: true}, {lexeme: nom}], readings: {schluessel: pičaq}}, {surface: اچیلدی, lexemes: [{lexeme: ach, surface: اچ, base: true}, {lexeme: pass,
+              surface: یل}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: ačildi}}]
+      reverse: پچاق اچیلدی
+  translations:
+    en: The knife was opened.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf10.19
+  node: chg.cf10.was-washed
+  forms:
+    chg-Arab/standard:
+      text: "المه\u200cلار یویلدیلار."
+      tokens: [{surface: "المه\u200cلار", lexemes: [{lexeme: alma, surface: "المه\u200c", base: true}, {lexeme: pl, surface: لار}, {lexeme: nom}], readings: {schluessel: alma·lar}}, {surface: یویلدیلار, lexemes: [
+            {lexeme: yu, surface: یو, base: true}, {lexeme: pass, surface: یل}, {lexeme: past, surface: دی}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: yuildilar}}]
+      reverse: "المه\u200cلار یویلدیلار"
+  translations:
+    en: The apples were washed.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf10.20
+  node: chg.cf10.was-washed
+  forms:
+    chg-Arab/standard:
+      text: کلور کون.
+      tokens: [{surface: کلور, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: aor.ptcp, surface: ور}], readings: {schluessel: kälür}}, {surface: کون, lexemes: [{lexeme: kun, base: true}, {lexeme: nom}],
+          readings: {schluessel: kün}}]
+      reverse: کلور کون
+  translations:
+    en: |-
+      The coming day.
+      The next day.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf10.21
+  node: chg.cf10.was-washed
+  forms:
+    chg-Arab/standard:
+      text: کلور کون من کلامن.
+      tokens: [{surface: کلور, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: aor.ptcp, surface: ور}], readings: {schluessel: kälür}}, {surface: کون, lexemes: [{lexeme: kun, base: true}, {lexeme: nom}],
+          readings: {schluessel: kün}}, {surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: کلامن, lexemes: [{lexeme: kal, surface: کل, base: true},
+            {lexeme: pres, surface: ا}, {lexeme: p1s, surface: من}], readings: {schluessel: kälämän}}]
+      reverse: کلور کون من کلامن
+  translations:
+    en: |-
+      I will come the next day.
+      I'll come on the coming day.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft

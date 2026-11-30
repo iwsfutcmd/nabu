@@ -33,6 +33,8 @@ nodes:
   kind: lesson
   introduces:
   - lexeme:bol
+  - lexeme:qil
+  - lexeme:et
 sentences:
 - id: s.cf08.1
   node: chg.cf08.go
@@ -70,7 +72,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: کلینک!
-      tokens: [{surface: کلینک, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: imp, surface: ینک}], readings: {schluessel: käliŋ}}]
+      tokens: [{surface: کلینک, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: imp, surface: ینک}], readings: {schluessel: keliŋ}}]
       reverse: کلینک
   translations:
     en: |-
@@ -426,6 +428,37 @@ sentences:
     en: |-
       He needed an apple.
       An apple became necessary to her.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf08.27
+  node: chg.cf08.become
+  forms:
+    chg-Arab/standard:
+      text: من نمه قیلامن؟
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: نمه, lexemes: [{lexeme: nema, base: true}, {lexeme: nom}], readings: {schluessel: nemä}},
+        {surface: قیلامن, lexemes: [{lexeme: qil, surface: قیل, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1s, surface: من}], readings: {schluessel: qilamän}}]
+      reverse: من نمه قیلامن
+  translations:
+    en: |-
+      What shall I do?
+      What do I do?
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf08.28
+  node: chg.cf08.become
+  forms:
+    chg-Arab/standard:
+      text: "اول المه\u200cنی یخشی اتتی."
+      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: "المه\u200cنی", lexemes: [{lexeme: alma, surface: "المه\u200c", base: true}, {lexeme: acc,
+              surface: نی}], readings: {schluessel: alma·ni}}, {surface: یخشی, lexeme: yakhshi, readings: {schluessel: yaḫši}}, {surface: اتتی, lexemes: [{lexeme: et, surface: ات, base: true}, {lexeme: past,
+              surface: تی}, {lexeme: p3}], readings: {schluessel: etti}}]
+      reverse: "اول المه\u200cنی یخشی اتتی"
+  translations:
+    en: |-
+      He made the apple good.
+      She made the apple nice.
   provenance:
     author: llm:claude@chg-closed-first-v1
     status: draft
