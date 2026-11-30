@@ -66,6 +66,12 @@ lexemes:
   gloss: {en: strong}
   form: قَوِي
   spelled: {apc-Arab/standard: [قوي], apc-Latn/arabizi: [2awi]}
+- id: lexeme:2eddem
+  pos: ADP
+  gloss: {en: in front of}
+  notes: {en: 'Kline p. 49: قدّام; 2eddema, in front of her (p. 51).'}
+  form: "قِدّٜام"
+  spelled: {apc-Arab/standard: [قدّام], apc-Latn/arabizi: [2eddem]}
 - id: lexeme:2yes
   pos: NOUN
   gloss: {en: size}
@@ -109,6 +115,14 @@ lexemes:
   notes: {en: '3am ta3mel: you''re doing (right now). The verb after 3am usually drops its b-; 3am bta3mel is heard too.'}
   form: "عَم"
   spelled: {apc-Arab/standard: [عم], apc-Latn/arabizi: [3am]}
+- id: lexeme:3an
+  pos: ADP
+  gloss: {en: about; away from}
+  notes: {en: 'With an ending its n doubles: 3anno, about him; 3anna, about her (Kline p. 49, 51).'}
+  form: "عَن"
+  spelled: {apc-Arab/standard: [عن], apc-Latn/arabizi: [3an]}
+  allomorphs:
+  - {form: "عَنّ", before: {startsIn: "ـ{V}"}, spelled: {apc-Arab/standard: [عنّ], apc-Latn/arabizi: [3ann]}}  # 3anno, 3anna (Kline p. 47, 51)
 - id: lexeme:3arabe
   pos: NOUN
   gloss: {en: Arabic}
@@ -681,6 +695,12 @@ lexemes:
   notes: {en: 'Feminine: باردة, barde.'}
   form: بَارِد
   spelled: {apc-Arab/standard: [بارد], apc-Latn/arabizi: [bared]}
+- id: lexeme:barra
+  pos: ADV
+  gloss: {en: outside; out}
+  notes: {en: 'Kline p. 49 writes برّى.'}
+  form: "بَرَّى"
+  spelled: {apc-Arab/standard: [برّى], apc-Latn/arabizi: [barra]}
 - id: lexeme:bas
   pos: CCONJ
   gloss: {en: only; just; but}
@@ -707,6 +727,12 @@ lexemes:
   gloss: {en: door}
   form: "ب\u065cاب"
   spelled: {apc-Arab/standard: [باب], apc-Latn/arabizi: [beb]}
+- id: lexeme:bein
+  pos: ADP
+  gloss: {en: between}
+  notes: {en: 'Kline p. 49: beyn. With an ending it takes -et-: beynetna, between us (p. 51).'}
+  form: "بٜين"
+  spelled: {apc-Arab/standard: [بين], apc-Latn/arabizi: [bein]}
 - id: lexeme:beirut
   pos: PROPN
   feats: {Gender: Fem}
@@ -1286,6 +1312,12 @@ lexemes:
   gloss: {en: mountain; the mountains}
   form: "جَبَل"
   spelled: {apc-Arab/standard: [جبل], apc-Latn/arabizi: [jabal]}
+- id: lexeme:janb
+  pos: ADP
+  gloss: {en: next to; beside}
+  notes: {en: 'Also said jamb (Kline p. 49, 53).'}
+  form: "جَنْب"
+  spelled: {apc-Arab/standard: [جنب], apc-Latn/arabizi: [janb]}
 - id: lexeme:jar
   pos: NOUN
   chooses: [Gender]
@@ -1354,6 +1386,12 @@ lexemes:
   gloss: {en: hungry}
   form: "جُوعَان"
   spelled: {apc-Arab/standard: [جوعان], apc-Latn/arabizi: [jou3an]}
+- id: lexeme:jouwwa
+  pos: ADV
+  gloss: {en: inside; in}
+  notes: {en: 'Kline p. 49 writes جوّى.'}
+  form: "جُوَّى"
+  spelled: {apc-Arab/standard: [جوّى], apc-Latn/arabizi: [juwwa]}
 - id: lexeme:kahraba
   pos: NOUN
   feats: {Gender: Fem}
@@ -1882,6 +1920,8 @@ lexemes:
   gloss: {en: from; of}
   form: "مِن"
   spelled: {apc-Arab/standard: [من], apc-Latn/arabizi: [men]}
+  allomorphs:
+  - {form: "مِنّ", before: {startsIn: "ـ{V}"}, spelled: {apc-Arab/standard: [منّ], apc-Latn/arabizi: [menn]}}  # menni, menno: its n doubles before an ending (Kline p. 14, 111)
 - id: lexeme:men.than
   pos: ADP
   gloss: {en: than}
@@ -1896,6 +1936,12 @@ lexemes:
   gloss: {en: thanks (from French)}
   form: "م\u065cيرْسِي"
   spelled: {apc-Arab/standard: [ميرسي], apc-Latn/arabizi: [merci]}
+- id: lexeme:metl
+  pos: ADP
+  gloss: {en: like}
+  notes: {en: 'metlo: like him; metli: like me (Kline p. 49, 51).'}
+  form: "مِتْل"
+  spelled: {apc-Arab/standard: [متل], apc-Latn/arabizi: [metl]}
 - id: lexeme:mhandes
   pos: NOUN
   chooses: [Gender]
@@ -2937,6 +2983,12 @@ lexemes:
   gloss: {en: really; I swear}
   form: "وَالْلَه\u06df"
   spelled: {apc-Arab/standard: [والله], apc-Latn/arabizi: [walla]}
+- id: lexeme:wara
+  pos: ADP
+  gloss: {en: behind}
+  notes: {en: Kline p. 49.}
+  form: "وَرَا"
+  spelled: {apc-Arab/standard: [ورا], apc-Latn/arabizi: [wara]}
 - id: lexeme:wen
   pos: ADV
   feats: {PronType: Int}

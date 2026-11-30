@@ -1,0 +1,584 @@
+# apc's closed-first track (ADR 0162), unit 5: the prepositions, joined (b-, 3a, la) and apart (fo2, ta7t, 7add, janb,
+# bein, wara, 2eddem, ma3, men, metl, bala), jouwwa and barra, and 3end and ma3 with an ending for "have" (Kline
+# p. 48-53, 115-117).
+# Written by the track's generator (reference library: nabu/notes/apc/closed); drafted by an LLM, every sentence REVIEW.
+id: cf05
+title:
+  en: In, on, with
+cefr: A1
+nodes:
+- id: apc.cf05.in-on
+  kind: lesson
+  introduces:
+  - lexeme:b
+  - lexeme:3a
+  - lexeme:ta7t
+  - lexeme:fo2
+- id: apc.cf05.next-to
+  kind: lesson
+  introduces:
+  - lexeme:7add
+  - lexeme:janb
+  - lexeme:wara
+  - lexeme:2eddem
+  - lexeme:bein
+- id: apc.cf05.inside-outside
+  kind: lesson
+  introduces:
+  - lexeme:jouwwa
+  - lexeme:barra
+- id: apc.cf05.with-from-for
+  kind: lesson
+  introduces:
+  - lexeme:la
+  - lexeme:men
+  - lexeme:metl
+- id: apc.cf05.have
+  kind: lesson
+  introduces:
+  - lexeme:3end
+  - lexeme:bala
+sentences:
+- id: s.cf05.1
+  node: apc.cf05.in-on
+  forms:
+    apc-Arab/standard:
+      text: المفتاح بالعلبة.
+      tokens: [{surface: المفتاح, lexemes: [{lexeme: el, surface: ال}, {lexeme: mefte7, surface: مفتاح, base: true}, {lexeme: sg}]}, {surface: بالعلبة, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال},
+            {lexeme: 3elbe, surface: علبة, base: true}, {lexeme: sg}]}]
+      reverse: المفتاح بالعلبة
+    apc-Latn/arabizi:
+      text: el mefte7 bel 3elbe.
+      tokens: [{surface: el, lexeme: el}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}, {surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]},
+        {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}]
+      reverse: el mefte7 bel 3elbe
+  translations:
+    en: |-
+      The key is in the box.
+      The key's in the box.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf05.2
+  node: apc.cf05.in-on
+  forms:
+    apc-Arab/standard:
+      text: الدفتر عالعلبة.
+      tokens: [{surface: الدفتر, lexemes: [{lexeme: el, surface: ال}, {lexeme: dafter, surface: دفتر, base: true}, {lexeme: sg}]}, {surface: عالعلبة, lexemes: [{lexeme: 3a, surface: ع}, {lexeme: el, surface: ال},
+            {lexeme: 3elbe, surface: علبة, base: true}, {lexeme: sg}]}]
+      reverse: الدفتر عالعلبة
+    apc-Latn/arabizi:
+      text: el daftar 3al 3elbe.
+      tokens: [{surface: el, lexeme: el}, {surface: daftar, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}, {surface: 3al, lexemes: [{lexeme: 3a, surface: 3a, base: true}, {lexeme: el, surface: l}]},
+        {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}]
+      reverse: el daftar 3al 3elbe
+  translations:
+    en: |-
+      The notebook is on the box.
+      The notebook's on the box.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf05.3
+  node: apc.cf05.in-on
+  forms:
+    apc-Arab/standard:
+      text: المفتاح تحت الدفتر.
+      tokens: [{surface: المفتاح, lexemes: [{lexeme: el, surface: ال}, {lexeme: mefte7, surface: مفتاح, base: true}, {lexeme: sg}]}, {surface: تحت, lexeme: ta7t}, {surface: الدفتر, lexemes: [{lexeme: el,
+              surface: ال}, {lexeme: dafter, surface: دفتر, base: true}, {lexeme: sg}]}]
+      reverse: المفتاح تحت الدفتر
+    apc-Latn/arabizi:
+      text: el mefte7 ta7t el daftar.
+      tokens: [{surface: el, lexeme: el}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}, {surface: ta7t, lexeme: ta7t}, {surface: el, lexeme: el}, {surface: daftar, lexemes: [
+            {lexeme: dafter, base: true}, {lexeme: sg}]}]
+      reverse: el mefte7 ta7t el daftar
+  translations:
+    en: |-
+      The key is under the notebook.
+      The key's under the notebook.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf05.4
+  node: apc.cf05.in-on
+  forms:
+    apc-Arab/standard:
+      text: العلبة فوق الدفاتر.
+      tokens: [{surface: العلبة, lexemes: [{lexeme: el, surface: ال}, {lexeme: 3elbe, surface: علبة, base: true}, {lexeme: sg}]}, {surface: فوق, lexeme: fo2}, {surface: الدفاتر, lexemes: [{lexeme: el, surface: ال},
+            {lexeme: dafter, surface: دفاتر, base: true}, {lexeme: pl.noun}]}]
+      reverse: العلبة فوق الدفاتر
+    apc-Latn/arabizi:
+      text: el 3elbe fo2 el dafeter.
+      tokens: [{surface: el, lexeme: el}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}, {surface: fo2, lexeme: fo2}, {surface: el, lexeme: el}, {surface: dafeter, lexemes: [{lexeme: dafter,
+              base: true}, {lexeme: pl.noun}]}]
+      reverse: el 3elbe fo2 el dafeter
+  translations:
+    en: |-
+      The box is on top of the notebooks.
+      The box is above the notebooks.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf05.5
+  node: apc.cf05.in-on
+  forms:
+    apc-Arab/standard:
+      text: وين المفتاح؟ بالعلبة؟
+      tokens: [{surface: وين, lexeme: wen}, {surface: المفتاح, lexemes: [{lexeme: el, surface: ال}, {lexeme: mefte7, surface: مفتاح, base: true}, {lexeme: sg}]}, {surface: بالعلبة, lexemes: [{lexeme: b,
+              surface: ب}, {lexeme: el, surface: ال}, {lexeme: 3elbe, surface: علبة, base: true}, {lexeme: sg}]}]
+      reverse: وين المفتاح بالعلبة
+    apc-Latn/arabizi:
+      text: wen el mefte7? bel 3elbe?
+      tokens: [{surface: wen, lexeme: wen}, {surface: el, lexeme: el}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}, {surface: bel, lexemes: [{lexeme: b, surface: b, base: true},
+            {lexeme: el, surface: el}]}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}]
+      reverse: wen el mefte7 bel 3elbe
+  translations:
+    en: |-
+      Where's the key? In the box?
+      Where is the key? In the box?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf05.6
+  node: apc.cf05.next-to
+  forms:
+    apc-Arab/standard:
+      text: المفتاح حدّ العلبة.
+      tokens: [{surface: المفتاح, lexemes: [{lexeme: el, surface: ال}, {lexeme: mefte7, surface: مفتاح, base: true}, {lexeme: sg}]}, {surface: حدّ, lexeme: 7add}, {surface: العلبة, lexemes: [{lexeme: el,
+              surface: ال}, {lexeme: 3elbe, surface: علبة, base: true}, {lexeme: sg}]}]
+      reverse: المفتاح حدّ العلبة
+    apc-Latn/arabizi:
+      text: el mefte7 7add el 3elbe.
+      tokens: [{surface: el, lexeme: el}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}, {surface: 7add, lexeme: 7add}, {surface: el, lexeme: el}, {surface: 3elbe, lexemes: [
+            {lexeme: 3elbe, base: true}, {lexeme: sg}]}]
+      reverse: el mefte7 7add el 3elbe
+  translations:
+    en: |-
+      The key is next to the box.
+      The key's next to the box.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf05.7
+  node: apc.cf05.next-to
+  forms:
+    apc-Arab/standard:
+      text: الدفتر جنب المفتاح.
+      tokens: [{surface: الدفتر, lexemes: [{lexeme: el, surface: ال}, {lexeme: dafter, surface: دفتر, base: true}, {lexeme: sg}]}, {surface: جنب, lexeme: janb}, {surface: المفتاح, lexemes: [{lexeme: el,
+              surface: ال}, {lexeme: mefte7, surface: مفتاح, base: true}, {lexeme: sg}]}]
+      reverse: الدفتر جنب المفتاح
+    apc-Latn/arabizi:
+      text: el daftar janb el mefte7.
+      tokens: [{surface: el, lexeme: el}, {surface: daftar, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}, {surface: janb, lexeme: janb}, {surface: el, lexeme: el}, {surface: mefte7, lexemes: [
+            {lexeme: mefte7, base: true}, {lexeme: sg}]}]
+      reverse: el daftar janb el mefte7
+  translations:
+    en: |-
+      The notebook is next to the key.
+      The notebook is beside the key.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf05.8
+  node: apc.cf05.next-to
+  forms:
+    apc-Arab/standard:
+      text: رامي ورا نور.
+      tokens: [{surface: رامي, lexeme: rami}, {surface: ورا, lexeme: wara}, {surface: نور, lexeme: nour}]
+      reverse: رامي ورا نور
+    apc-Latn/arabizi:
+      text: Rami wara Nour.
+      tokens: [{surface: Rami, lexeme: rami}, {surface: wara, lexeme: wara}, {surface: Nour, lexeme: nour}]
+      reverse: Rami wara Nour
+  translations:
+    en: |-
+      Rami is behind Nour.
+      Rami's behind Nour.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf05.9
+  node: apc.cf05.next-to
+  forms:
+    apc-Arab/standard:
+      text: نور قدّام رامي.
+      tokens: [{surface: نور, lexeme: nour}, {surface: قدّام, lexeme: 2eddem}, {surface: رامي, lexeme: rami}]
+      reverse: نور قدّام رامي
+    apc-Latn/arabizi:
+      text: Nour 2eddem Rami.
+      tokens: [{surface: Nour, lexeme: nour}, {surface: 2eddem, lexeme: 2eddem}, {surface: Rami, lexeme: rami}]
+      reverse: Nour 2eddem Rami
+  translations:
+    en: |-
+      Nour is in front of Rami.
+      Nour's in front of Rami.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf05.10
+  node: apc.cf05.next-to
+  forms:
+    apc-Arab/standard:
+      text: العلبة بين الدفاتر.
+      tokens: [{surface: العلبة, lexemes: [{lexeme: el, surface: ال}, {lexeme: 3elbe, surface: علبة, base: true}, {lexeme: sg}]}, {surface: بين, lexeme: bein}, {surface: الدفاتر, lexemes: [{lexeme: el,
+              surface: ال}, {lexeme: dafter, surface: دفاتر, base: true}, {lexeme: pl.noun}]}]
+      reverse: العلبة بين الدفاتر
+    apc-Latn/arabizi:
+      text: el 3elbe bein el dafeter.
+      tokens: [{surface: el, lexeme: el}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}, {surface: bein, lexeme: bein}, {surface: el, lexeme: el}, {surface: dafeter, lexemes: [
+            {lexeme: dafter, base: true}, {lexeme: pl.noun}]}]
+      reverse: el 3elbe bein el dafeter
+  translations:
+    en: The box is between the notebooks.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf05.11
+  node: apc.cf05.next-to
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: مين حدّك؟
+      tokens: [{surface: مين, lexeme: meen}, {surface: حدّك, lexemes: [{lexeme: 7add, surface: حدّ, base: true}, {lexeme: poss-2fs, surface: ك}]}]
+      reverse: مين حدّك
+    apc-Latn/arabizi:
+      text: meen 7addek?
+      tokens: [{surface: meen, lexeme: meen}, {surface: 7addek, lexemes: [{lexeme: 7add, surface: 7adde, base: true}, {lexeme: poss-2fs, surface: k}]}]
+      reverse: meen 7addek
+  translations:
+    en: |-
+      Who's next to you?
+      Who is next to you?
+      Who is beside you?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf05.12
+  node: apc.cf05.inside-outside
+  forms:
+    apc-Arab/standard:
+      text: رامي جوّى، ونور برّى.
+      tokens: [{surface: رامي, lexeme: rami}, {surface: جوّى, lexeme: jouwwa}, {surface: ونور, lexemes: [{lexeme: w, surface: و}, {lexeme: nour, surface: نور, base: true}]}, {surface: برّى, lexeme: barra}]
+      reverse: رامي جوّى ونور برّى
+    apc-Latn/arabizi:
+      text: Rami juwwa, w Nour barra.
+      tokens: [{surface: Rami, lexeme: rami}, {surface: juwwa, lexeme: jouwwa}, {surface: w, lexeme: w}, {surface: Nour, lexeme: nour}, {surface: barra, lexeme: barra}]
+      reverse: Rami juwwa w Nour barra
+  translations:
+    en: |-
+      Rami is inside, and Nour is outside.
+      Rami's inside and Nour's outside.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf05.13
+  node: apc.cf05.inside-outside
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    apc-Arab/standard:
+      text: إنتو برّى؟
+      tokens: [{surface: إنتو, lexeme: ento}, {surface: برّى, lexeme: barra}]
+      reverse: إنتو برّى
+    apc-Latn/arabizi:
+      text: ento barra?
+      tokens: [{surface: ento, lexeme: ento}, {surface: barra, lexeme: barra}]
+      reverse: ento barra
+  translations:
+    en: |-
+      Are you outside?
+      Are you out?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf05.14
+  node: apc.cf05.inside-outside
+  forms:
+    apc-Arab/standard:
+      text: ما في حدا جوّى.
+      tokens: [{surface: ما, lexeme: ma}, {surface: في, lexeme: fi}, {surface: حدا, lexeme: 7ada}, {surface: جوّى, lexeme: jouwwa}]
+      reverse: ما في حدا جوّى
+    apc-Latn/arabizi:
+      text: ma fi 7ada juwwa.
+      tokens: [{surface: ma, lexeme: ma}, {surface: fi, lexeme: fi}, {surface: 7ada, lexeme: 7ada}, {surface: juwwa, lexeme: jouwwa}]
+      reverse: ma fi 7ada juwwa
+  translations:
+    en: |-
+      There's no one inside.
+      There is nobody inside.
+      There's nobody inside.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf05.15
+  node: apc.cf05.inside-outside
+  forms:
+    apc-Arab/standard:
+      text: المفاتيح جوّى.
+      tokens: [{surface: المفاتيح, lexemes: [{lexeme: el, surface: ال}, {lexeme: mefte7, surface: مفاتيح, base: true}, {lexeme: pl.noun}]}, {surface: جوّى, lexeme: jouwwa}]
+      reverse: المفاتيح جوّى
+    apc-Latn/arabizi:
+      text: el mfeti7 juwwa.
+      tokens: [{surface: el, lexeme: el}, {surface: mfeti7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: pl.noun}]}, {surface: juwwa, lexeme: jouwwa}]
+      reverse: el mfeti7 juwwa
+  translations:
+    en: The keys are inside.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf05.16
+  node: apc.cf05.inside-outside
+  forms:
+    apc-Arab/standard:
+      text: أنا برّى، مش جوّى.
+      tokens: [{surface: أنا, lexeme: ana}, {surface: برّى, lexeme: barra}, {surface: مش, lexeme: mish}, {surface: جوّى, lexeme: jouwwa}]
+      reverse: أنا برّى مش جوّى
+    apc-Latn/arabizi:
+      text: ana barra, mish juwwa.
+      tokens: [{surface: ana, lexeme: ana}, {surface: barra, lexeme: barra}, {surface: mish, lexeme: mish}, {surface: juwwa, lexeme: jouwwa}]
+      reverse: ana barra mish juwwa
+  translations:
+    en: |-
+      I'm outside, not inside.
+      I am outside, not inside.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf05.17
+  node: apc.cf05.with-from-for
+  forms:
+    apc-Arab/standard:
+      text: نور مع رامي.
+      tokens: [{surface: نور, lexeme: nour}, {surface: مع, lexeme: ma3}, {surface: رامي, lexeme: rami}]
+      reverse: نور مع رامي
+    apc-Latn/arabizi:
+      text: Nour ma3 Rami.
+      tokens: [{surface: Nour, lexeme: nour}, {surface: ma3, lexeme: ma3}, {surface: Rami, lexeme: rami}]
+      reverse: Nour ma3 Rami
+  translations:
+    en: |-
+      Nour is with Rami.
+      Nour's with Rami.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf05.18
+  node: apc.cf05.with-from-for
+  forms:
+    apc-Arab/standard:
+      text: العلبة لنور.
+      tokens: [{surface: العلبة, lexemes: [{lexeme: el, surface: ال}, {lexeme: 3elbe, surface: علبة, base: true}, {lexeme: sg}]}, {surface: لنور, lexemes: [{lexeme: la, surface: ل}, {lexeme: nour, surface: نور,
+              base: true}]}]
+      reverse: العلبة لنور
+    apc-Latn/arabizi:
+      text: el 3elbe la Nour.
+      tokens: [{surface: el, lexeme: el}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}, {surface: la, lexeme: la}, {surface: Nour, lexeme: nour}]
+      reverse: el 3elbe la Nour
+  translations:
+    en: |-
+      The box is for Nour.
+      The box is Nour's.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf05.19
+  node: apc.cf05.with-from-for
+  forms:
+    apc-Arab/standard:
+      text: الدفتر من رامي.
+      tokens: [{surface: الدفتر, lexemes: [{lexeme: el, surface: ال}, {lexeme: dafter, surface: دفتر, base: true}, {lexeme: sg}]}, {surface: من, lexeme: men}, {surface: رامي, lexeme: rami}]
+      reverse: الدفتر من رامي
+    apc-Latn/arabizi:
+      text: el daftar men Rami.
+      tokens: [{surface: el, lexeme: el}, {surface: daftar, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}, {surface: men, lexeme: men}, {surface: Rami, lexeme: rami}]
+      reverse: el daftar men Rami
+  translations:
+    en: |-
+      The notebook is from Rami.
+      The notebook's from Rami.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf05.20
+  node: apc.cf05.with-from-for
+  forms:
+    apc-Arab/standard:
+      text: هيدا المفتاح لمين؟
+      tokens: [{surface: هيدا, lexeme: hayda}, {surface: المفتاح, lexemes: [{lexeme: el, surface: ال}, {lexeme: mefte7, surface: مفتاح, base: true}, {lexeme: sg}]}, {surface: لمين, lexemes: [{lexeme: la,
+              surface: ل}, {lexeme: meen, surface: مين, base: true}]}]
+      reverse: هيدا المفتاح لمين
+    apc-Latn/arabizi:
+      text: hayda el mefte7 la meen?
+      tokens: [{surface: hayda, lexeme: hayda}, {surface: el, lexeme: el}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}, {surface: la, lexeme: la}, {surface: meen, lexeme: meen}]
+      reverse: hayda el mefte7 la meen
+  translations:
+    en: |-
+      Whose key is this?
+      Who is this key for?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf05.21
+  node: apc.cf05.with-from-for
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: إنت متل رامي.
+      tokens: [{surface: إنت, lexeme: enta}, {surface: متل, lexeme: metl}, {surface: رامي, lexeme: rami}]
+      reverse: إنت متل رامي
+    apc-Latn/arabizi:
+      text: enta metl Rami.
+      tokens: [{surface: enta, lexeme: enta}, {surface: metl, lexeme: metl}, {surface: Rami, lexeme: rami}]
+      reverse: enta metl Rami
+  translations:
+    en: |-
+      You're like Rami.
+      You are like Rami.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf05.22
+  node: apc.cf05.with-from-for
+  forms:
+    apc-Arab/standard:
+      text: العلبة منّه، مش منّي.
+      tokens: [{surface: العلبة, lexemes: [{lexeme: el, surface: ال}, {lexeme: 3elbe, surface: علبة, base: true}, {lexeme: sg}]}, {surface: منّه, lexemes: [{lexeme: men, surface: منّ, base: true}, {lexeme: poss-3ms,
+              surface: ه}]}, {surface: مش, lexeme: mish}, {surface: منّي, lexemes: [{lexeme: men, surface: منّ, base: true}, {lexeme: poss-1sg, surface: ي}]}]
+      reverse: العلبة منّه مش منّي
+    apc-Latn/arabizi:
+      text: el 3elbe menno, mish menni.
+      tokens: [{surface: el, lexeme: el}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true}, {lexeme: sg}]}, {surface: menno, lexemes: [{lexeme: men, surface: menno, base: true}, {lexeme: poss-3ms,
+              surface: ''}]}, {surface: mish, lexeme: mish}, {surface: menni, lexemes: [{lexeme: men, surface: menn, base: true}, {lexeme: poss-1sg, surface: i}]}]
+      reverse: el 3elbe menno mish menni
+  translations:
+    en: The box is from him, not from me.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf05.23
+  node: apc.cf05.have
+  forms:
+    apc-Arab/standard:
+      text: عندي مفتاح.
+      tokens: [{surface: عندي, lexemes: [{lexeme: 3end, surface: عند, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: مفتاح, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}]
+      reverse: عندي مفتاح
+    apc-Latn/arabizi:
+      text: 3endi mefte7.
+      tokens: [{surface: 3endi, lexemes: [{lexeme: 3end, surface: 3end, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}]
+      reverse: 3endi mefte7
+  translations:
+    en: |-
+      I have a key.
+      I've got a key.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf05.24
+  node: apc.cf05.have
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: عندك دفتر؟
+      tokens: [{surface: عندك, lexemes: [{lexeme: 3end, surface: عند, base: true}, {lexeme: poss-2ms, surface: ك}]}, {surface: دفتر, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}]
+      reverse: عندك دفتر
+    apc-Latn/arabizi:
+      text: 3endak daftar?
+      tokens: [{surface: 3endak, lexemes: [{lexeme: 3end, surface: 3enda, base: true}, {lexeme: poss-2ms, surface: k}]}, {surface: daftar, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}]
+      reverse: 3endak daftar
+  translations:
+    en: |-
+      Do you have a notebook?
+      Have you got a notebook?
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf05.25
+  node: apc.cf05.have
+  forms:
+    apc-Arab/standard:
+      text: ما عندها علبة.
+      tokens: [{surface: ما, lexeme: ma}, {surface: عندها, lexemes: [{lexeme: 3end, surface: عند, base: true}, {lexeme: poss-3fs, surface: ها}]}, {surface: علبة, lexemes: [{lexeme: 3elbe, base: true}, {
+              lexeme: sg}]}]
+      reverse: ما عندها علبة
+    apc-Latn/arabizi:
+      text: ma 3enda 3elbe.
+      tokens: [{surface: ma, lexeme: ma}, {surface: 3enda, lexemes: [{lexeme: 3end, surface: 3end, base: true}, {lexeme: poss-3fs, surface: a}]}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true},
+            {lexeme: sg}]}]
+      reverse: ma 3enda 3elbe
+  translations:
+    en: |-
+      She doesn't have a box.
+      She hasn't got a box.
+      She has no box.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf05.26
+  node: apc.cf05.have
+  forms:
+    apc-Arab/standard:
+      text: معي المفاتيح.
+      tokens: [{surface: معي, lexemes: [{lexeme: ma3, surface: مع, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: المفاتيح, lexemes: [{lexeme: el, surface: ال}, {lexeme: mefte7, surface: مفاتيح,
+              base: true}, {lexeme: pl.noun}]}]
+      reverse: معي المفاتيح
+    apc-Latn/arabizi:
+      text: ma3i el mfeti7.
+      tokens: [{surface: ma3i, lexemes: [{lexeme: ma3, surface: ma3, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: el, lexeme: el}, {surface: mfeti7, lexemes: [{lexeme: mefte7, base: true}, {
+              lexeme: pl.noun}]}]
+      reverse: ma3i el mfeti7
+  translations:
+    en: |-
+      I have the keys.
+      I've got the keys.
+      I have the keys with me.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf05.27
+  node: apc.cf05.have
+  forms:
+    apc-Arab/standard:
+      text: رامي بلا مفتاح.
+      tokens: [{surface: رامي, lexeme: rami}, {surface: بلا, lexeme: bala}, {surface: مفتاح, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}]
+      reverse: رامي بلا مفتاح
+    apc-Latn/arabizi:
+      text: Rami bala mefte7.
+      tokens: [{surface: Rami, lexeme: rami}, {surface: bala, lexeme: bala}, {surface: mefte7, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}]
+      reverse: Rami bala mefte7
+  translations:
+    en: |-
+      Rami is without a key.
+      Rami has no key.
+      Rami doesn't have a key.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cf05.28
+  node: apc.cf05.have
+  forms:
+    apc-Arab/standard:
+      text: عندنا دفاتر، بسّ ما عندنا علبة.
+      tokens: [{surface: عندنا, lexemes: [{lexeme: 3end, surface: عند, base: true}, {lexeme: poss-1pl, surface: نا}]}, {surface: دفاتر, lexemes: [{lexeme: dafter, base: true}, {lexeme: pl.noun}]}, {surface: بسّ,
+          lexeme: bas}, {surface: ما, lexeme: ma}, {surface: عندنا, lexemes: [{lexeme: 3end, surface: عند, base: true}, {lexeme: poss-1pl, surface: نا}]}, {surface: علبة, lexemes: [{lexeme: 3elbe, base: true},
+            {lexeme: sg}]}]
+      reverse: عندنا دفاتر بسّ ما عندنا علبة
+    apc-Latn/arabizi:
+      text: 3enna dafeter, bas ma 3enna 3elbe.
+      tokens: [{surface: 3enna, lexemes: [{lexeme: 3end, surface: 3en, base: true}, {lexeme: poss-1pl, surface: na}]}, {surface: dafeter, lexemes: [{lexeme: dafter, base: true}, {lexeme: pl.noun}]}, {surface: bas,
+          lexeme: bas}, {surface: ma, lexeme: ma}, {surface: 3enna, lexemes: [{lexeme: 3end, surface: 3en, base: true}, {lexeme: poss-1pl, surface: na}]}, {surface: 3elbe, lexemes: [{lexeme: 3elbe, base: true},
+            {lexeme: sg}]}]
+      reverse: 3enna dafeter bas ma 3enna 3elbe
+  translations:
+    en: |-
+      We have notebooks, but we don't have a box.
+      We have notebooks but no box.
+  provenance:
+    author: llm:claude@apc-closed-first-v1
+    status: draft
