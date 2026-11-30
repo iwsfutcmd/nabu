@@ -1399,7 +1399,7 @@
           "form": "نیست",
           "status": "listed",
           "steps": [],
-          "listed": "lexeme:budan|form:Polarity=Neg",
+          "listed": "lexeme:budan|form:Polarity=Neg;Tense=Pres",
           "feats": {
             "Polarity": "Neg",
             "Tense": "Pres",
@@ -1440,7 +1440,7 @@
           "form": "نیستَ+م",
           "status": "listed",
           "steps": [],
-          "listed": "lexeme:budan|form:Polarity=Neg",
+          "listed": "lexeme:budan|form:Polarity=Neg;Tense=Pres",
           "feats": {
             "Polarity": "Neg",
             "Tense": "Pres",
@@ -1968,6 +1968,305 @@
         }
       },
       "note": "-yat after ā; the course writes none."
+    },
+    {
+      "id": "realise/fa/participle/stem",
+      "op": "realise-token",
+      "args": {
+        "lang": "fa",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:neveshtan",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:ptcp"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "نِوِشتِ+ه\u06df",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:fa-participle",
+              "branch": "stem"
+            },
+            {
+              "rule": "rule:fa-participle",
+              "branch": "an"
+            }
+          ],
+          "feats": {
+            "VerbForm": "Part"
+          },
+          "inflected": true
+        }
+      },
+      "note": "the past participle: the past stem and -e (Yousef 2018 p. 198; cf11 نوشته)."
+    },
+    {
+      "id": "realise/fa/participle/perfect-1sg",
+      "op": "realise-token",
+      "args": {
+        "lang": "fa",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:neveshtan",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:ptcp"
+          },
+          {
+            "lexeme": "lexeme:1sg"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "نِوِشتِ+ه\u06df+\u200cاَم",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:fa-participle",
+              "branch": "stem"
+            },
+            {
+              "rule": "rule:fa-participle",
+              "branch": "an"
+            }
+          ],
+          "feats": {
+            "VerbForm": "Part",
+            "Number": "Sing",
+            "Person": "1"
+          },
+          "inflected": true
+        }
+      },
+      "note": "the present perfect: -am after the participle's silent -e, with a ZWNJ (Yousef p. 238; cf11 نوشته\u200cام)."
+    },
+    {
+      "id": "realise/fa/participle/negative",
+      "op": "realise-token",
+      "args": {
+        "lang": "fa",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:neg"
+          },
+          {
+            "lexeme": "lexeme:goftan",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:ptcp"
+          },
+          {
+            "lexeme": "lexeme:1sg"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "نَ+گُفتِ+ه\u06df+\u200cاَم",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:fa-participle",
+              "branch": "stem"
+            },
+            {
+              "rule": "rule:fa-participle",
+              "branch": "an"
+            }
+          ],
+          "feats": {
+            "Polarity": "Neg",
+            "VerbForm": "Part",
+            "Number": "Sing",
+            "Person": "1"
+          },
+          "inflected": true
+        }
+      },
+      "note": "na- before the participle (cf11 نگفته\u200cام)."
+    },
+    {
+      "id": "realise/fa/participle/copula",
+      "op": "realise-token",
+      "args": {
+        "lang": "fa",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:budan",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:ptcp"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "بودِ+ه\u06df",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:fa-participle",
+              "branch": "stem"
+            },
+            {
+              "rule": "rule:fa-participle",
+              "branch": "an"
+            }
+          ],
+          "feats": {
+            "VerbForm": "Part"
+          },
+          "inflected": true
+        }
+      },
+      "note": "the copula's participle (بوده)."
+    },
+    {
+      "id": "realise/fa/short-infinitive",
+      "op": "realise-token",
+      "args": {
+        "lang": "fa",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:neveshtan",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:inf.short"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "نِوِشتْ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:fa-short-infinitive",
+              "branch": "stem"
+            },
+            {
+              "rule": "rule:fa-short-infinitive",
+              "branch": "an"
+            }
+          ],
+          "feats": {
+            "VerbForm": "Inf",
+            "Variant": "Short"
+          }
+        }
+      },
+      "note": "the short infinitive: the past stem, after خواه- in the future (Yousef pp. 164, 229; cf11 خواهم نوشت)."
+    },
+    {
+      "id": "realise/fa/copula/negative-past",
+      "op": "realise-token",
+      "args": {
+        "lang": "fa",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:neg"
+          },
+          {
+            "lexeme": "lexeme:budan",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:past"
+          },
+          {
+            "lexeme": "lexeme:3sg.zero"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "نَ+بودْ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:fa-past",
+              "branch": "stem"
+            },
+            {
+              "rule": "rule:fa-past",
+              "branch": "an"
+            }
+          ],
+          "feats": {
+            "Polarity": "Neg",
+            "Tense": "Past",
+            "VerbForm": "Fin",
+            "Number": "Sing",
+            "Person": "3"
+          },
+          "inflected": true
+        }
+      },
+      "note": "the copula's past negative is na- + bud- (نبود): its listed نیست is the present's."
+    },
+    {
+      "id": "realise/fa/imperative/negative",
+      "op": "realise-token",
+      "args": {
+        "lang": "fa",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:neg"
+          },
+          {
+            "lexeme": "lexeme:neveshtan",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:pres"
+          },
+          {
+            "lexeme": "lexeme:2sg.imp"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "نَ+نِویس",
+          "status": "listed",
+          "steps": [],
+          "listed": "lexeme:neveshtan|form:Tense=Pres",
+          "feats": {
+            "Polarity": "Neg",
+            "Tense": "Pres",
+            "VerbForm": "Fin",
+            "Number": "Sing",
+            "Person": "2"
+          },
+          "inflected": true
+        }
+      },
+      "note": "the negative imperative: na- in be-'s place (Yousef p. 245; cf07 ننویس)."
     }
   ]
 }
