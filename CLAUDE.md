@@ -106,6 +106,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   composing through `useSettledSubmit` (@nabu/ui); never disable a button while composing (ADR 0118, D39).
 - Distractors must not give the answer away (P2): rank them (`pickRanked`) by the answer's final punctuation, length,
   shared words and capital. Match-pairs show `cardGloss` (first sense, no notes); tap-for-gloss shows the full gloss.
+  A word-bank distractor is never a word some accepted answer writes (`acceptedWordsOf`, ADR 0085: fa تو beside شما …
+  دارید, whose داری is not offered); checked lazily as distractors are picked, so planning keeps its speed.
 - A lexeme's picture shows what it means: courses/images/README.md lists every file with the lexemes that use it and
   their glosses. Never reuse a picture for another meaning (waves.svg is water; wave.svg is a hand saying hello).
 - A gap-fill asks one thing (ADR 0132, `asks`): which lexeme (options share the answer's form signature, `formSignature`

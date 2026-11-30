@@ -326,14 +326,14 @@ const personsOf = (s: BundleSentence): { readonly persons?: Persons } => {
 
 const producible = (course: CourseView, s: BundleSentence): string | undefined => (s.production ? formOf(course, s)?.reverse : undefined);
 
-/** Up to `n` distractors from `pool`, none colliding with `taken` or each other (by key). */
-const pickDistinct = (ctx: MakeContext, pool: readonly TaggedText[], taken: readonly TaggedText[], n: number): readonly TaggedText[] => {
+/** Up to `n` distractors from `pool`, none colliding with `taken` or each other (by key), each one `admit`s (by its key). */
+const pickDistinct = (ctx: MakeContext, pool: readonly TaggedText[], taken: readonly TaggedText[], n: number, admit?: (key: string) => boolean): readonly TaggedText[] => {
   const seen = new Set(taken.map((t) => keyOf(ctx.course, t)));
   const out: TaggedText[] = [];
   for (const candidate of ctx.rng.shuffle(pool)) {
     if (out.length === n) break;
     const key = keyOf(ctx.course, candidate);
-    if (key === "" || seen.has(key)) continue;
+    if (key === "" || seen.has(key) || (admit !== undefined && !admit(key))) continue;
     seen.add(key);
     out.push(candidate);
   }
@@ -588,6 +588,28 @@ export const makeChooseTranslation = (ctx: MakeContext, s: BundleSentence): Choo
   };
 };
 
+/** Every word an accept set's answers write, as a tile's key reads it (its units, folded), by course and set. */
+const acceptedWords = new WeakMap<CourseView, Map<string, ReadonlySet<string>>>();
+
+const acceptedWordsOf = (course: CourseView, accept: string, orthography: string): ReadonlySet<string> => {
+  let bySet = acceptedWords.get(course);
+  if (bySet === undefined) {
+    bySet = new Map();
+    acceptedWords.set(course, bySet);
+  }
+  const key = `${orthography}\n${accept}`;
+  let words = bySet.get(key);
+  if (words === undefined) {
+    const profile = profileOf(course, orthography);
+    const compiled = compileAcceptSet(accept, profile);
+    const out = new Set<string>();
+    if (compiled.ok) for (const node of compiled.value.lattice.nodes) for (const unit of glossUnits(profile, node.unit)) out.add(unit);
+    words = out;
+    bySet.set(key, words);
+  }
+  return words;
+};
+
 const makeTap = (
   ctx: MakeContext,
   s: BundleSentence,
@@ -602,10 +624,12 @@ const makeTap = (
   // another sentence's first word.
   const tiles = tilesOf(ctx.course, answer);
   if (tiles.length === 0) return undefined;
-  // Three or four distractors (P2).
+  // Three or four distractors (P2), none a word some accepted answer writes (ADR 0085): what the prompt leaves
+  // open the learner may choose, so such a word is no wrong tile (fa تو beside شما ... دارید, its داری not offered).
+  const accepted = acceptedWordsOf(ctx.course, accept, answer.orthography);
   const bank = pool.flatMap((t) => tilesOf(ctx.course, t));
   const count = Math.min(4, Math.max(3, tiles.length));
-  const distractors = pickDistinct(ctx, bank, tiles, count);
+  const distractors = pickDistinct(ctx, bank, tiles, count, (key) => !key.split(" ").every((u) => accepted.has(u)));
   const all = [...tiles, ...distractors];
   const order = ctx.rng.shuffle(all.map((_, i) => i));
   return {
