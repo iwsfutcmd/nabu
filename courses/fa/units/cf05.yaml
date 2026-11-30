@@ -201,14 +201,14 @@ sentences:
     status: draft
 - id: s.cf05.12
   node: fa.cf05.from
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: شما از کجا هستید؟
       tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: از, lexeme: az, readings: {persian-transcription: az}}, {surface: کجا, lexeme: koja, readings: {persian-transcription: kojā}}, {surface: هستید, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 2pl,
               surface: ید}], readings: {persian-transcription: hástid}}]
-      reverse: |-
-        [شما] از کجا هستید
-        [تو] از کجا هستی
+      reverse: '[شما] از کجا هستید'
   translations:
     en: Where are you from?
   provenance:
@@ -256,13 +256,13 @@ sentences:
     status: draft
 - id: s.cf05.16
   node: fa.cf05.from
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: من با تو هستم.
       tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: با, lexeme: ba, readings: {persian-transcription: bā}}, {surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: هستم, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: hástam}}]
-      reverse: |-
-        [من] با تو هستم
-        [من] با شما هستم
+      reverse: '[من] با تو هستم'
   translations:
     en: |-
       I am with you.
@@ -272,14 +272,14 @@ sentences:
     status: draft
 - id: s.cf05.17
   node: fa.cf05.for
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: این نامه برای تو است.
       tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: برای, lexeme: baraye, readings: {persian-transcription: barāye}}, {surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres},
             {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
-      reverse: |-
-        این نامه برای تو است
-        این نامه برای شما است
+      reverse: این نامه برای تو است
   translations:
     en: This letter is for you.
   provenance:
@@ -299,12 +299,14 @@ sentences:
     status: draft
 - id: s.cf05.19
   node: fa.cf05.for
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: "نامه\u200cتان پیشِ من است."
       tokens: [{surface: "نامه\u200cتان", lexemes: [{lexeme: name, surface: "نامه\u200c", base: true}, {lexeme: poss-2pl, surface: تان}], readings: {persian-transcription: nāme-tān}}, {surface: پیشِ, lexemes: [{lexeme: pish, surface: پیشِ, base: true}, {lexeme: ezafe,
               surface: ''}], readings: {persian-transcription: piš-e}}, {surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
-      reverse: "نامه\u200cتان پیشِ من است\nنامه\u200cات پیشِ من است"
+      reverse: "نامه\u200cتان پیشِ من است"
   translations:
     en: |-
       Your letter is with me.
@@ -349,14 +351,14 @@ sentences:
     status: draft
 - id: s.cf05.22
   node: fa.cf05.like
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: تو مثلِ من هستی.
       tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: مثلِ, lexemes: [{lexeme: mesl, surface: مثلِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: mesl-e}}, {surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: هستی, lexemes: [{lexeme: budan,
               surface: هست, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: hásti}}]
-      reverse: |-
-        [تو] مثلِ من هستی
-        [شما] مثلِ من هستید
+      reverse: '[تو] مثلِ من هستی'
   translations:
     en: |-
       You are like me.

@@ -163,6 +163,7 @@ def check_audio(
     read_in = {(v.provider, v.voice): v.orthography for v in voices}
     default_orth = voices[0].orthography if voices else course.orthographies[0]
     held = 0
+    unheard = 0
     items: dict[str, dict[str, ShippedClip]] = {}
     files: dict[str, dict[str, tuple[bytes, str, str]]] = {}
     tallies: dict[str, list[AudioClip]] = {}
@@ -257,6 +258,13 @@ def check_audio(
         if clip.item in failed:
             held += clip.speed == "normal"
             continue
+        # Shipped, but heard by neither the round trip nor a listener (`generate --no-check`).
+        unheard += (
+            clip.synthetic
+            and clip.speed == "normal"
+            and (clip.qa is None or clip.qa.status is None)
+            and not signed_off(clip.provenance.status)
+        )
         rel = f"audio/{clip.sha256[:16]}.mp3"
         credit = _credit(clip, recordings)
         files.setdefault(clip.item, {})[rel] = (data, clip.license, credit)
@@ -282,6 +290,14 @@ def check_audio(
             "audio.held-back",
             f"{held} clips failed the round-trip check or a listener rejected them; they stay out "
             "of the bundle until reviewed or made again (`nabu audio report`)",
+            doc.loc("clips"),
+        )
+    if unheard:
+        ctx.diags.report(
+            "audio.unchecked",
+            f"{unheard} synthesized clips ship that neither the round-trip check nor a listener "
+            f"has heard: run `nabu audio check ../courses/{course.id} --unchecked`, or the "
+            "audio check",
             doc.loc("clips"),
         )
     # An item plays only with its normal-speed clip; only playable items' files ship.

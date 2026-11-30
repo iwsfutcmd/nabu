@@ -232,6 +232,7 @@ sentences:
 - id: s.family.22
   node: fa.family.friends
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   forms:
     fa-Arab/standard:
@@ -239,9 +240,8 @@ sentences:
       tokens: [{surface: حالِ, lexemes: [{lexeme: hal, surface: حالِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: hāl-e}}, {surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: خوب, lexeme: khub, readings: {persian-transcription: xub}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: |-
         حال شما (خوب است|خوبه)
-        (حالتان|حال تو|حالت) (خوب است|خوبه)
+        حالتان (خوب است|خوبه)
         [شما] (خوب هستید|خوبید)
-        [تو] (خوب هستی|خوبی)
         آیا حال شما خوب است
   translations:
     en: |-
@@ -250,6 +250,7 @@ sentences:
 - id: s.family.23
   node: fa.family.friends
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   forms:
     fa-Arab/standard:
@@ -257,11 +258,10 @@ sentences:
       tokens: [{surface: حالِ, lexemes: [{lexeme: hal, surface: حالِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: hāl-e}}, {surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: چطور, lexeme: chetor, readings: {persian-transcription: četor}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       reverse: |-
         حال شما (چطور است|چطوره)
-        (حالتان|حال تو|حالت) (چطور است|چطوره)
-        (چطوری|چطورید)
+        حالتان (چطور است|چطوره)
+        چطورید
         شما چطور هستید
         شما چطورید
-        تو چطوری
   translations:
     en: |-
       How are you?
@@ -325,12 +325,13 @@ sentences:
 - id: s.family.30
   node: fa.family.children
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   forms:
     fa-Arab/standard:
       text: خانوادهٔ شما خوب هستند؟
       tokens: [{surface: خانوادهٔ, lexemes: [{lexeme: khanevade, surface: خانوادهٔ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: xānevāde-ye}}, {surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: خوب, lexeme: khub, readings: {persian-transcription: xub}}, {surface: هستند, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
-      reverse: "خانواد(هٔ|ه\u200cی|ه) (شما|تو) (خوب هستند|خوبند|خوب است|خوبه)\n(خانواده\u200cتان|خانواده\u200cات) (خوب هستند|خوبند|خوب است|خوبه)\nآیا خانواده شما خوب هستند\nحال خانواده\u200cتان خوب است"
+      reverse: "خانواد(هٔ|ه\u200cی|ه) شما (خوب هستند|خوبند|خوب است|خوبه)\nخانواده\u200cتان (خوب هستند|خوبند|خوب است|خوبه)\nآیا خانواده شما خوب هستند\nحال خانواده\u200cتان خوب است"
   translations:
     en: |-
       Is your family (well|OK|okay|all right|fine|doing well)?
@@ -369,6 +370,7 @@ sentences:
 - id: s.family.34
   node: fa.family.work
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   forms:
     fa-Arab/standard:
@@ -376,7 +378,6 @@ sentences:
       tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: هم, lexeme: ham, readings: {persian-transcription: ham}}, {surface: دانشجو, lexeme: daneshju, readings: {persian-transcription: dānešju}}, {surface: هستید, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: hástid}}]
       reverse: |-
         [شما] هم (دانشجو هستید|دانشجویید)
-        [تو] هم (دانشجو هستی|دانشجویی)
         آیا شما هم دانشجو هستید
   translations:
     en: |-

@@ -144,28 +144,28 @@ sentences:
     en: I('m| am) Maryam.
 - id: s.14
   node: fa.i-am
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: علی هستی؟
       tokens: [{surface: علی, lexeme: ali, readings: {persian-transcription: ʿali}}, {surface: هستی, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: hásti}}]
       reverse: |-
         [تو] علی هستی
-        [شما] علی هستید
         آیا تو علی هستی
-        آیا شما علی هستید
   translations:
     en: Are you Ali?
 - id: s.15
   node: fa.i-am
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: تو علی هستی؟
       tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: علی, lexeme: ali, readings: {persian-transcription: ʿali}}, {surface: هستی, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: hásti}}]
       reverse: |-
         [تو] علی هستی
-        [شما] علی هستید
         آیا تو علی هستی
-        آیا شما علی هستید
   translations:
     en: Are you Ali?
 - id: s.16
@@ -219,11 +219,13 @@ sentences:
       I'm called Maryam.
 - id: s.21
   node: fa.book
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: اسمِ تو چیست؟
       tokens: [{surface: اسمِ, lexemes: [{lexeme: esm, surface: اسمِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: esm-e}}, {surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: چیست, lexeme: chist, readings: {persian-transcription: čist}}]
-      reverse: (اسم تو|اسمت|اسم شما|اسمتان) (چیست|چیه)
+      reverse: (اسم تو|اسمت) (چیست|چیه)
   translations:
     en: What('s| is) your name?
 - id: s.22
@@ -251,6 +253,7 @@ sentences:
 - id: s.24
   node: fa.polite
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   forms:
     fa-Arab/standard:
@@ -258,8 +261,7 @@ sentences:
       tokens: [{surface: خوب, lexeme: khub, readings: {persian-transcription: xub}}, {surface: هستید, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: hástid}}]
       reverse: |-
         [شما] (خوب هستید|خوبید)
-        [تو] (خوب هستی|خوبی)
-        (حال شما|حالتان|حال تو|حالت) (خوب است|خوبه)
+        (حال شما|حالتان) (خوب است|خوبه)
         آیا شما خوب هستید
   translations:
     en: |-
@@ -268,6 +270,7 @@ sentences:
 - id: s.25
   node: fa.polite
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   forms:
     fa-Arab/standard:
@@ -275,8 +278,7 @@ sentences:
       tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: خوب, lexeme: khub, readings: {persian-transcription: xub}}, {surface: هستید, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: hástid}}]
       reverse: |-
         [شما] (خوب هستید|خوبید)
-        [تو] (خوب هستی|خوبی)
-        (حال شما|حالتان|حال تو|حالت) (خوب است|خوبه)
+        (حال شما|حالتان) (خوب است|خوبه)
         آیا شما خوب هستید
   translations:
     en: |-

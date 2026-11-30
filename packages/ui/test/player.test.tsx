@@ -185,6 +185,21 @@ describe("what a screen reader hears as a card opens (P10)", () => {
   });
 });
 
+describe("who is spoken to, under a prompt into the target (ADR 0056, 0147)", () => {
+  it("says a familiar or a polite you, beside to one person", () => {
+    const course = loadCourse("apc", "apc-Arab/standard");
+    const ex = cardOf(course, "translate-tap.l1-l2");
+    if (ex.template !== "translate-tap.l1-l2") throw new Error("not tiles");
+    for (const address of ["familiar", "polite"] as const) {
+      const tagged = { ...ex, persons: { addressee: "sg" as const, address } };
+      const html = play(course, tagged, stateOf(course, tagged));
+      expect(html).toContain(`data-persons="addressee:sg address:${address}"`);
+      expect(html).toContain(">to one person<");
+      expect(html).toContain(`>${address}<`);
+    }
+  });
+});
+
 describe("an answer claimed right in its feedback (P14, ADR 0113)", () => {
   const course = loadCourse("apc", "apc-Arab/standard");
   const ex = cardOf(course, "choose-translation");

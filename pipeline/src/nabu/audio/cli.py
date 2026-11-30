@@ -314,17 +314,26 @@ def align(
 @app.command("check")
 def recheck(
     course: Annotated[Path, typer.Argument(exists=True, help="Course directory.")],
+    unchecked: Annotated[
+        bool,
+        typer.Option(
+            "--unchecked", help="Only clips the round trip never heard (made with --no-check)."
+        ),
+    ] = False,
 ) -> None:
     """Run the round trip again on the course's clips, keeping them (speech group).
 
-    For a new recognizer or comparison (nabu.audio.qa): no clip is made again. Clips the check
-    now fails stay out of the bundles until a listener passes them in the audio check.
+    For a new recognizer or comparison (nabu.audio.qa), or, with --unchecked, for the clips
+    `generate --no-check` left unheard: no clip is made again. Clips the check now fails stay out
+    of the bundles until a listener passes them in the audio check.
     """
     from nabu.audio.course import check_course
 
     course_dir, source, units, written = _compiled(course)
     voices: list[AudioVoice] = list(source.audio.voices or []) if source.audio is not None else []
-    counts = check_course(course_dir, units, voices, round_trip_of(source), written)
+    counts = check_course(
+        course_dir, units, voices, round_trip_of(source), written, unchecked=unchecked
+    )
     by_status = dict(sorted(counts.items()))
     typer.echo(f"✓ {source.id}: {sum(counts.values())} clips checked {by_status}")
 

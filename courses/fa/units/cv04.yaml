@@ -144,12 +144,14 @@ sentences:
     status: draft
 - id: s.cv04.8
   node: fa.cv04.go
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: "شما کی به اینجا می\u200cآیید؟"
       tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: کی, lexeme: key, vocalized: کِی, readings: {persian-transcription: key}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: "می\u200cآیید", lexemes: [{lexeme: mi, surface: "می\u200c"},
             {lexeme: amadan, surface: آی, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-āyid}}]
-      reverse: "[شما] کی به اینجا می\u200cآیید\n[تو] کی به اینجا می\u200cآیی"
+      reverse: "[شما] کی به اینجا می\u200cآیید"
   translations:
     en: |-
       When are you coming here?
@@ -262,13 +264,13 @@ sentences:
     status: draft
 - id: s.cv04.16
   node: fa.cv04.left
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: مستقیم بروید!
       tokens: [{surface: مستقیم, lexeme: mostaghim, readings: {persian-transcription: mostaqim}}, {surface: بروید, lexemes: [{lexeme: subj, surface: ب}, {lexeme: raftan, surface: رو, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: bé-ravid}}]
-      reverse: |-
-        مستقیم بروید
-        مستقیم برو
+      reverse: مستقیم بروید
   translations:
     en: |-
       Go straight ahead!
@@ -278,14 +280,14 @@ sentences:
     status: draft
 - id: s.cv04.17
   node: fa.cv04.left
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: به راست بپیچید!
       tokens: [{surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: راست, lexeme: rast, readings: {persian-transcription: rāst}}, {surface: بپیچید, lexemes: [{lexeme: subj, surface: ب}, {lexeme: pichidan, surface: پیچ, base: true}, {lexeme: pres}, {lexeme: 2pl,
               surface: ید}], readings: {persian-transcription: bé-pičid}}]
-      reverse: |-
-        به راست بپیچید
-        به راست بپیچ
+      reverse: به راست بپیچید
   translations:
     en: |-
       Turn right!
@@ -310,13 +312,13 @@ sentences:
     status: draft
 - id: s.cv04.19
   node: fa.cv04.left
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: به چپ نپیچ!
       tokens: [{surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: چپ, lexeme: chap, readings: {persian-transcription: čap}}, {surface: نپیچ, lexemes: [{lexeme: neg, surface: ن}, {lexeme: pichidan, surface: پیچ, base: true}, {lexeme: pres}, {lexeme: 2sg.imp}], readings: {persian-transcription: ná-pič}}]
-      reverse: |-
-        به چپ نپیچ
-        به چپ نپیچید
+      reverse: به چپ نپیچ
   translations:
     en: |-
       Don't turn left!

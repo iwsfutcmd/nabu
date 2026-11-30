@@ -497,14 +497,20 @@ const Preview = ({ items, label }: { readonly items: readonly PreviewItem[]; rea
 /**
  * A lesson's new words in the orthography being learned, each with its meaning as a card shows it
  * (its first sense). What a drill brings in has no spelling (a rule): it previews what it
- * practises ("numbers"). A feature value or an ending a lesson brings in is no word to preview.
+ * practises ("numbers"). A prefix or an ending a lesson brings in (a bound lexeme: fa's na-, -id) has no
+ * spelling of its own either: it previews by its gloss, which names it ("na-, ne-: not"), so a lesson that
+ * teaches only one is not shown empty (ADR 0159: lexemes are what is learned). A zero (fa's pres) is never
+ * asked alone, and a feature value is no word: neither is previewed.
  */
 const previewOf = (course: CourseView, node: BundleNode): PreviewItem[] =>
   node.introduces.flatMap((id): PreviewItem[] => {
-    const form = entryOf(course, id)?.forms?.[course.orthography]?.[0];
+    const entry = entryOf(course, id);
+    const form = entry?.forms?.[course.orthography]?.[0];
     const gloss = glossOfPart(course, id);
     if (form !== undefined) return [{ text: form, gloss: gloss === undefined ? undefined : cardGloss(gloss) }];
-    return node.kind === "practice" && gloss !== undefined ? [{ text: cardGloss(gloss) }] : [];
+    // A lexeme with no spelling of its own (an affix, a clitic pronoun: -am "my"), but never a zero.
+    const bound = entry !== undefined && "gloss" in entry && !("zero" in entry && entry.zero === true);
+    return (node.kind === "practice" || bound) && gloss !== undefined ? [{ text: cardGloss(gloss) }] : [];
   });
 
 interface UnitHeadingProps {
@@ -977,7 +983,14 @@ const CoursePath = ({
                         <span className={styles.lessonName} data-node-name="">{name}</span>
                         <Status status={s} />
                       </span>
-                      <Preview items={previewOf(course, node)} label={number === undefined ? undefined : t.format("app.lessons.new-words")} />
+                      {previewOf(course, node).length > 0 || number === undefined ? (
+                        <Preview items={previewOf(course, node)} label={number === undefined ? undefined : t.format("app.lessons.new-words")} />
+                      ) : (
+                        // A lesson that brings in no new word practises what came before: say so, never an empty card.
+                        <span className={styles.preview} data-preview="none">
+                          {t.format("app.lessons.nothing-new")}
+                        </span>
+                      )}
                     </>
                   );
                 const link = kind === "story" ? href({ tag: "story", course: course.id, orthography, node: node.id }) : to({ mode: "lesson", node: node.id });

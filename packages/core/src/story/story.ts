@@ -14,6 +14,7 @@ import { principalParts } from "../lesson/paradigms.ts";
 import type { Exercise, StoryArrange, StoryChoose, StoryComplete } from "../lesson/exercise.ts";
 import type { Rng } from "../lesson/rng.ts";
 import { compileGlossary, glossesAt, glossTokens, type CompiledGlossary, type TokenGloss } from "../match/glossary.ts";
+import { lexiconKey } from "../match/grade.ts";
 import { surfaceOf, textOfSurface } from "../text/tagged-text.ts";
 import { tilesOf } from "../lesson/tiles.ts";
 
@@ -238,6 +239,8 @@ const glossesAt_ = (course: CourseView, glossary: StoryGlossary, glosses: readon
       const form = glossary.forms[g.entry];
       return form === undefined || g.tokenEnd - g.tokenStart < 2 ? [] : [{ id: g.id, form, meaning: meaning(g.id), span: "phrase" }];
     });
+    const unwrittenHere = written.some((l) => l.surface === "");
+    const profile = profileOf(course, text.orthography);
     return [
       ...phrases,
       ...written.map((l): Gloss => {
@@ -248,7 +251,12 @@ const glossesAt_ = (course: CourseView, glossary: StoryGlossary, glosses: readon
         const gloss: Gloss = { id, form: textOfSurface(text, surface), meaning: meaning(id), span: "part" };
         if (lemma === undefined) return gloss;
         // A lexeme spelled as its dictionary form is that form, with the readings its entry pins (اشلیغ ašliǧ in اشلیغی).
-        return surfaceOf(lemma).normalize("NFC") === surface.normalize("NFC") ? { ...gloss, form: lemma } : { ...gloss, lemma };
+        // Where the word writes another lexeme only as a mark on a letter it shares (ADR 0136: the ezafe's kasra on
+        // قیمتِ), that mark is the other lexeme's: the stem is compared with its dictionary form by its letters.
+        const same = unwrittenHere
+          ? lexiconKey(profile, surfaceOf(lemma)) === lexiconKey(profile, surface)
+          : surfaceOf(lemma).normalize("NFC") === surface.normalize("NFC");
+        return same ? { ...gloss, form: lemma } : { ...gloss, lemma };
       }),
     ];
   }

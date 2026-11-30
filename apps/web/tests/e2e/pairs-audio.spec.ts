@@ -128,6 +128,29 @@ for (const template of SAY_ON_OPEN) {
   });
 }
 
+test("a clip said as its card opens plays once it has loaded, never while it is still coming (Bluetooth, Firefox on Android)", async ({ page }) => {
+  const course = loadCourse("fa", "fa-Arab/standard");
+  const ex = cardGallery(course, 7).find((c) => c.template === "minimal-pair")?.exercise;
+  if (ex?.template !== "minimal-pair") throw new Error("fa's gallery has a minimal-pair card");
+  const clip = ex.audio.normal.path;
+
+  // What each play() finds loaded: HAVE_ENOUGH_DATA (4) is a clip that can play through.
+  await page.addInitScript(() => {
+    window.nabuPlayed = [];
+    HTMLMediaElement.prototype.play = function (this: HTMLMediaElement) {
+      window.nabuPlayed?.push(`${this.dataset["clip"] ?? ""}@${String(this.readyState)}`);
+      return Promise.resolve();
+    };
+  });
+  // Clips come slowly, as over a phone's network.
+  await page.route("**/audio/*.mp3", async (route) => {
+    await new Promise((done) => setTimeout(done, 500));
+    await route.continue();
+  });
+  await tryCard(page, "minimal-pair");
+  await expect.poll(() => page.evaluate(() => window.nabuPlayed)).toEqual([`${clip}@4`]);
+});
+
 test("sound off in Preferences: nothing plays by itself, the play buttons still work, and the lesson's switch is the same setting (P6)", async ({ page }) => {
   const course = loadCourse("apc", "apc-Arab/standard");
   const ex = cardGallery(course, 7).find((c) => c.template === "complete-translation")?.exercise;

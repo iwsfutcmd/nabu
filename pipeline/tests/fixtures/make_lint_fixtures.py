@@ -1626,6 +1626,11 @@ AUDIO: dict[str, tuple[str, Callable[[Course], None], list[tuple[bytes, dict[str
         _with_voice,
         [clip("s.1", b"timings", timings=[{"token": 9, "startMs": 0, "endMs": 400}])],
     ),
+    "audio.unchecked": (
+        "A synthesized clip the round trip never heard (made with --no-check), and no listener.",
+        _with_voice,
+        [clip("s.1", b"unchecked")],
+    ),
     "audio.held-back": (
         "A clip the round-trip check failed, not yet reviewed.",
         _with_voice,

@@ -79,14 +79,14 @@ sentences:
     status: draft
 - id: s.cf08.4
   node: fa.cf08.wrote
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: تو نامه را نوشتی؟
       tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: نوشتی, lexemes: [{lexeme: neveshtan, surface: نوشت, base: true}, {lexeme: past}, {lexeme: 2sg,
               surface: ی}], readings: {persian-transcription: nevéšti}}]
-      reverse: |-
-        [تو] نامه را نوشتی
-        [شما] نامه را نوشتید
+      reverse: '[تو] نامه را نوشتی'
   translations:
     en: Did you write the letter?
   provenance:
@@ -143,13 +143,13 @@ sentences:
     status: draft
 - id: s.cf08.9
   node: fa.cf08.was
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: شما کجا بودید؟
       tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: کجا, lexeme: koja, readings: {persian-transcription: kojā}}, {surface: بودید, lexemes: [{lexeme: budan, surface: بود, base: true}, {lexeme: past}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: búdid}}]
-      reverse: |-
-        [شما] کجا بودید
-        [تو] کجا بودی
+      reverse: '[شما] کجا بودید'
   translations:
     en: Where were you?
   provenance:
@@ -186,14 +186,14 @@ sentences:
     status: draft
 - id: s.cf08.12
   node: fa.cf08.was
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: چرا به کاوه نگفتی؟
       tokens: [{surface: چرا, lexeme: chera, readings: {persian-transcription: čerā}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: کاوه, lexeme: kaveh, readings: {persian-transcription: kāve}}, {surface: نگفتی, lexemes: [{lexeme: neg, surface: ن}, {lexeme: goftan, surface: گفت, base: true},
             {lexeme: past}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: ná-gofti}}]
-      reverse: |-
-        چرا به کاوه نگفتی
-        چرا به کاوه نگفتید
+      reverse: چرا به کاوه نگفتی
   translations:
     en: Why didn't you tell Kaveh?
   provenance:
@@ -369,13 +369,13 @@ sentences:
     status: draft
 - id: s.cf08.24
   node: fa.cf08.listen
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: گوش بدهید!
       tokens: [{surface: گوش, lexeme: gush, readings: {persian-transcription: guš}}, {surface: بدهید, lexemes: [{lexeme: subj, surface: ب}, {lexeme: dadan, surface: ده, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: bé-dahid}}]
-      reverse: |-
-        گوش بدهید
-        گوش بده
+      reverse: گوش بدهید
   translations:
     en: Listen!
   provenance:
@@ -383,12 +383,14 @@ sentences:
     status: draft
 - id: s.cf08.25
   node: fa.cf08.listen
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: "تو خسته می\u200cشوی؟"
       tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: خسته, lexeme: khaste, readings: {persian-transcription: xaste}}, {surface: "می\u200cشوی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: shodan, surface: شو, base: true}, {lexeme: pres}, {lexeme: 2sg,
               surface: ی}], readings: {persian-transcription: mí-šavi}}]
-      reverse: "[تو] خسته می\u200cشوی\n[شما] خسته می\u200cشوید"
+      reverse: "[تو] خسته می\u200cشوی"
   translations:
     en: |-
       Are you getting tired?

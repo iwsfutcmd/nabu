@@ -139,3 +139,15 @@ accepted the ADR.
 2. A tag's two kinds of data: a catalog value, or authored TaggedText in the support language.
 3. A sign-off covers a sentence's tags, so `signoffText` hashes them (ADR 0072).
 4. Two words of the prompt's own variety are both right.
+
+## Amendment (2026-11-30): a familiar or polite "you" is who is spoken to
+
+The owner, asked how fa تو / شما, uz sen / siz and es tú / usted are tagged: **as part of who is addressed**, not
+as register. A sentence's register is its style of speech (es *¿Qué bolá, asere?* is colloquial); a polite "you"
+can be colloquial too (fa شما خوبین؟). So the persons tag gains `address`, `familiar` or `polite`, beside the
+addressee's number and gender (common.schema.json `Persons`): «You are a man» into Persian is tagged "to one
+person · familiar" (تو مرد هستی) or "to one person · polite" (شما مرد هستید), and its accept set keeps that
+form alone. A plural addressee takes no `address` where the language has one plural for both (es *ustedes*); fa
+and uz plurals (شما, sizlar) need none either. The tag is rendered from the UI catalog
+(`player.persons.address.*`: "familiar", "polite"), as the other person tags are. fa, uz and es are tagged in one
+pass (the owner); `register` stays for style, as it was.

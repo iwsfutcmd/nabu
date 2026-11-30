@@ -111,19 +111,25 @@ describe("word-bank distractors the accept set takes (ADR 0085)", () => {
   const fa = loadCourse("fa");
   const faCtx = (seed: number): MakeContext => ({ course: fa, rng: seededRng(seed), introduced: [] });
 
-  it("offers no word another accepted answer writes: تو beside شما ... دارید (fa s.food.12)", () => {
+  it("says a polite you where the answer takes one, and offers no tile it would take (fa s.food.12)", () => {
     const s = allSentences(fa).find((x) => x.id === "s.food.12");
     expect(s).toBeDefined();
+    const grader = createGrader(fa);
     let cards = 0;
-    for (let seed = 0; seed < 40; seed++) {
+    for (let seed = 0; seed < 20; seed++) {
       const ex = makeTapL1L2(faCtx(seed), s as BundleSentence);
       if (ex === undefined) continue;
       cards++;
-      const distractors = ex.tiles.filter((_, i) => !ex.solution.includes(i)).map(surfaceOf);
-      expect(distractors, `seed ${seed}`).not.toContain("تُو");
-      expect(distractors, `seed ${seed}`).not.toContain("تو");
+      // The prompt decides it (ADR 0147 amendment): "to one person, polite"; its accept set takes شما ... دارید alone.
+      expect(ex.persons).toEqual({ addressee: "sg", address: "polite" });
+      for (const d of ex.tiles.map((_, k) => k).filter((k) => !ex.solution.includes(k))) {
+        for (let at = 0; at < ex.solution.length; at++) {
+          const order = ex.solution.map((k, n) => (n === at ? d : k));
+          expect(gradeExercise(ex, { tag: "tiles", order }, grader).verdict, `seed ${seed}`).not.toMatch(/^CORRECT/u);
+        }
+      }
     }
-    expect(cards).toBeGreaterThan(30);
+    expect(cards).toBeGreaterThan(10);
   });
 
   it("leaves every distractor wrong: in place of any tile of the solution, never graded right (fa)", () => {

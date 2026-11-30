@@ -101,14 +101,14 @@ sentences:
     status: draft
 - id: s.cv01.4
   node: fa.cv01.parents
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: اسمِ مادرت چیست؟
       tokens: [{surface: اسمِ, lexemes: [{lexeme: esm, surface: اسمِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: esm-e}}, {surface: مادرت, lexemes: [{lexeme: madar, surface: مادر, base: true}, {lexeme: poss-2sg,
               surface: ت}], readings: {persian-transcription: mādar-at}}, {surface: چیست, lexeme: chist, readings: {persian-transcription: čist}}]
-      reverse: |-
-        اسمِ مادرت چیست
-        اسمِ مادرتان چیست
+      reverse: اسمِ مادرت چیست
   translations:
     en: |-
       What is your mother's name?
@@ -176,13 +176,13 @@ sentences:
     status: draft
 - id: s.cv01.9
   node: fa.cv01.brothers
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: تو برادر داری؟
       tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: برادر, lexeme: baradar, readings: {persian-transcription: barādar}}, {surface: داری, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: dā́ri}}]
-      reverse: |-
-        [تو] برادر داری
-        [شما] برادر دارید
+      reverse: '[تو] برادر داری'
   translations:
     en: |-
       Do you have a brother?
@@ -272,13 +272,13 @@ sentences:
     status: draft
 - id: s.cv01.15
   node: fa.cv01.children
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: چند بچه دارید؟
       tokens: [{surface: چند, lexeme: chand, readings: {persian-transcription: čand}}, {surface: بچه, lexeme: bachche, readings: {persian-transcription: bačče}}, {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
-      reverse: |-
-        چند بچه دارید
-        چند بچه داری
+      reverse: چند بچه دارید
   translations:
     en: How many children do you have?
   provenance:
@@ -389,6 +389,8 @@ sentences:
     status: draft
 - id: s.cv01.23
   node: fa.cv01.mr
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: سلام خانم! چطور هستید؟

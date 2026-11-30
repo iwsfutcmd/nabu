@@ -78,6 +78,7 @@ sentences:
 - id: s.food.6
   node: fa.food.tea
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   forms:
     fa-Arab/standard:
@@ -85,7 +86,6 @@ sentences:
       tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: قهوه, lexeme: ghahve, readings: {persian-transcription: qahve}}, {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
       reverse: |-
         [شما] قهوه دارید
-        [تو] قهوه داری
         آیا شما قهوه دارید
   translations:
     en: |-
@@ -115,11 +115,13 @@ sentences:
 - id: s.food.9
   node: fa.food.like
   uses: ['lexeme:doost-dashtan']
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: تو قهوه دوست داری؟
       tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: قهوه, lexeme: ghahve, readings: {persian-transcription: qahve}}, {surface: دوست, lexeme: doost, readings: {persian-transcription: dust}}, {surface: داری, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: dā́ri}}]
-      reverse: "[تو] قهوه [را] دوست داری\n[شما] قهوه [را] دوست دارید\nآیا تو قهوه دوست داری\nاز قهوه خوشت می\u200cآید\nشما از قهوه خوشتان می\u200cآید"
+      reverse: "[تو] قهوه [را] دوست داری\nآیا تو قهوه دوست داری\nاز قهوه خوشت می\u200cآید"
   translations:
     en: Do you (like|love) coffee?
 - id: s.food.10
@@ -145,6 +147,7 @@ sentences:
 - id: s.food.12
   node: fa.food.like
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   uses: ['lexeme:doost-dashtan']
   forms:
@@ -154,8 +157,6 @@ sentences:
       reverse: |-
         [شما] چای دوست دارید یا قهوه
         [شما] چای یا قهوه دوست دارید
-        [تو] چای دوست داری یا قهوه
-        [تو] چای یا قهوه دوست داری
         آیا شما چای دوست دارید یا قهوه
   translations:
     en: |-
@@ -221,6 +222,7 @@ sentences:
 - id: s.food.18
   node: fa.food.breakfast
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   forms:
     fa-Arab/standard:
@@ -228,7 +230,6 @@ sentences:
       tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: ماست, lexeme: mast, readings: {persian-transcription: māst}}, {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
       reverse: |-
         [شما] ماست دارید
-        [تو] ماست داری
         آیا شما ماست دارید
   translations:
     en: |-
@@ -281,6 +282,7 @@ sentences:
 - id: s.food.23
   node: fa.food.meal
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   forms:
     fa-Arab/standard:
@@ -288,7 +290,6 @@ sentences:
       tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: مرغ, lexeme: morgh, readings: {persian-transcription: morġ}}, {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
       reverse: |-
         [شما] مرغ دارید
-        [تو] مرغ داری
         آیا شما مرغ دارید
   translations:
     en: |-
@@ -336,13 +337,14 @@ sentences:
 - id: s.food.27
   node: fa.food.fruit
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   uses: ['lexeme:doost-dashtan']
   forms:
     fa-Arab/standard:
       text: شما میوه دوست دارید؟
       tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: میوه, lexeme: mive, readings: {persian-transcription: mive}}, {surface: دوست, lexeme: doost, readings: {persian-transcription: dust}}, {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
-      reverse: "[شما] میوه [را] دوست دارید\n[تو] میوه [را] دوست داری\nآیا شما میوه دوست دارید\nاز میوه خوشتان می\u200cآید"
+      reverse: "[شما] میوه [را] دوست دارید\nآیا شما میوه دوست دارید\nاز میوه خوشتان می\u200cآید"
   translations:
     en: Do you (like|love) fruit?
 - id: s.food.28
@@ -367,6 +369,7 @@ sentences:
 - id: s.food.30
   node: fa.food.fruit
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   forms:
     fa-Arab/standard:
@@ -374,7 +377,6 @@ sentences:
       tokens: [{surface: پرتقال, lexeme: porteghal, readings: {persian-transcription: porteqāl}}, {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
       reverse: |-
         [شما] پرتقال دارید
-        [تو] پرتقال داری
         آیا پرتقال دارید
   translations:
     en: |-

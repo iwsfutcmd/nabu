@@ -161,10 +161,13 @@ test("slow plays the same clip, slowed with its pitch kept (ADR 0062)", async ({
   });
   await page.goto("/#/uz/uz-Latn.standard/audio");
   const row = page.locator("[data-audio-item]").first();
+  const played = (): Promise<Play[]> => page.evaluate(() => (window as unknown as { plays: Play[] }).plays);
+  // A clip plays once it has loaded (Audio.tsx): each play is waited for.
   await row.locator("[data-action=play]").click();
+  await expect.poll(async () => (await played()).length).toBe(1);
   await row.locator("[data-action=play-slow]").click();
-  const plays = await page.evaluate(() => (window as unknown as { plays: Play[] }).plays);
-  expect(plays).toHaveLength(2);
+  await expect.poll(async () => (await played()).length).toBe(2);
+  const plays = await played();
   expect(plays[1]?.src).toBe(plays[0]?.src);
   expect(plays[0]?.rate).toBe(1);
   expect(plays[1]).toMatchObject({ rate: 0.75, pitch: true });

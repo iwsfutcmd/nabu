@@ -28,12 +28,13 @@ sentences:
 - id: s.shopping.2
   node: fa.shop.want
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   forms:
     fa-Arab/standard:
       text: "شما چه می\u200cخواهید؟"
       tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: "می\u200cخواهید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-xāhid}}]
-      reverse: "[شما] (چه|چی) می\u200cخواهید\n[تو] (چه|چی) می\u200cخواهی\nشما چه چیزی می\u200cخواهید"
+      reverse: "[شما] (چه|چی) می\u200cخواهید\nشما چه چیزی می\u200cخواهید"
   translations:
     en: |-
       What would you like?
@@ -148,11 +149,13 @@ sentences:
 - id: s.shopping.12
   node: fa.shop.bazaar
   uses: ['rule:subjunctive']
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: "تو چه می\u200cخواهی بخری؟"
       tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: "می\u200cخواهی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-xāhi}}, {surface: بخری, lexemes: [{lexeme: subj, surface: ب}, {lexeme: kharidan, surface: خر, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: bé-xari}}]
-      reverse: "[تو] (چه|چی) می\u200cخواهی بخری\n[شما] (چه|چی) می\u200cخواهید بخرید\nتو چه چیزی می\u200cخواهی بخری"
+      reverse: "[تو] (چه|چی) می\u200cخواهی بخری\nتو چه چیزی می\u200cخواهی بخری"
   translations:
     en: |-
       What do you want to buy?
@@ -210,6 +213,7 @@ sentences:
 - id: s.shopping.17
   node: fa.shop.colours
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   forms:
     fa-Arab/standard:
@@ -217,7 +221,6 @@ sentences:
       tokens: [{surface: پیراهنِ, lexemes: [{lexeme: pirahan, surface: پیراهنِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: pirāhan-e}}, {surface: سیاه, lexeme: siyah, readings: {persian-transcription: siyāh}}, {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
       reverse: |-
         [شما] پیراهن سیاه دارید
-        [تو] پیراهن سیاه داری
         آیا پیراهن سیاه دارید
         پیراهن مشکی دارید
   translations:
@@ -253,13 +256,14 @@ sentences:
 - id: s.shopping.20
   node: fa.shop.more
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   uses: ['lexeme:doost-dashtan']
   forms:
     fa-Arab/standard:
       text: چه رنگی دوست دارید؟
       tokens: [{surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: رنگی, lexemes: [{lexeme: rang, surface: رنگ, base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: rang-i}}, {surface: دوست, lexeme: doost, readings: {persian-transcription: dust}}, {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
-      reverse: "[شما] (چه|چی) رنگی دوست دارید\n[تو] (چه|چی) رنگی دوست داری\nاز چه رنگی خوشتان می\u200cآید"
+      reverse: "[شما] (چه|چی) رنگی دوست دارید\nاز چه رنگی خوشتان می\u200cآید"
   translations:
     en: |-
       What (colour|color) do you like?
@@ -268,6 +272,7 @@ sentences:
 - id: s.shopping.21
   node: fa.shop.more
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   forms:
     fa-Arab/standard:
@@ -275,7 +280,6 @@ sentences:
       tokens: [{surface: رنگِ, lexemes: [{lexeme: rang, surface: رنگِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: rang-e}}, {surface: دیگری, lexemes: [{lexeme: digar, surface: دیگر, base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: digar-i}}, {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
       reverse: |-
         [شما] رنگ دیگری دارید
-        [تو] رنگ دیگری داری
         آیا رنگ دیگری دارید
         رنگ دیگر دارید
   translations:
@@ -333,12 +337,13 @@ sentences:
 - id: s.shopping.26
   node: fa.shop.bargain
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   forms:
     fa-Arab/standard:
       text: "ارزان\u200cتر دارید؟"
       tokens: [{surface: "ارزان\u200cتر", lexemes: [{lexeme: arzan, surface: "ارزان\u200c", base: true}, {lexeme: comp, surface: تر}], readings: {persian-transcription: arzān-tar}}, {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
-      reverse: "[شما] ارزان\u200cتر دارید\n[تو] ارزان\u200cتر داری\nآیا ارزان\u200cتر دارید"
+      reverse: "[شما] ارزان\u200cتر دارید\nآیا ارزان\u200cتر دارید"
   translations:
     en: |-
       Do you have (anything|something) cheaper?
@@ -346,11 +351,13 @@ sentences:
       Have you got anything cheaper?
 - id: s.shopping.27
   node: fa.shop.bargain
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: "پول را به شما می\u200cدهم."
       tokens: [{surface: پول, lexeme: pool, readings: {persian-transcription: pul}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: "می\u200cدهم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: dadan, surface: ده, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-daham}}]
-      reverse: "[من] پول را به (شما|تو) می\u200cدهم\nمن پول را به شما خواهم داد"
+      reverse: "[من] پول را به شما می\u200cدهم\nمن پول را به شما خواهم داد"
   translations:
     en: |-
       I('ll| will) give you the money.
@@ -358,21 +365,24 @@ sentences:
 - id: s.shopping.28
   node: fa.shop.bargain
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   forms:
     fa-Arab/standard:
       text: "تخفیف می\u200cدهید؟"
       tokens: [{surface: تخفیف, lexeme: takhfif, readings: {persian-transcription: taxfif}}, {surface: "می\u200cدهید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: dadan, surface: ده, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-dahid}}]
-      reverse: "[شما] تخفیف می\u200cدهید\n[تو] تخفیف می\u200cدهی\nآیا تخفیف می\u200cدهید"
+      reverse: "[شما] تخفیف می\u200cدهید\nآیا تخفیف می\u200cدهید"
   translations:
     en: (Will|Can|Do|Would) you give [me] a discount?
 - id: s.shopping.29
   node: fa.shop.bargain
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: "خیلی گران است! ارزان\u200cتر نمی\u200cدهید؟"
       tokens: [{surface: خیلی, lexeme: kheyli, readings: {persian-transcription: xeyli}}, {surface: گران, lexeme: geran, readings: {persian-transcription: gerān}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}, {surface: "ارزان\u200cتر", lexemes: [{lexeme: arzan, surface: "ارزان\u200c", base: true}, {lexeme: comp, surface: تر}], readings: {persian-transcription: arzān-tar}}, {surface: "نمی\u200cدهید", lexemes: [{lexeme: neg, surface: ن}, {lexeme: mi, surface: "می\u200c"}, {lexeme: dadan, surface: ده, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: né-mi-dahid}}]
-      reverse: "خیلی گران است ارزان\u200cتر نمی\u200cدهید\nخیلی گران است ارزان\u200cتر نمی\u200cدهی\nخیلی گران است شما ارزان\u200cتر نمی\u200cدهید"
+      reverse: "خیلی گران است ارزان\u200cتر نمی\u200cدهید\nخیلی گران است شما ارزان\u200cتر نمی\u200cدهید"
   translations:
     en: It('s| is) (very|too|really) expensive! (Won't|Can't) you (make it|sell it|give it to me) cheaper?
 - id: s.shopping.30

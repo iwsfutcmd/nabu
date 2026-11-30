@@ -121,14 +121,14 @@ sentences:
     status: draft
 - id: s.cv02.6
   node: fa.cv02.drinks
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: آبِ سرد دارید؟
       tokens: [{surface: آبِ, lexemes: [{lexeme: ab, surface: آبِ, base: true}, {lexeme: ezafe, surface: ''}], readings: {persian-transcription: āb-e}}, {surface: سرد, lexeme: sard, readings: {persian-transcription: sard}}, {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true},
             {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
-      reverse: |-
-        آبِ سرد دارید
-        آبِ سرد داری
+      reverse: آبِ سرد دارید
   translations:
     en: |-
       Do you have cold water?
@@ -213,12 +213,14 @@ sentences:
     status: draft
 - id: s.cv02.12
   node: fa.cv02.fruit
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: "پرتقالی می\u200cخواهی؟"
       tokens: [{surface: پرتقالی, lexemes: [{lexeme: porteghal, surface: پرتقال, base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: porteqāl-i}}, {surface: "می\u200cخواهی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan,
               surface: خواه, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-xāhi}}]
-      reverse: "پرتقالی می\u200cخواهی\nیک پرتقال می\u200cخواهی\nپرتقالی می\u200cخواهید"
+      reverse: "پرتقالی می\u200cخواهی\nیک پرتقال می\u200cخواهی"
   translations:
     en: |-
       Do you want an orange?
@@ -301,12 +303,14 @@ sentences:
     status: draft
 - id: s.cv02.18
   node: fa.cv02.lunch
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: "شام چه می\u200cخورید؟"
       tokens: [{surface: شام, lexeme: sham, readings: {persian-transcription: šām}}, {surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: "می\u200cخورید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khordan, surface: خور, base: true}, {lexeme: pres}, {lexeme: 2pl,
               surface: ید}], readings: {persian-transcription: mí-xorid}}]
-      reverse: "شام چه می\u200cخورید\nشام چه می\u200cخوری"
+      reverse: "شام چه می\u200cخورید"
   translations:
     en: |-
       What are you having for dinner?
@@ -360,6 +364,8 @@ sentences:
     status: draft
 - id: s.cv02.22
   node: fa.cv02.restaurant
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: بفرمایید، این کبابِ شما.
@@ -375,12 +381,14 @@ sentences:
     status: draft
 - id: s.cv02.23
   node: fa.cv02.restaurant
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: "شما چه می\u200cخواهید؟"
       tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: "می\u200cخواهید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 2pl,
               surface: ید}], readings: {persian-transcription: mí-xāhid}}]
-      reverse: "[شما] چه می\u200cخواهید\n[تو] چه می\u200cخواهی"
+      reverse: "[شما] چه می\u200cخواهید"
   translations:
     en: |-
       What would you like?

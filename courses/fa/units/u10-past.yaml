@@ -38,6 +38,8 @@ sentences:
       Yesterday I was at home.
 - id: s.past.3
   node: fa.past.was
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: دیروز کجا بودی؟
@@ -46,8 +48,6 @@ sentences:
         دیروز کجا بودی
         تو دیروز کجا بودی
         دیروز تو کجا بودی
-        [شما] دیروز کجا بودید
-        دیروز شما کجا بودید
   translations:
     en: Where were you yesterday?
 - id: s.past.4
@@ -136,13 +136,14 @@ sentences:
 - id: s.past.10
   node: fa.past.did
   uses: ['rule:past']
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: چه خریدی؟
       tokens: [{surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: خریدی, lexemes: [{lexeme: kharidan, surface: خرید, base: true}, {lexeme: past}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: xarídi}}]
       reverse: |-
         [تو] (چه|چی) خریدی
-        [شما] (چه|چی) خریدید
         چه چیزی خریدی
   translations:
     en: What did you buy?
@@ -421,18 +422,19 @@ sentences:
 - id: s.past.32
   node: fa.past.fun
   uses: ['rule:past']
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: خوش آمدید!
       tokens: [{surface: خوش, lexeme: khosh, readings: {persian-transcription: xoš}}, {surface: آمدید, lexemes: [{lexeme: amadan, surface: آمد, base: true}, {lexeme: past}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: āmádid}}]
-      reverse: |-
-        خوش آمدید
-        خوش آمدی
+      reverse: خوش آمدید
   translations:
     en: Welcome!
 - id: s.past.33
   node: fa.past.fun
   tags:
+  - {persons: {addressee: sg, address: polite}}
   - {register: formal}
   uses: ['rule:past']
   forms:
@@ -440,7 +442,7 @@ sentences:
       text: به شما خوش گذشت؟
       tokens: [{surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: خوش, lexeme: khosh, readings: {persian-transcription: xoš}}, {surface: گذشت, lexemes: [{lexeme: gozashtan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: gozašt}}]
       reverse: |-
-        [به (شما|تو)] خوش گذشت
+        [به شما] خوش گذشت
         آیا به شما خوش گذشت
   translations:
     en: |-

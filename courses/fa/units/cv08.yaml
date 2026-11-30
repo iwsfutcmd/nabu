@@ -157,14 +157,14 @@ sentences:
     status: draft
 - id: s.cv08.9
   node: fa.cv08.seasons
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: تو کدام فصل را دوست داری؟
       tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: کدام, lexeme: kodam, readings: {persian-transcription: kodām}}, {surface: فصل, lexeme: fasl, readings: {persian-transcription: fasl}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: دوست, lexeme: doost, readings: {persian-transcription: dust}}, {surface: داری, lexemes: [{lexeme: dashtan,
               surface: دار, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: dā́ri}}]
-      reverse: |-
-        [تو] کدام فصل را دوست داری
-        [شما] کدام فصل را دوست دارید
+      reverse: '[تو] کدام فصل را دوست داری'
   translations:
     en: Which season do you like?
   provenance:
@@ -212,12 +212,14 @@ sentences:
     status: draft
 - id: s.cv08.13
   node: fa.cv08.trip
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: "شما به شیراز رفته\u200cاید؟"
       tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: شیراز, lexeme: shiraz, readings: {persian-transcription: širāz}}, {surface: "رفته\u200cاید", lexemes: [{lexeme: raftan, surface: رفت, base: true}, {lexeme: ptcp, surface: "ه\u200c"},
             {lexeme: 2pl, surface: اید}], readings: {persian-transcription: rafte-id}}]
-      reverse: "[شما] به شیراز رفته\u200cاید\n[تو] به شیراز رفته\u200cای"
+      reverse: "[شما] به شیراز رفته\u200cاید"
   translations:
     en: |-
       Have you been to Shiraz?
@@ -242,14 +244,14 @@ sentences:
     status: draft
 - id: s.cv08.15
   node: fa.cv08.trip
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: سفرتان چطور بود؟
       tokens: [{surface: سفرتان, lexemes: [{lexeme: safar, surface: سفر, base: true}, {lexeme: poss-2pl, surface: تان}], readings: {persian-transcription: safar-etān}}, {surface: چطور, lexeme: chetor, readings: {persian-transcription: četor}}, {surface: بود, lexemes: [{lexeme: budan, base: true},
             {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: bud}}]
-      reverse: |-
-        سفرتان چطور بود
-        سفرت چطور بود
+      reverse: سفرتان چطور بود
   translations:
     en: How was your trip?
   provenance:

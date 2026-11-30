@@ -53,13 +53,13 @@ sentences:
     status: draft
 - id: s.cf07.2
   node: fa.cf07.have
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: تو نامه داری؟
       tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: داری, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: dā́ri}}]
-      reverse: |-
-        [تو] نامه داری
-        [شما] نامه دارید
+      reverse: '[تو] نامه داری'
   translations:
     en: |-
       Do you have a letter?
@@ -129,12 +129,14 @@ sentences:
     status: draft
 - id: s.cf07.7
   node: fa.cf07.want
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: "چه می\u200cخواهی بگویی؟"
       tokens: [{surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: "می\u200cخواهی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-xāhi}}, {surface: بگویی,
           lexemes: [{lexeme: subj, surface: ب}, {lexeme: goftan, surface: گوی, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: bé-guyi}}]
-      reverse: "چه می\u200cخواهی بگویی\nچه می\u200cخواهید بگویید"
+      reverse: "چه می\u200cخواهی بگویی"
   translations:
     en: What do you want to say?
   provenance:
@@ -198,12 +200,14 @@ sentences:
     status: draft
 - id: s.cf07.12
   node: fa.cf07.can
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: "تو می\u200cتوانی به او بگویی؟"
       tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: "می\u200cتوانی", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: tavanestan, surface: توان, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: mí-tavāni}}, {surface: به,
           lexeme: be, readings: {persian-transcription: be}}, {surface: او, lexeme: u, readings: {persian-transcription: u}}, {surface: بگویی, lexemes: [{lexeme: subj, surface: ب}, {lexeme: goftan, surface: گوی, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: bé-guyi}}]
-      reverse: "[تو] می\u200cتوانی به او بگویی\n[شما] می\u200cتوانید به او بگویید"
+      reverse: "[تو] می\u200cتوانی به او بگویی"
   translations:
     en: |-
       Can you tell him?
@@ -261,14 +265,14 @@ sentences:
     status: draft
 - id: s.cf07.16
   node: fa.cf07.must
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: شما باید نامه بنویسید.
       tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: باید, lexeme: bayad, readings: {persian-transcription: bāyad}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: بنویسید, lexemes: [{lexeme: subj, surface: ب}, {lexeme: neveshtan, surface: نویس, base: true},
             {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: bé-nevisid}}]
-      reverse: |-
-        [شما] باید نامه بنویسید
-        [تو] باید نامه بنویسی
+      reverse: '[شما] باید نامه بنویسید'
   translations:
     en: |-
       You must write a letter.
@@ -326,13 +330,13 @@ sentences:
     status: draft
 - id: s.cf07.20
   node: fa.cf07.write
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: بنویس!
       tokens: [{surface: بنویس, lexemes: [{lexeme: subj, surface: ب}, {lexeme: neveshtan, surface: نویس, base: true}, {lexeme: pres}, {lexeme: 2sg.imp}], readings: {persian-transcription: bé-nevis}}]
-      reverse: |-
-        بنویس
-        بنویسید
+      reverse: بنویس
   translations:
     en: Write!
   provenance:
@@ -340,13 +344,13 @@ sentences:
     status: draft
 - id: s.cf07.21
   node: fa.cf07.write
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: بگویید!
       tokens: [{surface: بگویید, lexemes: [{lexeme: subj, surface: ب}, {lexeme: goftan, surface: گوی, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: bé-guyid}}]
-      reverse: |-
-        بگویید
-        بگو
+      reverse: بگویید
   translations:
     en: |-
       Say it!
@@ -357,13 +361,13 @@ sentences:
     status: draft
 - id: s.cf07.22
   node: fa.cf07.write
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: نگو!
       tokens: [{surface: نگو, lexemes: [{lexeme: neg, surface: ن}, {lexeme: goftan, surface: گو, base: true}, {lexeme: pres}, {lexeme: 2sg.imp}], readings: {persian-transcription: ná-gu}}]
-      reverse: |-
-        نگو
-        نگویید
+      reverse: نگو
   translations:
     en: |-
       Don't say it!
@@ -374,14 +378,14 @@ sentences:
     status: draft
 - id: s.cf07.23
   node: fa.cf07.write
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: به نسرین نامه بنویسید!
       tokens: [{surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: نسرین, lexeme: nasrin, readings: {persian-transcription: nasrin}}, {surface: نامه, lexeme: name, readings: {persian-transcription: nāme}}, {surface: بنویسید, lexemes: [{lexeme: subj, surface: ب}, {lexeme: neveshtan, surface: نویس, base: true},
             {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: bé-nevisid}}]
-      reverse: |-
-        به نسرین نامه بنویسید
-        به نسرین نامه بنویس
+      reverse: به نسرین نامه بنویسید
   translations:
     en: |-
       Write Nasrin a letter!

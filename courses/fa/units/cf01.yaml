@@ -144,13 +144,13 @@ sentences:
     status: draft
 - id: s.cf01.8
   node: fa.cf01.i-you
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: تو خسته هستی؟
       tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: خسته, lexeme: khaste, readings: {persian-transcription: xaste}}, {surface: هستی, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: hásti}}]
-      reverse: |-
-        [تو] خسته هستی
-        [شما] خسته هستید
+      reverse: '[تو] خسته هستی'
   translations:
     en: Are you tired?
   provenance:
@@ -188,15 +188,12 @@ sentences:
 - id: s.cf01.11
   node: fa.cf01.i-you
   tags:
-  - persons:
-      addressee: m
+  - {persons: {addressee: m, address: familiar}}
   forms:
     fa-Arab/standard:
       text: تو مرد هستی.
       tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: مرد, lexeme: mard, readings: {persian-transcription: mard}}, {surface: هستی, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: hásti}}]
-      reverse: |-
-        [تو] مرد هستی
-        [شما] مرد هستید
+      reverse: '[تو] مرد هستی'
   translations:
     en: |-
       You are a man.
@@ -277,14 +274,14 @@ sentences:
     status: draft
 - id: s.cf01.17
   node: fa.cf01.he-we
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: من شاد هستم، تو شاد هستی؟
       tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: شاد, lexeme: shad, readings: {persian-transcription: šād}}, {surface: هستم, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: hástam}}, {surface: تو, lexeme: to, readings: {persian-transcription: to}},
         {surface: شاد, lexeme: shad, readings: {persian-transcription: šād}}, {surface: هستی, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: hásti}}]
-      reverse: |-
-        [من] شاد هستم [تو] شاد هستی
-        [من] شاد هستم [شما] شاد هستید
+      reverse: '[من] شاد هستم [تو] شاد هستی'
   translations:
     en: |-
       I am happy, are you happy?
@@ -344,13 +341,13 @@ sentences:
     status: draft
 - id: s.cf01.21
   node: fa.cf01.you-they
+  tags:
+  - {persons: {addressee: sg, address: polite}}
   forms:
     fa-Arab/standard:
       text: شما شاد هستید؟
       tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: شاد, lexeme: shad, readings: {persian-transcription: šād}}, {surface: هستید, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: hástid}}]
-      reverse: |-
-        [شما] شاد هستید
-        [تو] شاد هستی
+      reverse: '[شما] شاد هستید'
   translations:
     en: Are you happy?
   provenance:
@@ -423,13 +420,13 @@ sentences:
     status: draft
 - id: s.cf01.26
   node: fa.cf01.not
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
   forms:
     fa-Arab/standard:
       text: تو شاد نیستی؟
       tokens: [{surface: تو, lexeme: to, readings: {persian-transcription: to}}, {surface: شاد, lexeme: shad, readings: {persian-transcription: šād}}, {surface: نیستی, lexemes: [{lexeme: neg}, {lexeme: budan, surface: نیست, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ی}], readings: {persian-transcription: nísti}}]
-      reverse: |-
-        [تو] شاد نیستی
-        [شما] شاد نیستید
+      reverse: '[تو] شاد نیستی'
   translations:
     en: |-
       Aren't you happy?
@@ -456,15 +453,12 @@ sentences:
 - id: s.cf01.28
   node: fa.cf01.not
   tags:
-  - persons:
-      addressee: f
+  - {persons: {addressee: f, address: polite}}
   forms:
     fa-Arab/standard:
       text: شما مرد نیستید.
       tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: مرد, lexeme: mard, readings: {persian-transcription: mard}}, {surface: نیستید, lexemes: [{lexeme: neg}, {lexeme: budan, surface: نیست, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: nístid}}]
-      reverse: |-
-        [شما] مرد نیستید
-        [تو] مرد نیستی
+      reverse: '[شما] مرد نیستید'
   translations:
     en: |-
       You are not a man.
