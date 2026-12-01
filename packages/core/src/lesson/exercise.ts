@@ -344,6 +344,8 @@ export interface WordPart {
   readonly gloss: TaggedText;
   /** The word's base lexeme, which the other parts are added to. */
   readonly base?: true | undefined;
+  /** A lexeme that writes nothing (ADR 0159: a zero, heard only beside what could stand in its place): shown as ∅ before its gloss. */
+  readonly zero?: true | undefined;
 }
 
 /**

@@ -16,6 +16,7 @@ import { tilesOf } from "./tiles.ts";
 import { courseHomophones, otherSpellings } from "./spellings.ts";
 import { readingTradition, traditionKey } from "./traditions.ts";
 import { allSentences, labelOf, lexemesById, lexemesInOrder, marked, profileOf, spellingsIn, unitIndexOf, type CourseView, type Grader } from "./course.ts";
+import { lexemesOfToken } from "./paradigms.ts";
 import { askedOfToken, baseIdOf, baseOf, bound, effectiveFeats, featureId, formPartsOf, formSignature, kindOf, lexemeIdsOf, lexemesOf, mergedBase, partIdsOf, sameKind, sentencePersons, wordLexemesOf } from "./lexemes.ts";
 import type {
   CharRead,
@@ -1133,6 +1134,27 @@ export const madeOf = (course: CourseView, id: string): readonly WordPart[] | un
     return shown === undefined || gloss === undefined ? undefined : { ...shown, gloss };
   });
   return parts.every((p) => p !== undefined) ? parts : undefined;
+};
+
+/**
+ * The lexemes a word is made of by merging (ADR 0159 step 4: the gloss dialog lists them): its base as the course writes
+ * it, with what it means, and each lexeme merged with it in the order the word writes them (a prefix before the base,
+ * the token's other lexemes, a clitic, where it writes them), an affix by its gloss whole, a zero marked (`zero`: ∅).
+ * Undefined for a token that is no such word (nothing merged into it), or where a lexeme is missing from the bundle.
+ */
+export const mergedParts = (course: CourseView, text: TaggedText, at: number): readonly WordPart[] | undefined => {
+  const token = text.tokens[at];
+  if (token === undefined || !mergedBase(token)) return undefined;
+  const byId = lexemesById(course);
+  const base = baseIdOf(token);
+  const parts = lexemesOfToken(token, (id) => byId.get(id)?.at === "before").map((id) => {
+    const shown = lexemePart(course, id, id === base);
+    const entry = byId.get(id);
+    const gloss = entry?.gloss?.[course.supportKey];
+    if (shown === undefined || gloss === undefined) return undefined;
+    return { ...shown, ...(id === base ? {} : { gloss }), ...(entry?.zero === true ? { zero: true as const } : {}) };
+  });
+  return parts.every((p) => p !== undefined) && parts.length > 1 ? parts : undefined;
 };
 
 /**

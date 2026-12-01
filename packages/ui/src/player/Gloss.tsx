@@ -7,7 +7,7 @@
  * marked. Matching and forms are core's, never redone here. A meaning's row (GlossEntry) also says,
  * in the feedback on a wrong answer, what a wrong word means (P3).
  */
-import { formCellAt, lexemeForms, madeOf, otherReadingsAt, type CourseView, type LexemeForms, type WordPart } from "@nabu/core/lesson";
+import { formCellAt, lexemeForms, madeOf, mergedParts, otherReadingsAt, type CourseView, type LexemeForms, type WordPart } from "@nabu/core/lesson";
 import { courseGlossary, glossAt, glossLine, type Gloss } from "@nabu/core/story";
 import { wordAt } from "@nabu/core/text";
 import { directionOf } from "@nabu/i18n";
@@ -205,6 +205,24 @@ const MadeOf = ({ gloss, parts, lang, named, ruby, marks }: { readonly gloss: Gl
   );
 };
 
+/** The lexemes the tapped word is made of by merging (ADR 0159 step 4: core `mergedParts`), or none. */
+export const useMergedParts = (course: CourseView, tap: Pick<WordTap, "text" | "token"> | undefined): readonly WordPart[] | undefined =>
+  useMemo(() => (tap === undefined ? undefined : mergedParts(course, tap.text, tap.token)), [course, tap]);
+
+/** The tapped word's lexemes (ADR 0159), as a sum under a heading: its own word, then what is merged with it, ∅ for a zero. */
+const MergedParts = ({ parts, lang, ruby, marks }: { readonly parts: readonly WordPart[]; readonly lang: string; readonly ruby: SchemeId | false; readonly marks: Marks }): JSX.Element => {
+  const t = useTranslator();
+  const heading = useId();
+  return (
+    <section className={styles.forms} aria-labelledby={heading} data-gloss-parts="">
+      <h3 className={styles.formsHeading} id={heading}>
+        {t.format("story.gloss.parts")}
+      </h3>
+      <PartsList parts={parts} lang={lang} label={t.format("story.gloss.parts")} ruby={ruby} marks={marks} />
+    </section>
+  );
+};
+
 export interface GlossContentProps {
   readonly course: CourseView;
   /** The word tapped (its text and token), or none: the dialog is closed. */
@@ -223,7 +241,8 @@ export interface GlossContentProps {
  * What the dialog says of a tapped word, in the chrome's lang and dir (the dialog is portalled out
  * of the app's root); each text in it takes its own from its tag (<T>). Its title is the word as
  * tapped, with its reading even where readings fade (ADR 0131: this is where a word is looked up);
- * then each entry, what the entries are made of (ADR 0163), the entries' forms, and the spelling's other readings.
+ * then each entry, the lexemes the word is made of by merging (ADR 0159), what the entries are made of (ADR 0163), the
+ * entries' forms, and the spelling's other readings.
  */
 export const GlossContent = ({ course, tap, glosses, ruby, marks, also = [], onClose }: GlossContentProps): JSX.Element => {
   const t = useTranslator();
@@ -231,6 +250,7 @@ export const GlossContent = ({ course, tap, glosses, ruby, marks, also = [], onC
   const word = wordOf(tap);
   const forms = useEntryForms(course, tap, glosses);
   const made = useMadeOf(course, glosses);
+  const merged = useMergedParts(course, tap);
   return (
     <div className={styles.dialogBody} lang={chrome.lang} dir={chrome.dir}>
       <div className={styles.dialogHeader}>
@@ -257,6 +277,7 @@ export const GlossContent = ({ course, tap, glosses, ruby, marks, also = [], onC
               <GlossEntry key={i} gloss={g} ruby={ruby} marks={marks} />
             ))}
           </GlossList>
+          {merged !== undefined && tap !== undefined && <MergedParts parts={merged} lang={tap.text.lang} ruby={ruby} marks={marks} />}
           {made.map((m) => (
             <MadeOf key={m.gloss.id} gloss={m.gloss} parts={m.parts} lang={tap?.text.lang ?? m.gloss.form.lang} named={made.length > 1} ruby={ruby} marks={marks} />
           ))}

@@ -329,7 +329,9 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   server-rendered tests read, since the modal portals): the word with its reading, its entries, and each entry's
   forms from core `lexemeForms` (its paradigm's cells, with the readings and other words of a cell the course writes,
   then the forms the course writes outside them, named by `labelOf`) with the
-  tapped word's own cell (`formCellAt`) marked. Never work out forms in UI code.
+  tapped word's own cell (`formCellAt`) marked. Never work out forms in UI code. A word made by merging lexemes lists
+  them too (ADR 0159 step 4, core `mergedParts`, `PartsList`): its own word, then each lexeme merged with it in the
+  word's order, an affix by its gloss, ∅ for a zero (`WordPart.zero`, `player.parts.zero`).
 
 ## Phase 7 notes (see docs/adr/0044)
 - Game state is a projection: @nabu/core/game `replayGame(events, config, clock)`. Never store it; change the rules.
@@ -1168,8 +1170,9 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   `wordLexemesOf`); a card about a word's letters credits the lexemes it writes; the word list lists affixes met among
   its rules and forms (`ruleEntries`, kind `lexeme`).
   Cards from competitors (2026-12-01): a gap-fill's form question asks one place of a merged word (Phase 3 notes), its
-  options the attested forms with a competitor there. Not built yet: a word that breaks an `on` condition, the gloss
-  dialog's lexemes and Leipzig line, a place card where the course writes no two competitors.
+  options the attested forms with a competitor there; the gloss dialog lists a merged word's lexemes, ∅ for a zero
+  (Phase 6 notes). Not built yet: a word that breaks an `on` condition, a Leipzig line (it needs the owner's table of
+  UD values to Leipzig abbreviations), a place card where the course writes no two competitors.
 - Modern Standard Arabic (lexicons/arb, profiles/arb-Arab.standard.yaml; docs/rules/arb.md) is written in the merge
   model from the start, verbs first, for the owner to check: no course uses it. It opens in the rules explorer from
   Home in debug mode (#/lexicon/arb/rules: core `lexiconCourse`, apps/web lexicon-source.ts serves a lexicon no course

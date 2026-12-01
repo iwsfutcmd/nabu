@@ -203,8 +203,10 @@ describe("a tapped word's gloss always shows its reading (ADR 0131 amendment)", 
   it("heads a word glossed by its parts with the word and its reading, then each part with its own", () => {
     const html = panel(SCHLUESSEL);
     expect(html).toContain("data-gloss-word");
-    // ašliǧi over the word, ašliǧ over its stem (spelled as its dictionary form); the suffix has none.
-    expect(rts(html.slice(0, html.indexOf("data-gloss-forms")))).toEqual(["ašliǧi", "ašliǧ"]);
+    // ašliǧi over the word, ašliǧ over its stem (spelled as its dictionary form); the suffix has none. Then the word's
+    // parts (ADR 0159: the stem as the course writes it, readings and all, and what is merged with it).
+    expect(html.indexOf("data-gloss-parts")).toBeGreaterThan(html.indexOf("data-gloss-id"));
+    expect(rts(html.slice(0, html.indexOf("data-gloss-parts")))).toEqual(["ašliǧi", "ašliǧ"]);
     expect(html.indexOf("data-gloss-word")).toBeLessThan(html.indexOf("data-gloss-id"));
     // Then the stem's forms, each written as the course writes it, readings and all (ADR 0157).
     const forms = html.slice(html.indexOf("data-gloss-forms"));
