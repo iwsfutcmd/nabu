@@ -1,0 +1,320 @@
+# hbo's closed-first track (ADR 0162), vocabulary phase, unit 3: the king, his servants and his people. The main
+# track's words; new sentences and a drafted story.
+# Written by the track's generator (reference library: nabu/notes/hbo/closed); drafted by an LLM, every sentence and
+# reading REVIEW: forms by the course's rules or pinned in the lexicon (not yet checked against a paradigm table),
+# readings the main track's where it writes the same word, else nabu.audio.pointing's (stress by rule).
+id: cv03
+title:
+  en: The king and his servant
+cefr: A1
+phase: vocabulary
+nodes:
+- id: hbo.cv03.king
+  kind: lesson
+  introduces:
+  - lexeme:am
+- id: hbo.cv03.servant
+  kind: lesson
+  introduces:
+  - lexeme:eved
+  - lexeme:shalach
+- id: hbo.cv03.people
+  kind: lesson
+  introduces:
+  - lexeme:goy
+  - lexeme:malakh
+- id: hbo.cv03.story
+  kind: story
+sentences:
+- id: s.cv03.1
+  node: hbo.cv03.king
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַמֶּלֶךְ יֹשֵׁב בָּעִיר׃
+      tokens: [{surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh, surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}, {surface: יֹשֵׁב, lexemes: [{lexeme: yashav,
+              base: true}, {lexeme: ptc}, {lexeme: ms}], readings: {tiberian: yōšēḇ}}, {surface: בָּעִיר, lexemes: [{lexeme: be, surface: בָּ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {
+            tiberian: bāʿîr}}]
+      reverse: המלך ישב בעיר
+  translations:
+    en: |-
+      The king is sitting in the city.
+      The king lives in the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv03.2
+  node: hbo.cv03.king
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַמֶּלֶךְ גָּדוֹל׃
+      tokens: [{surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh, surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}, {surface: גָּדוֹל, lexemes: [{lexeme: gadol,
+              base: true}, {lexeme: ms}], readings: {tiberian: gāḏôl}}]
+      reverse: המלך גדול
+  translations:
+    en: The king is great.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv03.3
+  node: hbo.cv03.king
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָעָם שָׁמַע אֶת־קוֹל הַמֶּלֶךְ׃
+      tokens: [{surface: הָעָם, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: am, surface: עָם, base: true}, {lexeme: sg}], readings: {tiberian: hāʿām}}, {surface: שָׁמַע, lexemes: [{lexeme: shama, base: true},
+            {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: šāmaʿ}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: קוֹל, lexemes: [{lexeme: qol, base: true}, {lexeme: sg},
+            {lexeme: cons}], readings: {tiberian: qôl}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh, surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}]
+      reverse: העם שמע את קול המלך
+  translations:
+    en: |-
+      The people heard the king's voice.
+      The people listened to the king.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv03.4
+  node: hbo.cv03.king
+  forms:
+    hbo-Hebr/tiberian:
+      text: מִי הַמֶּלֶךְ הַזֶּה׃
+      tokens: [{surface: מִי, lexeme: mi, readings: {tiberian: mî}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh, surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {
+            tiberian: hamméleḵ}}, {surface: הַזֶּה, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: zeh, surface: זֶּה, base: true}], readings: {tiberian: hazzeh}}]
+      reverse: מי המלך הזה
+  translations:
+    en: Who is this king?
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv03.5
+  node: hbo.cv03.king
+  forms:
+    hbo-Hebr/tiberian:
+      text: בֵּית הַמֶּלֶךְ בָּעִיר׃
+      tokens: [{surface: בֵּית, lexemes: [{lexeme: bayit, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: bêṯ}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh,
+              surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}, {surface: בָּעִיר, lexemes: [{lexeme: be, surface: בָּ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}],
+          readings: {tiberian: bāʿîr}}]
+      reverse: בית המלך בעיר
+  translations:
+    en: |-
+      The king's house is in the city.
+      The palace is in the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv03.6
+  node: hbo.cv03.servant
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָעֶבֶד בָּא אֶל־הַמֶּלֶךְ׃
+      tokens: [{surface: הָעֶבֶד, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: eved, surface: עֶבֶד, base: true}, {lexeme: sg}], readings: {tiberian: hāʿéḇeḏ}}, {surface: בָּא, lexemes: [{lexeme: bo, base: true},
+            {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: bāʾ}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh,
+              surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}]
+      reverse: העבד בא אל המלך
+  translations:
+    en: The servant came to the king.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv03.7
+  node: hbo.cv03.servant
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֲנִי עֶבֶד הַמֶּלֶךְ׃
+      tokens: [{surface: אֲנִי, lexeme: ani, readings: {tiberian: ʾănî}}, {surface: עֶבֶד, lexemes: [{lexeme: eved, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: ʿéḇeḏ}}, {surface: הַמֶּלֶךְ,
+          lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh, surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}]
+      reverse: אני עבד המלך
+  translations:
+    en: |-
+      I am the king's servant.
+      I am a servant of the king.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv03.8
+  node: hbo.cv03.servant
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֲדֹנִי הַמֶּלֶךְ
+      tokens: [{surface: אֲדֹנִי, lexemes: [{lexeme: adon, surface: אֲדֹנִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾăḏōnî}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha,
+              surface: הַ}, {lexeme: melekh, surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}]
+      reverse: אדני המלך
+  translations:
+    en: My lord the king
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv03.9
+  node: hbo.cv03.servant
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָעֶבֶד אָמַר אֶל־הַמֶּלֶךְ שָׁלוֹם׃
+      tokens: [{surface: הָעֶבֶד, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: eved, surface: עֶבֶד, base: true}, {lexeme: sg}], readings: {tiberian: hāʿéḇeḏ}}, {surface: אָמַר, lexemes: [{lexeme: amar,
+              base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: ʾāmar}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ},
+            {lexeme: melekh, surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}, {surface: שָׁלוֹם, lexemes: [{lexeme: shalom, base: true}, {lexeme: sg}], readings: {tiberian: šālôm}}]
+      reverse: העבד אמר אל המלך שלום
+  translations:
+    en: |-
+      The servant said to the king: Peace.
+      The servant said peace to the king.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv03.10
+  node: hbo.cv03.servant
+  forms:
+    hbo-Hebr/tiberian:
+      text: שָׁלַח הַמֶּלֶךְ אֶת־הָעֶבֶד׃
+      tokens: [{surface: שָׁלַח, lexemes: [{lexeme: shalach, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: šālaḥ}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ}, {
+              lexeme: melekh, surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הָעֶבֶד, lexemes: [{lexeme: ha,
+              surface: הָ}, {lexeme: eved, surface: עֶבֶד, base: true}, {lexeme: sg}], readings: {tiberian: hāʿéḇeḏ}}]
+      reverse: שלח המלך את העבד
+  translations:
+    en: The king sent the servant.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv03.11
+  node: hbo.cv03.people
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָעָם בַּשָּׂדֶה׃
+      tokens: [{surface: הָעָם, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: am, surface: עָם, base: true}, {lexeme: sg}], readings: {tiberian: hāʿām}}, {surface: בַּשָּׂדֶה, lexemes: [{lexeme: be, surface: בַּ},
+            {lexeme: sadeh, surface: שָּׂדֶה, base: true}, {lexeme: sg}], readings: {tiberian: baśśāḏeh}}]
+      reverse: העם בשדה
+  translations:
+    en: The people are in the field.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv03.12
+  node: hbo.cv03.people
+  forms:
+    hbo-Hebr/tiberian:
+      text: גּוֹי גָּדוֹל
+      tokens: [{surface: גּוֹי, lexemes: [{lexeme: goy, base: true}, {lexeme: sg}], readings: {tiberian: gôy}}, {surface: גָּדוֹל, lexemes: [{lexeme: gadol, base: true}, {lexeme: ms}], readings: {tiberian: gāḏôl}}]
+      reverse: גוי גדול
+  translations:
+    en: A great nation
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv03.13
+  node: hbo.cv03.people
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַגּוֹי הַזֶּה גָּדוֹל׃
+      tokens: [{surface: הַגּוֹי, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: goy, surface: גּוֹי, base: true}, {lexeme: sg}], readings: {tiberian: haggôy}}, {surface: הַזֶּה, lexemes: [{lexeme: ha, surface: הַ},
+            {lexeme: zeh, surface: זֶּה, base: true}], readings: {tiberian: hazzeh}}, {surface: גָּדוֹל, lexemes: [{lexeme: gadol, base: true}, {lexeme: ms}], readings: {tiberian: gāḏôl}}]
+      reverse: הגוי הזה גדול
+  translations:
+    en: This nation is great.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv03.14
+  node: hbo.cv03.people
+  forms:
+    hbo-Hebr/tiberian:
+      text: מַלְאָךְ בָּא מֵהַמֶּלֶךְ׃
+      tokens: [{surface: מַלְאָךְ, lexemes: [{lexeme: malakh, base: true}, {lexeme: sg}], readings: {tiberian: malʾāḵ}}, {surface: בָּא, lexemes: [{lexeme: bo, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}],
+          readings: {tiberian: bāʾ}}, {surface: מֵהַמֶּלֶךְ, lexemes: [{lexeme: min, surface: מֵ}, {lexeme: ha, surface: הַ}, {lexeme: melekh, surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: mēhamméleḵ}}]
+      reverse: מלאך בא מהמלך
+  translations:
+    en: A messenger came from the king.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv03.15
+  node: hbo.cv03.people
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַמַּלְאָךְ אָמַר אֶל־הָעָם׃
+      tokens: [{surface: הַמַּלְאָךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: malakh, surface: מַּלְאָךְ, base: true}, {lexeme: sg}], readings: {tiberian: hammalʾāḵ}}, {surface: אָמַר, lexemes: [
+            {lexeme: amar, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: ʾāmar}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הָעָם, lexemes: [{lexeme: ha,
+              surface: הָ}, {lexeme: am, surface: עָם, base: true}, {lexeme: sg}], readings: {tiberian: hāʿām}}]
+      reverse: המלאך אמר אל העם
+  translations:
+    en: |-
+      The messenger spoke to the people.
+      The messenger said to the people.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+stories:
+- id: hbo.story.cv03
+  node: hbo.cv03.story
+  title:
+    en: A word from the king
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+  characters:
+  - id: malakh
+    speaker: m
+    name:
+      hbo-Hebr/tiberian: הַמַּלְאָךְ
+  - id: eved
+    speaker: m
+    name:
+      hbo-Hebr/tiberian: הָעֶבֶד
+  steps:
+  - line:
+      speaker: malakh
+      forms:
+        hbo-Hebr/tiberian:
+          text: שָׁלוֹם לְךָ׃
+          tokens: [{surface: שָׁלוֹם, lexemes: [{lexeme: shalom, base: true}, {lexeme: sg}], readings: {tiberian: šālôm}}, {surface: לְךָ, lexemes: [{lexeme: le, surface: לְ, base: true}, {lexeme: sfx-2ms,
+                  surface: ךָ}], readings: {tiberian: ləḵā}}]
+      translations:
+        en: Peace to you.
+  - line:
+      speaker: eved
+      forms:
+        hbo-Hebr/tiberian:
+          text: מִי אָתָּה׃
+          tokens: [{surface: מִי, lexeme: mi, readings: {tiberian: mî}}, {surface: אָתָּה, lexeme: atta, readings: {tiberian: ʾā́ttâ}}]
+      translations:
+        en: Who are you?
+  - line:
+      speaker: malakh
+      forms:
+        hbo-Hebr/tiberian:
+          text: אֲנִי מַלְאָךְ מֵהַמֶּלֶךְ׃
+          tokens: [{surface: אֲנִי, lexeme: ani, readings: {tiberian: ʾănî}}, {surface: מַלְאָךְ, lexemes: [{lexeme: malakh, base: true}, {lexeme: sg}], readings: {tiberian: malʾāḵ}}, {surface: מֵהַמֶּלֶךְ,
+              lexemes: [{lexeme: min, surface: מֵ}, {lexeme: ha, surface: הַ}, {lexeme: melekh, surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: mēhamméleḵ}}]
+      translations:
+        en: I am a messenger from the king.
+  - line:
+      speaker: eved
+      forms:
+        hbo-Hebr/tiberian:
+          text: מַה־אָמַר הַמֶּלֶךְ׃
+          tokens: [{surface: מַה, lexeme: mah, readings: {tiberian: mah-}}, {surface: אָמַר, lexemes: [{lexeme: amar, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: ʾāmar}}, {surface: הַמֶּלֶךְ,
+              lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh, surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}]
+      translations:
+        en: What did the king say?
+  - line:
+      speaker: malakh
+      forms:
+        hbo-Hebr/tiberian:
+          text: הַמֶּלֶךְ יָבוֹא אֶל־הָעִיר׃
+          tokens: [{surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh, surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}, {surface: יָבוֹא, lexemes: [
+                {lexeme: impf-3}, {lexeme: bo, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}], readings: {tiberian: yāḇôʾ}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הָעִיר,
+              lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
+      translations:
+        en: The king will come to the city.
+  - choose:
+      prompt:
+        en: What did the messenger say?
+      options:
+      - en: The king will come to the city
+      - en: The king has died
+      - en: The servant must go away
+      answer: 0
+  - line:
+      speaker: eved
+      forms:
+        hbo-Hebr/tiberian:
+          text: טוֹב מְאֹד׃
+          tokens: [{surface: טוֹב, lexemes: [{lexeme: tov, base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}, {surface: מְאֹד, lexeme: meod, readings: {tiberian: məʾōḏ}}]
+      translations:
+        en: Very good.

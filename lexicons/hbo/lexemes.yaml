@@ -375,6 +375,7 @@ lexemes:
   pos: NOUN
   gloss: {en: daughter}
   form: בַת
+  classes: [construct-same]  # REVIEW (closed-first track): its construct is its absolute (JM § 92)
   spelled: {hbo-Hebr/tiberian: [בַּת]}
   forms:
   - {feats: {Number: Sing}, form: בִתִּ, before: {startsIn: "י"}, status: pinned}
@@ -392,7 +393,7 @@ lexemes:
   - {feats: {Number: Sing}, form: בֵית, status: pinned, free: true}
   - {feats: {Number: Sing}, form: בַיְתָ, before: {startsIn: "ה"}, status: pinned}
   - {feats: {Number: Sing}, form: בֵיתֶ, before: {startsIn: "ך\u05B8"}, status: pinned}
-  - {feats: {Number: Sing}, form: בֵית, before: {startsIn: "ـ"}, status: pinned}  # REVIEW (closed-first track): בֵּיתִי, בֵּיתוֹ, בֵּיתֵנוּ (Van Pelt & Pratico, Charts)
+  - {feats: {Number: Sing}, form: בֵית, before: {startsIn: "ـ"}, status: pinned}  # REVIEW (closed-first track): בֵּיתוֹ
 - id: lexeme:be
   pos: ADP
   'on': {at: before}
@@ -428,7 +429,7 @@ lexemes:
   - {feats: {Number: Sing}, form: בִנְ, before: {startsIn: "ך\u05B8"}, status: pinned}
   - {feats: {Number: Sing}, form: בְנָ, before: {startsIn: "ה\u05BC"}, status: pinned}
   - {feats: {Number: Sing}, form: בְנ, before: {startsIn: "ـ"}, status: pinned}
-  - {feats: {Number: Plur}, form: בָנִים, status: pinned}  # REVIEW (closed-first track): Van Pelt & Pratico, Charts (2007)
+  - {feats: {Number: Plur}, form: בָנִים, status: pinned}  # REVIEW (closed-first track)
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [בְּנִ, בִּנְ, בְּנֵ, בְּנָ, בְנִ, בְנֵ, בְּנ]}}
 - id: lexeme:berakhah
@@ -705,6 +706,7 @@ lexemes:
   pos: NOUN
   gloss: {en: 'servant, slave'}
   form: עֶבֶד
+  classes: [construct-same]  # REVIEW (closed-first track): its construct is its absolute (JM § 92)
   spelled: {hbo-Hebr/tiberian: [עֶבֶד]}
   forms:
   - {feats: {Number: Plur}, form: עֲבָדִים, status: pinned}
@@ -1270,7 +1272,7 @@ lexemes:
   form: אִישׁ
   spelled: {hbo-Hebr/tiberian: [אִישׁ]}
   forms:
-  - {feats: {Number: Plur}, form: אֲנָשִׁים, status: pinned}  # REVIEW (closed-first track): Van Pelt & Pratico, Charts (2007)
+  - {feats: {Number: Plur}, form: אֲנָשִׁים, status: pinned}  # REVIEW (closed-first track)
 - id: lexeme:ishah
   pos: NOUN
   gloss: {en: woman; wife}
@@ -1333,6 +1335,7 @@ lexemes:
   pos: SCONJ
   gloss: {en: 'that; because, for'}
   form: כִי
+  readings: {tiberian: kî-}  # its word card's, the main track's most common (the closed-first track's כִּי would change it, and its clip)
   spelled: {hbo-Hebr/tiberian: [כִּי]}
 - id: lexeme:kibbed
   pos: VERB
@@ -1575,7 +1578,7 @@ lexemes:
   form: מֶלֶך
   spelled: {hbo-Hebr/tiberian: [מֶלֶךְ]}
   forms:
-  - {feats: {Number: Plur}, form: מְלָכִים, status: pinned}  # REVIEW (closed-first track): Van Pelt & Pratico, Charts (2007)
+  - {feats: {Number: Plur}, form: מְלָכִים, status: pinned}  # REVIEW (closed-first track)
 - id: lexeme:menuchah
   pos: NOUN
   gloss: {en: 'rest, resting place (מֵי מְנֻחוֹת: still waters)'}

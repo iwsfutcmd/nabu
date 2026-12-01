@@ -1,0 +1,338 @@
+# hbo's closed-first track (ADR 0162), vocabulary phase, unit 1: the family, over the closed words the track has taught.
+# The main track's words (the lexicon is shared); new sentences and a drafted story (the owner, 2026-12-01).
+# Written by the track's generator (reference library: nabu/notes/hbo/closed); drafted by an LLM, every sentence and
+# reading REVIEW: forms by the course's rules or pinned in the lexicon (not yet checked against a paradigm table),
+# readings the main track's where it writes the same word, else nabu.audio.pointing's (stress by rule).
+id: cv01
+title:
+  en: My family
+cefr: A1
+phase: vocabulary
+nodes:
+- id: hbo.cv01.father-mother
+  kind: lesson
+  introduces:
+  - lexeme:sadeh
+- id: hbo.cv01.brother-sister
+  kind: lesson
+  introduces:
+  - lexeme:ahot
+  - lexeme:tson
+- id: hbo.cv01.children
+  kind: lesson
+  introduces:
+  - lexeme:naar
+  - lexeme:bat
+- id: hbo.cv01.story
+  kind: story
+sentences:
+- id: s.cv01.1
+  node: hbo.cv01.father-mother
+  forms:
+    hbo-Hebr/tiberian:
+      text: זֶה אָבִי׃
+      tokens: [{surface: זֶה, lexeme: zeh, readings: {tiberian: zeh}}, {surface: אָבִי, lexemes: [{lexeme: av, surface: אָבִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾāḇî}}]
+      reverse: זה אבי
+  translations:
+    en: This is my father.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv01.2
+  node: hbo.cv01.father-mother
+  forms:
+    hbo-Hebr/tiberian:
+      text: אִמִּי אִשָּׁה טוֹבָה׃
+      tokens: [{surface: אִמִּי, lexemes: [{lexeme: em, surface: אִמִּ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾimmî}}, {surface: אִשָּׁה, lexemes: [{lexeme: ishah,
+              base: true}, {lexeme: sg}], readings: {tiberian: ʾiššâ}}, {surface: טוֹבָה, lexemes: [{lexeme: tov, base: true}, {lexeme: fs}], readings: {tiberian: ṭôḇâ}}]
+      reverse: אמי אשה טובה
+  translations:
+    en: My mother is a good woman.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv01.3
+  node: hbo.cv01.father-mother
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: אַיֵּה אָבִיךָ׃
+      tokens: [{surface: אַיֵּה, lexeme: ayyeh, readings: {tiberian: ʾayyēh}}, {surface: אָבִיךָ, lexemes: [{lexeme: av, surface: אָבִי, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {
+            tiberian: ʾāḇî́ḵā}}]
+      reverse: איה אביך
+  translations:
+    en: Where is your father?
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv01.4
+  node: hbo.cv01.father-mother
+  forms:
+    hbo-Hebr/tiberian:
+      text: אָבִינוּ בָּעִיר׃
+      tokens: [{surface: אָבִינוּ, lexemes: [{lexeme: av, surface: אָבִי, base: true}, {lexeme: sg}, {lexeme: sfx-1cp, surface: נוּ}], readings: {tiberian: ʾāḇî́nû}}, {surface: בָּעִיר, lexemes: [{lexeme: be,
+              surface: בָּ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: bāʿîr}}]
+      reverse: אבינו בעיר
+  translations:
+    en: Our father is in the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv01.5
+  node: hbo.cv01.father-mother
+  forms:
+    hbo-Hebr/tiberian:
+      text: אִמּוֹ הָלְכָה אֶל־הַשָּׂדֶה׃
+      tokens: [{surface: אִמּוֹ, lexemes: [{lexeme: em, surface: אִמּ, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: ʾimmô}}, {surface: הָלְכָה, lexemes: [{lexeme: halakh,
+              base: true}, {lexeme: qatal}, {lexeme: perf-3fs}], readings: {tiberian: hāləḵâ}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הַשָּׂדֶה, lexemes: [{lexeme: ha, surface: הַ},
+            {lexeme: sadeh, surface: שָּׂדֶה, base: true}, {lexeme: sg}], readings: {tiberian: haśśāḏeh}}]
+      reverse: אמו הלכה אל השדה
+  translations:
+    en: His mother went to the field.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv01.6
+  node: hbo.cv01.brother-sister
+  forms:
+    hbo-Hebr/tiberian:
+      text: אָחִי פֹּה׃
+      tokens: [{surface: אָחִי, lexemes: [{lexeme: ah, surface: אָחִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾāḥî}}, {surface: פֹּה, lexeme: po, readings: {tiberian: pōh}}]
+      reverse: אחי פה
+  translations:
+    en: My brother is here.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv01.7
+  node: hbo.cv01.brother-sister
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֲחֹתִי בַּשָּׂדֶה׃
+      tokens: [{surface: אֲחֹתִי, lexemes: [{lexeme: ahot, surface: אֲחֹתִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾăḥōṯî}}, {surface: בַּשָּׂדֶה, lexemes: [{lexeme: be,
+              surface: בַּ}, {lexeme: sadeh, surface: שָּׂדֶה, base: true}, {lexeme: sg}], readings: {tiberian: baśśāḏeh}}]
+      reverse: אחתי בשדה
+  translations:
+    en: My sister is in the field.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv01.8
+  node: hbo.cv01.brother-sister
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: הֲיֵשׁ לְךָ אָחוֹת׃
+      tokens: [{surface: הֲיֵשׁ, lexemes: [{lexeme: ha.q, surface: הֲ}, {lexeme: yesh, surface: יֵשׁ, base: true}], readings: {tiberian: hăyēš}}, {surface: לְךָ, lexemes: [{lexeme: le, surface: לְ, base: true},
+            {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ləḵā}}, {surface: אָחוֹת, lexemes: [{lexeme: ahot, base: true}, {lexeme: sg}], readings: {tiberian: ʾāḥôṯ}}]
+      reverse: היש לך אחות
+  translations:
+    en: |-
+      Do you have a sister?
+      Have you a sister?
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv01.9
+  node: hbo.cv01.brother-sister
+  forms:
+    hbo-Hebr/tiberian:
+      text: אָחִיו הָלַךְ אֶל־הָעִיר׃
+      tokens: [{surface: אָחִיו, lexemes: [{lexeme: ah, surface: אָחִי, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: ו}], readings: {tiberian: ʾāḥîw}}, {surface: הָלַךְ, lexemes: [{lexeme: halakh,
+              base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: hālaḵ}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הָעִיר, lexemes: [{lexeme: ha, surface: הָ},
+            {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
+      reverse: אחיו הלך אל העיר
+  translations:
+    en: His brother went to the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv01.10
+  node: hbo.cv01.brother-sister
+  forms:
+    hbo-Hebr/tiberian:
+      text: אָחִי שֹׁמֵר אֶת־הַצֹּאן׃
+      tokens: [{surface: אָחִי, lexemes: [{lexeme: ah, surface: אָחִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾāḥî}}, {surface: שֹׁמֵר, lexemes: [{lexeme: shamar,
+              base: true}, {lexeme: ptc}, {lexeme: ms}], readings: {tiberian: šōmēr}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הַצֹּאן, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: tson,
+              surface: צֹּאן, base: true}, {lexeme: sg}], readings: {tiberian: haṣṣōʾn}}]
+      reverse: אחי שמר את הצאן
+  translations:
+    en: |-
+      My brother is keeping the flock.
+      My brother keeps the sheep.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv01.11
+  node: hbo.cv01.brother-sister
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֵין לִי אָח׃
+      tokens: [{surface: אֵין, lexeme: eyn, readings: {tiberian: ʾên}}, {surface: לִי, lexemes: [{lexeme: le, surface: לִ, base: true}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: lî}}, {surface: אָח,
+          lexemes: [{lexeme: ah, base: true}, {lexeme: sg}], readings: {tiberian: ʾāḥ}}]
+      reverse: אין לי אח
+  translations:
+    en: |-
+      I have no brother.
+      I don't have a brother.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv01.12
+  node: hbo.cv01.children
+  forms:
+    hbo-Hebr/tiberian:
+      text: בְּנִי נַעַר טוֹב׃
+      tokens: [{surface: בְּנִי, lexemes: [{lexeme: ben, surface: בְּנִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: bənî}}, {surface: נַעַר, lexemes: [{lexeme: naar,
+              base: true}, {lexeme: sg}], readings: {tiberian: náʿar}}, {surface: טוֹב, lexemes: [{lexeme: tov, base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}]
+      reverse: בני נער טוב
+  translations:
+    en: My son is a good boy.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv01.13
+  node: hbo.cv01.children
+  forms:
+    hbo-Hebr/tiberian:
+      text: בִּתִּי פֹּה׃
+      tokens: [{surface: בִּתִּי, lexemes: [{lexeme: bat, surface: בִּתִּ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: bittî}}, {surface: פֹּה, lexeme: po, readings: {
+            tiberian: pōh}}]
+      reverse: בתי פה
+  translations:
+    en: My daughter is here.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv01.14
+  node: hbo.cv01.children
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַיֶּלֶד יֹשֵׁב עִם־אִמּוֹ׃
+      tokens: [{surface: הַיֶּלֶד, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: yeled, surface: יֶּלֶד, base: true}, {lexeme: sg}], readings: {tiberian: hayyéleḏ}}, {surface: יֹשֵׁב, lexemes: [{lexeme: yashav,
+              base: true}, {lexeme: ptc}, {lexeme: ms}], readings: {tiberian: yōšēḇ}}, {surface: עִם, lexeme: im.with, readings: {tiberian: ʿim-}}, {surface: אִמּוֹ, lexemes: [{lexeme: em, surface: אִמּ,
+              base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: ʾimmô}}]
+      reverse: הילד ישב עם אמו
+  translations:
+    en: |-
+      The child is sitting with his mother.
+      The boy sits with his mother.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv01.15
+  node: hbo.cv01.children
+  forms:
+    hbo-Hebr/tiberian:
+      text: שְׁלֹשָׁה בָּנִים לוֹ׃
+      tokens: [{surface: שְׁלֹשָׁה, lexeme: shloshah, readings: {tiberian: šəlōšâ}}, {surface: בָּנִים, lexemes: [{lexeme: ben, base: true}, {lexeme: pl}], readings: {tiberian: bānîm}}, {surface: לוֹ, lexemes: [
+            {lexeme: le, surface: ל, base: true}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: lô}}]
+      reverse: שלשה בנים לו
+  translations:
+    en: |-
+      He has three sons.
+      He has three children.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv01.16
+  node: hbo.cv01.children
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַנַּעַר שָׁמַע אֶת־קוֹל אָבִיו׃
+      tokens: [{surface: הַנַּעַר, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: naar, surface: נַּעַר, base: true}, {lexeme: sg}], readings: {tiberian: hannáʿar}}, {surface: שָׁמַע, lexemes: [{lexeme: shama,
+              base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: šāmaʿ}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: קוֹל, lexemes: [{lexeme: qol, base: true},
+            {lexeme: sg}, {lexeme: cons}], readings: {tiberian: qôl}}, {surface: אָבִיו, lexemes: [{lexeme: av, surface: אָבִי, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: ו}], readings: {tiberian: ʾāḇîw}}]
+      reverse: הנער שמע את קול אביו
+  translations:
+    en: |-
+      The boy heard his father's voice.
+      The boy listened to his father's voice.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+stories:
+- id: hbo.story.cv01
+  node: hbo.cv01.story
+  title:
+    en: Where is your brother?
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+  characters:
+  - id: yosef
+    speaker: m
+    name:
+      hbo-Hebr/tiberian: יוֹסֵף
+  - id: yaaqov
+    speaker: m
+    name:
+      hbo-Hebr/tiberian: יַעֲקֹב
+  steps:
+  - line:
+      speaker: yaaqov
+      forms:
+        hbo-Hebr/tiberian:
+          text: יוֹסֵף בְּנִי אַיֵּה אָחִיךָ׃
+          tokens: [{surface: יוֹסֵף, lexeme: yosef, readings: {tiberian: yôsēp̄}}, {surface: בְּנִי, lexemes: [{lexeme: ben, surface: בְּנִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {
+                tiberian: bənî}}, {surface: אַיֵּה, lexeme: ayyeh, readings: {tiberian: ʾayyēh}}, {surface: אָחִיךָ, lexemes: [{lexeme: ah, surface: אָחִי, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}],
+              readings: {tiberian: ʾāḥî́ḵā}}]
+      translations:
+        en: Joseph, my son, where is your brother?
+  - line:
+      speaker: yosef
+      forms:
+        hbo-Hebr/tiberian:
+          text: אָחִי בַּשָּׂדֶה עִם־הַצֹּאן׃
+          tokens: [{surface: אָחִי, lexemes: [{lexeme: ah, surface: אָחִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾāḥî}}, {surface: בַּשָּׂדֶה, lexemes: [{lexeme: be,
+                  surface: בַּ}, {lexeme: sadeh, surface: שָּׂדֶה, base: true}, {lexeme: sg}], readings: {tiberian: baśśāḏeh}}, {surface: עִם, lexeme: im.with, readings: {tiberian: ʿim-}}, {surface: הַצֹּאן,
+              lexemes: [{lexeme: ha, surface: הַ}, {lexeme: tson, surface: צֹּאן, base: true}, {lexeme: sg}], readings: {tiberian: haṣṣōʾn}}]
+      translations:
+        en: My brother is in the field with the flock.
+  - choose:
+      prompt:
+        en: Where is Joseph's brother?
+      options:
+      - en: In the field
+      - en: In the house
+      - en: In the city
+      answer: 0
+  - line:
+      speaker: yaaqov
+      forms:
+        hbo-Hebr/tiberian:
+          text: לֶךְ־נָא וּרְאֵה׃
+          tokens: [{surface: לֶךְ, lexemes: [{lexeme: halakh, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: leḵ-}}, {surface: נָא, lexeme: na, readings: {tiberian: nāʾ}}, {surface: וּרְאֵה,
+              lexemes: [{lexeme: we, surface: וּ}, {lexeme: raah, surface: רְאֵה, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: ûrəʾēh}}]
+      translations:
+        en: Please go and see.
+  - line:
+      speaker: yosef
+      forms:
+        hbo-Hebr/tiberian:
+          text: הִנֵּנִי אֵלֵךְ׃
+          tokens: [{surface: הִנֵּנִי, lexemes: [{lexeme: hinneh, surface: הִנֵּ, base: true}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: hinnḗnî}}, {surface: אֵלֵךְ, lexemes: [{lexeme: impf-1cs},
+                {lexeme: halakh, base: true}, {lexeme: yiqtol}], readings: {tiberian: ʾēlēḵ}}]
+      translations:
+        en: Here I am; I will go.
+  - line:
+      speaker: yaaqov
+      forms:
+        hbo-Hebr/tiberian:
+          text: לֶךְ בְּשָׁלוֹם׃
+          tokens: [{surface: לֶךְ, lexemes: [{lexeme: halakh, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: leḵ}}, {surface: בְּשָׁלוֹם, lexemes: [{lexeme: be, surface: בְּ}, {lexeme: shalom,
+                  surface: שָׁלוֹם, base: true}, {lexeme: sg}], readings: {tiberian: bəšālôm}}]
+      translations:
+        en: Go in peace.
+  - choose:
+      prompt:
+        en: What does Jacob ask Joseph to do?
+      options:
+      - en: Go and see his brother
+      - en: Stay at home
+      - en: Bring the flock
+      answer: 0

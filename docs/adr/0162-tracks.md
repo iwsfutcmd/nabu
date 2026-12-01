@@ -175,3 +175,6 @@ is known on both.
 - uz is the fourth (2026-11-30: eleven closed units, eight of vocabulary with drafted stories; docs/rules/uz-closed.md).
   Its infinitive is a lexeme (-moq) that brings the verb's citation cell, so a token of a verb and -moq is the lemma:
   `lexeme.inflected-form` passes over a token whose other lexemes bring exactly its base's citation cell.
+- hbo is the fifth (2026-12-01: eleven closed units, eight of vocabulary with drafted stories; docs/rules/hbo-closed.md).
+  The owner allowed drafted sentences for it, not Bible passages, and readings from a paradigm table where the Codex
+  has no such form.

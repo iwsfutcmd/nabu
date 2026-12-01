@@ -1,0 +1,339 @@
+# hbo's closed-first track (ADR 0162), vocabulary phase, unit 7: going out and coming back, up and down, the road and
+# the city. The main track's words; new sentences and a drafted story.
+# Written by the track's generator (reference library: nabu/notes/hbo/closed); drafted by an LLM, every sentence and
+# reading REVIEW: forms by the course's rules or pinned in the lexicon (not yet checked against a paradigm table),
+# readings the main track's where it writes the same word, else nabu.audio.pointing's (stress by rule).
+id: cv07
+title:
+  en: On the road
+cefr: A1
+phase: vocabulary
+nodes:
+- id: hbo.cv07.out-in
+  kind: lesson
+  introduces:
+  - lexeme:shuv
+- id: hbo.cv07.up-down
+  kind: lesson
+  introduces:
+  - lexeme:qum
+- id: hbo.cv07.road
+  kind: lesson
+  introduces:
+  - lexeme:ruts
+- id: hbo.cv07.story
+  kind: story
+sentences:
+- id: s.cv07.1
+  node: hbo.cv07.out-in
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִישׁ יָצָא מֵהָעִיר׃
+      tokens: [{surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: יָצָא, lexemes: [{lexeme: yatsa,
+              base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: yāṣāʾ}}, {surface: מֵהָעִיר, lexemes: [{lexeme: min, surface: מֵ}, {lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר,
+              base: true}, {lexeme: sg}], readings: {tiberian: mēhāʿîr}}]
+      reverse: האיש יצא מהעיר
+  translations:
+    en: |-
+      The man went out of the city.
+      The man left the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv07.2
+  node: hbo.cv07.out-in
+  forms:
+    hbo-Hebr/tiberian:
+      text: יָצָאתִי אֶל־הַשָּׂדֶה׃
+      tokens: [{surface: יָצָאתִי, lexemes: [{lexeme: yatsa, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: yāṣā́ʾṯî}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {
+          surface: הַשָּׂדֶה, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: sadeh, surface: שָּׂדֶה, base: true}, {lexeme: sg}], readings: {tiberian: haśśāḏeh}}]
+      reverse: יצאתי אל השדה
+  translations:
+    en: I went out to the field.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv07.3
+  node: hbo.cv07.out-in
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיֵּצֵא הַנַּעַר אֶל־הַדֶּרֶךְ׃
+      tokens: [{surface: וַיֵּצֵא, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: yatsa, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyēṣēʾ}}, {surface: הַנַּעַר, lexemes: [{lexeme: ha,
+              surface: הַ}, {lexeme: naar, surface: נַּעַר, base: true}, {lexeme: sg}], readings: {tiberian: hannáʿar}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הַדֶּרֶךְ, lexemes: [
+            {lexeme: ha, surface: הַ}, {lexeme: derekh, surface: דֶּרֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: haddéreḵ}}]
+      reverse: ויצא הנער אל הדרך
+  translations:
+    en: |-
+      The boy went out to the road.
+      And the boy went out onto the road.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv07.4
+  node: hbo.cv07.out-in
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: שׁוּב אֶל־בֵּית אָבִיךָ׃
+      tokens: [{surface: שׁוּב, lexemes: [{lexeme: shuv, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: šûḇ}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: בֵּית,
+          lexemes: [{lexeme: bayit, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: bêṯ}}, {surface: אָבִיךָ, lexemes: [{lexeme: av, surface: אָבִי, base: true}, {lexeme: sg}, {lexeme: sfx-2ms,
+              surface: ךָ}], readings: {tiberian: ʾāḇî́ḵā}}]
+      reverse: שוב אל בית אביך
+  translations:
+    en: |-
+      Go back to your father's house!
+      Return to your father's house!
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv07.5
+  node: hbo.cv07.out-in
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיָּשָׁב אֶל־הָעִיר׃
+      tokens: [{surface: וַיָּשָׁב, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: shuv, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyāšāḇ}}, {surface: אֶל, lexeme: el, readings: {
+            tiberian: ʾel-}}, {surface: הָעִיר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
+      reverse: וישב אל העיר
+  translations:
+    en: |-
+      He went back to the city.
+      And he returned to the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv07.6
+  node: hbo.cv07.up-down
+  forms:
+    hbo-Hebr/tiberian:
+      text: עָלִינוּ אֶל־הָהָר׃
+      tokens: [{surface: עָלִינוּ, lexemes: [{lexeme: alah, base: true}, {lexeme: qatal}, {lexeme: perf-1cp}], readings: {tiberian: ʿālî́nû}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הָהָר,
+          lexemes: [{lexeme: ha, surface: הָ}, {lexeme: har, surface: הָר, base: true}, {lexeme: sg}], readings: {tiberian: hāhār}}]
+      reverse: עלינו אל ההר
+  translations:
+    en: |-
+      We went up to the mountain.
+      We went up the mountain.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv07.7
+  node: hbo.cv07.up-down
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיַּעַל הָאִישׁ הָהָרָה׃
+      tokens: [{surface: וַיַּעַל, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: alah, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyáʿal}}, {surface: הָאִישׁ, lexemes: [{lexeme: ha,
+              surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: הָהָרָה, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: har, surface: הָרָה,
+              base: true}, {lexeme: sg}, {lexeme: dir}], readings: {tiberian: hāhā́râ}}]
+      reverse: ויעל האיש ההרה
+  translations:
+    en: |-
+      The man went up the mountain.
+      And the man went up to the mountain.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv07.8
+  node: hbo.cv07.up-down
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיֵּרֶד אֶל־הַיָּם׃
+      tokens: [{surface: וַיֵּרֶד, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: yarad, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyḗreḏ}}, {surface: אֶל, lexeme: el, readings: {
+            tiberian: ʾel-}}, {surface: הַיָּם, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: yam, surface: יָּם, base: true}, {lexeme: sg}], readings: {tiberian: hayyām}}]
+      reverse: וירד אל הים
+  translations:
+    en: |-
+      He went down to the sea.
+      And he went down to the sea.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv07.9
+  node: hbo.cv07.up-down
+  forms:
+    hbo-Hebr/tiberian:
+      text: יָרְדוּ מֵהָהָר׃
+      tokens: [{surface: יָרְדוּ, lexemes: [{lexeme: yarad, base: true}, {lexeme: qatal}, {lexeme: perf-3cp}], readings: {tiberian: yārəḏû}}, {surface: מֵהָהָר, lexemes: [{lexeme: min, surface: מֵ}, {lexeme: ha,
+              surface: הָ}, {lexeme: har, surface: הָר, base: true}, {lexeme: sg}], readings: {tiberian: mēhāhār}}]
+      reverse: ירדו מההר
+  translations:
+    en: |-
+      They came down from the mountain.
+      They went down from the mountain.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv07.10
+  node: hbo.cv07.up-down
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: קוּם לֶךְ׃
+      tokens: [{surface: קוּם, lexemes: [{lexeme: qum, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: qûm}}, {surface: לֶךְ, lexemes: [{lexeme: halakh, base: true}, {lexeme: impv},
+            {lexeme: ms.verb}], readings: {tiberian: leḵ}}]
+      reverse: קום לך
+  translations:
+    en: |-
+      Get up, go!
+      Arise, go!
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv07.11
+  node: hbo.cv07.road
+  forms:
+    hbo-Hebr/tiberian:
+      text: זֶה הַדֶּרֶךְ׃
+      tokens: [{surface: זֶה, lexeme: zeh, readings: {tiberian: zeh}}, {surface: הַדֶּרֶךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: derekh, surface: דֶּרֶךְ, base: true}, {lexeme: sg}], readings: {
+            tiberian: haddéreḵ}}]
+      reverse: זה הדרך
+  translations:
+    en: |-
+      This is the way.
+      This is the road.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv07.12
+  node: hbo.cv07.road
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיָּקָם וַיֵּלֶךְ׃
+      tokens: [{surface: וַיָּקָם, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: qum, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyā́qom}}, {surface: וַיֵּלֶךְ, lexemes: [{lexeme: wayyiqtol},
+            {lexeme: impf-3}, {lexeme: halakh, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyḗleḵ}}]
+      reverse: ויקם וילך
+  translations:
+    en: |-
+      He got up and went.
+      And he arose and went.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv07.13
+  node: hbo.cv07.road
+  forms:
+    hbo-Hebr/tiberian:
+      text: רָץ אֶל־הָעִיר׃
+      tokens: [{surface: רָץ, lexemes: [{lexeme: ruts, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: rāṣ}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הָעִיר,
+          lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
+      reverse: רץ אל העיר
+  translations:
+    en: He ran to the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv07.14
+  node: hbo.cv07.road
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִישׁ הֹלֵךְ בַּדֶּרֶךְ׃
+      tokens: [{surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: הֹלֵךְ, lexemes: [{lexeme: halakh,
+              base: true}, {lexeme: ptc}, {lexeme: ms}], readings: {tiberian: hōlēḵ}}, {surface: בַּדֶּרֶךְ, lexemes: [{lexeme: be, surface: בַּ}, {lexeme: derekh, surface: דֶּרֶךְ, base: true}, {lexeme: sg}],
+          readings: {tiberian: baddéreḵ}}]
+      reverse: האיש הלך בדרך
+  translations:
+    en: |-
+      The man is walking on the road.
+      The man is going along the way.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv07.15
+  node: hbo.cv07.road
+  forms:
+    hbo-Hebr/tiberian:
+      text: בָּאנוּ מֵהָעִיר׃
+      tokens: [{surface: בָּאנוּ, lexemes: [{lexeme: bo, base: true}, {lexeme: qatal}, {lexeme: perf-1cp}], readings: {tiberian: bā́ʾnû}}, {surface: מֵהָעִיר, lexemes: [{lexeme: min, surface: מֵ}, {lexeme: ha,
+              surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: mēhāʿîr}}]
+      reverse: באנו מהעיר
+  translations:
+    en: |-
+      We have come from the city.
+      We came from the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+stories:
+- id: hbo.story.cv07
+  node: hbo.cv07.story
+  title:
+    en: Back home
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+  characters:
+  - id: naar
+    speaker: m
+    name:
+      hbo-Hebr/tiberian: הַנַּעַר
+  - id: em
+    speaker: f
+    name:
+      hbo-Hebr/tiberian: הָאֵם
+  steps:
+  - line:
+      speaker: em
+      forms:
+        hbo-Hebr/tiberian:
+          text: בְּנִי אֵיפֹה הָלַכְתָּ׃
+          tokens: [{surface: בְּנִי, lexemes: [{lexeme: ben, surface: בְּנִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: bənî}}, {surface: אֵיפֹה, lexeme: eifoh, readings: {
+                tiberian: ʾêp̄ōh}}, {surface: הָלַכְתָּ, lexemes: [{lexeme: halakh, base: true}, {lexeme: qatal}, {lexeme: perf-2ms}], readings: {tiberian: hāláḵtā}}]
+      translations:
+        en: My son, where did you go?
+  - line:
+      speaker: naar
+      forms:
+        hbo-Hebr/tiberian:
+          text: יָצָאתִי מֵהָעִיר וְהָלַכְתִּי אֶל־הָהָר׃
+          tokens: [{surface: יָצָאתִי, lexemes: [{lexeme: yatsa, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: yāṣā́ʾṯî}}, {surface: מֵהָעִיר, lexemes: [{lexeme: min, surface: מֵ},
+                {lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: mēhāʿîr}}, {surface: וְהָלַכְתִּי, lexemes: [{lexeme: we, surface: וְ}, {lexeme: halakh,
+                  surface: הָלַכְתִּי, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: wəhāláḵtî}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הָהָר, lexemes: [
+                {lexeme: ha, surface: הָ}, {lexeme: har, surface: הָר, base: true}, {lexeme: sg}], readings: {tiberian: hāhār}}]
+      translations:
+        en: I went out of the city and went to the mountain.
+  - choose:
+      prompt:
+        en: Where did the boy go?
+      options:
+      - en: To the mountain
+      - en: To the sea
+      - en: To the well
+      answer: 0
+  - line:
+      speaker: em
+      forms:
+        hbo-Hebr/tiberian:
+          text: לָמָּה׃
+          tokens: [{surface: לָמָּה, lexeme: lammah, readings: {tiberian: lā́mmâ}}]
+      translations:
+        en: Why?
+  - line:
+      speaker: naar
+      forms:
+        hbo-Hebr/tiberian:
+          text: לִרְאוֹת אֶת־הַיָּם מֵהָהָר׃
+          tokens: [{surface: לִרְאוֹת, lexemes: [{lexeme: le, surface: לִ}, {lexeme: raah, surface: רְאוֹת, base: true}, {lexeme: inf}], readings: {tiberian: lirʾôṯ}}, {surface: אֶת, lexeme: et, readings: {
+                tiberian: ʾeṯ-}}, {surface: הַיָּם, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: yam, surface: יָּם, base: true}, {lexeme: sg}], readings: {tiberian: hayyām}}, {surface: מֵהָהָר, lexemes: [
+                {lexeme: min, surface: מֵ}, {lexeme: ha, surface: הָ}, {lexeme: har, surface: הָר, base: true}, {lexeme: sg}], readings: {tiberian: mēhāhār}}]
+      translations:
+        en: To see the sea from the mountain.
+  - line:
+      speaker: em
+      forms:
+        hbo-Hebr/tiberian:
+          text: עַתָּה שׁוּב אֶל־הַבַּיִת׃
+          tokens: [{surface: עַתָּה, lexeme: attah, readings: {tiberian: ʿattâ}}, {surface: שׁוּב, lexemes: [{lexeme: shuv, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: šûḇ}}, {
+              surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הַבַּיִת, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: bayit, surface: בַּיִת, base: true}, {lexeme: sg}], readings: {tiberian: habbáyiṯ}}]
+      translations:
+        en: Now come back to the house.
+  - choose:
+      prompt:
+        en: What does the mother tell him?
+      options:
+      - en: Come back to the house
+      - en: Go to the sea
+      - en: Stay on the mountain
+      answer: 0

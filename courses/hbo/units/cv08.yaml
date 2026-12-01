@@ -1,0 +1,332 @@
+# hbo's closed-first track (ADR 0162), vocabulary phase, unit 8: God, his name and his people; love, fear and blessing.
+# The main track's words; new sentences and a drafted story.
+# Written by the track's generator (reference library: nabu/notes/hbo/closed); drafted by an LLM, every sentence and
+# reading REVIEW: forms by the course's rules or pinned in the lexicon (not yet checked against a paradigm table),
+# readings the main track's where it writes the same word, else nabu.audio.pointing's (stress by rule).
+id: cv08
+title:
+  en: Blessed is the LORD
+cefr: A1
+phase: vocabulary
+nodes:
+- id: hbo.cv08.god
+  kind: lesson
+  introduces: []
+- id: hbo.cv08.love-fear
+  kind: lesson
+  introduces:
+  - lexeme:ahav
+- id: hbo.cv08.bless
+  kind: lesson
+  introduces:
+  - lexeme:berakhah
+  - lexeme:yisrael
+- id: hbo.cv08.story
+  kind: story
+sentences:
+- id: s.cv08.1
+  node: hbo.cv08.god
+  forms:
+    hbo-Hebr/tiberian:
+      text: יְהוָה הוּא הָאֱלֹהִים׃
+      tokens: [{surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: הוּא, lexeme: hu, readings: {tiberian: hûʾ}}, {surface: הָאֱלֹהִים, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: elohim,
+              surface: אֱלֹהִים, base: true}, {lexeme: sg}], readings: {tiberian: hāʾĕlōhîm}}]
+      reverse: יהוה הוא האלהים
+  translations:
+    en: |-
+      The LORD is God.
+      The LORD, he is God.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv08.2
+  node: hbo.cv08.god
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֱלֹהִים בַּשָּׁמַיִם׃
+      tokens: [{surface: אֱלֹהִים, lexemes: [{lexeme: elohim, base: true}, {lexeme: sg}], readings: {tiberian: ʾĕlōhîm}}, {surface: בַּשָּׁמַיִם, lexemes: [{lexeme: be, surface: בַּ}, {lexeme: shamayim,
+              surface: שָּׁמַיִם, base: true}, {lexeme: pl}], readings: {tiberian: baššāmáyim}}]
+      reverse: אלהים בשמים
+  translations:
+    en: |-
+      God is in heaven.
+      God is in the heavens.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv08.3
+  node: hbo.cv08.god
+  forms:
+    hbo-Hebr/tiberian:
+      text: שֵׁם יְהוָה גָּדוֹל׃
+      tokens: [{surface: שֵׁם, lexemes: [{lexeme: shem, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: šēm}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: גָּדוֹל,
+          lexemes: [{lexeme: gadol, base: true}, {lexeme: ms}], readings: {tiberian: gāḏôl}}]
+      reverse: שם יהוה גדול
+  translations:
+    en: The name of the LORD is great.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv08.4
+  node: hbo.cv08.god
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֵין אֱלֹהִים כָּמוֹךָ׃
+      tokens: [{surface: אֵין, lexeme: eyn, readings: {tiberian: ʾên}}, {surface: אֱלֹהִים, lexemes: [{lexeme: elohim, base: true}, {lexeme: sg}], readings: {tiberian: ʾĕlōhîm}}, {surface: כָּמוֹךָ, lexemes: [
+            {lexeme: kemo, surface: כָּמוֹ, base: true}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: kāmốḵā}}]
+      reverse: אין אלהים כמוך
+  translations:
+    en: There is no god like you.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv08.5
+  node: hbo.cv08.god
+  forms:
+    hbo-Hebr/tiberian:
+      text: קוֹל יְהוָה עַל־הַמָּיִם׃
+      tokens: [{surface: קוֹל, lexemes: [{lexeme: qol, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: qôl}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: עַל,
+          lexeme: al, readings: {tiberian: ʿal-}}, {surface: הַמָּיִם, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: mayim, surface: מָּיִם, base: true}, {lexeme: pl}], readings: {tiberian: hammā́yim}}]
+      reverse: קול יהוה על המים
+  translations:
+    en: The voice of the LORD is over the waters.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv08.6
+  node: hbo.cv08.love-fear
+  forms:
+    hbo-Hebr/tiberian:
+      text: אָהַבְתִּי אֶת־הָאִשָּׁה׃
+      tokens: [{surface: אָהַבְתִּי, lexemes: [{lexeme: ahav, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: ʾāháḇtî}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {
+          surface: הָאִשָּׁה, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ishah, surface: אִשָּׁה, base: true}, {lexeme: sg}], readings: {tiberian: hāʾiššâ}}]
+      reverse: אהבתי את האשה
+  translations:
+    en: |-
+      I love the woman.
+      I loved the woman.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv08.7
+  node: hbo.cv08.love-fear
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִישׁ אָהַב אֶת־בְּנוֹ׃
+      tokens: [{surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: אָהַב, lexemes: [{lexeme: ahav, base: true},
+            {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: ʾāhaḇ}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: בְּנוֹ, lexemes: [{lexeme: ben, surface: בְּנ, base: true},
+            {lexeme: sg}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: bənô}}]
+      reverse: האיש אהב את בנו
+  translations:
+    en: |-
+      The man loved his son.
+      The man loves his son.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv08.8
+  node: hbo.cv08.love-fear
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָעָם יָרֵא׃
+      tokens: [{surface: הָעָם, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: am, surface: עָם, base: true}, {lexeme: sg}], readings: {tiberian: hāʿām}}, {surface: יָרֵא, lexemes: [{lexeme: yare, base: true},
+            {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: yārēʾ}}]
+      reverse: העם ירא
+  translations:
+    en: |-
+      The people were afraid.
+      The people feared.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv08.9
+  node: hbo.cv08.love-fear
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: אַל־תִּירָא כִּי אֲנִי עִמְּךָ׃
+      tokens: [{surface: אַל, lexeme: al.neg, readings: {tiberian: ʾal-}}, {surface: תִּירָא, lexemes: [{lexeme: yare, base: true}, {lexeme: jus}], readings: {tiberian: tîrāʾ}}, {surface: כִּי, lexeme: ki,
+          readings: {tiberian: kî}}, {surface: אֲנִי, lexeme: ani, readings: {tiberian: ʾănî}}, {surface: עִמְּךָ, lexemes: [{lexeme: im.with, surface: עִמְּ, base: true}, {lexeme: sfx-2ms, surface: ךָ}],
+          readings: {tiberian: ʿimməḵā}}]
+      reverse: אל תירא כי אני עמך
+  translations:
+    en: Do not be afraid, for I am with you.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv08.10
+  node: hbo.cv08.love-fear
+  forms:
+    hbo-Hebr/tiberian:
+      text: יָרֵאתִי אֶת־יְהוָה׃
+      tokens: [{surface: יָרֵאתִי, lexemes: [{lexeme: yare, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: yārḗʾṯî}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: יְהוָה,
+          lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}]
+      reverse: יראתי את יהוה
+  translations:
+    en: |-
+      I fear the LORD.
+      I feared the LORD.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv08.11
+  node: hbo.cv08.bless
+  forms:
+    hbo-Hebr/tiberian:
+      text: בָּרוּךְ הָאִישׁ אֲשֶׁר בָּא׃
+      tokens: [{surface: בָּרוּךְ, lexemes: [{lexeme: barukh, base: true}, {lexeme: ptc}, {lexeme: ms}, {lexeme: pass}], readings: {tiberian: bārûḵ}}, {surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ},
+            {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: אֲשֶׁר, lexeme: asher, readings: {tiberian: ʾăšer}}, {surface: בָּא, lexemes: [{lexeme: bo,
+              base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: bāʾ}}]
+      reverse: ברוך האיש אשר בא
+  translations:
+    en: Blessed is the man who came.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv08.12
+  node: hbo.cv08.bless
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: בְּרָכָה לְךָ׃
+      tokens: [{surface: בְּרָכָה, lexemes: [{lexeme: berakhah, base: true}, {lexeme: sg}], readings: {tiberian: bərāḵâ}}, {surface: לְךָ, lexemes: [{lexeme: le, surface: לְ, base: true}, {lexeme: sfx-2ms,
+              surface: ךָ}], readings: {tiberian: ləḵā}}]
+      reverse: ברכה לך
+  translations:
+    en: |-
+      A blessing to you.
+      A blessing on you.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv08.13
+  node: hbo.cv08.bless
+  forms:
+    hbo-Hebr/tiberian:
+      text: שָׁלוֹם עַל־יִשְׂרָאֵל׃
+      tokens: [{surface: שָׁלוֹם, lexemes: [{lexeme: shalom, base: true}, {lexeme: sg}], readings: {tiberian: šālôm}}, {surface: עַל, lexeme: al, readings: {tiberian: ʿal-}}, {surface: יִשְׂרָאֵל, lexeme: yisrael,
+          readings: {tiberian: yiśrāʾēl}}]
+      reverse: שלום על ישראל
+  translations:
+    en: |-
+      Peace upon Israel.
+      Peace be on Israel.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv08.14
+  node: hbo.cv08.bless
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָעָם קָרָא בְּשֵׁם יְהוָה׃
+      tokens: [{surface: הָעָם, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: am, surface: עָם, base: true}, {lexeme: sg}], readings: {tiberian: hāʿām}}, {surface: קָרָא, lexemes: [{lexeme: qara, base: true},
+            {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: qārāʾ}}, {surface: בְּשֵׁם, lexemes: [{lexeme: be, surface: בְּ}, {lexeme: shem, surface: שֵׁם, base: true}, {lexeme: sg}, {lexeme: cons}],
+          readings: {tiberian: bəšēm}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}]
+      reverse: העם קרא בשם יהוה
+  translations:
+    en: The people called on the name of the LORD.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv08.15
+  node: hbo.cv08.bless
+  forms:
+    hbo-Hebr/tiberian:
+      text: יְהוָה יִשְׁמֹר אֶת־הָעָם׃
+      tokens: [{surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: יִשְׁמֹר, lexemes: [{lexeme: impf-3}, {lexeme: shamar, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}], readings: {
+            tiberian: yišmōr}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הָעָם, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: am, surface: עָם, base: true}, {lexeme: sg}], readings: {
+            tiberian: hāʿām}}]
+      reverse: יהוה ישמר את העם
+  translations:
+    en: |-
+      The LORD will keep the people.
+      The LORD will guard the people.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+stories:
+- id: hbo.story.cv08
+  node: hbo.cv08.story
+  title:
+    en: A blessing
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+  characters:
+  - id: av
+    speaker: m
+    name:
+      hbo-Hebr/tiberian: הָאָב
+  - id: ben
+    speaker: m
+    name:
+      hbo-Hebr/tiberian: הַבֵּן
+  steps:
+  - line:
+      speaker: ben
+      forms:
+        hbo-Hebr/tiberian:
+          text: אָבִי אֵלֵךְ אֶל־הָעִיר׃
+          tokens: [{surface: אָבִי, lexemes: [{lexeme: av, surface: אָבִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾāḇî}}, {surface: אֵלֵךְ, lexemes: [{lexeme: impf-1cs},
+                {lexeme: halakh, base: true}, {lexeme: yiqtol}], readings: {tiberian: ʾēlēḵ}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הָעִיר, lexemes: [{lexeme: ha, surface: הָ},
+                {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
+      translations:
+        en: My father, I will go to the city.
+  - line:
+      speaker: av
+      forms:
+        hbo-Hebr/tiberian:
+          text: לֶךְ בְּשָׁלוֹם בְּנִי׃
+          tokens: [{surface: לֶךְ, lexemes: [{lexeme: halakh, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: leḵ}}, {surface: בְּשָׁלוֹם, lexemes: [{lexeme: be, surface: בְּ}, {lexeme: shalom,
+                  surface: שָׁלוֹם, base: true}, {lexeme: sg}], readings: {tiberian: bəšālôm}}, {surface: בְּנִי, lexemes: [{lexeme: ben, surface: בְּנִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}],
+              readings: {tiberian: bənî}}]
+      translations:
+        en: Go in peace, my son.
+  - line:
+      speaker: av
+      forms:
+        hbo-Hebr/tiberian:
+          text: יְהוָה עִמְּךָ׃
+          tokens: [{surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: עִמְּךָ, lexemes: [{lexeme: im.with, surface: עִמְּ, base: true}, {lexeme: sfx-2ms, surface: ךָ}], readings: {
+                tiberian: ʿimməḵā}}]
+      translations:
+        en: The LORD is with you.
+  - choose:
+      prompt:
+        en: Where is the son going?
+      options:
+      - en: To the city
+      - en: To the field
+      - en: To the sea
+      answer: 0
+  - line:
+      speaker: ben
+      forms:
+        hbo-Hebr/tiberian:
+          text: בָּרוּךְ יְהוָה׃
+          tokens: [{surface: בָּרוּךְ, lexemes: [{lexeme: barukh, base: true}, {lexeme: ptc}, {lexeme: ms}, {lexeme: pass}], readings: {tiberian: bārûḵ}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}]
+      translations:
+        en: Blessed be the LORD.
+  - line:
+      speaker: av
+      forms:
+        hbo-Hebr/tiberian:
+          text: אַל־תִּירָא׃
+          tokens: [{surface: אַל, lexeme: al.neg, readings: {tiberian: ʾal-}}, {surface: תִּירָא, lexemes: [{lexeme: yare, base: true}, {lexeme: jus}], readings: {tiberian: tîrāʾ}}]
+      translations:
+        en: Do not be afraid.
+  - choose:
+      prompt:
+        en: What does the father say of the LORD?
+      options:
+      - en: He is with his son
+      - en: He is in the city
+      - en: He is far away
+      answer: 0

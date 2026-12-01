@@ -1,0 +1,325 @@
+# hbo's closed-first track (ADR 0162), vocabulary phase, unit 6: the garden, the tree and the ground; eating. The main
+# track's words; new sentences and a drafted story.
+# Written by the track's generator (reference library: nabu/notes/hbo/closed); drafted by an LLM, every sentence and
+# reading REVIEW: forms by the course's rules or pinned in the lexicon (not yet checked against a paradigm table),
+# readings the main track's where it writes the same word, else nabu.audio.pointing's (stress by rule).
+id: cv06
+title:
+  en: In the garden
+cefr: A1
+phase: vocabulary
+nodes:
+- id: hbo.cv06.garden
+  kind: lesson
+  introduces:
+  - lexeme:tokh
+  - lexeme:adamah
+- id: hbo.cv06.eat
+  kind: lesson
+  introduces:
+  - lexeme:akhal
+- id: hbo.cv06.snake
+  kind: lesson
+  introduces:
+  - lexeme:nahash
+- id: hbo.cv06.story
+  kind: story
+sentences:
+- id: s.cv06.1
+  node: hbo.cv06.garden
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַגָּן גָּדוֹל׃
+      tokens: [{surface: הַגָּן, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: gan, surface: גָּן, base: true}, {lexeme: sg}], readings: {tiberian: haggān}}, {surface: גָּדוֹל, lexemes: [{lexeme: gadol,
+              base: true}, {lexeme: ms}], readings: {tiberian: gāḏôl}}]
+      reverse: הגן גדול
+  translations:
+    en: The garden is big.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv06.2
+  node: hbo.cv06.garden
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָעֵץ בְּתוֹךְ הַגָּן׃
+      tokens: [{surface: הָעֵץ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ets, surface: עֵץ, base: true}, {lexeme: sg}], readings: {tiberian: hāʿēṣ}}, {surface: בְּתוֹךְ, lexemes: [{lexeme: be, surface: בְּ},
+            {lexeme: tokh, surface: תוֹךְ, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: bəṯôḵ}}, {surface: הַגָּן, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: gan, surface: גָּן, base: true},
+            {lexeme: sg}], readings: {tiberian: haggān}}]
+      reverse: העץ בתוך הגן
+  translations:
+    en: The tree is in the middle of the garden.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv06.3
+  node: hbo.cv06.garden
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאָדָם שֹׁמֵר אֶת־הַגָּן׃
+      tokens: [{surface: הָאָדָם, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: adam, surface: אָדָם, base: true}, {lexeme: sg}], readings: {tiberian: hāʾāḏām}}, {surface: שֹׁמֵר, lexemes: [{lexeme: shamar,
+              base: true}, {lexeme: ptc}, {lexeme: ms}], readings: {tiberian: šōmēr}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הַגָּן, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: gan,
+              surface: גָּן, base: true}, {lexeme: sg}], readings: {tiberian: haggān}}]
+      reverse: האדם שמר את הגן
+  translations:
+    en: |-
+      The man is guarding the garden.
+      The man keeps the garden.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv06.4
+  node: hbo.cv06.garden
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאֲדָמָה טוֹבָה׃
+      tokens: [{surface: הָאֲדָמָה, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: adamah, surface: אֲדָמָה, base: true}, {lexeme: sg}], readings: {tiberian: hāʾăḏāmâ}}, {surface: טוֹבָה, lexemes: [{lexeme: tov,
+              base: true}, {lexeme: fs}], readings: {tiberian: ṭôḇâ}}]
+      reverse: האדמה טובה
+  translations:
+    en: |-
+      The ground is good.
+      The soil is good.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv06.5
+  node: hbo.cv06.garden
+  forms:
+    hbo-Hebr/tiberian:
+      text: יֵשׁ עֵצִים בַּגָּן׃
+      tokens: [{surface: יֵשׁ, lexeme: yesh, readings: {tiberian: yēš}}, {surface: עֵצִים, lexemes: [{lexeme: ets, base: true}, {lexeme: pl}], readings: {tiberian: ʿēṣîm}}, {surface: בַּגָּן, lexemes: [
+            {lexeme: be, surface: בַּ}, {lexeme: gan, surface: גָּן, base: true}, {lexeme: sg}], readings: {tiberian: baggān}}]
+      reverse: יש עצים בגן
+  translations:
+    en: There are trees in the garden.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv06.6
+  node: hbo.cv06.eat
+  forms:
+    hbo-Hebr/tiberian:
+      text: אָכַל מֵהָעֵץ׃
+      tokens: [{surface: אָכַל, lexemes: [{lexeme: akhal, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: ʾāḵal}}, {surface: מֵהָעֵץ, lexemes: [{lexeme: min, surface: מֵ}, {lexeme: ha,
+              surface: הָ}, {lexeme: ets, surface: עֵץ, base: true}, {lexeme: sg}], readings: {tiberian: mēhāʿēṣ}}]
+      reverse: אכל מהעץ
+  translations:
+    en: |-
+      He ate from the tree.
+      He ate of the tree.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv06.7
+  node: hbo.cv06.eat
+  forms:
+    hbo-Hebr/tiberian:
+      text: אָכַלְנוּ׃
+      tokens: [{surface: אָכַלְנוּ, lexemes: [{lexeme: akhal, base: true}, {lexeme: qatal}, {lexeme: perf-1cp}], readings: {tiberian: ʾāḵálnû}}]
+      reverse: אכלנו
+  translations:
+    en: |-
+      We ate.
+      We have eaten.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv06.8
+  node: hbo.cv06.eat
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיֹּאכֶל הָאָדָם׃
+      tokens: [{surface: וַיֹּאכֶל, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: akhal, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyṓʾḵel}}, {surface: הָאָדָם, lexemes: [{lexeme: ha,
+              surface: הָ}, {lexeme: adam, surface: אָדָם, base: true}, {lexeme: sg}], readings: {tiberian: hāʾāḏām}}]
+      reverse: ויאכל האדם
+  translations:
+    en: |-
+      The man ate.
+      And the man ate.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv06.9
+  node: hbo.cv06.eat
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֹכַל מֵהָעֵץ׃
+      tokens: [{surface: אֹכַל, lexemes: [{lexeme: impf-1cs}, {lexeme: akhal, base: true}, {lexeme: yiqtol}], readings: {tiberian: ʾōḵal}}, {surface: מֵהָעֵץ, lexemes: [{lexeme: min, surface: מֵ}, {lexeme: ha,
+              surface: הָ}, {lexeme: ets, surface: עֵץ, base: true}, {lexeme: sg}], readings: {tiberian: mēhāʿēṣ}}]
+      reverse: אכל מהעץ
+  translations:
+    en: I will eat from the tree.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv06.10
+  node: hbo.cv06.eat
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: לֹא תֹּאכַל מֵהָעֵץ הַזֶּה׃
+      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: תֹּאכַל, lexemes: [{lexeme: impf-2}, {lexeme: akhal, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}], readings: {tiberian: tōʾḵal}},
+        {surface: מֵהָעֵץ, lexemes: [{lexeme: min, surface: מֵ}, {lexeme: ha, surface: הָ}, {lexeme: ets, surface: עֵץ, base: true}, {lexeme: sg}], readings: {tiberian: mēhāʿēṣ}}, {surface: הַזֶּה, lexemes: [
+            {lexeme: ha, surface: הַ}, {lexeme: zeh, surface: זֶּה, base: true}], readings: {tiberian: hazzeh}}]
+      reverse: לא תאכל מהעץ הזה
+  translations:
+    en: |-
+      You shall not eat from this tree.
+      You must not eat of this tree.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv06.11
+  node: hbo.cv06.snake
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַנָּחָשׁ בַּגָּן׃
+      tokens: [{surface: הַנָּחָשׁ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: nahash, surface: נָּחָשׁ, base: true}, {lexeme: sg}], readings: {tiberian: hannāḥāš}}, {surface: בַּגָּן, lexemes: [{lexeme: be,
+              surface: בַּ}, {lexeme: gan, surface: גָּן, base: true}, {lexeme: sg}], readings: {tiberian: baggān}}]
+      reverse: הנחש בגן
+  translations:
+    en: |-
+      The snake is in the garden.
+      The serpent is in the garden.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv06.12
+  node: hbo.cv06.snake
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַנָּחָשׁ אָמַר אֶל־הָאִשָּׁה׃
+      tokens: [{surface: הַנָּחָשׁ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: nahash, surface: נָּחָשׁ, base: true}, {lexeme: sg}], readings: {tiberian: hannāḥāš}}, {surface: אָמַר, lexemes: [{lexeme: amar,
+              base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: ʾāmar}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הָאִשָּׁה, lexemes: [{lexeme: ha, surface: הָ},
+            {lexeme: ishah, surface: אִשָּׁה, base: true}, {lexeme: sg}], readings: {tiberian: hāʾiššâ}}]
+      reverse: הנחש אמר אל האשה
+  translations:
+    en: |-
+      The snake spoke to the woman.
+      The serpent said to the woman.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv06.13
+  node: hbo.cv06.snake
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִשָּׁה יָרְאָה׃
+      tokens: [{surface: הָאִשָּׁה, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ishah, surface: אִשָּׁה, base: true}, {lexeme: sg}], readings: {tiberian: hāʾiššâ}}, {surface: יָרְאָה, lexemes: [{lexeme: yare,
+              base: true}, {lexeme: qatal}, {lexeme: perf-3fs}], readings: {tiberian: yārəʾâ}}]
+      reverse: האשה יראה
+  translations:
+    en: The woman was afraid.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv06.14
+  node: hbo.cv06.snake
+  forms:
+    hbo-Hebr/tiberian:
+      text: אַיֵּה הַנָּחָשׁ׃
+      tokens: [{surface: אַיֵּה, lexeme: ayyeh, readings: {tiberian: ʾayyēh}}, {surface: הַנָּחָשׁ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: nahash, surface: נָּחָשׁ, base: true}, {lexeme: sg}], readings: {
+            tiberian: hannāḥāš}}]
+      reverse: איה הנחש
+  translations:
+    en: Where is the snake?
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv06.15
+  node: hbo.cv06.snake
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאָדָם וְהָאִשָּׁה בַּגָּן׃
+      tokens: [{surface: הָאָדָם, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: adam, surface: אָדָם, base: true}, {lexeme: sg}], readings: {tiberian: hāʾāḏām}}, {surface: וְהָאִשָּׁה, lexemes: [{lexeme: we,
+              surface: וְ}, {lexeme: ha, surface: הָ}, {lexeme: ishah, surface: אִשָּׁה, base: true}, {lexeme: sg}], readings: {tiberian: wəhāʾiššâ}}, {surface: בַּגָּן, lexemes: [{lexeme: be, surface: בַּ},
+            {lexeme: gan, surface: גָּן, base: true}, {lexeme: sg}], readings: {tiberian: baggān}}]
+      reverse: האדם והאשה בגן
+  translations:
+    en: The man and the woman are in the garden.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+stories:
+- id: hbo.story.cv06
+  node: hbo.cv06.story
+  title:
+    en: The tree in the garden
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+  characters:
+  - id: adam
+    speaker: m
+    name:
+      hbo-Hebr/tiberian: הָאָדָם
+  - id: ishah
+    speaker: f
+    name:
+      hbo-Hebr/tiberian: הָאִשָּׁה
+  steps:
+  - line:
+      speaker: ishah
+      forms:
+        hbo-Hebr/tiberian:
+          text: רְאֵה הָעֵץ הַזֶּה טוֹב׃
+          tokens: [{surface: רְאֵה, lexemes: [{lexeme: raah, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: rəʾēh}}, {surface: הָעֵץ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ets,
+                  surface: עֵץ, base: true}, {lexeme: sg}], readings: {tiberian: hāʿēṣ}}, {surface: הַזֶּה, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: zeh, surface: זֶּה, base: true}], readings: {tiberian: hazzeh}},
+            {surface: טוֹב, lexemes: [{lexeme: tov, base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}]
+      translations:
+        en: Look, this tree is good.
+  - line:
+      speaker: adam
+      forms:
+        hbo-Hebr/tiberian:
+          text: לֹא נֹאכַל מֵהָעֵץ הַזֶּה׃
+          tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: נֹאכַל, lexemes: [{lexeme: impf-1cp}, {lexeme: akhal, base: true}, {lexeme: yiqtol}], readings: {tiberian: nōʾḵal}}, {
+              surface: מֵהָעֵץ, lexemes: [{lexeme: min, surface: מֵ}, {lexeme: ha, surface: הָ}, {lexeme: ets, surface: עֵץ, base: true}, {lexeme: sg}], readings: {tiberian: mēhāʿēṣ}}, {surface: הַזֶּה,
+              lexemes: [{lexeme: ha, surface: הַ}, {lexeme: zeh, surface: זֶּה, base: true}], readings: {tiberian: hazzeh}}]
+      translations:
+        en: We shall not eat from this tree.
+  - line:
+      speaker: ishah
+      forms:
+        hbo-Hebr/tiberian:
+          text: לָמָּה׃
+          tokens: [{surface: לָמָּה, lexeme: lammah, readings: {tiberian: lā́mmâ}}]
+      translations:
+        en: Why?
+  - line:
+      speaker: adam
+      forms:
+        hbo-Hebr/tiberian:
+          text: כִּי כֹּה אָמַר אֱלֹהִים׃
+          tokens: [{surface: כִּי, lexeme: ki, readings: {tiberian: kî}}, {surface: כֹּה, lexeme: koh, readings: {tiberian: kōh}}, {surface: אָמַר, lexemes: [{lexeme: amar, base: true}, {lexeme: qatal},
+                {lexeme: perf-3ms}], readings: {tiberian: ʾāmar}}, {surface: אֱלֹהִים, lexemes: [{lexeme: elohim, base: true}, {lexeme: sg}], readings: {tiberian: ʾĕlōhîm}}]
+      translations:
+        en: Because thus God said.
+  - choose:
+      prompt:
+        en: Why will they not eat from the tree?
+      options:
+      - en: God said so
+      - en: The tree is bad
+      - en: The snake ate it
+      answer: 0
+  - line:
+      speaker: ishah
+      forms:
+        hbo-Hebr/tiberian:
+          text: נִשְׁמֹר אֶת־הַדָּבָר׃
+          tokens: [{surface: נִשְׁמֹר, lexemes: [{lexeme: impf-1cp}, {lexeme: shamar, base: true}, {lexeme: yiqtol}], readings: {tiberian: nišmōr}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}},
+            {surface: הַדָּבָר, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: davar, surface: דָּבָר, base: true}, {lexeme: sg}], readings: {tiberian: haddāḇār}}]
+      translations:
+        en: We will keep the word.
+  - choose:
+      prompt:
+        en: What does the woman say at the end?
+      options:
+      - en: We will keep the word
+      - en: I will eat from the tree
+      - en: The snake is good
+      answer: 0

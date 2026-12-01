@@ -1,0 +1,348 @@
+# hbo's closed-first track (ADR 0162), vocabulary phase, unit 2: light and darkness, morning and evening, the heavens
+# and the earth. The main track's words; new sentences and a drafted story.
+# Written by the track's generator (reference library: nabu/notes/hbo/closed); drafted by an LLM, every sentence and
+# reading REVIEW: forms by the course's rules or pinned in the lexicon (not yet checked against a paradigm table),
+# readings the main track's where it writes the same word, else nabu.audio.pointing's (stress by rule).
+id: cv02
+title:
+  en: Day and night
+cefr: A1
+phase: vocabulary
+nodes:
+- id: hbo.cv02.light
+  kind: lesson
+  introduces:
+  - lexeme:or
+  - lexeme:hoshekh
+  - lexeme:erets
+  - lexeme:layla
+  - lexeme:boqer
+  - lexeme:erev
+- id: hbo.cv02.heaven
+  kind: lesson
+  introduces:
+  - lexeme:shamayim
+  - lexeme:elohim
+  - lexeme:bara
+  - lexeme:yam
+  - lexeme:ruach
+- id: hbo.cv02.mountain-sea
+  kind: lesson
+  introduces:
+  - lexeme:alah
+  - lexeme:yarad
+  - lexeme:yatsa
+  - lexeme:derekh
+- id: hbo.cv02.story
+  kind: story
+sentences:
+- id: s.cv02.1
+  node: hbo.cv02.light
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאוֹר טוֹב׃
+      tokens: [{surface: הָאוֹר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: or, surface: אוֹר, base: true}, {lexeme: sg}], readings: {tiberian: hāʾôr}}, {surface: טוֹב, lexemes: [{lexeme: tov, base: true},
+            {lexeme: ms}], readings: {tiberian: ṭôḇ}}]
+      reverse: האור טוב
+  translations:
+    en: The light is good.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv02.2
+  node: hbo.cv02.light
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַחֹשֶׁךְ עַל־הָאָרֶץ׃
+      tokens: [{surface: הַחֹשֶׁךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: hoshekh, surface: חֹשֶׁךְ, base: true}, {lexeme: sg}], readings: {tiberian: haḥṓšeḵ}}, {surface: עַל, lexeme: al, readings: {
+            tiberian: ʿal-}}, {surface: הָאָרֶץ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: erets, surface: אָרֶץ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾā́reṣ}}]
+      reverse: החשך על הארץ
+  translations:
+    en: |-
+      Darkness is on the earth.
+      The darkness is over the land.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv02.3
+  node: hbo.cv02.light
+  forms:
+    hbo-Hebr/tiberian:
+      text: יוֹם וְלַיְלָה
+      tokens: [{surface: יוֹם, lexemes: [{lexeme: yom, base: true}, {lexeme: sg}], readings: {tiberian: yôm}}, {surface: וְלַיְלָה, lexemes: [{lexeme: we, surface: וְ}, {lexeme: layla, surface: לַיְלָה,
+              base: true}, {lexeme: sg}], readings: {tiberian: wəláylâ}}]
+      reverse: יום ולילה
+  translations:
+    en: Day and night
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv02.4
+  node: hbo.cv02.light
+  forms:
+    hbo-Hebr/tiberian:
+      text: בַּבֹּקֶר הָלַכְתִּי אֶל־הַשָּׂדֶה׃
+      tokens: [{surface: בַּבֹּקֶר, lexemes: [{lexeme: be, surface: בַּ}, {lexeme: boqer, surface: בֹּקֶר, base: true}, {lexeme: sg}], readings: {tiberian: babbṓqer}}, {surface: הָלַכְתִּי, lexemes: [{
+              lexeme: halakh, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: hāláḵtî}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הַשָּׂדֶה, lexemes: [{
+              lexeme: ha, surface: הַ}, {lexeme: sadeh, surface: שָּׂדֶה, base: true}, {lexeme: sg}], readings: {tiberian: haśśāḏeh}}]
+      reverse: בבקר הלכתי אל השדה
+  translations:
+    en: In the morning I went to the field.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv02.5
+  node: hbo.cv02.light
+  forms:
+    hbo-Hebr/tiberian:
+      text: בָּעֶרֶב בָּא הָאִישׁ׃
+      tokens: [{surface: בָּעֶרֶב, lexemes: [{lexeme: be, surface: בָּ}, {lexeme: erev, surface: עֶרֶב, base: true}, {lexeme: sg}], readings: {tiberian: bāʿéreḇ}}, {surface: בָּא, lexemes: [{lexeme: bo,
+              base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: bāʾ}}, {surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}],
+          readings: {tiberian: hāʾîš}}]
+      reverse: בערב בא האיש
+  translations:
+    en: In the evening the man came.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv02.6
+  node: hbo.cv02.heaven
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַשָּׁמַיִם גָּדוֹלִים׃
+      tokens: [{surface: הַשָּׁמַיִם, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: shamayim, surface: שָּׁמַיִם, base: true}, {lexeme: pl}], readings: {tiberian: haššāmáyim}}, {surface: גָּדוֹלִים, lexemes: [
+            {lexeme: gadol, base: true}, {lexeme: mp}], readings: {tiberian: gāḏôlîm}}]
+      reverse: השמים גדולים
+  translations:
+    en: |-
+      The heavens are great.
+      The sky is great.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv02.7
+  node: hbo.cv02.heaven
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֱלֹהִים בָּרָא אֶת־הַשָּׁמַיִם׃
+      tokens: [{surface: אֱלֹהִים, lexemes: [{lexeme: elohim, base: true}, {lexeme: sg}], readings: {tiberian: ʾĕlōhîm}}, {surface: בָּרָא, lexemes: [{lexeme: bara, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}],
+          readings: {tiberian: bārāʾ}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הַשָּׁמַיִם, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: shamayim, surface: שָּׁמַיִם, base: true},
+            {lexeme: pl}], readings: {tiberian: haššāmáyim}}]
+      reverse: אלהים ברא את השמים
+  translations:
+    en: |-
+      God created the heavens.
+      God made the heavens.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv02.8
+  node: hbo.cv02.heaven
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאָרֶץ טוֹבָה מְאֹד׃
+      tokens: [{surface: הָאָרֶץ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: erets, surface: אָרֶץ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾā́reṣ}}, {surface: טוֹבָה, lexemes: [{lexeme: tov,
+              base: true}, {lexeme: fs}], readings: {tiberian: ṭôḇâ}}, {surface: מְאֹד, lexeme: meod, readings: {tiberian: məʾōḏ}}]
+      reverse: הארץ טובה מאד
+  translations:
+    en: |-
+      The land is very good.
+      The earth is very good.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv02.9
+  node: hbo.cv02.heaven
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַמַּיִם בַּיָּם׃
+      tokens: [{surface: הַמַּיִם, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: mayim, surface: מַּיִם, base: true}, {lexeme: pl}], readings: {tiberian: hammáyim}}, {surface: בַּיָּם, lexemes: [{lexeme: be,
+              surface: בַּ}, {lexeme: yam, surface: יָּם, base: true}, {lexeme: sg}], readings: {tiberian: bayyām}}]
+      reverse: המים בים
+  translations:
+    en: |-
+      The water is in the sea.
+      The waters are in the sea.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv02.10
+  node: hbo.cv02.heaven
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָרוּחַ עַל־הַמָּיִם׃
+      tokens: [{surface: הָרוּחַ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ruach, surface: רוּחַ, base: true}, {lexeme: sg}], readings: {tiberian: hārûaḥ}}, {surface: עַל, lexeme: al, readings: {tiberian: ʿal-}},
+        {surface: הַמָּיִם, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: mayim, surface: מָּיִם, base: true}, {lexeme: pl}], readings: {tiberian: hammā́yim}}]
+      reverse: הרוח על המים
+  translations:
+    en: |-
+      The wind is over the water.
+      The spirit is over the waters.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv02.11
+  node: hbo.cv02.mountain-sea
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָהָר גָּדוֹל׃
+      tokens: [{surface: הָהָר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: har, surface: הָר, base: true}, {lexeme: sg}], readings: {tiberian: hāhār}}, {surface: גָּדוֹל, lexemes: [{lexeme: gadol, base: true},
+            {lexeme: ms}], readings: {tiberian: gāḏôl}}]
+      reverse: ההר גדול
+  translations:
+    en: |-
+      The mountain is big.
+      The mountain is high.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv02.12
+  node: hbo.cv02.mountain-sea
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִישׁ עָלָה אֶל־הָהָר׃
+      tokens: [{surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: עָלָה, lexemes: [{lexeme: alah, base: true},
+            {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: ʿālâ}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הָהָר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: har,
+              surface: הָר, base: true}, {lexeme: sg}], readings: {tiberian: hāhār}}]
+      reverse: האיש עלה אל ההר
+  translations:
+    en: |-
+      The man went up to the mountain.
+      The man went up the mountain.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv02.13
+  node: hbo.cv02.mountain-sea
+  forms:
+    hbo-Hebr/tiberian:
+      text: יָרַדְתִּי אֶל־הַיָּם׃
+      tokens: [{surface: יָרַדְתִּי, lexemes: [{lexeme: yarad, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: yāráḏtî}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}},
+        {surface: הַיָּם, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: yam, surface: יָּם, base: true}, {lexeme: sg}], readings: {tiberian: hayyām}}]
+      reverse: ירדתי אל הים
+  translations:
+    en: I went down to the sea.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv02.14
+  node: hbo.cv02.mountain-sea
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיֵּצֵא מֵהָעִיר׃
+      tokens: [{surface: וַיֵּצֵא, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: yatsa, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyēṣēʾ}}, {surface: מֵהָעִיר, lexemes: [{lexeme: min,
+              surface: מֵ}, {lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: mēhāʿîr}}]
+      reverse: ויצא מהעיר
+  translations:
+    en: |-
+      He went out of the city.
+      And he went out from the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv02.15
+  node: hbo.cv02.mountain-sea
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַדֶּרֶךְ אֶל־הָעִיר
+      tokens: [{surface: הַדֶּרֶךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: derekh, surface: דֶּרֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: haddéreḵ}}, {surface: אֶל, lexeme: el, readings: {
+            tiberian: ʾel-}}, {surface: הָעִיר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
+      reverse: הדרך אל העיר
+  translations:
+    en: |-
+      The road to the city
+      The way to the city
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+stories:
+- id: hbo.story.cv02
+  node: hbo.cv02.story
+  title:
+    en: Morning on the mountain
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+  characters:
+  - id: naar
+    speaker: m
+    name:
+      hbo-Hebr/tiberian: הַנַּעַר
+  - id: av
+    speaker: m
+    name:
+      hbo-Hebr/tiberian: הָאָב
+  steps:
+  - line:
+      speaker: naar
+      forms:
+        hbo-Hebr/tiberian:
+          text: אָבִי עוֹד לַיְלָה׃
+          tokens: [{surface: אָבִי, lexemes: [{lexeme: av, surface: אָבִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾāḇî}}, {surface: עוֹד, lexeme: od, readings: {
+                tiberian: ʿôḏ}}, {surface: לַיְלָה, lexemes: [{lexeme: layla, base: true}, {lexeme: sg}], readings: {tiberian: láylâ}}]
+      translations:
+        en: My father, it is still night.
+  - line:
+      speaker: av
+      forms:
+        hbo-Hebr/tiberian:
+          text: הַבֹּקֶר יָבוֹא׃
+          tokens: [{surface: הַבֹּקֶר, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: boqer, surface: בֹּקֶר, base: true}, {lexeme: sg}], readings: {tiberian: habbṓqer}}, {surface: יָבוֹא, lexemes: [{lexeme: impf-3},
+                {lexeme: bo, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}], readings: {tiberian: yāḇôʾ}}]
+      translations:
+        en: The morning will come.
+  - line:
+      speaker: naar
+      forms:
+        hbo-Hebr/tiberian:
+          text: מָתַי יָבוֹא הָאוֹר׃
+          tokens: [{surface: מָתַי, lexeme: matay, readings: {tiberian: māṯay}}, {surface: יָבוֹא, lexemes: [{lexeme: impf-3}, {lexeme: bo, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}], readings: {
+                tiberian: yāḇôʾ}}, {surface: הָאוֹר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: or, surface: אוֹר, base: true}, {lexeme: sg}], readings: {tiberian: hāʾôr}}]
+      translations:
+        en: When will the light come?
+  - choose:
+      prompt:
+        en: What is the boy waiting for?
+      options:
+      - en: The light
+      - en: His mother
+      - en: The rain
+      answer: 0
+  - line:
+      speaker: av
+      forms:
+        hbo-Hebr/tiberian:
+          text: לֶךְ עִמִּי אֶל־הָהָר וּרְאֵה׃
+          tokens: [{surface: לֶךְ, lexemes: [{lexeme: halakh, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: leḵ}}, {surface: עִמִּי, lexemes: [{lexeme: im.with, surface: עִמִּ, base: true},
+                {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʿimmî}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הָהָר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: har,
+                  surface: הָר, base: true}, {lexeme: sg}], readings: {tiberian: hāhār}}, {surface: וּרְאֵה, lexemes: [{lexeme: we, surface: וּ}, {lexeme: raah, surface: רְאֵה, base: true}, {lexeme: impv},
+                {lexeme: ms.verb}], readings: {tiberian: ûrəʾēh}}]
+      translations:
+        en: Go with me to the mountain, and see.
+  - line:
+      speaker: naar
+      forms:
+        hbo-Hebr/tiberian:
+          text: הִנֵּה הָאוֹר עַל־הָהָר׃
+          tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: הָאוֹר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: or, surface: אוֹר, base: true}, {lexeme: sg}], readings: {
+                tiberian: hāʾôr}}, {surface: עַל, lexeme: al, readings: {tiberian: ʿal-}}, {surface: הָהָר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: har, surface: הָר, base: true}, {lexeme: sg}], readings: {
+                tiberian: hāhār}}]
+      translations:
+        en: Look, the light is on the mountain!
+  - line:
+      speaker: av
+      forms:
+        hbo-Hebr/tiberian:
+          text: טוֹב הָאוֹר׃
+          tokens: [{surface: טוֹב, lexemes: [{lexeme: tov, base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}, {surface: הָאוֹר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: or, surface: אוֹר, base: true},
+                {lexeme: sg}], readings: {tiberian: hāʾôr}}]
+      translations:
+        en: The light is good.
+  - choose:
+      prompt:
+        en: Where do they see the light?
+      options:
+      - en: On the mountain
+      - en: On the sea
+      - en: In the house
+      answer: 0

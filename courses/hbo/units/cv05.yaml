@@ -1,0 +1,346 @@
+# hbo's closed-first track (ADR 0162), vocabulary phase, unit 5: speaking, calling, hearing and knowing. The main
+# track's words; new sentences and a drafted story.
+# Written by the track's generator (reference library: nabu/notes/hbo/closed); drafted by an LLM, every sentence and
+# reading REVIEW: forms by the course's rules or pinned in the lexicon (not yet checked against a paradigm table),
+# readings the main track's where it writes the same word, else nabu.audio.pointing's (stress by rule).
+id: cv05
+title:
+  en: Words and names
+cefr: A1
+phase: vocabulary
+nodes:
+- id: hbo.cv05.word
+  kind: lesson
+  introduces:
+  - lexeme:davar
+  - lexeme:dibber
+  - lexeme:sheqer
+- id: hbo.cv05.call
+  kind: lesson
+  introduces: []
+- id: hbo.cv05.know
+  kind: lesson
+  introduces: []
+- id: hbo.cv05.story
+  kind: story
+sentences:
+- id: s.cv05.1
+  node: hbo.cv05.word
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַדָּבָר הַזֶּה טוֹב׃
+      tokens: [{surface: הַדָּבָר, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: davar, surface: דָּבָר, base: true}, {lexeme: sg}], readings: {tiberian: haddāḇār}}, {surface: הַזֶּה, lexemes: [{lexeme: ha,
+              surface: הַ}, {lexeme: zeh, surface: זֶּה, base: true}], readings: {tiberian: hazzeh}}, {surface: טוֹב, lexemes: [{lexeme: tov, base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}]
+      reverse: הדבר הזה טוב
+  translations:
+    en: |-
+      This word is good.
+      This thing is good.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv05.2
+  node: hbo.cv05.word
+  forms:
+    hbo-Hebr/tiberian:
+      text: שָׁמַעְתִּי אֶת־הַדָּבָר׃
+      tokens: [{surface: שָׁמַעְתִּי, lexemes: [{lexeme: shama, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: šāmáʿtî}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}},
+        {surface: הַדָּבָר, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: davar, surface: דָּבָר, base: true}, {lexeme: sg}], readings: {tiberian: haddāḇār}}]
+      reverse: שמעתי את הדבר
+  translations:
+    en: |-
+      I heard the word.
+      I heard the thing.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv05.3
+  node: hbo.cv05.word
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיְדַבֵּר אֶל־הָעָם׃
+      tokens: [{surface: וַיְדַבֵּר, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: dibber, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayḏabbēr}}, {surface: אֶל, lexeme: el, readings: {
+            tiberian: ʾel-}}, {surface: הָעָם, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: am, surface: עָם, base: true}, {lexeme: sg}], readings: {tiberian: hāʿām}}]
+      reverse: וידבר אל העם
+  translations:
+    en: |-
+      He spoke to the people.
+      And he spoke to the people.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv05.4
+  node: hbo.cv05.word
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֵין שֶׁקֶר בּוֹ׃
+      tokens: [{surface: אֵין, lexeme: eyn, readings: {tiberian: ʾên}}, {surface: שֶׁקֶר, lexemes: [{lexeme: sheqer, base: true}, {lexeme: sg}], readings: {tiberian: šéqer}}, {surface: בּוֹ, lexemes: [
+            {lexeme: be, surface: בּ, base: true}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: bô}}]
+      reverse: אין שקר בו
+  translations:
+    en: |-
+      There is no lie in him.
+      There is no falsehood in him.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv05.5
+  node: hbo.cv05.word
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַדָּבָר אֲשֶׁר אָמַרְתָּ טוֹב׃
+      tokens: [{surface: הַדָּבָר, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: davar, surface: דָּבָר, base: true}, {lexeme: sg}], readings: {tiberian: haddāḇār}}, {surface: אֲשֶׁר, lexeme: asher, readings: {
+            tiberian: ʾăšer}}, {surface: אָמַרְתָּ, lexemes: [{lexeme: amar, base: true}, {lexeme: qatal}, {lexeme: perf-2ms}], readings: {tiberian: ʾāmártā}}, {surface: טוֹב, lexemes: [{lexeme: tov, base: true},
+            {lexeme: ms}], readings: {tiberian: ṭôḇ}}]
+      reverse: הדבר אשר אמרת טוב
+  translations:
+    en: |-
+      The word that you said is good.
+      What you said is good.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv05.6
+  node: hbo.cv05.call
+  forms:
+    hbo-Hebr/tiberian:
+      text: קָרָא לַנַּעַר׃
+      tokens: [{surface: קָרָא, lexemes: [{lexeme: qara, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: qārāʾ}}, {surface: לַנַּעַר, lexemes: [{lexeme: le, surface: לַ}, {lexeme: naar,
+              surface: נַּעַר, base: true}, {lexeme: sg}], readings: {tiberian: lannáʿar}}]
+      reverse: קרא לנער
+  translations:
+    en: |-
+      He called the boy.
+      He called to the boy.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv05.7
+  node: hbo.cv05.call
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיִּקְרָא שְׁמוֹ יוֹסֵף׃
+      tokens: [{surface: וַיִּקְרָא, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: qara, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyiqrāʾ}}, {surface: שְׁמוֹ, lexemes: [{lexeme: shem,
+              surface: שְׁמ, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: šəmô}}, {surface: יוֹסֵף, lexeme: yosef, readings: {tiberian: yôsēp̄}}]
+      reverse: ויקרא שמו יוסף
+  translations:
+    en: |-
+      He called his name Joseph.
+      And he named him Joseph.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv05.8
+  node: hbo.cv05.call
+  forms:
+    hbo-Hebr/tiberian:
+      text: מִי קָרָא לִי׃
+      tokens: [{surface: מִי, lexeme: mi, readings: {tiberian: mî}}, {surface: קָרָא, lexemes: [{lexeme: qara, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: qārāʾ}}, {surface: לִי,
+          lexemes: [{lexeme: le, surface: לִ, base: true}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: lî}}]
+      reverse: מי קרא לי
+  translations:
+    en: Who called me?
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv05.9
+  node: hbo.cv05.call
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: לֹא קָרָאתִי לְךָ׃
+      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: קָרָאתִי, lexemes: [{lexeme: qara, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: qārā́ʾṯî}}, {surface: לְךָ,
+          lexemes: [{lexeme: le, surface: לְ, base: true}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ləḵā}}]
+      reverse: לא קראתי לך
+  translations:
+    en: |-
+      I did not call you.
+      I didn't call you.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv05.10
+  node: hbo.cv05.call
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: קְרָא אֶל־הָאִישׁ׃
+      tokens: [{surface: קְרָא, lexemes: [{lexeme: qara, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: qərāʾ}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הָאִישׁ,
+          lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}]
+      reverse: קרא אל האיש
+  translations:
+    en: |-
+      Call to the man!
+      Call the man!
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv05.11
+  node: hbo.cv05.know
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: יָדַעְתָּ אֶת־שְׁמִי׃
+      tokens: [{surface: יָדַעְתָּ, lexemes: [{lexeme: yada, base: true}, {lexeme: qatal}, {lexeme: perf-2ms}], readings: {tiberian: yāḏáʿtā}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {
+          surface: שְׁמִי, lexemes: [{lexeme: shem, surface: שְׁמִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: šəmî}}]
+      reverse: ידעת את שמי
+  translations:
+    en: |-
+      You know my name.
+      You knew my name.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv05.12
+  node: hbo.cv05.know
+  forms:
+    hbo-Hebr/tiberian:
+      text: לֹא יָדַעְתִּי מַה־שְׁמוֹ׃
+      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: יָדַעְתִּי, lexemes: [{lexeme: yada, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: yāḏáʿtî}}, {
+          surface: מַה, lexeme: mah, readings: {tiberian: mah-}}, {surface: שְׁמוֹ, lexemes: [{lexeme: shem, surface: שְׁמ, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: šəmô}}]
+      reverse: לא ידעתי מה שמו
+  translations:
+    en: |-
+      I do not know what his name is.
+      I didn't know his name.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv05.13
+  node: hbo.cv05.know
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִישׁ יָדַע כִּי שָׁמַע יְהוָה׃
+      tokens: [{surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: יָדַע, lexemes: [{lexeme: yada, base: true},
+            {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: yāḏaʿ}}, {surface: כִּי, lexeme: ki, readings: {tiberian: kî}}, {surface: שָׁמַע, lexemes: [{lexeme: shama, base: true}, {lexeme: qatal},
+            {lexeme: perf-3ms}], readings: {tiberian: šāmaʿ}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}]
+      reverse: האיש ידע כי שמע יהוה
+  translations:
+    en: |-
+      The man knew that the LORD had heard.
+      The man knows that the LORD heard.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv05.14
+  node: hbo.cv05.know
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֵדַע כִּי טוֹב הַדָּבָר׃
+      tokens: [{surface: אֵדַע, lexemes: [{lexeme: impf-1cs}, {lexeme: yada, base: true}, {lexeme: yiqtol}], readings: {tiberian: ʾēḏaʿ}}, {surface: כִּי, lexeme: ki, readings: {tiberian: kî}}, {surface: טוֹב,
+          lexemes: [{lexeme: tov, base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}, {surface: הַדָּבָר, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: davar, surface: דָּבָר, base: true}, {lexeme: sg}],
+          readings: {tiberian: haddāḇār}}]
+      reverse: אדע כי טוב הדבר
+  translations:
+    en: I will know that the word is good.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv05.15
+  node: hbo.cv05.know
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: שְׁמַע וְדַע׃
+      tokens: [{surface: שְׁמַע, lexemes: [{lexeme: shama, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: šəmaʿ}}, {surface: וְדַע, lexemes: [{lexeme: we, surface: וְ}, {lexeme: yada,
+              surface: דַע, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: wəḏaʿ}}]
+      reverse: שמע ודע
+  translations:
+    en: |-
+      Listen and know!
+      Hear and know!
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+stories:
+- id: hbo.story.cv05
+  node: hbo.cv05.story
+  title:
+    en: Who called?
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+  characters:
+  - id: naar
+    speaker: m
+    name:
+      hbo-Hebr/tiberian: הַנַּעַר
+  - id: kohen
+    speaker: m
+    name:
+      hbo-Hebr/tiberian: הָאִישׁ
+  steps:
+  - line:
+      speaker: naar
+      forms:
+        hbo-Hebr/tiberian:
+          text: הִנֵּנִי כִּי קָרָאתָ לִי׃
+          tokens: [{surface: הִנֵּנִי, lexemes: [{lexeme: hinneh, surface: הִנֵּ, base: true}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: hinnḗnî}}, {surface: כִּי, lexeme: ki, readings: {tiberian: kî}},
+            {surface: קָרָאתָ, lexemes: [{lexeme: qara, base: true}, {lexeme: qatal}, {lexeme: perf-2ms}], readings: {tiberian: qārā́ʾṯā}}, {surface: לִי, lexemes: [{lexeme: le, surface: לִ, base: true},
+                {lexeme: sfx-1cs, surface: י}], readings: {tiberian: lî}}]
+      translations:
+        en: Here I am, for you called me.
+  - line:
+      speaker: kohen
+      forms:
+        hbo-Hebr/tiberian:
+          text: לֹא קָרָאתִי׃ לֶךְ׃
+          tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: קָרָאתִי, lexemes: [{lexeme: qara, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: qārā́ʾṯî}},
+            {surface: לֶךְ, lexemes: [{lexeme: halakh, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: leḵ}}]
+      translations:
+        en: I did not call. Go.
+  - choose:
+      prompt:
+        en: Did the man call the boy?
+      options:
+      - en: 'No'
+      - en: 'Yes'
+      - en: We are not told
+      answer: 0
+  - line:
+      speaker: naar
+      forms:
+        hbo-Hebr/tiberian:
+          text: מִי קָרָא לִי׃
+          tokens: [{surface: מִי, lexeme: mi, readings: {tiberian: mî}}, {surface: קָרָא, lexemes: [{lexeme: qara, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: qārāʾ}}, {surface: לִי,
+              lexemes: [{lexeme: le, surface: לִ, base: true}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: lî}}]
+      translations:
+        en: Who called me?
+  - line:
+      speaker: kohen
+      forms:
+        hbo-Hebr/tiberian:
+          text: עַתָּה יָדַעְתִּי כִּי יְהוָה קָרָא לְךָ׃
+          tokens: [{surface: עַתָּה, lexeme: attah, readings: {tiberian: ʿattâ}}, {surface: יָדַעְתִּי, lexemes: [{lexeme: yada, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: yāḏáʿtî}},
+            {surface: כִּי, lexeme: ki, readings: {tiberian: kî}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: קָרָא, lexemes: [{lexeme: qara, base: true}, {lexeme: qatal},
+                {lexeme: perf-3ms}], readings: {tiberian: qārāʾ}}, {surface: לְךָ, lexemes: [{lexeme: le, surface: לְ, base: true}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ləḵā}}]
+      translations:
+        en: Now I know that the LORD called you.
+  - line:
+      speaker: kohen
+      forms:
+        hbo-Hebr/tiberian:
+          text: שְׁמַע אֶת־הַדָּבָר׃
+          tokens: [{surface: שְׁמַע, lexemes: [{lexeme: shama, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: šəmaʿ}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הַדָּבָר,
+              lexemes: [{lexeme: ha, surface: הַ}, {lexeme: davar, surface: דָּבָר, base: true}, {lexeme: sg}], readings: {tiberian: haddāḇār}}]
+      translations:
+        en: Listen to the word.
+  - choose:
+      prompt:
+        en: Who called the boy?
+      options:
+      - en: The LORD
+      - en: The man
+      - en: His father
+      answer: 0

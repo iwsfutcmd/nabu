@@ -1,0 +1,324 @@
+# hbo's closed-first track (ADR 0162), vocabulary phase, unit 4: the field, the flock and the well. The main track's
+# words; new sentences and a drafted story.
+# Written by the track's generator (reference library: nabu/notes/hbo/closed); drafted by an LLM, every sentence and
+# reading REVIEW: forms by the course's rules or pinned in the lexicon (not yet checked against a paradigm table),
+# readings the main track's where it writes the same word, else nabu.audio.pointing's (stress by rule).
+id: cv04
+title:
+  en: At the well
+cefr: A1
+phase: vocabulary
+nodes:
+- id: hbo.cv04.flock
+  kind: lesson
+  introduces:
+  - lexeme:raah.graze
+  - lexeme:seh
+  - lexeme:gamal
+- id: hbo.cv04.water
+  kind: lesson
+  introduces:
+  - lexeme:beer
+  - lexeme:shaav
+  - lexeme:shatah
+- id: hbo.cv04.give
+  kind: lesson
+  introduces: []
+- id: hbo.cv04.story
+  kind: story
+sentences:
+- id: s.cv04.1
+  node: hbo.cv04.flock
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַצֹּאן בַּשָּׂדֶה׃
+      tokens: [{surface: הַצֹּאן, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: tson, surface: צֹּאן, base: true}, {lexeme: sg}], readings: {tiberian: haṣṣōʾn}}, {surface: בַּשָּׂדֶה, lexemes: [{lexeme: be,
+              surface: בַּ}, {lexeme: sadeh, surface: שָּׂדֶה, base: true}, {lexeme: sg}], readings: {tiberian: baśśāḏeh}}]
+      reverse: הצאן בשדה
+  translations:
+    en: |-
+      The flock is in the field.
+      The sheep are in the field.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv04.2
+  node: hbo.cv04.flock
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַנַּעַר רֹעֶה אֶת־הַצֹּאן׃
+      tokens: [{surface: הַנַּעַר, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: naar, surface: נַּעַר, base: true}, {lexeme: sg}], readings: {tiberian: hannáʿar}}, {surface: רֹעֶה, lexemes: [{lexeme: raah.graze,
+              base: true}, {lexeme: ptc}, {lexeme: ms}], readings: {tiberian: rōʿeh}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הַצֹּאן, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: tson,
+              surface: צֹּאן, base: true}, {lexeme: sg}], readings: {tiberian: haṣṣōʾn}}]
+      reverse: הנער רעה את הצאן
+  translations:
+    en: |-
+      The boy is tending the flock.
+      The boy is shepherding the sheep.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv04.3
+  node: hbo.cv04.flock
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַשֶּׂה עִם־אִמּוֹ׃
+      tokens: [{surface: הַשֶּׂה, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: seh, surface: שֶּׂה, base: true}, {lexeme: sg}], readings: {tiberian: haśśeh}}, {surface: עִם, lexeme: im.with, readings: {
+            tiberian: ʿim-}}, {surface: אִמּוֹ, lexemes: [{lexeme: em, surface: אִמּ, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: ʾimmô}}]
+      reverse: השה עם אמו
+  translations:
+    en: The lamb is with its mother.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv04.4
+  node: hbo.cv04.flock
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַגָּמָל גָּדוֹל׃
+      tokens: [{surface: הַגָּמָל, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: gamal, surface: גָּמָל, base: true}, {lexeme: sg}], readings: {tiberian: haggāmāl}}, {surface: גָּדוֹל, lexemes: [{lexeme: gadol,
+              base: true}, {lexeme: ms}], readings: {tiberian: gāḏôl}}]
+      reverse: הגמל גדול
+  translations:
+    en: The camel is big.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv04.5
+  node: hbo.cv04.flock
+  forms:
+    hbo-Hebr/tiberian:
+      text: יֵשׁ לִי צֹאן׃
+      tokens: [{surface: יֵשׁ, lexeme: yesh, readings: {tiberian: yēš}}, {surface: לִי, lexemes: [{lexeme: le, surface: לִ, base: true}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: lî}}, {surface: צֹאן,
+          lexemes: [{lexeme: tson, base: true}, {lexeme: sg}], readings: {tiberian: ṣōʾn}}]
+      reverse: יש לי צאן
+  translations:
+    en: |-
+      I have a flock.
+      I have sheep.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv04.6
+  node: hbo.cv04.water
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַבְּאֵר בַּשָּׂדֶה׃
+      tokens: [{surface: הַבְּאֵר, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: beer, surface: בְּאֵר, base: true}, {lexeme: sg}], readings: {tiberian: habbəʾēr}}, {surface: בַּשָּׂדֶה, lexemes: [{lexeme: be,
+              surface: בַּ}, {lexeme: sadeh, surface: שָּׂדֶה, base: true}, {lexeme: sg}], readings: {tiberian: baśśāḏeh}}]
+      reverse: הבאר בשדה
+  translations:
+    en: The well is in the field.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv04.7
+  node: hbo.cv04.water
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַמַּיִם בַּבְּאֵר׃
+      tokens: [{surface: הַמַּיִם, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: mayim, surface: מַּיִם, base: true}, {lexeme: pl}], readings: {tiberian: hammáyim}}, {surface: בַּבְּאֵר, lexemes: [{lexeme: be,
+              surface: בַּ}, {lexeme: beer, surface: בְּאֵר, base: true}, {lexeme: sg}], readings: {tiberian: babbəʾēr}}]
+      reverse: המים בבאר
+  translations:
+    en: The water is in the well.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv04.8
+  node: hbo.cv04.water
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִשָּׁה שֹׁאֶבֶת מָיִם׃
+      tokens: [{surface: הָאִשָּׁה, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ishah, surface: אִשָּׁה, base: true}, {lexeme: sg}], readings: {tiberian: hāʾiššâ}}, {surface: שֹׁאֶבֶת, lexemes: [{lexeme: shaav,
+              base: true}, {lexeme: ptc}, {lexeme: fs}], readings: {tiberian: šōʾéḇeṯ}}, {surface: מָיִם, lexemes: [{lexeme: mayim, base: true}, {lexeme: pl}], readings: {tiberian: mā́yim}}]
+      reverse: האשה שאבת מים
+  translations:
+    en: The woman is drawing water.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv04.9
+  node: hbo.cv04.water
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִישׁ שָׁתָה מֵהַמָּיִם׃
+      tokens: [{surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: שָׁתָה, lexemes: [{lexeme: shatah,
+              base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: šāṯâ}}, {surface: מֵהַמָּיִם, lexemes: [{lexeme: min, surface: מֵ}, {lexeme: ha, surface: הַ}, {lexeme: mayim, surface: מָּיִם,
+              base: true}, {lexeme: pl}], readings: {tiberian: mēhammā́yim}}]
+      reverse: האיש שתה מהמים
+  translations:
+    en: |-
+      The man drank from the water.
+      The man drank some of the water.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv04.10
+  node: hbo.cv04.water
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיִּשֶׁת הַגָּמָל׃
+      tokens: [{surface: וַיִּשֶׁת, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: shatah, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyíšeṯ}}, {surface: הַגָּמָל, lexemes: [{lexeme: ha,
+              surface: הַ}, {lexeme: gamal, surface: גָּמָל, base: true}, {lexeme: sg}], readings: {tiberian: haggāmāl}}]
+      reverse: וישת הגמל
+  translations:
+    en: |-
+      The camel drank.
+      And the camel drank.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv04.11
+  node: hbo.cv04.give
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: תֵּן לִי מָיִם׃
+      tokens: [{surface: תֵּן, lexemes: [{lexeme: natan, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: tēn}}, {surface: לִי, lexemes: [{lexeme: le, surface: לִ, base: true}, {lexeme: sfx-1cs,
+              surface: י}], readings: {tiberian: lî}}, {surface: מָיִם, lexemes: [{lexeme: mayim, base: true}, {lexeme: pl}], readings: {tiberian: mā́yim}}]
+      reverse: תן לי מים
+  translations:
+    en: Give me water!
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv04.12
+  node: hbo.cv04.give
+  forms:
+    hbo-Hebr/tiberian:
+      text: נָתְנָה לוֹ מָיִם׃
+      tokens: [{surface: נָתְנָה, lexemes: [{lexeme: natan, base: true}, {lexeme: qatal}, {lexeme: perf-3fs}], readings: {tiberian: nāṯənâ}}, {surface: לוֹ, lexemes: [{lexeme: le, surface: ל, base: true},
+            {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: lô}}, {surface: מָיִם, lexemes: [{lexeme: mayim, base: true}, {lexeme: pl}], readings: {tiberian: mā́yim}}]
+      reverse: נתנה לו מים
+  translations:
+    en: She gave him water.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv04.13
+  node: hbo.cv04.give
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֶתֵּן מַיִם לַגָּמָל׃
+      tokens: [{surface: אֶתֵּן, lexemes: [{lexeme: impf-1cs}, {lexeme: natan, base: true}, {lexeme: yiqtol}], readings: {tiberian: ʾettēn}}, {surface: מַיִם, lexemes: [{lexeme: mayim, base: true}, {lexeme: pl}],
+          readings: {tiberian: máyim}}, {surface: לַגָּמָל, lexemes: [{lexeme: le, surface: לַ}, {lexeme: gamal, surface: גָּמָל, base: true}, {lexeme: sg}], readings: {tiberian: laggāmāl}}]
+      reverse: אתן מים לגמל
+  translations:
+    en: |-
+      I will give water to the camel.
+      I will give the camel water.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv04.14
+  node: hbo.cv04.give
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַנַּעַר הָלַךְ אֶל־הַבְּאֵר׃
+      tokens: [{surface: הַנַּעַר, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: naar, surface: נַּעַר, base: true}, {lexeme: sg}], readings: {tiberian: hannáʿar}}, {surface: הָלַךְ, lexemes: [{lexeme: halakh,
+              base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: hālaḵ}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הַבְּאֵר, lexemes: [{lexeme: ha, surface: הַ},
+            {lexeme: beer, surface: בְּאֵר, base: true}, {lexeme: sg}], readings: {tiberian: habbəʾēr}}]
+      reverse: הנער הלך אל הבאר
+  translations:
+    en: The boy went to the well.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cv04.15
+  node: hbo.cv04.give
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַצֹּאן שָׁתוּ׃
+      tokens: [{surface: הַצֹּאן, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: tson, surface: צֹּאן, base: true}, {lexeme: sg}], readings: {tiberian: haṣṣōʾn}}, {surface: שָׁתוּ, lexemes: [{lexeme: shatah,
+              base: true}, {lexeme: qatal}, {lexeme: perf-3cp}], readings: {tiberian: šāṯû}}]
+      reverse: הצאן שתו
+  translations:
+    en: |-
+      The sheep drank.
+      The flock drank.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+stories:
+- id: hbo.story.cv04
+  node: hbo.cv04.story
+  title:
+    en: Water for the camels
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+  characters:
+  - id: ishah
+    speaker: f
+    name:
+      hbo-Hebr/tiberian: הָאִשָּׁה
+  - id: eved
+    speaker: m
+    name:
+      hbo-Hebr/tiberian: הָעֶבֶד
+  steps:
+  - line:
+      speaker: eved
+      forms:
+        hbo-Hebr/tiberian:
+          text: תְּנִי־נָא לִי מָיִם׃
+          tokens: [{surface: תְּנִי, lexemes: [{lexeme: natan, base: true}, {lexeme: impv}, {lexeme: fs.verb}], readings: {tiberian: tənî-}}, {surface: נָא, lexeme: na, readings: {tiberian: nāʾ}}, {surface: לִי,
+              lexemes: [{lexeme: le, surface: לִ, base: true}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: lî}}, {surface: מָיִם, lexemes: [{lexeme: mayim, base: true}, {lexeme: pl}], readings: {
+                tiberian: mā́yim}}]
+      translations:
+        en: Please give me water.
+  - line:
+      speaker: ishah
+      forms:
+        hbo-Hebr/tiberian:
+          text: שְׁתֵה אֲדֹנִי׃
+          tokens: [{surface: שְׁתֵה, lexemes: [{lexeme: shatah, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: šəṯēh}}, {surface: אֲדֹנִי, lexemes: [{lexeme: adon, surface: אֲדֹנִ,
+                  base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾăḏōnî}}]
+      translations:
+        en: Drink, my lord.
+  - choose:
+      prompt:
+        en: What does the servant ask for?
+      options:
+      - en: Water
+      - en: Bread
+      - en: A camel
+      answer: 0
+  - line:
+      speaker: ishah
+      forms:
+        hbo-Hebr/tiberian:
+          text: גַּם לַגְּמַלִּים אֶתֵּן מָיִם׃
+          tokens: [{surface: גַּם, lexeme: gam, readings: {tiberian: gam}}, {surface: לַגְּמַלִּים, lexemes: [{lexeme: le, surface: לַ}, {lexeme: gamal, surface: גְּמַלִּים, base: true}, {lexeme: pl}],
+              readings: {tiberian: laggəmallîm}}, {surface: אֶתֵּן, lexemes: [{lexeme: impf-1cs}, {lexeme: natan, base: true}, {lexeme: yiqtol}], readings: {tiberian: ʾettēn}}, {surface: מָיִם, lexemes: [
+                {lexeme: mayim, base: true}, {lexeme: pl}], readings: {tiberian: mā́yim}}]
+      translations:
+        en: I will give water to the camels too.
+  - line:
+      speaker: eved
+      forms:
+        hbo-Hebr/tiberian:
+          text: בָּרוּךְ יְהוָה׃
+          tokens: [{surface: בָּרוּךְ, lexemes: [{lexeme: barukh, base: true}, {lexeme: ptc}, {lexeme: ms}, {lexeme: pass}], readings: {tiberian: bārûḵ}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}]
+      translations:
+        en: Blessed be the LORD.
+  - line:
+      speaker: eved
+      forms:
+        hbo-Hebr/tiberian:
+          text: בַּת מִי אַתְּ׃
+          tokens: [{surface: בַּת, lexemes: [{lexeme: bat, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: baṯ}}, {surface: מִי, lexeme: mi, readings: {tiberian: mî}}, {surface: אַתְּ,
+              lexeme: at, feats: {Gender: Fem, Number: Sing}, readings: {tiberian: ʾatt}}]
+      translations:
+        en: Whose daughter are you?
+  - choose:
+      prompt:
+        en: Who will the woman give water to?
+      options:
+      - en: The camels
+      - en: The king
+      - en: The flock
+      answer: 0
