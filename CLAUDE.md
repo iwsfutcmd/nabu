@@ -404,9 +404,10 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - Native apps (ADR 0048): apps/mobile (Capacitor 8; android/ and ios/ are committed, generated projects). After a web
   change: `pnpm --filter @nabu/mobile build`. Capacitor plugins load only in the native shell (src/native.ts, dynamic
   imports). Native reminders: apps/api/src/nativepush.ts; credentials only as file paths in the environment
-  (NABU_FCM_SERVICE_ACCOUNT, NABU_APNS_*): never in the repo or chat. CI builds the preview APK (`assemblePreview`:
-  org.nabu.app.preview, debuggable, signed with the committed public preview key) and replaces the APK on the
-  android-preview release from main. Never sign a store release with the preview key.
+  (NABU_FCM_SERVICE_ACCOUNT, NABU_APNS_*): never in the repo or chat. Mothballed (the owner, 2026-12-01): CI no
+  longer builds it; the preview APK build (`assemblePreview`: org.nabu.app.preview, debuggable, signed with the
+  committed public preview key) is .github/workflows/android.yml, run by hand only, publishing nothing (apps/mobile/
+  README.md says how to resurrect it). Never sign a store release with the preview key.
 - The Android app asks the keyboard app for each text field's languages as it takes focus (ADR 0143: NabuWebView sets
   `EditorInfo#hintLocales`; native.ts calls the KeyboardLanguage plugin). A field whose orthography is known names them
   (`{...keyboardHint(lang, profile)}`, @nabu/ui), best first: its own language, the profile's `input.keyboard`
