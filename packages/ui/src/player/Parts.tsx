@@ -7,6 +7,7 @@ import type { WordPart } from "@nabu/core/lesson";
 import { directionOf } from "@nabu/i18n";
 import type { SchemeId } from "@nabu/schema";
 import type { JSX } from "react";
+import { useTranslator } from "../context.tsx";
 import type { Marks } from "../marks.tsx";
 import { T } from "../T.tsx";
 import styles from "./Player.module.css";
@@ -17,13 +18,21 @@ interface PartLabelProps {
   readonly marks: Marks;
 }
 
-/** A part as a card shows it: a word as the course writes it, with what it means; a form by its name. */
-export const PartLabel = ({ part, ruby, marks }: PartLabelProps): JSX.Element => (
-  <>
-    {part.text !== undefined && <T text={part.text} ruby={ruby} marks={marks} className={styles.partWord} />}
-    <T text={part.gloss} className={part.text === undefined ? styles.partName : styles.partGloss} />
-  </>
-);
+/** A part as a card shows it: a word as the course writes it, with what it means; a form by its name; a zero as ∅, then its meaning. */
+export const PartLabel = ({ part, ruby, marks }: PartLabelProps): JSX.Element => {
+  const t = useTranslator();
+  return (
+    <>
+      {part.text !== undefined && <T text={part.text} ruby={ruby} marks={marks} className={styles.partWord} />}
+      {part.text === undefined && part.zero === true && (
+        <span className={styles.partWord} data-part-zero="">
+          {t.format("player.parts.zero")}
+        </span>
+      )}
+      <T text={part.gloss} className={part.text === undefined && part.zero !== true ? styles.partName : styles.partGloss} />
+    </>
+  );
+};
 
 interface PartsListProps {
   readonly parts: readonly WordPart[];

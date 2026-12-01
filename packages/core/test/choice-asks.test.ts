@@ -75,6 +75,40 @@ describe("a gap-fill asks one thing (ADR 0132)", () => {
     expect(forms).toBeGreaterThan(30);
   }, 300_000);
 
+  it("asks one place of a word made by merging lexemes (ADR 0159 step 4): each other option a competitor there alone", () => {
+    const lexemes = (t: Token): readonly string[] => [...(lexemesOf(t)[0]?.merged ?? [])];
+    const places = new Map<string, number>();
+    let zero = 0;
+    for (const id of ["es", "grc", "bar", "sk"] as const) {
+      const course = courses[id];
+      for (const { ex } of gapFills(course, 1)) {
+        if (ex.place === undefined) continue;
+        places.set(id, (places.get(id) ?? 0) + 1);
+        expect(ex.asks, `${id} ${ex.id}`).toBe("form");
+        const answer = tokenOf(ex.options[ex.answer] as TaggedText);
+        expect(lexemes(answer), `${id} ${ex.id}`).toContain(ex.place);
+        // The card credits that place alone (the rest of the word was given: every option had it).
+        expect(askedParts(ex), `${id} ${ex.id}`).toEqual([ex.place]);
+        if (lexemesById(course).get(ex.place)?.zero === true) zero++;
+        const forms = new Set<string>();
+        for (const [i, o] of ex.options.entries()) {
+          if (i === ex.answer) continue;
+          const t = tokenOf(o);
+          expect(baseIdOf(t), `${id} ${ex.id}`).toBe(baseIdOf(answer));
+          // Every lexeme of the answer's word but the place, and one other in its place.
+          const theirs = lexemes(t);
+          expect(lexemes(answer).filter((m) => !theirs.includes(m)), `${id} ${ex.id}: ${surfaceOf(o)}`).toEqual([ex.place]);
+          expect(theirs.filter((m) => !lexemes(answer).includes(m)), `${id} ${ex.id}: ${surfaceOf(o)}`).toHaveLength(1);
+          forms.add(signatureKey(course, t));
+        }
+        expect(forms.size, `${id} ${ex.id}: one option a form`).toBe(ex.options.length - 1);
+      }
+    }
+    expect([...places.keys()].sort()).toEqual(["bar", "es", "grc", "sk"]);
+    // A zero is asked so beside audible competitors (bar's nominative: I beside mi, mir).
+    expect(zero).toBeGreaterThan(0);
+  }, 300_000);
+
   it("never offers an option the sentence's accept set takes in the gap", () => {
     for (const id of ["es", "apc", "uz"] as const) {
       const course = courses[id];
@@ -232,6 +266,28 @@ describe("a mistake on a fill-in (ADR 0132)", () => {
     const closed = replay(events((f) => [f.answer(before, false, 1), f.answer(form, true, 1)]));
     expect(closed.mistakes).toEqual([]);
     expect(emptyLearnerState().mistakes).toEqual([]);
+  });
+});
+
+describe("a mistake on a fill-in asking one place of a word (ADR 0159 step 4)", () => {
+  const bar = loadCourse("bar");
+  const found = gapFills(bar, 1).find((g) => g.ex.place !== undefined);
+  if (found === undefined) throw new Error("bar asks one place of a word");
+  const { s, ex } = found;
+  const events = (log: (f: ReturnType<typeof eventFactory>) => LearnerEvent[]): LearnerEvent[] => {
+    const f = eventFactory(bar, manifestOf("bar").id);
+    f.at("2026-03-01T08:00:00.000Z");
+    return log(f);
+  };
+
+  it("records the place, is asked again at that place alone, and is closed by a right answer", () => {
+    const [mistake] = replay(events((f) => [f.answer(ex, false, 1)])).mistakes;
+    expect(mistake?.asks).toBe("form");
+    expect(mistake?.ask).toEqual([ex.place]);
+    const again = makeGapFill({ course: bar, rng: seededRng(9), introduced: [], ask: mistake?.ask, asks: "form" }, s);
+    expect(again?.place).toBe(ex.place);
+    expect(again === undefined ? undefined : askedParts(again)).toEqual([ex.place]);
+    expect(replay(events((f) => [f.answer(ex, false, 1), f.answer(again as GapFill, true, 1)])).mistakes).toEqual([]);
   });
 });
 

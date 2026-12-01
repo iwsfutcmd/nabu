@@ -3,7 +3,7 @@
  * Instances are plain data: everything a template needs to render and to
  * grade is in them, so a lesson can be serialized, replayed and tested.
  */
-import type { BundleAudioItem, PartId, Persons, Question, SchemeId, Skill, TaggedText } from "@nabu/schema";
+import type { BundleAudioItem, LexemeId, PartId, Persons, Question, SchemeId, Skill, TaggedText } from "@nabu/schema";
 import type { AlignOp, MissLabel, Verdict } from "../match/grade.ts";
 import type { SpeechResult } from "../speech/score.ts";
 
@@ -165,6 +165,12 @@ export interface GapFill extends Common {
    * what feedback says. Absent on a spelling-choice, which asks neither.
    */
   readonly asks?: Question | undefined;
+  /**
+   * Where a form question asks one place of the word (ADR 0159 step 4, cards from competitors): the lexeme merged into
+   * the answer that every other option has a competitor in place of, the rest of the word the same. The card credits it
+   * alone. Absent: the options are the word's other attested forms, and the card credits the form's every part.
+   */
+  readonly place?: LexemeId | undefined;
   /**
    * Who speaks and who is spoken to: the options are often the word in other persons (بدّك, بدكن),
    * which the hint alone cannot choose between.
@@ -338,6 +344,8 @@ export interface WordPart {
   readonly gloss: TaggedText;
   /** The word's base lexeme, which the other parts are added to. */
   readonly base?: true | undefined;
+  /** A lexeme that writes nothing (ADR 0159: a zero, heard only beside what could stand in its place): shown as ∅ before its gloss. */
+  readonly zero?: true | undefined;
 }
 
 /**

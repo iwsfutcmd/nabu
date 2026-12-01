@@ -4,7 +4,7 @@
  * not eligible), `grade` turns a response into an outcome. Randomness comes
  * from the injected seeded Rng only.
  */
-import type { BundleLabel, BundleLexeme, BundleSentence, PartId, Persons, Question, SchemeId, Skill, TaggedText, Token, UdFeatures } from "@nabu/schema";
+import type { BundleLabel, BundleLexeme, BundleSentence, LexemeId, PartId, Persons, Question, SchemeId, Skill, TaggedText, Token, UdFeatures } from "@nabu/schema";
 import { literalAccept } from "../accept/notation.ts";
 import { glossUnits } from "../match/gloss.ts";
 import { compileAcceptSet, grade, type CompiledAcceptSet } from "../match/grade.ts";
@@ -16,7 +16,8 @@ import { tilesOf } from "./tiles.ts";
 import { courseHomophones, otherSpellings } from "./spellings.ts";
 import { readingTradition, traditionKey } from "./traditions.ts";
 import { allSentences, labelOf, lexemesById, lexemesInOrder, marked, profileOf, spellingsIn, unitIndexOf, type CourseView, type Grader } from "./course.ts";
-import { askedOfToken, baseIdOf, baseOf, bound, effectiveFeats, featureId, formPartsOf, formSignature, kindOf, lexemeIdsOf, mergedBase, partIdsOf, sameKind, sentencePersons, wordLexemesOf } from "./lexemes.ts";
+import { lexemesOfToken } from "./paradigms.ts";
+import { askedOfToken, baseIdOf, baseOf, bound, effectiveFeats, featureId, formPartsOf, formSignature, kindOf, lexemeIdsOf, lexemesOf, mergedBase, partIdsOf, sameKind, sentencePersons, wordLexemesOf } from "./lexemes.ts";
 import type {
   CharRead,
   ChooseTranslation,
@@ -222,8 +223,18 @@ const taughtIn = (s: BundleSentence): ReadonlySet<PartId> => {
  */
 const asked = (ctx: MakeContext, s: BundleSentence, token: Token, credits: (token: Token, taught: ReadonlySet<PartId>) => readonly string[] = wordLexemesOf): boolean => {
   if (ctx.ask === undefined) return false;
+  // A form question about one place of the word (ADR 0159 step 4) credited that lexeme alone: the word that has it merged.
+  const place = ctx.asks === "form" && ctx.ask.length === 1 ? ctx.ask[0] : undefined;
+  if (place !== undefined && placesOf(token).includes(place)) return true;
   const parts = [...new Set((ctx.asks === undefined ? credits(token, taughtIn(s)) : askedOfToken(token, ctx.asks, taughtIn(s))).map(String))].sort();
   return parts.length > 0 && parts.length === ctx.ask.length && parts.every((part, i) => part === ctx.ask?.[i]);
+};
+
+/** The lexemes merged into a token's base that a form question may ask one of (ADR 0159 step 4): those that can be heard there. */
+const placesOf = (token: Token): readonly LexemeId[] => {
+  const base = baseOf(token);
+  const silent = new Set(base?.silent ?? []);
+  return (base?.merged ?? []).filter((m) => !silent.has(m));
 };
 
 /** Whether a token's base is a lexeme the current node introduces. */
@@ -869,7 +880,7 @@ const takes = (course: CourseView, s: BundleSentence, before: TaggedText, option
  * Two options from `ordered`, in order: none spelled as the answer or as another option (by key), none
  * of a `group` already taken, each one `admit`s (checked last: it may grade). Undefined without two.
  */
-const pickTwo = (ctx: MakeContext, ordered: readonly Attested[], answer: TaggedText, group: (c: Attested) => string, admit: (c: Attested) => boolean): readonly TaggedText[] | undefined => {
+const pickTwo = <C extends { readonly option: TaggedText }>(ctx: MakeContext, ordered: readonly C[], answer: TaggedText, group: (c: C) => string, admit: (c: C) => boolean): readonly TaggedText[] | undefined => {
   const keys = new Set([keyOf(ctx.course, answer)]);
   const groups = new Set<string>();
   const out: TaggedText[] = [];
@@ -939,6 +950,45 @@ const formQuestion = (ctx: MakeContext, gap: GapParts): readonly TaggedText[] | 
   return pickTwo(ctx, order, gap.correct, (c) => c.signatureKey, (c) => !takes(ctx.course, gap.s, gap.before, c.option, gap.after));
 };
 
+/**
+ * Which lexeme in one place of the word (ADR 0159 step 4, cards from competitors): the answer's own lexeme in two other
+ * forms the course writes in the unit or earlier (ADR 0050), each differing from the answer in one lexeme merged into it
+ * alone (a competitor in that place), so the options tell that place apart and nothing else, and the card credits that
+ * lexeme alone. A zero is asked so beside audible competitors (uz men beside meni, menga). The place: one the session
+ * wants (`focus`), else one the node introduces, else any the sentence teaches, the word's last first; a mistake's
+ * place again, and only it. Only a word of one lexeme and those merged into it (a token with a clitic beside, échale,
+ * is the attested forms' question), each option in the answer's case.
+ */
+const placeQuestion = (ctx: MakeContext, gap: GapParts): { readonly others: readonly TaggedText[]; readonly place: LexemeId } | undefined => {
+  const base = baseOf(gap.target);
+  const merged = base?.merged;
+  if (base === undefined || merged === undefined || merged.length === 0 || lexemesOf(gap.target).length !== 1) return undefined;
+  const own = new Set(merged);
+  const byPlace = new Map<LexemeId, Attested[]>();
+  for (const c of attestedFor(ctx, gap.s).byLexeme.get(base.lexeme) ?? []) {
+    const token = c.option.tokens[0];
+    if (c.sentence === gap.s.id || token === undefined || lexemesOf(token).length !== 1) continue;
+    const theirs = baseOf(token)?.merged ?? [];
+    const out = merged.filter((m) => !theirs.includes(m));
+    const into = theirs.filter((m) => !own.has(m));
+    const place = out[0];
+    if (out.length !== 1 || into.length !== 1 || place === undefined) continue;
+    const option: TaggedText = { ...c.option, tokens: [{ ...token, surface: likeCase(token.surface, gap.target.surface, c.option.lang) }] };
+    byPlace.set(place, [...(byPlace.get(place) ?? []), { ...c, option }]);
+  }
+  const taught = taughtIn(gap.s);
+  const places = [...placesOf(gap.target)].reverse().filter((m) => taught.has(m) && (byPlace.get(m)?.length ?? 0) >= 2);
+  const wanted = (has: (part: string) => boolean): readonly LexemeId[] => places.filter(has);
+  // A mistake's place is asked again, and nothing else (`MakeContext.ask`).
+  const order = ctx.ask !== undefined ? wanted((m) => ctx.ask?.length === 1 && ctx.ask[0] === m) : [...wanted((m) => ctx.focus?.has(m) === true), ...wanted((m) => ctx.introduced.includes(m)), ...places];
+  for (const place of [...new Set(order)]) {
+    // One option a form: two spellings of one cell (an enclitic's accent) are one competitor.
+    const others = pickTwo(ctx, ctx.rng.shuffle(byPlace.get(place) ?? []), gap.correct, (c) => c.signatureKey, (c) => !takes(ctx.course, gap.s, gap.before, c.option, gap.after));
+    if (others !== undefined) return { others, place };
+  }
+  return undefined;
+};
+
 const LEXEME_FIRST: readonly Question[] = ["lexeme", "form"];
 const FORM_FIRST: readonly Question[] = ["form", "lexeme"];
 
@@ -995,7 +1045,10 @@ export const makeGapFill = (ctx: MakeContext, s: BundleSentence): GapFill | unde
       after: slice(form.text, blank.at + 1, form.text.tokens.length),
     };
     for (const asks of blank.asks) {
-      const others = asks === "lexeme" ? lexemeQuestion(ctx, gap) : formQuestion(ctx, gap);
+      // A form question asks one place of a word made by merging lexemes, where its paradigm has competitors there.
+      // A mistake from the attested forms' question (several parts credited) is asked that way again, so its answer closes it.
+      const place = asks === "form" && (ctx.ask === undefined || ctx.ask.length === 1) ? placeQuestion(ctx, gap) : undefined;
+      const others = place?.others ?? (asks === "lexeme" ? lexemeQuestion(ctx, gap) : formQuestion(ctx, gap));
       if (others === undefined) continue;
       const { options, answer } = withAnswer(ctx, gap.correct, others);
       return {
@@ -1010,6 +1063,7 @@ export const makeGapFill = (ctx: MakeContext, s: BundleSentence): GapFill | unde
         options,
         answer,
         asks,
+        ...(place === undefined ? {} : { place: place.place }),
         ...personsOf(s),
       };
     }
@@ -1080,6 +1134,27 @@ export const madeOf = (course: CourseView, id: string): readonly WordPart[] | un
     return shown === undefined || gloss === undefined ? undefined : { ...shown, gloss };
   });
   return parts.every((p) => p !== undefined) ? parts : undefined;
+};
+
+/**
+ * The lexemes a word is made of by merging (ADR 0159 step 4: the gloss dialog lists them): its base as the course writes
+ * it, with what it means, and each lexeme merged with it in the order the word writes them (a prefix before the base,
+ * the token's other lexemes, a clitic, where it writes them), an affix by its gloss whole, a zero marked (`zero`: ∅).
+ * Undefined for a token that is no such word (nothing merged into it), or where a lexeme is missing from the bundle.
+ */
+export const mergedParts = (course: CourseView, text: TaggedText, at: number): readonly WordPart[] | undefined => {
+  const token = text.tokens[at];
+  if (token === undefined || !mergedBase(token)) return undefined;
+  const byId = lexemesById(course);
+  const base = baseIdOf(token);
+  const parts = lexemesOfToken(token, (id) => byId.get(id)?.at === "before").map((id) => {
+    const shown = lexemePart(course, id, id === base);
+    const entry = byId.get(id);
+    const gloss = entry?.gloss?.[course.supportKey];
+    if (shown === undefined || gloss === undefined) return undefined;
+    return { ...shown, ...(id === base ? {} : { gloss }), ...(entry?.zero === true ? { zero: true as const } : {}) };
+  });
+  return parts.every((p) => p !== undefined) && parts.length > 1 ? parts : undefined;
 };
 
 /**
