@@ -193,10 +193,16 @@ sections as above); every form, spelling, reading, pointing, context and clip is
   without an imperative or a passive participle gets one from another stem.
 - **What a word requires** (language.yaml `requires`): a verb a form, a noun a number, an adjective a gender and a
   number; a conjugation, the imperative and the participle require a person or a number. אֵין, יֵשׁ and לִקְרַאת never
-  inflect (`requires: []`). The order is each lexeme's `on`: the conjugation onto a bare verb, the person after it
-  (the perfect's endings onto a word with Aspect=Perf and no tense, or Tense=Fut); a prefix before the stem, the
-  wayyiqtol's vav onto a word with a person and no form yet; the endings onto a word with a person; the noun's number,
-  then its state. The clitics state their side (וְ, הַ, הֲ onto a complete word; בְּ, לְ, כְּ, מִן, שֶׁ before), and so do the
+  inflect (`requires: []`). Merging is order-free (ADR 0158, amended 2026-12-01): each lexeme's `on` is read off the
+  finished word, and each side is written in the order its conditions derive. The perfect's endings merge onto a word
+  with Aspect=Perf and no tense (the qatal), or Tense=Fut (the weqatal), so they stand outside the qatal and are never
+  with the wayyiqtol (`lacks: [Tense]`); the person prefixes onto the yiqtol (Aspect=Imp, Mood=Ind, no tense) or the
+  wayyiqtol (Tense=Past), never the qatal, the weqatal, a jussive's or a cohortative's stored form, an infinitive or a
+  participle (before 2026-12-01 the merge order alone said so); the infinitives, the participle, the jussive and the
+  cohortative take no person (`lacks: [Person]`); the wayyiqtol's vav stands outside the person prefix (`needs:
+  [Person]`, and `outside: [Person]`, since the prefixes' conditions name the tense it brings), and like every
+  finite conjugation it requires a person and a number; the endings stand outside what brings the person they `has`;
+  the noun's number, then its state. The clitics state their side (וְ, הַ, הֲ onto a complete word; בְּ, לְ, כְּ, מִן, שֶׁ before), and so do the
   suffixed pronouns and the directional -â (after, onto a complete word).
 - **The tokens**: a converter asked core's `mergeFor` which lexemes bring each value set the tokens chose (419, all
   found) and rewrote 1,624 tokens: 209 wayyiqtol, 97 yiqtol, 82 qatal, 18 weqatal, 91 imperatives, 25 jussives, 10

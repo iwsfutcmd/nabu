@@ -248,7 +248,10 @@ REVIEW (drafted, as everything here: the owner has not signed off the rules).
   two-ending) or the lemma's ending (`base`), and on an agreeing word by its gender, a zero merged before the ending
   (`masc`, `fem`, `neut`: an adjective's, a determiner's, a pronoun's, and παῖς's, which is a boy or a girl). `cmp` is
   -οτερ- after a comparable adjective, `none` after any other (what `rule:grc-no-comparative` did); the case's ending
-  follows it. A case merges onto an agreeing word only once it has a gender.
+  follows it. A case on an agreeing word needs its gender, so it stands outside it; on a noun that chooses its gender
+  (παῖς) it states so (`outside: [Gender, Degree]`), as the gender stands outside `cmp` (`outside: [Degree]`). The
+  order is derived, never the order lexemes are added in (ADR 0158, amended 2026-12-01); the person endings stand
+  outside the middle (`outside: [Voice]`).
 - **ὁδός**: once a language merges, a noun's own gender is in its cell, and the adjective's rule in -ος (chosen by a
   gender and the lemma's -ος) would have declined ὁδός, a feminine of the second declension, as an adjective's
   feminine (ὁδή, ὁδῇ). The second declension's allomorphs are for a word with a gender of its own (a noun or a name:

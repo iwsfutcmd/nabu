@@ -495,7 +495,7 @@ lexemes:
   - {feats: {Gender: Masc, Number: Sing}, form: חָי, status: pinned, free: true}
 - id: lexeme:coh
   realises: {Aspect: Imp, Mood: Opt, VerbForm: Fin}
-  'on': {at: after, pos: [VERB], lacks: [Person, VerbForm]}
+  'on': {at: after, pos: [VERB], lacks: [Person]}
   gloss: {en: 'the cohortative: let me, let us … (-â; a zero: its forms are stored)'}
   notes: {en: 'REVIEW: the course''s cohortative tokens name no person (docs/rules/hbo.md), so each form is stored whole with its -â (JM § 45).'}
   allomorphs:
@@ -1218,21 +1218,21 @@ lexemes:
   spelled: {hbo-Hebr/tiberian: [עִמָּד]}
 - id: lexeme:impf-1cp
   realises: {Person: '1', Number: Plur}
-  'on': {at: before, pos: [VERB], lacks: [Person, VerbForm]}
+  'on': {at: before, pos: [VERB], has: {Aspect: Imp, Mood: Ind}, lacks: [Tense], or: [{pos: [VERB], has: {Tense: Past}}]}
   selects: [wayy, impf]  # the short form after the wayyiqtol's vav (its templates name Tense=Past), else the imperfect
   gloss: {en: 'ni-: we (the imperfect, the wayyiqtol)'}
   allomorphs:
   - {form: נ}
 - id: lexeme:impf-1cs
   realises: {Person: '1', Number: Sing}
-  'on': {at: before, pos: [VERB], lacks: [Person, VerbForm]}
+  'on': {at: before, pos: [VERB], has: {Aspect: Imp, Mood: Ind}, lacks: [Tense], or: [{pos: [VERB], has: {Tense: Past}}]}
   selects: [wayy, impf]  # the short form after the wayyiqtol's vav (its templates name Tense=Past), else the imperfect
   gloss: {en: 'ʾe-: I (the imperfect, the wayyiqtol)'}
   allomorphs:
   - {form: א}
 - id: lexeme:impf-2
   realises: {Person: '2'}
-  'on': {at: before, pos: [VERB], lacks: [Person, VerbForm]}
+  'on': {at: before, pos: [VERB], has: {Aspect: Imp, Mood: Ind}, lacks: [Tense], or: [{pos: [VERB], has: {Tense: Past}}]}
   requires: [Number]
   selects: [wayy, impf]  # the short form after the wayyiqtol's vav (its templates name Tense=Past), else the imperfect
   gloss: {en: 'ti-: you (the imperfect, the wayyiqtol)'}
@@ -1240,7 +1240,7 @@ lexemes:
   - {form: ת}
 - id: lexeme:impf-3
   realises: {Person: '3'}
-  'on': {at: before, pos: [VERB], lacks: [Person, VerbForm]}
+  'on': {at: before, pos: [VERB], has: {Aspect: Imp, Mood: Ind}, lacks: [Tense], or: [{pos: [VERB], has: {Tense: Past}}]}
   requires: [Number]
   selects: [wayy, impf]  # the short form after the wayyiqtol's vav (its templates name Tense=Past), else the imperfect
   gloss: {en: 'yi-: he, they (the imperfect, the wayyiqtol); ti- with -nâ, they (women)'}
@@ -1249,14 +1249,14 @@ lexemes:
   - {form: י}
 - id: lexeme:impf-3fs
   realises: {Person: '3', Gender: Fem, Number: Sing}
-  'on': {at: before, pos: [VERB], lacks: [Person, VerbForm]}
+  'on': {at: before, pos: [VERB], has: {Aspect: Imp, Mood: Ind}, lacks: [Tense], or: [{pos: [VERB], has: {Tense: Past}}]}
   selects: [wayy, impf]  # the short form after the wayyiqtol's vav (its templates name Tense=Past), else the imperfect
   gloss: {en: 'ti-: she (the imperfect, the wayyiqtol)'}
   allomorphs:
   - {form: ת}
 - id: lexeme:impv
   realises: {Mood: Imp, Person: '2', VerbForm: Fin}
-  'on': {at: after, pos: [VERB], lacks: [Person, VerbForm]}
+  'on': {at: after, pos: [VERB]}
   requires: [Number]
   selects: impv
   gloss: {en: 'the imperative: the imperfect''s stem with no prefix, a zero (JM § 48)'}
@@ -1264,14 +1264,14 @@ lexemes:
   - {form: ''}
 - id: lexeme:inf
   realises: {VerbForm: Inf}
-  'on': {at: after, pos: [VERB], lacks: [Person, VerbForm]}
+  'on': {at: after, pos: [VERB], lacks: [Person]}
   selects: inf
   gloss: {en: 'the infinitive construct: to …, a zero (JM § 49)'}
   allomorphs:
   - {form: ''}
 - id: lexeme:infabs
   realises: {VerbForm: InfAbs}
-  'on': {at: after, pos: [VERB], lacks: [Person, VerbForm]}
+  'on': {at: after, pos: [VERB], lacks: [Person]}
   selects: infabs
   gloss: {en: 'the infinitive absolute, a zero (JM § 49)'}
   allomorphs:
@@ -1311,7 +1311,7 @@ lexemes:
   - {feats: {Gender: Fem, Number: Sing}, form: עִבְרִיָּה, status: pinned}
 - id: lexeme:jus
   realises: {Aspect: Imp, Mood: Jus, VerbForm: Fin}
-  'on': {at: after, pos: [VERB], lacks: [Person, VerbForm]}
+  'on': {at: after, pos: [VERB], lacks: [Person]}
   gloss: {en: 'the jussive: let him (it) …; with אַל, do not …! (a zero: its forms are stored)'}
   notes: {en: 'REVIEW: the course''s jussive tokens name no person (docs/rules/hbo.md), so each form is stored whole (JM § 46).'}
   allomorphs:
@@ -2018,7 +2018,7 @@ lexemes:
   spelled: {hbo-Hebr/tiberian: [פֹּה]}
 - id: lexeme:ptc
   realises: {VerbForm: Part}
-  'on': {at: after, pos: [VERB], lacks: [Person, VerbForm]}
+  'on': {at: after, pos: [VERB], lacks: [Person]}
   requires: [Number]
   selects: ptc
   gloss: {en: 'the participle: one who …, …ing, a zero (JM § 50)'}
@@ -2044,7 +2044,7 @@ lexemes:
   - {feats: {Aspect: Imp, Mood: Jus, VerbForm: Fin}, form: תִקְרַב, status: pinned}
 - id: lexeme:qatal
   realises: {Aspect: Perf, Mood: Ind, VerbForm: Fin}
-  'on': {at: after, pos: [VERB], lacks: [Person, VerbForm]}
+  'on': {at: after, pos: [VERB]}
   requires: [Person, Number]
   gloss: {en: 'the perfect (qatal): its endings say who, a zero beside the weqatal''s vav'}
   allomorphs:
@@ -2608,7 +2608,8 @@ lexemes:
   spelled: {hbo-Hebr/tiberian: [צֹאן]}
 - id: lexeme:wayyiqtol
   realises: {Aspect: Perf, Tense: Past, Mood: Ind, VerbForm: Fin}
-  'on': {at: before, needs: [Person], lacks: [VerbForm]}
+  'on': {at: before, needs: [Person], outside: [Person]}
+  requires: [Person, Number]
   gloss: {en: 'wa-: and … did, the narrative past (wayyiqtol)'}
   notes: {en: 'JM § 47, pp. 128-130: the vav before the prefix, which it doubles (rule:hbo-wayyiqtol), and the short form of the imperfect. It has the values of the perfect (qatal), past and a single action (JM § 117a, § 118, p. 367), so it brings the perfective aspect with the past.'}
   allomorphs:
@@ -2622,7 +2623,7 @@ lexemes:
   spelled: {hbo-Hebr/tiberian: [וְ]}
 - id: lexeme:weqatal
   realises: {Aspect: Imp, Tense: Fut, Mood: Ind, VerbForm: Fin}
-  'on': {at: before, pos: [VERB], lacks: [Person, VerbForm]}
+  'on': {at: before, pos: [VERB]}
   requires: [Person, Number]
   gloss: {en: 'wə-: and (then) … shall, the converted perfect (weqatal)'}
   notes: {en: 'JM § 43, p. 119: the vav before the perfect; its endings say who. וּ, וִ as וְ is (rule:hbo-conjunction). It has the values of the imperfect (yiqtol), the future and what is repeated (JM § 117a, § 119), so it brings the imperfective aspect with the future.'}
@@ -2749,7 +2750,8 @@ lexemes:
   - {form: יְהֹוָה, status: pinned, free: true}
 - id: lexeme:yiqtol
   realises: {Aspect: Imp, Mood: Ind, VerbForm: Fin}
-  'on': {at: after, needs: [Person], lacks: [VerbForm]}
+  'on': {at: after, needs: [Person]}
+  requires: [Person, Number]
   gloss: {en: 'the imperfect (yiqtol): its prefix says who, a zero beside the wayyiqtol''s vav'}
   allomorphs:
   - {form: ''}

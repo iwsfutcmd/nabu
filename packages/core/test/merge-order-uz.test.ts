@@ -48,7 +48,7 @@ it("puts every uz token's lexemes, picked in any order, back as the token writes
     }
     const base = written.find((l) => l.base === true) as WrittenLexeme;
     for (const picked of ordersOf(written.filter((l) => l.base !== true).map((l) => l.lexeme))) {
-      const { before, after } = mergeOrder(uz.value, base.lexeme, {}, picked);
+      const { before, after } = mergeOrder(uz.value, base.lexeme, picked);
       const r = realiseToken(uz.value, [...before.map((lexeme) => ({ lexeme })), base, ...after.map((lexeme) => ({ lexeme }))]);
       const form = r.ok ? r.value.form : `✗ ${r.error.kind}`;
       if (form !== as.value.form) wrong.push(`${key} picked ${picked.join(" ")}: ${form}`);

@@ -15,9 +15,11 @@ profiles/arb-Arab.standard.yaml are the sources now.
   a/u. It has no person, tense or voice, and alone it is no word: VERB requires `VerbForm`.
 - **Everything else is a lexeme merged with it** (lexicons/arb/lexemes.yaml), each bringing its values (`realises`),
   saying what it merges onto and on which side (`on`, `at`: the person prefixes and the proclitics before, the rest
-  after) and what the word then needs (`requires`); merged outward from the base, each onto the word as it stands,
-  so what each merges onto is the order (a mood `needs` a Number, a case a Number, a state a Case, a number a Gender;
-  a pronoun suffix and a proclitic only onto a `complete` word):
+  after) and what the word then needs (`requires`); what each merges onto is read off the finished word, whatever
+  order the lexemes are added in, and derives the order each side is written in (ADR 0158, amended 2026-12-01: a
+  lexeme stands outside those that bring a value its conditions mention: a mood `needs` a Number, a case a Number, a
+  state a Case, a number a Gender; a pronoun suffix and a proclitic belong only to a `complete` word, outside what it
+  requires):
   - the perfect's thirteen endings, each bringing the perfect (VerbForm=Fin, Aspect=Perf) with a person, gender and
     number at once (`perf-1sg` -tu … `perf-3fpl` -na), on the perfect stem;
   - the imperfect's five prefixes, each bringing the imperfect (VerbForm=Fin, Aspect=Imp) with its person (`impf-1sg`

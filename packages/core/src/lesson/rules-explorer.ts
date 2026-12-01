@@ -298,9 +298,7 @@ const detailsOf = (error: RealiseError): ExploredError["details"] => {
         ...(error.pos === undefined ? [] : [{ key: "pos", value: error.pos.join(" | ") }]),
         ...(error.has === undefined ? [] : [{ key: "has", value: cellKey(error.has) }]),
         ...(error.at === undefined ? [] : [{ key: "at", value: error.at }]),
-        ...(error.needs === undefined ? [] : [{ key: "needs", value: error.needs.join(" | ") }]),
         ...(error.lacks === undefined ? [] : [{ key: "lacks", value: error.lacks.join(" | ") }]),
-        ...(error.complete === undefined ? [] : [{ key: "complete", value: "true" }]),
       ];
     case "twice":
       return [
@@ -582,9 +580,10 @@ export const opening = (explorer: RulesExplorer, lexeme: ExplorerLexeme): Pick<E
   explorer.merging ? { feats: {}, before: [], after: [] } : { feats: lexeme.citation, before: [], after: [] };
 
 /**
- * What the add box offers for a request (ADR 0158): in a language that merges lexemes, only those that can merge onto
- * the word as it stands (their `on` holds, they bring nothing it has, it does not write them yet: `mergeable`), each
- * written on its own side; elsewhere those `attachable` on the side asked.
+ * What the add box offers for a request (ADR 0158, amended 2026-12-01): in a language that merges lexemes, those that
+ * can belong to the word in some completion of it, whatever was added first (`mergeable`: no `on` refuses, nothing is
+ * brought twice, it does not write them yet), each written on its own side; elsewhere those `attachable` on the side
+ * asked.
  */
 export const addable = (
   explorer: RulesExplorer,
@@ -607,8 +606,8 @@ export const addable = (
 
 /**
  * Where a request's lexemes are written, with `adding` among them (ADR 0158): in a language that merges lexemes,
- * the order they merge in, each on its side, outward from the base (`mergeOrder`), ties as already written; elsewhere
- * as they stand, `adding` last on the side asked.
+ * the order derived from what they merge onto, each on its side (`mergeOrder`, amended 2026-12-01: never the order they
+ * were added in), ties as already written; elsewhere as they stand, `adding` last on the side asked.
  */
 export const arrange = (
   explorer: RulesExplorer,
@@ -628,7 +627,7 @@ export const arrange = (
     after: [...request.after.filter((a) => !merges(a)), ...added.filter((a) => !merges(a) && sideOf(a, side) === "after")],
   };
   const all = [...request.before, ...request.after, ...added].filter(merges);
-  const order = mergeOrder(explorer.compiled, request.base, request.feats, all.map((a) => a.lexeme));
+  const order = mergeOrder(explorer.compiled, request.base, all.map((a) => a.lexeme), request.feats);
   const taken = new Set<number>();
   const back = (id: string): Attached => {
     const k = all.findIndex((a, i) => a.lexeme === id && !taken.has(i));

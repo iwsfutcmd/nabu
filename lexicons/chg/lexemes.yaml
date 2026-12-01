@@ -5,7 +5,7 @@ provenance: {author: 'llm:claude@chg-draft-v1', status: draft}
 lexemes:
 - id: lexeme:abl
   realises: {Case: Abl}
-  'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV], or: [{pos: [VERB, AUX], has: {VerbForm: Part}}]}
+  'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV], outside: ['lexeme:pl', 'Person[psor]', Degree], or: [{pos: [VERB, AUX], has: {VerbForm: Part}}]}
   gloss: {en: '-din (-dan, -tin): from; than'}
   notes: {en: 'Where from: Andijāndin "from Andijan". With -raq it is "than": mundin yaḫširaq "better than this".'}
   allomorphs:
@@ -19,7 +19,7 @@ lexemes:
   readings: {schluessel: Abū}
 - id: lexeme:acc
   realises: {Case: Acc}
-  'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV], or: [{pos: [VERB, AUX], has: {VerbForm: Part}}]}
+  'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV], outside: ['lexeme:pl', 'Person[psor]', Degree], or: [{pos: [VERB, AUX], has: {VerbForm: Part}}]}
   gloss: {en: '-ni: the object, when it is definite'}
   notes: {en: 'A definite object takes -ni: ani bilmäsmiz "we do not know it". An indefinite one takes nothing: nan aladur "she buys bread". After -i it is often just -n.'}
   allomorphs:
@@ -228,7 +228,7 @@ lexemes:
   - {form: "ʿanūq", free: true, spelled: {chg-Arab/standard: ["عنوق"]}}  # REVIEW: a scribe's other spelling, or the course's other reading of it
 - id: lexeme:aor
   realises: {Aspect: Hab, Tense: Pres, VerbForm: Fin}
-  'on': {at: after, pos: [VERB, AUX], lacks: [Polarity, Tense, Aspect, Mood, VerbForm]}  # its negative is -mas (aor-neg), never -ma- + -ur
+  'on': {at: after, pos: [VERB, AUX], lacks: [Polarity], outside: [Voice, Polarity]}  # its negative is -mas (aor-neg), never -ma- + -ur
   requires: [Person]
   gloss: {en: '-ur, -ar (-r after a vowel): does, will do; is, as a rule'}
   notes: {en: 'The aorist says what is so, or happens, as a rule or in general: üzümi yaḫši bolur "its grapes are (always) good". Babur describes his country in it.'}
@@ -239,7 +239,7 @@ lexemes:
   - {form: "Ar", free: true}  # REVIEW: -ar/-är beside -ur/-ür (yazar)
 - id: lexeme:aor-neg
   realises: {Aspect: Hab, Polarity: Neg, Tense: Pres, VerbForm: Fin}
-  'on': {at: after, pos: [VERB, AUX], lacks: [Polarity, Tense, Aspect, Mood, VerbForm]}
+  'on': {at: after, pos: [VERB, AUX], outside: [Voice, Polarity]}
   requires: [Person]
   gloss: {en: '-mas, -mäs: does not, will not; is not, as a rule'}
   notes: {en: 'The aorist''s negative: yaḫširaq našpati bolmas "there are no better pears". emäs "is not" is this form of the old verb e- "to be".'}
@@ -247,7 +247,7 @@ lexemes:
   - {form: "mAs"}  # REVIEW: S 10.7.1 (p. 80): -mas/-mäs
 - id: lexeme:aor.ptcp
   realises: {Aspect: Hab, VerbForm: Part}
-  'on': {at: after, pos: [VERB, AUX], lacks: [Tense, Aspect, Mood, VerbForm]}
+  'on': {at: after, pos: [VERB, AUX], outside: [Voice, Polarity]}
   gloss: {en: '-ur, -ar (-r after a vowel): who does, which does; with -da: while doing'}
   notes: {en: 'The aorist as a participle, with a case after it: alurda "while taking".'}
   allomorphs:
@@ -720,7 +720,7 @@ lexemes:
   - {form: "buyru", before: {startsIn: "{L}*"}, spelled: {chg-Arab/standard: ["بویرو"]}}  # REVIEW: the stem before a suffix, its citation hyphen not written
 - id: lexeme:ca
   realises: {Case: Equ}
-  'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV], or: [{pos: [VERB, AUX], has: {VerbForm: Part}}]}
+  'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV], outside: ['lexeme:pl', 'Person[psor]', Degree], or: [{pos: [VERB, AUX], has: {VerbForm: Part}}]}
   gloss: {en: '-čä: in the manner of; in a language'}
   notes: {en: Musulmānčä "as Muslims do"; Türkčä "in Turkic".}
   allomorphs:
@@ -793,14 +793,14 @@ lexemes:
   - {form: "č\u0324ü\u0326lük"}  # REVIEW: -čülük as the course writes it, جلوک
 - id: lexeme:cmp
   realises: {Degree: Cmp}
-  'on': {at: after, pos: [ADJ, ADV], lacks: [Case]}
+  'on': {at: after, pos: [ADJ, ADV]}
   gloss: {en: '-raq, -räk: more ..., -er'}
   notes: {en: 'yaḫši "good", yaḫširaq "better"; čoŋ "big", čoŋraq "bigger". What it is compared with takes -din: Andijāndin čoŋraq "bigger than Andijan".'}
   allomorphs:
   - {form: "rAK"}  # REVIEW: -raq/-räk
 - id: lexeme:cond
   realises: {Mood: Cnd, VerbForm: Fin}
-  'on': {at: after, pos: [VERB, AUX], lacks: [Tense, Aspect, Mood, VerbForm]}
+  'on': {at: after, pos: [VERB, AUX], outside: [Voice, Polarity]}
   requires: [Person]
   gloss: {en: '-sa, -sä: if, when'}
   notes: {en: 'desä "if one says, if you call": Kāfir desä, īmān eytadur "if you call them unbelievers, they say the creed". A person ending follows it as it follows the past: barsam "if I go", bärsäŋ "if you give".'}
@@ -865,7 +865,7 @@ lexemes:
   - {form: "\u00B7turlar", after: {endsIn: "{VL}*"}, free: true}  # REVIEW: after a half-space, as the course writes it
 - id: lexeme:cv-a
   realises: {Aspect: Imp, VerbForm: Conv}
-  'on': {at: after, pos: [VERB, AUX], lacks: [Tense, Aspect, Mood, VerbForm]}
+  'on': {at: after, pos: [VERB, AUX], outside: [Voice, Polarity]}
   gloss: {en: '-a, -ä (-y after a vowel): doing; with al-: can'}
   notes: {en: 'yazä alamän "I can write", tügätä almaydur "they cannot finish": the verb in -a, then al- "to take" in any tense.'}
   allomorphs:
@@ -873,14 +873,14 @@ lexemes:
   - {form: "A\u0329"}  # REVIEW: -a/-ä, ا
 - id: lexeme:cv-may
   realises: {Polarity: Neg, VerbForm: Conv}
-  'on': {at: after, pos: [VERB, AUX], lacks: [Polarity, Tense, Aspect, Mood, VerbForm]}
+  'on': {at: after, pos: [VERB, AUX], outside: [Voice, Polarity]}
   gloss: {en: '-may, -mäy: without doing, not doing (and)'}
   notes: {en: 'Ties a "not" to the next verb: namāz ötämäy, roza tutmaydur "they do not pray, and they do not fast". Spelled as the negative present, without a person ending.'}
   allomorphs:
   - {form: "mAy"}  # REVIEW: -may/-mäy
 - id: lexeme:cv-p
   realises: {Aspect: Perf, VerbForm: Conv}
-  'on': {at: after, pos: [VERB, AUX], lacks: [Tense, Aspect, Mood, VerbForm]}
+  'on': {at: after, pos: [VERB, AUX], outside: [Voice, Polarity]}
   gloss: {en: '-p, -ip, -up, -üp: and (then); having done'}
   notes: {en: 'Chaghatay joins sentences with -p, not wä: Bazārǧa barip, nan aldim "I went to the market and bought bread". The last verb carries the tense and the person.'}
   allomorphs:
@@ -940,7 +940,7 @@ lexemes:
   readings: {schluessel: daryā}
 - id: lexeme:dat
   realises: {Case: Dat}
-  'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV], or: [{pos: [VERB, AUX], has: {VerbForm: Part}}]}
+  'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV], outside: ['lexeme:pl', 'Person[psor]', Degree], or: [{pos: [VERB, AUX], has: {VerbForm: Part}}]}
   gloss: {en: '-ǧa, -gä (-qa, -kä): to, for'}
   notes: {en: 'Where to: šaharǧa "to the city". Scribes write it غه whatever the vowels (Kašǧarǧa, Ḫotangä), and قه or که after q or k.'}
   allomorphs:
@@ -1097,21 +1097,21 @@ lexemes:
   readings: {schluessel: fikir}
 - id: lexeme:gac
   realises: {VerbForm: Conv}
-  'on': {at: after, pos: [VERB, AUX], lacks: [Tense, Aspect, Mood, VerbForm]}
+  'on': {at: after, pos: [VERB, AUX], outside: [Voice, Polarity]}
   gloss: {en: '-ǧač, -gäč (-qač, -käč): as soon as, when'}
   notes: {en: diram čiqarǧač "as soon as he took out a coin"; öygä kälgäč "as soon as he came home".}
   allomorphs:
   - {form: "GAč\u0324"}  # REVIEW: -ǧač/-gäč, written with ج
 - id: lexeme:gali
   realises: {Mood: Prp, VerbForm: Conv}
-  'on': {at: after, pos: [VERB, AUX], lacks: [Tense, Aspect, Mood, VerbForm]}
+  'on': {at: after, pos: [VERB, AUX], outside: [Voice, Polarity]}
   gloss: {en: '-ǧali, -gäli (-qali, -käli): in order to; since'}
   notes: {en: kälgäli näččä kün boldi "it has been some days since (we) came" (Schluessel 10).}
   allomorphs:
   - {form: "GAli"}  # REVIEW: -ǧali/-gäli
 - id: lexeme:gay
   realises: {Tense: Fut, VerbForm: Fin}
-  'on': {at: after, pos: [VERB, AUX], lacks: [Tense, Aspect, Mood, VerbForm]}
+  'on': {at: after, pos: [VERB, AUX], outside: [Voice, Polarity]}
   requires: [Person]
   gloss: {en: '-ǧay, -gäy (-qay, -käy): shall, will; let (with person endings: -ǧaymiz "we shall")'}
   notes: {en: 'yürgäymiz "we shall go about"; kälgäymän "I shall come"; with -mu, a question: barǧaymänmu? "shall I go?" (Schluessel 11.8, 15.3).'}
@@ -1119,7 +1119,7 @@ lexemes:
   - {form: "GAy"}  # REVIEW: -ǧay/-gäy
 - id: lexeme:gen
   realises: {Case: Gen}
-  'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV], or: [{pos: [VERB, AUX], has: {VerbForm: Part}}]}
+  'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV], outside: ['lexeme:pl', 'Person[psor]', Degree], or: [{pos: [VERB, AUX], has: {VerbForm: Part}}]}
   gloss: {en: '-niŋ: of, ''s'}
   notes: {en: 'The owner takes -niŋ, the thing owned -i/-si: šaharniŋ darwāzasi "the city''s gate". A name before what it names is no owner and takes no -niŋ, only the -i/-si: Sayḥūn suyi "the Sayhun river" (Babur: Sayḥūn daryāsi), Farǧāna wilāyati "the country of Ferghana", Ramżān ayi "the month of Ramadan". With -niŋ the name would own it: Sayḥūnniŋ suyi "the Sayhun''s water".'}
   allomorphs:
@@ -1304,7 +1304,7 @@ lexemes:
   readings: {schluessel: īmān}
 - id: lexeme:imp
   realises: {Mood: Imp, Person: '2', VerbForm: Fin}
-  'on': {at: after, pos: [VERB, AUX], lacks: [Tense, Aspect, Mood, VerbForm]}
+  'on': {at: after, pos: [VERB, AUX], outside: [Voice, Polarity]}
   gloss: {en: 'the imperative: -iŋ, -uŋ, -üŋ, -ŋ (politely, or to several); -ǧil, -gil (to one)'}
   notes: {en: 'keliŋ "come!", olturuŋ "sit down!", bariŋ "go!". Schluessel 12.4 gives the bare stem as the familiar imperative to one: käl! "come!".'}
   allomorphs:
@@ -1314,7 +1314,7 @@ lexemes:
   - {form: "Gi\u0326l", free: true}  # REVIEW: its i unwritten
 - id: lexeme:imp.sg
   realises: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}
-  'on': {at: after, pos: [VERB], lacks: [Tense, Aspect, Mood, VerbForm]}
+  'on': {at: after, pos: [VERB], outside: [Voice, Polarity]}
   gloss: {en: 'the imperative to one person you know well: the stem alone (käl! "come!")'}
   allomorphs:
   - {form: ""}  # REVIEW: S 12.4 (p. 109): the bare stem
@@ -1444,7 +1444,7 @@ lexemes:
   readings: {schluessel: Jibrāʾīl}
 - id: lexeme:juss
   realises: {Mood: Jus, Person: '3', VerbForm: Fin}
-  'on': {at: after, pos: [VERB, AUX], lacks: [Tense, Aspect, Mood, VerbForm]}
+  'on': {at: after, pos: [VERB, AUX], outside: [Voice, Polarity]}
   gloss: {en: '-sun, -sün: let him, her, them; may …'}
   notes: {en: 'farmān boldike, ul kälsun "the order came that he should come" (Schluessel 10.9).'}
   allomorphs:
@@ -1795,7 +1795,7 @@ lexemes:
   spelled: {chg-Arab/standard: [لیکن], chg-Latn/schluessel: [lekin]}
 - id: lexeme:let
   realises: {Mood: Opt, Number: Plur, Person: '1', VerbForm: Fin}
-  'on': {at: after, pos: [VERB, AUX], lacks: [Tense, Aspect, Mood, VerbForm]}
+  'on': {at: after, pos: [VERB, AUX], outside: [Voice, Polarity]}
   gloss: {en: '-ali, -äli (-li after a vowel): let us …!'}
   notes: {en: 'kiräli "let us go in", barali "let us go", turmayli "let us not stay".'}
   allomorphs:
@@ -1810,7 +1810,7 @@ lexemes:
   - {form: "liǧ", free: true}
 - id: lexeme:loc
   realises: {Case: Loc}
-  'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV], or: [{pos: [VERB, AUX], has: {VerbForm: Part}}]}
+  'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV], outside: ['lexeme:pl', 'Person[psor]', Degree], or: [{pos: [VERB, AUX], has: {VerbForm: Part}}]}
   gloss: {en: '-da, -dä (-ta, -tä after a voiceless consonant): in, at, on'}
   notes: {en: 'Where something is: öydä "in the house", taǧda "on the mountain". With bar it says what a place has: öydä nan bar "there is bread in the house".'}
   allomorphs:
@@ -1917,7 +1917,7 @@ lexemes:
   - {form: "miŋ", free: true, spelled: {chg-Arab/standard: ["منک"]}}  # REVIEW: a scribe's other spelling, or the course's other reading of it
 - id: lexeme:mis
   realises: {Evident: Nfh, Tense: Past, VerbForm: Fin}
-  'on': {at: after, pos: [VERB, AUX], lacks: [Tense, Aspect, Mood, VerbForm]}
+  'on': {at: after, pos: [VERB, AUX], outside: [Voice, Polarity]}
   requires: [Person]
   gloss: {en: '-miš: did, it is said; (with er-) ermiš "was, they say"'}
   notes: {en: 'The past of what one has heard or read, not seen: kirmišlär "they went in, it is told". Navai tells the old story in it. bar ermiš "there was, once upon a time".'}
@@ -2046,7 +2046,7 @@ lexemes:
   readings: {schluessel: nan}
 - id: lexeme:narr
   realises: {Aspect: Perf, Evident: Nfh, VerbForm: Fin}
-  'on': {at: after, pos: [VERB, AUX], lacks: [Tense, Aspect, Mood, VerbForm]}
+  'on': {at: after, pos: [VERB, AUX], outside: [Voice, Polarity]}
   requires: [Person]
   gloss: {en: '-ptur (-iptur, -uptur, -üptur): did, it is told; is (found)'}
   notes: {en: 'The narrative past: the -p converb and -tur. Babur describes his country in it, what is so and what was done there: bir mawzūn taǧ tüšüptur "a well-shaped mountain lies there"; bir ḥujra saliptur "he built a pavilion".'}
@@ -2091,7 +2091,7 @@ lexemes:
   spelled: {chg-Arab/standard: [نیچوک], chg-Latn/schluessel: [nečük]}
 - id: lexeme:neg
   realises: {Polarity: Neg}
-  'on': {at: after, pos: [VERB, AUX], lacks: [Polarity, Tense, Aspect, Mood, VerbForm]}
+  'on': {at: after, pos: [VERB, AUX], outside: [Voice]}
   gloss: {en: '-ma-, -mä-: not (inside the verb)'}
   notes: {en: 'körmädim "I did not see", kälmädi "he did not come". The present-future after it is -y: qilmaydur "he does not do", bilmäymän "I do not know".'}
   allomorphs:
@@ -2117,7 +2117,7 @@ lexemes:
   - {form: "ī"}  # REVIEW: S 11.6: -ī
 - id: lexeme:nom
   realises: {Case: Nom}
-  'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV], or: [{pos: [VERB, AUX], has: {VerbForm: Part}}]}
+  'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV], outside: ['lexeme:pl', 'Person[psor]', Degree], or: [{pos: [VERB, AUX], has: {VerbForm: Part}}]}
   gloss: {en: 'the nominative: no ending (the subject; an object that is not definite)'}
   notes: {en: 'yol "road", yollar "roads": the nominative is unmarked in Chaghatay (Schluessel 3.3.6).'}
   allomorphs:
@@ -2244,7 +2244,7 @@ lexemes:
   - {form: "özgä\u0329", free: true, spelled: {chg-Arab/standard: ["اوزکا"]}}  # REVIEW: a scribe's other spelling, or the course's other reading of it
 - id: lexeme:p1p
   realises: {Number: Plur, Person: '1'}
-  'on': {at: after, pos: [VERB, AUX], has: {Tense: Pres}, lacks: [Person], or: [{pos: [VERB, AUX], has: {Tense: Fut}, lacks: [Person]}, {pos: [VERB, AUX], has: {Evident: Nfh}, lacks: [Person]}, {pos: [VERB, AUX], has: {VerbForm: Part}, lacks: [Person]}]}
+  'on': {at: after, pos: [VERB, AUX], has: {Tense: Pres}, or: [{pos: [VERB, AUX], has: {Tense: Fut}}, {pos: [VERB, AUX], has: {Evident: Nfh}}, {pos: [VERB, AUX], has: {VerbForm: Part}}]}
   gloss: {en: '-miz: we (on the verb)'}
   notes: {en: 'tutamiz "we hold", bilmäsmiz "we do not know", yürgäymiz "let us walk". On a predicate (Türkmiz "we are Turks") it is the copula''s (cop.1p).'}
   allomorphs:
@@ -2254,7 +2254,7 @@ lexemes:
   - {form: "\u00B7mi\u0326z", free: true}  # REVIEW: after a half-space, as the course writes it
 - id: lexeme:p1s
   realises: {Number: Sing, Person: '1'}
-  'on': {at: after, pos: [VERB, AUX], has: {Tense: Pres}, lacks: [Person], or: [{pos: [VERB, AUX], has: {Tense: Fut}, lacks: [Person]}, {pos: [VERB, AUX], has: {Evident: Nfh}, lacks: [Person]}, {pos: [VERB, AUX], has: {VerbForm: Part}, lacks: [Person]}]}
+  'on': {at: after, pos: [VERB, AUX], has: {Tense: Pres}, or: [{pos: [VERB, AUX], has: {Tense: Fut}}, {pos: [VERB, AUX], has: {Evident: Nfh}}, {pos: [VERB, AUX], has: {VerbForm: Part}}]}
   gloss: {en: '-män: I (on the verb)'}
   notes: {en: 'ičämän "I drink", oquymän "I read", yasaǧanmän "I made". On a predicate (Türkmän "I am a Turk") it is the copula''s (cop.1s).'}
   allomorphs:
@@ -2262,20 +2262,20 @@ lexemes:
   - {form: "\u00B7mä\u0326n", free: true}  # REVIEW: after a half-space, as the course writes it
 - id: lexeme:p2
   realises: {Person: '2', Polite: Form}
-  'on': {at: after, pos: [VERB, AUX], has: {Tense: Pres}, lacks: [Person], or: [{pos: [VERB, AUX], has: {Tense: Fut}, lacks: [Person]}, {pos: [VERB, AUX], has: {Evident: Nfh}, lacks: [Person]}, {pos: [VERB, AUX], has: {VerbForm: Part}, lacks: [Person]}]}
+  'on': {at: after, pos: [VERB, AUX], has: {Tense: Pres}, or: [{pos: [VERB, AUX], has: {Tense: Fut}}, {pos: [VERB, AUX], has: {Evident: Nfh}}, {pos: [VERB, AUX], has: {VerbForm: Part}}]}
   gloss: {en: '-siz: you, politely, to one person or several (on the verb)'}
   notes: {en: 'siz is the usual "you" in the texts: polite to one person, or to several.'}
   allomorphs:
   - {form: "siz"}
 - id: lexeme:p2pl
   realises: {Number: Plur, Person: '2'}
-  'on': {at: after, pos: [VERB, AUX], has: {Tense: Pres}, lacks: [Person], or: [{pos: [VERB, AUX], has: {Tense: Fut}, lacks: [Person]}, {pos: [VERB, AUX], has: {Evident: Nfh}, lacks: [Person]}, {pos: [VERB, AUX], has: {VerbForm: Part}, lacks: [Person]}]}
+  'on': {at: after, pos: [VERB, AUX], has: {Tense: Pres}, or: [{pos: [VERB, AUX], has: {Tense: Fut}}, {pos: [VERB, AUX], has: {Evident: Nfh}}, {pos: [VERB, AUX], has: {VerbForm: Part}}]}
   gloss: {en: '-sizlär: you, to several people (on the verb)'}
   allomorphs:
   - {form: "sizlär"}
 - id: lexeme:p2s
   realises: {Number: Sing, Person: '2'}
-  'on': {at: after, pos: [VERB, AUX], has: {Tense: Pres}, lacks: [Person], or: [{pos: [VERB, AUX], has: {Tense: Fut}, lacks: [Person]}, {pos: [VERB, AUX], has: {Evident: Nfh}, lacks: [Person]}, {pos: [VERB, AUX], has: {VerbForm: Part}, lacks: [Person]}]}
+  'on': {at: after, pos: [VERB, AUX], has: {Tense: Pres}, or: [{pos: [VERB, AUX], has: {Tense: Fut}}, {pos: [VERB, AUX], has: {Evident: Nfh}}, {pos: [VERB, AUX], has: {VerbForm: Part}}]}
   gloss: {en: '-sän: you, to a friend, a child, God (on the verb)'}
   notes: {en: 'sän is "you" to one person you know well; siz is the polite "you", to one person or several.'}
   allomorphs:
@@ -2285,14 +2285,14 @@ lexemes:
   - {form: "\u00B7sen", free: true}  # REVIEW: after a half-space, as the course writes it
 - id: lexeme:p3
   realises: {Person: '3'}
-  'on': {at: after, pos: [VERB, AUX], has: {Tense: Past, VerbForm: Fin}, lacks: [Person], or: [{pos: [VERB, AUX], has: {Aspect: Hab, VerbForm: Fin}, lacks: [Person]}, {pos: [VERB, AUX], has: {Evident: Nfh}, lacks: [Person]}, {pos: [VERB, AUX], has: {Tense: Fut}, lacks: [Person]}, {pos: [VERB, AUX], has: {Mood: Cnd}, lacks: [Person]}]}
+  'on': {at: after, pos: [VERB, AUX], has: {Tense: Past, VerbForm: Fin}, or: [{pos: [VERB, AUX], has: {Aspect: Hab, VerbForm: Fin}}, {pos: [VERB, AUX], has: {Evident: Nfh}}, {pos: [VERB, AUX], has: {Tense: Fut}}, {pos: [VERB, AUX], has: {Mood: Cnd}}]}
   gloss: {en: 'he, she, it, they: no ending (the third person of a finite verb: bardi "went")'}
   notes: {en: 'bardi "he went", barur "he goes", barmiš "he went, they say": the third person has no ending; -lar may follow it for "they" (bardilar).'}
   allomorphs:
   - {form: ""}  # REVIEW: S 5.2.1, 6.3.2: nothing, but in the present-future (-dur)
 - id: lexeme:p3.dur
   realises: {Person: '3'}
-  'on': {at: after, pos: [VERB, AUX], has: {Tense: Pres}, lacks: [Person, Aspect]}
+  'on': {at: after, pos: [VERB, AUX], has: {Tense: Pres}, lacks: [Aspect]}
   gloss: {en: '-dur: he, she, it (in the present-future: baradur "goes")'}
   notes: {en: 'The present-future''s third person: baradur "he goes", baradurlar "they go". Schluessel (5.2.1) keeps it apart from the -dur that means "is": it cannot be replaced with emäs or take -mu.'}
   allomorphs:
@@ -2302,7 +2302,7 @@ lexemes:
   - {form: "\u00B7tur", after: {endsIn: "{VL}*"}, free: true}  # REVIEW: after a half-space, as the course writes it
 - id: lexeme:p3pl
   realises: {Number: Plur}
-  'on': {at: after, pos: [VERB, AUX], has: {Person: '3'}, lacks: [Number]}
+  'on': {at: after, pos: [VERB, AUX], has: {Person: '3'}}
   gloss: {en: '-lar, -lär: they (after the third person: bardilar, baradurlar)'}
   notes: {en: 'derlär "they say, they call"; after the past, bardilar "they went". It may be left out: ular Türk "they are Turks", ular bardi "they went".'}
   allomorphs:
@@ -2345,7 +2345,7 @@ lexemes:
   - {form: "ṗarwardi\u0329gār", free: true, spelled: {chg-Arab/standard: ["فروردیکار"]}}  # REVIEW: a scribe's other spelling, or the course's other reading of it
 - id: lexeme:pass
   realises: {Voice: Pass}
-  'on': {at: after, pos: [VERB], lacks: [Voice, Polarity, Tense, Aspect, Mood, VerbForm]}
+  'on': {at: after, pos: [VERB]}
   gloss: {en: '-il-, -l-, -n-: the passive'}
   notes: {en: 'išit- "to hear" gives išitil- "to be heard": qulaqiǧa āwāz išitildi "a voice reached his ear".'}
   allomorphs:
@@ -2353,7 +2353,7 @@ lexemes:
   - {form: "l", free: true}
 - id: lexeme:past
   realises: {Tense: Past, VerbForm: Fin}
-  'on': {at: after, pos: [VERB, AUX], lacks: [Tense, Aspect, Mood, VerbForm]}
+  'on': {at: after, pos: [VERB, AUX], outside: [Voice, Polarity]}
   requires: [Person]
   gloss: {en: '-di, -du, -dü (-ti, -tu after a voiceless consonant): the past; alone, he, she, it did, or they did'}
   notes: {en: 'The simple past tells what happened: bardi "she went", boldi "he became". A person ending follows it (-m, -ŋ, -ŋiz, -q, -ŋlar, -lar): bardim "I went", barduq "we went", bardilar "they went". The scribes write -duq far more than -dük, whatever the vowels.'}
@@ -2382,7 +2382,7 @@ lexemes:
   readings: {schluessel: pāy·taḫt}
 - id: lexeme:pcp
   realises: {Tense: Past, VerbForm: Part}
-  'on': {at: after, pos: [VERB, AUX], lacks: [Tense, Aspect, Mood, VerbForm]}
+  'on': {at: after, pos: [VERB, AUX], outside: [Voice, Polarity]}
   gloss: {en: '-ǧan, -gän (-qan, -kän): who did, which was; (with -da) when'}
   notes: {en: 'The past participle: kälgän kiši "the man who came". With -da it says when: taŋ atqanda "when dawn broke", šaharǧa kälgändä "when he came to the city".'}
   allomorphs:
@@ -2405,7 +2405,7 @@ lexemes:
   - {form: "ṗi\u0329šür", free: true, spelled: {chg-Arab/standard: ["فیشور"]}}  # REVIEW: a scribe's other spelling, or the course's other reading of it
 - id: lexeme:pl
   realises: {Number: Plur}
-  'on': {at: after, pos: [NOUN, PROPN, PRON, ADV], lacks: [Case, 'Person[psor]']}
+  'on': {at: after, pos: [NOUN, PROPN, PRON, ADV]}
   gloss: {en: '-lar, -lär: the plural'}
   notes: {en: '-lar after a back vowel (a, o, u: atlar "horses"), -lär after a front one (ä, ö, ü, and mostly i, e: öylär "houses"); the script writes both لار. After a number the noun stays singular: üč aṭ "three horses".'}
   allomorphs:
@@ -2413,7 +2413,7 @@ lexemes:
   - {form: "\u00B7lAr", free: true}  # REVIEW: after a half-space, as the course writes it
 - id: lexeme:poss1p
   realises: {'Number[psor]': Plur, 'Person[psor]': '1'}
-  'on': {at: after, pos: [NOUN, PROPN, NUM, ADV, ADJ], lacks: [Case, 'Person[psor]'], or: [{pos: [PRON], has: {Reflex: 'Yes'}, lacks: [Case, 'Person[psor]']}]}  # a pronoun only as öz (özüm)
+  'on': {at: after, pos: [NOUN, PROPN, NUM, ADV, ADJ], outside: ['lexeme:pl'], or: [{pos: [PRON], has: {Reflex: 'Yes'}}]}  # a pronoun only as öz (özüm)
   gloss: {en: '-miz (after a vowel), -imiz, -umiz, -ümiz: our'}
   notes: {en: pādišāhimiz "our king".}
   allomorphs:
@@ -2427,7 +2427,7 @@ lexemes:
   - {form: "ymi\u0326z", after: {endsIn: "{V}*"}, free: true}
 - id: lexeme:poss1s
   realises: {'Number[psor]': Sing, 'Person[psor]': '1'}
-  'on': {at: after, pos: [NOUN, PROPN, NUM, ADV, ADJ], lacks: [Case, 'Person[psor]'], or: [{pos: [PRON], has: {Reflex: 'Yes'}, lacks: [Case, 'Person[psor]']}]}  # a pronoun only as öz (özüm)
+  'on': {at: after, pos: [NOUN, PROPN, NUM, ADV, ADJ], outside: ['lexeme:pl'], or: [{pos: [PRON], has: {Reflex: 'Yes'}}]}  # a pronoun only as öz (özüm)
   gloss: {en: '-m (after a vowel), -im, -um, -üm: my'}
   notes: {en: 'anam "my mother", atim "my name", öyüm "my house".'}
   allomorphs:
@@ -2437,7 +2437,7 @@ lexemes:
   - {form: "im"}  # REVIEW: -im
 - id: lexeme:poss2
   realises: {'Person[psor]': '2', Polite: Form}
-  'on': {at: after, pos: [NOUN, PROPN, NUM, ADV, ADJ], lacks: [Case, 'Person[psor]'], or: [{pos: [PRON], has: {Reflex: 'Yes'}, lacks: [Case, 'Person[psor]']}]}  # a pronoun only as öz (özüm)
+  'on': {at: after, pos: [NOUN, PROPN, NUM, ADV, ADJ], outside: ['lexeme:pl'], or: [{pos: [PRON], has: {Reflex: 'Yes'}}]}  # a pronoun only as öz (özüm)
   gloss: {en: '-ŋiz (after a vowel), -iŋiz, -uŋiz, -üŋiz: your, politely or to several'}
   notes: {en: 'atiŋiz "your name". With -lar after it, for several people or for respect, it is poss2pl: pādišāhiŋizlar "your king".'}
   allomorphs:
@@ -2446,7 +2446,7 @@ lexemes:
   - {form: "iŋi\u0326z", free: true}
 - id: lexeme:poss2pl
   realises: {'Number[psor]': Plur, 'Person[psor]': '2'}
-  'on': {at: after, pos: [NOUN, PROPN, NUM, ADV, ADJ], lacks: [Case, 'Person[psor]'], or: [{pos: [PRON], has: {Reflex: 'Yes'}, lacks: [Case, 'Person[psor]']}]}  # a pronoun only as öz (özüm)
+  'on': {at: after, pos: [NOUN, PROPN, NUM, ADV, ADJ], outside: ['lexeme:pl'], or: [{pos: [PRON], has: {Reflex: 'Yes'}}]}  # a pronoun only as öz (özüm)
   gloss: {en: '-iŋizlar, -ŋizlar (after a vowel): your (to several people, or with respect)'}
   notes: {en: 'pādišāhiŋizlar "your king", ʿālimiŋizlar "your scholars": the -lar is the possessor''s, not the noun''s (Schluessel 6.1 gives the 2nd person plural as -Vŋlar).'}
   allomorphs:
@@ -2455,7 +2455,7 @@ lexemes:
   - {form: "iŋi\u0326zlAr", free: true}
 - id: lexeme:poss2s
   realises: {'Number[psor]': Sing, 'Person[psor]': '2'}
-  'on': {at: after, pos: [NOUN, PROPN, NUM, ADV, ADJ], lacks: [Case, 'Person[psor]'], or: [{pos: [PRON], has: {Reflex: 'Yes'}, lacks: [Case, 'Person[psor]']}]}  # a pronoun only as öz (özüm)
+  'on': {at: after, pos: [NOUN, PROPN, NUM, ADV, ADJ], outside: ['lexeme:pl'], or: [{pos: [PRON], has: {Reflex: 'Yes'}}]}  # a pronoun only as öz (özüm)
   gloss: {en: '-ŋ (after a vowel), -iŋ, -uŋ, -üŋ: your, to a friend'}
   allomorphs:
   - {form: "ŋ", after: {endsIn: "{V}*"}}
@@ -2463,7 +2463,7 @@ lexemes:
   - {form: "ŋ", free: true}
 - id: lexeme:poss3
   realises: {'Person[psor]': '3'}
-  'on': {at: after, pos: [NOUN, PROPN, NUM, ADV, ADJ], lacks: [Case, 'Person[psor]'], or: [{pos: [PRON], has: {Reflex: 'Yes'}, lacks: [Case, 'Person[psor]']}]}  # a pronoun only as öz (özüm)
+  'on': {at: after, pos: [NOUN, PROPN, NUM, ADV, ADJ], outside: ['lexeme:pl'], or: [{pos: [PRON], has: {Reflex: 'Yes'}}]}  # a pronoun only as öz (özüm)
   gloss: {en: '-i (after a consonant), -si (after a vowel): his, her, its, their'}
   notes: {en: 'The thing owned takes the suffix: mewä "fruit", mewäsi "its fruit"; el "people", eli "its people". su "water" makes suyi.'}
   allomorphs:
@@ -2476,42 +2476,42 @@ lexemes:
   - {spelled: {chg-Arab/standard: [یی]}}  # REVIEW: the course's segmentation of a token the rules write otherwise (docs/rules/chg.md)
 - id: lexeme:pp1p
   realises: {Number: Plur, Person: '1'}
-  'on': {at: after, pos: [VERB, AUX], has: {Tense: Past, VerbForm: Fin}, lacks: [Person, Evident], or: [{pos: [VERB, AUX], has: {Mood: Cnd}, lacks: [Person]}]}
+  'on': {at: after, pos: [VERB, AUX], has: {Tense: Past, VerbForm: Fin}, lacks: [Evident], or: [{pos: [VERB, AUX], has: {Mood: Cnd}}]}
   gloss: {en: '-q, -k: we (after the past -di and the conditional -sa)'}
   notes: {en: 'barduq "we went", barsaq "if we go". The scribes write -q far more than -k, whatever the vowels.'}
   allomorphs:
   - {form: "K"}  # REVIEW: S 6.3.2: -q/-k
 - id: lexeme:pp1s
   realises: {Number: Sing, Person: '1'}
-  'on': {at: after, pos: [VERB, AUX], has: {Tense: Past, VerbForm: Fin}, lacks: [Person, Evident], or: [{pos: [VERB, AUX], has: {Mood: Cnd}, lacks: [Person]}]}
+  'on': {at: after, pos: [VERB, AUX], has: {Tense: Past, VerbForm: Fin}, lacks: [Evident], or: [{pos: [VERB, AUX], has: {Mood: Cnd}}]}
   gloss: {en: '-m: I (after the past -di and the conditional -sa)'}
   notes: {en: 'bardim "I went", barsam "if I go". These person endings follow the past and the conditional; -män, -sän, -siz, -miz, -sizlär follow the present and a predicate.'}
   allomorphs:
   - {form: "m"}
 - id: lexeme:pp2
   realises: {Person: '2', Polite: Form}
-  'on': {at: after, pos: [VERB, AUX], has: {Tense: Past, VerbForm: Fin}, lacks: [Person, Evident], or: [{pos: [VERB, AUX], has: {Mood: Cnd}, lacks: [Person]}]}
+  'on': {at: after, pos: [VERB, AUX], has: {Tense: Past, VerbForm: Fin}, lacks: [Evident], or: [{pos: [VERB, AUX], has: {Mood: Cnd}}]}
   gloss: {en: '-ŋiz: you, politely or to several (after the past -di and the conditional -sa)'}
   notes: {en: 'bardiŋiz "you went".'}
   allomorphs:
   - {form: "ŋiz"}
 - id: lexeme:pp2pl
   realises: {Number: Plur, Person: '2'}
-  'on': {at: after, pos: [VERB, AUX], has: {Tense: Past, VerbForm: Fin}, lacks: [Person, Evident], or: [{pos: [VERB, AUX], has: {Mood: Cnd}, lacks: [Person]}]}
+  'on': {at: after, pos: [VERB, AUX], has: {Tense: Past, VerbForm: Fin}, lacks: [Evident], or: [{pos: [VERB, AUX], has: {Mood: Cnd}}]}
   gloss: {en: '-ŋlar: you, to several people (after the past -di and the conditional -sa)'}
   notes: {en: 'bardiŋlar "you (all) went".'}
   allomorphs:
   - {form: "ŋlAr"}
 - id: lexeme:pp2s
   realises: {Number: Sing, Person: '2'}
-  'on': {at: after, pos: [VERB, AUX], has: {Tense: Past, VerbForm: Fin}, lacks: [Person, Evident], or: [{pos: [VERB, AUX], has: {Mood: Cnd}, lacks: [Person]}]}
+  'on': {at: after, pos: [VERB, AUX], has: {Tense: Past, VerbForm: Fin}, lacks: [Evident], or: [{pos: [VERB, AUX], has: {Mood: Cnd}}]}
   gloss: {en: '-ŋ: you, to one person you know well (after the past -di and the conditional -sa)'}
   notes: {en: 'bardiŋ "you went". Asked after -sa it is a polite request (Schluessel 16.7): saqlap bärsäŋ? "would you keep it for me?".'}
   allomorphs:
   - {form: "ŋ"}
 - id: lexeme:pres
   realises: {Tense: Pres, VerbForm: Fin}
-  'on': {at: after, pos: [VERB, AUX], lacks: [Tense, Aspect, Mood, VerbForm]}
+  'on': {at: after, pos: [VERB, AUX], outside: [Voice, Polarity]}
   requires: [Person]
   gloss: {en: '-a, -ä (-y after a vowel): the present-future: does, is doing, will do'}
   notes: {en: 'The stem takes -a or -ä, then a person ending: baradur "goes, is going, will go" (-dur for he, she, it). Unit 5 has the other persons. After a vowel it is -y, as after the negative -ma-: qilmaydur "he does not do".'}
@@ -3463,7 +3463,7 @@ lexemes:
   readings: {schluessel: uzun}
 - id: lexeme:vol-1s
   realises: {Mood: Opt, Number: Sing, Person: '1', VerbForm: Fin}
-  'on': {at: after, pos: [VERB, AUX], lacks: [Tense, Aspect, Mood, VerbForm]}
+  'on': {at: after, pos: [VERB, AUX], outside: [Voice, Polarity]}
   gloss: {en: '-ayin, -äyin: let me, I shall'}
   notes: {en: söz sorayin "let me ask (something)" (Schluessel 15.16); the first person of -ay.}
   allomorphs:

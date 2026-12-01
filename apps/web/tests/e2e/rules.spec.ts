@@ -78,7 +78,7 @@ test("a lexeme is put through the rules as it is changed, kept in the address, a
   await expect(root.locator("[data-attached]")).toHaveCount(0);
   await expect(root.locator("[data-rules-missing]").first()).toHaveAttribute("data-rules-missing", /\S/u);
   await expect(root.locator("[data-feature]")).toHaveCount(0);
-  // The present's lexemes and -ni, each offered once it can merge and written where it merges: the result follows each change.
+  // The present's lexemes and -ni, each offered and written where it stands: the result follows each change.
   for (const id of ["impf-2", "fs.verb", "ind", "obj-1sg"]) {
     await root.locator("[data-field=rules-add]").fill(id);
     await root.locator(`[data-picker="rules-add"] [data-pick="lexeme:${id}"]`).click();
@@ -140,18 +140,18 @@ test("a lexicon no course uses: what brings a feature is found by its name, and 
   await expect(root.locator('[data-around=before] [data-attached="lexeme:impf-3"]')).toBeVisible();
   await add.locator("[data-action=lexicon-filter-clear]").click();
 
-  // Only what merges onto the word as it stands: no second tense, no mood before the number, no suffix before it is whole.
+  // What can belong to the word, whatever was added first (ADR 0158, amended 2026-12-01): no second tense, but the
+  // object suffix and the mood before the number, each written where it stands and the word incomplete until then.
   const offered = (id: string) => add.locator(`[data-pick="lexeme:${id}"]`);
   await root.locator("[data-field=rules-add]").fill("perf-3ms");
   await expect(offered("perf-3ms")).toHaveCount(0);
-  await root.locator("[data-field=rules-add]").fill("obj-3ms");
-  await expect(offered("obj-3ms")).toHaveCount(0);
-  await root.locator("[data-field=rules-add]").fill("ind");
-  await expect(offered("ind")).toHaveCount(0);
-  for (const id of ["mpl", "ind", "obj-3ms"]) {
+  for (const id of ["obj-3ms", "ind"]) {
     await root.locator("[data-field=rules-add]").fill(id);
     await offered(id).click();
   }
+  await expect(root.locator("[data-rules-live] [data-rules-missing]").first()).toHaveAttribute("data-rules-missing", /Number/u);
+  await root.locator("[data-field=rules-add]").fill("mpl");
+  await offered("mpl").click();
   await expect(root.locator("[data-around=after] [data-attached]")).toHaveCount(3);
   expect(await root.locator("[data-around=after] [data-attached]").evaluateAll((els) => els.map((e) => e.getAttribute("data-attached")))).toEqual([
     "lexeme:mpl",

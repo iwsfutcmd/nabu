@@ -5,7 +5,7 @@ provenance: {author: 'llm:claude@grc-draft-v1', status: draft}
 lexemes:
 - id: lexeme:1pl
   realises: {Number: Plur, Person: '1'}
-  'on': {at: after, pos: [VERB, AUX], has: {VerbForm: Fin}, lacks: [Person]}
+  'on': {at: after, pos: [VERB, AUX], has: {VerbForm: Fin}, outside: [Voice]}
   gloss: {en: 'we: the verb''s ending (-ομεν, -ομεθα)'}
   allomorphs:
   - {form: ομεθᾰ, after: {pos: VERB, feats: {Aspect: Imp, Tense: Past}}, base: {ends: ομαι}}  # REVIEW: rule:grc-imperfect-middle|1pl (CGCG 11.22-11.30, 12.4)
@@ -32,7 +32,7 @@ lexemes:
   - {form: ομεν, after: {pos: VERB, feats: {Mood: Ind, Tense: Pres}}}  # REVIEW: rule:grc-present|1pl (CGCG 12.3, 12.7)
 - id: lexeme:1sg
   realises: {Number: Sing, Person: '1'}
-  'on': {at: after, pos: [VERB, AUX], has: {VerbForm: Fin}, lacks: [Person]}
+  'on': {at: after, pos: [VERB, AUX], has: {VerbForm: Fin}, outside: [Voice]}
   gloss: {en: 'I: the verb''s ending (-ω, -ομαι; -ον, -ᾰ in the past)'}
   allomorphs:
   - {form: ομην, after: {pos: VERB, feats: {Aspect: Imp, Tense: Past}}, base: {ends: ομαι}}  # REVIEW: rule:grc-imperfect-middle|1sg (CGCG 11.22-11.30, 12.4)
@@ -59,7 +59,7 @@ lexemes:
   - {form: ω, after: {pos: VERB, feats: {Mood: Ind, Tense: Pres}}}  # REVIEW: rule:grc-present|1sg (CGCG 12.3, 12.7)
 - id: lexeme:2pl
   realises: {Number: Plur, Person: '2'}
-  'on': {at: after, pos: [VERB, AUX], has: {VerbForm: Fin}, lacks: [Person]}
+  'on': {at: after, pos: [VERB, AUX], has: {VerbForm: Fin}, outside: [Voice]}
   gloss: {en: 'you (several people): the verb''s ending (-ετε, -εσθε)'}
   allomorphs:
   - {form: εσθε, after: {pos: VERB, feats: {Aspect: Imp, Tense: Past}}, base: {ends: ομαι}}  # REVIEW: rule:grc-imperfect-middle|2pl (CGCG 11.22-11.30, 12.4)
@@ -86,7 +86,7 @@ lexemes:
   - {form: ετε, after: {pos: VERB, feats: {Mood: Ind, Tense: Pres}}}  # REVIEW: rule:grc-present|2pl (CGCG 12.3, 12.7)
 - id: lexeme:2sg
   realises: {Number: Sing, Person: '2'}
-  'on': {at: after, pos: [VERB, AUX], has: {VerbForm: Fin}, lacks: [Person]}
+  'on': {at: after, pos: [VERB, AUX], has: {VerbForm: Fin}, outside: [Voice]}
   gloss: {en: 'you (one person): the verb''s ending (-εις, -ῃ; -ες, -ᾰς in the past)'}
   allomorphs:
   - {form: ου, after: {pos: VERB, feats: {Aspect: Imp, Tense: Past}}, base: {ends: ομαι}}  # REVIEW: rule:grc-imperfect-middle|2sg (CGCG 11.22-11.30, 12.4)
@@ -113,7 +113,7 @@ lexemes:
   - {form: εις, after: {pos: VERB, feats: {Mood: Ind, Tense: Pres}}}  # REVIEW: rule:grc-present|2sg (CGCG 12.3, 12.7)
 - id: lexeme:3pl
   realises: {Number: Plur, Person: '3'}
-  'on': {at: after, pos: [VERB, AUX], has: {VerbForm: Fin}, lacks: [Person]}
+  'on': {at: after, pos: [VERB, AUX], has: {VerbForm: Fin}, outside: [Voice]}
   gloss: {en: 'they: the verb''s ending (-ουσι(ν), -ονται; -ον, -ᾰν in the past)'}
   allomorphs:
   - {form: οντο, after: {pos: VERB, feats: {Aspect: Imp, Tense: Past}}, base: {ends: ομαι}}  # REVIEW: rule:grc-imperfect-middle|3pl (CGCG 11.22-11.30, 12.4)
@@ -140,7 +140,7 @@ lexemes:
   - {form: ουσῐ(ν), after: {pos: VERB, feats: {Mood: Ind, Tense: Pres}}}  # REVIEW: rule:grc-present|3pl (CGCG 12.3, 12.7)
 - id: lexeme:3sg
   realises: {Number: Sing, Person: '3'}
-  'on': {at: after, pos: [VERB, AUX], has: {VerbForm: Fin}, lacks: [Person]}
+  'on': {at: after, pos: [VERB, AUX], has: {VerbForm: Fin}, outside: [Voice]}
   gloss: {en: 'he, she, it: the verb''s ending (-ει, -εται; -ε(ν) in the past)'}
   allomorphs:
   - {form: ετο, after: {pos: VERB, feats: {Aspect: Imp, Tense: Past}}, base: {ends: ομαι}}  # REVIEW: rule:grc-imperfect-middle|3sg (CGCG 11.22-11.30, 12.4)
@@ -167,7 +167,7 @@ lexemes:
   - {form: ει, after: {pos: VERB, feats: {Mood: Ind, Tense: Pres}}}  # REVIEW: rule:grc-present|3sg (CGCG 12.3, 12.7)
 - id: lexeme:acc.pl
   realises: {Case: Acc, Number: Plur}
-  'on': {at: after, pos: [NOUN, PROPN], lacks: [Case, Number], or: [{pos: [ADJ, DET, PRON], needs: [Gender], lacks: [Case, Number]}]}
+  'on': {at: after, pos: [NOUN, PROPN], outside: [Gender, Degree], or: [{pos: [ADJ, DET, PRON], needs: [Gender]}]}
   gloss: {en: 'the objects, several: its ending (-ους, -ᾱς, -ᾰς)'}
   allomorphs:
   - {form: ᾰς, after: {class: third}}  # REVIEW: rule:grc-third|acc-pl (CGCG 4.31-4.35)
@@ -196,7 +196,7 @@ lexemes:
   - {form: ᾰ, base: {endsIn: '{OS}*ν'}}  # REVIEW: rule:grc-second-neuter|pl (CGCG 4.24)
 - id: lexeme:acc.sg
   realises: {Case: Acc, Number: Sing}
-  'on': {at: after, pos: [NOUN, PROPN], lacks: [Case, Number], or: [{pos: [ADJ, DET, PRON], needs: [Gender], lacks: [Case, Number]}]}
+  'on': {at: after, pos: [NOUN, PROPN], outside: [Gender, Degree], or: [{pos: [ADJ, DET, PRON], needs: [Gender]}]}
   gloss: {en: 'the object, one: its ending (-ον, -ην, -ᾰ)'}
   allomorphs:
   - {form: ᾰ, after: {class: third}}  # REVIEW: rule:grc-third|acc-sg (CGCG 4.31-4.35)
@@ -309,7 +309,7 @@ lexemes:
   spelled: {grc-Grek/polytonic: [ἄνθρωπος]}
 - id: lexeme:aor
   realises: {Mood: Ind, Tense: Past, VerbForm: Fin}
-  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  'on': {at: after, pos: [VERB, AUX]}
   requires: [Number, Person]
   gloss: {en: 'the aorist: did (once): -σ- (ἐπαίδευσα), or a stem of its own (εἶπον, κατέβην)'}
   notes: {en: 'REVIEW: the course tags the aorist Tense=Past with no aspect; its imperfect is Aspect=Imp. A second, root or liquid aorist has its own stem, listed on the verb, and no σ (CGCG 13.4-13.50).'}
@@ -321,7 +321,7 @@ lexemes:
   - {form: σ, after: {pos: VERB}}  # REVIEW: rule:grc-aorist|s (CGCG 13.4, 13.6-13.7)
 - id: lexeme:aor.sub
   realises: {Mood: Sub, Tense: Past, VerbForm: Fin}
-  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  'on': {at: after, pos: [VERB, AUX]}
   requires: [Number, Person]
   gloss: {en: 'the aorist subjunctive: -σ- with long-vowel endings (μὴ ποιήσητε, don''t do it!)'}
   notes: {en: 'REVIEW: with μή, a prohibition (CGCG 13.4, 38.34); tagged Tense=Past, as the aorist is.'}
@@ -454,7 +454,7 @@ lexemes:
   spelled: {grc-Grek/polytonic: [χθές]}
 - id: lexeme:cmp
   realises: {Degree: Cmp}
-  'on': {at: after, pos: [ADJ], lacks: [Degree, Gender, Case]}
+  'on': {at: after, pos: [ADJ]}
   gloss: {en: '-ότερος, -ώτερος: more, -er (the comparative: σοφώτερος, wiser)'}
   notes: {en: 'The one compared with goes in the genitive (than). -ώτερος after a short syllable (σοφώτερος), -ότερος after a long one (δεινότερος): rule:grc-comparative|omega (CGCG 5.36-5.38).'}
   allomorphs:
@@ -467,7 +467,7 @@ lexemes:
   spelled: {grc-Grek/polytonic: [Δαρεῖος]}
 - id: lexeme:dat.pl
   realises: {Case: Dat, Number: Plur}
-  'on': {at: after, pos: [NOUN, PROPN], lacks: [Case, Number], or: [{pos: [ADJ, DET, PRON], needs: [Gender], lacks: [Case, Number]}]}
+  'on': {at: after, pos: [NOUN, PROPN], outside: [Gender, Degree], or: [{pos: [ADJ, DET, PRON], needs: [Gender]}]}
   gloss: {en: 'to, for, several: its ending (-οις, -αις, -σι(ν))'}
   allomorphs:
   - {form: σῐ(ν), after: {class: third}}  # REVIEW: rule:grc-third|dat-pl (CGCG 4.31-4.35)
@@ -490,7 +490,7 @@ lexemes:
   - {form: οις, base: {endsIn: '{OS}*ν'}}  # REVIEW: rule:grc-second-neuter|dat-pl (CGCG 4.24)
 - id: lexeme:dat.sg
   realises: {Case: Dat, Number: Sing}
-  'on': {at: after, pos: [NOUN, PROPN], lacks: [Case, Number], or: [{pos: [ADJ, DET, PRON], needs: [Gender], lacks: [Case, Number]}]}
+  'on': {at: after, pos: [NOUN, PROPN], outside: [Gender, Degree], or: [{pos: [ADJ, DET, PRON], needs: [Gender]}]}
   gloss: {en: 'to, for, one: its ending (-ῳ, -ῃ, -ι)'}
   allomorphs:
   - {form: ῐ, after: {class: third}}  # REVIEW: rule:grc-third|dat-sg (CGCG 4.31-4.35)
@@ -552,7 +552,7 @@ lexemes:
   spelled: {grc-Grek/polytonic: [διπλοῦς]}
 - id: lexeme:dir.pl
   realises: {Case: 'Acc,Nom', Number: Plur}
-  'on': {at: after, pos: [NOUN, PROPN, ADJ, DET, PRON], has: {Gender: Neut}, lacks: [Case, Number]}
+  'on': {at: after, pos: [NOUN, PROPN, ADJ, DET, PRON], has: {Gender: Neut}, outside: [Gender, Degree]}
   gloss: {en: 'a neuter''s one form as subject and object, several (τέκνα, ταῦτα)'}
   notes: {en: 'REVIEW: the course tags it Acc,Nom (no vocative), where the singular''s is Acc,Nom,Voc.'}
   allomorphs:
@@ -572,7 +572,7 @@ lexemes:
   - {form: ᾰ, base: {endsIn: '{OS}*ν'}}  # REVIEW: rule:grc-second-neuter|pl (CGCG 4.24)
 - id: lexeme:dir.sg
   realises: {Case: 'Acc,Nom,Voc', Number: Sing}
-  'on': {at: after, pos: [NOUN, PROPN, ADJ, DET, PRON], has: {Gender: Neut}, lacks: [Case, Number]}
+  'on': {at: after, pos: [NOUN, PROPN, ADJ, DET, PRON], has: {Gender: Neut}, outside: [Gender, Degree]}
   gloss: {en: 'a neuter''s one form as subject, object and when called, one (τέκνον, ὄνομα, τό)'}
   notes: {en: 'REVIEW: the course tags a neuter''s subject, object and vocative as one case, Acc,Nom,Voc; so it is one lexeme, for neuters alone.'}
   allomorphs:
@@ -740,13 +740,13 @@ lexemes:
   spelled: {grc-Grek/polytonic: [ἔξω]}
 - id: lexeme:fem
   realises: {Gender: Fem}
-  'on': {at: after, pos: [ADJ, DET, PRON, NOUN], lacks: [Gender, Case]}
+  'on': {at: after, pos: [ADJ, DET, PRON, NOUN], outside: [Degree]}
   gloss: {en: 'feminine: no ending of its own (σοφὴ γυνή, ἡ)'}
   allomorphs:
   - {form: ''}  # REVIEW: a zero; the ending after it reads it
 - id: lexeme:fut
   realises: {Mood: Ind, Tense: Fut, VerbForm: Fin}
-  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  'on': {at: after, pos: [VERB, AUX]}
   requires: [Number, Person]
   gloss: {en: 'the future: will do: -σ- (παιδεύσω); no σ in a contracted future (μενῶ, ἐρῶ)'}
   notes: {en: 'An active verb whose future is middle (ἀκούω, ἀκούσομαι) is stated so by its class (CGCG 15.2-15.40).'}
@@ -764,7 +764,7 @@ lexemes:
   - {spelled: {grc-Grek/polytonic: [γ’]}}
 - id: lexeme:gen.pl
   realises: {Case: Gen, Number: Plur}
-  'on': {at: after, pos: [NOUN, PROPN], lacks: [Case, Number], or: [{pos: [ADJ, DET, PRON], needs: [Gender], lacks: [Case, Number]}]}
+  'on': {at: after, pos: [NOUN, PROPN], outside: [Gender, Degree], or: [{pos: [ADJ, DET, PRON], needs: [Gender]}]}
   gloss: {en: 'of, several: its ending (-ων)'}
   allomorphs:
   - {form: ων, after: {class: third}}  # REVIEW: rule:grc-third|gen-pl (CGCG 4.31-4.35)
@@ -783,7 +783,7 @@ lexemes:
   - {form: ων, base: {endsIn: '{OS}*ν'}}  # REVIEW: rule:grc-second-neuter|gen-pl (CGCG 4.24)
 - id: lexeme:gen.sg
   realises: {Case: Gen, Number: Sing}
-  'on': {at: after, pos: [NOUN, PROPN], lacks: [Case, Number], or: [{pos: [ADJ, DET, PRON], needs: [Gender], lacks: [Case, Number]}]}
+  'on': {at: after, pos: [NOUN, PROPN], outside: [Gender, Degree], or: [{pos: [ADJ, DET, PRON], needs: [Gender]}]}
   gloss: {en: 'of, one: its ending (-ου, -ης, -ος)'}
   allomorphs:
   - {form: ος, after: {class: third}}  # REVIEW: rule:grc-third|gen-sg (CGCG 4.31-4.35)
@@ -995,7 +995,7 @@ lexemes:
   - {feats: {Case: Acc, Number: Plur}, form: ῡ̔μᾶς, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
 - id: lexeme:imp.2pl
   realises: {Mood: Imp, Number: Plur, Person: '2', VerbForm: Fin}
-  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  'on': {at: after, pos: [VERB, AUX]}
   gloss: {en: 'a command to several people: -ετε, -εσθε (λέγετε, πορεύεσθε)'}
   notes: {en: 'REVIEW: the present''s endings, as imp.2sg''s (CGCG 11.29).'}
   allomorphs:
@@ -1003,7 +1003,7 @@ lexemes:
   - {form: ετε, after: {pos: VERB}}  # REVIEW: rule:grc-imperative|2pl (CGCG 11.29)
 - id: lexeme:imp.2sg
   realises: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}
-  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  'on': {at: after, pos: [VERB, AUX]}
   gloss: {en: 'a command to one person: -ε, -ου (λέγε, say!; πορεύου, go!)'}
   notes: {en: 'REVIEW: the course''s imperative names no aspect: these are the present''s endings (CGCG 11.29); an aorist imperative is stored (πρόσελθε, ἀπόδος).'}
   allomorphs:
@@ -1011,7 +1011,7 @@ lexemes:
   - {form: ε, after: {pos: VERB}}  # REVIEW: rule:grc-imperative|2sg (CGCG 11.29)
 - id: lexeme:impf
   realises: {Aspect: Imp, Mood: Ind, Tense: Past, VerbForm: Fin}
-  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  'on': {at: after, pos: [VERB, AUX]}
   requires: [Number, Person]
   gloss: {en: 'the imperfect: was doing, used to do (ἔλεγον); no ending of its own'}
   notes: {en: 'The augment ἐ- before the stem (ἔλεγον, ἤκουον) is a rule of the past indicative''s (rule:grc-augment), and the past endings say the person (CGCG 11.35-11.40, 12.3).'}
@@ -1019,7 +1019,7 @@ lexemes:
   - {form: '', after: {pos: VERB}}  # REVIEW: rule:grc-imperfect (CGCG 12.3, 12.8)
 - id: lexeme:inf
   realises: {VerbForm: Inf}
-  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  'on': {at: after, pos: [VERB, AUX]}
   gloss: {en: 'the infinitive: to do: -ειν, -εσθαι (λέγειν, to say; πορεύεσθαι, to go)'}
   allomorphs:
   - {form: εσθαι, after: {pos: VERB}, base: {ends: ομαι}}  # REVIEW: rule:grc-infinitive-middle|present (CGCG 11.32)
@@ -1133,7 +1133,7 @@ lexemes:
   - {feats: {Aspect: Imp, Mood: Ind, Tense: Past}, stem: -μᾰνθᾰν, status: pinned}
 - id: lexeme:masc
   realises: {Gender: Masc}
-  'on': {at: after, pos: [ADJ, DET, PRON, NOUN], lacks: [Gender, Case]}
+  'on': {at: after, pos: [ADJ, DET, PRON, NOUN], outside: [Degree]}
   gloss: {en: 'masculine: no ending of its own (σοφὸς ἀνήρ, ὁ)'}
   notes: {en: 'REVIEW: a word that agrees takes the gender of its noun, and the case ending after it says it: σοφός, σοφή, σοφόν. A noun has its gender of itself; παῖς, a boy or a girl, takes this one (ADR
       0158, the owner''s answer A).'}
@@ -1182,7 +1182,7 @@ lexemes:
   - {feats: {Case: Voc, Number: Sing}, form: μῆτερ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
 - id: lexeme:mid
   realises: {Voice: Mid}
-  'on': {at: after, pos: [VERB], has: {Tense: Pres}, lacks: [Person]}
+  'on': {at: after, pos: [VERB], has: {Tense: Pres}}
   gloss: {en: 'the middle-passive: the middle endings on an active verb (-ονται)'}
   notes: {en: 'REVIEW: the course tags Voice=Mid only where an active verb takes the middle endings; a verb cited in -ομαι takes them of itself (CGCG 12.4).'}
   allomorphs:
@@ -1201,13 +1201,13 @@ lexemes:
   - {spelled: {grc-Grek/polytonic: [νεώτερός]}}
 - id: lexeme:neut
   realises: {Gender: Neut}
-  'on': {at: after, pos: [ADJ, DET, PRON, NOUN], lacks: [Gender, Case]}
+  'on': {at: after, pos: [ADJ, DET, PRON, NOUN], outside: [Degree]}
   gloss: {en: 'neuter: no ending of its own (σοφὸν τέκνον, τό)'}
   allomorphs:
   - {form: ''}  # REVIEW: a zero; the ending after it reads it
 - id: lexeme:nom.pl
   realises: {Case: 'Nom,Voc', Number: Plur}
-  'on': {at: after, pos: [NOUN, PROPN], lacks: [Case, Number], or: [{pos: [ADJ, DET, PRON], needs: [Gender], lacks: [Case, Number]}]}
+  'on': {at: after, pos: [NOUN, PROPN], outside: [Gender, Degree], or: [{pos: [ADJ, DET, PRON], needs: [Gender]}]}
   gloss: {en: 'the subject, or calling, several: its ending (-οι, -αι, -ες)'}
   notes: {en: 'REVIEW: the course tags the plural''s subject and vocative as one, Nom,Voc.'}
   allomorphs:
@@ -1237,7 +1237,7 @@ lexemes:
   - {form: ᾰ, base: {endsIn: '{OS}*ν'}}  # REVIEW: rule:grc-second-neuter|pl (CGCG 4.24)
 - id: lexeme:nom.sg
   realises: {Case: Nom, Number: Sing}
-  'on': {at: after, pos: [NOUN, PROPN], lacks: [Case, Number], or: [{pos: [ADJ, DET, PRON], needs: [Gender], lacks: [Case, Number]}]}
+  'on': {at: after, pos: [NOUN, PROPN], outside: [Gender, Degree], or: [{pos: [ADJ, DET, PRON], needs: [Gender]}]}
   gloss: {en: 'the subject, one: its ending (λόγος, τύχη, ἀνήρ)'}
   allomorphs:
   - {form: '', after: {class: third}}  # REVIEW: rule:grc-third|nom-sg (CGCG 4.31-4.35)
@@ -1525,7 +1525,7 @@ lexemes:
   spelled: {grc-Grek/polytonic: [πέντε]}
 - id: lexeme:perf
   realises: {Aspect: Perf, Mood: Ind, VerbForm: Fin}
-  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  'on': {at: after, pos: [VERB, AUX]}
   requires: [Number, Person]
   gloss: {en: 'the perfect: has done, and so it stands (ἀφῖξαι, you have come)'}
   notes: {en: 'REVIEW: no rule makes a perfect yet: the course stores each one it writes (ἀφῖξαι, συντετάραξαι, οἶσθα). Tagged with no tense.'}
@@ -1607,7 +1607,7 @@ lexemes:
   spelled: {grc-Grek/polytonic: [ποῦ]}
 - id: lexeme:pres
   realises: {Mood: Ind, Tense: Pres, VerbForm: Fin}
-  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  'on': {at: after, pos: [VERB, AUX]}
   requires: [Number, Person]
   gloss: {en: 'the present: no ending of its own (λέγω, λέγεις)'}
   notes: {en: 'The person''s ending says it: λέγω, λέγεις, λέγει; πορεύομαι, πορεύῃ, πορεύεται (CGCG 12.3-12.7).'}
@@ -1656,7 +1656,7 @@ lexemes:
   spelled: {grc-Grek/polytonic: [πρῶτος]}
 - id: lexeme:ptcp
   realises: {VerbForm: Part}
-  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  'on': {at: after, pos: [VERB, AUX]}
   gloss: {en: 'the participle: -ing (βοώντων, shouting)'}
   notes: {en: 'REVIEW: no rule makes a participle yet (the course tags it VerbForm=Part alone, with no case, gender, number, tense or voice): the course stores each one it writes.'}
   allomorphs:
@@ -1827,7 +1827,7 @@ lexemes:
   spelled: {grc-Grek/polytonic: [τρίτος]}
 - id: lexeme:voc.sg
   realises: {Case: Voc, Number: Sing}
-  'on': {at: after, pos: [NOUN, PROPN], lacks: [Case, Number], or: [{pos: [ADJ, DET, PRON], needs: [Gender], lacks: [Case, Number]}]}
+  'on': {at: after, pos: [NOUN, PROPN], outside: [Gender, Degree], or: [{pos: [ADJ, DET, PRON], needs: [Gender]}]}
   gloss: {en: 'calling one: its ending (ὦ ἄδελφε, Σώκρατες)'}
   allomorphs:
   - {form: '', after: {class: third}}  # REVIEW: rule:grc-third|voc-sg (CGCG 4.31-4.35)

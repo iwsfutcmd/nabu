@@ -806,7 +806,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   kim.that, yuz.face). A derived word is a lexeme of its own (the owner, 2026-11-28: its meaning is not wholly its
   parts'): qoychi, never qoy + ci; its entry names its `base` and `pattern`, its form is the rules' for them
   (docs/rules/chg.md).
-- chg merges (2026-11-28, docs/rules/chg.md): its suffixes say what they merge onto (`on`, `lacks` for the order: stem +
+- chg merges (2026-11-28, docs/rules/chg.md): its suffixes say what they merge onto (`on`, `outside` for the order: stem +
   plural + possessive + case, S 3.4), a noun, name or pronoun requires a case, a verb a form, a finite tense a person;
   the unmarked cells are zeros a token lists with no surface (`nom`, `p3`, `imp.sg`), folded into the base's values;
   each a part where it is heard (ADR 0159: Merging lexemes notes), never scheduled alone. The present's -dur is the verb's person (`p3.dur`); a predicate's person is the copula's, a word of
@@ -1080,13 +1080,19 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - Morphology is merging lexemes (the owner, 2026-11-26): a lexeme has its category and its form, never a switch for
   person, tense or case; every value a word has is brought by a lexeme merged with it (`realises`), zero morphemes
   included (an empty allomorph). A bound lexeme says what it merges onto (`on`: the base's pos, which side it stands, `at`, values the word
-  must have, `has`, a value for a feature, `needs`, or every requirement met, counting what it brings itself, `complete`; merged outward from the base
-  onto the word as it stands, so these are the order on each side, never slots: core `mergeOrder`; the explorer
-  offers only what can merge onto the word now, `addable`), what the word then requires (`requires`: finite-ness requires person and number) and which stem it
-  makes the base take (`selects`, the last in the token winning). A language that states `requires` per category
-  merges: a token is incomplete while a requirement is unmet (`Realisation.missing`), a lexeme merged where its `on`
-  fails is `attach`, a feature brought twice `twice`; a form stored for the merged word covers the lexemes whose
-  values it has (a broken plural). Feature values are abstract: learners learn lexemes. The citation form is a
+  ends up with, `has`, a value for a feature, `needs`, every requirement met, `complete`, a feature no other lexeme brings,
+  `lacks`), what the word then requires (`requires`: finite-ness requires person and number) and which stem it
+  makes the base take (`selects`, the last in the token winning). Merging is order-free (ADR 0158, amended 2026-12-01):
+  a word is its base and a set of lexemes, each `on` read off the finished word (the base's own values and what the
+  other lexemes bring). Each side is written in a derived order (core `mergeOrder`; `realiseToken` takes a token's
+  lexemes in any order): a lexeme stands outside those that bring a value its conditions mention (one onto the
+  `complete` word: outside what the word requires), else where it states so (`on.outside`: `lexeme:` ids or features;
+  stated wins over derived), else as written. Never use `lacks` to order: only to exclude. A base's own values are
+  innermost (no gender onto es nos, whose number, written outside the gender, is its own). The explorer offers what can
+  belong to the word in some completion, whatever was added first (`addable`). A language that states `requires` per category
+  merges: a token is incomplete while a requirement is unmet, or a value it `has` or `needs` is brought by nothing
+  (`Realisation.missing`), a lexeme whose `on` refuses it is `attach`, a feature brought twice `twice`; a form stored
+  for the merged word covers the lexemes whose values it has (a broken plural). Feature values are abstract: learners learn lexemes. The citation form is a
   mnemonic, a named merge. Stage 1 (the engine, conformance/realise-merge.json) is built; apc, chg, uz, fa, hbo, bar, sk, grc, es, yue, lzh and tok are converted (below): every course language.
 - apc merges (2026-11-28, ADR 0159 step 2; docs/rules/apc.md): its tokens list the lexemes that bring a verb's,
   adjective's or noun's values (`{lexeme: ind}, {lexeme: impf-3}, {lexeme: shereb, base: true}, {lexeme: pl.verb}`);
@@ -1115,8 +1121,10 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   `pass` zeros; agreement `fs`, `mp`, `fp`, `ms`; a noun's `sg` ∅, and `pl`, `du`, `cons` with no form of their own
   (the noun stores them). The stems name the values they hold of (wayy Tense=Past, impv Mood=Imp). The perfect's
   shape is named apart from the wayyiqtol's: its endings and dagesh lene onto Aspect=Perf with no tense or Tense=Fut
-  (`lacks`, rewrites' `with`), the profile's contrasts by a form condition's `lacks`. `jus`, `coh`
-  stand for whole stored forms (no person named); pronouns and demonstratives still choose values (REVIEW).
+  (`lacks`, rewrites' `with`), the profile's contrasts by a form condition's `lacks`; the prefixes likewise onto the
+  yiqtol or the wayyiqtol only (`has: {Aspect: Imp, Mood: Ind}`, no tense, or Tense=Past), whose vav states `outside:
+  [Person]`. `jus`, `coh` stand for whole stored forms (no person named); pronouns and demonstratives still choose
+  values (REVIEW).
 - bar merges (2026-11-29, docs/rules/bar.md): its realisation rules are affixes' allomorphs now. A verb's tense or mood
   is a zero (`pres`; `past` and `sub` only after their classes' verbs) and the person an ending (`1sg` … `3pl`; 3sg ∅
   after a past and in the modals); the command is `imp.sg`/`imp.pl`; `ptcp` is a circumfix (g- … -t, an allomorph's

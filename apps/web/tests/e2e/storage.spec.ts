@@ -46,7 +46,7 @@ const deviceOf = (page: Page) =>
   }));
 
 test.describe("the device's database", () => {
-  test.beforeEach(({}, info) => {
+  test.beforeEach(({ page: _ }, info) => {
     test.skip(info.project.name !== "keyboard", "storage is the same on every device");
   });
 

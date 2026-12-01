@@ -1,8 +1,9 @@
 /**
- * The order a token's lexemes are written in follows from what each merges onto (ADR 0158 §2): merged outward
- * from the base, each onto the word as it stands. Every arb token pinned in conformance/realise-arb.json, its
- * lexemes given in any order, is put back by `mergeOrder` into an order that realises the same form; written
- * in an order no merge allows, it is refused.
+ * The order a token's lexemes are written in follows from what each merges onto (ADR 0158 §2, amended 2026-12-01:
+ * derived, never the order they were added in): on each side a lexeme stands outside those that bring a value its
+ * conditions mention. Every arb token pinned in conformance/realise-arb.json, its lexemes given in any order, is put
+ * back by `mergeOrder` into an order that realises the same form; written in another order, it is written so all the
+ * same.
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -42,7 +43,7 @@ describe("mergeOrder", () => {
       const base = v.args.lexemes.find((l) => l.base === true) as WrittenLexeme;
       const others = v.args.lexemes.filter((l) => l.base !== true).map((l) => l.lexeme);
       for (const picked of ordersOf(others)) {
-        const { before, after } = mergeOrder(lang, base.lexeme, base.feats ?? {}, picked);
+        const { before, after } = mergeOrder(lang, base.lexeme, picked);
         const r = realiseToken(lang, [...before.map((lexeme) => ({ lexeme })), base, ...after.map((lexeme) => ({ lexeme }))]);
         const form = r.ok ? r.value.form : `✗ ${r.error.kind}`;
         if (form !== v.expected.value?.form) wrong.push(`${v.id} picked ${picked.join(" ")}: ${form}`);
@@ -51,11 +52,13 @@ describe("mergeOrder", () => {
     expect(wrong.slice(0, 20)).toEqual([]);
   });
 
-  it("refuses a word written in an order no merge allows: a suffix before the mood, the mood before the number", () => {
+  it("writes a word in its derived order whatever order its lexemes are given in: the suffix after the mood, the mood after the number", () => {
     const token = (...after: string[]): readonly WrittenLexeme[] => [{ lexeme: "lexeme:impf-3" }, { lexeme: "lexeme:kataba", base: true }, ...after.map((a) => ({ lexeme: `lexeme:${a}` }))];
-    expect(realiseToken(lang, token("mpl", "ind", "obj-3ms")).ok).toBe(true);
-    expect(realiseToken(lang, token("mpl", "obj-3ms", "ind"))).toMatchObject({ ok: false, error: { kind: "attach", lexeme: "lexeme:obj-3ms", complete: true } });
-    expect(realiseToken(lang, token("ind", "mpl"))).toMatchObject({ ok: false, error: { kind: "attach", lexeme: "lexeme:ind", needs: ["Number"] } });
+    const right = realiseToken(lang, token("mpl", "ind", "obj-3ms"));
+    expect(right.ok).toBe(true);
+    for (const after of [["mpl", "obj-3ms", "ind"], ["obj-3ms", "ind", "mpl"], ["ind", "mpl", "obj-3ms"]]) expect(realiseToken(lang, token(...after))).toEqual(right);
+    // Without the number, the mood waits for it: still needed, no error.
+    expect(realiseToken(lang, token("ind"))).toMatchObject({ ok: true, value: { missing: ["Number"] } });
   });
 
   it("puts every chg token's lexemes, picked in any order, back as the token writes them (S 3.4: stem + plural + possessive + case)", () => {
@@ -85,7 +88,7 @@ describe("mergeOrder", () => {
       }
       const base = written.find((l) => l.base === true) as WrittenLexeme;
       for (const picked of ordersOf(written.filter((l) => l.base !== true).map((l) => l.lexeme))) {
-        const { before, after } = mergeOrder(chg.value, base.lexeme, {}, picked);
+        const { before, after } = mergeOrder(chg.value, base.lexeme, picked);
         const r = realiseToken(chg.value, [...before.map((lexeme) => ({ lexeme })), base, ...after.map((lexeme) => ({ lexeme }))]);
         const form = r.ok ? r.value.form : `✗ ${r.error.kind}`;
         if (form !== as.value.form) wrong.push(`${key} picked ${picked.join(" ")}: ${form}`);
@@ -95,7 +98,7 @@ describe("mergeOrder", () => {
   });
 
   it("writes two that both merge onto the word as they were picked, read from the start of the word", () => {
-    const order = (...picked: string[]) => mergeOrder(lang, "lexeme:kataba", {}, picked.map((p) => `lexeme:${p}`));
+    const order = (...picked: string[]) => mergeOrder(lang, "lexeme:kataba", picked.map((p) => `lexeme:${p}`));
     expect(order("wa", "sa", "impf-3", "ms", "ind")).toEqual({ before: ["lexeme:wa", "lexeme:sa", "lexeme:impf-3"], after: ["lexeme:ms", "lexeme:ind"] });
     expect(order("ind", "obj-3ms", "ms", "impf-3").after).toEqual(["lexeme:ms", "lexeme:ind", "lexeme:obj-3ms"]);
   });

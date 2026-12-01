@@ -54,7 +54,7 @@ it("puts every fa token's lexemes, picked in any order, back as the token writes
     const outsideBefore = written.slice(0, at).filter((l) => !merges(l)).map((l) => l.lexeme);
     const outsideAfter = written.slice(at + 1).filter((l) => !merges(l)).map((l) => l.lexeme);
     for (const picked of ordersOf(written.filter((l) => l.base !== true && merges(l)).map((l) => l.lexeme))) {
-      const order = mergeOrder(fa.value, base.lexeme, {}, picked);
+      const order = mergeOrder(fa.value, base.lexeme, picked);
       const before = [...outsideBefore, ...order.before];
       const after = [...order.after, ...outsideAfter];
       const r = realiseToken(fa.value, [...before.map((lexeme) => ({ lexeme })), base, ...after.map((lexeme) => ({ lexeme }))]);

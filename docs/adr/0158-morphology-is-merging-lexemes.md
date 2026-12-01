@@ -2,6 +2,8 @@
 
 - Status: Accepted (2026-11-26, the owner: "are we good? Can we get started?")
 - Date: 2026-11-26
+- Amended: 2026-12-01 (the owner: merging is order-free; the writing order is derived; `outside`). See the
+  amendment at the end: it replaces what §2 and §7 say of order.
 - Supersedes, once accepted: [0145](0145-lexical-model.md)'s realisation by cell (a lexeme realised "in a cell", a
   token choosing feature values on its lexeme) and the `realisation` blocks of [rules-design.md](../rules-design.md)
   §§3–4; amends [0146](0146-what-is-learned.md) (what a feature value is as a part) and
@@ -207,3 +209,66 @@ affix lexeme to attach go away, the lexemes themselves carrying `on` and `requir
   other morphemes already mark. arb's perfect endings and imperfect prefixes bring their aspect themselves; `perf`
   and `impf` are gone. A zero for an unmarked value beside marked ones stays (yaktubu's ms beside -ūna, -ī), as does a
   pattern with no sound of its own (`ptcp`).
+
+## Amendment: merging is order-free (2026-12-01, the owner)
+
+§2 had merging run outward from the base, each lexeme's `on` checked against the word as it stood, "so these
+conditions are the order on each side". So the lexicons used `on` to encode order, not grammar, and the order lexemes
+were added in mattered: in the rules explorer a bare hbo verb was not offered the wayyiqtol (`needs: [Person]`) until
+a person prefix was added, and the prefix's `lacks: [Person, VerbForm]` only meant "merge before the tense lexeme".
+About 460 `lacks` features stood in eight lexicons, most of them such ordering devices.
+
+The owner's model (decided):
+
+- **The order lexemes are added never matters.** A word is its base and a set of lexemes.
+- **Requirements propagate.** A base requires what its category requires (an hbo VERB a VerbForm: an infinitive needs
+  nothing more); a lexeme that brings a value requiring more (VerbForm=Fin: a person, a number) adds those through its
+  own `requires`. The word is complete when every requirement is met; until then what it lacks is "still needed"
+  (`Realisation.missing`), never an error.
+- **No value is brought twice**, as before (by two lexemes, or by a lexeme and the base's own values).
+
+What is built:
+
+1. **Validity is read off the finished word.** Each lexeme's `on` is checked against the base's own values and what
+   the *other* lexemes bring, never its own contribution. `pos`, `or` and `at` as before. `has`, `needs` and
+   `complete` mean "the word ends up with this": unmet only because nothing brings the value yet, the word is
+   incomplete and the features are `missing`; another value than the one `has` names is an `attach` error. `lacks`
+   is exclusion only: no other lexeme of the word brings that feature, nor does the base have it (hbo's perfect endings,
+   `has: {Aspect: Perf}` and `lacks: [Tense]`, or `has: {Tense: Fut}`: never with the wayyiqtol). A base's own values
+   are innermost: a lexeme with a value of one of them written outside it cannot merge onto that base (es: the number
+   stands outside the gender, so no gender merges onto nos or ellos, whose number is their own).
+2. **The writing order is derived** (the owner's option a). On each side of the base a lexeme stands outside the
+   lexemes that bring a value its conditions mention, in the host it merges by in that word (wayyiqtol `needs:
+   [Person]`: outside the person prefix; the perfect's endings `has: {Aspect: Perf}`: outside qatal; one that asks the
+   word `complete`: outside every lexeme that brings what the word requires). Where that does not settle it, a lexeme
+   states it: `on.outside`, lexeme ids (`lexeme:pl`) or features (every lexeme that brings one); a stated `outside`
+   wins over a derived relation the other way (hbo's person prefixes name the wayyiqtol's tense; the wayyiqtol states
+   `outside: [Person]`). Ties stay as written in a token, as picked in the explorer (arb wa- before sa-; chg -mu,
+   before or after a person). `mergeOrder` computes it; `realiseToken` takes a token's lexemes in any order on each
+   side and writes them in it.
+3. **The explorer offers what can belong to the word in some completion**, whatever was added first (`mergeable`: a
+   search over the lexicon's lexemes that bring what the word still needs, the word and each lexeme as they stand
+   refused by no `on`, nothing brought twice).
+
+**The lexicons** (by script, each change read): of the 460 `lacks` features, 288 named a value the lexeme brings itself
+and 75 a feature every other lexeme bringing it also brings one of the lexeme's own (both what "no value twice" says
+already): gone. 71 only ordered: gone, the order derived or stated (`outside` on 109 lexemes: chg 34, uz 26, grc 20, sk
+15, es 9, fa 4, hbo 1). 26 are exclusions and stay: hbo's perfect endings (no tense) and its infinitives, participle,
+jussive and cohortative (no person); chg's aorist (never negative: -mas is its own), its -dur person (no aspect) and
+its past endings (no reported past); fa's mi- and be- (one or the other); uz's infinitive (never negative) and a noun's
+-lar (never beside a person: -lar after a second person is its other host). hbo's person prefixes, whose exclusion of
+the qatal, the weqatal, the stored jussive and cohortative, the infinitives and the participle the old order alone
+had said, state it by value: `has: {Aspect: Imp, Mood: Ind}` with `lacks: [Tense]` (the yiqtol), or `has: {Tense: Past}`
+(the wayyiqtol); the yiqtol and the wayyiqtol require a person and a number, as the qatal and the weqatal do. apc and arb
+had no `lacks`; yue's 哋, lzh and tok nothing to change.
+
+**What a learner sees is unchanged.** Every course compiles with the same diagnostics, `pnpm bundles` leaves every
+bundle byte-identical, and every request the compiler sends core-cli answers as before. Every set of up to four bound
+lexemes on each kind of base in every language is accepted, complete, exactly as before but one: a person prefix on hbo
+אֵין, which never inflects, is now incomplete (it waits for a conjugation) where the old order let it stand. The
+per-language conformance vectors pass unchanged; conformance/realise-merge.json's invented language pinned the old
+order (an `attach` for an enclitic or a `needs` suffix written too early, `lacks` as order) and now pins this; vectors
+that carry a copy of uz's and sk's entries carry their new `on`.
+
+**For the owner (REVIEW):** fa's na- with be- (na-be-ravam) merges as before (docs/rules/fa.md put na- outside both);
+Persian drops be- under na-, so `subj` could exclude `neg` (`lacks: [Polarity]`) if you agree.

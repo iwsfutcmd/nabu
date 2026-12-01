@@ -56,7 +56,7 @@ it("puts every grc token's lexemes, picked in any order, back as the token write
     const outsideBefore = written.slice(0, at).filter((l) => !merges(l));
     const outsideAfter = written.slice(at + 1).filter((l) => !merges(l));
     for (const picked of ordersOf(written.filter((l) => l.base !== true && merges(l)).map((l) => l.lexeme))) {
-      const order = mergeOrder(grc.value, base.lexeme, base.feats ?? {}, picked);
+      const order = mergeOrder(grc.value, base.lexeme, picked);
       const r = realiseToken(grc.value, [...outsideBefore, ...order.before.map((lexeme) => ({ lexeme })), base, ...order.after.map((lexeme) => ({ lexeme })), ...outsideAfter], options);
       const form = r.ok ? r.value.form : `✗ ${r.error.kind}`;
       if (form !== as.value.form) wrong.push(`${key} picked ${picked.join(" ")}: ${form}`);

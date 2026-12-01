@@ -6,7 +6,7 @@ provenance: {author: 'llm:claude@sk-course-v1', status: draft}
 lexemes:
 - id: lexeme:1pl
   realises: {Number: Plur, Person: '1'}
-  'on': {at: after, pos: [VERB, AUX], has: {Mood: Ind}, needs: [Tense], lacks: [Person]}
+  'on': {at: after, pos: [VERB, AUX], has: {Mood: Ind}, needs: [Tense]}
   gloss: {en: 'we: the present''s (and the future''s) ending'}
   allomorphs:
   - {form: eme, after: {class: future, feats: {Tense: Fut}}}  # REVIEW: rule:sk-future|1pl (Mistrík p. 88)
@@ -25,7 +25,7 @@ lexemes:
   - {form: áme, after: {ends: +a+ť, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-chytat|1pl (Mistrík p. 78-79)
 - id: lexeme:1sg
   realises: {Number: Sing, Person: '1'}
-  'on': {at: after, pos: [VERB, AUX], has: {Mood: Ind}, needs: [Tense], lacks: [Person]}
+  'on': {at: after, pos: [VERB, AUX], has: {Mood: Ind}, needs: [Tense]}
   gloss: {en: 'I: the present''s (and the future''s) ending'}
   allomorphs:
   - {form: em, after: {class: future, feats: {Tense: Fut}}}  # REVIEW: rule:sk-future|1sg (Mistrík p. 88)
@@ -44,7 +44,7 @@ lexemes:
   - {form: ám, after: {ends: +a+ť, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-chytat|1sg (Mistrík p. 78-79)
 - id: lexeme:2pl
   realises: {Number: Plur, Person: '2'}
-  'on': {at: after, pos: [VERB, AUX], has: {Mood: Ind}, needs: [Tense], lacks: [Person]}
+  'on': {at: after, pos: [VERB, AUX], has: {Mood: Ind}, needs: [Tense]}
   gloss: {en: 'you (vy): the present''s (and the future''s) ending'}
   allomorphs:
   - {form: ete, after: {class: future, feats: {Tense: Fut}}}  # REVIEW: rule:sk-future|2pl (Mistrík p. 88)
@@ -63,7 +63,7 @@ lexemes:
   - {form: áte, after: {ends: +a+ť, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-chytat|2pl (Mistrík p. 78-79)
 - id: lexeme:2sg
   realises: {Number: Sing, Person: '2'}
-  'on': {at: after, pos: [VERB, AUX], has: {Mood: Ind}, needs: [Tense], lacks: [Person]}
+  'on': {at: after, pos: [VERB, AUX], has: {Mood: Ind}, needs: [Tense]}
   gloss: {en: 'you (ty): the present''s (and the future''s) ending'}
   allomorphs:
   - {form: eš, after: {class: future, feats: {Tense: Fut}}}  # REVIEW: rule:sk-future|2sg (Mistrík p. 88)
@@ -82,7 +82,7 @@ lexemes:
   - {form: áš, after: {ends: +a+ť, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-chytat|2sg (Mistrík p. 78-79)
 - id: lexeme:3pl
   realises: {Number: Plur, Person: '3'}
-  'on': {at: after, pos: [VERB, AUX], has: {Mood: Ind}, needs: [Tense], lacks: [Person]}
+  'on': {at: after, pos: [VERB, AUX], has: {Mood: Ind}, needs: [Tense]}
   gloss: {en: 'they: the present''s (and the future''s) ending'}
   allomorphs:
   - {form: ú, after: {class: future, feats: {Tense: Fut}}}  # REVIEW: rule:sk-future|3pl (Mistrík p. 88)
@@ -101,7 +101,7 @@ lexemes:
   - {form: ajú, after: {ends: +a+ť, feats: {Tense: Pres}}}  # REVIEW: rule:sk-present-chytat|3pl (Mistrík p. 78-79)
 - id: lexeme:3sg
   realises: {Number: Sing, Person: '3'}
-  'on': {at: after, pos: [VERB, AUX], has: {Mood: Ind}, needs: [Tense], lacks: [Person]}
+  'on': {at: after, pos: [VERB, AUX], has: {Mood: Ind}, needs: [Tense]}
   gloss: {en: 'he, she, it: the present''s (and the future''s) ending'}
   allomorphs:
   - {form: e, after: {class: future, feats: {Tense: Fut}}}  # REVIEW: rule:sk-future|3sg (Mistrík p. 88)
@@ -131,7 +131,7 @@ lexemes:
   spelled: {sk-Latn/standard: [aby]}
 - id: lexeme:acc.pl
   realises: {Case: Acc, Number: Plur}
-  'on': {at: after, pos: [NOUN, PROPN], lacks: [Case, Number], or: [{pos: [ADJ, DET, NUM], needs: [Gender], lacks: [Case, Number]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender], lacks: [Case, Number]}]}
+  'on': {at: after, pos: [NOUN, PROPN], outside: [Animacy, Degree], or: [{pos: [ADJ, DET, NUM], needs: [Gender]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender]}]}
   gloss: {en: 'the object (accusative), more than one: its ending'}
   allomorphs:
   - {form: ých, after: {class: passive-ny, feats: {Voice: Pass, Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-passive|acc-pl-anim (Mistrík p. 94)
@@ -158,7 +158,7 @@ lexemes:
   - {form: é, after: {endsIn: '+[ýy]'}}  # REVIEW: rule:sk-adjective|nom-pl (Mistrík p. 52)
 - id: lexeme:acc.sg
   realises: {Case: Acc, Number: Sing}
-  'on': {at: after, pos: [NOUN, PROPN], lacks: [Case, Number], or: [{pos: [ADJ, DET, NUM], needs: [Gender], lacks: [Case, Number]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender], lacks: [Case, Number]}]}
+  'on': {at: after, pos: [NOUN, PROPN], outside: [Animacy, Degree], or: [{pos: [ADJ, DET, NUM], needs: [Gender]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender]}]}
   gloss: {en: 'the object (accusative), one: its ending'}
   allomorphs:
   - {form: ého, after: {class: passive-ny, feats: {Voice: Pass, Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-passive|acc-m-anim (Mistrík p. 94)
@@ -252,7 +252,7 @@ lexemes:
   spelled: {sk-Latn/standard: [ani]}
 - id: lexeme:anim
   realises: {Animacy: Anim}
-  'on': {at: after, pos: [ADJ, DET, NUM, VERB], has: {Gender: Masc}, lacks: [Animacy, Case]}
+  'on': {at: after, pos: [ADJ, DET, NUM, VERB], has: {Gender: Masc}}
   gloss: {en: 'of a man or a male animal: no ending of its own (dobrého brata)'}
   notes: {en: 'A masculine noun for a person or an animal is animate, and the words with it say so: vidím dobrého brata (but dobrý dom), dobrí študenti (but dobré stoly).'}
   allomorphs:
@@ -447,7 +447,7 @@ lexemes:
   spelled: {sk-Latn/standard: [cibuľa]}
 - id: lexeme:cmp
   realises: {Degree: Cmp}
-  'on': {at: after, pos: [ADJ, ADV], lacks: [Degree, Gender, Case]}
+  'on': {at: after, pos: [ADJ, ADV]}
   gloss: {en: '-ší, -ejší: more, -er (the comparative)'}
   notes: {en: 'Väčší (bigger), krajší (more beautiful), lepší (better); an adverb takes -šie, -ejšie (lepšie, teplejšie).'}
   allomorphs:
@@ -456,7 +456,7 @@ lexemes:
   - {form: š}  # REVIEW: rule:sk-comparative|cmp (Mistrík p. 49-50); -ejší by the rewrites
 - id: lexeme:cnd
   realises: {Mood: Cnd}
-  'on': {at: after, pos: [AUX], lacks: [Mood]}
+  'on': {at: after, pos: [AUX]}
   gloss: {en: 'would (the conditional): by'}
   notes: {en: 'By with the -l form, as in the past: išiel by som, I would go; chcela by som, I would like (a woman speaking).'}
   allomorphs:
@@ -476,7 +476,7 @@ lexemes:
   spelled: {sk-Latn/standard: [darček]}
 - id: lexeme:dat.pl
   realises: {Case: Dat, Number: Plur}
-  'on': {at: after, pos: [NOUN, PROPN], lacks: [Case, Number], or: [{pos: [ADJ, DET, NUM], needs: [Gender], lacks: [Case, Number]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender], lacks: [Case, Number]}]}
+  'on': {at: after, pos: [NOUN, PROPN], outside: [Animacy, Degree], or: [{pos: [ADJ, DET, NUM], needs: [Gender]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender]}]}
   gloss: {en: 'to, for (dative), more than one: its ending'}
   allomorphs:
   - {form: ým, after: {class: passive-ny, feats: {Voice: Pass}}}  # REVIEW: rule:sk-passive|dat-pl (Mistrík p. 94)
@@ -499,7 +499,7 @@ lexemes:
   - {form: ým, after: {endsIn: '+[ýy]'}}  # REVIEW: rule:sk-adjective|dat-pl (Mistrík p. 52)
 - id: lexeme:dat.sg
   realises: {Case: Dat, Number: Sing}
-  'on': {at: after, pos: [NOUN, PROPN], lacks: [Case, Number], or: [{pos: [ADJ, DET, NUM], needs: [Gender], lacks: [Case, Number]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender], lacks: [Case, Number]}]}
+  'on': {at: after, pos: [NOUN, PROPN], outside: [Animacy, Degree], or: [{pos: [ADJ, DET, NUM], needs: [Gender]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender]}]}
   gloss: {en: 'to, for (dative), one: its ending'}
   allomorphs:
   - {form: ému, after: {class: passive-ny, feats: {Voice: Pass, Gender: 'Masc,Neut'}}}  # REVIEW: rule:sk-passive|dat-mn (Mistrík p. 94)
@@ -768,7 +768,7 @@ lexemes:
   spelled: {sk-Latn/standard: [farba]}
 - id: lexeme:fem
   realises: {Gender: Fem}
-  'on': {at: after, pos: [ADJ, DET, NUM], lacks: [Gender, Case], or: [{pos: [VERB], has: {Voice: Pass}, lacks: [Gender, Case]}]}
+  'on': {at: after, pos: [ADJ, DET, NUM], outside: [Degree], or: [{pos: [VERB], has: {Voice: Pass}}]}
   requires: [Case, Number]
   gloss: {en: 'feminine: no ending of its own (pekná žena)'}
   notes: {en: 'The words with a feminine noun take its gender: pekná žena, tá žena, moja sestra.'}
@@ -783,7 +783,7 @@ lexemes:
   spelled: {sk-Latn/standard: [film]}
 - id: lexeme:fut
   realises: {Mood: Ind, Tense: Fut, VerbForm: Fin}
-  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  'on': {at: after, pos: [VERB, AUX]}
   requires: [Number, Person]
   gloss: {en: 'will (the future of byť and ísť): budem, pôjdem'}
   notes: {en: 'Budem doma: I will be at home. With an imperfective infinitive it makes the future: budem robiť. A perfective verb needs no budem: urobím, I will do.'}
@@ -802,7 +802,7 @@ lexemes:
   spelled: {sk-Latn/standard: [gauč]}
 - id: lexeme:gen.pl
   realises: {Case: Gen, Number: Plur}
-  'on': {at: after, pos: [NOUN, PROPN], lacks: [Case, Number], or: [{pos: [ADJ, DET, NUM], needs: [Gender], lacks: [Case, Number]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender], lacks: [Case, Number]}]}
+  'on': {at: after, pos: [NOUN, PROPN], outside: [Animacy, Degree], or: [{pos: [ADJ, DET, NUM], needs: [Gender]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender]}]}
   gloss: {en: 'of (genitive), more than one: its ending'}
   allomorphs:
   - {form: ých, after: {class: passive-ny, feats: {Voice: Pass}}}  # REVIEW: rule:sk-passive|gen-pl (Mistrík p. 94)
@@ -825,7 +825,7 @@ lexemes:
   - {form: ých, after: {endsIn: '+[ýy]'}}  # REVIEW: rule:sk-adjective|gen-pl (Mistrík p. 52)
 - id: lexeme:gen.sg
   realises: {Case: Gen, Number: Sing}
-  'on': {at: after, pos: [NOUN, PROPN], lacks: [Case, Number], or: [{pos: [ADJ, DET, NUM], needs: [Gender], lacks: [Case, Number]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender], lacks: [Case, Number]}]}
+  'on': {at: after, pos: [NOUN, PROPN], outside: [Animacy, Degree], or: [{pos: [ADJ, DET, NUM], needs: [Gender]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender]}]}
   gloss: {en: 'of (genitive), one: its ending'}
   allomorphs:
   - {form: ého, after: {class: passive-ny, feats: {Voice: Pass, Gender: 'Masc,Neut'}}}  # REVIEW: rule:sk-passive|gen-mn (Mistrík p. 94)
@@ -953,7 +953,7 @@ lexemes:
   spelled: {sk-Latn/standard: [ich]}
 - id: lexeme:imp.1pl
   realises: {Mood: Imp, Number: Plur, Person: '1', VerbForm: Fin}
-  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  'on': {at: after, pos: [VERB, AUX]}
   gloss: {en: let's}
   allomorphs:
   - {none: true, after: {class: no-imperative}}  # REVIEW: rule:sk-no-imperative: none
@@ -972,7 +972,7 @@ lexemes:
   - {form: ajme, after: {ends: +a+ť}}  # REVIEW: rule:sk-present-chytat|imp-1pl (Mistrík p. 78-79)
 - id: lexeme:imp.2pl
   realises: {Mood: Imp, Number: Plur, Person: '2', VerbForm: Fin}
-  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  'on': {at: after, pos: [VERB, AUX]}
   gloss: {en: 'a command to several, or politely (vy)'}
   allomorphs:
   - {none: true, after: {class: no-imperative}}  # REVIEW: rule:sk-no-imperative: none
@@ -991,7 +991,7 @@ lexemes:
   - {form: ajte, after: {ends: +a+ť}}  # REVIEW: rule:sk-present-chytat|imp-2pl (Mistrík p. 78-79)
 - id: lexeme:imp.2sg
   realises: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}
-  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  'on': {at: after, pos: [VERB, AUX]}
   gloss: {en: a command to one person (ty)}
   allomorphs:
   - {none: true, after: {class: no-imperative}}  # REVIEW: rule:sk-no-imperative: none
@@ -1012,19 +1012,19 @@ lexemes:
   - {form: aj, after: {ends: +a+ť}}  # REVIEW: rule:sk-present-chytat|imp-2sg (Mistrík p. 78-79)
 - id: lexeme:inan
   realises: {Animacy: Inan}
-  'on': {at: after, pos: [ADJ, DET, NUM, VERB], has: {Gender: Masc}, lacks: [Animacy, Case]}
+  'on': {at: after, pos: [ADJ, DET, NUM, VERB], has: {Gender: Masc}}
   gloss: {en: 'of a masculine thing: no ending of its own (dobrý dom)'}
   allomorphs:
   - {form: ''}  # REVIEW: the ending is the case's (Mistrík p. 30-33, 52)
 - id: lexeme:inf
   realises: {VerbForm: Inf}
-  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  'on': {at: after, pos: [VERB, AUX]}
   gloss: {en: 'the infinitive: to … (robiť), as the verb is cited'}
   allomorphs:
   - {form: ''}  # REVIEW: the lexical form is the infinitive, its theme and -ť (Mistrík p. 77-78)
 - id: lexeme:ins.pl
   realises: {Case: Ins, Number: Plur}
-  'on': {at: after, pos: [NOUN, PROPN], lacks: [Case, Number], or: [{pos: [ADJ, DET, NUM], needs: [Gender], lacks: [Case, Number]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender], lacks: [Case, Number]}]}
+  'on': {at: after, pos: [NOUN, PROPN], outside: [Animacy, Degree], or: [{pos: [ADJ, DET, NUM], needs: [Gender]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender]}]}
   gloss: {en: 'with, by (instrumental), more than one: its ending'}
   allomorphs:
   - {form: ými, after: {class: passive-ny, feats: {Voice: Pass}}}  # REVIEW: rule:sk-passive|ins-pl (Mistrík p. 94)
@@ -1047,7 +1047,7 @@ lexemes:
   - {form: ými, after: {endsIn: '+[ýy]'}}  # REVIEW: rule:sk-adjective|ins-pl (Mistrík p. 52)
 - id: lexeme:ins.sg
   realises: {Case: Ins, Number: Sing}
-  'on': {at: after, pos: [NOUN, PROPN], lacks: [Case, Number], or: [{pos: [ADJ, DET, NUM], needs: [Gender], lacks: [Case, Number]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender], lacks: [Case, Number]}]}
+  'on': {at: after, pos: [NOUN, PROPN], outside: [Animacy, Degree], or: [{pos: [ADJ, DET, NUM], needs: [Gender]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender]}]}
   gloss: {en: 'with, by (instrumental), one: its ending'}
   allomorphs:
   - {form: ým, after: {class: passive-ny, feats: {Voice: Pass, Gender: 'Masc,Neut'}}}  # REVIEW: rule:sk-passive|ins-mn (Mistrík p. 94)
@@ -1463,7 +1463,7 @@ lexemes:
   spelled: {sk-Latn/standard: [list]}
 - id: lexeme:loc.pl
   realises: {Case: Loc, Number: Plur}
-  'on': {at: after, pos: [NOUN, PROPN], lacks: [Case, Number], or: [{pos: [ADJ, DET, NUM], needs: [Gender], lacks: [Case, Number]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender], lacks: [Case, Number]}]}
+  'on': {at: after, pos: [NOUN, PROPN], outside: [Animacy, Degree], or: [{pos: [ADJ, DET, NUM], needs: [Gender]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender]}]}
   gloss: {en: 'after v, na, o, po, pri (locative), more than one: its ending'}
   allomorphs:
   - {form: ých, after: {class: passive-ny, feats: {Voice: Pass}}}  # REVIEW: rule:sk-passive|gen-pl (Mistrík p. 94)
@@ -1486,7 +1486,7 @@ lexemes:
   - {form: ých, after: {endsIn: '+[ýy]'}}  # REVIEW: rule:sk-adjective|gen-pl (Mistrík p. 52)
 - id: lexeme:loc.sg
   realises: {Case: Loc, Number: Sing}
-  'on': {at: after, pos: [NOUN, PROPN], lacks: [Case, Number], or: [{pos: [ADJ, DET, NUM], needs: [Gender], lacks: [Case, Number]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender], lacks: [Case, Number]}]}
+  'on': {at: after, pos: [NOUN, PROPN], outside: [Animacy, Degree], or: [{pos: [ADJ, DET, NUM], needs: [Gender]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender]}]}
   gloss: {en: 'after v, na, o, po, pri (locative), one: its ending'}
   allomorphs:
   - {form: om, after: {class: passive-ny, feats: {Voice: Pass, Gender: 'Masc,Neut'}}}  # REVIEW: rule:sk-passive|loc-mn (Mistrík p. 94)
@@ -1568,7 +1568,7 @@ lexemes:
   spelled: {sk-Latn/standard: [Martin]}
 - id: lexeme:masc
   realises: {Gender: Masc}
-  'on': {at: after, pos: [ADJ, DET, NUM], lacks: [Gender, Case], or: [{pos: [VERB], has: {Voice: Pass}, lacks: [Gender, Case]}]}
+  'on': {at: after, pos: [ADJ, DET, NUM], outside: [Degree], or: [{pos: [VERB], has: {Voice: Pass}}]}
   requires: [Animacy, Case, Number]
   gloss: {en: 'masculine: no ending of its own (pekný dom)'}
   notes: {en: 'The words with a masculine noun take its gender, and its animacy: pekný dom, dobrý brat, vidím dobrého brata.'}
@@ -1790,7 +1790,7 @@ lexemes:
   spelled: {sk-Latn/standard: [nemocnica]}
 - id: lexeme:neut
   realises: {Gender: Neut}
-  'on': {at: after, pos: [ADJ, DET, NUM], lacks: [Gender, Case], or: [{pos: [VERB], has: {Voice: Pass}, lacks: [Gender, Case]}]}
+  'on': {at: after, pos: [ADJ, DET, NUM], outside: [Degree], or: [{pos: [VERB], has: {Voice: Pass}}]}
   requires: [Case, Number]
   gloss: {en: 'neuter: no ending of its own (pekné mesto)'}
   allomorphs:
@@ -1864,7 +1864,7 @@ lexemes:
   - {feats: {Case: Acc}, form: nič, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
 - id: lexeme:nom.pl
   realises: {Case: Nom, Number: Plur}
-  'on': {at: after, pos: [NOUN, PROPN], lacks: [Case, Number], or: [{pos: [ADJ, DET, NUM], needs: [Gender], lacks: [Case, Number]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender], lacks: [Case, Number]}]}
+  'on': {at: after, pos: [NOUN, PROPN], outside: [Animacy, Degree], or: [{pos: [ADJ, DET, NUM], needs: [Gender]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender]}]}
   gloss: {en: 'the subject (nominative), more than one: its ending'}
   allomorphs:
   - {form: í, after: {class: passive-ny, feats: {Voice: Pass, Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-passive|nom-pl-anim (Mistrík p. 94)
@@ -1893,7 +1893,7 @@ lexemes:
   - {form: é, after: {endsIn: '+[ýy]'}}  # REVIEW: rule:sk-adjective|nom-pl (Mistrík p. 52)
 - id: lexeme:nom.sg
   realises: {Case: Nom, Number: Sing}
-  'on': {at: after, pos: [NOUN, PROPN], lacks: [Case, Number], or: [{pos: [ADJ, DET, NUM], needs: [Gender], lacks: [Case, Number]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender], lacks: [Case, Number]}]}
+  'on': {at: after, pos: [NOUN, PROPN], outside: [Animacy, Degree], or: [{pos: [ADJ, DET, NUM], needs: [Gender]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender]}]}
   gloss: {en: 'the subject (nominative), one: its ending'}
   allomorphs:
   - {form: ý, after: {class: passive-ny, feats: {Voice: Pass, Gender: Masc}}}  # REVIEW: rule:sk-passive|nom-m (Mistrík p. 94)
@@ -2151,7 +2151,7 @@ lexemes:
   spelled: {sk-Latn/standard: [park]}
 - id: lexeme:pass
   realises: {VerbForm: Part, Voice: Pass}
-  'on': {at: after, pos: [VERB], lacks: [VerbForm]}
+  'on': {at: after, pos: [VERB]}
   requires: [Case, Gender, Number]
   gloss: {en: '-ný: the passive participle (napísaný)'}
   notes: {en: 'Dom bol postavený v roku 1907: the house was built in 1907. Declined as pekný: napísaná kniha.'}
@@ -2421,7 +2421,7 @@ lexemes:
   spelled: {sk-Latn/standard: [prepáčiť]}
 - id: lexeme:pres
   realises: {Mood: Ind, Tense: Pres, VerbForm: Fin}
-  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  'on': {at: after, pos: [VERB, AUX]}
   requires: [Number, Person]
   gloss: {en: 'the present: no ending of its own (robím, robíš)'}
   notes: {en: 'The person''s ending says it: robím, robíš, robí. With a perfective verb (urobiť, kúpiť) the present says the future: urobím, I will do.'}
@@ -2515,28 +2515,28 @@ lexemes:
   spelled: {sk-Latn/standard: [pršať]}
 - id: lexeme:pst.f
   realises: {Tense: Past, VerbForm: Part, Gender: Fem, Number: Sing}
-  'on': {at: after, pos: [VERB, AUX], needs: [Aspect], lacks: [VerbForm]}
+  'on': {at: after, pos: [VERB, AUX], needs: [Aspect]}
   gloss: {en: 'the past (a woman, or a feminine word: -la)'}
   allomorphs:
   - {none: true, after: {class: imperative-only}}  # REVIEW: poď has no past (the course)
   - {form: la}  # REVIEW: rule:sk-past|f (Mistrík p. 86-87)
 - id: lexeme:pst.m
   realises: {Tense: Past, VerbForm: Part, Gender: Masc, Number: Sing}
-  'on': {at: after, pos: [VERB, AUX], needs: [Aspect], lacks: [VerbForm]}
+  'on': {at: after, pos: [VERB, AUX], needs: [Aspect]}
   gloss: {en: 'the past (a man, or a masculine word: -l)'}
   allomorphs:
   - {none: true, after: {class: imperative-only}}  # REVIEW: poď has no past (the course)
   - {form: l}  # REVIEW: rule:sk-past|m (Mistrík p. 86-87)
 - id: lexeme:pst.n
   realises: {Tense: Past, VerbForm: Part, Gender: Neut, Number: Sing}
-  'on': {at: after, pos: [VERB, AUX], needs: [Aspect], lacks: [VerbForm]}
+  'on': {at: after, pos: [VERB, AUX], needs: [Aspect]}
   gloss: {en: 'the past (a neuter word: -lo)'}
   allomorphs:
   - {none: true, after: {class: imperative-only}}  # REVIEW: poď has no past (the course)
   - {form: lo}  # REVIEW: rule:sk-past|n (Mistrík p. 86-87)
 - id: lexeme:pst.pl
   realises: {Tense: Past, VerbForm: Part, Number: Plur}
-  'on': {at: after, pos: [VERB, AUX], needs: [Aspect], lacks: [VerbForm]}
+  'on': {at: after, pos: [VERB, AUX], needs: [Aspect]}
   gloss: {en: 'the past (several: -li)'}
   allomorphs:
   - {none: true, after: {class: imperative-only}}  # REVIEW: poď has no past (the course)
@@ -2907,7 +2907,7 @@ lexemes:
   spelled: {sk-Latn/standard: [stôl]}
 - id: lexeme:sup
   realises: {Degree: Sup}
-  'on': {at: after, pos: [ADJ, ADV], lacks: [Degree, Gender, Case]}
+  'on': {at: after, pos: [ADJ, ADV]}
   gloss: {en: 'naj- … -ší: most, -est (the superlative)'}
   notes: {en: 'Naj- before the comparative: najväčší, najkrajší, najlepší; an adverb najlepšie.'}
   allomorphs:

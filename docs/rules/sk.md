@@ -191,7 +191,10 @@ Every line is REVIEW (the owner was asleep; these are the session's choices).
   halušky and korčule, cited in the plural, their singular (haluška, korčuľa), where the rules gave none.
 - **An agreeing word's gender** is a lexeme of its own (ADR 0158 §1: an adjective is underspecified for gender):
   `masc`, `fem`, `neut`, zeros, and a masculine's animacy `anim`, `inan`, zeros; the case and number's ending reads
-  them. On adjectives, determiners, numerals and a passive participle.
+  them. On adjectives, determiners, numerals and a passive participle. The order is derived (ADR 0158, amended
+  2026-12-01: never the order lexemes are added in): the degree, then the gender (`outside: [Degree]`), the animacy
+  (its `has: {Gender: Masc}`), then the case and number (`needs: [Gender]` on an agreeing word, and `outside:
+  [Animacy, Degree]`).
 - **Degree**: `cmp` -š- (-šie on an adverb), `sup` naj- … -š- (a circumfix: the allomorph's `prefix`), `none` after an
   adjective of class no-degree; the case's ending follows. The rule asked an adverb to end in -o or -e; the allomorph
   asks only that it is an adverb, since a listed stem (lep-, bliž-) has no ending to ask about.

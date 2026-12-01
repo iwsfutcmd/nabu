@@ -2552,6 +2552,11 @@ class GoalSetV1(BaseModel):
     ]
 
 
+type OutsideItem = Annotated[
+    str, Field(pattern="^(lexeme:\\S+|[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?)$")
+]
+
+
 class OrItem(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
@@ -2566,7 +2571,7 @@ class OrItem(BaseModel):
 
 class On(BaseModel):
     """
-    What it merges onto (ADR 0158): the part of speech of the word's base, and what the word must already have from the lexemes merged before it, nearer its base (es -o on a finite indicative present verb). Merging runs outward from the base, so these say the order: a lexeme merged where its `on` does not hold is an error.
+    What it merges onto (ADR 0158, amended 2026-12-01): the part of speech of the word's base, and what the finished word has of the base and the other lexemes (es -o on a finite indicative present verb), whatever order they were added in. A word is its base and a set of lexemes; each side is written in an order derived from these conditions (a lexeme stands outside those that bring a value its conditions mention) and `outside`.
     """
 
     model_config = ConfigDict(
@@ -2574,25 +2579,37 @@ class On(BaseModel):
         frozen=True,
     )
     pos: Annotated[list[PartOfSpeech] | None, Field(min_length=1)] = None
-    has: UdFeatures | None = None
+    has: Annotated[
+        UdFeatures | None,
+        Field(
+            description="Values the word ends up with from its base or its other lexemes (hbo's perfect endings onto Aspect=Perf). Another value is an error; none yet, the word still needs it."
+        ),
+    ] = None
     needs: Annotated[
         list[str] | None,
         Field(
-            description="Features the word must have some value for already, whatever the value (arb's mood after the number ending: needs Number).",
+            description="Features the word ends up with some value for, from its base or its other lexemes, whatever the value (arb's mood with a number ending: needs Number). None yet, the word still needs it.",
             min_length=1,
         ),
     ] = None
     lacks: Annotated[
         list[str] | None,
         Field(
-            description="Features the word must have no value for yet: what merges after this lexeme, farther from the base (chg's possessive before a case: stem + plural + possessive + case, Schluessel 3.4).",
+            description="Features no other lexeme of the word brings, nor its base has: what it excludes (hbo's perfect endings, Aspect=Perf with no Tense: never with the wayyiqtol, which brings Tense=Past).",
             min_length=1,
         ),
     ] = None
     complete: Annotated[
         Literal[True] | None,
         Field(
-            description="Merges only onto a word it leaves complete: every requirement met by the word or by what this lexeme brings itself (arb's pronoun suffixes onto ʾaktubu, never onto ʾaktub-; the possessive brings the construct state a noun requires; a proclitic onto a whole word)."
+            description="Belongs only to a complete word: every requirement met by the word, this lexeme's own values counted (arb's pronoun suffixes onto ʾaktubu, never onto ʾaktub-; the possessive brings the construct state a noun requires; a proclitic onto a whole word). It stands outside every lexeme that brings what the word requires."
+        ),
+    ] = None
+    outside: Annotated[
+        list[OutsideItem] | None,
+        Field(
+            description="Lexemes (`lexeme:` ids) or features (every lexeme that brings one) it is written outside of, on its side of the base, where its conditions do not settle it (chg's case outside the plural and the possessive: stem + plural + possessive + case, Schluessel 3.4). Stated, it wins over what the other's conditions would derive.",
+            min_length=1,
         ),
     ] = None
     or_: Annotated[
@@ -6702,7 +6719,7 @@ class Lexeme(BaseModel):
     on: Annotated[
         On | None,
         Field(
-            description="What it merges onto (ADR 0158): the part of speech of the word's base, and what the word must already have from the lexemes merged before it, nearer its base (es -o on a finite indicative present verb). Merging runs outward from the base, so these say the order: a lexeme merged where its `on` does not hold is an error."
+            description="What it merges onto (ADR 0158, amended 2026-12-01): the part of speech of the word's base, and what the finished word has of the base and the other lexemes (es -o on a finite indicative present verb), whatever order they were added in. A word is its base and a set of lexemes; each side is written in an order derived from these conditions (a lexeme stands outside those that bring a value its conditions mention) and `outside`."
         ),
     ] = None
     requires: Annotated[

@@ -29,7 +29,8 @@ present's prefixes bring their aspect themselves; the command is the null beside
   on an invariable), `ms` ∅. They merge onto an adjective or a noun, or onto a verb only as its participle (`on.or`:
   a host with conditions of its own).
 - **A noun's number**: `sg` ∅, `pl.noun` ∅ (its plural is its own form, wlad, or a stored one).
-- **What each merges onto** says the order (ADR 0158 §2): b- needs a person, so it stands outside the prefix; -i
+- **What each merges onto** says the order (ADR 0158 §2, amended 2026-12-01: read off the finished word, whatever
+  order the lexemes are added in): b- needs a person, so it stands outside the prefix; -i
   and -o need the second or third person; the pronoun suffixes (`obj-*`, `poss-*`, `la-*`) and w- merge onto a
   complete word, so they stand outside the endings. The clitics state their side (`on.at`: b-, 3a-, la-, hal-, w-
   before; the pronoun suffixes after).

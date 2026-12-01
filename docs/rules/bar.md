@@ -160,8 +160,9 @@ choices).
   and the rewrites drop it before b d g k p t z and ver- as they did.
 - **Nouns and names**: `sg` ∅ (none after Leit: an allomorph that is `none`, so its singular cannot be made), `pl` by
   class (-er, -n, ∅; a noun of no class has no allomorph, so no plural the rules give, as before). The cases are
-  zeros, `nom`, `acc`, `dat` (Weiß 44–48: the noun marks no case, the article does), merged after the number on
-  nouns, names, adjectives and articles, and onto pronouns, whose listed forms hold them (mi, mir, Eana).
+  zeros, `nom`, `acc`, `dat` (Weiß 44–48: the noun marks no case, the article does), written after the number on
+  nouns, names, adjectives and articles (they `needs: [Number]`, so they stand outside it, whatever order the lexemes
+  are added in: ADR 0158, amended 2026-12-01), and onto pronouns, whose listed forms hold them (mi, mir, Eana).
 - **Adjectives and articles**: their gender and number are a lexeme (the owner, ADR 0158 §1: an adjective is
   underspecified for gender): `ms` (-er for the subject and -n otherwise on an adjective; -n for him and to him on
   a, koan, mei; ∅ on an article for the subject), `fs` (-e on an adjective; ∅ on a, koan, mei), `ns` (-s on an

@@ -135,13 +135,16 @@ sentence added, s.03.40, so that the present's first sentence brings in two new 
 noun is the nominative without a number: -lar is the plural, and a noun without it is unmarked for number (Turkic's
 general number: üč kün "three days").
 
-**The order** (each lexeme's `on`; S 3.4, p. 20: "stem + plural + possessive + case"): the plural before a
-possessive or a case (`lacks: [Case, Person[psor]]`), the possessive before a case and once, onto a pronoun only as
-öz (özüm, özimiz), a case onto a nominal or a participle; the passive, then the negative, then one tense, mood or
-non-finite form (`lacks` the values the others bring; the aorist never after the negative, whose aorist is -mas),
-then the person: the present's, the future's, a reported past's and a participle's set (-män, -miz, -siz,
--sän, -sizlär), the past's and the conditional's (-m, -q, -ŋiz, -ŋ, -ŋlar), the present's -dur, or the zero; -lar
-after a third person for "they". -mu anywhere after the stem (before or after the person: mullāmusiz, yigitmänmu); -kä
+**The order** (ADR 0158, amended 2026-12-01: derived, never the order lexemes are added in; S 3.4, p. 20: "stem +
+plural + possessive + case"): the plural, then a possessive (`outside: [lexeme:pl]`), then a case (`outside:
+[lexeme:pl, Person[psor], Degree]`), the possessive once, onto a pronoun only as öz (özüm, özimiz), a case onto a
+nominal or a participle; the passive, then the negative (`outside: [Voice]`), then one tense, mood or non-finite form
+(`outside: [Voice, Polarity]`; one only, since each brings VerbForm and no value is brought twice; the aorist never
+with the negative, whose aorist is -mas: `lacks: [Polarity]`), then the person (its `has` names the tense it stands
+outside): the present's, the future's, a reported past's and a participle's set (-män, -miz, -siz,
+-sän, -sizlär), the past's and the conditional's (-m, -q, -ŋiz, -ŋ, -ŋlar: never with a reported past, `lacks:
+[Evident]`), the present's -dur (never with the aorist's aspect, `lacks: [Aspect]`), or the zero; -lar after a third
+person for "they". -mu anywhere after the stem (before or after the person: mullāmusiz, yigitmänmu); -kä
 and the ezafe onto a whole word.
 
 **Two splits the reference makes** (S 5.2.1, p. 28: "the personal suffix -dur here works a little differently from the

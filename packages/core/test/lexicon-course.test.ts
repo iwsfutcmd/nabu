@@ -117,7 +117,7 @@ describe("lexiconCourse", () => {
     expect(JSON.stringify(wrong)).toContain('"at"');
   });
 
-  it("offers only what can merge onto the word as it stands", () => {
+  it("offers what can belong to the word in some completion, whatever was added first", () => {
     const course = lexiconCourse(SOURCE, {
       language: "arb",
       support: "en-Latn/standard",
@@ -136,17 +136,17 @@ describe("lexiconCourse", () => {
         before: before.map((l) => ({ lexeme: `lexeme:${l}` })),
         after: after.map((l) => ({ lexeme: `lexeme:${l}` })),
       }).map((l) => l.row.id.id.slice("lexeme:".length));
-    // A bare verb: what brings its tense and mood (and voice), nothing that needs a person, a number or a whole word.
+    // A bare verb: what brings its tense and mood (and voice), and, the order free, what needs a person, a number or a
+    // whole word (each belongs to some word on it: yaktubu, yaktubuhu, wa-yaktubu, kātibun); never a noun's plural.
     const bare = offered("kataba", [], []);
     expect(bare).toEqual(
-      expect.arrayContaining(["perf-3ms", "impf-3", "imp", "ptcp", "pass"]),
+      expect.arrayContaining(["perf-3ms", "impf-3", "imp", "ptcp", "pass", "ms", "ind", "obj-3ms", "wa", "nom"]),
     );
-    for (const id of ["ms", "ind", "obj-3ms", "wa", "nom"])
-      expect(bare).not.toContain(id);
-    // ya-: its number endings, no second tense, no mood before the number.
+    expect(bare).not.toContain("pl");
+    // ya-: its number endings, its mood and what stands on the whole word; no second tense or person.
     const ya = offered("kataba", ["impf-3"], []);
-    expect(ya).toEqual(expect.arrayContaining(["ms", "mpl", "pass"]));
-    for (const id of ["perf-3ms", "impf-2", "impf-3", "ind", "obj-3ms"])
+    expect(ya).toEqual(expect.arrayContaining(["ms", "mpl", "pass", "ind", "obj-3ms"]));
+    for (const id of ["perf-3ms", "impf-2", "impf-3", "imp", "ptcp"])
       expect(ya).not.toContain(id);
     // yaktubūna: complete, so its pronoun suffixes and proclitics; no second mood.
     const whole = offered("kataba", ["impf-3"], ["mpl", "ind"]);

@@ -23,6 +23,7 @@ const sourceOf = (lang: string, orthographies: readonly string[]): LexiconSource
   }) as LexiconSource;
 
 const apc = (): RulesExplorer => rulesExplorer(loadCourse("apc", "apc-Arab/standard"), sourceOf("apc", ["apc-Arab/standard", "apc-Latn/arabizi"]));
+const hbo = (): RulesExplorer => rulesExplorer(loadCourse("hbo"), sourceOf("hbo", ["hbo-Hebr/tiberian"]));
 
 const ask = (base: string, feats: ExploreRequest["feats"], more: Partial<ExploreRequest> = {}): ExploreRequest => ({ base, feats, before: [], after: [], ...EXPLORE_DEFAULTS, ...more });
 
@@ -150,7 +151,6 @@ describe("encodeExplore and decodeExplore", () => {
 
 describe("a cell's defaults", () => {
   const es = (): RulesExplorer => rulesExplorer(loadCourse("es"), sourceOf("es", ["es-Latn/standard"]));
-  const hbo = (): RulesExplorer => rulesExplorer(loadCourse("hbo"), sourceOf("hbo", ["hbo-Hebr/tiberian"]));
   const lexeme = (x: RulesExplorer, id: string) => {
     const found = x.lexemes.find((l) => l.row.id.id === id);
     if (found === undefined) throw new Error(id);
@@ -231,7 +231,28 @@ describe("what may be written with a base", () => {
     expect(picked.after.map((a) => a.lexeme)).toEqual(["lexeme:pl.verb", "lexeme:obj-3ms"]);
     const got = explore(x, picked);
     expect(got.ok && got.missing).toBeUndefined();
-    // The object suffix is offered only once the word is complete.
-    expect(addable(x, ask("lexeme:shereb", {}, { before: [{ lexeme: "lexeme:impf-3" }] })).map((l) => l.row.id.id)).not.toContain("lexeme:obj-3ms");
+    // Whatever was added first (ADR 0158, amended 2026-12-01): the object suffix is offered before the word is
+    // complete, which then still needs its number and mood, and is written outside them once they come.
+    expect(addable(x, ask("lexeme:shereb", {}, { before: [{ lexeme: "lexeme:impf-3" }] })).map((l) => l.row.id.id)).toContain("lexeme:obj-3ms");
+    const early = explore(x, ask("lexeme:shereb", {}, { before: [{ lexeme: "lexeme:impf-3" }], after: [{ lexeme: "lexeme:obj-3ms" }] }));
+    expect(early.ok && early.missing).toEqual(expect.arrayContaining(["Number", "Mood"]));
+    const reversed = ["lexeme:ind", "lexeme:w", "lexeme:impf-3", "lexeme:pl.verb", "lexeme:obj-3ms"].reduce((r, id) => ({ ...r, ...arrange(x, r, id) }), ask("lexeme:shereb", {}));
+    expect(reversed).toEqual({ ...ask("lexeme:shereb", {}), before: picked.before, after: picked.after });
+  });
+
+  it("offers the wayyiqtol on a bare hbo verb, and writes it outside the person prefix whichever came first", () => {
+    const y = hbo();
+    expect(addable(y, ask("lexeme:halakh", {})).map((l) => l.row.id.id)).toEqual(expect.arrayContaining(["lexeme:wayyiqtol", "lexeme:weqatal", "lexeme:impf-3", "lexeme:qatal"]));
+    // Alone on the verb it is incomplete: the person and number are still needed.
+    const alone = explore(y, ask("lexeme:halakh", {}, { before: [{ lexeme: "lexeme:wayyiqtol" }] }));
+    expect(alone.ok && alone.missing).toEqual(["Person", "Number"]);
+    for (const first of [["lexeme:wayyiqtol", "lexeme:impf-3"], ["lexeme:impf-3", "lexeme:wayyiqtol"]]) {
+      const made = [...first, "lexeme:ms.verb"].reduce((r, id) => ({ ...r, ...arrange(y, r, id) }), ask("lexeme:halakh", {}));
+      expect(made.before.map((a) => a.lexeme)).toEqual(["lexeme:wayyiqtol", "lexeme:impf-3"]);
+      const got = explore(y, made);
+      expect(got.ok && got.missing).toBeUndefined();
+    }
+    // The perfect's endings never with it: nothing the wayyiqtol excludes is offered.
+    expect(addable(y, ask("lexeme:halakh", {}, { before: [{ lexeme: "lexeme:wayyiqtol" }] })).map((l) => l.row.id.id)).not.toContain("lexeme:perf-3ms");
   });
 });

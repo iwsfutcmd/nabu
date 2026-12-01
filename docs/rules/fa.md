@@ -110,9 +110,11 @@ brought by lexemes, and the cells no ending writes are zeros. Every line is REVI
   past serves for the past progressive), so its forms are imperfective of themselves and mi- and be-, which lack
   Aspect, never merge onto it (as sk's aspect partners store theirs). Its subjunctive (داشته باشم) is not written: its
   be- cells are empty.
-- **The order** (each lexeme's `on`): the tense onto the stem, the person after it; mi- (it needs a tense) or be- (the
-  present's) before the stem, na- outside them (ne-mi-ravam); a noun's plural before the indefinite; -tar on an
-  adjective. The ezafe and the possessives are words of their own written onto their host: no `on`.
+- **The order** (ADR 0158, amended 2026-12-01: derived, never the order lexemes are added in): the tense onto the stem,
+  the person after it (it `needs` a tense); mi- (it needs a tense) or be- (the present's) before the stem, never both
+  (mi- `lacks: [Mood]`, be- `lacks: [Aspect]`), na- outside them (`outside: [Aspect, Mood]`: ne-mi-ravam; na- with
+  be- is accepted as before, though Persian drops be- under na-: REVIEW); -tar or -tarin, then the plural
+  (`outside: [Degree]`), then the indefinite (`outside: [lexeme:pl, lexeme:pl-an, Degree]`). The ezafe and the possessives are words of their own written onto their host: no `on`.
 - **The tokens**: a converter replaced each chosen value with its lexeme and listed the zeros: 365 present and 31 past
   verb or copula tokens, 169 a third-person zero (163 the copula's), 3 نیست `neg`, 3 هست `long`, one `inf`, one `2sg.imp`.
   The token check gives every token as before (1,547 by the rules, 153 by a listed form, none unaccounted); every

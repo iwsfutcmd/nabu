@@ -115,9 +115,13 @@ are the session's choices).
 - **inf** (-moq) is a lexeme now: the realisation rule gave ichmoq by `add: moq`; a verb is cited as the merge of its
   stem and inf. The realisation rules are gone (each branch was an affix's `realises`); the two rewrites (vowel drop,
   voicing) stay and run over the merged word.
-- **The order** (each lexeme's `on`; Sjoberg pp. 83-84, HP pp. 22, 57-61): the plural before a possessive or a case,
-  the possessive before a case and once (onto a pronoun only as hamma: hammasi), a case onto a noun, a name, a pronoun
-  or a numeral; the negative, then one tense or mood (-di, -a, -yap, -moqchi, -ing, -moq), then the person: the set-1
+- **The order** (ADR 0158, amended 2026-12-01: derived, never the order lexemes are added in; Sjoberg pp. 83-84, HP
+  pp. 22, 57-61): the plural, then a possessive (`outside: [lexeme:pl, Degree]`), then a case (`outside: [lexeme:pl,
+  Person[psor], Degree, lexeme:count]`), the possessive once (onto a pronoun only as hamma: hammasi), a case onto a
+  noun, a name, a pronoun or a numeral; a noun's -lar never beside a person ending (`lacks: [Person]`: -lar after a
+  second person is its other host); the negative, then one tense or mood (-di, -a, -yap, -moqchi, -ing, -moq:
+  `outside: [Polarity]`; the infinitive never negative, `lacks: [Polarity]`), then the person (its `has` names the
+  tense it stands outside): the set-1
   endings (-man, -miz, -siz) after the present, -yap and -moqchi, -di after the present and -yap, the past's -m, -k,
   -ngiz, or the zero; -lar after a second person (borasizlar, bordingizlar, yaxshimisizlar). -mi after the stem or a
   person, -chi onto a whole word.
