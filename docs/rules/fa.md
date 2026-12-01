@@ -114,7 +114,8 @@ brought by lexemes, and the cells no ending writes are zeros. Every line is REVI
   the person after it (it `needs` a tense); mi- (it needs a tense) or be- (the present's) before the stem, never both
   (mi- `lacks: [Mood]`, be- `lacks: [Aspect]`), na- outside them (`outside: [Aspect, Mood]`: ne-mi-ravam; na- with
   be- is accepted as before, though Persian drops be- under na-: REVIEW); -tar or -tarin, then the plural
-  (`outside: [Degree]`), then the indefinite (`outside: [lexeme:pl, lexeme:pl-an, Degree]`). The ezafe and the possessives are words of their own written onto their host: no `on`.
+  (`outside: [Degree]`), then the clitics (below). The ezafe and the possessives were words of their own written onto
+  their host, with no `on`, until ADR 0166 (below).
 - **The tokens**: a converter replaced each chosen value with its lexeme and listed the zeros: 365 present and 31 past
   verb or copula tokens, 169 a third-person zero (163 the copula's), 3 نیست `neg`, 3 هست `long`, one `inf`, one `2sg.imp`.
   The token check gives every token as before (1,547 by the rules, 153 by a listed form, none unaccounted); every
@@ -125,6 +126,37 @@ brought by lexemes, and the cells no ending writes are zeros. Every line is REVI
   `pos: AUX`, "was (بود-): we"). The bare present stems are no longer cells (question 4 below, settled by the merge).
   Two gaps: the copula's 3sg present است is not listed (a zero and the base's own allomorph, so no rule runs there); the
   present without mi- is listed for every verb, because dāram and khāham have it (its label says so).
+
+## Clitic slots (ADR 0166; 2026-12-01)
+
+The rules explorer built پدرمت (پدر + two possessives), and any clitic onto any word: the ezafe and the possessives had
+no `on` and brought no value, so nothing could refuse a second one. They now say what they bring and what they stand
+beside, in the `on` vocabulary (lexemes.yaml; every line REVIEW; the owner's facts, 2026-12-01; Yousef 2018 pp. 48-50,
+54-56, 58-59):
+
+- **The possessives** (`poss-1sg` … `poss-3pl`: PRON, their own `feats` kept) bring their person under its role,
+  `Person[psor]` and `Number[psor]` (UD's layered features), onto a noun, name, adjective or pronoun; they lack
+  `Ezafe` and `Definite`. One a word (`twice`).
+- **The ezafe** brings `Ezafe=Yes` (language-specific: UD has no ezafe feature) onto a noun, name, adjective, adverb,
+  preposition or pronoun, or a verb as its infinitive; it lacks `Person[psor]`, `Person[obj]` and `Definite`.
+- **The indefinite -i** lacks `Ezafe` and `Person[psor]` too (the owner: never with either on one word).
+- **The plural (-hā, -ān), the comparative and the superlative** stand inside the clitics: the indefinite, the ezafe
+  and the possessives state `outside: [lexeme:pl, lexeme:pl-an, Degree]` (کتاب‌هایم, never کتابم‌ها). ADR 0166 had
+  said it by the plural's `lacks` of the clitics' features; since merging is order-free (ADR 0158, amended
+  2026-12-01), `lacks` only excludes, and the order is stated so.
+- **The object clitics** (`obj-1sg` … `obj-3pl`, new: PRON, the possessives' allomorphs, Yousef's one set of
+  "possessive or objective pronominal suffixes", table 5.1) bring `Person[obj]` and `Number[obj]` onto a verb whose
+  requirements are met (`complete`): after the person ending, so the verb's own person never meets the object's
+  (گفتمش, I said it; گفتش; بخرش). No sentence writes one yet, so `closed.except` keeps them out of the closed-first
+  track until one does. Not written: Yousef's spelling apart after a verb's -i (می‌بینی‌ام, p. 59); a clitic on a
+  preposition (azaš, barāyaš), a third role.
+- **What they bring is the merge's alone**: a possessive's or the ezafe's values make no cell, paradigm or form of its
+  host, and the bundle does not ship them. A clitic's join is the host's word end for the rewrites: rule:fa-past|an
+  and the present stems' rules fire before -aš as at a word's end (گفتش, بخرش), and the transcription's verb stress
+  stays before it (góftam-aš).
+- **One possessive a noun phrase** follows: every word but the phrase's last carries the ezafe (پدرِ خوبم), and no
+  possessive stands beside it. What a merge cannot see is whether the word that takes one ends its phrase (syntax);
+  and the copula written onto its host (کجاست) still has no `on`.
 
 ## The transcription (ADR 0160; 2026-11-29)
 

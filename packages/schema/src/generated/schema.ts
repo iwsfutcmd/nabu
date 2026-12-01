@@ -3317,7 +3317,7 @@ export interface Provenance3 {
   readonly reviewedAt?: string;
 }
 /**
- * One lexeme. What kind it is shows in what it has: a part of speech (casa, tener); `realises`, a value head, a feature value with a meaning (PAST, uz -ga); `head`, a function head (AGENT, a participle's pattern). An entry has one of the three. A lexeme that merges onto a base (ADR 0158) may say what it merges onto (`on`), what the word then requires (`requires`) and which stem it makes the base take (`selects`: a stem id, several, the first the base has a template for, or a pattern's templates; of several lexemes that select, the last in the token wins: apc's perfect takes the perfect stem, its 1sg ending the short one).
+ * One lexeme. What kind it is shows in what it has: a part of speech (casa, tener); `realises`, a value head, a feature value with a meaning (PAST, uz -ga); `head`, a function head (AGENT, a participle's pattern). An entry has one of the three, but a word of its own that merges onto a host (a clitic, ADR 0166) may have a part of speech and `realises` both. A lexeme that merges onto a base (ADR 0158) may say what it merges onto (`on`), what the word then requires (`requires`) and which stem it makes the base take (`selects`: a stem id, several, the first the base has a template for, or a pattern's templates; of several lexemes that select, the last in the token wins: apc's perfect takes the perfect stem, its 1sg ending the short one).
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "Lexeme".

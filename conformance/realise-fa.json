@@ -1,5 +1,5 @@
 {
-  "$comment": "Realisation in fa (docs/rules/fa.md; docs/rules-design.md, sections 2 and 4): fa's own rules and lexicon (lexicons/fa/language.yaml, lexemes.yaml), with `spellings: false`, as the compiler's check of the tokens runs them. One vector or more per branch of every rule and per allomorph of every affix, from the course's own tokens where it writes them (the note says where) and else from its lexemes in a cell the course does not write. A form keeps its boundaries (+, and = where a clitic joins: the ezafe, the indefinite -i and the possessives, lexemes marked `clitic`, each kept apart from its host); U+0652 is the sign of no vowel a join writes, U+06DF a letter written and not said; a realisation is spelled in spell-fa.json. Since fa merges lexemes (ADR 0158, 2026-11-28), a token's tense, the copula's negative and its independent version are the lexemes that bring them (the zeros pres, past, long; neg, which the listed نیست covers), with the zeros of the cells no ending writes (3sg.zero, 2sg.imp, inf); every expected form is unchanged. Since 2026-11-29 a clitic's join is = (the fa-Latn transcription hyphenates it and stresses the word before it): the forms of the ezafe, the indefinite and the possessives changed, their spellings did not.",
+  "$comment": "Realisation in fa (docs/rules/fa.md; docs/rules-design.md, sections 2 and 4): fa's own rules and lexicon (lexicons/fa/language.yaml, lexemes.yaml), with `spellings: false`, as the compiler's check of the tokens runs them. One vector or more per branch of every rule and per allomorph of every affix, from the course's own tokens where it writes them (the note says where) and else from its lexemes in a cell the course does not write. A form keeps its boundaries (+, and = where a clitic joins: the ezafe, the indefinite -i and the possessives, lexemes marked `clitic`, each kept apart from its host); U+0652 is the sign of no vowel a join writes, U+06DF a letter written and not said; a realisation is spelled in spell-fa.json. Since fa merges lexemes (ADR 0158, 2026-11-28), a token's tense, the copula's negative and its independent version are the lexemes that bring them (the zeros pres, past, long; neg, which the listed نیست covers), with the zeros of the cells no ending writes (3sg.zero, 2sg.imp, inf); every expected form is unchanged. Since 2026-11-29 a clitic's join is = (the fa-Latn transcription hyphenates it and stresses the word before it): the forms of the ezafe, the indefinite and the possessives changed, their spellings did not. With ADR 0166 (2026-12-01, realise/fa/clitic/*): the possessives bring Person[psor] and Number[psor], the ezafe Ezafe, the object clitics Person[obj] and Number[obj]; one of each a word, the ezafe and a possessive never together nor beside the indefinite, the plural inside them, the object after the person ending (گفتمش), and a stem rule at the host's end where a clitic joins (گفتش, بخرش).",
   "vectors": [
     {
       "id": "realise/fa/past/stem/vowel-ending",
@@ -2267,6 +2267,494 @@
         }
       },
       "note": "the negative imperative: na- in be-'s place (Yousef p. 245; cf07 ننویس)."
+    },
+    {
+      "id": "realise/fa/clitic/possessive",
+      "op": "realise-token",
+      "args": {
+        "lang": "fa",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:pedar",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:poss-1sg"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "پِدَر=\u0640َم",
+          "feats": {
+            "Number[psor]": "Sing",
+            "Person[psor]": "1"
+          }
+        }
+      },
+      "note": "ADR 0166: a possessive brings its person under its role (Person[psor]); پدرم."
+    },
+    {
+      "id": "realise/fa/clitic/plural-inside",
+      "op": "realise-token",
+      "args": {
+        "lang": "fa",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:pedar",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:pl"
+          },
+          {
+            "lexeme": "lexeme:poss-1sg"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "پِدَرْ+\u200cها=یَم"
+        }
+      },
+      "note": "ADR 0166: the plural stands inside the possessive (پدرهایم)."
+    },
+    {
+      "id": "realise/fa/clitic/possessive-twice",
+      "op": "realise-token",
+      "args": {
+        "lang": "fa",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:pedar",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:poss-1sg"
+          },
+          {
+            "lexeme": "lexeme:poss-2sg"
+          }
+        ]
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "kind": "twice",
+          "feature": "Number[psor]",
+          "lexemes": [
+            "lexeme:poss-1sg",
+            "lexeme:poss-2sg"
+          ]
+        }
+      },
+      "note": "ADR 0166: one possessive a word (never پدرمت): the second brings Person[psor] and Number[psor] again."
+    },
+    {
+      "id": "realise/fa/clitic/ezafe-after-possessive",
+      "op": "realise-token",
+      "args": {
+        "lang": "fa",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:pedar",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:poss-1sg"
+          },
+          {
+            "lexeme": "lexeme:ezafe"
+          }
+        ]
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "kind": "attach",
+          "lexeme": "lexeme:ezafe",
+          "lacks": [
+            "Person[psor]",
+            "Person[obj]",
+            "Definite"
+          ]
+        }
+      },
+      "note": "ADR 0166: the ezafe and a possessive never stand on one word (the owner, 2026-12-01)."
+    },
+    {
+      "id": "realise/fa/clitic/possessive-after-ezafe",
+      "op": "realise-token",
+      "args": {
+        "lang": "fa",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:pedar",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:ezafe"
+          },
+          {
+            "lexeme": "lexeme:poss-1sg"
+          }
+        ]
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "kind": "attach",
+          "lexeme": "lexeme:poss-1sg",
+          "lacks": [
+            "Ezafe",
+            "Definite"
+          ]
+        }
+      },
+      "note": "ADR 0166: nor in the other order."
+    },
+    {
+      "id": "realise/fa/clitic/ezafe-twice",
+      "op": "realise-token",
+      "args": {
+        "lang": "fa",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:pedar",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:ezafe"
+          },
+          {
+            "lexeme": "lexeme:ezafe"
+          }
+        ]
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "kind": "twice",
+          "feature": "Ezafe"
+        }
+      },
+      "note": "ADR 0166: one ezafe a word."
+    },
+    {
+      "id": "realise/fa/clitic/indefinite-and-possessive",
+      "op": "realise-token",
+      "args": {
+        "lang": "fa",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:pedar",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:indef"
+          },
+          {
+            "lexeme": "lexeme:poss-1sg"
+          }
+        ]
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "kind": "attach",
+          "lexeme": "lexeme:poss-1sg",
+          "lacks": [
+            "Ezafe",
+            "Definite"
+          ]
+        }
+      },
+      "note": "ADR 0166: the indefinite -i never stands with a possessive on one word (the owner, 2026-12-01)."
+    },
+    {
+      "id": "realise/fa/clitic/indefinite-after-ezafe",
+      "op": "realise-token",
+      "args": {
+        "lang": "fa",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:pedar",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:ezafe"
+          },
+          {
+            "lexeme": "lexeme:indef"
+          }
+        ]
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "kind": "attach",
+          "lexeme": "lexeme:indef",
+          "lacks": [
+            "Ezafe",
+            "Person[psor]"
+          ]
+        }
+      },
+      "note": "ADR 0166: nor with the ezafe (the owner, 2026-12-01)."
+    },
+    {
+      "id": "realise/fa/clitic/plural-outside",
+      "op": "realise-token",
+      "args": {
+        "lang": "fa",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:pedar",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:poss-1sg"
+          },
+          {
+            "lexeme": "lexeme:pl"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "پِدَرْ+\u200cها=یَم"
+        }
+      },
+      "note": "ADR 0166: never a plural outside a possessive (پدرم\u200cها): written after it, the plural is written inside it all the same, since the possessive states it stands outside the plural (ADR 0158, amended 2026-12-01: merging is order-free)."
+    },
+    {
+      "id": "realise/fa/clitic/possessive-on-verb",
+      "op": "realise-token",
+      "args": {
+        "lang": "fa",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:goftan",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:past"
+          },
+          {
+            "lexeme": "lexeme:1sg"
+          },
+          {
+            "lexeme": "lexeme:poss-3sg"
+          }
+        ]
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "kind": "attach",
+          "lexeme": "lexeme:poss-3sg",
+          "pos": [
+            "NOUN",
+            "PROPN",
+            "ADJ",
+            "PRON"
+          ]
+        }
+      },
+      "note": "ADR 0166: a possessive is a noun's; on a verb the object clitic stands."
+    },
+    {
+      "id": "realise/fa/clitic/object",
+      "op": "realise-token",
+      "args": {
+        "lang": "fa",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:goftan",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:past"
+          },
+          {
+            "lexeme": "lexeme:1sg"
+          },
+          {
+            "lexeme": "lexeme:obj-3sg"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "گُفتَ+م=\u0640َش",
+          "feats": {
+            "Tense": "Past",
+            "VerbForm": "Fin",
+            "Number": "Sing",
+            "Person": "1",
+            "Number[obj]": "Sing",
+            "Person[obj]": "3"
+          }
+        }
+      },
+      "note": "ADR 0166: گفتمش (Yousef 2018 p. 59): the verb's person (Person=1) and its object's (Person[obj]=3) never meet."
+    },
+    {
+      "id": "realise/fa/clitic/object-on-zero-person",
+      "op": "realise-token",
+      "args": {
+        "lang": "fa",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:goftan",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:past"
+          },
+          {
+            "lexeme": "lexeme:3sg.zero"
+          },
+          {
+            "lexeme": "lexeme:obj-3sg"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "گُفتْ=\u0640َش",
+          "steps": [
+            {
+              "rule": "rule:fa-past",
+              "branch": "stem"
+            },
+            {
+              "rule": "rule:fa-past",
+              "branch": "an"
+            }
+          ]
+        }
+      },
+      "note": "ADR 0166: گفتش: rule:fa-past|an at the host's end, where the clitic joins."
+    },
+    {
+      "id": "realise/fa/clitic/object-on-imperative",
+      "op": "realise-token",
+      "args": {
+        "lang": "fa",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:subj"
+          },
+          {
+            "lexeme": "lexeme:kharidan",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:pres"
+          },
+          {
+            "lexeme": "lexeme:2sg.imp"
+          },
+          {
+            "lexeme": "lexeme:obj-3sg"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "بِ+خَر=\u0640َش",
+          "steps": [
+            {
+              "rule": "rule:fa-present-idan",
+              "branch": "stem"
+            }
+          ]
+        }
+      },
+      "note": "ADR 0166: بخرش: rule:fa-present-idan|stem at the host's end, where the clitic joins."
+    },
+    {
+      "id": "realise/fa/clitic/object-twice",
+      "op": "realise-token",
+      "args": {
+        "lang": "fa",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:goftan",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:past"
+          },
+          {
+            "lexeme": "lexeme:1sg"
+          },
+          {
+            "lexeme": "lexeme:obj-3sg"
+          },
+          {
+            "lexeme": "lexeme:obj-2sg"
+          }
+        ]
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "kind": "twice",
+          "feature": "Number[obj]"
+        }
+      },
+      "note": "ADR 0166: one object clitic a verb (never گفتمشت)."
+    },
+    {
+      "id": "realise/fa/clitic/object-before-person",
+      "op": "realise-token",
+      "args": {
+        "lang": "fa",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:goftan",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:past"
+          },
+          {
+            "lexeme": "lexeme:obj-3sg"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "missing": [
+            "Person"
+          ]
+        }
+      },
+      "note": "ADR 0166: the object clitic follows the person ending (`on.complete`): before one is written, the word is incomplete and still needs its person (ADR 0158, amended 2026-12-01: what nothing brings yet is no `attach`)."
     }
   ]
 }

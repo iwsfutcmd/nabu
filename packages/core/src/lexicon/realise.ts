@@ -1080,9 +1080,10 @@ interface Assessed {
  * A word assessed whole, whatever order its lexemes come in (ADR 0158, amended 2026-12-01): no value brought twice (by
  * two lexemes, or by a lexeme and the base of itself), then each lexeme's `on` read off the finished word (`verdictOf`)
  * and no own value of the base written outside it (`writtenOutside`), the first refusal an error. `lexemes`: the
- * word's lexemes but its base.
+ * word's lexemes but its base, as written (what they bring is read in that order); `checked`: the order their `on`s are
+ * read in, so that of two that exclude each other the error names the one written outside.
  */
-const assess = (lang: CompiledLanguage, base: Lexeme, chosen: UdFeatures, lexemes: readonly Lexeme[]): Result<Assessed, RealiseError> => {
+const assess = (lang: CompiledLanguage, base: Lexeme, chosen: UdFeatures, lexemes: readonly Lexeme[], checked: readonly Lexeme[] = lexemes): Result<Assessed, RealiseError> => {
   const brought: Record<string, string> = {};
   const by: Record<string, string> = {};
   for (const lexeme of lexemes) {
@@ -1100,7 +1101,7 @@ const assess = (lang: CompiledLanguage, base: Lexeme, chosen: UdFeatures, lexeme
   const required = requiredOf(lang, base, lexemes);
   const missing = [...required].filter((f) => cell[f] === undefined);
   let waiting = false;
-  for (const lexeme of lexemes) {
+  for (const lexeme of checked) {
     const verdict = verdictOf(base, lexeme, othersOf(cell, by, lexeme), cell, required);
     if (verdict.kind === "refuses") return err(verdict.error);
     const inner = Object.keys(own).filter((f) => writtenOutside(lang, base, lexeme, f));
@@ -1333,7 +1334,12 @@ const mergeOf = (
     if (at !== undefined && (at === "before") !== k < baseAt) return err({ kind: "attach", lexeme: lexeme.id, at });
     others.push(lexeme);
   }
-  const word = assess(lang, baseLexeme, base.feats ?? {}, others);
+  // Outermost first: after the base from the word's end inward, then before it from the word's start inward.
+  const outermost = [...written.slice(baseAt + 1).reverse(), ...written.slice(0, baseAt)].flatMap((w) => {
+    const lexeme = lang.lexemes.get(lexemeId(w.lexeme));
+    return lexeme === undefined ? [] : [lexeme];
+  });
+  const word = assess(lang, baseLexeme, base.feats ?? {}, others, outermost);
   if (!word.ok) return word;
   const { cell, brought, required, missing } = word.value;
   return ok({ cell, merged: { brought, required, ...(selects !== undefined && { selects }) }, ...(missing.length > 0 && { missing }) });

@@ -216,7 +216,7 @@ affix lexeme to attach go away, the lexemes themselves carrying `on` and `requir
 conditions are the order on each side". So the lexicons used `on` to encode order, not grammar, and the order lexemes
 were added in mattered: in the rules explorer a bare hbo verb was not offered the wayyiqtol (`needs: [Person]`) until
 a person prefix was added, and the prefix's `lacks: [Person, VerbForm]` only meant "merge before the tense lexeme".
-About 460 `lacks` features stood in eight lexicons, most of them such ordering devices.
+About 485 `lacks` features stood in eight lexicons, most of them such ordering devices.
 
 The owner's model (decided):
 
@@ -250,13 +250,15 @@ What is built:
    search over the lexicon's lexemes that bring what the word still needs, the word and each lexeme as they stand
    refused by no `on`, nothing brought twice).
 
-**The lexicons** (by script, each change read): of the 460 `lacks` features, 288 named a value the lexeme brings itself
+**The lexicons** (by script, each change read): of the 485 `lacks` features, 288 named a value the lexeme brings itself
 and 75 a feature every other lexeme bringing it also brings one of the lexeme's own (both what "no value twice" says
-already): gone. 71 only ordered: gone, the order derived or stated (`outside` on 109 lexemes: chg 34, uz 26, grc 20, sk
-15, es 9, fa 4, hbo 1). 26 are exclusions and stay: hbo's perfect endings (no tense) and its infinitives, participle,
+already): gone. 79 only ordered: gone, the order derived or stated (`outside` on 116 lexemes: chg 34, uz 26, grc 20, sk
+15, fa 11, es 9, hbo 1). 43 are exclusions and stay: hbo's perfect endings (no tense) and its infinitives, participle,
 jussive and cohortative (no person); chg's aorist (never negative: -mas is its own), its -dur person (no aspect) and
-its past endings (no reported past); fa's mi- and be- (one or the other); uz's infinitive (never negative) and a noun's
--lar (never beside a person: -lar after a second person is its other host). hbo's person prefixes, whose exclusion of
+its past endings (no reported past); fa's mi- and be- (one or the other) and its clitics (ADR 0166: a possessive, the
+ezafe and the indefinite exclude one another, and the ezafe an object clitic); uz's infinitive (never negative) and a
+noun's -lar (never beside a person: -lar after a second person is its other host). fa's plural, comparative and
+superlative no longer lack the clitics' features (ADR 0166 had them stand inside so); the clitics state `outside`. hbo's person prefixes, whose exclusion of
 the qatal, the weqatal, the stored jussive and cohortative, the infinitives and the participle the old order alone
 had said, state it by value: `has: {Aspect: Imp, Mood: Ind}` with `lacks: [Tense]` (the yiqtol), or `has: {Tense: Past}`
 (the wayyiqtol); the yiqtol and the wayyiqtol require a person and a number, as the qatal and the weqatal do. apc and arb
@@ -264,11 +266,15 @@ had no `lacks`; yue's 哋, lzh and tok nothing to change.
 
 **What a learner sees is unchanged.** Every course compiles with the same diagnostics, `pnpm bundles` leaves every
 bundle byte-identical, and every request the compiler sends core-cli answers as before. Every set of up to four bound
-lexemes on each kind of base in every language is accepted, complete, exactly as before but one: a person prefix on hbo
-אֵין, which never inflects, is now incomplete (it waits for a conjugation) where the old order let it stand. The
-per-language conformance vectors pass unchanged; conformance/realise-merge.json's invented language pinned the old
-order (an `attach` for an enclitic or a `needs` suffix written too early, `lacks` as order) and now pins this; vectors
-that carry a copy of uz's and sk's entries carry their new `on`.
+lexemes on each kind of base in every language is accepted, complete, exactly as before but two: a person prefix on hbo
+אֵין, which never inflects, is now incomplete (it waits for a conjugation) where the old order let it stand; and an fa
+infinitive no longer takes the ezafe and an object clitic both, which ADR 0166 meant the ezafe's `lacks` to exclude and
+the old order let through (the clitic merged after it). The per-language conformance vectors pass unchanged but three
+of fa's from ADR 0166, written the same day, which pinned the old order (the plural written after a possessive, the
+object clitic before the person ending) or the indefinite's own `Definite` in its `lacks`;
+conformance/realise-merge.json's invented language pinned the old order too (an `attach` for an enclitic, a `needs`
+suffix or an object clitic written too early, `lacks` as order) and now pins this; vectors that carry a copy of uz's
+and sk's entries carry their new `on`.
 
 **For the owner (REVIEW):** fa's na- with be- (na-be-ravam) merges as before (docs/rules/fa.md put na- outside both);
 Persian drops be- under na-, so `subj` could exclude `neg` (`lacks: [Polarity]`) if you agree.

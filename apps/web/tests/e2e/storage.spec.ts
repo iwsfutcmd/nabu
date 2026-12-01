@@ -46,8 +46,8 @@ const deviceOf = (page: Page) =>
   }));
 
 test.describe("the device's database", () => {
-  test.beforeEach(({ page: _ }, info) => {
-    test.skip(info.project.name !== "keyboard", "storage is the same on every device");
+  test.beforeEach(() => {
+    test.skip(test.info().project.name !== "keyboard", "storage is the same on every device");
   });
 
   test("a tab of an older build holding it: the app waits, says why, and goes on once it lets go", async ({ context, page }) => {

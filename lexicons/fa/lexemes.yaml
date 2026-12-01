@@ -909,6 +909,8 @@ lexemes:
   spelled: {fa-Arab/standard: [هست]}
 - id: lexeme:ezafe
   pos: PART
+  realises: {Ezafe: 'Yes'}
+  'on': {at: after, pos: [NOUN, PROPN, ADJ, ADV, ADP, PRON], lacks: ['Person[psor]', 'Person[obj]', Definite], outside: ['lexeme:pl', 'lexeme:pl-an', Degree], or: [{pos: [VERB], has: {VerbForm: Inf}, lacks: ['Person[obj]']}]}  # REVIEW: ADR 0166; Yousef 2018 pp. 48-50
   gloss: {en: 'ezafe: the -e that links a noun to what describes or owns it'}
   notes: {en: "Usually unwritten after a consonant (کتاب من, ketāb-e man); written ی after -hā (کتاب\u200cهای من)."}
   clitic: true
@@ -1253,7 +1255,7 @@ lexemes:
   form: ین
 - id: lexeme:indef
   realises: {Definite: Ind}
-  'on': {at: after, pos: [NOUN, ADJ, PROPN], outside: ['lexeme:pl', 'lexeme:pl-an', Degree]}
+  'on': {at: after, pos: [NOUN, ADJ, PROPN], lacks: [Ezafe, 'Person[psor]'], outside: ['lexeme:pl', 'lexeme:pl-an', Degree]}  # REVIEW: ADR 0166 (the owner): never beside the ezafe or a possessive
   gloss: {en: '-i: a, some, any (indefinite ending)'}
   notes: {en: 'رنگی: a colour; چه رنگی؟ what colour? On a noun with an adjective it goes on the adjective: شهرِ بزرگی, a big city.'}
   clitic: true
@@ -1956,6 +1958,106 @@ lexemes:
   spelled:
     fa-Arab/standard:
     - نوزده
+- id: lexeme:obj-1pl
+  pos: PRON
+  realises: {'Number[obj]': Plur, 'Person[obj]': '1'}
+  'on': {at: after, pos: [VERB], complete: true}  # REVIEW: ADR 0166; after the person ending (Yousef 2018 pp. 58-59)
+  feats: {Number: Plur, Person: '1', PronType: Prs}
+  gloss: {en: '-emān: us (joined to a verb)'}
+  notes: {en: 'دیدندمان, they saw us. The same endings as my, your, his …: on a verb they are its object (Yousef 2018 pp. 54, 58-59).'}
+  clitic: true
+  allomorphs:
+  - form: "\u200cمان"
+    after:
+      endsIn: "ه\u06df"
+  - form: یِمان
+    after:
+      endsIn: .[او]
+  - form: ـِمان
+    spelled:
+      fa-Arab/standard:
+      - مان
+- id: lexeme:obj-1sg
+  pos: PRON
+  realises: {'Number[obj]': Sing, 'Person[obj]': '1'}
+  'on': {at: after, pos: [VERB], complete: true}  # REVIEW: ADR 0166; after the person ending (Yousef 2018 pp. 58-59)
+  feats: {Number: Sing, Person: '1', PronType: Prs}
+  gloss: {en: '-am: me (joined to a verb)'}
+  notes: {en: 'دیدندم, they saw me. The same endings as my, your, his …: on a verb they are its object (Yousef 2018 pp. 54, 58-59).'}
+  clitic: true
+  allomorphs:
+  - {form: "\u200cاَم", after: {endsIn: "ه\u06df"}}
+  - {form: یَم, after: {endsIn: '.[او]'}}
+  - {form: "ـَم", spelled: {fa-Arab/standard: [م]}}
+- id: lexeme:obj-2pl
+  pos: PRON
+  realises: {'Number[obj]': Plur, 'Person[obj]': '2'}
+  'on': {at: after, pos: [VERB], complete: true}  # REVIEW: ADR 0166; after the person ending (Yousef 2018 pp. 58-59)
+  feats: {Number: Plur, Person: '2', PronType: Prs}
+  gloss: {en: '-etān: you (to several, or politely; joined to a verb)'}
+  notes: {en: 'دیدمتان, I saw you. The same endings as my, your, his …: on a verb they are its object (Yousef 2018 pp. 54, 58-59).'}
+  clitic: true
+  allomorphs:
+  - form: "\u200cتان"
+    after:
+      endsIn: "ه\u06df"
+  - form: یِتان
+    after:
+      endsIn: .[او]
+  - form: ـِتان
+    spelled:
+      fa-Arab/standard:
+      - تان
+- id: lexeme:obj-2sg
+  pos: PRON
+  realises: {'Number[obj]': Sing, 'Person[obj]': '2'}
+  'on': {at: after, pos: [VERB], complete: true}  # REVIEW: ADR 0166; after the person ending (Yousef 2018 pp. 58-59)
+  feats: {Number: Sing, Person: '2', PronType: Prs}
+  gloss: {en: '-at: you (to one; joined to a verb)'}
+  notes: {en: 'دیدمت, I saw you. The same endings as my, your, his …: on a verb they are its object (Yousef 2018 pp. 54, 58-59).'}
+  clitic: true
+  allomorphs:
+  - {form: "\u200cاَت", after: {endsIn: "ه\u06df"}}
+  - {form: یَت, after: {endsIn: '.[او]'}}
+  - {form: "ـَت", spelled: {fa-Arab/standard: [ت]}}
+- id: lexeme:obj-3pl
+  pos: PRON
+  realises: {'Number[obj]': Plur, 'Person[obj]': '3'}
+  'on': {at: after, pos: [VERB], complete: true}  # REVIEW: ADR 0166; after the person ending (Yousef 2018 pp. 58-59)
+  feats: {Number: Plur, Person: '3', PronType: Prs}
+  gloss: {en: '-eshān: them (joined to a verb)'}
+  notes: {en: 'دیدمشان, I saw them. The same endings as my, your, his …: on a verb they are its object (Yousef 2018 pp. 54, 58-59).'}
+  clitic: true
+  allomorphs:
+  - form: "\u200cشان"
+    after:
+      endsIn: "ه\u06df"
+  - form: یِشان
+    after:
+      endsIn: .[او]
+  - form: ـِشان
+    spelled:
+      fa-Arab/standard:
+      - شان
+- id: lexeme:obj-3sg
+  pos: PRON
+  realises: {'Number[obj]': Sing, 'Person[obj]': '3'}
+  'on': {at: after, pos: [VERB], complete: true}  # REVIEW: ADR 0166; after the person ending (Yousef 2018 pp. 58-59)
+  feats: {Number: Sing, Person: '3', PronType: Prs}
+  gloss: {en: '-ash: him, her, it (joined to a verb)'}
+  notes: {en: 'خوردمش, I ate it. The same endings as my, your, his …: on a verb they are its object (Yousef 2018 pp. 54, 58-59).'}
+  clitic: true
+  allomorphs:
+  - form: "\u200cاَش"
+    after:
+      endsIn: "ه\u06df"
+  - form: یَش
+    after:
+      endsIn: .[او]
+  - form: ـَش
+    spelled:
+      fa-Arab/standard:
+      - ش
 - id: lexeme:om
   head: {takes: [NUM], makes: ADJ}
   gloss: {en: '-om, -vom after a vowel: -th (ordinal, after its noun)'}
@@ -2149,6 +2251,8 @@ lexemes:
     - پشت
 - id: lexeme:poss-1pl
   pos: PRON
+  realises: {'Number[psor]': Plur, 'Person[psor]': '1'}
+  'on': {at: after, pos: [NOUN, PROPN, ADJ, PRON], lacks: [Ezafe, Definite], outside: ['lexeme:pl', 'lexeme:pl-an', Degree]}  # REVIEW: ADR 0166; one a word, never beside the ezafe or -i
   feats:
     Number: Plur
     Person: '1'
@@ -2172,6 +2276,8 @@ lexemes:
       - مان
 - id: lexeme:poss-1sg
   pos: PRON
+  realises: {'Number[psor]': Sing, 'Person[psor]': '1'}
+  'on': {at: after, pos: [NOUN, PROPN, ADJ, PRON], lacks: [Ezafe, Definite], outside: ['lexeme:pl', 'lexeme:pl-an', Degree]}  # REVIEW: ADR 0166; one a word, never beside the ezafe or -i
   feats: {Number: Sing, Person: '1', Poss: 'Yes', PronType: Prs}
   gloss: {en: '-am: my (joined to a noun)'}
   notes: {en: "پدرم (pedar-am) means the same as پدرِ من. After a silent -e it is written \u200cام: خانه\u200cام."}
@@ -2182,6 +2288,8 @@ lexemes:
   - {form: "ـَم", spelled: {fa-Arab/standard: [م]}}
 - id: lexeme:poss-2pl
   pos: PRON
+  realises: {'Number[psor]': Plur, 'Person[psor]': '2'}
+  'on': {at: after, pos: [NOUN, PROPN, ADJ, PRON], lacks: [Ezafe, Definite], outside: ['lexeme:pl', 'lexeme:pl-an', Degree]}  # REVIEW: ADR 0166; one a word, never beside the ezafe or -i
   feats:
     Number: Plur
     Person: '2'
@@ -2205,6 +2313,8 @@ lexemes:
       - تان
 - id: lexeme:poss-2sg
   pos: PRON
+  realises: {'Number[psor]': Sing, 'Person[psor]': '2'}
+  'on': {at: after, pos: [NOUN, PROPN, ADJ, PRON], lacks: [Ezafe, Definite], outside: ['lexeme:pl', 'lexeme:pl-an', Degree]}  # REVIEW: ADR 0166; one a word, never beside the ezafe or -i
   feats: {Number: Sing, Person: '2', Poss: 'Yes', PronType: Prs}
   gloss: {en: '-at: your (one person, familiar; joined to a noun)'}
   notes: {en: 'اتاقت (otāq-at) means the same as اتاقِ تو. Spoken: -et (otāqet).'}
@@ -2215,6 +2325,8 @@ lexemes:
   - {form: "ـَت", spelled: {fa-Arab/standard: [ت]}}
 - id: lexeme:poss-3pl
   pos: PRON
+  realises: {'Number[psor]': Plur, 'Person[psor]': '3'}
+  'on': {at: after, pos: [NOUN, PROPN, ADJ, PRON], lacks: [Ezafe, Definite], outside: ['lexeme:pl', 'lexeme:pl-an', Degree]}  # REVIEW: ADR 0166; one a word, never beside the ezafe or -i
   feats:
     Number: Plur
     Person: '3'
@@ -2238,6 +2350,8 @@ lexemes:
       - شان
 - id: lexeme:poss-3sg
   pos: PRON
+  realises: {'Number[psor]': Sing, 'Person[psor]': '3'}
+  'on': {at: after, pos: [NOUN, PROPN, ADJ, PRON], lacks: [Ezafe, Definite], outside: ['lexeme:pl', 'lexeme:pl-an', Degree]}  # REVIEW: ADR 0166; one a word, never beside the ezafe or -i
   feats:
     Number: Sing
     Person: '3'
