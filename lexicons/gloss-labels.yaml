@@ -1,0 +1,72 @@
+# The gloss labels of every language's Leipzig line (schemas/gloss-labels.schema.json; ADR 0164).
+# A label is Leipzig's abbreviation where it has one meaning the value, else UniMorph's, else the UD value in capitals;
+# no two values of one language share one, and none says more than the values stored. The owner answered the
+# draft's questions on 2026-12-01 (docs/rules/gloss-labels.md); every row is REVIEW.
+license: CC-BY-SA-4.0
+provenance: {author: 'llm:claude@adr0164', status: draft}
+order: [Polarity, Voice, Tense, Aspect, Mood, Evident, VerbForm, Case, Person, Number, Gender, Animacy, Definite, Degree, NumType, Variant, Polite, Poss, PartType]
+unmarked: [VerbForm=Fin, Mood=Ind]
+own: [Case, Person, Number, Gender, Poss, PartType]
+layers: {psor: POSS, obj: OBJ}
+labels:
+  - {value: Person=1, label: "1", from: leipzig}
+  - {value: Person=2, label: "2", from: leipzig}
+  - {value: Person=3, label: "3", from: leipzig}
+  - {value: Number=Sing, label: "SG", from: leipzig}
+  - {value: Number=Plur, label: "PL", from: leipzig}
+  - {value: Number=Dual, label: "DU", from: leipzig}
+  - {value: Gender=Masc, label: "M", from: leipzig}
+  - {value: Gender=Fem, label: "F", from: leipzig}
+  - {value: Gender=Neut, label: "N", from: leipzig}
+  - {value: Animacy=Anim, label: "ANIM", from: unimorph}
+  - {value: Animacy=Inan, label: "INAN", from: unimorph}
+  - {value: Case=Nom, label: "NOM", from: leipzig}
+  - {value: Case=Acc, label: "ACC", from: leipzig}
+  - {value: Case=Gen, label: "GEN", from: leipzig}
+  - {value: Case=Dat, label: "DAT", from: leipzig}
+  - {value: Case=Loc, label: "LOC", from: leipzig}
+  - {value: Case=Ins, label: "INS", from: leipzig}
+  - {value: Case=Abl, label: "ABL", from: leipzig}
+  - {value: Case=Voc, label: "VOC", from: leipzig}
+  - {value: Case=Equ, label: "EQTV", from: unimorph}
+  - {value: Case=Ter, label: "TERM", from: unimorph}
+  - {value: Case=Lat, label: "LAT", from: ud, note: "neither has a lative; Leipzig's ALL (allative) is narrower."}
+  - {value: Definite=Def, label: "DEF", from: leipzig}
+  - {value: Definite=Ind, label: "INDF", from: leipzig}
+  - {value: Definite=Cons, label: "CONS", from: ud, note: "UniMorph's PSSD (possessed) is narrower: a construct heads more than a possessor (בְּנֵי, sons of); Semitists write CS or CSTR (the owner chose CONS)"}
+  - {value: Degree=Cmp, label: "CMPR", from: unimorph, note: "never COMP: Leipzig's COMP is the complementizer"}
+  - {value: Degree=Sup, label: "SPRL", from: unimorph}
+  - {value: Polarity=Neg, label: "NEG", from: leipzig}
+  - {value: Voice=Pass, label: "PASS", from: leipzig}
+  - {value: Voice=Mid, label: "MID", from: unimorph}
+  - {value: Tense=Pres, label: "PRS", from: leipzig}
+  - {value: Tense=Past, label: "PST", from: leipzig}
+  - {value: Tense=Fut, label: "FUT", from: leipzig}
+  - {value: Tense=Imp, label: "PST.IPFV", from: leipzig, note: "es: one UD value, two labels, as McCarthy et al. map it to UniMorph (PST;IPFV)."}
+  - {value: Aspect=Imp, label: "IPFV", from: leipzig}
+  - {value: Aspect=Perf, label: "PFV", from: leipzig, note: "UD's Perf is the perfect and the perfective alike; grc overrides it (PRF)"}
+  - {value: Aspect=Prog, label: "PROG", from: leipzig}
+  - {value: Aspect=Hab, label: "HAB", from: unimorph}
+  - {value: Aspect=Part, label: "PTCP", from: ours, note: "apc's participle, stored as an aspect (not a UD value); Leipzig's participle"}
+  - {value: Mood=Ind, label: "IND", from: leipzig, note: "left out beside another value"}
+  - {value: Mood=Sub, label: "SBJV", from: leipzig}
+  - {value: Mood=Imp, label: "IMP", from: leipzig}
+  - {value: Mood=Cnd, label: "COND", from: leipzig}
+  - {value: Mood=Prp, label: "PURP", from: leipzig, note: "UniMorph's PURP (general purposive) agrees"}
+  - {value: Mood=Opt, label: "OPT", from: unimorph, note: "UniMorph's OPT is optative-desiderative; uz keeps Des apart"}
+  - {value: Mood=Jus, label: "JUS", from: ud, note: "UniMorph's IMP is imperative-jussive, and hbo, arb, chg keep the two apart"}
+  - {value: Mood=Des, label: "DES", from: ud, note: "UniMorph's OPT is optative-desiderative, and uz keeps the two apart"}
+  - {value: Evident=Nfh, label: "NFH", from: unimorph}
+  - {value: VerbForm=Fin, label: "FIN", from: unimorph, note: "left out beside another value"}
+  - {value: VerbForm=Inf, label: "INF", from: leipzig}
+  - {value: VerbForm=Part, label: "PTCP", from: leipzig}
+  - {value: VerbForm=Conv, label: "CVB", from: leipzig}
+  - {value: VerbForm=Vnoun, label: "NMLZ", from: leipzig, note: "UniMorph: V.MSDR"}
+  - {value: VerbForm=Ger, label: "GER", from: ud, note: "neither has a gerund; es's gerundio works as a converb (the owner chose GER)"}
+  - {value: VerbForm=InfAbs, label: "INFABS", from: ours, note: "hbo's absolute infinitive (not a UD value); never INF.ABS, whose ABS is Leipzig's absolutive"}
+  - {value: NumType=Ord, label: "ORD", from: ud}
+  - {value: Variant=Long, label: "LONG", from: ud, note: "fa هست beside است"}
+  - {value: Variant=Short, label: "SHORT", from: ud, note: "fa's short infinitive"}
+  - {value: Polite=Form, label: "FORM", from: unimorph}
+  - {value: Poss=Yes, label: "POSS", from: leipzig, note: "a bound pronoun's own feature"}
+  - {value: PartType=Int, label: "Q", from: leipzig, note: "a bound particle's own feature"}

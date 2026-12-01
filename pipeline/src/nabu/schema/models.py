@@ -1460,6 +1460,30 @@ class DataTable(BaseModel):
     chars: Annotated[str | None, Field(description="charset: the characters, concatenated.")] = None
 
 
+type OrderItem = Annotated[str, Field(pattern="^[A-Z][A-Za-z0-9]*$")]
+
+
+type OwnItem = Annotated[str, Field(pattern="^[A-Z][A-Za-z0-9]*$")]
+
+
+type ValueModel = Annotated[
+    str,
+    Field(
+        description="A UD feature and value: Case=Dat.",
+        pattern="^[A-Z][A-Za-z0-9]*=[A-Z0-9][A-Za-z0-9]*$",
+    ),
+]
+
+
+type Label = Annotated[
+    str,
+    Field(
+        description="A gloss label: capitals and digits, the full stop of a portmanteau (PST.IPFV) and the slash of a syncretism (NOM/ACC).",
+        pattern="^[A-Z0-9]+([./][A-Z0-9]+)*$",
+    ),
+]
+
+
 type Key = Annotated[str, Field(min_length=1)]
 
 
@@ -1539,6 +1563,15 @@ type UnmarkedAdditionalPropertyItem = Annotated[str, Field(pattern="^[A-Z0-9][A-
 type UnmarkedAdditionalProperty = Annotated[
     list[UnmarkedAdditionalPropertyItem], Field(min_length=1)
 ]
+
+
+class GlossLabels1(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    label: Annotated[str, Field(pattern="^[A-Z0-9]+([./][A-Z0-9]+)*$")]
+    why: Annotated[str, Field(min_length=1)]
 
 
 class ClosedClasses(BaseModel):
@@ -3830,6 +3863,18 @@ type TokenKind = Annotated[
 ]
 
 
+class Morph(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    lexeme: LexemeId
+    text: str
+    clitic: Annotated[
+        Literal[True] | None, Field(description="It joins the word as a clitic (=).")
+    ] = None
+
+
 class Quote(BaseModel):
     """
     A token of the language taught that a text in another language quotes (ADR 0161): a form's name or a note in English citing Persian (was (بود-): we). The course orthography it is written in, and its tag: <T> sets each run of tokens quoting alike apart, isolated, in that orthography's face and direction. The compiler marks every word of the text in another script than the text's, the punctuation and spaces between two of them, and a hyphen joined to one (a cited stem or ending).
@@ -4564,6 +4609,68 @@ class AudioVoice(BaseModel):
             description="License of the audio this voice produces: it follows the voice's own terms."
         ),
     ]
+
+
+class Label1(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    value: ValueModel
+    label: Label
+    from_: Annotated[
+        Literal["leipzig", "unimorph", "ud", "ours"],
+        Field(
+            alias="from",
+            description="Where the label comes from: Leipzig's standard abbreviations, UniMorph's, the UD value in capitals; `ours` for a value that is not UD's (a departure the lexicon states).",
+        ),
+    ]
+    note: Annotated[
+        str | None,
+        Field(
+            description="Why, where the row departs from the order of sources or chose between them.",
+            min_length=1,
+        ),
+    ] = None
+
+
+class GlossLabels(BaseModel):
+    """
+    The gloss labels every language's Leipzig line takes (lexicons/gloss-labels.yaml; ADR 0164): for each UD value a bound lexeme brings or carries, the abbreviation the line shows, Leipzig's where it has one meaning that value, else UniMorph's, else the UD value in capitals. A language overrides a row in its language.yaml (`glossLabels`); a lexeme may state a label of its own (`label`). Core works a lexeme's label out (`glossLabel`); the compiler writes it into the bundle. Every row is content: drafted and REVIEW until signed off.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    license: Spdx
+    provenance: Provenance
+    order: Annotated[
+        list[OrderItem],
+        Field(
+            description="The features in the order a label writes their values (Polarity, Voice, Tense, Aspect, Mood, …): Person and Number next to each other run together (3SG).",
+            min_length=1,
+        ),
+    ]
+    unmarked: Annotated[
+        list[ValueModel],
+        Field(
+            description="Values left out of a label beside another value (VerbForm=Fin, Mood=Ind: es pres is PRS); alone, they are the label (apc b-: IND)."
+        ),
+    ]
+    own: Annotated[
+        list[OwnItem],
+        Field(
+            description="The features a bound lexeme that brings no value is labelled by, where it has them of itself (a suffixed pronoun's Person, Number, Gender, Case, Poss; a question particle's PartType)."
+        ),
+    ]
+    layers: Annotated[
+        dict[Annotated[str, StringConstraints(pattern=r"^[a-z0-9]+$")], Label],
+        Field(
+            description="A layered feature's label after its values (Person[psor]=1 Number[psor]=Sing: 1SG.POSS): the layer's name to the label."
+        ),
+    ]
+    labels: Annotated[list[Label1], Field(description="One row per UD value.", min_length=1)]
 
 
 class Notation(BaseModel):
@@ -6380,6 +6487,13 @@ class TokenModel(BaseModel):
             min_length=1,
         ),
     ] = None
+    morphs: Annotated[
+        list[Morph] | None,
+        Field(
+            description="A token of several lexemes (ADR 0164: the gloss line): each lexeme in the order the word writes them, left to right, with the letters it writes here, \"\" for one that writes none (a zero); a circumfix twice. The texts concatenate to the token's surface. The compiler writes it where the realised form's pieces part what the course writes; elsewhere the word is shown whole.",
+            min_length=2,
+        ),
+    ] = None
     quote: Quote | None = None
 
 
@@ -6425,9 +6539,9 @@ class BundleManifest(BaseModel):
         frozen=True,
     )
     formatVersion: Annotated[
-        Literal[11],
+        Literal[12],
         Field(
-            description="11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated."
+            description="12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated."
         ),
     ]
     id: Annotated[
@@ -6759,6 +6873,13 @@ class Lexeme(BaseModel):
             min_length=1,
         ),
     ] = None
+    label: Annotated[
+        str | None,
+        Field(
+            description="Its gloss label where neither its values nor its meaning give one (ADR 0164): the ezafe EZ, the copula COP, arb sa- FUT, uz -ta CLF. Written before the labels of its values (COP.1SG).",
+            pattern="^[A-Z0-9]+([./][A-Z0-9]+)*$",
+        ),
+    ] = None
     clitic: Annotated[
         Literal[True] | None,
         Field(
@@ -7018,6 +7139,13 @@ class BundleLexeme(BaseModel):
         Literal[True] | None,
         Field(
             description="A lexeme of its language's closed classes (language.yaml's `closed`, ADR 0162): what a closed-first track teaches first, and what the grammar words page counts."
+        ),
+    ] = None
+    label: Annotated[
+        str | None,
+        Field(
+            description="Its gloss label (ADR 0164): a bound lexeme's, as core's `glossLabel` gives it from the shared table, its language's overrides and its own label (PST.IPFV, 3SG.M.POSS, COP.1SG). Absent where it is glossed by its meaning (hbo הַ: the), and on every free lexeme.",
+            pattern="^[A-Z0-9]+([./][A-Z0-9]+)*$",
         ),
     ] = None
     zero: Annotated[
@@ -7441,6 +7569,17 @@ class LanguageDeclaration(BaseModel):
         | None,
         Field(
             description="Each feature's unmarked values, which the course uses from the start and never introduces as a part (es: Mood Ind, VerbForm Fin, Number Sing): taught, where the compiler lists a paradigm's cells (docs/rules-design.md, stage 4), as a citation or bare cell's values are. Never a learner's part.",
+            min_length=1,
+        ),
+    ] = None
+    glossLabels: Annotated[
+        dict[
+            Annotated[str, StringConstraints(pattern=r"^[A-Z][A-Za-z0-9]*=[A-Z0-9][A-Za-z0-9]*$")],
+            GlossLabels1,
+        ]
+        | None,
+        Field(
+            description="Where a UD value covers two meanings and this language means the other (ADR 0164): the gloss label its Leipzig line writes in place of the shared table's (lexicons/gloss-labels.yaml), with why. grc: Aspect=Perf is the perfect, PRF, not a perfective.",
             min_length=1,
         ),
     ] = None
@@ -7935,6 +8074,7 @@ type NabuSchemaBundle = Annotated[
     | Corrections
     | CourseSource
     | DataTable
+    | GlossLabels
     | KeyboardLayout
     | LanguageDeclaration
     | LearnerEvent

@@ -49,26 +49,30 @@ describe("a tapped word's dialog (ADR 0157)", () => {
     expect(table).toMatch(/<span lang="apc-Arab-LB" dir="rtl"/u);
   });
 
-  it("lists the lexemes a word is made of by merging, its own word first, ∅ for a zero (ADR 0159: tengo)", () => {
+  it("glosses a word made of several lexemes piece by piece, ∅ with its label for a zero (ADR 0164: tengo)", () => {
     const es = loadCourse("es");
     const tap = tapOf(es, "lexeme:tener");
-    const token = tap.text.tokens[tap.token];
-    expect(lexemesOf(token ?? { surface: "", kind: "lexical" }).map((l) => l.merged)).toContainEqual(expect.arrayContaining(["lexeme:pres"]));
     const html = render(<Content course={es} tap={tap} />);
     const section = html.slice(html.indexOf("data-gloss-parts"));
-    expect(section).toContain('data-part="lexeme:tener" data-part-own=""');
-    const parts = [...section.slice(0, section.indexOf("</ul>")).matchAll(/data-part="([^"]+)"/gu)].map((m) => m[1]);
-    expect(parts[0]).toBe("lexeme:tener");
-    expect(parts).toContain("lexeme:pres");
-    // The present writes nothing in tengo: ∅, then what it means.
-    const present = section.slice(section.indexOf('data-part="lexeme:pres"'));
-    expect(present.slice(0, present.indexOf("</li>"))).toContain('data-part-zero="">∅</span>');
-    expect(present.slice(0, present.indexOf("</li>")).replace(/<[^>]+>/gu, "")).toContain("∅the present");
-    // A word with nothing merged into it lists no parts (bien); a noun lists its number's zero (hbo הַגָּן: הַ + גַּן + ∅).
+    const line = section.slice(0, section.indexOf("</ol>"));
+    const cells = [...line.matchAll(/data-line-cell="([^"]+)"/gu)].map((m) => m[1]);
+    expect(cells[0]).toBe("lexeme:tener");
+    expect(cells).toContain("lexeme:pres");
+    // The present writes nothing in tengo: ∅ over its label, an abbreviation named for the learner.
+    const present = line.slice(line.indexOf('data-line-cell="lexeme:pres"'));
+    const cell = present.slice(0, present.indexOf("</li>"));
+    expect(cell).toContain('data-part-zero="">∅</span>');
+    expect(cell).toContain('<abbr title="present" aria-label="present">PRS</abbr>');
+    // The line runs in the word's direction; its labels left to right.
+    expect(section).toMatch(/<ol[^>]*dir="ltr"[^>]*data-leipzig=""/u);
+    // A word of one lexeme has no line (bien); hbo הַגָּן: הַ "the" - גָּן - ∅ SG, right to left.
     expect(render(<Content course={es} tap={tapOf(es, "lexeme:bien")} />)).not.toContain("data-gloss-parts");
     const hbo = loadCourse("hbo");
     const garden = render(<Content course={hbo} tap={tapOf(hbo, "lexeme:gan")} />);
-    expect([...garden.slice(garden.indexOf("data-gloss-parts")).matchAll(/data-part="([^"]+)"/gu)].map((m) => m[1])).toEqual(["lexeme:ha", "lexeme:gan", "lexeme:sg"]);
+    const gardenLine = garden.slice(garden.indexOf("data-gloss-parts"));
+    expect([...gardenLine.matchAll(/data-line-cell="([^"]+)"/gu)].map((m) => m[1])).toEqual(["lexeme:ha", "lexeme:gan", "lexeme:sg"]);
+    expect(gardenLine).toMatch(/<ol[^>]*dir="rtl"[^>]*data-leipzig=""/u);
+    expect(gardenLine).toContain(">SG</abbr>");
   });
 
   it("lists no forms for a word the course writes in one form only", () => {

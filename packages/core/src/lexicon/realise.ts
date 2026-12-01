@@ -76,6 +76,14 @@ export interface Realisation {
    */
   readonly missing?: readonly string[];
   /**
+   * A token of several lexemes (ADR 0164): each lexeme in the order the word writes them, left to right, and whether
+   * it writes letters here (`written`) or none (a zero, a lexeme its form leaves out); a circumfix twice. The lexemes
+   * that write letters stand, in order, for the pieces the form's boundaries (`+`, `=`) part, each with the join before
+   * it (`=` after a clitic). Absent where the two do not line up (a rewrite took a boundary away, a whole form from
+   * blocking covers several lexemes), or for a token of one lexeme.
+   */
+  readonly morphs?: readonly Morph[];
+  /**
    * In a language that merges lexemes (ADR 0158): a lexeme merged with the base writes letters in the word,
    * chooses its stem, or stands in a zero beside forms it writes elsewhere. A paradigm lists a cell where some
    * lexeme is inflected there or a rewrite ran.
@@ -161,6 +169,15 @@ export interface RealiseOptions {
    * writes is checked as it is.
    */
   readonly strict?: boolean;
+}
+
+/** A lexeme as one piece of a realised token (`Realisation.morphs`). */
+export interface Morph {
+  readonly lexeme: string;
+  /** Whether it writes letters here; a zero, or a lexeme the token's form leaves out, writes none. */
+  readonly written: boolean;
+  /** The join before it, where it is a clitic's (`=`); else an affix's (`+`), or none for the first. */
+  readonly clitic?: true;
 }
 
 /** One lexeme a token writes, with the feature values chosen there. */
@@ -1429,8 +1446,10 @@ export const realiseToken = (lang: CompiledLanguage, written: readonly WrittenLe
     return { units: rewritten.units, steps: [...built.value.steps, ...ownSteps, ...rewritten.steps] };
   };
   const chosen = finish(forms, settled.value.around);
+  const morphs = written.length > 1 ? morphsOf(written, forms, settled.value.around, baseAt, textOf(chosen.units)) : undefined;
   const made: Realisation = {
     ...realisation(built.value, chosen.units, chosen.steps),
+    ...(morphs !== undefined && { morphs }),
     ...(merging.value.missing !== undefined && { missing: merging.value.missing }),
     ...(lang.declared.requires !== undefined && { feats: cell }),
     // A lexeme merged with the base that writes letters here, chooses its stem, or stands in a zero beside forms
@@ -1482,6 +1501,38 @@ export const realiseToken = (lang: CompiledLanguage, written: readonly WrittenLe
     alternatives.push({ form, steps: variant.steps });
   }
   return ok(alternatives.length === 0 ? made : { ...made, alternatives });
+};
+
+/**
+ * A token's lexemes as the pieces of its form, left to right (`Realisation.morphs`): those before the base, nearest
+ * last; each circumfix's part before the base, the outermost first; the base; those after it. Undefined where the
+ * lexemes that write letters are not as many as the pieces the form's boundaries part.
+ */
+const morphsOf = (written: readonly WrittenLexeme[], pieces: readonly (readonly Unit[])[], around: readonly (readonly Unit[])[], baseAt: number, form: string): readonly Morph[] | undefined => {
+  const out: Morph[] = [];
+  const at = (k: number, units: readonly Unit[]): void => {
+    out.push({ lexeme: lexemeId((written[k] as WrittenLexeme).lexeme), written: units.length > 0 });
+  };
+  for (let k = 0; k < baseAt; k++) at(k, pieces[k] as readonly Unit[]);
+  for (let k = written.length - 1; k > baseAt; k--) if ((around[k]?.length ?? 0) > 0) at(k, around[k] as readonly Unit[]);
+  for (let k = baseAt; k < written.length; k++) at(k, pieces[k] as readonly Unit[]);
+  // The joins, in the form's order: a clitic's `=`, an affix's `+`.
+  const joins = Array.from(form.matchAll(/[+=]/gu), (m) => m[0]);
+  const parts = form.split(/[+=]/u);
+  const writes = out.filter((m) => m.written).length;
+  if (parts.filter((p) => p !== "").length !== writes) return undefined;
+  // Each written piece takes the join before it; an empty part (a base that writes nothing here: es ir in ido) passes its join on.
+  let piece = 0;
+  let join: string | undefined;
+  const clitics: boolean[] = [];
+  for (let i = 0; i < parts.length; i++) {
+    if (i > 0) join = joins[i - 1];
+    if ((parts[i] as string) === "") continue;
+    clitics[piece++] = join === "=";
+    join = undefined;
+  }
+  piece = 0;
+  return out.map((m) => (m.written && clitics[piece++] === true ? { ...m, clitic: true as const } : m));
 };
 
 /** A lexeme realised in each of `cells`. */

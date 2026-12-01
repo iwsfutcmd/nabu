@@ -810,6 +810,7 @@ lexemes:
   - {form: "sA"}  # REVIEW: S 13.1: -sa/-sä, سه
   - {form: "sA\u0329", free: true}  # REVIEW: سا
 - id: lexeme:cop.1p
+  label: COP
   pos: AUX
   feats: {Number: Plur, Person: '1'}
   'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV, AUX], complete: true}
@@ -819,6 +820,7 @@ lexemes:
   - {form: "miz"}
   - {form: "mi\u0326z", free: true}  # REVIEW: its i unwritten
 - id: lexeme:cop.1s
+  label: COP
   pos: AUX
   feats: {Number: Sing, Person: '1'}
   'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV, AUX], complete: true}
@@ -827,6 +829,7 @@ lexemes:
   allomorphs:
   - {form: "mä\u0326n"}  # REVIEW: S 5.2.1 (p. 28): -män, من
 - id: lexeme:cop.2
+  label: COP
   pos: AUX
   feats: {Person: '2', Polite: Form}
   'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV, AUX], complete: true}
@@ -835,6 +838,7 @@ lexemes:
   allomorphs:
   - {form: "siz"}
 - id: lexeme:cop.2pl
+  label: COP
   pos: AUX
   feats: {Number: Plur, Person: '2'}
   'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV, AUX], complete: true}
@@ -843,6 +847,7 @@ lexemes:
   allomorphs:
   - {form: "sizlär"}
 - id: lexeme:cop.2s
+  label: COP
   pos: AUX
   feats: {Number: Sing, Person: '2'}
   'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV, AUX], complete: true}
@@ -852,6 +857,7 @@ lexemes:
   - {form: "sä\u0326n"}  # REVIEW: -sän, سن
   - {form: "sen", free: true}  # REVIEW: سین
 - id: lexeme:cop.3pl
+  label: COP
   pos: AUX
   feats: {Number: Plur, Person: '3'}
   'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV, AUX], complete: true}
@@ -976,6 +982,7 @@ lexemes:
   spelled: {chg-Arab/standard: [دیرام], chg-Latn/schluessel: [diram]}
   readings: {schluessel: diram}
 - id: lexeme:dur
+  label: COP
   pos: AUX
   'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV, AUX], complete: true}
   gloss: {en: '-dur (-tur after a voiceless consonant): is, are, on the end of a sentence'}
@@ -1051,6 +1058,7 @@ lexemes:
   - {form: "ayt", free: true, spelled: {chg-Arab/standard: ["ایت"]}}  # REVIEW: a scribe's other spelling, or the course's other reading of it
   - {form: "e\u0326\u0363y", free: true, spelled: {chg-Arab/standard: ["ای"]}}  # REVIEW: a scribe's other spelling, or the course's other reading of it
 - id: lexeme:ezafe
+  label: EZ
   pos: PART
   'on': {at: after, pos: [NOUN, PROPN, ADJ, PRON], complete: true}
   gloss: {en: 'ezafe: the -i that links a noun to what describes or owns it'}

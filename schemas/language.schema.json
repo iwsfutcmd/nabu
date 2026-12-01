@@ -77,6 +77,21 @@
       "propertyNames": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$" },
       "additionalProperties": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Z0-9][A-Za-z0-9]*$" } }
     },
+    "glossLabels": {
+      "description": "Where a UD value covers two meanings and this language means the other (ADR 0164): the gloss label its Leipzig line writes in place of the shared table's (lexicons/gloss-labels.yaml), with why. grc: Aspect=Perf is the perfect, PRF, not a perfective.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "^[A-Z][A-Za-z0-9]*=[A-Z0-9][A-Za-z0-9]*$" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["label", "why"],
+        "additionalProperties": false,
+        "properties": {
+          "label": { "type": "string", "pattern": "^[A-Z0-9]+([./][A-Z0-9]+)*$" },
+          "why": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
     "closed": {
       "title": "ClosedClasses",
       "description": "Which lexemes are closed-class (ADR 0162): those of these parts of speech, every bound lexeme (`realises`), and those named in `also` (copulas, have, modals, light verbs, pronominal adverbs: the owner's choice per language), less those in `except`. A closed-first track teaches them before its vocabulary phase.",

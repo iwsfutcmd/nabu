@@ -329,9 +329,12 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   server-rendered tests read, since the modal portals): the word with its reading, its entries, and each entry's
   forms from core `lexemeForms` (its paradigm's cells, with the readings and other words of a cell the course writes,
   then the forms the course writes outside them, named by `labelOf`) with the
-  tapped word's own cell (`formCellAt`) marked. Never work out forms in UI code. A word made by merging lexemes lists
-  them too (ADR 0159 step 4, core `mergedParts`, `PartsList`): its own word, then each lexeme merged with it in the
-  word's order, an affix by its gloss, ∅ for a zero (`WordPart.zero`, `player.parts.zero`).
+  tapped word's own cell (`formCellAt`) marked. Never work out forms in UI code. A word of several lexemes shows its
+  Leipzig line (ADR 0164, core `leipzigLine`, @nabu/ui `LeipzigLine`; it replaced the parts list): each piece its
+  lexemes write (the token's `morphs`, which the compiler parts: core-cli `token-morphs`, core `segmentSpelling`), in
+  the word's direction, over a bound lexeme's label (the bundle lexeme's `label`, small capitals, each abbreviation
+  named by `gloss.abbr.*`) or another's meaning; ∅ for a zero. A word the compiler could not part stands whole over
+  its glosses joined by ".".
 
 ## Phase 7 notes (see docs/adr/0044)
 - Game state is a projection: @nabu/core/game `replayGame(events, config, clock)`. Never store it; change the rules.
@@ -1177,8 +1180,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   its rules and forms (`ruleEntries`, kind `lexeme`).
   Cards from competitors (2026-12-01): a gap-fill's form question asks one place of a merged word (Phase 3 notes), its
   options the attested forms with a competitor there; the gloss dialog lists a merged word's lexemes, ∅ for a zero
-  (Phase 6 notes). Not built yet: a word that breaks an `on` condition, a Leipzig line (it needs the owner's table of
-  UD values to gloss labels: ADR 0164, drafted in docs/rules/gloss-labels.md; being built), a place card where the course writes no two competitors.
+  (Phase 6 notes); the dialog's Leipzig line (ADR 0164, Gloss labels notes). Not built yet: a word that breaks an
+  `on` condition, a place card where the course writes no two competitors.
 - Modern Standard Arabic (lexicons/arb, profiles/arb-Arab.standard.yaml; docs/rules/arb.md) is written in the merge
   model from the start, verbs first, for the owner to check: no course uses it. It opens in the rules explorer from
   Home in debug mode (#/lexicon/arb/rules: core `lexiconCourse`, apps/web lexicon-source.ts serves a lexicon no course
@@ -1240,6 +1243,20 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - A new correspondence needs vectors in conformance/projection.json and grade.json (both harnesses), its courses'
   bundles rebuilt and their lessons looked at: a fixed one adds spelling-choice cards and makes a same-sound letter a
   miss; a free one accepts what the accept sets carried by hand.
+
+## Gloss labels notes (see docs/adr/0164)
+- UD stays the one scheme inside; nothing stores a Leipzig or UniMorph label. A bound lexeme's gloss label comes from
+  lexicons/gloss-labels.yaml (schemas/gloss-labels.schema.json: Leipzig's abbreviation, else UniMorph's, else the UD
+  value in capitals; the owner's answers of 2026-12-01; every row REVIEW), its language's `glossLabels` (grc's perfect:
+  PRF) and its entry's own `label` (EZ, COP, CLF, FUT): core `glossLabel` (core-cli `gloss-label`), written into the
+  bundle lexeme's `label` (format 12). Never label in Python or in UI code. A value no row labels stops the build:
+  add a row (with its source) or an override.
+- A token's `morphs` are the compiler's (core-cli `token-morphs`: the realiser's pieces, core `segmentSpelling` parting
+  what the course writes, letters compared without marks or joiners); a word whose pieces do not spell its start
+  stays whole (a defective spelling, the ezafe as a mark). The line follows the script's direction (the owner: the
+  primary orthography dictates order, never the annotations). Each abbreviation has an en message `gloss.abbr.<it>`:
+  a new label's abbreviation needs one.
+- UniMorph's paradigm tables are a check only (ADR 0164, not built): never committed, shipped or a source.
 
 ## Themes notes (see docs/adr/0083)
 - Colours come only from tokens (packages/ui/src/tokens.css): light on :root, dark in two blocks that must match

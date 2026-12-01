@@ -3592,7 +3592,263 @@
     },
     "story.gloss.parts": {
       "message": "Parts",
-      "description": "In the dialog that explains a tapped word (ADR 0159): heads the list of the parts the word is made of, its own word first, then each ending or other part it carries, in the order the word writes them, each with what it means (Spanish tengo: tener 'to have' + the present + -o 'I'). A part that writes nothing shows ∅."
+      "description": "In the dialog that explains a tapped word (ADR 0159, 0164): heads the word's interlinear gloss, each piece of the word (its stem, each ending or other part it carries, in the order the word writes them) over what it means or a grammatical abbreviation (Spanish tengo: ten-∅-go, 'to have'-PRS-1SG). A part that writes nothing shows ∅."
+    },
+    "gloss.abbr.1": {
+      "message": "first person",
+      "description": "The full name of the gloss abbreviation 1, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.2": {
+      "message": "second person",
+      "description": "The full name of the gloss abbreviation 2, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.3": {
+      "message": "third person",
+      "description": "The full name of the gloss abbreviation 3, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.abl": {
+      "message": "ablative",
+      "description": "The full name of the gloss abbreviation ABL, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.acc": {
+      "message": "accusative",
+      "description": "The full name of the gloss abbreviation ACC, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.anim": {
+      "message": "animate",
+      "description": "The full name of the gloss abbreviation ANIM, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.clf": {
+      "message": "classifier",
+      "description": "The full name of the gloss abbreviation CLF, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.cmpr": {
+      "message": "comparative",
+      "description": "The full name of the gloss abbreviation CMPR, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.cond": {
+      "message": "conditional",
+      "description": "The full name of the gloss abbreviation COND, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.cons": {
+      "message": "construct state",
+      "description": "The full name of the gloss abbreviation CONS, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.cop": {
+      "message": "copula",
+      "description": "The full name of the gloss abbreviation COP, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.cvb": {
+      "message": "converb",
+      "description": "The full name of the gloss abbreviation CVB, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.dat": {
+      "message": "dative",
+      "description": "The full name of the gloss abbreviation DAT, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.def": {
+      "message": "definite",
+      "description": "The full name of the gloss abbreviation DEF, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.des": {
+      "message": "desiderative",
+      "description": "The full name of the gloss abbreviation DES, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.du": {
+      "message": "dual",
+      "description": "The full name of the gloss abbreviation DU, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.eqtv": {
+      "message": "equative",
+      "description": "The full name of the gloss abbreviation EQTV, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.ez": {
+      "message": "ezafe",
+      "description": "The full name of the gloss abbreviation EZ, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.f": {
+      "message": "feminine",
+      "description": "The full name of the gloss abbreviation F, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.fin": {
+      "message": "finite",
+      "description": "The full name of the gloss abbreviation FIN, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.form": {
+      "message": "formal",
+      "description": "The full name of the gloss abbreviation FORM, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.fut": {
+      "message": "future",
+      "description": "The full name of the gloss abbreviation FUT, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.gen": {
+      "message": "genitive",
+      "description": "The full name of the gloss abbreviation GEN, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.ger": {
+      "message": "gerund",
+      "description": "The full name of the gloss abbreviation GER, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.hab": {
+      "message": "habitual",
+      "description": "The full name of the gloss abbreviation HAB, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.imp": {
+      "message": "imperative",
+      "description": "The full name of the gloss abbreviation IMP, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.inan": {
+      "message": "inanimate",
+      "description": "The full name of the gloss abbreviation INAN, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.ind": {
+      "message": "indicative",
+      "description": "The full name of the gloss abbreviation IND, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.indf": {
+      "message": "indefinite",
+      "description": "The full name of the gloss abbreviation INDF, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.inf": {
+      "message": "infinitive",
+      "description": "The full name of the gloss abbreviation INF, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.infabs": {
+      "message": "absolute infinitive",
+      "description": "The full name of the gloss abbreviation INFABS, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.ins": {
+      "message": "instrumental",
+      "description": "The full name of the gloss abbreviation INS, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.ipfv": {
+      "message": "imperfective",
+      "description": "The full name of the gloss abbreviation IPFV, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.jus": {
+      "message": "jussive",
+      "description": "The full name of the gloss abbreviation JUS, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.lat": {
+      "message": "lative (toward)",
+      "description": "The full name of the gloss abbreviation LAT, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.loc": {
+      "message": "locative",
+      "description": "The full name of the gloss abbreviation LOC, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.long": {
+      "message": "long form",
+      "description": "The full name of the gloss abbreviation LONG, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.m": {
+      "message": "masculine",
+      "description": "The full name of the gloss abbreviation M, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.mid": {
+      "message": "middle voice",
+      "description": "The full name of the gloss abbreviation MID, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.n": {
+      "message": "neuter",
+      "description": "The full name of the gloss abbreviation N, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.neg": {
+      "message": "negative",
+      "description": "The full name of the gloss abbreviation NEG, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.nfh": {
+      "message": "non-firsthand (reported)",
+      "description": "The full name of the gloss abbreviation NFH, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.nmlz": {
+      "message": "nominalizer (verbal noun)",
+      "description": "The full name of the gloss abbreviation NMLZ, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.nom": {
+      "message": "nominative",
+      "description": "The full name of the gloss abbreviation NOM, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.obj": {
+      "message": "object",
+      "description": "The full name of the gloss abbreviation OBJ, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.opt": {
+      "message": "optative",
+      "description": "The full name of the gloss abbreviation OPT, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.ord": {
+      "message": "ordinal",
+      "description": "The full name of the gloss abbreviation ORD, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.pass": {
+      "message": "passive",
+      "description": "The full name of the gloss abbreviation PASS, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.pfv": {
+      "message": "perfective",
+      "description": "The full name of the gloss abbreviation PFV, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.pl": {
+      "message": "plural",
+      "description": "The full name of the gloss abbreviation PL, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.poss": {
+      "message": "possessive",
+      "description": "The full name of the gloss abbreviation POSS, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.prf": {
+      "message": "perfect",
+      "description": "The full name of the gloss abbreviation PRF, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.prog": {
+      "message": "progressive",
+      "description": "The full name of the gloss abbreviation PROG, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.prs": {
+      "message": "present",
+      "description": "The full name of the gloss abbreviation PRS, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.pst": {
+      "message": "past",
+      "description": "The full name of the gloss abbreviation PST, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.ptcp": {
+      "message": "participle",
+      "description": "The full name of the gloss abbreviation PTCP, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.purp": {
+      "message": "purposive",
+      "description": "The full name of the gloss abbreviation PURP, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.q": {
+      "message": "question",
+      "description": "The full name of the gloss abbreviation Q, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.sbjv": {
+      "message": "subjunctive",
+      "description": "The full name of the gloss abbreviation SBJV, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.sg": {
+      "message": "singular",
+      "description": "The full name of the gloss abbreviation SG, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.short": {
+      "message": "short form",
+      "description": "The full name of the gloss abbreviation SHORT, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.sprl": {
+      "message": "superlative",
+      "description": "The full name of the gloss abbreviation SPRL, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.term": {
+      "message": "terminative (up to)",
+      "description": "The full name of the gloss abbreviation TERM, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
+    },
+    "gloss.abbr.voc": {
+      "message": "vocative",
+      "description": "The full name of the gloss abbreviation VOC, shown when the learner points at it in a word's interlinear gloss (ADR 0164: the Leipzig Glossing Rules' abbreviation, else UniMorph's). A linguistic term; translate it as grammars in the language name it."
     },
     "story.gloss.forms": {
       "message": "Forms",

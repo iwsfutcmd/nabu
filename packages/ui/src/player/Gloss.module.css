@@ -151,3 +151,50 @@
 .glossAlso .glossNote {
   margin: 0;
 }
+
+/* A word's Leipzig line (ADR 0164): each piece over its gloss, the pieces side by side in the word's direction. */
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nabu-space-2) 0;
+  margin: 0;
+  padding-block: var(--nabu-space-2);
+  padding-inline: var(--nabu-space-3);
+  list-style: none;
+  background-color: var(--nabu-color-tile);
+  border: 1px solid var(--nabu-color-tile-border);
+  border-radius: var(--nabu-radius-tile);
+}
+
+.lineCell {
+  display: grid;
+  grid-template-rows: auto auto;
+  row-gap: var(--nabu-space-1);
+  justify-items: start;
+}
+
+.linePiece,
+.lineGloss {
+  display: flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.lineGloss {
+  color: var(--nabu-color-muted);
+}
+
+.lineJoin {
+  color: var(--nabu-color-muted);
+  font-weight: 700;
+}
+
+/* A label in small capitals, as interlinear glosses set them. */
+.lineLabel {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.04em;
+}
+
+.lineLabel abbr {
+  text-decoration: none;
+}

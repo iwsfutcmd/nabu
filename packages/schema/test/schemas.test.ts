@@ -123,6 +123,12 @@ describe("lexicons in /lexicons", () => {
     .map((d) => d.name)
     .sort();
   it("exist", () => expect(languages).toEqual(expect.arrayContaining(["apc", "es", "yue"])));
+  it("gloss-labels.yaml is a valid table of gloss labels (ADR 0164)", () => {
+    const table = ajv.getSchema(ID("gloss-labels.schema.json"))!;
+    const ok = table(load(join(LEXICONS_DIR, "gloss-labels.yaml")));
+    expect(table.errors ?? []).toEqual([]);
+    expect(ok).toBe(true);
+  });
   for (const name of languages) {
     it(`${name}/lexemes.yaml is a valid lexicon, sorted by id`, () => {
       const data = load(join(LEXICONS_DIR, name, "lexemes.yaml")) as { readonly language: string; readonly lexemes: readonly { readonly id: string }[] };
@@ -156,6 +162,7 @@ const EXAMPLES: readonly (readonly [string, string])[] = [
   ["language", ID("language.schema.json")],
   ["lexicon", ID("lexicon.schema.json")],
   ["aliases", ID("aliases.schema.json")],
+  ["gloss-labels", ID("gloss-labels.schema.json")],
   ["course", ID("course-source.schema.json")],
   ["unit", `${ID("course-source.schema.json")}#/$defs/UnitSource`],
   ["learner-event", ID("learner-event.schema.json")],

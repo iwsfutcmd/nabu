@@ -45,7 +45,7 @@ def test_the_manifest_lists_the_track_and_each_unit_says_its_own(
     _, out = compiled(core_cli, m(tracked)(), tmp_path)
     assert out is not None
     manifest = write_bundle(out, PROFILES, ANALYZERS, tmp_path / "bundle")
-    assert manifest["formatVersion"] == 11
+    assert manifest["formatVersion"] == 12
     assert manifest["tracks"] == [
         {
             "id": "closed-first",

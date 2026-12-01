@@ -74,6 +74,21 @@
           "minItems": 1,
           "items": { "$ref": "#/$defs/WrittenLexeme" }
         },
+        "morphs": {
+          "description": "A token of several lexemes (ADR 0164: the gloss line): each lexeme in the order the word writes them, left to right, with the letters it writes here, \"\" for one that writes none (a zero); a circumfix twice. The texts concatenate to the token's surface. The compiler writes it where the realised form's pieces part what the course writes; elsewhere the word is shown whole.",
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["lexeme", "text"],
+            "additionalProperties": false,
+            "properties": {
+              "lexeme": { "$ref": "common.schema.json#/$defs/LexemeId" },
+              "text": { "type": "string" },
+              "clitic": { "description": "It joins the word as a clitic (=).", "const": true }
+            }
+          }
+        },
         "quote": { "$ref": "#/$defs/Quote" }
       }
     },

@@ -79,3 +79,4 @@ export { courseHomophones, homophoneScheme, homophoneTable, otherSpellings, type
 export { homographsOf, otherReadings, otherReadingsAt, readingAsText, type HomographReading } from "./homographs.ts";
 export { choiceWords, type ChoiceWords, type WordTest } from "./choice.ts";
 export { makeLetterPairs, makeLetterRead, makeWordRead, makeWordWrite, SCRIPT_TEMPLATES, scriptCandidates, scriptNodes, type ScriptNode } from "./script.ts";
+export { labelParts, leipzigLine, type LabelPart, type LeipzigCell, type LeipzigLine, type LeipzigPiece } from "./gloss-line.ts";

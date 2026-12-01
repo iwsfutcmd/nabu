@@ -1,0 +1,76 @@
+/**
+ * A word's Leipzig line (ADR 0164; core `leipzigLine`): each piece its lexemes write, in the word's own direction, with
+ * its gloss under it, a bound lexeme's label in small capitals (each abbreviation named on hover and to a screen reader,
+ * `gloss.abbr.*`), any other lexeme by what it means; a zero as ∅. Pieces join with - (= for a clitic) on both lines, as
+ * Leipzig writes them. A word the compiler could not part stands whole over its glosses joined by ".".
+ */
+import { labelParts, type LeipzigCell, type LeipzigLine as Line } from "@nabu/core/lesson";
+import { directionOf } from "@nabu/i18n";
+import type { SchemeId } from "@nabu/schema";
+import { Fragment, type JSX } from "react";
+import { useTranslator } from "../context.tsx";
+import type { Marks } from "../marks.tsx";
+import { T } from "../T.tsx";
+import styles from "./Gloss.module.css";
+
+/** An abbreviation, with its name where the catalog has one. */
+const Abbr = ({ abbr, name }: { readonly abbr: string; readonly name: string | undefined }): JSX.Element => (
+  <abbr title={name} aria-label={name}>
+    {abbr}
+  </abbr>
+);
+
+/** A label as its abbreviations, each named. */
+const Label = ({ label }: { readonly label: string }): JSX.Element => {
+  const t = useTranslator();
+  return (
+    <span className={styles.lineLabel} dir="ltr">
+      {labelParts(label).map((p, k) =>
+        "sign" in p ? (
+          <Fragment key={k}>{p.sign}</Fragment>
+        ) : (
+          <Abbr key={k} abbr={p.abbr} name={t.has(p.key) ? t.format(p.key) : undefined} />
+        ),
+      )}
+    </span>
+  );
+};
+
+const Cell = ({ cell, first, ruby, marks }: { readonly cell: LeipzigCell; readonly first: boolean; readonly ruby: SchemeId | false; readonly marks: Marks }): JSX.Element => {
+  const t = useTranslator();
+  const join = first ? undefined : cell.clitic === true ? "=" : "-";
+  return (
+    <li className={styles.lineCell} data-line-cell={cell.lexemes.join(" ")} data-line-zero={cell.text === undefined ? "" : undefined}>
+      <span className={styles.linePiece}>
+        {join !== undefined && (
+          <span className={styles.lineJoin} aria-hidden="true">
+            {join}
+          </span>
+        )}
+        {cell.text !== undefined ? <T text={cell.text} ruby={ruby} marks={marks} /> : <span data-part-zero="">{t.format("player.parts.zero")}</span>}
+      </span>
+      <span className={styles.lineGloss}>
+        {join !== undefined && (
+          <span className={styles.lineJoin} aria-hidden="true">
+            {join}
+          </span>
+        )}
+        {cell.gloss.map((g, k) => (
+          <Fragment key={k}>
+            {k > 0 && "."}
+            {"label" in g ? <Label label={g.label} /> : <T text={g.meaning} />}
+          </Fragment>
+        ))}
+      </span>
+    </li>
+  );
+};
+
+/** The line, in the word's language's direction whatever the chrome's. */
+export const LeipzigLine = ({ line, lang, label, ruby, marks }: { readonly line: Line; readonly lang: string; readonly label: string; readonly ruby: SchemeId | false; readonly marks: Marks }): JSX.Element => (
+  <ol className={styles.line} dir={directionOf(lang)} aria-label={label} data-leipzig="" data-leipzig-whole={line.whole === true ? "" : undefined}>
+    {line.cells.map((cell, k) => (
+      <Cell key={k} cell={cell} first={k === 0} ruby={ruby} marks={marks} />
+    ))}
+  </ol>
+);
