@@ -1073,7 +1073,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   merges: a token is incomplete while a requirement is unmet (`Realisation.missing`), a lexeme merged where its `on`
   fails is `attach`, a feature brought twice `twice`; a form stored for the merged word covers the lexemes whose
   values it has (a broken plural). Feature values are abstract: learners learn lexemes. The citation form is a
-  mnemonic, a named merge. Stage 1 (the engine, conformance/realise-merge.json) is built; apc, chg, uz, fa, hbo, bar, sk, grc and es are converted (below).
+  mnemonic, a named merge. Stage 1 (the engine, conformance/realise-merge.json) is built; apc, chg, uz, fa, hbo, bar, sk, grc, es, yue, lzh and tok are converted (below): every course language.
 - apc merges (2026-11-28, ADR 0159 step 2; docs/rules/apc.md): its tokens list the lexemes that bring a verb's,
   adjective's or noun's values (`{lexeme: ind}, {lexeme: impf-3}, {lexeme: shereb, base: true}, {lexeme: pl.verb}`);
   one merged into its base has no `surface`, nor has a base that writes the whole token. The compiler folds them into
@@ -1136,6 +1136,12 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   numeral, a noun that chooses its gender and lo and le take `masc`, `fem` or `neut` (`none` but after este, ese), then
   `sg` or `pl`; a noun `sg` or `pl`. The pronouns but lo and le still choose (most their own values). A new es token
   lists its lexemes, never `feats` on its base (but a pronoun's).
+- yue, lzh and tok merge (2026-12-01, docs/rules/yue.md, lzh.md, tok.md): none inflects, so each states `requires: {}`
+  (the schema allows it for this; a category it names still requires something) and every token stands in its
+  citation cell as before. yue's 哋 (`pl`) says it merges onto a pronoun (`on: {at: after, pos: [PRON]}`) and is
+  written, never a zero; a singular pronoun is the pronoun alone (no zero `sg`); its other tokens of several lexemes
+  (呢本, 禮拜六, 四十, 得唔得閒) write words of their own and merge nothing. lzh and tok write one lexeme a token.
+  Their bundles stayed byte-identical (REVIEW). A new token of theirs chooses no value; a new bound lexeme says its `on`.
 - What is learned (ADR 0159, the owner, 2026-11-28): lexemes only, zero ones included, never a feature value (values are
   names: labels, groupings, feedback's words); a rule branch is a memory under its lexeme. A card credits a lexeme only
   where the prompt decides it against the lexemes that could stand in its place (those merging onto the same word and

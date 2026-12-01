@@ -79,14 +79,17 @@ describe("the words a learner has learned", () => {
     const shared = { ...emptyLearnerState(), cards: { [`${kc.id}|recognize`]: card } };
     expect(learnedWords(cyrl, shared, NOW).map((w) => w.form)).toEqual([kc.forms?.["uz-Cyrl/standard"]?.[0]]);
   });
-  it("lists no feature value or affix, though it is practised (ADR 0146)", () => {
+  it("lists no feature value or affix, though it is practised (ADR 0146, 0159)", () => {
     const es = loadCourse("es");
+    // es merges lexemes: a sentence's parts include the affixes merged into its words (3sg), and an old log's cards
+    // may still name a feature value.
     const parts = es.units.flatMap((u) => u.sentences.flatMap((s) => s.parts));
-    const feature = parts.find((p) => kindOf(p) === "feature" && !p.includes("|"));
+    expect(parts).toContain("lexeme:3sg");
+    const feature = "feature:Tense=Pres";
     const word = lexemesInOrder(es).find((l) => l.forms?.[es.orthography] !== undefined);
-    if (feature === undefined || word === undefined) throw new Error("es teaches words and feature values");
+    if (word === undefined) throw new Error("es teaches words");
     const card = { due: "2026-03-05T08:00:00.000Z", stability: 4, difficulty: 5, elapsed_days: 0, scheduled_days: 4, learning_steps: 0, reps: 1, lapses: 0, state: 2, last_review: NOW };
-    const state = { ...emptyLearnerState(), cards: { [`${feature}|read-off`]: card, [`${feature}|choose`]: card, [`${word.id}|recognize`]: card } };
+    const state = { ...emptyLearnerState(), cards: { [`${feature}|read-off`]: card, [`${feature}|choose`]: card, ["lexeme:3sg|recognize"]: card, [`${word.id}|recognize`]: card } };
     expect(learnedWords(es, state, NOW).map((w) => w.lexeme)).toEqual([word.id]);
   });
 });
@@ -298,10 +301,12 @@ describe("known words (ADR 0100)", () => {
     const es = loadCourse("es");
     const esAsked = skillsAsked(es);
     const esParts = es.units.flatMap((u) => u.sentences.flatMap((s) => s.parts));
-    // A feature value a sentence teaches is read off a form and chosen (ADR 0146).
-    const feature = esParts.find((p) => kindOf(p) === "feature" && !p.includes("|"));
-    if (feature === undefined) throw new Error("es teaches feature values");
-    expect(esAsked(feature)).toEqual(["read-off", "choose"]);
+    // es merges lexemes (ADR 0159): no sentence teaches a feature value, which asks nothing; a zero merged into a word
+    // (pres) asks nothing of its own, and an affix that writes letters (3sg) is recognized and produced as a word is.
+    expect(esParts.filter((p) => kindOf(p) === "feature" && !p.includes("|"))).toEqual([]);
+    expect(esAsked("feature:Tense=Pres")).toEqual([]);
+    expect(esAsked("lexeme:pres")).toEqual([]);
+    expect(esAsked("lexeme:3sg")).toEqual(expect.arrayContaining(["recognize", "produce"]));
     // Something of a lexeme (la mano's gender) and a rule ask nothing.
     const ofLexeme = esParts.find((p) => p.includes("|"));
     if (ofLexeme !== undefined) expect(esAsked(ofLexeme)).toEqual([]);

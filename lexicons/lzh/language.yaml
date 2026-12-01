@@ -6,6 +6,10 @@ provenance: {author: 'llm:claude@d414ed40d7c1', status: draft}
 varieties: [lzh]
 registers: [formal]
 dimensions: {}
+# What a word requires before it is whole (ADR 0158; docs/rules/lzh.md): nothing. Classical Chinese does not inflect,
+# so it merges no lexeme into another and every token stands in its citation cell, its lexeme's form. Stated, so that
+# lzh is read as the languages that merge are (ADR 0159: lexemes the only parts). REVIEW.
+requires: {}
 features:
   NounType: [Clf]
   NumType: [Card]

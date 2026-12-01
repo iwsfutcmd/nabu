@@ -157,8 +157,7 @@ describe("a cell's defaults", () => {
     return found;
   };
 
-  it("opens a lexeme in its citation cell: es the infinitive, hbo's 3ms perfect and apc's as the lexemes of their merge", () => {
-    expect(lexeme(es(), "lexeme:tener").citation).toEqual({ VerbForm: "Inf" });
+  it("opens a lexeme in its citation cell: es's infinitive, hbo's 3ms perfect and apc's as the lexemes of their merge", () => {
     // hbo merges lexemes (docs/rules/hbo.md): its 3ms perfect is qatal's zero and the zero 3ms ending.
     const y = hbo();
     expect(opening(y, lexeme(y, "lexeme:halakh"))).toEqual({ feats: {}, before: [], after: [{ lexeme: "lexeme:qatal" }, { lexeme: "lexeme:perf-3ms" }] });
@@ -166,9 +165,12 @@ describe("a cell's defaults", () => {
     const x = apc();
     expect(opening(x, lexeme(x, "lexeme:shereb"))).toEqual({ feats: {}, before: [], after: [{ lexeme: "lexeme:perf-3ms" }] });
     expect(opening(x, lexeme(x, "lexeme:khayef")).after.map((a) => a.lexeme)).toEqual(expect.arrayContaining(["lexeme:ptcp", "lexeme:ms"]));
-    expect(opening(es(), lexeme(es(), "lexeme:tener"))).toEqual({ feats: { VerbForm: "Inf" }, before: [], after: [] });
-    // A noun's gender is its own, not its cell's.
-    expect(lexeme(es(), "lexeme:casa").citation).toEqual({ Number: "Sing" });
+    // es merges lexemes (docs/rules/es.md): its infinitive is inf's zero.
+    const e = es();
+    expect(opening(e, lexeme(e, "lexeme:tener"))).toEqual({ feats: {}, before: [], after: [{ lexeme: "lexeme:inf" }] });
+    // A noun's gender is its own, not its cell's: casa opens as casa + sg, never in the category's masculine.
+    expect(opening(e, lexeme(e, "lexeme:casa"))).toEqual({ feats: {}, before: [], after: [{ lexeme: "lexeme:sg" }] });
+    expect(opening(e, lexeme(e, "lexeme:tío"))).toEqual({ feats: {}, before: [], after: [{ lexeme: "lexeme:masc" }, { lexeme: "lexeme:sg" }] });
   });
 
   it("never offers a lexical feature the lexeme does not choose: قهوة's gender is its own, tío's is chosen", () => {
@@ -177,7 +179,11 @@ describe("a cell's defaults", () => {
     const result = explore(x, ask("lexeme:ahwe", {}, { after: [{ lexeme: "lexeme:sg" }] }));
     expect(result.ok && result.spellings.find((s) => s.orthography === "apc-Arab/standard" && s.layer === undefined)?.spelling?.tokens[0]?.surface).toBe("قهوة");
     expect(addable(x, ask("lexeme:ahwe", {})).map((l) => l.row.id.id)).not.toContain("lexeme:fs");
-    expect(lexeme(es(), "lexeme:tío").features.map((f) => f.feature)).toContain("Gender");
+    // es merges too: tío's gender is chosen by the lexeme merged with it (masc, fem), casa's is its own.
+    const e = es();
+    expect(lexeme(e, "lexeme:tío").features).toEqual([]);
+    expect(addable(e, ask("lexeme:tío", {})).map((l) => l.row.id.id)).toEqual(expect.arrayContaining(["lexeme:fem", "lexeme:masc"]));
+    expect(addable(e, ask("lexeme:casa", {})).map((l) => l.row.id.id)).not.toContain("lexeme:fem");
   });
 
   it("drops the values no known cell combines with the one chosen (es: a finite verb has no gender)", () => {

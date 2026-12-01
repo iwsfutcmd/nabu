@@ -41,13 +41,13 @@ const deviceWith = async (events: readonly LearnerEventV1[]): Promise<EventStore
 const ids = (events: readonly { readonly id: string }[]): string[] => events.map((e) => e.id).sort();
 const byId = <E extends { readonly id: string }>(events: readonly E[]): Map<string, E> => new Map(events.map((e) => [e.id, e]));
 
-/** An old answer that credited a form KC whose sentence the table says teaches feature values. */
+/** An old answer that credited a form KC whose sentence the table maps to the lexemes that bring its values (es merges, ADR 0159). */
 const formAnswer = ((): { readonly event: LearnerEventV1; readonly kc: string; readonly values: readonly string[] } => {
   for (const e of OLD) {
     if (e.type !== "answer_submitted") continue;
     for (const credit of e.outcome.kcs) {
       const values = ALIASES.aliases[credit.kc]?.byItem?.[e.exercise.item];
-      if (credit.kc.startsWith("form:") && values !== undefined && values.some((v) => v.startsWith("feature:"))) return { event: e, kc: credit.kc, values };
+      if (credit.kc.startsWith("form:") && values !== undefined && values.length > 0 && values.every((v) => v.startsWith("lexeme:"))) return { event: e, kc: credit.kc, values };
     }
   }
   throw new Error("the old log credits no form a sentence teaches");
@@ -117,6 +117,7 @@ describe("rewriting the device's log in the new shape", () => {
     const answer = without.get(formAnswer.event.id) as LearnerEvent;
     expect(partsOf(answer).length).toBeGreaterThan(0);
     expect(partsOf(answer).some((p) => p.startsWith("feature:"))).toBe(false);
+    for (const value of formAnswer.values) expect(partsOf(answer)).not.toContain(value);
     expect(ids(await store.before())).toEqual(ids(OLD));
 
     // Still out of reach: nothing changes, and the note stays.
@@ -129,7 +130,7 @@ describe("rewriting the device's log in the new shape", () => {
     const expected = byId(upgradeLog(OLD, () => ALIASES));
     const now = await store.allEvents();
     for (const e of now) expect(e).toEqual(expected.get(e.id));
-    // The form's credit is now the feature values its sentence teaches.
+    // The form's credit is now the lexemes that bring its values in its sentence.
     for (const value of formAnswer.values) expect(partsOf(now.find((e) => e.id === formAnswer.event.id))).toContain(value);
     expect(ids(await store.before())).toEqual(ids(OLD));
   });

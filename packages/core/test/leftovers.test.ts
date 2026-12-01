@@ -309,7 +309,7 @@ describe("a word's parts, each shown or not (partsOf)", () => {
 });
 
 describe("rules and forms have entries (ruleEntries)", () => {
-  it("es: each feature value met, by its label, in course order, with how many skills are shown", () => {
+  it("es: each affix met, by its gloss, in course order, with how many skills are shown; no feature value (ADR 0159)", () => {
     const { state } = twoDays(es, 4);
     const entries = ruleEntries(es, state);
     expect(entries.length).toBeGreaterThan(0);
@@ -319,12 +319,10 @@ describe("rules and forms have entries (ruleEntries)", () => {
       expect(e.shown).toBe(e.skills.filter((k) => k.shown).length);
       expect(e.shown).toBeLessThanOrEqual(e.skills.length);
     }
-    const features = entries.filter((e) => e.kind === "feature");
-    expect(features.length).toBeGreaterThan(0);
-    // Labelled as glossOfPart labels it: where language.yaml names the value alone (es names Tense=Pres only
-    // with a person, so none of the first lessons' values has a label of its own).
+    // es merges lexemes: what the first lessons meet are the affixes that bring a verb's tense and person, each by its gloss.
+    expect(entries.filter((e) => e.kind === "lexeme").length).toBeGreaterThan(0);
+    expect(entries.filter((e) => e.kind === "feature")).toEqual([]);
     for (const e of entries) expect(e.label, e.part).toEqual(glossOfPart(es, e.part));
-    expect(features.every((e) => e.skills.every((k) => k.skill === "read-off" || k.skill === "choose"))).toBe(true);
     expect(ruleEntries(es, emptyLearnerState())).toEqual([]);
   });
 

@@ -41,16 +41,16 @@ const NAMED: readonly (readonly [string, string | undefined, string, readonly st
   // Word cards: the words as the lexicon spells them, the wrong ones too; the glosses are English.
   ["es", undefined, "match-pairs:lexeme:buenas-tardes+lexeme:gracias+lexeme:sí+lexeme:no+lexeme:buenos-días", ["lexeme:buenas-tardes", "lexeme:gracias", "lexeme:sí", "lexeme:no", "lexeme:buenos-días"], []],
   ["es", undefined, "select-image:lexeme:hola", ["lexeme:buenos-días", "lexeme:hola", "lexeme:bien"], []],
-  // ¿Tú estás bien? with its gap, and the options (tú, él, yo).
-  ["es", undefined, "gap-fill:s.u01.20", [ESTAR_2S, "lexeme:bien", "lexeme:tú", "lexeme:él", "lexeme:yo"], []],
+  // ¿Tú estás bien? with its gap, and the options (yo, tú, me).
+  ["es", undefined, "gap-fill:s.u01.20", [ESTAR_2S, "lexeme:bien", "lexeme:yo", "lexeme:tú", "lexeme:me"], []],
   // A spelling card: only the right spelling is a form of the word (No, gracias).
   ["es", undefined, "spelling-choice:s.u01.6:gracias", ["lexeme:no", "lexeme:gracias"], []],
-  // Soy Daniel., and the parts offered as the lexicon spells them.
-  ["es", undefined, "whole-parts:s.u01.21", [SER_1S, "lexeme:daniel", "lexeme:estar", "lexeme:ser"], []],
+  // Soy de Miami., and the parts offered as the lexicon spells them.
+  ["es", undefined, "whole-parts:s.u01.23", [SER_1S, "lexeme:de", "lexeme:miami", "lexeme:ser", "lexeme:estar"], []],
   // No, gracias. with "no" left out: the word comes with the answer.
   ["es", undefined, "complete-translation:s.u01.6", ["lexeme:gracias"], ["lexeme:no"]],
-  // Dictation: nothing before the answer, the sentence with it (Gracias.).
-  ["es", undefined, "listen-type:s.u01.4", [], ["lexeme:gracias"]],
+  // Dictation: nothing before the answer, the sentence with it (No, gracias.).
+  ["es", undefined, "listen-type:s.u01.6", [], ["lexeme:no", "lexeme:gracias"]],
   // نه، ممنون. without its marks: the vocalized option is the word, the others no form of it.
   ["fa", undefined, "vocalize:s.5", ["lexeme:na", "lexeme:mamnun"], []],
   // Typed into Persian: the sentence only once answered.
@@ -100,7 +100,7 @@ describe("what a card displays (ADR 0146)", () => {
 
   it("logs it on the presentation and the answer, an empty list where a card shows nothing", () => {
     const { course, card } = of("es", undefined);
-    const ex = card("listen-type:s.u01.4");
+    const ex = card("listen-type:s.u01.6");
     const meta = { id: "00000000-0000-7000-8000-000000000001", clientTime: "2026-01-01T09:00:00.000Z", localDate: "2026-01-01", tz: "UTC", device: "d", session: "00000000-0000-7000-8000-000000000002", bundle: "0".repeat(64) };
     const session = { mode: "lesson" as const, node: "es.u01.hola", seed: 1, planner: "test" };
     const presented = learnerEventOf({ type: "exercise_presented", exercise: { id: ex.id, template: ex.template, item: ex.item }, ex }, course, meta, session);
@@ -112,7 +112,7 @@ describe("what a card displays (ADR 0146)", () => {
       meta,
       session,
     );
-    expect(answered?.type === "answer_submitted" ? answered.displayed : undefined).toEqual([{ lexeme: "lexeme:gracias" }]);
+    expect(answered?.type === "answer_submitted" ? answered.displayed : undefined).toEqual([{ lexeme: "lexeme:no" }, { lexeme: "lexeme:gracias" }]);
   });
 });
 

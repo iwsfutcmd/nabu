@@ -102,3 +102,23 @@ No schema change of mine (the shared one, optional `vowels` and `rules: []`, is 
 
 - `nabu forms` prints `lexeme:pl: no form` above the counts although its allomorph's form is checked (the
   report skips an entry with no form of its own; apc's affixes show the same).
+
+## yue merges lexemes (ADR 0158; 2026-12-01)
+
+yue is read as the languages that merge are (ADR 0159: lexemes the only parts), with nothing to merge but 哋. Every
+line is REVIEW.
+
+- **What a word requires** (language.yaml `requires: {}`): nothing. Cantonese inflects for nothing the course writes,
+  so no category requires a value and every token stands in its citation cell, as before. The schema allows `{}` for
+  this (its `minProperties` dropped; a category it names still requires something).
+- **哋** (`lexeme:pl`) says what it merges onto: `on: {at: after, pos: [PRON]}`, the pronouns the course writes it on
+  (我哋, 你哋, 佢哋). It is written (哋, dei6), never a zero, so its tokens keep it as a lexeme of their own with its
+  surface, and the compiler folds nothing into the base. A singular pronoun is the pronoun alone: no zero singular,
+  which would be morphology the course does not write. 人哋 (others, M&Y 5.1 p. 92) is not in the course; were it
+  written, NOUN joins `pos`, or 人哋 is a lexeme of its own.
+- **The other tokens of several lexemes** (a demonstrative and its classifier, 呢本; 禮拜 and a numeral; the compound
+  numerals, 四十, with no base; the A-not-A's 得唔得閒) write words of their own: none has an `on`, so none merges.
+- **Nothing else changed.** The token check gives the same 3,724 tokens (all given, none unaccounted); the build has
+  the same 186 warnings and no error; the bundle is byte for byte what it was (3dd13e74…): no paradigm (no
+  dimension), no zero, no feature value was a part before either. A wrong `on` is caught: with `pos: [NOUN]` every
+  token of 哋 is `form.unaccounted` (attach).

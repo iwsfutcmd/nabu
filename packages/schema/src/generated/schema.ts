@@ -3793,7 +3793,7 @@ export interface LanguageDeclaration {
     readonly [k: string]: UdFeatures1;
   };
   /**
-   * For each category, the features every word of it must have before it is written (ADR 0158: a lexeme is merged with lexemes that bring them; apc VERB [Aspect]). A language that states this merges lexemes: its tokens list the lexemes that bring their values, and a token that leaves a requirement unmet is incomplete (`form.incomplete`).
+   * For each category, the features every word of it must have before it is written (ADR 0158: a lexeme is merged with lexemes that bring them; apc VERB [Aspect]). A language that states this merges lexemes: its tokens list the lexemes that bring their values, and a token that leaves a requirement unmet is incomplete (`form.incomplete`). `{}` for a language none of whose words inflects (yue, lzh, tok): it merges, and no word requires anything.
    */
   readonly requires?: {
     /**
