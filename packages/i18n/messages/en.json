@@ -1082,6 +1082,26 @@
       "message": "Turn speaking back on",
       "description": "Button that brings speaking exercises back right away, whether they were off for an hour or turned off in Preferences."
     },
+    "app.storage.blocked": {
+      "message": "Nabu is open in another tab or window with an older version, which is holding your saved progress. Close it there, and this page will carry on by itself.",
+      "description": "Shown while the app starts and its on-device storage is held by Nabu open elsewhere (an older version in another tab). The page waits and goes on by itself once that tab is closed."
+    },
+    "app.storage.failed": {
+      "message": "Nabu couldn't start. Your progress is still saved on this device. Try reloading the page.",
+      "description": "Shown when a step of the app's start failed after its storage opened. Followed by app.storage.reload."
+    },
+    "app.storage.reload": {
+      "message": "Reload",
+      "description": "Button under app.storage.failed and app.storage.replaced: reloads the page."
+    },
+    "app.storage.replaced": {
+      "message": "Nabu was updated in another tab. Reload this page to keep going.",
+      "description": "Shown when a newer version of the app opened in another tab and took over the on-device storage: this page saves nothing more until reloaded. Followed by app.storage.reload."
+    },
+    "app.storage.slow": {
+      "message": "Your browser's storage isn't answering. Closing Nabu's other tabs or windows, or restarting the browser, usually fixes it. This page will carry on by itself once it answers.",
+      "description": "Shown while the app starts and its on-device storage has not answered for a few seconds. The page keeps waiting."
+    },
     "app.store.memory": {
       "message": "This browser window can't save your progress. It will be lost when you close it.",
       "description": "Shown when on-device storage is unavailable (for example in some private windows)."

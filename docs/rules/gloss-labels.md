@@ -80,6 +80,7 @@ are ours, not UD's: apc `Aspect=Part` and hbo `VerbForm=InfAbs`.
 | `Polite=Form` | FORM | UniMorph | chg uz |  |
 | `Poss=Yes` | POSS | Leipzig | apc fa | a bound pronoun's own feature |
 | `PartType=Int` | Q | Leipzig | chg hbo uz | a bound particle's own feature |
+| `Ezafe=Yes` | EZ | ours | fa | added 2026-12-01 when fa's ezafe came to bring a value (ADR 0166); UD has no such feature |
 
 A language overrides a row only where UD's value covers two meanings, in its language.yaml (`glossLabels`, once
 built), with its reason:
@@ -157,7 +158,6 @@ and 19 by their meaning.
 | chg | `ezafe` | EZ | by a label of their own |
 | chg | `ke` | that | by meaning |
 | chg | `q` | Q | by their own features |
-| fa | `ezafe` | EZ | by a label of their own |
 | fa | `poss-1pl` | 1PL.POSS | by their own features |
 | fa | `poss-1sg` | 1SG.POSS | by their own features |
 | fa | `poss-2pl` | 2PL.POSS | by their own features |

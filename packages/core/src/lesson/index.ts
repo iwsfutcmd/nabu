@@ -13,6 +13,7 @@ export {
   fitCell,
   addable,
   arrange,
+  atCell,
   expandMerged,
   opening,
   attachable,

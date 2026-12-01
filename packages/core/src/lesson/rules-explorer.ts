@@ -556,12 +556,32 @@ export const expandMerged = <R extends Pick<ExploreRequest, "base" | "feats" | "
   return { ...expanded, ...arrange(explorer, expanded) };
 };
 
-/** Where a base opens when it is picked: its citation, as values or, in a language that merges lexemes, as the lexemes of its merge. */
-export const opening = (explorer: RulesExplorer, lexeme: ExplorerLexeme): Pick<ExploreRequest, "feats" | "before" | "after"> => {
-  if (!explorer.merging || lexeme.citationCell === undefined) return { feats: lexeme.citation, before: [], after: [] };
-  const { feats, before, after } = expandMerged(explorer, { base: lexeme.row.id.id, feats: lexeme.citationCell, before: [], after: [] });
-  return { feats, before, after };
+/**
+ * A request opened at a cell (a paradigm's, an older address's values): elsewhere the cell's values on the base; in a
+ * language that merges lexemes (ADR 0158) the base never holds a value of its own, so the lexemes that brought the old
+ * values give way to those that bring the cell's (`mergeFor`), the others kept where they stand: those that bring
+ * none (apc el-), and a word of its own written onto the base (a clitic with a part of speech: fa's possessives and
+ * ezafe, whose values say only what may stand beside them, ADR 0166). A cell no merge gives (a pronoun that chooses
+ * its values) stays on the base.
+ */
+export const atCell = <R extends Pick<ExploreRequest, "base" | "feats" | "before" | "after">>(explorer: RulesExplorer, request: R, feats: UdFeatures): R => {
+  if (!explorer.merging || explorer.compiled === undefined) return { ...request, feats };
+  const lang = explorer.compiled;
+  const stays = (a: Attached): boolean => {
+    const lexeme = lang.lexemes.get(a.lexeme.startsWith("lexeme:") ? a.lexeme : `lexeme:${a.lexeme}`);
+    return lexeme?.pos !== undefined || lexeme?.realises === undefined || Object.keys(lexeme.realises).length === 0;
+  };
+  const kept = { ...request, feats, before: request.before.filter(stays), after: request.after.filter(stays) };
+  return Object.keys(feats).length === 0 ? kept : expandMerged(explorer, kept);
 };
+
+/**
+ * Where a base opens when it is picked: in a language that merges lexemes (ADR 0158), the bare base, no lexeme merged
+ * with it and no value of its own (the owner, 2026-12-01: what it requires shows as missing until lexemes bring it);
+ * elsewhere its citation's values.
+ */
+export const opening = (explorer: RulesExplorer, lexeme: ExplorerLexeme): Pick<ExploreRequest, "feats" | "before" | "after"> =>
+  explorer.merging ? { feats: {}, before: [], after: [] } : { feats: lexeme.citation, before: [], after: [] };
 
 /**
  * What the add box offers for a request (ADR 0158): in a language that merges lexemes, only those that can merge onto

@@ -1,9 +1,10 @@
 /**
  * fa's order follows from what each of its affixes merges onto (ADR 0158 §2; docs/rules/fa.md): after the stem its
  * tense (a zero that chooses the stem), then the person; before it mi- or be-, and na- outside them (ne-mi-ravam);
- * a noun's plural before the indefinite. Every fa token that writes a base and two lexemes or more, the lexemes that
- * merge picked in any order, is put back by `mergeOrder` into the order the token writes them; a word of its own
- * written onto its host (the ezafe, a possessive) stays outside them.
+ * a noun's plural before the indefinite, a possessive or the ezafe (ADR 0166: they lack what those bring). Every fa
+ * token that writes a base and two lexemes or more, the lexemes that merge picked in any order, is put back by
+ * `mergeOrder` into the order the token writes them; a word written onto its host that does not merge (the copula's
+ * -st: no `on`) stays outside them.
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -48,8 +49,8 @@ it("puts every fa token's lexemes, picked in any order, back as the token writes
     }
     const at = written.findIndex((l) => l.base === true);
     const base = written[at] as WrittenLexeme;
-    // A word of its own written onto its host (the ezafe, a possessive: no `on`) is no merge: it stays outside, as the
-    // rules explorer's `arrange` keeps it.
+    // A word written onto its host with no `on` (the copula's -st) is no merge: it stays outside, as the rules
+    // explorer's `arrange` keeps it.
     const merges = (l: WrittenLexeme): boolean => fa.value.lexemes.get(l.lexeme)?.on !== undefined;
     const outsideBefore = written.slice(0, at).filter((l) => !merges(l)).map((l) => l.lexeme);
     const outsideAfter = written.slice(at + 1).filter((l) => !merges(l)).map((l) => l.lexeme);

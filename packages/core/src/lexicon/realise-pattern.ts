@@ -281,6 +281,15 @@ interface Match {
   readonly captures: Captures;
 }
 
+/**
+ * Whether a place in a form is a word's edge (`#`, a rewrite's `at`): the form's own start or end, or where a clitic
+ * joins its host (`=`): a clitic is a word of its own (ADR 0160), so its host ends there and it begins there (ADR 0166:
+ * goftan + past + -aš loses its -an as at a word's end, گفتش).
+ */
+const isClitic = (unit: Unit | undefined): boolean => unit !== undefined && unit.kind === "boundary" && unit.clitic === true;
+const atStart = (units: readonly Unit[], pos: number): boolean => pos === 0 || isClitic(units[pos - 1]);
+const atEnd = (units: readonly Unit[], pos: number): boolean => pos === units.length || isClitic(units[pos]);
+
 /** Every way `items` match `units` from `start`, the longest first. */
 const matchesFrom = (items: Pattern, units: readonly Unit[], start: number): readonly Match[] => {
   const out: Match[] = [];
@@ -293,7 +302,7 @@ const matchesFrom = (items: Pattern, units: readonly Unit[], start: number): rea
     const unit = units[pos];
     switch (item.kind) {
       case "edge":
-        if (pos === 0 || pos === units.length) go(k + 1, pos, [...caps, null]);
+        if (atStart(units, pos) || atEnd(units, pos)) go(k + 1, pos, [...caps, null]);
         return;
       case "boundary":
         if (unit !== undefined && unit.kind === "boundary") go(k + 1, pos + 1, [...caps, pos]);
@@ -415,8 +424,8 @@ const written = (rw: CompiledRewrite, to: Pattern, units: readonly Unit[], captu
 };
 
 const holds = (rw: CompiledRewrite, units: readonly Unit[], start: number, end: number): boolean =>
-  (rw.at !== "start" || start === 0) &&
-  (rw.at !== "end" || end === units.length) &&
+  (rw.at !== "start" || atStart(units, start)) &&
+  (rw.at !== "end" || atEnd(units, end)) &&
   (rw.after.length === 0 || rw.after.some((p) => matchesEndingAt(p, units, start))) &&
   (rw.before.length === 0 || rw.before.some((p) => matchesFrom(p, units, end).length > 0));
 

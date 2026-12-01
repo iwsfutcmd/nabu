@@ -8,7 +8,7 @@ import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
-import { decodeExplore, encodeExplore, explore, EXPLORE_DEFAULTS, addable, arrange, attachable, explorerParadigm, fitCell, opening, rulesExplorer, waysOf, type ExploreRequest, type LexiconSource, type RulesExplorer } from "../src/lesson/index.ts";
+import { decodeExplore, encodeExplore, explore, EXPLORE_DEFAULTS, addable, arrange, atCell, attachable, explorerParadigm, fitCell, opening, rulesExplorer, waysOf, type ExploreRequest, type LexiconSource, type RulesExplorer } from "../src/lesson/index.ts";
 import { loadCourse } from "./learner-fixtures.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
@@ -157,20 +157,28 @@ describe("a cell's defaults", () => {
     return found;
   };
 
-  it("opens a lexeme in its citation cell: es's infinitive, hbo's 3ms perfect and apc's as the lexemes of their merge", () => {
-    // hbo merges lexemes (docs/rules/hbo.md): its 3ms perfect is qatal's zero and the zero 3ms ending.
+  it("opens a cell picked later as lexemes in a language that merges: the old cell's give way, the base holds no value", () => {
+    // A paradigm's cell, or an older address's values (ADR 0158): hbo's 1cs imperfect after the 3ms perfect.
     const y = hbo();
-    expect(opening(y, lexeme(y, "lexeme:halakh"))).toEqual({ feats: {}, before: [], after: [{ lexeme: "lexeme:qatal" }, { lexeme: "lexeme:perf-3ms" }] });
-    // apc merges lexemes: its citation is a merge (ADR 0158 §5a), the he-past's zero; a lexeme's own, the participle's.
+    const halakh = { base: "lexeme:halakh", ...opening(y, lexeme(y, "lexeme:halakh")) };
+    const impf = atCell(y, halakh, { Aspect: "Imp", Mood: "Ind", Number: "Sing", Person: "1", VerbForm: "Fin" });
+    expect(impf).toEqual({ base: "lexeme:halakh", feats: {}, before: [{ lexeme: "lexeme:impf-1cs" }], after: [{ lexeme: "lexeme:yiqtol" }] });
+  });
+
+  it("opens a picked lexeme bare in a language that merges: nothing merged, no value of its own, its requirements missing", () => {
+    // The owner, 2026-12-01: the base alone, whatever its citation; lexemes are added to fill what it requires.
+    const bare = { feats: {}, before: [], after: [] };
+    const y = hbo();
+    expect(opening(y, lexeme(y, "lexeme:halakh"))).toEqual(bare);
+    expect(opening(y, lexeme(y, "lexeme:tsivvah"))).toEqual(bare);
     const x = apc();
-    expect(opening(x, lexeme(x, "lexeme:shereb"))).toEqual({ feats: {}, before: [], after: [{ lexeme: "lexeme:perf-3ms" }] });
-    expect(opening(x, lexeme(x, "lexeme:khayef")).after.map((a) => a.lexeme)).toEqual(expect.arrayContaining(["lexeme:ptcp", "lexeme:ms"]));
-    // es merges lexemes (docs/rules/es.md): its infinitive is inf's zero.
+    expect(opening(x, lexeme(x, "lexeme:shereb"))).toEqual(bare);
     const e = es();
-    expect(opening(e, lexeme(e, "lexeme:tener"))).toEqual({ feats: {}, before: [], after: [{ lexeme: "lexeme:inf" }] });
-    // A noun's gender is its own, not its cell's: casa opens as casa + sg, never in the category's masculine.
-    expect(opening(e, lexeme(e, "lexeme:casa"))).toEqual({ feats: {}, before: [], after: [{ lexeme: "lexeme:sg" }] });
-    expect(opening(e, lexeme(e, "lexeme:tío"))).toEqual({ feats: {}, before: [], after: [{ lexeme: "lexeme:masc" }, { lexeme: "lexeme:sg" }] });
+    expect(opening(e, lexeme(e, "lexeme:tener"))).toEqual(bare);
+    expect(opening(e, lexeme(e, "lexeme:casa"))).toEqual(bare);
+    // Bare, the word is incomplete: what it requires is missing until a lexeme brings it.
+    const result = explore(y, { base: "lexeme:tsivvah", ...opening(y, lexeme(y, "lexeme:tsivvah")), ...EXPLORE_DEFAULTS });
+    expect(result.ok && result.missing).toEqual(expect.arrayContaining(["VerbForm"]));
   });
 
   it("never offers a lexical feature the lexeme does not choose: قهوة's gender is its own, tío's is chosen", () => {
@@ -225,5 +233,64 @@ describe("what may be written with a base", () => {
     expect(got.ok && got.missing).toBeUndefined();
     // The object suffix is offered only once the word is complete.
     expect(addable(x, ask("lexeme:shereb", {}, { before: [{ lexeme: "lexeme:impf-3" }] })).map((l) => l.row.id.id)).not.toContain("lexeme:obj-3ms");
+  });
+});
+
+describe("clitic slots (ADR 0166: fa)", () => {
+  const fa = (): RulesExplorer => rulesExplorer(loadCourse("fa", "fa-Arab/standard"), sourceOf("fa", ["fa-Arab/standard", "fa-Latn/transcription"]));
+  const offered = (x: RulesExplorer, request: ExploreRequest): readonly string[] => addable(x, request).map((l) => l.row.id.id);
+  const after = (...ids: readonly string[]): Partial<ExploreRequest> => ({ after: ids.map((id) => ({ lexeme: `lexeme:${id}` })) });
+  const POSS = ["poss-1sg", "poss-2sg", "poss-3sg", "poss-1pl", "poss-2pl", "poss-3pl"].map((id) => `lexeme:${id}`);
+  const OBJ = ["obj-1sg", "obj-2sg", "obj-3sg", "obj-1pl", "obj-2pl", "obj-3pl"].map((id) => `lexeme:${id}`);
+
+  it("offers a noun one possessive or one ezafe, never both, never beside the indefinite, and nothing inside them", () => {
+    const x = fa();
+    expect(x.problems).toEqual([]);
+    expect(offered(x, ask("lexeme:pedar", {}))).toEqual(expect.arrayContaining([...POSS, "lexeme:ezafe", "lexeme:indef", "lexeme:pl"]));
+    // After a possessive: no second one (پدرمت), no ezafe, no -i, and no plural outside it.
+    for (const id of [...POSS, "lexeme:ezafe", "lexeme:indef", "lexeme:pl", "lexeme:pl-an"]) expect(offered(x, ask("lexeme:pedar", {}, after("poss-1sg")))).not.toContain(id);
+    // After the ezafe: no possessive, no second ezafe, no -i.
+    for (const id of [...POSS, "lexeme:ezafe", "lexeme:indef"]) expect(offered(x, ask("lexeme:pedar", {}, after("ezafe")))).not.toContain(id);
+    // After the indefinite: neither (the owner, 2026-12-01).
+    for (const id of [...POSS, "lexeme:ezafe"]) expect(offered(x, ask("lexeme:pedar", {}, after("indef")))).not.toContain(id);
+    // After the plural: each of them still.
+    expect(offered(x, ask("lexeme:pedar", {}, after("pl")))).toEqual(expect.arrayContaining([...POSS, "lexeme:ezafe", "lexeme:indef"]));
+    // Never a possessive or the ezafe on a finite verb.
+    const rafti = offered(x, ask("lexeme:raftan", {}, after("past", "2sg")));
+    for (const id of [...POSS, "lexeme:ezafe"]) expect(rafti).not.toContain(id);
+  });
+
+  it("writes the plural inside a possessive however they are picked: کتاب‌هایم", () => {
+    const x = fa();
+    const { after: order } = arrange(x, ask("lexeme:ketab", {}, after("poss-1sg")), "lexeme:pl");
+    expect(order.map((a) => a.lexeme)).toEqual(["lexeme:pl", "lexeme:poss-1sg"]);
+  });
+
+  it("keeps a verb's person and its object clitic's apart: گفتمش, never گفتمشت", () => {
+    const x = fa();
+    const goftam = ask("lexeme:goftan", {}, after("past", "1sg"));
+    expect(offered(x, goftam)).toEqual(expect.arrayContaining(OBJ));
+    const got = explore(x, ask("lexeme:goftan", {}, after("past", "1sg", "obj-3sg")));
+    expect(got.ok).toBe(true);
+    if (!got.ok) return;
+    expect(got.feats).toEqual({ Tense: "Past", VerbForm: "Fin", Person: "1", Number: "Sing", "Person[obj]": "3", "Number[obj]": "Sing" });
+    expect(got.spellings.find((s) => s.orthography === "fa-Arab/standard" && s.layer === undefined)?.spelling?.tokens[0]?.surface).toBe("گفتمش");
+    for (const id of OBJ) expect(offered(x, ask("lexeme:goftan", {}, after("past", "1sg", "obj-3sg")))).not.toContain(id);
+    // The object follows the person ending: none before it.
+    for (const id of OBJ) expect(offered(x, ask("lexeme:goftan", {}, after("past")))).not.toContain(id);
+  });
+
+  it("shows a refused clitic as the realiser refuses it, and spells nothing", () => {
+    const x = fa();
+    const twice = explore(x, ask("lexeme:pedar", {}, after("poss-1sg", "poss-2sg")));
+    expect(twice).toEqual({ ok: false, error: { kind: "twice", details: [{ key: "feature", value: "Number[psor]" }, { key: "lexemes", value: "lexeme:poss-1sg | lexeme:poss-2sg" }] } });
+    const lacks = explore(x, ask("lexeme:pedar", {}, after("poss-1sg", "ezafe")));
+    expect(lacks.ok === false && lacks.error.kind).toBe("attach");
+  });
+
+  it("keeps a possessive on the word when a paradigm's cell is picked", () => {
+    const x = fa();
+    const moved = atCell(x, ask("lexeme:ketab", {}, after("poss-1sg")), { Number: "Plur" });
+    expect(moved.after.map((a) => a.lexeme)).toEqual(["lexeme:pl", "lexeme:poss-1sg"]);
   });
 });

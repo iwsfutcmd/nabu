@@ -34,9 +34,16 @@ export const useStudied = (store: EventStore | null, version: string): readonly 
       return undefined;
     }
     let live = true;
-    void store.latestStarts().then((starts) => {
-      if (live) setStudied(studiedCourses(starts));
-    });
+    // A log that cannot be read for this leaves Home without Continue, never on its loading screen.
+    store.latestStarts().then(
+      (starts) => {
+        if (live) setStudied(studiedCourses(starts));
+      },
+      (error: unknown) => {
+        console.error("Nabu could not read where the learner left off", error);
+        if (live) setStudied([]);
+      },
+    );
     return () => {
       live = false;
     };
