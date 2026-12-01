@@ -1,6 +1,6 @@
-"""The gloss line (ADR 0164) in the committed bundles: each bound lexeme's label, as core works it out from
-lexicons/gloss-labels.yaml, and each token of several lexemes parted as its orthography writes it (`morphs`), the
-pieces' letters concatenating to the token's own."""
+"""The gloss line (ADR 0164) in the committed bundles: each bound lexeme's label, as core works it
+out from lexicons/gloss-labels.yaml, and each token of several lexemes parted as its orthography
+writes it (`morphs`), the pieces' letters concatenating to the token's own."""
 
 from __future__ import annotations
 
@@ -58,5 +58,6 @@ def test_a_tokens_pieces_spell_it(course: str) -> None:
             continue
         parted += 1
         joined = unicodedata.normalize("NFC", "".join(m["text"] for m in morphs))
-        assert joined == unicodedata.normalize("NFC", token["surface"]), (course, token["surface"], morphs)
+        surface = unicodedata.normalize("NFC", token["surface"])
+        assert joined == surface, (course, token["surface"], morphs)
     assert parted > 0
