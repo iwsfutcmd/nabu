@@ -573,12 +573,13 @@ export const atCell = <R extends Pick<ExploreRequest, "base" | "feats" | "before
   return Object.keys(feats).length === 0 ? kept : expandMerged(explorer, kept);
 };
 
-/** Where a base opens when it is picked: its citation, as values or, in a language that merges lexemes, as the lexemes of its merge. */
-export const opening = (explorer: RulesExplorer, lexeme: ExplorerLexeme): Pick<ExploreRequest, "feats" | "before" | "after"> => {
-  if (!explorer.merging || lexeme.citationCell === undefined) return { feats: lexeme.citation, before: [], after: [] };
-  const { feats, before, after } = expandMerged(explorer, { base: lexeme.row.id.id, feats: lexeme.citationCell, before: [], after: [] });
-  return { feats, before, after };
-};
+/**
+ * Where a base opens when it is picked: in a language that merges lexemes (ADR 0158), the bare base, no lexeme merged
+ * with it and no value of its own (the owner, 2026-12-01: what it requires shows as missing until lexemes bring it);
+ * elsewhere its citation's values.
+ */
+export const opening = (explorer: RulesExplorer, lexeme: ExplorerLexeme): Pick<ExploreRequest, "feats" | "before" | "after"> =>
+  explorer.merging ? { feats: {}, before: [], after: [] } : { feats: lexeme.citation, before: [], after: [] };
 
 /**
  * What the add box offers for a request (ADR 0158): in a language that merges lexemes, only those that can merge onto

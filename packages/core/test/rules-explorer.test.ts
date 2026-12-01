@@ -165,20 +165,20 @@ describe("a cell's defaults", () => {
     expect(impf).toEqual({ base: "lexeme:halakh", feats: {}, before: [{ lexeme: "lexeme:impf-1cs" }], after: [{ lexeme: "lexeme:yiqtol" }] });
   });
 
-  it("opens a lexeme in its citation cell: es's infinitive, hbo's 3ms perfect and apc's as the lexemes of their merge", () => {
-    // hbo merges lexemes (docs/rules/hbo.md): its 3ms perfect is qatal's zero and the zero 3ms ending.
+  it("opens a picked lexeme bare in a language that merges: nothing merged, no value of its own, its requirements missing", () => {
+    // The owner, 2026-12-01: the base alone, whatever its citation; lexemes are added to fill what it requires.
+    const bare = { feats: {}, before: [], after: [] };
     const y = hbo();
-    expect(opening(y, lexeme(y, "lexeme:halakh"))).toEqual({ feats: {}, before: [], after: [{ lexeme: "lexeme:qatal" }, { lexeme: "lexeme:perf-3ms" }] });
-    // apc merges lexemes: its citation is a merge (ADR 0158 §5a), the he-past's zero; a lexeme's own, the participle's.
+    expect(opening(y, lexeme(y, "lexeme:halakh"))).toEqual(bare);
+    expect(opening(y, lexeme(y, "lexeme:tsivvah"))).toEqual(bare);
     const x = apc();
-    expect(opening(x, lexeme(x, "lexeme:shereb"))).toEqual({ feats: {}, before: [], after: [{ lexeme: "lexeme:perf-3ms" }] });
-    expect(opening(x, lexeme(x, "lexeme:khayef")).after.map((a) => a.lexeme)).toEqual(expect.arrayContaining(["lexeme:ptcp", "lexeme:ms"]));
-    // es merges lexemes (docs/rules/es.md): its infinitive is inf's zero.
+    expect(opening(x, lexeme(x, "lexeme:shereb"))).toEqual(bare);
     const e = es();
-    expect(opening(e, lexeme(e, "lexeme:tener"))).toEqual({ feats: {}, before: [], after: [{ lexeme: "lexeme:inf" }] });
-    // A noun's gender is its own, not its cell's: casa opens as casa + sg, never in the category's masculine.
-    expect(opening(e, lexeme(e, "lexeme:casa"))).toEqual({ feats: {}, before: [], after: [{ lexeme: "lexeme:sg" }] });
-    expect(opening(e, lexeme(e, "lexeme:tío"))).toEqual({ feats: {}, before: [], after: [{ lexeme: "lexeme:masc" }, { lexeme: "lexeme:sg" }] });
+    expect(opening(e, lexeme(e, "lexeme:tener"))).toEqual(bare);
+    expect(opening(e, lexeme(e, "lexeme:casa"))).toEqual(bare);
+    // Bare, the word is incomplete: what it requires is missing until a lexeme brings it.
+    const result = explore(y, { base: "lexeme:tsivvah", ...opening(y, lexeme(y, "lexeme:tsivvah")), ...EXPLORE_DEFAULTS });
+    expect(result.ok && result.missing).toEqual(expect.arrayContaining(["VerbForm"]));
   });
 
   it("never offers a lexical feature the lexeme does not choose: قهوة's gender is its own, tío's is chosen", () => {
