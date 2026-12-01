@@ -1,0 +1,457 @@
+# uz's closed-first track (ADR 0162), vocabulary phase, unit 7: what happened yesterday; friends and the cinema. The main
+# track's words; new sentences and a story.
+# Written by the track's generator (reference library: nabu/notes/uz/closed); drafted by an LLM, every sentence REVIEW.
+id: cv07
+title:
+  en: Yesterday
+cefr: A1
+phase: vocabulary
+nodes:
+- id: uz.cv07.friends
+  kind: lesson
+  introduces:
+  - lexeme:dost
+  - lexeme:uchrashmoq
+  - lexeme:park
+  - lexeme:erta
+  - lexeme:kech
+  - lexeme:charchamoq
+- id: uz.cv07.cinema
+  kind: lesson
+  introduces:
+  - lexeme:kecha
+  - lexeme:kino
+  - lexeme:kormoq
+  - lexeme:tushunmoq
+  - lexeme:bilmoq
+  - lexeme:qaytmoq
+- id: uz.cv07.last-year
+  kind: lesson
+  introduces:
+  - lexeme:otgan
+  - lexeme:yil
+  - lexeme:toymoq
+- id: uz.cv07.story
+  kind: story
+sentences:
+- id: s.cv07.1
+  node: uz.cv07.friends
+  forms:
+    uz-Latn/standard:
+      text: Men doʻstlarim bilan uchrashdim.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: doʻstlarim, lexemes: [{lexeme: dost, surface: doʻst, base: true}, {lexeme: pl, surface: lar}, {lexeme: poss-1sg,
+              surface: im}, {lexeme: nom}]}, {surface: bilan, lexeme: bilan}, {surface: uchrashdim, lexemes: [{lexeme: uchrashmoq, surface: uchrash, base: true}, {lexeme: past, surface: di}, {lexeme: past-1sg,
+              surface: m}]}]
+      reverse: Men doʻstlarim bilan uchrashdim
+    uz-Cyrl/standard:
+      text: Мен дўстларим билан учрашдим.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: дўстларим, lexemes: [{lexeme: dost, surface: дўст, base: true}, {lexeme: pl, surface: лар}, {lexeme: poss-1sg,
+              surface: им}, {lexeme: nom}]}, {surface: билан, lexeme: bilan}, {surface: учрашдим, lexemes: [{lexeme: uchrashmoq, surface: учраш, base: true}, {lexeme: past, surface: ди}, {lexeme: past-1sg,
+              surface: м}]}]
+      reverse: Мен дўстларим билан учрашдим
+  translations:
+    en: |-
+      I met my friends.
+      I met with my friends.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv07.2
+  node: uz.cv07.friends
+  forms:
+    uz-Latn/standard:
+      text: Biz parkka bordik.
+      tokens: [{surface: Biz, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: parkka, lexemes: [{lexeme: park, surface: park, base: true}, {lexeme: dat, surface: ka}]}, {surface: bordik,
+          lexemes: [{lexeme: bormoq, surface: bor, base: true}, {lexeme: past, surface: di}, {lexeme: past-1pl, surface: k}]}]
+      reverse: Biz parkka bordik
+    uz-Cyrl/standard:
+      text: Биз паркка бордик.
+      tokens: [{surface: Биз, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: паркка, lexemes: [{lexeme: park, surface: парк, base: true}, {lexeme: dat, surface: ка}]}, {surface: бордик,
+          lexemes: [{lexeme: bormoq, surface: бор, base: true}, {lexeme: past, surface: ди}, {lexeme: past-1pl, surface: к}]}]
+      reverse: Биз паркка бордик
+  translations:
+    en: We went to the park.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv07.3
+  node: uz.cv07.friends
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    uz-Latn/standard:
+      text: Doʻstlaring qachon keldi?
+      tokens: [{surface: Doʻstlaring, lexemes: [{lexeme: dost, surface: Doʻst, base: true}, {lexeme: pl, surface: lar}, {lexeme: poss-2sg, surface: ing}, {lexeme: nom}]}, {surface: qachon, lexeme: qachon},
+        {surface: keldi, lexemes: [{lexeme: kelmoq, surface: kel, base: true}, {lexeme: past, surface: di}, {lexeme: p3}]}]
+      reverse: Doʻstlaring qachon keldi
+    uz-Cyrl/standard:
+      text: Дўстларинг қачон келди?
+      tokens: [{surface: Дўстларинг, lexemes: [{lexeme: dost, surface: Дўст, base: true}, {lexeme: pl, surface: лар}, {lexeme: poss-2sg, surface: инг}, {lexeme: nom}]}, {surface: қачон, lexeme: qachon},
+        {surface: келди, lexemes: [{lexeme: kelmoq, surface: кел, base: true}, {lexeme: past, surface: ди}, {lexeme: p3}]}]
+      reverse: Дўстларинг қачон келди
+  translations:
+    en: When did your friends come?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv07.4
+  node: uz.cv07.friends
+  forms:
+    uz-Latn/standard:
+      text: Ular erta keldi, kech ketdi.
+      tokens: [{surface: Ular, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}]}, {surface: erta, lexeme: erta}, {surface: keldi, lexemes: [{lexeme: kelmoq, surface: kel, base: true}, {lexeme: past,
+              surface: di}, {lexeme: p3}]}, {surface: kech, lexeme: kech}, {surface: ketdi, lexemes: [{lexeme: ketmoq, surface: ket, base: true}, {lexeme: past, surface: di}, {lexeme: p3}]}]
+      reverse: Ular erta keldi kech ketdi
+    uz-Cyrl/standard:
+      text: Улар эрта келди, кеч кетди.
+      tokens: [{surface: Улар, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}]}, {surface: эрта, lexeme: erta}, {surface: келди, lexemes: [{lexeme: kelmoq, surface: кел, base: true}, {lexeme: past,
+              surface: ди}, {lexeme: p3}]}, {surface: кеч, lexeme: kech}, {surface: кетди, lexemes: [{lexeme: ketmoq, surface: кет, base: true}, {lexeme: past, surface: ди}, {lexeme: p3}]}]
+      reverse: Улар эрта келди кеч кетди
+  translations:
+    en: They came early and left late.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv07.5
+  node: uz.cv07.friends
+  forms:
+    uz-Latn/standard:
+      text: Men charchadim.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: charchadim, lexemes: [{lexeme: charchamoq, surface: charcha, base: true}, {lexeme: past, surface: di}, {lexeme: past-1sg,
+              surface: m}]}]
+      reverse: Men charchadim
+    uz-Cyrl/standard:
+      text: Мен чарчадим.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: чарчадим, lexemes: [{lexeme: charchamoq, surface: чарча, base: true}, {lexeme: past, surface: ди}, {lexeme: past-1sg,
+              surface: м}]}]
+      reverse: Мен чарчадим
+  translations:
+    en: |-
+      I got tired.
+      I'm tired.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv07.6
+  node: uz.cv07.cinema
+  forms:
+    uz-Latn/standard:
+      text: Kecha kinoga bordim.
+      tokens: [{surface: Kecha, lexeme: kecha}, {surface: kinoga, lexemes: [{lexeme: kino, surface: kino, base: true}, {lexeme: dat, surface: ga}]}, {surface: bordim, lexemes: [{lexeme: bormoq, surface: bor,
+              base: true}, {lexeme: past, surface: di}, {lexeme: past-1sg, surface: m}]}]
+      reverse: Kecha kinoga bordim
+    uz-Cyrl/standard:
+      text: Кеча кинога бордим.
+      tokens: [{surface: Кеча, lexeme: kecha}, {surface: кинога, lexemes: [{lexeme: kino, surface: кино, base: true}, {lexeme: dat, surface: га}]}, {surface: бордим, lexemes: [{lexeme: bormoq, surface: бор,
+              base: true}, {lexeme: past, surface: ди}, {lexeme: past-1sg, surface: м}]}]
+      reverse: Кеча кинога бордим
+  translations:
+    en: |-
+      Yesterday I went to the cinema.
+      I went to the movies yesterday.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv07.7
+  node: uz.cv07.cinema
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    uz-Latn/standard:
+      text: Kinoni koʻrdingmi?
+      tokens: [{surface: Kinoni, lexemes: [{lexeme: kino, surface: Kino, base: true}, {lexeme: acc, surface: ni}]}, {surface: koʻrdingmi, lexemes: [{lexeme: kormoq, surface: koʻr, base: true}, {lexeme: past,
+              surface: di}, {lexeme: past-2sg, surface: ng}, {lexeme: q, surface: mi}]}]
+      reverse: Kinoni koʻrdingmi
+    uz-Cyrl/standard:
+      text: Кинони кўрдингми?
+      tokens: [{surface: Кинони, lexemes: [{lexeme: kino, surface: Кино, base: true}, {lexeme: acc, surface: ни}]}, {surface: кўрдингми, lexemes: [{lexeme: kormoq, surface: кўр, base: true}, {lexeme: past,
+              surface: ди}, {lexeme: past-2sg, surface: нг}, {lexeme: q, surface: ми}]}]
+      reverse: Кинони кўрдингми
+  translations:
+    en: |-
+      Did you see the film?
+      Did you watch the movie?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv07.8
+  node: uz.cv07.cinema
+  forms:
+    uz-Latn/standard:
+      text: Koʻrdim, lekin tushunmadim.
+      tokens: [{surface: Koʻrdim, lexemes: [{lexeme: kormoq, surface: Koʻr, base: true}, {lexeme: past, surface: di}, {lexeme: past-1sg, surface: m}]}, {surface: lekin, lexeme: lekin}, {surface: tushunmadim,
+          lexemes: [{lexeme: tushunmoq, surface: tushun, base: true}, {lexeme: neg, surface: ma}, {lexeme: past, surface: di}, {lexeme: past-1sg, surface: m}]}]
+      reverse: Koʻrdim lekin tushunmadim
+    uz-Cyrl/standard:
+      text: Кўрдим, лекин тушунмадим.
+      tokens: [{surface: Кўрдим, lexemes: [{lexeme: kormoq, surface: Кўр, base: true}, {lexeme: past, surface: ди}, {lexeme: past-1sg, surface: м}]}, {surface: лекин, lexeme: lekin}, {surface: тушунмадим,
+          lexemes: [{lexeme: tushunmoq, surface: тушун, base: true}, {lexeme: neg, surface: ма}, {lexeme: past, surface: ди}, {lexeme: past-1sg, surface: м}]}]
+      reverse: Кўрдим лекин тушунмадим
+  translations:
+    en: |-
+      I saw it, but I didn't understand it.
+      I watched it, but I didn't understand.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv07.9
+  node: uz.cv07.cinema
+  forms:
+    uz-Latn/standard:
+      text: Men bilmayman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: bilmayman, lexemes: [{lexeme: bilmoq, surface: bil, base: true}, {lexeme: neg, surface: ma}, {lexeme: pres,
+              surface: y}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: Men bilmayman
+    uz-Cyrl/standard:
+      text: Мен билмайман.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: билмайман, lexemes: [{lexeme: bilmoq, surface: бил, base: true}, {lexeme: neg, surface: ма}, {lexeme: pres,
+              surface: й}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: Мен билмайман
+  translations:
+    en: I don't know.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv07.10
+  node: uz.cv07.cinema
+  forms:
+    uz-Latn/standard:
+      text: U uyga qaytdi.
+      tokens: [{surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: uyga, lexemes: [{lexeme: uy, surface: uy, base: true}, {lexeme: dat, surface: ga}]}, {surface: qaytdi, lexemes: [
+            {lexeme: qaytmoq, surface: qayt, base: true}, {lexeme: past, surface: di}, {lexeme: p3}]}]
+      reverse: U uyga qaytdi
+    uz-Cyrl/standard:
+      text: У уйга қайтди.
+      tokens: [{surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: уйга, lexemes: [{lexeme: uy, surface: уй, base: true}, {lexeme: dat, surface: га}]}, {surface: қайтди, lexemes: [
+            {lexeme: qaytmoq, surface: қайт, base: true}, {lexeme: past, surface: ди}, {lexeme: p3}]}]
+      reverse: У уйга қайтди
+  translations:
+    en: |-
+      He came back home.
+      She returned home.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv07.11
+  node: uz.cv07.last-year
+  forms:
+    uz-Latn/standard:
+      text: Oʻtgan yil men Samarqandda edim.
+      tokens: [{surface: Oʻtgan, lexeme: otgan}, {surface: yil, lexemes: [{lexeme: yil, base: true}, {lexeme: nom}]}, {surface: men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: Samarqandda,
+          lexemes: [{lexeme: samarqand, surface: Samarqand, base: true}, {lexeme: loc, surface: da}]}, {surface: edim, lexemes: [{lexeme: edi, surface: e, base: true}, {lexeme: past, surface: di}, {lexeme: past-1sg,
+              surface: m}]}]
+      reverse: Oʻtgan yil men Samarqandda edim
+    uz-Cyrl/standard:
+      text: Ўтган йил мен Самарқандда эдим.
+      tokens: [{surface: Ўтган, lexeme: otgan}, {surface: йил, lexemes: [{lexeme: yil, base: true}, {lexeme: nom}]}, {surface: мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: Самарқандда,
+          lexemes: [{lexeme: samarqand, surface: Самарқанд, base: true}, {lexeme: loc, surface: да}]}, {surface: эдим, lexemes: [{lexeme: edi, surface: э, base: true}, {lexeme: past, surface: ди}, {lexeme: past-1sg,
+              surface: м}]}]
+      reverse: Ўтган йил мен Самарқандда эдим
+  translations:
+    en: Last year I was in Samarkand.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv07.12
+  node: uz.cv07.last-year
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Qachon qaytdingiz?
+      tokens: [{surface: Qachon, lexeme: qachon}, {surface: qaytdingiz, lexemes: [{lexeme: qaytmoq, surface: qayt, base: true}, {lexeme: past, surface: di}, {lexeme: past-2, surface: ngiz}]}]
+      reverse: Qachon qaytdingiz
+    uz-Cyrl/standard:
+      text: Қачон қайтдингиз?
+      tokens: [{surface: Қачон, lexeme: qachon}, {surface: қайтдингиз, lexemes: [{lexeme: qaytmoq, surface: қайт, base: true}, {lexeme: past, surface: ди}, {lexeme: past-2, surface: нгиз}]}]
+      reverse: Қачон қайтдингиз
+  translations:
+    en: |-
+      When did you come back?
+      When did you return?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv07.13
+  node: uz.cv07.last-year
+  forms:
+    uz-Latn/standard:
+      text: Kecha kech qaytdik.
+      tokens: [{surface: Kecha, lexeme: kecha}, {surface: kech, lexeme: kech}, {surface: qaytdik, lexemes: [{lexeme: qaytmoq, surface: qayt, base: true}, {lexeme: past, surface: di}, {lexeme: past-1pl,
+              surface: k}]}]
+      reverse: Kecha kech qaytdik
+    uz-Cyrl/standard:
+      text: Кеча кеч қайтдик.
+      tokens: [{surface: Кеча, lexeme: kecha}, {surface: кеч, lexeme: kech}, {surface: қайтдик, lexemes: [{lexeme: qaytmoq, surface: қайт, base: true}, {lexeme: past, surface: ди}, {lexeme: past-1pl, surface: к}]}]
+      reverse: Кеча кеч қайтдик
+  translations:
+    en: |-
+      We came back late yesterday.
+      We returned late yesterday.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv07.14
+  node: uz.cv07.last-year
+  forms:
+    uz-Latn/standard:
+      text: Osh yedim, toʻydim.
+      tokens: [{surface: Osh, lexemes: [{lexeme: osh, base: true}, {lexeme: nom}]}, {surface: yedim, lexemes: [{lexeme: yemoq, surface: ye, base: true}, {lexeme: past, surface: di}, {lexeme: past-1sg, surface: m}]},
+        {surface: toʻydim, lexemes: [{lexeme: toymoq, surface: toʻy, base: true}, {lexeme: past, surface: di}, {lexeme: past-1sg, surface: m}]}]
+      reverse: Osh yedim toʻydim
+    uz-Cyrl/standard:
+      text: Ош едим, тўйдим.
+      tokens: [{surface: Ош, lexemes: [{lexeme: osh, base: true}, {lexeme: nom}]}, {surface: едим, lexemes: [{lexeme: yemoq, surface: е, base: true}, {lexeme: past, surface: ди}, {lexeme: past-1sg, surface: м}]},
+        {surface: тўйдим, lexemes: [{lexeme: toymoq, surface: тўй, base: true}, {lexeme: past, surface: ди}, {lexeme: past-1sg, surface: м}]}]
+      reverse: Ош едим тўйдим
+  translations:
+    en: |-
+      I ate plov, I'm full.
+      I ate plov and got full.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv07.15
+  node: uz.cv07.last-year
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Sizni koʻrmadim.
+      tokens: [{surface: Sizni, lexemes: [{lexeme: siz, surface: Siz, base: true}, {lexeme: acc, surface: ni}]}, {surface: koʻrmadim, lexemes: [{lexeme: kormoq, surface: koʻr, base: true}, {lexeme: neg,
+              surface: ma}, {lexeme: past, surface: di}, {lexeme: past-1sg, surface: m}]}]
+      reverse: Sizni koʻrmadim
+    uz-Cyrl/standard:
+      text: Сизни кўрмадим.
+      tokens: [{surface: Сизни, lexemes: [{lexeme: siz, surface: Сиз, base: true}, {lexeme: acc, surface: ни}]}, {surface: кўрмадим, lexemes: [{lexeme: kormoq, surface: кўр, base: true}, {lexeme: neg, surface: ма},
+            {lexeme: past, surface: ди}, {lexeme: past-1sg, surface: м}]}]
+      reverse: Сизни кўрмадим
+  translations:
+    en: I didn't see you.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+stories:
+- id: uz.story.cv07
+  node: uz.cv07.story
+  title:
+    en: The film
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+  characters:
+  - id: bobur
+    speaker: m
+    name:
+      uz-Latn/standard: Bobur
+      uz-Cyrl/standard: Бобур
+  - id: malika
+    speaker: f
+    name:
+      uz-Latn/standard: Malika
+      uz-Cyrl/standard: Малика
+  steps:
+  - line:
+      speaker: bobur
+      forms:
+        uz-Latn/standard:
+          text: Malika, kecha qayerda eding?
+          tokens: [{surface: Malika, lexemes: [{lexeme: malika, base: true}, {lexeme: nom}]}, {surface: kecha, lexeme: kecha}, {surface: qayerda, lexemes: [{lexeme: qayer, surface: qayer, base: true}, {
+                  lexeme: loc, surface: da}]}, {surface: eding, lexemes: [{lexeme: edi, surface: e, base: true}, {lexeme: past, surface: di}, {lexeme: past-2sg, surface: ng}]}]
+        uz-Cyrl/standard:
+          text: Малика, кеча қаерда эдинг?
+          tokens: [{surface: Малика, lexemes: [{lexeme: malika, base: true}, {lexeme: nom}]}, {surface: кеча, lexeme: kecha}, {surface: қаерда, lexemes: [{lexeme: qayer, surface: қаер, base: true}, {lexeme: loc,
+                  surface: да}]}, {surface: эдинг, lexemes: [{lexeme: edi, surface: э, base: true}, {lexeme: past, surface: ди}, {lexeme: past-2sg, surface: нг}]}]
+      translations:
+        en: Malika, where were you yesterday?
+  - line:
+      speaker: malika
+      forms:
+        uz-Latn/standard:
+          text: Doʻstlarim bilan kinoga bordik.
+          tokens: [{surface: Doʻstlarim, lexemes: [{lexeme: dost, surface: Doʻst, base: true}, {lexeme: pl, surface: lar}, {lexeme: poss-1sg, surface: im}, {lexeme: nom}]}, {surface: bilan, lexeme: bilan},
+            {surface: kinoga, lexemes: [{lexeme: kino, surface: kino, base: true}, {lexeme: dat, surface: ga}]}, {surface: bordik, lexemes: [{lexeme: bormoq, surface: bor, base: true}, {lexeme: past, surface: di},
+                {lexeme: past-1pl, surface: k}]}]
+        uz-Cyrl/standard:
+          text: Дўстларим билан кинога бордик.
+          tokens: [{surface: Дўстларим, lexemes: [{lexeme: dost, surface: Дўст, base: true}, {lexeme: pl, surface: лар}, {lexeme: poss-1sg, surface: им}, {lexeme: nom}]}, {surface: билан, lexeme: bilan},
+            {surface: кинога, lexemes: [{lexeme: kino, surface: кино, base: true}, {lexeme: dat, surface: га}]}, {surface: бордик, lexemes: [{lexeme: bormoq, surface: бор, base: true}, {lexeme: past, surface: ди},
+                {lexeme: past-1pl, surface: к}]}]
+      translations:
+        en: My friends and I went to the cinema.
+  - line:
+      speaker: bobur
+      forms:
+        uz-Latn/standard:
+          text: Kino yaxshi edimi?
+          tokens: [{surface: Kino, lexemes: [{lexeme: kino, base: true}, {lexeme: nom}]}, {surface: yaxshi, lexeme: yaxshi}, {surface: edimi, lexemes: [{lexeme: edi, surface: e, base: true}, {lexeme: past,
+                  surface: di}, {lexeme: p3}, {lexeme: q, surface: mi}]}]
+        uz-Cyrl/standard:
+          text: Кино яхши эдими?
+          tokens: [{surface: Кино, lexemes: [{lexeme: kino, base: true}, {lexeme: nom}]}, {surface: яхши, lexeme: yaxshi}, {surface: эдими, lexemes: [{lexeme: edi, surface: э, base: true}, {lexeme: past,
+                  surface: ди}, {lexeme: p3}, {lexeme: q, surface: ми}]}]
+      translations:
+        en: Was the film good?
+  - line:
+      speaker: malika
+      forms:
+        uz-Latn/standard:
+          text: Ha, ammo kino juda uzoq edi. Men charchadim.
+          tokens: [{surface: Ha, lexeme: ha}, {surface: ammo, lexeme: ammo}, {surface: kino, lexemes: [{lexeme: kino, base: true}, {lexeme: nom}]}, {surface: juda, lexeme: juda}, {surface: uzoq, lexeme: uzoq},
+            {surface: edi, lexemes: [{lexeme: edi, surface: e, base: true}, {lexeme: past, surface: di}, {lexeme: p3}]}, {surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: charchadim,
+              lexemes: [{lexeme: charchamoq, surface: charcha, base: true}, {lexeme: past, surface: di}, {lexeme: past-1sg, surface: m}]}]
+        uz-Cyrl/standard:
+          text: Ҳа, аммо кино жуда узоқ эди. Мен чарчадим.
+          tokens: [{surface: Ҳа, lexeme: ha}, {surface: аммо, lexeme: ammo}, {surface: кино, lexemes: [{lexeme: kino, base: true}, {lexeme: nom}]}, {surface: жуда, lexeme: juda}, {surface: узоқ, lexeme: uzoq},
+            {surface: эди, lexemes: [{lexeme: edi, surface: э, base: true}, {lexeme: past, surface: ди}, {lexeme: p3}]}, {surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: чарчадим,
+              lexemes: [{lexeme: charchamoq, surface: чарча, base: true}, {lexeme: past, surface: ди}, {lexeme: past-1sg, surface: м}]}]
+      translations:
+        en: Yes, but the film was very long. I got tired.
+  - choose:
+      prompt:
+        en: Where was Malika yesterday?
+      options:
+      - en: At the cinema
+      - en: At the park
+      - en: At the bazaar
+      answer: 0
+  - line:
+      speaker: bobur
+      forms:
+        uz-Latn/standard:
+          text: Men ham koʻrmoqchiman!
+          tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: ham, lexeme: ham}, {surface: koʻrmoqchiman, lexemes: [{lexeme: kormoq, surface: koʻr, base: true}, {lexeme: want,
+                  surface: moqchi}, {lexeme: cop-1sg, surface: man}]}]
+        uz-Cyrl/standard:
+          text: Мен ҳам кўрмоқчиман!
+          tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: ҳам, lexeme: ham}, {surface: кўрмоқчиман, lexemes: [{lexeme: kormoq, surface: кўр, base: true}, {lexeme: want,
+                  surface: моқчи}, {lexeme: cop-1sg, surface: ман}]}]
+      translations:
+        en: I want to see it too!
+  - line:
+      speaker: malika
+      forms:
+        uz-Latn/standard:
+          text: Ertaga boraylik.
+          tokens: [{surface: Ertaga, lexeme: ertaga}, {surface: boraylik, lexemes: [{lexeme: bormoq, surface: bor, base: true}, {lexeme: opt-1pl, surface: aylik}]}]
+        uz-Cyrl/standard:
+          text: Эртага борайлик.
+          tokens: [{surface: Эртага, lexeme: ertaga}, {surface: борайлик, lexemes: [{lexeme: bormoq, surface: бор, base: true}, {lexeme: opt-1pl, surface: айлик}]}]
+      translations:
+        en: Let's go tomorrow.
+  - choose:
+      prompt:
+        en: When will they go together?
+      options:
+      - en: Tomorrow
+      - en: Today
+      - en: Last year
+      answer: 0

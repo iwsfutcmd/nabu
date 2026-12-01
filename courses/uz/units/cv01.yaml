@@ -1,0 +1,453 @@
+# uz's closed-first track (ADR 0162), vocabulary phase, unit 1: the family, over the closed words the track has
+# taught. The main track's words (the lexicon is shared); new sentences and a story.
+# Written by the track's generator (reference library: nabu/notes/uz/closed); drafted by an LLM, every sentence REVIEW.
+id: cv01
+title:
+  en: My family
+cefr: A1
+phase: vocabulary
+nodes:
+- id: uz.cv01.parents
+  kind: lesson
+  introduces:
+  - lexeme:ona
+  - lexeme:ota
+  - lexeme:uy
+  - lexeme:oila
+- id: uz.cv01.brothers
+  kind: lesson
+  introduces:
+  - lexeme:aka
+  - lexeme:opa
+  - lexeme:uka
+  - lexeme:singil
+  - lexeme:chiroyli
+- id: uz.cv01.children
+  kind: lesson
+  introduces:
+  - lexeme:malika
+  - lexeme:maktab
+  - lexeme:bobur
+- id: uz.cv01.story
+  kind: story
+sentences:
+- id: s.cv01.1
+  node: uz.cv01.parents
+  forms:
+    uz-Latn/standard:
+      text: Bu onam.
+      tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: onam, lexemes: [{lexeme: ona, surface: ona, base: true}, {lexeme: poss-1sg, surface: m}, {lexeme: nom}]}]
+      reverse: Bu onam
+    uz-Cyrl/standard:
+      text: Бу онам.
+      tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: онам, lexemes: [{lexeme: ona, surface: она, base: true}, {lexeme: poss-1sg, surface: м}, {lexeme: nom}]}]
+      reverse: Бу онам
+  translations:
+    en: |-
+      This is my mother.
+      This is my mom.
+      This is my mum.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv01.2
+  node: uz.cv01.parents
+  forms:
+    uz-Latn/standard:
+      text: Otam uyda.
+      tokens: [{surface: Otam, lexemes: [{lexeme: ota, surface: Ota, base: true}, {lexeme: poss-1sg, surface: m}, {lexeme: nom}]}, {surface: uyda, lexemes: [{lexeme: uy, surface: uy, base: true}, {lexeme: loc,
+              surface: da}]}]
+      reverse: Otam uyda
+    uz-Cyrl/standard:
+      text: Отам уйда.
+      tokens: [{surface: Отам, lexemes: [{lexeme: ota, surface: Ота, base: true}, {lexeme: poss-1sg, surface: м}, {lexeme: nom}]}, {surface: уйда, lexemes: [{lexeme: uy, surface: уй, base: true}, {lexeme: loc,
+              surface: да}]}]
+      reverse: Отам уйда
+  translations:
+    en: |-
+      My father is at home.
+      My dad is at home.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv01.3
+  node: uz.cv01.parents
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Onangiz qayerda?
+      tokens: [{surface: Onangiz, lexemes: [{lexeme: ona, surface: Ona, base: true}, {lexeme: poss-2, surface: ngiz}, {lexeme: nom}]}, {surface: qayerda, lexemes: [{lexeme: qayer, surface: qayer, base: true},
+            {lexeme: loc, surface: da}]}]
+      reverse: Onangiz qayerda
+    uz-Cyrl/standard:
+      text: Онангиз қаерда?
+      tokens: [{surface: Онангиз, lexemes: [{lexeme: ona, surface: Она, base: true}, {lexeme: poss-2, surface: нгиз}, {lexeme: nom}]}, {surface: қаерда, lexemes: [{lexeme: qayer, surface: қаер, base: true},
+            {lexeme: loc, surface: да}]}]
+      reverse: Онангиз қаерда
+  translations:
+    en: |-
+      Where is your mother?
+      Where's your mom?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv01.4
+  node: uz.cv01.parents
+  forms:
+    uz-Latn/standard:
+      text: Oilam katta.
+      tokens: [{surface: Oilam, lexemes: [{lexeme: oila, surface: Oila, base: true}, {lexeme: poss-1sg, surface: m}, {lexeme: nom}]}, {surface: katta, lexeme: katta}]
+      reverse: Oilam katta
+    uz-Cyrl/standard:
+      text: Оилам катта.
+      tokens: [{surface: Оилам, lexemes: [{lexeme: oila, surface: Оила, base: true}, {lexeme: poss-1sg, surface: м}, {lexeme: nom}]}, {surface: катта, lexeme: katta}]
+      reverse: Оилам катта
+  translations:
+    en: |-
+      My family is big.
+      My family is large.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv01.5
+  node: uz.cv01.parents
+  forms:
+    uz-Latn/standard:
+      text: Otasi ham bunda.
+      tokens: [{surface: Otasi, lexemes: [{lexeme: ota, surface: Ota, base: true}, {lexeme: poss-3, surface: si}, {lexeme: nom}]}, {surface: ham, lexeme: ham}, {surface: bunda, lexemes: [{lexeme: bu, surface: bun,
+              base: true}, {lexeme: loc, surface: da}]}]
+      reverse: Otasi ham bunda
+    uz-Cyrl/standard:
+      text: Отаси ҳам бунда.
+      tokens: [{surface: Отаси, lexemes: [{lexeme: ota, surface: Ота, base: true}, {lexeme: poss-3, surface: си}, {lexeme: nom}]}, {surface: ҳам, lexeme: ham}, {surface: бунда, lexemes: [{lexeme: bu, surface: бун,
+              base: true}, {lexeme: loc, surface: да}]}]
+      reverse: Отаси ҳам бунда
+  translations:
+    en: |-
+      His father is here too.
+      Her father is also here.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv01.6
+  node: uz.cv01.brothers
+  forms:
+    uz-Latn/standard:
+      text: Akam bor.
+      tokens: [{surface: Akam, lexemes: [{lexeme: aka, surface: Aka, base: true}, {lexeme: poss-1sg, surface: m}, {lexeme: nom}]}, {surface: bor, lexeme: bor}]
+      reverse: Akam bor
+    uz-Cyrl/standard:
+      text: Акам бор.
+      tokens: [{surface: Акам, lexemes: [{lexeme: aka, surface: Ака, base: true}, {lexeme: poss-1sg, surface: м}, {lexeme: nom}]}, {surface: бор, lexeme: bor}]
+      reverse: Акам бор
+  translations:
+    en: |-
+      I have an older brother.
+      I've got an older brother.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv01.7
+  node: uz.cv01.brothers
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    uz-Latn/standard:
+      text: Opang bormi?
+      tokens: [{surface: Opang, lexemes: [{lexeme: opa, surface: Opa, base: true}, {lexeme: poss-2sg, surface: ng}, {lexeme: nom}]}, {surface: bormi, lexemes: [{lexeme: bor, surface: bor, base: true}, {
+              lexeme: q, surface: mi}]}]
+      reverse: Opang bormi
+    uz-Cyrl/standard:
+      text: Опанг борми?
+      tokens: [{surface: Опанг, lexemes: [{lexeme: opa, surface: Опа, base: true}, {lexeme: poss-2sg, surface: нг}, {lexeme: nom}]}, {surface: борми, lexemes: [{lexeme: bor, surface: бор, base: true}, {
+              lexeme: q, surface: ми}]}]
+      reverse: Опанг борми
+  translations:
+    en: |-
+      Do you have an older sister?
+      Have you got an older sister?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv01.8
+  node: uz.cv01.brothers
+  forms:
+    uz-Latn/standard:
+      text: Ukam kichik.
+      tokens: [{surface: Ukam, lexemes: [{lexeme: uka, surface: Uka, base: true}, {lexeme: poss-1sg, surface: m}, {lexeme: nom}]}, {surface: kichik, lexeme: kichik}]
+      reverse: Ukam kichik
+    uz-Cyrl/standard:
+      text: Укам кичик.
+      tokens: [{surface: Укам, lexemes: [{lexeme: uka, surface: Ука, base: true}, {lexeme: poss-1sg, surface: м}, {lexeme: nom}]}, {surface: кичик, lexeme: kichik}]
+      reverse: Укам кичик
+  translations:
+    en: |-
+      My younger brother is little.
+      My little brother is small.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv01.9
+  node: uz.cv01.brothers
+  forms:
+    uz-Latn/standard:
+      text: Singlisi chiroyli.
+      tokens: [{surface: Singlisi, lexemes: [{lexeme: singil, surface: Singli, base: true}, {lexeme: poss-3, surface: si}, {lexeme: nom}]}, {surface: chiroyli, lexeme: chiroyli}]
+      reverse: Singlisi chiroyli
+    uz-Cyrl/standard:
+      text: Синглиси чиройли.
+      tokens: [{surface: Синглиси, lexemes: [{lexeme: singil, surface: Сингли, base: true}, {lexeme: poss-3, surface: си}, {lexeme: nom}]}, {surface: чиройли, lexeme: chiroyli}]
+      reverse: Синглиси чиройли
+  translations:
+    en: |-
+      His younger sister is pretty.
+      Her little sister is beautiful.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv01.10
+  node: uz.cv01.brothers
+  forms:
+    uz-Latn/standard:
+      text: Mening akam yoʻq, opam bor.
+      tokens: [{surface: Mening, lexemes: [{lexeme: men, surface: Men, base: true}, {lexeme: gen, surface: ing}]}, {surface: akam, lexemes: [{lexeme: aka, surface: aka, base: true}, {lexeme: poss-1sg, surface: m},
+            {lexeme: nom}]}, {surface: yoʻq, lexeme: yoq}, {surface: opam, lexemes: [{lexeme: opa, surface: opa, base: true}, {lexeme: poss-1sg, surface: m}, {lexeme: nom}]}, {surface: bor, lexeme: bor}]
+      reverse: Mening akam yoʻq opam bor
+    uz-Cyrl/standard:
+      text: Менинг акам йўқ, опам бор.
+      tokens: [{surface: Менинг, lexemes: [{lexeme: men, surface: Мен, base: true}, {lexeme: gen, surface: инг}]}, {surface: акам, lexemes: [{lexeme: aka, surface: ака, base: true}, {lexeme: poss-1sg, surface: м},
+            {lexeme: nom}]}, {surface: йўқ, lexeme: yoq}, {surface: опам, lexemes: [{lexeme: opa, surface: опа, base: true}, {lexeme: poss-1sg, surface: м}, {lexeme: nom}]}, {surface: бор, lexeme: bor}]
+      reverse: Менинг акам йўқ опам бор
+  translations:
+    en: |-
+      I don't have an older brother, I have an older sister.
+      I have no older brother, but I have an older sister.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv01.11
+  node: uz.cv01.children
+  forms:
+    uz-Latn/standard:
+      text: Malikaning ikkita bolasi bor.
+      tokens: [{surface: Malikaning, lexemes: [{lexeme: malika, surface: Malika, base: true}, {lexeme: gen, surface: ning}]}, {surface: ikkita, lexemes: [{lexeme: ikki, surface: ikki, base: true}, {lexeme: count,
+              surface: ta}]}, {surface: bolasi, lexemes: [{lexeme: bola, surface: bola, base: true}, {lexeme: poss-3, surface: si}, {lexeme: nom}]}, {surface: bor, lexeme: bor}]
+      reverse: Malikaning ikkita bolasi bor
+    uz-Cyrl/standard:
+      text: Маликанинг иккита боласи бор.
+      tokens: [{surface: Маликанинг, lexemes: [{lexeme: malika, surface: Малика, base: true}, {lexeme: gen, surface: нинг}]}, {surface: иккита, lexemes: [{lexeme: ikki, surface: икки, base: true}, {lexeme: count,
+              surface: та}]}, {surface: боласи, lexemes: [{lexeme: bola, surface: бола, base: true}, {lexeme: poss-3, surface: си}, {lexeme: nom}]}, {surface: бор, lexeme: bor}]
+      reverse: Маликанинг иккита боласи бор
+  translations:
+    en: |-
+      Malika has two children.
+      Malika has two kids.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv01.12
+  node: uz.cv01.children
+  forms:
+    uz-Latn/standard:
+      text: Bolalar qayerda?
+      tokens: [{surface: Bolalar, lexemes: [{lexeme: bola, surface: Bola, base: true}, {lexeme: pl, surface: lar}, {lexeme: nom}]}, {surface: qayerda, lexemes: [{lexeme: qayer, surface: qayer, base: true},
+            {lexeme: loc, surface: da}]}]
+      reverse: Bolalar qayerda
+    uz-Cyrl/standard:
+      text: Болалар қаерда?
+      tokens: [{surface: Болалар, lexemes: [{lexeme: bola, surface: Бола, base: true}, {lexeme: pl, surface: лар}, {lexeme: nom}]}, {surface: қаерда, lexemes: [{lexeme: qayer, surface: қаер, base: true},
+            {lexeme: loc, surface: да}]}]
+      reverse: Болалар қаерда
+  translations:
+    en: |-
+      Where are the children?
+      Where are the kids?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv01.13
+  node: uz.cv01.children
+  forms:
+    uz-Latn/standard:
+      text: Bolalarimiz maktabda.
+      tokens: [{surface: Bolalarimiz, lexemes: [{lexeme: bola, surface: Bola, base: true}, {lexeme: pl, surface: lar}, {lexeme: poss-1pl, surface: imiz}, {lexeme: nom}]}, {surface: maktabda, lexemes: [
+            {lexeme: maktab, surface: maktab, base: true}, {lexeme: loc, surface: da}]}]
+      reverse: Bolalarimiz maktabda
+    uz-Cyrl/standard:
+      text: Болаларимиз мактабда.
+      tokens: [{surface: Болаларимиз, lexemes: [{lexeme: bola, surface: Бола, base: true}, {lexeme: pl, surface: лар}, {lexeme: poss-1pl, surface: имиз}, {lexeme: nom}]}, {surface: мактабда, lexemes: [
+            {lexeme: maktab, surface: мактаб, base: true}, {lexeme: loc, surface: да}]}]
+      reverse: Болаларимиз мактабда
+  translations:
+    en: |-
+      Our children are at school.
+      Our kids are at school.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv01.14
+  node: uz.cv01.children
+  forms:
+    uz-Latn/standard:
+      text: Bobur kichik bola.
+      tokens: [{surface: Bobur, lexemes: [{lexeme: bobur, base: true}, {lexeme: nom}]}, {surface: kichik, lexeme: kichik}, {surface: bola, lexemes: [{lexeme: bola, base: true}, {lexeme: nom}]}]
+      reverse: Bobur kichik bola
+    uz-Cyrl/standard:
+      text: Бобур кичик бола.
+      tokens: [{surface: Бобур, lexemes: [{lexeme: bobur, base: true}, {lexeme: nom}]}, {surface: кичик, lexeme: kichik}, {surface: бола, lexemes: [{lexeme: bola, base: true}, {lexeme: nom}]}]
+      reverse: Бобур кичик бола
+  translations:
+    en: |-
+      Bobur is a little child.
+      Bobur is a small boy.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv01.15
+  node: uz.cv01.children
+  forms:
+    uz-Latn/standard:
+      text: Bolalar xursand.
+      tokens: [{surface: Bolalar, lexemes: [{lexeme: bola, surface: Bola, base: true}, {lexeme: pl, surface: lar}, {lexeme: nom}]}, {surface: xursand, lexeme: xursand}]
+      reverse: Bolalar xursand
+    uz-Cyrl/standard:
+      text: Болалар хурсанд.
+      tokens: [{surface: Болалар, lexemes: [{lexeme: bola, surface: Бола, base: true}, {lexeme: pl, surface: лар}, {lexeme: nom}]}, {surface: хурсанд, lexeme: xursand}]
+      reverse: Болалар хурсанд
+  translations:
+    en: |-
+      The children are happy.
+      The kids are glad.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+stories:
+- id: uz.story.cv01
+  node: uz.cv01.story
+  title:
+    en: Whose photo?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+  characters:
+  - id: malika
+    speaker: f
+    name:
+      uz-Latn/standard: Malika
+      uz-Cyrl/standard: Малика
+  - id: bobur
+    speaker: m
+    name:
+      uz-Latn/standard: Bobur
+      uz-Cyrl/standard: Бобур
+  steps:
+  - line:
+      speaker: bobur
+      forms:
+        uz-Latn/standard:
+          text: Malika, bu kim?
+          tokens: [{surface: Malika, lexemes: [{lexeme: malika, base: true}, {lexeme: nom}]}, {surface: bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: kim, lexemes: [{lexeme: kim, base: true},
+                {lexeme: nom}]}]
+        uz-Cyrl/standard:
+          text: Малика, бу ким?
+          tokens: [{surface: Малика, lexemes: [{lexeme: malika, base: true}, {lexeme: nom}]}, {surface: бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: ким, lexemes: [{lexeme: kim, base: true},
+                {lexeme: nom}]}]
+      translations:
+        en: Malika, who is this?
+  - line:
+      speaker: malika
+      forms:
+        uz-Latn/standard:
+          text: Bu onam, bu otam.
+          tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: onam, lexemes: [{lexeme: ona, surface: ona, base: true}, {lexeme: poss-1sg, surface: m}, {lexeme: nom}]},
+            {surface: bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: otam, lexemes: [{lexeme: ota, surface: ota, base: true}, {lexeme: poss-1sg, surface: m}, {lexeme: nom}]}]
+        uz-Cyrl/standard:
+          text: Бу онам, бу отам.
+          tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: онам, lexemes: [{lexeme: ona, surface: она, base: true}, {lexeme: poss-1sg, surface: м}, {lexeme: nom}]},
+            {surface: бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: отам, lexemes: [{lexeme: ota, surface: ота, base: true}, {lexeme: poss-1sg, surface: м}, {lexeme: nom}]}]
+      translations:
+        en: This is my mother, this is my father.
+  - line:
+      speaker: bobur
+      forms:
+        uz-Latn/standard:
+          text: Bu bolalar kim?
+          tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: bolalar, lexemes: [{lexeme: bola, surface: bola, base: true}, {lexeme: pl, surface: lar}, {lexeme: nom}]},
+            {surface: kim, lexemes: [{lexeme: kim, base: true}, {lexeme: nom}]}]
+        uz-Cyrl/standard:
+          text: Бу болалар ким?
+          tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: болалар, lexemes: [{lexeme: bola, surface: бола, base: true}, {lexeme: pl, surface: лар}, {lexeme: nom}]},
+            {surface: ким, lexemes: [{lexeme: kim, base: true}, {lexeme: nom}]}]
+      translations:
+        en: Who are these children?
+  - line:
+      speaker: malika
+      forms:
+        uz-Latn/standard:
+          text: Bu ukam. Singlim ham bor.
+          tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: ukam, lexemes: [{lexeme: uka, surface: uka, base: true}, {lexeme: poss-1sg, surface: m}, {lexeme: nom}]},
+            {surface: Singlim, lexemes: [{lexeme: singil, surface: Singl, base: true}, {lexeme: poss-1sg, surface: im}, {lexeme: nom}]}, {surface: ham, lexeme: ham}, {surface: bor, lexeme: bor}]
+        uz-Cyrl/standard:
+          text: Бу укам. Синглим ҳам бор.
+          tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: укам, lexemes: [{lexeme: uka, surface: ука, base: true}, {lexeme: poss-1sg, surface: м}, {lexeme: nom}]},
+            {surface: Синглим, lexemes: [{lexeme: singil, surface: Сингл, base: true}, {lexeme: poss-1sg, surface: им}, {lexeme: nom}]}, {surface: ҳам, lexeme: ham}, {surface: бор, lexeme: bor}]
+      translations:
+        en: This is my younger brother. I have a younger sister too.
+  - choose:
+      prompt:
+        en: Who is in Malika's photo?
+      options:
+      - en: Her family
+      - en: Her teachers
+      - en: Bobur's family
+      answer: 0
+  - line:
+      speaker: bobur
+      forms:
+        uz-Latn/standard:
+          text: Oilang katta!
+          tokens: [{surface: Oilang, lexemes: [{lexeme: oila, surface: Oila, base: true}, {lexeme: poss-2sg, surface: ng}, {lexeme: nom}]}, {surface: katta, lexeme: katta}]
+        uz-Cyrl/standard:
+          text: Оиланг катта!
+          tokens: [{surface: Оиланг, lexemes: [{lexeme: oila, surface: Оила, base: true}, {lexeme: poss-2sg, surface: нг}, {lexeme: nom}]}, {surface: катта, lexeme: katta}]
+      translations:
+        en: Your family is big!
+  - line:
+      speaker: malika
+      forms:
+        uz-Latn/standard:
+          text: Ha, katta. Sening akang bormi?
+          tokens: [{surface: Ha, lexeme: ha}, {surface: katta, lexeme: katta}, {surface: Sening, lexemes: [{lexeme: sen, surface: Sen, base: true}, {lexeme: gen, surface: ing}]}, {surface: akang, lexemes: [
+                {lexeme: aka, surface: aka, base: true}, {lexeme: poss-2sg, surface: ng}, {lexeme: nom}]}, {surface: bormi, lexemes: [{lexeme: bor, surface: bor, base: true}, {lexeme: q, surface: mi}]}]
+        uz-Cyrl/standard:
+          text: Ҳа, катта. Сенинг аканг борми?
+          tokens: [{surface: Ҳа, lexeme: ha}, {surface: катта, lexeme: katta}, {surface: Сенинг, lexemes: [{lexeme: sen, surface: Сен, base: true}, {lexeme: gen, surface: инг}]}, {surface: аканг, lexemes: [
+                {lexeme: aka, surface: ака, base: true}, {lexeme: poss-2sg, surface: нг}, {lexeme: nom}]}, {surface: борми, lexemes: [{lexeme: bor, surface: бор, base: true}, {lexeme: q, surface: ми}]}]
+      translations:
+        en: Yes, it's big. Do you have an older brother?
+  - line:
+      speaker: bobur
+      forms:
+        uz-Latn/standard:
+          text: Yoʻq, mening opam bor.
+          tokens: [{surface: Yoʻq, lexeme: yoq}, {surface: mening, lexemes: [{lexeme: men, surface: men, base: true}, {lexeme: gen, surface: ing}]}, {surface: opam, lexemes: [{lexeme: opa, surface: opa,
+                  base: true}, {lexeme: poss-1sg, surface: m}, {lexeme: nom}]}, {surface: bor, lexeme: bor}]
+        uz-Cyrl/standard:
+          text: Йўқ, менинг опам бор.
+          tokens: [{surface: Йўқ, lexeme: yoq}, {surface: менинг, lexemes: [{lexeme: men, surface: мен, base: true}, {lexeme: gen, surface: инг}]}, {surface: опам, lexemes: [{lexeme: opa, surface: опа,
+                  base: true}, {lexeme: poss-1sg, surface: м}, {lexeme: nom}]}, {surface: бор, lexeme: bor}]
+      translations:
+        en: No, I have an older sister.
+  - choose:
+      prompt:
+        en: Who does Bobur have?
+      options:
+      - en: An older sister
+      - en: An older brother
+      - en: Two children
+      answer: 0

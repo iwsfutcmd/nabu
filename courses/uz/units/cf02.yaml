@@ -1,0 +1,512 @@
+# uz's closed-first track (ADR 0162), unit 2: bu, shu, u, oʻsha (this, that), mana and ana (here is, there is); kim, nima
+# (who, what); bor and yoʻq (there is, there isn't); the locative -da (in, at) and bunda, unda; qayer, qani (where);
+# -chi (and …?), ham (too), qanday (how) (Hancock-Parmer pp. 14, 30, 42, 60, 62; Sjoberg pp. 58, 61, 63, 91-92).
+# Written by the track's generator (reference library: nabu/notes/uz/closed); drafted by an LLM, every sentence REVIEW.
+id: cf02
+title:
+  en: This, that, there is
+cefr: A1
+nodes:
+- id: uz.cf02.this-that
+  kind: lesson
+  introduces:
+  - lexeme:qalam
+  - lexeme:bu
+  - lexeme:quti
+  - lexeme:shu
+  - lexeme:osha
+- id: uz.cf02.what-who
+  kind: lesson
+  introduces:
+  - lexeme:nima
+  - lexeme:kim
+  - lexeme:mana
+  - lexeme:ana
+- id: uz.cf02.there-is
+  kind: lesson
+  introduces:
+  - lexeme:bor
+  - lexeme:loc
+  - lexeme:eshik
+- id: uz.cf02.where
+  kind: lesson
+  introduces:
+  - lexeme:qani
+  - lexeme:qayer
+- id: uz.cf02.and-you
+  kind: lesson
+  introduces:
+  - lexeme:chi
+  - lexeme:ham
+  - lexeme:qanday
+sentences:
+- id: s.cf02.1
+  node: uz.cf02.this-that
+  forms:
+    uz-Latn/standard:
+      text: Qalam.
+      tokens: [{surface: Qalam, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}]}]
+      reverse: Qalam
+    uz-Cyrl/standard:
+      text: Қалам.
+      tokens: [{surface: Қалам, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}]}]
+      reverse: Қалам
+  translations:
+    en: |-
+      A pen.
+      Pen.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf02.2
+  node: uz.cf02.this-that
+  forms:
+    uz-Latn/standard:
+      text: Bu qalam.
+      tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: qalam, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}]}]
+      reverse: Bu qalam
+    uz-Cyrl/standard:
+      text: Бу қалам.
+      tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: қалам, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}]}]
+      reverse: Бу қалам
+  translations:
+    en: |-
+      This is a pen.
+      This pen.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf02.3
+  node: uz.cf02.this-that
+  forms:
+    uz-Latn/standard:
+      text: Quti.
+      tokens: [{surface: Quti, lexemes: [{lexeme: quti, base: true}, {lexeme: nom}]}]
+      reverse: Quti
+    uz-Cyrl/standard:
+      text: Қути.
+      tokens: [{surface: Қути, lexemes: [{lexeme: quti, base: true}, {lexeme: nom}]}]
+      reverse: Қути
+  translations:
+    en: |-
+      A box.
+      Box.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf02.4
+  node: uz.cf02.this-that
+  forms:
+    uz-Latn/standard:
+      text: Shu quti.
+      tokens: [{surface: Shu, lexemes: [{lexeme: shu, base: true}, {lexeme: nom}]}, {surface: quti, lexemes: [{lexeme: quti, base: true}, {lexeme: nom}]}]
+      reverse: Shu quti
+    uz-Cyrl/standard:
+      text: Шу қути.
+      tokens: [{surface: Шу, lexemes: [{lexeme: shu, base: true}, {lexeme: nom}]}, {surface: қути, lexemes: [{lexeme: quti, base: true}, {lexeme: nom}]}]
+      reverse: Шу қути
+  translations:
+    en: |-
+      That is a box.
+      This is the box.
+      That box.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf02.5
+  node: uz.cf02.this-that
+  forms:
+    uz-Latn/standard:
+      text: Oʻsha qalam band emas.
+      tokens: [{surface: Oʻsha, lexemes: [{lexeme: osha, base: true}, {lexeme: nom}]}, {surface: qalam, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}]}, {surface: band, lexeme: band}, {surface: emas,
+          lexeme: emas}]
+      reverse: Oʻsha qalam band emas
+    uz-Cyrl/standard:
+      text: Ўша қалам банд эмас.
+      tokens: [{surface: Ўша, lexemes: [{lexeme: osha, base: true}, {lexeme: nom}]}, {surface: қалам, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}]}, {surface: банд, lexeme: band}, {surface: эмас,
+          lexeme: emas}]
+      reverse: Ўша қалам банд эмас
+  translations:
+    en: That pen is not busy.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf02.6
+  node: uz.cf02.what-who
+  forms:
+    uz-Latn/standard:
+      text: Bu nima?
+      tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: nima, lexemes: [{lexeme: nima, base: true}, {lexeme: nom}]}]
+      reverse: Bu nima
+    uz-Cyrl/standard:
+      text: Бу нима?
+      tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: нима, lexemes: [{lexeme: nima, base: true}, {lexeme: nom}]}]
+      reverse: Бу нима
+  translations:
+    en: |-
+      What is this?
+      What's this?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf02.7
+  node: uz.cf02.what-who
+  forms:
+    uz-Latn/standard:
+      text: U kim?
+      tokens: [{surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: kim, lexemes: [{lexeme: kim, base: true}, {lexeme: nom}]}]
+      reverse: U kim
+    uz-Cyrl/standard:
+      text: У ким?
+      tokens: [{surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: ким, lexemes: [{lexeme: kim, base: true}, {lexeme: nom}]}]
+      reverse: У ким
+  translations:
+    en: |-
+      Who is he?
+      Who is she?
+      Who is that?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf02.8
+  node: uz.cf02.what-who
+  forms:
+    uz-Latn/standard:
+      text: Mana qalam.
+      tokens: [{surface: Mana, lexeme: mana}, {surface: qalam, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}]}]
+      reverse: Mana qalam
+    uz-Cyrl/standard:
+      text: Мана қалам.
+      tokens: [{surface: Мана, lexeme: mana}, {surface: қалам, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}]}]
+      reverse: Мана қалам
+  translations:
+    en: |-
+      Here is a pen.
+      Here's the pen.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf02.9
+  node: uz.cf02.what-who
+  forms:
+    uz-Latn/standard:
+      text: Ana quti.
+      tokens: [{surface: Ana, lexemes: [{lexeme: ana, base: true}, {lexeme: nom}]}, {surface: quti, lexemes: [{lexeme: quti, base: true}, {lexeme: nom}]}]
+      reverse: Ana quti
+    uz-Cyrl/standard:
+      text: Ана қути.
+      tokens: [{surface: Ана, lexemes: [{lexeme: ana, base: true}, {lexeme: nom}]}, {surface: қути, lexemes: [{lexeme: quti, base: true}, {lexeme: nom}]}]
+      reverse: Ана қути
+  translations:
+    en: |-
+      There is the box.
+      There's a box.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf02.10
+  node: uz.cf02.what-who
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Siz kimsiz?
+      tokens: [{surface: Siz, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: kimsiz, lexemes: [{lexeme: kim, surface: kim, base: true}, {lexeme: nom}, {lexeme: cop-2, surface: siz}]}]
+      reverse: Siz kimsiz
+    uz-Cyrl/standard:
+      text: Сиз кимсиз?
+      tokens: [{surface: Сиз, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: кимсиз, lexemes: [{lexeme: kim, surface: ким, base: true}, {lexeme: nom}, {lexeme: cop-2, surface: сиз}]}]
+      reverse: Сиз кимсиз
+  translations:
+    en: Who are you?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf02.11
+  node: uz.cf02.there-is
+  forms:
+    uz-Latn/standard:
+      text: Qalam bor.
+      tokens: [{surface: Qalam, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}]}, {surface: bor, lexeme: bor}]
+      reverse: Qalam bor
+    uz-Cyrl/standard:
+      text: Қалам бор.
+      tokens: [{surface: Қалам, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}]}, {surface: бор, lexeme: bor}]
+      reverse: Қалам бор
+  translations:
+    en: |-
+      There is a pen.
+      There's a pen.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf02.12
+  node: uz.cf02.there-is
+  forms:
+    uz-Latn/standard:
+      text: Quti yoʻq.
+      tokens: [{surface: Quti, lexemes: [{lexeme: quti, base: true}, {lexeme: nom}]}, {surface: yoʻq, lexeme: yoq}]
+      reverse: Quti yoʻq
+    uz-Cyrl/standard:
+      text: Қути йўқ.
+      tokens: [{surface: Қути, lexemes: [{lexeme: quti, base: true}, {lexeme: nom}]}, {surface: йўқ, lexeme: yoq}]
+      reverse: Қути йўқ
+  translations:
+    en: |-
+      There is no box.
+      There's no box.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf02.13
+  node: uz.cf02.there-is
+  forms:
+    uz-Latn/standard:
+      text: Bunda qalam bor.
+      tokens: [{surface: Bunda, lexemes: [{lexeme: bu, surface: Bun, base: true}, {lexeme: loc, surface: da}]}, {surface: qalam, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}]}, {surface: bor, lexeme: bor}]
+      reverse: Bunda qalam bor
+    uz-Cyrl/standard:
+      text: Бунда қалам бор.
+      tokens: [{surface: Бунда, lexemes: [{lexeme: bu, surface: Бун, base: true}, {lexeme: loc, surface: да}]}, {surface: қалам, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}]}, {surface: бор, lexeme: bor}]
+      reverse: Бунда қалам бор
+  translations:
+    en: |-
+      There is a pen here.
+      Here there is a pen.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf02.14
+  node: uz.cf02.there-is
+  forms:
+    uz-Latn/standard:
+      text: Unda quti yoʻq.
+      tokens: [{surface: Unda, lexemes: [{lexeme: u, surface: Un, base: true}, {lexeme: loc, surface: da}]}, {surface: quti, lexemes: [{lexeme: quti, base: true}, {lexeme: nom}]}, {surface: yoʻq, lexeme: yoq}]
+      reverse: Unda quti yoʻq
+    uz-Cyrl/standard:
+      text: Унда қути йўқ.
+      tokens: [{surface: Унда, lexemes: [{lexeme: u, surface: Ун, base: true}, {lexeme: loc, surface: да}]}, {surface: қути, lexemes: [{lexeme: quti, base: true}, {lexeme: nom}]}, {surface: йўқ, lexeme: yoq}]
+      reverse: Унда қути йўқ
+  translations:
+    en: |-
+      There is no box there.
+      There's no box there.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf02.15
+  node: uz.cf02.there-is
+  forms:
+    uz-Latn/standard:
+      text: Eshik.
+      tokens: [{surface: Eshik, lexemes: [{lexeme: eshik, base: true}, {lexeme: nom}]}]
+      reverse: Eshik
+    uz-Cyrl/standard:
+      text: Эшик.
+      tokens: [{surface: Эшик, lexemes: [{lexeme: eshik, base: true}, {lexeme: nom}]}]
+      reverse: Эшик
+  translations:
+    en: |-
+      A door.
+      Door.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf02.16
+  node: uz.cf02.where
+  forms:
+    uz-Latn/standard:
+      text: Qalam qani?
+      tokens: [{surface: Qalam, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}]}, {surface: qani, lexeme: qani}]
+      reverse: Qalam qani
+    uz-Cyrl/standard:
+      text: Қалам қани?
+      tokens: [{surface: Қалам, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}]}, {surface: қани, lexeme: qani}]
+      reverse: Қалам қани
+  translations:
+    en: |-
+      Where is the pen?
+      Where's the pen?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf02.17
+  node: uz.cf02.where
+  forms:
+    uz-Latn/standard:
+      text: Qalam qayerda?
+      tokens: [{surface: Qalam, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}]}, {surface: qayerda, lexemes: [{lexeme: qayer, surface: qayer, base: true}, {lexeme: loc, surface: da}]}]
+      reverse: Qalam qayerda
+    uz-Cyrl/standard:
+      text: Қалам қаерда?
+      tokens: [{surface: Қалам, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}]}, {surface: қаерда, lexemes: [{lexeme: qayer, surface: қаер, base: true}, {lexeme: loc, surface: да}]}]
+      reverse: Қалам қаерда
+  translations:
+    en: |-
+      Where is the pen?
+      Where's the pen?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf02.18
+  node: uz.cf02.where
+  forms:
+    uz-Latn/standard:
+      text: Quti eshikda.
+      tokens: [{surface: Quti, lexemes: [{lexeme: quti, base: true}, {lexeme: nom}]}, {surface: eshikda, lexemes: [{lexeme: eshik, surface: eshik, base: true}, {lexeme: loc, surface: da}]}]
+      reverse: Quti eshikda
+    uz-Cyrl/standard:
+      text: Қути эшикда.
+      tokens: [{surface: Қути, lexemes: [{lexeme: quti, base: true}, {lexeme: nom}]}, {surface: эшикда, lexemes: [{lexeme: eshik, surface: эшик, base: true}, {lexeme: loc, surface: да}]}]
+      reverse: Қути эшикда
+  translations:
+    en: |-
+      The box is at the door.
+      The box is by the door.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf02.19
+  node: uz.cf02.where
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Siz qayerdasiz?
+      tokens: [{surface: Siz, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: qayerdasiz, lexemes: [{lexeme: qayer, surface: qayer, base: true}, {lexeme: loc, surface: da}, {lexeme: cop-2,
+              surface: siz}]}]
+      reverse: Siz qayerdasiz
+    uz-Cyrl/standard:
+      text: Сиз қаердасиз?
+      tokens: [{surface: Сиз, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: қаердасиз, lexemes: [{lexeme: qayer, surface: қаер, base: true}, {lexeme: loc, surface: да}, {lexeme: cop-2,
+              surface: сиз}]}]
+      reverse: Сиз қаердасиз
+  translations:
+    en: Where are you?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf02.20
+  node: uz.cf02.where
+  forms:
+    uz-Latn/standard:
+      text: Men bundaman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: bundaman, lexemes: [{lexeme: bu, surface: bun, base: true}, {lexeme: loc, surface: da}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: Men bundaman
+    uz-Cyrl/standard:
+      text: Мен бундаман.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: бундаман, lexemes: [{lexeme: bu, surface: бун, base: true}, {lexeme: loc, surface: да}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: Мен бундаман
+  translations:
+    en: |-
+      I am here.
+      I'm here.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf02.21
+  node: uz.cf02.and-you
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Men bandman. Sizchi?
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: bandman, lexemes: [{lexeme: band, surface: band, base: true}, {lexeme: cop-1sg, surface: man}]}, {surface: Sizchi,
+          lexemes: [{lexeme: siz, surface: Siz, base: true}, {lexeme: nom}, {lexeme: chi, surface: chi}]}]
+      reverse: Men bandman Sizchi
+    uz-Cyrl/standard:
+      text: Мен бандман. Сизчи?
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: бандман, lexemes: [{lexeme: band, surface: банд, base: true}, {lexeme: cop-1sg, surface: ман}]}, {surface: Сизчи,
+          lexemes: [{lexeme: siz, surface: Сиз, base: true}, {lexeme: nom}, {lexeme: chi, surface: чи}]}]
+      reverse: Мен бандман Сизчи
+  translations:
+    en: |-
+      I am busy. And you?
+      I'm busy. What about you?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf02.22
+  node: uz.cf02.and-you
+  forms:
+    uz-Latn/standard:
+      text: Men ham bandman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: ham, lexeme: ham}, {surface: bandman, lexemes: [{lexeme: band, surface: band, base: true}, {lexeme: cop-1sg,
+              surface: man}]}]
+      reverse: Men ham bandman
+    uz-Cyrl/standard:
+      text: Мен ҳам бандман.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: ҳам, lexeme: ham}, {surface: бандман, lexemes: [{lexeme: band, surface: банд, base: true}, {lexeme: cop-1sg,
+              surface: ман}]}]
+      reverse: Мен ҳам бандман
+  translations:
+    en: |-
+      I am busy too.
+      I'm busy too.
+      I'm also busy.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf02.23
+  node: uz.cf02.and-you
+  forms:
+    uz-Latn/standard:
+      text: Qanday?
+      tokens: [{surface: Qanday, lexeme: qanday}]
+      reverse: Qanday
+    uz-Cyrl/standard:
+      text: Қандай?
+      tokens: [{surface: Қандай, lexeme: qanday}]
+      reverse: Қандай
+  translations:
+    en: |-
+      How?
+      What kind?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf02.24
+  node: uz.cf02.and-you
+  forms:
+    uz-Latn/standard:
+      text: U qanday?
+      tokens: [{surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: qanday, lexeme: qanday}]
+      reverse: U qanday
+    uz-Cyrl/standard:
+      text: У қандай?
+      tokens: [{surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: қандай, lexeme: qanday}]
+      reverse: У қандай
+  translations:
+    en: |-
+      How is he?
+      How is she?
+      What is it like?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf02.25
+  node: uz.cf02.and-you
+  forms:
+    uz-Latn/standard:
+      text: Qalam ham bor, quti ham bor.
+      tokens: [{surface: Qalam, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}]}, {surface: ham, lexeme: ham}, {surface: bor, lexeme: bor}, {surface: quti, lexemes: [{lexeme: quti, base: true}, {
+              lexeme: nom}]}, {surface: ham, lexeme: ham}, {surface: bor, lexeme: bor}]
+      reverse: Qalam ham bor quti ham bor
+    uz-Cyrl/standard:
+      text: Қалам ҳам бор, қути ҳам бор.
+      tokens: [{surface: Қалам, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}]}, {surface: ҳам, lexeme: ham}, {surface: бор, lexeme: bor}, {surface: қути, lexemes: [{lexeme: quti, base: true}, {
+              lexeme: nom}]}, {surface: ҳам, lexeme: ham}, {surface: бор, lexeme: bor}]
+      reverse: Қалам ҳам бор қути ҳам бор
+  translations:
+    en: |-
+      There is a pen and there is a box too.
+      There's a pen and also a box.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft

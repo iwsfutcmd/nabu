@@ -2499,13 +2499,36 @@ def _glossary(
         # write with several lexemes (ADR 0061): bormoq, not boraman (bor+a+man). A lexeme the
         # script does not write (an empty surface: chg's ezafe, ADR 0136) adds no letters, so a
         # token of one written lexeme and unwritten ones is spelled as that lexeme (ḥażrat-i حضرت).
+        # A verb cited in a cell its own lexemes bring (uz's infinitive: oʻqi- + -moq) writes its
+        # lemma as a token of several lexemes: the citation is a named merge (ADR 0158), so a
+        # token whose other lexemes bring exactly its base's citation cell is the lemma itself.
+        citations = lang.declared.citation or {}
+
+        def cited(parts: list[dict[str, Any]]) -> bool:
+            base = next((p for p in parts if p.get("base")), None)
+            entry = lang.get(str(base["lexeme"])) if base is not None else None
+            if entry is None or entry.pos is None:
+                return False
+            cell = entry.citation or citations.get(entry.pos)
+            if not cell:
+                return False
+            brought: dict[str, str] = {}
+            for p in parts:
+                if p is base:
+                    continue
+                other = lang.get(str(p["lexeme"]))
+                if other is None or other.realises is None:
+                    return False
+                brought |= {k: str(v) for k, v in other.realises.items()}
+            return brought == {k: str(v) for k, v in cell.items()}
+
         analysed: dict[str, list[list[dict[str, Any]]]] = {}
         for _name, tokens, _loc in texts:
             for t in tokens:
                 written = {
                     str(part["lexeme"]) for part in tk.lexemes_of(t) if part.get("surface") != ""
                 }
-                if len(written) > 1:
+                if len(written) > 1 and not cited(tk.lexemes_of(t)):
                     key = unicodedata.normalize("NFC", t["surface"])
                     analysed.setdefault(key, []).append(tk.lexemes_of(t))
         for ident, surface, _u, loc in entries:

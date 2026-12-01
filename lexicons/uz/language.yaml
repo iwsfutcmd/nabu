@@ -26,6 +26,14 @@ citation:
 # What a word requires before it is whole (ADR 0158; docs/rules/uz.md): a noun, a name or a pronoun a case (the
 # nominative's is nothing), a verb a form (a finite tense or mood, the infinitive); a finite tense then requires a
 # person (the set-1 endings of the present, -di, or the past's -m, -k, -ngiz, or the third person's nothing). REVIEW.
+# The closed classes (ADR 0162), which the closed-first track teaches before its vocabulary: these parts of speech,
+# every bound lexeme, and the words counted with them as fa's, apc's and chg's are: bor and yoʻq, kerak, mumkin, lozim,
+# boʻlmoq, the light verbs and auxiliaries (qil-, ol-, ber-, qol-, tur-, boshla-, de-), the pronominal adverbs and
+# words of degree, ha, the ordinals and yarim. docs/rules/uz-closed.md lists them with Hancock-Parmer's and Sjoberg's
+# pages. REVIEW.
+closed:
+  pos: [ADP, AUX, CCONJ, DET, NUM, PART, PRON, SCONJ]
+  also: ['lexeme:bermoq', 'lexeme:beshinchi', 'lexeme:birinchi', 'lexeme:bolmoq', 'lexeme:bor', 'lexeme:boshlamoq', 'lexeme:demoq', 'lexeme:eng', 'lexeme:ha', 'lexeme:ham', 'lexeme:hozir', 'lexeme:ikkinchi', 'lexeme:juda', 'lexeme:kerak', 'lexeme:keyin', 'lexeme:lozim', 'lexeme:mana', 'lexeme:mumkin', 'lexeme:nega', 'lexeme:olmoq', 'lexeme:qachon', 'lexeme:qancha', 'lexeme:qanday', 'lexeme:qani', 'lexeme:qilmoq', 'lexeme:qolmoq', 'lexeme:turmoq', 'lexeme:uchinchi', 'lexeme:yana', 'lexeme:yarim', 'lexeme:yoq']
 requires:
   NOUN: [Case]
   PROPN: [Case]
@@ -36,11 +44,11 @@ requires:
 # is a lemma the course cites in another cell (`citation` in lexemes.yaml: kuz, kuzda; bilmoq, bilmayman).
 stemmed: [VERB, NOUN, ADJ, PRON]
 features:
-  Aspect: [Prog]
+  Aspect: [Imp, Prog]
   Case: [Nom, Gen, Acc, Dat, Loc, Abl, Ter]
   Degree: [Cmp]
-  Mood: [Des, Imp]
-  NumType: [Card]
+  Mood: [Cnd, Des, Imp, Opt]
+  NumType: [Card, Frac, Ord]
   Number: [Sing, Plur]
   Number[psor]: [Plur, Sing]
   PartType: [Int]
@@ -49,8 +57,9 @@ features:
   Polarity: [Neg]
   Polite: [Form]
   PronType: [Dem, Int, Neg, Prs, Tot]
+  Reflex: ['Yes']
   Tense: [Past, Pres]
-  VerbForm: [Inf, Fin]
+  VerbForm: [Conv, Fin, Inf, Part, Vnoun]
 classes:
 - {id: vowel-drop, pos: NOUN, gloss: {en: 'a noun whose last vowel drops before an ending that begins with a vowel (singil, singlim; oʻgʻil, oʻgʻli)'}, notes: {en: 'REVIEW: Sjoberg (1963) 3.231 B, pp. 51-52: i, u, a in a final stressed syllable, after one or two consonants and before a sonant or a fricative (burun, burni; ogʻiz, ogʻzim; shahar, shahrim), not in every such word (kelin, kelini); Hancock-Parmer pp. 63-64 (fleeting vowels).'}}
 # What the paradigms call each form (the gloss dialog, the Data page): a label for each cell, named with

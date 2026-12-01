@@ -752,6 +752,10 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - chg's closed-first track: units/cf01-cf11 and cv01-cv08, by its generator (`nabu/notes/chg/closed`: `gen.py`, a
   token's Arabic and its Schluessel reading from one form; a vocabulary unit names its passage, `story_from`, copied
   as its story); docs/rules/chg-closed.md lists every closed lexeme with Schluessel's page.
+- uz's closed-first track: units/cf01-cf11 and cv01-cv08, by its generator (`nabu/notes/uz/closed`: `gen.py`, both
+  scripts from one line of lexemes, a missing case taken as `nom`; `run.sh` regenerates every spec and builds);
+  docs/rules/uz-closed.md lists every closed lexeme with Hancock-Parmer's and Sjoberg's pages. A token of a verb and
+  -moq alone is its lemma (the citation cell its lexemes bring), which `lexeme.inflected-form` passes over.
 
 ## Chaghatay notes (see docs/adr/0128-0129)
 - courses/chg is Chaghatay (literary Turki), read and written only (no audio; the script facets are its alphabet track's). One

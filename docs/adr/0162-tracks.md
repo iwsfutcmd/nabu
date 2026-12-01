@@ -172,3 +172,6 @@ is known on both.
   docs/rules/apc-closed.md).
 - chg is the third (2026-11-30: eleven closed units, eight of vocabulary; docs/rules/chg-closed.md). Its vocabulary
   units take the course's public-domain passages for their stories, as chg's own units do, never drafted ones.
+- uz is the fourth (2026-11-30: eleven closed units, eight of vocabulary with drafted stories; docs/rules/uz-closed.md).
+  Its infinitive is a lexeme (-moq) that brings the verb's citation cell, so a token of a verb and -moq is the lemma:
+  `lexeme.inflected-form` passes over a token whose other lexemes bring exactly its base's citation cell.

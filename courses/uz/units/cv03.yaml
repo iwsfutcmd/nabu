@@ -1,0 +1,462 @@
+# uz's closed-first track (ADR 0162), vocabulary phase, unit 3: food and drink. The main track's words; new sentences
+# and a story.
+# Written by the track's generator (reference library: nabu/notes/uz/closed); drafted by an LLM, every sentence REVIEW.
+id: cv03
+title:
+  en: Tea and plov
+cefr: A1
+phase: vocabulary
+nodes:
+- id: uz.cv03.tea
+  kind: lesson
+  introduces:
+  - lexeme:choy
+  - lexeme:ichmoq
+  - lexeme:iltimos
+  - lexeme:marhamat
+  - lexeme:issiq
+  - lexeme:rahmat
+  - lexeme:mazali
+  - lexeme:qahva
+  - lexeme:shakar
+- id: uz.cv03.bread
+  kind: lesson
+  introduces:
+  - lexeme:non
+  - lexeme:yemoq
+  - lexeme:suv
+  - lexeme:sovuq
+  - lexeme:olma
+- id: uz.cv03.plov
+  kind: lesson
+  introduces:
+  - lexeme:osh
+  - lexeme:pishirmoq
+  - lexeme:tayyor
+  - lexeme:gosht
+  - lexeme:kop
+- id: uz.cv03.story
+  kind: story
+sentences:
+- id: s.cv03.1
+  node: uz.cv03.tea
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Choy ichasizmi?
+      tokens: [{surface: Choy, lexemes: [{lexeme: choy, base: true}, {lexeme: nom}]}, {surface: ichasizmi, lexemes: [{lexeme: ichmoq, surface: ich, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-2,
+              surface: siz}, {lexeme: q, surface: mi}]}]
+      reverse: Choy ichasizmi
+    uz-Cyrl/standard:
+      text: Чой ичасизми?
+      tokens: [{surface: Чой, lexemes: [{lexeme: choy, base: true}, {lexeme: nom}]}, {surface: ичасизми, lexemes: [{lexeme: ichmoq, surface: ич, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-2,
+              surface: сиз}, {lexeme: q, surface: ми}]}]
+      reverse: Чой ичасизми
+  translations:
+    en: |-
+      Will you drink tea?
+      Do you drink tea?
+      Would you like some tea?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv03.2
+  node: uz.cv03.tea
+  forms:
+    uz-Latn/standard:
+      text: Ha, iltimos.
+      tokens: [{surface: Ha, lexeme: ha}, {surface: iltimos, lexeme: iltimos}]
+      reverse: Ha iltimos
+    uz-Cyrl/standard:
+      text: Ҳа, илтимос.
+      tokens: [{surface: Ҳа, lexeme: ha}, {surface: илтимос, lexeme: iltimos}]
+      reverse: Ҳа илтимос
+  translations:
+    en: Yes, please.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv03.3
+  node: uz.cv03.tea
+  forms:
+    uz-Latn/standard:
+      text: Marhamat, choy issiq.
+      tokens: [{surface: Marhamat, lexeme: marhamat}, {surface: choy, lexemes: [{lexeme: choy, base: true}, {lexeme: nom}]}, {surface: issiq, lexeme: issiq}]
+      reverse: Marhamat choy issiq
+    uz-Cyrl/standard:
+      text: Марҳамат, чой иссиқ.
+      tokens: [{surface: Марҳамат, lexeme: marhamat}, {surface: чой, lexemes: [{lexeme: choy, base: true}, {lexeme: nom}]}, {surface: иссиқ, lexeme: issiq}]
+      reverse: Марҳамат чой иссиқ
+  translations:
+    en: Here you are, the tea is hot.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv03.4
+  node: uz.cv03.tea
+  forms:
+    uz-Latn/standard:
+      text: Rahmat, choy juda mazali.
+      tokens: [{surface: Rahmat, lexeme: rahmat}, {surface: choy, lexemes: [{lexeme: choy, base: true}, {lexeme: nom}]}, {surface: juda, lexeme: juda}, {surface: mazali, lexeme: mazali}]
+      reverse: Rahmat choy juda mazali
+    uz-Cyrl/standard:
+      text: Раҳмат, чой жуда мазали.
+      tokens: [{surface: Раҳмат, lexeme: rahmat}, {surface: чой, lexemes: [{lexeme: choy, base: true}, {lexeme: nom}]}, {surface: жуда, lexeme: juda}, {surface: мазали, lexeme: mazali}]
+      reverse: Раҳмат чой жуда мазали
+  translations:
+    en: |-
+      Thank you, the tea is very tasty.
+      Thanks, the tea is delicious.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv03.5
+  node: uz.cv03.tea
+  forms:
+    uz-Latn/standard:
+      text: Men qahva ichaman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: qahva, lexemes: [{lexeme: qahva, base: true}, {lexeme: nom}]}, {surface: ichaman, lexemes: [{lexeme: ichmoq,
+              surface: ich, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: Men qahva ichaman
+    uz-Cyrl/standard:
+      text: Мен қаҳва ичаман.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: қаҳва, lexemes: [{lexeme: qahva, base: true}, {lexeme: nom}]}, {surface: ичаман, lexemes: [{lexeme: ichmoq,
+              surface: ич, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: Мен қаҳва ичаман
+  translations:
+    en: |-
+      I drink coffee.
+      I'll drink coffee.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv03.6
+  node: uz.cv03.tea
+  forms:
+    uz-Latn/standard:
+      text: Choyga shakar kerakmi?
+      tokens: [{surface: Choyga, lexemes: [{lexeme: choy, surface: Choy, base: true}, {lexeme: dat, surface: ga}]}, {surface: shakar, lexemes: [{lexeme: shakar, base: true}, {lexeme: nom}]}, {surface: kerakmi,
+          lexemes: [{lexeme: kerak, surface: kerak, base: true}, {lexeme: q, surface: mi}]}]
+      reverse: Choyga shakar kerakmi
+    uz-Cyrl/standard:
+      text: Чойга шакар керакми?
+      tokens: [{surface: Чойга, lexemes: [{lexeme: choy, surface: Чой, base: true}, {lexeme: dat, surface: га}]}, {surface: шакар, lexemes: [{lexeme: shakar, base: true}, {lexeme: nom}]}, {surface: керакми,
+          lexemes: [{lexeme: kerak, surface: керак, base: true}, {lexeme: q, surface: ми}]}]
+      reverse: Чойга шакар керакми
+  translations:
+    en: |-
+      Do you need sugar for the tea?
+      Does the tea need sugar?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv03.7
+  node: uz.cv03.bread
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Non yeng!
+      tokens: [{surface: Non, lexemes: [{lexeme: non, base: true}, {lexeme: nom}]}, {surface: yeng, lexemes: [{lexeme: yemoq, surface: ye, base: true}, {lexeme: imp, surface: ng}]}]
+      reverse: Non yeng
+    uz-Cyrl/standard:
+      text: Нон енг!
+      tokens: [{surface: Нон, lexemes: [{lexeme: non, base: true}, {lexeme: nom}]}, {surface: енг, lexemes: [{lexeme: yemoq, surface: е, base: true}, {lexeme: imp, surface: нг}]}]
+      reverse: Нон енг
+  translations:
+    en: |-
+      Eat some bread!
+      Please have some bread!
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv03.8
+  node: uz.cv03.bread
+  forms:
+    uz-Latn/standard:
+      text: Non issiq va mazali.
+      tokens: [{surface: Non, lexemes: [{lexeme: non, base: true}, {lexeme: nom}]}, {surface: issiq, lexeme: issiq}, {surface: va, lexeme: va}, {surface: mazali, lexeme: mazali}]
+      reverse: Non issiq va mazali
+    uz-Cyrl/standard:
+      text: Нон иссиқ ва мазали.
+      tokens: [{surface: Нон, lexemes: [{lexeme: non, base: true}, {lexeme: nom}]}, {surface: иссиқ, lexeme: issiq}, {surface: ва, lexeme: va}, {surface: мазали, lexeme: mazali}]
+      reverse: Нон иссиқ ва мазали
+  translations:
+    en: |-
+      The bread is warm and tasty.
+      The bread is hot and delicious.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv03.9
+  node: uz.cv03.bread
+  forms:
+    uz-Latn/standard:
+      text: Suv sovuq.
+      tokens: [{surface: Suv, lexemes: [{lexeme: suv, base: true}, {lexeme: nom}]}, {surface: sovuq, lexeme: sovuq}]
+      reverse: Suv sovuq
+    uz-Cyrl/standard:
+      text: Сув совуқ.
+      tokens: [{surface: Сув, lexemes: [{lexeme: suv, base: true}, {lexeme: nom}]}, {surface: совуқ, lexeme: sovuq}]
+      reverse: Сув совуқ
+  translations:
+    en: The water is cold.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv03.10
+  node: uz.cv03.bread
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Menga suv bering.
+      tokens: [{surface: Menga, lexemes: [{lexeme: men, surface: Men, base: true}, {lexeme: dat, surface: ga}]}, {surface: suv, lexemes: [{lexeme: suv, base: true}, {lexeme: nom}]}, {surface: bering, lexemes: [
+            {lexeme: bermoq, surface: ber, base: true}, {lexeme: imp, surface: ing}]}]
+      reverse: Menga suv bering
+    uz-Cyrl/standard:
+      text: Менга сув беринг.
+      tokens: [{surface: Менга, lexemes: [{lexeme: men, surface: Мен, base: true}, {lexeme: dat, surface: га}]}, {surface: сув, lexemes: [{lexeme: suv, base: true}, {lexeme: nom}]}, {surface: беринг, lexemes: [
+            {lexeme: bermoq, surface: бер, base: true}, {lexeme: imp, surface: инг}]}]
+      reverse: Менга сув беринг
+  translations:
+    en: |-
+      Give me water.
+      Please give me some water.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv03.11
+  node: uz.cv03.bread
+  forms:
+    uz-Latn/standard:
+      text: Bolalar olma yeydi.
+      tokens: [{surface: Bolalar, lexemes: [{lexeme: bola, surface: Bola, base: true}, {lexeme: pl, surface: lar}, {lexeme: nom}]}, {surface: olma, lexemes: [{lexeme: olma, base: true}, {lexeme: nom}]},
+        {surface: yeydi, lexemes: [{lexeme: yemoq, surface: ye, base: true}, {lexeme: pres, surface: y}, {lexeme: pres-3sg, surface: di}]}]
+      reverse: Bolalar olma yeydi
+    uz-Cyrl/standard:
+      text: Болалар олма ейди.
+      tokens: [{surface: Болалар, lexemes: [{lexeme: bola, surface: Бола, base: true}, {lexeme: pl, surface: лар}, {lexeme: nom}]}, {surface: олма, lexemes: [{lexeme: olma, base: true}, {lexeme: nom}]},
+        {surface: ейди, lexemes: [{lexeme: yemoq, surface: е, base: true}, {lexeme: pres, surface: й}, {lexeme: pres-3sg, surface: ди}]}]
+      reverse: Болалар олма ейди
+  translations:
+    en: |-
+      The children eat apples.
+      The children are eating apples.
+      The kids will eat apples.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv03.12
+  node: uz.cv03.plov
+  forms:
+    uz-Latn/standard:
+      text: Onam osh pishiradi.
+      tokens: [{surface: Onam, lexemes: [{lexeme: ona, surface: Ona, base: true}, {lexeme: poss-1sg, surface: m}, {lexeme: nom}]}, {surface: osh, lexemes: [{lexeme: osh, base: true}, {lexeme: nom}]}, {
+          surface: pishiradi, lexemes: [{lexeme: pishirmoq, surface: pishir, base: true}, {lexeme: pres, surface: a}, {lexeme: pres-3sg, surface: di}]}]
+      reverse: Onam osh pishiradi
+    uz-Cyrl/standard:
+      text: Онам ош пиширади.
+      tokens: [{surface: Онам, lexemes: [{lexeme: ona, surface: Она, base: true}, {lexeme: poss-1sg, surface: м}, {lexeme: nom}]}, {surface: ош, lexemes: [{lexeme: osh, base: true}, {lexeme: nom}]}, {surface: пиширади,
+          lexemes: [{lexeme: pishirmoq, surface: пишир, base: true}, {lexeme: pres, surface: а}, {lexeme: pres-3sg, surface: ди}]}]
+      reverse: Онам ош пиширади
+  translations:
+    en: |-
+      My mother cooks plov.
+      My mother will cook plov.
+      My mom makes plov.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv03.13
+  node: uz.cv03.plov
+  forms:
+    uz-Latn/standard:
+      text: Osh tayyormi?
+      tokens: [{surface: Osh, lexemes: [{lexeme: osh, base: true}, {lexeme: nom}]}, {surface: tayyormi, lexemes: [{lexeme: tayyor, surface: tayyor, base: true}, {lexeme: q, surface: mi}]}]
+      reverse: Osh tayyormi
+    uz-Cyrl/standard:
+      text: Ош тайёрми?
+      tokens: [{surface: Ош, lexemes: [{lexeme: osh, base: true}, {lexeme: nom}]}, {surface: тайёрми, lexemes: [{lexeme: tayyor, surface: тайёр, base: true}, {lexeme: q, surface: ми}]}]
+      reverse: Ош тайёрми
+  translations:
+    en: Is the plov ready?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv03.14
+  node: uz.cv03.plov
+  forms:
+    uz-Latn/standard:
+      text: Oshda goʻsht koʻp.
+      tokens: [{surface: Oshda, lexemes: [{lexeme: osh, surface: Osh, base: true}, {lexeme: loc, surface: da}]}, {surface: goʻsht, lexemes: [{lexeme: gosht, base: true}, {lexeme: nom}]}, {surface: koʻp,
+          lexeme: kop}]
+      reverse: Oshda goʻsht koʻp
+    uz-Cyrl/standard:
+      text: Ошда гўшт кўп.
+      tokens: [{surface: Ошда, lexemes: [{lexeme: osh, surface: Ош, base: true}, {lexeme: loc, surface: да}]}, {surface: гўшт, lexemes: [{lexeme: gosht, base: true}, {lexeme: nom}]}, {surface: кўп, lexeme: kop}]
+      reverse: Ошда гўшт кўп
+  translations:
+    en: |-
+      There is a lot of meat in the plov.
+      The plov has a lot of meat.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv03.15
+  node: uz.cv03.plov
+  forms:
+    uz-Latn/standard:
+      text: Osh juda mazali!
+      tokens: [{surface: Osh, lexemes: [{lexeme: osh, base: true}, {lexeme: nom}]}, {surface: juda, lexeme: juda}, {surface: mazali, lexeme: mazali}]
+      reverse: Osh juda mazali
+    uz-Cyrl/standard:
+      text: Ош жуда мазали!
+      tokens: [{surface: Ош, lexemes: [{lexeme: osh, base: true}, {lexeme: nom}]}, {surface: жуда, lexeme: juda}, {surface: мазали, lexeme: mazali}]
+      reverse: Ош жуда мазали
+  translations:
+    en: |-
+      The plov is very tasty!
+      The plov is delicious!
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv03.16
+  node: uz.cv03.plov
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Yana osh oling!
+      tokens: [{surface: Yana, lexeme: yana}, {surface: osh, lexemes: [{lexeme: osh, base: true}, {lexeme: nom}]}, {surface: oling, lexemes: [{lexeme: olmoq, surface: ol, base: true}, {lexeme: imp, surface: ing}]}]
+      reverse: Yana osh oling
+    uz-Cyrl/standard:
+      text: Яна ош олинг!
+      tokens: [{surface: Яна, lexeme: yana}, {surface: ош, lexemes: [{lexeme: osh, base: true}, {lexeme: nom}]}, {surface: олинг, lexemes: [{lexeme: olmoq, surface: ол, base: true}, {lexeme: imp, surface: инг}]}]
+      reverse: Яна ош олинг
+  translations:
+    en: |-
+      Take more plov!
+      Please have some more plov!
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+stories:
+- id: uz.story.cv03
+  node: uz.cv03.story
+  title:
+    en: Plov for guests
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+  characters:
+  - id: malika
+    speaker: f
+    name:
+      uz-Latn/standard: Malika
+      uz-Cyrl/standard: Малика
+  - id: bobur
+    speaker: m
+    name:
+      uz-Latn/standard: Bobur
+      uz-Cyrl/standard: Бобур
+  steps:
+  - line:
+      speaker: malika
+      forms:
+        uz-Latn/standard:
+          text: Bobur, marhamat! Choy ichasizmi?
+          tokens: [{surface: Bobur, lexemes: [{lexeme: bobur, base: true}, {lexeme: nom}]}, {surface: marhamat, lexeme: marhamat}, {surface: Choy, lexemes: [{lexeme: choy, base: true}, {lexeme: nom}]},
+            {surface: ichasizmi, lexemes: [{lexeme: ichmoq, surface: ich, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-2, surface: siz}, {lexeme: q, surface: mi}]}]
+        uz-Cyrl/standard:
+          text: Бобур, марҳамат! Чой ичасизми?
+          tokens: [{surface: Бобур, lexemes: [{lexeme: bobur, base: true}, {lexeme: nom}]}, {surface: марҳамат, lexeme: marhamat}, {surface: Чой, lexemes: [{lexeme: choy, base: true}, {lexeme: nom}]}, {
+              surface: ичасизми, lexemes: [{lexeme: ichmoq, surface: ич, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-2, surface: сиз}, {lexeme: q, surface: ми}]}]
+      translations:
+        en: Bobur, come in! Will you have tea?
+  - line:
+      speaker: bobur
+      forms:
+        uz-Latn/standard:
+          text: Ha, rahmat.
+          tokens: [{surface: Ha, lexeme: ha}, {surface: rahmat, lexeme: rahmat}]
+        uz-Cyrl/standard:
+          text: Ҳа, раҳмат.
+          tokens: [{surface: Ҳа, lexeme: ha}, {surface: раҳмат, lexeme: rahmat}]
+      translations:
+        en: Yes, thank you.
+  - line:
+      speaker: malika
+      forms:
+        uz-Latn/standard:
+          text: Non ham oling. Non issiq.
+          tokens: [{surface: Non, lexemes: [{lexeme: non, base: true}, {lexeme: nom}]}, {surface: ham, lexeme: ham}, {surface: oling, lexemes: [{lexeme: olmoq, surface: ol, base: true}, {lexeme: imp, surface: ing}]},
+            {surface: Non, lexemes: [{lexeme: non, base: true}, {lexeme: nom}]}, {surface: issiq, lexeme: issiq}]
+        uz-Cyrl/standard:
+          text: Нон ҳам олинг. Нон иссиқ.
+          tokens: [{surface: Нон, lexemes: [{lexeme: non, base: true}, {lexeme: nom}]}, {surface: ҳам, lexeme: ham}, {surface: олинг, lexemes: [{lexeme: olmoq, surface: ол, base: true}, {lexeme: imp, surface: инг}]},
+            {surface: Нон, lexemes: [{lexeme: non, base: true}, {lexeme: nom}]}, {surface: иссиқ, lexeme: issiq}]
+      translations:
+        en: Have some bread too. The bread is warm.
+  - choose:
+      prompt:
+        en: What does Malika offer first?
+      options:
+      - en: Tea
+      - en: Coffee
+      - en: Water
+      answer: 0
+  - line:
+      speaker: bobur
+      forms:
+        uz-Latn/standard:
+          text: Osh ham bormi?
+          tokens: [{surface: Osh, lexemes: [{lexeme: osh, base: true}, {lexeme: nom}]}, {surface: ham, lexeme: ham}, {surface: bormi, lexemes: [{lexeme: bor, surface: bor, base: true}, {lexeme: q, surface: mi}]}]
+        uz-Cyrl/standard:
+          text: Ош ҳам борми?
+          tokens: [{surface: Ош, lexemes: [{lexeme: osh, base: true}, {lexeme: nom}]}, {surface: ҳам, lexeme: ham}, {surface: борми, lexemes: [{lexeme: bor, surface: бор, base: true}, {lexeme: q, surface: ми}]}]
+      translations:
+        en: Is there plov too?
+  - line:
+      speaker: malika
+      forms:
+        uz-Latn/standard:
+          text: Ha, onam osh pishirdi. Hozir tayyor.
+          tokens: [{surface: Ha, lexeme: ha}, {surface: onam, lexemes: [{lexeme: ona, surface: ona, base: true}, {lexeme: poss-1sg, surface: m}, {lexeme: nom}]}, {surface: osh, lexemes: [{lexeme: osh, base: true},
+                {lexeme: nom}]}, {surface: pishirdi, lexemes: [{lexeme: pishirmoq, surface: pishir, base: true}, {lexeme: past, surface: di}, {lexeme: p3}]}, {surface: Hozir, lexeme: hozir}, {surface: tayyor,
+              lexeme: tayyor}]
+        uz-Cyrl/standard:
+          text: Ҳа, онам ош пиширди. Ҳозир тайёр.
+          tokens: [{surface: Ҳа, lexeme: ha}, {surface: онам, lexemes: [{lexeme: ona, surface: она, base: true}, {lexeme: poss-1sg, surface: м}, {lexeme: nom}]}, {surface: ош, lexemes: [{lexeme: osh, base: true},
+                {lexeme: nom}]}, {surface: пиширди, lexemes: [{lexeme: pishirmoq, surface: пишир, base: true}, {lexeme: past, surface: ди}, {lexeme: p3}]}, {surface: Ҳозир, lexeme: hozir}, {surface: тайёр,
+              lexeme: tayyor}]
+      translations:
+        en: Yes, my mother made plov. It's ready now.
+  - line:
+      speaker: bobur
+      forms:
+        uz-Latn/standard:
+          text: Osh juda mazali!
+          tokens: [{surface: Osh, lexemes: [{lexeme: osh, base: true}, {lexeme: nom}]}, {surface: juda, lexeme: juda}, {surface: mazali, lexeme: mazali}]
+        uz-Cyrl/standard:
+          text: Ош жуда мазали!
+          tokens: [{surface: Ош, lexemes: [{lexeme: osh, base: true}, {lexeme: nom}]}, {surface: жуда, lexeme: juda}, {surface: мазали, lexeme: mazali}]
+      translations:
+        en: The plov is very tasty!
+  - choose:
+      prompt:
+        en: Who made the plov?
+      options:
+      - en: Malika's mother
+      - en: Malika
+      - en: Bobur
+      answer: 0

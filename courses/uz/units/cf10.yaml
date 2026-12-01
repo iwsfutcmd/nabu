@@ -1,0 +1,216 @@
+# uz's closed-first track (ADR 0162), unit 10: the participle -gan before a noun (the man who came); the comparative
+# -roq with -dan (than) and eng (most) (Hancock-Parmer pp. 83-84; Sjoberg pp. 62, 72, 95, 99-101).
+# Written by the track's generator (reference library: nabu/notes/uz/closed); drafted by an LLM, every sentence REVIEW.
+id: cf10
+title:
+  en: The one who came; bigger
+cefr: A1
+nodes:
+- id: uz.cf10.who-came
+  kind: lesson
+  introduces:
+  - lexeme:pcp
+  - lexeme:kishi
+  - lexeme:kitob
+  - lexeme:bola
+- id: uz.cf10.bigger
+  kind: lesson
+  introduces:
+  - lexeme:katta
+  - lexeme:comp
+  - lexeme:kichik
+  - lexeme:eng
+  - lexeme:yaxshi
+sentences:
+- id: s.cf10.1
+  node: uz.cf10.who-came
+  forms:
+    uz-Latn/standard:
+      text: Kelgan kishi.
+      tokens: [{surface: Kelgan, lexemes: [{lexeme: kelmoq, surface: Kel, base: true}, {lexeme: pcp, surface: gan}]}, {surface: kishi, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}]}]
+      reverse: Kelgan kishi
+    uz-Cyrl/standard:
+      text: Келган киши.
+      tokens: [{surface: Келган, lexemes: [{lexeme: kelmoq, surface: Кел, base: true}, {lexeme: pcp, surface: ган}]}, {surface: киши, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}]}]
+      reverse: Келган киши
+  translations:
+    en: |-
+      The person who came.
+      The one who came.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf10.2
+  node: uz.cf10.who-came
+  forms:
+    uz-Latn/standard:
+      text: Kelgan kishi ketdi.
+      tokens: [{surface: Kelgan, lexemes: [{lexeme: kelmoq, surface: Kel, base: true}, {lexeme: pcp, surface: gan}]}, {surface: kishi, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}]}, {surface: ketdi,
+          lexemes: [{lexeme: ketmoq, surface: ket, base: true}, {lexeme: past, surface: di}, {lexeme: p3}]}]
+      reverse: Kelgan kishi ketdi
+    uz-Cyrl/standard:
+      text: Келган киши кетди.
+      tokens: [{surface: Келган, lexemes: [{lexeme: kelmoq, surface: Кел, base: true}, {lexeme: pcp, surface: ган}]}, {surface: киши, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}]}, {surface: кетди,
+          lexemes: [{lexeme: ketmoq, surface: кет, base: true}, {lexeme: past, surface: ди}, {lexeme: p3}]}]
+      reverse: Келган киши кетди
+  translations:
+    en: |-
+      The person who came has left.
+      The man who came left.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf10.3
+  node: uz.cf10.who-came
+  forms:
+    uz-Latn/standard:
+      text: Men ochgan eshik bu.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: ochgan, lexemes: [{lexeme: ochmoq, surface: och, base: true}, {lexeme: pcp, surface: gan}]}, {surface: eshik,
+          lexemes: [{lexeme: eshik, base: true}, {lexeme: nom}]}, {surface: bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}]
+      reverse: Men ochgan eshik bu
+    uz-Cyrl/standard:
+      text: Мен очган эшик бу.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: очган, lexemes: [{lexeme: ochmoq, surface: оч, base: true}, {lexeme: pcp, surface: ган}]}, {surface: эшик, lexemes: [
+            {lexeme: eshik, base: true}, {lexeme: nom}]}, {surface: бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}]
+      reverse: Мен очган эшик бу
+  translations:
+    en: |-
+      This is the door I opened.
+      The door I opened is this one.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf10.4
+  node: uz.cf10.who-came
+  forms:
+    uz-Latn/standard:
+      text: U oʻqigan kitob qani?
+      tokens: [{surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: oʻqigan, lexemes: [{lexeme: oqimoq, surface: oʻqi, base: true}, {lexeme: pcp, surface: gan}]}, {surface: kitob,
+          lexemes: [{lexeme: kitob, base: true}, {lexeme: nom}]}, {surface: qani, lexeme: qani}]
+      reverse: U oʻqigan kitob qani
+    uz-Cyrl/standard:
+      text: У ўқиган китоб қани?
+      tokens: [{surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: ўқиган, lexemes: [{lexeme: oqimoq, surface: ўқи, base: true}, {lexeme: pcp, surface: ган}]}, {surface: китоб, lexemes: [
+            {lexeme: kitob, base: true}, {lexeme: nom}]}, {surface: қани, lexeme: qani}]
+      reverse: У ўқиган китоб қани
+  translations:
+    en: |-
+      Where is the book he read?
+      Where's the book she read?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf10.5
+  node: uz.cf10.who-came
+  forms:
+    uz-Latn/standard:
+      text: Kulgan bola xursand edi.
+      tokens: [{surface: Kulgan, lexemes: [{lexeme: kulmoq, surface: Kul, base: true}, {lexeme: pcp, surface: gan}]}, {surface: bola, lexemes: [{lexeme: bola, base: true}, {lexeme: nom}]}, {surface: xursand,
+          lexeme: xursand}, {surface: edi, lexemes: [{lexeme: edi, surface: e, base: true}, {lexeme: past, surface: di}, {lexeme: p3}]}]
+      reverse: Kulgan bola xursand edi
+    uz-Cyrl/standard:
+      text: Кулган бола хурсанд эди.
+      tokens: [{surface: Кулган, lexemes: [{lexeme: kulmoq, surface: Кул, base: true}, {lexeme: pcp, surface: ган}]}, {surface: бола, lexemes: [{lexeme: bola, base: true}, {lexeme: nom}]}, {surface: хурсанд,
+          lexeme: xursand}, {surface: эди, lexemes: [{lexeme: edi, surface: э, base: true}, {lexeme: past, surface: ди}, {lexeme: p3}]}]
+      reverse: Кулган бола хурсанд эди
+  translations:
+    en: |-
+      The child who laughed was happy.
+      The laughing child was glad.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf10.6
+  node: uz.cf10.bigger
+  forms:
+    uz-Latn/standard:
+      text: Bu quti kattaroq.
+      tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: quti, lexemes: [{lexeme: quti, base: true}, {lexeme: nom}]}, {surface: kattaroq, lexemes: [{lexeme: katta, surface: katta,
+              base: true}, {lexeme: comp, surface: roq}]}]
+      reverse: Bu quti kattaroq
+    uz-Cyrl/standard:
+      text: Бу қути каттароқ.
+      tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: қути, lexemes: [{lexeme: quti, base: true}, {lexeme: nom}]}, {surface: каттароқ, lexemes: [{lexeme: katta, surface: катта,
+              base: true}, {lexeme: comp, surface: роқ}]}]
+      reverse: Бу қути каттароқ
+  translations:
+    en: |-
+      This box is bigger.
+      This box is larger.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf10.7
+  node: uz.cf10.bigger
+  forms:
+    uz-Latn/standard:
+      text: Bu quti undan kattaroq.
+      tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: quti, lexemes: [{lexeme: quti, base: true}, {lexeme: nom}]}, {surface: undan, lexemes: [{lexeme: u, surface: un,
+              base: true}, {lexeme: abl, surface: dan}]}, {surface: kattaroq, lexemes: [{lexeme: katta, surface: katta, base: true}, {lexeme: comp, surface: roq}]}]
+      reverse: Bu quti undan kattaroq
+    uz-Cyrl/standard:
+      text: Бу қути ундан каттароқ.
+      tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: қути, lexemes: [{lexeme: quti, base: true}, {lexeme: nom}]}, {surface: ундан, lexemes: [{lexeme: u, surface: ун,
+              base: true}, {lexeme: abl, surface: дан}]}, {surface: каттароқ, lexemes: [{lexeme: katta, surface: катта, base: true}, {lexeme: comp, surface: роқ}]}]
+      reverse: Бу қути ундан каттароқ
+  translations:
+    en: |-
+      This box is bigger than that one.
+      This box is bigger than that.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf10.8
+  node: uz.cf10.bigger
+  forms:
+    uz-Latn/standard:
+      text: Qalam qutidan kichikroq.
+      tokens: [{surface: Qalam, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}]}, {surface: qutidan, lexemes: [{lexeme: quti, surface: quti, base: true}, {lexeme: abl, surface: dan}]}, {surface: kichikroq,
+          lexemes: [{lexeme: kichik, surface: kichik, base: true}, {lexeme: comp, surface: roq}]}]
+      reverse: Qalam qutidan kichikroq
+    uz-Cyrl/standard:
+      text: Қалам қутидан кичикроқ.
+      tokens: [{surface: Қалам, lexemes: [{lexeme: qalam, base: true}, {lexeme: nom}]}, {surface: қутидан, lexemes: [{lexeme: quti, surface: қути, base: true}, {lexeme: abl, surface: дан}]}, {surface: кичикроқ,
+          lexemes: [{lexeme: kichik, surface: кичик, base: true}, {lexeme: comp, surface: роқ}]}]
+      reverse: Қалам қутидан кичикроқ
+  translations:
+    en: The pen is smaller than the box.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf10.9
+  node: uz.cf10.bigger
+  forms:
+    uz-Latn/standard:
+      text: Eng katta quti.
+      tokens: [{surface: Eng, lexeme: eng}, {surface: katta, lexeme: katta}, {surface: quti, lexemes: [{lexeme: quti, base: true}, {lexeme: nom}]}]
+      reverse: Eng katta quti
+    uz-Cyrl/standard:
+      text: Энг катта қути.
+      tokens: [{surface: Энг, lexeme: eng}, {surface: катта, lexeme: katta}, {surface: қути, lexemes: [{lexeme: quti, base: true}, {lexeme: nom}]}]
+      reverse: Энг катта қути
+  translations:
+    en: |-
+      The biggest box.
+      The largest box.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf10.10
+  node: uz.cf10.bigger
+  forms:
+    uz-Latn/standard:
+      text: Bu eng yaxshi qalam.
+      tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: eng, lexeme: eng}, {surface: yaxshi, lexeme: yaxshi}, {surface: qalam, lexemes: [{lexeme: qalam, base: true},
+            {lexeme: nom}]}]
+      reverse: Bu eng yaxshi qalam
+    uz-Cyrl/standard:
+      text: Бу энг яхши қалам.
+      tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: энг, lexeme: eng}, {surface: яхши, lexeme: yaxshi}, {surface: қалам, lexemes: [{lexeme: qalam, base: true}, {
+              lexeme: nom}]}]
+      reverse: Бу энг яхши қалам
+  translations:
+    en: This is the best pen.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft

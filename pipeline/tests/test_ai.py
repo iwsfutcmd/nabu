@@ -257,14 +257,14 @@ def test_draft_writes_reviewable_sources_with_provenance_and_lints(tmp_path: Pat
             {
                 "forms": {
                     "uz-Latn/standard": {
-                        "text": "Bu qalam.",
+                        "text": "Bu daftar.",
                         "tokens": [
                             {"surface": "Bu", "part": "lexeme:bu"},
-                            {"surface": "qalam", "part": "lexeme:qalam"},
+                            {"surface": "daftar", "part": "lexeme:daftar"},
                         ],
                     }
                 },
-                "translations": ["This is a pen."],
+                "translations": ["This is a notebook."],
             },
         ]
     }
@@ -290,13 +290,13 @@ def test_draft_writes_reviewable_sources_with_provenance_and_lints(tmp_path: Pat
     # A word the lexicon lacks is drafted as an entry for a person to finish and move.
     assert data["lexemes"] == [
         {
-            "id": "lexeme:qalam",
+            "id": "lexeme:daftar",
             "pos": "X",
-            "spelled": {"uz-Latn/standard": ["qalam"]},
+            "spelled": {"uz-Latn/standard": ["daftar"]},
             "provenance": provenance,
         }
     ]
-    assert any("lexeme:qalam" in f and "not in the lexicon" in f for f in findings), findings
+    assert any("lexeme:daftar" in f and "not in the lexicon" in f for f in findings), findings
     # The second draft has no Cyrillic form: the findings say so.
     assert any("uz-Cyrl" in f for f in findings), findings
     assert "uz.my" in calls[0][2]["messages"][1]["content"]

@@ -1,0 +1,560 @@
+# uz's closed-first track (ADR 0162), unit 4: the present-future -a/-y with its persons (-man, -san, -di, -miz, -siz,
+# -dilar), its negative -ma-, -mi on a verb; the accusative -ni; qachon, nega, hozir, keyin (Hancock-Parmer pp. 38-42,
+# 58; Sjoberg pp. 84, 110-112). Host verbs: ochmoq (open), kulmoq (laugh), ketmoq (leave), oʻqimoq (read, a vowel stem).
+# Written by the track's generator (reference library: nabu/notes/uz/closed); drafted by an LLM, every sentence REVIEW.
+id: cf04
+title:
+  en: I come, she laughs
+cefr: A1
+nodes:
+- id: uz.cf04.i-you
+  kind: lesson
+  introduces:
+  - lexeme:ketmoq
+  - lexeme:imp.sg
+  - lexeme:pres
+  - lexeme:kulmoq
+- id: uz.cf04.he-they
+  kind: lesson
+  introduces:
+  - lexeme:pres-3sg
+  - lexeme:p3pl
+  - lexeme:oqimoq
+- id: uz.cf04.the
+  kind: lesson
+  introduces:
+  - lexeme:acc
+  - lexeme:ochmoq
+- id: uz.cf04.not
+  kind: lesson
+  introduces:
+  - lexeme:neg
+- id: uz.cf04.when-why
+  kind: lesson
+  introduces:
+  - lexeme:qachon
+  - lexeme:hozir
+  - lexeme:nega
+  - lexeme:keyin
+sentences:
+- id: s.cf04.1
+  node: uz.cf04.i-you
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    uz-Latn/standard:
+      text: Ket!
+      tokens: [{surface: Ket, lexemes: [{lexeme: ketmoq, base: true}, {lexeme: imp.sg}]}]
+      reverse: Ket
+    uz-Cyrl/standard:
+      text: Кет!
+      tokens: [{surface: Кет, lexemes: [{lexeme: ketmoq, base: true}, {lexeme: imp.sg}]}]
+      reverse: Кет
+  translations:
+    en: |-
+      Go away!
+      Leave!
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf04.2
+  node: uz.cf04.i-you
+  forms:
+    uz-Latn/standard:
+      text: Men ketaman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: ketaman, lexemes: [{lexeme: ketmoq, surface: ket, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1sg,
+              surface: man}]}]
+      reverse: Men ketaman
+    uz-Cyrl/standard:
+      text: Мен кетаман.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: кетаман, lexemes: [{lexeme: ketmoq, surface: кет, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-1sg,
+              surface: ман}]}]
+      reverse: Мен кетаман
+  translations:
+    en: |-
+      I am leaving.
+      I leave.
+      I will leave.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf04.3
+  node: uz.cf04.i-you
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    uz-Latn/standard:
+      text: Sen ketasan.
+      tokens: [{surface: Sen, lexemes: [{lexeme: sen, base: true}, {lexeme: nom}]}, {surface: ketasan, lexemes: [{lexeme: ketmoq, surface: ket, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-2sg,
+              surface: san}]}]
+      reverse: Sen ketasan
+    uz-Cyrl/standard:
+      text: Сен кетасан.
+      tokens: [{surface: Сен, lexemes: [{lexeme: sen, base: true}, {lexeme: nom}]}, {surface: кетасан, lexemes: [{lexeme: ketmoq, surface: кет, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-2sg,
+              surface: сан}]}]
+      reverse: Сен кетасан
+  translations:
+    en: |-
+      You are leaving.
+      You leave.
+      You will leave.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf04.4
+  node: uz.cf04.i-you
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    uz-Latn/standard:
+      text: Kul!
+      tokens: [{surface: Kul, lexemes: [{lexeme: kulmoq, base: true}, {lexeme: imp.sg}]}]
+      reverse: Kul
+    uz-Cyrl/standard:
+      text: Кул!
+      tokens: [{surface: Кул, lexemes: [{lexeme: kulmoq, base: true}, {lexeme: imp.sg}]}]
+      reverse: Кул
+  translations:
+    en: Laugh!
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf04.5
+  node: uz.cf04.i-you
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Siz kulasiz.
+      tokens: [{surface: Siz, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: kulasiz, lexemes: [{lexeme: kulmoq, surface: kul, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-2, surface: siz}]}]
+      reverse: Siz kulasiz
+    uz-Cyrl/standard:
+      text: Сиз куласиз.
+      tokens: [{surface: Сиз, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: куласиз, lexemes: [{lexeme: kulmoq, surface: кул, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-2, surface: сиз}]}]
+      reverse: Сиз куласиз
+  translations:
+    en: |-
+      You laugh.
+      You are laughing.
+      You will laugh.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf04.6
+  node: uz.cf04.he-they
+  forms:
+    uz-Latn/standard:
+      text: U ketadi.
+      tokens: [{surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: ketadi, lexemes: [{lexeme: ketmoq, surface: ket, base: true}, {lexeme: pres, surface: a}, {lexeme: pres-3sg, surface: di}]}]
+      reverse: U ketadi
+    uz-Cyrl/standard:
+      text: У кетади.
+      tokens: [{surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: кетади, lexemes: [{lexeme: ketmoq, surface: кет, base: true}, {lexeme: pres, surface: а}, {lexeme: pres-3sg, surface: ди}]}]
+      reverse: У кетади
+  translations:
+    en: |-
+      He leaves.
+      She is leaving.
+      He will leave.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf04.7
+  node: uz.cf04.he-they
+  forms:
+    uz-Latn/standard:
+      text: Ular kuladilar.
+      tokens: [{surface: Ular, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}]}, {surface: kuladilar, lexemes: [{lexeme: kulmoq, surface: kul, base: true}, {lexeme: pres, surface: a}, {lexeme: pres-3sg,
+              surface: di}, {lexeme: p3pl, surface: lar}]}]
+      reverse: Ular kuladilar
+    uz-Cyrl/standard:
+      text: Улар куладилар.
+      tokens: [{surface: Улар, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}]}, {surface: куладилар, lexemes: [{lexeme: kulmoq, surface: кул, base: true}, {lexeme: pres, surface: а}, {lexeme: pres-3sg,
+              surface: ди}, {lexeme: p3pl, surface: лар}]}]
+      reverse: Улар куладилар
+  translations:
+    en: |-
+      They laugh.
+      They are laughing.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf04.8
+  node: uz.cf04.he-they
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    uz-Latn/standard:
+      text: Oʻqi!
+      tokens: [{surface: Oʻqi, lexemes: [{lexeme: oqimoq, base: true}, {lexeme: imp.sg}]}]
+      reverse: Oʻqi
+    uz-Cyrl/standard:
+      text: Ўқи!
+      tokens: [{surface: Ўқи, lexemes: [{lexeme: oqimoq, base: true}, {lexeme: imp.sg}]}]
+      reverse: Ўқи
+  translations:
+    en: Read!
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf04.9
+  node: uz.cf04.he-they
+  forms:
+    uz-Latn/standard:
+      text: Biz oʻqiymiz.
+      tokens: [{surface: Biz, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: oʻqiymiz, lexemes: [{lexeme: oqimoq, surface: oʻqi, base: true}, {lexeme: pres, surface: y}, {lexeme: cop-1pl,
+              surface: miz}]}]
+      reverse: Biz oʻqiymiz
+    uz-Cyrl/standard:
+      text: Биз ўқиймиз.
+      tokens: [{surface: Биз, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: ўқиймиз, lexemes: [{lexeme: oqimoq, surface: ўқи, base: true}, {lexeme: pres, surface: й}, {lexeme: cop-1pl,
+              surface: миз}]}]
+      reverse: Биз ўқиймиз
+  translations:
+    en: |-
+      We read.
+      We are reading.
+      We will read.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf04.10
+  node: uz.cf04.he-they
+  forms:
+    uz-Latn/standard:
+      text: U oʻqiydi.
+      tokens: [{surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: oʻqiydi, lexemes: [{lexeme: oqimoq, surface: oʻqi, base: true}, {lexeme: pres, surface: y}, {lexeme: pres-3sg, surface: di}]}]
+      reverse: U oʻqiydi
+    uz-Cyrl/standard:
+      text: У ўқийди.
+      tokens: [{surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: ўқийди, lexemes: [{lexeme: oqimoq, surface: ўқи, base: true}, {lexeme: pres, surface: й}, {lexeme: pres-3sg, surface: ди}]}]
+      reverse: У ўқийди
+  translations:
+    en: |-
+      He reads.
+      She is reading.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf04.11
+  node: uz.cf04.the
+  forms:
+    uz-Latn/standard:
+      text: Men eshikni ochaman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: eshikni, lexemes: [{lexeme: eshik, surface: eshik, base: true}, {lexeme: acc, surface: ni}]}, {surface: ochaman,
+          lexemes: [{lexeme: ochmoq, surface: och, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: Men eshikni ochaman
+    uz-Cyrl/standard:
+      text: Мен эшикни очаман.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: эшикни, lexemes: [{lexeme: eshik, surface: эшик, base: true}, {lexeme: acc, surface: ни}]}, {surface: очаман,
+          lexemes: [{lexeme: ochmoq, surface: оч, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: Мен эшикни очаман
+  translations:
+    en: |-
+      I open the door.
+      I will open the door.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf04.12
+  node: uz.cf04.the
+  forms:
+    uz-Latn/standard:
+      text: U qutini ochadi.
+      tokens: [{surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: qutini, lexemes: [{lexeme: quti, surface: quti, base: true}, {lexeme: acc, surface: ni}]}, {surface: ochadi, lexemes: [
+            {lexeme: ochmoq, surface: och, base: true}, {lexeme: pres, surface: a}, {lexeme: pres-3sg, surface: di}]}]
+      reverse: U qutini ochadi
+    uz-Cyrl/standard:
+      text: У қутини очади.
+      tokens: [{surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: қутини, lexemes: [{lexeme: quti, surface: қути, base: true}, {lexeme: acc, surface: ни}]}, {surface: очади, lexemes: [
+            {lexeme: ochmoq, surface: оч, base: true}, {lexeme: pres, surface: а}, {lexeme: pres-3sg, surface: ди}]}]
+      reverse: У қутини очади
+  translations:
+    en: |-
+      He opens the box.
+      She will open the box.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf04.13
+  node: uz.cf04.the
+  forms:
+    uz-Latn/standard:
+      text: Biz uni oʻqiymiz.
+      tokens: [{surface: Biz, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: uni, lexemes: [{lexeme: u, surface: u, base: true}, {lexeme: acc, surface: ni}]}, {surface: oʻqiymiz, lexemes: [
+            {lexeme: oqimoq, surface: oʻqi, base: true}, {lexeme: pres, surface: y}, {lexeme: cop-1pl, surface: miz}]}]
+      reverse: Biz uni oʻqiymiz
+    uz-Cyrl/standard:
+      text: Биз уни ўқиймиз.
+      tokens: [{surface: Биз, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: уни, lexemes: [{lexeme: u, surface: у, base: true}, {lexeme: acc, surface: ни}]}, {surface: ўқиймиз, lexemes: [
+            {lexeme: oqimoq, surface: ўқи, base: true}, {lexeme: pres, surface: й}, {lexeme: cop-1pl, surface: миз}]}]
+      reverse: Биз уни ўқиймиз
+  translations:
+    en: |-
+      We read it.
+      We will read it.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf04.14
+  node: uz.cf04.the
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    uz-Latn/standard:
+      text: Sen eshikni ochasan.
+      tokens: [{surface: Sen, lexemes: [{lexeme: sen, base: true}, {lexeme: nom}]}, {surface: eshikni, lexemes: [{lexeme: eshik, surface: eshik, base: true}, {lexeme: acc, surface: ni}]}, {surface: ochasan,
+          lexemes: [{lexeme: ochmoq, surface: och, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-2sg, surface: san}]}]
+      reverse: Sen eshikni ochasan
+    uz-Cyrl/standard:
+      text: Сен эшикни очасан.
+      tokens: [{surface: Сен, lexemes: [{lexeme: sen, base: true}, {lexeme: nom}]}, {surface: эшикни, lexemes: [{lexeme: eshik, surface: эшик, base: true}, {lexeme: acc, surface: ни}]}, {surface: очасан,
+          lexemes: [{lexeme: ochmoq, surface: оч, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-2sg, surface: сан}]}]
+      reverse: Сен эшикни очасан
+  translations:
+    en: |-
+      You open the door.
+      You will open the door.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf04.15
+  node: uz.cf04.the
+  forms:
+    uz-Latn/standard:
+      text: Ular qutilarni ochadilar.
+      tokens: [{surface: Ular, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}]}, {surface: qutilarni, lexemes: [{lexeme: quti, surface: quti, base: true}, {lexeme: pl, surface: lar}, {lexeme: acc,
+              surface: ni}]}, {surface: ochadilar, lexemes: [{lexeme: ochmoq, surface: och, base: true}, {lexeme: pres, surface: a}, {lexeme: pres-3sg, surface: di}, {lexeme: p3pl, surface: lar}]}]
+      reverse: Ular qutilarni ochadilar
+    uz-Cyrl/standard:
+      text: Улар қутиларни очадилар.
+      tokens: [{surface: Улар, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}]}, {surface: қутиларни, lexemes: [{lexeme: quti, surface: қути, base: true}, {lexeme: pl, surface: лар}, {lexeme: acc,
+              surface: ни}]}, {surface: очадилар, lexemes: [{lexeme: ochmoq, surface: оч, base: true}, {lexeme: pres, surface: а}, {lexeme: pres-3sg, surface: ди}, {lexeme: p3pl, surface: лар}]}]
+      reverse: Улар қутиларни очадилар
+  translations:
+    en: |-
+      They open the boxes.
+      They will open the boxes.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf04.16
+  node: uz.cf04.not
+  forms:
+    uz-Latn/standard:
+      text: Men kulmayman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: kulmayman, lexemes: [{lexeme: kulmoq, surface: kul, base: true}, {lexeme: neg, surface: ma}, {lexeme: pres,
+              surface: y}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: Men kulmayman
+    uz-Cyrl/standard:
+      text: Мен кулмайман.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: кулмайман, lexemes: [{lexeme: kulmoq, surface: кул, base: true}, {lexeme: neg, surface: ма}, {lexeme: pres,
+              surface: й}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: Мен кулмайман
+  translations:
+    en: |-
+      I don't laugh.
+      I won't laugh.
+      I'm not laughing.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf04.17
+  node: uz.cf04.not
+  forms:
+    uz-Latn/standard:
+      text: U ketmaydi.
+      tokens: [{surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: ketmaydi, lexemes: [{lexeme: ketmoq, surface: ket, base: true}, {lexeme: neg, surface: ma}, {lexeme: pres, surface: y},
+            {lexeme: pres-3sg, surface: di}]}]
+      reverse: U ketmaydi
+    uz-Cyrl/standard:
+      text: У кетмайди.
+      tokens: [{surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: кетмайди, lexemes: [{lexeme: ketmoq, surface: кет, base: true}, {lexeme: neg, surface: ма}, {lexeme: pres, surface: й},
+            {lexeme: pres-3sg, surface: ди}]}]
+      reverse: У кетмайди
+  translations:
+    en: |-
+      He doesn't leave.
+      She won't leave.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf04.18
+  node: uz.cf04.not
+  forms:
+    uz-Latn/standard:
+      text: Biz eshikni ochmaymiz.
+      tokens: [{surface: Biz, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: eshikni, lexemes: [{lexeme: eshik, surface: eshik, base: true}, {lexeme: acc, surface: ni}]}, {surface: ochmaymiz,
+          lexemes: [{lexeme: ochmoq, surface: och, base: true}, {lexeme: neg, surface: ma}, {lexeme: pres, surface: y}, {lexeme: cop-1pl, surface: miz}]}]
+      reverse: Biz eshikni ochmaymiz
+    uz-Cyrl/standard:
+      text: Биз эшикни очмаймиз.
+      tokens: [{surface: Биз, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}]}, {surface: эшикни, lexemes: [{lexeme: eshik, surface: эшик, base: true}, {lexeme: acc, surface: ни}]}, {surface: очмаймиз,
+          lexemes: [{lexeme: ochmoq, surface: оч, base: true}, {lexeme: neg, surface: ма}, {lexeme: pres, surface: й}, {lexeme: cop-1pl, surface: миз}]}]
+      reverse: Биз эшикни очмаймиз
+  translations:
+    en: |-
+      We don't open the door.
+      We won't open the door.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf04.19
+  node: uz.cf04.not
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Siz ketasizmi?
+      tokens: [{surface: Siz, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: ketasizmi, lexemes: [{lexeme: ketmoq, surface: ket, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-2,
+              surface: siz}, {lexeme: q, surface: mi}]}]
+      reverse: Siz ketasizmi
+    uz-Cyrl/standard:
+      text: Сиз кетасизми?
+      tokens: [{surface: Сиз, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}]}, {surface: кетасизми, lexemes: [{lexeme: ketmoq, surface: кет, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-2,
+              surface: сиз}, {lexeme: q, surface: ми}]}]
+      reverse: Сиз кетасизми
+  translations:
+    en: |-
+      Are you leaving?
+      Will you leave?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf04.20
+  node: uz.cf04.not
+  forms:
+    uz-Latn/standard:
+      text: U kuladimi?
+      tokens: [{surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: kuladimi, lexemes: [{lexeme: kulmoq, surface: kul, base: true}, {lexeme: pres, surface: a}, {lexeme: pres-3sg, surface: di},
+            {lexeme: q, surface: mi}]}]
+      reverse: U kuladimi
+    uz-Cyrl/standard:
+      text: У куладими?
+      tokens: [{surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: куладими, lexemes: [{lexeme: kulmoq, surface: кул, base: true}, {lexeme: pres, surface: а}, {lexeme: pres-3sg, surface: ди},
+            {lexeme: q, surface: ми}]}]
+      reverse: У куладими
+  translations:
+    en: |-
+      Does he laugh?
+      Is she laughing?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf04.21
+  node: uz.cf04.when-why
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Qachon ketasiz?
+      tokens: [{surface: Qachon, lexeme: qachon}, {surface: ketasiz, lexemes: [{lexeme: ketmoq, surface: ket, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-2, surface: siz}]}]
+      reverse: Qachon ketasiz
+    uz-Cyrl/standard:
+      text: Қачон кетасиз?
+      tokens: [{surface: Қачон, lexeme: qachon}, {surface: кетасиз, lexemes: [{lexeme: ketmoq, surface: кет, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-2, surface: сиз}]}]
+      reverse: Қачон кетасиз
+  translations:
+    en: |-
+      When are you leaving?
+      When will you leave?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf04.22
+  node: uz.cf04.when-why
+  forms:
+    uz-Latn/standard:
+      text: Men hozir ketaman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: hozir, lexeme: hozir}, {surface: ketaman, lexemes: [{lexeme: ketmoq, surface: ket, base: true}, {lexeme: pres,
+              surface: a}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: Men hozir ketaman
+    uz-Cyrl/standard:
+      text: Мен ҳозир кетаман.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: ҳозир, lexeme: hozir}, {surface: кетаман, lexemes: [{lexeme: ketmoq, surface: кет, base: true}, {lexeme: pres,
+              surface: а}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: Мен ҳозир кетаман
+  translations:
+    en: |-
+      I'm leaving now.
+      I am leaving now.
+      I'll leave now.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf04.23
+  node: uz.cf04.when-why
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    uz-Latn/standard:
+      text: Nega kulasan?
+      tokens: [{surface: Nega, lexeme: nega}, {surface: kulasan, lexemes: [{lexeme: kulmoq, surface: kul, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-2sg, surface: san}]}]
+      reverse: Nega kulasan
+    uz-Cyrl/standard:
+      text: Нега куласан?
+      tokens: [{surface: Нега, lexeme: nega}, {surface: куласан, lexemes: [{lexeme: kulmoq, surface: кул, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-2sg, surface: сан}]}]
+      reverse: Нега куласан
+  translations:
+    en: |-
+      Why are you laughing?
+      Why do you laugh?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf04.24
+  node: uz.cf04.when-why
+  forms:
+    uz-Latn/standard:
+      text: Keyin oʻqiymiz.
+      tokens: [{surface: Keyin, lexeme: keyin}, {surface: oʻqiymiz, lexemes: [{lexeme: oqimoq, surface: oʻqi, base: true}, {lexeme: pres, surface: y}, {lexeme: cop-1pl, surface: miz}]}]
+      reverse: Keyin oʻqiymiz
+    uz-Cyrl/standard:
+      text: Кейин ўқиймиз.
+      tokens: [{surface: Кейин, lexeme: keyin}, {surface: ўқиймиз, lexemes: [{lexeme: oqimoq, surface: ўқи, base: true}, {lexeme: pres, surface: й}, {lexeme: cop-1pl, surface: миз}]}]
+      reverse: Кейин ўқиймиз
+  translations:
+    en: |-
+      We will read later.
+      Then we'll read.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cf04.25
+  node: uz.cf04.when-why
+  forms:
+    uz-Latn/standard:
+      text: U qachon ketadi?
+      tokens: [{surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: qachon, lexeme: qachon}, {surface: ketadi, lexemes: [{lexeme: ketmoq, surface: ket, base: true}, {lexeme: pres,
+              surface: a}, {lexeme: pres-3sg, surface: di}]}]
+      reverse: U qachon ketadi
+    uz-Cyrl/standard:
+      text: У қачон кетади?
+      tokens: [{surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: қачон, lexeme: qachon}, {surface: кетади, lexemes: [{lexeme: ketmoq, surface: кет, base: true}, {lexeme: pres, surface: а},
+            {lexeme: pres-3sg, surface: ди}]}]
+      reverse: У қачон кетади
+  translations:
+    en: |-
+      When is he leaving?
+      When will she leave?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft

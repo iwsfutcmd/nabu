@@ -1,0 +1,458 @@
+# uz's closed-first track (ADR 0162), vocabulary phase, unit 6: buying fruit and vegetables. The main track's words;
+# new sentences and a story.
+# Written by the track's generator (reference library: nabu/notes/uz/closed); drafted by an LLM, every sentence REVIEW.
+id: cv06
+title:
+  en: At the bazaar
+cefr: A1
+phase: vocabulary
+nodes:
+- id: uz.cv06.fruit
+  kind: lesson
+  introduces:
+  - lexeme:meva
+  - lexeme:uzum
+  - lexeme:shirin
+  - lexeme:qovun
+  - lexeme:tarvuz
+  - lexeme:yoqmoq
+- id: uz.cv06.buy
+  kind: lesson
+  introduces:
+  - lexeme:kilo
+  - lexeme:som
+  - lexeme:qimmat
+  - lexeme:arzon
+  - lexeme:sotuvchi
+  - lexeme:sotmoq
+  - lexeme:boshqa
+- id: uz.cv06.vegetables
+  kind: lesson
+  introduces:
+  - lexeme:sabzi
+  - lexeme:piyoz
+  - lexeme:pomidor
+  - lexeme:xohlamoq
+- id: uz.cv06.story
+  kind: story
+sentences:
+- id: s.cv06.1
+  node: uz.cv06.fruit
+  forms:
+    uz-Latn/standard:
+      text: Bozorda meva koʻp.
+      tokens: [{surface: Bozorda, lexemes: [{lexeme: bozor, surface: Bozor, base: true}, {lexeme: loc, surface: da}]}, {surface: meva, lexemes: [{lexeme: meva, base: true}, {lexeme: nom}]}, {surface: koʻp,
+          lexeme: kop}]
+      reverse: Bozorda meva koʻp
+    uz-Cyrl/standard:
+      text: Бозорда мева кўп.
+      tokens: [{surface: Бозорда, lexemes: [{lexeme: bozor, surface: Бозор, base: true}, {lexeme: loc, surface: да}]}, {surface: мева, lexemes: [{lexeme: meva, base: true}, {lexeme: nom}]}, {surface: кўп,
+          lexeme: kop}]
+      reverse: Бозорда мева кўп
+  translations:
+    en: |-
+      There is a lot of fruit at the bazaar.
+      The market has a lot of fruit.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv06.2
+  node: uz.cv06.fruit
+  forms:
+    uz-Latn/standard:
+      text: Uzum shirin.
+      tokens: [{surface: Uzum, lexemes: [{lexeme: uzum, base: true}, {lexeme: nom}]}, {surface: shirin, lexeme: shirin}]
+      reverse: Uzum shirin
+    uz-Cyrl/standard:
+      text: Узум ширин.
+      tokens: [{surface: Узум, lexemes: [{lexeme: uzum, base: true}, {lexeme: nom}]}, {surface: ширин, lexeme: shirin}]
+      reverse: Узум ширин
+  translations:
+    en: The grapes are sweet.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv06.3
+  node: uz.cv06.fruit
+  forms:
+    uz-Latn/standard:
+      text: Qovun va tarvuz bormi?
+      tokens: [{surface: Qovun, lexemes: [{lexeme: qovun, base: true}, {lexeme: nom}]}, {surface: va, lexeme: va}, {surface: tarvuz, lexemes: [{lexeme: tarvuz, base: true}, {lexeme: nom}]}, {surface: bormi,
+          lexemes: [{lexeme: bor, surface: bor, base: true}, {lexeme: q, surface: mi}]}]
+      reverse: Qovun va tarvuz bormi
+    uz-Cyrl/standard:
+      text: Қовун ва тарвуз борми?
+      tokens: [{surface: Қовун, lexemes: [{lexeme: qovun, base: true}, {lexeme: nom}]}, {surface: ва, lexeme: va}, {surface: тарвуз, lexemes: [{lexeme: tarvuz, base: true}, {lexeme: nom}]}, {surface: борми,
+          lexemes: [{lexeme: bor, surface: бор, base: true}, {lexeme: q, surface: ми}]}]
+      reverse: Қовун ва тарвуз борми
+  translations:
+    en: |-
+      Are there melons and watermelons?
+      Do you have melons and watermelons?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv06.4
+  node: uz.cv06.fruit
+  forms:
+    uz-Latn/standard:
+      text: Menga uzum yoqadi.
+      tokens: [{surface: Menga, lexemes: [{lexeme: men, surface: Men, base: true}, {lexeme: dat, surface: ga}]}, {surface: uzum, lexemes: [{lexeme: uzum, base: true}, {lexeme: nom}]}, {surface: yoqadi,
+          lexemes: [{lexeme: yoqmoq, surface: yoq, base: true}, {lexeme: pres, surface: a}, {lexeme: pres-3sg, surface: di}]}]
+      reverse: Menga uzum yoqadi
+    uz-Cyrl/standard:
+      text: Менга узум ёқади.
+      tokens: [{surface: Менга, lexemes: [{lexeme: men, surface: Мен, base: true}, {lexeme: dat, surface: га}]}, {surface: узум, lexemes: [{lexeme: uzum, base: true}, {lexeme: nom}]}, {surface: ёқади, lexemes: [
+            {lexeme: yoqmoq, surface: ёқ, base: true}, {lexeme: pres, surface: а}, {lexeme: pres-3sg, surface: ди}]}]
+      reverse: Менга узум ёқади
+  translations:
+    en: I like grapes.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv06.5
+  node: uz.cv06.fruit
+  forms:
+    uz-Latn/standard:
+      text: Bu qovun eng shirin.
+      tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: qovun, lexemes: [{lexeme: qovun, base: true}, {lexeme: nom}]}, {surface: eng, lexeme: eng}, {surface: shirin,
+          lexeme: shirin}]
+      reverse: Bu qovun eng shirin
+    uz-Cyrl/standard:
+      text: Бу қовун энг ширин.
+      tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: қовун, lexemes: [{lexeme: qovun, base: true}, {lexeme: nom}]}, {surface: энг, lexeme: eng}, {surface: ширин, lexeme: shirin}]
+      reverse: Бу қовун энг ширин
+  translations:
+    en: This melon is the sweetest.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv06.6
+  node: uz.cv06.buy
+  forms:
+    uz-Latn/standard:
+      text: Bir kilo uzum qancha?
+      tokens: [{surface: Bir, lexeme: bir}, {surface: kilo, lexemes: [{lexeme: kilo, base: true}, {lexeme: nom}]}, {surface: uzum, lexemes: [{lexeme: uzum, base: true}, {lexeme: nom}]}, {surface: qancha,
+          lexeme: qancha}]
+      reverse: Bir kilo uzum qancha
+    uz-Cyrl/standard:
+      text: Бир кило узум қанча?
+      tokens: [{surface: Бир, lexeme: bir}, {surface: кило, lexemes: [{lexeme: kilo, base: true}, {lexeme: nom}]}, {surface: узум, lexemes: [{lexeme: uzum, base: true}, {lexeme: nom}]}, {surface: қанча,
+          lexeme: qancha}]
+      reverse: Бир кило узум қанча
+  translations:
+    en: |-
+      How much is a kilo of grapes?
+      How much for one kilo of grapes?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv06.7
+  node: uz.cv06.buy
+  forms:
+    uz-Latn/standard:
+      text: Bir kilo olma besh ming soʻm.
+      tokens: [{surface: Bir, lexeme: bir}, {surface: kilo, lexemes: [{lexeme: kilo, base: true}, {lexeme: nom}]}, {surface: olma, lexemes: [{lexeme: olma, base: true}, {lexeme: nom}]}, {surface: besh,
+          lexeme: besh}, {surface: ming, lexeme: ming}, {surface: soʻm, lexemes: [{lexeme: som, base: true}, {lexeme: nom}]}]
+      reverse: Bir kilo olma besh ming soʻm
+    uz-Cyrl/standard:
+      text: Бир кило олма беш минг сўм.
+      tokens: [{surface: Бир, lexeme: bir}, {surface: кило, lexemes: [{lexeme: kilo, base: true}, {lexeme: nom}]}, {surface: олма, lexemes: [{lexeme: olma, base: true}, {lexeme: nom}]}, {surface: беш, lexeme: besh},
+        {surface: минг, lexeme: ming}, {surface: сўм, lexemes: [{lexeme: som, base: true}, {lexeme: nom}]}]
+      reverse: Бир кило олма беш минг сўм
+  translations:
+    en: |-
+      A kilo of apples is five thousand soʻm.
+      One kilo of apples costs five thousand soʻm.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv06.8
+  node: uz.cv06.buy
+  forms:
+    uz-Latn/standard:
+      text: Uzum qimmat, olma arzon.
+      tokens: [{surface: Uzum, lexemes: [{lexeme: uzum, base: true}, {lexeme: nom}]}, {surface: qimmat, lexeme: qimmat}, {surface: olma, lexemes: [{lexeme: olma, base: true}, {lexeme: nom}]}, {surface: arzon,
+          lexeme: arzon}]
+      reverse: Uzum qimmat olma arzon
+    uz-Cyrl/standard:
+      text: Узум қиммат, олма арзон.
+      tokens: [{surface: Узум, lexemes: [{lexeme: uzum, base: true}, {lexeme: nom}]}, {surface: қиммат, lexeme: qimmat}, {surface: олма, lexemes: [{lexeme: olma, base: true}, {lexeme: nom}]}, {surface: арзон,
+          lexeme: arzon}]
+      reverse: Узум қиммат олма арзон
+  translations:
+    en: The grapes are expensive, the apples are cheap.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv06.9
+  node: uz.cv06.buy
+  forms:
+    uz-Latn/standard:
+      text: Men ikki kilo olma olaman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: ikki, lexeme: ikki}, {surface: kilo, lexemes: [{lexeme: kilo, base: true}, {lexeme: nom}]}, {surface: olma,
+          lexemes: [{lexeme: olma, base: true}, {lexeme: nom}]}, {surface: olaman, lexemes: [{lexeme: olmoq, surface: ol, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: Men ikki kilo olma olaman
+    uz-Cyrl/standard:
+      text: Мен икки кило олма оламан.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: икки, lexeme: ikki}, {surface: кило, lexemes: [{lexeme: kilo, base: true}, {lexeme: nom}]}, {surface: олма,
+          lexemes: [{lexeme: olma, base: true}, {lexeme: nom}]}, {surface: оламан, lexemes: [{lexeme: olmoq, surface: ол, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: Мен икки кило олма оламан
+  translations:
+    en: |-
+      I'll take two kilos of apples.
+      I'm buying two kilos of apples.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv06.10
+  node: uz.cv06.buy
+  forms:
+    uz-Latn/standard:
+      text: Sotuvchi tarvuz sotadi.
+      tokens: [{surface: Sotuvchi, lexemes: [{lexeme: sotuvchi, base: true}, {lexeme: nom}]}, {surface: tarvuz, lexemes: [{lexeme: tarvuz, base: true}, {lexeme: nom}]}, {surface: sotadi, lexemes: [{lexeme: sotmoq,
+              surface: sot, base: true}, {lexeme: pres, surface: a}, {lexeme: pres-3sg, surface: di}]}]
+      reverse: Sotuvchi tarvuz sotadi
+    uz-Cyrl/standard:
+      text: Сотувчи тарвуз сотади.
+      tokens: [{surface: Сотувчи, lexemes: [{lexeme: sotuvchi, base: true}, {lexeme: nom}]}, {surface: тарвуз, lexemes: [{lexeme: tarvuz, base: true}, {lexeme: nom}]}, {surface: сотади, lexemes: [{lexeme: sotmoq,
+              surface: сот, base: true}, {lexeme: pres, surface: а}, {lexeme: pres-3sg, surface: ди}]}]
+      reverse: Сотувчи тарвуз сотади
+  translations:
+    en: |-
+      The seller sells watermelons.
+      The vendor is selling watermelons.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv06.11
+  node: uz.cv06.buy
+  forms:
+    uz-Latn/standard:
+      text: Boshqa nima kerak?
+      tokens: [{surface: Boshqa, lexeme: boshqa}, {surface: nima, lexemes: [{lexeme: nima, base: true}, {lexeme: nom}]}, {surface: kerak, lexeme: kerak}]
+      reverse: Boshqa nima kerak
+    uz-Cyrl/standard:
+      text: Бошқа нима керак?
+      tokens: [{surface: Бошқа, lexeme: boshqa}, {surface: нима, lexemes: [{lexeme: nima, base: true}, {lexeme: nom}]}, {surface: керак, lexeme: kerak}]
+      reverse: Бошқа нима керак
+  translations:
+    en: |-
+      What else is needed?
+      What else do you need?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv06.12
+  node: uz.cv06.vegetables
+  forms:
+    uz-Latn/standard:
+      text: Oshga sabzi va piyoz kerak.
+      tokens: [{surface: Oshga, lexemes: [{lexeme: osh, surface: Osh, base: true}, {lexeme: dat, surface: ga}]}, {surface: sabzi, lexemes: [{lexeme: sabzi, base: true}, {lexeme: nom}]}, {surface: va, lexeme: va},
+        {surface: piyoz, lexemes: [{lexeme: piyoz, base: true}, {lexeme: nom}]}, {surface: kerak, lexeme: kerak}]
+      reverse: Oshga sabzi va piyoz kerak
+    uz-Cyrl/standard:
+      text: Ошга сабзи ва пиёз керак.
+      tokens: [{surface: Ошга, lexemes: [{lexeme: osh, surface: Ош, base: true}, {lexeme: dat, surface: га}]}, {surface: сабзи, lexemes: [{lexeme: sabzi, base: true}, {lexeme: nom}]}, {surface: ва, lexeme: va},
+        {surface: пиёз, lexemes: [{lexeme: piyoz, base: true}, {lexeme: nom}]}, {surface: керак, lexeme: kerak}]
+      reverse: Ошга сабзи ва пиёз керак
+  translations:
+    en: |-
+      Plov needs carrots and onions.
+      For plov you need carrots and onions.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv06.13
+  node: uz.cv06.vegetables
+  forms:
+    uz-Latn/standard:
+      text: Pomidor bormi?
+      tokens: [{surface: Pomidor, lexemes: [{lexeme: pomidor, base: true}, {lexeme: nom}]}, {surface: bormi, lexemes: [{lexeme: bor, surface: bor, base: true}, {lexeme: q, surface: mi}]}]
+      reverse: Pomidor bormi
+    uz-Cyrl/standard:
+      text: Помидор борми?
+      tokens: [{surface: Помидор, lexemes: [{lexeme: pomidor, base: true}, {lexeme: nom}]}, {surface: борми, lexemes: [{lexeme: bor, surface: бор, base: true}, {lexeme: q, surface: ми}]}]
+      reverse: Помидор борми
+  translations:
+    en: |-
+      Are there tomatoes?
+      Do you have tomatoes?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv06.14
+  node: uz.cv06.vegetables
+  forms:
+    uz-Latn/standard:
+      text: Men sabzi olmoqchiman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: sabzi, lexemes: [{lexeme: sabzi, base: true}, {lexeme: nom}]}, {surface: olmoqchiman, lexemes: [{lexeme: olmoq,
+              surface: ol, base: true}, {lexeme: want, surface: moqchi}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: Men sabzi olmoqchiman
+    uz-Cyrl/standard:
+      text: Мен сабзи олмоқчиман.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: сабзи, lexemes: [{lexeme: sabzi, base: true}, {lexeme: nom}]}, {surface: олмоқчиман, lexemes: [{lexeme: olmoq,
+              surface: ол, base: true}, {lexeme: want, surface: моқчи}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: Мен сабзи олмоқчиман
+  translations:
+    en: I want to buy carrots.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv06.15
+  node: uz.cv06.vegetables
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Nima xohlaysiz?
+      tokens: [{surface: Nima, lexemes: [{lexeme: nima, base: true}, {lexeme: nom}]}, {surface: xohlaysiz, lexemes: [{lexeme: xohlamoq, surface: xohla, base: true}, {lexeme: pres, surface: y}, {lexeme: cop-2,
+              surface: siz}]}]
+      reverse: Nima xohlaysiz
+    uz-Cyrl/standard:
+      text: Нима хоҳлайсиз?
+      tokens: [{surface: Нима, lexemes: [{lexeme: nima, base: true}, {lexeme: nom}]}, {surface: хоҳлайсиз, lexemes: [{lexeme: xohlamoq, surface: хоҳла, base: true}, {lexeme: pres, surface: й}, {lexeme: cop-2,
+              surface: сиз}]}]
+      reverse: Нима хоҳлайсиз
+  translations:
+    en: |-
+      What do you want?
+      What would you like?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv06.16
+  node: uz.cv06.vegetables
+  forms:
+    uz-Latn/standard:
+      text: Piyoz arzonroq.
+      tokens: [{surface: Piyoz, lexemes: [{lexeme: piyoz, base: true}, {lexeme: nom}]}, {surface: arzonroq, lexemes: [{lexeme: arzon, surface: arzon, base: true}, {lexeme: comp, surface: roq}]}]
+      reverse: Piyoz arzonroq
+    uz-Cyrl/standard:
+      text: Пиёз арзонроқ.
+      tokens: [{surface: Пиёз, lexemes: [{lexeme: piyoz, base: true}, {lexeme: nom}]}, {surface: арзонроқ, lexemes: [{lexeme: arzon, surface: арзон, base: true}, {lexeme: comp, surface: роқ}]}]
+      reverse: Пиёз арзонроқ
+  translations:
+    en: |-
+      The onions are cheaper.
+      Onions are cheaper.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+stories:
+- id: uz.story.cv06
+  node: uz.cv06.story
+  title:
+    en: A melon
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+  characters:
+  - id: malika
+    speaker: f
+    name:
+      uz-Latn/standard: Malika
+      uz-Cyrl/standard: Малика
+  - id: sotuvchi
+    name:
+      uz-Latn/standard: Sotuvchi
+      uz-Cyrl/standard: Сотувчи
+  steps:
+  - line:
+      speaker: sotuvchi
+      forms:
+        uz-Latn/standard:
+          text: Marhamat! Nima xohlaysiz?
+          tokens: [{surface: Marhamat, lexeme: marhamat}, {surface: Nima, lexemes: [{lexeme: nima, base: true}, {lexeme: nom}]}, {surface: xohlaysiz, lexemes: [{lexeme: xohlamoq, surface: xohla, base: true},
+                {lexeme: pres, surface: y}, {lexeme: cop-2, surface: siz}]}]
+        uz-Cyrl/standard:
+          text: Марҳамат! Нима хоҳлайсиз?
+          tokens: [{surface: Марҳамат, lexeme: marhamat}, {surface: Нима, lexemes: [{lexeme: nima, base: true}, {lexeme: nom}]}, {surface: хоҳлайсиз, lexemes: [{lexeme: xohlamoq, surface: хоҳла, base: true},
+                {lexeme: pres, surface: й}, {lexeme: cop-2, surface: сиз}]}]
+      translations:
+        en: Welcome! What would you like?
+  - line:
+      speaker: malika
+      forms:
+        uz-Latn/standard:
+          text: Qovun qancha?
+          tokens: [{surface: Qovun, lexemes: [{lexeme: qovun, base: true}, {lexeme: nom}]}, {surface: qancha, lexeme: qancha}]
+        uz-Cyrl/standard:
+          text: Қовун қанча?
+          tokens: [{surface: Қовун, lexemes: [{lexeme: qovun, base: true}, {lexeme: nom}]}, {surface: қанча, lexeme: qancha}]
+      translations:
+        en: How much is the melon?
+  - line:
+      speaker: sotuvchi
+      forms:
+        uz-Latn/standard:
+          text: Bu qovun juda shirin. Bir kilosi oʻn ming soʻm.
+          tokens: [{surface: Bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: qovun, lexemes: [{lexeme: qovun, base: true}, {lexeme: nom}]}, {surface: juda, lexeme: juda}, {surface: shirin,
+              lexeme: shirin}, {surface: Bir, lexeme: bir}, {surface: kilosi, lexemes: [{lexeme: kilo, surface: kilo, base: true}, {lexeme: poss-3, surface: si}, {lexeme: nom}]}, {surface: oʻn, lexeme: 'on'},
+            {surface: ming, lexeme: ming}, {surface: soʻm, lexemes: [{lexeme: som, base: true}, {lexeme: nom}]}]
+        uz-Cyrl/standard:
+          text: Бу қовун жуда ширин. Бир килоси ўн минг сўм.
+          tokens: [{surface: Бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: қовун, lexemes: [{lexeme: qovun, base: true}, {lexeme: nom}]}, {surface: жуда, lexeme: juda}, {surface: ширин,
+              lexeme: shirin}, {surface: Бир, lexeme: bir}, {surface: килоси, lexemes: [{lexeme: kilo, surface: кило, base: true}, {lexeme: poss-3, surface: си}, {lexeme: nom}]}, {surface: ўн, lexeme: 'on'},
+            {surface: минг, lexeme: ming}, {surface: сўм, lexemes: [{lexeme: som, base: true}, {lexeme: nom}]}]
+      translations:
+        en: This melon is very sweet. Ten thousand soʻm a kilo.
+  - line:
+      speaker: malika
+      forms:
+        uz-Latn/standard:
+          text: Qimmat! Arzonroq qovun yoʻqmi?
+          tokens: [{surface: Qimmat, lexeme: qimmat}, {surface: Arzonroq, lexemes: [{lexeme: arzon, surface: Arzon, base: true}, {lexeme: comp, surface: roq}]}, {surface: qovun, lexemes: [{lexeme: qovun,
+                  base: true}, {lexeme: nom}]}, {surface: yoʻqmi, lexemes: [{lexeme: yoq, surface: yoʻq, base: true}, {lexeme: q, surface: mi}]}]
+        uz-Cyrl/standard:
+          text: Қиммат! Арзонроқ қовун йўқми?
+          tokens: [{surface: Қиммат, lexeme: qimmat}, {surface: Арзонроқ, lexemes: [{lexeme: arzon, surface: Арзон, base: true}, {lexeme: comp, surface: роқ}]}, {surface: қовун, lexemes: [{lexeme: qovun,
+                  base: true}, {lexeme: nom}]}, {surface: йўқми, lexemes: [{lexeme: yoq, surface: йўқ, base: true}, {lexeme: q, surface: ми}]}]
+      translations:
+        en: That's expensive! Isn't there a cheaper melon?
+  - choose:
+      prompt:
+        en: What does Malika think of the price?
+      options:
+      - en: It is expensive
+      - en: It is cheap
+      - en: It is fine
+      answer: 0
+  - line:
+      speaker: sotuvchi
+      forms:
+        uz-Latn/standard:
+          text: Mana, bu arzonroq. Ammo u qovun eng shirin!
+          tokens: [{surface: Mana, lexeme: mana}, {surface: bu, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: arzonroq, lexemes: [{lexeme: arzon, surface: arzon, base: true}, {lexeme: comp,
+                  surface: roq}]}, {surface: Ammo, lexeme: ammo}, {surface: u, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: qovun, lexemes: [{lexeme: qovun, base: true}, {lexeme: nom}]},
+            {surface: eng, lexeme: eng}, {surface: shirin, lexeme: shirin}]
+        uz-Cyrl/standard:
+          text: Мана, бу арзонроқ. Аммо у қовун энг ширин!
+          tokens: [{surface: Мана, lexeme: mana}, {surface: бу, lexemes: [{lexeme: bu, base: true}, {lexeme: nom}]}, {surface: арзонроқ, lexemes: [{lexeme: arzon, surface: арзон, base: true}, {lexeme: comp,
+                  surface: роқ}]}, {surface: Аммо, lexeme: ammo}, {surface: у, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: қовун, lexemes: [{lexeme: qovun, base: true}, {lexeme: nom}]},
+            {surface: энг, lexeme: eng}, {surface: ширин, lexeme: shirin}]
+      translations:
+        en: Here, this one is cheaper. But that melon is the sweetest!
+  - line:
+      speaker: malika
+      forms:
+        uz-Latn/standard:
+          text: Yaxshi, u qovunni olaman.
+          tokens: [{surface: Yaxshi, lexeme: yaxshi}, {surface: u, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: qovunni, lexemes: [{lexeme: qovun, surface: qovun, base: true}, {lexeme: acc,
+                  surface: ni}]}, {surface: olaman, lexemes: [{lexeme: olmoq, surface: ol, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1sg, surface: man}]}]
+        uz-Cyrl/standard:
+          text: Яхши, у қовунни оламан.
+          tokens: [{surface: Яхши, lexeme: yaxshi}, {surface: у, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: қовунни, lexemes: [{lexeme: qovun, surface: қовун, base: true}, {lexeme: acc,
+                  surface: ни}]}, {surface: оламан, lexemes: [{lexeme: olmoq, surface: ол, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-1sg, surface: ман}]}]
+      translations:
+        en: All right, I'll take that melon.
+  - choose:
+      prompt:
+        en: Which melon does Malika buy?
+      options:
+      - en: The sweetest one
+      - en: The cheaper one
+      - en: No melon
+      answer: 0

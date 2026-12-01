@@ -1,0 +1,461 @@
+# uz's closed-first track (ADR 0162), vocabulary phase, unit 4: going about the city. The main track's words; new
+# sentences and a story.
+# Written by the track's generator (reference library: nabu/notes/uz/closed); drafted by an LLM, every sentence REVIEW.
+id: cv04
+title:
+  en: Around town
+cefr: A1
+phase: vocabulary
+nodes:
+- id: uz.cv04.go
+  kind: lesson
+  introduces:
+  - lexeme:bozor
+  - lexeme:bormoq
+  - lexeme:ish
+  - lexeme:shahar
+  - lexeme:markaz
+- id: uz.cv04.how
+  kind: lesson
+  introduces:
+  - lexeme:avtobus
+  - lexeme:metro
+  - lexeme:yaqin
+  - lexeme:uzoq
+  - lexeme:piyoda
+  - lexeme:mashina
+- id: uz.cv04.way
+  kind: lesson
+  introduces:
+  - lexeme:kechirmoq
+  - lexeme:bekat
+  - lexeme:togri
+  - lexeme:chap
+  - lexeme:burilmoq
+  - lexeme:ong
+- id: uz.cv04.story
+  kind: story
+sentences:
+- id: s.cv04.1
+  node: uz.cv04.go
+  forms:
+    uz-Latn/standard:
+      text: Men bozorga boraman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: bozorga, lexemes: [{lexeme: bozor, surface: bozor, base: true}, {lexeme: dat, surface: ga}]}, {surface: boraman,
+          lexemes: [{lexeme: bormoq, surface: bor, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: Men bozorga boraman
+    uz-Cyrl/standard:
+      text: Мен бозорга бораман.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: бозорга, lexemes: [{lexeme: bozor, surface: бозор, base: true}, {lexeme: dat, surface: га}]}, {surface: бораман,
+          lexemes: [{lexeme: bormoq, surface: бор, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: Мен бозорга бораман
+  translations:
+    en: |-
+      I am going to the bazaar.
+      I'm going to the market.
+      I go to the bazaar.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv04.2
+  node: uz.cv04.go
+  forms:
+    uz-Latn/standard:
+      text: Otam ishga ketdi.
+      tokens: [{surface: Otam, lexemes: [{lexeme: ota, surface: Ota, base: true}, {lexeme: poss-1sg, surface: m}, {lexeme: nom}]}, {surface: ishga, lexemes: [{lexeme: ish, surface: ish, base: true}, {lexeme: dat,
+              surface: ga}]}, {surface: ketdi, lexemes: [{lexeme: ketmoq, surface: ket, base: true}, {lexeme: past, surface: di}, {lexeme: p3}]}]
+      reverse: Otam ishga ketdi
+    uz-Cyrl/standard:
+      text: Отам ишга кетди.
+      tokens: [{surface: Отам, lexemes: [{lexeme: ota, surface: Ота, base: true}, {lexeme: poss-1sg, surface: м}, {lexeme: nom}]}, {surface: ишга, lexemes: [{lexeme: ish, surface: иш, base: true}, {lexeme: dat,
+              surface: га}]}, {surface: кетди, lexemes: [{lexeme: ketmoq, surface: кет, base: true}, {lexeme: past, surface: ди}, {lexeme: p3}]}]
+      reverse: Отам ишга кетди
+  translations:
+    en: |-
+      My father went to work.
+      My dad left for work.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv04.3
+  node: uz.cv04.go
+  forms:
+    uz-Latn/standard:
+      text: Bolalar maktabdan keladi.
+      tokens: [{surface: Bolalar, lexemes: [{lexeme: bola, surface: Bola, base: true}, {lexeme: pl, surface: lar}, {lexeme: nom}]}, {surface: maktabdan, lexemes: [{lexeme: maktab, surface: maktab, base: true},
+            {lexeme: abl, surface: dan}]}, {surface: keladi, lexemes: [{lexeme: kelmoq, surface: kel, base: true}, {lexeme: pres, surface: a}, {lexeme: pres-3sg, surface: di}]}]
+      reverse: Bolalar maktabdan keladi
+    uz-Cyrl/standard:
+      text: Болалар мактабдан келади.
+      tokens: [{surface: Болалар, lexemes: [{lexeme: bola, surface: Бола, base: true}, {lexeme: pl, surface: лар}, {lexeme: nom}]}, {surface: мактабдан, lexemes: [{lexeme: maktab, surface: мактаб, base: true},
+            {lexeme: abl, surface: дан}]}, {surface: келади, lexemes: [{lexeme: kelmoq, surface: кел, base: true}, {lexeme: pres, surface: а}, {lexeme: pres-3sg, surface: ди}]}]
+      reverse: Болалар мактабдан келади
+  translations:
+    en: |-
+      The children are coming from school.
+      The kids come from school.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv04.4
+  node: uz.cv04.go
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Qayerga borasiz?
+      tokens: [{surface: Qayerga, lexemes: [{lexeme: qayer, surface: Qayer, base: true}, {lexeme: dat, surface: ga}]}, {surface: borasiz, lexemes: [{lexeme: bormoq, surface: bor, base: true}, {lexeme: pres,
+              surface: a}, {lexeme: cop-2, surface: siz}]}]
+      reverse: Qayerga borasiz
+    uz-Cyrl/standard:
+      text: Қаерга борасиз?
+      tokens: [{surface: Қаерга, lexemes: [{lexeme: qayer, surface: Қаер, base: true}, {lexeme: dat, surface: га}]}, {surface: борасиз, lexemes: [{lexeme: bormoq, surface: бор, base: true}, {lexeme: pres,
+              surface: а}, {lexeme: cop-2, surface: сиз}]}]
+      reverse: Қаерга борасиз
+  translations:
+    en: Where are you going?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv04.5
+  node: uz.cv04.go
+  forms:
+    uz-Latn/standard:
+      text: Shahar markaziga.
+      tokens: [{surface: Shahar, lexemes: [{lexeme: shahar, base: true}, {lexeme: nom}]}, {surface: markaziga, lexemes: [{lexeme: markaz, surface: markaz, base: true}, {lexeme: poss-3, surface: i}, {lexeme: dat,
+              surface: ga}]}]
+      reverse: Shahar markaziga
+    uz-Cyrl/standard:
+      text: Шаҳар марказига.
+      tokens: [{surface: Шаҳар, lexemes: [{lexeme: shahar, base: true}, {lexeme: nom}]}, {surface: марказига, lexemes: [{lexeme: markaz, surface: марказ, base: true}, {lexeme: poss-3, surface: и}, {lexeme: dat,
+              surface: га}]}]
+      reverse: Шаҳар марказига
+  translations:
+    en: |-
+      To the city centre.
+      To the city center.
+      To the centre of town.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv04.6
+  node: uz.cv04.how
+  forms:
+    uz-Latn/standard:
+      text: Men avtobusda boraman.
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: avtobusda, lexemes: [{lexeme: avtobus, surface: avtobus, base: true}, {lexeme: loc, surface: da}]}, {surface: boraman,
+          lexemes: [{lexeme: bormoq, surface: bor, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1sg, surface: man}]}]
+      reverse: Men avtobusda boraman
+    uz-Cyrl/standard:
+      text: Мен автобусда бораман.
+      tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: автобусда, lexemes: [{lexeme: avtobus, surface: автобус, base: true}, {lexeme: loc, surface: да}]}, {surface: бораман,
+          lexemes: [{lexeme: bormoq, surface: бор, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-1sg, surface: ман}]}]
+      reverse: Мен автобусда бораман
+  translations:
+    en: |-
+      I go by bus.
+      I'm going by bus.
+      I will go by bus.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv04.7
+  node: uz.cv04.how
+  forms:
+    uz-Latn/standard:
+      text: Metro yaqin.
+      tokens: [{surface: Metro, lexemes: [{lexeme: metro, base: true}, {lexeme: nom}]}, {surface: yaqin, lexeme: yaqin}]
+      reverse: Metro yaqin
+    uz-Cyrl/standard:
+      text: Метро яқин.
+      tokens: [{surface: Метро, lexemes: [{lexeme: metro, base: true}, {lexeme: nom}]}, {surface: яқин, lexeme: yaqin}]
+      reverse: Метро яқин
+  translations:
+    en: |-
+      The metro is near.
+      The metro is close.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv04.8
+  node: uz.cv04.how
+  forms:
+    uz-Latn/standard:
+      text: Bozor uzoqmi?
+      tokens: [{surface: Bozor, lexemes: [{lexeme: bozor, base: true}, {lexeme: nom}]}, {surface: uzoqmi, lexemes: [{lexeme: uzoq, surface: uzoq, base: true}, {lexeme: q, surface: mi}]}]
+      reverse: Bozor uzoqmi
+    uz-Cyrl/standard:
+      text: Бозор узоқми?
+      tokens: [{surface: Бозор, lexemes: [{lexeme: bozor, base: true}, {lexeme: nom}]}, {surface: узоқми, lexemes: [{lexeme: uzoq, surface: узоқ, base: true}, {lexeme: q, surface: ми}]}]
+      reverse: Бозор узоқми
+  translations:
+    en: |-
+      Is the bazaar far?
+      Is the market far?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv04.9
+  node: uz.cv04.how
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Yoʻq, piyoda boring.
+      tokens: [{surface: Yoʻq, lexeme: yoq}, {surface: piyoda, lexeme: piyoda}, {surface: boring, lexemes: [{lexeme: bormoq, surface: bor, base: true}, {lexeme: imp, surface: ing}]}]
+      reverse: Yoʻq piyoda boring
+    uz-Cyrl/standard:
+      text: Йўқ, пиёда боринг.
+      tokens: [{surface: Йўқ, lexeme: yoq}, {surface: пиёда, lexeme: piyoda}, {surface: боринг, lexemes: [{lexeme: bormoq, surface: бор, base: true}, {lexeme: imp, surface: инг}]}]
+      reverse: Йўқ пиёда боринг
+  translations:
+    en: |-
+      No, walk.
+      No, go on foot.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv04.10
+  node: uz.cv04.how
+  forms:
+    uz-Latn/standard:
+      text: Ular mashinada keldi.
+      tokens: [{surface: Ular, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}]}, {surface: mashinada, lexemes: [{lexeme: mashina, surface: mashina, base: true}, {lexeme: loc, surface: da}]}, {surface: keldi,
+          lexemes: [{lexeme: kelmoq, surface: kel, base: true}, {lexeme: past, surface: di}, {lexeme: p3}]}]
+      reverse: Ular mashinada keldi
+    uz-Cyrl/standard:
+      text: Улар машинада келди.
+      tokens: [{surface: Улар, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}]}, {surface: машинада, lexemes: [{lexeme: mashina, surface: машина, base: true}, {lexeme: loc, surface: да}]}, {surface: келди,
+          lexemes: [{lexeme: kelmoq, surface: кел, base: true}, {lexeme: past, surface: ди}, {lexeme: p3}]}]
+      reverse: Улар машинада келди
+  translations:
+    en: They came by car.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv04.11
+  node: uz.cv04.way
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Kechiring, bekat qayerda?
+      tokens: [{surface: Kechiring, lexemes: [{lexeme: kechirmoq, surface: Kechir, base: true}, {lexeme: imp, surface: ing}]}, {surface: bekat, lexemes: [{lexeme: bekat, base: true}, {lexeme: nom}]}, {
+          surface: qayerda, lexemes: [{lexeme: qayer, surface: qayer, base: true}, {lexeme: loc, surface: da}]}]
+      reverse: Kechiring bekat qayerda
+    uz-Cyrl/standard:
+      text: Кечиринг, бекат қаерда?
+      tokens: [{surface: Кечиринг, lexemes: [{lexeme: kechirmoq, surface: Кечир, base: true}, {lexeme: imp, surface: инг}]}, {surface: бекат, lexemes: [{lexeme: bekat, base: true}, {lexeme: nom}]}, {surface: қаерда,
+          lexemes: [{lexeme: qayer, surface: қаер, base: true}, {lexeme: loc, surface: да}]}]
+      reverse: Кечиринг бекат қаерда
+  translations:
+    en: |-
+      Excuse me, where is the stop?
+      Excuse me, where's the station?
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv04.12
+  node: uz.cv04.way
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Toʻgʻri boring.
+      tokens: [{surface: Toʻgʻri, lexeme: togri}, {surface: boring, lexemes: [{lexeme: bormoq, surface: bor, base: true}, {lexeme: imp, surface: ing}]}]
+      reverse: Toʻgʻri boring
+    uz-Cyrl/standard:
+      text: Тўғри боринг.
+      tokens: [{surface: Тўғри, lexeme: togri}, {surface: боринг, lexemes: [{lexeme: bormoq, surface: бор, base: true}, {lexeme: imp, surface: инг}]}]
+      reverse: Тўғри боринг
+  translations:
+    en: |-
+      Go straight.
+      Go straight ahead.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv04.13
+  node: uz.cv04.way
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Keyin chapga buriling.
+      tokens: [{surface: Keyin, lexeme: keyin}, {surface: chapga, lexemes: [{lexeme: chap, surface: chap, base: true}, {lexeme: dat, surface: ga}]}, {surface: buriling, lexemes: [{lexeme: burilmoq, surface: buril,
+              base: true}, {lexeme: imp, surface: ing}]}]
+      reverse: Keyin chapga buriling
+    uz-Cyrl/standard:
+      text: Кейин чапга бурилинг.
+      tokens: [{surface: Кейин, lexeme: keyin}, {surface: чапга, lexemes: [{lexeme: chap, surface: чап, base: true}, {lexeme: dat, surface: га}]}, {surface: бурилинг, lexemes: [{lexeme: burilmoq, surface: бурил,
+              base: true}, {lexeme: imp, surface: инг}]}]
+      reverse: Кейин чапга бурилинг
+  translations:
+    en: Then turn left.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv04.14
+  node: uz.cv04.way
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    uz-Latn/standard:
+      text: Oʻngga burilmang.
+      tokens: [{surface: Oʻngga, lexemes: [{lexeme: ong, surface: Oʻng, base: true}, {lexeme: dat, surface: ga}]}, {surface: burilmang, lexemes: [{lexeme: burilmoq, surface: buril, base: true}, {lexeme: neg,
+              surface: ma}, {lexeme: imp, surface: ng}]}]
+      reverse: Oʻngga burilmang
+    uz-Cyrl/standard:
+      text: Ўнгга бурилманг.
+      tokens: [{surface: Ўнгга, lexemes: [{lexeme: ong, surface: Ўнг, base: true}, {lexeme: dat, surface: га}]}, {surface: бурилманг, lexemes: [{lexeme: burilmoq, surface: бурил, base: true}, {lexeme: neg,
+              surface: ма}, {lexeme: imp, surface: нг}]}]
+      reverse: Ўнгга бурилманг
+  translations:
+    en: Don't turn right.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+- id: s.cv04.15
+  node: uz.cv04.way
+  forms:
+    uz-Latn/standard:
+      text: Bekat maktab yonida.
+      tokens: [{surface: Bekat, lexemes: [{lexeme: bekat, base: true}, {lexeme: nom}]}, {surface: maktab, lexemes: [{lexeme: maktab, base: true}, {lexeme: nom}]}, {surface: yonida, lexemes: [{lexeme: yon,
+              surface: yon, base: true}, {lexeme: poss-3, surface: i}, {lexeme: loc, surface: da}]}]
+      reverse: Bekat maktab yonida
+    uz-Cyrl/standard:
+      text: Бекат мактаб ёнида.
+      tokens: [{surface: Бекат, lexemes: [{lexeme: bekat, base: true}, {lexeme: nom}]}, {surface: мактаб, lexemes: [{lexeme: maktab, base: true}, {lexeme: nom}]}, {surface: ёнида, lexemes: [{lexeme: yon,
+              surface: ён, base: true}, {lexeme: poss-3, surface: и}, {lexeme: loc, surface: да}]}]
+      reverse: Бекат мактаб ёнида
+  translations:
+    en: |-
+      The stop is next to the school.
+      The station is by the school.
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+stories:
+- id: uz.story.cv04
+  node: uz.cv04.story
+  title:
+    en: To the bazaar
+  provenance:
+    author: llm:claude@uz-closed-first-v1
+    status: draft
+  characters:
+  - id: bobur
+    speaker: m
+    name:
+      uz-Latn/standard: Bobur
+      uz-Cyrl/standard: Бобур
+  - id: malika
+    speaker: f
+    name:
+      uz-Latn/standard: Malika
+      uz-Cyrl/standard: Малика
+  steps:
+  - line:
+      speaker: bobur
+      forms:
+        uz-Latn/standard:
+          text: Malika, qayerga borasan?
+          tokens: [{surface: Malika, lexemes: [{lexeme: malika, base: true}, {lexeme: nom}]}, {surface: qayerga, lexemes: [{lexeme: qayer, surface: qayer, base: true}, {lexeme: dat, surface: ga}]}, {surface: borasan,
+              lexemes: [{lexeme: bormoq, surface: bor, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-2sg, surface: san}]}]
+        uz-Cyrl/standard:
+          text: Малика, қаерга борасан?
+          tokens: [{surface: Малика, lexemes: [{lexeme: malika, base: true}, {lexeme: nom}]}, {surface: қаерга, lexemes: [{lexeme: qayer, surface: қаер, base: true}, {lexeme: dat, surface: га}]}, {surface: борасан,
+              lexemes: [{lexeme: bormoq, surface: бор, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-2sg, surface: сан}]}]
+      translations:
+        en: Malika, where are you going?
+  - line:
+      speaker: malika
+      forms:
+        uz-Latn/standard:
+          text: Bozorga. Sen ham kelasanmi?
+          tokens: [{surface: Bozorga, lexemes: [{lexeme: bozor, surface: Bozor, base: true}, {lexeme: dat, surface: ga}]}, {surface: Sen, lexemes: [{lexeme: sen, base: true}, {lexeme: nom}]}, {surface: ham,
+              lexeme: ham}, {surface: kelasanmi, lexemes: [{lexeme: kelmoq, surface: kel, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-2sg, surface: san}, {lexeme: q, surface: mi}]}]
+        uz-Cyrl/standard:
+          text: Бозорга. Сен ҳам келасанми?
+          tokens: [{surface: Бозорга, lexemes: [{lexeme: bozor, surface: Бозор, base: true}, {lexeme: dat, surface: га}]}, {surface: Сен, lexemes: [{lexeme: sen, base: true}, {lexeme: nom}]}, {surface: ҳам,
+              lexeme: ham}, {surface: келасанми, lexemes: [{lexeme: kelmoq, surface: кел, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-2sg, surface: сан}, {lexeme: q, surface: ми}]}]
+      translations:
+        en: To the bazaar. Are you coming too?
+  - line:
+      speaker: bobur
+      forms:
+        uz-Latn/standard:
+          text: Ha! Bozor uzoqmi?
+          tokens: [{surface: Ha, lexeme: ha}, {surface: Bozor, lexemes: [{lexeme: bozor, base: true}, {lexeme: nom}]}, {surface: uzoqmi, lexemes: [{lexeme: uzoq, surface: uzoq, base: true}, {lexeme: q,
+                  surface: mi}]}]
+        uz-Cyrl/standard:
+          text: Ҳа! Бозор узоқми?
+          tokens: [{surface: Ҳа, lexeme: ha}, {surface: Бозор, lexemes: [{lexeme: bozor, base: true}, {lexeme: nom}]}, {surface: узоқми, lexemes: [{lexeme: uzoq, surface: узоқ, base: true}, {lexeme: q,
+                  surface: ми}]}]
+      translations:
+        en: Yes! Is the bazaar far?
+  - line:
+      speaker: malika
+      forms:
+        uz-Latn/standard:
+          text: Yoʻq, yaqin. Piyoda boraylik.
+          tokens: [{surface: Yoʻq, lexeme: yoq}, {surface: yaqin, lexeme: yaqin}, {surface: Piyoda, lexeme: piyoda}, {surface: boraylik, lexemes: [{lexeme: bormoq, surface: bor, base: true}, {lexeme: opt-1pl,
+                  surface: aylik}]}]
+        uz-Cyrl/standard:
+          text: Йўқ, яқин. Пиёда борайлик.
+          tokens: [{surface: Йўқ, lexeme: yoq}, {surface: яқин, lexeme: yaqin}, {surface: Пиёда, lexeme: piyoda}, {surface: борайлик, lexemes: [{lexeme: bormoq, surface: бор, base: true}, {lexeme: opt-1pl,
+                  surface: айлик}]}]
+      translations:
+        en: No, it's close. Let's walk.
+  - choose:
+      prompt:
+        en: How do they go to the bazaar?
+      options:
+      - en: On foot
+      - en: By bus
+      - en: By metro
+      answer: 0
+  - line:
+      speaker: bobur
+      forms:
+        uz-Latn/standard:
+          text: Toʻgʻrimi?
+          tokens: [{surface: Toʻgʻrimi, lexemes: [{lexeme: togri, surface: Toʻgʻri, base: true}, {lexeme: q, surface: mi}]}]
+        uz-Cyrl/standard:
+          text: Тўғрими?
+          tokens: [{surface: Тўғрими, lexemes: [{lexeme: togri, surface: Тўғри, base: true}, {lexeme: q, surface: ми}]}]
+      translations:
+        en: Straight on?
+  - line:
+      speaker: malika
+      forms:
+        uz-Latn/standard:
+          text: Toʻgʻri, keyin maktab yonida chapga.
+          tokens: [{surface: Toʻgʻri, lexeme: togri}, {surface: keyin, lexeme: keyin}, {surface: maktab, lexemes: [{lexeme: maktab, base: true}, {lexeme: nom}]}, {surface: yonida, lexemes: [{lexeme: yon,
+                  surface: yon, base: true}, {lexeme: poss-3, surface: i}, {lexeme: loc, surface: da}]}, {surface: chapga, lexemes: [{lexeme: chap, surface: chap, base: true}, {lexeme: dat, surface: ga}]}]
+        uz-Cyrl/standard:
+          text: Тўғри, кейин мактаб ёнида чапга.
+          tokens: [{surface: Тўғри, lexeme: togri}, {surface: кейин, lexeme: keyin}, {surface: мактаб, lexemes: [{lexeme: maktab, base: true}, {lexeme: nom}]}, {surface: ёнида, lexemes: [{lexeme: yon, surface: ён,
+                  base: true}, {lexeme: poss-3, surface: и}, {lexeme: loc, surface: да}]}, {surface: чапга, lexemes: [{lexeme: chap, surface: чап, base: true}, {lexeme: dat, surface: га}]}]
+      translations:
+        en: Straight, then left by the school.
+  - choose:
+      prompt:
+        en: Where do they turn?
+      options:
+      - en: Left, by the school
+      - en: Right, by the stop
+      - en: Left, by the metro
+      answer: 0
