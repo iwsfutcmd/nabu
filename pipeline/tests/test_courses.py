@@ -505,7 +505,8 @@ def test_cuban_spanish_runs_thirty_units_each_ending_in_a_story(
     syllabus promises are all taught; the placement test types its answers (ADR 0076)."""
     _, compiled = build(core_cli, "es")
     assert compiled.course.target == "es-Latn-CU"
-    main = [u for u in bundled(compiled) if u.get("track") is None]  # the closed-first track's are apart
+    # the closed-first track's units are apart
+    main = [u for u in bundled(compiled) if u.get("track") is None]
     assert [u["id"] for u in main] == [f"u{n:02d}" for n in range(1, 31)]
     assert (main[0]["cefr"], main[-1]["cefr"]) == ("A1", "B2")
     for u in main:
