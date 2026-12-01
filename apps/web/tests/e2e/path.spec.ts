@@ -133,7 +133,8 @@ test.describe("the course path", () => {
     const links = page.locator("[data-course-path] [data-course-links]");
     // Before the main action, not after the whole path. Your reports joins them once there is a report.
     await expect(page.locator("[data-course-path] [data-course-links] ~ [data-continue]")).toHaveCount(1);
-    await expect(links.locator("a")).toHaveText(["Words you've learned", "Check the sentences", "Preferences", "Offline"]);
+    // fa has a closed-first track, so its grammar words page is linked too (ADR 0162 amendment).
+    await expect(links.locator("a")).toHaveText(["Words you've learned", "Grammar words", "Check the sentences", "Preferences", "Offline"]);
     await expect(page.locator("[data-practice] [data-words-link]")).toHaveCount(0);
     expect(await seriousAxeViolations(page, "[data-course-links]")).toEqual([]);
 
