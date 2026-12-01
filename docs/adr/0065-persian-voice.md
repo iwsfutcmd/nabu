@@ -86,3 +86,13 @@ samples anew. Sentences of one item are joined with 200 ms of silence.
   Iran's blind community, Nasl-e-Mana) is CC0. Its base checkpoint (SadeghK's amir voice) sits
   in an Apache-2.0 repository whose recordings come from a podcast, with no stated rights.
 - **The `onnx` package** joins the speech group (splitting the graph).
+
+## Amendment (2026-12-01): a vowel is held at least three frames
+
+The owner heard the ezafe go missing (کلیدِ او اینجاست said as kelid-o). The text was right: every ezafe is written
+with its kasra, and eSpeak NG reads kelíde u. The duration predictor was not: it gave 500 of the 846 sentences of three
+words or more at least one vowel of a single frame (about 11.6 ms), most often e, the ezafe's vowel. A voice's
+`minVowelFrames` (course.yaml) now holds every vowel at least that many frames: a sentence is said through the graph
+that takes durations (as the carrier is, ADR 0065), its predicted frames kept but for its vowels, and a carried item's
+vowels get the same floor. The owner chose 3 (2026-12-01: "slightly better") over the predictor's own, from five
+sentences said both ways. It is in every clip's identity: turning it on makes all of the voice's clips stale.

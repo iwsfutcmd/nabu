@@ -237,6 +237,8 @@ class PiperProvider:
         carrier = voice.carrier if voice is not None else None
         self.carrier = carrier.text if carrier is not None else None
         self.max_words = carrier.maxWords if carrier is not None else 0
+        #: The fewest frames a vowel is held (ADR 0065 amendment), or None: the model's own.
+        self.min_vowel = voice.minVowelFrames if voice is not None else None
 
     def version(self) -> str:
         from importlib.metadata import version
@@ -249,12 +251,14 @@ class PiperProvider:
         return f"{repo}#{revision}+piper-{package}"
 
     def settings(self) -> dict[str, Any]:
-        if self.model is None and self.carrier is None:
+        if self.model is None and self.carrier is None and self.min_vowel is None:
             return {}
         out: dict[str, Any] = {
             "sentenceGapMs": self.SENTENCE_GAP_MS,
             "noiseScale": self.NOISE_SCALE,
         }
+        if self.min_vowel is not None:
+            out["minVowelFrames"] = self.min_vowel
         if self.carrier is not None:
             from nabu.audio import carrier
 
@@ -381,7 +385,44 @@ class PiperProvider:
         gap = bytes(2 * (rate * self.SENTENCE_GAP_MS // 1000))
         return Clip(gap.join(c.pcm for c in clips), rate, None, None)
 
+    def floored(self, engine: Any, ids: list[int], frames: list[float], rate: float) -> list[float]:
+        """Frames with every vowel held at least `min_vowel` (none without it), then scaled to the
+        rate, whole frames, at least one."""
+        from nabu.audio import carrier
+
+        if self.min_vowel is not None:
+            inv = self._symbols(engine)
+            floor = float(self.min_vowel)
+            frames = [
+                max(f, floor) if inv[i] in carrier.VOWELS else f
+                for i, f in zip(ids, frames, strict=True)
+            ]
+        return [max(1.0, -(-f / rate // 1)) for f in frames] if rate != 1.0 else frames
+
+    def _held(self, engine: Any, r: Request) -> Clip:
+        """Each sentence with the model's own durations, its vowels held at least `min_vowel`
+        (ADR 0065 amendment), through the graph that takes durations; joined with the gap."""
+        np: Any = importlib.import_module("numpy")
+        _reading, given = self._split(r.voice, self.model)
+        session = self._session(given, seed_of(r))
+        rate = engine.config.sample_rate
+        gap = np.zeros(rate * self.SENTENCE_GAP_MS // 1000, dtype=np.int16).tobytes()
+        pieces: list[bytes] = []
+        for sentence in engine.phonemize(r.input):
+            ids = list(engine.phonemes_to_ids(sentence))
+            frames = self.floored(engine, ids, self._frames(r.voice, ids), r.rate)
+            audio = np.asarray(
+                session.run(None, self._feed(ids, frames))[0].ravel(), dtype=np.float32
+            )
+            peak = float(np.abs(audio).max()) if len(audio) else 0.0
+            if peak < 1e-8:
+                raise ProviderError(f"piper: no audio for {r.input!r}")
+            pieces.append(to_pcm(audio / peak))
+        return Clip(gap.join(pieces), rate, None, None)
+
     def _plain(self, engine: Any, raw: bytes, r: Request) -> Clip:
+        if self.min_vowel is not None:
+            return self._held(engine, r)
         piper = optional("piper")
         np: Any = importlib.import_module("numpy")
         engine.session = self._session(raw, seed_of(r))
@@ -409,10 +450,7 @@ class PiperProvider:
             raise ProviderError(f"piper: the carrier is not read the same before {r.input!r}")
         frames = self._frames(r.voice, ids)
         plan = carrier.plan([inv[i] for i in ids], frames, first, floor_phone, floor_pad)
-        scaled = (
-            [max(1.0, -(-f / r.rate // 1)) for f in plan.frames] if r.rate != 1.0 else plan.frames
-        )
-        plan = carrier.Plan(scaled, plan.first, plan.last)
+        plan = carrier.Plan(self.floored(engine, ids, plan.frames, r.rate), plan.first, plan.last)
         audio = self._session(given, seed_of(r)).run(None, self._feed(ids, plan.frames))[0].ravel()
         hop = engine.config.hop_length
         begin, end = carrier.bounds(plan, hop)

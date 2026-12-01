@@ -4536,6 +4536,14 @@ class AudioVoice(BaseModel):
     ] = None
     carrier: AudioCarrier | None = None
     pace: AudioPace | None = None
+    minVowelFrames: Annotated[
+        int | None,
+        Field(
+            description="Piper: every vowel is held at least this many frames of the voice's own (its hop: about 11.6 ms at 22.05 kHz), where its duration predictor gives fewer. Mana-Persian-Piper gives some vowels one frame, and they go unheard: the ezafe in پدرِ من, the u of او (ADR 0065 amendment, the owner 2026-12-01: 3). Every clip it reads is made with it, so setting or changing it makes them stale.",
+            ge=1,
+            le=10,
+        ),
+    ] = None
     pauseTime: Annotated[
         float | None,
         Field(

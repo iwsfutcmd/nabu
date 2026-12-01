@@ -3200,6 +3200,10 @@ export interface AudioVoice {
   readonly carrier?: AudioCarrier;
   readonly pace?: AudioPace;
   /**
+   * Piper: every vowel is held at least this many frames of the voice's own (its hop: about 11.6 ms at 22.05 kHz), where its duration predictor gives fewer. Mana-Persian-Piper gives some vowels one frame, and they go unheard: the ezafe in پدرِ من, the u of او (ADR 0065 amendment, the owner 2026-12-01: 3). Every clip it reads is made with it, so setting or changing it makes them stale.
+   */
+  readonly minVowelFrames?: number;
+  /**
    * OmniVoice: seconds added to the model's own estimate of a clip's length for each run of punctuation inside the text (a comma, a full stop between sentences, a question mark before more words). Its estimate leaves almost no time for the pauses they ask for, so a voice that pauses there runs out of time and its last word is cut off (ADR 0058 amendment). An item's clip changes only if its text has such punctuation.
    */
   readonly pauseTime?: number;

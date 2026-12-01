@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
@@ -126,6 +127,31 @@ def test_a_carrier_voice_says_so_in_its_settings() -> None:
     assert settings["carrier"] == {"text": "بگو، ", "maxWords": 2, "method": carrier.METHOD}
     # A rhasspy voice without a carrier keeps the identity it had.
     assert PiperProvider().settings() == {}
+
+
+def test_a_vowel_floor_is_in_the_identity_and_holds_only_vowels() -> None:
+    """ADR 0065 amendment: every vowel held at least `minVowelFrames`; other sounds as predicted;
+    the setting is in every clip's identity, so turning it on makes the voice's clips stale."""
+    base = {
+        "id": "narrator",
+        "provider": "piper",
+        "voice": "fa_IR-mana-medium",
+        "model": "MahtaFetrat/Mana-Persian-Piper@" + "a" * 40,
+        "orthography": "fa-Arab/standard",
+        "reading": "text",
+        "license": "MIT",
+    }
+    held = PiperProvider(AudioVoice.model_validate(base | {"minVowelFrames": 3}))
+    assert held.settings()["minVowelFrames"] == 3
+    assert "minVowelFrames" not in PiperProvider(AudioVoice.model_validate(base)).settings()
+
+    engine = SimpleNamespace(
+        config=SimpleNamespace(phoneme_id_map={"k": [1], "e": [2], "u": [3], " ": [4]})
+    )
+    ids = [1, 2, 4, 3]
+    assert held.floored(engine, ids, [1.0, 1.0, 1.0, 5.0], 1.0) == [1.0, 3.0, 1.0, 5.0]
+    # Slowed: scaled after the floor, whole frames.
+    assert held.floored(engine, ids, [1.0, 1.0, 1.0, 5.0], 0.75) == [2.0, 4.0, 2.0, 7.0]
 
 
 def test_the_split_reads_and_takes_the_frames() -> None:
