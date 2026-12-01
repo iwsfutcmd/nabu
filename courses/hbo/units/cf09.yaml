@@ -1,0 +1,412 @@
+# hbo's closed-first track (ADR 0162), unit 9: the infinitive with לְ (לִשְׁמֹר, לִרְאוֹת, לֵאמֹר); the participle (שֹׁמֵר,
+# שֹׁמֶרֶת, הֹלְכִים: is doing); גַּם, עוֹד, מְאֹד, רַק, אַךְ, עַתָּה, כֹּה, כֵּן, יַחְדָּו (JM §§ 49-50, 102, 121, 124;
+# Lambdin §§ 90-91).
+# Written by the track's generator (reference library: nabu/notes/hbo/closed); drafted by an LLM, every sentence and
+# reading REVIEW: forms by the course's rules or pinned from Van Pelt & Pratico's Charts and Lambdin, readings the main
+# track's where it writes the same word, else nabu.audio.pointing's (stress by rule).
+id: cf09
+title:
+  en: To see, going; also, very
+cefr: A1
+nodes:
+- id: hbo.cf09.to-do
+  kind: lesson
+  introduces:
+  - lexeme:inf
+  - lexeme:qara
+- id: hbo.cf09.is-doing
+  kind: lesson
+  introduces:
+  - lexeme:ptc
+- id: hbo.cf09.also-still
+  kind: lesson
+  introduces:
+  - lexeme:gam
+  - lexeme:od
+  - lexeme:meod
+- id: hbo.cf09.only-now
+  kind: lesson
+  introduces:
+  - lexeme:raq
+  - lexeme:attah
+  - lexeme:koh
+  - lexeme:ken
+  - lexeme:akh
+- id: hbo.cf09.together
+  kind: lesson
+  introduces:
+  - lexeme:yahdav
+sentences:
+- id: s.cf09.1
+  node: hbo.cf09.to-do
+  forms:
+    hbo-Hebr/tiberian:
+      text: לִשְׁמֹר
+      tokens: [{surface: לִשְׁמֹר, lexemes: [{lexeme: le, surface: לִ}, {lexeme: shamar, surface: שְׁמֹר, base: true}, {lexeme: inf}], readings: {tiberian: lišmōr}}]
+      reverse: לשמר
+  translations:
+    en: |-
+      To guard
+      To keep
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf09.2
+  node: hbo.cf09.to-do
+  forms:
+    hbo-Hebr/tiberian:
+      text: בָּא לִשְׁמֹר אֶת־הָעִיר׃
+      tokens: [{surface: בָּא, lexemes: [{lexeme: bo, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: bāʾ}}, {surface: לִשְׁמֹר, lexemes: [{lexeme: le, surface: לִ}, {lexeme: shamar,
+              surface: שְׁמֹר, base: true}, {lexeme: inf}], readings: {tiberian: lišmōr}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הָעִיר, lexemes: [{lexeme: ha, surface: הָ},
+            {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
+      reverse: בא לשמר את העיר
+  translations:
+    en: |-
+      He came to guard the city.
+      He has come to keep the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf09.3
+  node: hbo.cf09.to-do
+  forms:
+    hbo-Hebr/tiberian:
+      text: בָּאתִי לִרְאוֹת אֶת־הָעִיר׃
+      tokens: [{surface: בָּאתִי, lexemes: [{lexeme: bo, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: bā́ʾṯî}}, {surface: לִרְאוֹת, lexemes: [{lexeme: le, surface: לִ}, {lexeme: raah,
+              surface: רְאוֹת, base: true}, {lexeme: inf}], readings: {tiberian: lirʾôṯ}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הָעִיר, lexemes: [{lexeme: ha, surface: הָ},
+            {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
+      reverse: באתי לראות את העיר
+  translations:
+    en: |-
+      I came to see the city.
+      I have come to see the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf09.4
+  node: hbo.cf09.to-do
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיִּקְרָא לֵאמֹר׃
+      tokens: [{surface: וַיִּקְרָא, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: qara, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyiqrāʾ}}, {surface: לֵאמֹר, lexemes: [{lexeme: le,
+              surface: לֵ}, {lexeme: amar, surface: אמֹר, base: true}, {lexeme: inf}], readings: {tiberian: lēʾmōr}}]
+      reverse: ויקרא לאמר
+  translations:
+    en: |-
+      He called, saying.
+      And he called out, saying.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf09.5
+  node: hbo.cf09.to-do
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָלְכוּ לִשְׁמֹר אֶת־הַגָּן׃
+      tokens: [{surface: הָלְכוּ, lexemes: [{lexeme: halakh, base: true}, {lexeme: qatal}, {lexeme: perf-3cp}], readings: {tiberian: hāləḵû}}, {surface: לִשְׁמֹר, lexemes: [{lexeme: le, surface: לִ}, {
+              lexeme: shamar, surface: שְׁמֹר, base: true}, {lexeme: inf}], readings: {tiberian: lišmōr}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הַגָּן, lexemes: [{lexeme: ha,
+              surface: הַ}, {lexeme: gan, surface: גָּן, base: true}, {lexeme: sg}], readings: {tiberian: haggān}}]
+      reverse: הלכו לשמר את הגן
+  translations:
+    en: |-
+      They went to guard the garden.
+      They went to keep the garden.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf09.6
+  node: hbo.cf09.is-doing
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִישׁ יֹשֵׁב שָׁם׃
+      tokens: [{surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: יֹשֵׁב, lexemes: [{lexeme: yashav,
+              base: true}, {lexeme: ptc}, {lexeme: ms}], readings: {tiberian: yōšēḇ}}, {surface: שָׁם, lexeme: sham, readings: {tiberian: šām}}]
+      reverse: האיש ישב שם
+  translations:
+    en: |-
+      The man is sitting there.
+      The man sits there.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf09.7
+  node: hbo.cf09.is-doing
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִשָּׁה שֹׁמֶרֶת אֶת־הַגָּן׃
+      tokens: [{surface: הָאִשָּׁה, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ishah, surface: אִשָּׁה, base: true}, {lexeme: sg}], readings: {tiberian: hāʾiššâ}}, {surface: שֹׁמֶרֶת, lexemes: [{lexeme: shamar,
+              base: true}, {lexeme: ptc}, {lexeme: fs}], readings: {tiberian: šōméreṯ}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הַגָּן, lexemes: [{lexeme: ha, surface: הַ}, {
+              lexeme: gan, surface: גָּן, base: true}, {lexeme: sg}], readings: {tiberian: haggān}}]
+      reverse: האשה שמרת את הגן
+  translations:
+    en: |-
+      The woman is guarding the garden.
+      The woman keeps the garden.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf09.8
+  node: hbo.cf09.is-doing
+  forms:
+    hbo-Hebr/tiberian:
+      text: הֵם הֹלְכִים אֶל־הָעִיר׃
+      tokens: [{surface: הֵם, lexeme: hem, feats: {Gender: Masc, Number: Plur}, readings: {tiberian: hēm}}, {surface: הֹלְכִים, lexemes: [{lexeme: halakh, base: true}, {lexeme: ptc}, {lexeme: mp}], readings: {
+            tiberian: hōləḵîm}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הָעִיר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {
+            tiberian: hāʿîr}}]
+      reverse: הם הלכים אל העיר
+  translations:
+    en: |-
+      They are going to the city.
+      They are walking to the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf09.9
+  node: hbo.cf09.is-doing
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה הָאִישׁ בָּא׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {
+            tiberian: hāʾîš}}, {surface: בָּא, lexemes: [{lexeme: bo, base: true}, {lexeme: ptc}, {lexeme: ms}], readings: {tiberian: bāʾ}}]
+      reverse: הנה האיש בא
+  translations:
+    en: |-
+      Look, the man is coming!
+      Here comes the man!
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf09.10
+  node: hbo.cf09.is-doing
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֲנִי שֹׁמֵעַ׃
+      tokens: [{surface: אֲנִי, lexeme: ani, readings: {tiberian: ʾănî}}, {surface: שֹׁמֵעַ, lexemes: [{lexeme: shama, base: true}, {lexeme: ptc}, {lexeme: ms}], readings: {tiberian: šōmēaʿ}}]
+      reverse: אני שמע
+  translations:
+    en: |-
+      I am listening.
+      I hear.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf09.11
+  node: hbo.cf09.also-still
+  forms:
+    hbo-Hebr/tiberian:
+      text: גַּם אֲנִי
+      tokens: [{surface: גַּם, lexeme: gam, readings: {tiberian: gam}}, {surface: אֲנִי, lexeme: ani, readings: {tiberian: ʾănî}}]
+      reverse: גם אני
+  translations:
+    en: |-
+      I too
+      Me too
+      Also I
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf09.12
+  node: hbo.cf09.also-still
+  forms:
+    hbo-Hebr/tiberian:
+      text: גַּם הוּא בָּא׃
+      tokens: [{surface: גַּם, lexeme: gam, readings: {tiberian: gam}}, {surface: הוּא, lexeme: hu, readings: {tiberian: hûʾ}}, {surface: בָּא, lexemes: [{lexeme: bo, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}],
+          readings: {tiberian: bāʾ}}]
+      reverse: גם הוא בא
+  translations:
+    en: |-
+      He came too.
+      He too has come.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf09.13
+  node: hbo.cf09.also-still
+  forms:
+    hbo-Hebr/tiberian:
+      text: עוֹד הָאִישׁ פֹּה׃
+      tokens: [{surface: עוֹד, lexeme: od, readings: {tiberian: ʿôḏ}}, {surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}},
+        {surface: פֹּה, lexeme: po, readings: {tiberian: pōh}}]
+      reverse: עוד האיש פה
+  translations:
+    en: The man is still here.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf09.14
+  node: hbo.cf09.also-still
+  forms:
+    hbo-Hebr/tiberian:
+      text: טוֹב מְאֹד׃
+      tokens: [{surface: טוֹב, lexemes: [{lexeme: tov, base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}, {surface: מְאֹד, lexeme: meod, readings: {tiberian: məʾōḏ}}]
+      reverse: טוב מאד
+  translations:
+    en: |-
+      Very good.
+      It is very good.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf09.15
+  node: hbo.cf09.also-still
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָעִיר גְּדוֹלָה מְאֹד׃
+      tokens: [{surface: הָעִיר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}, {surface: גְּדוֹלָה, lexemes: [{lexeme: gadol,
+              base: true}, {lexeme: fs}], readings: {tiberian: gəḏôlâ}}, {surface: מְאֹד, lexeme: meod, readings: {tiberian: məʾōḏ}}]
+      reverse: העיר גדולה מאד
+  translations:
+    en: |-
+      The city is very big.
+      The city is very great.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf09.16
+  node: hbo.cf09.only-now
+  forms:
+    hbo-Hebr/tiberian:
+      text: רַק אֲנִי
+      tokens: [{surface: רַק, lexeme: raq, readings: {tiberian: raq}}, {surface: אֲנִי, lexeme: ani, readings: {tiberian: ʾănî}}]
+      reverse: רק אני
+  translations:
+    en: |-
+      Only I
+      Only me
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf09.17
+  node: hbo.cf09.only-now
+  forms:
+    hbo-Hebr/tiberian:
+      text: עַתָּה אֵלֵךְ׃
+      tokens: [{surface: עַתָּה, lexeme: attah, readings: {tiberian: ʿattâ}}, {surface: אֵלֵךְ, lexemes: [{lexeme: impf-1cs}, {lexeme: halakh, base: true}, {lexeme: yiqtol}], readings: {tiberian: ʾēlēḵ}}]
+      reverse: עתה אלך
+  translations:
+    en: |-
+      Now I will go.
+      Now I shall go.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf09.18
+  node: hbo.cf09.only-now
+  forms:
+    hbo-Hebr/tiberian:
+      text: כֹּה אָמַר יְהוָה׃
+      tokens: [{surface: כֹּה, lexeme: koh, readings: {tiberian: kōh}}, {surface: אָמַר, lexemes: [{lexeme: amar, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: ʾāmar}}, {surface: יְהוָה,
+          lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}]
+      reverse: כה אמר יהוה
+  translations:
+    en: |-
+      Thus says the LORD.
+      Thus said the LORD.
+      This is what the LORD says.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf09.19
+  node: hbo.cf09.only-now
+  forms:
+    hbo-Hebr/tiberian:
+      text: כֵּן אָמַר הָאִישׁ׃
+      tokens: [{surface: כֵּן, lexeme: ken, readings: {tiberian: kēn}}, {surface: אָמַר, lexemes: [{lexeme: amar, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: ʾāmar}}, {surface: הָאִישׁ,
+          lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}]
+      reverse: כן אמר האיש
+  translations:
+    en: |-
+      So the man said.
+      That is what the man said.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf09.20
+  node: hbo.cf09.only-now
+  forms:
+    hbo-Hebr/tiberian:
+      text: אַךְ טוֹב הוּא׃
+      tokens: [{surface: אַךְ, lexeme: akh, readings: {tiberian: ʾaḵ}}, {surface: טוֹב, lexemes: [{lexeme: tov, base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}, {surface: הוּא, lexeme: hu, readings: {
+            tiberian: hûʾ}}]
+      reverse: אך טוב הוא
+  translations:
+    en: |-
+      Surely it is good.
+      It is good indeed.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf09.21
+  node: hbo.cf09.together
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיֵּלְכוּ יַחְדָּו׃
+      tokens: [{surface: וַיֵּלְכוּ, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: halakh, base: true}, {lexeme: mp.verb}], readings: {tiberian: wayyēləḵû}}, {surface: יַחְדָּו, lexeme: yahdav,
+          readings: {tiberian: yaḥdāw}}]
+      reverse: וילכו יחדו
+  translations:
+    en: |-
+      They went together.
+      And they went together.
+      The two of them went together.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf09.22
+  node: hbo.cf09.together
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֲנַחְנוּ יֹשְׁבִים יַחַד׃
+      tokens: [{surface: אֲנַחְנוּ, lexeme: anachnu, feats: {Number: Plur}, readings: {tiberian: ʾănáḥnû}}, {surface: יֹשְׁבִים, lexemes: [{lexeme: yashav, base: true}, {lexeme: ptc}, {lexeme: mp}], readings: {
+            tiberian: yōšəḇîm}}, {surface: יַחַד, lexeme: yahdav, readings: {tiberian: yáḥaḏ}}]
+      reverse: אנחנו ישבים יחד
+  translations:
+    en: |-
+      We are sitting together.
+      We sit together.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf09.23
+  node: hbo.cf09.together
+  forms:
+    hbo-Hebr/tiberian:
+      text: עַתָּה אֲנִי יָדַעְתִּי כִּי טוֹב הוּא׃
+      tokens: [{surface: עַתָּה, lexeme: attah, readings: {tiberian: ʿattâ}}, {surface: אֲנִי, lexeme: ani, readings: {tiberian: ʾănî}}, {surface: יָדַעְתִּי, lexemes: [{lexeme: yada, base: true}, {lexeme: qatal},
+            {lexeme: perf-1cs}], readings: {tiberian: yāḏáʿtî}}, {surface: כִּי, lexeme: ki, readings: {tiberian: kî}}, {surface: טוֹב, lexemes: [{lexeme: tov, base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}},
+        {surface: הוּא, lexeme: hu, readings: {tiberian: hûʾ}}]
+      reverse: עתה אני ידעתי כי טוב הוא
+  translations:
+    en: Now I know that it is good.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf09.24
+  node: hbo.cf09.together
+  forms:
+    hbo-Hebr/tiberian:
+      text: עוֹד אֵלֵךְ אֶל־הָעִיר׃
+      tokens: [{surface: עוֹד, lexeme: od, readings: {tiberian: ʿôḏ}}, {surface: אֵלֵךְ, lexemes: [{lexeme: impf-1cs}, {lexeme: halakh, base: true}, {lexeme: yiqtol}], readings: {tiberian: ʾēlēḵ}}, {surface: אֶל,
+          lexeme: el, readings: {tiberian: ʾel-}}, {surface: הָעִיר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
+      reverse: עוד אלך אל העיר
+  translations:
+    en: |-
+      I will go to the city again.
+      I will still go to the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf09.25
+  node: hbo.cf09.together
+  forms:
+    hbo-Hebr/tiberian:
+      text: גַּם עַתָּה
+      tokens: [{surface: גַּם, lexeme: gam, readings: {tiberian: gam}}, {surface: עַתָּה, lexeme: attah, readings: {tiberian: ʿattâ}}]
+      reverse: גם עתה
+  translations:
+    en: |-
+      Even now
+      Also now
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft

@@ -1,0 +1,271 @@
+# hbo's closed-first track (ADR 0162), unit 11: the short relative שֶׁ; כְּמוֹ and עִמָּד with suffixes (כָּמוֹךָ, עִמָּדִי);
+# לְבִלְתִּי (so as not to); the infinitive absolute as a command (כַּבֵּד); the passive participle (בָּרוּךְ); the
+# cohortative (let me, let us); the dual (רַגְלַיִם, עֵינַיִם); the ה of direction (הָהָרָה); the feminine plural (-ôṯ,
+# -nâ, -ten) (JM §§ 38, 45, 50, 91, 93c, 114b, 123u, 160l).
+# Written by the track's generator (reference library: nabu/notes/hbo/closed); drafted by an LLM, every sentence and
+# reading REVIEW: forms by the course's rules or pinned from Van Pelt & Pratico's Charts and Lambdin, readings the main
+# track's where it writes the same word, else nabu.audio.pointing's (stress by rule).
+id: cf11
+title:
+  en: Like you; blessed; let me see
+cefr: A1
+nodes:
+- id: hbo.cf11.like-you
+  kind: lesson
+  introduces:
+  - lexeme:she
+  - lexeme:kemo
+  - lexeme:immad
+  - lexeme:bilti
+  - lexeme:kibbed
+  - lexeme:infabs
+- id: hbo.cf11.blessed
+  kind: lesson
+  introduces:
+  - lexeme:barukh
+  - lexeme:pass
+  - lexeme:coh
+  - lexeme:dir
+- id: hbo.cf11.pairs
+  kind: lesson
+  introduces:
+  - lexeme:regel
+  - lexeme:du
+  - lexeme:ayin.eye
+  - lexeme:fp
+  - lexeme:fp.verb
+  - lexeme:perf-2fp
+sentences:
+- id: s.cf11.1
+  node: hbo.cf11.like-you
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִישׁ שֶׁבָּא טוֹב׃
+      tokens: [{surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: שֶׁבָּא, lexemes: [{lexeme: she,
+              surface: שֶׁ}, {lexeme: bo, surface: בָּא, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: šebbāʾ}}, {surface: טוֹב, lexemes: [{lexeme: tov, base: true}, {lexeme: ms}],
+          readings: {tiberian: ṭôḇ}}]
+      reverse: האיש שבא טוב
+  translations:
+    en: The man who came is good.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf11.2
+  node: hbo.cf11.like-you
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֵין אִישׁ כָּמוֹךָ׃
+      tokens: [{surface: אֵין, lexeme: eyn, readings: {tiberian: ʾên}}, {surface: אִישׁ, lexemes: [{lexeme: ish, base: true}, {lexeme: sg}], readings: {tiberian: ʾîš}}, {surface: כָּמוֹךָ, lexemes: [{lexeme: kemo,
+              surface: כָּמוֹ, base: true}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: kāmốḵā}}]
+      reverse: אין איש כמוך
+  translations:
+    en: |-
+      There is no one like you.
+      There is no man like you.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf11.3
+  node: hbo.cf11.like-you
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: בּוֹא עִמָּדִי׃
+      tokens: [{surface: בּוֹא, lexemes: [{lexeme: bo, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: bôʾ}}, {surface: עִמָּדִי, lexemes: [{lexeme: immad, surface: עִמָּדִ, base: true},
+            {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʿimmāḏî}}]
+      reverse: בוא עמדי
+  translations:
+    en: Come with me!
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf11.4
+  node: hbo.cf11.like-you
+  forms:
+    hbo-Hebr/tiberian:
+      text: יָשַׁב שָׁם לְבִלְתִּי רְאוֹת אֶת־הָעִיר׃
+      tokens: [{surface: יָשַׁב, lexemes: [{lexeme: yashav, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: yāšaḇ}}, {surface: שָׁם, lexeme: sham, readings: {tiberian: šām}}, {surface: לְבִלְתִּי,
+          lexemes: [{lexeme: le, surface: לְ}, {lexeme: bilti, surface: בִלְתִּי, base: true}], readings: {tiberian: ləḇiltî}}, {surface: רְאוֹת, lexemes: [{lexeme: raah, base: true}, {lexeme: inf}], readings: {
+            tiberian: rəʾôṯ}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הָעִיר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {
+            tiberian: hāʿîr}}]
+      reverse: ישב שם לבלתי ראות את העיר
+  translations:
+    en: |-
+      He sat there so as not to see the city.
+      He stayed there so that he would not see the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf11.5
+  node: hbo.cf11.like-you
+  forms:
+    hbo-Hebr/tiberian:
+      text: כַּבֵּד אֶת־הַמֶּלֶךְ׃
+      tokens: [{surface: כַּבֵּד, lexemes: [{lexeme: kibbed, base: true}, {lexeme: infabs}], readings: {tiberian: kabbēḏ}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הַמֶּלֶךְ, lexemes: [
+            {lexeme: ha, surface: הַ}, {lexeme: melekh, surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}]
+      reverse: כבד את המלך
+  translations:
+    en: |-
+      Honour the king!
+      Honor the king!
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf11.6
+  node: hbo.cf11.blessed
+  forms:
+    hbo-Hebr/tiberian:
+      text: בָּרוּךְ יְהוָה׃
+      tokens: [{surface: בָּרוּךְ, lexemes: [{lexeme: barukh, base: true}, {lexeme: ptc}, {lexeme: ms}, {lexeme: pass}], readings: {tiberian: bārûḵ}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}]
+      reverse: ברוך יהוה
+  translations:
+    en: |-
+      Blessed be the LORD.
+      Blessed is the LORD.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf11.7
+  node: hbo.cf11.blessed
+  forms:
+    hbo-Hebr/tiberian:
+      text: בָּרוּךְ הָאִישׁ׃
+      tokens: [{surface: בָּרוּךְ, lexemes: [{lexeme: barukh, base: true}, {lexeme: ptc}, {lexeme: ms}, {lexeme: pass}], readings: {tiberian: bārûḵ}}, {surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ},
+            {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}]
+      reverse: ברוך האיש
+  translations:
+    en: |-
+      Blessed is the man.
+      Blessed be the man.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf11.8
+  node: hbo.cf11.blessed
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֶרְאֶה אֶת־הָעִיר׃
+      tokens: [{surface: אֶרְאֶה, lexemes: [{lexeme: raah, base: true}, {lexeme: coh}], readings: {tiberian: ʾerʾeh}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הָעִיר, lexemes: [
+            {lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
+      reverse: אראה את העיר
+  translations:
+    en: |-
+      Let me see the city.
+      I will see the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf11.9
+  node: hbo.cf11.blessed
+  forms:
+    hbo-Hebr/tiberian:
+      text: נֵדְעָה׃
+      tokens: [{surface: נֵדְעָה, lexemes: [{lexeme: yada, base: true}, {lexeme: coh}], readings: {tiberian: nēḏəʿâ}}]
+      reverse: נדעה
+  translations:
+    en: |-
+      Let us know.
+      Let us find out.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf11.10
+  node: hbo.cf11.blessed
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיֵּלֶךְ הָהָרָה׃
+      tokens: [{surface: וַיֵּלֶךְ, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: halakh, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyḗleḵ}}, {surface: הָהָרָה, lexemes: [{lexeme: ha,
+              surface: הָ}, {lexeme: har, surface: הָרָה, base: true}, {lexeme: sg}, {lexeme: dir}], readings: {tiberian: hāhā́râ}}]
+      reverse: וילך ההרה
+  translations:
+    en: |-
+      He went to the mountain.
+      And he went up the mountain.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf11.11
+  node: hbo.cf11.pairs
+  forms:
+    hbo-Hebr/tiberian:
+      text: רַגְלַיִם
+      tokens: [{surface: רַגְלַיִם, lexemes: [{lexeme: regel, base: true}, {lexeme: du}], readings: {tiberian: raḡláyim}}]
+      reverse: רגלים
+  translations:
+    en: |-
+      Feet
+      A pair of feet
+      Two feet
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf11.12
+  node: hbo.cf11.pairs
+  forms:
+    hbo-Hebr/tiberian:
+      text: רָאוּ עֵינַי אֶת־הָעִיר׃
+      tokens: [{surface: רָאוּ, lexemes: [{lexeme: raah, base: true}, {lexeme: qatal}, {lexeme: perf-3cp}], readings: {tiberian: rāʾû}}, {surface: עֵינַי, lexemes: [{lexeme: ayin.eye, surface: עֵינַ, base: true},
+            {lexeme: du}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʿênay}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הָעִיר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ir,
+              surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
+      reverse: ראו עיני את העיר
+  translations:
+    en: |-
+      My eyes have seen the city.
+      My eyes saw the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf11.13
+  node: hbo.cf11.pairs
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַנָּשִׁים טוֹבוֹת׃
+      tokens: [{surface: הַנָּשִׁים, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: ishah, surface: נָּשִׁים, base: true}, {lexeme: pl}], readings: {tiberian: hannāšîm}}, {surface: טוֹבוֹת, lexemes: [{lexeme: tov,
+              base: true}, {lexeme: fp}], readings: {tiberian: ṭôḇôṯ}}]
+      reverse: הנשים טובות
+  translations:
+    en: The women are good.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf11.14
+  node: hbo.cf11.pairs
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    hbo-Hebr/tiberian:
+      text: שְׁמֹרְנָה אֶת־הַגָּן׃
+      tokens: [{surface: שְׁמֹרְנָה, lexemes: [{lexeme: shamar, base: true}, {lexeme: impv}, {lexeme: fp.verb}], readings: {tiberian: šəmṓrnâ}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {
+          surface: הַגָּן, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: gan, surface: גָּן, base: true}, {lexeme: sg}], readings: {tiberian: haggān}}]
+      reverse: שמרנה את הגן
+  translations:
+    en: |-
+      Guard the garden! (to women)
+      Keep the garden! (to women)
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf11.15
+  node: hbo.cf11.pairs
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    hbo-Hebr/tiberian:
+      text: שְׁמַרְתֶּן אֶת־הַגָּן׃
+      tokens: [{surface: שְׁמַרְתֶּן, lexemes: [{lexeme: shamar, base: true}, {lexeme: qatal}, {lexeme: perf-2fp}], readings: {tiberian: šəmarten}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}},
+        {surface: הַגָּן, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: gan, surface: גָּן, base: true}, {lexeme: sg}], readings: {tiberian: haggān}}]
+      reverse: שמרתן את הגן
+  translations:
+    en: |-
+      You (women) guarded the garden.
+      You (women) kept the garden.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft

@@ -82,6 +82,12 @@ lexemes:
   - {feats: {Number: Sing}, form: אֲחֹתִ, before: {startsIn: "י"}, status: pinned}
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [אֲחֹתִ]}}
+- id: lexeme:akh
+  pos: ADV
+  gloss: {en: 'surely; only, but'}
+  notes: {en: 'Holladay. REVIEW (closed-first track).'}
+  form: אַך
+  spelled: {hbo-Hebr/tiberian: [אַךְ]}
 - id: lexeme:akhal
   pos: VERB
   gloss: {en: to eat}
@@ -148,6 +154,17 @@ lexemes:
   gloss: {en: Amittai}
   form: אֲמִתַּי
   spelled: {hbo-Hebr/tiberian: [אֲמִתַּי]}
+- id: lexeme:anachnu
+  pos: PRON
+  feats: {PronType: Prs}
+  gloss: {en: we}
+  notes: {en: 'JM § 39; in pause אֲנָחְנוּ. REVIEW (closed-first track).'}
+  form: אֲנַחְנוּ
+  citation: {Number: Plur}
+  spelled: {hbo-Hebr/tiberian: [אֲנַחְנוּ]}
+  forms:
+  - {feats: {Number: Plur}, form: אֲנַחְנוּ, status: pinned, free: true}
+  - {feats: {Number: Plur}, form: אֲנָחְנוּ, status: pinned, free: true}
 - id: lexeme:anah
   pos: VERB
   gloss: {en: to answer; to testify}
@@ -175,6 +192,13 @@ lexemes:
   gloss: {en: 'to empty, pour out (piel)'}
   form: {radicals: [ע, ר, ה], form: piel, source: course}
   spelled: {hbo-Hebr/tiberian: [עֵרָה]}
+- id: lexeme:arbaah
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: four}
+  notes: {en: 'With a masculine noun; with a feminine one אַרְבַּע (JM § 100). REVIEW (closed-first track).'}
+  form: אַרְבָּעָה
+  spelled: {hbo-Hebr/tiberian: [אַרְבָּעָה]}
 - id: lexeme:asah
   pos: VERB
   gloss: {en: to do; to make}
@@ -183,6 +207,13 @@ lexemes:
   forms:
   - {feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '1', VerbForm: Fin}, spelled: {hbo-Hebr/tiberian: [אֶעֶשְׂ]}, status: pinned}
   - {feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '1', VerbForm: Fin}, form: אֶעֶשְׂ, before: {startsIn: "ך\u05B8"}, status: pinned}
+- id: lexeme:asarah
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: ten}
+  notes: {en: 'With a masculine noun; with a feminine one עֶשֶׂר (JM § 100). REVIEW (closed-first track).'}
+  form: עֲשָׂרָה
+  spelled: {hbo-Hebr/tiberian: [עֲשָׂרָה]}
 - id: lexeme:asher
   pos: SCONJ
   gloss: {en: 'who, which, that (relative)'}
@@ -208,6 +239,20 @@ lexemes:
   forms:
   - {form: אַתָּה, status: pinned, free: true}
   - {form: אָתָּה, status: pinned, free: true}
+- id: lexeme:attah
+  pos: ADV
+  gloss: {en: now}
+  notes: {en: 'Holladay; וְעַתָּה: and now. REVIEW (closed-first track).'}
+  form: עַתָּה
+  spelled: {hbo-Hebr/tiberian: [עַתָּה]}
+- id: lexeme:attem
+  pos: PRON
+  feats: {PronType: Prs}
+  gloss: {en: you (to several people)}
+  notes: {en: 'JM § 39. REVIEW (closed-first track).'}
+  form: אַתֶּם
+  citation: {Gender: Masc, Number: Plur}
+  spelled: {hbo-Hebr/tiberian: [אַתֶּם]}
 - id: lexeme:av
   pos: NOUN
   gloss: {en: father}
@@ -347,6 +392,7 @@ lexemes:
   - {feats: {Number: Sing}, form: בֵית, status: pinned, free: true}
   - {feats: {Number: Sing}, form: בַיְתָ, before: {startsIn: "ה"}, status: pinned}
   - {feats: {Number: Sing}, form: בֵיתֶ, before: {startsIn: "ך\u05B8"}, status: pinned}
+  - {feats: {Number: Sing}, form: בֵית, before: {startsIn: "ـ"}, status: pinned}  # REVIEW (closed-first track): בֵּיתִי, בֵּיתוֹ, בֵּיתֵנוּ (Van Pelt & Pratico, Charts)
 - id: lexeme:be
   pos: ADP
   'on': {at: before}
@@ -358,6 +404,7 @@ lexemes:
   - {form: בִ, before: {startsIn: "י"}, status: pinned}
   - {form: בָ, before: {startsIn: "ה\u05BC"}, status: pinned}
   - {form: בָ, before: {startsIn: "ם"}, status: pinned}
+  - {form: ב, before: {startsIn: "ـ"}, status: pinned}  # REVIEW (closed-first track): בּוֹ (JM § 103)
   allomorphs:
   - {form: "ב\u05B0+ה\u05B7", free: true}  # REVIEW: with the article, which the token does not list (JM § 35e; docs/rules/hbo.md)
 - id: lexeme:beer
@@ -381,6 +428,7 @@ lexemes:
   - {feats: {Number: Sing}, form: בִנְ, before: {startsIn: "ך\u05B8"}, status: pinned}
   - {feats: {Number: Sing}, form: בְנָ, before: {startsIn: "ה\u05BC"}, status: pinned}
   - {feats: {Number: Sing}, form: בְנ, before: {startsIn: "ـ"}, status: pinned}
+  - {feats: {Number: Plur}, form: בָנִים, status: pinned}  # REVIEW (closed-first track): Van Pelt & Pratico, Charts (2007)
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [בְּנִ, בִּנְ, בְּנֵ, בְּנָ, בְנִ, בְנֵ, בְּנ]}}
 - id: lexeme:berakhah
@@ -529,6 +577,13 @@ lexemes:
   gloss: {en: 'where?'}
   form: אֵיפֹה
   spelled: {hbo-Hebr/tiberian: [אֵיפֹה]}
+- id: lexeme:ekh
+  pos: ADV
+  feats: {PronType: Int}
+  gloss: {en: 'how?'}
+  notes: {en: 'Holladay. REVIEW (closed-first track).'}
+  form: אֵיך
+  spelled: {hbo-Hebr/tiberian: [אֵיךְ]}
 - id: lexeme:el
   pos: ADP
   gloss: {en: 'to, toward (written אֶל־, joined to the next word)'}
@@ -631,6 +686,7 @@ lexemes:
   spelled: {hbo-Hebr/tiberian: [אֵת]}
   forms:
   - {form: אֶתְ, before: {startsIn: "כ\u05B6"}, status: pinned}
+  - {form: אֹת, before: {startsIn: "ـ"}, status: pinned}  # REVIEW (closed-first track): אֹתִי, אֹתוֹ, אֹתָם (JM § 103k)
 - id: lexeme:et.time
   pos: NOUN
   gloss: {en: 'time; season, moment'}
@@ -819,6 +875,13 @@ lexemes:
   gloss: {en: 'here, to this place'}
   form: הֲלֹם
   spelled: {hbo-Hebr/tiberian: [הֲלֹם]}
+- id: lexeme:hamishah
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: five}
+  notes: {en: 'With a masculine noun; with a feminine one חָמֵשׁ (JM § 100). REVIEW (closed-first track).'}
+  form: חֲמִשָּׁה
+  spelled: {hbo-Hebr/tiberian: [חֲמִשָּׁה]}
 - id: lexeme:hanan
   pos: VERB
   gloss: {en: 'to be gracious, show favour'}
@@ -1206,6 +1269,8 @@ lexemes:
   gloss: {en: man; husband; each one}
   form: אִישׁ
   spelled: {hbo-Hebr/tiberian: [אִישׁ]}
+  forms:
+  - {feats: {Number: Plur}, form: אֲנָשִׁים, status: pinned}  # REVIEW (closed-first track): Van Pelt & Pratico, Charts (2007)
 - id: lexeme:ishah
   pos: NOUN
   gloss: {en: woman; wife}
@@ -1258,6 +1323,12 @@ lexemes:
   spelled: {hbo-Hebr/tiberian: [כְּמוֹ]}
   forms:
   - {form: כָמוֹ, before: {startsIn: "ך\u05B8"}, status: pinned}
+- id: lexeme:ken
+  pos: ADV
+  gloss: {en: 'so, thus; rightly'}
+  notes: {en: 'Holladay; עַל־כֵּן: therefore. REVIEW (closed-first track).'}
+  form: כֵן
+  spelled: {hbo-Hebr/tiberian: [כֵּן]}
 - id: lexeme:ki
   pos: SCONJ
   gloss: {en: 'that; because, for'}
@@ -1298,6 +1369,13 @@ lexemes:
   forms:
   - {feats: {Definite: Cons, Number: Sing}, spelled: {hbo-Hebr/tiberian: [לַבַּת]}, status: pinned}
   - {feats: {Definite: Cons, Number: Sing}, form: לַבַּת, status: pinned}
+- id: lexeme:lammah
+  pos: ADV
+  feats: {PronType: Int}
+  gloss: {en: 'why?'}
+  notes: {en: 'לְ + מָה, written as one word (Holladay; JM § 37). REVIEW (closed-first track).'}
+  form: לָמָּה
+  spelled: {hbo-Hebr/tiberian: [לָמָּה]}
 - id: lexeme:laqach
   pos: VERB
   gloss: {en: to take}
@@ -1443,6 +1521,13 @@ lexemes:
   gloss: {en: 'sight, appearance; vision'}
   form: מַרְאֶה
   spelled: {hbo-Hebr/tiberian: [מַרְאֶה]}
+- id: lexeme:matay
+  pos: ADV
+  feats: {PronType: Int}
+  gloss: {en: 'when?'}
+  notes: {en: 'Holladay; עַד־מָתַי: how long? REVIEW (closed-first track).'}
+  form: מָתַי
+  spelled: {hbo-Hebr/tiberian: [מָתַי]}
 - id: lexeme:matsa
   pos: VERB
   gloss: {en: to find}
@@ -1489,6 +1574,8 @@ lexemes:
   gloss: {en: king}
   form: מֶלֶך
   spelled: {hbo-Hebr/tiberian: [מֶלֶךְ]}
+  forms:
+  - {feats: {Number: Plur}, form: מְלָכִים, status: pinned}  # REVIEW (closed-first track): Van Pelt & Pratico, Charts (2007)
 - id: lexeme:menuchah
   pos: NOUN
   gloss: {en: 'rest, resting place (מֵי מְנֻחוֹת: still waters)'}
@@ -1822,6 +1909,12 @@ lexemes:
   spelled: {hbo-Hebr/tiberian: [פְּלִשְׁתִּי]}
   forms:
   - {feats: {Number: Plur}, form: פְלִשְׁתִּים, status: pinned}
+- id: lexeme:pen
+  pos: SCONJ
+  gloss: {en: 'lest, so that … not'}
+  notes: {en: 'Holladay; with the imperfect (JM § 168). REVIEW (closed-first track).'}
+  form: פֶן
+  spelled: {hbo-Hebr/tiberian: [פֶּן]}
 - id: lexeme:perf-1cp
   realises: {Person: '1', Number: Plur}
   'on': {at: after, has: {Aspect: Perf}, lacks: [Tense], or: [{has: {Tense: Fut}}]}  # the perfect (qatal), never the wayyiqtol (perfective, past), or its converted form (weqatal)
@@ -1890,6 +1983,13 @@ lexemes:
   'on': {at: after, pos: [NOUN]}
   gloss: {en: 'several (a noun): its plural is the noun''s own stored form (-îm, -ôṯ: JM §§ 90, 96-97)'}
   notes: {en: 'No form of its own: the stem changes are each noun''s (docs/rules/hbo.md), so a noun with no stored plural has none (REVIEW).'}
+- id: lexeme:po
+  pos: ADV
+  feats: {PronType: Dem}
+  gloss: {en: here}
+  notes: {en: 'Holladay. REVIEW (closed-first track).'}
+  form: פֹה
+  spelled: {hbo-Hebr/tiberian: [פֹּה]}
 - id: lexeme:ptc
   realises: {VerbForm: Part}
   'on': {at: after, pos: [VERB], lacks: [Person, VerbForm]}
@@ -2005,6 +2105,12 @@ lexemes:
   - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [רַחֲמִים]}, status: pinned}
   - {feats: {Number: Plur}, form: רַחֲמִים, status: pinned}
   - {feats: {Number: Plur}, form: רַחֲמֶי, before: {startsIn: "ה\u05BC"}, status: pinned}
+- id: lexeme:raq
+  pos: ADV
+  gloss: {en: 'only; but'}
+  notes: {en: 'Holladay. REVIEW (closed-first track).'}
+  form: רַק
+  spelled: {hbo-Hebr/tiberian: [רַק]}
 - id: lexeme:raqad
   pos: VERB
   gloss: {en: 'to dance, skip'}
@@ -2112,6 +2218,7 @@ lexemes:
   gloss: {en: 'our; us (the suffix -ēnû, -nû)'}
   allomorphs:
   - {form: "ـ\u05B5נו\u05BC", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
+  - {form: "ـ\u05B5נו\u05BC", after: {endsIn: "{CLOSE}{SDOT}"}}  # REVIEW: the same after a final שׁ or שׂ
   - {form: "נו\u05BC", spelled: {hbo-Hebr/tiberian: [נו]}}
 - id: lexeme:sfx-1cs
   pos: PRON
@@ -2120,6 +2227,7 @@ lexemes:
   gloss: {en: 'my; me (the suffix -î, -nî)'}
   allomorphs:
   - {form: "ـ\u05B4י", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
+  - {form: "ـ\u05B4י", after: {endsIn: "{CLOSE}{SDOT}"}}  # REVIEW: the same after a final שׁ or שׂ
   - {form: "נ\u05B4י", after: {pos: VERB, endsIn: ".{PAT}"}, spelled: {hbo-Hebr/tiberian: [ני]}}  # a verb's -anî (JM § 61)
   - {form: "נ\u05B4י", after: {endsIn: ".{TSE}"}, spelled: {hbo-Hebr/tiberian: [ני]}}
   - {form: "נ\u05B4י", after: {endsIn: ".{SHV}"}, spelled: {hbo-Hebr/tiberian: [ני]}}
@@ -2134,6 +2242,7 @@ lexemes:
   gloss: {en: 'your; you (said to a woman: the suffix -ēḵ, -ḵ)'}
   allomorphs:
   - {form: "ـ\u05B5ך", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
+  - {form: "ـ\u05B5ך", after: {endsIn: "{CLOSE}{SDOT}"}}  # REVIEW: the same after a final שׁ or שׂ
   - {form: "ך", spelled: {hbo-Hebr/tiberian: [ך]}}
 - id: lexeme:sfx-2mp
   pos: PRON
@@ -2142,6 +2251,7 @@ lexemes:
   gloss: {en: 'your; you (said to several people: the suffix -ḵem)'}
   allomorphs:
   - {form: "ـ\u05B0כ\u05B6ם", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
+  - {form: "ـ\u05B0כ\u05B6ם", after: {endsIn: "{CLOSE}{SDOT}"}}  # REVIEW: the same after a final שׁ or שׂ
   - {form: "כ\u05B6ם", spelled: {hbo-Hebr/tiberian: [כם]}}
 - id: lexeme:sfx-2ms
   pos: PRON
@@ -2150,6 +2260,7 @@ lexemes:
   gloss: {en: 'your; you (said to a man: the suffix -ḵā)'}
   allomorphs:
   - {form: "ـ\u05B0ך\u05B8", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
+  - {form: "ـ\u05B0ך\u05B8", after: {endsIn: "{CLOSE}{SDOT}"}}  # REVIEW: the same after a final שׁ or שׂ
   - {form: "כ\u05B8\u05BCה", after: {class: suffix-plene}, spelled: {hbo-Hebr/tiberian: [כה]}}
   - {form: "ך", after: {endsIn: ".{QAM}"}, spelled: {hbo-Hebr/tiberian: [ך]}}
   - {form: "ך\u05B8", spelled: {hbo-Hebr/tiberian: [ך]}}
@@ -2160,6 +2271,7 @@ lexemes:
   gloss: {en: 'her; it (f.) (the suffix -āh, -hā)'}
   allomorphs:
   - {form: "ـ\u05B8ה\u05BC", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
+  - {form: "ـ\u05B8ה\u05BC", after: {endsIn: "{CLOSE}{SDOT}"}}  # REVIEW: the same after a final שׁ or שׂ
   - {form: "ה\u05B8", after: {endsIn: "{L}{SEG}י"}, spelled: {hbo-Hebr/tiberian: [ה]}}
   - {form: "ה\u05BC", spelled: {hbo-Hebr/tiberian: [ה]}}
 - id: lexeme:sfx-3mp
@@ -2169,6 +2281,7 @@ lexemes:
   gloss: {en: 'their; them (the suffix -ām, -hem)'}
   allomorphs:
   - {form: "ـ\u05B8ם", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
+  - {form: "ـ\u05B8ם", after: {endsIn: "{CLOSE}{SDOT}"}}  # REVIEW: the same after a final שׁ or שׂ
   - {form: "ה\u05B6ם", after: {endsIn: "{L}{TSE}י"}, spelled: {hbo-Hebr/tiberian: [הם]}}
   - {form: "ה\u05B6ם", after: {class: suffix-hem}, spelled: {hbo-Hebr/tiberian: [הם]}}
   - {form: "ם", spelled: {hbo-Hebr/tiberian: [ם]}}
@@ -2318,6 +2431,13 @@ lexemes:
   forms:
   - {feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Sing, Person: '2', Tense: Fut, VerbForm: Fin}, spelled: {hbo-Hebr/tiberian: [וְשִׁנַּנְתָּ]}, status: pinned}
   - {feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Sing, Person: '2', Tense: Fut, VerbForm: Fin}, form: וְשִׁנַּנְתָּ, before: {startsIn: "ם"}, status: pinned}
+- id: lexeme:shloshah
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: three}
+  notes: {en: 'With a masculine noun (בָּנִים); with a feminine one שָׁלֹשׁ: a number from three to ten takes the other gender''s ending (JM § 100). REVIEW (closed-first track).'}
+  form: שְׁלֹשָׁה
+  spelled: {hbo-Hebr/tiberian: [שְׁלֹשָׁה]}
 - id: lexeme:shmuel
   pos: PROPN
   gloss: {en: Samuel}

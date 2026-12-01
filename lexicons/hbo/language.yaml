@@ -23,6 +23,13 @@ bare:
   NOUN: {Gender: Masc, Number: Sing}
   PROPN: {Gender: Masc}
   ADJ: {Gender: Masc, Number: Sing}
+# The closed classes (ADR 0162), which the closed-first track teaches before its vocabulary: these parts of speech,
+# every bound lexeme, and the words counted with them as the other courses' are: הָיָה, יֵשׁ and אַיִן, כֹּל, הִנֵּה and
+# בִּי, the pronominal adverbs (where, when, how, why, here, there, thus) and the words of degree and focus (גַּם, עוֹד,
+# מְאֹד, רַק, אַךְ, עַתָּה, יַחַד). docs/rules/hbo-closed.md lists them with the unit that teaches each. REVIEW.
+closed:
+  pos: [ADP, AUX, CCONJ, DET, NUM, PART, PRON, SCONJ]
+  also: ['lexeme:akh', 'lexeme:attah', 'lexeme:ay', 'lexeme:ayin.whence', 'lexeme:ayyeh', 'lexeme:bi', 'lexeme:eifoh', 'lexeme:ekh', 'lexeme:eyn', 'lexeme:gam', 'lexeme:halom', 'lexeme:hayah', 'lexeme:hinneh', 'lexeme:ken', 'lexeme:koh', 'lexeme:kol', 'lexeme:lammah', 'lexeme:maddua', 'lexeme:matay', 'lexeme:meod', 'lexeme:od', 'lexeme:po', 'lexeme:raq', 'lexeme:sham', 'lexeme:yahdav', 'lexeme:yesh']
 # What a word needs before it is one (ADR 0158; docs/rules/hbo.md): a verb is no word until its form is set (a
 # conjugation or mood, the imperative, an infinitive, a participle), by the lexemes merged with it (lexemes.yaml: the
 # perfect's endings with qatal's zero or the weqatal's vav, the prefixes with yiqtol's zero or the wayyiqtol's vav,
@@ -143,6 +150,8 @@ notation:
     GF: "[חע]"
     # A consonant that closes a syllable at a word's end (not a vowel letter).
     CLOSE: "[בגדזחטכלמנסעפצקרשתךםןףץ]"
+    # A shin or sin dot alone: a final שׁ or שׂ closes a syllable too ({CLOSE}{SDOT}: אִישׁ, אִישִׁי).
+    SDOT: "[{\u05C1} {\u05C2}]"
     # Every letter but yod.
     NY: "[א-טך-ת]"
     # A letter's marks: each point with or without a dagesh and a shin or sin dot (a pattern matches marks

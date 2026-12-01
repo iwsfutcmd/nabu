@@ -1,0 +1,382 @@
+# hbo's closed-first track (ADR 0162), unit 2: the article הַ; זֶה, זֹאת, אֵלֶּה (this, these); מִי, מָה (who, what);
+# אַיֵּה, אֵיפֹה, אֵי (where), שָׁם, פֹּה (there, here); יֵשׁ, אֵין (there is, there is not); הִנֵּה (look!) (JM §§ 35,
+# 36, 37, 102, 154, 160).
+# Written by the track's generator (reference library: nabu/notes/hbo/closed); drafted by an LLM, every sentence and
+# reading REVIEW: forms by the course's rules or pinned from Van Pelt & Pratico's Charts and Lambdin, readings the main
+# track's where it writes the same word, else nabu.audio.pointing's (stress by rule).
+id: cf02
+title:
+  en: This, who, where
+cefr: A1
+nodes:
+- id: hbo.cf02.the
+  kind: lesson
+  introduces:
+  - lexeme:yom
+  - lexeme:qol
+  - lexeme:gadol
+- id: hbo.cf02.this
+  kind: lesson
+  introduces:
+  - lexeme:zot
+  - lexeme:elleh
+  - lexeme:pl
+- id: hbo.cf02.who-what
+  kind: lesson
+  introduces:
+  - lexeme:mi
+  - lexeme:mah
+- id: hbo.cf02.where
+  kind: lesson
+  introduces:
+  - lexeme:ayyeh
+  - lexeme:eifoh
+  - lexeme:ay
+  - lexeme:av
+  - lexeme:sham
+  - lexeme:po
+- id: hbo.cf02.there-is
+  kind: lesson
+  introduces:
+  - lexeme:yesh
+  - lexeme:eyn
+  - lexeme:hinneh
+  - lexeme:sfx-1cs
+sentences:
+- id: s.cf02.1
+  node: hbo.cf02.the
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִישׁ טוֹב׃
+      tokens: [{surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: טוֹב, lexemes: [{lexeme: tov, base: true},
+            {lexeme: ms}], readings: {tiberian: ṭôḇ}}]
+      reverse: האיש טוב
+  translations:
+    en: The man is good.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf02.2
+  node: hbo.cf02.the
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִשָּׁה טוֹבָה׃
+      tokens: [{surface: הָאִשָּׁה, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ishah, surface: אִשָּׁה, base: true}, {lexeme: sg}], readings: {tiberian: hāʾiššâ}}, {surface: טוֹבָה, lexemes: [{lexeme: tov,
+              base: true}, {lexeme: fs}], readings: {tiberian: ṭôḇâ}}]
+      reverse: האשה טובה
+  translations:
+    en: The woman is good.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf02.3
+  node: hbo.cf02.the
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִישׁ הַטּוֹב
+      tokens: [{surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: הַטּוֹב, lexemes: [{lexeme: ha, surface: הַ},
+            {lexeme: tov, surface: טּוֹב, base: true}, {lexeme: ms}], readings: {tiberian: haṭṭôḇ}}]
+      reverse: האיש הטוב
+  translations:
+    en: The good man
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf02.4
+  node: hbo.cf02.the
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַיּוֹם טוֹב׃
+      tokens: [{surface: הַיּוֹם, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: yom, surface: יּוֹם, base: true}, {lexeme: sg}], readings: {tiberian: hayyôm}}, {surface: טוֹב, lexemes: [{lexeme: tov, base: true},
+            {lexeme: ms}], readings: {tiberian: ṭôḇ}}]
+      reverse: היום טוב
+  translations:
+    en: The day is good.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf02.5
+  node: hbo.cf02.the
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַקּוֹל גָּדוֹל׃
+      tokens: [{surface: הַקּוֹל, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: qol, surface: קּוֹל, base: true}, {lexeme: sg}], readings: {tiberian: haqqôl}}, {surface: גָּדוֹל, lexemes: [{lexeme: gadol,
+              base: true}, {lexeme: ms}], readings: {tiberian: gāḏôl}}]
+      reverse: הקול גדול
+  translations:
+    en: |-
+      The voice is loud.
+      The sound is loud.
+      The voice is great.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf02.6
+  node: hbo.cf02.this
+  forms:
+    hbo-Hebr/tiberian:
+      text: זֶה הָאִישׁ׃
+      tokens: [{surface: זֶה, lexeme: zeh, readings: {tiberian: zeh}}, {surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}]
+      reverse: זה האיש
+  translations:
+    en: This is the man.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf02.7
+  node: hbo.cf02.this
+  forms:
+    hbo-Hebr/tiberian:
+      text: זֹאת הָאִשָּׁה׃
+      tokens: [{surface: זֹאת, lexeme: zot, feats: {Gender: Fem, Number: Sing}, readings: {tiberian: zōʾṯ}}, {surface: הָאִשָּׁה, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ishah, surface: אִשָּׁה, base: true},
+            {lexeme: sg}], readings: {tiberian: hāʾiššâ}}]
+      reverse: זאת האשה
+  translations:
+    en: This is the woman.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf02.8
+  node: hbo.cf02.this
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִישׁ הַזֶּה טוֹב׃
+      tokens: [{surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: הַזֶּה, lexemes: [{lexeme: ha, surface: הַ},
+            {lexeme: zeh, surface: זֶּה, base: true}], readings: {tiberian: hazzeh}}, {surface: טוֹב, lexemes: [{lexeme: tov, base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}]
+      reverse: האיש הזה טוב
+  translations:
+    en: This man is good.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf02.9
+  node: hbo.cf02.this
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִשָּׁה הַזֹּאת טוֹבָה׃
+      tokens: [{surface: הָאִשָּׁה, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ishah, surface: אִשָּׁה, base: true}, {lexeme: sg}], readings: {tiberian: hāʾiššâ}}, {surface: הַזֹּאת, lexemes: [{lexeme: ha,
+              surface: הַ}, {lexeme: zot, surface: זֹּאת, base: true}], readings: {tiberian: hazzōʾṯ}}, {surface: טוֹבָה, lexemes: [{lexeme: tov, base: true}, {lexeme: fs}], readings: {tiberian: ṭôḇâ}}]
+      reverse: האשה הזאת טובה
+  translations:
+    en: This woman is good.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf02.10
+  node: hbo.cf02.this
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֵלֶּה הַיָּמִים׃
+      tokens: [{surface: אֵלֶּה, lexeme: elleh, feats: {Number: Plur}, readings: {tiberian: ʾēlleh}}, {surface: הַיָּמִים, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: yom, surface: יָּמִים, base: true},
+            {lexeme: pl}], readings: {tiberian: hayyāmîm}}]
+      reverse: אלה הימים
+  translations:
+    en: These are the days.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf02.11
+  node: hbo.cf02.who-what
+  forms:
+    hbo-Hebr/tiberian:
+      text: מִי הוּא׃
+      tokens: [{surface: מִי, lexeme: mi, readings: {tiberian: mî}}, {surface: הוּא, lexeme: hu, readings: {tiberian: hûʾ}}]
+      reverse: מי הוא
+  translations:
+    en: Who is he?
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf02.12
+  node: hbo.cf02.who-what
+  forms:
+    hbo-Hebr/tiberian:
+      text: מִי הִיא׃
+      tokens: [{surface: מִי, lexeme: mi, readings: {tiberian: mî}}, {surface: הִיא, lexeme: hi, feats: {Gender: Fem, Number: Sing}, readings: {tiberian: hîʾ}}]
+      reverse: מי היא
+  translations:
+    en: Who is she?
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf02.13
+  node: hbo.cf02.who-what
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: מִי אָתָּה׃
+      tokens: [{surface: מִי, lexeme: mi, readings: {tiberian: mî}}, {surface: אָתָּה, lexeme: atta, readings: {tiberian: ʾā́ttâ}}]
+      reverse: מי אתה
+  translations:
+    en: Who are you?
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf02.14
+  node: hbo.cf02.who-what
+  forms:
+    hbo-Hebr/tiberian:
+      text: מַה־הוּא׃
+      tokens: [{surface: מַה, lexeme: mah, readings: {tiberian: mah-}}, {surface: הוּא, lexeme: hu, readings: {tiberian: hûʾ}}]
+      reverse: מה הוא
+  translations:
+    en: |-
+      What is it?
+      What is he?
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf02.15
+  node: hbo.cf02.who-what
+  forms:
+    hbo-Hebr/tiberian:
+      text: מִי הָאִישׁ הַזֶּה׃
+      tokens: [{surface: מִי, lexeme: mi, readings: {tiberian: mî}}, {surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}},
+        {surface: הַזֶּה, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: zeh, surface: זֶּה, base: true}], readings: {tiberian: hazzeh}}]
+      reverse: מי האיש הזה
+  translations:
+    en: Who is this man?
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf02.16
+  node: hbo.cf02.where
+  forms:
+    hbo-Hebr/tiberian:
+      text: אַיֵּה הָאִישׁ׃
+      tokens: [{surface: אַיֵּה, lexeme: ayyeh, readings: {tiberian: ʾayyēh}}, {surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {
+            tiberian: hāʾîš}}]
+      reverse: איה האיש
+  translations:
+    en: Where is the man?
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf02.17
+  node: hbo.cf02.where
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֵיפֹה הָאִשָּׁה׃
+      tokens: [{surface: אֵיפֹה, lexeme: eifoh, readings: {tiberian: ʾêp̄ōh}}, {surface: הָאִשָּׁה, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ishah, surface: אִשָּׁה, base: true}, {lexeme: sg}], readings: {
+            tiberian: hāʾiššâ}}]
+      reverse: איפה האשה
+  translations:
+    en: Where is the woman?
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf02.18
+  node: hbo.cf02.where
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֵי הָאָב׃
+      tokens: [{surface: אֵי, lexeme: ay, readings: {tiberian: ʾê}}, {surface: הָאָב, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: av, surface: אָב, base: true}, {lexeme: sg}], readings: {tiberian: hāʾāḇ}}]
+      reverse: אי האב
+  translations:
+    en: Where is the father?
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf02.19
+  node: hbo.cf02.where
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִישׁ שָׁם׃
+      tokens: [{surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: שָׁם, lexeme: sham, readings: {tiberian: šām}}]
+      reverse: האיש שם
+  translations:
+    en: The man is there.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf02.20
+  node: hbo.cf02.where
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִשָּׁה פֹּה׃
+      tokens: [{surface: הָאִשָּׁה, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ishah, surface: אִשָּׁה, base: true}, {lexeme: sg}], readings: {tiberian: hāʾiššâ}}, {surface: פֹּה, lexeme: po, readings: {
+            tiberian: pōh}}]
+      reverse: האשה פה
+  translations:
+    en: The woman is here.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf02.21
+  node: hbo.cf02.there-is
+  forms:
+    hbo-Hebr/tiberian:
+      text: יֵשׁ אִישׁ פֹּה׃
+      tokens: [{surface: יֵשׁ, lexeme: yesh, readings: {tiberian: yēš}}, {surface: אִישׁ, lexemes: [{lexeme: ish, base: true}, {lexeme: sg}], readings: {tiberian: ʾîš}}, {surface: פֹּה, lexeme: po, readings: {
+            tiberian: pōh}}]
+      reverse: יש איש פה
+  translations:
+    en: |-
+      There is a man here.
+      There's a man here.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf02.22
+  node: hbo.cf02.there-is
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֵין אִישׁ שָׁם׃
+      tokens: [{surface: אֵין, lexeme: eyn, readings: {tiberian: ʾên}}, {surface: אִישׁ, lexemes: [{lexeme: ish, base: true}, {lexeme: sg}], readings: {tiberian: ʾîš}}, {surface: שָׁם, lexeme: sham, readings: {
+            tiberian: šām}}]
+      reverse: אין איש שם
+  translations:
+    en: |-
+      There is no one there.
+      There is no man there.
+      No one is there.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf02.23
+  node: hbo.cf02.there-is
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה הָאִישׁ׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {
+            tiberian: hāʾîš}}]
+      reverse: הנה האיש
+  translations:
+    en: |-
+      Look, the man!
+      Here is the man!
+      There is the man!
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf02.24
+  node: hbo.cf02.there-is
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּנִי׃
+      tokens: [{surface: הִנֵּנִי, lexemes: [{lexeme: hinneh, surface: הִנֵּ, base: true}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: hinnḗnî}}]
+      reverse: הנני
+  translations:
+    en: |-
+      Here I am.
+      Here am I.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf02.25
+  node: hbo.cf02.there-is
+  forms:
+    hbo-Hebr/tiberian:
+      text: הֲיֵשׁ אִישׁ פֹּה׃
+      tokens: [{surface: הֲיֵשׁ, lexemes: [{lexeme: ha.q, surface: הֲ}, {lexeme: yesh, surface: יֵשׁ, base: true}], readings: {tiberian: hăyēš}}, {surface: אִישׁ, lexemes: [{lexeme: ish, base: true}, {
+              lexeme: sg}], readings: {tiberian: ʾîš}}, {surface: פֹּה, lexeme: po, readings: {tiberian: pōh}}]
+      reverse: היש איש פה
+  translations:
+    en: |-
+      Is there a man here?
+      Is there anyone here?
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft

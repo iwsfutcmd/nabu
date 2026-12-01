@@ -1,0 +1,399 @@
+# hbo's closed-first track (ADR 0162), unit 4: the suffixed pronouns on nouns (קוֹלִי, קוֹלְךָ, קוֹלֵךְ, קוֹלוֹ, קוֹלָהּ,
+# קוֹלֵנוּ, קוֹלְכֶם, קוֹלָם) and on prepositions (לִי, לְךָ, לוֹ, בּוֹ, עִמִּי, עִמְּךָ); יֵשׁ לִי (I have) (JM §§ 94,
+# 103, 154e; Lambdin § 86).
+# Written by the track's generator (reference library: nabu/notes/hbo/closed); drafted by an LLM, every sentence and
+# reading REVIEW: forms by the course's rules or pinned from Van Pelt & Pratico's Charts and Lambdin, readings the main
+# track's where it writes the same word, else nabu.audio.pointing's (stress by rule).
+id: cf04
+title:
+  en: My, your, his
+cefr: A1
+nodes:
+- id: hbo.cf04.my-your
+  kind: lesson
+  introduces:
+  - lexeme:sfx-2ms
+  - lexeme:shem
+  - lexeme:yaaqov
+  - lexeme:sfx-2fs
+- id: hbo.cf04.his-her
+  kind: lesson
+  introduces:
+  - lexeme:sfx-3ms
+  - lexeme:yosef
+  - lexeme:sfx-3fs
+  - lexeme:em
+- id: hbo.cf04.our-their
+  kind: lesson
+  introduces:
+  - lexeme:sfx-1cp
+  - lexeme:sfx-2mp
+  - lexeme:sfx-3mp
+- id: hbo.cf04.to-me
+  kind: lesson
+  introduces:
+  - lexeme:ben
+  - lexeme:ah
+- id: hbo.cf04.with-me
+  kind: lesson
+  introduces:
+  - lexeme:yhwh
+sentences:
+- id: s.cf04.1
+  node: hbo.cf04.my-your
+  forms:
+    hbo-Hebr/tiberian:
+      text: זֶה קוֹלִי׃
+      tokens: [{surface: זֶה, lexeme: zeh, readings: {tiberian: zeh}}, {surface: קוֹלִי, lexemes: [{lexeme: qol, surface: קוֹלִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: qôlî}}]
+      reverse: זה קולי
+  translations:
+    en: This is my voice.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf04.2
+  node: hbo.cf04.my-your
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: הֲקוֹלְךָ זֶה׃
+      tokens: [{surface: הֲקוֹלְךָ, lexemes: [{lexeme: ha.q, surface: הֲ}, {lexeme: qol, surface: קוֹלְ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: hăqôləḵā}}, {surface: זֶה,
+          lexeme: zeh, readings: {tiberian: zeh}}]
+      reverse: הקולך זה
+  translations:
+    en: Is this your voice?
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf04.3
+  node: hbo.cf04.my-your
+  forms:
+    hbo-Hebr/tiberian:
+      text: שְׁמִי יַעֲקֹב׃
+      tokens: [{surface: שְׁמִי, lexemes: [{lexeme: shem, surface: שְׁמִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: šəmî}}, {surface: יַעֲקֹב, lexeme: yaaqov, readings: {
+            tiberian: yaʿăqōḇ}}]
+      reverse: שמי יעקב
+  translations:
+    en: My name is Jacob.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf04.4
+  node: hbo.cf04.my-your
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: מַה־שְׁמֶךָ׃
+      tokens: [{surface: מַה, lexeme: mah, readings: {tiberian: mah-}}, {surface: שְׁמֶךָ, lexemes: [{lexeme: shem, surface: שְׁמֶ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {
+            tiberian: šəméḵā}}]
+      reverse: מה שמך
+  translations:
+    en: What is your name?
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf04.5
+  node: hbo.cf04.my-your
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    hbo-Hebr/tiberian:
+      text: קוֹלֵךְ טוֹב׃
+      tokens: [{surface: קוֹלֵךְ, lexemes: [{lexeme: qol, surface: קוֹלֵ, base: true}, {lexeme: sg}, {lexeme: sfx-2fs, surface: ךְ}], readings: {tiberian: qôlēḵ}}, {surface: טוֹב, lexemes: [{lexeme: tov,
+              base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}]
+      reverse: קולך טוב
+  translations:
+    en: Your voice is good.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf04.6
+  node: hbo.cf04.his-her
+  forms:
+    hbo-Hebr/tiberian:
+      text: שְׁמוֹ יוֹסֵף׃
+      tokens: [{surface: שְׁמוֹ, lexemes: [{lexeme: shem, surface: שְׁמ, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: šəmô}}, {surface: יוֹסֵף, lexeme: yosef, readings: {
+            tiberian: yôsēp̄}}]
+      reverse: שמו יוסף
+  translations:
+    en: His name is Joseph.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf04.7
+  node: hbo.cf04.his-her
+  forms:
+    hbo-Hebr/tiberian:
+      text: אָבִיו אִישׁ טוֹב׃
+      tokens: [{surface: אָבִיו, lexemes: [{lexeme: av, surface: אָבִי, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: ו}], readings: {tiberian: ʾāḇîw}}, {surface: אִישׁ, lexemes: [{lexeme: ish,
+              base: true}, {lexeme: sg}], readings: {tiberian: ʾîš}}, {surface: טוֹב, lexemes: [{lexeme: tov, base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}]
+      reverse: אביו איש טוב
+  translations:
+    en: His father is a good man.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf04.8
+  node: hbo.cf04.his-her
+  forms:
+    hbo-Hebr/tiberian:
+      text: אִישָׁהּ טוֹב׃
+      tokens: [{surface: אִישָׁהּ, lexemes: [{lexeme: ish, surface: אִישָׁ, base: true}, {lexeme: sg}, {lexeme: sfx-3fs, surface: הּ}], readings: {tiberian: ʾîšāh}}, {surface: טוֹב, lexemes: [{lexeme: tov,
+              base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}]
+      reverse: אישה טוב
+  translations:
+    en: Her husband is good.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf04.9
+  node: hbo.cf04.his-her
+  forms:
+    hbo-Hebr/tiberian:
+      text: קוֹלָהּ גָּדוֹל׃
+      tokens: [{surface: קוֹלָהּ, lexemes: [{lexeme: qol, surface: קוֹלָ, base: true}, {lexeme: sg}, {lexeme: sfx-3fs, surface: הּ}], readings: {tiberian: qôlāh}}, {surface: גָּדוֹל, lexemes: [{lexeme: gadol,
+              base: true}, {lexeme: ms}], readings: {tiberian: gāḏôl}}]
+      reverse: קולה גדול
+  translations:
+    en: |-
+      Her voice is loud.
+      Her voice is great.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf04.10
+  node: hbo.cf04.his-her
+  forms:
+    hbo-Hebr/tiberian:
+      text: אָבִי וְאִמִּי
+      tokens: [{surface: אָבִי, lexemes: [{lexeme: av, surface: אָבִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾāḇî}}, {surface: וְאִמִּי, lexemes: [{lexeme: we, surface: וְ},
+            {lexeme: em, surface: אִמִּ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: wəʾimmî}}]
+      reverse: אבי ואמי
+  translations:
+    en: My father and my mother
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf04.11
+  node: hbo.cf04.our-their
+  forms:
+    hbo-Hebr/tiberian:
+      text: אָבִינוּ אִישׁ טוֹב׃
+      tokens: [{surface: אָבִינוּ, lexemes: [{lexeme: av, surface: אָבִי, base: true}, {lexeme: sg}, {lexeme: sfx-1cp, surface: נוּ}], readings: {tiberian: ʾāḇî́nû}}, {surface: אִישׁ, lexemes: [{lexeme: ish,
+              base: true}, {lexeme: sg}], readings: {tiberian: ʾîš}}, {surface: טוֹב, lexemes: [{lexeme: tov, base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}]
+      reverse: אבינו איש טוב
+  translations:
+    en: Our father is a good man.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf04.12
+  node: hbo.cf04.our-their
+  forms:
+    hbo-Hebr/tiberian:
+      text: קוֹלֵנוּ גָּדוֹל׃
+      tokens: [{surface: קוֹלֵנוּ, lexemes: [{lexeme: qol, surface: קוֹלֵ, base: true}, {lexeme: sg}, {lexeme: sfx-1cp, surface: נוּ}], readings: {tiberian: qôlḗnû}}, {surface: גָּדוֹל, lexemes: [{lexeme: gadol,
+              base: true}, {lexeme: ms}], readings: {tiberian: gāḏôl}}]
+      reverse: קולנו גדול
+  translations:
+    en: Our voice is loud.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf04.13
+  node: hbo.cf04.our-their
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    hbo-Hebr/tiberian:
+      text: קוֹלְכֶם טוֹב׃
+      tokens: [{surface: קוֹלְכֶם, lexemes: [{lexeme: qol, surface: קוֹלְ, base: true}, {lexeme: sg}, {lexeme: sfx-2mp, surface: כֶם}], readings: {tiberian: qôləḵem}}, {surface: טוֹב, lexemes: [{lexeme: tov,
+              base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}]
+      reverse: קולכם טוב
+  translations:
+    en: Your voice is good.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf04.14
+  node: hbo.cf04.our-their
+  forms:
+    hbo-Hebr/tiberian:
+      text: קוֹלָם גָּדוֹל׃
+      tokens: [{surface: קוֹלָם, lexemes: [{lexeme: qol, surface: קוֹלָ, base: true}, {lexeme: sg}, {lexeme: sfx-3mp, surface: ם}], readings: {tiberian: qôlām}}, {surface: גָּדוֹל, lexemes: [{lexeme: gadol,
+              base: true}, {lexeme: ms}], readings: {tiberian: gāḏôl}}]
+      reverse: קולם גדול
+  translations:
+    en: |-
+      Their voice is loud.
+      Their voice is great.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf04.15
+  node: hbo.cf04.our-their
+  forms:
+    hbo-Hebr/tiberian:
+      text: אִמּוֹ פֹּה׃
+      tokens: [{surface: אִמּוֹ, lexemes: [{lexeme: em, surface: אִמּ, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: ʾimmô}}, {surface: פֹּה, lexeme: po, readings: {tiberian: pōh}}]
+      reverse: אמו פה
+  translations:
+    en: His mother is here.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf04.16
+  node: hbo.cf04.to-me
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: שָׁלוֹם לְךָ׃
+      tokens: [{surface: שָׁלוֹם, lexemes: [{lexeme: shalom, base: true}, {lexeme: sg}], readings: {tiberian: šālôm}}, {surface: לְךָ, lexemes: [{lexeme: le, surface: לְ, base: true}, {lexeme: sfx-2ms,
+              surface: ךָ}], readings: {tiberian: ləḵā}}]
+      reverse: שלום לך
+  translations:
+    en: |-
+      Peace to you!
+      Peace be with you!
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf04.17
+  node: hbo.cf04.to-me
+  forms:
+    hbo-Hebr/tiberian:
+      text: יֵשׁ לִי בַּיִת׃
+      tokens: [{surface: יֵשׁ, lexeme: yesh, readings: {tiberian: yēš}}, {surface: לִי, lexemes: [{lexeme: le, surface: לִ, base: true}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: lî}}, {surface: בַּיִת,
+          lexemes: [{lexeme: bayit, base: true}, {lexeme: sg}], readings: {tiberian: báyiṯ}}]
+      reverse: יש לי בית
+  translations:
+    en: I have a house.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf04.18
+  node: hbo.cf04.to-me
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֵין לוֹ בֵּן׃
+      tokens: [{surface: אֵין, lexeme: eyn, readings: {tiberian: ʾên}}, {surface: לוֹ, lexemes: [{lexeme: le, surface: ל, base: true}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: lô}}, {surface: בֵּן,
+          lexemes: [{lexeme: ben, base: true}, {lexeme: sg}], readings: {tiberian: bēn}}]
+      reverse: אין לו בן
+  translations:
+    en: He has no son.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf04.19
+  node: hbo.cf04.to-me
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: הֲיֵשׁ לְךָ אָח׃
+      tokens: [{surface: הֲיֵשׁ, lexemes: [{lexeme: ha.q, surface: הֲ}, {lexeme: yesh, surface: יֵשׁ, base: true}], readings: {tiberian: hăyēš}}, {surface: לְךָ, lexemes: [{lexeme: le, surface: לְ, base: true},
+            {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ləḵā}}, {surface: אָח, lexemes: [{lexeme: ah, base: true}, {lexeme: sg}], readings: {tiberian: ʾāḥ}}]
+      reverse: היש לך אח
+  translations:
+    en: |-
+      Do you have a brother?
+      Have you a brother?
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf04.20
+  node: hbo.cf04.to-me
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַבַּיִת לָהּ׃
+      tokens: [{surface: הַבַּיִת, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: bayit, surface: בַּיִת, base: true}, {lexeme: sg}], readings: {tiberian: habbáyiṯ}}, {surface: לָהּ, lexemes: [{lexeme: le,
+              surface: לָ, base: true}, {lexeme: sfx-3fs, surface: הּ}], readings: {tiberian: lāh}}]
+      reverse: הבית לה
+  translations:
+    en: |-
+      The house is hers.
+      The house belongs to her.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf04.21
+  node: hbo.cf04.with-me
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִישׁ עִמִּי׃
+      tokens: [{surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: עִמִּי, lexemes: [{lexeme: im.with,
+              surface: עִמִּ, base: true}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʿimmî}}]
+      reverse: האיש עמי
+  translations:
+    en: The man is with me.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf04.22
+  node: hbo.cf04.with-me
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: יְהוָה עִמְּךָ׃
+      tokens: [{surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: עִמְּךָ, lexemes: [{lexeme: im.with, surface: עִמְּ, base: true}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ʿimməḵā}}]
+      reverse: יהוה עמך
+  translations:
+    en: The LORD is with you.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf04.23
+  node: hbo.cf04.with-me
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: אָחִי עִמְּךָ׃
+      tokens: [{surface: אָחִי, lexemes: [{lexeme: ah, surface: אָחִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾāḥî}}, {surface: עִמְּךָ, lexemes: [{lexeme: im.with,
+              surface: עִמְּ, base: true}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ʿimməḵā}}]
+      reverse: אחי עמך
+  translations:
+    en: My brother is with you.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf04.24
+  node: hbo.cf04.with-me
+  forms:
+    hbo-Hebr/tiberian:
+      text: שָׁלוֹם בּוֹ׃
+      tokens: [{surface: שָׁלוֹם, lexemes: [{lexeme: shalom, base: true}, {lexeme: sg}], readings: {tiberian: šālôm}}, {surface: בּוֹ, lexemes: [{lexeme: be, surface: בּ, base: true}, {lexeme: sfx-3ms,
+              surface: וֹ}], readings: {tiberian: bô}}]
+      reverse: שלום בו
+  translations:
+    en: |-
+      There is peace in him.
+      He is at peace.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf04.25
+  node: hbo.cf04.with-me
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֵין טוֹב בִּי׃
+      tokens: [{surface: אֵין, lexeme: eyn, readings: {tiberian: ʾên}}, {surface: טוֹב, lexemes: [{lexeme: tov, base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}, {surface: בִּי, lexemes: [{lexeme: be,
+              surface: בִּ, base: true}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: bî}}]
+      reverse: אין טוב בי
+  translations:
+    en: There is no good in me.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft

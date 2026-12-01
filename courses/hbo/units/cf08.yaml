@@ -1,0 +1,378 @@
+# hbo's closed-first track (ADR 0162), unit 8: the imperative (שְׁמֹר, שִׁמְרִי, שִׁמְרוּ; לֵךְ, בּוֹא), נָא (please), בִּי
+# (pardon), אַל with the jussive (do not), לְמַעַן (so that), הֲלֹם (here, hither) (JM §§ 48, 105c, 114, 168; Lambdin
+# § 101).
+# Written by the track's generator (reference library: nabu/notes/hbo/closed); drafted by an LLM, every sentence and
+# reading REVIEW: forms by the course's rules or pinned from Van Pelt & Pratico's Charts and Lambdin, readings the main
+# track's where it writes the same word, else nabu.audio.pointing's (stress by rule).
+id: cf08
+title:
+  en: Go! Please listen
+cefr: A1
+nodes:
+- id: hbo.cf08.go
+  kind: lesson
+  introduces:
+  - lexeme:impv
+- id: hbo.cf08.please
+  kind: lesson
+  introduces:
+  - lexeme:na
+- id: hbo.cf08.come
+  kind: lesson
+  introduces:
+  - lexeme:halom
+  - lexeme:bi
+  - lexeme:adon
+  - lexeme:mayim
+- id: hbo.cf08.do-not
+  kind: lesson
+  introduces:
+  - lexeme:al.neg
+  - lexeme:yare
+  - lexeme:lemaan
+sentences:
+- id: s.cf08.1
+  node: hbo.cf08.go
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: לֶךְ אֶל־הָעִיר׃
+      tokens: [{surface: לֶךְ, lexemes: [{lexeme: halakh, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: leḵ}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הָעִיר,
+          lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
+      reverse: לך אל העיר
+  translations:
+    en: Go to the city!
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf08.2
+  node: hbo.cf08.go
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    hbo-Hebr/tiberian:
+      text: לְכִי אֶל־הָעִיר׃
+      tokens: [{surface: לְכִי, lexemes: [{lexeme: halakh, base: true}, {lexeme: impv}, {lexeme: fs.verb}], readings: {tiberian: ləḵî}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הָעִיר,
+          lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
+      reverse: לכי אל העיר
+  translations:
+    en: Go to the city!
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf08.3
+  node: hbo.cf08.go
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    hbo-Hebr/tiberian:
+      text: לְכוּ אֶל־הָעִיר׃
+      tokens: [{surface: לְכוּ, lexemes: [{lexeme: halakh, base: true}, {lexeme: impv}, {lexeme: mp.verb}], readings: {tiberian: ləḵû}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הָעִיר,
+          lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
+      reverse: לכו אל העיר
+  translations:
+    en: Go to the city!
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf08.4
+  node: hbo.cf08.go
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: שְׁמַע אֶת־קוֹלִי׃
+      tokens: [{surface: שְׁמַע, lexemes: [{lexeme: shama, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: šəmaʿ}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: קוֹלִי,
+          lexemes: [{lexeme: qol, surface: קוֹלִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: qôlî}}]
+      reverse: שמע את קולי
+  translations:
+    en: |-
+      Listen to my voice!
+      Hear my voice!
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf08.5
+  node: hbo.cf08.go
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    hbo-Hebr/tiberian:
+      text: שִׁמְעוּ אֶת־הַקּוֹל׃
+      tokens: [{surface: שִׁמְעוּ, lexemes: [{lexeme: shama, base: true}, {lexeme: impv}, {lexeme: mp.verb}], readings: {tiberian: šimʿû}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הַקּוֹל,
+          lexemes: [{lexeme: ha, surface: הַ}, {lexeme: qol, surface: קּוֹל, base: true}, {lexeme: sg}], readings: {tiberian: haqqôl}}]
+      reverse: שמעו את הקול
+  translations:
+    en: |-
+      Listen to the voice!
+      Hear the voice!
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf08.6
+  node: hbo.cf08.please
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: לֶךְ־נָא׃
+      tokens: [{surface: לֶךְ, lexemes: [{lexeme: halakh, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: leḵ-}}, {surface: נָא, lexeme: na, readings: {tiberian: nāʾ}}]
+      reverse: לך נא
+  translations:
+    en: |-
+      Please go!
+      Go, please!
+      Go now!
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf08.7
+  node: hbo.cf08.please
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: שְׁמַע־נָא׃
+      tokens: [{surface: שְׁמַע, lexemes: [{lexeme: shama, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: šəmaʿ-}}, {surface: נָא, lexeme: na, readings: {tiberian: nāʾ}}]
+      reverse: שמע נא
+  translations:
+    en: |-
+      Please listen!
+      Listen, please!
+      Hear now!
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf08.8
+  node: hbo.cf08.please
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: שְׁמֹר אֶת־הַגָּן׃
+      tokens: [{surface: שְׁמֹר, lexemes: [{lexeme: shamar, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: šəmōr}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הַגָּן,
+          lexemes: [{lexeme: ha, surface: הַ}, {lexeme: gan, surface: גָּן, base: true}, {lexeme: sg}], readings: {tiberian: haggān}}]
+      reverse: שמר את הגן
+  translations:
+    en: |-
+      Guard the garden!
+      Keep the garden!
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf08.9
+  node: hbo.cf08.please
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    hbo-Hebr/tiberian:
+      text: שִׁמְרִי אֶת־הַגָּן׃
+      tokens: [{surface: שִׁמְרִי, lexemes: [{lexeme: shamar, base: true}, {lexeme: impv}, {lexeme: fs.verb}], readings: {tiberian: šimrî}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הַגָּן,
+          lexemes: [{lexeme: ha, surface: הַ}, {lexeme: gan, surface: גָּן, base: true}, {lexeme: sg}], readings: {tiberian: haggān}}]
+      reverse: שמרי את הגן
+  translations:
+    en: |-
+      Guard the garden!
+      Keep the garden!
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf08.10
+  node: hbo.cf08.please
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: שֵׁב פֹּה׃
+      tokens: [{surface: שֵׁב, lexemes: [{lexeme: yashav, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: šēḇ}}, {surface: פֹּה, lexeme: po, readings: {tiberian: pōh}}]
+      reverse: שב פה
+  translations:
+    en: |-
+      Sit here!
+      Stay here!
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf08.11
+  node: hbo.cf08.come
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: בּוֹא׃
+      tokens: [{surface: בּוֹא, lexemes: [{lexeme: bo, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: bôʾ}}]
+      reverse: בוא
+  translations:
+    en: |-
+      Come!
+      Come in!
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf08.12
+  node: hbo.cf08.come
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: בּוֹא הֲלֹם׃
+      tokens: [{surface: בּוֹא, lexemes: [{lexeme: bo, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: bôʾ}}, {surface: הֲלֹם, lexeme: halom, readings: {tiberian: hălōm}}]
+      reverse: בוא הלם
+  translations:
+    en: Come here!
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf08.13
+  node: hbo.cf08.come
+  forms:
+    hbo-Hebr/tiberian:
+      text: בִּי אֲדֹנִי׃
+      tokens: [{surface: בִּי, lexeme: bi, readings: {tiberian: bî}}, {surface: אֲדֹנִי, lexemes: [{lexeme: adon, surface: אֲדֹנִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {
+            tiberian: ʾăḏōnî}}]
+      reverse: בי אדני
+  translations:
+    en: |-
+      Please, my lord.
+      Pardon me, my lord.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf08.14
+  node: hbo.cf08.come
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: תֶּן־נָא לִי מָיִם׃
+      tokens: [{surface: תֶּן, lexemes: [{lexeme: natan, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: ten-}}, {surface: נָא, lexeme: na, readings: {tiberian: nāʾ}}, {surface: לִי,
+          lexemes: [{lexeme: le, surface: לִ, base: true}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: lî}}, {surface: מָיִם, lexemes: [{lexeme: mayim, base: true}, {lexeme: pl}], readings: {tiberian: mā́yim}}]
+      reverse: תן נא לי מים
+  translations:
+    en: |-
+      Please give me water.
+      Give me some water, please.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf08.15
+  node: hbo.cf08.come
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    hbo-Hebr/tiberian:
+      text: שִׁמְרוּ אֶת־הָעִיר׃
+      tokens: [{surface: שִׁמְרוּ, lexemes: [{lexeme: shamar, base: true}, {lexeme: impv}, {lexeme: mp.verb}], readings: {tiberian: šimrû}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הָעִיר,
+          lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
+      reverse: שמרו את העיר
+  translations:
+    en: |-
+      Guard the city!
+      Keep the city!
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf08.16
+  node: hbo.cf08.do-not
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: אַל־תִּירָא׃
+      tokens: [{surface: אַל, lexeme: al.neg, readings: {tiberian: ʾal-}}, {surface: תִּירָא, lexemes: [{lexeme: yare, base: true}, {lexeme: jus}], readings: {tiberian: tîrāʾ}}]
+      reverse: אל תירא
+  translations:
+    en: |-
+      Do not be afraid!
+      Don't be afraid!
+      Do not fear!
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf08.17
+  node: hbo.cf08.do-not
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: לֹא תֵּלֵךְ׃
+      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: תֵּלֵךְ, lexemes: [{lexeme: impf-2}, {lexeme: halakh, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}], readings: {tiberian: tēlēḵ}}]
+      reverse: לא תלך
+  translations:
+    en: |-
+      You shall not go.
+      You will not go.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf08.18
+  node: hbo.cf08.do-not
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: שְׁמַע לְמַעַן תֵּדַע׃
+      tokens: [{surface: שְׁמַע, lexemes: [{lexeme: shama, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: šəmaʿ}}, {surface: לְמַעַן, lexeme: lemaan, readings: {tiberian: ləmáʿan}},
+        {surface: תֵּדַע, lexemes: [{lexeme: impf-2}, {lexeme: yada, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}], readings: {tiberian: tēḏaʿ}}]
+      reverse: שמע למען תדע
+  translations:
+    en: |-
+      Listen, so that you may know.
+      Hear, so that you will know.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf08.19
+  node: hbo.cf08.do-not
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: לֶךְ לְמַעַן תִּרְאֶה אֶת־הָעִיר׃
+      tokens: [{surface: לֶךְ, lexemes: [{lexeme: halakh, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: leḵ}}, {surface: לְמַעַן, lexeme: lemaan, readings: {tiberian: ləmáʿan}},
+        {surface: תִּרְאֶה, lexemes: [{lexeme: impf-2}, {lexeme: raah, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}], readings: {tiberian: tirʾeh}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}},
+        {surface: הָעִיר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
+      reverse: לך למען תראה את העיר
+  translations:
+    en: Go, so that you may see the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf08.20
+  node: hbo.cf08.do-not
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: אַל־תִּירָא כִּי אֲנִי עִמְּךָ׃
+      tokens: [{surface: אַל, lexeme: al.neg, readings: {tiberian: ʾal-}}, {surface: תִּירָא, lexemes: [{lexeme: yare, base: true}, {lexeme: jus}], readings: {tiberian: tîrāʾ}}, {surface: כִּי, lexeme: ki,
+          readings: {tiberian: kî}}, {surface: אֲנִי, lexeme: ani, readings: {tiberian: ʾănî}}, {surface: עִמְּךָ, lexemes: [{lexeme: im.with, surface: עִמְּ, base: true}, {lexeme: sfx-2ms, surface: ךָ}],
+          readings: {tiberian: ʿimməḵā}}]
+      reverse: אל תירא כי אני עמך
+  translations:
+    en: |-
+      Do not be afraid, for I am with you.
+      Don't be afraid, because I am with you.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft

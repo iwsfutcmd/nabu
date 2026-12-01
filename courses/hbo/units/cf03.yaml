@@ -1,0 +1,316 @@
+# hbo's closed-first track (ADR 0162), unit 3: the prepositions written on their word (בְּ, לְ, כְּ, and מִן) and with
+# the article (בַּ, לַ, כַּ); אֶל, עַל, עִם, עַד, תַּחַת, בֵּין, אַחַר (JM §§ 103, 133).
+# Written by the track's generator (reference library: nabu/notes/hbo/closed); drafted by an LLM, every sentence and
+# reading REVIEW: forms by the course's rules or pinned from Van Pelt & Pratico's Charts and Lambdin, readings the main
+# track's where it writes the same word, else nabu.audio.pointing's (stress by rule).
+id: cf03
+title:
+  en: In, to, from
+cefr: A1
+nodes:
+- id: hbo.cf03.in
+  kind: lesson
+  introduces:
+  - lexeme:be
+  - lexeme:ir
+  - lexeme:gan
+  - lexeme:ke
+- id: hbo.cf03.to
+  kind: lesson
+  introduces:
+  - lexeme:bayit
+  - lexeme:le
+  - lexeme:shalom
+  - lexeme:el
+  - lexeme:ad
+- id: hbo.cf03.from
+  kind: lesson
+  introduces:
+  - lexeme:min
+  - lexeme:ahar
+- id: hbo.cf03.on-with
+  kind: lesson
+  introduces:
+  - lexeme:al
+  - lexeme:har
+  - lexeme:im.with
+  - lexeme:tahat
+  - lexeme:ets
+  - lexeme:beyn
+  - lexeme:yeled
+sentences:
+- id: s.cf03.1
+  node: hbo.cf03.in
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִישׁ בָּעִיר׃
+      tokens: [{surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: בָּעִיר, lexemes: [{lexeme: be, surface: בָּ},
+            {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: bāʿîr}}]
+      reverse: האיש בעיר
+  translations:
+    en: The man is in the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf03.2
+  node: hbo.cf03.in
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִשָּׁה בַּגָּן׃
+      tokens: [{surface: הָאִשָּׁה, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ishah, surface: אִשָּׁה, base: true}, {lexeme: sg}], readings: {tiberian: hāʾiššâ}}, {surface: בַּגָּן, lexemes: [{lexeme: be,
+              surface: בַּ}, {lexeme: gan, surface: גָּן, base: true}, {lexeme: sg}], readings: {tiberian: baggān}}]
+      reverse: האשה בגן
+  translations:
+    en: The woman is in the garden.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf03.3
+  node: hbo.cf03.in
+  forms:
+    hbo-Hebr/tiberian:
+      text: בְּעִיר
+      tokens: [{surface: בְּעִיר, lexemes: [{lexeme: be, surface: בְּ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: bəʿîr}}]
+      reverse: בעיר
+  translations:
+    en: In a city
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf03.4
+  node: hbo.cf03.in
+  forms:
+    hbo-Hebr/tiberian:
+      text: כַּיּוֹם
+      tokens: [{surface: כַּיּוֹם, lexemes: [{lexeme: ke, surface: כַּ}, {lexeme: yom, surface: יּוֹם, base: true}, {lexeme: sg}], readings: {tiberian: kayyôm}}]
+      reverse: כיום
+  translations:
+    en: |-
+      Like the day
+      As today
+      As on this day
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf03.5
+  node: hbo.cf03.in
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִישׁ כָּאִשָּׁה׃
+      tokens: [{surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: כָּאִשָּׁה, lexemes: [{lexeme: ke,
+              surface: כָּ}, {lexeme: ishah, surface: אִשָּׁה, base: true}, {lexeme: sg}], readings: {tiberian: kāʾiššâ}}]
+      reverse: האיש כאשה
+  translations:
+    en: The man is like the woman.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf03.6
+  node: hbo.cf03.to
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַבַּיִת לָאִישׁ׃
+      tokens: [{surface: הַבַּיִת, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: bayit, surface: בַּיִת, base: true}, {lexeme: sg}], readings: {tiberian: habbáyiṯ}}, {surface: לָאִישׁ, lexemes: [{lexeme: le,
+              surface: לָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: lāʾîš}}]
+      reverse: הבית לאיש
+  translations:
+    en: |-
+      The house is the man's.
+      The house belongs to the man.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf03.7
+  node: hbo.cf03.to
+  forms:
+    hbo-Hebr/tiberian:
+      text: שָׁלוֹם לָאִישׁ׃
+      tokens: [{surface: שָׁלוֹם, lexemes: [{lexeme: shalom, base: true}, {lexeme: sg}], readings: {tiberian: šālôm}}, {surface: לָאִישׁ, lexemes: [{lexeme: le, surface: לָ}, {lexeme: ish, surface: אִישׁ,
+              base: true}, {lexeme: sg}], readings: {tiberian: lāʾîš}}]
+      reverse: שלום לאיש
+  translations:
+    en: |-
+      Peace to the man.
+      Peace be to the man.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf03.8
+  node: hbo.cf03.to
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֶל־הָעִיר
+      tokens: [{surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הָעִיר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
+      reverse: אל העיר
+  translations:
+    en: |-
+      To the city
+      Toward the city
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf03.9
+  node: hbo.cf03.to
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֶל־הָאִישׁ
+      tokens: [{surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}]
+      reverse: אל האיש
+  translations:
+    en: To the man
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf03.10
+  node: hbo.cf03.to
+  forms:
+    hbo-Hebr/tiberian:
+      text: עַד הָעִיר
+      tokens: [{surface: עַד, lexeme: ad, readings: {tiberian: ʿaḏ}}, {surface: הָעִיר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
+      reverse: עד העיר
+  translations:
+    en: |-
+      As far as the city
+      Up to the city
+      Until the city
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf03.11
+  node: hbo.cf03.from
+  forms:
+    hbo-Hebr/tiberian:
+      text: מֵהָעִיר
+      tokens: [{surface: מֵהָעִיר, lexemes: [{lexeme: min, surface: מֵ}, {lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: mēhāʿîr}}]
+      reverse: מהעיר
+  translations:
+    en: |-
+      From the city
+      Out of the city
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf03.12
+  node: hbo.cf03.from
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִישׁ מֵהָעִיר׃
+      tokens: [{surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: מֵהָעִיר, lexemes: [{lexeme: min,
+              surface: מֵ}, {lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: mēhāʿîr}}]
+      reverse: האיש מהעיר
+  translations:
+    en: The man is from the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf03.13
+  node: hbo.cf03.from
+  forms:
+    hbo-Hebr/tiberian:
+      text: מֵהָעִיר אֶל־הַבַּיִת
+      tokens: [{surface: מֵהָעִיר, lexemes: [{lexeme: min, surface: מֵ}, {lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: mēhāʿîr}}, {surface: אֶל,
+          lexeme: el, readings: {tiberian: ʾel-}}, {surface: הַבַּיִת, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: bayit, surface: בַּיִת, base: true}, {lexeme: sg}], readings: {tiberian: habbáyiṯ}}]
+      reverse: מהעיר אל הבית
+  translations:
+    en: From the city to the house
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf03.14
+  node: hbo.cf03.from
+  forms:
+    hbo-Hebr/tiberian:
+      text: מֵהַגָּן עַד הָעִיר
+      tokens: [{surface: מֵהַגָּן, lexemes: [{lexeme: min, surface: מֵ}, {lexeme: ha, surface: הַ}, {lexeme: gan, surface: גָּן, base: true}, {lexeme: sg}], readings: {tiberian: mēhaggān}}, {surface: עַד,
+          lexeme: ad, readings: {tiberian: ʿaḏ}}, {surface: הָעִיר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
+      reverse: מהגן עד העיר
+  translations:
+    en: |-
+      From the garden to the city
+      From the garden as far as the city
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf03.15
+  node: hbo.cf03.from
+  forms:
+    hbo-Hebr/tiberian:
+      text: אַחַר הָאִישׁ
+      tokens: [{surface: אַחַר, lexeme: ahar, readings: {tiberian: ʾaḥar}}, {surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {
+            tiberian: hāʾîš}}]
+      reverse: אחר האיש
+  translations:
+    en: |-
+      After the man
+      Behind the man
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf03.16
+  node: hbo.cf03.on-with
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִישׁ עַל־הָהָר׃
+      tokens: [{surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: עַל, lexeme: al, readings: {tiberian: ʿal-}},
+        {surface: הָהָר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: har, surface: הָר, base: true}, {lexeme: sg}], readings: {tiberian: hāhār}}]
+      reverse: האיש על ההר
+  translations:
+    en: The man is on the mountain.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf03.17
+  node: hbo.cf03.on-with
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִשָּׁה עִם־הָאִישׁ׃
+      tokens: [{surface: הָאִשָּׁה, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ishah, surface: אִשָּׁה, base: true}, {lexeme: sg}], readings: {tiberian: hāʾiššâ}}, {surface: עִם, lexeme: im.with, readings: {
+            tiberian: ʿim-}}, {surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}]
+      reverse: האשה עם האיש
+  translations:
+    en: The woman is with the man.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf03.18
+  node: hbo.cf03.on-with
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִישׁ תַּחַת הָעֵץ׃
+      tokens: [{surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: תַּחַת, lexeme: tahat, readings: {
+            tiberian: táḥaṯ}}, {surface: הָעֵץ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ets, surface: עֵץ, base: true}, {lexeme: sg}], readings: {tiberian: hāʿēṣ}}]
+      reverse: האיש תחת העץ
+  translations:
+    en: The man is under the tree.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf03.19
+  node: hbo.cf03.on-with
+  forms:
+    hbo-Hebr/tiberian:
+      text: בֵּין הָאִישׁ וּבֵין הָאִשָּׁה
+      tokens: [{surface: בֵּין, lexeme: beyn, readings: {tiberian: bên}}, {surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}},
+        {surface: וּבֵין, lexemes: [{lexeme: we, surface: וּ}, {lexeme: beyn, surface: בֵין, base: true}], readings: {tiberian: ûḇên}}, {surface: הָאִשָּׁה, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ishah,
+              surface: אִשָּׁה, base: true}, {lexeme: sg}], readings: {tiberian: hāʾiššâ}}]
+      reverse: בין האיש ובין האשה
+  translations:
+    en: Between the man and the woman
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf03.20
+  node: hbo.cf03.on-with
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַיֶּלֶד תַּחַת הָעֵץ׃
+      tokens: [{surface: הַיֶּלֶד, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: yeled, surface: יֶּלֶד, base: true}, {lexeme: sg}], readings: {tiberian: hayyéleḏ}}, {surface: תַּחַת, lexeme: tahat, readings: {
+            tiberian: táḥaṯ}}, {surface: הָעֵץ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ets, surface: עֵץ, base: true}, {lexeme: sg}], readings: {tiberian: hāʿēṣ}}]
+      reverse: הילד תחת העץ
+  translations:
+    en: |-
+      The child is under the tree.
+      The boy is under the tree.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft

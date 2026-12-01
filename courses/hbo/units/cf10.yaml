@@ -1,0 +1,342 @@
+# hbo's closed-first track (ADR 0162), unit 10: the numbers אֶחָד to עֲשָׂרָה; כֹּל (all, every); the construct (בֵּית
+# הַמֶּלֶךְ: the king's house); לָמָּה, מַדּוּעַ (why), מָתַי (when), אֵיךְ (how), מֵאַיִן (from where) (JM §§ 92, 100, 129,
+# 139, 161; Lambdin §§ 75-77).
+# Written by the track's generator (reference library: nabu/notes/hbo/closed); drafted by an LLM, every sentence and
+# reading REVIEW: forms by the course's rules or pinned from Van Pelt & Pratico's Charts and Lambdin, readings the main
+# track's where it writes the same word, else nabu.audio.pointing's (stress by rule).
+id: cf10
+title:
+  en: Two men; the king's house; why?
+cefr: A1
+nodes:
+- id: hbo.cf10.how-many
+  kind: lesson
+  introduces:
+  - lexeme:ehad
+  - lexeme:shnayim
+  - lexeme:shloshah
+  - lexeme:arbaah
+  - lexeme:hamishah
+  - lexeme:asarah
+- id: hbo.cf10.all
+  kind: lesson
+  introduces:
+  - lexeme:kol
+  - lexeme:cons
+- id: hbo.cf10.of
+  kind: lesson
+  introduces:
+  - lexeme:melekh
+- id: hbo.cf10.why
+  kind: lesson
+  introduces:
+  - lexeme:lammah
+  - lexeme:maddua
+  - lexeme:matay
+  - lexeme:ekh
+  - lexeme:ayin.whence
+sentences:
+- id: s.cf10.1
+  node: hbo.cf10.how-many
+  forms:
+    hbo-Hebr/tiberian:
+      text: אִישׁ אֶחָד
+      tokens: [{surface: אִישׁ, lexemes: [{lexeme: ish, base: true}, {lexeme: sg}], readings: {tiberian: ʾîš}}, {surface: אֶחָד, lexeme: ehad, readings: {tiberian: ʾeḥāḏ}}]
+      reverse: איש אחד
+  translations:
+    en: |-
+      One man
+      A man
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf10.2
+  node: hbo.cf10.how-many
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֲנָשִׁים שְׁנַיִם
+      tokens: [{surface: אֲנָשִׁים, lexemes: [{lexeme: ish, base: true}, {lexeme: pl}], readings: {tiberian: ʾănāšîm}}, {surface: שְׁנַיִם, lexeme: shnayim, readings: {tiberian: šənáyim}}]
+      reverse: אנשים שנים
+  translations:
+    en: Two men
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf10.3
+  node: hbo.cf10.how-many
+  forms:
+    hbo-Hebr/tiberian:
+      text: שְׁלֹשָׁה בָּנִים
+      tokens: [{surface: שְׁלֹשָׁה, lexeme: shloshah, readings: {tiberian: šəlōšâ}}, {surface: בָּנִים, lexemes: [{lexeme: ben, base: true}, {lexeme: pl}], readings: {tiberian: bānîm}}]
+      reverse: שלשה בנים
+  translations:
+    en: |-
+      Three sons
+      Three children
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf10.4
+  node: hbo.cf10.how-many
+  forms:
+    hbo-Hebr/tiberian:
+      text: אַרְבָּעָה יָמִים
+      tokens: [{surface: אַרְבָּעָה, lexeme: arbaah, readings: {tiberian: ʾarbāʿâ}}, {surface: יָמִים, lexemes: [{lexeme: yom, base: true}, {lexeme: pl}], readings: {tiberian: yāmîm}}]
+      reverse: ארבעה ימים
+  translations:
+    en: Four days
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf10.5
+  node: hbo.cf10.how-many
+  forms:
+    hbo-Hebr/tiberian:
+      text: חֲמִשָּׁה אֲנָשִׁים
+      tokens: [{surface: חֲמִשָּׁה, lexeme: hamishah, readings: {tiberian: ḥămiššâ}}, {surface: אֲנָשִׁים, lexemes: [{lexeme: ish, base: true}, {lexeme: pl}], readings: {tiberian: ʾănāšîm}}]
+      reverse: חמשה אנשים
+  translations:
+    en: Five men
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf10.6
+  node: hbo.cf10.how-many
+  forms:
+    hbo-Hebr/tiberian:
+      text: עֲשָׂרָה אֲנָשִׁים
+      tokens: [{surface: עֲשָׂרָה, lexeme: asarah, readings: {tiberian: ʿăśārâ}}, {surface: אֲנָשִׁים, lexemes: [{lexeme: ish, base: true}, {lexeme: pl}], readings: {tiberian: ʾănāšîm}}]
+      reverse: עשרה אנשים
+  translations:
+    en: Ten men
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf10.7
+  node: hbo.cf10.all
+  forms:
+    hbo-Hebr/tiberian:
+      text: כָּל־הָעִיר
+      tokens: [{surface: כָּל, lexemes: [{lexeme: kol, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: kol-}}, {surface: הָעִיר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר,
+              base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
+      reverse: כל העיר
+  translations:
+    en: |-
+      The whole city
+      All the city
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf10.8
+  node: hbo.cf10.all
+  forms:
+    hbo-Hebr/tiberian:
+      text: כָּל־הַיָּמִים
+      tokens: [{surface: כָּל, lexemes: [{lexeme: kol, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: kol-}}, {surface: הַיָּמִים, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: yom, surface: יָּמִים,
+              base: true}, {lexeme: pl}], readings: {tiberian: hayyāmîm}}]
+      reverse: כל הימים
+  translations:
+    en: |-
+      All the days
+      Every day
+      Always
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf10.9
+  node: hbo.cf10.all
+  forms:
+    hbo-Hebr/tiberian:
+      text: כָּל־הָאֲנָשִׁים בָּאוּ׃
+      tokens: [{surface: כָּל, lexemes: [{lexeme: kol, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: kol-}}, {surface: הָאֲנָשִׁים, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish,
+              surface: אֲנָשִׁים, base: true}, {lexeme: pl}], readings: {tiberian: hāʾănāšîm}}, {surface: בָּאוּ, lexemes: [{lexeme: bo, base: true}, {lexeme: qatal}, {lexeme: perf-3cp}], readings: {tiberian: bāʾû}}]
+      reverse: כל האנשים באו
+  translations:
+    en: |-
+      All the men came.
+      All the men have come.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf10.10
+  node: hbo.cf10.all
+  forms:
+    hbo-Hebr/tiberian:
+      text: כָּל־הָעִיר שָׁמְעָה׃
+      tokens: [{surface: כָּל, lexemes: [{lexeme: kol, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: kol-}}, {surface: הָעִיר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר,
+              base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}, {surface: שָׁמְעָה, lexemes: [{lexeme: shama, base: true}, {lexeme: qatal}, {lexeme: perf-3fs}], readings: {tiberian: šāməʿâ}}]
+      reverse: כל העיר שמעה
+  translations:
+    en: |-
+      The whole city heard.
+      All the city heard.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf10.11
+  node: hbo.cf10.all
+  forms:
+    hbo-Hebr/tiberian:
+      text: טוֹב הַכֹּל׃
+      tokens: [{surface: טוֹב, lexemes: [{lexeme: tov, base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}, {surface: הַכֹּל, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: kol, surface: כֹּל, base: true},
+            {lexeme: sg}], readings: {tiberian: hakkōl}}]
+      reverse: טוב הכל
+  translations:
+    en: |-
+      Everything is good.
+      All is good.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf10.12
+  node: hbo.cf10.of
+  forms:
+    hbo-Hebr/tiberian:
+      text: קוֹל הָאִישׁ
+      tokens: [{surface: קוֹל, lexemes: [{lexeme: qol, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: qôl}}, {surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ,
+              base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}]
+      reverse: קול האיש
+  translations:
+    en: |-
+      The man's voice
+      The voice of the man
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf10.13
+  node: hbo.cf10.of
+  forms:
+    hbo-Hebr/tiberian:
+      text: בֵּית הַמֶּלֶךְ
+      tokens: [{surface: בֵּית, lexemes: [{lexeme: bayit, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: bêṯ}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh,
+              surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}]
+      reverse: בית המלך
+  translations:
+    en: |-
+      The king's house
+      The house of the king
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf10.14
+  node: hbo.cf10.of
+  forms:
+    hbo-Hebr/tiberian:
+      text: בֶּן־הַמֶּלֶךְ
+      tokens: [{surface: בֶּן, lexemes: [{lexeme: ben, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: ben-}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh,
+              surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}]
+      reverse: בן המלך
+  translations:
+    en: |-
+      The king's son
+      The son of the king
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf10.15
+  node: hbo.cf10.of
+  forms:
+    hbo-Hebr/tiberian:
+      text: שֵׁם הָאִישׁ יוֹסֵף׃
+      tokens: [{surface: שֵׁם, lexemes: [{lexeme: shem, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: šēm}}, {surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ,
+              base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: יוֹסֵף, lexeme: yosef, readings: {tiberian: yôsēp̄}}]
+      reverse: שם האיש יוסף
+  translations:
+    en: |-
+      The man's name is Joseph.
+      The name of the man is Joseph.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf10.16
+  node: hbo.cf10.of
+  forms:
+    hbo-Hebr/tiberian:
+      text: זֶה בֵּית אָבִי׃
+      tokens: [{surface: זֶה, lexeme: zeh, readings: {tiberian: zeh}}, {surface: בֵּית, lexemes: [{lexeme: bayit, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: bêṯ}}, {surface: אָבִי,
+          lexemes: [{lexeme: av, surface: אָבִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾāḇî}}]
+      reverse: זה בית אבי
+  translations:
+    en: |-
+      This is my father's house.
+      This is the house of my father.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf10.17
+  node: hbo.cf10.why
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: לָמָּה בָּאתָ פֹּה׃
+      tokens: [{surface: לָמָּה, lexeme: lammah, readings: {tiberian: lā́mmâ}}, {surface: בָּאתָ, lexemes: [{lexeme: bo, base: true}, {lexeme: qatal}, {lexeme: perf-2ms}], readings: {tiberian: bā́ʾṯā}},
+        {surface: פֹּה, lexeme: po, readings: {tiberian: pōh}}]
+      reverse: למה באת פה
+  translations:
+    en: |-
+      Why did you come here?
+      Why have you come here?
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf10.18
+  node: hbo.cf10.why
+  forms:
+    hbo-Hebr/tiberian:
+      text: מַדּוּעַ לֹא בָּא׃
+      tokens: [{surface: מַדּוּעַ, lexeme: maddua, readings: {tiberian: maddûaʿ}}, {surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: בָּא, lexemes: [{lexeme: bo, base: true}, {lexeme: qatal},
+            {lexeme: perf-3ms}], readings: {tiberian: bāʾ}}]
+      reverse: מדוע לא בא
+  translations:
+    en: |-
+      Why did he not come?
+      Why didn't he come?
+      Why has he not come?
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf10.19
+  node: hbo.cf10.why
+  forms:
+    hbo-Hebr/tiberian:
+      text: מָתַי יָבוֹא׃
+      tokens: [{surface: מָתַי, lexeme: matay, readings: {tiberian: māṯay}}, {surface: יָבוֹא, lexemes: [{lexeme: impf-3}, {lexeme: bo, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}], readings: {tiberian: yāḇôʾ}}]
+      reverse: מתי יבוא
+  translations:
+    en: When will he come?
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf10.20
+  node: hbo.cf10.why
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֵיךְ אֵלֵךְ׃
+      tokens: [{surface: אֵיךְ, lexeme: ekh, readings: {tiberian: ʾêḵ}}, {surface: אֵלֵךְ, lexemes: [{lexeme: impf-1cs}, {lexeme: halakh, base: true}, {lexeme: yiqtol}], readings: {tiberian: ʾēlēḵ}}]
+      reverse: איך אלך
+  translations:
+    en: |-
+      How can I go?
+      How shall I go?
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf10.21
+  node: hbo.cf10.why
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: מֵאַיִן אָתָּה׃
+      tokens: [{surface: מֵאַיִן, lexemes: [{lexeme: min, surface: מֵ}, {lexeme: ayin.whence, surface: אַיִן, base: true}], readings: {tiberian: mēʾáyin}}, {surface: אָתָּה, lexeme: atta, readings: {tiberian: ʾā́ttâ}}]
+      reverse: מאין אתה
+  translations:
+    en: |-
+      Where are you from?
+      Where do you come from?
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft

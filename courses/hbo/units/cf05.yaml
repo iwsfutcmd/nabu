@@ -1,0 +1,424 @@
+# hbo's closed-first track (ADR 0162), unit 5: the perfect (qatal) and its persons (-tā, -t, -tî, -â, -û, -nû, -tem);
+# אֵת (the definite object) and אֹתוֹ; אֲשֶׁר (who, which) (JM §§ 41-42, 125, 145, 158; Lambdin §§ 44-45).
+# Written by the track's generator (reference library: nabu/notes/hbo/closed); drafted by an LLM, every sentence and
+# reading REVIEW: forms by the course's rules or pinned from Van Pelt & Pratico's Charts and Lambdin, readings the main
+# track's where it writes the same word, else nabu.audio.pointing's (stress by rule).
+id: cf05
+title:
+  en: He kept, I heard
+cefr: A1
+nodes:
+- id: hbo.cf05.he-she
+  kind: lesson
+  introduces:
+  - lexeme:shamar
+  - lexeme:qatal
+  - lexeme:perf-3ms
+  - lexeme:et
+  - lexeme:perf-3fs
+  - lexeme:bo
+  - lexeme:halakh
+  - lexeme:amar
+- id: hbo.cf05.i-you
+  kind: lesson
+  introduces:
+  - lexeme:shama
+  - lexeme:perf-1cs
+  - lexeme:perf-2ms
+  - lexeme:perf-2fs
+  - lexeme:yada
+- id: hbo.cf05.we-they
+  kind: lesson
+  introduces:
+  - lexeme:perf-1cp
+  - lexeme:perf-3cp
+  - lexeme:raah
+  - lexeme:perf-2mp
+- id: hbo.cf05.him
+  kind: lesson
+  introduces: []
+- id: hbo.cf05.who
+  kind: lesson
+  introduces:
+  - lexeme:asher
+  - lexeme:natan
+sentences:
+- id: s.cf05.1
+  node: hbo.cf05.he-she
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִישׁ שָׁמַר אֶת־הָעִיר׃
+      tokens: [{surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: שָׁמַר, lexemes: [{lexeme: shamar,
+              base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: šāmar}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הָעִיר, lexemes: [{lexeme: ha, surface: הָ},
+            {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
+      reverse: האיש שמר את העיר
+  translations:
+    en: |-
+      The man guarded the city.
+      The man kept the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf05.2
+  node: hbo.cf05.he-she
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִשָּׁה שָׁמְרָה אֶת־הַגָּן׃
+      tokens: [{surface: הָאִשָּׁה, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ishah, surface: אִשָּׁה, base: true}, {lexeme: sg}], readings: {tiberian: hāʾiššâ}}, {surface: שָׁמְרָה, lexemes: [{lexeme: shamar,
+              base: true}, {lexeme: qatal}, {lexeme: perf-3fs}], readings: {tiberian: šāmərâ}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הַגָּן, lexemes: [{lexeme: ha, surface: הַ},
+            {lexeme: gan, surface: גָּן, base: true}, {lexeme: sg}], readings: {tiberian: haggān}}]
+      reverse: האשה שמרה את הגן
+  translations:
+    en: |-
+      The woman guarded the garden.
+      The woman kept the garden.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf05.3
+  node: hbo.cf05.he-she
+  forms:
+    hbo-Hebr/tiberian:
+      text: הוּא בָּא מֵהָעִיר׃
+      tokens: [{surface: הוּא, lexeme: hu, readings: {tiberian: hûʾ}}, {surface: בָּא, lexemes: [{lexeme: bo, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: bāʾ}}, {surface: מֵהָעִיר,
+          lexemes: [{lexeme: min, surface: מֵ}, {lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: mēhāʿîr}}]
+      reverse: הוא בא מהעיר
+  translations:
+    en: He came from the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf05.4
+  node: hbo.cf05.he-she
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִיא הָלְכָה אֶל־הָעִיר׃
+      tokens: [{surface: הִיא, lexeme: hi, feats: {Gender: Fem, Number: Sing}, readings: {tiberian: hîʾ}}, {surface: הָלְכָה, lexemes: [{lexeme: halakh, base: true}, {lexeme: qatal}, {lexeme: perf-3fs}],
+          readings: {tiberian: hāləḵâ}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הָעִיר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}],
+          readings: {tiberian: hāʿîr}}]
+      reverse: היא הלכה אל העיר
+  translations:
+    en: She went to the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf05.5
+  node: hbo.cf05.he-she
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִישׁ אָמַר שָׁלוֹם׃
+      tokens: [{surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: אָמַר, lexemes: [{lexeme: amar, base: true},
+            {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: ʾāmar}}, {surface: שָׁלוֹם, lexemes: [{lexeme: shalom, base: true}, {lexeme: sg}], readings: {tiberian: šālôm}}]
+      reverse: האיש אמר שלום
+  translations:
+    en: |-
+      The man said: Peace.
+      The man said, peace.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf05.6
+  node: hbo.cf05.i-you
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: שָׁמַעְתִּי אֶת־קוֹלְךָ׃
+      tokens: [{surface: שָׁמַעְתִּי, lexemes: [{lexeme: shama, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: šāmáʿtî}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}},
+        {surface: קוֹלְךָ, lexemes: [{lexeme: qol, surface: קוֹלְ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: qôləḵā}}]
+      reverse: שמעתי את קולך
+  translations:
+    en: I heard your voice.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf05.7
+  node: hbo.cf05.i-you
+  forms:
+    hbo-Hebr/tiberian:
+      text: בָּאתִי׃
+      tokens: [{surface: בָּאתִי, lexemes: [{lexeme: bo, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: bā́ʾṯî}}]
+      reverse: באתי
+  translations:
+    en: |-
+      I have come.
+      I came.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf05.8
+  node: hbo.cf05.i-you
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָלַכְתָּ אֶל־הָעִיר׃
+      tokens: [{surface: הָלַכְתָּ, lexemes: [{lexeme: halakh, base: true}, {lexeme: qatal}, {lexeme: perf-2ms}], readings: {tiberian: hāláḵtā}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}},
+        {surface: הָעִיר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
+      reverse: הלכת אל העיר
+  translations:
+    en: You went to the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf05.9
+  node: hbo.cf05.i-you
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    hbo-Hebr/tiberian:
+      text: שָׁמַרְתְּ אֶת־הַגָּן׃
+      tokens: [{surface: שָׁמַרְתְּ, lexemes: [{lexeme: shamar, base: true}, {lexeme: qatal}, {lexeme: perf-2fs}], readings: {tiberian: šāmart}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}},
+        {surface: הַגָּן, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: gan, surface: גָּן, base: true}, {lexeme: sg}], readings: {tiberian: haggān}}]
+      reverse: שמרת את הגן
+  translations:
+    en: |-
+      You guarded the garden.
+      You kept the garden.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf05.10
+  node: hbo.cf05.i-you
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֲנִי יָדַעְתִּי אֶת־הָאִישׁ׃
+      tokens: [{surface: אֲנִי, lexeme: ani, readings: {tiberian: ʾănî}}, {surface: יָדַעְתִּי, lexemes: [{lexeme: yada, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: yāḏáʿtî}},
+        {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}]
+      reverse: אני ידעתי את האיש
+  translations:
+    en: |-
+      I know the man.
+      I knew the man.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf05.11
+  node: hbo.cf05.we-they
+  forms:
+    hbo-Hebr/tiberian:
+      text: שָׁמַעְנוּ אֶת־הַקּוֹל׃
+      tokens: [{surface: שָׁמַעְנוּ, lexemes: [{lexeme: shama, base: true}, {lexeme: qatal}, {lexeme: perf-1cp}], readings: {tiberian: šāmáʿnû}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}},
+        {surface: הַקּוֹל, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: qol, surface: קּוֹל, base: true}, {lexeme: sg}], readings: {tiberian: haqqôl}}]
+      reverse: שמענו את הקול
+  translations:
+    en: |-
+      We heard the sound.
+      We heard the voice.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf05.12
+  node: hbo.cf05.we-they
+  forms:
+    hbo-Hebr/tiberian:
+      text: הֵם הָלְכוּ אֶל־הָהָר׃
+      tokens: [{surface: הֵם, lexeme: hem, feats: {Gender: Masc, Number: Plur}, readings: {tiberian: hēm}}, {surface: הָלְכוּ, lexemes: [{lexeme: halakh, base: true}, {lexeme: qatal}, {lexeme: perf-3cp}],
+          readings: {tiberian: hāləḵû}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הָהָר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: har, surface: הָר, base: true}, {lexeme: sg}],
+          readings: {tiberian: hāhār}}]
+      reverse: הם הלכו אל ההר
+  translations:
+    en: They went to the mountain.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf05.13
+  node: hbo.cf05.we-they
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    hbo-Hebr/tiberian:
+      text: רְאִיתֶם אֶת־הָעִיר׃
+      tokens: [{surface: רְאִיתֶם, lexemes: [{lexeme: raah, base: true}, {lexeme: qatal}, {lexeme: perf-2mp}], readings: {tiberian: rəʾîṯem}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הָעִיר,
+          lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
+      reverse: ראיתם את העיר
+  translations:
+    en: |-
+      You have seen the city.
+      You saw the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf05.14
+  node: hbo.cf05.we-they
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאֲנָשִׁים בָּאוּ׃
+      tokens: [{surface: הָאֲנָשִׁים, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אֲנָשִׁים, base: true}, {lexeme: pl}], readings: {tiberian: hāʾănāšîm}}, {surface: בָּאוּ, lexemes: [{lexeme: bo,
+              base: true}, {lexeme: qatal}, {lexeme: perf-3cp}], readings: {tiberian: bāʾû}}]
+      reverse: האנשים באו
+  translations:
+    en: |-
+      The men came.
+      The men have come.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf05.15
+  node: hbo.cf05.we-they
+  forms:
+    hbo-Hebr/tiberian:
+      text: לֹא שָׁמַעְנוּ׃
+      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: שָׁמַעְנוּ, lexemes: [{lexeme: shama, base: true}, {lexeme: qatal}, {lexeme: perf-1cp}], readings: {tiberian: šāmáʿnû}}]
+      reverse: לא שמענו
+  translations:
+    en: |-
+      We did not hear.
+      We have not heard.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf05.16
+  node: hbo.cf05.him
+  forms:
+    hbo-Hebr/tiberian:
+      text: רָאִיתִי אֶת־הָאִישׁ׃
+      tokens: [{surface: רָאִיתִי, lexemes: [{lexeme: raah, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: rāʾî́ṯî}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הָאִישׁ,
+          lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}]
+      reverse: ראיתי את האיש
+  translations:
+    en: |-
+      I saw the man.
+      I have seen the man.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf05.17
+  node: hbo.cf05.him
+  forms:
+    hbo-Hebr/tiberian:
+      text: הוּא רָאָה אֹתוֹ׃
+      tokens: [{surface: הוּא, lexeme: hu, readings: {tiberian: hûʾ}}, {surface: רָאָה, lexemes: [{lexeme: raah, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: rāʾâ}}, {surface: אֹתוֹ,
+          lexemes: [{lexeme: et, surface: אֹת, base: true}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: ʾōṯô}}]
+      reverse: הוא ראה אתו
+  translations:
+    en: |-
+      He saw him.
+      He saw it.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf05.18
+  node: hbo.cf05.him
+  forms:
+    hbo-Hebr/tiberian:
+      text: יָדַעְתִּי אֶת־שְׁמוֹ׃
+      tokens: [{surface: יָדַעְתִּי, lexemes: [{lexeme: yada, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: yāḏáʿtî}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {
+          surface: שְׁמוֹ, lexemes: [{lexeme: shem, surface: שְׁמ, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: šəmô}}]
+      reverse: ידעתי את שמו
+  translations:
+    en: |-
+      I know his name.
+      I knew his name.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf05.19
+  node: hbo.cf05.him
+  forms:
+    hbo-Hebr/tiberian:
+      text: שָׁמְרָה אֹתוֹ׃
+      tokens: [{surface: שָׁמְרָה, lexemes: [{lexeme: shamar, base: true}, {lexeme: qatal}, {lexeme: perf-3fs}], readings: {tiberian: šāmərâ}}, {surface: אֹתוֹ, lexemes: [{lexeme: et, surface: אֹת, base: true},
+            {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: ʾōṯô}}]
+      reverse: שמרה אתו
+  translations:
+    en: |-
+      She guarded him.
+      She kept it.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf05.20
+  node: hbo.cf05.him
+  forms:
+    hbo-Hebr/tiberian:
+      text: לֹא יָדַעְתִּי אֹתוֹ׃
+      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: יָדַעְתִּי, lexemes: [{lexeme: yada, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: yāḏáʿtî}}, {
+          surface: אֹתוֹ, lexemes: [{lexeme: et, surface: אֹת, base: true}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: ʾōṯô}}]
+      reverse: לא ידעתי אתו
+  translations:
+    en: |-
+      I did not know him.
+      I do not know him.
+      I don't know him.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf05.21
+  node: hbo.cf05.who
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִישׁ אֲשֶׁר בָּא
+      tokens: [{surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: אֲשֶׁר, lexeme: asher, readings: {
+            tiberian: ʾăšer}}, {surface: בָּא, lexemes: [{lexeme: bo, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: bāʾ}}]
+      reverse: האיש אשר בא
+  translations:
+    en: The man who came
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf05.22
+  node: hbo.cf05.who
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִישׁ אֲשֶׁר בָּא טוֹב׃
+      tokens: [{surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: אֲשֶׁר, lexeme: asher, readings: {
+            tiberian: ʾăšer}}, {surface: בָּא, lexemes: [{lexeme: bo, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: bāʾ}}, {surface: טוֹב, lexemes: [{lexeme: tov, base: true},
+            {lexeme: ms}], readings: {tiberian: ṭôḇ}}]
+      reverse: האיש אשר בא טוב
+  translations:
+    en: The man who came is good.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf05.23
+  node: hbo.cf05.who
+  forms:
+    hbo-Hebr/tiberian:
+      text: זֶה הַבַּיִת אֲשֶׁר נָתַן לִי׃
+      tokens: [{surface: זֶה, lexeme: zeh, readings: {tiberian: zeh}}, {surface: הַבַּיִת, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: bayit, surface: בַּיִת, base: true}, {lexeme: sg}], readings: {tiberian: habbáyiṯ}},
+        {surface: אֲשֶׁר, lexeme: asher, readings: {tiberian: ʾăšer}}, {surface: נָתַן, lexemes: [{lexeme: natan, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: nāṯan}}, {surface: לִי,
+          lexemes: [{lexeme: le, surface: לִ, base: true}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: lî}}]
+      reverse: זה הבית אשר נתן לי
+  translations:
+    en: |-
+      This is the house which he gave me.
+      This is the house that he gave me.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf05.24
+  node: hbo.cf05.who
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִשָּׁה אֲשֶׁר רָאִיתִי פֹּה׃
+      tokens: [{surface: הָאִשָּׁה, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ishah, surface: אִשָּׁה, base: true}, {lexeme: sg}], readings: {tiberian: hāʾiššâ}}, {surface: אֲשֶׁר, lexeme: asher, readings: {
+            tiberian: ʾăšer}}, {surface: רָאִיתִי, lexemes: [{lexeme: raah, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: rāʾî́ṯî}}, {surface: פֹּה, lexeme: po, readings: {tiberian: pōh}}]
+      reverse: האשה אשר ראיתי פה
+  translations:
+    en: |-
+      The woman whom I saw is here.
+      The woman I saw is here.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf05.25
+  node: hbo.cf05.who
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַקּוֹל אֲשֶׁר שָׁמַעְתִּי גָּדוֹל׃
+      tokens: [{surface: הַקּוֹל, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: qol, surface: קּוֹל, base: true}, {lexeme: sg}], readings: {tiberian: haqqôl}}, {surface: אֲשֶׁר, lexeme: asher, readings: {
+            tiberian: ʾăšer}}, {surface: שָׁמַעְתִּי, lexemes: [{lexeme: shama, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: šāmáʿtî}}, {surface: גָּדוֹל, lexemes: [{lexeme: gadol,
+              base: true}, {lexeme: ms}], readings: {tiberian: gāḏôl}}]
+      reverse: הקול אשר שמעתי גדול
+  translations:
+    en: |-
+      The voice which I heard is loud.
+      The sound I heard is loud.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft

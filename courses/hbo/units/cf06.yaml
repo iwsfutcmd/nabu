@@ -1,0 +1,431 @@
+# hbo's closed-first track (ADR 0162), unit 6: the imperfect (yiqtol) and its prefixes and endings (יִ-, תִּ-, אֶ-, נִ-;
+# -î, -û); לֹא with it (will not, shall not); כִּי (that, because), אִם (if), פֶּן (lest) (JM §§ 43-44, 113, 157, 167-168;
+# Lambdin §§ 81-82).
+# Written by the track's generator (reference library: nabu/notes/hbo/closed); drafted by an LLM, every sentence and
+# reading REVIEW: forms by the course's rules or pinned from Van Pelt & Pratico's Charts and Lambdin, readings the main
+# track's where it writes the same word, else nabu.audio.pointing's (stress by rule).
+id: cf06
+title:
+  en: He will keep
+cefr: A1
+nodes:
+- id: hbo.cf06.he-will
+  kind: lesson
+  introduces:
+  - lexeme:impf-3
+  - lexeme:yiqtol
+  - lexeme:ms.verb
+  - lexeme:yashav
+  - lexeme:impf-3fs
+  - lexeme:mp.verb
+- id: hbo.cf06.i-you
+  kind: lesson
+  introduces:
+  - lexeme:impf-1cs
+  - lexeme:impf-2
+  - lexeme:fs.verb
+- id: hbo.cf06.we-you
+  kind: lesson
+  introduces:
+  - lexeme:impf-1cp
+- id: hbo.cf06.not
+  kind: lesson
+  introduces: []
+- id: hbo.cf06.that-if
+  kind: lesson
+  introduces:
+  - lexeme:ki
+  - lexeme:im
+  - lexeme:pen
+sentences:
+- id: s.cf06.1
+  node: hbo.cf06.he-will
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִישׁ יִשְׁמֹר אֶת־הָעִיר׃
+      tokens: [{surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: יִשְׁמֹר, lexemes: [{lexeme: impf-3},
+            {lexeme: shamar, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}], readings: {tiberian: yišmōr}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הָעִיר, lexemes: [{lexeme: ha,
+              surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
+      reverse: האיש ישמר את העיר
+  translations:
+    en: |-
+      The man will guard the city.
+      The man will keep the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf06.2
+  node: hbo.cf06.he-will
+  forms:
+    hbo-Hebr/tiberian:
+      text: הוּא יֵשֵׁב פֹּה׃
+      tokens: [{surface: הוּא, lexeme: hu, readings: {tiberian: hûʾ}}, {surface: יֵשֵׁב, lexemes: [{lexeme: impf-3}, {lexeme: yashav, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}], readings: {tiberian: yēšēḇ}},
+        {surface: פֹּה, lexeme: po, readings: {tiberian: pōh}}]
+      reverse: הוא ישב פה
+  translations:
+    en: |-
+      He will sit here.
+      He will stay here.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf06.3
+  node: hbo.cf06.he-will
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִיא תִּשְׁמֹר אֶת־הַגָּן׃
+      tokens: [{surface: הִיא, lexeme: hi, feats: {Gender: Fem, Number: Sing}, readings: {tiberian: hîʾ}}, {surface: תִּשְׁמֹר, lexemes: [{lexeme: impf-3fs}, {lexeme: shamar, base: true}, {lexeme: yiqtol}],
+          readings: {tiberian: tišmōr}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הַגָּן, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: gan, surface: גָּן, base: true}, {lexeme: sg}],
+          readings: {tiberian: haggān}}]
+      reverse: היא תשמר את הגן
+  translations:
+    en: |-
+      She will guard the garden.
+      She will keep the garden.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf06.4
+  node: hbo.cf06.he-will
+  forms:
+    hbo-Hebr/tiberian:
+      text: הֵם יִשְׁמְרוּ אֶת־הָעִיר׃
+      tokens: [{surface: הֵם, lexeme: hem, feats: {Gender: Masc, Number: Plur}, readings: {tiberian: hēm}}, {surface: יִשְׁמְרוּ, lexemes: [{lexeme: impf-3}, {lexeme: shamar, base: true}, {lexeme: yiqtol},
+            {lexeme: mp.verb}], readings: {tiberian: yišmərû}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הָעִיר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר,
+              base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
+      reverse: הם ישמרו את העיר
+  translations:
+    en: |-
+      They will guard the city.
+      They will keep the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf06.5
+  node: hbo.cf06.he-will
+  forms:
+    hbo-Hebr/tiberian:
+      text: יָבוֹא הָאִישׁ׃
+      tokens: [{surface: יָבוֹא, lexemes: [{lexeme: impf-3}, {lexeme: bo, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}], readings: {tiberian: yāḇôʾ}}, {surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ},
+            {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}]
+      reverse: יבוא האיש
+  translations:
+    en: The man will come.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf06.6
+  node: hbo.cf06.i-you
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֵלֵךְ אֶל־הָעִיר׃
+      tokens: [{surface: אֵלֵךְ, lexemes: [{lexeme: impf-1cs}, {lexeme: halakh, base: true}, {lexeme: yiqtol}], readings: {tiberian: ʾēlēḵ}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הָעִיר,
+          lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
+      reverse: אלך אל העיר
+  translations:
+    en: |-
+      I will go to the city.
+      I shall go to the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf06.7
+  node: hbo.cf06.i-you
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֶרְאֶה אֶת־הָעִיר׃
+      tokens: [{surface: אֶרְאֶה, lexemes: [{lexeme: impf-1cs}, {lexeme: raah, base: true}, {lexeme: yiqtol}], readings: {tiberian: ʾerʾeh}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הָעִיר,
+          lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
+      reverse: אראה את העיר
+  translations:
+    en: |-
+      I will see the city.
+      I shall see the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf06.8
+  node: hbo.cf06.i-you
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: אַתָּה תִּשְׁמֹר אֶת־הַגָּן׃
+      tokens: [{surface: אַתָּה, lexeme: atta, readings: {tiberian: ʾattâ}}, {surface: תִּשְׁמֹר, lexemes: [{lexeme: impf-2}, {lexeme: shamar, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}], readings: {
+            tiberian: tišmōr}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הַגָּן, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: gan, surface: גָּן, base: true}, {lexeme: sg}], readings: {
+            tiberian: haggān}}]
+      reverse: אתה תשמר את הגן
+  translations:
+    en: |-
+      You will guard the garden.
+      You shall keep the garden.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf06.9
+  node: hbo.cf06.i-you
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    hbo-Hebr/tiberian:
+      text: אַתְּ תִּשְׁמְרִי אֶת־הַגָּן׃
+      tokens: [{surface: אַתְּ, lexeme: at, feats: {Gender: Fem, Number: Sing}, readings: {tiberian: ʾatt}}, {surface: תִּשְׁמְרִי, lexemes: [{lexeme: impf-2}, {lexeme: shamar, base: true}, {lexeme: yiqtol},
+            {lexeme: fs.verb}], readings: {tiberian: tišmərî}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הַגָּן, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: gan, surface: גָּן,
+              base: true}, {lexeme: sg}], readings: {tiberian: haggān}}]
+      reverse: את תשמרי את הגן
+  translations:
+    en: |-
+      You will guard the garden.
+      You shall keep the garden.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf06.10
+  node: hbo.cf06.i-you
+  forms:
+    hbo-Hebr/tiberian:
+      text: יִתֵּן לִי שָׁלוֹם׃
+      tokens: [{surface: יִתֵּן, lexemes: [{lexeme: impf-3}, {lexeme: natan, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}], readings: {tiberian: yittēn}}, {surface: לִי, lexemes: [{lexeme: le, surface: לִ,
+              base: true}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: lî}}, {surface: שָׁלוֹם, lexemes: [{lexeme: shalom, base: true}, {lexeme: sg}], readings: {tiberian: šālôm}}]
+      reverse: יתן לי שלום
+  translations:
+    en: He will give me peace.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf06.11
+  node: hbo.cf06.we-you
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: נִשְׁמַע אֶת־קוֹלְךָ׃
+      tokens: [{surface: נִשְׁמַע, lexemes: [{lexeme: impf-1cp}, {lexeme: shama, base: true}, {lexeme: yiqtol}], readings: {tiberian: nišmaʿ}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {
+          surface: קוֹלְךָ, lexemes: [{lexeme: qol, surface: קוֹלְ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: qôləḵā}}]
+      reverse: נשמע את קולך
+  translations:
+    en: |-
+      We will hear your voice.
+      We will listen to your voice.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf06.12
+  node: hbo.cf06.we-you
+  forms:
+    hbo-Hebr/tiberian:
+      text: נִשְׁמֹר אֶת־הַגָּן׃
+      tokens: [{surface: נִשְׁמֹר, lexemes: [{lexeme: impf-1cp}, {lexeme: shamar, base: true}, {lexeme: yiqtol}], readings: {tiberian: nišmōr}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {
+          surface: הַגָּן, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: gan, surface: גָּן, base: true}, {lexeme: sg}], readings: {tiberian: haggān}}]
+      reverse: נשמר את הגן
+  translations:
+    en: |-
+      We will guard the garden.
+      We shall keep the garden.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf06.13
+  node: hbo.cf06.we-you
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    hbo-Hebr/tiberian:
+      text: אַתֶּם תִּשְׁמְרוּ אֶת־הָעִיר׃
+      tokens: [{surface: אַתֶּם, lexeme: attem, feats: {Gender: Masc, Number: Plur}, readings: {tiberian: ʾattem}}, {surface: תִּשְׁמְרוּ, lexemes: [{lexeme: impf-2}, {lexeme: shamar, base: true}, {lexeme: yiqtol},
+            {lexeme: mp.verb}], readings: {tiberian: tišmərû}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הָעִיר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר,
+              base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
+      reverse: אתם תשמרו את העיר
+  translations:
+    en: |-
+      You will guard the city.
+      You shall keep the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf06.14
+  node: hbo.cf06.we-you
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: תִּרְאֶה אֶת־הָעִיר׃
+      tokens: [{surface: תִּרְאֶה, lexemes: [{lexeme: impf-2}, {lexeme: raah, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}], readings: {tiberian: tirʾeh}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}},
+        {surface: הָעִיר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
+      reverse: תראה את העיר
+  translations:
+    en: |-
+      You will see the city.
+      You shall see the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf06.15
+  node: hbo.cf06.we-you
+  forms:
+    hbo-Hebr/tiberian:
+      text: יָבוֹאוּ אֶל־הָעִיר׃
+      tokens: [{surface: יָבוֹאוּ, lexemes: [{lexeme: impf-3}, {lexeme: bo, base: true}, {lexeme: yiqtol}, {lexeme: mp.verb}], readings: {tiberian: yāḇôʾû}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}},
+        {surface: הָעִיר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
+      reverse: יבואו אל העיר
+  translations:
+    en: They will come to the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf06.16
+  node: hbo.cf06.not
+  forms:
+    hbo-Hebr/tiberian:
+      text: לֹא אֵלֵךְ׃
+      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: אֵלֵךְ, lexemes: [{lexeme: impf-1cs}, {lexeme: halakh, base: true}, {lexeme: yiqtol}], readings: {tiberian: ʾēlēḵ}}]
+      reverse: לא אלך
+  translations:
+    en: |-
+      I will not go.
+      I won't go.
+      I shall not go.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf06.17
+  node: hbo.cf06.not
+  forms:
+    hbo-Hebr/tiberian:
+      text: לֹא יָבוֹא׃
+      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: יָבוֹא, lexemes: [{lexeme: impf-3}, {lexeme: bo, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}], readings: {tiberian: yāḇôʾ}}]
+      reverse: לא יבוא
+  translations:
+    en: |-
+      He will not come.
+      He won't come.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf06.18
+  node: hbo.cf06.not
+  forms:
+    hbo-Hebr/tiberian:
+      text: לֹא נִשְׁמַע אֶת־הַקּוֹל׃
+      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: נִשְׁמַע, lexemes: [{lexeme: impf-1cp}, {lexeme: shama, base: true}, {lexeme: yiqtol}], readings: {tiberian: nišmaʿ}}, {surface: אֶת,
+          lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הַקּוֹל, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: qol, surface: קּוֹל, base: true}, {lexeme: sg}], readings: {tiberian: haqqôl}}]
+      reverse: לא נשמע את הקול
+  translations:
+    en: |-
+      We will not hear the voice.
+      We will not listen to the voice.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf06.19
+  node: hbo.cf06.not
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: לֹא תִּשְׁמֹר אֶת־הָעִיר׃
+      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: תִּשְׁמֹר, lexemes: [{lexeme: impf-2}, {lexeme: shamar, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}], readings: {tiberian: tišmōr}},
+        {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הָעִיר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
+      reverse: לא תשמר את העיר
+  translations:
+    en: |-
+      You will not guard the city.
+      You shall not keep the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf06.20
+  node: hbo.cf06.not
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִשָּׁה לֹא תִּשְׁמֹר אֶת־הַגָּן׃
+      tokens: [{surface: הָאִשָּׁה, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ishah, surface: אִשָּׁה, base: true}, {lexeme: sg}], readings: {tiberian: hāʾiššâ}}, {surface: לֹא, lexeme: lo, readings: {
+            tiberian: lōʾ}}, {surface: תִּשְׁמֹר, lexemes: [{lexeme: impf-3fs}, {lexeme: shamar, base: true}, {lexeme: yiqtol}], readings: {tiberian: tišmōr}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}},
+        {surface: הַגָּן, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: gan, surface: גָּן, base: true}, {lexeme: sg}], readings: {tiberian: haggān}}]
+      reverse: האשה לא תשמר את הגן
+  translations:
+    en: The woman will not guard the garden.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf06.21
+  node: hbo.cf06.that-if
+  forms:
+    hbo-Hebr/tiberian:
+      text: יָדַעְתִּי כִּי טוֹב הוּא׃
+      tokens: [{surface: יָדַעְתִּי, lexemes: [{lexeme: yada, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: yāḏáʿtî}}, {surface: כִּי, lexeme: ki, readings: {tiberian: kî}}, {
+          surface: טוֹב, lexemes: [{lexeme: tov, base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}, {surface: הוּא, lexeme: hu, readings: {tiberian: hûʾ}}]
+      reverse: ידעתי כי טוב הוא
+  translations:
+    en: |-
+      I know that it is good.
+      I knew that he was good.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf06.22
+  node: hbo.cf06.that-if
+  forms:
+    hbo-Hebr/tiberian:
+      text: אָמַר כִּי יָבוֹא׃
+      tokens: [{surface: אָמַר, lexemes: [{lexeme: amar, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: ʾāmar}}, {surface: כִּי, lexeme: ki, readings: {tiberian: kî}}, {surface: יָבוֹא,
+          lexemes: [{lexeme: impf-3}, {lexeme: bo, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}], readings: {tiberian: yāḇôʾ}}]
+      reverse: אמר כי יבוא
+  translations:
+    en: |-
+      He said that he would come.
+      He said he will come.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf06.23
+  node: hbo.cf06.that-if
+  forms:
+    hbo-Hebr/tiberian:
+      text: אִם יָבוֹא הָאִישׁ אֶרְאֶה אֹתוֹ׃
+      tokens: [{surface: אִם, lexeme: im, readings: {tiberian: ʾim}}, {surface: יָבוֹא, lexemes: [{lexeme: impf-3}, {lexeme: bo, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}], readings: {tiberian: yāḇôʾ}},
+        {surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: אֶרְאֶה, lexemes: [{lexeme: impf-1cs}, {
+              lexeme: raah, base: true}, {lexeme: yiqtol}], readings: {tiberian: ʾerʾeh}}, {surface: אֹתוֹ, lexemes: [{lexeme: et, surface: אֹת, base: true}, {lexeme: sfx-3ms, surface: וֹ}], readings: {
+            tiberian: ʾōṯô}}]
+      reverse: אם יבוא האיש אראה אתו
+  translations:
+    en: If the man comes, I will see him.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf06.24
+  node: hbo.cf06.that-if
+  forms:
+    hbo-Hebr/tiberian:
+      text: לֹא אֵלֵךְ כִּי אֵין שָׁלוֹם׃
+      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: אֵלֵךְ, lexemes: [{lexeme: impf-1cs}, {lexeme: halakh, base: true}, {lexeme: yiqtol}], readings: {tiberian: ʾēlēḵ}}, {surface: כִּי,
+          lexeme: ki, readings: {tiberian: kî}}, {surface: אֵין, lexeme: eyn, readings: {tiberian: ʾên}}, {surface: שָׁלוֹם, lexemes: [{lexeme: shalom, base: true}, {lexeme: sg}], readings: {tiberian: šālôm}}]
+      reverse: לא אלך כי אין שלום
+  translations:
+    en: |-
+      I will not go, because there is no peace.
+      I won't go because there is no peace.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf06.25
+  node: hbo.cf06.that-if
+  forms:
+    hbo-Hebr/tiberian:
+      text: פֶּן יָבוֹא הָאִישׁ׃
+      tokens: [{surface: פֶּן, lexeme: pen, readings: {tiberian: pen}}, {surface: יָבוֹא, lexemes: [{lexeme: impf-3}, {lexeme: bo, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}], readings: {tiberian: yāḇôʾ}},
+        {surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}]
+      reverse: פן יבוא האיש
+  translations:
+    en: |-
+      Lest the man come.
+      So that the man does not come.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft

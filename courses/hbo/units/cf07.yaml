@@ -1,0 +1,344 @@
+# hbo's closed-first track (ADR 0162), unit 7: the narrative past (wayyiqtol: וַיִּ-, וַתִּ-, וָאֶ-), the weqatal (וְ and the
+# perfect: and you shall), הָיָה (be) and וַיְהִי, יְהִי (JM §§ 43, 47, 79, 117-119, 166; Lambdin §§ 97-98).
+# Written by the track's generator (reference library: nabu/notes/hbo/closed); drafted by an LLM, every sentence and
+# reading REVIEW: forms by the course's rules or pinned from Van Pelt & Pratico's Charts and Lambdin, readings the main
+# track's where it writes the same word, else nabu.audio.pointing's (stress by rule).
+id: cf07
+title:
+  en: And he said
+cefr: A1
+nodes:
+- id: hbo.cf07.and-he
+  kind: lesson
+  introduces:
+  - lexeme:wayyiqtol
+- id: hbo.cf07.and-she
+  kind: lesson
+  introduces: []
+- id: hbo.cf07.it-was
+  kind: lesson
+  introduces:
+  - lexeme:hayah
+  - lexeme:jus
+- id: hbo.cf07.and-then
+  kind: lesson
+  introduces:
+  - lexeme:weqatal
+sentences:
+- id: s.cf07.1
+  node: hbo.cf07.and-he
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיֵּלֶךְ הָאִישׁ אֶל־הָעִיר׃
+      tokens: [{surface: וַיֵּלֶךְ, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: halakh, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyḗleḵ}}, {surface: הָאִישׁ, lexemes: [{lexeme: ha,
+              surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הָעִיר, lexemes: [{
+              lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
+      reverse: וילך האיש אל העיר
+  translations:
+    en: |-
+      The man went to the city.
+      And the man went to the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf07.2
+  node: hbo.cf07.and-he
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיֵּשֶׁב שָׁם׃
+      tokens: [{surface: וַיֵּשֶׁב, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: yashav, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyḗšeḇ}}, {surface: שָׁם, lexeme: sham, readings: {
+            tiberian: šām}}]
+      reverse: וישב שם
+  translations:
+    en: |-
+      He sat there.
+      And he sat there.
+      He stayed there.
+      And he stayed there.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf07.3
+  node: hbo.cf07.and-he
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיַּרְא אֶת־הָעִיר׃
+      tokens: [{surface: וַיַּרְא, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: raah, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyarʾ}}, {surface: אֶת, lexeme: et, readings: {
+            tiberian: ʾeṯ-}}, {surface: הָעִיר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
+      reverse: וירא את העיר
+  translations:
+    en: |-
+      He saw the city.
+      And he saw the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf07.4
+  node: hbo.cf07.and-he
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיִּשְׁמַע אֶת־הַקּוֹל׃
+      tokens: [{surface: וַיִּשְׁמַע, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: shama, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyišmaʿ}}, {surface: אֶת, lexeme: et, readings: {
+            tiberian: ʾeṯ-}}, {surface: הַקּוֹל, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: qol, surface: קּוֹל, base: true}, {lexeme: sg}], readings: {tiberian: haqqôl}}]
+      reverse: וישמע את הקול
+  translations:
+    en: |-
+      He heard the voice.
+      And he heard the voice.
+      He heard the sound.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf07.5
+  node: hbo.cf07.and-he
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיֹּאמֶר הָאִישׁ שָׁלוֹם׃
+      tokens: [{surface: וַיֹּאמֶר, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: amar, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyṓʾmer}}, {surface: הָאִישׁ, lexemes: [{lexeme: ha,
+              surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: שָׁלוֹם, lexemes: [{lexeme: shalom, base: true}, {lexeme: sg}], readings: {
+            tiberian: šālôm}}]
+      reverse: ויאמר האיש שלום
+  translations:
+    en: |-
+      The man said: Peace.
+      And the man said, peace.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf07.6
+  node: hbo.cf07.and-she
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַתֹּאמֶר הָאִשָּׁה׃
+      tokens: [{surface: וַתֹּאמֶר, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3fs}, {lexeme: amar, base: true}], readings: {tiberian: wattṓʾmer}}, {surface: הָאִשָּׁה, lexemes: [{lexeme: ha, surface: הָ},
+            {lexeme: ishah, surface: אִשָּׁה, base: true}, {lexeme: sg}], readings: {tiberian: hāʾiššâ}}]
+      reverse: ותאמר האשה
+  translations:
+    en: |-
+      The woman said.
+      And the woman said.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf07.7
+  node: hbo.cf07.and-she
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַתִּשְׁמַע אֶת־הַקּוֹל׃
+      tokens: [{surface: וַתִּשְׁמַע, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3fs}, {lexeme: shama, base: true}], readings: {tiberian: wattišmaʿ}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}},
+        {surface: הַקּוֹל, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: qol, surface: קּוֹל, base: true}, {lexeme: sg}], readings: {tiberian: haqqôl}}]
+      reverse: ותשמע את הקול
+  translations:
+    en: |-
+      She heard the voice.
+      And she heard the voice.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf07.8
+  node: hbo.cf07.and-she
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיָּבוֹאוּ הָאֲנָשִׁים׃
+      tokens: [{surface: וַיָּבוֹאוּ, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: bo, base: true}, {lexeme: mp.verb}], readings: {tiberian: wayyāḇôʾû}}, {surface: הָאֲנָשִׁים, lexemes: [{
+              lexeme: ha, surface: הָ}, {lexeme: ish, surface: אֲנָשִׁים, base: true}, {lexeme: pl}], readings: {tiberian: hāʾănāšîm}}]
+      reverse: ויבואו האנשים
+  translations:
+    en: |-
+      The men came.
+      And the men came.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf07.9
+  node: hbo.cf07.and-she
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיִּשְׁמְעוּ אֶת־הַקּוֹל׃
+      tokens: [{surface: וַיִּשְׁמְעוּ, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: shama, base: true}, {lexeme: mp.verb}], readings: {tiberian: wayyišməʿû}}, {surface: אֶת, lexeme: et, readings: {
+            tiberian: ʾeṯ-}}, {surface: הַקּוֹל, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: qol, surface: קּוֹל, base: true}, {lexeme: sg}], readings: {tiberian: haqqôl}}]
+      reverse: וישמעו את הקול
+  translations:
+    en: |-
+      They heard the voice.
+      And they heard the voice.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf07.10
+  node: hbo.cf07.and-she
+  forms:
+    hbo-Hebr/tiberian:
+      text: וָאֶשְׁמֹר אֶת־הַגָּן׃
+      tokens: [{surface: וָאֶשְׁמֹר, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-1cs}, {lexeme: shamar, base: true}], readings: {tiberian: wāʾešmōr}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}},
+        {surface: הַגָּן, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: gan, surface: גָּן, base: true}, {lexeme: sg}], readings: {tiberian: haggān}}]
+      reverse: ואשמר את הגן
+  translations:
+    en: |-
+      I guarded the garden.
+      And I guarded the garden.
+      I kept the garden.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf07.11
+  node: hbo.cf07.it-was
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיְהִי אִישׁ בָּעִיר׃
+      tokens: [{surface: וַיְהִי, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: hayah, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayhî}}, {surface: אִישׁ, lexemes: [{lexeme: ish,
+              base: true}, {lexeme: sg}], readings: {tiberian: ʾîš}}, {surface: בָּעִיר, lexemes: [{lexeme: be, surface: בָּ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: bāʿîr}}]
+      reverse: ויהי איש בעיר
+  translations:
+    en: |-
+      There was a man in the city.
+      And there was a man in the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf07.12
+  node: hbo.cf07.it-was
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִישׁ הָיָה טוֹב׃
+      tokens: [{surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: הָיָה, lexemes: [{lexeme: hayah,
+              base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: hāyâ}}, {surface: טוֹב, lexemes: [{lexeme: tov, base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}]
+      reverse: האיש היה טוב
+  translations:
+    en: The man was good.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf07.13
+  node: hbo.cf07.it-was
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִשָּׁה הָיְתָה בַּגָּן׃
+      tokens: [{surface: הָאִשָּׁה, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ishah, surface: אִשָּׁה, base: true}, {lexeme: sg}], readings: {tiberian: hāʾiššâ}}, {surface: הָיְתָה, lexemes: [{lexeme: hayah,
+              base: true}, {lexeme: qatal}, {lexeme: perf-3fs}], readings: {tiberian: hāyəṯâ}}, {surface: בַּגָּן, lexemes: [{lexeme: be, surface: בַּ}, {lexeme: gan, surface: גָּן, base: true}, {lexeme: sg}],
+          readings: {tiberian: baggān}}]
+      reverse: האשה היתה בגן
+  translations:
+    en: The woman was in the garden.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf07.14
+  node: hbo.cf07.it-was
+  forms:
+    hbo-Hebr/tiberian:
+      text: יְהִי שָׁלוֹם׃
+      tokens: [{surface: יְהִי, lexemes: [{lexeme: hayah, base: true}, {lexeme: jus}], readings: {tiberian: yəhî}}, {surface: שָׁלוֹם, lexemes: [{lexeme: shalom, base: true}, {lexeme: sg}], readings: {
+            tiberian: šālôm}}]
+      reverse: יהי שלום
+  translations:
+    en: |-
+      Let there be peace.
+      May there be peace.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf07.15
+  node: hbo.cf07.it-was
+  forms:
+    hbo-Hebr/tiberian:
+      text: יִהְיֶה שָׁלוֹם׃
+      tokens: [{surface: יִהְיֶה, lexemes: [{lexeme: impf-3}, {lexeme: hayah, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}], readings: {tiberian: yihyeh}}, {surface: שָׁלוֹם, lexemes: [{lexeme: shalom,
+              base: true}, {lexeme: sg}], readings: {tiberian: šālôm}}]
+      reverse: יהיה שלום
+  translations:
+    en: There will be peace.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf07.16
+  node: hbo.cf07.and-then
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: וְשָׁמַרְתָּ אֶת־הָעִיר׃
+      tokens: [{surface: וְשָׁמַרְתָּ, lexemes: [{lexeme: weqatal}, {lexeme: shamar, base: true}, {lexeme: perf-2ms}], readings: {tiberian: wəšāmartā}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}},
+        {surface: הָעִיר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
+      reverse: ושמרת את העיר
+  translations:
+    en: |-
+      And you shall guard the city.
+      You shall keep the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf07.17
+  node: hbo.cf07.and-then
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: וּבָאתָ אֶל־הָעִיר׃
+      tokens: [{surface: וּבָאתָ, lexemes: [{lexeme: weqatal}, {lexeme: bo, base: true}, {lexeme: perf-2ms}], readings: {tiberian: ûḇāʾṯā}}, {surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הָעִיר,
+          lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
+      reverse: ובאת אל העיר
+  translations:
+    en: |-
+      And you shall come to the city.
+      Then you will come to the city.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf07.18
+  node: hbo.cf07.and-then
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: אִם יָבוֹא הָאִישׁ וְרָאִיתָ אֹתוֹ׃
+      tokens: [{surface: אִם, lexeme: im, readings: {tiberian: ʾim}}, {surface: יָבוֹא, lexemes: [{lexeme: impf-3}, {lexeme: bo, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}], readings: {tiberian: yāḇôʾ}},
+        {surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: וְרָאִיתָ, lexemes: [{lexeme: weqatal},
+            {lexeme: raah, base: true}, {lexeme: perf-2ms}], readings: {tiberian: wərāʾîṯā}}, {surface: אֹתוֹ, lexemes: [{lexeme: et, surface: אֹת, base: true}, {lexeme: sfx-3ms, surface: וֹ}], readings: {
+            tiberian: ʾōṯô}}]
+      reverse: אם יבוא האיש וראית אתו
+  translations:
+    en: |-
+      If the man comes, you will see him.
+      If the man comes, then you shall see him.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf07.19
+  node: hbo.cf07.and-then
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: וְשָׁמְעוּ אֶת־קוֹלְךָ׃
+      tokens: [{surface: וְשָׁמְעוּ, lexemes: [{lexeme: weqatal}, {lexeme: shama, base: true}, {lexeme: perf-3cp}], readings: {tiberian: wəšāməʿû}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}},
+        {surface: קוֹלְךָ, lexemes: [{lexeme: qol, surface: קוֹלְ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: qôləḵā}}]
+      reverse: ושמעו את קולך
+  translations:
+    en: |-
+      And they will hear your voice.
+      They shall listen to your voice.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
+- id: s.cf07.20
+  node: hbo.cf07.and-then
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: וְיָשַׁבְתָּ פֹּה׃
+      tokens: [{surface: וְיָשַׁבְתָּ, lexemes: [{lexeme: weqatal}, {lexeme: yashav, base: true}, {lexeme: perf-2ms}], readings: {tiberian: wəyāšaḇtā}}, {surface: פֹּה, lexeme: po, readings: {tiberian: pōh}}]
+      reverse: וישבת פה
+  translations:
+    en: |-
+      And you shall stay here.
+      Then you will sit here.
+  provenance:
+    author: llm:claude@hbo-closed-first-v1
+    status: draft
