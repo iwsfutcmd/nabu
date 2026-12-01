@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<!-- How Nabu works, end to end, and how well: an architecture explainer and health review, a snapshot of main on
+     2026-12-01. Self-contained; open it in a browser (fonts load from Google Fonts when online, system fonts
+     otherwise). Written from review reports, not generated: refresh it by hand when it goes stale. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Nabu Works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;0,800;1,400&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Nastaliq+Urdu&family=Noto+Serif+Hebrew:wght@400;600&family=Noto+Sans+TC:wght@400;600&family=Noto+Serif+TC:wght@400&display=swap">
+<style>
+/* VOICE  work: a reference for the project's owner; dense, exact, every claim checked against the repo
+   IDEA   a reference grammar of the system: numbered chapters, paradigm-style tables, glossed examples
+   PICTURE the learning loop: the authoring lane feeds a loop on the device, the server beside it; every station graded
+   COLOUR Nabu's own tokens (packages/ui/src/tokens.css): paper, ink, scribe green band, red only for faults, focus yellow
+   TYPE   Noto Sans 800 + Noto Sans (no tofu: the project is about every script); Noto script faces for examples
+   LAYOUT green title band with the finding and key figures; the loop full width beneath; chapters with text beside figures; phones stack */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f5f1,#161614);--surface:light-dark(#fff,#211f1c);--ink:light-dark(#1d1d1b,#edebe5);--muted:light-dark(#55534e,#bab6ac);
+--border:light-dark(#d8d5cc,#3d3a34);--line:light-dark(#b9b5aa,#5a5750);--accent:light-dark(#1f6b4f,#74cfa3);--accent-ink:light-dark(#fff,#10140f);
+--band:light-dark(#1f6b4f,#10291f);--band-ink:#fff;--band-muted:light-dark(#cfe6da,#a9cdb9);
+--ok-bg:light-dark(#e3f1ea,#173427);--bad:light-dark(#a3241a,#f19a90);--bad-bg:light-dark(#f8e4e1,#3e1f1b);
+--warn:light-dark(#7a5a00,#f2cf6b);--warn-bg:light-dark(#fbe3a3,#463b12);--info-bg:light-dark(#e4ecf3,#1d2832);--code-bg:light-dark(#efede6,#2a2824);
+--ga:light-dark(#1f6b4f,#74cfa3);--gb:light-dark(#4f8f3a,#a6d48f);--gc:light-dark(#8a6a00,#f2cf6b);--gd:light-dark(#b4531b,#f4a76f);--gf:light-dark(#a3241a,#f19a90);
+--sans:"Noto Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-block-start:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+:lang(ar),:lang(apc),:lang(fa),:lang(uz-Arab){font-family:"Noto Naskh Arabic",var(--sans)}
+:lang(chg){font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif;line-height:2.1}
+:lang(hbo),:lang(he){font-family:"Noto Serif Hebrew",serif}
+:lang(yue),:lang(lzh),:lang(zh){font-family:"Noto Sans TC",var(--sans)}
+a{color:var(--accent);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+code{font-family:var(--mono);font-size:.86em;background:var(--code-bg);padding:.05em .3em;border-radius:4px;overflow-wrap:anywhere}
+pre{font-family:var(--mono);font-size:13.5px;line-height:1.5;background:var(--code-bg);padding:14px 16px;border-radius:10px;overflow-x:auto;margin:0}
+pre code{background:none;padding:0;font-size:inherit}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.hero{background:var(--band);color:var(--band-ink);padding-block:clamp(28px,4vw,48px) clamp(20px,3vw,36px)}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 14px;text-wrap:balance}
+.hero .lede{font-size:clamp(17px,1.6vw,19px);max-width:62ch;margin:0;color:var(--band-ink)}
+.hero .lede b{font-weight:600}
+.hero .asof{color:var(--band-muted);font-size:14px;margin-block:14px 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:end}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px}
+.fig-n{background:color-mix(in srgb,var(--band-ink) 10%,transparent);border-radius:10px;padding:10px 12px}
+.fig-n b{display:block;font-size:clamp(22px,2.6vw,28px);line-height:1.1;font-weight:800;white-space:nowrap}
+.fig-n span{font-size:13.5px;color:var(--band-muted);line-height:1.35;display:block;margin-block-start:4px}
+.fig-n.red{background:light-dark(#8c2f24,#6e241c)}
+.loop{background:var(--surface);border-block-end:1px solid var(--border)}
+.loopfig{position:relative;block-size:clamp(520px,46vw,600px)}
+.loopfig>svg{position:absolute;inset:0;inline-size:100%;block-size:100%}
+.loopfig text{font-family:var(--sans)}
+.loopcap{color:var(--muted);font-size:14.5px;max-width:90ch;margin:8px 0 0}
+nav.toc{position:relative;z-index:5;background:var(--bg);border-block-end:1px solid var(--border)}
+nav.toc .scroll{display:flex;gap:4px;overflow-x:auto;padding-block:8px;padding-inline:max(5vw,16px);scrollbar-width:thin}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);font-size:14.5px;padding:8px 12px;border-radius:8px;min-block-size:40px;display:flex;align-items:center}
+nav.toc a:hover{background:var(--code-bg)}
+@media(min-width:900px){nav.toc{position:sticky;inset-block-start:0}}
+section.ch{padding-block:clamp(32px,4vw,56px);padding-inline:max(5vw,16px);border-block-end:1px solid var(--border)}
+section.ch:nth-of-type(even){background:var(--surface)}
+.ch h2{font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.015em;margin:0 0 6px;font-weight:800;text-wrap:balance}
+.ch .num{color:var(--accent);font-weight:800;margin-inline-end:.35em}
+.ch .point{font-size:18px;max-width:75ch;margin:0 0 22px;color:var(--ink)}
+.ch h3{font-size:19px;margin:28px 0 8px;line-height:1.25}
+.ch h4{font-size:16px;margin:18px 0 6px}
+.ch p,.ch li{max-width:78ch}
+.ch ul,.ch ol{padding-inline-start:1.3em}
+.ch .flow{padding-inline-start:0}
+.ch li{margin-block:3px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.cols.wide-l{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+section.ch:nth-of-type(even) .panel{background:var(--bg)}
+.how{border-inline-start:4px solid var(--accent);background:var(--ok-bg);border-radius:0 10px 10px 0;padding:12px 16px;margin-block:18px}
+.how h4{margin-block-start:0}
+.note{font-size:14.5px;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-inline-size:2em;padding:1px 7px;border-radius:6px;font-weight:800;font-size:14px;line-height:1.5;color:var(--accent-ink);white-space:nowrap}
+.g-A{background:var(--ga)}.g-B{background:var(--gb)}.g-C{background:var(--gc)}.g-D{background:var(--gd)}.g-F{background:var(--gf)}
+.g-A,.g-B,.g-C,.g-D,.g-F{color:light-dark(#fff,#10140f)}
+.tbl{overflow-x:auto;margin-block:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+section.ch:nth-of-type(even) .tbl{background:var(--bg)}
+table{border-collapse:collapse;inline-size:100%;font-size:14.5px}
+th,td{padding:8px 10px;border-block-end:1px solid var(--border);text-align:start;vertical-align:top}
+th{font-weight:600;background:var(--code-bg);white-space:nowrap}
+tr:last-child td{border-block-end:0}
+td.n,th.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.health{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px}
+.hrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:baseline;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+section.ch:nth-of-type(even) .hrow{background:var(--bg)}
+.hrow b{font-weight:600}
+.hrow p{grid-column:2;margin:0;font-size:14.5px;color:var(--muted)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin-block:14px;padding:0;list-style:none}
+.flow li{flex:1 1 150px;max-width:none;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px;position:relative;font-size:14.5px;margin:0}
+section.ch:nth-of-type(even) .flow li{background:var(--bg)}
+.flow li b{display:block;font-size:15px;margin-block-end:2px}
+.flow li .ex{display:block;margin-block-start:6px;font-size:15px;color:var(--accent);font-weight:600}
+.gloss{display:inline-grid;grid-auto-flow:column;gap:2px 14px;margin:6px 0;padding:8px 12px;border-radius:8px;background:var(--code-bg)}
+.gloss span{display:grid;text-align:start}
+.gloss span i{font-style:normal;font-size:13.5px;color:var(--muted);font-variant:small-caps}
+.sample{font-size:22px;line-height:1.7}
+.dirdemo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dirdemo .panel{display:flex;flex-direction:column;gap:6px}
+.vert{writing-mode:vertical-rl;block-size:9.5em;font-size:22px;line-height:1.6;align-self:center}
+details{border:1px solid var(--border);border-radius:10px;background:var(--surface);margin-block:12px}
+section.ch:nth-of-type(even) details{background:var(--bg)}
+details>summary{cursor:pointer;padding:12px 16px;font-weight:600;min-block-size:44px;display:flex;align-items:center}
+details>div{padding:0 16px 14px}
+.tag{display:inline-block;font-size:13px;padding:0 7px;border-radius:5px;background:var(--code-bg);white-space:nowrap}
+.tag.ok{background:var(--ok-bg);color:var(--accent)}
+.tag.bad{background:var(--bad-bg);color:var(--bad)}
+.tag.warn{background:var(--warn-bg);color:var(--warn)}
+.alert{border:1px solid var(--bad);background:var(--bad-bg);border-radius:10px;padding:12px 16px;margin-block:14px}
+.alert b{color:var(--bad)}
+figure{margin:18px 0}
+figure svg{display:block;inline-size:100%;block-size:auto;max-inline-size:100%;color:var(--ink)}
+figcaption{font-size:14.5px;color:var(--muted);margin-block-start:6px;max-width:90ch}
+svg text{paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
+footer{padding:28px max(5vw,16px) 40px;color:var(--muted);font-size:14.5px}
+@media(max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr)}.cols,.cols.wide-l{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-block-end:1px solid var(--border)}.stack td{display:flow-root;border:0;padding:2px 8px;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;inline-size:7em;margin-inline-start:-7em;color:var(--muted);font-size:12.5px;white-space:normal}.stack td:empty{display:none}.dirdemo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:940px){.loopfig{block-size:1100px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="hero band">
+<div class="wrap hero-grid">
+<div>
+<h1>How Nabu works, end to end, and how well</h1>
+<p class="lede">Nabu is one pure TypeScript core that every surface shares, and as of this week a word in every course is the lexemes merged into it. The Python compiler asks it to check content; the local-first web app runs it to plan, grade and fold the learner's log; the optional server replays it as a second opinion. <b>The machinery is well ahead of everything that needs people.</b> None of the 9,776 content items has been reviewed, 1.3% of clips have been heard, only English ships in the interface, no server is deployed anywhere, and CI has been red since 11-29.</p>
+<p class="asof">Repository state on main, 2026-12-01 (<code style="background:transparent;color:inherit">918b19e4</code>). Refreshed from the 11-24 edition by three parallel reviewers; the headline findings were re-checked.</p>
+</div>
+<div class="figs">
+<div class="fig-n"><b>11</b><span>bundle format: up from 5 in one week</span></div>
+<div class="fig-n"><b>12</b><span>courses · 9,436 sentences · 4,454 lexemes</span></div>
+<div class="fig-n red"><b>0</b><span>of 9,776 content items reviewed by a person</span></div>
+<div class="fig-n"><b>3,871</b><span>conformance vectors, passing in both harnesses</span></div>
+<div class="fig-n red"><b>4/50</b><span>green CI runs on main this week; red since 11-29</span></div>
+<div class="fig-n red"><b>1.3%</b><span>of 12,679 synthetic clips heard by a person</span></div>
+<div class="fig-n"><b>148</b><span>ADRs · 147 accepted · 1 proposed</span></div>
+<div class="fig-n red"><b>en</b><span>the only UI catalog shipped; 5 drafts at 55%</span></div>
+<div class="fig-n red"><b>0</b><span>servers deployed; judge gates open: 0</span></div>
+</div>
+</div>
+</header>
+
+<section class="loop band" aria-labelledby="loop-h">
+<div class="wrap">
+<h2 id="loop-h" style="font-size:20px;margin:0 0 4px">The whole system as one loop, each station graded</h2>
+<div class="loopfig" id="loopfig"><svg id="loopsvg" role="img" aria-label="Authoring: course content feeds the compiler and the audio pipeline, which write bundles. On the device, bundles feed the planner, which plans a session for the player; answers go to the grader, results to the event log, and replaying the log gives the state the planner reads. The event log syncs with an optional server, which also hosts the AI judge and the game and reminders."></svg></div>
+<p class="loopcap">The grade on each station is for how well that part is built and trusted today. Content is F because nothing is reviewed, not because the model is weak (§3, §16). The judge is off because no gate has ever opened. A dot travels the learning loop that every session runs: <code>plan()</code> → player → grader → event log → <code>replay()</code> → state.</p>
+</div>
+</section>
+<nav class="toc" aria-label="Chapters"><div class="scroll">
+<a href="#shape">§1 Shape</a><a href="#scorecard">§2 Scorecard</a><a href="#content">§3 Content</a><a href="#morphology">§4 Morphology</a><a href="#tracks">§5 Tracks</a><a href="#compiler">§6 Compiler</a><a href="#audio">§7 Audio</a><a href="#grading">§8 Grading</a><a href="#lessons">§9 Lessons</a><a href="#learner">§10 Learner model</a><a href="#more">§11 Stories, game</a><a href="#device">§12 Device</a><a href="#i18n">§13 UI languages</a><a href="#server">§14 Server</a><a href="#ci">§15 CI</a><a href="#courses">§16 Courses</a><a href="#record">§17 Decisions</a><a href="#todo">§18 What next</a>
+</div></nav>
+<main>
+<section class="ch" id="shape">
+<div class="wrap">
+<h2><span class="num">§1</span>The shape of the system</h2>
+<p class="point">A pnpm and turbo monorepo with a uv Python project inside it. TypeScript 6.0 (pinned for typescript-eslint) runs as source under Node ≥ 22.18. JSON Schemas in <code>schemas/</code> are the one source for the TypeScript types and the Pydantic models. Content is YAML in git, compiled into committed, content-addressed bundles.</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Where</th><th>What it is</th><th class="n">Lines</th><th>Talks to</th></tr></thead>
+<tbody>
+<tr><td><code>packages/core</code></td><td>The pure kernel: text, normalization, profiles, grading, accept sets, the lexicon engine (merging, realising, spelling), the rules explorer, tracks, lessons and templates, the learner fold and planner, stories, game, offline, corrections, reports, speech (off), AI helpers. No I/O, no clock, no ambient randomness.</td><td class="n">≈ 35k</td><td>everyone</td></tr>
+<tr><td><code>packages/core-cli</code></td><td>A JSON-lines process over core: 31 ops plus <code>batch</code>; the perf test</td><td class="n">1.1k</td><td>pipeline, conformance</td></tr>
+<tr><td><code>packages/ui</code></td><td>React 19 kit: <code>&lt;T&gt;</code>, the player shell and 22 views, the story reader, feedback, word list, Data browser, review and corrections UIs, design tokens, fonts, Storybook</td><td class="n">20.5k</td><td>core, i18n</td></tr>
+<tr><td><code>packages/i18n</code></td><td>CLDR 49 and UTS #39 data (generated), MF2 catalogs, locale negotiation, direction, italics, font stacks, keyboard languages</td><td class="n">2.0k</td><td>ui, web, api</td></tr>
+<tr><td><code>packages/schema</code></td><td>Types generated from <code>schemas/</code> (never hand-edited)</td><td class="n">6.6k</td><td>all TS</td></tr>
+<tr><td><code>packages/lint</code></td><td>4 custom ESLint rules with fixtures; the licence check</td><td class="n">0.8k</td><td>CI</td></tr>
+<tr><td><code>apps/web</code></td><td>The Vite PWA: routes, screens, event store, outbox and sync, service worker, offline, native glue, debug pages</td><td class="n">21.9k</td><td>bundles, API</td></tr>
+<tr><td><code>apps/api</code></td><td>Hono + Drizzle on Postgres or PGlite: sync, projections, leagues, push, the AI gateway, speech proxy, review, export and delete</td><td class="n">7.6k</td><td>core, Postgres, LLM, speech</td></tr>
+<tr><td><code>apps/mobile</code></td><td>Capacitor 8 shell; generated Android and iOS projects; a keyboard-language plugin</td><td class="n">0.1k + Java</td><td>web build</td></tr>
+<tr><td><code>apps/references</code></td><td>A Cloudflare Worker relay to the owner's private Drive library (not part of the product)</td><td class="n">2.3k</td><td><code>nabu refs</code></td></tr>
+<tr><td><code>pipeline/</code></td><td>Python 3.13: the compiler, 88 lints, audio generation and QA, reading tools, review, corrections, report promotion, speech service, 36 CLI commands</td><td class="n">26.5k + 11.5k tests</td><td>core-cli, voices, Whisper</td></tr>
+<tr><td><code>courses/ lexicons/ profiles/</code></td><td>12 courses (331 unit files on main and seven closed-first tracks), 13 lexicons with rules (MSA has no course), orthography profiles, reading schemes, keyboards, tables</td><td class="n">≈ 400k YAML</td><td>pipeline</td></tr>
+<tr><td><code>conformance/</code> · <code>schemas/</code> · <code>docs/</code></td><td>3,871 vectors · schemas with valid and invalid examples · the gameplan, 148 ADRs, errata, design notes, a rules note per language</td><td class="n">—</td><td>tests, codegen</td></tr>
+</tbody></table></div>
+
+<h3>The non-negotiables, and what actually enforces them</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Rule (CLAUDE.md)</th><th>Enforced by</th><th>State</th></tr></thead>
+<tbody>
+<tr><td>Language data is <code>TaggedText</code>, rendered only through <code>&lt;T&gt;</code></td><td>ESLint <code>nabu/no-manual-tagged-text</code> (type-aware)</td><td><span class="tag ok">held</span></td></tr>
+<tr><td>Logical CSS only</td><td>stylelint use-logical + disallowed-property and value lists, <code>[dir=</code> ban; 0 disables</td><td><span class="tag ok">held</span></td></tr>
+<tr><td>No user-facing literals</td><td><code>nabu/no-literal-ui-strings</code>; 1,027 MF2 messages</td><td><span class="tag ok">held</span></td></tr>
+<tr><td>No code-unit or code-point text ops; locale-aware case</td><td><code>nabu/no-code-unit-text-ops</code>, <code>nabu/locale-case</code> (only on values typed as TaggedText)</td><td><span class="tag ok">held</span> plain strings escape it</td></tr>
+<tr><td>NFC at every boundary</td><td>normalizer runs NFC before and after every pass; idempotence properties in both harnesses; <code>not-nfc</code> check</td><td><span class="tag ok">held</span></td></tr>
+<tr><td>core is pure</td><td>ESLint restricted globals on <code>packages/core/src</code>; seeded mulberry32</td><td><span class="tag ok">held</span></td></tr>
+<tr><td>Direction from the script subtag</td><td><code>directionOf</code> via CLDR likely subtags + script metadata; visual matrix checks every <code>[data-nabu-text]</code></td><td><span class="tag ok">held</span> CLAUDE.md wrongly says <code>Intl.Locale#maximize</code></td></tr>
+<tr><td>IME composition never submitted, normalized or reset</td><td>core <code>queued</code>; <code>stepHeld</code>; property test; CDP composition e2e</td><td><span class="tag ok">held</span></td></tr>
+<tr><td>New matching behaviour has vectors in both harnesses</td><td>both harnesses in CI over the same 3,871 vectors</td><td><span class="tag warn">one implementation behind both</span></td></tr>
+<tr><td>Provenance and SPDX on every item and asset</td><td>compiler <code>package.license</code>, <code>package.provenance</code></td><td><span class="tag warn">public-domain passages labelled llm / CC-BY-SA</span></td></tr>
+<tr><td>Accept sets take what the prompt leaves open (ADR 0085)</td><td>review only; a model pass added ≈3,400 answers</td><td><span class="tag warn">doubts open; new tracks unchecked</span></td></tr>
+<tr><td>Fixture courses green; visual matrix (LTR, RTL, vertical)</td><td>CI <code>courses</code>, <code>bundles</code>, <code>visual</code></td><td><span class="tag bad">CI red since 11-29; matrix covers 4 of 12 courses</span></td></tr>
+<tr><td>Generated code never hand-edited</td><td><code>codegen:check</code> (<code>git diff --exit-code</code>)</td><td><span class="tag ok">held</span></td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="ch" id="scorecard">
+<div class="wrap">
+<h2><span class="num">§2</span>Scorecard: the code earns As; trust and people earn Cs to Fs</h2>
+<p class="point">Grades combine the seven reviews, adjusted where I re-checked. They measure two things at once: how well a part is built, and how far it can be trusted in use today. The pattern is consistent. Pure, data-driven, tested code scores high. Anything that needs a listener, a reviewer, a model, a phone or a server scores low.</p>
+<div class="cols">
+<div>
+<h3>Built well</h3>
+<div class="health" style="grid-template-columns:minmax(0,1fr)">
+<div class="hrow"><span class="chip g-A">A</span><b>Learner fold and events</b><p>Pure, order-independent, idempotent, oracle-checked; the server runs the same function.</p></div>
+<div class="hrow"><span class="chip g-A">A</span><b>Player, resume, IME safety</b><p>A pure state machine; composition queued; property and CDP tests.</p></div>
+<div class="hrow"><span class="chip g-A">A</span><b>Local-first store and sync contract</b><p>One-transaction append, partial batches, receipts, re-queue; both databases.</p></div>
+<div class="hrow"><span class="chip g-A">A</span><b><code>&lt;T&gt;</code>, scripts, the lint wall</b><p>Direction, italics, fonts and ruby from data; zero escape hatches.</p></div>
+<div class="hrow"><span class="chip g-A">A−</span><b>Merge engine and rules for every language</b><p>One mechanism for twelve languages and MSA; byte-identical conversions; every token accounted for.</p></div>
+<div class="hrow"><span class="chip g-A">A</span><b>Bundles and normalization</b><p>Byte-deterministic, content-addressed; fixpoint NFC pipeline.</p></div>
+<div class="hrow"><span class="chip g-A">A−</span><b>Compiler, templates, due and known words, game, offline, e2e, audio engineering, i18n plumbing</b><p>Broad, tested and faithful to their ADRs; monolith files are the main debt.</p></div>
+<div class="hrow"><span class="chip g-B">B+</span><b>Grading and projections, placement, stories, accounts and privacy, Web Push, review loops</b><p>Correct by vectors and tests, with specific gaps (§8, §14).</p></div>
+<div class="hrow"><span class="chip g-B">B</span><b>Planner, learning merged lexemes, tracks content, visual matrix, Android</b><p>Tuned on a mirror-image simulator, untuned for affixes; ~150 draft track units; 4 of 12 courses in the matrix.</p></div>
+</div>
+</div>
+<div>
+<h3>Not yet trustworthy</h3>
+<div class="health" style="grid-template-columns:minmax(0,1fr)">
+<div class="hrow"><span class="chip g-B">B−</span><b>AI gateway, deploy</b><p>Careful plumbing, never gated on; compose drops documented options; no CSP.</p></div>
+<div class="hrow"><span class="chip g-C">C+</span><b>Credit from labels</b><p>Optional and case-differing words are debited when an answer is wrong (re-checked).</p></div>
+<div class="hrow"><span class="chip g-C">C+</span><b>Performance model, release builds</b><p>Guessed priors, under-predicts; no course can produce a release.</p></div>
+<div class="hrow"><span class="chip g-C">C</span><b>Audio trust, speech scoring</b><p>1.3% of 12,679 clips heard; bar and sk ship unheard clips; tone scoring off; no speech service deployed.</p></div>
+<div class="hrow"><span class="chip g-C">C</span><b>Native push, report intake</b><p>Fake-HTTP tests only; intake skipped on 70 of 70 runs.</p></div>
+<div class="hrow"><span class="chip g-D">D</span><b>UI languages delivered</b><p>English only; five LLM drafts at 55%, unreviewed.</p></div>
+<div class="hrow"><span class="chip g-D">D</span><b>iOS</b><p>A generated project; never compiled.</p></div>
+<div class="hrow"><span class="chip g-F">F</span><b>Content reviewed by people</b><p>0 of 9,776 items; a release keeps nothing in any course.</p></div>
+<div class="hrow"><span class="chip g-F">F</span><b>Script-first gating (ADR 0149)</b><p>Accepted, not built.</p></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="ch" id="content">
+<div class="wrap">
+<h2><span class="num">§3</span>The content model: five layers of YAML, one compiled bundle</h2>
+<p class="point">Everything a learner sees starts as YAML in git. A person or an LLM writes four layers: course sources, the lexicon, the language declaration, and orthography profiles with reading schemes. The compiler writes the fifth, the bundle. Language data is never a bare string. It is <code>TaggedText</code>: a BCP 47 tag with its script, plus tokens aligned to the text. Each token lists the lexemes it writes.</p>
+
+<div class="cols wide-l">
+<div>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Layer</th><th>Files</th><th>What it holds</th></tr></thead>
+<tbody>
+<tr><td><b>Course sources</b></td><td><code>courses/&lt;id&gt;/course.yaml</code>, <code>units/*.yaml</code></td><td>Orthographies, support language, switches (<code>facets</code>, <code>wordParts</code>, <code>consistentReadings</code>, <code>iPlusOne</code>), the voice cast, <code>tracks</code>, and the units. A unit holds path <code>nodes</code>, <code>sentences</code>, <code>stories</code> and <code>scenarios</code>, plus <code>graphemes</code> for a script track. It defines no lexemes.</td></tr>
+<tr><td><b>Lexicon</b></td><td><code>lexicons/&lt;lang&gt;/lexemes.yaml</code></td><td>One flat list per language, sorted by id. A lexeme has a UD <code>pos</code>, or <code>realises</code> feature values (an affix, a clitic or a zero), or is a <code>head</code>. It carries its lexical <code>form</code> in the language's notation, <code>spelled</code> per orthography (the first is the lemma), <code>gloss</code> and <code>allomorphs</code>. A bound lexeme also says what it merges onto (<code>on</code>) and what the word then needs (<code>requires</code>). A derived word names its <code>base</code> and <code>pattern</code>.</td></tr>
+<tr><td><b>Language</b></td><td><code>lexicons/&lt;lang&gt;/language.yaml</code></td><td>Per UD category: what a word <code>requires</code> (every course language now states it, so every course language merges), lexical features, <code>citation</code> and <code>bare</code> cells, <code>defaults</code> and <code>labels</code>. Also <code>closed</code> classes, named <code>rules</code>, and the executable rules: <code>notation</code>, <code>stems</code>, root classes and ordered <code>phonology</code> rewrites.</td></tr>
+<tr><td><b>Profiles and schemes</b></td><td><code>profiles/*.yaml</code>, <code>profiles/schemes/*.yaml</code></td><td>Per orthography: <code>normalize</code> steps, <code>match</code> (case, marks, equivalences, joins, typo model, contrasts), the sound statement, <code>spell</code> (how this orthography writes a lexical form), <code>speech</code> tiers, fonts, exemplars and input hints. Schemes state the reading side: Jyutping, Pinyin, Baxter, Tiberian, Attic, Schluessel, Lasina, characters, and the Persian transcription.</td></tr>
+<tr><td><b>Bundle</b> (compiled)</td><td><code>apps/web/public/bundles/&lt;id&gt;/</code></td><td>The manifest (units, tracks, each unit's assets, every file's sha256, licences, provenance counts, credits), one JSON file per unit, <code>lexicon.*.json</code> (forms, paradigms, merges, leftovers, <code>closed</code>, <code>madeOf</code>, <code>zero</code>), the profiles it needs, clips and pictures. Format <b>11</b>; committed; CI fails when it's stale.</td></tr>
+</tbody></table></div>
+<p>Inside, nothing is a "word". Since ADR 0159 the only thing learned is the <b>lexeme</b>: a stem, a clitic, an affix or a zero (an affix with no form), plus <b>rules</b> (<code>rule:used-to</code>) and <b>letters</b> (<code>grapheme:α</code>). Feature values (<code>Tense=Past</code>) survive only as names. They label forms, group lexemes, word the feedback, and state the conditions under which lexemes merge. A node <code>introduces</code> what it teaches, the compiler lists each sentence's <code>parts</code>, and <code>iPlusOne</code> caps how many are new. Zeros never count toward that limit.</p>
+</div>
+<div>
+<div class="panel">
+<h4 style="margin-top:0">One Arabic token, four lexemes</h4>
+<p class="note">From <code>courses/apc/units/u04-home.yaml</code>, sentence <code>s.home.13</code>, "Sami is in the kitchen". Read right to left:</p>
+<div dir="rtl" lang="apc" style="margin-block:8px">
+<span class="gloss" style="font-size:20px"><span>سامي<i lang="en">sami</i></span><span>ب<i lang="en">b · in</i></span><span>ال<i lang="en">el · the</i></span><span>مطبخ<i lang="en">matbakh · base</i></span><span>∅<i lang="en">sg · a zero</i></span></span>
+</div>
+<pre dir="ltr"><code>tokens: [{surface: سامي, lexeme: sami},
+  {surface: بالمطبخ, lexemes: [
+    {lexeme: b, surface: ب, rel: case},
+    {lexeme: el, surface: ال, rel: det},
+    {lexeme: matbakh, surface: مطبخ, base: true},
+    {lexeme: sg}]}]          # merged, no surface
+
+- id: lexeme:sg
+  realises: {Number: Sing}
+  'on': {at: after, pos: [NOUN]}
+  allomorphs: [{form: ''}]   # a zero</code></pre>
+<p class="note">In Arabizi it is <span lang="apc-Latn">Sami bel matbakh.</span> The accept set <code lang="apc-Latn">Sami (bel|bil|b el) (matbakh|matba5)</code> grades it. The compiled token is vocalized to <span lang="apc" dir="rtl">بِالمَطْبَخ</span>, with the allomorph <span lang="apc" dir="rtl">بِ</span> chosen before the article.</p>
+</div>
+</div>
+</div>
+
+<div class="how">
+<h4>How well it holds together</h4>
+<p>The model is coherent and enforced. Schemas validate every layer, and generated code is never hand-edited. Every token of every course is accounted for by rule or by a stated form, or the build fails. The weak spots are in what the data claims:</p>
+<ul>
+<li><b>REVIEW markers.</b> The lexicons carry thousands: sk 457, grc 387, chg 333, es 156, hbo 67, uz 65, apc 62, fa 58, bar 33. Every allomorph condition is a draft awaiting your check.</li>
+<li><b>Pronouns.</b> In most languages they still <i>choose</i> feature values on tokens instead of merging, a second mechanism left over from the old model.</li>
+<li><b>Provenance and pictures.</b> Status on the provenance of public-domain passages, and on pictures reused across meanings, is in §18.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="ch" id="morphology">
+<div class="wrap">
+<h2><span class="num">§4</span>Morphology is merging lexemes</h2>
+<p class="point">Since ADR 0158 (accepted 2026-11-26), a lexeme has a category and a form and nothing else: no switch for person, tense or case. Every value a word has is brought by a lexeme merged with it, zero morphemes included. All twelve course languages were converted between 11-26 and 12-01, plus Modern Standard Arabic (<code>arb</code>), which has no course. yue, lzh and tok state <code>requires: {}</code>: they merge, but nothing is required.</p>
+
+<div class="cols">
+<div>
+<h3>How a word is built</h3>
+<p>Spanish <span lang="es">tengo</span> is three lexemes: <code>{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}</code>.</p>
+<pre dir="ltr"><code>- id: lexeme:pres
+  realises: {Mood: Ind, Tense: Pres, VerbForm: Fin}
+  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  requires: [Number, Person]
+  allomorphs: [{form: ''}]                  # a zero
+- id: lexeme:1sg
+  realises: {Number: Sing, Person: '1'}
+  'on': {at: after, pos: [VERB, AUX],
+         has: {VerbForm: Fin}, lacks: [Number, Person]}
+  allomorphs:
+  - {form: o, after: {feats: {Mood: Ind, Tense: Pres}},
+     base: {endsIn: '[aeií]r'}}             # REVIEW</code></pre>
+<ul>
+<li><b><code>on</code></b> says what a bound lexeme merges onto: the part of speech, the side (<code>at</code>), values the word must have (<code>has</code>), values it must not have yet (<code>lacks</code>, which gives the order), alternate hosts (<code>or</code>).</li>
+<li><b><code>requires</code></b> says what the word then needs. A finite verb needs person and number. A token with a requirement unmet is <code>missing</code>; a value brought twice is <code>twice</code>; a lexeme where its <code>on</code> fails is <code>attach</code>.</li>
+<li><b><code>selects</code></b> picks the stem the base takes; the last in the token wins.</li>
+<li>Core <code>mergeOrder</code> merges outward from the base, each lexeme onto the word as it stands. What each merges onto is the order, so there are no slots. <code>mergeFor</code> finds the lexemes that give a paradigm cell. <code>realiseToken</code> chooses allomorphs, circumfixes included (bar <code>ptcp</code> g-…-t, sk <code>sup</code> naj-…-š).</li>
+</ul>
+</div>
+<div>
+<h3>What a learner learns from it (ADR 0159)</h3>
+<ul>
+<li><b>Lexemes are the only parts</b> (bundle format 9). A sentence's parts are its lexemes and those merged into its bases. A node may not introduce a feature value (<code>curriculum.feature-value</code>).</li>
+<li><b>Zeros are credited where a card shows them,</b> but never asked alone, never due, never counted by i+1, and never a word-parts tile. A zero no one can hear in a word is <code>silent</code> there: core remakes the word with the zero's values swapped, and if nothing changes, the zero is silent (bar's case on a noun).</li>
+<li><b>A merged lexeme is a part from the node that introduces it.</b> Before that, it is just how the word is written: sk's genitive is met in unit 2 and taught in unit 10.</li>
+<li><b>Feedback names the lexemes that differ.</b> Typing apc <span lang="apc-Latn">shrebna</span> for <span lang="apc-Latn">sherbo</span> says "-na: we in place of -o: they" (<code>lexemeSwaps</code>). Credit misses only the values the typed lexemes don't bring (<code>swappedValues</code>): the person, never the past.</li>
+<li><b>Form questions ask one place.</b> A gap-fill form question asks one place of a merged word (<code>GapFill.place</code>), offering attested forms with a competitor in that place (begun 12-01).</li>
+<li><b>The gloss dialog lists merged parts as a sum.</b> <span lang="es">tengo</span> = <span lang="es">tener</span> + ∅ present + -o I.</li>
+</ul>
+</div>
+</div>
+
+<h3>Rules for every language</h3>
+<p>On 2026-11-25 every lexeme of every language got a lexical form, each orthography a <code>spell</code>, and each language a note in <code>docs/rules/&lt;lang&gt;.md</code> saying how it was built. After the merge conversions, most realisation rules became affix allomorphs. Each conversion left the bundles byte-identical until the new format's fields arrived, which is the main evidence the conversions were faithful.</p>
+<div class="tbl"><table>
+<thead><tr><th>Language</th><th class="n">Tokens</th><th class="n">By rules</th><th class="n">Listed or pinned</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>apc</td><td class="n">5,470+</td><td class="n">all but 25</td><td class="n">25</td><td>the first; radicals, 44 stems, 28 rewrites; 30 units now</td></tr>
+<tr><td>es</td><td class="n">11,152</td><td class="n">9,863</td><td class="n">1,289</td><td>7,494 paradigm spellings ship</td></tr>
+<tr><td>sk</td><td class="n">2,873</td><td class="n">2,140</td><td class="n">733</td><td>25 classes; 38 rules became allomorphs</td></tr>
+<tr><td>chg</td><td class="n">2,689</td><td class="n">2,481</td><td class="n">208 free</td><td>form = Schluessel's reading with signs</td></tr>
+<tr><td>uz</td><td class="n">2,504</td><td class="n">2,504</td><td class="n">1</td><td>Cyrillic spelled from Latin</td></tr>
+<tr><td>hbo</td><td class="n">2,452</td><td class="n">1,543</td><td class="n">909</td><td>radical forms; the conjugation is a lexeme</td></tr>
+<tr><td>bar</td><td class="n">2,071</td><td class="n">1,669</td><td class="n">402</td><td>circumfix participle; case zeros</td></tr>
+<tr><td>fa</td><td class="n">1,700</td><td class="n">1,547</td><td class="n">153</td><td>tense zeros read by stem rules</td></tr>
+<tr><td>grc</td><td class="n">1,282</td><td class="n">839</td><td class="n">443</td><td>accent rules over <code>prosody</code></td></tr>
+<tr><td>tok · lzh · yue</td><td class="n">5,330 · 1,954 · 3,724</td><td class="n">all</td><td class="n">0</td><td>citation cells; yue pairs each character with its Jyutping</td></tr>
+</tbody></table></div>
+<p class="note">Counts are from <code>docs/rules-design.md</code> at 11-25. Diagnostics: <code>form.unaccounted</code> and <code>form.pinned-differs</code> are errors, <code>form.reading</code> (new) checks a token's pinned reading against what its form spells. The <b>rules explorer</b> (debug, <code>#/&lt;course&gt;/&lt;orth&gt;/rules</code>, core <code>rulesExplorer</code>) lets you pick a base, merge lexemes onto it and see live each <code>{rule, branch}</code> taken and each orthography's spelling. It's the one place a device realises or spells. <code>arb</code> opens there from Home at <code>#/lexicon/arb/rules</code>.</p>
+
+<div class="how">
+<h4>How well it's built</h4>
+<p>This is the biggest change of the week, and it was done carefully. There are per-language merge-order tests, conformance vectors in both harnesses (<code>realise-merge.json</code>, <code>realise-arb.json</code>, <code>realise-chg.json</code>, <code>spell-*.json</code>), and an error lint for every unaccounted token. What's not built or still open:</p>
+<ul>
+<li>Feedback that names a broken <code>on</code> condition.</li>
+<li>Place cards where the course writes no two competitors.</li>
+<li>Competitors taken from the paradigm rather than the sentences.</li>
+<li>The Leipzig gloss line, which waits on ADR 0164 (Proposed).</li>
+<li>Re-tuning the planner for affix exposure (0159 step 5).</li>
+<li>Rules stage 5: a built word for an unseen form, and a memory per rule branch. It needs an ADR.</li>
+<li>287 wrong-form slips still pass, and <code>regularised</code> is still never produced.</li>
+</ul>
+</div>
+<div class="health">
+<div class="hrow"><span class="chip g-A">A−</span><b>Merge engine and conversions</b><p>One mechanism for every language; byte-identical conversions; vectors and per-language tests.</p></div>
+<div class="hrow"><span class="chip g-B">B</span><b>Learning merged lexemes</b><p>Parts, zeros, swaps and credit built; competitor cards begun; planner untuned for affixes.</p></div>
+<div class="hrow"><span class="chip g-C">C</span><b>Linguistic sign-off</b><p>Every allomorph condition is REVIEW, and pronouns still choose values.</p></div>
+</div>
+</div>
+</section>
+
+<section class="ch" id="tracks">
+<div class="wrap">
+<h2><span class="num">§5</span>Tracks: other paths through the same course</h2>
+<p class="point">ADR 0162 (accepted 2026-11-29) lets a course offer several paths. <code>units</code> is the main track. <code>tracks:</code> in <code>course.yaml</code> adds others, each with its own units. Tracks share the lexicon, profiles, voices, audio and the learner's memories, but never units, nodes or sentences. The first kind is <b>closed-first</b>: the grammar words (pronouns, prepositions, particles, auxiliaries and the like) come first, then vocabulary.</p>
+<div class="cols">
+<div>
+<ul>
+<li><b>Compiler.</b> It numbers places track after track (<code>Taught.track_of</code>). i+1, <code>introduced-late</code>, <code>story.ahead</code> and distractor pools look only at the item's own track.</li>
+<li><b>Core.</b> <code>onTrack(course, track)</code> returns a cached view whose units are the main track's script nodes plus the track's units, so every order-reading function reads the track unchanged. The web app passes <code>onLearnersTrack</code>.</li>
+<li><b>The choice is an event.</b> <code>track_chosen</code> is folded into <code>state.track</code> and survives a reset. Switching undoes nothing.</li>
+<li><b>Closed classes are data.</b> language.yaml <code>closed: {pos, also, except}</code> defines them. Lints <code>track.closed-late</code>, <code>track.closed-untaught</code> and <code>track.open-lexeme</code> keep the closed phase honest.</li>
+<li><b>A grammar-words page.</b> <code>#/&lt;course&gt;/&lt;orth&gt;/grammar</code> (core <code>closedProgress</code>, bundle <code>closed</code>, format 10) lists closed lexemes as known, learning or new.</li>
+</ul>
+</div>
+<div>
+<div class="tbl"><table>
+<thead><tr><th>Course</th><th>Closed phase</th><th>Vocabulary</th><th>Inventory</th></tr></thead>
+<tbody>
+<tr><td>fa</td><td>cf01–cf11</td><td>cv01–cv08</td><td>Yousef's pages</td></tr>
+<tr><td>apc</td><td>cf01–cf13</td><td>cv01–cv08</td><td>Kline's pages</td></tr>
+<tr><td>chg</td><td>cf01–cf11</td><td>cv01–cv08 (Schluessel passages)</td><td>Schluessel</td></tr>
+<tr><td>uz</td><td>cf01–cf11</td><td>cv01–cv08</td><td>Hancock-Parmer, Sjoberg</td></tr>
+<tr><td>hbo</td><td>cf01–cf11</td><td>cv01–cv08 (drafted, not Bible)</td><td><code>hbo-closed.md</code></td></tr>
+<tr><td>sk</td><td>cf01–cf12</td><td>cv01–cv08</td><td><code>sk-closed.md</code></td></tr>
+<tr><td>es</td><td>cf01–cf13</td><td>cv01–cv08</td><td>uncited: no Spanish grammar in the library</td></tr>
+</tbody></table></div>
+<p class="note">No track yet in bar, grc, yue, lzh or tok. Track units are written by per-course generators kept in the private reference library, which ask <code>core-cli</code> for each token's pieces, spellings and vowel marks. They are then edited as sources. apc's track pins its own vowel marks so no main-track clip goes stale.</p>
+</div>
+</div>
+<div class="how">
+<h4>How well it's built</h4>
+<p>The engine is small and tested (<code>tracks.test.ts</code> and <code>closed.test.ts</code> pass). The content risk is large: about 150 new draft units in five days, all <code>llm:</code> and unreviewed, and es's inventory cites no grammar. The ADR's amendment (the grammar-words page and more courses) is built but still Proposed.</p>
+</div>
+</div>
+</section>
+<section class="ch" id="compiler">
+<div class="wrap">
+<h2><span class="num">§6</span>The compiler: YAML in, a content-addressed bundle out</h2>
+<p class="point"><code>cd pipeline &amp;&amp; uv run nabu build</code> (Python, Typer, generated Pydantic models) checks a course with exactly the code that will grade learners. Every language question goes to <code>@nabu/core</code> through one long-lived <code>core-cli</code> subprocess speaking JSON lines. Any error stops the build before a file is written.</p>
+
+<figure>
+<svg viewBox="0 0 1000 250" role="img" aria-label="Compiler stages in execution order: parse, forms to TaggedText, curriculum, grading, glossary, packaging lints, first error gate, then readings, script tracks, leftovers, forms and paradigms, audio check, second error gate, write bundle. core-cli answers the grading, glossary, forms and leftovers questions.">
+<defs><marker id="cp-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<g fill="none" stroke="currentColor" stroke-width="1.3">
+<rect x="10" y="30" width="110" height="58" rx="9"/><rect x="135" y="30" width="110" height="58" rx="9"/><rect x="260" y="30" width="110" height="58" rx="9"/><rect x="385" y="30" width="110" height="58" rx="9"/><rect x="510" y="30" width="110" height="58" rx="9"/><rect x="635" y="30" width="110" height="58" rx="9"/>
+<path d="M760 30 L790 59 L760 88 L730 59Z" stroke-width="2"/>
+<rect x="810" y="30" width="180" height="58" rx="9"/>
+<rect x="810" y="150" width="180" height="58" rx="9"/>
+<path d="M760 150 L790 179 L760 208 L730 179Z" stroke-width="2"/>
+<rect x="510" y="150" width="200" height="58" rx="9" stroke-width="2.2"/>
+<rect x="160" y="160" width="250" height="44" rx="22" stroke-dasharray="4 3"/>
+<path d="M120 59H133" marker-end="url(#cp-a)"/><path d="M245 59H258" marker-end="url(#cp-a)"/><path d="M370 59H383" marker-end="url(#cp-a)"/><path d="M495 59H508" marker-end="url(#cp-a)"/><path d="M620 59H633" marker-end="url(#cp-a)"/><path d="M745 59H728" /><path d="M745 59H730" marker-end="url(#cp-a)"/><path d="M790 59H808" marker-end="url(#cp-a)"/>
+<path d="M900 88V148" marker-end="url(#cp-a)"/><path d="M810 179H792" marker-end="url(#cp-a)"/><path d="M730 179H712" marker-end="url(#cp-a)"/>
+<path d="M440 88 L370 158" stroke-dasharray="3 3"/><path d="M565 88 L400 160" stroke-dasharray="3 3"/><path d="M850 150 L410 185" stroke-dasharray="3 3"/>
+</g>
+<g font-size="12.5" fill="currentColor" text-anchor="middle">
+<text x="65" y="55" font-weight="700">Parse</text><text x="65" y="72" opacity=".75">Pydantic, line map</text>
+<text x="190" y="55" font-weight="700">Forms</text><text x="190" y="72" opacity=".75">tokens, ruby, marks</text>
+<text x="315" y="55" font-weight="700">Curriculum</text><text x="315" y="72" opacity=".75">parts, i+1</text>
+<text x="440" y="55" font-weight="700">Grading</text><text x="440" y="72" opacity=".75">reverse grades itself</text>
+<text x="565" y="55" font-weight="700">Glossary</text><text x="565" y="72" opacity=".75">one matcher</text>
+<text x="690" y="55" font-weight="700">Packaging</text><text x="690" y="72" opacity=".75">SPDX, provenance</text>
+<text x="760" y="22" font-weight="700">errors?</text>
+<text x="900" y="55" font-weight="700">Readings · tracks</text><text x="900" y="72" opacity=".75">pin one per word</text>
+<text x="900" y="175" font-weight="700">Leftovers · forms</text><text x="900" y="192" opacity=".75">paradigms · audio</text>
+<text x="760" y="226" font-weight="700">errors?</text>
+<text x="610" y="175" font-weight="700">write_bundle</text><text x="610" y="192" opacity=".75">canonical JSON, sha16</text>
+<text x="285" y="187" font-weight="700">core-cli (@nabu/core)</text>
+</g>
+</svg>
+<figcaption>Stages in execution order (the registry's stage numbers are labels, not order). Dashed lines are questions put to <code>core-cli</code>: accept, grade, gloss, fold-units, check-tagged-text, letters, spell, realise-token, paradigm, reading-spells, spelling-others.</figcaption>
+</figure>
+
+<div class="cols">
+<div>
+<h3>What each stage checks</h3>
+<ul>
+<li><b>Parse:</b> Pydantic validation with a line for every path (diagnostics read <code>file:line: severity lint: message</code>), vocalization, names, CLDR RBNF number drills through PyICU, duplicates, NFC and invisibles, the lexicon.</li>
+<li><b>Forms → TaggedText:</b> tokens aligned to <code>text</code>. A pinned reading beats the analyzer's guess (PyCantonese, hazm), and a missing one is an error. The script is audited against CLDR exemplars plus <code>exemplarsExtra</code>. Vowel marks are applied, then core's TaggedText invariants run.</li>
+<li><b>Curriculum:</b> each sentence's <code>parts</code>; i+1 counted in path order; never-introduced and introduced-late parts; stories and scenarios; <code>reading.inconsistent</code>, an error where <code>consistentReadings</code> is on.</li>
+<li><b>Grading:</b> every accept set parsed by core, and each target form's own text graded against its own <code>reverse</code>, which must come out CORRECT.</li>
+<li><b>After the gate:</b> one reading pinned per lexeme spelling (ADR 0117), script tracks, <code>leftovers</code>, <code>form.unaccounted</code> (apc: all 5,470 tokens), paradigms, the audio gate.</li>
+</ul>
+</div>
+<div>
+<h3>The bundle</h3>
+<p>Canonical JSON (sorted keys, NFC, compact), each file named <code>&lt;role&gt;s/&lt;name&gt;.&lt;sha16&gt;.json</code> and listed in the manifest with its role, sha256, licence and size. The manifest's <code>id</code> is the sha256 of itself without the id. Each unit lists its <code>assets</code>, so it downloads offline with its media.</p>
+<p>A real one, <code>bundles/sk</code> (16 MB): 40 units (20 on the main track, 20 on its closed-first track), the lexicon, two profiles, two keyboards, the aliases, the audio index, pictures and every shipped clip, each listed with its licence. Lexicon entries now carry <code>merges</code>, <code>zero</code>, <code>closed</code> and <code>madeOf</code>; tokens carry <code>merged</code>, <code>silent</code> and <code>quote</code>; the manifest carries <code>tracks</code>.</p>
+<p>It never ships the profiles' <code>spell</code> statements, language rules, notation, lexical forms, unused lexemes, form clips, held-back or stale clips, any clip of a <code>bad</code> course, reference WAVs, or QA data.</p>
+<pre dir="ltr"><code># courses/sk/units/u01-ahoj.yaml
+tokens: [{surface: Ďakujem, lexemes: [
+  {lexeme: ďakovať, base: true},
+  {lexeme: pres}, {lexeme: 1sg}]}]
+reverse: (Ďakujem|Vďaka)
+# → bundle units/u01.*.json: the merged
+#   lexemes fold into the base's values
+{"kind":"lexical","surface":"Ďakujem","tileGroup":0,
+ "lexemes":[{"lexeme":"lexeme:ďakovať",
+   "merged":["lexeme:pres","lexeme:1sg"],
+   "feats":{"Mood":"Ind","Number":"Sing","Person":"1",
+            "Tense":"Pres","VerbForm":"Fin"}}]}
+"parts":["lexeme:ďakovať","lexeme:pres","lexeme:1sg"]</code></pre>
+</div>
+</div>
+
+<div class="how">
+<h4>How well it's built</h4>
+<p>This is mature engineering. There are <b>88 lints</b> in 20 families, each with a fixture proving it fires at <code>file:line</code>. Builds are byte-for-byte deterministic (tested by building every course twice). CI fails if a committed bundle is stale. All 12 courses compile with no errors; the expected warnings are pinned in <code>tests/test_courses.py</code>. The gaps:</p>
+<ul>
+<li><b>Lexicon notes still never ship.</b> 2,068 authored notes (es alone 739) are dropped by <code>_bundle_lexicon</code>, although the schema says "Notes shown with it".</li>
+<li><b>No course can produce a release.</b> Not one sentence is reviewed, and a release would also silently drop every number drill, against <code>release.py</code>'s own docstring.</li>
+<li><b>Hang and drift risks.</b> <code>core-cli</code> has no read timeout, so a hung Node process hangs the build. <code>build.py</code> is a 2,296-line monolith. Nothing checks that <code>make_lint_fixtures.py</code> still reproduces the committed fixtures.</li>
+<li><b>An optional tool fails noisily.</b> Locally, without PyICU, fa fails with one <code>audio.schema</code> error and 662 misleading <code>audio.stale</code> warnings, all caused by the missing number-drill items.</li>
+<li><b>Stale docs.</b> ADR 0028 still says 36 lints in nine families (88 in 20 today). ADR 0040 says no course uses Piper (four do). The <code>build.py</code>, <code>cli.py</code> and README headers still talk about Phase 0.</li>
+</ul>
+</div>
+<div class="health">
+<div class="hrow"><span class="chip g-A">A</span><b>Bundle format and determinism</b><p>Canonical, content-addressed, schema-validated, CI-diffed.</p></div>
+<div class="hrow"><span class="chip g-A">A−</span><b>Stages, lints, core-cli bridge, reading tools</b><p>Every lint fires in a fixture; one implementation; no read timeout; monolith.</p></div>
+<div class="hrow"><span class="chip g-B">B+</span><b>Forms, paradigms; review and corrections loops</b><p>apc rules stages 1–4 complete; loops in place and fingerprinted, but unused so far.</p></div>
+<div class="hrow"><span class="chip g-C">C+</span><b>Release builds</b><p>Tested on a synthetic copy; no course can produce one; drills dropped.</p></div>
+</div>
+</div>
+</section>
+
+<section class="ch" id="audio">
+<div class="wrap">
+<h2><span class="num">§7</span>Audio: how each course is voiced</h2>
+<p class="point">Every clip is synthesized ahead of time, committed as source in <code>courses/&lt;id&gt;/audio/</code>, and shipped only if it passed a round trip or a person passed it. There isn't a single human recording; the only real voices are the five recordings that es and bar clone. Ten courses have a voice. lzh and chg are read and written only.</p>
+
+<h3>The shared pipeline</h3>
+<ol class="flow">
+<li><b>Items</b>Every sentence, lexicon entry (its first spelling), script letter and story line. Clips of a form alone never ship.</li>
+<li><b>Assign</b>One voice per item, seeded by its id; the speaker's gender where grammar fixes it (ADR 0078). Checked clips keep their voice, and <code>assignment.yaml</code> pins others.</li>
+<li><b>Input</b>One of three: the text (or apc's vowel-marked text); a pinned reading turned into phonemes by a scheme plug-in (Tiberian, Attic, Lasina); or IPA for hosted voices. <code>spoken</code> overrides an item, <code>finalStop</code> ends word cards.</li>
+<li><b>Identity</b>sha256 of provider, version, voice, input, rate and settings. Per-item settings (carrier route, pace, <code>pauseTime</code>) make a change touch only its clips. Seeded; a rejected clip's next take reseeds.</li>
+<li><b>Synthesize</b>In batches of 16, resumable. eSpeak and Piper on CPU; OmniVoice, CosyVoice2 and VoxCPM2 locally or on a Kaggle T4.</li>
+<li><b>Encode</b>MP3 48 kb/s mono, bit-exact, labelled "Synthetic speech".</li>
+<li><b>Round trip</b>An unprompted recognizer (Whisper, or the profile's fine-tune) and CER over grapheme clusters: pass ≤ 0.15, review ≤ 0.5, else fail. Phoneme-input voices can't be round-tripped.</li>
+<li><b>Align</b>A wav2vec2 phone aligner over eSpeak phones gives word timings for karaoke and tap-a-word. eSpeak reports its own onsets.</li>
+<li><b>Listen</b>The audio check page (<code>#/&lt;course&gt;/&lt;orth&gt;/audio</code>); <code>nabu audio verdicts</code> marks each clip reviewed (ships) or rejected (held, next take).</li>
+<li><b>Gate</b>The compiler drops held and stale clips, notes clips that ship unheard (<code>audio.unchecked</code>), and ships nothing for a <code>bad</code> voice.</li>
+</ol>
+<p class="note"><b>In the app:</b> "slow" is the same clip at 0.75× with pitch kept, never a second synthesis (ADR 0062). Clip elements load with the card and are reused (<code>useClipElements</code>). A clip plays on <code>canplaythrough</code> or after 1.5 s, and a clip said on answering waits 300 ms for the feedback tone, whose AudioContext is then suspended (it made clips stutter over Bluetooth). An <b>iffy</b> voice plays only where the text is shown: no listening cards. Listening templates exist only where a clip exists, and "Can't listen now" or Preferences can turn them off. Without word timings there's no karaoke and no tap-a-word in the clip.</p>
+
+<div class="tbl"><table>
+<thead><tr><th>Course</th><th>Voice</th><th>Fed</th><th class="n">Clips</th><th class="n">Pass / review / fail / unchecked</th><th class="n">Heard by a person</th><th class="n">Held</th><th class="n">Shipped</th><th>Timings</th><th>Rating · licence</th></tr></thead>
+<tbody>
+<tr><td><b>apc</b></td><td>OmniVoice (Lahgtna fine-tune), 2 designed voices</td><td>vowel-marked text</td><td class="n">2,241</td><td class="n">793 / 1,070 / 376 / 2</td><td class="n">89 passed</td><td class="n">342</td><td class="n">1,899</td><td>all</td><td>good · CC-BY-NC-4.0</td></tr>
+<tr><td><b>es</b></td><td>OmniVoice cloning 2 Cuban radio recordings</td><td>text</td><td class="n">2,748</td><td class="n">2,207 / 430 / 111 / 0</td><td class="n">0</td><td class="n">111</td><td class="n">2,637</td><td>none</td><td>good · CC-BY-NC-4.0</td></tr>
+<tr><td><b>sk</b></td><td>Piper <code>sk_SK-lili-medium</code></td><td>text</td><td class="n">1,672</td><td class="n">395 / 483 / 361 / 433</td><td class="n">0</td><td class="n">361</td><td class="n">1,311</td><td>none</td><td>good (unheard) · CC-BY-4.0</td></tr>
+<tr><td><b>hbo</b></td><td>Piper Arabic <code>ar_JO-kareem</code></td><td>Tiberian reading → IPA</td><td class="n">1,473</td><td class="n">never checked</td><td class="n">0</td><td class="n">0</td><td class="n">1,473</td><td>all</td><td>iffy · MIT</td></tr>
+<tr><td><b>fa</b></td><td>Piper Mana-Persian, carrier sentence</td><td>text</td><td class="n">1,290</td><td class="n">751 / 412 / 127 / 0</td><td class="n">39 + 2 rejected</td><td class="n">104</td><td class="n">1,186</td><td>672 of 1,290</td><td>good · MIT</td></tr>
+<tr><td><b>bar</b></td><td>OmniVoice cloning 2 VinKo speakers</td><td>text, as German</td><td class="n">743</td><td class="n">never checked</td><td class="n">0</td><td class="n">0</td><td class="n">743</td><td>none</td><td>good (your call) · CC-BY-NC-SA-4.0</td></tr>
+<tr><td><b>yue</b></td><td>VoxCPM2, 2 designed anchors</td><td>characters</td><td class="n">724</td><td class="n">609 / 61 / 54 / 0</td><td class="n">0</td><td class="n">54</td><td class="n">670</td><td>all</td><td>good · Apache-2.0</td></tr>
+<tr><td><b>uz</b></td><td>Navoiy (CosyVoice2)</td><td>text</td><td class="n">628</td><td class="n">50 / 389 / 189 / 0</td><td class="n">29</td><td class="n">175</td><td class="n">453</td><td>all</td><td>good · Apache-2.0</td></tr>
+<tr><td><b>tok</b></td><td>eSpeak NG Esperanto, m and f</td><td>Lasina reading → phonemes</td><td class="n">611</td><td class="n">never checked</td><td class="n">0</td><td class="n">0</td><td class="n">611</td><td>all (synthesis)</td><td>iffy · CC0-1.0</td></tr>
+<tr><td><b>grc</b></td><td>Piper Greek <code>rapunzelina-low</code></td><td>Attic reading → IPA</td><td class="n">549</td><td class="n">never checked</td><td class="n">0</td><td class="n">—</td><td class="n">0</td><td>none</td><td>bad · CC-BY-NC-SA-4.0</td></tr>
+<tr><td><b>lzh, chg</b></td><td colspan="9">no audio, by design (read and written only)</td></tr>
+</tbody></table></div>
+<p class="note">12,679 clips in all. In every course, shipped = clips − held, so no stale clip ships. Human verdicts so far: 157 passed and 2 rejected, all by you, in fa, uz and apc.</p>
+
+<h3>Course by course</h3>
+<div class="health">
+<div class="hrow"><span class="chip g-B">apc</span><b>Lebanese Arabic: OmniVoice with the Lahgtna fine-tune</b><p>Two voices, <code>beirut-m</code> and <code>beirut-f</code>, designed (not cloned) from an instruct prompt at seed 7. They read «مَرْحَبا! أَنا سامي/مايا» as references. Fed the vowel-marked Arabic plus a final stop. The woman's voice adds 0.3 s per inner pause (<code>pauseTime</code>), because OmniVoice fixes a clip's length before speaking. Trimmed to speech (80 ms before, 150 ms after); CPU about 15 s a clip, a T4 about 11 s. Whisper hears it as <code>ar</code> and writes MSA spellings, so it over-fails dialect. All 2,241 clips are aligned, the closed-first track's 620 included, and every item has a clip. Open: the man's voice still cuts some lines with inner pauses (about 6 in 97), and the non-commercial weights mean a commercial deployment must replace the audio.</p></div>
+<div class="hrow"><span class="chip g-B">es</span><b>Cuban Spanish: OmniVoice cloning Radio La Voz de la Victoria</b><p><code>coral-m</code> clones an actor in the radio drama <i>Tras el rastro de Coral</i> (CC BY 4.0); <code>zapata-f</code> a woman in a Women's Day report (CC0). Both are from archive.org, and the bundle credits each recording. A third, <code>zapata-m</code>, is indexed but uncast. Fed text plus a final stop; the first 2,263 clips took about 7 h on a T4, and the closed-first track's landed 12-01. Whisper passes 80%, and 98 of the 111 fails are lone words. Open: never aligned (no karaoke or tap-in-clip), no listener yet, and the clips are non-commercial because of the weights.</p></div>
+<div class="hrow"><span class="chip g-C">sk</span><b>Slovak: Piper's lili, one woman for every line</b><p><code>sk_SK-lili-medium</code>, pinned, CC-BY-4.0 (CC0 Slovak data on a Hi-Fi TTS base). Fed text plus a final stop, seconds a clip on CPU. 361 of 1,672 fail the round trip (275 lone words) and are held. The 433 closed-first-track clips were made without the check, so they ship unheard by recognizer or person. No timings, no listener. Open: <code>nabu audio check --unchecked</code>, a listener, <code>align</code>. ADR 0155's fallback is OmniVoice cloning CC0 voices, which would make the clips non-commercial.</p></div>
+<div class="hrow"><span class="chip g-B">hbo</span><b>Biblical Hebrew: an Arabic voice reading Tiberian IPA</b><p>Never Hebrew text, and never a Modern Hebrew voice. Each word's pinned SBL reading from the Westminster Leningrad Codex becomes IPA in the <code>tiberian.piper</code> plug-in: Khan's vowels, shewas and stress, with your choice of Arabic-bent consonants (vav [w], alveolar r, ṭ ṣ as t̪ s̪). Piper <code>ar_JO-kareem</code> (MIT, not pinned to a commit) reads it in minutes on CPU, a man for every line. No recognizer exists for Tiberian. A one-off phone check gave a median phone error rate of 0.43 on long sentences. Rated iffy: no listening cards, and <code>facets</code> leave listening out. 141 lexemes have no clip because their spelling pins no reading.</p></div>
+<div class="hrow"><span class="chip g-B">fa</span><b>Persian: Piper Mana with a carrier sentence</b><p>One voice (<code>tehran</code>, Mana-Persian-Piper pinned, MIT; its base checkpoint's data rights are unstated). Short items (≤ 2 words) are said inside «حالا این کلمه را تکرار کن، …»: the ONNX graph is split at <code>/Ceil</code> to set durations from the carrier, and the item is cut out exactly. Longer sentences whose short parts collapse go through the carrier too (44 clips). <code>spoken</code> makes nine «نُه», not "na". Whisper fails good short words (98 of 127 fails are lexemes). 39 passed and 2 rejected by you ("very messy audio" on two closed-first lines). Open: only 672 of 1,290 clips are aligned (the closed-first track isn't), 16 lexemes have no clip, and و between numbers is read "va".</p></div>
+<div class="hrow"><span class="chip g-C">bar</span><b>South Tyrolean: OmniVoice cloning VinKo volunteers, as German</b><p><code>bozen-f</code> and <code>meran-m</code> clone two anonymous VinKo Corpus speakers (U0430 Bozen, U1810 Meran; CC BY-NC-SA 4.0) reading the corpus story's dialect lines. Fed Moser's spelling with the dark a written o, because the voice reads å as o. 482 clips were made on CPU (about 6 h) and the last 255 on a Kaggle T4 (44 min). Made with <code>--no-check</code>, because Whisper writes Standard German. All 743 ship unheard with listening cards on, on your "good" rating. No timings. Open: a native listener and <code>align</code>.</p></div>
+<div class="hrow"><span class="chip g-A">yue</span><b>Cantonese: VoxCPM2 clones of two designed anchors</b><p><code>anchor-f</code> and <code>anchor-m</code> were designed in VoxCPM2 in the Kaggle voice bench and chosen by you (Apache-2.0). The woman was re-read colloquially so her clones speak colloquially. They are the one recorded exception to "synthesize from pinned readings": fed characters, not Jyutping (ADR 0094). Word cards are said after «跟住我讀：» and cut out by forced alignment. Sentences are slowed toward 4.3 syllables/s with Rubber Band (the clones speak at 5.8–6.5). The round trip uses a Cantonese Whisper fine-tune and compares by Jyutping (a homophone free, a tone apart half): 84% pass, the best in the repo. Open: tones can only be confirmed by a listener and none has listened, so no clip is "confirmed" and no tone card can be planned.</p></div>
+<div class="hrow"><span class="chip g-C">uz</span><b>Uzbek: Navoiy (a CosyVoice2 fine-tune) in its own runtime</b><p><code>toshkent-f</code> from <code>aisha-org/navoiy-tts</code> (about 600 h of Uzbek, Apache-2.0, commercially usable), in <code>runtimes/cosyvoice</code> (Python 3.11, torch 2.3, about 6 GB RAM, run alone). Navoiy can't design voices, so it read a sample in the voice of CosyVoice's own reference prompt, which isn't kept in the repo. Fed Latin text; the Cyrillic orthography shares the clips. Whisper writes Turkish or Azerbaijani spellings, so only 8% pass; 29 were passed by you. Open: the whole closed-first track has no clips (452 items), there's no Kaggle path for Navoiy yet, and 389 review and 175 held clips need a listener.</p></div>
+<div class="hrow"><span class="chip g-C">tok</span><b>Toki Pona: eSpeak NG's Esperanto</b><p><code>lasina-m</code> (<code>eo</code>) and <code>lasina-f</code> (<code>eo+f2</code>) read each word's pinned <code>lasina</code> reading as eSpeak phoneme mnemonics with first-syllable stress. Instant, CC0, with timings from synthesis. sitelen pona shares the clips. No synthesizer or recognizer knows Toki Pona, so nothing is checked. Rated iffy: no listening cards. ADR 0091 notes a Tok Pisin voice being tried.</p></div>
+<div class="hrow"><span class="chip g-D">grc</span><b>Attic Greek: a Modern Greek voice, never shipped</b><p>Piper <code>el_GR-rapunzelina-low</code> (not pinned) reads the pinned <code>attic</code> reading with vowel lengths, as IPA (aspiration as a following h). Rated bad, so the compiler ships no clip. The 549 clips exist only for the audio check. CC-BY-NC-SA from its base voice's data. ADR 0087's way forward: a phoneme-input model, a Piper voice fine-tuned on restored Attic, or recordings.</p></div>
+<div class="hrow"><span class="chip" style="background:var(--line);color:var(--ink)">lzh</span><b>Classical Chinese: silent by design</b><p><code>facets: [recognize, produce, read-script]</code>. It is never spoken or heard, and no listening or speaking template is planned.</p></div>
+<div class="hrow"><span class="chip" style="background:var(--line);color:var(--ink)">chg</span><b>Chaghatay: silent by design</b><p>Read and written only (ADR 0128). Its script facets belong to the alphabet track.</p></div>
+</div>
+
+<div class="how">
+<h4>How well it's built</h4>
+<p>The machinery is A−. Its identity hashing, shared twins, takes, resumable batches, carriers, pacing, per-item settings, isolated runtimes and the Kaggle path are all careful. Trust in what ships is still low:</p>
+<ul>
+<li><b>Almost nothing has been heard.</b> 159 of 12,679 clips (1.3%) have been heard by a person.</li>
+<li><b>Unheard clips ship.</b> bar (743, with listening cards on) and sk's closed-first track (433) ship clips no recognizer or person has checked. hbo (1,473) and tok (611) ship unchecked under iffy.</li>
+<li><b>No word timings</b> in es, sk and bar, and only about half of fa.</li>
+<li><b>Missing clips.</b> uz's closed-first track has none.</li>
+<li><b>Unpinned models.</b> hbo's and grc's Piper voices aren't pinned to a commit.</li>
+<li><b>Non-commercial licences.</b> apc, es and bar clips are NC, and grc's NC-SA.</li>
+</ul>
+</div>
+</div>
+</section>
+<section class="ch" id="grading">
+<div class="wrap">
+<h2><span class="num">§8</span>Grading: one judge, on the device</h2>
+<p class="point">Every typed, tiled or chosen answer is decided offline by pure TypeScript in <code>@nabu/core</code>. The orthography profile is its data; the lexicon tells it whose word a typed word is. Python never re-implements it: the compiler calls the same code through <code>core-cli</code>, a JSON-lines subprocess.</p>
+
+<h3>One answer, traced through every stage</h3>
+<p>The real conformance vector <code>grade/labels/es-caza</code>: the card wants <span lang="es">Mi casa es grande</span>, the learner types <span lang="es">Mi caza es grande</span>.</p>
+<ol class="flow">
+<li><b>Settled text</b>Only text the IME has finished composing reaches the grader (ADR 0118). The view holds a press until <code>compositionend</code>.<span class="ex" lang="es">Mi caza es grande</span></li>
+<li><b>Normalize</b><code>compileNormalizer</code>: NFC, bidi controls stripped, the profile's steps, NFC again, repeated to a fixpoint (at most 4 passes).<span class="ex" lang="es">Mi caza es grande</span></li>
+<li><b>Units</b>Tokens split at spaces, or grapheme clusters where the profile removes whitespace (yue, lzh).<span class="ex" lang="es">Mi · caza · es · grande</span></li>
+<li><b>Accept lattice</b><code>parseAcceptSet</code> expands <code>(a|b)</code> and <code>[x]</code> (capped at 10,000 paths) into a prefix trie of normalized units.<span class="ex" lang="es">Mi · casa · es · grande</span></li>
+<li><b>Align</b>Dynamic programming over lattice node × answer position: edit distance against every accepted path at once.<span class="ex">casa → caza substituted</span></li>
+<li><b>Compare units</b>The cheapest explanation wins: exact, case, equivalence, required marks, marks, variants, homophone, keyboard slip, same sound.<span class="ex">s and z adjacent: a slip, 0.5 ≤ 0.8</span></li>
+<li><b>Classify</b>ADR 0148's order: policies, then slip, then sound, then whose form it is: which lexemes the typed word is made of.<span class="ex">z and s both say /s/ (fixed): orthographic; another lexeme: lexical</span></li>
+<li><b>Verdict</b>Labels, worst first; the verdict is a view of them.<span class="ex">WRONG_WORD · never sent to the judge</span></li>
+<li><b>Credit</b><code>creditOf</code> turns the alignment into per-part credit for the fold.<span class="ex">lexeme:casa missed for produce</span></li>
+</ol>
+
+<div class="cols">
+<div>
+<h3>What a comparison costs</h3>
+<p>The aligner scores each substitution by how it was explained (<code>COST</code>, <code>match/compare.ts:42</code>). The cheapest total path wins; ties go to the canonical wording, then the heavier weight, then the earlier line.</p>
+<div class="tbl"><table>
+<thead><tr><th>Explanation</th><th class="n">Cost</th></tr></thead>
+<tbody>
+<tr><td>Identical</td><td class="n">0</td></tr>
+<tr><td>A fold (case, marks, variant)</td><td class="n">0.001 each</td></tr>
+<tr><td>Keyboard slip</td><td class="n">0.3 + d/100</td></tr>
+<tr><td>Homophone character (yue)</td><td class="n">0.5</td></tr>
+<tr><td>Same sound, other letters</td><td class="n">0.6</td></tr>
+<tr><td>Anything else, insert, delete</td><td class="n">1</td></tr>
+</tbody></table></div>
+<p class="note">A slip is weighted optimal string alignment over the profile's <code>letters</code> (uz <span lang="uz">oʻ</span>, <span lang="uz">sh</span> are one letter each): an adjacent key or a transposition costs 0.5. It's accepted when the distance is at most letters × <code>maxRatio</code> (0.2) and the word has at least <code>minLength</code> (3) letters.</p>
+</div>
+<div>
+<h3>Labels and verdicts</h3>
+<p>A grade carries <code>labels</code>, worst first: <span class="tag bad">lexical</span> <span class="tag bad">grammatical</span> <span class="tag">regularised</span> <span class="tag">scope</span> <span class="tag warn">order</span> <span class="tag warn">phonemic</span> <span class="tag warn">orthographic</span> <span class="tag ok">slip</span>. Verdicts are views of them:</p>
+<ul>
+<li><b>CORRECT_WITH_TYPO</b>: a slip alone.</li>
+<li><b>CORRECT_MARKS / CORRECT_VARIANT</b>: a fold or a free correspondence the profile accepts with a note.</li>
+<li><b>PARTIAL</b>: only homophone characters.</li>
+<li><b>WRONG_WORD</b>: every miss is explained (a slip, the same sounds, its marks). Never judgeable.</li>
+<li><b>WRONG</b>: the rest. The only verdict the LLM judge may revisit.</li>
+</ul>
+<p class="note"><code>regularised</code> and <code>scope</code> are defined, with feedback messages, but <code>grade()</code> never produces them yet (<code>grade.ts:696</code>).</p>
+</div>
+</div>
+
+<h3>Four more vectors, verbatim</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Vector</th><th>Accept</th><th>Typed</th><th>Result</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td><code>grade/apc-latn/article-joined-l</code></td><td lang="apc-Latn">el shay</td><td lang="apc-Latn">lshay</td><td>CORRECT_VARIANT</td><td>The profile's <code>joins.article</code> (forms <span lang="apc-Latn">el, il, l</span>) reads one typed word as article + word (<code>minRest</code> 3)</td></tr>
+<tr><td><code>grade/labels/chg-Latn-required-mark</code></td><td lang="chg-Latn">Kiši öydä</td><td lang="chg-Latn">Kisi öydä</td><td>WRONG_WORD, phonemic</td><td><code>requiredLetters</code> makes š's caron a different sound (ADR 0134), never a slip</td></tr>
+<tr><td><code>grade/fa/sound-alike</code></td><td><span lang="fa" dir="rtl">صد</span></td><td><span lang="fa" dir="rtl">سد</span></td><td>WRONG_WORD, orthographic</td><td>Too short for a slip; <span lang="fa" dir="rtl">س ص ث</span> all say /s/ (fixed), so it's the right sound with the wrong letter</td></tr>
+<tr><td><code>grade/hbo/sound/defective</code></td><td><span lang="hbo" dir="rtl">קול</span></td><td><span lang="hbo" dir="rtl">קל</span></td><td>CORRECT_VARIANT</td><td>Sound is read from the pinned Tiberian reading <span lang="hbo-Latn">qôl</span>; the scheme states vav for ô as free</td></tr>
+<tr><td><code>grade/labels/es-nesa</code></td><td lang="es">La mesa es grande</td><td lang="es">La nesa es grande</td><td>CORRECT_WITH_TYPO</td><td>m and n adjacent; cost 0.305; no other word, no other sound statement</td></tr>
+</tbody></table></div>
+
+<div class="cols">
+<div>
+<h3>The sound statement</h3>
+<p>Each profile states what its orthography writes of the sound (ADR 0148): <code>correspondences</code> that are <b>fixed</b> (the norm picks one spelling; another is an orthographic miss), <b>free</b> (an accepted variant) or <b>rare</b> (read as the same sound, never offered). A letter nobody names says itself, so <code>[]</code> means nothing is lost. <code>project/sound.ts</code> runs the writing side; <code>project/reading.ts</code> relates a reading scheme (Tiberian, Schluessel, Jyutping, Pinyin, Attic) to spellings with a memoized search. The same statements generate spelling-choice options (ADR 0142) and each lexeme's <code>leftovers</code> in the bundle.</p>
+</div>
+<div>
+<h3>Lexical rules (every language now: §4)</h3>
+<p>The grader never realises anything. It reads what the compiler worked out from the rules (§4): every paradigm spelling of every lexeme (<code>paradigmWords</code> in <code>spellingsIn</code>) and which lexemes each spelling is made of. A typed word that is another form of the expected lexeme is <i>grammatical</i>, with the lexemes that differ named in feedback (<code>lexemeSwaps</code>). One that is another lexeme's is <i>lexical</i>. Only each cell's default spelling ships, so 287 wrong-form slips still pass as slips.</p>
+</div>
+</div>
+
+<div class="how">
+<h4>How well it's built</h4>
+<p>The order ADR 0148 asks for is built faithfully and pinned by 420 grade vectors, inside 3,871 conformance vectors across 44 files (the realise and spell vectors grew from 238 to about 2,500 with rules for every language). Both harnesses passed on 12-01: 3,873 Vitest tests and 3,874 pytest tests. Normalization is idempotent under fast-check and Hypothesis, and grading is invariant under NFC versus NFD.</p>
+<ul>
+<li><b>A real fault in credit, still open a week on.</b> <code>wordStatuses</code> (<code>learner/credit.ts:88–125</code>) matches canonical tokens to the closest path. A word the learner may leave out is debited when the answer is wrong. The probe, re-run on 12-01 after es merged its lexemes, still shows it: with accept set <span lang="es">[Yo] hablo español</span>, the answer <span lang="es">hablo frances</span> debits <code>lexeme:yo</code>. A capital in another accepted wording can debit a word too.</li>
+<li><b>"Both harnesses" is one implementation.</b> The Python harness sends the vectors to the same TypeScript <code>handleRequest</code> over a subprocess. It guards the JSON boundary, not the semantics. Only <code>form-key</code> and the scheme syllable and tone vectors have real Python twins.</li>
+<li><b>Thin course knowledge in the vectors.</b> Only 27 of 414 grade vectors pass <code>lexemes</code> and 50 pass <code>lexicon</code>. At runtime these are always present, so the realistic path rests on core unit tests over fixture courses.</li>
+<li><b>Unreviewed linguistics.</b> 150 REVIEW markers across 24 profiles and 8 schemes, plus 25 in apc's <code>language.yaml</code>. Every correspondence and contrast statement is a draft awaiting your sign-off.</li>
+<li><b>Hard to change safely.</b> <code>grade()</code> is one 333-line closure with mutable state (<code>grade.ts:455–788</code>). Dead knobs: <code>typo.unit</code> is never read and <code>typo.model: marks</code> is unused.</li>
+<li><b>Docs drift.</b> CLAUDE.md's Cuban Spanish notes still say a missing accent is CORRECT_MARKS, while the profile and vector <code>grade/es/accent-left-out</code> make it WRONG_WORD. ADRs 0066 and 0142 still say "not yet built". <code>conformance/README.md</code> now leaves 26 of the 44 vector files undocumented.</li>
+</ul>
+</div>
+<div class="health">
+<div class="hrow"><span class="chip g-A">A</span><b>normalize/</b><p>Fixpoint pipeline, idempotence in two harnesses, 142 vectors; en, grc-Latn and lzh unvectored.</p></div>
+<div class="hrow"><span class="chip g-A">A−</span><b>text/, accept/, core-cli</b><p>Small, lint-backed, property-tested; direction cross-checked with the engine; minimal protocol.</p></div>
+<div class="hrow"><span class="chip g-B">B+</span><b>match/ and project/</b><p>Faithful to ADR 0148, 620 vectors; another form now names the lexemes that differ; one large stateful closure; statements all REVIEW; greedy first path.</p></div>
+<div class="hrow"><span class="chip g-B">B</span><b>lexicon/ rules and conformance</b><p>Every language now; ≈2,500 realise and spell vectors; stage 5 unbuilt; one implementation behind two harnesses.</p></div>
+<div class="hrow"><span class="chip g-C">C+</span><b>credit from labels</b><p>The design is right; optional and case-differing words are over-debited.</p></div>
+</div>
+</div>
+</section>
+<section class="ch" id="lessons">
+<div class="wrap">
+<h2><span class="num">§9</span>Lessons: 32 card kinds and one planner</h2>
+<p class="point">Every session, whether a lesson, a review, mistakes or placement, is <code>plan()</code>'s and nobody else's (ADR 0125). <code>plan(course, state, request, {now, seed, today, pace, facetsOff, reading, speech})</code> is pure. It picks cards greedily so the session is useful and lands near 85% first-try success. Each card kind is a pure maker, <code>make(ctx, item) → Exercise | undefined</code>, where <code>undefined</code> means the kind doesn't apply to that item.</p>
+
+<div class="cols">
+<div>
+<h3>How a lesson is planned</h3>
+<ol>
+<li><b>Context.</b> <code>due</code> holds keys whose recall is below the pace band's target <i>and</i> that some card can credit (<code>askable</code>), never an FSRS due date. <code>needs</code> holds skills a met word still lacks. <code>focus</code> holds the words to be typed.</li>
+<li><b>Pool.</b> The node's own candidates, up to 6 earlier sentences picked by need (<code>reviewSentences</code>), 3 well-known sentences as calibration ballast, and clips of words that need hearing. Size is <code>min(14, max(10, 2 × sentences))</code>.</li>
+<li><b>i+1 filter.</b> Every part a card could be kept for must already have a card, or be one of this lesson's targets.</li>
+<li><b>Greedy picks.</b> Each pick maximizes gain + new coverage − 90·|mean p̂ − 0.85| − 2·|p − 0.85| − variety, after these gates: per-template caps and the review cap; recognized before produced; <code>mustPresent</code> (every new part is presented, ADR 0050); owed typing and listening slots, placed only while the session can still reach its target (ADR 0101); one built-word slot.</li>
+<li><b>Post-passes.</b> One pronunciation card and one tone card where possible, the easiest of the last three cards moved to the end, and review items marked.</li>
+</ol>
+<p class="note">Pace bands come from the last 60 first tries: <b>consolidate</b> (under 78%, or 30+ slipping words: retention 0.93, review share 0.35), <b>steady</b> (0.90, 0.25), <b>accelerate</b> (90%+: 0.85, 0.10). They never block a lesson.</p>
+</div>
+<div>
+<h3>The card kinds, by facet</h3>
+<div class="tbl"><table>
+<thead><tr><th>Facet</th><th class="n">Kinds</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><td>recognize</td><td class="n">10</td><td>select-image, match-pairs, choose-translation, translate-tap (both ways), gap-fill, whole-parts, story-choose/complete/arrange</td></tr>
+<tr><td>read-script</td><td class="n">9</td><td>char-read, reading-feature, reading-disambiguation, vocalize, vocalize-build, transcribe, letter-read, letter-pairs, word-read</td></tr>
+<tr><td>listen</td><td class="n">5</td><td>listen-select, minimal-pair, listen-tap, listen-type, tone-identify</td></tr>
+<tr><td>produce</td><td class="n">3</td><td>translate-type.l1-l2 (the only judged kind), complete-translation, parts-whole</td></tr>
+<tr><td>speak</td><td class="n">3</td><td>speak.tier-0 (self-rated), speak, listen-speak</td></tr>
+<tr><td>write-script</td><td class="n">2</td><td>spelling-choice (the only 2-option card), word-write</td></tr>
+</tbody></table></div>
+<p class="note">Distractors come only from the item's own unit or an earlier one, so adding a unit never changes earlier lessons. <code>pickRanked</code> scores them by shape (final punctuation, length, shared words) so none gives the answer away. Word-bank tiles come from <code>tilesOf</code>, lower-cased unless the word must be capitalized. A gap-fill asks one thing: which lexeme, which form, or, since 12-01, one place of a merged word (<code>GapFill.place</code>). It offers nothing the accept set would take (ADR 0132). A word-bank distractor is never a word some accepted answer writes (<code>acceptedWordsOf</code>, ADR 0085). A reading card keeps its sentence's readings but hides the asked word's until answered (<code>answerReadingHidden</code>). A course with tracks plans on the learner's track (<code>onTrack</code>, §5). Exclusions come only from <code>courseExclusions</code> (facets, voice quality, wordParts), speech support and the learner's breaks.</p>
+</div>
+</div>
+
+<h3>The player is a pure state machine</h3>
+<p><code>start(lesson, exercises) → [PlayerState, Effect[]]</code> and <code>step(state, PlayerEvent)</code>. The states run presenting → answering <code>{draft, composing, queued}</code> → checking → feedback → next or finished, with <code>interrupted</code> wrapping any of them for the quit dialog. Effects are data (<code>grade</code>, <code>emit</code>, <code>sound</code>), and the shell carries them out. A Check pressed while an IME composes is queued until <code>compositionend</code>. A missed card comes back at the end as <code>id#n</code>. <code>revise</code> applies a claim or a judge's accept to the running session (ADR 0113). <code>resume</code> rebuilds an interrupted session by folding its logged answers back through <code>step</code> itself; nothing is graded again.</p>
+
+<div class="how">
+<h4>How well it's built</h4>
+<p>The structure is excellent: one builder, pure makers, unit-bounded distractors, and tests that walk what <code>plan()</code> actually plans in every fixture course (<code>test/planned.ts</code>). The simulation's planner block, run at the 11-24 review (before the merge model and tracks): <b>25 of 25 simulated months passed</b>, with first-try success from 81.2% to 89.2% (mean 84.7%) against the 85% target. The weaknesses are in the tuning:</p>
+<ul>
+<li><b>The tuning is circular.</b> <code>CALIBRATION_WEIGHT</code>, <code>NEED_GAIN</code>, skill shares, pace bands and every template <code>prior</code> were tuned on <code>test/simulator.ts</code>. Its "truth" is the same logistic family as the model, and its answers are binary: no typos, labels, skips, hints or missed days. No real log has ever been through the calibration notebook.</li>
+<li><b>The model under-predicts.</b> Predicted p̂ averaged 83.2% against 84.7% observed, and fell below target in 20 of 25 runs.</li>
+<li><b>Review mode is barely exercised.</b> The simulated learner takes a lesson whenever one is open (58–60 of 60 sessions). Where reviews did run, uz-Latn came out 66.7% observed against 78.5% predicted.</li>
+<li><b>Hotspot.</b> <code>templates.ts</code> is 2,409 lines (120 KB) holding every maker, the distractor logic and the grading dispatch. <code>plan()</code> is about 350 lines with 8 interacting gates.</li>
+<li><b>Stale docs.</b> ADR 0036 still says calibration weight 14 (the code uses 90), review size up to 10 (the code allows 15), review from every studied sentence (the code deliberately doesn't) and five event types (there are 11). The planner header claims "at most two speaking turns", but no cross-template cap exists.</li>
+</ul>
+</div>
+<div class="health">
+<div class="hrow"><span class="chip g-A">A</span><b>Player, resume, revise</b><p>A clean pure machine; IME queue; resume refolds through step itself.</p></div>
+<div class="hrow"><span class="chip g-A">A−</span><b>Templates and candidates</b><p>32 kinds, one builder, wide tests; one 2,400-line file with duplicated helpers.</p></div>
+<div class="hrow"><span class="chip g-B">B</span><b>Planner</b><p>Deterministic, 25/25 simulations; heuristics tuned on a mirror-image simulator; review under-tested.</p></div>
+</div>
+</div>
+</section>
+
+<section class="ch" id="learner">
+<div class="wrap">
+<h2><span class="num">§10</span>The learner model: state is a fold over an event log</h2>
+<p class="point">Nothing derived is ever stored. <code>replay(events)</code> sorts one course's log, applies revisions, and folds it into a <code>LearnerState</code>. Every screen (the path, due counts, known words, the session-end delta, streaks) is recomputed from that state, on the device and on the server alike.</p>
+
+<figure>
+<svg viewBox="0 0 1000 200" role="img" aria-label="The event log is upgraded to schema 2, revisions are applied, events are sorted and folded into LearnerState, from which the planner and every view read.">
+<defs><marker id="lm-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<g fill="none" stroke="currentColor" stroke-width="1.4">
+<rect x="10" y="60" width="160" height="70" rx="10"/><rect x="210" y="60" width="160" height="70" rx="10"/><rect x="410" y="60" width="170" height="70" rx="10"/><rect x="620" y="40" width="170" height="110" rx="10" stroke-width="2.4"/><rect x="830" y="20" width="160" height="60" rx="10"/><rect x="830" y="110" width="160" height="60" rx="10"/>
+<path d="M172 95H208" marker-end="url(#lm-a)"/><path d="M372 95H408" marker-end="url(#lm-a)"/><path d="M582 95H618" marker-end="url(#lm-a)"/><path d="M792 75L828 55" marker-end="url(#lm-a)"/><path d="M792 115L828 135" marker-end="url(#lm-a)"/>
+</g>
+<g font-size="13" fill="currentColor" text-anchor="middle">
+<text x="90" y="90" font-weight="700">Event log</text><text x="90" y="108" opacity=".75">11 event types</text>
+<text x="290" y="90" font-weight="700">upgrade()</text><text x="290" y="108" opacity=".75">schema 1 → 2, once</text>
+<text x="495" y="90" font-weight="700">withRevisions</text><text x="495" y="108" opacity=".75">judge + learner claims</text>
+<text x="705" y="80" font-weight="700">applyEvents</text><text x="705" y="98" opacity=".75">FSRS · Elo · witness</text><text x="705" y="116" opacity=".75">mistakes · XP · seen</text>
+<text x="910" y="55" font-weight="700">plan()</text>
+<text x="910" y="137" font-weight="700">every view</text>
+</g>
+</svg>
+<figcaption>The fold changes a private draft in place (ADR 0119). It is order-independent and idempotent, and checked against the old copying fold kept as an oracle (<code>test/fold-before-r2.ts</code>).</figcaption>
+</figure>
+
+<div class="cols">
+<div>
+<h3>What a recorded answer looks like</h3>
+<pre dir="ltr"><code>{ "type": "answer_submitted", "schema": 2,
+  "course": "es", "orthography": "es-Latn/standard",
+  "clientTime": "2026-11-20T17:00:00Z",
+  "localDate": "2026-11-20", "tz": "America/Havana",
+  "exercise": { "template": "translate-type.l1-l2",
+    "item": "s.past.12", "parts": ["lexeme:hablar"] },
+  "input": { "method": "text",
+    "raw": "hablo con ella", "latencyMs": 5100 },
+  "outcome": { "kind": "CORRECT", "labels": [],
+    "parts": [{ "part": "lexeme:hablar",
+      "skill": "produce", "status": "right" }] },
+  "displayed": [{ "lexeme": "lexeme:hablar",
+    "feats": { "Person": "1", "Tense": "Pres", … } }] }</code></pre>
+<p class="note">From <code>schemas/examples/learner-event/valid/answer-displayed.json</code>. In a merging language <code>exercise.parts</code> now lists the merged lexemes too (<code>lexeme:pres</code>, <code>lexeme:1sg</code>). Every event carries a UUIDv7 id, device, course, orthography, bundle sha256, session, client time, local date and time zone. The other types are <code>track_chosen</code> (new: no session, no bundle), <code>session_started</code>, <code>exercise_presented</code>, <code>exercise_skipped</code>, <code>session_completed</code>, <code>outcome_revised</code>, <code>answer_reported</code>, <code>progress_reset</code>, <code>sentence_reported</code>, <code>goal_set</code> and <code>story_line_read</code>.</p>
+</div>
+<div>
+<h3>What the state holds</h3>
+<ul>
+<li><b>FSRS cards</b> (ts-fsrs 5.4.2, FSRS-6, retention 0.9, default weights). One card per key: <code>lexeme:salam|recognize</code>, or with the orthography for script skills: <code>lexeme:na|read-script|fa-Arab/standard</code>. Each key is rated at most once a session. Since ADR 0159 every key's part is a lexeme (or a rule or a letter): affixes and clitics have memories of their own, zeros are credited but never scheduled, and no feature value is learned.</li>
+<li><b>Ratings come from the answer, never the learner</b> (ADR 0096). Wrong gives Again; a typo, marks or a variant gives Hard; right gives Good, or Hard when slow (over 2× the template's median pace per unit of length), or Easy when fast and typed. Only tier-0 speaking is self-rated.</li>
+<li><b>Elo performance model.</b> logit p = θ + θ<sub>facet</sub> − difficulties + w·(R − ½), one SGD step per first try. It runs per learner only, with no shared difficulties.</li>
+<li><b>Witnesses</b> (<code>met</code>, <code>shown</code>, <code>missed</code>). A word is <i>known</i> when every skill asked of it was shown on a first try, on a later day than it was met or last missed (ADR 0100). A sentence missed as a whole leaves its words alone.</li>
+<li><b>Mistakes</b> (at most 50), XP, completed nodes, recent first tries, misses per correspondence (counted, never scheduled), and <code>seen</code> forms (ADR 0146).</li>
+</ul>
+</div>
+</div>
+
+<div class="how">
+<h4>How well it's built</h4>
+<p>The fold is the best-engineered part of Nabu. It is pure, order-independent and idempotent. It's checked against an oracle and golden files, and the server runs the same function. "Due means a review can clear it" is tested over every course and orthography (<code>due.test.ts</code>). The open risks:</p>
+<ul>
+<li><b>Unfitted parameters.</b> FSRS weights are the library defaults. Elo priors are guesses, and its maps grow without bound (about 2,300 keys a year in es).</li>
+<li><b>Two devices can double-rate a key.</b> The once-per-session guard keeps one session slot, so interleaving sessions from two devices can rate a key twice.</li>
+<li><b>XP is computed twice</b>, in the fold and in the game. A <code>game.json</code> that changes XP diverges from <code>state.xp</code>.</li>
+<li><b>Golden files cover fa only</b>, and they silently regenerate when deleted (<code>learner.test.ts:248</code>).</li>
+<li><b>The schema-1 rewrite (<code>upgrade</code>) is unproven on real data.</b> It was validated on 28 simulated logs and one old es log, never a real exported log. Old events are kept aside on the device in <code>events-before-lexical</code>.</li>
+<li><b>ADR 0149 (script first) is accepted but not built.</b> Script tracks never gate, and letters never come back in review.</li>
+</ul>
+</div>
+<div class="health">
+<div class="hrow"><span class="chip g-A">A</span><b>Events, fold, FSRS</b><p>Pure, idempotent, oracle-checked; FSRS weights unfitted.</p></div>
+<div class="hrow"><span class="chip g-A">A−</span><b>Due, known words, pace</b><p>"Due = askable" tested on every course; thresholds simulated only.</p></div>
+<div class="hrow"><span class="chip g-B">B+</span><b>upgrade() schema 1 → 2</b><p>The one reader of the old shape, oracle-tested; never run on a real log.</p></div>
+<div class="hrow"><span class="chip g-C">C+</span><b>Performance model</b><p>Reasonable Elo shape; guessed priors, per-learner only, under-predicts.</p></div>
+<div class="hrow"><span class="chip g-F">F</span><b>Script-first gating (ADR 0149)</b><p>Accepted 2026-11-20, not built.</p></div>
+</div>
+</div>
+</section>
+
+<section class="ch" id="more">
+<div class="wrap">
+<h2><span class="num">§11</span>Stories, placement, the game, offline</h2>
+<p class="point">Each is another pure projection over the same log and bundle.</p>
+<div class="cols">
+<div>
+<h3>Stories</h3>
+<p><code>storyScript</code> turns a bundle story into lines and questions. The reader nests one lesson-player session per question and logs <code>story_line_read</code> once per line. Questions are <code>story-choose</code> (comprehension, credits nothing), <code>story-complete</code> (options resolved by the compiler; asks lexeme 210 times and form 18 times in the bundles) and <code>story-arrange</code>. Tap-for-gloss uses the one matcher, <code>glossTokens</code>, which the compiler's lints call too.</p>
+<h3>Placement</h3>
+<p>The test is data and <code>runTest</code> is pure (ADR 0077). There is a block of up to 4 probes per unit, passing at 75%. The test gallops over blocks 0, 1, 3, 7, 15, …, bisects between the last pass and the first fail, then steps node by node. A finished or stopped placement marks its nodes done and seeds their parts with Easy cards (ADR 0111). es makes its production typed.</p>
+</div>
+<div>
+<h3>The game</h3>
+<p><code>replayGame(events, config, clock)</code> gives XP, days, streak (with freezes: one earned a week, two held), quests, achievements and the gate. An event counts only if it isn't from the future (5 minutes' slack), arrived within 72 hours, has a local date that matches its time zone, and comes from a learner within 3 time-zone changes a week. The gate (hearts or energy) is off unless <code>game.json</code> sets it. Leagues are opt-in on the server. Streak tests are fast-check properties over physically possible timelines: the date line, DST, 48 hours offline.</p>
+<h3>Offline</h3>
+<p><code>coreFiles</code>, <code>downloadPlan</code>, <code>offlineStatus</code> and <code>restrictMedia</code>. The last drops cards whose clip or picture the device lacks, so a template never depends on missing media.</p>
+</div>
+</div>
+<div class="how">
+<h4>How well it's built</h4>
+<p>The game is solid (A−: rules as pure functions, anti-gaming caps, 18 properties), and so are stories and placement (B+). Placement's items are uncalibrated and have never met a real user. Tone scoring on the device is built and switched off (ADR 0093). <code>tone-identify</code> is planned in no shipped course, because it needs a person-confirmed one-syllable clip and yue has none. Scored <code>speak</code> needs a speech server, which no deployment has, so every course runs tier-0 self-rated speaking.</p>
+</div>
+</div>
+</section>
+<section class="ch" id="device">
+<div class="wrap">
+<h2><span class="num">§12</span>The device: a local-first PWA that does the real work</h2>
+<p class="point">Most of Nabu runs in <code>apps/web</code> (Vite 8, React 19), on <code>@nabu/ui</code> (react-aria-components) and <code>@nabu/i18n</code>. The device loads bundles, plans, plays and grades sessions, stamps every event, and keeps the log in IndexedDB. Core never reads a clock or does I/O, so this layer supplies all of it: time, seeds, storage, network, audio, the DOM, keyboards and fonts.</p>
+
+<div class="cols">
+<div>
+<h3>From a tap to the server</h3>
+<ol>
+<li><b>Plan.</b> <code>plan()</code> runs with the learner's local date, pace band, breaks, reading tradition and speech tiers. The plan is kept on the device (<code>open-session</code>, 12 h), so a reload resumes it through core <code>resume</code> instead of re-planning.</li>
+<li><b>Play.</b> <code>usePlayer</code> holds core <code>PlayerState</code> and carries out its effects. A <code>grade</code> effect runs <code>gradeExercise</code> synchronously; the grader was warmed at idle so the first Check never waits. 32 templates are drawn by 22 view components. Views dispatch events and never grade.</li>
+<li><b>Tapping a word</b> opens a dialog (ADR 0157, <code>GlossDialog</code>) with its reading, its entries, and each entry's forms from core <code>lexemeForms</code>: the paradigm's cells with the tapped word's own cell marked, then the forms the course writes outside them. A merged word lists its lexemes as a sum (<span lang="es">tengo</span> = <span lang="es">tener</span> + ∅ present + -o I), and a formed word what it is made of (ADR 0163: <span lang="fa" dir="rtl">دانشجو</span> = <span lang="fa" dir="rtl">دانش</span> + <span lang="fa" dir="rtl">جستن</span>). You accepted it with a note that it's "very busy".</li>
+<li><b>Keys.</b> One capturing listener, <code>usePlayerKeys</code>, ignores keys while composing, in a text field or in a dialog. Digits go through <code>parseDigits</code>, so <span lang="fa">۱</span>, <span lang="ar">١</span> and <span lang="hi">१</span> all work.</li>
+<li><b>Stamp.</b> <code>session.ts</code> adds a UUIDv7 id (monotonic, so key order is creation order), client time, local date, time zone, device, session, bundle, latency and the planner's prediction. Core's <code>learnerEventOf</code> builds the schema-2 event and assigns credit once.</li>
+<li><b>Record.</b> One IndexedDB transaction puts the event into <code>events</code> and its id into <code>outbox</code>, deduplicated by id. State is folded forward; game state is recomputed only after game events (ADR 0112).</li>
+<li><b>Sync</b> (only with <code>VITE_NABU_API</code> or <code>?api=</code>), debounced 1 s, on <code>online</code> and visibility, and every 60 s while events are pending. Offline, Background Sync (Chromium only) runs the same <code>uploadOutbox</code> from the service worker.</li>
+</ol>
+<p class="note">Hash routes: <code>#/</code>, <code>#/preferences</code>, <code>#/review</code>, <code>#/&lt;course&gt;/&lt;orth&gt;</code> and its sessions, story, roleplay, words, sentences, reports and offline pages, the grammar-words page (§5), plus debug pages (cards, one card by link, the audio check, the Data browser, the rules explorer). Sessions are keyed by route and visit (<code>routeVisit</code>), so Keep practising after a review mounts a fresh session. A running session holds Back and asks first (ADR 0108). Debug routes are hidden only by not being linked.</p>
+</div>
+<div>
+<h3>How <code>&lt;T&gt;</code> renders language data</h3>
+<p><code>&lt;T&gt;</code> is the only renderer of TaggedText, and a type-aware lint makes that so. Everything comes from data:</p>
+<ul>
+<li><b>Direction.</b> <code>dir</code> comes from the script subtag, or CLDR 49's likely subtags when there's none, then <code>script-metadata.json</code>. Every <code>&lt;T&gt;</code> carries an explicit <code>dir</code>, so each is a bidi isolate.</li>
+<li><b>Italics.</b> Only Latin, Cyrillic, Greek and Armenian may be italic; anything else gets <code>data-upright</code>.</li>
+<li><b>Fonts.</b> The stack comes from the profile, then the script (Noto families, self-hosted, no system fallback for language data). Han faces load lazily with the first Han text. A target-language scale applies (lzh 1.25).</li>
+<li><b>Ruby.</b> Split at segment bases; <code>&lt;rt lang dir&gt;</code> takes its own tag, so Latin readings over Arabic read left to right. Readings fade by facet (ADR 0131), minimal ruby keeps only what the script leaves open, and Arabic-script readings are lifted to one height per line by measuring ink on a canvas (<code>ruby-lift.ts</code>).</li>
+<li><b>Quoted words</b> (ADR 0161). Where English text quotes the language taught (a form's name citing Persian), the compiler marks the run as a token's <code>quote</code>, and <code>&lt;T&gt;</code> isolates it in that orthography's face and direction. fa's Latin transcription ruby (ADR 0160) is tagged <code>fa-Latn</code>, never <code>fa-Arab</code>.</li>
+<li><b>Writing mode.</b> It's set by containers, never by <code>&lt;T&gt;</code>, and only where the profile allows it: yue-Hant-HK and lzh-Hant declare <code>vertical-rl</code> for the prompt, the reading and the word bank.</li>
+</ul>
+</div>
+</div>
+
+<h4>The same rules, rendered here</h4>
+<div class="dirdemo">
+<div class="panel"><span class="note">fa-Arab · rtl from the script</span><span class="sample" lang="fa" dir="rtl">من دانشجو هستم.</span></div>
+<div class="panel"><span class="note">tok-Latn · ltr</span><span class="sample" lang="tok">mi moku.</span></div>
+<div class="panel"><span class="note">yue-Hant-HK · vertical-rl where the profile allows</span><span class="vert" lang="yue-Hant-HK">早晨！你好嗎？</span></div>
+</div>
+
+<div class="cols">
+<div>
+<h3>IME safety</h3>
+<p>The answer field keeps the value exactly as typed: no normalization, no autocorrect. Enter submits only when nothing is composing (<code>isComposing</code>, keyCode 229). A Check pressed mid-composition is queued by core until <code>compositionend</code> (ADR 0118). Other submit buttons go through <code>useSettledSubmit</code>, built on a pure <code>stepHeld</code>. A property test checks it never submits mid-composition, and an e2e test drives Chromium's own composition through CDP on a Cantonese card.</p>
+<h3>Offline</h3>
+<p>The service worker precaches only the shell and the UI catalogs. Bundle files are content-addressed, so they're cache-first and answer <code>Range</code> requests from the stored blob. Downloads are per unit, each file checked against its sha256, with the manifest written last. Code shared with the worker is type-checked against the WebWorker lib, with no DOM.</p>
+</div>
+<div>
+<h3>Native shells</h3>
+<p><code>apps/mobile</code> wraps the build in Capacitor 8, with every bundle inside (127 MB). CI builds a debuggable Android preview APK on every push to main and publishes it to the <code>android-preview</code> release. On Android, each text field asks the keyboard app for its languages through <code>EditorInfo#hintLocales</code>, best first (ADR 0143), so Gboard switches to the language being typed. iOS is Capacitor's generated project and has never been built.</p>
+</div>
+</div>
+
+<div class="how">
+<h4>How well it's built</h4>
+<p>The local-first loop, <code>&lt;T&gt;</code>, IME safety and the lint wall are A-grade. There are four custom ESLint rules, each with a fixture proving it fires (the fixture test passed 5 of 5 today), and strict logical-only CSS, with zero <code>eslint-disable</code>, <code>stylelint-disable</code>, <code>@ts-ignore</code> or <code>as any</code> in the web app, UI kit and i18n. Tests: 62 web test files (45 of them e2e specs, run as keyboard and as touch against a production build and a real API) and 44 UI test files (17 visual specs). The gaps:</p>
+<ul>
+<li><b>The visual matrix still covers 4 of 12 courses.</b> Stories and screenshots load only the Phase-0 targets (fa, yue, uz, apc). There's no pixel baseline for pointed Hebrew, polytonic Greek, Nastaliq with lifted ruby, sitelen pona or lzh's vertical serif. <code>ruby-lift.ts</code> (299 lines of canvas measurement) is tested only through its two pure functions.</li>
+<li><b>grc has no lesson e2e.</b> 11 of 12 courses are played through by keyboard and touch.</li>
+<li><b>Monoliths.</b> <code>Views.tsx</code> is 2,439 lines and <code>App.tsx</code> is 1,814 (router, Home, course page, session and boot in one module).</li>
+<li><b>Robustness.</b> <code>http.ts</code> sets no fetch timeout, so a stalled connection can hold a sync pass. The axe gate counts only serious and critical findings.</li>
+<li><b>Mobile.</b> iOS has never been compiled. Android push has never been delivered, and its one JUnit test doesn't run in CI.</li>
+<li><b>Docs drift.</b> CLAUDE.md says direction uses <code>Intl.Locale#maximize</code>, but the code deliberately uses CLDR's table and keeps the engine only as a test cross-check.</li>
+</ul>
+</div>
+<div class="health">
+<div class="hrow"><span class="chip g-A">A</span><b>Local-first loop, &lt;T&gt;, IME, lint</b><p>Idempotent, rejection-tolerant, schema-guarded; everything from data; property and CDP tests.</p></div>
+<div class="hrow"><span class="chip g-A">A−</span><b>Service worker, e2e</b><p>Minimal, sha256-checked; 414 runs across 11 of 12 courses; grc missing.</p></div>
+<div class="hrow"><span class="chip g-B">B+</span><b>Shell, player views, data and review UIs</b><p>Careful Back and resume semantics; 1.8k and 2.4k-line monoliths.</p></div>
+<div class="hrow"><span class="chip g-B">B</span><b>Visual matrix, Android</b><p>Pixel-exact with font and ink checks, but 4 of 12 orthographies; push untried.</p></div>
+<div class="hrow"><span class="chip g-D">D</span><b>iOS</b><p>Generated project only; never compiled, never run.</p></div>
+</div>
+</div>
+</section>
+
+<section class="ch" id="i18n">
+<div class="wrap">
+<h2><span class="num">§13</span>Interface languages and scripts: rigorous plumbing, English only</h2>
+<p class="point">The chrome speaks MF2 through <code>messageformat</code> 4 with bidi isolation, negotiated along CLDR's parent chain. Script facts (direction, italics, fonts, likely subtags, macrolanguages, keyboard languages, confusables) are generated from pinned CLDR 49 and Unicode 16 data. Yet only English ships.</p>
+<div class="cols">
+<div>
+<ul>
+<li><b>Catalogs.</b> <code>en</code> has 1,027 messages, each with a translator description. The pseudo-locales en-XA and ar-XB stretch and mirror the chrome in tests and Storybook.</li>
+<li><b>Drafts.</b> ar, fa, uz, uz-Cyrl and zh-Hant-HK each have 560 of 1,027 messages (55%), with 3 stale. All are <code>llm:</code> drafts and unreviewed, seen only with <code>?ui=&lt;locale&gt;&amp;drafts=1</code>. A catalog ships only when reviewed, complete and clean under <code>pnpm check:catalogs</code> (ADR 0070). Each translated message carries the fingerprint of the English it translates.</li>
+<li><b>Names are course data.</b> Course and orthography names, blurbs and reading-scheme names live in <code>course.yaml</code> and the schemes, never in catalogs (ADR 0109).</li>
+<li><b>Generated data.</b> 184 scripts, 1,788 likely subtags, 253 macrolanguages, 6,355 UTS #39 confusables (usernames are checked by skeleton and rendered in <code>&lt;bdi&gt;</code>). <code>parseDigits</code> reads any numbering system.</li>
+</ul>
+</div>
+<div>
+<div class="how" style="margin-top:0">
+<h4>How well it's built</h4>
+<p>The infrastructure gets an A−: the gate, fingerprints, CLDR pinning, pseudo-locales and bidi isolation are all in place. Delivery gets a D. Phase 12's acceptance ("Persian chrome with Solar Hijri dates for a Cantonese learner") is unmet:</p>
+<ul>
+<li>No catalog has been reviewed.</li>
+<li>There's no in-app language picker; only <code>?ui=</code> or the browser decides.</li>
+<li>Native-app strings and iOS <code>Info.plist</code> are English-only.</li>
+<li>The visual matrix runs no real locale beyond <code>en</code>.</li>
+</ul>
+<p>For a project whose rule is "multilingual from the ground up", the interface is the one place still monolingual.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="ch" id="server">
+<div class="wrap">
+<h2><span class="num">§14</span>The server: optional, and nowhere deployed</h2>
+<p class="point">Nabu is local-first: the device plans, grades and keeps the log. <code>apps/api</code> (Hono 4, Drizzle over Postgres or PGlite, TypeScript source run by Node) backs up and syncs that log, replays it with the very same core functions as a second opinion, and adds what one device can't do alone: leagues, reminders, the LLM gateway, speech tiers 1–2, reviewer queues, export and deletion. The Pages demo and the Android preview APK are built without a server, so all of this runs only in CI and for a self-hoster.</p>
+
+<figure>
+<svg viewBox="0 0 1000 330" role="img" aria-label="Sync: the device pulls by cursor, uploads its outbox, the server validates each event, appends idempotently and returns receipts; the judge path issues outcome_revised events; a daily check compares the server's replay with the device's.">
+<defs><marker id="sv-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<g fill="none" stroke="currentColor" stroke-width="1.4">
+<rect x="10" y="20" width="270" height="290" rx="14" stroke-dasharray="5 4" opacity=".5"/>
+<rect x="720" y="20" width="270" height="290" rx="14" stroke-dasharray="5 4" opacity=".5"/>
+<rect x="30" y="60" width="230" height="56" rx="10"/><rect x="30" y="150" width="230" height="56" rx="10"/><rect x="30" y="240" width="230" height="56" rx="10"/>
+<rect x="740" y="60" width="230" height="56" rx="10"/><rect x="740" y="150" width="230" height="56" rx="10"/><rect x="740" y="240" width="230" height="56" rx="10"/>
+<path d="M262 78 H738" marker-end="url(#sv-a)"/>
+<path d="M738 100 H262" marker-end="url(#sv-a)"/>
+<path d="M262 170 H738" marker-end="url(#sv-a)"/>
+<path d="M738 192 H262" marker-end="url(#sv-a)"/>
+<path d="M262 268 H738" marker-end="url(#sv-a)"/>
+<path d="M855 118 V148" marker-end="url(#sv-a)"/>
+<path d="M855 208 V238" marker-end="url(#sv-a)"/>
+</g>
+<g font-size="13" fill="currentColor" text-anchor="middle">
+<text x="145" y="44" font-weight="700" font-size="14">Device</text>
+<text x="855" y="44" font-weight="700" font-size="14">Instance (optional)</text>
+<text x="145" y="84" font-weight="700">IndexedDB log + outbox</text><text x="145" y="102" opacity=".75">held · cursor · judge-queue</text>
+<text x="145" y="174" font-weight="700">Player (judgeMayAccept)</text><text x="145" y="192" opacity=".75">WRONG, judged template</text>
+<text x="145" y="264" font-weight="700">check-worker</text><text x="145" y="282" opacity=".75">once a local day</text>
+<text x="855" y="84" font-weight="700">POST/GET /v1/events</text><text x="855" y="102" opacity=".75">Ajv per event · ON CONFLICT DO NOTHING</text>
+<text x="855" y="174" font-weight="700">AI gateway</text><text x="855" y="192" opacity=".75">gates.json is [ ]: judge off</text>
+<text x="855" y="264" font-weight="700">replay() · replayGame()</text><text x="855" y="282" opacity=".75">the same @nabu/core</text>
+<text x="500" y="70">outbox, ≤200 a batch, oldest first</text>
+<text x="500" y="118">accepted · received · rejected[index] · caughtUp</text>
+<text x="500" y="162">POST /v1/ai/judge {answer}</text>
+<text x="500" y="210">outcome_revised (confidence ≥ 0.9)</text>
+<text x="500" y="260">GET /v1/state, /v1/game: compare (1e-9)</text>
+</g>
+</svg>
+<figcaption>Sync, the judge path and the daily projection check. One bad event never holds back a batch (ADR 0108); only the server can issue a revision; the device compares the server's replay of the events it holds with its own.</figcaption>
+</figure>
+
+<div class="cols">
+<div>
+<h3>Sync, exactly</h3>
+<ol>
+<li><b>Pull first.</b> <code>GET /v1/events?since=</code> returns pages of up to 500 events, each with <code>received</code>, the server's receipt time. The device appends them as synced.</li>
+<li><b>Upload.</b> The outbox goes up oldest first, 200 a batch, as <code>POST /v1/events {events, since}</code>, limited to 120 a minute per user.</li>
+<li><b>Validate per element.</b> Each event is checked with Ajv 2020 (strict) against <code>learner-event.schema.json</code>. A bad one becomes <code>{index, id, code, errors}</code>, with errors from its own type's definition. The rejection is logged without event values. Forged <code>outcome_revised</code> events are dropped.</li>
+<li><b>Append idempotently.</b> Rows are inserted with <code>onConflictDoNothing</code> on the event id and stamped <code>server_time</code>. <code>received</code> covers duplicates too, so a retrying device learns the original time.</li>
+<li><b>Set aside.</b> Rejected events leave the outbox but stay in the log (meta <code>held</code>). They're sent again when the learner asks, on sign-in, or on a new build's first run.</li>
+<li><b>Sign-up re-queues the whole log</b> (ADR 0123). A 401 signs out and remembers who.</li>
+</ol>
+</div>
+<div>
+<h3>The judge, reminders, review</h3>
+<ul>
+<li><b>Judge.</b> The server checks the answer is this user's, is <code>judgeable</code>, and reads the accept set from its own bundles, never from the request. A gate must be open for <code>{provider, model, promptHash}</code>. The gateway then applies the kill switch, a cache, budgets (100 a feature per user per day, 5,000 per instance), <code>asData</code> fencing, schema-forced output, Ajv validation with one retry, and provenance. Ollama, OpenAI-compatible and Anthropic providers are built.</li>
+<li><b>Reminders.</b> A 5-minute tick runs a pure <code>decide</code> (practised today, chosen minute or 80th-percentile start time, back-off after 3 ignored, stop after 7). It claims the day in <code>push_log</code>, then sends Web Push (its own RFC 8291/8292 code, pinned to the RFC's bytes), FCM or APNs.</li>
+<li><b>Review.</b> Admin-granted reviewer roles work at <code>#/review</code>. Every route checks the course, and sign-offs are pinned to sha256. The output files feed <code>nabu review apply</code>, <code>reports promote</code> and <code>corrections apply</code>.</li>
+<li><b>Report intake</b> (no server): Firestore with create-only rules, then a scheduled Action, then GitHub issues with learner text in code spans.</li>
+</ul>
+</div>
+</div>
+
+<details><summary>All 50 routes</summary><div>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Route</th><th>Purpose</th><th>Auth</th></tr></thead>
+<tbody>
+<tr><td><code>GET /healthz</code>, <code>GET /v0/ui-locale</code></td><td>liveness; negotiated UI locale</td><td>none</td></tr>
+<tr><td><code>POST /v1/auth/sign-up</code>, <code>sign-in</code>, <code>sign-out</code>; <code>GET /v1/auth/me</code></td><td>scrypt passwords; opaque 32-byte tokens stored as SHA-256, 180 days; age gate</td><td>none / bearer</td></tr>
+<tr><td><code>GET /v1/export</code>, <code>DELETE /v1/account</code></td><td>the whole account; deletion asks for the password again</td><td>bearer (+ password)</td></tr>
+<tr><td><code>POST /v1/events</code>, <code>GET /v1/events</code></td><td>batch upload; page by cursor with receipt times</td><td>bearer, 120/min</td></tr>
+<tr><td><code>GET /v1/state</code>, <code>GET /v1/game</code></td><td>core <code>replay</code> and <code>replayGame</code> of the server's log</td><td>bearer</td></tr>
+<tr><td><code>GET|PUT /v1/profile</code>, <code>GET|PUT /v1/league</code></td><td>username (UTS #39 skeleton unique), UI locale; cohort view, opt-out</td><td>bearer</td></tr>
+<tr><td><code>/v1/push/key|subscribe|unsubscribe|native|native/register|native/unregister|reminder</code></td><td>Web Push, FCM/APNs tokens, reminder time</td><td>bearer</td></tr>
+<tr><td><code>GET /v1/ai/status</code>; <code>POST /v1/ai/judge|explain|explain/rate|roleplay</code></td><td>the gateway's features</td><td>bearer</td></tr>
+<tr><td><code>GET /v1/speech/status</code>, <code>POST /v1/speech/score</code></td><td>tiers from the profile's <code>speech</code>; PCM ≤ 30 s proxied, never stored</td><td>bearer, 200/day</td></tr>
+<tr><td><code>/v1/review/me|reports|corrections|signoffs|accepts</code></td><td>reviewer queues and sign-offs</td><td>bearer + reviewer for course</td></tr>
+<tr><td><code>/admin/v1/reports|corrections|reviewers|signoffs</code> (+ <code>.jsonl</code>)</td><td>queues, grants, exports for the CLIs</td><td>admin token</td></tr>
+</tbody></table></div>
+<p class="note">9 append-only migrations, 22 tables. Every API test file runs on PGlite and again on a fresh Postgres database per file in CI.</p>
+</div></details>
+
+<div class="how">
+<h4>How well it's built</h4>
+<p>The sync contract is the strongest piece of the server. It accepts partial batches, logs rejections, is idempotent, returns <code>caughtUp</code> and re-queues on sign-up, and it is tested on both databases and end to end. <code>apps/api/test/sync.test.ts</code> passed 14 of 14 at the last review. <code>privacy.ts</code> and <code>deploy/</code> are untouched since 11-24, and every finding below is still open. The AI plumbing (validation, provenance, budgets, cache, kill switch) is careful. What's missing is use:</p>
+<ul>
+<li><b>No deployed instance exists.</b> Every server feature is exercised only in CI.</li>
+<li><b>The judge is off everywhere.</b> <code>evals/gates.json</code> is <code>[]</code>, no real-model run has ever opened a gate, and golden sets (191 items) cover only apc, fa, uz and yue. Explain and roleplay have no gate: any configured model would switch them on unevaluated.</li>
+<li><b>Native push</b> is tested against fake HTTP only. There's no Firebase-configured build and no iOS build, and compose can't pass FCM or APNs credentials.</li>
+<li><b>Report intake was never configured.</b> The Reports workflow skipped on all 70 recent runs, and no <code>report</code>-labelled issue exists.</li>
+<li><b>The compose file silently drops settings.</b> It passes 12 <code>NABU_*</code> variables, but not <code>NABU_GAME</code>, the rate-limit settings, AI budgets, gates, VAPID key, FCM or APNs, although the README and <code>.env.example</code> tell operators to set them. A custom <code>game.json</code> would diverge between the web app and the API.</li>
+<li><b>Export gap.</b> <code>push_log</code> is deleted with the account but missing from <code>GET /v1/export</code> (I checked <code>privacy.ts</code>). That breaks CLAUDE.md's rule that every table naming a learner is in both.</li>
+<li><b>Hardening.</b> There's no request-body size limit, and sign-up parses JSON before its rate limit. There's no CSP header. Sessions are never rotated or swept. One uncaught Web Push error aborts a reminder pass after the day is claimed. Reminders' streak ignores receipt times, a small departure from "the same projection everywhere".</li>
+<li><b>Scale.</b> <code>/v1/state</code>, <code>/v1/game</code> and every reminder tick replay whole logs. ADR 0112 measured 3–16 s for a year of es.</li>
+</ul>
+</div>
+<div class="health">
+<div class="hrow"><span class="chip g-A">A</span><b>Event ingest, sync, migrations, codegen</b><p>Partial acceptance, idempotency, receipts; PGlite and Postgres in CI; schemas the one source.</p></div>
+<div class="hrow"><span class="chip g-A">A−</span><b>Projections check, review workspace</b><p>Same core on both sides, daily worker; scoped per route; one admin token.</p></div>
+<div class="hrow"><span class="chip g-B">B+</span><b>Accounts, privacy, Web Push, game server</b><p>Sound crypto and limits; push_log not exported; RFC-pinned push never reached a real service.</p></div>
+<div class="hrow"><span class="chip g-B">B−</span><b>AI gateway, speech proxy, deploy</b><p>Excellent plumbing, never gated on; speech image never built in CI; compose drops 10+ options; no CSP.</p></div>
+<div class="hrow"><span class="chip g-C">C</span><b>Native push, report intake</b><p>Fake-HTTP tests only; intake never configured, open create with no item check.</p></div>
+</div>
+</div>
+</section>
+<section class="ch" id="ci">
+<div class="wrap">
+<h2><span class="num">§15</span>Build, tests and CI: a wide wall, red for two days</h2>
+<p class="point">One turbo pipeline runs every package, the Python pipeline included. CI has five jobs plus the Pages and Reports workflows. There are 297 test files and 3,871 conformance vectors, and nothing in the code carries a TODO, FIXME, XXX or HACK.</p>
+
+<div class="alert"><b>Main has been red since 2026-11-29.</b> The last green CI run was <code>486540b6</code> (11-29, 20:17 UTC). Of the last 50 CI runs on main, 4 passed, 21 failed and 24 were cancelled by a newer push. The latest completed run (<code>9fc92ed0</code>, 12-01 13:23) failed two jobs:
+<ul>
+<li><b>Visual:</b> 32 of 925 screenshots. They cover the rules explorer's unspelled state, glossed stories in fa, uz and apc, "all stories render", and one dark story reader.</li>
+<li><b>Lint:</b> one ruff E501 at <code>pipeline/tests/test_courses.py:508</code>.</li>
+</ul>
+Commit <code>dde19ddf</code> redraws 36 baselines and fixes the ruff line. Its run was cancelled by later pushes, and the run for main's head was still in progress when this page was written. The 36 apc-Arab baselines that failed on 11-24 were redrawn on 11-25. The pattern repeats: content and UI commits change what the matrix renders, and baselines can only be redrawn in the pinned container, so the matrix goes red after they land.</div>
+
+<div class="cols">
+<div>
+<h3>What CI runs</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Job</th><th>Steps</th></tr></thead>
+<tbody>
+<tr><td><b>checks</b></td><td>license check → catalog check → <code>uv sync</code> → codegen up to date → lint (ESLint with nabu rules, stylelint logical-only, ruff) → typecheck (tsc, pyright) → unit tests (Vitest, pytest with <code>NABU_REQUIRE_TOOLS=1</code>) → 12 courses compile → bundles up to date</td></tr>
+<tr><td><b>visual</b></td><td>Playwright 1.63 container: visual matrix → grading p95 &lt; 5 ms at 4× CPU throttle → e2e by keyboard and touch, IME, axe, sync against the API</td></tr>
+<tr><td><b>api-postgres</b></td><td>every API test file on its own fresh Postgres 17 database</td></tr>
+<tr><td><b>deploy</b></td><td><code>docker compose up</code>, then <code>smoke.sh</code> over HTTPS: sign up, upload, sync, export, delete</td></tr>
+<tr><td><b>android</b></td><td>web build → <code>cap sync</code> → <code>assemblePreview</code> → APK to the <code>android-preview</code> release (failed twice this week)</td></tr>
+<tr><td>Pages</td><td>Storybook, the local-only demo, the landing page, the audio-check copy (green throughout)</td></tr>
+<tr><td>Reports</td><td>every 30 min: Firestore → GitHub issues (always skipped: not configured)</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h3>The test inventory</h3>
+<div class="tbl"><table>
+<thead><tr><th>Suite</th><th class="n">Size</th></tr></thead>
+<tbody>
+<tr><td>Conformance vectors (44 files)</td><td class="n">3,871</td></tr>
+<tr><td>… run 12-01, TS / Python</td><td class="n">3,873 / 3,874 pass</td></tr>
+<tr><td>… of which realise and spell (31 files)</td><td class="n">≈ 2,500</td></tr>
+<tr><td>Test files: pipeline · core · web · ui</td><td class="n">93 · 64 · 62 · 44</td></tr>
+<tr><td>Test files: api · i18n · core-cli · lint · schema · references</td><td class="n">13 · 11 · 5 · 3 · 1 · 1</td></tr>
+<tr><td>e2e specs (of web's 62) · visual specs (of ui's 44)</td><td class="n">45 · 17</td></tr>
+<tr><td>Compiler lints, each with a fixture</td><td class="n">88</td></tr>
+<tr><td>Merge-order tests</td><td class="n">bar, es, fa, grc, hbo, sk, uz</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="how">
+<h4>How well it's built</h4>
+<p>The gates are broad and real: generated code, stale bundles, logical CSS, licences, catalogs, determinism, both databases and the self-hosted stack all block. Still open from last week:</p>
+<ul>
+<li>The matrix and stories cover only fa, yue, uz and apc.</li>
+<li>grc has no lesson e2e.</li>
+<li>Golden files regenerate themselves when deleted (<code>learner.test.ts:248</code>).</li>
+<li>Nothing checks the lint fixtures against their generator.</li>
+<li>The licence check is blind to Python and media.</li>
+<li>With 333 commits a week landing straight on main and CI taking about 30 minutes, most runs are cancelled before they finish. In practice CI judges batches, not commits.</li>
+</ul>
+</div>
+</div>
+</section>
+<section class="ch" id="courses">
+<div class="wrap">
+<h2><span class="num">§16</span>The twelve courses: 9,436 sentences, none reviewed</h2>
+<p class="point">The courses hold 9,436 sentences, 246 stories, 114 roleplay scenarios and 4,454 lexemes in 331 unit files, 153 MB of bundles. That's half as many sentences again as a week ago, mostly from seven closed-first tracks and apc's units 21–30. Every item is an LLM draft. The only "reviewed" items are fa's and yue's generated number drills. A release build (ADR 0073) would keep nothing.</p>
+
+<div class="tbl"><table class="stack">
+<thead><tr><th>Course</th><th>Orthographies</th><th class="n">Units (main + track)</th><th class="n">Sentences</th><th class="n">Lexemes</th><th>Audio</th><th>Checked against</th><th>Draft quality</th></tr></thead>
+<tbody>
+<tr><td><b>apc</b> Lebanese Arabic</td><td>Arab (vocalized), Arabizi (Latn)</td><td class="n">30 + 21</td><td class="n">1,474</td><td class="n">511</td><td>good · 342 held · 89 heard</td><td>Kline 2022</td><td><span class="chip g-B">B</span></td></tr>
+<tr><td><b>es</b> Cuban Spanish</td><td>Latn (strict marks)</td><td class="n">30 + 21</td><td class="n">1,481</td><td class="n">762</td><td>good · 80% pass · no timings</td><td>none ("from memory")</td><td><span class="chip g-B">B−</span></td></tr>
+<tr><td><b>chg</b> Chaghatay</td><td>Arab, Nastaliq (Schluessel ruby)</td><td class="n">20 + 19</td><td class="n">1,082</td><td class="n">514</td><td>none, by design</td><td>Schluessel 2018 (facts only)</td><td><span class="chip g-C">C+</span></td></tr>
+<tr><td><b>hbo</b> Biblical Hebrew</td><td>Hebr, pointed (Tiberian ruby)</td><td class="n">20 + 19</td><td class="n">1,063</td><td class="n">372</td><td>iffy · never checked</td><td>WLC, morphhb, Khan, Joüon–Muraoka, Holladay</td><td><span class="chip g-B">B−</span></td></tr>
+<tr><td><b>sk</b> Slovak</td><td>Latn (strict marks)</td><td class="n">20 + 20</td><td class="n">965</td><td class="n">512</td><td>good · 361 held · 0 heard</td><td>Mistrík, Krížom-krážom, Naughton</td><td><span class="chip g-C">C+</span></td></tr>
+<tr><td><b>fa</b> Persian</td><td>Arab, vocalized; Latin transcription ruby</td><td class="n">11 + 19</td><td class="n">812</td><td class="n">381</td><td>good · 104 held · 41 heard</td><td>Yousef (closed-first track)</td><td><span class="chip g-C">C+</span></td></tr>
+<tr><td><b>uz</b> Uzbek</td><td>Latn, Cyrl</td><td class="n">10 + 19</td><td class="n">681</td><td class="n">295</td><td>good · track unvoiced · 8% pass</td><td>Hancock-Parmer, Sjoberg (track)</td><td><span class="chip g-C">C</span></td></tr>
+<tr><td><b>lzh</b> Classical Chinese</td><td>Hant (Pinyin, Jyutping, Baxter ruby)</td><td class="n">10</td><td class="n">379</td><td class="n">227</td><td>none, by design</td><td>Baxter &amp; Sagart, Kroll, Pulleyblank</td><td><span class="chip g-B">B</span></td></tr>
+<tr><td><b>grc</b> Attic Greek</td><td>Grek polytonic (Attic ruby)</td><td class="n">11</td><td class="n">376</td><td class="n">202</td><td>bad · none ship</td><td>CGCG, CGL (lengths "from memory")</td><td><span class="chip g-C">C</span></td></tr>
+<tr><td><b>tok</b> Toki Pona</td><td>Latn, sitelen pona (Qaap, UCSUR)</td><td class="n">10</td><td class="n">375</td><td class="n">126</td><td>iffy · never checked</td><td>pu, ku</td><td><span class="chip g-C">C+</span></td></tr>
+<tr><td><b>bar</b> South Tyrolean</td><td>Latn (Moser), free variants</td><td class="n">10</td><td class="n">374</td><td class="n">290</td><td>good · never checked</td><td>Moser 2015; forms he omits are Claude's</td><td><span class="chip g-D">C−</span></td></tr>
+<tr><td><b>yue</b> Cantonese</td><td>Hant-HK, Jyutping (generated)</td><td class="n">11</td><td class="n">374</td><td class="n">262</td><td>good · 84% pass · 0 heard</td><td>Matthews &amp; Yip 2011</td><td><span class="chip g-B">B−</span></td></tr>
+</tbody></table></div>
+<p class="note">Main units include alphabet and drill units. Grades rank the drafts against each other; for release, every course is an F. sk (ADR 0155) and bar (ADR 0156) are now accepted. Modern Standard Arabic (<code>arb</code>) has a lexicon and rules but no course.</p>
+
+<div class="how">
+<h4>What blocks a first release</h4>
+<p>At minimum, a reviewer signs off a lesson's worth of first-unit sentences in one course. The backlog grew by half this week: about 150 new closed-first units, drafted in five days. Open doubt files: <code>courses/accept-doubts.md</code>, <code>choice-doubts.md</code>, and <code>courses/REVIEW.md</code>'s numbered checklist per course. The yaml files carry 2,116 REVIEW markers, most of them the new allomorph conditions.</p>
+</div>
+</div>
+</section>
+<section class="ch" id="record">
+<div class="wrap">
+<h2><span class="num">§17</span>The decision record: 148 ADRs, ten phases built</h2>
+<p class="point">Nabu is built from a written plan: <code>docs/gameplan.md</code> (§1's twelve decisions, Phases 0–10), <code>docs/next-steps.md</code> (Phases 11–16), 148 ADRs, the errata, and a note per language in <code>docs/rules/</code>. 147 ADRs are Accepted; 0164 (gloss labels and UniMorph) is Proposed. This week you accepted 0154–0163: merging lexemes (0158) and learning them (0159), the gloss dialog, the Persian transcription, quoted words, tracks, word formation, Slovak and South Tyrolean. Accepted but not built: 0144 (read first, then write), 0147's prompt tags, 0149 (script first), 0150 (pattern display) and 0151 (fonts build step). Partly built: 0158/0159 (feedback on a broken merge, competitor cards, planner re-tune) and rules stage 5.</p>
+
+<div class="cols">
+<div>
+<h3>Principles that recur</h3>
+<ol>
+<li><b>State is a projection of an append-only log:</b> learner state, game state, report outcomes, known words, resets, judge accepts and the session end.</li>
+<li><b>Pure core, imperative shell:</b> the planner, grader, placement, game rules and realiser are functions of (bundle, events, clock, seed).</li>
+<li><b>Data, not code; never a list in code:</b> profiles, schemes, speech setup, script tracks, names, correspondences, morphology.</li>
+<li><b>One implementation, shared:</b> Python asks core through <code>core-cli</code>; where a twin must exist, pinned vectors hold both to one answer.</li>
+<li><b>Drafts until a person signs:</b> <code>llm:</code> provenance, REVIEW markers, Proposed ADRs, catalogs and releases gated on review.</li>
+<li><b>Determinism:</b> byte-identical bundles, seeded voices, pinned readings and toolchains.</li>
+<li><b>Humane engagement:</b> no gate by default, a backlog never blocks a lesson, reminders capped and backed off.</li>
+<li><b>Privacy by construction:</b> reports carry no ids, recordings are never kept, export and delete cover every learner table.</li>
+<li><b>The language's own categories:</b> one UD tag per lexeme, Leipzig glosses, derive what can be derived and learn the rest.</li>
+<li><b>A choice asks one thing</b>, and distractors never give the answer away.</li>
+</ol>
+</div>
+<div>
+<h3>Phases 11–16</h3>
+
+<div class="tbl"><table class="stack"><thead><tr><th>Phase</th><th>Deliverables</th><th>State (verified where possible)</th></tr></thead><tbody><tr><td>11 Correct grading; an instance anyone can run</td><td>Erratum 46 (meaningful endings); compose deployment; migrations/backups; export, delete, age gate; rate limits; API on Postgres in CI; license check; Renovate</td><td>Done, but: Renovate config exists and does nothing until the owner installs the app; license check omits the speech image's Python packages</td></tr><tr><td>12 The interface in the learners' languages</td><td>Catalogs for fa, ar, zh-Hant-HK, uz, uz-Cyrl; catalog check in CI; native digits, calendars, week starts, name order; native apps' strings; visual matrix per locale</td><td>Catalogs drafted (5, all <code>llm:</code> drafts in DRAFTS), CI check done (ADR 0070). Only <code>en</code> ships (<code>CATALOGS = { en }</code>). Locale-calendar formatting and native app strings not verified as built; acceptance (Persian chrome + Solar Hijri for a Cantonese learner) not met</td></tr><tr><td>13 Reviewers and growing courses</td><td>Review workspace; sign-off; release builds; 8–10 unit courses; one stretch course (tg or ja)</td><td>Workspace, sign-off and release builds done (ADR 0072–0074). Every course has ≥10 units. Instead of tg/ja, eight new courses (lzh, es, hbo, tok, grc, chg, sk, bar). Units "done" depends on reviewers: no sentence is reviewed</td></tr><tr><td>14 Learning quality &amp; accessibility</td><td>Per-learner FSRS fit; experiments; opt-in observability; dyslexia font, captions, screen-reader pass; storage estimates and prefetch</td><td>Not started: no FSRS fitting, bucketing, OpenTelemetry, dyslexia font, captions or <code>navigator.storage</code> code found. (Pacing and known words from the review were built instead, ADR 0100–0105)</td></tr><tr><td>15 Deeper speech and input</td><td>On-screen keyboards; per-sound feedback and GOP; on-device recognizer; more tone systems; yue stroke order if HK data exists</td><td>Not started; blocked on native tone recordings</td></tr><tr><td>16 Social</td><td>Follows, friend quests, shared streaks</td><td>Not started</td></tr></tbody></table></div>
+<h3>The 2026-11-12 review</h3>
+<p>Six parallel reviewers produced <b>97 findings</b> and <b>55 decisions</b>. The page's own record marks every finding done and every decision answered; you departed from the recommendation on D12 (a weekly practice-days goal) and D36. About 70 findings could be checked against today's tree, and all 70 have a visible successor. Residue remains from three code findings: a script table in <code>roleplay.ts</code> (C2), one <code>== "jyutping"</code> in <code>build.py</code> (C3), and <code>PACED_SCRIPTS</code> in <code>providers.py</code> (C9). Its follow-ups not yet verified: the 4-second course open at 4× CPU with a year of history, and a real Android phone for P16/D39.</p>
+</div>
+</div>
+
+<h3>Phases 0–10: planned and built</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Phase</th><th>Planned deliverables (short)</th><th>Acceptance criteria</th><th>State now</th><th>Main deviations (errata / ADRs)</th></tr></thead><tbody><tr><td>0 Skeleton &amp; i18n harness</td><td>Monorepo, schemas + codegen, CI, <code>@nabu/i18n</code> with generated CLDR script metadata, <code>&lt;T&gt;</code>, Storybook toolbar, custom lints</td><td>Demo card in UI {en, en-XA, ar-XB} × 4 targets × {horizontal, vertical-rl}; physical CSS fails CI</td><td>Built</td><td>TS pinned to 6.0 (ADR 0013); stylelint-use-logical not enough, own rules (ADR 0021); our own likely subtags (ADR 0017); <code>:lang()</code> font stacks impossible (ADR 0019)</td></tr><tr><td>1 Text core</td><td>TaggedText, profile loader, normalization, accept-set lattice + matcher, typo models (keyboard, marks, IME homophone), core-cli, 9 profiles</td><td>≥300 conformance vectors in both harnesses; property tests; grading p95 &lt; 5 ms throttled</td><td>Built. 1,249 vectors now; last recorded perf worst p95 3.2 ms (fa)</td><td>CLDR Keyboard 3.0 layouts not compiled: interim hand-encoded layouts (ADR 0025, still interim); equivalences with policies (ADR 0024)</td></tr><tr><td>2 Compiler &amp; fixture courses</td><td>Course schema, compiler stages 1–7 + 9, analyzers, lints, RBNF drills, LibreLingo importer, one unit each of fa, yue, uz, apc</td><td>Deterministic bundles; every lint has a firing fixture; i+1 violations as file:line</td><td>Built; courses grew to 10 units (ADR 0050), then 12 courses</td><td>RBNF absent for uz/tg (erratum 18); yue exemplars need <code>exemplarsExtra</code> (ADR 0032); <code>script-convert</code> (tg↔fa, uz, apc convert nodes) never runs</td></tr><tr><td>3 Lesson player</td><td>State machine; 10 templates; feedback UI; special-character bar and CLDR touch keyboards; IME-safe inputs; ruby/harakat toggles; RTL/vertical word banks</td><td>Playwright lesson per course by keyboard and touch; IME test; visual matrix; axe clean</td><td>Built. 33 template ids exist now</td><td>On-screen keyboards deferred (ADR 0034; Phase 15); Check held, not ignored, while composing (ADR 0118)</td></tr><tr><td>4 Learner model, store, planner, path</td><td>Device event store, server store + sync, optional accounts, FSRS facets, Elo, XP, credit, planner, path, review/mistakes, placement v0, shadow logging, calibration notebook</td><td>Deterministic golden replays; ±5 pp of target in 30-day sims; idempotent uploads; offline queue survives reload; offline-then-sign-up gives identical server projections</td><td>Built</td><td>ts-fsrs 5.4 (erratum 31); own auth adapter, not Better Auth (erratum 32); projections identical within 1e-9 across engines (erratum 39); placement became adaptive (ADR 0077)</td></tr><tr><td>5 Audio &amp; listening</td><td>TTS adapter with 2 providers (one local), synthesis from pinned readings + slow variants, forced alignment, round-trip QA, human recordings, listen-tap/type/select, minimal-pair, "can't listen now"</td><td>Polyphone 銀行/行路 right and round-trip verified; SPDX on every clip; karaoke within 80 ms</td><td>Built; voices per course (Piper, OmniVoice, CosyVoice2, VoxCPM2, eSpeak NG)</td><td>Slow = player at 0.75× (ADR 0062); MMS/Kokoro not license-clean (erratum 35); the polyphone round trip failed under eSpeak (erratum 36), now VoxCPM2</td></tr><tr><td>6 Stories</td><td>Story schema and renderer, vertical reading, one glossary matcher (exact + folded passes), a story per course</td><td>Zero lint errors; vertical yue passes visual; vocalized apc glosses against unvocalized keys</td><td>Built (ADR 0043)</td><td>Stories credit recognition (erratum 40)</td></tr><tr><td>7 Gamification</td><td>Rules engine, XP/streaks, quests, leagues with idempotent rollover, gate (off), Web Push, UTS #39 usernames</td><td>Date-line/DST/48 h property tests; idempotent rollover; notifications localized in every UI locale</td><td>Built (ADR 0044)</td><td>Web Push is own RFC 8291/8292 code (MPL lib avoided); only <code>en</code> ships, so "every UI locale" is one locale</td></tr><tr><td>8 AI</td><td>Gateway, judge + review queue + accept-set promotion, Explain My Answer, roleplay, authoring CLI, eval harness</td><td>Judge false-accept ≤ 2% per language or off; bidi-correct explanations; provenance on every output</td><td>Built (ADR 0045)</td><td>No model has been run against the evals: <code>evals/gates.json</code> is <code>[]</code>, so the judge is off everywhere</td></tr><tr><td>9 Speech</td><td>Speech service tiers 1–3, scored speak/listen-speak, tone-identify + yue tone production, privacy</td><td>Per-tone accuracy on native + deliberately wrong recordings; test that no audio is stored</td><td>Built, partly switched off</td><td>Tier 3 tone scoring OFF (ADR 0093); no native recordings exist (erratum 53, <code>evals/tones</code> has only <code>synthetic-espeak</code>); tone cards need person-confirmed clips (none in yue)</td></tr><tr><td>10 Offline &amp; mobile</td><td>Per-unit downloads, background sync, Capacitor wrapper with push on iOS and Android</td><td>Airplane-mode sessions give right streak dates after sync; client/server projections match</td><td>Built (ADR 0047, 0048)</td><td>Cache API not OPFS (erratum 56); Background Sync Chromium-only (erratum 59); native apps ship every course inside (erratum 60); Android preview APK built in CI; iOS never built; phone push never delivered</td></tr></tbody></table></div>
+
+<details><summary>The full ADR index (148 ADRs, with each one's status line)</summary><div>
+<div class="tbl"><table class="stack"><thead><tr><th>ADR</th><th>Status</th></tr></thead><tbody>
+<tr><td>0013. Pin TypeScript to 6.0.x</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0014. Workspace packages ship TypeScript source; Node runs it directly</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0015. Schema bundling, branded and readonly TS types, Pydantic aliases</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0016. OrthographyProfile v0 shape, profile files, corrections to §6.3</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0017. CLDR data: pinned cldr-json, checked-in tables, our own likely subtags</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0018. Catalog format, negotiation and pseudo-locales</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0019. Self-hosted OFL webfonts; no system fallback for language data</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0020. Storybook + Playwright in a pinned container; structural checks</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0021. <code>packages/lint</code>: rule semantics and strict logical CSS</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0022. Generated CSS module declarations</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0023. The deterministic grading engine</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0024. Profile data: equivalences, tables, numbering systems</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0025. Interim, hand-encoded keyboard layouts</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0026. Conformance harnesses and the performance budget</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0027. Course source format</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0028. Compiler lints and diagnostics</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0029. Bundle format and determinism</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0030. Analyzers, ICU and tool availability</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0031. LibreLingo importer</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0032. Exemplar gaps and the Simplified-only table</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0033. Fixture courses: scope and modelling conventions</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0034. The lesson player</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0035. Course bundles in the client</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0036. Learner model and session planner</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0037. The local-first app: on-device log, path and practice</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0038. Server event store, sync and optional accounts</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0039. Placement v0 and the calibration notebook</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0040. The audio pipeline: pinned-reading synthesis, committed clips, QA gating</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0041. Listening in the app: templates, karaoke, &quot;Can&#x27;t listen now&quot;</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0042. Hosted TTS providers: ElevenLabs and Cartesia</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0043. Stories: source, compiler, runtime glossary, reader</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0044. Gamification, profiles, leagues and reminders</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0045. AI services: gateway, judge, explanations, roleplay, reviews</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0046. Speech: tones on the device, words and phones on a speech service</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0047. Offline courses and background sync</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0048. Android and iOS apps: a Capacitor shell with the courses inside</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0049. Starting a course over is an event</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0050. Ten-unit fixture courses, and every new word presented in its lesson</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0051. Learners correct sentences; reviewers apply the corrections</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0052. A learner&#x27;s claim about their answer counts for them at once</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0053. A course&#x27;s vocalization gives its words their vowel marks</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0054. Learners write in the pronunciation their script leaves out</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0055. Reports reach reviewers as GitHub issues, through a Firestore intake</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0056. Prompts say who speaks and who is spoken to, where English cannot</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0057. Learners correct words too, from any word exercise</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0058. A Lebanese voice: Lahgtna on OmniVoice, run locally</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0059. An Uzbek voice: Navoiy on CosyVoice2, in its own environment</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0060. Audio check: a person listens to every clip</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0061. Lemmas on word cards, morphs on taps</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0062. Slow speech: the player slows the clip down</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0063. Voices read a lone word as a sentence</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0064. Every card says its clip once answered</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0065. Persian speaks with Mana-Persian-Piper; short items inside a carrier sentence</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0066. Endings that carry meaning are not typos</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0067. A learner&#x27;s data on the server, and abuse limits</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0068. Self-hosting with Docker Compose</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0069. An optional age gate at sign-up</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0070. UI catalogs: provenance, fingerprints and the catalog check</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0071. Classical Chinese: a written course, and reading layers shown on request</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0072. Signing off content: in the app, applied to the source</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0073. Release builds: only what a reviewer signed off</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0074. The review workspace: reviewer accounts, in the app</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0075. Courses exercise every person their language marks</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0076. Cuban Spanish for heritage speakers, and accent marks that make another word</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0077. An adaptive placement test</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0078. A course&#x27;s voices read its items at random, except where grammar says who speaks</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0079. The reference library: a private Drive folder behind a relay</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0080. apc grows to twenty units, checked against a reference grammar</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0081. Affixes that carry meaning, on the words a course inflects</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0082. Biblical Hebrew: Tiberian-pointed text, pinned Tiberian readings, and a voice that is never Modern Hebrew</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0083. Light and dark themes, matching the browser by default</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0084. Biblical Hebrew checked against Khan, Joüon–Muraoka and Holladay; contrast sets limited by form</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0085. Accept sets take every answer the prompt leaves open</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0086. Toki Pona in sitelen Lasina and sitelen pona: a private-use script subtag, UCSUR text, typed Latin graded as logographs</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0087. Attic Greek: polytonic text, marks noted not failed, and a reconstructed Attic voice</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0088. Script tracks: alphabet lessons on a row of their own, beside the path</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0089. Biblical Hebrew&#x27;s voice: Piper&#x27;s Arabic voice, given an Arabic-bent Tiberian reading</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0090. The reference library: a work folder and the library, and books found by name</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0091. A course&#x27;s voice is good, iffy or bad: how far learners may rely on its clips</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0092. Cantonese checked against Matthews and Yip</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0093. Tones are not scored on the device</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0094. Cantonese voices: VoxCPM2 cloning two designed anchors</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0095. Pronunciation cards ask about a word in its sentence; an orthography that spells the vowels counts</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0096. Pace in the rating map: slow is relative to length, and sure recall can be Easy</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0097. Review inside a lesson: a small share, picked by need, marked as review</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0098. Vowel marks are chosen; Han readings are chosen and typed</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0099. A self-rating is no verdict, and a struggling lesson gets more review</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0100. Known words: each skill shown on a later day</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0101. Sessions aim at the skills words lack</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0103. Reminders come after the usual window, or at a time the learner chooses</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0105. The learning pace: Continue, three bands, and a target per learner</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0107. XP for practice, quests the learner can do, and a Home that starts with the courses</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0108. Uploads take what is valid, sessions survive a reload, and a stopped placement places</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0109. Course names and reading schemes are data, not app code</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0110. A bundle defines each credit once</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0111. Placement seeds the words of the units placed out of</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0112. No whole-log work per answer: recording folds, pulls bring only what is new, the check runs daily in a worker</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0113. The end of a session shows what was learned, and a claim counts at once in its session</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0115. A report says where it goes, and the device says what came of it</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0116. Speech setup is course data: each profile says how its orthography is heard</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0117. One pinned reading per word, pinned by the compiler on KC forms</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0118. The player on a phone: vertical text, and Check while a keyboard composes</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0119. The fold changes its draft in place, the Han fonts come with their text, the worker keeps what the learner uses</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0120. Where to go next: Home continues, and the course page opens at Continue</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0121. Feedback shows what was wrong, and what a wrong word means</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0122. The gate spares placement and claims and says when it opens; leagues say how the week ended and can be declined; AI help says it is a model&#x27;s and stays</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0123. A server&#x27;s sign-out is said, a password cannot be reset, and a new account takes the whole log</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0124. Script tracks read letters and marks from the profile, and name their romanized orthography</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0125. One lesson builder: lessons are what plan() plans, and tests check the planner</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0126. Cantonese in Jyutping: a second orthography, written from the characters</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0127. Classical Chinese checked against Baxter &amp; Sagart, Kroll and Pulleyblank</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0128. Chaghatay: the Arabic script with Schluessel&#x27;s transliteration, read and written</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0129. Chaghatay in Arabic only, Schluessel&#x27;s transliteration as ruby over the word; Nastaliq</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0130. Word-bank tiles in lower case, but for words that must be capitalized</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0131. Readings on new words only, faded by the reading skill</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0132. A choice asks one thing: which word, or which form</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0133. Script tracks ask the course&#x27;s reading, in Latin</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0134. Marks an answer must write: a transliteration&#x27;s vowels</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0135. Readings fixed by their words</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0136. Morphs the script does not write</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0137. Vowel marks put on a word&#x27;s letters</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0138. Reading traditions: one asked at a time, each with its own progress</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0139. Feature cards: one thing the script leaves open</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0140. Homographs are marked, and a tap names their other readings</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0141. Minimal ruby: only what the script leaves unwritten</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0142. Spelling: the right sound with the wrong letter</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0143. Asking the device keyboard for the field&#x27;s language</td><td>Accepted (2026-11-18)</td></tr>
+<tr><td>0144. Words met in passages: read first, then written</td><td>Accepted (2026-11-22)</td></tr>
+<tr><td>0145. The lexical model: concepts, lexemes, morphemes, forms</td><td>Accepted (2026-11-20)</td></tr>
+<tr><td>0146. What is learned: every part no rule gives</td><td>Accepted (2026-11-20)</td></tr>
+<tr><td>0147. What one language says and the other leaves open</td><td>Accepted (2026-11-20)</td></tr>
+<tr><td>0148. Projections as rules, and what a miss is</td><td>Accepted (2026-11-20)</td></tr>
+<tr><td>0149. Script first, by orthography</td><td>Accepted (2026-11-20)</td></tr>
+<tr><td>0150. Showing a pattern: faint slots in a colour font</td><td>Accepted (2026-11-20)</td></tr>
+<tr><td>0151. Fonts are built, never committed</td><td>Accepted (2026-11-20)</td></tr>
+<tr><td>0152. A word and its parts: built, and taken apart</td><td>Accepted (2026-11-22)</td></tr>
+<tr><td>0153. Projections and misses, as built</td><td>Accepted (2026-11-22)</td></tr>
+<tr><td>0154. Seven decisions the model notes record</td><td>Accepted (2026-12-01, the owner).</td></tr>
+<tr><td>0155. Slovak: standard Slovak from A1 to B1, from the library&#x27;s three Slovak books</td><td>Accepted (2026-12-01, the owner).</td></tr>
+<tr><td>0156. South Tyrolean: the dialect, spelled as Moser spells it, voiced by cloning VinKo&#x27;s speakers</td><td>Accepted (2026-12-01, the owner).</td></tr>
+<tr><td>0157. A tapped word opens in a dialog, with its forms</td><td>Accepted (2026-12-01, the owner). The owner: accepted, &quot;although it&#x27;s very busy and we should figure out a better way to display this data&quot;.</td></tr>
+<tr><td>0158. Morphology is merging lexemes</td><td>Accepted (2026-11-26, the owner: &quot;are we good? Can we get started?&quot;)</td></tr>
+<tr><td>0159. Learning merged lexemes: lexemes only, each by contrast</td><td>Accepted (2026-11-28, the owner: &quot;Let&#x27;s do it&quot;)</td></tr>
+<tr><td>0160. A Latin transcription of Persian as ruby, with its stress, spelled from the lexical forms</td><td>Accepted (2026-11-29, the owner: &quot;Ya that&#x27;s good&quot;)</td></tr>
+<tr><td>0161. Words of the language taught quoted in another language&#x27;s text are tagged as that language</td><td>Accepted</td></tr>
+<tr><td>0162. Tracks: a second path of one course, and a closed-classes-first track (fa first)</td><td>Accepted (2026-11-29, the owner: &quot;Accepted, go ahead and build the engine&quot;); the engine built the same day</td></tr>
+<tr><td>0163. What a word is made of, in the glossary</td><td>Accepted (2026-12-01, the owner).</td></tr>
+<tr><td>0164. UD inside, one table of gloss labels, UniMorph&#x27;s tables as a check</td><td>Proposed</td></tr>
+</tbody></table></div>
+</div></details>
+<details><summary>All 97 findings of the 2026-11-12 review and where each lived on 11-24</summary><div>
+<div class="tbl"><table class="stack"><thead><tr><th>ID</th><th>Sev</th><th>Finding (short)</th><th>Recorded</th><th>Where it lives now (✓ = verified in tree)</th></tr></thead><tbody><tr><td>L1</td><td>high</td><td>Lessons re-ask unit 1</td><td>done 564ce0e6</td><td>ADR 0097; <code>reviewSentences</code> ✓</td></tr><tr><td>L2</td><td>high</td><td>Same pace for every learner</td><td>done d47a0d39</td><td>ADR 0105; <code>paceOf</code> ✓</td></tr><tr><td>L3</td><td>high</td><td>Backlog only grows; count in cards</td><td>done e02772de</td><td>ADR 0100/0105; <code>dueFacets</code>, due.ts (reworked 11-22) ✓</td></tr><tr><td>L4</td><td>high</td><td>"Learned" = reviewed once</td><td>done 5c162d08</td><td>ADR 0100; <code>learnedWords</code>, fold <code>shown</code> ✓</td></tr><tr><td>L5</td><td>high</td><td>Words rarely produced or heard</td><td>done 5c162d08</td><td>ADR 0101; <code>NEED_GAIN</code> ✓</td></tr><tr><td>L6</td><td>med</td><td>Self-rated speaking as filler</td><td>done f10e2bbb</td><td>ADR 0099 ✓</td></tr><tr><td>L7</td><td>high</td><td>Half of right answers rated Hard</td><td>done 653bd4f1</td><td>ADR 0096; <code>PACE_*</code> in state.ts ✓</td></tr><tr><td>L8</td><td>med</td><td>Easy never given</td><td>done 653bd4f1</td><td>ADR 0096 ✓</td></tr><tr><td>L9</td><td>med</td><td>Placement leaves words unknown</td><td>done 8bfd1f84</td><td>ADR 0111; <code>placedParts</code>/<code>seeded</code> ✓</td></tr><tr><td>L10</td><td>med</td><td>Gap-fill counted as production</td><td>done 5c162d08</td><td>D4; CLAUDE.md "gap-fill is recognition" ✓</td></tr><tr><td>L11</td><td>med</td><td>Retention target unused</td><td>done d47a0d39</td><td>ADR 0105 <code>PACE</code> ✓</td></tr><tr><td>L12</td><td>med</td><td>Simulator blind to these</td><td>done 3d9c758f</td><td>simulation pacing runs ✓</td></tr><tr><td>P1</td><td>high</td><td>No lookup in lessons; new words unannounced</td><td>done</td><td>player/Gloss.tsx; D16 lookups rate Hard ✓</td></tr><tr><td>P2</td><td>high</td><td>Distractors give answer away</td><td>done 8dd43c87</td><td><code>pickRanked</code> ✓</td></tr><tr><td>P3</td><td>high</td><td>Feedback rarely says what/why</td><td>done 07a98521</td><td>ADR 0121, then labels (0148/0153) ✓</td></tr><tr><td>P4</td><td>med</td><td>Retries unlabelled</td><td>done</td><td>"Earlier mistake"/"Skipped earlier" in en.json ✓</td></tr><tr><td>P5</td><td>high</td><td>Self-rating punishes honesty</td><td>done f10e2bbb</td><td>ADR 0099 ✓</td></tr><tr><td>P6</td><td>med</td><td>"Can't listen" still plays; no mute</td><td>done</td><td>header sound switch, <code>player.sound.label</code> ✓</td></tr><tr><td>P7</td><td>med</td><td>Karaoke uses error style</td><td>done</td><td>recorded</td></tr><tr><td>P8</td><td>med</td><td>Quit flow contradicts itself, wrong font</td><td>done</td><td>player/Shell.tsx quit dialog, <code>useChrome</code> ✓</td></tr><tr><td>P9</td><td>high</td><td>End screen shows points not learning</td><td>done b74ae7e5</td><td>ADR 0113; session-end.ts ✓</td></tr><tr><td>P10</td><td>med</td><td>Focus lost</td><td>done</td><td><code>focusInReach</code> ✓</td></tr><tr><td>P11</td><td>med</td><td>Enter in correction dialog advances</td><td>done</td><td><code>usePlayerKeys</code> dialog guard ✓</td></tr><tr><td>P12</td><td>med</td><td>Display toggles reset</td><td>done</td><td>recorded (DisplayChoice)</td></tr><tr><td>P13</td><td>low</td><td>No plain Skip on listening</td><td>done</td><td>recorded</td></tr><tr><td>P14</td><td>med</td><td>"Counted as right" counts wrong</td><td>done 5301260c</td><td>ADR 0113 <code>revise</code> ✓</td></tr><tr><td>P15</td><td>med</td><td>Layout jumps; Check/Continue apart</td><td>done</td><td>recorded</td></tr><tr><td>P16</td><td>med</td><td>Android two taps on Check</td><td>done 0b62aea7</td><td>ADR 0118 ✓; still wants a real-phone check</td></tr><tr><td>S1</td><td>high</td><td>Nothing resumes</td><td>done bfce29a0</td><td>ADR 0108 open-session.ts; ADR 0120 ✓</td></tr><tr><td>S2</td><td>high</td><td>Course page has no main action</td><td>done 1e188185</td><td>ADR 0120 <code>continueOf</code> ✓</td></tr><tr><td>S3</td><td>high</td><td>Back/reload restart lessons</td><td>done</td><td>ADR 0108 navigation.ts ✓</td></tr><tr><td>S4</td><td>med</td><td>First-run Home unexplained</td><td>done</td><td>course <code>names</code>/blurbs (ADR 0109) ✓</td></tr><tr><td>S5</td><td>med</td><td>Placement one-shot and silent</td><td>done</td><td>ADR 0108 (says what it placed) ✓</td></tr><tr><td>S6</td><td>med</td><td>"Saved on device" overpromises; no restore</td><td>done</td><td><code>EventStore.durable</code>, restore.ts ✓</td></tr><tr><td>S7</td><td>high</td><td>Stale lesson link blanks the app</td><td>done 1466eb38</td><td>recorded</td></tr><tr><td>S8</td><td>med</td><td>Preferences lack switches</td><td>done 2cf555dc</td><td>lasting Listening/Speaking (breaks.ts, D40/D41) ✓</td></tr><tr><td>S9</td><td>med</td><td>Silent sign-out; history not re-sent</td><td>done ade0c883</td><td>ADR 0123, meta <code>signed-out</code> ✓</td></tr><tr><td>S10</td><td>med</td><td>Route changes silent to AT</td><td>done</td><td>screen.tsx title and focus on route change ✓</td></tr><tr><td>S11</td><td>med</td><td>Path nodes say little</td><td>done 94b81beb</td><td>recorded</td></tr><tr><td>S12</td><td>med</td><td>Landing links stick debug mode</td><td>done</td><td>recorded</td></tr><tr><td>S13</td><td>med</td><td>One bad event stalls sync</td><td>done</td><td>ADR 0108 <code>rejected</code> by index ✓</td></tr><tr><td>S14</td><td>low</td><td>Word list buried, no reading search</td><td>done 5c162d08</td><td><code>wordMatcher</code> ✓</td></tr><tr><td>S15</td><td>low</td><td>Stories can't be reread</td><td>done</td><td>recorded</td></tr><tr><td>S16</td><td>low</td><td>Every notice styled as error</td><td>done</td><td>recorded</td></tr><tr><td>M1</td><td>med</td><td>XP pays shortest sessions</td><td>done</td><td>ADR 0107 ✓</td></tr><tr><td>M2</td><td>med</td><td>Reports never come back</td><td>done ac218917</td><td>ADR 0115 <code>correctionStatus</code>/<code>claimStatus</code> ✓</td></tr><tr><td>M3</td><td>med</td><td>Impossible daily quests</td><td>done</td><td>ADR 0107 ✓</td></tr><tr><td>M4</td><td>med</td><td>No goal; empty streak on Home</td><td>done</td><td>D12: weekly practice-days goal (owner's non-default pick)</td></tr><tr><td>M5</td><td>med</td><td>Gate locks beginners out</td><td>done 7976a326</td><td>ADR 0122 <code>opensAt</code> ✓</td></tr><tr><td>M6</td><td>med</td><td>Two report buttons on right answers</td><td>done</td><td>recorded</td></tr><tr><td>M7</td><td>high</td><td>Roleplay breaks on ninth line</td><td>done 2b475148</td><td>recorded</td></tr><tr><td>M8</td><td>med</td><td>Leagues can't be declined</td><td>done ea4b25eb</td><td>ADR 0122 <code>league_opt_outs</code> ✓</td></tr><tr><td>M9</td><td>low</td><td>Reminders at median</td><td>done</td><td>ADR 0103 ✓</td></tr><tr><td>M10</td><td>med</td><td>AI help easy to lose, unlabelled</td><td>done fa12cd43</td><td>ADR 0122 ✓</td></tr><tr><td>W1</td><td>high</td><td>"Another correct solution" shows own answer</td><td>done 4f2059c1</td><td>recorded</td></tr><tr><td>W2</td><td>high</td><td>Dictation accepts unsaid words</td><td>done 4f2059c1</td><td>recorded</td></tr><tr><td>W3</td><td>med</td><td>Correct answer shown twice, malformed</td><td>done</td><td>recorded (ADR 0121)</td></tr><tr><td>W4</td><td>med</td><td>Missing accent, unrelated example</td><td>done</td><td>recorded (later: es strict, ADR 0148)</td></tr><tr><td>W5</td><td>med</td><td>Streak panel stale overnight</td><td>done</td><td>recorded</td></tr><tr><td>W6</td><td>med</td><td>Vertical text on phones</td><td>done 517d4689</td><td>ADR 0118 ✓</td></tr><tr><td>W7</td><td>med</td><td>Match-pairs full glosses</td><td>done 8dd43c87</td><td><code>cardGloss</code> ✓</td></tr><tr><td>W8</td><td>med</td><td>Word list and course page disagree on due</td><td>done e02772de</td><td>one <code>dueFacets</code> ✓</td></tr><tr><td>W9</td><td>low</td><td>Play button before answering</td><td>done</td><td>CLAUDE.md rule "never before the answer" ✓</td></tr><tr><td>W10</td><td>med</td><td>No web app manifest</td><td>done</td><td>apps/web/vite-manifest.ts ✓</td></tr><tr><td>W11</td><td>low</td><td>"1 to fix" after retry</td><td>done 16e51fb2</td><td><code>practicableMistakes</code> ✓</td></tr><tr><td>C1</td><td>high</td><td>Vocalize/transcribe never scheduled</td><td>done eff3a5da…</td><td>ADR 0095/0098 ✓</td></tr><tr><td>C2</td><td>high</td><td>Roleplay crashes on sitelen pona</td><td>done 2a0b776a</td><td>recorded; a script table remains in roleplay.ts</td></tr><tr><td>C3</td><td>high</td><td>Reading schemes hard-coded (Jyutping ×8)</td><td>done</td><td>ADR 0109, <code>nabu.schemes</code> plug-ins ✓; one <code>== "jyutping"</code> left in build.py</td></tr><tr><td>C4</td><td>high</td><td>Demo profiles feed the app</td><td>done 98ff8a02</td><td>recorded</td></tr><tr><td>C5</td><td>high</td><td>Second lesson builder</td><td>done 1b7d65f4</td><td>ADR 0125; <code>buildLesson</code> gone (0 hits) ✓</td></tr><tr><td>C6</td><td>med</td><td>Speech keyed by course id; es left out</td><td>done b795a78e</td><td>ADR 0116 ✓</td></tr><tr><td>C7</td><td>med</td><td>Compiler errors on unknown scripts</td><td>done ed26e806</td><td>text.py uses <code>unicodedata</code> ✓</td></tr><tr><td>C8</td><td>med</td><td>Script tracks Greek-only</td><td>done d33b1993</td><td>ADR 0124/0133 ✓ (chg, grc tracks)</td></tr><tr><td>C9</td><td>med</td><td>Providers hard-code per-script behaviour</td><td>done ec61ee61</td><td>recorded; <code>PACED_SCRIPTS</code> remains</td></tr><tr><td>C10</td><td>med</td><td>Three implementations of pinned reading</td><td>done 3684fa21</td><td>ADR 0117 ✓</td></tr><tr><td>C11</td><td>med</td><td>Template facts over 8+ tables</td><td>done 62a19d91</td><td><code>TEMPLATES</code> record in templates.ts ✓</td></tr><tr><td>C12</td><td>med</td><td>Reading layers ignored in lists</td><td>done</td><td>recorded</td></tr><tr><td>C13</td><td>med</td><td>Pipeline output untyped</td><td>done a89dfe26</td><td>recorded</td></tr><tr><td>C14</td><td>med</td><td>Duplicated player shells</td><td>done e1cb78f4</td><td>player/Shell.tsx ✓</td></tr><tr><td>C15</td><td>low</td><td>synthesize_course tuple indexing</td><td>done afa8b9a6</td><td>recorded</td></tr><tr><td>C16</td><td>low</td><td>Copy-pasted subprocess clients</td><td>done c830ee68</td><td>recorded</td></tr><tr><td>C17</td><td>low</td><td>Dormant tone scoring still runs</td><td>done</td><td>ADR 0093 flag ✓</td></tr><tr><td>C18</td><td>low</td><td>Small rules duplicated TS/Python</td><td>done</td><td>recorded</td></tr><tr><td>C19</td><td>low</td><td>Names as app messages</td><td>done</td><td>ADR 0109 ✓</td></tr><tr><td>C20</td><td>low</td><td>Stale and dead bits</td><td>done</td><td>recorded</td></tr><tr><td>R1</td><td>high</td><td>Every event re-reads history</td><td>done 252249c0</td><td>ADR 0112 ✓</td></tr><tr><td>R2</td><td>high</td><td>replay() slows with history</td><td>done ca3e355e</td><td>ADR 0119 ✓</td></tr><tr><td>R3</td><td>high</td><td>Review plans every exercise</td><td>done e02772de</td><td><code>cardCrediting</code> in due.ts ✓</td></tr><tr><td>R4</td><td>high</td><td>Sync after nearly every answer</td><td>done 88473e45</td><td>ADR 0112, game-log.ts ✓</td></tr><tr><td>R5</td><td>med</td><td>First typed answer 0.5 s</td><td>done</td><td>recorded</td></tr><tr><td>R6</td><td>med</td><td>Word list O(words × cards)</td><td>done 5c162d08</td><td>recorded</td></tr><tr><td>R7</td><td>med</td><td>Render-blocking Han fonts</td><td>done 8f01176e</td><td><code>fonts-han.css</code> ✓</td></tr><tr><td>R8</td><td>med</td><td>SW downloads shell twice</td><td>done b5937d47</td><td><code>ui-catalogs</code> precache (caches.ts) ✓</td></tr><tr><td>R9</td><td>low</td><td>Data tables inflate bundle</td><td>done</td><td>recorded</td></tr><tr><td>R10</td><td>low</td><td>replayGame repeats work</td><td>done</td><td>recorded</td></tr><tr><td>R11</td><td>low</td><td>Course JSON repeats credits</td><td>done</td><td>ADR 0110 ✓</td></tr><tr><td>R12</td><td>low</td><td>Course page recomputes due</td><td>done e02772de</td><td>recorded</td></tr></tbody></table></div>
+</div></details>
+
+<div class="how">
+<h4>Recent activity</h4>
+<p>From 11-24 to 12-01, 333 commits landed on main, all by Claude sessions working in parallel and merging straight there. Together they touch 8,849 files (+394k / −72k lines, mostly course YAML, bundles, clips and baselines). The week brought four things. Every language got lexical forms and rules (11-25), and morphology became merging lexemes and was rolled out to every course language (11-26 to 12-01). Learning followed, with lexemes as the only parts (bundle format 9). Tracks arrived, with closed-first tracks in seven courses. The glossary gained a forms dialog, quoted words, Persian transcription and word formation. The bundle format went from 5 to 11.</p>
+<p class="note">Stale records to fix: CLAUDE.md still says the bundle format is 9 (it's 11) and a missing Spanish accent is CORRECT_MARKS (it's WRONG_WORD); <code>next-steps.md</code> was last touched 11-06; ADR 0028 says 36 lints (88 today); <code>conformance/README.md</code> leaves 26 of 44 vector files undocumented; <code>bundle.schema.json</code>'s description says format 3.</p>
+</div>
+</div>
+</section>
+<section class="ch" id="todo">
+<div class="wrap">
+<h2><span class="num">§18</span>What to do next</h2>
+<p class="point">Last week's review listed faults that code can fix. Two are fixed; the rest are still open, because the week went to morphology, tracks and content. The second and third lists need you, or people you know. That's where Nabu's real bottleneck still is, as gameplan §17 predicted.</p>
+
+<h3>Faults an agent can fix</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Fault</th><th>Where</th><th>Since 11-24</th></tr></thead>
+<tbody>
+<tr><td><b>CI red</b></td><td>32 baselines and a ruff line (§15)</td><td><span class="tag warn">a fix is in flight</span> The 36 apc-Arab baselines were redrawn on 11-25; new ones broke on 11-29.</td></tr>
+<tr><td><b>Credit debits optional words</b></td><td><code>learner/credit.ts:88–125</code> <code>wordStatuses</code></td><td><span class="tag bad">open</span> The probe still debits <code>lexeme:yo</code> for <span lang="es">[Yo] hablo español</span> → <span lang="es">hablo frances</span>.</td></tr>
+<tr><td><b><code>push_log</code> missing from export</b></td><td><code>apps/api/src/privacy.ts</code></td><td><span class="tag bad">open</span></td></tr>
+<tr><td><b>Compose drops settings</b></td><td><code>deploy/compose.yaml:40–51</code></td><td><span class="tag bad">open</span> <code>NABU_GAME</code>, gates, AI budgets and kill, per-limit rate limits, VAPID key, FCM, APNs</td></tr>
+<tr><td><b>Hardening</b></td><td>no <code>bodyLimit</code>; no CSP; no session sweep; <code>reminders.ts:252</code> uncaught</td><td><span class="tag bad">open</span></td></tr>
+<tr><td><b>No timeouts</b></td><td><code>pipeline/src/nabu/jsonlines.py:34–43</code>; <code>apps/web/src/http.ts:15</code></td><td><span class="tag bad">open</span></td></tr>
+<tr><td><b>Lexicon notes never ship</b></td><td><code>compiler/build.py</code> <code>_bundle_lexicon</code></td><td><span class="tag bad">grown</span> 2,068 notes (es 739)</td></tr>
+<tr><td><b>Release drops drills</b></td><td><code>compiler/release.py:67–68</code></td><td><span class="tag bad">open</span></td></tr>
+<tr><td><b>Word timings</b></td><td><code>nabu audio align</code></td><td><span class="tag warn">partly</span> apc fixed (both voices); es, sk and bar none; fa half</td></tr>
+<tr><td><b>Missing clips</b></td><td>uz's closed-first track (452 items); hbo 141 lexemes; fa 16; yue 2</td><td><span class="tag bad">grown</span></td></tr>
+<tr><td><b>Unheard clips ship</b></td><td>sk's 433 closed-first clips; all of bar</td><td><span class="tag warn">new</span> <code>nabu audio check --unchecked</code> exists</td></tr>
+<tr><td><b>Provenance of authentic passages</b></td><td>WLC, Perseus, Analects, Babur, Dobšinský, Martí</td><td><span class="tag bad">open</span> Still <code>llm:</code> and CC-BY-SA</td></tr>
+<tr><td><b>Coverage</b></td><td>visual matrix and stories beyond fa, yue, uz, apc; grc lesson e2e; Android JUnit in CI</td><td><span class="tag bad">open</span></td></tr>
+<tr><td><b>Test hygiene</b></td><td>goldens regenerate when missing; lint fixtures vs generator</td><td><span class="tag bad">open</span></td></tr>
+<tr><td><b>Pictures reused across meanings</b></td><td>sun, bread, water, sword, fire, moon, sunrise, tree, sheep, star</td><td><span class="tag bad">open</span></td></tr>
+<tr><td><b>Unpinned voices</b></td><td>hbo's and grc's Piper models in <code>course.yaml</code></td><td><span class="tag warn">new</span></td></tr>
+<tr><td><b>Docs drift</b></td><td>CLAUDE.md (format 9, es CORRECT_MARKS, <code>Intl.Locale#maximize</code>, wordParts list, apc timings); next-steps.md; ADR 0028; conformance README; bundle schema description</td><td><span class="tag bad">grown</span></td></tr>
+</tbody></table></div>
+
+<div class="cols">
+<div>
+<h3>Needs you</h3>
+<ul>
+<li><b>Sign off the linguistics.</b> 2,116 REVIEW markers in YAML, most of them allomorph conditions written this week (sk 457, grc 387, chg 333, es 156), plus every profile's sound statement and ADR 0153's open rulings.</li>
+<li><b>ADR 0164</b> (gloss labels, UniMorph as a check) is the only Proposed ADR, along with the amendments to 0054 and 0162.</li>
+<li><b>Rules stage 5</b> needs an ADR: a built word for an unseen form, and a memory per rule branch.</li>
+<li><b>Listen in the audio check:</b> held clips (sk 361, apc 342, uz 175, es 111, fa 104, yue 54), and bar's and sk's clips that ship unheard.</li>
+<li><b>Open the judge:</b> a model, then <code>pnpm --filter @nabu/api evals -- --run</code>.</li>
+<li><b>Push credentials, test phones and a Mac</b> for iOS.</li>
+<li><b>Real data:</b> open the app with an old log to prove <code>upgrade</code>; real logs are also the only way to tune the planner.</li>
+<li><b>Small switches:</b> Renovate, the report intake, hosted TTS.</li>
+</ul>
+</div>
+<div>
+<h3>Needs native speakers and scholars</h3>
+<ul>
+<li><b>Content review</b> of 9,776 draft items. The smallest step that unblocks a release is a lesson's worth of unit 1 in one course.</li>
+<li><b>The closed-first tracks</b> want a grammarian's eye first: about 150 units in seven languages, drafted in five days.</li>
+<li><b>Five UI catalogs,</b> now 55% complete.</li>
+<li><b>Cantonese tone recordings,</b> and a listener for yue's tones, before any tone card can run.</li>
+<li><b>Readers of Tiberian Hebrew, Attic Greek, Classical Chinese and Chaghatay;</b> and speakers of Slovak and South Tyrolean.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap">
+<p>This edition describes main as of 2026-12-01 (<code>918b19e4</code>). It refreshes the 2026-11-24 edition, which seven parallel reviewers wrote from file:line evidence. Three reviewers re-read what changed: the architecture since 11-24, the audio of every course, and the status of every earlier finding. Re-run or re-checked for this edition:</p>
+<ul>
+<li>both conformance harnesses (3,873 and 3,874 tests pass);</li>
+<li>CI history through the GitHub API;</li>
+<li>the credit probe (still debits);</li>
+<li>clip counts from every <code>audio/index.yaml</code>;</li>
+<li>the ADR headers.</li>
+</ul>
+<p>Counts come from the files, not from the docs. Where a doc and the code disagree, the code is reported. A snapshot: numbers and grades go stale as main moves, so refresh this page rather than trusting it past a week or two.</p>
+</div>
+</footer>
+<script>
+{
+const ST=[
+{id:'content',n:'Course content',s:'0 of 9,776 reviewed',g:'F',f:[0,.13]},
+{id:'compiler',n:'Compiler + rules',s:'88 lints · merging',g:'A−',f:[.30,.13]},
+{id:'audio',n:'Audio',s:'1.3% of clips heard',g:'C',f:[.30,.33]},
+{id:'bundle',n:'Bundles',s:'format 11 · sha256',g:'A',f:[.60,.13]},
+{id:'planner',n:'Planner',s:'plan() · 85% target',g:'B',f:[.36,.58]},
+{id:'player',n:'Player + <T>',s:'pure · IME-safe',g:'A',f:[.12,.76]},
+{id:'grader',n:'Grader',s:'3,871 vectors',g:'B+',f:[.36,.94]},
+{id:'log',n:'Event log + fold',s:'replay() · oracle',g:'A',f:[.6,.76]},
+{id:'game',n:'Game · reminders',s:'push never sent',g:'B',f:[1,.16]},
+{id:'sync',n:'Sync API',s:'idempotent batches',g:'A',f:[1,.52]},
+{id:'ai',n:'AI judge',s:'0 gates open',g:'off',f:[1,.86]}
+];
+const WIDE=[
+['content','compiler','nabu build'],['content','audio','audio generate'],['audio','compiler','check_audio'],
+['compiler','bundle','sha256 files'],['bundle','planner','fetch · cache'],
+['planner','player','session',0,1],['player','grader','settled answer',0,1],['grader','log','grade · credit',0,1],['log','planner','state',0,1],
+['log','sync','outbox ⇄ receipts',1],['grader','ai','judgeable WRONG'],['ai','sync','outcome_revised'],['sync','game','replayGame']
+];
+const NARROW=[
+['content','audio','audio generate'],['audio','compiler','check_audio'],['compiler','bundle','sha256 files'],['bundle','planner','fetch · cache'],
+['planner','player','session'],['player','grader','settled answer'],['grader','log','grade · credit'],['log','sync','outbox ⇄ receipts',1],['sync','ai','judge ⇄ outcome_revised',1]
+];
+const GROUPS=[['Authoring · Python, offline, in git',['content','audio','compiler','bundle']],['On the device · TypeScript core and React',['planner','player','grader','log']],['Server · none deployed',['sync','ai','game']]];
+const svg=document.getElementById('loopsvg'),box=document.getElementById('loopfig');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const gradeVar=g=>g==='off'?'var(--line)':'var(--g'+g.charAt(0).toLowerCase()+')';
+const clip=(a,b,hw,hh)=>{const dx=b.x-a.x,dy=b.y-a.y;if(!dx&&!dy)return{x:a.x,y:a.y};const t=Math.min(dx?hw/Math.abs(dx):Infinity,dy?hh/Math.abs(dy):Infinity);return{x:a.x+dx*t,y:a.y+dy*t}};
+const draw=()=>{
+const W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;
+const narrow=W<820;
+const bw=narrow?Math.min(W-64,300):Math.max(160,Math.min(196,W*.16)),bh=58,hw=bw/2,hh=bh/2;
+const P={},zones=[];let out='<defs><marker id="lp-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>';
+if(!narrow){
+const pad=hw+6,U=W-2*pad,top=44,V=H-top-hh-12;
+for(const s of ST)P[s.id]={x:pad+s.f[0]*U,y:top+s.f[1]*V};
+zones.push({x:4,y:4,w:P.bundle.x+hw+14,h:P.audio.y+hh+14,l:GROUPS[0][0]});
+const dt=P.planner.y-hh-34;zones.push({x:4,y:dt,w:P.log.x+hw+16,h:H-dt-4,l:GROUPS[1][0]});
+const sx=P.game.x-hw-14,st=P.game.y-hh-34;zones.push({x:sx,y:st,w:W-4-sx,h:H-st-4,l:GROUPS[2][0],dash:1});
+}else{
+let y=8;for(const[l,ids]of GROUPS){const zt=y;y+=30;for(const id of ids){P[id]={x:W/2,y:y+hh};y+=bh+32}const zb=y-32+6;zones.push({x:4,y:zt,w:W-8,h:zb-zt,l,dash:l.startsWith('Server')});y=zb+22}
+}
+for(const z of zones)out+=`<rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="14" fill="${z.dash?'none':'color-mix(in srgb, var(--accent) 6%, transparent)'}" stroke="var(--line)" stroke-dasharray="${z.dash?'5 4':'none'}"/><text x="${z.x+12}" y="${z.y+20}" font-size="13" font-weight="700" fill="var(--muted)">${esc(z.l)}</text>`;
+const C={x:P.planner.x,y:P.player.y};
+const edge=(a,b,label,two,loop)=>{const A=P[a],B=P[b],p=clip(A,B,hw+3,hh+3),q=clip(B,A,hw+3,hh+3);
+out+=`<line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" stroke="currentColor" stroke-width="${loop?2:1.4}" marker-end="url(#lp-a)"${two?' marker-start="url(#lp-a)"':''}/>`;
+const mx=(p.x+q.x)/2,my=(p.y+q.y)/2,dx=q.x-p.x,dy=q.y-p.y,len=Math.hypot(dx,dy)||1;
+if(Math.abs(dx)<Math.abs(dy)*.35){const r=!narrow&&mx>W*.7,ty=narrow?p.y+15:Math.min(p.y,q.y)+14;out+=`<text x="${r?mx-8:mx+8}" y="${ty}" font-size="12.5" fill="currentColor" text-anchor="${r?'end':'start'}">${esc(label)}</text>`;return}
+if(Math.abs(dy)<4){out+=`<text x="${mx}" y="${Math.min(A.y,B.y)-hh-14}" font-size="12.5" fill="currentColor" text-anchor="middle">${esc(label)}</text>`;return}
+let nx=-dy/len,ny=dx/len;if(loop){if((mx-C.x)*nx+(my-C.y)*ny>0){nx=-nx;ny=-ny}}else if(ny>0){nx=-nx;ny=-ny}
+out+=`<text x="${mx+nx*12}" y="${my+ny*12+4}" font-size="12.5" fill="currentColor" text-anchor="middle">${esc(label)}</text>`};
+if(!narrow){for(const e of WIDE)edge(...e)}else{
+for(const e of NARROW)edge(e[0],e[1],e[2],e[3]);
+const R=P.log.x+hw,ax=Math.min(W-14,R+18);
+out+=`<path d="M${R+2} ${P.log.y}H${ax}V${P.planner.y}H${R+4}" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#lp-a)"/><text x="${ax+2}" y="${(P.log.y+P.planner.y)/2}" font-size="12.5" fill="currentColor" text-anchor="middle" transform="rotate(-90 ${ax+2} ${(P.log.y+P.planner.y)/2})" dy="-5">state</text>`;
+const L=P.sync.x-hw,lx=Math.max(14,L-18);
+out+=`<path d="M${L-2} ${P.sync.y}H${lx}V${P.game.y}H${L-4}" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#lp-a)"/><text x="${lx}" y="${(P.sync.y+P.game.y)/2}" font-size="12.5" fill="currentColor" text-anchor="middle" transform="rotate(-90 ${lx} ${(P.sync.y+P.game.y)/2})" dy="-5">replayGame</text>`}
+const ring=['planner','player','grader','log','planner'].map(k=>P[k]);
+const d='M'+ring.map(p=>`${p.x} ${p.y}`).join(' L');
+out+=still?`<circle cx="${(P.planner.x+P.player.x)/2}" cy="${(P.planner.y+P.player.y)/2}" r="6" fill="var(--accent)"/>`:`<circle r="6" fill="var(--accent)"><animateMotion dur="9s" repeatCount="indefinite" path="${d}"/></circle>`;
+for(const s of ST){const p=P[s.id],x=p.x-hw,y=p.y-hh,cw=s.g==='off'?34:30;
+out+=`<g><rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="10" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/><text x="${x+12}" y="${y+24}" font-size="14" font-weight="700" fill="currentColor">${esc(s.n)}</text><text x="${x+12}" y="${y+44}" font-size="12" fill="var(--muted)">${esc(s.s)}</text><rect x="${x+bw-cw-8}" y="${y-10}" width="${cw}" height="21" rx="6" fill="${gradeVar(s.g)}"/><text x="${x+bw-8-cw/2}" y="${y+5}" font-size="12.5" font-weight="800" text-anchor="middle" style="stroke:none" fill="${s.g==='off'?'var(--ink)':'var(--accent-ink)'}">${esc(s.g)}</text></g>`}
+svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=out};
+const loopObserver=new ResizeObserver(draw);loopObserver.observe(box);draw();
+}
+</script>
+</body>
+</html>
