@@ -1178,7 +1178,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   Cards from competitors (2026-12-01): a gap-fill's form question asks one place of a merged word (Phase 3 notes), its
   options the attested forms with a competitor there; the gloss dialog lists a merged word's lexemes, ∅ for a zero
   (Phase 6 notes). Not built yet: a word that breaks an `on` condition, a Leipzig line (it needs the owner's table of
-  UD values to gloss labels: ADR 0164, Proposed, drafted in docs/rules/gloss-labels.md), a place card where the course writes no two competitors.
+  UD values to gloss labels: ADR 0164, drafted in docs/rules/gloss-labels.md; being built), a place card where the course writes no two competitors.
 - Modern Standard Arabic (lexicons/arb, profiles/arb-Arab.standard.yaml; docs/rules/arb.md) is written in the merge
   model from the start, verbs first, for the owner to check: no course uses it. It opens in the rules explorer from
   Home in debug mode (#/lexicon/arb/rules: core `lexiconCourse`, apps/web lexicon-source.ts serves a lexicon no course
@@ -1264,7 +1264,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - ADRs 0013–0143 are Accepted (2026-11-18, the owner), and 0145–0151 (2026-11-20: the lexical model; the older ADRs
   they amend say so in their headers), and 0144, 0152 and 0153 (2026-11-22: the owner's answers to that day's open
   questions; 0144 is not built). 0160 was accepted on 2026-11-29; 0154–0157 and 0163 on 2026-12-01 (0157 with a note: the dialog is too busy, a
-  better way to show its data is wanted). 0164 is Proposed. A new ADR is Proposed until the owner accepts it.
+  better way to show its data is wanted). 0164 on 2026-12-01 too. A new ADR is Proposed until the owner accepts it.
   docs/gameplan-errata.md lists where the gameplan was wrong.
 - The lexical model follows docs/migration-design.md, which the owner approved on 2026-11-20 with three changes: the
   lexicon is flat (lexicons/<lang>/lexemes.yaml; units point at it, it is never arranged by unit), old events may be

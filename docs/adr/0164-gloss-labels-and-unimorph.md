@@ -1,6 +1,7 @@
 # 0164. UD inside, one table of gloss labels, UniMorph's tables as a check
 
-- Status: Proposed
+- Status: Accepted (2026-12-01, the owner: "OK that seems reasonable"). The line replaces the gloss dialog's parts
+  list rather than sitting beside it (ADR 0157's note: the dialog is too busy).
 - Date: 2026-12-01
 - Builds on [0158](0158-morphology-is-merging-lexemes.md) and [0159](0159-learning-merged-lexemes.md) (step 4's
   Leipzig line, which waits for this table); keeps the tagging decision of 2026-11-21 (docs/migration-design.md,
