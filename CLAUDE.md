@@ -618,7 +618,9 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   the points only (what "Show vowel marks" hides and a vocalize card asks for); accents and meteg are removed in
   normalization. Write points and escapes in profiles with Python (chr(92)), never a heredoc.
 - Every word token pins `readings: {tiberian: …}`, taken from the same pointed form in the Westminster Leningrad
-  Codex (stress from its accent): never guess one. A word in pause or with its stress drawn back reads otherwise than
+  Codex (stress from its accent), or, for a form the Codex does not have (a new sentence: drafted sentences are fine
+  for hbo, the owner, 2026-12-01), from a printed paradigm table (Pratico & Van Pelt's Charts, Lambdin; REVIEW,
+  the table's page in the unit's header): never guess one. A word in pause or with its stress drawn back reads otherwise than
   the same word elsewhere: label it `context: pause` or `context: nesiga` (ADR 0135); a maqaf-bound word's "-" must
   match the maqaf (`reading.bound`). Copy the word with its accents from the WLC and run
   `cd pipeline && uv run nabu tiberian <word>` (nabu/audio/pointing.py); keep a verse's ׃ on its last word (its
@@ -627,7 +629,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   vowel, the echo vowel, uvular resh, [ɟɟ]). A sound rule changes only with a page of Khan; listed rules are not modelled.
   The voice's Arabic consonants (ADR 0089) are Ben's choice, not Khan's: keep them apart (`arabic=True`).
 - References (ADR 0084; notes in nabu/notes/hbo): Khan for sounds, Joüon–Muraoka for forms and stems,
-  Holladay for glosses. Contrast sets limited by `forms` (words whose tokens stand in those forms: a part of speech and
+  Holladay for glosses; for new sentences, paradigms from Van Pelt & Pratico's *Charts* (2007), Pratico & Van Pelt
+  (2007) and Lambdin (1971), syntax from Waltke & O'Connor (1990) and van der Merwe et al. (1999). Contrast sets limited by `forms` (words whose tokens stand in those forms: a part of speech and
   feature values, `FormCondition`) carry the verb's person prefixes and endings and agreement; a noun's first letter
   and an infinitive's -ôṯ stay typos.
 - A noun's gender is its lexeme's, stored only where language.yaml's `defaults` (-â, -t feminine) do not give it; its
