@@ -16,3 +16,7 @@ rules, as tok does (docs/rules/tok.md).
 - **Vectors:** conformance/spell-lzh.json (3: one character, two, another character), conformance/realise-lzh.json
   (2: the citation cell, a homograph).
 - **For the owner:** nothing to rule on.
+- **Merges** (ADR 0158, 0159; 2026-12-01): language.yaml states `requires: {}`, no category requiring anything, so lzh
+  is read as the languages that merge are (lexemes the only parts; a node introduces no feature value). No lexeme
+  says what it merges onto (`on`): no token of the course writes more than one lexeme. The token check gives the same
+  1,954 tokens, and the bundle is byte for byte what it was (eec6b4a4…). REVIEW.

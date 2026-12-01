@@ -123,6 +123,9 @@ answer could have held one of them.**
      every cell the tokens make (no cell waits for a value to be taught). aliases.yaml maps each old id that had
      become feature values to the lexemes that bring them in its own item. A log's `feature:` parts from before are
      left as they are: nothing plans or schedules them again.
+   yue, lzh and tok merge too (2026-12-01; docs/rules/yue.md, lzh.md, tok.md): none inflects, so each states
+   `requires: {}` (no category requires anything), and yue's 哋 says it merges onto a pronoun; their bundles stayed
+   byte-identical. With es (step 2), every course language now merges.
 4. **Cards from competitors**: a gap-fill asks which lexeme goes in a place, its distractors that place's
    competitors; the word-parts cards pick and build lexemes. The gloss dialog shows a word's lexemes, ∅ where a zero
    stands, and can give a Leipzig line from their glosses.

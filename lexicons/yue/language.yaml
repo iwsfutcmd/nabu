@@ -6,6 +6,11 @@ provenance: {author: 'llm:claude@25f7b45586f0', status: draft}
 varieties: [yue-HK]
 registers: [formal, neutral, colloquial]
 dimensions: {}
+# What a word requires before it is whole (ADR 0158; docs/rules/yue.md): nothing. Cantonese inflects for nothing the
+# course writes: a pronoun's plural 哋 is a lexeme of its own, merged onto a pronoun and written (lexemes.yaml: `on`),
+# and a singular pronoun is the pronoun with nothing merged (no zero). Every other token of several lexemes writes
+# words of their own (呢本, 禮拜六, 四十, 得唔得閒). REVIEW.
+requires: {}
 features:
   NounType: [Clf]
   NumType: [Card]

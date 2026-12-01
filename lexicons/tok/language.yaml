@@ -6,6 +6,10 @@ provenance: {author: 'llm:claude@7d391133b373', status: draft}
 varieties: [tok]
 registers: [neutral]
 dimensions: {}
+# What a word requires before it is whole (ADR 0158; docs/rules/tok.md): nothing. Toki Pona does not inflect, so it
+# merges no lexeme into another and every token stands in its citation cell, its lexeme's form. Stated, so that tok
+# is read as the languages that merge are (ADR 0159: lexemes the only parts). REVIEW.
+requires: {}
 features:
   NumType: [Card]
   PartType: [Mod]

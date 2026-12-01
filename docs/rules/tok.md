@@ -25,3 +25,9 @@ feature value. So tok gets stage 1 of docs/rules-design.md and the token check, 
 - **For the owner:** nothing to rule on. If sitelen pona should have a statement after all (so the paradigm of a
   future inflecting rule, or a word card, could be spelled in logographs from the form), it is one `map` rule over
   the logographs table and one rule per name.
+- **Merges** (ADR 0158, 0159; 2026-12-01): language.yaml states `requires: {}`, no category requiring anything, so tok
+  is read as the languages that merge are (lexemes the only parts; a node introduces no feature value). No lexeme
+  says what it merges onto (`on`): no token of the course writes more than one lexeme (e, li, pi are words of their
+  own). The token check gives the same 5,330 tokens, and the bundle is byte for byte what it was (71346218…). The
+  vector `realise/tok/no-rule` now asks its cell strictly, as a paradigm does: in a language that merges, a cell no
+  lexeme brings, asked loosely, is taken as values chosen on the base (as an unconverted token's) and gives jan. REVIEW.
