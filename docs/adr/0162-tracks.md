@@ -179,3 +179,5 @@ is known on both.
   The owner allowed drafted sentences for it, not Bible passages, and readings from a paradigm table where the Codex
   has no such form.
 - sk is the sixth (2026-12-01: twelve closed units, eight of vocabulary with drafted stories; docs/rules/sk-closed.md).
+- es is the seventh (2026-12-01: thirteen closed units, eight of vocabulary with drafted stories;
+  docs/rules/es-closed.md). No grammar of Spanish is in the reference library, so its inventory is uncited.

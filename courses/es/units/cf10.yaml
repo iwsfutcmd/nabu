@@ -1,0 +1,293 @@
+# es's closed-first track (ADR 0162), unit 10: the imperfect (vivía, comíamos), the future (hablaré, vendrá) and the
+# conditional (querría, viviría), where I and he or she are said alike (era, sería); antes, siempre, nunca,
+# después, ahora, pronto, temprano, tarde, hoy, entonces.
+# Written by the track's generator (reference library: nabu/notes/es/closed); drafted by an LLM, every sentence REVIEW.
+id: cf10
+title:
+  en: Before, then, later
+cefr: A1
+nodes:
+- id: es.cf10.used-to
+  kind: lesson
+  introduces:
+  - lexeme:impf
+  - lexeme:sg.verb
+  - lexeme:antes
+  - lexeme:siempre
+  - lexeme:niño
+  - lexeme:nunca
+- id: es.cf10.will
+  kind: lesson
+  introduces:
+  - lexeme:fut
+  - lexeme:fiesta
+  - lexeme:después
+  - lexeme:ahora
+  - lexeme:pronto
+  - lexeme:temprano
+- id: es.cf10.would
+  kind: lesson
+  introduces:
+  - lexeme:cond
+  - lexeme:ayudar
+  - lexeme:hoy
+  - lexeme:tarde
+  - lexeme:entonces
+sentences:
+- id: s.cf10.1
+  node: es.cf10.used-to
+  forms:
+    es-Latn/standard:
+      text: Yo vivía en Cuba.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: vivía, lexemes: [{lexeme: vivir, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en}, {surface: Cuba, lexeme: cuba}]
+      reverse: '[Yo] vivía en Cuba'
+  translations:
+    en: |-
+      I used to live in Cuba.
+      I lived in Cuba.
+      I was living in Cuba.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf10.2
+  node: es.cf10.used-to
+  forms:
+    es-Latn/standard:
+      text: Antes yo vivía en Miami.
+      tokens: [{surface: Antes, lexeme: antes}, {surface: yo, lexeme: yo}, {surface: vivía, lexemes: [{lexeme: vivir, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en}, {surface: Miami,
+          lexeme: miami}]
+      reverse: Antes [yo] vivía en Miami
+  translations:
+    en: |-
+      I used to live in Miami.
+      Before, I lived in Miami.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf10.3
+  node: es.cf10.used-to
+  forms:
+    es-Latn/standard:
+      text: Nosotros siempre comíamos arroz.
+      tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: siempre, lexeme: siempre}, {surface: comíamos, lexemes: [{lexeme: comer, base: true}, {lexeme: impf}, {lexeme: 1pl}]},
+        {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        [Nosotros] siempre comíamos arroz
+        Siempre [nosotros] comíamos arroz
+  translations:
+    en: |-
+      We always ate rice.
+      We always used to eat rice.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf10.4
+  node: es.cf10.used-to
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Dónde tú trabajabas?
+      tokens: [{surface: Dónde, lexeme: dónde}, {surface: tú, lexeme: tú}, {surface: trabajabas, lexemes: [{lexeme: trabajar, base: true}, {lexeme: impf}, {lexeme: 2sg}]}]
+      reverse: |-
+        Dónde tú trabajabas
+        Dónde trabajabas [tú]
+  translations:
+    en: |-
+      Where did you use to work?
+      Where were you working?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf10.5
+  node: es.cf10.used-to
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    es-Latn/standard:
+      text: Yo era un niño.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: era, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: niño, lexemes: [{lexeme: niño, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: |-
+        [Yo] era un niño
+        [Yo] era niño
+  translations:
+    en: |-
+      I was a child.
+      I was a boy.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf10.6
+  node: es.cf10.used-to
+  forms:
+    es-Latn/standard:
+      text: Ellos nunca hablaban inglés.
+      tokens: [{surface: Ellos, lexeme: ellos, feats: {Number: Plur}}, {surface: nunca, lexeme: nunca}, {surface: hablaban, lexemes: [{lexeme: hablar, base: true}, {lexeme: impf}, {lexeme: 3pl}]}, {surface: inglés,
+          lexemes: [{lexeme: inglés, base: true}, {lexeme: sg}]}]
+      reverse: Ellos nunca hablaban inglés
+  translations:
+    en: |-
+      They never spoke English.
+      They never used to speak English.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf10.7
+  node: es.cf10.will
+  forms:
+    es-Latn/standard:
+      text: Mañana hablaré con él.
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: hablaré, lexemes: [{lexeme: hablar, base: true}, {lexeme: fut}, {lexeme: 1sg}]}, {surface: con, lexeme: con}, {surface: él, lexeme: él}]
+      reverse: |-
+        Mañana hablaré con él
+        [Yo] hablaré con él mañana
+  translations:
+    en: |-
+      Tomorrow I'll talk to him.
+      I will talk to him tomorrow.
+      I'll speak with him tomorrow.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf10.8
+  node: es.cf10.will
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Tú irás a la fiesta?
+      tokens: [{surface: Tú, lexeme: tú}, {surface: irás, lexemes: [{lexeme: ir, base: true}, {lexeme: fut}, {lexeme: 2sg}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {
+              lexeme: fem}, {lexeme: sg}]}, {surface: fiesta, lexemes: [{lexeme: fiesta, base: true}, {lexeme: sg}]}]
+      reverse: '[Tú] irás a la fiesta'
+  translations:
+    en: |-
+      Will you go to the party?
+      Are you going to the party?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf10.9
+  node: es.cf10.will
+  forms:
+    es-Latn/standard:
+      text: Ella vendrá después.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: vendrá, lexemes: [{lexeme: venir, base: true}, {lexeme: fut}, {lexeme: 3sg}]}, {surface: después, lexeme: después}]
+      reverse: Ella vendrá después
+  translations:
+    en: |-
+      She'll come later.
+      She will come afterwards.
+      She will come later.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf10.10
+  node: es.cf10.will
+  forms:
+    es-Latn/standard:
+      text: Ahora no, pronto.
+      tokens: [{surface: Ahora, lexeme: ahora}, {surface: 'no', lexeme: 'no'}, {surface: pronto, lexeme: pronto}]
+      reverse: Ahora no pronto
+  translations:
+    en: Not now, soon.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf10.11
+  node: es.cf10.will
+  forms:
+    es-Latn/standard:
+      text: Nosotros comeremos temprano.
+      tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: comeremos, lexemes: [{lexeme: comer, base: true}, {lexeme: fut}, {lexeme: 1pl}]}, {surface: temprano, lexeme: temprano}]
+      reverse: '[Nosotros] comeremos temprano'
+  translations:
+    en: |-
+      We'll eat early.
+      We will eat early.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf10.12
+  node: es.cf10.would
+  forms:
+    es-Latn/standard:
+      text: Yo querría un café.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: querría, lexemes: [{lexeme: querer, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc},
+            {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
+      reverse: '[Yo] querría un café'
+  translations:
+    en: |-
+      I would like a coffee.
+      I'd like a coffee.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf10.13
+  node: es.cf10.would
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Me podrías ayudar?
+      tokens: [{surface: Me, lexeme: me}, {surface: podrías, lexemes: [{lexeme: poder, base: true}, {lexeme: cond}, {lexeme: 2sg}]}, {surface: ayudar, lexemes: [{lexeme: ayudar, base: true}, {lexeme: inf}]}]
+      reverse: Me podrías ayudar
+  translations:
+    en: |-
+      Could you help me?
+      Would you be able to help me?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf10.14
+  node: es.cf10.would
+  forms:
+    es-Latn/standard:
+      text: Ella viviría en Miami.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: viviría, lexemes: [{lexeme: vivir, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: en, lexeme: en}, {surface: Miami, lexeme: miami}]
+      reverse: Ella viviría en Miami
+  translations:
+    en: |-
+      She would live in Miami.
+      She'd live in Miami.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf10.15
+  node: es.cf10.would
+  forms:
+    es-Latn/standard:
+      text: Hoy yo llego tarde.
+      tokens: [{surface: Hoy, lexeme: hoy}, {surface: yo, lexeme: yo}, {surface: llego, lexemes: [{lexeme: llegar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tarde, lexeme: tarde}]
+      reverse: |-
+        Hoy [yo] llego tarde
+        [Yo] llego tarde hoy
+  translations:
+    en: |-
+      Today I'm arriving late.
+      I'm getting there late today.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf10.16
+  node: es.cf10.would
+  forms:
+    es-Latn/standard:
+      text: Entonces, ¿qué hacemos?
+      tokens: [{surface: Entonces, lexeme: entonces}, {surface: qué, lexeme: qué}, {surface: hacemos, lexemes: [{lexeme: hacer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}]
+      reverse: Entonces qué hacemos
+  translations:
+    en: |-
+      So, what do we do?
+      So what shall we do?
+      Then what do we do?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft

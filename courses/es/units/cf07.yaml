@@ -1,0 +1,430 @@
+# es's closed-first track (ADR 0162), unit 7: the object pronouns before the verb (me, te, lo, la, los, las, le,
+# les, nos), se with a reflexive verb (llamarse), gustar's pattern (me gusta), conmigo and contigo; cómo.
+# Written by the track's generator (reference library: nabu/notes/es/closed); drafted by an LLM, every sentence REVIEW.
+id: cf07
+title:
+  en: Me, you, him, her
+cefr: A1
+nodes:
+- id: es.cf07.me-you
+  kind: lesson
+  introduces:
+  - lexeme:me
+  - lexeme:ver
+  - lexeme:te
+  - lexeme:llamar
+  - lexeme:mañana
+  - lexeme:nos
+- id: es.cf07.him-her
+  kind: lesson
+  introduces:
+  - lexeme:lo
+- id: es.cf07.to-him
+  kind: lesson
+  introduces:
+  - lexeme:le
+  - lexeme:escribir
+  - lexeme:dar
+- id: es.cf07.like
+  kind: lesson
+  introduces:
+  - lexeme:gustar
+- id: es.cf07.self-with
+  kind: lesson
+  introduces:
+  - lexeme:llamarse
+  - lexeme:cómo
+  - lexeme:se
+  - lexeme:sí
+  - lexeme:contigo
+sentences:
+- id: s.cf07.1
+  node: es.cf07.me-you
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Me ves?
+      tokens: [{surface: Me, lexeme: me}, {surface: ves, lexemes: [{lexeme: ver, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      reverse: Me ves
+  translations:
+    en: |-
+      Do you see me?
+      Can you see me?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf07.2
+  node: es.cf07.me-you
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: Yo te veo.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: te, lexeme: te}, {surface: veo, lexemes: [{lexeme: ver, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: '[Yo] te veo'
+  translations:
+    en: |-
+      I see you.
+      I can see you.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf07.3
+  node: es.cf07.me-you
+  forms:
+    es-Latn/standard:
+      text: Ella me llama.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: me, lexeme: me}, {surface: llama, lexemes: [{lexeme: llamar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Ella me llama
+  translations:
+    en: |-
+      She calls me.
+      She's calling me.
+      She is calling me.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf07.4
+  node: es.cf07.me-you
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: Yo te llamo mañana.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: te, lexeme: te}, {surface: llamo, lexemes: [{lexeme: llamar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mañana, lexeme: mañana}]
+      reverse: |-
+        [Yo] te llamo mañana
+        Mañana [yo] te llamo
+  translations:
+    en: |-
+      I'll call you tomorrow.
+      I will call you tomorrow.
+      I'm calling you tomorrow.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf07.5
+  node: es.cf07.me-you
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    es-Latn/standard:
+      text: ¿Ustedes nos ven?
+      tokens: [{surface: Ustedes, lexeme: ustedes, feats: {Number: Plur}}, {surface: nos, lexeme: nos}, {surface: ven, lexemes: [{lexeme: ver, base: true}, {lexeme: pres}, {lexeme: 3pl}]}]
+      reverse: '[Ustedes] nos ven'
+  translations:
+    en: |-
+      Can you see us?
+      Do you see us?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf07.6
+  node: es.cf07.him-her
+  forms:
+    es-Latn/standard:
+      text: Yo lo veo.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: lo, lexeme: lo}, {surface: veo, lexemes: [{lexeme: ver, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: '[Yo] lo veo'
+  translations:
+    en: |-
+      I see him.
+      I can see him.
+      I see it.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf07.7
+  node: es.cf07.him-her
+  forms:
+    es-Latn/standard:
+      text: Yo la veo.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: la, lexemes: [{lexeme: lo, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: veo, lexemes: [{lexeme: ver, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: '[Yo] la veo'
+  translations:
+    en: |-
+      I see her.
+      I can see her.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf07.8
+  node: es.cf07.him-her
+  forms:
+    es-Latn/standard:
+      text: Nosotros los vemos.
+      tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: los, lexemes: [{lexeme: lo, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: vemos, lexemes: [{lexeme: ver, base: true},
+            {lexeme: pres}, {lexeme: 1pl}]}]
+      reverse: '[Nosotros] los vemos'
+  translations:
+    en: |-
+      We see them.
+      We can see them.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf07.9
+  node: es.cf07.him-her
+  forms:
+    es-Latn/standard:
+      text: ¿Dónde está el libro? No lo veo.
+      tokens: [{surface: Dónde, lexeme: dónde}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc},
+            {lexeme: sg}]}, {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}, {surface: 'No', lexeme: 'no'}, {surface: lo, lexeme: lo}, {surface: veo, lexemes: [{lexeme: ver, base: true},
+            {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: Dónde está el libro No lo veo
+  translations:
+    en: |-
+      Where's the book? I can't see it.
+      Where is the book? I don't see it.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf07.10
+  node: es.cf07.him-her
+  forms:
+    es-Latn/standard:
+      text: ¿Las casas? Yo las veo allá.
+      tokens: [{surface: Las, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: casas, lexemes: [{lexeme: casa, base: true}, {lexeme: pl}]}, {surface: Yo, lexeme: yo}, {surface: las,
+          lexemes: [{lexeme: lo, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: veo, lexemes: [{lexeme: ver, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: allá, lexeme: allá}]
+      reverse: Las casas [Yo] las veo allá
+  translations:
+    en: |-
+      The houses? I see them over there.
+      The houses? I can see them over there.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf07.11
+  node: es.cf07.to-him
+  forms:
+    es-Latn/standard:
+      text: Yo le escribo.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: le, lexeme: le}, {surface: escribo, lexemes: [{lexeme: escribir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: '[Yo] le escribo'
+  translations:
+    en: |-
+      I write to him.
+      I'm writing to her.
+      I write to her.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf07.12
+  node: es.cf07.to-him
+  forms:
+    es-Latn/standard:
+      text: Yo le hablo en español.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: le, lexeme: le}, {surface: hablo, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: en, lexeme: en}, {surface: español,
+          lexemes: [{lexeme: español, base: true}, {lexeme: sg}]}]
+      reverse: '[Yo] le hablo en español'
+  translations:
+    en: |-
+      I speak to him in Spanish.
+      I talk to her in Spanish.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf07.13
+  node: es.cf07.to-him
+  forms:
+    es-Latn/standard:
+      text: Yo les escribo.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: les, lexemes: [{lexeme: le, base: true}, {lexeme: pl}]}, {surface: escribo, lexemes: [{lexeme: escribir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: '[Yo] les escribo'
+  translations:
+    en: |-
+      I write to them.
+      I'm writing to them.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf07.14
+  node: es.cf07.to-him
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Le das el libro?
+      tokens: [{surface: Le, lexeme: le}, {surface: das, lexemes: [{lexeme: dar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}]
+      reverse: Le das el libro
+  translations:
+    en: |-
+      Are you giving him the book?
+      Are you giving her the book?
+      Do you give him the book?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf07.15
+  node: es.cf07.like
+  forms:
+    es-Latn/standard:
+      text: Me gusta el café.
+      tokens: [{surface: Me, lexeme: me}, {surface: gusta, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
+      reverse: Me gusta el café
+  translations:
+    en: |-
+      I like coffee.
+      I like the coffee.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf07.16
+  node: es.cf07.like
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Te gusta la playa?
+      tokens: [{surface: Te, lexeme: te}, {surface: gusta, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]},
+        {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}]
+      reverse: Te gusta la playa
+  translations:
+    en: Do you like the beach?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf07.17
+  node: es.cf07.like
+  forms:
+    es-Latn/standard:
+      text: A mí me gusta.
+      tokens: [{surface: A, lexeme: a}, {surface: mí, lexeme: mí}, {surface: me, lexeme: me}, {surface: gusta, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: A mí me gusta
+  translations:
+    en: |-
+      I like it.
+      I do like it.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf07.18
+  node: es.cf07.like
+  forms:
+    es-Latn/standard:
+      text: Nos gustan los libros.
+      tokens: [{surface: Nos, lexeme: nos}, {surface: gustan, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: los, lexemes: [{lexeme: el, base: true}, {lexeme: masc},
+            {lexeme: pl}]}, {surface: libros, lexemes: [{lexeme: libro, base: true}, {lexeme: pl}]}]
+      reverse: Nos gustan los libros
+  translations:
+    en: |-
+      We like books.
+      We like the books.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf07.19
+  node: es.cf07.like
+  forms:
+    es-Latn/standard:
+      text: No le gusta el arroz.
+      tokens: [{surface: 'No', lexeme: 'no'}, {surface: le, lexeme: le}, {surface: gusta, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true},
+            {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: No le gusta el arroz
+  translations:
+    en: |-
+      He doesn't like rice.
+      She doesn't like rice.
+      He does not like rice.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf07.20
+  node: es.cf07.self-with
+  forms:
+    es-Latn/standard:
+      text: Me llamo Marisol.
+      tokens: [{surface: Me, lexeme: me}, {surface: llamo, lexemes: [{lexeme: llamarse, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Marisol, lexeme: marisol}]
+      reverse: Me llamo Marisol
+  translations:
+    en: |-
+      My name is Marisol.
+      I'm Marisol.
+      I am called Marisol.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf07.21
+  node: es.cf07.self-with
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Cómo te llamas?
+      tokens: [{surface: Cómo, lexeme: cómo}, {surface: te, lexeme: te}, {surface: llamas, lexemes: [{lexeme: llamarse, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      reverse: Cómo te llamas
+  translations:
+    en: |-
+      What's your name?
+      What is your name?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf07.22
+  node: es.cf07.self-with
+  forms:
+    es-Latn/standard:
+      text: Él se llama Pepe.
+      tokens: [{surface: Él, lexeme: él}, {surface: se, lexeme: se}, {surface: llama, lexemes: [{lexeme: llamarse, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Pepe, lexeme: pepe}]
+      reverse: |-
+        Él se llama Pepe
+        Se llama Pepe
+  translations:
+    en: |-
+      His name is Pepe.
+      He is called Pepe.
+      He's called Pepe.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf07.23
+  node: es.cf07.self-with
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: Sí, yo voy contigo.
+      tokens: [{surface: Sí, lexeme: sí}, {surface: yo, lexeme: yo}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: contigo, lexeme: contigo}]
+      reverse: Sí [yo] voy contigo
+  translations:
+    en: |-
+      Yes, I'm going with you.
+      Yes, I'll go with you.
+      Yes, I'm coming with you.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf07.24
+  node: es.cf07.self-with
+  forms:
+    es-Latn/standard:
+      text: Ella va con nosotros.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: va, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: con, lexeme: con}, {surface: nosotros, lexeme: nosotros, feats: {
+            Number: Plur}}]
+      reverse: Ella va con nosotros
+  translations:
+    en: |-
+      She is going with us.
+      She's coming with us.
+      She is coming with us.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft

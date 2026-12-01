@@ -297,6 +297,29 @@ lexemes:
   notes: {en: 'La alfombra: a carpet or a rug. With f, never ph. In Miami many say la carpeta, from English carpet; in Spanish una carpeta is a folder.'}
   form: alfombra
   spelled: {es-Latn/standard: [alfombra]}
+- id: lexeme:algo
+  pos: PRON
+  feats: {PronType: Ind}
+  gloss: {en: something; anything (in questions)}
+  notes: {en: '¿Quieres algo?: do you want anything? Algo más: something else.'}
+  form: algo
+  spelled: {es-Latn/standard: [algo]}
+- id: lexeme:alguien
+  pos: PRON
+  feats: {PronType: Ind}
+  gloss: {en: someone; anyone (in questions)}
+  notes: {en: '¿Hay alguien?: is anybody there? Its negative is nadie.'}
+  form: alguien
+  spelled: {es-Latn/standard: [alguien]}
+- id: lexeme:alguno
+  pos: DET
+  feats: {PronType: Ind}
+  gloss: {en: some; any}
+  notes: {en: 'Algún before a masculine noun: algún día, some day; alguna vez, ever; algunos amigos, some friends.'}
+  form: alguno
+  spelled: {es-Latn/standard: [alguno]}
+  allomorphs:
+  - {form: algún, before: {pos: NOUN}, spelled: {es-Latn/standard: [algún]}}  # REVIEW (closed-first track): before a noun, as bueno's buen
 - id: lexeme:allá
   pos: ADV
   feats: {PronType: Dem}
@@ -771,6 +794,13 @@ lexemes:
   notes: {en: 'Short for Caridad, after the Virgen de la Caridad del Cobre, Cuba''s patron saint.'}
   form: Cachita
   spelled: {es-Latn/standard: [Cachita]}
+- id: lexeme:cada
+  pos: DET
+  feats: {PronType: Tot}
+  gloss: {en: each; every}
+  notes: {en: 'It never changes: cada día, cada semana, cada uno (each one).'}
+  form: cada
+  spelled: {es-Latn/standard: [cada]}
 - id: lexeme:caerse
   pos: VERB
   classes: [go]
@@ -1158,6 +1188,13 @@ lexemes:
   notes: {en: 'Rice cooked in one pot with beans. Strictly, congrí is made with red beans, as in eastern Cuba, and moros y cristianos with black beans, but many families call both congrí. Write the accent: con-GRÍ.'}
   form: congrí
   spelled: {es-Latn/standard: [congrí]}
+- id: lexeme:conmigo
+  pos: PRON
+  feats: {PronType: Prs}
+  gloss: {en: with me}
+  notes: {en: 'Never con mí: ¿Vienes conmigo? Contigo is with you.'}
+  form: conmigo
+  spelled: {es-Latn/standard: [conmigo]}
 - id: lexeme:conocer
   pos: VERB
   classes: [zco]
@@ -1203,6 +1240,13 @@ lexemes:
   notes: {en: 'Contestar el teléfono, contestar un mensaje. Responder is more formal.'}
   form: contestar
   spelled: {es-Latn/standard: [contestar]}
+- id: lexeme:contigo
+  pos: PRON
+  feats: {PronType: Prs}
+  gloss: {en: with you (tú)}
+  notes: {en: 'Never con ti: voy contigo. With usted it is con usted.'}
+  form: contigo
+  spelled: {es-Latn/standard: [contigo]}
 - id: lexeme:copa
   pos: NOUN
   gloss: {en: glass (with a stem); cup (a trophy)}
@@ -1659,6 +1703,12 @@ lexemes:
   notes: {en: 'Dudo que + subjunctive: I doubt that (dudo que llegue). Lo dudo: I doubt it. Sin duda: without a doubt.'}
   form: dudar
   spelled: {es-Latn/standard: [dudar]}
+- id: lexeme:durante
+  pos: ADP
+  gloss: {en: during; for (a time)}
+  notes: {en: 'Durante el día: during the day; durante dos años: for two years.'}
+  form: durante
+  spelled: {es-Latn/standard: [durante]}
 - id: lexeme:día
   pos: NOUN
   feats: {Gender: Masc}
@@ -1791,6 +1841,12 @@ lexemes:
   notes: {en: 'Si no puedes, entonces voy yo: if you can''t, then I''ll go. It also moves a story on: Entonces, ¿qué hacemos? Said fast it can sound like tonces; write entonces.'}
   form: entonces
   spelled: {es-Latn/standard: [entonces]}
+- id: lexeme:entre
+  pos: ADP
+  gloss: {en: between; among}
+  notes: {en: 'Entre tú y yo: between you and me (yo and tú, not mí and ti).'}
+  form: entre
+  spelled: {es-Latn/standard: [entre]}
 - id: lexeme:entrevista
   pos: NOUN
   gloss: {en: interview}
@@ -2201,6 +2257,12 @@ lexemes:
   notes: {en: 'The h is silent in Spanish, so it is learned word by word: hola, hay, hoy, hacer, hablar, hermano, ahora, ahí. Lleva hache: it has an h. To tell b from v, people say b de burro, v de vaca.'}
   form: hache
   spelled: {es-Latn/standard: [hache]}
+- id: lexeme:hacia
+  pos: ADP
+  gloss: {en: toward; towards}
+  notes: {en: 'Hacia el mar: toward the sea. Without an accent: hacía (from hacer) is another word.'}
+  form: hacia
+  spelled: {es-Latn/standard: [hacia]}
 - id: lexeme:hambre
   pos: NOUN
   feats: {Gender: Fem}
@@ -2274,6 +2336,13 @@ lexemes:
   image: {file: ../../courses/images/wave.svg, license: CC0-1.0, provenance: {author: 'llm:claude@17fb3acb2f3b', status: draft}, source: Drawn for Nabu (courses/images)}
   form: hola
   spelled: {es-Latn/standard: [hola]}
+- id: lexeme:holguín
+  pos: PROPN
+  feats: {Gender: Masc}
+  gloss: {en: Holguín (a city in eastern Cuba)}
+  notes: {en: 'In the east of the island, where Yasiel comes from.'}
+  form: Holguín
+  spelled: {es-Latn/standard: [Holguín]}
 - id: lexeme:hombre
   pos: NOUN
   feats: {Gender: Masc}
@@ -2981,6 +3050,12 @@ lexemes:
   notes: {en: 'Mirar is to look at, ver to see. A before a person (mirar a Pepe), not before a thing (mirar la máquina). Cubans open sentences with ¡Mira…!: look, listen.'}
   form: mirar
   spelled: {es-Latn/standard: [mirar]}
+- id: lexeme:mismo
+  pos: DET
+  gloss: {en: same; (my)self}
+  notes: {en: 'El mismo día: the same day. Yo mismo: I myself. Ahora mismo: right now.'}
+  form: mismo
+  spelled: {es-Latn/standard: [mismo]}
 - id: lexeme:miércoles
   pos: NOUN
   feats: {Gender: Masc}
@@ -3149,6 +3224,13 @@ lexemes:
   notes: {en: 'Spanish keeps no before the verb as well: no oigo nada, I can''t hear anything. Nada más: nothing else, that''s all. De nada: you''re welcome.'}
   form: nada
   spelled: {es-Latn/standard: [nada]}
+- id: lexeme:nadie
+  pos: PRON
+  feats: {PronType: Neg}
+  gloss: {en: nobody; no one; (not) anyone}
+  notes: {en: 'After the verb, no goes before it too: no viene nadie; before it, no is not needed: nadie viene.'}
+  form: nadie
+  spelled: {es-Latn/standard: [nadie]}
 - id: lexeme:naranja-agria
   pos: NOUN
   gloss: {en: sour orange; bitter orange}
@@ -3208,6 +3290,15 @@ lexemes:
   notes: {en: 'Abuela Cachita''s nietos: Daniel, Lili and Yunior. A great-grandchild is un bisnieto. Mi nieto lindo: what every Cuban grandmother says.'}
   form: nieto
   spelled: {es-Latn/standard: [nieto]}
+- id: lexeme:ninguno
+  pos: DET
+  feats: {PronType: Neg}
+  gloss: {en: no; none; (not) any}
+  notes: {en: 'Ningún before a masculine noun: no tengo ningún problema. It is almost never plural.'}
+  form: ninguno
+  spelled: {es-Latn/standard: [ninguno]}
+  allomorphs:
+  - {form: ningún, before: {pos: NOUN}, spelled: {es-Latn/standard: [ningún]}}  # REVIEW (closed-first track): before a noun, as bueno's buen
 - id: lexeme:niño
   pos: NOUN
   chooses: [Gender]
@@ -3867,6 +3958,12 @@ lexemes:
   notes: {en: 'El puerto del Mariel, el puerto de La Habana. Puerto Rico: rich port.'}
   form: puerto
   spelled: {es-Latn/standard: [puerto]}
+- id: lexeme:pues
+  pos: SCONJ
+  gloss: {en: well; then; so}
+  notes: {en: 'Pues no sé: well, I don''t know. Bueno, pues…: OK, so…'}
+  form: pues
+  spelled: {es-Latn/standard: [pues]}
 - id: lexeme:puesto
   pos: NOUN
   gloss: {en: job; position; post}
@@ -4396,6 +4493,18 @@ lexemes:
   notes: {en: 'Sincera for a woman. Written with c, though Cubans say it with an s: sin-ce-ro. Para serte sincero: to be honest with you.'}
   form: sincero
   spelled: {es-Latn/standard: [sincero]}
+- id: lexeme:sino
+  pos: CCONJ
+  gloss: {en: but (rather)}
+  notes: {en: 'After a no: no es mi primo sino mi hermano (not my cousin but my brother). Pero is but otherwise.'}
+  form: sino
+  spelled: {es-Latn/standard: [sino]}
+- id: lexeme:sobre
+  pos: ADP
+  gloss: {en: on; about}
+  notes: {en: 'Sobre la mesa: on the table; hablar sobre Cuba: to talk about Cuba.'}
+  form: sobre
+  spelled: {es-Latn/standard: [sobre]}
 - id: lexeme:sofrito
   pos: NOUN
   gloss: {en: 'sofrito: onion, garlic and pepper fried slowly'}
@@ -4507,6 +4616,12 @@ lexemes:
   notes: {en: 'Yo también: me too.'}
   form: también
   spelled: {es-Latn/standard: [también]}
+- id: lexeme:tampoco
+  pos: ADV
+  gloss: {en: not … either; neither}
+  notes: {en: 'Yo tampoco: me neither. Its yes is también: yo también, me too.'}
+  form: tampoco
+  spelled: {es-Latn/standard: [tampoco]}
 - id: lexeme:tan
   pos: ADV
   gloss: {en: as; so}

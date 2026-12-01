@@ -1,0 +1,399 @@
+# es's closed-first track (ADR 0162), vocabulary phase, unit 2: the house and its rooms, over the closed words the
+# track has taught. Marisol's flat in Centro Habana; new sentences and a drafted story.
+# Written by the track's generator (reference library: nabu/notes/es/closed); drafted by an LLM, every sentence REVIEW.
+id: cv02
+title:
+  en: The house
+cefr: A1
+phase: vocabulary
+nodes:
+- id: es.cv02.rooms
+  kind: lesson
+  introduces:
+  - lexeme:cocina
+  - lexeme:chiquito
+  - lexeme:sala
+  - lexeme:grande
+  - lexeme:cuarto
+  - lexeme:dormir
+  - lexeme:baño
+  - lexeme:lado
+- id: es.cv02.things
+  kind: lesson
+  introduces:
+  - lexeme:sillón
+  - lexeme:ventilador
+  - lexeme:poner
+- id: es.cv02.outside
+  kind: lesson
+  introduces:
+  - lexeme:edificio
+  - lexeme:viejo
+  - lexeme:balcón
+  - lexeme:calle
+  - lexeme:jugar
+  - lexeme:patio
+  - lexeme:ropa
+  - lexeme:azotea
+  - lexeme:tender
+- id: es.cv02.story
+  kind: story
+sentences:
+- id: s.cv02.1
+  node: es.cv02.rooms
+  forms:
+    es-Latn/standard:
+      text: La cocina es chiquita.
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: cocina, lexemes: [{lexeme: cocina, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: chiquita, lexemes: [{lexeme: chiquito, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: La cocina es chiquita
+  translations:
+    en: |-
+      The kitchen is small.
+      The kitchen is tiny.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv02.2
+  node: es.cv02.rooms
+  forms:
+    es-Latn/standard:
+      text: La sala es grande.
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: sala, lexemes: [{lexeme: sala, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: grande, lexemes: [{lexeme: grande, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: La sala es grande
+  translations:
+    en: |-
+      The living room is big.
+      The living room is large.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv02.3
+  node: es.cv02.rooms
+  forms:
+    es-Latn/standard:
+      text: Nosotros tenemos dos cuartos.
+      tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: tenemos, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: dos, lexeme: dos}, {surface: cuartos,
+          lexemes: [{lexeme: cuarto, base: true}, {lexeme: pl}]}]
+      reverse: '[Nosotros] tenemos dos cuartos'
+  translations:
+    en: |-
+      We have two bedrooms.
+      We have two rooms.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv02.4
+  node: es.cv02.rooms
+  forms:
+    es-Latn/standard:
+      text: Yo duermo en mi cuarto.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: duermo, lexemes: [{lexeme: dormir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: en, lexeme: en}, {surface: mi, lexemes: [{lexeme: mi, base: true},
+            {lexeme: masc}, {lexeme: sg}]}, {surface: cuarto, lexemes: [{lexeme: cuarto, base: true}, {lexeme: sg}]}]
+      reverse: '[Yo] duermo en mi cuarto'
+  translations:
+    en: |-
+      I sleep in my room.
+      I sleep in my bedroom.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv02.5
+  node: es.cv02.rooms
+  forms:
+    es-Latn/standard:
+      text: ¿Dónde está el baño?
+      tokens: [{surface: Dónde, lexeme: dónde}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc},
+            {lexeme: sg}]}, {surface: baño, lexemes: [{lexeme: baño, base: true}, {lexeme: sg}]}]
+      reverse: Dónde está el baño
+  translations:
+    en: |-
+      Where is the bathroom?
+      Where's the bathroom?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv02.6
+  node: es.cv02.rooms
+  forms:
+    es-Latn/standard:
+      text: El baño está al lado de la cocina.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: baño, lexemes: [{lexeme: baño, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: al, lexeme: al}, {surface: lado, lexemes: [{lexeme: lado, base: true}, {lexeme: sg}]}, {surface: de, lexeme: de}, {surface: la, lexemes: [
+            {lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: cocina, lexemes: [{lexeme: cocina, base: true}, {lexeme: sg}]}]
+      reverse: El baño está al lado de la cocina
+  translations:
+    en: |-
+      The bathroom is next to the kitchen.
+      The bathroom's beside the kitchen.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv02.7
+  node: es.cv02.things
+  forms:
+    es-Latn/standard:
+      text: En la sala hay un sillón.
+      tokens: [{surface: En, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: sala, lexemes: [{lexeme: sala, base: true}, {lexeme: sg}]}, {surface: hay,
+          lexeme: hay}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: sillón, lexemes: [{lexeme: sillón, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        En la sala hay un sillón
+        Hay un sillón en la sala
+  translations:
+    en: |-
+      In the living room there is a rocking chair.
+      There's a rocking chair in the living room.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv02.8
+  node: es.cv02.things
+  forms:
+    es-Latn/standard:
+      text: Abuela siempre está en su sillón.
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: siempre, lexeme: siempre}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: en, lexeme: en}, {surface: su, lexemes: [{lexeme: su, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: sillón, lexemes: [{lexeme: sillón, base: true}, {lexeme: sg}]}]
+      reverse: Abuela siempre está en su sillón
+  translations:
+    en: |-
+      Grandma is always in her rocking chair.
+      Grandma's always in her rocking chair.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv02.9
+  node: es.cv02.things
+  forms:
+    es-Latn/standard:
+      text: ¿Dónde está el ventilador?
+      tokens: [{surface: Dónde, lexeme: dónde}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc},
+            {lexeme: sg}]}, {surface: ventilador, lexemes: [{lexeme: ventilador, base: true}, {lexeme: sg}]}]
+      reverse: Dónde está el ventilador
+  translations:
+    en: |-
+      Where is the fan?
+      Where's the fan?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv02.10
+  node: es.cv02.things
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: Hace calor. Pon el ventilador.
+      tokens: [{surface: Hace, lexemes: [{lexeme: hacer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: calor, lexemes: [{lexeme: calor, base: true}, {lexeme: sg}]}, {surface: Pon, lexemes: [{
+              lexeme: poner, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ventilador, lexemes: [{lexeme: ventilador,
+              base: true}, {lexeme: sg}]}]
+      reverse: Hace calor Pon el ventilador
+  translations:
+    en: |-
+      It's hot. Turn on the fan.
+      It's hot. Put the fan on.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv02.11
+  node: es.cv02.things
+  forms:
+    es-Latn/standard:
+      text: Los libros están sobre la mesa.
+      tokens: [{surface: Los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: libros, lexemes: [{lexeme: libro, base: true}, {lexeme: pl}]}, {surface: están, lexemes: [{lexeme: estar,
+              base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: sobre, lexeme: sobre}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mesa, lexemes: [{
+              lexeme: mesa, base: true}, {lexeme: sg}]}]
+      reverse: Los libros están sobre la mesa
+  translations:
+    en: The books are on the table.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv02.12
+  node: es.cv02.outside
+  forms:
+    es-Latn/standard:
+      text: Marisol vive en un edificio viejo.
+      tokens: [{surface: Marisol, lexeme: marisol}, {surface: vive, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en}, {surface: un, lexemes: [{lexeme: un,
+              base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: edificio, lexemes: [{lexeme: edificio, base: true}, {lexeme: sg}]}, {surface: viejo, lexemes: [{lexeme: viejo, base: true}, {lexeme: masc},
+            {lexeme: sg}]}]
+      reverse: Marisol vive en un edificio viejo
+  translations:
+    en: Marisol lives in an old building.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv02.13
+  node: es.cv02.outside
+  forms:
+    es-Latn/standard:
+      text: Su casa tiene un balcón.
+      tokens: [{surface: Su, lexemes: [{lexeme: su, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}, {surface: tiene, lexemes: [{lexeme: tener,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: balcón, lexemes: [{lexeme: balcón, base: true}, {
+              lexeme: sg}]}]
+      reverse: Su casa tiene un balcón
+  translations:
+    en: |-
+      Her home has a balcony.
+      Her house has a balcony.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv02.14
+  node: es.cv02.outside
+  forms:
+    es-Latn/standard:
+      text: Desde el balcón, ella ve la calle.
+      tokens: [{surface: Desde, lexeme: desde}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: balcón, lexemes: [{lexeme: balcón, base: true}, {lexeme: sg}]},
+        {surface: ella, lexeme: ella}, {surface: ve, lexemes: [{lexeme: ver, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]},
+        {surface: calle, lexemes: [{lexeme: calle, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Desde el balcón ella ve la calle
+        Ella ve la calle desde el balcón
+  translations:
+    en: |-
+      From the balcony, she sees the street.
+      She can see the street from the balcony.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv02.15
+  node: es.cv02.outside
+  forms:
+    es-Latn/standard:
+      text: Los niños juegan en el patio.
+      tokens: [{surface: Los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: niños, lexemes: [{lexeme: niño, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: juegan,
+          lexemes: [{lexeme: jugar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: en, lexeme: en}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: patio,
+          lexemes: [{lexeme: patio, base: true}, {lexeme: sg}]}]
+      reverse: Los niños juegan en el patio
+  translations:
+    en: |-
+      The children play in the yard.
+      The kids are playing in the yard.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv02.16
+  node: es.cv02.outside
+  forms:
+    es-Latn/standard:
+      text: La ropa está en la azotea.
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: ropa, lexemes: [{lexeme: ropa, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: azotea, lexemes: [{lexeme: azotea,
+              base: true}, {lexeme: sg}]}]
+      reverse: La ropa está en la azotea
+  translations:
+    en: |-
+      The clothes are on the roof.
+      The laundry is up on the roof.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv02.17
+  node: es.cv02.outside
+  forms:
+    es-Latn/standard:
+      text: Ella tiende la ropa allá.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: tiende, lexemes: [{lexeme: tender, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem},
+            {lexeme: sg}]}, {surface: ropa, lexemes: [{lexeme: ropa, base: true}, {lexeme: sg}]}, {surface: allá, lexeme: allá}]
+      reverse: Ella tiende la ropa allá
+  translations:
+    en: |-
+      She hangs the clothes up there.
+      She hangs the laundry out there.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+stories:
+- id: es.story.cv02
+  node: es.cv02.story
+  title:
+    en: A video call from Havana
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+  characters:
+  - id: marisol
+    speaker: f
+    name:
+      es-Latn/standard: Marisol
+  - id: daniel
+    speaker: m
+    name:
+      es-Latn/standard: Daniel
+  steps:
+  - line:
+      speaker: marisol
+      forms:
+        es-Latn/standard:
+          text: ¡Hola, Daniel! ¿Tú me ves?
+          tokens: [{surface: Hola, lexeme: hola}, {surface: Daniel, lexeme: daniel}, {surface: Tú, lexeme: tú}, {surface: me, lexeme: me}, {surface: ves, lexemes: [{lexeme: ver, base: true}, {lexeme: pres},
+                {lexeme: 2sg}]}]
+      translations:
+        en: Hi, Daniel! Can you see me?
+  - line:
+      speaker: daniel
+      forms:
+        es-Latn/standard:
+          text: Sí, tía, ¿dónde tú estás?
+          tokens: [{surface: Sí, lexeme: sí}, {surface: tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: dónde, lexeme: dónde}, {surface: tú, lexeme: tú}, {surface: estás,
+              lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      translations:
+        en: Yes, Auntie… Where are you?
+  - line:
+      speaker: marisol
+      forms:
+        es-Latn/standard:
+          text: Estoy en el balcón. Desde aquí veo la calle.
+          tokens: [{surface: Estoy, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: en, lexeme: en}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {
+                  lexeme: sg}]}, {surface: balcón, lexemes: [{lexeme: balcón, base: true}, {lexeme: sg}]}, {surface: Desde, lexeme: desde}, {surface: aquí, lexeme: aquí}, {surface: veo, lexemes: [{lexeme: ver,
+                  base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: calle, lexemes: [{lexeme: calle, base: true}, {
+                  lexeme: sg}]}]
+      translations:
+        en: I'm on the balcony. From here I can see the street.
+  - choose:
+      prompt:
+        en: Where is Marisol?
+      options:
+      - en: On the balcony
+      - en: In the kitchen
+      - en: On the roof
+      answer: 0
+  - line:
+      speaker: daniel
+      forms:
+        es-Latn/standard:
+          text: ¿Y la casa? ¿Es grande?
+          tokens: [{surface: Y, lexeme: y}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}, {surface: Es,
+              lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: grande, lexemes: [{lexeme: grande, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      translations:
+        en: And the flat? Is it big?
+  - line:
+      speaker: marisol
+      forms:
+        es-Latn/standard:
+          text: No, es chiquita. Tenemos dos cuartos y una cocina.
+          tokens: [{surface: 'No', lexeme: 'no'}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: chiquita, lexemes: [{lexeme: chiquito, base: true}, {lexeme: fem},
+                {lexeme: sg}]}, {surface: Tenemos, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: dos, lexeme: dos}, {surface: cuartos, lexemes: [{lexeme: cuarto, base: true},
+                {lexeme: pl}]}, {surface: y, lexeme: y}, {surface: una, lexemes: [{lexeme: un, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: cocina, lexemes: [{lexeme: cocina, base: true}, {lexeme: sg}]}]
+      translations:
+        en: No, it's small. We have two bedrooms and a kitchen.
+  - line:
+      speaker: marisol
+      forms:
+        es-Latn/standard:
+          text: Yunior duerme en la sala.
+          tokens: [{surface: Yunior, lexeme: yunior}, {surface: duerme, lexemes: [{lexeme: dormir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el,
+                  base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: sala, lexemes: [{lexeme: sala, base: true}, {lexeme: sg}]}]
+      translations:
+        en: Yunior sleeps in the living room.
+  - choose:
+      prompt:
+        en: Where does Yunior sleep?
+      options:
+      - en: In the living room
+      - en: On the balcony
+      - en: In the kitchen
+      answer: 0

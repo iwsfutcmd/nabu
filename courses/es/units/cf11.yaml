@@ -1,0 +1,364 @@
+# es's closed-first track (ADR 0162), unit 11: the command (habla, ven; no hables; venga, coman), the present
+# subjunctive (que venga, ojalá llueva) and the past subjunctive after si (si pudiera, iría); estar with the gerund
+# (estoy comiendo) and haber with the participle (he comido).
+# Written by the track's generator (reference library: nabu/notes/es/closed); drafted by an LLM, every sentence REVIEW.
+id: cf11
+title:
+  en: Come! I hope so
+cefr: A1
+nodes:
+- id: es.cf11.commands
+  kind: lesson
+  introduces:
+  - lexeme:imp
+  - lexeme:neg
+- id: es.cf11.wish
+  kind: lesson
+  introduces:
+  - lexeme:subj
+  - lexeme:ojalá
+  - lexeme:llover
+- id: es.cf11.if
+  kind: lesson
+  introduces:
+  - lexeme:subj.impf
+  - lexeme:viajar
+  - lexeme:mejor
+- id: es.cf11.doing
+  kind: lesson
+  introduces:
+  - lexeme:ger
+  - lexeme:haber
+  - lexeme:part
+sentences:
+- id: s.cf11.1
+  node: es.cf11.commands
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: Habla.
+      tokens: [{surface: Habla, lexemes: [{lexeme: hablar, base: true}, {lexeme: imp}, {lexeme: 2sg}]}]
+      reverse: Habla
+  translations:
+    en: |-
+      Talk!
+      Speak!
+      Say something!
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf11.2
+  node: es.cf11.commands
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: Come más.
+      tokens: [{surface: Come, lexemes: [{lexeme: comer, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: más, lexeme: más}]
+      reverse: Come más
+  translations:
+    en: Eat more.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf11.3
+  node: es.cf11.commands
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: Ven aquí.
+      tokens: [{surface: Ven, lexemes: [{lexeme: venir, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: aquí, lexeme: aquí}]
+      reverse: Ven aquí
+  translations:
+    en: Come here.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf11.4
+  node: es.cf11.commands
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: No hables.
+      tokens: [{surface: 'No', lexeme: 'no'}, {surface: hables, lexemes: [{lexeme: hablar, base: true}, {lexeme: imp}, {lexeme: neg}, {lexeme: 2sg}]}]
+      reverse: No hables
+  translations:
+    en: |-
+      Don't talk.
+      Don't speak.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf11.5
+  node: es.cf11.commands
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    es-Latn/standard:
+      text: Venga conmigo.
+      tokens: [{surface: Venga, lexemes: [{lexeme: venir, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: conmigo, lexeme: conmigo}]
+      reverse: Venga conmigo
+  translations:
+    en: Come with me.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf11.6
+  node: es.cf11.commands
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    es-Latn/standard:
+      text: No coman aquí.
+      tokens: [{surface: 'No', lexeme: 'no'}, {surface: coman, lexemes: [{lexeme: comer, base: true}, {lexeme: imp}, {lexeme: neg}, {lexeme: 3pl}]}, {surface: aquí, lexeme: aquí}]
+      reverse: No coman aquí
+  translations:
+    en: |-
+      Don't eat here.
+      Do not eat here.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf11.7
+  node: es.cf11.wish
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: Yo quiero que tú vengas.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: que}, {surface: tú, lexeme: tú}, {surface: vengas,
+          lexemes: [{lexeme: venir, base: true}, {lexeme: subj}, {lexeme: 2sg}]}]
+      reverse: |-
+        [Yo] quiero que tú vengas
+        [Yo] quiero que vengas
+  translations:
+    en: I want you to come.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf11.8
+  node: es.cf11.wish
+  forms:
+    es-Latn/standard:
+      text: Yo quiero que ella venga.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: que}, {surface: ella, lexeme: ella}, {surface: venga,
+          lexemes: [{lexeme: venir, base: true}, {lexeme: subj}, {lexeme: sg.verb}]}]
+      reverse: '[Yo] quiero que ella venga'
+  translations:
+    en: I want her to come.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf11.9
+  node: es.cf11.wish
+  forms:
+    es-Latn/standard:
+      text: Ojalá llueva.
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: llueva, lexemes: [{lexeme: llover, base: true}, {lexeme: subj}, {lexeme: sg.verb}]}]
+      reverse: Ojalá llueva
+  translations:
+    en: |-
+      I hope it rains.
+      Let's hope it rains.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf11.10
+  node: es.cf11.wish
+  forms:
+    es-Latn/standard:
+      text: Ojalá que ella esté bien.
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: que, lexeme: que}, {surface: ella, lexeme: ella}, {surface: esté, lexemes: [{lexeme: estar, base: true}, {lexeme: subj}, {lexeme: sg.verb}]}, {
+          surface: bien, lexeme: bien}]
+      reverse: |-
+        Ojalá que ella esté bien
+        Ojalá ella esté bien
+  translations:
+    en: |-
+      I hope she is well.
+      I hope she's OK.
+      I hope she is all right.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf11.11
+  node: es.cf11.wish
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: Cuando tú vengas, hablaremos.
+      tokens: [{surface: Cuando, lexeme: cuando}, {surface: tú, lexeme: tú}, {surface: vengas, lexemes: [{lexeme: venir, base: true}, {lexeme: subj}, {lexeme: 2sg}]}, {surface: hablaremos, lexemes: [{lexeme: hablar,
+              base: true}, {lexeme: fut}, {lexeme: 1pl}]}]
+      reverse: Cuando [tú] vengas hablaremos
+  translations:
+    en: |-
+      When you come, we'll talk.
+      When you come, we will talk.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf11.12
+  node: es.cf11.if
+  forms:
+    es-Latn/standard:
+      text: Si pudiera, iría.
+      tokens: [{surface: Si, lexeme: si}, {surface: pudiera, lexemes: [{lexeme: poder, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: iría, lexemes: [{lexeme: ir, base: true}, {lexeme: cond},
+            {lexeme: sg.verb}]}]
+      reverse: Si pudiera iría
+  translations:
+    en: |-
+      If I could, I would go.
+      If I could, I'd go.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf11.13
+  node: es.cf11.if
+  forms:
+    es-Latn/standard:
+      text: Si tuviera dinero, viajaría.
+      tokens: [{surface: Si, lexeme: si}, {surface: tuviera, lexemes: [{lexeme: tener, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: dinero, lexemes: [{lexeme: dinero, base: true}, {
+              lexeme: sg}]}, {surface: viajaría, lexemes: [{lexeme: viajar, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}]
+      reverse: Si tuviera dinero viajaría
+  translations:
+    en: |-
+      If I had money, I would travel.
+      If I had money, I'd travel.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf11.14
+  node: es.cf11.if
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: Si tú vinieras, sería mejor.
+      tokens: [{surface: Si, lexeme: si}, {surface: tú, lexeme: tú}, {surface: vinieras, lexemes: [{lexeme: venir, base: true}, {lexeme: subj.impf}, {lexeme: 2sg}]}, {surface: sería, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: mejor, lexemes: [{lexeme: mejor, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: Si [tú] vinieras sería mejor
+  translations:
+    en: |-
+      If you came, it would be better.
+      It would be better if you came.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf11.15
+  node: es.cf11.doing
+  forms:
+    es-Latn/standard:
+      text: Yo estoy comiendo.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: estoy, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: comiendo, lexemes: [{lexeme: comer, base: true}, {lexeme: ger}]}]
+      reverse: '[Yo] estoy comiendo'
+  translations:
+    en: |-
+      I'm eating.
+      I am eating.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf11.16
+  node: es.cf11.doing
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Qué tú estás haciendo?
+      tokens: [{surface: Qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: estás, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: haciendo, lexemes: [{lexeme: hacer,
+              base: true}, {lexeme: ger}]}]
+      reverse: |-
+        Qué tú estás haciendo
+        Qué estás [tú] haciendo
+  translations:
+    en: What are you doing?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf11.17
+  node: es.cf11.doing
+  forms:
+    es-Latn/standard:
+      text: Ella está hablando con su hermana.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: hablando, lexemes: [{lexeme: hablar, base: true}, {lexeme: ger}]},
+        {surface: con, lexeme: con}, {surface: su, lexemes: [{lexeme: su, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: hermana, lexemes: [{lexeme: hermano, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: Ella está hablando con su hermana
+  translations:
+    en: |-
+      She's talking with her sister.
+      She is talking to her sister.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf11.18
+  node: es.cf11.doing
+  forms:
+    es-Latn/standard:
+      text: Yo he comido.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: he, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: comido, lexemes: [{lexeme: comer, base: true}, {lexeme: part}]}]
+      reverse: '[Yo] he comido'
+  translations:
+    en: |-
+      I have eaten.
+      I've eaten.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf11.19
+  node: es.cf11.doing
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Tú has estado en Cuba?
+      tokens: [{surface: Tú, lexeme: tú}, {surface: has, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: estado, lexemes: [{lexeme: estar, base: true}, {lexeme: part}]},
+        {surface: en, lexeme: en}, {surface: Cuba, lexeme: cuba}]
+      reverse: '[Tú] has estado en Cuba'
+  translations:
+    en: |-
+      Have you been to Cuba?
+      Have you ever been to Cuba?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf11.20
+  node: es.cf11.doing
+  forms:
+    es-Latn/standard:
+      text: Yo nunca he ido a Cuba.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: nunca, lexeme: nunca}, {surface: he, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ido, lexemes: [{lexeme: ir, base: true},
+            {lexeme: part}]}, {surface: a, lexeme: a}, {surface: Cuba, lexeme: cuba}]
+      reverse: '[Yo] nunca he ido a Cuba'
+  translations:
+    en: |-
+      I've never been to Cuba.
+      I have never gone to Cuba.
+      I have never been to Cuba.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft

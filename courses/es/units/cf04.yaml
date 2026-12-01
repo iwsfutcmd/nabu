@@ -1,0 +1,383 @@
+# es's closed-first track (ADR 0162), unit 4: the present of regular verbs in -ar, -er and -ir in every person
+# (hablo, hablas, habla, hablamos, hablan); también, tampoco, pero, o, ni; en.
+# Written by the track's generator (reference library: nabu/notes/es/closed); drafted by an LLM, every sentence REVIEW.
+id: cf04
+title:
+  en: I speak, you eat, we live
+cefr: A1
+nodes:
+- id: es.cf04.speak
+  kind: lesson
+  introduces:
+  - lexeme:hablar
+  - lexeme:español
+  - lexeme:inglés
+- id: es.cf04.eat-live
+  kind: lesson
+  introduces:
+  - lexeme:comer
+  - lexeme:arroz
+  - lexeme:vivir
+  - lexeme:en
+  - lexeme:miami
+  - lexeme:cuba
+- id: es.cf04.also
+  kind: lesson
+  introduces:
+  - lexeme:también
+  - lexeme:tampoco
+  - lexeme:pero
+  - lexeme:o
+  - lexeme:ni
+- id: es.cf04.work
+  kind: lesson
+  introduces:
+  - lexeme:trabajar
+  - lexeme:estudiar
+sentences:
+- id: s.cf04.1
+  node: es.cf04.speak
+  forms:
+    es-Latn/standard:
+      text: Hablo español.
+      tokens: [{surface: Hablo, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: español, lexemes: [{lexeme: español, base: true}, {lexeme: sg}]}]
+      reverse: Hablo español
+  translations:
+    en: I speak Spanish.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf04.2
+  node: es.cf04.speak
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Tú hablas inglés?
+      tokens: [{surface: Tú, lexeme: tú}, {surface: hablas, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: inglés, lexemes: [{lexeme: inglés, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        [Tú] hablas inglés
+        Hablas tú inglés
+  translations:
+    en: Do you speak English?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf04.3
+  node: es.cf04.speak
+  forms:
+    es-Latn/standard:
+      text: Ella habla español y inglés.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: habla, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: español, lexemes: [{lexeme: español, base: true}, {lexeme: sg}]},
+        {surface: y, lexeme: y}, {surface: inglés, lexemes: [{lexeme: inglés, base: true}, {lexeme: sg}]}]
+      reverse: Ella habla español y inglés
+  translations:
+    en: She speaks Spanish and English.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf04.4
+  node: es.cf04.speak
+  forms:
+    es-Latn/standard:
+      text: Nosotros hablamos español.
+      tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: hablamos, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: español, lexemes: [{lexeme: español,
+              base: true}, {lexeme: sg}]}]
+      reverse: '[Nosotros] hablamos español'
+  translations:
+    en: We speak Spanish.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf04.5
+  node: es.cf04.speak
+  forms:
+    es-Latn/standard:
+      text: Ellos hablan inglés.
+      tokens: [{surface: Ellos, lexeme: ellos, feats: {Number: Plur}}, {surface: hablan, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: inglés, lexemes: [{lexeme: inglés,
+              base: true}, {lexeme: sg}]}]
+      reverse: Ellos hablan inglés
+  translations:
+    en: They speak English.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf04.6
+  node: es.cf04.speak
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    es-Latn/standard:
+      text: ¿Usted habla español?
+      tokens: [{surface: Usted, lexeme: usted}, {surface: habla, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: español, lexemes: [{lexeme: español, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Usted habla español
+        Habla usted español
+  translations:
+    en: Do you speak Spanish?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf04.7
+  node: es.cf04.eat-live
+  forms:
+    es-Latn/standard:
+      text: Como arroz.
+      tokens: [{surface: Como, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: Como arroz
+  translations:
+    en: |-
+      I eat rice.
+      I'm eating rice.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf04.8
+  node: es.cf04.eat-live
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Qué tú comes?
+      tokens: [{surface: Qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: comes, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      reverse: |-
+        Qué tú comes
+        Qué comes [tú]
+  translations:
+    en: |-
+      What do you eat?
+      What are you eating?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf04.9
+  node: es.cf04.eat-live
+  forms:
+    es-Latn/standard:
+      text: Yo vivo aquí.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: aquí, lexeme: aquí}]
+      reverse: '[Yo] vivo aquí'
+  translations:
+    en: I live here.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf04.10
+  node: es.cf04.eat-live
+  forms:
+    es-Latn/standard:
+      text: Yo vivo en Miami.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: en, lexeme: en}, {surface: Miami, lexeme: miami}]
+      reverse: '[Yo] vivo en Miami'
+  translations:
+    en: I live in Miami.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf04.11
+  node: es.cf04.eat-live
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    es-Latn/standard:
+      text: ¿Dónde ustedes viven?
+      tokens: [{surface: Dónde, lexeme: dónde}, {surface: ustedes, lexeme: ustedes, feats: {Number: Plur}}, {surface: viven, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 3pl}]}]
+      reverse: |-
+        Dónde ustedes viven
+        Dónde viven [ustedes]
+  translations:
+    en: |-
+      Where do you live?
+      Where do you all live?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf04.12
+  node: es.cf04.eat-live
+  forms:
+    es-Latn/standard:
+      text: Mi hermana vive en Cuba.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: hermana, lexemes: [{lexeme: hermano, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: vive,
+          lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en}, {surface: Cuba, lexeme: cuba}]
+      reverse: Mi hermana vive en Cuba
+  translations:
+    en: My sister lives in Cuba.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf04.13
+  node: es.cf04.also
+  forms:
+    es-Latn/standard:
+      text: Yo también.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: también, lexeme: también}]
+      reverse: Yo también
+  translations:
+    en: |-
+      Me too.
+      So do I.
+      I do too.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf04.14
+  node: es.cf04.also
+  forms:
+    es-Latn/standard:
+      text: Yo también hablo español.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: también, lexeme: también}, {surface: hablo, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: español, lexemes: [{lexeme: español,
+              base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Yo también hablo español
+        También hablo español
+  translations:
+    en: |-
+      I speak Spanish too.
+      I also speak Spanish.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf04.15
+  node: es.cf04.also
+  forms:
+    es-Latn/standard:
+      text: Yo tampoco.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tampoco, lexeme: tampoco}]
+      reverse: Yo tampoco
+  translations:
+    en: |-
+      Me neither.
+      Neither do I.
+      I don't either.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf04.16
+  node: es.cf04.also
+  forms:
+    es-Latn/standard:
+      text: Ella habla inglés, pero yo no.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: habla, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: inglés, lexemes: [{lexeme: inglés, base: true}, {lexeme: sg}]},
+        {surface: pero, lexeme: pero}, {surface: yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}]
+      reverse: Ella habla inglés pero yo no
+  translations:
+    en: |-
+      She speaks English, but I don't.
+      She speaks English, but I do not.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf04.17
+  node: es.cf04.also
+  forms:
+    es-Latn/standard:
+      text: ¿Café o agua?
+      tokens: [{surface: Café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}, {surface: o, lexeme: o}, {surface: agua, lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}]
+      reverse: Café o agua
+  translations:
+    en: Coffee or water?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf04.18
+  node: es.cf04.also
+  forms:
+    es-Latn/standard:
+      text: Yo no tengo café ni agua.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: café, lexemes: [{lexeme: café,
+              base: true}, {lexeme: sg}]}, {surface: ni, lexeme: ni}, {surface: agua, lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}]
+      reverse: '[Yo] no tengo café ni agua'
+  translations:
+    en: |-
+      I have neither coffee nor water.
+      I don't have coffee or water.
+      I have no coffee or water.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf04.19
+  node: es.cf04.work
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Dónde tú trabajas?
+      tokens: [{surface: Dónde, lexeme: dónde}, {surface: tú, lexeme: tú}, {surface: trabajas, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      reverse: |-
+        Dónde tú trabajas
+        Dónde trabajas [tú]
+  translations:
+    en: Where do you work?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf04.20
+  node: es.cf04.work
+  forms:
+    es-Latn/standard:
+      text: Yo trabajo aquí.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: aquí, lexeme: aquí}]
+      reverse: '[Yo] trabajo aquí'
+  translations:
+    en: I work here.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf04.21
+  node: es.cf04.work
+  forms:
+    es-Latn/standard:
+      text: Ellos trabajan y estudian.
+      tokens: [{surface: Ellos, lexeme: ellos, feats: {Number: Plur}}, {surface: trabajan, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: y, lexeme: y}, {surface: estudian,
+          lexemes: [{lexeme: estudiar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}]
+      reverse: Ellos trabajan y estudian
+  translations:
+    en: |-
+      They work and study.
+      They work and they study.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf04.22
+  node: es.cf04.work
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    es-Latn/standard:
+      text: ¿Usted trabaja o estudia?
+      tokens: [{surface: Usted, lexeme: usted}, {surface: trabaja, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: o, lexeme: o}, {surface: estudia, lexemes: [{lexeme: estudiar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Usted trabaja o estudia
+  translations:
+    en: |-
+      Do you work or study?
+      Do you work or go to school?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf04.23
+  node: es.cf04.work
+  forms:
+    es-Latn/standard:
+      text: Mi hermano no trabaja, estudia.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: hermano, lexemes: [{lexeme: hermano, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: 'no',
+          lexeme: 'no'}, {surface: trabaja, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: estudia, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Mi hermano no trabaja estudia
+  translations:
+    en: |-
+      My brother doesn't work, he studies.
+      My brother does not work; he studies.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft

@@ -1,0 +1,449 @@
+# es's closed-first track (ADR 0162), unit 5: verbs before an infinitive (querer, poder, saber, deber, tener que,
+# ir a); bien, mal, muy, mucho, poco, más, menos, tan.
+# Written by the track's generator (reference library: nabu/notes/es/closed); drafted by an LLM, every sentence REVIEW.
+id: cf05
+title:
+  en: I want to, I can, I have to
+cefr: A1
+nodes:
+- id: es.cf05.want
+  kind: lesson
+  introduces:
+  - lexeme:querer
+  - lexeme:inf
+- id: es.cf05.can
+  kind: lesson
+  introduces:
+  - lexeme:poder
+  - lexeme:saber
+- id: es.cf05.must
+  kind: lesson
+  introduces:
+  - lexeme:tener-que
+  - lexeme:deber
+  - lexeme:ir
+  - lexeme:a
+  - lexeme:hacer
+- id: es.cf05.very
+  kind: lesson
+  introduces:
+  - lexeme:bien
+  - lexeme:muy
+  - lexeme:mal
+  - lexeme:mucho
+  - lexeme:poco
+  - lexeme:más
+  - lexeme:menos
+  - lexeme:por-favor
+  - lexeme:tan
+sentences:
+- id: s.cf05.1
+  node: es.cf05.want
+  forms:
+    es-Latn/standard:
+      text: Quiero café.
+      tokens: [{surface: Quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
+      reverse: Quiero café
+  translations:
+    en: |-
+      I want coffee.
+      I'd like coffee.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf05.2
+  node: es.cf05.want
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Qué tú quieres?
+      tokens: [{surface: Qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: quieres, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      reverse: |-
+        Qué tú quieres
+        Qué quieres [tú]
+  translations:
+    en: |-
+      What do you want?
+      What would you like?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf05.3
+  node: es.cf05.want
+  forms:
+    es-Latn/standard:
+      text: Quiero comer.
+      tokens: [{surface: Quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: comer, lexemes: [{lexeme: comer, base: true}, {lexeme: inf}]}]
+      reverse: Quiero comer
+  translations:
+    en: |-
+      I want to eat.
+      I'd like to eat.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf05.4
+  node: es.cf05.want
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Tú quieres hablar con ella?
+      tokens: [{surface: Tú, lexeme: tú}, {surface: quieres, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: hablar, lexemes: [{lexeme: hablar, base: true}, {lexeme: inf}]},
+        {surface: con, lexeme: con}, {surface: ella, lexeme: ella}]
+      reverse: |-
+        [Tú] quieres hablar con ella
+        Quieres tú hablar con ella
+  translations:
+    en: |-
+      Do you want to talk to her?
+      Do you want to talk with her?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf05.5
+  node: es.cf05.want
+  forms:
+    es-Latn/standard:
+      text: Ella no quiere trabajar.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: 'no', lexeme: 'no'}, {surface: quiere, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: trabajar, lexemes: [{lexeme: trabajar,
+              base: true}, {lexeme: inf}]}]
+      reverse: Ella no quiere trabajar
+  translations:
+    en: |-
+      She doesn't want to work.
+      She does not want to work.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf05.6
+  node: es.cf05.can
+  forms:
+    es-Latn/standard:
+      text: Yo puedo hablar inglés.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: puedo, lexemes: [{lexeme: poder, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: hablar, lexemes: [{lexeme: hablar, base: true}, {lexeme: inf}]},
+        {surface: inglés, lexemes: [{lexeme: inglés, base: true}, {lexeme: sg}]}]
+      reverse: '[Yo] puedo hablar inglés'
+  translations:
+    en: I can speak English.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf05.7
+  node: es.cf05.can
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    es-Latn/standard:
+      text: ¿Usted puede hablar español?
+      tokens: [{surface: Usted, lexeme: usted}, {surface: puede, lexemes: [{lexeme: poder, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: hablar, lexemes: [{lexeme: hablar, base: true}, {lexeme: inf}]},
+        {surface: español, lexemes: [{lexeme: español, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Usted puede hablar español
+        Puede usted hablar español
+        Puede hablar español
+  translations:
+    en: Can you speak Spanish?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf05.8
+  node: es.cf05.can
+  forms:
+    es-Latn/standard:
+      text: Nosotros no podemos comer aquí.
+      tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: 'no', lexeme: 'no'}, {surface: podemos, lexemes: [{lexeme: poder, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: comer,
+          lexemes: [{lexeme: comer, base: true}, {lexeme: inf}]}, {surface: aquí, lexeme: aquí}]
+      reverse: '[Nosotros] no podemos comer aquí'
+  translations:
+    en: |-
+      We can't eat here.
+      We cannot eat here.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf05.9
+  node: es.cf05.can
+  forms:
+    es-Latn/standard:
+      text: Yo sé hablar español.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: sé, lexemes: [{lexeme: saber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: hablar, lexemes: [{lexeme: hablar, base: true}, {lexeme: inf}]},
+        {surface: español, lexemes: [{lexeme: español, base: true}, {lexeme: sg}]}]
+      reverse: '[Yo] sé hablar español'
+  translations:
+    en: |-
+      I know how to speak Spanish.
+      I can speak Spanish.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf05.10
+  node: es.cf05.can
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Tú sabes dónde vive ella?
+      tokens: [{surface: Tú, lexeme: tú}, {surface: sabes, lexemes: [{lexeme: saber, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: dónde, lexeme: dónde}, {surface: vive, lexemes: [{lexeme: vivir,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ella, lexeme: ella}]
+      reverse: |-
+        [Tú] sabes dónde vive ella
+        [Tú] sabes dónde ella vive
+        Sabes tú dónde vive ella
+  translations:
+    en: Do you know where she lives?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf05.11
+  node: es.cf05.can
+  forms:
+    es-Latn/standard:
+      text: Yo no sé.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: sé, lexemes: [{lexeme: saber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: '[Yo] no sé'
+  translations:
+    en: |-
+      I don't know.
+      I do not know.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf05.12
+  node: es.cf05.must
+  forms:
+    es-Latn/standard:
+      text: Yo tengo que trabajar.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener-que, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: tener-que}, {surface: trabajar, lexemes: [{
+              lexeme: trabajar, base: true}, {lexeme: inf}]}]
+      reverse: '[Yo] tengo que trabajar'
+  translations:
+    en: |-
+      I have to work.
+      I've got to work.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf05.13
+  node: es.cf05.must
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Tú tienes que estudiar?
+      tokens: [{surface: Tú, lexeme: tú}, {surface: tienes, lexemes: [{lexeme: tener-que, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: que, lexeme: tener-que}, {surface: estudiar, lexemes: [
+            {lexeme: estudiar, base: true}, {lexeme: inf}]}]
+      reverse: |-
+        [Tú] tienes que estudiar
+        Tienes tú que estudiar
+  translations:
+    en: Do you have to study?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf05.14
+  node: es.cf05.must
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    es-Latn/standard:
+      text: Usted debe comer.
+      tokens: [{surface: Usted, lexeme: usted}, {surface: debe, lexemes: [{lexeme: deber, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: comer, lexemes: [{lexeme: comer, base: true}, {lexeme: inf}]}]
+      reverse: |-
+        Usted debe comer
+        Debe comer
+  translations:
+    en: |-
+      You should eat.
+      You ought to eat.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf05.15
+  node: es.cf05.must
+  forms:
+    es-Latn/standard:
+      text: Nosotros debemos hablar español.
+      tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: debemos, lexemes: [{lexeme: deber, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: hablar, lexemes: [{lexeme: hablar,
+              base: true}, {lexeme: inf}]}, {surface: español, lexemes: [{lexeme: español, base: true}, {lexeme: sg}]}]
+      reverse: '[Nosotros] debemos hablar español'
+  translations:
+    en: |-
+      We should speak Spanish.
+      We ought to speak Spanish.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf05.16
+  node: es.cf05.must
+  forms:
+    es-Latn/standard:
+      text: Yo voy a comer.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: comer, lexemes: [{lexeme: comer, base: true},
+            {lexeme: inf}]}]
+      reverse: '[Yo] voy a comer'
+  translations:
+    en: |-
+      I'm going to eat.
+      I am going to eat.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf05.17
+  node: es.cf05.must
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Qué tú vas a hacer?
+      tokens: [{surface: Qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: vas, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: a, lexeme: a}, {surface: hacer, lexemes: [
+            {lexeme: hacer, base: true}, {lexeme: inf}]}]
+      reverse: |-
+        Qué tú vas a hacer
+        Qué vas [tú] a hacer
+  translations:
+    en: What are you going to do?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf05.18
+  node: es.cf05.very
+  forms:
+    es-Latn/standard:
+      text: Yo estoy bien.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: estoy, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bien, lexeme: bien}]
+      reverse: '[Yo] estoy bien'
+  translations:
+    en: |-
+      I'm fine.
+      I am well.
+      I'm good.
+      I'm OK.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf05.19
+  node: es.cf05.very
+  forms:
+    es-Latn/standard:
+      text: Yo estoy muy bien.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: estoy, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: muy, lexeme: muy}, {surface: bien, lexeme: bien}]
+      reverse: '[Yo] estoy muy bien'
+  translations:
+    en: |-
+      I'm very well.
+      I am very well.
+      I'm really good.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf05.20
+  node: es.cf05.very
+  forms:
+    es-Latn/standard:
+      text: Yo hablo inglés muy mal.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: hablo, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: inglés, lexemes: [{lexeme: inglés, base: true}, {lexeme: sg}]},
+        {surface: muy, lexeme: muy}, {surface: mal, lexeme: mal}]
+      reverse: |-
+        [Yo] hablo inglés muy mal
+        [Yo] hablo muy mal inglés
+  translations:
+    en: |-
+      I speak English very badly.
+      My English is very bad.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf05.21
+  node: es.cf05.very
+  forms:
+    es-Latn/standard:
+      text: Yo trabajo mucho.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc},
+            {lexeme: sg}]}]
+      reverse: '[Yo] trabajo mucho'
+  translations:
+    en: |-
+      I work a lot.
+      I work hard.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf05.22
+  node: es.cf05.very
+  forms:
+    es-Latn/standard:
+      text: Yo como poco.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: como, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: poco, lexeme: poco}]
+      reverse: '[Yo] como poco'
+  translations:
+    en: |-
+      I eat little.
+      I don't eat much.
+      I eat very little.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf05.23
+  node: es.cf05.very
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Tú quieres más café?
+      tokens: [{surface: Tú, lexeme: tú}, {surface: quieres, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: más, lexeme: más}, {surface: café, lexemes: [{lexeme: café,
+              base: true}, {lexeme: sg}]}]
+      reverse: |-
+        [Tú] quieres más café
+        Quieres tú más café
+  translations:
+    en: |-
+      Do you want more coffee?
+      Would you like more coffee?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf05.24
+  node: es.cf05.very
+  forms:
+    es-Latn/standard:
+      text: Menos agua, por favor.
+      tokens: [{surface: Menos, lexeme: menos}, {surface: agua, lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}]
+      reverse: Menos agua por favor
+  translations:
+    en: Less water, please.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf05.25
+  node: es.cf05.very
+  forms:
+    es-Latn/standard:
+      text: ¡Ella es tan cubana!
+      tokens: [{surface: Ella, lexeme: ella}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tan, lexeme: tan}, {surface: cubana, lexemes: [{lexeme: cubano,
+              base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: Ella es tan cubana
+  translations:
+    en: |-
+      She is so Cuban!
+      She's so Cuban!
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft

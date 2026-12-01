@@ -1,0 +1,469 @@
+# es's closed-first track (ADR 0162), vocabulary phase, unit 1: greetings and the family, over the closed words the
+# track has taught. The main track's family (courses/es/README.md); new sentences and a drafted story.
+# Written by the track's generator (reference library: nabu/notes/es/closed); drafted by an LLM, every sentence REVIEW.
+id: cv01
+title:
+  en: ¿Qué bolá? The family
+cefr: A1
+phase: vocabulary
+nodes:
+- id: es.cv01.hello
+  kind: lesson
+  introduces:
+  - lexeme:hola
+  - lexeme:buenos-días
+  - lexeme:qué-bolá
+  - lexeme:mucho-gusto
+  - lexeme:adiós
+  - lexeme:daniel
+  - lexeme:señora
+  - lexeme:buenas-tardes
+  - lexeme:don
+  - lexeme:ofelia
+- id: es.cv01.family
+  kind: lesson
+  introduces:
+  - lexeme:abuela
+  - lexeme:mami
+  - lexeme:papi
+  - lexeme:cienfuegos
+  - lexeme:lili
+- id: es.cv01.cousins
+  kind: lesson
+  introduces:
+  - lexeme:yunior
+  - lexeme:tío
+  - lexeme:habana
+  - lexeme:nieto
+- id: es.cv01.friend
+  kind: lesson
+  introduces:
+  - lexeme:yasiel
+  - lexeme:holguín
+- id: es.cv01.story
+  kind: story
+sentences:
+- id: s.cv01.1
+  node: es.cv01.hello
+  forms:
+    es-Latn/standard:
+      text: ¡Hola!
+      tokens: [{surface: Hola, lexeme: hola}]
+      reverse: Hola
+  translations:
+    en: |-
+      Hello!
+      Hi!
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv01.2
+  node: es.cv01.hello
+  forms:
+    es-Latn/standard:
+      text: ¡Buenos días!
+      tokens: [{surface: Buenos, lexeme: buenos-días}, {surface: días, lexeme: buenos-días}]
+      reverse: Buenos días
+  translations:
+    en: Good morning!
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv01.3
+  node: es.cv01.hello
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¡Qué bolá!
+      tokens: [{surface: Qué, lexeme: qué-bolá}, {surface: bolá, lexeme: qué-bolá}]
+      reverse: Qué bolá
+  translations:
+    en: |-
+      What's up!
+      Hey, what's up!
+      How's it going!
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv01.4
+  node: es.cv01.hello
+  forms:
+    es-Latn/standard:
+      text: Mucho gusto.
+      tokens: [{surface: Mucho, lexeme: mucho-gusto}, {surface: gusto, lexeme: mucho-gusto}]
+      reverse: Mucho gusto
+  translations:
+    en: |-
+      Nice to meet you.
+      Pleased to meet you.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv01.5
+  node: es.cv01.hello
+  forms:
+    es-Latn/standard:
+      text: ¡Adiós!
+      tokens: [{surface: Adiós, lexeme: adiós}]
+      reverse: Adiós
+  translations:
+    en: |-
+      Goodbye!
+      Bye!
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv01.6
+  node: es.cv01.hello
+  forms:
+    es-Latn/standard:
+      text: Me llamo Daniel.
+      tokens: [{surface: Me, lexeme: me}, {surface: llamo, lexemes: [{lexeme: llamarse, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Daniel, lexeme: daniel}]
+      reverse: Me llamo Daniel
+  translations:
+    en: |-
+      My name is Daniel.
+      I'm Daniel.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv01.7
+  node: es.cv01.hello
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    es-Latn/standard:
+      text: Mucho gusto, señora.
+      tokens: [{surface: Mucho, lexeme: mucho-gusto}, {surface: gusto, lexeme: mucho-gusto}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}]
+      reverse: Mucho gusto señora
+  translations:
+    en: |-
+      Nice to meet you, ma'am.
+      Pleased to meet you, madam.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv01.8
+  node: es.cv01.hello
+  forms:
+    es-Latn/standard:
+      text: ¡Buenas tardes!
+      tokens: [{surface: Buenas, lexeme: buenas-tardes}, {surface: tardes, lexeme: buenas-tardes}]
+      reverse: Buenas tardes
+  translations:
+    en: Good afternoon!
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv01.9
+  node: es.cv01.hello
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    es-Latn/standard:
+      text: ¡Buenas tardes, doña Ofelia!
+      tokens: [{surface: Buenas, lexeme: buenas-tardes}, {surface: tardes, lexeme: buenas-tardes}, {surface: doña, lexemes: [{lexeme: don, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}]
+      reverse: Buenas tardes doña Ofelia
+  translations:
+    en: Good afternoon, Doña Ofelia!
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv01.10
+  node: es.cv01.family
+  forms:
+    es-Latn/standard:
+      text: Esta es mi abuela.
+      tokens: [{surface: Esta, lexemes: [{lexeme: este, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [
+            {lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: Esta es mi abuela
+  translations:
+    en: |-
+      This is my grandmother.
+      This is my grandma.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv01.11
+  node: es.cv01.family
+  forms:
+    es-Latn/standard:
+      text: Mi abuelo se llama Pepe.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: se, lexeme: se}, {surface: llama,
+          lexemes: [{lexeme: llamarse, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Pepe, lexeme: pepe}]
+      reverse: Mi abuelo se llama Pepe
+  translations:
+    en: |-
+      My grandfather's name is Pepe.
+      My grandpa is called Pepe.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv01.12
+  node: es.cv01.family
+  forms:
+    es-Latn/standard:
+      text: Mi mami es de Miami.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: de, lexeme: de}, {surface: Miami, lexeme: miami}]
+      reverse: Mi mami es de Miami
+  translations:
+    en: |-
+      My mom is from Miami.
+      My mother is from Miami.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv01.13
+  node: es.cv01.family
+  forms:
+    es-Latn/standard:
+      text: Mi papi es de Cienfuegos.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: papi, lexemes: [{lexeme: papi, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: de, lexeme: de}, {surface: Cienfuegos, lexeme: cienfuegos}]
+      reverse: Mi papi es de Cienfuegos
+  translations:
+    en: |-
+      My dad is from Cienfuegos.
+      My father is from Cienfuegos.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv01.14
+  node: es.cv01.family
+  forms:
+    es-Latn/standard:
+      text: Yo tengo una hermana, Lili.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: una, lexemes: [{lexeme: un, base: true}, {lexeme: fem}, {lexeme: sg}]},
+        {surface: hermana, lexemes: [{lexeme: hermano, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Lili, lexeme: lili}]
+      reverse: '[Yo] tengo una hermana Lili'
+  translations:
+    en: |-
+      I have a sister, Lili.
+      I've got a sister, Lili.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv01.15
+  node: es.cv01.cousins
+  forms:
+    es-Latn/standard:
+      text: Yunior es mi primo.
+      tokens: [{surface: Yunior, lexeme: yunior}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {
+              lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: Yunior es mi primo
+  translations:
+    en: Yunior is my cousin.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv01.16
+  node: es.cv01.cousins
+  forms:
+    es-Latn/standard:
+      text: Su mami es mi tía Marisol.
+      tokens: [{surface: Su, lexemes: [{lexeme: su, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem},
+            {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}]
+      reverse: Su mami es mi tía Marisol
+  translations:
+    en: |-
+      His mom is my aunt Marisol.
+      His mother is my aunt Marisol.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv01.17
+  node: es.cv01.cousins
+  forms:
+    es-Latn/standard:
+      text: Ellos viven en La Habana.
+      tokens: [{surface: Ellos, lexeme: ellos, feats: {Number: Plur}}, {surface: viven, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: en, lexeme: en}, {surface: La, lexemes: [
+            {lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana}]
+      reverse: Ellos viven en La Habana
+  translations:
+    en: They live in Havana.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv01.18
+  node: es.cv01.cousins
+  forms:
+    es-Latn/standard:
+      text: Abuela tiene cuatro nietos.
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: tiene, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cuatro, lexeme: cuatro},
+        {surface: nietos, lexemes: [{lexeme: nieto, base: true}, {lexeme: pl}]}]
+      reverse: Abuela tiene cuatro nietos
+  translations:
+    en: |-
+      Grandma has four grandchildren.
+      Grandmother has four grandchildren.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv01.19
+  node: es.cv01.cousins
+  forms:
+    es-Latn/standard:
+      text: Toda mi familia es cubana.
+      tokens: [{surface: Toda, lexemes: [{lexeme: todo, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [
+            {lexeme: familia, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cubana, lexemes: [{lexeme: cubano, base: true}, {
+              lexeme: fem}, {lexeme: sg}]}]
+      reverse: Toda mi familia es cubana
+  translations:
+    en: |-
+      My whole family is Cuban.
+      All my family is Cuban.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv01.20
+  node: es.cv01.friend
+  forms:
+    es-Latn/standard:
+      text: Yasiel es mi amigo.
+      tokens: [{surface: Yasiel, lexeme: yasiel}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {
+              lexeme: sg}]}, {surface: amigo, lexemes: [{lexeme: amigo, base: true}, {lexeme: sg}]}]
+      reverse: Yasiel es mi amigo
+  translations:
+    en: Yasiel is my friend.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv01.21
+  node: es.cv01.friend
+  forms:
+    es-Latn/standard:
+      text: Él es de Holguín.
+      tokens: [{surface: Él, lexeme: él}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: de, lexeme: de}, {surface: Holguín, lexeme: holguín}]
+      reverse: Él es de Holguín
+  translations:
+    en: |-
+      He is from Holguín.
+      He's from Holguín.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv01.22
+  node: es.cv01.friend
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Y tu familia? ¿Dónde vive?
+      tokens: [{surface: Y, lexeme: y}, {surface: tu, lexemes: [{lexeme: tu, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true}, {lexeme: sg}]}, {surface: Dónde,
+          lexeme: dónde}, {surface: vive, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Y tu familia Dónde vive
+  translations:
+    en: |-
+      And your family? Where does it live?
+      And your family? Where do they live?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+stories:
+- id: es.story.cv01
+  node: es.cv01.story
+  title:
+    en: Meet the family
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+  characters:
+  - id: daniel
+    speaker: m
+    name:
+      es-Latn/standard: Daniel
+  - id: yasiel
+    speaker: m
+    name:
+      es-Latn/standard: Yasiel
+  steps:
+  - line:
+      speaker: yasiel
+      forms:
+        es-Latn/standard:
+          text: ¡Qué bolá, Daniel!
+          tokens: [{surface: Qué, lexeme: qué-bolá}, {surface: bolá, lexeme: qué-bolá}, {surface: Daniel, lexeme: daniel}]
+      translations:
+        en: What's up, Daniel!
+  - line:
+      speaker: daniel
+      forms:
+        es-Latn/standard:
+          text: ¡Hola, Yasiel! Esta es mi abuela.
+          tokens: [{surface: Hola, lexeme: hola}, {surface: Yasiel, lexeme: yasiel}, {surface: Esta, lexemes: [{lexeme: este, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+                  base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true},
+                {lexeme: sg}]}]
+      translations:
+        en: Hi, Yasiel! This is my grandma.
+  - line:
+      speaker: yasiel
+      forms:
+        es-Latn/standard:
+          text: Mucho gusto, señora.
+          tokens: [{surface: Mucho, lexeme: mucho-gusto}, {surface: gusto, lexeme: mucho-gusto}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}]
+      translations:
+        en: Nice to meet you, ma'am.
+  - choose:
+      prompt:
+        en: Who does Daniel introduce?
+      options:
+      - en: His grandmother
+      - en: His sister
+      - en: His aunt
+      answer: 0
+  - line:
+      speaker: daniel
+      forms:
+        es-Latn/standard:
+          text: Mi abuelo está en el parque.
+          tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [
+                {lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: parque,
+              lexemes: [{lexeme: parque, base: true}, {lexeme: sg}]}]
+      translations:
+        en: My grandpa is in the park.
+  - line:
+      speaker: yasiel
+      forms:
+        es-Latn/standard:
+          text: ¿Y tu hermana Lili?
+          tokens: [{surface: Y, lexeme: y}, {surface: tu, lexemes: [{lexeme: tu, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: hermana, lexemes: [{lexeme: hermano, base: true}, {lexeme: fem}, {
+                  lexeme: sg}]}, {surface: Lili, lexeme: lili}]
+      translations:
+        en: And your sister Lili?
+  - line:
+      speaker: daniel
+      forms:
+        es-Latn/standard:
+          text: Ella estudia. ¿Y tu familia?
+          tokens: [{surface: Ella, lexeme: ella}, {surface: estudia, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Y, lexeme: y}, {surface: tu, lexemes: [{lexeme: tu,
+                  base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true}, {lexeme: sg}]}]
+      translations:
+        en: She's studying. And your family?
+  - line:
+      speaker: yasiel
+      forms:
+        es-Latn/standard:
+          text: Mi familia vive en Holguín.
+          tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true}, {lexeme: sg}]}, {surface: vive, lexemes: [
+                {lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en}, {surface: Holguín, lexeme: holguín}]
+      translations:
+        en: My family lives in Holguín.
+  - choose:
+      prompt:
+        en: Where does Yasiel's family live?
+      options:
+      - en: In Holguín
+      - en: In Miami
+      - en: In Havana
+      answer: 0

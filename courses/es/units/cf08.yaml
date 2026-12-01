@@ -1,0 +1,400 @@
+# es's closed-first track (ADR 0162), unit 8: cuándo, cuánto, cuál, por qué; porque, que (that), si, cuando,
+# mientras, aunque; que after a comparative (más … que), como (like), lo que, quien, donde, el cual.
+# Written by the track's generator (reference library: nabu/notes/es/closed); drafted by an LLM, every sentence REVIEW.
+id: cf08
+title:
+  en: When, why, because
+cefr: A1
+nodes:
+- id: es.cf08.when-how
+  kind: lesson
+  introduces:
+  - lexeme:cuándo
+  - lexeme:cuánto
+  - lexeme:costar
+  - lexeme:cuál
+- id: es.cf08.why
+  kind: lesson
+  introduces:
+  - lexeme:porque
+  - lexeme:hambre
+  - lexeme:familia
+- id: es.cf08.that-if
+  kind: lesson
+  introduces:
+  - lexeme:creer
+  - lexeme:que
+  - lexeme:si
+  - lexeme:cuando
+  - lexeme:mientras
+  - lexeme:aunque
+  - lexeme:dinero
+- id: es.cf08.who-which
+  kind: lesson
+  introduces:
+  - lexeme:hombre
+  - lexeme:alto
+  - lexeme:que.than
+  - lexeme:como.like
+  - lexeme:lo-que
+  - lexeme:donde
+  - lexeme:cual
+  - lexeme:quien
+sentences:
+- id: s.cf08.1
+  node: es.cf08.when-how
+  forms:
+    es-Latn/standard:
+      text: ¿Cuándo viene ella?
+      tokens: [{surface: Cuándo, lexeme: cuándo}, {surface: viene, lexemes: [{lexeme: venir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ella, lexeme: ella}]
+      reverse: |-
+        Cuándo viene ella
+        Cuándo ella viene
+  translations:
+    en: |-
+      When is she coming?
+      When does she come?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf08.2
+  node: es.cf08.when-how
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Cómo estás?
+      tokens: [{surface: Cómo, lexeme: cómo}, {surface: estás, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      reverse: |-
+        Cómo estás
+        Cómo tú estás
+        Cómo estás tú
+  translations:
+    en: How are you?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf08.3
+  node: es.cf08.when-how
+  forms:
+    es-Latn/standard:
+      text: ¿Cuánto cuesta?
+      tokens: [{surface: Cuánto, lexeme: cuánto}, {surface: cuesta, lexemes: [{lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Cuánto cuesta
+  translations:
+    en: |-
+      How much does it cost?
+      How much is it?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf08.4
+  node: es.cf08.when-how
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Cuántos hermanos tienes?
+      tokens: [{surface: Cuántos, lexemes: [{lexeme: cuánto, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: hermanos, lexemes: [{lexeme: hermano, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: tienes,
+          lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      reverse: |-
+        Cuántos hermanos tienes
+        Cuántos hermanos tú tienes
+        Cuántos hermanos tienes tú
+  translations:
+    en: |-
+      How many brothers do you have?
+      How many brothers and sisters do you have?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf08.5
+  node: es.cf08.when-how
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Cuál es tu casa?
+      tokens: [{surface: Cuál, lexeme: cuál}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexemes: [{lexeme: tu, base: true}, {lexeme: fem}, {lexeme: sg}]},
+        {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}]
+      reverse: Cuál es tu casa
+  translations:
+    en: |-
+      Which one is your house?
+      Which is your house?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf08.6
+  node: es.cf08.why
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Por qué no comes?
+      tokens: [{surface: Por, lexeme: por}, {surface: qué, lexeme: qué}, {surface: 'no', lexeme: 'no'}, {surface: comes, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      reverse: |-
+        Por qué no comes
+        Por qué tú no comes
+        Por qué no comes tú
+  translations:
+    en: |-
+      Why don't you eat?
+      Why aren't you eating?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf08.7
+  node: es.cf08.why
+  forms:
+    es-Latn/standard:
+      text: Porque no tengo hambre.
+      tokens: [{surface: Porque, lexeme: porque}, {surface: 'no', lexeme: 'no'}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: hambre, lexemes: [{lexeme: hambre,
+              base: true}, {lexeme: sg}]}]
+      reverse: Porque no tengo hambre
+  translations:
+    en: |-
+      Because I'm not hungry.
+      Because I am not hungry.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf08.8
+  node: es.cf08.why
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Por qué estudias español?
+      tokens: [{surface: Por, lexeme: por}, {surface: qué, lexeme: qué}, {surface: estudias, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: español, lexemes: [{lexeme: español,
+              base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Por qué estudias español
+        Por qué tú estudias español
+  translations:
+    en: |-
+      Why are you studying Spanish?
+      Why do you study Spanish?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf08.9
+  node: es.cf08.why
+  forms:
+    es-Latn/standard:
+      text: Porque mi familia es cubana.
+      tokens: [{surface: Porque, lexeme: porque}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true}, {lexeme: sg}]},
+        {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cubana, lexemes: [{lexeme: cubano, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: Porque mi familia es cubana
+  translations:
+    en: Because my family is Cuban.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf08.10
+  node: es.cf08.that-if
+  forms:
+    es-Latn/standard:
+      text: Yo creo que sí.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: creo, lexemes: [{lexeme: creer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: que}, {surface: sí, lexeme: sí}]
+      reverse: '[Yo] creo que sí'
+  translations:
+    en: |-
+      I think so.
+      I believe so.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf08.11
+  node: es.cf08.that-if
+  forms:
+    es-Latn/standard:
+      text: Yo sé que ella vive aquí.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: sé, lexemes: [{lexeme: saber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: que}, {surface: ella, lexeme: ella}, {surface: vive,
+          lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: aquí, lexeme: aquí}]
+      reverse: '[Yo] sé que ella vive aquí'
+  translations:
+    en: |-
+      I know that she lives here.
+      I know she lives here.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf08.12
+  node: es.cf08.that-if
+  forms:
+    es-Latn/standard:
+      text: Si puedo, voy.
+      tokens: [{surface: Si, lexeme: si}, {surface: puedo, lexemes: [{lexeme: poder, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: Si puedo voy
+  translations:
+    en: |-
+      If I can, I'll go.
+      If I can, I go.
+      If I can, I will go.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf08.13
+  node: es.cf08.that-if
+  forms:
+    es-Latn/standard:
+      text: Cuando trabajo, no como.
+      tokens: [{surface: Cuando, lexeme: cuando}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: 'no', lexeme: 'no'}, {surface: como, lexemes: [
+            {lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: Cuando trabajo no como
+  translations:
+    en: |-
+      When I work, I don't eat.
+      When I'm working, I don't eat.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf08.14
+  node: es.cf08.that-if
+  forms:
+    es-Latn/standard:
+      text: Mientras ella trabaja, yo estudio.
+      tokens: [{surface: Mientras, lexeme: mientras}, {surface: ella, lexeme: ella}, {surface: trabaja, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: yo, lexeme: yo},
+        {surface: estudio, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: Mientras ella trabaja yo estudio
+  translations:
+    en: |-
+      While she works, I study.
+      While she's working, I'm studying.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf08.15
+  node: es.cf08.that-if
+  forms:
+    es-Latn/standard:
+      text: Aunque no tengo dinero, estoy bien.
+      tokens: [{surface: Aunque, lexeme: aunque}, {surface: 'no', lexeme: 'no'}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dinero, lexemes: [{lexeme: dinero,
+              base: true}, {lexeme: sg}]}, {surface: estoy, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bien, lexeme: bien}]
+      reverse: Aunque no tengo dinero estoy bien
+  translations:
+    en: |-
+      Although I have no money, I'm fine.
+      Even though I don't have money, I'm OK.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf08.16
+  node: es.cf08.who-which
+  forms:
+    es-Latn/standard:
+      text: El hombre que vive aquí es cubano.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: hombre, lexemes: [{lexeme: hombre, base: true}, {lexeme: sg}]}, {surface: que, lexeme: que}, {
+          surface: vive, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: aquí, lexeme: aquí}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: cubano, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: El hombre que vive aquí es cubano
+  translations:
+    en: |-
+      The man who lives here is Cuban.
+      The man that lives here is Cuban.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf08.17
+  node: es.cf08.who-which
+  forms:
+    es-Latn/standard:
+      text: Ella es más alta que yo.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: más, lexeme: más}, {surface: alta, lexemes: [{lexeme: alto, base: true},
+            {lexeme: fem}, {lexeme: sg}]}, {surface: que, lexeme: que.than}, {surface: yo, lexeme: yo}]
+      reverse: Ella es más alta que yo
+  translations:
+    en: |-
+      She is taller than me.
+      She's taller than I am.
+      She is taller than I am.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf08.18
+  node: es.cf08.who-which
+  forms:
+    es-Latn/standard:
+      text: Él habla como un cubano.
+      tokens: [{surface: Él, lexeme: él}, {surface: habla, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: como, lexeme: como.like}, {surface: un, lexemes: [{lexeme: un,
+              base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: Él habla como un cubano
+  translations:
+    en: |-
+      He talks like a Cuban.
+      He speaks like a Cuban.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf08.19
+  node: es.cf08.who-which
+  forms:
+    es-Latn/standard:
+      text: Lo que quiero es café.
+      tokens: [{surface: Lo, lexeme: lo-que}, {surface: que, lexeme: lo-que}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
+      reverse: Lo que quiero es café
+  translations:
+    en: |-
+      What I want is coffee.
+      What I'd like is coffee.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf08.20
+  node: es.cf08.who-which
+  forms:
+    es-Latn/standard:
+      text: La casa donde vivo
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}, {surface: donde, lexeme: donde}, {surface: vivo,
+          lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: La casa donde vivo
+  translations:
+    en: |-
+      The house where I live
+      The house I live in
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf08.21
+  node: es.cf08.who-which
+  forms:
+    es-Latn/standard:
+      text: La casa en la cual vivimos
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}, {surface: en, lexeme: en}, {surface: la,
+          lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: cual, lexeme: cual}, {surface: vivimos, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}]
+      reverse: La casa en la cual vivimos
+  translations:
+    en: |-
+      The house in which we live
+      The house we live in
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf08.22
+  node: es.cf08.who-which
+  forms:
+    es-Latn/standard:
+      text: Quien trabaja, come.
+      tokens: [{surface: Quien, lexeme: quien}, {surface: trabaja, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: come, lexemes: [{lexeme: comer, base: true}, {lexeme: pres},
+            {lexeme: 3sg}]}]
+      reverse: Quien trabaja come
+  translations:
+    en: |-
+      Whoever works, eats.
+      He who works eats.
+      Those who work eat.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft

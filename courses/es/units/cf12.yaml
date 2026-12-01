@@ -1,0 +1,348 @@
+# es's closed-first track (ADR 0162), unit 12: algo, alguien, nadie, nada; alguno and ninguno (algún, ningún);
+# cada, todo, otro, mismo; sino, pues, así; se for people in general (aquí se habla español); a pesar de.
+# Written by the track's generator (reference library: nabu/notes/es/closed); drafted by an LLM, every sentence REVIEW.
+id: cf12
+title:
+  en: Something, nobody, every
+cefr: A1
+nodes:
+- id: es.cf12.some
+  kind: lesson
+  introduces:
+  - lexeme:algo
+  - lexeme:alguien
+  - lexeme:nadie
+- id: es.cf12.any
+  kind: lesson
+  introduces:
+  - lexeme:alguno
+  - lexeme:ninguno
+  - lexeme:amigo
+- id: es.cf12.every
+  kind: lesson
+  introduces:
+  - lexeme:cada
+  - lexeme:todo
+  - lexeme:otro
+  - lexeme:mismo
+- id: es.cf12.but-so
+  kind: lesson
+  introduces:
+  - lexeme:sino
+  - lexeme:primo
+  - lexeme:pues
+  - lexeme:así
+  - lexeme:se.impersonal
+  - lexeme:a-pesar-de
+  - lexeme:hora
+sentences:
+- id: s.cf12.1
+  node: es.cf12.some
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Tú quieres algo?
+      tokens: [{surface: Tú, lexeme: tú}, {surface: quieres, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: algo, lexeme: algo}]
+      reverse: '[Tú] quieres algo'
+  translations:
+    en: |-
+      Do you want something?
+      Do you want anything?
+      Would you like something?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf12.2
+  node: es.cf12.some
+  forms:
+    es-Latn/standard:
+      text: Yo no quiero nada.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: nada, lexeme: nada}]
+      reverse: '[Yo] no quiero nada'
+  translations:
+    en: |-
+      I don't want anything.
+      I want nothing.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf12.3
+  node: es.cf12.some
+  forms:
+    es-Latn/standard:
+      text: ¿Hay alguien aquí?
+      tokens: [{surface: Hay, lexeme: hay}, {surface: alguien, lexeme: alguien}, {surface: aquí, lexeme: aquí}]
+      reverse: |-
+        Hay alguien aquí
+        Aquí hay alguien
+  translations:
+    en: |-
+      Is anyone here?
+      Is there anybody here?
+      Is someone here?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf12.4
+  node: es.cf12.some
+  forms:
+    es-Latn/standard:
+      text: No hay nadie.
+      tokens: [{surface: 'No', lexeme: 'no'}, {surface: hay, lexeme: hay}, {surface: nadie, lexeme: nadie}]
+      reverse: No hay nadie
+  translations:
+    en: |-
+      There's nobody.
+      There is no one.
+      There isn't anyone.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf12.5
+  node: es.cf12.some
+  forms:
+    es-Latn/standard:
+      text: Nadie lo sabe.
+      tokens: [{surface: Nadie, lexeme: nadie}, {surface: lo, lexeme: lo}, {surface: sabe, lexemes: [{lexeme: saber, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Nadie lo sabe
+  translations:
+    en: |-
+      Nobody knows it.
+      No one knows.
+      Nobody knows.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf12.6
+  node: es.cf12.any
+  forms:
+    es-Latn/standard:
+      text: Algún día
+      tokens: [{surface: Algún, lexemes: [{lexeme: alguno, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: día, lexemes: [{lexeme: día, base: true}, {lexeme: sg}]}]
+      reverse: Algún día
+  translations:
+    en: |-
+      Some day
+      One day
+      Someday
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf12.7
+  node: es.cf12.any
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Tú tienes algún libro?
+      tokens: [{surface: Tú, lexeme: tú}, {surface: tienes, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: algún, lexemes: [{lexeme: alguno, base: true}, {lexeme: masc},
+            {lexeme: sg}]}, {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}]
+      reverse: '[Tú] tienes algún libro'
+  translations:
+    en: |-
+      Do you have a book?
+      Do you have any book?
+      Have you got a book?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf12.8
+  node: es.cf12.any
+  forms:
+    es-Latn/standard:
+      text: Yo no tengo ningún libro.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ningún, lexemes: [{lexeme: ninguno,
+              base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}]
+      reverse: '[Yo] no tengo ningún libro'
+  translations:
+    en: |-
+      I don't have any book.
+      I have no book.
+      I don't have a single book.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf12.9
+  node: es.cf12.any
+  forms:
+    es-Latn/standard:
+      text: Algunos amigos
+      tokens: [{surface: Algunos, lexemes: [{lexeme: alguno, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: amigos, lexemes: [{lexeme: amigo, base: true}, {lexeme: pl}]}]
+      reverse: Algunos amigos
+  translations:
+    en: |-
+      Some friends
+      A few friends
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf12.10
+  node: es.cf12.every
+  forms:
+    es-Latn/standard:
+      text: Cada día
+      tokens: [{surface: Cada, lexeme: cada}, {surface: día, lexemes: [{lexeme: día, base: true}, {lexeme: sg}]}]
+      reverse: Cada día
+  translations:
+    en: |-
+      Every day
+      Each day
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf12.11
+  node: es.cf12.every
+  forms:
+    es-Latn/standard:
+      text: Todos los días
+      tokens: [{surface: Todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: días, lexemes: [
+            {lexeme: día, base: true}, {lexeme: pl}]}]
+      reverse: Todos los días
+  translations:
+    en: |-
+      Every day
+      All the days
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf12.12
+  node: es.cf12.every
+  forms:
+    es-Latn/standard:
+      text: Toda la familia está aquí.
+      tokens: [{surface: Toda, lexemes: [{lexeme: todo, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [
+            {lexeme: familia, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: aquí, lexeme: aquí}]
+      reverse: Toda la familia está aquí
+  translations:
+    en: |-
+      The whole family is here.
+      All the family is here.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf12.13
+  node: es.cf12.every
+  forms:
+    es-Latn/standard:
+      text: Otro café, por favor.
+      tokens: [{surface: Otro, lexemes: [{lexeme: otro, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}, {surface: por, lexeme: por-favor},
+        {surface: favor, lexeme: por-favor}]
+      reverse: Otro café por favor
+  translations:
+    en: Another coffee, please.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf12.14
+  node: es.cf12.every
+  forms:
+    es-Latn/standard:
+      text: El mismo día
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: mismo, lexemes: [{lexeme: mismo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: día, lexemes: [
+            {lexeme: día, base: true}, {lexeme: sg}]}]
+      reverse: El mismo día
+  translations:
+    en: The same day
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf12.15
+  node: es.cf12.every
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    es-Latn/standard:
+      text: Yo mismo lo hice.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: mismo, lexemes: [{lexeme: mismo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: lo, lexeme: lo}, {surface: hice, lexemes: [{lexeme: hacer, base: true},
+            {lexeme: pret}, {lexeme: 1sg}]}]
+      reverse: Yo mismo lo hice
+  translations:
+    en: |-
+      I did it myself.
+      I did it on my own.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf12.16
+  node: es.cf12.but-so
+  forms:
+    es-Latn/standard:
+      text: No es mi hermano, sino mi primo.
+      tokens: [{surface: 'No', lexeme: 'no'}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: hermano, lexemes: [{lexeme: hermano, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: sino, lexeme: sino}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: No es mi hermano sino mi primo
+  translations:
+    en: |-
+      He's not my brother but my cousin.
+      He isn't my brother, he's my cousin.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf12.17
+  node: es.cf12.but-so
+  forms:
+    es-Latn/standard:
+      text: Pues no sé.
+      tokens: [{surface: Pues, lexeme: pues}, {surface: 'no', lexeme: 'no'}, {surface: sé, lexemes: [{lexeme: saber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: Pues no sé
+  translations:
+    en: |-
+      Well, I don't know.
+      Well, I do not know.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf12.18
+  node: es.cf12.but-so
+  forms:
+    es-Latn/standard:
+      text: Así es.
+      tokens: [{surface: Así, lexeme: así}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Así es
+  translations:
+    en: |-
+      That's how it is.
+      That's the way it is.
+      That's right.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf12.19
+  node: es.cf12.but-so
+  forms:
+    es-Latn/standard:
+      text: Aquí se habla español.
+      tokens: [{surface: Aquí, lexeme: aquí}, {surface: se, lexeme: se.impersonal}, {surface: habla, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: español, lexemes: [
+            {lexeme: español, base: true}, {lexeme: sg}]}]
+      reverse: Aquí se habla español
+  translations:
+    en: |-
+      Spanish is spoken here.
+      They speak Spanish here.
+      People speak Spanish here.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf12.20
+  node: es.cf12.but-so
+  forms:
+    es-Latn/standard:
+      text: A pesar de la hora, vamos.
+      tokens: [{surface: A, lexeme: a-pesar-de}, {surface: pesar, lexeme: a-pesar-de}, {surface: de, lexeme: a-pesar-de}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]},
+        {surface: hora, lexemes: [{lexeme: hora, base: true}, {lexeme: sg}]}, {surface: vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}]
+      reverse: A pesar de la hora vamos
+  translations:
+    en: |-
+      In spite of the hour, we're going.
+      Despite the time, we are going.
+      Even though it's late, we're going.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft

@@ -1,0 +1,466 @@
+# es's closed-first track (ADR 0162), unit 2: the articles (el, la, los, las; un, una, unos, unas), este and ese
+# (esto, eso), qué and quién, dónde, aquí, ahí, allá, estar for where a thing is, hay (there is).
+# Written by the track's generator (reference library: nabu/notes/es/closed); drafted by an LLM, every sentence REVIEW.
+id: cf02
+title:
+  en: The, a, this, that
+cefr: A1
+nodes:
+- id: es.cf02.the-a
+  kind: lesson
+  introduces:
+  - lexeme:un
+  - lexeme:libro
+  - lexeme:el
+  - lexeme:casa
+- id: es.cf02.this-that
+  kind: lesson
+  introduces:
+  - lexeme:este
+  - lexeme:neut
+  - lexeme:qué
+  - lexeme:ese
+  - lexeme:nuevo
+- id: es.cf02.who-where
+  kind: lesson
+  introduces:
+  - lexeme:quién
+  - lexeme:dónde
+  - lexeme:estar
+  - lexeme:aquí
+  - lexeme:allá
+  - lexeme:ahí
+- id: es.cf02.there-is
+  kind: lesson
+  introduces:
+  - lexeme:hay
+  - lexeme:agua
+  - lexeme:café
+sentences:
+- id: s.cf02.1
+  node: es.cf02.the-a
+  forms:
+    es-Latn/standard:
+      text: Un libro
+      tokens: [{surface: Un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}]
+      reverse: Un libro
+  translations:
+    en: |-
+      A book
+      One book
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf02.2
+  node: es.cf02.the-a
+  forms:
+    es-Latn/standard:
+      text: El libro
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}]
+      reverse: El libro
+  translations:
+    en: The book
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf02.3
+  node: es.cf02.the-a
+  forms:
+    es-Latn/standard:
+      text: La casa
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}]
+      reverse: La casa
+  translations:
+    en: |-
+      The house
+      The home
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf02.4
+  node: es.cf02.the-a
+  forms:
+    es-Latn/standard:
+      text: Una casa
+      tokens: [{surface: Una, lexemes: [{lexeme: un, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}]
+      reverse: Una casa
+  translations:
+    en: |-
+      A house
+      A home
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf02.5
+  node: es.cf02.the-a
+  forms:
+    es-Latn/standard:
+      text: Los libros
+      tokens: [{surface: Los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: libros, lexemes: [{lexeme: libro, base: true}, {lexeme: pl}]}]
+      reverse: Los libros
+  translations:
+    en: The books
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf02.6
+  node: es.cf02.the-a
+  forms:
+    es-Latn/standard:
+      text: Las casas
+      tokens: [{surface: Las, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: casas, lexemes: [{lexeme: casa, base: true}, {lexeme: pl}]}]
+      reverse: Las casas
+  translations:
+    en: The houses
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf02.7
+  node: es.cf02.the-a
+  forms:
+    es-Latn/standard:
+      text: Unos libros
+      tokens: [{surface: Unos, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: libros, lexemes: [{lexeme: libro, base: true}, {lexeme: pl}]}]
+      reverse: Unos libros
+  translations:
+    en: |-
+      Some books
+      A few books
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf02.8
+  node: es.cf02.the-a
+  forms:
+    es-Latn/standard:
+      text: Es un libro.
+      tokens: [{surface: Es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: libro, lexemes: [
+            {lexeme: libro, base: true}, {lexeme: sg}]}]
+      reverse: Es un libro
+  translations:
+    en: |-
+      It's a book.
+      It is a book.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf02.9
+  node: es.cf02.this-that
+  forms:
+    es-Latn/standard:
+      text: Esto
+      tokens: [{surface: Esto, lexemes: [{lexeme: este, base: true}, {lexeme: neut}, {lexeme: sg}]}]
+      reverse: Esto
+  translations:
+    en: |-
+      This
+      This one
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf02.10
+  node: es.cf02.this-that
+  forms:
+    es-Latn/standard:
+      text: ¿Qué es esto?
+      tokens: [{surface: Qué, lexeme: qué}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: esto, lexemes: [{lexeme: este, base: true}, {lexeme: neut}, {lexeme: sg}]}]
+      reverse: Qué es esto
+  translations:
+    en: |-
+      What is this?
+      What's this?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf02.11
+  node: es.cf02.this-that
+  forms:
+    es-Latn/standard:
+      text: Esto es una casa.
+      tokens: [{surface: Esto, lexemes: [{lexeme: este, base: true}, {lexeme: neut}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: una, lexemes: [
+            {lexeme: un, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}]
+      reverse: Esto es una casa
+  translations:
+    en: |-
+      This is a house.
+      This is a home.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf02.12
+  node: es.cf02.this-that
+  forms:
+    es-Latn/standard:
+      text: Eso es mi libro.
+      tokens: [{surface: Eso, lexemes: [{lexeme: ese, base: true}, {lexeme: neut}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [
+            {lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}]
+      reverse: Eso es mi libro
+  translations:
+    en: |-
+      That is my book.
+      That's my book.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf02.13
+  node: es.cf02.this-that
+  forms:
+    es-Latn/standard:
+      text: Este libro
+      tokens: [{surface: Este, lexemes: [{lexeme: este, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}]
+      reverse: Este libro
+  translations:
+    en: This book
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf02.14
+  node: es.cf02.this-that
+  forms:
+    es-Latn/standard:
+      text: Esa casa
+      tokens: [{surface: Esa, lexemes: [{lexeme: ese, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}]
+      reverse: Esa casa
+  translations:
+    en: That house
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf02.15
+  node: es.cf02.this-that
+  forms:
+    es-Latn/standard:
+      text: Estas casas
+      tokens: [{surface: Estas, lexemes: [{lexeme: este, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: casas, lexemes: [{lexeme: casa, base: true}, {lexeme: pl}]}]
+      reverse: Estas casas
+  translations:
+    en: These houses
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf02.16
+  node: es.cf02.this-that
+  forms:
+    es-Latn/standard:
+      text: Esos libros son nuevos.
+      tokens: [{surface: Esos, lexemes: [{lexeme: ese, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: libros, lexemes: [{lexeme: libro, base: true}, {lexeme: pl}]}, {surface: son, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: nuevos, lexemes: [{lexeme: nuevo, base: true}, {lexeme: masc}, {lexeme: pl}]}]
+      reverse: Esos libros son nuevos
+  translations:
+    en: Those books are new.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf02.17
+  node: es.cf02.who-where
+  forms:
+    es-Latn/standard:
+      text: ¿Quién es él?
+      tokens: [{surface: Quién, lexeme: quién}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: él, lexeme: él}]
+      reverse: Quién es él
+  translations:
+    en: |-
+      Who is he?
+      Who's he?
+      Who is that?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf02.18
+  node: es.cf02.who-where
+  forms:
+    es-Latn/standard:
+      text: ¿Quién es ella?
+      tokens: [{surface: Quién, lexeme: quién}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ella, lexeme: ella}]
+      reverse: Quién es ella
+  translations:
+    en: |-
+      Who is she?
+      Who's she?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf02.19
+  node: es.cf02.who-where
+  forms:
+    es-Latn/standard:
+      text: ¿Dónde está el libro?
+      tokens: [{surface: Dónde, lexeme: dónde}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc},
+            {lexeme: sg}]}, {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}]
+      reverse: Dónde está el libro
+  translations:
+    en: |-
+      Where is the book?
+      Where's the book?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf02.20
+  node: es.cf02.who-where
+  forms:
+    es-Latn/standard:
+      text: El libro está aquí.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: aquí, lexeme: aquí}]
+      reverse: El libro está aquí
+  translations:
+    en: |-
+      The book is here.
+      The book's here.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf02.21
+  node: es.cf02.who-where
+  forms:
+    es-Latn/standard:
+      text: La casa está allá.
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: allá, lexeme: allá}]
+      reverse: La casa está allá
+  translations:
+    en: |-
+      The house is over there.
+      The house is there.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf02.22
+  node: es.cf02.who-where
+  forms:
+    es-Latn/standard:
+      text: Yo estoy aquí.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: estoy, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: aquí, lexeme: aquí}]
+      reverse: '[Yo] estoy aquí'
+  translations:
+    en: |-
+      I am here.
+      I'm here.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf02.23
+  node: es.cf02.who-where
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Dónde tú estás?
+      tokens: [{surface: Dónde, lexeme: dónde}, {surface: tú, lexeme: tú}, {surface: estás, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      reverse: |-
+        Dónde tú estás
+        Dónde estás [tú]
+  translations:
+    en: Where are you?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf02.24
+  node: es.cf02.who-where
+  forms:
+    es-Latn/standard:
+      text: Mi hermana está ahí.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: hermana, lexemes: [{lexeme: hermano, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: está,
+          lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ahí, lexeme: ahí}]
+      reverse: Mi hermana está ahí
+  translations:
+    en: |-
+      My sister is there.
+      My sister's there.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf02.25
+  node: es.cf02.there-is
+  forms:
+    es-Latn/standard:
+      text: Hay un libro aquí.
+      tokens: [{surface: Hay, lexeme: hay}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}, {surface: aquí,
+          lexeme: aquí}]
+      reverse: |-
+        Hay un libro aquí
+        Aquí hay un libro
+  translations:
+    en: |-
+      There is a book here.
+      There's a book here.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf02.26
+  node: es.cf02.there-is
+  forms:
+    es-Latn/standard:
+      text: ¿Qué hay allá?
+      tokens: [{surface: Qué, lexeme: qué}, {surface: hay, lexeme: hay}, {surface: allá, lexeme: allá}]
+      reverse: Qué hay allá
+  translations:
+    en: |-
+      What is over there?
+      What's over there?
+      What's there?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf02.27
+  node: es.cf02.there-is
+  forms:
+    es-Latn/standard:
+      text: Hay agua.
+      tokens: [{surface: Hay, lexeme: hay}, {surface: agua, lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}]
+      reverse: Hay agua
+  translations:
+    en: |-
+      There is water.
+      There's water.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf02.28
+  node: es.cf02.there-is
+  forms:
+    es-Latn/standard:
+      text: ¿Hay café?
+      tokens: [{surface: Hay, lexeme: hay}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
+      reverse: Hay café
+  translations:
+    en: |-
+      Is there coffee?
+      Is there any coffee?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf02.29
+  node: es.cf02.there-is
+  forms:
+    es-Latn/standard:
+      text: No hay agua.
+      tokens: [{surface: 'No', lexeme: 'no'}, {surface: hay, lexeme: hay}, {surface: agua, lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}]
+      reverse: No hay agua
+  translations:
+    en: |-
+      There is no water.
+      There isn't any water.
+      There's no water.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf02.30
+  node: es.cf02.there-is
+  forms:
+    es-Latn/standard:
+      text: Hay una casa allá.
+      tokens: [{surface: Hay, lexeme: hay}, {surface: una, lexemes: [{lexeme: un, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}, {surface: allá,
+          lexeme: allá}]
+      reverse: |-
+        Hay una casa allá
+        Allá hay una casa
+  translations:
+    en: |-
+      There is a house over there.
+      There's a house over there.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft

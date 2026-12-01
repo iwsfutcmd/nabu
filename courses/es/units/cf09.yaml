@@ -1,0 +1,324 @@
+# es's closed-first track (ADR 0162), unit 9: the preterite of regular verbs in every person; fui, fue (ir and ser),
+# tuve, hice; ayer, anoche, ya, todavía; nada.
+# Written by the track's generator (reference library: nabu/notes/es/closed); drafted by an LLM, every sentence REVIEW.
+id: cf09
+title:
+  en: Yesterday
+cefr: A1
+nodes:
+- id: es.cf09.yesterday
+  kind: lesson
+  introduces:
+  - lexeme:ayer
+  - lexeme:pret
+- id: es.cf09.went
+  kind: lesson
+  introduces:
+  - lexeme:anoche
+  - lexeme:bueno
+- id: es.cf09.had-did
+  kind: lesson
+  introduces:
+  - lexeme:nada
+  - lexeme:hijo
+  - lexeme:calor
+- id: es.cf09.already
+  kind: lesson
+  introduces:
+  - lexeme:ya
+  - lexeme:llegar
+  - lexeme:todavía
+sentences:
+- id: s.cf09.1
+  node: es.cf09.yesterday
+  forms:
+    es-Latn/standard:
+      text: Ayer hablé con ella.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: hablé, lexemes: [{lexeme: hablar, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: con, lexeme: con}, {surface: ella, lexeme: ella}]
+      reverse: |-
+        Ayer hablé con ella
+        [Yo] hablé con ella ayer
+  translations:
+    en: |-
+      Yesterday I talked to her.
+      I spoke with her yesterday.
+      I talked to her yesterday.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf09.2
+  node: es.cf09.yesterday
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Tú comiste?
+      tokens: [{surface: Tú, lexeme: tú}, {surface: comiste, lexemes: [{lexeme: comer, base: true}, {lexeme: pret}, {lexeme: 2sg}]}]
+      reverse: '[Tú] comiste'
+  translations:
+    en: |-
+      Did you eat?
+      Have you eaten?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf09.3
+  node: es.cf09.yesterday
+  forms:
+    es-Latn/standard:
+      text: Ella vivió en Cuba.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: vivió, lexemes: [{lexeme: vivir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: en, lexeme: en}, {surface: Cuba, lexeme: cuba}]
+      reverse: Ella vivió en Cuba
+  translations:
+    en: She lived in Cuba.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf09.4
+  node: es.cf09.yesterday
+  forms:
+    es-Latn/standard:
+      text: Nosotros trabajamos mucho.
+      tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: trabajamos, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: mucho, lexemes: [
+            {lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: '[Nosotros] trabajamos mucho'
+  translations:
+    en: |-
+      We worked a lot.
+      We worked hard.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf09.5
+  node: es.cf09.yesterday
+  forms:
+    es-Latn/standard:
+      text: Ellos estudiaron español.
+      tokens: [{surface: Ellos, lexeme: ellos, feats: {Number: Plur}}, {surface: estudiaron, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pret}, {lexeme: 3pl}]}, {surface: español, lexemes: [{lexeme: español,
+              base: true}, {lexeme: sg}]}]
+      reverse: Ellos estudiaron español
+  translations:
+    en: They studied Spanish.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf09.6
+  node: es.cf09.went
+  forms:
+    es-Latn/standard:
+      text: Ayer fui a la playa.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: fui, lexemes: [{lexeme: ir, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true},
+            {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ayer fui a la playa
+        [Yo] fui a la playa ayer
+  translations:
+    en: |-
+      Yesterday I went to the beach.
+      I went to the beach yesterday.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf09.7
+  node: es.cf09.went
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿A dónde tú fuiste?
+      tokens: [{surface: A, lexeme: a}, {surface: dónde, lexeme: dónde}, {surface: tú, lexeme: tú}, {surface: fuiste, lexemes: [{lexeme: ir, base: true}, {lexeme: pret}, {lexeme: 2sg}]}]
+      reverse: |-
+        A dónde tú fuiste
+        A dónde fuiste [tú]
+  translations:
+    en: |-
+      Where did you go?
+      Where did you go to?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf09.8
+  node: es.cf09.went
+  forms:
+    es-Latn/standard:
+      text: Anoche fuimos al parque.
+      tokens: [{surface: Anoche, lexeme: anoche}, {surface: fuimos, lexemes: [{lexeme: ir, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: al, lexeme: al}, {surface: parque, lexemes: [{lexeme: parque,
+              base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Anoche fuimos al parque
+        [Nosotros] fuimos al parque anoche
+  translations:
+    en: |-
+      Last night we went to the park.
+      We went to the park last night.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf09.9
+  node: es.cf09.went
+  forms:
+    es-Latn/standard:
+      text: Fue un buen día.
+      tokens: [{surface: Fue, lexemes: [{lexeme: ser, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: buen, lexemes: [
+            {lexeme: bueno, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: día, lexemes: [{lexeme: día, base: true}, {lexeme: sg}]}]
+      reverse: Fue un buen día
+  translations:
+    en: It was a good day.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf09.10
+  node: es.cf09.went
+  forms:
+    es-Latn/standard:
+      text: ¿Quién fue?
+      tokens: [{surface: Quién, lexeme: quién}, {surface: fue, lexemes: [{lexeme: ser, base: true}, {lexeme: pret}, {lexeme: 3sg}]}]
+      reverse: Quién fue
+  translations:
+    en: Who was it?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf09.11
+  node: es.cf09.had-did
+  forms:
+    es-Latn/standard:
+      text: Ayer ella tuvo que trabajar.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: ella, lexeme: ella}, {surface: tuvo, lexemes: [{lexeme: tener-que, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: que, lexeme: tener-que},
+        {surface: trabajar, lexemes: [{lexeme: trabajar, base: true}, {lexeme: inf}]}]
+      reverse: |-
+        Ayer ella tuvo que trabajar
+        Ella tuvo que trabajar ayer
+  translations:
+    en: |-
+      Yesterday she had to work.
+      She had to work yesterday.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf09.12
+  node: es.cf09.had-did
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Qué tú hiciste ayer?
+      tokens: [{surface: Qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: hiciste, lexemes: [{lexeme: hacer, base: true}, {lexeme: pret}, {lexeme: 2sg}]}, {surface: ayer, lexeme: ayer}]
+      reverse: |-
+        Qué tú hiciste ayer
+        Qué hiciste [tú] ayer
+  translations:
+    en: What did you do yesterday?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf09.13
+  node: es.cf09.had-did
+  forms:
+    es-Latn/standard:
+      text: Yo no hice nada.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: hice, lexemes: [{lexeme: hacer, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: nada, lexeme: nada}]
+      reverse: '[Yo] no hice nada'
+  translations:
+    en: |-
+      I didn't do anything.
+      I did nothing.
+      I did not do anything.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf09.14
+  node: es.cf09.had-did
+  forms:
+    es-Latn/standard:
+      text: Ella tuvo un hijo.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: tuvo, lexemes: [{lexeme: tener, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {
+              lexeme: sg}]}, {surface: hijo, lexemes: [{lexeme: hijo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: Ella tuvo un hijo
+  translations:
+    en: |-
+      She had a son.
+      She had a baby boy.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf09.15
+  node: es.cf09.had-did
+  forms:
+    es-Latn/standard:
+      text: Hizo mucho calor.
+      tokens: [{surface: Hizo, lexemes: [{lexeme: hacer, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: calor,
+          lexemes: [{lexeme: calor, base: true}, {lexeme: sg}]}]
+      reverse: Hizo mucho calor
+  translations:
+    en: |-
+      It was very hot.
+      It was really hot.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf09.16
+  node: es.cf09.already
+  forms:
+    es-Latn/standard:
+      text: Yo ya comí.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: ya, lexeme: ya}, {surface: comí, lexemes: [{lexeme: comer, base: true}, {lexeme: pret}, {lexeme: 1sg}]}]
+      reverse: '[Yo] ya comí'
+  translations:
+    en: |-
+      I already ate.
+      I've already eaten.
+      I have already eaten.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf09.17
+  node: es.cf09.already
+  forms:
+    es-Latn/standard:
+      text: ¿Ya llegó ella?
+      tokens: [{surface: Ya, lexeme: ya}, {surface: llegó, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: ella, lexeme: ella}]
+      reverse: |-
+        Ya llegó ella
+        Ella ya llegó
+        Ya ella llegó
+  translations:
+    en: |-
+      Has she arrived yet?
+      Did she arrive already?
+      Is she here yet?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf09.18
+  node: es.cf09.already
+  forms:
+    es-Latn/standard:
+      text: Todavía no.
+      tokens: [{surface: Todavía, lexeme: todavía}, {surface: 'no', lexeme: 'no'}]
+      reverse: Todavía no
+  translations:
+    en: Not yet.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf09.19
+  node: es.cf09.already
+  forms:
+    es-Latn/standard:
+      text: Yo todavía vivo aquí.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: todavía, lexeme: todavía}, {surface: vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: aquí, lexeme: aquí}]
+      reverse: '[Yo] todavía vivo aquí'
+  translations:
+    en: |-
+      I still live here.
+      I'm still living here.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft

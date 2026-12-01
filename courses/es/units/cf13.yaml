@@ -1,0 +1,330 @@
+# es's closed-first track (ADR 0162), unit 13: the numbers (uno to diez, doce, quince, diecinueve, veinte,
+# veinticuatro, treinta to noventa, cien, mil).
+# Written by the track's generator (reference library: nabu/notes/es/closed); drafted by an LLM, every sentence REVIEW.
+id: cf13
+title:
+  en: One, two, a hundred
+cefr: A1
+nodes:
+- id: es.cf13.one-ten
+  kind: lesson
+  introduces:
+  - lexeme:uno
+  - lexeme:dos
+  - lexeme:tres
+  - lexeme:cuatro
+  - lexeme:cinco
+  - lexeme:seis
+  - lexeme:siete
+  - lexeme:ocho
+  - lexeme:nueve
+  - lexeme:diez
+- id: es.cf13.teens
+  kind: lesson
+  introduces:
+  - lexeme:doce
+  - lexeme:quince
+  - lexeme:año
+  - lexeme:diecinueve
+  - lexeme:veinte
+  - lexeme:dólar
+  - lexeme:veinticuatro
+- id: es.cf13.tens
+  kind: lesson
+  introduces:
+  - lexeme:treinta
+  - lexeme:cincuenta
+  - lexeme:peso
+  - lexeme:sesenta
+  - lexeme:setenta
+  - lexeme:ochenta
+  - lexeme:noventa
+- id: es.cf13.hundreds
+  kind: lesson
+  introduces:
+  - lexeme:cien
+  - lexeme:mil
+sentences:
+- id: s.cf13.1
+  node: es.cf13.one-ten
+  forms:
+    es-Latn/standard:
+      text: Uno, dos.
+      tokens: [{surface: Uno, lexeme: uno}, {surface: dos, lexeme: dos}]
+      reverse: Uno dos
+  translations:
+    en: One, two.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf13.2
+  node: es.cf13.one-ten
+  forms:
+    es-Latn/standard:
+      text: Tres, cuatro.
+      tokens: [{surface: Tres, lexeme: tres}, {surface: cuatro, lexeme: cuatro}]
+      reverse: Tres cuatro
+  translations:
+    en: Three, four.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf13.3
+  node: es.cf13.one-ten
+  forms:
+    es-Latn/standard:
+      text: Cinco, seis.
+      tokens: [{surface: Cinco, lexeme: cinco}, {surface: seis, lexeme: seis}]
+      reverse: Cinco seis
+  translations:
+    en: Five, six.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf13.4
+  node: es.cf13.one-ten
+  forms:
+    es-Latn/standard:
+      text: Siete, ocho.
+      tokens: [{surface: Siete, lexeme: siete}, {surface: ocho, lexeme: ocho}]
+      reverse: Siete ocho
+  translations:
+    en: Seven, eight.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf13.5
+  node: es.cf13.one-ten
+  forms:
+    es-Latn/standard:
+      text: Nueve, diez.
+      tokens: [{surface: Nueve, lexeme: nueve}, {surface: diez, lexeme: diez}]
+      reverse: Nueve diez
+  translations:
+    en: Nine, ten.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf13.6
+  node: es.cf13.one-ten
+  forms:
+    es-Latn/standard:
+      text: Yo tengo dos hermanos.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dos, lexeme: dos}, {surface: hermanos, lexemes: [{lexeme: hermano,
+              base: true}, {lexeme: masc}, {lexeme: pl}]}]
+      reverse: '[Yo] tengo dos hermanos'
+  translations:
+    en: |-
+      I have two brothers.
+      I have two brothers and sisters.
+      I've got two brothers.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf13.7
+  node: es.cf13.one-ten
+  forms:
+    es-Latn/standard:
+      text: Ella tiene tres hijos.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: tiene, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tres, lexeme: tres}, {surface: hijos, lexemes: [{lexeme: hijo,
+              base: true}, {lexeme: masc}, {lexeme: pl}]}]
+      reverse: Ella tiene tres hijos
+  translations:
+    en: |-
+      She has three children.
+      She has three sons.
+      She's got three kids.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf13.8
+  node: es.cf13.teens
+  forms:
+    es-Latn/standard:
+      text: Yo tengo doce libros.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: doce, lexeme: doce}, {surface: libros, lexemes: [{lexeme: libro,
+              base: true}, {lexeme: pl}]}]
+      reverse: '[Yo] tengo doce libros'
+  translations:
+    en: |-
+      I have twelve books.
+      I've got twelve books.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf13.9
+  node: es.cf13.teens
+  forms:
+    es-Latn/standard:
+      text: Ella tiene quince años.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: tiene, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: quince, lexeme: quince}, {surface: años, lexemes: [{lexeme: año,
+              base: true}, {lexeme: pl}]}]
+      reverse: Ella tiene quince años
+  translations:
+    en: |-
+      She is fifteen.
+      She's fifteen years old.
+      She is fifteen years old.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf13.10
+  node: es.cf13.teens
+  forms:
+    es-Latn/standard:
+      text: Mi hermano tiene diecinueve años.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: hermano, lexemes: [{lexeme: hermano, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: tiene,
+          lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: diecinueve, lexeme: diecinueve}, {surface: años, lexemes: [{lexeme: año, base: true}, {lexeme: pl}]}]
+      reverse: Mi hermano tiene diecinueve años
+  translations:
+    en: |-
+      My brother is nineteen.
+      My brother is nineteen years old.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf13.11
+  node: es.cf13.teens
+  forms:
+    es-Latn/standard:
+      text: Veinte dólares
+      tokens: [{surface: Veinte, lexeme: veinte}, {surface: dólares, lexemes: [{lexeme: dólar, base: true}, {lexeme: pl}]}]
+      reverse: Veinte dólares
+  translations:
+    en: Twenty dollars
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf13.12
+  node: es.cf13.teens
+  forms:
+    es-Latn/standard:
+      text: Veinticuatro horas
+      tokens: [{surface: Veinticuatro, lexeme: veinticuatro}, {surface: horas, lexemes: [{lexeme: hora, base: true}, {lexeme: pl}]}]
+      reverse: Veinticuatro horas
+  translations:
+    en: Twenty-four hours
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf13.13
+  node: es.cf13.tens
+  forms:
+    es-Latn/standard:
+      text: Treinta días
+      tokens: [{surface: Treinta, lexeme: treinta}, {surface: días, lexemes: [{lexeme: día, base: true}, {lexeme: pl}]}]
+      reverse: Treinta días
+  translations:
+    en: Thirty days
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf13.14
+  node: es.cf13.tens
+  forms:
+    es-Latn/standard:
+      text: Cincuenta pesos
+      tokens: [{surface: Cincuenta, lexeme: cincuenta}, {surface: pesos, lexemes: [{lexeme: peso, base: true}, {lexeme: pl}]}]
+      reverse: Cincuenta pesos
+  translations:
+    en: Fifty pesos
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf13.15
+  node: es.cf13.tens
+  forms:
+    es-Latn/standard:
+      text: Sesenta años
+      tokens: [{surface: Sesenta, lexeme: sesenta}, {surface: años, lexemes: [{lexeme: año, base: true}, {lexeme: pl}]}]
+      reverse: Sesenta años
+  translations:
+    en: Sixty years
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf13.16
+  node: es.cf13.tens
+  forms:
+    es-Latn/standard:
+      text: Setenta dólares
+      tokens: [{surface: Setenta, lexeme: setenta}, {surface: dólares, lexemes: [{lexeme: dólar, base: true}, {lexeme: pl}]}]
+      reverse: Setenta dólares
+  translations:
+    en: Seventy dollars
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf13.17
+  node: es.cf13.tens
+  forms:
+    es-Latn/standard:
+      text: Mi abuelo tiene ochenta años.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: tiene, lexemes: [{lexeme: tener,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ochenta, lexeme: ochenta}, {surface: años, lexemes: [{lexeme: año, base: true}, {lexeme: pl}]}]
+      reverse: Mi abuelo tiene ochenta años
+  translations:
+    en: |-
+      My grandfather is eighty.
+      My grandpa is eighty years old.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf13.18
+  node: es.cf13.tens
+  forms:
+    es-Latn/standard:
+      text: ¿Cuánto cuesta? Noventa pesos.
+      tokens: [{surface: Cuánto, lexeme: cuánto}, {surface: cuesta, lexemes: [{lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Noventa, lexeme: noventa}, {surface: pesos, lexemes: [
+            {lexeme: peso, base: true}, {lexeme: pl}]}]
+      reverse: Cuánto cuesta Noventa pesos
+  translations:
+    en: |-
+      How much is it? Ninety pesos.
+      How much does it cost? Ninety pesos.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf13.19
+  node: es.cf13.hundreds
+  forms:
+    es-Latn/standard:
+      text: Cien dólares
+      tokens: [{surface: Cien, lexeme: cien}, {surface: dólares, lexemes: [{lexeme: dólar, base: true}, {lexeme: pl}]}]
+      reverse: Cien dólares
+  translations:
+    en: |-
+      A hundred dollars
+      One hundred dollars
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf13.20
+  node: es.cf13.hundreds
+  forms:
+    es-Latn/standard:
+      text: Mil pesos
+      tokens: [{surface: Mil, lexeme: mil}, {surface: pesos, lexemes: [{lexeme: peso, base: true}, {lexeme: pl}]}]
+      reverse: Mil pesos
+  translations:
+    en: |-
+      A thousand pesos
+      One thousand pesos
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf13.21
+  node: es.cf13.hundreds
+  forms:
+    es-Latn/standard:
+      text: Mil gracias.
+      tokens: [{surface: Mil, lexeme: mil}, {surface: gracias, lexeme: gracias}]
+      reverse: Mil gracias
+  translations:
+    en: |-
+      Thanks a lot.
+      Thank you so much.
+      A thousand thanks.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft

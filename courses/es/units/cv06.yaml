@@ -1,0 +1,342 @@
+# es's closed-first track (ADR 0162), vocabulary phase, unit 6: money, prices, clothes and presents, over the closed
+# words the track has taught. A present for Abuela's birthday; new sentences and a drafted story.
+# Written by the track's generator (reference library: nabu/notes/es/closed); drafted by an LLM, every sentence REVIEW.
+id: cv06
+title:
+  en: Shopping
+cefr: A1
+phase: vocabulary
+nodes:
+- id: es.cv06.money
+  kind: lesson
+  introduces:
+  - lexeme:pulóver
+  - lexeme:caro
+  - lexeme:barato
+- id: es.cv06.clothes
+  kind: lesson
+  introduces:
+  - lexeme:necesitar
+  - lexeme:zapato
+  - lexeme:talla
+  - lexeme:lindo
+  - lexeme:comprar
+  - lexeme:rojo
+  - lexeme:pagar
+- id: es.cv06.present
+  kind: lesson
+  introduces:
+  - lexeme:cumpleaños
+  - lexeme:regalo
+  - lexeme:flor
+- id: es.cv06.story
+  kind: story
+sentences:
+- id: s.cv06.1
+  node: es.cv06.money
+  forms:
+    es-Latn/standard:
+      text: ¿Cuánto cuesta este pulóver?
+      tokens: [{surface: Cuánto, lexeme: cuánto}, {surface: cuesta, lexemes: [{lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: este, lexemes: [{lexeme: este, base: true}, {lexeme: masc},
+            {lexeme: sg}]}, {surface: pulóver, lexemes: [{lexeme: pulóver, base: true}, {lexeme: sg}]}]
+      reverse: Cuánto cuesta este pulóver
+  translations:
+    en: |-
+      How much is this T-shirt?
+      How much does this T-shirt cost?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv06.2
+  node: es.cv06.money
+  forms:
+    es-Latn/standard:
+      text: Cuesta veinte dólares.
+      tokens: [{surface: Cuesta, lexemes: [{lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veinte, lexeme: veinte}, {surface: dólares, lexemes: [{lexeme: dólar, base: true}, {lexeme: pl}]}]
+      reverse: Cuesta veinte dólares
+  translations:
+    en: |-
+      It costs twenty dollars.
+      It's twenty dollars.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv06.3
+  node: es.cv06.money
+  forms:
+    es-Latn/standard:
+      text: ¡Qué caro!
+      tokens: [{surface: Qué, lexeme: qué}, {surface: caro, lexemes: [{lexeme: caro, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: Qué caro
+  translations:
+    en: |-
+      How expensive!
+      That's so expensive!
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv06.4
+  node: es.cv06.money
+  forms:
+    es-Latn/standard:
+      text: Ese es más barato.
+      tokens: [{surface: Ese, lexemes: [{lexeme: ese, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: más, lexeme: más},
+        {surface: barato, lexemes: [{lexeme: barato, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: Ese es más barato
+  translations:
+    en: |-
+      That one is cheaper.
+      That one's cheaper.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv06.5
+  node: es.cv06.money
+  forms:
+    es-Latn/standard:
+      text: Yo no tengo mucho dinero.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mucho, lexemes: [{lexeme: mucho,
+              base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: dinero, lexemes: [{lexeme: dinero, base: true}, {lexeme: sg}]}]
+      reverse: '[Yo] no tengo mucho dinero'
+  translations:
+    en: |-
+      I don't have much money.
+      I haven't got much money.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv06.6
+  node: es.cv06.clothes
+  forms:
+    es-Latn/standard:
+      text: Yo necesito zapatos nuevos.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: necesito, lexemes: [{lexeme: necesitar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: zapatos, lexemes: [{lexeme: zapato, base: true}, {lexeme: pl}]},
+        {surface: nuevos, lexemes: [{lexeme: nuevo, base: true}, {lexeme: masc}, {lexeme: pl}]}]
+      reverse: '[Yo] necesito zapatos nuevos'
+  translations:
+    en: I need new shoes.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv06.7
+  node: es.cv06.clothes
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Qué talla eres tú?
+      tokens: [{surface: Qué, lexeme: qué}, {surface: talla, lexemes: [{lexeme: talla, base: true}, {lexeme: sg}]}, {surface: eres, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 2sg}]},
+        {surface: tú, lexeme: tú}]
+      reverse: Qué talla eres [tú]
+  translations:
+    en: |-
+      What size are you?
+      What size do you wear?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv06.8
+  node: es.cv06.clothes
+  forms:
+    es-Latn/standard:
+      text: Esta ropa es muy linda.
+      tokens: [{surface: Esta, lexemes: [{lexeme: este, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: ropa, lexemes: [{lexeme: ropa, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: linda, lexemes: [{lexeme: lindo, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: Esta ropa es muy linda
+  translations:
+    en: |-
+      These clothes are very nice.
+      These clothes are really pretty.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv06.9
+  node: es.cv06.clothes
+  forms:
+    es-Latn/standard:
+      text: Yo compré un pulóver rojo.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: compré, lexemes: [{lexeme: comprar, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {
+              lexeme: sg}]}, {surface: pulóver, lexemes: [{lexeme: pulóver, base: true}, {lexeme: sg}]}, {surface: rojo, lexemes: [{lexeme: rojo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: '[Yo] compré un pulóver rojo'
+  translations:
+    en: I bought a red T-shirt.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv06.10
+  node: es.cv06.clothes
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Cuánto pagaste?
+      tokens: [{surface: Cuánto, lexeme: cuánto}, {surface: pagaste, lexemes: [{lexeme: pagar, base: true}, {lexeme: pret}, {lexeme: 2sg}]}]
+      reverse: Cuánto pagaste
+  translations:
+    en: How much did you pay?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv06.11
+  node: es.cv06.present
+  forms:
+    es-Latn/standard:
+      text: Mañana es el cumpleaños de abuela.
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {
+              lexeme: sg}]}, {surface: cumpleaños, lexemes: [{lexeme: cumpleaños, base: true}, {lexeme: sg}]}, {surface: de, lexeme: de}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: Mañana es el cumpleaños de abuela
+  translations:
+    en: |-
+      Tomorrow is Grandma's birthday.
+      It's Grandma's birthday tomorrow.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv06.12
+  node: es.cv06.present
+  forms:
+    es-Latn/standard:
+      text: Nosotros buscamos un regalo para ella.
+      tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: buscamos, lexemes: [{lexeme: buscar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: un, lexemes: [{lexeme: un,
+              base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: regalo, lexemes: [{lexeme: regalo, base: true}, {lexeme: sg}]}, {surface: para, lexeme: para}, {surface: ella, lexeme: ella}]
+      reverse: '[Nosotros] buscamos un regalo para ella'
+  translations:
+    en: |-
+      We're looking for a present for her.
+      We are looking for a gift for her.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv06.13
+  node: es.cv06.present
+  forms:
+    es-Latn/standard:
+      text: ¿Qué le compramos?
+      tokens: [{surface: Qué, lexeme: qué}, {surface: le, lexeme: le}, {surface: compramos, lexemes: [{lexeme: comprar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}]
+      reverse: Qué le compramos
+  translations:
+    en: |-
+      What shall we buy her?
+      What do we buy her?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv06.14
+  node: es.cv06.present
+  forms:
+    es-Latn/standard:
+      text: A ella le gustan las flores.
+      tokens: [{surface: A, lexeme: a}, {surface: ella, lexeme: ella}, {surface: le, lexeme: le}, {surface: gustan, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: las,
+          lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: flores, lexemes: [{lexeme: flor, base: true}, {lexeme: pl}]}]
+      reverse: A ella le gustan las flores
+  translations:
+    en: She likes flowers.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv06.15
+  node: es.cv06.present
+  forms:
+    es-Latn/standard:
+      text: Las flores son baratas.
+      tokens: [{surface: Las, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: flores, lexemes: [{lexeme: flor, base: true}, {lexeme: pl}]}, {surface: son, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: baratas, lexemes: [{lexeme: barato, base: true}, {lexeme: fem}, {lexeme: pl}]}]
+      reverse: Las flores son baratas
+  translations:
+    en: |-
+      Flowers are cheap.
+      The flowers are cheap.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+stories:
+- id: es.story.cv06
+  node: es.cv06.story
+  title:
+    en: A present for Abuela
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+  characters:
+  - id: lili
+    speaker: f
+    name:
+      es-Latn/standard: Lili
+  - id: daniel
+    speaker: m
+    name:
+      es-Latn/standard: Daniel
+  steps:
+  - line:
+      speaker: lili
+      forms:
+        es-Latn/standard:
+          text: Mañana es el cumpleaños de abuela. ¿Qué le compramos?
+          tokens: [{surface: Mañana, lexeme: mañana}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc},
+                {lexeme: sg}]}, {surface: cumpleaños, lexemes: [{lexeme: cumpleaños, base: true}, {lexeme: sg}]}, {surface: de, lexeme: de}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]},
+            {surface: Qué, lexeme: qué}, {surface: le, lexeme: le}, {surface: compramos, lexemes: [{lexeme: comprar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}]
+      translations:
+        en: Tomorrow is Grandma's birthday. What shall we buy her?
+  - line:
+      speaker: daniel
+      forms:
+        es-Latn/standard:
+          text: ¿Un pulóver?
+          tokens: [{surface: Un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: pulóver, lexemes: [{lexeme: pulóver, base: true}, {lexeme: sg}]}]
+      translations:
+        en: A T-shirt?
+  - line:
+      speaker: lili
+      forms:
+        es-Latn/standard:
+          text: No, a ella le gustan las flores.
+          tokens: [{surface: 'No', lexeme: 'no'}, {surface: a, lexeme: a}, {surface: ella, lexeme: ella}, {surface: le, lexeme: le}, {surface: gustan, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres},
+                {lexeme: 3pl}]}, {surface: las, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: flores, lexemes: [{lexeme: flor, base: true}, {lexeme: pl}]}]
+      translations:
+        en: No, she likes flowers.
+  - choose:
+      prompt:
+        en: What does Grandma like?
+      options:
+      - en: Flowers
+      - en: T-shirts
+      - en: Shoes
+      answer: 0
+  - line:
+      speaker: daniel
+      forms:
+        es-Latn/standard:
+          text: ¿Cuánto cuestan?
+          tokens: [{surface: Cuánto, lexeme: cuánto}, {surface: cuestan, lexemes: [{lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}]
+      translations:
+        en: How much do they cost?
+  - line:
+      speaker: lili
+      forms:
+        es-Latn/standard:
+          text: Veinte dólares. Son baratas.
+          tokens: [{surface: Veinte, lexeme: veinte}, {surface: dólares, lexemes: [{lexeme: dólar, base: true}, {lexeme: pl}]}, {surface: Son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]},
+            {surface: baratas, lexemes: [{lexeme: barato, base: true}, {lexeme: fem}, {lexeme: pl}]}]
+      translations:
+        en: Twenty dollars. They're cheap.
+  - line:
+      speaker: daniel
+      forms:
+        es-Latn/standard:
+          text: Bueno, pero yo no tengo dinero…
+          tokens: [{surface: Bueno, lexeme: bueno}, {surface: pero, lexeme: pero}, {surface: yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres},
+                {lexeme: 1sg}]}, {surface: dinero, lexemes: [{lexeme: dinero, base: true}, {lexeme: sg}]}]
+      translations:
+        en: OK, but I don't have any money…
+  - choose:
+      prompt:
+        en: What is Daniel's problem?
+      options:
+      - en: He has no money
+      - en: The flowers are expensive
+      - en: He doesn't like flowers
+      answer: 0

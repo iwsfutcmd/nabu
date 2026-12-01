@@ -1,0 +1,375 @@
+# es's closed-first track (ADR 0162), vocabulary phase, unit 4: the street, the shops and the bus, over the closed
+# words the track has taught. Hialeah; new sentences and a drafted story.
+# Written by the track's generator (reference library: nabu/notes/es/closed); drafted by an LLM, every sentence REVIEW.
+id: cv04
+title:
+  en: The neighbourhood
+cefr: A1
+phase: vocabulary
+nodes:
+- id: es.cv04.street
+  kind: lesson
+  introduces:
+  - lexeme:barrio
+  - lexeme:bodega
+  - lexeme:esquina
+  - lexeme:farmacia
+  - lexeme:derecha
+  - lexeme:escuela
+  - lexeme:izquierda
+- id: es.cv04.bus
+  kind: lesson
+  introduces:
+  - lexeme:coger
+  - lexeme:guagua
+  - lexeme:pasar
+  - lexeme:esperar
+- id: es.cv04.shops
+  kind: lesson
+  introduces:
+  - lexeme:buscar
+  - lexeme:tienda
+  - lexeme:plaza
+  - lexeme:vecino
+  - lexeme:mijo
+  - lexeme:hialeah
+  - lexeme:ciudad
+- id: es.cv04.story
+  kind: story
+sentences:
+- id: s.cv04.1
+  node: es.cv04.street
+  forms:
+    es-Latn/standard:
+      text: Yo vivo en este barrio.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: en, lexeme: en}, {surface: este, lexemes: [{lexeme: este, base: true},
+            {lexeme: masc}, {lexeme: sg}]}, {surface: barrio, lexemes: [{lexeme: barrio, base: true}, {lexeme: sg}]}]
+      reverse: '[Yo] vivo en este barrio'
+  translations:
+    en: |-
+      I live in this neighbourhood.
+      I live in this neighborhood.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv04.2
+  node: es.cv04.street
+  forms:
+    es-Latn/standard:
+      text: La bodega está en la esquina.
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: bodega, lexemes: [{lexeme: bodega, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: esquina, lexemes: [{lexeme: esquina,
+              base: true}, {lexeme: sg}]}]
+      reverse: La bodega está en la esquina
+  translations:
+    en: |-
+      The corner store is on the corner.
+      The bodega is on the corner.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv04.3
+  node: es.cv04.street
+  forms:
+    es-Latn/standard:
+      text: ¿Hay una farmacia cerca?
+      tokens: [{surface: Hay, lexeme: hay}, {surface: una, lexemes: [{lexeme: un, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: farmacia, lexemes: [{lexeme: farmacia, base: true}, {lexeme: sg}]},
+        {surface: cerca, lexeme: cerca}]
+      reverse: Hay una farmacia cerca
+  translations:
+    en: |-
+      Is there a pharmacy nearby?
+      Is there a drugstore near here?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv04.4
+  node: es.cv04.street
+  forms:
+    es-Latn/standard:
+      text: Sí, en esta calle, a la derecha.
+      tokens: [{surface: Sí, lexeme: sí}, {surface: en, lexeme: en}, {surface: esta, lexemes: [{lexeme: este, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: calle, lexemes: [{lexeme: calle, base: true},
+            {lexeme: sg}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: derecha, lexemes: [{lexeme: derecha, base: true}, {lexeme: sg}]}]
+      reverse: Sí en esta calle a la derecha
+  translations:
+    en: |-
+      Yes, on this street, on the right.
+      Yes, on this street, to the right.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv04.5
+  node: es.cv04.street
+  forms:
+    es-Latn/standard:
+      text: La escuela está a la izquierda.
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: izquierda, lexemes: [{lexeme: izquierda,
+              base: true}, {lexeme: sg}]}]
+      reverse: La escuela está a la izquierda
+  translations:
+    en: |-
+      The school is on the left.
+      The school's on the left.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv04.6
+  node: es.cv04.bus
+  forms:
+    es-Latn/standard:
+      text: Yo cojo la guagua en la esquina.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: cojo, lexemes: [{lexeme: coger, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]},
+        {surface: guagua, lexemes: [{lexeme: guagua, base: true}, {lexeme: sg}]}, {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: esquina,
+          lexemes: [{lexeme: esquina, base: true}, {lexeme: sg}]}]
+      reverse: '[Yo] cojo la guagua en la esquina'
+  translations:
+    en: |-
+      I catch the bus at the corner.
+      I take the bus on the corner.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv04.7
+  node: es.cv04.bus
+  forms:
+    es-Latn/standard:
+      text: ¿A qué hora pasa la guagua?
+      tokens: [{surface: A, lexeme: a}, {surface: qué, lexeme: qué}, {surface: hora, lexeme: hora}, {surface: pasa, lexemes: [{lexeme: pasar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la,
+          lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true}, {lexeme: sg}]}]
+      reverse: A qué hora pasa la guagua
+  translations:
+    en: |-
+      What time does the bus come?
+      When does the bus come by?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv04.8
+  node: es.cv04.bus
+  forms:
+    es-Latn/standard:
+      text: Nosotros esperamos la guagua.
+      tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: esperamos, lexemes: [{lexeme: esperar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: la, lexemes: [{lexeme: el,
+              base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true}, {lexeme: sg}]}]
+      reverse: '[Nosotros] esperamos la guagua'
+  translations:
+    en: |-
+      We wait for the bus.
+      We are waiting for the bus.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv04.9
+  node: es.cv04.bus
+  forms:
+    es-Latn/standard:
+      text: La guagua llega tarde.
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true}, {lexeme: sg}]}, {surface: llega, lexemes: [{lexeme: llegar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tarde, lexeme: tarde}]
+      reverse: La guagua llega tarde
+  translations:
+    en: |-
+      The bus is late.
+      The bus arrives late.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv04.10
+  node: es.cv04.bus
+  forms:
+    es-Latn/standard:
+      text: Mejor caminamos.
+      tokens: [{surface: Mejor, lexemes: [{lexeme: mejor, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: caminamos, lexemes: [{lexeme: caminar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}]
+      reverse: Mejor caminamos
+  translations:
+    en: |-
+      We'd better walk.
+      Better we walk.
+      Let's walk instead.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv04.11
+  node: es.cv04.shops
+  forms:
+    es-Latn/standard:
+      text: Yo busco una tienda.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: busco, lexemes: [{lexeme: buscar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: una, lexemes: [{lexeme: un, base: true}, {lexeme: fem}, {lexeme: sg}]},
+        {surface: tienda, lexemes: [{lexeme: tienda, base: true}, {lexeme: sg}]}]
+      reverse: '[Yo] busco una tienda'
+  translations:
+    en: |-
+      I'm looking for a store.
+      I'm looking for a shop.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv04.12
+  node: es.cv04.shops
+  forms:
+    es-Latn/standard:
+      text: La tienda está en la plaza.
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: tienda, lexemes: [{lexeme: tienda, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: plaza, lexemes: [{lexeme: plaza,
+              base: true}, {lexeme: sg}]}]
+      reverse: La tienda está en la plaza
+  translations:
+    en: |-
+      The store is in the square.
+      The shop is on the plaza.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv04.13
+  node: es.cv04.shops
+  forms:
+    es-Latn/standard:
+      text: Mi vecino trabaja en la bodega.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: vecino, lexemes: [{lexeme: vecino, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: trabaja,
+          lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: bodega,
+          lexemes: [{lexeme: bodega, base: true}, {lexeme: sg}]}]
+      reverse: Mi vecino trabaja en la bodega
+  translations:
+    en: |-
+      My neighbour works at the corner store.
+      My neighbor works at the bodega.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv04.14
+  node: es.cv04.shops
+  forms:
+    es-Latn/standard:
+      text: Mi vecina es doña Ofelia.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: vecina, lexemes: [{lexeme: vecino, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: es, lexemes: [
+            {lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doña, lexemes: [{lexeme: don, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}]
+      reverse: Mi vecina es doña Ofelia
+  translations:
+    en: |-
+      My neighbour is Doña Ofelia.
+      My neighbor is Doña Ofelia.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv04.15
+  node: es.cv04.shops
+  tags:
+  - persons:
+      addressee: m
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Cómo estás, mi'jo?
+      tokens: [{surface: Cómo, lexeme: cómo}, {surface: estás, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc},
+            {lexeme: sg}]}]
+      reverse: Cómo estás mi'jo
+  translations:
+    en: |-
+      How are you, dear?
+      How are you, son?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv04.16
+  node: es.cv04.shops
+  forms:
+    es-Latn/standard:
+      text: Hialeah es una ciudad cubana.
+      tokens: [{surface: Hialeah, lexeme: hialeah}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: una, lexemes: [{lexeme: un, base: true}, {lexeme: fem},
+            {lexeme: sg}]}, {surface: ciudad, lexemes: [{lexeme: ciudad, base: true}, {lexeme: sg}]}, {surface: cubana, lexemes: [{lexeme: cubano, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: Hialeah es una ciudad cubana
+  translations:
+    en: Hialeah is a Cuban city.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+stories:
+- id: es.story.cv04
+  node: es.cv04.story
+  title:
+    en: Where is the pharmacy?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+  characters:
+  - id: yasiel
+    speaker: m
+    name:
+      es-Latn/standard: Yasiel
+  - id: ofelia
+    speaker: f
+    name:
+      es-Latn/standard: Doña Ofelia
+  steps:
+  - line:
+      speaker: yasiel
+      forms:
+        es-Latn/standard:
+          text: Buenas tardes, señora. ¿Hay una farmacia cerca?
+          tokens: [{surface: Buenas, lexeme: buenas-tardes}, {surface: tardes, lexeme: buenas-tardes}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}, {surface: Hay, lexeme: hay},
+            {surface: una, lexemes: [{lexeme: un, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: farmacia, lexemes: [{lexeme: farmacia, base: true}, {lexeme: sg}]}, {surface: cerca, lexeme: cerca}]
+      translations:
+        en: Good afternoon, ma'am. Is there a pharmacy nearby?
+  - line:
+      speaker: ofelia
+      forms:
+        es-Latn/standard:
+          text: Sí, mi'jo. En esta calle, a la derecha.
+          tokens: [{surface: Sí, lexeme: sí}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: En, lexeme: en}, {surface: esta, lexemes: [{lexeme: este, base: true},
+                {lexeme: fem}, {lexeme: sg}]}, {surface: calle, lexemes: [{lexeme: calle, base: true}, {lexeme: sg}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem},
+                {lexeme: sg}]}, {surface: derecha, lexemes: [{lexeme: derecha, base: true}, {lexeme: sg}]}]
+      translations:
+        en: Yes, dear. On this street, on the right.
+  - line:
+      speaker: ofelia
+      forms:
+        es-Latn/standard:
+          text: Está al lado de la bodega.
+          tokens: [{surface: Está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: al, lexeme: al}, {surface: lado, lexemes: [{lexeme: lado, base: true}, {lexeme: sg}]},
+            {surface: de, lexeme: de}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: bodega, lexemes: [{lexeme: bodega, base: true}, {lexeme: sg}]}]
+      translations:
+        en: It's next to the bodega.
+  - choose:
+      prompt:
+        en: Where is the pharmacy?
+      options:
+      - en: Next to the bodega
+      - en: Next to the school
+      - en: In the square
+      answer: 0
+  - line:
+      speaker: yasiel
+      forms:
+        es-Latn/standard:
+          text: ¿Y la guagua? ¿Dónde la cojo?
+          tokens: [{surface: Y, lexeme: y}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true}, {lexeme: sg}]}, {surface: Dónde,
+              lexeme: dónde}, {surface: la, lexemes: [{lexeme: lo, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: cojo, lexemes: [{lexeme: coger, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      translations:
+        en: And the bus? Where do I catch it?
+  - line:
+      speaker: ofelia
+      forms:
+        es-Latn/standard:
+          text: En la esquina. Pero llega tarde. Mejor camina.
+          tokens: [{surface: En, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: esquina, lexemes: [{lexeme: esquina, base: true}, {lexeme: sg}]},
+            {surface: Pero, lexeme: pero}, {surface: llega, lexemes: [{lexeme: llegar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tarde, lexeme: tarde}, {surface: Mejor, lexemes: [{lexeme: mejor,
+                  base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: camina, lexemes: [{lexeme: caminar, base: true}, {lexeme: imp}, {lexeme: 2sg}]}]
+      translations:
+        en: On the corner. But it's late. Better walk.
+  - line:
+      speaker: yasiel
+      forms:
+        es-Latn/standard:
+          text: ¡Mil gracias, señora!
+          tokens: [{surface: Mil, lexeme: mil}, {surface: gracias, lexeme: gracias}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}]
+      translations:
+        en: Thanks a lot, ma'am!
+  - choose:
+      prompt:
+        en: What does Doña Ofelia tell Yasiel to do?
+      options:
+      - en: Walk
+      - en: Wait for the bus
+      - en: Go home
+      answer: 0

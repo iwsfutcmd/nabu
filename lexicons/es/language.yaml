@@ -30,6 +30,16 @@ bare:
   DET: {Gender: Masc, Number: Sing}
   VERB: {VerbForm: Inf}
   AUX: {VerbForm: Inf}
+# The closed classes (ADR 0162), which the closed-first track teaches before its vocabulary: these parts of speech,
+# every bound lexeme (the endings), and the words counted with them as the other courses' are: tener and the verbs
+# that take an infinitive (ir a, poder, querer, saber, deber, tener que), hay, gustar's pattern, hacer, the
+# pronominal adverbs (where, when, how, here, there, so) and the words of time, degree and focus.
+# Not 2pl: Spain's vosotros ending (habláis), which a Cuban course does not teach (ustedes hablan).
+# docs/rules/es-closed.md lists them with the unit that teaches each. REVIEW.
+closed:
+  pos: [ADP, AUX, CCONJ, DET, NUM, PART, PRON, SCONJ]
+  also: ['lexeme:ahora', 'lexeme:ahí', 'lexeme:allá', 'lexeme:anoche', 'lexeme:antes', 'lexeme:aquí', 'lexeme:así', 'lexeme:ayer', 'lexeme:bien', 'lexeme:cerca', 'lexeme:cuándo', 'lexeme:cómo', 'lexeme:deber', 'lexeme:después', 'lexeme:donde', 'lexeme:dónde', 'lexeme:entonces', 'lexeme:gustar', 'lexeme:hacer', 'lexeme:hay', 'lexeme:hoy', 'lexeme:ir', 'lexeme:lejos', 'lexeme:mal', 'lexeme:mañana', 'lexeme:menos', 'lexeme:muy', 'lexeme:más', 'lexeme:no', 'lexeme:nunca', 'lexeme:poder', 'lexeme:pronto', 'lexeme:querer', 'lexeme:saber', 'lexeme:siempre', 'lexeme:también', 'lexeme:tampoco', 'lexeme:tan', 'lexeme:tarde', 'lexeme:temprano', 'lexeme:tener', 'lexeme:tener-que', 'lexeme:todavía', 'lexeme:ya']
+  except: ['lexeme:2pl']
 # What a word requires before it is whole (ADR 0158; docs/rules/es.md): a verb or an auxiliary its form (a tense or
 # mood, the command, the participle, the gerund, the infinitive), a tense or mood then a number, and in the present,
 # the preterite and the future a person (the imperfect, the conditional and the subjunctive leave it out where I and

@@ -1,0 +1,376 @@
+# es's closed-first track (ADR 0162), vocabulary phase, unit 7: the body, feeling ill, the doctor and medicine, over
+# the closed words the track has taught. Abuelo Pepe at the clinic; new sentences and a drafted story.
+# Written by the track's generator (reference library: nabu/notes/es/closed); drafted by an LLM, every sentence REVIEW.
+id: cv07
+title:
+  en: At the doctor
+cefr: A1
+phase: vocabulary
+nodes:
+- id: es.cv07.hurt
+  kind: lesson
+  introduces:
+  - lexeme:doler
+  - lexeme:cabeza
+  - lexeme:estómago
+  - lexeme:muela
+  - lexeme:sentirse
+- id: es.cv07.doctor
+  kind: lesson
+  introduces:
+  - lexeme:médico
+  - lexeme:consultorio
+  - lexeme:doctor
+  - lexeme:amable
+- id: es.cv07.medicine
+  kind: lesson
+  introduces:
+  - lexeme:pastilla
+  - lexeme:medicina
+  - lexeme:dominó
+- id: es.cv07.story
+  kind: story
+sentences:
+- id: s.cv07.1
+  node: es.cv07.hurt
+  forms:
+    es-Latn/standard:
+      text: Me duele la cabeza.
+      tokens: [{surface: Me, lexeme: me}, {surface: duele, lexemes: [{lexeme: doler, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]},
+        {surface: cabeza, lexemes: [{lexeme: cabeza, base: true}, {lexeme: sg}]}]
+      reverse: Me duele la cabeza
+  translations:
+    en: |-
+      My head hurts.
+      I have a headache.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv07.2
+  node: es.cv07.hurt
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Te duele el estómago?
+      tokens: [{surface: Te, lexeme: te}, {surface: duele, lexemes: [{lexeme: doler, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: estómago, lexemes: [{lexeme: estómago, base: true}, {lexeme: sg}]}]
+      reverse: Te duele el estómago
+  translations:
+    en: |-
+      Does your stomach hurt?
+      Do you have a stomachache?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv07.3
+  node: es.cv07.hurt
+  forms:
+    es-Latn/standard:
+      text: A abuelo le duele una muela.
+      tokens: [{surface: A, lexeme: a}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: le, lexeme: le}, {surface: duele, lexemes: [{lexeme: doler, base: true}, {lexeme: pres},
+            {lexeme: 3sg}]}, {surface: una, lexemes: [{lexeme: un, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: muela, lexemes: [{lexeme: muela, base: true}, {lexeme: sg}]}]
+      reverse: A abuelo le duele una muela
+  translations:
+    en: |-
+      Grandpa has a toothache.
+      Grandpa's tooth hurts.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv07.4
+  node: es.cv07.hurt
+  forms:
+    es-Latn/standard:
+      text: Yo no me siento bien.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: me, lexeme: me}, {surface: siento, lexemes: [{lexeme: sentirse, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bien,
+          lexeme: bien}]
+      reverse: '[Yo] no me siento bien'
+  translations:
+    en: |-
+      I don't feel well.
+      I'm not feeling well.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv07.5
+  node: es.cv07.hurt
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    es-Latn/standard:
+      text: ¿Cómo se siente usted?
+      tokens: [{surface: Cómo, lexeme: cómo}, {surface: se, lexeme: se}, {surface: siente, lexemes: [{lexeme: sentirse, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: usted, lexeme: usted}]
+      reverse: |-
+        Cómo se siente usted
+        Cómo se siente
+  translations:
+    en: |-
+      How do you feel?
+      How are you feeling?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv07.6
+  node: es.cv07.doctor
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: Tú tienes que ir al médico.
+      tokens: [{surface: Tú, lexeme: tú}, {surface: tienes, lexemes: [{lexeme: tener-que, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: que, lexeme: tener-que}, {surface: ir, lexemes: [{lexeme: ir,
+              base: true}, {lexeme: inf}]}, {surface: al, lexeme: al}, {surface: médico, lexemes: [{lexeme: médico, base: true}, {lexeme: sg}]}]
+      reverse: '[Tú] tienes que ir al médico'
+  translations:
+    en: |-
+      You have to go to the doctor.
+      You need to see a doctor.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv07.7
+  node: es.cv07.doctor
+  forms:
+    es-Latn/standard:
+      text: El consultorio está cerca.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: consultorio, lexemes: [{lexeme: consultorio, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [
+            {lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cerca, lexeme: cerca}]
+      reverse: El consultorio está cerca
+  translations:
+    en: |-
+      The clinic is nearby.
+      The doctor's office is close.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv07.8
+  node: es.cv07.doctor
+  forms:
+    es-Latn/standard:
+      text: La doctora es muy amable.
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: doctora, lexemes: [{lexeme: doctor, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: es, lexemes: [
+            {lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: amable, lexemes: [{lexeme: amable, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: La doctora es muy amable
+  translations:
+    en: |-
+      The doctor is very kind.
+      The doctor is very nice.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv07.9
+  node: es.cv07.doctor
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    es-Latn/standard:
+      text: Doctora, me duele aquí.
+      tokens: [{surface: Doctora, lexemes: [{lexeme: doctor, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: me, lexeme: me}, {surface: duele, lexemes: [{lexeme: doler, base: true}, {lexeme: pres},
+            {lexeme: 3sg}]}, {surface: aquí, lexeme: aquí}]
+      reverse: Doctora me duele aquí
+  translations:
+    en: Doctor, it hurts here.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv07.10
+  node: es.cv07.medicine
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    es-Latn/standard:
+      text: Tome estas pastillas.
+      tokens: [{surface: Tome, lexemes: [{lexeme: tomar, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: estas, lexemes: [{lexeme: este, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: pastillas,
+          lexemes: [{lexeme: pastilla, base: true}, {lexeme: pl}]}]
+      reverse: Tome estas pastillas
+  translations:
+    en: |-
+      Take these pills.
+      Take these tablets.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv07.11
+  node: es.cv07.medicine
+  forms:
+    es-Latn/standard:
+      text: Una pastilla cada ocho horas.
+      tokens: [{surface: Una, lexemes: [{lexeme: un, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: pastilla, lexemes: [{lexeme: pastilla, base: true}, {lexeme: sg}]}, {surface: cada, lexeme: cada},
+        {surface: ocho, lexeme: ocho}, {surface: horas, lexemes: [{lexeme: hora, base: true}, {lexeme: pl}]}]
+      reverse: Una pastilla cada ocho horas
+  translations:
+    en: |-
+      One pill every eight hours.
+      A pill every eight hours.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv07.12
+  node: es.cv07.medicine
+  forms:
+    es-Latn/standard:
+      text: La medicina está en la farmacia.
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: medicina, lexemes: [{lexeme: medicina, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{
+              lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: farmacia,
+          lexemes: [{lexeme: farmacia, base: true}, {lexeme: sg}]}]
+      reverse: La medicina está en la farmacia
+  translations:
+    en: |-
+      The medicine is at the pharmacy.
+      The medicine's at the drugstore.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv07.13
+  node: es.cv07.medicine
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    es-Latn/standard:
+      text: Usted debe descansar.
+      tokens: [{surface: Usted, lexeme: usted}, {surface: debe, lexemes: [{lexeme: deber, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: descansar, lexemes: [{lexeme: descansar, base: true}, {
+              lexeme: inf}]}]
+      reverse: |-
+        Usted debe descansar
+        Debe descansar
+  translations:
+    en: |-
+      You should rest.
+      You must rest.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv07.14
+  node: es.cv07.medicine
+  forms:
+    es-Latn/standard:
+      text: Abuelo juega dominó en el parque.
+      tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: juega, lexemes: [{lexeme: jugar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dominó, lexemes: [
+            {lexeme: dominó, base: true}, {lexeme: sg}]}, {surface: en, lexeme: en}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: parque, lexemes: [{lexeme: parque,
+              base: true}, {lexeme: sg}]}]
+      reverse: Abuelo juega dominó en el parque
+  translations:
+    en: |-
+      Grandpa plays dominoes in the park.
+      Grandpa is playing dominoes in the park.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv07.15
+  node: es.cv07.medicine
+  forms:
+    es-Latn/standard:
+      text: Ya me siento mejor.
+      tokens: [{surface: Ya, lexeme: ya}, {surface: me, lexeme: me}, {surface: siento, lexemes: [{lexeme: sentirse, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mejor, lexemes: [{lexeme: mejor,
+              base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: Ya me siento mejor
+  translations:
+    en: |-
+      I feel better now.
+      I'm already feeling better.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+stories:
+- id: es.story.cv07
+  node: es.cv07.story
+  title:
+    en: Abuelo at the clinic
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+  characters:
+  - id: pepe
+    speaker: m
+    name:
+      es-Latn/standard: Abuelo
+  - id: doctor
+    speaker: f
+    name:
+      es-Latn/standard: Doctora
+  steps:
+  - line:
+      speaker: doctor
+      forms:
+        es-Latn/standard:
+          text: Buenos días. ¿Cómo se siente usted?
+          tokens: [{surface: Buenos, lexeme: buenos-días}, {surface: días, lexeme: buenos-días}, {surface: Cómo, lexeme: cómo}, {surface: se, lexeme: se}, {surface: siente, lexemes: [{lexeme: sentirse,
+                  base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: usted, lexeme: usted}]
+      translations:
+        en: Good morning. How are you feeling?
+  - line:
+      speaker: pepe
+      forms:
+        es-Latn/standard:
+          text: No muy bien, doctora. Me duele una muela.
+          tokens: [{surface: 'No', lexeme: 'no'}, {surface: muy, lexeme: muy}, {surface: bien, lexeme: bien}, {surface: doctora, lexemes: [{lexeme: doctor, base: true}, {lexeme: fem}, {lexeme: sg}]}, {
+              surface: Me, lexeme: me}, {surface: duele, lexemes: [{lexeme: doler, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: una, lexemes: [{lexeme: un, base: true}, {lexeme: fem}, {lexeme: sg}]},
+            {surface: muela, lexemes: [{lexeme: muela, base: true}, {lexeme: sg}]}]
+      translations:
+        en: Not very well, doctor. A tooth hurts.
+  - line:
+      speaker: pepe
+      forms:
+        es-Latn/standard:
+          text: Y también la cabeza.
+          tokens: [{surface: Y, lexeme: y}, {surface: también, lexeme: también}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: cabeza, lexemes: [{lexeme: cabeza,
+                  base: true}, {lexeme: sg}]}]
+      translations:
+        en: And my head too.
+  - choose:
+      prompt:
+        en: What hurts Abuelo?
+      options:
+      - en: A tooth and his head
+      - en: His stomach
+      - en: Nothing
+      answer: 0
+  - line:
+      speaker: doctor
+      forms:
+        es-Latn/standard:
+          text: Tome estas pastillas, una cada ocho horas.
+          tokens: [{surface: Tome, lexemes: [{lexeme: tomar, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: estas, lexemes: [{lexeme: este, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: pastillas,
+              lexemes: [{lexeme: pastilla, base: true}, {lexeme: pl}]}, {surface: una, lexemes: [{lexeme: un, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: cada, lexeme: cada}, {surface: ocho, lexeme: ocho},
+            {surface: horas, lexemes: [{lexeme: hora, base: true}, {lexeme: pl}]}]
+      translations:
+        en: Take these pills, one every eight hours.
+  - line:
+      speaker: doctor
+      forms:
+        es-Latn/standard:
+          text: Y usted debe descansar.
+          tokens: [{surface: Y, lexeme: y}, {surface: usted, lexeme: usted}, {surface: debe, lexemes: [{lexeme: deber, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: descansar, lexemes: [{lexeme: descansar,
+                  base: true}, {lexeme: inf}]}]
+      translations:
+        en: And you should rest.
+  - line:
+      speaker: pepe
+      forms:
+        es-Latn/standard:
+          text: ¿Descansar? ¡Pero hoy hay dominó en el parque!
+          tokens: [{surface: Descansar, lexemes: [{lexeme: descansar, base: true}, {lexeme: inf}]}, {surface: Pero, lexeme: pero}, {surface: hoy, lexeme: hoy}, {surface: hay, lexeme: hay}, {surface: dominó,
+              lexemes: [{lexeme: dominó, base: true}, {lexeme: sg}]}, {surface: en, lexeme: en}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: parque, lexemes: [
+                {lexeme: parque, base: true}, {lexeme: sg}]}]
+      translations:
+        en: Rest? But today there's dominoes in the park!
+  - choose:
+      prompt:
+        en: What does Abuelo want to do today?
+      options:
+      - en: Play dominoes in the park
+      - en: Rest at home
+      - en: Go to the pharmacy
+      answer: 0

@@ -1,0 +1,387 @@
+# es's closed-first track (ADR 0162), unit 3: the possessives (mi, tu, su, nuestro), de and del (of, from), tener
+# (to have), con, sin, para, and mí and ti after a preposition.
+# Written by the track's generator (reference library: nabu/notes/es/closed); drafted by an LLM, every sentence REVIEW.
+id: cf03
+title:
+  en: My house, your book
+cefr: A1
+nodes:
+- id: es.cf03.my-your
+  kind: lesson
+  introduces:
+  - lexeme:tu
+  - lexeme:su
+  - lexeme:nuestro
+- id: es.cf03.of
+  kind: lesson
+  introduces:
+  - lexeme:de
+  - lexeme:pepe
+  - lexeme:del
+  - lexeme:abuelo
+  - lexeme:marisol
+- id: es.cf03.have
+  kind: lesson
+  introduces:
+  - lexeme:tener
+- id: es.cf03.with-for
+  kind: lesson
+  introduces:
+  - lexeme:con
+  - lexeme:leche
+  - lexeme:sin
+  - lexeme:para
+  - lexeme:mí
+  - lexeme:ti
+sentences:
+- id: s.cf03.1
+  node: es.cf03.my-your
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: Tu libro
+      tokens: [{surface: Tu, lexemes: [{lexeme: tu, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}]
+      reverse: Tu libro
+  translations:
+    en: Your book
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf03.2
+  node: es.cf03.my-your
+  forms:
+    es-Latn/standard:
+      text: Su casa
+      tokens: [{surface: Su, lexemes: [{lexeme: su, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}]
+      reverse: Su casa
+  translations:
+    en: |-
+      His house
+      Her house
+      Their house
+      Your house
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf03.3
+  node: es.cf03.my-your
+  forms:
+    es-Latn/standard:
+      text: Nuestra casa
+      tokens: [{surface: Nuestra, lexemes: [{lexeme: nuestro, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}]
+      reverse: Nuestra casa
+  translations:
+    en: |-
+      Our house
+      Our home
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf03.4
+  node: es.cf03.my-your
+  forms:
+    es-Latn/standard:
+      text: Mis libros
+      tokens: [{surface: Mis, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: libros, lexemes: [{lexeme: libro, base: true}, {lexeme: pl}]}]
+      reverse: Mis libros
+  translations:
+    en: My books
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf03.5
+  node: es.cf03.my-your
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: Tus hermanos
+      tokens: [{surface: Tus, lexemes: [{lexeme: tu, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: hermanos, lexemes: [{lexeme: hermano, base: true}, {lexeme: masc}, {lexeme: pl}]}]
+      reverse: Tus hermanos
+  translations:
+    en: |-
+      Your brothers
+      Your brothers and sisters
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf03.6
+  node: es.cf03.my-your
+  forms:
+    es-Latn/standard:
+      text: Nuestros libros
+      tokens: [{surface: Nuestros, lexemes: [{lexeme: nuestro, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: libros, lexemes: [{lexeme: libro, base: true}, {lexeme: pl}]}]
+      reverse: Nuestros libros
+  translations:
+    en: Our books
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf03.7
+  node: es.cf03.of
+  forms:
+    es-Latn/standard:
+      text: La casa de Pepe
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}, {surface: de, lexeme: de}, {surface: Pepe,
+          lexeme: pepe}]
+      reverse: La casa de Pepe
+  translations:
+    en: |-
+      Pepe's house
+      The house of Pepe
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf03.8
+  node: es.cf03.of
+  forms:
+    es-Latn/standard:
+      text: El libro de mi hermana
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}, {surface: de, lexeme: de}, {surface: mi,
+          lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: hermana, lexemes: [{lexeme: hermano, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: El libro de mi hermana
+  translations:
+    en: My sister's book
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf03.9
+  node: es.cf03.of
+  forms:
+    es-Latn/standard:
+      text: La casa del abuelo
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}, {surface: del, lexeme: del}, {surface: abuelo,
+          lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}]
+      reverse: La casa del abuelo
+  translations:
+    en: |-
+      Grandpa's house
+      Grandfather's house
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf03.10
+  node: es.cf03.of
+  forms:
+    es-Latn/standard:
+      text: ¿De quién es este libro?
+      tokens: [{surface: De, lexeme: de}, {surface: quién, lexeme: quién}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: este, lexemes: [{lexeme: este, base: true},
+            {lexeme: masc}, {lexeme: sg}]}, {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}]
+      reverse: De quién es este libro
+  translations:
+    en: |-
+      Whose book is this?
+      Whose is this book?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf03.11
+  node: es.cf03.of
+  forms:
+    es-Latn/standard:
+      text: Es de Marisol.
+      tokens: [{surface: Es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: de, lexeme: de}, {surface: Marisol, lexeme: marisol}]
+      reverse: Es de Marisol
+  translations:
+    en: |-
+      It's Marisol's.
+      It is Marisol's.
+      It belongs to Marisol.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf03.12
+  node: es.cf03.have
+  forms:
+    es-Latn/standard:
+      text: Yo tengo un libro.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}]
+      reverse: '[Yo] tengo un libro'
+  translations:
+    en: |-
+      I have a book.
+      I've got a book.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf03.13
+  node: es.cf03.have
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Tú tienes agua?
+      tokens: [{surface: Tú, lexeme: tú}, {surface: tienes, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: agua, lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        [Tú] tienes agua
+        Tienes tú agua
+  translations:
+    en: |-
+      Do you have water?
+      Have you got water?
+      Do you have any water?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf03.14
+  node: es.cf03.have
+  forms:
+    es-Latn/standard:
+      text: Ella tiene un hermano.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: tiene, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {
+              lexeme: sg}]}, {surface: hermano, lexemes: [{lexeme: hermano, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: Ella tiene un hermano
+  translations:
+    en: |-
+      She has a brother.
+      She's got a brother.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf03.15
+  node: es.cf03.have
+  forms:
+    es-Latn/standard:
+      text: Nosotros tenemos una casa.
+      tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: tenemos, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: una, lexemes: [{lexeme: un,
+              base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}]
+      reverse: '[Nosotros] tenemos una casa'
+  translations:
+    en: |-
+      We have a house.
+      We've got a house.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf03.16
+  node: es.cf03.have
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    es-Latn/standard:
+      text: ¿Ustedes tienen café?
+      tokens: [{surface: Ustedes, lexeme: ustedes, feats: {Number: Plur}}, {surface: tienen, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: café, lexemes: [{lexeme: café,
+              base: true}, {lexeme: sg}]}]
+      reverse: |-
+        [Ustedes] tienen café
+        Tienen ustedes café
+  translations:
+    en: |-
+      Do you have coffee?
+      Do you all have coffee?
+      Have you got any coffee?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf03.17
+  node: es.cf03.have
+  forms:
+    es-Latn/standard:
+      text: Yo no tengo hermanos.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: hermanos, lexemes: [{lexeme: hermano,
+              base: true}, {lexeme: masc}, {lexeme: pl}]}]
+      reverse: '[Yo] no tengo hermanos'
+  translations:
+    en: |-
+      I don't have any brothers.
+      I have no brothers.
+      I don't have any brothers or sisters.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf03.18
+  node: es.cf03.with-for
+  forms:
+    es-Latn/standard:
+      text: Café con leche
+      tokens: [{surface: Café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}, {surface: con, lexeme: con}, {surface: leche, lexemes: [{lexeme: leche, base: true}, {lexeme: sg}]}]
+      reverse: Café con leche
+  translations:
+    en: Coffee with milk
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf03.19
+  node: es.cf03.with-for
+  forms:
+    es-Latn/standard:
+      text: Café sin leche
+      tokens: [{surface: Café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}, {surface: sin, lexeme: sin}, {surface: leche, lexemes: [{lexeme: leche, base: true}, {lexeme: sg}]}]
+      reverse: Café sin leche
+  translations:
+    en: |-
+      Coffee without milk
+      Black coffee
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf03.20
+  node: es.cf03.with-for
+  forms:
+    es-Latn/standard:
+      text: Un café para mi hermana
+      tokens: [{surface: Un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}, {surface: para, lexeme: para}, {surface: mi,
+          lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: hermana, lexemes: [{lexeme: hermano, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: Un café para mi hermana
+  translations:
+    en: A coffee for my sister
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf03.21
+  node: es.cf03.with-for
+  forms:
+    es-Latn/standard:
+      text: ¿Es para mí?
+      tokens: [{surface: Es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: para, lexeme: para}, {surface: mí, lexeme: mí}]
+      reverse: Es para mí
+  translations:
+    en: |-
+      Is it for me?
+      Is this for me?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf03.22
+  node: es.cf03.with-for
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: Es para ti.
+      tokens: [{surface: Es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: para, lexeme: para}, {surface: ti, lexeme: ti}]
+      reverse: Es para ti
+  translations:
+    en: |-
+      It's for you.
+      It is for you.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf03.23
+  node: es.cf03.with-for
+  forms:
+    es-Latn/standard:
+      text: Ella está con su hermano.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: con, lexeme: con}, {surface: su, lexemes: [{lexeme: su, base: true},
+            {lexeme: masc}, {lexeme: sg}]}, {surface: hermano, lexemes: [{lexeme: hermano, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: Ella está con su hermano
+  translations:
+    en: |-
+      She is with her brother.
+      She's with her brother.
+      She is with his brother.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft

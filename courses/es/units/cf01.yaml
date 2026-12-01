@@ -1,0 +1,449 @@
+# es's closed-first track (ADR 0162), unit 1: the subject pronouns (yo, tú, él, ella, usted, nosotros, ustedes,
+# ellos) and the present of ser (soy, eres, es, somos, son); y (and), no (not); the pronoun left out.
+# Written by the track's generator (reference library: nabu/notes/es/closed); drafted by an LLM, every sentence REVIEW.
+id: cf01
+title:
+  en: I am, you are
+cefr: A1
+nodes:
+- id: es.cf01.i-you
+  kind: lesson
+  introduces:
+  - lexeme:yo
+  - lexeme:tú
+  - lexeme:ser
+  - lexeme:pres
+  - lexeme:1sg
+  - lexeme:cubano
+  - lexeme:masc
+  - lexeme:sg
+  - lexeme:fem
+  - lexeme:2sg
+- id: es.cf01.he-she
+  kind: lesson
+  introduces:
+  - lexeme:él
+  - lexeme:3sg
+  - lexeme:ella
+  - lexeme:mi
+  - lexeme:hermano
+  - lexeme:usted
+- id: es.cf01.we-they
+  kind: lesson
+  introduces:
+  - lexeme:y
+  - lexeme:3pl
+  - lexeme:pl
+  - lexeme:ellos
+  - lexeme:nosotros
+  - lexeme:1pl
+  - lexeme:ustedes
+- id: es.cf01.not
+  kind: lesson
+  introduces:
+  - lexeme:no
+sentences:
+- id: s.cf01.1
+  node: es.cf01.i-you
+  forms:
+    es-Latn/standard:
+      text: Yo
+      tokens: [{surface: Yo, lexeme: yo}]
+      reverse: Yo
+  translations:
+    en: |-
+      I
+      Me
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf01.2
+  node: es.cf01.i-you
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: Tú
+      tokens: [{surface: Tú, lexeme: tú}]
+      reverse: Tú
+  translations:
+    en: You
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf01.3
+  node: es.cf01.i-you
+  forms:
+    es-Latn/standard:
+      text: Soy yo.
+      tokens: [{surface: Soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: yo, lexeme: yo}]
+      reverse: Soy yo
+  translations:
+    en: |-
+      It's me.
+      It is me.
+      It's I.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf01.4
+  node: es.cf01.i-you
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    es-Latn/standard:
+      text: Yo soy cubano.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc}, {
+              lexeme: sg}]}]
+      reverse: '[Yo] soy cubano'
+  translations:
+    en: |-
+      I am Cuban.
+      I'm Cuban.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf01.5
+  node: es.cf01.i-you
+  tags:
+  - persons:
+      speaker: f
+  forms:
+    es-Latn/standard:
+      text: Yo soy cubana.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cubana, lexemes: [{lexeme: cubano, base: true}, {lexeme: fem}, {
+              lexeme: sg}]}]
+      reverse: '[Yo] soy cubana'
+  translations:
+    en: |-
+      I am Cuban.
+      I'm Cuban.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf01.6
+  node: es.cf01.i-you
+  tags:
+  - persons:
+      addressee: m
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Tú eres cubano?
+      tokens: [{surface: Tú, lexeme: tú}, {surface: eres, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc},
+            {lexeme: sg}]}]
+      reverse: |-
+        [Tú] eres cubano
+        Eres tú cubano
+  translations:
+    en: Are you Cuban?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf01.7
+  node: es.cf01.i-you
+  tags:
+  - persons:
+      addressee: f
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Tú eres cubana?
+      tokens: [{surface: Tú, lexeme: tú}, {surface: eres, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: cubana, lexemes: [{lexeme: cubano, base: true}, {lexeme: fem}, {
+              lexeme: sg}]}]
+      reverse: |-
+        [Tú] eres cubana
+        Eres tú cubana
+  translations:
+    en: Are you Cuban?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf01.8
+  node: es.cf01.he-she
+  forms:
+    es-Latn/standard:
+      text: Él es cubano.
+      tokens: [{surface: Él, lexeme: él}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc}, {
+              lexeme: sg}]}]
+      reverse: Él es cubano
+  translations:
+    en: |-
+      He is Cuban.
+      He's Cuban.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf01.9
+  node: es.cf01.he-she
+  forms:
+    es-Latn/standard:
+      text: Ella es cubana.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cubana, lexemes: [{lexeme: cubano, base: true}, {lexeme: fem},
+            {lexeme: sg}]}]
+      reverse: Ella es cubana
+  translations:
+    en: |-
+      She is Cuban.
+      She's Cuban.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf01.10
+  node: es.cf01.he-she
+  forms:
+    es-Latn/standard:
+      text: Él es mi hermano.
+      tokens: [{surface: Él, lexeme: él}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: hermano, lexemes: [{lexeme: hermano, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: Él es mi hermano
+  translations:
+    en: |-
+      He is my brother.
+      He's my brother.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf01.11
+  node: es.cf01.he-she
+  forms:
+    es-Latn/standard:
+      text: Ella es mi hermana.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]},
+        {surface: hermana, lexemes: [{lexeme: hermano, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: Ella es mi hermana
+  translations:
+    en: |-
+      She is my sister.
+      She's my sister.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf01.12
+  node: es.cf01.he-she
+  tags:
+  - persons:
+      addressee: m
+      address: polite
+  forms:
+    es-Latn/standard:
+      text: ¿Usted es cubano?
+      tokens: [{surface: Usted, lexeme: usted}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc},
+            {lexeme: sg}]}]
+      reverse: |-
+        Usted es cubano
+        Es usted cubano
+  translations:
+    en: Are you Cuban?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf01.13
+  node: es.cf01.he-she
+  tags:
+  - persons:
+      addressee: f
+      address: polite
+  forms:
+    es-Latn/standard:
+      text: ¿Usted es cubana?
+      tokens: [{surface: Usted, lexeme: usted}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cubana, lexemes: [{lexeme: cubano, base: true}, {lexeme: fem},
+            {lexeme: sg}]}]
+      reverse: |-
+        Usted es cubana
+        Es usted cubana
+  translations:
+    en: Are you Cuban?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf01.14
+  node: es.cf01.we-they
+  forms:
+    es-Latn/standard:
+      text: Él y ella
+      tokens: [{surface: Él, lexeme: él}, {surface: y, lexeme: y}, {surface: ella, lexeme: ella}]
+      reverse: Él y ella
+  translations:
+    en: |-
+      He and she
+      Him and her
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf01.15
+  node: es.cf01.we-they
+  forms:
+    es-Latn/standard:
+      text: Él y ella son hermanos.
+      tokens: [{surface: Él, lexeme: él}, {surface: y, lexeme: y}, {surface: ella, lexeme: ella}, {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: hermanos,
+          lexemes: [{lexeme: hermano, base: true}, {lexeme: masc}, {lexeme: pl}]}]
+      reverse: Él y ella son hermanos
+  translations:
+    en: |-
+      He and she are brother and sister.
+      They are brother and sister.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf01.16
+  node: es.cf01.we-they
+  forms:
+    es-Latn/standard:
+      text: Ellos son mis hermanos.
+      tokens: [{surface: Ellos, lexeme: ellos, feats: {Number: Plur}}, {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: mis, lexemes: [{lexeme: mi, base: true},
+            {lexeme: masc}, {lexeme: pl}]}, {surface: hermanos, lexemes: [{lexeme: hermano, base: true}, {lexeme: masc}, {lexeme: pl}]}]
+      reverse: Ellos son mis hermanos
+  translations:
+    en: |-
+      They are my brothers.
+      They're my brothers.
+      They are my brothers and sisters.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf01.17
+  node: es.cf01.we-they
+  forms:
+    es-Latn/standard:
+      text: Nosotros somos cubanos.
+      tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: somos, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: cubanos, lexemes: [{lexeme: cubano,
+              base: true}, {lexeme: masc}, {lexeme: pl}]}]
+      reverse: '[Nosotros] somos cubanos'
+  translations:
+    en: |-
+      We are Cuban.
+      We're Cuban.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf01.18
+  node: es.cf01.we-they
+  forms:
+    es-Latn/standard:
+      text: Nosotros somos hermanos.
+      tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: somos, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: hermanos, lexemes: [{lexeme: hermano,
+              base: true}, {lexeme: masc}, {lexeme: pl}]}]
+      reverse: '[Nosotros] somos hermanos'
+  translations:
+    en: |-
+      We are brothers.
+      We're brothers.
+      We are brother and sister.
+      We're brother and sister.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf01.19
+  node: es.cf01.we-they
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    es-Latn/standard:
+      text: ¿Ustedes son cubanos?
+      tokens: [{surface: Ustedes, lexeme: ustedes, feats: {Number: Plur}}, {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: cubanos, lexemes: [{lexeme: cubano,
+              base: true}, {lexeme: masc}, {lexeme: pl}]}]
+      reverse: |-
+        [Ustedes] son cubanos
+        Son ustedes cubanos
+  translations:
+    en: |-
+      Are you Cuban?
+      Are you all Cuban?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf01.20
+  node: es.cf01.not
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    es-Latn/standard:
+      text: Yo no soy cubano.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cubano, lexemes: [{lexeme: cubano,
+              base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: '[Yo] no soy cubano'
+  translations:
+    en: |-
+      I am not Cuban.
+      I'm not Cuban.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf01.21
+  node: es.cf01.not
+  forms:
+    es-Latn/standard:
+      text: Ella no es mi hermana.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: 'no', lexeme: 'no'}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true},
+            {lexeme: fem}, {lexeme: sg}]}, {surface: hermana, lexemes: [{lexeme: hermano, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: Ella no es mi hermana
+  translations:
+    en: |-
+      She is not my sister.
+      She isn't my sister.
+      She's not my sister.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf01.22
+  node: es.cf01.not
+  tags:
+  - persons:
+      addressee: f
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Tú no eres cubana?
+      tokens: [{surface: Tú, lexeme: tú}, {surface: 'no', lexeme: 'no'}, {surface: eres, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: cubana, lexemes: [{lexeme: cubano,
+              base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: |-
+        [Tú] no eres cubana
+        No eres tú cubana
+  translations:
+    en: |-
+      Aren't you Cuban?
+      Are you not Cuban?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf01.23
+  node: es.cf01.not
+  forms:
+    es-Latn/standard:
+      text: No, nosotros no somos hermanos.
+      tokens: [{surface: 'No', lexeme: 'no'}, {surface: nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: 'no', lexeme: 'no'}, {surface: somos, lexemes: [{lexeme: ser, base: true}, {lexeme: pres},
+            {lexeme: 1pl}]}, {surface: hermanos, lexemes: [{lexeme: hermano, base: true}, {lexeme: masc}, {lexeme: pl}]}]
+      reverse: No [nosotros] no somos hermanos
+  translations:
+    en: |-
+      No, we are not brothers.
+      No, we aren't brothers.
+      No, we're not brothers.
+      No, we are not brother and sister.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf01.24
+  node: es.cf01.not
+  tags:
+  - persons:
+      speaker: f
+  forms:
+    es-Latn/standard:
+      text: No, soy cubana.
+      tokens: [{surface: 'No', lexeme: 'no'}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cubana, lexemes: [{lexeme: cubano, base: true}, {lexeme: fem},
+            {lexeme: sg}]}]
+      reverse: No soy cubana
+  translations:
+    en: |-
+      No, I'm Cuban.
+      No, I am Cuban.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft

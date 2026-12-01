@@ -1,0 +1,384 @@
+# es's closed-first track (ADR 0162), vocabulary phase, unit 3: food and drink, over the closed words the track has
+# taught. Abuela Cachita's kitchen in Hialeah; new sentences and a drafted story.
+# Written by the track's generator (reference library: nabu/notes/es/closed); drafted by an LLM, every sentence REVIEW.
+id: cv03
+title:
+  en: At the table
+cefr: A1
+phase: vocabulary
+nodes:
+- id: es.cv03.food
+  kind: lesson
+  introduces:
+  - lexeme:pollo
+  - lexeme:frijol
+  - lexeme:negro
+  - lexeme:cocinar
+  - lexeme:congrí
+- id: es.cv03.plantain
+  kind: lesson
+  introduces:
+  - lexeme:tostón
+  - lexeme:plátano
+  - lexeme:rico
+  - lexeme:encantar
+  - lexeme:yuca
+  - lexeme:mango
+  - lexeme:fruta-bomba
+- id: es.cv03.drink
+  kind: lesson
+  introduces:
+  - lexeme:cafecito
+  - lexeme:azúcar
+  - lexeme:tomar
+  - lexeme:cerveza
+- id: es.cv03.story
+  kind: story
+sentences:
+- id: s.cv03.1
+  node: es.cv03.food
+  forms:
+    es-Latn/standard:
+      text: Me gusta el pollo.
+      tokens: [{surface: Me, lexeme: me}, {surface: gusta, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: pollo, lexemes: [{lexeme: pollo, base: true}, {lexeme: sg}]}]
+      reverse: Me gusta el pollo
+  translations:
+    en: |-
+      I like chicken.
+      I like the chicken.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv03.2
+  node: es.cv03.food
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Te gustan los frijoles negros?
+      tokens: [{surface: Te, lexeme: te}, {surface: gustan, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {
+              lexeme: pl}]}, {surface: frijoles, lexemes: [{lexeme: frijol, base: true}, {lexeme: pl}]}, {surface: negros, lexemes: [{lexeme: negro, base: true}, {lexeme: masc}, {lexeme: pl}]}]
+      reverse: Te gustan los frijoles negros
+  translations:
+    en: Do you like black beans?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv03.3
+  node: es.cv03.food
+  forms:
+    es-Latn/standard:
+      text: Abuela cocina congrí.
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: cocina, lexemes: [{lexeme: cocinar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: congrí, lexemes: [
+            {lexeme: congrí, base: true}, {lexeme: sg}]}]
+      reverse: Abuela cocina congrí
+  translations:
+    en: |-
+      Grandma cooks congrí.
+      Grandma is making rice and beans.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv03.4
+  node: es.cv03.food
+  forms:
+    es-Latn/standard:
+      text: El congrí es arroz con frijoles.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: congrí, lexemes: [{lexeme: congrí, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}, {surface: con, lexeme: con}, {surface: frijoles, lexemes: [{lexeme: frijol,
+              base: true}, {lexeme: pl}]}]
+      reverse: El congrí es arroz con frijoles
+  translations:
+    en: |-
+      Congrí is rice with beans.
+      Congrí is rice and beans.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv03.5
+  node: es.cv03.food
+  forms:
+    es-Latn/standard:
+      text: Hoy comemos pollo con arroz.
+      tokens: [{surface: Hoy, lexeme: hoy}, {surface: comemos, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: pollo, lexemes: [{lexeme: pollo, base: true}, {lexeme: sg}]},
+        {surface: con, lexeme: con}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: Hoy comemos pollo con arroz
+  translations:
+    en: |-
+      Today we're eating chicken with rice.
+      Today we eat chicken and rice.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv03.6
+  node: es.cv03.plantain
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Tú quieres tostones?
+      tokens: [{surface: Tú, lexeme: tú}, {surface: quieres, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: tostones, lexemes: [{lexeme: tostón, base: true}, {lexeme: pl}]}]
+      reverse: '[Tú] quieres tostones'
+  translations:
+    en: |-
+      Do you want tostones?
+      Would you like some tostones?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv03.7
+  node: es.cv03.plantain
+  forms:
+    es-Latn/standard:
+      text: Los tostones son de plátano.
+      tokens: [{surface: Los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: tostones, lexemes: [{lexeme: tostón, base: true}, {lexeme: pl}]}, {surface: son, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: de, lexeme: de}, {surface: plátano, lexemes: [{lexeme: plátano, base: true}, {lexeme: sg}]}]
+      reverse: Los tostones son de plátano
+  translations:
+    en: |-
+      Tostones are made of plantain.
+      Tostones are from plantain.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv03.8
+  node: es.cv03.plantain
+  forms:
+    es-Latn/standard:
+      text: ¡Qué rico!
+      tokens: [{surface: Qué, lexeme: qué}, {surface: rico, lexemes: [{lexeme: rico, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: Qué rico
+  translations:
+    en: |-
+      How delicious!
+      Yum!
+      How tasty!
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv03.9
+  node: es.cv03.plantain
+  forms:
+    es-Latn/standard:
+      text: Me encanta la yuca.
+      tokens: [{surface: Me, lexeme: me}, {surface: encanta, lexemes: [{lexeme: encantar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {
+              lexeme: sg}]}, {surface: yuca, lexemes: [{lexeme: yuca, base: true}, {lexeme: sg}]}]
+      reverse: Me encanta la yuca
+  translations:
+    en: |-
+      I love cassava.
+      I love yuca.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv03.10
+  node: es.cv03.plantain
+  forms:
+    es-Latn/standard:
+      text: ¿Hay mangos?
+      tokens: [{surface: Hay, lexeme: hay}, {surface: mangos, lexemes: [{lexeme: mango, base: true}, {lexeme: pl}]}]
+      reverse: Hay mangos
+  translations:
+    en: |-
+      Are there any mangoes?
+      Are there mangoes?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv03.11
+  node: es.cv03.plantain
+  forms:
+    es-Latn/standard:
+      text: No, pero hay fruta bomba.
+      tokens: [{surface: 'No', lexeme: 'no'}, {surface: pero, lexeme: pero}, {surface: hay, lexeme: hay}, {surface: fruta, lexemes: [{lexeme: fruta-bomba, base: true}, {lexeme: sg}]}, {surface: bomba, lexeme: fruta-bomba}]
+      reverse: No pero hay fruta bomba
+  translations:
+    en: |-
+      No, but there is papaya.
+      No, but there's papaya.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv03.12
+  node: es.cv03.drink
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Tú quieres un cafecito?
+      tokens: [{surface: Tú, lexeme: tú}, {surface: quieres, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {
+              lexeme: sg}]}, {surface: cafecito, lexemes: [{lexeme: cafecito, base: true}, {lexeme: sg}]}]
+      reverse: '[Tú] quieres un cafecito'
+  translations:
+    en: |-
+      Do you want a little coffee?
+      Would you like a Cuban coffee?
+      Do you want a cafecito?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv03.13
+  node: es.cv03.drink
+  forms:
+    es-Latn/standard:
+      text: Sí, por favor, con azúcar.
+      tokens: [{surface: Sí, lexeme: sí}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}, {surface: con, lexeme: con}, {surface: azúcar, lexemes: [{lexeme: azúcar, base: true}, {
+              lexeme: masc}, {lexeme: sg}]}]
+      reverse: Sí por favor con azúcar
+  translations:
+    en: Yes, please, with sugar.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv03.14
+  node: es.cv03.drink
+  forms:
+    es-Latn/standard:
+      text: Papi toma café sin azúcar.
+      tokens: [{surface: Papi, lexemes: [{lexeme: papi, base: true}, {lexeme: sg}]}, {surface: toma, lexemes: [{lexeme: tomar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: café, lexemes: [{lexeme: café,
+              base: true}, {lexeme: sg}]}, {surface: sin, lexeme: sin}, {surface: azúcar, lexemes: [{lexeme: azúcar, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: Papi toma café sin azúcar
+  translations:
+    en: |-
+      Dad drinks coffee without sugar.
+      Dad takes his coffee without sugar.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv03.15
+  node: es.cv03.drink
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    es-Latn/standard:
+      text: ¿Ustedes quieren agua o cerveza?
+      tokens: [{surface: Ustedes, lexeme: ustedes, feats: {Number: Plur}}, {surface: quieren, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: agua, lexemes: [{lexeme: agua,
+              base: true}, {lexeme: sg}]}, {surface: o, lexeme: o}, {surface: cerveza, lexemes: [{lexeme: cerveza, base: true}, {lexeme: sg}]}]
+      reverse: '[Ustedes] quieren agua o cerveza'
+  translations:
+    en: |-
+      Do you want water or beer?
+      Would you all like water or beer?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv03.16
+  node: es.cv03.drink
+  forms:
+    es-Latn/standard:
+      text: Para mí, agua, por favor.
+      tokens: [{surface: Para, lexeme: para}, {surface: mí, lexeme: mí}, {surface: agua, lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}]
+      reverse: Para mí agua por favor
+  translations:
+    en: |-
+      Water for me, please.
+      For me, water, please.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+stories:
+- id: es.story.cv03
+  node: es.cv03.story
+  title:
+    en: Sunday lunch at Abuela's
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+  characters:
+  - id: cachita
+    speaker: f
+    name:
+      es-Latn/standard: Abuela
+  - id: daniel
+    speaker: m
+    name:
+      es-Latn/standard: Daniel
+  - id: lili
+    speaker: f
+    name:
+      es-Latn/standard: Lili
+  steps:
+  - line:
+      speaker: cachita
+      forms:
+        es-Latn/standard:
+          text: ¡Vengan a la mesa!
+          tokens: [{surface: Vengan, lexemes: [{lexeme: venir, base: true}, {lexeme: imp}, {lexeme: 3pl}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]},
+            {surface: mesa, lexemes: [{lexeme: mesa, base: true}, {lexeme: sg}]}]
+      translations:
+        en: Come to the table!
+  - line:
+      speaker: daniel
+      forms:
+        es-Latn/standard:
+          text: ¿Qué hay hoy, abuela?
+          tokens: [{surface: Qué, lexeme: qué}, {surface: hay, lexeme: hay}, {surface: hoy, lexeme: hoy}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      translations:
+        en: What is there today, Grandma?
+  - line:
+      speaker: cachita
+      forms:
+        es-Latn/standard:
+          text: Hay congrí, pollo y tostones.
+          tokens: [{surface: Hay, lexeme: hay}, {surface: congrí, lexemes: [{lexeme: congrí, base: true}, {lexeme: sg}]}, {surface: pollo, lexemes: [{lexeme: pollo, base: true}, {lexeme: sg}]}, {surface: y,
+              lexeme: y}, {surface: tostones, lexemes: [{lexeme: tostón, base: true}, {lexeme: pl}]}]
+      translations:
+        en: There's congrí, chicken and tostones.
+  - line:
+      speaker: lili
+      forms:
+        es-Latn/standard:
+          text: ¡Qué rico!
+          tokens: [{surface: Qué, lexeme: qué}, {surface: rico, lexemes: [{lexeme: rico, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      translations:
+        en: How delicious!
+  - choose:
+      prompt:
+        en: What is there for lunch?
+      options:
+      - en: Congrí, chicken and tostones
+      - en: Fish and rice
+      - en: Only coffee
+      answer: 0
+  - line:
+      speaker: cachita
+      forms:
+        es-Latn/standard:
+          text: ¿Ustedes quieren agua o cerveza?
+          tokens: [{surface: Ustedes, lexeme: ustedes, feats: {Number: Plur}}, {surface: quieren, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: agua, lexemes: [{lexeme: agua,
+                  base: true}, {lexeme: sg}]}, {surface: o, lexeme: o}, {surface: cerveza, lexemes: [{lexeme: cerveza, base: true}, {lexeme: sg}]}]
+      translations:
+        en: Do you want water or beer?
+  - line:
+      speaker: daniel
+      forms:
+        es-Latn/standard:
+          text: Para mí, agua.
+          tokens: [{surface: Para, lexeme: para}, {surface: mí, lexeme: mí}, {surface: agua, lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}]
+      translations:
+        en: For me, water.
+  - line:
+      speaker: lili
+      forms:
+        es-Latn/standard:
+          text: Y después un cafecito con azúcar.
+          tokens: [{surface: Y, lexeme: y}, {surface: después, lexeme: después}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: cafecito, lexemes: [{lexeme: cafecito,
+                  base: true}, {lexeme: sg}]}, {surface: con, lexeme: con}, {surface: azúcar, lexemes: [{lexeme: azúcar, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      translations:
+        en: And afterwards a cafecito with sugar.
+  - choose:
+      prompt:
+        en: What does Lili want afterwards?
+      options:
+      - en: A coffee with sugar
+      - en: A beer
+      - en: Water
+      answer: 0

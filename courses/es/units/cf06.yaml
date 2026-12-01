@@ -1,0 +1,378 @@
+# es's closed-first track (ADR 0162), unit 6: ir and venir; a and al, a dónde; de and desde, hasta; en, sobre,
+# entre, hacia; por and durante; cerca and lejos.
+# Written by the track's generator (reference library: nabu/notes/es/closed); drafted by an LLM, every sentence REVIEW.
+id: cf06
+title:
+  en: To, from, in, on
+cefr: A1
+nodes:
+- id: es.cf06.go-to
+  kind: lesson
+  introduces:
+  - lexeme:al
+  - lexeme:parque
+  - lexeme:venir
+  - lexeme:playa
+  - lexeme:conmigo
+- id: es.cf06.from-to
+  kind: lesson
+  introduces:
+  - lexeme:desde
+  - lexeme:hasta
+  - lexeme:noche
+  - lexeme:lunes
+  - lexeme:viernes
+- id: es.cf06.where
+  kind: lesson
+  introduces:
+  - lexeme:mesa
+  - lexeme:sobre
+  - lexeme:cerca
+  - lexeme:lejos
+  - lexeme:entre
+  - lexeme:hacia
+- id: es.cf06.by-for
+  kind: lesson
+  introduces:
+  - lexeme:caminar
+  - lexeme:por
+  - lexeme:gracias
+  - lexeme:durante
+  - lexeme:día
+  - lexeme:semana
+sentences:
+- id: s.cf06.1
+  node: es.cf06.go-to
+  forms:
+    es-Latn/standard:
+      text: Yo voy a Cuba.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: Cuba, lexeme: cuba}]
+      reverse: '[Yo] voy a Cuba'
+  translations:
+    en: |-
+      I'm going to Cuba.
+      I am going to Cuba.
+      I go to Cuba.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf06.2
+  node: es.cf06.go-to
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿A dónde tú vas?
+      tokens: [{surface: A, lexeme: a}, {surface: dónde, lexeme: dónde}, {surface: tú, lexeme: tú}, {surface: vas, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      reverse: |-
+        A dónde tú vas
+        A dónde vas [tú]
+  translations:
+    en: |-
+      Where are you going?
+      Where are you going to?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf06.3
+  node: es.cf06.go-to
+  forms:
+    es-Latn/standard:
+      text: Nosotros vamos al parque.
+      tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: al, lexeme: al}, {surface: parque,
+          lexemes: [{lexeme: parque, base: true}, {lexeme: sg}]}]
+      reverse: '[Nosotros] vamos al parque'
+  translations:
+    en: |-
+      We're going to the park.
+      We are going to the park.
+      We go to the park.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf06.4
+  node: es.cf06.go-to
+  forms:
+    es-Latn/standard:
+      text: Ella va a la casa de su hermana.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: va, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true},
+            {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}, {surface: de, lexeme: de}, {surface: su, lexemes: [{lexeme: su, base: true}, {lexeme: fem},
+            {lexeme: sg}]}, {surface: hermana, lexemes: [{lexeme: hermano, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: Ella va a la casa de su hermana
+  translations:
+    en: |-
+      She's going to her sister's house.
+      She is going to her sister's house.
+      She is going to his sister's house.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf06.5
+  node: es.cf06.go-to
+  forms:
+    es-Latn/standard:
+      text: Yo vengo de la playa.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: vengo, lexemes: [{lexeme: venir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: de, lexeme: de}, {surface: la, lexemes: [{lexeme: el, base: true},
+            {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}]
+      reverse: '[Yo] vengo de la playa'
+  translations:
+    en: |-
+      I'm coming from the beach.
+      I am coming from the beach.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf06.6
+  node: es.cf06.go-to
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Vienes conmigo?
+      tokens: [{surface: Vienes, lexemes: [{lexeme: venir, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: conmigo, lexeme: conmigo}]
+      reverse: Vienes conmigo
+  translations:
+    en: |-
+      Are you coming with me?
+      Will you come with me?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf06.7
+  node: es.cf06.from-to
+  forms:
+    es-Latn/standard:
+      text: Yo soy de Cuba.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: de, lexeme: de}, {surface: Cuba, lexeme: cuba}]
+      reverse: '[Yo] soy de Cuba'
+  translations:
+    en: |-
+      I'm from Cuba.
+      I am from Cuba.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf06.8
+  node: es.cf06.from-to
+  forms:
+    es-Latn/standard:
+      text: Yo trabajo desde casa.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: desde, lexeme: desde}, {surface: casa, lexemes: [{lexeme: casa,
+              base: true}, {lexeme: sg}]}]
+      reverse: '[Yo] trabajo desde casa'
+  translations:
+    en: I work from home.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf06.9
+  node: es.cf06.from-to
+  forms:
+    es-Latn/standard:
+      text: Ellos trabajan hasta la noche.
+      tokens: [{surface: Ellos, lexeme: ellos, feats: {Number: Plur}}, {surface: trabajan, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: hasta, lexeme: hasta}, {surface: la,
+          lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true}, {lexeme: sg}]}]
+      reverse: Ellos trabajan hasta la noche
+  translations:
+    en: |-
+      They work until night.
+      They work until nighttime.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf06.10
+  node: es.cf06.from-to
+  forms:
+    es-Latn/standard:
+      text: De lunes a viernes
+      tokens: [{surface: De, lexeme: de}, {surface: lunes, lexemes: [{lexeme: lunes, base: true}, {lexeme: sg}]}, {surface: a, lexeme: a}, {surface: viernes, lexemes: [{lexeme: viernes, base: true}, {lexeme: sg}]}]
+      reverse: De lunes a viernes
+  translations:
+    en: |-
+      From Monday to Friday
+      Monday to Friday
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf06.11
+  node: es.cf06.from-to
+  forms:
+    es-Latn/standard:
+      text: Desde aquí hasta allá
+      tokens: [{surface: Desde, lexeme: desde}, {surface: aquí, lexeme: aquí}, {surface: hasta, lexeme: hasta}, {surface: allá, lexeme: allá}]
+      reverse: Desde aquí hasta allá
+  translations:
+    en: |-
+      From here to there
+      From here all the way over there
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf06.12
+  node: es.cf06.where
+  forms:
+    es-Latn/standard:
+      text: El libro está en la mesa.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mesa, lexemes: [{lexeme: mesa,
+              base: true}, {lexeme: sg}]}]
+      reverse: El libro está en la mesa
+  translations:
+    en: |-
+      The book is on the table.
+      The book's on the table.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf06.13
+  node: es.cf06.where
+  forms:
+    es-Latn/standard:
+      text: El libro está sobre la mesa.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sobre, lexeme: sobre}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mesa, lexemes: [{
+              lexeme: mesa, base: true}, {lexeme: sg}]}]
+      reverse: El libro está sobre la mesa
+  translations:
+    en: |-
+      The book is on top of the table.
+      The book is on the table.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf06.14
+  node: es.cf06.where
+  forms:
+    es-Latn/standard:
+      text: La casa está cerca.
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cerca, lexeme: cerca}]
+      reverse: La casa está cerca
+  translations:
+    en: |-
+      The house is close.
+      The house is nearby.
+      The house is close by.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf06.15
+  node: es.cf06.where
+  forms:
+    es-Latn/standard:
+      text: La playa está lejos.
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lejos, lexeme: lejos}]
+      reverse: La playa está lejos
+  translations:
+    en: |-
+      The beach is far.
+      The beach is far away.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf06.16
+  node: es.cf06.where
+  forms:
+    es-Latn/standard:
+      text: El parque está entre la casa y la playa.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: parque, lexemes: [{lexeme: parque, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: entre, lexeme: entre}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{
+              lexeme: casa, base: true}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa,
+              base: true}, {lexeme: sg}]}]
+      reverse: El parque está entre la casa y la playa
+  translations:
+    en: The park is between the house and the beach.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf06.17
+  node: es.cf06.where
+  forms:
+    es-Latn/standard:
+      text: Nosotros vamos hacia la playa.
+      tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: hacia, lexeme: hacia}, {surface: la,
+          lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}]
+      reverse: '[Nosotros] vamos hacia la playa'
+  translations:
+    en: |-
+      We're going toward the beach.
+      We are heading towards the beach.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf06.18
+  node: es.cf06.by-for
+  forms:
+    es-Latn/standard:
+      text: Yo camino por el parque.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: camino, lexemes: [{lexeme: caminar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: por, lexeme: por}, {surface: el, lexemes: [{lexeme: el, base: true},
+            {lexeme: masc}, {lexeme: sg}]}, {surface: parque, lexemes: [{lexeme: parque, base: true}, {lexeme: sg}]}]
+      reverse: '[Yo] camino por el parque'
+  translations:
+    en: |-
+      I walk through the park.
+      I'm walking through the park.
+      I walk in the park.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf06.19
+  node: es.cf06.by-for
+  forms:
+    es-Latn/standard:
+      text: Gracias por el café.
+      tokens: [{surface: Gracias, lexeme: gracias}, {surface: por, lexeme: por}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café,
+              base: true}, {lexeme: sg}]}]
+      reverse: Gracias por el café
+  translations:
+    en: |-
+      Thanks for the coffee.
+      Thank you for the coffee.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf06.20
+  node: es.cf06.by-for
+  forms:
+    es-Latn/standard:
+      text: Durante el día
+      tokens: [{surface: Durante, lexeme: durante}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: día, lexemes: [{lexeme: día, base: true}, {lexeme: sg}]}]
+      reverse: Durante el día
+  translations:
+    en: During the day
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf06.21
+  node: es.cf06.by-for
+  forms:
+    es-Latn/standard:
+      text: Ella trabaja durante la semana.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: trabaja, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: durante, lexeme: durante}, {surface: la, lexemes: [
+            {lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: semana, lexemes: [{lexeme: semana, base: true}, {lexeme: sg}]}]
+      reverse: Ella trabaja durante la semana
+  translations:
+    en: She works during the week.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf06.22
+  node: es.cf06.by-for
+  forms:
+    es-Latn/standard:
+      text: Yo estudio por la noche.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: estudio, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: por, lexeme: por}, {surface: la, lexemes: [{lexeme: el,
+              base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true}, {lexeme: sg}]}]
+      reverse: '[Yo] estudio por la noche'
+  translations:
+    en: |-
+      I study at night.
+      I study in the evening.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft

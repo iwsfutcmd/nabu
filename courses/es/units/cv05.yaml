@@ -1,0 +1,343 @@
+# es's closed-first track (ADR 0162), vocabulary phase, unit 5: the day, the hours and the week, over the closed
+# words the track has taught. Lili's day at FIU; new sentences and a drafted story.
+# Written by the track's generator (reference library: nabu/notes/es/closed); drafted by an LLM, every sentence REVIEW.
+id: cv05
+title:
+  en: A day in the week
+cefr: A1
+phase: vocabulary
+nodes:
+- id: es.cv05.morning
+  kind: lesson
+  introduces:
+  - lexeme:levantarse
+  - lexeme:desayunar
+  - lexeme:bañarse
+- id: es.cv05.day
+  kind: lesson
+  introduces:
+  - lexeme:salir
+  - lexeme:universidad
+  - lexeme:volver
+- id: es.cv05.week
+  kind: lesson
+  introduces:
+  - lexeme:sábado
+  - lexeme:domingo
+  - lexeme:descansar
+  - lexeme:fin-de-semana
+  - lexeme:visitar
+- id: es.cv05.story
+  kind: story
+sentences:
+- id: s.cv05.1
+  node: es.cv05.morning
+  forms:
+    es-Latn/standard:
+      text: Yo me levanto temprano.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: me, lexeme: me}, {surface: levanto, lexemes: [{lexeme: levantarse, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: temprano, lexeme: temprano}]
+      reverse: '[Yo] me levanto temprano'
+  translations:
+    en: I get up early.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv05.2
+  node: es.cv05.morning
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿A qué hora tú te levantas?
+      tokens: [{surface: A, lexeme: a}, {surface: qué, lexeme: qué}, {surface: hora, lexeme: hora}, {surface: tú, lexeme: tú}, {surface: te, lexeme: te}, {surface: levantas, lexemes: [{lexeme: levantarse,
+              base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      reverse: |-
+        A qué hora tú te levantas
+        A qué hora te levantas [tú]
+  translations:
+    en: What time do you get up?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv05.3
+  node: es.cv05.morning
+  forms:
+    es-Latn/standard:
+      text: Yo me levanto a las seis.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: me, lexeme: me}, {surface: levanto, lexemes: [{lexeme: levantarse, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: las,
+          lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: seis, lexeme: seis}]
+      reverse: '[Yo] me levanto a las seis'
+  translations:
+    en: |-
+      I get up at six.
+      I get up at six o'clock.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv05.4
+  node: es.cv05.morning
+  forms:
+    es-Latn/standard:
+      text: Por la mañana desayuno un cafecito.
+      tokens: [{surface: Por, lexeme: por}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mañana, lexeme: mañana}, {surface: desayuno, lexemes: [{lexeme: desayunar,
+              base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: cafecito, lexemes: [{lexeme: cafecito, base: true},
+            {lexeme: sg}]}]
+      reverse: Por la mañana desayuno un cafecito
+  translations:
+    en: |-
+      In the morning I have a cafecito for breakfast.
+      In the morning I have a Cuban coffee for breakfast.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv05.5
+  node: es.cv05.morning
+  forms:
+    es-Latn/standard:
+      text: Después me baño.
+      tokens: [{surface: Después, lexeme: después}, {surface: me, lexeme: me}, {surface: baño, lexemes: [{lexeme: bañarse, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: Después me baño
+  translations:
+    en: |-
+      Afterwards I take a shower.
+      Then I shower.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv05.6
+  node: es.cv05.day
+  forms:
+    es-Latn/standard:
+      text: Lili sale de casa a las siete.
+      tokens: [{surface: Lili, lexeme: lili}, {surface: sale, lexemes: [{lexeme: salir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: de, lexeme: de}, {surface: casa, lexemes: [{lexeme: casa,
+              base: true}, {lexeme: sg}]}, {surface: a, lexeme: a}, {surface: las, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: siete, lexeme: siete}]
+      reverse: Lili sale de casa a las siete
+  translations:
+    en: |-
+      Lili leaves home at seven.
+      Lili leaves the house at seven.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv05.7
+  node: es.cv05.day
+  forms:
+    es-Latn/standard:
+      text: Ella estudia en la universidad.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: estudia, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el,
+              base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: universidad, lexemes: [{lexeme: universidad, base: true}, {lexeme: sg}]}]
+      reverse: Ella estudia en la universidad
+  translations:
+    en: |-
+      She studies at the university.
+      She studies at university.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv05.8
+  node: es.cv05.day
+  forms:
+    es-Latn/standard:
+      text: ¿Qué hora es?
+      tokens: [{surface: Qué, lexeme: qué}, {surface: hora, lexeme: hora}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Qué hora es
+  translations:
+    en: What time is it?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv05.9
+  node: es.cv05.day
+  forms:
+    es-Latn/standard:
+      text: Son las ocho.
+      tokens: [{surface: Son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: las, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: ocho, lexeme: ocho}]
+      reverse: Son las ocho
+  translations:
+    en: |-
+      It's eight o'clock.
+      It is eight.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv05.10
+  node: es.cv05.day
+  forms:
+    es-Latn/standard:
+      text: Ella vuelve a casa por la noche.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: vuelve, lexemes: [{lexeme: volver, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a}, {surface: casa, lexemes: [{lexeme: casa,
+              base: true}, {lexeme: sg}]}, {surface: por, lexeme: por}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true},
+            {lexeme: sg}]}]
+      reverse: Ella vuelve a casa por la noche
+  translations:
+    en: |-
+      She comes back home at night.
+      She goes home in the evening.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv05.11
+  node: es.cv05.week
+  forms:
+    es-Latn/standard:
+      text: El lunes trabajo.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: lunes, lexemes: [{lexeme: lunes, base: true}, {lexeme: sg}]}, {surface: trabajo, lexemes: [{lexeme: trabajar,
+              base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: |-
+        El lunes trabajo
+        [Yo] trabajo el lunes
+  translations:
+    en: |-
+      On Monday I work.
+      I work on Monday.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv05.12
+  node: es.cv05.week
+  forms:
+    es-Latn/standard:
+      text: Los sábados vamos a la playa.
+      tokens: [{surface: Los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: sábados, lexemes: [{lexeme: sábado, base: true}, {lexeme: pl}]}, {surface: vamos, lexemes: [{
+              lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [
+            {lexeme: playa, base: true}, {lexeme: sg}]}]
+      reverse: Los sábados vamos a la playa
+  translations:
+    en: |-
+      On Saturdays we go to the beach.
+      We go to the beach on Saturdays.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv05.13
+  node: es.cv05.week
+  forms:
+    es-Latn/standard:
+      text: El domingo descanso.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: domingo, lexemes: [{lexeme: domingo, base: true}, {lexeme: sg}]}, {surface: descanso, lexemes: [
+            {lexeme: descansar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: El domingo descanso
+  translations:
+    en: |-
+      On Sunday I rest.
+      I rest on Sunday.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv05.14
+  node: es.cv05.week
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Qué haces el fin de semana?
+      tokens: [{surface: Qué, lexeme: qué}, {surface: haces, lexemes: [{lexeme: hacer, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: fin, lexemes: [{lexeme: fin-de-semana, base: true}, {lexeme: sg}]}, {surface: de, lexeme: fin-de-semana}, {surface: semana, lexeme: fin-de-semana}]
+      reverse: Qué haces el fin de semana
+  translations:
+    en: |-
+      What do you do at the weekend?
+      What are you doing this weekend?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv05.15
+  node: es.cv05.week
+  forms:
+    es-Latn/standard:
+      text: Cada semana ella visita a abuela.
+      tokens: [{surface: Cada, lexeme: cada}, {surface: semana, lexemes: [{lexeme: semana, base: true}, {lexeme: sg}]}, {surface: ella, lexeme: ella}, {surface: visita, lexemes: [{lexeme: visitar, base: true},
+            {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: Cada semana ella visita a abuela
+  translations:
+    en: |-
+      Every week she visits Grandma.
+      She visits Grandma every week.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+stories:
+- id: es.story.cv05
+  node: es.cv05.story
+  title:
+    en: Lili's Monday
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+  characters:
+  - id: lili
+    speaker: f
+    name:
+      es-Latn/standard: Lili
+  - id: daniel
+    speaker: m
+    name:
+      es-Latn/standard: Daniel
+  steps:
+  - line:
+      speaker: daniel
+      forms:
+        es-Latn/standard:
+          text: ¿A qué hora tú te levantas el lunes?
+          tokens: [{surface: A, lexeme: a}, {surface: qué, lexeme: qué}, {surface: hora, lexeme: hora}, {surface: tú, lexeme: tú}, {surface: te, lexeme: te}, {surface: levantas, lexemes: [{lexeme: levantarse,
+                  base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: lunes, lexemes: [{lexeme: lunes, base: true},
+                {lexeme: sg}]}]
+      translations:
+        en: What time do you get up on Monday?
+  - line:
+      speaker: lili
+      forms:
+        es-Latn/standard:
+          text: Me levanto a las seis. ¡Muy temprano!
+          tokens: [{surface: Me, lexeme: me}, {surface: levanto, lexemes: [{lexeme: levantarse, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: las, lexemes: [{lexeme: el,
+                  base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: seis, lexeme: seis}, {surface: Muy, lexeme: muy}, {surface: temprano, lexeme: temprano}]
+      translations:
+        en: I get up at six. Very early!
+  - line:
+      speaker: lili
+      forms:
+        es-Latn/standard:
+          text: Desayuno un cafecito y salgo a las siete.
+          tokens: [{surface: Desayuno, lexemes: [{lexeme: desayunar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: cafecito,
+              lexemes: [{lexeme: cafecito, base: true}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: salgo, lexemes: [{lexeme: salir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a},
+            {surface: las, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: siete, lexeme: siete}]
+      translations:
+        en: I have a cafecito for breakfast and leave at seven.
+  - choose:
+      prompt:
+        en: What time does Lili get up on Monday?
+      options:
+      - en: At six
+      - en: At seven
+      - en: At eight
+      answer: 0
+  - line:
+      speaker: daniel
+      forms:
+        es-Latn/standard:
+          text: ¿Y cuándo vuelves?
+          tokens: [{surface: Y, lexeme: y}, {surface: cuándo, lexeme: cuándo}, {surface: vuelves, lexemes: [{lexeme: volver, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      translations:
+        en: And when do you come back?
+  - line:
+      speaker: lili
+      forms:
+        es-Latn/standard:
+          text: Por la noche. Estudio todo el día.
+          tokens: [{surface: Por, lexeme: por}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true}, {lexeme: sg}]}, {
+              surface: Estudio, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: todo, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: el,
+              lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: día, lexemes: [{lexeme: día, base: true}, {lexeme: sg}]}]
+      translations:
+        en: At night. I study all day.
+  - choose:
+      prompt:
+        en: When does Lili come back home?
+      options:
+      - en: At night
+      - en: In the morning
+      - en: At noon
+      answer: 0

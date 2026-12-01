@@ -1,0 +1,325 @@
+# es's closed-first track (ADR 0162), vocabulary phase, unit 8: travel, the airport and the sea, over the closed
+# words the track has taught. Daniel's trip to Havana; new sentences and a drafted story.
+# Written by the track's generator (reference library: nabu/notes/es/closed); drafted by an LLM, every sentence REVIEW.
+id: cv08
+title:
+  en: The trip
+cefr: A1
+phase: vocabulary
+nodes:
+- id: es.cv08.going
+  kind: lesson
+  introduces:
+  - lexeme:viaje
+  - lexeme:pasaporte
+  - lexeme:maleta
+  - lexeme:avión
+  - lexeme:aeropuerto
+- id: es.cv08.there
+  kind: lesson
+  introduces:
+  - lexeme:mar
+  - lexeme:azul
+  - lexeme:ola
+  - lexeme:foto
+- id: es.cv08.back
+  kind: lesson
+  introduces: []
+- id: es.cv08.story
+  kind: story
+sentences:
+- id: s.cv08.1
+  node: es.cv08.going
+  forms:
+    es-Latn/standard:
+      text: Yo iré de viaje a Cuba.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: iré, lexemes: [{lexeme: ir, base: true}, {lexeme: fut}, {lexeme: 1sg}]}, {surface: de, lexeme: de}, {surface: viaje, lexemes: [{lexeme: viaje, base: true},
+            {lexeme: sg}]}, {surface: a, lexeme: a}, {surface: Cuba, lexeme: cuba}]
+      reverse: '[Yo] iré de viaje a Cuba'
+  translations:
+    en: |-
+      I'm going on a trip to Cuba.
+      I will travel to Cuba.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv08.2
+  node: es.cv08.going
+  forms:
+    es-Latn/standard:
+      text: Yo necesito mi pasaporte.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: necesito, lexemes: [{lexeme: necesitar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc},
+            {lexeme: sg}]}, {surface: pasaporte, lexemes: [{lexeme: pasaporte, base: true}, {lexeme: sg}]}]
+      reverse: '[Yo] necesito mi pasaporte'
+  translations:
+    en: I need my passport.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv08.3
+  node: es.cv08.going
+  forms:
+    es-Latn/standard:
+      text: ¿Dónde está mi maleta?
+      tokens: [{surface: Dónde, lexeme: dónde}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {
+              lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
+      reverse: Dónde está mi maleta
+  translations:
+    en: |-
+      Where is my suitcase?
+      Where's my suitcase?
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv08.4
+  node: es.cv08.going
+  forms:
+    es-Latn/standard:
+      text: El avión sale a las diez.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: avión, lexemes: [{lexeme: avión, base: true}, {lexeme: sg}]}, {surface: sale, lexemes: [{lexeme: salir,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a}, {surface: las, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: diez, lexeme: diez}]
+      reverse: El avión sale a las diez
+  translations:
+    en: |-
+      The plane leaves at ten.
+      The plane takes off at ten.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv08.5
+  node: es.cv08.going
+  forms:
+    es-Latn/standard:
+      text: Nosotros llegamos temprano al aeropuerto.
+      tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: llegamos, lexemes: [{lexeme: llegar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: temprano, lexeme: temprano},
+        {surface: al, lexeme: al}, {surface: aeropuerto, lexemes: [{lexeme: aeropuerto, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        [Nosotros] llegamos temprano al aeropuerto
+        [Nosotros] llegamos al aeropuerto temprano
+  translations:
+    en: |-
+      We get to the airport early.
+      We arrive at the airport early.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv08.6
+  node: es.cv08.there
+  forms:
+    es-Latn/standard:
+      text: Mi primo me esperaba en el aeropuerto.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: me, lexeme: me},
+        {surface: esperaba, lexemes: [{lexeme: esperar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: aeropuerto, lexemes: [{lexeme: aeropuerto, base: true}, {lexeme: sg}]}]
+      reverse: Mi primo me esperaba en el aeropuerto
+  translations:
+    en: My cousin was waiting for me at the airport.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv08.7
+  node: es.cv08.there
+  forms:
+    es-Latn/standard:
+      text: Nosotros visitamos la ciudad.
+      tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: visitamos, lexemes: [{lexeme: visitar, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: la, lexemes: [{lexeme: el,
+              base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: ciudad, lexemes: [{lexeme: ciudad, base: true}, {lexeme: sg}]}]
+      reverse: '[Nosotros] visitamos la ciudad'
+  translations:
+    en: We visited the city.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv08.8
+  node: es.cv08.there
+  forms:
+    es-Latn/standard:
+      text: El mar es muy azul.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: mar, lexemes: [{lexeme: mar, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: azul, lexemes: [{lexeme: azul, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: El mar es muy azul
+  translations:
+    en: The sea is very blue.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv08.9
+  node: es.cv08.there
+  forms:
+    es-Latn/standard:
+      text: En la playa hay muchas olas.
+      tokens: [{surface: En, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}, {surface: hay,
+          lexeme: hay}, {surface: muchas, lexemes: [{lexeme: mucho, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: olas, lexemes: [{lexeme: ola, base: true}, {lexeme: pl}]}]
+      reverse: En la playa hay muchas olas
+  translations:
+    en: |-
+      There are a lot of waves at the beach.
+      At the beach there are many waves.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv08.10
+  node: es.cv08.there
+  forms:
+    es-Latn/standard:
+      text: Yo tomé muchas fotos.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tomé, lexemes: [{lexeme: tomar, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: muchas, lexemes: [{lexeme: mucho, base: true}, {lexeme: fem},
+            {lexeme: pl}]}, {surface: fotos, lexemes: [{lexeme: foto, base: true}, {lexeme: pl}]}]
+      reverse: '[Yo] tomé muchas fotos'
+  translations:
+    en: |-
+      I took a lot of photos.
+      I took many pictures.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv08.11
+  node: es.cv08.back
+  forms:
+    es-Latn/standard:
+      text: Yo volví el domingo.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: volví, lexemes: [{lexeme: volver, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: domingo, lexemes: [{lexeme: domingo, base: true}, {lexeme: sg}]}]
+      reverse: '[Yo] volví el domingo'
+  translations:
+    en: |-
+      I came back on Sunday.
+      I got back on Sunday.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv08.12
+  node: es.cv08.back
+  forms:
+    es-Latn/standard:
+      text: El viaje fue muy bueno.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: viaje, lexemes: [{lexeme: viaje, base: true}, {lexeme: sg}]}, {surface: fue, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: bueno, lexemes: [{lexeme: bueno, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: El viaje fue muy bueno
+  translations:
+    en: |-
+      The trip was very good.
+      The trip was great.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv08.13
+  node: es.cv08.back
+  forms:
+    es-Latn/standard:
+      text: Yo quiero volver pronto.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: volver, lexemes: [{lexeme: volver, base: true}, {lexeme: inf}]},
+        {surface: pronto, lexeme: pronto}]
+      reverse: '[Yo] quiero volver pronto'
+  translations:
+    en: |-
+      I want to go back soon.
+      I'd like to come back soon.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cv08.14
+  node: es.cv08.back
+  forms:
+    es-Latn/standard:
+      text: Viajar es lindo.
+      tokens: [{surface: Viajar, lexemes: [{lexeme: viajar, base: true}, {lexeme: inf}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lindo, lexemes: [
+            {lexeme: lindo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: Viajar es lindo
+  translations:
+    en: |-
+      Travelling is lovely.
+      Traveling is wonderful.
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+stories:
+- id: es.story.cv08
+  node: es.cv08.story
+  title:
+    en: Back from Havana
+  provenance:
+    author: llm:claude@es-closed-first-v1
+    status: draft
+  characters:
+  - id: daniel
+    speaker: m
+    name:
+      es-Latn/standard: Daniel
+  - id: yasiel
+    speaker: m
+    name:
+      es-Latn/standard: Yasiel
+  steps:
+  - line:
+      speaker: yasiel
+      forms:
+        es-Latn/standard:
+          text: ¡Daniel! ¿Cómo fue el viaje?
+          tokens: [{surface: Daniel, lexeme: daniel}, {surface: Cómo, lexeme: cómo}, {surface: fue, lexemes: [{lexeme: ser, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el,
+                  base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: viaje, lexemes: [{lexeme: viaje, base: true}, {lexeme: sg}]}]
+      translations:
+        en: Daniel! How was the trip?
+  - line:
+      speaker: daniel
+      forms:
+        es-Latn/standard:
+          text: ¡Muy bueno! Mi primo Yunior me esperaba en el aeropuerto.
+          tokens: [{surface: Muy, lexeme: muy}, {surface: bueno, lexemes: [{lexeme: bueno, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc},
+                {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Yunior, lexeme: yunior}, {surface: me, lexeme: me}, {surface: esperaba,
+              lexemes: [{lexeme: esperar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {
+              surface: aeropuerto, lexemes: [{lexeme: aeropuerto, base: true}, {lexeme: sg}]}]
+      translations:
+        en: Very good! My cousin Yunior was waiting for me at the airport.
+  - choose:
+      prompt:
+        en: Who was waiting for Daniel at the airport?
+      options:
+      - en: His cousin Yunior
+      - en: His aunt Marisol
+      - en: Yasiel
+      answer: 0
+  - line:
+      speaker: yasiel
+      forms:
+        es-Latn/standard:
+          text: ¿Fuiste a la playa?
+          tokens: [{surface: Fuiste, lexemes: [{lexeme: ir, base: true}, {lexeme: pret}, {lexeme: 2sg}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]},
+            {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}]
+      translations:
+        en: Did you go to the beach?
+  - line:
+      speaker: daniel
+      forms:
+        es-Latn/standard:
+          text: Sí, y tomé muchas fotos. El mar es muy azul.
+          tokens: [{surface: Sí, lexeme: sí}, {surface: y, lexeme: y}, {surface: tomé, lexemes: [{lexeme: tomar, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: muchas, lexemes: [{lexeme: mucho,
+                  base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: fotos, lexemes: [{lexeme: foto, base: true}, {lexeme: pl}]}, {surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]},
+            {surface: mar, lexemes: [{lexeme: mar, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: azul,
+              lexemes: [{lexeme: azul, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      translations:
+        en: Yes, and I took a lot of photos. The sea is very blue.
+  - line:
+      speaker: yasiel
+      forms:
+        es-Latn/standard:
+          text: ¿Y cuándo vuelves?
+          tokens: [{surface: Y, lexeme: y}, {surface: cuándo, lexeme: cuándo}, {surface: vuelves, lexemes: [{lexeme: volver, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      translations:
+        en: And when are you going back?
+  - line:
+      speaker: daniel
+      forms:
+        es-Latn/standard:
+          text: Pronto, ojalá.
+          tokens: [{surface: Pronto, lexeme: pronto}, {surface: ojalá, lexeme: ojalá}]
+      translations:
+        en: Soon, I hope.
+  - choose:
+      prompt:
+        en: When does Daniel want to go back?
+      options:
+      - en: Soon
+      - en: Never
+      - en: Next year
+      answer: 0
