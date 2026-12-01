@@ -393,6 +393,9 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - Files under `assets/` come from the HTTP cache (hashed names); the worker precaches only the UI catalogs listed under
   `ui-catalogs` (ADR 0119). Han font faces live only in `@nabu/ui/fonts-han.css`, loaded with the text that needs them.
 - Course files are cached by URL in "nabu-bundles"; downloads check sha256 and store the manifest last.
+- The database (ADR 0165): only a page creates or upgrades it (`openDb`); workers use `openExisting(ms)` (as it is,
+  never created, given up on in time). Every connection closes on `versionchange`; a blocked open waits, never memory.
+  Startup's status (`startUp`, startup.ts: blocked, slow, replaced, failed) is shown in place of every route.
 - Game state on the server: GET /v1/game; devices replay with the server's receipt times (store.receivedTimes).
   Instances set NABU_GAME to the game.json the web app is deployed with.
 - e2e that needs Background Sync uses `channel: "chromium"` (the headless shell has none); the CI image has it.

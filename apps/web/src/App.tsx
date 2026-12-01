@@ -94,6 +94,7 @@ import { onLearnersTrack, trackOfNode } from "./track.ts";
 import { nextStepOf, practises, useSessionEnd } from "./session-end.ts";
 import { focusScreen, Loading, ScreenHeading, sessionName, titleOf, useScreen } from "./screen.tsx";
 import { StartOver } from "./StartOver.tsx";
+import { startUp, type StartupStatus } from "./startup.ts";
 import { openStore, type EventStore } from "./store.ts";
 import { bundleAliases, upgradeDeviceLog } from "./upgrade-log.ts";
 import { createSync, type Account, type Sync } from "./sync.ts";
@@ -1547,17 +1548,47 @@ declare global {
 }
 /** The deployment's game rules, loaded once. */
 const gameRules = loadGameConfig(import.meta.env.BASE_URL);
-const ready = openStore().then(async (store) => {
-  // A log of before the lexical model is rewritten in the new shape before anything reads it or
-  // sends it (upgrade-log.ts): once, and again only for a course that waited for its alias table.
-  await upgradeDeviceLog(store, bundleAliases(BUNDLES)).catch(() => undefined);
-  const sync = await createSync(store, apiBase(), { gameConfig: () => gameRules });
-  window.nabu = store;
-  window.nabuSync = sync;
-  // Where a report goes depends on the server and the account (ADR 0115).
-  reportsThrough(sync);
-  return { store, sync };
+/**
+ * The device's log opened and what must come first (ADR 0165): the screen says where the start is
+ * waiting (a database another tab holds, one that does not answer) or that it failed, never an
+ * endless loading screen; and that a newer version in another tab took the database over.
+ */
+const startup = startUp({
+  open: openStore,
+  then: async (store: EventStore) => {
+    // A log of before the lexical model is rewritten in the new shape before anything reads it or
+    // sends it (upgrade-log.ts): once, and again only for a course that waited for its alias table.
+    await upgradeDeviceLog(store, bundleAliases(BUNDLES)).catch(() => undefined);
+    const sync = await createSync(store, apiBase(), { gameConfig: () => gameRules });
+    window.nabu = store;
+    window.nabuSync = sync;
+    // Where a report goes depends on the server and the account (ADR 0115).
+    reportsThrough(sync);
+    return { store, sync };
+  },
 });
+const ready = startup.ready;
+
+/** The start waiting on the database, or stopped (ADR 0165): what it waits for, or a reload. */
+const StartupNotice = ({ status }: { status: Exclude<StartupStatus, "opening" | "ready"> }): JSX.Element => {
+  const t = useTranslator();
+  const message = { blocked: "app.storage.blocked", slow: "app.storage.slow", replaced: "app.storage.replaced", failed: "app.storage.failed" } as const;
+  const stopped = status === "replaced" || status === "failed";
+  return (
+    <main className={styles.page}>
+      <p role={stopped ? "alert" : "status"} data-startup={status}>
+        {t.format(message[status])}
+      </p>
+      {stopped && (
+        <p className={styles.links}>
+          <button type="button" className={styles.link} onClick={() => window.location.reload()} data-action="reload">
+            {t.format("app.storage.reload")}
+          </button>
+        </p>
+      )}
+    </main>
+  );
+};
 
 const noSync = { subscribe: () => () => undefined, get: () => undefined };
 
@@ -1581,6 +1612,7 @@ export const App = (): JSX.Element => {
   const [indexFailed, setIndexFailed] = useState(false);
   // Loads that failed are tried again when the connection comes back, or when the learner asks.
   const [retry, setRetry] = useState(0);
+  const started = useSyncExternalStore(startup.subscribe, startup.get);
   const [{ store, sync }, setDevice] = useState<{ store: EventStore | null; sync: Sync | null }>({ store: null, sync: null });
   // Events pulled from another device: replay the open course.
   const pulled = useSyncExternalStore(sync?.subscribe ?? noSync.subscribe, () => sync?.get().pulled ?? 0);
@@ -1754,6 +1786,7 @@ export const App = (): JSX.Element => {
     return () => clearTimeout(id);
   }, [playable]);
 
+  if (started !== "opening" && started !== "ready") return <StartupNotice status={started} />;
   if (route.tag === "preferences") {
     // Back where it was opened from (S8); a sample of the text size in the course last open, if any.
     const back = preferencesBack(cameFrom());
