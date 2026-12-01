@@ -4,14 +4,15 @@
  * and answers with the verdict, with how the check failed, or that it cannot read the log here.
  */
 import { checkProjections, failureOf, type CheckAnswer, type CheckOrder } from "./check.ts";
-import { openStore } from "./store.ts";
+import { existingStore } from "./store.ts";
 
 const scope = self as unknown as { onmessage: ((e: MessageEvent<CheckOrder>) => void) | null; postMessage: (answer: CheckAnswer) => void };
 
 const answer = async (order: CheckOrder): Promise<CheckAnswer> => {
-  const store = await openStore();
-  // Without IndexedDB here, the log this worker would read is not the app's: the app checks itself.
-  if (!store.persistent) return { unavailable: true };
+  // The app's own database as it is, never upgraded from here (ADR 0165). Without it, or with no
+  // answer in time, the log this worker would read is not the app's: the app checks itself.
+  const store = await existingStore(5000);
+  if (store === undefined) return { unavailable: true };
   return { verified: await checkProjections(store, order) };
 };
 

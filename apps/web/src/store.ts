@@ -14,12 +14,14 @@
  *
  * Where IndexedDB is unavailable (some private windows) everything lives in
  * memory for the page's lifetime and `persistent` is false, so the app can say
- * that progress will not be kept.
+ * that progress will not be kept. A database that is there but held (an older
+ * tab's connection) or slow to answer is waited for, never swapped for memory:
+ * the learner's log is in it (ADR 0165).
  */
 import { compareEvents, isStart } from "@nabu/core/learner";
 import type { LearnerEvent, LearnerEventV1 } from "@nabu/schema";
 import { uuidv7 } from "./clock.ts";
-import { BEFORE, done, EVENTS, heldOf, META, openDb, OUTBOX, outboxOf, persist, persisted, promised, RECEIVED, receivedTimes, releaseHeld, requeueLog, type Held } from "./idb.ts";
+import { BEFORE, done, EVENTS, heldOf, META, openDb, openExisting, OUTBOX, outboxOf, persist, persisted, promised, RECEIVED, receivedTimes, releaseHeld, requeueLog, type DbWatch, type Held } from "./idb.ts";
 import type { SetAside } from "./outbox.ts";
 
 export interface EventStore {
@@ -133,8 +135,7 @@ const deviceId = async (db: IDBDatabase): Promise<string> => {
   return id;
 };
 
-const indexedStore = async (): Promise<EventStore> => {
-  const db = await openDb();
+const indexedStore = async (db: IDBDatabase): Promise<EventStore> => {
   const device = await deviceId(db);
   const outbox = outboxOf(db);
   // Ask the browser not to evict the log under storage pressure; it may say no.
@@ -280,10 +281,26 @@ const memoryStore = (): EventStore => {
   };
 };
 
-export const openStore = async (): Promise<EventStore> => {
+/**
+ * The page's log: IndexedDB, upgraded to this build's version, or memory where IndexedDB cannot be
+ * had at all. A blocked open waits (`watch.blocked`), and a connection a newer version takes over
+ * is closed (`watch.closed`): the app says so and records nothing more (ADR 0165).
+ */
+export const openStore = async (watch: DbWatch = {}): Promise<EventStore> => {
+  let db: IDBDatabase;
   try {
-    return await indexedStore();
+    db = await openDb(watch);
   } catch {
     return memoryStore();
   }
+  return indexedStore(db);
+};
+
+/**
+ * The log as it is, for a worker of the page's (check-worker.ts): never upgraded, given up on after
+ * `ms`. Undefined where it is not there, is older than this build's or does not answer.
+ */
+export const existingStore = async (ms: number): Promise<EventStore | undefined> => {
+  const db = await openExisting(ms);
+  return db === undefined ? undefined : indexedStore(db);
 };

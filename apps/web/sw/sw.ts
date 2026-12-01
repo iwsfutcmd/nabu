@@ -16,9 +16,12 @@
  *   already in the learner's UI locale, and the notification keeps its language and direction.
  *   Tapped, it opens the app at its url (Home, where Continue leads, S1), in the window open
  *   already if there is one.
+ *
+ * The worker never creates or upgrades the database, and never waits on it for long (ADR 0165):
+ * only a page does, so an install or a sync can never queue an upgrade that holds up the app.
  */
 import { BUNDLE_CACHE, OUTBOX_SYNC, RUNTIME_CACHE, SHELL_PREFIX, UI_CATALOGS, type OpenMessage, type SyncedMessage } from "../src/caches.ts";
-import { openDb, outboxOf, readMeta } from "../src/idb.ts";
+import { openExisting, outboxOf, readMeta } from "../src/idb.ts";
 import { uploadOutbox, type Destination } from "../src/outbox.ts";
 
 declare const self: ServiceWorkerGlobalScope;
@@ -48,7 +51,8 @@ const at = (path: string): string => new URL(path, scope()).href;
  */
 const catalogFiles = async (): Promise<string[]> => {
   try {
-    const db = await openDb();
+    const db = await openExisting(DB_WAIT_MS);
+    if (db === undefined) return [];
     try {
       const locales = await readMeta(db, UI_CATALOGS);
       return Array.isArray(locales) ? [...new Set(locales.flatMap((l) => (typeof l === "string" ? (__NABU_CATALOGS__[l] ?? []) : [])))] : [];
@@ -60,6 +64,9 @@ const catalogFiles = async (): Promise<string[]> => {
   }
 };
 
+/** How long the worker waits for the database before going on without it (ADR 0165). */
+const DB_WAIT_MS = 3000;
+
 /**
  * Vite names everything under assets/ by its content ([name]-[hash]): whatever copy the HTTP cache
  * holds is this build's, and the page has just loaded most of them (R8: no second download).
@@ -69,11 +76,18 @@ const HASHED = "assets/";
 self.addEventListener("install", (event) => {
   event.waitUntil(
     (async () => {
+      // The files first: the shell's cache is made only once there is something to put in it.
+      const files = [...__NABU_PRECACHE__, ...(await catalogFiles())];
       const cache = await caches.open(SHELL);
       // The files whose names stay the same from build to build (index.html, the web app manifest,
       // the icons) come past the HTTP cache: the shell must be this build's.
-      const files = [...__NABU_PRECACHE__, ...(await catalogFiles())];
-      await cache.addAll(files.map((p) => new Request(at(p), p.startsWith(HASHED) ? {} : { cache: "reload" })));
+      try {
+        await cache.addAll(files.map((p) => new Request(at(p), p.startsWith(HASHED) ? {} : { cache: "reload" })));
+      } catch (e) {
+        // A failed install leaves no half shell behind: the next one starts clean.
+        await caches.delete(SHELL);
+        throw e;
+      }
       await self.skipWaiting();
     })(),
   );
@@ -175,7 +189,9 @@ self.addEventListener("fetch", (event) => {
 
 /** Uploads the outbox with the saved account, then tells open windows. Throws to be retried. */
 const backgroundUpload = async (): Promise<void> => {
-  const db = await openDb();
+  const db = await openExisting(DB_WAIT_MS);
+  // No database of this build's yet: the browser tries the sync again later.
+  if (db === undefined) throw new Error("the database is not ready");
   try {
     const account = (await readMeta(db, "account")) as Destination | undefined;
     if (account === undefined) return;

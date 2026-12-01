@@ -41,7 +41,34 @@ export const done = (tx: IDBTransaction): Promise<void> =>
     tx.onabort = () => reject(tx.error ?? new Error("IndexedDB transaction aborted"));
   });
 
-export const openDb = (): Promise<IDBDatabase> =>
+/**
+ * What the page hears while its database opens and while it holds it (ADR 0165). A request another
+ * connection blocks waits for it (`blocked`); a connection a newer version asks for, or that the
+ * browser takes away, is closed (`closed`), so it never holds up an upgrade.
+ */
+export interface DbWatch {
+  /** An older connection (another tab, a worker) holds the database: the open waits until it lets go. */
+  readonly blocked?: () => void;
+  /** The connection was closed: a newer version opened the database elsewhere, or the browser closed it. */
+  readonly closed?: () => void;
+}
+
+/** Closes the connection whenever a newer version asks for the database, and says so. */
+const yieldToNewer = (db: IDBDatabase, closed?: () => void): IDBDatabase => {
+  db.onversionchange = () => {
+    db.close();
+    closed?.();
+  };
+  db.onclose = () => closed?.();
+  return db;
+};
+
+/**
+ * The page's database at this build's version, upgraded if it is older. Rejects only where
+ * IndexedDB cannot be had at all (none, or the browser refuses it); a blocked open waits and calls
+ * `watch.blocked`, since the log is there, just held (ADR 0165).
+ */
+export const openDb = (watch: DbWatch = {}): Promise<IDBDatabase> =>
   new Promise((resolve, reject) => {
     const request = indexedDB.open(DB_NAME, DB_VERSION);
     request.onupgradeneeded = (e) => {
@@ -69,9 +96,46 @@ export const openDb = (): Promise<IDBDatabase> =>
         }
       }
     };
-    request.onsuccess = () => resolve(request.result);
+    request.onsuccess = () => resolve(yieldToNewer(request.result, watch.closed));
     request.onerror = () => reject(request.error ?? new Error("IndexedDB unavailable"));
-    request.onblocked = () => reject(new Error("IndexedDB blocked"));
+    request.onblocked = () => watch.blocked?.();
+  });
+
+/**
+ * The database as it is, for the service worker: never created, never upgraded (only a page does
+ * that, ADR 0165), and given up on after `ms`. Undefined where there is none yet, where it is older
+ * than this build's, or where it does not answer in time; a connection that answers late is closed.
+ */
+export const openExisting = (ms: number): Promise<IDBDatabase | undefined> =>
+  new Promise((resolve) => {
+    let settled = false;
+    const settle = (db: IDBDatabase | undefined): void => {
+      if (settled) {
+        db?.close();
+        return;
+      }
+      settled = true;
+      clearTimeout(timer);
+      resolve(db);
+    };
+    const timer = setTimeout(() => settle(undefined), ms);
+    let request: IDBOpenDBRequest;
+    try {
+      request = indexedDB.open(DB_NAME);
+    } catch {
+      settle(undefined);
+      return;
+    }
+    // No database yet: opening without a version would create an empty one. Leave that to the page.
+    request.onupgradeneeded = () => request.transaction?.abort();
+    request.onsuccess = () => {
+      const db = request.result;
+      if (db.version < DB_VERSION) {
+        db.close();
+        settle(undefined);
+      } else settle(yieldToNewer(db));
+    };
+    request.onerror = () => settle(undefined);
   });
 
 /** The outbox as the service worker sees it: the oldest unacknowledged events first. */
