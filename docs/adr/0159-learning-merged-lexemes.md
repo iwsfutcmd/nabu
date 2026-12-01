@@ -129,6 +129,13 @@ answer could have held one of them.**
 4. **Cards from competitors**: a gap-fill asks which lexeme goes in a place, its distractors that place's
    competitors; the word-parts cards pick and build lexemes. The gloss dialog shows a word's lexemes, ∅ where a zero
    stands, and can give a Leipzig line from their glosses.
+   Begun 2026-12-01: a gap-fill's form question about a word made by merging lexemes asks one place of it where it
+   can (`GapFill.place`): its other options are forms the course writes in the unit or earlier (ADR 0050: adding a
+   unit never changes earlier lessons, and nothing untaught is offered), each the answer's word with that merged
+   lexeme alone traded for a competitor, one option a form; it credits that lexeme alone, a zero too where audible
+   competitors stand beside it (bar's I beside mi and mir, uz men beside meni). A mistake on it is asked again at that
+   place. Where the course writes no two competitors there, the card is the attested forms' question as before (apc,
+   hbo, chg, fa, uz in their first lessons); a competitor the paradigm has and no sentence writes is not offered yet.
 5. **The planner and the simulation re-tuned**: affixes are in nearly every sentence and will dominate exposure and
    what is due unless the review weighs it (`CALIBRATION_WEIGHT`, the golden files, against test/simulation.test.ts).
    Begun with step 3's parts: zeros are never scheduled alone, which keeps every course's simulation in its band.

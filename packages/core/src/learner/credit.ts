@@ -49,6 +49,8 @@ export const askedParts = (ex: Exercise): readonly PartId[] | undefined => {
   if (ex.template === "gap-fill" || ex.template === "story-complete") {
     const token = firstToken(ex.options[ex.answer]);
     if (token === undefined) return undefined;
+    // A form question about one place of the word (ADR 0159 step 4) credits that place's lexeme alone.
+    if (ex.template === "gap-fill" && ex.asks === "form" && ex.place !== undefined) return [ex.place];
     return ex.asks === undefined || ex.asks === "use" ? lexemeIdsOf(token) : askedOfToken(token, ex.asks, new Set(ex.parts));
   }
   // A spelling choice (ADR 0142) asks how one word is written: the word the gap's right option is.

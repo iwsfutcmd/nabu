@@ -114,7 +114,10 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   in lesson/lexemes.ts, its lexeme's own features included, and its lexeme's UD `pos`; none the accept set takes in the
   gap, none whose gloss shares a meaning) or which form (the answer's own lexeme in other attested forms; the answer must
   have a form to credit, `formPartsOf`). It credits the base lexeme or the form's parts; a mistake keeps `asks` and is
-  asked again as the same question. Lexemes' `pos` and `feats` are drafted (REVIEW).
+  asked again as the same question. Lexemes' `pos` and `feats` are drafted (REVIEW). Of a word made by merging lexemes,
+  a form question asks one place where it can (ADR 0159 step 4, `GapFill.place`): two other forms the course writes in
+  the unit or earlier, each differing from the answer in that merged lexeme alone (its competitors; a zero beside
+  audible ones: bar I, mi, mir), and it credits that lexeme alone; a mistake on it is asked again at that place.
 - A choice's words are shown alike (ADR 0132 amendment): options, the gap a chosen option fills, word-bank tiles and
   whole-parts tiles render inside `ChoiceWords` (@nabu/ui marks.tsx; core `choiceWords`): no homograph mark, and
   readings and vowel marks kept on all where any word would keep its own. Pass `texts` to `Options` where options are text.
@@ -1164,7 +1167,9 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   `askable`), no word-parts tile. Credit reads a token's heard merged lexemes (core `partIdsOf`, a blank's
   `wordLexemesOf`); a card about a word's letters credits the lexemes it writes; the word list lists affixes met among
   its rules and forms (`ruleEntries`, kind `lexeme`).
-  Not built yet: a word that breaks an `on` condition, cards from competitors (zeros asked beside them).
+  Cards from competitors (2026-12-01): a gap-fill's form question asks one place of a merged word (Phase 3 notes), its
+  options the attested forms with a competitor there. Not built yet: a word that breaks an `on` condition, the gloss
+  dialog's lexemes and Leipzig line, a place card where the course writes no two competitors.
 - Modern Standard Arabic (lexicons/arb, profiles/arb-Arab.standard.yaml; docs/rules/arb.md) is written in the merge
   model from the start, verbs first, for the owner to check: no course uses it. It opens in the rules explorer from
   Home in debug mode (#/lexicon/arb/rules: core `lexiconCourse`, apps/web lexicon-source.ts serves a lexicon no course
