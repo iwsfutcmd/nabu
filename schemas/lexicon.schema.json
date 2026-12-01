@@ -21,7 +21,7 @@
   "$defs": {
     "Lexeme": {
       "title": "Lexeme",
-      "description": "One lexeme. What kind it is shows in what it has: a part of speech (casa, tener); `realises`, a value head, a feature value with a meaning (PAST, uz -ga); `head`, a function head (AGENT, a participle's pattern). An entry has one of the three. A lexeme that merges onto a base (ADR 0158) may say what it merges onto (`on`), what the word then requires (`requires`) and which stem it makes the base take (`selects`: a stem id, several, the first the base has a template for, or a pattern's templates; of several lexemes that select, the last in the token wins: apc's perfect takes the perfect stem, its 1sg ending the short one).",
+      "description": "One lexeme. What kind it is shows in what it has: a part of speech (casa, tener); `realises`, a value head, a feature value with a meaning (PAST, uz -ga); `head`, a function head (AGENT, a participle's pattern). An entry has one of the three, but a word of its own that merges onto a host (a clitic, ADR 0165) may have a part of speech and `realises` both. A lexeme that merges onto a base (ADR 0158) may say what it merges onto (`on`), what the word then requires (`requires`) and which stem it makes the base take (`selects`: a stem id, several, the first the base has a template for, or a pattern's templates; of several lexemes that select, the last in the token wins: apc's perfect takes the perfect stem, its 1sg ending the short one).",
       "type": "object",
       "required": ["id"],
       "additionalProperties": false,
@@ -32,7 +32,7 @@
           "$ref": "common.schema.json#/$defs/PartOfSpeech"
         },
         "realises": {
-          "description": "The dimension value it is (ADR 0145: a value head): {Case: Dat}.",
+          "description": "The dimension value it is (ADR 0145: a value head): {Case: Dat}. Beside a part of speech, on a word of its own that merges onto a host (ADR 0165), what it brings to that word, read by the merge alone (what may stand beside it: `twice`, `on.lacks`), never a form of its host; a pronoun brings its person under its role (fa poss-1sg: {Person[psor]: 1, Number[psor]: Sing}), so a verb's own person never meets an object's.",
           "$ref": "common.schema.json#/$defs/UdFeatures"
         },
         "head": { "$ref": "#/$defs/FunctionHead" },

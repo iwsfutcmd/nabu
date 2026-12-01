@@ -1103,8 +1103,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - fa merges (2026-11-28, docs/rules/fa.md): a verb's tense is a zero (`pres`, `past`) that its stem rules read off the
   merged word (`stemmed: [VERB, AUX]`); the third person singular where nothing is written is `3sg.zero` (raft, ast),
   the bare imperative `2sg.imp`, the infinitive `inf`; نیست is neg + budan (its listed form covers neg), هست budan +
-  `long`; داشتن stores `Aspect: Imp` (no mi- or be-: Yousef p. 210). The ezafe and the possessives are words of their
-  own (no `on`). A new fa verb token lists its tense's zero.
+  `long`; داشتن stores `Aspect: Imp` (no mi- or be-: Yousef p. 210). The ezafe, the possessives and the object clitics
+  are clitics with a part of speech that merge (ADR 0165, below). A new fa verb token lists its tense's zero.
 - hbo merges (2026-11-29, docs/rules/hbo.md): the conjugation is a lexeme of its own (the wayyiqtol perfective and
   past, the weqatal imperfective and future: JM § 117-119): `qatal` ∅ or the weqatal's וְ before the perfect's endings (`perf-1cs` … `perf-3cp`),
   `yiqtol` ∅ or the wayyiqtol's וַ with the prefixes (`impf-1cs`, `impf-1cp`, `impf-2`, `impf-3`, `impf-3fs`) and the
@@ -1187,6 +1187,16 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   has checked a change). A stem template may name the word's values (`feats`: the passive's stems); a condition may name
   lexemes the token writes (`with`: the case vowel after the dual). In a merging language a word's own values join its
   cell and no lexeme brings one again.
+- Clitic slots (ADR 0165): a slot is a feature a clitic brings, never a key of its own: a second of one role is
+  `twice`, what it excludes or follows `on.lacks` (and what stands inside it lacks what it brings), a whole word
+  `on.complete`. A pronoun clitic brings its person under its role, UD's layered features (`Person[psor]`,
+  `Person[obj]`), and keeps its own `feats`: a word of its own that merges may have `pos` and `realises` both
+  (`lexicon.kind`), read by the merge alone (the explorer, the token check): the bundle ships `realises` for value
+  heads only, and its values make no cell, paradigm or form of its host (paradigms.py `_merging_affixes`). A clitic's
+  join (=) is a word edge for `#` and a rewrite's `at` (گفتش: fa-past|an before -aš). fa's possessives (`Person[psor]`),
+  ezafe (`Ezafe=Yes`) and object clitics (`Person[obj]`, unused: `closed.except` until a sentence writes one) are so;
+  apc's and hbo's pronoun suffixes, chg's copula and arb's proclitics still merge bringing nothing (they stack in
+  the explorer).
 - Until a language converts, its tokens still choose values; realiseToken reads the base's own choice for blocking
   and the citation, and an exponent whose values the token's lexemes bring is theirs (uz's past), never the rule's.
 

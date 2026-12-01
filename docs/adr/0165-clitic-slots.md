@@ -1,6 +1,7 @@
 # 0165. Clitic slots: what a clitic brings decides what may stand beside it
 
-- Status: Proposed
+- Status: Accepted (2026-12-01, the owner, with three answers: fa's object clitics added now; the indefinite never
+  stands with the ezafe or a possessive on one word; a possessive on any pronoun for now). Built the same day.
 - Date: 2026-12-01
 - Builds on [0158](0158-morphology-is-merging-lexemes.md) (merging lexemes: `on`, `twice`),
   [0159](0159-learning-merged-lexemes.md) (feature values only say what merges with what) and
@@ -81,12 +82,22 @@ else.
 What a lexeme with a part of speech brings is read by the merge alone: the explorer, the realiser and the compiler's
 token check. Its host's form does not take it:
 
-- the compiler's cells are already cut to their category's dimensions, and fa's are Number and Definite for a noun;
+- the compiler counts none of its values toward its host's forms: no cell, and no paradigm for a word the course
+  writes only bare or with clitics (paradigms.py leaves a lexeme with a part of speech out of the affixes a cell is
+  made of; counting it gave 50 fa nouns and adjectives a paradigm, پدری and پدرها for پدر);
 - the bundle ships a lexeme's `realises` only where it is a value head (no `pos`). The device's views (a form's
   endings in core `lexemeForms`, the gloss dialog, form signatures, seen keys) see the clitic as they do now.
 
-No bundle changes. The indefinite -i, a clitic that is a value head, keeps making a form (نامه‌ای stays
-"indefinite").
+So no course's bundle changes for this (fa's gains only its object clitics, answer 2). The indefinite -i, a clitic that
+is a value head, keeps making a form (نامه‌ای stays "indefinite").
+
+### 3a. A clitic's join is a word's edge (found in building)
+
+A clitic is a word of its own (ADR 0160), so its host ends where it joins (`=`), and it begins there. A rewrite's
+`at: end` and `at: start`, and a pattern's `#`, hold there as at the form's own edges; never where an affix joins
+(`+`). Without it goftan + past + -aš kept its infinitive's -an (گفتنش): rule:fa-past|an fires before an ending or at
+a word's end, and a clitic is neither. Only fa marks clitics, so no other language's forms can change; fa's tokens
+realise and read as before. fa's transcription keeps a verb's stress before a clitic in the same way (góftam-aš).
 
 ### 4. A refused clitic
 
@@ -105,14 +116,15 @@ the possessives pp. 55-56. The object clitics' page will be cited when they are 
 
 | lexemes | bring | `on` |
 |---|---|---|
-| poss-1sg … poss-3pl | `Person[psor]`, `Number[psor]` | after; NOUN, PROPN, ADJ, PRON; lacks `Ezafe` |
-| ezafe | `Ezafe=Yes` (language-specific: UD has no ezafe feature) | after; NOUN, PROPN, ADJ, ADV, ADP, PRON, or a VERB as its infinitive; lacks `Person[psor]`, `Person[obj]` |
-| obj-1sg … obj-3pl (new: question 2) | `Person[obj]`, `Number[obj]` | after; VERB; complete |
+| poss-1sg … poss-3pl | `Person[psor]`, `Number[psor]` | after; NOUN, PROPN, ADJ, PRON; lacks `Ezafe`, `Definite` |
+| ezafe | `Ezafe=Yes` (language-specific: UD has no ezafe feature) | after; NOUN, PROPN, ADJ, ADV, ADP, PRON, or a VERB as its infinitive; lacks `Person[psor]`, `Person[obj]`, `Definite` |
+| indef | `Definite=Ind`, as now | after; NOUN, ADJ, PROPN; lacks `Definite`, and also `Ezafe`, `Person[psor]` (answer 1) |
+| obj-1sg … obj-3pl (new: answer 2) | `Person[obj]`, `Number[obj]` | after; VERB; complete |
 | pl, pl-an, comp, sup | as now | lacks also `Person[psor]`, `Ezafe` |
 
 The result:
 
-- one possessive and one ezafe per word, never both on one word;
+- one possessive and one ezafe per word, never both on one word, and neither beside the indefinite;
 - the plural, comparative and superlative stay inside them (کتاب‌هایم, never کتابم‌ها);
 - the object clitic stands after the person ending: گفتمش, and گفتش after the past's zero third person. goftan + past
   + -aš with no person is refused.
@@ -121,9 +133,10 @@ Colloquial را (-o) is not in the course. When a sentence writes it, it is one 
 a value of its own (`Case=Acc`, say), lacks `Ezafe`, and the possessive lacks what it brings. That gives کتابمو, never
 کتابوم.
 
-The rule "one possessive per noun phrase" is beyond a merge. پدرِ خوبم has one possessive; پدرمِ خوبت is two on two
-words, and a merge sees one word. Keeping the ezafe and the possessive off one word rules out the commonest case
-(پدرمِ).
+The rule "one possessive per noun phrase" follows from the word's. Inside a noun phrase every word but the last
+carries the ezafe (پدرِ خوبم), and no possessive stands beside the ezafe, so only the last word can take one. What a
+merge cannot see is the phrase itself: whether the word that takes a possessive ends its phrase is syntax, beyond a
+token.
 
 ### 6. Vectors
 
@@ -144,11 +157,12 @@ so its `addable` for fa gets tests of its own: what it offers after a possessive
 
 ## Consequences
 
-- fa's bundle is byte-identical, unless the object clitics are added now (question 2). Every lexeme with `on` ships
-  (`_merging_lexemes`), so they would add six entries, and the golden fa session's hash would move.
+- fa's bundle changes only by the six object clitics (answer 2): every lexeme with `on` ships (`_merging_lexemes`),
+  so they add six entries, and the golden fa session's hash moves. The possessives', the ezafe's and the
+  indefinite's entries ship as before.
 - The other languages in the table keep the gap until each is given values the same way, each its own step with its
   own diff. apc's pronoun suffixes come first: they stack in the explorer as fa's did, and they also stand on
-  prepositions (معك), which needs a role of its own (question 3). apc's and hbo's dimensions name no layered feature,
+  prepositions (معك), which needs a role of its own (answer 3). apc's and hbo's dimensions name no layered feature,
   so their paradigms would not change either. arb's proclitics stack legitimately in pairs (wa-sa-yaktubu), so a slot
   there is one per proclitic kind.
 - ADR 0164's gloss table needs rows for the new values: the possessor's person and number, the object's, and
@@ -158,19 +172,16 @@ so its `addable` for fa gets tests of its own: what it offers after a possessive
   `on`, so the explorer still offers it after any word. It is left for a later step: it merges itself (its tense and
   person), and its host is any predicate.
 
-## Questions for the owner
+## The owner's answers (2026-12-01)
 
-1. **The indefinite -i** with the ezafe or a possessive on one word (کتابیِ, کتابمی, کتابیم). Neither is stated, so
-   both are left as now (the explorer offers them). If they never stand together, the indefinite lacks `Ezafe` and
-   `Person[psor]`, and both lack `Definite`: one line each.
-2. **fa's object clitics.** Add the six now: the explorer builds گفتمش, the vectors pin it on fa, and six unused
-   entries ship. Or wait for a sentence that writes one: the fa vectors then leave out گفتمش, and the rule is pinned on
-   the fixture language and arb only.
-3. **A clitic on a preposition** (azaš, barāyaš; apc ma3ak). It is a third role, and its layer is not chosen: UD names
-   none for a preposition's object. The course writes none in fa; apc writes 198.
-4. **A possessive on a pronoun.** Persian puts one on خود and همه, never on من. Nothing in the lexicon tells خود from
-   من (both PRON, PronType=Prs; no `Reflex`), so any pronoun takes one (REVIEW). Giving خود `Reflex=Yes` would keep it
-   to خود and همه, but its bundle features would change.
+1. **The indefinite -i never stands with the ezafe or a possessive on one word** (کتابیِ, کتابمی, کتابیم). The
+   indefinite lacks `Ezafe` and `Person[psor]`; the ezafe and the possessives lack `Definite`.
+2. **fa's object clitics are added now** (obj-1sg … obj-3pl), though no sentence writes them: the explorer builds
+   گفتمش and fa's vectors pin it. They ship (every merging lexeme does), so fa's bundle gains six entries.
+3. **A clitic on a preposition** (azaš, barāyaš; apc ma3ak) stays open: a third role whose layer is not chosen (UD
+   names none for a preposition's object). The course writes none in fa; apc writes 198.
+4. **A possessive on any pronoun**, for now (REVIEW): nothing in the lexicon tells خود from من (both PRON,
+   PronType=Prs), and giving خود `Reflex=Yes` would change its bundle features.
 
 ## Considered
 

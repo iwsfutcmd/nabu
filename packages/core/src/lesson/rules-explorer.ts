@@ -559,17 +559,19 @@ export const expandMerged = <R extends Pick<ExploreRequest, "base" | "feats" | "
 /**
  * A request opened at a cell (a paradigm's, an older address's values): elsewhere the cell's values on the base; in a
  * language that merges lexemes (ADR 0158) the base never holds a value of its own, so the lexemes that brought the old
- * values give way to those that bring the cell's (`mergeFor`), the others (clitics, which bring none) kept where they
- * stand. A cell no merge gives (a pronoun that chooses its values) stays on the base.
+ * values give way to those that bring the cell's (`mergeFor`), the others kept where they stand: those that bring
+ * none (apc el-), and a word of its own written onto the base (a clitic with a part of speech: fa's possessives and
+ * ezafe, whose values say only what may stand beside them, ADR 0165). A cell no merge gives (a pronoun that chooses
+ * its values) stays on the base.
  */
 export const atCell = <R extends Pick<ExploreRequest, "base" | "feats" | "before" | "after">>(explorer: RulesExplorer, request: R, feats: UdFeatures): R => {
   if (!explorer.merging || explorer.compiled === undefined) return { ...request, feats };
   const lang = explorer.compiled;
-  const bringsNone = (a: Attached): boolean => {
-    const realises = lang.lexemes.get(a.lexeme.startsWith("lexeme:") ? a.lexeme : `lexeme:${a.lexeme}`)?.realises;
-    return realises === undefined || Object.keys(realises).length === 0;
+  const stays = (a: Attached): boolean => {
+    const lexeme = lang.lexemes.get(a.lexeme.startsWith("lexeme:") ? a.lexeme : `lexeme:${a.lexeme}`);
+    return lexeme?.pos !== undefined || lexeme?.realises === undefined || Object.keys(lexeme.realises).length === 0;
   };
-  const kept = { ...request, feats, before: request.before.filter(bringsNone), after: request.after.filter(bringsNone) };
+  const kept = { ...request, feats, before: request.before.filter(stays), after: request.after.filter(stays) };
   return Object.keys(feats).length === 0 ? kept : expandMerged(explorer, kept);
 };
 
