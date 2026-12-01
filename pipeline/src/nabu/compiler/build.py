@@ -2504,7 +2504,7 @@ def _glossary(
         # token whose other lexemes bring exactly its base's citation cell is the lemma itself.
         citations = lang.declared.citation or {}
 
-        def cited(parts: list[dict[str, Any]]) -> bool:
+        def cited(parts: list[dict[str, Any]], citations: Mapping[Any, Any] = citations) -> bool:
             base = next((p for p in parts if p.get("base")), None)
             entry = lang.get(str(base["lexeme"])) if base is not None else None
             if entry is None or entry.pos is None:
