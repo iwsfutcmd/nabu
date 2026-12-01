@@ -1,0 +1,417 @@
+# sk's closed-first track (ADR 0162), unit 6: prepositions with the locative (v, na, o, po, pri: v dome, na stole), the
+# accusative of direction (do … with the genitive, na with the accusative), and the genitive (z, od, u, bez, do, okolo,
+# vedľa: z mesta, u brata); kde, kam, odkiaľ (Mistrík pp. 99-105; Naughton units 4-6).
+# Written by the track's generator (reference library: nabu/notes/sk/closed); drafted by an LLM, every sentence REVIEW.
+id: cf06
+title:
+  en: In the house, to school
+cefr: A1
+nodes:
+- id: sk.cf06.in-on
+  kind: lesson
+  introduces:
+  - lexeme:v
+  - lexeme:loc.sg
+  - lexeme:na
+  - lexeme:stôl
+  - lexeme:škola
+  - lexeme:izba
+- id: sk.cf06.about
+  kind: lesson
+  introduces:
+  - lexeme:o
+  - lexeme:po
+  - lexeme:práca
+  - lexeme:pri
+- id: sk.cf06.to
+  kind: lesson
+  introduces:
+  - lexeme:do
+  - lexeme:gen.sg
+  - lexeme:k
+  - lexeme:dat.sg
+- id: sk.cf06.from
+  kind: lesson
+  introduces:
+  - lexeme:odkiaľ
+  - lexeme:z
+  - lexeme:od
+  - lexeme:u
+- id: sk.cf06.without
+  kind: lesson
+  introduces:
+  - lexeme:bez
+  - lexeme:vedľa
+  - lexeme:okolo
+  - lexeme:cez
+  - lexeme:pre
+sentences:
+- id: s.cf06.1
+  node: sk.cf06.in-on
+  forms:
+    sk-Latn/standard:
+      text: Kniha je v dome.
+      tokens: [{surface: Kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: v, lexeme: v}, {
+          surface: dome, lexemes: [{lexeme: dom, base: true}, {lexeme: loc.sg}]}]
+      reverse: Kniha je v dome
+  translations:
+    en: |-
+      The book is in the house.
+      The book's in the house.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf06.2
+  node: sk.cf06.in-on
+  forms:
+    sk-Latn/standard:
+      text: Kniha je na stole.
+      tokens: [{surface: Kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: na, lexeme: na},
+        {surface: stole, lexemes: [{lexeme: stôl, base: true}, {lexeme: loc.sg}]}]
+      reverse: Kniha je na stole
+  translations:
+    en: |-
+      The book is on the table.
+      The book's on the table.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf06.3
+  node: sk.cf06.in-on
+  forms:
+    sk-Latn/standard:
+      text: Brat je v škole.
+      tokens: [{surface: Brat, lexemes: [{lexeme: brat, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: v, lexeme: v}, {surface: škole,
+          lexemes: [{lexeme: škola, base: true}, {lexeme: loc.sg}]}]
+      reverse: Brat je v škole
+  translations:
+    en: |-
+      The brother is at school.
+      My brother is at school.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf06.4
+  node: sk.cf06.in-on
+  forms:
+    sk-Latn/standard:
+      text: Som v izbe.
+      tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: v, lexeme: v}, {surface: izbe, lexemes: [{lexeme: izba, base: true}, {lexeme: loc.sg}]}]
+      reverse: Som v izbe
+  translations:
+    en: |-
+      I am in the room.
+      I'm in the room.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf06.5
+  node: sk.cf06.in-on
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Kde si? V meste?
+      tokens: [{surface: Kde, lexeme: kde}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: V, lexeme: v}, {surface: meste, lexemes: [{lexeme: mesto, base: true},
+            {lexeme: loc.sg}]}]
+      reverse: Kde si V meste
+  translations:
+    en: |-
+      Where are you? In town?
+      Where are you? In the city?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf06.6
+  node: sk.cf06.about
+  forms:
+    sk-Latn/standard:
+      text: Hovoríme o bratovi.
+      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: o, lexeme: o}, {surface: bratovi, lexemes: [{lexeme: brat, base: true}, {lexeme: loc.sg}]}]
+      reverse: Hovoríme o bratovi
+  translations:
+    en: |-
+      We are talking about the brother.
+      We talk about my brother.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf06.7
+  node: sk.cf06.about
+  forms:
+    sk-Latn/standard:
+      text: Čítam o meste.
+      tokens: [{surface: Čítam, lexemes: [{lexeme: čítať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: o, lexeme: o}, {surface: meste, lexemes: [{lexeme: mesto, base: true}, {lexeme: loc.sg}]}]
+      reverse: Čítam o meste
+  translations:
+    en: |-
+      I am reading about the town.
+      I read about the city.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf06.8
+  node: sk.cf06.about
+  forms:
+    sk-Latn/standard:
+      text: Po práci idem domov.
+      tokens: [{surface: Po, lexeme: po}, {surface: práci, lexemes: [{lexeme: práca, base: true}, {lexeme: loc.sg}]}, {surface: idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]},
+        {surface: domov, lexeme: domov}]
+      reverse: Po práci idem domov
+  translations:
+    en: |-
+      After work I go home.
+      I'm going home after work.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf06.9
+  node: sk.cf06.about
+  forms:
+    sk-Latn/standard:
+      text: Dom je pri škole.
+      tokens: [{surface: Dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pri, lexeme: pri}, {
+          surface: škole, lexemes: [{lexeme: škola, base: true}, {lexeme: loc.sg}]}]
+      reverse: Dom je pri škole
+  translations:
+    en: |-
+      The house is by the school.
+      The house is near the school.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf06.10
+  node: sk.cf06.about
+  forms:
+    sk-Latn/standard:
+      text: O knihe
+      tokens: [{surface: O, lexeme: o}, {surface: knihe, lexemes: [{lexeme: kniha, base: true}, {lexeme: loc.sg}]}]
+      reverse: O knihe
+  translations:
+    en: |-
+      About the book
+      About a book
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf06.11
+  node: sk.cf06.to
+  forms:
+    sk-Latn/standard:
+      text: Idem do školy.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: do, lexeme: do}, {surface: školy, lexemes: [{lexeme: škola, base: true}, {lexeme: gen.sg}]}]
+      reverse: Idem do školy
+  translations:
+    en: |-
+      I am going to school.
+      I'm going to school.
+      I go to school.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf06.12
+  node: sk.cf06.to
+  forms:
+    sk-Latn/standard:
+      text: Ideme do mesta.
+      tokens: [{surface: Ideme, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: do, lexeme: do}, {surface: mesta, lexemes: [{lexeme: mesto, base: true}, {lexeme: gen.sg}]}]
+      reverse: Ideme do mesta
+  translations:
+    en: |-
+      We are going to town.
+      We're going into the city.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf06.13
+  node: sk.cf06.to
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    sk-Latn/standard:
+      text: Kam idete? Na prácu?
+      tokens: [{surface: Kam, lexeme: kam}, {surface: idete, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: Na, lexeme: na}, {surface: prácu, lexemes: [{lexeme: práca, base: true},
+            {lexeme: acc.sg}]}]
+      reverse: Kam idete Na prácu
+  translations:
+    en: Where are you going? To work?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf06.14
+  node: sk.cf06.to
+  forms:
+    sk-Latn/standard:
+      text: Idem k bratovi.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: bratovi, lexemes: [{lexeme: brat, base: true}, {lexeme: dat.sg}]}]
+      reverse: Idem k bratovi
+  translations:
+    en: |-
+      I am going to my brother's.
+      I'm going to see my brother.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf06.15
+  node: sk.cf06.to
+  forms:
+    sk-Latn/standard:
+      text: Idem do domu.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: do, lexeme: do}, {surface: domu, lexemes: [{lexeme: dom, base: true}, {lexeme: gen.sg}]}]
+      reverse: Idem do domu
+  translations:
+    en: |-
+      I am going into the house.
+      I'm going in the house.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf06.16
+  node: sk.cf06.from
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Odkiaľ si?
+      tokens: [{surface: Odkiaľ, lexeme: odkiaľ}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      reverse: Odkiaľ si
+  translations:
+    en: Where are you from?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf06.17
+  node: sk.cf06.from
+  forms:
+    sk-Latn/standard:
+      text: Som z mesta.
+      tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: z, lexeme: z}, {surface: mesta, lexemes: [{lexeme: mesto, base: true}, {lexeme: gen.sg}]}]
+      reverse: Som z mesta
+  translations:
+    en: |-
+      I am from the town.
+      I'm from the city.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf06.18
+  node: sk.cf06.from
+  forms:
+    sk-Latn/standard:
+      text: Idem z práce.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: z, lexeme: z}, {surface: práce, lexemes: [{lexeme: práca, base: true}, {lexeme: gen.sg}]}]
+      reverse: Idem z práce
+  translations:
+    en: |-
+      I am coming from work.
+      I'm coming home from work.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf06.19
+  node: sk.cf06.from
+  forms:
+    sk-Latn/standard:
+      text: Kniha je od brata.
+      tokens: [{surface: Kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: od, lexeme: od},
+        {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: gen.sg}]}]
+      reverse: Kniha je od brata
+  translations:
+    en: |-
+      The book is from my brother.
+      The book is from the brother.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf06.20
+  node: sk.cf06.from
+  forms:
+    sk-Latn/standard:
+      text: Som u brata.
+      tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: u, lexeme: u}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: gen.sg}]}]
+      reverse: Som u brata
+  translations:
+    en: |-
+      I am at my brother's.
+      I'm at my brother's place.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf06.21
+  node: sk.cf06.without
+  forms:
+    sk-Latn/standard:
+      text: Idem bez brata.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bez, lexeme: bez}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: gen.sg}]}]
+      reverse: Idem bez brata
+  translations:
+    en: |-
+      I am going without my brother.
+      I'm going without the brother.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf06.22
+  node: sk.cf06.without
+  forms:
+    sk-Latn/standard:
+      text: Dom je vedľa školy.
+      tokens: [{surface: Dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vedľa, lexeme: vedľa},
+        {surface: školy, lexemes: [{lexeme: škola, base: true}, {lexeme: gen.sg}]}]
+      reverse: Dom je vedľa školy
+  translations:
+    en: |-
+      The house is next to the school.
+      The house is beside the school.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf06.23
+  node: sk.cf06.without
+  forms:
+    sk-Latn/standard:
+      text: Ideme okolo domu.
+      tokens: [{surface: Ideme, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: okolo, lexeme: okolo}, {surface: domu, lexemes: [{lexeme: dom, base: true}, {lexeme: gen.sg}]}]
+      reverse: Ideme okolo domu
+  translations:
+    en: |-
+      We are going past the house.
+      We go round the house.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf06.24
+  node: sk.cf06.without
+  forms:
+    sk-Latn/standard:
+      text: Idem cez mesto.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cez, lexeme: cez}, {surface: mesto, lexemes: [{lexeme: mesto, base: true}, {lexeme: acc.sg}]}]
+      reverse: Idem cez mesto
+  translations:
+    en: |-
+      I am going through the town.
+      I'm going across the city.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf06.25
+  node: sk.cf06.without
+  forms:
+    sk-Latn/standard:
+      text: Kniha je pre brata.
+      tokens: [{surface: Kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pre, lexeme: pre},
+        {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}]
+      reverse: Kniha je pre brata
+  translations:
+    en: |-
+      The book is for my brother.
+      The book is for the brother.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft

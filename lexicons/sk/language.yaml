@@ -39,6 +39,13 @@ bare:
   DET: {Case: Nom, Gender: Masc, Number: Sing}
   VERB: {VerbForm: Inf}
   AUX: {VerbForm: Inf}
+# The closed classes (ADR 0162), which the closed-first track teaches before its vocabulary: these parts of speech,
+# every bound lexeme (the endings), and the words counted with them as the other courses' are: mať and the modals
+# (chcieť, môcť, musieť, vedieť), treba, the pronominal adverbs (where, when, how, why, here, there, so) and the words
+# of time, degree and focus. docs/rules/sk-closed.md lists them with the unit that teaches each. REVIEW.
+closed:
+  pos: [ADP, AUX, CCONJ, DET, NUM, PART, PRON, SCONJ]
+  also: ['lexeme:ako', 'lexeme:chcieť', 'lexeme:dnes', 'lexeme:ešte', 'lexeme:kam', 'lexeme:kde', 'lexeme:kedy', 'lexeme:koľko', 'lexeme:mať', 'lexeme:možno', 'lexeme:musieť', 'lexeme:málo', 'lexeme:môcť', 'lexeme:niekedy', 'lexeme:nikde', 'lexeme:nikdy', 'lexeme:odkiaľ', 'lexeme:potom', 'lexeme:preto', 'lexeme:prečo', 'lexeme:sem', 'lexeme:tak', 'lexeme:tam', 'lexeme:teraz', 'lexeme:tiež', 'lexeme:treba', 'lexeme:trochu', 'lexeme:tu', 'lexeme:už', 'lexeme:vedieť', 'lexeme:veľa', 'lexeme:veľmi', 'lexeme:viac', 'lexeme:včera', 'lexeme:všade', 'lexeme:vždy', 'lexeme:zajtra']
 # What a word requires before it is whole (ADR 0158; docs/rules/sk.md): a noun, a name, an adjective or a determiner
 # a case and a number, which one ending brings (an agreeing word's gender, and a masculine's animacy, come before it);
 # a verb or an auxiliary a form (a tense or mood, the command, the -l form, the passive participle, the infinitive),

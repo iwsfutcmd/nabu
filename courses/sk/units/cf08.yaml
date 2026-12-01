@@ -1,0 +1,347 @@
+# sk's closed-first track (ADR 0162), unit 8: the past: the -l form by gender and number (bol, bola, bolo, boli;
+# čítal, čítala) with byť's present for I, you, we (bol som, čítala si); ne- on it; včera (Mistrík pp. 73, 85;
+# Naughton units 8-9).
+# Written by the track's generator (reference library: nabu/notes/sk/closed); drafted by an LLM, every sentence REVIEW.
+id: cf08
+title:
+  en: I was, I read
+cefr: A1
+nodes:
+- id: sk.cf08.i-was
+  kind: lesson
+  introduces:
+  - lexeme:pst.m
+  - lexeme:doma
+  - lexeme:pst.f
+  - lexeme:pst.pl
+- id: sk.cf08.he-was
+  kind: lesson
+  introduces:
+  - lexeme:pst.n
+  - lexeme:dobrý
+- id: sk.cf08.i-read
+  kind: lesson
+  introduces:
+  - lexeme:včera
+- id: sk.cf08.not
+  kind: lesson
+  introduces: []
+sentences:
+- id: s.cf08.1
+  node: sk.cf08.i-was
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    sk-Latn/standard:
+      text: Bol som doma.
+      tokens: [{surface: Bol, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: doma, lexeme: doma}]
+      reverse: Bol som doma
+  translations:
+    en: |-
+      I was at home.
+      I was home.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf08.2
+  node: sk.cf08.i-was
+  tags:
+  - persons:
+      speaker: f
+  forms:
+    sk-Latn/standard:
+      text: Bola som doma.
+      tokens: [{surface: Bola, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.f}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: doma, lexeme: doma}]
+      reverse: Bola som doma
+  translations:
+    en: |-
+      I was at home.
+      I was home.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf08.3
+  node: sk.cf08.i-was
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    sk-Latn/standard:
+      text: Kde si bol?
+      tokens: [{surface: Kde, lexeme: kde}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: bol, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.m}]}]
+      reverse: Kde si bol
+  translations:
+    en: |-
+      Where were you?
+      Where have you been?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf08.4
+  node: sk.cf08.i-was
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    sk-Latn/standard:
+      text: Kde si bola?
+      tokens: [{surface: Kde, lexeme: kde}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: bola, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.f}]}]
+      reverse: Kde si bola
+  translations:
+    en: |-
+      Where were you?
+      Where have you been?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf08.5
+  node: sk.cf08.i-was
+  forms:
+    sk-Latn/standard:
+      text: Boli sme v meste.
+      tokens: [{surface: Boli, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.pl}]}, {surface: sme, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: v, lexeme: v}, {surface: meste,
+          lexemes: [{lexeme: mesto, base: true}, {lexeme: loc.sg}]}]
+      reverse: Boli sme v meste
+  translations:
+    en: |-
+      We were in town.
+      We were in the city.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf08.6
+  node: sk.cf08.he-was
+  forms:
+    sk-Latn/standard:
+      text: On tu bol.
+      tokens: [{surface: 'On', lexeme: 'on', feats: {Case: Nom, Number: Sing, Gender: Masc, Animacy: Anim}}, {surface: tu, lexeme: tu}, {surface: bol, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.m}]}]
+      reverse: On tu bol
+  translations:
+    en: He was here.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf08.7
+  node: sk.cf08.he-was
+  forms:
+    sk-Latn/standard:
+      text: Ona tam bola.
+      tokens: [{surface: Ona, lexeme: ona, feats: {Case: Nom, Number: Sing, Gender: Fem}}, {surface: tam, lexeme: tam}, {surface: bola, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.f}]}]
+      reverse: Ona tam bola
+  translations:
+    en: She was there.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf08.8
+  node: sk.cf08.he-was
+  forms:
+    sk-Latn/standard:
+      text: To bolo dobré.
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: bolo, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.n}]}, {surface: dobré, lexemes: [
+            {lexeme: dobrý, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}]
+      reverse: To bolo dobré
+  translations:
+    en: |-
+      That was good.
+      It was good.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf08.9
+  node: sk.cf08.he-was
+  forms:
+    sk-Latn/standard:
+      text: Oni boli v škole.
+      tokens: [{surface: Oni, lexeme: 'on', feats: {Case: Nom, Number: Plur, Gender: Masc, Animacy: Anim}}, {surface: boli, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.pl}]}, {surface: v, lexeme: v},
+        {surface: škole, lexemes: [{lexeme: škola, base: true}, {lexeme: loc.sg}]}]
+      reverse: Oni boli v škole
+  translations:
+    en: |-
+      They were at school.
+      They were in school.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf08.10
+  node: sk.cf08.he-was
+  forms:
+    sk-Latn/standard:
+      text: Kniha bola na stole.
+      tokens: [{surface: Kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: bola, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.f}]}, {surface: na, lexeme: na}, {surface: stole,
+          lexemes: [{lexeme: stôl, base: true}, {lexeme: loc.sg}]}]
+      reverse: Kniha bola na stole
+  translations:
+    en: The book was on the table.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf08.11
+  node: sk.cf08.i-read
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    sk-Latn/standard:
+      text: Čítal som knihu.
+      tokens: [{surface: Čítal, lexemes: [{lexeme: čítať, base: true}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: knihu, lexemes: [
+            {lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+      reverse: Čítal som knihu
+  translations:
+    en: |-
+      I was reading a book.
+      I read a book.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf08.12
+  node: sk.cf08.i-read
+  tags:
+  - persons:
+      speaker: f
+  forms:
+    sk-Latn/standard:
+      text: Čítala som knihu.
+      tokens: [{surface: Čítala, lexemes: [{lexeme: čítať, base: true}, {lexeme: pst.f}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: knihu, lexemes: [
+            {lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+      reverse: Čítala som knihu
+  translations:
+    en: |-
+      I was reading a book.
+      I read a book.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf08.13
+  node: sk.cf08.i-read
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    sk-Latn/standard:
+      text: Čo si robil včera?
+      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: robil, lexemes: [{lexeme: robiť, base: true},
+            {lexeme: pst.m}]}, {surface: včera, lexeme: včera}]
+      reverse: Čo si robil včera
+  translations:
+    en: |-
+      What did you do yesterday?
+      What were you doing yesterday?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf08.14
+  node: sk.cf08.i-read
+  tags:
+  - persons:
+      speaker: f
+  forms:
+    sk-Latn/standard:
+      text: Včera som písala.
+      tokens: [{surface: Včera, lexeme: včera}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: písala, lexemes: [{lexeme: písať, base: true}, {lexeme: pst.f}]}]
+      reverse: Včera som písala
+  translations:
+    en: |-
+      Yesterday I was writing.
+      Yesterday I wrote.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf08.15
+  node: sk.cf08.i-read
+  forms:
+    sk-Latn/standard:
+      text: On hovoril o bratovi.
+      tokens: [{surface: 'On', lexeme: 'on', feats: {Case: Nom, Number: Sing, Gender: Masc, Animacy: Anim}}, {surface: hovoril, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pst.m}]}, {surface: o, lexeme: o},
+        {surface: bratovi, lexemes: [{lexeme: brat, base: true}, {lexeme: loc.sg}]}]
+      reverse: On hovoril o bratovi
+  translations:
+    en: |-
+      He talked about his brother.
+      He was talking about the brother.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf08.16
+  node: sk.cf08.not
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    sk-Latn/standard:
+      text: Nebol som tam.
+      tokens: [{surface: Nebol, lexemes: [{lexeme: neg}, {lexeme: byť, base: true}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tam,
+          lexeme: tam}]
+      reverse: Nebol som tam
+  translations:
+    en: |-
+      I wasn't there.
+      I was not there.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf08.17
+  node: sk.cf08.not
+  tags:
+  - persons:
+      speaker: f
+  forms:
+    sk-Latn/standard:
+      text: Nebola som doma.
+      tokens: [{surface: Nebola, lexemes: [{lexeme: neg}, {lexeme: byť, base: true}, {lexeme: pst.f}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: doma,
+          lexeme: doma}]
+      reverse: Nebola som doma
+  translations:
+    en: |-
+      I wasn't at home.
+      I was not home.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf08.18
+  node: sk.cf08.not
+  forms:
+    sk-Latn/standard:
+      text: Ona nečítala tú knihu.
+      tokens: [{surface: Ona, lexeme: ona, feats: {Case: Nom, Number: Sing, Gender: Fem}}, {surface: nečítala, lexemes: [{lexeme: neg}, {lexeme: čítať, base: true}, {lexeme: pst.f}]}, {surface: tú, lexemes: [
+            {lexeme: ten, base: true}, {lexeme: fem}, {lexeme: acc.sg}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+      reverse: Ona nečítala tú knihu
+  translations:
+    en: |-
+      She didn't read that book.
+      She did not read the book.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf08.19
+  node: sk.cf08.not
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    sk-Latn/standard:
+      text: Prečo si nepísal?
+      tokens: [{surface: Prečo, lexeme: prečo}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: nepísal, lexemes: [{lexeme: neg}, {lexeme: písať, base: true},
+            {lexeme: pst.m}]}]
+      reverse: Prečo si nepísal
+  translations:
+    en: Why didn't you write?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf08.20
+  node: sk.cf08.not
+  forms:
+    sk-Latn/standard:
+      text: Včera sme neboli v práci.
+      tokens: [{surface: Včera, lexeme: včera}, {surface: sme, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: neboli, lexemes: [{lexeme: neg}, {lexeme: byť, base: true},
+            {lexeme: pst.pl}]}, {surface: v, lexeme: v}, {surface: práci, lexemes: [{lexeme: práca, base: true}, {lexeme: loc.sg}]}]
+      reverse: Včera sme neboli v práci
+  translations:
+    en: |-
+      Yesterday we weren't at work.
+      We weren't at work yesterday.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft

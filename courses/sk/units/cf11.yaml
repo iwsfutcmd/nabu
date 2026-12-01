@@ -1,0 +1,416 @@
+# sk's closed-first track (ADR 0162), unit 11: the numbers (jeden, dva, tri, štyri take the noun's case; päť and
+# more the genitive plural: päť kníh), koľko; každý, všetok (všetci, všetko), nikto, nič and niečo (nikto
+# nepíše: two negatives), ktorý (who, which), iný; sa and si (Mistrík pp. 56, 58-60, 61-70; Naughton units 5-6).
+# Written by the track's generator (reference library: nabu/notes/sk/closed); drafted by an LLM, every sentence REVIEW.
+id: cf11
+title:
+  en: Two books, everyone, nobody
+cefr: A1
+nodes:
+- id: sk.cf11.one-two
+  kind: lesson
+  introduces:
+  - lexeme:jeden
+  - lexeme:dva
+  - lexeme:acc.pl
+  - lexeme:tri
+  - lexeme:nom.pl
+  - lexeme:štyri
+- id: sk.cf11.five
+  kind: lesson
+  introduces:
+  - lexeme:päť
+  - lexeme:gen.pl
+  - lexeme:desať
+  - lexeme:koľko
+  - lexeme:sto
+  - lexeme:dvadsať
+- id: sk.cf11.every
+  kind: lesson
+  introduces:
+  - lexeme:každý
+  - lexeme:všetok
+  - lexeme:iný
+- id: sk.cf11.nobody
+  kind: lesson
+  introduces:
+  - lexeme:nikto
+  - lexeme:nič
+  - lexeme:niečo
+  - lexeme:nikdy
+  - lexeme:nikde
+- id: sk.cf11.which
+  kind: lesson
+  introduces:
+  - lexeme:ktorý
+  - lexeme:učiť-sa
+  - lexeme:sa
+  - lexeme:všade
+sentences:
+- id: s.cf11.1
+  node: sk.cf11.one-two
+  forms:
+    sk-Latn/standard:
+      text: Máme jedno auto.
+      tokens: [{surface: Máme, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: jedno, lexemes: [{lexeme: jeden, base: true}, {lexeme: neut}, {lexeme: acc.sg}]}, {surface: auto,
+          lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]}]
+      reverse: Máme jedno auto
+  translations:
+    en: |-
+      We have one car.
+      We've got one car.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf11.2
+  node: sk.cf11.one-two
+  forms:
+    sk-Latn/standard:
+      text: Mám dve knihy.
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dve, lexemes: [{lexeme: dva, base: true}, {lexeme: fem}, {lexeme: acc.pl}]}, {surface: knihy,
+          lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.pl}]}]
+      reverse: Mám dve knihy
+  translations:
+    en: |-
+      I have two books.
+      I've got two books.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf11.3
+  node: sk.cf11.one-two
+  forms:
+    sk-Latn/standard:
+      text: Tu sú tri domy.
+      tokens: [{surface: Tu, lexeme: tu}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tri, lexemes: [{lexeme: tri, base: true}, {lexeme: masc}, {lexeme: inan},
+            {lexeme: nom.pl}]}, {surface: domy, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.pl}]}]
+      reverse: Tu sú tri domy
+  translations:
+    en: |-
+      There are three houses here.
+      Here are three houses.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf11.4
+  node: sk.cf11.one-two
+  forms:
+    sk-Latn/standard:
+      text: Mám štyri knihy.
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: štyri, lexeme: štyri}, {surface: knihy, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.pl}]}]
+      reverse: Mám štyri knihy
+  translations:
+    en: |-
+      I have four books.
+      I've got four books.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf11.5
+  node: sk.cf11.one-two
+  forms:
+    sk-Latn/standard:
+      text: Dva domy
+      tokens: [{surface: Dva, lexemes: [{lexeme: dva, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.pl}]}, {surface: domy, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.pl}]}]
+      reverse: Dva domy
+  translations:
+    en: Two houses
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf11.6
+  node: sk.cf11.five
+  forms:
+    sk-Latn/standard:
+      text: Mám päť kníh.
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: päť, lexeme: päť}, {surface: kníh, lexemes: [{lexeme: kniha, base: true}, {lexeme: gen.pl}]}]
+      reverse: Mám päť kníh
+  translations:
+    en: |-
+      I have five books.
+      I've got five books.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf11.7
+  node: sk.cf11.five
+  forms:
+    sk-Latn/standard:
+      text: Tu je desať domov.
+      tokens: [{surface: Tu, lexeme: tu}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: desať, lexeme: desať}, {surface: domov, lexemes: [{lexeme: dom, base: true},
+            {lexeme: gen.pl}]}]
+      reverse: Tu je desať domov
+  translations:
+    en: |-
+      There are ten houses here.
+      Here are ten houses.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf11.8
+  node: sk.cf11.five
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Koľko kníh máš?
+      tokens: [{surface: Koľko, lexeme: koľko}, {surface: kníh, lexemes: [{lexeme: kniha, base: true}, {lexeme: gen.pl}]}, {surface: máš, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      reverse: Koľko kníh máš
+  translations:
+    en: |-
+      How many books do you have?
+      How many books have you got?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf11.9
+  node: sk.cf11.five
+  forms:
+    sk-Latn/standard:
+      text: Sto kníh
+      tokens: [{surface: Sto, lexeme: sto}, {surface: kníh, lexemes: [{lexeme: kniha, base: true}, {lexeme: gen.pl}]}]
+      reverse: Sto kníh
+  translations:
+    en: |-
+      A hundred books
+      One hundred books
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf11.10
+  node: sk.cf11.five
+  forms:
+    sk-Latn/standard:
+      text: Dvadsať áut
+      tokens: [{surface: Dvadsať, lexeme: dvadsať}, {surface: áut, lexemes: [{lexeme: auto, base: true}, {lexeme: gen.pl}]}]
+      reverse: Dvadsať áut
+  translations:
+    en: Twenty cars
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf11.11
+  node: sk.cf11.every
+  forms:
+    sk-Latn/standard:
+      text: Každý brat číta.
+      tokens: [{surface: Každý, lexemes: [{lexeme: každý, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: brat, lexemes: [{lexeme: brat, base: true}, {lexeme: nom.sg}]}, {surface: číta,
+          lexemes: [{lexeme: čítať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Každý brat číta
+  translations:
+    en: |-
+      Every brother reads.
+      Each brother is reading.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf11.12
+  node: sk.cf11.every
+  forms:
+    sk-Latn/standard:
+      text: Všetci sú tu.
+      tokens: [{surface: Všetci, lexemes: [{lexeme: všetok, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]},
+        {surface: tu, lexeme: tu}]
+      reverse: Všetci sú tu
+  translations:
+    en: |-
+      Everyone is here.
+      All of them are here.
+      Everybody's here.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf11.13
+  node: sk.cf11.every
+  forms:
+    sk-Latn/standard:
+      text: Všetko je dobré.
+      tokens: [{surface: Všetko, lexemes: [{lexeme: všetok, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dobré,
+          lexemes: [{lexeme: dobrý, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}]
+      reverse: Všetko je dobré
+  translations:
+    en: |-
+      Everything is good.
+      All is well.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf11.14
+  node: sk.cf11.every
+  forms:
+    sk-Latn/standard:
+      text: Čítam každú knihu.
+      tokens: [{surface: Čítam, lexemes: [{lexeme: čítať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: každú, lexemes: [{lexeme: každý, base: true}, {lexeme: fem}, {lexeme: acc.sg}]}, {surface: knihu,
+          lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+      reverse: Čítam každú knihu
+  translations:
+    en: I read every book.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf11.15
+  node: sk.cf11.every
+  forms:
+    sk-Latn/standard:
+      text: Chcem inú knihu.
+      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: inú, lexemes: [{lexeme: iný, base: true}, {lexeme: fem}, {lexeme: acc.sg}]}, {surface: knihu,
+          lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+      reverse: Chcem inú knihu
+  translations:
+    en: |-
+      I want another book.
+      I want a different book.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf11.16
+  node: sk.cf11.nobody
+  forms:
+    sk-Latn/standard:
+      text: Nikto tu nie je.
+      tokens: [{surface: Nikto, lexeme: nikto, feats: {Case: Nom}}, {surface: tu, lexeme: tu}, {surface: nie, lexeme: nie}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Nikto tu nie je
+  translations:
+    en: |-
+      Nobody is here.
+      There's no one here.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf11.17
+  node: sk.cf11.nobody
+  forms:
+    sk-Latn/standard:
+      text: Nemám nič.
+      tokens: [{surface: Nemám, lexemes: [{lexeme: neg}, {lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: nič, lexeme: nič, feats: {Case: Acc}}]
+      reverse: Nemám nič
+  translations:
+    en: |-
+      I have nothing.
+      I don't have anything.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf11.18
+  node: sk.cf11.nobody
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Máš niečo?
+      tokens: [{surface: Máš, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: niečo, lexeme: niečo, feats: {Case: Acc}}]
+      reverse: Máš niečo
+  translations:
+    en: |-
+      Do you have something?
+      Have you got anything?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf11.19
+  node: sk.cf11.nobody
+  forms:
+    sk-Latn/standard:
+      text: Nikdy nečítam.
+      tokens: [{surface: Nikdy, lexeme: nikdy}, {surface: nečítam, lexemes: [{lexeme: neg}, {lexeme: čítať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: Nikdy nečítam
+  translations:
+    en: I never read.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf11.20
+  node: sk.cf11.nobody
+  forms:
+    sk-Latn/standard:
+      text: Nikde nie je.
+      tokens: [{surface: Nikde, lexeme: nikde}, {surface: nie, lexeme: nie}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Nikde nie je
+  translations:
+    en: |-
+      It isn't anywhere.
+      He is nowhere.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf11.21
+  node: sk.cf11.which
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Ktorá kniha je tvoja?
+      tokens: [{surface: Ktorá, lexemes: [{lexeme: ktorý, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [
+            {lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tvoja, lexemes: [{lexeme: tvoj, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+      reverse: Ktorá kniha je tvoja
+  translations:
+    en: Which book is yours?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf11.22
+  node: sk.cf11.which
+  forms:
+    sk-Latn/standard:
+      text: Kniha, ktorú čítam, je dobrá.
+      tokens: [{surface: Kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: ktorú, lexemes: [{lexeme: ktorý, base: true}, {lexeme: fem}, {lexeme: acc.sg}]}, {surface: čítam, lexemes: [
+            {lexeme: čítať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dobrá, lexemes: [{lexeme: dobrý, base: true},
+            {lexeme: fem}, {lexeme: nom.sg}]}]
+      reverse: Kniha ktorú čítam je dobrá
+  translations:
+    en: |-
+      The book that I'm reading is good.
+      The book I am reading is good.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf11.23
+  node: sk.cf11.which
+  forms:
+    sk-Latn/standard:
+      text: Brat, ktorý je tu, je môj.
+      tokens: [{surface: Brat, lexemes: [{lexeme: brat, base: true}, {lexeme: nom.sg}]}, {surface: ktorý, lexemes: [{lexeme: ktorý, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: je,
+          lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: môj,
+          lexemes: [{lexeme: môj, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}]
+      reverse: Brat ktorý je tu je môj
+  translations:
+    en: The brother who is here is mine.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf11.24
+  node: sk.cf11.which
+  forms:
+    sk-Latn/standard:
+      text: Učím sa.
+      tokens: [{surface: Učím, lexemes: [{lexeme: učiť-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexeme: sa}]
+      reverse: Učím sa
+  translations:
+    en: |-
+      I am studying.
+      I'm learning.
+      I study.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf11.25
+  node: sk.cf11.which
+  forms:
+    sk-Latn/standard:
+      text: Všade je veľa kníh.
+      tokens: [{surface: Všade, lexeme: všade}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľa, lexeme: veľa}, {surface: kníh, lexemes: [{lexeme: kniha,
+              base: true}, {lexeme: gen.pl}]}]
+      reverse: Všade je veľa kníh
+  translations:
+    en: |-
+      There are a lot of books everywhere.
+      There are many books everywhere.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft

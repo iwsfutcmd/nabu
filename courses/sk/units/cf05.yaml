@@ -1,0 +1,342 @@
+# sk's closed-first track (ADR 0162), unit 5: chcieť, môcť, musieť, vedieť with the infinitive (chcem čítať, môžem
+# ísť, musím písať, viem čítať); treba (one must); the infinitive -ť (Mistrík pp. 73, 85; Naughton units 3-4).
+# Written by the track's generator (reference library: nabu/notes/sk/closed); drafted by an LLM, every sentence REVIEW.
+id: cf05
+title:
+  en: I want to, I can, I must
+cefr: A1
+nodes:
+- id: sk.cf05.want
+  kind: lesson
+  introduces:
+  - lexeme:chcieť
+  - lexeme:inf
+  - lexeme:káva
+- id: sk.cf05.can
+  kind: lesson
+  introduces:
+  - lexeme:môcť
+- id: sk.cf05.must
+  kind: lesson
+  introduces:
+  - lexeme:musieť
+  - lexeme:treba
+- id: sk.cf05.know-how
+  kind: lesson
+  introduces:
+  - lexeme:vedieť
+sentences:
+- id: s.cf05.1
+  node: sk.cf05.want
+  forms:
+    sk-Latn/standard:
+      text: Chcem čítať.
+      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: čítať, lexemes: [{lexeme: čítať, base: true}, {lexeme: inf}]}]
+      reverse: Chcem čítať
+  translations:
+    en: I want to read.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf05.2
+  node: sk.cf05.want
+  forms:
+    sk-Latn/standard:
+      text: Chcem kávu.
+      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: kávu, lexemes: [{lexeme: káva, base: true}, {lexeme: acc.sg}]}]
+      reverse: Chcem kávu
+  translations:
+    en: |-
+      I want coffee.
+      I want a coffee.
+      I'd like coffee.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf05.3
+  node: sk.cf05.want
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Chceš ísť domov?
+      tokens: [{surface: Chceš, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: ísť, lexemes: [{lexeme: ísť, base: true}, {lexeme: inf}]}, {surface: domov, lexeme: domov}]
+      reverse: Chceš ísť domov
+  translations:
+    en: Do you want to go home?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf05.4
+  node: sk.cf05.want
+  forms:
+    sk-Latn/standard:
+      text: Ona chce písať.
+      tokens: [{surface: Ona, lexeme: ona, feats: {Case: Nom, Number: Sing, Gender: Fem}}, {surface: chce, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: písať, lexemes: [
+            {lexeme: písať, base: true}, {lexeme: inf}]}]
+      reverse: Ona chce písať
+  translations:
+    en: She wants to write.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf05.5
+  node: sk.cf05.want
+  forms:
+    sk-Latn/standard:
+      text: Nechcem ísť.
+      tokens: [{surface: Nechcem, lexemes: [{lexeme: neg}, {lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ísť, lexemes: [{lexeme: ísť, base: true}, {lexeme: inf}]}]
+      reverse: Nechcem ísť
+  translations:
+    en: |-
+      I don't want to go.
+      I do not want to go.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf05.6
+  node: sk.cf05.want
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    sk-Latn/standard:
+      text: Čo chcete robiť?
+      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: chcete, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: robiť, lexemes: [{lexeme: robiť, base: true},
+            {lexeme: inf}]}]
+      reverse: Čo chcete robiť
+  translations:
+    en: What do you want to do?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf05.7
+  node: sk.cf05.can
+  forms:
+    sk-Latn/standard:
+      text: Môžem ísť?
+      tokens: [{surface: Môžem, lexemes: [{lexeme: môcť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ísť, lexemes: [{lexeme: ísť, base: true}, {lexeme: inf}]}]
+      reverse: Môžem ísť
+  translations:
+    en: |-
+      Can I go?
+      May I go?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf05.8
+  node: sk.cf05.can
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Môžeš čítať.
+      tokens: [{surface: Môžeš, lexemes: [{lexeme: môcť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: čítať, lexemes: [{lexeme: čítať, base: true}, {lexeme: inf}]}]
+      reverse: Môžeš čítať
+  translations:
+    en: |-
+      You can read.
+      You may read.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf05.9
+  node: sk.cf05.can
+  forms:
+    sk-Latn/standard:
+      text: Nemôžem písať.
+      tokens: [{surface: Nemôžem, lexemes: [{lexeme: neg}, {lexeme: môcť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: písať, lexemes: [{lexeme: písať, base: true}, {lexeme: inf}]}]
+      reverse: Nemôžem písať
+  translations:
+    en: |-
+      I can't write.
+      I cannot write.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf05.10
+  node: sk.cf05.can
+  forms:
+    sk-Latn/standard:
+      text: Môžeme ísť tam.
+      tokens: [{surface: Môžeme, lexemes: [{lexeme: môcť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: ísť, lexemes: [{lexeme: ísť, base: true}, {lexeme: inf}]}, {surface: tam, lexeme: tam}]
+      reverse: Môžeme ísť tam
+  translations:
+    en: We can go there.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf05.11
+  node: sk.cf05.can
+  forms:
+    sk-Latn/standard:
+      text: On môže hovoriť.
+      tokens: [{surface: 'On', lexeme: 'on', feats: {Case: Nom, Number: Sing, Gender: Masc, Animacy: Anim}}, {surface: môže, lexemes: [{lexeme: môcť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: hovoriť,
+          lexemes: [{lexeme: hovoriť, base: true}, {lexeme: inf}]}]
+      reverse: On môže hovoriť
+  translations:
+    en: |-
+      He can talk.
+      He can speak.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf05.12
+  node: sk.cf05.must
+  forms:
+    sk-Latn/standard:
+      text: Musím ísť.
+      tokens: [{surface: Musím, lexemes: [{lexeme: musieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ísť, lexemes: [{lexeme: ísť, base: true}, {lexeme: inf}]}]
+      reverse: Musím ísť
+  translations:
+    en: |-
+      I have to go.
+      I must go.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf05.13
+  node: sk.cf05.must
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Musíš čítať.
+      tokens: [{surface: Musíš, lexemes: [{lexeme: musieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: čítať, lexemes: [{lexeme: čítať, base: true}, {lexeme: inf}]}]
+      reverse: Musíš čítať
+  translations:
+    en: |-
+      You have to read.
+      You must read.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf05.14
+  node: sk.cf05.must
+  forms:
+    sk-Latn/standard:
+      text: Oni musia písať.
+      tokens: [{surface: Oni, lexeme: 'on', feats: {Case: Nom, Number: Plur, Gender: Masc, Animacy: Anim}}, {surface: musia, lexemes: [{lexeme: musieť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: písať,
+          lexemes: [{lexeme: písať, base: true}, {lexeme: inf}]}]
+      reverse: Oni musia písať
+  translations:
+    en: |-
+      They have to write.
+      They must write.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf05.15
+  node: sk.cf05.must
+  forms:
+    sk-Latn/standard:
+      text: Nemusím robiť.
+      tokens: [{surface: Nemusím, lexemes: [{lexeme: neg}, {lexeme: musieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: robiť, lexemes: [{lexeme: robiť, base: true}, {lexeme: inf}]}]
+      reverse: Nemusím robiť
+  translations:
+    en: |-
+      I don't have to work.
+      I don't need to do it.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf05.16
+  node: sk.cf05.must
+  forms:
+    sk-Latn/standard:
+      text: Treba čítať.
+      tokens: [{surface: Treba, lexeme: treba}, {surface: čítať, lexemes: [{lexeme: čítať, base: true}, {lexeme: inf}]}]
+      reverse: Treba čítať
+  translations:
+    en: |-
+      One has to read.
+      It is necessary to read.
+      You need to read.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf05.17
+  node: sk.cf05.know-how
+  forms:
+    sk-Latn/standard:
+      text: Viem čítať.
+      tokens: [{surface: Viem, lexemes: [{lexeme: vedieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: čítať, lexemes: [{lexeme: čítať, base: true}, {lexeme: inf}]}]
+      reverse: Viem čítať
+  translations:
+    en: |-
+      I can read.
+      I know how to read.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf05.18
+  node: sk.cf05.know-how
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Vieš písať?
+      tokens: [{surface: Vieš, lexemes: [{lexeme: vedieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: písať, lexemes: [{lexeme: písať, base: true}, {lexeme: inf}]}]
+      reverse: Vieš písať
+  translations:
+    en: |-
+      Can you write?
+      Do you know how to write?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf05.19
+  node: sk.cf05.know-how
+  forms:
+    sk-Latn/standard:
+      text: Neviem.
+      tokens: [{surface: Neviem, lexemes: [{lexeme: neg}, {lexeme: vedieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: Neviem
+  translations:
+    en: |-
+      I don't know.
+      I do not know.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf05.20
+  node: sk.cf05.know-how
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    sk-Latn/standard:
+      text: Viete, kde je dom?
+      tokens: [{surface: Viete, lexemes: [{lexeme: vedieť, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: kde, lexeme: kde}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {
+              lexeme: 3sg}]}, {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}]
+      reverse: Viete kde je dom
+  translations:
+    en: Do you know where the house is?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf05.21
+  node: sk.cf05.know-how
+  forms:
+    sk-Latn/standard:
+      text: Neviem, kto je to.
+      tokens: [{surface: Neviem, lexemes: [{lexeme: neg}, {lexeme: vedieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: kto, lexeme: kto, feats: {Case: Nom}}, {surface: je, lexemes: [{lexeme: byť,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}]
+      reverse: Neviem kto je to
+  translations:
+    en: |-
+      I don't know who that is.
+      I don't know who it is.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft

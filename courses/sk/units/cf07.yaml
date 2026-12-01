@@ -1,0 +1,412 @@
+# sk's closed-first track (ADR 0162), unit 7: the pronouns' cases, short and long (mi/mne, ťa/teba, mu/jemu, ho, ju, jej,
+# nám, vám, im, nás, vás, ich; mnou, tebou); the dative (k, to someone) and the instrumental (s, pred, za, nad, pod,
+# medzi) (Mistrík pp. 55-56, 99-105; Naughton units 5-7).
+# Written by the track's generator (reference library: nabu/notes/sk/closed); drafted by an LLM, every sentence REVIEW.
+id: cf07
+title:
+  en: To me, with you
+cefr: A1
+nodes:
+- id: sk.cf07.me-you
+  kind: lesson
+  introduces: []
+- id: sk.cf07.to-me
+  kind: lesson
+  introduces: []
+- id: sk.cf07.long
+  kind: lesson
+  introduces: []
+- id: sk.cf07.with
+  kind: lesson
+  introduces:
+  - lexeme:s
+  - lexeme:ins.sg
+  - lexeme:pod
+- id: sk.cf07.before-behind
+  kind: lesson
+  introduces:
+  - lexeme:pred
+  - lexeme:za
+  - lexeme:lampa
+  - lexeme:nad
+  - lexeme:medzi
+  - lexeme:park
+sentences:
+- id: s.cf07.1
+  node: sk.cf07.me-you
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Vidím ťa.
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ťa, lexeme: ty, feats: {Case: Acc, Number: Sing}}]
+      reverse: Vidím ťa
+  translations:
+    en: |-
+      I see you.
+      I can see you.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf07.2
+  node: sk.cf07.me-you
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Vidíš ma?
+      tokens: [{surface: Vidíš, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: ma, lexeme: ja, feats: {Case: Acc, Number: Sing}}]
+      reverse: Vidíš ma
+  translations:
+    en: |-
+      Do you see me?
+      Can you see me?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf07.3
+  node: sk.cf07.me-you
+  forms:
+    sk-Latn/standard:
+      text: Vidím ho.
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ho, lexeme: 'on', feats: {Case: Acc, Number: Sing, Gender: Masc, Animacy: Anim}}]
+      reverse: Vidím ho
+  translations:
+    en: |-
+      I see him.
+      I can see him.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf07.4
+  node: sk.cf07.me-you
+  forms:
+    sk-Latn/standard:
+      text: Vidím ju.
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ju, lexeme: ona, feats: {Case: Acc, Number: Sing, Gender: Fem}}]
+      reverse: Vidím ju
+  translations:
+    en: |-
+      I see her.
+      I can see her.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf07.5
+  node: sk.cf07.me-you
+  forms:
+    sk-Latn/standard:
+      text: Vidia nás.
+      tokens: [{surface: Vidia, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: nás, lexeme: my, feats: {Case: Acc, Number: Plur}}]
+      reverse: Vidia nás
+  translations:
+    en: |-
+      They see us.
+      They can see us.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf07.6
+  node: sk.cf07.to-me
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Píšem ti.
+      tokens: [{surface: Píšem, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ti, lexeme: ty, feats: {Case: Dat, Number: Sing}}]
+      reverse: Píšem ti
+  translations:
+    en: |-
+      I am writing to you.
+      I'm writing to you.
+      I write to you.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf07.7
+  node: sk.cf07.to-me
+  forms:
+    sk-Latn/standard:
+      text: Píše mi.
+      tokens: [{surface: Píše, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexeme: ja, feats: {Case: Dat, Number: Sing}}]
+      reverse: Píše mi
+  translations:
+    en: |-
+      He is writing to me.
+      She writes to me.
+      She's writing to me.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf07.8
+  node: sk.cf07.to-me
+  forms:
+    sk-Latn/standard:
+      text: Hovorím mu.
+      tokens: [{surface: Hovorím, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mu, lexeme: 'on', feats: {Case: Dat, Number: Sing, Gender: Masc, Animacy: Anim}}]
+      reverse: Hovorím mu
+  translations:
+    en: |-
+      I am telling him.
+      I'm talking to him.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf07.9
+  node: sk.cf07.to-me
+  forms:
+    sk-Latn/standard:
+      text: Píšeme jej.
+      tokens: [{surface: Píšeme, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: jej, lexeme: ona, feats: {Case: Dat, Number: Sing, Gender: Fem}}]
+      reverse: Píšeme jej
+  translations:
+    en: |-
+      We are writing to her.
+      We write to her.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf07.10
+  node: sk.cf07.to-me
+  forms:
+    sk-Latn/standard:
+      text: Čítam im.
+      tokens: [{surface: Čítam, lexemes: [{lexeme: čítať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: im, lexeme: 'on', feats: {Case: Dat, Number: Plur, Gender: Masc, Animacy: Anim}}]
+      reverse: Čítam im
+  translations:
+    en: |-
+      I read to them.
+      I am reading to them.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf07.11
+  node: sk.cf07.long
+  forms:
+    sk-Latn/standard:
+      text: Mne?
+      tokens: [{surface: Mne, lexeme: ja, feats: {Case: Dat, Number: Sing}}]
+      reverse: Mne
+  translations:
+    en: |-
+      To me?
+      Me?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf07.12
+  node: sk.cf07.long
+  forms:
+    sk-Latn/standard:
+      text: K sestre
+      tokens: [{surface: K, lexeme: k}, {surface: sestre, lexemes: [{lexeme: sestra, base: true}, {lexeme: dat.sg}]}]
+      reverse: K sestre
+  translations:
+    en: |-
+      To my sister's
+      To the sister
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf07.13
+  node: sk.cf07.long
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Teba vidím, nie jeho.
+      tokens: [{surface: Teba, lexeme: ty, feats: {Case: Acc, Number: Sing}}, {surface: vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: nie, lexeme: nie}, {surface: jeho,
+          lexeme: 'on', feats: {Case: Acc, Number: Sing, Gender: Masc, Animacy: Anim}}]
+      reverse: Teba vidím nie jeho
+  translations:
+    en: |-
+      I see you, not him.
+      It's you I see, not him.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf07.14
+  node: sk.cf07.long
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Pre teba
+      tokens: [{surface: Pre, lexeme: pre}, {surface: teba, lexeme: ty, feats: {Case: Acc, Number: Sing}}]
+      reverse: Pre teba
+  translations:
+    en: For you
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf07.15
+  node: sk.cf07.long
+  forms:
+    sk-Latn/standard:
+      text: Kniha je pre mňa.
+      tokens: [{surface: Kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pre, lexeme: pre},
+        {surface: mňa, lexeme: ja, feats: {Case: Acc, Number: Sing}}]
+      reverse: Kniha je pre mňa
+  translations:
+    en: The book is for me.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf07.16
+  node: sk.cf07.with
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Idem s tebou.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: s, lexeme: s}, {surface: tebou, lexeme: ty, feats: {Case: Ins, Number: Sing}}]
+      reverse: Idem s tebou
+  translations:
+    en: |-
+      I am going with you.
+      I'm coming with you.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf07.17
+  node: sk.cf07.with
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Ideš so mnou?
+      tokens: [{surface: Ideš, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: so, lexeme: s}, {surface: mnou, lexeme: ja, feats: {Case: Ins, Number: Sing}}]
+      reverse: Ideš so mnou
+  translations:
+    en: |-
+      Are you coming with me?
+      Are you going with me?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf07.18
+  node: sk.cf07.with
+  forms:
+    sk-Latn/standard:
+      text: Idem s bratom.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: s, lexeme: s}, {surface: bratom, lexemes: [{lexeme: brat, base: true}, {lexeme: ins.sg}]}]
+      reverse: Idem s bratom
+  translations:
+    en: |-
+      I am going with my brother.
+      I'm going with the brother.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf07.19
+  node: sk.cf07.with
+  forms:
+    sk-Latn/standard:
+      text: Hovorím so sestrou.
+      tokens: [{surface: Hovorím, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: so, lexeme: s}, {surface: sestrou, lexemes: [{lexeme: sestra, base: true}, {lexeme: ins.sg}]}]
+      reverse: Hovorím so sestrou
+  translations:
+    en: |-
+      I am talking with my sister.
+      I'm talking to my sister.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf07.20
+  node: sk.cf07.with
+  forms:
+    sk-Latn/standard:
+      text: Kniha je pod stolom.
+      tokens: [{surface: Kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pod, lexeme: pod},
+        {surface: stolom, lexemes: [{lexeme: stôl, base: true}, {lexeme: ins.sg}]}]
+      reverse: Kniha je pod stolom
+  translations:
+    en: The book is under the table.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf07.21
+  node: sk.cf07.before-behind
+  forms:
+    sk-Latn/standard:
+      text: Auto je pred domom.
+      tokens: [{surface: Auto, lexemes: [{lexeme: auto, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pred, lexeme: pred},
+        {surface: domom, lexemes: [{lexeme: dom, base: true}, {lexeme: ins.sg}]}]
+      reverse: Auto je pred domom
+  translations:
+    en: The car is in front of the house.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf07.22
+  node: sk.cf07.before-behind
+  forms:
+    sk-Latn/standard:
+      text: Brat je za domom.
+      tokens: [{surface: Brat, lexemes: [{lexeme: brat, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: za, lexeme: za}, {
+          surface: domom, lexemes: [{lexeme: dom, base: true}, {lexeme: ins.sg}]}]
+      reverse: Brat je za domom
+  translations:
+    en: |-
+      The brother is behind the house.
+      My brother is behind the house.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf07.23
+  node: sk.cf07.before-behind
+  forms:
+    sk-Latn/standard:
+      text: Lampa je nad stolom.
+      tokens: [{surface: Lampa, lexemes: [{lexeme: lampa, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nad, lexeme: nad},
+        {surface: stolom, lexemes: [{lexeme: stôl, base: true}, {lexeme: ins.sg}]}]
+      reverse: Lampa je nad stolom
+  translations:
+    en: |-
+      The lamp is above the table.
+      The lamp is over the table.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf07.24
+  node: sk.cf07.before-behind
+  forms:
+    sk-Latn/standard:
+      text: Dom je medzi školou a parkom.
+      tokens: [{surface: Dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: medzi, lexeme: medzi},
+        {surface: školou, lexemes: [{lexeme: škola, base: true}, {lexeme: ins.sg}]}, {surface: a, lexeme: a}, {surface: parkom, lexemes: [{lexeme: park, base: true}, {lexeme: ins.sg}]}]
+      reverse: Dom je medzi školou a parkom
+  translations:
+    en: The house is between the school and the park.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf07.25
+  node: sk.cf07.before-behind
+  forms:
+    sk-Latn/standard:
+      text: Ideme s nimi.
+      tokens: [{surface: Ideme, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: s, lexeme: s}, {surface: nimi, lexeme: 'on', feats: {Case: Ins, Number: Plur, Gender: Masc,
+            Animacy: Anim}}]
+      reverse: Ideme s nimi
+  translations:
+    en: |-
+      We are going with them.
+      We're going with them.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft

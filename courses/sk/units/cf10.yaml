@@ -1,0 +1,333 @@
+# sk's closed-first track (ADR 0162), unit 10: the comparative and superlative (väčší, najväčší; lepší, najlepší) with
+# než (than); veľmi, viac, veľa, málo, trochu; tak, preto, len, iba, aj (Mistrík pp. 49-50, 97, 101-106).
+# Written by the track's generator (reference library: nabu/notes/sk/closed); drafted by an LLM, every sentence REVIEW.
+id: cf10
+title:
+  en: Bigger, the best; very
+cefr: A1
+nodes:
+- id: sk.cf10.bigger
+  kind: lesson
+  introduces:
+  - lexeme:cmp
+  - lexeme:než
+  - lexeme:dedina
+- id: sk.cf10.best
+  kind: lesson
+  introduces:
+  - lexeme:sup
+  - lexeme:žilina
+- id: sk.cf10.very
+  kind: lesson
+  introduces:
+  - lexeme:veľmi
+  - lexeme:veľa
+  - lexeme:málo
+  - lexeme:trochu
+  - lexeme:viac
+- id: sk.cf10.so-only
+  kind: lesson
+  introduces:
+  - lexeme:tak
+  - lexeme:rád
+  - lexeme:preto
+  - lexeme:len
+  - lexeme:iba
+  - lexeme:aj
+sentences:
+- id: s.cf10.1
+  node: sk.cf10.bigger
+  forms:
+    sk-Latn/standard:
+      text: Ten dom je väčší.
+      tokens: [{surface: Ten, lexemes: [{lexeme: ten, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}, {surface: je,
+          lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: väčší, lexemes: [{lexeme: veľký, base: true}, {lexeme: cmp}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}]
+      reverse: Ten dom je väčší
+  translations:
+    en: |-
+      That house is bigger.
+      This house is bigger.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf10.2
+  node: sk.cf10.bigger
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Môj dom je väčší než tvoj.
+      tokens: [{surface: Môj, lexemes: [{lexeme: môj, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}, {surface: je,
+          lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: väčší, lexemes: [{lexeme: veľký, base: true}, {lexeme: cmp}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]},
+        {surface: než, lexeme: než}, {surface: tvoj, lexemes: [{lexeme: tvoj, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}]
+      reverse: Môj dom je väčší než tvoj
+  translations:
+    en: My house is bigger than yours.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf10.3
+  node: sk.cf10.bigger
+  forms:
+    sk-Latn/standard:
+      text: Táto kniha je lepšia.
+      tokens: [{surface: Táto, lexemes: [{lexeme: tento, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [
+            {lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lepšia, lexemes: [{lexeme: dobrý, base: true}, {lexeme: cmp}, {lexeme: fem}, {lexeme: nom.sg}]}]
+      reverse: Táto kniha je lepšia
+  translations:
+    en: This book is better.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf10.4
+  node: sk.cf10.bigger
+  forms:
+    sk-Latn/standard:
+      text: Moja izba je menšia.
+      tokens: [{surface: Moja, lexemes: [{lexeme: môj, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: izba, lexemes: [{lexeme: izba, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [
+            {lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: menšia, lexemes: [{lexeme: malý, base: true}, {lexeme: cmp}, {lexeme: fem}, {lexeme: nom.sg}]}]
+      reverse: Moja izba je menšia
+  translations:
+    en: My room is smaller.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf10.5
+  node: sk.cf10.bigger
+  forms:
+    sk-Latn/standard:
+      text: Mesto je väčšie než dedina.
+      tokens: [{surface: Mesto, lexemes: [{lexeme: mesto, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: väčšie, lexemes: [
+            {lexeme: veľký, base: true}, {lexeme: cmp}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: než, lexeme: než}, {surface: dedina, lexemes: [{lexeme: dedina, base: true}, {lexeme: nom.sg}]}]
+      reverse: Mesto je väčšie než dedina
+  translations:
+    en: |-
+      A town is bigger than a village.
+      The town is bigger than the village.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf10.6
+  node: sk.cf10.best
+  forms:
+    sk-Latn/standard:
+      text: To je najlepšia kniha.
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: najlepšia,
+          lexemes: [{lexeme: dobrý, base: true}, {lexeme: sup}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}]
+      reverse: To je najlepšia kniha
+  translations:
+    en: |-
+      That is the best book.
+      It's the best book.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf10.7
+  node: sk.cf10.best
+  forms:
+    sk-Latn/standard:
+      text: Žilina nie je najväčšie mesto.
+      tokens: [{surface: Žilina, lexemes: [{lexeme: žilina, base: true}, {lexeme: nom.sg}]}, {surface: nie, lexeme: nie}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: najväčšie, lexemes: [{lexeme: veľký, base: true}, {lexeme: sup}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: mesto, lexemes: [{lexeme: mesto, base: true}, {lexeme: nom.sg}]}]
+      reverse: Žilina nie je najväčšie mesto
+  translations:
+    en: |-
+      Žilina is not the biggest town.
+      Žilina isn't the largest city.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf10.8
+  node: sk.cf10.best
+  forms:
+    sk-Latn/standard:
+      text: Kto je najlepší?
+      tokens: [{surface: Kto, lexeme: kto, feats: {Case: Nom}}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: najlepší, lexemes: [{lexeme: dobrý, base: true},
+            {lexeme: sup}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}]
+      reverse: Kto je najlepší
+  translations:
+    en: |-
+      Who is the best?
+      Who's the best?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf10.9
+  node: sk.cf10.best
+  forms:
+    sk-Latn/standard:
+      text: Ten dom je najmenší.
+      tokens: [{surface: Ten, lexemes: [{lexeme: ten, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}, {surface: je,
+          lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: najmenší, lexemes: [{lexeme: malý, base: true}, {lexeme: sup}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}]
+      reverse: Ten dom je najmenší
+  translations:
+    en: |-
+      That house is the smallest.
+      This house is the smallest.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf10.10
+  node: sk.cf10.best
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    sk-Latn/standard:
+      text: Si najlepší!
+      tokens: [{surface: Si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: najlepší, lexemes: [{lexeme: dobrý, base: true}, {lexeme: sup}, {lexeme: masc}, {lexeme: anim},
+            {lexeme: nom.sg}]}]
+      reverse: Si najlepší
+  translations:
+    en: |-
+      You're the best!
+      You are the best!
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf10.11
+  node: sk.cf10.very
+  forms:
+    sk-Latn/standard:
+      text: Dom je veľmi veľký.
+      tokens: [{surface: Dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľmi, lexeme: veľmi},
+        {surface: veľký, lexemes: [{lexeme: veľký, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}]
+      reverse: Dom je veľmi veľký
+  translations:
+    en: |-
+      The house is very big.
+      The house is very large.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf10.12
+  node: sk.cf10.very
+  forms:
+    sk-Latn/standard:
+      text: Čítam veľa.
+      tokens: [{surface: Čítam, lexemes: [{lexeme: čítať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: veľa, lexeme: veľa}]
+      reverse: Čítam veľa
+  translations:
+    en: |-
+      I read a lot.
+      I read much.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf10.13
+  node: sk.cf10.very
+  forms:
+    sk-Latn/standard:
+      text: Píšem málo.
+      tokens: [{surface: Píšem, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: málo, lexeme: málo}]
+      reverse: Píšem málo
+  translations:
+    en: |-
+      I write little.
+      I don't write much.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf10.14
+  node: sk.cf10.very
+  forms:
+    sk-Latn/standard:
+      text: Hovorím trochu.
+      tokens: [{surface: Hovorím, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: trochu, lexeme: trochu}]
+      reverse: Hovorím trochu
+  translations:
+    en: |-
+      I speak a little.
+      I talk a little.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf10.15
+  node: sk.cf10.very
+  forms:
+    sk-Latn/standard:
+      text: Chcem čítať viac.
+      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: čítať, lexemes: [{lexeme: čítať, base: true}, {lexeme: inf}]}, {surface: viac, lexeme: viac}]
+      reverse: Chcem čítať viac
+  translations:
+    en: I want to read more.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf10.16
+  node: sk.cf10.so-only
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    sk-Latn/standard:
+      text: Som tak rád!
+      tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tak, lexeme: tak}, {surface: rád, lexemes: [{lexeme: rád, base: true}, {lexeme: masc}, {lexeme: anim},
+            {lexeme: nom.sg}]}]
+      reverse: Som tak rád
+  translations:
+    en: |-
+      I'm so glad!
+      I am so happy!
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf10.17
+  node: sk.cf10.so-only
+  forms:
+    sk-Latn/standard:
+      text: Musím čítať, preto nejdem.
+      tokens: [{surface: Musím, lexemes: [{lexeme: musieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: čítať, lexemes: [{lexeme: čítať, base: true}, {lexeme: inf}]}, {surface: preto, lexeme: preto},
+        {surface: nejdem, lexemes: [{lexeme: neg}, {lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: Musím čítať preto nejdem
+  translations:
+    en: |-
+      I have to read, so I'm not going.
+      I must read; that's why I'm not going.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf10.18
+  node: sk.cf10.so-only
+  forms:
+    sk-Latn/standard:
+      text: Mám len knihu.
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: len, lexeme: len}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+      reverse: Mám len knihu
+  translations:
+    en: |-
+      I only have a book.
+      I have just a book.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf10.19
+  node: sk.cf10.so-only
+  forms:
+    sk-Latn/standard:
+      text: Mám iba brata.
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: iba, lexeme: iba}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}]
+      reverse: Mám iba brata
+  translations:
+    en: |-
+      I only have a brother.
+      I have just one brother.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf10.20
+  node: sk.cf10.so-only
+  forms:
+    sk-Latn/standard:
+      text: Aj ja!
+      tokens: [{surface: Aj, lexeme: aj}, {surface: ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}]
+      reverse: Aj ja
+  translations:
+    en: |-
+      Me too!
+      I too!
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft

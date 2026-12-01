@@ -1,0 +1,423 @@
+# sk's closed-first track (ADR 0162), unit 4: the present and its persons (-m, -š, -, -me, -te, -ú/-ia: čítam, píšem,
+# robím, vidím, hovorím), ne- on a verb; ísť (idem) and kam, čo (what) as an object; tiež, ešte, už (Mistrík pp. 78-85;
+# Naughton units 1-3).
+# Written by the track's generator (reference library: nabu/notes/sk/closed); drafted by an LLM, every sentence REVIEW.
+id: cf04
+title:
+  en: I read, you write
+cefr: A1
+nodes:
+- id: sk.cf04.i-read
+  kind: lesson
+  introduces:
+  - lexeme:čítať
+- id: sk.cf04.write
+  kind: lesson
+  introduces:
+  - lexeme:písať
+- id: sk.cf04.do
+  kind: lesson
+  introduces:
+  - lexeme:robiť
+  - lexeme:hovoriť
+  - lexeme:vidieť
+- id: sk.cf04.not
+  kind: lesson
+  introduces:
+  - lexeme:tiež
+  - lexeme:ešte
+- id: sk.cf04.go
+  kind: lesson
+  introduces:
+  - lexeme:kam
+  - lexeme:ísť
+  - lexeme:domov
+  - lexeme:už
+sentences:
+- id: s.cf04.1
+  node: sk.cf04.i-read
+  forms:
+    sk-Latn/standard:
+      text: Ja čítam.
+      tokens: [{surface: Ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}, {surface: čítam, lexemes: [{lexeme: čítať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: '[Ja] čítam'
+  translations:
+    en: |-
+      I am reading.
+      I read.
+      I'm reading.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf04.2
+  node: sk.cf04.i-read
+  forms:
+    sk-Latn/standard:
+      text: Čítam knihu.
+      tokens: [{surface: Čítam, lexemes: [{lexeme: čítať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+      reverse: Čítam knihu
+  translations:
+    en: |-
+      I am reading a book.
+      I read a book.
+      I'm reading a book.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf04.3
+  node: sk.cf04.i-read
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Čítaš?
+      tokens: [{surface: Čítaš, lexemes: [{lexeme: čítať, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      reverse: Čítaš
+  translations:
+    en: |-
+      Are you reading?
+      Do you read?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf04.4
+  node: sk.cf04.i-read
+  forms:
+    sk-Latn/standard:
+      text: On číta.
+      tokens: [{surface: 'On', lexeme: 'on', feats: {Case: Nom, Number: Sing, Gender: Masc, Animacy: Anim}}, {surface: číta, lexemes: [{lexeme: čítať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: On číta
+  translations:
+    en: |-
+      He is reading.
+      He reads.
+      He's reading.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf04.5
+  node: sk.cf04.i-read
+  forms:
+    sk-Latn/standard:
+      text: My čítame.
+      tokens: [{surface: My, lexeme: my, feats: {Case: Nom, Number: Plur}}, {surface: čítame, lexemes: [{lexeme: čítať, base: true}, {lexeme: pres}, {lexeme: 1pl}]}]
+      reverse: '[My] čítame'
+  translations:
+    en: |-
+      We are reading.
+      We read.
+      We're reading.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf04.6
+  node: sk.cf04.write
+  forms:
+    sk-Latn/standard:
+      text: Píšem.
+      tokens: [{surface: Píšem, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: Píšem
+  translations:
+    en: |-
+      I am writing.
+      I write.
+      I'm writing.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf04.7
+  node: sk.cf04.write
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    sk-Latn/standard:
+      text: Píšete?
+      tokens: [{surface: Píšete, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 2pl}]}]
+      reverse: Píšete
+  translations:
+    en: |-
+      Are you writing?
+      Do you write?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf04.8
+  node: sk.cf04.write
+  forms:
+    sk-Latn/standard:
+      text: Ona píše.
+      tokens: [{surface: Ona, lexeme: ona, feats: {Case: Nom, Number: Sing, Gender: Fem}}, {surface: píše, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Ona píše
+  translations:
+    en: |-
+      She is writing.
+      She writes.
+      She's writing.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf04.9
+  node: sk.cf04.write
+  forms:
+    sk-Latn/standard:
+      text: Oni píšu.
+      tokens: [{surface: Oni, lexeme: 'on', feats: {Case: Nom, Number: Plur, Gender: Masc, Animacy: Anim}}, {surface: píšu, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 3pl}]}]
+      reverse: Oni píšu
+  translations:
+    en: |-
+      They are writing.
+      They write.
+      They're writing.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf04.10
+  node: sk.cf04.write
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Čo píšeš?
+      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: píšeš, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      reverse: Čo píšeš
+  translations:
+    en: |-
+      What are you writing?
+      What do you write?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf04.11
+  node: sk.cf04.do
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Čo robíš?
+      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: robíš, lexemes: [{lexeme: robiť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      reverse: Čo robíš
+  translations:
+    en: |-
+      What are you doing?
+      What do you do?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf04.12
+  node: sk.cf04.do
+  forms:
+    sk-Latn/standard:
+      text: Čo robí brat?
+      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: robí, lexemes: [{lexeme: robiť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: brat, lexemes: [{lexeme: brat, base: true},
+            {lexeme: nom.sg}]}]
+      reverse: Čo robí brat
+  translations:
+    en: |-
+      What is the brother doing?
+      What does the brother do?
+      What is my brother doing?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf04.13
+  node: sk.cf04.do
+  forms:
+    sk-Latn/standard:
+      text: Robím tu.
+      tokens: [{surface: Robím, lexemes: [{lexeme: robiť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tu, lexeme: tu}]
+      reverse: Robím tu
+  translations:
+    en: |-
+      I work here.
+      I am working here.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf04.14
+  node: sk.cf04.do
+  forms:
+    sk-Latn/standard:
+      text: Hovoríme.
+      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}]
+      reverse: Hovoríme
+  translations:
+    en: |-
+      We are talking.
+      We talk.
+      We're speaking.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf04.15
+  node: sk.cf04.do
+  forms:
+    sk-Latn/standard:
+      text: Vidím dom.
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: acc.sg}]}]
+      reverse: Vidím dom
+  translations:
+    en: |-
+      I see a house.
+      I can see a house.
+      I see the house.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf04.16
+  node: sk.cf04.not
+  forms:
+    sk-Latn/standard:
+      text: Nečítam.
+      tokens: [{surface: Nečítam, lexemes: [{lexeme: neg}, {lexeme: čítať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: Nečítam
+  translations:
+    en: |-
+      I am not reading.
+      I don't read.
+      I'm not reading.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf04.17
+  node: sk.cf04.not
+  forms:
+    sk-Latn/standard:
+      text: Nevidím brata.
+      tokens: [{surface: Nevidím, lexemes: [{lexeme: neg}, {lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}]
+      reverse: Nevidím brata
+  translations:
+    en: |-
+      I don't see the brother.
+      I can't see my brother.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf04.18
+  node: sk.cf04.not
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Prečo nepíšeš?
+      tokens: [{surface: Prečo, lexeme: prečo}, {surface: nepíšeš, lexemes: [{lexeme: neg}, {lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      reverse: Prečo nepíšeš
+  translations:
+    en: |-
+      Why aren't you writing?
+      Why don't you write?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf04.19
+  node: sk.cf04.not
+  forms:
+    sk-Latn/standard:
+      text: On tiež nerobí.
+      tokens: [{surface: 'On', lexeme: 'on', feats: {Case: Nom, Number: Sing, Gender: Masc, Animacy: Anim}}, {surface: tiež, lexeme: tiež}, {surface: nerobí, lexemes: [{lexeme: neg}, {lexeme: robiť, base: true},
+            {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: On tiež nerobí
+  translations:
+    en: |-
+      He doesn't work either.
+      He isn't doing anything either.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf04.20
+  node: sk.cf04.not
+  forms:
+    sk-Latn/standard:
+      text: Ešte čítam.
+      tokens: [{surface: Ešte, lexeme: ešte}, {surface: čítam, lexemes: [{lexeme: čítať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: Ešte čítam
+  translations:
+    en: |-
+      I am still reading.
+      I'm still reading.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf04.21
+  node: sk.cf04.go
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Kam ideš?
+      tokens: [{surface: Kam, lexeme: kam}, {surface: ideš, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      reverse: Kam ideš
+  translations:
+    en: Where are you going?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf04.22
+  node: sk.cf04.go
+  forms:
+    sk-Latn/standard:
+      text: Idem domov.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: domov, lexeme: domov}]
+      reverse: Idem domov
+  translations:
+    en: |-
+      I am going home.
+      I'm going home.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf04.23
+  node: sk.cf04.go
+  forms:
+    sk-Latn/standard:
+      text: Už ideme.
+      tokens: [{surface: Už, lexeme: už}, {surface: ideme, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}]
+      reverse: Už ideme
+  translations:
+    en: |-
+      We are going now.
+      We're already going.
+      We're leaving now.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf04.24
+  node: sk.cf04.go
+  forms:
+    sk-Latn/standard:
+      text: Oni idú tam.
+      tokens: [{surface: Oni, lexeme: 'on', feats: {Case: Nom, Number: Plur, Gender: Masc, Animacy: Anim}}, {surface: idú, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tam,
+          lexeme: tam}]
+      reverse: Oni idú tam
+  translations:
+    en: |-
+      They are going there.
+      They're going there.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf04.25
+  node: sk.cf04.go
+  forms:
+    sk-Latn/standard:
+      text: Tiež idem.
+      tokens: [{surface: Tiež, lexeme: tiež}, {surface: idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: Tiež idem
+  translations:
+    en: |-
+      I am going too.
+      I'm coming too.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft

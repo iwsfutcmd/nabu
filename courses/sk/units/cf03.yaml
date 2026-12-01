@@ -1,0 +1,368 @@
+# sk's closed-first track (ADR 0162), unit 3: môj, tvoj, jeho, jej, náš, váš, ich (my, your, his …) and their
+# agreement (môj dom, moja kniha, moje mesto); mať (have) and ne- (not) on a verb; the accusative of an object (mám
+# knihu); ani (not even, nor) (Mistrík pp. 57, 85; Naughton units 1-2).
+# Written by the track's generator (reference library: nabu/notes/sk/closed); drafted by an LLM, every sentence REVIEW.
+id: cf03
+title:
+  en: My, your; I have
+cefr: A1
+nodes:
+- id: sk.cf03.my-your
+  kind: lesson
+  introduces:
+  - lexeme:môj
+  - lexeme:tvoj
+  - lexeme:mesto
+  - lexeme:anim
+- id: sk.cf03.his-her
+  kind: lesson
+  introduces:
+  - lexeme:jeho.poss
+  - lexeme:jej.poss
+  - lexeme:náš
+  - lexeme:malý
+  - lexeme:váš
+  - lexeme:veľký
+  - lexeme:ich.poss
+- id: sk.cf03.have
+  kind: lesson
+  introduces:
+  - lexeme:mať
+  - lexeme:acc.sg
+  - lexeme:auto
+- id: sk.cf03.not-have
+  kind: lesson
+  introduces:
+  - lexeme:neg
+  - lexeme:ani
+sentences:
+- id: s.cf03.1
+  node: sk.cf03.my-your
+  forms:
+    sk-Latn/standard:
+      text: To je môj dom.
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: môj, lexemes: [
+            {lexeme: môj, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}]
+      reverse: To je môj dom
+  translations:
+    en: |-
+      That is my house.
+      This is my house.
+      It's my house.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf03.2
+  node: sk.cf03.my-your
+  forms:
+    sk-Latn/standard:
+      text: To je moja kniha.
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: moja,
+          lexemes: [{lexeme: môj, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}]
+      reverse: To je moja kniha
+  translations:
+    en: |-
+      That is my book.
+      This is my book.
+      It's my book.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf03.3
+  node: sk.cf03.my-your
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Tvoje mesto je tu.
+      tokens: [{surface: Tvoje, lexemes: [{lexeme: tvoj, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: mesto, lexemes: [{lexeme: mesto, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [
+            {lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}]
+      reverse: Tvoje mesto je tu
+  translations:
+    en: |-
+      Your town is here.
+      Your city is here.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf03.4
+  node: sk.cf03.my-your
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Kde je tvoja kniha?
+      tokens: [{surface: Kde, lexeme: kde}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tvoja, lexemes: [{lexeme: tvoj, base: true}, {lexeme: fem}, {lexeme: nom.sg}]},
+        {surface: kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}]
+      reverse: Kde je tvoja kniha
+  translations:
+    en: |-
+      Where is your book?
+      Where's your book?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf03.5
+  node: sk.cf03.my-your
+  forms:
+    sk-Latn/standard:
+      text: Môj brat je tu.
+      tokens: [{surface: Môj, lexemes: [{lexeme: môj, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: brat, lexemes: [{lexeme: brat, base: true}, {lexeme: nom.sg}]}, {surface: je,
+          lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}]
+      reverse: Môj brat je tu
+  translations:
+    en: |-
+      My brother is here.
+      My brother's here.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf03.6
+  node: sk.cf03.his-her
+  forms:
+    sk-Latn/standard:
+      text: To je jeho dom.
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jeho,
+          lexeme: jeho.poss}, {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}]
+      reverse: To je jeho dom
+  translations:
+    en: |-
+      That is his house.
+      This is his house.
+      It's his house.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf03.7
+  node: sk.cf03.his-her
+  forms:
+    sk-Latn/standard:
+      text: To je jej kniha.
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jej, lexeme: jej.poss},
+        {surface: kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}]
+      reverse: To je jej kniha
+  translations:
+    en: |-
+      That is her book.
+      This is her book.
+      It's her book.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf03.8
+  node: sk.cf03.his-her
+  forms:
+    sk-Latn/standard:
+      text: Naše mesto je malé.
+      tokens: [{surface: Naše, lexemes: [{lexeme: náš, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: mesto, lexemes: [{lexeme: mesto, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [
+            {lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: malé, lexemes: [{lexeme: malý, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}]
+      reverse: Naše mesto je malé
+  translations:
+    en: |-
+      Our town is small.
+      Our city is small.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf03.9
+  node: sk.cf03.his-her
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    sk-Latn/standard:
+      text: Váš dom je veľký.
+      tokens: [{surface: Váš, lexemes: [{lexeme: váš, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}, {surface: je,
+          lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľký, lexemes: [{lexeme: veľký, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}]
+      reverse: Váš dom je veľký
+  translations:
+    en: |-
+      Your house is big.
+      Your house is large.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf03.10
+  node: sk.cf03.his-her
+  forms:
+    sk-Latn/standard:
+      text: Ich sestra je tam.
+      tokens: [{surface: Ich, lexeme: ich.poss}, {surface: sestra, lexemes: [{lexeme: sestra, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: tam, lexeme: tam}]
+      reverse: Ich sestra je tam
+  translations:
+    en: |-
+      Their sister is there.
+      Their sister's there.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf03.11
+  node: sk.cf03.have
+  forms:
+    sk-Latn/standard:
+      text: Ja mám knihu.
+      tokens: [{surface: Ja, lexeme: ja, feats: {Case: Nom, Number: Sing}}, {surface: mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: knihu, lexemes: [{lexeme: kniha,
+              base: true}, {lexeme: acc.sg}]}]
+      reverse: '[Ja] mám knihu'
+  translations:
+    en: |-
+      I have a book.
+      I've got a book.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf03.12
+  node: sk.cf03.have
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Máš brata?
+      tokens: [{surface: Máš, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}]
+      reverse: Máš brata
+  translations:
+    en: |-
+      Do you have a brother?
+      Have you got a brother?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf03.13
+  node: sk.cf03.have
+  forms:
+    sk-Latn/standard:
+      text: Ona má dom.
+      tokens: [{surface: Ona, lexeme: ona, feats: {Case: Nom, Number: Sing, Gender: Fem}}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dom, lexemes: [{
+              lexeme: dom, base: true}, {lexeme: acc.sg}]}]
+      reverse: Ona má dom
+  translations:
+    en: |-
+      She has a house.
+      She's got a house.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf03.14
+  node: sk.cf03.have
+  forms:
+    sk-Latn/standard:
+      text: My máme auto.
+      tokens: [{surface: My, lexeme: my, feats: {Case: Nom, Number: Plur}}, {surface: máme, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: auto, lexemes: [{lexeme: auto,
+              base: true}, {lexeme: acc.sg}]}]
+      reverse: '[My] máme auto'
+  translations:
+    en: |-
+      We have a car.
+      We've got a car.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf03.15
+  node: sk.cf03.have
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    sk-Latn/standard:
+      text: Máte sestru?
+      tokens: [{surface: Máte, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: sestru, lexemes: [{lexeme: sestra, base: true}, {lexeme: acc.sg}]}]
+      reverse: Máte sestru
+  translations:
+    en: |-
+      Do you have a sister?
+      Have you got a sister?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf03.16
+  node: sk.cf03.not-have
+  forms:
+    sk-Latn/standard:
+      text: Nemám auto.
+      tokens: [{surface: Nemám, lexemes: [{lexeme: neg}, {lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]}]
+      reverse: Nemám auto
+  translations:
+    en: |-
+      I don't have a car.
+      I have no car.
+      I haven't got a car.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf03.17
+  node: sk.cf03.not-have
+  forms:
+    sk-Latn/standard:
+      text: On nemá knihu.
+      tokens: [{surface: 'On', lexeme: 'on', feats: {Case: Nom, Number: Sing, Gender: Masc, Animacy: Anim}}, {surface: nemá, lexemes: [{lexeme: neg}, {lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+      reverse: On nemá knihu
+  translations:
+    en: |-
+      He doesn't have a book.
+      He has no book.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf03.18
+  node: sk.cf03.not-have
+  forms:
+    sk-Latn/standard:
+      text: Nemám brata ani sestru.
+      tokens: [{surface: Nemám, lexemes: [{lexeme: neg}, {lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}, {surface: ani,
+          lexeme: ani}, {surface: sestru, lexemes: [{lexeme: sestra, base: true}, {lexeme: acc.sg}]}]
+      reverse: Nemám brata ani sestru
+  translations:
+    en: |-
+      I have neither a brother nor a sister.
+      I don't have a brother or a sister.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf03.19
+  node: sk.cf03.not-have
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Máš moju knihu?
+      tokens: [{surface: Máš, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: moju, lexemes: [{lexeme: môj, base: true}, {lexeme: fem}, {lexeme: acc.sg}]}, {surface: knihu,
+          lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+      reverse: Máš moju knihu
+  translations:
+    en: |-
+      Do you have my book?
+      Have you got my book?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf03.20
+  node: sk.cf03.not-have
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Mám tvoju knihu.
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tvoju, lexemes: [{lexeme: tvoj, base: true}, {lexeme: fem}, {lexeme: acc.sg}]}, {surface: knihu,
+          lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+      reverse: Mám tvoju knihu
+  translations:
+    en: |-
+      I have your book.
+      I've got your book.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft

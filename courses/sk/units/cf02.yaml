@@ -1,0 +1,412 @@
+# sk's closed-first track (ADR 0162), unit 2: ten, tá, to and tento (this, that), kto, čo (who, what), kde, tu, tam
+# (where, here, there), aký (what kind of); ako, prečo; ale, alebo (Mistrík pp. 58-59, 94-97, 101-106).
+# Written by the track's generator (reference library: nabu/notes/sk/closed); drafted by an LLM, every sentence REVIEW.
+id: cf02
+title:
+  en: This, who, where
+cefr: A1
+nodes:
+- id: sk.cf02.this
+  kind: lesson
+  introduces:
+  - lexeme:ten
+  - lexeme:neut
+  - lexeme:dom
+  - lexeme:kniha
+  - lexeme:masc
+  - lexeme:inan
+  - lexeme:fem
+  - lexeme:tento
+- id: sk.cf02.who-what
+  kind: lesson
+  introduces:
+  - lexeme:kto
+  - lexeme:čo
+- id: sk.cf02.where
+  kind: lesson
+  introduces:
+  - lexeme:kde
+- id: sk.cf02.what-kind
+  kind: lesson
+  introduces:
+  - lexeme:aký
+  - lexeme:ako
+  - lexeme:prečo
+  - lexeme:alebo
+- id: sk.cf02.but
+  kind: lesson
+  introduces:
+  - lexeme:ale
+sentences:
+- id: s.cf02.1
+  node: sk.cf02.this
+  forms:
+    sk-Latn/standard:
+      text: To je dom.
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dom, lexemes: [
+            {lexeme: dom, base: true}, {lexeme: nom.sg}]}]
+      reverse: To je dom
+  translations:
+    en: |-
+      That is a house.
+      This is a house.
+      It's a house.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf02.2
+  node: sk.cf02.this
+  forms:
+    sk-Latn/standard:
+      text: To je kniha.
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kniha,
+          lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}]
+      reverse: To je kniha
+  translations:
+    en: |-
+      That is a book.
+      This is a book.
+      It's a book.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf02.3
+  node: sk.cf02.this
+  forms:
+    sk-Latn/standard:
+      text: Ten dom je tu.
+      tokens: [{surface: Ten, lexemes: [{lexeme: ten, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}, {surface: je,
+          lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}]
+      reverse: Ten dom je tu
+  translations:
+    en: |-
+      That house is here.
+      The house is here.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf02.4
+  node: sk.cf02.this
+  forms:
+    sk-Latn/standard:
+      text: Tá kniha je tam.
+      tokens: [{surface: Tá, lexemes: [{lexeme: ten, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [
+            {lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tam, lexeme: tam}]
+      reverse: Tá kniha je tam
+  translations:
+    en: |-
+      That book is there.
+      The book is there.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf02.5
+  node: sk.cf02.this
+  forms:
+    sk-Latn/standard:
+      text: Táto kniha je tu.
+      tokens: [{surface: Táto, lexemes: [{lexeme: tento, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [
+            {lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}]
+      reverse: Táto kniha je tu
+  translations:
+    en: This book is here.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf02.6
+  node: sk.cf02.who-what
+  forms:
+    sk-Latn/standard:
+      text: Kto je to?
+      tokens: [{surface: Kto, lexeme: kto, feats: {Case: Nom}}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut},
+            {lexeme: nom.sg}]}]
+      reverse: Kto je to
+  translations:
+    en: |-
+      Who is that?
+      Who's that?
+      Who is it?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf02.7
+  node: sk.cf02.who-what
+  forms:
+    sk-Latn/standard:
+      text: Čo je to?
+      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Nom}}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut},
+            {lexeme: nom.sg}]}]
+      reverse: Čo je to
+  translations:
+    en: |-
+      What is that?
+      What's that?
+      What is this?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf02.8
+  node: sk.cf02.who-what
+  forms:
+    sk-Latn/standard:
+      text: To je brat.
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: brat,
+          lexemes: [{lexeme: brat, base: true}, {lexeme: nom.sg}]}]
+      reverse: To je brat
+  translations:
+    en: |-
+      That is a brother.
+      It's my brother.
+      That's a brother.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf02.9
+  node: sk.cf02.who-what
+  forms:
+    sk-Latn/standard:
+      text: Kto je tam?
+      tokens: [{surface: Kto, lexeme: kto, feats: {Case: Nom}}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tam, lexeme: tam}]
+      reverse: Kto je tam
+  translations:
+    en: |-
+      Who is there?
+      Who's there?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf02.10
+  node: sk.cf02.who-what
+  forms:
+    sk-Latn/standard:
+      text: Čo je tu?
+      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Nom}}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}]
+      reverse: Čo je tu
+  translations:
+    en: |-
+      What is here?
+      What's here?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf02.11
+  node: sk.cf02.where
+  forms:
+    sk-Latn/standard:
+      text: Kde je kniha?
+      tokens: [{surface: Kde, lexeme: kde}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}]
+      reverse: Kde je kniha
+  translations:
+    en: |-
+      Where is the book?
+      Where's the book?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf02.12
+  node: sk.cf02.where
+  forms:
+    sk-Latn/standard:
+      text: Kniha je tu.
+      tokens: [{surface: Kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}]
+      reverse: Kniha je tu
+  translations:
+    en: |-
+      The book is here.
+      The book's here.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf02.13
+  node: sk.cf02.where
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Kde si?
+      tokens: [{surface: Kde, lexeme: kde}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      reverse: Kde si
+  translations:
+    en: Where are you?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf02.14
+  node: sk.cf02.where
+  forms:
+    sk-Latn/standard:
+      text: Som tu.
+      tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tu, lexeme: tu}]
+      reverse: Som tu
+  translations:
+    en: |-
+      I am here.
+      I'm here.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf02.15
+  node: sk.cf02.where
+  forms:
+    sk-Latn/standard:
+      text: Dom je tam.
+      tokens: [{surface: Dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tam, lexeme: tam}]
+      reverse: Dom je tam
+  translations:
+    en: |-
+      The house is there.
+      The house's there.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf02.16
+  node: sk.cf02.what-kind
+  forms:
+    sk-Latn/standard:
+      text: Aký je dom?
+      tokens: [{surface: Aký, lexemes: [{lexeme: aký, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}]
+      reverse: Aký je dom
+  translations:
+    en: |-
+      What is the house like?
+      What kind of house is it?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf02.17
+  node: sk.cf02.what-kind
+  forms:
+    sk-Latn/standard:
+      text: Aká je kniha?
+      tokens: [{surface: Aká, lexemes: [{lexeme: aký, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kniha,
+          lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}]
+      reverse: Aká je kniha
+  translations:
+    en: |-
+      What is the book like?
+      What kind of book is it?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf02.18
+  node: sk.cf02.what-kind
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Ako si?
+      tokens: [{surface: Ako, lexeme: ako}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      reverse: Ako si
+  translations:
+    en: How are you?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf02.19
+  node: sk.cf02.what-kind
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Prečo si tu?
+      tokens: [{surface: Prečo, lexeme: prečo}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: tu, lexeme: tu}]
+      reverse: Prečo si tu
+  translations:
+    en: Why are you here?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf02.20
+  node: sk.cf02.what-kind
+  forms:
+    sk-Latn/standard:
+      text: To je kniha alebo dom?
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kniha,
+          lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: alebo, lexeme: alebo}, {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}]
+      reverse: To je kniha alebo dom
+  translations:
+    en: |-
+      Is that a book or a house?
+      Is it a book or a house?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf02.21
+  node: sk.cf02.but
+  forms:
+    sk-Latn/standard:
+      text: Kniha je tu, ale brat je tam.
+      tokens: [{surface: Kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu},
+        {surface: ale, lexeme: ale}, {surface: brat, lexemes: [{lexeme: brat, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tam,
+          lexeme: tam}]
+      reverse: Kniha je tu ale brat je tam
+  translations:
+    en: The book is here, but the brother is there.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf02.22
+  node: sk.cf02.but
+  forms:
+    sk-Latn/standard:
+      text: On je tu, ale ona nie.
+      tokens: [{surface: 'On', lexeme: 'on', feats: {Case: Nom, Number: Sing, Gender: Masc, Animacy: Anim}}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu,
+          lexeme: tu}, {surface: ale, lexeme: ale}, {surface: ona, lexeme: ona, feats: {Case: Nom, Number: Sing, Gender: Fem}}, {surface: nie, lexeme: nie}]
+      reverse: On je tu ale ona nie
+  translations:
+    en: |-
+      He is here, but she is not.
+      He's here, but she isn't.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf02.23
+  node: sk.cf02.but
+  forms:
+    sk-Latn/standard:
+      text: Kto je tu, brat alebo sestra?
+      tokens: [{surface: Kto, lexeme: kto, feats: {Case: Nom}}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}, {surface: brat, lexemes: [
+            {lexeme: brat, base: true}, {lexeme: nom.sg}]}, {surface: alebo, lexeme: alebo}, {surface: sestra, lexemes: [{lexeme: sestra, base: true}, {lexeme: nom.sg}]}]
+      reverse: Kto je tu brat alebo sestra
+  translations:
+    en: Who is here, the brother or the sister?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf02.24
+  node: sk.cf02.but
+  forms:
+    sk-Latn/standard:
+      text: Tá kniha tu nie je.
+      tokens: [{surface: Tá, lexemes: [{lexeme: ten, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: tu, lexeme: tu},
+        {surface: nie, lexeme: nie}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Tá kniha tu nie je
+  translations:
+    en: |-
+      That book is not here.
+      The book isn't here.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf02.25
+  node: sk.cf02.but
+  forms:
+    sk-Latn/standard:
+      text: Čo je toto?
+      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Nom}}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: toto, lexemes: [{lexeme: tento, base: true}, {
+              lexeme: neut}, {lexeme: nom.sg}]}]
+      reverse: Čo je toto
+  translations:
+    en: |-
+      What is this?
+      What's this?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft

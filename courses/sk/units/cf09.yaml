@@ -1,0 +1,455 @@
+# sk's closed-first track (ADR 0162), unit 9: the future (budem + infinitive; pôjdem); zajtra; the commands (čítaj,
+# čítajte, čítajme, choď, nepíš); the conditional (by: chcel by som); že, lebo, pretože, ak, keď, aby, keby
+# (Mistrík pp. 73, 88, 91, 101-106; Naughton units 9-13).
+# Written by the track's generator (reference library: nabu/notes/sk/closed); drafted by an LLM, every sentence REVIEW.
+id: cf09
+title:
+  en: I will, read!, I would
+cefr: A1
+nodes:
+- id: sk.cf09.will
+  kind: lesson
+  introduces:
+  - lexeme:zajtra
+  - lexeme:fut
+- id: sk.cf09.commands
+  kind: lesson
+  introduces:
+  - lexeme:imp.2sg
+  - lexeme:imp.2pl
+  - lexeme:imp.1pl
+- id: sk.cf09.would
+  kind: lesson
+  introduces:
+  - lexeme:by
+  - lexeme:cnd
+  - lexeme:keby
+- id: sk.cf09.that-because
+  kind: lesson
+  introduces:
+  - lexeme:že
+  - lexeme:lebo
+  - lexeme:pretože
+  - lexeme:ak
+  - lexeme:keď
+- id: sk.cf09.so-that
+  kind: lesson
+  introduces:
+  - lexeme:aby
+sentences:
+- id: s.cf09.1
+  node: sk.cf09.will
+  forms:
+    sk-Latn/standard:
+      text: Zajtra budem čítať.
+      tokens: [{surface: Zajtra, lexeme: zajtra}, {surface: budem, lexemes: [{lexeme: byť, base: true}, {lexeme: fut}, {lexeme: 1sg}]}, {surface: čítať, lexemes: [{lexeme: čítať, base: true}, {lexeme: inf}]}]
+      reverse: Zajtra budem čítať
+  translations:
+    en: |-
+      Tomorrow I will read.
+      I'll read tomorrow.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf09.2
+  node: sk.cf09.will
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Budeš doma?
+      tokens: [{surface: Budeš, lexemes: [{lexeme: byť, base: true}, {lexeme: fut}, {lexeme: 2sg}]}, {surface: doma, lexeme: doma}]
+      reverse: Budeš doma
+  translations:
+    en: |-
+      Will you be at home?
+      Will you be home?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf09.3
+  node: sk.cf09.will
+  forms:
+    sk-Latn/standard:
+      text: Zajtra pôjdem do mesta.
+      tokens: [{surface: Zajtra, lexeme: zajtra}, {surface: pôjdem, lexemes: [{lexeme: ísť, base: true}, {lexeme: fut}, {lexeme: 1sg}]}, {surface: do, lexeme: do}, {surface: mesta, lexemes: [{lexeme: mesto,
+              base: true}, {lexeme: gen.sg}]}]
+      reverse: Zajtra pôjdem do mesta
+  translations:
+    en: |-
+      Tomorrow I'll go to town.
+      I will go into the city tomorrow.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf09.4
+  node: sk.cf09.will
+  forms:
+    sk-Latn/standard:
+      text: On bude písať.
+      tokens: [{surface: 'On', lexeme: 'on', feats: {Case: Nom, Number: Sing, Gender: Masc, Animacy: Anim}}, {surface: bude, lexemes: [{lexeme: byť, base: true}, {lexeme: fut}, {lexeme: 3sg}]}, {surface: písať,
+          lexemes: [{lexeme: písať, base: true}, {lexeme: inf}]}]
+      reverse: On bude písať
+  translations:
+    en: |-
+      He will write.
+      He'll be writing.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf09.5
+  node: sk.cf09.will
+  forms:
+    sk-Latn/standard:
+      text: Budeme tu.
+      tokens: [{surface: Budeme, lexemes: [{lexeme: byť, base: true}, {lexeme: fut}, {lexeme: 1pl}]}, {surface: tu, lexeme: tu}]
+      reverse: Budeme tu
+  translations:
+    en: |-
+      We will be here.
+      We'll be here.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf09.6
+  node: sk.cf09.commands
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Čítaj!
+      tokens: [{surface: Čítaj, lexemes: [{lexeme: čítať, base: true}, {lexeme: imp.2sg}]}]
+      reverse: Čítaj
+  translations:
+    en: Read!
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf09.7
+  node: sk.cf09.commands
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    sk-Latn/standard:
+      text: Čítajte!
+      tokens: [{surface: Čítajte, lexemes: [{lexeme: čítať, base: true}, {lexeme: imp.2pl}]}]
+      reverse: Čítajte
+  translations:
+    en: |-
+      Read!
+      Please read!
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf09.8
+  node: sk.cf09.commands
+  forms:
+    sk-Latn/standard:
+      text: Čítajme!
+      tokens: [{surface: Čítajme, lexemes: [{lexeme: čítať, base: true}, {lexeme: imp.1pl}]}]
+      reverse: Čítajme
+  translations:
+    en: Let's read!
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf09.9
+  node: sk.cf09.commands
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Choď domov!
+      tokens: [{surface: Choď, lexemes: [{lexeme: ísť, base: true}, {lexeme: imp.2sg}]}, {surface: domov, lexeme: domov}]
+      reverse: Choď domov
+  translations:
+    en: Go home!
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf09.10
+  node: sk.cf09.commands
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Nepíš!
+      tokens: [{surface: Nepíš, lexemes: [{lexeme: neg}, {lexeme: písať, base: true}, {lexeme: imp.2sg}]}]
+      reverse: Nepíš
+  translations:
+    en: Don't write!
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf09.11
+  node: sk.cf09.would
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    sk-Latn/standard:
+      text: Čítal by som.
+      tokens: [{surface: Čítal, lexemes: [{lexeme: čítať, base: true}, {lexeme: pst.m}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: som, lexemes: [{lexeme: byť, base: true},
+            {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: Čítal by som
+  translations:
+    en: |-
+      I would read.
+      I'd read.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf09.12
+  node: sk.cf09.would
+  tags:
+  - persons:
+      speaker: f
+  forms:
+    sk-Latn/standard:
+      text: Chcela by som ísť domov.
+      tokens: [{surface: Chcela, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pst.f}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: som, lexemes: [{lexeme: byť, base: true},
+            {lexeme: pres}, {lexeme: 1sg}]}, {surface: ísť, lexemes: [{lexeme: ísť, base: true}, {lexeme: inf}]}, {surface: domov, lexeme: domov}]
+      reverse: Chcela by som ísť domov
+  translations:
+    en: |-
+      I would like to go home.
+      I'd like to go home.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf09.13
+  node: sk.cf09.would
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    sk-Latn/standard:
+      text: Mohli by ste písať?
+      tokens: [{surface: Mohli, lexemes: [{lexeme: môcť, base: true}, {lexeme: pst.pl}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: ste, lexemes: [{lexeme: byť, base: true},
+            {lexeme: pres}, {lexeme: 2pl}]}, {surface: písať, lexemes: [{lexeme: písať, base: true}, {lexeme: inf}]}]
+      reverse: Mohli by ste písať
+  translations:
+    en: |-
+      Could you write?
+      Would you be able to write?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf09.14
+  node: sk.cf09.would
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    sk-Latn/standard:
+      text: Keby som bol doma, čítal by som.
+      tokens: [{surface: Keby, lexeme: keby}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bol, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.m}]},
+        {surface: doma, lexeme: doma}, {surface: čítal, lexemes: [{lexeme: čítať, base: true}, {lexeme: pst.m}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: som, lexemes: [
+            {lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: Keby som bol doma čítal by som
+  translations:
+    en: |-
+      If I were at home, I would read.
+      If I had been home, I would have read.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf09.15
+  node: sk.cf09.would
+  forms:
+    sk-Latn/standard:
+      text: On by chcel ísť.
+      tokens: [{surface: 'On', lexeme: 'on', feats: {Case: Nom, Number: Sing, Gender: Masc, Animacy: Anim}}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: chcel, lexemes: [
+            {lexeme: chcieť, base: true}, {lexeme: pst.m}]}, {surface: ísť, lexemes: [{lexeme: ísť, base: true}, {lexeme: inf}]}]
+      reverse: On by chcel ísť
+  translations:
+    en: |-
+      He would like to go.
+      He'd like to go.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf09.16
+  node: sk.cf09.that-because
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Viem, že si doma.
+      tokens: [{surface: Viem, lexemes: [{lexeme: vedieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: že, lexeme: že}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]},
+        {surface: doma, lexeme: doma}]
+      reverse: Viem že si doma
+  translations:
+    en: |-
+      I know that you are at home.
+      I know you're home.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf09.17
+  node: sk.cf09.that-because
+  forms:
+    sk-Latn/standard:
+      text: Idem domov, lebo musím čítať.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: domov, lexeme: domov}, {surface: lebo, lexeme: lebo}, {surface: musím, lexemes: [{lexeme: musieť,
+              base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: čítať, lexemes: [{lexeme: čítať, base: true}, {lexeme: inf}]}]
+      reverse: Idem domov lebo musím čítať
+  translations:
+    en: |-
+      I'm going home because I have to read.
+      I'm going home, because I must read.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf09.18
+  node: sk.cf09.that-because
+  forms:
+    sk-Latn/standard:
+      text: Nejdem, pretože nemôžem.
+      tokens: [{surface: Nejdem, lexemes: [{lexeme: neg}, {lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: pretože, lexeme: pretože}, {surface: nemôžem, lexemes: [{lexeme: neg}, {lexeme: môcť,
+              base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: Nejdem pretože nemôžem
+  translations:
+    en: |-
+      I'm not going, because I can't.
+      I am not going because I cannot.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf09.19
+  node: sk.cf09.that-because
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Ak môžeš, choď so mnou.
+      tokens: [{surface: Ak, lexeme: ak}, {surface: môžeš, lexemes: [{lexeme: môcť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: choď, lexemes: [{lexeme: ísť, base: true}, {lexeme: imp.2sg}]},
+        {surface: so, lexeme: s}, {surface: mnou, lexeme: ja, feats: {Case: Ins, Number: Sing}}]
+      reverse: Ak môžeš choď so mnou
+  translations:
+    en: |-
+      If you can, come with me.
+      If you can, go with me.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf09.20
+  node: sk.cf09.that-because
+  forms:
+    sk-Latn/standard:
+      text: Keď som doma, čítam.
+      tokens: [{surface: Keď, lexeme: keď}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: doma, lexeme: doma}, {surface: čítam, lexemes: [{lexeme: čítať,
+              base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: Keď som doma čítam
+  translations:
+    en: |-
+      When I am at home, I read.
+      When I'm home, I read.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf09.21
+  node: sk.cf09.so-that
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    sk-Latn/standard:
+      text: Idem do mesta, aby som videl brata.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: do, lexeme: do}, {surface: mesta, lexemes: [{lexeme: mesto, base: true}, {lexeme: gen.sg}]},
+        {surface: aby, lexeme: aby}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: videl, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pst.m}]}, {surface: brata,
+          lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}]
+      reverse: Idem do mesta aby som videl brata
+  translations:
+    en: |-
+      I'm going to town to see my brother.
+      I am going into the city so that I can see my brother.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf09.22
+  node: sk.cf09.so-that
+  tags:
+  - persons:
+      speaker: f
+  forms:
+    sk-Latn/standard:
+      text: Čítala by som, keby som mala knihu.
+      tokens: [{surface: Čítala, lexemes: [{lexeme: čítať, base: true}, {lexeme: pst.f}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: som, lexemes: [{lexeme: byť, base: true},
+            {lexeme: pres}, {lexeme: 1sg}]}, {surface: keby, lexeme: keby}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mala, lexemes: [{lexeme: mať, base: true},
+            {lexeme: pst.f}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+      reverse: Čítala by som keby som mala knihu
+  translations:
+    en: |-
+      I would read if I had a book.
+      I'd read if I had a book.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf09.23
+  node: sk.cf09.so-that
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    sk-Latn/standard:
+      text: Čítajte, ak môžete.
+      tokens: [{surface: Čítajte, lexemes: [{lexeme: čítať, base: true}, {lexeme: imp.2pl}]}, {surface: ak, lexeme: ak}, {surface: môžete, lexemes: [{lexeme: môcť, base: true}, {lexeme: pres}, {lexeme: 2pl}]}]
+      reverse: Čítajte ak môžete
+  translations:
+    en: |-
+      Read, if you can.
+      Please read if you can.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf09.24
+  node: sk.cf09.so-that
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Keď ideš, idem tiež.
+      tokens: [{surface: Keď, lexeme: keď}, {surface: ideš, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]},
+        {surface: tiež, lexeme: tiež}]
+      reverse: Keď ideš idem tiež
+  translations:
+    en: |-
+      When you go, I'm going too.
+      If you go, I'll go too.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf09.25
+  node: sk.cf09.so-that
+  forms:
+    sk-Latn/standard:
+      text: Budem doma, ak nejdem do práce.
+      tokens: [{surface: Budem, lexemes: [{lexeme: byť, base: true}, {lexeme: fut}, {lexeme: 1sg}]}, {surface: doma, lexeme: doma}, {surface: ak, lexeme: ak}, {surface: nejdem, lexemes: [{lexeme: neg},
+            {lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: do, lexeme: do}, {surface: práce, lexemes: [{lexeme: práca, base: true}, {lexeme: gen.sg}]}]
+      reverse: Budem doma ak nejdem do práce
+  translations:
+    en: |-
+      I'll be at home if I don't go to work.
+      I will be home if I'm not going to work.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft

@@ -1,0 +1,397 @@
+# sk's closed-first track (ADR 0162), unit 12: dnes, teraz, potom, kedy, vždy, niekedy, sem, možno; čí (whose); veď,
+# že (in a question), i; si with a verb (dám si); the passive participle (napísaná); the plural's other cases (v
+# domoch, o knihách, k bratom, s bratmi); the numbers šesť to deväť and the tens (Mistrík pp. 56, 59, 61-70, 81, 97,
+# 106).
+# Written by the track's generator (reference library: nabu/notes/sk/closed); drafted by an LLM, every sentence REVIEW.
+id: cf12
+title:
+  en: Today, always; whose?
+cefr: A1
+nodes:
+- id: sk.cf12.when
+  kind: lesson
+  introduces:
+  - lexeme:dnes
+  - lexeme:kedy
+  - lexeme:teraz
+  - lexeme:potom
+  - lexeme:vždy
+  - lexeme:večer
+  - lexeme:niekedy
+- id: sk.cf12.here
+  kind: lesson
+  introduces:
+  - lexeme:poď
+  - lexeme:sem
+  - lexeme:možno
+  - lexeme:čí
+  - lexeme:veď
+- id: sk.cf12.si
+  kind: lesson
+  introduces:
+  - lexeme:dať-si
+  - lexeme:si.refl
+  - lexeme:že.part
+  - lexeme:i
+  - lexeme:napísať
+  - lexeme:pass
+- id: sk.cf12.plural
+  kind: lesson
+  introduces:
+  - lexeme:loc.pl
+  - lexeme:dat.pl
+  - lexeme:ins.pl
+- id: sk.cf12.numbers
+  kind: lesson
+  introduces:
+  - lexeme:šesť
+  - lexeme:sedem
+  - lexeme:osem
+  - lexeme:deväť
+  - lexeme:tridsať
+  - lexeme:päťdesiat
+  - lexeme:sedemdesiat
+sentences:
+- id: s.cf12.1
+  node: sk.cf12.when
+  forms:
+    sk-Latn/standard:
+      text: Dnes som doma.
+      tokens: [{surface: Dnes, lexeme: dnes}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: doma, lexeme: doma}]
+      reverse: Dnes som doma
+  translations:
+    en: |-
+      Today I am at home.
+      I'm home today.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf12.2
+  node: sk.cf12.when
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Kedy ideš domov?
+      tokens: [{surface: Kedy, lexeme: kedy}, {surface: ideš, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: domov, lexeme: domov}]
+      reverse: Kedy ideš domov
+  translations:
+    en: When are you going home?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf12.3
+  node: sk.cf12.when
+  forms:
+    sk-Latn/standard:
+      text: Teraz čítam, potom idem.
+      tokens: [{surface: Teraz, lexeme: teraz}, {surface: čítam, lexemes: [{lexeme: čítať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: potom, lexeme: potom}, {surface: idem, lexemes: [{lexeme: ísť,
+              base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: Teraz čítam potom idem
+  translations:
+    en: |-
+      Now I'm reading, then I'm going.
+      I'm reading now, and then I'll go.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf12.4
+  node: sk.cf12.when
+  forms:
+    sk-Latn/standard:
+      text: Vždy čítam večer.
+      tokens: [{surface: Vždy, lexeme: vždy}, {surface: čítam, lexemes: [{lexeme: čítať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: večer, lexeme: večer}]
+      reverse: Vždy čítam večer
+  translations:
+    en: |-
+      I always read in the evening.
+      I always read at night.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf12.5
+  node: sk.cf12.when
+  forms:
+    sk-Latn/standard:
+      text: Niekedy píšem.
+      tokens: [{surface: Niekedy, lexeme: niekedy}, {surface: píšem, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: Niekedy píšem
+  translations:
+    en: |-
+      Sometimes I write.
+      I write sometimes.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf12.6
+  node: sk.cf12.here
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Poď sem!
+      tokens: [{surface: Poď, lexemes: [{lexeme: poď, base: true}, {lexeme: imp.2sg}]}, {surface: sem, lexeme: sem}]
+      reverse: Poď sem
+  translations:
+    en: Come here!
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf12.7
+  node: sk.cf12.here
+  forms:
+    sk-Latn/standard:
+      text: Možno je doma.
+      tokens: [{surface: Možno, lexeme: možno}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma}]
+      reverse: Možno je doma
+  translations:
+    en: |-
+      Maybe he's at home.
+      Perhaps she is home.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf12.8
+  node: sk.cf12.here
+  forms:
+    sk-Latn/standard:
+      text: Čí je ten dom?
+      tokens: [{surface: Čí, lexemes: [{lexeme: čí, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {
+          surface: ten, lexemes: [{lexeme: ten, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}]
+      reverse: Čí je ten dom
+  translations:
+    en: |-
+      Whose house is that?
+      Whose is that house?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf12.9
+  node: sk.cf12.here
+  forms:
+    sk-Latn/standard:
+      text: Čia je tá kniha?
+      tokens: [{surface: Čia, lexemes: [{lexeme: čí, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tá, lexemes: [
+            {lexeme: ten, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}]
+      reverse: Čia je tá kniha
+  translations:
+    en: |-
+      Whose book is that?
+      Whose is that book?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf12.10
+  node: sk.cf12.here
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Veď si doma!
+      tokens: [{surface: Veď, lexeme: veď}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: doma, lexeme: doma}]
+      reverse: Veď si doma
+  translations:
+    en: |-
+      But you're at home!
+      You're at home, after all!
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf12.11
+  node: sk.cf12.si
+  forms:
+    sk-Latn/standard:
+      text: Dám si kávu.
+      tokens: [{surface: Dám, lexemes: [{lexeme: dať-si, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: si, lexeme: si.refl}, {surface: kávu, lexemes: [{lexeme: káva, base: true}, {lexeme: acc.sg}]}]
+      reverse: Dám si kávu
+  translations:
+    en: |-
+      I'll have a coffee.
+      I'll have coffee.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf12.12
+  node: sk.cf12.si
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: A ty že kam?
+      tokens: [{surface: A, lexeme: a}, {surface: ty, lexeme: ty, feats: {Case: Nom, Number: Sing}}, {surface: že, lexeme: že.part}, {surface: kam, lexeme: kam}]
+      reverse: A ty že kam
+  translations:
+    en: |-
+      And you, where are you going?
+      And where are you off to?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf12.13
+  node: sk.cf12.si
+  forms:
+    sk-Latn/standard:
+      text: I brat i sestra sú doma.
+      tokens: [{surface: I, lexeme: i}, {surface: brat, lexemes: [{lexeme: brat, base: true}, {lexeme: nom.sg}]}, {surface: i, lexeme: i}, {surface: sestra, lexemes: [{lexeme: sestra, base: true}, {lexeme: nom.sg}]},
+        {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: doma, lexeme: doma}]
+      reverse: I brat i sestra sú doma
+  translations:
+    en: |-
+      Both the brother and the sister are at home.
+      Both brother and sister are home.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf12.14
+  node: sk.cf12.si
+  forms:
+    sk-Latn/standard:
+      text: Kniha je napísaná.
+      tokens: [{surface: Kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: napísaná, lexemes: [
+            {lexeme: napísať, base: true}, {lexeme: pass}, {lexeme: fem}, {lexeme: nom.sg}]}]
+      reverse: Kniha je napísaná
+  translations:
+    en: |-
+      The book is written.
+      The book has been written.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf12.15
+  node: sk.cf12.plural
+  forms:
+    sk-Latn/standard:
+      text: V domoch
+      tokens: [{surface: V, lexeme: v}, {surface: domoch, lexemes: [{lexeme: dom, base: true}, {lexeme: loc.pl}]}]
+      reverse: V domoch
+  translations:
+    en: |-
+      In the houses
+      In houses
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf12.16
+  node: sk.cf12.plural
+  forms:
+    sk-Latn/standard:
+      text: Hovoríme o knihách.
+      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: o, lexeme: o}, {surface: knihách, lexemes: [{lexeme: kniha, base: true}, {lexeme: loc.pl}]}]
+      reverse: Hovoríme o knihách
+  translations:
+    en: |-
+      We are talking about books.
+      We talk about the books.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf12.17
+  node: sk.cf12.plural
+  forms:
+    sk-Latn/standard:
+      text: Idem k bratom.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: bratom, lexemes: [{lexeme: brat, base: true}, {lexeme: dat.pl}]}]
+      reverse: Idem k bratom
+  translations:
+    en: |-
+      I'm going to my brothers'.
+      I am going to the brothers.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf12.18
+  node: sk.cf12.plural
+  forms:
+    sk-Latn/standard:
+      text: Idem s bratmi.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: s, lexeme: s}, {surface: bratmi, lexemes: [{lexeme: brat, base: true}, {lexeme: ins.pl}]}]
+      reverse: Idem s bratmi
+  translations:
+    en: |-
+      I'm going with my brothers.
+      I am going with the brothers.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf12.19
+  node: sk.cf12.plural
+  forms:
+    sk-Latn/standard:
+      text: Hovorím so sestrami.
+      tokens: [{surface: Hovorím, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: so, lexeme: s}, {surface: sestrami, lexemes: [{lexeme: sestra, base: true}, {lexeme: ins.pl}]}]
+      reverse: Hovorím so sestrami
+  translations:
+    en: |-
+      I'm talking with my sisters.
+      I'm talking to the sisters.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf12.20
+  node: sk.cf12.numbers
+  forms:
+    sk-Latn/standard:
+      text: Šesť kníh
+      tokens: [{surface: Šesť, lexeme: šesť}, {surface: kníh, lexemes: [{lexeme: kniha, base: true}, {lexeme: gen.pl}]}]
+      reverse: Šesť kníh
+  translations:
+    en: Six books
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf12.21
+  node: sk.cf12.numbers
+  forms:
+    sk-Latn/standard:
+      text: Sedem domov
+      tokens: [{surface: Sedem, lexeme: sedem}, {surface: domov, lexemes: [{lexeme: dom, base: true}, {lexeme: gen.pl}]}]
+      reverse: Sedem domov
+  translations:
+    en: Seven houses
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf12.22
+  node: sk.cf12.numbers
+  forms:
+    sk-Latn/standard:
+      text: Osem a deväť
+      tokens: [{surface: Osem, lexeme: osem}, {surface: a, lexeme: a}, {surface: deväť, lexeme: deväť}]
+      reverse: Osem a deväť
+  translations:
+    en: Eight and nine
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf12.23
+  node: sk.cf12.numbers
+  forms:
+    sk-Latn/standard:
+      text: Tridsať áut
+      tokens: [{surface: Tridsať, lexeme: tridsať}, {surface: áut, lexemes: [{lexeme: auto, base: true}, {lexeme: gen.pl}]}]
+      reverse: Tridsať áut
+  translations:
+    en: Thirty cars
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf12.24
+  node: sk.cf12.numbers
+  forms:
+    sk-Latn/standard:
+      text: Päťdesiat alebo sedemdesiat?
+      tokens: [{surface: Päťdesiat, lexeme: päťdesiat}, {surface: alebo, lexeme: alebo}, {surface: sedemdesiat, lexeme: sedemdesiat}]
+      reverse: Päťdesiat alebo sedemdesiat
+  translations:
+    en: Fifty or seventy?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft

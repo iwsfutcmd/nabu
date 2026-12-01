@@ -205,6 +205,12 @@ lexemes:
   notes: {en: 'Aj ja: me too. Aj stands before the word it is about.'}
   form: aj
   spelled: {sk-Latn/standard: [aj]}
+- id: lexeme:ak
+  pos: SCONJ
+  gloss: {en: 'if (a real condition: ak prídeš, if you come)'}
+  notes: {en: 'Mistrík pp. 101-106. REVIEW (closed-first track).'}
+  form: ak
+  spelled: {sk-Latn/standard: [ak]}
 - id: lexeme:ako
   pos: ADV
   feats: {PronType: Int}
@@ -932,6 +938,12 @@ lexemes:
   gloss: {en: 'too, also; and (in tales: pôjdem i ja, I''ll go too)'}
   form: i
   spelled: {sk-Latn/standard: [i]}
+- id: lexeme:iba
+  pos: PART
+  gloss: {en: 'only'}
+  notes: {en: 'Mistrík p. 106. REVIEW (closed-first track).'}
+  form: iba
+  spelled: {sk-Latn/standard: [iba]}
 - id: lexeme:ich.poss
   pos: DET
   feats: {Poss: 'Yes', PronType: Prs}
@@ -1061,6 +1073,13 @@ lexemes:
   - {form: ou, after: {endsIn: '+[íi]', feats: {Gender: Fem}}}  # REVIEW: rule:sk-adjective-soft|ins-f (Mistrík p. 52-53)
   - {form: ým, after: {endsIn: '+[ýy]', feats: {Gender: 'Masc,Neut'}}}  # REVIEW: rule:sk-adjective|ins-mn (Mistrík p. 52)
   - {form: ou, after: {endsIn: '+[ýy]', feats: {Gender: Fem}}}  # REVIEW: rule:sk-adjective|ins-f (Mistrík p. 52)
+- id: lexeme:iný
+  pos: DET
+  feats: {PronType: Ind}
+  gloss: {en: 'other, another, different'}
+  notes: {en: 'Declined as an adjective (pekný: Mistrík p. 51). REVIEW (closed-first track).'}
+  form: in+ý
+  spelled: {sk-Latn/standard: [iný]}
 - id: lexeme:izba
   pos: NOUN
   gloss: {en: room}
@@ -1245,6 +1264,12 @@ lexemes:
   gloss: {en: when}
   form: kedy
   spelled: {sk-Latn/standard: [kedy]}
+- id: lexeme:keď
+  pos: SCONJ
+  gloss: {en: 'when; if'}
+  notes: {en: 'Mistrík pp. 101-106. REVIEW (closed-first track).'}
+  form: keď
+  spelled: {sk-Latn/standard: [keď]}
 - id: lexeme:kilo
   pos: NOUN
   gloss: {en: kilo}
@@ -1381,6 +1406,12 @@ lexemes:
   gloss: {en: lamp}
   form: lamp+a
   spelled: {sk-Latn/standard: [lampa]}
+- id: lexeme:lebo
+  pos: SCONJ
+  gloss: {en: 'because'}
+  notes: {en: 'Mistrík pp. 101-106. REVIEW (closed-first track).'}
+  form: lebo
+  spelled: {sk-Latn/standard: [lebo]}
 - id: lexeme:lekár
   pos: NOUN
   feats: {Animacy: Anim}
@@ -1573,6 +1604,12 @@ lexemes:
   gloss: {en: honey}
   form: med
   spelled: {sk-Latn/standard: [med]}
+- id: lexeme:medzi
+  pos: ADP
+  gloss: {en: 'between, among (where: with the instrumental)'}
+  notes: {en: 'Mistrík pp. 99-105. REVIEW (closed-first track).'}
+  form: medzi
+  spelled: {sk-Latn/standard: [medzi]}
 - id: lexeme:mesiac
   pos: NOUN
   feats: {Animacy: Inan}
@@ -1624,6 +1661,12 @@ lexemes:
   gloss: {en: bridge}
   form: most
   spelled: {sk-Latn/standard: [most]}
+- id: lexeme:možno
+  pos: ADV
+  gloss: {en: 'maybe, perhaps'}
+  notes: {en: 'Mistrík pp. 94-97. REVIEW (closed-first track).'}
+  form: možno
+  spelled: {sk-Latn/standard: [možno]}
 - id: lexeme:musieť
   pos: VERB
   feats: {Aspect: Imp}
@@ -1774,6 +1817,20 @@ lexemes:
   spelled: {sk-Latn/standard: [niečo]}
   forms:
   - {feats: {Case: Acc}, form: niečo, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+- id: lexeme:nikde
+  pos: ADV
+  feats: {PronType: Neg}
+  gloss: {en: 'nowhere (with ne- on the verb)'}
+  notes: {en: 'Mistrík pp. 94-97. REVIEW (closed-first track).'}
+  form: nikde
+  spelled: {sk-Latn/standard: [nikde]}
+- id: lexeme:nikdy
+  pos: ADV
+  feats: {PronType: Neg}
+  gloss: {en: 'never (with ne- on the verb: nikdy nejem)'}
+  notes: {en: 'Mistrík p. 15 (its voicing), pp. 94-97. REVIEW (closed-first track).'}
+  form: nikdy
+  spelled: {sk-Latn/standard: [nikdy]}
 - id: lexeme:nikto
   pos: PRON
   feats: {PronType: Neg}
@@ -2359,6 +2416,26 @@ lexemes:
   notes: {en: 'The person''s ending says it: robím, robíš, robí. With a perfective verb (urobiť, kúpiť) the present says the future: urobím, I will do.'}
   allomorphs:
   - {form: ''}  # REVIEW: Mistrík p. 79-84: the present is its endings
+- id: lexeme:preto
+  pos: ADV
+  feats: {PronType: Dem}
+  gloss: {en: 'so, therefore, that is why'}
+  notes: {en: 'Mistrík pp. 94-97. REVIEW (closed-first track).'}
+  form: preto
+  spelled: {sk-Latn/standard: [preto]}
+- id: lexeme:pretože
+  pos: SCONJ
+  gloss: {en: 'because (a comma before it)'}
+  notes: {en: 'Mistrík pp. 101-106. REVIEW (closed-first track).'}
+  form: pretože
+  spelled: {sk-Latn/standard: [pretože]}
+- id: lexeme:prečo
+  pos: ADV
+  feats: {PronType: Int}
+  gloss: {en: 'why'}
+  notes: {en: 'Mistrík pp. 94-97. REVIEW (closed-first track).'}
+  form: prečo
+  spelled: {sk-Latn/standard: [prečo]}
 - id: lexeme:prečítať
   pos: VERB
   feats: {Aspect: Perf}
@@ -2849,6 +2926,13 @@ lexemes:
   gloss: {en: cheese}
   form: syr
   spelled: {sk-Latn/standard: [syr]}
+- id: lexeme:tak
+  pos: ADV
+  feats: {PronType: Dem}
+  gloss: {en: 'so, thus; then'}
+  notes: {en: 'Mistrík pp. 94-97. REVIEW (closed-first track).'}
+  form: tak
+  spelled: {sk-Latn/standard: [tak]}
 - id: lexeme:tam
   pos: ADV
   gloss: {en: there}
@@ -3208,6 +3292,12 @@ lexemes:
   gloss: {en: very; very much}
   form: veľmi
   spelled: {sk-Latn/standard: [veľmi]}
+- id: lexeme:viac
+  pos: ADV
+  gloss: {en: 'more'}
+  notes: {en: 'Mistrík p. 97. REVIEW (closed-first track).'}
+  form: viac
+  spelled: {sk-Latn/standard: [viac]}
 - id: lexeme:vianoce
   pos: PROPN
   feats: {Gender: Fem}
@@ -3392,6 +3482,13 @@ lexemes:
   gloss: {en: yesterday}
   form: včera
   spelled: {sk-Latn/standard: [včera]}
+- id: lexeme:všade
+  pos: ADV
+  feats: {PronType: Tot}
+  gloss: {en: 'everywhere'}
+  notes: {en: 'Mistrík pp. 94-97. REVIEW (closed-first track).'}
+  form: všade
+  spelled: {sk-Latn/standard: [všade]}
 - id: lexeme:všetok
   pos: DET
   feats: {PronType: Tot}
