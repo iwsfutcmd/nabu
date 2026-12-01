@@ -556,6 +556,23 @@ export const expandMerged = <R extends Pick<ExploreRequest, "base" | "feats" | "
   return { ...expanded, ...arrange(explorer, expanded) };
 };
 
+/**
+ * A request opened at a cell (a paradigm's, an older address's values): elsewhere the cell's values on the base; in a
+ * language that merges lexemes (ADR 0158) the base never holds a value of its own, so the lexemes that brought the old
+ * values give way to those that bring the cell's (`mergeFor`), the others (clitics, which bring none) kept where they
+ * stand. A cell no merge gives (a pronoun that chooses its values) stays on the base.
+ */
+export const atCell = <R extends Pick<ExploreRequest, "base" | "feats" | "before" | "after">>(explorer: RulesExplorer, request: R, feats: UdFeatures): R => {
+  if (!explorer.merging || explorer.compiled === undefined) return { ...request, feats };
+  const lang = explorer.compiled;
+  const bringsNone = (a: Attached): boolean => {
+    const realises = lang.lexemes.get(a.lexeme.startsWith("lexeme:") ? a.lexeme : `lexeme:${a.lexeme}`)?.realises;
+    return realises === undefined || Object.keys(realises).length === 0;
+  };
+  const kept = { ...request, feats, before: request.before.filter(bringsNone), after: request.after.filter(bringsNone) };
+  return Object.keys(feats).length === 0 ? kept : expandMerged(explorer, kept);
+};
+
 /** Where a base opens when it is picked: its citation, as values or, in a language that merges lexemes, as the lexemes of its merge. */
 export const opening = (explorer: RulesExplorer, lexeme: ExplorerLexeme): Pick<ExploreRequest, "feats" | "before" | "after"> => {
   if (!explorer.merging || lexeme.citationCell === undefined) return { feats: lexeme.citation, before: [], after: [] };

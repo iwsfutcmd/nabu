@@ -8,7 +8,7 @@ import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
-import { decodeExplore, encodeExplore, explore, EXPLORE_DEFAULTS, addable, arrange, attachable, explorerParadigm, fitCell, opening, rulesExplorer, waysOf, type ExploreRequest, type LexiconSource, type RulesExplorer } from "../src/lesson/index.ts";
+import { decodeExplore, encodeExplore, explore, EXPLORE_DEFAULTS, addable, arrange, atCell, attachable, explorerParadigm, fitCell, opening, rulesExplorer, waysOf, type ExploreRequest, type LexiconSource, type RulesExplorer } from "../src/lesson/index.ts";
 import { loadCourse } from "./learner-fixtures.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
@@ -156,6 +156,14 @@ describe("a cell's defaults", () => {
     if (found === undefined) throw new Error(id);
     return found;
   };
+
+  it("opens a cell picked later as lexemes in a language that merges: the old cell's give way, the base holds no value", () => {
+    // A paradigm's cell, or an older address's values (ADR 0158): hbo's 1cs imperfect after the 3ms perfect.
+    const y = hbo();
+    const halakh = { base: "lexeme:halakh", ...opening(y, lexeme(y, "lexeme:halakh")) };
+    const impf = atCell(y, halakh, { Aspect: "Imp", Mood: "Ind", Number: "Sing", Person: "1", VerbForm: "Fin" });
+    expect(impf).toEqual({ base: "lexeme:halakh", feats: {}, before: [{ lexeme: "lexeme:impf-1cs" }], after: [{ lexeme: "lexeme:yiqtol" }] });
+  });
 
   it("opens a lexeme in its citation cell: es's infinitive, hbo's 3ms perfect and apc's as the lexemes of their merge", () => {
     // hbo merges lexemes (docs/rules/hbo.md): its 3ms perfect is qatal's zero and the zero 3ms ending.

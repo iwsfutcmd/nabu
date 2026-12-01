@@ -25,6 +25,7 @@ import {
   fitCell,
   addable,
   arrange,
+  atCell,
   opening,
   cellKey,
   lexiconFacets,
@@ -43,7 +44,7 @@ import {
   type Attached,
 } from "@nabu/core/lesson";
 import type { UdFeatures } from "@nabu/schema";
-import { useId, useMemo, useState, type JSX } from "react";
+import { useEffect, useId, useMemo, useState, type JSX } from "react";
 import {
   Button,
   Checkbox,
@@ -727,6 +728,15 @@ export const RulesExplorer = ({
   const change = (patch: Partial<ExploreRequest>): void => {
     if (request !== undefined) onRequest({ ...request, ...patch });
   };
+  // In a language that merges lexemes a base holds no values of its own (ADR 0158): an address that sets some (an
+  // older link) opens as the lexemes that bring them.
+  useEffect(() => {
+    if (explorer === undefined || request === undefined || !explorer.merging)
+      return;
+    if (Object.keys(request.feats).length === 0) return;
+    const merged = atCell(explorer, request, request.feats);
+    if (Object.keys(merged.feats).length === 0) onRequest(merged);
+  }, [explorer, request, onRequest]);
 
   return (
     <div className={styles.explorer} data-rules-explorer={course.id}>
@@ -1004,7 +1014,11 @@ export const RulesExplorer = ({
                       >
                         <Button
                           className={styles.cellButton}
-                          onPress={() => change({ feats: c.feats })}
+                          onPress={() =>
+                            request !== undefined &&
+                            explorer !== undefined &&
+                            onRequest(atCell(explorer, request, c.feats))
+                          }
                           data-action="rules-explore-cell"
                         >
                           <Code value={c.cell} />
