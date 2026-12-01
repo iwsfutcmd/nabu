@@ -8,7 +8,7 @@ import json
 import unicodedata
 from collections.abc import Iterator
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import pytest
 
@@ -27,10 +27,10 @@ def tokens(course: str) -> Iterator[dict[str, Any]]:
         if isinstance(node, dict):
             if "surface" in node and "kind" in node:
                 yield node
-            for value in node.values():
+            for value in cast("dict[str, Any]", node).values():
                 yield from walk(value)
         elif isinstance(node, list):
-            for value in node:
+            for value in cast("list[Any]", node):
                 yield from walk(value)
 
     for path in sorted((BUNDLES / course / "units").glob("*.json")):
