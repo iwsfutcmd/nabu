@@ -1175,7 +1175,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   Cards from competitors (2026-12-01): a gap-fill's form question asks one place of a merged word (Phase 3 notes), its
   options the attested forms with a competitor there; the gloss dialog lists a merged word's lexemes, ∅ for a zero
   (Phase 6 notes). Not built yet: a word that breaks an `on` condition, a Leipzig line (it needs the owner's table of
-  UD values to Leipzig abbreviations), a place card where the course writes no two competitors.
+  UD values to gloss labels: ADR 0164, Proposed, drafted in docs/rules/gloss-labels.md), a place card where the course writes no two competitors.
 - Modern Standard Arabic (lexicons/arb, profiles/arb-Arab.standard.yaml; docs/rules/arb.md) is written in the merge
   model from the start, verbs first, for the owner to check: no course uses it. It opens in the rules explorer from
   Home in debug mode (#/lexicon/arb/rules: core `lexiconCourse`, apps/web lexicon-source.ts serves a lexicon no course

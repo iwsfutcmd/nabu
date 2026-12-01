@@ -661,7 +661,8 @@ into the first answers with them; the owner took the defaults and started the sw
 as: parts of speech, features and relations are Universal Dependencies', and a gloss's abbreviations are the
 Leipzig Glossing Rules'; where either does not fit a language, the format departs from it and says where
 (apc's participle as `Aspect=Part`). A lexeme still takes one tag, which UD gives a word in its sentence:
-the tag whose dimensions it inflects for, else the one its distribution in its own language gives.
+the tag whose dimensions it inflects for, else the one its distribution in its own language gives. ADR 0164
+(Proposed) drafts the gloss labels: Leipzig's abbreviation, else UniMorph's, else the UD value in capitals.
 
 ### Not done
 

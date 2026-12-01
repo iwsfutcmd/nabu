@@ -140,7 +140,7 @@ answer could have held one of them.**
    course writes it, then each lexeme merged with it in the word's order, an affix by its gloss, ∅ for a zero (tengo:
    tener + ∅ the present + -o I; hbo הַגָּן: הַ + גַּן + ∅ one). The Leipzig line waits for a table of UD values to the
    Leipzig Glossing Rules' abbreviations, whose choices (the Spanish imperfect as IPFV or PST.IPFV, a finite verb's
-   unmarked values) are the owner's.
+   unmarked values) are the owner's: [ADR 0164](0164-gloss-labels-and-unimorph.md) (Proposed) drafts it.
 5. **The planner and the simulation re-tuned**: affixes are in nearly every sentence and will dominate exposure and
    what is due unless the review weighs it (`CALIBRATION_WEIGHT`, the golden files, against test/simulation.test.ts).
    Begun with step 3's parts: zeros are never scheduled alone, which keeps every course's simulation in its band.
