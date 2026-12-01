@@ -2248,7 +2248,7 @@ def _lexicon(ctx: Ctx, course: CourseSource, doc: Doc) -> None:
             for k, v in (("pos", entry.pos), ("realises", entry.realises), ("head", entry.head))
             if v is not None
         ]
-        # A word of its own that merges onto a host (a clitic, ADR 0165) has its part of speech
+        # A word of its own that merges onto a host (a clitic, ADR 0166) has its part of speech
         # and says what it brings to the word it is written onto: fa's possessives.
         if kinds == ["pos", "realises"] and entry.on is not None:
             kinds = ["pos"]
@@ -2773,7 +2773,7 @@ def _bundle_lexicon(
         if entry.pos is not None:
             k["pos"] = entry.pos
         # What a value head brings. A lexeme with a part of speech that merges onto a host brings
-        # values for the merge alone (ADR 0165: the explorer, the token check), never a form of
+        # values for the merge alone (ADR 0166: the explorer, the token check), never a form of
         # its host: the device reads `realises` as an ending's.
         if entry.realises and entry.pos is None:
             k["realises"] = dict(entry.realises)

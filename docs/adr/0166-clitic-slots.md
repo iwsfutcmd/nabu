@@ -1,4 +1,4 @@
-# 0165. Clitic slots: what a clitic brings decides what may stand beside it
+# 0166. Clitic slots: what a clitic brings decides what may stand beside it
 
 - Status: Accepted (2026-12-01, the owner, with three answers: fa's object clitics added now; the indefinite never
   stands with the ezafe or a possessive on one word; a possessive on any pronoun for now). Built the same day.

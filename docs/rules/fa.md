@@ -113,7 +113,7 @@ brought by lexemes, and the cells no ending writes are zeros. Every line is REVI
 - **The order** (each lexeme's `on`): the tense onto the stem, the person after it; mi- (it needs a tense) or be- (the
   present's) before the stem, na- outside them (ne-mi-ravam); a noun's plural before the indefinite; -tar on an
   adjective. The ezafe and the possessives were words of their own written onto their host, with no `on`, until
-  ADR 0165 (below).
+  ADR 0166 (below).
 - **The tokens**: a converter replaced each chosen value with its lexeme and listed the zeros: 365 present and 31 past
   verb or copula tokens, 169 a third-person zero (163 the copula's), 3 نیست `neg`, 3 هست `long`, one `inf`, one `2sg.imp`.
   The token check gives every token as before (1,547 by the rules, 153 by a listed form, none unaccounted); every
@@ -125,7 +125,7 @@ brought by lexemes, and the cells no ending writes are zeros. Every line is REVI
   Two gaps: the copula's 3sg present است is not listed (a zero and the base's own allomorph, so no rule runs there); the
   present without mi- is listed for every verb, because dāram and khāham have it (its label says so).
 
-## Clitic slots (ADR 0165; 2026-12-01)
+## Clitic slots (ADR 0166; 2026-12-01)
 
 The rules explorer built پدرمت (پدر + two possessives), and any clitic onto any word: the ezafe and the possessives had
 no `on` and brought no value, so nothing could refuse a second one. They now say what they bring and what they stand

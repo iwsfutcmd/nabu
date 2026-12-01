@@ -135,7 +135,7 @@ def merging(lang: Language) -> bool:
 def _merging_affixes(lang: Language) -> dict[str, Feats]:
     """In a language that merges lexemes, every lexeme that merges onto another (`on`) and brings
     values (`realises`), with those values. A word of its own written onto its host (a clitic
-    with a part of speech: fa's possessives and ezafe, ADR 0165) is none: what it brings says
+    with a part of speech: fa's possessives and ezafe, ADR 0166) is none: what it brings says
     only what may stand beside it, never a form of its host."""
     return {
         str(entry.id): {str(k): str(v) for k, v in dict(entry.realises).items()}
@@ -227,7 +227,7 @@ def silent_zeros(lang: Language, sites: Iterable[Site], cli: CoreCli) -> set[tup
 def merging_categories(lang: Language) -> list[str]:
     """In a language that merges lexemes, the categories some lexeme merges onto: the parts of
     speech its `on` names, or else those whose dimensions hold every feature its `on` reads. A
-    word of its own written onto its host (ADR 0165) makes no form of it, so names none."""
+    word of its own written onto its host (ADR 0166) makes no form of it, so names none."""
     dims = _names(_dumped(lang.declared).get("dimensions"))
     out: list[str] = []
     for entry in lang.lexicon.lexemes:

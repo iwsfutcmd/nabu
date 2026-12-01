@@ -99,7 +99,7 @@ spell:
   # A verb's person endings take no stress (Yousef 2018, 2.1.4): with no prefix, the stress is on the stem's last
   # syllable, before the ending (ráftam, dā́ram, hástam, āmádid; āmad, with none, is final). After the clitics' change
   # to `=`, a `+` before m d nd im id i at a word's end is only ever such an ending; a prefix has taken the stress.
-  # A clitic after the ending leaves the stress where it was (ADR 0165: góftam-aš, I said it).
+  # A clitic after the ending leaves the stress where it was (ADR 0166: góftam-aš, I said it).
   - {find: "{LA}", after: "^{LC}*([aeiouā]{LC}*)*", before: "{LC}{LC}*[aeo]?+(m|d|nd|im|id|i)(=|$)", to: "{LA}\u0301"}
   # A half-space, a clitic's join, or both: one hyphen. Other boundaries are dropped.
   - {find: "[+=]?\u200c|=", to: "-"}

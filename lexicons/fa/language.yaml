@@ -29,20 +29,20 @@ stemmed: [VERB, AUX]
 closed:
   pos: [ADP, AUX, CCONJ, DET, NUM, PART, PRON, SCONJ]
   also: ['lexeme:akharin', 'lexeme:alan', 'lexeme:anja', 'lexeme:avval', 'lexeme:avvalin', 'lexeme:bad', 'lexeme:chandom', 'lexeme:chaharom', 'lexeme:dahom', 'lexeme:dovvom', 'lexeme:dovvomin', 'lexeme:panjom', 'lexeme:sevvom', 'lexeme:cheghadr', 'lexeme:chera', 'lexeme:chetor', 'lexeme:dadan', 'lexeme:dashtan', 'lexeme:gereftan', 'lexeme:ghabl', 'lexeme:ham', 'lexeme:inja', 'lexeme:kardan', 'lexeme:key', 'lexeme:khastan', 'lexeme:koja', 'lexeme:shayad', 'lexeme:shodan', 'lexeme:tavanestan', 'lexeme:zadan']
-  # The object clitics (ADR 0165) are in the lexicon for the rules before any sentence writes one: no unit teaches
+  # The object clitics (ADR 0166) are in the lexicon for the rules before any sentence writes one: no unit teaches
   # them yet, so the closed-first track leaves them out until one does (as es leaves out vosotros).
   except: ['lexeme:obj-1pl', 'lexeme:obj-1sg', 'lexeme:obj-2pl', 'lexeme:obj-2sg', 'lexeme:obj-3pl', 'lexeme:obj-3sg']
 features:
   Aspect: [Imp]
   Definite: [Ind]
   Degree: [Cmp, Sup]
-  # REVIEW: the ezafe's (ADR 0165), language-specific: UD has no ezafe feature. It says only what may stand beside
+  # REVIEW: the ezafe's (ADR 0166), language-specific: UD has no ezafe feature. It says only what may stand beside
   # the ezafe on one word (not a possessive, not the indefinite -i).
   Ezafe: ['Yes']
   Mood: [Sub]
   NumType: [Card, Ord]
   Number: [Plur, Sing]
-  # A pronoun clitic's number and person under its role, UD's layered features (ADR 0165): an object's on a verb, a
+  # A pronoun clitic's number and person under its role, UD's layered features (ADR 0166): an object's on a verb, a
   # possessor's on a noun. A verb's own person never meets them.
   Number[obj]: [Plur, Sing]
   Number[psor]: [Plur, Sing]

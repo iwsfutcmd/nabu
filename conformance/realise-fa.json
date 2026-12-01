@@ -1,5 +1,5 @@
 {
-  "$comment": "Realisation in fa (docs/rules/fa.md; docs/rules-design.md, sections 2 and 4): fa's own rules and lexicon (lexicons/fa/language.yaml, lexemes.yaml), with `spellings: false`, as the compiler's check of the tokens runs them. One vector or more per branch of every rule and per allomorph of every affix, from the course's own tokens where it writes them (the note says where) and else from its lexemes in a cell the course does not write. A form keeps its boundaries (+, and = where a clitic joins: the ezafe, the indefinite -i and the possessives, lexemes marked `clitic`, each kept apart from its host); U+0652 is the sign of no vowel a join writes, U+06DF a letter written and not said; a realisation is spelled in spell-fa.json. Since fa merges lexemes (ADR 0158, 2026-11-28), a token's tense, the copula's negative and its independent version are the lexemes that bring them (the zeros pres, past, long; neg, which the listed نیست covers), with the zeros of the cells no ending writes (3sg.zero, 2sg.imp, inf); every expected form is unchanged. Since 2026-11-29 a clitic's join is = (the fa-Latn transcription hyphenates it and stresses the word before it): the forms of the ezafe, the indefinite and the possessives changed, their spellings did not. With ADR 0165 (2026-12-01, realise/fa/clitic/*): the possessives bring Person[psor] and Number[psor], the ezafe Ezafe, the object clitics Person[obj] and Number[obj]; one of each a word, the ezafe and a possessive never together nor beside the indefinite, the plural inside them, the object after the person ending (گفتمش), and a stem rule at the host's end where a clitic joins (گفتش, بخرش).",
+  "$comment": "Realisation in fa (docs/rules/fa.md; docs/rules-design.md, sections 2 and 4): fa's own rules and lexicon (lexicons/fa/language.yaml, lexemes.yaml), with `spellings: false`, as the compiler's check of the tokens runs them. One vector or more per branch of every rule and per allomorph of every affix, from the course's own tokens where it writes them (the note says where) and else from its lexemes in a cell the course does not write. A form keeps its boundaries (+, and = where a clitic joins: the ezafe, the indefinite -i and the possessives, lexemes marked `clitic`, each kept apart from its host); U+0652 is the sign of no vowel a join writes, U+06DF a letter written and not said; a realisation is spelled in spell-fa.json. Since fa merges lexemes (ADR 0158, 2026-11-28), a token's tense, the copula's negative and its independent version are the lexemes that bring them (the zeros pres, past, long; neg, which the listed نیست covers), with the zeros of the cells no ending writes (3sg.zero, 2sg.imp, inf); every expected form is unchanged. Since 2026-11-29 a clitic's join is = (the fa-Latn transcription hyphenates it and stresses the word before it): the forms of the ezafe, the indefinite and the possessives changed, their spellings did not. With ADR 0166 (2026-12-01, realise/fa/clitic/*): the possessives bring Person[psor] and Number[psor], the ezafe Ezafe, the object clitics Person[obj] and Number[obj]; one of each a word, the ezafe and a possessive never together nor beside the indefinite, the plural inside them, the object after the person ending (گفتمش), and a stem rule at the host's end where a clitic joins (گفتش, بخرش).",
   "vectors": [
     {
       "id": "realise/fa/past/stem/vowel-ending",
@@ -2294,7 +2294,7 @@
           }
         }
       },
-      "note": "ADR 0165: a possessive brings its person under its role (Person[psor]); پدرم."
+      "note": "ADR 0166: a possessive brings its person under its role (Person[psor]); پدرم."
     },
     {
       "id": "realise/fa/clitic/plural-inside",
@@ -2321,7 +2321,7 @@
           "form": "پِدَرْ+\u200cها=یَم"
         }
       },
-      "note": "ADR 0165: the plural stands inside the possessive (پدرهایم)."
+      "note": "ADR 0166: the plural stands inside the possessive (پدرهایم)."
     },
     {
       "id": "realise/fa/clitic/possessive-twice",
@@ -2353,7 +2353,7 @@
           ]
         }
       },
-      "note": "ADR 0165: one possessive a word (never پدرمت): the second brings Person[psor] and Number[psor] again."
+      "note": "ADR 0166: one possessive a word (never پدرمت): the second brings Person[psor] and Number[psor] again."
     },
     {
       "id": "realise/fa/clitic/ezafe-after-possessive",
@@ -2386,7 +2386,7 @@
           ]
         }
       },
-      "note": "ADR 0165: the ezafe and a possessive never stand on one word (the owner, 2026-12-01)."
+      "note": "ADR 0166: the ezafe and a possessive never stand on one word (the owner, 2026-12-01)."
     },
     {
       "id": "realise/fa/clitic/possessive-after-ezafe",
@@ -2418,7 +2418,7 @@
           ]
         }
       },
-      "note": "ADR 0165: nor in the other order."
+      "note": "ADR 0166: nor in the other order."
     },
     {
       "id": "realise/fa/clitic/ezafe-twice",
@@ -2446,7 +2446,7 @@
           "feature": "Ezafe"
         }
       },
-      "note": "ADR 0165: one ezafe a word."
+      "note": "ADR 0166: one ezafe a word."
     },
     {
       "id": "realise/fa/clitic/indefinite-and-possessive",
@@ -2478,7 +2478,7 @@
           ]
         }
       },
-      "note": "ADR 0165: the indefinite -i never stands with a possessive on one word (the owner, 2026-12-01)."
+      "note": "ADR 0166: the indefinite -i never stands with a possessive on one word (the owner, 2026-12-01)."
     },
     {
       "id": "realise/fa/clitic/indefinite-after-ezafe",
@@ -2511,7 +2511,7 @@
           ]
         }
       },
-      "note": "ADR 0165: nor with the ezafe (the owner, 2026-12-01)."
+      "note": "ADR 0166: nor with the ezafe (the owner, 2026-12-01)."
     },
     {
       "id": "realise/fa/clitic/plural-outside",
@@ -2545,7 +2545,7 @@
           ]
         }
       },
-      "note": "ADR 0165: never a plural outside a possessive (پدرم\u200cها)."
+      "note": "ADR 0166: never a plural outside a possessive (پدرم\u200cها)."
     },
     {
       "id": "realise/fa/clitic/possessive-on-verb",
@@ -2582,7 +2582,7 @@
           ]
         }
       },
-      "note": "ADR 0165: a possessive is a noun's; on a verb the object clitic stands."
+      "note": "ADR 0166: a possessive is a noun's; on a verb the object clitic stands."
     },
     {
       "id": "realise/fa/clitic/object",
@@ -2620,7 +2620,7 @@
           }
         }
       },
-      "note": "ADR 0165: گفتمش (Yousef 2018 p. 59): the verb's person (Person=1) and its object's (Person[obj]=3) never meet."
+      "note": "ADR 0166: گفتمش (Yousef 2018 p. 59): the verb's person (Person=1) and its object's (Person[obj]=3) never meet."
     },
     {
       "id": "realise/fa/clitic/object-on-zero-person",
@@ -2660,7 +2660,7 @@
           ]
         }
       },
-      "note": "ADR 0165: گفتش: rule:fa-past|an at the host's end, where the clitic joins."
+      "note": "ADR 0166: گفتش: rule:fa-past|an at the host's end, where the clitic joins."
     },
     {
       "id": "realise/fa/clitic/object-on-imperative",
@@ -2699,7 +2699,7 @@
           ]
         }
       },
-      "note": "ADR 0165: بخرش: rule:fa-present-idan|stem at the host's end, where the clitic joins."
+      "note": "ADR 0166: بخرش: rule:fa-present-idan|stem at the host's end, where the clitic joins."
     },
     {
       "id": "realise/fa/clitic/object-twice",
@@ -2733,7 +2733,7 @@
           "feature": "Number[obj]"
         }
       },
-      "note": "ADR 0165: one object clitic a verb (never گفتمشت)."
+      "note": "ADR 0166: one object clitic a verb (never گفتمشت)."
     },
     {
       "id": "realise/fa/clitic/object-before-person",
@@ -2762,7 +2762,7 @@
           "complete": true
         }
       },
-      "note": "ADR 0165: the object clitic follows the person ending (`on.complete`)."
+      "note": "ADR 0166: the object clitic follows the person ending (`on.complete`)."
     }
   ]
 }

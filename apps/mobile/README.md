@@ -32,12 +32,13 @@ when upgrading. Browsers and iOS give a page no way to do it.
 
 ## Preview APK
 
-Every push to main builds the app and replaces the APK on the
-[android-preview release](https://github.com/iwsfutcmd/nabu/releases/tag/android-preview).
-[This link](https://github.com/iwsfutcmd/nabu/releases/download/android-preview/nabu-preview.apk)
-always downloads the latest. The site's landing page links it, with its size, whenever the release
-has one (pages.yml asks the release). Each pull request's run keeps its APK as a run artifact for
-14 days.
+Mothballed (the owner, 2026-12-01): the app is not being tested, so CI no longer builds it, the
+[android-preview release](https://github.com/iwsfutcmd/nabu/releases/tag/android-preview) keeps its
+last APK and is no longer updated, and the landing page no longer links it. The build lives in
+`.github/workflows/android.yml`, which runs only by hand (Actions, "Android (mothballed)") and
+publishes nothing. To resurrect it: move that job back into ci.yml (pushes to main then replace the
+release's APK again) and the "Android preview" step back into pages.yml, so the landing page links
+it with its size (git history has both).
 
 - **Installing.** Open the link on the phone, then allow your browser to install apps when Android
   asks. Play Protect may warn about an unknown developer.

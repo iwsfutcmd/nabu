@@ -77,7 +77,7 @@ _LINTS = [
         "A lexicon entry is not one kind of lexeme: it has a part of speech, or is a value head "
         "(`realises`), or a function head (`head`), one of the three (ADR 0145). A word of its own "
         "that merges onto a host (`on`: a clitic) may have a part of speech and `realises` both "
-        "(ADR 0165).",
+        "(ADR 0166).",
     ),
     Lint(
         "lexicon.form",

@@ -1,5 +1,5 @@
 {
-  "$comment": "Merging lexemes (ADR 0158) on zz, an invented fixture language given whole: a language that states `requires` per category merges lexemes; a token's values are what its lexemes bring (`realises`); merging runs outward from the base, and a lexeme merges only where its `on` holds on the word as it stands (its side, the part of speech, values it has, values it needs, the word complete); no feature is brought twice; what its category and its lexemes require and nothing brings is `missing`; a form stored for the merged word covers the lexemes whose values it has. With hbo (2026-11-29): a form naming no values fits a word whose values are its own or of no requirement's; a stored form's `before` reads past the lexemes it covers; a whole form nothing is joined to is final; a word is in its citation cell by all its values; a lexeme whose forms are all chosen by their neighbours is chosen with them, and a merging lexeme with no form of its own writes nothing. With ADR 0165 (2026-12-01): a slot is a feature, so a second clitic of one role is `twice`; a pronoun clitic brings its person under its role (Person[obj]), never meeting the verb's own; and a clitic is a word of its own, so its host's edges (`at: start`, `at: end`, `#`) are where it joins (=), never where an affix does (+).",
+  "$comment": "Merging lexemes (ADR 0158) on zz, an invented fixture language given whole: a language that states `requires` per category merges lexemes; a token's values are what its lexemes bring (`realises`); merging runs outward from the base, and a lexeme merges only where its `on` holds on the word as it stands (its side, the part of speech, values it has, values it needs, the word complete); no feature is brought twice; what its category and its lexemes require and nothing brings is `missing`; a form stored for the merged word covers the lexemes whose values it has. With hbo (2026-11-29): a form naming no values fits a word whose values are its own or of no requirement's; a stored form's `before` reads past the lexemes it covers; a whole form nothing is joined to is final; a word is in its citation cell by all its values; a lexeme whose forms are all chosen by their neighbours is chosen with them, and a merging lexeme with no form of its own writes nothing. With ADR 0166 (2026-12-01): a slot is a feature, so a second clitic of one role is `twice`; a pronoun clitic brings its person under its role (Person[obj]), never meeting the verb's own; and a clitic is a word of its own, so its host's edges (`at: start`, `at: end`, `#`) are where it joins (=), never where an affix does (+).",
   "vectors": [
     {
       "id": "realise/merge/complete",
@@ -6679,7 +6679,7 @@
           }
         }
       },
-      "note": "ADR 0165: an object clitic brings its person under its role (Person[obj]), so the verb's own person and its object's never meet; its own feats (Person=3) stay its own."
+      "note": "ADR 0166: an object clitic brings its person under its role (Person[obj]), so the verb's own person and its object's never meet; its own feats (Person=3) stay its own."
     },
     {
       "id": "realise/merge/layered/twice",
@@ -6931,7 +6931,7 @@
           "feature": "Person[obj]"
         }
       },
-      "note": "ADR 0165: a slot is a feature: a second object clitic brings Person[obj] again."
+      "note": "ADR 0166: a slot is a feature: a second object clitic brings Person[obj] again."
     },
     {
       "id": "realise/merge/layered/complete",
@@ -7181,7 +7181,7 @@
           "complete": true
         }
       },
-      "note": "ADR 0165: an object clitic merges onto a whole word, after the person ending (`on.complete`)."
+      "note": "ADR 0166: an object clitic merges onto a whole word, after the person ending (`on.complete`)."
     },
     {
       "id": "realise/merge/clitic-edge/end",
@@ -7365,7 +7365,7 @@
           ]
         }
       },
-      "note": "ADR 0165: a clitic is a word of its own, so its host ends where it joins (=): a rewrite `at: end` fires there."
+      "note": "ADR 0166: a clitic is a word of its own, so its host ends where it joins (=): a rewrite `at: end` fires there."
     },
     {
       "id": "realise/merge/clitic-edge/affix",
@@ -7726,7 +7726,7 @@
           ]
         }
       },
-      "note": "ADR 0165: after a proclitic the host begins (#): a rewrite after the edge fires there."
+      "note": "ADR 0166: after a proclitic the host begins (#): a rewrite after the edge fires there."
     },
     {
       "id": "realise/merge/clitic-edge/prefix",

@@ -1,7 +1,7 @@
 /**
  * fa's order follows from what each of its affixes merges onto (ADR 0158 §2; docs/rules/fa.md): after the stem its
  * tense (a zero that chooses the stem), then the person; before it mi- or be-, and na- outside them (ne-mi-ravam);
- * a noun's plural before the indefinite, a possessive or the ezafe (ADR 0165: they lack what those bring). Every fa
+ * a noun's plural before the indefinite, a possessive or the ezafe (ADR 0166: they lack what those bring). Every fa
  * token that writes a base and two lexemes or more, the lexemes that merge picked in any order, is put back by
  * `mergeOrder` into the order the token writes them; a word written onto its host that does not merge (the copula's
  * -st: no `on`) stays outside them.

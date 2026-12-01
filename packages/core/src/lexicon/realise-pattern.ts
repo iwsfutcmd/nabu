@@ -283,7 +283,7 @@ interface Match {
 
 /**
  * Whether a place in a form is a word's edge (`#`, a rewrite's `at`): the form's own start or end, or where a clitic
- * joins its host (`=`): a clitic is a word of its own (ADR 0160), so its host ends there and it begins there (ADR 0165:
+ * joins its host (`=`): a clitic is a word of its own (ADR 0160), so its host ends there and it begins there (ADR 0166:
  * goftan + past + -aš loses its -an as at a word's end, گفتش).
  */
 const isClitic = (unit: Unit | undefined): boolean => unit !== undefined && unit.kind === "boundary" && unit.clitic === true;
