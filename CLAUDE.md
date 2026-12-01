@@ -765,6 +765,9 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   (`nabu/notes/hbo/closed`: `gen.py`, pointed text and letters from one line of lexemes, `!` for a pausal free form,
   `-` for maqaf; readings the main track's for the same word, else nabu.audio.pointing's with its `READINGS`
   corrections); docs/rules/hbo-closed.md lists every closed lexeme and the forms the rules do not give yet.
+- sk's closed-first track: units/cf01-cf12 and cv01-cv08, by its generator (`nabu/notes/sk/closed`: `gen.py`, tokens
+  listing lexemes with no surfaces, a pronoun's case as `ja@Dat,Sing`, `!` for its short form, `s=so` for a spelled
+  variant); docs/rules/sk-closed.md lists every closed lexeme with Mistrík's pages.
 
 ## Chaghatay notes (see docs/adr/0128-0129)
 - courses/chg is Chaghatay (literary Turki), read and written only (no audio; the script facets are its alphabet track's). One

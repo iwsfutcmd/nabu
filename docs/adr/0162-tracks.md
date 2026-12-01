@@ -178,3 +178,4 @@ is known on both.
 - hbo is the fifth (2026-12-01: eleven closed units, eight of vocabulary with drafted stories; docs/rules/hbo-closed.md).
   The owner allowed drafted sentences for it, not Bible passages, and readings from a paradigm table where the Codex
   has no such form.
+- sk is the sixth (2026-12-01: twelve closed units, eight of vocabulary with drafted stories; docs/rules/sk-closed.md).
