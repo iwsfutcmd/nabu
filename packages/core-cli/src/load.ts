@@ -7,7 +7,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { compileProfile, type CompiledProfile, type ProfileData } from "@nabu/core";
 import numberingSystems from "@nabu/i18n/generated/numbering-systems.json" with { type: "json" };
-import type { DataTable, KeyboardLayout, LanguageDeclaration, OrthographyProfile } from "@nabu/schema";
+import type { DataTable, GlossLabels, KeyboardLayout, LanguageDeclaration, OrthographyProfile } from "@nabu/schema";
 import { Ajv2020, type ValidateFunction } from "ajv/dist/2020.js";
 import { parse } from "yaml";
 
@@ -69,3 +69,6 @@ export const loadLanguage = (code: string): LanguageDeclaration | undefined => {
   }
   return load<LanguageDeclaration>(path, "language");
 };
+
+/** The gloss labels every language's Leipzig line takes (lexicons/gloss-labels.yaml, ADR 0164), validated. */
+export const loadGlossLabels = (): GlossLabels => load<GlossLabels>(join(LEXICONS, "gloss-labels.yaml"), "gloss-labels");

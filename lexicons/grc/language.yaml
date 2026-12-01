@@ -74,6 +74,9 @@ defaults:
 - {id: gender-is, when: {ends: ις}, gives: {Gender: Fem}}
 - {id: gender-on, when: {ends: ον}, gives: {Gender: Neut}}
 - {id: gender-ma, when: {ends: μα}, gives: {Gender: Neut}}
+# Where a UD value means the other of its two meanings here (ADR 0164): the Leipzig line's label.
+glossLabels:
+  Aspect=Perf: {label: PRF, why: 'grc''s perf is the Greek perfect, not a perfective'}
 labels:
 - {feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, gloss: {en: 'the imperative, to one person: do!'}, was: 'form:impv-2s'}
 - {feats: {Mood: Imp, Number: Plur, Person: '2', VerbForm: Fin}, gloss: {en: 'the imperative, to several people: do!'}, was: 'form:impv-2p'}

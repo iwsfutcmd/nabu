@@ -496,6 +496,20 @@ export type Context = string | readonly string[];
  */
 export type LangTag2 = string & { readonly __brand: "LangTag" };
 /**
+ * A UD feature and value: Case=Dat.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "Value".
+ */
+export type Value = string;
+/**
+ * A gloss label: capitals and digits, the full stop of a portmanteau (PST.IPFV) and the slash of a syncretism (NOM/ACC).
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "Label".
+ */
+export type Label = string;
+/**
  * A learner event of schema 2 (docs/migration-design.md, deliverable 1): credit is per part and skill, a miss carries its labels, what was shown is logged, and an event of schema 1 (learner-event.v1.schema.json) is upgraded to it once.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
@@ -1003,6 +1017,9 @@ export interface NabuSchemaIndex {
   readonly StoryChoiceSource: StoryChoiceSource;
   readonly VocalizationSource: VocalizationSource;
   readonly DataTable: DataTable;
+  readonly GlossLabels: GlossLabels;
+  readonly Value: Value;
+  readonly Label: Label;
   readonly KeyboardLayout: KeyboardLayout;
   readonly LanguageDeclaration: LanguageDeclaration;
   readonly Notation: Notation;
@@ -1259,6 +1276,19 @@ export interface Token {
    * @minItems 1
    */
   readonly lexemes?: readonly WrittenLexeme[];
+  /**
+   * A token of several lexemes (ADR 0164: the gloss line): each lexeme in the order the word writes them, left to right, with the letters it writes here, "" for one that writes none (a zero); a circumfix twice. The texts concatenate to the token's surface. The compiler writes it where the realised form's pieces part what the course writes; elsewhere the word is shown whole.
+   *
+   * @minItems 2
+   */
+  readonly morphs?: readonly {
+    readonly lexeme: LexemeId;
+    readonly text: string;
+    /**
+     * It joins the word as a clitic (=).
+     */
+    readonly clitic?: true;
+  }[];
   readonly quote?: Quote;
 }
 /**
@@ -1793,9 +1823,9 @@ export interface AudioVerdict {
  */
 export interface BundleManifest {
   /**
-   * 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.
+   * 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.
    */
-  readonly formatVersion: 11;
+  readonly formatVersion: 12;
   /**
    * sha256 of the manifest without this field.
    */
@@ -2062,6 +2092,10 @@ export interface BundleLexeme {
    * A lexeme of its language's closed classes (language.yaml's `closed`, ADR 0162): what a closed-first track teaches first, and what the grammar words page counts.
    */
   readonly closed?: true;
+  /**
+   * Its gloss label (ADR 0164): a bound lexeme's, as core's `glossLabel` gives it from the shared table, its language's overrides and its own label (PST.IPFV, 3SG.M.POSS, COP.1SG). Absent where it is glossed by its meaning (hbo הַ: the), and on every free lexeme.
+   */
+  readonly label?: string;
   /**
    * A lexeme that merges and writes nothing in any allomorph (ADR 0159: hbo's qatal, a noun's singular): heard only by contrast with what could stand in its place, so it is credited where a card shows it and never asked or due on its own.
    */
@@ -3424,6 +3458,10 @@ export interface Lexeme {
    */
   readonly forms?: readonly LexemeForm[];
   /**
+   * Its gloss label where neither its values nor its meaning give one (ADR 0164): the ezafe EZ, the copula COP, arb sa- FUT, uz -ta CLF. Written before the labels of its values (COP.1SG).
+   */
+  readonly label?: string;
+  /**
    * It joins the word it is written with as a clitic (the Leipzig Glossing Rules' =), not an affix: a realised token marks that join = where an affix's is +, and keeps the clitic's form apart from its host (no vowel carried onto the host's last letter, no sign of no vowel put there). A spelling drops = as it drops +; a statement with `boundaries` may name it (fa's transcription hyphenates the ezafe, the indefinite -i and the possessives, which are never stressed).
    */
   readonly clitic?: true;
@@ -3825,6 +3863,15 @@ export interface LanguageDeclaration {
      * @minItems 1
      */
     readonly [k: string]: readonly string[];
+  };
+  /**
+   * Where a UD value covers two meanings and this language means the other (ADR 0164): the gloss label its Leipzig line writes in place of the shared table's (lexicons/gloss-labels.yaml), with why. grc: Aspect=Perf is the perfect, PRF, not a perfective.
+   */
+  readonly glossLabels?: {
+    readonly [k: string]: {
+      readonly label: string;
+      readonly why: string;
+    };
   };
   readonly closed?: ClosedClasses;
   /**
@@ -4235,6 +4282,53 @@ export interface DataTable {
    * charset: the characters, concatenated.
    */
   readonly chars?: string;
+}
+/**
+ * The gloss labels every language's Leipzig line takes (lexicons/gloss-labels.yaml; ADR 0164): for each UD value a bound lexeme brings or carries, the abbreviation the line shows, Leipzig's where it has one meaning that value, else UniMorph's, else the UD value in capitals. A language overrides a row in its language.yaml (`glossLabels`); a lexeme may state a label of its own (`label`). Core works a lexeme's label out (`glossLabel`); the compiler writes it into the bundle. Every row is content: drafted and REVIEW until signed off.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "GlossLabels".
+ */
+export interface GlossLabels {
+  readonly license: Spdx;
+  readonly provenance: Provenance;
+  /**
+   * The features in the order a label writes their values (Polarity, Voice, Tense, Aspect, Mood, …): Person and Number next to each other run together (3SG).
+   *
+   * @minItems 1
+   */
+  readonly order: readonly string[];
+  /**
+   * Values left out of a label beside another value (VerbForm=Fin, Mood=Ind: es pres is PRS); alone, they are the label (apc b-: IND).
+   */
+  readonly unmarked: readonly Value[];
+  /**
+   * The features a bound lexeme that brings no value is labelled by, where it has them of itself (a suffixed pronoun's Person, Number, Gender, Case, Poss; a question particle's PartType).
+   */
+  readonly own: readonly string[];
+  /**
+   * A layered feature's label after its values (Person[psor]=1 Number[psor]=Sing: 1SG.POSS): the layer's name to the label.
+   */
+  readonly layers: {
+    readonly [k: string]: Label;
+  };
+  /**
+   * One row per UD value.
+   *
+   * @minItems 1
+   */
+  readonly labels: readonly {
+    readonly value: Value;
+    readonly label: Label;
+    /**
+     * Where the label comes from: Leipzig's standard abbreviations, UniMorph's, the UD value in capitals; `ours` for a value that is not UD's (a departure the lexicon states).
+     */
+    readonly from: "leipzig" | "unimorph" | "ud" | "ours";
+    /**
+     * Why, where the row departs from the order of sources or chose between them.
+     */
+    readonly note?: string;
+  }[];
 }
 /**
  * Key geometry for the keyboard typo model (gameplan §8.4): which keys are physically adjacent. Rows are listed top to bottom, keys left to right in the base layer; row offsets give the stagger in key widths.

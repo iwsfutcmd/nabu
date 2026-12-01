@@ -1,9 +1,10 @@
 # Gloss labels: a draft for ADR 0164
 
-A draft for the owner's review ([ADR 0164](../adr/0164-gloss-labels-and-unimorph.md), Proposed); every row is
-REVIEW and nothing reads this file. It was written on 2026-12-01 from the lexicons as they stood, by a script kept
-out of the repo. Once the owner settles the rows, the table becomes data that core reads, and this page is written
-from it, never by hand.
+The table as the owner settled it on 2026-12-01 ([ADR 0164](../adr/0164-gloss-labels-and-unimorph.md), Accepted).
+The data is [lexicons/gloss-labels.yaml](../../lexicons/gloss-labels.yaml) (schemas/gloss-labels.schema.json), with
+each language's overrides in its language.yaml (`glossLabels`: grc's perfect) and a lexeme's own label in its entry
+(`label`). Core works each bound lexeme's label out (`glossLabel`), and the compiler writes it into the bundle. This
+page records the lexicons as they stood on that day: every row is REVIEW.
 
 A label comes from Leipzig's standard abbreviations (Comrie, Haspelmath & Bickel 2008) where one means the value,
 else UniMorph's (Sylak-Glassman 2016), else the UD value in capitals. A row that departs from that order says why.
@@ -79,6 +80,7 @@ are ours, not UD's: apc `Aspect=Part` and hbo `VerbForm=InfAbs`.
 | `Polite=Form` | FORM | UniMorph | chg uz |  |
 | `Poss=Yes` | POSS | Leipzig | apc fa | a bound pronoun's own feature |
 | `PartType=Int` | Q | Leipzig | chg hbo uz | a bound particle's own feature |
+| `Ezafe=Yes` | EZ | ours | fa | added 2026-12-01 when fa's ezafe came to bring a value (ADR 0166); UD has no such feature |
 
 A language overrides a row only where UD's value covers two meanings, in its language.yaml (`glossLabels`, once
 built), with its reason:
@@ -156,7 +158,6 @@ and 19 by their meaning.
 | chg | `ezafe` | EZ | by a label of their own |
 | chg | `ke` | that | by meaning |
 | chg | `q` | Q | by their own features |
-| fa | `ezafe` | EZ | by a label of their own |
 | fa | `poss-1pl` | 1PL.POSS | by their own features |
 | fa | `poss-1sg` | 1SG.POSS | by their own features |
 | fa | `poss-2pl` | 2PL.POSS | by their own features |
@@ -194,7 +195,7 @@ and 19 by their meaning.
 - **grc** (32): `1pl` 1PL; `1sg` 1SG; `2pl` 2PL; `2sg` 2SG; `3pl` 3PL; `3sg` 3SG; `acc.pl` ACC.PL; `acc.sg` ACC.SG; `aor` PST; `aor.sub` PST.SBJV; `cmp` CMPR; `dat.pl` DAT.PL; `dat.sg` DAT.SG; `dir.pl` NOM/ACC.PL; `dir.sg` NOM/ACC/VOC.SG; `fem` F; `fut` FUT; `gen.pl` GEN.PL; `gen.sg` GEN.SG; `imp.2pl` IMP.2PL; `imp.2sg` IMP.2SG; `impf` PST.IPFV; `inf` INF; `masc` M; `mid` MID; `neut` N; `nom.pl` NOM/VOC.PL; `nom.sg` NOM.SG; `perf` PRF; `pres` PRS; `ptcp` PTCP; `voc.sg` VOC.SG.
 - **hbo** (38): `coh` IPFV.OPT; `cons` CONS; `dir` LAT; `du` DU; `fp` PL.F; `fp.verb` PL.F; `fs` SG.F; `fs.verb` SG.F; `impf-1cp` 1PL; `impf-1cs` 1SG; `impf-2` 2; `impf-3` 3; `impf-3fs` 3SG.F; `impv` IMP.2; `inf` INF; `infabs` INFABS; `jus` IPFV.JUS; `mp` PL.M; `mp.verb` PL.M; `ms` SG.M; `ms.verb` SG.M; `pass` PASS; `perf-1cp` 1PL; `perf-1cs` 1SG; `perf-2fp` 2PL.F; `perf-2fs` 2SG.F; `perf-2mp` 2PL.M; `perf-2ms` 2SG.M; `perf-3cp` 3PL; `perf-3fs` 3SG.F; `perf-3ms` 3SG.M; `pl` PL; `ptc` PTCP; `qatal` PFV; `sg` SG; `wayyiqtol` PST.PFV; `weqatal` FUT.IPFV; `yiqtol` IPFV.
 - **sk** (38): `1pl` 1PL; `1sg` 1SG; `2pl` 2PL; `2sg` 2SG; `3pl` 3PL; `3sg` 3SG; `acc.pl` ACC.PL; `acc.sg` ACC.SG; `anim` ANIM; `cmp` CMPR; `cnd` COND; `dat.pl` DAT.PL; `dat.sg` DAT.SG; `fem` F; `fut` FUT; `gen.pl` GEN.PL; `gen.sg` GEN.SG; `imp.1pl` IMP.1PL; `imp.2pl` IMP.2PL; `imp.2sg` IMP.2SG; `inan` INAN; `inf` INF; `ins.pl` INS.PL; `ins.sg` INS.SG; `loc.pl` LOC.PL; `loc.sg` LOC.SG; `masc` M; `neg` NEG; `neut` N; `nom.pl` NOM.PL; `nom.sg` NOM.SG; `pass` PASS.PTCP; `pres` PRS; `pst.f` PST.PTCP.SG.F; `pst.m` PST.PTCP.SG.M; `pst.n` PST.PTCP.SG.N; `pst.pl` PST.PTCP.PL; `sup` SPRL.
-- **uz** (40): `abl` ABL; `acc` ACC; `comp` CMPR; `cond` COND; `cop-1pl` COP.1PL; `cop-1sg` COP.1SG; `cop-2` COP.2.FORM; `cop-2sg` COP.2SG; `cvb-a` IPFV.CVB; `cvb-b` CVB; `dat` DAT; `gen` GEN; `imp` IMP.2.FORM; `imp.sg` IMP.2SG; `inf` INF; `loc` LOC; `neg` NEG; `nom` NOM; `opt-1pl` OPT.1PL; `opt-3` OPT.3; `p3` 3; `p3pl` PL; `past` PST; `past-1pl` 1PL; `past-1sg` 1SG; `past-2` 2.FORM; `past-2sg` 2SG; `pcp` PST.PTCP; `pl` PL; `poss-1pl` 1PL.POSS; `poss-1sg` 1SG.POSS; `poss-2` 2.FORM.POSS; `poss-2sg` 2SG.POSS; `poss-3` 3.POSS; `pres` PRS; `pres-3sg` 3; `prog` PROG; `term` TERM; `vn` NMLZ; `want` DES.
+- **uz** (40): `abl` ABL; `acc` ACC; `comp` CMPR; `cond` COND; `cop-1pl` 1PL; `cop-1sg` 1SG; `cop-2` 2.FORM; `cop-2sg` 2SG; `cvb-a` IPFV.CVB; `cvb-b` CVB; `dat` DAT; `gen` GEN; `imp` IMP.2.FORM; `imp.sg` IMP.2SG; `inf` INF; `loc` LOC; `neg` NEG; `nom` NOM; `opt-1pl` OPT.1PL; `opt-3` OPT.3; `p3` 3; `p3pl` PL; `past` PST; `past-1pl` 1PL; `past-1sg` 1SG; `past-2` 2.FORM; `past-2sg` 2SG; `pcp` PST.PTCP; `pl` PL; `poss-1pl` 1PL.POSS; `poss-1sg` 1SG.POSS; `poss-2` 2.FORM.POSS; `poss-2sg` 2SG.POSS; `poss-3` 3.POSS; `pres` PRS; `pres-3sg` 3; `prog` PROG; `term` TERM; `vn` NMLZ; `want` DES.
 - **yue** (1): `pl` PL.
 
 lzh and tok have no bound lexeme; yue has one (哋, PL).
@@ -204,7 +205,9 @@ lzh and tok have no bound lexeme; yue has one (哋, PL).
 - es's imperfect: PST.IPFV. The Semitic conjugations: PFV and IPFV everywhere. grc's aorist: PST.
 - A zero is written ∅ with its label. Order: case before number, gender after number (GEN.SG, 3SG.M, SG.F).
 - The construct state CONS; hbo's directional -â LAT; es's gerundio GER; uz -ta CLF; arb sa- FUT.
-- The copula: COP and its person in both uz and chg (COP.1SG). `VerbForm=Fin` and `Mood=Ind` are left out beside
+- The copula: COP and its person (COP.1SG) where it is a word of its own (chg). uz's endings (`cop-1sg` …) are also
+  a present verb's person endings (bor-a-man), so they stay 1SG: COP would mislabel every verb (found while building;
+  for the owner). `VerbForm=Fin` and `Mood=Ind` are left out beside
   another value.
 - In a right-to-left course the line follows the script, right to left: the primary orthography dictates the order,
   never the annotations (the owner's general policy).

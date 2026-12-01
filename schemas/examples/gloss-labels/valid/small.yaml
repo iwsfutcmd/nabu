@@ -1,0 +1,13 @@
+# A table of a few rows: a person, a number, a tense, a syncretic case's parts, and a value of ours.
+license: CC-BY-SA-4.0
+provenance: {author: 'llm:claude@example', status: draft}
+order: [Tense, Case, Person, Number]
+unmarked: [VerbForm=Fin]
+own: [Person, Number]
+layers: {psor: POSS}
+labels:
+  - {value: Person=1, label: "1", from: leipzig}
+  - {value: Number=Sing, label: SG, from: leipzig}
+  - {value: Tense=Imp, label: PST.IPFV, from: leipzig, note: "one value, two labels"}
+  - {value: Case=Equ, label: EQTV, from: unimorph}
+  - {value: VerbForm=InfAbs, label: INFABS, from: ours}

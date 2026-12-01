@@ -428,8 +428,8 @@ def compile_form(
     analyzer = ctx.analyzers.get(profile.segmentation.content)
     if form.tokens:
         authored: list[dict[str, Any]] = []
-        for t in form.tokens:
-            d: dict[str, Any] = {"surface": t.surface}
+        for n, t in enumerate(form.tokens):
+            d: dict[str, Any] = {"surface": t.surface, "_source": n}
             if t.kind is not None:
                 d["kind"] = t.kind
             if t.lexeme is not None and t.lexemes:
@@ -535,6 +535,10 @@ def compile_form(
 
     _hygiene(ctx, profile, script, text, toks, doc.loc(*at, "text"))
     mark_vowels(ctx, orth, toks, loc, warn)
+    if form.tokens:
+        _morphs(ctx, orth, form.tokens, toks)
+    for t in toks:
+        t.pop("_source", None)
     if form.tokens:
         consistency.observe(ctx.observed, orth, toks, loc, marks=orth in ctx.vocalization)
     tagged = {"lang": _lang_for(profile, course.target), "orthography": orth, "tokens": toks}
@@ -1143,6 +1147,48 @@ def _fold_merged(ctx: Ctx, units: list[Unit]) -> None:
                 folded = _folded(ctx, t)
                 if folded is not None:
                     tokens[k] = folded
+
+
+def _morphs(ctx: Ctx, orth: str, tokens: list[SourceToken], toks: list[dict[str, Any]]) -> None:
+    """Each token of several lexemes as the pieces its lexemes write (ADR 0164: the gloss line's
+    object line): realised and parted as its orthography spells it, by @nabu/core (core-cli
+    `token-morphs`), into its bundle token's `morphs`. A token whose pieces do not part what the
+    course writes (a defective spelling, a piece written only as a mark: the ezafe), a phrase
+    lexeme's word, or a token of a language with no notation, gets none: it is shown whole."""
+    notation = ctx.lang.declared.notation
+    profile = ctx.profiles.get(orth)
+    if notation is None or profile is None or profile.spell is None:
+        return
+    asks: list[tuple[dict[str, Any], dict[str, Any]]] = []
+    for d in toks:
+        if "_source" not in d:
+            continue
+        t = tokens[int(d["_source"])]
+        wrote = ctx.merged.get(id(t)) or [
+            {k: v for k, v in part.items() if k in ("lexeme", "feats", "base")}
+            for part in tk.written(t)
+        ]
+        if len(wrote) < 2:
+            continue
+        base = next((str(w["lexeme"]) for w in wrote if w.get("base")), None)
+        if base is None or _is_phrase(ctx, base):
+            continue
+        ask: dict[str, Any] = {
+            "op": "token-morphs",
+            **lexical_forms.language_args(ctx.lang),
+            "lexemes": wrote,
+            "spellings": False,
+            "profile": orth,
+            "notation": notation.model_dump(mode="json", by_alias=True, exclude_none=True),
+            # What the bundle writes: the surface with the vocalization's marks, where it has them.
+            "surface": d["surface"],
+        }
+        if t.context:
+            ask["context"] = [t.context]
+        asks.append((d, ask))
+    for (d, _), morphs in zip(asks, ctx.cli.batch([a for _, a in asks]), strict=True):
+        if morphs:
+            d["morphs"] = morphs
 
 
 def _merged_into_base(ctx: Ctx, t: SourceToken, parts: list[dict[str, Any]]) -> list[str]:
@@ -2784,6 +2830,17 @@ def _bundle_lexicon(
         # A lexeme that writes nothing (ADR 0159): heard only by contrast, never scheduled alone.
         if is_zero(entry):
             k["zero"] = True
+        # A bound lexeme's gloss label (ADR 0164), as core works it out: the Leipzig line's.
+        if entry.realises or entry.on is not None or entry.clitic or entry.label is not None:
+            label = ctx.cli.result(
+                "gloss-label",
+                lang=lang.code,
+                **({"realises": dict(entry.realises)} if entry.realises else {}),
+                **({"feats": dict(entry.feats)} if entry.feats else {}),
+                **({"label": entry.label} if entry.label is not None else {}),
+            )
+            if label is not None:
+                k["label"] = label
         # A closed-class lexeme (ADR 0162): the grammar words page counts these.
         if lang.is_closed(entry):
             k["closed"] = True

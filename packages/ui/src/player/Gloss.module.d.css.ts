@@ -18,5 +18,11 @@ declare const styles: {
   readonly glossList: string;
   readonly glossNote: string;
   readonly glossWord: string;
+  readonly line: string;
+  readonly lineCell: string;
+  readonly lineGloss: string;
+  readonly lineJoin: string;
+  readonly lineLabel: string;
+  readonly linePiece: string;
 };
 export default styles;

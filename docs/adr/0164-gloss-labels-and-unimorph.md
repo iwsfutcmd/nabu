@@ -82,7 +82,7 @@ UniMorph has nothing for yue, lzh or tok, none of which inflects.
    A bound lexeme that brings no value is labelled by its own features, where the table has them (apc -o his:
    3SG.M.POSS; the question particles' `PartType=Int`: Q). Otherwise it is glossed by its meaning in the support
    language (hbo הַ: the; apc b-: in). A lexeme may state a label of its own where neither its values nor its meaning
-   give one: fa's and chg's ezafe EZ, arb's sa- FUT, the copula COP (chg's words and uz's endings alike: COP.1SG). Free lexemes are glossed by their meaning, as Leipzig glosses
+   give one: fa's and chg's ezafe EZ, arb's sa- FUT, chg's copula COP (COP.1SG). Free lexemes are glossed by their meaning, as Leipzig glosses
    lexical items. Examples from the courses' tokens:
    - es *hablaba*: habl-∅-aba, speak-PST.IPFV-SG. Our tokens leave out the person where the course does (`sg.verb`).
    - apc *byishrabo*: b-yi-shrab-o, IND-IPFV.3-drink-PL.
@@ -134,7 +134,8 @@ UniMorph has nothing for yue, lzh or tok, none of which inflects.
   visual matrix. Its labels never change direction.
 - The owner's answers to the draft's questions (2026-12-01): PST.IPFV for es's imperfect; PFV and IPFV for the Semitic
   conjugations everywhere; PST for grc's aorist; a zero written ∅ with its label; case before number and gender after
-  number (GEN.SG, 3SG.M, SG.F); CONS, LAT, GER, CLF; FUT for arb sa-; COP and its person for the copula in uz and chg;
+  number (GEN.SG, 3SG.M, SG.F); CONS, LAT, GER, CLF; FUT for arb sa-; COP and its person for the copula (chg's: uz's endings are a present verb's person endings
+  too, bor-a-man, so they stay 1SG, found while building);
   `VerbForm=Fin` and `Mood=Ind` left out beside another value. docs/rules/gloss-labels.md is written with them.
 - A UniMorph check of hbo, apc, bar or chg needs data for those languages that UniMorph does not have. Comparing
   against a neighbour's table would test the wrong language.

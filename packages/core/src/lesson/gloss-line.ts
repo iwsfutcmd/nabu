@@ -1,0 +1,79 @@
+/**
+ * The Leipzig line of a tapped word (ADR 0164): the word as the pieces its lexemes write, each glossed below it. A
+ * bound lexeme by its label (the bundle's `label`: PST.IPFV, 3SG.M.POSS), any other by its meaning (its gloss's first
+ * sense); a zero as ∅ with its label. The pieces are the token's `morphs`, which the compiler parted as the
+ * orthography spells the word; where it could not (a defective spelling, an ezafe written only as a mark), the word
+ * stands whole over its glosses joined by "." (a portmanteau, Leipzig's rule 4), its base's first.
+ */
+import type { LexemeId, TaggedText, Token } from "@nabu/schema";
+import { asciiLowercase } from "../text/index.ts";
+import { textOfSurface } from "../text/tagged-text.ts";
+import { lexemesById, type CourseView } from "./course.ts";
+import { lexemesOfToken } from "./paradigms.ts";
+import { baseIdOf, lexemesOf } from "./lexemes.ts";
+import { cardGloss } from "./templates.ts";
+
+/** A lexeme's gloss in the line: its label, or what it means. */
+export type LeipzigPiece = { readonly label: string } | { readonly meaning: TaggedText };
+
+/** One piece of the word, and its gloss: one lexeme's, or the whole word's where it is not parted. */
+export interface LeipzigCell {
+  readonly lexemes: readonly LexemeId[];
+  /** What it writes, in the word's orthography; absent for a zero (shown ∅). */
+  readonly text?: TaggedText;
+  /** It joins the word as a clitic (=); else an affix (-), or it is the first. */
+  readonly clitic?: true;
+  /** Its gloss, the pieces joined by "." (one, but where the word stands whole). */
+  readonly gloss: readonly LeipzigPiece[];
+}
+
+export interface LeipzigLine {
+  readonly cells: readonly LeipzigCell[];
+  /** The word stands whole: the compiler could not part what it writes. */
+  readonly whole?: true;
+}
+
+/**
+ * The Leipzig line of the word at token `at` of `text`, where it is made of several lexemes and each has a label or a
+ * meaning in the course's support language. Undefined for a word of one lexeme.
+ */
+export const leipzigLine = (course: CourseView, text: TaggedText, at: number): LeipzigLine | undefined => {
+  const token: Token | undefined = text.tokens[at];
+  if (token === undefined) return undefined;
+  const byId = lexemesById(course);
+  const piece = (id: LexemeId): LeipzigPiece | undefined => {
+    const entry = byId.get(id);
+    if (entry === undefined) return undefined;
+    if (entry.label !== undefined) return { label: entry.label };
+    const gloss = entry.gloss?.[course.supportKey];
+    return gloss === undefined ? undefined : { meaning: cardGloss(gloss) };
+  };
+  const tag = { lang: text.lang, orthography: text.orthography };
+  if (token.morphs !== undefined) {
+    const cells: LeipzigCell[] = [];
+    for (const m of token.morphs) {
+      const gloss = piece(m.lexeme);
+      if (gloss === undefined) return undefined;
+      cells.push({ lexemes: [m.lexeme], ...(m.text === "" ? {} : { text: textOfSurface(tag, m.text) }), ...(m.clitic === true && { clitic: true as const }), gloss: [gloss] });
+    }
+    return { cells };
+  }
+  const ids = lexemesOfToken(token, (id) => byId.get(id)?.at === "before");
+  if (ids.length < 2 || lexemesOf(token).length === 0) return undefined;
+  const base = baseIdOf(token);
+  const ordered = base === undefined ? ids : [base, ...ids.filter((id) => id !== base)];
+  const gloss: LeipzigPiece[] = [];
+  for (const id of ordered) {
+    const p = piece(id);
+    if (p === undefined) return undefined;
+    gloss.push(p);
+  }
+  return { cells: [{ lexemes: ordered, text: textOfSurface(tag, token.surface), gloss }], whole: true };
+};
+
+/** A label's abbreviations and the signs between them (3SG.F.POSS: 3, SG, ., F, ., POSS), each with its name's message key. */
+export type LabelPart = { readonly abbr: string; readonly key: string } | { readonly sign: string };
+
+/** A gloss label as its abbreviations (a person and number run together are two: 3SG), each named by `gloss.abbr.<it>`. */
+export const labelParts = (label: string): readonly LabelPart[] =>
+  Array.from(label.matchAll(/[0-9]+(?=[A-Z])|[A-Z0-9]+|[./]/gu), (m): LabelPart => (m[0] === "." || m[0] === "/" ? { sign: m[0] } : { abbr: m[0], key: `gloss.abbr.${asciiLowercase(m[0])}` }));

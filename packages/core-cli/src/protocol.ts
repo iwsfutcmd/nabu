@@ -6,12 +6,12 @@
  *
  * Request: { id, op, ...args }. Response: { id, ok: true, result } or { id, ok: false, error }.
  */
-import { caseFold, checkTaggedText, compileProfile, compileSpeller, spell, spelledAs, spellingKey, type Speller, readingProjection, type ReadingProjection, type SpellingProjection, compileAcceptSet, compileGlossary, glossText, glossTokens, glossUnits, gradeReading, gradeVowels, graphemes, grade, lexiconKey, parseExemplarSet, readingSyllables, type CompiledAcceptSet, type CompiledGlossary, type CompiledProfile, type GlossEntry, type LexemeForm, type WordForm } from "@nabu/core";
+import { caseFold, checkTaggedText, glossLabel, segmentSpelling, type Realisation, type RealiseError, type Result, compileProfile, compileSpeller, spell, spelledAs, spellingKey, type Speller, readingProjection, type ReadingProjection, type SpellingProjection, compileAcceptSet, compileGlossary, glossText, glossTokens, glossUnits, gradeReading, gradeVowels, graphemes, grade, lexiconKey, parseExemplarSet, readingSyllables, type CompiledAcceptSet, type CompiledGlossary, type CompiledProfile, type GlossEntry, type LexemeForm, type WordForm } from "@nabu/core";
 import { TONE_SYSTEMS } from "@nabu/core/speech";
 import { directionOf, scriptOf } from "@nabu/i18n";
 import { formKey, homophoneScheme, homophoneTable, otherSpellings, paradigmWords, parseFormKey } from "@nabu/core/lesson";
-import type { BundleLexicon, Notation, OrthographyProfile, TaggedText, Token } from "@nabu/schema";
-import { loadLanguage, loadProfileData, loadProfiles } from "./load.ts";
+import type { BundleLexicon, GlossLabels, Notation, OrthographyProfile, TaggedText, Token } from "@nabu/schema";
+import { loadGlossLabels, loadLanguage, loadProfileData, loadProfiles } from "./load.ts";
 import { REALISE_OPS } from "./realise.ts";
 
 type Id = number | string | null;
@@ -20,6 +20,8 @@ export type Response = { readonly id: Id; readonly ok: true; readonly result: un
 type Args = Readonly<Record<string, unknown>>;
 
 let profiles: ReadonlyMap<string, CompiledProfile> | undefined;
+let labels: GlossLabels | undefined;
+const glossLabels = (): GlossLabels => (labels ??= loadGlossLabels());
 const profile = (args: Args): CompiledProfile => {
   profiles ??= loadProfiles();
   const p = profiles.get(String(args["profile"]));
@@ -148,6 +150,32 @@ const text = (args: Args, key = "text"): string => {
 
 const OPS: Readonly<Record<string, (args: Args) => unknown>> = {
   ping: () => "pong",
+  /**
+   * A bound lexeme's gloss label (ADR 0164; core `glossLabel`): from its values (`realises`) or its own features
+   * (`feats`) and its own `label`, by lexicons/gloss-labels.yaml and the language's `glossLabels` (`lang`). Null where
+   * it is glossed by its meaning; an error names a value no row labels.
+   */
+  "gloss-label": (a) => {
+    const lang = text(a, "lang");
+    const overrides = loadLanguage(lang)?.glossLabels ?? {};
+    const made = glossLabel(glossLabels(), { realises: a["realises"] as Readonly<Record<string, string>> | undefined, feats: a["feats"] as Readonly<Record<string, string>> | undefined, label: optionalText(a, "label") }, overrides);
+    if (!made.ok) throw new Error(`no gloss label for ${made.error.value} (lexicons/gloss-labels.yaml, or ${lang}'s glossLabels)`);
+    return made.value ?? null;
+  },
+  /**
+   * A token of several lexemes as the pieces its lexemes write in `surface` (ADR 0164: the gloss line): realised as
+   * `realise-token` realises it, its form parted as the orthography (`profile`, `notation`, `layer`) spells it
+   * (core `segmentSpelling`). Each lexeme left to right with its letters, "" for one that writes none; null where
+   * the pieces do not part what is written.
+   */
+  "token-morphs": (a) => {
+    const realised = (REALISE_OPS["realise-token"] as (args: Args) => unknown)(a) as Result<Realisation, RealiseError>;
+    if (!realised.ok || realised.value.morphs === undefined) return null;
+    const texts = segmentSpelling(spellerFor(a).speller, realised.value.form, text(a, "surface"));
+    if (texts === undefined) return null;
+    let at = 0;
+    return realised.value.morphs.map((m) => ({ lexeme: m.lexeme, text: m.written ? (texts[at++] as string) : "", ...(m.clitic === true && { clitic: true }) }));
+  },
   graphemes: (a) => graphemes(text(a), typeof a["locale"] === "string" ? a["locale"] : undefined),
   normalize: (a) => profile(a).normalize(text(a)),
   units: (a) => {

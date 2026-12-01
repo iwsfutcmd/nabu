@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nabu.invalid/schemas/v0/gloss-labels.schema.json",
+  "title": "GlossLabels",
+  "description": "The gloss labels every language's Leipzig line takes (lexicons/gloss-labels.yaml; ADR 0164): for each UD value a bound lexeme brings or carries, the abbreviation the line shows, Leipzig's where it has one meaning that value, else UniMorph's, else the UD value in capitals. A language overrides a row in its language.yaml (`glossLabels`); a lexeme may state a label of its own (`label`). Core works a lexeme's label out (`glossLabel`); the compiler writes it into the bundle. Every row is content: drafted and REVIEW until signed off.",
+  "type": "object",
+  "required": ["license", "provenance", "order", "unmarked", "own", "layers", "labels"],
+  "additionalProperties": false,
+  "properties": {
+    "license": { "$ref": "common.schema.json#/$defs/Spdx" },
+    "provenance": { "$ref": "common.schema.json#/$defs/Provenance" },
+    "order": {
+      "description": "The features in the order a label writes their values (Polarity, Voice, Tense, Aspect, Mood, …): Person and Number next to each other run together (3SG).",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" }
+    },
+    "unmarked": {
+      "description": "Values left out of a label beside another value (VerbForm=Fin, Mood=Ind: es pres is PRS); alone, they are the label (apc b-: IND).",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/Value" }
+    },
+    "own": {
+      "description": "The features a bound lexeme that brings no value is labelled by, where it has them of itself (a suffixed pronoun's Person, Number, Gender, Case, Poss; a question particle's PartType).",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" }
+    },
+    "layers": {
+      "description": "A layered feature's label after its values (Person[psor]=1 Number[psor]=Sing: 1SG.POSS): the layer's name to the label.",
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z0-9]+$" },
+      "additionalProperties": { "$ref": "#/$defs/Label" }
+    },
+    "labels": {
+      "description": "One row per UD value.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["value", "label", "from"],
+        "additionalProperties": false,
+        "properties": {
+          "value": { "$ref": "#/$defs/Value" },
+          "label": { "$ref": "#/$defs/Label" },
+          "from": {
+            "description": "Where the label comes from: Leipzig's standard abbreviations, UniMorph's, the UD value in capitals; `ours` for a value that is not UD's (a departure the lexicon states).",
+            "enum": ["leipzig", "unimorph", "ud", "ours"]
+          },
+          "note": { "description": "Why, where the row departs from the order of sources or chose between them.", "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Value": { "description": "A UD feature and value: Case=Dat.", "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*=[A-Z0-9][A-Za-z0-9]*$" },
+    "Label": { "description": "A gloss label: capitals and digits, the full stop of a portmanteau (PST.IPFV) and the slash of a syncretism (NOM/ACC).", "type": "string", "pattern": "^[A-Z0-9]+([./][A-Z0-9]+)*$" }
+  }
+}
