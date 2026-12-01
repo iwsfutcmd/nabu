@@ -9,7 +9,7 @@ import { describe, expect, it } from "vitest";
 import { creditOf } from "../src/learner/credit.ts";
 import { exerciseRefOf, learnerEventOf } from "../src/learner/events.ts";
 import { allSentences, createGrader, gradeExercise, lexemesById, profileOf, seededRng, spellingsIn, type CourseView, type Outcome, type TranslateType } from "../src/lesson/index.ts";
-import { baseOf, featureId } from "../src/lesson/lexemes.ts";
+import { baseOf } from "../src/lesson/lexemes.ts";
 import { makeTranslateType } from "../src/lesson/templates.ts";
 import { compileAcceptSet, grade, lexiconKey, MISS_LABELS, type GradeOptions } from "../src/match/grade.ts";
 import { compileProfile, type CompiledProfile } from "../src/profile/compile.ts";
@@ -112,15 +112,16 @@ describe("credit follows the labels (ADR 0146, 0148)", () => {
     for (const part of ex.parts.filter((p) => p.startsWith("feature:"))) expect(status(part), part).toBe("right");
   });
 
-  it("grammatical without lexical: the lexeme right, the form's values wrong", () => {
+  it("grammatical without lexical: the lexeme right, the lexeme merged into it in another's place wrong", () => {
+    // es merges lexemes (ADR 0158): está is estar + pres + 3sg, están estar + pres + 3pl.
     const o = answer(ex, "Mi casa están en Hialeah");
     expect(o.labels).toEqual(["grammatical", "phonemic"]);
     const status = statusOf(o);
     expect(status(estar)).toBe("right");
-    const chosen = Object.entries(baseOf(tokenOf("está"))?.feats ?? {}).flatMap(([name, said]) => said.split(",").map((value) => featureId(name, value)));
-    const asked = chosen.filter((v) => ex.parts.includes(v));
-    expect(asked.length).toBeGreaterThan(0);
-    for (const v of asked) expect(status(v), v).toBe("wrong");
+    expect(baseOf(tokenOf("está"))?.merged).toEqual(["lexeme:pres", "lexeme:3sg"]);
+    expect(ex.parts).toContain("lexeme:3sg");
+    expect(status("lexeme:3sg")).toBe("wrong");
+    expect(status("lexeme:pres")).toBe("right");
     expect(status(casa)).toBe("right");
   });
 

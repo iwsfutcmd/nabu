@@ -250,23 +250,24 @@ describe("a log from before the switch (six sessions of es)", () => {
     expect(words.map((w) => [w.lexeme, w.known, w.due, w.reviews])).toEqual(before.words.map((w) => [aliases.aliases[w.kc]?.part, w.known, w.due, w.reviews]));
   });
 
-  it("keeps a lexeme's cards as they were, and a form's as its feature values'", () => {
+  it("keeps a lexeme's cards as they were, and a form's as the lexemes that bring its values", () => {
     const cards = new Set(Object.keys(state.cards));
     for (const key of before.cards) {
       const [kc = "", facet = "", ...rest] = key.split("|");
       const part = aliases.aliases[kc]?.part;
       if (part !== undefined) expect(cards.has([part, facet, ...rest].join("|")), key).toBe(true);
     }
-    // The present tense was three KCs (I, you, he or she) with a card each; it is one value now,
-    // read off a form where it was recognized, chosen where it was produced or said.
+    // The present tense was three KCs (I, you, he or she) with a card each; es merges lexemes (ADR 0159), and it is one
+    // lexeme now, the present's zero (pres: the persons were never taught as values, so no person's ending takes a card),
+    // its cards as they were.
     expect(before.cards.filter((key) => key.startsWith("form:pres-"))).toEqual(["form:pres-1s|produce", "form:pres-1s|recognize", "form:pres-1s|speak", "form:pres-2s|recognize", "form:pres-3s|recognize", "form:pres-3s|speak"]);
-    expect([...cards].filter((key) => key.startsWith("feature:Tense=Pres")).sort()).toEqual(["feature:Tense=Pres|choose", "feature:Tense=Pres|read-off"]);
+    expect([...cards].filter((key) => key.startsWith("lexeme:pres|")).sort()).toEqual(["lexeme:pres|produce", "lexeme:pres|recognize", "lexeme:pres|speak"]);
     // The feminine was said once of a noun alone (form:fem|speak on señora, in "Encantado,
-    // señora"), whose gender is its lexeme's now: no word of that sentence chooses it, so that
+    // señora"), whose gender is its lexeme's now: no word of that sentence writes fem, so that
     // credit has no part.
     expect(before.cards.filter((key) => key.startsWith("form:fem"))).toEqual(["form:fem|recognize", "form:fem|speak"]);
-    expect([...cards].filter((key) => key.startsWith("feature:")).sort()).toEqual(["feature:Gender=Fem|read-off", "feature:Tense=Pres|choose", "feature:Tense=Pres|read-off"]);
-    expect([...cards].some((key) => key.startsWith("form:") || key.startsWith("sense:"))).toBe(false);
+    expect([...cards].filter((key) => key.startsWith("lexeme:fem|"))).toEqual(["lexeme:fem|recognize"]);
+    expect([...cards].some((key) => key.startsWith("form:") || key.startsWith("sense:") || key.startsWith("feature:"))).toBe(false);
   });
 
   it("has nothing due that no session can practise", () => {

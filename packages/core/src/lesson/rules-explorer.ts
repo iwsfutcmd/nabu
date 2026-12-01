@@ -233,8 +233,9 @@ export const rulesExplorer = (course: CourseView, source: LexiconSource): RulesE
     // preposition in 3al).
     const sides = written.get(row.id.id);
     const at = stated2 ?? (sides === undefined ? undefined : sides.before >= sides.after ? "before" : "after");
-    // In a language that merges lexemes the citation is a merge (ADR 0158 §5a): its cell, whose lexemes open it.
-    const merge = merging && isObject(stated) ? (Object.fromEntries(Object.entries(stated).filter(([, v]) => typeof v === "string")) as UdFeatures) : undefined;
+    // In a language that merges lexemes the citation is a merge (ADR 0158 §5a): its cell, whose lexemes open it, less
+    // the lexeme's own values (casa's gender is its own: it opens as casa + sg, never in the category's masculine).
+    const merge = merging && isObject(stated) ? (Object.fromEntries(Object.entries(stated).filter(([k, v]) => typeof v === "string" && !own.has(k))) as UdFeatures) : undefined;
     return { row, pos, features, citation, ...(at !== undefined && { at }), ...(merge !== undefined && Object.keys(merge).length > 0 && { citationCell: merge }) };
   });
 
@@ -316,8 +317,11 @@ const writtenOf = (request: ExploreRequest): readonly WrittenLexeme[] => {
   return [...request.before.map(beside), base, ...request.after.map(beside)];
 };
 
-/** A request realised and spelled, as the compiler's token check does it (`strict` as the bundle's paradigms are). */
-export const explore = (explorer: RulesExplorer, request: ExploreRequest, strict = false): Explored => {
+/**
+ * A request realised and spelled, as the compiler's token check does it (`strict` as the bundle's paradigms are); `word`, of a
+ * phrase lexeme's words, the one to realise (as the check realises a token that writes one word of the phrase).
+ */
+export const explore = (explorer: RulesExplorer, request: ExploreRequest, strict = false, word?: number): Explored => {
   const lang = explorer.compiled;
   if (lang === undefined) return { ok: false, error: { kind: "not-ready", details: [] } };
   const result = realiseToken(lang, writtenOf(expandMerged(explorer, request)), {
@@ -326,6 +330,7 @@ export const explore = (explorer: RulesExplorer, request: ExploreRequest, strict
     spellings: request.spellings,
     ...(request.next === undefined ? {} : { next: request.next }),
     ...(strict ? { strict: true } : {}),
+    ...(word === undefined ? {} : { word }),
   });
   if (!result.ok) return { ok: false, error: { kind: result.error.kind, details: detailsOf(result.error) } };
   const { form, status, steps, listed, alternatives, feats, missing } = result.value;
@@ -401,7 +406,8 @@ export const waysOf = (explorer: RulesExplorer, base: string): readonly Explorer
   }
   const cached = byBase.get(base);
   if (cached !== undefined) return cached;
-  const found = new Map<string, { orthography: string; text: TaggedText; request: ExploreRequest; items: string[] }>();
+  type Found = { orthography: string; text: TaggedText; request: ExploreRequest; items: string[] };
+  const found = new Map<string, Found>();
   const visit = (item: string, orthography: string, text: TaggedText): void => {
     for (const { token, next } of tokensOf(text)) {
       const asked = requestOfToken(token, next);
@@ -426,25 +432,39 @@ export const waysOf = (explorer: RulesExplorer, base: string): readonly Explorer
       });
     }
   }
+  /** One way realised whole, or as one word of a phrase lexeme (`word`), with its verdict. */
+  const judged = (w: Found, word?: number): ExplorerWay => {
+    const result = explore(explorer, w.request, false, word);
+    if (!result.ok) return { ...w, verdict: "error" };
+    const spelled = result.spellings.find((s) => s.orthography === w.orthography && s.layer === undefined);
+    const profile = explorer.course.profiles.get(w.orthography);
+    const speller = explorer.spellers.get(w.orthography);
+    if (spelled?.spelling === undefined || profile === undefined || speller === undefined) return { ...w, verdict: "unspelled" };
+    const surface = w.text.tokens[0]?.surface ?? "";
+    const key = spellingKey(profile);
+    const form = result.form.tokens[0]?.surface ?? "";
+    // A phrase lexeme written over several tokens (buenos días): each token is one word of it, as the compiler checks it.
+    const part = form.includes(" ") && !surface.includes(" ");
+    const as = spelledAs(spell(speller, form), surface, key, part);
+    if (as !== undefined) return { ...w, verdict: as, spelled: spelled.spelling };
+    // A free variant's spelling, as the compiler's check accepts it.
+    const variant = result.variants.some((v) => spelledAs(spell(speller, v.form.tokens[0]?.surface ?? ""), surface, key, part) !== undefined);
+    return { ...w, verdict: variant ? "variant" : "differs", spelled: spelled.spelling };
+  };
   const out = [...found.values()]
     .filter((w) => w.orthography !== explorer.course.support)
     .map((w): ExplorerWay => {
-      const result = explore(explorer, w.request);
-      if (!result.ok) return { ...w, verdict: "error" };
-      const spelled = result.spellings.find((s) => s.orthography === w.orthography && s.layer === undefined);
-      const profile = explorer.course.profiles.get(w.orthography);
-      const speller = explorer.spellers.get(w.orthography);
-      if (spelled?.spelling === undefined || profile === undefined || speller === undefined) return { ...w, verdict: "unspelled" };
-      const surface = w.text.tokens[0]?.surface ?? "";
-      const key = spellingKey(profile);
-      const form = result.form.tokens[0]?.surface ?? "";
-      // A phrase lexeme written over several tokens (buenos días): each token is one word of it, as the compiler checks it.
-      const part = form.includes(" ") && !surface.includes(" ");
-      const as = spelledAs(spell(speller, form), surface, key, part);
-      if (as !== undefined) return { ...w, verdict: as, spelled: spelled.spelling };
-      // A free variant's spelling, as the compiler's check accepts it.
-      const variant = result.variants.some((v) => spelledAs(spell(speller, v.form.tokens[0]?.surface ?? ""), surface, key, part) !== undefined);
-      return { ...w, verdict: variant ? "variant" : "differs", spelled: spelled.spelling };
+      const whole = judged(w);
+      if (whole.verdict !== "differs" && whole.verdict !== "error") return whole;
+      // A phrase lexeme's token with lexemes merged into it (tener que + pres + 3sg: tiene) is realised a word at a time,
+      // as the compiler's check realises it: the word that spells as the token is written.
+      const form = explorer.compiled?.lexemes.get(w.request.base)?.form;
+      const words = typeof form === "string" ? form.split(" ").length : 1;
+      for (let k = 0; k < words && words > 1; k++) {
+        const one = judged(w, k);
+        if (one.verdict !== "differs" && one.verdict !== "error") return one;
+      }
+      return whole;
     });
   byBase.set(base, out);
   return out;
