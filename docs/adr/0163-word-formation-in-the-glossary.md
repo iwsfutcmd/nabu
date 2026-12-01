@@ -1,6 +1,6 @@
 # 0163. What a word is made of, in the glossary
 
-- Status: Proposed
+- Status: Accepted (2026-12-01, the owner).
 - Date: 2026-11-30
 - Amends [0145](0145-lexical-model.md) (a derivative's parts are its base and its pattern) for compounds and prefixes;
   builds on [0152](0152-a-word-and-its-parts.md) (a word's parts listed as a sum) and [0157](0157-tapped-words-in-a-dialog-with-their-forms.md) (the gloss

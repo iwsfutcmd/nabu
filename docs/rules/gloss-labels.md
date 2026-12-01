@@ -106,8 +106,8 @@ built), with its reason:
 ## Bound lexemes that bring no value
 
 71 bound lexemes bring no value. 41 are labelled by their own features,
-6 by a label of their own and their features, 4 by a label of their own
-and 20 by their meaning.
+6 by a label of their own and their features, 5 by a label of their own
+and 19 by their meaning.
 
 | Language | Lexeme | Label | How |
 |---|---|---|---|
@@ -144,7 +144,7 @@ and 20 by their meaning.
 | arb | `fa` | so | by meaning |
 | arb | `ka` | like | by meaning |
 | arb | `li` | for | by meaning |
-| arb | `sa` | will | by meaning |
+| arb | `sa` | FUT | by a label of their own |
 | arb | `wa` | and | by meaning |
 | chg | `cop.1p` | COP.1PL | by a label of their own and their features |
 | chg | `cop.1s` | COP.1SG | by a label of their own and their features |
@@ -194,19 +194,17 @@ and 20 by their meaning.
 - **grc** (32): `1pl` 1PL; `1sg` 1SG; `2pl` 2PL; `2sg` 2SG; `3pl` 3PL; `3sg` 3SG; `acc.pl` ACC.PL; `acc.sg` ACC.SG; `aor` PST; `aor.sub` PST.SBJV; `cmp` CMPR; `dat.pl` DAT.PL; `dat.sg` DAT.SG; `dir.pl` NOM/ACC.PL; `dir.sg` NOM/ACC/VOC.SG; `fem` F; `fut` FUT; `gen.pl` GEN.PL; `gen.sg` GEN.SG; `imp.2pl` IMP.2PL; `imp.2sg` IMP.2SG; `impf` PST.IPFV; `inf` INF; `masc` M; `mid` MID; `neut` N; `nom.pl` NOM/VOC.PL; `nom.sg` NOM.SG; `perf` PRF; `pres` PRS; `ptcp` PTCP; `voc.sg` VOC.SG.
 - **hbo** (38): `coh` IPFV.OPT; `cons` CONS; `dir` LAT; `du` DU; `fp` PL.F; `fp.verb` PL.F; `fs` SG.F; `fs.verb` SG.F; `impf-1cp` 1PL; `impf-1cs` 1SG; `impf-2` 2; `impf-3` 3; `impf-3fs` 3SG.F; `impv` IMP.2; `inf` INF; `infabs` INFABS; `jus` IPFV.JUS; `mp` PL.M; `mp.verb` PL.M; `ms` SG.M; `ms.verb` SG.M; `pass` PASS; `perf-1cp` 1PL; `perf-1cs` 1SG; `perf-2fp` 2PL.F; `perf-2fs` 2SG.F; `perf-2mp` 2PL.M; `perf-2ms` 2SG.M; `perf-3cp` 3PL; `perf-3fs` 3SG.F; `perf-3ms` 3SG.M; `pl` PL; `ptc` PTCP; `qatal` PFV; `sg` SG; `wayyiqtol` PST.PFV; `weqatal` FUT.IPFV; `yiqtol` IPFV.
 - **sk** (38): `1pl` 1PL; `1sg` 1SG; `2pl` 2PL; `2sg` 2SG; `3pl` 3PL; `3sg` 3SG; `acc.pl` ACC.PL; `acc.sg` ACC.SG; `anim` ANIM; `cmp` CMPR; `cnd` COND; `dat.pl` DAT.PL; `dat.sg` DAT.SG; `fem` F; `fut` FUT; `gen.pl` GEN.PL; `gen.sg` GEN.SG; `imp.1pl` IMP.1PL; `imp.2pl` IMP.2PL; `imp.2sg` IMP.2SG; `inan` INAN; `inf` INF; `ins.pl` INS.PL; `ins.sg` INS.SG; `loc.pl` LOC.PL; `loc.sg` LOC.SG; `masc` M; `neg` NEG; `neut` N; `nom.pl` NOM.PL; `nom.sg` NOM.SG; `pass` PASS.PTCP; `pres` PRS; `pst.f` PST.PTCP.SG.F; `pst.m` PST.PTCP.SG.M; `pst.n` PST.PTCP.SG.N; `pst.pl` PST.PTCP.PL; `sup` SPRL.
-- **uz** (40): `abl` ABL; `acc` ACC; `comp` CMPR; `cond` COND; `cop-1pl` 1PL; `cop-1sg` 1SG; `cop-2` 2.FORM; `cop-2sg` 2SG; `cvb-a` IPFV.CVB; `cvb-b` CVB; `dat` DAT; `gen` GEN; `imp` IMP.2.FORM; `imp.sg` IMP.2SG; `inf` INF; `loc` LOC; `neg` NEG; `nom` NOM; `opt-1pl` OPT.1PL; `opt-3` OPT.3; `p3` 3; `p3pl` PL; `past` PST; `past-1pl` 1PL; `past-1sg` 1SG; `past-2` 2.FORM; `past-2sg` 2SG; `pcp` PST.PTCP; `pl` PL; `poss-1pl` 1PL.POSS; `poss-1sg` 1SG.POSS; `poss-2` 2.FORM.POSS; `poss-2sg` 2SG.POSS; `poss-3` 3.POSS; `pres` PRS; `pres-3sg` 3; `prog` PROG; `term` TERM; `vn` NMLZ; `want` DES.
+- **uz** (40): `abl` ABL; `acc` ACC; `comp` CMPR; `cond` COND; `cop-1pl` COP.1PL; `cop-1sg` COP.1SG; `cop-2` COP.2.FORM; `cop-2sg` COP.2SG; `cvb-a` IPFV.CVB; `cvb-b` CVB; `dat` DAT; `gen` GEN; `imp` IMP.2.FORM; `imp.sg` IMP.2SG; `inf` INF; `loc` LOC; `neg` NEG; `nom` NOM; `opt-1pl` OPT.1PL; `opt-3` OPT.3; `p3` 3; `p3pl` PL; `past` PST; `past-1pl` 1PL; `past-1sg` 1SG; `past-2` 2.FORM; `past-2sg` 2SG; `pcp` PST.PTCP; `pl` PL; `poss-1pl` 1PL.POSS; `poss-1sg` 1SG.POSS; `poss-2` 2.FORM.POSS; `poss-2sg` 2SG.POSS; `poss-3` 3.POSS; `pres` PRS; `pres-3sg` 3; `prog` PROG; `term` TERM; `vn` NMLZ; `want` DES.
 - **yue** (1): `pl` PL.
 
 lzh and tok have no bound lexeme; yue has one (哋, PL).
 
-## Questions for the owner
+## The owner's answers (2026-12-01)
 
-- es's imperfect: PST.IPFV or IPFV?
-- The Semitic conjugations as PFV and IPFV (apc, arb, hbo), or by name (QATAL, YIQTOL)?
-- grc's aorist as PST (what is stored) or AOR?
-- Is a zero written as ∅ with its label, as the gloss dialog shows it, or folded into the audible morph beside it?
-- The order inside a label: case before number (GEN.SG), gender after number (3SG.M)?
-- The construct state as CONS or CS; hbo's directional -â as LAT or DIR; es's gerundio as GER or CVB?
-- uz -ta as CLF; arb sa- by meaning (will) or FUT?
-- The copula: uz's endings (`cop-1sg` …) bring their person and read 1SG, chg's (`cop.1s` …) are words of their own
-  and read COP.1SG. One way for both?
+- es's imperfect: PST.IPFV. The Semitic conjugations: PFV and IPFV everywhere. grc's aorist: PST.
+- A zero is written ∅ with its label. Order: case before number, gender after number (GEN.SG, 3SG.M, SG.F).
+- The construct state CONS; hbo's directional -â LAT; es's gerundio GER; uz -ta CLF; arb sa- FUT.
+- The copula: COP and its person in both uz and chg (COP.1SG). `VerbForm=Fin` and `Mood=Ind` are left out beside
+  another value.
+- In a right-to-left course the line follows the script, right to left: the primary orthography dictates the order,
+  never the annotations (the owner's general policy).

@@ -81,7 +81,7 @@ UniMorph has nothing for yue, lzh or tok, none of which inflects.
    A bound lexeme that brings no value is labelled by its own features, where the table has them (apc -o his:
    3SG.M.POSS; the question particles' `PartType=Int`: Q). Otherwise it is glossed by its meaning in the support
    language (hbo הַ: the; apc b-: in). A lexeme may state a label of its own where neither its values nor its meaning
-   give one: fa's and chg's ezafe EZ, chg's copula COP. Free lexemes are glossed by their meaning, as Leipzig glosses
+   give one: fa's and chg's ezafe EZ, arb's sa- FUT, the copula COP (chg's words and uz's endings alike: COP.1SG). Free lexemes are glossed by their meaning, as Leipzig glosses
    lexical items. Examples from the courses' tokens:
    - es *hablaba*: habl-∅-aba, speak-PST.IPFV-SG. Our tokens leave out the person where the course does (`sg.verb`).
    - apc *byishrabo*: b-yi-shrab-o, IND-IPFV.3-drink-PL.
@@ -124,20 +124,16 @@ UniMorph has nothing for yue, lzh or tok, none of which inflects.
 
   71 bound lexemes bring no value:
   - 41 are labelled by their own features;
-  - 10 by a label of their own (6 of them with their features too);
-  - 20 by their meaning.
+  - 11 by a label of their own (6 of them with their features too);
+  - 19 by their meaning.
 
   The draft lists every bound lexeme's label.
-- How the line is laid out in right-to-left and vertical text is decided when it is built, in the visual matrix. Its
-  labels never change direction. Whether an RTL orthography's line follows the course's Latin reading (fa's
-  transcription, hbo's Tiberian, chg's Schluessel, apc's Arabizi) is an open question.
-- Questions for the owner, each a row or a rule of the draft (which lists a few more):
-  - es's imperfect: PST.IPFV or IPFV?
-  - The Semitic conjugations as PFV and IPFV, or by name (QATAL, YIQTOL)?
-  - grc's aorist as PST (what is stored) or AOR?
-  - Is a zero written as ∅ with its label (as the gloss dialog shows it) or folded into the audible morph beside it
-    (habl-aba speak-PST.IPFV.SG)?
-  - The order inside a label: case before number (GEN.SG) and gender after number (3SG.M)?
-  - CONS or CS for the construct state, LAT or DIR for hbo's directional -â?
+- In a right-to-left course the line follows the script, right to left: the primary orthography dictates the order,
+  never the annotations (the owner, 2026-12-01). How it is set in vertical text is decided when it is built, in the
+  visual matrix. Its labels never change direction.
+- The owner's answers to the draft's questions (2026-12-01): PST.IPFV for es's imperfect; PFV and IPFV for the Semitic
+  conjugations everywhere; PST for grc's aorist; a zero written ∅ with its label; case before number and gender after
+  number (GEN.SG, 3SG.M, SG.F); CONS, LAT, GER, CLF; FUT for arb sa-; COP and its person for the copula in uz and chg;
+  `VerbForm=Fin` and `Mood=Ind` left out beside another value. docs/rules/gloss-labels.md is written with them.
 - A UniMorph check of hbo, apc, bar or chg needs data for those languages that UniMorph does not have. Comparing
   against a neighbour's table would test the wrong language.

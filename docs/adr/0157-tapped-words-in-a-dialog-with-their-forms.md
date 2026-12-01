@@ -1,6 +1,6 @@
 # 0157. A tapped word opens in a dialog, with its forms
 
-- Status: Proposed
+- Status: Accepted (2026-12-01, the owner). The owner: accepted, "although it's very busy and we should figure out a better way to display this data".
 - Date: 2026-11-24
 - Supersedes: [0043](0043-stories.md)'s "the meaning shows in a live panel under the transcript, not a floating
   popover" (and its 2026-11-12 amendment's shared panel in lessons)

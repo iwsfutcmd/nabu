@@ -1,6 +1,6 @@
 # 0155. Slovak: standard Slovak from A1 to B1, from the library's three Slovak books
 
-- Status: Proposed
+- Status: Accepted (2026-12-01, the owner).
 - Date: 2026-11-23
 - The owner's answers to the build plan's questions (2026-11-23) are folded in: the learner as
   proposed; a cast of the course's own in everyday scenes, as the other courses have; public-domain

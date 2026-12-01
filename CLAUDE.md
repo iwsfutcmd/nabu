@@ -832,7 +832,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   and keeps its form apart (no carrier merged into the host). The transcription hyphenates it and stresses the word
   before it. A word whose own stress is not final carries U+0301 on that vowel in its form (bále); a ی or و the
   transcription would misread has a sign of no vowel before it in the form (دَرْیا). All REVIEW.
-- What a word is made of (ADR 0163, Proposed): a derivative's `base` and `pattern`, a compound's `base` list (دانشجو:
+- What a word is made of (ADR 0163): a derivative's `base` and `pattern`, a compound's `base` list (دانشجو:
   دانش + جستن), a prefix pattern's `head.at: before`; the bundle's `madeOf` (compiler `made_of`, one level), core
   `madeOf`, listed in the gloss dialog as a sum (`PartsList`). Synchronic formations only (never تابستان); all REVIEW.
 
@@ -1263,7 +1263,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   course appears there by itself.
 - ADRs 0013–0143 are Accepted (2026-11-18, the owner), and 0145–0151 (2026-11-20: the lexical model; the older ADRs
   they amend say so in their headers), and 0144, 0152 and 0153 (2026-11-22: the owner's answers to that day's open
-  questions; 0144 is not built). 0160 was accepted on 2026-11-29. 0154 is Proposed. A new ADR is Proposed until the owner accepts it.
+  questions; 0144 is not built). 0160 was accepted on 2026-11-29; 0154–0157 and 0163 on 2026-12-01 (0157 with a note: the dialog is too busy, a
+  better way to show its data is wanted). 0164 is Proposed. A new ADR is Proposed until the owner accepts it.
   docs/gameplan-errata.md lists where the gameplan was wrong.
 - The lexical model follows docs/migration-design.md, which the owner approved on 2026-11-20 with three changes: the
   lexicon is flat (lexicons/<lang>/lexemes.yaml; units point at it, it is never arranged by unit), old events may be

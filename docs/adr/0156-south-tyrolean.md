@@ -1,6 +1,6 @@
 # 0156. South Tyrolean: the dialect, spelled as Moser spells it, voiced by cloning VinKo's speakers
 
-- Status: Proposed
+- Status: Accepted (2026-12-01, the owner).
 - Date: 2026-11-23
 - The owner asked for a course on South Tyrol German and put two books in the library. On the questions
   this record first asked, the owner answered: "for å, do whatever the TTS handles better; otherwise,

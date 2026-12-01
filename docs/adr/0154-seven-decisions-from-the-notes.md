@@ -1,6 +1,6 @@
 # 0154. Seven decisions the model notes record
 
-- Status: Proposed
+- Status: Accepted (2026-12-01, the owner).
 - Date: 2026-11-22
 - Builds on: [ADR 0145](0145-lexical-model.md) (the lexical model), [ADR 0146](0146-what-is-learned.md),
   [ADR 0148](0148-projections-and-misses.md)
