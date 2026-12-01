@@ -550,15 +550,17 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 ## Cuban Spanish notes (see docs/adr/0076–0077)
 - courses/es: thirty units A1–B2 for heritage speakers; courses/es/README.md is the brief, syllabus and conventions.
   Cuban forms are canonical (guagua, ¿Qué tú quieres?); pan-Hispanic ones are accepted, never the reverse.
-- Verb tenses are feature values in the token's `feats` (tengo: `{Mood: Ind, Number: Sing, Person: '1', Tense: Pres,
-  VerbForm: Fin}`), never a lexeme of their own; `iPlusOne: 2`. The node that first teaches a tense introduces its value
-  (`feature:Tense=Past`), and lexicons/es/language.yaml's `labels` name the forms ("past tense (preterite): I (yo)").
+- A verb's tense or mood and its person are lexemes merged with it (Merging lexemes notes: tengo is `{lexeme: tener,
+  base: true}, {lexeme: pres}, {lexeme: 1sg}`), never `feats` on the verb; `iPlusOne: 2`. The node that first teaches a
+  tense introduces its lexeme (`lexeme:pret`), and lexicons/es/language.yaml's `labels` name the forms ("past tense
+  (preterite): I (yo)").
 - A noun's gender is its lexeme's (ADR 0132 amendment): stored in lexicons/es/lexemes.yaml (`feats: {Gender: Fem}`)
   only where language.yaml's `defaults` do not give it (mano, Cuba, Marisol; casa and agua are feminine by their -a), or
-  chosen on its tokens where its entry says `chooses: [Gender]` (tío, tía). A noun's token chooses its number (casa
-  `{Number: Sing}`); every agreeing adjective, determiner and pronoun chooses gender and number by its agreement in the
-  line (mi casa: mi `{Gender: Fem, Number: Sing}`), never by its ending alone; a new sentence's tokens need them.
-  Pronouns choose theirs (ella `{Gender: Fem, Number: Sing}`; ustedes, nos, les `{Number: Plur}`).
+  brought on its tokens by `masc` or `fem` where its entry says `chooses: [Gender]` (tío, tía). A noun's token lists its
+  number's lexeme (casa + `sg`); every agreeing adjective, determiner and numeral lists a gender and a number by its
+  agreement in the line (mi casa: mi + `fem` + `sg`), never by its ending alone; a new sentence's tokens need them.
+  Pronouns choose theirs (ella's gender and number and ustedes', nos', ellos' number are their own); lo and le standing
+  alone list theirs (la: lo + `fem` + `sg`; les: le + `pl`), beside a verb they choose them (buscarlos).
 - es-Latn/standard: a missing accent is CORRECT_MARKS; one that spells another word of the course is WRONG_WORD
   (`marks.distinguishes`, the grader's lexicon). ñ is a letter, not a mark.
 - A finished placement seeds what the placed nodes introduce (ADR 0111): `seeded` on the event (`placedParts`), a card
@@ -935,8 +937,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   (schemas/language.schema.json; a category is a UD tag). Letters are a unit's `graphemes`; a sentence names the rules
   it is an example of in `uses`. A token names the `lexeme` it writes and the `feats` chosen there, or its `lexemes`
   (each with `surface`, `base`, `feats`), with `n`, `head`, `rel` where agreement or government matters.
-- A lexeme, a rule or a letter is known by the facets' skills; a feature value, in a language that does not merge (es),
-  by `read-off` (credited by a recognize or listen card) and `choose` (a produce or speak card). In one that merges no
+- A lexeme, a rule or a letter is known by the facets' skills; a feature value, in a language that does not merge (none
+  of the courses since es merged, 2026-12-01), by `read-off` (credited by a recognize or listen card) and `choose` (a produce or speak card). In one that merges no
   value is a part (ADR 0159, Merging lexemes notes). A read-script or write-script card gives a feature value no
   credit. A card key is "part|skill", a script skill's with its orthography (Phase 4 notes).
 - A node's `introduces` holds lexemes, feature values (never in a language that merges: `curriculum.feature-value`),
@@ -1064,7 +1066,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   merges: a token is incomplete while a requirement is unmet (`Realisation.missing`), a lexeme merged where its `on`
   fails is `attach`, a feature brought twice `twice`; a form stored for the merged word covers the lexemes whose
   values it has (a broken plural). Feature values are abstract: learners learn lexemes. The citation form is a
-  mnemonic, a named merge. Stage 1 (the engine, conformance/realise-merge.json) is built; apc, chg, uz, fa, hbo, bar, sk and grc are converted (below), es next.
+  mnemonic, a named merge. Stage 1 (the engine, conformance/realise-merge.json) is built; apc, chg, uz, fa, hbo, bar, sk, grc and es are converted (below).
 - apc merges (2026-11-28, ADR 0159 step 2; docs/rules/apc.md): its tokens list the lexemes that bring a verb's,
   adjective's or noun's values (`{lexeme: ind}, {lexeme: impf-3}, {lexeme: shereb, base: true}, {lexeme: pl.verb}`);
   one merged into its base has no `surface`, nor has a base that writes the whole token. The compiler folds them into
@@ -1119,6 +1121,14 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   declension is a word's with a gender of its own, before the adjective's (else ὁδός declines as ὁδή). The personal
   pronouns ἐγώ, σύ, ἡμεῖς, ὑμεῖς still choose their case, their number their own (REVIEW). A new grc token lists its
   lexemes, never `feats` on its base (but a personal pronoun's).
+- es merges (2026-12-01, docs/rules/es.md): its twelve realisation rules are affixes' allomorphs, written from them in
+  the rules' order. A verb takes a tense or mood, a zero (`pres`, `impf`, `pret`, `fut`, `cond`, `subj`, `subj.impf`,
+  `imp`; `neg` after `imp`: no hables), then its person's ending (`1sg` … `3pl`, or `sg.verb` where the course leaves
+  the person out: era, sería), by a strong past's class, then the lemma's -ar, -er or -ir (allomorph `base`), then hay's
+  nothing; or `inf`, `ger`, `part` (-o; where it agrees, its gender writes the vowel). An adjective, a determiner, a
+  numeral, a noun that chooses its gender and lo and le take `masc`, `fem` or `neut` (`none` but after este, ese), then
+  `sg` or `pl`; a noun `sg` or `pl`. The pronouns but lo and le still choose (most their own values). A new es token
+  lists its lexemes, never `feats` on its base (but a pronoun's).
 - What is learned (ADR 0159, the owner, 2026-11-28): lexemes only, zero ones included, never a feature value (values are
   names: labels, groupings, feedback's words); a rule branch is a memory under its lexeme. A card credits a lexeme only
   where the prompt decides it against the lexemes that could stand in its place (those merging onto the same word and

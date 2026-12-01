@@ -30,6 +30,18 @@ bare:
   DET: {Gender: Masc, Number: Sing}
   VERB: {VerbForm: Inf}
   AUX: {VerbForm: Inf}
+# What a word requires before it is whole (ADR 0158; docs/rules/es.md): a verb or an auxiliary its form (a tense or
+# mood, the command, the participle, the gerund, the infinitive), a tense or mood then a number, and in the present,
+# the preterite and the future a person (the imperfect, the conditional and the subjunctive leave it out where I and
+# he or she are said alike: era, sería); a noun its number; an adjective and a determiner their gender and number. A
+# name, a pronoun and a numeral require nothing: the pronouns still choose their values, and most numerals never
+# change. REVIEW.
+requires:
+  NOUN: [Number]
+  ADJ: [Gender, Number]
+  DET: [Gender, Number]
+  VERB: [VerbForm]
+  AUX: [VerbForm]
 # The values the course uses from its first sentence and never introduces as a part (the indicative, a finite verb, the
 # singular): taught, where the compiler lists a paradigm's cells (docs/rules/es.md, stage 4).
 unmarked: {Mood: [Ind], VerbForm: [Fin], Number: [Sing]}
@@ -86,7 +98,7 @@ labels:
 - {feats: {Gender: Fem, Number: Plur, Tense: Past, VerbForm: Part}, gloss: {en: 'past participle (hablado, comido, hecho; he hablado)'}, notes: {en: '-ado for -ar verbs, -ido for -er and -ir verbs: jugado, comido, vivido. Cubans often drop the d (jugao, comío, ponchao); it is always written. Irregular: visto, hecho, dicho, vuelto, puesto, escrito. Hecho (done) has an h; echo (I throw) has none. After haber it never changes: Lili ha jugado, ellas han jugado.'}, was: 'form:part'}
 - {feats: {Gender: Masc, Number: Plur, Tense: Past, VerbForm: Part}, gloss: {en: 'past participle (hablado, comido, hecho; he hablado)'}, notes: {en: '-ado for -ar verbs, -ido for -er and -ir verbs: jugado, comido, vivido. Cubans often drop the d (jugao, comío, ponchao); it is always written. Irregular: visto, hecho, dicho, vuelto, puesto, escrito. Hecho (done) has an h; echo (I throw) has none. After haber it never changes: Lili ha jugado, ellas han jugado.'}, was: 'form:part'}
 - {feats: {Gender: Fem, Number: Sing, Tense: Past, VerbForm: Part}, gloss: {en: 'past participle (hablado, comido, hecho; he hablado)'}, notes: {en: '-ado for -ar verbs, -ido for -er and -ir verbs: jugado, comido, vivido. Cubans often drop the d (jugao, comío, ponchao); it is always written. Irregular: visto, hecho, dicho, vuelto, puesto, escrito. Hecho (done) has an h; echo (I throw) has none. After haber it never changes: Lili ha jugado, ellas han jugado.'}, was: 'form:part'}
-# Classes: lexical features the rules below read and no form gives (ADR 0145). Every one is REVIEW. Spanish's verbs
+# Classes: lexical features the allomorphs and rewrites read and no form gives (ADR 0145). Every one is REVIEW. Spanish's verbs
 # are -ar, -er or -ir by their infinitive's ending, which the rules read off the form: that is no class.
 classes:
 - {id: e-ie, pos: VERB, gloss: {en: 'e becomes ie when stressed (pensar: pienso, piensa)'}, notes: {en: 'REVIEW: the boot verbs, by the course''s forms (tener, querer, pensar, entender, sentir, venir).'}}
@@ -113,231 +125,15 @@ notation:
     V: "[aeo]"
     U: "[aeiou]"
     AV: "[aeiouáéíóúü]"
-# Rules in a lexicon, stage 6 (docs/rules-design.md; docs/rules/es.md): es's verbs, nouns, adjectives, determiners,
-# pronouns and numerals. Every branch is REVIEW until the owner signs it off. Sources: the standard paradigms of the RAE
-# and ASALE (Nueva gramática, 2009, chapters 3-4; Ortografía, 2010, chapter 3 for the accents): no Spanish grammar is
-# in the reference library, so no page is cited; the course's own forms where it writes them. Where a cell leaves a
-# value out (hablaría: no Person; era: none), the exponent for the values it has applies.
-realisation:
-- id: 'rule:es-participle'  # the past participle, agreeing where it does (hablado, agradecida, hechos)
-  when: {feats: {VerbForm: Part}}
-  blocks:
-  - suffix:
-    - {branch: fem-sg, feats: {Gender: Fem, Number: Sing}, add: a}
-    - {branch: fem-pl, feats: {Gender: Fem, Number: Plur}, add: as}
-    - {branch: masc-pl, feats: {Gender: Masc, Number: Plur}, add: os}
-    - {branch: masc-sg, add: o}
-  # -ado, -ido from the infinitive's -ar, -er, -ir: rule:es-participle's rewrites below; an irregular participle is a
-  # listed stem (lexeme:hacer|stem:hech), on which the endings stand as they do on -ad-.
-- id: 'rule:es-strong-preterite'  # the strong past on its listed stem (tuve, tuviste, tuvo; estuve; dije)
-  when: {class: strong, feats: {Mood: Ind, Tense: Past}}
-  blocks:
-  - suffix:
-    - {branch: 1sg, feats: {Person: '1', Number: Sing}, add: e}
-    - {branch: 2sg, feats: {Person: '2', Number: Sing}, add: iste}
-    - {branch: 3sg, feats: {Person: '3', Number: Sing}, add: o}
-    - {branch: 1pl, feats: {Person: '1', Number: Plur}, add: imos}
-    - {branch: 2pl, feats: {Person: '2', Number: Plur}, add: isteis}
-    - {branch: 3pl, feats: {Person: '3', Number: Plur}, add: ieron}
-- id: 'rule:es-strong-subjunctive'  # the imperfect subjunctive on the strong stem, -iera whatever the infinitive (estuviera, tuviera)
-  when: {class: strong, feats: {Mood: Sub, Tense: Imp}}
-  blocks:
-  - suffix:
-    - {branch: sg, feats: {Number: Sing}, add: iera}
-    - {branch: 2sg, feats: {Person: '2', Number: Sing}, add: ieras}
-    - {branch: 1pl, feats: {Person: '1', Number: Plur}, add: iéramos}
-    - {branch: 2pl, feats: {Person: '2', Number: Plur}, add: ierais}
-    - {branch: 3pl, feats: {Person: '3', Number: Plur}, add: ieran}
-- id: 'rule:es-ar'  # the first conjugation (hablar)
-  when: {ends: ar, feats: {VerbForm: 'Fin,Ger'}}
-  blocks:
-  - suffix:
-    - {branch: pres-1sg, feats: {Mood: Ind, Tense: Pres, Person: '1', Number: Sing}, add: o}
-    - {branch: pres-2sg, feats: {Mood: Ind, Tense: Pres, Person: '2', Number: Sing}, add: as}
-    - {branch: pres-3sg, feats: {Mood: Ind, Tense: Pres, Person: '3', Number: Sing}, add: a}
-    - {branch: pres-1pl, feats: {Mood: Ind, Tense: Pres, Person: '1', Number: Plur}, add: amos}
-    - {branch: pres-2pl, feats: {Mood: Ind, Tense: Pres, Person: '2', Number: Plur}, add: áis}
-    - {branch: pres-3pl, feats: {Mood: Ind, Tense: Pres, Person: '3', Number: Plur}, add: an}
-    - {branch: impf-sg, feats: {Mood: Ind, Tense: Imp, Number: Sing}, add: aba}
-    - {branch: impf-2sg, feats: {Mood: Ind, Tense: Imp, Person: '2', Number: Sing}, add: abas}
-    - {branch: impf-1pl, feats: {Mood: Ind, Tense: Imp, Person: '1', Number: Plur}, add: ábamos}
-    - {branch: impf-2pl, feats: {Mood: Ind, Tense: Imp, Person: '2', Number: Plur}, add: abais}
-    - {branch: impf-3pl, feats: {Mood: Ind, Tense: Imp, Person: '3', Number: Plur}, add: aban}
-    - {branch: pret-1sg, feats: {Mood: Ind, Tense: Past, Person: '1', Number: Sing}, add: é}
-    - {branch: pret-2sg, feats: {Mood: Ind, Tense: Past, Person: '2', Number: Sing}, add: aste}
-    - {branch: pret-3sg, feats: {Mood: Ind, Tense: Past, Person: '3', Number: Sing}, add: ó}
-    - {branch: pret-1pl, feats: {Mood: Ind, Tense: Past, Person: '1', Number: Plur}, add: amos}
-    - {branch: pret-2pl, feats: {Mood: Ind, Tense: Past, Person: '2', Number: Plur}, add: asteis}
-    - {branch: pret-3pl, feats: {Mood: Ind, Tense: Past, Person: '3', Number: Plur}, add: aron}
-    - {branch: fut-1sg, feats: {Mood: Ind, Tense: Fut, Person: '1', Number: Sing}, add: é}
-    - {branch: fut-2sg, feats: {Mood: Ind, Tense: Fut, Person: '2', Number: Sing}, add: ás}
-    - {branch: fut-3sg, feats: {Mood: Ind, Tense: Fut, Person: '3', Number: Sing}, add: á}
-    - {branch: fut-1pl, feats: {Mood: Ind, Tense: Fut, Person: '1', Number: Plur}, add: emos}
-    - {branch: fut-2pl, feats: {Mood: Ind, Tense: Fut, Person: '2', Number: Plur}, add: éis}
-    - {branch: fut-3pl, feats: {Mood: Ind, Tense: Fut, Person: '3', Number: Plur}, add: án}
-    - {branch: cond-sg, feats: {Mood: Cnd, Number: Sing}, add: ía}
-    - {branch: cond-2sg, feats: {Mood: Cnd, Person: '2', Number: Sing}, add: ías}
-    - {branch: cond-1pl, feats: {Mood: Cnd, Person: '1', Number: Plur}, add: íamos}
-    - {branch: cond-2pl, feats: {Mood: Cnd, Person: '2', Number: Plur}, add: íais}
-    - {branch: cond-3pl, feats: {Mood: Cnd, Person: '3', Number: Plur}, add: ían}
-    - {branch: subj-sg, feats: {Mood: Sub, Tense: Pres, Number: Sing}, add: e}
-    - {branch: subj-2sg, feats: {Mood: Sub, Tense: Pres, Person: '2', Number: Sing}, add: es}
-    - {branch: subj-1pl, feats: {Mood: Sub, Tense: Pres, Person: '1', Number: Plur}, add: emos}
-    - {branch: subj-2pl, feats: {Mood: Sub, Tense: Pres, Person: '2', Number: Plur}, add: éis}
-    - {branch: subj-3pl, feats: {Mood: Sub, Tense: Pres, Person: '3', Number: Plur}, add: en}
-    - {branch: subj-impf-sg, feats: {Mood: Sub, Tense: Imp, Number: Sing}, add: ara}
-    - {branch: subj-impf-2sg, feats: {Mood: Sub, Tense: Imp, Person: '2', Number: Sing}, add: aras}
-    - {branch: subj-impf-1pl, feats: {Mood: Sub, Tense: Imp, Person: '1', Number: Plur}, add: áramos}
-    - {branch: subj-impf-2pl, feats: {Mood: Sub, Tense: Imp, Person: '2', Number: Plur}, add: arais}
-    - {branch: subj-impf-3pl, feats: {Mood: Sub, Tense: Imp, Person: '3', Number: Plur}, add: aran}
-    - {branch: imp-2sg, feats: {Mood: Imp, Person: '2', Number: Sing}, add: a}
-    - {branch: imp-neg-2sg, feats: {Mood: Imp, Person: '2', Number: Sing, Polarity: Neg}, add: es}
-    - {branch: imp-3sg, feats: {Mood: Imp, Person: '3', Number: Sing}, add: e}
-    - {branch: imp-3pl, feats: {Mood: Imp, Person: '3', Number: Plur}, add: en}
-    - {branch: imp-1pl, feats: {Mood: Imp, Person: '1', Number: Plur}, add: emos}
-    - {branch: imp-neg, feats: {Mood: Imp, Polarity: Neg}, add: e}  # usted, where the course leaves the person out (no abra)
-    - {branch: ger, feats: {VerbForm: Ger}, add: ando}
-- id: 'rule:es-er'  # the second conjugation (comer)
-  when: {ends: er, feats: {VerbForm: 'Fin,Ger'}}
-  blocks:
-  - suffix:
-    - {branch: pres-1sg, feats: {Mood: Ind, Tense: Pres, Person: '1', Number: Sing}, add: o}
-    - {branch: pres-2sg, feats: {Mood: Ind, Tense: Pres, Person: '2', Number: Sing}, add: es}
-    - {branch: pres-3sg, feats: {Mood: Ind, Tense: Pres, Person: '3', Number: Sing}, add: e}
-    - {branch: pres-1pl, feats: {Mood: Ind, Tense: Pres, Person: '1', Number: Plur}, add: emos}
-    - {branch: pres-2pl, feats: {Mood: Ind, Tense: Pres, Person: '2', Number: Plur}, add: éis}
-    - {branch: pres-3pl, feats: {Mood: Ind, Tense: Pres, Person: '3', Number: Plur}, add: en}
-    - {branch: impf-sg, feats: {Mood: Ind, Tense: Imp, Number: Sing}, add: ía}
-    - {branch: impf-2sg, feats: {Mood: Ind, Tense: Imp, Person: '2', Number: Sing}, add: ías}
-    - {branch: impf-1pl, feats: {Mood: Ind, Tense: Imp, Person: '1', Number: Plur}, add: íamos}
-    - {branch: impf-2pl, feats: {Mood: Ind, Tense: Imp, Person: '2', Number: Plur}, add: íais}
-    - {branch: impf-3pl, feats: {Mood: Ind, Tense: Imp, Person: '3', Number: Plur}, add: ían}
-    - {branch: pret-1sg, feats: {Mood: Ind, Tense: Past, Person: '1', Number: Sing}, add: í}
-    - {branch: pret-2sg, feats: {Mood: Ind, Tense: Past, Person: '2', Number: Sing}, add: iste}
-    - {branch: pret-3sg, feats: {Mood: Ind, Tense: Past, Person: '3', Number: Sing}, add: ió}
-    - {branch: pret-1pl, feats: {Mood: Ind, Tense: Past, Person: '1', Number: Plur}, add: imos}
-    - {branch: pret-2pl, feats: {Mood: Ind, Tense: Past, Person: '2', Number: Plur}, add: isteis}
-    - {branch: pret-3pl, feats: {Mood: Ind, Tense: Past, Person: '3', Number: Plur}, add: ieron}
-    - {branch: fut-1sg, feats: {Mood: Ind, Tense: Fut, Person: '1', Number: Sing}, add: é}
-    - {branch: fut-2sg, feats: {Mood: Ind, Tense: Fut, Person: '2', Number: Sing}, add: ás}
-    - {branch: fut-3sg, feats: {Mood: Ind, Tense: Fut, Person: '3', Number: Sing}, add: á}
-    - {branch: fut-1pl, feats: {Mood: Ind, Tense: Fut, Person: '1', Number: Plur}, add: emos}
-    - {branch: fut-2pl, feats: {Mood: Ind, Tense: Fut, Person: '2', Number: Plur}, add: éis}
-    - {branch: fut-3pl, feats: {Mood: Ind, Tense: Fut, Person: '3', Number: Plur}, add: án}
-    - {branch: cond-sg, feats: {Mood: Cnd, Number: Sing}, add: ía}
-    - {branch: cond-2sg, feats: {Mood: Cnd, Person: '2', Number: Sing}, add: ías}
-    - {branch: cond-1pl, feats: {Mood: Cnd, Person: '1', Number: Plur}, add: íamos}
-    - {branch: cond-2pl, feats: {Mood: Cnd, Person: '2', Number: Plur}, add: íais}
-    - {branch: cond-3pl, feats: {Mood: Cnd, Person: '3', Number: Plur}, add: ían}
-    - {branch: subj-sg, feats: {Mood: Sub, Tense: Pres, Number: Sing}, add: a}
-    - {branch: subj-2sg, feats: {Mood: Sub, Tense: Pres, Person: '2', Number: Sing}, add: as}
-    - {branch: subj-1pl, feats: {Mood: Sub, Tense: Pres, Person: '1', Number: Plur}, add: amos}
-    - {branch: subj-2pl, feats: {Mood: Sub, Tense: Pres, Person: '2', Number: Plur}, add: áis}
-    - {branch: subj-3pl, feats: {Mood: Sub, Tense: Pres, Person: '3', Number: Plur}, add: an}
-    - {branch: subj-impf-sg, feats: {Mood: Sub, Tense: Imp, Number: Sing}, add: iera}
-    - {branch: subj-impf-2sg, feats: {Mood: Sub, Tense: Imp, Person: '2', Number: Sing}, add: ieras}
-    - {branch: subj-impf-1pl, feats: {Mood: Sub, Tense: Imp, Person: '1', Number: Plur}, add: iéramos}
-    - {branch: subj-impf-2pl, feats: {Mood: Sub, Tense: Imp, Person: '2', Number: Plur}, add: ierais}
-    - {branch: subj-impf-3pl, feats: {Mood: Sub, Tense: Imp, Person: '3', Number: Plur}, add: ieran}
-    - {branch: imp-2sg, feats: {Mood: Imp, Person: '2', Number: Sing}, add: e}
-    - {branch: imp-neg-2sg, feats: {Mood: Imp, Person: '2', Number: Sing, Polarity: Neg}, add: as}
-    - {branch: imp-3sg, feats: {Mood: Imp, Person: '3', Number: Sing}, add: a}
-    - {branch: imp-3pl, feats: {Mood: Imp, Person: '3', Number: Plur}, add: an}
-    - {branch: imp-1pl, feats: {Mood: Imp, Person: '1', Number: Plur}, add: amos}
-    - {branch: imp-neg, feats: {Mood: Imp, Polarity: Neg}, add: a}
-    - {branch: ger, feats: {VerbForm: Ger}, add: iendo}
-- id: 'rule:es-ir'  # the third conjugation (vivir; oír, freír)
-  when: {endsIn: "[ií]r", feats: {VerbForm: 'Fin,Ger'}}
-  blocks:
-  - suffix:
-    - {branch: pres-1sg, feats: {Mood: Ind, Tense: Pres, Person: '1', Number: Sing}, add: o}
-    - {branch: pres-2sg, feats: {Mood: Ind, Tense: Pres, Person: '2', Number: Sing}, add: es}
-    - {branch: pres-3sg, feats: {Mood: Ind, Tense: Pres, Person: '3', Number: Sing}, add: e}
-    - {branch: pres-1pl, feats: {Mood: Ind, Tense: Pres, Person: '1', Number: Plur}, add: imos}
-    - {branch: pres-2pl, feats: {Mood: Ind, Tense: Pres, Person: '2', Number: Plur}, add: ís}
-    - {branch: pres-3pl, feats: {Mood: Ind, Tense: Pres, Person: '3', Number: Plur}, add: en}
-    - {branch: impf-sg, feats: {Mood: Ind, Tense: Imp, Number: Sing}, add: ía}
-    - {branch: impf-2sg, feats: {Mood: Ind, Tense: Imp, Person: '2', Number: Sing}, add: ías}
-    - {branch: impf-1pl, feats: {Mood: Ind, Tense: Imp, Person: '1', Number: Plur}, add: íamos}
-    - {branch: impf-2pl, feats: {Mood: Ind, Tense: Imp, Person: '2', Number: Plur}, add: íais}
-    - {branch: impf-3pl, feats: {Mood: Ind, Tense: Imp, Person: '3', Number: Plur}, add: ían}
-    - {branch: pret-1sg, feats: {Mood: Ind, Tense: Past, Person: '1', Number: Sing}, add: í}
-    - {branch: pret-2sg, feats: {Mood: Ind, Tense: Past, Person: '2', Number: Sing}, add: iste}
-    - {branch: pret-3sg, feats: {Mood: Ind, Tense: Past, Person: '3', Number: Sing}, add: ió}
-    - {branch: pret-1pl, feats: {Mood: Ind, Tense: Past, Person: '1', Number: Plur}, add: imos}
-    - {branch: pret-2pl, feats: {Mood: Ind, Tense: Past, Person: '2', Number: Plur}, add: isteis}
-    - {branch: pret-3pl, feats: {Mood: Ind, Tense: Past, Person: '3', Number: Plur}, add: ieron}
-    - {branch: fut-1sg, feats: {Mood: Ind, Tense: Fut, Person: '1', Number: Sing}, add: é}
-    - {branch: fut-2sg, feats: {Mood: Ind, Tense: Fut, Person: '2', Number: Sing}, add: ás}
-    - {branch: fut-3sg, feats: {Mood: Ind, Tense: Fut, Person: '3', Number: Sing}, add: á}
-    - {branch: fut-1pl, feats: {Mood: Ind, Tense: Fut, Person: '1', Number: Plur}, add: emos}
-    - {branch: fut-2pl, feats: {Mood: Ind, Tense: Fut, Person: '2', Number: Plur}, add: éis}
-    - {branch: fut-3pl, feats: {Mood: Ind, Tense: Fut, Person: '3', Number: Plur}, add: án}
-    - {branch: cond-sg, feats: {Mood: Cnd, Number: Sing}, add: ía}
-    - {branch: cond-2sg, feats: {Mood: Cnd, Person: '2', Number: Sing}, add: ías}
-    - {branch: cond-1pl, feats: {Mood: Cnd, Person: '1', Number: Plur}, add: íamos}
-    - {branch: cond-2pl, feats: {Mood: Cnd, Person: '2', Number: Plur}, add: íais}
-    - {branch: cond-3pl, feats: {Mood: Cnd, Person: '3', Number: Plur}, add: ían}
-    - {branch: subj-sg, feats: {Mood: Sub, Tense: Pres, Number: Sing}, add: a}
-    - {branch: subj-2sg, feats: {Mood: Sub, Tense: Pres, Person: '2', Number: Sing}, add: as}
-    - {branch: subj-1pl, feats: {Mood: Sub, Tense: Pres, Person: '1', Number: Plur}, add: amos}
-    - {branch: subj-2pl, feats: {Mood: Sub, Tense: Pres, Person: '2', Number: Plur}, add: áis}
-    - {branch: subj-3pl, feats: {Mood: Sub, Tense: Pres, Person: '3', Number: Plur}, add: an}
-    - {branch: subj-impf-sg, feats: {Mood: Sub, Tense: Imp, Number: Sing}, add: iera}
-    - {branch: subj-impf-2sg, feats: {Mood: Sub, Tense: Imp, Person: '2', Number: Sing}, add: ieras}
-    - {branch: subj-impf-1pl, feats: {Mood: Sub, Tense: Imp, Person: '1', Number: Plur}, add: iéramos}
-    - {branch: subj-impf-2pl, feats: {Mood: Sub, Tense: Imp, Person: '2', Number: Plur}, add: ierais}
-    - {branch: subj-impf-3pl, feats: {Mood: Sub, Tense: Imp, Person: '3', Number: Plur}, add: ieran}
-    - {branch: imp-2sg, feats: {Mood: Imp, Person: '2', Number: Sing}, add: e}
-    - {branch: imp-neg-2sg, feats: {Mood: Imp, Person: '2', Number: Sing, Polarity: Neg}, add: as}
-    - {branch: imp-3sg, feats: {Mood: Imp, Person: '3', Number: Sing}, add: a}
-    - {branch: imp-3pl, feats: {Mood: Imp, Person: '3', Number: Plur}, add: an}
-    - {branch: imp-1pl, feats: {Mood: Imp, Person: '1', Number: Plur}, add: amos}
-    - {branch: imp-neg, feats: {Mood: Imp, Polarity: Neg}, add: a}
-    - {branch: ger, feats: {VerbForm: Ger}, add: iendo}
-- id: 'rule:es-impersonal'  # hay: the impersonal present of haber, standing alone (its other tenses are listed: había, habrá)
-  when: {pos: VERB, feats: {VerbForm: Fin}}
-  blocks:
-  - suffix:
-    - {branch: pres-3sg, feats: {Mood: Ind, Tense: Pres, Person: '3', Number: Sing}, add: ''}
-# Nouns, adjectives, determiners, pronouns and numerals: every cell but the citation's names a number. A word that is
-# one cell of its own (ella, nosotros) says so with its `citation`; el's forms are listed.
-- id: 'rule:es-short-masculine'  # este, ese, un: the other forms are a word in -o's (esta, estos, esto; una, unos)
-  when: {class: short-masculine, feats: {Number: 'Plur,Sing'}}
-  blocks:
-  - suffix:
-    - {branch: fem, feats: {Gender: Fem}, add: a}
-    - {branch: neut, feats: {Gender: Neut}, add: o}
-    - {branch: masc-pl, feats: {Gender: Masc, Number: Plur}, add: o}
-  - suffix:
-    - {branch: pl, feats: {Number: Plur}, add: s}
-- id: 'rule:es-comparative'  # mayor, mejor, peor: no feminine ending (una vida mejor); -es in the plural (mayores)
-  when: {class: comparative, feats: {Number: 'Plur,Sing'}}
-  blocks:
-  - suffix:
-    - {branch: pl, feats: {Number: Plur}, add: s}
-- id: 'rule:es-o'  # a word in -o: -a for a feminine, -s for a plural (bueno, buena, buenos; hermano, hermana; lo, la, los)
-  when: {ends: o, feats: {Number: 'Plur,Sing'}}
-  blocks:
-  - suffix:
-    - {branch: fem, feats: {Gender: Fem}, add: a}
-  - suffix:
-    - {branch: pl, feats: {Number: Plur}, add: s}
-- id: 'rule:es-or'  # a word in -or: -a for a feminine (trabajadora, doctora), -es for a plural
-  when: {ends: or, feats: {Number: 'Plur,Sing'}}
-  blocks:
-  - suffix:
-    - {branch: fem, feats: {Gender: Fem}, add: a}
-  - suffix:
-    - {branch: pl, feats: {Number: Plur}, add: s}
-- id: 'rule:es-nominal'  # any other: -s or -es for a plural (casas, ciudades, grandes); the same for a feminine (grande, feliz, mi)
-  when: {feats: {Number: 'Plur,Sing'}}
-  blocks:
-  - suffix:
-    - {branch: pl, feats: {Number: Plur}, add: s}
-  # No exponent for a feminine: a token's feminine is the word itself (no step), and a paradigm lists no feminine for
-  # it, nor any cell for a word that is one cell of its own (nosotros, ellos). So gran stands before a feminine noun
-  # as before a masculine one (una gran familia: the allomorph is chosen where no ending is).
+# Rules in a lexicon (docs/rules-design.md; docs/rules/es.md): es's words are made by merging lexemes (ADR 0158): a
+# verb's tense or mood (a zero: pres, impf, pret, fut, cond, subj, subj.impf, imp), then its person's ending (1sg …
+# 3pl, or sg.verb where the course leaves the person out: hablaba, hablaría), each allomorph chosen by the tense the
+# word has, the lemma's -ar, -er or -ir, and a strong past's class; ger, part, inf; a noun's number (sg, pl), an
+# agreeing word's gender then number (masc, fem, neut). They were the realisation rules (2026-11-25), written as
+# allomorphs rule by rule in the order the rules were tried; each names the rule and branch it was. Every branch and
+# rewrite is REVIEW until the owner signs it off. Sources: the standard paradigms of the RAE and ASALE (Nueva
+# gramática, 2009, chapters 3-4; Ortografía, 2010, chapter 3 for the accents): no Spanish grammar is in the reference
+# library, so no page is cited; the course's own forms where it writes them.
 # The rewrites, in order, each once over the whole form. The contexts of a stressed stem: its last vowel before one to
 # three consonants and an ending of one syllable (-o, -a, -e, -as, -es, -an, -en): Spanish stresses a word that ends
 # in a vowel, n or s on its next-to-last syllable (the RAE's rule; profiles/es-Latn.standard.yaml `stress`).

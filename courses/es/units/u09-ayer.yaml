@@ -6,7 +6,7 @@ title:
   en: 'Ayer: Yesterday'
 cefr: A2
 nodes:
-- {id: es.u09.ayer, kind: lesson, introduces: ['lexeme:ayer', 'feature:Tense=Past', 'lexeme:hablar']}
+- {id: es.u09.ayer, kind: lesson, introduces: ['lexeme:ayer', 'lexeme:pret', 'lexeme:hablar']}
 - {id: es.u09.fui, kind: lesson}
 - {id: es.u09.domino, kind: lesson, introduces: ['lexeme:jugar', 'lexeme:dominó', 'lexeme:ganar', 'lexeme:fin-de-semana']}
 - {id: es.u09.la-pelota, kind: lesson, introduces: ['lexeme:anoche', 'lexeme:pelota', 'lexeme:televisión']}
@@ -18,7 +18,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer compré un pulóver.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: compré, lexeme: comprar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: pulóver, lexeme: pulóver, feats: {Number: Sing}, n: 4}]
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: compré, lexemes: [{lexeme: comprar, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pulóver, lexemes: [{lexeme: pulóver, base: true, n: 4}, {lexeme: sg}]}]
       reverse: |-
         Ayer [yo] compré (un pulóver|una camiseta|una playera)
         [Yo] compré (un pulóver|una camiseta|una playera) ayer
@@ -32,7 +32,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ayer pagué diez dólares.
-      tokens: [{surface: Ayer, lexeme: ayer}, {surface: pagué, lexeme: pagar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: diez, lexeme: diez}, {surface: dólares, lexeme: dólar, feats: {Number: Plur}}]
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: pagué, lexemes: [{lexeme: pagar, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: diez, lexeme: diez}, {surface: dólares, lexemes: [{lexeme: dólar, base: true}, {lexeme: pl}]}]
       reverse: |-
         Ayer [yo] pagué diez dólares
         [Yo] pagué diez dólares ayer
@@ -46,7 +46,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela compró mangos.
-      tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: compró, lexeme: comprar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: mangos, lexeme: mango, feats: {Number: Plur}}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: compró, lexemes: [{lexeme: comprar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: mangos, lexemes: [{lexeme: mango, base: true}, {lexeme: pl}]}]
       reverse: (Abuela|Mi abuela|La abuela) compró mangos
   translations:
     en: |-
@@ -60,7 +60,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú compraste el pomo?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: compraste, lexeme: comprar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Past, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: pomo, lexeme: pomo, feats: {Number: Sing}, n: 4}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: compraste, lexemes: [{lexeme: comprar, base: true}, {lexeme: pret}, {lexeme: 2sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pomo, lexemes: [{lexeme: pomo, base: true, n: 4}, {lexeme: sg}]}]
       reverse: (Tú compraste|Compraste [tú]) (el (pomo|frasco)|la botella)
   translations:
     en: |-
@@ -71,7 +71,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Hablé con mi abuela.
-      tokens: [{surface: Hablé, lexeme: hablar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: con, lexeme: con, n: 2, head: 4, rel: case}, {surface: mi, lexeme: mi, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}, n: 4}]
+      tokens: [{surface: Hablé, lexemes: [{lexeme: hablar, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: con, lexeme: con, n: 2, head: 4, rel: case}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 4}, {lexeme: sg}]}]
       reverse: '[Yo] hablé con (mi abuela|abuela|la abuela)'
   translations:
     en: I (talked|spoke) (to|with) (my grandma|my grandmother|my granny|Grandma|Abuela).
@@ -82,7 +82,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú hablaste con Yasiel ayer?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: hablaste, lexeme: hablar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Past, VerbForm: Fin}}, {surface: con, lexeme: con, n: 3, head: 4, rel: case}, {surface: Yasiel, lexeme: yasiel, n: 4}, {surface: ayer, lexeme: ayer}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: hablaste, lexemes: [{lexeme: hablar, base: true}, {lexeme: pret}, {lexeme: 2sg}]}, {surface: con, lexeme: con, n: 3, head: 4, rel: case}, {surface: Yasiel, lexeme: yasiel, n: 4}, {surface: ayer, lexeme: ayer}]
       reverse: |-
         (Tú hablaste|Hablaste [tú]) con Yasiel ayer
         Ayer (tú hablaste|hablaste [tú]) con Yasiel
@@ -93,7 +93,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Sí, ayer hablé con él.
-      tokens: [{surface: Sí, lexeme: sí}, {surface: ayer, lexeme: ayer}, {surface: hablé, lexeme: hablar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: con, lexeme: con, n: 4, head: 5, rel: case}, {surface: él, lexeme: él, n: 5}]
+      tokens: [{surface: Sí, lexeme: sí}, {surface: ayer, lexeme: ayer}, {surface: hablé, lexemes: [{lexeme: hablar, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: con, lexeme: con, n: 4, head: 5, rel: case}, {surface: él, lexeme: él, n: 5}]
       reverse: |-
         Sí ayer [yo] hablé con él
         Sí [yo] hablé con él ayer
@@ -106,7 +106,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yasiel fue a Cuba.
-      tokens: [{surface: Yasiel, lexeme: yasiel}, {surface: fue, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: a, lexeme: a, n: 3, head: 4, rel: case}, {surface: Cuba, lexeme: cuba, n: 4}]
+      tokens: [{surface: Yasiel, lexeme: yasiel}, {surface: fue, lexemes: [{lexeme: ir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: a, lexeme: a, n: 3, head: 4, rel: case}, {surface: Cuba, lexeme: cuba, n: 4}]
       reverse: Yasiel fue a Cuba
   translations:
     en: Yasiel went to Cuba.
@@ -117,7 +117,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú fuiste a Cuba?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: fuiste, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Past, VerbForm: Fin}}, {surface: a, lexeme: a, n: 3, head: 4, rel: case}, {surface: Cuba, lexeme: cuba, n: 4}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: fuiste, lexemes: [{lexeme: ir, base: true}, {lexeme: pret}, {lexeme: 2sg}]}, {surface: a, lexeme: a, n: 3, head: 4, rel: case}, {surface: Cuba, lexeme: cuba, n: 4}]
       reverse: (Tú fuiste|Fuiste [tú]) a Cuba
   translations:
     en: Did you go to Cuba?
@@ -126,7 +126,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: No, fui a casa de abuela.
-      tokens: [{surface: 'No', lexeme: 'no'}, {surface: fui, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: a, lexeme: a, n: 3, head: 4, rel: case}, {surface: casa, lexeme: casa, feats: {Number: Sing}, n: 4}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}, n: 6}]
+      tokens: [{surface: 'No', lexeme: 'no'}, {surface: fui, lexemes: [{lexeme: ir, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: a, lexeme: a, n: 3, head: 4, rel: case}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 4}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 6}, {lexeme: sg}]}]
       reverse: No [yo] fui a (casa de|la casa de) (abuela|mi abuela|la abuela)
   translations:
     en: No, I went to (Grandma's|my grandma's|my grandmother's|Abuela's) [house].
@@ -135,7 +135,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El domingo fui a casa de abuela.
-      tokens: [{surface: El, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: domingo, lexeme: domingo, feats: {Number: Sing}, n: 2}, {surface: fui, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: a, lexeme: a, n: 4, head: 5, rel: case}, {surface: casa, lexeme: casa, feats: {Number: Sing}, n: 5}, {surface: de, lexeme: de, n: 6, head: 7, rel: case}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}, n: 7}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: domingo, lexemes: [{lexeme: domingo, base: true, n: 2}, {lexeme: sg}]}, {surface: fui, lexemes: [{lexeme: ir, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: a, lexeme: a, n: 4, head: 5, rel: case}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 5}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 6, head: 7, rel: case}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 7}, {lexeme: sg}]}]
       reverse: |-
         El domingo [yo] fui a (casa de|la casa de) (abuela|mi abuela|la abuela)
         [Yo] fui a (casa de|la casa de) (abuela|mi abuela|la abuela) el domingo
@@ -148,7 +148,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Fue un domingo muy cubano.
-      tokens: [{surface: Fue, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 2, head: 3, rel: det}, {surface: domingo, lexeme: domingo, feats: {Number: Sing}, n: 3}, {surface: muy, lexeme: muy}, {surface: cubano, lexeme: cubano, feats: {Gender: Masc, Number: Sing}, n: 5, head: 3, rel: amod}]
+      tokens: [{surface: Fue, lexemes: [{lexeme: ser, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: domingo, lexemes: [{lexeme: domingo, base: true, n: 3}, {lexeme: sg}]}, {surface: muy, lexeme: muy}, {surface: cubano, lexemes: [{lexeme: cubano, base: true, n: 5, head: 3, rel: amod}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: Fue un domingo muy cubano
   translations:
     en: It was a (very|really) Cuban Sunday.
@@ -157,7 +157,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El domingo Lili no fue.
-      tokens: [{surface: El, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: domingo, lexeme: domingo, feats: {Number: Sing}, n: 2}, {surface: Lili, lexeme: lili}, {surface: 'no', lexeme: 'no'}, {surface: fue, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: domingo, lexemes: [{lexeme: domingo, base: true, n: 2}, {lexeme: sg}]}, {surface: Lili, lexeme: lili}, {surface: 'no', lexeme: 'no'}, {surface: fue, lexemes: [{lexeme: ir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}]
       reverse: |-
         El domingo Lili no fue
         Lili no fue el domingo
@@ -170,7 +170,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuelo Pepe habló con Yasiel.
-      tokens: [{surface: Abuelo, lexeme: abuelo, feats: {Number: Sing}}, {surface: Pepe, lexeme: pepe}, {surface: habló, lexeme: hablar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: con, lexeme: con, n: 4, head: 5, rel: case}, {surface: Yasiel, lexeme: yasiel, n: 5}]
+      tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: Pepe, lexeme: pepe}, {surface: habló, lexemes: [{lexeme: hablar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: con, lexeme: con, n: 4, head: 5, rel: case}, {surface: Yasiel, lexeme: yasiel, n: 5}]
       reverse: (Abuelo Pepe|El abuelo Pepe|Mi abuelo Pepe) habló con Yasiel
   translations:
     en: |-
@@ -181,7 +181,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuelo jugó dominó.
-      tokens: [{surface: Abuelo, lexeme: abuelo, feats: {Number: Sing}}, {surface: jugó, lexeme: jugar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: dominó, lexeme: dominó, feats: {Number: Sing}}]
+      tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: jugó, lexemes: [{lexeme: jugar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: dominó, lexemes: [{lexeme: dominó, base: true}, {lexeme: sg}]}]
       reverse: (Abuelo|Mi abuelo|El abuelo) jugó [al] dominó
   translations:
     en: (Grandpa|Grandfather|Abuelo|My grandpa|My grandfather) played (dominoes|domino).
@@ -190,7 +190,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo jugué dominó con mi abuelo.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: jugué, lexeme: jugar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: dominó, lexeme: dominó, feats: {Number: Sing}}, {surface: con, lexeme: con, n: 4, head: 6, rel: case}, {surface: mi, lexeme: mi, feats: {Gender: Masc, Number: Sing}, n: 5, head: 6, rel: det}, {surface: abuelo, lexeme: abuelo, feats: {Number: Sing}, n: 6}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: jugué, lexemes: [{lexeme: jugar, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: dominó, lexemes: [{lexeme: dominó, base: true}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 4, head: 6, rel: case}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 6}, {lexeme: sg}]}]
       reverse: '[Yo] jugué [al] dominó con (mi abuelo|abuelo|el abuelo)'
   translations:
     en: I played (dominoes|domino) with (my grandpa|my grandfather|Grandpa|Abuelo).
@@ -199,7 +199,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuelo Pepe ganó.
-      tokens: [{surface: Abuelo, lexeme: abuelo, feats: {Number: Sing}}, {surface: Pepe, lexeme: pepe}, {surface: ganó, lexeme: ganar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}]
+      tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: Pepe, lexeme: pepe}, {surface: ganó, lexemes: [{lexeme: ganar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}]
       reverse: (Abuelo Pepe|El abuelo Pepe|Mi abuelo Pepe) ganó
   translations:
     en: |-
@@ -210,7 +210,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo no gané.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: gané, lexeme: ganar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: gané, lexemes: [{lexeme: ganar, base: true}, {lexeme: pret}, {lexeme: 1sg}]}]
       reverse: '[Yo] no gané'
   translations:
     en: I (didn't|did not) win.
@@ -221,7 +221,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú jugaste dominó el fin de semana?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: jugaste, lexeme: jugar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Past, VerbForm: Fin}}, {surface: dominó, lexeme: dominó, feats: {Number: Sing}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 4, head: 5, rel: det}, {surface: fin, lexeme: fin-de-semana, n: 5}, {surface: de, lexeme: fin-de-semana}, {surface: semana, lexeme: fin-de-semana}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: jugaste, lexemes: [{lexeme: jugar, base: true}, {lexeme: pret}, {lexeme: 2sg}]}, {surface: dominó, lexemes: [{lexeme: dominó, base: true}, {lexeme: sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: fin, lexeme: fin-de-semana, n: 5}, {surface: de, lexeme: fin-de-semana}, {surface: semana, lexeme: fin-de-semana}]
       reverse: (Tú jugaste|Jugaste [tú]) [al] dominó el fin de semana
   translations:
     en: |-
@@ -233,7 +233,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Anoche jugué dominó.
-      tokens: [{surface: Anoche, lexeme: anoche}, {surface: jugué, lexeme: jugar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: dominó, lexeme: dominó, feats: {Number: Sing}}]
+      tokens: [{surface: Anoche, lexeme: anoche}, {surface: jugué, lexemes: [{lexeme: jugar, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: dominó, lexemes: [{lexeme: dominó, base: true}, {lexeme: sg}]}]
       reverse: |-
         Anoche [yo] jugué [al] dominó
         [Yo] jugué [al] dominó anoche
@@ -246,7 +246,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Anoche vi la pelota.
-      tokens: [{surface: Anoche, lexeme: anoche}, {surface: vi, lexeme: ver, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: pelota, lexeme: pelota, feats: {Number: Sing}, n: 4}]
+      tokens: [{surface: Anoche, lexeme: anoche}, {surface: vi, lexemes: [{lexeme: ver, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: pelota, lexemes: [{lexeme: pelota, base: true, n: 4}, {lexeme: sg}]}]
       reverse: |-
         Anoche [yo] vi (la pelota|el béisbol|el juego [de pelota])
         [Yo] vi (la pelota|el béisbol|el juego [de pelota]) anoche
@@ -259,7 +259,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuelo vio la pelota en la tele.
-      tokens: [{surface: Abuelo, lexeme: abuelo, feats: {Number: Sing}}, {surface: vio, lexeme: ver, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: pelota, lexeme: pelota, feats: {Number: Sing}, n: 4}, {surface: en, lexeme: en, n: 5, head: 7, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 6, head: 7, rel: det}, {surface: tele, lexeme: televisión, feats: {Number: Sing}, n: 7}]
+      tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: vio, lexemes: [{lexeme: ver, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: pelota, lexemes: [{lexeme: pelota, base: true, n: 4}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 5, head: 7, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: tele, lexemes: [{lexeme: televisión, base: true, n: 7}, {lexeme: sg}]}]
       reverse: (Abuelo|Mi abuelo|El abuelo) vio (la pelota|el béisbol|el juego) en la (tele|televisión)
   translations:
     en: (Grandpa|Grandfather|Abuelo|My grandpa|My grandfather) (watched|saw) (the baseball game|the game|baseball) on (TV|television|the TV).
@@ -268,7 +268,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Vimos la pelota en casa de abuela.
-      tokens: [{surface: Vimos, lexeme: ver, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 2, head: 3, rel: det}, {surface: pelota, lexeme: pelota, feats: {Number: Sing}, n: 3}, {surface: en, lexeme: en, n: 4, head: 5, rel: case}, {surface: casa, lexeme: casa, feats: {Number: Sing}, n: 5}, {surface: de, lexeme: de, n: 6, head: 7, rel: case}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}, n: 7}]
+      tokens: [{surface: Vimos, lexemes: [{lexeme: ver, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: pelota, lexemes: [{lexeme: pelota, base: true, n: 3}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 4, head: 5, rel: case}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 5}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 6, head: 7, rel: case}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 7}, {lexeme: sg}]}]
       reverse: '[(Nosotros|Nosotras)] vimos (la pelota|el béisbol|el juego) en (casa de|la casa de) (abuela|mi abuela|la abuela)'
   translations:
     en: We (watched|saw) (the baseball game|the game|baseball) at (Grandma's|my grandma's|my grandmother's|Abuela's) [house].
@@ -277,7 +277,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuelo Pepe y Yasiel vieron la pelota.
-      tokens: [{surface: Abuelo, lexeme: abuelo, feats: {Number: Sing}}, {surface: Pepe, lexeme: pepe}, {surface: y, lexeme: y}, {surface: Yasiel, lexeme: yasiel}, {surface: vieron, lexeme: ver, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 6, head: 7, rel: det}, {surface: pelota, lexeme: pelota, feats: {Number: Sing}, n: 7}]
+      tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: Pepe, lexeme: pepe}, {surface: y, lexeme: y}, {surface: Yasiel, lexeme: yasiel}, {surface: vieron, lexemes: [{lexeme: ver, base: true}, {lexeme: pret}, {lexeme: 3pl}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: pelota, lexemes: [{lexeme: pelota, base: true, n: 7}, {lexeme: sg}]}]
       reverse: (Abuelo Pepe|El abuelo Pepe|Mi abuelo Pepe) y Yasiel vieron (la pelota|el béisbol|el juego)
   translations:
     en: |-
@@ -290,7 +290,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Ustedes vieron la pelota anoche?
-      tokens: [{surface: Ustedes, lexeme: ustedes, feats: {Number: Plur}}, {surface: vieron, lexeme: ver, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: pelota, lexeme: pelota, feats: {Number: Sing}, n: 4}, {surface: anoche, lexeme: anoche}]
+      tokens: [{surface: Ustedes, lexeme: ustedes, feats: {Number: Plur}}, {surface: vieron, lexemes: [{lexeme: ver, base: true}, {lexeme: pret}, {lexeme: 3pl}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: pelota, lexemes: [{lexeme: pelota, base: true, n: 4}, {lexeme: sg}]}, {surface: anoche, lexeme: anoche}]
       reverse: |-
         (Ustedes vieron|Vieron [ustedes]) (la pelota|el béisbol|el juego) anoche
         Anoche (ustedes vieron|vieron [ustedes]) (la pelota|el béisbol|el juego)
@@ -301,7 +301,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Anoche ganó Cuba.
-      tokens: [{surface: Anoche, lexeme: anoche}, {surface: ganó, lexeme: ganar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: Cuba, lexeme: cuba}]
+      tokens: [{surface: Anoche, lexeme: anoche}, {surface: ganó, lexemes: [{lexeme: ganar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: Cuba, lexeme: cuba}]
       reverse: |-
         Anoche ganó Cuba
         Anoche Cuba ganó
@@ -318,7 +318,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Qué tú hiciste ayer?
-      tokens: [{surface: Qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: hiciste, lexeme: hacer, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Past, VerbForm: Fin}}, {surface: ayer, lexeme: ayer}]
+      tokens: [{surface: Qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: hiciste, lexemes: [{lexeme: hacer, base: true}, {lexeme: pret}, {lexeme: 2sg}]}, {surface: ayer, lexeme: ayer}]
       reverse: |-
         (Qué tú hiciste|Qué hiciste [tú]) ayer
         ¿Ayer qué tú hiciste?
@@ -330,7 +330,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela hizo café.
-      tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: hizo, lexeme: hacer, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: café, lexeme: café, feats: {Number: Sing}}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: hizo, lexemes: [{lexeme: hacer, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
       reverse: (Abuela|Mi abuela|La abuela) hizo (café|cafecito|un café|un cafecito)
   translations:
     en: (Grandma|Grandmother|Granny|Abuela|My grandma|My grandmother) made (coffee|some coffee|a coffee|Cuban coffee).
@@ -339,7 +339,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Comimos en casa de abuela.
-      tokens: [{surface: Comimos, lexeme: comer, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: en, lexeme: en, n: 2, head: 3, rel: case}, {surface: casa, lexeme: casa, feats: {Number: Sing}, n: 3}, {surface: de, lexeme: de, n: 4, head: 5, rel: case}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}, n: 5}]
+      tokens: [{surface: Comimos, lexemes: [{lexeme: comer, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: en, lexeme: en, n: 2, head: 3, rel: case}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 3}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 4, head: 5, rel: case}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 5}, {lexeme: sg}]}]
       reverse: '[(Nosotros|Nosotras)] comimos en (casa de|la casa de) (abuela|mi abuela|la abuela)'
   translations:
     en: We (ate|had dinner|had lunch) at (Grandma's|my grandma's|my grandmother's|Abuela's) [house].
@@ -350,7 +350,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Ustedes comieron con Yasiel?
-      tokens: [{surface: Ustedes, lexeme: ustedes, feats: {Number: Plur}}, {surface: comieron, lexeme: comer, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: con, lexeme: con, n: 3, head: 4, rel: case}, {surface: Yasiel, lexeme: yasiel, n: 4}]
+      tokens: [{surface: Ustedes, lexeme: ustedes, feats: {Number: Plur}}, {surface: comieron, lexemes: [{lexeme: comer, base: true}, {lexeme: pret}, {lexeme: 3pl}]}, {surface: con, lexeme: con, n: 3, head: 4, rel: case}, {surface: Yasiel, lexeme: yasiel, n: 4}]
       reverse: (Ustedes comieron|Comieron [ustedes]) con Yasiel
   translations:
     en: Did (you|you all|you guys|y'all) (eat|have dinner|have lunch) with Yasiel?
@@ -359,7 +359,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuelo Pepe tuvo suerte.
-      tokens: [{surface: Abuelo, lexeme: abuelo, feats: {Number: Sing}}, {surface: Pepe, lexeme: pepe}, {surface: tuvo, lexeme: tener, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: suerte, lexeme: suerte, feats: {Number: Sing}}]
+      tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: Pepe, lexeme: pepe}, {surface: tuvo, lexemes: [{lexeme: tener, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: suerte, lexemes: [{lexeme: suerte, base: true}, {lexeme: sg}]}]
       reverse: (Abuelo Pepe|El abuelo Pepe|Mi abuelo Pepe) tuvo suerte
   translations:
     en: |-
@@ -371,7 +371,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo no tuve suerte.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: tuve, lexeme: tener, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: suerte, lexeme: suerte, feats: {Number: Sing}}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: tuve, lexemes: [{lexeme: tener, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: suerte, lexemes: [{lexeme: suerte, base: true}, {lexeme: sg}]}]
       reverse: '[Yo] no tuve suerte'
   translations:
     en: |-
@@ -383,7 +383,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Qué hicieron ellos el domingo?
-      tokens: [{surface: Qué, lexeme: qué}, {surface: hicieron, lexeme: hacer, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: ellos, lexeme: ellos, feats: {Number: Plur}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 4, head: 5, rel: det}, {surface: domingo, lexeme: domingo, feats: {Number: Sing}, n: 5}]
+      tokens: [{surface: Qué, lexeme: qué}, {surface: hicieron, lexemes: [{lexeme: hacer, base: true}, {lexeme: pret}, {lexeme: 3pl}]}, {surface: ellos, lexeme: ellos, feats: {Number: Plur}}, {surface: el, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: domingo, lexemes: [{lexeme: domingo, base: true, n: 5}, {lexeme: sg}]}]
       reverse: |-
         (Qué hicieron [(ellos|ellas)]|Qué (ellos|ellas) hicieron) el domingo
         ¿El domingo qué hicieron ellos?
@@ -395,7 +395,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Jugaron dominó y vieron la pelota.
-      tokens: [{surface: Jugaron, lexeme: jugar, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: dominó, lexeme: dominó, feats: {Number: Sing}}, {surface: y, lexeme: y}, {surface: vieron, lexeme: ver, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 5, head: 6, rel: det}, {surface: pelota, lexeme: pelota, feats: {Number: Sing}, n: 6}]
+      tokens: [{surface: Jugaron, lexemes: [{lexeme: jugar, base: true}, {lexeme: pret}, {lexeme: 3pl}]}, {surface: dominó, lexemes: [{lexeme: dominó, base: true}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: vieron, lexemes: [{lexeme: ver, base: true}, {lexeme: pret}, {lexeme: 3pl}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: pelota, lexemes: [{lexeme: pelota, base: true, n: 6}, {lexeme: sg}]}]
       reverse: '[(Ellos|Ellas)] jugaron [al] dominó y vieron (la pelota|el béisbol|el juego)'
   translations:
     en: They played (dominoes|domino) and (watched|saw) (the baseball game|the game|baseball).
@@ -419,7 +419,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Qué bolá, Daniel? ¿Qué tú hiciste el domingo?
-          tokens: [{surface: Qué, lexeme: qué-bolá}, {surface: bolá, lexeme: qué-bolá}, {surface: Daniel, lexeme: daniel}, {surface: Qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: hiciste, lexeme: hacer, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Past, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 7, head: 8, rel: det}, {surface: domingo, lexeme: domingo, feats: {Number: Sing}, n: 8}]
+          tokens: [{surface: Qué, lexeme: qué-bolá}, {surface: bolá, lexeme: qué-bolá}, {surface: Daniel, lexeme: daniel}, {surface: Qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: hiciste, lexemes: [{lexeme: hacer, base: true}, {lexeme: pret}, {lexeme: 2sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: domingo, lexemes: [{lexeme: domingo, base: true, n: 8}, {lexeme: sg}]}]
       translations:
         en: What's up, Daniel? What did you do on Sunday?
   - line:
@@ -432,7 +432,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Fui a casa de abuela. ¿Y tú?
-          tokens: [{surface: Fui, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: a, lexeme: a, n: 2, head: 3, rel: case}, {surface: casa, lexeme: casa, feats: {Number: Sing}, n: 3}, {surface: de, lexeme: de, n: 4, head: 5, rel: case}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}, n: 5}, {surface: Y, lexeme: y}, {surface: tú, lexeme: tú}]
+          tokens: [{surface: Fui, lexemes: [{lexeme: ir, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: a, lexeme: a, n: 2, head: 3, rel: case}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 3}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 4, head: 5, rel: case}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 5}, {lexeme: sg}]}, {surface: Y, lexeme: y}, {surface: tú, lexeme: tú}]
       translations:
         en: I went to Grandma's. And you?
   - line:
@@ -440,7 +440,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Yo no fui. ¿Qué hicieron ustedes?
-          tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: fui, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: Qué, lexeme: qué}, {surface: hicieron, lexeme: hacer, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: ustedes, lexeme: ustedes, feats: {Number: Plur}}]
+          tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: fui, lexemes: [{lexeme: ir, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: Qué, lexeme: qué}, {surface: hicieron, lexemes: [{lexeme: hacer, base: true}, {lexeme: pret}, {lexeme: 3pl}]}, {surface: ustedes, lexeme: ustedes, feats: {Number: Plur}}]
       translations:
         en: I didn't go. What did you all do?
   - line:
@@ -449,7 +449,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Comimos y jugamos dominó.
-          tokens: [{surface: Comimos, lexeme: comer, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: y, lexeme: y}, {surface: jugamos, lexeme: jugar, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: dominó, lexeme: dominó, feats: {Number: Sing}}]
+          tokens: [{surface: Comimos, lexemes: [{lexeme: comer, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: y, lexeme: y}, {surface: jugamos, lexemes: [{lexeme: jugar, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: dominó, lexemes: [{lexeme: dominó, base: true}, {lexeme: sg}]}]
       translations:
         en: We ate and played dominoes.
   - choose:
@@ -465,7 +465,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Abuelo Pepe ganó?
-          tokens: [{surface: Abuelo, lexeme: abuelo, feats: {Number: Sing}}, {surface: Pepe, lexeme: pepe}, {surface: ganó, lexeme: ganar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}]
+          tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: Pepe, lexeme: pepe}, {surface: ganó, lexemes: [{lexeme: ganar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}]
       translations:
         en: Did Grandpa Pepe win?
   - line:
@@ -478,7 +478,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Sí, ganó. Yo no tuve suerte.
-          tokens: [{surface: Sí, lexeme: sí}, {surface: ganó, lexeme: ganar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: tuve, lexeme: tener, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: suerte, lexeme: suerte, feats: {Number: Sing}}]
+          tokens: [{surface: Sí, lexeme: sí}, {surface: ganó, lexemes: [{lexeme: ganar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: tuve, lexemes: [{lexeme: tener, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: suerte, lexemes: [{lexeme: suerte, base: true}, {lexeme: sg}]}]
       translations:
         en: Yes, he won. I wasn't lucky.
   - choose:
@@ -495,7 +495,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Y anoche vimos la pelota en la tele.
-          tokens: [{surface: Y, lexeme: y}, {surface: anoche, lexeme: anoche}, {surface: vimos, lexeme: ver, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: pelota, lexeme: pelota, feats: {Number: Sing}, n: 5}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 7, head: 8, rel: det}, {surface: tele, lexeme: televisión, feats: {Number: Sing}, n: 8}]
+          tokens: [{surface: Y, lexeme: y}, {surface: anoche, lexeme: anoche}, {surface: vimos, lexemes: [{lexeme: ver, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: pelota, lexemes: [{lexeme: pelota, base: true, n: 5}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: tele, lexemes: [{lexeme: televisión, base: true, n: 8}, {lexeme: sg}]}]
       translations:
         en: And last night we watched the baseball game on TV.
   - line:
@@ -503,7 +503,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Y ganó Cuba?
-          tokens: [{surface: Y, lexeme: y}, {surface: ganó, lexeme: ganar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: Cuba, lexeme: cuba}]
+          tokens: [{surface: Y, lexeme: y}, {surface: ganó, lexemes: [{lexeme: ganar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: Cuba, lexeme: cuba}]
       translations:
         en: And did Cuba win?
   - line:
@@ -511,7 +511,7 @@ stories:
       forms:
         es-Latn/standard:
           text: No, Cuba no ganó. ¡Y abuelo habló con la tele!
-          tokens: [{surface: 'No', lexeme: 'no'}, {surface: Cuba, lexeme: cuba}, {surface: 'no', lexeme: 'no'}, {surface: ganó, lexeme: ganar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: Y, lexeme: y}, {surface: abuelo, lexeme: abuelo, feats: {Number: Sing}}, {surface: habló, lexeme: hablar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: con, lexeme: con, n: 8, head: 10, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 9, head: 10, rel: det}, {surface: tele, lexeme: televisión, feats: {Number: Sing}, n: 10}]
+          tokens: [{surface: 'No', lexeme: 'no'}, {surface: Cuba, lexeme: cuba}, {surface: 'no', lexeme: 'no'}, {surface: ganó, lexemes: [{lexeme: ganar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: Y, lexeme: y}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: habló, lexemes: [{lexeme: hablar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: con, lexeme: con, n: 8, head: 10, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 9, head: 10, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: tele, lexemes: [{lexeme: televisión, base: true, n: 10}, {lexeme: sg}]}]
       translations:
         en: No, Cuba didn't win. And Grandpa talked to the TV!
   - choose:
@@ -527,7 +527,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Ese abuelo!
-          tokens: [{surface: Ese, lexeme: ese, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: abuelo, lexeme: abuelo, feats: {Number: Sing}, n: 2}]
+          tokens: [{surface: Ese, lexemes: [{lexeme: ese, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 2}, {lexeme: sg}]}]
       translations:
         en: That Grandpa!
   - line:
@@ -535,7 +535,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Abuela hizo café. ¡Fue un domingo muy cubano!
-          tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: hizo, lexeme: hacer, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: café, lexeme: café, feats: {Number: Sing}}, {surface: Fue, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 5, head: 6, rel: det}, {surface: domingo, lexeme: domingo, feats: {Number: Sing}, n: 6}, {surface: muy, lexeme: muy}, {surface: cubano, lexeme: cubano, feats: {Gender: Masc, Number: Sing}, n: 8, head: 6, rel: amod}]
+          tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: hizo, lexemes: [{lexeme: hacer, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}, {surface: Fue, lexemes: [{lexeme: ser, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: domingo, lexemes: [{lexeme: domingo, base: true, n: 6}, {lexeme: sg}]}, {surface: muy, lexeme: muy}, {surface: cubano, lexemes: [{lexeme: cubano, base: true, n: 8, head: 6, rel: amod}, {lexeme: masc}, {lexeme: sg}]}]
       translations:
         en: Grandma made coffee. It was a very Cuban Sunday!
   - line:
@@ -543,7 +543,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡El domingo yo también voy!
-          tokens: [{surface: El, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: domingo, lexeme: domingo, feats: {Number: Sing}, n: 2}, {surface: yo, lexeme: yo}, {surface: también, lexeme: también}, {surface: voy, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}]
+          tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: domingo, lexemes: [{lexeme: domingo, base: true, n: 2}, {lexeme: sg}]}, {surface: yo, lexeme: yo}, {surface: también, lexeme: también}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       translations:
         en: On Sunday I'm going too!
   - line:
@@ -551,6 +551,6 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Y tú juegas dominó con abuelo!
-          tokens: [{surface: Y, lexeme: y}, {surface: tú, lexeme: tú}, {surface: juegas, lexeme: jugar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: dominó, lexeme: dominó, feats: {Number: Sing}}, {surface: con, lexeme: con, n: 5, head: 6, rel: case}, {surface: abuelo, lexeme: abuelo, feats: {Number: Sing}, n: 6}]
+          tokens: [{surface: Y, lexeme: y}, {surface: tú, lexeme: tú}, {surface: juegas, lexemes: [{lexeme: jugar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: dominó, lexemes: [{lexeme: dominó, base: true}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 5, head: 6, rel: case}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 6}, {lexeme: sg}]}]
       translations:
         en: And you're playing dominoes with Grandpa!

@@ -7,11 +7,11 @@ title:
   en: 'La cocina cubana: Cuban cooking'
 cefr: B1
 nodes:
-- {id: es.u14.ven-a-la-cocina, kind: lesson, introduces: ['feature:Mood=Imp', 'lexeme:cocinar', 'lexeme:picadillo', 'lexeme:picar', 'lexeme:cebolla', 'lexeme:ajo', 'lexeme:carne']}
+- {id: es.u14.ven-a-la-cocina, kind: lesson, introduces: ['lexeme:imp', 'lexeme:cocinar', 'lexeme:picadillo', 'lexeme:picar', 'lexeme:cebolla', 'lexeme:ajo', 'lexeme:carne']}
 - {id: es.u14.asi-se-hace, kind: lesson, introduces: ['lexeme:se.impersonal', 'lexeme:ají', 'lexeme:freír', 'lexeme:aceite', 'lexeme:sofrito', 'lexeme:echar', 'lexeme:poco', 'lexeme:sal', 'lexeme:comino']}
 - {id: es.u14.yuca-con-mojo, kind: lesson, introduces: ['lexeme:yuca', 'lexeme:mojo', 'lexeme:naranja-agria']}
 - {id: es.u14.coman, kind: lesson, introduces: ['lexeme:ropa-vieja', 'lexeme:don', 'lexeme:ofelia', 'lexeme:olla-de-presión']}
-- {id: es.u14.no-abras, kind: lesson, introduces: ['lexeme:revolver', 'lexeme:poner', 'lexeme:abrir', 'lexeme:dormido']}
+- {id: es.u14.no-abras, kind: lesson, introduces: ['lexeme:revolver', 'lexeme:poner', 'lexeme:abrir', 'lexeme:dormido', 'lexeme:neg']}
 - {id: es.u14.story, kind: story}
 sentences:
 - id: s.u14.1
@@ -21,7 +21,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Daniel, ven a la cocina con tu hermana.
-      tokens: [{surface: Daniel, lexeme: daniel}, {surface: ven, lexeme: venir, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {surface: a, lexeme: a, n: 3, head: 5, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: cocina, lexeme: cocina, feats: {Number: Sing}, n: 5}, {surface: con, lexeme: con, n: 6, head: 8, rel: case}, {surface: tu, lexeme: tu, feats: {Gender: Fem, Number: Sing}, n: 7, head: 8, rel: det}, {surface: hermana, lexeme: hermano, feats: {Gender: Fem, Number: Sing}, n: 8}]
+      tokens: [{surface: Daniel, lexeme: daniel}, {surface: ven, lexemes: [{lexeme: venir, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: a, lexeme: a, n: 3, head: 5, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: cocina, lexemes: [{lexeme: cocina, base: true, n: 5}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 6, head: 8, rel: case}, {surface: tu, lexemes: [{lexeme: tu, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: hermana, lexemes: [{lexeme: hermano, base: true, n: 8}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: |-
         Daniel ven a la cocina con tu hermana
         Ven a la cocina con tu hermana, Daniel.
@@ -34,7 +34,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Hoy vamos a cocinar picadillo, mi vida.
-      tokens: [{surface: Hoy, lexeme: hoy}, {surface: vamos, lexeme: ir, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a}, {surface: cocinar, lexeme: cocinar, feats: {VerbForm: Inf}}, {surface: picadillo, lexeme: picadillo, feats: {Number: Sing}}, {surface: mi, lexeme: mi, feats: {Gender: Fem, Number: Sing}, n: 6, head: 7, rel: det}, {surface: vida, lexeme: vida, feats: {Number: Sing}, n: 7}]
+      tokens: [{surface: Hoy, lexeme: hoy}, {surface: vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexeme: a}, {surface: cocinar, lexemes: [{lexeme: cocinar, base: true}, {lexeme: inf}]}, {surface: picadillo, lexemes: [{lexeme: picadillo, base: true}, {lexeme: sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 7}, {lexeme: sg}]}]
       reverse: |-
         Hoy vamos a (cocinar|hacer|preparar) picadillo [mi (vida|amor|cielo)]
         Hoy nosotros vamos a cocinar picadillo, mi vida.
@@ -50,7 +50,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Primero, pica esta cebolla.
-      tokens: [{surface: Primero, lexeme: primero, feats: {Gender: Masc, Number: Sing}}, {surface: pica, lexeme: picar, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {surface: esta, lexeme: este, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: cebolla, lexeme: cebolla, feats: {Number: Sing}, n: 4}]
+      tokens: [{surface: Primero, lexemes: [{lexeme: primero, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: pica, lexemes: [{lexeme: picar, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: esta, lexemes: [{lexeme: este, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: cebolla, lexemes: [{lexeme: cebolla, base: true, n: 4}, {lexeme: sg}]}]
       reverse: Primero pica esta cebolla
   translations:
     en: First, (chop|dice|cut up) this onion.
@@ -61,7 +61,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Pica el ajo también, pero bien chiquito.
-      tokens: [{surface: Pica, lexeme: picar, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 2, head: 3, rel: det}, {surface: ajo, lexeme: ajo, feats: {Number: Sing}, n: 3}, {surface: también, lexeme: también}, {surface: pero, lexeme: pero}, {surface: bien, lexeme: bien}, {surface: chiquito, lexeme: chiquito, feats: {Gender: Masc, Number: Sing}}]
+      tokens: [{surface: Pica, lexemes: [{lexeme: picar, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: ajo, lexemes: [{lexeme: ajo, base: true, n: 3}, {lexeme: sg}]}, {surface: también, lexeme: también}, {surface: pero, lexeme: pero}, {surface: bien, lexeme: bien}, {surface: chiquito, lexemes: [{lexeme: chiquito, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: Pica el ajo también pero (bien chiquito|bien chiquitico|muy chiquito|muy pequeño|bien fino|muy fino)
   translations:
     en: (Chop|Dice|Cut up) the garlic too, but (really|very) (small|fine|finely).
@@ -70,7 +70,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela, ¿qué lleva el picadillo cubano?
-      tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: qué, lexeme: qué}, {surface: lleva, lexeme: llevar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 4, head: 5, rel: det}, {surface: picadillo, lexeme: picadillo, feats: {Number: Sing}, n: 5}, {surface: cubano, lexeme: cubano, feats: {Gender: Masc, Number: Sing}, n: 6, head: 5, rel: amod}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: qué, lexeme: qué}, {surface: lleva, lexemes: [{lexeme: llevar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: picadillo, lexemes: [{lexeme: picadillo, base: true, n: 5}, {lexeme: sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true, n: 6, head: 5, rel: amod}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: '[Abuela] qué (lleva|tiene) el picadillo cubano'
   translations:
     en: |-
@@ -81,7 +81,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El picadillo lleva carne, cebolla y ajo.
-      tokens: [{surface: El, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: picadillo, lexeme: picadillo, feats: {Number: Sing}, n: 2}, {surface: lleva, lexeme: llevar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: carne, lexeme: carne, feats: {Number: Sing}}, {surface: cebolla, lexeme: cebolla, feats: {Number: Sing}}, {surface: y, lexeme: y}, {surface: ajo, lexeme: ajo, feats: {Number: Sing}}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: picadillo, lexemes: [{lexeme: picadillo, base: true, n: 2}, {lexeme: sg}]}, {surface: lleva, lexemes: [{lexeme: llevar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: carne, lexemes: [{lexeme: carne, base: true}, {lexeme: sg}]}, {surface: cebolla, lexemes: [{lexeme: cebolla, base: true}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: ajo, lexemes: [{lexeme: ajo, base: true}, {lexeme: sg}]}]
       reverse: El picadillo (lleva|tiene) carne [molida] cebolla y ajo
   translations:
     en: |-
@@ -95,7 +95,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Toma, mi'jo, pica tú la cebolla y yo pico el ajo.
-      tokens: [{surface: Toma, lexeme: tomar, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {surface: mi'jo, lexeme: mijo, feats: {Gender: Masc, Number: Sing}}, {surface: pica, lexeme: picar, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {surface: tú, lexeme: tú}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 5, head: 6, rel: det}, {surface: cebolla, lexeme: cebolla, feats: {Number: Sing}, n: 6}, {surface: y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: pico, lexeme: picar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 10, head: 11, rel: det}, {surface: ajo, lexeme: ajo, feats: {Number: Sing}, n: 11}]
+      tokens: [{surface: Toma, lexemes: [{lexeme: tomar, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: pica, lexemes: [{lexeme: picar, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: tú, lexeme: tú}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: cebolla, lexemes: [{lexeme: cebolla, base: true, n: 6}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: pico, lexemes: [{lexeme: picar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 10, head: 11, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: ajo, lexemes: [{lexeme: ajo, base: true, n: 11}, {lexeme: sg}]}]
       reverse: '[Toma] (mi''jo|mi hijo) pica [tú] la cebolla y yo pico el ajo'
   translations:
     en: Here, (honey|sweetie|son|kiddo|my boy), you (chop|dice) the onion and (I'll|I will|I) (chop|dice) the garlic.
@@ -104,7 +104,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Cómo se hace el picadillo, abuela?
-      tokens: [{surface: Cómo, lexeme: cómo}, {surface: se, lexeme: se.impersonal}, {surface: hace, lexeme: hacer, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 4, head: 5, rel: det}, {surface: picadillo, lexeme: picadillo, feats: {Number: Sing}, n: 5}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}}]
+      tokens: [{surface: Cómo, lexeme: cómo}, {surface: se, lexeme: se.impersonal}, {surface: hace, lexemes: [{lexeme: hacer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: picadillo, lexemes: [{lexeme: picadillo, base: true, n: 5}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: (Cómo se hace|Cómo se prepara|Cómo se cocina|Cómo tú haces|Cómo haces [tú]|Cómo usted hace|Cómo hace [usted]) el picadillo [abuela]
   translations:
     en: |-
@@ -116,7 +116,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Primero se pican la cebolla y el ají.
-      tokens: [{surface: Primero, lexeme: primero, feats: {Gender: Masc, Number: Sing}}, {surface: se, lexeme: se.impersonal}, {surface: pican, lexeme: picar, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: cebolla, lexeme: cebolla, feats: {Number: Sing}, n: 5}, {surface: y, lexeme: y}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 7, head: 8, rel: det}, {surface: ají, lexeme: ají, feats: {Number: Sing}, n: 8}]
+      tokens: [{surface: Primero, lexemes: [{lexeme: primero, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: se, lexeme: se.impersonal}, {surface: pican, lexemes: [{lexeme: picar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: cebolla, lexemes: [{lexeme: cebolla, base: true, n: 5}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: el, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: ají, lexemes: [{lexeme: ají, base: true, n: 8}, {lexeme: sg}]}]
       reverse: |-
         Primero se (pican|pica) la cebolla y el (ají|pimiento)
         Primero picas la cebolla y el ají.
@@ -129,7 +129,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Después, todo se fríe en aceite.
-      tokens: [{surface: Después, lexeme: después}, {surface: todo, lexeme: todo, feats: {Gender: Masc, Number: Sing}}, {surface: se, lexeme: se.impersonal}, {surface: fríe, lexeme: freír, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: en, lexeme: en, n: 5, head: 6, rel: case}, {surface: aceite, lexeme: aceite, feats: {Number: Sing}, n: 6}]
+      tokens: [{surface: Después, lexeme: después}, {surface: todo, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: se, lexeme: se.impersonal}, {surface: fríe, lexemes: [{lexeme: freír, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 5, head: 6, rel: case}, {surface: aceite, lexemes: [{lexeme: aceite, base: true, n: 6}, {lexeme: sg}]}]
       reverse: |-
         Después todo se fríe en aceite
         Después se fríe todo en aceite
@@ -141,7 +141,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El sofrito se hace con ajo, cebolla y ají.
-      tokens: [{surface: El, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: sofrito, lexeme: sofrito, feats: {Number: Sing}, n: 2}, {surface: se, lexeme: se.impersonal}, {surface: hace, lexeme: hacer, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: con, lexeme: con, n: 5, head: 6, rel: case}, {surface: ajo, lexeme: ajo, feats: {Number: Sing}, n: 6}, {surface: cebolla, lexeme: cebolla, feats: {Number: Sing}}, {surface: y, lexeme: y}, {surface: ají, lexeme: ají, feats: {Number: Sing}}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: sofrito, lexemes: [{lexeme: sofrito, base: true, n: 2}, {lexeme: sg}]}, {surface: se, lexeme: se.impersonal}, {surface: hace, lexemes: [{lexeme: hacer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: con, lexeme: con, n: 5, head: 6, rel: case}, {surface: ajo, lexemes: [{lexeme: ajo, base: true, n: 6}, {lexeme: sg}]}, {surface: cebolla, lexemes: [{lexeme: cebolla, base: true}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: ají, lexemes: [{lexeme: ají, base: true}, {lexeme: sg}]}]
       reverse: El sofrito se hace con ajo cebolla y (ají|pimiento)
   translations:
     en: |-
@@ -154,7 +154,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ahora échale la carne al sofrito.
-      tokens: [{surface: Ahora, lexeme: ahora}, {surface: échale, lexemes: [{lexeme: echar, surface: écha, base: true, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {lexeme: le, surface: le}]}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: carne, lexeme: carne, feats: {Number: Sing}, n: 5}, {surface: al, lexeme: al, n: 6, head: 7, rel: case}, {surface: sofrito, lexeme: sofrito, feats: {Number: Sing}, n: 7}]
+      tokens: [{surface: Ahora, lexeme: ahora}, {surface: échale, lexemes: [{lexeme: echar, surface: écha, base: true}, {lexeme: imp}, {lexeme: 2sg}, {lexeme: le, surface: le}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: carne, lexemes: [{lexeme: carne, base: true, n: 5}, {lexeme: sg}]}, {surface: al, lexeme: al, n: 6, head: 7, rel: case}, {surface: sofrito, lexemes: [{lexeme: sofrito, base: true, n: 7}, {lexeme: sg}]}]
       reverse: |-
         Ahora (échale|echa|agrégale|agrega|ponle|pon) la carne al sofrito
         Ahora añádele la carne al sofrito.
@@ -165,7 +165,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Después se echa un poco de sal.
-      tokens: [{surface: Después, lexeme: después}, {surface: se, lexeme: se.impersonal}, {surface: echa, lexeme: echar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}}, {surface: poco, lexeme: poco}, {surface: de, lexeme: de, n: 6, head: 7, rel: case}, {surface: sal, lexeme: sal, feats: {Number: Sing}, n: 7}]
+      tokens: [{surface: Después, lexeme: después}, {surface: se, lexeme: se.impersonal}, {surface: echa, lexemes: [{lexeme: echar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: poco, lexeme: poco}, {surface: de, lexeme: de, n: 6, head: 7, rel: case}, {surface: sal, lexemes: [{lexeme: sal, base: true, n: 7}, {lexeme: sg}]}]
       reverse: |-
         Después se (echa|pone|le echa|le pone) (un poco|un poquito|un chin) de sal
         Después le echas un poco de sal.
@@ -182,7 +182,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Échale comino también, pero no mucho.
-      tokens: [{surface: Échale, lexemes: [{lexeme: echar, surface: Écha, base: true, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {lexeme: le, surface: le}]}, {surface: comino, lexeme: comino, feats: {Number: Sing}}, {surface: también, lexeme: también}, {surface: pero, lexeme: pero}, {surface: 'no', lexeme: 'no'}, {surface: mucho, lexeme: mucho, feats: {Gender: Masc, Number: Sing}}]
+      tokens: [{surface: Échale, lexemes: [{lexeme: echar, surface: Écha, base: true}, {lexeme: imp}, {lexeme: 2sg}, {lexeme: le, surface: le}]}, {surface: comino, lexemes: [{lexeme: comino, base: true}, {lexeme: sg}]}, {surface: también, lexeme: también}, {surface: pero, lexeme: pero}, {surface: 'no', lexeme: 'no'}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         (Échale|Echa|Ponle|Pon) comino también pero no (mucho|demasiado)
         Agrega comino también, pero no mucho.
@@ -195,7 +195,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Me gusta mucho la yuca con mojo.
-      tokens: [{surface: Me, lexeme: me}, {surface: gusta, lexeme: gustar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mucho, lexeme: mucho}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: yuca, lexeme: yuca, feats: {Number: Sing}, n: 5}, {surface: con, lexeme: con, n: 6, head: 7, rel: case}, {surface: mojo, lexeme: mojo, feats: {Number: Sing}, n: 7}]
+      tokens: [{surface: Me, lexeme: me}, {surface: gusta, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexeme: mucho}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: yuca, lexemes: [{lexeme: yuca, base: true, n: 5}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 6, head: 7, rel: case}, {surface: mojo, lexemes: [{lexeme: mojo, base: true, n: 7}, {lexeme: sg}]}]
       reverse: |-
         Me gusta mucho la yuca con mojo
         Me encanta la yuca con mojo
@@ -209,7 +209,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El mojo se hace con ajo y naranja agria.
-      tokens: [{surface: El, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: mojo, lexeme: mojo, feats: {Number: Sing}, n: 2}, {surface: se, lexeme: se.impersonal}, {surface: hace, lexeme: hacer, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: con, lexeme: con, n: 5, head: 6, rel: case}, {surface: ajo, lexeme: ajo, feats: {Number: Sing}, n: 6}, {surface: y, lexeme: y}, {surface: naranja, lexeme: naranja-agria}, {surface: agria, lexeme: naranja-agria}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: mojo, lexemes: [{lexeme: mojo, base: true, n: 2}, {lexeme: sg}]}, {surface: se, lexeme: se.impersonal}, {surface: hace, lexemes: [{lexeme: hacer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: con, lexeme: con, n: 5, head: 6, rel: case}, {surface: ajo, lexemes: [{lexeme: ajo, base: true, n: 6}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: naranja, lexeme: naranja-agria}, {surface: agria, lexeme: naranja-agria}]
       reverse: El mojo se hace con ajo y naranja agria
   translations:
     en: |-
@@ -221,7 +221,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: En Miami se vende mojo en pomos, pero Abuela lo hace.
-      tokens: [{surface: En, lexeme: en, n: 1, head: 2, rel: case}, {surface: Miami, lexeme: miami, n: 2}, {surface: se, lexeme: se.impersonal}, {surface: vende, lexeme: vender, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mojo, lexeme: mojo, feats: {Number: Sing}}, {surface: en, lexeme: en, n: 6, head: 7, rel: case}, {surface: pomos, lexeme: pomo, feats: {Number: Plur}, n: 7}, {surface: pero, lexeme: pero}, {surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: lo, lexeme: lo}, {surface: hace, lexeme: hacer, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: En, lexeme: en, n: 1, head: 2, rel: case}, {surface: Miami, lexeme: miami, n: 2}, {surface: se, lexeme: se.impersonal}, {surface: vende, lexemes: [{lexeme: vender, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mojo, lexemes: [{lexeme: mojo, base: true}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 6, head: 7, rel: case}, {surface: pomos, lexemes: [{lexeme: pomo, base: true, n: 7}, {lexeme: pl}]}, {surface: pero, lexeme: pero}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: lo, lexeme: lo}, {surface: hace, lexemes: [{lexeme: hacer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       reverse: En Miami (se vende|venden) mojo en (pomos|botellas|frascos) pero (Abuela|mi abuela|la abuela) lo hace [en casa]
   translations:
     en: In Miami (they sell mojo|mojo is sold|you can buy mojo) in (bottles|jars), but (Grandma|Abuela|my grandma) makes it [herself].
@@ -232,7 +232,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Pica el ajo y échalo en la naranja agria.
-      tokens: [{surface: Pica, lexeme: picar, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 2, head: 3, rel: det}, {surface: ajo, lexeme: ajo, feats: {Number: Sing}, n: 3}, {surface: y, lexeme: y}, {surface: échalo, lexemes: [{lexeme: echar, surface: écha, base: true, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {lexeme: lo, surface: lo}]}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 8, head: 9, rel: det}, {surface: naranja, lexeme: naranja-agria, n: 9}, {surface: agria, lexeme: naranja-agria}]
+      tokens: [{surface: Pica, lexemes: [{lexeme: picar, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: ajo, lexemes: [{lexeme: ajo, base: true, n: 3}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: échalo, lexemes: [{lexeme: echar, surface: écha, base: true}, {lexeme: imp}, {lexeme: 2sg}, {lexeme: lo, surface: lo}]}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: naranja, lexeme: naranja-agria, n: 9}, {surface: agria, lexeme: naranja-agria}]
       reverse: |-
         Pica el ajo y échalo en la naranja agria
         Pica el ajo y ponlo en la naranja agria.
@@ -246,7 +246,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Después, fríe el ajo un poco en el aceite.
-      tokens: [{surface: Después, lexeme: después}, {surface: fríe, lexeme: freír, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: ajo, lexeme: ajo, feats: {Number: Sing}, n: 4}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}}, {surface: poco, lexeme: poco}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 8, head: 9, rel: det}, {surface: aceite, lexeme: aceite, feats: {Number: Sing}, n: 9}]
+      tokens: [{surface: Después, lexeme: después}, {surface: fríe, lexemes: [{lexeme: freír, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: ajo, lexemes: [{lexeme: ajo, base: true, n: 4}, {lexeme: sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: poco, lexeme: poco}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: aceite, lexemes: [{lexeme: aceite, base: true, n: 9}, {lexeme: sg}]}]
       reverse: |-
         Después fríe el ajo un poco en [el] aceite
         Después fríe un poco el ajo en [el] aceite
@@ -259,7 +259,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ahora échale el mojo a la yuca.
-      tokens: [{surface: Ahora, lexeme: ahora}, {surface: échale, lexemes: [{lexeme: echar, surface: écha, base: true, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {lexeme: le, surface: le}]}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 4, head: 5, rel: det}, {surface: mojo, lexeme: mojo, feats: {Number: Sing}, n: 5}, {surface: a, lexeme: a, n: 6, head: 8, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 7, head: 8, rel: det}, {surface: yuca, lexeme: yuca, feats: {Number: Sing}, n: 8}]
+      tokens: [{surface: Ahora, lexeme: ahora}, {surface: échale, lexemes: [{lexeme: echar, surface: écha, base: true}, {lexeme: imp}, {lexeme: 2sg}, {lexeme: le, surface: le}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: mojo, lexemes: [{lexeme: mojo, base: true, n: 5}, {lexeme: sg}]}, {surface: a, lexeme: a, n: 6, head: 8, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: yuca, lexemes: [{lexeme: yuca, base: true, n: 8}, {lexeme: sg}]}]
       reverse: Ahora (échale|echa|ponle|pon) el mojo a la yuca
   translations:
     en: Now (pour|put) the mojo (on|over) the (yuca|cassava).
@@ -268,7 +268,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¡Qué rica está esta yuca, abuela!
-      tokens: [{surface: Qué, lexeme: qué}, {surface: rica, lexeme: rico, feats: {Gender: Fem, Number: Sing}}, {surface: está, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: esta, lexeme: este, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: yuca, lexeme: yuca, feats: {Number: Sing}, n: 5}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}}]
+      tokens: [{surface: Qué, lexeme: qué}, {surface: rica, lexemes: [{lexeme: rico, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: esta, lexemes: [{lexeme: este, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: yuca, lexemes: [{lexeme: yuca, base: true, n: 5}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: Qué rica (está|quedó) esta yuca [abuela]
   translations:
     en: |-
@@ -281,7 +281,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Lili y Daniel, vengan a comer.
-      tokens: [{surface: Lili, lexeme: lili}, {surface: y, lexeme: y}, {surface: Daniel, lexeme: daniel}, {surface: vengan, lexeme: venir, feats: {Mood: Imp, Number: Plur, Person: '3', VerbForm: Fin}}, {surface: a, lexeme: a}, {surface: comer, lexeme: comer, feats: {VerbForm: Inf}}]
+      tokens: [{surface: Lili, lexeme: lili}, {surface: y, lexeme: y}, {surface: Daniel, lexeme: daniel}, {surface: vengan, lexemes: [{lexeme: venir, base: true}, {lexeme: imp}, {lexeme: 3pl}]}, {surface: a, lexeme: a}, {surface: comer, lexemes: [{lexeme: comer, base: true}, {lexeme: inf}]}]
       reverse: |-
         (Lili y Daniel|Daniel y Lili) vengan a comer
         Vengan a comer, Lili y Daniel.
@@ -294,7 +294,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¡Coman, coman! Hay mucha ropa vieja.
-      tokens: [{surface: Coman, lexeme: comer, feats: {Mood: Imp, Number: Plur, Person: '3', VerbForm: Fin}}, {surface: coman, lexeme: comer, feats: {Mood: Imp, Number: Plur, Person: '3', VerbForm: Fin}}, {surface: Hay, lexeme: hay, feats: {VerbForm: Inf}}, {surface: mucha, lexeme: mucho, feats: {Gender: Fem, Number: Sing}}, {surface: ropa, lexeme: ropa-vieja}, {surface: vieja, lexeme: ropa-vieja}]
+      tokens: [{surface: Coman, lexemes: [{lexeme: comer, base: true}, {lexeme: imp}, {lexeme: 3pl}]}, {surface: coman, lexemes: [{lexeme: comer, base: true}, {lexeme: imp}, {lexeme: 3pl}]}, {surface: Hay, lexemes: [{lexeme: hay, base: true}, {lexeme: inf}]}, {surface: mucha, lexemes: [{lexeme: mucho, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: ropa, lexeme: ropa-vieja}, {surface: vieja, lexeme: ropa-vieja}]
       reverse: Coman [coman] hay mucha ropa vieja
   translations:
     en: |-
@@ -308,7 +308,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Venga, doña Ofelia, coma con nosotros.
-      tokens: [{surface: Venga, lexeme: venir, feats: {Mood: Imp, Number: Sing, Person: '3', VerbForm: Fin}}, {surface: doña, lexeme: don, feats: {Gender: Fem, Number: Sing}}, {surface: Ofelia, lexeme: ofelia}, {surface: coma, lexeme: comer, feats: {Mood: Imp, Number: Sing, Person: '3', VerbForm: Fin}}, {surface: con, lexeme: con, n: 5, head: 6, rel: case}, {surface: nosotros, lexeme: nosotros, feats: {Number: Plur}, n: 6}]
+      tokens: [{surface: Venga, lexemes: [{lexeme: venir, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: doña, lexemes: [{lexeme: don, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}, {surface: coma, lexemes: [{lexeme: comer, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: con, lexeme: con, n: 5, head: 6, rel: case}, {surface: nosotros, lexeme: nosotros, feats: {Number: Plur}, n: 6}]
       reverse: |-
         Venga doña Ofelia [y] coma con nosotros
         Doña Ofelia venga [y] coma con nosotros
@@ -324,7 +324,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Doña Ofelia, coma un poco de ropa vieja.
-      tokens: [{surface: Doña, lexeme: don, feats: {Gender: Fem, Number: Sing}}, {surface: Ofelia, lexeme: ofelia}, {surface: coma, lexeme: comer, feats: {Mood: Imp, Number: Sing, Person: '3', VerbForm: Fin}}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}}, {surface: poco, lexeme: poco}, {surface: de, lexeme: de, n: 6, head: 7, rel: case}, {surface: ropa, lexeme: ropa-vieja, n: 7}, {surface: vieja, lexeme: ropa-vieja}]
+      tokens: [{surface: Doña, lexemes: [{lexeme: don, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}, {surface: coma, lexemes: [{lexeme: comer, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: poco, lexeme: poco}, {surface: de, lexeme: de, n: 6, head: 7, rel: case}, {surface: ropa, lexeme: ropa-vieja, n: 7}, {surface: vieja, lexeme: ropa-vieja}]
       reverse: |-
         Doña Ofelia (coma|pruebe|sírvase) un (poco|poquito) de ropa vieja
         Coma un poco de ropa vieja, doña Ofelia.
@@ -338,7 +338,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Tome un cafecito con nosotros, doña Ofelia.
-      tokens: [{surface: Tome, lexeme: tomar, feats: {Mood: Imp, Number: Sing, Person: '3', VerbForm: Fin}}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 2, head: 3, rel: det}, {surface: cafecito, lexeme: cafecito, feats: {Number: Sing}, n: 3}, {surface: con, lexeme: con, n: 4, head: 5, rel: case}, {surface: nosotros, lexeme: nosotros, feats: {Number: Plur}, n: 5}, {surface: doña, lexeme: don, feats: {Gender: Fem, Number: Sing}}, {surface: Ofelia, lexeme: ofelia}]
+      tokens: [{surface: Tome, lexemes: [{lexeme: tomar, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: cafecito, lexemes: [{lexeme: cafecito, base: true, n: 3}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 4, head: 5, rel: case}, {surface: nosotros, lexeme: nosotros, feats: {Number: Plur}, n: 5}, {surface: doña, lexemes: [{lexeme: don, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}]
       reverse: |-
         Tome un (cafecito|café) con nosotros doña Ofelia
         Doña Ofelia tome un (cafecito|café) con nosotros
@@ -349,7 +349,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: La ropa vieja se cocina en la olla de presión.
-      tokens: [{surface: La, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 1, head: 2, rel: det}, {surface: ropa, lexeme: ropa-vieja, n: 2}, {surface: vieja, lexeme: ropa-vieja}, {surface: se, lexeme: se.impersonal}, {surface: cocina, lexeme: cocinar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 7, head: 8, rel: det}, {surface: olla, lexeme: olla-de-presión, n: 8}, {surface: de, lexeme: olla-de-presión}, {surface: presión, lexeme: olla-de-presión}]
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: ropa, lexeme: ropa-vieja, n: 2}, {surface: vieja, lexeme: ropa-vieja}, {surface: se, lexeme: se.impersonal}, {surface: cocina, lexemes: [{lexeme: cocinar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: olla, lexeme: olla-de-presión, n: 8}, {surface: de, lexeme: olla-de-presión}, {surface: presión, lexeme: olla-de-presión}]
       reverse: La ropa vieja se (cocina|hace|prepara) en la olla de presión
   translations:
     en: |-
@@ -363,7 +363,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Doña Ofelia, lleve un poco de picadillo para su casa.
-      tokens: [{surface: Doña, lexeme: don, feats: {Gender: Fem, Number: Sing}}, {surface: Ofelia, lexeme: ofelia}, {surface: lleve, lexeme: llevar, feats: {Mood: Imp, Number: Sing, Person: '3', VerbForm: Fin}}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}}, {surface: poco, lexeme: poco}, {surface: de, lexeme: de, n: 6, head: 7, rel: case}, {surface: picadillo, lexeme: picadillo, feats: {Number: Sing}, n: 7}, {surface: para, lexeme: para, n: 8, head: 10, rel: case}, {surface: su, lexeme: su, feats: {Gender: Fem, Number: Sing}, n: 9, head: 10, rel: det}, {surface: casa, lexeme: casa, feats: {Number: Sing}, n: 10}]
+      tokens: [{surface: Doña, lexemes: [{lexeme: don, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}, {surface: lleve, lexemes: [{lexeme: llevar, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: poco, lexeme: poco}, {surface: de, lexeme: de, n: 6, head: 7, rel: case}, {surface: picadillo, lexemes: [{lexeme: picadillo, base: true, n: 7}, {lexeme: sg}]}, {surface: para, lexeme: para, n: 8, head: 10, rel: case}, {surface: su, lexemes: [{lexeme: su, base: true, n: 9, head: 10, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 10}, {lexeme: sg}]}]
       reverse: |-
         Doña Ofelia (lleve|llévese) un (poco|poquito) de picadillo (para su casa|para la casa|a su casa)
         Lleve un poco de picadillo para su casa, doña Ofelia.
@@ -376,7 +376,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: No eches mucha sal al picadillo.
-      tokens: [{surface: 'No', lexeme: 'no'}, {surface: eches, lexeme: echar, feats: {Mood: Imp, Number: Sing, Person: '2', Polarity: Neg, VerbForm: Fin}}, {surface: mucha, lexeme: mucho, feats: {Gender: Fem, Number: Sing}}, {surface: sal, lexeme: sal, feats: {Number: Sing}}, {surface: al, lexeme: al, n: 5, head: 6, rel: case}, {surface: picadillo, lexeme: picadillo, feats: {Number: Sing}, n: 6}]
+      tokens: [{surface: 'No', lexeme: 'no'}, {surface: eches, lexemes: [{lexeme: echar, base: true}, {lexeme: imp}, {lexeme: neg}, {lexeme: 2sg}]}, {surface: mucha, lexemes: [{lexeme: mucho, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: sal, lexemes: [{lexeme: sal, base: true}, {lexeme: sg}]}, {surface: al, lexeme: al, n: 5, head: 6, rel: case}, {surface: picadillo, lexemes: [{lexeme: picadillo, base: true, n: 6}, {lexeme: sg}]}]
       reverse: |-
         No (le eches|eches|le pongas|pongas) (mucha|tanta|demasiada) sal al picadillo
         No eches mucha sal en el picadillo.
@@ -389,7 +389,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Revuelve el picadillo, pero no revuelvas el arroz.
-      tokens: [{surface: Revuelve, lexeme: revolver, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 2, head: 3, rel: det}, {surface: picadillo, lexeme: picadillo, feats: {Number: Sing}, n: 3}, {surface: pero, lexeme: pero}, {surface: 'no', lexeme: 'no'}, {surface: revuelvas, lexeme: revolver, feats: {Mood: Imp, Number: Sing, Person: '2', Polarity: Neg, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 7, head: 8, rel: det}, {surface: arroz, lexeme: arroz, feats: {Number: Sing}, n: 8}]
+      tokens: [{surface: Revuelve, lexemes: [{lexeme: revolver, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: picadillo, lexemes: [{lexeme: picadillo, base: true, n: 3}, {lexeme: sg}]}, {surface: pero, lexeme: pero}, {surface: 'no', lexeme: 'no'}, {surface: revuelvas, lexemes: [{lexeme: revolver, base: true}, {lexeme: imp}, {lexeme: neg}, {lexeme: 2sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true, n: 8}, {lexeme: sg}]}]
       reverse: Revuelve el picadillo pero no revuelvas el arroz
   translations:
     en: Stir the picadillo, but (don't|do not) stir the rice.
@@ -400,7 +400,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Pon los frijoles negros en la olla de presión.
-      tokens: [{surface: Pon, lexeme: poner, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {surface: los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 2, head: 3, rel: det}, {surface: frijoles, lexeme: frijol, feats: {Number: Plur}, n: 3}, {surface: negros, lexeme: negro, feats: {Gender: Masc, Number: Plur}, n: 4, head: 3, rel: amod}, {surface: en, lexeme: en, n: 5, head: 7, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 6, head: 7, rel: det}, {surface: olla, lexeme: olla-de-presión, n: 7}, {surface: de, lexeme: olla-de-presión}, {surface: presión, lexeme: olla-de-presión}]
+      tokens: [{surface: Pon, lexemes: [{lexeme: poner, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: frijoles, lexemes: [{lexeme: frijol, base: true, n: 3}, {lexeme: pl}]}, {surface: negros, lexemes: [{lexeme: negro, base: true, n: 4, head: 3, rel: amod}, {lexeme: masc}, {lexeme: pl}]}, {surface: en, lexeme: en, n: 5, head: 7, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: olla, lexeme: olla-de-presión, n: 7}, {surface: de, lexeme: olla-de-presión}, {surface: presión, lexeme: olla-de-presión}]
       reverse: (Pon|Echa) los frijoles negros en la olla de presión
   translations:
     en: Put the black beans (in|into) the pressure cooker.
@@ -411,7 +411,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: No abras la olla de presión ahora, mi vida.
-      tokens: [{surface: 'No', lexeme: 'no'}, {surface: abras, lexeme: abrir, feats: {Mood: Imp, Number: Sing, Person: '2', Polarity: Neg, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: olla, lexeme: olla-de-presión, n: 4}, {surface: de, lexeme: olla-de-presión}, {surface: presión, lexeme: olla-de-presión}, {surface: ahora, lexeme: ahora}, {surface: mi, lexeme: mi, feats: {Gender: Fem, Number: Sing}, n: 8, head: 9, rel: det}, {surface: vida, lexeme: vida, feats: {Number: Sing}, n: 9}]
+      tokens: [{surface: 'No', lexeme: 'no'}, {surface: abras, lexemes: [{lexeme: abrir, base: true}, {lexeme: imp}, {lexeme: neg}, {lexeme: 2sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: olla, lexeme: olla-de-presión, n: 4}, {surface: de, lexeme: olla-de-presión}, {surface: presión, lexeme: olla-de-presión}, {surface: ahora, lexeme: ahora}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 9}, {lexeme: sg}]}]
       reverse: No abras la olla de presión ahora [mi (vida|amor|cielo)]
   translations:
     en: |-
@@ -425,7 +425,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Doña Ofelia, no abra la olla de presión, por favor.
-      tokens: [{surface: Doña, lexeme: don, feats: {Gender: Fem, Number: Sing}}, {surface: Ofelia, lexeme: ofelia}, {surface: 'no', lexeme: 'no'}, {surface: abra, lexeme: abrir, feats: {Mood: Imp, Number: Sing, Polarity: Neg, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 5, head: 6, rel: det}, {surface: olla, lexeme: olla-de-presión, n: 6}, {surface: de, lexeme: olla-de-presión}, {surface: presión, lexeme: olla-de-presión}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}]
+      tokens: [{surface: Doña, lexemes: [{lexeme: don, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}, {surface: 'no', lexeme: 'no'}, {surface: abra, lexemes: [{lexeme: abrir, base: true}, {lexeme: imp}, {lexeme: neg}, {lexeme: sg.verb}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: olla, lexeme: olla-de-presión, n: 6}, {surface: de, lexeme: olla-de-presión}, {surface: presión, lexeme: olla-de-presión}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}]
       reverse: |-
         Doña Ofelia no abra la olla de presión por favor
         Doña Ofelia por favor no abra la olla de presión
@@ -441,7 +441,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Haz los frijoles hoy y cómelos mañana.
-      tokens: [{surface: Haz, lexeme: hacer, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {surface: los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 2, head: 3, rel: det}, {surface: frijoles, lexeme: frijol, feats: {Number: Plur}, n: 3}, {surface: hoy, lexeme: hoy}, {surface: y, lexeme: y}, {surface: cómelos, lexemes: [{lexeme: comer, surface: cóme, base: true, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {lexeme: lo, surface: los, feats: {Number: Plur}}]}, {surface: mañana, lexeme: mañana}]
+      tokens: [{surface: Haz, lexemes: [{lexeme: hacer, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: frijoles, lexemes: [{lexeme: frijol, base: true, n: 3}, {lexeme: pl}]}, {surface: hoy, lexeme: hoy}, {surface: y, lexeme: y}, {surface: cómelos, lexemes: [{lexeme: comer, surface: cóme, base: true}, {lexeme: imp}, {lexeme: 2sg}, {lexeme: lo, surface: los, feats: {Number: Plur}}]}, {surface: mañana, lexeme: mañana}]
       reverse: Haz los frijoles hoy y cómelos mañana
   translations:
     en: (Make|Cook) the beans today and eat them tomorrow.
@@ -450,7 +450,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Los frijoles negros dormidos están muy ricos.
-      tokens: [{surface: Los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 1, head: 2, rel: det}, {surface: frijoles, lexeme: frijol, feats: {Number: Plur}, n: 2}, {surface: negros, lexeme: negro, feats: {Gender: Masc, Number: Plur}, n: 3, head: 2, rel: amod}, {surface: dormidos, lexeme: dormido, feats: {Gender: Masc, Number: Plur}}, {surface: están, lexeme: estar, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: muy, lexeme: muy}, {surface: ricos, lexeme: rico, feats: {Gender: Masc, Number: Plur}}]
+      tokens: [{surface: Los, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: frijoles, lexemes: [{lexeme: frijol, base: true, n: 2}, {lexeme: pl}]}, {surface: negros, lexemes: [{lexeme: negro, base: true, n: 3, head: 2, rel: amod}, {lexeme: masc}, {lexeme: pl}]}, {surface: dormidos, lexemes: [{lexeme: dormido, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: están, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: muy, lexeme: muy}, {surface: ricos, lexemes: [{lexeme: rico, base: true}, {lexeme: masc}, {lexeme: pl}]}]
       reverse: Los frijoles negros dormidos (están muy ricos|están riquísimos|son muy ricos|saben muy ricos)
   translations:
     en: |-
@@ -485,7 +485,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Abuela, quiero hacer frijoles negros. ¿Cómo se hacen?
-          tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: quiero, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: hacer, lexeme: hacer, feats: {VerbForm: Inf}}, {surface: frijoles, lexeme: frijol, feats: {Number: Plur}, n: 4}, {surface: negros, lexeme: negro, feats: {Gender: Masc, Number: Plur}, n: 5, head: 4, rel: amod}, {surface: Cómo, lexeme: cómo}, {surface: se, lexeme: se.impersonal}, {surface: hacen, lexeme: hacer, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}]
+          tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: hacer, lexemes: [{lexeme: hacer, base: true}, {lexeme: inf}]}, {surface: frijoles, lexemes: [{lexeme: frijol, base: true, n: 4}, {lexeme: pl}]}, {surface: negros, lexemes: [{lexeme: negro, base: true, n: 5, head: 4, rel: amod}, {lexeme: masc}, {lexeme: pl}]}, {surface: Cómo, lexeme: cómo}, {surface: se, lexeme: se.impersonal}, {surface: hacen, lexemes: [{lexeme: hacer, base: true}, {lexeme: pres}, {lexeme: 3pl}]}]
       translations:
         en: Grandma, I want to make black beans. How do you make them?
   - line:
@@ -493,7 +493,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Ven a la cocina, mi'jo. Primero, pon los frijoles en la olla de presión.
-          tokens: [{surface: Ven, lexeme: venir, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {surface: a, lexeme: a, n: 2, head: 4, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: cocina, lexeme: cocina, feats: {Number: Sing}, n: 4}, {surface: mi'jo, lexeme: mijo, feats: {Gender: Masc, Number: Sing}}, {surface: Primero, lexeme: primero, feats: {Gender: Masc, Number: Sing}}, {surface: pon, lexeme: poner, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {surface: los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 8, head: 9, rel: det}, {surface: frijoles, lexeme: frijol, feats: {Number: Plur}, n: 9}, {surface: en, lexeme: en, n: 10, head: 12, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 11, head: 12, rel: det}, {surface: olla, lexeme: olla-de-presión, n: 12}, {surface: de, lexeme: olla-de-presión}, {surface: presión, lexeme: olla-de-presión}]
+          tokens: [{surface: Ven, lexemes: [{lexeme: venir, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: a, lexeme: a, n: 2, head: 4, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: cocina, lexemes: [{lexeme: cocina, base: true, n: 4}, {lexeme: sg}]}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Primero, lexemes: [{lexeme: primero, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: pon, lexemes: [{lexeme: poner, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: frijoles, lexemes: [{lexeme: frijol, base: true, n: 9}, {lexeme: pl}]}, {surface: en, lexeme: en, n: 10, head: 12, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 11, head: 12, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: olla, lexeme: olla-de-presión, n: 12}, {surface: de, lexeme: olla-de-presión}, {surface: presión, lexeme: olla-de-presión}]
       translations:
         en: Come to the kitchen, honey. First, put the beans in the pressure cooker.
   - line:
@@ -501,7 +501,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Y el sofrito? ¿Cómo se hace?
-          tokens: [{surface: Y, lexeme: y}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 2, head: 3, rel: det}, {surface: sofrito, lexeme: sofrito, feats: {Number: Sing}, n: 3}, {surface: Cómo, lexeme: cómo}, {surface: se, lexeme: se.impersonal}, {surface: hace, lexeme: hacer, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}]
+          tokens: [{surface: Y, lexeme: y}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: sofrito, lexemes: [{lexeme: sofrito, base: true, n: 3}, {lexeme: sg}]}, {surface: Cómo, lexeme: cómo}, {surface: se, lexeme: se.impersonal}, {surface: hace, lexemes: [{lexeme: hacer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       translations:
         en: And the sofrito? How do you make it?
   - line:
@@ -509,7 +509,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Pica la cebolla, el ají y el ajo.
-          tokens: [{surface: Pica, lexeme: picar, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 2, head: 3, rel: det}, {surface: cebolla, lexeme: cebolla, feats: {Number: Sing}, n: 3}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 4, head: 5, rel: det}, {surface: ají, lexeme: ají, feats: {Number: Sing}, n: 5}, {surface: y, lexeme: y}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 7, head: 8, rel: det}, {surface: ajo, lexeme: ajo, feats: {Number: Sing}, n: 8}]
+          tokens: [{surface: Pica, lexemes: [{lexeme: picar, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: cebolla, lexemes: [{lexeme: cebolla, base: true, n: 3}, {lexeme: sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: ají, lexemes: [{lexeme: ají, base: true, n: 5}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: el, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: ajo, lexemes: [{lexeme: ajo, base: true, n: 8}, {lexeme: sg}]}]
       translations:
         en: Chop the onion, the pepper and the garlic.
   - line:
@@ -517,7 +517,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Después, fríe todo en un poco de aceite.
-          tokens: [{surface: Después, lexeme: después}, {surface: fríe, lexeme: freír, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {surface: todo, lexeme: todo, feats: {Gender: Masc, Number: Sing}}, {surface: en, lexeme: en, n: 4, head: 6, rel: case}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}}, {surface: poco, lexeme: poco, n: 6}, {surface: de, lexeme: de, n: 7, head: 8, rel: case}, {surface: aceite, lexeme: aceite, feats: {Number: Sing}, n: 8}]
+          tokens: [{surface: Después, lexeme: después}, {surface: fríe, lexemes: [{lexeme: freír, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: todo, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 4, head: 6, rel: case}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: poco, lexeme: poco, n: 6}, {surface: de, lexeme: de, n: 7, head: 8, rel: case}, {surface: aceite, lexemes: [{lexeme: aceite, base: true, n: 8}, {lexeme: sg}]}]
       translations:
         en: Then fry it all in a little oil.
   - line:
@@ -526,7 +526,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Abuela, ¿cuánto comino se echa?
-          tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: cuánto, lexeme: cuánto, feats: {Gender: Masc, Number: Sing}}, {surface: comino, lexeme: comino, feats: {Number: Sing}}, {surface: se, lexeme: se.impersonal}, {surface: echa, lexeme: echar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}]
+          tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: cuánto, lexemes: [{lexeme: cuánto, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: comino, lexemes: [{lexeme: comino, base: true}, {lexeme: sg}]}, {surface: se, lexeme: se.impersonal}, {surface: echa, lexemes: [{lexeme: echar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       translations:
         en: Grandma, how much cumin do you put in?
   - line:
@@ -540,7 +540,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Un poco. ¡No eches mucho!
-          tokens: [{surface: Un, lexeme: un, feats: {Gender: Masc, Number: Sing}}, {surface: poco, lexeme: poco}, {surface: 'No', lexeme: 'no'}, {surface: eches, lexeme: echar, feats: {Mood: Imp, Number: Sing, Person: '2', Polarity: Neg, VerbForm: Fin}}, {surface: mucho, lexeme: mucho, feats: {Gender: Masc, Number: Sing}}]
+          tokens: [{surface: Un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: poco, lexeme: poco}, {surface: 'No', lexeme: 'no'}, {surface: eches, lexemes: [{lexeme: echar, base: true}, {lexeme: imp}, {lexeme: neg}, {lexeme: 2sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       translations:
         en: A little. Don't put in too much!
   - choose:
@@ -556,7 +556,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Abuela, ¿puedo abrir la olla de presión ahora?
-          tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: puedo, lexeme: poder, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: abrir, lexeme: abrir, feats: {VerbForm: Inf}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: olla, lexeme: olla-de-presión, n: 5}, {surface: de, lexeme: olla-de-presión}, {surface: presión, lexeme: olla-de-presión}, {surface: ahora, lexeme: ahora}]
+          tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: puedo, lexemes: [{lexeme: poder, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: abrir, lexemes: [{lexeme: abrir, base: true}, {lexeme: inf}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: olla, lexeme: olla-de-presión, n: 5}, {surface: de, lexeme: olla-de-presión}, {surface: presión, lexeme: olla-de-presión}, {surface: ahora, lexeme: ahora}]
       translations:
         en: Grandma, can I open the pressure cooker now?
   - line:
@@ -564,7 +564,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡No, no la abras!
-          tokens: [{surface: 'No', lexeme: 'no'}, {surface: 'no', lexeme: 'no'}, {surface: la, lexeme: lo, feats: {Gender: Fem, Number: Sing}}, {surface: abras, lexeme: abrir, feats: {Mood: Imp, Number: Sing, Person: '2', Polarity: Neg, VerbForm: Fin}}]
+          tokens: [{surface: 'No', lexeme: 'no'}, {surface: 'no', lexeme: 'no'}, {surface: la, lexemes: [{lexeme: lo, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abras, lexemes: [{lexeme: abrir, base: true}, {lexeme: imp}, {lexeme: neg}, {lexeme: 2sg}]}]
       translations:
         en: No, don't open it!
   - line:
@@ -572,7 +572,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Una vez yo la abrí, y tu abuela no me habló por una semana.
-          tokens: [{surface: Una, lexeme: un, feats: {Gender: Fem, Number: Sing}, n: 1, head: 2, rel: det}, {surface: vez, lexeme: vez, feats: {Number: Sing}, n: 2}, {surface: yo, lexeme: yo}, {surface: la, lexeme: lo, feats: {Gender: Fem, Number: Sing}}, {surface: abrí, lexeme: abrir, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: y, lexeme: y}, {surface: tu, lexeme: tu, feats: {Gender: Fem, Number: Sing}, n: 7, head: 8, rel: det}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}, n: 8}, {surface: 'no', lexeme: 'no'}, {surface: me, lexeme: me}, {surface: habló, lexeme: hablar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: por, lexeme: por, n: 12, head: 14, rel: case}, {surface: una, lexeme: un, feats: {Gender: Fem, Number: Sing}, n: 13, head: 14, rel: det}, {surface: semana, lexeme: semana, feats: {Number: Sing}, n: 14}]
+          tokens: [{surface: Una, lexemes: [{lexeme: un, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vez, lexemes: [{lexeme: vez, base: true, n: 2}, {lexeme: sg}]}, {surface: yo, lexeme: yo}, {surface: la, lexemes: [{lexeme: lo, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abrí, lexemes: [{lexeme: abrir, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: y, lexeme: y}, {surface: tu, lexemes: [{lexeme: tu, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 8}, {lexeme: sg}]}, {surface: 'no', lexeme: 'no'}, {surface: me, lexeme: me}, {surface: habló, lexemes: [{lexeme: hablar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: por, lexeme: por, n: 12, head: 14, rel: case}, {surface: una, lexemes: [{lexeme: un, base: true, n: 13, head: 14, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: semana, lexemes: [{lexeme: semana, base: true, n: 14}, {lexeme: sg}]}]
       translations:
         en: I opened it once, and your grandmother didn't speak to me for a week.
   - choose:
@@ -588,7 +588,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Los frijoles no se comen hoy.
-          tokens: [{surface: Los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 1, head: 2, rel: det}, {surface: frijoles, lexeme: frijol, feats: {Number: Plur}, n: 2}, {surface: 'no', lexeme: 'no'}, {surface: se, lexeme: se.impersonal}, {surface: comen, lexeme: comer, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: hoy, lexeme: hoy}]
+          tokens: [{surface: Los, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: frijoles, lexemes: [{lexeme: frijol, base: true, n: 2}, {lexeme: pl}]}, {surface: 'no', lexeme: 'no'}, {surface: se, lexeme: se.impersonal}, {surface: comen, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: hoy, lexeme: hoy}]
       translations:
         en: The beans don't get eaten today.
   - line:
@@ -596,7 +596,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿No? ¿Y cuándo se comen?
-          tokens: [{surface: 'No', lexeme: 'no'}, {surface: Y, lexeme: y}, {surface: cuándo, lexeme: cuándo}, {surface: se, lexeme: se.impersonal}, {surface: comen, lexeme: comer, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}]
+          tokens: [{surface: 'No', lexeme: 'no'}, {surface: Y, lexeme: y}, {surface: cuándo, lexeme: cuándo}, {surface: se, lexeme: se.impersonal}, {surface: comen, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 3pl}]}]
       translations:
         en: No? Then when do we eat them?
   - line:
@@ -609,7 +609,7 @@ stories:
       forms:
         es-Latn/standard:
           text: 'Mañana. Son frijoles dormidos: duermen toda la noche.'
-          tokens: [{surface: Mañana, lexeme: mañana}, {surface: Son, lexeme: ser, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: frijoles, lexeme: frijol, feats: {Number: Plur}, n: 3}, {surface: dormidos, lexeme: dormido, feats: {Gender: Masc, Number: Plur}, n: 4, head: 3, rel: amod}, {surface: duermen, lexeme: dormir, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: toda, lexeme: todo, feats: {Gender: Fem, Number: Sing}, n: 6, head: 8, rel: det}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 7, head: 8, rel: det}, {surface: noche, lexeme: noche, feats: {Number: Sing}, n: 8}]
+          tokens: [{surface: Mañana, lexeme: mañana}, {surface: Son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: frijoles, lexemes: [{lexeme: frijol, base: true, n: 3}, {lexeme: pl}]}, {surface: dormidos, lexemes: [{lexeme: dormido, base: true, n: 4, head: 3, rel: amod}, {lexeme: masc}, {lexeme: pl}]}, {surface: duermen, lexemes: [{lexeme: dormir, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: toda, lexemes: [{lexeme: todo, base: true, n: 6, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 8}, {lexeme: sg}]}]
       translations:
         en: 'Tomorrow. They''re frijoles dormidos: they sleep all night.'
   - line:
@@ -617,7 +617,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Y mañana están muy ricos!
-          tokens: [{surface: Y, lexeme: y}, {surface: mañana, lexeme: mañana}, {surface: están, lexeme: estar, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: muy, lexeme: muy}, {surface: ricos, lexeme: rico, feats: {Gender: Masc, Number: Plur}}]
+          tokens: [{surface: Y, lexeme: y}, {surface: mañana, lexeme: mañana}, {surface: están, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: muy, lexeme: muy}, {surface: ricos, lexemes: [{lexeme: rico, base: true}, {lexeme: masc}, {lexeme: pl}]}]
       translations:
         en: And tomorrow they're delicious!
   - choose:
@@ -633,7 +633,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Mañana vengo a comer, abuela.
-          tokens: [{surface: Mañana, lexeme: mañana}, {surface: vengo, lexeme: venir, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a}, {surface: comer, lexeme: comer, feats: {VerbForm: Inf}}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}}]
+          tokens: [{surface: Mañana, lexeme: mañana}, {surface: vengo, lexemes: [{lexeme: venir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: comer, lexemes: [{lexeme: comer, base: true}, {lexeme: inf}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       translations:
         en: I'm coming to eat tomorrow, Grandma.
   - line:
@@ -641,6 +641,6 @@ stories:
       forms:
         es-Latn/standard:
           text: Ven, mi'jo. ¡Pero no abras la olla de presión!
-          tokens: [{surface: Ven, lexeme: venir, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {surface: mi'jo, lexeme: mijo, feats: {Gender: Masc, Number: Sing}}, {surface: Pero, lexeme: pero}, {surface: 'no', lexeme: 'no'}, {surface: abras, lexeme: abrir, feats: {Mood: Imp, Number: Sing, Person: '2', Polarity: Neg, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 6, head: 7, rel: det}, {surface: olla, lexeme: olla-de-presión, n: 7}, {surface: de, lexeme: olla-de-presión}, {surface: presión, lexeme: olla-de-presión}]
+          tokens: [{surface: Ven, lexemes: [{lexeme: venir, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Pero, lexeme: pero}, {surface: 'no', lexeme: 'no'}, {surface: abras, lexemes: [{lexeme: abrir, base: true}, {lexeme: imp}, {lexeme: neg}, {lexeme: 2sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: olla, lexeme: olla-de-presión, n: 7}, {surface: de, lexeme: olla-de-presión}, {surface: presión, lexeme: olla-de-presión}]
       translations:
         en: Come, kiddo. But don't open the pressure cooker!

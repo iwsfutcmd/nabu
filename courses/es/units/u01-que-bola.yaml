@@ -7,9 +7,9 @@ title:
 cefr: A1
 nodes:
 - {id: es.u01.hola, kind: lesson, introduces: ['lexeme:hola', 'lexeme:buenos-días', 'lexeme:buenas-tardes', 'lexeme:gracias', 'lexeme:sí', 'lexeme:no', 'lexeme:adiós']}
-- {id: es.u01.que-bola, kind: lesson, introduces: ['lexeme:qué-bolá', 'lexeme:asere', 'lexeme:bien', 'lexeme:muy', 'lexeme:y', 'lexeme:tú']}
-- {id: es.u01.como-estas, kind: lesson, introduces: ['lexeme:estar', 'feature:Tense=Pres', 'lexeme:cómo', 'lexeme:usted']}
-- {id: es.u01.soy, kind: lesson, introduces: ['lexeme:ser', 'lexeme:daniel', 'lexeme:yo', 'lexeme:de', 'lexeme:miami', 'lexeme:cuba', 'lexeme:cubano', 'feature:Gender=Fem']}
+- {id: es.u01.que-bola, kind: lesson, introduces: ['lexeme:qué-bolá', 'lexeme:asere', 'lexeme:bien', 'lexeme:muy', 'lexeme:y', 'lexeme:tú', 'lexeme:sg']}
+- {id: es.u01.como-estas, kind: lesson, introduces: ['lexeme:estar', 'lexeme:1sg', 'lexeme:2sg', 'lexeme:3sg', 'lexeme:pres', 'lexeme:cómo', 'lexeme:usted']}
+- {id: es.u01.soy, kind: lesson, introduces: ['lexeme:ser', 'lexeme:daniel', 'lexeme:yo', 'lexeme:de', 'lexeme:miami', 'lexeme:cuba', 'lexeme:cubano', 'lexeme:fem', 'lexeme:masc']}
 - {id: es.u01.me-llamo, kind: lesson, introduces: ['lexeme:llamarse', 'lexeme:me', 'lexeme:te', 'lexeme:yasiel', 'lexeme:se', 'lexeme:él']}
 - {id: es.u01.mi-abuela, kind: lesson, introduces: ['lexeme:ella', 'lexeme:cachita', 'lexeme:mi', 'lexeme:abuela', 'lexeme:vida', 'lexeme:mucho-gusto', 'lexeme:encantado', 'lexeme:señora', 'lexeme:también']}
 - {id: es.u01.story, kind: story}
@@ -120,7 +120,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Qué bolá, asere?
-      tokens: [{surface: Qué, lexeme: qué-bolá}, {surface: bolá, lexeme: qué-bolá}, {surface: asere, lexeme: asere, feats: {Number: Sing}}]
+      tokens: [{surface: Qué, lexeme: qué-bolá}, {surface: bolá, lexeme: qué-bolá}, {surface: asere, lexemes: [{lexeme: asere, base: true}, {lexeme: sg}]}]
       reverse: |-
         (Qué bolá|Qué volá|Qué bola|Qué tal) (asere|acere|socio|mi hermano)
         ¿Qué hubo, asere?
@@ -188,7 +188,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Estoy bien.
-      tokens: [{surface: Estoy, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: bien, lexeme: bien}]
+      tokens: [{surface: Estoy, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bien, lexeme: bien}]
       reverse: '[Yo] estoy bien'
   translations:
     en: |-
@@ -203,7 +203,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Cómo estás?
-      tokens: [{surface: Cómo, lexeme: cómo}, {surface: estás, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Cómo, lexeme: cómo}, {surface: estás, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       reverse: |-
         (Cómo estás [tú]|Cómo tú estás|Qué tal)
         ¿Tú cómo estás?
@@ -216,7 +216,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Estoy muy bien, gracias.
-      tokens: [{surface: Estoy, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: muy, lexeme: muy}, {surface: bien, lexeme: bien}, {surface: gracias, lexeme: gracias}]
+      tokens: [{surface: Estoy, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: muy, lexeme: muy}, {surface: bien, lexeme: bien}, {surface: gracias, lexeme: gracias}]
       reverse: '[Yo] estoy muy bien [muchas] gracias'
   translations:
     en: |-
@@ -231,7 +231,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Cómo está usted?
-      tokens: [{surface: Cómo, lexeme: cómo}, {surface: está, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: usted, lexeme: usted}]
+      tokens: [{surface: Cómo, lexeme: cómo}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: usted, lexeme: usted}]
       reverse: |-
         (Cómo está [usted]|Cómo usted está)
         ¿Usted cómo está?
@@ -258,7 +258,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú estás bien?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: estás, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: bien, lexeme: bien}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: estás, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: bien, lexeme: bien}]
       reverse: (Tú estás bien|Estás [tú] bien)
   translations:
     en: |-
@@ -270,7 +270,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Soy Daniel.
-      tokens: [{surface: Soy, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: Daniel, lexeme: daniel}]
+      tokens: [{surface: Soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Daniel, lexeme: daniel}]
       reverse: '[Yo] soy Daniel'
   translations:
     en: |-
@@ -281,7 +281,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Hola, yo soy Daniel.
-      tokens: [{surface: Hola, lexeme: hola}, {surface: yo, lexeme: yo}, {surface: soy, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: Daniel, lexeme: daniel}]
+      tokens: [{surface: Hola, lexeme: hola}, {surface: yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Daniel, lexeme: daniel}]
       reverse: Hola [yo] soy Daniel
   translations:
     en: (Hello|Hi), (I'm|I am) Daniel.
@@ -290,7 +290,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Soy de Miami.
-      tokens: [{surface: Soy, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: de, lexeme: de, n: 2, head: 3, rel: case}, {surface: Miami, lexeme: miami, n: 3}]
+      tokens: [{surface: Soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: de, lexeme: de, n: 2, head: 3, rel: case}, {surface: Miami, lexeme: miami, n: 3}]
       reverse: '[Yo] soy de Miami'
   translations:
     en: |-
@@ -304,7 +304,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú eres de Cuba?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: eres, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: de, lexeme: de, n: 3, head: 4, rel: case}, {surface: Cuba, lexeme: cuba, n: 4}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: eres, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: de, lexeme: de, n: 3, head: 4, rel: case}, {surface: Cuba, lexeme: cuba, n: 4}]
       reverse: (Tú eres de Cuba|Eres [tú] de Cuba)
   translations:
     en: |-
@@ -317,7 +317,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Sí, soy cubano.
-      tokens: [{surface: Sí, lexeme: sí}, {surface: soy, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: cubano, lexeme: cubano, feats: {Gender: Masc, Number: Sing}}]
+      tokens: [{surface: Sí, lexeme: sí}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: Sí [yo] soy cubano
   translations:
     en: |-
@@ -330,7 +330,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Sí, soy cubana.
-      tokens: [{surface: Sí, lexeme: sí}, {surface: soy, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: cubana, lexeme: cubano, feats: {Gender: Fem, Number: Sing}}]
+      tokens: [{surface: Sí, lexeme: sí}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cubana, lexemes: [{lexeme: cubano, base: true}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: Sí [yo] soy cubana
   translations:
     en: |-
@@ -341,7 +341,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Daniel es de Miami.
-      tokens: [{surface: Daniel, lexeme: daniel}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: de, lexeme: de, n: 3, head: 4, rel: case}, {surface: Miami, lexeme: miami, n: 4}]
+      tokens: [{surface: Daniel, lexeme: daniel}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: de, lexeme: de, n: 3, head: 4, rel: case}, {surface: Miami, lexeme: miami, n: 4}]
       reverse: Daniel es de Miami
   translations:
     en: |-
@@ -356,7 +356,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Usted es cubana?
-      tokens: [{surface: Usted, lexeme: usted}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: cubana, lexeme: cubano, feats: {Gender: Fem, Number: Sing}}]
+      tokens: [{surface: Usted, lexeme: usted}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cubana, lexemes: [{lexeme: cubano, base: true}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: (Usted es cubana|Es [usted] cubana)
   translations:
     en: Are you Cuban?
@@ -365,7 +365,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Me llamo Daniel.
-      tokens: [{surface: Me, lexeme: me}, {surface: llamo, lexeme: llamarse, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: Daniel, lexeme: daniel}]
+      tokens: [{surface: Me, lexeme: me}, {surface: llamo, lexemes: [{lexeme: llamarse, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Daniel, lexeme: daniel}]
       reverse: |-
         [Yo] me llamo Daniel
         Mi nombre es Daniel.
@@ -382,7 +382,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Cómo te llamas?
-      tokens: [{surface: Cómo, lexeme: cómo}, {surface: te, lexeme: te}, {surface: llamas, lexeme: llamarse, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Cómo, lexeme: cómo}, {surface: te, lexeme: te}, {surface: llamas, lexemes: [{lexeme: llamarse, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       reverse: |-
         (Cómo te llamas [tú]|Cómo tú te llamas|Cuál es tu nombre)
         ¿Tú cómo te llamas?
@@ -396,7 +396,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Me llamo Yasiel.
-      tokens: [{surface: Me, lexeme: me}, {surface: llamo, lexeme: llamarse, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: Yasiel, lexeme: yasiel}]
+      tokens: [{surface: Me, lexeme: me}, {surface: llamo, lexemes: [{lexeme: llamarse, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Yasiel, lexeme: yasiel}]
       reverse: |-
         [Yo] me llamo Yasiel
         Mi nombre es Yasiel.
@@ -414,7 +414,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Cómo se llama usted?
-      tokens: [{surface: Cómo, lexeme: cómo}, {surface: se, lexeme: se}, {surface: llama, lexeme: llamarse, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: usted, lexeme: usted}]
+      tokens: [{surface: Cómo, lexeme: cómo}, {surface: se, lexeme: se}, {surface: llama, lexemes: [{lexeme: llamarse, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: usted, lexeme: usted}]
       reverse: |-
         (Cómo se llama [usted]|Cómo usted se llama)
         ¿Cuál es su nombre?
@@ -429,7 +429,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Él se llama Yasiel.
-      tokens: [{surface: Él, lexeme: él}, {surface: se, lexeme: se}, {surface: llama, lexeme: llamarse, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: Yasiel, lexeme: yasiel}]
+      tokens: [{surface: Él, lexeme: él}, {surface: se, lexeme: se}, {surface: llama, lexemes: [{lexeme: llamarse, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Yasiel, lexeme: yasiel}]
       reverse: |-
         [Él] se llama Yasiel
         Su nombre es Yasiel.
@@ -444,7 +444,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Él es de Cuba.
-      tokens: [{surface: Él, lexeme: él}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: de, lexeme: de, n: 3, head: 4, rel: case}, {surface: Cuba, lexeme: cuba, n: 4}]
+      tokens: [{surface: Él, lexeme: él}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: de, lexeme: de, n: 3, head: 4, rel: case}, {surface: Cuba, lexeme: cuba, n: 4}]
       reverse: '[Él] es de Cuba'
   translations:
     en: |-
@@ -456,7 +456,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella es Cachita.
-      tokens: [{surface: Ella, lexeme: ella, feats: {Gender: Fem, Number: Sing}}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: Cachita, lexeme: cachita}]
+      tokens: [{surface: Ella, lexeme: ella, feats: {Gender: Fem, Number: Sing}}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Cachita, lexeme: cachita}]
       reverse: '[Ella] es Cachita'
   translations:
     en: |-
@@ -468,7 +468,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Cachita es mi abuela.
-      tokens: [{surface: Cachita, lexeme: cachita}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mi, lexeme: mi, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}, n: 4}]
+      tokens: [{surface: Cachita, lexeme: cachita}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 4}, {lexeme: sg}]}]
       reverse: Cachita es mi abuela
   translations:
     en: |-
@@ -480,7 +480,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mi abuela es de Cuba.
-      tokens: [{surface: Mi, lexeme: mi, feats: {Gender: Fem, Number: Sing}, n: 1, head: 2, rel: det}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}, n: 2}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: de, lexeme: de, n: 4, head: 5, rel: case}, {surface: Cuba, lexeme: cuba, n: 5}]
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 2}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: de, lexeme: de, n: 4, head: 5, rel: case}, {surface: Cuba, lexeme: cuba, n: 5}]
       reverse: Mi abuela es de Cuba
   translations:
     en: |-
@@ -492,7 +492,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Hola, mi vida.
-      tokens: [{surface: Hola, lexeme: hola}, {surface: mi, lexeme: mi, feats: {Gender: Fem, Number: Sing}, n: 2, head: 3, rel: det}, {surface: vida, lexeme: vida, feats: {Number: Sing}, n: 3}]
+      tokens: [{surface: Hola, lexeme: hola}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 3}, {lexeme: sg}]}]
       reverse: Hola (mi vida|mi amor|mi cielo)
   translations:
     en: |-
@@ -526,7 +526,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Encantado, señora.
-      tokens: [{surface: Encantado, lexeme: encantado, feats: {Gender: Masc, Number: Sing}}, {surface: señora, lexeme: señora, feats: {Number: Sing}}]
+      tokens: [{surface: Encantado, lexemes: [{lexeme: encantado, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}]
       reverse: |-
         (Encantado|Mucho gusto) señora
         Encantado de conocerla, señora.
@@ -544,7 +544,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Encantada, señora.
-      tokens: [{surface: Encantada, lexeme: encantado, feats: {Gender: Fem, Number: Sing}}, {surface: señora, lexeme: señora, feats: {Number: Sing}}]
+      tokens: [{surface: Encantada, lexemes: [{lexeme: encantado, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}]
       reverse: |-
         (Encantada|Mucho gusto) señora
         Encantada de conocerla, señora.
@@ -557,7 +557,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella es mi abuela.
-      tokens: [{surface: Ella, lexeme: ella, feats: {Gender: Fem, Number: Sing}}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mi, lexeme: mi, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}, n: 4}]
+      tokens: [{surface: Ella, lexeme: ella, feats: {Gender: Fem, Number: Sing}}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 4}, {lexeme: sg}]}]
       reverse: '[Ella] es mi abuela'
   translations:
     en: (She's|She is|This is) my (grandmother|grandma|granny).
@@ -583,7 +583,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yasiel es cubano. Yo también.
-      tokens: [{surface: Yasiel, lexeme: yasiel}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: cubano, lexeme: cubano, feats: {Gender: Masc, Number: Sing}}, {surface: Yo, lexeme: yo}, {surface: también, lexeme: también}]
+      tokens: [{surface: Yasiel, lexeme: yasiel}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Yo, lexeme: yo}, {surface: también, lexeme: también}]
       reverse: |-
         Yasiel es cubano [y] yo también
         Yasiel es cubano. Yo también soy cubano.
@@ -618,7 +618,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Hola, mi vida! ¿Cómo estás?
-          tokens: [{surface: Hola, lexeme: hola}, {surface: mi, lexeme: mi, feats: {Gender: Fem, Number: Sing}, n: 2, head: 3, rel: det}, {surface: vida, lexeme: vida, feats: {Number: Sing}, n: 3}, {surface: Cómo, lexeme: cómo}, {surface: estás, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
+          tokens: [{surface: Hola, lexeme: hola}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 3}, {lexeme: sg}]}, {surface: Cómo, lexeme: cómo}, {surface: estás, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       translations:
         en: Hi, darling! How are you?
   - line:
@@ -626,7 +626,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Muy bien, abuela. ¿Y tú?
-          tokens: [{surface: Muy, lexeme: muy}, {surface: bien, lexeme: bien}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: Y, lexeme: y}, {surface: tú, lexeme: tú}]
+          tokens: [{surface: Muy, lexeme: muy}, {surface: bien, lexeme: bien}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: Y, lexeme: y}, {surface: tú, lexeme: tú}]
       translations:
         en: Very well, Grandma. And you?
   - line:
@@ -634,7 +634,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Bien, gracias. ¿Y él? ¿Cómo se llama?
-          tokens: [{surface: Bien, lexeme: bien}, {surface: gracias, lexeme: gracias}, {surface: Y, lexeme: y}, {surface: él, lexeme: él}, {surface: Cómo, lexeme: cómo}, {surface: se, lexeme: se}, {surface: llama, lexeme: llamarse, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}]
+          tokens: [{surface: Bien, lexeme: bien}, {surface: gracias, lexeme: gracias}, {surface: Y, lexeme: y}, {surface: él, lexeme: él}, {surface: Cómo, lexeme: cómo}, {surface: se, lexeme: se}, {surface: llama, lexemes: [{lexeme: llamarse, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       translations:
         en: Fine, thanks. And him? What's his name?
   - line:
@@ -643,7 +643,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Él se llama Yasiel.
-          tokens: [{surface: Él, lexeme: él}, {surface: se, lexeme: se}, {surface: llama, lexeme: llamarse, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: Yasiel, lexeme: yasiel}]
+          tokens: [{surface: Él, lexeme: él}, {surface: se, lexeme: se}, {surface: llama, lexemes: [{lexeme: llamarse, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Yasiel, lexeme: yasiel}]
       translations:
         en: His name is Yasiel.
   - line:
@@ -651,7 +651,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Buenas tardes, señora. Mucho gusto.
-          tokens: [{surface: Buenas, lexeme: buenas-tardes}, {surface: tardes, lexeme: buenas-tardes}, {surface: señora, lexeme: señora, feats: {Number: Sing}}, {surface: Mucho, lexeme: mucho-gusto}, {surface: gusto, lexeme: mucho-gusto}]
+          tokens: [{surface: Buenas, lexeme: buenas-tardes}, {surface: tardes, lexeme: buenas-tardes}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}, {surface: Mucho, lexeme: mucho-gusto}, {surface: gusto, lexeme: mucho-gusto}]
       translations:
         en: Good afternoon, ma'am. Nice to meet you.
   - line:
@@ -664,7 +664,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Encantada, Yasiel. ¿Tú eres de Miami?
-          tokens: [{surface: Encantada, lexeme: encantado, feats: {Gender: Fem, Number: Sing}}, {surface: Yasiel, lexeme: yasiel}, {surface: Tú, lexeme: tú}, {surface: eres, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: Miami, lexeme: miami, n: 6}]
+          tokens: [{surface: Encantada, lexemes: [{lexeme: encantado, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Yasiel, lexeme: yasiel}, {surface: Tú, lexeme: tú}, {surface: eres, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: Miami, lexeme: miami, n: 6}]
       translations:
         en: Nice to meet you, Yasiel. Are you from Miami?
   - line:
@@ -672,7 +672,7 @@ stories:
       forms:
         es-Latn/standard:
           text: No, señora. Yo soy de Cuba.
-          tokens: [{surface: 'No', lexeme: 'no'}, {surface: señora, lexeme: señora, feats: {Number: Sing}}, {surface: Yo, lexeme: yo}, {surface: soy, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: Cuba, lexeme: cuba, n: 6}]
+          tokens: [{surface: 'No', lexeme: 'no'}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}, {surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: Cuba, lexeme: cuba, n: 6}]
       translations:
         en: No, ma'am. I'm from Cuba.
   - choose:
@@ -688,7 +688,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Yo soy de Cuba! ¿Qué bolá, asere?
-          tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: de, lexeme: de, n: 3, head: 4, rel: case}, {surface: Cuba, lexeme: cuba, n: 4}, {surface: Qué, lexeme: qué-bolá}, {surface: bolá, lexeme: qué-bolá}, {surface: asere, lexeme: asere, feats: {Number: Sing}}]
+          tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: de, lexeme: de, n: 3, head: 4, rel: case}, {surface: Cuba, lexeme: cuba, n: 4}, {surface: Qué, lexeme: qué-bolá}, {surface: bolá, lexeme: qué-bolá}, {surface: asere, lexemes: [{lexeme: asere, base: true}, {lexeme: sg}]}]
       translations:
         en: I'm from Cuba! What's up, buddy?
   - line:
@@ -696,7 +696,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Abuela!
-          tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}]
+          tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       translations:
         en: Grandma!
   - line:
@@ -709,7 +709,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Muy bien, señora. ¡Gracias!
-          tokens: [{surface: Muy, lexeme: muy}, {surface: bien, lexeme: bien}, {surface: señora, lexeme: señora, feats: {Number: Sing}}, {surface: Gracias, lexeme: gracias}]
+          tokens: [{surface: Muy, lexeme: muy}, {surface: bien, lexeme: bien}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}, {surface: Gracias, lexeme: gracias}]
       translations:
         en: Very well, ma'am. Thank you!
   - choose:
@@ -725,7 +725,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Daniel, él es muy cubano.
-          tokens: [{surface: Daniel, lexeme: daniel}, {surface: él, lexeme: él}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: muy, lexeme: muy}, {surface: cubano, lexeme: cubano, feats: {Gender: Masc, Number: Sing}}]
+          tokens: [{surface: Daniel, lexeme: daniel}, {surface: él, lexeme: él}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: cubano, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       translations:
         en: Daniel, he's very Cuban.
   - line:
@@ -733,7 +733,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Sí, abuela. ¡Y tú también!
-          tokens: [{surface: Sí, lexeme: sí}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: Y, lexeme: y}, {surface: tú, lexeme: tú}, {surface: también, lexeme: también}]
+          tokens: [{surface: Sí, lexeme: sí}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: Y, lexeme: y}, {surface: tú, lexeme: tú}, {surface: también, lexeme: también}]
       translations:
         en: Yes, Grandma. And so are you!
 scenarios:

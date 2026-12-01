@@ -23,7 +23,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El sábado abuela Cachita cumple ochenta años.
-      tokens: [{surface: El, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: sábado, lexeme: sábado, feats: {Number: Sing}, n: 2}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: Cachita, lexeme: cachita}, {surface: cumple, lexeme: cumplir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: ochenta, lexeme: ochenta}, {surface: años, lexeme: año, feats: {Number: Plur}}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: sábado, lexemes: [{lexeme: sábado, base: true, n: 2}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: Cachita, lexeme: cachita}, {surface: cumple, lexemes: [{lexeme: cumplir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ochenta, lexeme: ochenta}, {surface: años, lexemes: [{lexeme: año, base: true}, {lexeme: pl}]}]
       reverse: |-
         El sábado (abuela|la abuela|mi abuela) Cachita cumple (ochenta|80) años
         (Abuela|La abuela|Mi abuela) Cachita cumple (ochenta|80) años el sábado
@@ -36,7 +36,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Toda la familia va a celebrar su cumpleaños en el patio de abuela.
-      tokens: [{surface: Toda, lexeme: todo, feats: {Gender: Fem, Number: Sing}, n: 1, head: 3, rel: det}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 2, head: 3, rel: det}, {surface: familia, lexeme: familia, feats: {Number: Sing}, n: 3}, {surface: va, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a}, {surface: celebrar, lexeme: celebrar, feats: {VerbForm: Inf}}, {surface: su, lexeme: su, feats: {Gender: Masc, Number: Sing}, n: 7, head: 8, rel: det}, {surface: cumpleaños, lexeme: cumpleaños, feats: {Number: Sing}, n: 8}, {surface: en, lexeme: en, n: 9, head: 11, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 10, head: 11, rel: det}, {surface: patio, lexeme: patio, feats: {Number: Sing}, n: 11}, {surface: de, lexeme: de, n: 12, head: 13, rel: case}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}, n: 13}]
+      tokens: [{surface: Toda, lexemes: [{lexeme: todo, base: true, n: 1, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true, n: 3}, {lexeme: sg}]}, {surface: va, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a}, {surface: celebrar, lexemes: [{lexeme: celebrar, base: true}, {lexeme: inf}]}, {surface: su, lexemes: [{lexeme: su, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: cumpleaños, lexemes: [{lexeme: cumpleaños, base: true, n: 8}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 9, head: 11, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 10, head: 11, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: patio, lexemes: [{lexeme: patio, base: true, n: 11}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 12, head: 13, rel: case}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 13}, {lexeme: sg}]}]
       reverse: |-
         Toda la familia va a celebrar su cumpleaños en el patio de (abuela|la abuela|mi abuela)
         La familia entera va a celebrar su cumpleaños en el patio de abuela
@@ -50,7 +50,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Es la fiesta más grande de nuestra familia en muchos años.
-      tokens: [{surface: Es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 2, head: 3, rel: det}, {surface: fiesta, lexeme: fiesta, feats: {Number: Sing}, n: 3}, {surface: más, lexeme: más}, {surface: grande, lexeme: grande, feats: {Gender: Fem, Number: Sing}, n: 5, head: 3, rel: amod}, {surface: de, lexeme: de, n: 6, head: 8, rel: case}, {surface: nuestra, lexeme: nuestro, feats: {Gender: Fem, Number: Sing}, n: 7, head: 8, rel: det}, {surface: familia, lexeme: familia, feats: {Number: Sing}, n: 8}, {surface: en, lexeme: en, n: 9, head: 11, rel: case}, {surface: muchos, lexeme: mucho, feats: {Gender: Masc, Number: Plur}}, {surface: años, lexeme: año, feats: {Number: Plur}, n: 11}]
+      tokens: [{surface: Es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: fiesta, lexemes: [{lexeme: fiesta, base: true, n: 3}, {lexeme: sg}]}, {surface: más, lexeme: más}, {surface: grande, lexemes: [{lexeme: grande, base: true, n: 5, head: 3, rel: amod}, {lexeme: fem}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 6, head: 8, rel: case}, {surface: nuestra, lexemes: [{lexeme: nuestro, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true, n: 8}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 9, head: 11, rel: case}, {surface: muchos, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: años, lexemes: [{lexeme: año, base: true, n: 11}, {lexeme: pl}]}]
       reverse: Es la fiesta más grande de nuestra familia en muchos años
   translations:
     en: (It's|It is) (our family's biggest party|the biggest party in our family) in (many|a lot of|lots of) years.
@@ -59,7 +59,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mami compró un cake grande y lo puso en la mesa.
-      tokens: [{surface: Mami, lexeme: mami, feats: {Number: Sing}}, {surface: compró, lexeme: comprar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: cake, lexeme: cake, feats: {Number: Sing}, n: 4}, {surface: grande, lexeme: grande, feats: {Gender: Masc, Number: Sing}, n: 5, head: 4, rel: amod}, {surface: y, lexeme: y}, {surface: lo, lexeme: lo}, {surface: puso, lexeme: poner, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: en, lexeme: en, n: 9, head: 11, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 10, head: 11, rel: det}, {surface: mesa, lexeme: mesa, feats: {Number: Sing}, n: 11}]
+      tokens: [{surface: Mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}, {surface: compró, lexemes: [{lexeme: comprar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: cake, lexemes: [{lexeme: cake, base: true, n: 4}, {lexeme: sg}]}, {surface: grande, lexemes: [{lexeme: grande, base: true, n: 5, head: 4, rel: amod}, {lexeme: masc}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: lo, lexeme: lo}, {surface: puso, lexemes: [{lexeme: poner, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 9, head: 11, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 10, head: 11, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: mesa, lexemes: [{lexeme: mesa, base: true, n: 11}, {lexeme: sg}]}]
       reverse: |-
         (Mami|Mamá|Mi mamá|Mi mami) compró un (cake|pastel|bizcocho) grande y lo puso en la mesa
         Mami compró un cake grande y lo puso sobre la mesa
@@ -70,7 +70,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Todos sus nietos están aquí, menos Yunior, que vive en La Habana.
-      tokens: [{surface: Todos, lexeme: todo, feats: {Gender: Masc, Number: Plur}, n: 1, head: 3, rel: det}, {surface: sus, lexeme: su, feats: {Gender: Masc, Number: Plur}, n: 2, head: 3, rel: det}, {surface: nietos, lexeme: nieto, feats: {Number: Plur}, n: 3}, {surface: están, lexeme: estar, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: aquí, lexeme: aquí}, {surface: menos, lexeme: menos}, {surface: Yunior, lexeme: yunior}, {surface: que, lexeme: que}, {surface: vive, lexeme: vivir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: en, lexeme: en, n: 10, head: 12, rel: case}, {surface: La, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 11, head: 12, rel: det}, {surface: Habana, lexeme: habana, n: 12}]
+      tokens: [{surface: Todos, lexemes: [{lexeme: todo, base: true, n: 1, head: 3, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: sus, lexemes: [{lexeme: su, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: nietos, lexemes: [{lexeme: nieto, base: true, n: 3}, {lexeme: pl}]}, {surface: están, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: aquí, lexeme: aquí}, {surface: menos, lexeme: menos}, {surface: Yunior, lexeme: yunior}, {surface: que, lexeme: que}, {surface: vive, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 10, head: 12, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 11, head: 12, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 12}]
       reverse: Todos sus nietos están aquí (menos|excepto|salvo) Yunior que vive en La Habana
   translations:
     en: All (her|of her) grandchildren are here (except|but|except for) Yunior, who lives in Havana.
@@ -81,7 +81,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela, ¡qué linda estás esta noche!
-      tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: qué, lexeme: qué}, {surface: linda, lexeme: lindo, feats: {Gender: Fem, Number: Sing}}, {surface: estás, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: esta, lexeme: este, feats: {Gender: Fem, Number: Sing}, n: 5, head: 6, rel: det}, {surface: noche, lexeme: noche, feats: {Number: Sing}, n: 6}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: qué, lexeme: qué}, {surface: linda, lexemes: [{lexeme: lindo, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: estás, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: esta, lexemes: [{lexeme: este, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 6}, {lexeme: sg}]}]
       reverse: (Abuela|Abuelita) qué linda (estás [tú]|tú estás) esta noche
   translations:
     en: |-
@@ -92,7 +92,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mami le pidió a Daniel que hiciera el brindis en español.
-      tokens: [{surface: Mami, lexeme: mami, feats: {Number: Sing}}, {surface: le, lexeme: le}, {surface: pidió, lexeme: pedir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: a, lexeme: a, n: 4, head: 5, rel: case}, {surface: Daniel, lexeme: daniel, n: 5}, {surface: que, lexeme: que}, {surface: hiciera, lexeme: hacer, feats: {Mood: Sub, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 8, head: 9, rel: det}, {surface: brindis, lexeme: brindis, feats: {Number: Sing}, n: 9}, {surface: en, lexeme: en, n: 10, head: 11, rel: case}, {surface: español, lexeme: español, feats: {Number: Sing}, n: 11}]
+      tokens: [{surface: Mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}, {surface: le, lexeme: le}, {surface: pidió, lexemes: [{lexeme: pedir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: a, lexeme: a, n: 4, head: 5, rel: case}, {surface: Daniel, lexeme: daniel, n: 5}, {surface: que, lexeme: que}, {surface: hiciera, lexemes: [{lexeme: hacer, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: brindis, lexemes: [{lexeme: brindis, base: true, n: 9}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 10, head: 11, rel: case}, {surface: español, lexemes: [{lexeme: español, base: true, n: 11}, {lexeme: sg}]}]
       reverse: |-
         (Mami|Mamá|Su mamá) le pidió a Daniel que hiciera el brindis en español
         Mami le pidió a Daniel que hiciese el brindis en español
@@ -103,7 +103,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Daniel va a brindar por su abuela en español.
-      tokens: [{surface: Daniel, lexeme: daniel}, {surface: va, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a}, {surface: brindar, lexeme: brindar, feats: {VerbForm: Inf}}, {surface: por, lexeme: por, n: 5, head: 7, rel: case}, {surface: su, lexeme: su, feats: {Gender: Fem, Number: Sing}, n: 6, head: 7, rel: det}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}, n: 7}, {surface: en, lexeme: en, n: 8, head: 9, rel: case}, {surface: español, lexeme: español, feats: {Number: Sing}, n: 9}]
+      tokens: [{surface: Daniel, lexeme: daniel}, {surface: va, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a}, {surface: brindar, lexemes: [{lexeme: brindar, base: true}, {lexeme: inf}]}, {surface: por, lexeme: por, n: 5, head: 7, rel: case}, {surface: su, lexemes: [{lexeme: su, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 7}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 8, head: 9, rel: case}, {surface: español, lexemes: [{lexeme: español, base: true, n: 9}, {lexeme: sg}]}]
       reverse: |-
         Daniel va a brindar por su abuela en español
         Daniel brindará por su abuela en español
@@ -116,7 +116,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Buenas noches a todos. Quisiera decir unas palabras.
-      tokens: [{surface: Buenas, lexeme: bueno, feats: {Gender: Fem, Number: Plur}, n: 1, head: 2, rel: amod}, {surface: noches, lexeme: noche, feats: {Number: Plur}, n: 2}, {surface: a, lexeme: a}, {surface: todos, lexeme: todo, feats: {Gender: Masc, Number: Plur}}, {surface: Quisiera, lexeme: querer, feats: {Mood: Sub, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: decir, lexeme: decir, feats: {VerbForm: Inf}}, {surface: unas, lexeme: un, feats: {Gender: Fem, Number: Plur}, n: 7, head: 8, rel: det}, {surface: palabras, lexeme: palabra, feats: {Number: Plur}, n: 8}]
+      tokens: [{surface: Buenas, lexemes: [{lexeme: bueno, base: true, n: 1, head: 2, rel: amod}, {lexeme: fem}, {lexeme: pl}]}, {surface: noches, lexemes: [{lexeme: noche, base: true, n: 2}, {lexeme: pl}]}, {surface: a, lexeme: a}, {surface: todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: Quisiera, lexemes: [{lexeme: querer, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: decir, lexemes: [{lexeme: decir, base: true}, {lexeme: inf}]}, {surface: unas, lexemes: [{lexeme: un, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: palabras, lexemes: [{lexeme: palabra, base: true, n: 8}, {lexeme: pl}]}]
       reverse: Buenas noches a todos ([yo] quisiera|me gustaría) decir unas palabras
   translations:
     en: Good (evening|night), (everyone|everybody|all). (I would|I'd) like to say a few words.
@@ -125,7 +125,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: En primer lugar, me gustaría agradecerles a todos que estén aquí.
-      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: primer, lexeme: primero, feats: {Gender: Masc, Number: Sing}, n: 2, head: 3, rel: amod}, {surface: lugar, lexeme: lugar, feats: {Number: Sing}, n: 3}, {surface: me, lexeme: me}, {surface: gustaría, lexeme: gustar, feats: {Mood: Cnd, Number: Sing, VerbForm: Fin}}, {surface: agradecerles, lexemes: [{lexeme: agradecer, surface: agradecer, base: true, feats: {VerbForm: Inf}}, {lexeme: le, surface: les, feats: {Number: Plur}}]}, {surface: a, lexeme: a}, {surface: todos, lexeme: todo, feats: {Gender: Masc, Number: Plur}}, {surface: que, lexeme: que}, {surface: estén, lexeme: estar, feats: {Mood: Sub, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: aquí, lexeme: aquí}]
+      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: primer, lexemes: [{lexeme: primero, base: true, n: 2, head: 3, rel: amod}, {lexeme: masc}, {lexeme: sg}]}, {surface: lugar, lexemes: [{lexeme: lugar, base: true, n: 3}, {lexeme: sg}]}, {surface: me, lexeme: me}, {surface: gustaría, lexemes: [{lexeme: gustar, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: agradecerles, lexemes: [{lexeme: agradecer, surface: agradecer, base: true}, {lexeme: inf}, {lexeme: le, surface: les, feats: {Number: Plur}}]}, {surface: a, lexeme: a}, {surface: todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: que, lexeme: que}, {surface: estén, lexemes: [{lexeme: estar, base: true}, {lexeme: subj}, {lexeme: 3pl}]}, {surface: aquí, lexeme: aquí}]
       reverse: |-
         (En primer lugar|Primero|Antes que nada) (me gustaría|quisiera) (agradecerles a todos que estén aquí|darles las gracias a todos por estar aquí)
         En primer lugar, me gustaría agradecerles a todos por estar aquí
@@ -136,7 +136,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Le agradezco a abuela todo lo que hizo por nosotros.
-      tokens: [{surface: Le, lexeme: le}, {surface: agradezco, lexeme: agradecer, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 3, head: 4, rel: case}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}, n: 4}, {surface: todo, lexeme: todo, feats: {Gender: Masc, Number: Sing}}, {surface: lo, lexeme: lo-que}, {surface: que, lexeme: lo-que}, {surface: hizo, lexeme: hacer, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: por, lexeme: por, n: 9, head: 10, rel: case}, {surface: nosotros, lexeme: nosotros, feats: {Number: Plur}, n: 10}]
+      tokens: [{surface: Le, lexeme: le}, {surface: agradezco, lexemes: [{lexeme: agradecer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a, n: 3, head: 4, rel: case}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 4}, {lexeme: sg}]}, {surface: todo, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: lo, lexeme: lo-que}, {surface: que, lexeme: lo-que}, {surface: hizo, lexemes: [{lexeme: hacer, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: por, lexeme: por, n: 9, head: 10, rel: case}, {surface: nosotros, lexeme: nosotros, feats: {Number: Plur}, n: 10}]
       reverse: '[Yo] le agradezco a (abuela|la abuela|mi abuela) todo lo que (hizo|ha hecho) por nosotros'
   translations:
     en: |-
@@ -149,7 +149,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Estoy muy agradecida con todos ustedes.
-      tokens: [{surface: Estoy, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: muy, lexeme: muy}, {surface: agradecida, lexeme: agradecer, feats: {Gender: Fem, Number: Sing, Tense: Past, VerbForm: Part}}, {surface: con, lexeme: con, n: 4, head: 6, rel: case}, {surface: todos, lexeme: todo, feats: {Gender: Masc, Number: Plur}}, {surface: ustedes, lexeme: ustedes, feats: {Number: Plur}, n: 6}]
+      tokens: [{surface: Estoy, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: muy, lexeme: muy}, {surface: agradecida, lexemes: [{lexeme: agradecer, base: true}, {lexeme: part}, {lexeme: fem}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 4, head: 6, rel: case}, {surface: todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: ustedes, lexeme: ustedes, feats: {Number: Plur}, n: 6}]
       reverse: '[Yo] estoy muy agradecida (con|a) todos ustedes'
   translations:
     en: (I'm|I am) very grateful to (all of you|you all|everyone|everybody).
@@ -158,7 +158,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela llegó a Miami sin nada. Sin embargo, nos dio todo.
-      tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: llegó, lexeme: llegar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: a, lexeme: a, n: 3, head: 4, rel: case}, {surface: Miami, lexeme: miami, n: 4}, {surface: sin, lexeme: sin, n: 5, head: 6, rel: case}, {surface: nada, lexeme: nada, n: 6}, {surface: Sin, lexeme: sin-embargo}, {surface: embargo, lexeme: sin-embargo}, {surface: nos, lexeme: nos, feats: {Number: Plur}}, {surface: dio, lexeme: dar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: todo, lexeme: todo, feats: {Gender: Masc, Number: Sing}}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: llegó, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: a, lexeme: a, n: 3, head: 4, rel: case}, {surface: Miami, lexeme: miami, n: 4}, {surface: sin, lexeme: sin, n: 5, head: 6, rel: case}, {surface: nada, lexeme: nada, n: 6}, {surface: Sin, lexeme: sin-embargo}, {surface: embargo, lexeme: sin-embargo}, {surface: nos, lexeme: nos, feats: {Number: Plur}}, {surface: dio, lexemes: [{lexeme: dar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: todo, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         (Abuela|La abuela|Mi abuela) llegó a Miami sin nada sin embargo nos dio todo
         Abuela llegó a Miami sin nada. No obstante, nos dio todo.
@@ -170,7 +170,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Fue muy difícil dejar a su hija en Cuba.
-      tokens: [{surface: Fue, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: muy, lexeme: muy}, {surface: difícil, lexeme: difícil, feats: {Gender: Masc, Number: Sing}}, {surface: dejar, lexeme: dejar, feats: {VerbForm: Inf}}, {surface: a, lexeme: a, n: 5, head: 7, rel: case}, {surface: su, lexeme: su, feats: {Gender: Fem, Number: Sing}, n: 6, head: 7, rel: det}, {surface: hija, lexeme: hijo, feats: {Gender: Fem, Number: Sing}, n: 7}, {surface: en, lexeme: en, n: 8, head: 9, rel: case}, {surface: Cuba, lexeme: cuba, n: 9}]
+      tokens: [{surface: Fue, lexemes: [{lexeme: ser, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: difícil, lexemes: [{lexeme: difícil, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: dejar, lexemes: [{lexeme: dejar, base: true}, {lexeme: inf}]}, {surface: a, lexeme: a, n: 5, head: 7, rel: case}, {surface: su, lexemes: [{lexeme: su, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: hija, lexemes: [{lexeme: hijo, base: true, n: 7}, {lexeme: fem}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 8, head: 9, rel: case}, {surface: Cuba, lexeme: cuba, n: 9}]
       reverse: |-
         Fue muy difícil dejar a su hija en Cuba
         Dejar a su hija en Cuba fue muy difícil
@@ -183,7 +183,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Aunque vivían lejos, abuela le escribía a Marisol todas las semanas.
-      tokens: [{surface: Aunque, lexeme: aunque}, {surface: vivían, lexeme: vivir, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Imp, VerbForm: Fin}}, {surface: lejos, lexeme: lejos}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: le, lexeme: le}, {surface: escribía, lexeme: escribir, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: a, lexeme: a, n: 7, head: 8, rel: case}, {surface: Marisol, lexeme: marisol, n: 8}, {surface: todas, lexeme: todo, feats: {Gender: Fem, Number: Plur}, n: 9, head: 11, rel: det}, {surface: las, lexeme: el, feats: {Gender: Fem, Number: Plur}, n: 10, head: 11, rel: det}, {surface: semanas, lexeme: semana, feats: {Number: Plur}, n: 11}]
+      tokens: [{surface: Aunque, lexeme: aunque}, {surface: vivían, lexemes: [{lexeme: vivir, base: true}, {lexeme: impf}, {lexeme: 3pl}]}, {surface: lejos, lexeme: lejos}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: le, lexeme: le}, {surface: escribía, lexemes: [{lexeme: escribir, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: a, lexeme: a, n: 7, head: 8, rel: case}, {surface: Marisol, lexeme: marisol, n: 8}, {surface: todas, lexemes: [{lexeme: todo, base: true, n: 9, head: 11, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: las, lexemes: [{lexeme: el, base: true, n: 10, head: 11, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: semanas, lexemes: [{lexeme: semana, base: true, n: 11}, {lexeme: pl}]}]
       reverse: |-
         Aunque vivían lejos (abuela|la abuela|mi abuela) le escribía a Marisol todas las semanas
         A pesar de que vivían lejos, abuela le escribía a Marisol todas las semanas
@@ -196,7 +196,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: A pesar de que trabajaba mucho, siempre cocinaba para todos.
-      tokens: [{surface: A, lexeme: a-pesar-de}, {surface: pesar, lexeme: a-pesar-de}, {surface: de, lexeme: a-pesar-de}, {surface: que, lexeme: que}, {surface: trabajaba, lexeme: trabajar, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: mucho, lexeme: mucho}, {surface: siempre, lexeme: siempre}, {surface: cocinaba, lexeme: cocinar, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: para, lexeme: para}, {surface: todos, lexeme: todo, feats: {Gender: Masc, Number: Plur}}]
+      tokens: [{surface: A, lexeme: a-pesar-de}, {surface: pesar, lexeme: a-pesar-de}, {surface: de, lexeme: a-pesar-de}, {surface: que, lexeme: que}, {surface: trabajaba, lexemes: [{lexeme: trabajar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: mucho, lexeme: mucho}, {surface: siempre, lexeme: siempre}, {surface: cocinaba, lexemes: [{lexeme: cocinar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: para, lexeme: para}, {surface: todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}]
       reverse: |-
         (A pesar de que|Aunque) [ella] trabajaba mucho siempre cocinaba para todos
         Siempre cocinaba para todos, a pesar de que trabajaba mucho
@@ -207,7 +207,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuelo y abuela lucharon mucho por esta familia.
-      tokens: [{surface: Abuelo, lexeme: abuelo, feats: {Number: Sing}}, {surface: y, lexeme: y}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: lucharon, lexeme: luchar, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: mucho, lexeme: mucho}, {surface: por, lexeme: por, n: 6, head: 8, rel: case}, {surface: esta, lexeme: este, feats: {Gender: Fem, Number: Sing}, n: 7, head: 8, rel: det}, {surface: familia, lexeme: familia, feats: {Number: Sing}, n: 8}]
+      tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: lucharon, lexemes: [{lexeme: luchar, base: true}, {lexeme: pret}, {lexeme: 3pl}]}, {surface: mucho, lexeme: mucho}, {surface: por, lexeme: por, n: 6, head: 8, rel: case}, {surface: esta, lexemes: [{lexeme: este, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true, n: 8}, {lexeme: sg}]}]
       reverse: (Abuelo y abuela|Los abuelos|Mis abuelos) lucharon mucho por esta familia
   translations:
     en: (Grandpa and Grandma|Grandfather and Grandmother|My grandparents|The grandparents) (fought|struggled|worked) (hard|so hard|a lot) for this family.
@@ -218,7 +218,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Gracias por todos tus sacrificios, abuela.
-      tokens: [{surface: Gracias, lexeme: gracias}, {surface: por, lexeme: por, n: 2, head: 5, rel: case}, {surface: todos, lexeme: todo, feats: {Gender: Masc, Number: Plur}, n: 3, head: 5, rel: det}, {surface: tus, lexeme: tu, feats: {Gender: Masc, Number: Plur}, n: 4, head: 5, rel: det}, {surface: sacrificios, lexeme: sacrificio, feats: {Number: Plur}, n: 5}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}}]
+      tokens: [{surface: Gracias, lexeme: gracias}, {surface: por, lexeme: por, n: 2, head: 5, rel: case}, {surface: todos, lexemes: [{lexeme: todo, base: true, n: 3, head: 5, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: tus, lexemes: [{lexeme: tu, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: sacrificios, lexemes: [{lexeme: sacrificio, base: true, n: 5}, {lexeme: pl}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: '[Muchas] gracias por todos tus sacrificios (abuela|abuelita)'
   translations:
     en: Thank you for all your sacrifices, (Grandma|Grandmother|Abuela).
@@ -229,7 +229,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Aunque pasen los años, nunca vamos a olvidar lo que hiciste.
-      tokens: [{surface: Aunque, lexeme: aunque}, {surface: pasen, lexeme: pasar, feats: {Mood: Sub, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 3, head: 4, rel: det}, {surface: años, lexeme: año, feats: {Number: Plur}, n: 4}, {surface: nunca, lexeme: nunca}, {surface: vamos, lexeme: ir, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a}, {surface: olvidar, lexeme: olvidar, feats: {VerbForm: Inf}}, {surface: lo, lexeme: lo-que}, {surface: que, lexeme: lo-que}, {surface: hiciste, lexeme: hacer, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Past, VerbForm: Fin}}]
+      tokens: [{surface: Aunque, lexeme: aunque}, {surface: pasen, lexemes: [{lexeme: pasar, base: true}, {lexeme: subj}, {lexeme: 3pl}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: años, lexemes: [{lexeme: año, base: true, n: 4}, {lexeme: pl}]}, {surface: nunca, lexeme: nunca}, {surface: vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexeme: a}, {surface: olvidar, lexemes: [{lexeme: olvidar, base: true}, {lexeme: inf}]}, {surface: lo, lexeme: lo-que}, {surface: que, lexeme: lo-que}, {surface: hiciste, lexemes: [{lexeme: hacer, base: true}, {lexeme: pret}, {lexeme: 2sg}]}]
       reverse: |-
         Aunque pasen los años nunca (vamos a olvidar|olvidaremos) lo que hiciste
         Aunque pasen los años, no vamos a olvidar nunca lo que hiciste
@@ -242,7 +242,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela es la mujer más fuerte que conozco.
-      tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: mujer, lexeme: mujer, feats: {Number: Sing}, n: 4}, {surface: más, lexeme: más}, {surface: fuerte, lexeme: fuerte, feats: {Gender: Fem, Number: Sing}, n: 6, head: 4, rel: amod}, {surface: que, lexeme: que}, {surface: conozco, lexeme: conocer, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: mujer, lexemes: [{lexeme: mujer, base: true, n: 4}, {lexeme: sg}]}, {surface: más, lexeme: más}, {surface: fuerte, lexemes: [{lexeme: fuerte, base: true, n: 6, head: 4, rel: amod}, {lexeme: fem}, {lexeme: sg}]}, {surface: que, lexeme: que}, {surface: conozco, lexemes: [{lexeme: conocer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: (Abuela|La abuela|Mi abuela) es la mujer más fuerte que [yo] conozco
   translations:
     en: (Grandma|Grandmother|Abuela|My grandma|My grandmother) is the strongest woman I know.
@@ -253,7 +253,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Cuando era niña, vivía en un bohío en Matanzas.
-      tokens: [{surface: Cuando, lexeme: cuando}, {surface: era, lexeme: ser, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: niña, lexeme: niño, feats: {Gender: Fem, Number: Sing}}, {surface: vivía, lexeme: vivir, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: en, lexeme: en, n: 5, head: 7, rel: case}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 6, head: 7, rel: det}, {surface: bohío, lexeme: bohío, feats: {Number: Sing}, n: 7}, {surface: en, lexeme: en, n: 8, head: 9, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 9}]
+      tokens: [{surface: Cuando, lexeme: cuando}, {surface: era, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: niña, lexemes: [{lexeme: niño, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: vivía, lexemes: [{lexeme: vivir, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en, n: 5, head: 7, rel: case}, {surface: un, lexemes: [{lexeme: un, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: bohío, lexemes: [{lexeme: bohío, base: true, n: 7}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 8, head: 9, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 9}]
       reverse: |-
         (Cuando [yo] era niña|De niña) [yo] vivía en un bohío en Matanzas
         Vivía en un bohío en Matanzas cuando era niña
@@ -264,7 +264,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Su padre construyó el bohío con sus manos, y ella construyó una familia.
-      tokens: [{surface: Su, lexeme: su, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: padre, lexeme: padre, feats: {Number: Sing}, n: 2}, {surface: construyó, lexeme: construir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 4, head: 5, rel: det}, {surface: bohío, lexeme: bohío, feats: {Number: Sing}, n: 5}, {surface: con, lexeme: con, n: 6, head: 8, rel: case}, {surface: sus, lexeme: su, feats: {Gender: Fem, Number: Plur}, n: 7, head: 8, rel: det}, {surface: manos, lexeme: mano, feats: {Number: Plur}, n: 8}, {surface: y, lexeme: y}, {surface: ella, lexeme: ella, feats: {Gender: Fem, Number: Sing}}, {surface: construyó, lexeme: construir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: una, lexeme: un, feats: {Gender: Fem, Number: Sing}, n: 12, head: 13, rel: det}, {surface: familia, lexeme: familia, feats: {Number: Sing}, n: 13}]
+      tokens: [{surface: Su, lexemes: [{lexeme: su, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: padre, lexemes: [{lexeme: padre, base: true, n: 2}, {lexeme: sg}]}, {surface: construyó, lexemes: [{lexeme: construir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: bohío, lexemes: [{lexeme: bohío, base: true, n: 5}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 6, head: 8, rel: case}, {surface: sus, lexemes: [{lexeme: su, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: manos, lexemes: [{lexeme: mano, base: true, n: 8}, {lexeme: pl}]}, {surface: y, lexeme: y}, {surface: ella, lexeme: ella, feats: {Gender: Fem, Number: Sing}}, {surface: construyó, lexemes: [{lexeme: construir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 12, head: 13, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true, n: 13}, {lexeme: sg}]}]
       reverse: Su (padre|papá) construyó el bohío con sus [propias] manos y ella construyó una familia
   translations:
     en: Her father built the (bohío|hut) with his [own] hands, and she built a family.
@@ -273,7 +273,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Además, abuela nos enseñó a hablar español.
-      tokens: [{surface: Además, lexeme: además}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: nos, lexeme: nos, feats: {Number: Plur}}, {surface: enseñó, lexeme: enseñar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: a, lexeme: a}, {surface: hablar, lexeme: hablar, feats: {VerbForm: Inf}}, {surface: español, lexeme: español, feats: {Number: Sing}}]
+      tokens: [{surface: Además, lexeme: además}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: nos, lexeme: nos, feats: {Number: Plur}}, {surface: enseñó, lexemes: [{lexeme: enseñar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: a, lexeme: a}, {surface: hablar, lexemes: [{lexeme: hablar, base: true}, {lexeme: inf}]}, {surface: español, lexemes: [{lexeme: español, base: true}, {lexeme: sg}]}]
       reverse: Además (abuela|la abuela|mi abuela) nos enseñó a hablar [en] español
   translations:
     en: (Besides|Also|In addition|What's more|On top of that), (Grandma|Grandmother|Abuela|my grandma|my grandmother) taught us (to speak|how to speak) Spanish.
@@ -282,7 +282,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela nos enseñó el español; por lo tanto, este brindis es en español.
-      tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: nos, lexeme: nos, feats: {Number: Plur}}, {surface: enseñó, lexeme: enseñar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 4, head: 5, rel: det}, {surface: español, lexeme: español, feats: {Number: Sing}, n: 5}, {surface: por, lexeme: por-lo-tanto}, {surface: lo, lexeme: por-lo-tanto}, {surface: tanto, lexeme: por-lo-tanto}, {surface: este, lexeme: este, feats: {Gender: Masc, Number: Sing}, n: 9, head: 10, rel: det}, {surface: brindis, lexeme: brindis, feats: {Number: Sing}, n: 10}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: en, lexeme: en, n: 12, head: 13, rel: case}, {surface: español, lexeme: español, feats: {Number: Sing}, n: 13}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: nos, lexeme: nos, feats: {Number: Plur}}, {surface: enseñó, lexemes: [{lexeme: enseñar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: español, lexemes: [{lexeme: español, base: true, n: 5}, {lexeme: sg}]}, {surface: por, lexeme: por-lo-tanto}, {surface: lo, lexeme: por-lo-tanto}, {surface: tanto, lexeme: por-lo-tanto}, {surface: este, lexemes: [{lexeme: este, base: true, n: 9, head: 10, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: brindis, lexemes: [{lexeme: brindis, base: true, n: 10}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 12, head: 13, rel: case}, {surface: español, lexemes: [{lexeme: español, base: true, n: 13}, {lexeme: sg}]}]
       reverse: (Abuela|La abuela|Mi abuela) nos enseñó [el] español (por lo tanto|así que|por eso) este brindis es en español
   translations:
     en: (Grandma|Grandmother|Abuela|My grandma|My grandmother) taught us Spanish; (therefore|so|that's why|that is why|for that reason), this toast is in Spanish.
@@ -291,7 +291,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: 'Papi también lo dejó todo: vino en una balsa en el noventa y cuatro.'
-      tokens: [{surface: Papi, lexeme: papi, feats: {Number: Sing}}, {surface: también, lexeme: también}, {surface: lo, lexeme: lo}, {surface: dejó, lexeme: dejar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: todo, lexeme: todo, feats: {Gender: Masc, Number: Sing}}, {surface: vino, lexeme: venir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: una, lexeme: un, feats: {Gender: Fem, Number: Sing}, n: 8, head: 9, rel: det}, {surface: balsa, lexeme: balsa, feats: {Number: Sing}, n: 9}, {surface: en, lexeme: en, n: 10, head: 12, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}}, {surface: noventa, lexeme: noventa, n: 12}, {surface: y, lexeme: y}, {surface: cuatro, lexeme: cuatro}]
+      tokens: [{surface: Papi, lexemes: [{lexeme: papi, base: true}, {lexeme: sg}]}, {surface: también, lexeme: también}, {surface: lo, lexeme: lo}, {surface: dejó, lexemes: [{lexeme: dejar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: todo, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: vino, lexemes: [{lexeme: venir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: una, lexemes: [{lexeme: un, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: balsa, lexemes: [{lexeme: balsa, base: true, n: 9}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 10, head: 12, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: noventa, lexeme: noventa, n: 12}, {surface: y, lexeme: y}, {surface: cuatro, lexeme: cuatro}]
       reverse: (Papi|Papá|Mi papá|Mi papi) también lo dejó todo (vino|llegó) en una balsa en (el noventa y cuatro|mil novecientos noventa y cuatro|1994)
   translations:
     en: '(Dad|Daddy|My dad) (also left everything [behind]|left everything [behind] too): he came on a raft in (1994|''94|nineteen ninety-four).'
@@ -300,7 +300,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Hoy recordamos a los que no están con nosotros.
-      tokens: [{surface: Hoy, lexeme: hoy}, {surface: recordamos, lexeme: recordar, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a}, {surface: los, lexeme: el, feats: {Gender: Masc, Number: Plur}}, {surface: que, lexeme: que}, {surface: 'no', lexeme: 'no'}, {surface: están, lexeme: estar, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: con, lexeme: con, n: 8, head: 9, rel: case}, {surface: nosotros, lexeme: nosotros, feats: {Number: Plur}, n: 9}]
+      tokens: [{surface: Hoy, lexeme: hoy}, {surface: recordamos, lexemes: [{lexeme: recordar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexeme: a}, {surface: los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: que, lexeme: que}, {surface: 'no', lexeme: 'no'}, {surface: están, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: con, lexeme: con, n: 8, head: 9, rel: case}, {surface: nosotros, lexeme: nosotros, feats: {Number: Plur}, n: 9}]
       reverse: |-
         Hoy [nosotros] recordamos a los que no están con nosotros
         Hoy recordamos a quienes no están con nosotros
@@ -313,7 +313,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Recuerdo que abuela siempre nos hablaba de su tierra.
-      tokens: [{surface: Recuerdo, lexeme: recordar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: que, lexeme: que}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: siempre, lexeme: siempre}, {surface: nos, lexeme: nos, feats: {Number: Plur}}, {surface: hablaba, lexeme: hablar, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: de, lexeme: de, n: 7, head: 9, rel: case}, {surface: su, lexeme: su, feats: {Gender: Fem, Number: Sing}, n: 8, head: 9, rel: det}, {surface: tierra, lexeme: tierra, feats: {Number: Sing}, n: 9}]
+      tokens: [{surface: Recuerdo, lexemes: [{lexeme: recordar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: que}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: siempre, lexeme: siempre}, {surface: nos, lexeme: nos, feats: {Number: Plur}}, {surface: hablaba, lexemes: [{lexeme: hablar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: de, lexeme: de, n: 7, head: 9, rel: case}, {surface: su, lexemes: [{lexeme: su, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: tierra, lexemes: [{lexeme: tierra, base: true, n: 9}, {lexeme: sg}]}]
       reverse: '[Yo] (recuerdo|me acuerdo de) que (abuela|la abuela|mi abuela) siempre nos hablaba de su tierra'
   translations:
     en: I remember [that] (Grandma|Grandmother|Abuela|my grandma|my grandmother) always (talked|used to talk|would talk) to us about her (homeland|land|home country|country).
@@ -322,7 +322,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Aunque nací en Miami, mis raíces están en Matanzas y en Cienfuegos.
-      tokens: [{surface: Aunque, lexeme: aunque}, {surface: nací, lexeme: nacer, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: en, lexeme: en, n: 3, head: 4, rel: case}, {surface: Miami, lexeme: miami, n: 4}, {surface: mis, lexeme: mi, feats: {Gender: Fem, Number: Plur}, n: 5, head: 6, rel: det}, {surface: raíces, lexeme: raíz, feats: {Number: Plur}, n: 6}, {surface: están, lexeme: estar, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: en, lexeme: en, n: 8, head: 9, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 9}, {surface: y, lexeme: y}, {surface: en, lexeme: en, n: 11, head: 12, rel: case}, {surface: Cienfuegos, lexeme: cienfuegos, n: 12}]
+      tokens: [{surface: Aunque, lexeme: aunque}, {surface: nací, lexemes: [{lexeme: nacer, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: en, lexeme: en, n: 3, head: 4, rel: case}, {surface: Miami, lexeme: miami, n: 4}, {surface: mis, lexemes: [{lexeme: mi, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: raíces, lexemes: [{lexeme: raíz, base: true, n: 6}, {lexeme: pl}]}, {surface: están, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: en, lexeme: en, n: 8, head: 9, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 9}, {surface: y, lexeme: y}, {surface: en, lexeme: en, n: 11, head: 12, rel: case}, {surface: Cienfuegos, lexeme: cienfuegos, n: 12}]
       reverse: |-
         Aunque [yo] nací en Miami mis raíces están en Matanzas y [en] Cienfuegos
         Mis raíces están en Matanzas y en Cienfuegos, aunque nací en Miami
@@ -333,7 +333,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela tiene una rosa blanca en el patio, por Martí.
-      tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: tiene, lexeme: tener, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: una, lexeme: un, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: rosa, lexeme: rosa, feats: {Number: Sing}, n: 4}, {surface: blanca, lexeme: blanco, feats: {Gender: Fem, Number: Sing}, n: 5, head: 4, rel: amod}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 7, head: 8, rel: det}, {surface: patio, lexeme: patio, feats: {Number: Sing}, n: 8}, {surface: por, lexeme: por, n: 9, head: 10, rel: case}, {surface: Martí, lexeme: martí, n: 10}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: tiene, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: rosa, lexemes: [{lexeme: rosa, base: true, n: 4}, {lexeme: sg}]}, {surface: blanca, lexemes: [{lexeme: blanco, base: true, n: 5, head: 4, rel: amod}, {lexeme: fem}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: patio, lexemes: [{lexeme: patio, base: true, n: 8}, {lexeme: sg}]}, {surface: por, lexeme: por, n: 9, head: 10, rel: case}, {surface: Martí, lexeme: martí, n: 10}]
       reverse: (Abuela|La abuela|Mi abuela) tiene una rosa blanca en el patio por Martí
   translations:
     en: (Grandma|Grandmother|Abuela|My grandma|My grandmother) has a white rose in the (yard|backyard|patio), (for|because of|in honor of|in honour of) Martí.
@@ -344,7 +344,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Estoy muy orgulloso de ser cubanoamericano.
-      tokens: [{surface: Estoy, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: muy, lexeme: muy}, {surface: orgulloso, lexeme: orgulloso, feats: {Gender: Masc, Number: Sing}}, {surface: de, lexeme: de}, {surface: ser, lexeme: ser, feats: {VerbForm: Inf}}, {surface: cubanoamericano, lexeme: cubanoamericano, feats: {Gender: Masc, Number: Sing}}]
+      tokens: [{surface: Estoy, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: muy, lexeme: muy}, {surface: orgulloso, lexemes: [{lexeme: orgulloso, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: de, lexeme: de}, {surface: ser, lexemes: [{lexeme: ser, base: true}, {lexeme: inf}]}, {surface: cubanoamericano, lexemes: [{lexeme: cubanoamericano, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: '[Yo] estoy muy orgulloso de ser cubanoamericano'
   translations:
     en: (I'm|I am) very proud (to be|of being) [a] Cuban-American.
@@ -355,7 +355,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Estoy orgulloso de ser tu nieto, abuela.
-      tokens: [{surface: Estoy, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: orgulloso, lexeme: orgulloso, feats: {Gender: Masc, Number: Sing}}, {surface: de, lexeme: de}, {surface: ser, lexeme: ser, feats: {VerbForm: Inf}}, {surface: tu, lexeme: tu, feats: {Gender: Masc, Number: Sing}, n: 5, head: 6, rel: det}, {surface: nieto, lexeme: nieto, feats: {Number: Sing}, n: 6}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}}]
+      tokens: [{surface: Estoy, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: orgulloso, lexemes: [{lexeme: orgulloso, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: de, lexeme: de}, {surface: ser, lexemes: [{lexeme: ser, base: true}, {lexeme: inf}]}, {surface: tu, lexemes: [{lexeme: tu, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: nieto, lexemes: [{lexeme: nieto, base: true, n: 6}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: '[Yo] estoy orgulloso de ser tu nieto (abuela|abuelita)'
   translations:
     en: (I'm|I am) proud (to be|of being) your grandson, (Grandma|Grandmother|Abuela).
@@ -366,7 +366,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Y yo estoy orgullosa de ser tu abuela, mi'jo.
-      tokens: [{surface: Y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: estoy, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: orgullosa, lexeme: orgulloso, feats: {Gender: Fem, Number: Sing}}, {surface: de, lexeme: de}, {surface: ser, lexeme: ser, feats: {VerbForm: Inf}}, {surface: tu, lexeme: tu, feats: {Gender: Fem, Number: Sing}, n: 7, head: 8, rel: det}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}, n: 8}, {surface: mi'jo, lexeme: mijo, feats: {Gender: Masc, Number: Sing}}]
+      tokens: [{surface: Y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: estoy, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: orgullosa, lexemes: [{lexeme: orgulloso, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: de, lexeme: de}, {surface: ser, lexemes: [{lexeme: ser, base: true}, {lexeme: inf}]}, {surface: tu, lexemes: [{lexeme: tu, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 8}, {lexeme: sg}]}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: '[Y] [yo] estoy orgullosa de ser tu abuela (mi''jo|mi hijo|mijito)'
   translations:
     en: And (I'm|I am) proud (to be|of being) your (grandmother|grandma), (son|honey|sweetie|my boy|dear).
@@ -377,7 +377,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Por último, les pido que levanten sus copas.
-      tokens: [{surface: Por, lexeme: por}, {surface: último, lexeme: último, feats: {Gender: Masc, Number: Sing}}, {surface: les, lexeme: le, feats: {Number: Plur}}, {surface: pido, lexeme: pedir, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: que, lexeme: que}, {surface: levanten, lexeme: levantar, feats: {Mood: Sub, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: sus, lexeme: su, feats: {Gender: Fem, Number: Plur}, n: 7, head: 8, rel: det}, {surface: copas, lexeme: copa, feats: {Number: Plur}, n: 8}]
+      tokens: [{surface: Por, lexeme: por}, {surface: último, lexemes: [{lexeme: último, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: les, lexemes: [{lexeme: le, base: true}, {lexeme: pl}]}, {surface: pido, lexemes: [{lexeme: pedir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: que}, {surface: levanten, lexemes: [{lexeme: levantar, base: true}, {lexeme: subj}, {lexeme: 3pl}]}, {surface: sus, lexemes: [{lexeme: su, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: copas, lexemes: [{lexeme: copa, base: true, n: 8}, {lexeme: pl}]}]
       reverse: (Por último|Finalmente) [yo] les pido que levanten sus copas
   translations:
     en: (Finally|Lastly|Last of all), I ask (you|you all|all of you) to raise your glasses.
@@ -386,7 +386,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¡Levantemos las copas por abuela Cachita!
-      tokens: [{surface: Levantemos, lexeme: levantar, feats: {Mood: Sub, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: las, lexeme: el, feats: {Gender: Fem, Number: Plur}, n: 2, head: 3, rel: det}, {surface: copas, lexeme: copa, feats: {Number: Plur}, n: 3}, {surface: por, lexeme: por, n: 4, head: 5, rel: case}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}, n: 5}, {surface: Cachita, lexeme: cachita}]
+      tokens: [{surface: Levantemos, lexemes: [{lexeme: levantar, base: true}, {lexeme: subj}, {lexeme: 1pl}]}, {surface: las, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: copas, lexemes: [{lexeme: copa, base: true, n: 3}, {lexeme: pl}]}, {surface: por, lexeme: por, n: 4, head: 5, rel: case}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 5}, {lexeme: sg}]}, {surface: Cachita, lexeme: cachita}]
       reverse: |-
         (Levantemos|Alcemos) las copas por (abuela|la abuela) Cachita
         ¡Vamos a levantar las copas por abuela Cachita!
@@ -397,7 +397,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Brindemos por abuela, por la familia y por el futuro.
-      tokens: [{surface: Brindemos, lexeme: brindar, feats: {Mood: Sub, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: por, lexeme: por, n: 2, head: 3, rel: case}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}, n: 3}, {surface: por, lexeme: por, n: 4, head: 6, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 5, head: 6, rel: det}, {surface: familia, lexeme: familia, feats: {Number: Sing}, n: 6}, {surface: y, lexeme: y}, {surface: por, lexeme: por, n: 8, head: 10, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 9, head: 10, rel: det}, {surface: futuro, lexeme: futuro, feats: {Number: Sing}, n: 10}]
+      tokens: [{surface: Brindemos, lexemes: [{lexeme: brindar, base: true}, {lexeme: subj}, {lexeme: 1pl}]}, {surface: por, lexeme: por, n: 2, head: 3, rel: case}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 3}, {lexeme: sg}]}, {surface: por, lexeme: por, n: 4, head: 6, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true, n: 6}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: por, lexeme: por, n: 8, head: 10, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 9, head: 10, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: futuro, lexemes: [{lexeme: futuro, base: true, n: 10}, {lexeme: sg}]}]
       reverse: |-
         Brindemos por (abuela|la abuela) por la familia y por el futuro
         Vamos a brindar por abuela, por la familia y por el futuro
@@ -410,7 +410,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¡Felicidades, abuela! ¡Que cumplas muchos más!
-      tokens: [{surface: Felicidades, lexeme: felicidades}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: Que, lexeme: que}, {surface: cumplas, lexeme: cumplir, feats: {Mood: Sub, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: muchos, lexeme: mucho, feats: {Gender: Masc, Number: Plur}}, {surface: más, lexeme: más}]
+      tokens: [{surface: Felicidades, lexeme: felicidades}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: Que, lexeme: que}, {surface: cumplas, lexemes: [{lexeme: cumplir, base: true}, {lexeme: subj}, {lexeme: 2sg}]}, {surface: muchos, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: más, lexeme: más}]
       reverse: (Felicidades|Muchas felicidades|Feliz cumpleaños) (abuela|abuelita) que (cumplas|cumpla) muchos (más|años más)
   translations:
     en: (Happy birthday|Congratulations), (Grandma|Grandmother|Abuela)! (Many happy returns|Here's to many more|May you have many more)!
@@ -449,7 +449,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Es la noche del cumpleaños de abuela, y toda la familia está en el patio.
-          tokens: [{surface: Es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 2, head: 3, rel: det}, {surface: noche, lexeme: noche, feats: {Number: Sing}, n: 3}, {surface: del, lexeme: del, n: 4, head: 5, rel: case}, {surface: cumpleaños, lexeme: cumpleaños, feats: {Number: Sing}, n: 5}, {surface: de, lexeme: de, n: 6, head: 7, rel: case}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}, n: 7}, {surface: y, lexeme: y}, {surface: toda, lexeme: todo, feats: {Gender: Fem, Number: Sing}, n: 9, head: 11, rel: det}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 10, head: 11, rel: det}, {surface: familia, lexeme: familia, feats: {Number: Sing}, n: 11}, {surface: está, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: en, lexeme: en, n: 13, head: 15, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 14, head: 15, rel: det}, {surface: patio, lexeme: patio, feats: {Number: Sing}, n: 15}]
+          tokens: [{surface: Es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 3}, {lexeme: sg}]}, {surface: del, lexeme: del, n: 4, head: 5, rel: case}, {surface: cumpleaños, lexemes: [{lexeme: cumpleaños, base: true, n: 5}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 6, head: 7, rel: case}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 7}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: toda, lexemes: [{lexeme: todo, base: true, n: 9, head: 11, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 10, head: 11, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true, n: 11}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 13, head: 15, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 14, head: 15, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: patio, lexemes: [{lexeme: patio, base: true, n: 15}, {lexeme: sg}]}]
       translations:
         en: It's the night of Grandma's birthday, and the whole family is in the yard.
   - line:
@@ -457,7 +457,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Daniel, ¿tú vas a hacer el brindis en español o en espanglish?
-          tokens: [{surface: Daniel, lexeme: daniel}, {surface: tú, lexeme: tú}, {surface: vas, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a}, {surface: hacer, lexeme: hacer, feats: {VerbForm: Inf}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 6, head: 7, rel: det}, {surface: brindis, lexeme: brindis, feats: {Number: Sing}, n: 7}, {surface: en, lexeme: en, n: 8, head: 9, rel: case}, {surface: español, lexeme: español, feats: {Number: Sing}, n: 9}, {surface: o, lexeme: o}, {surface: en, lexeme: en, n: 11, head: 12, rel: case}, {surface: espanglish, lexeme: espanglish, feats: {Number: Sing}, n: 12}]
+          tokens: [{surface: Daniel, lexeme: daniel}, {surface: tú, lexeme: tú}, {surface: vas, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: a, lexeme: a}, {surface: hacer, lexemes: [{lexeme: hacer, base: true}, {lexeme: inf}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: brindis, lexemes: [{lexeme: brindis, base: true, n: 7}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 8, head: 9, rel: case}, {surface: español, lexemes: [{lexeme: español, base: true, n: 9}, {lexeme: sg}]}, {surface: o, lexeme: o}, {surface: en, lexeme: en, n: 11, head: 12, rel: case}, {surface: espanglish, lexemes: [{lexeme: espanglish, base: true, n: 12}, {lexeme: sg}]}]
       translations:
         en: Daniel, are you going to make the toast in Spanish or in Spanglish?
   - line:
@@ -465,7 +465,7 @@ stories:
       forms:
         es-Latn/standard:
           text: En español. Aunque me da miedo, lo voy a hacer.
-          tokens: [{surface: En, lexeme: en, n: 1, head: 2, rel: case}, {surface: español, lexeme: español, feats: {Number: Sing}, n: 2}, {surface: Aunque, lexeme: aunque}, {surface: me, lexeme: me}, {surface: da, lexeme: dar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: miedo, lexeme: miedo, feats: {Number: Sing}}, {surface: lo, lexeme: lo}, {surface: voy, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a}, {surface: hacer, lexeme: hacer, feats: {VerbForm: Inf}}]
+          tokens: [{surface: En, lexeme: en, n: 1, head: 2, rel: case}, {surface: español, lexemes: [{lexeme: español, base: true, n: 2}, {lexeme: sg}]}, {surface: Aunque, lexeme: aunque}, {surface: me, lexeme: me}, {surface: da, lexemes: [{lexeme: dar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: miedo, lexemes: [{lexeme: miedo, base: true}, {lexeme: sg}]}, {surface: lo, lexeme: lo}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: hacer, lexemes: [{lexeme: hacer, base: true}, {lexeme: inf}]}]
       translations:
         en: In Spanish. Even though it scares me, I'm going to do it.
   - line:
@@ -473,7 +473,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Oigan todos! Mi nieto quiere decir unas palabras.
-          tokens: [{surface: Oigan, lexeme: oír, feats: {Mood: Imp, Number: Plur, Person: '3', VerbForm: Fin}}, {surface: todos, lexeme: todo, feats: {Gender: Masc, Number: Plur}}, {surface: Mi, lexeme: mi, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: nieto, lexeme: nieto, feats: {Number: Sing}, n: 4}, {surface: quiere, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: decir, lexeme: decir, feats: {VerbForm: Inf}}, {surface: unas, lexeme: un, feats: {Gender: Fem, Number: Plur}, n: 7, head: 8, rel: det}, {surface: palabras, lexeme: palabra, feats: {Number: Plur}, n: 8}]
+          tokens: [{surface: Oigan, lexemes: [{lexeme: oír, base: true}, {lexeme: imp}, {lexeme: 3pl}]}, {surface: todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: Mi, lexemes: [{lexeme: mi, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: nieto, lexemes: [{lexeme: nieto, base: true, n: 4}, {lexeme: sg}]}, {surface: quiere, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: decir, lexemes: [{lexeme: decir, base: true}, {lexeme: inf}]}, {surface: unas, lexemes: [{lexeme: un, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: palabras, lexemes: [{lexeme: palabra, base: true, n: 8}, {lexeme: pl}]}]
       translations:
         en: Listen, everybody! My grandson wants to say a few words.
   - line:
@@ -482,7 +482,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Buenas noches a todos. Quisiera hacer un brindis por abuela.
-          tokens: [{surface: Buenas, lexeme: bueno, feats: {Gender: Fem, Number: Plur}, n: 1, head: 2, rel: amod}, {surface: noches, lexeme: noche, feats: {Number: Plur}, n: 2}, {surface: a, lexeme: a}, {surface: todos, lexeme: todo, feats: {Gender: Masc, Number: Plur}}, {surface: Quisiera, lexeme: querer, feats: {Mood: Sub, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: hacer, lexeme: hacer, feats: {VerbForm: Inf}}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 7, head: 8, rel: det}, {surface: brindis, lexeme: brindis, feats: {Number: Sing}, n: 8}, {surface: por, lexeme: por, n: 9, head: 10, rel: case}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}, n: 10}]
+          tokens: [{surface: Buenas, lexemes: [{lexeme: bueno, base: true, n: 1, head: 2, rel: amod}, {lexeme: fem}, {lexeme: pl}]}, {surface: noches, lexemes: [{lexeme: noche, base: true, n: 2}, {lexeme: pl}]}, {surface: a, lexeme: a}, {surface: todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: Quisiera, lexemes: [{lexeme: querer, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: hacer, lexemes: [{lexeme: hacer, base: true}, {lexeme: inf}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: brindis, lexemes: [{lexeme: brindis, base: true, n: 8}, {lexeme: sg}]}, {surface: por, lexeme: por, n: 9, head: 10, rel: case}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 10}, {lexeme: sg}]}]
       translations:
         en: Good evening, everyone. I would like to make a toast to Grandma.
   - line:
@@ -490,7 +490,7 @@ stories:
       forms:
         es-Latn/standard:
           text: En primer lugar, gracias a todos por venir esta noche.
-          tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: primer, lexeme: primero, feats: {Gender: Masc, Number: Sing}, n: 2, head: 3, rel: amod}, {surface: lugar, lexeme: lugar, feats: {Number: Sing}, n: 3}, {surface: gracias, lexeme: gracias}, {surface: a, lexeme: a}, {surface: todos, lexeme: todo, feats: {Gender: Masc, Number: Plur}}, {surface: por, lexeme: por}, {surface: venir, lexeme: venir, feats: {VerbForm: Inf}}, {surface: esta, lexeme: este, feats: {Gender: Fem, Number: Sing}, n: 9, head: 10, rel: det}, {surface: noche, lexeme: noche, feats: {Number: Sing}, n: 10}]
+          tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: primer, lexemes: [{lexeme: primero, base: true, n: 2, head: 3, rel: amod}, {lexeme: masc}, {lexeme: sg}]}, {surface: lugar, lexemes: [{lexeme: lugar, base: true, n: 3}, {lexeme: sg}]}, {surface: gracias, lexeme: gracias}, {surface: a, lexeme: a}, {surface: todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: por, lexeme: por}, {surface: venir, lexemes: [{lexeme: venir, base: true}, {lexeme: inf}]}, {surface: esta, lexemes: [{lexeme: este, base: true, n: 9, head: 10, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 10}, {lexeme: sg}]}]
       translations:
         en: First of all, thank you all for coming tonight.
   - line:
@@ -498,7 +498,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Abuela, tú viniste por el Mariel sin nada. Sin embargo, nos diste todo.
-          tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: tú, lexeme: tú}, {surface: viniste, lexeme: venir, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Past, VerbForm: Fin}}, {surface: por, lexeme: por, n: 4, head: 6, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 5, head: 6, rel: det}, {surface: Mariel, lexeme: mariel, n: 6}, {surface: sin, lexeme: sin, n: 7, head: 8, rel: case}, {surface: nada, lexeme: nada, n: 8}, {surface: Sin, lexeme: sin-embargo}, {surface: embargo, lexeme: sin-embargo}, {surface: nos, lexeme: nos, feats: {Number: Plur}}, {surface: diste, lexeme: dar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Past, VerbForm: Fin}}, {surface: todo, lexeme: todo, feats: {Gender: Masc, Number: Sing}}]
+          tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: tú, lexeme: tú}, {surface: viniste, lexemes: [{lexeme: venir, base: true}, {lexeme: pret}, {lexeme: 2sg}]}, {surface: por, lexeme: por, n: 4, head: 6, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: Mariel, lexeme: mariel, n: 6}, {surface: sin, lexeme: sin, n: 7, head: 8, rel: case}, {surface: nada, lexeme: nada, n: 8}, {surface: Sin, lexeme: sin-embargo}, {surface: embargo, lexeme: sin-embargo}, {surface: nos, lexeme: nos, feats: {Number: Plur}}, {surface: diste, lexemes: [{lexeme: dar, base: true}, {lexeme: pret}, {lexeme: 2sg}]}, {surface: todo, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       translations:
         en: Grandma, you came over in the Mariel boatlift with nothing. And yet you gave us everything.
   - choose:
@@ -519,7 +519,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Tía Marisol, aunque estés lejos, siempre tienes un lugar en esta mesa.
-          tokens: [{surface: Tía, lexeme: tío, feats: {Gender: Fem, Number: Sing}}, {surface: Marisol, lexeme: marisol}, {surface: aunque, lexeme: aunque}, {surface: estés, lexeme: estar, feats: {Mood: Sub, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: lejos, lexeme: lejos}, {surface: siempre, lexeme: siempre}, {surface: tienes, lexeme: tener, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 8, head: 9, rel: det}, {surface: lugar, lexeme: lugar, feats: {Number: Sing}, n: 9}, {surface: en, lexeme: en, n: 10, head: 12, rel: case}, {surface: esta, lexeme: este, feats: {Gender: Fem, Number: Sing}, n: 11, head: 12, rel: det}, {surface: mesa, lexeme: mesa, feats: {Number: Sing}, n: 12}]
+          tokens: [{surface: Tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}, {surface: aunque, lexeme: aunque}, {surface: estés, lexemes: [{lexeme: estar, base: true}, {lexeme: subj}, {lexeme: 2sg}]}, {surface: lejos, lexeme: lejos}, {surface: siempre, lexeme: siempre}, {surface: tienes, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: lugar, lexemes: [{lexeme: lugar, base: true, n: 9}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 10, head: 12, rel: case}, {surface: esta, lexemes: [{lexeme: este, base: true, n: 11, head: 12, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: mesa, lexemes: [{lexeme: mesa, base: true, n: 12}, {lexeme: sg}]}]
       translations:
         en: Aunt Marisol, even though you're far away, you always have a place at this table.
   - line:
@@ -527,7 +527,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Ay, mi niño, me vas a hacer llorar!
-          tokens: [{surface: Ay, lexeme: ay}, {surface: mi, lexeme: mi, feats: {Gender: Masc, Number: Sing}, n: 2, head: 3, rel: det}, {surface: niño, lexeme: niño, feats: {Gender: Masc, Number: Sing}, n: 3}, {surface: me, lexeme: me}, {surface: vas, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a}, {surface: hacer, lexeme: hacer, feats: {VerbForm: Inf}}, {surface: llorar, lexeme: llorar, feats: {VerbForm: Inf}}]
+          tokens: [{surface: Ay, lexeme: ay}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: niño, lexemes: [{lexeme: niño, base: true, n: 3}, {lexeme: masc}, {lexeme: sg}]}, {surface: me, lexeme: me}, {surface: vas, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: a, lexeme: a}, {surface: hacer, lexemes: [{lexeme: hacer, base: true}, {lexeme: inf}]}, {surface: llorar, lexemes: [{lexeme: llorar, base: true}, {lexeme: inf}]}]
       translations:
         en: Oh, my boy, you're going to make me cry!
   - line:
@@ -535,7 +535,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Papi, a pesar de que eras un niño, saliste de Cienfuegos en una balsa.
-          tokens: [{surface: Papi, lexeme: papi, feats: {Number: Sing}}, {surface: a, lexeme: a-pesar-de}, {surface: pesar, lexeme: a-pesar-de}, {surface: de, lexeme: a-pesar-de}, {surface: que, lexeme: que}, {surface: eras, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Imp, VerbForm: Fin}}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 7, head: 8, rel: det}, {surface: niño, lexeme: niño, feats: {Gender: Masc, Number: Sing}, n: 8}, {surface: saliste, lexeme: salir, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Past, VerbForm: Fin}}, {surface: de, lexeme: de, n: 10, head: 11, rel: case}, {surface: Cienfuegos, lexeme: cienfuegos, n: 11}, {surface: en, lexeme: en, n: 12, head: 14, rel: case}, {surface: una, lexeme: un, feats: {Gender: Fem, Number: Sing}, n: 13, head: 14, rel: det}, {surface: balsa, lexeme: balsa, feats: {Number: Sing}, n: 14}]
+          tokens: [{surface: Papi, lexemes: [{lexeme: papi, base: true}, {lexeme: sg}]}, {surface: a, lexeme: a-pesar-de}, {surface: pesar, lexeme: a-pesar-de}, {surface: de, lexeme: a-pesar-de}, {surface: que, lexeme: que}, {surface: eras, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: 2sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: niño, lexemes: [{lexeme: niño, base: true, n: 8}, {lexeme: masc}, {lexeme: sg}]}, {surface: saliste, lexemes: [{lexeme: salir, base: true}, {lexeme: pret}, {lexeme: 2sg}]}, {surface: de, lexeme: de, n: 10, head: 11, rel: case}, {surface: Cienfuegos, lexeme: cienfuegos, n: 11}, {surface: en, lexeme: en, n: 12, head: 14, rel: case}, {surface: una, lexemes: [{lexeme: un, base: true, n: 13, head: 14, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: balsa, lexemes: [{lexeme: balsa, base: true, n: 14}, {lexeme: sg}]}]
       translations:
         en: Dad, even though you were just a boy, you left Cienfuegos on a raft.
   - line:
@@ -543,7 +543,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Por ustedes, mi'jo. Todo fue por ustedes.
-          tokens: [{surface: Por, lexeme: por, n: 1, head: 2, rel: case}, {surface: ustedes, lexeme: ustedes, feats: {Number: Plur}, n: 2}, {surface: mi'jo, lexeme: mijo, feats: {Gender: Masc, Number: Sing}}, {surface: Todo, lexeme: todo, feats: {Gender: Masc, Number: Sing}}, {surface: fue, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: por, lexeme: por, n: 6, head: 7, rel: case}, {surface: ustedes, lexeme: ustedes, feats: {Number: Plur}, n: 7}]
+          tokens: [{surface: Por, lexeme: por, n: 1, head: 2, rel: case}, {surface: ustedes, lexeme: ustedes, feats: {Number: Plur}, n: 2}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Todo, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: fue, lexemes: [{lexeme: ser, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: por, lexeme: por, n: 6, head: 7, rel: case}, {surface: ustedes, lexeme: ustedes, feats: {Number: Plur}, n: 7}]
       translations:
         en: For you kids, son. It was all for you.
   - choose:
@@ -559,7 +559,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Mi español viene de tu cocina, abuela, y de tus refranes.
-          tokens: [{surface: Mi, lexeme: mi, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: español, lexeme: español, feats: {Number: Sing}, n: 2}, {surface: viene, lexeme: venir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: de, lexeme: de, n: 4, head: 6, rel: case}, {surface: tu, lexeme: tu, feats: {Gender: Fem, Number: Sing}, n: 5, head: 6, rel: det}, {surface: cocina, lexeme: cocina, feats: {Number: Sing}, n: 6}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: y, lexeme: y}, {surface: de, lexeme: de, n: 9, head: 11, rel: case}, {surface: tus, lexeme: tu, feats: {Gender: Masc, Number: Plur}, n: 10, head: 11, rel: det}, {surface: refranes, lexeme: refrán, feats: {Number: Plur}, n: 11}]
+          tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: español, lexemes: [{lexeme: español, base: true, n: 2}, {lexeme: sg}]}, {surface: viene, lexemes: [{lexeme: venir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: de, lexeme: de, n: 4, head: 6, rel: case}, {surface: tu, lexemes: [{lexeme: tu, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: cocina, lexemes: [{lexeme: cocina, base: true, n: 6}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: de, lexeme: de, n: 9, head: 11, rel: case}, {surface: tus, lexemes: [{lexeme: tu, base: true, n: 10, head: 11, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: refranes, lexemes: [{lexeme: refrán, base: true, n: 11}, {lexeme: pl}]}]
       translations:
         en: My Spanish comes from your kitchen, Grandma, and from your sayings.
   - line:
@@ -568,7 +568,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Por último, ¡levantemos las copas! ¡Que cumplas muchos más, abuela!
-          tokens: [{surface: Por, lexeme: por}, {surface: último, lexeme: último, feats: {Gender: Masc, Number: Sing}}, {surface: levantemos, lexeme: levantar, feats: {Mood: Sub, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: las, lexeme: el, feats: {Gender: Fem, Number: Plur}, n: 4, head: 5, rel: det}, {surface: copas, lexeme: copa, feats: {Number: Plur}, n: 5}, {surface: Que, lexeme: que}, {surface: cumplas, lexeme: cumplir, feats: {Mood: Sub, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: muchos, lexeme: mucho, feats: {Gender: Masc, Number: Plur}}, {surface: más, lexeme: más}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}}]
+          tokens: [{surface: Por, lexeme: por}, {surface: último, lexemes: [{lexeme: último, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: levantemos, lexemes: [{lexeme: levantar, base: true}, {lexeme: subj}, {lexeme: 1pl}]}, {surface: las, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: copas, lexemes: [{lexeme: copa, base: true, n: 5}, {lexeme: pl}]}, {surface: Que, lexeme: que}, {surface: cumplas, lexemes: [{lexeme: cumplir, base: true}, {lexeme: subj}, {lexeme: 2sg}]}, {surface: muchos, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: más, lexeme: más}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       translations:
         en: Finally, let's raise our glasses! Many happy returns, Grandma!
   - line:
@@ -576,7 +576,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Salud! ¡Que viva Cachita!
-          tokens: [{surface: Salud, lexeme: salud}, {surface: Que, lexeme: que}, {surface: viva, lexeme: vivir, feats: {Mood: Sub, Number: Sing, Tense: Pres, VerbForm: Fin}}, {surface: Cachita, lexeme: cachita}]
+          tokens: [{surface: Salud, lexeme: salud}, {surface: Que, lexeme: que}, {surface: viva, lexemes: [{lexeme: vivir, base: true}, {lexeme: subj}, {lexeme: sg.verb}]}, {surface: Cachita, lexeme: cachita}]
       translations:
         en: Cheers! Long live Cachita!
   - line:
@@ -589,7 +589,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Ay, mi'jo, ese español es el más lindo del mundo, porque viene del corazón.
-          tokens: [{surface: Ay, lexeme: ay}, {surface: mi'jo, lexeme: mijo, feats: {Gender: Masc, Number: Sing}}, {surface: ese, lexeme: ese, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: español, lexeme: español, feats: {Number: Sing}, n: 4}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}}, {surface: más, lexeme: más}, {surface: lindo, lexeme: lindo, feats: {Gender: Masc, Number: Sing}}, {surface: del, lexeme: del, n: 9, head: 10, rel: case}, {surface: mundo, lexeme: mundo, feats: {Number: Sing}, n: 10}, {surface: porque, lexeme: porque}, {surface: viene, lexeme: venir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: del, lexeme: del, n: 13, head: 14, rel: case}, {surface: corazón, lexeme: corazón, feats: {Number: Sing}, n: 14}]
+          tokens: [{surface: Ay, lexeme: ay}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ese, lexemes: [{lexeme: ese, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: español, lexemes: [{lexeme: español, base: true, n: 4}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: más, lexeme: más}, {surface: lindo, lexemes: [{lexeme: lindo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: del, lexeme: del, n: 9, head: 10, rel: case}, {surface: mundo, lexemes: [{lexeme: mundo, base: true, n: 10}, {lexeme: sg}]}, {surface: porque, lexeme: porque}, {surface: viene, lexemes: [{lexeme: venir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: del, lexeme: del, n: 13, head: 14, rel: case}, {surface: corazón, lexemes: [{lexeme: corazón, base: true, n: 14}, {lexeme: sg}]}]
       translations:
         en: Oh, son, that Spanish is the most beautiful in the world, because it comes from the heart.
   - choose:
@@ -605,14 +605,14 @@ stories:
       forms:
         es-Latn/standard:
           text: 'Esta rosa blanca es para todos: los de aquí y los de allá.'
-          tokens: [{surface: Esta, lexeme: este, feats: {Gender: Fem, Number: Sing}, n: 1, head: 2, rel: det}, {surface: rosa, lexeme: rosa, feats: {Number: Sing}, n: 2}, {surface: blanca, lexeme: blanco, feats: {Gender: Fem, Number: Sing}, n: 3, head: 2, rel: amod}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: para, lexeme: para}, {surface: todos, lexeme: todo, feats: {Gender: Masc, Number: Plur}}, {surface: los, lexeme: el, feats: {Gender: Masc, Number: Plur}}, {surface: de, lexeme: de}, {surface: aquí, lexeme: aquí}, {surface: y, lexeme: y}, {surface: los, lexeme: el, feats: {Gender: Masc, Number: Plur}}, {surface: de, lexeme: de}, {surface: allá, lexeme: allá}]
+          tokens: [{surface: Esta, lexemes: [{lexeme: este, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: rosa, lexemes: [{lexeme: rosa, base: true, n: 2}, {lexeme: sg}]}, {surface: blanca, lexemes: [{lexeme: blanco, base: true, n: 3, head: 2, rel: amod}, {lexeme: fem}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: para, lexeme: para}, {surface: todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: de, lexeme: de}, {surface: aquí, lexeme: aquí}, {surface: y, lexeme: y}, {surface: los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: de, lexeme: de}, {surface: allá, lexeme: allá}]
       translations:
         en: 'This white rose is for everyone: those here and those over there.'
   - line:
       forms:
         es-Latn/standard:
           text: Abuela se levanta y le da un abrazo a su nieto.
-          tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: se, lexeme: se}, {surface: levanta, lexeme: levantarse, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: y, lexeme: y}, {surface: le, lexeme: le}, {surface: da, lexeme: dar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 7, head: 8, rel: det}, {surface: abrazo, lexeme: abrazo, feats: {Number: Sing}, n: 8}, {surface: a, lexeme: a, n: 9, head: 11, rel: case}, {surface: su, lexeme: su, feats: {Gender: Masc, Number: Sing}, n: 10, head: 11, rel: det}, {surface: nieto, lexeme: nieto, feats: {Number: Sing}, n: 11}]
+          tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: se, lexeme: se}, {surface: levanta, lexemes: [{lexeme: levantarse, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: y, lexeme: y}, {surface: le, lexeme: le}, {surface: da, lexemes: [{lexeme: dar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: abrazo, lexemes: [{lexeme: abrazo, base: true, n: 8}, {lexeme: sg}]}, {surface: a, lexeme: a, n: 9, head: 11, rel: case}, {surface: su, lexemes: [{lexeme: su, base: true, n: 10, head: 11, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: nieto, lexemes: [{lexeme: nieto, base: true, n: 11}, {lexeme: sg}]}]
       translations:
         en: Grandma stands up and gives her grandson a hug.
 scenarios:

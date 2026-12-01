@@ -20,7 +20,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¡Voy, mami!
-      tokens: [{surface: Voy, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: mami, lexeme: mami, feats: {Number: Sing}}]
+      tokens: [{surface: Voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}]
       reverse: (Voy|Ya voy) (mami|mamá)
   translations:
     en: (Coming|I'm coming|I'm going|I'm on my way), (Mom|Mommy|Mum|Ma)!
@@ -29,7 +29,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Voy a casa.
-      tokens: [{surface: Voy, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 2, head: 3, rel: case}, {surface: casa, lexeme: casa, feats: {Number: Sing}, n: 3}]
+      tokens: [{surface: Voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a, n: 2, head: 3, rel: case}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 3}, {lexeme: sg}]}]
       reverse: |-
         [Yo] voy a casa
         [Yo] me voy a casa
@@ -43,7 +43,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Voy a la bodega.
-      tokens: [{surface: Voy, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 2, head: 4, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: bodega, lexeme: bodega, feats: {Number: Sing}, n: 4}]
+      tokens: [{surface: Voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a, n: 2, head: 4, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: bodega, lexemes: [{lexeme: bodega, base: true, n: 4}, {lexeme: sg}]}]
       reverse: |-
         [Yo] voy (a|para|pa') la bodega
         Me voy a la bodega.
@@ -58,7 +58,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú vas a la bodega?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: vas, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 3, head: 5, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: bodega, lexeme: bodega, feats: {Number: Sing}, n: 5}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: vas, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: a, lexeme: a, n: 3, head: 5, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: bodega, lexemes: [{lexeme: bodega, base: true, n: 5}, {lexeme: sg}]}]
       reverse: (Tú vas|Vas [tú]) a la bodega
   translations:
     en: (Are you going|Do you go) to the (bodega|corner store|store|grocery store)?
@@ -67,7 +67,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mami va a la tienda.
-      tokens: [{surface: Mami, lexeme: mami, feats: {Number: Sing}}, {surface: va, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 3, head: 5, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: tienda, lexeme: tienda, feats: {Number: Sing}, n: 5}]
+      tokens: [{surface: Mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}, {surface: va, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a, n: 3, head: 5, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: tienda, lexemes: [{lexeme: tienda, base: true, n: 5}, {lexeme: sg}]}]
       reverse: |-
         (Mami|Mamá) va a la tienda
         Mami va para la tienda.
@@ -81,7 +81,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Vamos a la bodega.
-      tokens: [{surface: Vamos, lexeme: ir, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 2, head: 4, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: bodega, lexeme: bodega, feats: {Number: Sing}, n: 4}]
+      tokens: [{surface: Vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexeme: a, n: 2, head: 4, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: bodega, lexemes: [{lexeme: bodega, base: true, n: 4}, {lexeme: sg}]}]
       reverse: |-
         [Nosotros] vamos (a|para|pa') la bodega
         Nosotras vamos a la bodega.
@@ -92,7 +92,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Dónde está la bodega?
-      tokens: [{surface: Dónde, lexeme: dónde}, {surface: está, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: bodega, lexeme: bodega, feats: {Number: Sing}, n: 4}]
+      tokens: [{surface: Dónde, lexeme: dónde}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: bodega, lexemes: [{lexeme: bodega, base: true, n: 4}, {lexeme: sg}]}]
       reverse: |-
         Dónde (está|queda) la bodega
         ¿La bodega dónde está?
@@ -103,7 +103,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: La bodega está aquí.
-      tokens: [{surface: La, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 1, head: 2, rel: det}, {surface: bodega, lexeme: bodega, feats: {Number: Sing}, n: 2}, {surface: está, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: aquí, lexeme: aquí}]
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: bodega, lexemes: [{lexeme: bodega, base: true, n: 2}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: aquí, lexeme: aquí}]
       reverse: |-
         La bodega (está|queda) (aquí|acá)
         Aquí está la bodega.
@@ -117,7 +117,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¡La guagua está aquí!
-      tokens: [{surface: La, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 1, head: 2, rel: det}, {surface: guagua, lexeme: guagua, feats: {Number: Sing}, n: 2}, {surface: está, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: aquí, lexeme: aquí}]
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true, n: 2}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: aquí, lexeme: aquí}]
       reverse: |-
         (La guagua|El autobús|El bus) está (aquí|acá)
         ¡Aquí está la guagua!
@@ -131,7 +131,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: La bodega está cerca.
-      tokens: [{surface: La, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 1, head: 2, rel: det}, {surface: bodega, lexeme: bodega, feats: {Number: Sing}, n: 2}, {surface: está, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: cerca, lexeme: cerca}]
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: bodega, lexemes: [{lexeme: bodega, base: true, n: 2}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cerca, lexeme: cerca}]
       reverse: La bodega (está|queda) cerca
   translations:
     en: The (bodega|corner store|store|grocery store) is (nearby|near|close|close by).
@@ -140,7 +140,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Hay una bodega cerca?
-      tokens: [{surface: Hay, lexeme: hay, feats: {VerbForm: Inf}}, {surface: una, lexeme: un, feats: {Gender: Fem, Number: Sing}, n: 2, head: 3, rel: det}, {surface: bodega, lexeme: bodega, feats: {Number: Sing}, n: 3}, {surface: cerca, lexeme: cerca}]
+      tokens: [{surface: Hay, lexemes: [{lexeme: hay, base: true}, {lexeme: inf}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: bodega, lexemes: [{lexeme: bodega, base: true, n: 3}, {lexeme: sg}]}, {surface: cerca, lexeme: cerca}]
       reverse: Hay una bodega (cerca|cerca de aquí|cerca de acá|por aquí)
   translations:
     en: Is there a (bodega|corner store|store|grocery store) (nearby|near here|close by|around here)?
@@ -149,7 +149,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Cuba no está lejos.
-      tokens: [{surface: Cuba, lexeme: cuba}, {surface: 'no', lexeme: 'no'}, {surface: está, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: lejos, lexeme: lejos}]
+      tokens: [{surface: Cuba, lexeme: cuba}, {surface: 'no', lexeme: 'no'}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lejos, lexeme: lejos}]
       reverse: Cuba no (está|queda) lejos
   translations:
     en: (Cuba isn't|Cuba is not|Cuba's not) (far|far away).
@@ -158,7 +158,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Dónde está la guagua, por favor?
-      tokens: [{surface: Dónde, lexeme: dónde}, {surface: está, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: guagua, lexeme: guagua, feats: {Number: Sing}, n: 4}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}]
+      tokens: [{surface: Dónde, lexeme: dónde}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true, n: 4}, {lexeme: sg}]}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}]
       reverse: |-
         Dónde está (la guagua|el autobús|el bus) por favor
         Por favor dónde está (la guagua|el autobús|el bus)
@@ -171,7 +171,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Vivo en Miami.
-      tokens: [{surface: Vivo, lexeme: vivir, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: en, lexeme: en, n: 2, head: 3, rel: case}, {surface: Miami, lexeme: miami, n: 3}]
+      tokens: [{surface: Vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: en, lexeme: en, n: 2, head: 3, rel: case}, {surface: Miami, lexeme: miami, n: 3}]
       reverse: '[Yo] vivo en Miami'
   translations:
     en: I live in Miami.
@@ -180,7 +180,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Vivo en Hialeah.
-      tokens: [{surface: Vivo, lexeme: vivir, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: en, lexeme: en, n: 2, head: 3, rel: case}, {surface: Hialeah, lexeme: hialeah, n: 3}]
+      tokens: [{surface: Vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: en, lexeme: en, n: 2, head: 3, rel: case}, {surface: Hialeah, lexeme: hialeah, n: 3}]
       reverse: '[Yo] vivo en Hialeah'
   translations:
     en: I live in Hialeah.
@@ -191,7 +191,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Dónde tú vives?
-      tokens: [{surface: Dónde, lexeme: dónde}, {surface: tú, lexeme: tú}, {surface: vives, lexeme: vivir, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Dónde, lexeme: dónde}, {surface: tú, lexeme: tú}, {surface: vives, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       reverse: |-
         (Dónde tú vives|Dónde vives [tú])
         ¿Tú dónde vives?
@@ -202,7 +202,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mi casa está en Hialeah.
-      tokens: [{surface: Mi, lexeme: mi, feats: {Gender: Fem, Number: Sing}, n: 1, head: 2, rel: det}, {surface: casa, lexeme: casa, feats: {Number: Sing}, n: 2}, {surface: está, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: en, lexeme: en, n: 4, head: 5, rel: case}, {surface: Hialeah, lexeme: hialeah, n: 5}]
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 2}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 4, head: 5, rel: case}, {surface: Hialeah, lexeme: hialeah, n: 5}]
       reverse: Mi casa (está|queda) en Hialeah
   translations:
     en: My (house|home) is in Hialeah.
@@ -211,7 +211,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela vive en mi calle.
-      tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: vive, lexeme: vivir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: en, lexeme: en, n: 3, head: 5, rel: case}, {surface: mi, lexeme: mi, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: calle, lexeme: calle, feats: {Number: Sing}, n: 5}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: vive, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 3, head: 5, rel: case}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: calle, lexemes: [{lexeme: calle, base: true, n: 5}, {lexeme: sg}]}]
       reverse: (Abuela|Mi abuela|La abuela) vive en mi calle
   translations:
     en: (Grandma|Grandmother|Granny|My grandma|My grandmother|My granny) lives on my street.
@@ -220,7 +220,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mi barrio es muy cubano.
-      tokens: [{surface: Mi, lexeme: mi, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: barrio, lexeme: barrio, feats: {Number: Sing}, n: 2}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: muy, lexeme: muy}, {surface: cubano, lexeme: cubano, feats: {Gender: Masc, Number: Sing}}]
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: barrio, lexemes: [{lexeme: barrio, base: true, n: 2}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: cubano, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: Mi barrio es muy cubano
   translations:
     en: My (neighbourhood|neighborhood|barrio|hood) is very Cuban.
@@ -229,7 +229,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Cojo la guagua.
-      tokens: [{surface: Cojo, lexeme: coger, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 2, head: 3, rel: det}, {surface: guagua, lexeme: guagua, feats: {Number: Sing}, n: 3}]
+      tokens: [{surface: Cojo, lexemes: [{lexeme: coger, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true, n: 3}, {lexeme: sg}]}]
       reverse: '[Yo] (cojo|tomo) (la guagua|el autobús|el bus)'
   translations:
     en: |-
@@ -242,7 +242,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú coges la guagua aquí?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: coges, lexeme: coger, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: guagua, lexeme: guagua, feats: {Number: Sing}, n: 4}, {surface: aquí, lexeme: aquí}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: coges, lexemes: [{lexeme: coger, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true, n: 4}, {lexeme: sg}]}, {surface: aquí, lexeme: aquí}]
       reverse: |-
         (Tú coges|Coges [tú]) (la guagua|el autobús|el bus) (aquí|acá)
         (Tú tomas|Tomas [tú]) (la guagua|el autobús|el bus) (aquí|acá)
@@ -253,7 +253,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: La parada está en la esquina.
-      tokens: [{surface: La, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 1, head: 2, rel: det}, {surface: parada, lexeme: parada, feats: {Number: Sing}, n: 2}, {surface: está, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: en, lexeme: en, n: 4, head: 6, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 5, head: 6, rel: det}, {surface: esquina, lexeme: esquina, feats: {Number: Sing}, n: 6}]
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: parada, lexemes: [{lexeme: parada, base: true, n: 2}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 4, head: 6, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: esquina, lexemes: [{lexeme: esquina, base: true, n: 6}, {lexeme: sg}]}]
       reverse: |-
         La parada (está|queda) en la esquina
         La parada de (la guagua|las guaguas) (está|queda) en la esquina
@@ -266,7 +266,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Camino a la parada.
-      tokens: [{surface: Camino, lexeme: caminar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 2, head: 4, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: parada, lexeme: parada, feats: {Number: Sing}, n: 4}]
+      tokens: [{surface: Camino, lexemes: [{lexeme: caminar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a, n: 2, head: 4, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: parada, lexemes: [{lexeme: parada, base: true, n: 4}, {lexeme: sg}]}]
       reverse: |-
         [Yo] camino (a|hasta) la parada
         [Yo] camino (a|hasta) la parada de la guagua
@@ -277,7 +277,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Vamos a la parada de la guagua.
-      tokens: [{surface: Vamos, lexeme: ir, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 2, head: 4, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: parada, lexeme: parada, feats: {Number: Sing}, n: 4}, {surface: de, lexeme: de, n: 5, head: 7, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 6, head: 7, rel: det}, {surface: guagua, lexeme: guagua, feats: {Number: Sing}, n: 7}]
+      tokens: [{surface: Vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexeme: a, n: 2, head: 4, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: parada, lexemes: [{lexeme: parada, base: true, n: 4}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 5, head: 7, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true, n: 7}, {lexeme: sg}]}]
       reverse: |-
         [Nosotros] vamos (a|para|pa') la parada [(de la guagua|de las guaguas|del autobús)]
         Nosotras vamos a la parada de la guagua.
@@ -291,7 +291,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Hay una parada cerca de aquí?
-      tokens: [{surface: Hay, lexeme: hay, feats: {VerbForm: Inf}}, {surface: una, lexeme: un, feats: {Gender: Fem, Number: Sing}, n: 2, head: 3, rel: det}, {surface: parada, lexeme: parada, feats: {Number: Sing}, n: 3}, {surface: cerca, lexeme: cerca}, {surface: de, lexeme: de}, {surface: aquí, lexeme: aquí}]
+      tokens: [{surface: Hay, lexemes: [{lexeme: hay, base: true}, {lexeme: inf}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: parada, lexemes: [{lexeme: parada, base: true, n: 3}, {lexeme: sg}]}, {surface: cerca, lexeme: cerca}, {surface: de, lexeme: de}, {surface: aquí, lexeme: aquí}]
       reverse: |-
         Hay una parada (cerca de aquí|cerca de acá|cerca|por aquí)
         Hay una parada de guagua (cerca de aquí|cerca de acá|cerca|por aquí)
@@ -304,7 +304,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: La bodega está a la derecha.
-      tokens: [{surface: La, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 1, head: 2, rel: det}, {surface: bodega, lexeme: bodega, feats: {Number: Sing}, n: 2}, {surface: está, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 4, head: 6, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 5, head: 6, rel: det}, {surface: derecha, lexeme: derecha, feats: {Number: Sing}, n: 6}]
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: bodega, lexemes: [{lexeme: bodega, base: true, n: 2}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a, n: 4, head: 6, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: derecha, lexemes: [{lexeme: derecha, base: true, n: 6}, {lexeme: sg}]}]
       reverse: La bodega (está|queda) a la derecha
   translations:
     en: The (bodega|corner store|store|grocery store) is (on|to) the right.
@@ -313,7 +313,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: La parada está a la izquierda.
-      tokens: [{surface: La, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 1, head: 2, rel: det}, {surface: parada, lexeme: parada, feats: {Number: Sing}, n: 2}, {surface: está, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 4, head: 6, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 5, head: 6, rel: det}, {surface: izquierda, lexeme: izquierda, feats: {Number: Sing}, n: 6}]
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: parada, lexemes: [{lexeme: parada, base: true, n: 2}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a, n: 4, head: 6, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: izquierda, lexemes: [{lexeme: izquierda, base: true, n: 6}, {lexeme: sg}]}]
       reverse: |-
         La parada (está|queda) a la izquierda
         La parada de la guagua (está|queda) a la izquierda
@@ -326,7 +326,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Dónde está la Calle Ocho?
-      tokens: [{surface: Dónde, lexeme: dónde}, {surface: está, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: Calle, lexeme: calle-ocho, n: 4}, {surface: Ocho, lexeme: calle-ocho}]
+      tokens: [{surface: Dónde, lexeme: dónde}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Calle, lexeme: calle-ocho, n: 4}, {surface: Ocho, lexeme: calle-ocho}]
       reverse: Dónde (está|queda) la Calle Ocho
   translations:
     en: (Where is|Where's) (Calle Ocho|Eighth Street|8th Street)?
@@ -335,7 +335,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: La ventanita está en la Calle Ocho.
-      tokens: [{surface: La, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 1, head: 2, rel: det}, {surface: ventanita, lexeme: ventanita, feats: {Number: Sing}, n: 2}, {surface: está, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: en, lexeme: en, n: 4, head: 6, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 5, head: 6, rel: det}, {surface: Calle, lexeme: calle-ocho, n: 6}, {surface: Ocho, lexeme: calle-ocho}]
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: ventanita, lexemes: [{lexeme: ventanita, base: true, n: 2}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 4, head: 6, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Calle, lexeme: calle-ocho, n: 6}, {surface: Ocho, lexeme: calle-ocho}]
       reverse: La ventanita (está|queda) en la Calle Ocho
   translations:
     en: The (coffee window|ventanita|café window|walk-up window) is on (Calle Ocho|Eighth Street|8th Street).
@@ -344,7 +344,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Un café, por favor.
-      tokens: [{surface: Un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: café, lexeme: café, feats: {Number: Sing}, n: 2}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}]
+      tokens: [{surface: Un, lexemes: [{lexeme: un, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true, n: 2}, {lexeme: sg}]}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}]
       reverse: |-
         Un (café|cafecito) por favor
         Por favor un (café|cafecito)
@@ -357,7 +357,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mi casa está lejos de la Calle Ocho.
-      tokens: [{surface: Mi, lexeme: mi, feats: {Gender: Fem, Number: Sing}, n: 1, head: 2, rel: det}, {surface: casa, lexeme: casa, feats: {Number: Sing}, n: 2}, {surface: está, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: lejos, lexeme: lejos}, {surface: de, lexeme: de, n: 5, head: 7, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 6, head: 7, rel: det}, {surface: Calle, lexeme: calle-ocho, n: 7}, {surface: Ocho, lexeme: calle-ocho}]
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 2}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lejos, lexeme: lejos}, {surface: de, lexeme: de, n: 5, head: 7, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Calle, lexeme: calle-ocho, n: 7}, {surface: Ocho, lexeme: calle-ocho}]
       reverse: Mi casa (está|queda) lejos de la Calle Ocho
   translations:
     en: My (house|home) is (far|a long way) from (Calle Ocho|Eighth Street|8th Street).
@@ -366,7 +366,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Trabajo en la Calle Ocho.
-      tokens: [{surface: Trabajo, lexeme: trabajar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: en, lexeme: en, n: 2, head: 4, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: Calle, lexeme: calle-ocho, n: 4}, {surface: Ocho, lexeme: calle-ocho}]
+      tokens: [{surface: Trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: en, lexeme: en, n: 2, head: 4, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Calle, lexeme: calle-ocho, n: 4}, {surface: Ocho, lexeme: calle-ocho}]
       reverse: '[Yo] trabajo en la Calle Ocho'
   translations:
     en: I work (on|in) (Calle Ocho|Eighth Street|8th Street).
@@ -377,7 +377,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Dónde tú trabajas?
-      tokens: [{surface: Dónde, lexeme: dónde}, {surface: tú, lexeme: tú}, {surface: trabajas, lexeme: trabajar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Dónde, lexeme: dónde}, {surface: tú, lexeme: tú}, {surface: trabajas, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       reverse: |-
         (Dónde tú trabajas|Dónde trabajas [tú])
         ¿Tú dónde trabajas?
@@ -388,7 +388,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yasiel trabaja en la ventanita.
-      tokens: [{surface: Yasiel, lexeme: yasiel}, {surface: trabaja, lexeme: trabajar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: en, lexeme: en, n: 3, head: 5, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: ventanita, lexeme: ventanita, feats: {Number: Sing}, n: 5}]
+      tokens: [{surface: Yasiel, lexeme: yasiel}, {surface: trabaja, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 3, head: 5, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: ventanita, lexemes: [{lexeme: ventanita, base: true, n: 5}, {lexeme: sg}]}]
       reverse: Yasiel trabaja en la ventanita
   translations:
     en: Yasiel works at the (coffee window|ventanita|café window|walk-up window).
@@ -397,7 +397,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mami trabaja cerca de casa.
-      tokens: [{surface: Mami, lexeme: mami, feats: {Number: Sing}}, {surface: trabaja, lexeme: trabajar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: cerca, lexeme: cerca}, {surface: de, lexeme: de, n: 4, head: 5, rel: case}, {surface: casa, lexeme: casa, feats: {Number: Sing}, n: 5}]
+      tokens: [{surface: Mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}, {surface: trabaja, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cerca, lexeme: cerca}, {surface: de, lexeme: de, n: 4, head: 5, rel: case}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 5}, {lexeme: sg}]}]
       reverse: (Mami|Mamá) trabaja cerca de (casa|la casa)
   translations:
     en: (Mom|Mommy|Mum|Ma) works (near|close to) (home|the house).
@@ -406,7 +406,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Trabajo y vivo en Hialeah.
-      tokens: [{surface: Trabajo, lexeme: trabajar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: y, lexeme: y}, {surface: vivo, lexeme: vivir, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: en, lexeme: en, n: 4, head: 5, rel: case}, {surface: Hialeah, lexeme: hialeah, n: 5}]
+      tokens: [{surface: Trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: y, lexeme: y}, {surface: vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: en, lexeme: en, n: 4, head: 5, rel: case}, {surface: Hialeah, lexeme: hialeah, n: 5}]
       reverse: '[Yo] (trabajo y vivo|vivo y trabajo) en Hialeah'
   translations:
     en: I (work and live|live and work) in Hialeah.
@@ -434,7 +434,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Daniel, ¿a dónde tú vas?
-          tokens: [{surface: Daniel, lexeme: daniel}, {surface: a, lexeme: a, n: 2, head: 4, rel: case}, {surface: dónde, lexeme: dónde}, {surface: tú, lexeme: tú, n: 4}, {surface: vas, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
+          tokens: [{surface: Daniel, lexeme: daniel}, {surface: a, lexeme: a, n: 2, head: 4, rel: case}, {surface: dónde, lexeme: dónde}, {surface: tú, lexeme: tú, n: 4}, {surface: vas, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       translations:
         en: Daniel, where are you going?
   - line:
@@ -442,7 +442,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Voy a la Calle Ocho, mami. Yasiel trabaja en la ventanita.
-          tokens: [{surface: Voy, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 2, head: 4, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: Calle, lexeme: calle-ocho, n: 4}, {surface: Ocho, lexeme: calle-ocho}, {surface: mami, lexeme: mami, feats: {Number: Sing}}, {surface: Yasiel, lexeme: yasiel}, {surface: trabaja, lexeme: trabajar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: en, lexeme: en, n: 9, head: 11, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 10, head: 11, rel: det}, {surface: ventanita, lexeme: ventanita, feats: {Number: Sing}, n: 11}]
+          tokens: [{surface: Voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a, n: 2, head: 4, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Calle, lexeme: calle-ocho, n: 4}, {surface: Ocho, lexeme: calle-ocho}, {surface: mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}, {surface: Yasiel, lexeme: yasiel}, {surface: trabaja, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 9, head: 11, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 10, head: 11, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: ventanita, lexemes: [{lexeme: ventanita, base: true, n: 11}, {lexeme: sg}]}]
       translations:
         en: I'm going to Calle Ocho, Mom. Yasiel works at the coffee window.
   - line:
@@ -450,7 +450,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿La Calle Ocho? ¡Está muy lejos!
-          tokens: [{surface: La, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 1, head: 2, rel: det}, {surface: Calle, lexeme: calle-ocho, n: 2}, {surface: Ocho, lexeme: calle-ocho}, {surface: Está, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: muy, lexeme: muy}, {surface: lejos, lexeme: lejos}]
+          tokens: [{surface: La, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Calle, lexeme: calle-ocho, n: 2}, {surface: Ocho, lexeme: calle-ocho}, {surface: Está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: lejos, lexeme: lejos}]
       translations:
         en: Calle Ocho? That's very far!
   - line:
@@ -463,7 +463,7 @@ stories:
       forms:
         es-Latn/standard:
           text: No, mami. Cojo la guagua.
-          tokens: [{surface: 'No', lexeme: 'no'}, {surface: mami, lexeme: mami, feats: {Number: Sing}}, {surface: Cojo, lexeme: coger, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: guagua, lexeme: guagua, feats: {Number: Sing}, n: 5}]
+          tokens: [{surface: 'No', lexeme: 'no'}, {surface: mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}, {surface: Cojo, lexemes: [{lexeme: coger, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true, n: 5}, {lexeme: sg}]}]
       translations:
         en: No, Mom. I'm taking the bus.
   - choose:
@@ -479,7 +479,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Y dónde está la parada?
-          tokens: [{surface: Y, lexeme: y}, {surface: dónde, lexeme: dónde}, {surface: está, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: parada, lexeme: parada, feats: {Number: Sing}, n: 5}]
+          tokens: [{surface: Y, lexeme: y}, {surface: dónde, lexeme: dónde}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: parada, lexemes: [{lexeme: parada, base: true, n: 5}, {lexeme: sg}]}]
       translations:
         en: And where's the bus stop?
   - line:
@@ -492,14 +492,14 @@ stories:
       forms:
         es-Latn/standard:
           text: Está cerca, a la derecha de la bodega.
-          tokens: [{surface: Está, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: cerca, lexeme: cerca}, {surface: a, lexeme: a, n: 3, head: 5, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: derecha, lexeme: derecha, feats: {Number: Sing}, n: 5}, {surface: de, lexeme: de, n: 6, head: 8, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 7, head: 8, rel: det}, {surface: bodega, lexeme: bodega, feats: {Number: Sing}, n: 8}]
+          tokens: [{surface: Está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cerca, lexeme: cerca}, {surface: a, lexeme: a, n: 3, head: 5, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: derecha, lexemes: [{lexeme: derecha, base: true, n: 5}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 6, head: 8, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: bodega, lexemes: [{lexeme: bodega, base: true, n: 8}, {lexeme: sg}]}]
       translations:
         en: It's close, to the right of the bodega.
   - line:
       forms:
         es-Latn/standard:
           text: Daniel coge la guagua a la Calle Ocho.
-          tokens: [{surface: Daniel, lexeme: daniel}, {surface: coge, lexeme: coger, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: guagua, lexeme: guagua, feats: {Number: Sing}, n: 4}, {surface: a, lexeme: a, n: 5, head: 7, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 6, head: 7, rel: det}, {surface: Calle, lexeme: calle-ocho, n: 7}, {surface: Ocho, lexeme: calle-ocho}]
+          tokens: [{surface: Daniel, lexeme: daniel}, {surface: coge, lexemes: [{lexeme: coger, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true, n: 4}, {lexeme: sg}]}, {surface: a, lexeme: a, n: 5, head: 7, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Calle, lexeme: calle-ocho, n: 7}, {surface: Ocho, lexeme: calle-ocho}]
       translations:
         en: Daniel takes the bus to Calle Ocho.
   - line:
@@ -507,7 +507,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Qué bolá, asere! ¿Un café?
-          tokens: [{surface: Qué, lexeme: qué-bolá}, {surface: bolá, lexeme: qué-bolá}, {surface: asere, lexeme: asere, feats: {Number: Sing}}, {surface: Un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 4, head: 5, rel: det}, {surface: café, lexeme: café, feats: {Number: Sing}, n: 5}]
+          tokens: [{surface: Qué, lexeme: qué-bolá}, {surface: bolá, lexeme: qué-bolá}, {surface: asere, lexemes: [{lexeme: asere, base: true}, {lexeme: sg}]}, {surface: Un, lexemes: [{lexeme: un, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true, n: 5}, {lexeme: sg}]}]
       translations:
         en: What's up, man! A coffee?
   - line:
@@ -515,7 +515,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Sí, por favor. ¡Gracias, asere! ¿Tú vives cerca de aquí?
-          tokens: [{surface: Sí, lexeme: sí}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}, {surface: Gracias, lexeme: gracias}, {surface: asere, lexeme: asere, feats: {Number: Sing}}, {surface: Tú, lexeme: tú}, {surface: vives, lexeme: vivir, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: cerca, lexeme: cerca}, {surface: de, lexeme: de}, {surface: aquí, lexeme: aquí}]
+          tokens: [{surface: Sí, lexeme: sí}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}, {surface: Gracias, lexeme: gracias}, {surface: asere, lexemes: [{lexeme: asere, base: true}, {lexeme: sg}]}, {surface: Tú, lexeme: tú}, {surface: vives, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: cerca, lexeme: cerca}, {surface: de, lexeme: de}, {surface: aquí, lexeme: aquí}]
       translations:
         en: Yes, please. Thanks, man! Do you live near here?
   - line:
@@ -523,7 +523,7 @@ stories:
       forms:
         es-Latn/standard:
           text: No, yo vivo en Hialeah. Cojo la guagua también.
-          tokens: [{surface: 'No', lexeme: 'no'}, {surface: yo, lexeme: yo}, {surface: vivo, lexeme: vivir, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: en, lexeme: en, n: 4, head: 5, rel: case}, {surface: Hialeah, lexeme: hialeah, n: 5}, {surface: Cojo, lexeme: coger, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 7, head: 8, rel: det}, {surface: guagua, lexeme: guagua, feats: {Number: Sing}, n: 8}, {surface: también, lexeme: también}]
+          tokens: [{surface: 'No', lexeme: 'no'}, {surface: yo, lexeme: yo}, {surface: vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: en, lexeme: en, n: 4, head: 5, rel: case}, {surface: Hialeah, lexeme: hialeah, n: 5}, {surface: Cojo, lexemes: [{lexeme: coger, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true, n: 8}, {lexeme: sg}]}, {surface: también, lexeme: también}]
       translations:
         en: No, I live in Hialeah. I take the bus too.
   - line:
@@ -532,7 +532,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Yo también vivo en Hialeah.
-          tokens: [{surface: Yo, lexeme: yo}, {surface: también, lexeme: también}, {surface: vivo, lexeme: vivir, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: en, lexeme: en, n: 4, head: 5, rel: case}, {surface: Hialeah, lexeme: hialeah, n: 5}]
+          tokens: [{surface: Yo, lexeme: yo}, {surface: también, lexeme: también}, {surface: vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: en, lexeme: en, n: 4, head: 5, rel: case}, {surface: Hialeah, lexeme: hialeah, n: 5}]
       translations:
         en: I live in Hialeah too.
   - choose:
@@ -548,6 +548,6 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Vamos a casa en la guagua, asere!
-          tokens: [{surface: Vamos, lexeme: ir, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 2, head: 3, rel: case}, {surface: casa, lexeme: casa, feats: {Number: Sing}, n: 3}, {surface: en, lexeme: en, n: 4, head: 6, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 5, head: 6, rel: det}, {surface: guagua, lexeme: guagua, feats: {Number: Sing}, n: 6}, {surface: asere, lexeme: asere, feats: {Number: Sing}}]
+          tokens: [{surface: Vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexeme: a, n: 2, head: 3, rel: case}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 3}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 4, head: 6, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true, n: 6}, {lexeme: sg}]}, {surface: asere, lexemes: [{lexeme: asere, base: true}, {lexeme: sg}]}]
       translations:
         en: Let's go home on the bus, man!

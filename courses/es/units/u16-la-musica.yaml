@@ -21,7 +21,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Me encanta la música cubana.
-      tokens: [{surface: Me, lexeme: me}, {surface: encanta, lexeme: encantar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: música, lexeme: música, feats: {Number: Sing}, n: 4}, {surface: cubana, lexeme: cubano, feats: {Gender: Fem, Number: Sing}, n: 5, head: 4, rel: amod}]
+      tokens: [{surface: Me, lexeme: me}, {surface: encanta, lexemes: [{lexeme: encantar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: música, lexemes: [{lexeme: música, base: true, n: 4}, {lexeme: sg}]}, {surface: cubana, lexemes: [{lexeme: cubano, base: true, n: 5, head: 4, rel: amod}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: |-
         [A mí] me encanta la música cubana
         La música cubana me encanta
@@ -34,7 +34,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: A mi abuela le encanta bailar.
-      tokens: [{surface: A, lexeme: a, n: 1, head: 3, rel: case}, {surface: mi, lexeme: mi, feats: {Gender: Fem, Number: Sing}, n: 2, head: 3, rel: det}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}, n: 3}, {surface: le, lexeme: le}, {surface: encanta, lexeme: encantar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: bailar, lexeme: bailar, feats: {VerbForm: Inf}}]
+      tokens: [{surface: A, lexeme: a, n: 1, head: 3, rel: case}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 3}, {lexeme: sg}]}, {surface: le, lexeme: le}, {surface: encanta, lexemes: [{lexeme: encantar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: bailar, lexemes: [{lexeme: bailar, base: true}, {lexeme: inf}]}]
       reverse: A (mi|la) abuela le encanta bailar
   translations:
     en: My (grandmother|grandma|granny) loves (to dance|dancing).
@@ -43,7 +43,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: En casa, a nosotros nos encanta la salsa.
-      tokens: [{surface: En, lexeme: en, n: 1, head: 2, rel: case}, {surface: casa, lexeme: casa, feats: {Number: Sing}, n: 2}, {surface: a, lexeme: a, n: 3, head: 4, rel: case}, {surface: nosotros, lexeme: nosotros, feats: {Number: Plur}, n: 4}, {surface: nos, lexeme: nos, feats: {Number: Plur}}, {surface: encanta, lexeme: encantar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 7, head: 8, rel: det}, {surface: salsa, lexeme: salsa, feats: {Number: Sing}, n: 8}]
+      tokens: [{surface: En, lexeme: en, n: 1, head: 2, rel: case}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 2}, {lexeme: sg}]}, {surface: a, lexeme: a, n: 3, head: 4, rel: case}, {surface: nosotros, lexeme: nosotros, feats: {Number: Plur}, n: 4}, {surface: nos, lexeme: nos, feats: {Number: Plur}}, {surface: encanta, lexemes: [{lexeme: encantar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: salsa, lexemes: [{lexeme: salsa, base: true, n: 8}, {lexeme: sg}]}]
       reverse: |-
         En casa [a nosotros|a nosotras] nos encanta la salsa
         [A nosotros|A nosotras] nos encanta la salsa en casa
@@ -58,7 +58,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: A Lili y a Daniel les encanta bailar salsa.
-      tokens: [{surface: A, lexeme: a, n: 1, head: 2, rel: case}, {surface: Lili, lexeme: lili, n: 2}, {surface: y, lexeme: y}, {surface: a, lexeme: a, n: 4, head: 5, rel: case}, {surface: Daniel, lexeme: daniel, n: 5}, {surface: les, lexeme: le, feats: {Number: Plur}}, {surface: encanta, lexeme: encantar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: bailar, lexeme: bailar, feats: {VerbForm: Inf}}, {surface: salsa, lexeme: salsa, feats: {Number: Sing}}]
+      tokens: [{surface: A, lexeme: a, n: 1, head: 2, rel: case}, {surface: Lili, lexeme: lili, n: 2}, {surface: y, lexeme: y}, {surface: a, lexeme: a, n: 4, head: 5, rel: case}, {surface: Daniel, lexeme: daniel, n: 5}, {surface: les, lexemes: [{lexeme: le, base: true}, {lexeme: pl}]}, {surface: encanta, lexemes: [{lexeme: encantar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: bailar, lexemes: [{lexeme: bailar, base: true}, {lexeme: inf}]}, {surface: salsa, lexemes: [{lexeme: salsa, base: true}, {lexeme: sg}]}]
       reverse: |-
         A Lili y a Daniel les encanta bailar [la] salsa
         A Daniel y a Lili les encanta bailar [la] salsa
@@ -74,7 +74,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿A ustedes les gusta bailar?
-      tokens: [{surface: A, lexeme: a, n: 1, head: 2, rel: case}, {surface: ustedes, lexeme: ustedes, feats: {Number: Plur}, n: 2}, {surface: les, lexeme: le, feats: {Number: Plur}}, {surface: gusta, lexeme: gustar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: bailar, lexeme: bailar, feats: {VerbForm: Inf}}]
+      tokens: [{surface: A, lexeme: a, n: 1, head: 2, rel: case}, {surface: ustedes, lexeme: ustedes, feats: {Number: Plur}, n: 2}, {surface: les, lexemes: [{lexeme: le, base: true}, {lexeme: pl}]}, {surface: gusta, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: bailar, lexemes: [{lexeme: bailar, base: true}, {lexeme: inf}]}]
       reverse: (A ustedes les gusta bailar|Les gusta bailar [a ustedes])
   translations:
     en: (Do you|Do you guys|Do you all|Do y'all) like (to dance|dancing)?
@@ -83,7 +83,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El son es música cubana.
-      tokens: [{surface: El, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: son, lexeme: son, feats: {Number: Sing}, n: 2}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: música, lexeme: música, feats: {Number: Sing}, n: 4}, {surface: cubana, lexeme: cubano, feats: {Gender: Fem, Number: Sing}, n: 5, head: 4, rel: amod}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: son, lexemes: [{lexeme: son, base: true, n: 2}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: música, lexemes: [{lexeme: música, base: true, n: 4}, {lexeme: sg}]}, {surface: cubana, lexemes: [{lexeme: cubano, base: true, n: 5, head: 4, rel: amod}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: El son es [una] música cubana
   translations:
     en: (Son|The son|Son music) is Cuban music.
@@ -92,7 +92,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuelo Pepe canta sones en el patio.
-      tokens: [{surface: Abuelo, lexeme: abuelo, feats: {Number: Sing}}, {surface: Pepe, lexeme: pepe}, {surface: canta, lexeme: cantar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: sones, lexeme: son, feats: {Number: Plur}}, {surface: en, lexeme: en, n: 5, head: 7, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 6, head: 7, rel: det}, {surface: patio, lexeme: patio, feats: {Number: Sing}, n: 7}]
+      tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: Pepe, lexeme: pepe}, {surface: canta, lexemes: [{lexeme: cantar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sones, lexemes: [{lexeme: son, base: true}, {lexeme: pl}]}, {surface: en, lexeme: en, n: 5, head: 7, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: patio, lexemes: [{lexeme: patio, base: true, n: 7}, {lexeme: sg}]}]
       reverse: |-
         [El] abuelo [Pepe] canta sones en el patio
         En el patio abuelo Pepe canta sones
@@ -104,7 +104,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Esta canción es un bolero.
-      tokens: [{surface: Esta, lexeme: este, feats: {Gender: Fem, Number: Sing}, n: 1, head: 2, rel: det}, {surface: canción, lexeme: canción, feats: {Number: Sing}, n: 2}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 4, head: 5, rel: det}, {surface: bolero, lexeme: bolero, feats: {Number: Sing}, n: 5}]
+      tokens: [{surface: Esta, lexemes: [{lexeme: este, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: canción, lexemes: [{lexeme: canción, base: true, n: 2}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: bolero, lexemes: [{lexeme: bolero, base: true, n: 5}, {lexeme: sg}]}]
       reverse: Esta canción es un bolero
   translations:
     en: |-
@@ -115,7 +115,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Benny Moré cantó boleros y sones.
-      tokens: [{surface: Benny, lexeme: benny-moré}, {surface: Moré, lexeme: benny-moré}, {surface: cantó, lexeme: cantar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: boleros, lexeme: bolero, feats: {Number: Plur}}, {surface: y, lexeme: y}, {surface: sones, lexeme: son, feats: {Number: Plur}}]
+      tokens: [{surface: Benny, lexeme: benny-moré}, {surface: Moré, lexeme: benny-moré}, {surface: cantó, lexemes: [{lexeme: cantar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: boleros, lexemes: [{lexeme: bolero, base: true}, {lexeme: pl}]}, {surface: y, lexeme: y}, {surface: sones, lexemes: [{lexeme: son, base: true}, {lexeme: pl}]}]
       reverse: Benny Moré cantó (boleros y sones|sones y boleros)
   translations:
     en: Benny Moré sang (boleros and sones|sones and boleros|boleros and son|son and boleros).
@@ -124,7 +124,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuelo tiene muchos discos de Benny Moré.
-      tokens: [{surface: Abuelo, lexeme: abuelo, feats: {Number: Sing}}, {surface: tiene, lexeme: tener, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: muchos, lexeme: mucho, feats: {Gender: Masc, Number: Plur}}, {surface: discos, lexeme: disco, feats: {Number: Plur}}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: Benny, lexeme: benny-moré, n: 6}, {surface: Moré, lexeme: benny-moré}]
+      tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: tiene, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muchos, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: discos, lexemes: [{lexeme: disco, base: true}, {lexeme: pl}]}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: Benny, lexeme: benny-moré, n: 6}, {surface: Moré, lexeme: benny-moré}]
       reverse: |-
         [El] abuelo tiene muchos discos de Benny Moré
         Mi abuelo tiene muchos discos de Benny Moré
@@ -137,7 +137,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: A Daniel le fascinan los discos de abuelo.
-      tokens: [{surface: A, lexeme: a, n: 1, head: 2, rel: case}, {surface: Daniel, lexeme: daniel, n: 2}, {surface: le, lexeme: le}, {surface: fascinan, lexeme: fascinar, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 5, head: 6, rel: det}, {surface: discos, lexeme: disco, feats: {Number: Plur}, n: 6}, {surface: de, lexeme: de, n: 7, head: 8, rel: case}, {surface: abuelo, lexeme: abuelo, feats: {Number: Sing}, n: 8}]
+      tokens: [{surface: A, lexeme: a, n: 1, head: 2, rel: case}, {surface: Daniel, lexeme: daniel, n: 2}, {surface: le, lexeme: le}, {surface: fascinan, lexemes: [{lexeme: fascinar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: discos, lexemes: [{lexeme: disco, base: true, n: 6}, {lexeme: pl}]}, {surface: de, lexeme: de, n: 7, head: 8, rel: case}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 8}, {lexeme: sg}]}]
       reverse: |-
         A Daniel le fascinan los discos (de|del) abuelo
         A Daniel le encantan los discos de abuelo
@@ -153,7 +153,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: A mi abuela le fascina el danzón.
-      tokens: [{surface: A, lexeme: a, n: 1, head: 3, rel: case}, {surface: mi, lexeme: mi, feats: {Gender: Fem, Number: Sing}, n: 2, head: 3, rel: det}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}, n: 3}, {surface: le, lexeme: le}, {surface: fascina, lexeme: fascinar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 6, head: 7, rel: det}, {surface: danzón, lexeme: danzón, feats: {Number: Sing}, n: 7}]
+      tokens: [{surface: A, lexeme: a, n: 1, head: 3, rel: case}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 3}, {lexeme: sg}]}, {surface: le, lexeme: le}, {surface: fascina, lexemes: [{lexeme: fascinar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: danzón, lexemes: [{lexeme: danzón, base: true, n: 7}, {lexeme: sg}]}]
       reverse: |-
         A (mi|la) abuela le fascina el danzón
         A mi abuela le encanta el danzón
@@ -166,7 +166,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela es de Matanzas, y el danzón también.
-      tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: de, lexeme: de, n: 3, head: 4, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 4}, {surface: y, lexeme: y}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 6, head: 7, rel: det}, {surface: danzón, lexeme: danzón, feats: {Number: Sing}, n: 7}, {surface: también, lexeme: también}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: de, lexeme: de, n: 3, head: 4, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 4}, {surface: y, lexeme: y}, {surface: el, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: danzón, lexemes: [{lexeme: danzón, base: true, n: 7}, {lexeme: sg}]}, {surface: también, lexeme: también}]
       reverse: |-
         [La] abuela es de Matanzas y el danzón también
         Mi abuela es de Matanzas, y el danzón también
@@ -181,7 +181,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Te molesta la música de Lili?
-      tokens: [{surface: Te, lexeme: te}, {surface: molesta, lexeme: molestar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: música, lexeme: música, feats: {Number: Sing}, n: 4}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: Lili, lexeme: lili, n: 6}]
+      tokens: [{surface: Te, lexeme: te}, {surface: molesta, lexemes: [{lexeme: molestar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: música, lexemes: [{lexeme: música, base: true, n: 4}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: Lili, lexeme: lili, n: 6}]
       reverse: '[A ti] te molesta la música de Lili'
   translations:
     en: |-
@@ -193,7 +193,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Me interesa mucho la música cubana.
-      tokens: [{surface: Me, lexeme: me}, {surface: interesa, lexeme: interesar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mucho, lexeme: mucho}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: música, lexeme: música, feats: {Number: Sing}, n: 5}, {surface: cubana, lexeme: cubano, feats: {Gender: Fem, Number: Sing}, n: 6, head: 5, rel: amod}]
+      tokens: [{surface: Me, lexeme: me}, {surface: interesa, lexemes: [{lexeme: interesar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexeme: mucho}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: música, lexemes: [{lexeme: música, base: true, n: 5}, {lexeme: sg}]}, {surface: cubana, lexemes: [{lexeme: cubano, base: true, n: 6, head: 5, rel: amod}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: |-
         [A mí] me interesa mucho la música cubana
         La música cubana me interesa mucho
@@ -207,7 +207,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: A Lili le fascina Celia Cruz.
-      tokens: [{surface: A, lexeme: a, n: 1, head: 2, rel: case}, {surface: Lili, lexeme: lili, n: 2}, {surface: le, lexeme: le}, {surface: fascina, lexeme: fascinar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: Celia, lexeme: celia-cruz}, {surface: Cruz, lexeme: celia-cruz}]
+      tokens: [{surface: A, lexeme: a, n: 1, head: 2, rel: case}, {surface: Lili, lexeme: lili, n: 2}, {surface: le, lexeme: le}, {surface: fascina, lexemes: [{lexeme: fascinar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Celia, lexeme: celia-cruz}, {surface: Cruz, lexeme: celia-cruz}]
       reverse: A Lili le (fascina|encanta) Celia Cruz
   translations:
     en: |-
@@ -218,7 +218,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: 'En sus canciones, Celia Cruz dice: ¡Azúcar!'
-      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: sus, lexeme: su, feats: {Gender: Fem, Number: Plur}, n: 2, head: 3, rel: det}, {surface: canciones, lexeme: canción, feats: {Number: Plur}, n: 3}, {surface: Celia, lexeme: celia-cruz}, {surface: Cruz, lexeme: celia-cruz}, {surface: dice, lexeme: decir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: Azúcar, lexeme: azúcar, feats: {Gender: Masc, Number: Sing}}]
+      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: sus, lexemes: [{lexeme: su, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: canciones, lexemes: [{lexeme: canción, base: true, n: 3}, {lexeme: pl}]}, {surface: Celia, lexeme: celia-cruz}, {surface: Cruz, lexeme: celia-cruz}, {surface: dice, lexemes: [{lexeme: decir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Azúcar, lexemes: [{lexeme: azúcar, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         En sus canciones Celia Cruz (dice|grita) azúcar
         Celia Cruz (dice|grita) azúcar en sus canciones
@@ -231,7 +231,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: En La Habana, Yunior toca el bongó los sábados.
-      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: La, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 2, head: 3, rel: det}, {surface: Habana, lexeme: habana, n: 3}, {surface: Yunior, lexeme: yunior}, {surface: toca, lexeme: tocar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 6, head: 7, rel: det}, {surface: bongó, lexeme: bongó, feats: {Number: Sing}, n: 7}, {surface: los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 8, head: 9, rel: det}, {surface: sábados, lexeme: sábado, feats: {Number: Plur}, n: 9}]
+      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 3}, {surface: Yunior, lexeme: yunior}, {surface: toca, lexemes: [{lexeme: tocar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: bongó, lexemes: [{lexeme: bongó, base: true, n: 7}, {lexeme: sg}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: sábados, lexemes: [{lexeme: sábado, base: true, n: 9}, {lexeme: pl}]}]
       reverse: |-
         En La Habana Yunior toca (el bongó|los bongós|el bongo|los bongos) los sábados
         Yunior toca (el bongó|los bongós|el bongo|los bongos) los sábados en La Habana
@@ -247,7 +247,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuelo toca las maracas y abuela canta.
-      tokens: [{surface: Abuelo, lexeme: abuelo, feats: {Number: Sing}}, {surface: toca, lexeme: tocar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: las, lexeme: el, feats: {Gender: Fem, Number: Plur}, n: 3, head: 4, rel: det}, {surface: maracas, lexeme: maraca, feats: {Number: Plur}, n: 4}, {surface: y, lexeme: y}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: canta, lexeme: cantar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: toca, lexemes: [{lexeme: tocar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: las, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: maracas, lexemes: [{lexeme: maraca, base: true, n: 4}, {lexeme: pl}]}, {surface: y, lexeme: y}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: canta, lexemes: [{lexeme: cantar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       reverse: |-
         [El] abuelo toca las maracas y [la] abuela canta
         Mi abuelo toca las maracas y mi abuela canta
@@ -260,7 +260,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú quieres tocar la clave con nosotros?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: quieres, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: tocar, lexeme: tocar, feats: {VerbForm: Inf}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: clave, lexeme: clave, feats: {Number: Sing}, n: 5}, {surface: con, lexeme: con, n: 6, head: 7, rel: case}, {surface: nosotros, lexeme: nosotros, feats: {Number: Plur}, n: 7}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: quieres, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: tocar, lexemes: [{lexeme: tocar, base: true}, {lexeme: inf}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: clave, lexemes: [{lexeme: clave, base: true, n: 5}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 6, head: 7, rel: case}, {surface: nosotros, lexeme: nosotros, feats: {Number: Plur}, n: 7}]
       reverse: (Tú quieres|Quieres [tú]) tocar (la clave|las claves) con (nosotros|nosotras)
   translations:
     en: |-
@@ -271,7 +271,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Lili toca la clave y yo toco las maracas.
-      tokens: [{surface: Lili, lexeme: lili}, {surface: toca, lexeme: tocar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: clave, lexeme: clave, feats: {Number: Sing}, n: 4}, {surface: y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: toco, lexeme: tocar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: las, lexeme: el, feats: {Gender: Fem, Number: Plur}, n: 8, head: 9, rel: det}, {surface: maracas, lexeme: maraca, feats: {Number: Plur}, n: 9}]
+      tokens: [{surface: Lili, lexeme: lili}, {surface: toca, lexemes: [{lexeme: tocar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: clave, lexemes: [{lexeme: clave, base: true, n: 4}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: toco, lexemes: [{lexeme: tocar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: las, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: maracas, lexemes: [{lexeme: maraca, base: true, n: 9}, {lexeme: pl}]}]
       reverse: Lili toca (la clave|las claves) y [yo] toco las maracas
   translations:
     en: |-
@@ -282,7 +282,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo no toco el bongó, pero juego dominó.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: toco, lexeme: tocar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 4, head: 5, rel: det}, {surface: bongó, lexeme: bongó, feats: {Number: Sing}, n: 5}, {surface: pero, lexeme: pero}, {surface: juego, lexeme: jugar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: dominó, lexeme: dominó, feats: {Number: Sing}}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: toco, lexemes: [{lexeme: tocar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: bongó, lexemes: [{lexeme: bongó, base: true, n: 5}, {lexeme: sg}]}, {surface: pero, lexeme: pero}, {surface: juego, lexemes: [{lexeme: jugar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dominó, lexemes: [{lexeme: dominó, base: true}, {lexeme: sg}]}]
       reverse: '[Yo] no toco (el bongó|los bongós|el bongo|los bongos) pero juego [al] dominó'
   translations:
     en: |-
@@ -293,7 +293,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Lili baila mucho más que Daniel.
-      tokens: [{surface: Lili, lexeme: lili}, {surface: baila, lexeme: bailar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mucho, lexeme: mucho}, {surface: más, lexeme: más}, {surface: que, lexeme: que.than}, {surface: Daniel, lexeme: daniel}]
+      tokens: [{surface: Lili, lexeme: lili}, {surface: baila, lexemes: [{lexeme: bailar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexeme: mucho}, {surface: más, lexeme: más}, {surface: que, lexeme: que.than}, {surface: Daniel, lexeme: daniel}]
       reverse: Lili baila mucho más que Daniel
   translations:
     en: Lili dances (a lot|much) more than Daniel [does].
@@ -302,7 +302,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El bolero es más viejo que la salsa.
-      tokens: [{surface: El, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: bolero, lexeme: bolero, feats: {Number: Sing}, n: 2}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: más, lexeme: más}, {surface: viejo, lexeme: viejo, feats: {Gender: Masc, Number: Sing}}, {surface: que, lexeme: que.than}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 7, head: 8, rel: det}, {surface: salsa, lexeme: salsa, feats: {Number: Sing}, n: 8}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: bolero, lexemes: [{lexeme: bolero, base: true, n: 2}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: más, lexeme: más}, {surface: viejo, lexemes: [{lexeme: viejo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: que, lexeme: que.than}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: salsa, lexemes: [{lexeme: salsa, base: true, n: 8}, {lexeme: sg}]}]
       reverse: El bolero es más (viejo|antiguo) que la salsa
   translations:
     en: (The bolero|Bolero) is older than salsa.
@@ -311,7 +311,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo canto menos que abuela, pero bailo más.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: canto, lexeme: cantar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: menos, lexeme: menos}, {surface: que, lexeme: que.than}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: pero, lexeme: pero}, {surface: bailo, lexeme: bailar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: más, lexeme: más}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: canto, lexemes: [{lexeme: cantar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: menos, lexeme: menos}, {surface: que, lexeme: que.than}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: pero, lexeme: pero}, {surface: bailo, lexemes: [{lexeme: bailar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: más, lexeme: más}]
       reverse: '[Yo] canto menos que [la|mi] abuela pero bailo más'
   translations:
     en: I sing less than (Grandma|my grandma|my grandmother), but I dance more.
@@ -320,7 +320,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Daniel no baila tan bien como Lili.
-      tokens: [{surface: Daniel, lexeme: daniel}, {surface: 'no', lexeme: 'no'}, {surface: baila, lexeme: bailar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: tan, lexeme: tan}, {surface: bien, lexeme: bien}, {surface: como, lexeme: como.like}, {surface: Lili, lexeme: lili}]
+      tokens: [{surface: Daniel, lexeme: daniel}, {surface: 'no', lexeme: 'no'}, {surface: baila, lexemes: [{lexeme: bailar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tan, lexeme: tan}, {surface: bien, lexeme: bien}, {surface: como, lexeme: como.like}, {surface: Lili, lexeme: lili}]
       reverse: Daniel no baila tan bien como Lili
   translations:
     en: Daniel (doesn't|does not) dance as well as Lili [does].
@@ -329,7 +329,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El danzón es tan cubano como el son.
-      tokens: [{surface: El, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: danzón, lexeme: danzón, feats: {Number: Sing}, n: 2}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: tan, lexeme: tan}, {surface: cubano, lexeme: cubano, feats: {Gender: Masc, Number: Sing}}, {surface: como, lexeme: como.like}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 7, head: 8, rel: det}, {surface: son, lexeme: son, feats: {Number: Sing}, n: 8}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: danzón, lexemes: [{lexeme: danzón, base: true, n: 2}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tan, lexeme: tan}, {surface: cubano, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: como, lexeme: como.like}, {surface: el, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: son, lexemes: [{lexeme: son, base: true, n: 8}, {lexeme: sg}]}]
       reverse: El danzón es tan cubano como el son
   translations:
     en: (Danzón|The danzón) is as Cuban as (son|the son).
@@ -338,7 +338,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuelo tiene más de cien discos.
-      tokens: [{surface: Abuelo, lexeme: abuelo, feats: {Number: Sing}}, {surface: tiene, lexeme: tener, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: más, lexeme: más}, {surface: de, lexeme: de, n: 4, head: 5, rel: case}, {surface: cien, lexeme: cien, n: 5}, {surface: discos, lexeme: disco, feats: {Number: Plur}}]
+      tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: tiene, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: más, lexeme: más}, {surface: de, lexeme: de, n: 4, head: 5, rel: case}, {surface: cien, lexeme: cien, n: 5}, {surface: discos, lexemes: [{lexeme: disco, base: true}, {lexeme: pl}]}]
       reverse: |-
         [El] abuelo tiene más de (cien|100) discos
         Mi abuelo tiene más de cien discos
@@ -349,7 +349,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Para abuelo, Benny Moré es el mejor.
-      tokens: [{surface: Para, lexeme: para, n: 1, head: 2, rel: case}, {surface: abuelo, lexeme: abuelo, feats: {Number: Sing}, n: 2}, {surface: Benny, lexeme: benny-moré}, {surface: Moré, lexeme: benny-moré}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}}, {surface: mejor, lexeme: mejor, feats: {Gender: Masc, Number: Sing}}]
+      tokens: [{surface: Para, lexeme: para, n: 1, head: 2, rel: case}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 2}, {lexeme: sg}]}, {surface: Benny, lexeme: benny-moré}, {surface: Moré, lexeme: benny-moré}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: mejor, lexemes: [{lexeme: mejor, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         Para [el] abuelo Benny Moré es el mejor
         Benny Moré es el mejor para [el] abuelo
@@ -364,7 +364,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Lili baila mejor que yo.
-      tokens: [{surface: Lili, lexeme: lili}, {surface: baila, lexeme: bailar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mejor, lexeme: mejor, feats: {Gender: Masc, Number: Sing}}, {surface: que, lexeme: que.than}, {surface: yo, lexeme: yo}]
+      tokens: [{surface: Lili, lexeme: lili}, {surface: baila, lexemes: [{lexeme: bailar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mejor, lexemes: [{lexeme: mejor, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: que, lexeme: que.than}, {surface: yo, lexeme: yo}]
       reverse: Lili baila mejor que yo
   translations:
     en: |-
@@ -375,7 +375,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo canto peor que abuelo, pero bailo mejor.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: canto, lexeme: cantar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: peor, lexeme: peor, feats: {Gender: Masc, Number: Sing}}, {surface: que, lexeme: que.than}, {surface: abuelo, lexeme: abuelo, feats: {Number: Sing}}, {surface: pero, lexeme: pero}, {surface: bailo, lexeme: bailar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: mejor, lexeme: mejor, feats: {Gender: Masc, Number: Sing}}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: canto, lexemes: [{lexeme: cantar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: peor, lexemes: [{lexeme: peor, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: que, lexeme: que.than}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: pero, lexeme: pero}, {surface: bailo, lexemes: [{lexeme: bailar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mejor, lexemes: [{lexeme: mejor, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: '[Yo] canto peor que [el|mi] abuelo pero bailo mejor'
   translations:
     en: I sing worse than (Grandpa|my grandpa|my grandfather), but I dance better.
@@ -384,7 +384,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Celia Cruz es la más grande.
-      tokens: [{surface: Celia, lexeme: celia-cruz}, {surface: Cruz, lexeme: celia-cruz}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}}, {surface: más, lexeme: más}, {surface: grande, lexeme: grande, feats: {Gender: Fem, Number: Sing}}]
+      tokens: [{surface: Celia, lexeme: celia-cruz}, {surface: Cruz, lexeme: celia-cruz}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: más, lexeme: más}, {surface: grande, lexemes: [{lexeme: grande, base: true}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: |-
         Celia Cruz es la más grande
         La más grande es Celia Cruz
@@ -395,7 +395,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El mejor disco de abuelo es Buena Vista Social Club.
-      tokens: [{surface: El, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 1, head: 3, rel: det}, {surface: mejor, lexeme: mejor, feats: {Gender: Masc, Number: Sing}, n: 2, head: 3, rel: amod}, {surface: disco, lexeme: disco, feats: {Number: Sing}, n: 3}, {surface: de, lexeme: de, n: 4, head: 5, rel: case}, {surface: abuelo, lexeme: abuelo, feats: {Number: Sing}, n: 5}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: Buena, lexeme: buena-vista}, {surface: Vista, lexeme: buena-vista}, {surface: Social, lexeme: buena-vista}, {surface: Club, lexeme: buena-vista}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: mejor, lexemes: [{lexeme: mejor, base: true, n: 2, head: 3, rel: amod}, {lexeme: masc}, {lexeme: sg}]}, {surface: disco, lexemes: [{lexeme: disco, base: true, n: 3}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 4, head: 5, rel: case}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 5}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Buena, lexeme: buena-vista}, {surface: Vista, lexeme: buena-vista}, {surface: Social, lexeme: buena-vista}, {surface: Club, lexeme: buena-vista}]
       reverse: |-
         El mejor disco (de|del) abuelo es [el] Buena Vista Social Club
         El mejor disco de mi abuelo es Buena Vista Social Club
@@ -406,7 +406,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: En el Buena Vista Social Club, Compay Segundo es el más viejo.
-      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 2, head: 3, rel: det}, {surface: Buena, lexeme: buena-vista, n: 3}, {surface: Vista, lexeme: buena-vista}, {surface: Social, lexeme: buena-vista}, {surface: Club, lexeme: buena-vista}, {surface: Compay, lexeme: compay-segundo}, {surface: Segundo, lexeme: compay-segundo}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}}, {surface: más, lexeme: más}, {surface: viejo, lexeme: viejo, feats: {Gender: Masc, Number: Sing}}]
+      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: Buena, lexeme: buena-vista, n: 3}, {surface: Vista, lexeme: buena-vista}, {surface: Social, lexeme: buena-vista}, {surface: Club, lexeme: buena-vista}, {surface: Compay, lexeme: compay-segundo}, {surface: Segundo, lexeme: compay-segundo}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: más, lexeme: más}, {surface: viejo, lexemes: [{lexeme: viejo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         En el Buena Vista Social Club Compay Segundo (es|era|fue) el (más viejo|mayor)
         Compay Segundo (es|era|fue) el (más viejo|mayor) del Buena Vista Social Club
@@ -419,7 +419,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Esa es la peor canción del disco.
-      tokens: [{surface: Esa, lexeme: ese, feats: {Gender: Fem, Number: Sing}}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 5, rel: det}, {surface: peor, lexeme: peor, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: amod}, {surface: canción, lexeme: canción, feats: {Number: Sing}, n: 5}, {surface: del, lexeme: del, n: 6, head: 7, rel: case}, {surface: disco, lexeme: disco, feats: {Number: Sing}, n: 7}]
+      tokens: [{surface: Esa, lexemes: [{lexeme: ese, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: peor, lexemes: [{lexeme: peor, base: true, n: 4, head: 5, rel: amod}, {lexeme: fem}, {lexeme: sg}]}, {surface: canción, lexemes: [{lexeme: canción, base: true, n: 5}, {lexeme: sg}]}, {surface: del, lexeme: del, n: 6, head: 7, rel: case}, {surface: disco, lexemes: [{lexeme: disco, base: true, n: 7}, {lexeme: sg}]}]
       reverse: Esa es la peor canción del disco
   translations:
     en: (That's|That is) the worst song (on|in|of) the (record|album).
@@ -450,7 +450,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Es domingo, y en casa de abuela hay música.
-          tokens: [{surface: Es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: domingo, lexeme: domingo, feats: {Number: Sing}}, {surface: y, lexeme: y}, {surface: en, lexeme: en, n: 4, head: 5, rel: case}, {surface: casa, lexeme: casa, feats: {Number: Sing}, n: 5}, {surface: de, lexeme: de, n: 6, head: 7, rel: case}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}, n: 7}, {surface: hay, lexeme: hay, feats: {VerbForm: Inf}}, {surface: música, lexeme: música, feats: {Number: Sing}}]
+          tokens: [{surface: Es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: domingo, lexemes: [{lexeme: domingo, base: true}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: en, lexeme: en, n: 4, head: 5, rel: case}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 5}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 6, head: 7, rel: case}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 7}, {lexeme: sg}]}, {surface: hay, lexemes: [{lexeme: hay, base: true}, {lexeme: inf}]}, {surface: música, lexemes: [{lexeme: música, base: true}, {lexeme: sg}]}]
       translations:
         en: It's Sunday, and there's music at Grandma's house.
   - line:
@@ -458,7 +458,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Daniel, este es un disco de Benny Moré. ¡Es el mejor!
-          tokens: [{surface: Daniel, lexeme: daniel}, {surface: este, lexeme: este, feats: {Gender: Masc, Number: Sing}}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 4, head: 5, rel: det}, {surface: disco, lexeme: disco, feats: {Number: Sing}, n: 5}, {surface: de, lexeme: de, n: 6, head: 7, rel: case}, {surface: Benny, lexeme: benny-moré, n: 7}, {surface: Moré, lexeme: benny-moré}, {surface: Es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}}, {surface: mejor, lexeme: mejor, feats: {Gender: Masc, Number: Sing}}]
+          tokens: [{surface: Daniel, lexeme: daniel}, {surface: este, lexemes: [{lexeme: este, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: disco, lexemes: [{lexeme: disco, base: true, n: 5}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 6, head: 7, rel: case}, {surface: Benny, lexeme: benny-moré, n: 7}, {surface: Moré, lexeme: benny-moré}, {surface: Es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: mejor, lexemes: [{lexeme: mejor, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       translations:
         en: Daniel, this is a Benny Moré record. He's the best!
   - line:
@@ -466,7 +466,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Me encantan sus boleros, abuelo.
-          tokens: [{surface: Me, lexeme: me}, {surface: encantan, lexeme: encantar, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: sus, lexeme: su, feats: {Gender: Masc, Number: Plur}, n: 3, head: 4, rel: det}, {surface: boleros, lexeme: bolero, feats: {Number: Plur}, n: 4}, {surface: abuelo, lexeme: abuelo, feats: {Number: Sing}}]
+          tokens: [{surface: Me, lexeme: me}, {surface: encantan, lexemes: [{lexeme: encantar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: sus, lexemes: [{lexeme: su, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: boleros, lexemes: [{lexeme: bolero, base: true, n: 4}, {lexeme: pl}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}]
       translations:
         en: I love his boleros, Grandpa.
   - line:
@@ -474,7 +474,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Los boleros me molestan, abuelo. ¡Son muy viejos!
-          tokens: [{surface: Los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 1, head: 2, rel: det}, {surface: boleros, lexeme: bolero, feats: {Number: Plur}, n: 2}, {surface: me, lexeme: me}, {surface: molestan, lexeme: molestar, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: abuelo, lexeme: abuelo, feats: {Number: Sing}}, {surface: Son, lexeme: ser, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: muy, lexeme: muy}, {surface: viejos, lexeme: viejo, feats: {Gender: Masc, Number: Plur}}]
+          tokens: [{surface: Los, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: boleros, lexemes: [{lexeme: bolero, base: true, n: 2}, {lexeme: pl}]}, {surface: me, lexeme: me}, {surface: molestan, lexemes: [{lexeme: molestar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: Son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: muy, lexeme: muy}, {surface: viejos, lexemes: [{lexeme: viejo, base: true}, {lexeme: masc}, {lexeme: pl}]}]
       translations:
         en: Boleros get on my nerves, Grandpa. They're so old!
   - line:
@@ -487,7 +487,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Viejos? El bolero es más viejo que tú, ¡pero es mejor que tu música!
-          tokens: [{surface: Viejos, lexeme: viejo, feats: {Gender: Masc, Number: Plur}}, {surface: El, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 2, head: 3, rel: det}, {surface: bolero, lexeme: bolero, feats: {Number: Sing}, n: 3}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: más, lexeme: más}, {surface: viejo, lexeme: viejo, feats: {Gender: Masc, Number: Sing}}, {surface: que, lexeme: que.than}, {surface: tú, lexeme: tú}, {surface: pero, lexeme: pero}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mejor, lexeme: mejor, feats: {Gender: Masc, Number: Sing}}, {surface: que, lexeme: que.than}, {surface: tu, lexeme: tu, feats: {Gender: Fem, Number: Sing}, n: 13, head: 14, rel: det}, {surface: música, lexeme: música, feats: {Number: Sing}, n: 14}]
+          tokens: [{surface: Viejos, lexemes: [{lexeme: viejo, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: El, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: bolero, lexemes: [{lexeme: bolero, base: true, n: 3}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: más, lexeme: más}, {surface: viejo, lexemes: [{lexeme: viejo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: que, lexeme: que.than}, {surface: tú, lexeme: tú}, {surface: pero, lexeme: pero}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mejor, lexemes: [{lexeme: mejor, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: que, lexeme: que.than}, {surface: tu, lexemes: [{lexeme: tu, base: true, n: 13, head: 14, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: música, lexemes: [{lexeme: música, base: true, n: 14}, {lexeme: sg}]}]
       translations:
         en: Old? The bolero is older than you, but it's better than your music!
   - line:
@@ -495,7 +495,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Ay, Pepe. A Lili le encanta la salsa, y la salsa también es cubana.
-          tokens: [{surface: Ay, lexeme: ay}, {surface: Pepe, lexeme: pepe}, {surface: A, lexeme: a, n: 3, head: 4, rel: case}, {surface: Lili, lexeme: lili, n: 4}, {surface: le, lexeme: le}, {surface: encanta, lexeme: encantar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 7, head: 8, rel: det}, {surface: salsa, lexeme: salsa, feats: {Number: Sing}, n: 8}, {surface: y, lexeme: y}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 10, head: 11, rel: det}, {surface: salsa, lexeme: salsa, feats: {Number: Sing}, n: 11}, {surface: también, lexeme: también}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: cubana, lexeme: cubano, feats: {Gender: Fem, Number: Sing}}]
+          tokens: [{surface: Ay, lexeme: ay}, {surface: Pepe, lexeme: pepe}, {surface: A, lexeme: a, n: 3, head: 4, rel: case}, {surface: Lili, lexeme: lili, n: 4}, {surface: le, lexeme: le}, {surface: encanta, lexemes: [{lexeme: encantar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: salsa, lexemes: [{lexeme: salsa, base: true, n: 8}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: la, lexemes: [{lexeme: el, base: true, n: 10, head: 11, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: salsa, lexemes: [{lexeme: salsa, base: true, n: 11}, {lexeme: sg}]}, {surface: también, lexeme: también}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cubana, lexemes: [{lexeme: cubano, base: true}, {lexeme: fem}, {lexeme: sg}]}]
       translations:
         en: Oh, Pepe. Lili loves salsa, and salsa is Cuban too.
   - choose:
@@ -511,7 +511,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Bueno, bueno. Ahora, ¡Celia Cruz!
-          tokens: [{surface: Bueno, lexeme: bueno, feats: {Gender: Masc, Number: Sing}}, {surface: bueno, lexeme: bueno, feats: {Gender: Masc, Number: Sing}}, {surface: Ahora, lexeme: ahora}, {surface: Celia, lexeme: celia-cruz}, {surface: Cruz, lexeme: celia-cruz}]
+          tokens: [{surface: Bueno, lexemes: [{lexeme: bueno, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: bueno, lexemes: [{lexeme: bueno, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Ahora, lexeme: ahora}, {surface: Celia, lexeme: celia-cruz}, {surface: Cruz, lexeme: celia-cruz}]
       translations:
         en: All right, all right. Now, Celia Cruz!
   - line:
@@ -519,14 +519,14 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Azúcar!
-          tokens: [{surface: Azúcar, lexeme: azúcar, feats: {Gender: Masc, Number: Sing}}]
+          tokens: [{surface: Azúcar, lexemes: [{lexeme: azúcar, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       translations:
         en: Azúcar!
   - line:
       forms:
         es-Latn/standard:
           text: Abuela y Lili bailan salsa en la sala.
-          tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: y, lexeme: y}, {surface: Lili, lexeme: lili}, {surface: bailan, lexeme: bailar, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: salsa, lexeme: salsa, feats: {Number: Sing}}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 7, head: 8, rel: det}, {surface: sala, lexeme: sala, feats: {Number: Sing}, n: 8}]
+          tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: Lili, lexeme: lili}, {surface: bailan, lexemes: [{lexeme: bailar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: salsa, lexemes: [{lexeme: salsa, base: true}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: sala, lexemes: [{lexeme: sala, base: true, n: 8}, {lexeme: sg}]}]
       translations:
         en: Grandma and Lili dance salsa in the living room.
   - line:
@@ -535,7 +535,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Lili baila tan bien como abuela!
-          tokens: [{surface: Lili, lexeme: lili}, {surface: baila, lexeme: bailar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: tan, lexeme: tan}, {surface: bien, lexeme: bien}, {surface: como, lexeme: como.like}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}}]
+          tokens: [{surface: Lili, lexeme: lili}, {surface: baila, lexemes: [{lexeme: bailar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tan, lexeme: tan}, {surface: bien, lexeme: bien}, {surface: como, lexeme: como.like}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       translations:
         en: Lili dances as well as Grandma!
   - line:
@@ -543,7 +543,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Y tú, mi vida, ¿no bailas?
-          tokens: [{surface: Y, lexeme: y}, {surface: tú, lexeme: tú}, {surface: mi, lexeme: mi, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: vida, lexeme: vida, feats: {Number: Sing}, n: 4}, {surface: 'no', lexeme: 'no'}, {surface: bailas, lexeme: bailar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
+          tokens: [{surface: Y, lexeme: y}, {surface: tú, lexeme: tú}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 4}, {lexeme: sg}]}, {surface: 'no', lexeme: 'no'}, {surface: bailas, lexemes: [{lexeme: bailar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       translations:
         en: And you, darling, aren't you dancing?
   - line:
@@ -551,7 +551,7 @@ stories:
       forms:
         es-Latn/standard:
           text: No, abuela. Yo toco las maracas.
-          tokens: [{surface: 'No', lexeme: 'no'}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: Yo, lexeme: yo}, {surface: toco, lexeme: tocar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: las, lexeme: el, feats: {Gender: Fem, Number: Plur}, n: 5, head: 6, rel: det}, {surface: maracas, lexeme: maraca, feats: {Number: Plur}, n: 6}]
+          tokens: [{surface: 'No', lexeme: 'no'}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: Yo, lexeme: yo}, {surface: toco, lexemes: [{lexeme: tocar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: las, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: maracas, lexemes: [{lexeme: maraca, base: true, n: 6}, {lexeme: pl}]}]
       translations:
         en: No, Grandma. I play the maracas.
   - line:
@@ -559,7 +559,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Y yo toco la clave. ¡Vamos!
-          tokens: [{surface: Y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: toco, lexeme: tocar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: clave, lexeme: clave, feats: {Number: Sing}, n: 5}, {surface: Vamos, lexeme: ir, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}]
+          tokens: [{surface: Y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: toco, lexemes: [{lexeme: tocar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: clave, lexemes: [{lexeme: clave, base: true, n: 5}, {lexeme: sg}]}, {surface: Vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}]
       translations:
         en: And I'll play the claves. Let's go!
   - choose:
@@ -574,7 +574,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Después, en el disco canta Compay Segundo.
-          tokens: [{surface: Después, lexeme: después}, {surface: en, lexeme: en, n: 2, head: 4, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: disco, lexeme: disco, feats: {Number: Sing}, n: 4}, {surface: canta, lexeme: cantar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: Compay, lexeme: compay-segundo}, {surface: Segundo, lexeme: compay-segundo}]
+          tokens: [{surface: Después, lexeme: después}, {surface: en, lexeme: en, n: 2, head: 4, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: disco, lexemes: [{lexeme: disco, base: true, n: 4}, {lexeme: sg}]}, {surface: canta, lexemes: [{lexeme: cantar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Compay, lexeme: compay-segundo}, {surface: Segundo, lexeme: compay-segundo}]
       translations:
         en: Later, Compay Segundo sings on the record.
   - line:
@@ -582,7 +582,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Compay Segundo canta muy bien. ¡Y yo canto como él!
-          tokens: [{surface: Compay, lexeme: compay-segundo}, {surface: Segundo, lexeme: compay-segundo}, {surface: canta, lexeme: cantar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: muy, lexeme: muy}, {surface: bien, lexeme: bien}, {surface: Y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: canto, lexeme: cantar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: como, lexeme: como.like}, {surface: él, lexeme: él}]
+          tokens: [{surface: Compay, lexeme: compay-segundo}, {surface: Segundo, lexeme: compay-segundo}, {surface: canta, lexemes: [{lexeme: cantar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: bien, lexeme: bien}, {surface: Y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: canto, lexemes: [{lexeme: cantar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: como, lexeme: como.like}, {surface: él, lexeme: él}]
       translations:
         en: Compay Segundo sings really well. And I sing like him!
   - line:
@@ -595,7 +595,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Ay, Pepe! Tú cantas peor que Compay Segundo.
-          tokens: [{surface: Ay, lexeme: ay}, {surface: Pepe, lexeme: pepe}, {surface: Tú, lexeme: tú}, {surface: cantas, lexeme: cantar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: peor, lexeme: peor, feats: {Gender: Masc, Number: Sing}}, {surface: que, lexeme: que.than}, {surface: Compay, lexeme: compay-segundo}, {surface: Segundo, lexeme: compay-segundo}]
+          tokens: [{surface: Ay, lexeme: ay}, {surface: Pepe, lexeme: pepe}, {surface: Tú, lexeme: tú}, {surface: cantas, lexemes: [{lexeme: cantar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: peor, lexemes: [{lexeme: peor, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: que, lexeme: que.than}, {surface: Compay, lexeme: compay-segundo}, {surface: Segundo, lexeme: compay-segundo}]
       translations:
         en: Oh, Pepe! You sing worse than Compay Segundo.
   - line:
@@ -603,7 +603,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Sí, ¡pero yo bailo mejor que él!
-          tokens: [{surface: Sí, lexeme: sí}, {surface: pero, lexeme: pero}, {surface: yo, lexeme: yo}, {surface: bailo, lexeme: bailar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: mejor, lexeme: mejor, feats: {Gender: Masc, Number: Sing}}, {surface: que, lexeme: que.than}, {surface: él, lexeme: él}]
+          tokens: [{surface: Sí, lexeme: sí}, {surface: pero, lexeme: pero}, {surface: yo, lexeme: yo}, {surface: bailo, lexemes: [{lexeme: bailar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mejor, lexemes: [{lexeme: mejor, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: que, lexeme: que.than}, {surface: él, lexeme: él}]
       translations:
         en: Yes, but I dance better than he does!
   - choose:

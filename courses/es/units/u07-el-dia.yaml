@@ -12,7 +12,7 @@ nodes:
 - {id: es.u07.los-dias, kind: lesson, introduces: ['lexeme:hoy', 'lexeme:lunes', 'lexeme:día', 'lexeme:martes', 'lexeme:miércoles']}
 - {id: es.u07.los-domingos, kind: lesson, introduces: ['lexeme:jueves', 'lexeme:viernes', 'lexeme:sábado', 'lexeme:domingo']}
 - {id: es.u07.la-novela, kind: lesson, introduces: ['lexeme:ver', 'lexeme:novela', 'lexeme:siempre', 'lexeme:acostarse']}
-- {id: es.u07.estoy-trabajando, kind: lesson, introduces: ['feature:VerbForm=Ger', 'lexeme:ahora', 'lexeme:dormir']}
+- {id: es.u07.estoy-trabajando, kind: lesson, introduces: ['lexeme:ger', 'lexeme:ahora', 'lexeme:dormir']}
 - {id: es.u07.story, kind: story}
 sentences:
 - id: s.u07.1
@@ -20,7 +20,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Me levanto.
-      tokens: [{surface: Me, lexeme: me}, {surface: levanto, lexeme: levantarse, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Me, lexeme: me}, {surface: levanto, lexemes: [{lexeme: levantarse, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: '[Yo] me levanto'
   translations:
     en: (I get up|I'm getting up|I get out of bed).
@@ -29,7 +29,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Me levanto temprano.
-      tokens: [{surface: Me, lexeme: me}, {surface: levanto, lexeme: levantarse, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: temprano, lexeme: temprano}]
+      tokens: [{surface: Me, lexeme: me}, {surface: levanto, lexemes: [{lexeme: levantarse, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: temprano, lexeme: temprano}]
       reverse: '[Yo] me levanto temprano'
   translations:
     en: I (get up|wake up) early.
@@ -40,7 +40,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú te levantas temprano?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: te, lexeme: te}, {surface: levantas, lexeme: levantarse, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: temprano, lexeme: temprano}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: te, lexeme: te}, {surface: levantas, lexemes: [{lexeme: levantarse, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: temprano, lexeme: temprano}]
       reverse: (Tú te levantas|Te levantas [tú]) temprano
   translations:
     en: Do you (get up|wake up) early?
@@ -49,7 +49,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Me baño.
-      tokens: [{surface: Me, lexeme: me}, {surface: baño, lexeme: bañarse, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Me, lexeme: me}, {surface: baño, lexemes: [{lexeme: bañarse, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: '[Yo] me (baño|ducho)'
   translations:
     en: |-
@@ -61,7 +61,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Después, desayuno.
-      tokens: [{surface: Después, lexeme: después}, {surface: desayuno, lexeme: desayunar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Después, lexeme: después}, {surface: desayuno, lexemes: [{lexeme: desayunar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: |-
         (Después|Luego) [yo] desayuno
         Desayuno después.
@@ -72,7 +72,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Me levanto, me baño y desayuno.
-      tokens: [{surface: Me, lexeme: me}, {surface: levanto, lexeme: levantarse, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: me, lexeme: me}, {surface: baño, lexeme: bañarse, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: y, lexeme: y}, {surface: desayuno, lexeme: desayunar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Me, lexeme: me}, {surface: levanto, lexemes: [{lexeme: levantarse, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: me, lexeme: me}, {surface: baño, lexemes: [{lexeme: bañarse, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: y, lexeme: y}, {surface: desayuno, lexemes: [{lexeme: desayunar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: '[Yo] me levanto me (baño|ducho) y desayuno'
   translations:
     en: I get up, (take a shower|shower|have a shower|take a bath) and (have|eat) breakfast.
@@ -81,7 +81,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Por la mañana, me baño.
-      tokens: [{surface: Por, lexeme: por}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}}, {surface: mañana, lexeme: mañana}, {surface: me, lexeme: me}, {surface: baño, lexeme: bañarse, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Por, lexeme: por}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mañana, lexeme: mañana}, {surface: me, lexeme: me}, {surface: baño, lexemes: [{lexeme: bañarse, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: |-
         (Por|En) la mañana [yo] me (baño|ducho)
         [Yo] me (baño|ducho) (por|en) la mañana
@@ -94,7 +94,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mami hace café por la mañana.
-      tokens: [{surface: Mami, lexeme: mami, feats: {Number: Sing}}, {surface: hace, lexeme: hacer, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: café, lexeme: café, feats: {Number: Sing}}, {surface: por, lexeme: por}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}}, {surface: mañana, lexeme: mañana}]
+      tokens: [{surface: Mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}, {surface: hace, lexemes: [{lexeme: hacer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}, {surface: por, lexeme: por}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mañana, lexeme: mañana}]
       reverse: |-
         (Mami|Mamá) (hace|cuela) (café|el café) (por|en) la mañana
         (Por|En) la mañana (mami|mamá) (hace|cuela) (café|el café)
@@ -107,7 +107,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Trabajo por la tarde.
-      tokens: [{surface: Trabajo, lexeme: trabajar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: por, lexeme: por}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}}, {surface: tarde, lexeme: tarde}]
+      tokens: [{surface: Trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: por, lexeme: por}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: tarde, lexeme: tarde}]
       reverse: |-
         [Yo] trabajo (por|en) la tarde
         (Por|En) la tarde [yo] trabajo
@@ -120,7 +120,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Me levanto tarde.
-      tokens: [{surface: Me, lexeme: me}, {surface: levanto, lexeme: levantarse, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: tarde, lexeme: tarde}]
+      tokens: [{surface: Me, lexeme: me}, {surface: levanto, lexemes: [{lexeme: levantarse, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tarde, lexeme: tarde}]
       reverse: '[Yo] me levanto tarde'
   translations:
     en: I (get up|wake up) late.
@@ -129,7 +129,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Me baño por la noche.
-      tokens: [{surface: Me, lexeme: me}, {surface: baño, lexeme: bañarse, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: por, lexeme: por, n: 3, head: 5, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: noche, lexeme: noche, feats: {Number: Sing}, n: 5}]
+      tokens: [{surface: Me, lexeme: me}, {surface: baño, lexemes: [{lexeme: bañarse, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: por, lexeme: por, n: 3, head: 5, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 5}, {lexeme: sg}]}]
       reverse: |-
         [Yo] me (baño|ducho) (por|en) la noche
         (Por|En) la noche [yo] me (baño|ducho)
@@ -142,7 +142,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Hay colada en el trabajo.
-      tokens: [{surface: Hay, lexeme: hay, feats: {VerbForm: Inf}}, {surface: colada, lexeme: colada, feats: {Number: Sing}}, {surface: en, lexeme: en, n: 3, head: 5, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 4, head: 5, rel: det}, {surface: trabajo, lexeme: trabajo, feats: {Number: Sing}, n: 5}]
+      tokens: [{surface: Hay, lexemes: [{lexeme: hay, base: true}, {lexeme: inf}]}, {surface: colada, lexemes: [{lexeme: colada, base: true}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 3, head: 5, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: trabajo, lexemes: [{lexeme: trabajo, base: true, n: 5}, {lexeme: sg}]}]
       reverse: |-
         (Hay colada|Hay una colada) en el trabajo
         En el trabajo hay [una] colada
@@ -155,7 +155,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Hoy es lunes.
-      tokens: [{surface: Hoy, lexeme: hoy}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: lunes, lexeme: lunes, feats: {Number: Sing}}]
+      tokens: [{surface: Hoy, lexeme: hoy}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lunes, lexemes: [{lexeme: lunes, base: true}, {lexeme: sg}]}]
       reverse: Hoy es lunes
   translations:
     en: |-
@@ -167,7 +167,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Qué día es hoy?
-      tokens: [{surface: Qué, lexeme: qué}, {surface: día, lexeme: día, feats: {Number: Sing}}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: hoy, lexeme: hoy}]
+      tokens: [{surface: Qué, lexeme: qué}, {surface: día, lexemes: [{lexeme: día, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: hoy, lexeme: hoy}]
       reverse: |-
         Qué día es hoy
         ¿Hoy qué día es?
@@ -178,7 +178,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mañana es martes.
-      tokens: [{surface: Mañana, lexeme: mañana}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: martes, lexeme: martes, feats: {Number: Sing}}]
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: martes, lexemes: [{lexeme: martes, base: true}, {lexeme: sg}]}]
       reverse: Mañana es martes
   translations:
     en: |-
@@ -190,7 +190,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El miércoles trabajo.
-      tokens: [{surface: El, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: miércoles, lexeme: miércoles, feats: {Number: Sing}, n: 2}, {surface: trabajo, lexeme: trabajar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: miércoles, lexemes: [{lexeme: miércoles, base: true, n: 2}, {lexeme: sg}]}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: |-
         El miércoles [yo] trabajo
         [Yo] trabajo el miércoles
@@ -205,7 +205,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Qué tú haces los lunes?
-      tokens: [{surface: Qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: haces, lexeme: hacer, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 4, head: 5, rel: det}, {surface: lunes, lexeme: lunes, feats: {Number: Plur}, n: 5}]
+      tokens: [{surface: Qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: haces, lexemes: [{lexeme: hacer, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: lunes, lexemes: [{lexeme: lunes, base: true, n: 5}, {lexeme: pl}]}]
       reverse: |-
         (Qué tú haces|Qué haces [tú]) los lunes
         Los lunes (qué tú haces|qué haces [tú])
@@ -219,7 +219,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Los jueves voy a la Calle Ocho.
-      tokens: [{surface: Los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 1, head: 2, rel: det}, {surface: jueves, lexeme: jueves, feats: {Number: Plur}, n: 2}, {surface: voy, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 4, head: 6, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 5, head: 6, rel: det}, {surface: Calle, lexeme: calle-ocho, n: 6}, {surface: Ocho, lexeme: calle-ocho}]
+      tokens: [{surface: Los, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: jueves, lexemes: [{lexeme: jueves, base: true, n: 2}, {lexeme: pl}]}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a, n: 4, head: 6, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Calle, lexeme: calle-ocho, n: 6}, {surface: Ocho, lexeme: calle-ocho}]
       reverse: |-
         Los jueves [yo] voy a la Calle Ocho
         [Yo] voy a la Calle Ocho los jueves
@@ -233,7 +233,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El viernes trabajo por la noche.
-      tokens: [{surface: El, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: viernes, lexeme: viernes, feats: {Number: Sing}, n: 2}, {surface: trabajo, lexeme: trabajar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: por, lexeme: por, n: 4, head: 6, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 5, head: 6, rel: det}, {surface: noche, lexeme: noche, feats: {Number: Sing}, n: 6}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: viernes, lexemes: [{lexeme: viernes, base: true, n: 2}, {lexeme: sg}]}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: por, lexeme: por, n: 4, head: 6, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 6}, {lexeme: sg}]}]
       reverse: |-
         El viernes [yo] trabajo (por|en) la noche
         [Yo] trabajo el viernes (por|en) la noche
@@ -248,7 +248,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El sábado me levanto tarde.
-      tokens: [{surface: El, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: sábado, lexeme: sábado, feats: {Number: Sing}, n: 2}, {surface: me, lexeme: me}, {surface: levanto, lexeme: levantarse, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: tarde, lexeme: tarde}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: sábado, lexemes: [{lexeme: sábado, base: true, n: 2}, {lexeme: sg}]}, {surface: me, lexeme: me}, {surface: levanto, lexemes: [{lexeme: levantarse, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tarde, lexeme: tarde}]
       reverse: |-
         El sábado [yo] me levanto tarde
         [Yo] me levanto tarde el sábado
@@ -261,7 +261,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Los domingos vamos a casa de Abuela.
-      tokens: [{surface: Los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 1, head: 2, rel: det}, {surface: domingos, lexeme: domingo, feats: {Number: Plur}, n: 2}, {surface: vamos, lexeme: ir, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 4, head: 5, rel: case}, {surface: casa, lexeme: casa, feats: {Number: Sing}, n: 5}, {surface: de, lexeme: de, n: 6, head: 7, rel: case}, {surface: Abuela, lexeme: abuela, feats: {Number: Sing}, n: 7}]
+      tokens: [{surface: Los, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: domingos, lexemes: [{lexeme: domingo, base: true, n: 2}, {lexeme: pl}]}, {surface: vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexeme: a, n: 4, head: 5, rel: case}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 5}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 6, head: 7, rel: case}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true, n: 7}, {lexeme: sg}]}]
       reverse: |-
         Los domingos [nosotros] vamos a (casa|la casa) de (Abuela|la abuela|mi abuela)
         [Nosotros] vamos a (casa|la casa) de (Abuela|la abuela|mi abuela) los domingos
@@ -276,7 +276,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Hoy es viernes. ¡Mañana es sábado!
-      tokens: [{surface: Hoy, lexeme: hoy}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: viernes, lexeme: viernes, feats: {Number: Sing}}, {surface: Mañana, lexeme: mañana}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: sábado, lexeme: sábado, feats: {Number: Sing}}]
+      tokens: [{surface: Hoy, lexeme: hoy}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: viernes, lexemes: [{lexeme: viernes, base: true}, {lexeme: sg}]}, {surface: Mañana, lexeme: mañana}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sábado, lexemes: [{lexeme: sábado, base: true}, {lexeme: sg}]}]
       reverse: Hoy es viernes [y] mañana es sábado
   translations:
     en: (Today is|Today's) Friday. (Tomorrow is|Tomorrow's) Saturday!
@@ -285,7 +285,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela ve la novela.
-      tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: ve, lexeme: ver, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: novela, lexeme: novela, feats: {Number: Sing}, n: 4}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: ve, lexemes: [{lexeme: ver, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: novela, lexemes: [{lexeme: novela, base: true, n: 4}, {lexeme: sg}]}]
       reverse: |-
         (Abuela|Mi abuela|La abuela) ve la (novela|telenovela)
         Abuela mira la novela.
@@ -298,7 +298,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú ves la novela?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: ves, lexeme: ver, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: novela, lexeme: novela, feats: {Number: Sing}, n: 4}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: ves, lexemes: [{lexeme: ver, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: novela, lexemes: [{lexeme: novela, base: true, n: 4}, {lexeme: sg}]}]
       reverse: |-
         (Tú ves|Ves [tú]) la (novela|telenovela)
         ¿Tú miras la novela?
@@ -309,7 +309,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela siempre ve la novela por la noche.
-      tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: siempre, lexeme: siempre}, {surface: ve, lexeme: ver, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: novela, lexeme: novela, feats: {Number: Sing}, n: 5}, {surface: por, lexeme: por, n: 6, head: 8, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 7, head: 8, rel: det}, {surface: noche, lexeme: noche, feats: {Number: Sing}, n: 8}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: siempre, lexeme: siempre}, {surface: ve, lexemes: [{lexeme: ver, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: novela, lexemes: [{lexeme: novela, base: true, n: 5}, {lexeme: sg}]}, {surface: por, lexeme: por, n: 6, head: 8, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 8}, {lexeme: sg}]}]
       reverse: |-
         (Abuela|Mi abuela|La abuela) siempre ve la (novela|telenovela) (por|en) la noche
         (Por|En) la noche (abuela|mi abuela|la abuela) siempre ve la (novela|telenovela)
@@ -323,7 +323,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Me acuesto tarde.
-      tokens: [{surface: Me, lexeme: me}, {surface: acuesto, lexeme: acostarse, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: tarde, lexeme: tarde}]
+      tokens: [{surface: Me, lexeme: me}, {surface: acuesto, lexemes: [{lexeme: acostarse, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tarde, lexeme: tarde}]
       reverse: '[Yo] me acuesto tarde'
   translations:
     en: I go to bed late.
@@ -332,7 +332,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Los domingos me acuesto temprano.
-      tokens: [{surface: Los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 1, head: 2, rel: det}, {surface: domingos, lexeme: domingo, feats: {Number: Plur}, n: 2}, {surface: me, lexeme: me}, {surface: acuesto, lexeme: acostarse, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: temprano, lexeme: temprano}]
+      tokens: [{surface: Los, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: domingos, lexemes: [{lexeme: domingo, base: true, n: 2}, {lexeme: pl}]}, {surface: me, lexeme: me}, {surface: acuesto, lexemes: [{lexeme: acostarse, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: temprano, lexeme: temprano}]
       reverse: |-
         Los domingos [yo] me acuesto temprano
         [Yo] me acuesto temprano los domingos
@@ -345,7 +345,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Después de la novela, Abuela se acuesta.
-      tokens: [{surface: Después, lexeme: después}, {surface: de, lexeme: de, n: 2, head: 4, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: novela, lexeme: novela, feats: {Number: Sing}, n: 4}, {surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: se, lexeme: se}, {surface: acuesta, lexeme: acostarse, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Después, lexeme: después}, {surface: de, lexeme: de, n: 2, head: 4, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: novela, lexemes: [{lexeme: novela, base: true, n: 4}, {lexeme: sg}]}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: se, lexeme: se}, {surface: acuesta, lexemes: [{lexeme: acostarse, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       reverse: |-
         Después de la (novela|telenovela) (Abuela|mi abuela|la abuela) se acuesta
         (Abuela|Mi abuela|La abuela) se acuesta después de la (novela|telenovela)
@@ -358,7 +358,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Estoy trabajando.
-      tokens: [{surface: Estoy, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: trabajando, lexeme: trabajar, feats: {VerbForm: Ger}}]
+      tokens: [{surface: Estoy, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: trabajando, lexemes: [{lexeme: trabajar, base: true}, {lexeme: ger}]}]
       reverse: '[Yo] estoy trabajando'
   translations:
     en: (I'm|I am) working.
@@ -367,7 +367,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ahora no, estoy trabajando.
-      tokens: [{surface: Ahora, lexeme: ahora}, {surface: 'no', lexeme: 'no'}, {surface: estoy, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: trabajando, lexeme: trabajar, feats: {VerbForm: Ger}}]
+      tokens: [{surface: Ahora, lexeme: ahora}, {surface: 'no', lexeme: 'no'}, {surface: estoy, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: trabajando, lexemes: [{lexeme: trabajar, base: true}, {lexeme: ger}]}]
       reverse: |-
         Ahora no [yo] estoy trabajando
         Ahorita no [yo] estoy trabajando
@@ -383,7 +383,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Qué tú estás haciendo?
-      tokens: [{surface: Qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: estás, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: haciendo, lexeme: hacer, feats: {VerbForm: Ger}}]
+      tokens: [{surface: Qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: estás, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: haciendo, lexemes: [{lexeme: hacer, base: true}, {lexeme: ger}]}]
       reverse: |-
         (Qué tú estás haciendo|Qué estás haciendo [tú]|Qué tú haces|Qué haces [tú])
         ¿Tú qué estás haciendo?
@@ -394,7 +394,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela está viendo la novela.
-      tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: está, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: viendo, lexeme: ver, feats: {VerbForm: Ger}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: novela, lexeme: novela, feats: {Number: Sing}, n: 5}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: viendo, lexemes: [{lexeme: ver, base: true}, {lexeme: ger}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: novela, lexemes: [{lexeme: novela, base: true, n: 5}, {lexeme: sg}]}]
       reverse: |-
         (Abuela|Mi abuela|La abuela) está viendo la (novela|telenovela)
         Abuela está mirando la novela.
@@ -407,7 +407,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Lili se está bañando.
-      tokens: [{surface: Lili, lexeme: lili}, {surface: se, lexeme: se}, {surface: está, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: bañando, lexeme: bañarse, feats: {VerbForm: Ger}}]
+      tokens: [{surface: Lili, lexeme: lili}, {surface: se, lexeme: se}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: bañando, lexemes: [{lexeme: bañarse, base: true}, {lexeme: ger}]}]
       reverse: Lili (se está bañando|está bañándose|se está duchando|está duchándose)
   translations:
     en: |-
@@ -418,7 +418,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Lili está durmiendo.
-      tokens: [{surface: Lili, lexeme: lili}, {surface: está, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: durmiendo, lexeme: dormir, feats: {VerbForm: Ger}}]
+      tokens: [{surface: Lili, lexeme: lili}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: durmiendo, lexemes: [{lexeme: dormir, base: true}, {lexeme: ger}]}]
       reverse: Lili está durmiendo
   translations:
     en: |-
@@ -429,7 +429,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mami está haciendo café.
-      tokens: [{surface: Mami, lexeme: mami, feats: {Number: Sing}}, {surface: está, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: haciendo, lexeme: hacer, feats: {VerbForm: Ger}}, {surface: café, lexeme: café, feats: {Number: Sing}}]
+      tokens: [{surface: Mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: haciendo, lexemes: [{lexeme: hacer, base: true}, {lexeme: ger}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
       reverse: (Mami|Mamá) está (haciendo|colando) (café|el café)
   translations:
     en: |-
@@ -463,7 +463,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Daniel! ¿Tú estás durmiendo?
-          tokens: [{surface: Daniel, lexeme: daniel}, {surface: Tú, lexeme: tú}, {surface: estás, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: durmiendo, lexeme: dormir, feats: {VerbForm: Ger}}]
+          tokens: [{surface: Daniel, lexeme: daniel}, {surface: Tú, lexeme: tú}, {surface: estás, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: durmiendo, lexemes: [{lexeme: dormir, base: true}, {lexeme: ger}]}]
       translations:
         en: Daniel! Are you sleeping?
   - line:
@@ -471,7 +471,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Sí, abuela. Hoy es sábado.
-          tokens: [{surface: Sí, lexeme: sí}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: Hoy, lexeme: hoy}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: sábado, lexeme: sábado, feats: {Number: Sing}}]
+          tokens: [{surface: Sí, lexeme: sí}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: Hoy, lexeme: hoy}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sábado, lexemes: [{lexeme: sábado, base: true}, {lexeme: sg}]}]
       translations:
         en: Yes, Grandma. Today is Saturday.
   - line:
@@ -479,7 +479,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Y qué? Los sábados yo me levanto temprano.
-          tokens: [{surface: Y, lexeme: y}, {surface: qué, lexeme: qué}, {surface: Los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 3, head: 4, rel: det}, {surface: sábados, lexeme: sábado, feats: {Number: Plur}, n: 4}, {surface: yo, lexeme: yo}, {surface: me, lexeme: me}, {surface: levanto, lexeme: levantarse, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: temprano, lexeme: temprano}]
+          tokens: [{surface: Y, lexeme: y}, {surface: qué, lexeme: qué}, {surface: Los, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: sábados, lexemes: [{lexeme: sábado, base: true, n: 4}, {lexeme: pl}]}, {surface: yo, lexeme: yo}, {surface: me, lexeme: me}, {surface: levanto, lexemes: [{lexeme: levantarse, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: temprano, lexeme: temprano}]
       translations:
         en: So what? On Saturdays I get up early.
   - line:
@@ -488,7 +488,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Y yo me levanto tarde.
-          tokens: [{surface: Y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: me, lexeme: me}, {surface: levanto, lexeme: levantarse, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: tarde, lexeme: tarde}]
+          tokens: [{surface: Y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: me, lexeme: me}, {surface: levanto, lexemes: [{lexeme: levantarse, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tarde, lexeme: tarde}]
       translations:
         en: And I get up late.
   - choose:
@@ -504,7 +504,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Hay café, mi vida.
-          tokens: [{surface: Hay, lexeme: hay, feats: {VerbForm: Inf}}, {surface: café, lexeme: café, feats: {Number: Sing}}, {surface: mi, lexeme: mi, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: vida, lexeme: vida, feats: {Number: Sing}, n: 4}]
+          tokens: [{surface: Hay, lexemes: [{lexeme: hay, base: true}, {lexeme: inf}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 4}, {lexeme: sg}]}]
       translations:
         en: There's coffee, darling.
   - line:
@@ -512,7 +512,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Voy, abuela. Me baño y después desayuno.
-          tokens: [{surface: Voy, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: Me, lexeme: me}, {surface: baño, lexeme: bañarse, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: y, lexeme: y}, {surface: después, lexeme: después}, {surface: desayuno, lexeme: desayunar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}]
+          tokens: [{surface: Voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: Me, lexeme: me}, {surface: baño, lexemes: [{lexeme: bañarse, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: y, lexeme: y}, {surface: después, lexeme: después}, {surface: desayuno, lexemes: [{lexeme: desayunar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       translations:
         en: Coming, Grandma. I'll take a shower and then have breakfast.
   - line:
@@ -520,7 +520,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡No, Daniel! ¡Yo me estoy bañando!
-          tokens: [{surface: 'No', lexeme: 'no'}, {surface: Daniel, lexeme: daniel}, {surface: Yo, lexeme: yo}, {surface: me, lexeme: me}, {surface: estoy, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: bañando, lexeme: bañarse, feats: {VerbForm: Ger}}]
+          tokens: [{surface: 'No', lexeme: 'no'}, {surface: Daniel, lexeme: daniel}, {surface: Yo, lexeme: yo}, {surface: me, lexeme: me}, {surface: estoy, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bañando, lexemes: [{lexeme: bañarse, base: true}, {lexeme: ger}]}]
       translations:
         en: No, Daniel! I'm in the shower!
   - line:
@@ -528,7 +528,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Lili! ¡Tú siempre te bañas por la mañana!
-          tokens: [{surface: Lili, lexeme: lili}, {surface: Tú, lexeme: tú}, {surface: siempre, lexeme: siempre}, {surface: te, lexeme: te}, {surface: bañas, lexeme: bañarse, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: por, lexeme: por}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}}, {surface: mañana, lexeme: mañana}]
+          tokens: [{surface: Lili, lexeme: lili}, {surface: Tú, lexeme: tú}, {surface: siempre, lexeme: siempre}, {surface: te, lexeme: te}, {surface: bañas, lexemes: [{lexeme: bañarse, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: por, lexeme: por}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mañana, lexeme: mañana}]
       translations:
         en: Lili! You always shower in the morning!
   - line:
@@ -541,7 +541,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Sí, y tú te bañas por la noche.
-          tokens: [{surface: Sí, lexeme: sí}, {surface: y, lexeme: y}, {surface: tú, lexeme: tú}, {surface: te, lexeme: te}, {surface: bañas, lexeme: bañarse, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: por, lexeme: por, n: 6, head: 8, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 7, head: 8, rel: det}, {surface: noche, lexeme: noche, feats: {Number: Sing}, n: 8}]
+          tokens: [{surface: Sí, lexeme: sí}, {surface: y, lexeme: y}, {surface: tú, lexeme: tú}, {surface: te, lexeme: te}, {surface: bañas, lexemes: [{lexeme: bañarse, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: por, lexeme: por, n: 6, head: 8, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 8}, {lexeme: sg}]}]
       translations:
         en: Yes, and you shower at night.
   - choose:
@@ -557,7 +557,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Daniel, ¿hoy tú trabajas?
-          tokens: [{surface: Daniel, lexeme: daniel}, {surface: hoy, lexeme: hoy}, {surface: tú, lexeme: tú}, {surface: trabajas, lexeme: trabajar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
+          tokens: [{surface: Daniel, lexeme: daniel}, {surface: hoy, lexeme: hoy}, {surface: tú, lexeme: tú}, {surface: trabajas, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       translations:
         en: Daniel, are you working today?
   - line:
@@ -565,7 +565,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Sí, mami. Trabajo por la tarde.
-          tokens: [{surface: Sí, lexeme: sí}, {surface: mami, lexeme: mami, feats: {Number: Sing}}, {surface: Trabajo, lexeme: trabajar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: por, lexeme: por}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}}, {surface: tarde, lexeme: tarde}]
+          tokens: [{surface: Sí, lexeme: sí}, {surface: mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}, {surface: Trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: por, lexeme: por}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: tarde, lexeme: tarde}]
       translations:
         en: Yes, Mom. I work in the afternoon.
   - line:
@@ -573,7 +573,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Y ahora qué tú estás haciendo?
-          tokens: [{surface: Y, lexeme: y}, {surface: ahora, lexeme: ahora}, {surface: qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: estás, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: haciendo, lexeme: hacer, feats: {VerbForm: Ger}}]
+          tokens: [{surface: Y, lexeme: y}, {surface: ahora, lexeme: ahora}, {surface: qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: estás, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: haciendo, lexemes: [{lexeme: hacer, base: true}, {lexeme: ger}]}]
       translations:
         en: And what are you doing now?
   - line:
@@ -582,7 +582,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Ahora estoy desayunando, mami.
-          tokens: [{surface: Ahora, lexeme: ahora}, {surface: estoy, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: desayunando, lexeme: desayunar, feats: {VerbForm: Ger}}, {surface: mami, lexeme: mami, feats: {Number: Sing}}]
+          tokens: [{surface: Ahora, lexeme: ahora}, {surface: estoy, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: desayunando, lexemes: [{lexeme: desayunar, base: true}, {lexeme: ger}]}, {surface: mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}]
       translations:
         en: Now I'm having breakfast, Mom.
   - line:
@@ -595,7 +595,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Y por la noche, ¡la novela!
-          tokens: [{surface: Y, lexeme: y}, {surface: por, lexeme: por, n: 2, head: 4, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: noche, lexeme: noche, feats: {Number: Sing}, n: 4}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 5, head: 6, rel: det}, {surface: novela, lexeme: novela, feats: {Number: Sing}, n: 6}]
+          tokens: [{surface: Y, lexeme: y}, {surface: por, lexeme: por, n: 2, head: 4, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 4}, {lexeme: sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: novela, lexemes: [{lexeme: novela, base: true, n: 6}, {lexeme: sg}]}]
       translations:
         en: And at night, the soap opera!
   - line:
@@ -603,6 +603,6 @@ stories:
       forms:
         es-Latn/standard:
           text: Abuela, ¡tú siempre ves la novela!
-          tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: tú, lexeme: tú}, {surface: siempre, lexeme: siempre}, {surface: ves, lexeme: ver, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 5, head: 6, rel: det}, {surface: novela, lexeme: novela, feats: {Number: Sing}, n: 6}]
+          tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: tú, lexeme: tú}, {surface: siempre, lexeme: siempre}, {surface: ves, lexemes: [{lexeme: ver, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: novela, lexemes: [{lexeme: novela, base: true, n: 6}, {lexeme: sg}]}]
       translations:
         en: Grandma, you always watch the soap opera!

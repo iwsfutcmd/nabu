@@ -20,7 +20,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Voy a Cuba.
-      tokens: [{surface: Voy, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 2, head: 3, rel: case}, {surface: Cuba, lexeme: cuba, n: 3}]
+      tokens: [{surface: Voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a, n: 2, head: 3, rel: case}, {surface: Cuba, lexeme: cuba, n: 3}]
       reverse: |-
         [Yo] voy (a|para|pa') Cuba
         Me voy a Cuba.
@@ -35,7 +35,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú vas a Cuba?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: vas, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 3, head: 4, rel: case}, {surface: Cuba, lexeme: cuba, n: 4}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: vas, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: a, lexeme: a, n: 3, head: 4, rel: case}, {surface: Cuba, lexeme: cuba, n: 4}]
       reverse: (Tú vas|Vas [tú]) (a|para|pa') Cuba
   translations:
     en: |-
@@ -46,7 +46,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Sí, voy a La Habana.
-      tokens: [{surface: Sí, lexeme: sí}, {surface: voy, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 3, head: 5, rel: case}, {surface: La, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: Habana, lexeme: habana, n: 5}]
+      tokens: [{surface: Sí, lexeme: sí}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a, n: 3, head: 5, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 5}]
       reverse: Sí [yo] voy (a|para|pa') La Habana
   translations:
     en: Yes, (I'm|I am) going to Havana.
@@ -57,7 +57,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Nosotros vamos a Cuba.
-      tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: vamos, lexeme: ir, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 3, head: 4, rel: case}, {surface: Cuba, lexeme: cuba, n: 4}]
+      tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexeme: a, n: 3, head: 4, rel: case}, {surface: Cuba, lexeme: cuba, n: 4}]
       reverse: '[Nosotros] vamos (a|para|pa'') Cuba'
   translations:
     en: |-
@@ -68,7 +68,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mami va a La Habana.
-      tokens: [{surface: Mami, lexeme: mami, feats: {Number: Sing}}, {surface: va, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 3, head: 5, rel: case}, {surface: La, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: Habana, lexeme: habana, n: 5}]
+      tokens: [{surface: Mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}, {surface: va, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a, n: 3, head: 5, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 5}]
       reverse: (Mami|Mamá) va (a|para|pa') La Habana
   translations:
     en: |-
@@ -79,7 +79,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela y mami van a Cuba.
-      tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: y, lexeme: y}, {surface: mami, lexeme: mami, feats: {Number: Sing}}, {surface: van, lexeme: ir, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 5, head: 6, rel: case}, {surface: Cuba, lexeme: cuba, n: 6}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}, {surface: van, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: a, lexeme: a, n: 5, head: 6, rel: case}, {surface: Cuba, lexeme: cuba, n: 6}]
       reverse: |-
         [La] abuela y (mami|mamá) van (a|para|pa') Cuba
         (Mami|Mamá) y [la] abuela van (a|para|pa') Cuba
@@ -94,7 +94,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Voy a viajar a Cuba.
-      tokens: [{surface: Voy, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a}, {surface: viajar, lexeme: viajar, feats: {VerbForm: Inf}}, {surface: a, lexeme: a, n: 4, head: 5, rel: case}, {surface: Cuba, lexeme: cuba, n: 5}]
+      tokens: [{surface: Voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: viajar, lexemes: [{lexeme: viajar, base: true}, {lexeme: inf}]}, {surface: a, lexeme: a, n: 4, head: 5, rel: case}, {surface: Cuba, lexeme: cuba, n: 5}]
       reverse: '[Yo] voy a viajar (a|para|pa'') Cuba'
   translations:
     en: |-
@@ -105,7 +105,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Este verano vamos a viajar.
-      tokens: [{surface: Este, lexeme: este, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: verano, lexeme: verano, feats: {Number: Sing}, n: 2}, {surface: vamos, lexeme: ir, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a}, {surface: viajar, lexeme: viajar, feats: {VerbForm: Inf}}]
+      tokens: [{surface: Este, lexemes: [{lexeme: este, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: verano, lexemes: [{lexeme: verano, base: true, n: 2}, {lexeme: sg}]}, {surface: vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexeme: a}, {surface: viajar, lexemes: [{lexeme: viajar, base: true}, {lexeme: inf}]}]
       reverse: |-
         Este verano [nosotros|nosotras] vamos a viajar
         [Nosotros|Nosotras] vamos a viajar este verano
@@ -118,7 +118,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Marisol es mi tía.
-      tokens: [{surface: Marisol, lexeme: marisol}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mi, lexeme: mi, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: tía, lexeme: tío, feats: {Gender: Fem, Number: Sing}, n: 4}]
+      tokens: [{surface: Marisol, lexeme: marisol}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: tía, lexemes: [{lexeme: tío, base: true, n: 4}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: Marisol es mi tía
   translations:
     en: |-
@@ -129,7 +129,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Vamos a visitar a tía Marisol.
-      tokens: [{surface: Vamos, lexeme: ir, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a}, {surface: visitar, lexeme: visitar, feats: {VerbForm: Inf}}, {surface: a, lexeme: a, n: 4, head: 5, rel: case}, {surface: tía, lexeme: tío, feats: {Gender: Fem, Number: Sing}, n: 5}, {surface: Marisol, lexeme: marisol}]
+      tokens: [{surface: Vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexeme: a}, {surface: visitar, lexemes: [{lexeme: visitar, base: true}, {lexeme: inf}]}, {surface: a, lexeme: a, n: 4, head: 5, rel: case}, {surface: tía, lexemes: [{lexeme: tío, base: true, n: 5}, {lexeme: fem}, {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}]
       reverse: '[Nosotros|Nosotras] vamos a visitar a [mi|la] tía Marisol'
   translations:
     en: |-
@@ -142,7 +142,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú vienes con nosotros?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: vienes, lexeme: venir, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: con, lexeme: con, n: 3, head: 4, rel: case}, {surface: nosotros, lexeme: nosotros, feats: {Number: Plur}, n: 4}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: vienes, lexemes: [{lexeme: venir, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: con, lexeme: con, n: 3, head: 4, rel: case}, {surface: nosotros, lexeme: nosotros, feats: {Number: Plur}, n: 4}]
       reverse: (Tú vienes|Vienes [tú]) con nosotros
   translations:
     en: |-
@@ -155,7 +155,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Cuándo es el viaje?
-      tokens: [{surface: Cuándo, lexeme: cuándo}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: viaje, lexeme: viaje, feats: {Number: Sing}, n: 4}]
+      tokens: [{surface: Cuándo, lexeme: cuándo}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: viaje, lexemes: [{lexeme: viaje, base: true, n: 4}, {lexeme: sg}]}]
       reverse: |-
         Cuándo es el viaje
         ¿El viaje cuándo es?
@@ -168,7 +168,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El viaje es la semana que viene.
-      tokens: [{surface: El, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: viaje, lexeme: viaje, feats: {Number: Sing}, n: 2}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: semana, lexeme: semana, feats: {Number: Sing}, n: 5}, {surface: que, lexeme: que}, {surface: viene, lexeme: venir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: viaje, lexemes: [{lexeme: viaje, base: true, n: 2}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: semana, lexemes: [{lexeme: semana, base: true, n: 5}, {lexeme: sg}]}, {surface: que, lexeme: que}, {surface: viene, lexemes: [{lexeme: venir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       reverse: |-
         El viaje es (la semana que viene|la próxima semana)
         El viaje es la semana próxima.
@@ -181,7 +181,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Vamos a ir en avión.
-      tokens: [{surface: Vamos, lexeme: ir, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a}, {surface: ir, lexeme: ir, feats: {VerbForm: Inf}}, {surface: en, lexeme: en, n: 4, head: 5, rel: case}, {surface: avión, lexeme: avión, feats: {Number: Sing}, n: 5}]
+      tokens: [{surface: Vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexeme: a}, {surface: ir, lexemes: [{lexeme: ir, base: true}, {lexeme: inf}]}, {surface: en, lexeme: en, n: 4, head: 5, rel: case}, {surface: avión, lexemes: [{lexeme: avión, base: true, n: 5}, {lexeme: sg}]}]
       reverse: '[Nosotros|Nosotras] vamos a (ir|viajar) en avión'
   translations:
     en: |-
@@ -193,7 +193,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Vamos al aeropuerto.
-      tokens: [{surface: Vamos, lexeme: ir, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: al, lexeme: al, n: 2, head: 3, rel: case}, {surface: aeropuerto, lexeme: aeropuerto, feats: {Number: Sing}, n: 3}]
+      tokens: [{surface: Vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: al, lexeme: al, n: 2, head: 3, rel: case}, {surface: aeropuerto, lexemes: [{lexeme: aeropuerto, base: true, n: 3}, {lexeme: sg}]}]
       reverse: '[Nosotros|Nosotras] vamos (al|para el|pa''l) aeropuerto'
   translations:
     en: |-
@@ -207,7 +207,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Papi va al aeropuerto con nosotros.
-      tokens: [{surface: Papi, lexeme: papi, feats: {Number: Sing}}, {surface: va, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: al, lexeme: al, n: 3, head: 4, rel: case}, {surface: aeropuerto, lexeme: aeropuerto, feats: {Number: Sing}, n: 4}, {surface: con, lexeme: con, n: 5, head: 6, rel: case}, {surface: nosotros, lexeme: nosotros, feats: {Number: Plur}, n: 6}]
+      tokens: [{surface: Papi, lexemes: [{lexeme: papi, base: true}, {lexeme: sg}]}, {surface: va, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: al, lexeme: al, n: 3, head: 4, rel: case}, {surface: aeropuerto, lexemes: [{lexeme: aeropuerto, base: true, n: 4}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 5, head: 6, rel: case}, {surface: nosotros, lexeme: nosotros, feats: {Number: Plur}, n: 6}]
       reverse: |-
         (Papi|Papá) va (al|para el|pa'l) aeropuerto con nosotros
         Papi va con nosotros al aeropuerto.
@@ -223,7 +223,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú tienes el pasaporte?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: tienes, lexeme: tener, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: pasaporte, lexeme: pasaporte, feats: {Number: Sing}, n: 4}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: tienes, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pasaporte, lexemes: [{lexeme: pasaporte, base: true, n: 4}, {lexeme: sg}]}]
       reverse: (Tú tienes|Tienes [tú]) el pasaporte
   translations:
     en: |-
@@ -237,7 +237,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Dónde está tu pasaporte?
-      tokens: [{surface: Dónde, lexeme: dónde}, {surface: está, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: tu, lexeme: tu, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: pasaporte, lexeme: pasaporte, feats: {Number: Sing}, n: 4}]
+      tokens: [{surface: Dónde, lexeme: dónde}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexemes: [{lexeme: tu, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pasaporte, lexemes: [{lexeme: pasaporte, base: true, n: 4}, {lexeme: sg}]}]
       reverse: |-
         Dónde está tu pasaporte
         ¿Tu pasaporte dónde está?
@@ -250,7 +250,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mi pasaporte está en la maleta.
-      tokens: [{surface: Mi, lexeme: mi, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: pasaporte, lexeme: pasaporte, feats: {Number: Sing}, n: 2}, {surface: está, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: en, lexeme: en, n: 4, head: 6, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 5, head: 6, rel: det}, {surface: maleta, lexeme: maleta, feats: {Number: Sing}, n: 6}]
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pasaporte, lexemes: [{lexeme: pasaporte, base: true, n: 2}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 4, head: 6, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true, n: 6}, {lexeme: sg}]}]
       reverse: Mi pasaporte está en la maleta
   translations:
     en: |-
@@ -261,7 +261,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Quiero ir a la playa.
-      tokens: [{surface: Quiero, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: ir, lexeme: ir, feats: {VerbForm: Inf}}, {surface: a, lexeme: a, n: 3, head: 5, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: playa, lexeme: playa, feats: {Number: Sing}, n: 5}]
+      tokens: [{surface: Quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ir, lexemes: [{lexeme: ir, base: true}, {lexeme: inf}]}, {surface: a, lexeme: a, n: 3, head: 5, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true, n: 5}, {lexeme: sg}]}]
       reverse: '[Yo] quiero ir a la playa'
   translations:
     en: |-
@@ -274,7 +274,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú quieres ir a Varadero?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: quieres, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: ir, lexeme: ir, feats: {VerbForm: Inf}}, {surface: a, lexeme: a, n: 4, head: 5, rel: case}, {surface: Varadero, lexeme: varadero, n: 5}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: quieres, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: ir, lexemes: [{lexeme: ir, base: true}, {lexeme: inf}]}, {surface: a, lexeme: a, n: 4, head: 5, rel: case}, {surface: Varadero, lexeme: varadero, n: 5}]
       reverse: (Tú quieres|Quieres [tú]) ir a Varadero
   translations:
     en: |-
@@ -286,7 +286,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela quiere visitar Matanzas.
-      tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: quiere, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: visitar, lexeme: visitar, feats: {VerbForm: Inf}}, {surface: Matanzas, lexeme: matanzas}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: quiere, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: visitar, lexemes: [{lexeme: visitar, base: true}, {lexeme: inf}]}, {surface: Matanzas, lexeme: matanzas}]
       reverse: |-
         [La] abuela quiere visitar Matanzas
         Mi abuela quiere visitar Matanzas.
@@ -299,7 +299,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Quiero ir, pero no puedo.
-      tokens: [{surface: Quiero, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: ir, lexeme: ir, feats: {VerbForm: Inf}}, {surface: pero, lexeme: pero}, {surface: 'no', lexeme: 'no'}, {surface: puedo, lexeme: poder, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ir, lexemes: [{lexeme: ir, base: true}, {lexeme: inf}]}, {surface: pero, lexeme: pero}, {surface: 'no', lexeme: 'no'}, {surface: puedo, lexemes: [{lexeme: poder, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: '[Yo] quiero ir pero [yo] no puedo'
   translations:
     en: |-
@@ -310,7 +310,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Lili no puede viajar este verano.
-      tokens: [{surface: Lili, lexeme: lili}, {surface: 'no', lexeme: 'no'}, {surface: puede, lexeme: poder, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: viajar, lexeme: viajar, feats: {VerbForm: Inf}}, {surface: este, lexeme: este, feats: {Gender: Masc, Number: Sing}, n: 5, head: 6, rel: det}, {surface: verano, lexeme: verano, feats: {Number: Sing}, n: 6}]
+      tokens: [{surface: Lili, lexeme: lili}, {surface: 'no', lexeme: 'no'}, {surface: puede, lexemes: [{lexeme: poder, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: viajar, lexemes: [{lexeme: viajar, base: true}, {lexeme: inf}]}, {surface: este, lexemes: [{lexeme: este, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: verano, lexemes: [{lexeme: verano, base: true, n: 6}, {lexeme: sg}]}]
       reverse: |-
         Lili no puede viajar este verano
         Este verano Lili no puede viajar.
@@ -321,7 +321,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuelo no quiere ir en avión.
-      tokens: [{surface: Abuelo, lexeme: abuelo, feats: {Number: Sing}}, {surface: 'no', lexeme: 'no'}, {surface: quiere, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: ir, lexeme: ir, feats: {VerbForm: Inf}}, {surface: en, lexeme: en, n: 5, head: 6, rel: case}, {surface: avión, lexeme: avión, feats: {Number: Sing}, n: 6}]
+      tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: 'no', lexeme: 'no'}, {surface: quiere, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ir, lexemes: [{lexeme: ir, base: true}, {lexeme: inf}]}, {surface: en, lexeme: en, n: 5, head: 6, rel: case}, {surface: avión, lexemes: [{lexeme: avión, base: true, n: 6}, {lexeme: sg}]}]
       reverse: |-
         [El] abuelo no quiere (ir|viajar) en avión
         Mi abuelo no quiere ir en avión.
@@ -335,7 +335,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Hace calor.
-      tokens: [{surface: Hace, lexeme: hacer, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: calor, lexeme: calor, feats: {Number: Sing}}]
+      tokens: [{surface: Hace, lexemes: [{lexeme: hacer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: calor, lexemes: [{lexeme: calor, base: true}, {lexeme: sg}]}]
       reverse: Hace calor
   translations:
     en: |-
@@ -346,7 +346,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: En Cuba hace mucho calor.
-      tokens: [{surface: En, lexeme: en, n: 1, head: 2, rel: case}, {surface: Cuba, lexeme: cuba, n: 2}, {surface: hace, lexeme: hacer, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mucho, lexeme: mucho, feats: {Gender: Masc, Number: Sing}}, {surface: calor, lexeme: calor, feats: {Number: Sing}}]
+      tokens: [{surface: En, lexeme: en, n: 1, head: 2, rel: case}, {surface: Cuba, lexeme: cuba, n: 2}, {surface: hace, lexemes: [{lexeme: hacer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: calor, lexemes: [{lexeme: calor, base: true}, {lexeme: sg}]}]
       reverse: |-
         En Cuba hace mucho calor
         Hace mucho calor en Cuba
@@ -361,7 +361,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Qué tiempo hace en La Habana?
-      tokens: [{surface: Qué, lexeme: qué}, {surface: tiempo, lexeme: tiempo, feats: {Number: Sing}}, {surface: hace, lexeme: hacer, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: en, lexeme: en, n: 4, head: 6, rel: case}, {surface: La, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 5, head: 6, rel: det}, {surface: Habana, lexeme: habana, n: 6}]
+      tokens: [{surface: Qué, lexeme: qué}, {surface: tiempo, lexemes: [{lexeme: tiempo, base: true}, {lexeme: sg}]}, {surface: hace, lexemes: [{lexeme: hacer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 4, head: 6, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 6}]
       reverse: |-
         Qué tiempo hace en La Habana
         Cómo está el tiempo en La Habana
@@ -374,7 +374,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: En el verano llueve mucho.
-      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 2, head: 3, rel: det}, {surface: verano, lexeme: verano, feats: {Number: Sing}, n: 3}, {surface: llueve, lexeme: llover, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mucho, lexeme: mucho}]
+      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: verano, lexemes: [{lexeme: verano, base: true, n: 3}, {lexeme: sg}]}, {surface: llueve, lexemes: [{lexeme: llover, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexeme: mucho}]
       reverse: |-
         En el verano llueve mucho
         Llueve mucho en el verano
@@ -389,7 +389,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Hoy va a llover.
-      tokens: [{surface: Hoy, lexeme: hoy}, {surface: va, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a}, {surface: llover, lexeme: llover, feats: {VerbForm: Inf}}]
+      tokens: [{surface: Hoy, lexeme: hoy}, {surface: va, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a}, {surface: llover, lexemes: [{lexeme: llover, base: true}, {lexeme: inf}]}]
       reverse: |-
         Hoy va a llover
         Va a llover hoy
@@ -403,7 +403,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Aquí en Miami también hace calor.
-      tokens: [{surface: Aquí, lexeme: aquí}, {surface: en, lexeme: en, n: 2, head: 3, rel: case}, {surface: Miami, lexeme: miami, n: 3}, {surface: también, lexeme: también}, {surface: hace, lexeme: hacer, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: calor, lexeme: calor, feats: {Number: Sing}}]
+      tokens: [{surface: Aquí, lexeme: aquí}, {surface: en, lexeme: en, n: 2, head: 3, rel: case}, {surface: Miami, lexeme: miami, n: 3}, {surface: también, lexeme: también}, {surface: hace, lexemes: [{lexeme: hacer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: calor, lexemes: [{lexeme: calor, base: true}, {lexeme: sg}]}]
       reverse: |-
         Aquí en Miami también hace calor
         Aquí en Miami hace calor también
@@ -419,7 +419,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Vamos a llevar café.
-      tokens: [{surface: Vamos, lexeme: ir, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a}, {surface: llevar, lexeme: llevar, feats: {VerbForm: Inf}}, {surface: café, lexeme: café, feats: {Number: Sing}}]
+      tokens: [{surface: Vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexeme: a}, {surface: llevar, lexemes: [{lexeme: llevar, base: true}, {lexeme: inf}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
       reverse: '[Nosotros|Nosotras] vamos a llevar café'
   translations:
     en: |-
@@ -430,7 +430,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El café es para tía Marisol.
-      tokens: [{surface: El, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: café, lexeme: café, feats: {Number: Sing}, n: 2}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: para, lexeme: para, n: 4, head: 5, rel: case}, {surface: tía, lexeme: tío, feats: {Gender: Fem, Number: Sing}, n: 5}, {surface: Marisol, lexeme: marisol}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true, n: 2}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: para, lexeme: para, n: 4, head: 5, rel: case}, {surface: tía, lexemes: [{lexeme: tío, base: true, n: 5}, {lexeme: fem}, {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}]
       reverse: El café es (para|pa') [mi|la] tía Marisol
   translations:
     en: |-
@@ -441,7 +441,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yunior es mi primo.
-      tokens: [{surface: Yunior, lexeme: yunior}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mi, lexeme: mi, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: primo, lexeme: primo, feats: {Gender: Masc, Number: Sing}, n: 4}]
+      tokens: [{surface: Yunior, lexeme: yunior}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true, n: 4}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: Yunior es mi primo
   translations:
     en: |-
@@ -454,7 +454,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Qué tú vas a llevar para Yunior?
-      tokens: [{surface: Qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: vas, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a}, {surface: llevar, lexeme: llevar, feats: {VerbForm: Inf}}, {surface: para, lexeme: para, n: 6, head: 7, rel: case}, {surface: Yunior, lexeme: yunior, n: 7}]
+      tokens: [{surface: Qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: vas, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: a, lexeme: a}, {surface: llevar, lexemes: [{lexeme: llevar, base: true}, {lexeme: inf}]}, {surface: para, lexeme: para, n: 6, head: 7, rel: case}, {surface: Yunior, lexeme: yunior, n: 7}]
       reverse: |-
         (Qué tú vas|Qué vas [tú]) a llevar (para|pa') Yunior
         (Qué tú le vas|Qué le vas [tú]) a llevar a Yunior
@@ -469,7 +469,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela va a llevar ropa y medicinas.
-      tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: va, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a}, {surface: llevar, lexeme: llevar, feats: {VerbForm: Inf}}, {surface: ropa, lexeme: ropa, feats: {Number: Sing}}, {surface: y, lexeme: y}, {surface: medicinas, lexeme: medicina, feats: {Number: Plur}}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: va, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a}, {surface: llevar, lexemes: [{lexeme: llevar, base: true}, {lexeme: inf}]}, {surface: ropa, lexemes: [{lexeme: ropa, base: true}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: medicinas, lexemes: [{lexeme: medicina, base: true}, {lexeme: pl}]}]
       reverse: |-
         [La] abuela va a llevar ropa y (medicinas|medicamentos)
         Mi abuela va a llevar ropa y medicinas.
@@ -514,7 +514,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Vamos a viajar a Cuba!
-          tokens: [{surface: Vamos, lexeme: ir, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a}, {surface: viajar, lexeme: viajar, feats: {VerbForm: Inf}}, {surface: a, lexeme: a, n: 4, head: 5, rel: case}, {surface: Cuba, lexeme: cuba, n: 5}]
+          tokens: [{surface: Vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexeme: a}, {surface: viajar, lexemes: [{lexeme: viajar, base: true}, {lexeme: inf}]}, {surface: a, lexeme: a, n: 4, head: 5, rel: case}, {surface: Cuba, lexeme: cuba, n: 5}]
       translations:
         en: We're going to travel to Cuba!
   - line:
@@ -522,7 +522,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Sí? ¿Cuándo es el viaje?
-          tokens: [{surface: Sí, lexeme: sí}, {surface: Cuándo, lexeme: cuándo}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 4, head: 5, rel: det}, {surface: viaje, lexeme: viaje, feats: {Number: Sing}, n: 5}]
+          tokens: [{surface: Sí, lexeme: sí}, {surface: Cuándo, lexeme: cuándo}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: viaje, lexemes: [{lexeme: viaje, base: true, n: 5}, {lexeme: sg}]}]
       translations:
         en: Really? When's the trip?
   - line:
@@ -530,7 +530,7 @@ stories:
       forms:
         es-Latn/standard:
           text: En el verano. Vamos a visitar a tía Marisol.
-          tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 2, head: 3, rel: det}, {surface: verano, lexeme: verano, feats: {Number: Sing}, n: 3}, {surface: Vamos, lexeme: ir, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a}, {surface: visitar, lexeme: visitar, feats: {VerbForm: Inf}}, {surface: a, lexeme: a, n: 7, head: 8, rel: case}, {surface: tía, lexeme: tío, feats: {Gender: Fem, Number: Sing}, n: 8}, {surface: Marisol, lexeme: marisol}]
+          tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: verano, lexemes: [{lexeme: verano, base: true, n: 3}, {lexeme: sg}]}, {surface: Vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexeme: a}, {surface: visitar, lexemes: [{lexeme: visitar, base: true}, {lexeme: inf}]}, {surface: a, lexeme: a, n: 7, head: 8, rel: case}, {surface: tía, lexemes: [{lexeme: tío, base: true, n: 8}, {lexeme: fem}, {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}]
       translations:
         en: In the summer. We're going to visit Aunt Marisol.
   - line:
@@ -538,7 +538,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿En el verano? ¡En Cuba hace mucho calor!
-          tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 2, head: 3, rel: det}, {surface: verano, lexeme: verano, feats: {Number: Sing}, n: 3}, {surface: En, lexeme: en, n: 4, head: 5, rel: case}, {surface: Cuba, lexeme: cuba, n: 5}, {surface: hace, lexeme: hacer, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mucho, lexeme: mucho, feats: {Gender: Masc, Number: Sing}}, {surface: calor, lexeme: calor, feats: {Number: Sing}}]
+          tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: verano, lexemes: [{lexeme: verano, base: true, n: 3}, {lexeme: sg}]}, {surface: En, lexeme: en, n: 4, head: 5, rel: case}, {surface: Cuba, lexeme: cuba, n: 5}, {surface: hace, lexemes: [{lexeme: hacer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: calor, lexemes: [{lexeme: calor, base: true}, {lexeme: sg}]}]
       translations:
         en: In the summer? It's really hot in Cuba!
   - line:
@@ -546,7 +546,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Sí, mi vida, y llueve mucho. ¡Pero es Cuba!
-          tokens: [{surface: Sí, lexeme: sí}, {surface: mi, lexeme: mi, feats: {Gender: Fem, Number: Sing}, n: 2, head: 3, rel: det}, {surface: vida, lexeme: vida, feats: {Number: Sing}, n: 3}, {surface: y, lexeme: y}, {surface: llueve, lexeme: llover, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mucho, lexeme: mucho}, {surface: Pero, lexeme: pero}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: Cuba, lexeme: cuba}]
+          tokens: [{surface: Sí, lexeme: sí}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 3}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: llueve, lexemes: [{lexeme: llover, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexeme: mucho}, {surface: Pero, lexeme: pero}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Cuba, lexeme: cuba}]
       translations:
         en: Yes, darling, and it rains a lot. But it's Cuba!
   - line:
@@ -554,7 +554,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Yo no puedo ir, pero tú sí, Daniel.
-          tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: puedo, lexeme: poder, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: ir, lexeme: ir, feats: {VerbForm: Inf}}, {surface: pero, lexeme: pero}, {surface: tú, lexeme: tú}, {surface: sí, lexeme: sí}, {surface: Daniel, lexeme: daniel}]
+          tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: puedo, lexemes: [{lexeme: poder, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ir, lexemes: [{lexeme: ir, base: true}, {lexeme: inf}]}, {surface: pero, lexeme: pero}, {surface: tú, lexeme: tú}, {surface: sí, lexeme: sí}, {surface: Daniel, lexeme: daniel}]
       translations:
         en: I can't go, but you can, Daniel.
   - line:
@@ -563,7 +563,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Yo quiero ir a Varadero.
-          tokens: [{surface: Yo, lexeme: yo}, {surface: quiero, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: ir, lexeme: ir, feats: {VerbForm: Inf}}, {surface: a, lexeme: a, n: 4, head: 5, rel: case}, {surface: Varadero, lexeme: varadero, n: 5}]
+          tokens: [{surface: Yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ir, lexemes: [{lexeme: ir, base: true}, {lexeme: inf}]}, {surface: a, lexeme: a, n: 4, head: 5, rel: case}, {surface: Varadero, lexeme: varadero, n: 5}]
       translations:
         en: I want to go to Varadero.
   - line:
@@ -571,7 +571,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Y yo quiero visitar Matanzas.
-          tokens: [{surface: Y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: quiero, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: visitar, lexeme: visitar, feats: {VerbForm: Inf}}, {surface: Matanzas, lexeme: matanzas}]
+          tokens: [{surface: Y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: visitar, lexemes: [{lexeme: visitar, base: true}, {lexeme: inf}]}, {surface: Matanzas, lexeme: matanzas}]
       translations:
         en: And I want to visit Matanzas.
   - line:
@@ -579,7 +579,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Yo no puedo viajar este verano. ¡Pero quiero ir!
-          tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: puedo, lexeme: poder, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: viajar, lexeme: viajar, feats: {VerbForm: Inf}}, {surface: este, lexeme: este, feats: {Gender: Masc, Number: Sing}, n: 5, head: 6, rel: det}, {surface: verano, lexeme: verano, feats: {Number: Sing}, n: 6}, {surface: Pero, lexeme: pero}, {surface: quiero, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: ir, lexeme: ir, feats: {VerbForm: Inf}}]
+          tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: puedo, lexemes: [{lexeme: poder, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: viajar, lexemes: [{lexeme: viajar, base: true}, {lexeme: inf}]}, {surface: este, lexemes: [{lexeme: este, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: verano, lexemes: [{lexeme: verano, base: true, n: 6}, {lexeme: sg}]}, {surface: Pero, lexeme: pero}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ir, lexemes: [{lexeme: ir, base: true}, {lexeme: inf}]}]
       translations:
         en: I can't travel this summer. But I want to go!
   - choose:
@@ -595,7 +595,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Yo no voy. No quiero ir en avión.
-          tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: voy, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: 'No', lexeme: 'no'}, {surface: quiero, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: ir, lexeme: ir, feats: {VerbForm: Inf}}, {surface: en, lexeme: en, n: 7, head: 8, rel: case}, {surface: avión, lexeme: avión, feats: {Number: Sing}, n: 8}]
+          tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: 'No', lexeme: 'no'}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ir, lexemes: [{lexeme: ir, base: true}, {lexeme: inf}]}, {surface: en, lexeme: en, n: 7, head: 8, rel: case}, {surface: avión, lexemes: [{lexeme: avión, base: true, n: 8}, {lexeme: sg}]}]
       translations:
         en: I'm not going. I don't want to go by plane.
   - line:
@@ -603,7 +603,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Abuelo, ¿tú quieres ir en la maleta?
-          tokens: [{surface: Abuelo, lexeme: abuelo, feats: {Number: Sing}}, {surface: tú, lexeme: tú}, {surface: quieres, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: ir, lexeme: ir, feats: {VerbForm: Inf}}, {surface: en, lexeme: en, n: 5, head: 7, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 6, head: 7, rel: det}, {surface: maleta, lexeme: maleta, feats: {Number: Sing}, n: 7}]
+          tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: tú, lexeme: tú}, {surface: quieres, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: ir, lexemes: [{lexeme: ir, base: true}, {lexeme: inf}]}, {surface: en, lexeme: en, n: 5, head: 7, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true, n: 7}, {lexeme: sg}]}]
       translations:
         en: Grandpa, do you want to go in the suitcase?
   - line:
@@ -611,7 +611,7 @@ stories:
       forms:
         es-Latn/standard:
           text: No, yo estoy bien aquí. Aquí también hace calor.
-          tokens: [{surface: 'No', lexeme: 'no'}, {surface: yo, lexeme: yo}, {surface: estoy, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: bien, lexeme: bien}, {surface: aquí, lexeme: aquí}, {surface: Aquí, lexeme: aquí}, {surface: también, lexeme: también}, {surface: hace, lexeme: hacer, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: calor, lexeme: calor, feats: {Number: Sing}}]
+          tokens: [{surface: 'No', lexeme: 'no'}, {surface: yo, lexeme: yo}, {surface: estoy, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bien, lexeme: bien}, {surface: aquí, lexeme: aquí}, {surface: Aquí, lexeme: aquí}, {surface: también, lexeme: también}, {surface: hace, lexemes: [{lexeme: hacer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: calor, lexemes: [{lexeme: calor, base: true}, {lexeme: sg}]}]
       translations:
         en: No, I'm fine here. It's hot here too.
   - choose:
@@ -632,7 +632,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Qué vamos a llevar para tía Marisol?
-          tokens: [{surface: Qué, lexeme: qué}, {surface: vamos, lexeme: ir, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a}, {surface: llevar, lexeme: llevar, feats: {VerbForm: Inf}}, {surface: para, lexeme: para, n: 5, head: 6, rel: case}, {surface: tía, lexeme: tío, feats: {Gender: Fem, Number: Sing}, n: 6}, {surface: Marisol, lexeme: marisol}]
+          tokens: [{surface: Qué, lexeme: qué}, {surface: vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexeme: a}, {surface: llevar, lexemes: [{lexeme: llevar, base: true}, {lexeme: inf}]}, {surface: para, lexeme: para, n: 5, head: 6, rel: case}, {surface: tía, lexemes: [{lexeme: tío, base: true, n: 6}, {lexeme: fem}, {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}]
       translations:
         en: What are we going to take for Aunt Marisol?
   - line:
@@ -640,7 +640,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Café, ropa y medicinas.
-          tokens: [{surface: Café, lexeme: café, feats: {Number: Sing}}, {surface: ropa, lexeme: ropa, feats: {Number: Sing}}, {surface: y, lexeme: y}, {surface: medicinas, lexeme: medicina, feats: {Number: Plur}}]
+          tokens: [{surface: Café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}, {surface: ropa, lexemes: [{lexeme: ropa, base: true}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: medicinas, lexemes: [{lexeme: medicina, base: true}, {lexeme: pl}]}]
       translations:
         en: Coffee, clothes and medicine.
   - line:
@@ -648,7 +648,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Y Yunior quiere ropa de Miami.
-          tokens: [{surface: Y, lexeme: y}, {surface: Yunior, lexeme: yunior}, {surface: quiere, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: ropa, lexeme: ropa, feats: {Number: Sing}}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: Miami, lexeme: miami, n: 6}]
+          tokens: [{surface: Y, lexeme: y}, {surface: Yunior, lexeme: yunior}, {surface: quiere, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ropa, lexemes: [{lexeme: ropa, base: true}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: Miami, lexeme: miami, n: 6}]
       translations:
         en: And Yunior wants clothes from Miami.
   - choose:
@@ -669,6 +669,6 @@ stories:
       forms:
         es-Latn/standard:
           text: Yo voy también. ¡Pero no en la maleta!
-          tokens: [{surface: Yo, lexeme: yo}, {surface: voy, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: también, lexeme: también}, {surface: Pero, lexeme: pero}, {surface: 'no', lexeme: 'no'}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 7, head: 8, rel: det}, {surface: maleta, lexeme: maleta, feats: {Number: Sing}, n: 8}]
+          tokens: [{surface: Yo, lexeme: yo}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: también, lexeme: también}, {surface: Pero, lexeme: pero}, {surface: 'no', lexeme: 'no'}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true, n: 8}, {lexeme: sg}]}]
       translations:
         en: I'm going too. But not in the suitcase!

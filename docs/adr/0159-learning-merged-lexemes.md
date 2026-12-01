@@ -80,6 +80,10 @@ answer could have held one of them.**
    it; the comparative), chosen by the stem's class and by the ending its lemma is cited with (an allomorph's `base`,
    new: the stem a rule's `strip` leaves does not show it); the rules left take that ending off. Its units stayed
    byte-identical but for format 6's `merged`; its personal pronouns still choose their case, their number their own.
+   es followed on 2026-12-01 (docs/rules/es.md), the last course language that inflects: its realisation rules became
+   affixes' allomorphs in their order (a tense's or mood's zero, then the person's ending by a strong past's class and
+   the lemma's -ar, -er or -ir; an agreeing word's gender, then its number), the tokens' every check as before; its
+   lessons introduce the lexemes in place of the feature values, and its pronouns but lo and le still choose theirs.
 3. **A typed word read back as lexemes**: the bundle's paradigm keyed by the lexemes merged, not by cell, so the
    device looks a word up and never realises (Rules notes). Credit and misses per lexeme; feedback names the lexeme
    that stood in another's place, and a word that breaks an `on` condition says which.

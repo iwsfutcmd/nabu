@@ -22,7 +22,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Daniel quiere saber la historia de su familia.
-      tokens: [{surface: Daniel, lexeme: daniel}, {surface: quiere, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: saber, lexeme: saber, feats: {VerbForm: Inf}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: historia, lexeme: historia, feats: {Number: Sing}, n: 5}, {surface: de, lexeme: de, n: 6, head: 8, rel: case}, {surface: su, lexeme: su, feats: {Gender: Fem, Number: Sing}, n: 7, head: 8, rel: det}, {surface: familia, lexeme: familia, feats: {Number: Sing}, n: 8}]
+      tokens: [{surface: Daniel, lexeme: daniel}, {surface: quiere, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: saber, lexemes: [{lexeme: saber, base: true}, {lexeme: inf}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: historia, lexemes: [{lexeme: historia, base: true, n: 5}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 6, head: 8, rel: case}, {surface: su, lexemes: [{lexeme: su, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true, n: 8}, {lexeme: sg}]}]
       reverse: Daniel quiere (saber|conocer) la historia de su familia
   translations:
     en: Daniel wants to know (his family's (history|story)|the (history|story) of his family).
@@ -31,7 +31,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela y abuelo se fueron de Cuba en el ochenta.
-      tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: y, lexeme: y}, {surface: abuelo, lexeme: abuelo, feats: {Number: Sing}}, {surface: se, lexeme: se}, {surface: fueron, lexeme: irse, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: de, lexeme: de, n: 6, head: 7, rel: case}, {surface: Cuba, lexeme: cuba, n: 7}, {surface: en, lexeme: en, n: 8, head: 10, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}}, {surface: ochenta, lexeme: ochenta, n: 10}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: se, lexeme: se}, {surface: fueron, lexemes: [{lexeme: irse, base: true}, {lexeme: pret}, {lexeme: 3pl}]}, {surface: de, lexeme: de, n: 6, head: 7, rel: case}, {surface: Cuba, lexeme: cuba, n: 7}, {surface: en, lexeme: en, n: 8, head: 10, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ochenta, lexeme: ochenta, n: 10}]
       reverse: (Abuela y abuelo|Los abuelos|Mis abuelos) (se fueron|salieron) de Cuba en (el ochenta|mil novecientos ochenta|1980)
   translations:
     en: (Grandma and Grandpa|My grandparents|The grandparents|Grandmother and Grandfather) left Cuba in (1980|'80|nineteen eighty).
@@ -40,7 +40,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Antes del ochenta, abuelo Pepe nunca había salido de Matanzas.
-      tokens: [{surface: Antes, lexeme: antes}, {surface: del, lexeme: del, n: 2, head: 3, rel: case}, {surface: ochenta, lexeme: ochenta, n: 3}, {surface: abuelo, lexeme: abuelo, feats: {Number: Sing}}, {surface: Pepe, lexeme: pepe}, {surface: nunca, lexeme: nunca}, {surface: había, lexeme: haber, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: salido, lexeme: salir, feats: {Tense: Past, VerbForm: Part}}, {surface: de, lexeme: de, n: 9, head: 10, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 10}]
+      tokens: [{surface: Antes, lexeme: antes}, {surface: del, lexeme: del, n: 2, head: 3, rel: case}, {surface: ochenta, lexeme: ochenta, n: 3}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: Pepe, lexeme: pepe}, {surface: nunca, lexeme: nunca}, {surface: había, lexemes: [{lexeme: haber, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: salido, lexemes: [{lexeme: salir, base: true}, {lexeme: part}]}, {surface: de, lexeme: de, n: 9, head: 10, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 10}]
       reverse: |-
         (Antes del ochenta|Antes de mil novecientos ochenta|Antes de 1980) (abuelo Pepe|el abuelo Pepe|mi abuelo Pepe) nunca había salido de Matanzas
         (Abuelo Pepe|El abuelo Pepe|Mi abuelo Pepe) nunca había salido de Matanzas (antes del ochenta|antes de mil novecientos ochenta|antes de 1980)
@@ -54,7 +54,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Cuando Mami nació, abuela ya había llegado a Miami.
-      tokens: [{surface: Cuando, lexeme: cuando}, {surface: Mami, lexeme: mami, feats: {Number: Sing}}, {surface: nació, lexeme: nacer, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: ya, lexeme: ya}, {surface: había, lexeme: haber, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: llegado, lexeme: llegar, feats: {Tense: Past, VerbForm: Part}}, {surface: a, lexeme: a, n: 8, head: 9, rel: case}, {surface: Miami, lexeme: miami, n: 9}]
+      tokens: [{surface: Cuando, lexeme: cuando}, {surface: Mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}, {surface: nació, lexemes: [{lexeme: nacer, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: ya, lexeme: ya}, {surface: había, lexemes: [{lexeme: haber, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: llegado, lexemes: [{lexeme: llegar, base: true}, {lexeme: part}]}, {surface: a, lexeme: a, n: 8, head: 9, rel: case}, {surface: Miami, lexeme: miami, n: 9}]
       reverse: |-
         Cuando (Mami|mamá|mi mamá|mi mami) nació (abuela|la abuela|mi abuela) ya había llegado a Miami
         (Abuela|La abuela|Mi abuela) ya había llegado a Miami cuando (Mami|mamá|mi mamá|mi mami) nació
@@ -67,7 +67,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Muchos cubanos se fueron al exilio en los años sesenta.
-      tokens: [{surface: Muchos, lexeme: mucho, feats: {Gender: Masc, Number: Plur}}, {surface: cubanos, lexeme: cubano, feats: {Gender: Masc, Number: Plur}}, {surface: se, lexeme: se}, {surface: fueron, lexeme: irse, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: al, lexeme: al, n: 5, head: 6, rel: case}, {surface: exilio, lexeme: exilio, feats: {Number: Sing}, n: 6}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 8, head: 9, rel: det}, {surface: años, lexeme: año, feats: {Number: Plur}, n: 9}, {surface: sesenta, lexeme: sesenta}]
+      tokens: [{surface: Muchos, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: cubanos, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: se, lexeme: se}, {surface: fueron, lexemes: [{lexeme: irse, base: true}, {lexeme: pret}, {lexeme: 3pl}]}, {surface: al, lexeme: al, n: 5, head: 6, rel: case}, {surface: exilio, lexemes: [{lexeme: exilio, base: true, n: 6}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: los, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: años, lexemes: [{lexeme: año, base: true, n: 9}, {lexeme: pl}]}, {surface: sesenta, lexeme: sesenta}]
       reverse: Muchos cubanos se fueron al exilio en los (años sesenta|sesenta)
   translations:
     en: Many Cubans went into exile in the (sixties|1960s|'60s).
@@ -76,7 +76,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Doña Ofelia había llegado a Miami antes que abuela.
-      tokens: [{surface: Doña, lexeme: don, feats: {Gender: Fem, Number: Sing}}, {surface: Ofelia, lexeme: ofelia}, {surface: había, lexeme: haber, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: llegado, lexeme: llegar, feats: {Tense: Past, VerbForm: Part}}, {surface: a, lexeme: a, n: 5, head: 6, rel: case}, {surface: Miami, lexeme: miami, n: 6}, {surface: antes, lexeme: antes}, {surface: que, lexeme: que}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}}]
+      tokens: [{surface: Doña, lexemes: [{lexeme: don, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}, {surface: había, lexemes: [{lexeme: haber, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: llegado, lexemes: [{lexeme: llegar, base: true}, {lexeme: part}]}, {surface: a, lexeme: a, n: 5, head: 6, rel: case}, {surface: Miami, lexeme: miami, n: 6}, {surface: antes, lexeme: antes}, {surface: que, lexeme: que}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         Doña Ofelia había llegado a Miami antes que (abuela|la abuela|mi abuela)
         Doña Ofelia había llegado a Miami antes de la abuela
@@ -87,7 +87,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El puerto del Mariel está cerca de La Habana.
-      tokens: [{surface: El, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: puerto, lexeme: puerto, feats: {Number: Sing}, n: 2}, {surface: del, lexeme: del, n: 3, head: 4, rel: case}, {surface: Mariel, lexeme: mariel, n: 4}, {surface: está, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: cerca, lexeme: cerca}, {surface: de, lexeme: de, n: 7, head: 9, rel: case}, {surface: La, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 8, head: 9, rel: det}, {surface: Habana, lexeme: habana, n: 9}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: puerto, lexemes: [{lexeme: puerto, base: true, n: 2}, {lexeme: sg}]}, {surface: del, lexeme: del, n: 3, head: 4, rel: case}, {surface: Mariel, lexeme: mariel, n: 4}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cerca, lexeme: cerca}, {surface: de, lexeme: de, n: 7, head: 9, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 9}]
       reverse: El puerto (del|de) Mariel está cerca de La Habana
   translations:
     en: |-
@@ -98,7 +98,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Un primo de abuelo vino a buscarlos en una lancha.
-      tokens: [{surface: Un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: primo, lexeme: primo, feats: {Gender: Masc, Number: Sing}, n: 2}, {surface: de, lexeme: de, n: 3, head: 4, rel: case}, {surface: abuelo, lexeme: abuelo, feats: {Number: Sing}, n: 4}, {surface: vino, lexeme: venir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: a, lexeme: a}, {surface: buscarlos, lexemes: [{lexeme: buscar, surface: buscar, base: true, feats: {VerbForm: Inf}}, {lexeme: lo, surface: los, feats: {Number: Plur}}]}, {surface: en, lexeme: en, n: 9, head: 11, rel: case}, {surface: una, lexeme: un, feats: {Gender: Fem, Number: Sing}, n: 10, head: 11, rel: det}, {surface: lancha, lexeme: lancha, feats: {Number: Sing}, n: 11}]
+      tokens: [{surface: Un, lexemes: [{lexeme: un, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true, n: 2}, {lexeme: masc}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 3, head: 4, rel: case}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 4}, {lexeme: sg}]}, {surface: vino, lexemes: [{lexeme: venir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: a, lexeme: a}, {surface: buscarlos, lexemes: [{lexeme: buscar, surface: buscar, base: true}, {lexeme: inf}, {lexeme: lo, surface: los, feats: {Number: Plur}}]}, {surface: en, lexeme: en, n: 9, head: 11, rel: case}, {surface: una, lexemes: [{lexeme: un, base: true, n: 10, head: 11, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: lancha, lexemes: [{lexeme: lancha, base: true, n: 11}, {lexeme: sg}]}]
       reverse: |-
         Un primo (de abuelo|del abuelo|de mi abuelo) vino a (buscarlos|recogerlos) en (una lancha|un barco|un bote)
         Un primo de abuelo los vino a buscar en una lancha
@@ -111,7 +111,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: La lancha salió del Mariel de noche con treinta cubanos.
-      tokens: [{surface: La, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 1, head: 2, rel: det}, {surface: lancha, lexeme: lancha, feats: {Number: Sing}, n: 2}, {surface: salió, lexeme: salir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: del, lexeme: del, n: 4, head: 5, rel: case}, {surface: Mariel, lexeme: mariel, n: 5}, {surface: de, lexeme: de, n: 6, head: 7, rel: case}, {surface: noche, lexeme: noche, feats: {Number: Sing}, n: 7}, {surface: con, lexeme: con, n: 8, head: 9, rel: case}, {surface: treinta, lexeme: treinta, n: 9}, {surface: cubanos, lexeme: cubano, feats: {Gender: Masc, Number: Plur}}]
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: lancha, lexemes: [{lexeme: lancha, base: true, n: 2}, {lexeme: sg}]}, {surface: salió, lexemes: [{lexeme: salir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: del, lexeme: del, n: 4, head: 5, rel: case}, {surface: Mariel, lexeme: mariel, n: 5}, {surface: de, lexeme: de, n: 6, head: 7, rel: case}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 7}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 8, head: 9, rel: case}, {surface: treinta, lexeme: treinta, n: 9}, {surface: cubanos, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc}, {lexeme: pl}]}]
       reverse: |-
         La lancha salió (del|de) Mariel de noche con treinta cubanos
         La lancha salió de noche (del|de) Mariel con treinta cubanos
@@ -122,7 +122,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela nunca había visto el mar de noche.
-      tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: nunca, lexeme: nunca}, {surface: había, lexeme: haber, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: visto, lexeme: ver, feats: {Tense: Past, VerbForm: Part}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 5, head: 6, rel: det}, {surface: mar, lexeme: mar, feats: {Number: Sing}, n: 6}, {surface: de, lexeme: de, n: 7, head: 8, rel: case}, {surface: noche, lexeme: noche, feats: {Number: Sing}, n: 8}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: nunca, lexeme: nunca}, {surface: había, lexemes: [{lexeme: haber, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: visto, lexemes: [{lexeme: ver, base: true}, {lexeme: part}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: mar, lexemes: [{lexeme: mar, base: true, n: 6}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 7, head: 8, rel: case}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 8}, {lexeme: sg}]}]
       reverse: |-
         (Abuela|La abuela|Mi abuela) nunca había visto el mar de noche
         Abuela no había visto nunca el mar de noche
@@ -135,7 +135,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Después de un día en el mar, llegaron a Cayo Hueso.
-      tokens: [{surface: Después, lexeme: después}, {surface: de, lexeme: de, n: 2, head: 4, rel: case}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: día, lexeme: día, feats: {Number: Sing}, n: 4}, {surface: en, lexeme: en, n: 5, head: 7, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 6, head: 7, rel: det}, {surface: mar, lexeme: mar, feats: {Number: Sing}, n: 7}, {surface: llegaron, lexeme: llegar, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: a, lexeme: a, n: 9, head: 10, rel: case}, {surface: Cayo, lexeme: cayo-hueso, n: 10}, {surface: Hueso, lexeme: cayo-hueso}]
+      tokens: [{surface: Después, lexeme: después}, {surface: de, lexeme: de, n: 2, head: 4, rel: case}, {surface: un, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: día, lexemes: [{lexeme: día, base: true, n: 4}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 5, head: 7, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: mar, lexemes: [{lexeme: mar, base: true, n: 7}, {lexeme: sg}]}, {surface: llegaron, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret}, {lexeme: 3pl}]}, {surface: a, lexeme: a, n: 9, head: 10, rel: case}, {surface: Cayo, lexeme: cayo-hueso, n: 10}, {surface: Hueso, lexeme: cayo-hueso}]
       reverse: |-
         Después de un día en el mar llegaron a Cayo Hueso
         Llegaron a Cayo Hueso después de un día en el mar
@@ -149,7 +149,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: En el ochenta llegaron más de cien mil cubanos.
-      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}}, {surface: ochenta, lexeme: ochenta, n: 3}, {surface: llegaron, lexeme: llegar, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: más, lexeme: más}, {surface: de, lexeme: de, n: 6, head: 7, rel: case}, {surface: cien, lexeme: cien, n: 7}, {surface: mil, lexeme: mil}, {surface: cubanos, lexeme: cubano, feats: {Gender: Masc, Number: Plur}}]
+      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ochenta, lexeme: ochenta, n: 3}, {surface: llegaron, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret}, {lexeme: 3pl}]}, {surface: más, lexeme: más}, {surface: de, lexeme: de, n: 6, head: 7, rel: case}, {surface: cien, lexeme: cien, n: 7}, {surface: mil, lexeme: mil}, {surface: cubanos, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc}, {lexeme: pl}]}]
       reverse: |-
         En (el ochenta|mil novecientos ochenta|1980) llegaron más de cien mil cubanos
         Más de cien mil cubanos llegaron en (el ochenta|mil novecientos ochenta|1980)
@@ -162,7 +162,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Tía Marisol se quedó en Cuba con su abuela.
-      tokens: [{surface: Tía, lexeme: tío, feats: {Gender: Fem, Number: Sing}}, {surface: Marisol, lexeme: marisol}, {surface: se, lexeme: se}, {surface: quedó, lexeme: quedarse, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: en, lexeme: en, n: 5, head: 6, rel: case}, {surface: Cuba, lexeme: cuba, n: 6}, {surface: con, lexeme: con, n: 7, head: 9, rel: case}, {surface: su, lexeme: su, feats: {Gender: Fem, Number: Sing}, n: 8, head: 9, rel: det}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}, n: 9}]
+      tokens: [{surface: Tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}, {surface: se, lexeme: se}, {surface: quedó, lexemes: [{lexeme: quedarse, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 5, head: 6, rel: case}, {surface: Cuba, lexeme: cuba, n: 6}, {surface: con, lexeme: con, n: 7, head: 9, rel: case}, {surface: su, lexemes: [{lexeme: su, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 9}, {lexeme: sg}]}]
       reverse: (Tía Marisol|Mi tía Marisol|Marisol) se quedó en Cuba con su abuela
   translations:
     en: (Aunt Marisol|My aunt Marisol|Marisol) stayed in Cuba with her (grandmother|grandma).
@@ -171,7 +171,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Cuando los llamaron, Marisol estaba con su abuela en el campo.
-      tokens: [{surface: Cuando, lexeme: cuando}, {surface: los, lexeme: lo, feats: {Number: Plur}}, {surface: llamaron, lexeme: llamar, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: Marisol, lexeme: marisol}, {surface: estaba, lexeme: estar, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: con, lexeme: con, n: 6, head: 8, rel: case}, {surface: su, lexeme: su, feats: {Gender: Fem, Number: Sing}, n: 7, head: 8, rel: det}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}, n: 8}, {surface: en, lexeme: en, n: 9, head: 11, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 10, head: 11, rel: det}, {surface: campo, lexeme: campo, feats: {Number: Sing}, n: 11}]
+      tokens: [{surface: Cuando, lexeme: cuando}, {surface: los, lexemes: [{lexeme: lo, base: true}, {lexeme: pl}]}, {surface: llamaron, lexemes: [{lexeme: llamar, base: true}, {lexeme: pret}, {lexeme: 3pl}]}, {surface: Marisol, lexeme: marisol}, {surface: estaba, lexemes: [{lexeme: estar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: con, lexeme: con, n: 6, head: 8, rel: case}, {surface: su, lexemes: [{lexeme: su, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 8}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 9, head: 11, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 10, head: 11, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: campo, lexemes: [{lexeme: campo, base: true, n: 11}, {lexeme: sg}]}]
       reverse: |-
         Cuando los llamaron Marisol estaba con su abuela en el campo
         Marisol estaba con su abuela en el campo cuando los llamaron
@@ -184,7 +184,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela tuvo que dejar a su hija en Cuba.
-      tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: tuvo, lexeme: tener-que, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: que, lexeme: tener-que}, {surface: dejar, lexeme: dejar, feats: {VerbForm: Inf}}, {surface: a, lexeme: a, n: 5, head: 7, rel: case}, {surface: su, lexeme: su, feats: {Gender: Fem, Number: Sing}, n: 6, head: 7, rel: det}, {surface: hija, lexeme: hijo, feats: {Gender: Fem, Number: Sing}, n: 7}, {surface: en, lexeme: en, n: 8, head: 9, rel: case}, {surface: Cuba, lexeme: cuba, n: 9}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: tuvo, lexemes: [{lexeme: tener-que, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: que, lexeme: tener-que}, {surface: dejar, lexemes: [{lexeme: dejar, base: true}, {lexeme: inf}]}, {surface: a, lexeme: a, n: 5, head: 7, rel: case}, {surface: su, lexemes: [{lexeme: su, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: hija, lexemes: [{lexeme: hijo, base: true, n: 7}, {lexeme: fem}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 8, head: 9, rel: case}, {surface: Cuba, lexeme: cuba, n: 9}]
       reverse: (Abuela|La abuela|Mi abuela) tuvo que dejar a su hija en Cuba
   translations:
     en: (Grandma|Grandmother|Abuela|My grandma|My grandmother) had to leave her daughter [behind] in Cuba.
@@ -193,7 +193,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela pensaba que Marisol iba a salir después, pero no pudo.
-      tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: pensaba, lexeme: pensar, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: que, lexeme: que}, {surface: Marisol, lexeme: marisol}, {surface: iba, lexeme: ir, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: a, lexeme: a}, {surface: salir, lexeme: salir, feats: {VerbForm: Inf}}, {surface: después, lexeme: después}, {surface: pero, lexeme: pero}, {surface: 'no', lexeme: 'no'}, {surface: pudo, lexeme: poder, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: pensaba, lexemes: [{lexeme: pensar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: que, lexeme: que}, {surface: Marisol, lexeme: marisol}, {surface: iba, lexemes: [{lexeme: ir, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: a, lexeme: a}, {surface: salir, lexemes: [{lexeme: salir, base: true}, {lexeme: inf}]}, {surface: después, lexeme: después}, {surface: pero, lexeme: pero}, {surface: 'no', lexeme: 'no'}, {surface: pudo, lexemes: [{lexeme: poder, base: true}, {lexeme: pret}, {lexeme: 3sg}]}]
       reverse: (Abuela|La abuela|Mi abuela) (pensaba|creía) que Marisol iba a salir después pero no pudo
   translations:
     en: (Grandma|Grandmother|Abuela|My grandma|My grandmother) (thought|believed) [that] Marisol (was going to|would) (leave|get out|come) later, but she (couldn't|could not|wasn't able to).
@@ -202,7 +202,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Cuando abuela volvió a Cuba, Marisol ya se había casado.
-      tokens: [{surface: Cuando, lexeme: cuando}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: volvió, lexeme: volver, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: a, lexeme: a, n: 4, head: 5, rel: case}, {surface: Cuba, lexeme: cuba, n: 5}, {surface: Marisol, lexeme: marisol}, {surface: ya, lexeme: ya}, {surface: se, lexeme: se}, {surface: había, lexeme: haber, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: casado, lexeme: casarse, feats: {Tense: Past, VerbForm: Part}}]
+      tokens: [{surface: Cuando, lexeme: cuando}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: volvió, lexemes: [{lexeme: volver, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: a, lexeme: a, n: 4, head: 5, rel: case}, {surface: Cuba, lexeme: cuba, n: 5}, {surface: Marisol, lexeme: marisol}, {surface: ya, lexeme: ya}, {surface: se, lexeme: se}, {surface: había, lexemes: [{lexeme: haber, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: casado, lexemes: [{lexeme: casarse, base: true}, {lexeme: part}]}]
       reverse: |-
         Cuando (abuela|la abuela|mi abuela) volvió a Cuba Marisol ya se había casado
         Marisol ya se había casado cuando (abuela|la abuela|mi abuela) volvió a Cuba
@@ -215,7 +215,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Papi y su familia vivían en Cienfuegos, cerca del mar.
-      tokens: [{surface: Papi, lexeme: papi, feats: {Number: Sing}}, {surface: y, lexeme: y}, {surface: su, lexeme: su, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: familia, lexeme: familia, feats: {Number: Sing}, n: 4}, {surface: vivían, lexeme: vivir, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Imp, VerbForm: Fin}}, {surface: en, lexeme: en, n: 6, head: 7, rel: case}, {surface: Cienfuegos, lexeme: cienfuegos, n: 7}, {surface: cerca, lexeme: cerca}, {surface: del, lexeme: del, n: 9, head: 10, rel: case}, {surface: mar, lexeme: mar, feats: {Number: Sing}, n: 10}]
+      tokens: [{surface: Papi, lexemes: [{lexeme: papi, base: true}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: su, lexemes: [{lexeme: su, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true, n: 4}, {lexeme: sg}]}, {surface: vivían, lexemes: [{lexeme: vivir, base: true}, {lexeme: impf}, {lexeme: 3pl}]}, {surface: en, lexeme: en, n: 6, head: 7, rel: case}, {surface: Cienfuegos, lexeme: cienfuegos, n: 7}, {surface: cerca, lexeme: cerca}, {surface: del, lexeme: del, n: 9, head: 10, rel: case}, {surface: mar, lexemes: [{lexeme: mar, base: true, n: 10}, {lexeme: sg}]}]
       reverse: (Papi|Papá|Mi papá|Mi papi) y su familia vivían en Cienfuegos cerca del mar
   translations:
     en: (Dad|Daddy|My dad) and his family (lived|used to live) in Cienfuegos, (near|close to|by) the sea.
@@ -224,7 +224,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: En el noventa y cuatro, Papi y su padre salieron en una balsa.
-      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}}, {surface: noventa, lexeme: noventa, n: 3}, {surface: y, lexeme: y}, {surface: cuatro, lexeme: cuatro}, {surface: Papi, lexeme: papi, feats: {Number: Sing}}, {surface: y, lexeme: y}, {surface: su, lexeme: su, feats: {Gender: Masc, Number: Sing}, n: 8, head: 9, rel: det}, {surface: padre, lexeme: padre, feats: {Number: Sing}, n: 9}, {surface: salieron, lexeme: salir, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: en, lexeme: en, n: 11, head: 13, rel: case}, {surface: una, lexeme: un, feats: {Gender: Fem, Number: Sing}, n: 12, head: 13, rel: det}, {surface: balsa, lexeme: balsa, feats: {Number: Sing}, n: 13}]
+      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: noventa, lexeme: noventa, n: 3}, {surface: y, lexeme: y}, {surface: cuatro, lexeme: cuatro}, {surface: Papi, lexemes: [{lexeme: papi, base: true}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: su, lexemes: [{lexeme: su, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: padre, lexemes: [{lexeme: padre, base: true, n: 9}, {lexeme: sg}]}, {surface: salieron, lexemes: [{lexeme: salir, base: true}, {lexeme: pret}, {lexeme: 3pl}]}, {surface: en, lexeme: en, n: 11, head: 13, rel: case}, {surface: una, lexemes: [{lexeme: un, base: true, n: 12, head: 13, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: balsa, lexemes: [{lexeme: balsa, base: true, n: 13}, {lexeme: sg}]}]
       reverse: |-
         En (el noventa y cuatro|mil novecientos noventa y cuatro|1994) (Papi|papá|mi papá|mi papi) y su (padre|papá) (salieron|se fueron) en una balsa
         (Papi|Papá|Mi papá|Mi papi) y su (padre|papá) (salieron|se fueron) en una balsa en (el noventa y cuatro|mil novecientos noventa y cuatro|1994)
@@ -237,7 +237,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Papi era muy joven y tenía mucho miedo.
-      tokens: [{surface: Papi, lexeme: papi, feats: {Number: Sing}}, {surface: era, lexeme: ser, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: muy, lexeme: muy}, {surface: joven, lexeme: joven, feats: {Gender: Masc, Number: Sing}}, {surface: y, lexeme: y}, {surface: tenía, lexeme: tener, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: mucho, lexeme: mucho, feats: {Gender: Masc, Number: Sing}}, {surface: miedo, lexeme: miedo, feats: {Number: Sing}}]
+      tokens: [{surface: Papi, lexemes: [{lexeme: papi, base: true}, {lexeme: sg}]}, {surface: era, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: muy, lexeme: muy}, {surface: joven, lexemes: [{lexeme: joven, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: tenía, lexemes: [{lexeme: tener, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: miedo, lexemes: [{lexeme: miedo, base: true}, {lexeme: sg}]}]
       reverse: (Papi|Papá|Mi papá|Mi papi) era muy joven y tenía mucho miedo
   translations:
     en: |-
@@ -248,7 +248,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ellos fueron balseros, como miles de cubanos ese verano.
-      tokens: [{surface: Ellos, lexeme: ellos, feats: {Number: Plur}}, {surface: fueron, lexeme: ser, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: balseros, lexeme: balsero, feats: {Number: Plur}}, {surface: como, lexeme: como.like}, {surface: miles, lexeme: mil, feats: {Number: Plur}}, {surface: de, lexeme: de, n: 6, head: 9, rel: case}, {surface: cubanos, lexeme: cubano, feats: {Gender: Masc, Number: Plur}}, {surface: ese, lexeme: ese, feats: {Gender: Masc, Number: Sing}, n: 8, head: 9, rel: det}, {surface: verano, lexeme: verano, feats: {Number: Sing}, n: 9}]
+      tokens: [{surface: Ellos, lexeme: ellos, feats: {Number: Plur}}, {surface: fueron, lexemes: [{lexeme: ser, base: true}, {lexeme: pret}, {lexeme: 3pl}]}, {surface: balseros, lexemes: [{lexeme: balsero, base: true}, {lexeme: pl}]}, {surface: como, lexeme: como.like}, {surface: miles, lexemes: [{lexeme: mil, base: true}, {lexeme: pl}]}, {surface: de, lexeme: de, n: 6, head: 9, rel: case}, {surface: cubanos, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: ese, lexemes: [{lexeme: ese, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: verano, lexemes: [{lexeme: verano, base: true, n: 9}, {lexeme: sg}]}]
       reverse: '[Ellos] fueron balseros como miles de cubanos ese verano'
   translations:
     en: They were (rafters|balseros), like thousands of Cubans that summer.
@@ -257,7 +257,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Los guardacostas los llevaron a Guantánamo.
-      tokens: [{surface: Los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 1, head: 2, rel: det}, {surface: guardacostas, lexeme: guardacostas, feats: {Number: Plur}, n: 2}, {surface: los, lexeme: lo, feats: {Number: Plur}}, {surface: llevaron, lexeme: llevar, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: a, lexeme: a, n: 5, head: 6, rel: case}, {surface: Guantánamo, lexeme: guantánamo, n: 6}]
+      tokens: [{surface: Los, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: guardacostas, lexemes: [{lexeme: guardacostas, base: true, n: 2}, {lexeme: pl}]}, {surface: los, lexemes: [{lexeme: lo, base: true}, {lexeme: pl}]}, {surface: llevaron, lexemes: [{lexeme: llevar, base: true}, {lexeme: pret}, {lexeme: 3pl}]}, {surface: a, lexeme: a, n: 5, head: 6, rel: case}, {surface: Guantánamo, lexeme: guantánamo, n: 6}]
       reverse: Los guardacostas los llevaron a (Guantánamo|la base de Guantánamo)
   translations:
     en: The (Coast Guard|coastguard) (took|brought) them to Guantánamo.
@@ -266,7 +266,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Cuando llegaron a Miami, habían pasado mucho tiempo en Guantánamo.
-      tokens: [{surface: Cuando, lexeme: cuando}, {surface: llegaron, lexeme: llegar, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: a, lexeme: a, n: 3, head: 4, rel: case}, {surface: Miami, lexeme: miami, n: 4}, {surface: habían, lexeme: haber, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Imp, VerbForm: Fin}}, {surface: pasado, lexeme: pasar, feats: {Tense: Past, VerbForm: Part}}, {surface: mucho, lexeme: mucho, feats: {Gender: Masc, Number: Sing}}, {surface: tiempo, lexeme: tiempo, feats: {Number: Sing}}, {surface: en, lexeme: en, n: 9, head: 10, rel: case}, {surface: Guantánamo, lexeme: guantánamo, n: 10}]
+      tokens: [{surface: Cuando, lexeme: cuando}, {surface: llegaron, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret}, {lexeme: 3pl}]}, {surface: a, lexeme: a, n: 3, head: 4, rel: case}, {surface: Miami, lexeme: miami, n: 4}, {surface: habían, lexemes: [{lexeme: haber, base: true}, {lexeme: impf}, {lexeme: 3pl}]}, {surface: pasado, lexemes: [{lexeme: pasar, base: true}, {lexeme: part}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: tiempo, lexemes: [{lexeme: tiempo, base: true}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 9, head: 10, rel: case}, {surface: Guantánamo, lexeme: guantánamo, n: 10}]
       reverse: |-
         Cuando llegaron a Miami [ya] habían pasado mucho tiempo en Guantánamo
         [Ya] habían pasado mucho tiempo en Guantánamo cuando llegaron a Miami
@@ -281,7 +281,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: 'Muchos balseros nunca llegaron: el mar se los llevó.'
-      tokens: [{surface: Muchos, lexeme: mucho, feats: {Gender: Masc, Number: Plur}}, {surface: balseros, lexeme: balsero, feats: {Number: Plur}}, {surface: nunca, lexeme: nunca}, {surface: llegaron, lexeme: llegar, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 5, head: 6, rel: det}, {surface: mar, lexeme: mar, feats: {Number: Sing}, n: 6}, {surface: se, lexeme: se}, {surface: los, lexeme: lo, feats: {Number: Plur}}, {surface: llevó, lexeme: llevarse, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}]
+      tokens: [{surface: Muchos, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: balseros, lexemes: [{lexeme: balsero, base: true}, {lexeme: pl}]}, {surface: nunca, lexeme: nunca}, {surface: llegaron, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret}, {lexeme: 3pl}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: mar, lexemes: [{lexeme: mar, base: true, n: 6}, {lexeme: sg}]}, {surface: se, lexeme: se}, {surface: los, lexemes: [{lexeme: lo, base: true}, {lexeme: pl}]}, {surface: llevó, lexemes: [{lexeme: llevarse, base: true}, {lexeme: pret}, {lexeme: 3sg}]}]
       reverse: |-
         Muchos balseros nunca llegaron [porque] el mar se los llevó
         Muchos balseros no llegaron nunca: el mar se los llevó
@@ -292,7 +292,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Primero vivieron en la Pequeña Habana, cerca de la Calle Ocho.
-      tokens: [{surface: Primero, lexeme: primero, feats: {Gender: Masc, Number: Sing}}, {surface: vivieron, lexeme: vivir, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: en, lexeme: en, n: 3, head: 5, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: Pequeña, lexeme: pequeña-habana, n: 5}, {surface: Habana, lexeme: pequeña-habana}, {surface: cerca, lexeme: cerca}, {surface: de, lexeme: de, n: 8, head: 10, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 9, head: 10, rel: det}, {surface: Calle, lexeme: calle-ocho, n: 10}, {surface: Ocho, lexeme: calle-ocho}]
+      tokens: [{surface: Primero, lexemes: [{lexeme: primero, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: vivieron, lexemes: [{lexeme: vivir, base: true}, {lexeme: pret}, {lexeme: 3pl}]}, {surface: en, lexeme: en, n: 3, head: 5, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Pequeña, lexeme: pequeña-habana, n: 5}, {surface: Habana, lexeme: pequeña-habana}, {surface: cerca, lexeme: cerca}, {surface: de, lexeme: de, n: 8, head: 10, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 9, head: 10, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Calle, lexeme: calle-ocho, n: 10}, {surface: Ocho, lexeme: calle-ocho}]
       reverse: |-
         (Primero|Al principio) vivieron en la Pequeña Habana cerca de [la] Calle Ocho
         Primero ellos vivieron en la Pequeña Habana, cerca de la Calle Ocho
@@ -303,7 +303,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela trabajaba en una factoría y estudiaba inglés por la noche.
-      tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: trabajaba, lexeme: trabajar, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: en, lexeme: en, n: 3, head: 5, rel: case}, {surface: una, lexeme: un, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: factoría, lexeme: factoría, feats: {Number: Sing}, n: 5}, {surface: y, lexeme: y}, {surface: estudiaba, lexeme: estudiar, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: inglés, lexeme: inglés, feats: {Number: Sing}}, {surface: por, lexeme: por, n: 9, head: 11, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 10, head: 11, rel: det}, {surface: noche, lexeme: noche, feats: {Number: Sing}, n: 11}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: trabajaba, lexemes: [{lexeme: trabajar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en, n: 3, head: 5, rel: case}, {surface: una, lexemes: [{lexeme: un, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: factoría, lexemes: [{lexeme: factoría, base: true, n: 5}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: estudiaba, lexemes: [{lexeme: estudiar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: inglés, lexemes: [{lexeme: inglés, base: true}, {lexeme: sg}]}, {surface: por, lexeme: por, n: 9, head: 11, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 10, head: 11, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 11}, {lexeme: sg}]}]
       reverse: (Abuela|La abuela|Mi abuela) trabajaba en una (factoría|fábrica) y estudiaba inglés (por la noche|en la noche|de noche)
   translations:
     en: (Grandma|Grandmother|Abuela|My grandma|My grandmother) (worked|used to work) in a factory and (studied|used to study) English (at night|in the evening).
@@ -312,7 +312,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Cuando Mami nació, todavía no tenían los papeles.
-      tokens: [{surface: Cuando, lexeme: cuando}, {surface: Mami, lexeme: mami, feats: {Number: Sing}}, {surface: nació, lexeme: nacer, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: todavía, lexeme: todavía}, {surface: 'no', lexeme: 'no'}, {surface: tenían, lexeme: tener, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Imp, VerbForm: Fin}}, {surface: los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 7, head: 8, rel: det}, {surface: papeles, lexeme: papel, feats: {Number: Plur}, n: 8}]
+      tokens: [{surface: Cuando, lexeme: cuando}, {surface: Mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}, {surface: nació, lexemes: [{lexeme: nacer, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: todavía, lexeme: todavía}, {surface: 'no', lexeme: 'no'}, {surface: tenían, lexemes: [{lexeme: tener, base: true}, {lexeme: impf}, {lexeme: 3pl}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: papeles, lexemes: [{lexeme: papel, base: true, n: 8}, {lexeme: pl}]}]
       reverse: |-
         Cuando (Mami|mamá|mi mamá|mi mami) nació [ellos] todavía no tenían [los] papeles
         [Ellos] todavía no tenían [los] papeles cuando (Mami|mamá|mi mamá|mi mami) nació
@@ -325,7 +325,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuelo siempre dice que vino por la libertad.
-      tokens: [{surface: Abuelo, lexeme: abuelo, feats: {Number: Sing}}, {surface: siempre, lexeme: siempre}, {surface: dice, lexeme: decir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: que, lexeme: que}, {surface: vino, lexeme: venir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: por, lexeme: por, n: 6, head: 8, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 7, head: 8, rel: det}, {surface: libertad, lexeme: libertad, feats: {Number: Sing}, n: 8}]
+      tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: siempre, lexeme: siempre}, {surface: dice, lexemes: [{lexeme: decir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: que, lexeme: que}, {surface: vino, lexemes: [{lexeme: venir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: por, lexeme: por, n: 6, head: 8, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: libertad, lexemes: [{lexeme: libertad, base: true, n: 8}, {lexeme: sg}]}]
       reverse: (Abuelo|El abuelo|Mi abuelo) siempre dice que vino por la libertad
   translations:
     en: (Grandpa|Grandfather|Abuelo|My grandpa|My grandfather) always says [that] he came (for freedom|for the sake of freedom|for liberty).
@@ -334,7 +334,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Para abuela, la libertad vale más que todo.
-      tokens: [{surface: Para, lexeme: para, n: 1, head: 2, rel: case}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}, n: 2}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: libertad, lexeme: libertad, feats: {Number: Sing}, n: 4}, {surface: vale, lexeme: valer, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: más, lexeme: más}, {surface: que, lexeme: que.than}, {surface: todo, lexeme: todo, feats: {Gender: Masc, Number: Sing}}]
+      tokens: [{surface: Para, lexeme: para, n: 1, head: 2, rel: case}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 2}, {lexeme: sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: libertad, lexemes: [{lexeme: libertad, base: true, n: 4}, {lexeme: sg}]}, {surface: vale, lexemes: [{lexeme: valer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: más, lexeme: más}, {surface: que, lexeme: que.than}, {surface: todo, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         Para (abuela|la abuela|mi abuela) la libertad vale más que (todo|nada)
         La libertad vale más que (todo|nada) para (abuela|la abuela|mi abuela)
@@ -347,7 +347,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: 'En el ochenta, la familia se separó: unos se fueron y otros se quedaron.'
-      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}}, {surface: ochenta, lexeme: ochenta, n: 3}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: familia, lexeme: familia, feats: {Number: Sing}, n: 5}, {surface: se, lexeme: se}, {surface: separó, lexeme: separarse, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: unos, lexeme: un, feats: {Gender: Masc, Number: Plur}}, {surface: se, lexeme: se}, {surface: fueron, lexeme: irse, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: y, lexeme: y}, {surface: otros, lexeme: otro, feats: {Gender: Masc, Number: Plur}}, {surface: se, lexeme: se}, {surface: quedaron, lexeme: quedarse, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}}]
+      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ochenta, lexeme: ochenta, n: 3}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true, n: 5}, {lexeme: sg}]}, {surface: se, lexeme: se}, {surface: separó, lexemes: [{lexeme: separarse, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: unos, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: se, lexeme: se}, {surface: fueron, lexemes: [{lexeme: irse, base: true}, {lexeme: pret}, {lexeme: 3pl}]}, {surface: y, lexeme: y}, {surface: otros, lexemes: [{lexeme: otro, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: se, lexeme: se}, {surface: quedaron, lexemes: [{lexeme: quedarse, base: true}, {lexeme: pret}, {lexeme: 3pl}]}]
       reverse: |-
         En (el ochenta|mil novecientos ochenta|1980) la familia se separó unos se fueron y otros se quedaron
         La familia se separó en (el ochenta|mil novecientos ochenta|1980) unos se fueron y otros se quedaron
@@ -360,7 +360,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela y Marisol se reunieron en La Habana después de quince años.
-      tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: y, lexeme: y}, {surface: Marisol, lexeme: marisol}, {surface: se, lexeme: se}, {surface: reunieron, lexeme: reunirse, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: La, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 7, head: 8, rel: det}, {surface: Habana, lexeme: habana, n: 8}, {surface: después, lexeme: después}, {surface: de, lexeme: de, n: 10, head: 11, rel: case}, {surface: quince, lexeme: quince, n: 11}, {surface: años, lexeme: año, feats: {Number: Plur}}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: Marisol, lexeme: marisol}, {surface: se, lexeme: se}, {surface: reunieron, lexemes: [{lexeme: reunirse, base: true}, {lexeme: pret}, {lexeme: 3pl}]}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 8}, {surface: después, lexeme: después}, {surface: de, lexeme: de, n: 10, head: 11, rel: case}, {surface: quince, lexeme: quince, n: 11}, {surface: años, lexemes: [{lexeme: año, base: true}, {lexeme: pl}]}]
       reverse: |-
         (Abuela|La abuela|Mi abuela) y Marisol (se reunieron|se volvieron a ver|se vieron otra vez) en La Habana después de quince años
         Después de quince años (abuela|la abuela|mi abuela) y Marisol (se reunieron|se volvieron a ver|se vieron otra vez) en La Habana
@@ -373,7 +373,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Antes de ese viaje, Marisol nunca había conocido a su hermana.
-      tokens: [{surface: Antes, lexeme: antes}, {surface: de, lexeme: de, n: 2, head: 4, rel: case}, {surface: ese, lexeme: ese, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: viaje, lexeme: viaje, feats: {Number: Sing}, n: 4}, {surface: Marisol, lexeme: marisol}, {surface: nunca, lexeme: nunca}, {surface: había, lexeme: haber, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: conocido, lexeme: conocer, feats: {Tense: Past, VerbForm: Part}}, {surface: a, lexeme: a, n: 9, head: 11, rel: case}, {surface: su, lexeme: su, feats: {Gender: Fem, Number: Sing}, n: 10, head: 11, rel: det}, {surface: hermana, lexeme: hermano, feats: {Gender: Fem, Number: Sing}, n: 11}]
+      tokens: [{surface: Antes, lexeme: antes}, {surface: de, lexeme: de, n: 2, head: 4, rel: case}, {surface: ese, lexemes: [{lexeme: ese, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: viaje, lexemes: [{lexeme: viaje, base: true, n: 4}, {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}, {surface: nunca, lexeme: nunca}, {surface: había, lexemes: [{lexeme: haber, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: conocido, lexemes: [{lexeme: conocer, base: true}, {lexeme: part}]}, {surface: a, lexeme: a, n: 9, head: 11, rel: case}, {surface: su, lexemes: [{lexeme: su, base: true, n: 10, head: 11, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: hermana, lexemes: [{lexeme: hermano, base: true, n: 11}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: |-
         Antes de ese viaje Marisol nunca había conocido a su hermana
         Marisol nunca había conocido a su hermana antes de ese viaje
@@ -387,7 +387,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Los domingos, la familia se reúne en casa de abuela y llama a Marisol.
-      tokens: [{surface: Los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 1, head: 2, rel: det}, {surface: domingos, lexeme: domingo, feats: {Number: Plur}, n: 2}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: familia, lexeme: familia, feats: {Number: Sing}, n: 4}, {surface: se, lexeme: se}, {surface: reúne, lexeme: reunirse, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: en, lexeme: en, n: 7, head: 8, rel: case}, {surface: casa, lexeme: casa, feats: {Number: Sing}, n: 8}, {surface: de, lexeme: de, n: 9, head: 10, rel: case}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}, n: 10}, {surface: y, lexeme: y}, {surface: llama, lexeme: llamar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 13, head: 14, rel: case}, {surface: Marisol, lexeme: marisol, n: 14}]
+      tokens: [{surface: Los, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: domingos, lexemes: [{lexeme: domingo, base: true, n: 2}, {lexeme: pl}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true, n: 4}, {lexeme: sg}]}, {surface: se, lexeme: se}, {surface: reúne, lexemes: [{lexeme: reunirse, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 7, head: 8, rel: case}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 8}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 9, head: 10, rel: case}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 10}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: llama, lexemes: [{lexeme: llamar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a, n: 13, head: 14, rel: case}, {surface: Marisol, lexeme: marisol, n: 14}]
       reverse: |-
         Los domingos la familia se reúne en casa de (abuela|la abuela|mi abuela) y llama a Marisol
         La familia se reúne en casa de (abuela|la abuela|mi abuela) los domingos y llama a Marisol
@@ -400,7 +400,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela todavía extraña a Marisol todos los días.
-      tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: todavía, lexeme: todavía}, {surface: extraña, lexeme: extrañar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 4, head: 5, rel: case}, {surface: Marisol, lexeme: marisol, n: 5}, {surface: todos, lexeme: todo, feats: {Gender: Masc, Number: Plur}, n: 6, head: 8, rel: det}, {surface: los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 7, head: 8, rel: det}, {surface: días, lexeme: día, feats: {Number: Plur}, n: 8}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: todavía, lexeme: todavía}, {surface: extraña, lexemes: [{lexeme: extrañar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a, n: 4, head: 5, rel: case}, {surface: Marisol, lexeme: marisol, n: 5}, {surface: todos, lexemes: [{lexeme: todo, base: true, n: 6, head: 8, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: días, lexemes: [{lexeme: día, base: true, n: 8}, {lexeme: pl}]}]
       reverse: (Abuela|La abuela|Mi abuela) todavía (extraña|echa de menos) a Marisol todos los días
   translations:
     en: (Grandma|Grandmother|Abuela|My grandma|My grandmother) still misses Marisol every day.
@@ -409,7 +409,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Antes, Daniel no sabía cómo su familia había llegado a Miami.
-      tokens: [{surface: Antes, lexeme: antes}, {surface: Daniel, lexeme: daniel}, {surface: 'no', lexeme: 'no'}, {surface: sabía, lexeme: saber, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: cómo, lexeme: cómo}, {surface: su, lexeme: su, feats: {Gender: Fem, Number: Sing}, n: 6, head: 7, rel: det}, {surface: familia, lexeme: familia, feats: {Number: Sing}, n: 7}, {surface: había, lexeme: haber, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: llegado, lexeme: llegar, feats: {Tense: Past, VerbForm: Part}}, {surface: a, lexeme: a, n: 10, head: 11, rel: case}, {surface: Miami, lexeme: miami, n: 11}]
+      tokens: [{surface: Antes, lexeme: antes}, {surface: Daniel, lexeme: daniel}, {surface: 'no', lexeme: 'no'}, {surface: sabía, lexemes: [{lexeme: saber, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: cómo, lexeme: cómo}, {surface: su, lexemes: [{lexeme: su, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true, n: 7}, {lexeme: sg}]}, {surface: había, lexemes: [{lexeme: haber, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: llegado, lexemes: [{lexeme: llegar, base: true}, {lexeme: part}]}, {surface: a, lexeme: a, n: 10, head: 11, rel: case}, {surface: Miami, lexeme: miami, n: 11}]
       reverse: |-
         Antes Daniel no sabía cómo su familia había llegado a Miami
         Antes, Daniel no sabía cómo había llegado su familia a Miami
@@ -444,7 +444,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Una noche, Daniel quiere saber la historia de abuela.
-          tokens: [{surface: Una, lexeme: un, feats: {Gender: Fem, Number: Sing}, n: 1, head: 2, rel: det}, {surface: noche, lexeme: noche, feats: {Number: Sing}, n: 2}, {surface: Daniel, lexeme: daniel}, {surface: quiere, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: saber, lexeme: saber, feats: {VerbForm: Inf}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 6, head: 7, rel: det}, {surface: historia, lexeme: historia, feats: {Number: Sing}, n: 7}, {surface: de, lexeme: de, n: 8, head: 9, rel: case}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}, n: 9}]
+          tokens: [{surface: Una, lexemes: [{lexeme: un, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 2}, {lexeme: sg}]}, {surface: Daniel, lexeme: daniel}, {surface: quiere, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: saber, lexemes: [{lexeme: saber, base: true}, {lexeme: inf}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: historia, lexemes: [{lexeme: historia, base: true, n: 7}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 8, head: 9, rel: case}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 9}, {lexeme: sg}]}]
       translations:
         en: One evening, Daniel wants to know Abuela's story.
   - line:
@@ -452,7 +452,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Abuela, ¿cómo ustedes salieron de Cuba?
-          tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: cómo, lexeme: cómo}, {surface: ustedes, lexeme: ustedes, feats: {Number: Plur}}, {surface: salieron, lexeme: salir, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: Cuba, lexeme: cuba, n: 6}]
+          tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: cómo, lexeme: cómo}, {surface: ustedes, lexeme: ustedes, feats: {Number: Plur}}, {surface: salieron, lexemes: [{lexeme: salir, base: true}, {lexeme: pret}, {lexeme: 3pl}]}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: Cuba, lexeme: cuba, n: 6}]
       translations:
         en: Grandma, how did you leave Cuba?
   - line:
@@ -460,7 +460,7 @@ stories:
       forms:
         es-Latn/standard:
           text: En el ochenta, un primo de tu abuelo vino a buscarnos en una lancha.
-          tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}}, {surface: ochenta, lexeme: ochenta, n: 3}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 4, head: 5, rel: det}, {surface: primo, lexeme: primo, feats: {Gender: Masc, Number: Sing}, n: 5}, {surface: de, lexeme: de, n: 6, head: 8, rel: case}, {surface: tu, lexeme: tu, feats: {Gender: Masc, Number: Sing}, n: 7, head: 8, rel: det}, {surface: abuelo, lexeme: abuelo, feats: {Number: Sing}, n: 8}, {surface: vino, lexeme: venir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: a, lexeme: a}, {surface: buscarnos, lexemes: [{lexeme: buscar, surface: buscar, base: true, feats: {VerbForm: Inf}}, {lexeme: nos, surface: nos, feats: {Number: Plur}}]}, {surface: en, lexeme: en, n: 13, head: 15, rel: case}, {surface: una, lexeme: un, feats: {Gender: Fem, Number: Sing}, n: 14, head: 15, rel: det}, {surface: lancha, lexeme: lancha, feats: {Number: Sing}, n: 15}]
+          tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ochenta, lexeme: ochenta, n: 3}, {surface: un, lexemes: [{lexeme: un, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true, n: 5}, {lexeme: masc}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 6, head: 8, rel: case}, {surface: tu, lexemes: [{lexeme: tu, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 8}, {lexeme: sg}]}, {surface: vino, lexemes: [{lexeme: venir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: a, lexeme: a}, {surface: buscarnos, lexemes: [{lexeme: buscar, surface: buscar, base: true}, {lexeme: inf}, {lexeme: nos, surface: nos, feats: {Number: Plur}}]}, {surface: en, lexeme: en, n: 13, head: 15, rel: case}, {surface: una, lexemes: [{lexeme: un, base: true, n: 14, head: 15, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: lancha, lexemes: [{lexeme: lancha, base: true, n: 15}, {lexeme: sg}]}]
       translations:
         en: In 1980 a cousin of your grandfather's came to get us in a motorboat.
   - line:
@@ -468,7 +468,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Yo nunca había salido de Matanzas, y ahora tenía que salir de Cuba.
-          tokens: [{surface: Yo, lexeme: yo}, {surface: nunca, lexeme: nunca}, {surface: había, lexeme: haber, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: salido, lexeme: salir, feats: {Tense: Past, VerbForm: Part}}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 6}, {surface: y, lexeme: y}, {surface: ahora, lexeme: ahora}, {surface: tenía, lexeme: tener-que, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: que, lexeme: tener-que}, {surface: salir, lexeme: salir, feats: {VerbForm: Inf}}, {surface: de, lexeme: de, n: 12, head: 13, rel: case}, {surface: Cuba, lexeme: cuba, n: 13}]
+          tokens: [{surface: Yo, lexeme: yo}, {surface: nunca, lexeme: nunca}, {surface: había, lexemes: [{lexeme: haber, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: salido, lexemes: [{lexeme: salir, base: true}, {lexeme: part}]}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 6}, {surface: y, lexeme: y}, {surface: ahora, lexeme: ahora}, {surface: tenía, lexemes: [{lexeme: tener-que, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: que, lexeme: tener-que}, {surface: salir, lexemes: [{lexeme: salir, base: true}, {lexeme: inf}]}, {surface: de, lexeme: de, n: 12, head: 13, rel: case}, {surface: Cuba, lexeme: cuba, n: 13}]
       translations:
         en: I had never been out of Matanzas, and now I had to leave Cuba.
   - line:
@@ -481,7 +481,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Pasamos una semana en el puerto. Había miles de cubanos.
-          tokens: [{surface: Pasamos, lexeme: pasar, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: una, lexeme: un, feats: {Gender: Fem, Number: Sing}, n: 2, head: 3, rel: det}, {surface: semana, lexeme: semana, feats: {Number: Sing}, n: 3}, {surface: en, lexeme: en, n: 4, head: 6, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 5, head: 6, rel: det}, {surface: puerto, lexeme: puerto, feats: {Number: Sing}, n: 6}, {surface: Había, lexeme: hay, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: miles, lexeme: mil, feats: {Number: Plur}}, {surface: de, lexeme: de}, {surface: cubanos, lexeme: cubano, feats: {Gender: Masc, Number: Plur}}]
+          tokens: [{surface: Pasamos, lexemes: [{lexeme: pasar, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: semana, lexemes: [{lexeme: semana, base: true, n: 3}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 4, head: 6, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: puerto, lexemes: [{lexeme: puerto, base: true, n: 6}, {lexeme: sg}]}, {surface: Había, lexemes: [{lexeme: hay, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: miles, lexemes: [{lexeme: mil, base: true}, {lexeme: pl}]}, {surface: de, lexeme: de}, {surface: cubanos, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc}, {lexeme: pl}]}]
       translations:
         en: We spent a week at the port. There were thousands of Cubans.
   - line:
@@ -489,7 +489,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Y tía Marisol? ¿Por qué no salió con ustedes?
-          tokens: [{surface: Y, lexeme: y}, {surface: tía, lexeme: tío, feats: {Gender: Fem, Number: Sing}}, {surface: Marisol, lexeme: marisol}, {surface: Por, lexeme: por, n: 4, head: 5, rel: case}, {surface: qué, lexeme: qué, n: 5}, {surface: 'no', lexeme: 'no'}, {surface: salió, lexeme: salir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: con, lexeme: con, n: 8, head: 9, rel: case}, {surface: ustedes, lexeme: ustedes, feats: {Number: Plur}, n: 9}]
+          tokens: [{surface: Y, lexeme: y}, {surface: tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}, {surface: Por, lexeme: por, n: 4, head: 5, rel: case}, {surface: qué, lexeme: qué, n: 5}, {surface: 'no', lexeme: 'no'}, {surface: salió, lexemes: [{lexeme: salir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: con, lexeme: con, n: 8, head: 9, rel: case}, {surface: ustedes, lexeme: ustedes, feats: {Number: Plur}, n: 9}]
       translations:
         en: And Aunt Marisol? Why didn't she leave with you?
   - line:
@@ -497,7 +497,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Cuando nos llamaron, Marisol estaba con su abuela en el campo.
-          tokens: [{surface: Cuando, lexeme: cuando}, {surface: nos, lexeme: nos, feats: {Number: Plur}}, {surface: llamaron, lexeme: llamar, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: Marisol, lexeme: marisol}, {surface: estaba, lexeme: estar, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: con, lexeme: con, n: 6, head: 8, rel: case}, {surface: su, lexeme: su, feats: {Gender: Fem, Number: Sing}, n: 7, head: 8, rel: det}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}, n: 8}, {surface: en, lexeme: en, n: 9, head: 11, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 10, head: 11, rel: det}, {surface: campo, lexeme: campo, feats: {Number: Sing}, n: 11}]
+          tokens: [{surface: Cuando, lexeme: cuando}, {surface: nos, lexeme: nos, feats: {Number: Plur}}, {surface: llamaron, lexemes: [{lexeme: llamar, base: true}, {lexeme: pret}, {lexeme: 3pl}]}, {surface: Marisol, lexeme: marisol}, {surface: estaba, lexemes: [{lexeme: estar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: con, lexeme: con, n: 6, head: 8, rel: case}, {surface: su, lexemes: [{lexeme: su, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 8}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 9, head: 11, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 10, head: 11, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: campo, lexemes: [{lexeme: campo, base: true, n: 11}, {lexeme: sg}]}]
       translations:
         en: When they called us, Marisol was with her grandmother in the countryside.
   - line:
@@ -505,7 +505,7 @@ stories:
       forms:
         es-Latn/standard:
           text: La lancha salió esa noche, y Marisol se quedó en Cuba.
-          tokens: [{surface: La, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 1, head: 2, rel: det}, {surface: lancha, lexeme: lancha, feats: {Number: Sing}, n: 2}, {surface: salió, lexeme: salir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: esa, lexeme: ese, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: noche, lexeme: noche, feats: {Number: Sing}, n: 5}, {surface: y, lexeme: y}, {surface: Marisol, lexeme: marisol}, {surface: se, lexeme: se}, {surface: quedó, lexeme: quedarse, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: en, lexeme: en, n: 10, head: 11, rel: case}, {surface: Cuba, lexeme: cuba, n: 11}]
+          tokens: [{surface: La, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: lancha, lexemes: [{lexeme: lancha, base: true, n: 2}, {lexeme: sg}]}, {surface: salió, lexemes: [{lexeme: salir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: esa, lexemes: [{lexeme: ese, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 5}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: Marisol, lexeme: marisol}, {surface: se, lexeme: se}, {surface: quedó, lexemes: [{lexeme: quedarse, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 10, head: 11, rel: case}, {surface: Cuba, lexeme: cuba, n: 11}]
       translations:
         en: The boat left that night, and Marisol stayed in Cuba.
   - choose:
@@ -521,7 +521,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Pensábamos que Marisol iba a salir después, pero nunca pudo.
-          tokens: [{surface: Pensábamos, lexeme: pensar, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Imp, VerbForm: Fin}}, {surface: que, lexeme: que}, {surface: Marisol, lexeme: marisol}, {surface: iba, lexeme: ir, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: a, lexeme: a}, {surface: salir, lexeme: salir, feats: {VerbForm: Inf}}, {surface: después, lexeme: después}, {surface: pero, lexeme: pero}, {surface: nunca, lexeme: nunca}, {surface: pudo, lexeme: poder, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}]
+          tokens: [{surface: Pensábamos, lexemes: [{lexeme: pensar, base: true}, {lexeme: impf}, {lexeme: 1pl}]}, {surface: que, lexeme: que}, {surface: Marisol, lexeme: marisol}, {surface: iba, lexemes: [{lexeme: ir, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: a, lexeme: a}, {surface: salir, lexemes: [{lexeme: salir, base: true}, {lexeme: inf}]}, {surface: después, lexeme: después}, {surface: pero, lexeme: pero}, {surface: nunca, lexeme: nunca}, {surface: pudo, lexemes: [{lexeme: poder, base: true}, {lexeme: pret}, {lexeme: 3sg}]}]
       translations:
         en: We thought Marisol would leave later, but she never could.
   - line:
@@ -529,7 +529,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Después de un día en el mar, llegamos a Cayo Hueso.
-          tokens: [{surface: Después, lexeme: después}, {surface: de, lexeme: de, n: 2, head: 4, rel: case}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: día, lexeme: día, feats: {Number: Sing}, n: 4}, {surface: en, lexeme: en, n: 5, head: 7, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 6, head: 7, rel: det}, {surface: mar, lexeme: mar, feats: {Number: Sing}, n: 7}, {surface: llegamos, lexeme: llegar, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: a, lexeme: a, n: 9, head: 10, rel: case}, {surface: Cayo, lexeme: cayo-hueso, n: 10}, {surface: Hueso, lexeme: cayo-hueso}]
+          tokens: [{surface: Después, lexeme: después}, {surface: de, lexeme: de, n: 2, head: 4, rel: case}, {surface: un, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: día, lexemes: [{lexeme: día, base: true, n: 4}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 5, head: 7, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: mar, lexemes: [{lexeme: mar, base: true, n: 7}, {lexeme: sg}]}, {surface: llegamos, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: a, lexeme: a, n: 9, head: 10, rel: case}, {surface: Cayo, lexeme: cayo-hueso, n: 10}, {surface: Hueso, lexeme: cayo-hueso}]
       translations:
         en: After a day at sea, we got to Key West.
   - line:
@@ -538,7 +538,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Abuela, ¿tú tenías miedo en el mar?
-          tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: tú, lexeme: tú}, {surface: tenías, lexeme: tener, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Imp, VerbForm: Fin}}, {surface: miedo, lexeme: miedo, feats: {Number: Sing}}, {surface: en, lexeme: en, n: 5, head: 7, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 6, head: 7, rel: det}, {surface: mar, lexeme: mar, feats: {Number: Sing}, n: 7}]
+          tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: tú, lexeme: tú}, {surface: tenías, lexemes: [{lexeme: tener, base: true}, {lexeme: impf}, {lexeme: 2sg}]}, {surface: miedo, lexemes: [{lexeme: miedo, base: true}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 5, head: 7, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: mar, lexemes: [{lexeme: mar, base: true, n: 7}, {lexeme: sg}]}]
       translations:
         en: Grandma, were you afraid at sea?
   - line:
@@ -546,14 +546,14 @@ stories:
       forms:
         es-Latn/standard:
           text: Mucho miedo, mi'jo. Pero la libertad vale más que el miedo.
-          tokens: [{surface: Mucho, lexeme: mucho, feats: {Gender: Masc, Number: Sing}}, {surface: miedo, lexeme: miedo, feats: {Number: Sing}}, {surface: mi'jo, lexeme: mijo, feats: {Gender: Masc, Number: Sing}}, {surface: Pero, lexeme: pero}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 5, head: 6, rel: det}, {surface: libertad, lexeme: libertad, feats: {Number: Sing}, n: 6}, {surface: vale, lexeme: valer, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: más, lexeme: más}, {surface: que, lexeme: que.than}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 10, head: 11, rel: det}, {surface: miedo, lexeme: miedo, feats: {Number: Sing}, n: 11}]
+          tokens: [{surface: Mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: miedo, lexemes: [{lexeme: miedo, base: true}, {lexeme: sg}]}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Pero, lexeme: pero}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: libertad, lexemes: [{lexeme: libertad, base: true, n: 6}, {lexeme: sg}]}, {surface: vale, lexemes: [{lexeme: valer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: más, lexeme: más}, {surface: que, lexeme: que.than}, {surface: el, lexemes: [{lexeme: el, base: true, n: 10, head: 11, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: miedo, lexemes: [{lexeme: miedo, base: true, n: 11}, {lexeme: sg}]}]
       translations:
         en: Very afraid, sweetheart. But freedom is worth more than fear.
   - line:
       forms:
         es-Latn/standard:
           text: Papi llega a la sala con un cafecito.
-          tokens: [{surface: Papi, lexeme: papi, feats: {Number: Sing}}, {surface: llega, lexeme: llegar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 3, head: 5, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: sala, lexeme: sala, feats: {Number: Sing}, n: 5}, {surface: con, lexeme: con, n: 6, head: 8, rel: case}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 7, head: 8, rel: det}, {surface: cafecito, lexeme: cafecito, feats: {Number: Sing}, n: 8}]
+          tokens: [{surface: Papi, lexemes: [{lexeme: papi, base: true}, {lexeme: sg}]}, {surface: llega, lexemes: [{lexeme: llegar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a, n: 3, head: 5, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: sala, lexemes: [{lexeme: sala, base: true, n: 5}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 6, head: 8, rel: case}, {surface: un, lexemes: [{lexeme: un, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: cafecito, lexemes: [{lexeme: cafecito, base: true, n: 8}, {lexeme: sg}]}]
       translations:
         en: Papi comes into the living room with a Cuban coffee.
   - line:
@@ -561,7 +561,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Mi padre y yo también llegamos por el mar, en el noventa y cuatro.
-          tokens: [{surface: Mi, lexeme: mi, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: padre, lexeme: padre, feats: {Number: Sing}, n: 2}, {surface: y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: también, lexeme: también}, {surface: llegamos, lexeme: llegar, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: por, lexeme: por, n: 7, head: 9, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 8, head: 9, rel: det}, {surface: mar, lexeme: mar, feats: {Number: Sing}, n: 9}, {surface: en, lexeme: en, n: 10, head: 12, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}}, {surface: noventa, lexeme: noventa, n: 12}, {surface: y, lexeme: y}, {surface: cuatro, lexeme: cuatro}]
+          tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: padre, lexemes: [{lexeme: padre, base: true, n: 2}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: también, lexeme: también}, {surface: llegamos, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: por, lexeme: por, n: 7, head: 9, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: mar, lexemes: [{lexeme: mar, base: true, n: 9}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 10, head: 12, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: noventa, lexeme: noventa, n: 12}, {surface: y, lexeme: y}, {surface: cuatro, lexeme: cuatro}]
       translations:
         en: My father and I came by sea too, in 1994.
   - line:
@@ -569,7 +569,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿En una balsa? Papi, ¡tú nunca me habías dicho eso!
-          tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: una, lexeme: un, feats: {Gender: Fem, Number: Sing}, n: 2, head: 3, rel: det}, {surface: balsa, lexeme: balsa, feats: {Number: Sing}, n: 3}, {surface: Papi, lexeme: papi, feats: {Number: Sing}}, {surface: tú, lexeme: tú}, {surface: nunca, lexeme: nunca}, {surface: me, lexeme: me}, {surface: habías, lexeme: haber, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Imp, VerbForm: Fin}}, {surface: dicho, lexeme: decir, feats: {Tense: Past, VerbForm: Part}}, {surface: eso, lexeme: ese, feats: {Gender: Neut, Number: Sing}}]
+          tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: una, lexemes: [{lexeme: un, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: balsa, lexemes: [{lexeme: balsa, base: true, n: 3}, {lexeme: sg}]}, {surface: Papi, lexemes: [{lexeme: papi, base: true}, {lexeme: sg}]}, {surface: tú, lexeme: tú}, {surface: nunca, lexeme: nunca}, {surface: me, lexeme: me}, {surface: habías, lexemes: [{lexeme: haber, base: true}, {lexeme: impf}, {lexeme: 2sg}]}, {surface: dicho, lexemes: [{lexeme: decir, base: true}, {lexeme: part}]}, {surface: eso, lexemes: [{lexeme: ese, base: true}, {lexeme: neut}, {lexeme: sg}]}]
       translations:
         en: On a raft? Dad, you'd never told me that!
   - choose:
@@ -590,7 +590,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Sí. Los guardacostas nos llevaron a Guantánamo, y después llegamos a Miami.
-          tokens: [{surface: Sí, lexeme: sí}, {surface: Los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 2, head: 3, rel: det}, {surface: guardacostas, lexeme: guardacostas, feats: {Number: Plur}, n: 3}, {surface: nos, lexeme: nos, feats: {Number: Plur}}, {surface: llevaron, lexeme: llevar, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: a, lexeme: a, n: 6, head: 7, rel: case}, {surface: Guantánamo, lexeme: guantánamo, n: 7}, {surface: y, lexeme: y}, {surface: después, lexeme: después}, {surface: llegamos, lexeme: llegar, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: a, lexeme: a, n: 11, head: 12, rel: case}, {surface: Miami, lexeme: miami, n: 12}]
+          tokens: [{surface: Sí, lexeme: sí}, {surface: Los, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: guardacostas, lexemes: [{lexeme: guardacostas, base: true, n: 3}, {lexeme: pl}]}, {surface: nos, lexeme: nos, feats: {Number: Plur}}, {surface: llevaron, lexemes: [{lexeme: llevar, base: true}, {lexeme: pret}, {lexeme: 3pl}]}, {surface: a, lexeme: a, n: 6, head: 7, rel: case}, {surface: Guantánamo, lexeme: guantánamo, n: 7}, {surface: y, lexeme: y}, {surface: después, lexeme: después}, {surface: llegamos, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: a, lexeme: a, n: 11, head: 12, rel: case}, {surface: Miami, lexeme: miami, n: 12}]
       translations:
         en: Yes. The Coast Guard took us to Guantánamo, and then we got to Miami.
   - line:
@@ -598,7 +598,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Por eso esta familia se reúne todos los domingos, mi'jo.
-          tokens: [{surface: Por, lexeme: por, n: 1, head: 4, rel: case}, {surface: eso, lexeme: ese, feats: {Gender: Neut, Number: Sing}}, {surface: esta, lexeme: este, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: familia, lexeme: familia, feats: {Number: Sing}, n: 4}, {surface: se, lexeme: se}, {surface: reúne, lexeme: reunirse, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: todos, lexeme: todo, feats: {Gender: Masc, Number: Plur}, n: 7, head: 9, rel: det}, {surface: los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 8, head: 9, rel: det}, {surface: domingos, lexeme: domingo, feats: {Number: Plur}, n: 9}, {surface: mi'jo, lexeme: mijo, feats: {Gender: Masc, Number: Sing}}]
+          tokens: [{surface: Por, lexeme: por, n: 1, head: 4, rel: case}, {surface: eso, lexemes: [{lexeme: ese, base: true}, {lexeme: neut}, {lexeme: sg}]}, {surface: esta, lexemes: [{lexeme: este, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true, n: 4}, {lexeme: sg}]}, {surface: se, lexeme: se}, {surface: reúne, lexemes: [{lexeme: reunirse, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: todos, lexemes: [{lexeme: todo, base: true, n: 7, head: 9, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: domingos, lexemes: [{lexeme: domingo, base: true, n: 9}, {lexeme: pl}]}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       translations:
         en: That's why this family gets together every Sunday, sweetheart.
   - line:
@@ -607,7 +607,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Ahora sé la historia de mi familia.
-          tokens: [{surface: Ahora, lexeme: ahora}, {surface: sé, lexeme: saber, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: historia, lexeme: historia, feats: {Number: Sing}, n: 4}, {surface: de, lexeme: de, n: 5, head: 7, rel: case}, {surface: mi, lexeme: mi, feats: {Gender: Fem, Number: Sing}, n: 6, head: 7, rel: det}, {surface: familia, lexeme: familia, feats: {Number: Sing}, n: 7}]
+          tokens: [{surface: Ahora, lexeme: ahora}, {surface: sé, lexemes: [{lexeme: saber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: historia, lexemes: [{lexeme: historia, base: true, n: 4}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 5, head: 7, rel: case}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true, n: 7}, {lexeme: sg}]}]
       translations:
         en: Now I know my family's story.
   - choose:

@@ -484,16 +484,17 @@ def test_the_manifest_says_where_words_are_asked_by_their_parts(
 
 
 # The tenses and moods the syllabus promises (were form:pres-1s, pret-3s, impf, imp-tu, part, cond,
-# fut, subj, subj-past): the feature values that make them.
-ES_VALUES = [
-    "Tense=Pres",
-    "Tense=Past",
-    "Tense=Imp",
-    "Tense=Fut",
-    "Mood=Imp",
-    "Mood=Cnd",
-    "Mood=Sub",
-    "VerbForm=Part",
+# fut, subj, subj-past): the lexemes that make them (ADR 0159: es merges lexemes).
+ES_TENSES = [
+    "lexeme:pres",
+    "lexeme:pret",
+    "lexeme:impf",
+    "lexeme:fut",
+    "lexeme:imp",
+    "lexeme:cond",
+    "lexeme:subj",
+    "lexeme:subj.impf",
+    "lexeme:part",
 ]
 
 
@@ -510,7 +511,7 @@ def test_cuban_spanish_runs_thirty_units_each_ending_in_a_story(
         assert len(u["stories"]) == 1, u["id"]
         assert u["nodes"][-1]["kind"] == "story", u["id"]
     used = {p for s in sentences(compiled) for p in s["parts"]}
-    assert [v for v in ES_VALUES if f"feature:{v}" not in used] == []
+    assert [v for v in ES_TENSES if v not in used] == []
     # The voices clone people's recordings: every clip's credit names the recording (CC BY asks it).
     credits = {clip.credit for entry in compiled.audio_items.values() for clip in entry.values()}
     assert credits and all("cloning" in c and "archive.org/details/" in c for c in credits)

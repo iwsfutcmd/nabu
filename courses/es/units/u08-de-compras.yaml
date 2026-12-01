@@ -18,7 +18,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Una jaba?
-      tokens: [{surface: Una, lexeme: un, feats: {Gender: Fem, Number: Sing}, n: 1, head: 2, rel: det}, {surface: jaba, lexeme: jaba, feats: {Number: Sing}, n: 2}]
+      tokens: [{surface: Una, lexemes: [{lexeme: un, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: jaba, lexemes: [{lexeme: jaba, base: true, n: 2}, {lexeme: sg}]}]
       reverse: Una (jaba|bolsa)
   translations:
     en: |-
@@ -29,7 +29,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Sí, necesito una jaba.
-      tokens: [{surface: Sí, lexeme: sí}, {surface: necesito, lexeme: necesitar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: una, lexeme: un, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: jaba, lexeme: jaba, feats: {Number: Sing}, n: 4}]
+      tokens: [{surface: Sí, lexeme: sí}, {surface: necesito, lexemes: [{lexeme: necesitar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: jaba, lexemes: [{lexeme: jaba, base: true, n: 4}, {lexeme: sg}]}]
       reverse: Sí [yo] necesito una (jaba|bolsa)
   translations:
     en: Yes, I need a bag.
@@ -40,7 +40,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú necesitas una jaba?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: necesitas, lexeme: necesitar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: una, lexeme: un, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: jaba, lexeme: jaba, feats: {Number: Sing}, n: 4}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: necesitas, lexemes: [{lexeme: necesitar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: jaba, lexemes: [{lexeme: jaba, base: true, n: 4}, {lexeme: sg}]}]
       reverse: (Tú necesitas|Necesitas [tú]) una (jaba|bolsa)
   translations:
     en: Do you need a bag?
@@ -49,7 +49,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela necesita un pomo.
-      tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: necesita, lexeme: necesitar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: pomo, lexeme: pomo, feats: {Number: Sing}, n: 4}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: necesita, lexemes: [{lexeme: necesitar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pomo, lexemes: [{lexeme: pomo, base: true, n: 4}, {lexeme: sg}]}]
       reverse: (Abuela|Mi abuela|La abuela) necesita (un (pomo|frasco)|una botella)
   translations:
     en: |-
@@ -60,7 +60,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo compro el pomo.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: compro, lexeme: comprar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: pomo, lexeme: pomo, feats: {Number: Sing}, n: 4}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: compro, lexemes: [{lexeme: comprar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pomo, lexemes: [{lexeme: pomo, base: true, n: 4}, {lexeme: sg}]}]
       reverse: '[Yo] compro (el (pomo|frasco)|la botella)'
   translations:
     en: |-
@@ -72,7 +72,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Daniel compra la jaba y el pomo.
-      tokens: [{surface: Daniel, lexeme: daniel}, {surface: compra, lexeme: comprar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: jaba, lexeme: jaba, feats: {Number: Sing}, n: 4}, {surface: y, lexeme: y}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 6, head: 7, rel: det}, {surface: pomo, lexeme: pomo, feats: {Number: Sing}, n: 7}]
+      tokens: [{surface: Daniel, lexeme: daniel}, {surface: compra, lexemes: [{lexeme: comprar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: jaba, lexemes: [{lexeme: jaba, base: true, n: 4}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: el, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pomo, lexemes: [{lexeme: pomo, base: true, n: 7}, {lexeme: sg}]}]
       reverse: Daniel compra la (jaba|bolsa) y (el (pomo|frasco)|la botella)
   translations:
     en: Daniel (buys|is buying|will buy) the bag and the (bottle|jar).
@@ -83,7 +83,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú compras las jabas?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: compras, lexeme: comprar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: las, lexeme: el, feats: {Gender: Fem, Number: Plur}, n: 3, head: 4, rel: det}, {surface: jabas, lexeme: jaba, feats: {Number: Plur}, n: 4}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: compras, lexemes: [{lexeme: comprar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: las, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: jabas, lexemes: [{lexeme: jaba, base: true, n: 4}, {lexeme: pl}]}]
       reverse: (Tú compras|Compras [tú]) las (jabas|bolsas)
   translations:
     en: |-
@@ -94,7 +94,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Cuánto cuesta?
-      tokens: [{surface: Cuánto, lexeme: cuánto}, {surface: cuesta, lexeme: costar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Cuánto, lexeme: cuánto}, {surface: cuesta, lexemes: [{lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       reverse: Cuánto (cuesta|es|vale)
   translations:
     en: |-
@@ -106,7 +106,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Cuánto cuesta el pomo?
-      tokens: [{surface: Cuánto, lexeme: cuánto}, {surface: cuesta, lexeme: costar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: pomo, lexeme: pomo, feats: {Number: Sing}, n: 4}]
+      tokens: [{surface: Cuánto, lexeme: cuánto}, {surface: cuesta, lexemes: [{lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pomo, lexemes: [{lexeme: pomo, base: true, n: 4}, {lexeme: sg}]}]
       reverse: |-
         Cuánto (cuesta|vale) (el (pomo|frasco)|la botella)
         ¿Cuánto es el pomo?
@@ -119,7 +119,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Cuesta un dólar.
-      tokens: [{surface: Cuesta, lexeme: costar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 2, head: 3, rel: det}, {surface: dólar, lexeme: dólar, feats: {Number: Sing}, n: 3}]
+      tokens: [{surface: Cuesta, lexemes: [{lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: dólar, lexemes: [{lexeme: dólar, base: true, n: 3}, {lexeme: sg}]}]
       reverse: (Cuesta|Vale|Es) un dólar
   translations:
     en: |-
@@ -130,7 +130,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¡Qué caro!
-      tokens: [{surface: Qué, lexeme: qué}, {surface: caro, lexeme: caro, feats: {Gender: Masc, Number: Sing}}]
+      tokens: [{surface: Qué, lexeme: qué}, {surface: caro, lexemes: [{lexeme: caro, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         (Qué caro|Está muy caro|Muy caro)
         ¡Es muy caro!
@@ -145,7 +145,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: La jaba cuesta diez pesos.
-      tokens: [{surface: La, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 1, head: 2, rel: det}, {surface: jaba, lexeme: jaba, feats: {Number: Sing}, n: 2}, {surface: cuesta, lexeme: costar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: diez, lexeme: diez}, {surface: pesos, lexeme: peso, feats: {Number: Plur}}]
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: jaba, lexemes: [{lexeme: jaba, base: true, n: 2}, {lexeme: sg}]}, {surface: cuesta, lexemes: [{lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: diez, lexeme: diez}, {surface: pesos, lexemes: [{lexeme: peso, base: true}, {lexeme: pl}]}]
       reverse: La (jaba|bolsa) (cuesta|vale|es) diez pesos
   translations:
     en: The bag (costs|is) ten pesos.
@@ -154,7 +154,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Un peso? ¡Qué barato!
-      tokens: [{surface: Un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: peso, lexeme: peso, feats: {Number: Sing}, n: 2}, {surface: Qué, lexeme: qué}, {surface: barato, lexeme: barato, feats: {Gender: Masc, Number: Sing}}]
+      tokens: [{surface: Un, lexemes: [{lexeme: un, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: peso, lexemes: [{lexeme: peso, base: true, n: 2}, {lexeme: sg}]}, {surface: Qué, lexeme: qué}, {surface: barato, lexemes: [{lexeme: barato, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: Un peso (qué barato|está muy barato|muy barato)
   translations:
     en: |-
@@ -167,7 +167,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Qué tú necesitas?
-      tokens: [{surface: Qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: necesitas, lexeme: necesitar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: necesitas, lexemes: [{lexeme: necesitar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       reverse: |-
         (Qué tú necesitas|Qué necesitas [tú])
         ¿Tú qué necesitas?
@@ -178,7 +178,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Diez dólares? Es muy caro.
-      tokens: [{surface: Diez, lexeme: diez}, {surface: dólares, lexeme: dólar, feats: {Number: Plur}}, {surface: Es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: muy, lexeme: muy}, {surface: caro, lexeme: caro, feats: {Gender: Masc, Number: Sing}}]
+      tokens: [{surface: Diez, lexeme: diez}, {surface: dólares, lexemes: [{lexeme: dólar, base: true}, {lexeme: pl}]}, {surface: Es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: caro, lexemes: [{lexeme: caro, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: Diez dólares (es|está) muy caro
   translations:
     en: Ten dollars? (It's|It is|That's|That is) (very|really) expensive.
@@ -187,7 +187,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Necesito un pulóver.
-      tokens: [{surface: Necesito, lexeme: necesitar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 2, head: 3, rel: det}, {surface: pulóver, lexeme: pulóver, feats: {Number: Sing}, n: 3}]
+      tokens: [{surface: Necesito, lexemes: [{lexeme: necesitar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pulóver, lexemes: [{lexeme: pulóver, base: true, n: 3}, {lexeme: sg}]}]
       reverse: '[Yo] necesito (un pulóver|una camiseta|una playera)'
   translations:
     en: |-
@@ -198,7 +198,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Cuánto cuesta ese pulóver?
-      tokens: [{surface: Cuánto, lexeme: cuánto}, {surface: cuesta, lexeme: costar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: ese, lexeme: ese, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: pulóver, lexeme: pulóver, feats: {Number: Sing}, n: 4}]
+      tokens: [{surface: Cuánto, lexeme: cuánto}, {surface: cuesta, lexemes: [{lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ese, lexemes: [{lexeme: ese, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pulóver, lexemes: [{lexeme: pulóver, base: true, n: 4}, {lexeme: sg}]}]
       reverse: |-
         Cuánto (cuesta|vale) (ese pulóver|esa camiseta|esa playera)
         ¿Cuánto es ese pulóver?
@@ -212,7 +212,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ese pulóver rojo cuesta diez dólares.
-      tokens: [{surface: Ese, lexeme: ese, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: pulóver, lexeme: pulóver, feats: {Number: Sing}, n: 2}, {surface: rojo, lexeme: rojo, feats: {Gender: Masc, Number: Sing}, n: 3, head: 2, rel: amod}, {surface: cuesta, lexeme: costar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: diez, lexeme: diez}, {surface: dólares, lexeme: dólar, feats: {Number: Plur}}]
+      tokens: [{surface: Ese, lexemes: [{lexeme: ese, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pulóver, lexemes: [{lexeme: pulóver, base: true, n: 2}, {lexeme: sg}]}, {surface: rojo, lexemes: [{lexeme: rojo, base: true, n: 3, head: 2, rel: amod}, {lexeme: masc}, {lexeme: sg}]}, {surface: cuesta, lexemes: [{lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: diez, lexeme: diez}, {surface: dólares, lexemes: [{lexeme: dólar, base: true}, {lexeme: pl}]}]
       reverse: |-
         (Ese pulóver rojo|Esa camiseta roja|Esa playera roja) (cuesta|vale|es) diez dólares
         Aquel pulóver rojo cuesta diez dólares.
@@ -223,7 +223,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Necesito un pulóver blanco.
-      tokens: [{surface: Necesito, lexeme: necesitar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 2, head: 3, rel: det}, {surface: pulóver, lexeme: pulóver, feats: {Number: Sing}, n: 3}, {surface: blanco, lexeme: blanco, feats: {Gender: Masc, Number: Sing}, n: 4, head: 3, rel: amod}]
+      tokens: [{surface: Necesito, lexemes: [{lexeme: necesitar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pulóver, lexemes: [{lexeme: pulóver, base: true, n: 3}, {lexeme: sg}]}, {surface: blanco, lexemes: [{lexeme: blanco, base: true, n: 4, head: 3, rel: amod}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: '[Yo] necesito (un pulóver blanco|una camiseta blanca|una playera blanca)'
   translations:
     en: I need a white T-shirt.
@@ -232,7 +232,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: La jaba azul es barata.
-      tokens: [{surface: La, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 1, head: 2, rel: det}, {surface: jaba, lexeme: jaba, feats: {Number: Sing}, n: 2}, {surface: azul, lexeme: azul, feats: {Gender: Fem, Number: Sing}, n: 3, head: 2, rel: amod}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: barata, lexeme: barato, feats: {Gender: Fem, Number: Sing}}]
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: jaba, lexemes: [{lexeme: jaba, base: true, n: 2}, {lexeme: sg}]}, {surface: azul, lexemes: [{lexeme: azul, base: true, n: 3, head: 2, rel: amod}, {lexeme: fem}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: barata, lexemes: [{lexeme: barato, base: true}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: La (jaba|bolsa) azul es barata
   translations:
     en: The blue bag is (cheap|inexpensive).
@@ -243,7 +243,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú compras esa jaba roja?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: compras, lexeme: comprar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: esa, lexeme: ese, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: jaba, lexeme: jaba, feats: {Number: Sing}, n: 4}, {surface: roja, lexeme: rojo, feats: {Gender: Fem, Number: Sing}, n: 5, head: 4, rel: amod}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: compras, lexemes: [{lexeme: comprar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: esa, lexemes: [{lexeme: ese, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: jaba, lexemes: [{lexeme: jaba, base: true, n: 4}, {lexeme: sg}]}, {surface: roja, lexemes: [{lexeme: rojo, base: true, n: 5, head: 4, rel: amod}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: |-
         (Tú compras|Compras [tú]) esa (jaba|bolsa) roja
         ¿Tú compras aquella jaba roja?
@@ -256,7 +256,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo compro el pulóver blanco y el azul.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: compro, lexeme: comprar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: pulóver, lexeme: pulóver, feats: {Number: Sing}, n: 4}, {surface: blanco, lexeme: blanco, feats: {Gender: Masc, Number: Sing}, n: 5, head: 4, rel: amod}, {surface: y, lexeme: y}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}}, {surface: azul, lexeme: azul, feats: {Gender: Masc, Number: Sing}}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: compro, lexemes: [{lexeme: comprar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pulóver, lexemes: [{lexeme: pulóver, base: true, n: 4}, {lexeme: sg}]}, {surface: blanco, lexemes: [{lexeme: blanco, base: true, n: 5, head: 4, rel: amod}, {lexeme: masc}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: azul, lexemes: [{lexeme: azul, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         [Yo] compro el pulóver blanco y el azul
         [Yo] compro la (camiseta|playera) blanca y la azul
@@ -270,7 +270,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Nosotros necesitamos una jaba.
-      tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: necesitamos, lexeme: necesitar, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: una, lexeme: un, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: jaba, lexeme: jaba, feats: {Number: Sing}, n: 4}]
+      tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: necesitamos, lexemes: [{lexeme: necesitar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: jaba, lexemes: [{lexeme: jaba, base: true, n: 4}, {lexeme: sg}]}]
       reverse: '[(Nosotros|Nosotras)] necesitamos una (jaba|bolsa)'
   translations:
     en: We need a bag.
@@ -279,7 +279,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Compramos el pulóver azul.
-      tokens: [{surface: Compramos, lexeme: comprar, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 2, head: 3, rel: det}, {surface: pulóver, lexeme: pulóver, feats: {Number: Sing}, n: 3}, {surface: azul, lexeme: azul, feats: {Gender: Masc, Number: Sing}, n: 4, head: 3, rel: amod}]
+      tokens: [{surface: Compramos, lexemes: [{lexeme: comprar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pulóver, lexemes: [{lexeme: pulóver, base: true, n: 3}, {lexeme: sg}]}, {surface: azul, lexemes: [{lexeme: azul, base: true, n: 4, head: 3, rel: amod}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: '[(Nosotros|Nosotras)] compramos (el pulóver|la camiseta|la playera) azul'
   translations:
     en: |-
@@ -291,7 +291,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¡No, no! Yo pago.
-      tokens: [{surface: 'No', lexeme: 'no'}, {surface: 'no', lexeme: 'no'}, {surface: Yo, lexeme: yo}, {surface: pago, lexeme: pagar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: 'No', lexeme: 'no'}, {surface: 'no', lexeme: 'no'}, {surface: Yo, lexeme: yo}, {surface: pago, lexemes: [{lexeme: pagar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: |-
         No [no] [yo] pago
         ¡No, no! Pago yo.
@@ -304,7 +304,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ellos necesitan un pomo.
-      tokens: [{surface: Ellos, lexeme: ellos, feats: {Number: Plur}}, {surface: necesitan, lexeme: necesitar, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: pomo, lexeme: pomo, feats: {Number: Sing}, n: 4}]
+      tokens: [{surface: Ellos, lexeme: ellos, feats: {Number: Plur}}, {surface: necesitan, lexemes: [{lexeme: necesitar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pomo, lexemes: [{lexeme: pomo, base: true, n: 4}, {lexeme: sg}]}]
       reverse: '[(Ellos|Ellas)] necesitan (un (pomo|frasco)|una botella)'
   translations:
     en: They need a (bottle|jar).
@@ -315,7 +315,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Ustedes pagan los pulóveres?
-      tokens: [{surface: Ustedes, lexeme: ustedes, feats: {Number: Plur}}, {surface: pagan, lexeme: pagar, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 3, head: 4, rel: det}, {surface: pulóveres, lexeme: pulóver, feats: {Number: Plur}, n: 4}]
+      tokens: [{surface: Ustedes, lexeme: ustedes, feats: {Number: Plur}}, {surface: pagan, lexemes: [{lexeme: pagar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: pulóveres, lexemes: [{lexeme: pulóver, base: true, n: 4}, {lexeme: pl}]}]
       reverse: (Ustedes pagan|Pagan [ustedes]) (los pulóveres|las camisetas|las playeras)
   translations:
     en: |-
@@ -327,7 +327,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Daniel y Yasiel compran pulóveres.
-      tokens: [{surface: Daniel, lexeme: daniel}, {surface: y, lexeme: y}, {surface: Yasiel, lexeme: yasiel}, {surface: compran, lexeme: comprar, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: pulóveres, lexeme: pulóver, feats: {Number: Plur}}]
+      tokens: [{surface: Daniel, lexeme: daniel}, {surface: y, lexeme: y}, {surface: Yasiel, lexeme: yasiel}, {surface: compran, lexemes: [{lexeme: comprar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: pulóveres, lexemes: [{lexeme: pulóver, base: true}, {lexeme: pl}]}]
       reverse: Daniel y Yasiel compran (pulóveres|camisetas|playeras)
   translations:
     en: Daniel and Yasiel (buy|are buying) T-shirts.
@@ -336,7 +336,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Nosotros no necesitamos jabas.
-      tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: 'no', lexeme: 'no'}, {surface: necesitamos, lexeme: necesitar, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: jabas, lexeme: jaba, feats: {Number: Plur}}]
+      tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: 'no', lexeme: 'no'}, {surface: necesitamos, lexemes: [{lexeme: necesitar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: jabas, lexemes: [{lexeme: jaba, base: true}, {lexeme: pl}]}]
       reverse: '[(Nosotros|Nosotras)] no necesitamos (jabas|bolsas)'
   translations:
     en: |-
@@ -348,7 +348,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Compramos en el agro.
-      tokens: [{surface: Compramos, lexeme: comprar, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: en, lexeme: en, n: 2, head: 4, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: agro, lexeme: agromercado, feats: {Number: Sing}, n: 4}]
+      tokens: [{surface: Compramos, lexemes: [{lexeme: comprar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: en, lexeme: en, n: 2, head: 4, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: agro, lexemes: [{lexeme: agromercado, base: true, n: 4}, {lexeme: sg}]}]
       reverse: '[(Nosotros|Nosotras)] compramos en el (agro|agromercado|mercado)'
   translations:
     en: (We shop|We buy|We're shopping|We are shopping) (at|in) the (farmers' market|market).
@@ -357,7 +357,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: En el agro venden mangos.
-      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 2, head: 3, rel: det}, {surface: agro, lexeme: agromercado, feats: {Number: Sing}, n: 3}, {surface: venden, lexeme: vender, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mangos, lexeme: mango, feats: {Number: Plur}}]
+      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: agro, lexemes: [{lexeme: agromercado, base: true, n: 3}, {lexeme: sg}]}, {surface: venden, lexemes: [{lexeme: vender, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: mangos, lexemes: [{lexeme: mango, base: true}, {lexeme: pl}]}]
       reverse: |-
         En el (agro|agromercado|mercado) venden mangos
         Venden mangos en el (agro|agromercado|mercado)
@@ -373,7 +373,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Cuánto cuestan los mangos?
-      tokens: [{surface: Cuánto, lexeme: cuánto}, {surface: cuestan, lexeme: costar, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 3, head: 4, rel: det}, {surface: mangos, lexeme: mango, feats: {Number: Plur}, n: 4}]
+      tokens: [{surface: Cuánto, lexeme: cuánto}, {surface: cuestan, lexemes: [{lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: mangos, lexemes: [{lexeme: mango, base: true, n: 4}, {lexeme: pl}]}]
       reverse: (Cuánto (cuestan|valen)|A cómo están|A cuánto están) los mangos
   translations:
     en: |-
@@ -386,7 +386,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Ustedes venden jabas?
-      tokens: [{surface: Ustedes, lexeme: ustedes, feats: {Number: Plur}}, {surface: venden, lexeme: vender, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: jabas, lexeme: jaba, feats: {Number: Plur}}]
+      tokens: [{surface: Ustedes, lexeme: ustedes, feats: {Number: Plur}}, {surface: venden, lexemes: [{lexeme: vender, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: jabas, lexemes: [{lexeme: jaba, base: true}, {lexeme: pl}]}]
       reverse: (Ustedes venden|Venden [ustedes]) (jabas|bolsas)
   translations:
     en: |-
@@ -397,7 +397,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: No, no vendemos jabas.
-      tokens: [{surface: 'No', lexeme: 'no'}, {surface: 'no', lexeme: 'no'}, {surface: vendemos, lexeme: vender, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: jabas, lexeme: jaba, feats: {Number: Plur}}]
+      tokens: [{surface: 'No', lexeme: 'no'}, {surface: 'no', lexeme: 'no'}, {surface: vendemos, lexemes: [{lexeme: vender, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: jabas, lexemes: [{lexeme: jaba, base: true}, {lexeme: pl}]}]
       reverse: No [(nosotros|nosotras)] no vendemos (jabas|bolsas)
   translations:
     en: |-
@@ -408,7 +408,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: En la shopping pagamos en dólares.
-      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 2, head: 3, rel: det}, {surface: shopping, lexeme: shopping, feats: {Number: Sing}, n: 3}, {surface: pagamos, lexeme: pagar, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: en, lexeme: en, n: 5, head: 6, rel: case}, {surface: dólares, lexeme: dólar, feats: {Number: Plur}, n: 6}]
+      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: shopping, lexemes: [{lexeme: shopping, base: true, n: 3}, {lexeme: sg}]}, {surface: pagamos, lexemes: [{lexeme: pagar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: en, lexeme: en, n: 5, head: 6, rel: case}, {surface: dólares, lexemes: [{lexeme: dólar, base: true, n: 6}, {lexeme: pl}]}]
       reverse: |-
         En la (shopping|tienda) [(nosotros|nosotras)] pagamos en dólares
         [(Nosotros|Nosotras)] pagamos en dólares en la (shopping|tienda)
@@ -421,7 +421,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo compro mangos en el agro, no en la shopping.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: compro, lexeme: comprar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: mangos, lexeme: mango, feats: {Number: Plur}}, {surface: en, lexeme: en, n: 4, head: 6, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 5, head: 6, rel: det}, {surface: agro, lexeme: agromercado, feats: {Number: Sing}, n: 6}, {surface: 'no', lexeme: 'no'}, {surface: en, lexeme: en, n: 8, head: 10, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 9, head: 10, rel: det}, {surface: shopping, lexeme: shopping, feats: {Number: Sing}, n: 10}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: compro, lexemes: [{lexeme: comprar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mangos, lexemes: [{lexeme: mango, base: true}, {lexeme: pl}]}, {surface: en, lexeme: en, n: 4, head: 6, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: agro, lexemes: [{lexeme: agromercado, base: true, n: 6}, {lexeme: sg}]}, {surface: 'no', lexeme: 'no'}, {surface: en, lexeme: en, n: 8, head: 10, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 9, head: 10, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: shopping, lexemes: [{lexeme: shopping, base: true, n: 10}, {lexeme: sg}]}]
       reverse: '[Yo] compro mangos en el (agro|agromercado|mercado) no en la (shopping|tienda)'
   translations:
     en: I buy (mangoes|mangos) (at|in) the (farmers' market|market), not (at|in) the (store|shop|hard currency store|dollar store).
@@ -449,7 +449,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Daniel, nosotros necesitamos mangos.
-          tokens: [{surface: Daniel, lexeme: daniel}, {surface: nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: necesitamos, lexeme: necesitar, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: mangos, lexeme: mango, feats: {Number: Plur}}]
+          tokens: [{surface: Daniel, lexeme: daniel}, {surface: nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: necesitamos, lexemes: [{lexeme: necesitar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: mangos, lexemes: [{lexeme: mango, base: true}, {lexeme: pl}]}]
       translations:
         en: Daniel, we need mangoes.
   - line:
@@ -457,7 +457,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Sí, abuela. Yasiel vende mangos.
-          tokens: [{surface: Sí, lexeme: sí}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: Yasiel, lexeme: yasiel}, {surface: vende, lexeme: vender, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mangos, lexeme: mango, feats: {Number: Plur}}]
+          tokens: [{surface: Sí, lexeme: sí}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: Yasiel, lexeme: yasiel}, {surface: vende, lexemes: [{lexeme: vender, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mangos, lexemes: [{lexeme: mango, base: true}, {lexeme: pl}]}]
       translations:
         en: Yes, Grandma. Yasiel sells mangoes.
   - line:
@@ -465,7 +465,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Buenas tardes! ¿Qué ustedes necesitan?
-          tokens: [{surface: Buenas, lexeme: buenas-tardes}, {surface: tardes, lexeme: buenas-tardes}, {surface: Qué, lexeme: qué}, {surface: ustedes, lexeme: ustedes, feats: {Number: Plur}}, {surface: necesitan, lexeme: necesitar, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}]
+          tokens: [{surface: Buenas, lexeme: buenas-tardes}, {surface: tardes, lexeme: buenas-tardes}, {surface: Qué, lexeme: qué}, {surface: ustedes, lexeme: ustedes, feats: {Number: Plur}}, {surface: necesitan, lexemes: [{lexeme: necesitar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}]
       translations:
         en: Good afternoon! What do you need?
   - line:
@@ -473,7 +473,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Hola, mi vida. ¿Cuánto cuestan los mangos?
-          tokens: [{surface: Hola, lexeme: hola}, {surface: mi, lexeme: mi, feats: {Gender: Fem, Number: Sing}, n: 2, head: 3, rel: det}, {surface: vida, lexeme: vida, feats: {Number: Sing}, n: 3}, {surface: Cuánto, lexeme: cuánto}, {surface: cuestan, lexeme: costar, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 6, head: 7, rel: det}, {surface: mangos, lexeme: mango, feats: {Number: Plur}, n: 7}]
+          tokens: [{surface: Hola, lexeme: hola}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 3}, {lexeme: sg}]}, {surface: Cuánto, lexeme: cuánto}, {surface: cuestan, lexemes: [{lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: mangos, lexemes: [{lexeme: mango, base: true, n: 7}, {lexeme: pl}]}]
       translations:
         en: Hi, dear. How much are the mangoes?
   - line:
@@ -486,7 +486,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Cuestan un dólar, señora.
-          tokens: [{surface: Cuestan, lexeme: costar, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 2, head: 3, rel: det}, {surface: dólar, lexeme: dólar, feats: {Number: Sing}, n: 3}, {surface: señora, lexeme: señora, feats: {Number: Sing}}]
+          tokens: [{surface: Cuestan, lexemes: [{lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: dólar, lexemes: [{lexeme: dólar, base: true, n: 3}, {lexeme: sg}]}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}]
       translations:
         en: They're a dollar, ma'am.
   - line:
@@ -494,7 +494,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Un dólar? ¡Qué caro!
-          tokens: [{surface: Un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: dólar, lexeme: dólar, feats: {Number: Sing}, n: 2}, {surface: Qué, lexeme: qué}, {surface: caro, lexeme: caro, feats: {Gender: Masc, Number: Sing}}]
+          tokens: [{surface: Un, lexemes: [{lexeme: un, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: dólar, lexemes: [{lexeme: dólar, base: true, n: 2}, {lexeme: sg}]}, {surface: Qué, lexeme: qué}, {surface: caro, lexemes: [{lexeme: caro, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       translations:
         en: A dollar? So expensive!
   - choose:
@@ -510,7 +510,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Abuela, un dólar es muy barato.
-          tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 2, head: 3, rel: det}, {surface: dólar, lexeme: dólar, feats: {Number: Sing}, n: 3}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: muy, lexeme: muy}, {surface: barato, lexeme: barato, feats: {Gender: Masc, Number: Sing}}]
+          tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: dólar, lexemes: [{lexeme: dólar, base: true, n: 3}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: barato, lexemes: [{lexeme: barato, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       translations:
         en: Grandma, a dollar is really cheap.
   - line:
@@ -519,7 +519,7 @@ stories:
       forms:
         es-Latn/standard:
           text: En Cuba los mangos son muy baratos.
-          tokens: [{surface: En, lexeme: en, n: 1, head: 2, rel: case}, {surface: Cuba, lexeme: cuba, n: 2}, {surface: los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 3, head: 4, rel: det}, {surface: mangos, lexeme: mango, feats: {Number: Plur}, n: 4}, {surface: son, lexeme: ser, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: muy, lexeme: muy}, {surface: baratos, lexeme: barato, feats: {Gender: Masc, Number: Plur}}]
+          tokens: [{surface: En, lexeme: en, n: 1, head: 2, rel: case}, {surface: Cuba, lexeme: cuba, n: 2}, {surface: los, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: mangos, lexemes: [{lexeme: mango, base: true, n: 4}, {lexeme: pl}]}, {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: muy, lexeme: muy}, {surface: baratos, lexemes: [{lexeme: barato, base: true}, {lexeme: masc}, {lexeme: pl}]}]
       translations:
         en: In Cuba mangoes are really cheap.
   - line:
@@ -527,7 +527,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Cuántos mangos usted necesita?
-          tokens: [{surface: Cuántos, lexeme: cuánto, feats: {Gender: Masc, Number: Plur}}, {surface: mangos, lexeme: mango, feats: {Number: Plur}}, {surface: usted, lexeme: usted}, {surface: necesita, lexeme: necesitar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}]
+          tokens: [{surface: Cuántos, lexemes: [{lexeme: cuánto, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: mangos, lexemes: [{lexeme: mango, base: true}, {lexeme: pl}]}, {surface: usted, lexeme: usted}, {surface: necesita, lexemes: [{lexeme: necesitar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       translations:
         en: How many mangoes do you need?
   - line:
@@ -535,7 +535,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Diez mangos, mi vida.
-          tokens: [{surface: Diez, lexeme: diez}, {surface: mangos, lexeme: mango, feats: {Number: Plur}}, {surface: mi, lexeme: mi, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: vida, lexeme: vida, feats: {Number: Sing}, n: 4}]
+          tokens: [{surface: Diez, lexeme: diez}, {surface: mangos, lexemes: [{lexeme: mango, base: true}, {lexeme: pl}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 4}, {lexeme: sg}]}]
       translations:
         en: Ten mangoes, dear.
   - line:
@@ -543,7 +543,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Son diez dólares, señora.
-          tokens: [{surface: Son, lexeme: ser, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: diez, lexeme: diez}, {surface: dólares, lexeme: dólar, feats: {Number: Plur}}, {surface: señora, lexeme: señora, feats: {Number: Sing}}]
+          tokens: [{surface: Son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: diez, lexeme: diez}, {surface: dólares, lexemes: [{lexeme: dólar, base: true}, {lexeme: pl}]}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}]
       translations:
         en: That's ten dollars, ma'am.
   - line:
@@ -551,7 +551,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡No, no! Yo pago, abuela.
-          tokens: [{surface: 'No', lexeme: 'no'}, {surface: 'no', lexeme: 'no'}, {surface: Yo, lexeme: yo}, {surface: pago, lexeme: pagar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}}]
+          tokens: [{surface: 'No', lexeme: 'no'}, {surface: 'no', lexeme: 'no'}, {surface: Yo, lexeme: yo}, {surface: pago, lexemes: [{lexeme: pagar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       translations:
         en: No, no! I'll pay, Grandma.
   - line:
@@ -564,7 +564,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡No, Daniel! Yo pago.
-          tokens: [{surface: 'No', lexeme: 'no'}, {surface: Daniel, lexeme: daniel}, {surface: Yo, lexeme: yo}, {surface: pago, lexeme: pagar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}]
+          tokens: [{surface: 'No', lexeme: 'no'}, {surface: Daniel, lexeme: daniel}, {surface: Yo, lexeme: yo}, {surface: pago, lexemes: [{lexeme: pagar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       translations:
         en: No, Daniel! I'll pay.
   - choose:
@@ -580,7 +580,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Ustedes no pagan, señora. ¡Usted es mi abuela también!
-          tokens: [{surface: Ustedes, lexeme: ustedes, feats: {Number: Plur}}, {surface: 'no', lexeme: 'no'}, {surface: pagan, lexeme: pagar, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: señora, lexeme: señora, feats: {Number: Sing}}, {surface: Usted, lexeme: usted}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mi, lexeme: mi, feats: {Gender: Fem, Number: Sing}, n: 7, head: 8, rel: det}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}, n: 8}, {surface: también, lexeme: también}]
+          tokens: [{surface: Ustedes, lexeme: ustedes, feats: {Number: Plur}}, {surface: 'no', lexeme: 'no'}, {surface: pagan, lexemes: [{lexeme: pagar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}, {surface: Usted, lexeme: usted}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 8}, {lexeme: sg}]}, {surface: también, lexeme: también}]
       translations:
         en: You're not paying, ma'am. You're my grandma too!
   - choose:

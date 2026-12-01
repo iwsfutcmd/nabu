@@ -21,7 +21,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Martí es el héroe nacional de Cuba.
-      tokens: [{surface: Martí, lexeme: martí}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: héroe, lexeme: héroe, feats: {Number: Sing}, n: 4}, {surface: nacional, lexeme: nacional, feats: {Gender: Masc, Number: Sing}, n: 5, head: 4, rel: amod}, {surface: de, lexeme: de, n: 6, head: 7, rel: case}, {surface: Cuba, lexeme: cuba, n: 7}]
+      tokens: [{surface: Martí, lexeme: martí}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: héroe, lexemes: [{lexeme: héroe, base: true, n: 4}, {lexeme: sg}]}, {surface: nacional, lexemes: [{lexeme: nacional, base: true, n: 5, head: 4, rel: amod}, {lexeme: masc}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 6, head: 7, rel: case}, {surface: Cuba, lexeme: cuba, n: 7}]
       reverse: (Martí|José Martí) es el héroe nacional (de Cuba|cubano)
   translations:
     en: (Martí|José Martí) is (Cuba's national hero|the national hero of Cuba).
@@ -30,7 +30,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Todos los cubanos conocen a José Martí.
-      tokens: [{surface: Todos, lexeme: todo, feats: {Gender: Masc, Number: Plur}}, {surface: los, lexeme: el, feats: {Gender: Masc, Number: Plur}}, {surface: cubanos, lexeme: cubano, feats: {Gender: Masc, Number: Plur}}, {surface: conocen, lexeme: conocer, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 5, head: 6, rel: case}, {surface: José, lexeme: josé, n: 6}, {surface: Martí, lexeme: martí}]
+      tokens: [{surface: Todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: cubanos, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: conocen, lexemes: [{lexeme: conocer, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: a, lexeme: a, n: 5, head: 6, rel: case}, {surface: José, lexeme: josé, n: 6}, {surface: Martí, lexeme: martí}]
       reverse: Todos los cubanos (conocen a|saben quién es) José Martí
   translations:
     en: (Every Cuban knows|All Cubans know) (José Martí|who José Martí is|who José Martí was).
@@ -39,7 +39,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: A Martí le dicen el Apóstol.
-      tokens: [{surface: A, lexeme: a, n: 1, head: 2, rel: case}, {surface: Martí, lexeme: martí, n: 2}, {surface: le, lexeme: le}, {surface: dicen, lexeme: decir, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 5, head: 6, rel: det}, {surface: Apóstol, lexeme: apóstol, n: 6}]
+      tokens: [{surface: A, lexeme: a, n: 1, head: 2, rel: case}, {surface: Martí, lexeme: martí, n: 2}, {surface: le, lexeme: le}, {surface: dicen, lexemes: [{lexeme: decir, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: Apóstol, lexeme: apóstol, n: 6}]
       reverse: A Martí (le dicen|lo llaman|le llaman) el Apóstol
   translations:
     en: (Martí is called|They call Martí|People call Martí) (the Apostle|el Apóstol).
@@ -48,7 +48,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Martí nació en La Habana y murió en Dos Ríos.
-      tokens: [{surface: Martí, lexeme: martí}, {surface: nació, lexeme: nacer, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: en, lexeme: en, n: 3, head: 5, rel: case}, {surface: La, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: Habana, lexeme: habana, n: 5}, {surface: y, lexeme: y}, {surface: murió, lexeme: morir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: en, lexeme: en, n: 8, head: 9, rel: case}, {surface: Dos, lexeme: dos, n: 9}, {surface: Ríos, lexeme: río, feats: {Number: Plur}}]
+      tokens: [{surface: Martí, lexeme: martí}, {surface: nació, lexemes: [{lexeme: nacer, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 3, head: 5, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 5}, {surface: y, lexeme: y}, {surface: murió, lexemes: [{lexeme: morir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 8, head: 9, rel: case}, {surface: Dos, lexeme: dos, n: 9}, {surface: Ríos, lexemes: [{lexeme: río, base: true}, {lexeme: pl}]}]
       reverse: Martí nació en La Habana y murió en Dos Ríos
   translations:
     en: Martí was born in Havana and died (in|at) Dos Ríos.
@@ -57,7 +57,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Murió en el noventa y cinco, luchando por la libertad de Cuba.
-      tokens: [{surface: Murió, lexeme: morir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: en, lexeme: en, n: 2, head: 4, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}}, {surface: noventa, lexeme: noventa, n: 4}, {surface: y, lexeme: y}, {surface: cinco, lexeme: cinco}, {surface: luchando, lexeme: luchar, feats: {VerbForm: Ger}}, {surface: por, lexeme: por, n: 8, head: 10, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 9, head: 10, rel: det}, {surface: libertad, lexeme: libertad, feats: {Number: Sing}, n: 10}, {surface: de, lexeme: de, n: 11, head: 12, rel: case}, {surface: Cuba, lexeme: cuba, n: 12}]
+      tokens: [{surface: Murió, lexemes: [{lexeme: morir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 2, head: 4, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: noventa, lexeme: noventa, n: 4}, {surface: y, lexeme: y}, {surface: cinco, lexeme: cinco}, {surface: luchando, lexemes: [{lexeme: luchar, base: true}, {lexeme: ger}]}, {surface: por, lexeme: por, n: 8, head: 10, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 9, head: 10, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: libertad, lexemes: [{lexeme: libertad, base: true, n: 10}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 11, head: 12, rel: case}, {surface: Cuba, lexeme: cuba, n: 12}]
       reverse: '[Martí] murió en (el noventa y cinco|el 95|mil ochocientos noventa y cinco|1895) luchando por la (libertad de Cuba|independencia de Cuba)'
   translations:
     en: (He|Martí) died in ('95|1895|ninety-five), fighting for (Cuba's freedom|the freedom of Cuba|Cuban freedom|Cuba's independence).
@@ -66,7 +66,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Martí quería que Cuba fuera libre.
-      tokens: [{surface: Martí, lexeme: martí}, {surface: quería, lexeme: querer, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: que, lexeme: que}, {surface: Cuba, lexeme: cuba}, {surface: fuera, lexeme: ser, feats: {Mood: Sub, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: libre, lexeme: libre, feats: {Gender: Fem, Number: Sing}}]
+      tokens: [{surface: Martí, lexeme: martí}, {surface: quería, lexemes: [{lexeme: querer, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: que, lexeme: que}, {surface: Cuba, lexeme: cuba}, {surface: fuera, lexemes: [{lexeme: ser, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: libre, lexemes: [{lexeme: libre, base: true}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: Martí quería que Cuba (fuera|fuese) libre
   translations:
     en: |-
@@ -77,7 +77,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Para Martí, la patria era de todos los cubanos.
-      tokens: [{surface: Para, lexeme: para, n: 1, head: 2, rel: case}, {surface: Martí, lexeme: martí, n: 2}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: patria, lexeme: patria, feats: {Number: Sing}, n: 4}, {surface: era, lexeme: ser, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: de, lexeme: de}, {surface: todos, lexeme: todo, feats: {Gender: Masc, Number: Plur}}, {surface: los, lexeme: el, feats: {Gender: Masc, Number: Plur}}, {surface: cubanos, lexeme: cubano, feats: {Gender: Masc, Number: Plur}}]
+      tokens: [{surface: Para, lexeme: para, n: 1, head: 2, rel: case}, {surface: Martí, lexeme: martí, n: 2}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: patria, lexemes: [{lexeme: patria, base: true, n: 4}, {lexeme: sg}]}, {surface: era, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: de, lexeme: de}, {surface: todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: cubanos, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc}, {lexeme: pl}]}]
       reverse: Para Martí la patria era de todos los cubanos
   translations:
     en: |-
@@ -88,7 +88,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuelo Pepe se llama José, como Martí.
-      tokens: [{surface: Abuelo, lexeme: abuelo, feats: {Number: Sing}}, {surface: Pepe, lexeme: pepe}, {surface: se, lexeme: se}, {surface: llama, lexeme: llamarse, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: José, lexeme: josé}, {surface: como, lexeme: como.like}, {surface: Martí, lexeme: martí}]
+      tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: Pepe, lexeme: pepe}, {surface: se, lexeme: se}, {surface: llama, lexemes: [{lexeme: llamarse, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: José, lexeme: josé}, {surface: como, lexeme: como.like}, {surface: Martí, lexeme: martí}]
       reverse: (Abuelo|El abuelo|Mi abuelo) Pepe se llama José (como|igual que) Martí
   translations:
     en: |-
@@ -99,7 +99,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Martí vivió muchos años en Nueva York.
-      tokens: [{surface: Martí, lexeme: martí}, {surface: vivió, lexeme: vivir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: muchos, lexeme: mucho, feats: {Gender: Masc, Number: Plur}}, {surface: años, lexeme: año, feats: {Number: Plur}}, {surface: en, lexeme: en, n: 5, head: 6, rel: case}, {surface: Nueva, lexeme: nueva-york, n: 6}, {surface: York, lexeme: nueva-york}]
+      tokens: [{surface: Martí, lexeme: martí}, {surface: vivió, lexemes: [{lexeme: vivir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: muchos, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: años, lexemes: [{lexeme: año, base: true}, {lexeme: pl}]}, {surface: en, lexeme: en, n: 5, head: 6, rel: case}, {surface: Nueva, lexeme: nueva-york, n: 6}, {surface: York, lexeme: nueva-york}]
       reverse: |-
         Martí vivió muchos años en Nueva York
         Martí vivió en Nueva York muchos años
@@ -112,7 +112,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Martí era un gran poeta y escribió muchos poemas.
-      tokens: [{surface: Martí, lexeme: martí}, {surface: era, lexeme: ser, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 3, head: 5, rel: det}, {surface: gran, lexeme: grande, feats: {Gender: Masc, Number: Sing}, n: 4, head: 5, rel: amod}, {surface: poeta, lexeme: poeta, feats: {Number: Sing}, n: 5}, {surface: y, lexeme: y}, {surface: escribió, lexeme: escribir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: muchos, lexeme: mucho, feats: {Gender: Masc, Number: Plur}}, {surface: poemas, lexeme: poema, feats: {Number: Plur}}]
+      tokens: [{surface: Martí, lexeme: martí}, {surface: era, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 3, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: gran, lexemes: [{lexeme: grande, base: true, n: 4, head: 5, rel: amod}, {lexeme: masc}, {lexeme: sg}]}, {surface: poeta, lexemes: [{lexeme: poeta, base: true, n: 5}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: escribió, lexemes: [{lexeme: escribir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: muchos, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: poemas, lexemes: [{lexeme: poema, base: true}, {lexeme: pl}]}]
       reverse: Martí (era|fue) un gran poeta y escribió muchos poemas
   translations:
     en: Martí was a great poet and (he wrote|wrote) (many|a lot of|lots of) poems.
@@ -121,7 +121,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Martí escribió los Versos sencillos en Nueva York.
-      tokens: [{surface: Martí, lexeme: martí}, {surface: escribió, lexeme: escribir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 3, head: 4, rel: det}, {surface: Versos, lexeme: verso, feats: {Number: Plur}, n: 4}, {surface: sencillos, lexeme: sencillo, feats: {Gender: Masc, Number: Plur}, n: 5, head: 4, rel: amod}, {surface: en, lexeme: en, n: 6, head: 7, rel: case}, {surface: Nueva, lexeme: nueva-york, n: 7}, {surface: York, lexeme: nueva-york}]
+      tokens: [{surface: Martí, lexeme: martí}, {surface: escribió, lexemes: [{lexeme: escribir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: Versos, lexemes: [{lexeme: verso, base: true, n: 4}, {lexeme: pl}]}, {surface: sencillos, lexemes: [{lexeme: sencillo, base: true, n: 5, head: 4, rel: amod}, {lexeme: masc}, {lexeme: pl}]}, {surface: en, lexeme: en, n: 6, head: 7, rel: case}, {surface: Nueva, lexeme: nueva-york, n: 7}, {surface: York, lexeme: nueva-york}]
       reverse: Martí escribió [los] Versos sencillos en Nueva York
   translations:
     en: Martí wrote (the Versos sencillos|Versos sencillos|the Simple Verses|Simple Verses) in New York.
@@ -132,7 +132,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Cuando yo era niña, leía a Martí con mi padre.
-      tokens: [{surface: Cuando, lexeme: cuando}, {surface: yo, lexeme: yo}, {surface: era, lexeme: ser, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: niña, lexeme: niño, feats: {Gender: Fem, Number: Sing}}, {surface: leía, lexeme: leer, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: a, lexeme: a, n: 6, head: 7, rel: case}, {surface: Martí, lexeme: martí, n: 7}, {surface: con, lexeme: con, n: 8, head: 10, rel: case}, {surface: mi, lexeme: mi, feats: {Gender: Masc, Number: Sing}, n: 9, head: 10, rel: det}, {surface: padre, lexeme: padre, feats: {Number: Sing}, n: 10}]
+      tokens: [{surface: Cuando, lexeme: cuando}, {surface: yo, lexeme: yo}, {surface: era, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: niña, lexemes: [{lexeme: niño, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: leía, lexemes: [{lexeme: leer, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: a, lexeme: a, n: 6, head: 7, rel: case}, {surface: Martí, lexeme: martí, n: 7}, {surface: con, lexeme: con, n: 8, head: 10, rel: case}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 9, head: 10, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: padre, lexemes: [{lexeme: padre, base: true, n: 10}, {lexeme: sg}]}]
       reverse: |-
         Cuando [yo] era (niña|chiquita) leía a Martí con mi (padre|papá)
         [Yo] leía a Martí con mi (padre|papá) cuando era (niña|chiquita)
@@ -146,7 +146,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: La Edad de Oro es el libro de Martí para los niños.
-      tokens: [{surface: La, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 1, head: 2, rel: det}, {surface: Edad, lexeme: edad-de-oro, n: 2}, {surface: de, lexeme: edad-de-oro}, {surface: Oro, lexeme: edad-de-oro}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 6, head: 7, rel: det}, {surface: libro, lexeme: libro, feats: {Number: Sing}, n: 7}, {surface: de, lexeme: de, n: 8, head: 9, rel: case}, {surface: Martí, lexeme: martí, n: 9}, {surface: para, lexeme: para, n: 10, head: 12, rel: case}, {surface: los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 11, head: 12, rel: det}, {surface: niños, lexeme: niño, feats: {Gender: Masc, Number: Plur}, n: 12}]
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Edad, lexeme: edad-de-oro, n: 2}, {surface: de, lexeme: edad-de-oro}, {surface: Oro, lexeme: edad-de-oro}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: libro, lexemes: [{lexeme: libro, base: true, n: 7}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 8, head: 9, rel: case}, {surface: Martí, lexeme: martí, n: 9}, {surface: para, lexeme: para, n: 10, head: 12, rel: case}, {surface: los, lexemes: [{lexeme: el, base: true, n: 11, head: 12, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: niños, lexemes: [{lexeme: niño, base: true, n: 12}, {lexeme: masc}, {lexeme: pl}]}]
       reverse: La Edad de Oro es el libro de Martí para [los] niños
   translations:
     en: |-
@@ -157,7 +157,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela me pidió que leyera un poema de Martí.
-      tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: me, lexeme: me}, {surface: pidió, lexeme: pedir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: que, lexeme: que}, {surface: leyera, lexeme: leer, feats: {Mood: Sub, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 6, head: 7, rel: det}, {surface: poema, lexeme: poema, feats: {Number: Sing}, n: 7}, {surface: de, lexeme: de, n: 8, head: 9, rel: case}, {surface: Martí, lexeme: martí, n: 9}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: me, lexeme: me}, {surface: pidió, lexemes: [{lexeme: pedir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: que, lexeme: que}, {surface: leyera, lexemes: [{lexeme: leer, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: poema, lexemes: [{lexeme: poema, base: true, n: 7}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 8, head: 9, rel: case}, {surface: Martí, lexeme: martí, n: 9}]
       reverse: (Abuela|La abuela|Mi abuela) me pidió que (leyera|leyese) un poema de Martí
   translations:
     en: (Grandma|Grandmother|Abuela|My grandma|My grandmother) asked me to read (a poem by Martí|a Martí poem|one of Martí's poems).
@@ -166,7 +166,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Martí escribe como si hablara con un amigo.
-      tokens: [{surface: Martí, lexeme: martí}, {surface: escribe, lexeme: escribir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: como, lexeme: como.like}, {surface: si, lexeme: si}, {surface: hablara, lexeme: hablar, feats: {Mood: Sub, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: con, lexeme: con, n: 6, head: 8, rel: case}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 7, head: 8, rel: det}, {surface: amigo, lexeme: amigo, feats: {Number: Sing}, n: 8}]
+      tokens: [{surface: Martí, lexeme: martí}, {surface: escribe, lexemes: [{lexeme: escribir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: como, lexeme: como.like}, {surface: si, lexeme: si}, {surface: hablara, lexemes: [{lexeme: hablar, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: con, lexeme: con, n: 6, head: 8, rel: case}, {surface: un, lexemes: [{lexeme: un, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: amigo, lexemes: [{lexeme: amigo, base: true, n: 8}, {lexeme: sg}]}]
       reverse: |-
         Martí escribe como si (hablara|hablase|estuviera hablando) con un amigo
         Martí escribe como si estuviese hablando con un amigo
@@ -177,7 +177,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuelo Pepe es un hombre sincero.
-      tokens: [{surface: Abuelo, lexeme: abuelo, feats: {Number: Sing}}, {surface: Pepe, lexeme: pepe}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 4, head: 5, rel: det}, {surface: hombre, lexeme: hombre, feats: {Number: Sing}, n: 5}, {surface: sincero, lexeme: sincero, feats: {Gender: Masc, Number: Sing}, n: 6, head: 5, rel: amod}]
+      tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: Pepe, lexeme: pepe}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: hombre, lexemes: [{lexeme: hombre, base: true, n: 5}, {lexeme: sg}]}, {surface: sincero, lexemes: [{lexeme: sincero, base: true, n: 6, head: 5, rel: amod}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: (Abuelo|El abuelo|Mi abuelo) Pepe es un hombre sincero
   translations:
     en: (Grandpa|Grandfather|Abuelo|My grandpa|My grandfather) Pepe is (a sincere|an honest) man.
@@ -188,7 +188,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: 'Yo soy sincera, mi''jo: digo lo que pienso.'
-      tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: sincera, lexeme: sincero, feats: {Gender: Fem, Number: Sing}}, {surface: mi'jo, lexeme: mijo, feats: {Gender: Masc, Number: Sing}}, {surface: digo, lexeme: decir, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: lo, lexeme: lo-que}, {surface: que, lexeme: lo-que}, {surface: pienso, lexeme: pensar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sincera, lexemes: [{lexeme: sincero, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: digo, lexemes: [{lexeme: decir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: lo, lexeme: lo-que}, {surface: que, lexeme: lo-que}, {surface: pienso, lexemes: [{lexeme: pensar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: '[Yo] soy sincera (mi''jo|mi hijo) [y] digo lo que pienso'
   translations:
     en: |-
@@ -199,7 +199,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: En Cuba, las palmas crecen en todo el campo.
-      tokens: [{surface: En, lexeme: en, n: 1, head: 2, rel: case}, {surface: Cuba, lexeme: cuba, n: 2}, {surface: las, lexeme: el, feats: {Gender: Fem, Number: Plur}, n: 3, head: 4, rel: det}, {surface: palmas, lexeme: palma, feats: {Number: Plur}, n: 4}, {surface: crecen, lexeme: crecer, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: en, lexeme: en, n: 6, head: 9, rel: case}, {surface: todo, lexeme: todo, feats: {Gender: Masc, Number: Sing}, n: 7, head: 9, rel: det}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 8, head: 9, rel: det}, {surface: campo, lexeme: campo, feats: {Number: Sing}, n: 9}]
+      tokens: [{surface: En, lexeme: en, n: 1, head: 2, rel: case}, {surface: Cuba, lexeme: cuba, n: 2}, {surface: las, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: palmas, lexemes: [{lexeme: palma, base: true, n: 4}, {lexeme: pl}]}, {surface: crecen, lexemes: [{lexeme: crecer, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: en, lexeme: en, n: 6, head: 9, rel: case}, {surface: todo, lexemes: [{lexeme: todo, base: true, n: 7, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: campo, lexemes: [{lexeme: campo, base: true, n: 9}, {lexeme: sg}]}]
       reverse: |-
         En Cuba las palmas crecen (en|por) todo el campo
         Las palmas crecen (en|por) todo el campo (en Cuba|cubano)
@@ -213,7 +213,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Daniel creció en Hialeah, lejos de las palmas de Cuba.
-      tokens: [{surface: Daniel, lexeme: daniel}, {surface: creció, lexeme: crecer, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: en, lexeme: en, n: 3, head: 4, rel: case}, {surface: Hialeah, lexeme: hialeah, n: 4}, {surface: lejos, lexeme: lejos}, {surface: de, lexeme: de, n: 6, head: 8, rel: case}, {surface: las, lexeme: el, feats: {Gender: Fem, Number: Plur}, n: 7, head: 8, rel: det}, {surface: palmas, lexeme: palma, feats: {Number: Plur}, n: 8}, {surface: de, lexeme: de, n: 9, head: 10, rel: case}, {surface: Cuba, lexeme: cuba, n: 10}]
+      tokens: [{surface: Daniel, lexeme: daniel}, {surface: creció, lexemes: [{lexeme: crecer, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 3, head: 4, rel: case}, {surface: Hialeah, lexeme: hialeah, n: 4}, {surface: lejos, lexeme: lejos}, {surface: de, lexeme: de, n: 6, head: 8, rel: case}, {surface: las, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: palmas, lexemes: [{lexeme: palma, base: true, n: 8}, {lexeme: pl}]}, {surface: de, lexeme: de, n: 9, head: 10, rel: case}, {surface: Cuba, lexeme: cuba, n: 10}]
       reverse: Daniel creció en Hialeah lejos de las palmas (de Cuba|cubanas)
   translations:
     en: |-
@@ -224,7 +224,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Martí escribía sus versos con el alma.
-      tokens: [{surface: Martí, lexeme: martí}, {surface: escribía, lexeme: escribir, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: sus, lexeme: su, feats: {Gender: Masc, Number: Plur}, n: 3, head: 4, rel: det}, {surface: versos, lexeme: verso, feats: {Number: Plur}, n: 4}, {surface: con, lexeme: con, n: 5, head: 7, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}}, {surface: alma, lexeme: alma, feats: {Number: Sing}, n: 7}]
+      tokens: [{surface: Martí, lexeme: martí}, {surface: escribía, lexemes: [{lexeme: escribir, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: sus, lexemes: [{lexeme: su, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: versos, lexemes: [{lexeme: verso, base: true, n: 4}, {lexeme: pl}]}, {surface: con, lexeme: con, n: 5, head: 7, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: alma, lexemes: [{lexeme: alma, base: true, n: 7}, {lexeme: sg}]}]
       reverse: Martí escribía sus versos con (el alma|toda el alma|toda su alma)
   translations:
     en: Martí wrote his (verses|poems|poetry) (from the soul|from the heart|with his soul|with all his soul|with all his heart).
@@ -233,7 +233,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ese poema me llegó al alma, abuela.
-      tokens: [{surface: Ese, lexeme: ese, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: poema, lexeme: poema, feats: {Number: Sing}, n: 2}, {surface: me, lexeme: me}, {surface: llegó, lexeme: llegar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: al, lexeme: al, n: 5, head: 6, rel: case}, {surface: alma, lexeme: alma, feats: {Number: Sing}, n: 6}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}}]
+      tokens: [{surface: Ese, lexemes: [{lexeme: ese, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: poema, lexemes: [{lexeme: poema, base: true, n: 2}, {lexeme: sg}]}, {surface: me, lexeme: me}, {surface: llegó, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: al, lexeme: al, n: 5, head: 6, rel: case}, {surface: alma, lexemes: [{lexeme: alma, base: true, n: 6}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: (Ese|Este) poema me llegó al alma [abuela]
   translations:
     en: |-
@@ -244,7 +244,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Todo el mundo conoce la Guantanamera.
-      tokens: [{surface: Todo, lexeme: todo, feats: {Gender: Masc, Number: Sing}, n: 1, head: 3, rel: det}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 2, head: 3, rel: det}, {surface: mundo, lexeme: mundo, feats: {Number: Sing}, n: 3}, {surface: conoce, lexeme: conocer, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 5, head: 6, rel: det}, {surface: Guantanamera, lexeme: guantanamera, n: 6}]
+      tokens: [{surface: Todo, lexemes: [{lexeme: todo, base: true, n: 1, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: mundo, lexemes: [{lexeme: mundo, base: true, n: 3}, {lexeme: sg}]}, {surface: conoce, lexemes: [{lexeme: conocer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Guantanamera, lexeme: guantanamera, n: 6}]
       reverse: Todo el mundo (conoce|se sabe) la Guantanamera
   translations:
     en: (Everybody|Everyone|The whole world) knows (Guantanamera|the Guantanamera|the song Guantanamera).
@@ -253,7 +253,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Los versos de la Guantanamera son de Martí.
-      tokens: [{surface: Los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 1, head: 2, rel: det}, {surface: versos, lexeme: verso, feats: {Number: Plur}, n: 2}, {surface: de, lexeme: de, n: 3, head: 5, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: Guantanamera, lexeme: guantanamera, n: 5}, {surface: son, lexeme: ser, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: de, lexeme: de, n: 7, head: 8, rel: case}, {surface: Martí, lexeme: martí, n: 8}]
+      tokens: [{surface: Los, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: versos, lexemes: [{lexeme: verso, base: true, n: 2}, {lexeme: pl}]}, {surface: de, lexeme: de, n: 3, head: 5, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Guantanamera, lexeme: guantanamera, n: 5}, {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: de, lexeme: de, n: 7, head: 8, rel: case}, {surface: Martí, lexeme: martí, n: 8}]
       reverse: Los versos de la Guantanamera son de Martí
   translations:
     en: |-
@@ -264,7 +264,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Daniel canta la Guantanamera, pero nunca ha leído a Martí.
-      tokens: [{surface: Daniel, lexeme: daniel}, {surface: canta, lexeme: cantar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: Guantanamera, lexeme: guantanamera, n: 4}, {surface: pero, lexeme: pero}, {surface: nunca, lexeme: nunca}, {surface: ha, lexeme: haber, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: leído, lexeme: leer, feats: {Tense: Past, VerbForm: Part}}, {surface: a, lexeme: a, n: 9, head: 10, rel: case}, {surface: Martí, lexeme: martí, n: 10}]
+      tokens: [{surface: Daniel, lexeme: daniel}, {surface: canta, lexemes: [{lexeme: cantar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Guantanamera, lexeme: guantanamera, n: 4}, {surface: pero, lexeme: pero}, {surface: nunca, lexeme: nunca}, {surface: ha, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: leído, lexemes: [{lexeme: leer, base: true}, {lexeme: part}]}, {surface: a, lexeme: a, n: 9, head: 10, rel: case}, {surface: Martí, lexeme: martí, n: 10}]
       reverse: |-
         Daniel canta la Guantanamera pero nunca ha leído a Martí
         Daniel canta la Guantanamera, pero no ha leído nunca a Martí
@@ -275,7 +275,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: En la escuela, Abuela aprendió los versos de memoria.
-      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 2, head: 3, rel: det}, {surface: escuela, lexeme: escuela, feats: {Number: Sing}, n: 3}, {surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: aprendió, lexeme: aprender, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 6, head: 7, rel: det}, {surface: versos, lexeme: verso, feats: {Number: Plur}, n: 7}, {surface: de, lexeme: de, n: 8, head: 9, rel: case}, {surface: memoria, lexeme: memoria, feats: {Number: Sing}, n: 9}]
+      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true, n: 3}, {lexeme: sg}]}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: aprendió, lexemes: [{lexeme: aprender, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: versos, lexemes: [{lexeme: verso, base: true, n: 7}, {lexeme: pl}]}, {surface: de, lexeme: de, n: 8, head: 9, rel: case}, {surface: memoria, lexemes: [{lexeme: memoria, base: true, n: 9}, {lexeme: sg}]}]
       reverse: |-
         En la escuela (Abuela|la abuela|mi abuela) (aprendió|se aprendió) los versos de memoria
         (Abuela|La abuela|Mi abuela) (aprendió|se aprendió) los versos de memoria en la escuela
@@ -288,7 +288,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El padre de Abuela quería que ella supiera los versos de memoria.
-      tokens: [{surface: El, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: padre, lexeme: padre, feats: {Number: Sing}, n: 2}, {surface: de, lexeme: de, n: 3, head: 4, rel: case}, {surface: Abuela, lexeme: abuela, feats: {Number: Sing}, n: 4}, {surface: quería, lexeme: querer, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: que, lexeme: que}, {surface: ella, lexeme: ella, feats: {Gender: Fem, Number: Sing}}, {surface: supiera, lexeme: saber, feats: {Mood: Sub, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 9, head: 10, rel: det}, {surface: versos, lexeme: verso, feats: {Number: Plur}, n: 10}, {surface: de, lexeme: de, n: 11, head: 12, rel: case}, {surface: memoria, lexeme: memoria, feats: {Number: Sing}, n: 12}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: padre, lexemes: [{lexeme: padre, base: true, n: 2}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 3, head: 4, rel: case}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true, n: 4}, {lexeme: sg}]}, {surface: quería, lexemes: [{lexeme: querer, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: que, lexeme: que}, {surface: ella, lexeme: ella, feats: {Gender: Fem, Number: Sing}}, {surface: supiera, lexemes: [{lexeme: saber, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 9, head: 10, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: versos, lexemes: [{lexeme: verso, base: true, n: 10}, {lexeme: pl}]}, {surface: de, lexeme: de, n: 11, head: 12, rel: case}, {surface: memoria, lexemes: [{lexeme: memoria, base: true, n: 12}, {lexeme: sg}]}]
       reverse: El (padre|papá) de (Abuela|la abuela|mi abuela) quería que [ella] (supiera|supiese|se supiera|se supiese) los versos de memoria
   translations:
     en: (Grandma's|Grandmother's|Abuela's|My grandma's|My grandmother's) father wanted her to know the (verses|poems|lines) by heart.
@@ -297,7 +297,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela, no entiendo esta palabra.
-      tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: 'no', lexeme: 'no'}, {surface: entiendo, lexeme: entender, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: esta, lexeme: este, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: palabra, lexeme: palabra, feats: {Number: Sing}, n: 5}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: 'no', lexeme: 'no'}, {surface: entiendo, lexemes: [{lexeme: entender, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: esta, lexemes: [{lexeme: este, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: palabra, lexemes: [{lexeme: palabra, base: true, n: 5}, {lexeme: sg}]}]
       reverse: '[Abuela] [yo] no (entiendo|comprendo) esta palabra'
   translations:
     en: (Grandma|Abuela), I (don't|do not) understand this word.
@@ -308,7 +308,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Lili, ¿tú te sabías los versos de memoria cuando eras niña?
-      tokens: [{surface: Lili, lexeme: lili}, {surface: tú, lexeme: tú}, {surface: te, lexeme: te}, {surface: sabías, lexeme: saber, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Imp, VerbForm: Fin}}, {surface: los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 5, head: 6, rel: det}, {surface: versos, lexeme: verso, feats: {Number: Plur}, n: 6}, {surface: de, lexeme: de, n: 7, head: 8, rel: case}, {surface: memoria, lexeme: memoria, feats: {Number: Sing}, n: 8}, {surface: cuando, lexeme: cuando}, {surface: eras, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Imp, VerbForm: Fin}}, {surface: niña, lexeme: niño, feats: {Gender: Fem, Number: Sing}}]
+      tokens: [{surface: Lili, lexeme: lili}, {surface: tú, lexeme: tú}, {surface: te, lexeme: te}, {surface: sabías, lexemes: [{lexeme: saber, base: true}, {lexeme: impf}, {lexeme: 2sg}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: versos, lexemes: [{lexeme: verso, base: true, n: 6}, {lexeme: pl}]}, {surface: de, lexeme: de, n: 7, head: 8, rel: case}, {surface: memoria, lexemes: [{lexeme: memoria, base: true, n: 8}, {lexeme: sg}]}, {surface: cuando, lexeme: cuando}, {surface: eras, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: 2sg}]}, {surface: niña, lexemes: [{lexeme: niño, base: true}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: Lili (tú te sabías|te sabías [tú]|tú sabías|sabías [tú]) los versos de memoria cuando eras (niña|chiquita)
   translations:
     en: Lili, did you know the (verses|poems|lines) by heart when you were (a girl|a little girl|a child|little)?
@@ -317,7 +317,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela cultiva rosas blancas en el patio.
-      tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: cultiva, lexeme: cultivar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: rosas, lexeme: rosa, feats: {Number: Plur}, n: 3}, {surface: blancas, lexeme: blanco, feats: {Gender: Fem, Number: Plur}, n: 4, head: 3, rel: amod}, {surface: en, lexeme: en, n: 5, head: 7, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 6, head: 7, rel: det}, {surface: patio, lexeme: patio, feats: {Number: Sing}, n: 7}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: cultiva, lexemes: [{lexeme: cultivar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: rosas, lexemes: [{lexeme: rosa, base: true, n: 3}, {lexeme: pl}]}, {surface: blancas, lexemes: [{lexeme: blanco, base: true, n: 4, head: 3, rel: amod}, {lexeme: fem}, {lexeme: pl}]}, {surface: en, lexeme: en, n: 5, head: 7, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: patio, lexemes: [{lexeme: patio, base: true, n: 7}, {lexeme: sg}]}]
       reverse: (Abuela|La abuela|Mi abuela) (cultiva|siembra|tiene) rosas blancas en el patio
   translations:
     en: (Grandma|Grandmother|Abuela|My grandma|My grandmother) (grows|cultivates) white roses in the (yard|backyard|garden).
@@ -326,7 +326,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: En Miami hace calor en enero y en julio.
-      tokens: [{surface: En, lexeme: en, n: 1, head: 2, rel: case}, {surface: Miami, lexeme: miami, n: 2}, {surface: hace, lexeme: hacer, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: calor, lexeme: calor, feats: {Number: Sing}}, {surface: en, lexeme: en, n: 5, head: 6, rel: case}, {surface: enero, lexeme: enero, n: 6}, {surface: y, lexeme: y}, {surface: en, lexeme: en, n: 8, head: 9, rel: case}, {surface: julio, lexeme: julio, n: 9}]
+      tokens: [{surface: En, lexeme: en, n: 1, head: 2, rel: case}, {surface: Miami, lexeme: miami, n: 2}, {surface: hace, lexemes: [{lexeme: hacer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: calor, lexemes: [{lexeme: calor, base: true}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 5, head: 6, rel: case}, {surface: enero, lexeme: enero, n: 6}, {surface: y, lexeme: y}, {surface: en, lexeme: en, n: 8, head: 9, rel: case}, {surface: julio, lexeme: julio, n: 9}]
       reverse: En Miami hace calor (en enero y [en] julio|en julio y [en] enero)
   translations:
     en: In Miami (it's|it is) hot (in January and [in] July|in July and [in] January).
@@ -337,7 +337,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Un amigo sincero te da la mano cuando la necesitas.
-      tokens: [{surface: Un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: amigo, lexeme: amigo, feats: {Number: Sing}, n: 2}, {surface: sincero, lexeme: sincero, feats: {Gender: Masc, Number: Sing}, n: 3, head: 2, rel: amod}, {surface: te, lexeme: te}, {surface: da, lexeme: dar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 6, head: 7, rel: det}, {surface: mano, lexeme: mano, feats: {Number: Sing}, n: 7}, {surface: cuando, lexeme: cuando}, {surface: la, lexeme: lo, feats: {Gender: Fem, Number: Sing}}, {surface: necesitas, lexeme: necesitar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Un, lexemes: [{lexeme: un, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: amigo, lexemes: [{lexeme: amigo, base: true, n: 2}, {lexeme: sg}]}, {surface: sincero, lexemes: [{lexeme: sincero, base: true, n: 3, head: 2, rel: amod}, {lexeme: masc}, {lexeme: sg}]}, {surface: te, lexeme: te}, {surface: da, lexemes: [{lexeme: dar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: mano, lexemes: [{lexeme: mano, base: true, n: 7}, {lexeme: sg}]}, {surface: cuando, lexeme: cuando}, {surface: la, lexemes: [{lexeme: lo, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: necesitas, lexemes: [{lexeme: necesitar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       reverse: Un amigo sincero te da la mano cuando la necesitas
   translations:
     en: A (sincere|true|real) friend (gives you a hand|lends you a hand|helps you) when you need it.
@@ -346,7 +346,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: 'Yasiel es un muchacho franco: siempre dice la verdad.'
-      tokens: [{surface: Yasiel, lexeme: yasiel}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: muchacho, lexeme: muchacho, feats: {Gender: Masc, Number: Sing}, n: 4}, {surface: franco, lexeme: franco, feats: {Gender: Masc, Number: Sing}, n: 5, head: 4, rel: amod}, {surface: siempre, lexeme: siempre}, {surface: dice, lexeme: decir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 8, head: 9, rel: det}, {surface: verdad, lexeme: verdad, feats: {Number: Sing}, n: 9}]
+      tokens: [{surface: Yasiel, lexeme: yasiel}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: muchacho, lexemes: [{lexeme: muchacho, base: true, n: 4}, {lexeme: masc}, {lexeme: sg}]}, {surface: franco, lexemes: [{lexeme: franco, base: true, n: 5, head: 4, rel: amod}, {lexeme: masc}, {lexeme: sg}]}, {surface: siempre, lexeme: siempre}, {surface: dice, lexemes: [{lexeme: decir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: verdad, lexemes: [{lexeme: verdad, base: true, n: 9}, {lexeme: sg}]}]
       reverse: Yasiel es un (muchacho|joven) franco [y] siempre dice la verdad
   translations:
     en: |-
@@ -359,7 +359,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Para serte franco, abuela, yo nunca había leído a Martí.
-      tokens: [{surface: Para, lexeme: para}, {surface: serte, lexemes: [{lexeme: ser, surface: ser, base: true, feats: {VerbForm: Inf}}, {lexeme: te, surface: te}]}, {surface: franco, lexeme: franco, feats: {Gender: Masc, Number: Sing}}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: yo, lexeme: yo}, {surface: nunca, lexeme: nunca}, {surface: había, lexeme: haber, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: leído, lexeme: leer, feats: {Tense: Past, VerbForm: Part}}, {surface: a, lexeme: a, n: 10, head: 11, rel: case}, {surface: Martí, lexeme: martí, n: 11}]
+      tokens: [{surface: Para, lexeme: para}, {surface: serte, lexemes: [{lexeme: ser, surface: ser, base: true}, {lexeme: inf}, {lexeme: te, surface: te}]}, {surface: franco, lexemes: [{lexeme: franco, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: yo, lexeme: yo}, {surface: nunca, lexeme: nunca}, {surface: había, lexemes: [{lexeme: haber, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: leído, lexemes: [{lexeme: leer, base: true}, {lexeme: part}]}, {surface: a, lexeme: a, n: 10, head: 11, rel: case}, {surface: Martí, lexeme: martí, n: 11}]
       reverse: |-
         Para serte (franco|sincero) [abuela] [yo] nunca había leído a Martí
         Para serte franco, abuela, yo no había leído nunca a Martí
@@ -373,7 +373,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Para serte franca, mi'jo, yo lloro cuando leo ese poema.
-      tokens: [{surface: Para, lexeme: para}, {surface: serte, lexemes: [{lexeme: ser, surface: ser, base: true, feats: {VerbForm: Inf}}, {lexeme: te, surface: te}]}, {surface: franca, lexeme: franco, feats: {Gender: Fem, Number: Sing}}, {surface: mi'jo, lexeme: mijo, feats: {Gender: Masc, Number: Sing}}, {surface: yo, lexeme: yo}, {surface: lloro, lexeme: llorar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: cuando, lexeme: cuando}, {surface: leo, lexeme: leer, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: ese, lexeme: ese, feats: {Gender: Masc, Number: Sing}, n: 10, head: 11, rel: det}, {surface: poema, lexeme: poema, feats: {Number: Sing}, n: 11}]
+      tokens: [{surface: Para, lexeme: para}, {surface: serte, lexemes: [{lexeme: ser, surface: ser, base: true}, {lexeme: inf}, {lexeme: te, surface: te}]}, {surface: franca, lexemes: [{lexeme: franco, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: yo, lexeme: yo}, {surface: lloro, lexemes: [{lexeme: llorar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cuando, lexeme: cuando}, {surface: leo, lexemes: [{lexeme: leer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ese, lexemes: [{lexeme: ese, base: true, n: 10, head: 11, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: poema, lexemes: [{lexeme: poema, base: true, n: 11}, {lexeme: sg}]}]
       reverse: |-
         Para serte (franca|sincera) (mi'jo|mi hijo) [yo] lloro (cuando leo|cada vez que leo) (ese|este) poema
         Para ser franca, mi'jo, yo lloro cuando leo ese poema
@@ -384,7 +384,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Martí cultivaba la rosa blanca también para el hombre cruel.
-      tokens: [{surface: Martí, lexeme: martí}, {surface: cultivaba, lexeme: cultivar, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: rosa, lexeme: rosa, feats: {Number: Sing}, n: 4}, {surface: blanca, lexeme: blanco, feats: {Gender: Fem, Number: Sing}, n: 5, head: 4, rel: amod}, {surface: también, lexeme: también}, {surface: para, lexeme: para, n: 7, head: 9, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 8, head: 9, rel: det}, {surface: hombre, lexeme: hombre, feats: {Number: Sing}, n: 9}, {surface: cruel, lexeme: cruel, feats: {Gender: Masc, Number: Sing}, n: 10, head: 9, rel: amod}]
+      tokens: [{surface: Martí, lexeme: martí}, {surface: cultivaba, lexemes: [{lexeme: cultivar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: rosa, lexemes: [{lexeme: rosa, base: true, n: 4}, {lexeme: sg}]}, {surface: blanca, lexemes: [{lexeme: blanco, base: true, n: 5, head: 4, rel: amod}, {lexeme: fem}, {lexeme: sg}]}, {surface: también, lexeme: también}, {surface: para, lexeme: para, n: 7, head: 9, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: hombre, lexemes: [{lexeme: hombre, base: true, n: 9}, {lexeme: sg}]}, {surface: cruel, lexemes: [{lexeme: cruel, base: true, n: 10, head: 9, rel: amod}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         Martí cultivaba la rosa blanca también para el (hombre cruel|cruel)
         Martí cultivaba la rosa blanca para el (hombre cruel|cruel) también
@@ -395,7 +395,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: En el poema, Martí perdona hasta al hombre cruel.
-      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 2, head: 3, rel: det}, {surface: poema, lexeme: poema, feats: {Number: Sing}, n: 3}, {surface: Martí, lexeme: martí}, {surface: perdona, lexeme: perdonar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: hasta, lexeme: hasta}, {surface: al, lexeme: al, n: 7, head: 8, rel: case}, {surface: hombre, lexeme: hombre, feats: {Number: Sing}, n: 8}, {surface: cruel, lexeme: cruel, feats: {Gender: Masc, Number: Sing}, n: 9, head: 8, rel: amod}]
+      tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: poema, lexemes: [{lexeme: poema, base: true, n: 3}, {lexeme: sg}]}, {surface: Martí, lexeme: martí}, {surface: perdona, lexemes: [{lexeme: perdonar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: hasta, lexeme: hasta}, {surface: al, lexeme: al, n: 7, head: 8, rel: case}, {surface: hombre, lexemes: [{lexeme: hombre, base: true, n: 8}, {lexeme: sg}]}, {surface: cruel, lexemes: [{lexeme: cruel, base: true, n: 9, head: 8, rel: amod}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: En el poema Martí perdona (hasta|incluso|aun) al (hombre cruel|cruel)
   translations:
     en: In the poem, Martí forgives even the cruel (man|one).
@@ -426,7 +426,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Ven, Daniel. Te voy a leer unos versos de Martí.
-          tokens: [{surface: Ven, lexeme: venir, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {surface: Daniel, lexeme: daniel}, {surface: Te, lexeme: te}, {surface: voy, lexeme: ir, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a}, {surface: leer, lexeme: leer, feats: {VerbForm: Inf}}, {surface: unos, lexeme: un, feats: {Gender: Masc, Number: Plur}, n: 7, head: 8, rel: det}, {surface: versos, lexeme: verso, feats: {Number: Plur}, n: 8}, {surface: de, lexeme: de, n: 9, head: 10, rel: case}, {surface: Martí, lexeme: martí, n: 10}]
+          tokens: [{surface: Ven, lexemes: [{lexeme: venir, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: Daniel, lexeme: daniel}, {surface: Te, lexeme: te}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: leer, lexemes: [{lexeme: leer, base: true}, {lexeme: inf}]}, {surface: unos, lexemes: [{lexeme: un, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: versos, lexemes: [{lexeme: verso, base: true, n: 8}, {lexeme: pl}]}, {surface: de, lexeme: de, n: 9, head: 10, rel: case}, {surface: Martí, lexeme: martí, n: 10}]
       translations:
         en: Come here, Daniel. I'm going to read you some of Martí's verses.
   - line:
@@ -434,7 +434,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Yo me sé la Guantanamera, pero nunca he leído a Martí.
-          tokens: [{surface: Yo, lexeme: yo}, {surface: me, lexeme: me}, {surface: sé, lexeme: saber, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: Guantanamera, lexeme: guantanamera, n: 5}, {surface: pero, lexeme: pero}, {surface: nunca, lexeme: nunca}, {surface: he, lexeme: haber, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: leído, lexeme: leer, feats: {Tense: Past, VerbForm: Part}}, {surface: a, lexeme: a, n: 10, head: 11, rel: case}, {surface: Martí, lexeme: martí, n: 11}]
+          tokens: [{surface: Yo, lexeme: yo}, {surface: me, lexeme: me}, {surface: sé, lexemes: [{lexeme: saber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Guantanamera, lexeme: guantanamera, n: 5}, {surface: pero, lexeme: pero}, {surface: nunca, lexeme: nunca}, {surface: he, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: leído, lexemes: [{lexeme: leer, base: true}, {lexeme: part}]}, {surface: a, lexeme: a, n: 10, head: 11, rel: case}, {surface: Martí, lexeme: martí, n: 11}]
       translations:
         en: I know Guantanamera by heart, but I've never read Martí.
   - line:
@@ -442,7 +442,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Mi padre me leía estos versos en el bohío. Oye, mi'jo.
-          tokens: [{surface: Mi, lexeme: mi, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: padre, lexeme: padre, feats: {Number: Sing}, n: 2}, {surface: me, lexeme: me}, {surface: leía, lexeme: leer, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: estos, lexeme: este, feats: {Gender: Masc, Number: Plur}, n: 5, head: 6, rel: det}, {surface: versos, lexeme: verso, feats: {Number: Plur}, n: 6}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 8, head: 9, rel: det}, {surface: bohío, lexeme: bohío, feats: {Number: Sing}, n: 9}, {surface: Oye, lexeme: oír, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {surface: mi'jo, lexeme: mijo, feats: {Gender: Masc, Number: Sing}}]
+          tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: padre, lexemes: [{lexeme: padre, base: true, n: 2}, {lexeme: sg}]}, {surface: me, lexeme: me}, {surface: leía, lexemes: [{lexeme: leer, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: estos, lexemes: [{lexeme: este, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: versos, lexemes: [{lexeme: verso, base: true, n: 6}, {lexeme: pl}]}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: bohío, lexemes: [{lexeme: bohío, base: true, n: 9}, {lexeme: sg}]}, {surface: Oye, lexemes: [{lexeme: oír, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       translations:
         en: My father used to read me these verses in the bohío. Listen, sweetheart.
   - line:
@@ -451,7 +451,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Yo soy un hombre sincero
-          tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: hombre, lexeme: hombre, feats: {Number: Sing}, n: 4}, {surface: sincero, lexeme: sincero, feats: {Gender: Masc, Number: Sing}, n: 5, head: 4, rel: amod}]
+          tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: hombre, lexemes: [{lexeme: hombre, base: true, n: 4}, {lexeme: sg}]}, {surface: sincero, lexemes: [{lexeme: sincero, base: true, n: 5, head: 4, rel: amod}, {lexeme: masc}, {lexeme: sg}]}]
       translations:
         en: I am a sincere man
   - line:
@@ -464,7 +464,7 @@ stories:
       forms:
         es-Latn/standard:
           text: De donde crece la palma.
-          tokens: [{surface: De, lexeme: de}, {surface: donde, lexeme: donde}, {surface: crece, lexeme: crecer, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: palma, lexeme: palma, feats: {Number: Sing}, n: 5}]
+          tokens: [{surface: De, lexeme: de}, {surface: donde, lexeme: donde}, {surface: crece, lexemes: [{lexeme: crecer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: palma, lexemes: [{lexeme: palma, base: true, n: 5}, {lexeme: sg}]}]
       translations:
         en: from where the palm tree grows,
   - line:
@@ -472,7 +472,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Y antes de morirme quiero
-          tokens: [{surface: Y, lexeme: y}, {surface: antes, lexeme: antes}, {surface: de, lexeme: de}, {surface: morirme, lexemes: [{lexeme: morir, surface: morir, base: true, feats: {VerbForm: Inf}}, {lexeme: me, surface: me}]}, {surface: quiero, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}]
+          tokens: [{surface: Y, lexeme: y}, {surface: antes, lexeme: antes}, {surface: de, lexeme: de}, {surface: morirme, lexemes: [{lexeme: morir, surface: morir, base: true}, {lexeme: inf}, {lexeme: me, surface: me}]}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       translations:
         en: and before I die I want
   - line:
@@ -480,7 +480,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Echar mis versos del alma.
-          tokens: [{surface: Echar, lexeme: echar, feats: {VerbForm: Inf}}, {surface: mis, lexeme: mi, feats: {Gender: Masc, Number: Plur}, n: 2, head: 3, rel: det}, {surface: versos, lexeme: verso, feats: {Number: Plur}, n: 3}, {surface: del, lexeme: del, n: 4, head: 5, rel: case}, {surface: alma, lexeme: alma, feats: {Number: Sing}, n: 5}]
+          tokens: [{surface: Echar, lexemes: [{lexeme: echar, base: true}, {lexeme: inf}]}, {surface: mis, lexemes: [{lexeme: mi, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: versos, lexemes: [{lexeme: verso, base: true, n: 3}, {lexeme: pl}]}, {surface: del, lexeme: del, n: 4, head: 5, rel: case}, {surface: alma, lexemes: [{lexeme: alma, base: true, n: 5}, {lexeme: sg}]}]
       translations:
         en: to pour the verses out of my soul.
   # END MARTI I 1-4
@@ -498,7 +498,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Pero esos son los versos de la Guantanamera!
-          tokens: [{surface: Pero, lexeme: pero}, {surface: esos, lexeme: ese, feats: {Gender: Masc, Number: Plur}}, {surface: son, lexeme: ser, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 4, head: 5, rel: det}, {surface: versos, lexeme: verso, feats: {Number: Plur}, n: 5}, {surface: de, lexeme: de, n: 6, head: 8, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 7, head: 8, rel: det}, {surface: Guantanamera, lexeme: guantanamera, n: 8}]
+          tokens: [{surface: Pero, lexeme: pero}, {surface: esos, lexemes: [{lexeme: ese, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: versos, lexemes: [{lexeme: verso, base: true, n: 5}, {lexeme: pl}]}, {surface: de, lexeme: de, n: 6, head: 8, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Guantanamera, lexeme: guantanamera, n: 8}]
       translations:
         en: But those are the words of Guantanamera!
   - line:
@@ -511,7 +511,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Sí, mi'jo. Martí los escribió en Nueva York, lejos de su patria.
-          tokens: [{surface: Sí, lexeme: sí}, {surface: mi'jo, lexeme: mijo, feats: {Gender: Masc, Number: Sing}}, {surface: Martí, lexeme: martí}, {surface: los, lexeme: lo, feats: {Number: Plur}}, {surface: escribió, lexeme: escribir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: en, lexeme: en, n: 6, head: 7, rel: case}, {surface: Nueva, lexeme: nueva-york, n: 7}, {surface: York, lexeme: nueva-york}, {surface: lejos, lexeme: lejos}, {surface: de, lexeme: de, n: 10, head: 12, rel: case}, {surface: su, lexeme: su, feats: {Gender: Fem, Number: Sing}, n: 11, head: 12, rel: det}, {surface: patria, lexeme: patria, feats: {Number: Sing}, n: 12}]
+          tokens: [{surface: Sí, lexeme: sí}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Martí, lexeme: martí}, {surface: los, lexemes: [{lexeme: lo, base: true}, {lexeme: pl}]}, {surface: escribió, lexemes: [{lexeme: escribir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 6, head: 7, rel: case}, {surface: Nueva, lexeme: nueva-york, n: 7}, {surface: York, lexeme: nueva-york}, {surface: lejos, lexeme: lejos}, {surface: de, lexeme: de, n: 10, head: 12, rel: case}, {surface: su, lexemes: [{lexeme: su, base: true, n: 11, head: 12, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: patria, lexemes: [{lexeme: patria, base: true, n: 12}, {lexeme: sg}]}]
       translations:
         en: Yes, son. Martí wrote them in New York, far from his homeland.
   - choose:
@@ -527,7 +527,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Ahora lee tú este, el de la rosa blanca.
-          tokens: [{surface: Ahora, lexeme: ahora}, {surface: lee, lexeme: leer, feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}}, {surface: tú, lexeme: tú}, {surface: este, lexeme: este, feats: {Gender: Masc, Number: Sing}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}}, {surface: de, lexeme: de, n: 6, head: 8, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 7, head: 8, rel: det}, {surface: rosa, lexeme: rosa, feats: {Number: Sing}, n: 8}, {surface: blanca, lexeme: blanco, feats: {Gender: Fem, Number: Sing}, n: 9, head: 8, rel: amod}]
+          tokens: [{surface: Ahora, lexeme: ahora}, {surface: lee, lexemes: [{lexeme: leer, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: tú, lexeme: tú}, {surface: este, lexemes: [{lexeme: este, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 6, head: 8, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: rosa, lexemes: [{lexeme: rosa, base: true, n: 8}, {lexeme: sg}]}, {surface: blanca, lexemes: [{lexeme: blanco, base: true, n: 9, head: 8, rel: amod}, {lexeme: fem}, {lexeme: sg}]}]
       translations:
         en: Now you read this one, the one about the white rose.
   - line:
@@ -535,7 +535,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Cultivo una rosa blanca
-          tokens: [{surface: Cultivo, lexeme: cultivar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: una, lexeme: un, feats: {Gender: Fem, Number: Sing}, n: 2, head: 3, rel: det}, {surface: rosa, lexeme: rosa, feats: {Number: Sing}, n: 3}, {surface: blanca, lexeme: blanco, feats: {Gender: Fem, Number: Sing}, n: 4, head: 3, rel: amod}]
+          tokens: [{surface: Cultivo, lexemes: [{lexeme: cultivar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: rosa, lexemes: [{lexeme: rosa, base: true, n: 3}, {lexeme: sg}]}, {surface: blanca, lexemes: [{lexeme: blanco, base: true, n: 4, head: 3, rel: amod}, {lexeme: fem}, {lexeme: sg}]}]
       translations:
         en: I grow a white rose
   - line:
@@ -551,7 +551,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Para el amigo sincero
-          tokens: [{surface: Para, lexeme: para, n: 1, head: 3, rel: case}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 2, head: 3, rel: det}, {surface: amigo, lexeme: amigo, feats: {Number: Sing}, n: 3}, {surface: sincero, lexeme: sincero, feats: {Gender: Masc, Number: Sing}, n: 4, head: 3, rel: amod}]
+          tokens: [{surface: Para, lexeme: para, n: 1, head: 3, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: amigo, lexemes: [{lexeme: amigo, base: true, n: 3}, {lexeme: sg}]}, {surface: sincero, lexemes: [{lexeme: sincero, base: true, n: 4, head: 3, rel: amod}, {lexeme: masc}, {lexeme: sg}]}]
       translations:
         en: for the sincere friend
   - line:
@@ -559,7 +559,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Que me da su mano franca.
-          tokens: [{surface: Que, lexeme: que}, {surface: me, lexeme: me}, {surface: da, lexeme: dar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: su, lexeme: su, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: mano, lexeme: mano, feats: {Number: Sing}, n: 5}, {surface: franca, lexeme: franco, feats: {Gender: Fem, Number: Sing}, n: 6, head: 5, rel: amod}]
+          tokens: [{surface: Que, lexeme: que}, {surface: me, lexeme: me}, {surface: da, lexemes: [{lexeme: dar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: su, lexemes: [{lexeme: su, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: mano, lexemes: [{lexeme: mano, base: true, n: 5}, {lexeme: sg}]}, {surface: franca, lexemes: [{lexeme: franco, base: true, n: 6, head: 5, rel: amod}, {lexeme: fem}, {lexeme: sg}]}]
       translations:
         en: who gives me his open hand.
   - line:
@@ -567,7 +567,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Y después, Martí la cultiva también para el cruel.
-          tokens: [{surface: Y, lexeme: y}, {surface: después, lexeme: después}, {surface: Martí, lexeme: martí}, {surface: la, lexeme: lo, feats: {Gender: Fem, Number: Sing}}, {surface: cultiva, lexeme: cultivar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: también, lexeme: también}, {surface: para, lexeme: para}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}}, {surface: cruel, lexeme: cruel, feats: {Gender: Masc, Number: Sing}}]
+          tokens: [{surface: Y, lexeme: y}, {surface: después, lexeme: después}, {surface: Martí, lexeme: martí}, {surface: la, lexemes: [{lexeme: lo, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: cultiva, lexemes: [{lexeme: cultivar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: también, lexeme: también}, {surface: para, lexeme: para}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: cruel, lexemes: [{lexeme: cruel, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       translations:
         en: And then Martí grows it for the cruel one too.
   - choose:
@@ -583,7 +583,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Para el cruel también? No entiendo, abuela.
-          tokens: [{surface: Para, lexeme: para}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}}, {surface: cruel, lexeme: cruel, feats: {Gender: Masc, Number: Sing}}, {surface: también, lexeme: también}, {surface: 'No', lexeme: 'no'}, {surface: entiendo, lexeme: entender, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}}]
+          tokens: [{surface: Para, lexeme: para}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: cruel, lexemes: [{lexeme: cruel, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: también, lexeme: también}, {surface: 'No', lexeme: 'no'}, {surface: entiendo, lexemes: [{lexeme: entender, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       translations:
         en: For the cruel one too? I don't understand, Grandma.
   - line:
@@ -591,7 +591,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Martí quería que perdonáramos, mi'jo. Por eso le dicen el Apóstol.
-          tokens: [{surface: Martí, lexeme: martí}, {surface: quería, lexeme: querer, feats: {Mood: Ind, Number: Sing, Tense: Imp, VerbForm: Fin}}, {surface: que, lexeme: que}, {surface: perdonáramos, lexeme: perdonar, feats: {Mood: Sub, Number: Plur, Person: '1', Tense: Imp, VerbForm: Fin}}, {surface: mi'jo, lexeme: mijo, feats: {Gender: Masc, Number: Sing}}, {surface: Por, lexeme: por, n: 6, head: 8, rel: case}, {surface: eso, lexeme: ese, feats: {Gender: Neut, Number: Sing}}, {surface: le, lexeme: le, n: 8}, {surface: dicen, lexeme: decir, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 10, head: 11, rel: det}, {surface: Apóstol, lexeme: apóstol, n: 11}]
+          tokens: [{surface: Martí, lexeme: martí}, {surface: quería, lexemes: [{lexeme: querer, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: que, lexeme: que}, {surface: perdonáramos, lexemes: [{lexeme: perdonar, base: true}, {lexeme: subj.impf}, {lexeme: 1pl}]}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Por, lexeme: por, n: 6, head: 8, rel: case}, {surface: eso, lexemes: [{lexeme: ese, base: true}, {lexeme: neut}, {lexeme: sg}]}, {surface: le, lexeme: le, n: 8}, {surface: dicen, lexemes: [{lexeme: decir, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 10, head: 11, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: Apóstol, lexeme: apóstol, n: 11}]
       translations:
         en: Martí wanted us to forgive, son. That's why they call him the Apostle.
   - line:
@@ -599,6 +599,6 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Bueno, ahora todos a cantar la Guantanamera!
-          tokens: [{surface: Bueno, lexeme: bueno, feats: {Gender: Masc, Number: Sing}}, {surface: ahora, lexeme: ahora}, {surface: todos, lexeme: todo, feats: {Gender: Masc, Number: Plur}}, {surface: a, lexeme: a}, {surface: cantar, lexeme: cantar, feats: {VerbForm: Inf}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 6, head: 7, rel: det}, {surface: Guantanamera, lexeme: guantanamera, n: 7}]
+          tokens: [{surface: Bueno, lexemes: [{lexeme: bueno, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ahora, lexeme: ahora}, {surface: todos, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: a, lexeme: a}, {surface: cantar, lexemes: [{lexeme: cantar, base: true}, {lexeme: inf}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Guantanamera, lexeme: guantanamera, n: 7}]
       translations:
         en: Well, now everybody sing Guantanamera!

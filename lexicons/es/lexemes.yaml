@@ -3,6 +3,149 @@ language: es
 license: CC-BY-SA-4.0
 provenance: {author: 'llm:claude@1ebc6e7db77a', status: draft}
 lexemes:
+- id: lexeme:1pl
+  realises: {Number: Plur, Person: '1'}
+  'on': {at: after, pos: [VERB, AUX], has: {VerbForm: Fin}, lacks: [Number, Person]}
+  gloss: {en: 'we (nosotros): the verb''s ending'}
+  notes: {en: 'Always -mos: hablamos, hablábamos, hablaremos.'}
+  allomorphs:
+  - {form: amos, after: {feats: {Mood: Ind, Tense: Pres}}, base: {ends: ar}}  # REVIEW: rule:es-ar|pres-1pl
+  - {form: emos, after: {feats: {Mood: Ind, Tense: Pres}}, base: {ends: er}}  # REVIEW: rule:es-er|pres-1pl
+  - {form: imos, after: {feats: {Mood: Ind, Tense: Pres}}, base: {endsIn: '[ií]r'}}  # REVIEW: rule:es-ir|pres-1pl
+  - {form: ábamos, after: {feats: {Mood: Ind, Tense: Imp}}, base: {ends: ar}}  # REVIEW: rule:es-ar|impf-1pl
+  - {form: íamos, after: {feats: {Mood: Ind, Tense: Imp}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|impf-1pl, rule:es-ir|impf-1pl
+  - {form: imos, after: {class: strong, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:es-strong-preterite|1pl
+  - {form: amos, after: {feats: {Mood: Ind, Tense: Past}}, base: {ends: ar}}  # REVIEW: rule:es-ar|pret-1pl
+  - {form: imos, after: {feats: {Mood: Ind, Tense: Past}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|pret-1pl, rule:es-ir|pret-1pl
+  - {form: emos, after: {feats: {Mood: Ind, Tense: Fut}}, base: {endsIn: '[aeií]r'}}  # REVIEW: rule:es-ar|fut-1pl, rule:es-er|fut-1pl, rule:es-ir|fut-1pl
+  - {form: íamos, after: {feats: {Mood: Cnd}}, base: {endsIn: '[aeií]r'}}  # REVIEW: rule:es-ar|cond-1pl, rule:es-er|cond-1pl, rule:es-ir|cond-1pl
+  - {form: emos, after: {feats: {Mood: Sub, Tense: Pres}}, base: {ends: ar}}  # REVIEW: rule:es-ar|subj-1pl
+  - {form: amos, after: {feats: {Mood: Sub, Tense: Pres}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|subj-1pl, rule:es-ir|subj-1pl
+  - {form: iéramos, after: {class: strong, feats: {Mood: Sub, Tense: Imp}}}  # REVIEW: rule:es-strong-subjunctive|1pl
+  - {form: áramos, after: {feats: {Mood: Sub, Tense: Imp}}, base: {ends: ar}}  # REVIEW: rule:es-ar|subj-impf-1pl
+  - {form: iéramos, after: {feats: {Mood: Sub, Tense: Imp}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|subj-impf-1pl, rule:es-ir|subj-impf-1pl
+  - {form: emos, after: {feats: {Mood: Imp}}, base: {ends: ar}}  # REVIEW: rule:es-ar|imp-1pl
+  - {form: amos, after: {feats: {Mood: Imp}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|imp-1pl, rule:es-ir|imp-1pl
+  - {form: '', after: {pos: VERB}}  # REVIEW: rule:es-impersonal: nothing (hay)
+- id: lexeme:1sg
+  realises: {Number: Sing, Person: '1'}
+  'on': {at: after, pos: [VERB, AUX], has: {VerbForm: Fin}, lacks: [Number, Person]}
+  gloss: {en: 'I (yo): the verb''s ending'}
+  notes: {en: 'Hablo, hablé, hablaré, hablaría: the ending says the tense too.'}
+  allomorphs:
+  - {form: o, after: {feats: {Mood: Ind, Tense: Pres}}, base: {endsIn: '[aeií]r'}}  # REVIEW: rule:es-ar|pres-1sg, rule:es-er|pres-1sg, rule:es-ir|pres-1sg
+  - {form: aba, after: {feats: {Mood: Ind, Tense: Imp}}, base: {ends: ar}}  # REVIEW: rule:es-ar|impf-sg
+  - {form: ía, after: {feats: {Mood: Ind, Tense: Imp}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|impf-sg, rule:es-ir|impf-sg
+  - {form: e, after: {class: strong, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:es-strong-preterite|1sg
+  - {form: é, after: {feats: {Mood: Ind, Tense: Past}}, base: {ends: ar}}  # REVIEW: rule:es-ar|pret-1sg
+  - {form: í, after: {feats: {Mood: Ind, Tense: Past}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|pret-1sg, rule:es-ir|pret-1sg
+  - {form: é, after: {feats: {Mood: Ind, Tense: Fut}}, base: {endsIn: '[aeií]r'}}  # REVIEW: rule:es-ar|fut-1sg, rule:es-er|fut-1sg, rule:es-ir|fut-1sg
+  - {form: ía, after: {feats: {Mood: Cnd}}, base: {endsIn: '[aeií]r'}}  # REVIEW: rule:es-ar|cond-sg, rule:es-er|cond-sg, rule:es-ir|cond-sg
+  - {form: e, after: {feats: {Mood: Sub, Tense: Pres}}, base: {ends: ar}}  # REVIEW: rule:es-ar|subj-sg
+  - {form: a, after: {feats: {Mood: Sub, Tense: Pres}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|subj-sg, rule:es-ir|subj-sg
+  - {form: iera, after: {class: strong, feats: {Mood: Sub, Tense: Imp}}}  # REVIEW: rule:es-strong-subjunctive|sg
+  - {form: ara, after: {feats: {Mood: Sub, Tense: Imp}}, base: {ends: ar}}  # REVIEW: rule:es-ar|subj-impf-sg
+  - {form: iera, after: {feats: {Mood: Sub, Tense: Imp}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|subj-impf-sg, rule:es-ir|subj-impf-sg
+  - {form: e, after: {feats: {Mood: Imp, Polarity: Neg}}, base: {ends: ar}}  # REVIEW: rule:es-ar|imp-neg
+  - {form: a, after: {feats: {Mood: Imp, Polarity: Neg}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|imp-neg, rule:es-ir|imp-neg
+  - {none: true, after: {feats: {Mood: Imp}}, base: {endsIn: '[aeií]r'}}  # REVIEW: rule:es-ar: none, rule:es-er: none, rule:es-ir: none
+  - {form: '', after: {pos: VERB}}  # REVIEW: rule:es-impersonal: nothing (hay)
+- id: lexeme:2pl
+  realises: {Number: Plur, Person: '2'}
+  'on': {at: after, pos: [VERB, AUX], has: {VerbForm: Fin}, lacks: [Number, Person]}
+  gloss: {en: 'you all (vosotros): the verb''s ending'}
+  notes: {en: 'Spain''s: habláis, hablasteis. In Cuba ustedes takes the they form: ustedes hablan.'}
+  allomorphs:
+  - {form: áis, after: {feats: {Mood: Ind, Tense: Pres}}, base: {ends: ar}}  # REVIEW: rule:es-ar|pres-2pl
+  - {form: éis, after: {feats: {Mood: Ind, Tense: Pres}}, base: {ends: er}}  # REVIEW: rule:es-er|pres-2pl
+  - {form: ís, after: {feats: {Mood: Ind, Tense: Pres}}, base: {endsIn: '[ií]r'}}  # REVIEW: rule:es-ir|pres-2pl
+  - {form: abais, after: {feats: {Mood: Ind, Tense: Imp}}, base: {ends: ar}}  # REVIEW: rule:es-ar|impf-2pl
+  - {form: íais, after: {feats: {Mood: Ind, Tense: Imp}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|impf-2pl, rule:es-ir|impf-2pl
+  - {form: isteis, after: {class: strong, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:es-strong-preterite|2pl
+  - {form: asteis, after: {feats: {Mood: Ind, Tense: Past}}, base: {ends: ar}}  # REVIEW: rule:es-ar|pret-2pl
+  - {form: isteis, after: {feats: {Mood: Ind, Tense: Past}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|pret-2pl, rule:es-ir|pret-2pl
+  - {form: éis, after: {feats: {Mood: Ind, Tense: Fut}}, base: {endsIn: '[aeií]r'}}  # REVIEW: rule:es-ar|fut-2pl, rule:es-er|fut-2pl, rule:es-ir|fut-2pl
+  - {form: íais, after: {feats: {Mood: Cnd}}, base: {endsIn: '[aeií]r'}}  # REVIEW: rule:es-ar|cond-2pl, rule:es-er|cond-2pl, rule:es-ir|cond-2pl
+  - {form: éis, after: {feats: {Mood: Sub, Tense: Pres}}, base: {ends: ar}}  # REVIEW: rule:es-ar|subj-2pl
+  - {form: áis, after: {feats: {Mood: Sub, Tense: Pres}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|subj-2pl, rule:es-ir|subj-2pl
+  - {form: ierais, after: {class: strong, feats: {Mood: Sub, Tense: Imp}}}  # REVIEW: rule:es-strong-subjunctive|2pl
+  - {form: arais, after: {feats: {Mood: Sub, Tense: Imp}}, base: {ends: ar}}  # REVIEW: rule:es-ar|subj-impf-2pl
+  - {form: ierais, after: {feats: {Mood: Sub, Tense: Imp}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|subj-impf-2pl, rule:es-ir|subj-impf-2pl
+  - {form: e, after: {feats: {Mood: Imp, Polarity: Neg}}, base: {ends: ar}}  # REVIEW: rule:es-ar|imp-neg
+  - {form: a, after: {feats: {Mood: Imp, Polarity: Neg}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|imp-neg, rule:es-ir|imp-neg
+  - {none: true, after: {feats: {Mood: Imp}}, base: {endsIn: '[aeií]r'}}  # REVIEW: rule:es-ar: none, rule:es-er: none, rule:es-ir: none
+  - {form: '', after: {pos: VERB}}  # REVIEW: rule:es-impersonal: nothing (hay)
+- id: lexeme:2sg
+  realises: {Number: Sing, Person: '2'}
+  'on': {at: after, pos: [VERB, AUX], has: {VerbForm: Fin}, lacks: [Number, Person]}
+  gloss: {en: 'you (tú): the verb''s ending'}
+  notes: {en: 'Almost always -s: hablas, hablabas, hablarás; but hablaste, and the command ¡habla!'}
+  allomorphs:
+  - {form: as, after: {feats: {Mood: Ind, Tense: Pres}}, base: {ends: ar}}  # REVIEW: rule:es-ar|pres-2sg
+  - {form: es, after: {feats: {Mood: Ind, Tense: Pres}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|pres-2sg, rule:es-ir|pres-2sg
+  - {form: abas, after: {feats: {Mood: Ind, Tense: Imp}}, base: {ends: ar}}  # REVIEW: rule:es-ar|impf-2sg
+  - {form: ías, after: {feats: {Mood: Ind, Tense: Imp}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|impf-2sg, rule:es-ir|impf-2sg
+  - {form: iste, after: {class: strong, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:es-strong-preterite|2sg
+  - {form: aste, after: {feats: {Mood: Ind, Tense: Past}}, base: {ends: ar}}  # REVIEW: rule:es-ar|pret-2sg
+  - {form: iste, after: {feats: {Mood: Ind, Tense: Past}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|pret-2sg, rule:es-ir|pret-2sg
+  - {form: ás, after: {feats: {Mood: Ind, Tense: Fut}}, base: {endsIn: '[aeií]r'}}  # REVIEW: rule:es-ar|fut-2sg, rule:es-er|fut-2sg, rule:es-ir|fut-2sg
+  - {form: ías, after: {feats: {Mood: Cnd}}, base: {endsIn: '[aeií]r'}}  # REVIEW: rule:es-ar|cond-2sg, rule:es-er|cond-2sg, rule:es-ir|cond-2sg
+  - {form: es, after: {feats: {Mood: Sub, Tense: Pres}}, base: {ends: ar}}  # REVIEW: rule:es-ar|subj-2sg
+  - {form: as, after: {feats: {Mood: Sub, Tense: Pres}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|subj-2sg, rule:es-ir|subj-2sg
+  - {form: ieras, after: {class: strong, feats: {Mood: Sub, Tense: Imp}}}  # REVIEW: rule:es-strong-subjunctive|2sg
+  - {form: aras, after: {feats: {Mood: Sub, Tense: Imp}}, base: {ends: ar}}  # REVIEW: rule:es-ar|subj-impf-2sg
+  - {form: ieras, after: {feats: {Mood: Sub, Tense: Imp}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|subj-impf-2sg, rule:es-ir|subj-impf-2sg
+  - {form: es, after: {feats: {Mood: Imp, Polarity: Neg}}, base: {ends: ar}}  # REVIEW: rule:es-ar|imp-neg-2sg
+  - {form: as, after: {feats: {Mood: Imp, Polarity: Neg}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|imp-neg-2sg, rule:es-ir|imp-neg-2sg
+  - {form: a, after: {feats: {Mood: Imp}}, base: {ends: ar}}  # REVIEW: rule:es-ar|imp-2sg
+  - {form: e, after: {feats: {Mood: Imp}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|imp-2sg, rule:es-ir|imp-2sg
+  - {form: '', after: {pos: VERB}}  # REVIEW: rule:es-impersonal: nothing (hay)
+- id: lexeme:3pl
+  realises: {Number: Plur, Person: '3'}
+  'on': {at: after, pos: [VERB, AUX], has: {VerbForm: Fin}, lacks: [Number, Person]}
+  gloss: {en: 'they, you all (ellos, ustedes): the verb''s ending'}
+  notes: {en: 'Always -n: hablan, hablaron, hablarán.'}
+  allomorphs:
+  - {form: an, after: {feats: {Mood: Ind, Tense: Pres}}, base: {ends: ar}}  # REVIEW: rule:es-ar|pres-3pl
+  - {form: en, after: {feats: {Mood: Ind, Tense: Pres}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|pres-3pl, rule:es-ir|pres-3pl
+  - {form: aban, after: {feats: {Mood: Ind, Tense: Imp}}, base: {ends: ar}}  # REVIEW: rule:es-ar|impf-3pl
+  - {form: ían, after: {feats: {Mood: Ind, Tense: Imp}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|impf-3pl, rule:es-ir|impf-3pl
+  - {form: ieron, after: {class: strong, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:es-strong-preterite|3pl
+  - {form: aron, after: {feats: {Mood: Ind, Tense: Past}}, base: {ends: ar}}  # REVIEW: rule:es-ar|pret-3pl
+  - {form: ieron, after: {feats: {Mood: Ind, Tense: Past}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|pret-3pl, rule:es-ir|pret-3pl
+  - {form: án, after: {feats: {Mood: Ind, Tense: Fut}}, base: {endsIn: '[aeií]r'}}  # REVIEW: rule:es-ar|fut-3pl, rule:es-er|fut-3pl, rule:es-ir|fut-3pl
+  - {form: ían, after: {feats: {Mood: Cnd}}, base: {endsIn: '[aeií]r'}}  # REVIEW: rule:es-ar|cond-3pl, rule:es-er|cond-3pl, rule:es-ir|cond-3pl
+  - {form: en, after: {feats: {Mood: Sub, Tense: Pres}}, base: {ends: ar}}  # REVIEW: rule:es-ar|subj-3pl
+  - {form: an, after: {feats: {Mood: Sub, Tense: Pres}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|subj-3pl, rule:es-ir|subj-3pl
+  - {form: ieran, after: {class: strong, feats: {Mood: Sub, Tense: Imp}}}  # REVIEW: rule:es-strong-subjunctive|3pl
+  - {form: aran, after: {feats: {Mood: Sub, Tense: Imp}}, base: {ends: ar}}  # REVIEW: rule:es-ar|subj-impf-3pl
+  - {form: ieran, after: {feats: {Mood: Sub, Tense: Imp}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|subj-impf-3pl, rule:es-ir|subj-impf-3pl
+  - {form: en, after: {feats: {Mood: Imp}}, base: {ends: ar}}  # REVIEW: rule:es-ar|imp-3pl
+  - {form: an, after: {feats: {Mood: Imp}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|imp-3pl, rule:es-ir|imp-3pl
+  - {form: '', after: {pos: VERB}}  # REVIEW: rule:es-impersonal: nothing (hay)
+- id: lexeme:3sg
+  realises: {Number: Sing, Person: '3'}
+  'on': {at: after, pos: [VERB, AUX], has: {VerbForm: Fin}, lacks: [Number, Person]}
+  gloss: {en: 'he, she, it, you (usted): the verb''s ending'}
+  notes: {en: 'Habla, habló, hablará: no ending of its own in the present, but the vowel.'}
+  allomorphs:
+  - {form: a, after: {feats: {Mood: Ind, Tense: Pres}}, base: {ends: ar}}  # REVIEW: rule:es-ar|pres-3sg
+  - {form: e, after: {feats: {Mood: Ind, Tense: Pres}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|pres-3sg, rule:es-ir|pres-3sg
+  - {form: aba, after: {feats: {Mood: Ind, Tense: Imp}}, base: {ends: ar}}  # REVIEW: rule:es-ar|impf-sg
+  - {form: ía, after: {feats: {Mood: Ind, Tense: Imp}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|impf-sg, rule:es-ir|impf-sg
+  - {form: o, after: {class: strong, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:es-strong-preterite|3sg
+  - {form: ó, after: {feats: {Mood: Ind, Tense: Past}}, base: {ends: ar}}  # REVIEW: rule:es-ar|pret-3sg
+  - {form: ió, after: {feats: {Mood: Ind, Tense: Past}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|pret-3sg, rule:es-ir|pret-3sg
+  - {form: á, after: {feats: {Mood: Ind, Tense: Fut}}, base: {endsIn: '[aeií]r'}}  # REVIEW: rule:es-ar|fut-3sg, rule:es-er|fut-3sg, rule:es-ir|fut-3sg
+  - {form: ía, after: {feats: {Mood: Cnd}}, base: {endsIn: '[aeií]r'}}  # REVIEW: rule:es-ar|cond-sg, rule:es-er|cond-sg, rule:es-ir|cond-sg
+  - {form: e, after: {feats: {Mood: Sub, Tense: Pres}}, base: {ends: ar}}  # REVIEW: rule:es-ar|subj-sg
+  - {form: a, after: {feats: {Mood: Sub, Tense: Pres}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|subj-sg, rule:es-ir|subj-sg
+  - {form: iera, after: {class: strong, feats: {Mood: Sub, Tense: Imp}}}  # REVIEW: rule:es-strong-subjunctive|sg
+  - {form: ara, after: {feats: {Mood: Sub, Tense: Imp}}, base: {ends: ar}}  # REVIEW: rule:es-ar|subj-impf-sg
+  - {form: iera, after: {feats: {Mood: Sub, Tense: Imp}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|subj-impf-sg, rule:es-ir|subj-impf-sg
+  - {form: e, after: {feats: {Mood: Imp}}, base: {ends: ar}}  # REVIEW: rule:es-ar|imp-3sg
+  - {form: a, after: {feats: {Mood: Imp}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|imp-3sg, rule:es-ir|imp-3sg
+  - {form: '', after: {pos: VERB}}  # REVIEW: rule:es-impersonal: nothing (hay)
 - id: lexeme:a
   pos: ADP
   gloss: {en: to; at}
@@ -988,6 +1131,14 @@ lexemes:
   notes: {en: 'Arroz con pollo, café con leche.'}
   form: con
   spelled: {es-Latn/standard: [con]}
+- id: lexeme:cond
+  realises: {Mood: Cnd, VerbForm: Fin}
+  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  requires: [Number]
+  gloss: {en: 'the conditional: would (hablaría, podría)'}
+  notes: {en: '-ía on the whole infinitive: hablaría, comería, viviría.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: no ending of its own: the person's ending says it
 - id: lexeme:conexión
   pos: NOUN
   gloss: {en: connection}
@@ -1559,15 +1710,13 @@ lexemes:
   - {feats: {Gender: Masc, Number: Plur}, form: los, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
 - id: lexeme:ella
   pos: PRON
-  citation: {Gender: Fem, Number: Sing}
-  feats: {PronType: Prs}
+  feats: {Gender: Fem, Number: Sing, PronType: Prs}
   gloss: {en: she; her}
   form: ella
   spelled: {es-Latn/standard: [ella]}
 - id: lexeme:ellos
   pos: PRON
-  citation: {Number: Plur}
-  feats: {PronType: Prs}
+  feats: {Number: Plur, PronType: Prs}
   gloss: {en: they}
   notes: {en: Ellas if they are all women.}
   form: ellos
@@ -1811,6 +1960,19 @@ lexemes:
   notes: {en: 'Plural felices: z becomes c before e. Besides Happy Birthday, Cubans sing Felicidades at a birthday.'}
   form: feliz
   spelled: {es-Latn/standard: [feliz]}
+- id: lexeme:fem
+  realises: {Gender: Fem}
+  'on': {at: after, pos: [ADJ, DET, NUM, NOUN, PRON], lacks: [Gender, Number], or: [{pos: [VERB, AUX], has: {VerbForm: Part}, lacks: [Gender, Number]}]}
+  requires: [Number]
+  gloss: {en: 'feminine: -a (buena, la, una, cubana)'}
+  notes: {en: 'A noun is masculine or feminine (la casa, el carro), and the words that go with it take its gender: la casa blanca, una amiga cubana. Words that look the same in both (grande, feliz, mi) go with it too: in mi casa, mi is feminine.'}
+  allomorphs:
+  - {form: a, after: {feats: {VerbForm: Part}}}  # REVIEW: rule:es-participle|fem-sg, |fem-pl
+  - {form: a, after: {class: short-masculine}}  # REVIEW: rule:es-short-masculine|fem
+  - {form: '', after: {class: comparative}}  # REVIEW: rule:es-comparative: no feminine ending (una vida mejor)
+  - {form: a, base: {ends: o}}  # REVIEW: rule:es-o|fem (its -o gives way: rule:es-final-vowel)
+  - {form: a, base: {ends: or}}  # REVIEW: rule:es-or|fem
+  - {form: ''}  # REVIEW: rule:es-nominal: the same as the masculine (grande, feliz, mi)
 - id: lexeme:ficha
   pos: NOUN
   gloss: {en: tile (domino); piece; token}
@@ -1875,6 +2037,14 @@ lexemes:
   notes: {en: 'The same for men and women: una mujer fuerte. Also loud (no hables tan fuerte) and heavy (un aguacero fuerte, a heavy downpour).'}
   form: fuerte
   spelled: {es-Latn/standard: [fuerte]}
+- id: lexeme:fut
+  realises: {Mood: Ind, Tense: Fut, VerbForm: Fin}
+  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  requires: [Number, Person]
+  gloss: {en: 'the future: will (hablaré, comerá)'}
+  notes: {en: 'Its endings stand on the whole infinitive: hablaré, comerás, vivirá.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: no ending of its own: the person's ending says it
 - id: lexeme:futuro
   pos: NOUN
   gloss: {en: future}
@@ -1906,6 +2076,15 @@ lexemes:
   notes: {en: 'Singular in Spanish: la gente baila, la gente bailaba. La gente bailaban is a common slip. Mucha gente: a lot of people.'}
   form: gente
   spelled: {es-Latn/standard: [gente]}
+- id: lexeme:ger
+  realises: {VerbForm: Ger}
+  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  gloss: {en: 'the gerund: -ando, -iendo (estoy trabajando)'}
+  notes: {en: '-ando for -ar verbs, -iendo for -er and -ir verbs: trabajando, comiendo, viviendo; leyendo.'}
+  allomorphs:
+  - {form: ando, base: {ends: ar}}  # REVIEW: rule:es-ar|ger
+  - {form: iendo, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|ger, rule:es-ir|ger
+  - {none: true}  # REVIEW: no conjugation's rule held (hay)
 - id: lexeme:gracias
   pos: INTJ
   gloss: {en: thank you; thanks}
@@ -2042,8 +2221,8 @@ lexemes:
   form: hay
   spelled: {es-Latn/standard: [hay]}
   forms:
-  - {feats: {Mood: Ind, Tense: Imp}, form: había, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
-  - {feats: {Mood: Ind, Tense: Fut}, form: habrá, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
+  - {feats: {Mood: Ind, Number: Sing, Tense: Imp}, form: había, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
+  - {feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Fut}, form: habrá, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
 - id: lexeme:hecho
   pos: INTJ
   gloss: {en: 'done; a fact; ¡hecho!: deal!'}
@@ -2128,6 +2307,22 @@ lexemes:
   notes: {en: 'Masculine though it ends in -a: el idioma, like el día and el problema. La lengua says the same (and is also the tongue). Languages take no capital: el inglés, el español.'}
   form: idioma
   spelled: {es-Latn/standard: [idioma]}
+- id: lexeme:imp
+  realises: {Mood: Imp, VerbForm: Fin}
+  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  requires: [Number]
+  gloss: {en: 'a command (¡habla!, ¡hable!)'}
+  notes: {en: 'To tú the he form of the present (¡habla!); to usted and ustedes the subjunctive''s (¡hable!, ¡hablen!).'}
+  allomorphs:
+  - {form: ''}  # REVIEW: no ending of its own: the person's ending says it
+- id: lexeme:impf
+  realises: {Mood: Ind, Tense: Imp, VerbForm: Fin}
+  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  requires: [Number]
+  gloss: {en: 'the imperfect: was …ing, used to (hablaba, comía)'}
+  notes: {en: '-aba for -ar verbs, -ía for -er and -ir verbs, in the person''s ending: hablaba, hablábamos; comía, comíamos.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: no ending of its own: the person's ending says it
 - id: lexeme:importante
   pos: ADJ
   gloss: {en: important}
@@ -2141,6 +2336,13 @@ lexemes:
   notes: {en: 'Los Industriales, also los Azules (the Blues): the most famous team of Cuba''s Serie Nacional, and the one every other province loves to beat. Ser de los Industriales: to root for them.'}
   form: Industriales
   spelled: {es-Latn/standard: [Industriales]}
+- id: lexeme:inf
+  realises: {VerbForm: Inf}
+  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  gloss: {en: 'the infinitive: to … (hablar), as the verb is cited'}
+  notes: {en: '-ar, -er or -ir: hablar, comer, vivir.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: the lexical form is the infinitive
 - id: lexeme:inglés
   pos: NOUN
   feats: {Gender: Masc}
@@ -2635,6 +2837,16 @@ lexemes:
   notes: {en: 'Born in Havana in 1853, jailed at sixteen for his ideas and deported to Spain, he spent most of his life in exile, from 1880 mostly in New York, writing and organizing the war of independence. He landed in Cuba in April 1895 and was killed at Dos Ríos, in the east, on 19 May. Mar-tí, with the accent on the í. Cubans call him el Apóstol, and the best-known verses of Guantanamera are his.'}
   form: Martí
   spelled: {es-Latn/standard: [Martí]}
+- id: lexeme:masc
+  realises: {Gender: Masc}
+  'on': {at: after, pos: [ADJ, DET, NUM, NOUN, PRON], lacks: [Gender, Number], or: [{pos: [VERB, AUX], has: {VerbForm: Part}, lacks: [Gender, Number]}]}
+  requires: [Number]
+  gloss: {en: 'masculine: no ending of its own (bueno, el, un, cubano)'}
+  notes: {en: 'The word as it is cited: bueno, cubano, este. A masculine plural also covers men and women together: mis padres, los cubanos.'}
+  allomorphs:
+  - {form: o, after: {feats: {VerbForm: Part}}}  # REVIEW: rule:es-participle|masc-pl, |masc-sg
+  - {form: o, after: {class: short-masculine, feats: {Number: Plur}}}  # REVIEW: rule:es-short-masculine|masc-pl (estos, unos)
+  - {form: ''}  # REVIEW: the cited form's own ending
 - id: lexeme:mata
   pos: NOUN
   gloss: {en: plant; tree (Cuban)}
@@ -2956,6 +3168,13 @@ lexemes:
   notes: {en: 'A regular -ar verb: necesito, necesitas, necesita, necesitamos, necesitan.'}
   form: necesitar
   spelled: {es-Latn/standard: [necesitar]}
+- id: lexeme:neg
+  realises: {Polarity: Neg}
+  'on': {at: after, pos: [VERB], has: {Mood: Imp}, lacks: [Number, Polarity]}
+  gloss: {en: 'a command not to (¡no hables!): the subjunctive''s ending'}
+  notes: {en: 'No is a word of its own; the command takes the subjunctive''s ending with it: habla, no hables; come, no comas.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: no ending of its own: the person's ending says it (rule:es-ar|imp-neg-2sg)
 - id: lexeme:negocio
   pos: NOUN
   gloss: {en: business; a deal}
@@ -2968,6 +3187,15 @@ lexemes:
   notes: {en: 'Frijoles negros: black beans, the Cuban default. In Cuban families mi negro, mi negra is also a term of endearment.'}
   form: negro
   spelled: {es-Latn/standard: [negro]}
+- id: lexeme:neut
+  realises: {Gender: Neut}
+  'on': {at: after, pos: [ADJ, DET, NUM, NOUN, PRON], lacks: [Gender, Number], or: [{pos: [VERB, AUX], has: {VerbForm: Part}, lacks: [Gender, Number]}]}
+  requires: [Number]
+  gloss: {en: 'neuter: esto, eso (no noun: this, that)'}
+  notes: {en: 'For a thing not named, or what was just said: ¿Qué es esto? Eso es. It has no plural.'}
+  allomorphs:
+  - {form: o, after: {class: short-masculine}, base: {ends: e}}  # REVIEW: rule:es-short-masculine|neut (este, ese: un has none)
+  - {none: true}  # REVIEW: no other word has a neuter (no rule had an ending for it): esto and eso alone
 - id: lexeme:ni
   pos: CCONJ
   gloss: {en: 'neither; nor; not even (ni… ni…: neither… nor…)'}
@@ -3009,16 +3237,14 @@ lexemes:
   spelled: {es-Latn/standard: [Nochebuena]}
 - id: lexeme:nos
   pos: PRON
-  citation: {Number: Plur}
-  feats: {PronType: Prs}
+  feats: {Number: Plur, PronType: Prs}
   gloss: {en: us; ourselves; each other}
   notes: {en: 'Nos bañábamos: we bathed (ourselves). Abuelo nos hacía papalotes: Grandpa made kites for us.'}
   form: nos
   spelled: {es-Latn/standard: [nos]}
 - id: lexeme:nosotros
   pos: PRON
-  citation: {Number: Plur}
-  feats: {PronType: Prs}
+  feats: {Number: Plur, PronType: Prs}
   gloss: {en: we}
   notes: {en: 'Nosotras if the group is all women. Usually left out: somos, tenemos.'}
   form: nosotros
@@ -3246,6 +3472,14 @@ lexemes:
   notes: {en: 'Domino Park on Calle Ocho is Parque Máximo Gómez, named for the general of Cuba''s wars of independence.'}
   form: parque
   spelled: {es-Latn/standard: [parque]}
+- id: lexeme:part
+  realises: {Tense: Past, VerbForm: Part}
+  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  gloss: {en: 'the past participle: -ado, -ido (hablado, comido)'}
+  notes: {en: '-ado for -ar verbs, -ido for -er and -ir verbs: jugado, comido, vivido. After haber it never changes: Lili ha jugado. Irregular: visto, hecho, dicho, puesto.'}
+  allomorphs:
+  - {form: '', after: {feats: {Gender: 'Fem,Masc,Neut'}}}  # REVIEW: rule:es-participle: where it agrees, the gender's ending (agradecida, hechos)
+  - {form: o}  # REVIEW: rule:es-participle|masc-sg; -ad-, -id- from the infinitive are rule:es-participle's rewrites
 - id: lexeme:pasaporte
   pos: NOUN
   feats: {Gender: Masc}
@@ -3403,6 +3637,13 @@ lexemes:
   notes: {en: 'Un pinar is a pine wood: the town was named for a pine grove by a river. Its Vuelta Abajo district grows the tobacco of the most famous Cuban cigars. Someone from there is pinareño, pinareña.'}
   form: Pinar del Río
   spelled: {es-Latn/standard: [Pinar del Río]}
+- id: lexeme:pl
+  realises: {Number: Plur}
+  'on': {at: after, pos: [NOUN, PROPN, NUM, PRON], lacks: [Number], or: [{pos: [ADJ, DET], needs: [Gender], lacks: [Number]}, {pos: [VERB, AUX], has: {VerbForm: Part}, needs: [Gender], lacks: [Number]}]}
+  gloss: {en: 'plural: -s, -es (casas, mujeres, cubanos)'}
+  notes: {en: '-s after a vowel (casas), -es after a consonant (mujeres; luz, luces). The words that go with a plural noun are plural too. A masculine plural also covers men and women together: mis padres, los cubanos.'}
+  allomorphs:
+  - {form: s}  # REVIEW: rule:es-nominal|pl, rule:es-o|pl, rule:es-or|pl, rule:es-comparative|pl, rule:es-short-masculine|pl (-es and the accents: rule:es-plural's rewrites)
 - id: lexeme:planilla
   pos: NOUN
   gloss: {en: form (to fill in) (Cuban)}
@@ -3564,12 +3805,28 @@ lexemes:
   notes: {en: 'Preparar la comida, preparar una fiesta. For food Cubans also say hacer: hacer el congrí.'}
   form: preparar
   spelled: {es-Latn/standard: [preparar]}
+- id: lexeme:pres
+  realises: {Mood: Ind, Tense: Pres, VerbForm: Fin}
+  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  requires: [Number, Person]
+  gloss: {en: 'the present: no ending of its own (hablo, hablas)'}
+  notes: {en: 'The person''s ending says it: hablo, hablas, habla.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: no ending of its own: the person's ending says it
 - id: lexeme:presión
   pos: NOUN
   gloss: {en: pressure; blood pressure}
   notes: {en: 'Short for la presión arterial. Tener la presión alta: to have high blood pressure. The doctor''s next question is about el azúcar: tener azúcar, or tener el azúcar alta, is how Cubans say diabetes.'}
   form: presión
   spelled: {es-Latn/standard: [presión]}
+- id: lexeme:pret
+  realises: {Mood: Ind, Tense: Past, VerbForm: Fin}
+  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  requires: [Number, Person]
+  gloss: {en: 'the past (preterite): hablé, comí'}
+  notes: {en: 'The person''s ending says it: hablé, hablaste, habló; comí, comiste, comió.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: no ending of its own: the person's ending says it
 - id: lexeme:primero
   pos: ADJ
   feats: {NumType: Ord}
@@ -4061,6 +4318,35 @@ lexemes:
   notes: {en: Señor for a man.}
   form: señora
   spelled: {es-Latn/standard: [señora]}
+- id: lexeme:sg
+  realises: {Number: Sing}
+  'on': {at: after, pos: [NOUN, PROPN, NUM, PRON], lacks: [Number], or: [{pos: [ADJ, DET], needs: [Gender], lacks: [Number]}, {pos: [VERB, AUX], has: {VerbForm: Part}, needs: [Gender], lacks: [Number]}]}
+  gloss: {en: 'singular: one (casa, buena)'}
+  notes: {en: 'No ending of its own: the word as it is cited, or its gender''s.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: no ending of its own
+- id: lexeme:sg.verb
+  realises: {Number: Sing}
+  'on': {at: after, pos: [VERB, AUX], has: {VerbForm: Fin}, lacks: [Number, Person]}
+  gloss: {en: 'one person, I or he, she or you (usted): the verb''s ending'}
+  notes: {en: 'Where I and he or she are said alike: hablaba, hablaría, que hable, si hablara.'}
+  allomorphs:
+  - {none: true, after: {feats: {Mood: Ind, Tense: Pres}}, base: {endsIn: '[aeií]r'}}  # REVIEW: rule:es-ar: none, rule:es-er: none, rule:es-ir: none
+  - {form: aba, after: {feats: {Mood: Ind, Tense: Imp}}, base: {ends: ar}}  # REVIEW: rule:es-ar|impf-sg
+  - {form: ía, after: {feats: {Mood: Ind, Tense: Imp}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|impf-sg, rule:es-ir|impf-sg
+  - {none: true, after: {class: strong, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:es-strong-preterite: none
+  - {none: true, after: {feats: {Mood: Ind, Tense: Past}}, base: {endsIn: '[aeií]r'}}  # REVIEW: rule:es-ar: none, rule:es-er: none, rule:es-ir: none
+  - {none: true, after: {feats: {Mood: Ind, Tense: Fut}}, base: {endsIn: '[aeií]r'}}  # REVIEW: rule:es-ar: none, rule:es-er: none, rule:es-ir: none
+  - {form: ía, after: {feats: {Mood: Cnd}}, base: {endsIn: '[aeií]r'}}  # REVIEW: rule:es-ar|cond-sg, rule:es-er|cond-sg, rule:es-ir|cond-sg
+  - {form: e, after: {feats: {Mood: Sub, Tense: Pres}}, base: {ends: ar}}  # REVIEW: rule:es-ar|subj-sg
+  - {form: a, after: {feats: {Mood: Sub, Tense: Pres}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|subj-sg, rule:es-ir|subj-sg
+  - {form: iera, after: {class: strong, feats: {Mood: Sub, Tense: Imp}}}  # REVIEW: rule:es-strong-subjunctive|sg
+  - {form: ara, after: {feats: {Mood: Sub, Tense: Imp}}, base: {ends: ar}}  # REVIEW: rule:es-ar|subj-impf-sg
+  - {form: iera, after: {feats: {Mood: Sub, Tense: Imp}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|subj-impf-sg, rule:es-ir|subj-impf-sg
+  - {form: e, after: {feats: {Mood: Imp, Polarity: Neg}}, base: {ends: ar}}  # REVIEW: rule:es-ar|imp-neg
+  - {form: a, after: {feats: {Mood: Imp, Polarity: Neg}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|imp-neg, rule:es-ir|imp-neg
+  - {none: true, after: {feats: {Mood: Imp}}, base: {endsIn: '[aeií]r'}}  # REVIEW: rule:es-ar: none, rule:es-er: none, rule:es-ir: none
+  - {form: '', after: {pos: VERB}}  # REVIEW: rule:es-impersonal: nothing (hay)
 - id: lexeme:shopping
   pos: NOUN
   feats: {Gender: Fem}
@@ -4156,6 +4442,22 @@ lexemes:
   notes: {en: 'Sus before a plural. Su hijo can be his, her, their or your son: what comes before tells you whose.'}
   form: su
   spelled: {es-Latn/standard: [su]}
+- id: lexeme:subj
+  realises: {Mood: Sub, Tense: Pres, VerbForm: Fin}
+  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  requires: [Number]
+  gloss: {en: 'the present subjunctive (que hable, que coma)'}
+  notes: {en: 'The vowel swaps: -ar verbs take e (hable), -er and -ir verbs take a (coma, viva).'}
+  allomorphs:
+  - {form: ''}  # REVIEW: no ending of its own: the person's ending says it
+- id: lexeme:subj.impf
+  realises: {Mood: Sub, Tense: Imp, VerbForm: Fin}
+  'on': {at: after, pos: [VERB, AUX], lacks: [VerbForm]}
+  requires: [Number]
+  gloss: {en: 'the imperfect subjunctive (si hablara, si tuviera)'}
+  notes: {en: '-ara for -ar verbs, -iera for -er and -ir verbs: hablara, comiera, viviera; quisiera.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: no ending of its own: the person's ending says it
 - id: lexeme:suerte
   pos: NOUN
   feats: {Gender: Fem}
@@ -4504,8 +4806,7 @@ lexemes:
   spelled: {es-Latn/standard: [usted]}
 - id: lexeme:ustedes
   pos: PRON
-  citation: {Number: Plur}
-  feats: {PronType: Prs}
+  feats: {Number: Plur, PronType: Prs}
   gloss: {en: you (plural)}
   notes: {en: 'Cuba, like all of Latin America, has no vosotros: ustedes is you all, for family and strangers alike. Its verb is like ellos'': ustedes son.'}
   form: ustedes

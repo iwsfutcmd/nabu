@@ -188,6 +188,62 @@ participles), with it **41**, and AUX 16 (every indicative and every finite cell
 - **The lexicon file:** 480 to 641 KB (25 to 52 KB gzipped). The design's estimate was 100 KB beside 480; the
   rest is `regularised` (every cell where blocking off differs, for 64 lexemes) and the plurals of 316 nouns.
 
+## es merges lexemes (ADR 0158, 0159; 2026-12-01)
+
+es is the ninth course language in the merge model, after apc, chg, uz, fa, hbo, bar, sk and grc, and the last that
+inflects. Its tokens chose every value on their base; now lexemes merged with the base bring them, and the twelve
+realisation rules are gone: each rule's exponents are the allomorphs of the affixes that bring those values, written
+from the rules by a converter, rule by rule in the order they were tried, each allomorph with its rule's condition (a
+class, the lemma's -ar, -er or -ir as the allomorph's `base`, the part of speech) and the tense or mood it stands after
+(the word's values, as the rule's exponents read them), the most specific first, as a rule chose its exponent. A rule
+that held and had no exponent for a cell is an allomorph that is `none`; rows that the rules gave alike for -er and -ir
+verbs, or for all three, are one row on the lemma's ending (`endsIn: '[eií]r'`, `'[aeií]r'`). The rewrites stay and
+run over the merged word, as before. Every line is REVIEW.
+
+- **What a word requires** (language.yaml `requires`): a verb or an auxiliary its form (VerbForm); a noun its number;
+  an adjective and a determiner a gender and a number. A tense or mood requires a number, and the present, the preterite
+  and the future a person too (the imperfect, the conditional and the subjunctives leave it out where I and he or she
+  are said alike: era, sería, que sea, si fuera, as the course always did). A name, a pronoun and a numeral require
+  nothing.
+- **Verbs**: a tense or mood, a zero (`pres`, `impf`, `pret`, `fut`, `cond`, `subj`, `subj.impf`, `imp`), then the
+  person's ending (`1sg` … `3pl`, or `sg.verb` where the course leaves the person out), whose allomorphs are what the
+  old rules wrote for that person in that tense: a strong past's first (class strong: tuv-e, quis-iera), then by the
+  infinitive's ending (habl-o, habl-aba, habl-é, hablar-é, hablar-ía, habl-e, habl-ara), then hay's nothing. `neg`
+  (a zero, after `imp`) gives the negative command the subjunctive's ending (no hables, no abra); `inf` is a zero (the
+  lexical form is the infinitive); `ger` -ando, -iendo; `part` -o, the -ad-, -id- being the rewrites' from the
+  infinitive, as before; where the participle agrees, its gender writes the vowel instead (agradecid-a, hech-o-s).
+- **Gender and number**: `masc`, `fem`, `neut`, then `sg`, `pl`, on adjectives, determiners, numerals, an agreeing
+  participle, the nouns that choose their gender (tío, tía; mijo, mija) and lo and le. `fem` is -a after a participle,
+  a short masculine (esta, una), a lemma in -o (buena: its -o gives way, rule:es-final-vowel) or -or (trabajadora),
+  nothing after a comparative or any other word (grande, feliz, mi); `masc` is -o after a participle and in a short
+  masculine's plural (estos, unos), else nothing; `neut` is -o after este and ese (esto, eso), and `none` after any
+  other word (no other determiner has a neuter, and un's -o would be uno). `pl` is -s, the -es and the accents the
+  plural's rewrites, as before.
+- **hay** had a listed imperfect and future (había, habrá) whose values named no number: a form stored for the merged
+  word covers the lexemes whose values it names, so both name theirs now (had `{Mood: Ind, Tense: Imp}`, now with
+  `Number: Sing`; habrá with `Person: '3'` too).
+- **Pronouns**: ella, ellos, nos, nosotros and ustedes were cited in one cell (`citation`); in a merging language a
+  word's own values are its `feats` (as grc's ἡμεῖς and sk's ja), so their number (and ella's gender) is theirs now,
+  and no lexeme brings it again. lo and le take the gender and number lexemes standing alone (la: lo + fem + sg; les:
+  le + pl); beside a verb in one token (buscarlos, cómelos, agradecerles) they still choose their values, which the
+  engine realises through the lexemes that bring them, as a word of its own: a lexeme merges onto the token's base
+  only. The other pronouns still choose values (92 tokens in all, most their own).
+- **The tokens**: a converter listed the lexemes that bring each value set on 6,369 tokens (NOUN 2,249, VERB 1,687,
+  DET 1,583, AUX 513, ADJ 308, PRON 22, NUM 7); every one checks as before: **11,152 tokens, 9,863 given exactly,
+  1,289 by a pinned or listed form, 0 unaccounted**. Seventeen differ in the report only: the tener que and palma
+  real tokens are checked word by word, which their merged lexemes ask (the forms pinned for the phrase are the same),
+  and cosechadas and hechos are cosech+ad+a+s, hech+o+s (the gender and the number are two lexemes).
+- **What is learned**: lexemes only (ADR 0159). Each feature value a lesson introduced became the lexemes that bring it,
+  at the first lesson at or after it whose sentences use them (the tense's: pret where Tense=Past was, impf, fut, cond,
+  imp, ger and part where theirs were; subj and subj.impf where Mood=Sub was, subj at its first use, u21); the persons,
+  the singular, the masculine, the infinitive and the negative command, whose values no lesson introduced, at their
+  first use. aliases.yaml maps the old ids to them.
+- **What ships**: the units' parts are lexemes; the lexicon gains the 24 affixes and their `merges`, and its paradigms
+  gain the cells the course now teaches through them: every verb's masculine plural participle (hechos, dichos,
+  abiertos), estar's, haber's and ser's present, este's and ese's neuter, and the feminine of 22 adjectives that do
+  not change (amable, azul: their feminine is a zero beside the -a it writes elsewhere). ella has no plural cell
+  (ellas was its plural by rule; no token writes it so).
+
 ## Sources
 
 The standard paradigms and spelling rules of the RAE and ASALE (Nueva gramática de la lengua española, 2009;

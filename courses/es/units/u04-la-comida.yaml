@@ -18,7 +18,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Como arroz.
-      tokens: [{surface: Como, lexeme: comer, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: arroz, lexeme: arroz, feats: {Number: Sing}}]
+      tokens: [{surface: Como, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
       reverse: '[Yo] como arroz'
   translations:
     en: |-
@@ -29,7 +29,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Daniel come arroz con pollo.
-      tokens: [{surface: Daniel, lexeme: daniel}, {surface: come, lexeme: comer, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: arroz, lexeme: arroz, feats: {Number: Sing}}, {surface: con, lexeme: con, n: 4, head: 5, rel: case}, {surface: pollo, lexeme: pollo, feats: {Number: Sing}, n: 5}]
+      tokens: [{surface: Daniel, lexeme: daniel}, {surface: come, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 4, head: 5, rel: case}, {surface: pollo, lexemes: [{lexeme: pollo, base: true, n: 5}, {lexeme: sg}]}]
       reverse: Daniel come arroz con pollo
   translations:
     en: Daniel (eats|is eating) (chicken and rice|rice with chicken|arroz con pollo).
@@ -40,7 +40,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú comes pollo?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: comes, lexeme: comer, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: pollo, lexeme: pollo, feats: {Number: Sing}}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: comes, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: pollo, lexemes: [{lexeme: pollo, base: true}, {lexeme: sg}]}]
       reverse: (Tú comes pollo|Comes [tú] pollo)
   translations:
     en: |-
@@ -51,7 +51,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Como arroz con frijoles negros.
-      tokens: [{surface: Como, lexeme: comer, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: arroz, lexeme: arroz, feats: {Number: Sing}}, {surface: con, lexeme: con, n: 3, head: 4, rel: case}, {surface: frijoles, lexeme: frijol, feats: {Number: Plur}, n: 4}, {surface: negros, lexeme: negro, feats: {Gender: Masc, Number: Plur}, n: 5, head: 4, rel: amod}]
+      tokens: [{surface: Como, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 3, head: 4, rel: case}, {surface: frijoles, lexemes: [{lexeme: frijol, base: true, n: 4}, {lexeme: pl}]}, {surface: negros, lexemes: [{lexeme: negro, base: true, n: 5, head: 4, rel: amod}, {lexeme: masc}, {lexeme: pl}]}]
       reverse: '[Yo] como arroz con frijoles negros'
   translations:
     en: |-
@@ -64,7 +64,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú comes congrí?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: comes, lexeme: comer, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: congrí, lexeme: congrí, feats: {Number: Sing}}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: comes, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: congrí, lexemes: [{lexeme: congrí, base: true}, {lexeme: sg}]}]
       reverse: (Tú comes congrí|Comes [tú] congrí)
   translations:
     en: |-
@@ -78,7 +78,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Usted come frijoles negros, señora?
-      tokens: [{surface: Usted, lexeme: usted}, {surface: come, lexeme: comer, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: frijoles, lexeme: frijol, feats: {Number: Plur}, n: 3}, {surface: negros, lexeme: negro, feats: {Gender: Masc, Number: Plur}, n: 4, head: 3, rel: amod}, {surface: señora, lexeme: señora, feats: {Number: Sing}}]
+      tokens: [{surface: Usted, lexeme: usted}, {surface: come, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: frijoles, lexemes: [{lexeme: frijol, base: true, n: 3}, {lexeme: pl}]}, {surface: negros, lexemes: [{lexeme: negro, base: true, n: 4, head: 3, rel: amod}, {lexeme: masc}, {lexeme: pl}]}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}]
       reverse: |-
         (Usted come frijoles negros señora|Come [usted] frijoles negros señora)
         Señora, ¿usted come frijoles negros?
@@ -92,7 +92,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Me gusta el arroz.
-      tokens: [{surface: Me, lexeme: me}, {surface: gusta, lexeme: gustar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: arroz, lexeme: arroz, feats: {Number: Sing}, n: 4}]
+      tokens: [{surface: Me, lexeme: me}, {surface: gusta, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true, n: 4}, {lexeme: sg}]}]
       reverse: '[A mí] me gusta el arroz'
   translations:
     en: |-
@@ -103,7 +103,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Me gusta mucho el congrí.
-      tokens: [{surface: Me, lexeme: me}, {surface: gusta, lexeme: gustar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mucho, lexeme: mucho}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 4, head: 5, rel: det}, {surface: congrí, lexeme: congrí, feats: {Number: Sing}, n: 5}]
+      tokens: [{surface: Me, lexeme: me}, {surface: gusta, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexeme: mucho}, {surface: el, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: congrí, lexemes: [{lexeme: congrí, base: true, n: 5}, {lexeme: sg}]}]
       reverse: |-
         [A mí] me gusta mucho el congrí
         El congrí me gusta mucho.
@@ -120,7 +120,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Te gusta el pollo?
-      tokens: [{surface: Te, lexeme: te}, {surface: gusta, lexeme: gustar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: pollo, lexeme: pollo, feats: {Number: Sing}, n: 4}]
+      tokens: [{surface: Te, lexeme: te}, {surface: gusta, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: pollo, lexemes: [{lexeme: pollo, base: true, n: 4}, {lexeme: sg}]}]
       reverse: (Te gusta el pollo|A ti te gusta el pollo)
   translations:
     en: |-
@@ -131,7 +131,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Me gustan los frijoles negros.
-      tokens: [{surface: Me, lexeme: me}, {surface: gustan, lexeme: gustar, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 3, head: 4, rel: det}, {surface: frijoles, lexeme: frijol, feats: {Number: Plur}, n: 4}, {surface: negros, lexeme: negro, feats: {Gender: Masc, Number: Plur}, n: 5, head: 4, rel: amod}]
+      tokens: [{surface: Me, lexeme: me}, {surface: gustan, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: frijoles, lexemes: [{lexeme: frijol, base: true, n: 4}, {lexeme: pl}]}, {surface: negros, lexemes: [{lexeme: negro, base: true, n: 5, head: 4, rel: amod}, {lexeme: masc}, {lexeme: pl}]}]
       reverse: '[A mí] me gustan los frijoles negros'
   translations:
     en: |-
@@ -142,7 +142,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Me gustan los plátanos maduros.
-      tokens: [{surface: Me, lexeme: me}, {surface: gustan, lexeme: gustar, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 3, head: 4, rel: det}, {surface: plátanos, lexeme: plátano, feats: {Number: Plur}, n: 4}, {surface: maduros, lexeme: maduro, feats: {Number: Plur}}]
+      tokens: [{surface: Me, lexeme: me}, {surface: gustan, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: plátanos, lexemes: [{lexeme: plátano, base: true, n: 4}, {lexeme: pl}]}, {surface: maduros, lexemes: [{lexeme: maduro, base: true}, {lexeme: pl}]}]
       reverse: '[A mí] me gustan los (plátanos maduros|maduros)'
   translations:
     en: |-
@@ -156,7 +156,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Te gustan los tostones?
-      tokens: [{surface: Te, lexeme: te}, {surface: gustan, lexeme: gustar, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 3, head: 4, rel: det}, {surface: tostones, lexeme: tostón, feats: {Number: Plur}, n: 4}]
+      tokens: [{surface: Te, lexeme: te}, {surface: gustan, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: tostones, lexemes: [{lexeme: tostón, base: true, n: 4}, {lexeme: pl}]}]
       reverse: (Te gustan los tostones|A ti te gustan los tostones)
   translations:
     en: |-
@@ -167,7 +167,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Sí, me gustan mucho.
-      tokens: [{surface: Sí, lexeme: sí}, {surface: me, lexeme: me}, {surface: gustan, lexeme: gustar, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mucho, lexeme: mucho}]
+      tokens: [{surface: Sí, lexeme: sí}, {surface: me, lexeme: me}, {surface: gustan, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: mucho, lexeme: mucho}]
       reverse: Sí [a mí] me gustan mucho
   translations:
     en: |-
@@ -181,7 +181,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Qué tú quieres?
-      tokens: [{surface: Qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: quieres, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: quieres, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       reverse: |-
         (Qué tú quieres|Qué quieres [tú])
         ¿Tú qué quieres?
@@ -194,7 +194,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Quiero arroz con pollo.
-      tokens: [{surface: Quiero, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: arroz, lexeme: arroz, feats: {Number: Sing}}, {surface: con, lexeme: con, n: 3, head: 4, rel: case}, {surface: pollo, lexeme: pollo, feats: {Number: Sing}, n: 4}]
+      tokens: [{surface: Quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 3, head: 4, rel: case}, {surface: pollo, lexemes: [{lexeme: pollo, base: true, n: 4}, {lexeme: sg}]}]
       reverse: '[Yo] quiero arroz con pollo'
   translations:
     en: |-
@@ -205,7 +205,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Agua, por favor.
-      tokens: [{surface: Agua, lexeme: agua, feats: {Number: Sing}}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}]
+      tokens: [{surface: Agua, lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}]
       reverse: (Agua|Un agua|Un vaso de agua) por favor
   translations:
     en: (Water|Some water|A water|A glass of water), please.
@@ -216,7 +216,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú quieres un tostón?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: quieres, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: tostón, lexeme: tostón, feats: {Number: Sing}, n: 4}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: quieres, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: tostón, lexemes: [{lexeme: tostón, base: true, n: 4}, {lexeme: sg}]}]
       reverse: (Tú quieres un tostón|Quieres [tú] un tostón)
   translations:
     en: |-
@@ -227,7 +227,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¡Qué rico!
-      tokens: [{surface: Qué, lexeme: qué}, {surface: rico, lexeme: rico, feats: {Gender: Masc, Number: Sing}}]
+      tokens: [{surface: Qué, lexeme: qué}, {surface: rico, lexemes: [{lexeme: rico, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: (Qué rico|Qué rica|Qué sabroso|Qué sabrosa|Qué bueno|Qué buena|Qué delicioso|Qué delicia)
   translations:
     en: |-
@@ -241,7 +241,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Quiero fruta bomba, por favor.
-      tokens: [{surface: Quiero, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: fruta, lexeme: fruta-bomba}, {surface: bomba, lexeme: fruta-bomba}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}]
+      tokens: [{surface: Quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: fruta, lexeme: fruta-bomba}, {surface: bomba, lexeme: fruta-bomba}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}]
       reverse: '[Yo] quiero (fruta bomba|papaya) por favor'
   translations:
     en: |-
@@ -252,7 +252,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: La fruta bomba está rica.
-      tokens: [{surface: La, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 1, head: 2, rel: det}, {surface: fruta, lexeme: fruta-bomba, n: 2}, {surface: bomba, lexeme: fruta-bomba}, {surface: está, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: rica, lexeme: rico, feats: {Gender: Fem, Number: Sing}}]
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: fruta, lexeme: fruta-bomba, n: 2}, {surface: bomba, lexeme: fruta-bomba}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: rica, lexemes: [{lexeme: rico, base: true}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: La (fruta bomba|papaya) está (rica|buena|sabrosa|deliciosa)
   translations:
     en: |-
@@ -263,7 +263,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Un cafecito, por favor.
-      tokens: [{surface: Un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: cafecito, lexeme: cafecito, feats: {Number: Sing}, n: 2}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}]
+      tokens: [{surface: Un, lexemes: [{lexeme: un, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: cafecito, lexemes: [{lexeme: cafecito, base: true, n: 2}, {lexeme: sg}]}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}]
       reverse: (Un cafecito|Un café cubano|Un cafecito cubano) por favor
   translations:
     en: |-
@@ -274,7 +274,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo tomo mucho café.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: tomo, lexeme: tomar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: mucho, lexeme: mucho, feats: {Gender: Masc, Number: Sing}}, {surface: café, lexeme: café, feats: {Number: Sing}}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tomo, lexemes: [{lexeme: tomar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
       reverse: '[Yo] (tomo|bebo) mucho café'
   translations:
     en: |-
@@ -285,7 +285,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Un café con leche, por favor.
-      tokens: [{surface: Un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: café, lexeme: café, feats: {Number: Sing}, n: 2}, {surface: con, lexeme: con, n: 3, head: 4, rel: case}, {surface: leche, lexeme: leche, feats: {Number: Sing}, n: 4}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}]
+      tokens: [{surface: Un, lexemes: [{lexeme: un, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true, n: 2}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 3, head: 4, rel: case}, {surface: leche, lexemes: [{lexeme: leche, base: true, n: 4}, {lexeme: sg}]}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}]
       reverse: Un café con leche por favor
   translations:
     en: A (café con leche|coffee with milk|milky coffee|latte), please.
@@ -296,7 +296,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú tomas café con leche?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: tomas, lexeme: tomar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: café, lexeme: café, feats: {Number: Sing}}, {surface: con, lexeme: con, n: 4, head: 5, rel: case}, {surface: leche, lexeme: leche, feats: {Number: Sing}, n: 5}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: tomas, lexemes: [{lexeme: tomar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 4, head: 5, rel: case}, {surface: leche, lexemes: [{lexeme: leche, base: true, n: 5}, {lexeme: sg}]}]
       reverse: (Tú (tomas|bebes)|(Tomas|Bebes) [tú]) café con leche
   translations:
     en: |-
@@ -308,7 +308,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Daniel quiere una colada.
-      tokens: [{surface: Daniel, lexeme: daniel}, {surface: quiere, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: una, lexeme: un, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: colada, lexeme: colada, feats: {Number: Sing}, n: 4}]
+      tokens: [{surface: Daniel, lexeme: daniel}, {surface: quiere, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: colada, lexemes: [{lexeme: colada, base: true, n: 4}, {lexeme: sg}]}]
       reverse: Daniel quiere una colada
   translations:
     en: Daniel (wants|would like) a colada.
@@ -319,7 +319,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Qué tú quieres tomar?
-      tokens: [{surface: Qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: quieres, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: tomar, lexeme: tomar, feats: {VerbForm: Inf}}]
+      tokens: [{surface: Qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: quieres, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: tomar, lexemes: [{lexeme: tomar, base: true}, {lexeme: inf}]}]
       reverse: |-
         Qué (tú quieres|quieres [tú]) (tomar|beber)
         ¿Tú qué quieres tomar?
@@ -332,7 +332,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Comemos congrí.
-      tokens: [{surface: Comemos, lexeme: comer, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: congrí, lexeme: congrí, feats: {Number: Sing}}]
+      tokens: [{surface: Comemos, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: congrí, lexemes: [{lexeme: congrí, base: true}, {lexeme: sg}]}]
       reverse: |-
         [Nosotros] comemos congrí
         Nosotras comemos congrí.
@@ -345,7 +345,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela y yo tomamos café.
-      tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: tomamos, lexeme: tomar, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: café, lexeme: café, feats: {Number: Sing}}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: tomamos, lexemes: [{lexeme: tomar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
       reverse: (Abuela|La abuela|Mi abuela) y yo (tomamos|bebemos) café
   translations:
     en: |-
@@ -358,7 +358,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú tienes hambre?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: tienes, lexeme: tener, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: hambre, lexeme: hambre, feats: {Number: Sing}}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: tienes, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: hambre, lexemes: [{lexeme: hambre, base: true}, {lexeme: sg}]}]
       reverse: (Tú tienes hambre|Tienes [tú] hambre)
   translations:
     en: Are you hungry?
@@ -367,7 +367,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Sí, tengo mucha hambre.
-      tokens: [{surface: Sí, lexeme: sí}, {surface: tengo, lexeme: tener, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: mucha, lexeme: mucho, feats: {Gender: Fem, Number: Sing}}, {surface: hambre, lexeme: hambre, feats: {Number: Sing}}]
+      tokens: [{surface: Sí, lexeme: sí}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mucha, lexemes: [{lexeme: mucho, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: hambre, lexemes: [{lexeme: hambre, base: true}, {lexeme: sg}]}]
       reverse: Sí [yo] tengo mucha hambre
   translations:
     en: |-
@@ -378,7 +378,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Daniel y Yasiel toman cerveza.
-      tokens: [{surface: Daniel, lexeme: daniel}, {surface: y, lexeme: y}, {surface: Yasiel, lexeme: yasiel}, {surface: toman, lexeme: tomar, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: cerveza, lexeme: cerveza, feats: {Number: Sing}}]
+      tokens: [{surface: Daniel, lexeme: daniel}, {surface: y, lexeme: y}, {surface: Yasiel, lexeme: yasiel}, {surface: toman, lexemes: [{lexeme: tomar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: cerveza, lexemes: [{lexeme: cerveza, base: true}, {lexeme: sg}]}]
       reverse: Daniel y Yasiel (toman|beben) cerveza
   translations:
     en: Daniel and Yasiel (drink|are drinking) beer.
@@ -387,7 +387,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Tenemos hambre. ¿Comemos?
-      tokens: [{surface: Tenemos, lexeme: tener, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: hambre, lexeme: hambre, feats: {Number: Sing}}, {surface: Comemos, lexeme: comer, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Tenemos, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: hambre, lexemes: [{lexeme: hambre, base: true}, {lexeme: sg}]}, {surface: Comemos, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}]
       reverse: |-
         [Nosotros] tenemos hambre (comemos|vamos a comer)
         Nosotras tenemos hambre. ¿Comemos?
@@ -417,7 +417,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Hola, mi vida! ¿Tú tienes hambre?
-          tokens: [{surface: Hola, lexeme: hola}, {surface: mi, lexeme: mi, feats: {Gender: Fem, Number: Sing}, n: 2, head: 3, rel: det}, {surface: vida, lexeme: vida, feats: {Number: Sing}, n: 3}, {surface: Tú, lexeme: tú}, {surface: tienes, lexeme: tener, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: hambre, lexeme: hambre, feats: {Number: Sing}}]
+          tokens: [{surface: Hola, lexeme: hola}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 3}, {lexeme: sg}]}, {surface: Tú, lexeme: tú}, {surface: tienes, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: hambre, lexemes: [{lexeme: hambre, base: true}, {lexeme: sg}]}]
       translations:
         en: Hi, darling! Are you hungry?
   - line:
@@ -425,7 +425,7 @@ stories:
       forms:
         es-Latn/standard:
           text: No, abuela, gracias.
-          tokens: [{surface: 'No', lexeme: 'no'}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: gracias, lexeme: gracias}]
+          tokens: [{surface: 'No', lexeme: 'no'}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: gracias, lexeme: gracias}]
       translations:
         en: No, Grandma, thanks.
   - line:
@@ -433,7 +433,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Tengo arroz con pollo, congrí y maduros.
-          tokens: [{surface: Tengo, lexeme: tener, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: arroz, lexeme: arroz, feats: {Number: Sing}}, {surface: con, lexeme: con, n: 3, head: 4, rel: case}, {surface: pollo, lexeme: pollo, feats: {Number: Sing}, n: 4}, {surface: congrí, lexeme: congrí, feats: {Number: Sing}}, {surface: y, lexeme: y}, {surface: maduros, lexeme: maduro, feats: {Number: Plur}}]
+          tokens: [{surface: Tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 3, head: 4, rel: case}, {surface: pollo, lexemes: [{lexeme: pollo, base: true, n: 4}, {lexeme: sg}]}, {surface: congrí, lexemes: [{lexeme: congrí, base: true}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: maduros, lexemes: [{lexeme: maduro, base: true}, {lexeme: pl}]}]
       translations:
         en: I have chicken and rice, congrí and sweet plantains.
   - line:
@@ -441,7 +441,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Maduros? ¡Me gustan mucho los maduros!
-          tokens: [{surface: Maduros, lexeme: maduro, feats: {Number: Plur}}, {surface: Me, lexeme: me}, {surface: gustan, lexeme: gustar, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mucho, lexeme: mucho}, {surface: los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 5, head: 6, rel: det}, {surface: maduros, lexeme: maduro, feats: {Number: Plur}, n: 6}]
+          tokens: [{surface: Maduros, lexemes: [{lexeme: maduro, base: true}, {lexeme: pl}]}, {surface: Me, lexeme: me}, {surface: gustan, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: mucho, lexeme: mucho}, {surface: los, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: maduros, lexemes: [{lexeme: maduro, base: true, n: 6}, {lexeme: pl}]}]
       translations:
         en: Maduros? I really like maduros!
   - choose:
@@ -458,7 +458,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Sí, tengo mucha hambre.
-          tokens: [{surface: Sí, lexeme: sí}, {surface: tengo, lexeme: tener, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: mucha, lexeme: mucho, feats: {Gender: Fem, Number: Sing}}, {surface: hambre, lexeme: hambre, feats: {Number: Sing}}]
+          tokens: [{surface: Sí, lexeme: sí}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mucha, lexemes: [{lexeme: mucho, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: hambre, lexemes: [{lexeme: hambre, base: true}, {lexeme: sg}]}]
       translations:
         en: Yes, I'm very hungry.
   - line:
@@ -466,7 +466,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Abuela, yo quiero fruta bomba.
-          tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: yo, lexeme: yo}, {surface: quiero, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: fruta, lexeme: fruta-bomba}, {surface: bomba, lexeme: fruta-bomba}]
+          tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: fruta, lexeme: fruta-bomba}, {surface: bomba, lexeme: fruta-bomba}]
       translations:
         en: Grandma, I want papaya.
   - line:
@@ -474,7 +474,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Fruta bomba? Sí, mi vida. ¡Está muy rica!
-          tokens: [{surface: Fruta, lexeme: fruta-bomba}, {surface: bomba, lexeme: fruta-bomba}, {surface: Sí, lexeme: sí}, {surface: mi, lexeme: mi, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: vida, lexeme: vida, feats: {Number: Sing}, n: 5}, {surface: Está, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: muy, lexeme: muy}, {surface: rica, lexeme: rico, feats: {Gender: Fem, Number: Sing}}]
+          tokens: [{surface: Fruta, lexeme: fruta-bomba}, {surface: bomba, lexeme: fruta-bomba}, {surface: Sí, lexeme: sí}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 5}, {lexeme: sg}]}, {surface: Está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: rica, lexemes: [{lexeme: rico, base: true}, {lexeme: fem}, {lexeme: sg}]}]
       translations:
         en: Papaya? Yes, darling. It's really good!
   - line:
@@ -487,7 +487,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Daniel, ¿qué tú quieres tomar? ¿Agua? ¿Cerveza?
-          tokens: [{surface: Daniel, lexeme: daniel}, {surface: qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: quieres, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: tomar, lexeme: tomar, feats: {VerbForm: Inf}}, {surface: Agua, lexeme: agua, feats: {Number: Sing}}, {surface: Cerveza, lexeme: cerveza, feats: {Number: Sing}}]
+          tokens: [{surface: Daniel, lexeme: daniel}, {surface: qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: quieres, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: tomar, lexemes: [{lexeme: tomar, base: true}, {lexeme: inf}]}, {surface: Agua, lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}, {surface: Cerveza, lexemes: [{lexeme: cerveza, base: true}, {lexeme: sg}]}]
       translations:
         en: Daniel, what do you want to drink? Water? Beer?
   - line:
@@ -495,7 +495,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Agua, por favor.
-          tokens: [{surface: Agua, lexeme: agua, feats: {Number: Sing}}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}]
+          tokens: [{surface: Agua, lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}]
       translations:
         en: Water, please.
   - choose:
@@ -511,7 +511,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Qué rico el congrí, abuela!
-          tokens: [{surface: Qué, lexeme: qué}, {surface: rico, lexeme: rico, feats: {Gender: Masc, Number: Sing}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: congrí, lexeme: congrí, feats: {Number: Sing}, n: 4}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}}]
+          tokens: [{surface: Qué, lexeme: qué}, {surface: rico, lexemes: [{lexeme: rico, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: congrí, lexemes: [{lexeme: congrí, base: true, n: 4}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       translations:
         en: The congrí is so good, Grandma!
   - line:
@@ -524,7 +524,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Y un cafecito, mi vida?
-          tokens: [{surface: Y, lexeme: y}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 2, head: 3, rel: det}, {surface: cafecito, lexeme: cafecito, feats: {Number: Sing}, n: 3}, {surface: mi, lexeme: mi, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: vida, lexeme: vida, feats: {Number: Sing}, n: 5}]
+          tokens: [{surface: Y, lexeme: y}, {surface: un, lexemes: [{lexeme: un, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: cafecito, lexemes: [{lexeme: cafecito, base: true, n: 3}, {lexeme: sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 5}, {lexeme: sg}]}]
       translations:
         en: And a little coffee, darling?
   - line:
@@ -532,7 +532,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Sí, por favor. ¡Me gusta mucho el café cubano!
-          tokens: [{surface: Sí, lexeme: sí}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}, {surface: Me, lexeme: me}, {surface: gusta, lexeme: gustar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mucho, lexeme: mucho}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 7, head: 8, rel: det}, {surface: café, lexeme: café, feats: {Number: Sing}, n: 8}, {surface: cubano, lexeme: cubano, feats: {Gender: Masc, Number: Sing}, n: 9, head: 8, rel: amod}]
+          tokens: [{surface: Sí, lexeme: sí}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}, {surface: Me, lexeme: me}, {surface: gusta, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexeme: mucho}, {surface: el, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true, n: 8}, {lexeme: sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true, n: 9, head: 8, rel: amod}, {lexeme: masc}, {lexeme: sg}]}]
       translations:
         en: Yes, please. I really like Cuban coffee!
   - line:
@@ -540,7 +540,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Daniel toma mucho café, abuela!
-          tokens: [{surface: Daniel, lexeme: daniel}, {surface: toma, lexeme: tomar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mucho, lexeme: mucho, feats: {Gender: Masc, Number: Sing}}, {surface: café, lexeme: café, feats: {Number: Sing}}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}}]
+          tokens: [{surface: Daniel, lexeme: daniel}, {surface: toma, lexemes: [{lexeme: tomar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       translations:
         en: Daniel drinks a lot of coffee, Grandma!
   - line:

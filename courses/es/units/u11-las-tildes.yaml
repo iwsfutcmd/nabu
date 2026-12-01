@@ -23,7 +23,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú tienes tu teléfono aquí?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: tienes, lexeme: tener, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: tu, lexeme: tu, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: teléfono, lexeme: teléfono, feats: {Number: Sing}, n: 4}, {surface: aquí, lexeme: aquí}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: tienes, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: tu, lexemes: [{lexeme: tu, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: teléfono, lexemes: [{lexeme: teléfono, base: true, n: 4}, {lexeme: sg}]}, {surface: aquí, lexeme: aquí}]
       reverse: |-
         (Tú tienes|Tienes [tú]) tu (teléfono|celular) aquí
         ¿Tú tienes aquí tu teléfono?
@@ -38,7 +38,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Sí, aquí tengo mi teléfono nuevo.
-      tokens: [{surface: Sí, lexeme: sí}, {surface: aquí, lexeme: aquí}, {surface: tengo, lexeme: tener, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: mi, lexeme: mi, feats: {Gender: Masc, Number: Sing}, n: 4, head: 5, rel: det}, {surface: teléfono, lexeme: teléfono, feats: {Number: Sing}, n: 5}, {surface: nuevo, lexeme: nuevo, feats: {Gender: Masc, Number: Sing}, n: 6, head: 5, rel: amod}]
+      tokens: [{surface: Sí, lexeme: sí}, {surface: aquí, lexeme: aquí}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: teléfono, lexemes: [{lexeme: teléfono, base: true, n: 5}, {lexeme: sg}]}, {surface: nuevo, lexemes: [{lexeme: nuevo, base: true, n: 6, head: 5, rel: amod}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         Sí aquí [yo] tengo mi (teléfono|celular) nuevo
         Sí [yo] tengo mi (teléfono|celular) nuevo aquí
@@ -54,7 +54,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Tía Marisol también tiene WhatsApp.
-      tokens: [{surface: Tía, lexeme: tío, feats: {Gender: Fem, Number: Sing}}, {surface: Marisol, lexeme: marisol}, {surface: también, lexeme: también}, {surface: tiene, lexeme: tener, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: WhatsApp, lexeme: whatsapp}]
+      tokens: [{surface: Tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}, {surface: también, lexeme: también}, {surface: tiene, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: WhatsApp, lexeme: whatsapp}]
       reverse: |-
         (Tía|La tía|Mi tía) Marisol también tiene WhatsApp
         Tía Marisol tiene WhatsApp también.
@@ -68,7 +68,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Tengo un mensaje de tía Marisol.
-      tokens: [{surface: Tengo, lexeme: tener, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 2, head: 3, rel: det}, {surface: mensaje, lexeme: mensaje, feats: {Number: Sing}, n: 3}, {surface: de, lexeme: de, n: 4, head: 5, rel: case}, {surface: tía, lexeme: tío, feats: {Gender: Fem, Number: Sing}, n: 5}, {surface: Marisol, lexeme: marisol}]
+      tokens: [{surface: Tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: mensaje, lexemes: [{lexeme: mensaje, base: true, n: 3}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 4, head: 5, rel: case}, {surface: tía, lexemes: [{lexeme: tío, base: true, n: 5}, {lexeme: fem}, {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}]
       reverse: '[Yo] tengo un mensaje de (tía|la tía|mi tía) Marisol'
   translations:
     en: (I have|I've got) a (message|text) from (Aunt|Auntie|Tía) Marisol.
@@ -77,7 +77,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo le escribo a mi tía por WhatsApp.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: le, lexeme: le}, {surface: escribo, lexeme: escribir, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 4, head: 6, rel: case}, {surface: mi, lexeme: mi, feats: {Gender: Fem, Number: Sing}, n: 5, head: 6, rel: det}, {surface: tía, lexeme: tío, feats: {Gender: Fem, Number: Sing}, n: 6}, {surface: por, lexeme: por, n: 7, head: 8, rel: case}, {surface: WhatsApp, lexeme: whatsapp, n: 8}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: le, lexeme: le}, {surface: escribo, lexemes: [{lexeme: escribir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a, n: 4, head: 6, rel: case}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: tía, lexemes: [{lexeme: tío, base: true, n: 6}, {lexeme: fem}, {lexeme: sg}]}, {surface: por, lexeme: por, n: 7, head: 8, rel: case}, {surface: WhatsApp, lexeme: whatsapp, n: 8}]
       reverse: |-
         [Yo] le escribo a mi tía por WhatsApp
         [Yo] le escribo por WhatsApp a mi tía
@@ -93,7 +93,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú llamas a tu tía o le escribes?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: llamas, lexeme: llamar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 3, head: 5, rel: case}, {surface: tu, lexeme: tu, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: tía, lexeme: tío, feats: {Gender: Fem, Number: Sing}, n: 5}, {surface: o, lexeme: o}, {surface: le, lexeme: le}, {surface: escribes, lexeme: escribir, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: llamas, lexemes: [{lexeme: llamar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: a, lexeme: a, n: 3, head: 5, rel: case}, {surface: tu, lexemes: [{lexeme: tu, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: tía, lexemes: [{lexeme: tío, base: true, n: 5}, {lexeme: fem}, {lexeme: sg}]}, {surface: o, lexeme: o}, {surface: le, lexeme: le}, {surface: escribes, lexemes: [{lexeme: escribir, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       reverse: (Tú llamas|Llamas [tú]) a tu tía o le escribes
   translations:
     en: Do you call your aunt or (write to her|write her|text her|message her)?
@@ -102,7 +102,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Tía Marisol me llama los domingos por la noche.
-      tokens: [{surface: Tía, lexeme: tío, feats: {Gender: Fem, Number: Sing}}, {surface: Marisol, lexeme: marisol}, {surface: me, lexeme: me}, {surface: llama, lexeme: llamar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: los, lexeme: el, feats: {Gender: Masc, Number: Plur}, n: 5, head: 6, rel: det}, {surface: domingos, lexeme: domingo, feats: {Number: Plur}, n: 6}, {surface: por, lexeme: por, n: 7, head: 9, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 8, head: 9, rel: det}, {surface: noche, lexeme: noche, feats: {Number: Sing}, n: 9}]
+      tokens: [{surface: Tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}, {surface: me, lexeme: me}, {surface: llama, lexemes: [{lexeme: llamar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: domingos, lexemes: [{lexeme: domingo, base: true, n: 6}, {lexeme: pl}]}, {surface: por, lexeme: por, n: 7, head: 9, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 9}, {lexeme: sg}]}]
       reverse: |-
         (Tía|La tía|Mi tía) Marisol me llama los domingos por la noche
         Tía Marisol me llama los domingos en la noche.
@@ -116,7 +116,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Sí, vamos a Varadero si tú quieres.
-      tokens: [{surface: Sí, lexeme: sí}, {surface: vamos, lexeme: ir, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 3, head: 4, rel: case}, {surface: Varadero, lexeme: varadero, n: 4}, {surface: si, lexeme: si}, {surface: tú, lexeme: tú}, {surface: quieres, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Sí, lexeme: sí}, {surface: vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexeme: a, n: 3, head: 4, rel: case}, {surface: Varadero, lexeme: varadero, n: 4}, {surface: si, lexeme: si}, {surface: tú, lexeme: tú}, {surface: quieres, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       reverse: |-
         Sí [nosotros] vamos a Varadero si (tú quieres|quieres [tú])
         Sí, nosotras vamos a Varadero si tú quieres.
@@ -128,7 +128,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Si llueve mañana, no vamos a la playa.
-      tokens: [{surface: Si, lexeme: si}, {surface: llueve, lexeme: llover, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mañana, lexeme: mañana}, {surface: 'no', lexeme: 'no'}, {surface: vamos, lexeme: ir, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 6, head: 8, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 7, head: 8, rel: det}, {surface: playa, lexeme: playa, feats: {Number: Sing}, n: 8}]
+      tokens: [{surface: Si, lexeme: si}, {surface: llueve, lexemes: [{lexeme: llover, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mañana, lexeme: mañana}, {surface: 'no', lexeme: 'no'}, {surface: vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexeme: a, n: 6, head: 8, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true, n: 8}, {lexeme: sg}]}]
       reverse: |-
         Si llueve mañana [nosotros] no vamos (a la|para la|pa' la) playa
         [Nosotros] no vamos (a la|para la|pa' la) playa si llueve mañana
@@ -143,7 +143,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Él tiene el teléfono de Yunior, pero yo no.
-      tokens: [{surface: Él, lexeme: él}, {surface: tiene, lexeme: tener, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: teléfono, lexeme: teléfono, feats: {Number: Sing}, n: 4}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: Yunior, lexeme: yunior, n: 6}, {surface: pero, lexeme: pero}, {surface: yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}]
+      tokens: [{surface: Él, lexeme: él}, {surface: tiene, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: teléfono, lexemes: [{lexeme: teléfono, base: true, n: 4}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: Yunior, lexeme: yunior, n: 6}, {surface: pero, lexeme: pero}, {surface: yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}]
       reverse: |-
         [Él] tiene el (teléfono|número|celular) de Yunior pero yo no
         Él tiene el móvil de Yunior, pero yo no.
@@ -156,7 +156,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mami me mandó una foto de tía Marisol.
-      tokens: [{surface: Mami, lexeme: mami, feats: {Number: Sing}}, {surface: me, lexeme: me}, {surface: mandó, lexeme: mandar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: una, lexeme: un, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: foto, lexeme: foto, feats: {Number: Sing}, n: 5}, {surface: de, lexeme: de, n: 6, head: 7, rel: case}, {surface: tía, lexeme: tío, feats: {Gender: Fem, Number: Sing}, n: 7}, {surface: Marisol, lexeme: marisol}]
+      tokens: [{surface: Mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}, {surface: me, lexeme: me}, {surface: mandó, lexemes: [{lexeme: mandar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: foto, lexemes: [{lexeme: foto, base: true, n: 5}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 6, head: 7, rel: case}, {surface: tía, lexemes: [{lexeme: tío, base: true, n: 7}, {lexeme: fem}, {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}]
       reverse: (Mami|Mamá|Mi mamá) me (mandó|envió) una foto de (tía|la tía|mi tía) Marisol
   translations:
     en: |-
@@ -167,7 +167,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Tía Marisol no escribe mucho, manda audios.
-      tokens: [{surface: Tía, lexeme: tío, feats: {Gender: Fem, Number: Sing}}, {surface: Marisol, lexeme: marisol}, {surface: 'no', lexeme: 'no'}, {surface: escribe, lexeme: escribir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mucho, lexeme: mucho}, {surface: manda, lexeme: mandar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: audios, lexeme: audio, feats: {Number: Plur}}]
+      tokens: [{surface: Tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}, {surface: 'no', lexeme: 'no'}, {surface: escribe, lexemes: [{lexeme: escribir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexeme: mucho}, {surface: manda, lexemes: [{lexeme: mandar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: audios, lexemes: [{lexeme: audio, base: true}, {lexeme: pl}]}]
       reverse: |-
         (Tía|La tía|Mi tía) Marisol no escribe mucho [ella] manda audios
         Tía Marisol no escribe mucho, manda mensajes de voz.
@@ -179,7 +179,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yunior me escribe más que tía Marisol.
-      tokens: [{surface: Yunior, lexeme: yunior}, {surface: me, lexeme: me}, {surface: escribe, lexeme: escribir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: más, lexeme: más}, {surface: que, lexeme: que}, {surface: tía, lexeme: tío, feats: {Gender: Fem, Number: Sing}}, {surface: Marisol, lexeme: marisol}]
+      tokens: [{surface: Yunior, lexeme: yunior}, {surface: me, lexeme: me}, {surface: escribe, lexemes: [{lexeme: escribir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: más, lexeme: más}, {surface: que, lexeme: que}, {surface: tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}]
       reverse: Yunior me escribe más que (tía|la tía|mi tía) Marisol
   translations:
     en: Yunior (writes to me|writes me|texts me|messages me) more than (Aunt|Auntie|Tía) Marisol [does].
@@ -188,7 +188,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Para mí, el café de mi abuela es el más rico.
-      tokens: [{surface: Para, lexeme: para, n: 1, head: 2, rel: case}, {surface: mí, lexeme: mí, n: 2}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: café, lexeme: café, feats: {Number: Sing}, n: 4}, {surface: de, lexeme: de, n: 5, head: 7, rel: case}, {surface: mi, lexeme: mi, feats: {Gender: Fem, Number: Sing}, n: 6, head: 7, rel: det}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}, n: 7}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}}, {surface: más, lexeme: más}, {surface: rico, lexeme: rico, feats: {Gender: Masc, Number: Sing}}]
+      tokens: [{surface: Para, lexeme: para, n: 1, head: 2, rel: case}, {surface: mí, lexeme: mí, n: 2}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true, n: 4}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 5, head: 7, rel: case}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 7}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: más, lexeme: más}, {surface: rico, lexemes: [{lexeme: rico, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         Para mí el café de mi abuela es el (más rico|mejor)
         El café de mi abuela es el más rico para mí.
@@ -201,7 +201,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Este mensaje no es para ti, es para mí.
-      tokens: [{surface: Este, lexeme: este, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: det}, {surface: mensaje, lexeme: mensaje, feats: {Number: Sing}, n: 2}, {surface: 'no', lexeme: 'no'}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: para, lexeme: para, n: 5, head: 6, rel: case}, {surface: ti, lexeme: ti, n: 6}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: para, lexeme: para, n: 8, head: 9, rel: case}, {surface: mí, lexeme: mí, n: 9}]
+      tokens: [{surface: Este, lexemes: [{lexeme: este, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: mensaje, lexemes: [{lexeme: mensaje, base: true, n: 2}, {lexeme: sg}]}, {surface: 'no', lexeme: 'no'}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: para, lexeme: para, n: 5, head: 6, rel: case}, {surface: ti, lexeme: ti, n: 6}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: para, lexeme: para, n: 8, head: 9, rel: case}, {surface: mí, lexeme: mí, n: 9}]
       reverse: Este mensaje no es para ti es para mí
   translations:
     en: This (message|text) (isn't|is not) for you, (it's|it is) for me.
@@ -212,7 +212,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿A ti te gusta el té o el café?
-      tokens: [{surface: A, lexeme: a, n: 1, head: 2, rel: case}, {surface: ti, lexeme: ti, n: 2}, {surface: te, lexeme: te}, {surface: gusta, lexeme: gustar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 5, head: 6, rel: det}, {surface: té, lexeme: té, feats: {Number: Sing}, n: 6}, {surface: o, lexeme: o}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 8, head: 9, rel: det}, {surface: café, lexeme: café, feats: {Number: Sing}, n: 9}]
+      tokens: [{surface: A, lexeme: a, n: 1, head: 2, rel: case}, {surface: ti, lexeme: ti, n: 2}, {surface: te, lexeme: te}, {surface: gusta, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: té, lexemes: [{lexeme: té, base: true, n: 6}, {lexeme: sg}]}, {surface: o, lexeme: o}, {surface: el, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true, n: 9}, {lexeme: sg}]}]
       reverse: '[A ti] te gusta el té o el café'
   translations:
     en: |-
@@ -223,7 +223,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: A mí no me gusta el té, me gusta el café.
-      tokens: [{surface: A, lexeme: a, n: 1, head: 2, rel: case}, {surface: mí, lexeme: mí, n: 2}, {surface: 'no', lexeme: 'no'}, {surface: me, lexeme: me}, {surface: gusta, lexeme: gustar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 6, head: 7, rel: det}, {surface: té, lexeme: té, feats: {Number: Sing}, n: 7}, {surface: me, lexeme: me}, {surface: gusta, lexeme: gustar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 10, head: 11, rel: det}, {surface: café, lexeme: café, feats: {Number: Sing}, n: 11}]
+      tokens: [{surface: A, lexeme: a, n: 1, head: 2, rel: case}, {surface: mí, lexeme: mí, n: 2}, {surface: 'no', lexeme: 'no'}, {surface: me, lexeme: me}, {surface: gusta, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: té, lexemes: [{lexeme: té, base: true, n: 7}, {lexeme: sg}]}, {surface: me, lexeme: me}, {surface: gusta, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 10, head: 11, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true, n: 11}, {lexeme: sg}]}]
       reverse: '[A mí] no me gusta el té [a mí] me gusta el café'
   translations:
     en: I (don't|do not) like tea, I like coffee.
@@ -234,7 +234,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú quieres el café con leche o sin leche?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: quieres, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: café, lexeme: café, feats: {Number: Sing}, n: 4}, {surface: con, lexeme: con, n: 5, head: 6, rel: case}, {surface: leche, lexeme: leche, feats: {Number: Sing}, n: 6}, {surface: o, lexeme: o}, {surface: sin, lexeme: sin, n: 8, head: 9, rel: case}, {surface: leche, lexeme: leche, feats: {Number: Sing}, n: 9}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: quieres, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true, n: 4}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 5, head: 6, rel: case}, {surface: leche, lexemes: [{lexeme: leche, base: true, n: 6}, {lexeme: sg}]}, {surface: o, lexeme: o}, {surface: sin, lexeme: sin, n: 8, head: 9, rel: case}, {surface: leche, lexemes: [{lexeme: leche, base: true, n: 9}, {lexeme: sg}]}]
       reverse: |-
         (Tú quieres|Quieres [tú]) [el] café con leche o sin leche
         ¿Tú quieres el café con o sin leche?
@@ -247,7 +247,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo no sé cómo se llama el hermano de Yasiel.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: sé, lexeme: saber, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: cómo, lexeme: cómo}, {surface: se, lexeme: se}, {surface: llama, lexeme: llamarse, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 7, head: 8, rel: det}, {surface: hermano, lexeme: hermano, feats: {Gender: Masc, Number: Sing}, n: 8}, {surface: de, lexeme: de, n: 9, head: 10, rel: case}, {surface: Yasiel, lexeme: yasiel, n: 10}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: sé, lexemes: [{lexeme: saber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cómo, lexeme: cómo}, {surface: se, lexeme: se}, {surface: llama, lexemes: [{lexeme: llamarse, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: hermano, lexemes: [{lexeme: hermano, base: true, n: 8}, {lexeme: masc}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 9, head: 10, rel: case}, {surface: Yasiel, lexeme: yasiel, n: 10}]
       reverse: |-
         [Yo] no sé cómo se llama el hermano de Yasiel
         No sé cuál es el nombre del hermano de Yasiel.
@@ -262,7 +262,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú sabes dónde está mi teléfono?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: sabes, lexeme: saber, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: dónde, lexeme: dónde}, {surface: está, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mi, lexeme: mi, feats: {Gender: Masc, Number: Sing}, n: 5, head: 6, rel: det}, {surface: teléfono, lexeme: teléfono, feats: {Number: Sing}, n: 6}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: sabes, lexemes: [{lexeme: saber, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: dónde, lexeme: dónde}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: teléfono, lexemes: [{lexeme: teléfono, base: true, n: 6}, {lexeme: sg}]}]
       reverse: |-
         (Tú sabes|Sabes [tú]) dónde está mi (teléfono|celular)
         ¿Tú sabes dónde está mi móvil?
@@ -275,7 +275,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Tía, ¿cuál es tu teléfono nuevo?
-      tokens: [{surface: Tía, lexeme: tío, feats: {Gender: Fem, Number: Sing}}, {surface: cuál, lexeme: cuál}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: tu, lexeme: tu, feats: {Gender: Masc, Number: Sing}, n: 4, head: 5, rel: det}, {surface: teléfono, lexeme: teléfono, feats: {Number: Sing}, n: 5}, {surface: nuevo, lexeme: nuevo, feats: {Gender: Masc, Number: Sing}, n: 6, head: 5, rel: amod}]
+      tokens: [{surface: Tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: cuál, lexeme: cuál}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexemes: [{lexeme: tu, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: teléfono, lexemes: [{lexeme: teléfono, base: true, n: 5}, {lexeme: sg}]}, {surface: nuevo, lexemes: [{lexeme: nuevo, base: true, n: 6, head: 5, rel: amod}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         (Tía|Tía Marisol) cuál es tu (teléfono|número) nuevo
         Tía, ¿cuál es tu nuevo número?
@@ -290,7 +290,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Por qué tú no me llamas por WhatsApp?
-      tokens: [{surface: Por, lexeme: por, n: 1, head: 2, rel: case}, {surface: qué, lexeme: qué, n: 2}, {surface: tú, lexeme: tú}, {surface: 'no', lexeme: 'no'}, {surface: me, lexeme: me}, {surface: llamas, lexeme: llamar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: por, lexeme: por, n: 7, head: 8, rel: case}, {surface: WhatsApp, lexeme: whatsapp, n: 8}]
+      tokens: [{surface: Por, lexeme: por, n: 1, head: 2, rel: case}, {surface: qué, lexeme: qué, n: 2}, {surface: tú, lexeme: tú}, {surface: 'no', lexeme: 'no'}, {surface: me, lexeme: me}, {surface: llamas, lexemes: [{lexeme: llamar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: por, lexeme: por, n: 7, head: 8, rel: case}, {surface: WhatsApp, lexeme: whatsapp, n: 8}]
       reverse: |-
         (Por qué tú no me llamas|Por qué no me llamas [tú]) por WhatsApp
         ¿Tú por qué no me llamas por WhatsApp?
@@ -303,7 +303,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Porque no tengo tu teléfono nuevo, tía.
-      tokens: [{surface: Porque, lexeme: porque}, {surface: 'no', lexeme: 'no'}, {surface: tengo, lexeme: tener, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: tu, lexeme: tu, feats: {Gender: Masc, Number: Sing}, n: 4, head: 5, rel: det}, {surface: teléfono, lexeme: teléfono, feats: {Number: Sing}, n: 5}, {surface: nuevo, lexeme: nuevo, feats: {Gender: Masc, Number: Sing}, n: 6, head: 5, rel: amod}, {surface: tía, lexeme: tío, feats: {Gender: Fem, Number: Sing}}]
+      tokens: [{surface: Porque, lexeme: porque}, {surface: 'no', lexeme: 'no'}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tu, lexemes: [{lexeme: tu, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: teléfono, lexemes: [{lexeme: teléfono, base: true, n: 5}, {lexeme: sg}]}, {surface: nuevo, lexemes: [{lexeme: nuevo, base: true, n: 6, head: 5, rel: amod}, {lexeme: masc}, {lexeme: sg}]}, {surface: tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: |-
         Porque [yo] no tengo tu (teléfono|número) nuevo (tía|tía Marisol)
         Porque no tengo tu nuevo número, tía.
@@ -317,7 +317,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Quién te escribió anoche, tía Marisol o Yunior?
-      tokens: [{surface: Quién, lexeme: quién}, {surface: te, lexeme: te}, {surface: escribió, lexeme: escribir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: anoche, lexeme: anoche}, {surface: tía, lexeme: tío, feats: {Gender: Fem, Number: Sing}}, {surface: Marisol, lexeme: marisol}, {surface: o, lexeme: o}, {surface: Yunior, lexeme: yunior}]
+      tokens: [{surface: Quién, lexeme: quién}, {surface: te, lexeme: te}, {surface: escribió, lexemes: [{lexeme: escribir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: anoche, lexeme: anoche}, {surface: tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}, {surface: o, lexeme: o}, {surface: Yunior, lexeme: yunior}]
       reverse: Quién te escribió anoche (tía|la tía) Marisol o Yunior
   translations:
     en: Who (wrote to you|wrote you|texted you|messaged you) last night, (Aunt|Auntie|Tía) Marisol or Yunior?
@@ -326,7 +326,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Cuánto cuesta llamar a Cuba?
-      tokens: [{surface: Cuánto, lexeme: cuánto}, {surface: cuesta, lexeme: costar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: llamar, lexeme: llamar, feats: {VerbForm: Inf}}, {surface: a, lexeme: a, n: 4, head: 5, rel: case}, {surface: Cuba, lexeme: cuba, n: 5}]
+      tokens: [{surface: Cuánto, lexeme: cuánto}, {surface: cuesta, lexemes: [{lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: llamar, lexemes: [{lexeme: llamar, base: true}, {lexeme: inf}]}, {surface: a, lexeme: a, n: 4, head: 5, rel: case}, {surface: Cuba, lexeme: cuba, n: 5}]
       reverse: Cuánto cuesta llamar a Cuba
   translations:
     en: How much (does it cost|is it) to call Cuba?
@@ -337,7 +337,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Tú hablas como tu abuela, mi vida.
-      tokens: [{surface: Tú, lexeme: tú}, {surface: hablas, lexeme: hablar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: como, lexeme: como.like}, {surface: tu, lexeme: tu, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}, n: 5}, {surface: mi, lexeme: mi, feats: {Gender: Fem, Number: Sing}, n: 6, head: 7, rel: det}, {surface: vida, lexeme: vida, feats: {Number: Sing}, n: 7}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: hablas, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: como, lexeme: como.like}, {surface: tu, lexemes: [{lexeme: tu, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 5}, {lexeme: sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 7}, {lexeme: sg}]}]
       reverse: (Tú hablas|Hablas [tú]) como tu abuela (mi vida|mi amor|mi cielo)
   translations:
     en: You (talk|speak|sound) like your (grandmother|grandma), (darling|sweetheart|honey|my love|my dear|dear|sweetie).
@@ -346,7 +346,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo escribo como hablo.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: escribo, lexeme: escribir, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: como, lexeme: como.like}, {surface: hablo, lexeme: hablar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: escribo, lexemes: [{lexeme: escribir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: como, lexeme: como.like}, {surface: hablo, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: '[Yo] escribo como [yo] hablo'
   translations:
     en: I write (the way|like|how|as) I (speak|talk).
@@ -355,7 +355,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Cuando llego a la casa, le escribo a tía Marisol.
-      tokens: [{surface: Cuando, lexeme: cuando}, {surface: llego, lexeme: llegar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 3, head: 5, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: casa, lexeme: casa, feats: {Number: Sing}, n: 5}, {surface: le, lexeme: le}, {surface: escribo, lexeme: escribir, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 8, head: 9, rel: case}, {surface: tía, lexeme: tío, feats: {Gender: Fem, Number: Sing}, n: 9}, {surface: Marisol, lexeme: marisol}]
+      tokens: [{surface: Cuando, lexeme: cuando}, {surface: llego, lexemes: [{lexeme: llegar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a, n: 3, head: 5, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 5}, {lexeme: sg}]}, {surface: le, lexeme: le}, {surface: escribo, lexemes: [{lexeme: escribir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a, n: 8, head: 9, rel: case}, {surface: tía, lexemes: [{lexeme: tío, base: true, n: 9}, {lexeme: fem}, {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}]
       reverse: |-
         Cuando [yo] llego a [la] casa [yo] le escribo a (tía|la tía|mi tía) Marisol
         [Yo] le escribo a (tía|la tía|mi tía) Marisol cuando [yo] llego a [la] casa
@@ -370,7 +370,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Cuándo llega tu avión a La Habana?
-      tokens: [{surface: Cuándo, lexeme: cuándo}, {surface: llega, lexeme: llegar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: tu, lexeme: tu, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: avión, lexeme: avión, feats: {Number: Sing}, n: 4}, {surface: a, lexeme: a, n: 5, head: 7, rel: case}, {surface: La, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 6, head: 7, rel: det}, {surface: Habana, lexeme: habana, n: 7}]
+      tokens: [{surface: Cuándo, lexeme: cuándo}, {surface: llega, lexemes: [{lexeme: llegar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexemes: [{lexeme: tu, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: avión, lexemes: [{lexeme: avión, base: true, n: 4}, {lexeme: sg}]}, {surface: a, lexeme: a, n: 5, head: 7, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 7}]
       reverse: |-
         Cuándo llega tu avión a La Habana
         Cuándo tu avión llega a La Habana
@@ -381,7 +381,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Esta es la casa donde vive tía Marisol.
-      tokens: [{surface: Esta, lexeme: este, feats: {Gender: Fem, Number: Sing}}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: casa, lexeme: casa, feats: {Number: Sing}, n: 4}, {surface: donde, lexeme: donde}, {surface: vive, lexeme: vivir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: tía, lexeme: tío, feats: {Gender: Fem, Number: Sing}}, {surface: Marisol, lexeme: marisol}]
+      tokens: [{surface: Esta, lexemes: [{lexeme: este, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 4}, {lexeme: sg}]}, {surface: donde, lexeme: donde}, {surface: vive, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}]
       reverse: |-
         Esta es la casa (donde|en la que|en que) vive (tía|la tía|mi tía) Marisol
         Esta es la casa (donde|en la que|en que) (tía|la tía|mi tía) Marisol vive
@@ -396,7 +396,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú sabes dónde vive Yunior ahora?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: sabes, lexeme: saber, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: dónde, lexeme: dónde}, {surface: vive, lexeme: vivir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: Yunior, lexeme: yunior}, {surface: ahora, lexeme: ahora}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: sabes, lexemes: [{lexeme: saber, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: dónde, lexeme: dónde}, {surface: vive, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Yunior, lexeme: yunior}, {surface: ahora, lexeme: ahora}]
       reverse: |-
         (Tú sabes|Sabes [tú]) dónde (vive Yunior|Yunior vive) ahora
         ¿Tú sabes dónde vive ahora Yunior?
@@ -410,7 +410,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo hablo español, pero escribo sin tildes.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: hablo, lexeme: hablar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: español, lexeme: español, feats: {Number: Sing}}, {surface: pero, lexeme: pero}, {surface: escribo, lexeme: escribir, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: sin, lexeme: sin, n: 6, head: 7, rel: case}, {surface: tildes, lexeme: tilde, feats: {Number: Plur}, n: 7}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: hablo, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: español, lexemes: [{lexeme: español, base: true}, {lexeme: sg}]}, {surface: pero, lexeme: pero}, {surface: escribo, lexemes: [{lexeme: escribir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sin, lexeme: sin, n: 6, head: 7, rel: case}, {surface: tildes, lexemes: [{lexeme: tilde, base: true, n: 7}, {lexeme: pl}]}]
       reverse: '[Yo] hablo español pero [yo] escribo sin (tildes|acentos)'
   translations:
     en: |-
@@ -421,7 +421,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Hoy hablo yo con tía Marisol; ayer habló Mami.
-      tokens: [{surface: Hoy, lexeme: hoy}, {surface: hablo, lexeme: hablar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: yo, lexeme: yo}, {surface: con, lexeme: con, n: 4, head: 5, rel: case}, {surface: tía, lexeme: tío, feats: {Gender: Fem, Number: Sing}, n: 5}, {surface: Marisol, lexeme: marisol}, {surface: ayer, lexeme: ayer}, {surface: habló, lexeme: hablar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: Mami, lexeme: mami, feats: {Number: Sing}}]
+      tokens: [{surface: Hoy, lexeme: hoy}, {surface: hablo, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: yo, lexeme: yo}, {surface: con, lexeme: con, n: 4, head: 5, rel: case}, {surface: tía, lexemes: [{lexeme: tío, base: true, n: 5}, {lexeme: fem}, {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}, {surface: ayer, lexeme: ayer}, {surface: habló, lexemes: [{lexeme: hablar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: Mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}]
       reverse: Hoy (hablo yo|yo hablo|hablo) con (tía|la tía) Marisol [y] ayer (habló Mami|Mami habló|habló mi mamá|mi mamá habló)
   translations:
     en: Today (I'm talking|I am talking|I talk) (to|with) (Aunt|Auntie|Tía) Marisol[, and] yesterday (Mom|Mum) (did|talked to her|spoke to her|talked with her|spoke with her).
@@ -430,7 +430,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mami compró café cubano para tía Marisol.
-      tokens: [{surface: Mami, lexeme: mami, feats: {Number: Sing}}, {surface: compró, lexeme: comprar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: café, lexeme: café, feats: {Number: Sing}, n: 3}, {surface: cubano, lexeme: cubano, feats: {Gender: Masc, Number: Sing}, n: 4, head: 3, rel: amod}, {surface: para, lexeme: para, n: 5, head: 6, rel: case}, {surface: tía, lexeme: tío, feats: {Gender: Fem, Number: Sing}, n: 6}, {surface: Marisol, lexeme: marisol}]
+      tokens: [{surface: Mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}, {surface: compró, lexemes: [{lexeme: comprar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: café, lexemes: [{lexeme: café, base: true, n: 3}, {lexeme: sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true, n: 4, head: 3, rel: amod}, {lexeme: masc}, {lexeme: sg}]}, {surface: para, lexeme: para, n: 5, head: 6, rel: case}, {surface: tía, lexemes: [{lexeme: tío, base: true, n: 6}, {lexeme: fem}, {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}]
       reverse: (Mami|Mamá|Mi mamá) compró café cubano (para|pa') (tía|la tía|mi tía) Marisol
   translations:
     en: (Mom|Mum|Mommy) bought Cuban coffee for (Aunt|Auntie|Tía) Marisol.
@@ -439,7 +439,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo siempre compro el cafecito en la ventanita.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: siempre, lexeme: siempre}, {surface: compro, lexeme: comprar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 4, head: 5, rel: det}, {surface: cafecito, lexeme: cafecito, feats: {Number: Sing}, n: 5}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 7, head: 8, rel: det}, {surface: ventanita, lexeme: ventanita, feats: {Number: Sing}, n: 8}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: siempre, lexeme: siempre}, {surface: compro, lexemes: [{lexeme: comprar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: cafecito, lexemes: [{lexeme: cafecito, base: true, n: 5}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: ventanita, lexemes: [{lexeme: ventanita, base: true, n: 8}, {lexeme: sg}]}]
       reverse: '[Yo] siempre compro el (cafecito|café) en la ventanita'
   translations:
     en: I always buy (my|the) (coffee|Cuban coffee|cafecito) at the (ventanita|coffee window|walk-up window).
@@ -450,7 +450,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Tía, ¿te llegó mi mensaje? Te mandé una foto.
-      tokens: [{surface: Tía, lexeme: tío, feats: {Gender: Fem, Number: Sing}}, {surface: te, lexeme: te}, {surface: llegó, lexeme: llegar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: mi, lexeme: mi, feats: {Gender: Masc, Number: Sing}, n: 4, head: 5, rel: det}, {surface: mensaje, lexeme: mensaje, feats: {Number: Sing}, n: 5}, {surface: Te, lexeme: te}, {surface: mandé, lexeme: mandar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}}, {surface: una, lexeme: un, feats: {Gender: Fem, Number: Sing}, n: 8, head: 9, rel: det}, {surface: foto, lexeme: foto, feats: {Number: Sing}, n: 9}]
+      tokens: [{surface: Tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: te, lexeme: te}, {surface: llegó, lexemes: [{lexeme: llegar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: mensaje, lexemes: [{lexeme: mensaje, base: true, n: 5}, {lexeme: sg}]}, {surface: Te, lexeme: te}, {surface: mandé, lexemes: [{lexeme: mandar, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 8, head: 9, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: foto, lexemes: [{lexeme: foto, base: true, n: 9}, {lexeme: sg}]}]
       reverse: |-
         (Tía|Tía Marisol) te llegó mi mensaje [yo] te (mandé|envié) una foto
         Tía, ¿recibiste mi mensaje? Te mandé una foto.
@@ -482,7 +482,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Daniel le escribe a tía Marisol por WhatsApp.
-          tokens: [{surface: Daniel, lexeme: daniel}, {surface: le, lexeme: le}, {surface: escribe, lexeme: escribir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 4, head: 5, rel: case}, {surface: tía, lexeme: tío, feats: {Gender: Fem, Number: Sing}, n: 5}, {surface: Marisol, lexeme: marisol}, {surface: por, lexeme: por, n: 7, head: 8, rel: case}, {surface: WhatsApp, lexeme: whatsapp, n: 8}]
+          tokens: [{surface: Daniel, lexeme: daniel}, {surface: le, lexeme: le}, {surface: escribe, lexemes: [{lexeme: escribir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a, n: 4, head: 5, rel: case}, {surface: tía, lexemes: [{lexeme: tío, base: true, n: 5}, {lexeme: fem}, {lexeme: sg}]}, {surface: Marisol, lexeme: marisol}, {surface: por, lexeme: por, n: 7, head: 8, rel: case}, {surface: WhatsApp, lexeme: whatsapp, n: 8}]
       translations:
         en: Daniel texts Aunt Marisol on WhatsApp.
   - line:
@@ -490,7 +490,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Hola, tía. ¿Cómo tú estás? Te escribo en español.
-          tokens: [{surface: Hola, lexeme: hola}, {surface: tía, lexeme: tío, feats: {Gender: Fem, Number: Sing}}, {surface: Cómo, lexeme: cómo}, {surface: tú, lexeme: tú}, {surface: estás, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: Te, lexeme: te}, {surface: escribo, lexeme: escribir, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: en, lexeme: en, n: 8, head: 9, rel: case}, {surface: español, lexeme: español, feats: {Number: Sing}, n: 9}]
+          tokens: [{surface: Hola, lexeme: hola}, {surface: tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Cómo, lexeme: cómo}, {surface: tú, lexeme: tú}, {surface: estás, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: Te, lexeme: te}, {surface: escribo, lexemes: [{lexeme: escribir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: en, lexeme: en, n: 8, head: 9, rel: case}, {surface: español, lexemes: [{lexeme: español, base: true, n: 9}, {lexeme: sg}]}]
       translations:
         en: Hi, Auntie. How are you? I'm writing to you in Spanish.
   - line:
@@ -498,7 +498,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Qué bien, mi vida! Y con tildes. Tú escribes como tu abuela.
-          tokens: [{surface: Qué, lexeme: qué}, {surface: bien, lexeme: bien}, {surface: mi, lexeme: mi, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: vida, lexeme: vida, feats: {Number: Sing}, n: 4}, {surface: Y, lexeme: y}, {surface: con, lexeme: con, n: 6, head: 7, rel: case}, {surface: tildes, lexeme: tilde, feats: {Number: Plur}, n: 7}, {surface: Tú, lexeme: tú}, {surface: escribes, lexeme: escribir, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: como, lexeme: como.like}, {surface: tu, lexeme: tu, feats: {Gender: Fem, Number: Sing}, n: 11, head: 12, rel: det}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}, n: 12}]
+          tokens: [{surface: Qué, lexeme: qué}, {surface: bien, lexeme: bien}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 4}, {lexeme: sg}]}, {surface: Y, lexeme: y}, {surface: con, lexeme: con, n: 6, head: 7, rel: case}, {surface: tildes, lexemes: [{lexeme: tilde, base: true, n: 7}, {lexeme: pl}]}, {surface: Tú, lexeme: tú}, {surface: escribes, lexemes: [{lexeme: escribir, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: como, lexeme: como.like}, {surface: tu, lexemes: [{lexeme: tu, base: true, n: 11, head: 12, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 12}, {lexeme: sg}]}]
       translations:
         en: How nice, darling! And with accents. You write like your grandmother.
   - line:
@@ -506,7 +506,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Gracias, tía, pero yo no sé dónde van las tildes.
-          tokens: [{surface: Gracias, lexeme: gracias}, {surface: tía, lexeme: tío, feats: {Gender: Fem, Number: Sing}}, {surface: pero, lexeme: pero}, {surface: yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: sé, lexeme: saber, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: dónde, lexeme: dónde}, {surface: van, lexeme: ir, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: las, lexeme: el, feats: {Gender: Fem, Number: Plur}, n: 9, head: 10, rel: det}, {surface: tildes, lexeme: tilde, feats: {Number: Plur}, n: 10}]
+          tokens: [{surface: Gracias, lexeme: gracias}, {surface: tía, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: pero, lexeme: pero}, {surface: yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: sé, lexemes: [{lexeme: saber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dónde, lexeme: dónde}, {surface: van, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: las, lexemes: [{lexeme: el, base: true, n: 9, head: 10, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: tildes, lexemes: [{lexeme: tilde, base: true, n: 10}, {lexeme: pl}]}]
       translations:
         en: Thanks, Auntie, but I don't know where the accents go.
   - line:
@@ -514,7 +514,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Yo sí sé, mi vida. Tu mensaje está muy bien.
-          tokens: [{surface: Yo, lexeme: yo}, {surface: sí, lexeme: sí}, {surface: sé, lexeme: saber, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: mi, lexeme: mi, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: vida, lexeme: vida, feats: {Number: Sing}, n: 5}, {surface: Tu, lexeme: tu, feats: {Gender: Masc, Number: Sing}, n: 6, head: 7, rel: det}, {surface: mensaje, lexeme: mensaje, feats: {Number: Sing}, n: 7}, {surface: está, lexeme: estar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: muy, lexeme: muy}, {surface: bien, lexeme: bien}]
+          tokens: [{surface: Yo, lexeme: yo}, {surface: sí, lexeme: sí}, {surface: sé, lexemes: [{lexeme: saber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 5}, {lexeme: sg}]}, {surface: Tu, lexemes: [{lexeme: tu, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: mensaje, lexemes: [{lexeme: mensaje, base: true, n: 7}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: bien, lexeme: bien}]
       translations:
         en: I do, darling. Your message is just fine.
   - choose:
@@ -530,7 +530,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Cuándo tú llegas a La Habana?
-          tokens: [{surface: Cuándo, lexeme: cuándo}, {surface: tú, lexeme: tú}, {surface: llegas, lexeme: llegar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 4, head: 6, rel: case}, {surface: La, lexeme: el, feats: {Gender: Fem, Number: Sing}, n: 5, head: 6, rel: det}, {surface: Habana, lexeme: habana, n: 6}]
+          tokens: [{surface: Cuándo, lexeme: cuándo}, {surface: tú, lexeme: tú}, {surface: llegas, lexemes: [{lexeme: llegar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: a, lexeme: a, n: 4, head: 6, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 6}]
       translations:
         en: When do you get to Havana?
   - line:
@@ -539,7 +539,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Llego el sábado por la mañana.
-          tokens: [{surface: Llego, lexeme: llegar, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 2, head: 3, rel: det}, {surface: sábado, lexeme: sábado, feats: {Number: Sing}, n: 3}, {surface: por, lexeme: por}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}}, {surface: mañana, lexeme: mañana}]
+          tokens: [{surface: Llego, lexemes: [{lexeme: llegar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: sábado, lexemes: [{lexeme: sábado, base: true, n: 3}, {lexeme: sg}]}, {surface: por, lexeme: por}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mañana, lexeme: mañana}]
       translations:
         en: I get there on Saturday morning.
   - line:
@@ -547,7 +547,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Y tu mami? ¿Ella viene también?
-          tokens: [{surface: Y, lexeme: y}, {surface: tu, lexeme: tu, feats: {Gender: Fem, Number: Sing}, n: 2, head: 3, rel: det}, {surface: mami, lexeme: mami, feats: {Number: Sing}, n: 3}, {surface: Ella, lexeme: ella, feats: {Gender: Fem, Number: Sing}}, {surface: viene, lexeme: venir, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: también, lexeme: también}]
+          tokens: [{surface: Y, lexeme: y}, {surface: tu, lexemes: [{lexeme: tu, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: mami, lexemes: [{lexeme: mami, base: true, n: 3}, {lexeme: sg}]}, {surface: Ella, lexeme: ella, feats: {Gender: Fem, Number: Sing}}, {surface: viene, lexemes: [{lexeme: venir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: también, lexeme: también}]
       translations:
         en: And your mom? Is she coming too?
   - line:
@@ -555,7 +555,7 @@ stories:
       forms:
         es-Latn/standard:
           text: No, ella no puede. Pero te mandó café cubano.
-          tokens: [{surface: 'No', lexeme: 'no'}, {surface: ella, lexeme: ella, feats: {Gender: Fem, Number: Sing}}, {surface: 'no', lexeme: 'no'}, {surface: puede, lexeme: poder, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: Pero, lexeme: pero}, {surface: te, lexeme: te}, {surface: mandó, lexeme: mandar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}}, {surface: café, lexeme: café, feats: {Number: Sing}, n: 8}, {surface: cubano, lexeme: cubano, feats: {Gender: Masc, Number: Sing}, n: 9, head: 8, rel: amod}]
+          tokens: [{surface: 'No', lexeme: 'no'}, {surface: ella, lexeme: ella, feats: {Gender: Fem, Number: Sing}}, {surface: 'no', lexeme: 'no'}, {surface: puede, lexemes: [{lexeme: poder, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Pero, lexeme: pero}, {surface: te, lexeme: te}, {surface: mandó, lexemes: [{lexeme: mandar, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: café, lexemes: [{lexeme: café, base: true, n: 8}, {lexeme: sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true, n: 9, head: 8, rel: amod}, {lexeme: masc}, {lexeme: sg}]}]
       translations:
         en: No, she can't. But she sent you Cuban coffee.
   - line:
@@ -568,7 +568,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Para mí? ¡Gracias, mi vida!
-          tokens: [{surface: Para, lexeme: para, n: 1, head: 2, rel: case}, {surface: mí, lexeme: mí, n: 2}, {surface: Gracias, lexeme: gracias}, {surface: mi, lexeme: mi, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: vida, lexeme: vida, feats: {Number: Sing}, n: 5}]
+          tokens: [{surface: Para, lexeme: para, n: 1, head: 2, rel: case}, {surface: mí, lexeme: mí, n: 2}, {surface: Gracias, lexeme: gracias}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 5}, {lexeme: sg}]}]
       translations:
         en: For me? Thank you, darling!
   - line:
@@ -576,7 +576,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Y para mí qué hay, primo?
-          tokens: [{surface: Y, lexeme: y}, {surface: para, lexeme: para, n: 2, head: 3, rel: case}, {surface: mí, lexeme: mí, n: 3}, {surface: qué, lexeme: qué}, {surface: hay, lexeme: hay, feats: {VerbForm: Inf}}, {surface: primo, lexeme: primo, feats: {Gender: Masc, Number: Sing}}]
+          tokens: [{surface: Y, lexeme: y}, {surface: para, lexeme: para, n: 2, head: 3, rel: case}, {surface: mí, lexeme: mí, n: 3}, {surface: qué, lexeme: qué}, {surface: hay, lexemes: [{lexeme: hay, base: true}, {lexeme: inf}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       translations:
         en: And what is there for me, cousin?
   - line:
@@ -589,7 +589,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Para ti hay un teléfono nuevo.
-          tokens: [{surface: Para, lexeme: para, n: 1, head: 2, rel: case}, {surface: ti, lexeme: ti, n: 2}, {surface: hay, lexeme: hay, feats: {VerbForm: Inf}}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 4, head: 5, rel: det}, {surface: teléfono, lexeme: teléfono, feats: {Number: Sing}, n: 5}, {surface: nuevo, lexeme: nuevo, feats: {Gender: Masc, Number: Sing}, n: 6, head: 5, rel: amod}]
+          tokens: [{surface: Para, lexeme: para, n: 1, head: 2, rel: case}, {surface: ti, lexeme: ti, n: 2}, {surface: hay, lexemes: [{lexeme: hay, base: true}, {lexeme: inf}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: teléfono, lexemes: [{lexeme: teléfono, base: true, n: 5}, {lexeme: sg}]}, {surface: nuevo, lexemes: [{lexeme: nuevo, base: true, n: 6, head: 5, rel: amod}, {lexeme: masc}, {lexeme: sg}]}]
       translations:
         en: For you, there's a new phone.
   - choose:
@@ -605,7 +605,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Asere, gracias! Aquí un teléfono cuesta mucho.
-          tokens: [{surface: Asere, lexeme: asere, feats: {Number: Sing}}, {surface: gracias, lexeme: gracias}, {surface: Aquí, lexeme: aquí}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 4, head: 5, rel: det}, {surface: teléfono, lexeme: teléfono, feats: {Number: Sing}, n: 5}, {surface: cuesta, lexeme: costar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mucho, lexeme: mucho}]
+          tokens: [{surface: Asere, lexemes: [{lexeme: asere, base: true}, {lexeme: sg}]}, {surface: gracias, lexeme: gracias}, {surface: Aquí, lexeme: aquí}, {surface: un, lexemes: [{lexeme: un, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: teléfono, lexemes: [{lexeme: teléfono, base: true, n: 5}, {lexeme: sg}]}, {surface: cuesta, lexemes: [{lexeme: costar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexeme: mucho}]
       translations:
         en: Man, thanks! A phone costs a lot here.
   - line:
@@ -614,7 +614,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Primo, tú escribes con más tildes que yo.
-          tokens: [{surface: Primo, lexeme: primo, feats: {Gender: Masc, Number: Sing}}, {surface: tú, lexeme: tú}, {surface: escribes, lexeme: escribir, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: con, lexeme: con, n: 4, head: 6, rel: case}, {surface: más, lexeme: más}, {surface: tildes, lexeme: tilde, feats: {Number: Plur}, n: 6}, {surface: que, lexeme: que}, {surface: yo, lexeme: yo}]
+          tokens: [{surface: Primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: tú, lexeme: tú}, {surface: escribes, lexemes: [{lexeme: escribir, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: con, lexeme: con, n: 4, head: 6, rel: case}, {surface: más, lexeme: más}, {surface: tildes, lexemes: [{lexeme: tilde, base: true, n: 6}, {lexeme: pl}]}, {surface: que, lexeme: que}, {surface: yo, lexeme: yo}]
       translations:
         en: Cousin, you write with more accents than I do.
   - line:
@@ -622,7 +622,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Porque tú no sabes dónde van, Yunior!
-          tokens: [{surface: Porque, lexeme: porque}, {surface: tú, lexeme: tú}, {surface: 'no', lexeme: 'no'}, {surface: sabes, lexeme: saber, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: dónde, lexeme: dónde}, {surface: van, lexeme: ir, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: Yunior, lexeme: yunior}]
+          tokens: [{surface: Porque, lexeme: porque}, {surface: tú, lexeme: tú}, {surface: 'no', lexeme: 'no'}, {surface: sabes, lexemes: [{lexeme: saber, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: dónde, lexeme: dónde}, {surface: van, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: Yunior, lexeme: yunior}]
       translations:
         en: Because you don't know where they go, Yunior!
   - choose:

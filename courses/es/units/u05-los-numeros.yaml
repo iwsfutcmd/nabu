@@ -19,7 +19,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Dos cafecitos, por favor.
-      tokens: [{surface: Dos, lexeme: dos}, {surface: cafecitos, lexeme: cafecito, feats: {Number: Plur}}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}]
+      tokens: [{surface: Dos, lexeme: dos}, {surface: cafecitos, lexemes: [{lexeme: cafecito, base: true}, {lexeme: pl}]}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}]
       reverse: Dos (cafecitos|cafés cubanos|cafés) por favor
   translations:
     en: Two (Cuban coffees|cafecitos|coffees|Cuban espressos), please.
@@ -28,7 +28,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Quiero tres tostones.
-      tokens: [{surface: Quiero, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: tres, lexeme: tres}, {surface: tostones, lexeme: tostón, feats: {Number: Plur}}]
+      tokens: [{surface: Quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tres, lexeme: tres}, {surface: tostones, lexemes: [{lexeme: tostón, base: true}, {lexeme: pl}]}]
       reverse: '[Yo] quiero tres tostones'
   translations:
     en: |-
@@ -41,7 +41,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Cuántos tostones tú quieres?
-      tokens: [{surface: Cuántos, lexeme: cuánto, feats: {Gender: Masc, Number: Plur}}, {surface: tostones, lexeme: tostón, feats: {Number: Plur}}, {surface: tú, lexeme: tú}, {surface: quieres, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Cuántos, lexemes: [{lexeme: cuánto, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: tostones, lexemes: [{lexeme: tostón, base: true}, {lexeme: pl}]}, {surface: tú, lexeme: tú}, {surface: quieres, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       reverse: Cuántos tostones (tú quieres|quieres [tú])
   translations:
     en: |-
@@ -61,7 +61,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Cuántos son?
-      tokens: [{surface: Cuántos, lexeme: cuánto, feats: {Gender: Masc, Number: Plur}}, {surface: son, lexeme: ser, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Cuántos, lexemes: [{lexeme: cuánto, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}]
       reverse: (Cuántos son [ustedes]|Cuántos ustedes son|Cuántas son [ustedes]|Cuántas ustedes son)
   translations:
     en: |-
@@ -73,7 +73,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Somos cinco.
-      tokens: [{surface: Somos, lexeme: ser, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: cinco, lexeme: cinco}]
+      tokens: [{surface: Somos, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: cinco, lexeme: cinco}]
       reverse: |-
         [Nosotros] somos cinco
         Nosotras somos cinco.
@@ -87,7 +87,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela toma seis cafecitos.
-      tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: toma, lexeme: tomar, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: seis, lexeme: seis}, {surface: cafecitos, lexeme: cafecito, feats: {Number: Plur}}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: toma, lexemes: [{lexeme: tomar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: seis, lexeme: seis}, {surface: cafecitos, lexemes: [{lexeme: cafecito, base: true}, {lexeme: pl}]}]
       reverse: (Abuela|La abuela|Mi abuela) (toma|bebe) seis (cafecitos|cafés)
   translations:
     en: (Grandma|Grandmother|Granny|My grandma|My grandmother) (drinks|is drinking|has) six (cafecitos|Cuban coffees|coffees).
@@ -96,7 +96,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Daniel come siete tostones.
-      tokens: [{surface: Daniel, lexeme: daniel}, {surface: come, lexeme: comer, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: siete, lexeme: siete}, {surface: tostones, lexeme: tostón, feats: {Number: Plur}}]
+      tokens: [{surface: Daniel, lexeme: daniel}, {surface: come, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: siete, lexeme: siete}, {surface: tostones, lexemes: [{lexeme: tostón, base: true}, {lexeme: pl}]}]
       reverse: Daniel come siete tostones
   translations:
     en: Daniel (eats|is eating|has) seven (tostones|fried plantains).
@@ -105,7 +105,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Son las ocho.
-      tokens: [{surface: Son, lexeme: ser, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: las, lexeme: el, feats: {Gender: Fem, Number: Plur}}, {surface: ocho, lexeme: ocho}]
+      tokens: [{surface: Son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: las, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: ocho, lexeme: ocho}]
       reverse: Son las ocho [en punto]
   translations:
     en: (It's|It is) eight [o'clock].
@@ -114,7 +114,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Somos nueve con abuela.
-      tokens: [{surface: Somos, lexeme: ser, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: nueve, lexeme: nueve}, {surface: con, lexeme: con, n: 3, head: 4, rel: case}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}, n: 4}]
+      tokens: [{surface: Somos, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: nueve, lexeme: nueve}, {surface: con, lexeme: con, n: 3, head: 4, rel: case}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 4}, {lexeme: sg}]}]
       reverse: |-
         [Nosotros] somos nueve con (abuela|la abuela)
         Con (abuela|la abuela) somos nueve
@@ -131,7 +131,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Diez tostones y una colada, por favor.
-      tokens: [{surface: Diez, lexeme: diez}, {surface: tostones, lexeme: tostón, feats: {Number: Plur}}, {surface: y, lexeme: y}, {surface: una, lexeme: un, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: colada, lexeme: colada, feats: {Number: Sing}, n: 5}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}]
+      tokens: [{surface: Diez, lexeme: diez}, {surface: tostones, lexemes: [{lexeme: tostón, base: true}, {lexeme: pl}]}, {surface: y, lexeme: y}, {surface: una, lexemes: [{lexeme: un, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: colada, lexemes: [{lexeme: colada, base: true, n: 5}, {lexeme: sg}]}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}]
       reverse: Diez tostones y una colada por favor
   translations:
     en: Ten (tostones|fried plantains) and a colada, please.
@@ -142,7 +142,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela, ¿cuántos cafecitos tú tomas?
-      tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: cuántos, lexeme: cuánto, feats: {Gender: Masc, Number: Plur}}, {surface: cafecitos, lexeme: cafecito, feats: {Number: Plur}}, {surface: tú, lexeme: tú}, {surface: tomas, lexeme: tomar, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: cuántos, lexemes: [{lexeme: cuánto, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: cafecitos, lexemes: [{lexeme: cafecito, base: true}, {lexeme: pl}]}, {surface: tú, lexeme: tú}, {surface: tomas, lexemes: [{lexeme: tomar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       reverse: |-
         Abuela cuántos (cafecitos|cafés) (tú tomas|tomas [tú])
         ¿Cuántos cafecitos tú tomas, abuela?
@@ -155,7 +155,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Qué hora es?
-      tokens: [{surface: Qué, lexeme: qué}, {surface: hora, lexeme: hora, feats: {Number: Sing}}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Qué, lexeme: qué}, {surface: hora, lexemes: [{lexeme: hora, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       reverse: (Qué hora es|Qué horas son)
   translations:
     en: |-
@@ -167,7 +167,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Es la una.
-      tokens: [{surface: Es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}}, {surface: una, lexeme: uno, feats: {Gender: Fem, Number: Sing}}]
+      tokens: [{surface: Es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: una, lexemes: [{lexeme: uno, base: true}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: Es la una [en punto]
   translations:
     en: (It's|It is) one [o'clock].
@@ -176,7 +176,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Son las dos y media.
-      tokens: [{surface: Son, lexeme: ser, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: las, lexeme: el, feats: {Gender: Fem, Number: Plur}}, {surface: dos, lexeme: dos}, {surface: y, lexeme: y}, {surface: media, lexeme: medio, feats: {Gender: Fem, Number: Sing}}]
+      tokens: [{surface: Son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: las, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: dos, lexeme: dos}, {surface: y, lexeme: y}, {surface: media, lexemes: [{lexeme: medio, base: true}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: |-
         Son las dos y media
         Son las dos y treinta.
@@ -187,7 +187,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Son las ocho y veinte.
-      tokens: [{surface: Son, lexeme: ser, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: las, lexeme: el, feats: {Gender: Fem, Number: Plur}}, {surface: ocho, lexeme: ocho}, {surface: y, lexeme: y}, {surface: veinte, lexeme: veinte}]
+      tokens: [{surface: Son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: las, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: ocho, lexeme: ocho}, {surface: y, lexeme: y}, {surface: veinte, lexeme: veinte}]
       reverse: Son las ocho y veinte
   translations:
     en: (It's|It is) (eight twenty|twenty past eight|twenty after eight).
@@ -196,7 +196,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Es la una y quince.
-      tokens: [{surface: Es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}}, {surface: una, lexeme: uno, feats: {Gender: Fem, Number: Sing}}, {surface: y, lexeme: y}, {surface: quince, lexeme: quince}]
+      tokens: [{surface: Es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: una, lexemes: [{lexeme: uno, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: quince, lexeme: quince}]
       reverse: Es la una y (quince|cuarto)
   translations:
     en: (It's|It is) (one fifteen|quarter past one|a quarter past one|quarter after one|a quarter after one).
@@ -205,7 +205,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Comemos a la una.
-      tokens: [{surface: Comemos, lexeme: comer, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 2, head: 4, rel: case}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}}, {surface: una, lexeme: uno, feats: {Gender: Fem, Number: Sing}, n: 4}]
+      tokens: [{surface: Comemos, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexeme: a, n: 2, head: 4, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: una, lexemes: [{lexeme: uno, base: true, n: 4}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: |-
         [Nosotros] comemos a la una
         Nosotras comemos a la una.
@@ -222,7 +222,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿A qué hora tú comes?
-      tokens: [{surface: A, lexeme: a, n: 1, head: 2, rel: case}, {surface: qué, lexeme: qué, n: 2}, {surface: hora, lexeme: hora, feats: {Number: Sing}}, {surface: tú, lexeme: tú}, {surface: comes, lexeme: comer, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: A, lexeme: a, n: 1, head: 2, rel: case}, {surface: qué, lexeme: qué, n: 2}, {surface: hora, lexemes: [{lexeme: hora, base: true}, {lexeme: sg}]}, {surface: tú, lexeme: tú}, {surface: comes, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       reverse: |-
         A qué hora (tú comes|comes [tú])
         ¿Tú a qué hora comes?
@@ -238,7 +238,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Cuántos años tú tienes?
-      tokens: [{surface: Cuántos, lexeme: cuánto, feats: {Gender: Masc, Number: Plur}}, {surface: años, lexeme: año, feats: {Number: Plur}}, {surface: tú, lexeme: tú}, {surface: tienes, lexeme: tener, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Cuántos, lexemes: [{lexeme: cuánto, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: años, lexemes: [{lexeme: año, base: true}, {lexeme: pl}]}, {surface: tú, lexeme: tú}, {surface: tienes, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       reverse: |-
         Cuántos años (tú tienes|tienes [tú])
         ¿Tú cuántos años tienes?
@@ -249,7 +249,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Tengo veinticuatro años.
-      tokens: [{surface: Tengo, lexeme: tener, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: veinticuatro, lexeme: veinticuatro}, {surface: años, lexeme: año, feats: {Number: Plur}}]
+      tokens: [{surface: Tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: veinticuatro, lexeme: veinticuatro}, {surface: años, lexemes: [{lexeme: año, base: true}, {lexeme: pl}]}]
       reverse: '[Yo] tengo veinticuatro [años]'
   translations:
     en: (I'm|I am) twenty-four [years old].
@@ -258,7 +258,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Lili tiene diecinueve años.
-      tokens: [{surface: Lili, lexeme: lili}, {surface: tiene, lexeme: tener, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: diecinueve, lexeme: diecinueve}, {surface: años, lexeme: año, feats: {Number: Plur}}]
+      tokens: [{surface: Lili, lexeme: lili}, {surface: tiene, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: diecinueve, lexeme: diecinueve}, {surface: años, lexemes: [{lexeme: año, base: true}, {lexeme: pl}]}]
       reverse: Lili tiene diecinueve [años]
   translations:
     en: (Lili is|Lili's) nineteen [years old].
@@ -267,7 +267,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela tiene setenta y nueve años.
-      tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: tiene, lexeme: tener, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: setenta, lexeme: setenta}, {surface: y, lexeme: y}, {surface: nueve, lexeme: nueve}, {surface: años, lexeme: año, feats: {Number: Plur}}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: tiene, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: setenta, lexeme: setenta}, {surface: y, lexeme: y}, {surface: nueve, lexeme: nueve}, {surface: años, lexemes: [{lexeme: año, base: true}, {lexeme: pl}]}]
       reverse: (Abuela|La abuela|Mi abuela) tiene setenta y nueve [años]
   translations:
     en: |-
@@ -281,7 +281,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Cuántos años tiene usted, señora?
-      tokens: [{surface: Cuántos, lexeme: cuánto, feats: {Gender: Masc, Number: Plur}}, {surface: años, lexeme: año, feats: {Number: Plur}}, {surface: tiene, lexeme: tener, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: usted, lexeme: usted}, {surface: señora, lexeme: señora, feats: {Number: Sing}}]
+      tokens: [{surface: Cuántos, lexemes: [{lexeme: cuánto, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: años, lexemes: [{lexeme: año, base: true}, {lexeme: pl}]}, {surface: tiene, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: usted, lexeme: usted}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}]
       reverse: |-
         Cuántos años (tiene [usted]|usted tiene) señora
         Señora, ¿cuántos años tiene usted?
@@ -294,7 +294,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yasiel también tiene veinticuatro años.
-      tokens: [{surface: Yasiel, lexeme: yasiel}, {surface: también, lexeme: también}, {surface: tiene, lexeme: tener, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: veinticuatro, lexeme: veinticuatro}, {surface: años, lexeme: año, feats: {Number: Plur}}]
+      tokens: [{surface: Yasiel, lexeme: yasiel}, {surface: también, lexeme: también}, {surface: tiene, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veinticuatro, lexeme: veinticuatro}, {surface: años, lexemes: [{lexeme: año, base: true}, {lexeme: pl}]}]
       reverse: |-
         Yasiel también tiene veinticuatro [años]
         Yasiel tiene veinticuatro [años] también
@@ -308,7 +308,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Cuánto es?
-      tokens: [{surface: Cuánto, lexeme: cuánto}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}]
+      tokens: [{surface: Cuánto, lexeme: cuánto}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       reverse: |-
         (Cuánto es|Cuánto cuesta|Cuánto le debo|Cuánto te debo)
         ¿Cuánto vale?
@@ -322,7 +322,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Son dos dólares.
-      tokens: [{surface: Son, lexeme: ser, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: dos, lexeme: dos}, {surface: dólares, lexeme: dólar, feats: {Number: Plur}}]
+      tokens: [{surface: Son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: dos, lexeme: dos}, {surface: dólares, lexemes: [{lexeme: dólar, base: true}, {lexeme: pl}]}]
       reverse: Son dos dólares
   translations:
     en: (It's|That's|It is|That is|That'll be) two dollars.
@@ -331,7 +331,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Son cien pesos.
-      tokens: [{surface: Son, lexeme: ser, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: cien, lexeme: cien}, {surface: pesos, lexeme: peso, feats: {Number: Plur}}]
+      tokens: [{surface: Son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: cien, lexeme: cien}, {surface: pesos, lexemes: [{lexeme: peso, base: true}, {lexeme: pl}]}]
       reverse: Son cien pesos
   translations:
     en: (It's|That's|It is|That is|That'll be) (a hundred|one hundred) pesos.
@@ -340,7 +340,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Tengo treinta dólares.
-      tokens: [{surface: Tengo, lexeme: tener, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: treinta, lexeme: treinta}, {surface: dólares, lexeme: dólar, feats: {Number: Plur}}]
+      tokens: [{surface: Tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: treinta, lexeme: treinta}, {surface: dólares, lexemes: [{lexeme: dólar, base: true}, {lexeme: pl}]}]
       reverse: '[Yo] tengo treinta dólares'
   translations:
     en: |-
@@ -351,7 +351,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Son cincuenta pesos, señora.
-      tokens: [{surface: Son, lexeme: ser, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: cincuenta, lexeme: cincuenta}, {surface: pesos, lexeme: peso, feats: {Number: Plur}}, {surface: señora, lexeme: señora, feats: {Number: Sing}}]
+      tokens: [{surface: Son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: cincuenta, lexeme: cincuenta}, {surface: pesos, lexemes: [{lexeme: peso, base: true}, {lexeme: pl}]}, {surface: señora, lexemes: [{lexeme: señora, base: true}, {lexeme: sg}]}]
       reverse: |-
         Son cincuenta pesos señora
         Señora, son cincuenta pesos.
@@ -364,7 +364,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Cuánto es un cafecito?
-      tokens: [{surface: Cuánto, lexeme: cuánto}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: un, lexeme: un, feats: {Gender: Masc, Number: Sing}, n: 3, head: 4, rel: det}, {surface: cafecito, lexeme: cafecito, feats: {Number: Sing}, n: 4}]
+      tokens: [{surface: Cuánto, lexeme: cuánto}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: cafecito, lexemes: [{lexeme: cafecito, base: true, n: 4}, {lexeme: sg}]}]
       reverse: (Cuánto es|Cuánto cuesta|Cuánto vale) un (cafecito|café cubano)
   translations:
     en: |-
@@ -375,7 +375,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¡Feliz cumpleaños!
-      tokens: [{surface: Feliz, lexeme: feliz, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: amod}, {surface: cumpleaños, lexeme: cumpleaños, feats: {Number: Sing}, n: 2}]
+      tokens: [{surface: Feliz, lexemes: [{lexeme: feliz, base: true, n: 1, head: 2, rel: amod}, {lexeme: masc}, {lexeme: sg}]}, {surface: cumpleaños, lexemes: [{lexeme: cumpleaños, base: true, n: 2}, {lexeme: sg}]}]
       reverse: Feliz cumpleaños
   translations:
     en: Happy birthday!
@@ -384,7 +384,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Es mi cumpleaños.
-      tokens: [{surface: Es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: mi, lexeme: mi, feats: {Gender: Masc, Number: Sing}, n: 2, head: 3, rel: det}, {surface: cumpleaños, lexeme: cumpleaños, feats: {Number: Sing}, n: 3}]
+      tokens: [{surface: Es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: cumpleaños, lexemes: [{lexeme: cumpleaños, base: true, n: 3}, {lexeme: sg}]}]
       reverse: '[Hoy] es mi cumpleaños'
   translations:
     en: (It's|It is) my birthday [today].
@@ -393,7 +393,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¡Qué cola!
-      tokens: [{surface: Qué, lexeme: qué}, {surface: cola, lexeme: cola, feats: {Number: Sing}}]
+      tokens: [{surface: Qué, lexeme: qué}, {surface: cola, lexemes: [{lexeme: cola, base: true}, {lexeme: sg}]}]
       reverse: (Qué cola|Qué fila|Qué cola tan grande|Qué cola más grande|Qué fila tan larga|Qué fila más larga)
   translations:
     en: |-
@@ -405,7 +405,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿El último?
-      tokens: [{surface: El, lexeme: el, feats: {Gender: Masc, Number: Sing}}, {surface: último, lexeme: último, feats: {Gender: Masc, Number: Sing}}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: último, lexemes: [{lexeme: último, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: (El último|Último|Quién es el último|Quién es la última|Quién es el último en la cola)
   translations:
     en: |-
@@ -420,7 +420,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo soy el último.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}}, {surface: último, lexeme: último, feats: {Gender: Masc, Number: Sing}}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: último, lexemes: [{lexeme: último, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: '[Yo] soy el último'
   translations:
     en: |-
@@ -433,7 +433,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo soy la última.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}}, {surface: última, lexeme: último, feats: {Gender: Fem, Number: Sing}}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: última, lexemes: [{lexeme: último, base: true}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: '[Yo] soy la última'
   translations:
     en: |-
@@ -475,7 +475,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Qué cola, asere!
-          tokens: [{surface: Qué, lexeme: qué}, {surface: cola, lexeme: cola, feats: {Number: Sing}}, {surface: asere, lexeme: asere, feats: {Number: Sing}}]
+          tokens: [{surface: Qué, lexeme: qué}, {surface: cola, lexemes: [{lexeme: cola, base: true}, {lexeme: sg}]}, {surface: asere, lexemes: [{lexeme: asere, base: true}, {lexeme: sg}]}]
       translations:
         en: What a line, man!
   - line:
@@ -483,7 +483,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿El último?
-          tokens: [{surface: El, lexeme: el, feats: {Gender: Masc, Number: Sing}}, {surface: último, lexeme: último, feats: {Gender: Masc, Number: Sing}}]
+          tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: último, lexemes: [{lexeme: último, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       translations:
         en: Who's last?
   - line:
@@ -491,7 +491,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Yo soy la última, mi vida.
-          tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: la, lexeme: el, feats: {Gender: Fem, Number: Sing}}, {surface: última, lexeme: último, feats: {Gender: Fem, Number: Sing}}, {surface: mi, lexeme: mi, feats: {Gender: Fem, Number: Sing}, n: 5, head: 6, rel: det}, {surface: vida, lexeme: vida, feats: {Number: Sing}, n: 6}]
+          tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: última, lexemes: [{lexeme: último, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 6}, {lexeme: sg}]}]
       translations:
         en: I'm last, darling.
   - line:
@@ -499,7 +499,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Qué hora es?
-          tokens: [{surface: Qué, lexeme: qué}, {surface: hora, lexeme: hora, feats: {Number: Sing}}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}]
+          tokens: [{surface: Qué, lexeme: qué}, {surface: hora, lexemes: [{lexeme: hora, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       translations:
         en: What time is it?
   - line:
@@ -507,7 +507,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Son las ocho y media. ¡Y el cumpleaños de Lili es a las nueve!
-          tokens: [{surface: Son, lexeme: ser, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: las, lexeme: el, feats: {Gender: Fem, Number: Plur}}, {surface: ocho, lexeme: ocho}, {surface: y, lexeme: y}, {surface: media, lexeme: medio, feats: {Gender: Fem, Number: Sing}}, {surface: Y, lexeme: y}, {surface: el, lexeme: el, feats: {Gender: Masc, Number: Sing}, n: 7, head: 8, rel: det}, {surface: cumpleaños, lexeme: cumpleaños, feats: {Number: Sing}, n: 8}, {surface: de, lexeme: de, n: 9, head: 10, rel: case}, {surface: Lili, lexeme: lili, n: 10}, {surface: es, lexeme: ser, feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: a, lexeme: a, n: 12, head: 14, rel: case}, {surface: las, lexeme: el, feats: {Gender: Fem, Number: Plur}}, {surface: nueve, lexeme: nueve, n: 14}]
+          tokens: [{surface: Son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: las, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: ocho, lexeme: ocho}, {surface: y, lexeme: y}, {surface: media, lexemes: [{lexeme: medio, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Y, lexeme: y}, {surface: el, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: cumpleaños, lexemes: [{lexeme: cumpleaños, base: true, n: 8}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 9, head: 10, rel: case}, {surface: Lili, lexeme: lili, n: 10}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a, n: 12, head: 14, rel: case}, {surface: las, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: nueve, lexeme: nueve, n: 14}]
       translations:
         en: It's half past eight. And Lili's birthday party is at nine!
   - choose:
@@ -523,7 +523,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Qué tú quieres, mi vida?
-          tokens: [{surface: Qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: quieres, lexeme: querer, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}, {surface: mi, lexeme: mi, feats: {Gender: Fem, Number: Sing}, n: 4, head: 5, rel: det}, {surface: vida, lexeme: vida, feats: {Number: Sing}, n: 5}]
+          tokens: [{surface: Qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: quieres, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 5}, {lexeme: sg}]}]
       translations:
         en: What would you like, darling?
   - line:
@@ -532,7 +532,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Una colada y diez tostones, por favor.
-          tokens: [{surface: Una, lexeme: un, feats: {Gender: Fem, Number: Sing}, n: 1, head: 2, rel: det}, {surface: colada, lexeme: colada, feats: {Number: Sing}, n: 2}, {surface: y, lexeme: y}, {surface: diez, lexeme: diez}, {surface: tostones, lexeme: tostón, feats: {Number: Plur}}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}]
+          tokens: [{surface: Una, lexemes: [{lexeme: un, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: colada, lexemes: [{lexeme: colada, base: true, n: 2}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: diez, lexeme: diez}, {surface: tostones, lexemes: [{lexeme: tostón, base: true}, {lexeme: pl}]}, {surface: por, lexeme: por-favor}, {surface: favor, lexeme: por-favor}]
       translations:
         en: A colada and ten tostones, please.
   - line:
@@ -540,7 +540,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Son veinte dólares.
-          tokens: [{surface: Son, lexeme: ser, feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}}, {surface: veinte, lexeme: veinte}, {surface: dólares, lexeme: dólar, feats: {Number: Plur}}]
+          tokens: [{surface: Son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: veinte, lexeme: veinte}, {surface: dólares, lexemes: [{lexeme: dólar, base: true}, {lexeme: pl}]}]
       translations:
         en: That's twenty dollars.
   - line:
@@ -548,7 +548,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Veinte dólares? ¡Asere!
-          tokens: [{surface: Veinte, lexeme: veinte}, {surface: dólares, lexeme: dólar, feats: {Number: Plur}}, {surface: Asere, lexeme: asere, feats: {Number: Sing}}]
+          tokens: [{surface: Veinte, lexeme: veinte}, {surface: dólares, lexemes: [{lexeme: dólar, base: true}, {lexeme: pl}]}, {surface: Asere, lexemes: [{lexeme: asere, base: true}, {lexeme: sg}]}]
       translations:
         en: Twenty dollars? Man!
   - choose:
@@ -569,7 +569,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Feliz cumpleaños, mi vida!
-          tokens: [{surface: Feliz, lexeme: feliz, feats: {Gender: Masc, Number: Sing}, n: 1, head: 2, rel: amod}, {surface: cumpleaños, lexeme: cumpleaños, feats: {Number: Sing}, n: 2}, {surface: mi, lexeme: mi, feats: {Gender: Fem, Number: Sing}, n: 3, head: 4, rel: det}, {surface: vida, lexeme: vida, feats: {Number: Sing}, n: 4}]
+          tokens: [{surface: Feliz, lexemes: [{lexeme: feliz, base: true, n: 1, head: 2, rel: amod}, {lexeme: masc}, {lexeme: sg}]}, {surface: cumpleaños, lexemes: [{lexeme: cumpleaños, base: true, n: 2}, {lexeme: sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 4}, {lexeme: sg}]}]
       translations:
         en: Happy birthday, darling!
   - line:
@@ -577,7 +577,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Gracias, abuela!
-          tokens: [{surface: Gracias, lexeme: gracias}, {surface: abuela, lexeme: abuela, feats: {Number: Sing}}]
+          tokens: [{surface: Gracias, lexeme: gracias}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       translations:
         en: Thank you, Grandma!
   - line:
@@ -586,7 +586,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Lili, ¿cuántos años tú tienes?
-          tokens: [{surface: Lili, lexeme: lili}, {surface: cuántos, lexeme: cuánto, feats: {Gender: Masc, Number: Plur}}, {surface: años, lexeme: año, feats: {Number: Plur}}, {surface: tú, lexeme: tú}, {surface: tienes, lexeme: tener, feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}}]
+          tokens: [{surface: Lili, lexeme: lili}, {surface: cuántos, lexemes: [{lexeme: cuánto, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: años, lexemes: [{lexeme: año, base: true}, {lexeme: pl}]}, {surface: tú, lexeme: tú}, {surface: tienes, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
       translations:
         en: Lili, how old are you?
   - line:
@@ -599,7 +599,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Tengo diecinueve años.
-          tokens: [{surface: Tengo, lexeme: tener, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: diecinueve, lexeme: diecinueve}, {surface: años, lexeme: año, feats: {Number: Plur}}]
+          tokens: [{surface: Tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: diecinueve, lexeme: diecinueve}, {surface: años, lexemes: [{lexeme: año, base: true}, {lexeme: pl}]}]
       translations:
         en: I'm nineteen.
   - line:
@@ -607,7 +607,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡Diecinueve! Y yo tengo setenta y nueve.
-          tokens: [{surface: Diecinueve, lexeme: diecinueve}, {surface: Y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: tengo, lexeme: tener, feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: setenta, lexeme: setenta}, {surface: y, lexeme: y}, {surface: nueve, lexeme: nueve}]
+          tokens: [{surface: Diecinueve, lexeme: diecinueve}, {surface: Y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: setenta, lexeme: setenta}, {surface: y, lexeme: y}, {surface: nueve, lexeme: nueve}]
       translations:
         en: Nineteen! And I'm seventy-nine.
   - choose:
@@ -623,7 +623,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Abuela, tenemos hambre.
-          tokens: [{surface: Abuela, lexeme: abuela, feats: {Number: Sing}}, {surface: tenemos, lexeme: tener, feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}}, {surface: hambre, lexeme: hambre, feats: {Number: Sing}}]
+          tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: tenemos, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: hambre, lexemes: [{lexeme: hambre, base: true}, {lexeme: sg}]}]
       translations:
         en: Grandma, we're hungry.
   - line:
@@ -631,6 +631,6 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡A comer!
-          tokens: [{surface: A, lexeme: a}, {surface: comer, lexeme: comer, feats: {VerbForm: Inf}}]
+          tokens: [{surface: A, lexeme: a}, {surface: comer, lexemes: [{lexeme: comer, base: true}, {lexeme: inf}]}]
       translations:
         en: Let's eat!
