@@ -1,0 +1,368 @@
+# sk's closed-first track (ADR 0162), vocabulary phase, unit 1: greetings, names and where people are from, over the
+# closed words the track has taught. The main track's words and people; new sentences and a drafted story.
+# Written by the track's generator (reference library: nabu/notes/sk/closed); drafted by an LLM, every sentence REVIEW.
+id: cv01
+title:
+  en: Hello, where are you from?
+cefr: A1
+phase: vocabulary
+nodes:
+- id: sk.cv01.hello
+  kind: lesson
+  introduces:
+  - lexeme:ahoj
+  - lexeme:mať-sa
+  - lexeme:dobre
+  - lexeme:ďakovať
+  - lexeme:volať-sa
+  - lexeme:lucka
+  - lexeme:dovidenia
+- id: sk.cv01.from
+  kind: lesson
+  introduces:
+  - lexeme:liam
+  - lexeme:írsko
+  - lexeme:slovák
+  - lexeme:slovenka
+- id: sk.cv01.study
+  kind: lesson
+  introduces:
+  - lexeme:študent
+  - lexeme:dominik
+  - lexeme:študovať
+  - lexeme:bývať
+  - lexeme:bratislava
+  - lexeme:slovenčina
+  - lexeme:rozumieť
+- id: sk.cv01.story
+  kind: story
+sentences:
+- id: s.cv01.1
+  node: sk.cv01.hello
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Ahoj, ako sa máš?
+      tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: ako, lexeme: ako}, {surface: sa, lexeme: sa}, {surface: máš, lexemes: [{lexeme: mať-sa, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      reverse: Ahoj ako sa máš
+  translations:
+    en: |-
+      Hi, how are you?
+      Hello, how are you doing?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv01.2
+  node: sk.cv01.hello
+  forms:
+    sk-Latn/standard:
+      text: Mám sa dobre, ďakujem.
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexeme: sa}, {surface: dobre, lexeme: dobre}, {surface: ďakujem, lexemes: [{lexeme: ďakovať,
+              base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: Mám sa dobre ďakujem
+  translations:
+    en: |-
+      I'm fine, thank you.
+      I'm well, thanks.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv01.3
+  node: sk.cv01.hello
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Ako sa voláš?
+      tokens: [{surface: Ako, lexeme: ako}, {surface: sa, lexeme: sa}, {surface: voláš, lexemes: [{lexeme: volať-sa, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      reverse: Ako sa voláš
+  translations:
+    en: |-
+      What's your name?
+      What is your name?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv01.4
+  node: sk.cv01.hello
+  forms:
+    sk-Latn/standard:
+      text: Volám sa Lucka.
+      tokens: [{surface: Volám, lexemes: [{lexeme: volať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexeme: sa}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}]
+      reverse: Volám sa Lucka
+  translations:
+    en: |-
+      My name is Lucka.
+      I'm called Lucka.
+      I'm Lucka.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv01.5
+  node: sk.cv01.hello
+  forms:
+    sk-Latn/standard:
+      text: Dovidenia!
+      tokens: [{surface: Dovidenia, lexeme: dovidenia}]
+      reverse: Dovidenia
+  translations:
+    en: |-
+      Goodbye!
+      Bye!
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv01.6
+  node: sk.cv01.from
+  forms:
+    sk-Latn/standard:
+      text: Som zo Žiliny.
+      tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: zo, lexeme: z}, {surface: Žiliny, lexemes: [{lexeme: žilina, base: true}, {lexeme: gen.sg}]}]
+      reverse: Som zo Žiliny
+  translations:
+    en: |-
+      I'm from Žilina.
+      I am from Žilina.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv01.7
+  node: sk.cv01.from
+  forms:
+    sk-Latn/standard:
+      text: Liam je z Írska.
+      tokens: [{surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: z, lexeme: z}, {surface: Írska,
+          lexemes: [{lexeme: írsko, base: true}, {lexeme: gen.sg}]}]
+      reverse: Liam je z Írska
+  translations:
+    en: Liam is from Ireland.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv01.8
+  node: sk.cv01.from
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    sk-Latn/standard:
+      text: Odkiaľ ste?
+      tokens: [{surface: Odkiaľ, lexeme: odkiaľ}, {surface: ste, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2pl}]}]
+      reverse: Odkiaľ ste
+  translations:
+    en: Where are you from?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv01.9
+  node: sk.cv01.from
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    sk-Latn/standard:
+      text: Som Slovák.
+      tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Slovák, lexemes: [{lexeme: slovák, base: true}, {lexeme: nom.sg}]}]
+      reverse: Som Slovák
+  translations:
+    en: |-
+      I am Slovak.
+      I'm a Slovak.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv01.10
+  node: sk.cv01.from
+  tags:
+  - persons:
+      speaker: f
+  forms:
+    sk-Latn/standard:
+      text: Som Slovenka.
+      tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Slovenka, lexemes: [{lexeme: slovenka, base: true}, {lexeme: nom.sg}]}]
+      reverse: Som Slovenka
+  translations:
+    en: |-
+      I am Slovak.
+      I'm a Slovak.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv01.11
+  node: sk.cv01.study
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    sk-Latn/standard:
+      text: Som študent.
+      tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: študent, lexemes: [{lexeme: študent, base: true}, {lexeme: nom.sg}]}]
+      reverse: Som študent
+  translations:
+    en: |-
+      I'm a student.
+      I am a student.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv01.12
+  node: sk.cv01.study
+  forms:
+    sk-Latn/standard:
+      text: Dominik študuje.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: študuje, lexemes: [{lexeme: študovať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Dominik študuje
+  translations:
+    en: |-
+      Dominik is studying.
+      Dominik studies.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv01.13
+  node: sk.cv01.study
+  forms:
+    sk-Latn/standard:
+      text: Bývam v Bratislave.
+      tokens: [{surface: Bývam, lexemes: [{lexeme: bývať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: v, lexeme: v}, {surface: Bratislave, lexemes: [{lexeme: bratislava, base: true}, {lexeme: loc.sg}]}]
+      reverse: Bývam v Bratislave
+  translations:
+    en: I live in Bratislava.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv01.14
+  node: sk.cv01.study
+  forms:
+    sk-Latn/standard:
+      text: Učím sa slovenčinu.
+      tokens: [{surface: Učím, lexemes: [{lexeme: učiť-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexeme: sa}, {surface: slovenčinu, lexemes: [{lexeme: slovenčina, base: true}, {lexeme: acc.sg}]}]
+      reverse: Učím sa slovenčinu
+  translations:
+    en: |-
+      I'm learning Slovak.
+      I am studying Slovak.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv01.15
+  node: sk.cv01.study
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Rozumieš?
+      tokens: [{surface: Rozumieš, lexemes: [{lexeme: rozumieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      reverse: Rozumieš
+  translations:
+    en: Do you understand?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv01.16
+  node: sk.cv01.study
+  forms:
+    sk-Latn/standard:
+      text: Trochu rozumiem.
+      tokens: [{surface: Trochu, lexeme: trochu}, {surface: rozumiem, lexemes: [{lexeme: rozumieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: Trochu rozumiem
+  translations:
+    en: |-
+      I understand a little.
+      I understand a bit.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+stories:
+- id: sk.story.cv01
+  node: sk.cv01.story
+  title:
+    en: A new friend
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+  characters:
+  - id: lucka
+    speaker: f
+    name:
+      sk-Latn/standard: Lucka
+  - id: liam
+    speaker: m
+    name:
+      sk-Latn/standard: Liam
+  steps:
+  - line:
+      speaker: lucka
+      forms:
+        sk-Latn/standard:
+          text: Ahoj! Ako sa voláš?
+          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Ako, lexeme: ako}, {surface: sa, lexeme: sa}, {surface: voláš, lexemes: [{lexeme: volať-sa, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      translations:
+        en: Hi! What's your name?
+  - line:
+      speaker: liam
+      forms:
+        sk-Latn/standard:
+          text: Ahoj, volám sa Liam.
+          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: volám, lexemes: [{lexeme: volať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexeme: sa}, {surface: Liam, lexemes: [{lexeme: liam,
+                  base: true}, {lexeme: nom.sg}]}]
+      translations:
+        en: Hi, my name is Liam.
+  - line:
+      speaker: lucka
+      forms:
+        sk-Latn/standard:
+          text: Odkiaľ si?
+          tokens: [{surface: Odkiaľ, lexeme: odkiaľ}, {surface: si, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      translations:
+        en: Where are you from?
+  - line:
+      speaker: liam
+      forms:
+        sk-Latn/standard:
+          text: Som z Írska, ale teraz bývam v Žiline.
+          tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: z, lexeme: z}, {surface: Írska, lexemes: [{lexeme: írsko, base: true}, {lexeme: gen.sg}]},
+            {surface: ale, lexeme: ale}, {surface: teraz, lexeme: teraz}, {surface: bývam, lexemes: [{lexeme: bývať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: v, lexeme: v}, {surface: Žiline,
+              lexemes: [{lexeme: žilina, base: true}, {lexeme: loc.sg}]}]
+      translations:
+        en: I'm from Ireland, but now I live in Žilina.
+  - choose:
+      prompt:
+        en: Where is Liam from?
+      options:
+      - en: Ireland
+      - en: Žilina
+      - en: Bratislava
+      answer: 0
+  - line:
+      speaker: lucka
+      forms:
+        sk-Latn/standard:
+          text: Rozumieš slovenčinu?
+          tokens: [{surface: Rozumieš, lexemes: [{lexeme: rozumieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: slovenčinu, lexemes: [{lexeme: slovenčina, base: true}, {lexeme: acc.sg}]}]
+      translations:
+        en: Do you understand Slovak?
+  - line:
+      speaker: liam
+      forms:
+        sk-Latn/standard:
+          text: Trochu. Učím sa.
+          tokens: [{surface: Trochu, lexeme: trochu}, {surface: Učím, lexemes: [{lexeme: učiť-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexeme: sa}]
+      translations:
+        en: A little. I'm learning.
+  - choose:
+      prompt:
+        en: How much Slovak does Liam understand?
+      options:
+      - en: A little
+      - en: Nothing
+      - en: Everything
+      answer: 0

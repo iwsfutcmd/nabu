@@ -1,0 +1,358 @@
+# sk's closed-first track (ADR 0162), vocabulary phase, unit 5: the day and the week, work. The main track's words and
+# people; new sentences and a drafted story.
+# Written by the track's generator (reference library: nabu/notes/sk/closed); drafted by an LLM, every sentence REVIEW.
+id: cv05
+title:
+  en: My day
+cefr: A1
+phase: vocabulary
+nodes:
+- id: sk.cv05.morning
+  kind: lesson
+  introduces:
+  - lexeme:ráno
+  - lexeme:vstávať
+  - lexeme:umývať-sa
+  - lexeme:raňajkovať
+  - lexeme:pracovať
+  - lexeme:nemocnica
+  - lexeme:simona
+  - lexeme:lekárka
+- id: sk.cv05.week
+  kind: lesson
+  introduces:
+  - lexeme:pondelok
+  - lexeme:sobota
+  - lexeme:nedeľa
+  - lexeme:spať
+  - lexeme:piatok
+  - lexeme:deň
+  - lexeme:týždeň
+- id: sk.cv05.late
+  kind: lesson
+  introduces:
+  - lexeme:ponáhľať-sa
+  - lexeme:vracať-sa
+  - lexeme:smena
+  - lexeme:hodina
+- id: sk.cv05.story
+  kind: story
+sentences:
+- id: s.cv05.1
+  node: sk.cv05.morning
+  forms:
+    sk-Latn/standard:
+      text: Ráno vstávam.
+      tokens: [{surface: Ráno, lexeme: ráno}, {surface: vstávam, lexemes: [{lexeme: vstávať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: Ráno vstávam
+  translations:
+    en: |-
+      I get up in the morning.
+      In the morning I get up.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv05.2
+  node: sk.cv05.morning
+  forms:
+    sk-Latn/standard:
+      text: Potom sa umývam a raňajkujem.
+      tokens: [{surface: Potom, lexeme: potom}, {surface: sa, lexeme: sa}, {surface: umývam, lexemes: [{lexeme: umývať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: raňajkujem,
+          lexemes: [{lexeme: raňajkovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: Potom sa umývam a raňajkujem
+  translations:
+    en: |-
+      Then I wash and have breakfast.
+      Then I wash and eat breakfast.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv05.3
+  node: sk.cv05.morning
+  forms:
+    sk-Latn/standard:
+      text: Pracujem v nemocnici.
+      tokens: [{surface: Pracujem, lexemes: [{lexeme: pracovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: v, lexeme: v}, {surface: nemocnici, lexemes: [{lexeme: nemocnica, base: true}, {lexeme: loc.sg}]}]
+      reverse: Pracujem v nemocnici
+  translations:
+    en: |-
+      I work in a hospital.
+      I work at the hospital.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv05.4
+  node: sk.cv05.morning
+  forms:
+    sk-Latn/standard:
+      text: Simona je lekárka.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lekárka, lexemes: [
+            {lexeme: lekárka, base: true}, {lexeme: nom.sg}]}]
+      reverse: Simona je lekárka
+  translations:
+    en: Simona is a doctor.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv05.5
+  node: sk.cv05.morning
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Kde pracuješ?
+      tokens: [{surface: Kde, lexeme: kde}, {surface: pracuješ, lexemes: [{lexeme: pracovať, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      reverse: Kde pracuješ
+  translations:
+    en: Where do you work?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv05.6
+  node: sk.cv05.morning
+  forms:
+    sk-Latn/standard:
+      text: Večer idem domov.
+      tokens: [{surface: Večer, lexeme: večer}, {surface: idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: domov, lexeme: domov}]
+      reverse: Večer idem domov
+  translations:
+    en: |-
+      In the evening I go home.
+      I go home in the evening.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv05.7
+  node: sk.cv05.week
+  forms:
+    sk-Latn/standard:
+      text: V pondelok idem do práce.
+      tokens: [{surface: V, lexeme: v}, {surface: pondelok, lexemes: [{lexeme: pondelok, base: true}, {lexeme: acc.sg}]}, {surface: idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]},
+        {surface: do, lexeme: do}, {surface: práce, lexemes: [{lexeme: práca, base: true}, {lexeme: gen.sg}]}]
+      reverse: V pondelok idem do práce
+  translations:
+    en: |-
+      On Monday I go to work.
+      On Monday I'm going to work.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv05.8
+  node: sk.cv05.week
+  forms:
+    sk-Latn/standard:
+      text: V sobotu nepracujem.
+      tokens: [{surface: V, lexeme: v}, {surface: sobotu, lexemes: [{lexeme: sobota, base: true}, {lexeme: acc.sg}]}, {surface: nepracujem, lexemes: [{lexeme: neg}, {lexeme: pracovať, base: true}, {lexeme: pres},
+            {lexeme: 1sg}]}]
+      reverse: V sobotu nepracujem
+  translations:
+    en: |-
+      On Saturday I don't work.
+      I don't work on Saturdays.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv05.9
+  node: sk.cv05.week
+  forms:
+    sk-Latn/standard:
+      text: V nedeľu spím.
+      tokens: [{surface: V, lexeme: v}, {surface: nedeľu, lexemes: [{lexeme: nedeľa, base: true}, {lexeme: acc.sg}]}, {surface: spím, lexemes: [{lexeme: spať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: V nedeľu spím
+  translations:
+    en: |-
+      On Sunday I sleep.
+      On Sundays I sleep in.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv05.10
+  node: sk.cv05.week
+  forms:
+    sk-Latn/standard:
+      text: Piatok je môj najlepší deň.
+      tokens: [{surface: Piatok, lexemes: [{lexeme: piatok, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: môj, lexemes: [
+            {lexeme: môj, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: najlepší, lexemes: [{lexeme: dobrý, base: true}, {lexeme: sup}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]},
+        {surface: deň, lexemes: [{lexeme: deň, base: true}, {lexeme: nom.sg}]}]
+      reverse: Piatok je môj najlepší deň
+  translations:
+    en: Friday is my best day.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv05.11
+  node: sk.cv05.week
+  forms:
+    sk-Latn/standard:
+      text: Týždeň má sedem dní.
+      tokens: [{surface: Týždeň, lexemes: [{lexeme: týždeň, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sedem, lexeme: sedem},
+        {surface: dní, lexemes: [{lexeme: deň, base: true}, {lexeme: gen.pl}]}]
+      reverse: Týždeň má sedem dní
+  translations:
+    en: |-
+      A week has seven days.
+      The week has seven days.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv05.12
+  node: sk.cv05.late
+  forms:
+    sk-Latn/standard:
+      text: Musím sa ponáhľať.
+      tokens: [{surface: Musím, lexemes: [{lexeme: musieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexeme: sa}, {surface: ponáhľať, lexemes: [{lexeme: ponáhľať-sa, base: true}, {lexeme: inf}]}]
+      reverse: Musím sa ponáhľať
+  translations:
+    en: |-
+      I have to hurry.
+      I must hurry.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv05.13
+  node: sk.cv05.late
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Kedy sa vraciaš?
+      tokens: [{surface: Kedy, lexeme: kedy}, {surface: sa, lexeme: sa}, {surface: vraciaš, lexemes: [{lexeme: vracať-sa, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      reverse: Kedy sa vraciaš
+  translations:
+    en: |-
+      When are you coming back?
+      When do you come back?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv05.14
+  node: sk.cv05.late
+  forms:
+    sk-Latn/standard:
+      text: Vraciam sa večer.
+      tokens: [{surface: Vraciam, lexemes: [{lexeme: vracať-sa, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sa, lexeme: sa}, {surface: večer, lexeme: večer}]
+      reverse: Vraciam sa večer
+  translations:
+    en: |-
+      I come back in the evening.
+      I'm coming back in the evening.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv05.15
+  node: sk.cv05.late
+  forms:
+    sk-Latn/standard:
+      text: Dnes mám smenu.
+      tokens: [{surface: Dnes, lexeme: dnes}, {surface: mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: smenu, lexemes: [{lexeme: smena, base: true}, {lexeme: acc.sg}]}]
+      reverse: Dnes mám smenu
+  translations:
+    en: |-
+      Today I have a shift.
+      I'm on shift today.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv05.16
+  node: sk.cv05.late
+  forms:
+    sk-Latn/standard:
+      text: Spím osem hodín.
+      tokens: [{surface: Spím, lexemes: [{lexeme: spať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: osem, lexeme: osem}, {surface: hodín, lexemes: [{lexeme: hodina, base: true}, {lexeme: gen.pl}]}]
+      reverse: Spím osem hodín
+  translations:
+    en: |-
+      I sleep eight hours.
+      I sleep for eight hours.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+stories:
+- id: sk.story.cv05
+  node: sk.cv05.story
+  title:
+    en: A busy Monday
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+  characters:
+  - id: simona
+    speaker: f
+    name:
+      sk-Latn/standard: Simona
+  - id: liam
+    speaker: m
+    name:
+      sk-Latn/standard: Liam
+  steps:
+  - line:
+      speaker: liam
+      forms:
+        sk-Latn/standard:
+          text: Ahoj, Simona! Kam ideš?
+          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: Kam, lexeme: kam}, {surface: ideš, lexemes: [{lexeme: ísť, base: true},
+                {lexeme: pres}, {lexeme: 2sg}]}]
+      translations:
+        en: Hi, Simona! Where are you going?
+  - line:
+      speaker: simona
+      forms:
+        sk-Latn/standard:
+          text: Do práce. Musím sa ponáhľať.
+          tokens: [{surface: Do, lexeme: do}, {surface: práce, lexemes: [{lexeme: práca, base: true}, {lexeme: gen.sg}]}, {surface: Musím, lexemes: [{lexeme: musieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]},
+            {surface: sa, lexeme: sa}, {surface: ponáhľať, lexemes: [{lexeme: ponáhľať-sa, base: true}, {lexeme: inf}]}]
+      translations:
+        en: To work. I have to hurry.
+  - line:
+      speaker: liam
+      forms:
+        sk-Latn/standard:
+          text: Kde pracuješ?
+          tokens: [{surface: Kde, lexeme: kde}, {surface: pracuješ, lexemes: [{lexeme: pracovať, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      translations:
+        en: Where do you work?
+  - line:
+      speaker: simona
+      forms:
+        sk-Latn/standard:
+          text: V nemocnici. Som lekárka.
+          tokens: [{surface: V, lexeme: v}, {surface: nemocnici, lexemes: [{lexeme: nemocnica, base: true}, {lexeme: loc.sg}]}, {surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]},
+            {surface: lekárka, lexemes: [{lexeme: lekárka, base: true}, {lexeme: nom.sg}]}]
+      translations:
+        en: At the hospital. I'm a doctor.
+  - choose:
+      prompt:
+        en: What is Simona's job?
+      options:
+      - en: She's a doctor
+      - en: She's a teacher
+      - en: She's a waitress
+      answer: 0
+  - line:
+      speaker: liam
+      forms:
+        sk-Latn/standard:
+          text: A kedy sa vraciaš?
+          tokens: [{surface: A, lexeme: a}, {surface: kedy, lexeme: kedy}, {surface: sa, lexeme: sa}, {surface: vraciaš, lexemes: [{lexeme: vracať-sa, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      translations:
+        en: And when do you come back?
+  - line:
+      speaker: simona
+      forms:
+        sk-Latn/standard:
+          text: Večer. Dovidenia!
+          tokens: [{surface: Večer, lexeme: večer}, {surface: Dovidenia, lexeme: dovidenia}]
+      translations:
+        en: In the evening. Bye!
+  - choose:
+      prompt:
+        en: When does Simona come back?
+      options:
+      - en: In the evening
+      - en: In the morning
+      - en: On Saturday
+      answer: 0

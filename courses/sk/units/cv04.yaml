@@ -1,0 +1,366 @@
+# sk's closed-first track (ADR 0162), vocabulary phase, unit 4: food and drink at a restaurant. The main track's words
+# and people; new sentences and a drafted story.
+# Written by the track's generator (reference library: nabu/notes/sk/closed); drafted by an LLM, every sentence REVIEW.
+id: cv04
+title:
+  en: At the koliba
+cefr: A1
+phase: vocabulary
+nodes:
+- id: sk.cv04.drink
+  kind: lesson
+  introduces:
+  - lexeme:čaj
+  - lexeme:piť
+  - lexeme:voda
+  - lexeme:výborný
+  - lexeme:pivo
+  - lexeme:kofola
+- id: sk.cv04.eat
+  kind: lesson
+  introduces:
+  - lexeme:jesť
+  - lexeme:chlieb
+  - lexeme:syr
+  - lexeme:prosiť
+  - lexeme:polievka
+  - lexeme:kapustnica
+  - lexeme:hneď
+  - lexeme:halušky
+  - lexeme:mäso
+- id: sk.cv04.menu
+  kind: lesson
+  introduces:
+  - lexeme:jedálny
+  - lexeme:lístok
+  - lexeme:čašníčka
+  - lexeme:milý
+  - lexeme:mlieko
+  - lexeme:cukor
+  - lexeme:víno
+- id: sk.cv04.story
+  kind: story
+sentences:
+- id: s.cv04.1
+  node: sk.cv04.drink
+  forms:
+    sk-Latn/standard:
+      text: Dám si čaj.
+      tokens: [{surface: Dám, lexemes: [{lexeme: dať-si, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: si, lexeme: si.refl}, {surface: čaj, lexemes: [{lexeme: čaj, base: true}, {lexeme: acc.sg}]}]
+      reverse: Dám si čaj
+  translations:
+    en: |-
+      I'll have tea.
+      I'll have a tea.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv04.2
+  node: sk.cv04.drink
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    sk-Latn/standard:
+      text: Čo si dáte?
+      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: si, lexeme: si.refl}, {surface: dáte, lexemes: [{lexeme: dať-si, base: true}, {lexeme: pres}, {lexeme: 2pl}]}]
+      reverse: Čo si dáte
+  translations:
+    en: |-
+      What will you have?
+      What would you like?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv04.3
+  node: sk.cv04.drink
+  forms:
+    sk-Latn/standard:
+      text: Pijem vodu.
+      tokens: [{surface: Pijem, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: vodu, lexemes: [{lexeme: voda, base: true}, {lexeme: acc.sg}]}]
+      reverse: Pijem vodu
+  translations:
+    en: |-
+      I drink water.
+      I'm drinking water.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv04.4
+  node: sk.cv04.drink
+  forms:
+    sk-Latn/standard:
+      text: Káva je výborná.
+      tokens: [{surface: Káva, lexemes: [{lexeme: káva, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: výborná, lexemes: [
+            {lexeme: výborný, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+      reverse: Káva je výborná
+  translations:
+    en: |-
+      The coffee is excellent.
+      The coffee is great.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv04.5
+  node: sk.cv04.drink
+  forms:
+    sk-Latn/standard:
+      text: Nepijem pivo, pijem kofolu.
+      tokens: [{surface: Nepijem, lexemes: [{lexeme: neg}, {lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: pivo, lexemes: [{lexeme: pivo, base: true}, {lexeme: acc.sg}]}, {surface: pijem,
+          lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: kofolu, lexemes: [{lexeme: kofola, base: true}, {lexeme: acc.sg}]}]
+      reverse: Nepijem pivo pijem kofolu
+  translations:
+    en: I don't drink beer, I drink Kofola.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv04.6
+  node: sk.cv04.eat
+  forms:
+    sk-Latn/standard:
+      text: Jem chlieb.
+      tokens: [{surface: Jem, lexemes: [{lexeme: jesť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: chlieb, lexemes: [{lexeme: chlieb, base: true}, {lexeme: acc.sg}]}]
+      reverse: Jem chlieb
+  translations:
+    en: |-
+      I'm eating bread.
+      I eat bread.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv04.7
+  node: sk.cv04.eat
+  forms:
+    sk-Latn/standard:
+      text: Chlieb a syr, prosím.
+      tokens: [{surface: Chlieb, lexemes: [{lexeme: chlieb, base: true}, {lexeme: acc.sg}]}, {surface: a, lexeme: a}, {surface: syr, lexemes: [{lexeme: syr, base: true}, {lexeme: acc.sg}]}, {surface: prosím,
+          lexemes: [{lexeme: prosiť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: Chlieb a syr prosím
+  translations:
+    en: Bread and cheese, please.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv04.8
+  node: sk.cv04.eat
+  forms:
+    sk-Latn/standard:
+      text: Polievka je dobrá.
+      tokens: [{surface: Polievka, lexemes: [{lexeme: polievka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dobrá, lexemes: [
+            {lexeme: dobrý, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+      reverse: Polievka je dobrá
+  translations:
+    en: The soup is good.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv04.9
+  node: sk.cv04.eat
+  forms:
+    sk-Latn/standard:
+      text: Kapustnica je hneď tu.
+      tokens: [{surface: Kapustnica, lexemes: [{lexeme: kapustnica, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: hneď, lexeme: hneď},
+        {surface: tu, lexeme: tu}]
+      reverse: Kapustnica je hneď tu
+  translations:
+    en: |-
+      The cabbage soup will be here right away.
+      The cabbage soup is coming right now.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv04.10
+  node: sk.cv04.eat
+  forms:
+    sk-Latn/standard:
+      text: Chcem halušky.
+      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: halušky, lexemes: [{lexeme: halušky, base: true}, {lexeme: acc.pl}]}]
+      reverse: Chcem halušky
+  translations:
+    en: |-
+      I want halušky.
+      I'd like halušky.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv04.11
+  node: sk.cv04.eat
+  forms:
+    sk-Latn/standard:
+      text: Nejem mäso.
+      tokens: [{surface: Nejem, lexemes: [{lexeme: neg}, {lexeme: jesť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mäso, lexemes: [{lexeme: mäso, base: true}, {lexeme: acc.sg}]}]
+      reverse: Nejem mäso
+  translations:
+    en: I don't eat meat.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv04.12
+  node: sk.cv04.eat
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Čo chceš jesť?
+      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: chceš, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: jesť, lexemes: [{lexeme: jesť, base: true},
+            {lexeme: inf}]}]
+      reverse: Čo chceš jesť
+  translations:
+    en: What do you want to eat?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv04.13
+  node: sk.cv04.menu
+  forms:
+    sk-Latn/standard:
+      text: Kde je jedálny lístok?
+      tokens: [{surface: Kde, lexeme: kde}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jedálny, lexemes: [{lexeme: jedálny, base: true}, {lexeme: masc},
+            {lexeme: inan}, {lexeme: nom.sg}]}, {surface: lístok, lexemes: [{lexeme: lístok, base: true}, {lexeme: nom.sg}]}]
+      reverse: Kde je jedálny lístok
+  translations:
+    en: |-
+      Where is the menu?
+      Where's the menu?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv04.14
+  node: sk.cv04.menu
+  forms:
+    sk-Latn/standard:
+      text: Čašníčka je veľmi milá.
+      tokens: [{surface: Čašníčka, lexemes: [{lexeme: čašníčka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľmi, lexeme: veľmi},
+        {surface: milá, lexemes: [{lexeme: milý, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+      reverse: Čašníčka je veľmi milá
+  translations:
+    en: |-
+      The waitress is very nice.
+      The waitress is very kind.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv04.15
+  node: sk.cv04.menu
+  forms:
+    sk-Latn/standard:
+      text: Mlieko je v kuchyni.
+      tokens: [{surface: Mlieko, lexemes: [{lexeme: mlieko, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: v, lexeme: v},
+        {surface: kuchyni, lexemes: [{lexeme: kuchyňa, base: true}, {lexeme: loc.sg}]}]
+      reverse: Mlieko je v kuchyni
+  translations:
+    en: The milk is in the kitchen.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv04.16
+  node: sk.cv04.menu
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Chceš cukor?
+      tokens: [{surface: Chceš, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: cukor, lexemes: [{lexeme: cukor, base: true}, {lexeme: acc.sg}]}]
+      reverse: Chceš cukor
+  translations:
+    en: |-
+      Do you want sugar?
+      Would you like sugar?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv04.17
+  node: sk.cv04.menu
+  forms:
+    sk-Latn/standard:
+      text: Víno je lepšie než pivo.
+      tokens: [{surface: Víno, lexemes: [{lexeme: víno, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lepšie, lexemes: [
+            {lexeme: dobrý, base: true}, {lexeme: cmp}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: než, lexeme: než}, {surface: pivo, lexemes: [{lexeme: pivo, base: true}, {lexeme: nom.sg}]}]
+      reverse: Víno je lepšie než pivo
+  translations:
+    en: |-
+      The wine is better than the beer.
+      Wine is better than beer.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+stories:
+- id: sk.story.cv04
+  node: sk.cv04.story
+  title:
+    en: Lunch at the koliba
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+  characters:
+  - id: cisnicka
+    speaker: f
+    name:
+      sk-Latn/standard: Čašníčka
+  - id: rudo
+    speaker: m
+    name:
+      sk-Latn/standard: Rudo
+  steps:
+  - line:
+      speaker: cisnicka
+      forms:
+        sk-Latn/standard:
+          text: Čo si dáte?
+          tokens: [{surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: si, lexeme: si.refl}, {surface: dáte, lexemes: [{lexeme: dať-si, base: true}, {lexeme: pres}, {lexeme: 2pl}]}]
+      translations:
+        en: What will you have?
+  - line:
+      speaker: rudo
+      forms:
+        sk-Latn/standard:
+          text: Dám si kapustnicu a halušky.
+          tokens: [{surface: Dám, lexemes: [{lexeme: dať-si, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: si, lexeme: si.refl}, {surface: kapustnicu, lexemes: [{lexeme: kapustnica, base: true},
+                {lexeme: acc.sg}]}, {surface: a, lexeme: a}, {surface: halušky, lexemes: [{lexeme: halušky, base: true}, {lexeme: acc.pl}]}]
+      translations:
+        en: I'll have the cabbage soup and halušky.
+  - line:
+      speaker: cisnicka
+      forms:
+        sk-Latn/standard:
+          text: A piť?
+          tokens: [{surface: A, lexeme: a}, {surface: piť, lexemes: [{lexeme: piť, base: true}, {lexeme: inf}]}]
+      translations:
+        en: And to drink?
+  - choose:
+      prompt:
+        en: What does Rudo order to eat?
+      options:
+      - en: Cabbage soup and halušky
+      - en: Bread and cheese
+      - en: Meat and potatoes
+      answer: 0
+  - line:
+      speaker: rudo
+      forms:
+        sk-Latn/standard:
+          text: Kofolu, prosím.
+          tokens: [{surface: Kofolu, lexemes: [{lexeme: kofola, base: true}, {lexeme: acc.sg}]}, {surface: prosím, lexemes: [{lexeme: prosiť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      translations:
+        en: A Kofola, please.
+  - line:
+      speaker: cisnicka
+      forms:
+        sk-Latn/standard:
+          text: Hneď.
+          tokens: [{surface: Hneď, lexeme: hneď}]
+      translations:
+        en: Right away.
+  - choose:
+      prompt:
+        en: What does Rudo want to drink?
+      options:
+      - en: A Kofola
+      - en: A beer
+      - en: Water
+      answer: 0

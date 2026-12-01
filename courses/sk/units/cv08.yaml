@@ -1,0 +1,340 @@
+# sk's closed-first track (ADR 0162), vocabulary phase, unit 8: a trip to the mountains, the weather and the seasons.
+# The main track's words and people; new sentences and a drafted story.
+# Written by the track's generator (reference library: nabu/notes/sk/closed); drafted by an LLM, every sentence REVIEW.
+id: cv08
+title:
+  en: In the Tatras
+cefr: A1
+phase: vocabulary
+nodes:
+- id: sk.cv08.trip
+  kind: lesson
+  introduces:
+  - lexeme:výlet
+  - lexeme:tatry
+  - lexeme:vysoký
+  - lexeme:chata
+  - lexeme:jazero
+  - lexeme:hora
+- id: sk.cv08.weather
+  kind: lesson
+  introduces:
+  - lexeme:počasie
+  - lexeme:svietiť
+  - lexeme:slnko
+  - lexeme:pršať
+  - lexeme:snežiť
+  - lexeme:zima
+- id: sk.cv08.seasons
+  kind: lesson
+  introduces:
+  - lexeme:leto
+  - lexeme:teplo
+  - lexeme:jar
+  - lexeme:jeseň
+  - lexeme:hotel
+  - lexeme:unavený
+- id: sk.cv08.story
+  kind: story
+sentences:
+- id: s.cv08.1
+  node: sk.cv08.trip
+  forms:
+    sk-Latn/standard:
+      text: V sobotu ideme na výlet.
+      tokens: [{surface: V, lexeme: v}, {surface: sobotu, lexemes: [{lexeme: sobota, base: true}, {lexeme: acc.sg}]}, {surface: ideme, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1pl}]},
+        {surface: na, lexeme: na}, {surface: výlet, lexemes: [{lexeme: výlet, base: true}, {lexeme: acc.sg}]}]
+      reverse: V sobotu ideme na výlet
+  translations:
+    en: |-
+      On Saturday we're going on a trip.
+      On Saturday we go on an outing.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv08.2
+  node: sk.cv08.trip
+  forms:
+    sk-Latn/standard:
+      text: Tatry sú vysoké.
+      tokens: [{surface: Tatry, lexemes: [{lexeme: tatry, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: vysoké, lexemes: [
+            {lexeme: vysoký, base: true}, {lexeme: fem}, {lexeme: nom.pl}]}]
+      reverse: Tatry sú vysoké
+  translations:
+    en: |-
+      The Tatras are high.
+      The Tatra mountains are high.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv08.3
+  node: sk.cv08.trip
+  forms:
+    sk-Latn/standard:
+      text: Chata je pri jazere.
+      tokens: [{surface: Chata, lexemes: [{lexeme: chata, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pri, lexeme: pri},
+        {surface: jazere, lexemes: [{lexeme: jazero, base: true}, {lexeme: loc.sg}]}]
+      reverse: Chata je pri jazere
+  translations:
+    en: |-
+      The cabin is by the lake.
+      The chalet is near the lake.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv08.4
+  node: sk.cv08.trip
+  forms:
+    sk-Latn/standard:
+      text: Hora je veľmi vysoká.
+      tokens: [{surface: Hora, lexemes: [{lexeme: hora, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľmi, lexeme: veľmi},
+        {surface: vysoká, lexemes: [{lexeme: vysoký, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+      reverse: Hora je veľmi vysoká
+  translations:
+    en: The mountain is very high.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv08.5
+  node: sk.cv08.trip
+  forms:
+    sk-Latn/standard:
+      text: Ideme do hôr.
+      tokens: [{surface: Ideme, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: do, lexeme: do}, {surface: hôr, lexemes: [{lexeme: hora, base: true}, {lexeme: gen.pl}]}]
+      reverse: Ideme do hôr
+  translations:
+    en: |-
+      We're going to the mountains.
+      We go to the mountains.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv08.6
+  node: sk.cv08.weather
+  forms:
+    sk-Latn/standard:
+      text: Aké je počasie?
+      tokens: [{surface: Aké, lexemes: [{lexeme: aký, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: počasie,
+          lexemes: [{lexeme: počasie, base: true}, {lexeme: nom.sg}]}]
+      reverse: Aké je počasie
+  translations:
+    en: |-
+      What's the weather like?
+      How is the weather?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv08.7
+  node: sk.cv08.weather
+  forms:
+    sk-Latn/standard:
+      text: Dnes svieti slnko.
+      tokens: [{surface: Dnes, lexeme: dnes}, {surface: svieti, lexemes: [{lexeme: svietiť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: slnko, lexemes: [{lexeme: slnko, base: true}, {lexeme: nom.sg}]}]
+      reverse: Dnes svieti slnko
+  translations:
+    en: |-
+      Today the sun is shining.
+      The sun is shining today.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv08.8
+  node: sk.cv08.weather
+  forms:
+    sk-Latn/standard:
+      text: Zajtra bude pršať.
+      tokens: [{surface: Zajtra, lexeme: zajtra}, {surface: bude, lexemes: [{lexeme: byť, base: true}, {lexeme: fut}, {lexeme: 3sg}]}, {surface: pršať, lexemes: [{lexeme: pršať, base: true}, {lexeme: inf}]}]
+      reverse: Zajtra bude pršať
+  translations:
+    en: |-
+      Tomorrow it will rain.
+      It'll rain tomorrow.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv08.9
+  node: sk.cv08.weather
+  forms:
+    sk-Latn/standard:
+      text: V horách sneží.
+      tokens: [{surface: V, lexeme: v}, {surface: horách, lexemes: [{lexeme: hora, base: true}, {lexeme: loc.pl}]}, {surface: sneží, lexemes: [{lexeme: snežiť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: V horách sneží
+  translations:
+    en: |-
+      It's snowing in the mountains.
+      In the mountains it snows.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv08.10
+  node: sk.cv08.weather
+  forms:
+    sk-Latn/standard:
+      text: V zime je zima.
+      tokens: [{surface: V, lexeme: v}, {surface: zime, lexemes: [{lexeme: zima, base: true}, {lexeme: loc.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: zima,
+          lexemes: [{lexeme: zima, base: true}, {lexeme: nom.sg}]}]
+      reverse: V zime je zima
+  translations:
+    en: |-
+      In winter it is cold.
+      It's cold in winter.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv08.11
+  node: sk.cv08.seasons
+  forms:
+    sk-Latn/standard:
+      text: V lete je teplo.
+      tokens: [{surface: V, lexeme: v}, {surface: lete, lexemes: [{lexeme: leto, base: true}, {lexeme: loc.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: teplo,
+          lexeme: teplo}]
+      reverse: V lete je teplo
+  translations:
+    en: |-
+      In summer it is warm.
+      It's warm in summer.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv08.12
+  node: sk.cv08.seasons
+  forms:
+    sk-Latn/standard:
+      text: Na jar idem k babke.
+      tokens: [{surface: Na, lexeme: na}, {surface: jar, lexemes: [{lexeme: jar, base: true}, {lexeme: acc.sg}]}, {surface: idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {
+          surface: k, lexeme: k}, {surface: babke, lexemes: [{lexeme: babka, base: true}, {lexeme: dat.sg}]}]
+      reverse: Na jar idem k babke
+  translations:
+    en: |-
+      In spring I go to Grandma's.
+      In spring I visit my grandmother.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv08.13
+  node: sk.cv08.seasons
+  forms:
+    sk-Latn/standard:
+      text: Na jeseň veľa prší.
+      tokens: [{surface: Na, lexeme: na}, {surface: jeseň, lexemes: [{lexeme: jeseň, base: true}, {lexeme: acc.sg}]}, {surface: veľa, lexeme: veľa}, {surface: prší, lexemes: [{lexeme: pršať, base: true},
+            {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Na jeseň veľa prší
+  translations:
+    en: |-
+      In autumn it rains a lot.
+      It rains a lot in the fall.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv08.14
+  node: sk.cv08.seasons
+  forms:
+    sk-Latn/standard:
+      text: Hotel je drahý, chata je lacnejšia.
+      tokens: [{surface: Hotel, lexemes: [{lexeme: hotel, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: drahý, lexemes: [
+            {lexeme: drahý, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: chata, lexemes: [{lexeme: chata, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lacnejšia, lexemes: [{lexeme: lacný, base: true}, {lexeme: cmp}, {lexeme: fem}, {lexeme: nom.sg}]}]
+      reverse: Hotel je drahý chata je lacnejšia
+  translations:
+    en: The hotel is expensive, the cabin is cheaper.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv08.15
+  node: sk.cv08.seasons
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    sk-Latn/standard:
+      text: Som unavený, ale rád.
+      tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: unavený, lexemes: [{lexeme: unavený, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]},
+        {surface: ale, lexeme: ale}, {surface: rád, lexemes: [{lexeme: rád, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}]
+      reverse: Som unavený ale rád
+  translations:
+    en: |-
+      I'm tired, but happy.
+      I am tired but glad.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+stories:
+- id: sk.story.cv08
+  node: sk.cv08.story
+  title:
+    en: Rain in the mountains
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+  characters:
+  - id: tereza
+    speaker: f
+    name:
+      sk-Latn/standard: Tereza
+  - id: rudo
+    speaker: m
+    name:
+      sk-Latn/standard: Rudo
+  steps:
+  - line:
+      speaker: rudo
+      forms:
+        sk-Latn/standard:
+          text: V sobotu ideme do Tatier?
+          tokens: [{surface: V, lexeme: v}, {surface: sobotu, lexemes: [{lexeme: sobota, base: true}, {lexeme: acc.sg}]}, {surface: ideme, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1pl}]},
+            {surface: do, lexeme: do}, {surface: Tatier, lexemes: [{lexeme: tatry, base: true}, {lexeme: gen.pl}]}]
+      translations:
+        en: Are we going to the Tatras on Saturday?
+  - line:
+      speaker: tereza
+      forms:
+        sk-Latn/standard:
+          text: Áno! Budeme v chate pri jazere.
+          tokens: [{surface: Áno, lexeme: áno}, {surface: Budeme, lexemes: [{lexeme: byť, base: true}, {lexeme: fut}, {lexeme: 1pl}]}, {surface: v, lexeme: v}, {surface: chate, lexemes: [{lexeme: chata,
+                  base: true}, {lexeme: loc.sg}]}, {surface: pri, lexeme: pri}, {surface: jazere, lexemes: [{lexeme: jazero, base: true}, {lexeme: loc.sg}]}]
+      translations:
+        en: Yes! We'll be in the cabin by the lake.
+  - line:
+      speaker: rudo
+      forms:
+        sk-Latn/standard:
+          text: Aké bude počasie?
+          tokens: [{surface: Aké, lexemes: [{lexeme: aký, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: bude, lexemes: [{lexeme: byť, base: true}, {lexeme: fut}, {lexeme: 3sg}]}, {surface: počasie,
+              lexemes: [{lexeme: počasie, base: true}, {lexeme: nom.sg}]}]
+      translations:
+        en: What will the weather be like?
+  - line:
+      speaker: tereza
+      forms:
+        sk-Latn/standard:
+          text: Bude pršať, ale to nič.
+          tokens: [{surface: Bude, lexemes: [{lexeme: byť, base: true}, {lexeme: fut}, {lexeme: 3sg}]}, {surface: pršať, lexemes: [{lexeme: pršať, base: true}, {lexeme: inf}]}, {surface: ale, lexeme: ale},
+            {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: nič, lexeme: nič, feats: {Case: Nom}}]
+      translations:
+        en: It will rain, but that's nothing.
+  - choose:
+      prompt:
+        en: Where will they stay?
+      options:
+      - en: In a cabin by the lake
+      - en: In a hotel
+      - en: At Grandma's
+      answer: 0
+  - line:
+      speaker: rudo
+      forms:
+        sk-Latn/standard:
+          text: Tak ideme!
+          tokens: [{surface: Tak, lexeme: tak}, {surface: ideme, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}]
+      translations:
+        en: |-
+          Then let's go!
+          So we're going!
+  - choose:
+      prompt:
+        en: What will the weather be like?
+      options:
+      - en: It will rain
+      - en: It will be sunny
+      - en: It will snow
+      answer: 0

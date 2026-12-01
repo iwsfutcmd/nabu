@@ -1,0 +1,351 @@
+# sk's closed-first track (ADR 0162), vocabulary phase, unit 3: the family, a birthday and presents. The main track's
+# words and people; new sentences and a drafted story.
+# Written by the track's generator (reference library: nabu/notes/sk/closed); drafted by an LLM, every sentence REVIEW.
+id: cv03
+title:
+  en: Family and a birthday
+cefr: A1
+phase: vocabulary
+nodes:
+- id: sk.cv03.family
+  kind: lesson
+  introduces:
+  - lexeme:mama
+  - lexeme:učiteľka
+  - lexeme:otec
+  - lexeme:lekár
+  - lexeme:rodina
+  - lexeme:babka
+- id: sk.cv03.birthday
+  kind: lesson
+  introduces:
+  - lexeme:samko
+  - lexeme:narodeniny
+  - lexeme:lopta
+  - lexeme:kúpiť
+  - lexeme:darček
+- id: sk.cv03.colours
+  kind: lesson
+  introduces:
+  - lexeme:červený
+  - lexeme:farba
+  - lexeme:modrý
+  - lexeme:biely
+  - lexeme:zelený
+- id: sk.cv03.story
+  kind: story
+sentences:
+- id: s.cv03.1
+  node: sk.cv03.family
+  forms:
+    sk-Latn/standard:
+      text: Moja mama je učiteľka.
+      tokens: [{surface: Moja, lexemes: [{lexeme: môj, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: mama, lexemes: [{lexeme: mama, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [
+            {lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: učiteľka, lexemes: [{lexeme: učiteľka, base: true}, {lexeme: nom.sg}]}]
+      reverse: Moja mama je učiteľka
+  translations:
+    en: |-
+      My mother is a teacher.
+      My mum is a teacher.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv03.2
+  node: sk.cv03.family
+  forms:
+    sk-Latn/standard:
+      text: Môj otec je lekár.
+      tokens: [{surface: Môj, lexemes: [{lexeme: môj, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: otec, lexemes: [{lexeme: otec, base: true}, {lexeme: nom.sg}]}, {surface: je,
+          lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lekár, lexemes: [{lexeme: lekár, base: true}, {lexeme: nom.sg}]}]
+      reverse: Môj otec je lekár
+  translations:
+    en: |-
+      My father is a doctor.
+      My dad is a doctor.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv03.3
+  node: sk.cv03.family
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Máš brata alebo sestru?
+      tokens: [{surface: Máš, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}, {surface: alebo, lexeme: alebo},
+        {surface: sestru, lexemes: [{lexeme: sestra, base: true}, {lexeme: acc.sg}]}]
+      reverse: Máš brata alebo sestru
+  translations:
+    en: Do you have a brother or a sister?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv03.4
+  node: sk.cv03.family
+  forms:
+    sk-Latn/standard:
+      text: Moja rodina je veľká.
+      tokens: [{surface: Moja, lexemes: [{lexeme: môj, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: rodina, lexemes: [{lexeme: rodina, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [
+            {lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľká, lexemes: [{lexeme: veľký, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+      reverse: Moja rodina je veľká
+  translations:
+    en: |-
+      My family is big.
+      My family is large.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv03.5
+  node: sk.cv03.family
+  forms:
+    sk-Latn/standard:
+      text: Babka býva na dedine.
+      tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: býva, lexemes: [{lexeme: bývať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: na, lexeme: na},
+        {surface: dedine, lexemes: [{lexeme: dedina, base: true}, {lexeme: loc.sg}]}]
+      reverse: Babka býva na dedine
+  translations:
+    en: |-
+      Grandma lives in the country.
+      Grandmother lives in a village.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv03.6
+  node: sk.cv03.birthday
+  forms:
+    sk-Latn/standard:
+      text: Dnes má Samko narodeniny.
+      tokens: [{surface: Dnes, lexeme: dnes}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]},
+        {surface: narodeniny, lexemes: [{lexeme: narodeniny, base: true}, {lexeme: acc.pl}]}]
+      reverse: Dnes má Samko narodeniny
+  translations:
+    en: |-
+      Today it's Samko's birthday.
+      Samko has his birthday today.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv03.7
+  node: sk.cv03.birthday
+  forms:
+    sk-Latn/standard:
+      text: Čo chce?
+      tokens: [{surface: Čo, lexeme: čo, feats: {Case: Acc}}, {surface: chce, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Čo chce
+  translations:
+    en: |-
+      What does he want?
+      What does she want?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv03.8
+  node: sk.cv03.birthday
+  forms:
+    sk-Latn/standard:
+      text: Chce loptu.
+      tokens: [{surface: Chce, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: loptu, lexemes: [{lexeme: lopta, base: true}, {lexeme: acc.sg}]}]
+      reverse: Chce loptu
+  translations:
+    en: |-
+      He wants a ball.
+      She wants a ball.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv03.9
+  node: sk.cv03.birthday
+  forms:
+    sk-Latn/standard:
+      text: Kúpime mu knihu.
+      tokens: [{surface: Kúpime, lexemes: [{lexeme: kúpiť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: mu, lexeme: 'on', feats: {Case: Dat, Number: Sing, Gender: Masc, Animacy: Anim}}, {surface: knihu,
+          lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+      reverse: Kúpime mu knihu
+  translations:
+    en: |-
+      We'll buy him a book.
+      We will buy him a book.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv03.10
+  node: sk.cv03.birthday
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: To je darček pre teba.
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: darček,
+          lexemes: [{lexeme: darček, base: true}, {lexeme: nom.sg}]}, {surface: pre, lexeme: pre}, {surface: teba, lexeme: ty, feats: {Case: Acc, Number: Sing}}]
+      reverse: To je darček pre teba
+  translations:
+    en: |-
+      This is a present for you.
+      That's a gift for you.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv03.11
+  node: sk.cv03.colours
+  forms:
+    sk-Latn/standard:
+      text: Lopta je červená.
+      tokens: [{surface: Lopta, lexemes: [{lexeme: lopta, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: červená, lexemes: [
+            {lexeme: červený, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+      reverse: Lopta je červená
+  translations:
+    en: The ball is red.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv03.12
+  node: sk.cv03.colours
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Akú farbu chceš?
+      tokens: [{surface: Akú, lexemes: [{lexeme: aký, base: true}, {lexeme: fem}, {lexeme: acc.sg}]}, {surface: farbu, lexemes: [{lexeme: farba, base: true}, {lexeme: acc.sg}]}, {surface: chceš, lexemes: [
+            {lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      reverse: Akú farbu chceš
+  translations:
+    en: |-
+      What colour do you want?
+      Which colour would you like?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv03.13
+  node: sk.cv03.colours
+  forms:
+    sk-Latn/standard:
+      text: Chcem modré auto.
+      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: modré, lexemes: [{lexeme: modrý, base: true}, {lexeme: neut}, {lexeme: acc.sg}]}, {surface: auto,
+          lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]}]
+      reverse: Chcem modré auto
+  translations:
+    en: |-
+      I want a blue car.
+      I'd like a blue car.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv03.14
+  node: sk.cv03.colours
+  forms:
+    sk-Latn/standard:
+      text: Auto je biele.
+      tokens: [{surface: Auto, lexemes: [{lexeme: auto, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: biele, lexemes: [{
+              lexeme: biely, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}]
+      reverse: Auto je biele
+  translations:
+    en: The car is white.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv03.15
+  node: sk.cv03.colours
+  forms:
+    sk-Latn/standard:
+      text: Zelená je moja farba.
+      tokens: [{surface: Zelená, lexemes: [{lexeme: zelený, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: moja,
+          lexemes: [{lexeme: môj, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: farba, lexemes: [{lexeme: farba, base: true}, {lexeme: nom.sg}]}]
+      reverse: Zelená je moja farba
+  translations:
+    en: |-
+      Green is my colour.
+      Green is my favourite colour.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+stories:
+- id: sk.story.cv03
+  node: sk.cv03.story
+  title:
+    en: Samko's birthday
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+  characters:
+  - id: mama
+    speaker: f
+    name:
+      sk-Latn/standard: Mama
+  - id: samko
+    speaker: m
+    name:
+      sk-Latn/standard: Samko
+  steps:
+  - line:
+      speaker: mama
+      forms:
+        sk-Latn/standard:
+          text: Samko, dnes máš narodeniny!
+          tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: dnes, lexeme: dnes}, {surface: máš, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 2sg}]},
+            {surface: narodeniny, lexemes: [{lexeme: narodeniny, base: true}, {lexeme: acc.pl}]}]
+      translations:
+        en: Samko, it's your birthday today!
+  - line:
+      speaker: samko
+      forms:
+        sk-Latn/standard:
+          text: Máš pre mňa darček?
+          tokens: [{surface: Máš, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: pre, lexeme: pre}, {surface: mňa, lexeme: ja, feats: {Case: Acc, Number: Sing}}, {surface: darček,
+              lexemes: [{lexeme: darček, base: true}, {lexeme: acc.sg}]}]
+      translations:
+        en: Do you have a present for me?
+  - line:
+      speaker: mama
+      forms:
+        sk-Latn/standard:
+          text: Áno. To je lopta.
+          tokens: [{surface: Áno, lexeme: áno}, {surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres},
+                {lexeme: 3sg}]}, {surface: lopta, lexemes: [{lexeme: lopta, base: true}, {lexeme: nom.sg}]}]
+      translations:
+        en: Yes. It's a ball.
+  - choose:
+      prompt:
+        en: What is the present?
+      options:
+      - en: A ball
+      - en: A book
+      - en: A car
+      answer: 0
+  - line:
+      speaker: samko
+      forms:
+        sk-Latn/standard:
+          text: Akú farbu?
+          tokens: [{surface: Akú, lexemes: [{lexeme: aký, base: true}, {lexeme: fem}, {lexeme: acc.sg}]}, {surface: farbu, lexemes: [{lexeme: farba, base: true}, {lexeme: acc.sg}]}]
+      translations:
+        en: What colour?
+  - line:
+      speaker: mama
+      forms:
+        sk-Latn/standard:
+          text: Červenú.
+          tokens: [{surface: Červenú, lexemes: [{lexeme: červený, base: true}, {lexeme: fem}, {lexeme: acc.sg}]}]
+      translations:
+        en: Red.
+  - line:
+      speaker: samko
+      forms:
+        sk-Latn/standard:
+          text: Ďakujem, mama!
+          tokens: [{surface: Ďakujem, lexemes: [{lexeme: ďakovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mama, lexemes: [{lexeme: mama, base: true}, {lexeme: nom.sg}]}]
+      translations:
+        en: Thank you, Mum!
+  - choose:
+      prompt:
+        en: What colour is the present?
+      options:
+      - en: Red
+      - en: Blue
+      - en: Green
+      answer: 0

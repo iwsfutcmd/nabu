@@ -1,0 +1,355 @@
+# sk's closed-first track (ADR 0162), vocabulary phase, unit 6: fruit and vegetables, prices. The main track's words
+# and people; new sentences and a drafted story.
+# Written by the track's generator (reference library: nabu/notes/sk/closed); drafted by an LLM, every sentence REVIEW.
+id: cv06
+title:
+  en: At the market
+cefr: A1
+phase: vocabulary
+nodes:
+- id: sk.cv06.fruit
+  kind: lesson
+  introduces:
+  - lexeme:trh
+  - lexeme:jablko
+  - lexeme:hruška
+  - lexeme:sladký
+  - lexeme:zrelý
+  - lexeme:kilo
+  - lexeme:stáť
+- id: sk.cv06.vegetables
+  kind: lesson
+  introduces:
+  - lexeme:zemiak
+  - lexeme:paradajka
+  - lexeme:cibuľa
+  - lexeme:lacný
+  - lexeme:drahý
+- id: sk.cv06.price
+  kind: lesson
+  introduces:
+  - lexeme:euro
+  - lexeme:predavačka
+  - lexeme:fľaša
+  - lexeme:prosiť-si
+- id: sk.cv06.story
+  kind: story
+sentences:
+- id: s.cv06.1
+  node: sk.cv06.fruit
+  forms:
+    sk-Latn/standard:
+      text: Idem na trh.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: na, lexeme: na}, {surface: trh, lexemes: [{lexeme: trh, base: true}, {lexeme: acc.sg}]}]
+      reverse: Idem na trh
+  translations:
+    en: I'm going to the market.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv06.2
+  node: sk.cv06.fruit
+  forms:
+    sk-Latn/standard:
+      text: Na trhu sú jablká.
+      tokens: [{surface: Na, lexeme: na}, {surface: trhu, lexemes: [{lexeme: trh, base: true}, {lexeme: loc.sg}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: jablká,
+          lexemes: [{lexeme: jablko, base: true}, {lexeme: nom.pl}]}]
+      reverse: Na trhu sú jablká
+  translations:
+    en: |-
+      There are apples at the market.
+      At the market there are apples.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv06.3
+  node: sk.cv06.fruit
+  forms:
+    sk-Latn/standard:
+      text: Jablká a hrušky
+      tokens: [{surface: Jablká, lexemes: [{lexeme: jablko, base: true}, {lexeme: nom.pl}]}, {surface: a, lexeme: a}, {surface: hrušky, lexemes: [{lexeme: hruška, base: true}, {lexeme: nom.pl}]}]
+      reverse: Jablká a hrušky
+  translations:
+    en: Apples and pears
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv06.4
+  node: sk.cv06.fruit
+  forms:
+    sk-Latn/standard:
+      text: Jablká sú sladké.
+      tokens: [{surface: Jablká, lexemes: [{lexeme: jablko, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: sladké, lexemes: [
+            {lexeme: sladký, base: true}, {lexeme: neut}, {lexeme: nom.pl}]}]
+      reverse: Jablká sú sladké
+  translations:
+    en: The apples are sweet.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv06.5
+  node: sk.cv06.fruit
+  forms:
+    sk-Latn/standard:
+      text: Hrušky sú zrelé.
+      tokens: [{surface: Hrušky, lexemes: [{lexeme: hruška, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: zrelé, lexemes: [
+            {lexeme: zrelý, base: true}, {lexeme: fem}, {lexeme: nom.pl}]}]
+      reverse: Hrušky sú zrelé
+  translations:
+    en: The pears are ripe.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv06.6
+  node: sk.cv06.fruit
+  forms:
+    sk-Latn/standard:
+      text: Chcem kilo jabĺk.
+      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: kilo, lexemes: [{lexeme: kilo, base: true}, {lexeme: acc.sg}]}, {surface: jabĺk, lexemes: [
+            {lexeme: jablko, base: true}, {lexeme: gen.pl}]}]
+      reverse: Chcem kilo jabĺk
+  translations:
+    en: |-
+      I want a kilo of apples.
+      I'd like a kilo of apples.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv06.7
+  node: sk.cv06.fruit
+  forms:
+    sk-Latn/standard:
+      text: Koľko stojí kilo?
+      tokens: [{surface: Koľko, lexeme: koľko}, {surface: stojí, lexemes: [{lexeme: stáť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kilo, lexemes: [{lexeme: kilo, base: true}, {lexeme: nom.sg}]}]
+      reverse: Koľko stojí kilo
+  translations:
+    en: |-
+      How much is a kilo?
+      How much does a kilo cost?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv06.8
+  node: sk.cv06.vegetables
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    sk-Latn/standard:
+      text: Máte zemiaky?
+      tokens: [{surface: Máte, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: zemiaky, lexemes: [{lexeme: zemiak, base: true}, {lexeme: acc.pl}]}]
+      reverse: Máte zemiaky
+  translations:
+    en: |-
+      Do you have potatoes?
+      Have you got potatoes?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv06.9
+  node: sk.cv06.vegetables
+  forms:
+    sk-Latn/standard:
+      text: Paradajky sú červené.
+      tokens: [{surface: Paradajky, lexemes: [{lexeme: paradajka, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: červené,
+          lexemes: [{lexeme: červený, base: true}, {lexeme: fem}, {lexeme: nom.pl}]}]
+      reverse: Paradajky sú červené
+  translations:
+    en: The tomatoes are red.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv06.10
+  node: sk.cv06.vegetables
+  forms:
+    sk-Latn/standard:
+      text: Kúpim cibuľu.
+      tokens: [{surface: Kúpim, lexemes: [{lexeme: kúpiť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cibuľu, lexemes: [{lexeme: cibuľa, base: true}, {lexeme: acc.sg}]}]
+      reverse: Kúpim cibuľu
+  translations:
+    en: |-
+      I'll buy an onion.
+      I'll buy onions.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv06.11
+  node: sk.cv06.vegetables
+  forms:
+    sk-Latn/standard:
+      text: Cibuľa je lacná.
+      tokens: [{surface: Cibuľa, lexemes: [{lexeme: cibuľa, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lacná, lexemes: [
+            {lexeme: lacný, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+      reverse: Cibuľa je lacná
+  translations:
+    en: |-
+      The onion is cheap.
+      Onions are cheap.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv06.12
+  node: sk.cv06.vegetables
+  forms:
+    sk-Latn/standard:
+      text: Zemiaky sú drahé.
+      tokens: [{surface: Zemiaky, lexemes: [{lexeme: zemiak, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: drahé, lexemes: [
+            {lexeme: drahý, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.pl}]}]
+      reverse: Zemiaky sú drahé
+  translations:
+    en: The potatoes are expensive.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv06.13
+  node: sk.cv06.price
+  forms:
+    sk-Latn/standard:
+      text: Kilo stojí dve eurá.
+      tokens: [{surface: Kilo, lexemes: [{lexeme: kilo, base: true}, {lexeme: nom.sg}]}, {surface: stojí, lexemes: [{lexeme: stáť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dve, lexemes: [
+            {lexeme: dva, base: true}, {lexeme: neut}, {lexeme: acc.pl}]}, {surface: eurá, lexemes: [{lexeme: euro, base: true}, {lexeme: acc.pl}]}]
+      reverse: Kilo stojí dve eurá
+  translations:
+    en: |-
+      A kilo costs two euros.
+      A kilo is two euros.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv06.14
+  node: sk.cv06.price
+  forms:
+    sk-Latn/standard:
+      text: To je päť eur.
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: päť, lexeme: päť},
+        {surface: eur, lexemes: [{lexeme: euro, base: true}, {lexeme: gen.pl}]}]
+      reverse: To je päť eur
+  translations:
+    en: |-
+      That's five euros.
+      That is five euros.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv06.15
+  node: sk.cv06.price
+  forms:
+    sk-Latn/standard:
+      text: Predavačka je veľmi milá.
+      tokens: [{surface: Predavačka, lexemes: [{lexeme: predavačka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľmi,
+          lexeme: veľmi}, {surface: milá, lexemes: [{lexeme: milý, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+      reverse: Predavačka je veľmi milá
+  translations:
+    en: |-
+      The saleswoman is very nice.
+      The stallholder is very kind.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv06.16
+  node: sk.cv06.price
+  forms:
+    sk-Latn/standard:
+      text: Fľaša mlieka, prosím.
+      tokens: [{surface: Fľaša, lexemes: [{lexeme: fľaša, base: true}, {lexeme: nom.sg}]}, {surface: mlieka, lexemes: [{lexeme: mlieko, base: true}, {lexeme: gen.sg}]}, {surface: prosím, lexemes: [{lexeme: prosiť,
+              base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: Fľaša mlieka prosím
+  translations:
+    en: A bottle of milk, please.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv06.17
+  node: sk.cv06.price
+  forms:
+    sk-Latn/standard:
+      text: Prosím si kilo hrušiek.
+      tokens: [{surface: Prosím, lexemes: [{lexeme: prosiť-si, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: si, lexeme: si.refl}, {surface: kilo, lexemes: [{lexeme: kilo, base: true}, {lexeme: acc.sg}]},
+        {surface: hrušiek, lexemes: [{lexeme: hruška, base: true}, {lexeme: gen.pl}]}]
+      reverse: Prosím si kilo hrušiek
+  translations:
+    en: |-
+      I'd like a kilo of pears, please.
+      A kilo of pears, please.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+stories:
+- id: sk.story.cv06
+  node: sk.cv06.story
+  title:
+    en: Apples for Grandma
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+  characters:
+  - id: predavacka
+    speaker: f
+    name:
+      sk-Latn/standard: Predavačka
+  - id: samko
+    speaker: m
+    name:
+      sk-Latn/standard: Samko
+  steps:
+  - line:
+      speaker: samko
+      forms:
+        sk-Latn/standard:
+          text: Máte jablká?
+          tokens: [{surface: Máte, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: jablká, lexemes: [{lexeme: jablko, base: true}, {lexeme: acc.pl}]}]
+      translations:
+        en: Do you have apples?
+  - line:
+      speaker: predavacka
+      forms:
+        sk-Latn/standard:
+          text: Áno. Jablká sú dnes veľmi sladké.
+          tokens: [{surface: Áno, lexeme: áno}, {surface: Jablká, lexemes: [{lexeme: jablko, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]},
+            {surface: dnes, lexeme: dnes}, {surface: veľmi, lexeme: veľmi}, {surface: sladké, lexemes: [{lexeme: sladký, base: true}, {lexeme: neut}, {lexeme: nom.pl}]}]
+      translations:
+        en: Yes. The apples are very sweet today.
+  - line:
+      speaker: samko
+      forms:
+        sk-Latn/standard:
+          text: Koľko stojí kilo?
+          tokens: [{surface: Koľko, lexeme: koľko}, {surface: stojí, lexemes: [{lexeme: stáť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kilo, lexemes: [{lexeme: kilo, base: true}, {lexeme: nom.sg}]}]
+      translations:
+        en: How much is a kilo?
+  - choose:
+      prompt:
+        en: What does Samko want to buy?
+      options:
+      - en: Apples
+      - en: Potatoes
+      - en: Milk
+      answer: 0
+  - line:
+      speaker: predavacka
+      forms:
+        sk-Latn/standard:
+          text: Dve eurá.
+          tokens: [{surface: Dve, lexemes: [{lexeme: dva, base: true}, {lexeme: neut}, {lexeme: nom.pl}]}, {surface: eurá, lexemes: [{lexeme: euro, base: true}, {lexeme: nom.pl}]}]
+      translations:
+        en: Two euros.
+  - line:
+      speaker: samko
+      forms:
+        sk-Latn/standard:
+          text: Dobre. Prosím si dve kilá. To je pre babku.
+          tokens: [{surface: Dobre, lexeme: dobre}, {surface: Prosím, lexemes: [{lexeme: prosiť-si, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: si, lexeme: si.refl}, {surface: dve, lexemes: [
+                {lexeme: dva, base: true}, {lexeme: neut}, {lexeme: acc.pl}]}, {surface: kilá, lexemes: [{lexeme: kilo, base: true}, {lexeme: acc.pl}]}, {surface: To, lexemes: [{lexeme: ten, base: true},
+                {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pre, lexeme: pre}, {surface: babku, lexemes: [{lexeme: babka,
+                  base: true}, {lexeme: acc.sg}]}]
+      translations:
+        en: Good. I'll take two kilos. They're for Grandma.
+  - choose:
+      prompt:
+        en: Who are the apples for?
+      options:
+      - en: Grandma
+      - en: His mother
+      - en: His sister
+      answer: 0

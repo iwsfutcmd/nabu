@@ -1,0 +1,347 @@
+# sk's closed-first track (ADR 0162), vocabulary phase, unit 2: the flat and its rooms and furniture. The main track's
+# words and people; new sentences and a drafted story.
+# Written by the track's generator (reference library: nabu/notes/sk/closed); drafted by an LLM, every sentence REVIEW.
+id: cv02
+title:
+  en: At home
+cefr: A1
+phase: vocabulary
+nodes:
+- id: sk.cv02.flat
+  kind: lesson
+  introduces:
+  - lexeme:nový
+  - lexeme:byt
+  - lexeme:pekný
+  - lexeme:kuchyňa
+  - lexeme:kúpeľňa
+- id: sk.cv02.room
+  kind: lesson
+  introduces:
+  - lexeme:posteľ
+  - lexeme:okno
+  - lexeme:stolička
+  - lexeme:starý
+  - lexeme:svetlý
+- id: sk.cv02.cosy
+  kind: lesson
+  introduces:
+  - lexeme:útulný
+  - lexeme:gauč
+  - lexeme:kreslo
+  - lexeme:krásny
+- id: sk.cv02.story
+  kind: story
+sentences:
+- id: s.cv02.1
+  node: sk.cv02.flat
+  forms:
+    sk-Latn/standard:
+      text: Mám nový byt.
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: nový, lexemes: [{lexeme: nový, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: acc.sg}]},
+        {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: acc.sg}]}]
+      reverse: Mám nový byt
+  translations:
+    en: |-
+      I have a new flat.
+      I've got a new apartment.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv02.2
+  node: sk.cv02.flat
+  forms:
+    sk-Latn/standard:
+      text: Byt je malý, ale pekný.
+      tokens: [{surface: Byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: malý, lexemes: [{lexeme: malý,
+              base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: ale, lexeme: ale}, {surface: pekný, lexemes: [{lexeme: pekný, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}]
+      reverse: Byt je malý ale pekný
+  translations:
+    en: |-
+      The flat is small but nice.
+      The apartment is small, but pretty.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv02.3
+  node: sk.cv02.flat
+  forms:
+    sk-Latn/standard:
+      text: V byte sú dve izby.
+      tokens: [{surface: V, lexeme: v}, {surface: byte, lexemes: [{lexeme: byt, base: true}, {lexeme: loc.sg}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: dve,
+          lexemes: [{lexeme: dva, base: true}, {lexeme: fem}, {lexeme: nom.pl}]}, {surface: izby, lexemes: [{lexeme: izba, base: true}, {lexeme: nom.pl}]}]
+      reverse: V byte sú dve izby
+  translations:
+    en: |-
+      There are two rooms in the flat.
+      The flat has two rooms.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv02.4
+  node: sk.cv02.flat
+  forms:
+    sk-Latn/standard:
+      text: Kuchyňa je veľká.
+      tokens: [{surface: Kuchyňa, lexemes: [{lexeme: kuchyňa, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľká, lexemes: [
+            {lexeme: veľký, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+      reverse: Kuchyňa je veľká
+  translations:
+    en: |-
+      The kitchen is big.
+      The kitchen is large.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv02.5
+  node: sk.cv02.flat
+  forms:
+    sk-Latn/standard:
+      text: Kde je kúpeľňa?
+      tokens: [{surface: Kde, lexeme: kde}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kúpeľňa, lexemes: [{lexeme: kúpeľňa, base: true}, {lexeme: nom.sg}]}]
+      reverse: Kde je kúpeľňa
+  translations:
+    en: |-
+      Where is the bathroom?
+      Where's the bathroom?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv02.6
+  node: sk.cv02.room
+  forms:
+    sk-Latn/standard:
+      text: V izbe je posteľ a stôl.
+      tokens: [{surface: V, lexeme: v}, {surface: izbe, lexemes: [{lexeme: izba, base: true}, {lexeme: loc.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: posteľ,
+          lexemes: [{lexeme: posteľ, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: stôl, lexemes: [{lexeme: stôl, base: true}, {lexeme: nom.sg}]}]
+      reverse: V izbe je posteľ a stôl
+  translations:
+    en: |-
+      There is a bed and a table in the room.
+      In the room there's a bed and a table.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv02.7
+  node: sk.cv02.room
+  forms:
+    sk-Latn/standard:
+      text: Lampa je na stole.
+      tokens: [{surface: Lampa, lexemes: [{lexeme: lampa, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: na, lexeme: na},
+        {surface: stole, lexemes: [{lexeme: stôl, base: true}, {lexeme: loc.sg}]}]
+      reverse: Lampa je na stole
+  translations:
+    en: The lamp is on the table.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv02.8
+  node: sk.cv02.room
+  forms:
+    sk-Latn/standard:
+      text: Okno je veľké.
+      tokens: [{surface: Okno, lexemes: [{lexeme: okno, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľké, lexemes: [{
+              lexeme: veľký, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}]
+      reverse: Okno je veľké
+  translations:
+    en: |-
+      The window is big.
+      The window is large.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv02.9
+  node: sk.cv02.room
+  forms:
+    sk-Latn/standard:
+      text: Stolička je stará.
+      tokens: [{surface: Stolička, lexemes: [{lexeme: stolička, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: stará, lexemes: [
+            {lexeme: starý, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+      reverse: Stolička je stará
+  translations:
+    en: The chair is old.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv02.10
+  node: sk.cv02.room
+  forms:
+    sk-Latn/standard:
+      text: Moja izba je svetlá.
+      tokens: [{surface: Moja, lexemes: [{lexeme: môj, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: izba, lexemes: [{lexeme: izba, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [
+            {lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: svetlá, lexemes: [{lexeme: svetlý, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+      reverse: Moja izba je svetlá
+  translations:
+    en: |-
+      My room is bright.
+      My room is light.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv02.11
+  node: sk.cv02.cosy
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Tvoj byt je veľmi útulný.
+      tokens: [{surface: Tvoj, lexemes: [{lexeme: tvoj, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}, {surface: je,
+          lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľmi, lexeme: veľmi}, {surface: útulný, lexemes: [{lexeme: útulný, base: true}, {lexeme: masc}, {lexeme: inan},
+            {lexeme: nom.sg}]}]
+      reverse: Tvoj byt je veľmi útulný
+  translations:
+    en: |-
+      Your flat is very cosy.
+      Your apartment is very cozy.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv02.12
+  node: sk.cv02.cosy
+  forms:
+    sk-Latn/standard:
+      text: Gauč je nový.
+      tokens: [{surface: Gauč, lexemes: [{lexeme: gauč, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nový, lexemes: [{lexeme: nový,
+              base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}]
+      reverse: Gauč je nový
+  translations:
+    en: |-
+      The sofa is new.
+      The couch is new.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv02.13
+  node: sk.cv02.cosy
+  forms:
+    sk-Latn/standard:
+      text: Kreslo je pri okne.
+      tokens: [{surface: Kreslo, lexemes: [{lexeme: kreslo, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pri, lexeme: pri},
+        {surface: okne, lexemes: [{lexeme: okno, base: true}, {lexeme: loc.sg}]}]
+      reverse: Kreslo je pri okne
+  translations:
+    en: The armchair is by the window.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv02.14
+  node: sk.cv02.cosy
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    sk-Latn/standard:
+      text: Máte krásny dom.
+      tokens: [{surface: Máte, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: krásny, lexemes: [{lexeme: krásny, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: acc.sg}]},
+        {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: acc.sg}]}]
+      reverse: Máte krásny dom
+  translations:
+    en: |-
+      You have a beautiful house.
+      You've got a lovely house.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv02.15
+  node: sk.cv02.cosy
+  forms:
+    sk-Latn/standard:
+      text: Starý dom je väčší než nový.
+      tokens: [{surface: Starý, lexemes: [{lexeme: starý, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: nom.sg}]}, {surface: je,
+          lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: väčší, lexemes: [{lexeme: veľký, base: true}, {lexeme: cmp}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]},
+        {surface: než, lexeme: než}, {surface: nový, lexemes: [{lexeme: nový, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}]
+      reverse: Starý dom je väčší než nový
+  translations:
+    en: The old house is bigger than the new one.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+stories:
+- id: sk.story.cv02
+  node: sk.cv02.story
+  title:
+    en: The new flat
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+  characters:
+  - id: tereza
+    speaker: f
+    name:
+      sk-Latn/standard: Tereza
+  - id: dominik
+    speaker: m
+    name:
+      sk-Latn/standard: Dominik
+  steps:
+  - line:
+      speaker: tereza
+      forms:
+        sk-Latn/standard:
+          text: Ahoj, Dominik! Mám nový byt.
+          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]},
+            {surface: nový, lexemes: [{lexeme: nový, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: acc.sg}]}, {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: acc.sg}]}]
+      translations:
+        en: Hi, Dominik! I have a new flat.
+  - line:
+      speaker: dominik
+      forms:
+        sk-Latn/standard:
+          text: Aký je?
+          tokens: [{surface: Aký, lexemes: [{lexeme: aký, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      translations:
+        en: What's it like?
+  - line:
+      speaker: tereza
+      forms:
+        sk-Latn/standard:
+          text: Malý, ale veľmi útulný.
+          tokens: [{surface: Malý, lexemes: [{lexeme: malý, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: ale, lexeme: ale}, {surface: veľmi, lexeme: veľmi}, {surface: útulný,
+              lexemes: [{lexeme: útulný, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}]
+      translations:
+        en: Small, but very cosy.
+  - choose:
+      prompt:
+        en: What is Tereza's new flat like?
+      options:
+      - en: Small but cosy
+      - en: Big and old
+      - en: Dark and cold
+      answer: 0
+  - line:
+      speaker: dominik
+      forms:
+        sk-Latn/standard:
+          text: Koľko izieb má?
+          tokens: [{surface: Koľko, lexeme: koľko}, {surface: izieb, lexemes: [{lexeme: izba, base: true}, {lexeme: gen.pl}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      translations:
+        en: How many rooms does it have?
+  - line:
+      speaker: tereza
+      forms:
+        sk-Latn/standard:
+          text: Dve izby a malú kuchyňu.
+          tokens: [{surface: Dve, lexemes: [{lexeme: dva, base: true}, {lexeme: fem}, {lexeme: acc.pl}]}, {surface: izby, lexemes: [{lexeme: izba, base: true}, {lexeme: acc.pl}]}, {surface: a, lexeme: a},
+            {surface: malú, lexemes: [{lexeme: malý, base: true}, {lexeme: fem}, {lexeme: acc.sg}]}, {surface: kuchyňu, lexemes: [{lexeme: kuchyňa, base: true}, {lexeme: acc.sg}]}]
+      translations:
+        en: Two rooms and a small kitchen.
+  - line:
+      speaker: dominik
+      forms:
+        sk-Latn/standard:
+          text: To je pekné!
+          tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pekné,
+              lexemes: [{lexeme: pekný, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}]
+      translations:
+        en: That's nice!
+  - choose:
+      prompt:
+        en: How many rooms are there?
+      options:
+      - en: Two
+      - en: One
+      - en: Five
+      answer: 0

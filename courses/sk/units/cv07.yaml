@@ -1,0 +1,377 @@
+# sk's closed-first track (ADR 0162), vocabulary phase, unit 7: the town, its places and the way there. The main
+# track's words and people; new sentences and a drafted story.
+# Written by the track's generator (reference library: nabu/notes/sk/closed); drafted by an LLM, every sentence REVIEW.
+id: cv07
+title:
+  en: In town
+cefr: A1
+phase: vocabulary
+nodes:
+- id: sk.cv07.places
+  kind: lesson
+  introduces:
+  - lexeme:námestie
+  - lexeme:kaviareň
+  - lexeme:obchod
+  - lexeme:kostol
+  - lexeme:stanica
+- id: sk.cv07.way
+  kind: lesson
+  introduces:
+  - lexeme:rovno
+  - lexeme:odbočiť
+  - lexeme:doľava
+  - lexeme:križovatka
+  - lexeme:doprava
+  - lexeme:prepáčiť
+  - lexeme:prejsť
+  - lexeme:most
+  - lexeme:ďaleko
+- id: sk.cv07.bus
+  kind: lesson
+  introduces:
+  - lexeme:autobus
+  - lexeme:trolejbus
+  - lexeme:centrum
+  - lexeme:vlak
+  - lexeme:ulica
+  - lexeme:dlhý
+  - lexeme:blízko
+- id: sk.cv07.story
+  kind: story
+sentences:
+- id: s.cv07.1
+  node: sk.cv07.places
+  forms:
+    sk-Latn/standard:
+      text: Žilina je pekné mesto.
+      tokens: [{surface: Žilina, lexemes: [{lexeme: žilina, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pekné, lexemes: [
+            {lexeme: pekný, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: mesto, lexemes: [{lexeme: mesto, base: true}, {lexeme: nom.sg}]}]
+      reverse: Žilina je pekné mesto
+  translations:
+    en: |-
+      Žilina is a nice town.
+      Žilina is a beautiful city.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv07.2
+  node: sk.cv07.places
+  forms:
+    sk-Latn/standard:
+      text: Na námestí je kaviareň.
+      tokens: [{surface: Na, lexeme: na}, {surface: námestí, lexemes: [{lexeme: námestie, base: true}, {lexeme: loc.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: kaviareň, lexemes: [{lexeme: kaviareň, base: true}, {lexeme: nom.sg}]}]
+      reverse: Na námestí je kaviareň
+  translations:
+    en: |-
+      There is a café on the square.
+      On the square there's a café.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv07.3
+  node: sk.cv07.places
+  forms:
+    sk-Latn/standard:
+      text: Obchod je vedľa kostola.
+      tokens: [{surface: Obchod, lexemes: [{lexeme: obchod, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vedľa, lexeme: vedľa},
+        {surface: kostola, lexemes: [{lexeme: kostol, base: true}, {lexeme: gen.sg}]}]
+      reverse: Obchod je vedľa kostola
+  translations:
+    en: |-
+      The shop is next to the church.
+      The store is beside the church.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv07.4
+  node: sk.cv07.places
+  forms:
+    sk-Latn/standard:
+      text: Kde je stanica?
+      tokens: [{surface: Kde, lexeme: kde}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: stanica, lexemes: [{lexeme: stanica, base: true}, {lexeme: nom.sg}]}]
+      reverse: Kde je stanica
+  translations:
+    en: |-
+      Where is the station?
+      Where's the station?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv07.5
+  node: sk.cv07.places
+  forms:
+    sk-Latn/standard:
+      text: Park je za školou.
+      tokens: [{surface: Park, lexemes: [{lexeme: park, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: za, lexeme: za}, {
+          surface: školou, lexemes: [{lexeme: škola, base: true}, {lexeme: ins.sg}]}]
+      reverse: Park je za školou
+  translations:
+    en: The park is behind the school.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv07.6
+  node: sk.cv07.way
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    sk-Latn/standard:
+      text: Choďte rovno.
+      tokens: [{surface: Choďte, lexemes: [{lexeme: ísť, base: true}, {lexeme: imp.2pl}]}, {surface: rovno, lexeme: rovno}]
+      reverse: Choďte rovno
+  translations:
+    en: |-
+      Go straight on.
+      Go straight ahead.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv07.7
+  node: sk.cv07.way
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    sk-Latn/standard:
+      text: Odbočte doľava.
+      tokens: [{surface: Odbočte, lexemes: [{lexeme: odbočiť, base: true}, {lexeme: imp.2pl}]}, {surface: doľava, lexeme: doľava}]
+      reverse: Odbočte doľava
+  translations:
+    en: Turn left.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv07.8
+  node: sk.cv07.way
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    sk-Latn/standard:
+      text: Na križovatke odbočte doprava.
+      tokens: [{surface: Na, lexeme: na}, {surface: križovatke, lexemes: [{lexeme: križovatka, base: true}, {lexeme: loc.sg}]}, {surface: odbočte, lexemes: [{lexeme: odbočiť, base: true}, {lexeme: imp.2pl}]},
+        {surface: doprava, lexeme: doprava}]
+      reverse: Na križovatke odbočte doprava
+  translations:
+    en: |-
+      At the crossroads turn right.
+      Turn right at the junction.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv07.9
+  node: sk.cv07.way
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    sk-Latn/standard:
+      text: Prepáčte, kde je park?
+      tokens: [{surface: Prepáčte, lexemes: [{lexeme: prepáčiť, base: true}, {lexeme: imp.2pl}]}, {surface: kde, lexeme: kde}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: park, lexemes: [{lexeme: park, base: true}, {lexeme: nom.sg}]}]
+      reverse: Prepáčte kde je park
+  translations:
+    en: Excuse me, where is the park?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv07.10
+  node: sk.cv07.way
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    sk-Latn/standard:
+      text: Potom prejdite cez most.
+      tokens: [{surface: Potom, lexeme: potom}, {surface: prejdite, lexemes: [{lexeme: prejsť, base: true}, {lexeme: imp.2pl}]}, {surface: cez, lexeme: cez}, {surface: most, lexemes: [{lexeme: most, base: true},
+            {lexeme: acc.sg}]}]
+      reverse: Potom prejdite cez most
+  translations:
+    en: |-
+      Then cross the bridge.
+      Then go across the bridge.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv07.11
+  node: sk.cv07.way
+  forms:
+    sk-Latn/standard:
+      text: Stanica je doprava.
+      tokens: [{surface: Stanica, lexemes: [{lexeme: stanica, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doprava, lexeme: doprava}]
+      reverse: Stanica je doprava
+  translations:
+    en: |-
+      The station is on the right.
+      The station is to the right.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv07.12
+  node: sk.cv07.way
+  forms:
+    sk-Latn/standard:
+      text: To nie je ďaleko.
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: nie, lexeme: nie}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: ďaleko, lexeme: ďaleko}]
+      reverse: To nie je ďaleko
+  translations:
+    en: |-
+      It's not far.
+      It isn't far.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv07.13
+  node: sk.cv07.bus
+  forms:
+    sk-Latn/standard:
+      text: Idem autobusom.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: autobusom, lexemes: [{lexeme: autobus, base: true}, {lexeme: ins.sg}]}]
+      reverse: Idem autobusom
+  translations:
+    en: |-
+      I'm going by bus.
+      I go by bus.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv07.14
+  node: sk.cv07.bus
+  forms:
+    sk-Latn/standard:
+      text: Trolejbus ide do centra.
+      tokens: [{surface: Trolejbus, lexemes: [{lexeme: trolejbus, base: true}, {lexeme: nom.sg}]}, {surface: ide, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do},
+        {surface: centra, lexemes: [{lexeme: centrum, base: true}, {lexeme: gen.sg}]}]
+      reverse: Trolejbus ide do centra
+  translations:
+    en: |-
+      The trolleybus goes to the centre.
+      The trolleybus is going downtown.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv07.15
+  node: sk.cv07.bus
+  forms:
+    sk-Latn/standard:
+      text: Vlak je na stanici.
+      tokens: [{surface: Vlak, lexemes: [{lexeme: vlak, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: na, lexeme: na}, {
+          surface: stanici, lexemes: [{lexeme: stanica, base: true}, {lexeme: loc.sg}]}]
+      reverse: Vlak je na stanici
+  translations:
+    en: The train is at the station.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv07.16
+  node: sk.cv07.bus
+  forms:
+    sk-Latn/standard:
+      text: Ulica je dlhá.
+      tokens: [{surface: Ulica, lexemes: [{lexeme: ulica, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dlhá, lexemes: [
+            {lexeme: dlhý, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+      reverse: Ulica je dlhá
+  translations:
+    en: The street is long.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv07.17
+  node: sk.cv07.bus
+  forms:
+    sk-Latn/standard:
+      text: Nemocnica je blízko.
+      tokens: [{surface: Nemocnica, lexemes: [{lexeme: nemocnica, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: blízko, lexeme: blízko}]
+      reverse: Nemocnica je blízko
+  translations:
+    en: |-
+      The hospital is near.
+      The hospital is close.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+stories:
+- id: sk.story.cv07
+  node: sk.cv07.story
+  title:
+    en: Which way to the station?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+  characters:
+  - id: liam
+    speaker: m
+    name:
+      sk-Latn/standard: Liam
+  - id: pani
+    speaker: f
+    name:
+      sk-Latn/standard: Pani
+  steps:
+  - line:
+      speaker: liam
+      forms:
+        sk-Latn/standard:
+          text: Prepáčte, kde je stanica?
+          tokens: [{surface: Prepáčte, lexemes: [{lexeme: prepáčiť, base: true}, {lexeme: imp.2pl}]}, {surface: kde, lexeme: kde}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+            {surface: stanica, lexemes: [{lexeme: stanica, base: true}, {lexeme: nom.sg}]}]
+      translations:
+        en: Excuse me, where is the station?
+  - line:
+      speaker: pani
+      forms:
+        sk-Latn/standard:
+          text: Choďte rovno, potom doľava.
+          tokens: [{surface: Choďte, lexemes: [{lexeme: ísť, base: true}, {lexeme: imp.2pl}]}, {surface: rovno, lexeme: rovno}, {surface: potom, lexeme: potom}, {surface: doľava, lexeme: doľava}]
+      translations:
+        en: Go straight on, then left.
+  - line:
+      speaker: liam
+      forms:
+        sk-Latn/standard:
+          text: Je ďaleko?
+          tokens: [{surface: Je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ďaleko, lexeme: ďaleko}]
+      translations:
+        en: Is it far?
+  - line:
+      speaker: pani
+      forms:
+        sk-Latn/standard:
+          text: Nie, je blízko, za mostom.
+          tokens: [{surface: Nie, lexeme: nie}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: blízko, lexeme: blízko}, {surface: za, lexeme: za}, {surface: mostom,
+              lexemes: [{lexeme: most, base: true}, {lexeme: ins.sg}]}]
+      translations:
+        en: No, it's close, past the bridge.
+  - choose:
+      prompt:
+        en: Is the station far?
+      options:
+      - en: No, it's close
+      - en: Yes, very far
+      - en: It's in another town
+      answer: 0
+  - line:
+      speaker: liam
+      forms:
+        sk-Latn/standard:
+          text: Ďakujem!
+          tokens: [{surface: Ďakujem, lexemes: [{lexeme: ďakovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      translations:
+        en: Thank you!
+  - choose:
+      prompt:
+        en: Where is the station?
+      options:
+      - en: Past the bridge
+      - en: On the square
+      - en: Next to the church
+      answer: 0
