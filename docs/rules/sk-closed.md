@@ -57,8 +57,10 @@ hovoriť, vidieť, ísť, učiť sa, dať si, napísať, poď; doma, domov, več
 
 ## Not taught yet, and what the lexicon does not give
 
-- **Forms the lexicon lacks**: kto's and čo's other cases (koho, čom), môj's animate accusative (môjho), jeden's
-  feminine accusative (jednu), the animate accusative of štyri (štyroch), ku (ku mne): the sentences avoid them.
+- **Forms the lexicon lacked** (listed since, 2026-12-01, REVIEW): kto's and čo's other cases (koho, komu, kom,
+  kým; čoho, čomu, čom, čím), môj's animate accusative and its genitive and dative (môjho, môjmu), jeden's
+  feminine and masculine accusatives (jednu, jedného), ku (k's spelled variant: ku mne). cf07 and cf11 end with a
+  sentence for each.
 - **Not taught**: svoj (the reflexive possessive; the sentences avoid the subject's own thing), niekto, žiadny, sám,
   the numbers above twenty but the tens, the ordinals as closed words, the verbal aspect as a system (each partner is
   a lexeme of its own), the vocative remnants.

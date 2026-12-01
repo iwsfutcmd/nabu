@@ -148,6 +148,7 @@ notation:
     A: "[א]"
     WY: "[וי]"
     GF: "[חע]"
+    HE: "[ה]"
     # A consonant that closes a syllable at a word's end (not a vowel letter).
     CLOSE: "[בגדזחטכלמנסעפצקרשתךםןףץ]"
     # A shin or sin dot alone: a final שׁ or שׂ closes a syllable too ({CLOSE}{SDOT}: אִישׁ, אִישִׁי).
@@ -248,8 +249,11 @@ stems:
 - {id: wayy, feats: {Tense: Past}, form: qal, class: i-yod, vowels: {pfx: i}, template: "ـ\u05B412{impf}3"}  # וָאִירָא (JM § 75d)
 # Qal: the imperative (JM § 48, P2 p. 620)
 - {id: impv, feats: {Mood: Imp}, form: qal, template: "1\u05B02{impf}3"}  # שְׁמַע, קְרָא
+- {id: impv, feats: {Mood: Imp}, form: qal, radical: 1, in: "{A}", template: "1\u05B12\u05B93"}  # אֱמֹר, אֱכֹל: hatef segol under alef, the imperative's o where the imperfect has a (JM § 73; REVIEW, closed-first track)
 - {id: impv, feats: {Mood: Imp}, form: qal, class: iii-alef, template: "1\u05B02\u05B83"}  # קְרָא (JM § 78)
 - {id: impv, feats: {Mood: Imp}, form: qal, class: iii-he, template: "1\u05B02\u05B5ה"}  # רְאֵה, הְיֵה, שְׁתֵה (JM § 79)
+- {id: impv, feats: {Mood: Imp}, form: qal, class: iii-he, radical: 1, in: "{GF}", template: "1\u05B22\u05B5ה"}  # עֲלֵה, עֲשֵׂה, עֲנֵה: hatef patah under ח, ע (JM § 79; REVIEW, closed-first track)
+- {id: impv, feats: {Mood: Imp}, form: qal, class: iii-he, radical: 1, in: "{HE}", template: "1\u05B12\u05B5ה"}  # הֱיֵה: hatef segol under he (JM § 79; REVIEW, closed-first track)
 - {id: impv, feats: {Mood: Imp}, form: qal, class: hollow, template: "1{long impf}3"}  # קוּם, שׁוּב (JM § 80)
 - {id: impv, feats: {Mood: Imp}, form: qal, class: i-nun, template: "2{impf}3"}  # תֵּן, שַׁל (JM § 72)
 - {id: impv, feats: {Mood: Imp}, form: qal, class: i-nun, vowels: {impf: o}, template: "1\u05B02\u05B93"}  # נְפֹל: an o-verb keeps its nun (JM § 72)
@@ -400,6 +404,8 @@ phonology:
 # monosyllable, הָ (הָהָר: JM § 35, p. 102). Stress is read off the shape: REVIEW.
 - {id: 'rule:hbo-article', branch: he, find: "ה\u05B7+", after: ["#", "#{L}*+"], before: ["ח{QAM}", "ה{QAM}{L}{ANYV}{L}"], to: "ה\u05B6+"}
 - {id: 'rule:hbo-article', branch: stressed, find: "ה\u05B7+", after: ["#", "#{L}*+"], before: "ה{QAM}", to: "ה\u05B8+"}
+# The directional -â: its qamets on the word's last consonant (הָעִירָה, JM § 93c; REVIEW, closed-first track)
+- {id: 'rule:hbo-directional', when: {with: ['lexeme:dir']}, find: "{CLOSE}\u05B0+ה", at: end, to: "{CLOSE}\u05B8+ה"}
 # בְּ כְּ לְ before the article: the article's ה goes and they take its vowel (JM § 35e)
 - {id: 'rule:hbo-preposition', branch: article, find: "{BKL}\u05B0+ה{ANYV}+", to: "{BKL}{ANYV}+"}
 # The quiescent alef of אֱלֹהִים and אֱמֹר after a prefix (JM § 24, 73f): לֵאלֹהִים, וֵאלֹהֵי, לֵאמֹר
@@ -409,6 +415,7 @@ phonology:
 - {id: 'rule:hbo-qere', when: {class: qere-adonay}, find: "{L}\u05B0+י\u05B0", to: "{L}\u05B7+י"}
 - {id: 'rule:hbo-qere', when: {class: qere-adonay}, find: "מ\u05B4+י\u05B0", to: "מ\u05B5+י"}
 # וְ (JM § 104c-d, p. 319): וּ before ב מ פ and a shewa; before יְ, וִי; before a hataf, its vowel.
+- {id: 'rule:hbo-conjunction', branch: he, find: "ו\u05B0+ה\u05B1", to: "ו\u05B6+ה\u05B0"}  # וֶהְיֵה: before הֱ, וֶ, and the hataf closes the syllable (JM § 104d; REVIEW)
 - {id: 'rule:hbo-conjunction', branch: yod, find: "ו\u05B0+י\u05B0", to: "ו\u05B4+י"}
 - {id: 'rule:hbo-conjunction', branch: he, find: "ו\u05B0+", before: "ה{SHV}", to: "ו\u05B6+"}
 - {id: 'rule:hbo-conjunction', branch: shureq, find: "ו\u05B0+", before: ["{LAB}*", "{L}{SHV}"], to: "ו\u05BC+"}

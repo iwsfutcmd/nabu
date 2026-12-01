@@ -410,3 +410,77 @@ sentences:
   provenance:
     author: llm:claude@sk-closed-first-v1
     status: draft
+- id: s.cf07.26
+  node: sk.cf07.before-behind
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Koho vidíš?
+      tokens: [{surface: Koho, lexeme: kto, feats: {Case: Acc}}, {surface: vidíš, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      reverse: Koho vidíš
+  translations:
+    en: |-
+      Who do you see?
+      Whom do you see?
+      Who can you see?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf07.27
+  node: sk.cf07.before-behind
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    sk-Latn/standard:
+      text: Vidíš môjho brata?
+      tokens: [{surface: Vidíš, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: môjho, lexemes: [{lexeme: môj, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: acc.sg}]},
+        {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}]
+      reverse: Vidíš môjho brata
+  translations:
+    en: |-
+      Do you see my brother?
+      Can you see my brother?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf07.28
+  node: sk.cf07.before-behind
+  forms:
+    sk-Latn/standard:
+      text: On ide ku mi.
+      tokens: [{surface: 'On', lexeme: 'on', feats: {Case: Nom, Number: Sing, Gender: Masc, Animacy: Anim}}, {surface: ide, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ku,
+          lexeme: k}, {surface: mi, lexeme: ja, feats: {Case: Dat, Number: Sing}}]
+      reverse: On ide ku mi
+  translations:
+    en: |-
+      He is coming to me.
+      He's coming to me.
+      He is coming to my place.
+      He's coming to my place.
+      He is coming to see me.
+      He's coming to see me.
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cf07.29
+  node: sk.cf07.before-behind
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    sk-Latn/standard:
+      text: O čom hovoríte?
+      tokens: [{surface: O, lexeme: o}, {surface: čom, lexeme: čo, feats: {Case: Loc}}, {surface: hovoríte, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 2pl}]}]
+      reverse: O čom hovoríte
+  translations:
+    en: |-
+      What are you talking about?
+      What are you all talking about?
+  provenance:
+    author: llm:claude@sk-closed-first-v1
+    status: draft

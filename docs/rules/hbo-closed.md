@@ -77,15 +77,16 @@ otherwise have changed, with its clip.
 
 ## What the rules do not give yet (found writing the track; the sentences avoid them)
 
-- הָלַךְ's imperfect but for the 1cs (the rules give יַהֲלֵךְ, נַהֲלֵךְ for יֵלֵךְ, נֵלֵךְ), its 3fs wayyiqtol
-  (וַתַּהֲלֵךְ for וַתֵּלֶךְ) and its infinitive (לַהֲלֹךְ for לָלֶכֶת).
-- The I-alef imperative (אְמַר, אְכַל for אֱמֹר, אֱכֹל), the III-he imperative after a guttural (עְלֵה for עֲלֵה),
-  לָקַח's assimilation (וַיִּלְקַח for וַיִּקַּח).
-- Stems before a suffix the lexicon does not pin (בִּתּוֹ, אֲחֹתוֹ, מַלְכּוֹ, עַבְדִּי, אֲדֹנוֹ); and where a pinned stem
-  is chosen by the suffix after it, a suffix whose own shape depends on the stem before it takes the wrong one
-  (אֹתִי, אִמָּהּ, בֵּיתִי, עִמָּנוּ, מִמֶּנִּי, לָהֶם: the engine chooses the suffix before the stem).
-- The ה of direction after a noun ending in a consonant with no vowel (הָעִירָה), the cohortative and jussive of a
-  regular verb (only stored forms), the 3fp imperfect.
+- Stems before a suffix the lexicon does not pin (בִּתּוֹ, אֲחֹתוֹ, מַלְכּוֹ, עַבְדִּי, אֲדֹנוֹ).
+- The cohortative and jussive of a regular verb (only stored forms), the 3fp imperfect.
+
+Given since the track was written (2026-12-01, all REVIEW): הָלַךְ's imperfect, wayyiqtol and infinitive (listed
+forms: יֵלֵךְ, וַתֵּלֶךְ, לֶכֶת; JM § 75g); לָקַח's assimilation (listed: יִקַּח, וַיִּקַּח, אֶקַּח, קַחַת; JM § 72);
+the I-alef imperative (אֱמֹר, אֱכֹל: a stem template, JM § 73) and the III-he imperative after ח, ע or ה (עֲלֵה,
+הֱיֵה: JM § 79), with וֶהְיֵה's conjunction (`rule:hbo-conjunction|he`); the ה of direction after a consonant
+(הָעִירָה: `rule:hbo-directional`, JM § 93c); and the stems before a suffix whose own shape depends on the stem
+(אֹתִי, אִמָּהּ, בֵּיתִי, עִמָּנוּ, מִמֶּנִּי, לָהֶם: pinned stems keyed to the suffix's plain shape, as the lexicon keys
+them).
 
 ## Not taught yet
 

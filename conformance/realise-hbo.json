@@ -8745,6 +8745,162 @@
         }
       },
       "note": "Constructed (no token of the course has it): לִיבֵמֶת, the yod's shewa gone (JM § 103b)."
+    },
+    {
+      "id": "realise/hbo/impv/i-alef/amar",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:amar",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:impv"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אֱמֹר",
+          "status": "given",
+          "steps": []
+        }
+      },
+      "note": "the I-alef imperative: אֱמֹר (JM § 73); REVIEW (closed-first track)."
+    },
+    {
+      "id": "realise/hbo/impv/i-alef/akhal",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:akhal",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:impv"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אֱכֹל",
+          "status": "given",
+          "steps": []
+        }
+      },
+      "note": "the I-alef imperative: אֱכֹל (JM § 73); REVIEW (closed-first track)."
+    },
+    {
+      "id": "realise/hbo/impv/iii-he-guttural/alah",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:alah",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:impv"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "עֲלֵה",
+          "status": "given",
+          "steps": []
+        }
+      },
+      "note": "a III-he imperative after ע: עֲלֵה (JM § 79); REVIEW (closed-first track)."
+    },
+    {
+      "id": "realise/hbo/impv/iii-he-he/hayah",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:hayah",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:impv"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "הֱיֵה",
+          "status": "given",
+          "steps": []
+        }
+      },
+      "note": "a III-he imperative after ה: הֱיֵה (JM § 79); REVIEW (closed-first track)."
+    },
+    {
+      "id": "realise/hbo/directional/consonant/ir",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:ha"
+          },
+          {
+            "lexeme": "lexeme:ir",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:dir"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "הָ+עִירָ+ה",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-article",
+              "branch": "alef"
+            },
+            {
+              "rule": "rule:hbo-directional"
+            }
+          ]
+        }
+      },
+      "note": "the directional -â after a consonant: הָעִירָה (JM § 93c); REVIEW (closed-first track)."
     }
   ]
 }

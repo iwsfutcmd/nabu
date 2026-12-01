@@ -1136,6 +1136,9 @@ lexemes:
   - {feats: {Case: Nom, Gender: Masc, Number: Sing}, form: jeden, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Case: Nom, Gender: Fem, Number: Sing}, form: jedna, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Case: 'Nom,Acc', Gender: Neut, Number: Sing}, form: jedno, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+  - {feats: {Case: Acc, Gender: Fem, Number: Sing}, form: jednu, status: listed, statement: {author: 'llm:claude@sk-closed-first-v1', status: draft}}  # REVIEW (closed-first track)
+  - {feats: {Animacy: Anim, Case: Acc, Gender: Masc, Number: Sing}, form: jedného, status: listed, statement: {author: 'llm:claude@sk-closed-first-v1', status: draft}}  # REVIEW (closed-first track)
+  - {feats: {Animacy: Inan, Case: Acc, Gender: Masc, Number: Sing}, form: jeden, status: listed, statement: {author: 'llm:claude@sk-closed-first-v1', status: draft}}  # REVIEW (closed-first track)
 - id: lexeme:jedálny
   pos: ADJ
   classes: [no-degree]
@@ -1196,7 +1199,7 @@ lexemes:
   gloss: {en: 'to, towards (a person)'}
   notes: {en: 'With the dative: k babke, to Grandma''s. Ku before k and g: ku Kováčovi.'}
   form: k
-  spelled: {sk-Latn/standard: [k]}
+  spelled: {sk-Latn/standard: [k, ku]}
 - id: lexeme:kam
   pos: ADV
   feats: {PronType: Int}
@@ -1353,6 +1356,11 @@ lexemes:
   form: kto
   citation: {Case: Nom}
   spelled: {sk-Latn/standard: [kto]}
+  forms:
+  - {feats: {Case: 'Acc,Gen'}, form: koho, status: listed, statement: {author: 'llm:claude@sk-closed-first-v1', status: draft}}  # REVIEW (closed-first track)
+  - {feats: {Case: Dat}, form: komu, status: listed, statement: {author: 'llm:claude@sk-closed-first-v1', status: draft}}  # REVIEW (closed-first track)
+  - {feats: {Case: Loc}, form: kom, status: listed, statement: {author: 'llm:claude@sk-closed-first-v1', status: draft}}  # REVIEW (closed-first track)
+  - {feats: {Case: Ins}, form: kým, status: listed, statement: {author: 'llm:claude@sk-closed-first-v1', status: draft}}  # REVIEW (closed-first track)
 - id: lexeme:ktorý
   pos: DET
   feats: {PronType: Int}
@@ -1732,6 +1740,9 @@ lexemes:
   - {feats: {Case: Loc, Gender: 'Masc,Neut', Number: Sing}, form: mojom, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Animacy: Anim, Case: Nom, Gender: Masc, Number: Plur}, form: moji, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Animacy: Inan, Case: Acc, Gender: Masc, Number: Sing}, form: môj, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+  - {feats: {Animacy: Anim, Case: Acc, Gender: Masc, Number: Sing}, form: môjho, status: listed, statement: {author: 'llm:claude@sk-closed-first-v1', status: draft}}  # REVIEW (closed-first track)
+  - {feats: {Case: Gen, Gender: 'Masc,Neut', Number: Sing}, form: môjho, status: listed, statement: {author: 'llm:claude@sk-closed-first-v1', status: draft}}  # REVIEW (closed-first track)
+  - {feats: {Case: Dat, Gender: 'Masc,Neut', Number: Sing}, form: môjmu, status: listed, statement: {author: 'llm:claude@sk-closed-first-v1', status: draft}}  # REVIEW (closed-first track)
 - id: lexeme:na
   pos: ADP
   gloss: {en: on; to; at; for}
@@ -3709,6 +3720,10 @@ lexemes:
   spelled: {sk-Latn/standard: [čo]}
   forms:
   - {feats: {Case: Acc}, form: čo, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+  - {feats: {Case: Gen}, form: čoho, status: listed, statement: {author: 'llm:claude@sk-closed-first-v1', status: draft}}  # REVIEW (closed-first track)
+  - {feats: {Case: Dat}, form: čomu, status: listed, statement: {author: 'llm:claude@sk-closed-first-v1', status: draft}}  # REVIEW (closed-first track)
+  - {feats: {Case: Loc}, form: čom, status: listed, statement: {author: 'llm:claude@sk-closed-first-v1', status: draft}}  # REVIEW (closed-first track)
+  - {feats: {Case: Ins}, form: čím, status: listed, statement: {author: 'llm:claude@sk-closed-first-v1', status: draft}}  # REVIEW (closed-first track)
 - id: lexeme:čí
   pos: DET
   feats: {PronType: Int}

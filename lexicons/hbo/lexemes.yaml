@@ -394,6 +394,8 @@ lexemes:
   - {feats: {Number: Sing}, form: בַיְתָ, before: {startsIn: "ה"}, status: pinned}
   - {feats: {Number: Sing}, form: בֵיתֶ, before: {startsIn: "ך\u05B8"}, status: pinned}
   - {feats: {Number: Sing}, form: בֵית, before: {startsIn: "ـ"}, status: pinned}  # REVIEW (closed-first track): בֵּיתוֹ
+  - {feats: {Number: Sing}, form: בֵיתִ, before: {startsIn: "י"}, status: pinned}  # REVIEW (closed-first track): the stem before the suffix's plain shape, as the lexicon keys them: בֵּיתִי
+  - {feats: {Number: Sing}, form: בֵיתֵ, before: {startsIn: "נ"}, status: pinned}  # REVIEW (closed-first track): the stem before the suffix's plain shape, as the lexicon keys them: בֵּיתֵנוּ
 - id: lexeme:be
   pos: ADP
   'on': {at: before}
@@ -641,6 +643,7 @@ lexemes:
   - {feats: {Number: Sing}, form: אִמֵּ, before: {startsIn: "ך"}, status: pinned}
   - {feats: {Number: Sing}, form: אִמֶּ, before: {startsIn: "ך\u05B8"}, status: pinned}
   - {feats: {Number: Sing}, form: אִמּ, before: {startsIn: "ـ"}, status: pinned}
+  - {feats: {Number: Sing}, form: אִמָּ, before: {startsIn: "ה\u05BC"}, status: pinned}  # REVIEW (closed-first track): the stem before the suffix's plain shape, as the lexicon keys them: אִמָּהּ
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [אִמֶּ, אִמּ, אִמִּ, אִמֵּ]}}
 - id: lexeme:emeq
@@ -688,6 +691,10 @@ lexemes:
   forms:
   - {form: אֶתְ, before: {startsIn: "כ\u05B6"}, status: pinned}
   - {form: אֹת, before: {startsIn: "ـ"}, status: pinned}  # REVIEW (closed-first track): אֹתִי, אֹתוֹ, אֹתָם (JM § 103k)
+  - {form: אֹתִ, before: {startsIn: "י"}, status: pinned}  # REVIEW (closed-first track): the stem before the suffix's plain shape, as the lexicon keys them: אֹתִי
+  - {form: אֹתָ, before: {startsIn: "ם"}, status: pinned}  # REVIEW (closed-first track): the stem before the suffix's plain shape, as the lexicon keys them: אֹתָם
+  - {form: אֹתָ, before: {startsIn: "ה\u05BC"}, status: pinned}  # REVIEW (closed-first track): the stem before the suffix's plain shape, as the lexicon keys them: אֹתָהּ
+  - {form: אֹתָ, before: {startsIn: "נ"}, status: pinned}  # REVIEW (closed-first track): the stem before the suffix's plain shape, as the lexicon keys them: אֹתָנוּ
 - id: lexeme:et.time
   pos: NOUN
   gloss: {en: 'time; season, moment'}
@@ -858,7 +865,6 @@ lexemes:
   form: {radicals: [ה, ל, כ], form: qal, vowels: {perf: a, impf: ee}, source: course}
   spelled: {hbo-Hebr/tiberian: [הָלַךְ]}
   forms:
-  - {feats: {VerbForm: Inf}, spelled: {hbo-Hebr/tiberian: [לֶכְתְּ]}, status: pinned}
   - {feats: {Aspect: Imp, Gender: Fem, Mood: Ind, Number: Sing, Person: '2', VerbForm: Fin}, form: תֵלְכִי, status: listed, statement: {author: 'llm:claude@hbo-rules-1', status: draft}}
   - {feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Sing, Person: '2', VerbForm: Fin}, form: תֵלֵך, status: listed, statement: {author: 'llm:claude@hbo-rules-1', status: draft}}
   - {feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '1', VerbForm: Fin}, form: אֵלֵך, status: listed, statement: {author: 'llm:claude@hbo-rules-1', status: draft}}
@@ -870,6 +876,15 @@ lexemes:
   - {feats: {Gender: Masc, Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, form: לְכָה, status: listed, statement: {author: 'llm:claude@hbo-rules-1', status: draft}, free: true}
   - {feats: {Aspect: Perf, Gender: Masc, Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}, form: וַיֵּלְכוּ, status: listed, statement: {author: 'llm:claude@hbo-rules-1', status: draft}}
   - {feats: {Aspect: Perf, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַיֵּלֶך, status: listed, statement: {author: 'llm:claude@hbo-rules-1', status: draft}}
+  - {feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', VerbForm: Fin}, form: יֵלֵך, status: listed, statement: {author: 'llm:claude@hbo-closed-first-v1', status: draft}}  # REVIEW (closed-first track): JM § 75g, inflected as a I-waw verb
+  - {feats: {Aspect: Imp, Gender: Fem, Mood: Ind, Number: Sing, Person: '3', VerbForm: Fin}, form: תֵלֵך, status: listed, statement: {author: 'llm:claude@hbo-closed-first-v1', status: draft}}  # REVIEW (closed-first track): JM § 75g, inflected as a I-waw verb
+  - {feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Plur, Person: '3', VerbForm: Fin}, form: יֵלְכוּ, status: listed, statement: {author: 'llm:claude@hbo-closed-first-v1', status: draft}}  # REVIEW (closed-first track): JM § 75g, inflected as a I-waw verb
+  - {feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Plur, Person: '2', VerbForm: Fin}, form: תֵלְכוּ, status: listed, statement: {author: 'llm:claude@hbo-closed-first-v1', status: draft}}  # REVIEW (closed-first track): JM § 75g, inflected as a I-waw verb
+  - {feats: {Aspect: Imp, Mood: Ind, Number: Plur, Person: '1', VerbForm: Fin}, form: נֵלֵך, status: listed, statement: {author: 'llm:claude@hbo-closed-first-v1', status: draft}}  # REVIEW (closed-first track): JM § 75g, inflected as a I-waw verb
+  - {feats: {Aspect: Perf, Gender: Fem, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַתֵּלֶך, status: listed, statement: {author: 'llm:claude@hbo-closed-first-v1', status: draft}}  # REVIEW (closed-first track): JM § 75g, inflected as a I-waw verb
+  - {feats: {Aspect: Perf, Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}, form: וָאֵלֵך, status: listed, statement: {author: 'llm:claude@hbo-closed-first-v1', status: draft}}  # REVIEW (closed-first track): JM § 75g, inflected as a I-waw verb
+  - {feats: {Aspect: Perf, Mood: Ind, Number: Plur, Person: '1', Tense: Past, VerbForm: Fin}, form: וַנֵּלֶך, status: listed, statement: {author: 'llm:claude@hbo-closed-first-v1', status: draft}}  # REVIEW (closed-first track): JM § 75g, inflected as a I-waw verb
+  - {feats: {VerbForm: Inf}, form: לֶכֶת, status: listed, statement: {author: 'llm:claude@hbo-closed-first-v1', status: draft}}  # REVIEW (closed-first track): JM § 75g, inflected as a I-waw verb
   - {feats: {VerbForm: Inf}, form: לֶכְתְּ, before: {startsIn: "ך\u05B8"}, status: listed, statement: {author: 'llm:claude@hbo-rules-1', status: draft}}
 - id: lexeme:halom
   pos: ADV
@@ -1193,6 +1208,7 @@ lexemes:
   - {form: עִמָּ, before: {startsIn: "כ\u05B6"}, status: pinned}
   - {form: עִמְּ, before: {startsIn: "ך\u05B8"}, status: pinned}
   - {form: עִמָּ, before: {startsIn: "ם"}, status: pinned}
+  - {form: עִמָּ, before: {startsIn: "נ"}, status: pinned}  # REVIEW (closed-first track): the stem before the suffix's plain shape, as the lexicon keys them: עִמָּנוּ
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [עִמָּ, עִמְּ, עִמִּ]}}
 - id: lexeme:immad
@@ -1385,6 +1401,11 @@ lexemes:
   form: {radicals: [ל, ק, ח], form: qal, vowels: {perf: a, impf: a}, source: course}
   spelled: {hbo-Hebr/tiberian: [לָקַח]}
   forms:
+  - {feats: {Aspect: Perf, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַיִּקַּח, status: listed, statement: {author: 'llm:claude@hbo-closed-first-v1', status: draft}}  # REVIEW (closed-first track): JM § 72, its lamed assimilated as a I-nun verb's nun
+  - {feats: {Aspect: Perf, Gender: Fem, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַתִּקַּח, status: listed, statement: {author: 'llm:claude@hbo-closed-first-v1', status: draft}}  # REVIEW (closed-first track): JM § 72, its lamed assimilated as a I-nun verb's nun
+  - {feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', VerbForm: Fin}, form: יִקַּח, status: listed, statement: {author: 'llm:claude@hbo-closed-first-v1', status: draft}}  # REVIEW (closed-first track): JM § 72, its lamed assimilated as a I-nun verb's nun
+  - {feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '1', VerbForm: Fin}, form: אֶקַּח, status: listed, statement: {author: 'llm:claude@hbo-closed-first-v1', status: draft}}  # REVIEW (closed-first track): JM § 72, its lamed assimilated as a I-nun verb's nun
+  - {feats: {VerbForm: Inf}, form: קַחַת, status: listed, statement: {author: 'llm:claude@hbo-closed-first-v1', status: draft}}  # REVIEW (closed-first track): JM § 72, its lamed assimilated as a I-nun verb's nun
   - {feats: {Gender: Fem, Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, spelled: {hbo-Hebr/tiberian: [קְחִי]}, status: pinned}
   - {feats: {Gender: Masc, Mood: Imp, Number: Plur, Person: '2', VerbForm: Fin}, spelled: {hbo-Hebr/tiberian: [קְחוּ]}, status: pinned}
   - {feats: {Gender: Masc, Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, spelled: {hbo-Hebr/tiberian: [קַח]}, status: pinned}
@@ -1418,6 +1439,7 @@ lexemes:
   - {form: לָ, before: {startsIn: "ך\u05B8"}, status: pinned, free: true}
   - {form: לָ, before: {startsIn: "ה\u05BC"}, status: pinned}
   - {form: ל, before: {startsIn: "ـ"}, status: pinned}
+  - {form: לָהֶ, before: {startsIn: "ם"}, status: pinned}  # REVIEW (closed-first track): the stem before the suffix's plain shape, as the lexicon keys them: לָהֶם (JM § 103)
   allomorphs:
   - {form: "ל\u05B8", free: true}  # REVIEW: qamets before a stressed syllable (לָשׁוּב, לָלֶדֶת: JM § 103b), which the text does not mark
   - {form: "ל\u05B0+ה\u05B7", free: true}  # REVIEW: with the article, which the token does not list (JM § 35e; docs/rules/hbo.md)
@@ -1614,6 +1636,7 @@ lexemes:
   spelled: {hbo-Hebr/tiberian: [מִן]}
   forms:
   - {form: מִמֶּ, before: {startsIn: "ـ"}, status: pinned}
+  - {form: מִמֶּנִּ, before: {startsIn: "י"}, status: pinned}  # REVIEW (closed-first track): the stem before the suffix's plain shape, as the lexicon keys them: מִמֶּנִּי (JM § 103)
   allomorphs:
   - {form: "מ\u05B5", before: {startsIn: "{GR}*"}, spelled: {hbo-Hebr/tiberian: [מֵ]}}  # JM § 103c-d: before a guttural or ר
   - {form: "מ\u05B4", before: {startsIn: "{NG}*"}, spelled: {hbo-Hebr/tiberian: [מִ]}}  # joined, the next letter doubled (rule:hbo-min)
