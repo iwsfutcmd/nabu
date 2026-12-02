@@ -196,6 +196,17 @@ differ, and ADR 0159's comparison (`lexemeSwaps`) can name each with its form.
   its class-conditioned rewrite and the stored stems (singl-, oʻgʻl-; chg's köŋl-, oǧl-). A stable vowel (kelin,
   kelini) is the default and needs no mark; a final cluster that never breaks (fasl, ism, rasm) has no fleeting vowel.
   A class is for what predicts several things at once (es -ar, -er, -ir), never a single segment's behaviour.
+  A consonant can be fleeting too (the owner, 2026-12-02): uz u(n), bu(n), shu(n), oʻsha(n), whose n surfaces only
+  before an obstruent (unga, unda, undan, ungacha) and drops at a word's end and before n or l (u, uning, uni, ular).
+  It replaces the principal parts un-, bun-, and gives shu and oʻsha their oblique (shunga, oʻshanga) the lexicon
+  lacked. A stable n is the default (non, nonni, nonlar). men and sen keep their own condition (mening, meni: one n
+  before the genitive and the accusative). chg likewise, checked against Schluessel (2018), who calls it an
+  epenthetic n (S 10.13, p. 85-86, and his note on ul's declension: "aniŋ, aŋa, anda, andin"): ul's oblique a(n)- and
+  bu's mu(n)- (mundin, munčä), with n + Ğ giving ŋ (aŋa; muŋa predicted, unattested). The nominative ul (also u) and
+  bu stay their own: the oblique stem is a principal part. män and sän are listed where their vowel changes: maŋa,
+  saŋa, meni, meniŋ, seni, seniŋ (S 10.13); the engine's männi, mäniŋ, aǧa are wrong. uz's ŋ, written ng as is n + g
+  across a boundary (mening, unga: the profile notes the spelling cannot tell them apart), takes a sign of its own in
+  the lexical forms, so that a rule reading n or g never reads half of it.
 - **Still to go through:** sk, grc, bar, fa. The expectation, to be checked: most of grc's and sk's
   conditions are declension class (move 2), and the rest are an agreeing word's ending chosen by its own gender
   lexeme, which would fuse into gender.case.number combos.
