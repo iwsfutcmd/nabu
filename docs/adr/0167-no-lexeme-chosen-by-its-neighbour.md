@@ -187,7 +187,9 @@ differ, and ADR 0159's comparison (`lexemeSwaps`) can name each with its form.
   series by what they merge onto (the possessive type onto -di and -sa, the predicative onto the present and a
   predicate), an ordinary `on`, not a neighbour's choice. Left for a ruling: the pronouns' oblique stems (uz un-, bun-,
   and perhaps shu, oʻsha; chg ma-, sa-, a-/an-, mun-, perhaps šu): one n-oblique class or principal parts; the stems
-  singli- and suy-.
+  singli- and suy-. chg's narrative past (bar-ip-tur-män: the -p converb, the auxiliary tur-, the person) is one lexeme, as its meaning is
+  its own (the owner, 2026-12-02: option 1), its form written with archiphonemes (-Ip+Dur) so that one form and the
+  converb's harmony and D's devoicing replace its 16 allomorphs.
 - **Still to go through:** sk, grc, bar, fa. The expectation, to be checked: most of grc's and sk's
   conditions are declension class (move 2), and the rest are an agreeing word's ending chosen by its own gender
   lexeme, which would fuse into gender.case.number combos.
