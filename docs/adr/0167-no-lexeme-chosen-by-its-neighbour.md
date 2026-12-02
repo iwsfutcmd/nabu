@@ -66,7 +66,8 @@ A stem a neighbour selects is allowed only as a principal part (§4).
 
 Where a piece's form changes from cell to cell, ask in order:
 
-1. **Is it sound or position? Phonology.** arb closed-syllable shortening and the ta-marbuta; hbo vowel reduction,
+1. **Is it sound or position? Phonology.** Turkic archiphonemes (uz -Di devoiced after a voiceless consonant, chg's
+   harmony); arb closed-syllable shortening and the ta-marbuta; hbo vowel reduction,
    spirantization, wə/û, the ê that falls off after -ôṯ at the end of a word, a pronoun's two shapes; es *hablábamos*'s
    accent.
 2. **Is it the base's own class or a feature it stores? An allomorph by class.** es -ar/-er/-ir and the strong
@@ -172,7 +173,14 @@ differ, and ADR 0159's comparison (`lexemeSwaps`) can name each with its form.
   until the feminines that take a broken one are listed. Duals are productive (`dual` -en, the t back after a
   feminine). Open: whether the n of -en and -in stays before a possessive (the engine keeps it), and the weak verbs'
   split.
-- **Still to go through:** sk, grc, bar, fa, uz, chg. The expectation, to be checked: most of grc's and sk's
+- **uz and chg** (2026-12-02, in progress): Turkic archiphonemes realised by sound are phonology (move 1), conditions
+  on the next piece's sound included: uz -yapti is the third person's -Di devoiced after a voiceless consonant (built
+  today as an allomorph reading -yap); chg's past is u before a word-final K (kälduq, S 6.3.2) and rounds after a
+  rounded stem before a word-final m (tuttum, as the possessive's künüm; tuttiŋ, künimiz), built today as the past's
+  allomorphs. Harmony is phonology throughout. Left for a ruling: the pronouns' oblique stems (uz un-, bun-; chg ma-,
+  sa-, a-/an-, mun-), the stems singli- and suy-, and whether a person set chosen by tense through `on.has` counts as a
+  neighbour's choice.
+- **Still to go through:** sk, grc, bar, fa. The expectation, to be checked: most of grc's and sk's
   conditions are declension class (move 2), and the rest are an agreeing word's ending chosen by its own gender
   lexeme, which would fuse into gender.case.number combos.
 
