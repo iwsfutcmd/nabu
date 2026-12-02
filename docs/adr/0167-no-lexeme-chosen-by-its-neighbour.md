@@ -141,8 +141,15 @@ differ, and ADR 0159's comparison (`lexemeSwaps`) can name each with its form.
   2026-12-02: `neg` goes (a zero that switched its neighbours to the subjunctive's endings). A negative command is
   *no* and the present subjunctive, and so are the usted and ustedes commands (¡no hables!, ¡hable!): their tokens
   list `subj` and the person. `imp` is left for the affirmative tú command, one combo `imp.2sg` -a/-e (habla, come);
-  the short ones (ten, pon, haz) are listed forms. Open: a participle that doesn't agree (*he hablado*), and whether
-  -ir verbs' e→i, o→u (*pidió*, *durmamos*) is phonology within the class.
+  the short ones (ten, pon, haz) are listed forms. The participle is an adjective's shape: `part` is -ado/-ido in
+  every cell, as the lemma *bueno* carries its -o; `masc` is ∅ and `fem` turns a final -o into -a, as the lexicon
+  already does for adjectives. *he hablado* is the verb and `part` with nothing merged, claiming no gender (no `invar`,
+  no override, no combo); irregular participles are a principal part (`escribir|stem:escrito`). -ir verbs' e→i and
+  o→u (*pidió*, *durmamos*, against *pedimos*, *dormimos*) are phonology within the class: an unstressed e or o in an
+  -ir stem-changer rises unless the next syllable's vowel is a full i (a glide doesn't count: -ió, -ie-, -iendo). It
+  predicts every cell of pedir, sentir and dormir. The class is a default (an -ir verb with e or o in its last stem
+  syllable changes), with annotations for what stress does (siento, duermo against pido) and for the exceptions
+  (sumergir; discernir diphthongs but never rises).
 - **arb** (2026-12-02): verbs as built, with mood fused into the five verbs' suffix (`du.ind` -āni, `mpl.sub` -ū,
   `fpl` -na). The template stays with the verb, its base the imperfect stem, the perfect's vowel annotated only
   where it isn't the default. Nouns: the dual and the sound masculine plural fuse with case and state (four lexemes
