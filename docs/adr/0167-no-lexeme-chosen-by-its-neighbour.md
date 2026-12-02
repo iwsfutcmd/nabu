@@ -189,7 +189,13 @@ differ, and ADR 0159's comparison (`lexemeSwaps`) can name each with its form.
   and perhaps shu, oʻsha; chg ma-, sa-, a-/an-, mun-, perhaps šu): one n-oblique class or principal parts; the stems
   singli- and suy-. chg's narrative past (bar-ip-tur-män: the -p converb, the auxiliary tur-, the person) is one lexeme, as its meaning is
   its own (the owner, 2026-12-02: option 1), its form written with archiphonemes (-Ip+Dur) so that one form and the
-  converb's harmony and D's devoicing replace its 16 allomorphs.
+  converb's harmony and D's devoicing replace its 16 allomorphs. A stem vowel that drops before a vowel (uz shahar, shahrim;
+  singil, singlim; oʻgʻil, oʻgʻli; chg köŋül, köŋli; oǧul, oǧli) is a fleeting vowel marked in the stem's own form,
+  not a class (the owner, 2026-12-02): one sound rule drops it where the consonant after it can begin the next
+  syllable (shahrim, but shaharda, shahar), the same device as the suffixes' I. It replaces uz's `vowel-drop` class,
+  its class-conditioned rewrite and the stored stems (singl-, oʻgʻl-; chg's köŋl-, oǧl-). A stable vowel (kelin,
+  kelini) is the default and needs no mark; a final cluster that never breaks (fasl, ism, rasm) has no fleeting vowel.
+  A class is for what predicts several things at once (es -ar, -er, -ir), never a single segment's behaviour.
 - **Still to go through:** sk, grc, bar, fa. The expectation, to be checked: most of grc's and sk's
   conditions are declension class (move 2), and the rest are an agreeing word's ending chosen by its own gender
   lexeme, which would fuse into gender.case.number combos.
