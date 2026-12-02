@@ -158,6 +158,11 @@
       "type": "array",
       "items": { "$ref": "#/$defs/Stem" }
     },
+    "vowelDefaults": {
+      "description": "A base's vowel where its lexeme writes none (ADR 0167: a default, the lexeme's own vowel an annotation where it differs): for its Form, the vowel of `slot` given by the vowel of `from` (apc: a Form I verb's past from its present, u or i giving a, a giving i). Read by @nabu/core (`realise`); never shipped.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/VowelDefault" }
+    },
     "realisation": {
       "description": "Its realisation rules (ADR 0145; docs/rules-design.md, section 2), in order: the first whose `when` holds of a lexeme and a cell realises it. Each has a rule id, a stem and affix blocks whose exponents are the rule's branches (ADR 0146: a rule's parts).",
       "type": "array",
@@ -244,6 +249,19 @@
         "notes": { "type": "object", "minProperties": 1, "additionalProperties": { "type": "string", "minLength": 1 } }
       },
       "dependentRequired": { "radical": ["in"], "in": ["radical"] }
+    },
+    "VowelDefault": {
+      "title": "VowelDefault",
+      "description": "One default vowel: for a base of `form` (any Form where none is named) that writes no `slot`, the vowel `map` gives for its `from` vowel; none where the map names none.",
+      "type": "object",
+      "required": ["slot", "from", "map"],
+      "additionalProperties": false,
+      "properties": {
+        "form": { "type": "string", "minLength": 1 },
+        "slot": { "type": "string", "pattern": "^[a-z]+$" },
+        "from": { "type": "string", "pattern": "^[a-z]+$" },
+        "map": { "type": "object", "minProperties": 1, "additionalProperties": { "type": "string", "minLength": 1 } }
+      }
     },
     "Stem": {
       "title": "Stem",

@@ -1045,7 +1045,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   character with its Jyutping; sitelen pona states no `spell` (a logograph is lexical). The engine's keys beyond apc's:
   `stemmed` and a rule's `strip` (a citation form realised by rule), `Exponent.lexeme`, `Condition.own` and `.context`,
   `LexemeForm.free`/`before` and `Allomorph.free` (free forms and free allomorphs: one mechanism each), `accent` rewrites
-  over the notation's `prosody`, `spell.decompose` and `spell.boundaries`, `unmarked` (values taught without a node).
+  over the notation's `prosody`, `spell.decompose` and `spell.boundaries`, `unmarked` (values taught without a node), `vowelDefaults` (a base's vowel where it writes none: apc's past from its
+  present, ADR 0167).
   A new language feature extends these; never a second mechanism for the same thing.
 - The compiler checks every token of a language with `realisation` or a notation (apc: all 5,470): core-cli `realise-token` with
   `spellings: false` (a form that pins spellings only is passed over; only a pinned or listed form with `form` or

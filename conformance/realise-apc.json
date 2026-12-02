@@ -1,0 +1,348 @@
+{
+ "$comment": "Lebanese Arabic under ADR 0167 (docs/rules/apc.md): the past vowel by default from the present (vowelDefaults), the 1sg's alef a spelling after b-, the feminine's t and the plurals -at and -in by rule and class. Every form is REVIEW.",
+ "vectors": [
+  {
+   "id": "realise/apc/shereb/perf-3ms",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:shereb",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:perf-3ms"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "شِرِب"
+    }
+   },
+   "note": "shereb: its past vowel i is the default for a present in a (vowelDefaults)."
+  },
+  {
+   "id": "realise/apc/katab/perf-3ms",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:katab",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:perf-3ms"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "كَتَب"
+    }
+   },
+   "note": "katab: past a, the default for a present in u."
+  },
+  {
+   "id": "realise/apc/2ata3/perf-3ms",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:2ata3",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:perf-3ms"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "قَطَع"
+    }
+   },
+   "note": "2ata3 writes its own past a (a present in a defaults to i)."
+  },
+  {
+   "id": "realise/apc/shereb/perf-1sg",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:shereb",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:perf-1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "شْرِبْ+ت"
+    }
+   },
+   "note": "The short stem with a defaulted past vowel."
+  },
+  {
+   "id": "realise/apc/shereb/sub-1sg",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:sub"
+     },
+     {
+      "lexeme": "lexeme:impf-1sg"
+     },
+     {
+      "lexeme": "lexeme:shereb",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "اِ+شْرَب"
+    }
+   },
+   "note": "The 1sg's alef at the start of the word."
+  },
+  {
+   "id": "realise/apc/shereb/ind-1sg",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ind"
+     },
+     {
+      "lexeme": "lexeme:impf-1sg"
+     },
+     {
+      "lexeme": "lexeme:shereb",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "بِ+شْرَب"
+    }
+   },
+   "note": "After b- the 1sg's alef is not written (rule:apc-prefix-vowel|b); its vowel stays on b-."
+  },
+  {
+   "id": "realise/apc/akal/ind-1sg",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ind"
+     },
+     {
+      "lexeme": "lexeme:impf-1sg"
+     },
+     {
+      "lexeme": "lexeme:akal",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "بٜ+اكُل"
+    }
+   },
+   "note": "The same before a stem in long e (bekol)."
+  },
+  {
+   "id": "realise/apc/wesel/ind-1sg",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ind"
+     },
+     {
+      "lexeme": "lexeme:impf-1sg"
+     },
+     {
+      "lexeme": "lexeme:wesel",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "بُ+وصَل"
+    }
+   },
+   "note": "The same before a w-initial stem in long u (busal)."
+  },
+  {
+   "id": "realise/apc/ra7/ind-1sg",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ind"
+     },
+     {
+      "lexeme": "lexeme:impf-1sg"
+     },
+     {
+      "lexeme": "lexeme:ra7",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "بْ+رُوح"
+    }
+   },
+   "note": "No vowel before a consonant with one (bru7)."
+  },
+  {
+   "id": "realise/apc/siyyara/pl",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:siyyara",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pl.sound"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "سِيَّارَ+ات"
+    }
+   },
+   "note": "-at after a noun of class plural-at; the ta marbuta gives way (rule:apc-feminine-t|plural)."
+  },
+  {
+   "id": "realise/apc/siyyara/pl-poss-1sg",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:siyyara",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pl.sound"
+     },
+     {
+      "lexeme": "lexeme:poss-1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "سِيَّارَ+اتِ+ي"
+    }
+   },
+   "note": "The same with a possessive after it."
+  },
+  {
+   "id": "realise/apc/m3allem/pl",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:m3allem",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pl.sound"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "مْعَلّْمِ+ين"
+    }
+   },
+   "note": "-in after a noun of class plural-in, the e dropping before it (rule:apc-syncope|vowel)."
+  },
+  {
+   "id": "realise/apc/3ayle/sg-poss-1sg",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:3ayle",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:sg"
+     },
+     {
+      "lexeme": "lexeme:poss-1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "عَيِلْتِ+ي"
+    }
+   },
+   "note": "The ta marbuta as t inside a word, by rule, with no stored stem (rule:apc-feminine-t)."
+  },
+  {
+   "id": "realise/apc/sa3a/dual",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:sa3a",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:dual"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "سَاعْتٜ+ين"
+    }
+   },
+   "note": "The same before the dual."
+  }
+ ]
+}

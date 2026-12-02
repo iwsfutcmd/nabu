@@ -509,10 +509,24 @@ const formHolds = (lang: CompiledLanguage, c: { readonly ends?: string; readonly
 /** The base's root class: the first that holds (never stored). */
 const rootClassOf = (lang: CompiledLanguage, radicals: readonly string[]): string | undefined => lang.rootClasses.find((rc) => rc.test(radicals))?.id;
 
+/** A base's vowels: those its lexeme writes, then the language's defaults for those it does not
+ * (`vowelDefaults`, ADR 0167: apc's past from its present). */
+export const vowelsOf = (lang: CompiledLanguage, base: RadicalForm): Readonly<Record<string, string>> => {
+  const own = base.vowels ?? {};
+  let vowels: Record<string, string> | undefined;
+  for (const d of lang.declared.vowelDefaults ?? []) {
+    if ((d.form !== undefined && d.form !== base.form) || own[d.slot] !== undefined || vowels?.[d.slot] !== undefined) continue;
+    const from = own[d.from];
+    const given = from === undefined ? undefined : d.map[from];
+    if (given !== undefined) (vowels ??= { ...own })[d.slot] = given;
+  }
+  return vowels ?? own;
+};
+
 /** A template filled in: digits are radicals, {slot} a short vowel, {long slot} a long one. */
 const fillTemplate = (lang: CompiledLanguage, template: string, base: RadicalForm): string | undefined => {
   let failed = false;
-  const vowels = base.vowels ?? {};
+  const vowels = vowelsOf(lang, base);
   const filled = template.replace(/\{(long )?([a-z]+)\}|([1-9])/gu, (_m, long: string | undefined, slot: string | undefined, digit: string | undefined) => {
     if (digit !== undefined) {
       const radical = base.radicals[Number(digit) - 1];
@@ -530,7 +544,7 @@ const fillTemplate = (lang: CompiledLanguage, template: string, base: RadicalFor
 /** The stem of a base for a stem choice: the first of its ids the base has a template for. */
 const stemOf = (lang: CompiledLanguage, choice: StemChoice, base: RadicalForm, cell: UdFeatures = {}): Result<{ readonly text: string; readonly branch?: string }, RealiseError> => {
   const root = rootClassOf(lang, base.radicals);
-  const vowels = base.vowels ?? {};
+  const vowels = vowelsOf(lang, base);
   if (typeof choice === "object" && !Array.isArray(choice)) {
     const pattern = lang.lexemes.get((choice as { readonly pattern: string }).pattern);
     const form = pattern?.form;

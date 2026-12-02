@@ -43,6 +43,7 @@ requires:
 closed:
   pos: [ADP, AUX, CCONJ, DET, NUM, PART, PRON, SCONJ]
   also: ['lexeme:2addesh', 'lexeme:3asher', 'lexeme:abadan', 'lexeme:aktar', 'lexeme:awwal', 'lexeme:ba3d.still', 'lexeme:ba3dein', 'lexeme:badd', 'lexeme:barra', 'lexeme:dall', 'lexeme:dayman', 'lexeme:eh', 'lexeme:emta', 'lexeme:fi', 'lexeme:fi.can', 'lexeme:fo2', 'lexeme:hala2', 'lexeme:hek', 'lexeme:hon', 'lexeme:honik', 'lexeme:jouwwa', 'lexeme:kamen', 'lexeme:kan', 'lexeme:khames', 'lexeme:kif', 'lexeme:ktir', 'lexeme:la2', 'lexeme:la7al', 'lexeme:lesh', 'lexeme:lezem', 'lexeme:ma-3ad', 'lexeme:mumken', 'lexeme:rabe3', 'lexeme:sar', 'lexeme:sawa', 'lexeme:sebe3', 'lexeme:sedes', 'lexeme:shway', 'lexeme:ta7t', 'lexeme:telet', 'lexeme:temen', 'lexeme:tene', 'lexeme:tese3', 'lexeme:wen']
+  except: ['lexeme:pl.sound']  # ADR 0167: the regular plural, written by no sentence yet
 features:
   Aspect: [Imp, Part, Perf]
   Case: [Acc, Dat]
@@ -97,6 +98,8 @@ labels:
 - {feats: {Aspect: Imp, Mood: Sub, Number: Plur, Person: '3'}, gloss: {en: 'y-…-o: they (after ra7, baddon…)'}, notes: {en: 'ra7 ysefro: they''ll travel. Arabic script: ي before the verb and وا after it (يسافروا).'}, was: 'form:subj-3pl'}
 classes:
 - {id: nisba, pos: ADJ, gloss: {en: '-i adjectives: -iyye, -iyyin (lebnene, lebneniyye)'}, notes: {en: 'REVIEW: Kline p. 10-11 (the nisba).'}}
+- {id: plural-at, pos: NOUN, gloss: {en: 'nouns whose plural is -at/-et (siyyarat, marrat)'}, notes: {en: 'REVIEW (ADR 0167): Kline p. 18-19, a feminine noun in ة takes -at, its vowel the singular''s last one (bseineh: bseinet; siyyara: siyyarat). Marked only where a plural is attested, until the feminines that take a broken plural are listed.'}}
+- {id: plural-in, pos: NOUN, gloss: {en: 'nouns of people whose plural is -in (m3allmin, mhandsin)'}, notes: {en: 'REVIEW (ADR 0167): Kline p. 18, mo3allem: mo3allemeen.'}}
 - {id: invariable, pos: ADJ, gloss: {en: 'an adjective that does not agree (akbar, awwal)'}, notes: {en: 'REVIEW: a comparative does not change for a feminine noun (Kline p. 14); the course writes awwal and tene so too.'}}
 rules:
 - {id: 'rule:shu-excl', gloss: {en: 'shu + adjective: how …!'}, notes: {en: 'shu 7elo!: how nice!; shu 7elwe hal hdiyye!: what a lovely present! The adjective agrees with what it describes.'}, was: 'construction:shu-excl'}
@@ -144,6 +147,8 @@ notation:
 # `realise` does (core-cli realise, conformance/realise.json). Every branch is REVIEW until the owner signs it off.
 # Sources: Kline (2022), by page; the course where Kline is silent (said so); the owner's rulings in
 # docs/lexical-forms/apc.md. A verb's radicals, Form and vowels are its lexeme's (stage 1 stores them).
+vowelDefaults:  # ADR 0167: a Form I verb's past vowel where it writes none, from its present (u or i: a; a: i). REVIEW: the lexicon's 42 Form I verbs with both vowels, 29 by default; the rest write theirs (a-a 2ata3 b3at fata7 mana3 dall, lebes, 3emel 3eref, the hollow verbs in e)
+- {form: I, slot: past, from: present, map: {u: a, i: a, a: i}}
 rootClasses:  # the first that holds; never stored (apc.md, 'A verb's form')
 - {id: hamzated, radical: 1, in: "[ء]"}
 - {id: w-initial, radical: 1, in: "[و]"}
@@ -211,6 +216,9 @@ phonology:  # in order, each once over the whole form
 - {id: 'rule:apc-article', branch: sun, find: "ل+{SUN}*", after: "ا\u06DF", to: "ل\u06DF+{SUN}\u0651"}  # the article's lam goes into a sun letter: said doubled, the lam written and not said (Kline p. 8-9)
 - {id: 'rule:apc-article', branch: wasl, find: "+ا\u0650", after: "ا\u06DFل", to: "+ا\u06DF"}  # a word's first alef with its vowel is not said after the article (الامتحان: the course)
 - {id: 'rule:apc-sukun', find: "{K}ّ+", before: "{K}*", to: "{K}ّْ+"}  # the notation: a doubled letter before a suffix's consonant takes the sign of no vowel
+- {id: 'rule:apc-prefix-vowel', branch: b, find: "ب+ا+", to: "ب+"}  # REVIEW (ADR 0167): after b- the 1sg's alef, the seat of its vowel, is not written; the vowel stays (beshrab, bekol: Kline p. 100), the cluster branch puts it on b-
+- {id: 'rule:apc-prefix-vowel', branch: b, find: "ب+ا\u065c+", to: "ب\u065c+"}  # the same before a stem in long e: its vowel stays on b- (bekol)
+- {id: 'rule:apc-prefix-vowel', branch: b, find: "ب+ا\u064f+", to: "ب\u064f+"}  # and before a w-initial stem in long u: busal
 - {id: 'rule:apc-bn', find: "ب+{NUN}*+", to: "م+{NUN}+"}  # b- + n- is said and written mn- (Kline p. 100-101)
 - {id: 'rule:apc-madda', find: "ا\u065c+ا", to: "آ\u065c+"}  # the 1sg's alef before a stem in long e: آكل (the course)
 - {id: 'rule:apc-wasl', branch: prefix, when: {feats: {Aspect: Imp}}, find: "+ا\u06df", after: "{P}", to: "+"}  # REVIEW: a stem that begins with an alef written and not said (stanna's command, ا\u06dfسْتَنَّى) loses it after a person prefix, whose vowel the cluster then gives (yestanna, estanna: Kline p. 91, the course's stanna)
@@ -232,6 +240,7 @@ phonology:  # in order, each once over the whole form
 - {id: 'rule:apc-geminate', branch: dative, find: "ل\u0652+ل\u064E", to: "+ل\u064E\u0651"}
 - {id: 'rule:apc-feminine', branch: e, find: "ي{FEMI}\u065c+ة", to: "ي{FEMI}\u0650+ة"}  # REVIEW: after a long i, r and S take -e (kbire, zghire, rkhise: the course; Kline's rule of thumb, p. 16, has a)
 - {id: 'rule:apc-feminine', branch: a, find: "{FEMA}\u065c+ة", to: "{FEMA}َ+ة"}  # -a after the letters FEMA (Kline p. 16; REVIEW)
+- {id: 'rule:apc-feminine-t', branch: plural, find: "ة*+ا", to: "+ا"}  # REVIEW (ADR 0167): ta marbuta gives way to the plural's -at, whose vowel is then the singular's last (siyyarat, bseinet: Kline p. 18-19)
 - {id: 'rule:apc-feminine-t', branch: vowel, find: "{L}[\u064E\u065C]+?ة{V}", to: "{L}\u0652+?ت{V}"}  # ة is t before an ending that begins with a vowel, the vowel before it gone (siyyarte, jarti: Kline p. 50, 152)
 - {id: 'rule:apc-feminine-t', branch: doubled, find: "{L}\u064E\u0651+?ة{V}", to: "{L}\u0651\u0652+?ت{V}"}  # and after a doubled letter, the doubling kept (marra, marrten; 3amme, 3ammte: Kline p. 19-20, 152; REVIEW)
 - {id: 'rule:apc-feminine-t', branch: consonant, find: "ة\u0652+", to: "ت\u0652+"}  # and -et- before one that begins with a consonant (jaretna, 3ayletkon: Kline p. 44-45)

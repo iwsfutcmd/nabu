@@ -1025,6 +1025,7 @@ export interface NabuSchemaIndex {
   readonly Notation: Notation;
   readonly Prosody: Prosody;
   readonly RootClass: RootClass;
+  readonly VowelDefault: VowelDefault;
   readonly Stem: Stem;
   readonly StemChoice: StemChoice;
   readonly Branch: Branch1;
@@ -3924,6 +3925,10 @@ export interface LanguageDeclaration {
    */
   readonly stems?: readonly Stem[];
   /**
+   * A base's vowel where its lexeme writes none (ADR 0167: a default, the lexeme's own vowel an annotation where it differs): for its Form, the vowel of `slot` given by the vowel of `from` (apc: a Form I verb's past from its present, u or i giving a, a giving i). Read by @nabu/core (`realise`); never shipped.
+   */
+  readonly vowelDefaults?: readonly VowelDefault[];
+  /**
    * Its realisation rules (ADR 0145; docs/rules-design.md, section 2), in order: the first whose `when` holds of a lexeme and a cell realises it. Each has a rule id, a stem and affix blocks whose exponents are the rule's branches (ADR 0146: a rule's parts).
    */
   readonly realisation?: readonly RealisationRule[];
@@ -4144,6 +4149,20 @@ export interface Stem {
   readonly template: string;
   readonly branch?: Branch;
   readonly notes?: {
+    readonly [k: string]: string;
+  };
+}
+/**
+ * One default vowel: for a base of `form` (any Form where none is named) that writes no `slot`, the vowel `map` gives for its `from` vowel; none where the map names none.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "VowelDefault".
+ */
+export interface VowelDefault {
+  readonly form?: string;
+  readonly slot: string;
+  readonly from: string;
+  readonly map: {
     readonly [k: string]: string;
   };
 }

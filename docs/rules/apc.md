@@ -9,7 +9,8 @@ realisation rules they replace had them (p. 95-104, 122-142, 157-166).
 
 1. The he-past is a zero lexeme (`perf-3ms`) that brings the perfect and he, beside -et, -o, -t.
 2. The subjunctive is a zero (`sub`) beside the indicative's b- (`ind`); the person prefix requires a mood.
-3. The I-prefix is one lexeme with two allomorphs: (a)- in the subjunctive, nothing after b- (`impf-1sg`).
+3. The I-prefix is one lexeme (`impf-1sg`): (a)-, its alef the seat of a word's first vowel. After b- the alef is not
+   written (a sound rule, `rule:apc-prefix-vowel|b`; ADR 0167, 2026-12-02): before, its allomorph was chosen by `ind`.
 4. Adjectives, participles and nouns that choose gender share one set of agreement endings: `fs` -e, `pl` -in, `ms` ∅.
 
 And, from arb (the owner, 2026-11-26/27): a null lexeme stands where the language has a gap; the past's endings and the
@@ -28,7 +29,12 @@ present's prefixes bring their aspect themselves; the command is the null beside
 - **Agreement**: `fs` -e (its ي doubled on a nisba: -iyye; nothing on an invariable adjective), `pl` -in (-iyyin; nothing
   on an invariable), `ms` ∅. They merge onto an adjective or a noun, or onto a verb only as its participle (`on.or`:
   a host with conditions of its own).
-- **A noun's number**: `sg` ∅, `pl.noun` ∅ (its plural is its own form, wlad, or a stored one).
+- **A noun's number**: `sg` ∅, `pl.noun` ∅ (its plural is its own form, wlad, or a stored one: a broken plural is a
+  principal part), and `pl.sound` for a regular plural by the noun's class (ADR 0167, 2026-12-02; Kline p. 18-19):
+  `plural-at` -at, its vowel the singular's last one (siyyarat, marrat; the ة gives way, `rule:apc-feminine-t|plural`),
+  `plural-in` -in (m3allmin, mhandsin). Only nouns whose plural is attested have a class; the other feminines in ة wait
+  for a list of which take a broken plural. A feminine's ة is t inside a word by rule (3ayelti, sa3ten); no noun stores
+  that stem any more (sene keeps its sint, a vowel the rule does not give).
 - **What each merges onto** says the order (ADR 0158 §2, amended 2026-12-01: read off the finished word, whatever
   order the lexemes are added in): b- needs a person, so it stands outside the prefix; -i
   and -o need the second or third person; the pronoun suffixes (`obj-*`, `poss-*`, `la-*`) and w- merge onto a
@@ -40,6 +46,14 @@ present's prefixes bring their aspect themselves; the command is the null beside
 
 language.yaml keeps its stems (the command's take `feats: {Mood: Imp}`, so the endings shared with the present choose
 them only in the command) and its rewrites, which run over the merged word. It has no `realisation` rules.
+
+## Defaults (ADR 0167, 2026-12-02)
+
+A Form I verb writes its past vowel only where the default misses (language.yaml `vowelDefaults`): from a present in u
+or i the past is a, from one in a it is i. 29 of the 42 Form I verbs with both vowels take the default; the 13 that write
+theirs are 2ata3, b3at, fata7, mana3, dall (a-a), lebes (i-u), 3emel, 3eref (i-i) and the hollow verbs in e (kan, shef,
+fi2, nem, khayef). Lebanese gutturals do not predict a-a (le3eb, sme3, tele3, rebe7, de7ek are i-a). The bundle was
+byte-identical before and after the vowels were taken off.
 
 ## The tokens
 

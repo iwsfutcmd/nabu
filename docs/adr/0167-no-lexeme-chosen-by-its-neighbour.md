@@ -160,7 +160,19 @@ differ, and ADR 0159's comparison (`lexemeSwaps`) can name each with its form.
   `pl.cons` -ê, `du.abs` -ayim, `du.cons` -ê, `sg.cons` ∅ or -aṯ); the pronoun is its own lexeme after the
   construct, singular or plural; `pl.cons+1cs` -ay, `+2fs` -ayiḵ and `+3ms` -āyw are combos; the ê after -ôṯ falls
   off at the end of a word (phonology). This needs Tiberian reduction rules the engine doesn't have.
-- **Still to go through:** sk, grc, apc, bar, fa, uz, chg. The expectation, to be checked: most of grc's and sk's
+- **apc** (2026-12-02; built the same day, docs/rules/apc.md): the first person's alef is the seat of a word's
+  first vowel, unwritten after b- by a sound rule (`rule:apc-prefix-vowel|b`), so `impf-1sg` has one allomorph. The
+  perfect's stems follow the ending's first sound (a consonant: the short stem), the verb's class giving their shape;
+  the course's split in the weak verbs (mshit beside mashayna, Kline's) is still chosen by `selects`, for the owner to
+  rule on. The base is the imperfect stem with its vowel; the past vowel is a default from the present (u or i: a; a:
+  i; the language's `vowelDefaults`, a new key), written by 13 of the 42 Form I verbs; the bundle was byte-identical
+  without the 29 others. A feminine's ة is t inside a word by rule, so no noun stores that stem. Plurals: a broken one
+  is a principal part (`pl.noun` ∅ over a stored form); a regular one is `pl.sound` by the noun's class (`plural-at`
+  -at, its vowel the singular's last; `plural-in` -in: Kline p. 18-19), given only to nouns whose plural is attested
+  until the feminines that take a broken one are listed. Duals are productive (`dual` -en, the t back after a
+  feminine). Open: whether the n of -en and -in stays before a possessive (the engine keeps it), and the weak verbs'
+  split.
+- **Still to go through:** sk, grc, bar, fa, uz, chg. The expectation, to be checked: most of grc's and sk's
   conditions are declension class (move 2), and the rest are an agreeing word's ending chosen by its own gender
   lexeme, which would fuse into gender.case.number combos.
 

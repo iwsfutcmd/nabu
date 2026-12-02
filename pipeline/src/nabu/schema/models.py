@@ -1692,6 +1692,24 @@ class RootClass(BaseModel):
     notes: Annotated[dict[str, NotesAdditionalProperty] | None, Field(min_length=1)] = None
 
 
+type MapAdditionalProperty = Annotated[str, Field(min_length=1)]
+
+
+class VowelDefault(BaseModel):
+    """
+    One default vowel: for a base of `form` (any Form where none is named) that writes no `slot`, the vowel `map` gives for its `from` vowel; none where the map names none.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    form: Annotated[str | None, Field(min_length=1)] = None
+    slot: Annotated[str, Field(pattern="^[a-z]+$")]
+    from_: Annotated[str, Field(alias="from", pattern="^[a-z]+$")]
+    map: Annotated[dict[str, MapAdditionalProperty], Field(min_length=1)]
+
+
 type StemChoice1 = Annotated[
     list[Slug],
     Field(
@@ -1756,9 +1774,6 @@ class Exponent(BaseModel):
     ] = None
     stem: StemChoice | None = None
     notes: Annotated[dict[str, NotesAdditionalProperty] | None, Field(min_length=1)] = None
-
-
-type MapAdditionalProperty = Annotated[str, Field(min_length=1)]
 
 
 type Context1 = Annotated[
@@ -7666,6 +7681,12 @@ class LanguageDeclaration(BaseModel):
         list[Stem] | None,
         Field(
             description="Its stem templates (docs/rules-design.md, section 2): a base's stem for a stem id, by its Form and root class. Where several fit, the one with the most conditions wins; a stem with no class fits every class its Form has no stem of its own for."
+        ),
+    ] = None
+    vowelDefaults: Annotated[
+        list[VowelDefault] | None,
+        Field(
+            description="A base's vowel where its lexeme writes none (ADR 0167: a default, the lexeme's own vowel an annotation where it differs): for its Form, the vowel of `slot` given by the vowel of `from` (apc: a Form I verb's past from its present, u or i giving a, a giving i). Read by @nabu/core (`realise`); never shipped."
         ),
     ] = None
     realisation: Annotated[
