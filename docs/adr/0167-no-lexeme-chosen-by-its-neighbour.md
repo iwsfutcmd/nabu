@@ -1,0 +1,166 @@
+# 0167. No lexeme's form is chosen by its neighbour
+
+- Status: Proposed
+- Date: 2026-12-02
+- Builds on [0158](0158-morphology-is-merging-lexemes.md) (morphology is merging lexemes; the citation form is a
+  named merge) and [0159](0159-learning-merged-lexemes.md) (lexemes only, each by contrast; a zero credited only
+  beside an audible competitor). Amends, once accepted: docs/rules/es.md, arb.md and hbo.md (what each language's
+  affixes are), and the lexicons they describe. Nothing is built yet.
+- The owner, 2026-12-01, on es *tengo*: "why is tengo tener + PRES + 1sg? seems like it could easily also be
+  tener + PRES.1sg … wouldn't a learner effectively have to learn PRES.1sg, IMPF.1sg, etc. individually anyway?"
+  Then: "1sg and 3sg should stay as always-0. we don't want to override person/number, we want to underspecify
+  it", and the rule "should apply to every language. this is a generalized ask". On principal parts: "'shared by
+  two or more cells, or listed' is good because it demonstrates the practical reality of how learners can
+  generalize". 2026-12-02, on arb: "anything constructable should be constructable"; on hbo: "yes phonology! we love
+  phonology".
+- Worked through on three explainer pages (artifacts, not in the repo): *Cutting Spanish verbs*, *Cutting Arabic
+  words*, *Cutting Hebrew words*. Each cuts real paradigms from the engine several ways and counts, per cut, the
+  units, their written pieces, and the lexemes whose piece changes with the rest of the word.
+
+## Context
+
+ADR 0158 makes a word the lexemes merged into it, and ADR 0159 makes those lexemes what a learner learns. Neither
+says where one lexeme ends and the next begins. The lexicons were converted (2026-11-28 to 12-01) by moving each
+old realisation rule into affixes' allomorphs, so each kept its old rule's conditions. Where a rule read the whole
+cell, the allomorph now reads its neighbours. es's `1sg` has 17 allomorphs: -o after `pres`, -aba after `impf`, -é
+after `pret`, and so on. Its tense lexemes are all zeros. A learner who types *hablo* for *hablaba* is told the
+tense is wrong, a zero. But the sound that changed sits inside `1sg`, which both words share.
+
+The same dependence hides in different places, depending on how each lexicon was built (counts on main,
+2026-12-01):
+
+| Lexicon | Allomorph by a neighbour's values or lexemes | `selects` | Stem templates by values | Stored stems picked by the next lexeme | Allomorphs by the host's ending |
+|---|---|---|---|---|---|
+| grc | 256 | 0 | 0 | 0 | 0 |
+| sk | 169 | 0 | 0 | 0 | 115 |
+| es | 120 | 0 | 0 | 0 | 0 |
+| arb | 51 | 21 | 190 | 0 | 35 |
+| hbo | 3 | 25 | 75 | 157 | 26 |
+| apc | 1 | 18 | 2 | 0 | 6 |
+| fa | 3 | 0 | 0 | 0 | 23 |
+| uz | 0 | 0 | 0 | 0 | 18 |
+| chg | 0 | 0 | 0 | 0 | 49 |
+| bar | 10 | 0 | 0 | 0 | 2 |
+
+yue, lzh and tok have none. apc and hbo look clean in the first column only because their dependence moved
+elsewhere: into `selects`, stem templates and stored stems. hbo's nouns store a stem for each suffix that follows
+(יָמֶי before ךָ), and `pl`, `cons` and `du` are empty, so the engine writes דְּבָרִימִי for "my words". The last
+column is mostly sound (vowel harmony, soft stems) and is allowed below. Each language's should still be read.
+
+## Decision (proposed)
+
+### 1. The rule
+
+No lexeme's written form may depend on another lexeme in the same word: on its presence, its values or its form.
+A lexeme's form may depend on:
+
+- **its base's own properties**: the base lexeme's class, its stored features, its citation form (es -ar/-er/-ir,
+  hbo -îm/-ôṯ by class, grc a declension read off the lemma);
+- **sound and position**: what stands next to it as sound, the word's edge, stress. This is phonology, a rewrite
+  or an allomorph whose condition names only sounds and boundaries (hbo's pronoun -ēnû after a consonant, -nû after
+  a vowel).
+
+A stem a neighbour selects is allowed only as a principal part (§4).
+
+### 2. Four moves, tried in order
+
+Where a piece's form changes from cell to cell, ask in order:
+
+1. **Is it sound or position? Phonology.** arb closed-syllable shortening and the ta-marbuta; hbo vowel reduction,
+   spirantization, wə/û, the ê that falls off after -ôṯ at the end of a word, a pronoun's two shapes; es *hablábamos*'s
+   accent.
+2. **Is it the base's own class or a feature it stores? An allomorph by class.** es -ar/-er/-ir and the strong
+   preterite's unstressed -e, -o; hbo -îm/-ôṯ, -â/-aṯ.
+3. **Is it unpredictable, per lexeme? An annotation or a principal part** under the lexeme (§4).
+4. **None of these? A combo.** The lexemes whose forms depend on each other fuse into one lexeme for that cell:
+   es `pret.1sg` -é, `pres.1sg` -o, `fut.1sg` -ré; arb `du.nom.free` -āni and the five verbs' mood with their
+   suffix; hbo `impf-3fp`, `pl.cons+1cs` -ay.
+
+Each move absorbs more than it looks like it will. The combos left at the end are small closed sets: 3 in hbo's
+nouns, 1 in its verbs, 12 in arb's verbs, 8 in its nouns.
+
+### 3. Zeros underspecify; they never override
+
+A zero lexeme leaves a value unmarked. It is never a lexeme whose form is "nothing here, something there". es
+`1sg` and `3sg` are ∅ in every cell where they stand, and *hablaba* doesn't say whose it is: the sentence does.
+arb's case after -āt is `obl`, one lexeme for accusative and genitive together, not a genitive standing in for the
+accusative. A fix that would make a lexeme mean "X, except here Y" is a zero or a combo instead.
+
+### 4. Bases, annotations and principal parts
+
+- **The base is the form the most can be built from**, not the citation form. Information flows one way, and the
+  base sits where it starts: from the arb imperfect stem (*ktub*, with its vowel) to the perfect (*katab*), from hbo
+  /malk/ and /ʿayn/ to *meleḵ* and *ʿayin*. The citation form stays what learners look up and what the Headword
+  shows (كَتَبَ – يَكْتُبُ, מֶלֶךְ): a named merge (ADR 0158).
+- **A default where one exists, an annotation where it fails.** The arb perfect vowel is *a* after an imperfect in
+  *u* or *i*, and *i* after one in *a*, or *a* beside a guttural second or third radical: 23 of the lexicon's 24
+  Form I verbs. Only *kabura–yakburu* writes its own. An hbo plural is -îm for a masculine and -ôṯ for a feminine:
+  15 of 18, with gôrāl, ṣāḇāʾ and ʾiššâ annotated.
+- **The stem test.** A stem the rules can't make is a principal part, a memory under its lexeme
+  (`banah|stem:wayy`), if two or more cells share it. A shape only one cell has is a listed form. The arb broken
+  plural (*kutub*), the hbo wayyiqtol short stem (*yíḇen*), the es yo stem (*teng-*) and strong preterite stem
+  (*tuv-*) pass. Vowel changes that stress explains are not stems at all (move 1).
+
+### 5. Telling phonology from morphology: the minimal pair
+
+To settle whether a condition is sound or morphology, find a host with the same sound and the other morphology. If
+it behaves the same, it's phonology:
+
+- hbo's pronoun is -ḵā, -nû, -hem after the plural's -ê. The singular construct ʾăḇî- "father of" ends in a vowel
+  and takes the same shapes (ʾāḇîḵā, ʾāḇînû, ʾăḇîhem), so the choice follows sound, not number.
+- hbo's -ê after -ôṯ can't misfire on the singular ʾāḥôṯ "sister", because a singular construct has no -ê.
+- es *hablaré* against *hablará*: both end the word after a zero person, yet the vowels differ. So -ré can't be
+  phonology, and `fut.1sg` is a combo.
+
+### 6. What learners see
+
+The cuts mostly land on the traditional grammar's groupings: the arb five verbs and the bāb, the hbo construct and
+Lambdin's *malk, the es preterite as a row of endings, its yo stem and the subjunctive built from it. Those
+groupings check whether a learner will recognise a cut. They don't bind it: hbo's plural possessives are the
+construct plus the pronoun with three combos, not the textbooks' ten Type 2 suffixes. The payoff is in feedback.
+When no form is chosen by a neighbour, a wrong answer differs from the right one in exactly the lexemes whose sounds
+differ, and ADR 0159's comparison (`lexemeSwaps`) can name each with its form.
+
+### 7. Checks
+
+- **A lint across every place** a dependence can hide (`form.neighbour`, a warning per language until each is
+  converted): an allomorph conditioned on a neighbour's values or on a lexeme the word writes; a stored form with
+  `before`; a `selects` whose target only one cell uses; a stored form the rules can make. Counts are printed like
+  `form.rule-debt`.
+- **Whole paradigms in conformance.** One model lexeme per class gets every cell pinned, as arb's
+  realise-arb.json already does. The token check verifies only what a course writes. Making whole paradigms found
+  14 wrong hbo verb cells (תִּבְנֶהנָה for תִּבְנֶינָה, קְוָמְתֶם for קַמְתֶּם), nearly every hbo noun cell
+  wrong, and no 2fp or 3fp pronoun suffix.
+
+### 8. Decided so far, language by language
+
+- **es** (2026-12-01): the preterite has no lexeme of its own (`pret.1sg` -é/-í/-e, `pret.2sg` -aste/-iste,
+  `pret.3sg` -ó/-ió/-o, `pret.1pl` -amos/-imos, `pret.3pl` -aron/-ieron); `pres.1sg` -o; `fut.1sg` -ré and
+  `fut.1pl` -remos, `fut` -rá- elsewhere. `1sg` and `3sg` are ∅ everywhere. The theme vowel is the verb's class.
+  The *irse* question is diachronic and stays out of scope.
+- **arb** (2026-12-02): verbs as built, with mood fused into the five verbs' suffix (`du.ind` -āni, `mpl.sub` -ū,
+  `fpl` -na). The template stays with the verb, its base the imperfect stem, the perfect's vowel annotated only
+  where it isn't the default. Nouns: the dual and the sound masculine plural fuse with case and state (four lexemes
+  each). The sound feminine plural is -āt plus its case, nom or `obl`. No "not construct" lexeme. The broken plural
+  is a principal part.
+- **hbo** (2026-12-02): verbs as built, with `impf-3fp` t- of its own; the wayyiqtol short stem is a principal part.
+  Nouns: vowel changes are phonology (one base and a class per noun); number and state fuse (`pl.abs` -îm,
+  `pl.cons` -ê, `du.abs` -ayim, `du.cons` -ê, `sg.cons` ∅ or -aṯ); the pronoun is its own lexeme after the
+  construct, singular or plural; `pl.cons+1cs` -ay, `+2fs` -ayiḵ and `+3ms` -āyw are combos; the ê after -ôṯ falls
+  off at the end of a word (phonology). This needs Tiberian reduction rules the engine doesn't have.
+- **Still to go through:** sk, grc, apc, bar, fa, uz, chg. The expectation, to be checked: most of grc's and sk's
+  conditions are declension class (move 2), and the rest are an agreeing word's ending chosen by its own gender
+  lexeme, which would fuse into gender.case.number combos.
+
+## Consequences
+
+- Each language's conversion is its own change: its lexicon's affixes, its tokens' `lexemes`, its rules note, and
+  vectors in both harnesses. Bundles change wherever a token's merged lexemes do, so card keys and credit move with
+  them. The `upgrade` path and aliases.yaml must carry old memories across (a `1sg` memory becomes the combos'),
+  through the same mechanism the lexical-model switch used.
+- Combos are more lexemes (es 19 units under the rule, against 16 for the fewest-units cut; arb's verbs 12 combos), but none is a form chosen by a
+  neighbour, and each is a thing a textbook names.
+- hbo needs phonology the engine lacks: Tiberian reduction by noun class (Joüon–Muraoka §96) and the verbs' III-he
+  and hollow plural cells.
+- The grader gains a label for a right lexeme in the wrong class (es *comaba*, *vivemos*; ADR 0153's `regularised`
+  was meant for its kin), since class is now where a verb's shape lives.
