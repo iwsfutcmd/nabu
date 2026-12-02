@@ -177,9 +177,17 @@ differ, and ADR 0159's comparison (`lexemeSwaps`) can name each with its form.
   on the next piece's sound included: uz -yapti is the third person's -Di devoiced after a voiceless consonant (built
   today as an allomorph reading -yap); chg's past is u before a word-final K (kälduq, S 6.3.2) and rounds after a
   rounded stem before a word-final m (tuttum, as the possessive's künüm; tuttiŋ, künimiz), built today as the past's
-  allomorphs. Harmony is phonology throughout. Left for a ruling: the pronouns' oblique stems (uz un-, bun-; chg ma-,
-  sa-, a-/an-, mun-), the stems singli- and suy-, and whether a person set chosen by tense through `on.has` counts as a
-  neighbour's choice.
+  allomorphs. Harmony is phonology throughout. uz's dative and terminative are -Ga and -Gacha, k or q after k or q
+  (the terminative one lexeme: historically -GA + -čA, but one case in the slot, its meaning not the sum, taught
+  whole). An initial i that drops after a vowel is an archiphoneme I in seven uz affixes (the possessives -Im, -Ing,
+  -Imiz, -Ingiz; the command -Ing; the converb -Ib; the verbal noun -Ish), one rule in place of seven allomorph pairs.
+  The past's and the conditional's person endings then have the possessives' forms (keldim, uyim: -Im; -Ing; -Ingiz;
+  not 1pl -k against -Imiz, nor 3 ∅ against -(s)I), but stay lexemes of their own (the owner, 2026-12-02: "they're so
+  different, semantically. Essentially their similarity is diachronic"); chg likewise. So the person sets are two
+  series by what they merge onto (the possessive type onto -di and -sa, the predicative onto the present and a
+  predicate), an ordinary `on`, not a neighbour's choice. Left for a ruling: the pronouns' oblique stems (uz un-, bun-,
+  and perhaps shu, oʻsha; chg ma-, sa-, a-/an-, mun-, perhaps šu): one n-oblique class or principal parts; the stems
+  singli- and suy-.
 - **Still to go through:** sk, grc, bar, fa. The expectation, to be checked: most of grc's and sk's
   conditions are declension class (move 2), and the rest are an agreeing word's ending chosen by its own gender
   lexeme, which would fuse into gender.case.number combos.
