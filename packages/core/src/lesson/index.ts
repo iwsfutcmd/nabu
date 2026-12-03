@@ -37,6 +37,7 @@ export {
   decodeParadigms,
   defaultColumns,
   encodeParadigms,
+  nameCell,
   NO_VALUE,
   paradigmCategories,
   paradigmTable,

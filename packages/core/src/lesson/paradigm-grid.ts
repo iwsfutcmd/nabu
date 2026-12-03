@@ -2,7 +2,7 @@
  * Paradigm tables (debug mode, beside the rules explorer): several lexemes of one part of speech side by side, one
  * column each, over every word the rules can make of them. In a language that merges lexemes (ADR 0158) a row is a
  * set of lexemes merged into the base (`paradigmMerges`: every complete word whose lexemes bring values of the
- * category's `dimensions`), named by the language's label for its cell (`labelOf`); elsewhere a cell of the
+ * category's `dimensions`), named by the language's labels that together cover its cell (`nameCell`); elsewhere a cell of the
  * lexeme's paradigm (`cellsOf`). Each place is the base realised with that row's lexemes and spelled in each
  * orthography (`explore`, strict, as the bundle's paradigms are), marked where the course itself writes that word
  * and whether the rules give what it writes (`waysOf`'s verdict). A place opens in the explorer.
@@ -11,9 +11,9 @@
  * realises only the rows it shows. Rows can be narrowed by the values of their cells (`rowFacets`, `rowFilter`,
  * a value or none of a feature). What is shown is laid out here; the page passes the files in. Nothing is recorded.
  */
-import type { TaggedText, UdFeatures } from "@nabu/schema";
+import type { BundleLabel, TaggedText, UdFeatures } from "@nabu/schema";
 import { paradigmMerges } from "../lexicon/index.ts";
-import { labelOf } from "./course.ts";
+import type { CourseView } from "./course.ts";
 import {
   arrange,
   cellKey,
@@ -44,8 +44,10 @@ export interface ParadigmTableRow {
   readonly after: readonly string[];
   /** The cell's values: what the lexemes bring, with the first column's own (a noun's gender) left out. */
   readonly feats: UdFeatures;
-  /** The language's label for the cell, in the support language, where one names it. */
-  readonly label?: TaggedText | undefined;
+  /** The language's labels that name the cell together, in the support language (`nameCell`): one where one label names it. */
+  readonly labels: readonly TaggedText[];
+  /** The cell's values no label names ("Person=1"), as code. */
+  readonly unnamed: readonly string[];
 }
 
 /** One place of the table: a column's base made into the row's word. */
@@ -118,6 +120,82 @@ export const defaultColumns = (explorer: RulesExplorer, pos: string, n = 4): rea
 const rowsBuilt = new WeakMap<RulesExplorer, Map<string, ParadigmTable>>();
 
 /**
+ * The language's labels that name a cell together: labels whose values the cell has (as `labelOf` takes them), each
+ * naming values of `cover` no other names, so that together they name every value of it, as few as can. A label is never
+ * taken for part of what it says (`plural, nominative` never names a participle's subject's number beside "we"): where
+ * no labels name every value, those that name the most do, and the values none names are left over. Among as few, the
+ * evener split (its largest label the smallest: "conditional" + "you (to several)", never "conditional: you (to one)" +
+ * "plural"); then a label for the part of speech first, then the language's order. `cover` is what is named (a row's values without
+ * its base's own: a noun's gender is not its row's).
+ */
+export const nameCell = (
+  course: CourseView,
+  cell: UdFeatures,
+  pos: string | undefined,
+  cover: UdFeatures = cell,
+): { readonly labels: readonly BundleLabel[]; readonly unnamed: readonly string[] } => {
+  const all = course.lexicon.labels ?? [];
+  const wanted = Object.keys(cover).sort();
+  const fits = all
+    .filter((label) => (label.pos === undefined || label.pos === pos) && Object.entries(label.feats).every(([f, v]) => cell[f] === v))
+    .map((label) => ({ label, names: Object.keys(label.feats).filter((f) => f in cover) }))
+    .filter((l) => l.names.length > 0)
+    .sort((a, b) => (a.label.pos === undefined ? 1 : 0) - (b.label.pos === undefined ? 1 : 0));
+  let best: { labels: BundleLabel[]; unnamed: string[]; largest: number } | undefined;
+  const largestOf = (labels: readonly BundleLabel[]): number => Math.max(0, ...labels.map((l) => Object.keys(l.feats).filter((f) => f in cover).length));
+  const better = (labels: number, unnamed: number, largest?: number): boolean =>
+    best === undefined ||
+    unnamed < best.unnamed.length ||
+    (unnamed === best.unnamed.length && (labels < best.labels.length || (largest !== undefined && labels === best.labels.length && largest < best.largest)));
+  // Feature by feature in order: the first not named yet is named by a label disjoint from those taken, or left over.
+  const visit = (at: number, named: ReadonlySet<string>, labels: BundleLabel[], unnamed: string[]): void => {
+    let i = at;
+    while (i < wanted.length && named.has(wanted[i] ?? "")) i++;
+    const feature = wanted[i];
+    if (feature === undefined) {
+      const largest = largestOf(labels);
+      if (better(labels.length, unnamed.length, largest)) best = { labels: [...labels], unnamed: [...unnamed], largest };
+      return;
+    }
+    // Pruned only by what is already worse (a tie may still split more evenly).
+    if (best !== undefined && (unnamed.length > best.unnamed.length || (unnamed.length === best.unnamed.length && labels.length > best.labels.length))) return;
+    for (const { label, names } of fits) {
+      if (!names.includes(feature) || names.some((f) => named.has(f))) continue;
+      labels.push(label);
+      visit(i + 1, new Set([...named, ...names]), labels, unnamed);
+      labels.pop();
+    }
+    unnamed.push(feature);
+    visit(i + 1, named, labels, unnamed);
+    unnamed.pop();
+  };
+  visit(0, new Set(), [], []);
+  const found = best ?? { labels: [], unnamed: wanted };
+  // In the language's order, as its labels are written.
+  const order = new Map(all.map((l, i) => [l, i]));
+  return {
+    labels: [...found.labels].sort((a, b) => (order.get(a) ?? 0) - (order.get(b) ?? 0)),
+    unnamed: found.unnamed.map((f) => `${f}=${cover[f] ?? ""}`),
+  };
+};
+
+/** A row's names, in its category's order of dimensions (the order its lexemes are written in: participle, person, case). */
+const named = (
+  course: CourseView,
+  cell: UdFeatures,
+  cover: UdFeatures,
+  pos: string,
+  dimensions: readonly string[],
+  support: string,
+): { readonly labels: readonly TaggedText[]; readonly unnamed: readonly string[] } => {
+  const { labels, unnamed } = nameCell(course, cell, pos, cover);
+  const first = (label: BundleLabel): number =>
+    Math.min(...Object.keys(label.feats).filter((f) => f in cover).map((f) => (dimensions.includes(f) ? dimensions.indexOf(f) : dimensions.length)));
+  const ordered = labels.map((label, i) => ({ label, i })).sort((a, b) => first(a.label) - first(b.label) || a.i - b.i);
+  return { labels: ordered.map(({ label }) => label.gloss[support]).filter((g): g is TaggedText => g !== undefined), unnamed };
+};
+
+/**
  * A table's rows for its columns: in a language that merges lexemes, every word the rules make of any column
  * (`paradigmMerges` over the category's dimensions), one row per set of lexemes; elsewhere every cell of any column's
  * paradigm (`cellsOf`). Sorted by their cells' values, feature by feature in the category's order, each feature's
@@ -147,12 +225,12 @@ export const paradigmTable = (explorer: RulesExplorer, pos: string, lexemes: rea
         const key = [...merge.before, ...merge.after].sort().join("+");
         if (rows.has(key)) continue;
         const feats = Object.fromEntries(Object.entries(merge.cell).filter(([f, v]) => own[f] !== v)) as UdFeatures;
-        rows.set(key, { key, before: merge.before, after: merge.after, feats, label: labelOf(explorer.course, merge.cell, pos)?.gloss[support] });
+        rows.set(key, { key, before: merge.before, after: merge.after, feats, ...named(explorer.course, merge.cell, feats, pos, dimensions, support) });
       }
     } else {
       for (const feats of cellsOf(explorer, column)) {
         const key = cellKey(feats);
-        if (!rows.has(key)) rows.set(key, { key, before: [], after: [], feats, label: labelOf(explorer.course, feats, pos)?.gloss[support] });
+        if (!rows.has(key)) rows.set(key, { key, before: [], after: [], feats, ...named(explorer.course, feats, feats, pos, dimensions, support) });
       }
     }
   }

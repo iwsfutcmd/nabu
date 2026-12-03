@@ -8,7 +8,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./messages/*": "./messages/*",
-    "./generated/*": "./src/generated/*"
+    "./generated/*": "./src/generated/*",
+    "./vite": "./vite.ts"
   },
   "scripts": {
     "generate:cldr": "node scripts/generate-cldr.ts",
@@ -29,6 +30,7 @@
     "cldr-misc-full": "49.0.0",
     "fast-check": "^4.10.2",
     "typescript": "~6.0.3",
+    "vite": "^8.3.5",
     "vitest": "^5.1.0"
   }
 }

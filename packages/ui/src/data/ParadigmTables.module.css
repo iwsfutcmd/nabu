@@ -52,12 +52,9 @@
   border-inline-end: 1px solid var(--nabu-color-border);
 }
 
-.rowHead .label {
-  display: block;
-}
-
+/* Code, left to right (dir="ltr"), standing where the chrome's lines start. */
 .lexemes {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
   gap: var(--nabu-space-1);
 }

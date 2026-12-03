@@ -1,3 +1,4 @@
+import { draftCatalogs } from "@nabu/i18n/vite";
 import type { StorybookConfig } from "@storybook/react-vite";
 
 /**
@@ -12,7 +13,7 @@ const config: StorybookConfig = {
   framework: { name: "@storybook/react-vite", options: {} },
   core: { disableTelemetry: true, disableWhatsNewNotifications: true },
   staticDirs: bundles === undefined ? [{ from: "../../../apps/web/public/bundles", to: "/bundles" }] : [],
-  viteFinal: (vite) => ({ ...vite, define: { ...vite.define, __NABU_BUNDLES__: JSON.stringify(bundles ?? "bundles/") } }),
+  viteFinal: (vite) => ({ ...vite, plugins: [...(vite.plugins ?? []), draftCatalogs()], define: { ...vite.define, __NABU_BUNDLES__: JSON.stringify(bundles ?? "bundles/") } }),
 };
 
 export default config;

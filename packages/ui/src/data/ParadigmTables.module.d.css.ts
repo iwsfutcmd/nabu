@@ -6,7 +6,6 @@ declare const styles: {
   readonly facet: string;
   readonly first: string;
   readonly forms: string;
-  readonly label: string;
   readonly lexemes: string;
   readonly lexical: string;
   readonly other: string;
