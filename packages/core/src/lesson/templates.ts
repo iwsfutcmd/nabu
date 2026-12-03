@@ -11,7 +11,7 @@ import { compileAcceptSet, grade, type CompiledAcceptSet } from "../match/grade.
 import { readingProjection, readingTag } from "../profile/schemes.ts";
 import { attestedMarks, gradeReading, gradeVowels, hasVowelMarks, letterVariants, readingFeatures, schemeSpelling, toneVariants, transcribable, typedByProfile, vocalizationVariants, withoutMarks, type OptionalBefore, type VowelMarks } from "../match/pronounce.ts";
 import { graphemes } from "../text/graphemes.ts";
-import { surfaceOf } from "../text/tagged-text.ts";
+import { surfaceOf, textOfSurface } from "../text/tagged-text.ts";
 import { tilesOf } from "./tiles.ts";
 import { courseHomophones, otherSpellings } from "./spellings.ts";
 import { readingTradition, traditionKey } from "./traditions.ts";
@@ -294,6 +294,13 @@ export const tilesText = (
     })
     .join("");
 };
+
+/**
+ * The word a word-write card's letters spell, as one token: the answer feedback shows, as the answer row shows the
+ * letters placed. Its letters as tokens of their own would be set apart, and a script whose letters join (Manchu,
+ * Arabic) would show them unjoined.
+ */
+const spelledWord = (ex: { readonly canonical: TaggedText }): TaggedText => textOfSurface(ex.canonical, surfaceOf(ex.canonical));
 
 const slice = (text: TaggedText, from: number, to: number): TaggedText => ({ ...text, tokens: text.tokens.slice(from, to) });
 
@@ -2474,9 +2481,11 @@ export const gradeExercise = (ex: Exercise, response: Response, grader: Grader):
     case "translate-tap.l2-l1":
     case "translate-tap.l1-l2":
     case "listen-tap":
-    case "word-write":
       if (response.tag !== "tiles") return mismatch(ex, response);
       return graded(grader, ex, tilesText(ex, response.order), ex.canonical);
+    case "word-write":
+      if (response.tag !== "tiles") return mismatch(ex, response);
+      return graded(grader, ex, tilesText(ex, response.order), spelledWord(ex));
     case "translate-type.l1-l2":
     case "listen-type":
       return response.tag === "text" ? graded(grader, ex, response.text, ex.canonical) : mismatch(ex, response);
@@ -2525,8 +2534,9 @@ export const solutionOf = (ex: Exercise): TaggedText | undefined => {
     case "complete-translation":
     case "listen-tap":
     case "listen-type":
-    case "word-write":
       return ex.canonical;
+    case "word-write":
+      return spelledWord(ex);
     case "speak.tier-0":
     case "speak":
     case "listen-speak":
