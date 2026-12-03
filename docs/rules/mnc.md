@@ -68,9 +68,8 @@ allomorph of the one lexeme merged onto it.
 ## Where the course and the rules part, and what waits for the owner
 
 - **The genitive written as one word.** Gorelova (pp. 175-176) writes it apart "in most cases" and gives words
-  that join it (abkai, booi, erei, niyalmai). The course always writes it apart (abka i, ten times), and a typed
-  abkai is not accepted yet: it is a join (as an article's, `match.joins`), not stated. To decide: state the join,
-  or write the joined forms where the sources do (abkai han).
+  that join it (abkai, booi, erei, niyalmai). The course always writes it apart (abka i, ten times), and the owner
+  chose to keep it so (2026-12-03, ADR 0168): no join is stated, and a typed abkai is not taken.
 - **ni after a consonant but n** (gurung ni): the course has no noun that ends so, and i.gen has no allomorph.
 - **The classes** of the i-and-u stems (ji-he, bi-he, but aci-ha) are taken from Gorelova and Norman verb by verb;
   every `e`, `o`, `ka`, `ke` is REVIEW.

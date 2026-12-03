@@ -909,7 +909,7 @@ references in the reference library (find them with `nabu refs find`; notes in n
   -hekū for a -ke verb (tucihekū); the irregular forms listed (bisire, jetere, jidere, ojoro; jio, gaisu, jefu, oso,
   baisu, takasu, gaju; baha).
 - The genitive's i is always written apart, in its own shape (FVS1): Gorelova writes some words joined to it (abkai,
-  booi, niyalmai), and a typed abkai is not accepted yet (ADR 0168, question 1).
+  booi, niyalmai); the owner chose to keep it apart, and a typed abkai is not taken (ADR 0168).
 - The pronouns' case forms (mini, minde, mimbe, minci; ere's erei and ereni, ede and erede), and be beside muse: we is
   drafted as both wherever the English does not say whether the listener is in it.
 - The postpositions after a genitive (mini adali, mini teile, mini baru, gucu i emgi, sini jalin) and amala and

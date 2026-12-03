@@ -907,6 +907,9 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - The genitive's i stands apart in i's inner shape: U+1873 U+180B (FVS1), the lexical form's i̱ (U+0331). Content keeps
   the selector; the script profile removes every variation selector for grading, and the compiler's `text.non-canonical`
   passes variation selectors over (`is_variation_selector`, by the Unicode property). Write them as escapes (yamlio does).
+  It stays apart (the owner, 2026-12-03): never abkai, and no join is stated. Möllendorff for now. Read-only unless a
+  voice that speaks Sibe (Xibe) is found. Later stories may be the Qing primers' dialogues (public domain, retyped from
+  page images); manc.hu (the owner's account) only after its terms and each text's rights are read.
 - Merges from the start: a verb is its stem and one lexeme bringing its form (-mbi, -ha, -ra, -rakū, -hakū, -me, -fi,
   -ci, -ki, -kini, the bare stem), its allomorph by the verb's class (`e`, `o` for harmony; `ka`, `ke`, `ko`); the case
   words are words of their own; pronouns choose their case, every form listed. A new verb needs its classes.

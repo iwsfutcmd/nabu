@@ -82,12 +82,13 @@ the books above. Vovin et al. (2023), *The Tungusic Languages*, charts each lett
 - The variation-selector exemption applies to every course: a profile that removes a selector no longer makes
   content that keeps one non-canonical.
 
-## Questions for the owner
+## The owner's answers (2026-12-03)
 
-1. The genitive joined to its noun (abkai, booi, niyalmai: Gorelova pp. 175-176, "occasionally"): accept it as a
-   join (`match.joins`), write it joined where the sources do (abkai han), or leave it apart as now?
-2. Möllendorff (as Norman writes it) or another transliteration (Abkai, Xinmanhan) as the
-   transliteration orthography? Möllendorff is what the grammars and dictionaries use.
-3. The Qing primers (*Qingwen qimeng*, *Qingwen zhiyao*) are public domain: should later units' stories be their
-   dialogues, retyped from page images, as chg's are its sources' passages?
-4. Is a voice wanted at all (Xibe speakers reading Manchu text), or is Manchu read-only for good?
+1. **The genitive stays apart.** The course writes abka i, never abkai (Gorelova pp. 175-176 joins it
+   "occasionally"); no join is stated, so a typed abkai is not taken.
+2. **Möllendorff, for now**, as Norman writes it; Abkai and Xinmanhan are not offered.
+3. **Stories from the Qing primers.** Later units' stories may be the dialogues of *Qingwen qimeng* and *Qingwen
+   zhiyao* (public domain), retyped from page images, as chg's are its sources' passages. manc.hu is another
+   place to look (the owner has an account there): before anything is taken from it, its terms and the rights in
+   each text (a Qing text is public domain, a modern transcription or translation may not be) are to be read.
+4. **Read-only**, unless a voice is found that speaks Sibe (Xibe): only then is audio taken up again.

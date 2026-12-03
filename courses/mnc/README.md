@@ -4,7 +4,9 @@ A course in written Manchu, the language of the Qing state (1636-1912), for adul
 nothing, A1 to A2 ([ADR 0168](../../docs/adr/0168-manchu.md), Proposed). Read and written, never heard: no voice
 speaks it. This file is the brief, brought up to what was built. All of it is drafted (563 sentences and story
 lines, 352 lexemes; LLM drafts, status draft) and compiles clean; [REVIEW.md](../REVIEW.md#mnc-manchu) lists what a
-reviewer who reads Manchu should look at first.
+reviewer who reads Manchu should look at first. The owner's answers to the ADR's questions (2026-12-03): the
+genitive stays apart, Möllendorff for now, later stories from the Qing primers, and no audio unless a voice that
+speaks Sibe (Xibe) is found.
 
 ## Three paths
 
