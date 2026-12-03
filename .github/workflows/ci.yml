@@ -51,9 +51,10 @@ jobs:
         run: pnpm typecheck
       - name: Unit tests (Vitest; incl. lint-rule fixtures and CLDR data check; pytest is the pipeline job)
         run: pnpm turbo run test --filter='!@nabu/pipeline'
-      - name: Fixture courses compile (Phase 2; diagnostics as file:line)
-        run: pnpm courses
-      - name: Web bundles are up to date (pnpm bundles → apps/web/public/bundles)
+      # Also the fixture courses' compile check (Phase 2): it fails on any error and lists the
+      # diagnostics as file:line, as `pnpm courses` does; the pipeline job holds them to their
+      # expected warnings too (test_course_builds_clean).
+      - name: Fixture courses compile and the web bundles are up to date (pnpm bundles → apps/web/public/bundles)
         run: |
           pnpm bundles
           git diff --exit-code -- apps/web/public/bundles
@@ -128,8 +129,12 @@ jobs:
           NABU_TEST_DATABASE_URL: postgres://nabu:ci-only-not-a-secret@localhost:5432/postgres
 
   visual:
-    name: Visual matrix, lesson e2e and grading performance (Playwright)
+    name: Visual matrix (Playwright, shard ${{ matrix.shard }} of 3)
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     # Baselines are generated in this exact image (pnpm test:visual:update), so
     # screenshots compare pixel for pixel. Keep the tag in sync with @playwright/test.
     container:
@@ -142,7 +147,30 @@ jobs:
       - name: pnpm (version from package.json#packageManager)
         run: corepack enable && pnpm --version
       - run: pnpm install --frozen-lockfile
-      - run: pnpm test:visual
+      - run: pnpm --filter @nabu/ui build-storybook
+      # About 1,100 screenshots: a third on each runner.
+      - run: pnpm --filter @nabu/ui test:visual --shard=${{ matrix.shard }}/3
+      - name: Upload report on failure
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: playwright-report-visual-${{ matrix.shard }}
+          path: |
+            packages/ui/playwright-report
+            packages/ui/test-results
+          retention-days: 14
+
+  e2e:
+    name: Lesson e2e and grading performance (Playwright)
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+      options: --ipc=host
+    steps:
+      - uses: actions/checkout@v5
+      - name: pnpm (version from package.json#packageManager)
+        run: corepack enable && pnpm --version
+      - run: pnpm install --frozen-lockfile
       - name: Grading p95 under 5 ms with 4x CPU throttling (Phase 1 acceptance)
         run: pnpm test:perf
       - name: Lessons by keyboard and touch, IME composition, axe; local-first progress and sync against the API (Phase 3-4 acceptance)
@@ -151,10 +179,8 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v5
         with:
-          name: playwright-report
+          name: playwright-report-e2e
           path: |
-            packages/ui/playwright-report
-            packages/ui/test-results
             packages/core-cli/test-results
             apps/web/playwright-report
             apps/web/test-results

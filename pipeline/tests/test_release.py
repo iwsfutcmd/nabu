@@ -15,12 +15,12 @@ from typer.testing import CliRunner
 
 from nabu import yamlio
 from nabu.cli import app
-from nabu.compiler import compile_course, load_profiles
 from nabu.compiler.release import release
 from nabu.corecli import CoreCli
 from nabu.review import shown_of
 from nabu.schema.models import BundleScenario, BundleUnit, Provenance
 
+from .conftest import compiled_course
 from .test_courses import build
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -65,14 +65,16 @@ def _build(
     return result.exit_code, result.output, manifest, units
 
 
-def test_a_release_holds_only_what_was_signed_off(course: Path, tmp_path: Path) -> None:
+def test_a_release_holds_only_what_was_signed_off(
+    core_cli: CoreCli, course: Path, tmp_path: Path
+) -> None:
     code, output, _m, _u = _build(course, tmp_path / "none", "--release")
     assert code == 1 and "nothing reviewed yet" in output
     code, output, committed, _u = _build(course, tmp_path / "before")
     assert code == 0, output
 
-    with CoreCli() as cli:
-        _diags, compiled = compile_course(course, cli, load_profiles(), {})
+    # The copy is apc as it is in the repo until the sign-offs below.
+    _diags, compiled = compiled_course(core_cli, "apc")
     assert compiled is not None
     shown = shown_of(compiled.units)
     first = compiled.units[0]
@@ -167,9 +169,8 @@ def test_a_release_holds_only_what_was_signed_off(course: Path, tmp_path: Path) 
     }
 
 
-def test_a_scenario_stays_while_the_node_it_follows_does(course: Path) -> None:
-    with CoreCli() as cli:
-        _diags, compiled = compile_course(course, cli, load_profiles(), {})
+def test_a_scenario_stays_while_the_node_it_follows_does(core_cli: CoreCli) -> None:
+    _diags, compiled = compiled_course(core_cli, "apc")
     assert compiled is not None
     first, second, *rest = compiled.units
     reviewed = Provenance(author="human:ben", status="reviewed")

@@ -14,6 +14,7 @@ import json
 import os
 import shutil
 from collections.abc import Sequence
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -347,6 +348,8 @@ def test_a_provider_failing_midway_keeps_the_clips_already_made(
         providers.PROVIDERS, "elevenlabs", lambda v, _r: ElevenLabsProvider(v, transport=flaky)
     )
     pronouncing = voice("elevenlabs", pronounce="jyutping")
+    # Two units are plenty of batches: the whole course only made it slower.
+    yue_units = replace(yue_units, units=yue_units.units[:2])
     total = len(plan(yue_units, pronouncing)[0])
     with pytest.raises(ProviderError):
         synthesize_course(course, yue_units, pronouncing)
