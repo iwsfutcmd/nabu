@@ -919,7 +919,9 @@ references in the reference library (find them with `nabu refs find`; notes in n
 - The foundation myth (u10, cv08): retold from the facts (Kim 2020), not quoted from the *Manju i yargiyan kooli*;
   check names (Bukūri, Bulhūri, Enggulen, Jenggulen, Fekulen, Bukūri Yongšon, Aisin Gioro) and that nothing
   contradicts the account.
-- The alphabet track (units/abc.yaml): the order of the letter groups and the words each lesson drills.
+- The alphabet track (units/abc.yaml): the order of the letter groups and the words each lesson drills; the syllable
+  lessons (only syllables a word of the course writes) and their notes on each shape: front and back k, g, h; f
+  before a and e beside i, o and u, as Noto Sans Mongolian draws them.
 - The grading policies marked REVIEW in profiles/mnc-Mong.standard.yaml and mnc-Latn.mollendorff.yaml: Latin typed
   for the script, v and x for ū and š, the variation selectors removed, the marks of ū and š required, the contrast
   set of verb endings.

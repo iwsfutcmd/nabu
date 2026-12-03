@@ -6,7 +6,7 @@
   library: Gorelova (2002), Norman (1978, and 2013), Möllendorff (1892), Roth Li (2000) and the Qing primers
   *Qingwen qimeng* and *Qingwen zhiyao*. Fonts: "feel free to use Noto Sans Mongolian".
 - Built 2026-12-03: ten units on the main track (A1 to A2), a closed-first track of nineteen (cf01-cf11,
-  cv01-cv08), an alphabet track of five lessons; 563 sentences and story lines, 352 lexemes, every one an LLM's draft
+  cv01-cv08), an alphabet track of twelve lessons (letters, then syllables); 563 sentences and story lines, 352 lexemes, every one an LLM's draft
   awaiting a reviewer who reads Manchu.
 
 ## Context
@@ -63,7 +63,8 @@ the books above. Vovin et al. (2023), *The Tungusic Languages*, charts each lett
   own sentences, facts from Kim 2020). A closed-first track (ADR 0162; docs/rules/mnc-closed.md): the pronouns, case
   words, verb endings, postpositions and particles in eleven units over 37 open words, then eight vocabulary units
   with the main track's stories. An alphabet track (units/abc.yaml, ADR 0088, 0133): five lessons of letters, each
-  word asked as its Möllendorff reading.
+  followed by one or two of syllables (a consonant and its vowel, written joined: the owner asked for both,
+  2026-12-03), each word asked as its Möllendorff reading.
 - **Persons.** Manchu marks no person or gender on the verb. si (you, one) and suwe (you, several) are tagged
   (`persons: {addressee: sg|pl}`); English "we" takes be (the listener left out) and muse (the listener taken in)
   alike, unless the English says which ("let's", "you and I": muse). He and she are i or tere.

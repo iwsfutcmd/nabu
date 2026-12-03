@@ -2,9 +2,12 @@
 # of like shapes (Gorelova, Manchu Grammar, 2002, pp. 29-35; Unicode's letters as Vovin et al., The Tungusic
 # Languages, 2023, pp. xxiv-xxv chart them): the vowels with n and m first, so that words can be read from the
 # first node. Each node drills words of the course spelled with the letters taught by then, each with its
-# Möllendorff transliteration. p and the loan letters for Chinese words (k' g' h' ts' dz ž sy c'y jy) are left
-# out: no word of the course writes them. Written by the course's generator (reference library: nabu/notes/mnc/generator,
-# abc.py); drafted by an LLM (provenance llm:…, status draft): awaits a reviewer.
+# Möllendorff transliteration. After each, a node of syllables (a consonant and the vowel after it, joined, as
+# the primers' twelve heads set them out): the letters change shape by the vowel that follows (k g h, f).
+# Only syllables some word of the course writes; r starts no word. p and the loan letters for Chinese words
+# (k' g' h' ts' dz ž sy c'y jy) are left out: no word of the course writes them. Written by the course's
+# generator (reference library: nabu/notes/mnc/generator, abc.py);
+# drafted by an LLM (provenance llm:…, status draft): awaits a reviewer.
 id: abc
 title:
   en: The Manchu script
@@ -37,18 +40,106 @@ graphemes:
 - {id: 'grapheme:j', gloss: {en: j}, forms: {mnc-Mong/standard: [ᠵ], mnc-Latn/mollendorff: [j]}, notes: {en: c's stroke with a hook.}}
 - {id: 'grapheme:y', gloss: {en: y}, forms: {mnc-Mong/standard: [ᠶ], mnc-Latn/mollendorff: [y]}, notes: {en: A forked tooth.}}
 - {id: 'grapheme:r', gloss: {en: r}, forms: {mnc-Mong/standard: [ᡵ], mnc-Latn/mollendorff: [r]}, notes: {en: Two teeth bent down; never at the start of a word.}}
-- {id: 'grapheme:f', gloss: {en: f}, forms: {mnc-Mong/standard: [ᡶ], mnc-Latn/mollendorff: [f]}, notes: {en: 'A long loop; before a, o, ū its shape differs from before e, i, u.'}}
+- {id: 'grapheme:f', gloss: {en: f}, forms: {mnc-Mong/standard: [ᡶ], mnc-Latn/mollendorff: [f]}, notes: {en: 'A long loop; before a and e its shape differs from before i, o and u.'}}
 - {id: 'grapheme:w', gloss: {en: w}, forms: {mnc-Mong/standard: [ᠸ], mnc-Latn/mollendorff: [w]}, notes: {en: 'A short loop, only before a and e.'}}
 - {id: 'grapheme:ng', gloss: {en: ng (as in sing)}, forms: {mnc-Mong/standard: [ᠩ], mnc-Latn/mollendorff: [ng]}, notes: {en: 'One letter for one sound, never at the start of a word: inenggi, angga.'}}
+- {id: 'grapheme:na', gloss: {en: na}, forms: {mnc-Mong/standard: [ᠨᠠ], mnc-Latn/mollendorff: [na]}, notes: {en: n before a vowel takes a dot to the left; m's loop stays the same.}}
+- {id: 'grapheme:ne', gloss: {en: ne}, forms: {mnc-Mong/standard: [ᠨᡝ], mnc-Latn/mollendorff: [ne]}, notes: {en: n before a vowel takes a dot to the left; m's loop stays the same.}}
+- {id: 'grapheme:ni', gloss: {en: ni}, forms: {mnc-Mong/standard: [ᠨᡳ], mnc-Latn/mollendorff: [ni]}, notes: {en: n before a vowel takes a dot to the left; m's loop stays the same.}}
+- {id: 'grapheme:no', gloss: {en: 'no'}, forms: {mnc-Mong/standard: [ᠨᠣ], mnc-Latn/mollendorff: ['no']}, notes: {en: n before a vowel takes a dot to the left; m's loop stays the same.}}
+- {id: 'grapheme:nu', gloss: {en: nu}, forms: {mnc-Mong/standard: [ᠨᡠ], mnc-Latn/mollendorff: [nu]}, notes: {en: n before a vowel takes a dot to the left; m's loop stays the same.}}
+- {id: 'grapheme:ma', gloss: {en: ma}, forms: {mnc-Mong/standard: [ᠮᠠ], mnc-Latn/mollendorff: [ma]}, notes: {en: n before a vowel takes a dot to the left; m's loop stays the same.}}
+- {id: 'grapheme:me', gloss: {en: me}, forms: {mnc-Mong/standard: [ᠮᡝ], mnc-Latn/mollendorff: [me]}, notes: {en: n before a vowel takes a dot to the left; m's loop stays the same.}}
+- {id: 'grapheme:mi', gloss: {en: mi}, forms: {mnc-Mong/standard: [ᠮᡳ], mnc-Latn/mollendorff: [mi]}, notes: {en: n before a vowel takes a dot to the left; m's loop stays the same.}}
+- {id: 'grapheme:mo', gloss: {en: mo}, forms: {mnc-Mong/standard: [ᠮᠣ], mnc-Latn/mollendorff: [mo]}, notes: {en: n before a vowel takes a dot to the left; m's loop stays the same.}}
+- {id: 'grapheme:mu', gloss: {en: mu}, forms: {mnc-Mong/standard: [ᠮᡠ], mnc-Latn/mollendorff: [mu]}, notes: {en: n before a vowel takes a dot to the left; m's loop stays the same.}}
+- {id: 'grapheme:ba', gloss: {en: ba}, forms: {mnc-Mong/standard: [ᠪᠠ], mnc-Latn/mollendorff: [ba]}, notes: {en: b and a joined.}}
+- {id: 'grapheme:be', gloss: {en: be}, forms: {mnc-Mong/standard: [ᠪᡝ], mnc-Latn/mollendorff: [be]}, notes: {en: b and e joined.}}
+- {id: 'grapheme:bi', gloss: {en: bi}, forms: {mnc-Mong/standard: [ᠪᡳ], mnc-Latn/mollendorff: [bi]}, notes: {en: b and i joined.}}
+- {id: 'grapheme:bo', gloss: {en: bo}, forms: {mnc-Mong/standard: [ᠪᠣ], mnc-Latn/mollendorff: [bo]}, notes: {en: b and o joined.}}
+- {id: 'grapheme:bu', gloss: {en: bu}, forms: {mnc-Mong/standard: [ᠪᡠ], mnc-Latn/mollendorff: [bu]}, notes: {en: b and u joined.}}
+- {id: 'grapheme:sa', gloss: {en: sa}, forms: {mnc-Mong/standard: [ᠰᠠ], mnc-Latn/mollendorff: [sa]}, notes: {en: s and a joined.}}
+- {id: 'grapheme:se', gloss: {en: se}, forms: {mnc-Mong/standard: [ᠰᡝ], mnc-Latn/mollendorff: [se]}, notes: {en: s and e joined.}}
+- {id: 'grapheme:si', gloss: {en: si}, forms: {mnc-Mong/standard: [ᠰᡳ], mnc-Latn/mollendorff: [si]}, notes: {en: s and i joined.}}
+- {id: 'grapheme:so', gloss: {en: so}, forms: {mnc-Mong/standard: [ᠰᠣ], mnc-Latn/mollendorff: [so]}, notes: {en: s and o joined.}}
+- {id: 'grapheme:su', gloss: {en: su}, forms: {mnc-Mong/standard: [ᠰᡠ], mnc-Latn/mollendorff: [su]}, notes: {en: s and u joined.}}
+- {id: 'grapheme:la', gloss: {en: la}, forms: {mnc-Mong/standard: [ᠯᠠ], mnc-Latn/mollendorff: [la]}, notes: {en: l and a joined.}}
+- {id: 'grapheme:le', gloss: {en: le}, forms: {mnc-Mong/standard: [ᠯᡝ], mnc-Latn/mollendorff: [le]}, notes: {en: l and e joined.}}
+- {id: 'grapheme:li', gloss: {en: li}, forms: {mnc-Mong/standard: [ᠯᡳ], mnc-Latn/mollendorff: [li]}, notes: {en: l and i joined.}}
+- {id: 'grapheme:lo', gloss: {en: lo}, forms: {mnc-Mong/standard: [ᠯᠣ], mnc-Latn/mollendorff: [lo]}, notes: {en: l and o joined.}}
+- {id: 'grapheme:lu', gloss: {en: lu}, forms: {mnc-Mong/standard: [ᠯᡠ], mnc-Latn/mollendorff: [lu]}, notes: {en: l and u joined.}}
+- {id: 'grapheme:ta', gloss: {en: ta}, forms: {mnc-Mong/standard: [ᡨᠠ], mnc-Latn/mollendorff: [ta]}, notes: {en: 'd is t with a dot, before every vowel.'}}
+- {id: 'grapheme:te', gloss: {en: te}, forms: {mnc-Mong/standard: [ᡨᡝ], mnc-Latn/mollendorff: [te]}, notes: {en: 'd is t with a dot, before every vowel.'}}
+- {id: 'grapheme:to', gloss: {en: to}, forms: {mnc-Mong/standard: [ᡨᠣ], mnc-Latn/mollendorff: [to]}, notes: {en: 'd is t with a dot, before every vowel.'}}
+- {id: 'grapheme:tu', gloss: {en: tu}, forms: {mnc-Mong/standard: [ᡨᡠ], mnc-Latn/mollendorff: [tu]}, notes: {en: 'd is t with a dot, before every vowel.'}}
+- {id: 'grapheme:da', gloss: {en: da}, forms: {mnc-Mong/standard: [ᡩᠠ], mnc-Latn/mollendorff: [da]}, notes: {en: 'd is t with a dot, before every vowel.'}}
+- {id: 'grapheme:de', gloss: {en: de}, forms: {mnc-Mong/standard: [ᡩᡝ], mnc-Latn/mollendorff: [de]}, notes: {en: 'd is t with a dot, before every vowel.'}}
+- {id: 'grapheme:do', gloss: {en: do}, forms: {mnc-Mong/standard: [ᡩᠣ], mnc-Latn/mollendorff: [do]}, notes: {en: 'd is t with a dot, before every vowel.'}}
+- {id: 'grapheme:du', gloss: {en: du}, forms: {mnc-Mong/standard: [ᡩᡠ], mnc-Latn/mollendorff: [du]}, notes: {en: 'd is t with a dot, before every vowel.'}}
+- {id: 'grapheme:ka', gloss: {en: ka}, forms: {mnc-Mong/standard: [ᡴᠠ], mnc-Latn/mollendorff: [ka]}, notes: {en: 'k before a is the back k, a thorn with two dots.'}}
+- {id: 'grapheme:ko', gloss: {en: ko}, forms: {mnc-Mong/standard: [ᡴᠣ], mnc-Latn/mollendorff: [ko]}, notes: {en: 'k before o is the back k, a thorn with two dots.'}}
+- {id: 'grapheme:kū', gloss: {en: kū}, forms: {mnc-Mong/standard: [ᡴᡡ], mnc-Latn/mollendorff: [kū]}, notes: {en: 'k before ū is the back k, a thorn with two dots.'}}
+- {id: 'grapheme:ga', gloss: {en: ga}, forms: {mnc-Mong/standard: [ᡤᠠ], mnc-Latn/mollendorff: [ga]}, notes: {en: 'g before a is the back g, a thorn with one dot.'}}
+- {id: 'grapheme:go', gloss: {en: go}, forms: {mnc-Mong/standard: [ᡤᠣ], mnc-Latn/mollendorff: [go]}, notes: {en: 'g before o is the back g, a thorn with one dot.'}}
+- {id: 'grapheme:gū', gloss: {en: gū}, forms: {mnc-Mong/standard: [ᡤᡡ], mnc-Latn/mollendorff: [gū]}, notes: {en: 'g before ū is the back g, a thorn with one dot.'}}
+- {id: 'grapheme:ha', gloss: {en: ha}, forms: {mnc-Mong/standard: [ᡥᠠ], mnc-Latn/mollendorff: [ha]}, notes: {en: 'h before a is the back h, a plain thorn.'}}
+- {id: 'grapheme:ho', gloss: {en: ho}, forms: {mnc-Mong/standard: [ᡥᠣ], mnc-Latn/mollendorff: [ho]}, notes: {en: 'h before o is the back h, a plain thorn.'}}
+- {id: 'grapheme:hū', gloss: {en: hū}, forms: {mnc-Mong/standard: [ᡥᡡ], mnc-Latn/mollendorff: [hū]}, notes: {en: 'h before ū is the back h, a plain thorn.'}}
+- {id: 'grapheme:ke', gloss: {en: ke}, forms: {mnc-Mong/standard: [ᡴᡝ], mnc-Latn/mollendorff: [ke]}, notes: {en: 'k before e is the front k, a sideways hook.'}}
+- {id: 'grapheme:ku', gloss: {en: ku}, forms: {mnc-Mong/standard: [ᡴᡠ], mnc-Latn/mollendorff: [ku]}, notes: {en: 'k before u is the front k, a sideways hook.'}}
+- {id: 'grapheme:ge', gloss: {en: ge}, forms: {mnc-Mong/standard: [ᡤᡝ], mnc-Latn/mollendorff: [ge]}, notes: {en: 'g before e is the front g, a hook with a stroke.'}}
+- {id: 'grapheme:gi', gloss: {en: gi}, forms: {mnc-Mong/standard: [ᡤᡳ], mnc-Latn/mollendorff: [gi]}, notes: {en: 'g before i is the front g, a hook with a stroke.'}}
+- {id: 'grapheme:gu', gloss: {en: gu}, forms: {mnc-Mong/standard: [ᡤᡠ], mnc-Latn/mollendorff: [gu]}, notes: {en: 'g before u is the front g, a hook with a stroke.'}}
+- {id: 'grapheme:he', gloss: {en: he}, forms: {mnc-Mong/standard: [ᡥᡝ], mnc-Latn/mollendorff: [he]}, notes: {en: 'h before e is the front h, a hook with a ring.'}}
+- {id: 'grapheme:hi', gloss: {en: hi}, forms: {mnc-Mong/standard: [ᡥᡳ], mnc-Latn/mollendorff: [hi]}, notes: {en: 'h before i is the front h, a hook with a ring.'}}
+- {id: 'grapheme:hu', gloss: {en: hu}, forms: {mnc-Mong/standard: [ᡥᡠ], mnc-Latn/mollendorff: [hu]}, notes: {en: 'h before u is the front h, a hook with a ring.'}}
+- {id: 'grapheme:ša', gloss: {en: ša}, forms: {mnc-Mong/standard: [ᡧᠠ], mnc-Latn/mollendorff: [ša]}, notes: {en: š and a joined.}}
+- {id: 'grapheme:še', gloss: {en: še}, forms: {mnc-Mong/standard: [ᡧᡝ], mnc-Latn/mollendorff: [še]}, notes: {en: š and e joined.}}
+- {id: 'grapheme:šu', gloss: {en: šu}, forms: {mnc-Mong/standard: [ᡧᡠ], mnc-Latn/mollendorff: [šu]}, notes: {en: š and u joined.}}
+- {id: 'grapheme:ca', gloss: {en: ca}, forms: {mnc-Mong/standard: [ᠴᠠ], mnc-Latn/mollendorff: [ca]}, notes: {en: c and a joined.}}
+- {id: 'grapheme:ce', gloss: {en: ce}, forms: {mnc-Mong/standard: [ᠴᡝ], mnc-Latn/mollendorff: [ce]}, notes: {en: c and e joined.}}
+- {id: 'grapheme:ci', gloss: {en: ci}, forms: {mnc-Mong/standard: [ᠴᡳ], mnc-Latn/mollendorff: [ci]}, notes: {en: c and i joined.}}
+- {id: 'grapheme:cu', gloss: {en: cu}, forms: {mnc-Mong/standard: [ᠴᡠ], mnc-Latn/mollendorff: [cu]}, notes: {en: c and u joined.}}
+- {id: 'grapheme:ja', gloss: {en: ja}, forms: {mnc-Mong/standard: [ᠵᠠ], mnc-Latn/mollendorff: [ja]}, notes: {en: j and a joined.}}
+- {id: 'grapheme:je', gloss: {en: je}, forms: {mnc-Mong/standard: [ᠵᡝ], mnc-Latn/mollendorff: [je]}, notes: {en: j and e joined.}}
+- {id: 'grapheme:ji', gloss: {en: ji}, forms: {mnc-Mong/standard: [ᠵᡳ], mnc-Latn/mollendorff: [ji]}, notes: {en: j and i joined.}}
+- {id: 'grapheme:ju', gloss: {en: ju}, forms: {mnc-Mong/standard: [ᠵᡠ], mnc-Latn/mollendorff: [ju]}, notes: {en: j and u joined.}}
+- {id: 'grapheme:ya', gloss: {en: ya}, forms: {mnc-Mong/standard: [ᠶᠠ], mnc-Latn/mollendorff: [ya]}, notes: {en: y and a joined.}}
+- {id: 'grapheme:ye', gloss: {en: ye}, forms: {mnc-Mong/standard: [ᠶᡝ], mnc-Latn/mollendorff: [ye]}, notes: {en: y and e joined.}}
+- {id: 'grapheme:yo', gloss: {en: yo}, forms: {mnc-Mong/standard: [ᠶᠣ], mnc-Latn/mollendorff: [yo]}, notes: {en: y and o joined.}}
+- {id: 'grapheme:yu', gloss: {en: yu}, forms: {mnc-Mong/standard: [ᠶᡠ], mnc-Latn/mollendorff: [yu]}, notes: {en: y and u joined.}}
+- {id: 'grapheme:yū', gloss: {en: yū}, forms: {mnc-Mong/standard: [ᠶᡡ], mnc-Latn/mollendorff: [yū]}, notes: {en: y and ū joined.}}
+- {id: 'grapheme:fa', gloss: {en: fa}, forms: {mnc-Mong/standard: [ᡶᠠ], mnc-Latn/mollendorff: [fa]}, notes: {en: 'f before a and e has one shape, before i, o and u another.'}}
+- {id: 'grapheme:fe', gloss: {en: fe}, forms: {mnc-Mong/standard: [ᡶᡝ], mnc-Latn/mollendorff: [fe]}, notes: {en: 'f before a and e has one shape, before i, o and u another.'}}
+- {id: 'grapheme:fi', gloss: {en: fi}, forms: {mnc-Mong/standard: [ᡶᡳ], mnc-Latn/mollendorff: [fi]}, notes: {en: 'f before a and e has one shape, before i, o and u another.'}}
+- {id: 'grapheme:fo', gloss: {en: fo}, forms: {mnc-Mong/standard: [ᡶᠣ], mnc-Latn/mollendorff: [fo]}, notes: {en: 'f before a and e has one shape, before i, o and u another.'}}
+- {id: 'grapheme:fu', gloss: {en: fu}, forms: {mnc-Mong/standard: [ᡶᡠ], mnc-Latn/mollendorff: [fu]}, notes: {en: 'f before a and e has one shape, before i, o and u another.'}}
+- {id: 'grapheme:wa', gloss: {en: wa}, forms: {mnc-Mong/standard: [ᠸᠠ], mnc-Latn/mollendorff: [wa]}, notes: {en: 'f before a and e has one shape, before i, o and u another.'}}
+- {id: 'grapheme:we', gloss: {en: we}, forms: {mnc-Mong/standard: [ᠸᡝ], mnc-Latn/mollendorff: [we]}, notes: {en: 'f before a and e has one shape, before i, o and u another.'}}
 nodes:
 - {id: mnc.abc.letters-1, kind: script, introduces: ['grapheme:a', 'grapheme:e', 'grapheme:i', 'grapheme:o', 'grapheme:u', 'grapheme:n', 'grapheme:m'], alphabet: {orthography: mnc-Mong/standard, lexemes: [
       'lexeme:ainu', 'lexeme:emu', 'lexeme:moo', 'lexeme:inu', 'lexeme:ai', 'lexeme:na']}}
+- {id: mnc.abc.syllables-1, kind: script, introduces: ['grapheme:na', 'grapheme:ne', 'grapheme:ni', 'grapheme:no', 'grapheme:nu', 'grapheme:ma', 'grapheme:me', 'grapheme:mi', 'grapheme:mo', 'grapheme:mu'],
+  alphabet: {orthography: mnc-Mong/standard, lexemes: ['lexeme:ama', 'lexeme:eme', 'lexeme:non', 'lexeme:omo', 'lexeme:mama']}}
 - {id: mnc.abc.letters-2, kind: script, introduces: ['grapheme:b', 'grapheme:s', 'grapheme:t', 'grapheme:d', 'grapheme:l'], alphabet: {orthography: mnc-Mong/standard, lexemes: ['lexeme:labdu', 'lexeme:muse',
       'lexeme:te', 'lexeme:buda', 'lexeme:lamun', 'lexeme:alin']}}
+- {id: mnc.abc.syllables-2, kind: script, introduces: ['grapheme:ba', 'grapheme:be', 'grapheme:bi', 'grapheme:bo', 'grapheme:bu', 'grapheme:sa', 'grapheme:se', 'grapheme:si', 'grapheme:so', 'grapheme:su',
+    'grapheme:la', 'grapheme:le', 'grapheme:li', 'grapheme:lo', 'grapheme:lu'], alphabet: {orthography: mnc-Mong/standard, lexemes: ['lexeme:susai', 'lexeme:be', 'lexeme:bi', 'lexeme:se', 'lexeme:si', 'lexeme:boo']}}
+- {id: mnc.abc.syllables-3, kind: script, introduces: ['grapheme:ta', 'grapheme:te', 'grapheme:to', 'grapheme:tu', 'grapheme:da', 'grapheme:de', 'grapheme:do', 'grapheme:du'], alphabet: {orthography: mnc-Mong/standard,
+    lexemes: ['lexeme:deo', 'lexeme:udu', 'lexeme:duin', 'lexeme:edun', 'lexeme:nadan']}}
 - {id: mnc.abc.letters-3, kind: script, introduces: ['grapheme:k', 'grapheme:g', 'grapheme:h', 'grapheme:uu'], alphabet: {orthography: mnc-Mong/standard, lexemes: ['lexeme:saksaha', 'lexeme:gūsin', 'lexeme:indahūn',
       'lexeme:hūdun', 'lexeme:halhūn', 'lexeme:ahūn']}}
+- {id: mnc.abc.syllables-4, kind: script, introduces: ['grapheme:ka', 'grapheme:ko', 'grapheme:kū', 'grapheme:ga', 'grapheme:go', 'grapheme:gū', 'grapheme:ha', 'grapheme:ho', 'grapheme:hū'], alphabet: {
+    orthography: mnc-Mong/standard, lexemes: ['lexeme:gasha', 'lexeme:aga', 'lexeme:akū', 'lexeme:han', 'lexeme:abka', 'lexeme:buhū']}}
+- {id: mnc.abc.syllables-5, kind: script, introduces: ['grapheme:ke', 'grapheme:ku', 'grapheme:ge', 'grapheme:gi', 'grapheme:gu', 'grapheme:he', 'grapheme:hi', 'grapheme:hu'], alphabet: {orthography: mnc-Mong/standard,
+    lexemes: ['lexeme:ehe', 'lexeme:dehi', 'lexeme:elhe', 'lexeme:gebu', 'lexeme:geli', 'lexeme:muke']}}
 - {id: mnc.abc.letters-4, kind: script, introduces: ['grapheme:sh', 'grapheme:c', 'grapheme:j', 'grapheme:y'], alphabet: {orthography: mnc-Mong/standard, lexemes: ['lexeme:šanyan', 'lexeme:hecen', 'lexeme:julgei',
       'lexeme:sahaliyan', 'lexeme:niyalma', 'lexeme:ajige']}}
+- {id: mnc.abc.syllables-6, kind: script, introduces: ['grapheme:ša', 'grapheme:še', 'grapheme:šu', 'grapheme:ca', 'grapheme:ce', 'grapheme:ci', 'grapheme:cu', 'grapheme:ja', 'grapheme:je', 'grapheme:ji',
+    'grapheme:ju', 'grapheme:ya', 'grapheme:ye', 'grapheme:yo', 'grapheme:yu', 'grapheme:yū'], alphabet: {orthography: mnc-Mong/standard, lexemes: ['lexeme:ce', 'lexeme:cai', 'lexeme:jui', 'lexeme:šun',
+      'lexeme:biya', 'lexeme:eyun']}}
 - {id: mnc.abc.letters-5, kind: script, introduces: ['grapheme:r', 'grapheme:f', 'grapheme:w', 'grapheme:ng'], alphabet: {orthography: mnc-Mong/standard, lexemes: ['lexeme:šahūrun', 'lexeme:fulgiyan', 'lexeme:niowanggiyan',
       'lexeme:nimanggi', 'lexeme:juwan', 'lexeme:morin']}}
+- {id: mnc.abc.syllables-7, kind: script, introduces: ['grapheme:fa', 'grapheme:fe', 'grapheme:fi', 'grapheme:fo', 'grapheme:fu', 'grapheme:wa', 'grapheme:we'], alphabet: {orthography: mnc-Mong/standard,
+    lexemes: ['lexeme:fi', 'lexeme:we', 'lexeme:efen', 'lexeme:juwe', 'lexeme:mafa', 'lexeme:sefu']}}
 sentences: []

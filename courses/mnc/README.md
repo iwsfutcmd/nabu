@@ -17,8 +17,10 @@ speaks Sibe (Xibe) is found.
   the pronouns, case words, verb endings, postpositions and particles first, over 37 open words, then the vocabulary
   with the main track's stories.
 - **The alphabet track** (units/abc.yaml): the script in five lessons of letters, a, e, i, o, u, n, m first, then
-  b s t d l, k g h ū, š c j y, r f w ng; each word asked as its Möllendorff reading. p and the letters for words from
-  Chinese wait.
+  b s t d l, k g h ū, š c j y, r f w ng, each followed by a lesson of syllables, a consonant and its vowel joined
+  (na ne ni no nu; ka ga ha ko beside ke ge he ki), since a letter changes shape by the vowel after it (the owner,
+  2026-12-03: letters and syllables both); twelve lessons. Each word is asked as its Möllendorff reading. p and the
+  letters for words from Chinese wait.
 
 ## What follows from the language and its script
 

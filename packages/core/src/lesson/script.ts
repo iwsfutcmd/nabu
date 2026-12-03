@@ -54,9 +54,14 @@ const withAnswer = <T>(ctx: MakeContext, answer: T, others: readonly T[]): { rea
   return { options: [...others.slice(0, at), answer, ...others.slice(at)], answer: at };
 };
 
-/** A letter; choose its Latin value. */
+/** How many letters an item's text writes: a letter is one, a diphthong or a syllable more. */
+const lengthOf = (i: ScriptItem): number => graphemes(textKey(i)).length;
+
+/** A letter; choose its Latin value. The other options are of its own length where the pool has
+ * enough (syllables beside syllables, P2: a lone letter among them would be easy to rule out). */
 export const makeLetterRead = (ctx: MakeContext, letter: ScriptItem, pool: readonly ScriptItem[]): CharRead | undefined => {
-  const others = distinct(ctx, pool, [letter], latinKey, 3);
+  const alike = distinct(ctx, pool.filter((p) => lengthOf(p) === lengthOf(letter)), [letter], latinKey, 3);
+  const others = alike.length === 3 ? alike : [...alike, ...distinct(ctx, pool, [letter, ...alike], latinKey, 3 - alike.length)];
   if (others.length < 2) return undefined;
   const { options, answer } = withAnswer(ctx, letter.latin, others.map((o) => o.latin));
   return {
@@ -120,7 +125,11 @@ export const makeWordWrite = (ctx: MakeContext, word: ScriptItem, letters: reado
   const tiles = own.map((g): TaggedText => ({ lang: word.text.lang, orthography: word.text.orthography, tokens: [{ surface: g, kind: "lexical" }] }));
   const inWord = new Set(own.map((g) => g.normalize("NFC")));
   const pool = letters.filter((l) => !inWord.has(textKey(l)));
-  const extra = distinct(ctx, pool, [], textKey, Math.min(3, Math.max(2, Math.ceil(own.length / 2)))).map((l) => l.text);
+  // Extra tiles are one letter each, as the word's own are, where the pool has enough: a syllable's
+  // tile among them would be a distractor at a glance (P2).
+  const n = Math.min(3, Math.max(2, Math.ceil(own.length / 2)));
+  const single = distinct(ctx, pool.filter((l) => lengthOf(l) === 1), [], textKey, n);
+  const extra = (single.length >= 2 ? single : distinct(ctx, pool, [], textKey, n)).map((l) => l.text);
   const all = [...tiles, ...extra];
   const order = ctx.rng.shuffle(all.map((_, i) => i));
   return {
