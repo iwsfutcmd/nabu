@@ -19,6 +19,11 @@
 @import "@fontsource/noto-serif-hebrew/400.css";
 /* Polytonic Greek (ADR 0087): Noto Serif's greek-ext subset has every accent and breathing. */
 @import "@fontsource/noto-serif/400.css";
+/*
+ * Manchu (ADR 0168) in the Mongolian block: Noto Sans Mongolian shapes its letters' positional forms and Manchu's
+ * own letters. One face, unsplit: a word whose letters came from two subset files would lose its joins.
+ */
+@import "@fontsource/noto-sans-mongolian/mongolian-400.css";
 
 /*
  * sitelen pona (ADR 0086) is on no font package: sitelen seli kiwen juniko (OFL-1.1) is kept in
