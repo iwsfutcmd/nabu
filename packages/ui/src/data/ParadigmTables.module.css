@@ -1,0 +1,118 @@
+/* Paradigm tables (debug mode). Logical properties only: the table lays out in the chrome's direction, and
+   every text takes its own language's direction through <T>. Horizontal only, as the Data page is. The table
+   scrolls within itself along the inline axis; its row heads stay in view. */
+
+.facet {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--nabu-space-2);
+}
+
+.scroll {
+  max-inline-size: 100%;
+  overflow: auto;
+  border: 1px solid var(--nabu-color-border);
+  border-radius: var(--nabu-radius-tile);
+}
+
+.scroll:focus-visible {
+  outline: 3px solid var(--nabu-color-accent);
+  outline-offset: 2px;
+}
+
+.table {
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 0;
+  text-align: start;
+  vertical-align: top;
+  border-block-end: 1px solid var(--nabu-color-border);
+}
+
+.columnHead {
+  padding-block: var(--nabu-space-2);
+  padding-inline: var(--nabu-space-3);
+  font-weight: normal;
+}
+
+.rowHead {
+  min-inline-size: 12rem;
+  max-inline-size: 18rem;
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  padding-block: var(--nabu-space-2);
+  padding-inline: var(--nabu-space-3);
+  font-weight: normal;
+  background-color: var(--nabu-color-page);
+  border-inline-end: 1px solid var(--nabu-color-border);
+}
+
+/* Code, left to right (dir="ltr"), standing where the chrome's lines start. */
+.lexemes {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--nabu-space-1);
+}
+
+.place[data-attested="agrees"] {
+  background-color: var(--nabu-color-correct-bg);
+}
+
+.place[data-attested="differs"] {
+  background-color: var(--nabu-color-wrong-bg);
+}
+
+.placeButton {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 7rem;
+  padding-block: var(--nabu-space-2);
+  padding-inline: var(--nabu-space-3);
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.placeButton[data-hovered] {
+  background-color: var(--nabu-color-focus-bg);
+}
+
+.placeButton[data-focus-visible] {
+  outline: 3px solid var(--nabu-color-accent);
+  outline-offset: -3px;
+}
+
+.forms {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: var(--nabu-space-1);
+}
+
+.first {
+  font-size: 1.25rem;
+}
+
+.other,
+.lexical,
+.attested,
+.error {
+  font-size: 0.875rem;
+}
+
+.lexical,
+.attested {
+  color: var(--nabu-color-muted);
+}
+
+.error {
+  color: var(--nabu-color-wrong);
+}

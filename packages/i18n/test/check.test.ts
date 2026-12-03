@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { MessageCatalog } from "@nabu/schema";
 import en from "../messages/en.json" with { type: "json" };
@@ -16,6 +17,7 @@ const check = (raw: string, locale: string, shipped = false): CatalogDiagnostic[
 const codes = (ds: readonly CatalogDiagnostic[]): string[] => ds.map((d) => `${d.severity}:${d.code}${d.key === undefined ? "" : `:${d.key}`}`);
 const errors = (ds: readonly CatalogDiagnostic[]): CatalogDiagnostic[] => ds.filter((d) => d.severity === "error");
 
+const lineOfFirst = (raw: string): number => raw.slice(0, raw.indexOf('"achievement.right"')).split("\n").length;
 const FA_RIGHT = "{{{$target} \u067E\u0627\u0633\u062E \u062F\u0631\u0633\u062A}}";
 const FA_HINT = ".input {$min :number}\n{{\u062F\u0633\u062A\u200C\u06A9\u0645 {$min} \u0646\u0648\u06CC\u0633\u0647}}";
 
@@ -83,6 +85,18 @@ describe("the catalog check", () => {
 
   it("knows only the source's keys", () => {
     expect(codes(errors(check(file("fa", { "no.such.message": { message: "{{x}}" } }), "fa")))).toEqual(["error:unknown-key:no.such.message"]);
+  });
+
+  it("refuses a key written twice (JSON keeps the last), and the source catalog has none", () => {
+    const once = file("fa", { "achievement.right": { message: FA_RIGHT } });
+    const at = once.indexOf('    "achievement.right"');
+    const block = once.slice(at, once.indexOf("    }", at) + "    }".length);
+    const twice = once.replace(block, `${block},\n${block}`);
+    const ds = check(twice, "fa");
+    expect(codes(errors(ds))).toEqual(["error:duplicate-key:achievement.right"]);
+    expect(ds.find((d) => d.code === "duplicate-key")?.line).toBeGreaterThan(lineOfFirst(twice));
+    const raw = readFileSync(new URL("../messages/en.json", import.meta.url), "utf8");
+    expect(codes(check(raw, "en", true))).toEqual([]);
   });
 
   it("flags a translation of English whose wording has changed", () => {

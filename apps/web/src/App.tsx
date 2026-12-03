@@ -127,14 +127,17 @@ export type Route =
   | { readonly tag: "card"; readonly course: string; readonly orthography: string; readonly code: string }
   | { readonly tag: "audio"; readonly course: string; readonly orthography: string }
   | { readonly tag: "data"; readonly course: string; readonly orthography: string; readonly view?: string | undefined; readonly entry?: string | undefined }
-  | { readonly tag: "rules"; readonly course: string; readonly orthography: string; readonly request?: string | undefined }
-  | { readonly tag: "lexicon-rules"; readonly lexicon: string; readonly request?: string | undefined }
+  | { readonly tag: "rules"; readonly course: string; readonly orthography: string; readonly view?: RulesView | undefined; readonly request?: string | undefined }
+  | { readonly tag: "lexicon-rules"; readonly lexicon: string; readonly view?: RulesView | undefined; readonly request?: string | undefined }
   | { readonly tag: "words"; readonly course: string; readonly orthography: string }
   | { readonly tag: "grammar"; readonly course: string; readonly orthography: string }
   | { readonly tag: "reports"; readonly course: string; readonly orthography: string }
   | { readonly tag: "offline"; readonly course: string; readonly orthography: string }
   | { readonly tag: "review" }
   | { readonly tag: "review-course"; readonly course: string; readonly orthography: string };
+
+/** The rules explorer, or the paradigm tables beside it (debug mode). */
+type RulesView = "rules" | "paradigms";
 
 /** Orthography ids carry a "/" (fa-Arab/standard): "." in the URL. */
 const slug = (orthography: string): string => orthography.replace("/", ".");
@@ -151,7 +154,8 @@ const parse = (hash: string): Route => {
   if (course === "review") return orthography === undefined || session === undefined ? { tag: "review" } : { tag: "review-course", course: orthography, orthography: unslug(session) };
   if (course === undefined || orthography === undefined) return { tag: "home" };
   // The rules explorer over a lexicon no course uses (debug mode, ADR 0158): #/lexicon/arb/rules[/<request>].
-  if (course === "lexicon" && session === "rules") return { tag: "lexicon-rules", lexicon: orthography, request: node };
+  // The paradigm tables likewise: #/lexicon/arb/paradigms[/<request>].
+  if (course === "lexicon" && (session === "rules" || session === "paradigms")) return { tag: "lexicon-rules", lexicon: orthography, view: session, request: node };
   if (session === undefined) return { tag: "course", course, orthography: unslug(orthography) };
   if (session === "sentences") return { tag: "sentences", course, orthography: unslug(orthography) };
   if (session === "cards") return { tag: "cards", course, orthography: unslug(orthography) };
@@ -161,7 +165,8 @@ const parse = (hash: string): Route => {
   // The Data page's view and the lexeme open in it (#/es/es-Latn.standard/data/lexicon/lexeme%3Acasa).
   if (session === "data") return { tag: "data", course, orthography: unslug(orthography), view: node, entry };
   // The rules explorer and what it explores (#/apc/apc-Arab.standard/rules/b%3Dlexeme%253Ashereb…).
-  if (session === "rules") return { tag: "rules", course, orthography: unslug(orthography), request: node };
+  // The paradigm tables beside it (#/chg/chg-Arab.standard/paradigms/c%3DVERB…).
+  if (session === "rules" || session === "paradigms") return { tag: "rules", course, orthography: unslug(orthography), view: session, request: node };
   if (session === "words") return { tag: "words", course, orthography: unslug(orthography) };
   if (session === "grammar") return { tag: "grammar", course, orthography: unslug(orthography) };
   if (session === "reports") return { tag: "reports", course, orthography: unslug(orthography) };
@@ -183,7 +188,7 @@ export const href = (route: Route): string =>
         : route.tag === "review-course"
           ? `#/review/${route.course}/${slug(route.orthography)}`
         : route.tag === "lexicon-rules"
-          ? `#/lexicon/${route.lexicon}/rules${route.request === undefined ? "" : `/${encodeURIComponent(route.request)}`}`
+          ? `#/lexicon/${route.lexicon}/${route.view ?? "rules"}${route.request === undefined ? "" : `/${encodeURIComponent(route.request)}`}`
       : route.tag === "course"
       ? `#/${route.course}/${slug(route.orthography)}`
       : route.tag === "story"
@@ -195,7 +200,7 @@ export const href = (route: Route): string =>
           : route.tag === "data"
             ? `#/${route.course}/${slug(route.orthography)}/data${route.view === undefined ? "" : `/${encodeURIComponent(route.view)}${route.entry === undefined ? "" : `/${encodeURIComponent(route.entry)}`}`}`
           : route.tag === "rules"
-            ? `#/${route.course}/${slug(route.orthography)}/rules${route.request === undefined ? "" : `/${encodeURIComponent(route.request)}`}`
+            ? `#/${route.course}/${slug(route.orthography)}/${route.view ?? "rules"}${route.request === undefined ? "" : `/${encodeURIComponent(route.request)}`}`
           : route.tag === "sentences" || route.tag === "cards" || route.tag === "audio" || route.tag === "words" || route.tag === "grammar" || route.tag === "reports" || route.tag === "offline"
             ? `#/${route.course}/${slug(route.orthography)}/${route.tag}`
             : `#/${route.course}/${slug(route.orthography)}/${segmentOf(route.request)}`;
@@ -449,6 +454,13 @@ const StandaloneLexicons = (): JSX.Element | null => {
           <li key={l}>
             <a className={styles.link} href={href({ tag: "lexicon-rules", lexicon: l })} data-lexicon-rules-link={l}>
               {t.format("rules.lexicon.open", { lexicon: l })}
+            </a>
+          </li>
+        ))}
+        {lexicons.map((l) => (
+          <li key={`${l}-paradigms`}>
+            <a className={styles.link} href={href({ tag: "lexicon-rules", lexicon: l, view: "paradigms" })} data-lexicon-paradigms-link={l}>
+              {t.format("rules.paradigms.lexicon.open", { lexicon: l })}
             </a>
           </li>
         ))}
@@ -1036,6 +1048,13 @@ const CoursePath = ({
         <p>
           <a className={styles.link} href={href({ tag: "rules", course: course.id, orthography })} data-rules-link="">
             {t.format("rules.open")}
+          </a>
+        </p>
+      )}
+      {DEBUG && (
+        <p>
+          <a className={styles.link} href={href({ tag: "rules", course: course.id, orthography, view: "paradigms" })} data-paradigms-link="">
+            {t.format("rules.paradigms.open")}
           </a>
         </p>
       )}
@@ -1821,9 +1840,11 @@ export const App = (): JSX.Element => {
         <RulesPage
           lexicon={route.lexicon}
           back={href({ tag: "home" })}
+          key={route.view ?? "rules"}
+            view={route.view ?? "rules"}
           encoded={route.request}
           base={import.meta.env.BASE_URL}
-          at={(request) => href({ tag: "lexicon-rules", lexicon: route.lexicon, request })}
+          at={(view, request) => href({ tag: "lexicon-rules", lexicon: route.lexicon, view, request })}
         />
       </Suspense>
     );
@@ -1915,9 +1936,11 @@ export const App = (): JSX.Element => {
           <RulesPage
             loaded={loaded.value}
             back={href({ tag: "course", course: course.id, orthography: course.orthography })}
+            key={route.view ?? "rules"}
+            view={route.view ?? "rules"}
             encoded={route.request}
             base={import.meta.env.BASE_URL}
-            at={(request) => href({ tag: "rules", course: course.id, orthography: course.orthography, request })}
+            at={(view, request) => href({ tag: "rules", course: course.id, orthography: course.orthography, view, request })}
           />
         </Suspense>
       </CourseUiProvider>

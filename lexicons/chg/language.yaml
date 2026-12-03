@@ -81,7 +81,7 @@ labels:
 - {feats: {Case: Gen, 'Number[psor]': Sing, 'Person[psor]': '1'}, gloss: {en: 'my, genitive (of)'}}
 - {feats: {Case: Dat, 'Number[psor]': Sing, 'Person[psor]': '1'}, gloss: {en: 'my, dative (to, for)'}}
 - {feats: {Case: Nom, 'Person[psor]': '2', Polite: Form}, gloss: {en: 'your (politely, or to several), nominative'}}
-- {feats: {Case: Nom, 'Number[psor]': Plur, 'Person[psor]': '2'}, gloss: {en: 'your (to several, or with respect), nominative'}}
+- {feats: {Case: Nom, 'Number[psor]': Plur, 'Person[psor]': '2', Polite: Form}, gloss: {en: 'your (to several, or with respect), nominative'}}
 - {feats: {Case: Nom, 'Number[psor]': Sing, 'Person[psor]': '2'}, gloss: {en: 'your (to a friend), nominative'}}
 - {feats: {Case: Nom, 'Person[psor]': '3'}, gloss: {en: 'his, her, its, their, nominative'}}
 - {feats: {Case: Gen, 'Person[psor]': '3'}, gloss: {en: 'his, her, its, their, genitive (of)'}}
@@ -97,7 +97,7 @@ labels:
 - {feats: {Case: Abl, Number: Plur, 'Person[psor]': '3'}, gloss: {en: 'plural, his, her, its, their, ablative (from)'}}
 - {feats: {'Person[psor]': '3'}, gloss: {en: 'his, her, its, their'}}
 - {feats: {Mood: Cnd, Number: Sing, Person: '1', VerbForm: Fin}, gloss: {en: 'conditional (-sa: if, when): I'}}
-- {feats: {Mood: Cnd, Number: Sing, Person: '2', VerbForm: Fin}, gloss: {en: 'conditional (-sa: if, when): you (to one)'}}
+- {feats: {Mood: Cnd, Person: '2', VerbForm: Fin}, gloss: {en: 'conditional (-sa: if, when): you (to one)'}}
 - {feats: {Mood: Cnd, Person: '3', VerbForm: Fin}, gloss: {en: 'conditional (-sa: if, when): he, she, it (or they: -lar may be left out)'}}
 - {feats: {Mood: Imp, Person: '2', VerbForm: Fin}, gloss: {en: 'imperative (-iŋ): you (politely, or to several)'}}
 - {feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, gloss: {en: 'imperative (the stem alone): you (to one)'}}
@@ -109,7 +109,7 @@ labels:
 - {feats: {Number: Sing, Person: '1', Tense: Fut, VerbForm: Fin}, gloss: {en: 'future (-ǧay): I'}}
 - {feats: {Number: Plur, Person: '1', Tense: Fut, VerbForm: Fin}, gloss: {en: 'future (-ǧay): we'}}
 - {feats: {Person: '2', Polite: Form, Tense: Past, VerbForm: Fin}, gloss: {en: 'past (-di): you (politely, or to several)'}}
-- {feats: {Number: Sing, Person: '2', Tense: Past, VerbForm: Fin}, gloss: {en: 'past (-di): you (to one)'}}
+- {feats: {Person: '2', Tense: Past, VerbForm: Fin}, gloss: {en: 'past (-di): you (to one)'}}
 - {feats: {Number: Plur, Person: '2', Tense: Past, VerbForm: Fin}, gloss: {en: 'past (-di): you (to several)'}}
 - {feats: {Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}, gloss: {en: 'past (-di): they'}}
 - {feats: {Evident: Nfh, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}, gloss: {en: 'reported past (-miš: it is said): they'}}
@@ -136,7 +136,7 @@ labels:
 - {feats: {Aspect: Perf, Evident: Nfh, Person: '3', Polarity: Neg, VerbForm: Fin}, gloss: {en: 'negative narrative past (-ptur: it is told): he, she, it (or they: -lar may be left out)'}}
 - {feats: {Number: Sing, Person: '1', Polarity: Neg, Tense: Past, VerbForm: Fin}, gloss: {en: 'negative past (-di): I'}}
 - {feats: {Number: Plur, Person: '1', Polarity: Neg, Tense: Past, VerbForm: Fin}, gloss: {en: 'negative past (-di): we'}}
-- {feats: {Number: Sing, Person: '2', Polarity: Neg, Tense: Past, VerbForm: Fin}, gloss: {en: 'negative past (-di): you (to one)'}}
+- {feats: {Person: '2', Polarity: Neg, Tense: Past, VerbForm: Fin}, gloss: {en: 'negative past (-di): you (to one)'}}
 - {feats: {Person: '3', Polarity: Neg, Tense: Past, VerbForm: Fin}, gloss: {en: 'negative past (-di): he, she, it (or they: -lar may be left out)'}}
 - {feats: {Number: Plur, Person: '3', Polarity: Neg, Tense: Past, VerbForm: Fin}, gloss: {en: 'negative past (-di): they'}}
 - {feats: {Number: Sing, Person: '1', Polarity: Neg, Tense: Pres, VerbForm: Fin}, gloss: {en: 'negative present-future (-a): I'}}
@@ -151,6 +151,35 @@ labels:
 - {feats: {Polarity: Neg, VerbForm: Conv}, gloss: {en: 'the -may converb (without doing)'}}
 - {feats: {Polarity: Neg, Tense: Past, VerbForm: Part}, gloss: {en: 'negative past participle (-ǧan: who did)'}}
 - {feats: {Person: '3', Tense: Past, VerbForm: Fin, Voice: Pass}, gloss: {en: 'passive past (-di): he, she, it (or they: -lar may be left out)'}}
+# The parts a cell is made of, each named alone: the paradigm tables name a cell no label above names by these
+# together (core nameCell), and labelOf falls back to them. REVIEW, every one.
+- {feats: {Number: Plur}, gloss: {en: 'plural (-lAr)'}}
+- {feats: {'Number[psor]': Sing, 'Person[psor]': '1'}, gloss: {en: 'my'}}
+- {feats: {'Number[psor]': Plur, 'Person[psor]': '1'}, gloss: {en: 'our'}}
+- {feats: {'Number[psor]': Sing, 'Person[psor]': '2'}, gloss: {en: 'your (to a friend)'}}
+- {feats: {'Person[psor]': '2', Polite: Form}, gloss: {en: 'your (politely, or to several)'}}
+- {feats: {'Number[psor]': Plur, 'Person[psor]': '2', Polite: Form}, gloss: {en: 'your (to several, or with respect)'}}
+- {feats: {Tense: Past, VerbForm: Fin}, gloss: {en: 'past (-di)'}}
+- {feats: {Evident: Nfh, Tense: Past, VerbForm: Fin}, gloss: {en: 'reported past (-miš: it is said)'}}
+- {feats: {Aspect: Perf, Evident: Nfh, VerbForm: Fin}, gloss: {en: 'narrative past (-ptur: it is told)'}}
+- {feats: {Tense: Pres, VerbForm: Fin}, gloss: {en: 'present-future (-a)'}}
+- {feats: {Aspect: Hab, Tense: Pres, VerbForm: Fin}, gloss: {en: 'aorist (-ur: as a rule)'}}
+- {feats: {Tense: Fut, VerbForm: Fin}, gloss: {en: 'future (-ǧay)'}}
+- {feats: {Mood: Cnd, VerbForm: Fin}, gloss: {en: 'conditional (-sa: if, when)'}}
+- {feats: {Mood: Jus, VerbForm: Fin}, gloss: {en: 'jussive (-sun)'}}
+- {feats: {Aspect: Hab, Polarity: Neg, Tense: Pres, VerbForm: Fin}, gloss: {en: 'negative aorist (-mas)'}}
+- {feats: {Aspect: Hab, VerbForm: Part}, gloss: {en: 'aorist participle (-ur: who does)'}}
+- {feats: {Polarity: Neg}, gloss: {en: 'negative (-ma)'}}
+- {feats: {Voice: Pass}, gloss: {en: 'passive (-il)'}}
+- {feats: {Number: Sing, Person: '1'}, gloss: {en: 'I'}}
+- {feats: {Number: Plur, Person: '1'}, gloss: {en: 'we'}}
+- {feats: {Person: '2'}, gloss: {en: 'you (to one)'}}
+- {feats: {Number: Sing, Person: '2'}, gloss: {en: 'you (to one)'}}
+- {feats: {Number: Plur, Person: '2'}, gloss: {en: 'you (to several)'}}
+- {feats: {Person: '2', Polite: Form}, gloss: {en: 'you (politely, or to several)'}}
+- {feats: {Number: Plur, Person: '2', Polite: Form}, gloss: {en: 'you (to several, or with respect)'}}
+- {feats: {Person: '3'}, gloss: {en: 'he, she, it (or they: -lar may be left out)'}}
+- {feats: {Number: Plur, Person: '3'}, gloss: {en: 'they'}}
 # How chg writes a lexical form (docs/rules/chg.md, "The form is Schluessel's reading"; the owner, 2026-11-28): Schluessel's
 # reading (2018), which writes the Arabic letters' distinctions among the consonants (ṭ ṣ s̱ ẓ ż ḥ ʿ, ṗ for ف written for
 # p) and more vowels than the script, with signs of its own for what only the Arabic writes, each a mark no Latin letter

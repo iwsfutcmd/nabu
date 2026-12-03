@@ -855,9 +855,10 @@ lexemes:
   label: PL
   realises: {'Number[subj]': Plur}
   'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV, AUX], needs: ['Person[subj]']}  # REVIEW (ADR 0167, the owner 2026-12-03): after the copula's person, -dur or -siz
-  gloss: {en: '-lar, -lär: they are, you are (to several), after the copula: yaḫši·durlar, musulmānsizlar'}
+  gloss: {en: '-lar, -lär: they are, you are (to several), after the copula: yaḫši·durlar, musulmānsizlär'}
   notes: {en: 'The copula''s -dur or -siz with -lar for several: inilar·durlar "they are brothers". The predicate keeps its own -lar (inilar), so this one counts the subject.'}
   allomorphs:
+  - {form: "lär", after: {with: ['lexeme:cop.2']}}  # REVIEW: S 5.2.1: -sizlär whatever the stem (maẓlūmdursizlär, Baymusizlär)
   - {form: "lAr"}  # REVIEW: S 5.2.1: -dur(lar)
 - id: lexeme:cv-a
   realises: {Aspect: Imp, VerbForm: Conv}
@@ -2288,10 +2289,13 @@ lexemes:
   - {form: "\u00B7tur", after: {endsIn: "{VL}*"}, free: true}  # REVIEW: after a half-space, as the course writes it
 - id: lexeme:p3pl
   realises: {Number: Plur}
-  'on': {at: after, pos: [VERB, AUX], has: {Person: '3'}, or: [{pos: [VERB, AUX], has: {Person: '2', Polite: Form}}]}  # REVIEW (ADR 0167, the owner 2026-12-03): the plural of the verb's person: -dur + -lAr, -siz + -lAr
-  gloss: {en: '-lar, -lär: they; after -siz, you (to several): bardilar, baradurlar, barasizlar'}
+  'on': {at: after, pos: [VERB, AUX], has: {Person: '3'}, or: [{pos: [VERB, AUX], has: {Person: '2', Polite: Form}}, {pos: [VERB, AUX], has: {Person: '2', Tense: Past}}, {pos: [VERB, AUX], has: {Person: '2', Mood: Cnd}}]}  # REVIEW (ADR 0167, the owner 2026-12-03): the plural of the verb's person: -dur + -lAr, -siz + -lär, -ŋ + -lar (-ŋiz + -lar)
+  gloss: {en: '-lar, -lär: they; after -siz, -ŋ or -ŋiz, you (to several): bardilar, baradurlar, barasizlär, bardiŋlar'}
   notes: {en: 'derlär "they say, they call"; after the past, bardilar "they went". It may be left out: ular Türk "they are Turks", ular bardi "they went".'}
   allomorphs:
+  - {form: "lär", after: {with: ['lexeme:p2']}}  # REVIEW: S 5.2.1, 8.2: -sizlär whatever the stem (maẓlūmdursizlär, barasizlärmu, -ǧaysizlär; qilasizlar once)
+  - {form: "lar", after: {with: ['lexeme:pp2s']}}  # REVIEW: S 6.3.2: -ŋlar whatever the stem (erdiŋlar, bariŋlar)
+  - {form: "lar", after: {with: ['lexeme:pp2']}}  # REVIEW: S p. 61: "you may also encounter -ŋizlar"
   - {form: "lAr"}  # REVIEW: S 3.2, 5.2.1: -lar/-lär
   - {form: "\u00B7lAr", free: true}  # REVIEW: after a half-space, as the course writes it
 - id: lexeme:padishah
@@ -2397,6 +2401,14 @@ lexemes:
   allomorphs:
   - {form: "lAr"}  # REVIEW: S 3.2 (p. 12): -lar/-lär, لار
   - {form: "\u00B7lAr", free: true}  # REVIEW: after a half-space, as the course writes it
+- id: lexeme:poss.pl
+  label: PL
+  realises: {'Number[psor]': Plur}
+  'on': {at: after, pos: [NOUN, PROPN, NUM, ADV, ADJ], has: {'Person[psor]': '2', Polite: Form}, or: [{pos: [PRON], has: {Reflex: 'Yes', 'Person[psor]': '2', Polite: Form}}]}  # REVIEW (ADR 0167): after -iŋiz, the possessor's plural
+  gloss: {en: '-lar: your, of several people (after -iŋiz): pādišāhiŋizlar'}
+  notes: {en: 'pādišāhiŋizlar "your king", ʿālimiŋizlar "your scholars": the -lar is the possessor''s, not the noun''s (Schluessel 6.1 gives the 2nd person plural as -Vŋlar, and -ŋizlar beside it).'}
+  allomorphs:
+  - {form: "lar"}  # REVIEW: S 6.1: -Vŋlar, -ŋizlar, back whatever the stem (Ṗādišāhiŋizlar, ʿĀlimiŋizlar)
 - id: lexeme:poss1p
   realises: {'Number[psor]': Plur, 'Person[psor]': '1'}
   'on': {at: after, pos: [NOUN, PROPN, NUM, ADV, ADJ], outside: ['lexeme:pl'], or: [{pos: [PRON], has: {Reflex: 'Yes'}}]}  # a pronoun only as öz (özüm)
@@ -2425,20 +2437,11 @@ lexemes:
   realises: {'Person[psor]': '2', Polite: Form}
   'on': {at: after, pos: [NOUN, PROPN, NUM, ADV, ADJ], outside: ['lexeme:pl'], or: [{pos: [PRON], has: {Reflex: 'Yes'}}]}  # a pronoun only as öz (özüm)
   gloss: {en: '-ŋiz (after a vowel), -iŋiz, -uŋiz, -üŋiz: your, politely or to several'}
-  notes: {en: 'atiŋiz "your name". With -lar after it, for several people or for respect, it is poss2pl: pādišāhiŋizlar "your king".'}
+  notes: {en: 'atiŋiz "your name". With -lar after it (poss.pl), for several people or for respect: pādišāhiŋizlar "your king".'}
   allomorphs:
   - {form: "ŋiz", after: {endsIn: "{V}*"}}
   - {form: "iŋiz"}
   - {form: "iŋi\u0326z", free: true}
-- id: lexeme:poss2pl
-  realises: {'Number[psor]': Plur, 'Person[psor]': '2'}
-  'on': {at: after, pos: [NOUN, PROPN, NUM, ADV, ADJ], outside: ['lexeme:pl'], or: [{pos: [PRON], has: {Reflex: 'Yes'}}]}  # a pronoun only as öz (özüm)
-  gloss: {en: '-iŋizlar, -ŋizlar (after a vowel): your (to several people, or with respect)'}
-  notes: {en: 'pādišāhiŋizlar "your king", ʿālimiŋizlar "your scholars": the -lar is the possessor''s, not the noun''s (Schluessel 6.1 gives the 2nd person plural as -Vŋlar).'}
-  allomorphs:
-  - {form: "ŋizlAr", after: {endsIn: "{V}*"}}
-  - {form: "iŋizlAr"}  # REVIEW: the course's -iŋizlar; S 6.1: -Vŋlar
-  - {form: "iŋi\u0326zlAr", free: true}
 - id: lexeme:poss2s
   realises: {'Number[psor]': Sing, 'Person[psor]': '2'}
   'on': {at: after, pos: [NOUN, PROPN, NUM, ADV, ADJ], outside: ['lexeme:pl'], or: [{pos: [PRON], has: {Reflex: 'Yes'}}]}  # a pronoun only as öz (özüm)
@@ -2481,18 +2484,11 @@ lexemes:
   notes: {en: 'bardiŋiz "you went".'}
   allomorphs:
   - {form: "ŋiz"}
-- id: lexeme:pp2pl
-  realises: {Number: Plur, Person: '2'}
-  'on': {at: after, pos: [VERB, AUX], has: {Tense: Past, VerbForm: Fin}, lacks: [Evident], or: [{pos: [VERB, AUX], has: {Mood: Cnd}}]}
-  gloss: {en: '-ŋlar: you, to several people (after the past -di and the conditional -sa)'}
-  notes: {en: 'bardiŋlar "you (all) went".'}
-  allomorphs:
-  - {form: "ŋlAr"}
 - id: lexeme:pp2s
-  realises: {Number: Sing, Person: '2'}
+  realises: {Person: '2'}  # REVIEW (ADR 0167): -ŋ is the second person; -lar (p3pl) after it makes it plural (-ŋlar)
   'on': {at: after, pos: [VERB, AUX], has: {Tense: Past, VerbForm: Fin}, lacks: [Evident], or: [{pos: [VERB, AUX], has: {Mood: Cnd}}]}
   gloss: {en: '-ŋ: you, to one person you know well (after the past -di and the conditional -sa)'}
-  notes: {en: 'bardiŋ "you went". Asked after -sa it is a polite request (Schluessel 16.7): saqlap bärsäŋ? "would you keep it for me?".'}
+  notes: {en: 'bardiŋ "you went"; with -lar, bardiŋlar "you (all) went". Asked after -sa it is a polite request (Schluessel 16.7): saqlap bärsäŋ? "would you keep it for me?".'}
   allomorphs:
   - {form: "ŋ"}
 - id: lexeme:pres

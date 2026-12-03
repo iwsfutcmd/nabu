@@ -817,7 +817,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   are written by packages/core-cli/scripts/chg-vectors.ts: after a change, run it and read the diff.
 - Suffixes are affix lexemes (`realises` a feature value, `allomorphs` by spelling: dat, past, pres, mis …) in a
   token's `lexemes`, one per morpheme: bardim is bar- + past -di + pp1s -m (ADR 0128 amendment; the past and the
-  conditional take the possessive-type person endings pp1s pp2s pp2 pp1p pp2pl, the present -män … p1s …; -lar is p3pl); verbs are cited as stems with a hyphen (bar-). Homographs take a suffix (bar.go, at.name,
+  conditional take the possessive-type person endings pp1s pp2s pp2 pp1p (-ŋlar: pp2s + p3pl), the present -män … p1s …; -lar is p3pl); verbs are cited as stems with a hyphen (bar-). Homographs take a suffix (bar.go, at.name,
   kim.that, yuz.face). A derived word is a lexeme of its own (the owner, 2026-11-28: its meaning is not wholly its
   parts'): qoychi, never qoy + ci; its entry names its `base` and `pattern`, its form is the rules' for them
   (docs/rules/chg.md).
@@ -825,7 +825,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   plural + possessive + case, S 3.4), a noun, name or pronoun requires a case, a verb a form, a finite tense a person;
   the unmarked cells are zeros a token lists with no surface (`nom`, `p3`, `imp.sg`), folded into the base's values;
   each a part where it is heard (ADR 0159: Merging lexemes notes), never scheduled alone. The present's -dur is the verb's person (`p3.dur`); a predicate's person is the copula's, a word of
-  its own (`dur`, `cop.1s` …), bringing the subject's person under UD's [subj] layer (the predicate's own Number stays its own); you or they to several is that copula + `cop.pl` -lAr (-siz+lar, -dur+lar; 2026-12-03), and on a verb -siz or -dur + `p3pl` -lAr; -iŋizlar is `poss2pl`. A new chg token lists its zeros. Its labels
+  its own (`dur`, `cop.1s` …), bringing the subject's person under UD's [subj] layer (the predicate's own Number stays its own); you or they to several is that copula + `cop.pl` -lAr (-siz+lar, -dur+lar; 2026-12-03), and on a verb -siz or -dur + `p3pl` -lAr; -iŋizlar is `poss2` + `poss.pl` -lar (`Number[psor]`); a -lAr after -siz is -lär, after -ŋ, -ŋiz -lar, whatever the stem (Schluessel). A new chg token lists its zeros. Its labels
   (language.yaml) name every paradigm cell: a new cell needs one.
 - Schluessel's book is CC BY-NC-ND: take facts from it (letters, suffixes, spellings, glosses), never his example
   sentences or the documents he composed (ch. 7). Stories are public-domain passages (Babur, the Tadhkira, Abu
@@ -979,6 +979,14 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   over `realiseToken` and `spell`): the one place a device realises or spells, debug only. Lessons and grading never
   do (Rules notes). "Read the files again" picks up an edit to the rules in the dev server. The request is in the
   address (`encodeExplore`); nothing is recorded.
+- Its paradigm tables (`#/<course>/<orth>/paradigms[/<request>]`, `#/lexicon/<lang>/paradigms`; @nabu/ui/data
+  `ParadigmTables`) set lexemes of one part of speech side by side over every word the rules make of them: in a
+  language that merges, every complete merge of language.yaml's `dimensions` for that category (core `paradigmMerges`,
+  a search with a budget; `paradigmTable`), else its cells; each row named by the labels that cover its cell exactly
+  (`nameCell`: disjoint, fewest, the evenest split; values none names shown as code), each place realised strictly
+  and spelled only when shown (`realiseRow`), marked where the course writes the word (`waysOf`: agreeing or not).
+  Rows narrow by cell values (`rowFacets`, `rowFilter`); a place opens in the explorer; the request is in the address
+  (`encodeParadigms`). Laid out in core, never in UI code; nothing is recorded.
 
 ## Lexical model notes (see docs/migration-design.md, ADRs 0145–0151)
 - There are no KCs. The units are the lexeme (`lexeme:tener`: a stem, a clitic and an affix alike), the feature value

@@ -4118,7 +4118,7 @@
       "message": "nothing yet",
       "description": "Debug mode, the rules explorer, in a language that merges lexemes: shown after 'What its lexemes bring' when the base stands alone and no lexeme has brought a value."
     },
-    "rules.missing": {
+    "rules.source.missing": {
       "message": "The lexicon's own files are not beside the app, and the explorer reads nothing else.",
       "description": "Debug mode, the rules explorer: the lexicon's files (lexicon-source) could not be fetched: a build that does not carry them."
     },
@@ -4334,6 +4334,10 @@
       "message": "Rules explorer: {$lexicon}",
       "description": "Debug mode, the home page: a link to the rules explorer over one lexicon no course uses. $lexicon is the lexicon's language code (arb), a code shown as it is."
     },
+    "rules.paradigms.lexicon.open": {
+      "message": "Paradigm tables: {$lexicon}",
+      "description": "Debug mode, the home page: a link to the paradigm tables over one lexicon no course uses. $lexicon is the lexicon's language code (arb), a code shown as it is."
+    },
     "rules.error.not-ready": {
       "message": "Nothing can be realised until the language's files compile.",
       "description": "Debug mode, the rules explorer: what went wrong: the language's notation or rules do not compile."
@@ -4393,6 +4397,74 @@
     "rules.verdict.variant": {
       "message": "a free variant the rules allow",
       "description": "Debug mode, the rules explorer: a token writes one of the free variants its lexemes' allomorphs give."
+    },
+    "rules.paradigms.title": {
+      "message": "Paradigm tables",
+      "description": "Debug mode: title of the page that sets several lexemes of one part of speech side by side over every word the language's rules make of them, one column each."
+    },
+    "rules.paradigms.open": {
+      "message": "Paradigm tables",
+      "description": "Debug mode: link on a course's page and in the rules explorer to the paradigm tables."
+    },
+    "rules.paradigms.intro": {
+      "message": "Pick a part of speech and the lexemes to compare. Each row is a word the rules make: its base with the lexemes merged into it, named by the language's label for its cell. Each place shows its spelling in every orthography and its lexical form, marked where the course writes that word: green where the rules give what it writes, red where they do not. Press a place to open it in the rules explorer. Nothing here is recorded.",
+      "description": "Debug mode, the paradigm tables: what the page is, under its title."
+    },
+    "rules.paradigms.pos": {
+      "message": "Part of speech",
+      "description": "Debug mode, the paradigm tables: heading of the choice of part of speech (UD tags, shown as code)."
+    },
+    "rules.paradigms.pos.none": {
+      "message": "The language names no dimensions for any part of speech.",
+      "description": "Debug mode, the paradigm tables: no part of speech has a paradigm in this language."
+    },
+    "rules.paradigms.columns": {
+      "message": "Lexemes compared",
+      "description": "Debug mode, the paradigm tables: heading of the list of lexemes shown as the table's columns."
+    },
+    "rules.paradigms.add": {
+      "message": "Add a lexeme",
+      "description": "Debug mode, the paradigm tables: label of the search that adds a lexeme of the chosen part of speech as a column."
+    },
+    "rules.paradigms.filters": {
+      "message": "Narrow the rows",
+      "description": "Debug mode, the paradigm tables: heading of the feature values (code) that narrow the table's rows."
+    },
+    "rules.paradigms.none": {
+      "message": "none",
+      "description": "Debug mode, the paradigm tables: a filter chip keeping rows whose cell has no value of the feature (no possessor, no polarity)."
+    },
+    "rules.paradigms.table": {
+      "message": "The table",
+      "description": "Debug mode, the paradigm tables: heading of the table itself."
+    },
+    "rules.paradigms.word": {
+      "message": "Word",
+      "description": "Debug mode, the paradigm tables: header of the table's first column: each row's name (the language's label for its cell) and the lexemes merged into the base, as code."
+    },
+    "rules.paradigms.count": {
+      "message": ".input {$rows :number}\n.local $count = {$shown :number}\n.match $rows\none {{Showing {$count} of {$rows} row}}\n* {{Showing {$count} of {$rows} rows}}",
+      "description": "Debug mode, the paradigm tables: how many rows are shown of those the filters keep. Select plural forms as your language needs; drop the selection if it needs none."
+    },
+    "rules.paradigms.count.truncated": {
+      "message": ".input {$rows :number}\n.local $count = {$shown :number}\n.match $rows\none {{Showing {$count} of {$rows} row; the search stopped early, so some may be missing}}\n* {{Showing {$count} of {$rows} rows; the search stopped early, so some may be missing}}",
+      "description": "Debug mode, the paradigm tables: as the row count, when the search for the words the rules make stopped at its limit for some lexeme. Select plural forms as your language needs; drop the selection if it needs none."
+    },
+    "rules.paradigms.empty": {
+      "message": "No rows: add a lexeme, or keep more values.",
+      "description": "Debug mode, the paradigm tables: the table has no column or the filters keep no row."
+    },
+    "rules.paradigms.more": {
+      "message": "Show more rows",
+      "description": "Debug mode, the paradigm tables: button that shows the next rows of the table."
+    },
+    "rules.paradigms.attested": {
+      "message": ".input {$items :number}\n.match $items\none {{the course writes it ({$items} place)}}\n* {{the course writes it ({$items} places)}}",
+      "description": "Debug mode, the paradigm tables: a place the course's sentences write, as the rules give it. Select plural forms as your language needs; drop the selection if it needs none."
+    },
+    "rules.paradigms.attested.differs": {
+      "message": ".input {$items :number}\n.match $items\none {{the course writes it otherwise ({$items} place)}}\n* {{the course writes it otherwise ({$items} places)}}",
+      "description": "Debug mode, the paradigm tables: a place the course's sentences write otherwise than the rules give it. Select plural forms as your language needs; drop the selection if it needs none."
     }
   }
 }

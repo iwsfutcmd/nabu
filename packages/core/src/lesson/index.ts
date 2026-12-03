@@ -33,6 +33,23 @@ export {
   type ExplorerWay,
   type RulesExplorer,
 } from "./rules-explorer.ts";
+export {
+  decodeParadigms,
+  defaultColumns,
+  encodeParadigms,
+  nameCell,
+  NO_VALUE,
+  paradigmCategories,
+  paradigmTable,
+  realiseRow,
+  rowFacets,
+  rowFilter,
+  type ParadigmCategory,
+  type ParadigmPlace,
+  type ParadigmRequest,
+  type ParadigmTable,
+  type ParadigmTableRow,
+} from "./paradigm-grid.ts";
 export { textMatcher, type Searched } from "./search.ts";
 export { courseExclusions, facetExclusions, PARTS, partsExclusions, speechExclusions, speechSupportOf, voiceExclusions, type SpeechSupport } from "./exclusions.ts";
 export { lessonNodes, type LessonNode } from "./nodes.ts";

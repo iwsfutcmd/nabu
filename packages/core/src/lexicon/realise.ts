@@ -1331,6 +1331,73 @@ export const mergeFor = (
   return found === undefined ? undefined : mergeOrder(lang, base, found.map((l) => l.id));
 };
 
+/** How many words the search for a base's paradigm (`paradigmMerges`) may try before it stops. */
+const PARADIGM_BUDGET = 20_000;
+
+/** A word a base makes with lexemes merged into it: those lexemes, in the order they are written, and its cell. */
+export interface ParadigmMerge {
+  readonly before: readonly string[];
+  readonly after: readonly string[];
+  readonly cell: UdFeatures;
+}
+
+/**
+ * Every complete word the rules can make of a base by merging lexemes into it (ADR 0158): each set of lexemes that
+ * bring values of its category's `dimensions` (language.yaml), merged onto it with no `on` refusing, no value brought
+ * twice and nothing still to be met. Found from the bare base by filling what it still needs (`missing`), then from
+ * each complete word by adding a lexeme that brings a value it has none of (a plural, a possessive, a negative) and
+ * filling again. Lexemes that bring nothing (a clitic of its own) are left out: they make no cell. The words are
+ * in the order found; `truncated` where the search stopped at its budget.
+ */
+export const paradigmMerges = (
+  lang: CompiledLanguage,
+  base: string,
+  dimensions: readonly string[],
+  budget = PARADIGM_BUDGET,
+): { readonly merges: readonly ParadigmMerge[]; readonly truncated: boolean } => {
+  const baseLexeme = lang.lexemes.get(lexemeId(base));
+  if (baseLexeme === undefined) return { merges: [], truncated: false };
+  const pos = baseLexeme.pos;
+  const allowed = new Set(dimensions);
+  const pool = [...lang.lexemes.values()]
+    .filter(
+      (l) =>
+        l.on !== undefined &&
+        l.realises !== undefined &&
+        Object.keys(l.realises).length > 0 &&
+        Object.keys(l.realises).every((f) => allowed.has(f)) &&
+        [l.on, ...(l.on.or ?? [])].some((c) => c.pos === undefined || (pos !== undefined && c.pos.includes(pos))),
+    )
+    .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  const seen = new Set<string>();
+  const merges: ParadigmMerge[] = [];
+  const found = new Set<string>();
+  let left = budget;
+  const visit = (chosen: readonly Lexeme[]): void => {
+    const key = chosen.map((l) => l.id).sort().join(" ");
+    if (seen.has(key)) return;
+    seen.add(key);
+    if (--left < 0) return;
+    const word = assess(lang, baseLexeme, {}, chosen);
+    if (!word.ok) return;
+    const { cell, missing } = word.value;
+    const fits = (l: Lexeme): boolean => !chosen.includes(l) && Object.keys(l.realises ?? {}).every((f) => cell[f] === undefined);
+    if (missing.length > 0) {
+      const feature = missing[0] as string;
+      for (const l of pool) if (l.realises?.[feature] !== undefined && fits(l)) visit([...chosen, l]);
+      return;
+    }
+    if (chosen.length > 0 && !found.has(key)) {
+      found.add(key);
+      const order = mergeOrder(lang, base, chosen.map((l) => l.id));
+      merges.push({ before: order.before, after: order.after, cell });
+    }
+    for (const l of pool) if (fits(l)) visit([...chosen, l]);
+  };
+  visit([]);
+  return { merges, truncated: left < 0 };
+};
+
 /**
  * What a token's lexemes make of its base (ADR 0158): its cell, the values its base chooses there with
  * every value its other lexemes bring (`realises`); the stem the last of them that selects one makes

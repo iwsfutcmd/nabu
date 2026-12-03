@@ -176,7 +176,7 @@ verbs bar-, bär-, käl-, al-, kör-, bil-, ye-.
 | bound | poss1p | (unwritten) | -miz (after a vowel), -imiz, -umiz, -ümiz: our | cf03 | chg.cf03.his-our |
 | bound | poss1s | (unwritten) | -m (after a vowel), -im, -um, -üm: my | cf03 | chg.cf03.my-your |
 | bound | poss2 | (unwritten) | -ŋiz (after a vowel), -iŋiz, -uŋiz, -üŋiz: your, politely or to several | cf03 | chg.cf03.my-your |
-| bound | poss2pl | (unwritten) | -iŋizlar, -ŋizlar (after a vowel): your (to several people, or with respect) | cf03 | chg.cf03.his-our |
+| bound | poss.pl | (unwritten) | -lar: your, of several people (after -iŋiz): pādišāhiŋizlar | cf03 | chg.cf03.his-our |
 | bound | poss2s | (unwritten) | -ŋ (after a vowel), -iŋ, -uŋ, -üŋ: your, to a friend | cf03 | chg.cf03.my-your |
 | bound | poss3 | یی | -i (after a consonant), -si (after a vowel): his, her, its, their | cf03 | chg.cf03.his-our |
 | bound | imp.sg | (unwritten) | the imperative to one person you know well: the stem alone (käl! "come!") | cf04 | chg.cf04.i-you |
@@ -198,7 +198,6 @@ verbs bar-, bär-, käl-, al-, kör-, bil-, ye-.
 | bound | pp1p | (unwritten) | -q, -k: we (after the past -di and the conditional -sa) | cf07 | chg.cf07.he-they |
 | bound | pp1s | (unwritten) | -m: I (after the past -di and the conditional -sa) | cf07 | chg.cf07.i-left |
 | bound | pp2 | (unwritten) | -ŋiz: you, politely or to several (after the past -di and the conditional -sa) | cf07 | chg.cf07.i-left |
-| bound | pp2pl | (unwritten) | -ŋlar: you, to several people (after the past -di and the conditional -sa) | cf07 | chg.cf07.he-they |
 | bound | pp2s | (unwritten) | -ŋ: you, to one person you know well (after the past -di and the conditional -sa) | cf07 | chg.cf07.i-left |
 | bound | cv-a | (unwritten) | -a, -ä (-y after a vowel): doing; with al-: can | cf08 | chg.cf08.can |
 | bound | gay | (unwritten) | -ǧay, -gäy (-qay, -käy): shall, will; let (with person endings: -ǧaymiz "we shall") | cf08 | chg.cf08.let |
