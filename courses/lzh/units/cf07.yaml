@@ -1,0 +1,785 @@
+# Classical Chinese (lzh), closed-first track, unit cf07: Can, may, must (ADR 0162; docs/rules/lzh-closed.md).
+# Written by the generator in the reference library (nabu/notes/lzh/closed/track); drafted by an LLM, every sentence REVIEW.
+# 可 and 足 with a passive verb, 可以 and 足以 active (Pulleyblank V.4a, pp. 42-43); 得 (V.5b, p. 46); the modal verbs
+# 能 欲 宜 敢 必 (XII.4, pp. 122-125); 使 the causative (V.3, p. 40); 請 (XIV.1b, p. 138); 當 (XV.4d, p. 160);
+# 其 modal and 豈 (XII.4a, p. 123; XIV.2b(ii)-(iii), pp. 142-143); 蓋 (XII.4c, p. 124); 寧 (XII.4e, p. 125).
+# 蓋有之矣，我未之見也 is Analects 4.6; 其然？豈其然乎 after Analects 14.13.
+id: cf07
+title:
+  en: Can, may, must
+cefr: A1
+nodes:
+- id: lzh.cf07.can
+  kind: lesson
+  introduces:
+  - lexeme:能
+  - lexeme:可
+  - lexeme:可以
+- id: lzh.cf07.enough
+  kind: lesson
+  introduces:
+  - lexeme:足
+  - lexeme:得
+  - lexeme:足以
+- id: lzh.cf07.want-dare-must
+  kind: lesson
+  introduces:
+  - lexeme:欲
+  - lexeme:敢
+  - lexeme:宜
+  - lexeme:必
+- id: lzh.cf07.ask-and-send
+  kind: lesson
+  introduces:
+  - lexeme:時
+  - lexeme:當
+  - lexeme:方.just
+  - lexeme:請
+  - lexeme:使
+- id: lzh.cf07.surely-not
+  kind: lesson
+  introduces:
+  - lexeme:其.modal
+  - lexeme:豈
+  - lexeme:蓋
+  - lexeme:寧
+sentences:
+- id: s.cf07.1
+  node: lzh.cf07.can
+  forms:
+    lzh-Hant/standard:
+      text: 吾能行。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 能, lexeme: 能, readings: {pinyin: néng, jyutping: nang4, baxter: nong}}, {surface: 行, lexeme: 行, readings: {
+            pinyin: xíng, jyutping: hang4, baxter: haeng}}]
+      reverse: (吾|我)能行
+  translations:
+    en: |-
+      I can walk.
+      I am able to walk.
+      I can go.
+      I'm able to go.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.2
+  node: lzh.cf07.can
+  forms:
+    lzh-Hant/standard:
+      text: 汝能學乎？
+      tokens: [{surface: 汝, lexeme: 汝, readings: {pinyin: rǔ, jyutping: jyu5, baxter: nyoX}}, {surface: 能, lexeme: 能, readings: {pinyin: néng, jyutping: nang4, baxter: nong}}, {surface: 學, lexeme: 學, readings: {
+            pinyin: xué, jyutping: hok6, baxter: haewk}}, {surface: 乎, lexeme: 乎, readings: {pinyin: hū, jyutping: fu4, baxter: hu}}]
+      reverse: (汝|爾)能學乎
+  translations:
+    en: |-
+      Can you learn?
+      Are you able to learn?
+      Can you study?
+      Are you able to study?
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.3
+  node: lzh.cf07.can
+  forms:
+    lzh-Hant/standard:
+      text: 吾不能知也。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 能, lexeme: 能, readings: {
+            pinyin: néng, jyutping: nang4, baxter: nong}}, {surface: 知, lexeme: 知, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: (吾|我)不能知[也]
+  translations:
+    en: |-
+      I cannot know it.
+      I can't know it.
+      I am not able to know it.
+      I cannot know.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.4
+  node: lzh.cf07.can
+  forms:
+    lzh-Hant/standard:
+      text: 可也。
+      tokens: [{surface: 可, lexeme: 可, readings: {pinyin: kě, jyutping: ho2, baxter: khaX}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: 可也
+  translations:
+    en: |-
+      It is acceptable.
+      That will do.
+      It's all right.
+      It is permissible.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.5
+  node: lzh.cf07.can
+  forms:
+    lzh-Hant/standard:
+      text: 山可見乎？
+      tokens: [{surface: 山, lexeme: 山, readings: {pinyin: shān, jyutping: saan1, baxter: srean}}, {surface: 可, lexeme: 可, readings: {pinyin: kě, jyutping: ho2, baxter: khaX}}, {surface: 見, lexeme: 見, readings: {
+            pinyin: jiàn, jyutping: gin3, baxter: kenH}}, {surface: 乎, lexeme: 乎, readings: {pinyin: hū, jyutping: fu4, baxter: hu}}]
+      reverse: 山可見乎
+  translations:
+    en: |-
+      Can the mountain be seen?
+      Can the mountains be seen?
+      Is the mountain visible?
+      Can one see the mountain?
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.6
+  node: lzh.cf07.can
+  forms:
+    lzh-Hant/standard:
+      text: 道不可知也。
+      tokens: [{surface: 道, lexeme: 道, readings: {pinyin: dào, jyutping: dou6, baxter: dawX}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 可, lexeme: 可, readings: {
+            pinyin: kě, jyutping: ho2, baxter: khaX}}, {surface: 知, lexeme: 知, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: 道不可知[也]
+  translations:
+    en: |-
+      The Way cannot be known.
+      The Way can't be known.
+      The Way is unknowable.
+      One cannot know the Way.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.7
+  node: lzh.cf07.can
+  forms:
+    lzh-Hant/standard:
+      text: 汝可以行矣。
+      tokens: [{surface: 汝, lexeme: 汝, readings: {pinyin: rǔ, jyutping: jyu5, baxter: nyoX}}, {surface: 可以, lexeme: 可以, readings: {pinyin: kě yǐ, jyutping: ho2 ji5, baxter: khaX yiX}}, {surface: 行, lexeme: 行,
+          readings: {pinyin: xíng, jyutping: hang4, baxter: haeng}}, {surface: 矣, lexeme: 矣, readings: {pinyin: yǐ, jyutping: ji5, baxter: hiX}}]
+      reverse: (汝|爾)可以行矣
+  translations:
+    en: |-
+      You may go now.
+      You can go now.
+      Now you may go.
+      You may go.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.8
+  node: lzh.cf07.can
+  forms:
+    lzh-Hant/standard:
+      text: 吾可以學乎？
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 可以, lexeme: 可以, readings: {pinyin: kě yǐ, jyutping: ho2 ji5, baxter: khaX yiX}}, {surface: 學, lexeme: 學,
+          readings: {pinyin: xué, jyutping: hok6, baxter: haewk}}, {surface: 乎, lexeme: 乎, readings: {pinyin: hū, jyutping: fu4, baxter: hu}}]
+      reverse: (吾|我)可以學乎
+  translations:
+    en: |-
+      May I study?
+      Can I study?
+      May I learn?
+      Am I allowed to study?
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.9
+  node: lzh.cf07.can
+  forms:
+    lzh-Hant/standard:
+      text: 人可以知道。
+      tokens: [{surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 可以, lexeme: 可以, readings: {pinyin: kě yǐ, jyutping: ho2 ji5, baxter: khaX yiX}}, {surface: 知, lexeme: 知,
+          readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}, {surface: 道, lexeme: 道, readings: {pinyin: dào, jyutping: dou6, baxter: dawX}}]
+      reverse: 人可以知道[也]
+  translations:
+    en: |-
+      People can know the Way.
+      A person can know the Way.
+      Man can know the Way.
+      One can know the Way.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.10
+  node: lzh.cf07.enough
+  forms:
+    lzh-Hant/standard:
+      text: 足矣。
+      tokens: [{surface: 足, lexeme: 足, readings: {pinyin: zú, jyutping: zuk1, baxter: tsjowk}}, {surface: 矣, lexeme: 矣, readings: {pinyin: yǐ, jyutping: ji5, baxter: hiX}}]
+      reverse: 足矣
+  translations:
+    en: |-
+      That is enough.
+      That's enough.
+      It is enough.
+      Enough.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.11
+  node: lzh.cf07.enough
+  forms:
+    lzh-Hant/standard:
+      text: 此足矣。
+      tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 足, lexeme: 足, readings: {pinyin: zú, jyutping: zuk1, baxter: tsjowk}}, {surface: 矣, lexeme: 矣, readings: {
+            pinyin: yǐ, jyutping: ji5, baxter: hiX}}]
+      reverse: (此|是)足矣
+  translations:
+    en: |-
+      This is enough.
+      This is enough now.
+      That is enough.
+      This will do.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.12
+  node: lzh.cf07.enough
+  forms:
+    lzh-Hant/standard:
+      text: 此不足言也。
+      tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 足, lexeme: 足, readings: {
+            pinyin: zú, jyutping: zuk1, baxter: tsjowk}}, {surface: 言, lexeme: 言, readings: {pinyin: yán, jyutping: jin4, baxter: ngjon}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5,
+            baxter: yaeX}}]
+      reverse: (此|是)不足言[也]
+  translations:
+    en: |-
+      This is not worth talking about.
+      This is not worth mentioning.
+      This isn't worth talking about.
+      It is not worth speaking of.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.13
+  node: lzh.cf07.enough
+  forms:
+    lzh-Hant/standard:
+      text: 吾得魚矣。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 得, lexeme: 得, readings: {pinyin: dé, jyutping: dak1, baxter: tok}}, {surface: 魚, lexeme: 魚, readings: {
+            pinyin: yú, jyutping: jyu4, baxter: ngjo}}, {surface: 矣, lexeme: 矣, readings: {pinyin: yǐ, jyutping: ji5, baxter: hiX}}]
+      reverse: (吾|我)得魚矣
+  translations:
+    en: |-
+      I have caught a fish.
+      I've caught a fish.
+      I have got a fish.
+      I caught the fish.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.14
+  node: lzh.cf07.enough
+  forms:
+    lzh-Hant/standard:
+      text: 魚不可得也。
+      tokens: [{surface: 魚, lexeme: 魚, readings: {pinyin: yú, jyutping: jyu4, baxter: ngjo}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 可, lexeme: 可, readings: {
+            pinyin: kě, jyutping: ho2, baxter: khaX}}, {surface: 得, lexeme: 得, readings: {pinyin: dé, jyutping: dak1, baxter: tok}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: 魚不可得[也]
+  translations:
+    en: |-
+      The fish cannot be caught.
+      The fish can't be caught.
+      Fish cannot be caught.
+      The fish cannot be got.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.15
+  node: lzh.cf07.enough
+  forms:
+    lzh-Hant/standard:
+      text: 吾不得見王。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 得, lexeme: 得, readings: {
+            pinyin: dé, jyutping: dak1, baxter: tok}}, {surface: 見, lexeme: 見, readings: {pinyin: jiàn, jyutping: gin3, baxter: kenH}}, {surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4,
+            baxter: hjwang}}]
+      reverse: (吾|我)不得見王
+  translations:
+    en: |-
+      I did not get to see the king.
+      I didn't get to see the king.
+      I was not able to see the king.
+      I could not see the king.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.16
+  node: lzh.cf07.enough
+  forms:
+    lzh-Hant/standard:
+      text: 此足以見其心矣。
+      tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 足以, lexeme: 足以, readings: {pinyin: zú yǐ, jyutping: zuk1 ji5, baxter: tsjowk yiX}}, {surface: 見,
+          lexeme: 見, readings: {pinyin: jiàn, jyutping: gin3, baxter: kenH}}, {surface: 其, lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 心, lexeme: 心, readings: {pinyin: xīn,
+            jyutping: sam1, baxter: sim}}, {surface: 矣, lexeme: 矣, readings: {pinyin: yǐ, jyutping: ji5, baxter: hiX}}]
+      reverse: (此|是)足以見其心矣
+  translations:
+    en: |-
+      This is enough to see his heart.
+      This is enough to show his heart.
+      From this one can see his heart.
+      This is enough to see her heart.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.17
+  node: lzh.cf07.enough
+  forms:
+    lzh-Hant/standard:
+      text: 吾子不足以為王也。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 子, lexeme: 子, readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 不, lexeme: 不, readings: {
+            pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 足以, lexeme: 足以, readings: {pinyin: zú yǐ, jyutping: zuk1 ji5, baxter: tsjowk yiX}}, {surface: 為, lexeme: 為, readings: {pinyin: wéi, jyutping: wai4,
+            baxter: hjwe}}, {surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: (吾|我)子不足以為王[也]
+  translations:
+    en: |-
+      My son is not fit to be king.
+      My son is not good enough to be king.
+      My son isn't fit to be king.
+      My son is not able to be king.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.18
+  node: lzh.cf07.enough
+  forms:
+    lzh-Hant/standard:
+      text: 汝得之矣。
+      tokens: [{surface: 汝, lexeme: 汝, readings: {pinyin: rǔ, jyutping: jyu5, baxter: nyoX}}, {surface: 得, lexeme: 得, readings: {pinyin: dé, jyutping: dak1, baxter: tok}}, {surface: 之, lexeme: 之, readings: {
+            pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 矣, lexeme: 矣, readings: {pinyin: yǐ, jyutping: ji5, baxter: hiX}}]
+      reverse: (汝|爾)得之矣
+  translations:
+    en: |-
+      You have got it.
+      You've got it.
+      You have caught it.
+      You've found it.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.19
+  node: lzh.cf07.want-dare-must
+  forms:
+    lzh-Hant/standard:
+      text: 吾欲學。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 欲, lexeme: 欲, readings: {pinyin: yù, jyutping: juk6, baxter: yowk}}, {surface: 學, lexeme: 學, readings: {
+            pinyin: xué, jyutping: hok6, baxter: haewk}}]
+      reverse: (吾|我)欲學
+  translations:
+    en: |-
+      I want to learn.
+      I want to study.
+      I wish to learn.
+      I would like to learn.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.20
+  node: lzh.cf07.want-dare-must
+  forms:
+    lzh-Hant/standard:
+      text: 子何欲？
+      tokens: [{surface: 子, lexeme: 子.you, readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 何, lexeme: 何, readings: {pinyin: hé, jyutping: ho4, baxter: ha}}, {surface: 欲, lexeme: 欲, readings: {
+            pinyin: yù, jyutping: juk6, baxter: yowk}}]
+      reverse: 子何欲
+  translations:
+    en: |-
+      What do you want, sir?
+      What do you want?
+      Sir, what do you want?
+      What do you wish for?
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.21
+  node: lzh.cf07.want-dare-must
+  forms:
+    lzh-Hant/standard:
+      text: 吾不敢言。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 敢, lexeme: 敢, readings: {
+            pinyin: gǎn, jyutping: gam2, baxter: kamX}}, {surface: 言, lexeme: 言, readings: {pinyin: yán, jyutping: jin4, baxter: ngjon}}]
+      reverse: (吾|我)不敢言
+  translations:
+    en: |-
+      I dare not speak.
+      I don't dare to speak.
+      I do not dare to speak.
+      I dare not say.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.22
+  node: lzh.cf07.want-dare-must
+  forms:
+    lzh-Hant/standard:
+      text: 弟子不敢問。
+      tokens: [{surface: 弟子, lexeme: 弟子, readings: {pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 敢, lexeme: 敢,
+          readings: {pinyin: gǎn, jyutping: gam2, baxter: kamX}}, {surface: 問, lexeme: 問, readings: {pinyin: wèn, jyutping: man6, baxter: mjunH}}]
+      reverse: 弟子不敢問
+  translations:
+    en: |-
+      The disciple did not dare ask.
+      The disciple didn't dare to ask.
+      The disciples did not dare to ask.
+      The student dared not ask.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.23
+  node: lzh.cf07.want-dare-must
+  forms:
+    lzh-Hant/standard:
+      text: 王宜行之。
+      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 宜, lexeme: 宜, readings: {pinyin: yí, jyutping: ji4, baxter: ngje}}, {surface: 行, lexeme: 行, readings: {
+            pinyin: xíng, jyutping: hang4, baxter: haeng}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}]
+      reverse: 王宜行之
+  translations:
+    en: |-
+      The king ought to put it into practice.
+      The king should put it into practice.
+      The king ought to do it.
+      The king should carry it out.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.24
+  node: lzh.cf07.want-dare-must
+  forms:
+    lzh-Hant/standard:
+      text: 不宜言也。
+      tokens: [{surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 宜, lexeme: 宜, readings: {pinyin: yí, jyutping: ji4, baxter: ngje}}, {surface: 言, lexeme: 言, readings: {
+            pinyin: yán, jyutping: jin4, baxter: ngjon}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: 不宜言[也]
+  translations:
+    en: |-
+      It is not fitting to speak.
+      One ought not to speak.
+      It is not right to speak.
+      You should not speak.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.25
+  node: lzh.cf07.want-dare-must
+  forms:
+    lzh-Hant/standard:
+      text: 王必來。
+      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 必, lexeme: 必, readings: {pinyin: bì, jyutping: bit1, baxter: pjit}}, {surface: 來, lexeme: 來,
+          readings: {pinyin: lái, jyutping: loi4, baxter: loj}}]
+      reverse: 王必來
+  translations:
+    en: |-
+      The king will surely come.
+      The king will certainly come.
+      The king is sure to come.
+      The king must come.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.26
+  node: lzh.cf07.want-dare-must
+  forms:
+    lzh-Hant/standard:
+      text: 吾必求之。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 必, lexeme: 必, readings: {pinyin: bì, jyutping: bit1, baxter: pjit}}, {surface: 求, lexeme: 求, readings: {
+            pinyin: qiú, jyutping: kau4, baxter: gjuw}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}]
+      reverse: (吾|我)必求之
+  translations:
+    en: |-
+      I will surely seek it.
+      I will certainly look for it.
+      I must seek it.
+      I'll surely look for it.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.27
+  node: lzh.cf07.want-dare-must
+  forms:
+    lzh-Hant/standard:
+      text: 弟子欲見子而不敢言。
+      tokens: [{surface: 弟子, lexeme: 弟子, readings: {pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 欲, lexeme: 欲, readings: {pinyin: yù, jyutping: juk6, baxter: yowk}}, {surface: 見, lexeme: 見,
+          readings: {pinyin: jiàn, jyutping: gin3, baxter: kenH}}, {surface: 子, lexeme: 子, readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 而, lexeme: 而, readings: {pinyin: ér, jyutping: ji4,
+            baxter: nyi}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 敢, lexeme: 敢, readings: {pinyin: gǎn, jyutping: gam2, baxter: kamX}}, {surface: 言, lexeme: 言,
+          readings: {pinyin: yán, jyutping: jin4, baxter: ngjon}}]
+      reverse: 弟子欲見子而不敢言
+  translations:
+    en: |-
+      The disciple wanted to see the Master but did not dare say so.
+      The disciple wanted to see the Master but dared not say so.
+      The disciple wished to see the Master but did not dare to speak.
+      The disciple wanted to see the Master but didn't dare to say.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.28
+  node: lzh.cf07.ask-and-send
+  forms:
+    lzh-Hant/standard:
+      text: 此其時也。
+      tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 其, lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 時, lexeme: 時, readings: {
+            pinyin: shí, jyutping: si4, baxter: dzyi}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: (此|是)其時[也]
+  translations:
+    en: |-
+      This is its time.
+      Now is the time.
+      This is the right time.
+      This is the time for it.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.29
+  node: lzh.cf07.ask-and-send
+  forms:
+    lzh-Hant/standard:
+      text: 汝當學。
+      tokens: [{surface: 汝, lexeme: 汝, readings: {pinyin: rǔ, jyutping: jyu5, baxter: nyoX}}, {surface: 當, lexeme: 當, readings: {pinyin: dāng, jyutping: dong1, baxter: tang}}, {surface: 學, lexeme: 學, readings: {
+            pinyin: xué, jyutping: hok6, baxter: haewk}}]
+      reverse: (汝|爾)當學
+  translations:
+    en: |-
+      You ought to study.
+      You should study.
+      You ought to learn.
+      You should learn.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.30
+  node: lzh.cf07.ask-and-send
+  forms:
+    lzh-Hant/standard:
+      text: 當是時，王方死。
+      tokens: [{surface: 當, lexeme: 當, readings: {pinyin: dāng, jyutping: dong1, baxter: tang}}, {surface: 是, lexeme: 是, readings: {pinyin: shì, jyutping: si6, baxter: dzyeX}}, {surface: 時, lexeme: 時, readings: {
+            pinyin: shí, jyutping: si4, baxter: dzyi}}, {surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 方, lexeme: 方.just, readings: {pinyin: fāng, jyutping: fong1,
+            baxter: pjang}}, {surface: 死, lexeme: 死, readings: {pinyin: sǐ, jyutping: sei2, baxter: sijX}}]
+      reverse: 當是時[也]王方死
+  translations:
+    en: |-
+      At that time, the king had just died.
+      At this time the king had just died.
+      At that time the king was just dying.
+      Just then the king had died.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.31
+  node: lzh.cf07.ask-and-send
+  forms:
+    lzh-Hant/standard:
+      text: 請問。
+      tokens: [{surface: 請, lexeme: 請, readings: {pinyin: qǐng, jyutping: cing2, baxter: tshjengX}}, {surface: 問, lexeme: 問, readings: {pinyin: wèn, jyutping: man6, baxter: mjunH}}]
+      reverse: 請問
+  translations:
+    en: |-
+      May I ask?
+      Allow me to ask.
+      Let me ask.
+      Please may I ask?
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.32
+  node: lzh.cf07.ask-and-send
+  forms:
+    lzh-Hant/standard:
+      text: 吾請見王。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 請, lexeme: 請, readings: {pinyin: qǐng, jyutping: cing2, baxter: tshjengX}}, {surface: 見, lexeme: 見,
+          readings: {pinyin: jiàn, jyutping: gin3, baxter: kenH}}, {surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}]
+      reverse: (吾|我)請見王
+  translations:
+    en: |-
+      I ask to see the king.
+      I request to see the king.
+      Please let me see the king.
+      I ask to have an audience with the king.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.33
+  node: lzh.cf07.ask-and-send
+  forms:
+    lzh-Hant/standard:
+      text: 王使人問之。
+      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 使, lexeme: 使, readings: {pinyin: shǐ, jyutping: si2, baxter: sriX}}, {surface: 人, lexeme: 人,
+          readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 問, lexeme: 問, readings: {pinyin: wèn, jyutping: man6, baxter: mjunH}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1,
+            baxter: tsyi}}]
+      reverse: 王使人問之
+  translations:
+    en: |-
+      The king sent someone to ask him.
+      The king had someone ask him.
+      The king sent a man to ask him.
+      The king had someone ask about it.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.34
+  node: lzh.cf07.ask-and-send
+  forms:
+    lzh-Hant/standard:
+      text: 王使我來。
+      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 使, lexeme: 使, readings: {pinyin: shǐ, jyutping: si2, baxter: sriX}}, {surface: 我, lexeme: 我,
+          readings: {pinyin: wǒ, jyutping: ngo5, baxter: ngaX}}, {surface: 來, lexeme: 來, readings: {pinyin: lái, jyutping: loi4, baxter: loj}}]
+      reverse: 王使我來
+  translations:
+    en: |-
+      The king sent me.
+      The king made me come.
+      The king had me come.
+      The king sent me here.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.35
+  node: lzh.cf07.ask-and-send
+  forms:
+    lzh-Hant/standard:
+      text: 子使弟子學。
+      tokens: [{surface: 子, lexeme: 子, readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 使, lexeme: 使, readings: {pinyin: shǐ, jyutping: si2, baxter: sriX}}, {surface: 弟子, lexeme: 弟子, readings: {
+            pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 學, lexeme: 學, readings: {pinyin: xué, jyutping: hok6, baxter: haewk}}]
+      reverse: 子使弟子學
+  translations:
+    en: |-
+      The Master had his disciples study.
+      The Master made the disciples study.
+      The Master had the disciple study.
+      The Master made his disciple learn.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.36
+  node: lzh.cf07.surely-not
+  forms:
+    lzh-Hant/standard:
+      text: 其然乎？
+      tokens: [{surface: 其, lexeme: 其.modal, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 然, lexeme: 然, readings: {pinyin: rán, jyutping: jin4, baxter: nyen}}, {surface: 乎, lexeme: 乎,
+          readings: {pinyin: hū, jyutping: fu4, baxter: hu}}]
+      reverse: 其然乎
+  translations:
+    en: |-
+      Is that perhaps so?
+      Could that be so?
+      Perhaps it is so?
+      Is it really so?
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.37
+  node: lzh.cf07.surely-not
+  forms:
+    lzh-Hant/standard:
+      text: 王其來乎？
+      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 其, lexeme: 其.modal, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 來, lexeme: 來,
+          readings: {pinyin: lái, jyutping: loi4, baxter: loj}}, {surface: 乎, lexeme: 乎, readings: {pinyin: hū, jyutping: fu4, baxter: hu}}]
+      reverse: 王其來乎
+  translations:
+    en: |-
+      Perhaps the king will come?
+      Will the king perhaps come?
+      Might the king come?
+      Surely the king will come?
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.38
+  node: lzh.cf07.surely-not
+  forms:
+    lzh-Hant/standard:
+      text: 豈其然乎？
+      tokens: [{surface: 豈, lexeme: 豈, readings: {pinyin: qǐ, jyutping: hei2, baxter: khj+jX}}, {surface: 其, lexeme: 其.modal, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 然, lexeme: 然,
+          readings: {pinyin: rán, jyutping: jin4, baxter: nyen}}, {surface: 乎, lexeme: 乎, readings: {pinyin: hū, jyutping: fu4, baxter: hu}}]
+      reverse: 豈其然(乎|哉)
+  translations:
+    en: |-
+      How could it be so?
+      How could that be so?
+      Could it really be so?
+      Surely it is not so!
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.39
+  node: lzh.cf07.surely-not
+  forms:
+    lzh-Hant/standard:
+      text: 吾豈敢言哉？
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 豈, lexeme: 豈, readings: {pinyin: qǐ, jyutping: hei2, baxter: khj+jX}}, {surface: 敢, lexeme: 敢, readings: {
+            pinyin: gǎn, jyutping: gam2, baxter: kamX}}, {surface: 言, lexeme: 言, readings: {pinyin: yán, jyutping: jin4, baxter: ngjon}}, {surface: 哉, lexeme: 哉, readings: {pinyin: zāi, jyutping: zoi1,
+            baxter: tsoj}}]
+      reverse: (吾|我)豈敢言(哉|乎)
+  translations:
+    en: |-
+      How would I dare to speak?
+      How could I dare to speak?
+      How would I dare speak?
+      How dare I speak?
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.40
+  node: lzh.cf07.surely-not
+  forms:
+    lzh-Hant/standard:
+      text: 蓋有之矣。
+      tokens: [{surface: 蓋, lexeme: 蓋, readings: {pinyin: gài, jyutping: goi3, baxter: kajH}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 之, lexeme: 之, readings: {
+            pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 矣, lexeme: 矣, readings: {pinyin: yǐ, jyutping: ji5, baxter: hiX}}]
+      reverse: 蓋有之矣
+  translations:
+    en: |-
+      There probably are such cases.
+      Perhaps there are some.
+      There are probably some.
+      Probably there is such a thing.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.41
+  node: lzh.cf07.surely-not
+  forms:
+    lzh-Hant/standard:
+      text: 蓋有之矣，我未之見也。
+      tokens: [{surface: 蓋, lexeme: 蓋, readings: {pinyin: gài, jyutping: goi3, baxter: kajH}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 之, lexeme: 之, readings: {
+            pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 矣, lexeme: 矣, readings: {pinyin: yǐ, jyutping: ji5, baxter: hiX}}, {surface: 我, lexeme: 我, readings: {pinyin: wǒ, jyutping: ngo5, baxter: ngaX}},
+        {surface: 未, lexeme: 未, readings: {pinyin: wèi, jyutping: mei6, baxter: mj+jH}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 見, lexeme: 見, readings: {
+            pinyin: jiàn, jyutping: gin3, baxter: kenH}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: 蓋有之矣(我|吾)未之見[也]
+  translations:
+    en: |-
+      There probably are such cases, but I have not seen one.
+      There are probably some; I have never seen one.
+      Perhaps there are some, but I have not yet seen one.
+      There may be such cases, but I haven't seen one yet.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.42
+  node: lzh.cf07.surely-not
+  forms:
+    lzh-Hant/standard:
+      text: 吾寧死。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 寧, lexeme: 寧, readings: {pinyin: nìng, jyutping: ning6, baxter: nengH}}, {surface: 死, lexeme: 死, readings: {
+            pinyin: sǐ, jyutping: sei2, baxter: sijX}}]
+      reverse: (吾|我)寧死
+  translations:
+    en: |-
+      I would rather die.
+      I'd rather die.
+      I had rather die.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf07.43
+  node: lzh.cf07.surely-not
+  forms:
+    lzh-Hant/standard:
+      text: 吾寧死，不為小人。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 寧, lexeme: 寧, readings: {pinyin: nìng, jyutping: ning6, baxter: nengH}}, {surface: 死, lexeme: 死, readings: {
+            pinyin: sǐ, jyutping: sei2, baxter: sijX}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 為, lexeme: 為, readings: {pinyin: wéi, jyutping: wai4, baxter: hjwe}},
+        {surface: 小人, lexeme: 小人, readings: {pinyin: xiǎo rén, jyutping: siu2 jan4, baxter: sjewX nyin}}]
+      reverse: (吾|我)寧死(不|無)為小人
+  translations:
+    en: |-
+      I would rather die than be a petty man.
+      I'd rather die than be a petty man.
+      I would rather die than become a petty man.
+      I'd rather die than be a petty person.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft

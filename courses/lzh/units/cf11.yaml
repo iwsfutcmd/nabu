@@ -1,0 +1,449 @@
+# Classical Chinese (lzh), closed-first track, unit cf11: Rarer and later words (ADR 0162; docs/rules/lzh-closed.md).
+# Written by the generator in the reference library (nabu/notes/lzh/closed/track); drafted by an LLM, every sentence REVIEW.
+# 是 the post-classical copula (Pulleyblank III.1b, p. 17: Han and later; the sentences are in that later style, each
+# accepting the classical A，B也 too); 咸 and 悉 'all' (XIII.1c, p. 127; XIII.1g, p. 131); 益 and 最 (no section; Kroll);
+# 殆 'probably' (XII.4b, p. 124). 靡 and 罔 'there is none' (XI.2d, h, pp. 109-110) are left out: archaic (Odes,
+# Documents), and no natural prose sentence of this track's words uses them.
+id: cf11
+title:
+  en: Rarer and later words
+cefr: A1
+nodes:
+- id: lzh.cf11.is
+  kind: lesson
+  introduces:
+  - lexeme:是.cop
+- id: lzh.cf11.all
+  kind: lesson
+  introduces:
+  - lexeme:咸
+  - lexeme:悉
+- id: lzh.cf11.more-most
+  kind: lesson
+  introduces:
+  - lexeme:益
+  - lexeme:最
+- id: lzh.cf11.probably
+  kind: lesson
+  introduces:
+  - lexeme:殆.prob
+sentences:
+- id: s.cf11.1
+  node: lzh.cf11.is
+  forms:
+    lzh-Hant/standard:
+      text: 此是吾父。
+      tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 是, lexeme: 是.cop, readings: {pinyin: shì, jyutping: si6, baxter: dzyeX}}, {surface: 吾, lexeme: 吾,
+          readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 父, lexeme: 父, readings: {pinyin: fù, jyutping: fu6, baxter: bjuX}}]
+      reverse: |-
+        此是(吾|我)父
+        此(吾|我)父[也]
+  translations:
+    en: |-
+      This is my father.
+      He is my father.
+      This is our father.
+      That is my father.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf11.2
+  node: lzh.cf11.is
+  forms:
+    lzh-Hant/standard:
+      text: 汝是何人？
+      tokens: [{surface: 汝, lexeme: 汝, readings: {pinyin: rǔ, jyutping: jyu5, baxter: nyoX}}, {surface: 是, lexeme: 是.cop, readings: {pinyin: shì, jyutping: si6, baxter: dzyeX}}, {surface: 何, lexeme: 何,
+          readings: {pinyin: hé, jyutping: ho4, baxter: ha}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}]
+      reverse: (汝|爾)是何人
+  translations:
+    en: |-
+      Who are you?
+      What man are you?
+      What sort of person are you?
+      Who are you, then?
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf11.3
+  node: lzh.cf11.is
+  forms:
+    lzh-Hant/standard:
+      text: 吾是王之弟子。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 是, lexeme: 是.cop, readings: {pinyin: shì, jyutping: si6, baxter: dzyeX}}, {surface: 王, lexeme: 王, readings: {
+            pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 之, lexeme: 之.de, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 弟子, lexeme: 弟子, readings: {pinyin: dì zǐ, jyutping: dai6
+              zi2, baxter: dejX tsiX}}]
+      reverse: |-
+        (吾|我)是王之弟子
+        (吾|我)王之弟子[也]
+  translations:
+    en: |-
+      I am the king's disciple.
+      I am a disciple of the king.
+      I'm the king's student.
+      I am one of the king's disciples.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf11.4
+  node: lzh.cf11.is
+  forms:
+    lzh-Hant/standard:
+      text: 此是君子之道。
+      tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 是, lexeme: 是.cop, readings: {pinyin: shì, jyutping: si6, baxter: dzyeX}}, {surface: 君子, lexeme: 君子,
+          readings: {pinyin: jūn zǐ, jyutping: gwan1 zi2, baxter: kjun tsiX}}, {surface: 之, lexeme: 之.de, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 道, lexeme: 道, readings: {pinyin: dào,
+            jyutping: dou6, baxter: dawX}}]
+      reverse: |-
+        此是君子之道
+        此君子之道[也]
+  translations:
+    en: |-
+      This is the way of the gentleman.
+      This is the gentleman's Way.
+      This is the Way of a gentleman.
+      This is the way of gentlemen.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf11.5
+  node: lzh.cf11.is
+  forms:
+    lzh-Hant/standard:
+      text: 彼是小人，此是君子。
+      tokens: [{surface: 彼, lexeme: 彼, readings: {pinyin: bǐ, jyutping: bei2, baxter: pjeX}}, {surface: 是, lexeme: 是.cop, readings: {pinyin: shì, jyutping: si6, baxter: dzyeX}}, {surface: 小人, lexeme: 小人,
+          readings: {pinyin: xiǎo rén, jyutping: siu2 jan4, baxter: sjewX nyin}}, {surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 是, lexeme: 是.cop, readings: {
+            pinyin: shì, jyutping: si6, baxter: dzyeX}}, {surface: 君子, lexeme: 君子, readings: {pinyin: jūn zǐ, jyutping: gwan1 zi2, baxter: kjun tsiX}}]
+      reverse: |-
+        彼是小人此是君子
+        彼小人也此君子也
+  translations:
+    en: |-
+      That one is a petty man; this one is a gentleman.
+      He is a petty man, and this one is a gentleman.
+      That man is a petty man; this man is a gentleman.
+      That one is a petty person, this one a gentleman.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf11.6
+  node: lzh.cf11.is
+  forms:
+    lzh-Hant/standard:
+      text: 今日是何日？
+      tokens: [{surface: 今, lexeme: 今, readings: {pinyin: jīn, jyutping: gam1, baxter: kim}}, {surface: 日, lexeme: 日, readings: {pinyin: rì, jyutping: jat6, baxter: nyit}}, {surface: 是, lexeme: 是.cop, readings: {
+            pinyin: shì, jyutping: si6, baxter: dzyeX}}, {surface: 何, lexeme: 何, readings: {pinyin: hé, jyutping: ho4, baxter: ha}}, {surface: 日, lexeme: 日, readings: {pinyin: rì, jyutping: jat6, baxter: nyit}}]
+      reverse: 今日是何日
+  translations:
+    en: |-
+      What day is today?
+      What day is it today?
+      Which day is today?
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf11.7
+  node: lzh.cf11.all
+  forms:
+    lzh-Hant/standard:
+      text: 弟子咸來。
+      tokens: [{surface: 弟子, lexeme: 弟子, readings: {pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 咸, lexeme: 咸, readings: {pinyin: xián, jyutping: haam4, baxter: heam}}, {surface: 來,
+          lexeme: 來, readings: {pinyin: lái, jyutping: loi4, baxter: loj}}]
+      reverse: 弟子(咸|皆)來
+  translations:
+    en: |-
+      The disciples all came.
+      All the disciples came.
+      The disciples have all come.
+      Every disciple came.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf11.8
+  node: lzh.cf11.all
+  forms:
+    lzh-Hant/standard:
+      text: 諸弟子咸笑。
+      tokens: [{surface: 諸, lexeme: 諸, readings: {pinyin: zhū, jyutping: zyu1, baxter: tsyo}}, {surface: 弟子, lexeme: 弟子, readings: {pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 咸, lexeme: 咸,
+          readings: {pinyin: xián, jyutping: haam4, baxter: heam}}, {surface: 笑, lexeme: 笑, readings: {pinyin: xiào, jyutping: siu3, baxter: sjewH}}]
+      reverse: 諸弟子(咸|皆)笑
+  translations:
+    en: |-
+      The disciples all laughed.
+      All the disciples laughed.
+      The various disciples all laughed.
+      The disciples all laugh.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf11.9
+  node: lzh.cf11.all
+  forms:
+    lzh-Hant/standard:
+      text: 國人咸知之。
+      tokens: [{surface: 國, lexeme: 國, readings: {pinyin: guó, jyutping: gwok3, baxter: kwok}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 咸, lexeme: 咸, readings: {
+            pinyin: xián, jyutping: haam4, baxter: heam}}, {surface: 知, lexeme: 知, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}]
+      reverse: 國人(咸|皆)知之
+  translations:
+    en: |-
+      The people of the state all knew it.
+      Everyone in the state knew it.
+      The people of the country all know it.
+      All the people of the state knew about it.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf11.10
+  node: lzh.cf11.all
+  forms:
+    lzh-Hant/standard:
+      text: 吾悉知之矣。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 悉, lexeme: 悉, readings: {pinyin: xī, jyutping: sik1, baxter: sit}}, {surface: 知, lexeme: 知, readings: {
+            pinyin: zhī, jyutping: zi1, baxter: trje}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 矣, lexeme: 矣, readings: {pinyin: yǐ, jyutping: ji5, baxter: hiX}}]
+      reverse: (吾|我)(悉|盡)知之矣
+  translations:
+    en: |-
+      I know all of it.
+      I know it all now.
+      I know it completely.
+      I have learned all of it.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf11.11
+  node: lzh.cf11.all
+  forms:
+    lzh-Hant/standard:
+      text: 王悉問之。
+      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 悉, lexeme: 悉, readings: {pinyin: xī, jyutping: sik1, baxter: sit}}, {surface: 問, lexeme: 問, readings: {
+            pinyin: wèn, jyutping: man6, baxter: mjunH}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}]
+      reverse: 王悉問之
+  translations:
+    en: |-
+      The king asked about all of it.
+      The king asked about everything.
+      The king questioned them all.
+      The king asked all of them.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf11.12
+  node: lzh.cf11.all
+  forms:
+    lzh-Hant/standard:
+      text: 其弟子悉來。
+      tokens: [{surface: 其, lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 弟子, lexeme: 弟子, readings: {pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 悉, lexeme: 悉,
+          readings: {pinyin: xī, jyutping: sik1, baxter: sit}}, {surface: 來, lexeme: 來, readings: {pinyin: lái, jyutping: loi4, baxter: loj}}]
+      reverse: 其弟子(悉|咸|皆)來
+  translations:
+    en: |-
+      His disciples all came.
+      All his disciples came.
+      His disciples came, every one of them.
+      All of his students came.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf11.13
+  node: lzh.cf11.more-most
+  forms:
+    lzh-Hant/standard:
+      text: 其國益富。
+      tokens: [{surface: 其, lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 國, lexeme: 國, readings: {pinyin: guó, jyutping: gwok3, baxter: kwok}}, {surface: 益, lexeme: 益, readings: {
+            pinyin: yì, jyutping: jik1, baxter: '''jiek'}}, {surface: 富, lexeme: 富, readings: {pinyin: fù, jyutping: fu3, baxter: pjuwH}}]
+      reverse: 其國益富
+  translations:
+    en: |-
+      His state grew richer and richer.
+      His state became ever richer.
+      Their state grew more and more wealthy.
+      His country became richer and richer.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf11.14
+  node: lzh.cf11.more-most
+  forms:
+    lzh-Hant/standard:
+      text: 王益強。
+      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 益, lexeme: 益, readings: {pinyin: yì, jyutping: jik1, baxter: '''jiek'}}, {surface: 強, lexeme: 強,
+          readings: {pinyin: qiáng, jyutping: koeng4, baxter: gjang}}]
+      reverse: 王益強
+  translations:
+    en: |-
+      The king grew stronger and stronger.
+      The king became ever stronger.
+      The king grew stronger still.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf11.15
+  node: lzh.cf11.more-most
+  forms:
+    lzh-Hant/standard:
+      text: 弟子益多。
+      tokens: [{surface: 弟子, lexeme: 弟子, readings: {pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 益, lexeme: 益, readings: {pinyin: yì, jyutping: jik1, baxter: '''jiek'}}, {surface: 多,
+          lexeme: 多, readings: {pinyin: duō, jyutping: do1, baxter: ta}}]
+      reverse: 弟子益多
+  translations:
+    en: |-
+      The disciples became more and more numerous.
+      There were more and more disciples.
+      The disciples grew ever more numerous.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf11.16
+  node: lzh.cf11.more-most
+  forms:
+    lzh-Hant/standard:
+      text: 此最善。
+      tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 最, lexeme: 最, readings: {pinyin: zuì, jyutping: zeoi3, baxter: tswajH}}, {surface: 善, lexeme: 善,
+          readings: {pinyin: shàn, jyutping: sin6, baxter: dzyenX}}]
+      reverse: 此最善
+  translations:
+    en: |-
+      This is the best.
+      This is the very best.
+      This one is best.
+      This is the most excellent.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf11.17
+  node: lzh.cf11.more-most
+  forms:
+    lzh-Hant/standard:
+      text: 其馬最大。
+      tokens: [{surface: 其, lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 馬, lexeme: 馬, readings: {pinyin: mǎ, jyutping: maa5, baxter: maeX}}, {surface: 最, lexeme: 最, readings: {
+            pinyin: zuì, jyutping: zeoi3, baxter: tswajH}}, {surface: 大, lexeme: 大, readings: {pinyin: dà, jyutping: daai6, baxter: daH}}]
+      reverse: 其馬最大
+  translations:
+    en: |-
+      His horse is the biggest.
+      His horse is the largest.
+      Their horse is the biggest.
+      Her horse is the biggest.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf11.18
+  node: lzh.cf11.more-most
+  forms:
+    lzh-Hant/standard:
+      text: 此山最遠。
+      tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 山, lexeme: 山, readings: {pinyin: shān, jyutping: saan1, baxter: srean}}, {surface: 最, lexeme: 最,
+          readings: {pinyin: zuì, jyutping: zeoi3, baxter: tswajH}}, {surface: 遠, lexeme: 遠, readings: {pinyin: yuǎn, jyutping: jyun5, baxter: hjwonX}}]
+      reverse: 此山最遠
+  translations:
+    en: |-
+      This mountain is the farthest.
+      This mountain is the most distant.
+      This mountain is farthest away.
+      This hill is the farthest.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf11.19
+  node: lzh.cf11.probably
+  forms:
+    lzh-Hant/standard:
+      text: 王殆不來矣。
+      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 殆, lexeme: 殆.prob, readings: {pinyin: dài, jyutping: toi5, baxter: dojX}}, {surface: 不, lexeme: 不,
+          readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 來, lexeme: 來, readings: {pinyin: lái, jyutping: loi4, baxter: loj}}, {surface: 矣, lexeme: 矣, readings: {pinyin: yǐ, jyutping: ji5,
+            baxter: hiX}}]
+      reverse: 王殆不來矣
+  translations:
+    en: |-
+      The king probably won't come.
+      The king will probably not come.
+      Probably the king will not come now.
+      The king is probably not coming.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf11.20
+  node: lzh.cf11.probably
+  forms:
+    lzh-Hant/standard:
+      text: 此殆君子也。
+      tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 殆, lexeme: 殆.prob, readings: {pinyin: dài, jyutping: toi5, baxter: dojX}}, {surface: 君子, lexeme: 君子,
+          readings: {pinyin: jūn zǐ, jyutping: gwan1 zi2, baxter: kjun tsiX}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: (此|是)殆君子[也]
+  translations:
+    en: |-
+      This is probably a gentleman.
+      This must be a gentleman.
+      He is probably a gentleman.
+      This is probably the gentleman.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf11.21
+  node: lzh.cf11.probably
+  forms:
+    lzh-Hant/standard:
+      text: 其父殆死矣。
+      tokens: [{surface: 其, lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 父, lexeme: 父, readings: {pinyin: fù, jyutping: fu6, baxter: bjuX}}, {surface: 殆, lexeme: 殆.prob, readings: {
+            pinyin: dài, jyutping: toi5, baxter: dojX}}, {surface: 死, lexeme: 死, readings: {pinyin: sǐ, jyutping: sei2, baxter: sijX}}, {surface: 矣, lexeme: 矣, readings: {pinyin: yǐ, jyutping: ji5, baxter: hiX}}]
+      reverse: 其父殆死矣
+  translations:
+    en: |-
+      His father has probably died.
+      His father is probably dead.
+      His father has probably died by now.
+      Her father is probably dead.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf11.22
+  node: lzh.cf11.probably
+  forms:
+    lzh-Hant/standard:
+      text: 吾殆不能行矣。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 殆, lexeme: 殆.prob, readings: {pinyin: dài, jyutping: toi5, baxter: dojX}}, {surface: 不, lexeme: 不, readings: {
+            pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 能, lexeme: 能, readings: {pinyin: néng, jyutping: nang4, baxter: nong}}, {surface: 行, lexeme: 行, readings: {pinyin: xíng, jyutping: hang4,
+            baxter: haeng}}, {surface: 矣, lexeme: 矣, readings: {pinyin: yǐ, jyutping: ji5, baxter: hiX}}]
+      reverse: (吾|我)殆不能行矣
+  translations:
+    en: |-
+      I probably cannot walk any more.
+      I probably can't go on.
+      I am probably no longer able to walk.
+      I probably can't walk any more.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf11.23
+  node: lzh.cf11.probably
+  forms:
+    lzh-Hant/standard:
+      text: 汝殆未之知也。
+      tokens: [{surface: 汝, lexeme: 汝, readings: {pinyin: rǔ, jyutping: jyu5, baxter: nyoX}}, {surface: 殆, lexeme: 殆.prob, readings: {pinyin: dài, jyutping: toi5, baxter: dojX}}, {surface: 未, lexeme: 未,
+          readings: {pinyin: wèi, jyutping: mei6, baxter: mj+jH}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 知, lexeme: 知, readings: {pinyin: zhī, jyutping: zi1,
+            baxter: trje}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: (汝|爾)殆未之知[也]
+  translations:
+    en: |-
+      You probably do not know it yet.
+      You probably don't know it yet.
+      You probably have not yet learned it.
+      You likely don't know it yet.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf11.24
+  node: lzh.cf11.probably
+  forms:
+    lzh-Hant/standard:
+      text: 此殆天也。
+      tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 殆, lexeme: 殆.prob, readings: {pinyin: dài, jyutping: toi5, baxter: dojX}}, {surface: 天, lexeme: 天,
+          readings: {pinyin: tiān, jyutping: tin1, baxter: then}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: (此|是)殆天[也]
+  translations:
+    en: |-
+      This is probably Heaven.
+      This is probably Heaven's doing.
+      This must be Heaven's will.
+      It is probably Heaven.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft

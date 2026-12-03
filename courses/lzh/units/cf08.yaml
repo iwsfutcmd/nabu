@@ -1,0 +1,721 @@
+# Classical Chinese (lzh), closed-first track, unit cf08: The one who, what (ADR 0162; docs/rules/lzh-closed.md).
+# Written by the generator in the reference library (nabu/notes/lzh/closed/track); drafted by an LLM, every sentence REVIEW.
+# 者 and 所 (Pulleyblank VII.2c-d, pp. 66-68), 所以 and 所謂 (VII.2d, p. 68); 有 … 者 (IV.7, pp. 30-31); 自 and 相
+# (XIII.4, p. 136), 己 (IX.1d, p. 83); 予 and 若 'you' (IX.1a-b, pp. 76-77); 斯 茲 夫 (IX.2d-e, h, pp. 88-89; VIII.5d, p. 74);
+# final 夫 (XIV.2b(vi), p. 145); 為 A V, the passive (IV.9b, pp. 36-38).
+# From the classics: 知者不言，言者不知 (Laozi 56); 自知者明 and 知人者智，自知者明 (Laozi 33); 君子求諸己，小人求諸人
+# (Analects 15.21); 予欲無言 (Analects 17.19); 命矣夫 (Analects 6.10).
+id: cf08
+title:
+  en: 'The one who, what: 者, 所, oneself'
+cefr: A1
+nodes:
+- id: lzh.cf08.the-one-who
+  kind: lesson
+  introduces:
+  - lexeme:者
+  - rule:you-zhe
+  - lexeme:所
+- id: lzh.cf08.what-is-called
+  kind: lesson
+  introduces:
+  - lexeme:謂
+  - lexeme:所謂
+  - lexeme:所以
+- id: lzh.cf08.oneself
+  kind: lesson
+  introduces:
+  - lexeme:自.self
+  - lexeme:明
+  - lexeme:智
+  - lexeme:己
+  - lexeme:相
+- id: lzh.cf08.i-you-this
+  kind: lesson
+  introduces:
+  - lexeme:予
+  - lexeme:若.you
+  - lexeme:夫.fu
+  - lexeme:命
+  - lexeme:夫.excl
+- id: lzh.cf08.here-and-by
+  kind: lesson
+  introduces:
+  - lexeme:茲
+  - rule:wei-passive
+  - lexeme:天下
+sentences:
+- id: s.cf08.1
+  node: lzh.cf08.the-one-who
+  forms:
+    lzh-Hant/standard:
+      text: 來者，誰也？
+      tokens: [{surface: 來, lexeme: 來, readings: {pinyin: lái, jyutping: loi4, baxter: loj}}, {surface: 者, lexeme: 者, readings: {pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}, {surface: 誰, lexeme: 誰, readings: {
+            pinyin: shuí, jyutping: seoi4, baxter: dzywij}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: 來者誰[也]
+  translations:
+    en: |-
+      Who is the one coming?
+      Who is the one who has come?
+      Who is it that is coming?
+      Who has come?
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.2
+  node: lzh.cf08.the-one-who
+  forms:
+    lzh-Hant/standard:
+      text: 知者不言。
+      tokens: [{surface: 知, lexeme: 知, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}, {surface: 者, lexeme: 者, readings: {pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}, {surface: 不, lexeme: 不, readings: {
+            pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 言, lexeme: 言, readings: {pinyin: yán, jyutping: jin4, baxter: ngjon}}]
+      reverse: 知者不言
+  translations:
+    en: |-
+      Those who know do not speak.
+      Those who know don't speak.
+      The one who knows does not speak.
+      He who knows does not speak.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.3
+  node: lzh.cf08.the-one-who
+  forms:
+    lzh-Hant/standard:
+      text: 知者不言，言者不知。
+      tokens: [{surface: 知, lexeme: 知, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}, {surface: 者, lexeme: 者, readings: {pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}, {surface: 不, lexeme: 不, readings: {
+            pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 言, lexeme: 言, readings: {pinyin: yán, jyutping: jin4, baxter: ngjon}}, {surface: 言, lexeme: 言, readings: {pinyin: yán, jyutping: jin4, baxter: ngjon}},
+        {surface: 者, lexeme: 者, readings: {pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 知, lexeme: 知, readings: {
+            pinyin: zhī, jyutping: zi1, baxter: trje}}]
+      reverse: 知者不言言者不知
+  translations:
+    en: |-
+      Those who know do not speak; those who speak do not know.
+      Those who know don't speak, and those who speak don't know.
+      He who knows does not speak; he who speaks does not know.
+      The one who knows does not speak; the one who speaks does not know.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.4
+  node: lzh.cf08.the-one-who
+  forms:
+    lzh-Hant/standard:
+      text: 知之者不如樂之者。
+      tokens: [{surface: 知, lexeme: 知, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 者, lexeme: 者, readings: {
+            pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 如, lexeme: 如, readings: {pinyin: rú, jyutping: jyu4, baxter: nyo}},
+        {surface: 樂, lexeme: 樂, readings: {pinyin: lè, jyutping: lok6, baxter: lak}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 者, lexeme: 者, readings: {pinyin: zhě,
+            jyutping: ze2, baxter: tsyaeX}}]
+      reverse: 知之者不如樂之者
+  translations:
+    en: |-
+      Those who know it are not as good as those who delight in it.
+      Knowing it is not as good as delighting in it.
+      Those who know it are not equal to those who take joy in it.
+      He who knows it is not as good as he who delights in it.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.5
+  node: lzh.cf08.the-one-who
+  uses:
+  - rule:you-zhe
+  forms:
+    lzh-Hant/standard:
+      text: 弟子有問者。
+      tokens: [{surface: 弟子, lexeme: 弟子, readings: {pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 問,
+          lexeme: 問, readings: {pinyin: wèn, jyutping: man6, baxter: mjunH}}, {surface: 者, lexeme: 者, readings: {pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}]
+      reverse: 弟子有問者
+  translations:
+    en: |-
+      Among the disciples there was one who asked.
+      One of the disciples asked.
+      There was a disciple who asked.
+      Some of the disciples asked.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.6
+  node: lzh.cf08.the-one-who
+  forms:
+    lzh-Hant/standard:
+      text: 此吾所欲也。
+      tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 所, lexeme: 所, readings: {
+            pinyin: suǒ, jyutping: so2, baxter: srjoX}}, {surface: 欲, lexeme: 欲, readings: {pinyin: yù, jyutping: juk6, baxter: yowk}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: (此|是)(吾|我)所欲[也]
+  translations:
+    en: |-
+      This is what I want.
+      This is what I desire.
+      It is what I want.
+      This is what I wish for.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.7
+  node: lzh.cf08.the-one-who
+  forms:
+    lzh-Hant/standard:
+      text: 王之所求，非富也。
+      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 之, lexeme: 之.de, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 所, lexeme: 所,
+          readings: {pinyin: suǒ, jyutping: so2, baxter: srjoX}}, {surface: 求, lexeme: 求, readings: {pinyin: qiú, jyutping: kau4, baxter: gjuw}}, {surface: 非, lexeme: 非, readings: {pinyin: fēi, jyutping: fei1,
+            baxter: pj+j}}, {surface: 富, lexeme: 富, readings: {pinyin: fù, jyutping: fu3, baxter: pjuwH}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: 王之所求非富[也]
+  translations:
+    en: |-
+      What the king seeks is not wealth.
+      What the king seeks is not riches.
+      What the king is looking for is not wealth.
+      It is not wealth that the king seeks.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.8
+  node: lzh.cf08.the-one-who
+  forms:
+    lzh-Hant/standard:
+      text: 汝所言非也。
+      tokens: [{surface: 汝, lexeme: 汝, readings: {pinyin: rǔ, jyutping: jyu5, baxter: nyoX}}, {surface: 所, lexeme: 所, readings: {pinyin: suǒ, jyutping: so2, baxter: srjoX}}, {surface: 言, lexeme: 言, readings: {
+            pinyin: yán, jyutping: jin4, baxter: ngjon}}, {surface: 非, lexeme: 非, readings: {pinyin: fēi, jyutping: fei1, baxter: pj+j}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: (汝|爾)所言非[也]
+  translations:
+    en: |-
+      What you say is wrong.
+      What you said is wrong.
+      What you say is not so.
+      What you say is not right.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.9
+  node: lzh.cf08.what-is-called
+  forms:
+    lzh-Hant/standard:
+      text: 此之謂也。
+      tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 之, lexeme: 之.de, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 謂, lexeme: 謂, readings: {
+            pinyin: wèi, jyutping: wai6, baxter: hjw+jH}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: (此|是)之謂[也]
+  translations:
+    en: |-
+      This is what it means.
+      This is what is meant.
+      This is what is meant by it.
+      That is what it refers to.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.10
+  node: lzh.cf08.what-is-called
+  forms:
+    lzh-Hant/standard:
+      text: 子謂弟子曰：「吾將行矣。」
+      tokens: [{surface: 子, lexeme: 子, readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 謂, lexeme: 謂, readings: {pinyin: wèi, jyutping: wai6, baxter: hjw+jH}}, {surface: 弟子, lexeme: 弟子, readings: {
+            pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 曰, lexeme: 曰, readings: {pinyin: yuē, jyutping: joek6, baxter: hjwot}}, {surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4,
+            baxter: ngu}}, {surface: 將, lexeme: 將, readings: {pinyin: jiāng, jyutping: zoeng1, baxter: tsjang}}, {surface: 行, lexeme: 行, readings: {pinyin: xíng, jyutping: hang4, baxter: haeng}}, {surface: 矣,
+          lexeme: 矣, readings: {pinyin: yǐ, jyutping: ji5, baxter: hiX}}]
+      reverse: 子謂弟子曰(吾|我)將行矣
+  translations:
+    en: |-
+      The Master said to his disciples: "I am about to leave."
+      The Master said to the disciples: "I am going to go now."
+      The Master told his disciples: "I am about to go."
+      The Master said to his disciple: "I'm leaving now."
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.11
+  node: lzh.cf08.what-is-called
+  forms:
+    lzh-Hant/standard:
+      text: 此所謂君子也。
+      tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 所謂, lexeme: 所謂, readings: {pinyin: suǒ wèi, jyutping: so2 wai6, baxter: srjoX hjw+jH}}, {surface: 君子,
+          lexeme: 君子, readings: {pinyin: jūn zǐ, jyutping: gwan1 zi2, baxter: kjun tsiX}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: (此|是)所謂君子[也]
+  translations:
+    en: |-
+      This is what is called a gentleman.
+      This is what is meant by a gentleman.
+      This is what they call a gentleman.
+      This is what one calls a gentleman.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.12
+  node: lzh.cf08.what-is-called
+  forms:
+    lzh-Hant/standard:
+      text: 吾所謂道，非汝所謂道也。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 所謂, lexeme: 所謂, readings: {pinyin: suǒ wèi, jyutping: so2 wai6, baxter: srjoX hjw+jH}}, {surface: 道,
+          lexeme: 道, readings: {pinyin: dào, jyutping: dou6, baxter: dawX}}, {surface: 非, lexeme: 非, readings: {pinyin: fēi, jyutping: fei1, baxter: pj+j}}, {surface: 汝, lexeme: 汝, readings: {pinyin: rǔ,
+            jyutping: jyu5, baxter: nyoX}}, {surface: 所謂, lexeme: 所謂, readings: {pinyin: suǒ wèi, jyutping: so2 wai6, baxter: srjoX hjw+jH}}, {surface: 道, lexeme: 道, readings: {pinyin: dào, jyutping: dou6,
+            baxter: dawX}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: (吾|我)所謂道非(汝|爾)所謂道[也]
+  translations:
+    en: |-
+      What I call the Way is not what you call the Way.
+      What I call the Way isn't what you call the Way.
+      What I mean by the Way is not what you mean by the Way.
+      The Way I speak of is not the Way you speak of.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.13
+  node: lzh.cf08.what-is-called
+  forms:
+    lzh-Hant/standard:
+      text: 此吾所以來也。
+      tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 所以, lexeme: 所以, readings: {
+            pinyin: suǒ yǐ, jyutping: so2 ji5, baxter: srjoX yiX}}, {surface: 來, lexeme: 來, readings: {pinyin: lái, jyutping: loi4, baxter: loj}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5,
+            baxter: yaeX}}]
+      reverse: (此|是)(吾|我)所以來[也]
+  translations:
+    en: |-
+      This is why I came.
+      This is why I have come.
+      That is why I came.
+      This is the reason I came.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.14
+  node: lzh.cf08.what-is-called
+  forms:
+    lzh-Hant/standard:
+      text: 此其所以為君子也。
+      tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 其, lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 所以, lexeme: 所以, readings: {
+            pinyin: suǒ yǐ, jyutping: so2 ji5, baxter: srjoX yiX}}, {surface: 為, lexeme: 為, readings: {pinyin: wéi, jyutping: wai4, baxter: hjwe}}, {surface: 君子, lexeme: 君子, readings: {pinyin: jūn zǐ, jyutping: gwan1
+              zi2, baxter: kjun tsiX}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: (此|是)其所以為君子[也]
+  translations:
+    en: |-
+      This is what makes him a gentleman.
+      This is why he is a gentleman.
+      That is what makes him a gentleman.
+      This is the reason he is a gentleman.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.15
+  node: lzh.cf08.what-is-called
+  forms:
+    lzh-Hant/standard:
+      text: 汝知其所以然乎？
+      tokens: [{surface: 汝, lexeme: 汝, readings: {pinyin: rǔ, jyutping: jyu5, baxter: nyoX}}, {surface: 知, lexeme: 知, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}, {surface: 其, lexeme: 其, readings: {
+            pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 所以, lexeme: 所以, readings: {pinyin: suǒ yǐ, jyutping: so2 ji5, baxter: srjoX yiX}}, {surface: 然, lexeme: 然, readings: {pinyin: rán, jyutping: jin4,
+            baxter: nyen}}, {surface: 乎, lexeme: 乎, readings: {pinyin: hū, jyutping: fu4, baxter: hu}}]
+      reverse: (汝|爾)知其所以然乎
+  translations:
+    en: |-
+      Do you know why it is so?
+      Do you know why it is like this?
+      Do you know the reason it is so?
+      Do you know why that is so?
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.16
+  node: lzh.cf08.oneself
+  forms:
+    lzh-Hant/standard:
+      text: 君子自知。
+      tokens: [{surface: 君子, lexeme: 君子, readings: {pinyin: jūn zǐ, jyutping: gwan1 zi2, baxter: kjun tsiX}}, {surface: 自, lexeme: 自.self, readings: {pinyin: zì, jyutping: zi6, baxter: dzijH}}, {surface: 知,
+          lexeme: 知, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}]
+      reverse: 君子自知
+  translations:
+    en: |-
+      A gentleman knows himself.
+      The gentleman knows himself.
+      A noble person knows himself.
+      Gentlemen know themselves.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.17
+  node: lzh.cf08.oneself
+  forms:
+    lzh-Hant/standard:
+      text: 自知者明。
+      tokens: [{surface: 自, lexeme: 自.self, readings: {pinyin: zì, jyutping: zi6, baxter: dzijH}}, {surface: 知, lexeme: 知, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}, {surface: 者, lexeme: 者,
+          readings: {pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}, {surface: 明, lexeme: 明, readings: {pinyin: míng, jyutping: ming4, baxter: mjaeng}}]
+      reverse: 自知者明
+  translations:
+    en: |-
+      Those who know themselves are enlightened.
+      He who knows himself is enlightened.
+      One who knows himself is clear-sighted.
+      Knowing oneself is enlightenment.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.18
+  node: lzh.cf08.oneself
+  forms:
+    lzh-Hant/standard:
+      text: 知人者智，自知者明。
+      tokens: [{surface: 知, lexeme: 知, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 者, lexeme: 者, readings: {
+            pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}, {surface: 智, lexeme: 智, readings: {pinyin: zhì, jyutping: zi3, baxter: trjeH}}, {surface: 自, lexeme: 自.self, readings: {pinyin: zì, jyutping: zi6,
+            baxter: dzijH}}, {surface: 知, lexeme: 知, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}, {surface: 者, lexeme: 者, readings: {pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}, {surface: 明,
+          lexeme: 明, readings: {pinyin: míng, jyutping: ming4, baxter: mjaeng}}]
+      reverse: 知人者智自知者明
+  translations:
+    en: |-
+      Those who know others are wise; those who know themselves are enlightened.
+      He who knows others is wise; he who knows himself is enlightened.
+      Knowing others is wisdom; knowing oneself is enlightenment.
+      One who knows others is wise, one who knows himself is clear-sighted.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.19
+  node: lzh.cf08.oneself
+  forms:
+    lzh-Hant/standard:
+      text: 君子求諸己。
+      tokens: [{surface: 君子, lexeme: 君子, readings: {pinyin: jūn zǐ, jyutping: gwan1 zi2, baxter: kjun tsiX}}, {surface: 求, lexeme: 求, readings: {pinyin: qiú, jyutping: kau4, baxter: gjuw}}, {surface: 諸,
+          lexeme: 諸.fusion, readings: {pinyin: zhū, jyutping: zyu1, baxter: tsyo}}, {surface: 己, lexeme: 己, readings: {pinyin: jǐ, jyutping: gei2, baxter: kiX}}]
+      reverse: 君子求諸己
+  translations:
+    en: |-
+      A gentleman seeks it in himself.
+      The gentleman looks for it in himself.
+      A gentleman makes demands of himself.
+      Gentlemen seek it in themselves.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.20
+  node: lzh.cf08.oneself
+  forms:
+    lzh-Hant/standard:
+      text: 君子求諸己，小人求諸人。
+      tokens: [{surface: 君子, lexeme: 君子, readings: {pinyin: jūn zǐ, jyutping: gwan1 zi2, baxter: kjun tsiX}}, {surface: 求, lexeme: 求, readings: {pinyin: qiú, jyutping: kau4, baxter: gjuw}}, {surface: 諸,
+          lexeme: 諸.fusion, readings: {pinyin: zhū, jyutping: zyu1, baxter: tsyo}}, {surface: 己, lexeme: 己, readings: {pinyin: jǐ, jyutping: gei2, baxter: kiX}}, {surface: 小人, lexeme: 小人, readings: {pinyin: xiǎo
+              rén, jyutping: siu2 jan4, baxter: sjewX nyin}}, {surface: 求, lexeme: 求, readings: {pinyin: qiú, jyutping: kau4, baxter: gjuw}}, {surface: 諸, lexeme: 諸.fusion, readings: {pinyin: zhū, jyutping: zyu1,
+            baxter: tsyo}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}]
+      reverse: 君子求諸己小人求諸人
+  translations:
+    en: |-
+      A gentleman seeks it in himself; a petty man seeks it in others.
+      The gentleman looks for it in himself; the petty man looks for it in others.
+      A gentleman makes demands of himself; a petty man makes demands of others.
+      The gentleman seeks it in himself, the petty man in others.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.21
+  node: lzh.cf08.oneself
+  forms:
+    lzh-Hant/standard:
+      text: 兩人相見。
+      tokens: [{surface: 兩, lexeme: 兩, readings: {pinyin: liǎng, jyutping: loeng5, baxter: ljangX}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 相, lexeme: 相,
+          readings: {pinyin: xiāng, jyutping: soeng1, baxter: sjang}}, {surface: 見, lexeme: 見, readings: {pinyin: jiàn, jyutping: gin3, baxter: kenH}}]
+      reverse: 兩人相見
+  translations:
+    en: |-
+      The two men saw each other.
+      The two people met.
+      The two of them saw each other.
+      Two people met each other.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.22
+  node: lzh.cf08.oneself
+  forms:
+    lzh-Hant/standard:
+      text: 君子與小人不相知也。
+      tokens: [{surface: 君子, lexeme: 君子, readings: {pinyin: jūn zǐ, jyutping: gwan1 zi2, baxter: kjun tsiX}}, {surface: 與, lexeme: 與, readings: {pinyin: yǔ, jyutping: jyu5, baxter: yoX}}, {surface: 小人,
+          lexeme: 小人, readings: {pinyin: xiǎo rén, jyutping: siu2 jan4, baxter: sjewX nyin}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 相, lexeme: 相, readings: {
+            pinyin: xiāng, jyutping: soeng1, baxter: sjang}}, {surface: 知, lexeme: 知, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5,
+            baxter: yaeX}}]
+      reverse: 君子與小人不相知[也]
+  translations:
+    en: |-
+      Gentlemen and petty men do not understand each other.
+      The gentleman and the petty man do not know each other.
+      Gentlemen and petty men don't understand one another.
+      A gentleman and a petty man do not understand each other.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.23
+  node: lzh.cf08.oneself
+  forms:
+    lzh-Hant/standard:
+      text: 弟子相問。
+      tokens: [{surface: 弟子, lexeme: 弟子, readings: {pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 相, lexeme: 相, readings: {pinyin: xiāng, jyutping: soeng1, baxter: sjang}}, {surface: 問,
+          lexeme: 問, readings: {pinyin: wèn, jyutping: man6, baxter: mjunH}}]
+      reverse: 弟子相問
+  translations:
+    en: |-
+      The disciples asked one another.
+      The disciples asked each other.
+      The students questioned each other.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.24
+  node: lzh.cf08.i-you-this
+  forms:
+    lzh-Hant/standard:
+      text: 予欲無言。
+      tokens: [{surface: 予, lexeme: 予, readings: {pinyin: yú, jyutping: jyu4, baxter: yo}}, {surface: 欲, lexeme: 欲, readings: {pinyin: yù, jyutping: juk6, baxter: yowk}}, {surface: 無, lexeme: 無, readings: {
+            pinyin: wú, jyutping: mou4, baxter: mju}}, {surface: 言, lexeme: 言, readings: {pinyin: yán, jyutping: jin4, baxter: ngjon}}]
+      reverse: (予|吾|我)欲無言
+  translations:
+    en: |-
+      I wish to be without words.
+      I would like to say nothing.
+      I wish to say nothing.
+      I want to stop speaking.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.25
+  node: lzh.cf08.i-you-this
+  forms:
+    lzh-Hant/standard:
+      text: 若知之乎？
+      tokens: [{surface: 若, lexeme: 若.you, readings: {pinyin: ruò, jyutping: joek6, baxter: nyak}}, {surface: 知, lexeme: 知, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}, {surface: 之, lexeme: 之,
+          readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 乎, lexeme: 乎, readings: {pinyin: hū, jyutping: fu4, baxter: hu}}]
+      reverse: (若|汝|爾)知之乎
+  translations:
+    en: |-
+      Do you know it?
+      Do you know about it?
+      Do you know him?
+      Did you know it?
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.26
+  node: lzh.cf08.i-you-this
+  forms:
+    lzh-Hant/standard:
+      text: 吾與若相見。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 與, lexeme: 與, readings: {pinyin: yǔ, jyutping: jyu5, baxter: yoX}}, {surface: 若, lexeme: 若.you, readings: {
+            pinyin: ruò, jyutping: joek6, baxter: nyak}}, {surface: 相, lexeme: 相, readings: {pinyin: xiāng, jyutping: soeng1, baxter: sjang}}, {surface: 見, lexeme: 見, readings: {pinyin: jiàn, jyutping: gin3,
+            baxter: kenH}}]
+      reverse: (吾|我)與(若|汝|爾)相見
+  translations:
+    en: |-
+      You and I meet.
+      You and I see each other.
+      I meet with you.
+      I and you meet each other.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.27
+  node: lzh.cf08.i-you-this
+  forms:
+    lzh-Hant/standard:
+      text: 斯，君子之道也。
+      tokens: [{surface: 斯, lexeme: 斯, readings: {pinyin: sī, jyutping: si1, baxter: sje}}, {surface: 君子, lexeme: 君子, readings: {pinyin: jūn zǐ, jyutping: gwan1 zi2, baxter: kjun tsiX}}, {surface: 之, lexeme: 之.de,
+          readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 道, lexeme: 道, readings: {pinyin: dào, jyutping: dou6, baxter: dawX}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5,
+            baxter: yaeX}}]
+      reverse: (斯|此)君子之道[也]
+  translations:
+    en: |-
+      This is the way of the gentleman.
+      This is the gentleman's Way.
+      This is the Way of a gentleman.
+      This is the way of gentlemen.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.28
+  node: lzh.cf08.i-you-this
+  forms:
+    lzh-Hant/standard:
+      text: 吾未見斯人也。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 未, lexeme: 未, readings: {pinyin: wèi, jyutping: mei6, baxter: mj+jH}}, {surface: 見, lexeme: 見, readings: {
+            pinyin: jiàn, jyutping: gin3, baxter: kenH}}, {surface: 斯, lexeme: 斯, readings: {pinyin: sī, jyutping: si1, baxter: sje}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}},
+        {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: (吾|我)未見(斯|此)人[也]
+  translations:
+    en: |-
+      I have never seen such a person.
+      I have not yet seen this man.
+      I've never seen such a man.
+      I have never seen this person.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.29
+  node: lzh.cf08.i-you-this
+  forms:
+    lzh-Hant/standard:
+      text: 夫道，不可言也。
+      tokens: [{surface: 夫, lexeme: 夫.fu, readings: {pinyin: fú, jyutping: fu4, baxter: bju}}, {surface: 道, lexeme: 道, readings: {pinyin: dào, jyutping: dou6, baxter: dawX}}, {surface: 不, lexeme: 不, readings: {
+            pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 可, lexeme: 可, readings: {pinyin: kě, jyutping: ho2, baxter: khaX}}, {surface: 言, lexeme: 言, readings: {pinyin: yán, jyutping: jin4, baxter: ngjon}},
+        {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: 夫道不可言[也]
+  translations:
+    en: |-
+      Now, the Way cannot be spoken of.
+      The Way cannot be put into words.
+      As for the Way, it cannot be spoken.
+      Now the Way can't be talked about.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.30
+  node: lzh.cf08.i-you-this
+  forms:
+    lzh-Hant/standard:
+      text: 此命也。
+      tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 命, lexeme: 命, readings: {pinyin: mìng, jyutping: ming6, baxter: mjaengH}}, {surface: 也, lexeme: 也,
+          readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: (此|是)命[也]
+  translations:
+    en: |-
+      This is fate.
+      It is fate.
+      This is destiny.
+      That is fate.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.31
+  node: lzh.cf08.i-you-this
+  forms:
+    lzh-Hant/standard:
+      text: 命矣夫！
+      tokens: [{surface: 命, lexeme: 命, readings: {pinyin: mìng, jyutping: ming6, baxter: mjaengH}}, {surface: 矣, lexeme: 矣, readings: {pinyin: yǐ, jyutping: ji5, baxter: hiX}}, {surface: 夫, lexeme: 夫.excl,
+          readings: {pinyin: fú, jyutping: fu4, baxter: bju}}]
+      reverse: 命矣夫
+  translations:
+    en: |-
+      It is fate!
+      It's fate, isn't it!
+      Such is fate!
+      It is destiny!
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.32
+  node: lzh.cf08.here-and-by
+  forms:
+    lzh-Hant/standard:
+      text: 吾生於茲。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 生, lexeme: 生, readings: {pinyin: shēng, jyutping: sang1, baxter: sraeng}}, {surface: 於, lexeme: 於, readings: {
+            pinyin: yú, jyutping: jyu1, baxter: '''jo'}}, {surface: 茲, lexeme: 茲, readings: {pinyin: zī, jyutping: zi1, baxter: tsi}}]
+      reverse: (吾|我)生於(茲|此)
+  translations:
+    en: |-
+      I was born here.
+      I was born in this place.
+      I live here.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.33
+  node: lzh.cf08.here-and-by
+  forms:
+    lzh-Hant/standard:
+      text: 茲，吾國也。
+      tokens: [{surface: 茲, lexeme: 茲, readings: {pinyin: zī, jyutping: zi1, baxter: tsi}}, {surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 國, lexeme: 國, readings: {
+            pinyin: guó, jyutping: gwok3, baxter: kwok}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: (茲|此)(吾|我)國[也]
+  translations:
+    en: |-
+      This is my state.
+      This is my country.
+      This is our state.
+      Here is my country.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.34
+  node: lzh.cf08.here-and-by
+  forms:
+    lzh-Hant/standard:
+      text: 吾將死於茲矣。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 將, lexeme: 將, readings: {pinyin: jiāng, jyutping: zoeng1, baxter: tsjang}}, {surface: 死, lexeme: 死,
+          readings: {pinyin: sǐ, jyutping: sei2, baxter: sijX}}, {surface: 於, lexeme: 於, readings: {pinyin: yú, jyutping: jyu1, baxter: '''jo'}}, {surface: 茲, lexeme: 茲, readings: {pinyin: zī, jyutping: zi1,
+            baxter: tsi}}, {surface: 矣, lexeme: 矣, readings: {pinyin: yǐ, jyutping: ji5, baxter: hiX}}]
+      reverse: (吾|我)將死於(茲|此)矣
+  translations:
+    en: |-
+      I shall die here.
+      I will die here.
+      I am going to die here.
+      I'll die here.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.35
+  node: lzh.cf08.here-and-by
+  uses:
+  - rule:wei-passive
+  forms:
+    lzh-Hant/standard:
+      text: 吾不欲為人笑也。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 欲, lexeme: 欲, readings: {
+            pinyin: yù, jyutping: juk6, baxter: yowk}}, {surface: 為, lexeme: 為, readings: {pinyin: wéi, jyutping: wai4, baxter: hjwe}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}},
+        {surface: 笑, lexeme: 笑, readings: {pinyin: xiào, jyutping: siu3, baxter: sjewH}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: (吾|我)不欲為人笑[也]
+  translations:
+    en: |-
+      I do not want to be laughed at by people.
+      I don't want to be laughed at by others.
+      I do not wish to be laughed at.
+      I don't want people to laugh at me.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.36
+  node: lzh.cf08.here-and-by
+  forms:
+    lzh-Hant/standard:
+      text: 小人為君子笑。
+      tokens: [{surface: 小人, lexeme: 小人, readings: {pinyin: xiǎo rén, jyutping: siu2 jan4, baxter: sjewX nyin}}, {surface: 為, lexeme: 為, readings: {pinyin: wéi, jyutping: wai4, baxter: hjwe}}, {surface: 君子,
+          lexeme: 君子, readings: {pinyin: jūn zǐ, jyutping: gwan1 zi2, baxter: kjun tsiX}}, {surface: 笑, lexeme: 笑, readings: {pinyin: xiào, jyutping: siu3, baxter: sjewH}}]
+      reverse: 小人為君子笑
+  translations:
+    en: |-
+      The petty man is laughed at by gentlemen.
+      Petty men are laughed at by gentlemen.
+      The petty man was laughed at by the gentleman.
+      Gentlemen laugh at petty men.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.37
+  node: lzh.cf08.here-and-by
+  forms:
+    lzh-Hant/standard:
+      text: 汝將為人笑矣。
+      tokens: [{surface: 汝, lexeme: 汝, readings: {pinyin: rǔ, jyutping: jyu5, baxter: nyoX}}, {surface: 將, lexeme: 將, readings: {pinyin: jiāng, jyutping: zoeng1, baxter: tsjang}}, {surface: 為, lexeme: 為,
+          readings: {pinyin: wéi, jyutping: wai4, baxter: hjwe}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 笑, lexeme: 笑, readings: {pinyin: xiào, jyutping: siu3,
+            baxter: sjewH}}, {surface: 矣, lexeme: 矣, readings: {pinyin: yǐ, jyutping: ji5, baxter: hiX}}]
+      reverse: (汝|爾)將為人笑矣
+  translations:
+    en: |-
+      You will be laughed at by people.
+      You'll be laughed at by others.
+      You are going to be laughed at.
+      People will laugh at you.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf08.38
+  node: lzh.cf08.here-and-by
+  forms:
+    lzh-Hant/standard:
+      text: 吾不欲為天下笑。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 欲, lexeme: 欲, readings: {
+            pinyin: yù, jyutping: juk6, baxter: yowk}}, {surface: 為, lexeme: 為, readings: {pinyin: wéi, jyutping: wai4, baxter: hjwe}}, {surface: 天下, lexeme: 天下, readings: {pinyin: tiān xià, jyutping: tin1
+              haa6, baxter: then haeX}}, {surface: 笑, lexeme: 笑, readings: {pinyin: xiào, jyutping: siu3, baxter: sjewH}}]
+      reverse: (吾|我)不欲為天下笑[也]
+  translations:
+    en: |-
+      I do not want to be laughed at by the whole world.
+      I don't want to be the laughing stock of the world.
+      I do not wish to be laughed at by everyone.
+      I don't want the world to laugh at me.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
