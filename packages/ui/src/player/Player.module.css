@@ -838,6 +838,21 @@
 /* A wrong answer's feedback in two parts, set apart (P3): what it should be, then what was answered. Each
    a box on the surface colour with a bar at its start: solid for the right answer, dashed for the
    learner's (never colour alone; each part's labels name it). */
+/* Answers in a script set in columns (Manchu) stand side by side, left to right as the columns run, sharing
+   the row; a part that cannot have 8rem beside the others goes on below. */
+.feedbackSide {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nabu-space-2);
+  align-items: stretch;
+}
+
+.feedbackSide > * {
+  box-sizing: border-box;
+  flex: 1 1 0;
+  min-inline-size: 8rem;
+}
+
 .feedbackPart {
   display: flex;
   flex-direction: column;

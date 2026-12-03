@@ -18,9 +18,9 @@ import { textOfSurface } from "@nabu/core/text";
 import { directionOf, type MessageId } from "@nabu/i18n";
 import type { SchemeId, TaggedText } from "@nabu/schema";
 import { Children, useMemo, type JSX, type ReactNode } from "react";
-import { useIsTarget, useTranslator } from "../context.tsx";
+import { useIsTarget, useOrthography, useTranslator } from "../context.tsx";
 import { CorrectIcon, WrongIcon } from "../icons.tsx";
-import { T, useShowsRuby, type TProps } from "../T.tsx";
+import { alwaysVertical, T, useShowsRuby, type TProps } from "../T.tsx";
 import { WithWords } from "../WithWords.tsx";
 import { FormNote, GlossEntry, GlossList } from "./Gloss.tsx";
 import { PartsList } from "./Parts.tsx";
@@ -167,6 +167,16 @@ const Part = ({ kind, boxed, children }: { readonly kind: "right" | "yours"; rea
   );
 };
 
+/** The feedback's parts in a row, where its answers are columns of text (alwaysVertical); else as they are. */
+const SideBySide = ({ when, children }: { readonly when: boolean; readonly children: ReactNode }): JSX.Element =>
+  when ? (
+    <div className={styles.feedbackSide} data-side-by-side="">
+      {children}
+    </div>
+  ) : (
+    <>{children}</>
+  );
+
 const HEADLINES: Readonly<Record<Verdict, MessageId>> = {
   CORRECT: "feedback.verdict.correct",
   CORRECT_ALT: "feedback.verdict.correct-alt",
@@ -295,6 +305,10 @@ export const Feedback = ({ ex, outcome, response, course, ruby, marks, glossing,
   const showSolution = outcome.solution !== undefined && (outcome.verdict !== "CORRECT" || withReadings || toLookUp);
   const solutionLabel = right ? undefined : t.format("player.feedback.solution");
   const profile = course.profiles.get(ex.orthography);
+  // Answers in a script set in columns (alwaysVertical: Manchu) stand side by side, each a column of its own,
+  // not one above the other.
+  const solutionProfile = useOrthography(outcome.solution?.orthography ?? "");
+  const sideBySide = outcome.solution !== undefined && alwaysVertical(solutionProfile, outcome.solution) !== undefined;
   const joiner = profile?.unitKind === "grapheme" ? "" : " ";
   const diff =
     outcome.verdict !== "CORRECT" && outcome.alignment !== undefined && outcome.solution !== undefined && outcome.alignment.length > 0
@@ -389,47 +403,49 @@ export const Feedback = ({ ex, outcome, response, course, ruby, marks, glossing,
           })}
         </ul>
       )}
-      <Part kind="right" boxed={wrong}>
-        {showSolution && outcome.solution !== undefined && (
-          <div className={styles.solution} data-solution="">
-            {solutionLabel !== undefined && <span className={styles.label}>{solutionLabel}</span>}
-            <T as="p" text={outcome.solution} ruby={ruby} marks={marks} highlight={solutionMarked} {...solutionTaps} />
-          </div>
-        )}
-        {/* A word taken apart wrongly (ADR 0152): its parts, in the word's order. The tiles mark them by
-            colour; this says them, to a screen reader too. */}
-        {ex.template === "whole-parts" && !right && (
-          <div className={styles.solution} data-solution="">
-            <span className={styles.label}>{t.format("player.feedback.solution")}</span>
-            <PartsList parts={ex.solution.flatMap((i) => ex.options[i] ?? [])} lang={ex.prompt.lang} label={t.format("player.parts.label")} ruby={ruby} marks={marks} />
-          </div>
-        )}
-        {missed.length > 0 && <Meanings meant={missed} label={t.format("player.feedback.right-meaning")} ruby={ruby} marks={marks} data="right" />}
-        {closest !== undefined && (
-          <div className={styles.solution} data-closest="">
-            <span className={styles.label}>{t.format("player.feedback.closest")}</span>
-            <T as="p" text={closest.text} highlight={closest.marked} marks={marks} {...closestTaps} />
-          </div>
-        )}
-      </Part>
-      <Part kind="yours" boxed={wrong}>
-        {diff !== undefined && (diff.marked.length > 0 || diff.gaps.length > 0) && (
-          <div className={styles.solution} data-answer-diff="">
-            <span className={styles.label}>{t.format("player.feedback.your-answer")}</span>
-            <MarkedAnswer diff={diff} />
-            <span className={styles.muted}>{t.format("player.feedback.marked")}</span>
-          </div>
-        )}
-        {meant.length > 0 && (
-          <Meanings
-            meant={meant}
-            label={chosen !== undefined ? t.format("player.feedback.chosen-meaning") : t.format("player.feedback.marked-meaning", { count: meant.length })}
-            ruby={ruby}
-            marks={marks}
-            data={chosen !== undefined ? "chosen" : "marked"}
-          />
-        )}
-      </Part>
+      <SideBySide when={sideBySide}>
+        <Part kind="right" boxed={wrong}>
+          {showSolution && outcome.solution !== undefined && (
+            <div className={styles.solution} data-solution="">
+              {solutionLabel !== undefined && <span className={styles.label}>{solutionLabel}</span>}
+              <T as="p" text={outcome.solution} ruby={ruby} marks={marks} highlight={solutionMarked} {...solutionTaps} />
+            </div>
+          )}
+          {/* A word taken apart wrongly (ADR 0152): its parts, in the word's order. The tiles mark them by
+              colour; this says them, to a screen reader too. */}
+          {ex.template === "whole-parts" && !right && (
+            <div className={styles.solution} data-solution="">
+              <span className={styles.label}>{t.format("player.feedback.solution")}</span>
+              <PartsList parts={ex.solution.flatMap((i) => ex.options[i] ?? [])} lang={ex.prompt.lang} label={t.format("player.parts.label")} ruby={ruby} marks={marks} />
+            </div>
+          )}
+          {missed.length > 0 && <Meanings meant={missed} label={t.format("player.feedback.right-meaning")} ruby={ruby} marks={marks} data="right" />}
+          {closest !== undefined && (
+            <div className={styles.solution} data-closest="">
+              <span className={styles.label}>{t.format("player.feedback.closest")}</span>
+              <T as="p" text={closest.text} highlight={closest.marked} marks={marks} {...closestTaps} />
+            </div>
+          )}
+        </Part>
+        <Part kind="yours" boxed={wrong}>
+          {diff !== undefined && (diff.marked.length > 0 || diff.gaps.length > 0) && (
+            <div className={styles.solution} data-answer-diff="">
+              <span className={styles.label}>{t.format("player.feedback.your-answer")}</span>
+              <MarkedAnswer diff={diff} />
+              <span className={styles.muted}>{t.format("player.feedback.marked")}</span>
+            </div>
+          )}
+          {meant.length > 0 && (
+            <Meanings
+              meant={meant}
+              label={chosen !== undefined ? t.format("player.feedback.chosen-meaning") : t.format("player.feedback.marked-meaning", { count: meant.length })}
+              ruby={ruby}
+              marks={marks}
+              data={chosen !== undefined ? "chosen" : "marked"}
+            />
+          )}
+        </Part>
+      </SideBySide>
       {/* The right form beside the chosen one (ADR 0132): a comparison, after both. */}
       {forms.length > 0 && <Forms forms={forms} label={t.format("player.feedback.form-meanings")} ruby={ruby} marks={marks} />}
     </div>
