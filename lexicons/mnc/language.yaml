@@ -1,0 +1,85 @@
+# What mnc declares beside its lexicon (schemas/language.schema.json): its dimensions, features, classes and
+# labels. Classical (written) Manchu as the Qing wrote it, in Universal Dependencies' terms (ADR 0168). Facts from
+# Gorelova, Manchu Grammar (2002; her page numbers), Norman, A Concise Manchu-English Lexicon (1978) and
+# Möllendorff, A Manchu Grammar (1892); drafted by an LLM, every line REVIEW.
+#
+# Manchu merges (ADR 0158): a verb is its stem and the lexeme that brings its form (genembi is gene- and -mbi,
+# genehe gene- and -he), the question's -o merged outside it; a noun of a person may take the plural. The case
+# markers are words of their own (i, be, de, ci, deri: Gorelova pp. 175-176, 216, "written separately"), so a noun
+# takes no case; a personal or demonstrative pronoun, which writes its case as one word with it (mini, mimbe, erebe),
+# chooses its case on its tokens, each form listed (Gorelova pp. 216-217, tables 7 and 8).
+# Vowel harmony (Gorelova pp. 95-96): a suffix's vowel follows the stem's first vowel (a, o, ū: -ha, -ra; e: -he,
+# -re; o alone: -ho, -ro); a stem with only i and u is lexical (bi-he, ji-he, but aci-ha), and a stem ending in i or u
+# takes -re (taci-ha but taci-re). The classes say what the stem's letters cannot.
+id: mnc
+license: CC-BY-SA-4.0
+provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+varieties: [mnc]
+registers: [formal, neutral]
+dimensions:
+  NOUN: [Number]
+  PRON: [Case]
+  VERB: [VerbForm, Aspect, Mood, Tense, Polarity]
+citation:
+  VERB: {Aspect: Imp, VerbForm: Fin}
+  PRON: {Case: Nom}
+requires:
+  VERB: [VerbForm]
+stemmed: [VERB]
+# A verb is cited by its -mbi form, its perfect and imperfect participles beside it, as Norman's lexicon gives
+# them where they are not regular (genembi, genehe, genere).
+principalParts:
+  VERB: [{Aspect: Perf, VerbForm: Part}, {Aspect: Imp, VerbForm: Part}]
+closed:
+  pos: [ADP, AUX, CCONJ, DET, NUM, PART, PRON, SCONJ]
+  also: ['lexeme:absi', 'lexeme:adarame', 'lexeme:ainci', 'lexeme:ainu', 'lexeme:akū', 'lexeme:ambula', 'lexeme:atanggi', 'lexeme:bimbi', 'lexeme:cimari', 'lexeme:damu', 'lexeme:dule', 'lexeme:enenggi', 'lexeme:gemu', 'lexeme:geli', 'lexeme:hono', 'lexeme:inu', 'lexeme:jakan', 'lexeme:kemuni', 'lexeme:mutembi', 'lexeme:ombi', 'lexeme:sembi', 'lexeme:sikse', 'lexeme:te', 'lexeme:teni', 'lexeme:tuttu', 'lexeme:umesi', 'lexeme:uthai', 'lexeme:uttu', 'lexeme:yooni']
+features:
+  Aspect: [Imp, Perf]
+  Case: [Nom, Gen, Dat, Acc, Abl]
+  Mood: [Cnd, Imp, Jus, Opt]
+  NumType: [Card, Ord]
+  Number: [Plur]
+  PartType: [Int]
+  Polarity: [Neg]
+  PronType: [Dem, Int, Prs]
+  Tense: [Past]
+  VerbForm: [Conv, Fin, Part]
+classes:
+- {id: e, pos: VERB, gloss: {en: 'a verb that takes -he and -re (gene-, ji-, bu-)'}, notes: {en: 'REVIEW: Gorelova pp. 95-96: a stem whose first vowel is e, and some stems with only i and u (bi-he, ji-he, bu-he, ulhi-he).'}}
+- {id: o, pos: VERB, gloss: {en: 'a verb that takes -ho and -ro (o-, songgo-)'}, notes: {en: 'REVIEW: Gorelova p. 95 (okdono-ho, okdono-ro): a stem of o alone.'}}
+- {id: ka, pos: VERB, gloss: {en: 'a verb whose perfect participle is -ka (dosika)'}, notes: {en: 'REVIEW: Gorelova p. 256.'}}
+- {id: ke, pos: VERB, gloss: {en: 'a verb whose perfect participle is -ke (jeke, duleke, tucike)'}, notes: {en: 'REVIEW: Gorelova p. 256.'}}
+- {id: ko, pos: VERB, gloss: {en: 'a verb whose perfect participle is -ko'}, notes: {en: 'REVIEW: Gorelova p. 256.'}}
+- {id: pl-sa, pos: NOUN, gloss: {en: 'a noun whose plural is -sa (niyalmasa, ambasa)'}, notes: {en: 'REVIEW: Gorelova pp. 134-136.'}}
+- {id: pl-se, pos: NOUN, gloss: {en: 'a noun whose plural is -se'}, notes: {en: 'REVIEW: Gorelova pp. 134-136.'}}
+- {id: pl-si, pos: NOUN, gloss: {en: 'a noun whose plural is -si (hahasi, hehesi)'}, notes: {en: 'REVIEW: Gorelova pp. 134-136.'}}
+- {id: pl-ta, pos: NOUN, gloss: {en: 'a noun whose plural is -ta (ahūta)'}, notes: {en: 'REVIEW: Gorelova pp. 134-136.'}}
+- {id: pl-te, pos: NOUN, gloss: {en: 'a noun whose plural is -te (deote)'}, notes: {en: 'REVIEW: Gorelova pp. 134-136.'}}
+labels:
+- {feats: {Aspect: Imp, VerbForm: Fin}, gloss: {en: 'present-future (-mbi): does, will do'}}
+- {feats: {Aspect: Imp, Tense: Past, VerbForm: Fin}, gloss: {en: 'past imperfective (-mbihe): was doing, used to do'}}
+- {feats: {Aspect: Perf, VerbForm: Part}, gloss: {en: 'perfect participle (-ha, -he, -ho): did, has done'}}
+- {feats: {Aspect: Imp, VerbForm: Part}, gloss: {en: 'imperfect participle (-ra, -re, -ro): does, who does'}}
+- {feats: {Aspect: Imp, Polarity: Neg, VerbForm: Part}, gloss: {en: 'negative imperfect (-rakū): does not, will not'}}
+- {feats: {Aspect: Perf, Polarity: Neg, VerbForm: Part}, gloss: {en: 'negative perfect (-hakū, -hekū): did not'}}
+- {feats: {Aspect: Perf, VerbForm: Conv}, gloss: {en: 'perfective converb (-fi): having done, and then'}}
+- {feats: {Aspect: Imp, VerbForm: Conv}, gloss: {en: 'imperfective converb (-me): doing, while doing'}}
+- {feats: {Mood: Cnd, VerbForm: Conv}, gloss: {en: 'conditional converb (-ci): if, when'}}
+- {feats: {Mood: Imp, VerbForm: Fin}, gloss: {en: 'imperative: do!'}}
+- {feats: {Mood: Opt, VerbForm: Fin}, gloss: {en: 'optative (-ki): let me, let us'}}
+- {feats: {Mood: Jus, VerbForm: Fin}, gloss: {en: 'jussive (-kini): let him, may she'}}
+- {feats: {Number: Plur}, gloss: {en: 'plural (-sa, -se, -si, -ta, -te)'}}
+- {feats: {Case: Nom}, gloss: {en: 'nominative'}}
+- {feats: {Case: Gen}, gloss: {en: 'genitive: of, ''s, my (mini)'}}
+- {feats: {Case: Dat}, gloss: {en: 'dative: to, at (minde)'}}
+- {feats: {Case: Acc}, gloss: {en: 'accusative: the object (mimbe)'}}
+- {feats: {Case: Abl}, gloss: {en: 'ablative: from, than (minci)'}}
+# Möllendorff's letters as Norman writes them: ū is the back u, š sh, ž zh; ng one letter. A loan letter is marked
+# with an apostrophe (k' g' h' ts' c'y). i̱ (i with a macron below) is the genitive's i, which the script writes
+# apart in the shape i has inside a word (U+1873 U+180B).
+notation:
+  order: "[̱]"
+  sets:
+    V: "[aeiouūAEIOUŪ]"
+    I: "[iu]"
+    C: "[bcdfghjklmnprstwyšžBCDFGHJKLMNPRSTWYŠŽ']"

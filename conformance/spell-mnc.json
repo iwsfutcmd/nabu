@@ -1,0 +1,245 @@
+{
+ "$comment": "Spelling Manchu's lexical forms (docs/rules/mnc.md): mnc-Mong/standard writes each of Möllendorff's letters as its letter in the Mongolian block (Vovin et al. 2023, pp. xxiv-xxv), the genitive's i (i with U+0331) in its inner shape (U+1873 U+180B); mnc-Latn/mollendorff writes the form as it is, its boundaries and the U+0331 dropped. From the course's own lexical forms.",
+ "vectors": [
+  {
+   "id": "spell/mnc/script/letters",
+   "op": "spell",
+   "args": {
+    "profile": "mnc-Mong/standard",
+    "form": "gisun",
+    "expected": "ᡤᡳᠰᡠᠨ"
+   },
+   "expected": {
+    "spelling": "ᡤᡳᠰᡠᠨ",
+    "alternatives": [],
+    "expected": "spelling"
+   },
+   "note": "Each letter as its Manchu letter."
+  },
+  {
+   "id": "spell/mnc/latin/letters",
+   "op": "spell",
+   "args": {
+    "profile": "mnc-Latn/mollendorff",
+    "form": "gisun",
+    "expected": "gisun"
+   },
+   "expected": {
+    "spelling": "gisun",
+    "alternatives": [],
+    "expected": "spelling"
+   },
+   "note": "Each letter as its Manchu letter."
+  },
+  {
+   "id": "spell/mnc/script/ng",
+   "op": "spell",
+   "args": {
+    "profile": "mnc-Mong/standard",
+    "form": "genggiyen",
+    "expected": "ᡤᡝᠩᡤᡳᠶᡝᠨ"
+   },
+   "expected": {
+    "spelling": "ᡤᡝᠩᡤᡳᠶᡝᠨ",
+    "alternatives": [],
+    "expected": "spelling"
+   },
+   "note": "ng is one letter."
+  },
+  {
+   "id": "spell/mnc/latin/ng",
+   "op": "spell",
+   "args": {
+    "profile": "mnc-Latn/mollendorff",
+    "form": "genggiyen",
+    "expected": "genggiyen"
+   },
+   "expected": {
+    "spelling": "genggiyen",
+    "alternatives": [],
+    "expected": "spelling"
+   },
+   "note": "ng is one letter."
+  },
+  {
+   "id": "spell/mnc/script/u-back",
+   "op": "spell",
+   "args": {
+    "profile": "mnc-Mong/standard",
+    "form": "bukūri",
+    "expected": "ᠪᡠᡴᡡᡵᡳ"
+   },
+   "expected": {
+    "spelling": "ᠪᡠᡴᡡᡵᡳ",
+    "alternatives": [],
+    "expected": "spelling"
+   },
+   "note": "ū is the back u."
+  },
+  {
+   "id": "spell/mnc/latin/u-back",
+   "op": "spell",
+   "args": {
+    "profile": "mnc-Latn/mollendorff",
+    "form": "bukūri",
+    "expected": "bukūri"
+   },
+   "expected": {
+    "spelling": "bukūri",
+    "alternatives": [],
+    "expected": "spelling"
+   },
+   "note": "ū is the back u."
+  },
+  {
+   "id": "spell/mnc/script/sh",
+   "op": "spell",
+   "args": {
+    "profile": "mnc-Mong/standard",
+    "form": "šun",
+    "expected": "ᡧᡠᠨ"
+   },
+   "expected": {
+    "spelling": "ᡧᡠᠨ",
+    "alternatives": [],
+    "expected": "spelling"
+   },
+   "note": "š."
+  },
+  {
+   "id": "spell/mnc/latin/sh",
+   "op": "spell",
+   "args": {
+    "profile": "mnc-Latn/mollendorff",
+    "form": "šun",
+    "expected": "šun"
+   },
+   "expected": {
+    "spelling": "šun",
+    "alternatives": [],
+    "expected": "spelling"
+   },
+   "note": "š."
+  },
+  {
+   "id": "spell/mnc/script/capital",
+   "op": "spell",
+   "args": {
+    "profile": "mnc-Mong/standard",
+    "form": "Manju",
+    "expected": "ᠮᠠᠨᠵᡠ"
+   },
+   "expected": {
+    "spelling": "ᠮᠠᠨᠵᡠ",
+    "alternatives": [],
+    "expected": "spelling"
+   },
+   "note": "A name's capital is Latin's alone: the script has no case."
+  },
+  {
+   "id": "spell/mnc/latin/capital",
+   "op": "spell",
+   "args": {
+    "profile": "mnc-Latn/mollendorff",
+    "form": "Manju",
+    "expected": "Manju"
+   },
+   "expected": {
+    "spelling": "Manju",
+    "alternatives": [],
+    "expected": "spelling"
+   },
+   "note": "A name's capital is Latin's alone: the script has no case."
+  },
+  {
+   "id": "spell/mnc/script/genitive",
+   "op": "spell",
+   "args": {
+    "profile": "mnc-Mong/standard",
+    "form": "i\u0331",
+    "expected": "ᡳ\u180B"
+   },
+   "expected": {
+    "spelling": "ᡳ\u180B",
+    "alternatives": [],
+    "expected": "spelling"
+   },
+   "note": "The genitive's i (i with U+0331): the script's i in its inner shape (U+1873 U+180B), Latin's plain i."
+  },
+  {
+   "id": "spell/mnc/latin/genitive",
+   "op": "spell",
+   "args": {
+    "profile": "mnc-Latn/mollendorff",
+    "form": "i\u0331",
+    "expected": "i"
+   },
+   "expected": {
+    "spelling": "i",
+    "alternatives": [],
+    "expected": "spelling"
+   },
+   "note": "The genitive's i (i with U+0331): the script's i in its inner shape (U+1873 U+180B), Latin's plain i."
+  },
+  {
+   "id": "spell/mnc/script/boundary",
+   "op": "spell",
+   "args": {
+    "profile": "mnc-Mong/standard",
+    "form": "gene+mbi",
+    "expected": "ᡤᡝᠨᡝᠮᠪᡳ"
+   },
+   "expected": {
+    "spelling": "ᡤᡝᠨᡝᠮᠪᡳ",
+    "alternatives": [],
+    "expected": "spelling"
+   },
+   "note": "A realised form's boundary is dropped."
+  },
+  {
+   "id": "spell/mnc/latin/boundary",
+   "op": "spell",
+   "args": {
+    "profile": "mnc-Latn/mollendorff",
+    "form": "gene+mbi",
+    "expected": "genembi"
+   },
+   "expected": {
+    "spelling": "genembi",
+    "alternatives": [],
+    "expected": "spelling"
+   },
+   "note": "A realised form's boundary is dropped."
+  },
+  {
+   "id": "spell/mnc/script/loan",
+   "op": "spell",
+   "args": {
+    "profile": "mnc-Mong/standard",
+    "form": "c'yse",
+    "expected": "ᡱᠰᡝ"
+   },
+   "expected": {
+    "spelling": "ᡱᠰᡝ",
+    "alternatives": [],
+    "expected": "spelling"
+   },
+   "note": "A loan letter with its apostrophe (c'y)."
+  },
+  {
+   "id": "spell/mnc/latin/loan",
+   "op": "spell",
+   "args": {
+    "profile": "mnc-Latn/mollendorff",
+    "form": "c'yse",
+    "expected": "c'yse"
+   },
+   "expected": {
+    "spelling": "c'yse",
+    "alternatives": [],
+    "expected": "spelling"
+   },
+   "note": "A loan letter with its apostrophe (c'y)."
+  }
+ ]
+}

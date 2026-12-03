@@ -1,0 +1,369 @@
+# Closed-first track, vocabulary unit (mnc; docs/rules/mnc-closed.md): animals, the bow and the horse, over the main track's words;
+# its story is the main track's (u09).
+# Written by the course's generator (reference library: nabu/notes/mnc/generator, cvspecs.py, from the main
+# track's specs); drafted by an LLM, every sentence REVIEW.
+id: cv07
+title:
+  en: The hunt
+cefr: A1
+phase: vocabulary
+nodes:
+- id: mnc.cv07.animals
+  kind: lesson
+  introduces:
+  - lexeme:tasha
+  - lexeme:buhū
+  - lexeme:nimaha
+  - lexeme:kesike
+  - lexeme:gelembi
+  - lexeme:ihan
+  - lexeme:usin
+- id: mnc.cv07.hunt
+  kind: lesson
+  introduces:
+  - lexeme:abalambi
+  - lexeme:beri
+  - lexeme:niru
+  - lexeme:gabtambi
+  - lexeme:yalumbi
+  - lexeme:mergen
+- id: mnc.cv07.which
+  kind: lesson
+  introduces: []
+- {id: mnc.cv07.story, kind: story}
+sentences:
+- id: s.cv07.1
+  node: mnc.cv07.animals
+  forms:
+    mnc-Mong/standard:
+      text: ᡨᠠᠰᡥᠠ ᠠᠯᡳᠨ ᡩᡝ ᠪᡳ᠉
+      tokens: [{surface: ᡨᠠᠰᡥᠠ, lexeme: tasha, readings: {mollendorff: tasha}}, {surface: ᠠᠯᡳᠨ, lexeme: alin, readings: {mollendorff: alin}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳ,
+          lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᡨᠠᠰᡥᠠ ᠠᠯᡳᠨ ᡩᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: tasha alin de bi.
+      tokens: [{surface: tasha, lexeme: tasha}, {surface: alin, lexeme: alin}, {surface: de, lexeme: de}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: tasha alin de bi
+  translations:
+    en: |-
+      (There are|There're) tigers (in|on) the (mountains|mountain).
+      (There is|There's) a tiger (in|on) the (mountains|mountain).
+      A tiger is (in|on) the (mountains|mountain).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv07.2
+  node: mnc.cv07.animals
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡠᡥᡡ ᠪᡠᠵᠠᠨ ᡩᡝ ᠪᡳ᠉
+      tokens: [{surface: ᠪᡠᡥᡡ, lexeme: buhū, readings: {mollendorff: buhū}}, {surface: ᠪᡠᠵᠠᠨ, lexeme: bujan, readings: {mollendorff: bujan}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳ,
+          lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᠪᡠᡥᡡ ᠪᡠᠵᠠᠨ ᡩᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: buhū bujan de bi.
+      tokens: [{surface: buhū, lexeme: buhū}, {surface: bujan, lexeme: bujan}, {surface: de, lexeme: de}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: buhū bujan de bi
+  translations:
+    en: |-
+      (There are|There're) deer in the (forest|woods).
+      (There is|There's) a deer in the (forest|woods).
+      A deer is in the (forest|woods).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv07.3
+  node: mnc.cv07.animals
+  forms:
+    mnc-Mong/standard:
+      text: ᠨᡳᠮᠠᡥᠠ ᠪᡳᡵᠠ ᡩᡝ ᠪᡳ᠉
+      tokens: [{surface: ᠨᡳᠮᠠᡥᠠ, lexeme: nimaha, readings: {mollendorff: nimaha}}, {surface: ᠪᡳᡵᠠ, lexeme: bira, readings: {mollendorff: bira}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {
+          surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᠨᡳᠮᠠᡥᠠ ᠪᡳᡵᠠ ᡩᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: nimaha bira de bi.
+      tokens: [{surface: nimaha, lexeme: nimaha}, {surface: bira, lexeme: bira}, {surface: de, lexeme: de}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: nimaha bira de bi
+  translations:
+    en: |-
+      (There are|There're) fish in the river.
+      (There is|There's) a fish in the river.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv07.4
+  node: mnc.cv07.animals
+  forms:
+    mnc-Mong/standard:
+      text: ᡴᡝᠰᡳᡴᡝ ᡳᠨᡩᠠᡥᡡᠨ ᡩᡝ ᡤᡝᠯᡝᠮᠪᡳ᠉
+      tokens: [{surface: ᡴᡝᠰᡳᡴᡝ, lexeme: kesike, readings: {mollendorff: kesike}}, {surface: ᡳᠨᡩᠠᡥᡡᠨ, lexeme: indahūn, readings: {mollendorff: indahūn}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}},
+        {surface: ᡤᡝᠯᡝᠮᠪᡳ, lexemes: [{lexeme: gelembi, surface: ᡤᡝᠯᡝ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: gelembi}}]
+      reverse: ᡴᡝᠰᡳᡴᡝ ᡳᠨᡩᠠᡥᡡᠨ ᡩᡝ ᡤᡝᠯᡝᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: kesike indahūn de gelembi.
+      tokens: [{surface: kesike, lexeme: kesike}, {surface: indahūn, lexeme: indahūn}, {surface: de, lexeme: de}, {surface: gelembi, lexemes: [{lexeme: gelembi, surface: gele, base: true}, {lexeme: impf,
+              surface: mbi}]}]
+      reverse: kesike indahūn de gelembi
+  translations:
+    en: |-
+      The cat (is afraid of|fears) the dog.
+      Cats (are afraid of|fear) dogs.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv07.5
+  node: mnc.cv07.animals
+  forms:
+    mnc-Mong/standard:
+      text: ᡳᡥᠠᠨ ᡠᠰᡳᠨ ᡩᡝ ᠪᡳ᠉
+      tokens: [{surface: ᡳᡥᠠᠨ, lexeme: ihan, readings: {mollendorff: ihan}}, {surface: ᡠᠰᡳᠨ, lexeme: usin, readings: {mollendorff: usin}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳ,
+          lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᡳᡥᠠᠨ ᡠᠰᡳᠨ ᡩᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: ihan usin de bi.
+      tokens: [{surface: ihan, lexeme: ihan}, {surface: usin, lexeme: usin}, {surface: de, lexeme: de}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: ihan usin de bi
+  translations:
+    en: |-
+      The (ox|cow) is in the field.
+      (There is|There's) an ox in the field.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv07.6
+  node: mnc.cv07.hunt
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡝ ᠪᡠᠵᠠᠨ ᡩᡝ ᠠᠪᠠᠯᠠᠮᠪᡳ᠉
+      tokens: [{surface: ᠪᡝ, lexeme: be, readings: {mollendorff: be}}, {surface: ᠪᡠᠵᠠᠨ, lexeme: bujan, readings: {mollendorff: bujan}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠠᠪᠠᠯᠠᠮᠪᡳ,
+          lexemes: [{lexeme: abalambi, surface: ᠠᠪᠠᠯᠠ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: abalambi}}]
+      reverse: |-
+        ᠪᡝ ᠪᡠᠵᠠᠨ ᡩᡝ ᠠᠪᠠᠯᠠᠮᠪᡳ
+        ᠮᡠᠰᡝ ᠪᡠᠵᠠᠨ ᡩᡝ ᠠᠪᠠᠯᠠᠮᠪᡳ
+        ᠪᡠᠵᠠᠨ ᡩᡝ ᠠᠪᠠᠯᠠᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: be bujan de abalambi.
+      tokens: [{surface: be, lexeme: be}, {surface: bujan, lexeme: bujan}, {surface: de, lexeme: de}, {surface: abalambi, lexemes: [{lexeme: abalambi, surface: abala, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: |-
+        be bujan de abalambi
+        muse bujan de abalambi
+        bujan de abalambi
+  translations:
+    en: We (hunt|are hunting|will hunt|go hunting) in the (forest|woods).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv07.7
+  node: mnc.cv07.hunt
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᡥᡡᠨ ᠪᡝᡵᡳ ᡤᠠᡳᡥᠠ᠉
+      tokens: [{surface: ᠠᡥᡡᠨ, lexeme: ahūn, readings: {mollendorff: ahūn}}, {surface: ᠪᡝᡵᡳ, lexeme: beri, readings: {mollendorff: beri}}, {surface: ᡤᠠᡳᡥᠠ, lexemes: [{lexeme: gaimbi, surface: ᡤᠠᡳ, base: true},
+            {lexeme: prf, surface: ᡥᠠ}], readings: {mollendorff: gaiha}}]
+      reverse: ᠠᡥᡡᠨ ᠪᡝᡵᡳ ᡤᠠᡳᡥᠠ
+    mnc-Latn/mollendorff:
+      text: ahūn beri gaiha.
+      tokens: [{surface: ahūn, lexeme: ahūn}, {surface: beri, lexeme: beri}, {surface: gaiha, lexemes: [{lexeme: gaimbi, surface: gai, base: true}, {lexeme: prf, surface: ha}]}]
+      reverse: ahūn beri gaiha
+  translations:
+    en: (Elder|Older|Big|My elder|My older|My big) brother (took|has taken) the bow.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv07.8
+  node: mnc.cv07.hunt
+  forms:
+    mnc-Mong/standard:
+      text: "ᡳ ᠨᡳᡵᡠ ᡳ\u180b ᡤᠠᠪᡨᠠᡥᠠ᠉"
+      tokens: [{surface: ᡳ, lexeme: i, readings: {mollendorff: i}}, {surface: ᠨᡳᡵᡠ, lexeme: niru, readings: {mollendorff: niru}}, {surface: "ᡳ\u180b", lexeme: i.gen, readings: {mollendorff: i}}, {surface: ᡤᠠᠪᡨᠠᡥᠠ,
+          lexemes: [{lexeme: gabtambi, surface: ᡤᠠᠪᡨᠠ, base: true}, {lexeme: prf, surface: ᡥᠠ}], readings: {mollendorff: gabtaha}}]
+      reverse: |-
+        ᡳ ᠨᡳᡵᡠ ᡳ ᡤᠠᠪᡨᠠᡥᠠ
+        ᠨᡳᡵᡠ ᡳ ᡤᠠᠪᡨᠠᡥᠠ
+        ᡨᡝᡵᡝ ᠨᡳᡵᡠ ᡳ ᡤᠠᠪᡨᠠᡥᠠ
+    mnc-Latn/mollendorff:
+      text: i niru i gabtaha.
+      tokens: [{surface: i, lexeme: i}, {surface: niru, lexeme: niru}, {surface: i, lexeme: i.gen}, {surface: gabtaha, lexemes: [{lexeme: gabtambi, surface: gabta, base: true}, {lexeme: prf, surface: ha}]}]
+      reverse: |-
+        i niru i gabtaha
+        niru i gabtaha
+        tere niru i gabtaha
+  translations:
+    en: (He|She) shot with an arrow.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv07.9
+  node: mnc.cv07.hunt
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᠮᠠ ᠮᠣᡵᡳᠨ ᠶᠠᠯᡠᠮᠪᡳ᠉
+      tokens: [{surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᠮᠣᡵᡳᠨ, lexeme: morin, readings: {mollendorff: morin}}, {surface: ᠶᠠᠯᡠᠮᠪᡳ, lexemes: [{lexeme: yalumbi, surface: ᠶᠠᠯᡠ, base: true},
+            {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: yalumbi}}]
+      reverse: ᠠᠮᠠ ᠮᠣᡵᡳᠨ ᠶᠠᠯᡠᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: ama morin yalumbi.
+      tokens: [{surface: ama, lexeme: ama}, {surface: morin, lexeme: morin}, {surface: yalumbi, lexemes: [{lexeme: yalumbi, surface: yalu, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: ama morin yalumbi
+  translations:
+    en: (Father|Dad|My father) (rides|is riding) a horse.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv07.10
+  node: mnc.cv07.hunt
+  forms:
+    mnc-Mong/standard:
+      text: ᠮᡝᡵᡤᡝᠨ ᠨᡳᠶᠠᠯᠮᠠ ᡨᠠᠰᡥᠠ ᠪᡝ ᡤᠠᠪᡨᠠᡥᠠ᠉
+      tokens: [{surface: ᠮᡝᡵᡤᡝᠨ, lexeme: mergen, readings: {mollendorff: mergen}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}}, {surface: ᡨᠠᠰᡥᠠ, lexeme: tasha, readings: {mollendorff: tasha}},
+        {surface: ᠪᡝ, lexeme: be.acc, readings: {mollendorff: be}}, {surface: ᡤᠠᠪᡨᠠᡥᠠ, lexemes: [{lexeme: gabtambi, surface: ᡤᠠᠪᡨᠠ, base: true}, {lexeme: prf, surface: ᡥᠠ}], readings: {mollendorff: gabtaha}}]
+      reverse: ᠮᡝᡵᡤᡝᠨ ᠨᡳᠶᠠᠯᠮᠠ ᡨᠠᠰᡥᠠ ᠪᡝ ᡤᠠᠪᡨᠠᡥᠠ
+    mnc-Latn/mollendorff:
+      text: mergen niyalma tasha be gabtaha.
+      tokens: [{surface: mergen, lexeme: mergen}, {surface: niyalma, lexeme: niyalma}, {surface: tasha, lexeme: tasha}, {surface: be, lexeme: be.acc}, {surface: gabtaha, lexemes: [{lexeme: gabtambi, surface: gabta,
+              base: true}, {lexeme: prf, surface: ha}]}]
+      reverse: mergen niyalma tasha be gabtaha
+  translations:
+    en: The (skilled hunter|skilled man|good hunter|wise man) shot the tiger.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv07.11
+  node: mnc.cv07.which
+  forms:
+    mnc-Mong/standard:
+      text: ᠵᡳᡥᡝ ᠨᡳᠶᠠᠯᠮᠠ ᠸᡝ᠉
+      tokens: [{surface: ᠵᡳᡥᡝ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ, base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: jihe}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}},
+        {surface: ᠸᡝ, lexeme: we, readings: {mollendorff: we}}]
+      reverse: ᠵᡳᡥᡝ ᠨᡳᠶᠠᠯᠮᠠ ᠸᡝ
+    mnc-Latn/mollendorff:
+      text: jihe niyalma we?
+      tokens: [{surface: jihe, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: prf, surface: he}]}, {surface: niyalma, lexeme: niyalma}, {surface: we, lexeme: we}]
+      reverse: jihe niyalma we
+  translations:
+    en: |-
+      Who is the (person|man) who came?
+      Who's the (person|man) who came?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv07.12
+  node: mnc.cv07.which
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳᡴᠰᡝ ᠵᡳᡥᡝ ᠨᡳᠶᠠᠯᠮᠠ ᠮᡳᠨᡳ ᡤᡠᠴᡠ᠉
+      tokens: [{surface: ᠰᡳᡴᠰᡝ, lexeme: sikse, readings: {mollendorff: sikse}}, {surface: ᠵᡳᡥᡝ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ, base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: jihe}},
+        {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}}, {surface: ᠮᡳᠨᡳ, lexeme: bi, feats: {Case: Gen}, readings: {mollendorff: mini}}, {surface: ᡤᡠᠴᡠ, lexeme: gucu, readings: {mollendorff: gucu}}]
+      reverse: ᠰᡳᡴᠰᡝ ᠵᡳᡥᡝ ᠨᡳᠶᠠᠯᠮᠠ ᠮᡳᠨᡳ ᡤᡠᠴᡠ
+    mnc-Latn/mollendorff:
+      text: sikse jihe niyalma mini gucu.
+      tokens: [{surface: sikse, lexeme: sikse}, {surface: jihe, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: prf, surface: he}]}, {surface: niyalma, lexeme: niyalma}, {surface: mini, lexeme: bi,
+          feats: {Case: Gen}}, {surface: gucu, lexeme: gucu}]
+      reverse: sikse jihe niyalma mini gucu
+  translations:
+    en: The (person|man) who came yesterday is my friend.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv07.13
+  node: mnc.cv07.which
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳᡵᠠ ᡩᡝ ᠪᡳᠰᡳᡵᡝ ᠨᡳᠮᠠᡥᠠ ᠠᠮᠪᠠ᠉
+      tokens: [{surface: ᠪᡳᡵᠠ, lexeme: bira, readings: {mollendorff: bira}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳᠰᡳᡵᡝ, lexemes: [{lexeme: bimbi, surface: ᠪᡳᠰᡳ, base: true},
+            {lexeme: ipt, surface: ᡵᡝ}], readings: {mollendorff: bisire}}, {surface: ᠨᡳᠮᠠᡥᠠ, lexeme: nimaha, readings: {mollendorff: nimaha}}, {surface: ᠠᠮᠪᠠ, lexeme: amba, readings: {mollendorff: amba}}]
+      reverse: ᠪᡳᡵᠠ ᡩᡝ ᠪᡳᠰᡳᡵᡝ ᠨᡳᠮᠠᡥᠠ ᠠᠮᠪᠠ
+    mnc-Latn/mollendorff:
+      text: bira de bisire nimaha amba.
+      tokens: [{surface: bira, lexeme: bira}, {surface: de, lexeme: de}, {surface: bisire, lexemes: [{lexeme: bimbi, surface: bisi, base: true}, {lexeme: ipt, surface: re}]}, {surface: nimaha, lexeme: nimaha},
+        {surface: amba, lexeme: amba}]
+      reverse: bira de bisire nimaha amba
+  translations:
+    en: The fish (|that are |that is )in the river (are|is) (big|large).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+stories:
+- id: mnc.story.cv07
+  node: mnc.cv07.story
+  title:
+    en: The hunt
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+  characters:
+  - id: bayan
+    name:
+      mnc-Mong/standard: ᠪᠠᠶᠠᠨ
+      mnc-Latn/mollendorff: Bayan
+  - id: dorgon
+    name:
+      mnc-Mong/standard: ᡩᠣᡵᡤᠣᠨ
+      mnc-Latn/mollendorff: Dorgon
+  steps:
+  - line:
+      speaker: bayan
+      forms:
+        mnc-Mong/standard:
+          text: ᠴᡳᠮᠠᡵᡳ ᠮᡠᠰᡝ ᠪᡠᠵᠠᠨ ᡩᡝ ᠠᠪᠠᠯᠠᡴᡳ᠉
+          tokens: [{surface: ᠴᡳᠮᠠᡵᡳ, lexeme: cimari, readings: {mollendorff: cimari}}, {surface: ᠮᡠᠰᡝ, lexeme: muse, readings: {mollendorff: muse}}, {surface: ᠪᡠᠵᠠᠨ, lexeme: bujan, readings: {mollendorff: bujan}},
+            {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠠᠪᠠᠯᠠᡴᡳ, lexemes: [{lexeme: abalambi, surface: ᠠᠪᠠᠯᠠ, base: true}, {lexeme: opt, surface: ᡴᡳ}], readings: {mollendorff: abalaki}}]
+        mnc-Latn/mollendorff:
+          text: cimari muse bujan de abalaki.
+          tokens: [{surface: cimari, lexeme: cimari}, {surface: muse, lexeme: muse}, {surface: bujan, lexeme: bujan}, {surface: de, lexeme: de}, {surface: abalaki, lexemes: [{lexeme: abalambi, surface: abala,
+                  base: true}, {lexeme: opt, surface: ki}]}]
+      translations:
+        en: Tomorrow let's hunt in the forest.
+  - line:
+      speaker: dorgon
+      forms:
+        mnc-Mong/standard:
+          text: ᠰᠠᡳᠨ᠉ ᠪᡳ ᠪᡝᡵᡳ ᠨᡳᡵᡠ ᠪᡝ ᡤᠠᡳᠮᠪᡳ᠉
+          tokens: [{surface: ᠰᠠᡳᠨ, lexeme: sain, readings: {mollendorff: sain}}, {surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠪᡝᡵᡳ, lexeme: beri, readings: {mollendorff: beri}}, {surface: ᠨᡳᡵᡠ,
+              lexeme: niru, readings: {mollendorff: niru}}, {surface: ᠪᡝ, lexeme: be.acc, readings: {mollendorff: be}}, {surface: ᡤᠠᡳᠮᠪᡳ, lexemes: [{lexeme: gaimbi, surface: ᡤᠠᡳ, base: true}, {lexeme: impf,
+                  surface: ᠮᠪᡳ}], readings: {mollendorff: gaimbi}}]
+        mnc-Latn/mollendorff:
+          text: sain. bi beri niru be gaimbi.
+          tokens: [{surface: sain, lexeme: sain}, {surface: bi, lexeme: bi}, {surface: beri, lexeme: beri}, {surface: niru, lexeme: niru}, {surface: be, lexeme: be.acc}, {surface: gaimbi, lexemes: [{lexeme: gaimbi,
+                  surface: gai, base: true}, {lexeme: impf, surface: mbi}]}]
+      translations:
+        en: Good. I'll take my bow and arrows.
+  - line:
+      speaker: bayan
+      forms:
+        mnc-Mong/standard:
+          text: ᠪᡠᠵᠠᠨ ᡩᡝ ᡨᠠᠰᡥᠠ ᠪᡳᠣ᠉
+          tokens: [{surface: ᠪᡠᠵᠠᠨ, lexeme: bujan, readings: {mollendorff: bujan}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᡨᠠᠰᡥᠠ, lexeme: tasha, readings: {mollendorff: tasha}},
+            {surface: ᠪᡳᠣ, lexemes: [{lexeme: bimbi, surface: ᠪᡳ, base: true}, {lexeme: o, surface: ᠣ}], readings: {mollendorff: bio}}]
+        mnc-Latn/mollendorff:
+          text: bujan de tasha bio?
+          tokens: [{surface: bujan, lexeme: bujan}, {surface: de, lexeme: de}, {surface: tasha, lexeme: tasha}, {surface: bio, lexemes: [{lexeme: bimbi, surface: bi, base: true}, {lexeme: o, surface: o}]}]
+      translations:
+        en: Are there tigers in the forest?
+  - line:
+      speaker: dorgon
+      forms:
+        mnc-Mong/standard:
+          text: ᠪᡳ᠉ ᡠᠮᡝ ᡤᡝᠯᡝᡵᡝ᠉
+          tokens: [{surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}, {surface: ᡠᠮᡝ, lexeme: ume, readings: {mollendorff: ume}}, {surface: ᡤᡝᠯᡝᡵᡝ, lexemes: [
+                {lexeme: gelembi, surface: ᡤᡝᠯᡝ, base: true}, {lexeme: ipt, surface: ᡵᡝ}], readings: {mollendorff: gelere}}]
+        mnc-Latn/mollendorff:
+          text: bi. ume gelere.
+          tokens: [{surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}, {surface: ume, lexeme: ume}, {surface: gelere, lexemes: [{lexeme: gelembi, surface: gele, base: true}, {lexeme: ipt,
+                  surface: re}]}]
+      translations:
+        en: There are. Don't be afraid.
+  - choose:
+      prompt:
+        en: What will Dorgon take?
+      options:
+      - en: His bow and arrows
+      - en: A horse
+      - en: Bread
+      answer: 0
+  - line:
+      speaker: bayan
+      forms:
+        mnc-Mong/standard:
+          text: ᠪᡳ ᡤᡝᠯᡝᡵᠠᡴᡡ᠉ ᠪᡳ ᠮᡝᡵᡤᡝᠨ ᠨᡳᠶᠠᠯᠮᠠ᠉
+          tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡤᡝᠯᡝᡵᠠᡴᡡ, lexemes: [{lexeme: gelembi, surface: ᡤᡝᠯᡝ, base: true}, {lexeme: neg.ipt, surface: ᡵᠠᡴᡡ}], readings: {mollendorff: gelerakū}},
+            {surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠮᡝᡵᡤᡝᠨ, lexeme: mergen, readings: {mollendorff: mergen}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}}]
+        mnc-Latn/mollendorff:
+          text: bi gelerakū. bi mergen niyalma!
+          tokens: [{surface: bi, lexeme: bi}, {surface: gelerakū, lexemes: [{lexeme: gelembi, surface: gele, base: true}, {lexeme: neg.ipt, surface: rakū}]}, {surface: bi, lexeme: bi}, {surface: mergen,
+              lexeme: mergen}, {surface: niyalma, lexeme: niyalma}]
+      translations:
+        en: I'm not afraid. I'm a skilled hunter!
+  - line:
+      speaker: dorgon
+      forms:
+        mnc-Mong/standard:
+          text: ᠮᡠᠰᡝ ᠪᡠᡥᡡ ᠪᡝ ᡤᠠᠪᡨᠠᡴᡳ᠉
+          tokens: [{surface: ᠮᡠᠰᡝ, lexeme: muse, readings: {mollendorff: muse}}, {surface: ᠪᡠᡥᡡ, lexeme: buhū, readings: {mollendorff: buhū}}, {surface: ᠪᡝ, lexeme: be.acc, readings: {mollendorff: be}},
+            {surface: ᡤᠠᠪᡨᠠᡴᡳ, lexemes: [{lexeme: gabtambi, surface: ᡤᠠᠪᡨᠠ, base: true}, {lexeme: opt, surface: ᡴᡳ}], readings: {mollendorff: gabtaki}}]
+        mnc-Latn/mollendorff:
+          text: muse buhū be gabtaki.
+          tokens: [{surface: muse, lexeme: muse}, {surface: buhū, lexeme: buhū}, {surface: be, lexeme: be.acc}, {surface: gabtaki, lexemes: [{lexeme: gabtambi, surface: gabta, base: true}, {lexeme: opt,
+                  surface: ki}]}]
+      translations:
+        en: Let's shoot a deer.
+  - choose:
+      prompt:
+        en: What do they want to shoot?
+      options:
+      - en: A deer
+      - en: A tiger
+      - en: A bird
+      answer: 0

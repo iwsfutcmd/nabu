@@ -68,6 +68,8 @@ const COURSES: readonly (readonly [string, string | undefined])[] = [
   ["chg", "chg-Arab/standard"],
   ["sk", "sk-Latn/standard"],
   ["bar", "bar-Latn/moser"],
+  ["mnc", "mnc-Mong/standard"],
+  ["mnc", "mnc-Latn/mollendorff"],
 ];
 
 interface Walked {

@@ -1,0 +1,327 @@
+# Closed-first track, unit 3 (mnc): the pronouns' genitive, written as one word with them (mini, sini, ini, meni,
+# musei, suweni, ceni: Gorelova pp. 216-217); the genitive's i after a noun, written apart (ama i boo, pp. 175-176);
+# jai, and (pp. 352, 356); ningge, the one, mine (pp. 153-154).
+# Written by the course's generator (reference library: nabu/notes/mnc/generator); drafted by an LLM, every
+# sentence REVIEW.
+id: cf03
+title:
+  en: Mine and yours
+cefr: A1
+nodes:
+- id: mnc.cf03.my
+  kind: lesson
+  introduces:
+  - lexeme:amba
+  - lexeme:ajige
+- id: mnc.cf03.of
+  kind: lesson
+  introduces:
+  - lexeme:ama
+  - lexeme:i.gen
+  - lexeme:eme
+- id: mnc.cf03.and
+  kind: lesson
+  introduces:
+  - lexeme:jai
+- id: mnc.cf03.mine
+  kind: lesson
+  introduces:
+  - lexeme:ningge
+sentences:
+- id: s.cf03.1
+  node: mnc.cf03.my
+  forms:
+    mnc-Mong/standard:
+      text: ᡝᡵᡝ ᠮᡳᠨᡳ ᠪᠣᠣ᠉
+      tokens: [{surface: ᡝᡵᡝ, lexeme: ere, readings: {mollendorff: ere}}, {surface: ᠮᡳᠨᡳ, lexeme: bi, feats: {Case: Gen}, readings: {mollendorff: mini}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}]
+      reverse: ᡝᡵᡝ ᠮᡳᠨᡳ ᠪᠣᠣ
+    mnc-Latn/mollendorff:
+      text: ere mini boo.
+      tokens: [{surface: ere, lexeme: ere}, {surface: mini, lexeme: bi, feats: {Case: Gen}}, {surface: boo, lexeme: boo}]
+      reverse: ere mini boo
+  translations:
+    en: (This is|This's|It's|It is) my (house|home).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf03.2
+  node: mnc.cf03.my
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᡨᡝᡵᡝ ᠰᡳᠨᡳ ᠪᡳᡨᡥᡝ ᠨᡳᠣ᠉
+      tokens: [{surface: ᡨᡝᡵᡝ, lexeme: tere, readings: {mollendorff: tere}}, {surface: ᠰᡳᠨᡳ, lexeme: si, feats: {Case: Gen}, readings: {mollendorff: sini}}, {surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}},
+        {surface: ᠨᡳᠣ, lexeme: nio, readings: {mollendorff: nio}}]
+      reverse: ᡨᡝᡵᡝ ᠰᡳᠨᡳ ᠪᡳᡨᡥᡝ ᠨᡳᠣ
+    mnc-Latn/mollendorff:
+      text: tere sini bithe nio?
+      tokens: [{surface: tere, lexeme: tere}, {surface: sini, lexeme: si, feats: {Case: Gen}}, {surface: bithe, lexeme: bithe}, {surface: nio, lexeme: nio}]
+      reverse: tere sini bithe nio
+  translations:
+    en: Is (that|it) your book?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf03.3
+  node: mnc.cf03.my
+  forms:
+    mnc-Mong/standard:
+      text: ᡳᠨᡳ ᠪᠣᠣ ᠠᠮᠪᠠ᠉
+      tokens: [{surface: ᡳᠨᡳ, lexeme: i, feats: {Case: Gen}, readings: {mollendorff: ini}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᠠᠮᠪᠠ, lexeme: amba, readings: {mollendorff: amba}}]
+      reverse: ᡳᠨᡳ ᠪᠣᠣ ᠠᠮᠪᠠ
+    mnc-Latn/mollendorff:
+      text: ini boo amba.
+      tokens: [{surface: ini, lexeme: i, feats: {Case: Gen}}, {surface: boo, lexeme: boo}, {surface: amba, lexeme: amba}]
+      reverse: ini boo amba
+  translations:
+    en: (His|Her) (house|home) is (big|large).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf03.4
+  node: mnc.cf03.my
+  forms:
+    mnc-Mong/standard:
+      text: ᠮᡝᠨᡳ ᠪᠣᠣ ᠠᠵᡳᡤᡝ᠉
+      tokens: [{surface: ᠮᡝᠨᡳ, lexeme: be, feats: {Case: Gen}, readings: {mollendorff: meni}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᠠᠵᡳᡤᡝ, lexeme: ajige, readings: {mollendorff: ajige}}]
+      reverse: |-
+        ᠮᡝᠨᡳ ᠪᠣᠣ ᠠᠵᡳᡤᡝ
+        ᠮᡠᠰᡝᡳ ᠪᠣᠣ ᠠᠵᡳᡤᡝ
+    mnc-Latn/mollendorff:
+      text: meni boo ajige.
+      tokens: [{surface: meni, lexeme: be, feats: {Case: Gen}}, {surface: boo, lexeme: boo}, {surface: ajige, lexeme: ajige}]
+      reverse: |-
+        meni boo ajige
+        musei boo ajige
+  translations:
+    en: Our (house|home) is (small|little).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf03.5
+  node: mnc.cf03.my
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡠᠸᡝᠨᡳ ᠪᠣᠣ ᠠᡳᠪᡳᡩᡝ ᠪᡳ᠉
+      tokens: [{surface: ᠰᡠᠸᡝᠨᡳ, lexeme: suwe, feats: {Case: Gen}, readings: {mollendorff: suweni}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᠠᡳᠪᡳᡩᡝ, lexeme: aibi, feats: {Case: Dat},
+          readings: {mollendorff: aibide}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᠰᡠᠸᡝᠨᡳ ᠪᠣᠣ ᠠᡳᠪᡳᡩᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: suweni boo aibide bi?
+      tokens: [{surface: suweni, lexeme: suwe, feats: {Case: Gen}}, {surface: boo, lexeme: boo}, {surface: aibide, lexeme: aibi, feats: {Case: Dat}}, {surface: bi, lexemes: [{lexeme: bimbi, base: true},
+            {lexeme: impf}]}]
+      reverse: suweni boo aibide bi
+  translations:
+    en: |-
+      Where is your (house|home)?
+      Where's your (house|home)?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf03.6
+  node: mnc.cf03.my
+  forms:
+    mnc-Mong/standard:
+      text: ᠴᡝᠨᡳ ᠪᠣᠣ ᡥᡝᠴᡝᠨ ᡩᡝ ᠪᡳ᠉
+      tokens: [{surface: ᠴᡝᠨᡳ, lexeme: ce, feats: {Case: Gen}, readings: {mollendorff: ceni}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᡥᡝᠴᡝᠨ, lexeme: hecen, readings: {mollendorff: hecen}},
+        {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᠴᡝᠨᡳ ᠪᠣᠣ ᡥᡝᠴᡝᠨ ᡩᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: ceni boo hecen de bi.
+      tokens: [{surface: ceni, lexeme: ce, feats: {Case: Gen}}, {surface: boo, lexeme: boo}, {surface: hecen, lexeme: hecen}, {surface: de, lexeme: de}, {surface: bi, lexemes: [{lexeme: bimbi, base: true},
+            {lexeme: impf}]}]
+      reverse: ceni boo hecen de bi
+  translations:
+    en: Their (house|home) is in the (city|town).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf03.7
+  node: mnc.cf03.my
+  forms:
+    mnc-Mong/standard:
+      text: ᠮᡠᠰᡝᡳ ᠪᠣᠣ ᠰᠠᡳᠨ᠉
+      tokens: [{surface: ᠮᡠᠰᡝᡳ, lexeme: muse, feats: {Case: Gen}, readings: {mollendorff: musei}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᠰᠠᡳᠨ, lexeme: sain, readings: {mollendorff: sain}}]
+      reverse: |-
+        ᠮᡠᠰᡝᡳ ᠪᠣᠣ ᠰᠠᡳᠨ
+        ᠮᡝᠨᡳ ᠪᠣᠣ ᠰᠠᡳᠨ
+    mnc-Latn/mollendorff:
+      text: musei boo sain.
+      tokens: [{surface: musei, lexeme: muse, feats: {Case: Gen}}, {surface: boo, lexeme: boo}, {surface: sain, lexeme: sain}]
+      reverse: |-
+        musei boo sain
+        meni boo sain
+  translations:
+    en: Our (house|home) is (good|fine|nice).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf03.8
+  node: mnc.cf03.of
+  forms:
+    mnc-Mong/standard:
+      text: "ᡝᡵᡝ ᠠᠮᠠ ᡳ\u180b ᠪᠣᠣ᠉"
+      tokens: [{surface: ᡝᡵᡝ, lexeme: ere, readings: {mollendorff: ere}}, {surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: "ᡳ\u180b", lexeme: i.gen, readings: {mollendorff: i}}, {surface: ᠪᠣᠣ,
+          lexeme: boo, readings: {mollendorff: boo}}]
+      reverse: ᡝᡵᡝ ᠠᠮᠠ ᡳ ᠪᠣᠣ
+    mnc-Latn/mollendorff:
+      text: ere ama i boo.
+      tokens: [{surface: ere, lexeme: ere}, {surface: ama, lexeme: ama}, {surface: i, lexeme: i.gen}, {surface: boo, lexeme: boo}]
+      reverse: ere ama i boo
+  translations:
+    en: (This is|This's|It's|It is) (Father's|Dad's|my father's|the father's) (house|home).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf03.9
+  node: mnc.cf03.of
+  forms:
+    mnc-Mong/standard:
+      text: "ᡝᠮᡝ ᡳ\u180b ᠪᡳᡨᡥᡝ ᡠᠪᠠᡩᡝ ᠪᡳ᠉"
+      tokens: [{surface: ᡝᠮᡝ, lexeme: eme, readings: {mollendorff: eme}}, {surface: "ᡳ\u180b", lexeme: i.gen, readings: {mollendorff: i}}, {surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}}, {surface: ᡠᠪᠠᡩᡝ,
+          lexeme: uba, feats: {Case: Dat}, readings: {mollendorff: ubade}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᡝᠮᡝ ᡳ ᠪᡳᡨᡥᡝ ᡠᠪᠠᡩᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: eme i bithe ubade bi.
+      tokens: [{surface: eme, lexeme: eme}, {surface: i, lexeme: i.gen}, {surface: bithe, lexeme: bithe}, {surface: ubade, lexeme: uba, feats: {Case: Dat}}, {surface: bi, lexemes: [{lexeme: bimbi, base: true},
+            {lexeme: impf}]}]
+      reverse: eme i bithe ubade bi
+  translations:
+    en: (Mother's|Mom's|Mum's|My mother's|The mother's) book is here.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf03.10
+  node: mnc.cf03.of
+  forms:
+    mnc-Mong/standard:
+      text: "ᠨᡳᠶᠠᠯᠮᠠ ᡳ\u180b ᠪᠣᠣ ᠠᠮᠪᠠ᠉"
+      tokens: [{surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}}, {surface: "ᡳ\u180b", lexeme: i.gen, readings: {mollendorff: i}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}},
+        {surface: ᠠᠮᠪᠠ, lexeme: amba, readings: {mollendorff: amba}}]
+      reverse: ᠨᡳᠶᠠᠯᠮᠠ ᡳ ᠪᠣᠣ ᠠᠮᠪᠠ
+    mnc-Latn/mollendorff:
+      text: niyalma i boo amba.
+      tokens: [{surface: niyalma, lexeme: niyalma}, {surface: i, lexeme: i.gen}, {surface: boo, lexeme: boo}, {surface: amba, lexeme: amba}]
+      reverse: niyalma i boo amba
+  translations:
+    en: The (man's|person's) (house|home) is (big|large).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf03.11
+  node: mnc.cf03.of
+  forms:
+    mnc-Mong/standard:
+      text: "ᠠᠮᠠ ᡳ\u180b ᠪᡳᡨᡥᡝ ᠠᡳᠪᡳᡩᡝ ᠪᡳ᠉"
+      tokens: [{surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: "ᡳ\u180b", lexeme: i.gen, readings: {mollendorff: i}}, {surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}}, {surface: ᠠᡳᠪᡳᡩᡝ,
+          lexeme: aibi, feats: {Case: Dat}, readings: {mollendorff: aibide}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᠠᠮᠠ ᡳ ᠪᡳᡨᡥᡝ ᠠᡳᠪᡳᡩᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: ama i bithe aibide bi?
+      tokens: [{surface: ama, lexeme: ama}, {surface: i, lexeme: i.gen}, {surface: bithe, lexeme: bithe}, {surface: aibide, lexeme: aibi, feats: {Case: Dat}}, {surface: bi, lexemes: [{lexeme: bimbi, base: true},
+            {lexeme: impf}]}]
+      reverse: ama i bithe aibide bi
+  translations:
+    en: |-
+      Where is (Father's|Dad's|my father's) book?
+      Where's (Father's|Dad's|my father's) book?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf03.12
+  node: mnc.cf03.and
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᠮᠠ ᠵᠠᡳ ᡝᠮᡝ ᠪᠣᠣ ᡩᡝ ᠪᡳ᠉
+      tokens: [{surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᠵᠠᡳ, lexeme: jai, readings: {mollendorff: jai}}, {surface: ᡝᠮᡝ, lexeme: eme, readings: {mollendorff: eme}}, {surface: ᠪᠣᠣ,
+          lexeme: boo, readings: {mollendorff: boo}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᠠᠮᠠ ᠵᠠᡳ ᡝᠮᡝ ᠪᠣᠣ ᡩᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: ama jai eme boo de bi.
+      tokens: [{surface: ama, lexeme: ama}, {surface: jai, lexeme: jai}, {surface: eme, lexeme: eme}, {surface: boo, lexeme: boo}, {surface: de, lexeme: de}, {surface: bi, lexemes: [{lexeme: bimbi, base: true},
+            {lexeme: impf}]}]
+      reverse: ama jai eme boo de bi
+  translations:
+    en: (Father|Dad|My father) and (Mother|Mom|Mum|my mother) are (at home|home|in the house).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf03.13
+  node: mnc.cf03.and
+  forms:
+    mnc-Mong/standard:
+      text: ᡝᡵᡝ ᠪᡳᡨᡥᡝ ᠵᠠᡳ ᡨᡝᡵᡝ ᠪᡳᡨᡥᡝ ᠰᠠᡳᠨ᠉
+      tokens: [{surface: ᡝᡵᡝ, lexeme: ere, readings: {mollendorff: ere}}, {surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}}, {surface: ᠵᠠᡳ, lexeme: jai, readings: {mollendorff: jai}}, {surface: ᡨᡝᡵᡝ,
+          lexeme: tere, readings: {mollendorff: tere}}, {surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}}, {surface: ᠰᠠᡳᠨ, lexeme: sain, readings: {mollendorff: sain}}]
+      reverse: ᡝᡵᡝ ᠪᡳᡨᡥᡝ ᠵᠠᡳ ᡨᡝᡵᡝ ᠪᡳᡨᡥᡝ ᠰᠠᡳᠨ
+    mnc-Latn/mollendorff:
+      text: ere bithe jai tere bithe sain.
+      tokens: [{surface: ere, lexeme: ere}, {surface: bithe, lexeme: bithe}, {surface: jai, lexeme: jai}, {surface: tere, lexeme: tere}, {surface: bithe, lexeme: bithe}, {surface: sain, lexeme: sain}]
+      reverse: ere bithe jai tere bithe sain
+  translations:
+    en: This book and that book are (good|fine).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf03.14
+  node: mnc.cf03.and
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠮᡳᠨᡳ ᠠᠮᠠ ᠵᠠᡳ ᠰᡳᠨᡳ ᠠᠮᠠ ᡥᡝᠴᡝᠨ ᡩᡝ ᠪᡳ᠉
+      tokens: [{surface: ᠮᡳᠨᡳ, lexeme: bi, feats: {Case: Gen}, readings: {mollendorff: mini}}, {surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᠵᠠᡳ, lexeme: jai, readings: {mollendorff: jai}},
+        {surface: ᠰᡳᠨᡳ, lexeme: si, feats: {Case: Gen}, readings: {mollendorff: sini}}, {surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᡥᡝᠴᡝᠨ, lexeme: hecen, readings: {mollendorff: hecen}},
+        {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᠮᡳᠨᡳ ᠠᠮᠠ ᠵᠠᡳ ᠰᡳᠨᡳ ᠠᠮᠠ ᡥᡝᠴᡝᠨ ᡩᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: mini ama jai sini ama hecen de bi.
+      tokens: [{surface: mini, lexeme: bi, feats: {Case: Gen}}, {surface: ama, lexeme: ama}, {surface: jai, lexeme: jai}, {surface: sini, lexeme: si, feats: {Case: Gen}}, {surface: ama, lexeme: ama}, {
+          surface: hecen, lexeme: hecen}, {surface: de, lexeme: de}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: mini ama jai sini ama hecen de bi
+  translations:
+    en: My (father|dad) and your (father|dad) are in the (city|town).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf03.15
+  node: mnc.cf03.mine
+  forms:
+    mnc-Mong/standard:
+      text: ᡝᡵᡝ ᠪᡳᡨᡥᡝ ᠮᡳᠨᡳ ᠨᡳᠩᡤᡝ᠉
+      tokens: [{surface: ᡝᡵᡝ, lexeme: ere, readings: {mollendorff: ere}}, {surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}}, {surface: ᠮᡳᠨᡳ, lexeme: bi, feats: {Case: Gen}, readings: {mollendorff: mini}},
+        {surface: ᠨᡳᠩᡤᡝ, lexeme: ningge, readings: {mollendorff: ningge}}]
+      reverse: ᡝᡵᡝ ᠪᡳᡨᡥᡝ ᠮᡳᠨᡳ ᠨᡳᠩᡤᡝ
+    mnc-Latn/mollendorff:
+      text: ere bithe mini ningge.
+      tokens: [{surface: ere, lexeme: ere}, {surface: bithe, lexeme: bithe}, {surface: mini, lexeme: bi, feats: {Case: Gen}}, {surface: ningge, lexeme: ningge}]
+      reverse: ere bithe mini ningge
+  translations:
+    en: |-
+      This book is mine.
+      This is my book.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf03.16
+  node: mnc.cf03.mine
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᡨᡝᡵᡝ ᠪᠣᠣ ᠰᡳᠨᡳ ᠨᡳᠩᡤᡝ ᠨᡳᠣ᠉
+      tokens: [{surface: ᡨᡝᡵᡝ, lexeme: tere, readings: {mollendorff: tere}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᠰᡳᠨᡳ, lexeme: si, feats: {Case: Gen}, readings: {mollendorff: sini}},
+        {surface: ᠨᡳᠩᡤᡝ, lexeme: ningge, readings: {mollendorff: ningge}}, {surface: ᠨᡳᠣ, lexeme: nio, readings: {mollendorff: nio}}]
+      reverse: ᡨᡝᡵᡝ ᠪᠣᠣ ᠰᡳᠨᡳ ᠨᡳᠩᡤᡝ ᠨᡳᠣ
+    mnc-Latn/mollendorff:
+      text: tere boo sini ningge nio?
+      tokens: [{surface: tere, lexeme: tere}, {surface: boo, lexeme: boo}, {surface: sini, lexeme: si, feats: {Case: Gen}}, {surface: ningge, lexeme: ningge}, {surface: nio, lexeme: nio}]
+      reverse: tere boo sini ningge nio
+  translations:
+    en: |-
+      Is that (house|home) yours?
+      Is that your (house|home)?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf03.17
+  node: mnc.cf03.mine
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᠮᠪᠠ ᠨᡳᠩᡤᡝ ᠮᡳᠨᡳ ᠪᠣᠣ᠉
+      tokens: [{surface: ᠠᠮᠪᠠ, lexeme: amba, readings: {mollendorff: amba}}, {surface: ᠨᡳᠩᡤᡝ, lexeme: ningge, readings: {mollendorff: ningge}}, {surface: ᠮᡳᠨᡳ, lexeme: bi, feats: {Case: Gen}, readings: {
+            mollendorff: mini}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}]
+      reverse: ᠠᠮᠪᠠ ᠨᡳᠩᡤᡝ ᠮᡳᠨᡳ ᠪᠣᠣ
+    mnc-Latn/mollendorff:
+      text: amba ningge mini boo.
+      tokens: [{surface: amba, lexeme: amba}, {surface: ningge, lexeme: ningge}, {surface: mini, lexeme: bi, feats: {Case: Gen}}, {surface: boo, lexeme: boo}]
+      reverse: amba ningge mini boo
+  translations:
+    en: The (big|large) one is my (house|home).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf03.18
+  node: mnc.cf03.mine
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᠵᡳᡤᡝ ᠨᡳᠩᡤᡝ ᡳᠨᡳ ᠨᡳᠩᡤᡝ᠉
+      tokens: [{surface: ᠠᠵᡳᡤᡝ, lexeme: ajige, readings: {mollendorff: ajige}}, {surface: ᠨᡳᠩᡤᡝ, lexeme: ningge, readings: {mollendorff: ningge}}, {surface: ᡳᠨᡳ, lexeme: i, feats: {Case: Gen}, readings: {
+            mollendorff: ini}}, {surface: ᠨᡳᠩᡤᡝ, lexeme: ningge, readings: {mollendorff: ningge}}]
+      reverse: ᠠᠵᡳᡤᡝ ᠨᡳᠩᡤᡝ ᡳᠨᡳ ᠨᡳᠩᡤᡝ
+    mnc-Latn/mollendorff:
+      text: ajige ningge ini ningge.
+      tokens: [{surface: ajige, lexeme: ajige}, {surface: ningge, lexeme: ningge}, {surface: ini, lexeme: i, feats: {Case: Gen}}, {surface: ningge, lexeme: ningge}]
+      reverse: ajige ningge ini ningge
+  translations:
+    en: The (small|little) one is (his|hers).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}

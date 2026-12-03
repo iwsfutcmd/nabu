@@ -1,0 +1,417 @@
+# Closed-first track, vocabulary unit (mnc; docs/rules/mnc-closed.md): the sky and the weather, colours, laughing and crying, over the main track's words;
+# its story is the main track's (u08).
+# Written by the course's generator (reference library: nabu/notes/mnc/generator, cvspecs.py, from the main
+# track's specs); drafted by an LLM, every sentence REVIEW.
+id: cv06
+title:
+  en: Sun, rain and snow
+cefr: A1
+phase: vocabulary
+nodes:
+- id: mnc.cv06.sky
+  kind: lesson
+  introduces:
+  - lexeme:šun
+  - lexeme:eldembi
+  - lexeme:usiha
+  - lexeme:saikan
+  - lexeme:abka
+  - lexeme:lamun
+  - lexeme:na
+  - lexeme:nimanggi
+- id: mnc.cv06.weather
+  kind: lesson
+  introduces:
+  - lexeme:halhūn
+  - lexeme:šahūrun
+  - lexeme:aga
+  - lexeme:agambi
+  - lexeme:nimarambi
+  - lexeme:edun
+- id: mnc.cv06.while
+  kind: lesson
+  introduces:
+  - lexeme:injembi
+  - lexeme:songgombi
+- id: mnc.cv06.colours
+  kind: lesson
+  introduces:
+  - lexeme:fulgiyan
+  - lexeme:ilha
+  - lexeme:šanyan
+  - lexeme:hūdun
+- {id: mnc.cv06.story, kind: story}
+sentences:
+- id: s.cv06.1
+  node: mnc.cv06.sky
+  forms:
+    mnc-Mong/standard:
+      text: ᡧᡠᠨ ᡝᠯᡩᡝᠮᠪᡳ᠉
+      tokens: [{surface: ᡧᡠᠨ, lexeme: šun, readings: {mollendorff: šun}}, {surface: ᡝᠯᡩᡝᠮᠪᡳ, lexemes: [{lexeme: eldembi, surface: ᡝᠯᡩᡝ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: eldembi}}]
+      reverse: ᡧᡠᠨ ᡝᠯᡩᡝᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: šun eldembi.
+      tokens: [{surface: šun, lexeme: šun}, {surface: eldembi, lexemes: [{lexeme: eldembi, surface: elde, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: šun eldembi
+  translations:
+    en: The sun (is shining|shines).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv06.2
+  node: mnc.cv06.sky
+  forms:
+    mnc-Mong/standard:
+      text: ᡩᠣᠪᠣᡵᡳ ᡠᠰᡳᡥᠠ ᡝᠯᡩᡝᠮᠪᡳ᠉
+      tokens: [{surface: ᡩᠣᠪᠣᡵᡳ, lexeme: dobori, readings: {mollendorff: dobori}}, {surface: ᡠᠰᡳᡥᠠ, lexeme: usiha, readings: {mollendorff: usiha}}, {surface: ᡝᠯᡩᡝᠮᠪᡳ, lexemes: [{lexeme: eldembi, surface: ᡝᠯᡩᡝ,
+              base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: eldembi}}]
+      reverse: ᡩᠣᠪᠣᡵᡳ ᡠᠰᡳᡥᠠ ᡝᠯᡩᡝᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: dobori usiha eldembi.
+      tokens: [{surface: dobori, lexeme: dobori}, {surface: usiha, lexeme: usiha}, {surface: eldembi, lexemes: [{lexeme: eldembi, surface: elde, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: dobori usiha eldembi
+  translations:
+    en: |-
+      The (stars shine|star shines) (at night|by night).
+      (At night|By night) the (stars shine|stars are shining|star shines|star is shining).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv06.3
+  node: mnc.cv06.sky
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳᠶᠠ ᠰᠠᡳᡴᠠᠨ᠉
+      tokens: [{surface: ᠪᡳᠶᠠ, lexeme: biya, readings: {mollendorff: biya}}, {surface: ᠰᠠᡳᡴᠠᠨ, lexeme: saikan, readings: {mollendorff: saikan}}]
+      reverse: ᠪᡳᠶᠠ ᠰᠠᡳᡴᠠᠨ
+    mnc-Latn/mollendorff:
+      text: biya saikan.
+      tokens: [{surface: biya, lexeme: biya}, {surface: saikan, lexeme: saikan}]
+      reverse: biya saikan
+  translations:
+    en: The moon is (beautiful|lovely|pretty).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv06.4
+  node: mnc.cv06.sky
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᠪᡴᠠ ᠯᠠᠮᡠᠨ᠉
+      tokens: [{surface: ᠠᠪᡴᠠ, lexeme: abka, readings: {mollendorff: abka}}, {surface: ᠯᠠᠮᡠᠨ, lexeme: lamun, readings: {mollendorff: lamun}}]
+      reverse: ᠠᠪᡴᠠ ᠯᠠᠮᡠᠨ
+    mnc-Latn/mollendorff:
+      text: abka lamun.
+      tokens: [{surface: abka, lexeme: abka}, {surface: lamun, lexeme: lamun}]
+      reverse: abka lamun
+  translations:
+    en: The (sky|heavens) (is|are) blue.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv06.5
+  node: mnc.cv06.sky
+  forms:
+    mnc-Mong/standard:
+      text: ᠨᠠ ᡩᡝ ᠨᡳᠮᠠᠩᡤᡳ ᠪᡳ᠉
+      tokens: [{surface: ᠨᠠ, lexeme: na, readings: {mollendorff: na}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠨᡳᠮᠠᠩᡤᡳ, lexeme: nimanggi, readings: {mollendorff: nimanggi}}, {
+          surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᠨᠠ ᡩᡝ ᠨᡳᠮᠠᠩᡤᡳ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: na de nimanggi bi.
+      tokens: [{surface: na, lexeme: na}, {surface: de, lexeme: de}, {surface: nimanggi, lexeme: nimanggi}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: na de nimanggi bi
+  translations:
+    en: |-
+      (There is|There's) snow on the ground.
+      The ground has snow on it.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv06.6
+  node: mnc.cv06.weather
+  forms:
+    mnc-Mong/standard:
+      text: ᡝᠨᡝᠩᡤᡳ ᠠᠪᡴᠠ ᡥᠠᠯᡥᡡᠨ᠉
+      tokens: [{surface: ᡝᠨᡝᠩᡤᡳ, lexeme: enenggi, readings: {mollendorff: enenggi}}, {surface: ᠠᠪᡴᠠ, lexeme: abka, readings: {mollendorff: abka}}, {surface: ᡥᠠᠯᡥᡡᠨ, lexeme: halhūn, readings: {mollendorff: halhūn}}]
+      reverse: ᡝᠨᡝᠩᡤᡳ ᠠᠪᡴᠠ ᡥᠠᠯᡥᡡᠨ
+    mnc-Latn/mollendorff:
+      text: enenggi abka halhūn.
+      tokens: [{surface: enenggi, lexeme: enenggi}, {surface: abka, lexeme: abka}, {surface: halhūn, lexeme: halhūn}]
+      reverse: enenggi abka halhūn
+  translations:
+    en: |-
+      (It is|It's) hot today.
+      Today (it is|it's) hot.
+      The weather is hot today.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv06.7
+  node: mnc.cv06.weather
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳᡴᠰᡝ ᠠᠪᡴᠠ ᡧᠠᡥᡡᡵᡠᠨ ᠪᡳᡥᡝ᠉
+      tokens: [{surface: ᠰᡳᡴᠰᡝ, lexeme: sikse, readings: {mollendorff: sikse}}, {surface: ᠠᠪᡴᠠ, lexeme: abka, readings: {mollendorff: abka}}, {surface: ᡧᠠᡥᡡᡵᡠᠨ, lexeme: šahūrun, readings: {mollendorff: šahūrun}},
+        {surface: ᠪᡳᡥᡝ, lexemes: [{lexeme: bimbi, surface: ᠪᡳ, base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: bihe}}]
+      reverse: ᠰᡳᡴᠰᡝ ᠠᠪᡴᠠ ᡧᠠᡥᡡᡵᡠᠨ ᠪᡳᡥᡝ
+    mnc-Latn/mollendorff:
+      text: sikse abka šahūrun bihe.
+      tokens: [{surface: sikse, lexeme: sikse}, {surface: abka, lexeme: abka}, {surface: šahūrun, lexeme: šahūrun}, {surface: bihe, lexemes: [{lexeme: bimbi, surface: bi, base: true}, {lexeme: prf, surface: he}]}]
+      reverse: sikse abka šahūrun bihe
+  translations:
+    en: |-
+      It was cold yesterday.
+      Yesterday it was cold.
+      The weather was cold yesterday.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv06.8
+  node: mnc.cv06.weather
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᡤᠠ ᠠᡤᠠᠮᠪᡳ᠉
+      tokens: [{surface: ᠠᡤᠠ, lexeme: aga, readings: {mollendorff: aga}}, {surface: ᠠᡤᠠᠮᠪᡳ, lexemes: [{lexeme: agambi, surface: ᠠᡤᠠ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: agambi}}]
+      reverse: ᠠᡤᠠ ᠠᡤᠠᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: aga agambi.
+      tokens: [{surface: aga, lexeme: aga}, {surface: agambi, lexemes: [{lexeme: agambi, surface: aga, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: aga agambi
+  translations:
+    en: |-
+      (It is|It's) raining.
+      It rains.
+      It will rain.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv06.9
+  node: mnc.cv06.weather
+  forms:
+    mnc-Mong/standard:
+      text: ᠨᡳᠮᠠᠩᡤᡳ ᠨᡳᠮᠠᡵᠠᠮᠪᡳ᠉
+      tokens: [{surface: ᠨᡳᠮᠠᠩᡤᡳ, lexeme: nimanggi, readings: {mollendorff: nimanggi}}, {surface: ᠨᡳᠮᠠᡵᠠᠮᠪᡳ, lexemes: [{lexeme: nimarambi, surface: ᠨᡳᠮᠠᡵᠠ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {
+            mollendorff: nimarambi}}]
+      reverse: ᠨᡳᠮᠠᠩᡤᡳ ᠨᡳᠮᠠᡵᠠᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: nimanggi nimarambi.
+      tokens: [{surface: nimanggi, lexeme: nimanggi}, {surface: nimarambi, lexemes: [{lexeme: nimarambi, surface: nimara, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: nimanggi nimarambi
+  translations:
+    en: |-
+      (It is|It's) snowing.
+      It snows.
+      It will snow.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv06.10
+  node: mnc.cv06.weather
+  forms:
+    mnc-Mong/standard:
+      text: ᡝᡩᡠᠨ ᠠᠮᠪᠠ᠉
+      tokens: [{surface: ᡝᡩᡠᠨ, lexeme: edun, readings: {mollendorff: edun}}, {surface: ᠠᠮᠪᠠ, lexeme: amba, readings: {mollendorff: amba}}]
+      reverse: ᡝᡩᡠᠨ ᠠᠮᠪᠠ
+    mnc-Latn/mollendorff:
+      text: edun amba.
+      tokens: [{surface: edun, lexeme: edun}, {surface: amba, lexeme: amba}]
+      reverse: edun amba
+  translations:
+    en: |-
+      The wind is (strong|high).
+      (It is|It's) windy.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv06.11
+  node: mnc.cv06.weather
+  forms:
+    mnc-Mong/standard:
+      text: ᠴᡳᠮᠠᡵᡳ ᠠᡤᠠ ᠠᡤᠠᠮᠪᡳᠣ᠉
+      tokens: [{surface: ᠴᡳᠮᠠᡵᡳ, lexeme: cimari, readings: {mollendorff: cimari}}, {surface: ᠠᡤᠠ, lexeme: aga, readings: {mollendorff: aga}}, {surface: ᠠᡤᠠᠮᠪᡳᠣ, lexemes: [{lexeme: agambi, surface: ᠠᡤᠠ,
+              base: true}, {lexeme: impf, surface: ᠮᠪᡳ}, {lexeme: o, surface: ᠣ}], readings: {mollendorff: agambio}}]
+      reverse: ᠴᡳᠮᠠᡵᡳ ᠠᡤᠠ ᠠᡤᠠᠮᠪᡳᠣ
+    mnc-Latn/mollendorff:
+      text: cimari aga agambio?
+      tokens: [{surface: cimari, lexeme: cimari}, {surface: aga, lexeme: aga}, {surface: agambio, lexemes: [{lexeme: agambi, surface: aga, base: true}, {lexeme: impf, surface: mbi}, {lexeme: o, surface: o}]}]
+      reverse: cimari aga agambio
+  translations:
+    en: (Will it rain|Is it going to rain) tomorrow?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv06.12
+  node: mnc.cv06.while
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᡤᠠ ᠠᡤᠠᠴᡳ᠈ ᠪᡳ ᡤᡝᠨᡝᡵᠠᡴᡡ᠉
+      tokens: [{surface: ᠠᡤᠠ, lexeme: aga, readings: {mollendorff: aga}}, {surface: ᠠᡤᠠᠴᡳ, lexemes: [{lexeme: agambi, surface: ᠠᡤᠠ, base: true}, {lexeme: cond, surface: ᠴᡳ}], readings: {mollendorff: agaci}},
+        {surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡤᡝᠨᡝᡵᠠᡴᡡ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true}, {lexeme: neg.ipt, surface: ᡵᠠᡴᡡ}], readings: {mollendorff: generakū}}]
+      reverse: ᠠᡤᠠ ᠠᡤᠠᠴᡳ ᠪᡳ ᡤᡝᠨᡝᡵᠠᡴᡡ
+    mnc-Latn/mollendorff:
+      text: aga agaci, bi generakū.
+      tokens: [{surface: aga, lexeme: aga}, {surface: agaci, lexemes: [{lexeme: agambi, surface: aga, base: true}, {lexeme: cond, surface: ci}]}, {surface: bi, lexeme: bi}, {surface: generakū, lexemes: [
+            {lexeme: genembi, surface: gene, base: true}, {lexeme: neg.ipt, surface: rakū}]}]
+      reverse: aga agaci bi generakū
+  translations:
+    en: |-
+      If it rains, I (won't|will not|am not going to) go.
+      I (won't|will not) go if it rains.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv06.13
+  node: mnc.cv06.while
+  forms:
+    mnc-Mong/standard:
+      text: ᡳ ᡳᠨᠵᡝᠮᡝ ᠵᡳᡥᡝ᠉
+      tokens: [{surface: ᡳ, lexeme: i, readings: {mollendorff: i}}, {surface: ᡳᠨᠵᡝᠮᡝ, lexemes: [{lexeme: injembi, surface: ᡳᠨᠵᡝ, base: true}, {lexeme: cvb.impf, surface: ᠮᡝ}], readings: {mollendorff: injeme}},
+        {surface: ᠵᡳᡥᡝ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ, base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: jihe}}]
+      reverse: |-
+        ᡳ ᡳᠨᠵᡝᠮᡝ ᠵᡳᡥᡝ
+        ᡳᠨᠵᡝᠮᡝ ᠵᡳᡥᡝ
+        ᡨᡝᡵᡝ ᡳᠨᠵᡝᠮᡝ ᠵᡳᡥᡝ
+    mnc-Latn/mollendorff:
+      text: i injeme jihe.
+      tokens: [{surface: i, lexeme: i}, {surface: injeme, lexemes: [{lexeme: injembi, surface: inje, base: true}, {lexeme: cvb.impf, surface: me}]}, {surface: jihe, lexemes: [{lexeme: jimbi, surface: ji,
+              base: true}, {lexeme: prf, surface: he}]}]
+      reverse: |-
+        i injeme jihe
+        injeme jihe
+        tere injeme jihe
+  translations:
+    en: |-
+      (She|He) came (laughing|smiling).
+      (She|He) came in (laughing|smiling).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv06.14
+  node: mnc.cv06.while
+  forms:
+    mnc-Mong/standard:
+      text: ᠵᡠᡳ ᠰᠣᠩᡤᠣᠮᡝ ᠪᠣᠣ ᡩᡝ ᠮᠠᡵᡳᡥᠠ᠉
+      tokens: [{surface: ᠵᡠᡳ, lexeme: jui, readings: {mollendorff: jui}}, {surface: ᠰᠣᠩᡤᠣᠮᡝ, lexemes: [{lexeme: songgombi, surface: ᠰᠣᠩᡤᠣ, base: true}, {lexeme: cvb.impf, surface: ᠮᡝ}], readings: {mollendorff: songgome}},
+        {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠮᠠᡵᡳᡥᠠ, lexemes: [{lexeme: marimbi, surface: ᠮᠠᡵᡳ, base: true}, {lexeme: prf,
+              surface: ᡥᠠ}], readings: {mollendorff: mariha}}]
+      reverse: ᠵᡠᡳ ᠰᠣᠩᡤᠣᠮᡝ ᠪᠣᠣ ᡩᡝ ᠮᠠᡵᡳᡥᠠ
+    mnc-Latn/mollendorff:
+      text: jui songgome boo de mariha.
+      tokens: [{surface: jui, lexeme: jui}, {surface: songgome, lexemes: [{lexeme: songgombi, surface: songgo, base: true}, {lexeme: cvb.impf, surface: me}]}, {surface: boo, lexeme: boo}, {surface: de,
+          lexeme: de}, {surface: mariha, lexemes: [{lexeme: marimbi, surface: mari, base: true}, {lexeme: prf, surface: ha}]}]
+      reverse: jui songgome boo de mariha
+  translations:
+    en: The (child|boy) (went|came) (|back )home crying.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv06.15
+  node: mnc.cv06.colours
+  forms:
+    mnc-Mong/standard:
+      text: ᡶᡠᠯᡤᡳᠶᠠᠨ ᡳᠯᡥᠠ ᠰᠠᡳᡴᠠᠨ᠉
+      tokens: [{surface: ᡶᡠᠯᡤᡳᠶᠠᠨ, lexeme: fulgiyan, readings: {mollendorff: fulgiyan}}, {surface: ᡳᠯᡥᠠ, lexeme: ilha, readings: {mollendorff: ilha}}, {surface: ᠰᠠᡳᡴᠠᠨ, lexeme: saikan, readings: {mollendorff: saikan}}]
+      reverse: ᡶᡠᠯᡤᡳᠶᠠᠨ ᡳᠯᡥᠠ ᠰᠠᡳᡴᠠᠨ
+    mnc-Latn/mollendorff:
+      text: fulgiyan ilha saikan.
+      tokens: [{surface: fulgiyan, lexeme: fulgiyan}, {surface: ilha, lexeme: ilha}, {surface: saikan, lexeme: saikan}]
+      reverse: fulgiyan ilha saikan
+  translations:
+    en: The red (flower is|flowers are) (beautiful|lovely|pretty).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv06.16
+  node: mnc.cv06.colours
+  forms:
+    mnc-Mong/standard:
+      text: ᡧᠠᠨᠶᠠᠨ ᠮᠣᡵᡳᠨ ᡥᡡᡩᡠᠨ᠉
+      tokens: [{surface: ᡧᠠᠨᠶᠠᠨ, lexeme: šanyan, readings: {mollendorff: šanyan}}, {surface: ᠮᠣᡵᡳᠨ, lexeme: morin, readings: {mollendorff: morin}}, {surface: ᡥᡡᡩᡠᠨ, lexeme: hūdun, readings: {mollendorff: hūdun}}]
+      reverse: ᡧᠠᠨᠶᠠᠨ ᠮᠣᡵᡳᠨ ᡥᡡᡩᡠᠨ
+    mnc-Latn/mollendorff:
+      text: šanyan morin hūdun.
+      tokens: [{surface: šanyan, lexeme: šanyan}, {surface: morin, lexeme: morin}, {surface: hūdun, lexeme: hūdun}]
+      reverse: šanyan morin hūdun
+  translations:
+    en: The white (horse is|horses are) (fast|quick).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+stories:
+- id: mnc.story.cv06
+  node: mnc.cv06.story
+  title:
+    en: A cold day
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+  characters:
+  - id: huturi
+    name:
+      mnc-Mong/standard: ᡥᡡᡨᡠᡵᡳ
+      mnc-Latn/mollendorff: Hūturi
+  - id: ilhangga
+    name:
+      mnc-Mong/standard: ᡳᠯᡥᠠᠩᡤᠠ
+      mnc-Latn/mollendorff: Ilhangga
+  steps:
+  - line:
+      speaker: huturi
+      forms:
+        mnc-Mong/standard:
+          text: ᡝᠨᡝᠩᡤᡳ ᠠᠪᡴᠠ ᡧᠠᡥᡡᡵᡠᠨ᠉
+          tokens: [{surface: ᡝᠨᡝᠩᡤᡳ, lexeme: enenggi, readings: {mollendorff: enenggi}}, {surface: ᠠᠪᡴᠠ, lexeme: abka, readings: {mollendorff: abka}}, {surface: ᡧᠠᡥᡡᡵᡠᠨ, lexeme: šahūrun, readings: {mollendorff: šahūrun}}]
+        mnc-Latn/mollendorff:
+          text: enenggi abka šahūrun.
+          tokens: [{surface: enenggi, lexeme: enenggi}, {surface: abka, lexeme: abka}, {surface: šahūrun, lexeme: šahūrun}]
+      translations:
+        en: It's cold today.
+  - line:
+      speaker: ilhangga
+      forms:
+        mnc-Mong/standard:
+          text: ᡳᠨᡠ᠉ ᡝᡩᡠᠨ ᠠᠮᠪᠠ᠉
+          tokens: [{surface: ᡳᠨᡠ, lexeme: inu, readings: {mollendorff: inu}}, {surface: ᡝᡩᡠᠨ, lexeme: edun, readings: {mollendorff: edun}}, {surface: ᠠᠮᠪᠠ, lexeme: amba, readings: {mollendorff: amba}}]
+        mnc-Latn/mollendorff:
+          text: inu. edun amba.
+          tokens: [{surface: inu, lexeme: inu}, {surface: edun, lexeme: edun}, {surface: amba, lexeme: amba}]
+      translations:
+        en: Yes. The wind is strong.
+  - line:
+      speaker: huturi
+      forms:
+        mnc-Mong/standard:
+          text: ᠴᡳᠮᠠᡵᡳ ᠠᡤᠠ ᠠᡤᠠᠮᠪᡳᠣ᠉
+          tokens: [{surface: ᠴᡳᠮᠠᡵᡳ, lexeme: cimari, readings: {mollendorff: cimari}}, {surface: ᠠᡤᠠ, lexeme: aga, readings: {mollendorff: aga}}, {surface: ᠠᡤᠠᠮᠪᡳᠣ, lexemes: [{lexeme: agambi, surface: ᠠᡤᠠ,
+                  base: true}, {lexeme: impf, surface: ᠮᠪᡳ}, {lexeme: o, surface: ᠣ}], readings: {mollendorff: agambio}}]
+        mnc-Latn/mollendorff:
+          text: cimari aga agambio?
+          tokens: [{surface: cimari, lexeme: cimari}, {surface: aga, lexeme: aga}, {surface: agambio, lexemes: [{lexeme: agambi, surface: aga, base: true}, {lexeme: impf, surface: mbi}, {lexeme: o, surface: o}]}]
+      translations:
+        en: Will it rain tomorrow?
+  - line:
+      speaker: ilhangga
+      forms:
+        mnc-Mong/standard:
+          text: ᠪᡳ ᠰᠠᡵᠠᡴᡡ᠉ ᠠᡤᠠ ᠠᡤᠠᠴᡳ᠈ ᠪᡳ ᠪᠣᠣ ᡩᡝ ᠪᡳ᠉
+          tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠰᠠᡵᠠᡴᡡ, lexemes: [{lexeme: sambi, surface: ᠰᠠ, base: true}, {lexeme: neg.ipt, surface: ᡵᠠᡴᡡ}], readings: {mollendorff: sarakū}},
+            {surface: ᠠᡤᠠ, lexeme: aga, readings: {mollendorff: aga}}, {surface: ᠠᡤᠠᠴᡳ, lexemes: [{lexeme: agambi, surface: ᠠᡤᠠ, base: true}, {lexeme: cond, surface: ᠴᡳ}], readings: {mollendorff: agaci}},
+            {surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳ, lexemes: [
+                {lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+        mnc-Latn/mollendorff:
+          text: bi sarakū. aga agaci, bi boo de bi.
+          tokens: [{surface: bi, lexeme: bi}, {surface: sarakū, lexemes: [{lexeme: sambi, surface: sa, base: true}, {lexeme: neg.ipt, surface: rakū}]}, {surface: aga, lexeme: aga}, {surface: agaci, lexemes: [
+                {lexeme: agambi, surface: aga, base: true}, {lexeme: cond, surface: ci}]}, {surface: bi, lexeme: bi}, {surface: boo, lexeme: boo}, {surface: de, lexeme: de}, {surface: bi, lexemes: [{lexeme: bimbi,
+                  base: true}, {lexeme: impf}]}]
+      translations:
+        en: I don't know. If it rains, I'll stay at home.
+  - choose:
+      prompt:
+        en: What will Ilhangga do if it rains?
+      options:
+      - en: Stay at home
+      - en: Go to the river
+      - en: Go to the city
+      answer: 0
+  - line:
+      speaker: huturi
+      forms:
+        mnc-Mong/standard:
+          text: ᠠᡤᠠ ᠠᡤᠠᡵᠠᡴᡡ ᠣᠴᡳ᠈ ᠮᡠᠰᡝ ᠪᡳᡵᠠ ᡩᡝ ᡤᡝᠨᡝᡴᡳ᠉
+          tokens: [{surface: ᠠᡤᠠ, lexeme: aga, readings: {mollendorff: aga}}, {surface: ᠠᡤᠠᡵᠠᡴᡡ, lexemes: [{lexeme: agambi, surface: ᠠᡤᠠ, base: true}, {lexeme: neg.ipt, surface: ᡵᠠᡴᡡ}], readings: {mollendorff: agarakū}},
+            {surface: ᠣᠴᡳ, lexemes: [{lexeme: ombi, surface: ᠣ, base: true}, {lexeme: cond, surface: ᠴᡳ}], readings: {mollendorff: oci}}, {surface: ᠮᡠᠰᡝ, lexeme: muse, readings: {mollendorff: muse}}, {
+              surface: ᠪᡳᡵᠠ, lexeme: bira, readings: {mollendorff: bira}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᡤᡝᠨᡝᡴᡳ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true},
+                {lexeme: opt, surface: ᡴᡳ}], readings: {mollendorff: geneki}}]
+        mnc-Latn/mollendorff:
+          text: aga agarakū oci, muse bira de geneki.
+          tokens: [{surface: aga, lexeme: aga}, {surface: agarakū, lexemes: [{lexeme: agambi, surface: aga, base: true}, {lexeme: neg.ipt, surface: rakū}]}, {surface: oci, lexemes: [{lexeme: ombi, surface: o,
+                  base: true}, {lexeme: cond, surface: ci}]}, {surface: muse, lexeme: muse}, {surface: bira, lexeme: bira}, {surface: de, lexeme: de}, {surface: geneki, lexemes: [{lexeme: genembi, surface: gene,
+                  base: true}, {lexeme: opt, surface: ki}]}]
+      translations:
+        en: If it doesn't rain, let's go to the river.
+  - line:
+      speaker: ilhangga
+      forms:
+        mnc-Mong/standard:
+          text: ᠰᠠᡳᠨ᠉
+          tokens: [{surface: ᠰᠠᡳᠨ, lexeme: sain, readings: {mollendorff: sain}}]
+        mnc-Latn/mollendorff:
+          text: sain.
+          tokens: [{surface: sain, lexeme: sain}]
+      translations:
+        en: Good.
+  - choose:
+      prompt:
+        en: Where does Hūturi want to go?
+      options:
+      - en: To the river
+      - en: To the mountain
+      - en: To the capital
+      answer: 0

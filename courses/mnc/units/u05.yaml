@@ -1,0 +1,646 @@
+# Unit 5 (mnc): the perfect participle as a sentence's verb, what was done (-ha, -he, -ho by the stem's vowels; -ka,
+# -ke for some stems: jeke; Gorelova pp. 95-96, 255-256); -rakū, does not, will not, and -hakū or -hekū, did not
+# (Gorelova p. 261); the question's -o after them (geneheo?) and -n after -kū (generakūn?, Gorelova p. 325).
+# Written by the course's generator (reference library: nabu/notes/mnc/generator); drafted by an LLM, every
+# sentence REVIEW.
+id: u05
+title:
+  en: Yesterday and tomorrow
+cefr: A1
+nodes:
+- id: mnc.u05.went
+  kind: lesson
+  introduces:
+  - lexeme:sikse
+  - lexeme:prf
+  - lexeme:enenggi
+  - lexeme:arambi
+  - lexeme:marimbi
+- id: mnc.u05.went-q
+  kind: lesson
+  introduces:
+  - lexeme:sefu
+- id: mnc.u05.not
+  kind: lesson
+  introduces:
+  - lexeme:neg.ipt
+  - lexeme:takambi
+- id: mnc.u05.didnt
+  kind: lesson
+  introduces:
+  - lexeme:neg.prf
+  - lexeme:ainu
+  - lexeme:gucu
+- id: mnc.u05.tomorrow
+  kind: lesson
+  introduces:
+  - lexeme:te
+- {id: mnc.u05.story, kind: story}
+sentences:
+- id: s.u05.1
+  node: mnc.u05.went
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᠰᡳᡴᠰᡝ ᡥᡝᠴᡝᠨ ᡩᡝ ᡤᡝᠨᡝᡥᡝ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠰᡳᡴᠰᡝ, lexeme: sikse, readings: {mollendorff: sikse}}, {surface: ᡥᡝᠴᡝᠨ, lexeme: hecen, readings: {mollendorff: hecen}}, {
+          surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᡤᡝᠨᡝᡥᡝ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: genehe}}]
+      reverse: |-
+        ᠪᡳ ᠰᡳᡴᠰᡝ ᡥᡝᠴᡝᠨ ᡩᡝ ᡤᡝᠨᡝᡥᡝ
+        ᠰᡳᡴᠰᡝ ᡥᡝᠴᡝᠨ ᡩᡝ ᡤᡝᠨᡝᡥᡝ
+        ᠰᡳᡴᠰᡝ ᠪᡳ ᡥᡝᠴᡝᠨ ᡩᡝ ᡤᡝᠨᡝᡥᡝ
+    mnc-Latn/mollendorff:
+      text: bi sikse hecen de genehe.
+      tokens: [{surface: bi, lexeme: bi}, {surface: sikse, lexeme: sikse}, {surface: hecen, lexeme: hecen}, {surface: de, lexeme: de}, {surface: genehe, lexemes: [{lexeme: genembi, surface: gene, base: true},
+            {lexeme: prf, surface: he}]}]
+      reverse: |-
+        bi sikse hecen de genehe
+        sikse hecen de genehe
+        sikse bi hecen de genehe
+  translations:
+    en: |-
+      I went to the (city|town) yesterday.
+      Yesterday I went to the (city|town).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u05.2
+  node: mnc.u05.went
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳ ᠰᡳᡴᠰᡝ ᠠᡳᠪᡳᡩᡝ ᡤᡝᠨᡝᡥᡝ᠉
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠰᡳᡴᠰᡝ, lexeme: sikse, readings: {mollendorff: sikse}}, {surface: ᠠᡳᠪᡳᡩᡝ, lexeme: aibi, feats: {Case: Dat}, readings: {mollendorff: aibide}},
+        {surface: ᡤᡝᠨᡝᡥᡝ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: genehe}}]
+      reverse: |-
+        ᠰᡳ ᠰᡳᡴᠰᡝ ᠠᡳᠪᡳᡩᡝ ᡤᡝᠨᡝᡥᡝ
+        ᠰᡳᡴᠰᡝ ᠠᡳᠪᡳᡩᡝ ᡤᡝᠨᡝᡥᡝ
+        ᠰᡳᡴᠰᡝ ᠰᡳ ᠠᡳᠪᡳᡩᡝ ᡤᡝᠨᡝᡥᡝ
+    mnc-Latn/mollendorff:
+      text: si sikse aibide genehe?
+      tokens: [{surface: si, lexeme: si}, {surface: sikse, lexeme: sikse}, {surface: aibide, lexeme: aibi, feats: {Case: Dat}}, {surface: genehe, lexemes: [{lexeme: genembi, surface: gene, base: true},
+            {lexeme: prf, surface: he}]}]
+      reverse: |-
+        si sikse aibide genehe
+        sikse aibide genehe
+        sikse si aibide genehe
+  translations:
+    en: |-
+      Where did you go yesterday?
+      Yesterday where did you go?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u05.3
+  node: mnc.u05.went
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᠮᠠ ᡝᠨᡝᠩᡤᡳ ᠵᡳᡥᡝ᠉
+      tokens: [{surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᡝᠨᡝᠩᡤᡳ, lexeme: enenggi, readings: {mollendorff: enenggi}}, {surface: ᠵᡳᡥᡝ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ, base: true},
+            {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: jihe}}]
+      reverse: ᠠᠮᠠ ᡝᠨᡝᠩᡤᡳ ᠵᡳᡥᡝ
+    mnc-Latn/mollendorff:
+      text: ama enenggi jihe.
+      tokens: [{surface: ama, lexeme: ama}, {surface: enenggi, lexeme: enenggi}, {surface: jihe, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: prf, surface: he}]}]
+      reverse: ama enenggi jihe
+  translations:
+    en: |-
+      (Father|Dad|My father) (came|has come) today.
+      Today (Father|Dad|my father) came.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u05.4
+  node: mnc.u05.went
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡝ ᠰᡳᡴᠰᡝ ᠶᠠᠯᡳ ᠵᡝᡴᡝ᠉
+      tokens: [{surface: ᠪᡝ, lexeme: be, readings: {mollendorff: be}}, {surface: ᠰᡳᡴᠰᡝ, lexeme: sikse, readings: {mollendorff: sikse}}, {surface: ᠶᠠᠯᡳ, lexeme: yali, readings: {mollendorff: yali}}, {surface: ᠵᡝᡴᡝ,
+          lexemes: [{lexeme: jembi, surface: ᠵᡝ, base: true}, {lexeme: prf, surface: ᡴᡝ}], readings: {mollendorff: jeke}}]
+      reverse: |-
+        ᠪᡝ ᠰᡳᡴᠰᡝ ᠶᠠᠯᡳ ᠵᡝᡴᡝ
+        ᠮᡠᠰᡝ ᠰᡳᡴᠰᡝ ᠶᠠᠯᡳ ᠵᡝᡴᡝ
+        ᠰᡳᡴᠰᡝ ᠶᠠᠯᡳ ᠵᡝᡴᡝ
+        ᠰᡳᡴᠰᡝ ᠪᡝ ᠶᠠᠯᡳ ᠵᡝᡴᡝ
+    mnc-Latn/mollendorff:
+      text: be sikse yali jeke.
+      tokens: [{surface: be, lexeme: be}, {surface: sikse, lexeme: sikse}, {surface: yali, lexeme: yali}, {surface: jeke, lexemes: [{lexeme: jembi, surface: je, base: true}, {lexeme: prf, surface: ke}]}]
+      reverse: |-
+        be sikse yali jeke
+        muse sikse yali jeke
+        sikse yali jeke
+        sikse be yali jeke
+  translations:
+    en: |-
+      We ate meat yesterday.
+      Yesterday we ate meat.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u05.5
+  node: mnc.u05.went
+  forms:
+    mnc-Mong/standard:
+      text: ᡳ ᠪᡳᡨᡥᡝ ᠠᡵᠠᡥᠠ᠉
+      tokens: [{surface: ᡳ, lexeme: i, readings: {mollendorff: i}}, {surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}}, {surface: ᠠᡵᠠᡥᠠ, lexemes: [{lexeme: arambi, surface: ᠠᡵᠠ, base: true},
+            {lexeme: prf, surface: ᡥᠠ}], readings: {mollendorff: araha}}]
+      reverse: |-
+        ᡳ ᠪᡳᡨᡥᡝ ᠠᡵᠠᡥᠠ
+        ᠪᡳᡨᡥᡝ ᠠᡵᠠᡥᠠ
+        ᡨᡝᡵᡝ ᠪᡳᡨᡥᡝ ᠠᡵᠠᡥᠠ
+    mnc-Latn/mollendorff:
+      text: i bithe araha.
+      tokens: [{surface: i, lexeme: i}, {surface: bithe, lexeme: bithe}, {surface: araha, lexemes: [{lexeme: arambi, surface: ara, base: true}, {lexeme: prf, surface: ha}]}]
+      reverse: |-
+        i bithe araha
+        bithe araha
+        tere bithe araha
+  translations:
+    en: (He|She) (wrote|has written) a (letter|book).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u05.6
+  node: mnc.u05.went
+  forms:
+    mnc-Mong/standard:
+      text: ᠮᡳᠨᡳ ᡩᡝᠣ ᠪᠣᠣ ᡩᡝ ᠮᠠᡵᡳᡥᠠ᠉
+      tokens: [{surface: ᠮᡳᠨᡳ, lexeme: bi, feats: {Case: Gen}, readings: {mollendorff: mini}}, {surface: ᡩᡝᠣ, lexeme: deo, readings: {mollendorff: deo}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}},
+        {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠮᠠᡵᡳᡥᠠ, lexemes: [{lexeme: marimbi, surface: ᠮᠠᡵᡳ, base: true}, {lexeme: prf, surface: ᡥᠠ}], readings: {mollendorff: mariha}}]
+      reverse: ᠮᡳᠨᡳ ᡩᡝᠣ ᠪᠣᠣ ᡩᡝ ᠮᠠᡵᡳᡥᠠ
+    mnc-Latn/mollendorff:
+      text: mini deo boo de mariha.
+      tokens: [{surface: mini, lexeme: bi, feats: {Case: Gen}}, {surface: deo, lexeme: deo}, {surface: boo, lexeme: boo}, {surface: de, lexeme: de}, {surface: mariha, lexemes: [{lexeme: marimbi, surface: mari,
+              base: true}, {lexeme: prf, surface: ha}]}]
+      reverse: mini deo boo de mariha
+  translations:
+    en: My (younger|little) brother (went back|returned|has gone back|has returned|came back) home.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u05.7
+  node: mnc.u05.went-q
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳ ᠪᡠᡩᠠ ᠵᡝᡴᡝᠣ᠉
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠪᡠᡩᠠ, lexeme: buda, readings: {mollendorff: buda}}, {surface: ᠵᡝᡴᡝᠣ, lexemes: [{lexeme: jembi, surface: ᠵᡝ, base: true},
+            {lexeme: prf, surface: ᡴᡝ}, {lexeme: o, surface: ᠣ}], readings: {mollendorff: jekeo}}]
+      reverse: |-
+        ᠰᡳ ᠪᡠᡩᠠ ᠵᡝᡴᡝᠣ
+        ᠪᡠᡩᠠ ᠵᡝᡴᡝᠣ
+    mnc-Latn/mollendorff:
+      text: si buda jekeo?
+      tokens: [{surface: si, lexeme: si}, {surface: buda, lexeme: buda}, {surface: jekeo, lexemes: [{lexeme: jembi, surface: je, base: true}, {lexeme: prf, surface: ke}, {lexeme: o, surface: o}]}]
+      reverse: |-
+        si buda jekeo
+        buda jekeo
+  translations:
+    en: |-
+      (Have you eaten|Did you eat)(| yet)?
+      (Have you eaten|Did you eat) a meal?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u05.8
+  node: mnc.u05.went-q
+  forms:
+    mnc-Mong/standard:
+      text: ᡳᠨᡠ᠈ ᠪᡳ ᠵᡝᡴᡝ᠉
+      tokens: [{surface: ᡳᠨᡠ, lexeme: inu, readings: {mollendorff: inu}}, {surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠵᡝᡴᡝ, lexemes: [{lexeme: jembi, surface: ᠵᡝ, base: true}, {lexeme: prf,
+              surface: ᡴᡝ}], readings: {mollendorff: jeke}}]
+      reverse: ᡳᠨᡠ ᠪᡳ ᠵᡝᡴᡝ
+    mnc-Latn/mollendorff:
+      text: inu, bi jeke.
+      tokens: [{surface: inu, lexeme: inu}, {surface: bi, lexeme: bi}, {surface: jeke, lexemes: [{lexeme: jembi, surface: je, base: true}, {lexeme: prf, surface: ke}]}]
+      reverse: inu bi jeke
+  translations:
+    en: |-
+      Yes, I (have eaten|ate).
+      Yes, I've eaten.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u05.9
+  node: mnc.u05.went-q
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᡥᡡᠨ ᠵᡳᡥᡝᠣ᠉
+      tokens: [{surface: ᠠᡥᡡᠨ, lexeme: ahūn, readings: {mollendorff: ahūn}}, {surface: ᠵᡳᡥᡝᠣ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ, base: true}, {lexeme: prf, surface: ᡥᡝ}, {lexeme: o, surface: ᠣ}], readings: {
+            mollendorff: jiheo}}]
+      reverse: ᠠᡥᡡᠨ ᠵᡳᡥᡝᠣ
+    mnc-Latn/mollendorff:
+      text: ahūn jiheo?
+      tokens: [{surface: ahūn, lexeme: ahūn}, {surface: jiheo, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: prf, surface: he}, {lexeme: o, surface: o}]}]
+      reverse: ahūn jiheo
+  translations:
+    en: (Has|Did) (elder|older|big|my elder|my older|my big) brother (come|arrived)?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u05.10
+  node: mnc.u05.went-q
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡝᡶᡠ ᠠᡳᠪᡳᡩᡝ ᡤᡝᠨᡝᡥᡝ᠉
+      tokens: [{surface: ᠰᡝᡶᡠ, lexeme: sefu, readings: {mollendorff: sefu}}, {surface: ᠠᡳᠪᡳᡩᡝ, lexeme: aibi, feats: {Case: Dat}, readings: {mollendorff: aibide}}, {surface: ᡤᡝᠨᡝᡥᡝ, lexemes: [{lexeme: genembi,
+              surface: ᡤᡝᠨᡝ, base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: genehe}}]
+      reverse: ᠰᡝᡶᡠ ᠠᡳᠪᡳᡩᡝ ᡤᡝᠨᡝᡥᡝ
+    mnc-Latn/mollendorff:
+      text: sefu aibide genehe?
+      tokens: [{surface: sefu, lexeme: sefu}, {surface: aibide, lexeme: aibi, feats: {Case: Dat}}, {surface: genehe, lexemes: [{lexeme: genembi, surface: gene, base: true}, {lexeme: prf, surface: he}]}]
+      reverse: sefu aibide genehe
+  translations:
+    en: Where (did|has) the (teacher|master) (go|gone)?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u05.11
+  node: mnc.u05.went-q
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡝᡶᡠ ᡨᠣᡴᠰᠣ ᡩᡝ ᡤᡝᠨᡝᡥᡝ᠉
+      tokens: [{surface: ᠰᡝᡶᡠ, lexeme: sefu, readings: {mollendorff: sefu}}, {surface: ᡨᠣᡴᠰᠣ, lexeme: tokso, readings: {mollendorff: tokso}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᡤᡝᠨᡝᡥᡝ,
+          lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: genehe}}]
+      reverse: ᠰᡝᡶᡠ ᡨᠣᡴᠰᠣ ᡩᡝ ᡤᡝᠨᡝᡥᡝ
+    mnc-Latn/mollendorff:
+      text: sefu tokso de genehe.
+      tokens: [{surface: sefu, lexeme: sefu}, {surface: tokso, lexeme: tokso}, {surface: de, lexeme: de}, {surface: genehe, lexemes: [{lexeme: genembi, surface: gene, base: true}, {lexeme: prf, surface: he}]}]
+      reverse: sefu tokso de genehe
+  translations:
+    en: The (teacher|master) (went|has gone) to the village.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u05.12
+  node: mnc.u05.not
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᡤᡝᠨᡝᡵᠠᡴᡡ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡤᡝᠨᡝᡵᠠᡴᡡ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true}, {lexeme: neg.ipt, surface: ᡵᠠᡴᡡ}], readings: {mollendorff: generakū}}]
+      reverse: |-
+        ᠪᡳ ᡤᡝᠨᡝᡵᠠᡴᡡ
+        ᡤᡝᠨᡝᡵᠠᡴᡡ
+    mnc-Latn/mollendorff:
+      text: bi generakū.
+      tokens: [{surface: bi, lexeme: bi}, {surface: generakū, lexemes: [{lexeme: genembi, surface: gene, base: true}, {lexeme: neg.ipt, surface: rakū}]}]
+      reverse: |-
+        bi generakū
+        generakū
+  translations:
+    en: |-
+      (I am not|I'm not) going.
+      I (won't|will not|do not|don't) go.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u05.13
+  node: mnc.u05.not
+  forms:
+    mnc-Mong/standard:
+      text: ᡳ ᠶᠠᠯᡳ ᠵᡝᡨᡝᡵᠠᡴᡡ᠉
+      tokens: [{surface: ᡳ, lexeme: i, readings: {mollendorff: i}}, {surface: ᠶᠠᠯᡳ, lexeme: yali, readings: {mollendorff: yali}}, {surface: ᠵᡝᡨᡝᡵᠠᡴᡡ, lexemes: [{lexeme: jembi, surface: ᠵᡝᡨᡝ, base: true},
+            {lexeme: neg.ipt, surface: ᡵᠠᡴᡡ}], readings: {mollendorff: jeterakū}}]
+      reverse: |-
+        ᡳ ᠶᠠᠯᡳ ᠵᡝᡨᡝᡵᠠᡴᡡ
+        ᠶᠠᠯᡳ ᠵᡝᡨᡝᡵᠠᡴᡡ
+        ᡨᡝᡵᡝ ᠶᠠᠯᡳ ᠵᡝᡨᡝᡵᠠᡴᡡ
+    mnc-Latn/mollendorff:
+      text: i yali jeterakū.
+      tokens: [{surface: i, lexeme: i}, {surface: yali, lexeme: yali}, {surface: jeterakū, lexemes: [{lexeme: jembi, surface: jete, base: true}, {lexeme: neg.ipt, surface: rakū}]}]
+      reverse: |-
+        i yali jeterakū
+        yali jeterakū
+        tere yali jeterakū
+  translations:
+    en: (She|He) (does not|doesn't|won't|will not) eat meat.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u05.14
+  node: mnc.u05.not
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳ ᡤᡝᠨᡝᡵᠠᡴᡡᠨ᠉
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᡤᡝᠨᡝᡵᠠᡴᡡᠨ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true}, {lexeme: neg.ipt, surface: ᡵᠠᡴᡡ}, {lexeme: o, surface: ᠨ}],
+          readings: {mollendorff: generakūn}}]
+      reverse: |-
+        ᠰᡳ ᡤᡝᠨᡝᡵᠠᡴᡡᠨ
+        ᡤᡝᠨᡝᡵᠠᡴᡡᠨ
+    mnc-Latn/mollendorff:
+      text: si generakūn?
+      tokens: [{surface: si, lexeme: si}, {surface: generakūn, lexemes: [{lexeme: genembi, surface: gene, base: true}, {lexeme: neg.ipt, surface: rakū}, {lexeme: o, surface: n}]}]
+      reverse: |-
+        si generakūn
+        generakūn
+  translations:
+    en: |-
+      (Aren't you|Are you not) going?
+      (Won't you|Will you not|Don't you) go?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u05.15
+  node: mnc.u05.not
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᠮᠠ ᠨᡠᡵᡝ ᠣᠮᡳᡵᠠᡴᡡ᠉
+      tokens: [{surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᠨᡠᡵᡝ, lexeme: nure, readings: {mollendorff: nure}}, {surface: ᠣᠮᡳᡵᠠᡴᡡ, lexemes: [{lexeme: omimbi, surface: ᠣᠮᡳ, base: true},
+            {lexeme: neg.ipt, surface: ᡵᠠᡴᡡ}], readings: {mollendorff: omirakū}}]
+      reverse: ᠠᠮᠠ ᠨᡠᡵᡝ ᠣᠮᡳᡵᠠᡴᡡ
+    mnc-Latn/mollendorff:
+      text: ama nure omirakū.
+      tokens: [{surface: ama, lexeme: ama}, {surface: nure, lexeme: nure}, {surface: omirakū, lexemes: [{lexeme: omimbi, surface: omi, base: true}, {lexeme: neg.ipt, surface: rakū}]}]
+      reverse: ama nure omirakū
+  translations:
+    en: (Father|Dad|My father) (does not|doesn't|won't|will not) drink (wine|liquor).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u05.16
+  node: mnc.u05.not
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᡨᡝᡵᡝ ᠨᡳᠶᠠᠯᠮᠠ ᠪᡝ ᡨᠠᡴᠠᡵᠠᡴᡡ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡨᡝᡵᡝ, lexeme: tere, readings: {mollendorff: tere}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}},
+        {surface: ᠪᡝ, lexeme: be.acc, readings: {mollendorff: be}}, {surface: ᡨᠠᡴᠠᡵᠠᡴᡡ, lexemes: [{lexeme: takambi, surface: ᡨᠠᡴᠠ, base: true}, {lexeme: neg.ipt, surface: ᡵᠠᡴᡡ}], readings: {mollendorff: takarakū}}]
+      reverse: |-
+        ᠪᡳ ᡨᡝᡵᡝ ᠨᡳᠶᠠᠯᠮᠠ ᠪᡝ ᡨᠠᡴᠠᡵᠠᡴᡡ
+        ᡨᡝᡵᡝ ᠨᡳᠶᠠᠯᠮᠠ ᠪᡝ ᡨᠠᡴᠠᡵᠠᡴᡡ
+    mnc-Latn/mollendorff:
+      text: bi tere niyalma be takarakū.
+      tokens: [{surface: bi, lexeme: bi}, {surface: tere, lexeme: tere}, {surface: niyalma, lexeme: niyalma}, {surface: be, lexeme: be.acc}, {surface: takarakū, lexemes: [{lexeme: takambi, surface: taka,
+              base: true}, {lexeme: neg.ipt, surface: rakū}]}]
+      reverse: |-
+        bi tere niyalma be takarakū
+        tere niyalma be takarakū
+  translations:
+    en: I (don't|do not) know that (person|man).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u05.17
+  node: mnc.u05.didnt
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᠰᡳᡴᠰᡝ ᡤᡝᠨᡝᡥᡝᡴᡡ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠰᡳᡴᠰᡝ, lexeme: sikse, readings: {mollendorff: sikse}}, {surface: ᡤᡝᠨᡝᡥᡝᡴᡡ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true},
+            {lexeme: neg.prf, surface: ᡥᡝᡴᡡ}], readings: {mollendorff: genehekū}}]
+      reverse: |-
+        ᠪᡳ ᠰᡳᡴᠰᡝ ᡤᡝᠨᡝᡥᡝᡴᡡ
+        ᠰᡳᡴᠰᡝ ᡤᡝᠨᡝᡥᡝᡴᡡ
+        ᠰᡳᡴᠰᡝ ᠪᡳ ᡤᡝᠨᡝᡥᡝᡴᡡ
+    mnc-Latn/mollendorff:
+      text: bi sikse genehekū.
+      tokens: [{surface: bi, lexeme: bi}, {surface: sikse, lexeme: sikse}, {surface: genehekū, lexemes: [{lexeme: genembi, surface: gene, base: true}, {lexeme: neg.prf, surface: hekū}]}]
+      reverse: |-
+        bi sikse genehekū
+        sikse genehekū
+        sikse bi genehekū
+  translations:
+    en: |-
+      I (did not|didn't) go yesterday.
+      Yesterday I (did not|didn't) go.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u05.18
+  node: mnc.u05.didnt
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳ ᠠᡳᠨᡠ ᠵᡳᡥᡝᡴᡡ᠉
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠠᡳᠨᡠ, lexeme: ainu, readings: {mollendorff: ainu}}, {surface: ᠵᡳᡥᡝᡴᡡ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ, base: true},
+            {lexeme: neg.prf, surface: ᡥᡝᡴᡡ}], readings: {mollendorff: jihekū}}]
+      reverse: |-
+        ᠰᡳ ᠠᡳᠨᡠ ᠵᡳᡥᡝᡴᡡ
+        ᠠᡳᠨᡠ ᠵᡳᡥᡝᡴᡡ
+    mnc-Latn/mollendorff:
+      text: si ainu jihekū?
+      tokens: [{surface: si, lexeme: si}, {surface: ainu, lexeme: ainu}, {surface: jihekū, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: neg.prf, surface: hekū}]}]
+      reverse: |-
+        si ainu jihekū
+        ainu jihekū
+  translations:
+    en: Why (didn't you|did you not|haven't you) come?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u05.19
+  node: mnc.u05.didnt
+  forms:
+    mnc-Mong/standard:
+      text: ᡳ ᠪᡳᡨᡥᡝ ᡥᡡᠯᠠᡥᠠᡴᡡ᠉
+      tokens: [{surface: ᡳ, lexeme: i, readings: {mollendorff: i}}, {surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}}, {surface: ᡥᡡᠯᠠᡥᠠᡴᡡ, lexemes: [{lexeme: hūlambi, surface: ᡥᡡᠯᠠ, base: true},
+            {lexeme: neg.prf, surface: ᡥᠠᡴᡡ}], readings: {mollendorff: hūlahakū}}]
+      reverse: |-
+        ᡳ ᠪᡳᡨᡥᡝ ᡥᡡᠯᠠᡥᠠᡴᡡ
+        ᠪᡳᡨᡥᡝ ᡥᡡᠯᠠᡥᠠᡴᡡ
+        ᡨᡝᡵᡝ ᠪᡳᡨᡥᡝ ᡥᡡᠯᠠᡥᠠᡴᡡ
+    mnc-Latn/mollendorff:
+      text: i bithe hūlahakū.
+      tokens: [{surface: i, lexeme: i}, {surface: bithe, lexeme: bithe}, {surface: hūlahakū, lexemes: [{lexeme: hūlambi, surface: hūla, base: true}, {lexeme: neg.prf, surface: hakū}]}]
+      reverse: |-
+        i bithe hūlahakū
+        bithe hūlahakū
+        tere bithe hūlahakū
+  translations:
+    en: (She|He) (did not|didn't|has not|hasn't) read the book.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u05.20
+  node: mnc.u05.didnt
+  forms:
+    mnc-Mong/standard:
+      text: ᠮᡳᠨᡳ ᡤᡠᠴᡠ ᠵᡳᡥᡝᡴᡡ᠉
+      tokens: [{surface: ᠮᡳᠨᡳ, lexeme: bi, feats: {Case: Gen}, readings: {mollendorff: mini}}, {surface: ᡤᡠᠴᡠ, lexeme: gucu, readings: {mollendorff: gucu}}, {surface: ᠵᡳᡥᡝᡴᡡ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ,
+              base: true}, {lexeme: neg.prf, surface: ᡥᡝᡴᡡ}], readings: {mollendorff: jihekū}}]
+      reverse: ᠮᡳᠨᡳ ᡤᡠᠴᡠ ᠵᡳᡥᡝᡴᡡ
+    mnc-Latn/mollendorff:
+      text: mini gucu jihekū.
+      tokens: [{surface: mini, lexeme: bi, feats: {Case: Gen}}, {surface: gucu, lexeme: gucu}, {surface: jihekū, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: neg.prf, surface: hekū}]}]
+      reverse: mini gucu jihekū
+  translations:
+    en: My friend (did not|didn't|has not|hasn't) come.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u05.21
+  node: mnc.u05.didnt
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᠮᠠ ᠰᡳᡴᠰᡝ ᠪᠣᠣ ᡩᡝ ᠮᠠᡵᡳᡥᠠᡴᡡ᠉
+      tokens: [{surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᠰᡳᡴᠰᡝ, lexeme: sikse, readings: {mollendorff: sikse}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᡩᡝ,
+          lexeme: de, readings: {mollendorff: de}}, {surface: ᠮᠠᡵᡳᡥᠠᡴᡡ, lexemes: [{lexeme: marimbi, surface: ᠮᠠᡵᡳ, base: true}, {lexeme: neg.prf, surface: ᡥᠠᡴᡡ}], readings: {mollendorff: marihakū}}]
+      reverse: ᠠᠮᠠ ᠰᡳᡴᠰᡝ ᠪᠣᠣ ᡩᡝ ᠮᠠᡵᡳᡥᠠᡴᡡ
+    mnc-Latn/mollendorff:
+      text: ama sikse boo de marihakū.
+      tokens: [{surface: ama, lexeme: ama}, {surface: sikse, lexeme: sikse}, {surface: boo, lexeme: boo}, {surface: de, lexeme: de}, {surface: marihakū, lexemes: [{lexeme: marimbi, surface: mari, base: true},
+            {lexeme: neg.prf, surface: hakū}]}]
+      reverse: ama sikse boo de marihakū
+  translations:
+    en: |-
+      (Father|Dad|My father) (didn't|did not) (come back|go back|return) home yesterday.
+      Yesterday (Father|Dad|my father) (did not|didn't) (come back|go back|return) home.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u05.22
+  node: mnc.u05.tomorrow
+  forms:
+    mnc-Mong/standard:
+      text: ᠴᡳᠮᠠᡵᡳ ᠪᡳ ᡤᡝᠨᡝᠮᠪᡳ᠉
+      tokens: [{surface: ᠴᡳᠮᠠᡵᡳ, lexeme: cimari, readings: {mollendorff: cimari}}, {surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡤᡝᠨᡝᠮᠪᡳ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true},
+            {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: genembi}}]
+      reverse: |-
+        ᠴᡳᠮᠠᡵᡳ ᠪᡳ ᡤᡝᠨᡝᠮᠪᡳ
+        ᠪᡳ ᠴᡳᠮᠠᡵᡳ ᡤᡝᠨᡝᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: cimari bi genembi.
+      tokens: [{surface: cimari, lexeme: cimari}, {surface: bi, lexeme: bi}, {surface: genembi, lexemes: [{lexeme: genembi, surface: gene, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: |-
+        cimari bi genembi
+        bi cimari genembi
+  translations:
+    en: |-
+      Tomorrow I (will go|'ll go|am going|go).
+      I (will go|'ll go|am going) tomorrow.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u05.23
+  node: mnc.u05.tomorrow
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳ ᠴᡳᠮᠠᡵᡳ ᠵᡳᠮᠪᡳᠣ᠉
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠴᡳᠮᠠᡵᡳ, lexeme: cimari, readings: {mollendorff: cimari}}, {surface: ᠵᡳᠮᠪᡳᠣ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ, base: true},
+            {lexeme: impf, surface: ᠮᠪᡳ}, {lexeme: o, surface: ᠣ}], readings: {mollendorff: jimbio}}]
+      reverse: |-
+        ᠰᡳ ᠴᡳᠮᠠᡵᡳ ᠵᡳᠮᠪᡳᠣ
+        ᠴᡳᠮᠠᡵᡳ ᠵᡳᠮᠪᡳᠣ
+        ᠴᡳᠮᠠᡵᡳ ᠰᡳ ᠵᡳᠮᠪᡳᠣ
+    mnc-Latn/mollendorff:
+      text: si cimari jimbio?
+      tokens: [{surface: si, lexeme: si}, {surface: cimari, lexeme: cimari}, {surface: jimbio, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: impf, surface: mbi}, {lexeme: o, surface: o}]}]
+      reverse: |-
+        si cimari jimbio
+        cimari jimbio
+        cimari si jimbio
+  translations:
+    en: (Will you come|Are you coming|Do you come) tomorrow?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u05.24
+  node: mnc.u05.tomorrow
+  forms:
+    mnc-Mong/standard:
+      text: ᡨᡝ ᠪᡳ ᠪᠣᠣ ᡩᡝ ᠪᡳ᠉
+      tokens: [{surface: ᡨᡝ, lexeme: te, readings: {mollendorff: te}}, {surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᡩᡝ, lexeme: de,
+          readings: {mollendorff: de}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: |-
+        ᡨᡝ ᠪᡳ ᠪᠣᠣ ᡩᡝ ᠪᡳ
+        ᠪᡳ ᡨᡝ ᠪᠣᠣ ᡩᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: te bi boo de bi.
+      tokens: [{surface: te, lexeme: te}, {surface: bi, lexeme: bi}, {surface: boo, lexeme: boo}, {surface: de, lexeme: de}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: |-
+        te bi boo de bi
+        bi te boo de bi
+  translations:
+    en: |-
+      Now (I am|I'm) [at] home.
+      (I am|I'm) [at] home now.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u05.25
+  node: mnc.u05.tomorrow
+  forms:
+    mnc-Mong/standard:
+      text: ᡤᡠᠴᡠ ᡨᡝ ᠵᡳᡥᡝ᠉
+      tokens: [{surface: ᡤᡠᠴᡠ, lexeme: gucu, readings: {mollendorff: gucu}}, {surface: ᡨᡝ, lexeme: te, readings: {mollendorff: te}}, {surface: ᠵᡳᡥᡝ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ, base: true}, {
+              lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: jihe}}]
+      reverse: ᡤᡠᠴᡠ ᡨᡝ ᠵᡳᡥᡝ
+    mnc-Latn/mollendorff:
+      text: gucu te jihe.
+      tokens: [{surface: gucu, lexeme: gucu}, {surface: te, lexeme: te}, {surface: jihe, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: prf, surface: he}]}]
+      reverse: gucu te jihe
+  translations:
+    en: |-
+      (My|The|A) friend has (|just )come [now].
+      (My|The|A) friend came now.
+      Now (my|the|a) friend (has come|came).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+stories:
+- id: mnc.story.u05
+  node: mnc.u05.story
+  title:
+    en: A trip to the city
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+  characters:
+  - id: ilhangga
+    name:
+      mnc-Mong/standard: ᡳᠯᡥᠠᠩᡤᠠ
+      mnc-Latn/mollendorff: Ilhangga
+  - id: dorgon
+    name:
+      mnc-Mong/standard: ᡩᠣᡵᡤᠣᠨ
+      mnc-Latn/mollendorff: Dorgon
+  steps:
+  - line:
+      speaker: ilhangga
+      forms:
+        mnc-Mong/standard:
+          text: ᠰᡳ ᠰᡳᡴᠰᡝ ᠠᡳᠪᡳᡩᡝ ᡤᡝᠨᡝᡥᡝ᠉
+          tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠰᡳᡴᠰᡝ, lexeme: sikse, readings: {mollendorff: sikse}}, {surface: ᠠᡳᠪᡳᡩᡝ, lexeme: aibi, feats: {Case: Dat}, readings: {
+                mollendorff: aibide}}, {surface: ᡤᡝᠨᡝᡥᡝ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: genehe}}]
+        mnc-Latn/mollendorff:
+          text: si sikse aibide genehe?
+          tokens: [{surface: si, lexeme: si}, {surface: sikse, lexeme: sikse}, {surface: aibide, lexeme: aibi, feats: {Case: Dat}}, {surface: genehe, lexemes: [{lexeme: genembi, surface: gene, base: true},
+                {lexeme: prf, surface: he}]}]
+      translations:
+        en: Where did you go yesterday?
+  - line:
+      speaker: dorgon
+      forms:
+        mnc-Mong/standard:
+          text: ᠪᡳ ᡤᡝᠮᡠᠨ ᡥᡝᠴᡝᠨ ᡩᡝ ᡤᡝᠨᡝᡥᡝ᠉
+          tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡤᡝᠮᡠᠨ, lexeme: gemun, readings: {mollendorff: Gemun}}, {surface: ᡥᡝᠴᡝᠨ, lexeme: hecen, readings: {mollendorff: hecen}},
+            {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᡤᡝᠨᡝᡥᡝ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: genehe}}]
+        mnc-Latn/mollendorff:
+          text: bi Gemun hecen de genehe.
+          tokens: [{surface: bi, lexeme: bi}, {surface: Gemun, lexeme: gemun}, {surface: hecen, lexeme: hecen}, {surface: de, lexeme: de}, {surface: genehe, lexemes: [{lexeme: genembi, surface: gene, base: true},
+                {lexeme: prf, surface: he}]}]
+      translations:
+        en: I went to the capital.
+  - line:
+      speaker: ilhangga
+      forms:
+        mnc-Mong/standard:
+          text: ᠰᡳ ᡥᡝᠴᡝᠨ ᡩᡝ ᡝᡶᡝᠨ ᡠᡩᠠᡥᠠᠣ᠉
+          tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᡥᡝᠴᡝᠨ, lexeme: hecen, readings: {mollendorff: hecen}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᡝᡶᡝᠨ,
+              lexeme: efen, readings: {mollendorff: efen}}, {surface: ᡠᡩᠠᡥᠠᠣ, lexemes: [{lexeme: udambi, surface: ᡠᡩᠠ, base: true}, {lexeme: prf, surface: ᡥᠠ}, {lexeme: o, surface: ᠣ}], readings: {mollendorff: udahao}}]
+        mnc-Latn/mollendorff:
+          text: si hecen de efen udahao?
+          tokens: [{surface: si, lexeme: si}, {surface: hecen, lexeme: hecen}, {surface: de, lexeme: de}, {surface: efen, lexeme: efen}, {surface: udahao, lexemes: [{lexeme: udambi, surface: uda, base: true},
+                {lexeme: prf, surface: ha}, {lexeme: o, surface: o}]}]
+      translations:
+        en: Did you buy bread in the city?
+  - line:
+      speaker: dorgon
+      forms:
+        mnc-Mong/standard:
+          text: ᠠᡴᡡ᠈ ᠪᡳ ᡠᡩᠠᡥᠠᡴᡡ᠉ ᠮᡳᠨᡩᡝ ᠵᡳᡥᠠ ᠠᡴᡡ᠉
+          tokens: [{surface: ᠠᡴᡡ, lexeme: akū, readings: {mollendorff: akū}}, {surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡠᡩᠠᡥᠠᡴᡡ, lexemes: [{lexeme: udambi, surface: ᡠᡩᠠ, base: true},
+                {lexeme: neg.prf, surface: ᡥᠠᡴᡡ}], readings: {mollendorff: udahakū}}, {surface: ᠮᡳᠨᡩᡝ, lexeme: bi, feats: {Case: Dat}, readings: {mollendorff: minde}}, {surface: ᠵᡳᡥᠠ, lexeme: jiha, readings: {
+                mollendorff: jiha}}, {surface: ᠠᡴᡡ, lexeme: akū, readings: {mollendorff: akū}}]
+        mnc-Latn/mollendorff:
+          text: akū, bi udahakū. minde jiha akū.
+          tokens: [{surface: akū, lexeme: akū}, {surface: bi, lexeme: bi}, {surface: udahakū, lexemes: [{lexeme: udambi, surface: uda, base: true}, {lexeme: neg.prf, surface: hakū}]}, {surface: minde, lexeme: bi,
+              feats: {Case: Dat}}, {surface: jiha, lexeme: jiha}, {surface: akū, lexeme: akū}]
+      translations:
+        en: No, I didn't. I have no money.
+  - choose:
+      prompt:
+        en: Did Dorgon buy bread?
+      options:
+      - en: No, he had no money
+      - en: Yes, in the city
+      - en: Yes, in the village
+      answer: 0
+  - line:
+      speaker: ilhangga
+      forms:
+        mnc-Mong/standard:
+          text: ᠰᡳ ᡝᠨᡝᠩᡤᡳ ᠵᡳᡥᡝᠣ᠉
+          tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᡝᠨᡝᠩᡤᡳ, lexeme: enenggi, readings: {mollendorff: enenggi}}, {surface: ᠵᡳᡥᡝᠣ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ, base: true},
+                {lexeme: prf, surface: ᡥᡝ}, {lexeme: o, surface: ᠣ}], readings: {mollendorff: jiheo}}]
+        mnc-Latn/mollendorff:
+          text: si enenggi jiheo?
+          tokens: [{surface: si, lexeme: si}, {surface: enenggi, lexeme: enenggi}, {surface: jiheo, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: prf, surface: he}, {lexeme: o, surface: o}]}]
+      translations:
+        en: Did you come back today?
+  - line:
+      speaker: dorgon
+      forms:
+        mnc-Mong/standard:
+          text: ᡳᠨᡠ᠈ ᠪᡳ ᡝᠨᡝᠩᡤᡳ ᠵᡳᡥᡝ᠉ ᠴᡳᠮᠠᡵᡳ ᠪᡳ ᡨᠣᡴᠰᠣ ᡩᡝ ᡤᡝᠨᡝᠮᠪᡳ᠉
+          tokens: [{surface: ᡳᠨᡠ, lexeme: inu, readings: {mollendorff: inu}}, {surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡝᠨᡝᠩᡤᡳ, lexeme: enenggi, readings: {mollendorff: enenggi}},
+            {surface: ᠵᡳᡥᡝ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ, base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: jihe}}, {surface: ᠴᡳᠮᠠᡵᡳ, lexeme: cimari, readings: {mollendorff: cimari}},
+            {surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡨᠣᡴᠰᠣ, lexeme: tokso, readings: {mollendorff: tokso}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᡤᡝᠨᡝᠮᠪᡳ,
+              lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: genembi}}]
+        mnc-Latn/mollendorff:
+          text: inu, bi enenggi jihe. cimari bi tokso de genembi.
+          tokens: [{surface: inu, lexeme: inu}, {surface: bi, lexeme: bi}, {surface: enenggi, lexeme: enenggi}, {surface: jihe, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: prf, surface: he}]},
+            {surface: cimari, lexeme: cimari}, {surface: bi, lexeme: bi}, {surface: tokso, lexeme: tokso}, {surface: de, lexeme: de}, {surface: genembi, lexemes: [{lexeme: genembi, surface: gene, base: true},
+                {lexeme: impf, surface: mbi}]}]
+      translations:
+        en: Yes, I came today. Tomorrow I'm going to the village.
+  - choose:
+      prompt:
+        en: Where is Dorgon going tomorrow?
+      options:
+      - en: To the village
+      - en: To the capital
+      - en: To the river
+      answer: 0

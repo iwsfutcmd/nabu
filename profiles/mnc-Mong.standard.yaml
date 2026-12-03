@@ -1,0 +1,71 @@
+# profiles/mnc-Mong.standard.yaml
+# Manchu in its own script (ADR 0168), as the Qing printed and wrote it: the Mongolian script as the Manchu reformed it
+# in 1632, with dots and circles that tell apart what the Mongolian letters leave alike. Encoded as the Unicode
+# Standard encodes Manchu, in the Mongolian block (U+1800..U+18AF): the letters Manchu shares with Mongolian, the
+# Sibe letters it uses (e U+185D, u U+1860, ū U+1861, the k g h of front words U+1874 U+1864 U+1865, t U+1868,
+# d U+1869, p U+1866, š U+1867) and the Manchu letters (i U+1873, r U+1875, f U+1876). The letter for each letter of
+# Möllendorff's transliteration is the chart's of Vovin et al., The Tungusic Languages (2023, pp. xxiv-xxv); the
+# font (Noto Sans Mongolian) chooses each letter's shape by its place in the word and its neighbours (k, g and h before
+# a, o, ū; before e, i, u), as Manchu writing does.
+# - Words are written top to bottom, the columns left to right (vertical-lr), and never otherwise (CSS Writing Modes
+#   4; W3C, Requirements for Mongolian text layout).
+# - The case particles stand as words of their own (gurun i, bithe be, boo de, hecen ci), as the script writes them
+#   (Gorelova pp. 175-176: alin i, boo i). The genitive's i, the only i that stands alone, has a shape of its own,
+#   which the encoding asks for with a variation selector (U+1873 U+180B; the lexical form marks it, docs/rules/mnc.md).
+# - Punctuation: the Manchu comma (U+1808) and full stop (U+1809). A question is marked by its particle (-o, -n, ni),
+#   and ends with the full stop.
+# - A learner may type the script (with a Manchu keyboard) or Möllendorff's letters: typed Latin becomes the
+#   letters it transliterates (a, ng, ū, š; and v for ū, x for š, as the Manchu Studies Group's keyboard has them).
+# Policies marked REVIEW are Claude's proposals awaiting Ben's linguistic sign-off.
+id: mnc-Mong/standard
+lang: mnc-Mong
+# CLDR has no locale for Manchu: the script's repertoire is listed here, and the audit checks against it. The
+# variation selectors and the vowel separator choose a letter's shape, never another letter.
+exemplarsExtra: ["\u1820", "\u1823", "\u1828", "\u1829", "\u182A", "\u182E", "\u182F", "\u1830", "\u1834", "\u1835", "\u1836", "\u1838", "\u183A", "\u185D", "\u1860", "\u1861", "\u1864", "\u1865", "\u1866", "\u1867", "\u1868", "\u1869", "\u186C", "\u186D", "\u186E", "\u186F", "\u1870", "\u1871", "\u1873", "\u1874", "\u1875", "\u1876", "\u1877", "\u185F", "\u180B", "\u180C", "\u180D", "\u180F", "\u180E", "\u1808", "\u1809"]
+letters: ["\u1871", "\u186E", "\u183A", "\u186C", "\u186D", "\u1829", "\u186F", "\u1877", "\u1820", "\u185D", "\u1873", "\u1823", "\u1860", "\u1861", "\u1828", "\u1874", "\u1864", "\u1865", "\u182A", "\u1866", "\u1830", "\u1867", "\u1868", "\u1869", "\u182F", "\u182E", "\u1834", "\u1835", "\u1836", "\u1875", "\u1876", "\u1838", "\u1870"]
+segmentation: { content: hand-pinned, runtime: grapheme }
+normalize:
+  - nfc
+  # REVIEW: a variation selector or the vowel separator changes how a letter is drawn, not which letter it is: an answer
+  # compares as its letters (gurun i typed with the plain i).
+  - remove: ["\u180B", "\u180C", "\u180D", "\u180F", "\u180E"]
+  # Möllendorff's letters typed for the script's, longest first (ng before n; c'y before c), in lower or upper case.
+  - map: { "C'Y": "\u1871", "C'y": "\u1871", "C`Y": "\u1871", "C`y": "\u1871", "C\u02BCY": "\u1871", "C\u02BCy": "\u1871", "C\u2019Y": "\u1871", "C\u2019y": "\u1871", "TS'": "\u186E", "TS`": "\u186E", "TS\u02BC": "\u186E", "TS\u2019": "\u186E", "Ts'": "\u186E", "Ts`": "\u186E", "Ts\u02BC": "\u186E", "Ts\u2019": "\u186E", "c'y": "\u1871", "c`y": "\u1871", "c\u02BCy": "\u1871", "c\u2019y": "\u1871", "ts'": "\u186E", "ts`": "\u186E", "ts\u02BC": "\u186E", "ts\u2019": "\u186E", "DZ": "\u186F", "Dz": "\u186F", "G'": "\u186C", "G`": "\u186C", "G\u02BC": "\u186C", "G\u2019": "\u186C", "H'": "\u186D", "H`": "\u186D", "H\u02BC": "\u186D", "H\u2019": "\u186D", "JY": "\u1877", "Jy": "\u1877", "K'": "\u183A", "K`": "\u183A", "K\u02BC": "\u183A", "K\u2019": "\u183A", "NG": "\u1829", "Ng": "\u1829", "SY": "\u1830\u185F", "Sy": "\u1830\u185F", "dz": "\u186F", "g'": "\u186C", "g`": "\u186C", "g\u02BC": "\u186C", "g\u2019": "\u186C", "h'": "\u186D", "h`": "\u186D", "h\u02BC": "\u186D", "h\u2019": "\u186D", "jy": "\u1877", "k'": "\u183A", "k`": "\u183A", "k\u02BC": "\u183A", "k\u2019": "\u183A", "ng": "\u1829", "sy": "\u1830\u185F", "A": "\u1820", "B": "\u182A", "C": "\u1834", "D": "\u1869", "E": "\u185D", "F": "\u1876", "G": "\u1864", "H": "\u1865", "I": "\u1873", "J": "\u1835", "K": "\u1874", "L": "\u182F", "M": "\u182E", "N": "\u1828", "O": "\u1823", "P": "\u1866", "R": "\u1875", "S": "\u1830", "T": "\u1868", "U": "\u1860", "V": "\u1861", "W": "\u1838", "X": "\u1867", "Y": "\u1836", "a": "\u1820", "b": "\u182A", "c": "\u1834", "d": "\u1869", "e": "\u185D", "f": "\u1876", "g": "\u1864", "h": "\u1865", "i": "\u1873", "j": "\u1835", "k": "\u1874", "l": "\u182F", "m": "\u182E", "n": "\u1828", "o": "\u1823", "p": "\u1866", "r": "\u1875", "s": "\u1830", "t": "\u1868", "u": "\u1860", "v": "\u1861", "w": "\u1838", "x": "\u1867", "y": "\u1836", "\u0160": "\u1867", "\u0161": "\u1867", "\u016A": "\u1861", "\u016B": "\u1861", "\u017D": "\u1870", "\u017E": "\u1870" }
+  - map: { "\u202F": " " }
+  - punctuation: strip
+  - whitespace: collapse
+match:
+  case: none
+  # REVIEW: the verb's endings carry its tense, aspect and mood. A slip that trades one for another at the end of a
+  # word (genehe for genembi, arara for araha) makes another form: WRONG_WORD, not a typo. A set groups an ending's
+  # shapes by vowel harmony (-ha -he -ho).
+  typo:
+    model: keyboard
+    layout: cldr-kbd:en
+    unit: graphemes
+    maxRatio: 0.2
+    contrasts:
+      - { id: verb-ending, note: contrast-ending, members: ["\u182E\u182A\u1873", ["\u1865\u1820", "\u1865\u185D", "\u1865\u1823", "\u1874\u1820", "\u1874\u185D", "\u1874\u1823"], ["\u1875\u1820", "\u1875\u185D", "\u1875\u1823"], "\u182E\u185D", "\u1876\u1873", "\u1834\u1873"] }
+annotations:
+  # Each word's Möllendorff transliteration, as ruby beside it: off until the learner asks, then over every word or new
+  # words only (fades by the reading skill, ADR 0131).
+  - { id: mollendorff, kind: reading, scheme: mollendorff, lang: mnc-Latn, toggle: true, default: "off", render: ruby, fade: by-facet }
+input:
+  keyboard: cldr-kbd:en
+# REVIEW (ADR 0148): no `sound`. The script writes Manchu letter for letter as Möllendorff transliterates it, and a
+# learner picks the script's words or types them (Latin typed becomes them): the sound question is never asked here.
+correspondences: []
+# Always vertical: the script has no horizontal form (CSS Writing Modes 4, section 1.1).
+layout: { vertical: vertical-lr, verticalPolicy: always, verticalScope: [prompt, reading, wordbank] }
+# The alphabet track asks its letters and words as their Möllendorff readings (ADR 0133).
+scriptTrack: { reading: mollendorff }
+# Noto Sans Mongolian (OFL-1.1): every Manchu letter, its positional shapes and the variation sequences. The script is
+# small for its height at the size of Latin text: set it larger (as lzh's and chg's).
+fonts: { stack: [Noto Sans Mongolian], lineHeight: 1.8, scale: 1.4 }
+# How the script writes a lexical form (docs/rules/mnc.md): each of Möllendorff's letters as its Manchu letter (the
+# chart's), the genitive's i in its inner shape (U+180B after it).
+spell:
+  from: lexical
+  rules:
+    - { find: "i\u0331", to: "\u1873\u180B" }
+    - { find: "(ts'|c'y|ng|k'|g'|h'|dz|sy|jy|a|e|i|o|u|ū|n|k|g|h|b|p|s|š|t|d|l|m|c|j|y|r|f|w|ž|A|E|I|O|U|\u016A|N|K|G|H|B|P|S|\u0160|T|D|L|M|C|J|Y|R|F|W|\u017D)", map: { "ts'": "\u186E", "c'y": "\u1871", "ng": "\u1829", "k'": "\u183A", "g'": "\u186C", "h'": "\u186D", "dz": "\u186F", "sy": "\u1830\u185F", "jy": "\u1877", "a": "\u1820", "e": "\u185D", "i": "\u1873", "o": "\u1823", "u": "\u1860", "ū": "\u1861", "n": "\u1828", "k": "\u1874", "g": "\u1864", "h": "\u1865", "b": "\u182A", "p": "\u1866", "s": "\u1830", "š": "\u1867", "t": "\u1868", "d": "\u1869", "l": "\u182F", "m": "\u182E", "c": "\u1834", "j": "\u1835", "y": "\u1836", "r": "\u1875", "f": "\u1876", "w": "\u1838", "ž": "\u1870", "A": "\u1820", "E": "\u185D", "I": "\u1873", "O": "\u1823", "U": "\u1860", "\u016A": "\u1861", "N": "\u1828", "K": "\u1874", "G": "\u1864", "H": "\u1865", "B": "\u182A", "P": "\u1866", "S": "\u1830", "\u0160": "\u1867", "T": "\u1868", "D": "\u1869", "L": "\u182F", "M": "\u182E", "C": "\u1834", "J": "\u1835", "Y": "\u1836", "R": "\u1875", "F": "\u1876", "W": "\u1838", "\u017D": "\u1870" } }

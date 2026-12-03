@@ -13,7 +13,7 @@ from typing import Any, cast
 import pytest
 
 BUNDLES = Path(__file__).resolve().parents[2] / "apps" / "web" / "public" / "bundles"
-MERGING = ["apc", "bar", "chg", "es", "fa", "grc", "hbo", "sk", "uz"]
+MERGING = ["apc", "bar", "chg", "es", "fa", "grc", "hbo", "mnc", "sk", "uz"]
 
 
 def lexicon(course: str) -> dict[str, Any]:

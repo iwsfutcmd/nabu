@@ -1,0 +1,750 @@
+# Unit 6 (mnc): learning, writing and speaking; the genitive's i also says with what (fi i arambi, Gorelova p. 181);
+# -me mutembi, can do (Gorelova p. 306); -ki sembi, want to (the optative and sembi, Gorelova pp. 184, 295); -ci ombi, may,
+# and -ci ojorakū, may not (Gorelova p. 306); we, who; a name asked with ai.
+# Written by the course's generator (reference library: nabu/notes/mnc/generator); drafted by an LLM, every
+# sentence REVIEW.
+id: u06
+title:
+  en: Learning Manchu
+cefr: A1
+nodes:
+- id: mnc.u06.learn
+  kind: lesson
+  introduces:
+  - lexeme:gisun
+  - lexeme:tacimbi
+  - lexeme:hergen
+  - lexeme:tacibumbi
+  - lexeme:šabi
+  - lexeme:fi
+  - lexeme:hoošan
+- id: mnc.u06.speak
+  kind: lesson
+  introduces:
+  - lexeme:gisurembi
+  - lexeme:cvb.impf
+  - lexeme:mutembi
+  - lexeme:ulhimbi
+  - lexeme:geli
+  - lexeme:hendumbi
+- id: mnc.u06.know
+  kind: lesson
+  introduces:
+  - lexeme:sambi
+  - lexeme:gebu
+  - lexeme:bayan
+  - lexeme:fiyanggū
+  - lexeme:we
+- id: mnc.u06.want
+  kind: lesson
+  introduces:
+  - lexeme:opt
+  - lexeme:sembi
+- id: mnc.u06.may
+  kind: lesson
+  introduces:
+  - lexeme:ombi
+  - lexeme:dosimbi
+  - lexeme:cond
+- {id: mnc.u06.story, kind: story}
+sentences:
+- id: s.u06.1
+  node: mnc.u06.learn
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᠮᠠᠨᠵᡠ ᡤᡳᠰᡠᠨ ᡨᠠᠴᡳᠮᠪᡳ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠮᠠᠨᠵᡠ, lexeme: manju, readings: {mollendorff: Manju}}, {surface: ᡤᡳᠰᡠᠨ, lexeme: gisun, readings: {mollendorff: gisun}}, {
+          surface: ᡨᠠᠴᡳᠮᠪᡳ, lexemes: [{lexeme: tacimbi, surface: ᡨᠠᠴᡳ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: tacimbi}}]
+      reverse: |-
+        ᠪᡳ ᠮᠠᠨᠵᡠ ᡤᡳᠰᡠᠨ ᡨᠠᠴᡳᠮᠪᡳ
+        ᠮᠠᠨᠵᡠ ᡤᡳᠰᡠᠨ ᡨᠠᠴᡳᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: bi Manju gisun tacimbi.
+      tokens: [{surface: bi, lexeme: bi}, {surface: Manju, lexeme: manju}, {surface: gisun, lexeme: gisun}, {surface: tacimbi, lexemes: [{lexeme: tacimbi, surface: taci, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: |-
+        bi Manju gisun tacimbi
+        Manju gisun tacimbi
+  translations:
+    en: |-
+      (I am|I'm) (learning|studying) (Manchu|the Manchu language).
+      I (learn|study|will learn|will study) (Manchu|the Manchu language).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u06.2
+  node: mnc.u06.learn
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳ ᠨᡳᡴᠠᠨ ᡤᡳᠰᡠᠨ ᡨᠠᠴᡳᠮᠪᡳᠣ᠉
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠨᡳᡴᠠᠨ, lexeme: nikan, readings: {mollendorff: Nikan}}, {surface: ᡤᡳᠰᡠᠨ, lexeme: gisun, readings: {mollendorff: gisun}}, {
+          surface: ᡨᠠᠴᡳᠮᠪᡳᠣ, lexemes: [{lexeme: tacimbi, surface: ᡨᠠᠴᡳ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}, {lexeme: o, surface: ᠣ}], readings: {mollendorff: tacimbio}}]
+      reverse: |-
+        ᠰᡳ ᠨᡳᡴᠠᠨ ᡤᡳᠰᡠᠨ ᡨᠠᠴᡳᠮᠪᡳᠣ
+        ᠨᡳᡴᠠᠨ ᡤᡳᠰᡠᠨ ᡨᠠᠴᡳᠮᠪᡳᠣ
+    mnc-Latn/mollendorff:
+      text: si Nikan gisun tacimbio?
+      tokens: [{surface: si, lexeme: si}, {surface: Nikan, lexeme: nikan}, {surface: gisun, lexeme: gisun}, {surface: tacimbio, lexemes: [{lexeme: tacimbi, surface: taci, base: true}, {lexeme: impf, surface: mbi},
+            {lexeme: o, surface: o}]}]
+      reverse: |-
+        si Nikan gisun tacimbio
+        Nikan gisun tacimbio
+  translations:
+    en: (Are you learning|Are you studying|Do you learn|Do you study) (Chinese|the Chinese language)?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u06.3
+  node: mnc.u06.learn
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡝᡶᡠ ᠮᠠᠨᠵᡠ ᡥᡝᡵᡤᡝᠨ ᡨᠠᠴᡳᠪᡠᠮᠪᡳ᠉
+      tokens: [{surface: ᠰᡝᡶᡠ, lexeme: sefu, readings: {mollendorff: sefu}}, {surface: ᠮᠠᠨᠵᡠ, lexeme: manju, readings: {mollendorff: Manju}}, {surface: ᡥᡝᡵᡤᡝᠨ, lexeme: hergen, readings: {mollendorff: hergen}},
+        {surface: ᡨᠠᠴᡳᠪᡠᠮᠪᡳ, lexemes: [{lexeme: tacibumbi, surface: ᡨᠠᠴᡳᠪᡠ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: tacibumbi}}]
+      reverse: ᠰᡝᡶᡠ ᠮᠠᠨᠵᡠ ᡥᡝᡵᡤᡝᠨ ᡨᠠᠴᡳᠪᡠᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: sefu Manju hergen tacibumbi.
+      tokens: [{surface: sefu, lexeme: sefu}, {surface: Manju, lexeme: manju}, {surface: hergen, lexeme: hergen}, {surface: tacibumbi, lexemes: [{lexeme: tacibumbi, surface: tacibu, base: true}, {lexeme: impf,
+              surface: mbi}]}]
+      reverse: sefu Manju hergen tacibumbi
+  translations:
+    en: The (teacher|master) (teaches|is teaching) (Manchu letters|the Manchu script|Manchu writing).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u06.4
+  node: mnc.u06.learn
+  forms:
+    mnc-Mong/standard:
+      text: ᡧᠠᠪᡳ ᡥᡝᡵᡤᡝᠨ ᠠᡵᠠᠮᠪᡳ᠉
+      tokens: [{surface: ᡧᠠᠪᡳ, lexeme: šabi, readings: {mollendorff: šabi}}, {surface: ᡥᡝᡵᡤᡝᠨ, lexeme: hergen, readings: {mollendorff: hergen}}, {surface: ᠠᡵᠠᠮᠪᡳ, lexemes: [{lexeme: arambi, surface: ᠠᡵᠠ,
+              base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: arambi}}]
+      reverse: ᡧᠠᠪᡳ ᡥᡝᡵᡤᡝᠨ ᠠᡵᠠᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: šabi hergen arambi.
+      tokens: [{surface: šabi, lexeme: šabi}, {surface: hergen, lexeme: hergen}, {surface: arambi, lexemes: [{lexeme: arambi, surface: ara, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: šabi hergen arambi
+  translations:
+    en: |-
+      The (pupil|student|pupils|students) (is|are) writing (letters|characters).
+      The (pupil|student) writes (letters|characters).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u06.5
+  node: mnc.u06.learn
+  forms:
+    mnc-Mong/standard:
+      text: "ᠪᡳ ᡶᡳ ᡳ\u180b ᠠᡵᠠᠮᠪᡳ᠉"
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡶᡳ, lexeme: fi, readings: {mollendorff: fi}}, {surface: "ᡳ\u180b", lexeme: i.gen, readings: {mollendorff: i}}, {surface: ᠠᡵᠠᠮᠪᡳ,
+          lexemes: [{lexeme: arambi, surface: ᠠᡵᠠ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: arambi}}]
+      reverse: |-
+        ᠪᡳ ᡶᡳ ᡳ ᠠᡵᠠᠮᠪᡳ
+        ᡶᡳ ᡳ ᠠᡵᠠᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: bi fi i arambi.
+      tokens: [{surface: bi, lexeme: bi}, {surface: fi, lexeme: fi}, {surface: i, lexeme: i.gen}, {surface: arambi, lexemes: [{lexeme: arambi, surface: ara, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: |-
+        bi fi i arambi
+        fi i arambi
+  translations:
+    en: |-
+      I (write|am writing|will write) with a brush.
+      I'm writing with a brush.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u06.6
+  node: mnc.u06.learn
+  forms:
+    mnc-Mong/standard:
+      text: ᡝᡵᡝ ᡥᠣᠣᡧᠠᠨ ᡩᡝ ᠠᡵᠠ᠉
+      tokens: [{surface: ᡝᡵᡝ, lexeme: ere, readings: {mollendorff: ere}}, {surface: ᡥᠣᠣᡧᠠᠨ, lexeme: hoošan, readings: {mollendorff: hoošan}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠠᡵᠠ,
+          lexemes: [{lexeme: arambi, base: true}, {lexeme: imp}], readings: {mollendorff: ara}}]
+      reverse: ᡝᡵᡝ ᡥᠣᠣᡧᠠᠨ ᡩᡝ ᠠᡵᠠ
+    mnc-Latn/mollendorff:
+      text: ere hoošan de ara!
+      tokens: [{surface: ere, lexeme: ere}, {surface: hoošan, lexeme: hoošan}, {surface: de, lexeme: de}, {surface: ara, lexemes: [{lexeme: arambi, base: true}, {lexeme: imp}]}]
+      reverse: ere hoošan de ara
+  translations:
+    en: Write on this (paper|sheet)!
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u06.7
+  node: mnc.u06.speak
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳ ᠮᠠᠨᠵᡠ ᡤᡳᠰᡠᠨ ᡤᡳᠰᡠᡵᡝᠮᠪᡳᠣ᠉
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠮᠠᠨᠵᡠ, lexeme: manju, readings: {mollendorff: Manju}}, {surface: ᡤᡳᠰᡠᠨ, lexeme: gisun, readings: {mollendorff: gisun}}, {
+          surface: ᡤᡳᠰᡠᡵᡝᠮᠪᡳᠣ, lexemes: [{lexeme: gisurembi, surface: ᡤᡳᠰᡠᡵᡝ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}, {lexeme: o, surface: ᠣ}], readings: {mollendorff: gisurembio}}]
+      reverse: |-
+        ᠰᡳ ᠮᠠᠨᠵᡠ ᡤᡳᠰᡠᠨ ᡤᡳᠰᡠᡵᡝᠮᠪᡳᠣ
+        ᠮᠠᠨᠵᡠ ᡤᡳᠰᡠᠨ ᡤᡳᠰᡠᡵᡝᠮᠪᡳᠣ
+    mnc-Latn/mollendorff:
+      text: si Manju gisun gisurembio?
+      tokens: [{surface: si, lexeme: si}, {surface: Manju, lexeme: manju}, {surface: gisun, lexeme: gisun}, {surface: gisurembio, lexemes: [{lexeme: gisurembi, surface: gisure, base: true}, {lexeme: impf,
+              surface: mbi}, {lexeme: o, surface: o}]}]
+      reverse: |-
+        si Manju gisun gisurembio
+        Manju gisun gisurembio
+  translations:
+    en: (Do you speak|Are you speaking) (Manchu|the Manchu language)?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u06.8
+  node: mnc.u06.speak
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᠮᠠᠨᠵᡠ ᡤᡳᠰᡠᠨ ᡤᡳᠰᡠᡵᡝᠮᡝ ᠮᡠᡨᡝᠮᠪᡳ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠮᠠᠨᠵᡠ, lexeme: manju, readings: {mollendorff: Manju}}, {surface: ᡤᡳᠰᡠᠨ, lexeme: gisun, readings: {mollendorff: gisun}}, {
+          surface: ᡤᡳᠰᡠᡵᡝᠮᡝ, lexemes: [{lexeme: gisurembi, surface: ᡤᡳᠰᡠᡵᡝ, base: true}, {lexeme: cvb.impf, surface: ᠮᡝ}], readings: {mollendorff: gisureme}}, {surface: ᠮᡠᡨᡝᠮᠪᡳ, lexemes: [{lexeme: mutembi,
+              surface: ᠮᡠᡨᡝ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: mutembi}}]
+      reverse: |-
+        ᠪᡳ ᠮᠠᠨᠵᡠ ᡤᡳᠰᡠᠨ ᡤᡳᠰᡠᡵᡝᠮᡝ ᠮᡠᡨᡝᠮᠪᡳ
+        ᠮᠠᠨᠵᡠ ᡤᡳᠰᡠᠨ ᡤᡳᠰᡠᡵᡝᠮᡝ ᠮᡠᡨᡝᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: bi Manju gisun gisureme mutembi.
+      tokens: [{surface: bi, lexeme: bi}, {surface: Manju, lexeme: manju}, {surface: gisun, lexeme: gisun}, {surface: gisureme, lexemes: [{lexeme: gisurembi, surface: gisure, base: true}, {lexeme: cvb.impf,
+              surface: me}]}, {surface: mutembi, lexemes: [{lexeme: mutembi, surface: mute, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: |-
+        bi Manju gisun gisureme mutembi
+        Manju gisun gisureme mutembi
+  translations:
+    en: I (can|am able to) speak (Manchu|the Manchu language).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u06.9
+  node: mnc.u06.speak
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᠨᡳᡴᠠᠨ ᡤᡳᠰᡠᠨ ᡤᡳᠰᡠᡵᡝᠮᡝ ᠮᡠᡨᡝᡵᠠᡴᡡ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠨᡳᡴᠠᠨ, lexeme: nikan, readings: {mollendorff: Nikan}}, {surface: ᡤᡳᠰᡠᠨ, lexeme: gisun, readings: {mollendorff: gisun}}, {
+          surface: ᡤᡳᠰᡠᡵᡝᠮᡝ, lexemes: [{lexeme: gisurembi, surface: ᡤᡳᠰᡠᡵᡝ, base: true}, {lexeme: cvb.impf, surface: ᠮᡝ}], readings: {mollendorff: gisureme}}, {surface: ᠮᡠᡨᡝᡵᠠᡴᡡ, lexemes: [{lexeme: mutembi,
+              surface: ᠮᡠᡨᡝ, base: true}, {lexeme: neg.ipt, surface: ᡵᠠᡴᡡ}], readings: {mollendorff: muterakū}}]
+      reverse: |-
+        ᠪᡳ ᠨᡳᡴᠠᠨ ᡤᡳᠰᡠᠨ ᡤᡳᠰᡠᡵᡝᠮᡝ ᠮᡠᡨᡝᡵᠠᡴᡡ
+        ᠨᡳᡴᠠᠨ ᡤᡳᠰᡠᠨ ᡤᡳᠰᡠᡵᡝᠮᡝ ᠮᡠᡨᡝᡵᠠᡴᡡ
+    mnc-Latn/mollendorff:
+      text: bi Nikan gisun gisureme muterakū.
+      tokens: [{surface: bi, lexeme: bi}, {surface: Nikan, lexeme: nikan}, {surface: gisun, lexeme: gisun}, {surface: gisureme, lexemes: [{lexeme: gisurembi, surface: gisure, base: true}, {lexeme: cvb.impf,
+              surface: me}]}, {surface: muterakū, lexemes: [{lexeme: mutembi, surface: mute, base: true}, {lexeme: neg.ipt, surface: rakū}]}]
+      reverse: |-
+        bi Nikan gisun gisureme muterakū
+        Nikan gisun gisureme muterakū
+  translations:
+    en: I (cannot|can't|am not able to) speak (Chinese|the Chinese language).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u06.10
+  node: mnc.u06.speak
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᠰᡳᠨᡳ ᡤᡳᠰᡠᠨ ᠪᡝ ᡠᠯᡥᡳᠮᠪᡳ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠰᡳᠨᡳ, lexeme: si, feats: {Case: Gen}, readings: {mollendorff: sini}}, {surface: ᡤᡳᠰᡠᠨ, lexeme: gisun, readings: {mollendorff: gisun}},
+        {surface: ᠪᡝ, lexeme: be.acc, readings: {mollendorff: be}}, {surface: ᡠᠯᡥᡳᠮᠪᡳ, lexemes: [{lexeme: ulhimbi, surface: ᡠᠯᡥᡳ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: ulhimbi}}]
+      reverse: |-
+        ᠪᡳ ᠰᡳᠨᡳ ᡤᡳᠰᡠᠨ ᠪᡝ ᡠᠯᡥᡳᠮᠪᡳ
+        ᠰᡳᠨᡳ ᡤᡳᠰᡠᠨ ᠪᡝ ᡠᠯᡥᡳᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: bi sini gisun be ulhimbi.
+      tokens: [{surface: bi, lexeme: bi}, {surface: sini, lexeme: si, feats: {Case: Gen}}, {surface: gisun, lexeme: gisun}, {surface: be, lexeme: be.acc}, {surface: ulhimbi, lexemes: [{lexeme: ulhimbi,
+              surface: ulhi, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: |-
+        bi sini gisun be ulhimbi
+        sini gisun be ulhimbi
+  translations:
+    en: I understand (what you say|what you are saying|your words|you).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u06.11
+  node: mnc.u06.speak
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᡠᠯᡥᡳᡵᠠᡴᡡ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡠᠯᡥᡳᡵᠠᡴᡡ, lexemes: [{lexeme: ulhimbi, surface: ᡠᠯᡥᡳ, base: true}, {lexeme: neg.ipt, surface: ᡵᠠᡴᡡ}], readings: {mollendorff: ulhirakū}}]
+      reverse: |-
+        ᠪᡳ ᡠᠯᡥᡳᡵᠠᡴᡡ
+        ᡠᠯᡥᡳᡵᠠᡴᡡ
+    mnc-Latn/mollendorff:
+      text: bi ulhirakū.
+      tokens: [{surface: bi, lexeme: bi}, {surface: ulhirakū, lexemes: [{lexeme: ulhimbi, surface: ulhi, base: true}, {lexeme: neg.ipt, surface: rakū}]}]
+      reverse: |-
+        bi ulhirakū
+        ulhirakū
+  translations:
+    en: I (don't|do not) understand.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u06.12
+  node: mnc.u06.speak
+  forms:
+    mnc-Mong/standard:
+      text: ᡤᡝᠯᡳ ᡥᡝᠨᡩᡠ᠉
+      tokens: [{surface: ᡤᡝᠯᡳ, lexeme: geli, readings: {mollendorff: geli}}, {surface: ᡥᡝᠨᡩᡠ, lexemes: [{lexeme: hendumbi, base: true}, {lexeme: imp}], readings: {mollendorff: hendu}}]
+      reverse: ᡤᡝᠯᡳ ᡥᡝᠨᡩᡠ
+    mnc-Latn/mollendorff:
+      text: geli hendu!
+      tokens: [{surface: geli, lexeme: geli}, {surface: hendu, lexemes: [{lexeme: hendumbi, base: true}, {lexeme: imp}]}]
+      reverse: geli hendu
+  translations:
+    en: |-
+      Say (it|that) again!
+      Tell (it|me) again!
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u06.13
+  node: mnc.u06.know
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᠰᠠᠮᠪᡳ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠰᠠᠮᠪᡳ, lexemes: [{lexeme: sambi, surface: ᠰᠠ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: sambi}}]
+      reverse: |-
+        ᠪᡳ ᠰᠠᠮᠪᡳ
+        ᠰᠠᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: bi sambi.
+      tokens: [{surface: bi, lexeme: bi}, {surface: sambi, lexemes: [{lexeme: sambi, surface: sa, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: |-
+        bi sambi
+        sambi
+  translations:
+    en: I know(| it).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u06.14
+  node: mnc.u06.know
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳ ᠰᠠᠮᠪᡳᠣ᠉
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠰᠠᠮᠪᡳᠣ, lexemes: [{lexeme: sambi, surface: ᠰᠠ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}, {lexeme: o, surface: ᠣ}], readings: {
+            mollendorff: sambio}}]
+      reverse: |-
+        ᠰᡳ ᠰᠠᠮᠪᡳᠣ
+        ᠰᠠᠮᠪᡳᠣ
+    mnc-Latn/mollendorff:
+      text: si sambio?
+      tokens: [{surface: si, lexeme: si}, {surface: sambio, lexemes: [{lexeme: sambi, surface: sa, base: true}, {lexeme: impf, surface: mbi}, {lexeme: o, surface: o}]}]
+      reverse: |-
+        si sambio
+        sambio
+  translations:
+    en: Do you know(| it)?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u06.15
+  node: mnc.u06.know
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᠰᠠᡵᠠᡴᡡ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠰᠠᡵᠠᡴᡡ, lexemes: [{lexeme: sambi, surface: ᠰᠠ, base: true}, {lexeme: neg.ipt, surface: ᡵᠠᡴᡡ}], readings: {mollendorff: sarakū}}]
+      reverse: |-
+        ᠪᡳ ᠰᠠᡵᠠᡴᡡ
+        ᠰᠠᡵᠠᡴᡡ
+    mnc-Latn/mollendorff:
+      text: bi sarakū.
+      tokens: [{surface: bi, lexeme: bi}, {surface: sarakū, lexemes: [{lexeme: sambi, surface: sa, base: true}, {lexeme: neg.ipt, surface: rakū}]}]
+      reverse: |-
+        bi sarakū
+        sarakū
+  translations:
+    en: I (don't|do not) know.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u06.16
+  node: mnc.u06.know
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳᠨᡳ ᡤᡝᠪᡠ ᠠᡳ᠉
+      tokens: [{surface: ᠰᡳᠨᡳ, lexeme: si, feats: {Case: Gen}, readings: {mollendorff: sini}}, {surface: ᡤᡝᠪᡠ, lexeme: gebu, readings: {mollendorff: gebu}}, {surface: ᠠᡳ, lexeme: ai, readings: {mollendorff: ai}}]
+      reverse: ᠰᡳᠨᡳ ᡤᡝᠪᡠ ᠠᡳ
+    mnc-Latn/mollendorff:
+      text: sini gebu ai?
+      tokens: [{surface: sini, lexeme: si, feats: {Case: Gen}}, {surface: gebu, lexeme: gebu}, {surface: ai, lexeme: ai}]
+      reverse: sini gebu ai
+  translations:
+    en: (What is|What's) your name?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u06.17
+  node: mnc.u06.know
+  forms:
+    mnc-Mong/standard:
+      text: ᠮᡳᠨᡳ ᡤᡝᠪᡠ ᠪᠠᠶᠠᠨ᠉
+      tokens: [{surface: ᠮᡳᠨᡳ, lexeme: bi, feats: {Case: Gen}, readings: {mollendorff: mini}}, {surface: ᡤᡝᠪᡠ, lexeme: gebu, readings: {mollendorff: gebu}}, {surface: ᠪᠠᠶᠠᠨ, lexeme: bayan, readings: {mollendorff: Bayan}}]
+      reverse: ᠮᡳᠨᡳ ᡤᡝᠪᡠ ᠪᠠᠶᠠᠨ
+    mnc-Latn/mollendorff:
+      text: mini gebu Bayan.
+      tokens: [{surface: mini, lexeme: bi, feats: {Case: Gen}}, {surface: gebu, lexeme: gebu}, {surface: Bayan, lexeme: bayan}]
+      reverse: mini gebu Bayan
+  translations:
+    en: (My name is|My name's|I am|I'm) Bayan.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u06.18
+  node: mnc.u06.know
+  forms:
+    mnc-Mong/standard:
+      text: ᡳᠨᡳ ᡤᡝᠪᡠ ᡶᡳᠶᠠᠩᡤᡡ᠉
+      tokens: [{surface: ᡳᠨᡳ, lexeme: i, feats: {Case: Gen}, readings: {mollendorff: ini}}, {surface: ᡤᡝᠪᡠ, lexeme: gebu, readings: {mollendorff: gebu}}, {surface: ᡶᡳᠶᠠᠩᡤᡡ, lexeme: fiyanggū, readings: {
+            mollendorff: Fiyanggū}}]
+      reverse: ᡳᠨᡳ ᡤᡝᠪᡠ ᡶᡳᠶᠠᠩᡤᡡ
+    mnc-Latn/mollendorff:
+      text: ini gebu Fiyanggū.
+      tokens: [{surface: ini, lexeme: i, feats: {Case: Gen}}, {surface: gebu, lexeme: gebu}, {surface: Fiyanggū, lexeme: fiyanggū}]
+      reverse: ini gebu Fiyanggū
+  translations:
+    en: (His name is|His name's|He is|He's) Fiyanggū.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u06.19
+  node: mnc.u06.know
+  forms:
+    mnc-Mong/standard:
+      text: ᡝᡵᡝ ᠸᡝ᠉
+      tokens: [{surface: ᡝᡵᡝ, lexeme: ere, readings: {mollendorff: ere}}, {surface: ᠸᡝ, lexeme: we, readings: {mollendorff: we}}]
+      reverse: ᡝᡵᡝ ᠸᡝ
+    mnc-Latn/mollendorff:
+      text: ere we?
+      tokens: [{surface: ere, lexeme: ere}, {surface: we, lexeme: we}]
+      reverse: ere we
+  translations:
+    en: (Who is|Who's) (this|he|she)?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u06.20
+  node: mnc.u06.know
+  forms:
+    mnc-Mong/standard:
+      text: ᡨᡝᡵᡝ ᠨᡳᠶᠠᠯᠮᠠ ᠸᡝ᠉
+      tokens: [{surface: ᡨᡝᡵᡝ, lexeme: tere, readings: {mollendorff: tere}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}}, {surface: ᠸᡝ, lexeme: we, readings: {mollendorff: we}}]
+      reverse: ᡨᡝᡵᡝ ᠨᡳᠶᠠᠯᠮᠠ ᠸᡝ
+    mnc-Latn/mollendorff:
+      text: tere niyalma we?
+      tokens: [{surface: tere, lexeme: tere}, {surface: niyalma, lexeme: niyalma}, {surface: we, lexeme: we}]
+      reverse: tere niyalma we
+  translations:
+    en: (Who is|Who's) that (person|man)?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u06.21
+  node: mnc.u06.know
+  forms:
+    mnc-Mong/standard:
+      text: ᠸᡝ ᠵᡳᡥᡝ᠉
+      tokens: [{surface: ᠸᡝ, lexeme: we, readings: {mollendorff: we}}, {surface: ᠵᡳᡥᡝ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ, base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: jihe}}]
+      reverse: ᠸᡝ ᠵᡳᡥᡝ
+    mnc-Latn/mollendorff:
+      text: we jihe?
+      tokens: [{surface: we, lexeme: we}, {surface: jihe, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: prf, surface: he}]}]
+      reverse: we jihe
+  translations:
+    en: |-
+      Who (came|has come)?
+      Who's come?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u06.22
+  node: mnc.u06.want
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᠪᡳᡨᡥᡝ ᡥᡡᠯᠠᡴᡳ ᠰᡝᠮᠪᡳ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}}, {surface: ᡥᡡᠯᠠᡴᡳ, lexemes: [{lexeme: hūlambi, surface: ᡥᡡᠯᠠ, base: true},
+            {lexeme: opt, surface: ᡴᡳ}], readings: {mollendorff: hūlaki}}, {surface: ᠰᡝᠮᠪᡳ, lexemes: [{lexeme: sembi, surface: ᠰᡝ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: sembi}}]
+      reverse: |-
+        ᠪᡳ ᠪᡳᡨᡥᡝ ᡥᡡᠯᠠᡴᡳ ᠰᡝᠮᠪᡳ
+        ᠪᡳᡨᡥᡝ ᡥᡡᠯᠠᡴᡳ ᠰᡝᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: bi bithe hūlaki sembi.
+      tokens: [{surface: bi, lexeme: bi}, {surface: bithe, lexeme: bithe}, {surface: hūlaki, lexemes: [{lexeme: hūlambi, surface: hūla, base: true}, {lexeme: opt, surface: ki}]}, {surface: sembi, lexemes: [
+            {lexeme: sembi, surface: se, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: |-
+        bi bithe hūlaki sembi
+        bithe hūlaki sembi
+  translations:
+    en: |-
+      I (want|would like) to read [a book].
+      I'd like to read [a book].
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u06.23
+  node: mnc.u06.want
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᠮᠠᠨᠵᡠ ᡤᡳᠰᡠᠨ ᡨᠠᠴᡳᡴᡳ ᠰᡝᠮᠪᡳ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠮᠠᠨᠵᡠ, lexeme: manju, readings: {mollendorff: Manju}}, {surface: ᡤᡳᠰᡠᠨ, lexeme: gisun, readings: {mollendorff: gisun}}, {
+          surface: ᡨᠠᠴᡳᡴᡳ, lexemes: [{lexeme: tacimbi, surface: ᡨᠠᠴᡳ, base: true}, {lexeme: opt, surface: ᡴᡳ}], readings: {mollendorff: taciki}}, {surface: ᠰᡝᠮᠪᡳ, lexemes: [{lexeme: sembi, surface: ᠰᡝ,
+              base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: sembi}}]
+      reverse: |-
+        ᠪᡳ ᠮᠠᠨᠵᡠ ᡤᡳᠰᡠᠨ ᡨᠠᠴᡳᡴᡳ ᠰᡝᠮᠪᡳ
+        ᠮᠠᠨᠵᡠ ᡤᡳᠰᡠᠨ ᡨᠠᠴᡳᡴᡳ ᠰᡝᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: bi Manju gisun taciki sembi.
+      tokens: [{surface: bi, lexeme: bi}, {surface: Manju, lexeme: manju}, {surface: gisun, lexeme: gisun}, {surface: taciki, lexemes: [{lexeme: tacimbi, surface: taci, base: true}, {lexeme: opt, surface: ki}]},
+        {surface: sembi, lexemes: [{lexeme: sembi, surface: se, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: |-
+        bi Manju gisun taciki sembi
+        Manju gisun taciki sembi
+  translations:
+    en: |-
+      I (want|would like) to (learn|study) (Manchu|the Manchu language).
+      I'd like to (learn|study) (Manchu|the Manchu language).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u06.24
+  node: mnc.u06.want
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳ ᠠᡳ ᠵᡝᡴᡳ ᠰᡝᠮᠪᡳ᠉
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠠᡳ, lexeme: ai, readings: {mollendorff: ai}}, {surface: ᠵᡝᡴᡳ, lexemes: [{lexeme: jembi, surface: ᠵᡝ, base: true}, {lexeme: opt,
+              surface: ᡴᡳ}], readings: {mollendorff: jeki}}, {surface: ᠰᡝᠮᠪᡳ, lexemes: [{lexeme: sembi, surface: ᠰᡝ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: sembi}}]
+      reverse: |-
+        ᠰᡳ ᠠᡳ ᠵᡝᡴᡳ ᠰᡝᠮᠪᡳ
+        ᠠᡳ ᠵᡝᡴᡳ ᠰᡝᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: si ai jeki sembi?
+      tokens: [{surface: si, lexeme: si}, {surface: ai, lexeme: ai}, {surface: jeki, lexemes: [{lexeme: jembi, surface: je, base: true}, {lexeme: opt, surface: ki}]}, {surface: sembi, lexemes: [{lexeme: sembi,
+              surface: se, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: |-
+        si ai jeki sembi
+        ai jeki sembi
+  translations:
+    en: What (do you want|would you like) to eat?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u06.25
+  node: mnc.u06.want
+  forms:
+    mnc-Mong/standard:
+      text: ᠮᡠᠰᡝ ᡤᡝᠨᡝᡴᡳ᠉
+      tokens: [{surface: ᠮᡠᠰᡝ, lexeme: muse, readings: {mollendorff: muse}}, {surface: ᡤᡝᠨᡝᡴᡳ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true}, {lexeme: opt, surface: ᡴᡳ}], readings: {mollendorff: geneki}}]
+      reverse: |-
+        ᠮᡠᠰᡝ ᡤᡝᠨᡝᡴᡳ
+        ᡤᡝᠨᡝᡴᡳ
+    mnc-Latn/mollendorff:
+      text: muse geneki.
+      tokens: [{surface: muse, lexeme: muse}, {surface: geneki, lexemes: [{lexeme: genembi, surface: gene, base: true}, {lexeme: opt, surface: ki}]}]
+      reverse: |-
+        muse geneki
+        geneki
+  translations:
+    en: |-
+      Let's go.
+      Let us go.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u06.26
+  node: mnc.u06.may
+  forms:
+    mnc-Mong/standard:
+      text: ᡝᡵᡝ ᠣᠮᠪᡳᠣ᠉
+      tokens: [{surface: ᡝᡵᡝ, lexeme: ere, readings: {mollendorff: ere}}, {surface: ᠣᠮᠪᡳᠣ, lexemes: [{lexeme: ombi, surface: ᠣ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}, {lexeme: o, surface: ᠣ}], readings: {
+            mollendorff: ombio}}]
+      reverse: ᡝᡵᡝ ᠣᠮᠪᡳᠣ
+    mnc-Latn/mollendorff:
+      text: ere ombio?
+      tokens: [{surface: ere, lexeme: ere}, {surface: ombio, lexemes: [{lexeme: ombi, surface: o, base: true}, {lexeme: impf, surface: mbi}, {lexeme: o, surface: o}]}]
+      reverse: ere ombio
+  translations:
+    en: |-
+      (Is this|Is it|Is that) (all right|OK|okay|fine)?
+      Will (this|that) do?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u06.27
+  node: mnc.u06.may
+  forms:
+    mnc-Mong/standard:
+      text: ᡳᠨᡠ᠈ ᠣᠮᠪᡳ᠉
+      tokens: [{surface: ᡳᠨᡠ, lexeme: inu, readings: {mollendorff: inu}}, {surface: ᠣᠮᠪᡳ, lexemes: [{lexeme: ombi, surface: ᠣ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: ombi}}]
+      reverse: ᡳᠨᡠ ᠣᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: inu, ombi.
+      tokens: [{surface: inu, lexeme: inu}, {surface: ombi, lexemes: [{lexeme: ombi, surface: o, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: inu ombi
+  translations:
+    en: |-
+      Yes, (it's|it is|that's|that is) (all right|OK|okay|fine).
+      Yes, it will do.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u06.28
+  node: mnc.u06.may
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳ ᡩᠣᠰᡳᠴᡳ ᠣᠮᠪᡳ᠉
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᡩᠣᠰᡳᠴᡳ, lexemes: [{lexeme: dosimbi, surface: ᡩᠣᠰᡳ, base: true}, {lexeme: cond, surface: ᠴᡳ}], readings: {mollendorff: dosici}},
+        {surface: ᠣᠮᠪᡳ, lexemes: [{lexeme: ombi, surface: ᠣ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: ombi}}]
+      reverse: |-
+        ᠰᡳ ᡩᠣᠰᡳᠴᡳ ᠣᠮᠪᡳ
+        ᡩᠣᠰᡳᠴᡳ ᠣᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: si dosici ombi.
+      tokens: [{surface: si, lexeme: si}, {surface: dosici, lexemes: [{lexeme: dosimbi, surface: dosi, base: true}, {lexeme: cond, surface: ci}]}, {surface: ombi, lexemes: [{lexeme: ombi, surface: o, base: true},
+            {lexeme: impf, surface: mbi}]}]
+      reverse: |-
+        si dosici ombi
+        dosici ombi
+  translations:
+    en: You (may|can) (come in|enter|go in).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u06.29
+  node: mnc.u06.may
+  forms:
+    mnc-Mong/standard:
+      text: ᡠᠪᠠᡩᡝ ᡩᠣᠰᡳᠴᡳ ᠣᠵᠣᡵᠠᡴᡡ᠉
+      tokens: [{surface: ᡠᠪᠠᡩᡝ, lexeme: uba, feats: {Case: Dat}, readings: {mollendorff: ubade}}, {surface: ᡩᠣᠰᡳᠴᡳ, lexemes: [{lexeme: dosimbi, surface: ᡩᠣᠰᡳ, base: true}, {lexeme: cond, surface: ᠴᡳ}],
+          readings: {mollendorff: dosici}}, {surface: ᠣᠵᠣᡵᠠᡴᡡ, lexemes: [{lexeme: ombi, surface: ᠣᠵᠣ, base: true}, {lexeme: neg.ipt, surface: ᡵᠠᡴᡡ}], readings: {mollendorff: ojorakū}}]
+      reverse: ᡠᠪᠠᡩᡝ ᡩᠣᠰᡳᠴᡳ ᠣᠵᠣᡵᠠᡴᡡ
+    mnc-Latn/mollendorff:
+      text: ubade dosici ojorakū.
+      tokens: [{surface: ubade, lexeme: uba, feats: {Case: Dat}}, {surface: dosici, lexemes: [{lexeme: dosimbi, surface: dosi, base: true}, {lexeme: cond, surface: ci}]}, {surface: ojorakū, lexemes: [{
+              lexeme: ombi, surface: ojo, base: true}, {lexeme: neg.ipt, surface: rakū}]}]
+      reverse: ubade dosici ojorakū
+  translations:
+    en: |-
+      (You may not|You can't|You cannot|One may not|One cannot) (go in|come in|enter) here.
+      No entry here.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u06.30
+  node: mnc.u06.may
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᡝᡵᡝ ᠪᡳᡨᡥᡝ ᠪᡝ ᡤᠠᡳᠴᡳ ᠣᠮᠪᡳᠣ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡝᡵᡝ, lexeme: ere, readings: {mollendorff: ere}}, {surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}}, {surface: ᠪᡝ,
+          lexeme: be.acc, readings: {mollendorff: be}}, {surface: ᡤᠠᡳᠴᡳ, lexemes: [{lexeme: gaimbi, surface: ᡤᠠᡳ, base: true}, {lexeme: cond, surface: ᠴᡳ}], readings: {mollendorff: gaici}}, {surface: ᠣᠮᠪᡳᠣ,
+          lexemes: [{lexeme: ombi, surface: ᠣ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}, {lexeme: o, surface: ᠣ}], readings: {mollendorff: ombio}}]
+      reverse: |-
+        ᠪᡳ ᡝᡵᡝ ᠪᡳᡨᡥᡝ ᠪᡝ ᡤᠠᡳᠴᡳ ᠣᠮᠪᡳᠣ
+        ᡝᡵᡝ ᠪᡳᡨᡥᡝ ᠪᡝ ᡤᠠᡳᠴᡳ ᠣᠮᠪᡳᠣ
+    mnc-Latn/mollendorff:
+      text: bi ere bithe be gaici ombio?
+      tokens: [{surface: bi, lexeme: bi}, {surface: ere, lexeme: ere}, {surface: bithe, lexeme: bithe}, {surface: be, lexeme: be.acc}, {surface: gaici, lexemes: [{lexeme: gaimbi, surface: gai, base: true},
+            {lexeme: cond, surface: ci}]}, {surface: ombio, lexemes: [{lexeme: ombi, surface: o, base: true}, {lexeme: impf, surface: mbi}, {lexeme: o, surface: o}]}]
+      reverse: |-
+        bi ere bithe be gaici ombio
+        ere bithe be gaici ombio
+  translations:
+    en: (May|Can|Could) I take this book?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+stories:
+- id: mnc.story.u06
+  node: mnc.u06.story
+  title:
+    en: At school
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+  characters:
+  - id: sefu
+    name:
+      mnc-Mong/standard: ᠰᡝᡶᡠ
+      mnc-Latn/mollendorff: sefu
+  - id: fiyanggu
+    name:
+      mnc-Mong/standard: ᡶᡳᠶᠠᠩᡤᡡ
+      mnc-Latn/mollendorff: Fiyanggū
+  steps:
+  - line:
+      speaker: sefu
+      forms:
+        mnc-Mong/standard:
+          text: ᠰᡳᠨᡳ ᡤᡝᠪᡠ ᠠᡳ᠉
+          tokens: [{surface: ᠰᡳᠨᡳ, lexeme: si, feats: {Case: Gen}, readings: {mollendorff: sini}}, {surface: ᡤᡝᠪᡠ, lexeme: gebu, readings: {mollendorff: gebu}}, {surface: ᠠᡳ, lexeme: ai, readings: {mollendorff: ai}}]
+        mnc-Latn/mollendorff:
+          text: sini gebu ai?
+          tokens: [{surface: sini, lexeme: si, feats: {Case: Gen}}, {surface: gebu, lexeme: gebu}, {surface: ai, lexeme: ai}]
+      translations:
+        en: What's your name?
+  - line:
+      speaker: fiyanggu
+      forms:
+        mnc-Mong/standard:
+          text: ᠮᡳᠨᡳ ᡤᡝᠪᡠ ᡶᡳᠶᠠᠩᡤᡡ᠉
+          tokens: [{surface: ᠮᡳᠨᡳ, lexeme: bi, feats: {Case: Gen}, readings: {mollendorff: mini}}, {surface: ᡤᡝᠪᡠ, lexeme: gebu, readings: {mollendorff: gebu}}, {surface: ᡶᡳᠶᠠᠩᡤᡡ, lexeme: fiyanggū, readings: {
+                mollendorff: Fiyanggū}}]
+        mnc-Latn/mollendorff:
+          text: mini gebu Fiyanggū.
+          tokens: [{surface: mini, lexeme: bi, feats: {Case: Gen}}, {surface: gebu, lexeme: gebu}, {surface: Fiyanggū, lexeme: fiyanggū}]
+      translations:
+        en: My name is Fiyanggū.
+  - line:
+      speaker: sefu
+      forms:
+        mnc-Mong/standard:
+          text: ᠰᡳ ᠮᠠᠨᠵᡠ ᡥᡝᡵᡤᡝᠨ ᠠᡵᠠᠮᡝ ᠮᡠᡨᡝᠮᠪᡳᠣ᠉
+          tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠮᠠᠨᠵᡠ, lexeme: manju, readings: {mollendorff: Manju}}, {surface: ᡥᡝᡵᡤᡝᠨ, lexeme: hergen, readings: {mollendorff: hergen}},
+            {surface: ᠠᡵᠠᠮᡝ, lexemes: [{lexeme: arambi, surface: ᠠᡵᠠ, base: true}, {lexeme: cvb.impf, surface: ᠮᡝ}], readings: {mollendorff: arame}}, {surface: ᠮᡠᡨᡝᠮᠪᡳᠣ, lexemes: [{lexeme: mutembi, surface: ᠮᡠᡨᡝ,
+                  base: true}, {lexeme: impf, surface: ᠮᠪᡳ}, {lexeme: o, surface: ᠣ}], readings: {mollendorff: mutembio}}]
+        mnc-Latn/mollendorff:
+          text: si Manju hergen arame mutembio?
+          tokens: [{surface: si, lexeme: si}, {surface: Manju, lexeme: manju}, {surface: hergen, lexeme: hergen}, {surface: arame, lexemes: [{lexeme: arambi, surface: ara, base: true}, {lexeme: cvb.impf,
+                  surface: me}]}, {surface: mutembio, lexemes: [{lexeme: mutembi, surface: mute, base: true}, {lexeme: impf, surface: mbi}, {lexeme: o, surface: o}]}]
+      translations:
+        en: Can you write Manchu letters?
+  - line:
+      speaker: fiyanggu
+      forms:
+        mnc-Mong/standard:
+          text: ᡳᠨᡠ᠈ ᠪᡳ ᠠᡵᠠᠮᡝ ᠮᡠᡨᡝᠮᠪᡳ᠉
+          tokens: [{surface: ᡳᠨᡠ, lexeme: inu, readings: {mollendorff: inu}}, {surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠠᡵᠠᠮᡝ, lexemes: [{lexeme: arambi, surface: ᠠᡵᠠ, base: true},
+                {lexeme: cvb.impf, surface: ᠮᡝ}], readings: {mollendorff: arame}}, {surface: ᠮᡠᡨᡝᠮᠪᡳ, lexemes: [{lexeme: mutembi, surface: ᠮᡠᡨᡝ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: mutembi}}]
+        mnc-Latn/mollendorff:
+          text: inu, bi arame mutembi.
+          tokens: [{surface: inu, lexeme: inu}, {surface: bi, lexeme: bi}, {surface: arame, lexemes: [{lexeme: arambi, surface: ara, base: true}, {lexeme: cvb.impf, surface: me}]}, {surface: mutembi, lexemes: [
+                {lexeme: mutembi, surface: mute, base: true}, {lexeme: impf, surface: mbi}]}]
+      translations:
+        en: Yes, I can write them.
+  - line:
+      speaker: sefu
+      forms:
+        mnc-Mong/standard:
+          text: ᡝᡵᡝ ᡥᠣᠣᡧᠠᠨ ᡩᡝ ᠰᡳᠨᡳ ᡤᡝᠪᡠ ᠪᡝ ᠠᡵᠠ᠉
+          tokens: [{surface: ᡝᡵᡝ, lexeme: ere, readings: {mollendorff: ere}}, {surface: ᡥᠣᠣᡧᠠᠨ, lexeme: hoošan, readings: {mollendorff: hoošan}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}},
+            {surface: ᠰᡳᠨᡳ, lexeme: si, feats: {Case: Gen}, readings: {mollendorff: sini}}, {surface: ᡤᡝᠪᡠ, lexeme: gebu, readings: {mollendorff: gebu}}, {surface: ᠪᡝ, lexeme: be.acc, readings: {mollendorff: be}},
+            {surface: ᠠᡵᠠ, lexemes: [{lexeme: arambi, base: true}, {lexeme: imp}], readings: {mollendorff: ara}}]
+        mnc-Latn/mollendorff:
+          text: ere hoošan de sini gebu be ara!
+          tokens: [{surface: ere, lexeme: ere}, {surface: hoošan, lexeme: hoošan}, {surface: de, lexeme: de}, {surface: sini, lexeme: si, feats: {Case: Gen}}, {surface: gebu, lexeme: gebu}, {surface: be,
+              lexeme: be.acc}, {surface: ara, lexemes: [{lexeme: arambi, base: true}, {lexeme: imp}]}]
+      translations:
+        en: Write your name on this paper!
+  - line:
+      speaker: fiyanggu
+      forms:
+        mnc-Mong/standard:
+          text: ᠮᡳᠨᡩᡝ ᡶᡳ ᠠᡴᡡ᠉
+          tokens: [{surface: ᠮᡳᠨᡩᡝ, lexeme: bi, feats: {Case: Dat}, readings: {mollendorff: minde}}, {surface: ᡶᡳ, lexeme: fi, readings: {mollendorff: fi}}, {surface: ᠠᡴᡡ, lexeme: akū, readings: {mollendorff: akū}}]
+        mnc-Latn/mollendorff:
+          text: minde fi akū.
+          tokens: [{surface: minde, lexeme: bi, feats: {Case: Dat}}, {surface: fi, lexeme: fi}, {surface: akū, lexeme: akū}]
+      translations:
+        en: I don't have a brush.
+  - choose:
+      prompt:
+        en: What doesn't Fiyanggū have?
+      options:
+      - en: A brush
+      - en: Paper
+      - en: A name
+      answer: 0
+  - line:
+      speaker: sefu
+      forms:
+        mnc-Mong/standard:
+          text: ᡝᡵᡝ ᡶᡳ ᠪᡝ ᡤᠠᡳᠰᡠ᠉
+          tokens: [{surface: ᡝᡵᡝ, lexeme: ere, readings: {mollendorff: ere}}, {surface: ᡶᡳ, lexeme: fi, readings: {mollendorff: fi}}, {surface: ᠪᡝ, lexeme: be.acc, readings: {mollendorff: be}}, {surface: ᡤᠠᡳᠰᡠ,
+              lexemes: [{lexeme: gaimbi, base: true}, {lexeme: imp}], readings: {mollendorff: gaisu}}]
+        mnc-Latn/mollendorff:
+          text: ere fi be gaisu.
+          tokens: [{surface: ere, lexeme: ere}, {surface: fi, lexeme: fi}, {surface: be, lexeme: be.acc}, {surface: gaisu, lexemes: [{lexeme: gaimbi, base: true}, {lexeme: imp}]}]
+      translations:
+        en: Take this brush.
+  - line:
+      speaker: fiyanggu
+      forms:
+        mnc-Mong/standard:
+          text: ᠪᡳ ᠠᡵᠠᡥᠠ᠉
+          tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠠᡵᠠᡥᠠ, lexemes: [{lexeme: arambi, surface: ᠠᡵᠠ, base: true}, {lexeme: prf, surface: ᡥᠠ}], readings: {mollendorff: araha}}]
+        mnc-Latn/mollendorff:
+          text: bi araha.
+          tokens: [{surface: bi, lexeme: bi}, {surface: araha, lexemes: [{lexeme: arambi, surface: ara, base: true}, {lexeme: prf, surface: ha}]}]
+      translations:
+        en: I've written it.
+  - line:
+      speaker: sefu
+      forms:
+        mnc-Mong/standard:
+          text: ᠰᠠᡳᠨ᠉
+          tokens: [{surface: ᠰᠠᡳᠨ, lexeme: sain, readings: {mollendorff: sain}}]
+        mnc-Latn/mollendorff:
+          text: sain!
+          tokens: [{surface: sain, lexeme: sain}]
+      translations:
+        en: Good!
+  - choose:
+      prompt:
+        en: What did the teacher ask him to write?
+      options:
+      - en: His name
+      - en: A book
+      - en: A letter to his father
+      answer: 0

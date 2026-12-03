@@ -1,0 +1,297 @@
+# Closed-first track, unit 10 (mnc): the postpositions after a genitive or a participle (jalin, for; adali, gese,
+# like; dolo, in; amala, after; onggolo, before: Gorelova pp. 344-351); teile, only (after a genitive: p. 351), and damu; ya, which; eiten,
+# every; ememu, some.
+# Written by the course's generator (reference library: nabu/notes/mnc/generator); drafted by an LLM, every
+# sentence REVIEW.
+id: cf10
+title:
+  en: For, like, before, after
+cefr: A1
+nodes:
+- id: mnc.cf10.for
+  kind: lesson
+  introduces:
+  - lexeme:jalin
+  - lexeme:jui
+  - lexeme:weilembi
+- id: mnc.cf10.like
+  kind: lesson
+  introduces:
+  - lexeme:adali
+  - lexeme:gese
+- id: mnc.cf10.in-after-before
+  kind: lesson
+  introduces:
+  - lexeme:dolo
+  - lexeme:amala
+  - lexeme:buda
+  - lexeme:jembi
+  - lexeme:onggolo
+- id: mnc.cf10.only
+  kind: lesson
+  introduces:
+  - lexeme:damu
+  - lexeme:teile
+- id: mnc.cf10.which
+  kind: lesson
+  introduces:
+  - lexeme:ya
+  - lexeme:eiten
+  - lexeme:ememu
+sentences:
+- id: s.cf10.1
+  node: mnc.cf10.for
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᠰᡳᠨᡳ ᠵᠠᠯᡳᠨ ᡤᡝᠨᡝᠮᠪᡳ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠰᡳᠨᡳ, lexeme: si, feats: {Case: Gen}, readings: {mollendorff: sini}}, {surface: ᠵᠠᠯᡳᠨ, lexeme: jalin, readings: {mollendorff: jalin}},
+        {surface: ᡤᡝᠨᡝᠮᠪᡳ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: genembi}}]
+      reverse: |-
+        ᠪᡳ ᠰᡳᠨᡳ ᠵᠠᠯᡳᠨ ᡤᡝᠨᡝᠮᠪᡳ
+        ᠰᡳᠨᡳ ᠵᠠᠯᡳᠨ ᡤᡝᠨᡝᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: bi sini jalin genembi.
+      tokens: [{surface: bi, lexeme: bi}, {surface: sini, lexeme: si, feats: {Case: Gen}}, {surface: jalin, lexeme: jalin}, {surface: genembi, lexemes: [{lexeme: genembi, surface: gene, base: true}, {lexeme: impf,
+              surface: mbi}]}]
+      reverse: |-
+        bi sini jalin genembi
+        sini jalin genembi
+  translations:
+    en: |-
+      (I am|I'm) going for (you|your sake).
+      I (go|will go) for (you|your sake).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf10.2
+  node: mnc.cf10.for
+  forms:
+    mnc-Mong/standard:
+      text: "ᠠᠮᠠ ᠵᡠᡳ ᡳ\u180b ᠵᠠᠯᡳᠨ ᠸᡝᡳᠯᡝᠮᠪᡳ᠉"
+      tokens: [{surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᠵᡠᡳ, lexeme: jui, readings: {mollendorff: jui}}, {surface: "ᡳ\u180b", lexeme: i.gen, readings: {mollendorff: i}}, {surface: ᠵᠠᠯᡳᠨ,
+          lexeme: jalin, readings: {mollendorff: jalin}}, {surface: ᠸᡝᡳᠯᡝᠮᠪᡳ, lexemes: [{lexeme: weilembi, surface: ᠸᡝᡳᠯᡝ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: weilembi}}]
+      reverse: ᠠᠮᠠ ᠵᡠᡳ ᡳ ᠵᠠᠯᡳᠨ ᠸᡝᡳᠯᡝᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: ama jui i jalin weilembi.
+      tokens: [{surface: ama, lexeme: ama}, {surface: jui, lexeme: jui}, {surface: i, lexeme: i.gen}, {surface: jalin, lexeme: jalin}, {surface: weilembi, lexemes: [{lexeme: weilembi, surface: weile, base: true},
+            {lexeme: impf, surface: mbi}]}]
+      reverse: ama jui i jalin weilembi
+  translations:
+    en: (Father|Dad|My father) works for (his|the) (child|son|children).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf10.3
+  node: mnc.cf10.like
+  forms:
+    mnc-Mong/standard:
+      text: "ᡳ ᠠᠮᠠ ᡳ\u180b ᠠᡩᠠᠯᡳ᠉"
+      tokens: [{surface: ᡳ, lexeme: i, readings: {mollendorff: i}}, {surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: "ᡳ\u180b", lexeme: i.gen, readings: {mollendorff: i}}, {surface: ᠠᡩᠠᠯᡳ,
+          lexeme: adali, readings: {mollendorff: adali}}]
+      reverse: |-
+        ᡳ ᠠᠮᠠ ᡳ ᠠᡩᠠᠯᡳ
+        ᡨᡝᡵᡝ ᠠᠮᠠ ᡳ ᠠᡩᠠᠯᡳ
+    mnc-Latn/mollendorff:
+      text: i ama i adali.
+      tokens: [{surface: i, lexeme: i}, {surface: ama, lexeme: ama}, {surface: i, lexeme: i.gen}, {surface: adali, lexeme: adali}]
+      reverse: |-
+        i ama i adali
+        tere ama i adali
+  translations:
+    en: |-
+      (He is|He's) like (his|the) father.
+      (She is|She's) like (her|the) father.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf10.4
+  node: mnc.cf10.like
+  forms:
+    mnc-Mong/standard:
+      text: "ᡝᡵᡝ ᠪᠣᠣ ᡨᡝᡵᡝ ᠪᠣᠣ ᡳ\u180b ᡤᡝᠰᡝ ᠠᠮᠪᠠ᠉"
+      tokens: [{surface: ᡝᡵᡝ, lexeme: ere, readings: {mollendorff: ere}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᡨᡝᡵᡝ, lexeme: tere, readings: {mollendorff: tere}}, {surface: ᠪᠣᠣ,
+          lexeme: boo, readings: {mollendorff: boo}}, {surface: "ᡳ\u180b", lexeme: i.gen, readings: {mollendorff: i}}, {surface: ᡤᡝᠰᡝ, lexeme: gese, readings: {mollendorff: gese}}, {surface: ᠠᠮᠪᠠ, lexeme: amba,
+          readings: {mollendorff: amba}}]
+      reverse: ᡝᡵᡝ ᠪᠣᠣ ᡨᡝᡵᡝ ᠪᠣᠣ ᡳ ᡤᡝᠰᡝ ᠠᠮᠪᠠ
+    mnc-Latn/mollendorff:
+      text: ere boo tere boo i gese amba.
+      tokens: [{surface: ere, lexeme: ere}, {surface: boo, lexeme: boo}, {surface: tere, lexeme: tere}, {surface: boo, lexeme: boo}, {surface: i, lexeme: i.gen}, {surface: gese, lexeme: gese}, {surface: amba,
+          lexeme: amba}]
+      reverse: ere boo tere boo i gese amba
+  translations:
+    en: This (house|home) is as (big|large) as that (house|one).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf10.5
+  node: mnc.cf10.like
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳ ᠮᡳᠨᡳ ᠠᡩᠠᠯᡳ ᠮᠠᠨᠵᡠ ᠨᡳᠶᠠᠯᠮᠠ᠉
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠮᡳᠨᡳ, lexeme: bi, feats: {Case: Gen}, readings: {mollendorff: mini}}, {surface: ᠠᡩᠠᠯᡳ, lexeme: adali, readings: {mollendorff: adali}},
+        {surface: ᠮᠠᠨᠵᡠ, lexeme: manju, readings: {mollendorff: Manju}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}}]
+      reverse: ᠰᡳ ᠮᡳᠨᡳ ᠠᡩᠠᠯᡳ ᠮᠠᠨᠵᡠ ᠨᡳᠶᠠᠯᠮᠠ
+    mnc-Latn/mollendorff:
+      text: si mini adali Manju niyalma.
+      tokens: [{surface: si, lexeme: si}, {surface: mini, lexeme: bi, feats: {Case: Gen}}, {surface: adali, lexeme: adali}, {surface: Manju, lexeme: manju}, {surface: niyalma, lexeme: niyalma}]
+      reverse: si mini adali Manju niyalma
+  translations:
+    en: (You are|You're) [a] Manchu like me.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf10.6
+  node: mnc.cf10.in-after-before
+  forms:
+    mnc-Mong/standard:
+      text: "ᠪᠣᠣ ᡳ\u180b ᡩᠣᠯᠣ ᠨᡳᠶᠠᠯᠮᠠ ᠪᡳ᠉"
+      tokens: [{surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: "ᡳ\u180b", lexeme: i.gen, readings: {mollendorff: i}}, {surface: ᡩᠣᠯᠣ, lexeme: dolo, readings: {mollendorff: dolo}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ,
+          lexeme: niyalma, readings: {mollendorff: niyalma}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᠪᠣᠣ ᡳ ᡩᠣᠯᠣ ᠨᡳᠶᠠᠯᠮᠠ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: boo i dolo niyalma bi.
+      tokens: [{surface: boo, lexeme: boo}, {surface: i, lexeme: i.gen}, {surface: dolo, lexeme: dolo}, {surface: niyalma, lexeme: niyalma}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: boo i dolo niyalma bi
+  translations:
+    en: |-
+      (There is|There's) (someone|somebody|a person) (in|inside) the house.
+      There are people (in|inside) the house.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf10.7
+  node: mnc.cf10.in-after-before
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳᡨᡥᡝ ᡥᡡᠯᠠᡥᠠ ᠠᠮᠠᠯᠠ᠈ ᠪᡳ ᡤᡝᠨᡝᡥᡝ᠉
+      tokens: [{surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}}, {surface: ᡥᡡᠯᠠᡥᠠ, lexemes: [{lexeme: hūlambi, surface: ᡥᡡᠯᠠ, base: true}, {lexeme: prf, surface: ᡥᠠ}], readings: {mollendorff: hūlaha}},
+        {surface: ᠠᠮᠠᠯᠠ, lexeme: amala, readings: {mollendorff: amala}}, {surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡤᡝᠨᡝᡥᡝ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true},
+            {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: genehe}}]
+      reverse: ᠪᡳᡨᡥᡝ ᡥᡡᠯᠠᡥᠠ ᠠᠮᠠᠯᠠ ᠪᡳ ᡤᡝᠨᡝᡥᡝ
+    mnc-Latn/mollendorff:
+      text: bithe hūlaha amala, bi genehe.
+      tokens: [{surface: bithe, lexeme: bithe}, {surface: hūlaha, lexemes: [{lexeme: hūlambi, surface: hūla, base: true}, {lexeme: prf, surface: ha}]}, {surface: amala, lexeme: amala}, {surface: bi, lexeme: bi},
+        {surface: genehe, lexemes: [{lexeme: genembi, surface: gene, base: true}, {lexeme: prf, surface: he}]}]
+      reverse: bithe hūlaha amala bi genehe
+  translations:
+    en: After (I read|reading) the book, I (went|left).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf10.8
+  node: mnc.cf10.in-after-before
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡠᡩᠠ ᠵᡝᡴᡝ ᠠᠮᠠᠯᠠ᠈ ᡳ ᡤᡝᠨᡝᡥᡝ᠉
+      tokens: [{surface: ᠪᡠᡩᠠ, lexeme: buda, readings: {mollendorff: buda}}, {surface: ᠵᡝᡴᡝ, lexemes: [{lexeme: jembi, surface: ᠵᡝ, base: true}, {lexeme: prf, surface: ᡴᡝ}], readings: {mollendorff: jeke}},
+        {surface: ᠠᠮᠠᠯᠠ, lexeme: amala, readings: {mollendorff: amala}}, {surface: ᡳ, lexeme: i, readings: {mollendorff: i}}, {surface: ᡤᡝᠨᡝᡥᡝ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true}, {
+              lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: genehe}}]
+      reverse: ᠪᡠᡩᠠ ᠵᡝᡴᡝ ᠠᠮᠠᠯᠠ ᡳ ᡤᡝᠨᡝᡥᡝ
+    mnc-Latn/mollendorff:
+      text: buda jeke amala, i genehe.
+      tokens: [{surface: buda, lexeme: buda}, {surface: jeke, lexemes: [{lexeme: jembi, surface: je, base: true}, {lexeme: prf, surface: ke}]}, {surface: amala, lexeme: amala}, {surface: i, lexeme: i},
+        {surface: genehe, lexemes: [{lexeme: genembi, surface: gene, base: true}, {lexeme: prf, surface: he}]}]
+      reverse: buda jeke amala i genehe
+  translations:
+    en: After (eating|he ate|the meal), (he|she) (left|went).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf10.9
+  node: mnc.cf10.in-after-before
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳ ᠵᡳᡩᡝᡵᡝ ᠣᠩᡤᠣᠯᠣ᠈ ᠪᡳ ᡤᡝᠨᡝᡥᡝ᠉
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠵᡳᡩᡝᡵᡝ, lexemes: [{lexeme: jimbi, surface: ᠵᡳᡩᡝ, base: true}, {lexeme: ipt, surface: ᡵᡝ}], readings: {mollendorff: jidere}},
+        {surface: ᠣᠩᡤᠣᠯᠣ, lexeme: onggolo, readings: {mollendorff: onggolo}}, {surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡤᡝᠨᡝᡥᡝ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true},
+            {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: genehe}}]
+      reverse: |-
+        ᠰᡳ ᠵᡳᡩᡝᡵᡝ ᠣᠩᡤᠣᠯᠣ ᠪᡳ ᡤᡝᠨᡝᡥᡝ
+        ᠵᡳᡩᡝᡵᡝ ᠣᠩᡤᠣᠯᠣ ᠪᡳ ᡤᡝᠨᡝᡥᡝ
+    mnc-Latn/mollendorff:
+      text: si jidere onggolo, bi genehe.
+      tokens: [{surface: si, lexeme: si}, {surface: jidere, lexemes: [{lexeme: jimbi, surface: jide, base: true}, {lexeme: ipt, surface: re}]}, {surface: onggolo, lexeme: onggolo}, {surface: bi, lexeme: bi},
+        {surface: genehe, lexemes: [{lexeme: genembi, surface: gene, base: true}, {lexeme: prf, surface: he}]}]
+      reverse: |-
+        si jidere onggolo bi genehe
+        jidere onggolo bi genehe
+  translations:
+    en: Before you came, I (left|went).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf10.10
+  node: mnc.cf10.only
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᡩᠠᠮᡠ ᡝᠮᡠ ᠪᡳᡨᡥᡝ ᡥᡡᠯᠠᡥᠠ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡩᠠᠮᡠ, lexeme: damu, readings: {mollendorff: damu}}, {surface: ᡝᠮᡠ, lexeme: emu, readings: {mollendorff: emu}}, {surface: ᠪᡳᡨᡥᡝ,
+          lexeme: bithe, readings: {mollendorff: bithe}}, {surface: ᡥᡡᠯᠠᡥᠠ, lexemes: [{lexeme: hūlambi, surface: ᡥᡡᠯᠠ, base: true}, {lexeme: prf, surface: ᡥᠠ}], readings: {mollendorff: hūlaha}}]
+      reverse: |-
+        ᠪᡳ ᡩᠠᠮᡠ ᡝᠮᡠ ᠪᡳᡨᡥᡝ ᡥᡡᠯᠠᡥᠠ
+        ᡩᠠᠮᡠ ᡝᠮᡠ ᠪᡳᡨᡥᡝ ᡥᡡᠯᠠᡥᠠ
+    mnc-Latn/mollendorff:
+      text: bi damu emu bithe hūlaha.
+      tokens: [{surface: bi, lexeme: bi}, {surface: damu, lexeme: damu}, {surface: emu, lexeme: emu}, {surface: bithe, lexeme: bithe}, {surface: hūlaha, lexemes: [{lexeme: hūlambi, surface: hūla, base: true},
+            {lexeme: prf, surface: ha}]}]
+      reverse: |-
+        bi damu emu bithe hūlaha
+        damu emu bithe hūlaha
+  translations:
+    en: I (read only|only read|read just) one book.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf10.11
+  node: mnc.cf10.only
+  forms:
+    mnc-Mong/standard:
+      text: ᠮᡳᠨᡳ ᡨᡝᡳᠯᡝ ᡤᡝᠨᡝᡥᡝ᠉
+      tokens: [{surface: ᠮᡳᠨᡳ, lexeme: bi, feats: {Case: Gen}, readings: {mollendorff: mini}}, {surface: ᡨᡝᡳᠯᡝ, lexeme: teile, readings: {mollendorff: teile}}, {surface: ᡤᡝᠨᡝᡥᡝ, lexemes: [{lexeme: genembi,
+              surface: ᡤᡝᠨᡝ, base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: genehe}}]
+      reverse: ᠮᡳᠨᡳ ᡨᡝᡳᠯᡝ ᡤᡝᠨᡝᡥᡝ
+    mnc-Latn/mollendorff:
+      text: mini teile genehe.
+      tokens: [{surface: mini, lexeme: bi, feats: {Case: Gen}}, {surface: teile, lexeme: teile}, {surface: genehe, lexemes: [{lexeme: genembi, surface: gene, base: true}, {lexeme: prf, surface: he}]}]
+      reverse: mini teile genehe
+  translations:
+    en: Only I (went|left|have gone).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf10.12
+  node: mnc.cf10.which
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳ ᠶᠠ ᠪᡳᡨᡥᡝ ᠪᡝ ᡥᡡᠯᠠᠮᠪᡳ᠉
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠶᠠ, lexeme: ya, readings: {mollendorff: ya}}, {surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}}, {surface: ᠪᡝ,
+          lexeme: be.acc, readings: {mollendorff: be}}, {surface: ᡥᡡᠯᠠᠮᠪᡳ, lexemes: [{lexeme: hūlambi, surface: ᡥᡡᠯᠠ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: hūlambi}}]
+      reverse: |-
+        ᠰᡳ ᠶᠠ ᠪᡳᡨᡥᡝ ᠪᡝ ᡥᡡᠯᠠᠮᠪᡳ
+        ᠶᠠ ᠪᡳᡨᡥᡝ ᠪᡝ ᡥᡡᠯᠠᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: si ya bithe be hūlambi?
+      tokens: [{surface: si, lexeme: si}, {surface: ya, lexeme: ya}, {surface: bithe, lexeme: bithe}, {surface: be, lexeme: be.acc}, {surface: hūlambi, lexemes: [{lexeme: hūlambi, surface: hūla, base: true},
+            {lexeme: impf, surface: mbi}]}]
+      reverse: |-
+        si ya bithe be hūlambi
+        ya bithe be hūlambi
+  translations:
+    en: Which book (are you reading|do you read|will you read)?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf10.13
+  node: mnc.cf10.which
+  forms:
+    mnc-Mong/standard:
+      text: ᡝᡳᡨᡝᠨ ᠨᡳᠶᠠᠯᠮᠠ ᠵᡳᡥᡝ᠉
+      tokens: [{surface: ᡝᡳᡨᡝᠨ, lexeme: eiten, readings: {mollendorff: eiten}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}}, {surface: ᠵᡳᡥᡝ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ,
+              base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: jihe}}]
+      reverse: ᡝᡳᡨᡝᠨ ᠨᡳᠶᠠᠯᠮᠠ ᠵᡳᡥᡝ
+    mnc-Latn/mollendorff:
+      text: eiten niyalma jihe.
+      tokens: [{surface: eiten, lexeme: eiten}, {surface: niyalma, lexeme: niyalma}, {surface: jihe, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: prf, surface: he}]}]
+      reverse: eiten niyalma jihe
+  translations:
+    en: (Everyone|Everybody|All the people) (came|has come|have come).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf10.14
+  node: mnc.cf10.which
+  forms:
+    mnc-Mong/standard:
+      text: ᡝᠮᡝᠮᡠ ᠨᡳᠶᠠᠯᠮᠠ ᠵᡳᡥᡝᡴᡡ᠉
+      tokens: [{surface: ᡝᠮᡝᠮᡠ, lexeme: ememu, readings: {mollendorff: ememu}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}}, {surface: ᠵᡳᡥᡝᡴᡡ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ,
+              base: true}, {lexeme: neg.prf, surface: ᡥᡝᡴᡡ}], readings: {mollendorff: jihekū}}]
+      reverse: ᡝᠮᡝᠮᡠ ᠨᡳᠶᠠᠯᠮᠠ ᠵᡳᡥᡝᡴᡡ
+    mnc-Latn/mollendorff:
+      text: ememu niyalma jihekū.
+      tokens: [{surface: ememu, lexeme: ememu}, {surface: niyalma, lexeme: niyalma}, {surface: jihekū, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: neg.prf, surface: hekū}]}]
+      reverse: ememu niyalma jihekū
+  translations:
+    en: Some people (did not|didn't|have not|haven't) come.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}

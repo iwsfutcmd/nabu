@@ -1,0 +1,555 @@
+# Unit 2 (mnc): where someone is. bi (there is, is at) and akū (there is not), de (at, in: the dative-locative,
+# Gorelova pp. 182-189), ubade, tubade, aibide (here, there, where?); the family; i between two nouns (ama i boo,
+# Father's house: the genitive, written apart, Gorelova pp. 175-176).
+# Written by the course's generator (reference library: nabu/notes/mnc/generator); drafted by an LLM, every
+# sentence REVIEW.
+id: u02
+title:
+  en: Where is Father?
+cefr: A1
+nodes:
+- id: mnc.u02.there-is
+  kind: lesson
+  introduces:
+  - lexeme:bimbi
+  - lexeme:impf
+  - lexeme:de
+  - lexeme:o
+  - lexeme:uba
+  - lexeme:tuba
+  - lexeme:akū
+- id: mnc.u02.family
+  kind: lesson
+  introduces:
+  - lexeme:ama
+  - lexeme:eme
+  - lexeme:ahūn
+  - lexeme:hecen
+  - lexeme:deo
+  - lexeme:aibi
+  - lexeme:eyun
+  - lexeme:non
+- id: mnc.u02.of
+  kind: lesson
+  introduces:
+  - lexeme:i.gen
+  - lexeme:gemun
+  - lexeme:gurun
+  - lexeme:han
+- id: mnc.u02.child
+  kind: lesson
+  introduces:
+  - lexeme:jui
+  - lexeme:sargan
+- {id: mnc.u02.story, kind: story}
+sentences:
+- id: s.u02.1
+  node: mnc.u02.there-is
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᠣᠣ ᠪᡳ᠉
+      tokens: [{surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᠪᠣᠣ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: boo bi.
+      tokens: [{surface: boo, lexeme: boo}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: boo bi
+  translations:
+    en: |-
+      (There is|There's) a house.
+      There are houses.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u02.2
+  node: mnc.u02.there-is
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᠪᠣᠣ ᡩᡝ ᠪᡳ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳ, lexemes: [
+            {lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: |-
+        ᠪᡳ ᠪᠣᠣ ᡩᡝ ᠪᡳ
+        ᠪᠣᠣ ᡩᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: bi boo de bi.
+      tokens: [{surface: bi, lexeme: bi}, {surface: boo, lexeme: boo}, {surface: de, lexeme: de}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: |-
+        bi boo de bi
+        boo de bi
+  translations:
+    en: |-
+      (I am|I'm) [at] home.
+      (I am|I'm) in the house.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u02.3
+  node: mnc.u02.there-is
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳ ᠪᠣᠣ ᡩᡝ ᠪᡳᠣ᠉
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳᠣ, lexemes: [
+            {lexeme: bimbi, surface: ᠪᡳ, base: true}, {lexeme: o, surface: ᠣ}], readings: {mollendorff: bio}}]
+      reverse: |-
+        ᠰᡳ ᠪᠣᠣ ᡩᡝ ᠪᡳᠣ
+        ᠪᠣᠣ ᡩᡝ ᠪᡳᠣ
+    mnc-Latn/mollendorff:
+      text: si boo de bio?
+      tokens: [{surface: si, lexeme: si}, {surface: boo, lexeme: boo}, {surface: de, lexeme: de}, {surface: bio, lexemes: [{lexeme: bimbi, surface: bi, base: true}, {lexeme: o, surface: o}]}]
+      reverse: |-
+        si boo de bio
+        boo de bio
+  translations:
+    en: |-
+      Are you [at] home?
+      Are you in the house?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u02.4
+  node: mnc.u02.there-is
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᡠᠪᠠᡩᡝ ᠪᡳ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡠᠪᠠᡩᡝ, lexeme: uba, feats: {Case: Dat}, readings: {mollendorff: ubade}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true},
+            {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: |-
+        ᠪᡳ ᡠᠪᠠᡩᡝ ᠪᡳ
+        ᡠᠪᠠᡩᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: bi ubade bi.
+      tokens: [{surface: bi, lexeme: bi}, {surface: ubade, lexeme: uba, feats: {Case: Dat}}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: |-
+        bi ubade bi
+        ubade bi
+  translations:
+    en: (I am|I'm) here.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u02.5
+  node: mnc.u02.there-is
+  forms:
+    mnc-Mong/standard:
+      text: ᡳ ᡨᡠᠪᠠᡩᡝ ᠪᡳ᠉
+      tokens: [{surface: ᡳ, lexeme: i, readings: {mollendorff: i}}, {surface: ᡨᡠᠪᠠᡩᡝ, lexeme: tuba, feats: {Case: Dat}, readings: {mollendorff: tubade}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true},
+            {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: |-
+        ᡳ ᡨᡠᠪᠠᡩᡝ ᠪᡳ
+        ᡨᡠᠪᠠᡩᡝ ᠪᡳ
+        ᡨᡝᡵᡝ ᡨᡠᠪᠠᡩᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: i tubade bi.
+      tokens: [{surface: i, lexeme: i}, {surface: tubade, lexeme: tuba, feats: {Case: Dat}}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: |-
+        i tubade bi
+        tubade bi
+        tere tubade bi
+  translations:
+    en: (He is|He's|She is|She's) there.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u02.6
+  node: mnc.u02.there-is
+  forms:
+    mnc-Mong/standard:
+      text: ᡳ ᡠᠪᠠᡩᡝ ᠠᡴᡡ᠉
+      tokens: [{surface: ᡳ, lexeme: i, readings: {mollendorff: i}}, {surface: ᡠᠪᠠᡩᡝ, lexeme: uba, feats: {Case: Dat}, readings: {mollendorff: ubade}}, {surface: ᠠᡴᡡ, lexeme: akū, readings: {mollendorff: akū}}]
+      reverse: |-
+        ᡳ ᡠᠪᠠᡩᡝ ᠠᡴᡡ
+        ᡨᡝᡵᡝ ᡠᠪᠠᡩᡝ ᠠᡴᡡ
+    mnc-Latn/mollendorff:
+      text: i ubade akū.
+      tokens: [{surface: i, lexeme: i}, {surface: ubade, lexeme: uba, feats: {Case: Dat}}, {surface: akū, lexeme: akū}]
+      reverse: |-
+        i ubade akū
+        tere ubade akū
+  translations:
+    en: (She is not|She's not|She isn't|He is not|He's not|He isn't) here.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u02.7
+  node: mnc.u02.there-is
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᠣᠣ ᡩᡝ ᠨᡳᠶᠠᠯᠮᠠ ᠠᡴᡡ᠉
+      tokens: [{surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}}, {
+          surface: ᠠᡴᡡ, lexeme: akū, readings: {mollendorff: akū}}]
+      reverse: ᠪᠣᠣ ᡩᡝ ᠨᡳᠶᠠᠯᠮᠠ ᠠᡴᡡ
+    mnc-Latn/mollendorff:
+      text: boo de niyalma akū.
+      tokens: [{surface: boo, lexeme: boo}, {surface: de, lexeme: de}, {surface: niyalma, lexeme: niyalma}, {surface: akū, lexeme: akū}]
+      reverse: boo de niyalma akū
+  translations:
+    en: |-
+      (There is|There's) (no one|nobody) (in the house|at home).
+      No one is (at home|in the house).
+      Nobody is (at home|in the house).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u02.8
+  node: mnc.u02.family
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᠮᠠ ᠪᠣᠣ ᡩᡝ ᠪᡳ᠉
+      tokens: [{surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳ,
+          lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᠠᠮᠠ ᠪᠣᠣ ᡩᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: ama boo de bi.
+      tokens: [{surface: ama, lexeme: ama}, {surface: boo, lexeme: boo}, {surface: de, lexeme: de}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: ama boo de bi
+  translations:
+    en: (Father|Dad|My father|The father) is (at home|home|in the house).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u02.9
+  node: mnc.u02.family
+  forms:
+    mnc-Mong/standard:
+      text: ᡝᠮᡝ ᡨᡠᠪᠠᡩᡝ ᠪᡳ᠉
+      tokens: [{surface: ᡝᠮᡝ, lexeme: eme, readings: {mollendorff: eme}}, {surface: ᡨᡠᠪᠠᡩᡝ, lexeme: tuba, feats: {Case: Dat}, readings: {mollendorff: tubade}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true},
+            {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᡝᠮᡝ ᡨᡠᠪᠠᡩᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: eme tubade bi.
+      tokens: [{surface: eme, lexeme: eme}, {surface: tubade, lexeme: tuba, feats: {Case: Dat}}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: eme tubade bi
+  translations:
+    en: (Mother|Mom|Mum|My mother|The mother) is there.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u02.10
+  node: mnc.u02.family
+  forms:
+    mnc-Mong/standard:
+      text: ᠮᡳᠨᡳ ᠠᡥᡡᠨ ᡥᡝᠴᡝᠨ ᡩᡝ ᠪᡳ᠉
+      tokens: [{surface: ᠮᡳᠨᡳ, lexeme: bi, feats: {Case: Gen}, readings: {mollendorff: mini}}, {surface: ᠠᡥᡡᠨ, lexeme: ahūn, readings: {mollendorff: ahūn}}, {surface: ᡥᡝᠴᡝᠨ, lexeme: hecen, readings: {mollendorff: hecen}},
+        {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᠮᡳᠨᡳ ᠠᡥᡡᠨ ᡥᡝᠴᡝᠨ ᡩᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: mini ahūn hecen de bi.
+      tokens: [{surface: mini, lexeme: bi, feats: {Case: Gen}}, {surface: ahūn, lexeme: ahūn}, {surface: hecen, lexeme: hecen}, {surface: de, lexeme: de}, {surface: bi, lexemes: [{lexeme: bimbi, base: true},
+            {lexeme: impf}]}]
+      reverse: mini ahūn hecen de bi
+  translations:
+    en: My (elder|older|big) brother is in (the|a) (city|town).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u02.11
+  node: mnc.u02.family
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳᠨᡳ ᡩᡝᠣ ᠠᡳᠪᡳᡩᡝ ᠪᡳ᠉
+      tokens: [{surface: ᠰᡳᠨᡳ, lexeme: si, feats: {Case: Gen}, readings: {mollendorff: sini}}, {surface: ᡩᡝᠣ, lexeme: deo, readings: {mollendorff: deo}}, {surface: ᠠᡳᠪᡳᡩᡝ, lexeme: aibi, feats: {Case: Dat},
+          readings: {mollendorff: aibide}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᠰᡳᠨᡳ ᡩᡝᠣ ᠠᡳᠪᡳᡩᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: sini deo aibide bi?
+      tokens: [{surface: sini, lexeme: si, feats: {Case: Gen}}, {surface: deo, lexeme: deo}, {surface: aibide, lexeme: aibi, feats: {Case: Dat}}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: sini deo aibide bi
+  translations:
+    en: |-
+      Where is your (younger|little) brother?
+      (Where's) your (younger|little) brother?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u02.12
+  node: mnc.u02.family
+  forms:
+    mnc-Mong/standard:
+      text: ᠮᡳᠨᡳ ᡝᠶᡠᠨ ᠪᠣᠣ ᡩᡝ ᠠᡴᡡ᠉
+      tokens: [{surface: ᠮᡳᠨᡳ, lexeme: bi, feats: {Case: Gen}, readings: {mollendorff: mini}}, {surface: ᡝᠶᡠᠨ, lexeme: eyun, readings: {mollendorff: eyun}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}},
+        {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠠᡴᡡ, lexeme: akū, readings: {mollendorff: akū}}]
+      reverse: ᠮᡳᠨᡳ ᡝᠶᡠᠨ ᠪᠣᠣ ᡩᡝ ᠠᡴᡡ
+    mnc-Latn/mollendorff:
+      text: mini eyun boo de akū.
+      tokens: [{surface: mini, lexeme: bi, feats: {Case: Gen}}, {surface: eyun, lexeme: eyun}, {surface: boo, lexeme: boo}, {surface: de, lexeme: de}, {surface: akū, lexeme: akū}]
+      reverse: mini eyun boo de akū
+  translations:
+    en: My (elder|older|big) sister (is not|isn't|is no longer) (at home|home|in the house).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u02.13
+  node: mnc.u02.family
+  forms:
+    mnc-Mong/standard:
+      text: ᡳᠨᡳ ᠨᠣᠨ ᠠᠵᡳᡤᡝ᠉
+      tokens: [{surface: ᡳᠨᡳ, lexeme: i, feats: {Case: Gen}, readings: {mollendorff: ini}}, {surface: ᠨᠣᠨ, lexeme: non, readings: {mollendorff: non}}, {surface: ᠠᠵᡳᡤᡝ, lexeme: ajige, readings: {mollendorff: ajige}}]
+      reverse: ᡳᠨᡳ ᠨᠣᠨ ᠠᠵᡳᡤᡝ
+    mnc-Latn/mollendorff:
+      text: ini non ajige.
+      tokens: [{surface: ini, lexeme: i, feats: {Case: Gen}}, {surface: non, lexeme: non}, {surface: ajige, lexeme: ajige}]
+      reverse: ini non ajige
+  translations:
+    en: (His|Her) (younger|little) sister is (little|small|young).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u02.14
+  node: mnc.u02.of
+  forms:
+    mnc-Mong/standard:
+      text: "ᡝᡵᡝ ᠠᠮᠠ ᡳ\u180b ᠪᠣᠣ᠉"
+      tokens: [{surface: ᡝᡵᡝ, lexeme: ere, readings: {mollendorff: ere}}, {surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: "ᡳ\u180b", lexeme: i.gen, readings: {mollendorff: i}}, {surface: ᠪᠣᠣ,
+          lexeme: boo, readings: {mollendorff: boo}}]
+      reverse: ᡝᡵᡝ ᠠᠮᠠ ᡳ ᠪᠣᠣ
+    mnc-Latn/mollendorff:
+      text: ere ama i boo.
+      tokens: [{surface: ere, lexeme: ere}, {surface: ama, lexeme: ama}, {surface: i, lexeme: i.gen}, {surface: boo, lexeme: boo}]
+      reverse: ere ama i boo
+  translations:
+    en: (This is|This's|It's|It is) (Father's|Dad's|my father's|the father's) (house|home).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u02.15
+  node: mnc.u02.of
+  forms:
+    mnc-Mong/standard:
+      text: "ᡨᡝᡵᡝ ᡝᠮᡝ ᡳ\u180b ᠪᡳᡨᡥᡝ᠉"
+      tokens: [{surface: ᡨᡝᡵᡝ, lexeme: tere, readings: {mollendorff: tere}}, {surface: ᡝᠮᡝ, lexeme: eme, readings: {mollendorff: eme}}, {surface: "ᡳ\u180b", lexeme: i.gen, readings: {mollendorff: i}}, {surface: ᠪᡳᡨᡥᡝ,
+          lexeme: bithe, readings: {mollendorff: bithe}}]
+      reverse: ᡨᡝᡵᡝ ᡝᠮᡝ ᡳ ᠪᡳᡨᡥᡝ
+    mnc-Latn/mollendorff:
+      text: tere eme i bithe.
+      tokens: [{surface: tere, lexeme: tere}, {surface: eme, lexeme: eme}, {surface: i, lexeme: i.gen}, {surface: bithe, lexeme: bithe}]
+      reverse: tere eme i bithe
+  translations:
+    en: (That is|That's|It's|It is) (Mother's|Mom's|Mum's|my mother's|the mother's) book.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u02.16
+  node: mnc.u02.of
+  forms:
+    mnc-Mong/standard:
+      text: "ᠠᡥᡡᠨ ᡳ\u180b ᠪᠣᠣ ᠠᠮᠪᠠ᠉"
+      tokens: [{surface: ᠠᡥᡡᠨ, lexeme: ahūn, readings: {mollendorff: ahūn}}, {surface: "ᡳ\u180b", lexeme: i.gen, readings: {mollendorff: i}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᠠᠮᠪᠠ,
+          lexeme: amba, readings: {mollendorff: amba}}]
+      reverse: ᠠᡥᡡᠨ ᡳ ᠪᠣᠣ ᠠᠮᠪᠠ
+    mnc-Latn/mollendorff:
+      text: ahūn i boo amba.
+      tokens: [{surface: ahūn, lexeme: ahūn}, {surface: i, lexeme: i.gen}, {surface: boo, lexeme: boo}, {surface: amba, lexeme: amba}]
+      reverse: ahūn i boo amba
+  translations:
+    en: (Elder|Older|Big|My elder|My older|My big) brother's (house|home) is (big|large).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u02.17
+  node: mnc.u02.of
+  forms:
+    mnc-Mong/standard:
+      text: "ᡩᡝᠣ ᡳ\u180b ᠪᠣᠣ ᠠᡳᠪᡳᡩᡝ ᠪᡳ᠉"
+      tokens: [{surface: ᡩᡝᠣ, lexeme: deo, readings: {mollendorff: deo}}, {surface: "ᡳ\u180b", lexeme: i.gen, readings: {mollendorff: i}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᠠᡳᠪᡳᡩᡝ,
+          lexeme: aibi, feats: {Case: Dat}, readings: {mollendorff: aibide}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᡩᡝᠣ ᡳ ᠪᠣᠣ ᠠᡳᠪᡳᡩᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: deo i boo aibide bi?
+      tokens: [{surface: deo, lexeme: deo}, {surface: i, lexeme: i.gen}, {surface: boo, lexeme: boo}, {surface: aibide, lexeme: aibi, feats: {Case: Dat}}, {surface: bi, lexemes: [{lexeme: bimbi, base: true},
+            {lexeme: impf}]}]
+      reverse: deo i boo aibide bi
+  translations:
+    en: |-
+      Where is (younger|little|my younger|my little) brother's (house|home)?
+      Where's (younger|little|my younger|my little) brother's (house|home)?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u02.18
+  node: mnc.u02.of
+  forms:
+    mnc-Mong/standard:
+      text: ᡤᡝᠮᡠᠨ ᡥᡝᠴᡝᠨ ᠠᠮᠪᠠ᠉
+      tokens: [{surface: ᡤᡝᠮᡠᠨ, lexeme: gemun, readings: {mollendorff: Gemun}}, {surface: ᡥᡝᠴᡝᠨ, lexeme: hecen, readings: {mollendorff: hecen}}, {surface: ᠠᠮᠪᠠ, lexeme: amba, readings: {mollendorff: amba}}]
+      reverse: ᡤᡝᠮᡠᠨ ᡥᡝᠴᡝᠨ ᠠᠮᠪᠠ
+    mnc-Latn/mollendorff:
+      text: Gemun hecen amba.
+      tokens: [{surface: Gemun, lexeme: gemun}, {surface: hecen, lexeme: hecen}, {surface: amba, lexeme: amba}]
+      reverse: Gemun hecen amba
+  translations:
+    en: The capital (|city )is (big|large).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u02.19
+  node: mnc.u02.of
+  forms:
+    mnc-Mong/standard:
+      text: ᠮᠠᠨᠵᡠ ᡤᡠᡵᡠᠨ ᠠᠮᠪᠠ ᡤᡠᡵᡠᠨ᠉
+      tokens: [{surface: ᠮᠠᠨᠵᡠ, lexeme: manju, readings: {mollendorff: Manju}}, {surface: ᡤᡠᡵᡠᠨ, lexeme: gurun, readings: {mollendorff: gurun}}, {surface: ᠠᠮᠪᠠ, lexeme: amba, readings: {mollendorff: amba}},
+        {surface: ᡤᡠᡵᡠᠨ, lexeme: gurun, readings: {mollendorff: gurun}}]
+      reverse: ᠮᠠᠨᠵᡠ ᡤᡠᡵᡠᠨ ᠠᠮᠪᠠ ᡤᡠᡵᡠᠨ
+    mnc-Latn/mollendorff:
+      text: Manju gurun amba gurun.
+      tokens: [{surface: Manju, lexeme: manju}, {surface: gurun, lexeme: gurun}, {surface: amba, lexeme: amba}, {surface: gurun, lexeme: gurun}]
+      reverse: Manju gurun amba gurun
+  translations:
+    en: The Manchu (state|country|nation) is a (great|big|large) (state|country|nation).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u02.20
+  node: mnc.u02.of
+  forms:
+    mnc-Mong/standard:
+      text: "ᡤᡠᡵᡠᠨ ᡳ\u180b ᡥᠠᠨ ᡤᡝᠮᡠᠨ ᡥᡝᠴᡝᠨ ᡩᡝ ᠪᡳ᠉"
+      tokens: [{surface: ᡤᡠᡵᡠᠨ, lexeme: gurun, readings: {mollendorff: gurun}}, {surface: "ᡳ\u180b", lexeme: i.gen, readings: {mollendorff: i}}, {surface: ᡥᠠᠨ, lexeme: han, readings: {mollendorff: han}}, {surface: ᡤᡝᠮᡠᠨ,
+          lexeme: gemun, readings: {mollendorff: Gemun}}, {surface: ᡥᡝᠴᡝᠨ, lexeme: hecen, readings: {mollendorff: hecen}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳ, lexemes: [
+            {lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᡤᡠᡵᡠᠨ ᡳ ᡥᠠᠨ ᡤᡝᠮᡠᠨ ᡥᡝᠴᡝᠨ ᡩᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: gurun i han Gemun hecen de bi.
+      tokens: [{surface: gurun, lexeme: gurun}, {surface: i, lexeme: i.gen}, {surface: han, lexeme: han}, {surface: Gemun, lexeme: gemun}, {surface: hecen, lexeme: hecen}, {surface: de, lexeme: de}, {surface: bi,
+          lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: gurun i han Gemun hecen de bi
+  translations:
+    en: |-
+      The (emperor|khan|ruler) of the (state|country|nation) is in the capital(| city).
+      The (state's|country's|nation's) (emperor|khan|ruler) is in the capital [city].
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u02.21
+  node: mnc.u02.child
+  forms:
+    mnc-Mong/standard:
+      text: ᠮᡳᠨᡳ ᠵᡠᡳ ᠪᠣᠣ ᡩᡝ ᠠᡴᡡ᠉
+      tokens: [{surface: ᠮᡳᠨᡳ, lexeme: bi, feats: {Case: Gen}, readings: {mollendorff: mini}}, {surface: ᠵᡠᡳ, lexeme: jui, readings: {mollendorff: jui}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}},
+        {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠠᡴᡡ, lexeme: akū, readings: {mollendorff: akū}}]
+      reverse: ᠮᡳᠨᡳ ᠵᡠᡳ ᠪᠣᠣ ᡩᡝ ᠠᡴᡡ
+    mnc-Latn/mollendorff:
+      text: mini jui boo de akū.
+      tokens: [{surface: mini, lexeme: bi, feats: {Case: Gen}}, {surface: jui, lexeme: jui}, {surface: boo, lexeme: boo}, {surface: de, lexeme: de}, {surface: akū, lexeme: akū}]
+      reverse: mini jui boo de akū
+  translations:
+    en: My (child|son) (is not|isn't) (at home|home|in the house).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u02.22
+  node: mnc.u02.child
+  forms:
+    mnc-Mong/standard:
+      text: ᡝᡵᡝ ᠮᡳᠨᡳ ᠰᠠᡵᡤᠠᠨ ᠵᡠᡳ᠉
+      tokens: [{surface: ᡝᡵᡝ, lexeme: ere, readings: {mollendorff: ere}}, {surface: ᠮᡳᠨᡳ, lexeme: bi, feats: {Case: Gen}, readings: {mollendorff: mini}}, {surface: ᠰᠠᡵᡤᠠᠨ, lexeme: sargan, readings: {mollendorff: sargan}},
+        {surface: ᠵᡠᡳ, lexeme: jui, readings: {mollendorff: jui}}]
+      reverse: ᡝᡵᡝ ᠮᡳᠨᡳ ᠰᠠᡵᡤᠠᠨ ᠵᡠᡳ
+    mnc-Latn/mollendorff:
+      text: ere mini sargan jui.
+      tokens: [{surface: ere, lexeme: ere}, {surface: mini, lexeme: bi, feats: {Case: Gen}}, {surface: sargan, lexeme: sargan}, {surface: jui, lexeme: jui}]
+      reverse: ere mini sargan jui
+  translations:
+    en: (This is|This's) my (daughter|girl).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u02.23
+  node: mnc.u02.child
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳᠨᡳ ᠵᡠᡳ ᠠᡳᠪᡳᡩᡝ ᠪᡳ᠉
+      tokens: [{surface: ᠰᡳᠨᡳ, lexeme: si, feats: {Case: Gen}, readings: {mollendorff: sini}}, {surface: ᠵᡠᡳ, lexeme: jui, readings: {mollendorff: jui}}, {surface: ᠠᡳᠪᡳᡩᡝ, lexeme: aibi, feats: {Case: Dat},
+          readings: {mollendorff: aibide}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᠰᡳᠨᡳ ᠵᡠᡳ ᠠᡳᠪᡳᡩᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: sini jui aibide bi?
+      tokens: [{surface: sini, lexeme: si, feats: {Case: Gen}}, {surface: jui, lexeme: jui}, {surface: aibide, lexeme: aibi, feats: {Case: Dat}}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: sini jui aibide bi
+  translations:
+    en: |-
+      Where is your (child|son)?
+      Where's your (child|son)?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u02.24
+  node: mnc.u02.child
+  forms:
+    mnc-Mong/standard:
+      text: "ᡥᠠᠨ ᡳ\u180b ᠵᡠᡳ ᡥᡝᠴᡝᠨ ᡩᡝ ᠠᡴᡡ᠉"
+      tokens: [{surface: ᡥᠠᠨ, lexeme: han, readings: {mollendorff: han}}, {surface: "ᡳ\u180b", lexeme: i.gen, readings: {mollendorff: i}}, {surface: ᠵᡠᡳ, lexeme: jui, readings: {mollendorff: jui}}, {surface: ᡥᡝᠴᡝᠨ,
+          lexeme: hecen, readings: {mollendorff: hecen}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠠᡴᡡ, lexeme: akū, readings: {mollendorff: akū}}]
+      reverse: ᡥᠠᠨ ᡳ ᠵᡠᡳ ᡥᡝᠴᡝᠨ ᡩᡝ ᠠᡴᡡ
+    mnc-Latn/mollendorff:
+      text: han i jui hecen de akū.
+      tokens: [{surface: han, lexeme: han}, {surface: i, lexeme: i.gen}, {surface: jui, lexeme: jui}, {surface: hecen, lexeme: hecen}, {surface: de, lexeme: de}, {surface: akū, lexeme: akū}]
+      reverse: han i jui hecen de akū
+  translations:
+    en: The (emperor's|khan's) (son|child) (is not|isn't) in the (city|town).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+stories:
+- id: mnc.story.u02
+  node: mnc.u02.story
+  title:
+    en: Is Father at home?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+  characters:
+  - id: fiyanggu
+    name:
+      mnc-Mong/standard: ᡶᡳᠶᠠᠩᡤᡡ
+      mnc-Latn/mollendorff: Fiyanggū
+  - id: eme
+    name:
+      mnc-Mong/standard: ᡝᠮᡝ
+      mnc-Latn/mollendorff: eme
+  steps:
+  - line:
+      speaker: fiyanggu
+      forms:
+        mnc-Mong/standard:
+          text: ᡝᠮᡝ᠈ ᠠᠮᠠ ᠪᠣᠣ ᡩᡝ ᠪᡳᠣ᠉
+          tokens: [{surface: ᡝᠮᡝ, lexeme: eme, readings: {mollendorff: eme}}, {surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᡩᡝ,
+              lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳᠣ, lexemes: [{lexeme: bimbi, surface: ᠪᡳ, base: true}, {lexeme: o, surface: ᠣ}], readings: {mollendorff: bio}}]
+        mnc-Latn/mollendorff:
+          text: eme, ama boo de bio?
+          tokens: [{surface: eme, lexeme: eme}, {surface: ama, lexeme: ama}, {surface: boo, lexeme: boo}, {surface: de, lexeme: de}, {surface: bio, lexemes: [{lexeme: bimbi, surface: bi, base: true}, {
+                  lexeme: o, surface: o}]}]
+      translations:
+        en: Mother, is Father at home?
+  - line:
+      speaker: eme
+      forms:
+        mnc-Mong/standard:
+          text: ᠠᡴᡡ᠉ ᠠᠮᠠ ᡥᡝᠴᡝᠨ ᡩᡝ ᠪᡳ᠉
+          tokens: [{surface: ᠠᡴᡡ, lexeme: akū, readings: {mollendorff: akū}}, {surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᡥᡝᠴᡝᠨ, lexeme: hecen, readings: {mollendorff: hecen}},
+            {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+        mnc-Latn/mollendorff:
+          text: akū. ama hecen de bi.
+          tokens: [{surface: akū, lexeme: akū}, {surface: ama, lexeme: ama}, {surface: hecen, lexeme: hecen}, {surface: de, lexeme: de}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      translations:
+        en: No. Father is in the city.
+  - line:
+      speaker: fiyanggu
+      forms:
+        mnc-Mong/standard:
+          text: ᠠᡥᡡᠨ ᠠᡳᠪᡳᡩᡝ ᠪᡳ᠉
+          tokens: [{surface: ᠠᡥᡡᠨ, lexeme: ahūn, readings: {mollendorff: ahūn}}, {surface: ᠠᡳᠪᡳᡩᡝ, lexeme: aibi, feats: {Case: Dat}, readings: {mollendorff: aibide}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi,
+                  base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+        mnc-Latn/mollendorff:
+          text: ahūn aibide bi?
+          tokens: [{surface: ahūn, lexeme: ahūn}, {surface: aibide, lexeme: aibi, feats: {Case: Dat}}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      translations:
+        en: Where is my elder brother?
+  - line:
+      speaker: eme
+      forms:
+        mnc-Mong/standard:
+          text: ᠠᡥᡡᠨ ᡳᠨᡠ ᡥᡝᠴᡝᠨ ᡩᡝ ᠪᡳ᠉
+          tokens: [{surface: ᠠᡥᡡᠨ, lexeme: ahūn, readings: {mollendorff: ahūn}}, {surface: ᡳᠨᡠ, lexeme: inu, readings: {mollendorff: inu}}, {surface: ᡥᡝᠴᡝᠨ, lexeme: hecen, readings: {mollendorff: hecen}},
+            {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+        mnc-Latn/mollendorff:
+          text: ahūn inu hecen de bi.
+          tokens: [{surface: ahūn, lexeme: ahūn}, {surface: inu, lexeme: inu}, {surface: hecen, lexeme: hecen}, {surface: de, lexeme: de}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      translations:
+        en: Your elder brother is in the city too.
+  - choose:
+      prompt:
+        en: Where is the father?
+      options:
+      - en: In the city
+      - en: At home
+      - en: In the capital
+      answer: 0
+  - line:
+      speaker: fiyanggu
+      forms:
+        mnc-Mong/standard:
+          text: ᡝᠶᡠᠨ ᠪᠣᠣ ᡩᡝ ᠪᡳᠣ᠉
+          tokens: [{surface: ᡝᠶᡠᠨ, lexeme: eyun, readings: {mollendorff: eyun}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳᠣ,
+              lexemes: [{lexeme: bimbi, surface: ᠪᡳ, base: true}, {lexeme: o, surface: ᠣ}], readings: {mollendorff: bio}}]
+        mnc-Latn/mollendorff:
+          text: eyun boo de bio?
+          tokens: [{surface: eyun, lexeme: eyun}, {surface: boo, lexeme: boo}, {surface: de, lexeme: de}, {surface: bio, lexemes: [{lexeme: bimbi, surface: bi, base: true}, {lexeme: o, surface: o}]}]
+      translations:
+        en: Is my elder sister at home?
+  - line:
+      speaker: eme
+      forms:
+        mnc-Mong/standard:
+          text: ᡳᠨᡠ᠈ ᡝᠶᡠᠨ ᡠᠪᠠᡩᡝ ᠪᡳ᠉
+          tokens: [{surface: ᡳᠨᡠ, lexeme: inu, readings: {mollendorff: inu}}, {surface: ᡝᠶᡠᠨ, lexeme: eyun, readings: {mollendorff: eyun}}, {surface: ᡠᠪᠠᡩᡝ, lexeme: uba, feats: {Case: Dat}, readings: {
+                mollendorff: ubade}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+        mnc-Latn/mollendorff:
+          text: inu, eyun ubade bi.
+          tokens: [{surface: inu, lexeme: inu}, {surface: eyun, lexeme: eyun}, {surface: ubade, lexeme: uba, feats: {Case: Dat}}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      translations:
+        en: Yes, your elder sister is here.
+  - choose:
+      prompt:
+        en: Who is at home?
+      options:
+      - en: The elder sister
+      - en: The father
+      - en: The elder brother
+      answer: 0

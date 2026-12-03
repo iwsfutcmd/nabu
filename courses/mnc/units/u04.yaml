@@ -1,0 +1,687 @@
+# Unit 4 (mnc): eating and drinking; be marks a definite object (Gorelova pp. 166-175, 216: bithe be hūlambi), a
+# pronoun's object form is one word with it (mimbe, simbe, imbe); de gives to whom (sinde bumbi); minde ... bi,
+# "to me there is", is having (Gorelova p. 217); a command is the verb's stem, gaisu irregular (Gorelova pp. 296-299).
+# Written by the course's generator (reference library: nabu/notes/mnc/generator); drafted by an LLM, every
+# sentence REVIEW.
+id: u04
+title:
+  en: At the market
+cefr: A1
+nodes:
+- id: mnc.u04.eat
+  kind: lesson
+  introduces:
+  - lexeme:buda
+  - lexeme:jembi
+  - lexeme:cai
+  - lexeme:omimbi
+  - lexeme:nure
+  - lexeme:efen
+  - lexeme:yali
+  - lexeme:muke
+- id: mnc.u04.object
+  kind: lesson
+  introduces:
+  - lexeme:be.acc
+  - lexeme:hūlambi
+  - lexeme:tuwambi
+  - lexeme:sabumbi
+  - lexeme:imp
+- id: mnc.u04.give
+  kind: lesson
+  introduces:
+  - lexeme:bumbi
+  - lexeme:jiha
+  - lexeme:ai
+- id: mnc.u04.have
+  kind: lesson
+  introduces:
+  - lexeme:morin
+  - lexeme:indahūn
+- id: mnc.u04.buy
+  kind: lesson
+  introduces:
+  - lexeme:udambi
+  - lexeme:uncambi
+  - lexeme:etuku
+  - lexeme:gaimbi
+  - lexeme:ehe
+- {id: mnc.u04.story, kind: story}
+sentences:
+- id: s.u04.1
+  node: mnc.u04.eat
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᠪᡠᡩᠠ ᠵᡝᠮᠪᡳ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠪᡠᡩᠠ, lexeme: buda, readings: {mollendorff: buda}}, {surface: ᠵᡝᠮᠪᡳ, lexemes: [{lexeme: jembi, surface: ᠵᡝ, base: true},
+            {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: jembi}}]
+      reverse: |-
+        ᠪᡳ ᠪᡠᡩᠠ ᠵᡝᠮᠪᡳ
+        ᠪᡠᡩᠠ ᠵᡝᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: bi buda jembi.
+      tokens: [{surface: bi, lexeme: bi}, {surface: buda, lexeme: buda}, {surface: jembi, lexemes: [{lexeme: jembi, surface: je, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: |-
+        bi buda jembi
+        buda jembi
+  translations:
+    en: |-
+      (I am|I'm) eating(| a meal).
+      I eat [a meal].
+      I will eat [a meal].
+      I'll eat [a meal].
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u04.2
+  node: mnc.u04.eat
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳ ᠴᠠᡳ ᠣᠮᡳᠮᠪᡳᠣ᠉
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠴᠠᡳ, lexeme: cai, readings: {mollendorff: cai}}, {surface: ᠣᠮᡳᠮᠪᡳᠣ, lexemes: [{lexeme: omimbi, surface: ᠣᠮᡳ, base: true},
+            {lexeme: impf, surface: ᠮᠪᡳ}, {lexeme: o, surface: ᠣ}], readings: {mollendorff: omimbio}}]
+      reverse: |-
+        ᠰᡳ ᠴᠠᡳ ᠣᠮᡳᠮᠪᡳᠣ
+        ᠴᠠᡳ ᠣᠮᡳᠮᠪᡳᠣ
+    mnc-Latn/mollendorff:
+      text: si cai omimbio?
+      tokens: [{surface: si, lexeme: si}, {surface: cai, lexeme: cai}, {surface: omimbio, lexemes: [{lexeme: omimbi, surface: omi, base: true}, {lexeme: impf, surface: mbi}, {lexeme: o, surface: o}]}]
+      reverse: |-
+        si cai omimbio
+        cai omimbio
+  translations:
+    en: (Do you drink|Are you drinking|Will you drink) tea?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u04.3
+  node: mnc.u04.eat
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᠮᠠ ᠨᡠᡵᡝ ᠣᠮᡳᠮᠪᡳ᠉
+      tokens: [{surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᠨᡠᡵᡝ, lexeme: nure, readings: {mollendorff: nure}}, {surface: ᠣᠮᡳᠮᠪᡳ, lexemes: [{lexeme: omimbi, surface: ᠣᠮᡳ, base: true},
+            {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: omimbi}}]
+      reverse: ᠠᠮᠠ ᠨᡠᡵᡝ ᠣᠮᡳᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: ama nure omimbi.
+      tokens: [{surface: ama, lexeme: ama}, {surface: nure, lexeme: nure}, {surface: omimbi, lexemes: [{lexeme: omimbi, surface: omi, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: ama nure omimbi
+  translations:
+    en: (Father|Dad|My father) (drinks|is drinking|will drink) (wine|liquor).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u04.4
+  node: mnc.u04.eat
+  forms:
+    mnc-Mong/standard:
+      text: ᡩᡝᠣ ᡝᡶᡝᠨ ᠵᡝᠮᠪᡳ᠉
+      tokens: [{surface: ᡩᡝᠣ, lexeme: deo, readings: {mollendorff: deo}}, {surface: ᡝᡶᡝᠨ, lexeme: efen, readings: {mollendorff: efen}}, {surface: ᠵᡝᠮᠪᡳ, lexemes: [{lexeme: jembi, surface: ᠵᡝ, base: true},
+            {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: jembi}}]
+      reverse: ᡩᡝᠣ ᡝᡶᡝᠨ ᠵᡝᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: deo efen jembi.
+      tokens: [{surface: deo, lexeme: deo}, {surface: efen, lexeme: efen}, {surface: jembi, lexemes: [{lexeme: jembi, surface: je, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: deo efen jembi
+  translations:
+    en: (Younger|Little|My younger|My little) brother (is eating|eats|will eat) (bread|cake|cakes).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u04.5
+  node: mnc.u04.eat
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡝ ᠶᠠᠯᡳ ᠵᡝᠮᠪᡳ᠉
+      tokens: [{surface: ᠪᡝ, lexeme: be, readings: {mollendorff: be}}, {surface: ᠶᠠᠯᡳ, lexeme: yali, readings: {mollendorff: yali}}, {surface: ᠵᡝᠮᠪᡳ, lexemes: [{lexeme: jembi, surface: ᠵᡝ, base: true},
+            {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: jembi}}]
+      reverse: |-
+        ᠪᡝ ᠶᠠᠯᡳ ᠵᡝᠮᠪᡳ
+        ᠮᡠᠰᡝ ᠶᠠᠯᡳ ᠵᡝᠮᠪᡳ
+        ᠶᠠᠯᡳ ᠵᡝᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: be yali jembi.
+      tokens: [{surface: be, lexeme: be}, {surface: yali, lexeme: yali}, {surface: jembi, lexemes: [{lexeme: jembi, surface: je, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: |-
+        be yali jembi
+        muse yali jembi
+        yali jembi
+  translations:
+    en: |-
+      We (eat|are eating|will eat) meat.
+      (We're|We'll) eat meat.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u04.6
+  node: mnc.u04.eat
+  forms:
+    mnc-Mong/standard:
+      text: ᠵᡠᡳ ᠮᡠᡴᡝ ᠣᠮᡳᠮᠪᡳ᠉
+      tokens: [{surface: ᠵᡠᡳ, lexeme: jui, readings: {mollendorff: jui}}, {surface: ᠮᡠᡴᡝ, lexeme: muke, readings: {mollendorff: muke}}, {surface: ᠣᠮᡳᠮᠪᡳ, lexemes: [{lexeme: omimbi, surface: ᠣᠮᡳ, base: true},
+            {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: omimbi}}]
+      reverse: ᠵᡠᡳ ᠮᡠᡴᡝ ᠣᠮᡳᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: jui muke omimbi.
+      tokens: [{surface: jui, lexeme: jui}, {surface: muke, lexeme: muke}, {surface: omimbi, lexemes: [{lexeme: omimbi, surface: omi, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: jui muke omimbi
+  translations:
+    en: The (child|boy) (is drinking|drinks|will drink) water.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u04.7
+  node: mnc.u04.object
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᡝᡵᡝ ᠪᡳᡨᡥᡝ ᠪᡝ ᡥᡡᠯᠠᠮᠪᡳ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡝᡵᡝ, lexeme: ere, readings: {mollendorff: ere}}, {surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}}, {surface: ᠪᡝ,
+          lexeme: be.acc, readings: {mollendorff: be}}, {surface: ᡥᡡᠯᠠᠮᠪᡳ, lexemes: [{lexeme: hūlambi, surface: ᡥᡡᠯᠠ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: hūlambi}}]
+      reverse: |-
+        ᠪᡳ ᡝᡵᡝ ᠪᡳᡨᡥᡝ ᠪᡝ ᡥᡡᠯᠠᠮᠪᡳ
+        ᡝᡵᡝ ᠪᡳᡨᡥᡝ ᠪᡝ ᡥᡡᠯᠠᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: bi ere bithe be hūlambi.
+      tokens: [{surface: bi, lexeme: bi}, {surface: ere, lexeme: ere}, {surface: bithe, lexeme: bithe}, {surface: be, lexeme: be.acc}, {surface: hūlambi, lexemes: [{lexeme: hūlambi, surface: hūla, base: true},
+            {lexeme: impf, surface: mbi}]}]
+      reverse: |-
+        bi ere bithe be hūlambi
+        ere bithe be hūlambi
+  translations:
+    en: |-
+      (I am|I'm) reading this book.
+      I (read|will read) this book.
+      I'll read this book.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u04.8
+  node: mnc.u04.object
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳ ᡨᡝᡵᡝ ᠪᡳᡨᡥᡝ ᠪᡝ ᡥᡡᠯᠠᠮᠪᡳᠣ᠉
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᡨᡝᡵᡝ, lexeme: tere, readings: {mollendorff: tere}}, {surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}}, {surface: ᠪᡝ,
+          lexeme: be.acc, readings: {mollendorff: be}}, {surface: ᡥᡡᠯᠠᠮᠪᡳᠣ, lexemes: [{lexeme: hūlambi, surface: ᡥᡡᠯᠠ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}, {lexeme: o, surface: ᠣ}], readings: {mollendorff: hūlambio}}]
+      reverse: |-
+        ᠰᡳ ᡨᡝᡵᡝ ᠪᡳᡨᡥᡝ ᠪᡝ ᡥᡡᠯᠠᠮᠪᡳᠣ
+        ᡨᡝᡵᡝ ᠪᡳᡨᡥᡝ ᠪᡝ ᡥᡡᠯᠠᠮᠪᡳᠣ
+    mnc-Latn/mollendorff:
+      text: si tere bithe be hūlambio?
+      tokens: [{surface: si, lexeme: si}, {surface: tere, lexeme: tere}, {surface: bithe, lexeme: bithe}, {surface: be, lexeme: be.acc}, {surface: hūlambio, lexemes: [{lexeme: hūlambi, surface: hūla, base: true},
+            {lexeme: impf, surface: mbi}, {lexeme: o, surface: o}]}]
+      reverse: |-
+        si tere bithe be hūlambio
+        tere bithe be hūlambio
+  translations:
+    en: (Are you reading|Do you read|Will you read) that book?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u04.9
+  node: mnc.u04.object
+  forms:
+    mnc-Mong/standard:
+      text: ᡳ ᠮᡳᠮᠪᡝ ᡨᡠᠸᠠᠮᠪᡳ᠉
+      tokens: [{surface: ᡳ, lexeme: i, readings: {mollendorff: i}}, {surface: ᠮᡳᠮᠪᡝ, lexeme: bi, feats: {Case: Acc}, readings: {mollendorff: mimbe}}, {surface: ᡨᡠᠸᠠᠮᠪᡳ, lexemes: [{lexeme: tuwambi, surface: ᡨᡠᠸᠠ,
+              base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: tuwambi}}]
+      reverse: |-
+        ᡳ ᠮᡳᠮᠪᡝ ᡨᡠᠸᠠᠮᠪᡳ
+        ᠮᡳᠮᠪᡝ ᡨᡠᠸᠠᠮᠪᡳ
+        ᡨᡝᡵᡝ ᠮᡳᠮᠪᡝ ᡨᡠᠸᠠᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: i mimbe tuwambi.
+      tokens: [{surface: i, lexeme: i}, {surface: mimbe, lexeme: bi, feats: {Case: Acc}}, {surface: tuwambi, lexemes: [{lexeme: tuwambi, surface: tuwa, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: |-
+        i mimbe tuwambi
+        mimbe tuwambi
+        tere mimbe tuwambi
+  translations:
+    en: |-
+      (She is|She's|He is|He's) looking at me.
+      (She|He) (looks|will look) at me.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u04.10
+  node: mnc.u04.object
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᠰᡳᠮᠪᡝ ᠰᠠᠪᡠᠮᠪᡳ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠰᡳᠮᠪᡝ, lexeme: si, feats: {Case: Acc}, readings: {mollendorff: simbe}}, {surface: ᠰᠠᠪᡠᠮᠪᡳ, lexemes: [{lexeme: sabumbi, surface: ᠰᠠᠪᡠ,
+              base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: sabumbi}}]
+      reverse: |-
+        ᠪᡳ ᠰᡳᠮᠪᡝ ᠰᠠᠪᡠᠮᠪᡳ
+        ᠰᡳᠮᠪᡝ ᠰᠠᠪᡠᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: bi simbe sabumbi.
+      tokens: [{surface: bi, lexeme: bi}, {surface: simbe, lexeme: si, feats: {Case: Acc}}, {surface: sabumbi, lexemes: [{lexeme: sabumbi, surface: sabu, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: |-
+        bi simbe sabumbi
+        simbe sabumbi
+  translations:
+    en: I (see|can see) you.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u04.11
+  node: mnc.u04.object
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᠮᠠ ᡳᠮᠪᡝ ᠰᠠᠪᡠᠮᠪᡳᠣ᠉
+      tokens: [{surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᡳᠮᠪᡝ, lexeme: i, feats: {Case: Acc}, readings: {mollendorff: imbe}}, {surface: ᠰᠠᠪᡠᠮᠪᡳᠣ, lexemes: [{lexeme: sabumbi, surface: ᠰᠠᠪᡠ,
+              base: true}, {lexeme: impf, surface: ᠮᠪᡳ}, {lexeme: o, surface: ᠣ}], readings: {mollendorff: sabumbio}}]
+      reverse: ᠠᠮᠠ ᡳᠮᠪᡝ ᠰᠠᠪᡠᠮᠪᡳᠣ
+    mnc-Latn/mollendorff:
+      text: ama imbe sabumbio?
+      tokens: [{surface: ama, lexeme: ama}, {surface: imbe, lexeme: i, feats: {Case: Acc}}, {surface: sabumbio, lexemes: [{lexeme: sabumbi, surface: sabu, base: true}, {lexeme: impf, surface: mbi}, {lexeme: o,
+              surface: o}]}]
+      reverse: ama imbe sabumbio
+  translations:
+    en: (Does|Can|Will) (Father|Dad) see (him|her)?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u04.12
+  node: mnc.u04.object
+  forms:
+    mnc-Mong/standard:
+      text: ᡝᠮᡝ ᠪᡝ ᡨᡠᠸᠠ᠉
+      tokens: [{surface: ᡝᠮᡝ, lexeme: eme, readings: {mollendorff: eme}}, {surface: ᠪᡝ, lexeme: be.acc, readings: {mollendorff: be}}, {surface: ᡨᡠᠸᠠ, lexemes: [{lexeme: tuwambi, base: true}, {lexeme: imp}],
+          readings: {mollendorff: tuwa}}]
+      reverse: ᡝᠮᡝ ᠪᡝ ᡨᡠᠸᠠ
+    mnc-Latn/mollendorff:
+      text: eme be tuwa!
+      tokens: [{surface: eme, lexeme: eme}, {surface: be, lexeme: be.acc}, {surface: tuwa, lexemes: [{lexeme: tuwambi, base: true}, {lexeme: imp}]}]
+      reverse: eme be tuwa
+  translations:
+    en: |-
+      Look at (Mother|Mom|Mum|your mother)!
+      Watch (Mother|Mom|Mum)!
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u04.13
+  node: mnc.u04.give
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᠰᡳᠨᡩᡝ ᠪᡳᡨᡥᡝ ᠪᡠᠮᠪᡳ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠰᡳᠨᡩᡝ, lexeme: si, feats: {Case: Dat}, readings: {mollendorff: sinde}}, {surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}},
+        {surface: ᠪᡠᠮᠪᡳ, lexemes: [{lexeme: bumbi, surface: ᠪᡠ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: bumbi}}]
+      reverse: |-
+        ᠪᡳ ᠰᡳᠨᡩᡝ ᠪᡳᡨᡥᡝ ᠪᡠᠮᠪᡳ
+        ᠰᡳᠨᡩᡝ ᠪᡳᡨᡥᡝ ᠪᡠᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: bi sinde bithe bumbi.
+      tokens: [{surface: bi, lexeme: bi}, {surface: sinde, lexeme: si, feats: {Case: Dat}}, {surface: bithe, lexeme: bithe}, {surface: bumbi, lexemes: [{lexeme: bumbi, surface: bu, base: true}, {lexeme: impf,
+              surface: mbi}]}]
+      reverse: |-
+        bi sinde bithe bumbi
+        sinde bithe bumbi
+  translations:
+    en: |-
+      I (am giving|give|will give|'ll give) you a book.
+      I (give|will give|am giving|'ll give) a book to you.
+      I'm giving (you a book|a book to you).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u04.14
+  node: mnc.u04.give
+  forms:
+    mnc-Mong/standard:
+      text: ᡝᠮᡝ ᠮᡳᠨᡩᡝ ᡝᡶᡝᠨ ᠪᡠᠮᠪᡳ᠉
+      tokens: [{surface: ᡝᠮᡝ, lexeme: eme, readings: {mollendorff: eme}}, {surface: ᠮᡳᠨᡩᡝ, lexeme: bi, feats: {Case: Dat}, readings: {mollendorff: minde}}, {surface: ᡝᡶᡝᠨ, lexeme: efen, readings: {mollendorff: efen}},
+        {surface: ᠪᡠᠮᠪᡳ, lexemes: [{lexeme: bumbi, surface: ᠪᡠ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: bumbi}}]
+      reverse: ᡝᠮᡝ ᠮᡳᠨᡩᡝ ᡝᡶᡝᠨ ᠪᡠᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: eme minde efen bumbi.
+      tokens: [{surface: eme, lexeme: eme}, {surface: minde, lexeme: bi, feats: {Case: Dat}}, {surface: efen, lexeme: efen}, {surface: bumbi, lexemes: [{lexeme: bumbi, surface: bu, base: true}, {lexeme: impf,
+              surface: mbi}]}]
+      reverse: eme minde efen bumbi
+  translations:
+    en: |-
+      (Mother|Mom|Mum|My mother) (gives|is giving|will give) me (bread|a cake|cakes).
+      (Mother|Mom|Mum|My mother) (gives|is giving|will give) (bread|a cake|cakes) to me.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u04.15
+  node: mnc.u04.give
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᡥᡡᠨ ᡩᡝᠣ ᡩᡝ ᠵᡳᡥᠠ ᠪᡠᠮᠪᡳ᠉
+      tokens: [{surface: ᠠᡥᡡᠨ, lexeme: ahūn, readings: {mollendorff: ahūn}}, {surface: ᡩᡝᠣ, lexeme: deo, readings: {mollendorff: deo}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠵᡳᡥᠠ,
+          lexeme: jiha, readings: {mollendorff: jiha}}, {surface: ᠪᡠᠮᠪᡳ, lexemes: [{lexeme: bumbi, surface: ᠪᡠ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: bumbi}}]
+      reverse: ᠠᡥᡡᠨ ᡩᡝᠣ ᡩᡝ ᠵᡳᡥᠠ ᠪᡠᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: ahūn deo de jiha bumbi.
+      tokens: [{surface: ahūn, lexeme: ahūn}, {surface: deo, lexeme: deo}, {surface: de, lexeme: de}, {surface: jiha, lexeme: jiha}, {surface: bumbi, lexemes: [{lexeme: bumbi, surface: bu, base: true},
+            {lexeme: impf, surface: mbi}]}]
+      reverse: ahūn deo de jiha bumbi
+  translations:
+    en: |-
+      (Elder|Older|Big) brother (gives|is giving|will give) (money|coins) to (younger|little) brother.
+      (Elder|Older|Big) brother (gives|is giving|will give) (younger|little) brother (money|coins).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u04.16
+  node: mnc.u04.give
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳ ᡳᠨᡩᡝ ᠠᡳ ᠪᡠᠮᠪᡳ᠉
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᡳᠨᡩᡝ, lexeme: i, feats: {Case: Dat}, readings: {mollendorff: inde}}, {surface: ᠠᡳ, lexeme: ai, readings: {mollendorff: ai}},
+        {surface: ᠪᡠᠮᠪᡳ, lexemes: [{lexeme: bumbi, surface: ᠪᡠ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: bumbi}}]
+      reverse: |-
+        ᠰᡳ ᡳᠨᡩᡝ ᠠᡳ ᠪᡠᠮᠪᡳ
+        ᡳᠨᡩᡝ ᠠᡳ ᠪᡠᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: si inde ai bumbi?
+      tokens: [{surface: si, lexeme: si}, {surface: inde, lexeme: i, feats: {Case: Dat}}, {surface: ai, lexeme: ai}, {surface: bumbi, lexemes: [{lexeme: bumbi, surface: bu, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: |-
+        si inde ai bumbi
+        inde ai bumbi
+  translations:
+    en: |-
+      What (are you giving|do you give|will you give) (him|her)?
+      What (are you giving|do you give|will you give) to (him|her)?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u04.17
+  node: mnc.u04.have
+  forms:
+    mnc-Mong/standard:
+      text: ᠮᡳᠨᡩᡝ ᠵᡳᡥᠠ ᠪᡳ᠉
+      tokens: [{surface: ᠮᡳᠨᡩᡝ, lexeme: bi, feats: {Case: Dat}, readings: {mollendorff: minde}}, {surface: ᠵᡳᡥᠠ, lexeme: jiha, readings: {mollendorff: jiha}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true},
+            {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᠮᡳᠨᡩᡝ ᠵᡳᡥᠠ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: minde jiha bi.
+      tokens: [{surface: minde, lexeme: bi, feats: {Case: Dat}}, {surface: jiha, lexeme: jiha}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: minde jiha bi
+  translations:
+    en: |-
+      I have (|some )money.
+      I've got [some] money.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u04.18
+  node: mnc.u04.have
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳᠨᡩᡝ ᠮᠣᡵᡳᠨ ᠪᡳᠣ᠉
+      tokens: [{surface: ᠰᡳᠨᡩᡝ, lexeme: si, feats: {Case: Dat}, readings: {mollendorff: sinde}}, {surface: ᠮᠣᡵᡳᠨ, lexeme: morin, readings: {mollendorff: morin}}, {surface: ᠪᡳᠣ, lexemes: [{lexeme: bimbi,
+              surface: ᠪᡳ, base: true}, {lexeme: o, surface: ᠣ}], readings: {mollendorff: bio}}]
+      reverse: ᠰᡳᠨᡩᡝ ᠮᠣᡵᡳᠨ ᠪᡳᠣ
+    mnc-Latn/mollendorff:
+      text: sinde morin bio?
+      tokens: [{surface: sinde, lexeme: si, feats: {Case: Dat}}, {surface: morin, lexeme: morin}, {surface: bio, lexemes: [{lexeme: bimbi, surface: bi, base: true}, {lexeme: o, surface: o}]}]
+      reverse: sinde morin bio
+  translations:
+    en: (Do you have|Have you got) (a horse|horses)?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u04.19
+  node: mnc.u04.have
+  forms:
+    mnc-Mong/standard:
+      text: ᠮᡳᠨᡩᡝ ᠮᠣᡵᡳᠨ ᠠᡴᡡ᠉
+      tokens: [{surface: ᠮᡳᠨᡩᡝ, lexeme: bi, feats: {Case: Dat}, readings: {mollendorff: minde}}, {surface: ᠮᠣᡵᡳᠨ, lexeme: morin, readings: {mollendorff: morin}}, {surface: ᠠᡴᡡ, lexeme: akū, readings: {
+            mollendorff: akū}}]
+      reverse: ᠮᡳᠨᡩᡝ ᠮᠣᡵᡳᠨ ᠠᡴᡡ
+    mnc-Latn/mollendorff:
+      text: minde morin akū.
+      tokens: [{surface: minde, lexeme: bi, feats: {Case: Dat}}, {surface: morin, lexeme: morin}, {surface: akū, lexeme: akū}]
+      reverse: minde morin akū
+  translations:
+    en: |-
+      I (have no|don't have a|do not have a) horse.
+      (I haven't|I have not) got a horse.
+      I have no horses.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u04.20
+  node: mnc.u04.have
+  forms:
+    mnc-Mong/standard:
+      text: ᠮᠠᡶᠠ ᡩᡝ ᡳᠨᡩᠠᡥᡡᠨ ᠪᡳ᠉
+      tokens: [{surface: ᠮᠠᡶᠠ, lexeme: mafa, readings: {mollendorff: mafa}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᡳᠨᡩᠠᡥᡡᠨ, lexeme: indahūn, readings: {mollendorff: indahūn}},
+        {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᠮᠠᡶᠠ ᡩᡝ ᡳᠨᡩᠠᡥᡡᠨ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: mafa de indahūn bi.
+      tokens: [{surface: mafa, lexeme: mafa}, {surface: de, lexeme: de}, {surface: indahūn, lexeme: indahūn}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: mafa de indahūn bi
+  translations:
+    en: |-
+      (Grandfather|Grandpa|My grandfather) has (a dog|dogs).
+      (Grandfather|Grandpa|My grandfather) has got (a dog|dogs).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u04.21
+  node: mnc.u04.buy
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᡝᡶᡝᠨ ᡠᡩᠠᠮᠪᡳ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡝᡶᡝᠨ, lexeme: efen, readings: {mollendorff: efen}}, {surface: ᡠᡩᠠᠮᠪᡳ, lexemes: [{lexeme: udambi, surface: ᡠᡩᠠ, base: true},
+            {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: udambi}}]
+      reverse: |-
+        ᠪᡳ ᡝᡶᡝᠨ ᡠᡩᠠᠮᠪᡳ
+        ᡝᡶᡝᠨ ᡠᡩᠠᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: bi efen udambi.
+      tokens: [{surface: bi, lexeme: bi}, {surface: efen, lexeme: efen}, {surface: udambi, lexemes: [{lexeme: udambi, surface: uda, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: |-
+        bi efen udambi
+        efen udambi
+  translations:
+    en: |-
+      (I am|I'm) buying (bread|cakes).
+      I (buy|will buy) (bread|cakes).
+      I'll buy (bread|cakes).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u04.22
+  node: mnc.u04.buy
+  forms:
+    mnc-Mong/standard:
+      text: ᡳ ᠮᠣᡵᡳᠨ ᡠᠨᠴᠠᠮᠪᡳ᠉
+      tokens: [{surface: ᡳ, lexeme: i, readings: {mollendorff: i}}, {surface: ᠮᠣᡵᡳᠨ, lexeme: morin, readings: {mollendorff: morin}}, {surface: ᡠᠨᠴᠠᠮᠪᡳ, lexemes: [{lexeme: uncambi, surface: ᡠᠨᠴᠠ, base: true},
+            {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: uncambi}}]
+      reverse: |-
+        ᡳ ᠮᠣᡵᡳᠨ ᡠᠨᠴᠠᠮᠪᡳ
+        ᠮᠣᡵᡳᠨ ᡠᠨᠴᠠᠮᠪᡳ
+        ᡨᡝᡵᡝ ᠮᠣᡵᡳᠨ ᡠᠨᠴᠠᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: i morin uncambi.
+      tokens: [{surface: i, lexeme: i}, {surface: morin, lexeme: morin}, {surface: uncambi, lexemes: [{lexeme: uncambi, surface: unca, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: |-
+        i morin uncambi
+        morin uncambi
+        tere morin uncambi
+  translations:
+    en: |-
+      (He is|He's|She is|She's) selling (a horse|horses).
+      (He|She) (sells|will sell) (a horse|horses).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u04.23
+  node: mnc.u04.buy
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳ ᠠᡳ ᡠᡩᠠᠮᠪᡳ᠉
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠠᡳ, lexeme: ai, readings: {mollendorff: ai}}, {surface: ᡠᡩᠠᠮᠪᡳ, lexemes: [{lexeme: udambi, surface: ᡠᡩᠠ, base: true}, {lexeme: impf,
+              surface: ᠮᠪᡳ}], readings: {mollendorff: udambi}}]
+      reverse: |-
+        ᠰᡳ ᠠᡳ ᡠᡩᠠᠮᠪᡳ
+        ᠠᡳ ᡠᡩᠠᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: si ai udambi?
+      tokens: [{surface: si, lexeme: si}, {surface: ai, lexeme: ai}, {surface: udambi, lexemes: [{lexeme: udambi, surface: uda, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: |-
+        si ai udambi
+        ai udambi
+  translations:
+    en: What (are you buying|do you buy|will you buy)?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u04.24
+  node: mnc.u04.buy
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᡨᡝᡵᡝ ᡝᡨᡠᡴᡠ ᠪᡝ ᡤᠠᡳᠮᠪᡳ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡨᡝᡵᡝ, lexeme: tere, readings: {mollendorff: tere}}, {surface: ᡝᡨᡠᡴᡠ, lexeme: etuku, readings: {mollendorff: etuku}}, {surface: ᠪᡝ,
+          lexeme: be.acc, readings: {mollendorff: be}}, {surface: ᡤᠠᡳᠮᠪᡳ, lexemes: [{lexeme: gaimbi, surface: ᡤᠠᡳ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: gaimbi}}]
+      reverse: |-
+        ᠪᡳ ᡨᡝᡵᡝ ᡝᡨᡠᡴᡠ ᠪᡝ ᡤᠠᡳᠮᠪᡳ
+        ᡨᡝᡵᡝ ᡝᡨᡠᡴᡠ ᠪᡝ ᡤᠠᡳᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: bi tere etuku be gaimbi.
+      tokens: [{surface: bi, lexeme: bi}, {surface: tere, lexeme: tere}, {surface: etuku, lexeme: etuku}, {surface: be, lexeme: be.acc}, {surface: gaimbi, lexemes: [{lexeme: gaimbi, surface: gai, base: true},
+            {lexeme: impf, surface: mbi}]}]
+      reverse: |-
+        bi tere etuku be gaimbi
+        tere etuku be gaimbi
+  translations:
+    en: |-
+      I (will take|take|am taking|'ll take) (those clothes|that (garment|robe)).
+      I'm taking (those clothes|that (garment|robe)).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u04.25
+  node: mnc.u04.buy
+  forms:
+    mnc-Mong/standard:
+      text: ᡝᡵᡝ ᠵᡳᡥᠠ ᠪᡝ ᡤᠠᡳᠰᡠ᠉
+      tokens: [{surface: ᡝᡵᡝ, lexeme: ere, readings: {mollendorff: ere}}, {surface: ᠵᡳᡥᠠ, lexeme: jiha, readings: {mollendorff: jiha}}, {surface: ᠪᡝ, lexeme: be.acc, readings: {mollendorff: be}}, {surface: ᡤᠠᡳᠰᡠ,
+          lexemes: [{lexeme: gaimbi, base: true}, {lexeme: imp}], readings: {mollendorff: gaisu}}]
+      reverse: ᡝᡵᡝ ᠵᡳᡥᠠ ᠪᡝ ᡤᠠᡳᠰᡠ
+    mnc-Latn/mollendorff:
+      text: ere jiha be gaisu!
+      tokens: [{surface: ere, lexeme: ere}, {surface: jiha, lexeme: jiha}, {surface: be, lexeme: be.acc}, {surface: gaisu, lexemes: [{lexeme: gaimbi, base: true}, {lexeme: imp}]}]
+      reverse: ere jiha be gaisu
+  translations:
+    en: Take this money!
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u04.26
+  node: mnc.u04.buy
+  forms:
+    mnc-Mong/standard:
+      text: ᡝᡵᡝ ᡝᡨᡠᡴᡠ ᠰᠠᡳᠨ᠉ ᡨᡝᡵᡝ ᡝᡨᡠᡴᡠ ᡝᡥᡝ᠉
+      tokens: [{surface: ᡝᡵᡝ, lexeme: ere, readings: {mollendorff: ere}}, {surface: ᡝᡨᡠᡴᡠ, lexeme: etuku, readings: {mollendorff: etuku}}, {surface: ᠰᠠᡳᠨ, lexeme: sain, readings: {mollendorff: sain}}, {
+          surface: ᡨᡝᡵᡝ, lexeme: tere, readings: {mollendorff: tere}}, {surface: ᡝᡨᡠᡴᡠ, lexeme: etuku, readings: {mollendorff: etuku}}, {surface: ᡝᡥᡝ, lexeme: ehe, readings: {mollendorff: ehe}}]
+      reverse: ᡝᡵᡝ ᡝᡨᡠᡴᡠ ᠰᠠᡳᠨ ᡨᡝᡵᡝ ᡝᡨᡠᡴᡠ ᡝᡥᡝ
+    mnc-Latn/mollendorff:
+      text: ere etuku sain. tere etuku ehe.
+      tokens: [{surface: ere, lexeme: ere}, {surface: etuku, lexeme: etuku}, {surface: sain, lexeme: sain}, {surface: tere, lexeme: tere}, {surface: etuku, lexeme: etuku}, {surface: ehe, lexeme: ehe}]
+      reverse: ere etuku sain tere etuku ehe
+  translations:
+    en: (These clothes are|This (garment|robe) is) good. (Those clothes are|That (garment|robe) is) bad.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+stories:
+- id: mnc.story.u04
+  node: mnc.u04.story
+  title:
+    en: At the market
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+  characters:
+  - id: bayan
+    name:
+      mnc-Mong/standard: ᠪᠠᠶᠠᠨ
+      mnc-Latn/mollendorff: Bayan
+  - id: huturi
+    name:
+      mnc-Mong/standard: ᡥᡡᡨᡠᡵᡳ
+      mnc-Latn/mollendorff: Hūturi
+  steps:
+  - line:
+      speaker: huturi
+      forms:
+        mnc-Mong/standard:
+          text: ᠰᡳ ᠠᡳ ᡠᡩᠠᠮᠪᡳ᠉
+          tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠠᡳ, lexeme: ai, readings: {mollendorff: ai}}, {surface: ᡠᡩᠠᠮᠪᡳ, lexemes: [{lexeme: udambi, surface: ᡠᡩᠠ, base: true},
+                {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: udambi}}]
+        mnc-Latn/mollendorff:
+          text: si ai udambi?
+          tokens: [{surface: si, lexeme: si}, {surface: ai, lexeme: ai}, {surface: udambi, lexemes: [{lexeme: udambi, surface: uda, base: true}, {lexeme: impf, surface: mbi}]}]
+      translations:
+        en: What are you buying?
+  - line:
+      speaker: bayan
+      forms:
+        mnc-Mong/standard:
+          text: ᠪᡳ ᡝᡶᡝᠨ ᡠᡩᠠᠮᠪᡳ᠉
+          tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡝᡶᡝᠨ, lexeme: efen, readings: {mollendorff: efen}}, {surface: ᡠᡩᠠᠮᠪᡳ, lexemes: [{lexeme: udambi, surface: ᡠᡩᠠ, base: true},
+                {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: udambi}}]
+        mnc-Latn/mollendorff:
+          text: bi efen udambi.
+          tokens: [{surface: bi, lexeme: bi}, {surface: efen, lexeme: efen}, {surface: udambi, lexemes: [{lexeme: udambi, surface: uda, base: true}, {lexeme: impf, surface: mbi}]}]
+      translations:
+        en: I'm buying bread.
+  - line:
+      speaker: huturi
+      forms:
+        mnc-Mong/standard:
+          text: ᡝᡵᡝ ᡝᡶᡝᠨ ᠰᠠᡳᠨ᠉ ᡝᡵᡝᠪᡝ ᡤᠠᡳᠰᡠ᠉
+          tokens: [{surface: ᡝᡵᡝ, lexeme: ere, readings: {mollendorff: ere}}, {surface: ᡝᡶᡝᠨ, lexeme: efen, readings: {mollendorff: efen}}, {surface: ᠰᠠᡳᠨ, lexeme: sain, readings: {mollendorff: sain}},
+            {surface: ᡝᡵᡝᠪᡝ, lexeme: ere, feats: {Case: Acc}, readings: {mollendorff: erebe}}, {surface: ᡤᠠᡳᠰᡠ, lexemes: [{lexeme: gaimbi, base: true}, {lexeme: imp}], readings: {mollendorff: gaisu}}]
+        mnc-Latn/mollendorff:
+          text: ere efen sain. erebe gaisu!
+          tokens: [{surface: ere, lexeme: ere}, {surface: efen, lexeme: efen}, {surface: sain, lexeme: sain}, {surface: erebe, lexeme: ere, feats: {Case: Acc}}, {surface: gaisu, lexemes: [{lexeme: gaimbi,
+                  base: true}, {lexeme: imp}]}]
+      translations:
+        en: This bread is good. Take this!
+  - line:
+      speaker: bayan
+      forms:
+        mnc-Mong/standard:
+          text: ᠮᡳᠨᡩᡝ ᠵᡳᡥᠠ ᠠᡴᡡ᠉
+          tokens: [{surface: ᠮᡳᠨᡩᡝ, lexeme: bi, feats: {Case: Dat}, readings: {mollendorff: minde}}, {surface: ᠵᡳᡥᠠ, lexeme: jiha, readings: {mollendorff: jiha}}, {surface: ᠠᡴᡡ, lexeme: akū, readings: {
+                mollendorff: akū}}]
+        mnc-Latn/mollendorff:
+          text: minde jiha akū.
+          tokens: [{surface: minde, lexeme: bi, feats: {Case: Dat}}, {surface: jiha, lexeme: jiha}, {surface: akū, lexeme: akū}]
+      translations:
+        en: I have no money.
+  - choose:
+      prompt:
+        en: What does Bayan want to buy?
+      options:
+      - en: Bread
+      - en: A horse
+      - en: Clothes
+      answer: 0
+  - line:
+      speaker: huturi
+      forms:
+        mnc-Mong/standard:
+          text: ᠰᡳᠨᡩᡝ ᠵᡳᡥᠠ ᠠᡴᡡ ᠨᡳᠣ᠉
+          tokens: [{surface: ᠰᡳᠨᡩᡝ, lexeme: si, feats: {Case: Dat}, readings: {mollendorff: sinde}}, {surface: ᠵᡳᡥᠠ, lexeme: jiha, readings: {mollendorff: jiha}}, {surface: ᠠᡴᡡ, lexeme: akū, readings: {
+                mollendorff: akū}}, {surface: ᠨᡳᠣ, lexeme: nio, readings: {mollendorff: nio}}]
+        mnc-Latn/mollendorff:
+          text: sinde jiha akū nio?
+          tokens: [{surface: sinde, lexeme: si, feats: {Case: Dat}}, {surface: jiha, lexeme: jiha}, {surface: akū, lexeme: akū}, {surface: nio, lexeme: nio}]
+      translations:
+        en: You have no money?
+  - line:
+      speaker: bayan
+      forms:
+        mnc-Mong/standard:
+          text: ᠠᡴᡡ᠉ ᠮᡳᠨᡳ ᠠᠮᠠ ᡩᡝ ᠵᡳᡥᠠ ᠪᡳ᠉
+          tokens: [{surface: ᠠᡴᡡ, lexeme: akū, readings: {mollendorff: akū}}, {surface: ᠮᡳᠨᡳ, lexeme: bi, feats: {Case: Gen}, readings: {mollendorff: mini}}, {surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}},
+            {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠵᡳᡥᠠ, lexeme: jiha, readings: {mollendorff: jiha}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {
+                mollendorff: bi}}]
+        mnc-Latn/mollendorff:
+          text: akū. mini ama de jiha bi.
+          tokens: [{surface: akū, lexeme: akū}, {surface: mini, lexeme: bi, feats: {Case: Gen}}, {surface: ama, lexeme: ama}, {surface: de, lexeme: de}, {surface: jiha, lexeme: jiha}, {surface: bi, lexemes: [
+                {lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      translations:
+        en: No. My father has money.
+  - line:
+      speaker: huturi
+      forms:
+        mnc-Mong/standard:
+          text: ᠰᡳᠨᡳ ᠠᠮᠠ ᠠᡳᠪᡳᡩᡝ ᠪᡳ᠉
+          tokens: [{surface: ᠰᡳᠨᡳ, lexeme: si, feats: {Case: Gen}, readings: {mollendorff: sini}}, {surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᠠᡳᠪᡳᡩᡝ, lexeme: aibi, feats: {Case: Dat},
+              readings: {mollendorff: aibide}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+        mnc-Latn/mollendorff:
+          text: sini ama aibide bi?
+          tokens: [{surface: sini, lexeme: si, feats: {Case: Gen}}, {surface: ama, lexeme: ama}, {surface: aibide, lexeme: aibi, feats: {Case: Dat}}, {surface: bi, lexemes: [{lexeme: bimbi, base: true},
+                {lexeme: impf}]}]
+      translations:
+        en: Where is your father?
+  - line:
+      speaker: bayan
+      forms:
+        mnc-Mong/standard:
+          text: ᠠᠮᠠ ᡨᡠᠪᠠᡩᡝ ᠪᡳ᠉
+          tokens: [{surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᡨᡠᠪᠠᡩᡝ, lexeme: tuba, feats: {Case: Dat}, readings: {mollendorff: tubade}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi,
+                  base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+        mnc-Latn/mollendorff:
+          text: ama tubade bi.
+          tokens: [{surface: ama, lexeme: ama}, {surface: tubade, lexeme: tuba, feats: {Case: Dat}}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      translations:
+        en: Father is over there.
+  - choose:
+      prompt:
+        en: Who has money?
+      options:
+      - en: Bayan's father
+      - en: Bayan
+      - en: Hūturi
+      answer: 0
