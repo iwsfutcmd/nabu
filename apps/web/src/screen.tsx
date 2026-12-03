@@ -75,9 +75,9 @@ export const titleOf = (t: Translator, route: Route, names: Names, course: Cours
     case "data":
       return inCourse(t.format("data.title"), route.course);
     case "rules":
-      return inCourse(t.format("rules.title"), route.course);
+      return inCourse(t.format(route.view === "paradigms" ? "rules.paradigms.title" : "rules.title"), route.course);
     case "lexicon-rules":
-      return page(t.format("rules.title"));
+      return page(t.format(route.view === "paradigms" ? "rules.paradigms.title" : "rules.title"));
     case "reports":
       return inCourse(t.format("reports.title"), route.course);
     case "offline":

@@ -136,6 +136,7 @@ declare const styles: {
   readonly voice: string;
   readonly warning: string;
   readonly wideDialog: string;
+  readonly widePage: string;
   readonly zone: string;
   readonly zoneTitle: string;
   readonly zones: string;

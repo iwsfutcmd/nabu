@@ -70,6 +70,10 @@ export interface RulesExplorer {
   readonly tags: Tags;
   /** The language merges lexemes (ADR 0158: it states `requires`): no lexeme has switches; a word's values are its lexemes'. */
   readonly merging: boolean;
+  /** The features a category's words vary in (language.yaml `dimensions`), per part of speech. */
+  readonly dimensions: Readonly<Record<string, readonly string[]>>;
+  /** Each feature's values, in language.yaml's order (`features`). */
+  readonly values: Readonly<Record<string, readonly string[]>>;
 }
 
 /** A lexeme written beside the base, with the values the token gives it where it gives any (es buscarlos: lo in the plural). */
@@ -269,7 +273,7 @@ export const rulesExplorer = (course: CourseView, source: LexiconSource): RulesE
     for (const annotation of profile?.annotations ?? []) if (annotation.spell !== undefined) add(annotation.id, annotation.spell);
   }
 
-  const explorer: RulesExplorer = { course, lexemes, orthographies, problems, compiled, spellers, tags: courseTags(course), merging };
+  const explorer: RulesExplorer = { course, lexemes, orthographies, problems, compiled, spellers, tags: courseTags(course), merging, dimensions, values };
   bySource.set(source, explorer);
   return explorer;
 };

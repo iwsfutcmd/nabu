@@ -956,6 +956,13 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   over `realiseToken` and `spell`): the one place a device realises or spells, debug only. Lessons and grading never
   do (Rules notes). "Read the files again" picks up an edit to the rules in the dev server. The request is in the
   address (`encodeExplore`); nothing is recorded.
+- Its paradigm tables (`#/<course>/<orth>/paradigms[/<request>]`, `#/lexicon/<lang>/paradigms`; @nabu/ui/data
+  `ParadigmTables`) set lexemes of one part of speech side by side over every word the rules make of them: in a
+  language that merges, every complete merge of language.yaml's `dimensions` for that category (core `paradigmMerges`,
+  a search with a budget; `paradigmTable`), else its cells; each row named by `labelOf`, each place realised strictly
+  and spelled only when shown (`realiseRow`), marked where the course writes the word (`waysOf`: agreeing or not).
+  Rows narrow by cell values (`rowFacets`, `rowFilter`); a place opens in the explorer; the request is in the address
+  (`encodeParadigms`). Laid out in core, never in UI code; nothing is recorded.
 
 ## Lexical model notes (see docs/migration-design.md, ADRs 0145–0151)
 - There are no KCs. The units are the lexeme (`lexeme:tener`: a stem, a clitic and an affix alike), the feature value

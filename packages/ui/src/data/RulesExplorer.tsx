@@ -74,7 +74,7 @@ export interface RulesExplorerProps {
   readonly onReload?: (() => void) | undefined;
 }
 
-type Translator = ReturnType<typeof useTranslator>;
+export type Translator = ReturnType<typeof useTranslator>;
 
 /** Lexemes listed at first, and added by each "Show more". */
 const PAGE = 40;
@@ -85,7 +85,7 @@ const STATUS_MESSAGES = {
   listed: "rules.status.listed",
 } as const;
 
-const ERROR_MESSAGES = {
+export const ERROR_MESSAGES = {
   "unknown-lexeme": "rules.error.unknown-lexeme",
   "no-rule": "rules.error.no-rule",
   tie: "rules.error.tie",
@@ -113,7 +113,7 @@ const OPTION_MESSAGES = {
   spellings: "rules.option.spellings",
 } as const;
 
-const Code = ({
+export const Code = ({
   value,
   ...marks
 }: {
@@ -126,7 +126,7 @@ const Code = ({
 );
 
 /** A lexeme as a line: its lemma, its gloss, its id and tags as code. */
-const LexemeLine = ({ lexeme }: { lexeme: ExplorerLexeme }): JSX.Element => (
+export const LexemeLine = ({ lexeme }: { lexeme: ExplorerLexeme }): JSX.Element => (
   <span className={styles.lexeme}>
     {lexeme.row.form !== undefined && (
       <T className={styles.lemma} text={lexeme.row.form} />
@@ -148,7 +148,7 @@ const LexemeLine = ({ lexeme }: { lexeme: ExplorerLexeme }): JSX.Element => (
  * lexeme a button that picks it. `browse`: the list shows before anything is typed or chosen (the
  * base); else only once something is (a lexeme to add, the next word).
  */
-const LexemePicker = ({
+export const LexemePicker = ({
   t,
   explorer,
   label,
