@@ -749,6 +749,21 @@
   font-size: calc(1.25rem * var(--nabu-input-scale, 1) * var(--nabu-target-scale, 1));
 }
 
+/* A script with no horizontal form (Manchu) is typed in a column too, as <T> sets it (alwaysVertical). */
+.input[data-vertical="vertical-lr"] {
+  writing-mode: vertical-lr;
+}
+
+.input[data-vertical="vertical-rl"] {
+  writing-mode: vertical-rl;
+}
+
+.input[data-vertical] {
+  inline-size: 16rem;
+  align-self: center;
+  text-orientation: mixed;
+}
+
 .charBar {
   display: flex;
   flex-wrap: wrap;

@@ -225,6 +225,7 @@ const Quoted = ({ quote, children }: { readonly quote: Quote; readonly children:
       className={styles.quote}
       data-quote={quote.orthography}
       data-script={scriptOf(quote.lang)}
+      data-vertical={alwaysVertical(profile, quote)}
       data-upright={italicAllowed(quote.lang) ? undefined : ""}
       style={{ "--nabu-text-font": font.family } as CSSProperties}
     >
@@ -235,6 +236,21 @@ const Quoted = ({ quote, children }: { readonly quote: Quote; readonly children:
 
 /** Whether a text is in its orthography's script (an orthography id starts with a tag that names one). */
 const inScriptOf = (text: { readonly lang: string; readonly orthography: string }): boolean => scriptOf(text.lang) === scriptOf(text.orthography.split("/")[0] ?? "");
+
+/**
+ * The writing mode of a text in a script that has no horizontal form (its profile's `layout.verticalPolicy:
+ * always`: Manchu, ADR 0168): the text is set in columns wherever it stands, in a tile, an option or a gloss as
+ * in a prompt, whatever the box around it. An inline box whose writing mode differs from its parent's is an
+ * inline-block (CSS Writing Modes 3, 3.1), so a run of it stands as a column inside horizontal text.
+ */
+export const alwaysVertical = (
+  profile: { readonly layout?: { readonly vertical: string; readonly verticalPolicy?: string } } | undefined,
+  text: { readonly lang: string; readonly orthography: string },
+): "vertical-lr" | "vertical-rl" | undefined => {
+  const layout = profile?.layout;
+  if (layout?.verticalPolicy !== "always" || !inScriptOf(text)) return undefined;
+  return layout.vertical === "vertical-lr" || layout.vertical === "vertical-rl" ? layout.vertical : undefined;
+};
 
 export const T = ({ text, as: Tag = "span", ruby = false, marks = "show", highlight, emphasis, current, focus, className, id, onTokenPress, pressed }: TProps): JSX.Element => {
   const profile = useOrthography(text.orthography);
@@ -293,6 +309,7 @@ export const T = ({ text, as: Tag = "span", ruby = false, marks = "show", highli
       data-orthography={text.orthography}
       data-scaled={font.scale === 1 ? undefined : ""}
       data-target={target ? "" : undefined}
+      data-vertical={alwaysVertical(profile, text)}
       id={id}
       style={style}
       ref={setElement}
