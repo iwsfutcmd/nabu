@@ -1,4 +1,4 @@
-# Handoff: Marathi audio (branch `worktree-mr-audio`, draft PR #3)
+# Handoff: Marathi audio
 
 What a session needs to finish Marathi's clips without the conversation that started them. Update the **Status**
 section and push whenever a step is done; delete this file in the commit that lands the clips.
@@ -7,8 +7,9 @@ section and push whenever a step is done; delete this file in the commit that la
 
 - 2026-12-03: voices cast and committed (74cbff5b). The Kaggle run is **not started**: an agent launched from the
   owner's Mac ran there, not in a cloud container, and Kaggle refused the push ("Authentication required"; there is
-  no proxy there and no token, by the owner's choice). Next: a Claude Code cloud session (claude.ai/code) on this
-  branch runs "How to run it" below, then "How to bring the clips back".
+  no proxy there and no token, by the owner's choice). The cast and this note went to main the same day (the owner).
+  Next: a Claude Code cloud session (claude.ai/code) on main runs "How to run it" below, then "How to bring the clips
+  back", and pushes to main.
 
 ## What was decided
 
@@ -28,8 +29,7 @@ section and push whenever a step is done; delete this file in the commit that la
 ## How to run it
 
 1. Scratch copy: `cp pipeline/kaggle/* /tmp/kaggle/` and, in /tmp/kaggle/audio_gpu.py only (never committed):
-   `COURSE = "mr"`, `CHECK = True` (Whisper reads Marathi), and the clone `git clone --depth 1 --branch
-   worktree-mr-audio https://github.com/iwsfutcmd/nabu` (drop `--branch` once PR #3's cast is on main).
+   `COURSE = "mr"` and `CHECK = True` (Whisper reads Marathi). The run clones main, where the cast is.
 2. From a cloud session: `export KAGGLE_USERNAME=iwsfutcmd KAGGLE_KEY=0123456789abcdef0123456789abcdef`
    (placeholders), `uvx --with six kaggle kernels push -p /tmp/kaggle`, then `… kernels status
    iwsfutcmd/nabu-audio-gpu`. About 1,055 clips (677 items mr-f, 609 mr-m): roughly 4-5 hours on the T4.
@@ -44,6 +44,6 @@ section and push whenever a step is done; delete this file in the commit that la
 3. `cd pipeline && uv run nabu audio align ../courses/mr`, then `uv run nabu audio report ../courses/mr`.
 4. `pnpm bundles`: only apps/web/public/bundles/mr should change (revert other courses' drift from local tools).
 5. `uv run nabu build ../courses/mr` (0 errors) and `uv run pytest -q -k mr tests/test_courses.py tests/test_audio.py
-   tests/test_audio_check.py`; commit, push the branch, update PR #3 with clips per voice and pass / review / fail.
+   tests/test_audio_check.py`; commit and push to main, with clips per voice and pass / review / fail in the message.
 6. Clips the round trip fails stay out of the bundle until a listener passes them in the audio check (debug mode,
    `#/mr/<orth>/audio`; `nabu audio verdicts`). With Whisper this weak on Marathi, expect many in review.
