@@ -134,16 +134,16 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--muted);font-size:14.5px}
 <div>
 <h1>How Nabu works, end to end, and how well</h1>
 <p class="lede">Nabu is one pure TypeScript core that every surface shares, and as of this week a word in every course is the lexemes merged into it. The Python compiler asks it to check content; the local-first web app runs it to plan, grade and fold the learner's log; the optional server replays it as a second opinion. <b>The machinery is well ahead of everything that needs people.</b> None of the 11,618 content items has been reviewed, 1.2% of clips have been heard, only English ships in the interface, and no server is deployed anywhere.</p>
-<p class="asof">Repository state on main, 2026-12-03 (<code style="background:transparent;color:inherit">3dae6a18</code>). Refreshed from the 12-01 edition: counts re-taken from the files, the changes since then read; the faults list is carried over except where marked.</p>
+<p class="asof">Repository state on main, 2026-12-03 (<code style="background:transparent;color:inherit">41b2df5b</code>). Refreshed from the 12-01 edition: counts re-taken from the files, the changes since then read; the faults list is carried over except where marked.</p>
 </div>
 <div class="figs">
 <div class="fig-n"><b>12</b><span>bundle format: up from 5 in ten days</span></div>
-<div class="fig-n"><b>13</b><span>courses · 11,224 sentences · 5,061 lexemes</span></div>
-<div class="fig-n red"><b>0</b><span>of 11,618 content items reviewed by a person</span></div>
-<div class="fig-n"><b>3,977</b><span>conformance vectors, passing in both harnesses</span></div>
+<div class="fig-n"><b>14</b><span>courses · 12,105 sentences · 5,334 lexemes</span></div>
+<div class="fig-n red"><b>0</b><span>of 12,512 content items reviewed by a person</span></div>
+<div class="fig-n"><b>4,106</b><span>conformance vectors, passing in both harnesses</span></div>
 <div class="fig-n red"><b>12-01</b><span>last green CI run on main; fixes pushed 12-03</span></div>
 <div class="fig-n red"><b>1.2%</b><span>of 13,368 synthetic clips heard by a person</span></div>
-<div class="fig-n"><b>152</b><span>ADRs · 149 accepted · 3 proposed</span></div>
+<div class="fig-n"><b>153</b><span>ADRs · 149 accepted · 4 proposed</span></div>
 <div class="fig-n red"><b>en</b><span>the only UI catalog shipped; 5 drafts at 50%</span></div>
 <div class="fig-n red"><b>0</b><span>servers deployed; judge gates open: 0</span></div>
 </div>
@@ -179,7 +179,7 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--muted);font-size:14.5px}
 <tr><td><code>apps/mobile</code></td><td>Capacitor 8 shell; generated Android and iOS projects; a keyboard-language plugin</td><td class="n">0.1k + Java</td><td>web build</td></tr>
 <tr><td><code>apps/references</code></td><td>A Cloudflare Worker relay to the owner's private Drive library (not part of the product)</td><td class="n">2.3k</td><td><code>nabu refs</code></td></tr>
 <tr><td><code>pipeline/</code></td><td>Python 3.13: the compiler, 89 lints, audio generation and QA, reading tools, review, corrections, report promotion, speech service, 36 CLI commands</td><td class="n">26.5k + 11.5k tests</td><td>core-cli, voices, Whisper</td></tr>
-<tr><td><code>courses/ lexicons/ profiles/</code></td><td>13 courses (398 unit files on main and ten closed-first tracks), 14 lexicons with rules (MSA has no course), orthography profiles, reading schemes, keyboards, tables</td><td class="n">≈ 400k YAML</td><td>pipeline</td></tr>
+<tr><td><code>courses/ lexicons/ profiles/</code></td><td>14 courses (428 unit files on main and eleven closed-first tracks), 15 lexicons with rules (MSA has no course), orthography profiles, reading schemes, keyboards, tables</td><td class="n">≈ 400k YAML</td><td>pipeline</td></tr>
 <tr><td><code>conformance/</code> · <code>schemas/</code> · <code>docs/</code></td><td>3,871 vectors · schemas with valid and invalid examples · the gameplan, 148 ADRs, errata, design notes, a rules note per language</td><td class="n">—</td><td>tests, codegen</td></tr>
 </tbody></table></div>
 
@@ -198,7 +198,7 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--muted);font-size:14.5px}
 <tr><td>New matching behaviour has vectors in both harnesses</td><td>both harnesses in CI over the same 3,871 vectors</td><td><span class="tag warn">one implementation behind both</span></td></tr>
 <tr><td>Provenance and SPDX on every item and asset</td><td>compiler <code>package.license</code>, <code>package.provenance</code></td><td><span class="tag warn">public-domain passages labelled llm / CC-BY-SA</span></td></tr>
 <tr><td>Accept sets take what the prompt leaves open (ADR 0085)</td><td>review only; a model pass added ≈3,400 answers</td><td><span class="tag warn">doubts open; new tracks unchecked</span></td></tr>
-<tr><td>Fixture courses green; visual matrix (LTR, RTL, vertical)</td><td>CI <code>courses</code>, <code>bundles</code>, <code>visual</code></td><td><span class="tag warn">red 12-01 to 12-03 (stale baselines, a test); matrix covers 4 of 13 courses</span></td></tr>
+<tr><td>Fixture courses green; visual matrix (LTR, RTL, vertical)</td><td>CI <code>courses</code>, <code>bundles</code>, <code>visual</code></td><td><span class="tag warn">red 12-01 to 12-03 (stale baselines, a test); matrix covers 4 of 14 courses</span></td></tr>
 <tr><td>Generated code never hand-edited</td><td><code>codegen:check</code> (<code>git diff --exit-code</code>)</td><td><span class="tag ok">held</span></td></tr>
 </tbody></table></div>
 </div>
@@ -401,6 +401,7 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--muted);font-size:14.5px}
 <tr><td>yue</td><td>cf01–cf12</td><td>cv01–cv08</td><td>Matthews &amp; Yip's pages</td></tr>
 <tr><td>lzh</td><td>cf01–cf11</td><td>cv01–cv08 (public-domain passages)</td><td>Pulleyblank's sections</td></tr>
 <tr><td>mnc</td><td>cf01–cf11</td><td>cv01–cv08 (main-track stories)</td><td>Gorelova's pages</td></tr>
+<tr><td>mr</td><td>cf01–cf11</td><td>cv01–cv08 (main-track lessons and stories)</td><td>Deshpande &amp; Salpekar's pages</td></tr>
 </tbody></table></div>
 <p class="note">No track in bar or grc; tok needs none (its whole lexicon is closed). Track units are written by per-course generators kept in the private reference library, which ask <code>core-cli</code> for each token's pieces, spellings and vowel marks. They are then edited as sources. apc's track pins its own vowel marks so no main-track clip goes stale.</p>
 </div>
@@ -504,7 +505,7 @@ reverse: (Ďakujem|Vďaka)
 <section class="ch" id="audio">
 <div class="wrap">
 <h2><span class="num">§7</span>Audio: how each course is voiced</h2>
-<p class="point">Every clip is synthesized ahead of time, committed as source in <code>courses/&lt;id&gt;/audio/</code>, and shipped only if it passed a round trip or a person passed it. There isn't a single human recording; the only real voices are the five recordings that es and bar clone. Ten courses have a voice. lzh, chg and mnc are read and written only.</p>
+<p class="point">Every clip is synthesized ahead of time, committed as source in <code>courses/&lt;id&gt;/audio/</code>, and shipped only if it passed a round trip or a person passed it. There isn't a single human recording; the only real voices are the five recordings that es and bar clone. Ten courses have clips; Marathi's two voices are cast (ADR 0169) and its clips are being made on Kaggle. lzh, chg and mnc are read and written only.</p>
 
 <h3>The shared pipeline</h3>
 <ol class="flow">
@@ -1027,7 +1028,7 @@ reverse: (Ďakujem|Vďaka)
 <section class="ch" id="ci">
 <div class="wrap">
 <h2><span class="num">§15</span>Build, tests and CI: a wide wall, red for two days</h2>
-<p class="point">One turbo pipeline runs every package, the Python pipeline included. CI has five jobs plus the Pages and Reports workflows. There are 303 test files and 3,977 conformance vectors, and nothing in the code carries a TODO, FIXME, XXX or HACK.</p>
+<p class="point">One turbo pipeline runs every package, the Python pipeline included. Since 12-03 CI has seven jobs, two of them sharded (visual in four, e2e in two), plus the Pages and Reports workflows. There are 303 test files and 4,106 conformance vectors, and nothing in the code carries a TODO, FIXME, XXX or HACK.</p>
 
 <div class="alert"><b>Main went red again after 12-01.</b> The run for <code>d1bd3566</code> (12-01, 21:41 UTC) was green, after a red stretch from 11-29. Content that landed afterwards made bundles stale, changed a gloss label a test pinned, and redrew 18 screenshots in the dark and story passes and yue's spelling cards. All three were fixed on 12-03: the bundles by their authors, the test and the baselines (redrawn in the pinned container) in <code>2dfcb805</code> and <code>416e013f</code>. The run for main's head was in progress when this page was written. The pattern still repeats: content and UI commits change what the matrix renders, and baselines can only be redrawn in the pinned container, so the matrix goes red after they land.</div>
 
@@ -1037,8 +1038,11 @@ reverse: (Ďakujem|Vďaka)
 <div class="tbl"><table class="stack">
 <thead><tr><th>Job</th><th>Steps</th></tr></thead>
 <tbody>
-<tr><td><b>checks</b></td><td>license check → catalog check → <code>uv sync</code> → codegen up to date → lint (ESLint with nabu rules, stylelint logical-only, ruff) → typecheck (tsc, pyright) → unit tests (Vitest, pytest with <code>NABU_REQUIRE_TOOLS=1</code>) → 12 courses compile → bundles up to date</td></tr>
-<tr><td><b>visual</b></td><td>Playwright 1.63 container: visual matrix → grading p95 &lt; 5 ms at 4× CPU throttle → e2e by keyboard and touch, IME, axe, sync against the API</td></tr>
+<tr><td><b>checks</b></td><td>license check → catalog check → <code>uv sync</code> → codegen up to date → lint (ESLint with nabu rules, stylelint logical-only, ruff) → typecheck (tsc, pyright) → 14 courses compile → bundles up to date</td></tr>
+<tr><td><b>unit</b></td><td>Vitest, every package but the pipeline (lint-rule fixtures, CLDR data check, the simulation over three files)</td></tr>
+<tr><td><b>pipeline</b></td><td>pytest with <code>NABU_REQUIRE_TOOLS=1</code>, a worker per core, course compiles shared across workers</td></tr>
+<tr><td><b>visual</b> ×4</td><td>Playwright 1.63 container: the visual matrix in four shards</td></tr>
+<tr><td><b>e2e</b> ×2</td><td>lesson e2e by keyboard and touch, IME, axe, sync against the API; shard 1 also grading p95 &lt; 5 ms at 4× CPU throttle</td></tr>
 <tr><td><b>api-postgres</b></td><td>every API test file on its own fresh Postgres 17 database</td></tr>
 <tr><td><b>deploy</b></td><td><code>docker compose up</code>, then <code>smoke.sh</code> over HTTPS: sign up, upload, sync, export, delete</td></tr>
 <tr><td><b>android</b></td><td>by hand only since 12-01 (mothballed): web build → <code>cap sync</code> → <code>assemblePreview</code>, publishing nothing</td></tr>
@@ -1078,8 +1082,8 @@ reverse: (Ďakujem|Vďaka)
 </section>
 <section class="ch" id="courses">
 <div class="wrap">
-<h2><span class="num">§16</span>The thirteen courses: 11,224 sentences, none reviewed</h2>
-<p class="point">The courses hold 11,224 sentences, 280 stories, 114 roleplay scenarios and 5,061 lexemes in 398 unit files, 184 MB of bundles. Since 12-01 that's Manchu, and closed-first tracks in yue, lzh and mnc. Every item is an LLM draft. The only "reviewed" items are fa's and yue's generated number drills. A release build (ADR 0073) would keep nothing.</p>
+<h2><span class="num">§16</span>The fourteen courses: 12,105 sentences, none reviewed</h2>
+<p class="point">The courses hold 12,105 sentences, 298 stories, 114 roleplay scenarios and 5,334 lexemes in 428 unit files, 187 MB of bundles. Since 12-01 that's Manchu and Marathi, and closed-first tracks in yue, lzh, mnc and mr. Every item is an LLM draft. The only "reviewed" items are fa's and yue's generated number drills. A release build (ADR 0073) would keep nothing.</p>
 
 <div class="tbl"><table class="stack">
 <thead><tr><th>Course</th><th>Orthographies</th><th class="n">Units (main + track)</th><th class="n">Sentences</th><th class="n">Lexemes</th><th>Audio</th><th>Checked against</th><th>Draft quality</th></tr></thead>
@@ -1097,19 +1101,20 @@ reverse: (Ďakujem|Vďaka)
 <tr><td><b>bar</b> South Tyrolean</td><td>Latn (Moser), free variants</td><td class="n">10</td><td class="n">374</td><td class="n">290</td><td>good · never checked</td><td>Moser 2015; forms he omits are Claude's</td><td><span class="chip g-D">C−</span></td></tr>
 <tr><td><b>yue</b> Cantonese</td><td>Hant-HK, Jyutping (generated)</td><td class="n">10 + 20</td><td class="n">958</td><td class="n">309</td><td>good · 85% pass · 0 heard</td><td>Matthews &amp; Yip 2011</td><td><span class="chip g-B">B−</span></td></tr>
 <tr><td><b>mnc</b> Manchu</td><td>Mong, vertical (Möllendorff ruby); Möllendorff Latn</td><td class="n">11 + 19</td><td class="n">563</td><td class="n">352</td><td>none, by design</td><td>Gorelova 2002, Norman 1978</td><td><span class="chip g-C">C</span></td></tr>
+<tr><td><b>mr</b> Marathi</td><td>Deva (ISO 15919 transcription ruby)</td><td class="n">11 + 19</td><td class="n">881</td><td class="n">273</td><td>good · voices cast, clips on Kaggle</td><td>Deshpande &amp; Salpekar 1991, Pandharipande 2007, Masica 1991</td><td><span class="chip g-C">C</span></td></tr>
 </tbody></table></div>
-<p class="note">Main units include alphabet and drill units. Grades rank the drafts against each other; for release, every course is an F. sk (ADR 0155) and bar (ADR 0156) are accepted; mnc (ADR 0168, 12-03) is Proposed. Modern Standard Arabic (<code>arb</code>) has a lexicon and rules but no course.</p>
+<p class="note">Main units include alphabet and drill units. Grades rank the drafts against each other; for release, every course is an F. sk (ADR 0155) and bar (ADR 0156) are accepted; mnc (ADR 0168) and mr (ADR 0169), both 12-03, are Proposed. Modern Standard Arabic (<code>arb</code>) has a lexicon and rules but no course.</p>
 
 <div class="how">
 <h4>What blocks a first release</h4>
-<p>At minimum, a reviewer signs off a lesson's worth of first-unit sentences in one course. The backlog keeps growing: about 210 closed-first track units in ten courses, and Manchu. Open doubt files: <code>courses/accept-doubts.md</code>, <code>choice-doubts.md</code>, and <code>courses/REVIEW.md</code>'s numbered checklist per course. The yaml files carry 2,346 REVIEW markers, most of them the new allomorph conditions.</p>
+<p>At minimum, a reviewer signs off a lesson's worth of first-unit sentences in one course. The backlog keeps growing: about 240 closed-first track units in eleven courses, Manchu and Marathi. Open doubt files: <code>courses/accept-doubts.md</code>, <code>choice-doubts.md</code>, and <code>courses/REVIEW.md</code>'s numbered checklist per course. The yaml files carry 2,346 REVIEW markers, most of them the new allomorph conditions.</p>
 </div>
 </div>
 </section>
 <section class="ch" id="record">
 <div class="wrap">
-<h2><span class="num">§17</span>The decision record: 152 ADRs, ten phases built</h2>
-<p class="point">Nabu is built from a written plan: <code>docs/gameplan.md</code> (§1's twelve decisions, Phases 0–10), <code>docs/next-steps.md</code> (Phases 11–16), 152 ADRs, the errata, and a note per language in <code>docs/rules/</code>. 149 ADRs are Accepted; 0165 (the device database never hangs), 0167 (no lexeme chosen by its neighbour) and 0168 (Manchu) are Proposed. On 12-01 you accepted 0164 (gloss labels; the Leipzig line is built) and 0166 (clitic slots). This week you accepted 0154–0163: merging lexemes (0158) and learning them (0159), the gloss dialog, the Persian transcription, quoted words, tracks, word formation, Slovak and South Tyrolean. Accepted but not built: 0144 (read first, then write), 0147's prompt tags, 0149 (script first), 0150 (pattern display) and 0151 (fonts build step). Partly built: 0158/0159 (feedback on a broken merge, competitor cards, planner re-tune) and rules stage 5.</p>
+<h2><span class="num">§17</span>The decision record: 153 ADRs, ten phases built</h2>
+<p class="point">Nabu is built from a written plan: <code>docs/gameplan.md</code> (§1's twelve decisions, Phases 0–10), <code>docs/next-steps.md</code> (Phases 11–16), 153 ADRs, the errata, and a note per language in <code>docs/rules/</code>. 149 ADRs are Accepted; 0165 (the device database never hangs), 0167 (no lexeme chosen by its neighbour), 0168 (Manchu) and 0169 (Marathi) are Proposed. On 12-01 you accepted 0164 (gloss labels; the Leipzig line is built) and 0166 (clitic slots). This week you accepted 0154–0163: merging lexemes (0158) and learning them (0159), the gloss dialog, the Persian transcription, quoted words, tracks, word formation, Slovak and South Tyrolean. Accepted but not built: 0144 (read first, then write), 0147's prompt tags, 0149 (script first), 0150 (pattern display) and 0151 (fonts build step). Partly built: 0158/0159 (feedback on a broken merge, competitor cards, planner re-tune) and rules stage 5.</p>
 
 <div class="cols">
 <div>
@@ -1139,7 +1144,7 @@ reverse: (Ďakujem|Vďaka)
 <h3>Phases 0–10: planned and built</h3>
 <div class="tbl"><table class="stack"><thead><tr><th>Phase</th><th>Planned deliverables (short)</th><th>Acceptance criteria</th><th>State now</th><th>Main deviations (errata / ADRs)</th></tr></thead><tbody><tr><td>0 Skeleton &amp; i18n harness</td><td>Monorepo, schemas + codegen, CI, <code>@nabu/i18n</code> with generated CLDR script metadata, <code>&lt;T&gt;</code>, Storybook toolbar, custom lints</td><td>Demo card in UI {en, en-XA, ar-XB} × 4 targets × {horizontal, vertical-rl}; physical CSS fails CI</td><td>Built</td><td>TS pinned to 6.0 (ADR 0013); stylelint-use-logical not enough, own rules (ADR 0021); our own likely subtags (ADR 0017); <code>:lang()</code> font stacks impossible (ADR 0019)</td></tr><tr><td>1 Text core</td><td>TaggedText, profile loader, normalization, accept-set lattice + matcher, typo models (keyboard, marks, IME homophone), core-cli, 9 profiles</td><td>≥300 conformance vectors in both harnesses; property tests; grading p95 &lt; 5 ms throttled</td><td>Built. 1,249 vectors now; last recorded perf worst p95 3.2 ms (fa)</td><td>CLDR Keyboard 3.0 layouts not compiled: interim hand-encoded layouts (ADR 0025, still interim); equivalences with policies (ADR 0024)</td></tr><tr><td>2 Compiler &amp; fixture courses</td><td>Course schema, compiler stages 1–7 + 9, analyzers, lints, RBNF drills, LibreLingo importer, one unit each of fa, yue, uz, apc</td><td>Deterministic bundles; every lint has a firing fixture; i+1 violations as file:line</td><td>Built; courses grew to 10 units (ADR 0050), then 12 courses</td><td>RBNF absent for uz/tg (erratum 18); yue exemplars need <code>exemplarsExtra</code> (ADR 0032); <code>script-convert</code> (tg↔fa, uz, apc convert nodes) never runs</td></tr><tr><td>3 Lesson player</td><td>State machine; 10 templates; feedback UI; special-character bar and CLDR touch keyboards; IME-safe inputs; ruby/harakat toggles; RTL/vertical word banks</td><td>Playwright lesson per course by keyboard and touch; IME test; visual matrix; axe clean</td><td>Built. 33 template ids exist now</td><td>On-screen keyboards deferred (ADR 0034; Phase 15); Check held, not ignored, while composing (ADR 0118)</td></tr><tr><td>4 Learner model, store, planner, path</td><td>Device event store, server store + sync, optional accounts, FSRS facets, Elo, XP, credit, planner, path, review/mistakes, placement v0, shadow logging, calibration notebook</td><td>Deterministic golden replays; ±5 pp of target in 30-day sims; idempotent uploads; offline queue survives reload; offline-then-sign-up gives identical server projections</td><td>Built</td><td>ts-fsrs 5.4 (erratum 31); own auth adapter, not Better Auth (erratum 32); projections identical within 1e-9 across engines (erratum 39); placement became adaptive (ADR 0077)</td></tr><tr><td>5 Audio &amp; listening</td><td>TTS adapter with 2 providers (one local), synthesis from pinned readings + slow variants, forced alignment, round-trip QA, human recordings, listen-tap/type/select, minimal-pair, "can't listen now"</td><td>Polyphone 銀行/行路 right and round-trip verified; SPDX on every clip; karaoke within 80 ms</td><td>Built; voices per course (Piper, OmniVoice, CosyVoice2, VoxCPM2, eSpeak NG)</td><td>Slow = player at 0.75× (ADR 0062); MMS/Kokoro not license-clean (erratum 35); the polyphone round trip failed under eSpeak (erratum 36), now VoxCPM2</td></tr><tr><td>6 Stories</td><td>Story schema and renderer, vertical reading, one glossary matcher (exact + folded passes), a story per course</td><td>Zero lint errors; vertical yue passes visual; vocalized apc glosses against unvocalized keys</td><td>Built (ADR 0043)</td><td>Stories credit recognition (erratum 40)</td></tr><tr><td>7 Gamification</td><td>Rules engine, XP/streaks, quests, leagues with idempotent rollover, gate (off), Web Push, UTS #39 usernames</td><td>Date-line/DST/48 h property tests; idempotent rollover; notifications localized in every UI locale</td><td>Built (ADR 0044)</td><td>Web Push is own RFC 8291/8292 code (MPL lib avoided); only <code>en</code> ships, so "every UI locale" is one locale</td></tr><tr><td>8 AI</td><td>Gateway, judge + review queue + accept-set promotion, Explain My Answer, roleplay, authoring CLI, eval harness</td><td>Judge false-accept ≤ 2% per language or off; bidi-correct explanations; provenance on every output</td><td>Built (ADR 0045)</td><td>No model has been run against the evals: <code>evals/gates.json</code> is <code>[]</code>, so the judge is off everywhere</td></tr><tr><td>9 Speech</td><td>Speech service tiers 1–3, scored speak/listen-speak, tone-identify + yue tone production, privacy</td><td>Per-tone accuracy on native + deliberately wrong recordings; test that no audio is stored</td><td>Built, partly switched off</td><td>Tier 3 tone scoring OFF (ADR 0093); no native recordings exist (erratum 53, <code>evals/tones</code> has only <code>synthetic-espeak</code>); tone cards need person-confirmed clips (none in yue)</td></tr><tr><td>10 Offline &amp; mobile</td><td>Per-unit downloads, background sync, Capacitor wrapper with push on iOS and Android</td><td>Airplane-mode sessions give right streak dates after sync; client/server projections match</td><td>Built (ADR 0047, 0048)</td><td>Cache API not OPFS (erratum 56); Background Sync Chromium-only (erratum 59); native apps ship every course inside (erratum 60); Android preview APK built in CI; iOS never built; phone push never delivered</td></tr></tbody></table></div>
 
-<details><summary>The full ADR index (152 ADRs, with each one's status line)</summary><div>
+<details><summary>The full ADR index (153 ADRs, with each one's status line)</summary><div>
 <div class="tbl"><table class="stack"><thead><tr><th>ADR</th><th>Status</th></tr></thead><tbody>
 <tr><td>0013. Pin TypeScript to 6.0.x</td><td>Accepted (2026-11-18)</td></tr>
 <tr><td>0014. Workspace packages ship TypeScript source; Node runs it directly</td><td>Accepted (2026-11-18)</td></tr>
@@ -1293,6 +1298,7 @@ reverse: (Ďakujem|Vďaka)
 <tr><td>0166. Clitic slots: what a clitic brings decides what may stand beside it</td><td>Accepted (2026-12-01, the owner, with three answers).</td></tr>
 <tr><td>0167. No lexeme&#x27;s form is chosen by its neighbour</td><td>Proposed</td></tr>
 <tr><td>0168. Manchu: the Qing&#x27;s written language, vertical, with Möllendorff&#x27;s transliteration</td><td>Proposed</td></tr>
+<tr><td>0169. Marathi: the standard language in Devanagari, with a phonemic transcription as ruby</td><td>Proposed</td></tr>
 </tbody></table></div>
 </div></details>
 <details><summary>All 97 findings of the 2026-11-12 review and where each lived on 11-24</summary><div>
@@ -1301,7 +1307,7 @@ reverse: (Ďakujem|Vďaka)
 
 <div class="how">
 <h4>Recent activity</h4>
-<p>From 12-01 to 12-03, 51 more commits (2,197 files, +97k / −12.6k lines). Merging became order-free (<code>lacks</code> no longer gives the order) and clitics took slots (ADR 0166). The Leipzig gloss line replaced the parts list (ADR 0164, format 12). The device database no longer hangs the app (ADR 0165). apc's past takes its vowels from its present (ADR 0167). The rules explorer gained paradigm tables, and the compiler a lint that keeps chosen values to pronouns (<code>token.chosen-value</code>). yue and lzh got closed-first tracks, and Manchu arrived with one (ADR 0168). The Android app was mothballed.</p>
+<p>From 12-01 to 12-03, 51 more commits (2,197 files, +97k / −12.6k lines). Merging became order-free (<code>lacks</code> no longer gives the order) and clitics took slots (ADR 0166). The Leipzig gloss line replaced the parts list (ADR 0164, format 12). The device database no longer hangs the app (ADR 0165). apc's past takes its vowels from its present (ADR 0167). The rules explorer gained paradigm tables, and the compiler a lint that keeps chosen values to pronouns (<code>token.chosen-value</code>). yue and lzh got closed-first tracks, and Manchu arrived with one (ADR 0168). The Android app was mothballed. Marathi arrived (ADR 0169) with both tracks and two designed OmniVoice voices, and CI was split into seven jobs, visual and e2e sharded.</p>
 <p>From 11-24 to 12-01, 333 commits landed on main, all by Claude sessions working in parallel and merging straight there. Together they touch 8,849 files (+394k / −72k lines, mostly course YAML, bundles, clips and baselines). The week brought four things. Every language got lexical forms and rules (11-25), and morphology became merging lexemes and was rolled out to every course language (11-26 to 12-01). Learning followed, with lexemes as the only parts (bundle format 9). Tracks arrived, with closed-first tracks in seven courses. The glossary gained a forms dialog, quoted words, Persian transcription and word formation. The bundle format went from 5 to 11.</p>
 <p class="note">Stale records to fix: CLAUDE.md still says the bundle format is 9 (it's 11) and a missing Spanish accent is CORRECT_MARKS (it's WRONG_WORD); <code>next-steps.md</code> was last touched 11-06; ADR 0028 says 36 lints (88 today); <code>conformance/README.md</code> leaves 26 of 44 vector files undocumented; <code>bundle.schema.json</code>'s description says format 3.</p>
 </div>
@@ -1340,7 +1346,7 @@ reverse: (Ďakujem|Vďaka)
 <h3>Needs you</h3>
 <ul>
 <li><b>Sign off the linguistics.</b> 2,116 REVIEW markers in YAML, most of them allomorph conditions written this week (sk 457, grc 387, chg 333, es 156), plus every profile's sound statement and ADR 0153's open rulings.</li>
-<li><b>Three Proposed ADRs:</b> 0165 (device database), 0167 (no lexeme chosen by its neighbour, apc's <code>vowelDefaults</code>) and 0168 (Manchu), along with the amendments to 0054 and 0162.</li>
+<li><b>Four Proposed ADRs:</b> 0165 (device database), 0167 (no lexeme chosen by its neighbour, apc's <code>vowelDefaults</code>), 0168 (Manchu) and 0169 (Marathi), along with the amendments to 0054 and 0162.</li>
 <li><b>Rules stage 5</b> needs an ADR: a built word for an unseen form, and a memory per rule branch.</li>
 <li><b>Listen in the audio check:</b> held clips (sk 361, apc 342, uz 175, es 111, fa 104, yue 54), and bar's and sk's clips that ship unheard.</li>
 <li><b>Open the judge:</b> a model, then <code>pnpm --filter @nabu/api evals -- --run</code>.</li>
@@ -1352,11 +1358,11 @@ reverse: (Ďakujem|Vďaka)
 <div>
 <h3>Needs native speakers and scholars</h3>
 <ul>
-<li><b>Content review</b> of 11,618 draft items. The smallest step that unblocks a release is a lesson's worth of unit 1 in one course.</li>
-<li><b>The closed-first tracks</b> want a grammarian's eye first: about 210 units in ten languages, drafted in a week.</li>
+<li><b>Content review</b> of 12,512 draft items. The smallest step that unblocks a release is a lesson's worth of unit 1 in one course.</li>
+<li><b>The closed-first tracks</b> want a grammarian's eye first: about 240 units in eleven languages, drafted in a week.</li>
 <li><b>Five UI catalogs,</b> now 50% complete (English grew).</li>
 <li><b>Cantonese tone recordings,</b> and a listener for yue's tones, before any tone card can run.</li>
-<li><b>Readers of Tiberian Hebrew, Attic Greek, Classical Chinese, Chaghatay and Manchu;</b> and speakers of Slovak and South Tyrolean.</li>
+<li><b>Readers of Tiberian Hebrew, Attic Greek, Classical Chinese, Chaghatay and Manchu;</b> and speakers of Slovak, South Tyrolean and Marathi.</li>
 </ul>
 </div>
 </div>
@@ -1365,7 +1371,7 @@ reverse: (Ďakujem|Vďaka)
 </main>
 <footer>
 <div class="wrap">
-<p>This edition describes main as of 2026-12-03 (<code>3dae6a18</code>). It refreshes the 2026-12-01 edition (<code>918b19e4</code>), itself a refresh of the 11-24 edition, which seven parallel reviewers wrote from file:line evidence. Re-taken from the files for this edition: course, sentence, lexeme, unit and story counts; clip counts from every <code>audio/index.yaml</code>; conformance vectors, lints, test files, catalog sizes, REVIEW markers; the ADR headers; CI history through the GitHub API. Carried over from 12-01 without re-checking: grades, the server and device sections, and the faults table but for CI. Re-run for the 12-01 edition:</p>
+<p>This edition describes main as of 2026-12-03 (<code>41b2df5b</code>). It refreshes the 2026-12-01 edition (<code>918b19e4</code>), itself a refresh of the 11-24 edition, which seven parallel reviewers wrote from file:line evidence. Re-taken from the files for this edition: course, sentence, lexeme, unit and story counts; clip counts from every <code>audio/index.yaml</code>; conformance vectors, lints, test files, catalog sizes, REVIEW markers; the ADR headers; CI history through the GitHub API. Carried over from 12-01 without re-checking: grades, the server and device sections, and the faults table but for CI. Re-run for the 12-01 edition:</p>
 <ul>
 <li>both conformance harnesses (3,873 and 3,874 tests pass);</li>
 <li>CI history through the GitHub API;</li>
