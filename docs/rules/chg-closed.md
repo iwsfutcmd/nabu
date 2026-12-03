@@ -137,9 +137,8 @@ verbs bar-, bär-, käl-, al-, kör-, bil-, ye-.
 | AUX | cop.1p | (unwritten) | -miz: we are (on the predicate: biz Türkmiz "we are Turks") | cf01 | chg.cf01.we-they |
 | AUX | cop.1s | (unwritten) | -män: I am (on the predicate: män Türkmän "I am a Turk"; the pronoun may be left out) | cf01 | chg.cf01.i-you |
 | AUX | cop.2 | (unwritten) | -siz: you are, politely, to one person or several (on the predicate) | cf01 | chg.cf01.i-you |
-| AUX | cop.2pl | (unwritten) | -sizlär: you are, to several people (on the predicate) | cf01 | chg.cf01.we-they |
 | AUX | cop.2s | (unwritten) | -sän: you are, to a friend, a child, God (on the predicate) | cf01 | chg.cf01.i-you |
-| AUX | cop.3pl | (unwritten) | -durlar: they are (on the predicate: musulmān ikändurlar "they were Muslims, it turned out") | cf01 | chg.cf01.we-they |
+| bound | cop.pl | (unwritten) | -lar, -lär: they are, you are (to several), after the copula: yaḫši·durlar, musulmānsizlar | cf01 | chg.cf01.we-they |
 | AUX | dur | (unwritten) | -dur (-tur after a voiceless consonant): is, are, on the end of a sentence | cf01 | chg.cf01.he-she |
 | AUX | emas | ایماس emäs | is not, are not | cf01 | chg.cf01.not |
 | AUX | er | ایر- er- | to be (in the past: erdi "was") | cf07 | chg.cf07.was |
@@ -185,10 +184,9 @@ verbs bar-, bär-, käl-, al-, kör-, bil-, ye-.
 | bound | p1p | (unwritten) | -miz: we (on the verb) | cf04 | chg.cf04.he-they |
 | bound | p1s | (unwritten) | -män: I (on the verb) | cf04 | chg.cf04.i-you |
 | bound | p2 | (unwritten) | -siz: you, politely, to one person or several (on the verb) | cf04 | chg.cf04.i-you |
-| bound | p2pl | (unwritten) | -sizlär: you, to several people (on the verb) | cf04 | chg.cf04.he-they |
 | bound | p2s | (unwritten) | -sän: you, to a friend, a child, God (on the verb) | cf04 | chg.cf04.i-you |
 | bound | p3.dur | (unwritten) | -dur: he, she, it (in the present-future: baradur "goes") | cf04 | chg.cf04.he-they |
-| bound | p3pl | (unwritten) | -lar, -lär: they (after the third person: bardilar, baradurlar) | cf04 | chg.cf04.he-they |
+| bound | p3pl | (unwritten) | -lar, -lär: they; after -siz, you (to several): bardilar, baradurlar, barasizlar | cf04 | chg.cf04.he-they |
 | bound | pres | (unwritten) | -a, -ä (-y after a vowel): the present-future: does, is doing, will do | cf04 | chg.cf04.i-you |
 | bound | abl | (unwritten) | -din (-dan, -tin): from; than | cf05 | chg.cf05.from |
 | bound | acc | (unwritten) | -ni: the object, when it is definite | cf05 | chg.cf05.the-object |

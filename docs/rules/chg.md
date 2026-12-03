@@ -74,7 +74,7 @@ scheme's `latin` orthography states `spell`; only Schluessel's does). All 2,690 
   (`rule:chg-fleeting-y`: su, suǧa, suyi, suyum; S 3.3.5, p. 16). män and sän list their oblique stems (`forms`,
   listed): meṉ- (written م, the e unwritten) in the accusative and genitive, maṉ- in the dative: meni, meniŋ,
   maŋa, and seni, seniŋ, saŋa (S 10.13, p. 85-86); mändä, mändin are the lemma's. The dative's ŋA after m or s and
-  the genitive's iŋ after their n are gone (they misfired: suŋa), and so is the shared -sizlär: -sizlAr harmonises
+  the genitive's iŋ after their n are gone (they misfired: suŋa), and so is the shared -sizlär: -sizlar harmonises
   (S p. 52, qilasizlar).
 - **Free allomorphs** (`free: true`, new): a writer's other form where its conditions hold; never the one chosen.
   A token's realisation gives each combination as an alternative, the token's other allomorphs chosen again around
@@ -161,8 +161,13 @@ and the ezafe onto a whole word.
 - the present-future's -dur is its third person (`p3.dur`: baradur, baradurlar), apart from the copula -dur (`dur`:
   čay issiqdur);
 - on a predicate (Türkmän, mullāsiz, ikändurlar) the person is the copula's, a word of its own (`cop.1s`, `cop.1p`,
-  `cop.2`, `cop.2s`, `cop.2pl`, `cop.3pl`: UD's AUX, its own features); on a verb it is the verb's (p1s …). A noun
-  never takes a person's values. The copula's they is -durlar, one suffix as S's table gives it (-dur(lar)).
+  `cop.2`, `cop.2s`, `dur`: UD's AUX, its own features), which brings it to the word under UD's [subj] layer
+  (`Person[subj]`, `Number[subj]`): the predicate's own Number is its own (inilar·durlar, "they are brothers"). On a
+  verb it is the verb's (p1s …). Since 2026-12-03 (the owner) -sizlar and -durlar are two lexemes each: -siz or -dur
+  and a plural -lAr, as S's table writes -dur(lar). On a verb the plural is `p3pl` (baradurlar, barasizlar: it merges
+  after the third person or -siz); after a copula `cop.pl` (`Number[subj]`; yaḫši·durlar, siŋilsizlär). They are
+  two lexemes because they bring different features, the one the verb's number, the other the subject's beside the
+  predicate's own. p2pl, cop.2pl and cop.3pl are gone (aliases.yaml: form:p2pl is p2 + p3pl).
 
 And two of the course's segmentations were read again: -iŋizlar after a noun is the possessive your (of several, or
 with respect: `poss2pl`; S 6.1 gives the 2nd plural as -Vŋlar), pādišāhiŋizlar "your king", never -iŋiz with the

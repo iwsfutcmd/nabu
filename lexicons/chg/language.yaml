@@ -48,9 +48,11 @@ features:
   NumType: [Card, Ord]
   Number: [Sing, Plur]
   Number[psor]: [Plur, Sing]
+  Number[subj]: [Plur, Sing]  # the subject's number on a predicate's copula (ADR 0166)
   PartType: [Int]
   Person: ['1', '2', '3']
   Person[psor]: ['1', '2', '3']
+  Person[subj]: ['1', '2', '3']  # the subject's person on a predicate's copula (ADR 0166)
   Polarity: [Neg]
   Polite: [Form]
   PronType: [Dem, Ind, Int, Neg, Prs, Tot]
@@ -115,12 +117,12 @@ labels:
 - {feats: {Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}, gloss: {en: 'present-future (-a): we'}}
 - {feats: {Person: '2', Polite: Form, Tense: Pres, VerbForm: Fin}, gloss: {en: 'present-future (-a): you (politely, or to several)'}}
 - {feats: {Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}, gloss: {en: 'present-future (-a): you (to one)'}}
-- {feats: {Number: Plur, Person: '2', Tense: Pres, VerbForm: Fin}, gloss: {en: 'present-future (-a): you (to several)'}}
+- {feats: {Number: Plur, Person: '2', Polite: Form, Tense: Pres, VerbForm: Fin}, gloss: {en: 'present-future (-a): you (to several)'}}
 - {feats: {Person: '3', Tense: Pres, VerbForm: Fin}, gloss: {en: 'present-future (-a): he, she, it (or they: -lar may be left out)'}}
 - {feats: {Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}, gloss: {en: 'present-future (-a): they'}}
 - {feats: {Aspect: Hab, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, gloss: {en: 'aorist (-ur: as a rule): I'}}
 - {feats: {Aspect: Hab, Person: '2', Polite: Form, Tense: Pres, VerbForm: Fin}, gloss: {en: 'aorist (-ur: as a rule): you (politely, or to several)'}}
-- {feats: {Aspect: Hab, Number: Plur, Person: '2', Tense: Pres, VerbForm: Fin}, gloss: {en: 'aorist (-ur: as a rule): you (to several)'}}
+- {feats: {Aspect: Hab, Number: Plur, Person: '2', Polite: Form, Tense: Pres, VerbForm: Fin}, gloss: {en: 'aorist (-ur: as a rule): you (to several)'}}
 - {feats: {Aspect: Hab, Person: '3', Tense: Pres, VerbForm: Fin}, gloss: {en: 'aorist (-ur: as a rule): he, she, it (or they: -lar may be left out)'}}
 - {feats: {Aspect: Hab, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}, gloss: {en: 'aorist (-ur: as a rule): they'}}
 - {feats: {VerbForm: Conv}, gloss: {en: 'the -ǧač converb (as soon as)'}}
