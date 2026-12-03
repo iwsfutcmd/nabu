@@ -64,6 +64,9 @@ describe("planner: 30 simulated days", () => {
     // South Tyrolean (ADR 0156): a dialect with no norm, its everyday spellings free.
     ["bar", undefined, 24, 1.0],
     ["bar", undefined, 25, 2.0],
+    // Manchu (ADR 0168): read and written, in its vertical script and in Möllendorff's transliteration.
+    ["mnc", "mnc-Mong/standard", 28, 1.0],
+    ["mnc", "mnc-Latn/mollendorff", 29, 2.0],
     // Persian's closed-first track (ADR 0162): the closed classes first, in units of its own.
     ["fa", undefined, 26, 1.0, "closed-first"],
     ["fa", undefined, 27, 2.0, "closed-first"],

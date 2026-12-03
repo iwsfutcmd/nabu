@@ -1,0 +1,1263 @@
+{
+ "$comment": "Manchu's merges (docs/rules/mnc.md; lexicons/mnc/language.yaml, lexemes.yaml): realise/mnc runs mnc's own lexicon, a vector per allomorph of the verb's suffixes (by vowel harmony and class, Gorelova pp. 95-96, 256), the stems a suffix selects (ojo-, jide-, jete-), the listed forms (baha, bi, jio, mini, mimbe), the question's -o outside the verb's form and the plural, with `spellings: false` as the compiler's token check asks; each from a form the course writes. Written by the course's generator (vectors.py): read the diff.",
+ "vectors": [
+  {
+   "id": "realise/mnc/incomplete",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:genembi",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "gene",
+     "status": "given",
+     "steps": [],
+     "missing": [
+      "VerbForm"
+     ],
+     "feats": {}
+    }
+   },
+   "note": "A verb's stem alone is incomplete: a verb requires its form (language.yaml `requires`), which a lexeme brings."
+  },
+  {
+   "id": "realise/mnc/impf/merged",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:genembi",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:impf"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "gene+mbi",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:genembi",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:impf",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Aspect": "Imp",
+      "VerbForm": "Fin"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u01: bi genembi (gene- + -mbi)."
+  },
+  {
+   "id": "realise/mnc/prf/he-i",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:tembi",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:prf"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "te+he",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:tembi",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:prf",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Aspect": "Perf",
+      "VerbForm": "Part"
+     },
+     "inflected": true
+    }
+   },
+   "note": "-he for class e (tehe)."
+  },
+  {
+   "id": "realise/mnc/prf/ha",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:arambi",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:prf"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ara+ha",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:arambi",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:prf",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Aspect": "Perf",
+      "VerbForm": "Part"
+     },
+     "inflected": true
+    }
+   },
+   "note": "-ha after a stem whose first vowel is a."
+  },
+  {
+   "id": "realise/mnc/prf/he",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:genembi",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:prf"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "gene+he",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:genembi",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:prf",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Aspect": "Perf",
+      "VerbForm": "Part"
+     },
+     "inflected": true
+    }
+   },
+   "note": "-he for class e."
+  },
+  {
+   "id": "realise/mnc/prf/ho",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ombi",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:prf"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "o+ho",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:ombi",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:prf",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Aspect": "Perf",
+      "VerbForm": "Part"
+     },
+     "inflected": true
+    }
+   },
+   "note": "-ho for class o."
+  },
+  {
+   "id": "realise/mnc/prf/ke",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:jembi",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:prf"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "je+ke",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:jembi",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:prf",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Aspect": "Perf",
+      "VerbForm": "Part"
+     },
+     "inflected": true
+    }
+   },
+   "note": "-ke for class ke (jeke)."
+  },
+  {
+   "id": "realise/mnc/prf/irregular",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:bahambi",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:prf"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "baha",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:bahambi|form:Aspect=Perf;VerbForm=Part",
+     "morphs": [
+      {
+       "lexeme": "lexeme:bahambi",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:prf",
+       "written": false
+      }
+     ],
+     "feats": {
+      "Aspect": "Perf",
+      "VerbForm": "Part"
+     },
+     "inflected": true
+    }
+   },
+   "note": "bahambi's perfect is listed (baha)."
+  },
+  {
+   "id": "realise/mnc/ipt/ra",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:arambi",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ipt"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ara+ra",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:arambi",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:ipt",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Aspect": "Imp",
+      "VerbForm": "Part"
+     },
+     "inflected": true
+    }
+   },
+   "note": "-ra after a."
+  },
+  {
+   "id": "realise/mnc/ipt/re-e",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:genembi",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ipt"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "gene+re",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:genembi",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:ipt",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Aspect": "Imp",
+      "VerbForm": "Part"
+     },
+     "inflected": true
+    }
+   },
+   "note": "-re for class e."
+  },
+  {
+   "id": "realise/mnc/ipt/re-i",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:tacimbi",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ipt"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "taci+re",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:tacimbi",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:ipt",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Aspect": "Imp",
+      "VerbForm": "Part"
+     },
+     "inflected": true
+    }
+   },
+   "note": "-re after a stem ending in i, whatever its class (taci-ha, taci-re)."
+  },
+  {
+   "id": "realise/mnc/ipt/ro",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ombi",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ipt"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ojo+ro",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:ombi|stem:ojo",
+     "morphs": [
+      {
+       "lexeme": "lexeme:ombi",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:ipt",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Aspect": "Imp",
+      "VerbForm": "Part"
+     },
+     "inflected": true
+    }
+   },
+   "note": "ombi's imperfect stem is ojo-, then -ro."
+  },
+  {
+   "id": "realise/mnc/ipt/jide",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:jimbi",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ipt"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "jide+re",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:jimbi|stem:jide",
+     "morphs": [
+      {
+       "lexeme": "lexeme:jimbi",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:ipt",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Aspect": "Imp",
+      "VerbForm": "Part"
+     },
+     "inflected": true
+    }
+   },
+   "note": "jimbi's stem jide- before -re."
+  },
+  {
+   "id": "realise/mnc/neg-ipt",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:jembi",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:neg.ipt"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "jete+rakū",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:jembi|stem:jete",
+     "morphs": [
+      {
+       "lexeme": "lexeme:jembi",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:neg.ipt",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Aspect": "Imp",
+      "Polarity": "Neg",
+      "VerbForm": "Part"
+     },
+     "inflected": true
+    }
+   },
+   "note": "jembi's stem jete- before -rakū."
+  },
+  {
+   "id": "realise/mnc/neg-prf/a",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:arambi",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:neg.prf"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ara+hakū",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:arambi",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:neg.prf",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Aspect": "Perf",
+      "Polarity": "Neg",
+      "VerbForm": "Part"
+     },
+     "inflected": true
+    }
+   },
+   "note": "-hakū."
+  },
+  {
+   "id": "realise/mnc/neg-prf/e",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:genembi",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:neg.prf"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "gene+hekū",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:genembi",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:neg.prf",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Aspect": "Perf",
+      "Polarity": "Neg",
+      "VerbForm": "Part"
+     },
+     "inflected": true
+    }
+   },
+   "note": "-hekū for class e."
+  },
+  {
+   "id": "realise/mnc/question/o",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:genembi",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:impf"
+     },
+     {
+      "lexeme": "lexeme:o"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "gene+mbi+o",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:genembi",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:impf",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:o",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Aspect": "Imp",
+      "VerbForm": "Fin"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u01: si genembio (the question's -o outside -mbi)."
+  },
+  {
+   "id": "realise/mnc/question/n",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:jembi",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:neg.ipt"
+     },
+     {
+      "lexeme": "lexeme:o"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "jete+rakū+n",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:jembi|stem:jete",
+     "morphs": [
+      {
+       "lexeme": "lexeme:jembi",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:neg.ipt",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:o",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Aspect": "Imp",
+      "Polarity": "Neg",
+      "VerbForm": "Part"
+     },
+     "inflected": true
+    }
+   },
+   "note": "-o is -n after -kū."
+  },
+  {
+   "id": "realise/mnc/imp/zero",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:genembi",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:imp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "gene",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:genembi",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:imp",
+       "written": false
+      }
+     ],
+     "feats": {
+      "Mood": "Imp",
+      "VerbForm": "Fin"
+     }
+    }
+   },
+   "note": "The imperative is the stem."
+  },
+  {
+   "id": "realise/mnc/imp/listed",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:jimbi",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:imp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "jio",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:jimbi|form:Mood=Imp;VerbForm=Fin",
+     "morphs": [
+      {
+       "lexeme": "lexeme:jimbi",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:imp",
+       "written": false
+      }
+     ],
+     "feats": {
+      "Mood": "Imp",
+      "VerbForm": "Fin"
+     }
+    }
+   },
+   "note": "jimbi's imperative is listed (jio)."
+  },
+  {
+   "id": "realise/mnc/opt",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:genembi",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:opt"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "gene+ki",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:genembi",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:opt",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Mood": "Opt",
+      "VerbForm": "Fin"
+     },
+     "inflected": true
+    }
+   },
+   "note": "-ki."
+  },
+  {
+   "id": "realise/mnc/jus",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:genembi",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:jus"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "gene+kini",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:genembi",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:jus",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Mood": "Jus",
+      "VerbForm": "Fin"
+     },
+     "inflected": true
+    }
+   },
+   "note": "-kini."
+  },
+  {
+   "id": "realise/mnc/cvb-prf",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:arambi",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:cvb.prf"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ara+fi",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:arambi",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:cvb.prf",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Aspect": "Perf",
+      "VerbForm": "Conv"
+     },
+     "inflected": true
+    }
+   },
+   "note": "-fi."
+  },
+  {
+   "id": "realise/mnc/cvb-impf",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:arambi",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:cvb.impf"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ara+me",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:arambi",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:cvb.impf",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Aspect": "Imp",
+      "VerbForm": "Conv"
+     },
+     "inflected": true
+    }
+   },
+   "note": "-me."
+  },
+  {
+   "id": "realise/mnc/cond",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:arambi",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:cond"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ara+ci",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:arambi",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:cond",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Mood": "Cnd",
+      "VerbForm": "Conv"
+     },
+     "inflected": true
+    }
+   },
+   "note": "-ci."
+  },
+  {
+   "id": "realise/mnc/plural/sa",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:niyalma",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "niyalma+sa",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:niyalma",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:pl",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Number": "Plur"
+     },
+     "inflected": true
+    }
+   },
+   "note": "-sa (a noun of class pl-sa)."
+  },
+  {
+   "id": "realise/mnc/plural/si",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:haha",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "haha+si",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:haha",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:pl",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Number": "Plur"
+     },
+     "inflected": true
+    }
+   },
+   "note": "-si (class pl-si)."
+  },
+  {
+   "id": "realise/mnc/plural/stem",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:amban",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "amba+sa",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:amban|stem:amba",
+     "morphs": [
+      {
+       "lexeme": "lexeme:amban",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:pl",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Number": "Plur"
+     },
+     "inflected": true
+    }
+   },
+   "note": "amban's plural stem amba- before -sa."
+  },
+  {
+   "id": "realise/mnc/bi/there-is",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:bimbi",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:impf"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "bi",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:bimbi|form:Aspect=Imp;VerbForm=Fin",
+     "morphs": [
+      {
+       "lexeme": "lexeme:bimbi",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:impf",
+       "written": false
+      }
+     ],
+     "feats": {
+      "Aspect": "Imp",
+      "VerbForm": "Fin"
+     },
+     "inflected": true
+    }
+   },
+   "note": "bimbi's -mbi form is listed: bi (there is)."
+  },
+  {
+   "id": "realise/mnc/pron/gen",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:bi",
+      "base": true,
+      "feats": {
+       "Case": "Gen"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "mini",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:bi|form:Case=Gen",
+     "feats": {
+      "PronType": "Prs",
+      "Case": "Gen"
+     }
+    }
+   },
+   "note": "bi's genitive is listed (mini)."
+  },
+  {
+   "id": "realise/mnc/pron/acc",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:bi",
+      "base": true,
+      "feats": {
+       "Case": "Acc"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "mimbe",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:bi|form:Case=Acc",
+     "feats": {
+      "PronType": "Prs",
+      "Case": "Acc"
+     }
+    }
+   },
+   "note": "bi's accusative is listed (mimbe)."
+  }
+ ]
+}

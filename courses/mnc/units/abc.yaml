@@ -1,0 +1,54 @@
+# Manchu (mnc): the script, a script track beside the units (ADR 0088, 0133). Five nodes teach the letters in groups
+# of like shapes (Gorelova, Manchu Grammar, 2002, pp. 29-35; Unicode's letters as Vovin et al., The Tungusic
+# Languages, 2023, pp. xxiv-xxv chart them): the vowels with n and m first, so that words can be read from the
+# first node. Each node drills words of the course spelled with the letters taught by then, each with its
+# Möllendorff transliteration. p and the loan letters for Chinese words (k' g' h' ts' dz ž sy c'y jy) are left
+# out: no word of the course writes them. Written by the course's generator (reference library: nabu/notes/mnc/generator,
+# abc.py); drafted by an LLM (provenance llm:…, status draft): awaits a reviewer.
+id: abc
+title:
+  en: The Manchu script
+cefr: A1
+graphemes:
+- {id: 'grapheme:a', gloss: {en: a}, forms: {mnc-Mong/standard: [ᠠ], mnc-Latn/mollendorff: [a]}, notes: {en: 'A tooth and a tail. At the start of a word it has a crown (two teeth); at the end, a tail to
+      the left, which a separate stroke may follow.'}}
+- {id: 'grapheme:e', gloss: {en: e}, forms: {mnc-Mong/standard: [ᡝ], mnc-Latn/mollendorff: [e]}, notes: {en: 'a with a dot beside the tooth (to the right of the column). Where a word joins, e also turns
+      the k, g and h before it to their front shapes.'}}
+- {id: 'grapheme:i', gloss: {en: i}, forms: {mnc-Mong/standard: [ᡳ], mnc-Latn/mollendorff: [i]}, notes: {en: 'A long tooth. Standing alone it is the genitive particle i (gurun i), which takes the shape
+      i has inside a word.'}}
+- {id: 'grapheme:o', gloss: {en: o}, forms: {mnc-Mong/standard: [ᠣ], mnc-Latn/mollendorff: [o]}, notes: {en: A tooth and a loop (to the right of the column).}}
+- {id: 'grapheme:u', gloss: {en: u}, forms: {mnc-Mong/standard: [ᡠ], mnc-Latn/mollendorff: [u]}, notes: {en: o with a dot beside the loop.}}
+- {id: 'grapheme:n', gloss: {en: n}, forms: {mnc-Mong/standard: [ᠨ], mnc-Latn/mollendorff: [n]}, notes: {en: 'A tooth to the left of the column; before a vowel it has a dot to the left (n is the dotted
+      tooth, a the plain one), and at the end of a word a tail.'}}
+- {id: 'grapheme:m', gloss: {en: m}, forms: {mnc-Mong/standard: [ᠮ], mnc-Latn/mollendorff: [m]}, notes: {en: 'A loop to the left, open below.'}}
+- {id: 'grapheme:b', gloss: {en: b}, forms: {mnc-Mong/standard: [ᠪ], mnc-Latn/mollendorff: [b]}, notes: {en: A loop that opens downwards.}}
+- {id: 'grapheme:s', gloss: {en: s}, forms: {mnc-Mong/standard: [ᠰ], mnc-Latn/mollendorff: [s]}, notes: {en: A horn that rises from the column.}}
+- {id: 'grapheme:t', gloss: {en: t}, forms: {mnc-Mong/standard: [ᡨ], mnc-Latn/mollendorff: [t]}, notes: {en: 'A loop, or (before a vowel with a tooth) a short stroke.'}}
+- {id: 'grapheme:d', gloss: {en: d}, forms: {mnc-Mong/standard: [ᡩ], mnc-Latn/mollendorff: [d]}, notes: {en: t's shapes with a dot.}}
+- {id: 'grapheme:l', gloss: {en: l}, forms: {mnc-Mong/standard: [ᠯ], mnc-Latn/mollendorff: [l]}, notes: {en: A long stroke out to the left.}}
+- {id: 'grapheme:k', gloss: {en: k}, forms: {mnc-Mong/standard: [ᡴ], mnc-Latn/mollendorff: [k]}, notes: {en: 'Before a, o, ū a thorn with two dots (back k); before e, i, u a sideways hook (front k). One
+      letter in Möllendorff''s spelling, two shapes in the script.'}}
+- {id: 'grapheme:g', gloss: {en: g}, forms: {mnc-Mong/standard: [ᡤ], mnc-Latn/mollendorff: [g]}, notes: {en: 'k''s shapes with one dot: back g with a dot, front g with a stroke.'}}
+- {id: 'grapheme:h', gloss: {en: h}, forms: {mnc-Mong/standard: [ᡥ], mnc-Latn/mollendorff: [h]}, notes: {en: 'k''s shapes with no dot: back h a plain thorn, front h a hook with a ring.'}}
+- {id: 'grapheme:uu', gloss: {en: ū (a back u)}, forms: {mnc-Mong/standard: [ᡡ], mnc-Latn/mollendorff: [ū]}, notes: {en: 'o''s loop with a tooth before it: the u of back words (hūdun, ūlen). Möllendorff
+      writes it ū.'}}
+- {id: 'grapheme:sh', gloss: {en: š (sh)}, forms: {mnc-Mong/standard: [ᡧ], mnc-Latn/mollendorff: [š]}, notes: {en: s with a dot.}}
+- {id: 'grapheme:c', gloss: {en: c (ch)}, forms: {mnc-Mong/standard: [ᠴ], mnc-Latn/mollendorff: [c]}, notes: {en: A stroke up from the column.}}
+- {id: 'grapheme:j', gloss: {en: j}, forms: {mnc-Mong/standard: [ᠵ], mnc-Latn/mollendorff: [j]}, notes: {en: c's stroke with a hook.}}
+- {id: 'grapheme:y', gloss: {en: y}, forms: {mnc-Mong/standard: [ᠶ], mnc-Latn/mollendorff: [y]}, notes: {en: A forked tooth.}}
+- {id: 'grapheme:r', gloss: {en: r}, forms: {mnc-Mong/standard: [ᡵ], mnc-Latn/mollendorff: [r]}, notes: {en: Two teeth bent down; never at the start of a word.}}
+- {id: 'grapheme:f', gloss: {en: f}, forms: {mnc-Mong/standard: [ᡶ], mnc-Latn/mollendorff: [f]}, notes: {en: 'A long loop; before a, o, ū its shape differs from before e, i, u.'}}
+- {id: 'grapheme:w', gloss: {en: w}, forms: {mnc-Mong/standard: [ᠸ], mnc-Latn/mollendorff: [w]}, notes: {en: 'A short loop, only before a and e.'}}
+- {id: 'grapheme:ng', gloss: {en: ng (as in sing)}, forms: {mnc-Mong/standard: [ᠩ], mnc-Latn/mollendorff: [ng]}, notes: {en: 'One letter for one sound, never at the start of a word: inenggi, angga.'}}
+nodes:
+- {id: mnc.abc.letters-1, kind: script, introduces: ['grapheme:a', 'grapheme:e', 'grapheme:i', 'grapheme:o', 'grapheme:u', 'grapheme:n', 'grapheme:m'], alphabet: {orthography: mnc-Mong/standard, lexemes: [
+      'lexeme:ainu', 'lexeme:emu', 'lexeme:moo', 'lexeme:inu', 'lexeme:ai', 'lexeme:na']}}
+- {id: mnc.abc.letters-2, kind: script, introduces: ['grapheme:b', 'grapheme:s', 'grapheme:t', 'grapheme:d', 'grapheme:l'], alphabet: {orthography: mnc-Mong/standard, lexemes: ['lexeme:labdu', 'lexeme:muse',
+      'lexeme:te', 'lexeme:buda', 'lexeme:lamun', 'lexeme:alin']}}
+- {id: mnc.abc.letters-3, kind: script, introduces: ['grapheme:k', 'grapheme:g', 'grapheme:h', 'grapheme:uu'], alphabet: {orthography: mnc-Mong/standard, lexemes: ['lexeme:saksaha', 'lexeme:gūsin', 'lexeme:indahūn',
+      'lexeme:hūdun', 'lexeme:halhūn', 'lexeme:ahūn']}}
+- {id: mnc.abc.letters-4, kind: script, introduces: ['grapheme:sh', 'grapheme:c', 'grapheme:j', 'grapheme:y'], alphabet: {orthography: mnc-Mong/standard, lexemes: ['lexeme:šanyan', 'lexeme:hecen', 'lexeme:julgei',
+      'lexeme:sahaliyan', 'lexeme:niyalma', 'lexeme:ajige']}}
+- {id: mnc.abc.letters-5, kind: script, introduces: ['grapheme:r', 'grapheme:f', 'grapheme:w', 'grapheme:ng'], alphabet: {orthography: mnc-Mong/standard, lexemes: ['lexeme:šahūrun', 'lexeme:fulgiyan', 'lexeme:niowanggiyan',
+      'lexeme:nimanggi', 'lexeme:juwan', 'lexeme:morin']}}
+sentences: []

@@ -386,7 +386,11 @@ def _hygiene(
                     f"{tok['surface']!r} mixes {' '.join(foreign)} into {script.code} text",
                     loc,
                 )
-    folds = [k for k in _letter_maps(profile) if k in text and unicodedata.category(k[0])[0] != "P"]
+    folds = [
+        k
+        for k in _letter_maps(profile)
+        if k in text and unicodedata.category(k[0])[0] != "P" and not tx.is_variation_selector(k)
+    ]
     if folds:
         shown = " ".join(f"U+{ord(k):04X}" if len(k) == 1 else repr(k) for k in folds)
         diags.report(

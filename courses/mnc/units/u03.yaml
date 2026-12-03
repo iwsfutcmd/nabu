@@ -1,0 +1,629 @@
+# Unit 3 (mnc): verbs in -mbi (does, will do: Gorelova p. 286), how a verb is cited; de says where to, ci where
+# from (Gorelova pp. 182-193), deri by way of; -o after -mbi asks (genembio?, Gorelova p. 323).
+# Written by the course's generator (reference library: nabu/notes/mnc/generator); drafted by an LLM, every
+# sentence REVIEW.
+id: u03
+title:
+  en: Going and coming
+cefr: A1
+nodes:
+- id: mnc.u03.go
+  kind: lesson
+  introduces:
+  - lexeme:genembi
+- id: mnc.u03.come
+  kind: lesson
+  introduces:
+  - lexeme:jimbi
+  - lexeme:tokso
+  - lexeme:ci
+- id: mnc.u03.live
+  kind: lesson
+  introduces:
+  - lexeme:tembi
+  - lexeme:mafa
+  - lexeme:yabumbi
+  - lexeme:jugūn
+  - lexeme:deri
+- id: mnc.u03.places
+  kind: lesson
+  introduces:
+  - lexeme:alin
+  - lexeme:bira
+  - lexeme:bujan
+- id: mnc.u03.going-q
+  kind: lesson
+  introduces:
+  - lexeme:mama
+  - lexeme:cimari
+- {id: mnc.u03.story, kind: story}
+sentences:
+- id: s.u03.1
+  node: mnc.u03.go
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᡤᡝᠨᡝᠮᠪᡳ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡤᡝᠨᡝᠮᠪᡳ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: genembi}}]
+      reverse: |-
+        ᠪᡳ ᡤᡝᠨᡝᠮᠪᡳ
+        ᡤᡝᠨᡝᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: bi genembi.
+      tokens: [{surface: bi, lexeme: bi}, {surface: genembi, lexemes: [{lexeme: genembi, surface: gene, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: |-
+        bi genembi
+        genembi
+  translations:
+    en: |-
+      (I am|I'm) going.
+      I go.
+      I will go.
+      I'll go.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u03.2
+  node: mnc.u03.go
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳ ᡤᡝᠨᡝᠮᠪᡳᠣ᠉
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᡤᡝᠨᡝᠮᠪᡳᠣ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}, {lexeme: o, surface: ᠣ}],
+          readings: {mollendorff: genembio}}]
+      reverse: |-
+        ᠰᡳ ᡤᡝᠨᡝᠮᠪᡳᠣ
+        ᡤᡝᠨᡝᠮᠪᡳᠣ
+    mnc-Latn/mollendorff:
+      text: si genembio?
+      tokens: [{surface: si, lexeme: si}, {surface: genembio, lexemes: [{lexeme: genembi, surface: gene, base: true}, {lexeme: impf, surface: mbi}, {lexeme: o, surface: o}]}]
+      reverse: |-
+        si genembio
+        genembio
+  translations:
+    en: |-
+      Are you going?
+      Do you go?
+      Will you go?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u03.3
+  node: mnc.u03.go
+  forms:
+    mnc-Mong/standard:
+      text: ᡳ ᡥᡝᠴᡝᠨ ᡩᡝ ᡤᡝᠨᡝᠮᠪᡳ᠉
+      tokens: [{surface: ᡳ, lexeme: i, readings: {mollendorff: i}}, {surface: ᡥᡝᠴᡝᠨ, lexeme: hecen, readings: {mollendorff: hecen}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᡤᡝᠨᡝᠮᠪᡳ,
+          lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: genembi}}]
+      reverse: |-
+        ᡳ ᡥᡝᠴᡝᠨ ᡩᡝ ᡤᡝᠨᡝᠮᠪᡳ
+        ᡥᡝᠴᡝᠨ ᡩᡝ ᡤᡝᠨᡝᠮᠪᡳ
+        ᡨᡝᡵᡝ ᡥᡝᠴᡝᠨ ᡩᡝ ᡤᡝᠨᡝᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: i hecen de genembi.
+      tokens: [{surface: i, lexeme: i}, {surface: hecen, lexeme: hecen}, {surface: de, lexeme: de}, {surface: genembi, lexemes: [{lexeme: genembi, surface: gene, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: |-
+        i hecen de genembi
+        hecen de genembi
+        tere hecen de genembi
+  translations:
+    en: |-
+      (He is|He's|She is|She's) going to (the|a) (city|town).
+      (He|She) goes to (the|a) (city|town).
+      (He|She) will go to (the|a) (city|town).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u03.4
+  node: mnc.u03.go
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡝ ᠪᠣᠣ ᡩᡝ ᡤᡝᠨᡝᠮᠪᡳ᠉
+      tokens: [{surface: ᠪᡝ, lexeme: be, readings: {mollendorff: be}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᡤᡝᠨᡝᠮᠪᡳ,
+          lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: genembi}}]
+      reverse: |-
+        ᠪᡝ ᠪᠣᠣ ᡩᡝ ᡤᡝᠨᡝᠮᠪᡳ
+        ᠮᡠᠰᡝ ᠪᠣᠣ ᡩᡝ ᡤᡝᠨᡝᠮᠪᡳ
+        ᠪᠣᠣ ᡩᡝ ᡤᡝᠨᡝᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: be boo de genembi.
+      tokens: [{surface: be, lexeme: be}, {surface: boo, lexeme: boo}, {surface: de, lexeme: de}, {surface: genembi, lexemes: [{lexeme: genembi, surface: gene, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: |-
+        be boo de genembi
+        muse boo de genembi
+        boo de genembi
+  translations:
+    en: |-
+      (We are|We're) going home.
+      We go home.
+      We will go home.
+      We'll go home.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u03.5
+  node: mnc.u03.go
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᠮᠠ ᡤᡝᠮᡠᠨ ᡥᡝᠴᡝᠨ ᡩᡝ ᡤᡝᠨᡝᠮᠪᡳ᠉
+      tokens: [{surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᡤᡝᠮᡠᠨ, lexeme: gemun, readings: {mollendorff: Gemun}}, {surface: ᡥᡝᠴᡝᠨ, lexeme: hecen, readings: {mollendorff: hecen}},
+        {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᡤᡝᠨᡝᠮᠪᡳ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: genembi}}]
+      reverse: ᠠᠮᠠ ᡤᡝᠮᡠᠨ ᡥᡝᠴᡝᠨ ᡩᡝ ᡤᡝᠨᡝᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: ama Gemun hecen de genembi.
+      tokens: [{surface: ama, lexeme: ama}, {surface: Gemun, lexeme: gemun}, {surface: hecen, lexeme: hecen}, {surface: de, lexeme: de}, {surface: genembi, lexemes: [{lexeme: genembi, surface: gene, base: true},
+            {lexeme: impf, surface: mbi}]}]
+      reverse: ama Gemun hecen de genembi
+  translations:
+    en: (Father|Dad|My father) (is going|goes|will go) to the capital(| city).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u03.6
+  node: mnc.u03.come
+  forms:
+    mnc-Mong/standard:
+      text: ᡳ ᠵᡳᠮᠪᡳ᠉
+      tokens: [{surface: ᡳ, lexeme: i, readings: {mollendorff: i}}, {surface: ᠵᡳᠮᠪᡳ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: jimbi}}]
+      reverse: |-
+        ᡳ ᠵᡳᠮᠪᡳ
+        ᠵᡳᠮᠪᡳ
+        ᡨᡝᡵᡝ ᠵᡳᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: i jimbi.
+      tokens: [{surface: i, lexeme: i}, {surface: jimbi, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: |-
+        i jimbi
+        jimbi
+        tere jimbi
+  translations:
+    en: |-
+      (He is|He's|She is|She's) coming.
+      (He|She) comes.
+      (He|She) will come.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u03.7
+  node: mnc.u03.come
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᡥᡡᠨ ᡨᠣᡴᠰᠣ ᠴᡳ ᠵᡳᠮᠪᡳ᠉
+      tokens: [{surface: ᠠᡥᡡᠨ, lexeme: ahūn, readings: {mollendorff: ahūn}}, {surface: ᡨᠣᡴᠰᠣ, lexeme: tokso, readings: {mollendorff: tokso}}, {surface: ᠴᡳ, lexeme: ci, readings: {mollendorff: ci}}, {surface: ᠵᡳᠮᠪᡳ,
+          lexemes: [{lexeme: jimbi, surface: ᠵᡳ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: jimbi}}]
+      reverse: ᠠᡥᡡᠨ ᡨᠣᡴᠰᠣ ᠴᡳ ᠵᡳᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: ahūn tokso ci jimbi.
+      tokens: [{surface: ahūn, lexeme: ahūn}, {surface: tokso, lexeme: tokso}, {surface: ci, lexeme: ci}, {surface: jimbi, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: ahūn tokso ci jimbi
+  translations:
+    en: (Elder|Older|Big|My elder|My older|My big) brother (is coming|comes|will come) from the village.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u03.8
+  node: mnc.u03.come
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳ ᠠᡳᠪᡳᠴᡳ ᠵᡳᠮᠪᡳ᠉
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠠᡳᠪᡳᠴᡳ, lexeme: aibi, feats: {Case: Abl}, readings: {mollendorff: aibici}}, {surface: ᠵᡳᠮᠪᡳ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ,
+              base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: jimbi}}]
+      reverse: |-
+        ᠰᡳ ᠠᡳᠪᡳᠴᡳ ᠵᡳᠮᠪᡳ
+        ᠠᡳᠪᡳᠴᡳ ᠵᡳᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: si aibici jimbi?
+      tokens: [{surface: si, lexeme: si}, {surface: aibici, lexeme: aibi, feats: {Case: Abl}}, {surface: jimbi, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: |-
+        si aibici jimbi
+        aibici jimbi
+  translations:
+    en: |-
+      Where (do|will) you come from?
+      Where are you coming from?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u03.9
+  node: mnc.u03.come
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᠮᠠᠨᠵᡠ ᡤᡠᡵᡠᠨ ᠴᡳ ᠵᡳᠮᠪᡳ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠮᠠᠨᠵᡠ, lexeme: manju, readings: {mollendorff: Manju}}, {surface: ᡤᡠᡵᡠᠨ, lexeme: gurun, readings: {mollendorff: gurun}}, {
+          surface: ᠴᡳ, lexeme: ci, readings: {mollendorff: ci}}, {surface: ᠵᡳᠮᠪᡳ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: jimbi}}]
+      reverse: |-
+        ᠪᡳ ᠮᠠᠨᠵᡠ ᡤᡠᡵᡠᠨ ᠴᡳ ᠵᡳᠮᠪᡳ
+        ᠮᠠᠨᠵᡠ ᡤᡠᡵᡠᠨ ᠴᡳ ᠵᡳᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: bi Manju gurun ci jimbi.
+      tokens: [{surface: bi, lexeme: bi}, {surface: Manju, lexeme: manju}, {surface: gurun, lexeme: gurun}, {surface: ci, lexeme: ci}, {surface: jimbi, lexemes: [{lexeme: jimbi, surface: ji, base: true},
+            {lexeme: impf, surface: mbi}]}]
+      reverse: |-
+        bi Manju gurun ci jimbi
+        Manju gurun ci jimbi
+  translations:
+    en: I (come|am coming) from the Manchu (country|state|land|nation).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u03.10
+  node: mnc.u03.come
+  forms:
+    mnc-Mong/standard:
+      text: ᠴᡝ ᠮᠣᠩᡤᠣ ᡤᡠᡵᡠᠨ ᠴᡳ ᠵᡳᠮᠪᡳ᠉
+      tokens: [{surface: ᠴᡝ, lexeme: ce, readings: {mollendorff: ce}}, {surface: ᠮᠣᠩᡤᠣ, lexeme: monggo, readings: {mollendorff: Monggo}}, {surface: ᡤᡠᡵᡠᠨ, lexeme: gurun, readings: {mollendorff: gurun}},
+        {surface: ᠴᡳ, lexeme: ci, readings: {mollendorff: ci}}, {surface: ᠵᡳᠮᠪᡳ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: jimbi}}]
+      reverse: |-
+        ᠴᡝ ᠮᠣᠩᡤᠣ ᡤᡠᡵᡠᠨ ᠴᡳ ᠵᡳᠮᠪᡳ
+        ᠮᠣᠩᡤᠣ ᡤᡠᡵᡠᠨ ᠴᡳ ᠵᡳᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: ce Monggo gurun ci jimbi.
+      tokens: [{surface: ce, lexeme: ce}, {surface: Monggo, lexeme: monggo}, {surface: gurun, lexeme: gurun}, {surface: ci, lexeme: ci}, {surface: jimbi, lexemes: [{lexeme: jimbi, surface: ji, base: true},
+            {lexeme: impf, surface: mbi}]}]
+      reverse: |-
+        ce Monggo gurun ci jimbi
+        Monggo gurun ci jimbi
+  translations:
+    en: They (come|are coming) from (Mongolia|the Mongol country|the Mongol state|the Mongol land).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u03.11
+  node: mnc.u03.live
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᡤᡝᠮᡠᠨ ᡥᡝᠴᡝᠨ ᡩᡝ ᡨᡝᠮᠪᡳ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡤᡝᠮᡠᠨ, lexeme: gemun, readings: {mollendorff: Gemun}}, {surface: ᡥᡝᠴᡝᠨ, lexeme: hecen, readings: {mollendorff: hecen}}, {
+          surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᡨᡝᠮᠪᡳ, lexemes: [{lexeme: tembi, surface: ᡨᡝ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: tembi}}]
+      reverse: |-
+        ᠪᡳ ᡤᡝᠮᡠᠨ ᡥᡝᠴᡝᠨ ᡩᡝ ᡨᡝᠮᠪᡳ
+        ᡤᡝᠮᡠᠨ ᡥᡝᠴᡝᠨ ᡩᡝ ᡨᡝᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: bi Gemun hecen de tembi.
+      tokens: [{surface: bi, lexeme: bi}, {surface: Gemun, lexeme: gemun}, {surface: hecen, lexeme: hecen}, {surface: de, lexeme: de}, {surface: tembi, lexemes: [{lexeme: tembi, surface: te, base: true},
+            {lexeme: impf, surface: mbi}]}]
+      reverse: |-
+        bi Gemun hecen de tembi
+        Gemun hecen de tembi
+  translations:
+    en: |-
+      I live in the capital(| city).
+      (I am|I'm) living in the capital [city].
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u03.12
+  node: mnc.u03.live
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳᠨᡳ ᠠᠮᠠ ᠠᡳᠪᡳᡩᡝ ᡨᡝᠮᠪᡳ᠉
+      tokens: [{surface: ᠰᡳᠨᡳ, lexeme: si, feats: {Case: Gen}, readings: {mollendorff: sini}}, {surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᠠᡳᠪᡳᡩᡝ, lexeme: aibi, feats: {Case: Dat},
+          readings: {mollendorff: aibide}}, {surface: ᡨᡝᠮᠪᡳ, lexemes: [{lexeme: tembi, surface: ᡨᡝ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: tembi}}]
+      reverse: ᠰᡳᠨᡳ ᠠᠮᠠ ᠠᡳᠪᡳᡩᡝ ᡨᡝᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: sini ama aibide tembi?
+      tokens: [{surface: sini, lexeme: si, feats: {Case: Gen}}, {surface: ama, lexeme: ama}, {surface: aibide, lexeme: aibi, feats: {Case: Dat}}, {surface: tembi, lexemes: [{lexeme: tembi, surface: te,
+              base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: sini ama aibide tembi
+  translations:
+    en: |-
+      Where does your (father|dad) live?
+      Where is your (father|dad) living?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u03.13
+  node: mnc.u03.live
+  forms:
+    mnc-Mong/standard:
+      text: ᠮᡳᠨᡳ ᠮᠠᡶᠠ ᡨᠣᡴᠰᠣ ᡩᡝ ᡨᡝᠮᠪᡳ᠉
+      tokens: [{surface: ᠮᡳᠨᡳ, lexeme: bi, feats: {Case: Gen}, readings: {mollendorff: mini}}, {surface: ᠮᠠᡶᠠ, lexeme: mafa, readings: {mollendorff: mafa}}, {surface: ᡨᠣᡴᠰᠣ, lexeme: tokso, readings: {mollendorff: tokso}},
+        {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᡨᡝᠮᠪᡳ, lexemes: [{lexeme: tembi, surface: ᡨᡝ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: tembi}}]
+      reverse: ᠮᡳᠨᡳ ᠮᠠᡶᠠ ᡨᠣᡴᠰᠣ ᡩᡝ ᡨᡝᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: mini mafa tokso de tembi.
+      tokens: [{surface: mini, lexeme: bi, feats: {Case: Gen}}, {surface: mafa, lexeme: mafa}, {surface: tokso, lexeme: tokso}, {surface: de, lexeme: de}, {surface: tembi, lexemes: [{lexeme: tembi, surface: te,
+              base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: mini mafa tokso de tembi
+  translations:
+    en: My (grandfather|grandpa) (lives|is living) in (the|a) village.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u03.14
+  node: mnc.u03.live
+  forms:
+    mnc-Mong/standard:
+      text: ᡳ ᠶᠠᠪᡠᠮᠪᡳ᠉
+      tokens: [{surface: ᡳ, lexeme: i, readings: {mollendorff: i}}, {surface: ᠶᠠᠪᡠᠮᠪᡳ, lexemes: [{lexeme: yabumbi, surface: ᠶᠠᠪᡠ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: yabumbi}}]
+      reverse: |-
+        ᡳ ᠶᠠᠪᡠᠮᠪᡳ
+        ᠶᠠᠪᡠᠮᠪᡳ
+        ᡨᡝᡵᡝ ᠶᠠᠪᡠᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: i yabumbi.
+      tokens: [{surface: i, lexeme: i}, {surface: yabumbi, lexemes: [{lexeme: yabumbi, surface: yabu, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: |-
+        i yabumbi
+        yabumbi
+        tere yabumbi
+  translations:
+    en: |-
+      (She is|She's|He is|He's) walking.
+      (She|He) walks.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u03.15
+  node: mnc.u03.live
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡝ ᠵᡠᡤᡡᠨ ᡩᡝᡵᡳ ᠶᠠᠪᡠᠮᠪᡳ᠉
+      tokens: [{surface: ᠪᡝ, lexeme: be, readings: {mollendorff: be}}, {surface: ᠵᡠᡤᡡᠨ, lexeme: jugūn, readings: {mollendorff: jugūn}}, {surface: ᡩᡝᡵᡳ, lexeme: deri, readings: {mollendorff: deri}}, {surface: ᠶᠠᠪᡠᠮᠪᡳ,
+          lexemes: [{lexeme: yabumbi, surface: ᠶᠠᠪᡠ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: yabumbi}}]
+      reverse: |-
+        ᠪᡝ ᠵᡠᡤᡡᠨ ᡩᡝᡵᡳ ᠶᠠᠪᡠᠮᠪᡳ
+        ᠮᡠᠰᡝ ᠵᡠᡤᡡᠨ ᡩᡝᡵᡳ ᠶᠠᠪᡠᠮᠪᡳ
+        ᠵᡠᡤᡡᠨ ᡩᡝᡵᡳ ᠶᠠᠪᡠᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: be jugūn deri yabumbi.
+      tokens: [{surface: be, lexeme: be}, {surface: jugūn, lexeme: jugūn}, {surface: deri, lexeme: deri}, {surface: yabumbi, lexemes: [{lexeme: yabumbi, surface: yabu, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: |-
+        be jugūn deri yabumbi
+        muse jugūn deri yabumbi
+        jugūn deri yabumbi
+  translations:
+    en: |-
+      We (go|walk) (by|along) the road.
+      (We are|We're) (going|walking) (by|along) the road.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u03.16
+  node: mnc.u03.places
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᠯᡳᠨ ᠠᠮᠪᠠ᠉
+      tokens: [{surface: ᠠᠯᡳᠨ, lexeme: alin, readings: {mollendorff: alin}}, {surface: ᠠᠮᠪᠠ, lexeme: amba, readings: {mollendorff: amba}}]
+      reverse: ᠠᠯᡳᠨ ᠠᠮᠪᠠ
+    mnc-Latn/mollendorff:
+      text: alin amba.
+      tokens: [{surface: alin, lexeme: alin}, {surface: amba, lexeme: amba}]
+      reverse: alin amba
+  translations:
+    en: |-
+      The mountain is (big|high|large).
+      The mountains are (big|high|large).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u03.17
+  node: mnc.u03.places
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳᡵᠠ ᡨᡠᠪᠠᡩᡝ ᠪᡳ᠉
+      tokens: [{surface: ᠪᡳᡵᠠ, lexeme: bira, readings: {mollendorff: bira}}, {surface: ᡨᡠᠪᠠᡩᡝ, lexeme: tuba, feats: {Case: Dat}, readings: {mollendorff: tubade}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi,
+              base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᠪᡳᡵᠠ ᡨᡠᠪᠠᡩᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: bira tubade bi.
+      tokens: [{surface: bira, lexeme: bira}, {surface: tubade, lexeme: tuba, feats: {Case: Dat}}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: bira tubade bi
+  translations:
+    en: |-
+      The river is there.
+      The river is (over) there.
+      There is a river there.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u03.18
+  node: mnc.u03.places
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᠮᠠ ᠠᠯᡳᠨ ᡩᡝ ᡤᡝᠨᡝᠮᠪᡳ᠉
+      tokens: [{surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᠠᠯᡳᠨ, lexeme: alin, readings: {mollendorff: alin}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᡤᡝᠨᡝᠮᠪᡳ,
+          lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: genembi}}]
+      reverse: ᠠᠮᠠ ᠠᠯᡳᠨ ᡩᡝ ᡤᡝᠨᡝᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: ama alin de genembi.
+      tokens: [{surface: ama, lexeme: ama}, {surface: alin, lexeme: alin}, {surface: de, lexeme: de}, {surface: genembi, lexemes: [{lexeme: genembi, surface: gene, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: ama alin de genembi
+  translations:
+    en: (Father|Dad|My father) (is going|goes|will go) to the (mountains|mountain).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u03.19
+  node: mnc.u03.places
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡝ ᠪᡳᡵᠠ ᠴᡳ ᠵᡳᠮᠪᡳ᠉
+      tokens: [{surface: ᠪᡝ, lexeme: be, readings: {mollendorff: be}}, {surface: ᠪᡳᡵᠠ, lexeme: bira, readings: {mollendorff: bira}}, {surface: ᠴᡳ, lexeme: ci, readings: {mollendorff: ci}}, {surface: ᠵᡳᠮᠪᡳ,
+          lexemes: [{lexeme: jimbi, surface: ᠵᡳ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: jimbi}}]
+      reverse: |-
+        ᠪᡝ ᠪᡳᡵᠠ ᠴᡳ ᠵᡳᠮᠪᡳ
+        ᠮᡠᠰᡝ ᠪᡳᡵᠠ ᠴᡳ ᠵᡳᠮᠪᡳ
+        ᠪᡳᡵᠠ ᠴᡳ ᠵᡳᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: be bira ci jimbi.
+      tokens: [{surface: be, lexeme: be}, {surface: bira, lexeme: bira}, {surface: ci, lexeme: ci}, {surface: jimbi, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: |-
+        be bira ci jimbi
+        muse bira ci jimbi
+        bira ci jimbi
+  translations:
+    en: We (are coming|come) from the river.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u03.20
+  node: mnc.u03.places
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡠᠵᠠᠨ ᠠᡳᠪᡳᡩᡝ ᠪᡳ᠉
+      tokens: [{surface: ᠪᡠᠵᠠᠨ, lexeme: bujan, readings: {mollendorff: bujan}}, {surface: ᠠᡳᠪᡳᡩᡝ, lexeme: aibi, feats: {Case: Dat}, readings: {mollendorff: aibide}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi,
+              base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᠪᡠᠵᠠᠨ ᠠᡳᠪᡳᡩᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: bujan aibide bi?
+      tokens: [{surface: bujan, lexeme: bujan}, {surface: aibide, lexeme: aibi, feats: {Case: Dat}}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: bujan aibide bi
+  translations:
+    en: |-
+      Where is the (forest|wood|woods)?
+      Where's the (forest|wood)?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u03.21
+  node: mnc.u03.going-q
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡠᠸᡝ ᡨᠣᡴᠰᠣ ᡩᡝ ᡤᡝᠨᡝᠮᠪᡳᠣ᠉
+      tokens: [{surface: ᠰᡠᠸᡝ, lexeme: suwe, readings: {mollendorff: suwe}}, {surface: ᡨᠣᡴᠰᠣ, lexeme: tokso, readings: {mollendorff: tokso}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᡤᡝᠨᡝᠮᠪᡳᠣ,
+          lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}, {lexeme: o, surface: ᠣ}], readings: {mollendorff: genembio}}]
+      reverse: |-
+        ᠰᡠᠸᡝ ᡨᠣᡴᠰᠣ ᡩᡝ ᡤᡝᠨᡝᠮᠪᡳᠣ
+        ᡨᠣᡴᠰᠣ ᡩᡝ ᡤᡝᠨᡝᠮᠪᡳᠣ
+    mnc-Latn/mollendorff:
+      text: suwe tokso de genembio?
+      tokens: [{surface: suwe, lexeme: suwe}, {surface: tokso, lexeme: tokso}, {surface: de, lexeme: de}, {surface: genembio, lexemes: [{lexeme: genembi, surface: gene, base: true}, {lexeme: impf, surface: mbi},
+            {lexeme: o, surface: o}]}]
+      reverse: |-
+        suwe tokso de genembio
+        tokso de genembio
+  translations:
+    en: |-
+      Are you (|all )going to the village?
+      (Do|Will) you [all] go to the village?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u03.22
+  node: mnc.u03.going-q
+  forms:
+    mnc-Mong/standard:
+      text: ᡳᠨᡠ᠈ ᠪᡝ ᡤᡝᠨᡝᠮᠪᡳ᠉
+      tokens: [{surface: ᡳᠨᡠ, lexeme: inu, readings: {mollendorff: inu}}, {surface: ᠪᡝ, lexeme: be, readings: {mollendorff: be}}, {surface: ᡤᡝᠨᡝᠮᠪᡳ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true},
+            {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: genembi}}]
+      reverse: |-
+        ᡳᠨᡠ ᠪᡝ ᡤᡝᠨᡝᠮᠪᡳ
+        ᡳᠨᡠ ᠮᡠᠰᡝ ᡤᡝᠨᡝᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: inu, be genembi.
+      tokens: [{surface: inu, lexeme: inu}, {surface: be, lexeme: be}, {surface: genembi, lexemes: [{lexeme: genembi, surface: gene, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: |-
+        inu be genembi
+        inu muse genembi
+  translations:
+    en: |-
+      Yes, (we are|we're) going.
+      Yes, we (go|will go).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u03.23
+  node: mnc.u03.going-q
+  forms:
+    mnc-Mong/standard:
+      text: ᠮᠠᠮᠠ ᠵᡳᠮᠪᡳᠣ᠉
+      tokens: [{surface: ᠮᠠᠮᠠ, lexeme: mama, readings: {mollendorff: mama}}, {surface: ᠵᡳᠮᠪᡳᠣ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}, {lexeme: o, surface: ᠣ}],
+          readings: {mollendorff: jimbio}}]
+      reverse: ᠮᠠᠮᠠ ᠵᡳᠮᠪᡳᠣ
+    mnc-Latn/mollendorff:
+      text: mama jimbio?
+      tokens: [{surface: mama, lexeme: mama}, {surface: jimbio, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: impf, surface: mbi}, {lexeme: o, surface: o}]}]
+      reverse: mama jimbio
+  translations:
+    en: |-
+      Is (Grandmother|Grandma) coming?
+      Will (Grandmother|Grandma) come?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u03.24
+  node: mnc.u03.going-q
+  forms:
+    mnc-Mong/standard:
+      text: ᠮᠠᠮᠠ ᠴᡳᠮᠠᡵᡳ ᠵᡳᠮᠪᡳ᠉
+      tokens: [{surface: ᠮᠠᠮᠠ, lexeme: mama, readings: {mollendorff: mama}}, {surface: ᠴᡳᠮᠠᡵᡳ, lexeme: cimari, readings: {mollendorff: cimari}}, {surface: ᠵᡳᠮᠪᡳ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ, base: true},
+            {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: jimbi}}]
+      reverse: ᠮᠠᠮᠠ ᠴᡳᠮᠠᡵᡳ ᠵᡳᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: mama cimari jimbi.
+      tokens: [{surface: mama, lexeme: mama}, {surface: cimari, lexeme: cimari}, {surface: jimbi, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: mama cimari jimbi
+  translations:
+    en: (Grandmother|Grandma) (will come|is coming|comes) tomorrow.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+stories:
+- id: mnc.story.u03
+  node: mnc.u03.story
+  title:
+    en: On the road
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+  characters:
+  - id: bayan
+    name:
+      mnc-Mong/standard: ᠪᠠᠶᠠᠨ
+      mnc-Latn/mollendorff: Bayan
+  - id: dorgon
+    name:
+      mnc-Mong/standard: ᡩᠣᡵᡤᠣᠨ
+      mnc-Latn/mollendorff: Dorgon
+  steps:
+  - line:
+      speaker: bayan
+      forms:
+        mnc-Mong/standard:
+          text: ᠰᡳ ᠠᡳᠪᡳᡩᡝ ᡤᡝᠨᡝᠮᠪᡳ᠉
+          tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠠᡳᠪᡳᡩᡝ, lexeme: aibi, feats: {Case: Dat}, readings: {mollendorff: aibide}}, {surface: ᡤᡝᠨᡝᠮᠪᡳ, lexemes: [{lexeme: genembi,
+                  surface: ᡤᡝᠨᡝ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: genembi}}]
+        mnc-Latn/mollendorff:
+          text: si aibide genembi?
+          tokens: [{surface: si, lexeme: si}, {surface: aibide, lexeme: aibi, feats: {Case: Dat}}, {surface: genembi, lexemes: [{lexeme: genembi, surface: gene, base: true}, {lexeme: impf, surface: mbi}]}]
+      translations:
+        en: Where are you going?
+  - line:
+      speaker: dorgon
+      forms:
+        mnc-Mong/standard:
+          text: ᠪᡳ ᡥᡝᠴᡝᠨ ᡩᡝ ᡤᡝᠨᡝᠮᠪᡳ᠉
+          tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡥᡝᠴᡝᠨ, lexeme: hecen, readings: {mollendorff: hecen}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᡤᡝᠨᡝᠮᠪᡳ,
+              lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: genembi}}]
+        mnc-Latn/mollendorff:
+          text: bi hecen de genembi.
+          tokens: [{surface: bi, lexeme: bi}, {surface: hecen, lexeme: hecen}, {surface: de, lexeme: de}, {surface: genembi, lexemes: [{lexeme: genembi, surface: gene, base: true}, {lexeme: impf, surface: mbi}]}]
+      translations:
+        en: I'm going to the city.
+  - line:
+      speaker: bayan
+      forms:
+        mnc-Mong/standard:
+          text: ᠪᡳ ᡳᠨᡠ ᡥᡝᠴᡝᠨ ᡩᡝ ᡤᡝᠨᡝᠮᠪᡳ᠉
+          tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡳᠨᡠ, lexeme: inu, readings: {mollendorff: inu}}, {surface: ᡥᡝᠴᡝᠨ, lexeme: hecen, readings: {mollendorff: hecen}}, {surface: ᡩᡝ,
+              lexeme: de, readings: {mollendorff: de}}, {surface: ᡤᡝᠨᡝᠮᠪᡳ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: genembi}}]
+        mnc-Latn/mollendorff:
+          text: bi inu hecen de genembi.
+          tokens: [{surface: bi, lexeme: bi}, {surface: inu, lexeme: inu}, {surface: hecen, lexeme: hecen}, {surface: de, lexeme: de}, {surface: genembi, lexemes: [{lexeme: genembi, surface: gene, base: true},
+                {lexeme: impf, surface: mbi}]}]
+      translations:
+        en: I'm going to the city too.
+  - line:
+      speaker: dorgon
+      forms:
+        mnc-Mong/standard:
+          text: ᠰᡳ ᠠᡳᠪᡳᠴᡳ ᠵᡳᠮᠪᡳ᠉
+          tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠠᡳᠪᡳᠴᡳ, lexeme: aibi, feats: {Case: Abl}, readings: {mollendorff: aibici}}, {surface: ᠵᡳᠮᠪᡳ, lexemes: [{lexeme: jimbi,
+                  surface: ᠵᡳ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: jimbi}}]
+        mnc-Latn/mollendorff:
+          text: si aibici jimbi?
+          tokens: [{surface: si, lexeme: si}, {surface: aibici, lexeme: aibi, feats: {Case: Abl}}, {surface: jimbi, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: impf, surface: mbi}]}]
+      translations:
+        en: Where do you come from?
+  - line:
+      speaker: bayan
+      forms:
+        mnc-Mong/standard:
+          text: ᠪᡳ ᡨᠣᡴᠰᠣ ᠴᡳ ᠵᡳᠮᠪᡳ᠉ ᠮᡳᠨᡳ ᠪᠣᠣ ᡨᠣᡴᠰᠣ ᡩᡝ ᠪᡳ᠉
+          tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡨᠣᡴᠰᠣ, lexeme: tokso, readings: {mollendorff: tokso}}, {surface: ᠴᡳ, lexeme: ci, readings: {mollendorff: ci}}, {surface: ᠵᡳᠮᠪᡳ,
+              lexemes: [{lexeme: jimbi, surface: ᠵᡳ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: jimbi}}, {surface: ᠮᡳᠨᡳ, lexeme: bi, feats: {Case: Gen}, readings: {mollendorff: mini}},
+            {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᡨᠣᡴᠰᠣ, lexeme: tokso, readings: {mollendorff: tokso}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳ,
+              lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+        mnc-Latn/mollendorff:
+          text: bi tokso ci jimbi. mini boo tokso de bi.
+          tokens: [{surface: bi, lexeme: bi}, {surface: tokso, lexeme: tokso}, {surface: ci, lexeme: ci}, {surface: jimbi, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: impf, surface: mbi}]},
+            {surface: mini, lexeme: bi, feats: {Case: Gen}}, {surface: boo, lexeme: boo}, {surface: tokso, lexeme: tokso}, {surface: de, lexeme: de}, {surface: bi, lexemes: [{lexeme: bimbi, base: true},
+                {lexeme: impf}]}]
+      translations:
+        en: I come from the village. My house is in the village.
+  - choose:
+      prompt:
+        en: Where is Bayan's house?
+      options:
+      - en: In the village
+      - en: In the city
+      - en: On the mountain
+      answer: 0
+  - line:
+      speaker: dorgon
+      forms:
+        mnc-Mong/standard:
+          text: ᠮᡳᠨᡳ ᠪᠣᠣ ᡥᡝᠴᡝᠨ ᡩᡝ ᠪᡳ᠉
+          tokens: [{surface: ᠮᡳᠨᡳ, lexeme: bi, feats: {Case: Gen}, readings: {mollendorff: mini}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᡥᡝᠴᡝᠨ, lexeme: hecen, readings: {
+                mollendorff: hecen}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+        mnc-Latn/mollendorff:
+          text: mini boo hecen de bi.
+          tokens: [{surface: mini, lexeme: bi, feats: {Case: Gen}}, {surface: boo, lexeme: boo}, {surface: hecen, lexeme: hecen}, {surface: de, lexeme: de}, {surface: bi, lexemes: [{lexeme: bimbi, base: true},
+                {lexeme: impf}]}]
+      translations:
+        en: My house is in the city.
+  - choose:
+      prompt:
+        en: Where are they both going?
+      options:
+      - en: To the city
+      - en: To the village
+      - en: To the river
+      answer: 0

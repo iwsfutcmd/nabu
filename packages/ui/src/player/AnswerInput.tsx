@@ -18,7 +18,7 @@ import { useId, useLayoutEffect, useRef, type CSSProperties, type JSX, type Keyb
 import { useIsTarget, useOrthography, useTranslator } from "../context.tsx";
 import { useFonts } from "../fonts.ts";
 import { keyboardHint } from "../keyboard.ts";
-import { T } from "../T.tsx";
+import { alwaysVertical, T } from "../T.tsx";
 import styles from "./Player.module.css";
 
 const ZWNJ = "\u200c";
@@ -187,6 +187,7 @@ export const AnswerInput = ({
           } as CSSProperties
         }
         data-target={target ? "" : undefined}
+        data-vertical={alwaysVertical(profile, base)}
         value={value}
         lang={base.lang}
         {...keyboardHint(base.lang, profile)}

@@ -1,0 +1,570 @@
+# Closed-first track, vocabulary unit (mnc; docs/rules/mnc-closed.md): the Manchus' foundation myth, the main
+# track's unit 10 (its sentences and story) as it is.
+# Written by the course's generator (reference library: nabu/notes/mnc/generator, cvspecs.py, from the main
+# track's specs); drafted by an LLM, every sentence REVIEW.
+id: cv08
+title:
+  en: The three heavenly maidens
+cefr: A2
+phase: vocabulary
+nodes:
+- id: mnc.cv08.maidens
+  kind: lesson
+  introduces:
+  - lexeme:julgei
+  - lexeme:enggulen
+  - lexeme:jenggulen
+  - lexeme:fekulen
+- id: mnc.cv08.lake
+  kind: lesson
+  introduces:
+  - lexeme:bukūri
+  - lexeme:omo
+  - lexeme:bulhūri
+  - lexeme:ebišembi
+  - lexeme:bolgo
+- id: mnc.cv08.magpie
+  kind: lesson
+  introduces:
+  - lexeme:saksaha
+  - lexeme:tubihe
+  - lexeme:gajimbi
+  - lexeme:sindambi
+  - lexeme:angga
+  - lexeme:nunggembi
+- id: mnc.cv08.son
+  kind: lesson
+  introduces:
+  - lexeme:banjimbi
+  - lexeme:yongšon
+  - lexeme:aisin
+  - lexeme:gioro
+  - lexeme:hala
+  - lexeme:hūwašambi
+- id: mnc.cv08.may
+  kind: lesson
+  introduces:
+  - lexeme:elhe
+- {id: mnc.cv08.story, kind: story}
+sentences:
+- id: s.cv08.1
+  node: mnc.cv08.maidens
+  forms:
+    mnc-Mong/standard:
+      text: "ᠠᠪᡴᠠ ᡳ\u180b ᠰᠠᡵᡤᠠᠨ ᠵᡠᡳ ᠰᠠᡳᡴᠠᠨ᠉"
+      tokens: [{surface: ᠠᠪᡴᠠ, lexeme: abka, readings: {mollendorff: abka}}, {surface: "ᡳ\u180b", lexeme: i.gen, readings: {mollendorff: i}}, {surface: ᠰᠠᡵᡤᠠᠨ, lexeme: sargan, readings: {mollendorff: sargan}},
+        {surface: ᠵᡠᡳ, lexeme: jui, readings: {mollendorff: jui}}, {surface: ᠰᠠᡳᡴᠠᠨ, lexeme: saikan, readings: {mollendorff: saikan}}]
+      reverse: ᠠᠪᡴᠠ ᡳ ᠰᠠᡵᡤᠠᠨ ᠵᡠᡳ ᠰᠠᡳᡴᠠᠨ
+    mnc-Latn/mollendorff:
+      text: abka i sargan jui saikan.
+      tokens: [{surface: abka, lexeme: abka}, {surface: i, lexeme: i.gen}, {surface: sargan, lexeme: sargan}, {surface: jui, lexeme: jui}, {surface: saikan, lexeme: saikan}]
+      reverse: abka i sargan jui saikan
+  translations:
+    en: |-
+      The (daughter|maiden|girl) of heaven is (beautiful|lovely|pretty).
+      The heavenly (maiden|daughter) is (beautiful|lovely|pretty).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv08.2
+  node: mnc.cv08.maidens
+  forms:
+    mnc-Mong/standard:
+      text: "ᠵᡠᠯᡤᡝᡳ᠈ ᡳᠯᠠᠨ ᠠᠪᡴᠠ ᡳ\u180b ᠰᠠᡵᡤᠠᠨ ᠵᡠᡳ ᠪᡳᡥᡝ᠉"
+      tokens: [{surface: ᠵᡠᠯᡤᡝᡳ, lexeme: julgei, readings: {mollendorff: julgei}}, {surface: ᡳᠯᠠᠨ, lexeme: ilan, readings: {mollendorff: ilan}}, {surface: ᠠᠪᡴᠠ, lexeme: abka, readings: {mollendorff: abka}},
+        {surface: "ᡳ\u180b", lexeme: i.gen, readings: {mollendorff: i}}, {surface: ᠰᠠᡵᡤᠠᠨ, lexeme: sargan, readings: {mollendorff: sargan}}, {surface: ᠵᡠᡳ, lexeme: jui, readings: {mollendorff: jui}}, {surface: ᠪᡳᡥᡝ,
+          lexemes: [{lexeme: bimbi, surface: ᠪᡳ, base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: bihe}}]
+      reverse: ᠵᡠᠯᡤᡝᡳ ᡳᠯᠠᠨ ᠠᠪᡴᠠ ᡳ ᠰᠠᡵᡤᠠᠨ ᠵᡠᡳ ᠪᡳᡥᡝ
+    mnc-Latn/mollendorff:
+      text: julgei, ilan abka i sargan jui bihe.
+      tokens: [{surface: julgei, lexeme: julgei}, {surface: ilan, lexeme: ilan}, {surface: abka, lexeme: abka}, {surface: i, lexeme: i.gen}, {surface: sargan, lexeme: sargan}, {surface: jui, lexeme: jui},
+        {surface: bihe, lexemes: [{lexeme: bimbi, surface: bi, base: true}, {lexeme: prf, surface: he}]}]
+      reverse: julgei ilan abka i sargan jui bihe
+  translations:
+    en: |-
+      (Long ago|In ancient times|Once upon a time), there were three (daughters|maidens) of heaven.
+      (Long ago|In ancient times|Once upon a time), there were three heavenly (maidens|daughters).
+      There were three (daughters|maidens) of heaven long ago.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv08.3
+  node: mnc.cv08.maidens
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᠮᠪᠠ ᠨᡳᠩᡤᡝ ᡝᠩᡤᡠᠯᡝᠨ᠉
+      tokens: [{surface: ᠠᠮᠪᠠ, lexeme: amba, readings: {mollendorff: amba}}, {surface: ᠨᡳᠩᡤᡝ, lexeme: ningge, readings: {mollendorff: ningge}}, {surface: ᡝᠩᡤᡠᠯᡝᠨ, lexeme: enggulen, readings: {mollendorff: Enggulen}}]
+      reverse: ᠠᠮᠪᠠ ᠨᡳᠩᡤᡝ ᡝᠩᡤᡠᠯᡝᠨ
+    mnc-Latn/mollendorff:
+      text: amba ningge Enggulen.
+      tokens: [{surface: amba, lexeme: amba}, {surface: ningge, lexeme: ningge}, {surface: Enggulen, lexeme: enggulen}]
+      reverse: amba ningge Enggulen
+  translations:
+    en: The (eldest|oldest) [one] (was|is) Enggulen.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv08.4
+  node: mnc.cv08.maidens
+  forms:
+    mnc-Mong/standard:
+      text: ᠵᠠᡳ ᠨᡳᠩᡤᡝ ᠵᡝᠩᡤᡠᠯᡝᠨ᠉
+      tokens: [{surface: ᠵᠠᡳ, lexeme: jai, readings: {mollendorff: jai}}, {surface: ᠨᡳᠩᡤᡝ, lexeme: ningge, readings: {mollendorff: ningge}}, {surface: ᠵᡝᠩᡤᡠᠯᡝᠨ, lexeme: jenggulen, readings: {mollendorff: Jenggulen}}]
+      reverse: ᠵᠠᡳ ᠨᡳᠩᡤᡝ ᠵᡝᠩᡤᡠᠯᡝᠨ
+    mnc-Latn/mollendorff:
+      text: jai ningge Jenggulen.
+      tokens: [{surface: jai, lexeme: jai}, {surface: ningge, lexeme: ningge}, {surface: Jenggulen, lexeme: jenggulen}]
+      reverse: jai ningge Jenggulen
+  translations:
+    en: The second [one] (was|is) Jenggulen.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv08.5
+  node: mnc.cv08.maidens
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᠵᡳᡤᡝ ᠨᡳᠩᡤᡝ ᡶᡝᡴᡠᠯᡝᠨ᠉
+      tokens: [{surface: ᠠᠵᡳᡤᡝ, lexeme: ajige, readings: {mollendorff: ajige}}, {surface: ᠨᡳᠩᡤᡝ, lexeme: ningge, readings: {mollendorff: ningge}}, {surface: ᡶᡝᡴᡠᠯᡝᠨ, lexeme: fekulen, readings: {mollendorff: Fekulen}}]
+      reverse: ᠠᠵᡳᡤᡝ ᠨᡳᠩᡤᡝ ᡶᡝᡴᡠᠯᡝᠨ
+    mnc-Latn/mollendorff:
+      text: ajige ningge Fekulen.
+      tokens: [{surface: ajige, lexeme: ajige}, {surface: ningge, lexeme: ningge}, {surface: Fekulen, lexeme: fekulen}]
+      reverse: ajige ningge Fekulen
+  translations:
+    en: The youngest [one] (was|is) Fekulen.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv08.6
+  node: mnc.cv08.lake
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡠᡴᡡᡵᡳ ᠠᠯᡳᠨ ᡩᡝ ᡝᠮᡠ ᠣᠮᠣ ᠪᡳ᠉
+      tokens: [{surface: ᠪᡠᡴᡡᡵᡳ, lexeme: bukūri, readings: {mollendorff: Bukūri}}, {surface: ᠠᠯᡳᠨ, lexeme: alin, readings: {mollendorff: alin}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {
+          surface: ᡝᠮᡠ, lexeme: emu, readings: {mollendorff: emu}}, {surface: ᠣᠮᠣ, lexeme: omo, readings: {mollendorff: omo}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {
+            mollendorff: bi}}]
+      reverse: ᠪᡠᡴᡡᡵᡳ ᠠᠯᡳᠨ ᡩᡝ ᡝᠮᡠ ᠣᠮᠣ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: Bukūri alin de emu omo bi.
+      tokens: [{surface: Bukūri, lexeme: bukūri}, {surface: alin, lexeme: alin}, {surface: de, lexeme: de}, {surface: emu, lexeme: emu}, {surface: omo, lexeme: omo}, {surface: bi, lexemes: [{lexeme: bimbi,
+              base: true}, {lexeme: impf}]}]
+      reverse: Bukūri alin de emu omo bi
+  translations:
+    en: |-
+      (On|At) (Mount Bukūri|the Bukūri mountain) there is a lake.
+      There is a lake (on|at) (Mount Bukūri|the Bukūri mountain).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv08.7
+  node: mnc.cv08.lake
+  forms:
+    mnc-Mong/standard:
+      text: "ᠣᠮᠣ ᡳ\u180b ᡤᡝᠪᡠ ᠪᡠᠯᡥᡡᡵᡳ᠉"
+      tokens: [{surface: ᠣᠮᠣ, lexeme: omo, readings: {mollendorff: omo}}, {surface: "ᡳ\u180b", lexeme: i.gen, readings: {mollendorff: i}}, {surface: ᡤᡝᠪᡠ, lexeme: gebu, readings: {mollendorff: gebu}}, {surface: ᠪᡠᠯᡥᡡᡵᡳ,
+          lexeme: bulhūri, readings: {mollendorff: Bulhūri}}]
+      reverse: ᠣᠮᠣ ᡳ ᡤᡝᠪᡠ ᠪᡠᠯᡥᡡᡵᡳ
+    mnc-Latn/mollendorff:
+      text: omo i gebu Bulhūri.
+      tokens: [{surface: omo, lexeme: omo}, {surface: i, lexeme: i.gen}, {surface: gebu, lexeme: gebu}, {surface: Bulhūri, lexeme: bulhūri}]
+      reverse: omo i gebu Bulhūri
+  translations:
+    en: |-
+      The (lake's name|name of the lake) is Bulhūri.
+      The lake is called Bulhūri.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv08.8
+  node: mnc.cv08.lake
+  forms:
+    mnc-Mong/standard:
+      text: ᡳᠯᠠᠨ ᠰᠠᡵᡤᠠᠨ ᠵᡠᡳ ᠣᠮᠣ ᡩᡝ ᡝᠪᡳᡧᡝᡥᡝ᠉
+      tokens: [{surface: ᡳᠯᠠᠨ, lexeme: ilan, readings: {mollendorff: ilan}}, {surface: ᠰᠠᡵᡤᠠᠨ, lexeme: sargan, readings: {mollendorff: sargan}}, {surface: ᠵᡠᡳ, lexeme: jui, readings: {mollendorff: jui}},
+        {surface: ᠣᠮᠣ, lexeme: omo, readings: {mollendorff: omo}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᡝᠪᡳᡧᡝᡥᡝ, lexemes: [{lexeme: ebišembi, surface: ᡝᠪᡳᡧᡝ, base: true}, {
+              lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: ebišehe}}]
+      reverse: ᡳᠯᠠᠨ ᠰᠠᡵᡤᠠᠨ ᠵᡠᡳ ᠣᠮᠣ ᡩᡝ ᡝᠪᡳᡧᡝᡥᡝ
+    mnc-Latn/mollendorff:
+      text: ilan sargan jui omo de ebišehe.
+      tokens: [{surface: ilan, lexeme: ilan}, {surface: sargan, lexeme: sargan}, {surface: jui, lexeme: jui}, {surface: omo, lexeme: omo}, {surface: de, lexeme: de}, {surface: ebišehe, lexemes: [{lexeme: ebišembi,
+              surface: ebiše, base: true}, {lexeme: prf, surface: he}]}]
+      reverse: ilan sargan jui omo de ebišehe
+  translations:
+    en: The three (maidens|girls|daughters) (bathed|swam) in the lake.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv08.9
+  node: mnc.cv08.lake
+  forms:
+    mnc-Mong/standard:
+      text: "ᠣᠮᠣ ᡳ\u180b ᠮᡠᡴᡝ ᠪᠣᠯᡤᠣ᠉"
+      tokens: [{surface: ᠣᠮᠣ, lexeme: omo, readings: {mollendorff: omo}}, {surface: "ᡳ\u180b", lexeme: i.gen, readings: {mollendorff: i}}, {surface: ᠮᡠᡴᡝ, lexeme: muke, readings: {mollendorff: muke}}, {surface: ᠪᠣᠯᡤᠣ,
+          lexeme: bolgo, readings: {mollendorff: bolgo}}]
+      reverse: ᠣᠮᠣ ᡳ ᠮᡠᡴᡝ ᠪᠣᠯᡤᠣ
+    mnc-Latn/mollendorff:
+      text: omo i muke bolgo.
+      tokens: [{surface: omo, lexeme: omo}, {surface: i, lexeme: i.gen}, {surface: muke, lexeme: muke}, {surface: bolgo, lexeme: bolgo}]
+      reverse: omo i muke bolgo
+  translations:
+    en: The (lake's water|water of the lake) is (clean|pure|clear).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv08.10
+  node: mnc.cv08.magpie
+  forms:
+    mnc-Mong/standard:
+      text: ᡝᠮᡠ ᠰᠠᡴᠰᠠᡥᠠ ᡩᡝᠶᡝᠮᡝ ᠵᡳᡥᡝ᠉
+      tokens: [{surface: ᡝᠮᡠ, lexeme: emu, readings: {mollendorff: emu}}, {surface: ᠰᠠᡴᠰᠠᡥᠠ, lexeme: saksaha, readings: {mollendorff: saksaha}}, {surface: ᡩᡝᠶᡝᠮᡝ, lexemes: [{lexeme: deyembi, surface: ᡩᡝᠶᡝ,
+              base: true}, {lexeme: cvb.impf, surface: ᠮᡝ}], readings: {mollendorff: deyeme}}, {surface: ᠵᡳᡥᡝ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ, base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {
+            mollendorff: jihe}}]
+      reverse: ᡝᠮᡠ ᠰᠠᡴᠰᠠᡥᠠ ᡩᡝᠶᡝᠮᡝ ᠵᡳᡥᡝ
+    mnc-Latn/mollendorff:
+      text: emu saksaha deyeme jihe.
+      tokens: [{surface: emu, lexeme: emu}, {surface: saksaha, lexeme: saksaha}, {surface: deyeme, lexemes: [{lexeme: deyembi, surface: deye, base: true}, {lexeme: cvb.impf, surface: me}]}, {surface: jihe,
+          lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: prf, surface: he}]}]
+      reverse: emu saksaha deyeme jihe
+  translations:
+    en: |-
+      A magpie came flying(| by).
+      A magpie flew (in|over|by).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv08.11
+  node: mnc.cv08.magpie
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᠠᡴᠰᠠᡥᠠ ᡶᡠᠯᡤᡳᠶᠠᠨ ᡨᡠᠪᡳᡥᡝ ᡤᠠᠵᡳᡥᠠ᠉
+      tokens: [{surface: ᠰᠠᡴᠰᠠᡥᠠ, lexeme: saksaha, readings: {mollendorff: saksaha}}, {surface: ᡶᡠᠯᡤᡳᠶᠠᠨ, lexeme: fulgiyan, readings: {mollendorff: fulgiyan}}, {surface: ᡨᡠᠪᡳᡥᡝ, lexeme: tubihe, readings: {
+            mollendorff: tubihe}}, {surface: ᡤᠠᠵᡳᡥᠠ, lexemes: [{lexeme: gajimbi, surface: ᡤᠠᠵᡳ, base: true}, {lexeme: prf, surface: ᡥᠠ}], readings: {mollendorff: gajiha}}]
+      reverse: ᠰᠠᡴᠰᠠᡥᠠ ᡶᡠᠯᡤᡳᠶᠠᠨ ᡨᡠᠪᡳᡥᡝ ᡤᠠᠵᡳᡥᠠ
+    mnc-Latn/mollendorff:
+      text: saksaha fulgiyan tubihe gajiha.
+      tokens: [{surface: saksaha, lexeme: saksaha}, {surface: fulgiyan, lexeme: fulgiyan}, {surface: tubihe, lexeme: tubihe}, {surface: gajiha, lexemes: [{lexeme: gajimbi, surface: gaji, base: true}, {
+              lexeme: prf, surface: ha}]}]
+      reverse: saksaha fulgiyan tubihe gajiha
+  translations:
+    en: The magpie brought a red fruit.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv08.12
+  node: mnc.cv08.magpie
+  forms:
+    mnc-Mong/standard:
+      text: "ᠰᠠᡴᠰᠠᡥᠠ ᡨᡠᠪᡳᡥᡝ ᠪᡝ ᡶᡝᡴᡠᠯᡝᠨ ᡳ\u180b ᡝᡨᡠᡴᡠ ᡩᡝ ᠰᡳᠨᡩᠠᡥᠠ᠉"
+      tokens: [{surface: ᠰᠠᡴᠰᠠᡥᠠ, lexeme: saksaha, readings: {mollendorff: saksaha}}, {surface: ᡨᡠᠪᡳᡥᡝ, lexeme: tubihe, readings: {mollendorff: tubihe}}, {surface: ᠪᡝ, lexeme: be.acc, readings: {mollendorff: be}},
+        {surface: ᡶᡝᡴᡠᠯᡝᠨ, lexeme: fekulen, readings: {mollendorff: Fekulen}}, {surface: "ᡳ\u180b", lexeme: i.gen, readings: {mollendorff: i}}, {surface: ᡝᡨᡠᡴᡠ, lexeme: etuku, readings: {mollendorff: etuku}},
+        {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠰᡳᠨᡩᠠᡥᠠ, lexemes: [{lexeme: sindambi, surface: ᠰᡳᠨᡩᠠ, base: true}, {lexeme: prf, surface: ᡥᠠ}], readings: {mollendorff: sindaha}}]
+      reverse: ᠰᠠᡴᠰᠠᡥᠠ ᡨᡠᠪᡳᡥᡝ ᠪᡝ ᡶᡝᡴᡠᠯᡝᠨ ᡳ ᡝᡨᡠᡴᡠ ᡩᡝ ᠰᡳᠨᡩᠠᡥᠠ
+    mnc-Latn/mollendorff:
+      text: saksaha tubihe be Fekulen i etuku de sindaha.
+      tokens: [{surface: saksaha, lexeme: saksaha}, {surface: tubihe, lexeme: tubihe}, {surface: be, lexeme: be.acc}, {surface: Fekulen, lexeme: fekulen}, {surface: i, lexeme: i.gen}, {surface: etuku, lexeme: etuku},
+        {surface: de, lexeme: de}, {surface: sindaha, lexemes: [{lexeme: sindambi, surface: sinda, base: true}, {lexeme: prf, surface: ha}]}]
+      reverse: saksaha tubihe be Fekulen i etuku de sindaha
+  translations:
+    en: The magpie (put|placed|laid) the fruit on Fekulen's (clothes|robe|garment).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv08.13
+  node: mnc.cv08.magpie
+  forms:
+    mnc-Mong/standard:
+      text: ᡶᡝᡴᡠᠯᡝᠨ ᡨᡠᠪᡳᡥᡝ ᠪᡝ ᠠᠩᡤᠠ ᡩᡝ ᠰᡳᠨᡩᠠᡥᠠ᠉
+      tokens: [{surface: ᡶᡝᡴᡠᠯᡝᠨ, lexeme: fekulen, readings: {mollendorff: Fekulen}}, {surface: ᡨᡠᠪᡳᡥᡝ, lexeme: tubihe, readings: {mollendorff: tubihe}}, {surface: ᠪᡝ, lexeme: be.acc, readings: {mollendorff: be}},
+        {surface: ᠠᠩᡤᠠ, lexeme: angga, readings: {mollendorff: angga}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠰᡳᠨᡩᠠᡥᠠ, lexemes: [{lexeme: sindambi, surface: ᠰᡳᠨᡩᠠ, base: true},
+            {lexeme: prf, surface: ᡥᠠ}], readings: {mollendorff: sindaha}}]
+      reverse: ᡶᡝᡴᡠᠯᡝᠨ ᡨᡠᠪᡳᡥᡝ ᠪᡝ ᠠᠩᡤᠠ ᡩᡝ ᠰᡳᠨᡩᠠᡥᠠ
+    mnc-Latn/mollendorff:
+      text: Fekulen tubihe be angga de sindaha.
+      tokens: [{surface: Fekulen, lexeme: fekulen}, {surface: tubihe, lexeme: tubihe}, {surface: be, lexeme: be.acc}, {surface: angga, lexeme: angga}, {surface: de, lexeme: de}, {surface: sindaha, lexemes: [
+            {lexeme: sindambi, surface: sinda, base: true}, {lexeme: prf, surface: ha}]}]
+      reverse: Fekulen tubihe be angga de sindaha
+  translations:
+    en: Fekulen (put|placed) the fruit (in|into) her mouth.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv08.14
+  node: mnc.cv08.magpie
+  forms:
+    mnc-Mong/standard:
+      text: ᡳ ᡨᡠᠪᡳᡥᡝ ᠪᡝ ᠨᡠᠩᡤᡝᡥᡝ᠉
+      tokens: [{surface: ᡳ, lexeme: i, readings: {mollendorff: i}}, {surface: ᡨᡠᠪᡳᡥᡝ, lexeme: tubihe, readings: {mollendorff: tubihe}}, {surface: ᠪᡝ, lexeme: be.acc, readings: {mollendorff: be}}, {surface: ᠨᡠᠩᡤᡝᡥᡝ,
+          lexemes: [{lexeme: nunggembi, surface: ᠨᡠᠩᡤᡝ, base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: nunggehe}}]
+      reverse: |-
+        ᡳ ᡨᡠᠪᡳᡥᡝ ᠪᡝ ᠨᡠᠩᡤᡝᡥᡝ
+        ᡨᡠᠪᡳᡥᡝ ᠪᡝ ᠨᡠᠩᡤᡝᡥᡝ
+        ᡨᡝᡵᡝ ᡨᡠᠪᡳᡥᡝ ᠪᡝ ᠨᡠᠩᡤᡝᡥᡝ
+    mnc-Latn/mollendorff:
+      text: i tubihe be nunggehe.
+      tokens: [{surface: i, lexeme: i}, {surface: tubihe, lexeme: tubihe}, {surface: be, lexeme: be.acc}, {surface: nunggehe, lexemes: [{lexeme: nunggembi, surface: nungge, base: true}, {lexeme: prf, surface: he}]}]
+      reverse: |-
+        i tubihe be nunggehe
+        tubihe be nunggehe
+        tere tubihe be nunggehe
+  translations:
+    en: (She|He) swallowed the fruit.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv08.15
+  node: mnc.cv08.son
+  forms:
+    mnc-Mong/standard:
+      text: ᡶᡝᡴᡠᠯᡝᠨ ᡝᠮᡠ ᡥᠠᡥᠠ ᠵᡠᡳ ᠪᠠᠨᠵᡳᡥᠠ᠉
+      tokens: [{surface: ᡶᡝᡴᡠᠯᡝᠨ, lexeme: fekulen, readings: {mollendorff: Fekulen}}, {surface: ᡝᠮᡠ, lexeme: emu, readings: {mollendorff: emu}}, {surface: ᡥᠠᡥᠠ, lexeme: haha, readings: {mollendorff: haha}},
+        {surface: ᠵᡠᡳ, lexeme: jui, readings: {mollendorff: jui}}, {surface: ᠪᠠᠨᠵᡳᡥᠠ, lexemes: [{lexeme: banjimbi, surface: ᠪᠠᠨᠵᡳ, base: true}, {lexeme: prf, surface: ᡥᠠ}], readings: {mollendorff: banjiha}}]
+      reverse: ᡶᡝᡴᡠᠯᡝᠨ ᡝᠮᡠ ᡥᠠᡥᠠ ᠵᡠᡳ ᠪᠠᠨᠵᡳᡥᠠ
+    mnc-Latn/mollendorff:
+      text: Fekulen emu haha jui banjiha.
+      tokens: [{surface: Fekulen, lexeme: fekulen}, {surface: emu, lexeme: emu}, {surface: haha, lexeme: haha}, {surface: jui, lexeme: jui}, {surface: banjiha, lexemes: [{lexeme: banjimbi, surface: banji,
+              base: true}, {lexeme: prf, surface: ha}]}]
+      reverse: Fekulen emu haha jui banjiha
+  translations:
+    en: Fekulen (gave birth to|bore|had) a (son|boy|baby boy).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv08.16
+  node: mnc.cv08.son
+  forms:
+    mnc-Mong/standard:
+      text: "ᠵᡠᡳ ᡳ\u180b ᡤᡝᠪᡠ ᠪᡠᡴᡡᡵᡳ ᠶᠣᠩᡧᠣᠨ᠉"
+      tokens: [{surface: ᠵᡠᡳ, lexeme: jui, readings: {mollendorff: jui}}, {surface: "ᡳ\u180b", lexeme: i.gen, readings: {mollendorff: i}}, {surface: ᡤᡝᠪᡠ, lexeme: gebu, readings: {mollendorff: gebu}}, {surface: ᠪᡠᡴᡡᡵᡳ,
+          lexeme: bukūri, readings: {mollendorff: Bukūri}}, {surface: ᠶᠣᠩᡧᠣᠨ, lexeme: yongšon, readings: {mollendorff: Yongšon}}]
+      reverse: ᠵᡠᡳ ᡳ ᡤᡝᠪᡠ ᠪᡠᡴᡡᡵᡳ ᠶᠣᠩᡧᠣᠨ
+    mnc-Latn/mollendorff:
+      text: jui i gebu Bukūri Yongšon.
+      tokens: [{surface: jui, lexeme: jui}, {surface: i, lexeme: i.gen}, {surface: gebu, lexeme: gebu}, {surface: Bukūri, lexeme: bukūri}, {surface: Yongšon, lexeme: yongšon}]
+      reverse: jui i gebu Bukūri Yongšon
+  translations:
+    en: |-
+      The (child's|boy's|son's) name (was|is) Bukūri Yongšon.
+      The (child|boy|son) was called Bukūri Yongšon.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv08.17
+  node: mnc.cv08.son
+  forms:
+    mnc-Mong/standard:
+      text: ᡝᡵᡝ ᠠᡳᠰᡳᠨ ᡤᡳᠣᡵᠣ᠉
+      tokens: [{surface: ᡝᡵᡝ, lexeme: ere, readings: {mollendorff: ere}}, {surface: ᠠᡳᠰᡳᠨ, lexeme: aisin, readings: {mollendorff: Aisin}}, {surface: ᡤᡳᠣᡵᠣ, lexeme: gioro, readings: {mollendorff: Gioro}}]
+      reverse: ᡝᡵᡝ ᠠᡳᠰᡳᠨ ᡤᡳᠣᡵᠣ
+    mnc-Latn/mollendorff:
+      text: ere Aisin Gioro.
+      tokens: [{surface: ere, lexeme: ere}, {surface: Aisin, lexeme: aisin}, {surface: Gioro, lexeme: gioro}]
+      reverse: ere Aisin Gioro
+  translations:
+    en: (This is|This's|That is|That's) Aisin Gioro.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv08.18
+  node: mnc.cv08.son
+  forms:
+    mnc-Mong/standard:
+      text: ᡳᠨᡳ ᡥᠠᠯᠠ ᠠᡳᠰᡳᠨ ᡤᡳᠣᡵᠣ᠉
+      tokens: [{surface: ᡳᠨᡳ, lexeme: i, feats: {Case: Gen}, readings: {mollendorff: ini}}, {surface: ᡥᠠᠯᠠ, lexeme: hala, readings: {mollendorff: hala}}, {surface: ᠠᡳᠰᡳᠨ, lexeme: aisin, readings: {mollendorff: Aisin}},
+        {surface: ᡤᡳᠣᡵᠣ, lexeme: gioro, readings: {mollendorff: Gioro}}]
+      reverse: ᡳᠨᡳ ᡥᠠᠯᠠ ᠠᡳᠰᡳᠨ ᡤᡳᠣᡵᠣ
+    mnc-Latn/mollendorff:
+      text: ini hala Aisin Gioro.
+      tokens: [{surface: ini, lexeme: i, feats: {Case: Gen}}, {surface: hala, lexeme: hala}, {surface: Aisin, lexeme: aisin}, {surface: Gioro, lexeme: gioro}]
+      reverse: ini hala Aisin Gioro
+  translations:
+    en: His (clan|surname|family name|clan name) (was|is) Aisin Gioro.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv08.19
+  node: mnc.cv08.son
+  forms:
+    mnc-Mong/standard:
+      text: ᠵᡠᡳ ᡥᡡᡩᡠᠨ ᡥᡡᠸᠠᡧᠠᡥᠠ᠉
+      tokens: [{surface: ᠵᡠᡳ, lexeme: jui, readings: {mollendorff: jui}}, {surface: ᡥᡡᡩᡠᠨ, lexeme: hūdun, readings: {mollendorff: hūdun}}, {surface: ᡥᡡᠸᠠᡧᠠᡥᠠ, lexemes: [{lexeme: hūwašambi, surface: ᡥᡡᠸᠠᡧᠠ,
+              base: true}, {lexeme: prf, surface: ᡥᠠ}], readings: {mollendorff: hūwašaha}}]
+      reverse: ᠵᡠᡳ ᡥᡡᡩᡠᠨ ᡥᡡᠸᠠᡧᠠᡥᠠ
+    mnc-Latn/mollendorff:
+      text: jui hūdun hūwašaha.
+      tokens: [{surface: jui, lexeme: jui}, {surface: hūdun, lexeme: hūdun}, {surface: hūwašaha, lexemes: [{lexeme: hūwašambi, surface: hūwaša, base: true}, {lexeme: prf, surface: ha}]}]
+      reverse: jui hūdun hūwašaha
+  translations:
+    en: The (child|boy|son) grew up (quickly|fast).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv08.20
+  node: mnc.cv08.may
+  forms:
+    mnc-Mong/standard:
+      text: ᠵᡠᡳ ᡥᡡᠸᠠᡧᠠᡴᡳᠨᡳ᠉
+      tokens: [{surface: ᠵᡠᡳ, lexeme: jui, readings: {mollendorff: jui}}, {surface: ᡥᡡᠸᠠᡧᠠᡴᡳᠨᡳ, lexemes: [{lexeme: hūwašambi, surface: ᡥᡡᠸᠠᡧᠠ, base: true}, {lexeme: jus, surface: ᡴᡳᠨᡳ}], readings: {mollendorff: hūwašakini}}]
+      reverse: ᠵᡠᡳ ᡥᡡᠸᠠᡧᠠᡴᡳᠨᡳ
+    mnc-Latn/mollendorff:
+      text: jui hūwašakini!
+      tokens: [{surface: jui, lexeme: jui}, {surface: hūwašakini, lexemes: [{lexeme: hūwašambi, surface: hūwaša, base: true}, {lexeme: jus, surface: kini}]}]
+      reverse: jui hūwašakini
+  translations:
+    en: |-
+      May the (child|boy|son) grow up!
+      Let the (child|boy|son) grow up!
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv08.21
+  node: mnc.cv08.may
+  forms:
+    mnc-Mong/standard:
+      text: ᡤᡠᡵᡠᠨ ᡝᠯᡥᡝ ᠣᡴᡳᠨᡳ᠉
+      tokens: [{surface: ᡤᡠᡵᡠᠨ, lexeme: gurun, readings: {mollendorff: gurun}}, {surface: ᡝᠯᡥᡝ, lexeme: elhe, readings: {mollendorff: elhe}}, {surface: ᠣᡴᡳᠨᡳ, lexemes: [{lexeme: ombi, surface: ᠣ, base: true},
+            {lexeme: jus, surface: ᡴᡳᠨᡳ}], readings: {mollendorff: okini}}]
+      reverse: ᡤᡠᡵᡠᠨ ᡝᠯᡥᡝ ᠣᡴᡳᠨᡳ
+    mnc-Latn/mollendorff:
+      text: gurun elhe okini!
+      tokens: [{surface: gurun, lexeme: gurun}, {surface: elhe, lexeme: elhe}, {surface: okini, lexemes: [{lexeme: ombi, surface: o, base: true}, {lexeme: jus, surface: kini}]}]
+      reverse: gurun elhe okini
+  translations:
+    en: |-
+      May the (country|state|nation) be at peace!
+      May the (country|state|nation) be peaceful!
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv08.22
+  node: mnc.cv08.may
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᠮᠠ ᠵᡳᡴᡳᠨᡳ᠉
+      tokens: [{surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᠵᡳᡴᡳᠨᡳ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ, base: true}, {lexeme: jus, surface: ᡴᡳᠨᡳ}], readings: {mollendorff: jikini}}]
+      reverse: ᠠᠮᠠ ᠵᡳᡴᡳᠨᡳ
+    mnc-Latn/mollendorff:
+      text: ama jikini.
+      tokens: [{surface: ama, lexeme: ama}, {surface: jikini, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: jus, surface: kini}]}]
+      reverse: ama jikini
+  translations:
+    en: |-
+      Let (Father|Dad|my father) come.
+      May (Father|Dad|my father) come.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv08.23
+  node: mnc.cv08.may
+  forms:
+    mnc-Mong/standard:
+      text: "ᡤᡠᡵᡠᠨ ᡳ\u180b ᡥᠠᠨ ᡝᠯᡥᡝ ᠣᡴᡳᠨᡳ᠉"
+      tokens: [{surface: ᡤᡠᡵᡠᠨ, lexeme: gurun, readings: {mollendorff: gurun}}, {surface: "ᡳ\u180b", lexeme: i.gen, readings: {mollendorff: i}}, {surface: ᡥᠠᠨ, lexeme: han, readings: {mollendorff: han}}, {surface: ᡝᠯᡥᡝ,
+          lexeme: elhe, readings: {mollendorff: elhe}}, {surface: ᠣᡴᡳᠨᡳ, lexemes: [{lexeme: ombi, surface: ᠣ, base: true}, {lexeme: jus, surface: ᡴᡳᠨᡳ}], readings: {mollendorff: okini}}]
+      reverse: ᡤᡠᡵᡠᠨ ᡳ ᡥᠠᠨ ᡝᠯᡥᡝ ᠣᡴᡳᠨᡳ
+    mnc-Latn/mollendorff:
+      text: gurun i han elhe okini!
+      tokens: [{surface: gurun, lexeme: gurun}, {surface: i, lexeme: i.gen}, {surface: han, lexeme: han}, {surface: elhe, lexeme: elhe}, {surface: okini, lexemes: [{lexeme: ombi, surface: o, base: true},
+            {lexeme: jus, surface: kini}]}]
+      reverse: gurun i han elhe okini
+  translations:
+    en: |-
+      May the (emperor|khan) (|of the (state|country|nation) )be at peace!
+      May the (emperor|khan) (of the (state|country|nation) |)be well!
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+stories:
+- id: mnc.story.cv08
+  node: mnc.cv08.story
+  title:
+    en: Bukūri Yongšon
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+  characters:
+  - id: enggulen
+    name:
+      mnc-Mong/standard: ᡝᠩᡤᡠᠯᡝᠨ
+      mnc-Latn/mollendorff: Enggulen
+  - id: fekulen
+    name:
+      mnc-Mong/standard: ᡶᡝᡴᡠᠯᡝᠨ
+      mnc-Latn/mollendorff: Fekulen
+  steps:
+  - line:
+      forms:
+        mnc-Mong/standard:
+          text: "ᠵᡠᠯᡤᡝᡳ᠈ ᡳᠯᠠᠨ ᠠᠪᡴᠠ ᡳ\u180b ᠰᠠᡵᡤᠠᠨ ᠵᡠᡳ ᠪᡳᡥᡝ᠉"
+          tokens: [{surface: ᠵᡠᠯᡤᡝᡳ, lexeme: julgei, readings: {mollendorff: julgei}}, {surface: ᡳᠯᠠᠨ, lexeme: ilan, readings: {mollendorff: ilan}}, {surface: ᠠᠪᡴᠠ, lexeme: abka, readings: {mollendorff: abka}},
+            {surface: "ᡳ\u180b", lexeme: i.gen, readings: {mollendorff: i}}, {surface: ᠰᠠᡵᡤᠠᠨ, lexeme: sargan, readings: {mollendorff: sargan}}, {surface: ᠵᡠᡳ, lexeme: jui, readings: {mollendorff: jui}}, {surface: ᠪᡳᡥᡝ,
+              lexemes: [{lexeme: bimbi, surface: ᠪᡳ, base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: bihe}}]
+        mnc-Latn/mollendorff:
+          text: julgei, ilan abka i sargan jui bihe.
+          tokens: [{surface: julgei, lexeme: julgei}, {surface: ilan, lexeme: ilan}, {surface: abka, lexeme: abka}, {surface: i, lexeme: i.gen}, {surface: sargan, lexeme: sargan}, {surface: jui, lexeme: jui},
+            {surface: bihe, lexemes: [{lexeme: bimbi, surface: bi, base: true}, {lexeme: prf, surface: he}]}]
+      translations:
+        en: Long ago, there were three daughters of heaven.
+  - line:
+      forms:
+        mnc-Mong/standard:
+          text: ᡳᠯᠠᠨ ᠰᠠᡵᡤᠠᠨ ᠵᡠᡳ ᠪᡠᠯᡥᡡᡵᡳ ᠣᠮᠣ ᡩᡝ ᡝᠪᡳᡧᡝᡥᡝ᠉
+          tokens: [{surface: ᡳᠯᠠᠨ, lexeme: ilan, readings: {mollendorff: ilan}}, {surface: ᠰᠠᡵᡤᠠᠨ, lexeme: sargan, readings: {mollendorff: sargan}}, {surface: ᠵᡠᡳ, lexeme: jui, readings: {mollendorff: jui}},
+            {surface: ᠪᡠᠯᡥᡡᡵᡳ, lexeme: bulhūri, readings: {mollendorff: Bulhūri}}, {surface: ᠣᠮᠣ, lexeme: omo, readings: {mollendorff: omo}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᡝᠪᡳᡧᡝᡥᡝ,
+              lexemes: [{lexeme: ebišembi, surface: ᡝᠪᡳᡧᡝ, base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: ebišehe}}]
+        mnc-Latn/mollendorff:
+          text: ilan sargan jui Bulhūri omo de ebišehe.
+          tokens: [{surface: ilan, lexeme: ilan}, {surface: sargan, lexeme: sargan}, {surface: jui, lexeme: jui}, {surface: Bulhūri, lexeme: bulhūri}, {surface: omo, lexeme: omo}, {surface: de, lexeme: de},
+            {surface: ebišehe, lexemes: [{lexeme: ebišembi, surface: ebiše, base: true}, {lexeme: prf, surface: he}]}]
+      translations:
+        en: The three maidens bathed in Lake Bulhūri.
+  - line:
+      speaker: enggulen
+      forms:
+        mnc-Mong/standard:
+          text: "ᠣᠮᠣ ᡳ\u180b ᠮᡠᡴᡝ ᠪᠣᠯᡤᠣ᠉"
+          tokens: [{surface: ᠣᠮᠣ, lexeme: omo, readings: {mollendorff: omo}}, {surface: "ᡳ\u180b", lexeme: i.gen, readings: {mollendorff: i}}, {surface: ᠮᡠᡴᡝ, lexeme: muke, readings: {mollendorff: muke}}, {
+              surface: ᠪᠣᠯᡤᠣ, lexeme: bolgo, readings: {mollendorff: bolgo}}]
+        mnc-Latn/mollendorff:
+          text: omo i muke bolgo.
+          tokens: [{surface: omo, lexeme: omo}, {surface: i, lexeme: i.gen}, {surface: muke, lexeme: muke}, {surface: bolgo, lexeme: bolgo}]
+      translations:
+        en: The lake's water is clean.
+  - line:
+      forms:
+        mnc-Mong/standard:
+          text: ᡝᠮᡠ ᠰᠠᡴᠰᠠᡥᠠ ᡶᡠᠯᡤᡳᠶᠠᠨ ᡨᡠᠪᡳᡥᡝ ᡤᠠᠵᡳᡥᠠ᠉
+          tokens: [{surface: ᡝᠮᡠ, lexeme: emu, readings: {mollendorff: emu}}, {surface: ᠰᠠᡴᠰᠠᡥᠠ, lexeme: saksaha, readings: {mollendorff: saksaha}}, {surface: ᡶᡠᠯᡤᡳᠶᠠᠨ, lexeme: fulgiyan, readings: {mollendorff: fulgiyan}},
+            {surface: ᡨᡠᠪᡳᡥᡝ, lexeme: tubihe, readings: {mollendorff: tubihe}}, {surface: ᡤᠠᠵᡳᡥᠠ, lexemes: [{lexeme: gajimbi, surface: ᡤᠠᠵᡳ, base: true}, {lexeme: prf, surface: ᡥᠠ}], readings: {mollendorff: gajiha}}]
+        mnc-Latn/mollendorff:
+          text: emu saksaha fulgiyan tubihe gajiha.
+          tokens: [{surface: emu, lexeme: emu}, {surface: saksaha, lexeme: saksaha}, {surface: fulgiyan, lexeme: fulgiyan}, {surface: tubihe, lexeme: tubihe}, {surface: gajiha, lexemes: [{lexeme: gajimbi,
+                  surface: gaji, base: true}, {lexeme: prf, surface: ha}]}]
+      translations:
+        en: A magpie brought a red fruit.
+  - choose:
+      prompt:
+        en: What did the magpie bring?
+      options:
+      - en: A red fruit
+      - en: A white flower
+      - en: A fish
+      answer: 0
+  - line:
+      speaker: fekulen
+      forms:
+        mnc-Mong/standard:
+          text: ᡝᡵᡝ ᡨᡠᠪᡳᡥᡝ ᠰᠠᡳᡴᠠᠨ᠉
+          tokens: [{surface: ᡝᡵᡝ, lexeme: ere, readings: {mollendorff: ere}}, {surface: ᡨᡠᠪᡳᡥᡝ, lexeme: tubihe, readings: {mollendorff: tubihe}}, {surface: ᠰᠠᡳᡴᠠᠨ, lexeme: saikan, readings: {mollendorff: saikan}}]
+        mnc-Latn/mollendorff:
+          text: ere tubihe saikan.
+          tokens: [{surface: ere, lexeme: ere}, {surface: tubihe, lexeme: tubihe}, {surface: saikan, lexeme: saikan}]
+      translations:
+        en: This fruit is beautiful.
+  - line:
+      forms:
+        mnc-Mong/standard:
+          text: ᡶᡝᡴᡠᠯᡝᠨ ᡨᡠᠪᡳᡥᡝ ᠪᡝ ᠠᠩᡤᠠ ᡩᡝ ᠰᡳᠨᡩᠠᡶᡳ᠈ ᠨᡠᠩᡤᡝᡥᡝ᠉
+          tokens: [{surface: ᡶᡝᡴᡠᠯᡝᠨ, lexeme: fekulen, readings: {mollendorff: Fekulen}}, {surface: ᡨᡠᠪᡳᡥᡝ, lexeme: tubihe, readings: {mollendorff: tubihe}}, {surface: ᠪᡝ, lexeme: be.acc, readings: {mollendorff: be}},
+            {surface: ᠠᠩᡤᠠ, lexeme: angga, readings: {mollendorff: angga}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠰᡳᠨᡩᠠᡶᡳ, lexemes: [{lexeme: sindambi, surface: ᠰᡳᠨᡩᠠ, base: true},
+                {lexeme: cvb.prf, surface: ᡶᡳ}], readings: {mollendorff: sindafi}}, {surface: ᠨᡠᠩᡤᡝᡥᡝ, lexemes: [{lexeme: nunggembi, surface: ᠨᡠᠩᡤᡝ, base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {
+                mollendorff: nunggehe}}]
+        mnc-Latn/mollendorff:
+          text: Fekulen tubihe be angga de sindafi, nunggehe.
+          tokens: [{surface: Fekulen, lexeme: fekulen}, {surface: tubihe, lexeme: tubihe}, {surface: be, lexeme: be.acc}, {surface: angga, lexeme: angga}, {surface: de, lexeme: de}, {surface: sindafi, lexemes: [
+                {lexeme: sindambi, surface: sinda, base: true}, {lexeme: cvb.prf, surface: fi}]}, {surface: nunggehe, lexemes: [{lexeme: nunggembi, surface: nungge, base: true}, {lexeme: prf, surface: he}]}]
+      translations:
+        en: Fekulen put the fruit in her mouth and swallowed it.
+  - line:
+      forms:
+        mnc-Mong/standard:
+          text: "ᡳ ᡝᠮᡠ ᡥᠠᡥᠠ ᠵᡠᡳ ᠪᠠᠨᠵᡳᡥᠠ᠉ ᠵᡠᡳ ᡳ\u180b ᡤᡝᠪᡠ ᠪᡠᡴᡡᡵᡳ ᠶᠣᠩᡧᠣᠨ᠉"
+          tokens: [{surface: ᡳ, lexeme: i, readings: {mollendorff: i}}, {surface: ᡝᠮᡠ, lexeme: emu, readings: {mollendorff: emu}}, {surface: ᡥᠠᡥᠠ, lexeme: haha, readings: {mollendorff: haha}}, {surface: ᠵᡠᡳ,
+              lexeme: jui, readings: {mollendorff: jui}}, {surface: ᠪᠠᠨᠵᡳᡥᠠ, lexemes: [{lexeme: banjimbi, surface: ᠪᠠᠨᠵᡳ, base: true}, {lexeme: prf, surface: ᡥᠠ}], readings: {mollendorff: banjiha}}, {surface: ᠵᡠᡳ,
+              lexeme: jui, readings: {mollendorff: jui}}, {surface: "ᡳ\u180b", lexeme: i.gen, readings: {mollendorff: i}}, {surface: ᡤᡝᠪᡠ, lexeme: gebu, readings: {mollendorff: gebu}}, {surface: ᠪᡠᡴᡡᡵᡳ, lexeme: bukūri,
+              readings: {mollendorff: Bukūri}}, {surface: ᠶᠣᠩᡧᠣᠨ, lexeme: yongšon, readings: {mollendorff: Yongšon}}]
+        mnc-Latn/mollendorff:
+          text: i emu haha jui banjiha. jui i gebu Bukūri Yongšon.
+          tokens: [{surface: i, lexeme: i}, {surface: emu, lexeme: emu}, {surface: haha, lexeme: haha}, {surface: jui, lexeme: jui}, {surface: banjiha, lexemes: [{lexeme: banjimbi, surface: banji, base: true},
+                {lexeme: prf, surface: ha}]}, {surface: jui, lexeme: jui}, {surface: i, lexeme: i.gen}, {surface: gebu, lexeme: gebu}, {surface: Bukūri, lexeme: bukūri}, {surface: Yongšon, lexeme: yongšon}]
+      translations:
+        en: She gave birth to a son. The child's name was Bukūri Yongšon.
+  - choose:
+      prompt:
+        en: Who swallowed the fruit?
+      options:
+      - en: Fekulen
+      - en: Enggulen
+      - en: The magpie
+      answer: 0
+  - line:
+      forms:
+        mnc-Mong/standard:
+          text: ᡳᠨᡳ ᡥᠠᠯᠠ ᠠᡳᠰᡳᠨ ᡤᡳᠣᡵᠣ᠉
+          tokens: [{surface: ᡳᠨᡳ, lexeme: i, feats: {Case: Gen}, readings: {mollendorff: ini}}, {surface: ᡥᠠᠯᠠ, lexeme: hala, readings: {mollendorff: hala}}, {surface: ᠠᡳᠰᡳᠨ, lexeme: aisin, readings: {
+                mollendorff: Aisin}}, {surface: ᡤᡳᠣᡵᠣ, lexeme: gioro, readings: {mollendorff: Gioro}}]
+        mnc-Latn/mollendorff:
+          text: ini hala Aisin Gioro.
+          tokens: [{surface: ini, lexeme: i, feats: {Case: Gen}}, {surface: hala, lexeme: hala}, {surface: Aisin, lexeme: aisin}, {surface: Gioro, lexeme: gioro}]
+      translations:
+        en: His clan was Aisin Gioro.
+  - choose:
+      prompt:
+        en: What was the son's clan?
+      options:
+      - en: Aisin Gioro
+      - en: Bulhūri
+      - en: Bukūri
+      answer: 0

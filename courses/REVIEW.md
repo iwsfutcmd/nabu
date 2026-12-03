@@ -899,6 +899,31 @@ references in the reference library (find them with `nabu refs find`; notes in n
   manual as Schluessel altered it for clarity; it reads ahangirlik as he does (ahangarlik elsewhere in his book). Unit 19's story leaves out one coarse word (qoŋ) of
   its passage.
 
+## mnc (Manchu)
+
+- Every sentence, translation and accept set: drafted by an LLM from Gorelova's grammar and Norman's lexicon. A
+  reviewer who reads Qing Manchu should check that they read as eighteenth-century written Manchu, not as English
+  in Manchu words (word order: the verb last, a modifier before what it modifies; what the case words govern).
+- The verbs' harmony classes (lexicons/mnc/lexemes.yaml `classes`): which i-and-u stems take -he (ji-he, bi-he,
+  bu-he) and which -ha (aci-ha); the -ka, -ke, -ko perfects (dosika, jeke, tucike, tuheke, ilaka) and their negative
+  -hekū for a -ke verb (tucihekū); the irregular forms listed (bisire, jetere, jidere, ojoro; jio, gaisu, jefu, oso,
+  baisu, takasu, gaju; baha).
+- The genitive's i is always written apart, in its own shape (FVS1): Gorelova writes some words joined to it (abkai,
+  booi, niyalmai); the owner chose to keep it apart, and a typed abkai is not taken (ADR 0168).
+- The pronouns' case forms (mini, minde, mimbe, minci; ere's erei and ereni, ede and erede), and be beside muse: we is
+  drafted as both wherever the English does not say whether the listener is in it.
+- The postpositions after a genitive (mini adali, mini teile, mini baru, gucu i emgi, sini jalin) and amala and
+  onggolo after a participle (buda jeke amala, si jidere onggolo); the particles kai, dere, ni, nio and inu as the sentences use them.
+- The Manchu script in Noto Sans Mongolian: each word's letters and joins, the genitive's shape, the transliteration
+  as ruby to the right of the column, and the size and line height on a phone.
+- The foundation myth (u10, cv08): retold from the facts (Kim 2020), not quoted from the *Manju i yargiyan kooli*;
+  check names (Bukūri, Bulhūri, Enggulen, Jenggulen, Fekulen, Bukūri Yongšon, Aisin Gioro) and that nothing
+  contradicts the account.
+- The alphabet track (units/abc.yaml): the order of the letter groups and the words each lesson drills.
+- The grading policies marked REVIEW in profiles/mnc-Mong.standard.yaml and mnc-Latn.mollendorff.yaml: Latin typed
+  for the script, v and x for ū and š, the variation selectors removed, the marks of ū and š required, the contrast
+  set of verb endings.
+
 ## sk (Slovak)
 
 Twenty units, A1 to the start of B1, for adult English speakers ([ADR 0155](../docs/adr/0155-slovak.md); the brief

@@ -20,7 +20,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - What the prompt does not decide, the learner may choose (ADR 0085): accept sets take every order, word choice,
   optional word and form whose translation would be the prompt, in both directions; never one that would translate
   otherwise. The grader stays literal: the answers are listed in the accept set.
-- The fixture courses (fa, yue-Hant-HK, uz, apc, lzh, es, hbo, tok, grc, chg, sk, bar) must stay green, and UI changes must pass the visual matrix (LTR, RTL, vertical).
+- The fixture courses (fa, yue-Hant-HK, uz, apc, lzh, es, hbo, tok, grc, chg, sk, bar, mnc) must stay green, and UI changes must pass the visual matrix (LTR, RTL, vertical).
 - Never hand-edit packages/schema or the Pydantic models. Edit schemas/ and regenerate.
 
 ## Style
@@ -791,6 +791,9 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   (`nabu/notes/lzh/closed/track`: `gen.py` pins each token's three readings from the course's tokens or its lex-*.yaml,
   `check.py` checks a spec, `wire.py` writes the track, lexemes and `closed`); docs/rules/lzh-closed.md lists every closed
   lexeme with Pulleyblank's sections. tok has no closed-first track: its whole lexicon is closed.
+- mnc's closed-first track: units/cf01-cf11 and cv01-cv08 (each cv a main-track unit's story), written with the main track
+  by the course's generator (`nabu/notes/mnc/generator`: `gen.py` over one spec a unit, `cvspecs.py` writes the cv specs
+  from the main track's); docs/rules/mnc-closed.md lists every closed lexeme with Gorelova's pages (`closed_table.py`).
 
 ## Chaghatay notes (see docs/adr/0128-0129)
 - courses/chg is Chaghatay (literary Turki), read and written only (no audio; the script facets are its alphabet track's). One
@@ -893,10 +896,33 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   with `--no-check` (Whisper writes Standard German and fails every dialect clip).
 - The units and lexicon were first written by a generator (library: `nabu/notes/bar/generator`); edit the YAML now.
 
+## Manchu notes (see docs/adr/0168)
+- courses/mnc is written Manchu of the Qing for English speakers, A1 to A2, read and written (no audio; `facets` as
+  chg's); the brief is courses/mnc/README.md, the rules docs/rules/mnc.md. Facts from Gorelova (2002; printed page = PDF
+  page - 25) and Norman (1978); notes in `nabu/notes/mnc/`. Every sentence is an LLM's draft (REVIEW).
+- Two orthographies, every sentence pinned in both: mnc-Mong/standard, the Manchu script in the Mongolian block, always
+  vertical (vertical-lr), in Noto Sans Mongolian, with Möllendorff's transliteration pinned on every word as word ruby
+  (scheme `mollendorff`); and mnc-Latn/mollendorff, the transliteration alone (ū and š required). Typed Latin is read as
+  the script's letters (the profile's `normalize`; v for ū, x for š): vectors `normalize/mnc/*`.
+- The genitive's i stands apart in i's inner shape: U+1873 U+180B (FVS1), the lexical form's i̱ (U+0331). Content keeps
+  the selector; the script profile removes every variation selector for grading, and the compiler's `text.non-canonical`
+  passes variation selectors over (`is_variation_selector`, by the Unicode property). Write them as escapes (yamlio does).
+  It stays apart (the owner, 2026-12-03): never abkai, and no join is stated. Möllendorff for now. Read-only unless a
+  voice that speaks Sibe (Xibe) is found. Later stories may be the Qing primers' dialogues (public domain, retyped from
+  page images); manc.hu (the owner's account) only after its terms and each text's rights are read.
+- Merges from the start: a verb is its stem and one lexeme bringing its form (-mbi, -ha, -ra, -rakū, -hakū, -me, -fi,
+  -ci, -ki, -kini, the bare stem), its allomorph by the verb's class (`e`, `o` for harmony; `ka`, `ke`, `ko`); the case
+  words are words of their own; pronouns choose their case, every form listed. A new verb needs its classes.
+- English "we" takes be and muse alike unless the English says which ("let's", "you and I": muse); si and suwe are
+  tagged `addressee: sg|pl`.
+- Every unit, the lexicon and conformance/realise-mnc.json, spell-mnc.json are the generator's (library:
+  `nabu/notes/mnc/generator`, its README gives the order: build_lex, gen main, cvspecs, gen closed-first, abc, vectors).
+  Edit the specs and run it, or edit the YAML directly (then the specs are stale: say so in the library).
+
 ## Word parts notes (see docs/adr/0152)
 - Two cards ask a word by its parts: `parts-whole` (the sentence with the word left out, its own word and its forms
   given; typed) and `whole-parts` (the word marked in its sentence, its parts picked among others in any order). A
-  course switches them on with `wordParts: true` (course.yaml; on in apc, chg, es, fa, grc, hbo, sk, uz; yue has one form,
+  course switches them on with `wordParts: true` (course.yaml; on in apc, chg, es, fa, grc, hbo, mnc, sk, uz; yue has one form,
   nothing to tell it from); elsewhere `courseExclusions` leaves them out.
 - A part is the word's own lexeme (its first spelling), another lexeme its token writes (a clitic, an article; an
   ending or suffixed pronoun no orthography spells, `bound`, is named by its gloss) or its form (`formPart`: the
@@ -1114,7 +1140,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   merges: a token is incomplete while a requirement is unmet, or a value it `has` or `needs` is brought by nothing
   (`Realisation.missing`), a lexeme whose `on` refuses it is `attach`, a feature brought twice `twice`; a form stored
   for the merged word covers the lexemes whose values it has (a broken plural). Feature values are abstract: learners learn lexemes. The citation form is a
-  mnemonic, a named merge. Stage 1 (the engine, conformance/realise-merge.json) is built; apc, chg, uz, fa, hbo, bar, sk, grc, es, yue, lzh and tok are converted (below): every course language.
+  mnemonic, a named merge. Stage 1 (the engine, conformance/realise-merge.json) is built; apc, chg, uz, fa, hbo, bar, sk, grc, es, yue, lzh and tok are converted (below), and mnc was written in it: every course language.
 - apc merges (2026-11-28, ADR 0159 step 2; docs/rules/apc.md): its tokens list the lexemes that bring a verb's,
   adjective's or noun's values (`{lexeme: ind}, {lexeme: impf-3}, {lexeme: shereb, base: true}, {lexeme: pl.verb}`);
   one merged into its base has no `surface`, nor has a base that writes the whole token. The compiler folds them into

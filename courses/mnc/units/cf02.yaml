@@ -1,0 +1,349 @@
+# Closed-first track, unit 2 (mnc): bi, there is, the existential verb bi- (Gorelova pp. 232, 255), and akū, there is not (pp. 372-375);
+# de, at, in (pp. 182-189); -o asks (p. 323); ubade, tubade, aibide, here, there, where (uba, tuba, aibi with de, written as
+# one word: pp. 219, 328); we, who, and ai, what (pp. 219-222).
+# Written by the course's generator (reference library: nabu/notes/mnc/generator); drafted by an LLM, every
+# sentence REVIEW.
+id: cf02
+title:
+  en: Here and there
+cefr: A1
+nodes:
+- id: mnc.cf02.there-is
+  kind: lesson
+  introduces:
+  - lexeme:bimbi
+  - lexeme:impf
+  - lexeme:boo
+  - lexeme:de
+  - lexeme:o
+  - lexeme:akū
+- id: mnc.cf02.here-there
+  kind: lesson
+  introduces:
+  - lexeme:uba
+  - lexeme:tuba
+  - lexeme:aibi
+- id: mnc.cf02.who-what
+  kind: lesson
+  introduces:
+  - lexeme:we
+  - lexeme:ai
+- id: mnc.cf02.city
+  kind: lesson
+  introduces:
+  - lexeme:hecen
+sentences:
+- id: s.cf02.1
+  node: mnc.cf02.there-is
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳᡨᡥᡝ ᠪᡳ᠉
+      tokens: [{surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᠪᡳᡨᡥᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: bithe bi.
+      tokens: [{surface: bithe, lexeme: bithe}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: bithe bi
+  translations:
+    en: |-
+      (There is|There's) a book.
+      There are books.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf02.2
+  node: mnc.cf02.there-is
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᠣᠣ ᠪᡳ᠉
+      tokens: [{surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᠪᠣᠣ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: boo bi.
+      tokens: [{surface: boo, lexeme: boo}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: boo bi
+  translations:
+    en: |-
+      (There is|There's) a house.
+      There are houses.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf02.3
+  node: mnc.cf02.there-is
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᠪᠣᠣ ᡩᡝ ᠪᡳ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳ, lexemes: [
+            {lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: |-
+        ᠪᡳ ᠪᠣᠣ ᡩᡝ ᠪᡳ
+        ᠪᠣᠣ ᡩᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: bi boo de bi.
+      tokens: [{surface: bi, lexeme: bi}, {surface: boo, lexeme: boo}, {surface: de, lexeme: de}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: |-
+        bi boo de bi
+        boo de bi
+  translations:
+    en: |-
+      (I am|I'm) [at] home.
+      (I am|I'm) in the house.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf02.4
+  node: mnc.cf02.there-is
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳ ᠪᠣᠣ ᡩᡝ ᠪᡳᠣ᠉
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳᠣ, lexemes: [
+            {lexeme: bimbi, surface: ᠪᡳ, base: true}, {lexeme: o, surface: ᠣ}], readings: {mollendorff: bio}}]
+      reverse: |-
+        ᠰᡳ ᠪᠣᠣ ᡩᡝ ᠪᡳᠣ
+        ᠪᠣᠣ ᡩᡝ ᠪᡳᠣ
+    mnc-Latn/mollendorff:
+      text: si boo de bio?
+      tokens: [{surface: si, lexeme: si}, {surface: boo, lexeme: boo}, {surface: de, lexeme: de}, {surface: bio, lexemes: [{lexeme: bimbi, surface: bi, base: true}, {lexeme: o, surface: o}]}]
+      reverse: |-
+        si boo de bio
+        boo de bio
+  translations:
+    en: |-
+      Are you [at] home?
+      Are you in the house?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf02.5
+  node: mnc.cf02.there-is
+  forms:
+    mnc-Mong/standard:
+      text: ᡳ ᠪᠣᠣ ᡩᡝ ᠠᡴᡡ᠉
+      tokens: [{surface: ᡳ, lexeme: i, readings: {mollendorff: i}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠠᡴᡡ, lexeme: akū,
+          readings: {mollendorff: akū}}]
+      reverse: |-
+        ᡳ ᠪᠣᠣ ᡩᡝ ᠠᡴᡡ
+        ᡨᡝᡵᡝ ᠪᠣᠣ ᡩᡝ ᠠᡴᡡ
+    mnc-Latn/mollendorff:
+      text: i boo de akū.
+      tokens: [{surface: i, lexeme: i}, {surface: boo, lexeme: boo}, {surface: de, lexeme: de}, {surface: akū, lexeme: akū}]
+      reverse: |-
+        i boo de akū
+        tere boo de akū
+  translations:
+    en: (He is not|He's not|He isn't|She is not|She's not|She isn't) (at home|home|in the house).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf02.6
+  node: mnc.cf02.here-there
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᡠᠪᠠᡩᡝ ᠪᡳ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡠᠪᠠᡩᡝ, lexeme: uba, feats: {Case: Dat}, readings: {mollendorff: ubade}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true},
+            {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: |-
+        ᠪᡳ ᡠᠪᠠᡩᡝ ᠪᡳ
+        ᡠᠪᠠᡩᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: bi ubade bi.
+      tokens: [{surface: bi, lexeme: bi}, {surface: ubade, lexeme: uba, feats: {Case: Dat}}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: |-
+        bi ubade bi
+        ubade bi
+  translations:
+    en: (I am|I'm) here.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf02.7
+  node: mnc.cf02.here-there
+  forms:
+    mnc-Mong/standard:
+      text: ᡳ ᡨᡠᠪᠠᡩᡝ ᠪᡳ᠉
+      tokens: [{surface: ᡳ, lexeme: i, readings: {mollendorff: i}}, {surface: ᡨᡠᠪᠠᡩᡝ, lexeme: tuba, feats: {Case: Dat}, readings: {mollendorff: tubade}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true},
+            {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: |-
+        ᡳ ᡨᡠᠪᠠᡩᡝ ᠪᡳ
+        ᡨᡠᠪᠠᡩᡝ ᠪᡳ
+        ᡨᡝᡵᡝ ᡨᡠᠪᠠᡩᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: i tubade bi.
+      tokens: [{surface: i, lexeme: i}, {surface: tubade, lexeme: tuba, feats: {Case: Dat}}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: |-
+        i tubade bi
+        tubade bi
+        tere tubade bi
+  translations:
+    en: (She is|She's|He is|He's) there.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf02.8
+  node: mnc.cf02.here-there
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳ ᠠᡳᠪᡳᡩᡝ ᠪᡳ᠉
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠠᡳᠪᡳᡩᡝ, lexeme: aibi, feats: {Case: Dat}, readings: {mollendorff: aibide}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true},
+            {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: |-
+        ᠰᡳ ᠠᡳᠪᡳᡩᡝ ᠪᡳ
+        ᠠᡳᠪᡳᡩᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: si aibide bi?
+      tokens: [{surface: si, lexeme: si}, {surface: aibide, lexeme: aibi, feats: {Case: Dat}}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: |-
+        si aibide bi
+        aibide bi
+  translations:
+    en: Where are you?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf02.9
+  node: mnc.cf02.here-there
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳᡨᡥᡝ ᡠᠪᠠᡩᡝ ᠠᡴᡡ᠉
+      tokens: [{surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}}, {surface: ᡠᠪᠠᡩᡝ, lexeme: uba, feats: {Case: Dat}, readings: {mollendorff: ubade}}, {surface: ᠠᡴᡡ, lexeme: akū, readings: {
+            mollendorff: akū}}]
+      reverse: ᠪᡳᡨᡥᡝ ᡠᠪᠠᡩᡝ ᠠᡴᡡ
+    mnc-Latn/mollendorff:
+      text: bithe ubade akū.
+      tokens: [{surface: bithe, lexeme: bithe}, {surface: ubade, lexeme: uba, feats: {Case: Dat}}, {surface: akū, lexeme: akū}]
+      reverse: bithe ubade akū
+  translations:
+    en: |-
+      The book (is not|isn't) here.
+      (There is no|There's no) book here.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf02.10
+  node: mnc.cf02.here-there
+  forms:
+    mnc-Mong/standard:
+      text: ᡨᡝᡵᡝ ᠨᡳᠶᠠᠯᠮᠠ ᠠᡳᠪᡳᡩᡝ ᠪᡳ᠉
+      tokens: [{surface: ᡨᡝᡵᡝ, lexeme: tere, readings: {mollendorff: tere}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}}, {surface: ᠠᡳᠪᡳᡩᡝ, lexeme: aibi, feats: {Case: Dat}, readings: {
+            mollendorff: aibide}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᡨᡝᡵᡝ ᠨᡳᠶᠠᠯᠮᠠ ᠠᡳᠪᡳᡩᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: tere niyalma aibide bi?
+      tokens: [{surface: tere, lexeme: tere}, {surface: niyalma, lexeme: niyalma}, {surface: aibide, lexeme: aibi, feats: {Case: Dat}}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: tere niyalma aibide bi
+  translations:
+    en: |-
+      Where is that (person|man)?
+      Where's that (person|man)?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf02.11
+  node: mnc.cf02.who-what
+  forms:
+    mnc-Mong/standard:
+      text: ᡝᡵᡝ ᠸᡝ᠉
+      tokens: [{surface: ᡝᡵᡝ, lexeme: ere, readings: {mollendorff: ere}}, {surface: ᠸᡝ, lexeme: we, readings: {mollendorff: we}}]
+      reverse: ᡝᡵᡝ ᠸᡝ
+    mnc-Latn/mollendorff:
+      text: ere we?
+      tokens: [{surface: ere, lexeme: ere}, {surface: we, lexeme: we}]
+      reverse: ere we
+  translations:
+    en: (Who is|Who's) (this|he|she)?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf02.12
+  node: mnc.cf02.who-what
+  forms:
+    mnc-Mong/standard:
+      text: ᡨᡝᡵᡝ ᠨᡳᠶᠠᠯᠮᠠ ᠸᡝ᠉
+      tokens: [{surface: ᡨᡝᡵᡝ, lexeme: tere, readings: {mollendorff: tere}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}}, {surface: ᠸᡝ, lexeme: we, readings: {mollendorff: we}}]
+      reverse: ᡨᡝᡵᡝ ᠨᡳᠶᠠᠯᠮᠠ ᠸᡝ
+    mnc-Latn/mollendorff:
+      text: tere niyalma we?
+      tokens: [{surface: tere, lexeme: tere}, {surface: niyalma, lexeme: niyalma}, {surface: we, lexeme: we}]
+      reverse: tere niyalma we
+  translations:
+    en: (Who is|Who's) that (person|man)?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf02.13
+  node: mnc.cf02.who-what
+  forms:
+    mnc-Mong/standard:
+      text: ᡝᡵᡝ ᠠᡳ᠉
+      tokens: [{surface: ᡝᡵᡝ, lexeme: ere, readings: {mollendorff: ere}}, {surface: ᠠᡳ, lexeme: ai, readings: {mollendorff: ai}}]
+      reverse: ᡝᡵᡝ ᠠᡳ
+    mnc-Latn/mollendorff:
+      text: ere ai?
+      tokens: [{surface: ere, lexeme: ere}, {surface: ai, lexeme: ai}]
+      reverse: ere ai
+  translations:
+    en: (What is|What's) this?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf02.14
+  node: mnc.cf02.who-what
+  forms:
+    mnc-Mong/standard:
+      text: ᡨᡝᡵᡝ ᠠᡳ ᠪᡳᡨᡥᡝ᠉
+      tokens: [{surface: ᡨᡝᡵᡝ, lexeme: tere, readings: {mollendorff: tere}}, {surface: ᠠᡳ, lexeme: ai, readings: {mollendorff: ai}}, {surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}}]
+      reverse: ᡨᡝᡵᡝ ᠠᡳ ᠪᡳᡨᡥᡝ
+    mnc-Latn/mollendorff:
+      text: tere ai bithe?
+      tokens: [{surface: tere, lexeme: tere}, {surface: ai, lexeme: ai}, {surface: bithe, lexeme: bithe}]
+      reverse: tere ai bithe
+  translations:
+    en: What book is (that|it)?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf02.15
+  node: mnc.cf02.who-what
+  forms:
+    mnc-Mong/standard:
+      text: ᡝᡵᡝ ᠮᠠᠨᠵᡠ ᠪᡳᡨᡥᡝ᠉
+      tokens: [{surface: ᡝᡵᡝ, lexeme: ere, readings: {mollendorff: ere}}, {surface: ᠮᠠᠨᠵᡠ, lexeme: manju, readings: {mollendorff: Manju}}, {surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}}]
+      reverse: ᡝᡵᡝ ᠮᠠᠨᠵᡠ ᠪᡳᡨᡥᡝ
+    mnc-Latn/mollendorff:
+      text: ere Manju bithe.
+      tokens: [{surface: ere, lexeme: ere}, {surface: Manju, lexeme: manju}, {surface: bithe, lexeme: bithe}]
+      reverse: ere Manju bithe
+  translations:
+    en: (This is|This's|It's) a Manchu book.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf02.16
+  node: mnc.cf02.city
+  forms:
+    mnc-Mong/standard:
+      text: ᡥᡝᠴᡝᠨ ᡩᡝ ᠨᡳᠶᠠᠯᠮᠠ ᠠᡴᡡ᠉
+      tokens: [{surface: ᡥᡝᠴᡝᠨ, lexeme: hecen, readings: {mollendorff: hecen}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}},
+        {surface: ᠠᡴᡡ, lexeme: akū, readings: {mollendorff: akū}}]
+      reverse: ᡥᡝᠴᡝᠨ ᡩᡝ ᠨᡳᠶᠠᠯᠮᠠ ᠠᡴᡡ
+    mnc-Latn/mollendorff:
+      text: hecen de niyalma akū.
+      tokens: [{surface: hecen, lexeme: hecen}, {surface: de, lexeme: de}, {surface: niyalma, lexeme: niyalma}, {surface: akū, lexeme: akū}]
+      reverse: hecen de niyalma akū
+  translations:
+    en: |-
+      (There is|There's) (no one|nobody) in the (city|town).
+      No one is in the (city|town).
+      Nobody is in the (city|town).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf02.17
+  node: mnc.cf02.city
+  forms:
+    mnc-Mong/standard:
+      text: ᡥᡝᠴᡝᠨ ᡩᡝ ᠨᡳᠶᠠᠯᠮᠠ ᠪᡳᠣ᠉
+      tokens: [{surface: ᡥᡝᠴᡝᠨ, lexeme: hecen, readings: {mollendorff: hecen}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}},
+        {surface: ᠪᡳᠣ, lexemes: [{lexeme: bimbi, surface: ᠪᡳ, base: true}, {lexeme: o, surface: ᠣ}], readings: {mollendorff: bio}}]
+      reverse: ᡥᡝᠴᡝᠨ ᡩᡝ ᠨᡳᠶᠠᠯᠮᠠ ᠪᡳᠣ
+    mnc-Latn/mollendorff:
+      text: hecen de niyalma bio?
+      tokens: [{surface: hecen, lexeme: hecen}, {surface: de, lexeme: de}, {surface: niyalma, lexeme: niyalma}, {surface: bio, lexemes: [{lexeme: bimbi, surface: bi, base: true}, {lexeme: o, surface: o}]}]
+      reverse: hecen de niyalma bio
+  translations:
+    en: |-
+      Are there (|any )people in the (city|town)?
+      Is (anyone|anybody|there anyone) in the (city|town)?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf02.18
+  node: mnc.cf02.city
+  forms:
+    mnc-Mong/standard:
+      text: ᠴᡝ ᡥᡝᠴᡝᠨ ᡩᡝ ᠪᡳ᠉
+      tokens: [{surface: ᠴᡝ, lexeme: ce, readings: {mollendorff: ce}}, {surface: ᡥᡝᠴᡝᠨ, lexeme: hecen, readings: {mollendorff: hecen}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳ,
+          lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: |-
+        ᠴᡝ ᡥᡝᠴᡝᠨ ᡩᡝ ᠪᡳ
+        ᡥᡝᠴᡝᠨ ᡩᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: ce hecen de bi.
+      tokens: [{surface: ce, lexeme: ce}, {surface: hecen, lexeme: hecen}, {surface: de, lexeme: de}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: |-
+        ce hecen de bi
+        hecen de bi
+  translations:
+    en: (They are|They're) in the (city|town).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}

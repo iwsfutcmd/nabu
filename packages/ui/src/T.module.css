@@ -22,6 +22,25 @@
   font-style: normal;
 }
 
+/* A script with no horizontal form (alwaysVertical: Manchu) is set in columns wherever it stands; in
+   horizontal text the run is an inline-block column (an orthogonal flow), at most 16rem long, as a vertical
+   prompt's (ADR 0118). Latin inside it (a reading) turns on its side. */
+.text[data-vertical="vertical-lr"],
+.quote[data-vertical="vertical-lr"] {
+  writing-mode: vertical-lr;
+}
+
+.text[data-vertical="vertical-rl"],
+.quote[data-vertical="vertical-rl"] {
+  writing-mode: vertical-rl;
+}
+
+.text[data-vertical],
+.quote[data-vertical] {
+  max-inline-size: 16rem;
+  text-orientation: mixed;
+}
+
 /* tate-chū-yoko: has no effect in horizontal text, so it can always be set */
 .token[data-tcy] {
   text-combine-upright: all;

@@ -30,6 +30,7 @@ declare const styles: {
   readonly feedback: string;
   readonly feedbackHeadline: string;
   readonly feedbackPart: string;
+  readonly feedbackSide: string;
   readonly feedbackSlot: string;
   readonly field: string;
   readonly fill: string;

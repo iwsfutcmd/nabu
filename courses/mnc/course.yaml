@@ -1,0 +1,133 @@
+# Manchu (mnc): the written Manchu of the Qing (1636-1912), the language of its edicts, histories and translated
+# classics, and of the Manchu-Chinese primers its bannermen learned from (ADR 0168). Read and written, never heard:
+# no audio. Written in the Manchu script (the Mongolian block of Unicode), top to bottom, its columns running left to
+# right, with Möllendorff's transliteration pinned on every word as a reading the learner may show beside it; or in
+# that transliteration alone, as most grammars and dictionaries write it. Ten units take the learner from greetings
+# to the Qing's own story of its origins (Bukūri Yongšon, Manju i yargiyan kooli), retold; a closed-first track
+# teaches the pronouns, case words and verb endings first; an alphabet track teaches the script beside the units.
+# Grammar and words checked against Gorelova, Manchu Grammar (2002), Norman, A Concise Manchu-English Lexicon
+# (1978) and Möllendorff, A Manchu Grammar (1892); the order checked against Roth Li, Manchu: A Textbook for Reading
+# Documents (2000). The Qing primers Qingwen qimeng and Qingwen zhiyao are on the shelf for later stories. Notes in
+# the reference library (nabu/notes/mnc).
+# Drafted by an LLM (provenance llm:…, status draft): every sentence awaits a reviewer who reads Manchu.
+id: mnc
+target: mnc-Mong
+orthographies:
+- mnc-Mong/standard
+- mnc-Latn/mollendorff
+support:
+- en-Latn/standard
+lexicon: mnc
+# What the app calls the course and its orthographies, and what the course list says of them, by
+# language (ADR 0109).
+names:
+  en:
+    course: Manchu
+    blurb: The written language of the Qing, in its own vertical script or in Latin letters.
+    orthographies:
+      mnc-Mong/standard: Manchu script
+      mnc-Latn/mollendorff: Latin letters (Möllendorff)
+    hints:
+      mnc-Mong/standard: Written top to bottom, as the Qing wrote it.
+      mnc-Latn/mollendorff: The transliteration grammars and dictionaries use.
+  # The other languages' names are an LLM's drafts, made for the draft UI catalogs (ADR 0070), and
+  # await review as those do.
+  ar:
+    course: المانشوية
+    orthographies:
+      mnc-Mong/standard: الخط المانشوي
+      mnc-Latn/mollendorff: الحروف اللاتينية (مولندورف)
+    provenance:
+      author: llm:claude@mnc-draft-v1
+      status: draft
+  fa:
+    course: مانچویی
+    orthographies:
+      mnc-Mong/standard: خط مانچویی
+      mnc-Latn/mollendorff: حروف لاتین (مولندورف)
+    provenance:
+      author: llm:claude@mnc-draft-v1
+      status: draft
+  uz:
+    course: Manchur tili
+    orthographies:
+      mnc-Mong/standard: Manchur yozuvi
+      mnc-Latn/mollendorff: Lotin harflari (Möllendorff)
+    provenance:
+      author: llm:claude@mnc-draft-v1
+      status: draft
+  uz-Cyrl:
+    course: Манчур тили
+    orthographies:
+      mnc-Mong/standard: Манчур ёзуви
+      mnc-Latn/mollendorff: Лотин ҳарфлари (Мёллендорф)
+    provenance:
+      author: llm:claude@mnc-draft-v1
+      status: draft
+  zh-Hant-HK:
+    course: 滿文
+    orthographies:
+      mnc-Mong/standard: 滿文字母
+      mnc-Latn/mollendorff: 拉丁字母（穆麟德轉寫）
+    provenance:
+      author: llm:claude@mnc-draft-v1
+      status: draft
+license: CC-BY-SA-4.0
+provenance:
+  author: llm:claude@mnc-draft-v1
+  status: draft
+# A Manchu word is a stem and the ending that says its form: a new verb with a new ending is two parts.
+iPlusOne: 2
+# Read and written (as lzh and chg, ADR 0071): Manchu is spoken today only as Xibe, and no voice reads it. The script
+# facets are the alphabet track's (units/abc.yaml: reading letters and words, writing words from letters).
+facets:
+- recognize
+- produce
+- read-script
+- write-script
+# The course asks words by their parts (ADR 0152): a verb built from its stem and its ending, and a word's parts
+# picked out. REVIEW: the endings' glosses have not been checked by a reader.
+wordParts: true
+# Every reading is fixed by its word's spelling (ADR 0135): a transliteration is one letter for one letter.
+consistentReadings: true
+units:
+- units/abc.yaml
+- units/u01.yaml
+- units/u02.yaml
+- units/u03.yaml
+- units/u04.yaml
+- units/u05.yaml
+- units/u06.yaml
+- units/u07.yaml
+- units/u08.yaml
+- units/u09.yaml
+- units/u10.yaml
+# Another path through the course (ADR 0162): the closed classes first (docs/rules/mnc-closed.md), then the vocabulary.
+tracks:
+- id: closed-first
+  kind: closed-first
+  names:
+    en:
+      track: Grammar words first
+      blurb: The pronouns, case words and verb endings of Manchu first, then the vocabulary.
+      provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+  units:
+  - units/cf01.yaml
+  - units/cf02.yaml
+  - units/cf03.yaml
+  - units/cf04.yaml
+  - units/cf05.yaml
+  - units/cf06.yaml
+  - units/cf07.yaml
+  - units/cf08.yaml
+  - units/cf09.yaml
+  - units/cf10.yaml
+  - units/cf11.yaml
+  - units/cv01.yaml
+  - units/cv02.yaml
+  - units/cv03.yaml
+  - units/cv04.yaml
+  - units/cv05.yaml
+  - units/cv06.yaml
+  - units/cv07.yaml
+  - units/cv08.yaml

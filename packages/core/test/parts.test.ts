@@ -50,6 +50,8 @@ const COURSES: readonly (readonly [string, string, "asked" | "few" | "none"])[] 
   ["chg", "chg-Arab/standard", "asked"],
   ["sk", "sk-Latn/standard", "asked"],
   ["bar", "bar-Latn/moser", "asked"],
+  ["mnc", "mnc-Mong/standard", "asked"],
+  ["mnc", "mnc-Latn/mollendorff", "asked"],
   ["es", "es-Latn/standard", "asked"],
   ["fa", "fa-Arab/standard", "asked"],
   ["grc", "grc-Grek/polytonic", "asked"],
