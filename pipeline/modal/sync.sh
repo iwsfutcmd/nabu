@@ -17,6 +17,7 @@ cp "$out/status.json" ".modal/$course/"
 [ -f "$out/report.txt" ] && cp "$out/report.txt" ".modal/$course/"
 [ -f "$out/generate.log" ] && tail -n 200 "$out/generate.log" > ".modal/$course/generate-tail.log"
 if [ "$clips" = --clips ] || [ "$state" = done ] || [ "$state" = failed ]; then
+  mkdir -p "$out/vol"  # an existing folder: modal writes every file to a path that is not one
   modal volume get nabu-audio "$course/audio" "$out/vol" > /dev/null
   src=$(dirname "$(find "$out/vol" -name index.yaml | head -1)")
   dest="courses/$course/audio"
