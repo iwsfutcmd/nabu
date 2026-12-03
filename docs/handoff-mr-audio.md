@@ -10,6 +10,8 @@ section and push whenever a step is done; delete this file in the commit that la
   no proxy there and no token, by the owner's choice). The cast and this note went to main the same day (the owner).
   Next: a Claude Code cloud session (claude.ai/code) on main runs "How to run it" below, then "How to bring the clips
   back", and pushes to main.
+- 2026-12-03: the Kaggle run is **started** from a cloud session (iwsfutcmd/nabu-audio-gpu, version 6, `COURSE = "mr"`,
+  `CHECK = True`, cloning main at 9c7bd011). Next: when its status is complete, "How to bring the clips back".
 
 ## What was decided
 
