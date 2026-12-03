@@ -33,6 +33,7 @@ const RUNS: Readonly<Record<Mode, readonly (readonly [string, string, string])[]
     ["sk", "sk-Latn/standard", "sk.u01.volam-sa"],
     ["bar", "bar-Latn/moser", "bar.u01.hoassn"],
     ["mnc", "mnc-Mong/standard", "mnc.u01.i-you"],
+    ["mr", "mr-Deva/standard", "mr.u01.hello"],
   ],
   touch: [
     ["fa", "fa-Arab/standard", "fa.i-am"],
@@ -48,6 +49,7 @@ const RUNS: Readonly<Record<Mode, readonly (readonly [string, string, string])[]
     ["sk", "sk-Latn/standard", "sk.u02.jazyky"],
     ["bar", "bar-Latn/moser", "bar.u02.redn"],
     ["mnc", "mnc-Latn/mollendorff", "mnc.u01.this-that"],
+    ["mr", "mr-Deva/standard", "mr.u01.name"],
   ],
 };
 

@@ -1,0 +1,87 @@
+# Rules in a lexicon: mr (Marathi), as built (2026-12-03)
+
+- Status: drafted with the course ([ADR 0169](../adr/0169-marathi.md)); written in the merge model from the start
+  (ADR 0158, 0159); every line REVIEW.
+- Sources: Deshpande & Salpekar, *Teach Yourself Marathi* (1991), cited by printed page; Pandharipande's "Marathi"
+  in Cardona & Jain, *The Indo-Aryan Languages* (2007), and Masica, *The Indo-Aryan Languages* (1991), for the
+  grammar's outline; where they are silent, Claude's knowledge of the standard language. Facts only: no example
+  sentence of any book. Notes and the generator in the reference library, `nabu/notes/mr/`.
+
+## Counts
+
+- 273 lexemes (lexicons/mr/lexemes.yaml): 75 nouns, 40 verbs, 28 adjectives, 29 adverbs, 12 names, 12 numerals,
+  10 pronouns, 10 determiners (the possessives, कोणता, सगळा, थोडा, दुसरा, कसा), 16 postpositions and the rest; 22
+  bound lexemes (a noun's case and number, an agreeing word's gender, a verb's form and person); 32 entries list
+  forms the rules do not give (`status: listed`).
+- 1,018 sentences and story lines in 29 units; the compiler's token check realises and spells all 4,092 word tokens
+  (`form.unaccounted`: none).
+- conformance/realise-mr.json (43 words the course writes) and spell-mr.json (86 spellings), written by the
+  generator's `vectors.py` from words written by hand and checked against what core gives.
+
+## The notation and the spellings
+
+A lexeme's `form` is a phonemic Latin in ISO 15919's letters, written as the word is said: a schwa the spelling
+writes and the word does not say is left out (mulgā मुलगा, karto करतो), one it says is written (kamaḷ, patra).
+
+- **Signs.** `_` marks a conjunct where the Devanagari joins two consonants (tum_hī तुम्ही, ghoḍ_yā घोड्या, pat_ra
+  पत्र); `ṁ` is the anusvara (āṁbā आंबा); `ṟ` the eyelash ra (ऱ्य); `ê`, `ô` the vowels of English words (बॅग,
+  ऑफिस). `+` is a morph boundary in realised forms. language.yaml's `notation` names V and C.
+- **mr-Deva/standard** (`spell`, nine rules): a vowel at a word's start or after a vowel is its letter (आई, पाऊस);
+  a consonant is its letter, a vowel after it its sign, an a after it nothing (the inherent a); `_` is the virama;
+  ai and au after a consonant are their signs at once (मैत्रीण).
+- **mr-Latn/transcription** writes the form as it is, the boundaries and `_` dropped: the reading the course shows
+  as ruby (scheme `marathi-transcription`), never typed or graded. `nabu readings ../courses/mr --scheme
+  marathi-transcription` pins it on every token from its form; the compiler checks it (`form.reading`).
+
+## The rules
+
+A word is its base and the lexemes merged onto it (ADR 0158); each bound lexeme's allomorphs are written in the
+order the rules read them, each with its condition.
+
+- **A noun requires a case and a number**, which one lexeme brings: `dir.sg`, `dir.pl` (the direct case, as subject
+  or object), `obl.sg`, `obl.pl` (the oblique, the stem a postposition takes: Deshpande pp. 45-52). Its ending is
+  chosen by the noun's gender and the vowel its lemma is cited with; a class only where those do not decide
+  (`i-plural`: बहीण, बहिणी; `invariable`: आई, बाबा, ऑफिस; `place`: भारतात; `shortens`: बहीण, बहिणी). The
+  realisation rules only take the cited ending off (`strip`: घोडा → घोड-), as grc's do; the case and number lexeme
+  puts its own in place (घोडे, घोड्या-, घोड्यां-).
+- **The plural** (pp. 21-23): a masculine or neuter in -आ takes -ए (घोडा, घोडे), a feminine in -आ -आ (शाळा,
+  शाळा), a feminine in -ई -या (खुर्ची, खुर्च्या), a masculine or neuter in -ई -ई, a neuter in -ए -ई (केळे, केळी), a
+  feminine in a consonant -आ or, by class, -ई (बहिणी), a neuter in a consonant -ए (घर, घरे), a masculine in a
+  consonant nothing. Listed: मुलगा, मुलगे with its oblique मुला-; मूल, मुले; फूल, फुले; मुलगी, मुली.
+- **The oblique** (pp. 45-46): -या for a masculine or neuter in -आ (घोड्या-), -ए for a feminine in -आ (शाळे-), -आ
+  for a masculine or neuter in a consonant (घरा-), nothing for a feminine in a consonant but by class; the plural's
+  -आं (घोड्यां-, घरां-). A person's name keeps its form (राहुलला); a place takes -आ (भारतात) or, in -ए, -या
+  (पुण्यात). Kinship words and words of respect are invariable, their oblique plural the honorific (बाबांना). The
+  oblique stems of पाऊस (पावस-) and भाऊ (भाव-) are listed.
+- **The postpositions** -ला, -त, -ने, -चा, -वर, -मध्ये, -साठी, -कडे, -तून, -पासून, -पर्यंत, -बरोबर, -जवळ, -समोर,
+  -मागे, -खाली are clitics (`clitic: true`) on the oblique (`on: {has: {Case: Obl}}`), written joined: words of
+  their own (ADP) that bring no value (ADR 0166). -ला is -ना and -ने -नी after the plural's -आं. -चा agrees with
+  the noun it qualifies: its token chooses that gender, number and case, and its forms are listed (-ची, -चे, -च्या).
+- **An adjective or a possessive in -आ** takes a gender zero (`m`, `f`, `n`) and then its case and number (मोठा,
+  मोठी, मोठे; मोठ्या before a noun in the oblique). One that never changes says `requires: []` (सुंदर, लहान).
+- **A verb requires a form** (`requires: VERB: [VerbForm]`): `prs` -त- (does), `pst` -ल- (did), `fut` (∅: the
+  ending alone), `inf` -णे, `ipfv` -त (the participle of आहे's progressive and नाही's present negative), `cvb`
+  -ऊन, `sup` -आयला, `imp.sg` ∅ and `imp.pl` -आ. A finite tense then requires a person (`1sg` … `3pl`), whose
+  allomorph reads the tense and the gender zero beside it: बोलतो, बोलते; बोललो, बोलले; बोलेन, बोलशील (pp. 24-30).
+  The past agrees with its object where the doer takes -ने (p. 47): the generator writes that agreement, the rules
+  only the form.
+- **Stems the rules do not give** are listed on their verbs (`forms` with a `stem`): the past of जाणे (गे-), येणे
+  (आ-), करणे (के-), पिणे (प्याय-), घेणे (घेत-), देणे (दि-), खाणे (खाल्ल-), म्हणणे (म्हट-), सांगणे (सांगित-), पाहणे
+  (पाहि-), राहणे (राहि-), निघणे (निघा-), मिळणे (मिळा-); लिहिणे's लिहि- before -णे, -त- and -ल-; the participle of
+  पिणे (पीत) and लिहिणे (लिहीत). असणे's present is आहे-, its past हो- (class `copula`: no -ल-), and नाही takes the person's
+  ending as आहे does (p. 27).
+- **Rewrites** (`phonology`, in order): a long ī or ū shortens before an ending in the words of class `shortens`; a
+  final a after a conjunct falls before a vowel (मित्राला); two vowels meeting at a boundary are one or a glide (जाल,
+  द्या, प्या, जात). Every rule is REVIEW.
+- **Pronouns and demonstratives** choose their case on their tokens and list their forms (मी, मला, माझ्या-; तो, त्या-,
+  ती, तिला; हा, ह्या-), as the other converted courses' pronouns do. मी and आम्ही take no -ने (मी खाल्ले).
+
+## What waits for a reviewer
+
+- The orthography's sound statement (profiles/mr-Deva.standard.yaml, `correspondences: []`): श and ष, ि and ी, ु
+  and ू, the schwa written and not said, च ज said ts dz before back vowels. None is stated until a reviewer has
+  measured what it would merge.
+- The classes and the listed stems above; the honorific oblique plural of kinship words; the shortening class.
+- The typo contrasts of the verb's endings (the profile's `contrasts`: present, past, future), which make a slip
+  between persons a wrong word.
+- The gloss labels OBL (Case=Obl) and SUP (VerbForm=Sup), added to lexicons/gloss-labels.yaml for Marathi.

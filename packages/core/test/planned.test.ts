@@ -70,6 +70,7 @@ const COURSES: readonly (readonly [string, string | undefined])[] = [
   ["bar", "bar-Latn/moser"],
   ["mnc", "mnc-Mong/standard"],
   ["mnc", "mnc-Latn/mollendorff"],
+  ["mr", "mr-Deva/standard"],
 ];
 
 interface Walked {
