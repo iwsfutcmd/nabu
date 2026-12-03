@@ -1,0 +1,2222 @@
+{
+ "$comment": "Marathi's merges (docs/rules/mr.md; lexicons/mr/language.yaml, lexemes.yaml): realise/mr runs mr's own lexicon over words the course writes, with `spellings: false` as the compiler's token check asks: the verb's tense or form and its person and gender (the present -त-, the past -ल- with its stems, the future, the command, -आयला, -ऊन, -त, -णे; the past agreeing with its object), the copula, a noun's plural and its oblique before a postposition, -ने, -चा agreeing, a possessive and an adjective agreeing. Deshpande & Salpekar 1991 pp. 21-30, 47-52, 60-62. Written by the course's generator (vectors.py, its expected words by hand): read the diff.",
+ "vectors": [
+  {
+   "id": "realise/mr/verb/prs/1sg-m",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ja",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:prs"
+     },
+     {
+      "lexeme": "lexeme:m"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "jā+t+o",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:ja",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:prs",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:m",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:1sg",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Gender": "Masc",
+      "Number": "Sing",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u04: मी शाळेत जातो. The present -त- and I (a man) -ओ (pp. 24-26)."
+  },
+  {
+   "id": "realise/mr/verb/prs/1sg-f",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ja",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:prs"
+     },
+     {
+      "lexeme": "lexeme:f"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "jā+t+e",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:ja",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:prs",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:f",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:1sg",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Gender": "Fem",
+      "Number": "Sing",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u04: मी बाजारात जाते. I (a woman) -ए."
+  },
+  {
+   "id": "realise/mr/verb/prs/2sg-m",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ja",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:prs"
+     },
+     {
+      "lexeme": "lexeme:m"
+     },
+     {
+      "lexeme": "lexeme:2sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "jā+t+os",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:ja",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:prs",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:m",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:2sg",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Gender": "Masc",
+      "Number": "Sing",
+      "Person": "2"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u04: तू कुठे जातोस? You (a man) -ओस."
+  },
+  {
+   "id": "realise/mr/verb/prs/3sg-f",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ye",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:prs"
+     },
+     {
+      "lexeme": "lexeme:f"
+     },
+     {
+      "lexeme": "lexeme:3sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ye+t+e",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:ye",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:prs",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:f",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:3sg",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Gender": "Fem",
+      "Number": "Sing",
+      "Person": "3"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u04: ती रोज शाळेत येते. She -ए."
+  },
+  {
+   "id": "realise/mr/verb/prs/3pl",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ye",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:prs"
+     },
+     {
+      "lexeme": "lexeme:3pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ye+t+āt",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:ye",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:prs",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:3pl",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Plur",
+      "Person": "3"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u04: ते इथे येतात का? They -आत, of any gender."
+  },
+  {
+   "id": "realise/mr/verb/prs/1pl",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ja",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:prs"
+     },
+     {
+      "lexeme": "lexeme:1pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "jā+t+o",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:ja",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:prs",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:1pl",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Plur",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u04: आम्ही घरी जातो. We -ओ: as I (a man)."
+  },
+  {
+   "id": "realise/mr/verb/prs/2pl",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:rah",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:prs"
+     },
+     {
+      "lexeme": "lexeme:2pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "rāh+t+ā",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:rah",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:prs",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:2pl",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Plur",
+      "Person": "2"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u04: तुम्ही कुठे राहता? You (several, or polite) -आ."
+  },
+  {
+   "id": "realise/mr/verb/pst/1sg-m",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ja",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pst"
+     },
+     {
+      "lexeme": "lexeme:m"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ge+l+o",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:ja|stem:ge",
+     "morphs": [
+      {
+       "lexeme": "lexeme:ja",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:pst",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:m",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:1sg",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Tense": "Past",
+      "VerbForm": "Fin",
+      "Gender": "Masc",
+      "Number": "Sing",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u07: जाणे's past stem गे- (p. 28), then the past -ल- and -ओ."
+  },
+  {
+   "id": "realise/mr/verb/pst/3sg-f",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ye",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pst"
+     },
+     {
+      "lexeme": "lexeme:f"
+     },
+     {
+      "lexeme": "lexeme:3sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ā+l+ī",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:ye|stem:ā",
+     "morphs": [
+      {
+       "lexeme": "lexeme:ye",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:pst",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:f",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:3sg",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Tense": "Past",
+      "VerbForm": "Fin",
+      "Gender": "Fem",
+      "Number": "Sing",
+      "Person": "3"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u07: येणे's past stem आ-; she -ई."
+  },
+  {
+   "id": "realise/mr/verb/pst/agree-m",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:kha",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pst"
+     },
+     {
+      "lexeme": "lexeme:m"
+     },
+     {
+      "lexeme": "lexeme:3sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "khāl_+l+ā",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:kha|stem:khāl_",
+     "morphs": [
+      {
+       "lexeme": "lexeme:kha",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:pst",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:m",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:3sg",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Tense": "Past",
+      "VerbForm": "Fin",
+      "Gender": "Masc",
+      "Number": "Sing",
+      "Person": "3"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u08: मी आंबा खाल्ला. The past agrees with its object (आंबा, masculine), not with मी."
+  },
+  {
+   "id": "realise/mr/verb/pst/agree-f",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:kha",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pst"
+     },
+     {
+      "lexeme": "lexeme:f"
+     },
+     {
+      "lexeme": "lexeme:3sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "khāl_+l+ī",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:kha|stem:khāl_",
+     "morphs": [
+      {
+       "lexeme": "lexeme:kha",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:pst",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:f",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:3sg",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Tense": "Past",
+      "VerbForm": "Fin",
+      "Gender": "Fem",
+      "Number": "Sing",
+      "Person": "3"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u08: मी पोळी खाल्ली: with पोळी, feminine."
+  },
+  {
+   "id": "realise/mr/verb/pst/agree-n",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:kar",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pst"
+     },
+     {
+      "lexeme": "lexeme:n"
+     },
+     {
+      "lexeme": "lexeme:3sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ke+l+e",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:kar|stem:ke",
+     "morphs": [
+      {
+       "lexeme": "lexeme:kar",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:pst",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:n",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:3sg",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Tense": "Past",
+      "VerbForm": "Fin",
+      "Gender": "Neut",
+      "Number": "Sing",
+      "Person": "3"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u08: मी काम केले: करणे's past stem के-, with काम, neuter."
+  },
+  {
+   "id": "realise/mr/verb/pst/pi",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:pi",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pst"
+     },
+     {
+      "lexeme": "lexeme:f"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "p_yāy+l+e",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:pi|stem:p_yāy",
+     "morphs": [
+      {
+       "lexeme": "lexeme:pi",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:pst",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:f",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:1sg",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Tense": "Past",
+      "VerbForm": "Fin",
+      "Gender": "Fem",
+      "Number": "Sing",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u08: मी चहा प्यायले: पिणे's past stem प्याय-; the drinker, a woman, takes no -ने."
+  },
+  {
+   "id": "realise/mr/verb/pst/pah",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:pah",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pst"
+     },
+     {
+      "lexeme": "lexeme:m"
+     },
+     {
+      "lexeme": "lexeme:3sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "pāhi+l+ā",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:pah|stem:pāhi",
+     "morphs": [
+      {
+       "lexeme": "lexeme:pah",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:pst",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:m",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:3sg",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Tense": "Past",
+      "VerbForm": "Fin",
+      "Gender": "Masc",
+      "Number": "Sing",
+      "Person": "3"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u08: आम्ही चित्रपट पाहिला: -इल- after the stem."
+  },
+  {
+   "id": "realise/mr/verb/fut/1sg",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ja",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:fut"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "jā+īn",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:ja",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:fut",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:1sg",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Tense": "Fut",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u09: I will go: the future's -ईन (p. 30)."
+  },
+  {
+   "id": "realise/mr/verb/fut/3sg",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ye",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:fut"
+     },
+     {
+      "lexeme": "lexeme:3sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ye+īl",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:ye",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:fut",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:3sg",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Tense": "Fut",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "3"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u09: he, she, it will come: -ईल."
+  },
+  {
+   "id": "realise/mr/verb/fut/1pl",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ja",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:fut"
+     },
+     {
+      "lexeme": "lexeme:1pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "jā+ū",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:ja",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:fut",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:1pl",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Tense": "Fut",
+      "VerbForm": "Fin",
+      "Number": "Plur",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u09: we will go: -ऊ."
+  },
+  {
+   "id": "realise/mr/verb/imp/2pl",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:bas",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:imp.pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "bas+ā",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:bas",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:imp.pl",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Mood": "Imp",
+      "Number": "Plur",
+      "Person": "2",
+      "VerbForm": "Fin"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u10: या, बसा. The command to several, or politely: -आ."
+  },
+  {
+   "id": "realise/mr/verb/imp/2sg",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:bol",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:imp.sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "bol",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:bol",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:imp.sg",
+       "written": false
+      }
+     ],
+     "feats": {
+      "Mood": "Imp",
+      "Number": "Sing",
+      "Person": "2",
+      "VerbForm": "Fin"
+     }
+    }
+   },
+   "note": "u10: हळू बोल. The command to one: the stem alone."
+  },
+  {
+   "id": "realise/mr/verb/sup",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:kha",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:sup"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "khā+ylā",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:mr-vowels",
+       "branch": "aa"
+      }
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:kha",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:sup",
+       "written": true
+      }
+     ],
+     "feats": {
+      "VerbForm": "Sup"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u10: मोदक खायला आलो. -आयला: to, in order to."
+  },
+  {
+   "id": "realise/mr/verb/cvb",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:jev",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:cvb"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "jev+ūn",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:jev",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:cvb",
+       "written": true
+      }
+     ],
+     "feats": {
+      "VerbForm": "Conv"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u10: आम्ही जेवून मंदिरात जाऊ. -ऊन: having."
+  },
+  {
+   "id": "realise/mr/verb/ipfv",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:pad",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ipfv"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "paḍ+at",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:pad",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:ipfv",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Aspect": "Imp",
+      "VerbForm": "Part"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u10: पाऊस पडत आहे. -त: going on, before आहे (p. 37)."
+  },
+  {
+   "id": "realise/mr/verb/inf",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:vac",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:inf"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "vāc+ṇe",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:vac",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:inf",
+       "written": true
+      }
+     ],
+     "feats": {
+      "VerbForm": "Inf"
+     },
+     "inflected": true
+    }
+   },
+   "note": "cf10: -णे, the infinitive, how a verb is cited."
+  },
+  {
+   "id": "realise/mr/copula/prs/2sg",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:as",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:prs"
+     },
+     {
+      "lexeme": "lexeme:2sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "āhes",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:as|form:Number=Sing;Person=2;Tense=Pres;VerbForm=Fin",
+     "morphs": [
+      {
+       "lexeme": "lexeme:as",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:prs",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:2sg",
+       "written": false
+      }
+     ],
+     "feats": {
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "2"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u01: तू कोण आहेस? असणे's present is आहे-, then the person (p. 26)."
+  },
+  {
+   "id": "realise/mr/copula/pst/3sg-m",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:as",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pst"
+     },
+     {
+      "lexeme": "lexeme:m"
+     },
+     {
+      "lexeme": "lexeme:3sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "hot+ā",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:as|stem:hot",
+     "morphs": [
+      {
+       "lexeme": "lexeme:as",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:pst",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:m",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:3sg",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Tense": "Past",
+      "VerbForm": "Fin",
+      "Gender": "Masc",
+      "Number": "Sing",
+      "Person": "3"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u07: असणे's past is हो-."
+  },
+  {
+   "id": "realise/mr/copula/neg/3pl",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:nahi",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:prs"
+     },
+     {
+      "lexeme": "lexeme:3pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "nāhīt",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:nahi|form:Number=Plur;Person=3;Tense=Pres;VerbForm=Fin",
+     "morphs": [
+      {
+       "lexeme": "lexeme:nahi",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:prs",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:3pl",
+       "written": false
+      }
+     ],
+     "feats": {
+      "Polarity": "Neg",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Plur",
+      "Person": "3"
+     },
+     "inflected": true
+    }
+   },
+   "note": "cf02: नाही takes the person's ending as आहे does (p. 27)."
+  },
+  {
+   "id": "realise/mr/noun/pl/masc-a",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:amba",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:dir.pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "āṁb+e",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:amba",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:dir.pl",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Gender": "Masc",
+      "Case": "Nom",
+      "Number": "Plur"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u06: मला चार आंबे हवे आहेत. A masculine noun in -आ makes its plural in -ए (p. 21)."
+  },
+  {
+   "id": "realise/mr/noun/pl/neut-e",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:gane",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:dir.pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "gāṇ+ī",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:gane",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:dir.pl",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Gender": "Neut",
+      "Case": "Nom",
+      "Number": "Plur"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u08: a neuter noun in -ए makes its plural in -ई."
+  },
+  {
+   "id": "realise/mr/noun/obl/masc-a",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mulga",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:obl.sg"
+     },
+     {
+      "lexeme": "lexeme:la"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "mulā=lā",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:mulga|form:Case=Obl;Number=Sing",
+     "morphs": [
+      {
+       "lexeme": "lexeme:mulga",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:obl.sg",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:la",
+       "written": true,
+       "clitic": true
+      }
+     ],
+     "feats": {
+      "Gender": "Masc",
+      "Case": "Obl",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "Not in the course yet (the rules' word): मुलगा's oblique is the listed मुला- before -ला."
+  },
+  {
+   "id": "realise/mr/noun/obl/fem-a",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:shala",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:obl.sg"
+     },
+     {
+      "lexeme": "lexeme:ta"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "śāḷ+e=t",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:shala",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:obl.sg",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:ta",
+       "written": true,
+       "clitic": true
+      }
+     ],
+     "feats": {
+      "Gender": "Fem",
+      "Case": "Obl",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u04: a feminine noun in -आ takes -ए before a postposition; -त, in."
+  },
+  {
+   "id": "realise/mr/noun/obl/cons",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ghar",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:obl.sg"
+     },
+     {
+      "lexeme": "lexeme:ta"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ghar+ā=t",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:ghar",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:obl.sg",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:ta",
+       "written": true,
+       "clitic": true
+      }
+     ],
+     "feats": {
+      "Gender": "Neut",
+      "Case": "Obl",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u04: a masculine or neuter noun in a consonant takes -आ."
+  },
+  {
+   "id": "realise/mr/noun/obl/pl",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mitra",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:obl.pl"
+     },
+     {
+      "lexeme": "lexeme:barobar"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "mit_r+āṁ=barobar",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:mr-vowels",
+       "branch": "schwa"
+      }
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:mitra",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:obl.pl",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:barobar",
+       "written": true,
+       "clitic": true
+      }
+     ],
+     "feats": {
+      "Gender": "Masc",
+      "Case": "Obl",
+      "Number": "Plur"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u08: the oblique plural -आं, then -बरोबर, with."
+  },
+  {
+   "id": "realise/mr/noun/obl/place-e",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:pune",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:obl.sg"
+     },
+     {
+      "lexeme": "lexeme:ta"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "puṇ+_yā=t",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:pune",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:obl.sg",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:ta",
+       "written": true,
+       "clitic": true
+      }
+     ],
+     "feats": {
+      "Gender": "Neut",
+      "Case": "Obl",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u04: मी पुण्यात राहते. A place in -ए takes -या."
+  },
+  {
+   "id": "realise/mr/noun/obl/paus",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:paus",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:obl.sg"
+     },
+     {
+      "lexeme": "lexeme:ta"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "pāvs+ā=t",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:paus|stem:pāvs",
+     "morphs": [
+      {
+       "lexeme": "lexeme:paus",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:obl.sg",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:ta",
+       "written": true,
+       "clitic": true
+      }
+     ],
+     "feats": {
+      "Gender": "Masc",
+      "Case": "Obl",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u07: पाऊस's oblique stem पावस- (its entry lists it)."
+  },
+  {
+   "id": "realise/mr/noun/obl/invariable",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ai",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:obl.sg"
+     },
+     {
+      "lexeme": "lexeme:ne"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "āī=ne",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:ai",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:obl.sg",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:ne",
+       "written": true,
+       "clitic": true
+      }
+     ],
+     "feats": {
+      "Gender": "Fem",
+      "Case": "Obl",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u08: आईने भाजी आणली. आई never changes before a postposition (its class invariable)."
+  },
+  {
+   "id": "realise/mr/noun/obl/honorific",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:baba",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:obl.pl"
+     },
+     {
+      "lexeme": "lexeme:ne"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "bābā+ṁ=nī",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:baba",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:obl.pl",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:ne",
+       "written": true,
+       "clitic": true
+      }
+     ],
+     "feats": {
+      "Gender": "Masc",
+      "Case": "Obl",
+      "Number": "Plur"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u08: बाबांनी मला पैसे दिले. A father is spoken of in the plural; -ने is -नी after the plural's -आं."
+  },
+  {
+   "id": "realise/mr/noun/ne/name",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:rahul",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:obl.sg"
+     },
+     {
+      "lexeme": "lexeme:ne"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "rāhul=ne",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:rahul",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:obl.sg",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:ne",
+       "written": true,
+       "clitic": true
+      }
+     ],
+     "feats": {
+      "Gender": "Masc",
+      "Case": "Obl",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u08: राहुलने मला सांगितले. -ने on the doer of a past verb with an object (p. 47)."
+  },
+  {
+   "id": "realise/mr/pron/ne",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:to",
+      "base": true,
+      "feats": {
+       "Case": "Obl",
+       "Gender": "Masc",
+       "Number": "Sing"
+      }
+     },
+     {
+      "lexeme": "lexeme:ne"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "t_yā=ne",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:to|form:Case=Obl;Gender=Masc;Number=Sing",
+     "morphs": [
+      {
+       "lexeme": "lexeme:to",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:ne",
+       "written": true,
+       "clitic": true
+      }
+     ],
+     "feats": {
+      "Person": "3",
+      "PronType": "Dem",
+      "Case": "Obl",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u08: त्याने भात खाल्ला. तो's oblique त्या-, then -ने."
+  },
+  {
+   "id": "realise/mr/pron/la",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mi",
+      "base": true,
+      "feats": {
+       "Case": "Obl"
+      }
+     },
+     {
+      "lexeme": "lexeme:la"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ma=lā",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:mi|form:Case=Obl",
+     "morphs": [
+      {
+       "lexeme": "lexeme:mi",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:la",
+       "written": true,
+       "clitic": true
+      }
+     ],
+     "feats": {
+      "Number": "Sing",
+      "Person": "1",
+      "PronType": "Prs",
+      "Case": "Obl"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u03: मला चहा हवा आहे. मी's form before -ला is म-."
+  },
+  {
+   "id": "realise/mr/poss/agree-n",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:maza",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:n"
+     },
+     {
+      "lexeme": "lexeme:dir.sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "mājh+e",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:maza",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:n",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:dir.sg",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Number[psor]": "Sing",
+      "Person[psor]": "1",
+      "Poss": "Yes",
+      "PronType": "Prs",
+      "Gender": "Neut",
+      "Case": "Nom",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u04: माझे गाव लहान आहे. माझा agrees with what is had, as an adjective in -आ."
+  },
+  {
+   "id": "realise/mr/poss/ca-f",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ganpati",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:obl.sg"
+     },
+     {
+      "lexeme": "lexeme:ca",
+      "feats": {
+       "Case": "Nom",
+       "Gender": "Fem",
+       "Number": "Sing"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "gaṇpatī=cī",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:ganpati",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:obl.sg",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:ca",
+       "written": true,
+       "clitic": true
+      }
+     ],
+     "feats": {
+      "Gender": "Masc",
+      "Case": "Obl",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u10: गणपतीची पूजा. -चा agrees with पूजा (feminine): -ची (pp. 49-51)."
+  },
+  {
+   "id": "realise/mr/poss/ca-obl",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:to",
+      "base": true,
+      "feats": {
+       "Case": "Obl",
+       "Gender": "Masc",
+       "Number": "Sing"
+      }
+     },
+     {
+      "lexeme": "lexeme:ca",
+      "feats": {
+       "Case": "Obl"
+      }
+     },
+     {
+      "lexeme": "lexeme:kade"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "t_yā=c_yā=kaḍe",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:to|form:Case=Obl;Gender=Masc;Number=Sing",
+     "morphs": [
+      {
+       "lexeme": "lexeme:to",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:ca",
+       "written": true,
+       "clitic": true
+      },
+      {
+       "lexeme": "lexeme:kade",
+       "written": true,
+       "clitic": true
+      }
+     ],
+     "feats": {
+      "Person": "3",
+      "PronType": "Dem",
+      "Case": "Obl",
+      "Gender": "Masc",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "cf06: -चा in its oblique -च्या before -कडे, at someone's."
+  },
+  {
+   "id": "realise/mr/adj/agree",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:motha",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:n"
+     },
+     {
+      "lexeme": "lexeme:dir.sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "moṭh+e",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:motha",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:n",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:dir.sg",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Gender": "Neut",
+      "Case": "Nom",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u04: पुणे मोठे शहर आहे. An adjective in -आ agrees: -ए with a neuter noun."
+  }
+ ]
+}

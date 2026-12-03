@@ -5,7 +5,10 @@ What a letter and a mark are is the orthography's profile's to say (ADR 0124), s
 script needs code only where its reading scheme's text is not Latin:
 - **letters** are the units the profile cuts text into (its `letters`, longest first, else
   grapheme clusters) after its normalization and case folding, without the marks of its mark set
-  (`match.marks.set`): Σωκράτης is σ ω κ ρ α τ η σ, the fold making Σ and the final ς one σ;
+  (`match.marks.set`, and its track's own `scriptTrack.marks`: an abugida's vowel signs, which
+  grading must not take for marks): Σωκράτης is σ ω κ ρ α τ η σ, the fold making Σ and the final
+  ς one σ; a cluster that holds several letters once its marks are taken away is each of them (a
+  Devanagari conjunct: त्र is त and र), a multigraph the profile's `letters` names one (uz sh);
 - a grapheme whose first form is one letter carrying marks of the profile's mark set is **that
   mark** (the rough breathing: ἁ, ὁ, ῥ; the iota subscript: ᾳ, ῃ, ῳ), and a word has it where any
   of its letters carries it;
@@ -94,15 +97,21 @@ class Reader:
 
     cli: CoreCli
     orthography: str
-    #: The profile's marks, one code point each, as core reads its mark set.
+    #: The profile's marks, one code point each, as core reads its mark set and its track's.
     marks: frozenset[str]
+    #: The profile's own `letters` (multigraphs among them: uz sh), each one letter.
+    whole: frozenset[str] = frozenset()
     _read: dict[str, Spelled] = field(default_factory=lambda: {})
 
     @classmethod
     def of(cls, cli: CoreCli, orthography: str, profile: OrthographyProfile) -> Reader:
         found = profile.match.marks if profile.match is not None else None
-        marks: list[str] = [] if found is None else cli.result("unicode-set", set=found.set)
-        return cls(cli, orthography, frozenset(m for m in marks if len(m) == 1))
+        sets = [found.set] if found is not None else []
+        if profile.scriptTrack is not None and profile.scriptTrack.marks is not None:
+            sets.append(profile.scriptTrack.marks)
+        marks = [m for pattern in sets for m in cli.result("unicode-set", set=pattern)]
+        whole = frozenset(unicodedata.normalize("NFC", w) for w in profile.letters or [])
+        return cls(cli, orthography, frozenset(m for m in marks if len(m) == 1), whole)
 
     def __call__(self, text: str) -> Spelled:
         known = self._read.get(text)
@@ -115,9 +124,21 @@ class Reader:
             decomposed = unicodedata.normalize("NFD", unit)
             marks |= {c for c in decomposed if c in self.marks}
             base = "".join(c for c in decomposed if c not in self.marks)
-            base = unicodedata.normalize("NFC", base)
-            if base and unicodedata.category(base[0])[0] == "L":
-                letters.append(base)
+            if unicodedata.normalize("NFC", unit) in self.whole:
+                if base and unicodedata.category(base[0])[0] == "L":
+                    letters.append(unicodedata.normalize("NFC", base))
+                continue
+            # Each letter with what stands on it but marks of the set (ऱ's nukta stays on its र).
+            current = ""
+            for c in base:
+                if unicodedata.category(c)[0] == "L":
+                    if current:
+                        letters.append(unicodedata.normalize("NFC", current))
+                    current = c
+                elif current:
+                    current += c
+            if current:
+                letters.append(unicodedata.normalize("NFC", current))
         spelled = self._read[text] = Spelled(tuple(letters), frozenset(marks))
         return spelled
 

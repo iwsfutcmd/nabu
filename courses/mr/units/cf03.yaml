@@ -1,0 +1,247 @@
+# Closed-first track, unit 3 (mr; docs/rules/mr-closed.md): the possessives माझा, तुझा, आमचा, आपला, तुमचा, which agree
+# with what is had as an adjective in -आ does (-आ, -ई, -ए; plural -ए, -या, -ई: Deshpande & Salpekar pp. 49-51, 60-62),
+# and कोणता, which (p. 68).
+# Written by the course's generator (reference library: nabu/notes/mr/generator); drafted by an LLM, every sentence REVIEW.
+id: cf03
+title:
+  en: My, your, our
+cefr: A1
+nodes:
+- id: mr.cf03.my
+  kind: lesson
+  introduces:
+  - lexeme:maza
+  - lexeme:nav
+  - lexeme:n
+  - lexeme:m
+  - lexeme:maitrin
+  - lexeme:f
+- id: mr.cf03.your
+  kind: lesson
+  introduces:
+  - lexeme:tuza
+  - lexeme:tumca
+- id: mr.cf03.our
+  kind: lesson
+  introduces:
+  - lexeme:amca
+  - lexeme:apla
+- id: mr.cf03.which
+  kind: lesson
+  introduces:
+  - lexeme:konta
+sentences:
+- id: s.cf03.1
+  node: mr.cf03.my
+  forms:
+    mr-Deva/standard:
+      text: माझे नाव राहुल आहे.
+      tokens: [{surface: माझे, lexemes: [{lexeme: maza, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: mājhe}}, {surface: नाव, lexemes: [{lexeme: nav, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: nāv}}, {surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: आहे, lexemes: [{lexeme: as,
+              base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: माझे नाव राहुल आहे.
+  translations:
+    en: (My name is|My name's) Rahul.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf03.2
+  node: mr.cf03.my
+  forms:
+    mr-Deva/standard:
+      text: हा माझा मित्र आहे.
+      tokens: [{surface: हा, lexeme: ha, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: hā}}, {surface: माझा, lexemes: [{lexeme: maza, base: true}, {lexeme: m}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: mājhā}}, {surface: मित्र, lexemes: [{lexeme: mitra, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: mitra}}, {surface: आहे, lexemes: [{lexeme: as,
+              base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: हा माझा मित्र आहे.
+  translations:
+    en: (This is|This's|He is|He's) my friend.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf03.3
+  node: mr.cf03.my
+  forms:
+    mr-Deva/standard:
+      text: ही माझी मैत्रीण आहे.
+      tokens: [{surface: ही, lexeme: ha, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: hī}}, {surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: mājhī}}, {surface: मैत्रीण, lexemes: [{lexeme: maitrin, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: maitrīṇ}}, {surface: आहे, lexemes: [
+            {lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: ही माझी मैत्रीण आहे.
+  translations:
+    en: (This is|This's|She is|She's) my friend.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf03.4
+  node: mr.cf03.my
+  forms:
+    mr-Deva/standard:
+      text: हे माझे पुस्तक आहे.
+      tokens: [{surface: हे, lexeme: ha, feats: {Case: Nom, Gender: Neut, Number: Sing}, readings: {marathi-transcription: he}}, {surface: माझे, lexemes: [{lexeme: maza, base: true}, {lexeme: n}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: mājhe}}, {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: आहे, lexemes: [{lexeme: as,
+              base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: हे माझे पुस्तक आहे.
+  translations:
+    en: (This is|This's|It is|It's) my book.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf03.5
+  node: mr.cf03.my
+  forms:
+    mr-Deva/standard:
+      text: ही माझी पुस्तके आहेत.
+      tokens: [{surface: ही, lexeme: ha, feats: {Case: Nom, Gender: Neut, Number: Plur}, readings: {marathi-transcription: hī}}, {surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: n}, {lexeme: dir.pl}],
+          readings: {marathi-transcription: mājhī}}, {surface: पुस्तके, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: pustake}}, {surface: आहेत, lexemes: [
+            {lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
+      reverse: ही माझी पुस्तके आहेत.
+  translations:
+    en: (These are|They are|They're) my books.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf03.6
+  node: mr.cf03.your
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तुझे नाव काय आहे?
+      tokens: [{surface: तुझे, lexemes: [{lexeme: tuza, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: tujhe}}, {surface: नाव, lexemes: [{lexeme: nav, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: nāv}}, {surface: काय, lexeme: kay, feats: {Case: Nom}, readings: {marathi-transcription: kāy}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs},
+            {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: तुझे नाव काय आहे?
+  translations:
+    en: (What is|What's) your name?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf03.7
+  node: mr.cf03.your
+  tags:
+  - {persons: {addressee: sg, address: polite}}
+  forms:
+    mr-Deva/standard:
+      text: तुमचे नाव काय आहे?
+      tokens: [{surface: तुमचे, lexemes: [{lexeme: tumca, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: tumce}}, {surface: नाव, lexemes: [{lexeme: nav, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: nāv}}, {surface: काय, lexeme: kay, feats: {Case: Nom}, readings: {marathi-transcription: kāy}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs},
+            {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: तुमचे नाव काय आहे?
+  translations:
+    en: (What is|What's) your name?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf03.8
+  node: mr.cf03.your
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: हा तुझा मित्र आहे का?
+      tokens: [{surface: हा, lexeme: ha, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: hā}}, {surface: तुझा, lexemes: [{lexeme: tuza, base: true}, {lexeme: m}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: tujhā}}, {surface: मित्र, lexemes: [{lexeme: mitra, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: mitra}}, {surface: आहे, lexemes: [{lexeme: as,
+              base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: हा तुझा मित्र आहे का?
+  translations:
+    en: Is (this|he) your friend?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf03.9
+  node: mr.cf03.your
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: ही तुमची मैत्रीण आहे का?
+      tokens: [{surface: ही, lexeme: ha, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: hī}}, {surface: तुमची, lexemes: [{lexeme: tumca, base: true}, {lexeme: f}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: tumcī}}, {surface: मैत्रीण, lexemes: [{lexeme: maitrin, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: maitrīṇ}}, {surface: आहे, lexemes: [
+            {lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: ही तुमची मैत्रीण आहे का?
+  translations:
+    en: Is (this|she) your friend?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf03.10
+  node: mr.cf03.our
+  forms:
+    mr-Deva/standard:
+      text: हे आमचे घर आहे.
+      tokens: [{surface: हे, lexeme: ha, feats: {Case: Nom, Gender: Neut, Number: Sing}, readings: {marathi-transcription: he}}, {surface: आमचे, lexemes: [{lexeme: amca, base: true}, {lexeme: n}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: āmce}}, {surface: घर, lexemes: [{lexeme: ghar, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: ghar}}, {surface: आहे, lexemes: [{lexeme: as,
+              base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: |-
+        हे आमचे घर आहे.
+        हे आपले घर आहे.
+  translations:
+    en: (This is|This's|It is|It's) our (house|home).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf03.11
+  node: mr.cf03.our
+  forms:
+    mr-Deva/standard:
+      text: हे आपले घर आहे.
+      tokens: [{surface: हे, lexeme: ha, feats: {Case: Nom, Gender: Neut, Number: Sing}, readings: {marathi-transcription: he}}, {surface: आपले, lexemes: [{lexeme: apla, base: true}, {lexeme: n}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: āple}}, {surface: घर, lexemes: [{lexeme: ghar, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: ghar}}, {surface: आहे, lexemes: [{lexeme: as,
+              base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: |-
+        हे आपले घर आहे.
+        हे आमचे घर आहे.
+  translations:
+    en: (This is|This's|It is|It's) our (house|home).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf03.12
+  node: mr.cf03.our
+  forms:
+    mr-Deva/standard:
+      text: हा आमचा शिक्षक आहे.
+      tokens: [{surface: हा, lexeme: ha, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: hā}}, {surface: आमचा, lexemes: [{lexeme: amca, base: true}, {lexeme: m}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: āmcā}}, {surface: शिक्षक, lexemes: [{lexeme: shikshak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: śikṣak}}, {surface: आहे, lexemes: [{
+              lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: |-
+        हा आमचा शिक्षक आहे.
+        हा आपला शिक्षक आहे.
+  translations:
+    en: (This is|This's|He is|He's) our teacher.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf03.13
+  node: mr.cf03.our
+  forms:
+    mr-Deva/standard:
+      text: हे आपले मित्र आहेत.
+      tokens: [{surface: हे, lexeme: ha, feats: {Case: Nom, Gender: Masc, Number: Plur}, readings: {marathi-transcription: he}}, {surface: आपले, lexemes: [{lexeme: apla, base: true}, {lexeme: m}, {lexeme: dir.pl}],
+          readings: {marathi-transcription: āple}}, {surface: मित्र, lexemes: [{lexeme: mitra, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: mitra}}, {surface: आहेत, lexemes: [{lexeme: as,
+              base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
+      reverse: |-
+        हे आपले मित्र आहेत.
+        हे आमचे मित्र आहेत.
+  translations:
+    en: (These are|They are|They're) our friends.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf03.14
+  node: mr.cf03.which
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तुझा मित्र कोणता आहे?
+      tokens: [{surface: तुझा, lexemes: [{lexeme: tuza, base: true}, {lexeme: m}, {lexeme: dir.sg}], readings: {marathi-transcription: tujhā}}, {surface: मित्र, lexemes: [{lexeme: mitra, base: true}, {
+              lexeme: dir.sg}], readings: {marathi-transcription: mitra}}, {surface: कोणता, lexemes: [{lexeme: konta, base: true}, {lexeme: m}, {lexeme: dir.sg}], readings: {marathi-transcription: koṇtā}},
+        {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: तुझा मित्र कोणता आहे?
+  translations:
+    en: Which (one|person) is your friend?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf03.15
+  node: mr.cf03.which
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: कोणते पुस्तक तुझे आहे?
+      tokens: [{surface: कोणते, lexemes: [{lexeme: konta, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: koṇte}}, {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true},
+            {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: तुझे, lexemes: [{lexeme: tuza, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: tujhe}},
+        {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: कोणते पुस्तक तुझे आहे?
+  translations:
+    en: Which book is yours?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf03.16
+  node: mr.cf03.which
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: कोणते घर तुमचे आहे?
+      tokens: [{surface: कोणते, lexemes: [{lexeme: konta, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: koṇte}}, {surface: घर, lexemes: [{lexeme: ghar, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: ghar}}, {surface: तुमचे, lexemes: [{lexeme: tumca, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: tumce}}, {surface: आहे, lexemes: [
+            {lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: कोणते घर तुमचे आहे?
+  translations:
+    en: Which (house|home) is yours?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}

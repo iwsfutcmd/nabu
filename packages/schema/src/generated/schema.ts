@@ -839,6 +839,10 @@ export type UnicodeSetPattern10 = string;
  */
 export type UnicodeSetPattern11 = string;
 /**
+ * A UnicodeSet in UTS #35 syntax, e.g. [\u064B-\u0652\u0670].
+ */
+export type UnicodeSetPattern12 = string;
+/**
  * Key of a feedback note in the MF2 catalogs (feedback.note.<id>).
  */
 export type NoteId5 = string;
@@ -852,7 +856,7 @@ export type SoundSource = SoundFromSpelling | SoundFromReading;
 /**
  * A UnicodeSet in UTS #35 syntax, e.g. [\u064B-\u0652\u0670].
  */
-export type UnicodeSetPattern12 = string;
+export type UnicodeSetPattern13 = string;
 /**
  * A reading or annotation scheme, such as jyutping, pinyin, furigana or ipa.
  */
@@ -860,7 +864,7 @@ export type SchemeId4 = string & { readonly __brand: "SchemeId" };
 /**
  * A UnicodeSet in UTS #35 syntax, e.g. [\u064B-\u0652\u0670].
  */
-export type UnicodeSetPattern13 = string;
+export type UnicodeSetPattern14 = string;
 /**
  * Key of a feedback note in the MF2 catalogs (feedback.note.<id>).
  */
@@ -6372,6 +6376,7 @@ export interface Fonts {
  */
 export interface ScriptTrack {
   readonly reading: SchemeId3;
+  readonly marks?: UnicodeSetPattern10;
 }
 /**
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
@@ -6484,12 +6489,12 @@ export interface CorrespondenceContext {
    * At the start or the end of the word.
    */
   readonly at?: "start" | "end";
-  readonly before?: UnicodeSetPattern10;
-  readonly after?: UnicodeSetPattern11;
+  readonly before?: UnicodeSetPattern11;
+  readonly after?: UnicodeSetPattern12;
 }
 export interface SoundFromSpelling {
   readonly from: "spelling";
-  readonly ignores?: UnicodeSetPattern12;
+  readonly ignores?: UnicodeSetPattern13;
 }
 export interface SoundFromReading {
   readonly from: "reading";
@@ -6523,7 +6528,7 @@ export interface Stress {
    */
   readonly default: readonly {
     readonly when?: {
-      readonly ends: UnicodeSetPattern13;
+      readonly ends: UnicodeSetPattern14;
     };
     readonly on: "last" | "penult";
   }[];

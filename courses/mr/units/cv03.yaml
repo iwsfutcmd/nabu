@@ -1,0 +1,604 @@
+# Closed-first track, vocabulary unit (mr; docs/rules/mr-closed.md), the main track's u04 lessons:
+# places in town, going and coming, living somewhere; its story is the main track's (u04).
+# Written by the course's generator (reference library: nabu/notes/mr/generator, cvspecs.py, from the main
+# track's specs); drafted by an LLM, every sentence REVIEW.
+id: cv03
+title:
+  en: Where is it?
+cefr: A1
+phase: vocabulary
+nodes:
+- id: mr.cv03.where
+  kind: lesson
+  introduces:
+  - lexeme:ghari
+  - lexeme:bajar
+- id: mr.cv03.go
+  kind: lesson
+  introduces:
+  - lexeme:roj
+- id: mr.cv03.live
+  kind: lesson
+  introduces:
+  - lexeme:rah
+  - lexeme:shahar
+  - lexeme:gav
+  - lexeme:bharat
+  - lexeme:sunil
+- id: mr.cv03.places
+  kind: lesson
+  introduces:
+  - lexeme:dukan
+  - lexeme:mandir
+  - lexeme:bag
+  - lexeme:station
+  - lexeme:lamb
+- id: mr.cv03.on-in
+  kind: lesson
+  introduces:
+  - lexeme:kholi
+  - lexeme:khurci
+- id: mr.cv03.front-behind
+  kind: lesson
+  introduces: []
+- {id: mr.cv03.story, kind: story}
+sentences:
+- id: s.cv03.1
+  node: mr.cv03.where
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तू कुठे आहेस?
+      tokens: [{surface: तू, lexeme: tu, feats: {Case: Nom}, readings: {marathi-transcription: tū}}, {surface: कुठे, lexeme: kuthe, readings: {marathi-transcription: kuṭhe}}, {surface: आहेस, lexemes: [
+            {lexeme: as, base: true}, {lexeme: prs}, {lexeme: 2sg}], readings: {marathi-transcription: āhes}}]
+      reverse: |-
+        तू कुठे आहेस?
+        कुठे आहेस?
+  translations:
+    en: Where are you?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.2
+  node: mr.cv03.where
+  forms:
+    mr-Deva/standard:
+      text: मी घरी आहे.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: घरी, lexeme: ghari, readings: {marathi-transcription: gharī}}, {surface: आहे, lexemes: [{lexeme: as,
+              base: true}, {lexeme: prs}, {lexeme: 1sg}], readings: {marathi-transcription: āhe}}]
+      reverse: मी घरी आहे.
+  translations:
+    en: (I am|I'm) [at] home.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.3
+  node: mr.cv03.where
+  forms:
+    mr-Deva/standard:
+      text: राहुल शाळेत आहे.
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: शाळेत, lexemes: [{lexeme: shala, surface: शाळे, base: true},
+            {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: śāḷet}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: राहुल शाळेत आहे.
+  translations:
+    en: Rahul is (at|in) school.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.4
+  node: mr.cv03.where
+  forms:
+    mr-Deva/standard:
+      text: बाजार कुठे आहे?
+      tokens: [{surface: बाजार, lexemes: [{lexeme: bajar, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bājār}}, {surface: कुठे, lexeme: kuthe, readings: {marathi-transcription: kuṭhe}},
+        {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: बाजार कुठे आहे?
+  translations:
+    en: (Where is|Where's) the market?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.5
+  node: mr.cv03.where
+  forms:
+    mr-Deva/standard:
+      text: बाजार तिथे आहे.
+      tokens: [{surface: बाजार, lexemes: [{lexeme: bajar, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bājār}}, {surface: तिथे, lexeme: tithe, readings: {marathi-transcription: tithe}},
+        {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: बाजार तिथे आहे.
+  translations:
+    en: The market is (there|over there).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.6
+  node: mr.cv03.where
+  forms:
+    mr-Deva/standard:
+      text: मी इथे आहे.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: इथे, lexeme: ithe, readings: {marathi-transcription: ithe}}, {surface: आहे, lexemes: [{lexeme: as,
+              base: true}, {lexeme: prs}, {lexeme: 1sg}], readings: {marathi-transcription: āhe}}]
+      reverse: मी इथे आहे.
+  translations:
+    en: (I am|I'm) here.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.7
+  node: mr.cv03.go
+  tags:
+  - {persons: {speaker: m}}
+  forms:
+    mr-Deva/standard:
+      text: मी शाळेत जातो.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: शाळेत, lexemes: [{lexeme: shala, surface: शाळे, base: true}, {lexeme: obl.sg}, {lexeme: ta,
+              surface: त}], readings: {marathi-transcription: śāḷet}}, {surface: जातो, lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 1sg}], readings: {marathi-transcription: jāto}}]
+      reverse: मी शाळेत जातो.
+  translations:
+    en: I go to school.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.8
+  node: mr.cv03.go
+  tags:
+  - {persons: {speaker: f}}
+  forms:
+    mr-Deva/standard:
+      text: मी बाजारात जाते.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: बाजारात, lexemes: [{lexeme: bajar, surface: बाजारा, base: true}, {lexeme: obl.sg}, {lexeme: ta,
+              surface: त}], readings: {marathi-transcription: bājārāt}}, {surface: जाते, lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: jāte}}]
+      reverse: मी बाजारात जाते.
+  translations:
+    en: I go to the market.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.9
+  node: mr.cv03.go
+  tags:
+  - {persons: {addressee: m, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तू कुठे जातोस?
+      tokens: [{surface: तू, lexeme: tu, feats: {Case: Nom}, readings: {marathi-transcription: tū}}, {surface: कुठे, lexeme: kuthe, readings: {marathi-transcription: kuṭhe}}, {surface: जातोस, lexemes: [
+            {lexeme: ja, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 2sg}], readings: {marathi-transcription: jātos}}]
+      reverse: |-
+        तू कुठे जातोस?
+        कुठे जातोस?
+  translations:
+    en: Where do you go?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.10
+  node: mr.cv03.go
+  forms:
+    mr-Deva/standard:
+      text: आम्ही घरी जातो.
+      tokens: [{surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: घरी, lexeme: ghari, readings: {marathi-transcription: gharī}}, {surface: जातो, lexemes: [
+            {lexeme: ja, base: true}, {lexeme: prs}, {lexeme: 1pl}], readings: {marathi-transcription: jāto}}]
+      reverse: |-
+        आम्ही घरी जातो.
+        आपण घरी जातो.
+  translations:
+    en: We go home.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.11
+  node: mr.cv03.go
+  forms:
+    mr-Deva/standard:
+      text: ती रोज शाळेत येते.
+      tokens: [{surface: ती, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}}, {surface: रोज, lexeme: roj, readings: {marathi-transcription: roj}}, {surface: शाळेत,
+          lexemes: [{lexeme: shala, surface: शाळे, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: śāḷet}}, {surface: येते, lexemes: [{lexeme: ye, base: true},
+            {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: yete}}]
+      reverse: |-
+        ती रोज शाळेत येते.
+        रोज ती शाळेत येते.
+  translations:
+    en: She comes to school every day.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.12
+  node: mr.cv03.go
+  forms:
+    mr-Deva/standard:
+      text: ते इथे येतात का?
+      tokens: [{surface: ते, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Plur}, readings: {marathi-transcription: te}}, {surface: इथे, lexeme: ithe, readings: {marathi-transcription: ithe}}, {
+          surface: येतात, lexemes: [{lexeme: ye, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: yetāt}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: |-
+        ते इथे येतात का?
+        त्या इथे येतात का?
+        ती इथे येतात का?
+  translations:
+    en: Do they come here?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.13
+  node: mr.cv03.live
+  tags:
+  - {persons: {speaker: m}}
+  forms:
+    mr-Deva/standard:
+      text: मी मुंबईत राहतो.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: मुंबईत, lexemes: [{lexeme: mumbai, surface: मुंबई, base: true}, {lexeme: obl.sg}, {lexeme: ta,
+              surface: त}], readings: {marathi-transcription: muṁbaīt}}, {surface: राहतो, lexemes: [{lexeme: rah, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 1sg}], readings: {marathi-transcription: rāhto}}]
+      reverse: मी मुंबईत राहतो.
+  translations:
+    en: I live in Mumbai.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.14
+  node: mr.cv03.live
+  tags:
+  - {persons: {speaker: f}}
+  forms:
+    mr-Deva/standard:
+      text: मी पुण्यात राहते.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: पुण्यात, lexemes: [{lexeme: pune, surface: पुण्या, base: true}, {lexeme: obl.sg}, {lexeme: ta,
+              surface: त}], readings: {marathi-transcription: puṇyāt}}, {surface: राहते, lexemes: [{lexeme: rah, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: rāhte}}]
+      reverse: मी पुण्यात राहते.
+  translations:
+    en: I live in Pune.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.15
+  node: mr.cv03.live
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: तुम्ही कुठे राहता?
+      tokens: [{surface: तुम्ही, lexeme: tumhi, feats: {Case: Nom}, readings: {marathi-transcription: tumhī}}, {surface: कुठे, lexeme: kuthe, readings: {marathi-transcription: kuṭhe}}, {surface: राहता,
+          lexemes: [{lexeme: rah, base: true}, {lexeme: prs}, {lexeme: 2pl}], readings: {marathi-transcription: rāhtā}}]
+      reverse: |-
+        तुम्ही कुठे राहता?
+        कुठे राहता?
+  translations:
+    en: Where do you (|all )live?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.16
+  node: mr.cv03.live
+  forms:
+    mr-Deva/standard:
+      text: पुणे मोठे शहर आहे.
+      tokens: [{surface: पुणे, lexemes: [{lexeme: pune, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: puṇe}}, {surface: मोठे, lexemes: [{lexeme: motha, base: true}, {lexeme: n}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: moṭhe}}, {surface: शहर, lexemes: [{lexeme: shahar, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: śahar}}, {surface: आहे, lexemes: [{lexeme: as,
+              base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: पुणे मोठे शहर आहे.
+  translations:
+    en: Pune is a (big|large) city.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.17
+  node: mr.cv03.live
+  forms:
+    mr-Deva/standard:
+      text: माझे गाव लहान आहे.
+      tokens: [{surface: माझे, lexemes: [{lexeme: maza, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: mājhe}}, {surface: गाव, lexemes: [{lexeme: gav, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: gāv}}, {surface: लहान, lexeme: lahan, readings: {marathi-transcription: lahān}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}],
+          readings: {marathi-transcription: āhe}}]
+      reverse: माझे गाव लहान आहे.
+  translations:
+    en: My (village|home town) is small.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.18
+  node: mr.cv03.live
+  forms:
+    mr-Deva/standard:
+      text: आम्ही भारतात राहतो.
+      tokens: [{surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: भारतात, lexemes: [{lexeme: bharat, surface: भारता, base: true}, {lexeme: obl.sg}, {
+              lexeme: ta, surface: त}], readings: {marathi-transcription: bhāratāt}}, {surface: राहतो, lexemes: [{lexeme: rah, base: true}, {lexeme: prs}, {lexeme: 1pl}], readings: {marathi-transcription: rāhto}}]
+      reverse: |-
+        आम्ही भारतात राहतो.
+        आपण भारतात राहतो.
+  translations:
+    en: We live in India.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.19
+  node: mr.cv03.live
+  forms:
+    mr-Deva/standard:
+      text: सुनील पुण्यात राहतो.
+      tokens: [{surface: सुनील, lexemes: [{lexeme: sunil, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: sunīl}}, {surface: पुण्यात, lexemes: [{lexeme: pune, surface: पुण्या, base: true},
+            {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: puṇyāt}}, {surface: राहतो, lexemes: [{lexeme: rah, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}], readings: {
+            marathi-transcription: rāhto}}]
+      reverse: सुनील पुण्यात राहतो.
+  translations:
+    en: Sunil lives in Pune.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.20
+  node: mr.cv03.places
+  forms:
+    mr-Deva/standard:
+      text: दुकान तिथे आहे.
+      tokens: [{surface: दुकान, lexemes: [{lexeme: dukan, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: dukān}}, {surface: तिथे, lexeme: tithe, readings: {marathi-transcription: tithe}},
+        {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: दुकान तिथे आहे.
+  translations:
+    en: The (shop|store) is (there|over there).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.21
+  node: mr.cv03.places
+  forms:
+    mr-Deva/standard:
+      text: मंदिर कुठे आहे?
+      tokens: [{surface: मंदिर, lexemes: [{lexeme: mandir, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: maṁdir}}, {surface: कुठे, lexeme: kuthe, readings: {marathi-transcription: kuṭhe}},
+        {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: मंदिर कुठे आहे?
+  translations:
+    en: (Where is|Where's) the temple?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.22
+  node: mr.cv03.places
+  forms:
+    mr-Deva/standard:
+      text: मंदिर बागेजवळ आहे.
+      tokens: [{surface: मंदिर, lexemes: [{lexeme: mandir, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: maṁdir}}, {surface: बागेजवळ, lexemes: [{lexeme: bag, surface: बागे, base: true},
+            {lexeme: obl.sg}, {lexeme: javal, surface: जवळ}], readings: {marathi-transcription: bāgejavaḷ}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {
+            marathi-transcription: āhe}}]
+      reverse: मंदिर बागेजवळ आहे.
+  translations:
+    en: The temple is (near|close to) the garden.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.23
+  node: mr.cv03.places
+  forms:
+    mr-Deva/standard:
+      text: स्टेशन लांब आहे.
+      tokens: [{surface: स्टेशन, lexemes: [{lexeme: station, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: sṭeśan}}, {surface: लांब, lexeme: lamb, readings: {marathi-transcription: lāṁb}},
+        {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: स्टेशन लांब आहे.
+  translations:
+    en: The station is far(| away).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.24
+  node: mr.cv03.places
+  forms:
+    mr-Deva/standard:
+      text: दुकान घराजवळ आहे.
+      tokens: [{surface: दुकान, lexemes: [{lexeme: dukan, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: dukān}}, {surface: घराजवळ, lexemes: [{lexeme: ghar, surface: घरा, base: true},
+            {lexeme: obl.sg}, {lexeme: javal, surface: जवळ}], readings: {marathi-transcription: gharājavaḷ}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {
+            marathi-transcription: āhe}}]
+      reverse: दुकान घराजवळ आहे.
+  translations:
+    en: The (shop|store) is (near|close to) the (house|home).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.25
+  node: mr.cv03.places
+  forms:
+    mr-Deva/standard:
+      text: बाजार लांब आहे का?
+      tokens: [{surface: बाजार, lexemes: [{lexeme: bajar, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bājār}}, {surface: लांब, lexeme: lamb, readings: {marathi-transcription: lāṁb}},
+        {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: बाजार लांब आहे का?
+  translations:
+    en: Is the market far(| away)?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.26
+  node: mr.cv03.on-in
+  forms:
+    mr-Deva/standard:
+      text: पुस्तक खोलीत आहे.
+      tokens: [{surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: खोलीत, lexemes: [{lexeme: kholi, surface: खोली, base: true},
+            {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: kholīt}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: पुस्तक खोलीत आहे.
+  translations:
+    en: The book is in the room.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.27
+  node: mr.cv03.on-in
+  forms:
+    mr-Deva/standard:
+      text: खोलीत खुर्ची आहे.
+      tokens: [{surface: खोलीत, lexemes: [{lexeme: kholi, surface: खोली, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: kholīt}}, {surface: खुर्ची, lexemes: [
+            {lexeme: khurci, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: khurcī}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: खोलीत खुर्ची आहे.
+  translations:
+    en: There (is|'s) a chair in the room.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.28
+  node: mr.cv03.on-in
+  forms:
+    mr-Deva/standard:
+      text: पुस्तक टेबलावर आहे.
+      tokens: [{surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: टेबलावर, lexemes: [{lexeme: tebal, surface: टेबला, base: true},
+            {lexeme: obl.sg}, {lexeme: var, surface: वर}], readings: {marathi-transcription: ṭebalāvar}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: पुस्तक टेबलावर आहे.
+  translations:
+    en: The book is on the table.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.29
+  node: mr.cv03.on-in
+  forms:
+    mr-Deva/standard:
+      text: माझे पुस्तक कुठे आहे?
+      tokens: [{surface: माझे, lexemes: [{lexeme: maza, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: mājhe}}, {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true},
+            {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: कुठे, lexeme: kuthe, readings: {marathi-transcription: kuṭhe}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {
+              lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: माझे पुस्तक कुठे आहे?
+  translations:
+    en: (Where is|Where's) my book?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.30
+  node: mr.cv03.on-in
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तुझे पुस्तक खुर्चीवर आहे.
+      tokens: [{surface: तुझे, lexemes: [{lexeme: tuza, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: tujhe}}, {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true},
+            {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: खुर्चीवर, lexemes: [{lexeme: khurci, surface: खुर्ची, base: true}, {lexeme: obl.sg}, {lexeme: var, surface: वर}], readings: {
+            marathi-transcription: khurcīvar}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: तुझे पुस्तक खुर्चीवर आहे.
+  translations:
+    en: Your book is on the chair.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.31
+  node: mr.cv03.on-in
+  forms:
+    mr-Deva/standard:
+      text: घरात कोण आहे?
+      tokens: [{surface: घरात, lexemes: [{lexeme: ghar, surface: घरा, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: gharāt}}, {surface: कोण, lexeme: kon, feats: {
+            Case: Nom}, readings: {marathi-transcription: koṇ}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: घरात कोण आहे?
+  translations:
+    en: Who is (in the house|at home)?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.32
+  node: mr.cv03.front-behind
+  forms:
+    mr-Deva/standard:
+      text: घरासमोर बाग आहे.
+      tokens: [{surface: घरासमोर, lexemes: [{lexeme: ghar, surface: घरा, base: true}, {lexeme: obl.sg}, {lexeme: samor, surface: समोर}], readings: {marathi-transcription: gharāsamor}}, {surface: बाग, lexemes: [
+            {lexeme: bag, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bāg}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: घरासमोर बाग आहे.
+  translations:
+    en: There (is|'s) a garden in front of the (house|home).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.33
+  node: mr.cv03.front-behind
+  forms:
+    mr-Deva/standard:
+      text: शाळेमागे मंदिर आहे.
+      tokens: [{surface: शाळेमागे, lexemes: [{lexeme: shala, surface: शाळे, base: true}, {lexeme: obl.sg}, {lexeme: mage, surface: मागे}], readings: {marathi-transcription: śāḷemāge}}, {surface: मंदिर,
+          lexemes: [{lexeme: mandir, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: maṁdir}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {
+            marathi-transcription: āhe}}]
+      reverse: शाळेमागे मंदिर आहे.
+  translations:
+    en: There (is|'s) a temple behind the school.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.34
+  node: mr.cv03.front-behind
+  forms:
+    mr-Deva/standard:
+      text: दुकान शाळेसमोर आहे.
+      tokens: [{surface: दुकान, lexemes: [{lexeme: dukan, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: dukān}}, {surface: शाळेसमोर, lexemes: [{lexeme: shala, surface: शाळे, base: true},
+            {lexeme: obl.sg}, {lexeme: samor, surface: समोर}], readings: {marathi-transcription: śāḷesamor}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {
+            marathi-transcription: āhe}}]
+      reverse: दुकान शाळेसमोर आहे.
+  translations:
+    en: The (shop|store) is (in front of|opposite) the school.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.35
+  node: mr.cv03.front-behind
+  tags:
+  - {persons: {speaker: m}}
+  forms:
+    mr-Deva/standard:
+      text: मी शाळेतून येतो.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: शाळेतून, lexemes: [{lexeme: shala, surface: शाळे, base: true}, {lexeme: obl.sg}, {lexeme: tun,
+              surface: तून}], readings: {marathi-transcription: śāḷetūn}}, {surface: येतो, lexemes: [{lexeme: ye, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 1sg}], readings: {marathi-transcription: yeto}}]
+      reverse: मी शाळेतून येतो.
+  translations:
+    en: I (come|am coming) (from school|from the school).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.36
+  node: mr.cv03.front-behind
+  forms:
+    mr-Deva/standard:
+      text: ती बाजारातून येते.
+      tokens: [{surface: ती, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}}, {surface: बाजारातून, lexemes: [{lexeme: bajar, surface: बाजारा, base: true},
+            {lexeme: obl.sg}, {lexeme: tun, surface: तून}], readings: {marathi-transcription: bājārātūn}}, {surface: येते, lexemes: [{lexeme: ye, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}],
+          readings: {marathi-transcription: yete}}]
+      reverse: ती बाजारातून येते.
+  translations:
+    en: She comes from the market.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv03.37
+  node: mr.cv03.front-behind
+  forms:
+    mr-Deva/standard:
+      text: स्टेशन मंदिरामागे आहे.
+      tokens: [{surface: स्टेशन, lexemes: [{lexeme: station, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: sṭeśan}}, {surface: मंदिरामागे, lexemes: [{lexeme: mandir, surface: मंदिरा,
+              base: true}, {lexeme: obl.sg}, {lexeme: mage, surface: मागे}], readings: {marathi-transcription: maṁdirāmāge}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}],
+          readings: {marathi-transcription: āhe}}]
+      reverse: स्टेशन मंदिरामागे आहे.
+  translations:
+    en: The station is behind the temple.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+stories:
+- id: mr.story.cv03
+  node: mr.cv03.story
+  title:
+    en: Where is the temple?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+  characters:
+  - id: sunil
+    name:
+      mr-Deva/standard: सुनील
+  - id: sima
+    name:
+      mr-Deva/standard: सीमा
+  steps:
+  - line:
+      speaker: sunil
+      forms:
+        mr-Deva/standard:
+          text: नमस्कार. मंदिर कुठे आहे?
+          tokens: [{surface: नमस्कार, lexeme: namaskar, readings: {marathi-transcription: namaskār}}, {surface: मंदिर, lexemes: [{lexeme: mandir, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: maṁdir}},
+            {surface: कुठे, lexeme: kuthe, readings: {marathi-transcription: kuṭhe}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      translations:
+        en: Hello. Where is the temple?
+  - line:
+      speaker: sima
+      forms:
+        mr-Deva/standard:
+          text: मंदिर शाळेमागे आहे.
+          tokens: [{surface: मंदिर, lexemes: [{lexeme: mandir, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: maṁdir}}, {surface: शाळेमागे, lexemes: [{lexeme: shala, surface: शाळे, base: true},
+                {lexeme: obl.sg}, {lexeme: mage, surface: मागे}], readings: {marathi-transcription: śāḷemāge}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {
+                marathi-transcription: āhe}}]
+      translations:
+        en: The temple is behind the school.
+  - line:
+      speaker: sunil
+      forms:
+        mr-Deva/standard:
+          text: आणि शाळा कुठे आहे?
+          tokens: [{surface: आणि, lexeme: ani, readings: {marathi-transcription: āṇi}}, {surface: शाळा, lexemes: [{lexeme: shala, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: śāḷā}},
+            {surface: कुठे, lexeme: kuthe, readings: {marathi-transcription: kuṭhe}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      translations:
+        en: And where is the school?
+  - line:
+      speaker: sima
+      forms:
+        mr-Deva/standard:
+          text: शाळा बाजाराजवळ आहे.
+          tokens: [{surface: शाळा, lexemes: [{lexeme: shala, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: śāḷā}}, {surface: बाजाराजवळ, lexemes: [{lexeme: bajar, surface: बाजारा, base: true},
+                {lexeme: obl.sg}, {lexeme: javal, surface: जवळ}], readings: {marathi-transcription: bājārājavaḷ}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {
+                marathi-transcription: āhe}}]
+      translations:
+        en: The school is near the market.
+  - line:
+      speaker: sunil
+      forms:
+        mr-Deva/standard:
+          text: बाजार लांब आहे का?
+          tokens: [{surface: बाजार, lexemes: [{lexeme: bajar, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bājār}}, {surface: लांब, lexeme: lamb, readings: {marathi-transcription: lāṁb}},
+            {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      translations:
+        en: Is the market far?
+  - line:
+      speaker: sima
+      forms:
+        mr-Deva/standard:
+          text: नाही, बाजार इथे आहे.
+          tokens: [{surface: नाही, lexeme: nahi.no, readings: {marathi-transcription: nāhī}}, {surface: बाजार, lexemes: [{lexeme: bajar, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bājār}},
+            {surface: इथे, lexeme: ithe, readings: {marathi-transcription: ithe}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      translations:
+        en: No, the market is here.
+  - line:
+      speaker: sunil
+      forms:
+        mr-Deva/standard:
+          text: तू इथे राहतेस का?
+          tokens: [{surface: तू, lexeme: tu, feats: {Case: Nom}, readings: {marathi-transcription: tū}}, {surface: इथे, lexeme: ithe, readings: {marathi-transcription: ithe}}, {surface: राहतेस, lexemes: [
+                {lexeme: rah, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 2sg}], readings: {marathi-transcription: rāhtes}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      translations:
+        en: Do you live here?
+  - line:
+      speaker: sima
+      forms:
+        mr-Deva/standard:
+          text: हो, मी इथे राहते. माझे घर मंदिरासमोर आहे.
+          tokens: [{surface: हो, lexeme: ho.yes, readings: {marathi-transcription: ho}}, {surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: इथे, lexeme: ithe,
+              readings: {marathi-transcription: ithe}}, {surface: राहते, lexemes: [{lexeme: rah, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: rāhte}}, {surface: माझे,
+              lexemes: [{lexeme: maza, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: mājhe}}, {surface: घर, lexemes: [{lexeme: ghar, base: true}, {lexeme: dir.sg}], readings: {
+                marathi-transcription: ghar}}, {surface: मंदिरासमोर, lexemes: [{lexeme: mandir, surface: मंदिरा, base: true}, {lexeme: obl.sg}, {lexeme: samor, surface: समोर}], readings: {marathi-transcription: maṁdirāsamor}},
+            {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      translations:
+        en: Yes, I live here. My house is in front of the temple.
+  - choose:
+      prompt:
+        en: Where is the temple?
+      options:
+      - en: Behind the school
+      - en: Near the station
+      - en: In front of the market
+      answer: 0
+  - choose:
+      prompt:
+        en: Where does Seema live?
+      options:
+      - en: In front of the temple
+      - en: Behind the market
+      - en: In Mumbai
+      answer: 0

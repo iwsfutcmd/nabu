@@ -1,0 +1,2050 @@
+# The lexicon of mr (schemas/lexicon.schema.json): every lexeme, sorted by id. Written by the course's generator
+# (reference library: nabu/notes/mr/generator, build_lex.py) from Deshpande & Salpekar, Teach Yourself Marathi
+# (1991), Pandharipande's Marathi in Cardona & Jain (2007) and Claude's knowledge of the standard language;
+# drafted by an LLM, every entry REVIEW. A lexical form is the word as it is said, in the letters of ISO 15919
+# (language.yaml `notation`): _ joins a conjunct, ṁ is the anusvara; a verb's form is its stem (बोल bol), its
+# spelling the infinitive (बोलणे).
+language: mr
+license: CC-BY-SA-4.0
+provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+lexemes:
+- id: lexeme:1pl
+  realises: {Number: Plur, Person: '1'}
+  'on': {at: after, pos: [VERB, AUX], needs: [Tense]}
+  gloss: {en: 'we (आम्ही, आपण): the verb''s ending'}
+  notes: {en: '-ओ (बोलतो, गेलो); -ऊ in the future (बोलू, जाऊ). Deshpande & Salpekar (1991); Pandharipande (2007). REVIEW.'}
+  allomorphs:
+  - {form: ū, after: {feats: {Tense: Fut}}}
+  - {form: o}
+- id: lexeme:1sg
+  realises: {Number: Sing, Person: '1'}
+  'on': {at: after, pos: [VERB, AUX], needs: [Tense]}
+  gloss: {en: 'I (मी): the verb''s ending'}
+  notes: {en: '-ओ for a man and -ए for a woman in the present and the past (बोलतो, बोलते; गेलो, गेले); -एन, -ईन after a vowel, in the future (बोलेन, जाईन). Deshpande & Salpekar (1991); Pandharipande (2007).
+      REVIEW.'}
+  allomorphs:
+  - {form: īn, after: {feats: {Tense: Fut}, endsIn: '{V}'}}
+  - {form: en, after: {feats: {Tense: Fut}}}
+  - {form: e, after: {feats: {Gender: Fem}}}
+  - {form: o}
+- id: lexeme:2pl
+  realises: {Number: Plur, Person: '2'}
+  'on': {at: after, pos: [VERB, AUX], needs: [Tense]}
+  gloss: {en: 'you all, or you politely (तुम्ही): the verb''s ending'}
+  notes: {en: '-आ in the present (बोलता), -आत in the past (गेलात), -आल in the future (बोलाल, जाल). Deshpande & Salpekar (1991); Pandharipande (2007). REVIEW.'}
+  allomorphs:
+  - {form: āl, after: {feats: {Tense: Fut}}}
+  - {form: āt, after: {feats: {Tense: Past}}}
+  - {form: ā}
+- id: lexeme:2sg
+  realises: {Number: Sing, Person: '2'}
+  'on': {at: after, pos: [VERB, AUX], needs: [Tense]}
+  gloss: {en: 'you (तू): the verb''s ending'}
+  notes: {en: '-ओस, -एस in the present (बोलतोस, बोलतेस); -आस, -ईस in the past (गेलास, गेलीस); -शील in the future. Deshpande & Salpekar (1991); Pandharipande (2007). REVIEW.'}
+  allomorphs:
+  - {form: śīl, after: {feats: {Tense: Fut}}}
+  - {form: īs, after: {feats: {Tense: Past, Gender: Fem}}}
+  - {form: ās, after: {feats: {Tense: Past}}}
+  - {form: es, after: {feats: {Gender: Fem}}}
+  - {form: os}
+- id: lexeme:3pl
+  realises: {Number: Plur, Person: '3'}
+  'on': {at: after, pos: [VERB, AUX], needs: [Tense]}
+  gloss: {en: 'they: the verb''s ending'}
+  notes: {en: '-आत in the present (बोलतात); -ए, -या, -ई by gender in the past (गेले, गेल्या, गेली); -तील in the future. Deshpande & Salpekar (1991); Pandharipande (2007). REVIEW.'}
+  allomorphs:
+  - {form: tīl, after: {feats: {Tense: Fut}}}
+  - {form: _yā, after: {feats: {Tense: Past, Gender: Fem}}}
+  - {form: ī, after: {feats: {Tense: Past, Gender: Neut}}}
+  - {form: e, after: {feats: {Tense: Past}}}
+  - {form: āt}
+- id: lexeme:3sg
+  realises: {Number: Sing, Person: '3'}
+  'on': {at: after, pos: [VERB, AUX], needs: [Tense]}
+  gloss: {en: 'he, she, it: the verb''s ending'}
+  notes: {en: '-ओ, -ए in the present (तो बोलतो, ती बोलते, ते बोलते); -आ, -ई, -ए in the past (गेला, गेली, गेले); -एल, -ईल after a vowel, in the future (बोलेल, जाईल). Deshpande & Salpekar (1991); Pandharipande
+      (2007). REVIEW.'}
+  allomorphs:
+  - {form: īl, after: {feats: {Tense: Fut}, endsIn: '{V}'}}
+  - {form: el, after: {feats: {Tense: Fut}}}
+  - {form: ī, after: {feats: {Tense: Past, Gender: Fem}}}
+  - {form: e, after: {feats: {Tense: Past, Gender: Neut}}}
+  - {form: ā, after: {feats: {Tense: Past}}}
+  - {form: e, after: {feats: {Gender: Fem}}}
+  - {form: e, after: {feats: {Gender: Neut}}}
+  - {form: o}
+- id: lexeme:ai
+  pos: NOUN
+  feats: {Gender: Fem}
+  classes: [invariable]
+  gloss: {en: mother}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: āī
+  spelled: {mr-Deva/standard: [आई]}
+- id: lexeme:aik
+  pos: VERB
+  gloss: {en: 'to hear, to listen'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: aik
+  spelled: {mr-Deva/standard: [ऐकणे]}
+- id: lexeme:aj
+  pos: ADV
+  gloss: {en: today}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: āj
+  spelled: {mr-Deva/standard: [आज]}
+- id: lexeme:ajari
+  pos: ADJ
+  requires: []
+  gloss: {en: 'ill, sick'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: ājārī
+  spelled: {mr-Deva/standard: [आजारी]}
+- id: lexeme:aji
+  pos: NOUN
+  feats: {Gender: Fem}
+  gloss: {en: grandmother}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: ājī
+  spelled: {mr-Deva/standard: [आजी]}
+- id: lexeme:ajoba
+  pos: NOUN
+  feats: {Gender: Masc}
+  classes: [invariable]
+  gloss: {en: grandfather}
+  notes: {en: 'Spoken of with respect, in the plural: आजोबा येतात, आजोबांना. Deshpande & Salpekar (1991). REVIEW.'}
+  form: ājobā
+  spelled: {mr-Deva/standard: [आजोबा]}
+- id: lexeme:ajun
+  pos: ADV
+  gloss: {en: still; yet; more}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: ajūn
+  spelled: {mr-Deva/standard: [अजून]}
+- id: lexeme:amba
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: mango}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: āṁbā
+  spelled: {mr-Deva/standard: [आंबा]}
+- id: lexeme:amca
+  pos: DET
+  feats: {Clusivity: Ex, 'Number[psor]': Plur, 'Person[psor]': '1', Poss: 'Yes', PronType: Prs}
+  gloss: {en: our (not yours)}
+  notes: {en: 'आमचा गाव, आमची शाळा, आमचे घर. Deshpande & Salpekar (1991). REVIEW.'}
+  form: āmcā
+  spelled: {mr-Deva/standard: [आमचा]}
+- id: lexeme:amhi
+  pos: PRON
+  feats: {Clusivity: Ex, Number: Plur, Person: '1', PronType: Prs}
+  gloss: {en: we (not you)}
+  notes: {en: 'आम्हाला: to us. Our: आमचा. आपण is we with the one spoken to. Deshpande & Salpekar (1991); Pandharipande (2007). REVIEW.'}
+  form: ām_hī
+  spelled: {mr-Deva/standard: [आम्ही]}
+  forms:
+  - {feats: {Case: Obl}, form: ām_hā, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+- id: lexeme:amit
+  pos: PROPN
+  feats: {Gender: Masc}
+  gloss: {en: Amit (a man's name)}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: amit
+  spelled: {mr-Deva/standard: [अमित]}
+- id: lexeme:an
+  pos: VERB
+  gloss: {en: to bring}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: āṇ
+  spelled: {mr-Deva/standard: [आणणे]}
+- id: lexeme:anandi
+  pos: ADJ
+  requires: []
+  gloss: {en: happy}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: ānaṁdī
+  spelled: {mr-Deva/standard: [आनंदी]}
+- id: lexeme:ani
+  pos: CCONJ
+  gloss: {en: and}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: āṇi
+  spelled: {mr-Deva/standard: [आणि]}
+- id: lexeme:apan
+  pos: PRON
+  feats: {Clusivity: In, Number: Plur, Person: '1', PronType: Prs}
+  gloss: {en: we (you and I); let's}
+  notes: {en: 'आपण जाऊ: let''s go. Our: आपला. Also a very polite you (REVIEW: not taught). Deshpande & Salpekar (1991); Pandharipande (2007).'}
+  form: āpaṇ
+  spelled: {mr-Deva/standard: [आपण]}
+- id: lexeme:apla
+  pos: DET
+  feats: {Clusivity: In, 'Number[psor]': Plur, 'Person[psor]': '1', Poss: 'Yes', PronType: Prs}
+  gloss: {en: our (yours and mine); one's own}
+  notes: {en: 'आपला देश: our country. Deshpande & Salpekar (1991). REVIEW.'}
+  form: āplā
+  spelled: {mr-Deva/standard: [आपला]}
+- id: lexeme:are
+  pos: INTJ
+  gloss: {en: 'hey, oh (to a friend)'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: are
+  spelled: {mr-Deva/standard: [अरे]}
+- id: lexeme:as
+  pos: AUX
+  classes: [copula]
+  gloss: {en: 'to be (आहे: is, am, are)'}
+  notes: {en: 'मी आहे, तू आहेस, तो आहे, आम्ही आहोत, तुम्ही आहात, ते आहेत; the past होता (was), the future असेल. With a participle: मी वाचत आहे (I am reading). मला भाऊ आहे: I have a brother. Deshpande &
+      Salpekar (1991); Pandharipande (2007). REVIEW.'}
+  form: as
+  spelled: {mr-Deva/standard: [असणे]}
+  forms:
+  - {feats: {Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, form: āhe, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}, form: āhes, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, form: āhe, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}, form: āhot, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Number: Plur, Person: '2', Tense: Pres, VerbForm: Fin}, form: āhāt, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}, form: āhet, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Tense: Past}, stem: hot, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+- id: lexeme:ase
+  pos: ADV
+  gloss: {en: 'like this, so'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: ase
+  spelled: {mr-Deva/standard: [असे]}
+- id: lexeme:ata
+  pos: ADV
+  gloss: {en: now}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: ātā
+  spelled: {mr-Deva/standard: [आता]}
+- id: lexeme:ath
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: eight}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: āṭh
+  spelled: {mr-Deva/standard: [आठ]}
+- id: lexeme:avad
+  pos: VERB
+  gloss: {en: 'to be liked (मला … आवडतो: I like …)'}
+  notes: {en: 'The thing liked is the subject and the verb agrees with it; the one who likes takes -ला: मला चहा आवडतो, मला पोळी आवडते. Deshpande & Salpekar (1991). REVIEW.'}
+  form: āvaḍ
+  spelled: {mr-Deva/standard: [आवडणे]}
+- id: lexeme:baba
+  pos: NOUN
+  feats: {Gender: Masc}
+  classes: [invariable]
+  gloss: {en: father}
+  notes: {en: 'Spoken of with respect, in the plural: बाबा आले (father came), बाबांना. Deshpande & Salpekar (1991). REVIEW.'}
+  form: bābā
+  spelled: {mr-Deva/standard: [बाबा]}
+- id: lexeme:bag
+  pos: NOUN
+  feats: {Gender: Fem}
+  gloss: {en: 'garden, park'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: bāg
+  spelled: {mr-Deva/standard: [बाग]}
+  image: {file: ../../courses/images/tree.svg, license: CC0-1.0, provenance: {author: 'llm:claude@mr-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
+- id: lexeme:bahin
+  pos: NOUN
+  feats: {Gender: Fem}
+  classes: [i-plural, shortens]
+  gloss: {en: sister}
+  notes: {en: Plural बहिणी; बहिणीला. Deshpande & Salpekar (1991). REVIEW.}
+  form: bahīṇ
+  spelled: {mr-Deva/standard: [बहीण]}
+- id: lexeme:bajar
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: market}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: bājār
+  spelled: {mr-Deva/standard: [बाजार]}
+- id: lexeme:bara
+  pos: INTJ
+  gloss: {en: 'all right, OK'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: baraṁ
+  spelled: {mr-Deva/standard: [बरं]}
+- id: lexeme:barobar
+  pos: ADP
+  'on': {at: after, pos: [NOUN, PROPN, PRON, DET], has: {Case: Obl}}
+  gloss: {en: 'with, together with (-बरोबर)'}
+  notes: {en: 'माझ्याबरोबर, मित्राबरोबर. Deshpande & Salpekar (1991). REVIEW.'}
+  clitic: true
+  form: barobar
+- id: lexeme:bas
+  pos: VERB
+  gloss: {en: to sit}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: bas
+  spelled: {mr-Deva/standard: [बसणे]}
+- id: lexeme:bas.bus
+  pos: NOUN
+  feats: {Gender: Fem}
+  gloss: {en: bus}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: bas
+  spelled: {mr-Deva/standard: [बस]}
+- id: lexeme:bhaji
+  pos: NOUN
+  feats: {Gender: Fem}
+  gloss: {en: vegetable; a vegetable dish}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: bhājī
+  spelled: {mr-Deva/standard: [भाजी]}
+- id: lexeme:bharat
+  pos: PROPN
+  feats: {Gender: Masc}
+  classes: [place]
+  gloss: {en: India}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: bhārat
+  spelled: {mr-Deva/standard: [भारत]}
+- id: lexeme:bhasha
+  pos: NOUN
+  feats: {Gender: Fem}
+  gloss: {en: language}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: bhāṣā
+  spelled: {mr-Deva/standard: [भाषा]}
+- id: lexeme:bhat
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: rice (cooked)}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: bhāt
+  spelled: {mr-Deva/standard: [भात]}
+- id: lexeme:bhau
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: brother}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: bhāū
+  spelled: {mr-Deva/standard: [भाऊ]}
+  forms:
+  - {feats: {Case: Obl}, stem: bhāv, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+- id: lexeme:bhet
+  pos: VERB
+  gloss: {en: to meet}
+  notes: {en: 'आपण उद्या भेटू: let''s meet tomorrow. Deshpande & Salpekar (1991). REVIEW.'}
+  form: bheṭ
+  spelled: {mr-Deva/standard: [भेटणे]}
+- id: lexeme:bhuk
+  pos: NOUN
+  feats: {Gender: Fem}
+  gloss: {en: 'hunger (मला भूक लागली: I''m hungry)'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: bhūk
+  spelled: {mr-Deva/standard: [भूक]}
+- id: lexeme:bol
+  pos: VERB
+  gloss: {en: 'to speak, to talk'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: bol
+  spelled: {mr-Deva/standard: [बोलणे]}
+- id: lexeme:ca
+  pos: ADP
+  'on': {at: after, pos: [NOUN, PROPN, PRON, DET], has: {Case: Obl}}
+  gloss: {en: 'of, ''s (-चा): agrees with the thing owned (-चा, -ची, -चे, -च्या)'}
+  notes: {en: 'राहुलचा भाऊ, राहुलची बहीण, राहुलचे घर, राहुलच्या घरात. Its token chooses the gender, number and case of the noun it qualifies. Deshpande & Salpekar (1991); Pandharipande (2007). REVIEW.'}
+  clitic: true
+  form: cā
+  forms:
+  - {feats: {Case: Nom, Gender: Fem, Number: Sing}, form: cī, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Case: Nom, Gender: Neut, Number: Sing}, form: ce, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Case: Nom, Gender: Masc, Number: Plur}, form: ce, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Case: Nom, Gender: Fem, Number: Plur}, form: c_yā, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Case: Nom, Gender: Neut, Number: Plur}, form: cī, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Case: Obl}, form: c_yā, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+- id: lexeme:caha
+  pos: NOUN
+  feats: {Gender: Masc}
+  classes: [invariable]
+  gloss: {en: tea}
+  notes: {en: 'Its ending never changes: चहात साखर. Deshpande & Salpekar (1991). REVIEW.'}
+  form: cahā
+  spelled: {mr-Deva/standard: [चहा]}
+  image: {file: ../../courses/images/tea.svg, license: CC0-1.0, provenance: {author: 'llm:claude@mr-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
+- id: lexeme:cal
+  pos: VERB
+  gloss: {en: to walk; to go (of a vehicle)}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: cāl
+  spelled: {mr-Deva/standard: [चालणे]}
+- id: lexeme:cangla
+  pos: ADJ
+  gloss: {en: good}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: cāṁglā
+  spelled: {mr-Deva/standard: [चांगला]}
+  image: {file: ../../courses/images/smile.svg, license: CC0-1.0, provenance: {author: 'llm:claude@mr-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
+- id: lexeme:car
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: four}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: cār
+  spelled: {mr-Deva/standard: [चार]}
+- id: lexeme:chan
+  pos: ADJ
+  requires: []
+  gloss: {en: 'nice, lovely'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: chān
+  spelled: {mr-Deva/standard: [छान]}
+- id: lexeme:chitrapat
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: film}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: cit_rapaṭ
+  spelled: {mr-Deva/standard: [चित्रपट]}
+- id: lexeme:chota
+  pos: ADJ
+  gloss: {en: 'small, little'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: choṭā
+  spelled: {mr-Deva/standard: [छोटा]}
+- id: lexeme:cvb
+  realises: {VerbForm: Conv}
+  'on': {at: after, pos: [VERB, AUX]}
+  gloss: {en: '-ऊन: having …; … and then'}
+  notes: {en: 'जेवून झोपलो: I ate and slept. घरी जाऊन: having gone home. Deshpande & Salpekar (1991); Pandharipande (2007). REVIEW.'}
+  allomorphs:
+  - {form: ūn}
+- id: lexeme:daha
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: ten}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: dahā
+  spelled: {mr-Deva/standard: [दहा]}
+- id: lexeme:dar
+  pos: NOUN
+  feats: {Gender: Neut}
+  gloss: {en: door}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: dār
+  spelled: {mr-Deva/standard: [दार]}
+- id: lexeme:de
+  pos: VERB
+  gloss: {en: to give}
+  notes: {en: 'दिला: gave. Deshpande & Salpekar (1991). REVIEW.'}
+  form: de
+  spelled: {mr-Deva/standard: [देणे]}
+  forms:
+  - {feats: {Tense: Past}, stem: di, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+- id: lexeme:dhanyavad
+  pos: INTJ
+  gloss: {en: thank you}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: dhan_yavād
+  spelled: {mr-Deva/standard: [धन्यवाद]}
+- id: lexeme:dir.pl
+  realises: {Case: Nom, Number: Plur}
+  'on': {at: after, pos: [NOUN, PROPN], or: [{pos: [ADJ, DET], needs: [Gender]}]}
+  gloss: {en: 'the direct case, several: the plural''s ending'}
+  notes: {en: 'घोडे, शाळा, खुर्च्या, घरे, केळी, बहिणी; a masculine in a consonant stays as it is (देव, मित्र). मोठे घोडे, मोठ्या शाळा, मोठी घरे. Deshpande & Salpekar (1991); Pandharipande (2007). REVIEW.'}
+  allomorphs:
+  - {form: '', after: {class: invariable}}
+  - {form: e, after: {pos: ADJ, feats: {Gender: Masc}}}
+  - {form: e, after: {pos: DET, feats: {Gender: Masc}}}
+  - {form: _yā, after: {pos: ADJ, feats: {Gender: Fem}}}
+  - {form: _yā, after: {pos: DET, feats: {Gender: Fem}}}
+  - {form: ī, after: {pos: ADJ, feats: {Gender: Neut}}}
+  - {form: ī, after: {pos: DET, feats: {Gender: Neut}}}
+  - {form: e, after: {pos: NOUN, own: {Gender: Masc}}, base: {endsIn: ā}}
+  - {form: ā, after: {pos: NOUN, own: {Gender: Fem}}, base: {endsIn: ā}}
+  - {form: e, after: {pos: NOUN, own: {Gender: Neut}}, base: {endsIn: ā}}
+  - {form: _yā, after: {pos: NOUN, own: {Gender: Fem}}, base: {endsIn: '{C}ī'}}
+  - {form: ī, after: {pos: NOUN, own: {Gender: Masc}}, base: {endsIn: '{C}ī'}}
+  - {form: ī, after: {pos: NOUN, own: {Gender: Neut}}, base: {endsIn: '{C}ī'}}
+  - {form: ī, after: {pos: NOUN}, base: {endsIn: e}}
+  - {form: ī, after: {pos: NOUN, class: i-plural}}
+  - {form: ā, after: {pos: NOUN, own: {Gender: Fem}}}
+  - {form: e, after: {pos: NOUN, own: {Gender: Neut}}}
+  - {form: ''}
+- id: lexeme:dir.sg
+  realises: {Case: Nom, Number: Sing}
+  'on': {at: after, pos: [NOUN, PROPN], or: [{pos: [ADJ, DET], needs: [Gender]}]}
+  gloss: {en: 'the direct case, one: the lemma''s own ending'}
+  notes: {en: 'घोडा, शाळा, घर; मोठा, मोठी, मोठे. The subject''s form, and the object''s where it takes no -ला. Deshpande & Salpekar (1991). REVIEW.'}
+  allomorphs:
+  - {form: '', after: {class: invariable}}
+  - {form: ā, after: {pos: ADJ, feats: {Gender: Masc}}}
+  - {form: ā, after: {pos: DET, feats: {Gender: Masc}}}
+  - {form: ī, after: {pos: ADJ, feats: {Gender: Fem}}}
+  - {form: ī, after: {pos: DET, feats: {Gender: Fem}}}
+  - {form: e, after: {pos: ADJ, feats: {Gender: Neut}}}
+  - {form: e, after: {pos: DET, feats: {Gender: Neut}}}
+  - {form: ā, after: {pos: NOUN}, base: {endsIn: ā}}
+  - {form: ī, after: {pos: NOUN}, base: {endsIn: '{C}ī'}}
+  - {form: e, after: {pos: NOUN}, base: {endsIn: e}}
+  - {form: e, after: {pos: PROPN}, base: {endsIn: '{C}e'}}
+  - {form: ''}
+- id: lexeme:diva
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: lamp}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: divā
+  spelled: {mr-Deva/standard: [दिवा]}
+- id: lexeme:divali
+  pos: NOUN
+  feats: {Gender: Fem}
+  gloss: {en: Diwali}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: divāḷī
+  spelled: {mr-Deva/standard: [दिवाळी]}
+- id: lexeme:divas
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: day}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: divas
+  spelled: {mr-Deva/standard: [दिवस]}
+  image: {file: ../../courses/images/sun.svg, license: CC0-1.0, provenance: {author: 'llm:claude@mr-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
+- id: lexeme:don
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: two}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: don
+  spelled: {mr-Deva/standard: [दोन]}
+- id: lexeme:dudh
+  pos: NOUN
+  feats: {Gender: Neut}
+  gloss: {en: milk}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: dūdh
+  spelled: {mr-Deva/standard: [दूध]}
+- id: lexeme:dukan
+  pos: NOUN
+  feats: {Gender: Neut}
+  gloss: {en: shop}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: dukān
+  spelled: {mr-Deva/standard: [दुकान]}
+- id: lexeme:dupari
+  pos: ADV
+  gloss: {en: in the afternoon}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: dupārī
+  spelled: {mr-Deva/standard: [दुपारी]}
+- id: lexeme:dusra
+  pos: DET
+  feats: {PronType: Ind}
+  gloss: {en: other; second}
+  notes: {en: 'दुसरा दिवस: the next day. Deshpande & Salpekar (1991). REVIEW.'}
+  form: dusrā
+  spelled: {mr-Deva/standard: [दुसरा]}
+- id: lexeme:ek
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: one; a}
+  notes: {en: 'एक मुलगा: a boy, one boy. Deshpande & Salpekar (1991). REVIEW.'}
+  form: ek
+  spelled: {mr-Deva/standard: [एक]}
+- id: lexeme:ekatra
+  pos: ADV
+  gloss: {en: together}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: ekat_ra
+  spelled: {mr-Deva/standard: [एकत्र]}
+- id: lexeme:f
+  realises: {Gender: Fem}
+  'on': {at: after, pos: [ADJ, DET, VERB, AUX]}
+  gloss: {en: feminine (agreeing)}
+  notes: {en: 'मोठी शाळा; ती गेली, मी जाते (a woman speaking). Deshpande & Salpekar (1991). REVIEW.'}
+  allomorphs:
+  - {form: ''}
+- id: lexeme:fut
+  realises: {Tense: Fut, VerbForm: Fin}
+  'on': {at: after, pos: [VERB, AUX]}
+  requires: [Person, Number]
+  gloss: {en: 'the future (will do): the person''s ending alone'}
+  notes: {en: 'बोलेन, बोलशील, बोलेल, बोलू, बोलाल, बोलतील. Deshpande & Salpekar (1991); Pandharipande (2007). REVIEW.'}
+  allomorphs:
+  - {form: ''}
+- id: lexeme:gadi
+  pos: NOUN
+  feats: {Gender: Fem}
+  gloss: {en: car; train; vehicle}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: gāḍī
+  spelled: {mr-Deva/standard: [गाडी]}
+- id: lexeme:gane
+  pos: NOUN
+  feats: {Gender: Neut}
+  gloss: {en: song}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: gāṇe
+  spelled: {mr-Deva/standard: [गाणे]}
+- id: lexeme:ganpati
+  pos: NOUN
+  feats: {Gender: Masc}
+  classes: [invariable]
+  gloss: {en: 'Ganpati, Ganesh'}
+  notes: {en: 'गणपतीला, गणपतीचे. Deshpande & Salpekar (1991). REVIEW.'}
+  form: gaṇpatī
+  spelled: {mr-Deva/standard: [गणपती]}
+- id: lexeme:garam
+  pos: ADJ
+  requires: []
+  gloss: {en: 'hot, warm'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: garam
+  spelled: {mr-Deva/standard: [गरम]}
+- id: lexeme:gav
+  pos: NOUN
+  feats: {Gender: Neut}
+  gloss: {en: village; home town}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: gāv
+  spelled: {mr-Deva/standard: [गाव]}
+- id: lexeme:ghar
+  pos: NOUN
+  feats: {Gender: Neut}
+  gloss: {en: 'house, home'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: ghar
+  spelled: {mr-Deva/standard: [घर]}
+  image: {file: ../../courses/images/house.svg, license: CC0-1.0, provenance: {author: 'llm:claude@mr-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
+- id: lexeme:ghari
+  pos: ADV
+  gloss: {en: at home; home (to one's home)}
+  notes: {en: 'घरी जा: go home. मी घरी आहे: I''m at home. Deshpande & Salpekar (1991). REVIEW.'}
+  form: gharī
+  spelled: {mr-Deva/standard: [घरी]}
+- id: lexeme:ghe
+  pos: VERB
+  gloss: {en: to take; to buy (विकत घेणे)}
+  notes: {en: 'घेतला: took. Deshpande & Salpekar (1991). REVIEW.'}
+  form: ghe
+  spelled: {mr-Deva/standard: [घेणे]}
+  forms:
+  - {feats: {Tense: Past}, stem: ghet, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+- id: lexeme:god
+  pos: ADJ
+  requires: []
+  gloss: {en: sweet}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: goḍ
+  spelled: {mr-Deva/standard: [गोड]}
+- id: lexeme:ha
+  pos: PRON
+  feats: {Person: '3', PronType: Dem}
+  gloss: {en: 'this; he, she, it (here)'}
+  notes: {en: 'हा, ही, हे (this: m, f, n); हे, ह्या, ही (these). Oblique या-, हि-, यां-: याला, हिला, यांना; या घरात. Deshpande & Salpekar (1991). REVIEW.'}
+  form: hā
+  spelled: {mr-Deva/standard: [हा]}
+  forms:
+  - {feats: {Case: Nom, Gender: Fem, Number: Sing}, form: hī, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Case: Nom, Gender: Neut, Number: Sing}, form: he, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Case: Nom, Gender: Masc, Number: Plur}, form: he, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Case: Nom, Gender: Fem, Number: Plur}, form: h_yā, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Case: Nom, Gender: Neut, Number: Plur}, form: hī, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Case: Obl, Gender: Masc, Number: Sing}, form: yā, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Case: Obl, Gender: Fem, Number: Sing}, form: hi, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Case: Obl, Gender: Neut, Number: Sing}, form: yā, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Case: Obl, Number: Plur}, form: yāṁ, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+- id: lexeme:halu
+  pos: ADV
+  gloss: {en: slowly; softly}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: haḷū
+  spelled: {mr-Deva/standard: [हळू]}
+- id: lexeme:hava
+  pos: ADJ
+  gloss: {en: 'wanted (agrees: हवा, हवी, हवे)'}
+  notes: {en: 'मला चहा हवा, मला पोळी हवी, मला पाणी हवे. Deshpande & Salpekar (1991). REVIEW.'}
+  form: havā
+  spelled: {mr-Deva/standard: [हवा]}
+- id: lexeme:hirva
+  pos: ADJ
+  gloss: {en: green}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: hirvā
+  spelled: {mr-Deva/standard: [हिरवा]}
+- id: lexeme:ho
+  pos: VERB
+  gloss: {en: to become; to happen; to be done}
+  notes: {en: 'झाला: became, happened. Deshpande & Salpekar (1991). REVIEW.'}
+  form: ho
+  spelled: {mr-Deva/standard: [होणे]}
+  forms:
+  - {feats: {Mood: Imp, Number: Plur, Person: '2'}, form: v_hā, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Number: Plur, Person: '2', Tense: Fut}, form: v_hāl, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {VerbForm: Sup}, form: v_hāylā, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Tense: Past}, stem: jhā, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+- id: lexeme:ho.yes
+  pos: INTJ
+  gloss: {en: 'yes'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: ho
+  spelled: {mr-Deva/standard: [हो]}
+- id: lexeme:hushar
+  pos: ADJ
+  requires: []
+  gloss: {en: clever}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: huśār
+  spelled: {mr-Deva/standard: [हुशार]}
+- id: lexeme:imp.pl
+  realises: {Mood: Imp, Number: Plur, Person: '2', VerbForm: Fin}
+  'on': {at: after, pos: [VERB, AUX]}
+  gloss: {en: '-आ: the command to several, or politely (तुम्ही)'}
+  notes: {en: बोला! बसा! या! द्या! घ्या! Deshpande & Salpekar (1991). REVIEW.}
+  allomorphs:
+  - {form: ā}
+- id: lexeme:imp.sg
+  realises: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}
+  'on': {at: after, pos: [VERB, AUX]}
+  gloss: {en: 'the command to one (तू): the stem alone'}
+  notes: {en: बोल! बस! जा! ये! Deshpande & Salpekar (1991). REVIEW.}
+  allomorphs:
+  - {form: ''}
+- id: lexeme:inf
+  realises: {VerbForm: Inf}
+  'on': {at: after, pos: [VERB, AUX]}
+  gloss: {en: '-णे: the infinitive (to …), how a verb is cited'}
+  notes: {en: 'बोलणे, जाणे, करणे. Deshpande & Salpekar (1991). REVIEW.'}
+  allomorphs:
+  - {form: ṇe}
+- id: lexeme:ingraji
+  pos: PROPN
+  feats: {Gender: Fem}
+  gloss: {en: English (the language)}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: iṁg_rajī
+  spelled: {mr-Deva/standard: [इंग्रजी]}
+- id: lexeme:ipfv
+  realises: {Aspect: Imp, VerbForm: Part}
+  'on': {at: after, pos: [VERB, AUX]}
+  gloss: {en: '-त: the imperfective participle (…ing)'}
+  notes: {en: 'With आहे, what is going on: मी वाचत आहे. With नाही, the present''s negative: मी बोलत नाही. Deshpande & Salpekar (1991); Pandharipande (2007). REVIEW.'}
+  allomorphs:
+  - {form: at}
+- id: lexeme:ithe
+  pos: ADV
+  gloss: {en: here}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: ithe
+  spelled: {mr-Deva/standard: [इथे]}
+- id: lexeme:ja
+  pos: VERB
+  gloss: {en: to go}
+  notes: {en: 'गेला: went. Deshpande & Salpekar (1991). REVIEW.'}
+  form: jā
+  spelled: {mr-Deva/standard: [जाणे]}
+  forms:
+  - {feats: {Tense: Past}, stem: ge, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+- id: lexeme:jar
+  pos: SCONJ
+  gloss: {en: if}
+  notes: {en: 'जर पाऊस पडला, तर …: if it rains, then … Deshpande & Salpekar (1991). REVIEW.'}
+  form: jar
+  spelled: {mr-Deva/standard: [जर]}
+- id: lexeme:jara
+  pos: ADV
+  gloss: {en: 'a little, a bit; please (softening a request)'}
+  notes: {en: 'जरा थांबा: wait a moment. Deshpande & Salpekar (1991). REVIEW.'}
+  form: jarā
+  spelled: {mr-Deva/standard: [जरा]}
+- id: lexeme:javal
+  pos: ADP
+  'on': {at: after, pos: [NOUN, PROPN, PRON, DET], has: {Case: Obl}}
+  gloss: {en: near (-जवळ)}
+  notes: {en: 'घराजवळ, शाळेजवळ. Deshpande & Salpekar (1991). REVIEW.'}
+  clitic: true
+  form: javaḷ
+- id: lexeme:javalcha
+  pos: ADJ
+  gloss: {en: 'near, nearby'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: javaḷcā
+  spelled: {mr-Deva/standard: [जवळचा]}
+- id: lexeme:jev
+  pos: VERB
+  gloss: {en: 'to eat a meal, to dine'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: jev
+  spelled: {mr-Deva/standard: [जेवणे]}
+- id: lexeme:jevan
+  pos: NOUN
+  feats: {Gender: Neut}
+  gloss: {en: 'meal, food'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: jevaṇ
+  spelled: {mr-Deva/standard: [जेवण]}
+- id: lexeme:jhad
+  pos: NOUN
+  feats: {Gender: Neut}
+  gloss: {en: tree}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: jhāḍ
+  spelled: {mr-Deva/standard: [झाड]}
+- id: lexeme:jhop
+  pos: VERB
+  gloss: {en: to sleep}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: jhop
+  spelled: {mr-Deva/standard: [झोपणे]}
+- id: lexeme:juna
+  pos: ADJ
+  gloss: {en: old (of things)}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: junā
+  spelled: {mr-Deva/standard: [जुना]}
+- id: lexeme:ka.q
+  pos: PART
+  gloss: {en: 'the question''s mark (at the end: …?)'}
+  notes: {en: 'तू विद्यार्थी आहेस का? Are you a student? Deshpande & Salpekar (1991). REVIEW.'}
+  form: kā
+  spelled: {mr-Deva/standard: [का]}
+- id: lexeme:ka.why
+  pos: ADV
+  gloss: {en: why}
+  notes: {en: 'तू का रडतोस? Why are you crying? Deshpande & Salpekar (1991). REVIEW.'}
+  form: kā
+  spelled: {mr-Deva/standard: [का]}
+- id: lexeme:kade
+  pos: ADP
+  'on': {at: after, pos: [NOUN, PROPN, PRON, DET], has: {Case: Obl}}
+  gloss: {en: towards; at someone's; with (-कडे)}
+  notes: {en: 'राहुलकडे जा: go to Rahul''s. माझ्याकडे गाडी आहे: I have a car. Deshpande & Salpekar (1991). REVIEW.'}
+  clitic: true
+  form: kaḍe
+- id: lexeme:kadhi
+  pos: ADV
+  gloss: {en: when}
+  notes: {en: 'कधी? When? With a negative, कधीच: never. Deshpande & Salpekar (1991). REVIEW.'}
+  form: kadhī
+  spelled: {mr-Deva/standard: [कधी]}
+- id: lexeme:kahi
+  pos: PRON
+  feats: {PronType: Ind}
+  gloss: {en: 'something, some; (with a negative) nothing'}
+  notes: {en: 'मला काही नको: I don''t want anything. Deshpande & Salpekar (1991). REVIEW.'}
+  form: kāhī
+  spelled: {mr-Deva/standard: [काही]}
+- id: lexeme:kaka
+  pos: NOUN
+  feats: {Gender: Masc}
+  classes: [invariable]
+  gloss: {en: uncle (father's brother)}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: kākā
+  spelled: {mr-Deva/standard: [काका]}
+- id: lexeme:kal
+  pos: ADV
+  gloss: {en: yesterday}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: kāl
+  spelled: {mr-Deva/standard: [काल]}
+- id: lexeme:kala
+  pos: ADJ
+  gloss: {en: black}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: kāḷā
+  spelled: {mr-Deva/standard: [काळा]}
+- id: lexeme:kam
+  pos: NOUN
+  feats: {Gender: Neut}
+  gloss: {en: 'work, job'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: kām
+  spelled: {mr-Deva/standard: [काम]}
+- id: lexeme:kapda
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: cloth; (plural) clothes}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: kapḍā
+  spelled: {mr-Deva/standard: [कपडा]}
+- id: lexeme:kar
+  pos: VERB
+  gloss: {en: 'to do, to make'}
+  notes: {en: 'केला: did. Deshpande & Salpekar (1991). REVIEW.'}
+  form: kar
+  spelled: {mr-Deva/standard: [करणे]}
+  forms:
+  - {feats: {Tense: Past}, stem: ke, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+- id: lexeme:karan
+  pos: SCONJ
+  gloss: {en: because}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: kāraṇ
+  spelled: {mr-Deva/standard: [कारण]}
+- id: lexeme:kasa
+  pos: DET
+  feats: {PronType: Int}
+  gloss: {en: how; what kind of}
+  notes: {en: 'तू कसा आहेस? (to a man), तू कशी आहेस? (to a woman). Deshpande & Salpekar (1991). REVIEW.'}
+  form: kasā
+  spelled: {mr-Deva/standard: [कसा]}
+  forms:
+  - {feats: {Gender: Fem}, stem: kaś, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+- id: lexeme:kay
+  pos: PRON
+  feats: {PronType: Int}
+  gloss: {en: what}
+  notes: {en: 'तुझे नाव काय आहे? Deshpande & Salpekar (1991). REVIEW.'}
+  form: kāy
+  spelled: {mr-Deva/standard: [काय]}
+- id: lexeme:kele
+  pos: NOUN
+  feats: {Gender: Neut}
+  gloss: {en: banana}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: keḷe
+  spelled: {mr-Deva/standard: [केळे]}
+- id: lexeme:kha
+  pos: VERB
+  gloss: {en: to eat}
+  notes: {en: 'खाल्ला: ate. Deshpande & Salpekar (1991). REVIEW.'}
+  form: khā
+  spelled: {mr-Deva/standard: [खाणे]}
+  forms:
+  - {feats: {Tense: Past}, stem: khāl_, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+- id: lexeme:khali
+  pos: ADP
+  'on': {at: after, pos: [NOUN, PROPN, PRON, DET], has: {Case: Obl}}
+  gloss: {en: 'under, below (-खाली)'}
+  notes: {en: 'टेबलाखाली, झाडाखाली. Deshpande & Salpekar (1991). REVIEW.'}
+  clitic: true
+  form: khālī
+- id: lexeme:khel
+  pos: VERB
+  gloss: {en: to play}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: kheḷ
+  spelled: {mr-Deva/standard: [खेळणे]}
+- id: lexeme:kholi
+  pos: NOUN
+  feats: {Gender: Fem}
+  gloss: {en: room}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: kholī
+  spelled: {mr-Deva/standard: [खोली]}
+- id: lexeme:khup
+  pos: ADV
+  gloss: {en: very; a lot}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: khūp
+  spelled: {mr-Deva/standard: [खूप]}
+- id: lexeme:khurci
+  pos: NOUN
+  feats: {Gender: Fem}
+  gloss: {en: chair}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: khur_cī
+  spelled: {mr-Deva/standard: [खुर्ची]}
+- id: lexeme:ki
+  pos: SCONJ
+  gloss: {en: 'that (after say, know, think)'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: kī
+  spelled: {mr-Deva/standard: [की]}
+- id: lexeme:kinva
+  pos: CCONJ
+  gloss: {en: or}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: kiṁvā
+  spelled: {mr-Deva/standard: [किंवा]}
+- id: lexeme:kiti
+  pos: ADV
+  gloss: {en: 'how much, how many'}
+  notes: {en: 'किती रुपये? किती वाजले? What time is it? Deshpande & Salpekar (1991). REVIEW.'}
+  form: kitī
+  spelled: {mr-Deva/standard: [किती]}
+- id: lexeme:kon
+  pos: PRON
+  feats: {PronType: Int}
+  gloss: {en: who}
+  notes: {en: 'कोणाला: to whom; कोणाचा: whose. Deshpande & Salpekar (1991). REVIEW.'}
+  form: koṇ
+  spelled: {mr-Deva/standard: [कोण]}
+  forms:
+  - {feats: {Case: Obl}, form: koṇā, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+- id: lexeme:konta
+  pos: DET
+  feats: {PronType: Int}
+  gloss: {en: which}
+  notes: {en: 'कोणता रंग? कोणती गाडी? कोणते घर? Deshpande & Salpekar (1991). REVIEW.'}
+  form: koṇtā
+  spelled: {mr-Deva/standard: [कोणता]}
+- id: lexeme:kophi
+  pos: NOUN
+  feats: {Gender: Fem}
+  gloss: {en: coffee}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: kôphī
+  spelled: {mr-Deva/standard: [कॉफी]}
+  image: {file: ../../courses/images/coffee.svg, license: CC0-1.0, provenance: {author: 'llm:claude@mr-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
+- id: lexeme:kuthe
+  pos: ADV
+  gloss: {en: where}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: kuṭhe
+  spelled: {mr-Deva/standard: [कुठे]}
+- id: lexeme:kutra
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: dog}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: kut_rā
+  spelled: {mr-Deva/standard: [कुत्रा]}
+- id: lexeme:kutumb
+  pos: NOUN
+  feats: {Gender: Neut}
+  gloss: {en: family}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: kuṭuṁb
+  spelled: {mr-Deva/standard: [कुटुंब]}
+- id: lexeme:la
+  pos: ADP
+  'on': {at: after, pos: [NOUN, PROPN, PRON, DET], has: {Case: Obl}}
+  gloss: {en: 'to, for (-ला): the dative; a person who is the object'}
+  notes: {en: 'राहुलला, मला, घोड्याला; -ना after the oblique plural''s ं (मुलांना, त्यांना). मला चहा आवडतो: I like tea. Deshpande & Salpekar (1991). REVIEW.'}
+  clitic: true
+  form: lā
+  allomorphs:
+  - {form: nā, after: {endsIn: ṁ}}
+  - {form: lā}
+- id: lexeme:ladu
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: ladoo (a round sweet)}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: lāḍū
+  spelled: {mr-Deva/standard: [लाडू]}
+- id: lexeme:lag
+  pos: VERB
+  gloss: {en: 'to be felt (hunger, thirst); to take (time); to begin'}
+  notes: {en: 'मला भूक लागली: I''m hungry (hunger was felt by me). Deshpande & Salpekar (1991). REVIEW.'}
+  form: lāg
+  spelled: {mr-Deva/standard: [लागणे]}
+- id: lexeme:lagec
+  pos: ADV
+  gloss: {en: 'at once, right away'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: lagec
+  spelled: {mr-Deva/standard: [लगेच]}
+- id: lexeme:lahan
+  pos: ADJ
+  requires: []
+  gloss: {en: 'small; young, younger'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: lahān
+  spelled: {mr-Deva/standard: [लहान]}
+- id: lexeme:lal
+  pos: ADJ
+  requires: []
+  gloss: {en: red}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: lāl
+  spelled: {mr-Deva/standard: [लाल]}
+- id: lexeme:lamb
+  pos: ADJ
+  requires: []
+  gloss: {en: far; long}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: lāṁb
+  spelled: {mr-Deva/standard: [लांब]}
+- id: lexeme:lav
+  pos: VERB
+  gloss: {en: 'to light (a lamp); to put up, to put on'}
+  notes: {en: 'दिवा लावणे: to light a lamp. Deshpande & Salpekar (1991). REVIEW.'}
+  form: lāv
+  spelled: {mr-Deva/standard: [लावणे]}
+- id: lexeme:lavkar
+  pos: ADV
+  gloss: {en: 'early; soon, quickly'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: lavkar
+  spelled: {mr-Deva/standard: [लवकर]}
+- id: lexeme:lih
+  pos: VERB
+  gloss: {en: to write}
+  notes: {en: 'लिहितो, लिहिले. Deshpande & Salpekar (1991). REVIEW.'}
+  form: lih
+  spelled: {mr-Deva/standard: [लिहिणे]}
+  forms:
+  - {feats: {VerbForm: Inf}, stem: lihi, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Tense: Pres}, stem: lihi, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Tense: Past}, stem: lihi, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Aspect: Imp, VerbForm: Part}, stem: lihī, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+- id: lexeme:lok
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: people (plural)}
+  notes: {en: 'लोक is plural: खूप लोक आले. Deshpande & Salpekar (1991). REVIEW.'}
+  form: lok
+  spelled: {mr-Deva/standard: [लोक]}
+- id: lexeme:m
+  realises: {Gender: Masc}
+  'on': {at: after, pos: [ADJ, DET, VERB, AUX]}
+  gloss: {en: masculine (agreeing)}
+  notes: {en: 'मोठा घोडा; तो गेला, मी जातो (a man speaking). Deshpande & Salpekar (1991). REVIEW.'}
+  allomorphs:
+  - {form: ''}
+- id: lexeme:madhye
+  pos: ADP
+  'on': {at: after, pos: [NOUN, PROPN, PRON, DET], has: {Case: Obl}}
+  gloss: {en: 'in, inside, among (-मध्ये)'}
+  notes: {en: 'घरामध्ये, गावामध्ये, मुलांमध्ये. Deshpande & Salpekar (1991). REVIEW.'}
+  clitic: true
+  form: madh_ye
+- id: lexeme:mage
+  pos: ADP
+  'on': {at: after, pos: [NOUN, PROPN, PRON, DET], has: {Case: Obl}}
+  gloss: {en: behind (-मागे)}
+  notes: {en: 'घरामागे, शाळेमागे. Deshpande & Salpekar (1991). REVIEW.'}
+  clitic: true
+  form: māge
+- id: lexeme:mahag
+  pos: ADJ
+  requires: []
+  gloss: {en: expensive}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: mahāg
+  spelled: {mr-Deva/standard: [महाग]}
+- id: lexeme:maharashtra
+  pos: PROPN
+  feats: {Gender: Masc}
+  classes: [place]
+  gloss: {en: Maharashtra}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: mahārāṣ_ṭ_ra
+  spelled: {mr-Deva/standard: [महाराष्ट्र]}
+- id: lexeme:maheet
+  pos: ADJ
+  requires: []
+  gloss: {en: 'known (मला माहीत आहे: I know)'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: māhīt
+  spelled: {mr-Deva/standard: [माहीत]}
+- id: lexeme:maitrin
+  pos: NOUN
+  feats: {Gender: Fem}
+  classes: [i-plural, shortens]
+  gloss: {en: friend (a woman or girl)}
+  notes: {en: 'Plural मैत्रिणी: the ī before the last letter is short once an ending follows. Deshpande & Salpekar (1991). REVIEW.'}
+  form: mait_rīṇ
+  spelled: {mr-Deva/standard: [मैत्रीण]}
+- id: lexeme:mandir
+  pos: NOUN
+  feats: {Gender: Neut}
+  gloss: {en: temple}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: maṁdir
+  spelled: {mr-Deva/standard: [मंदिर]}
+- id: lexeme:manjar
+  pos: NOUN
+  feats: {Gender: Fem}
+  classes: [i-plural]
+  gloss: {en: cat}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: māṁjar
+  spelled: {mr-Deva/standard: [मांजर]}
+- id: lexeme:marathi
+  pos: PROPN
+  feats: {Gender: Fem}
+  gloss: {en: Marathi (the language)}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: marāṭhī
+  spelled: {mr-Deva/standard: [मराठी]}
+- id: lexeme:maza
+  pos: DET
+  feats: {'Number[psor]': Sing, 'Person[psor]': '1', Poss: 'Yes', PronType: Prs}
+  gloss: {en: my}
+  notes: {en: 'माझा भाऊ, माझी बहीण, माझे घर; माझ्या घरात; माझ्यासाठी, माझ्याकडे. Deshpande & Salpekar (1991). REVIEW.'}
+  form: mājhā
+  spelled: {mr-Deva/standard: [माझा]}
+- id: lexeme:mhan
+  pos: VERB
+  gloss: {en: to say; to call}
+  notes: {en: 'म्हटले: said. Deshpande & Salpekar (1991). REVIEW.'}
+  form: m_haṇ
+  spelled: {mr-Deva/standard: [म्हणणे]}
+  forms:
+  - {feats: {Tense: Past}, stem: m_haṭ, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+- id: lexeme:mhanun
+  pos: SCONJ
+  gloss: {en: 'so, therefore'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: m_haṇūn
+  spelled: {mr-Deva/standard: [म्हणून]}
+- id: lexeme:mi
+  pos: PRON
+  feats: {Number: Sing, Person: '1', PronType: Prs}
+  gloss: {en: I}
+  notes: {en: 'मला (to me) is its oblique with -ला; मी is also the doer of a past action (मी पत्र लिहिले). My: माझा. Deshpande & Salpekar (1991). REVIEW.'}
+  form: mī
+  spelled: {mr-Deva/standard: [मी]}
+  forms:
+  - {feats: {Case: Obl}, form: ma, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+- id: lexeme:mil
+  pos: VERB
+  gloss: {en: 'to be got, to be found (मला … मिळाले: I got …)'}
+  notes: {en: 'मिळाला: was got. Deshpande & Salpekar (1991). REVIEW.'}
+  form: miḷ
+  spelled: {mr-Deva/standard: [मिळणे]}
+  forms:
+  - {feats: {Tense: Past}, stem: miḷā, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+- id: lexeme:mitra
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: friend (a man or boy)}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: mit_ra
+  spelled: {mr-Deva/standard: [मित्र]}
+- id: lexeme:modak
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: 'modak (a sweet dumpling, Ganesh''s favourite)'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: modak
+  spelled: {mr-Deva/standard: [मोदक]}
+- id: lexeme:motha
+  pos: ADJ
+  gloss: {en: 'big; older, grown-up'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: moṭhā
+  spelled: {mr-Deva/standard: [मोठा]}
+- id: lexeme:mul
+  pos: NOUN
+  feats: {Gender: Neut}
+  gloss: {en: child}
+  notes: {en: 'मुले (children), मुलाला, मुलांना. Deshpande & Salpekar (1991). REVIEW.'}
+  form: mūl
+  spelled: {mr-Deva/standard: [मूल]}
+  forms:
+  - {feats: {Case: Nom, Number: Plur}, form: mule, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Case: Obl, Number: Sing}, form: mulā, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Case: Obl, Number: Plur}, form: mulāṁ, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+- id: lexeme:mulga
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: boy; son}
+  notes: {en: 'मुलाला (to the boy), मुलगे (boys). Deshpande & Salpekar (1991). REVIEW.'}
+  form: mulgā
+  spelled: {mr-Deva/standard: [मुलगा]}
+  forms:
+  - {feats: {Case: Nom, Number: Plur}, form: mulge, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Case: Obl, Number: Sing}, form: mulā, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Case: Obl, Number: Plur}, form: mulāṁ, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+- id: lexeme:mulgi
+  pos: NOUN
+  feats: {Gender: Fem}
+  gloss: {en: girl; daughter}
+  notes: {en: 'मुली (girls), मुलीला. Deshpande & Salpekar (1991). REVIEW.'}
+  form: mulgī
+  spelled: {mr-Deva/standard: [मुलगी]}
+  forms:
+  - {feats: {Case: Nom, Number: Plur}, form: mulī, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Case: Obl, Number: Sing}, form: mulī, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Case: Obl, Number: Plur}, form: mulīṁ, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+- id: lexeme:mumbai
+  pos: PROPN
+  feats: {Gender: Fem}
+  gloss: {en: Mumbai}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: muṁbaī
+  spelled: {mr-Deva/standard: [मुंबई]}
+- id: lexeme:n
+  realises: {Gender: Neut}
+  'on': {at: after, pos: [ADJ, DET, VERB, AUX]}
+  gloss: {en: neuter (agreeing)}
+  notes: {en: 'मोठे घर; ते पडले, मूल रडते. Deshpande & Salpekar (1991). REVIEW.'}
+  allomorphs:
+  - {form: ''}
+- id: lexeme:nahi
+  pos: AUX
+  feats: {Polarity: Neg}
+  gloss: {en: 'is not, am not, are not; (after -त) does not'}
+  notes: {en: 'मी विद्यार्थी नाही; तू नाहीस, ते नाहीत. After the participle it is the present''s negative: मी चहा पीत नाही. Deshpande & Salpekar (1991); Pandharipande (2007). REVIEW.'}
+  form: nāhī
+  citation: {Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}
+  spelled: {mr-Deva/standard: [नाही]}
+  forms:
+  - {feats: {Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, form: nāhī, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}, form: nāhīs, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, form: nāhī, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}, form: nāhī, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Number: Plur, Person: '2', Tense: Pres, VerbForm: Fin}, form: nāhī, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}, form: nāhīt, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+- id: lexeme:nahi.no
+  pos: INTJ
+  gloss: {en: 'no'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: nāhī
+  spelled: {mr-Deva/standard: [नाही]}
+- id: lexeme:nako
+  pos: VERB
+  requires: []
+  gloss: {en: 'is not wanted (मला … नको: I don''t want …); don''t'}
+  notes: {en: 'मला चहा नको: I don''t want tea. Deshpande & Salpekar (1991). REVIEW.'}
+  form: nako
+  spelled: {mr-Deva/standard: [नको]}
+- id: lexeme:namaskar
+  pos: INTJ
+  gloss: {en: hello (a greeting at any time of day)}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: namas_kār
+  spelled: {mr-Deva/standard: [नमस्कार]}
+- id: lexeme:nantar
+  pos: ADV
+  gloss: {en: 'later, afterwards'}
+  notes: {en: 'नंतर भेटू: see you later. Deshpande & Salpekar (1991). REVIEW.'}
+  form: naṁtar
+  spelled: {mr-Deva/standard: [नंतर]}
+- id: lexeme:nau
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: nine}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: naū
+  spelled: {mr-Deva/standard: [नऊ]}
+- id: lexeme:nav
+  pos: NOUN
+  feats: {Gender: Neut}
+  gloss: {en: name}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: nāv
+  spelled: {mr-Deva/standard: [नाव]}
+  image: {file: ../../courses/images/name-tag.svg, license: CC0-1.0, provenance: {author: 'llm:claude@mr-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
+- id: lexeme:nava
+  pos: ADJ
+  gloss: {en: new}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: navā
+  spelled: {mr-Deva/standard: [नवा]}
+- id: lexeme:ne
+  pos: ADP
+  'on': {at: after, pos: [NOUN, PROPN, PRON, DET], has: {Case: Obl}}
+  gloss: {en: 'by (-ने): the doer of a past action that has an object; with (an instrument)'}
+  notes: {en: 'त्याने पुस्तक वाचले: he read the book. -नी after the oblique plural''s ं (त्यांनी, मुलांनी). Deshpande & Salpekar (1991). REVIEW.'}
+  clitic: true
+  form: ne
+  allomorphs:
+  - {form: nī, after: {endsIn: ṁ}}
+  - {form: ne}
+- id: lexeme:ne.take
+  pos: VERB
+  gloss: {en: to take (away)}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: ne
+  spelled: {mr-Deva/standard: [नेणे]}
+- id: lexeme:neha
+  pos: PROPN
+  feats: {Gender: Fem}
+  gloss: {en: Neha (a woman's name)}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: nehā
+  spelled: {mr-Deva/standard: [नेहा]}
+- id: lexeme:nehmi
+  pos: ADV
+  gloss: {en: always}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: nehmī
+  spelled: {mr-Deva/standard: [नेहमी]}
+- id: lexeme:nigh
+  pos: VERB
+  gloss: {en: 'to set out, to leave'}
+  notes: {en: 'निघाला: set out. Deshpande & Salpekar (1991). REVIEW.'}
+  form: nigh
+  spelled: {mr-Deva/standard: [निघणे]}
+  forms:
+  - {feats: {Tense: Past}, stem: nighā, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+- id: lexeme:obl.pl
+  realises: {Case: Obl, Number: Plur}
+  'on': {at: after, pos: [NOUN, PROPN], or: [{pos: [ADJ, DET], needs: [Gender]}]}
+  gloss: {en: 'the oblique, several: -आं before a postposition'}
+  notes: {en: 'घोड्यांना, शाळांत, घरांवर, बहिणींना; the honorific of a word of respect (बाबांना, आजोबांना). An adjective takes -या: मोठ्या घरांत. Deshpande & Salpekar (1991). REVIEW.'}
+  allomorphs:
+  - {form: ṁ, after: {class: invariable}}
+  - {form: _yā, after: {pos: ADJ}}
+  - {form: _yā, after: {pos: DET}}
+  - {form: _yāṁ, after: {pos: NOUN, own: {Gender: Masc}}, base: {endsIn: ā}}
+  - {form: āṁ, after: {pos: NOUN, own: {Gender: Fem}}, base: {endsIn: ā}}
+  - {form: _yāṁ, after: {pos: NOUN, own: {Gender: Neut}}, base: {endsIn: ā}}
+  - {form: _yāṁ, after: {pos: NOUN}, base: {endsIn: '{C}ī'}}
+  - {form: _yāṁ, after: {pos: NOUN}, base: {endsIn: e}}
+  - {form: īṁ, after: {pos: NOUN, class: i-plural}}
+  - {form: āṁ}
+- id: lexeme:obl.sg
+  realises: {Case: Obl, Number: Sing}
+  'on': {at: after, pos: [NOUN, PROPN], or: [{pos: [ADJ, DET], needs: [Gender]}]}
+  gloss: {en: 'the oblique, one: the form before a postposition'}
+  notes: {en: 'घोड्या-, शाळे-, खुर्ची-, घरा-, केळ्या-: घोड्याला, शाळेत, खुर्चीवर, घरात. An adjective takes -या in every gender: मोठ्या घरात, मोठ्या शाळेत. Deshpande & Salpekar (1991). REVIEW.'}
+  allomorphs:
+  - {form: '', after: {class: invariable}}
+  - {form: _yā, after: {pos: ADJ}}
+  - {form: _yā, after: {pos: DET}}
+  - {form: _yā, after: {pos: NOUN, own: {Gender: Masc}}, base: {endsIn: ā}}
+  - {form: e, after: {pos: NOUN, own: {Gender: Fem}}, base: {endsIn: ā}}
+  - {form: _yā, after: {pos: NOUN, own: {Gender: Neut}}, base: {endsIn: ā}}
+  - {form: ī, after: {pos: NOUN, own: {Gender: Fem}}, base: {endsIn: '{C}ī'}}
+  - {form: _yā, after: {pos: NOUN, own: {Gender: Masc}}, base: {endsIn: '{C}ī'}}
+  - {form: _yā, after: {pos: NOUN, own: {Gender: Neut}}, base: {endsIn: '{C}ī'}}
+  - {form: _yā, after: {pos: NOUN}, base: {endsIn: e}}
+  - {form: ī, after: {pos: NOUN, class: i-plural}}
+  - {form: e, after: {pos: NOUN, own: {Gender: Fem}}}
+  - {form: _yā, after: {pos: PROPN}, base: {endsIn: '{C}e'}}
+  - {form: ā, after: {pos: PROPN, class: place}}
+  - {form: '', after: {pos: PROPN}}
+  - {form: ā}
+- id: lexeme:ophis
+  pos: NOUN
+  feats: {Gender: Neut}
+  classes: [invariable]
+  gloss: {en: office}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: ôphis
+  spelled: {mr-Deva/standard: [ऑफिस]}
+- id: lexeme:pac
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: five}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: pāc
+  spelled: {mr-Deva/standard: [पाच]}
+- id: lexeme:pad
+  pos: VERB
+  gloss: {en: to fall}
+  notes: {en: 'पाऊस पडतो: it rains. Deshpande & Salpekar (1991). REVIEW.'}
+  form: paḍ
+  spelled: {mr-Deva/standard: [पडणे]}
+- id: lexeme:pah
+  pos: VERB
+  gloss: {en: 'to see, to watch, to look'}
+  notes: {en: 'पाहिला: saw. Deshpande & Salpekar (1991). REVIEW.'}
+  form: pāh
+  spelled: {mr-Deva/standard: [पाहणे]}
+  forms:
+  - {feats: {Tense: Past}, stem: pāhi, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+- id: lexeme:pahije
+  pos: VERB
+  requires: []
+  gloss: {en: 'is wanted, is needed (मला … पाहिजे: I want …, I need …)'}
+  notes: {en: 'मला चहा पाहिजे: I want tea. The thing wanted is the subject; the one who wants takes -ला. Deshpande & Salpekar (1991). REVIEW.'}
+  form: pāhije
+  spelled: {mr-Deva/standard: [पाहिजे]}
+- id: lexeme:paisa
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: paisa; (plural) money}
+  notes: {en: 'पैसे: money. Deshpande & Salpekar (1991). REVIEW.'}
+  form: paisā
+  spelled: {mr-Deva/standard: [पैसा]}
+- id: lexeme:pan
+  pos: CCONJ
+  gloss: {en: but}
+  notes: {en: 'मी जातो, पण ती येत नाही. Deshpande & Salpekar (1991). REVIEW.'}
+  form: paṇ
+  spelled: {mr-Deva/standard: [पण]}
+- id: lexeme:pandhra
+  pos: ADJ
+  gloss: {en: white}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: pāṁḍhrā
+  spelled: {mr-Deva/standard: [पांढरा]}
+- id: lexeme:pani
+  pos: NOUN
+  feats: {Gender: Neut}
+  gloss: {en: water}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: pāṇī
+  spelled: {mr-Deva/standard: [पाणी]}
+  image: {file: ../../courses/images/water.svg, license: CC0-1.0, provenance: {author: 'llm:claude@mr-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
+- id: lexeme:parat
+  pos: ADV
+  gloss: {en: 'back, again'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: parat
+  spelled: {mr-Deva/standard: [परत]}
+- id: lexeme:paryant
+  pos: ADP
+  'on': {at: after, pos: [NOUN, PROPN, PRON, DET], has: {Case: Obl}}
+  gloss: {en: 'up to, until (-पर्यंत)'}
+  notes: {en: 'शाळेपर्यंत, उद्यापर्यंत. Deshpande & Salpekar (1991). REVIEW.'}
+  clitic: true
+  form: par_yaṁt
+- id: lexeme:pasun
+  pos: ADP
+  'on': {at: after, pos: [NOUN, PROPN, PRON, DET], has: {Case: Obl}}
+  gloss: {en: 'from, since (-पासून)'}
+  notes: {en: 'घरापासून, सकाळपासून, उद्यापासून. Deshpande & Salpekar (1991). REVIEW.'}
+  clitic: true
+  form: pāsūn
+- id: lexeme:patra
+  pos: NOUN
+  feats: {Gender: Neut}
+  gloss: {en: letter}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: pat_ra
+  spelled: {mr-Deva/standard: [पत्र]}
+- id: lexeme:paus
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: rain}
+  notes: {en: 'पाऊस पडतो: it rains. Its oblique stem is पावस- (पावसात, पावसाला). Deshpande & Salpekar (1991). REVIEW.'}
+  form: pāūs
+  spelled: {mr-Deva/standard: [पाऊस]}
+  forms:
+  - {feats: {Case: Obl}, stem: pāvs, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+- id: lexeme:phakta
+  pos: PART
+  gloss: {en: only}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: phak_ta
+  spelled: {mr-Deva/standard: [फक्त]}
+- id: lexeme:phon
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: 'telephone, phone call'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: phon
+  spelled: {mr-Deva/standard: [फोन]}
+- id: lexeme:phul
+  pos: NOUN
+  feats: {Gender: Neut}
+  gloss: {en: flower}
+  notes: {en: Plural फुले. Deshpande & Salpekar (1991). REVIEW.}
+  form: phūl
+  spelled: {mr-Deva/standard: [फूल]}
+  forms:
+  - {feats: {Case: Nom, Number: Plur}, form: phule, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Case: Obl, Number: Sing}, form: phulā, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Case: Obl, Number: Plur}, form: phulāṁ, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+- id: lexeme:pi
+  pos: VERB
+  gloss: {en: to drink}
+  notes: {en: 'प्यायला: drank; पीत: drinking. Deshpande & Salpekar (1991). REVIEW.'}
+  form: pi
+  spelled: {mr-Deva/standard: [पिणे]}
+  forms:
+  - {feats: {Aspect: Imp, VerbForm: Part}, stem: pī, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Tense: Past}, stem: p_yāy, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+- id: lexeme:pivla
+  pos: ADJ
+  gloss: {en: yellow}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: pivḷā
+  spelled: {mr-Deva/standard: [पिवळा]}
+- id: lexeme:pohoc
+  pos: VERB
+  gloss: {en: 'to reach, to arrive'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: pohoc
+  spelled: {mr-Deva/standard: [पोहोचणे]}
+- id: lexeme:poli
+  pos: NOUN
+  feats: {Gender: Fem}
+  gloss: {en: 'chapati, flatbread'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: poḷī
+  spelled: {mr-Deva/standard: [पोळी]}
+- id: lexeme:priya
+  pos: PROPN
+  feats: {Gender: Fem}
+  gloss: {en: Priya (a woman's name)}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: p_riyā
+  spelled: {mr-Deva/standard: [प्रिया]}
+- id: lexeme:prs
+  realises: {Tense: Pres, VerbForm: Fin}
+  'on': {at: after, pos: [VERB, AUX]}
+  requires: [Person, Number]
+  gloss: {en: '-त-: the present (does, is doing; usually does)'}
+  notes: {en: 'बोलतो, बोलते, बोलतात. The stem, -त- and the person''s ending. Deshpande & Salpekar (1991); Pandharipande (2007). REVIEW.'}
+  allomorphs:
+  - {form: t}
+- id: lexeme:pst
+  realises: {Tense: Past, VerbForm: Fin}
+  'on': {at: after, pos: [VERB, AUX]}
+  requires: [Person, Number]
+  gloss: {en: '-ल-: the past (did)'}
+  notes: {en: 'बोलला, बोलली, बोलले. Some verbs have a past stem of their own: गेला, आला, केला, दिला, घेतला. Deshpande & Salpekar (1991); Pandharipande (2007). REVIEW.'}
+  allomorphs:
+  - {form: '', after: {class: copula}}
+  - {form: l}
+- id: lexeme:puja
+  pos: NOUN
+  feats: {Gender: Fem}
+  gloss: {en: 'worship, puja'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: pūjā
+  spelled: {mr-Deva/standard: [पूजा]}
+- id: lexeme:pune
+  pos: PROPN
+  feats: {Gender: Neut}
+  gloss: {en: Pune}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: puṇe
+  spelled: {mr-Deva/standard: [पुणे]}
+- id: lexeme:pustak
+  pos: NOUN
+  feats: {Gender: Neut}
+  gloss: {en: book}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: pus_tak
+  spelled: {mr-Deva/standard: [पुस्तक]}
+  image: {file: ../../courses/images/book.svg, license: CC0-1.0, provenance: {author: 'llm:claude@mr-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
+- id: lexeme:rah
+  pos: VERB
+  gloss: {en: 'to live, to stay'}
+  notes: {en: 'राहिला: stayed. Deshpande & Salpekar (1991). REVIEW.'}
+  form: rāh
+  spelled: {mr-Deva/standard: [राहणे]}
+  forms:
+  - {feats: {Tense: Past}, stem: rāhi, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+- id: lexeme:rahul
+  pos: PROPN
+  feats: {Gender: Masc}
+  gloss: {en: Rahul (a man's name)}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: rāhul
+  spelled: {mr-Deva/standard: [राहुल]}
+- id: lexeme:rang
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: colour}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: raṁg
+  spelled: {mr-Deva/standard: [रंग]}
+- id: lexeme:rasta
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: 'road, street'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: ras_tā
+  spelled: {mr-Deva/standard: [रस्ता]}
+- id: lexeme:ratri
+  pos: ADV
+  gloss: {en: at night}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: rāt_rī
+  spelled: {mr-Deva/standard: [रात्री]}
+- id: lexeme:rikama
+  pos: ADJ
+  gloss: {en: free (not busy); empty}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: rikāmā
+  spelled: {mr-Deva/standard: [रिकामा]}
+- id: lexeme:roj
+  pos: ADV
+  gloss: {en: every day}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: roj
+  spelled: {mr-Deva/standard: [रोज]}
+- id: lexeme:rupaya
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: rupee}
+  notes: {en: 'दहा रुपये, शंभर रुपये. Deshpande & Salpekar (1991). REVIEW.'}
+  form: rupayā
+  spelled: {mr-Deva/standard: [रुपया]}
+- id: lexeme:sagla
+  pos: DET
+  feats: {PronType: Tot}
+  gloss: {en: 'all, whole'}
+  notes: {en: 'सगळा दिवस, सगळी मुले, सगळे लोक. Deshpande & Salpekar (1991). REVIEW.'}
+  form: sagḷā
+  spelled: {mr-Deva/standard: [सगळा]}
+- id: lexeme:saha
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: six}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: sahā
+  spelled: {mr-Deva/standard: [सहा]}
+- id: lexeme:sakali
+  pos: ADV
+  gloss: {en: in the morning}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: sakāḷī
+  spelled: {mr-Deva/standard: [सकाळी]}
+  image: {file: ../../courses/images/sunrise.svg, license: CC0-1.0, provenance: {author: 'llm:claude@mr-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
+- id: lexeme:samor
+  pos: ADP
+  'on': {at: after, pos: [NOUN, PROPN, PRON, DET], has: {Case: Obl}}
+  gloss: {en: 'in front of, opposite (-समोर)'}
+  notes: {en: 'घरासमोर, शाळेसमोर. Deshpande & Salpekar (1991). REVIEW.'}
+  clitic: true
+  form: samor
+- id: lexeme:samudra
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: sea}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: samud_ra
+  spelled: {mr-Deva/standard: [समुद्र]}
+  image: {file: ../../courses/images/waves.svg, license: CC0-1.0, provenance: {author: 'llm:claude@mr-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
+- id: lexeme:san
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: festival}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: saṇ
+  spelled: {mr-Deva/standard: [सण]}
+- id: lexeme:sandhyakali
+  pos: ADV
+  gloss: {en: in the evening}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: saṁdh_yākāḷī
+  spelled: {mr-Deva/standard: [संध्याकाळी]}
+- id: lexeme:sang
+  pos: VERB
+  gloss: {en: 'to tell, to say'}
+  notes: {en: 'सांगितला: told. Deshpande & Salpekar (1991). REVIEW.'}
+  form: sāṁg
+  spelled: {mr-Deva/standard: [सांगणे]}
+  forms:
+  - {feats: {Tense: Past}, stem: sāṁgit, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+- id: lexeme:sat
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: seven}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: sāt
+  spelled: {mr-Deva/standard: [सात]}
+- id: lexeme:sathi
+  pos: ADP
+  'on': {at: after, pos: [NOUN, PROPN, PRON, DET], has: {Case: Obl}}
+  gloss: {en: for (-साठी)}
+  notes: {en: 'तुझ्यासाठी, आईसाठी, कामासाठी. Deshpande & Salpekar (1991). REVIEW.'}
+  clitic: true
+  form: sāṭhī
+- id: lexeme:shahar
+  pos: NOUN
+  feats: {Gender: Neut}
+  gloss: {en: 'city, town'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: śahar
+  spelled: {mr-Deva/standard: [शहर]}
+- id: lexeme:shala
+  pos: NOUN
+  feats: {Gender: Fem}
+  gloss: {en: school}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: śāḷā
+  spelled: {mr-Deva/standard: [शाळा]}
+- id: lexeme:shambhar
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: a hundred}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: śaṁbhar
+  spelled: {mr-Deva/standard: [शंभर]}
+- id: lexeme:shik
+  pos: VERB
+  gloss: {en: to learn}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: śik
+  spelled: {mr-Deva/standard: [शिकणे]}
+- id: lexeme:shikav
+  pos: VERB
+  gloss: {en: to teach}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: śikav
+  spelled: {mr-Deva/standard: [शिकवणे]}
+- id: lexeme:shikshak
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: teacher (a man)}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: śik_ṣak
+  spelled: {mr-Deva/standard: [शिक्षक]}
+  image: {file: ../../courses/images/teacher.svg, license: CC0-1.0, provenance: {author: 'llm:claude@mr-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
+- id: lexeme:shikshika
+  pos: NOUN
+  feats: {Gender: Fem}
+  gloss: {en: teacher (a woman)}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: śik_ṣikā
+  spelled: {mr-Deva/standard: [शिक्षिका]}
+- id: lexeme:sima
+  pos: PROPN
+  feats: {Gender: Fem}
+  gloss: {en: Seema (a woman's name)}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: sīmā
+  spelled: {mr-Deva/standard: [सीमा]}
+- id: lexeme:station
+  pos: NOUN
+  feats: {Gender: Neut}
+  classes: [invariable]
+  gloss: {en: station}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: s_ṭeśan
+  spelled: {mr-Deva/standard: [स्टेशन]}
+- id: lexeme:suddha
+  pos: PART
+  gloss: {en: 'too, also, even'}
+  notes: {en: 'मी सुद्धा येतो: I''m coming too. Deshpande & Salpekar (1991). REVIEW.'}
+  form: sud_dhā
+  spelled: {mr-Deva/standard: [सुद्धा]}
+- id: lexeme:sundar
+  pos: ADJ
+  requires: []
+  gloss: {en: beautiful}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: suṁdar
+  spelled: {mr-Deva/standard: [सुंदर]}
+- id: lexeme:sunil
+  pos: PROPN
+  feats: {Gender: Masc}
+  gloss: {en: Sunil (a man's name)}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: sunīl
+  spelled: {mr-Deva/standard: [सुनील]}
+- id: lexeme:sup
+  realises: {VerbForm: Sup}
+  'on': {at: after, pos: [VERB, AUX]}
+  gloss: {en: '-आयला: to …, in order to …'}
+  notes: {en: 'मला वाचायला आवडते: I like to read. खायला ये: come and eat. Deshpande & Salpekar (1991); Pandharipande (2007). REVIEW.'}
+  allomorphs:
+  - {form: āylā}
+- id: lexeme:svasta
+  pos: ADJ
+  requires: []
+  gloss: {en: cheap}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: s_vas_ta
+  spelled: {mr-Deva/standard: [स्वस्त]}
+- id: lexeme:ta
+  pos: ADP
+  'on': {at: after, pos: [NOUN, PROPN, PRON, DET], has: {Case: Obl}}
+  gloss: {en: 'in, at (-त)'}
+  notes: {en: 'घरात, शाळेत, मुंबईत, घरांत. Deshpande & Salpekar (1991). REVIEW.'}
+  clitic: true
+  form: t
+- id: lexeme:tahan
+  pos: NOUN
+  feats: {Gender: Fem}
+  gloss: {en: 'thirst (मला तहान लागली: I''m thirsty)'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: tahān
+  spelled: {mr-Deva/standard: [तहान]}
+- id: lexeme:tar
+  pos: SCONJ
+  gloss: {en: then (after जर)}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: tar
+  spelled: {mr-Deva/standard: [तर]}
+- id: lexeme:tayar
+  pos: ADJ
+  requires: []
+  gloss: {en: ready}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: tayār
+  spelled: {mr-Deva/standard: [तयार]}
+- id: lexeme:tebal
+  pos: NOUN
+  feats: {Gender: Neut}
+  gloss: {en: table}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: ṭebal
+  spelled: {mr-Deva/standard: [टेबल]}
+- id: lexeme:thamb
+  pos: VERB
+  gloss: {en: to wait; to stop}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: thāṁb
+  spelled: {mr-Deva/standard: [थांबणे]}
+- id: lexeme:thand
+  pos: ADJ
+  requires: []
+  gloss: {en: cold}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: thaṁḍ
+  spelled: {mr-Deva/standard: [थंड]}
+- id: lexeme:thandi
+  pos: NOUN
+  feats: {Gender: Fem}
+  gloss: {en: 'cold weather, the cold'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: thaṁḍī
+  spelled: {mr-Deva/standard: [थंडी]}
+- id: lexeme:thoda
+  pos: DET
+  feats: {PronType: Ind}
+  gloss: {en: 'a little, some, a few'}
+  notes: {en: 'थोडा चहा, थोडी भाजी, थोडे पाणी. Deshpande & Salpekar (1991). REVIEW.'}
+  form: thoḍā
+  spelled: {mr-Deva/standard: [थोडा]}
+- id: lexeme:tin
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: three}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: tīn
+  spelled: {mr-Deva/standard: [तीन]}
+- id: lexeme:tithe
+  pos: ADV
+  gloss: {en: there}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: tithe
+  spelled: {mr-Deva/standard: [तिथे]}
+- id: lexeme:to
+  pos: PRON
+  feats: {Person: '3', PronType: Dem}
+  gloss: {en: he; that; it}
+  notes: {en: 'तो, ती, ते (he, she, it); ते, त्या, ती (they: men, women, things). Before a noun: that (तो मुलगा). Oblique त्या-, ति-, त्यां-: त्याला, तिला, त्यांना. Deshpande & Salpekar (1991). REVIEW.'}
+  form: to
+  spelled: {mr-Deva/standard: [तो]}
+  forms:
+  - {feats: {Case: Nom, Gender: Fem, Number: Sing}, form: tī, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Case: Nom, Gender: Neut, Number: Sing}, form: te, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Case: Nom, Gender: Masc, Number: Plur}, form: te, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Case: Nom, Gender: Fem, Number: Plur}, form: t_yā, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Case: Nom, Gender: Neut, Number: Plur}, form: tī, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Case: Obl, Gender: Masc, Number: Sing}, form: t_yā, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Case: Obl, Gender: Fem, Number: Sing}, form: ti, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Case: Obl, Gender: Neut, Number: Sing}, form: t_yā, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Case: Obl, Number: Plur}, form: t_yāṁ, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+- id: lexeme:tu
+  pos: PRON
+  feats: {Number: Sing, Person: '2', PronType: Prs}
+  gloss: {en: 'you (to one person you know well, a child, a friend)'}
+  notes: {en: 'तुला: to you. Your: तुझा. Deshpande & Salpekar (1991). REVIEW.'}
+  form: tū
+  spelled: {mr-Deva/standard: [तू]}
+  forms:
+  - {feats: {Case: Obl}, form: tu, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+- id: lexeme:tumca
+  pos: DET
+  feats: {'Number[psor]': Plur, 'Person[psor]': '2', Poss: 'Yes', PronType: Prs}
+  gloss: {en: your (तुम्ही's)}
+  notes: {en: 'तुमचा भाऊ, तुमची बहीण, तुमचे घर. Deshpande & Salpekar (1991). REVIEW.'}
+  form: tumcā
+  spelled: {mr-Deva/standard: [तुमचा]}
+- id: lexeme:tumhi
+  pos: PRON
+  feats: {Number: Plur, Person: '2', PronType: Prs}
+  gloss: {en: 'you (to several, or politely to one)'}
+  notes: {en: 'तुम्हाला: to you. Your: तुमचा. The verb is plural. Deshpande & Salpekar (1991). REVIEW.'}
+  form: tum_hī
+  spelled: {mr-Deva/standard: [तुम्ही]}
+  forms:
+  - {feats: {Case: Obl}, form: tum_hā, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+- id: lexeme:tun
+  pos: ADP
+  'on': {at: after, pos: [NOUN, PROPN, PRON, DET], has: {Case: Obl}}
+  gloss: {en: 'out of, from (inside) (-तून)'}
+  notes: {en: 'घरातून: from the house; शाळेतून, मुंबईतून. Deshpande & Salpekar (1991). REVIEW.'}
+  clitic: true
+  form: tūn
+- id: lexeme:tuza
+  pos: DET
+  feats: {'Number[psor]': Sing, 'Person[psor]': '2', Poss: 'Yes', PronType: Prs}
+  gloss: {en: your (तू's)}
+  notes: {en: 'तुझा भाऊ, तुझी बहीण, तुझे घर. Deshpande & Salpekar (1991). REVIEW.'}
+  form: tujhā
+  spelled: {mr-Deva/standard: [तुझा]}
+- id: lexeme:udya
+  pos: ADV
+  gloss: {en: tomorrow}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: ud_yā
+  spelled: {mr-Deva/standard: [उद्या]}
+- id: lexeme:ughad
+  pos: VERB
+  gloss: {en: to open}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: ughaḍ
+  spelled: {mr-Deva/standard: [उघडणे]}
+- id: lexeme:ushira
+  pos: ADV
+  gloss: {en: late}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: uśirā
+  spelled: {mr-Deva/standard: [उशिरा]}
+- id: lexeme:uth
+  pos: VERB
+  gloss: {en: 'to get up, to rise'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: uṭh
+  spelled: {mr-Deva/standard: [उठणे]}
+- id: lexeme:vac
+  pos: VERB
+  gloss: {en: to read}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: vāc
+  spelled: {mr-Deva/standard: [वाचणे]}
+- id: lexeme:vait
+  pos: ADJ
+  requires: []
+  gloss: {en: bad}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: vāīṭ
+  spelled: {mr-Deva/standard: [वाईट]}
+- id: lexeme:var
+  pos: ADP
+  'on': {at: after, pos: [NOUN, PROPN, PRON, DET], has: {Case: Obl}}
+  gloss: {en: on (-वर)}
+  notes: {en: 'टेबलावर, खुर्चीवर, रस्त्यावर; वेळेवर: on time. Deshpande & Salpekar (1991). REVIEW.'}
+  clitic: true
+  form: var
+- id: lexeme:vat
+  pos: VERB
+  gloss: {en: 'to seem, to feel (मला … वाटते: I feel, I think)'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: vāṭ
+  spelled: {mr-Deva/standard: [वाटणे]}
+- id: lexeme:vel
+  pos: NOUN
+  feats: {Gender: Fem}
+  gloss: {en: time (a while; an occasion)}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: veḷ
+  spelled: {mr-Deva/standard: [वेळ]}
+- id: lexeme:vidyarthi
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: student (a man or boy)}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: vid_yār_thī
+  spelled: {mr-Deva/standard: [विद्यार्थी]}
+  image: {file: ../../courses/images/student.svg, license: CC0-1.0, provenance: {author: 'llm:claude@mr-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
+- id: lexeme:vidyarthini
+  pos: NOUN
+  feats: {Gender: Fem}
+  classes: [invariable]
+  gloss: {en: student (a woman or girl)}
+  notes: {en: 'Plural विद्यार्थिनी: a word from Sanskrit in -इनी keeps its ending. Deshpande & Salpekar (1991). REVIEW.'}
+  form: vid_yār_thinī
+  spelled: {mr-Deva/standard: [विद्यार्थिनी]}
+- id: lexeme:vik
+  pos: VERB
+  gloss: {en: to sell}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: vik
+  spelled: {mr-Deva/standard: [विकणे]}
+- id: lexeme:vikat
+  pos: ADV
+  gloss: {en: 'by buying (विकत घेणे: to buy)'}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: vikat
+  spelled: {mr-Deva/standard: [विकत]}
+- id: lexeme:vis
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: twenty}
+  notes: {en: Deshpande & Salpekar (1991). REVIEW.}
+  form: vīs
+  spelled: {mr-Deva/standard: [वीस]}
+- id: lexeme:ye
+  pos: VERB
+  gloss: {en: to come}
+  notes: {en: 'आला: came. Deshpande & Salpekar (1991). REVIEW.'}
+  form: ye
+  spelled: {mr-Deva/standard: [येणे]}
+  forms:
+  - {feats: {Tense: Past}, stem: ā, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}

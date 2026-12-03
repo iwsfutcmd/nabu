@@ -1,0 +1,252 @@
+# Closed-first track, unit 11 (mr; docs/rules/mr-closed.md): आणि, किंवा, पण, कारण, म्हणून, सुद्धा, फक्त, जर … तर (Deshpande &
+# Salpekar pp. 65-67), की, that (after say); the command (ये, या: to one person, to several), जरा, a little, and लगेच, at
+# once.
+# Written by the course's generator (reference library: nabu/notes/mr/generator); drafted by an LLM, every sentence REVIEW.
+id: cf11
+title:
+  en: And, but, because, if
+cefr: A1
+nodes:
+- id: mr.cf11.and-or
+  kind: lesson
+  introduces:
+  - lexeme:ani
+  - lexeme:kinva
+  - lexeme:suddha
+  - lexeme:phakta
+- id: mr.cf11.but-because
+  kind: lesson
+  introduces:
+  - lexeme:pan
+  - lexeme:karan
+  - lexeme:mhanun
+- id: mr.cf11.said
+  kind: lesson
+  introduces:
+  - lexeme:sang
+  - lexeme:ki
+  - lexeme:ajari
+- id: mr.cf11.if
+  kind: lesson
+  introduces:
+  - lexeme:jar
+  - lexeme:tar
+- id: mr.cf11.commands
+  kind: lesson
+  introduces:
+  - lexeme:imp.sg
+  - lexeme:imp.pl
+  - lexeme:jara
+  - lexeme:thamb
+  - lexeme:lagec
+sentences:
+- id: s.cf11.1
+  node: mr.cf11.and-or
+  forms:
+    mr-Deva/standard:
+      text: राहुल आणि सीमा मित्र आहेत.
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: आणि, lexeme: ani, readings: {marathi-transcription: āṇi}},
+        {surface: सीमा, lexemes: [{lexeme: sima, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: sīmā}}, {surface: मित्र, lexemes: [{lexeme: mitra, base: true}, {lexeme: dir.pl}], readings: {
+            marathi-transcription: mitra}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
+      reverse: राहुल आणि सीमा मित्र आहेत.
+  translations:
+    en: Rahul and Seema are friends.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf11.2
+  node: mr.cf11.and-or
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: तुम्हाला चहा किंवा पाणी हवे आहे?
+      tokens: [{surface: तुम्हाला, lexemes: [{lexeme: tumhi, surface: तुम्हा, base: true, feats: {Case: Obl}}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tumhālā}}, {surface: चहा, lexemes: [
+            {lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}}, {surface: किंवा, lexeme: kinva, readings: {marathi-transcription: kiṁvā}}, {surface: पाणी, lexemes: [
+            {lexeme: pani, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pāṇī}}, {surface: हवे, lexemes: [{lexeme: hava, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: have}},
+        {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: तुम्हाला चहा किंवा पाणी हवे आहे?
+  translations:
+    en: (Do you want|Would you like) tea or water?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf11.3
+  node: mr.cf11.and-or
+  forms:
+    mr-Deva/standard:
+      text: मी सुद्धा येईन.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: सुद्धा, lexeme: suddha, readings: {marathi-transcription: suddhā}}, {surface: येईन, lexemes: [
+            {lexeme: ye, base: true}, {lexeme: fut}, {lexeme: 1sg}], readings: {marathi-transcription: yeīn}}]
+      reverse: |-
+        मी सुद्धा येईन.
+        सुद्धा येईन.
+  translations:
+    en: (I will|I'll) (come too|also come).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf11.4
+  node: mr.cf11.and-or
+  forms:
+    mr-Deva/standard:
+      text: मला फक्त पाणी पाहिजे.
+      tokens: [{surface: मला, lexemes: [{lexeme: mi, surface: म, base: true, feats: {Case: Obl}}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: फक्त, lexeme: phakta, readings: {
+            marathi-transcription: phakta}}, {surface: पाणी, lexemes: [{lexeme: pani, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pāṇī}}, {surface: पाहिजे, lexeme: pahije, readings: {
+            marathi-transcription: pāhije}}]
+      reverse: मला फक्त पाणी पाहिजे.
+  translations:
+    en: I (only want|want only|just want) water.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf11.5
+  node: mr.cf11.but-because
+  forms:
+    mr-Deva/standard:
+      text: मी येईन, पण नंतर.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: येईन, lexemes: [{lexeme: ye, base: true}, {lexeme: fut}, {lexeme: 1sg}], readings: {marathi-transcription: yeīn}},
+        {surface: पण, lexeme: pan, readings: {marathi-transcription: paṇ}}, {surface: नंतर, lexeme: nantar, readings: {marathi-transcription: naṁtar}}]
+      reverse: |-
+        मी येईन, पण नंतर.
+        येईन, पण नंतर.
+  translations:
+    en: (I will|I'll) come, but later.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf11.6
+  node: mr.cf11.but-because
+  forms:
+    mr-Deva/standard:
+      text: ती इथे नाही कारण ती मुंबईला गेली.
+      tokens: [{surface: ती, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}}, {surface: इथे, lexeme: ithe, readings: {marathi-transcription: ithe}}, {surface: नाही,
+          lexemes: [{lexeme: nahi, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: nāhī}}, {surface: कारण, lexeme: karan, readings: {marathi-transcription: kāraṇ}}, {surface: ती,
+          lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}}, {surface: मुंबईला, lexemes: [{lexeme: mumbai, surface: मुंबई, base: true}, {lexeme: obl.sg},
+            {lexeme: la, surface: ला}], readings: {marathi-transcription: muṁbaīlā}}, {surface: गेली, lexemes: [{lexeme: ja, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: gelī}}]
+      reverse: ती इथे नाही कारण ती मुंबईला गेली.
+  translations:
+    en: (She is not|She's not|She isn't) here because she (went|has gone) to Mumbai.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf11.7
+  node: mr.cf11.but-because
+  tags:
+  - {persons: {speaker: m}}
+  forms:
+    mr-Deva/standard:
+      text: ती माझी मैत्रीण आहे, म्हणून मी तिच्याकडे जातो.
+      tokens: [{surface: ती, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}}, {surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: mājhī}}, {surface: मैत्रीण, lexemes: [{lexeme: maitrin, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: maitrīṇ}}, {surface: आहे, lexemes: [
+            {lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}, {surface: म्हणून, lexeme: mhanun, readings: {marathi-transcription: mhaṇūn}}, {surface: मी,
+          lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: तिच्याकडे, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Case: Obl, Gender: Fem, Number: Sing}}, {lexeme: ca,
+              surface: च्या, feats: {Case: Obl}}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: ticyākaḍe}}, {surface: जातो, lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: m},
+            {lexeme: 1sg}], readings: {marathi-transcription: jāto}}]
+      reverse: ती माझी मैत्रीण आहे, म्हणून मी तिच्याकडे जातो.
+  translations:
+    en: (She is|She's) my friend, so I go to her (place|house).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf11.8
+  node: mr.cf11.said
+  forms:
+    mr-Deva/standard:
+      text: त्याने सांगितले की तो येईल.
+      tokens: [{surface: त्याने, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Case: Obl, Gender: Masc, Number: Sing}}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tyāne}},
+        {surface: सांगितले, lexemes: [{lexeme: sang, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: sāṁgitle}}, {surface: की, lexeme: ki, readings: {marathi-transcription: kī}},
+        {surface: तो, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: to}}, {surface: येईल, lexemes: [{lexeme: ye, base: true}, {lexeme: fut}, {lexeme: 3sg}],
+          readings: {marathi-transcription: yeīl}}]
+      reverse: त्याने सांगितले की तो येईल.
+  translations:
+    en: He said [that] (he would|he'd|he will|he'll) come.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf11.9
+  node: mr.cf11.said
+  forms:
+    mr-Deva/standard:
+      text: तिने सांगितले की ती आजारी आहे.
+      tokens: [{surface: तिने, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Case: Obl, Gender: Fem, Number: Sing}}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tine}}, {surface: सांगितले,
+          lexemes: [{lexeme: sang, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: sāṁgitle}}, {surface: की, lexeme: ki, readings: {marathi-transcription: kī}},
+        {surface: ती, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}}, {surface: आजारी, lexeme: ajari, readings: {marathi-transcription: ājārī}}, {surface: आहे,
+          lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: तिने सांगितले की ती आजारी आहे.
+  translations:
+    en: She said [that] (she is|she's|she was) (ill|sick).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf11.10
+  node: mr.cf11.if
+  tags:
+  - {persons: {addressee: m, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: जर तू आलास तर मी येईन.
+      tokens: [{surface: जर, lexeme: jar, readings: {marathi-transcription: jar}}, {surface: तू, lexeme: tu, feats: {Case: Nom}, readings: {marathi-transcription: tū}}, {surface: आलास, lexemes: [{lexeme: ye,
+              base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 2sg}], readings: {marathi-transcription: ālās}}, {surface: तर, lexeme: tar, readings: {marathi-transcription: tar}}, {surface: मी, lexeme: mi,
+          feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: येईन, lexemes: [{lexeme: ye, base: true}, {lexeme: fut}, {lexeme: 1sg}], readings: {marathi-transcription: yeīn}}]
+      reverse: जर तू आलास तर मी येईन.
+  translations:
+    en: If you come, (I will|I'll) come(| too).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf11.11
+  node: mr.cf11.if
+  forms:
+    mr-Deva/standard:
+      text: जर तो इथे असेल तर मी जाईन.
+      tokens: [{surface: जर, lexeme: jar, readings: {marathi-transcription: jar}}, {surface: तो, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: to}}, {surface: इथे,
+          lexeme: ithe, readings: {marathi-transcription: ithe}}, {surface: असेल, lexemes: [{lexeme: as, base: true}, {lexeme: fut}, {lexeme: 3sg}], readings: {marathi-transcription: asel}}, {surface: तर,
+          lexeme: tar, readings: {marathi-transcription: tar}}, {surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: जाईन, lexemes: [{lexeme: ja, base: true},
+            {lexeme: fut}, {lexeme: 1sg}], readings: {marathi-transcription: jāīn}}]
+      reverse: जर तो इथे असेल तर मी जाईन.
+  translations:
+    en: If (he is|he's) here, (I will|I'll) go.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf11.12
+  node: mr.cf11.commands
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: इथे ये.
+      tokens: [{surface: इथे, lexeme: ithe, readings: {marathi-transcription: ithe}}, {surface: ये, lexemes: [{lexeme: ye, base: true}, {lexeme: imp.sg}], readings: {marathi-transcription: ye}}]
+      reverse: इथे ये.
+  translations:
+    en: Come here.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf11.13
+  node: mr.cf11.commands
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: तुम्ही इथे या.
+      tokens: [{surface: तुम्ही, lexeme: tumhi, feats: {Case: Nom}, readings: {marathi-transcription: tumhī}}, {surface: इथे, lexeme: ithe, readings: {marathi-transcription: ithe}}, {surface: या, lexemes: [
+            {lexeme: ye, base: true}, {lexeme: imp.pl}], readings: {marathi-transcription: yā}}]
+      reverse: तुम्ही इथे या.
+  translations:
+    en: (|You )Come here.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf11.14
+  node: mr.cf11.commands
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: जरा थांबा.
+      tokens: [{surface: जरा, lexeme: jara, readings: {marathi-transcription: jarā}}, {surface: थांबा, lexemes: [{lexeme: thamb, base: true}, {lexeme: imp.pl}], readings: {marathi-transcription: thāṁbā}}]
+      reverse: जरा थांबा.
+  translations:
+    en: (Wait a little|Wait a bit|Wait a moment|Just wait).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf11.15
+  node: mr.cf11.commands
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: लगेच ये!
+      tokens: [{surface: लगेच, lexeme: lagec, readings: {marathi-transcription: lagec}}, {surface: ये, lexemes: [{lexeme: ye, base: true}, {lexeme: imp.sg}], readings: {marathi-transcription: ye}}]
+      reverse: लगेच ये!
+  translations:
+    en: Come (at once|right away|immediately)!
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf11.16
+  node: mr.cf11.commands
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: हे पुस्तक वाचा.
+      tokens: [{surface: हे, lexeme: ha, feats: {Case: Nom, Gender: Neut, Number: Sing}, readings: {marathi-transcription: he}}, {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: pustak}}, {surface: वाचा, lexemes: [{lexeme: vac, base: true}, {lexeme: imp.pl}], readings: {marathi-transcription: vācā}}]
+      reverse: हे पुस्तक वाचा.
+  translations:
+    en: Read this book.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}

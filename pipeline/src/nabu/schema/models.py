@@ -3445,6 +3445,12 @@ class ScriptTrack(BaseModel):
             description="The reading scheme the track asks (attic, schluessel): one the orthography's words pin, with a `latin` orthography."
         ),
     ]
+    marks: Annotated[
+        UnicodeSetPattern | None,
+        Field(
+            description="Signs the track reads as marks on a letter beside the profile's `match.marks`, where grading must not take them for marks: an abugida's vowel signs, virama and anusvara (mr: क का कि …, a grapheme whose first form carries one is that sign). A cluster that holds several letters once they are taken away (a conjunct, त्र) is each of them. Read only by the compiler's alphabet track."
+        ),
+    ] = None
 
 
 class Equivalence(BaseModel):

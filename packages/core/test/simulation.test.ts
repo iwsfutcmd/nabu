@@ -70,6 +70,9 @@ describe("planner: 30 simulated days", () => {
     // Persian's closed-first track (ADR 0162): the closed classes first, in units of its own.
     ["fa", undefined, 26, 1.0, "closed-first"],
     ["fa", undefined, 27, 2.0, "closed-first"],
+    // Marathi (ADR 0169): Devanagari, a verb that agrees with who speaks, postpositions on the oblique.
+    ["mr", undefined, 30, 1.0],
+    ["mr", undefined, 31, 2.0],
   ];
   for (const [course, orthography, seed, ability, track] of RUNS) {
     const on = track === undefined ? {} : { track };

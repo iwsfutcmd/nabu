@@ -1002,3 +1002,46 @@ from and no norm. No one who speaks the dialect has read it yet. Check first:
    (courses/bar/audio/index.yaml, `references`).
 8. **Names and places:** Lena, Giulia, Hannes, Luis, Flori, Frau Pichler, Herr Gruber; Bozn, Meran, Brixn, the Ritten,
    Sidtirol. Is Sidtirol how people write it, and Bozn?
+
+## mr (Marathi)
+
+Ten units, A1 to early A2, for adult English speakers, a closed-first track and a Devanagari alphabet track
+([ADR 0169](../docs/adr/0169-marathi.md); the brief is [mr/README.md](mr/README.md)). Every sentence, story and
+scenario is an LLM draft, its endings checked against Deshpande & Salpekar's *Teach Yourself Marathi* (1991); there is
+no Marathi dictionary in the library, so the words, spellings and glosses are Claude's. No one who speaks Marathi has
+read it yet. Check first:
+
+1. **Every token's form.** A generator chose each word's ending from the rules (docs/rules/mr.md): a noun's plural and
+   oblique by its gender and ending, an adjective's agreement, a verb's person and gender. The Data page (debug mode,
+   `#/mr/mr-Deva.standard/data`) lists every token with its lexemes. Look first at the listed past stems (गेलो, आली,
+   केले, प्यायले, खाल्ला, म्हटले, सांगितले, पाहिला, निघालो, मिळाली, लिहिले), the obliques (पावसात, भावाचे,
+   पुण्यात) and the honorific plural of kinship words (बाबांनी, बाबांसाठी; आईने, which keeps its form).
+2. **The past with -ने** (unit 8, cv07): the verb agrees with its object (मी आंबा खाल्ला, मी पोळी खाल्ली), and with
+   no object, or a whole clause, in the neuter (तिथे काय केले?); मी and आम्ही take no -ने. Check every agreement,
+   and that सीमाने कपडे विकत घेतले, राहुलने मला सांगितले read naturally.
+3. **Spelling** (the Maharashtra government's rules, 1962 and 2009): the anusvara for a nasal before a consonant
+   (मंदिर, आंबा), long ī and ū where they are written long (मुलगी, पाणी, तू), the words of English with ऑ (ऑफिसमध्ये,
+   कॉफी). A spelling people no longer use is a learner marked wrong.
+4. **The persons spread** (ADR 0075): a man speaking 34 sentences, a woman 35; तू to a man 14, to a woman 12, to one
+   person of either 52; तुम्ही to several 57, to one person politely 4. An untagged sentence accepts every
+   form: check that its English really cannot tell.
+5. **Accept sets.** The subject pronoun may be dropped where the verb names it; a time word may come before or after
+   the subject; आम्ही or आपण for "we". Marathi's order is freer than the sets allow: a natural order missing is a
+   learner marked wrong.
+6. **हवा, पाहिजे, नको; भूक लागली; आवडतो** (unit 3): the agreement of हवा with what is wanted (चहा हवा, पाणी हवे,
+   पोळी हवी), पाहिजे and नको unchanging, आवडणे agreeing with what is liked (मला आंबा आवडतो). Check each.
+7. **The transcription** (ruby, scheme `marathi-transcription`): written as the word is said, a schwa the word does not
+   say left out (mulgā, karto, uṭhte). Each word's schwa is the lexicon's form: check them, and ADR 0169's question 2
+   (as said, letter by letter, or a popular romanization).
+8. **The sound statement** (profiles/mr-Deva.standard.yaml): `correspondences: []`, so श for ष, ि for ी, ु for ू are
+   wrong letters, not the right sound with the wrong letter (ADR 0169, question 1). The verb's person endings are
+   contrast sets: a slip from बोलतो to बोलते is another word.
+9. **The alphabet track** (units/abc.yaml): the order of the letters (the commonest first, not the varnamala's), the
+   Latin names (क ka, the sign ा on क: का kā), the words chosen to show each letter. ऐ, औ and the sign ौ are taught
+   with no word: the course writes none that carries them.
+10. **Facts in sentences:** Ganpati at home with modaks (unit 10), Pune and Mumbai (units 4, 7, 8), prices at the
+    market (unit 6: a mango for twenty rupees).
+11. **Left out** for a later pass (ADR 0169, question 3): -ला on a person who is the object (मी राहुलला पाहिले), the
+    compound tenses but the present progressive (करत होतो, केले आहे), the habitual past, -आवे (should), the passive,
+    causatives, relative clauses (जो … तो), the honorific plural beyond kinship words.
+12. **No audio.** No voice reads the course; there are no listening cards (ADR 0169, question 4).

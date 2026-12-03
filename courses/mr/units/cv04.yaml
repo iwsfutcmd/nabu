@@ -1,0 +1,667 @@
+# Closed-first track, vocabulary unit (mr; docs/rules/mr-closed.md), the main track's u05 lessons:
+# the day's routine, languages, work, what one is doing now; its story is the main track's (u05).
+# Written by the course's generator (reference library: nabu/notes/mr/generator, cvspecs.py, from the main
+# track's specs); drafted by an LLM, every sentence REVIEW.
+id: cv04
+title:
+  en: Every day
+cefr: A1
+phase: vocabulary
+nodes:
+- id: mr.cv04.morning
+  kind: lesson
+  introduces:
+  - lexeme:sakali
+  - lexeme:uth
+  - lexeme:lavkar
+- id: mr.cv04.night
+  kind: lesson
+  introduces:
+  - lexeme:ratri
+  - lexeme:jev
+  - lexeme:jhop
+  - lexeme:dupari
+  - lexeme:sandhyakali
+- id: mr.cv04.read-write
+  kind: lesson
+  introduces:
+  - lexeme:patra
+  - lexeme:lih
+- id: mr.cv04.languages
+  kind: lesson
+  introduces:
+  - lexeme:marathi
+  - lexeme:ingraji
+  - lexeme:bhasha
+  - lexeme:shik
+- id: mr.cv04.work
+  kind: lesson
+  introduces:
+  - lexeme:ophis
+  - lexeme:kam
+- id: mr.cv04.now
+  kind: lesson
+  introduces: []
+- {id: mr.cv04.story, kind: story}
+sentences:
+- id: s.cv04.1
+  node: mr.cv04.morning
+  tags:
+  - {persons: {speaker: f}}
+  forms:
+    mr-Deva/standard:
+      text: मी सकाळी उठते.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: सकाळी, lexeme: sakali, readings: {marathi-transcription: sakāḷī}}, {surface: उठते, lexemes: [
+            {lexeme: uth, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: uṭhte}}]
+      reverse: |-
+        मी सकाळी उठते.
+        सकाळी मी उठते.
+  translations:
+    en: I (get up|wake up) in the morning.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv04.2
+  node: mr.cv04.morning
+  tags:
+  - {persons: {speaker: f}}
+  forms:
+    mr-Deva/standard:
+      text: मी रोज लवकर उठते.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: रोज, lexeme: roj, readings: {marathi-transcription: roj}}, {surface: लवकर, lexeme: lavkar,
+          readings: {marathi-transcription: lavkar}}, {surface: उठते, lexemes: [{lexeme: uth, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: uṭhte}}]
+      reverse: |-
+        मी रोज लवकर उठते.
+        रोज मी लवकर उठते.
+  translations:
+    en: I (get up|wake up) early every day.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv04.3
+  node: mr.cv04.morning
+  forms:
+    mr-Deva/standard:
+      text: तो सकाळी चहा पितो.
+      tokens: [{surface: तो, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: to}}, {surface: सकाळी, lexeme: sakali, readings: {marathi-transcription: sakāḷī}},
+        {surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}}, {surface: पितो, lexemes: [{lexeme: pi, base: true}, {lexeme: prs}, {lexeme: m},
+            {lexeme: 3sg}], readings: {marathi-transcription: pito}}]
+      reverse: |-
+        तो सकाळी चहा पितो.
+        सकाळी तो चहा पितो.
+  translations:
+    en: He drinks tea in the morning.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv04.4
+  node: mr.cv04.morning
+  tags:
+  - {persons: {addressee: m, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तू कधी उठतोस?
+      tokens: [{surface: तू, lexeme: tu, feats: {Case: Nom}, readings: {marathi-transcription: tū}}, {surface: कधी, lexeme: kadhi, readings: {marathi-transcription: kadhī}}, {surface: उठतोस, lexemes: [
+            {lexeme: uth, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 2sg}], readings: {marathi-transcription: uṭhtos}}]
+      reverse: |-
+        तू कधी उठतोस?
+        कधी उठतोस?
+  translations:
+    en: When do you (get up|wake up)?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv04.5
+  node: mr.cv04.morning
+  forms:
+    mr-Deva/standard:
+      text: त्या सकाळी शाळेत जातात.
+      tokens: [{surface: त्या, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Plur}, readings: {marathi-transcription: tyā}}, {surface: सकाळी, lexeme: sakali, readings: {marathi-transcription: sakāḷī}},
+        {surface: शाळेत, lexemes: [{lexeme: shala, surface: शाळे, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: śāḷet}}, {surface: जातात, lexemes: [{lexeme: ja,
+              base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: jātāt}}]
+      reverse: |-
+        त्या सकाळी शाळेत जातात.
+        सकाळी त्या शाळेत जातात.
+        ते सकाळी शाळेत जातात.
+        ती सकाळी शाळेत जातात.
+  translations:
+    en: They go to school in the morning.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv04.6
+  node: mr.cv04.morning
+  forms:
+    mr-Deva/standard:
+      text: आम्ही सकाळी दूध पितो.
+      tokens: [{surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: सकाळी, lexeme: sakali, readings: {marathi-transcription: sakāḷī}}, {surface: दूध, lexemes: [
+            {lexeme: dudh, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: dūdh}}, {surface: पितो, lexemes: [{lexeme: pi, base: true}, {lexeme: prs}, {lexeme: 1pl}], readings: {marathi-transcription: pito}}]
+      reverse: |-
+        आम्ही सकाळी दूध पितो.
+        आपण सकाळी दूध पितो.
+        सकाळी आम्ही दूध पितो.
+  translations:
+    en: We drink milk in the morning.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv04.7
+  node: mr.cv04.night
+  forms:
+    mr-Deva/standard:
+      text: आम्ही रात्री जेवतो.
+      tokens: [{surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: रात्री, lexeme: ratri, readings: {marathi-transcription: rātrī}}, {surface: जेवतो, lexemes: [
+            {lexeme: jev, base: true}, {lexeme: prs}, {lexeme: 1pl}], readings: {marathi-transcription: jevto}}]
+      reverse: |-
+        आम्ही रात्री जेवतो.
+        आपण रात्री जेवतो.
+        रात्री आम्ही जेवतो.
+  translations:
+    en: We (eat dinner|have dinner|eat|have a meal) (at night|in the evening).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv04.8
+  node: mr.cv04.night
+  forms:
+    mr-Deva/standard:
+      text: ती रात्री लवकर झोपते.
+      tokens: [{surface: ती, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}}, {surface: रात्री, lexeme: ratri, readings: {marathi-transcription: rātrī}},
+        {surface: लवकर, lexeme: lavkar, readings: {marathi-transcription: lavkar}}, {surface: झोपते, lexemes: [{lexeme: jhop, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: jhopte}}]
+      reverse: |-
+        ती रात्री लवकर झोपते.
+        रात्री ती लवकर झोपते.
+  translations:
+    en: She (goes to bed|sleeps|goes to sleep) early [at night].
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv04.9
+  node: mr.cv04.night
+  tags:
+  - {persons: {speaker: m}}
+  forms:
+    mr-Deva/standard:
+      text: मी दुपारी घरी जेवतो.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: दुपारी, lexeme: dupari, readings: {marathi-transcription: dupārī}}, {surface: घरी, lexeme: ghari,
+          readings: {marathi-transcription: gharī}}, {surface: जेवतो, lexemes: [{lexeme: jev, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 1sg}], readings: {marathi-transcription: jevto}}]
+      reverse: |-
+        मी दुपारी घरी जेवतो.
+        दुपारी मी घरी जेवतो.
+  translations:
+    en: I (eat lunch|have lunch|eat) at home in the afternoon.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv04.10
+  node: mr.cv04.night
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: तुम्ही कधी झोपता?
+      tokens: [{surface: तुम्ही, lexeme: tumhi, feats: {Case: Nom}, readings: {marathi-transcription: tumhī}}, {surface: कधी, lexeme: kadhi, readings: {marathi-transcription: kadhī}}, {surface: झोपता, lexemes: [
+            {lexeme: jhop, base: true}, {lexeme: prs}, {lexeme: 2pl}], readings: {marathi-transcription: jhoptā}}]
+      reverse: |-
+        तुम्ही कधी झोपता?
+        कधी झोपता?
+  translations:
+    en: When do you (|all )(go to bed|sleep|go to sleep)?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv04.11
+  node: mr.cv04.night
+  forms:
+    mr-Deva/standard:
+      text: मुले रात्री झोपतात.
+      tokens: [{surface: मुले, lexemes: [{lexeme: mul, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: mule}}, {surface: रात्री, lexeme: ratri, readings: {marathi-transcription: rātrī}},
+        {surface: झोपतात, lexemes: [{lexeme: jhop, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: jhoptāt}}]
+      reverse: |-
+        मुले रात्री झोपतात.
+        रात्री मुले झोपतात.
+  translations:
+    en: The (children|kids) sleep at night.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv04.12
+  node: mr.cv04.night
+  forms:
+    mr-Deva/standard:
+      text: तो संध्याकाळी घरी येतो.
+      tokens: [{surface: तो, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: to}}, {surface: संध्याकाळी, lexeme: sandhyakali, readings: {marathi-transcription: saṁdhyākāḷī}},
+        {surface: घरी, lexeme: ghari, readings: {marathi-transcription: gharī}}, {surface: येतो, lexemes: [{lexeme: ye, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: yeto}}]
+      reverse: |-
+        तो संध्याकाळी घरी येतो.
+        संध्याकाळी तो घरी येतो.
+  translations:
+    en: He comes home in the evening.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv04.13
+  node: mr.cv04.read-write
+  tags:
+  - {persons: {speaker: f}}
+  forms:
+    mr-Deva/standard:
+      text: मी पुस्तक वाचते.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}},
+        {surface: वाचते, lexemes: [{lexeme: vac, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: vācte}}]
+      reverse: मी पुस्तक वाचते.
+  translations:
+    en: I read (a book|books).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv04.14
+  node: mr.cv04.read-write
+  forms:
+    mr-Deva/standard:
+      text: तो पत्र लिहितो.
+      tokens: [{surface: तो, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: to}}, {surface: पत्र, lexemes: [{lexeme: patra, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: patra}}, {surface: लिहितो, lexemes: [{lexeme: lih, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: lihito}}]
+      reverse: तो पत्र लिहितो.
+  translations:
+    en: He writes (a letter|letters).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv04.15
+  node: mr.cv04.read-write
+  forms:
+    mr-Deva/standard:
+      text: ती रोज पुस्तक वाचते.
+      tokens: [{surface: ती, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}}, {surface: रोज, lexeme: roj, readings: {marathi-transcription: roj}}, {surface: पुस्तक,
+          lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: वाचते, lexemes: [{lexeme: vac, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}],
+          readings: {marathi-transcription: vācte}}]
+      reverse: |-
+        ती रोज पुस्तक वाचते.
+        रोज ती पुस्तक वाचते.
+  translations:
+    en: She reads (a book|books) every day.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv04.16
+  node: mr.cv04.read-write
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: तुम्ही काय वाचता?
+      tokens: [{surface: तुम्ही, lexeme: tumhi, feats: {Case: Nom}, readings: {marathi-transcription: tumhī}}, {surface: काय, lexeme: kay, feats: {Case: Nom}, readings: {marathi-transcription: kāy}}, {
+          surface: वाचता, lexemes: [{lexeme: vac, base: true}, {lexeme: prs}, {lexeme: 2pl}], readings: {marathi-transcription: vāctā}}]
+      reverse: |-
+        तुम्ही काय वाचता?
+        काय वाचता?
+  translations:
+    en: What do you (|all )read?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv04.17
+  node: mr.cv04.read-write
+  tags:
+  - {persons: {speaker: m}}
+  forms:
+    mr-Deva/standard:
+      text: मी रात्री पुस्तक वाचतो.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: रात्री, lexeme: ratri, readings: {marathi-transcription: rātrī}}, {surface: पुस्तक, lexemes: [
+            {lexeme: pustak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: वाचतो, lexemes: [{lexeme: vac, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 1sg}],
+          readings: {marathi-transcription: vācto}}]
+      reverse: |-
+        मी रात्री पुस्तक वाचतो.
+        रात्री मी पुस्तक वाचतो.
+  translations:
+    en: I read (a book|books) at night.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv04.18
+  node: mr.cv04.read-write
+  forms:
+    mr-Deva/standard:
+      text: आम्ही शाळेत लिहितो.
+      tokens: [{surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: शाळेत, lexemes: [{lexeme: shala, surface: शाळे, base: true}, {lexeme: obl.sg}, {lexeme: ta,
+              surface: त}], readings: {marathi-transcription: śāḷet}}, {surface: लिहितो, lexemes: [{lexeme: lih, base: true}, {lexeme: prs}, {lexeme: 1pl}], readings: {marathi-transcription: lihito}}]
+      reverse: |-
+        आम्ही शाळेत लिहितो.
+        आपण शाळेत लिहितो.
+  translations:
+    en: We write at school.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv04.19
+  node: mr.cv04.languages
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: तुम्ही मराठी बोलता का?
+      tokens: [{surface: तुम्ही, lexeme: tumhi, feats: {Case: Nom}, readings: {marathi-transcription: tumhī}}, {surface: मराठी, lexemes: [{lexeme: marathi, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: marāṭhī}},
+        {surface: बोलता, lexemes: [{lexeme: bol, base: true}, {lexeme: prs}, {lexeme: 2pl}], readings: {marathi-transcription: boltā}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: |-
+        तुम्ही मराठी बोलता का?
+        मराठी बोलता का?
+  translations:
+    en: Do you (|all )speak Marathi?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv04.20
+  node: mr.cv04.languages
+  tags:
+  - {persons: {speaker: f}}
+  forms:
+    mr-Deva/standard:
+      text: मी थोडे मराठी बोलते.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: थोडे, lexemes: [{lexeme: thoda, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: thoḍe}},
+        {surface: मराठी, lexemes: [{lexeme: marathi, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: marāṭhī}}, {surface: बोलते, lexemes: [{lexeme: bol, base: true}, {lexeme: prs}, {lexeme: f},
+            {lexeme: 1sg}], readings: {marathi-transcription: bolte}}]
+      reverse: मी थोडे मराठी बोलते.
+  translations:
+    en: I speak a little Marathi.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv04.21
+  node: mr.cv04.languages
+  forms:
+    mr-Deva/standard:
+      text: मला इंग्रजी येते.
+      tokens: [{surface: मला, lexemes: [{lexeme: mi, surface: म, base: true, feats: {Case: Obl}}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: इंग्रजी, lexemes: [{lexeme: ingraji,
+              base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: iṁgrajī}}, {surface: येते, lexemes: [{lexeme: ye, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: yete}}]
+      reverse: मला इंग्रजी येते.
+  translations:
+    en: I (know|speak|can speak) English.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv04.22
+  node: mr.cv04.languages
+  forms:
+    mr-Deva/standard:
+      text: त्याला मराठी येत नाही.
+      tokens: [{surface: त्याला, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Case: Obl, Gender: Masc, Number: Sing}}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tyālā}},
+        {surface: मराठी, lexemes: [{lexeme: marathi, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: marāṭhī}}, {surface: येत, lexemes: [{lexeme: ye, base: true}, {lexeme: ipfv}], readings: {
+            marathi-transcription: yet}}, {surface: नाही, lexemes: [{lexeme: nahi, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: nāhī}}]
+      reverse: त्याला मराठी येत नाही.
+  translations:
+    en: (He doesn't|He does not) (know|speak) Marathi.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv04.23
+  node: mr.cv04.languages
+  forms:
+    mr-Deva/standard:
+      text: मराठी माझी भाषा आहे.
+      tokens: [{surface: मराठी, lexemes: [{lexeme: marathi, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: marāṭhī}}, {surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f},
+            {lexeme: dir.sg}], readings: {marathi-transcription: mājhī}}, {surface: भाषा, lexemes: [{lexeme: bhasha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bhāṣā}}, {surface: आहे,
+          lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: मराठी माझी भाषा आहे.
+  translations:
+    en: Marathi is my language.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv04.24
+  node: mr.cv04.languages
+  forms:
+    mr-Deva/standard:
+      text: ती इंग्रजी बोलते.
+      tokens: [{surface: ती, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}}, {surface: इंग्रजी, lexemes: [{lexeme: ingraji, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: iṁgrajī}}, {surface: बोलते, lexemes: [{lexeme: bol, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: bolte}}]
+      reverse: ती इंग्रजी बोलते.
+  translations:
+    en: She speaks English.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv04.25
+  node: mr.cv04.languages
+  forms:
+    mr-Deva/standard:
+      text: आम्ही मराठी शिकतो.
+      tokens: [{surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: मराठी, lexemes: [{lexeme: marathi, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: marāṭhī}},
+        {surface: शिकतो, lexemes: [{lexeme: shik, base: true}, {lexeme: prs}, {lexeme: 1pl}], readings: {marathi-transcription: śikto}}]
+      reverse: |-
+        आम्ही मराठी शिकतो.
+        आपण मराठी शिकतो.
+  translations:
+    en: We (learn|are learning|study) Marathi.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv04.26
+  node: mr.cv04.work
+  forms:
+    mr-Deva/standard:
+      text: माझे बाबा ऑफिसला जातात.
+      tokens: [{surface: माझे, lexemes: [{lexeme: maza, base: true}, {lexeme: m}, {lexeme: dir.pl}], readings: {marathi-transcription: mājhe}}, {surface: बाबा, lexemes: [{lexeme: baba, base: true}, {lexeme: dir.pl}],
+          readings: {marathi-transcription: bābā}}, {surface: ऑफिसला, lexemes: [{lexeme: ophis, surface: ऑफिस, base: true}, {lexeme: obl.sg}, {lexeme: la, surface: ला}], readings: {marathi-transcription: ôphislā}},
+        {surface: जातात, lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: jātāt}}]
+      reverse: माझे बाबा ऑफिसला जातात.
+  translations:
+    en: My (father|dad) goes to (the office|work).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv04.27
+  node: mr.cv04.work
+  forms:
+    mr-Deva/standard:
+      text: माझी आई घरी काम करते.
+      tokens: [{surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: mājhī}}, {surface: आई, lexemes: [{lexeme: ai, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: āī}}, {surface: घरी, lexeme: ghari, readings: {marathi-transcription: gharī}}, {surface: काम, lexemes: [{lexeme: kam, base: true}, {lexeme: dir.sg}], readings: {
+            marathi-transcription: kām}}, {surface: करते, lexemes: [{lexeme: kar, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: karte}}]
+      reverse: माझी आई घरी काम करते.
+  translations:
+    en: My (mother|mom|mum) works (at home|from home).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv04.28
+  node: mr.cv04.work
+  tags:
+  - {persons: {addressee: f, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तू काय काम करतेस?
+      tokens: [{surface: तू, lexeme: tu, feats: {Case: Nom}, readings: {marathi-transcription: tū}}, {surface: काय, lexeme: kay, feats: {Case: Nom}, readings: {marathi-transcription: kāy}}, {surface: काम,
+          lexemes: [{lexeme: kam, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: kām}}, {surface: करतेस, lexemes: [{lexeme: kar, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 2sg}],
+          readings: {marathi-transcription: kartes}}]
+      reverse: |-
+        तू काय काम करतेस?
+        काय काम करतेस?
+  translations:
+    en: What (work|job) do you do?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv04.29
+  node: mr.cv04.work
+  forms:
+    mr-Deva/standard:
+      text: आम्ही सकाळी काम करतो.
+      tokens: [{surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: सकाळी, lexeme: sakali, readings: {marathi-transcription: sakāḷī}}, {surface: काम, lexemes: [
+            {lexeme: kam, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: kām}}, {surface: करतो, lexemes: [{lexeme: kar, base: true}, {lexeme: prs}, {lexeme: 1pl}], readings: {marathi-transcription: karto}}]
+      reverse: |-
+        आम्ही सकाळी काम करतो.
+        आपण सकाळी काम करतो.
+        सकाळी आम्ही काम करतो.
+  translations:
+    en: We work in the morning.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv04.30
+  node: mr.cv04.work
+  forms:
+    mr-Deva/standard:
+      text: ते ऑफिसमध्ये काम करतात.
+      tokens: [{surface: ते, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Plur}, readings: {marathi-transcription: te}}, {surface: ऑफिसमध्ये, lexemes: [{lexeme: ophis, surface: ऑफिस, base: true},
+            {lexeme: obl.sg}, {lexeme: madhye, surface: मध्ये}], readings: {marathi-transcription: ôphismadhye}}, {surface: काम, lexemes: [{lexeme: kam, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: kām}},
+        {surface: करतात, lexemes: [{lexeme: kar, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: kartāt}}]
+      reverse: |-
+        ते ऑफिसमध्ये काम करतात.
+        त्या ऑफिसमध्ये काम करतात.
+        ती ऑफिसमध्ये काम करतात.
+  translations:
+    en: They work in (an|the) office.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv04.31
+  node: mr.cv04.work
+  tags:
+  - {persons: {speaker: m}}
+  forms:
+    mr-Deva/standard:
+      text: मी रोज खूप काम करतो.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: रोज, lexeme: roj, readings: {marathi-transcription: roj}}, {surface: खूप, lexeme: khup, readings: {
+            marathi-transcription: khūp}}, {surface: काम, lexemes: [{lexeme: kam, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: kām}}, {surface: करतो, lexemes: [{lexeme: kar, base: true},
+            {lexeme: prs}, {lexeme: m}, {lexeme: 1sg}], readings: {marathi-transcription: karto}}]
+      reverse: |-
+        मी रोज खूप काम करतो.
+        रोज मी खूप काम करतो.
+  translations:
+    en: I work (a lot|hard) every day.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv04.32
+  node: mr.cv04.now
+  forms:
+    mr-Deva/standard:
+      text: मी आता पुस्तक वाचत आहे.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: आता, lexeme: ata, readings: {marathi-transcription: ātā}}, {surface: पुस्तक, lexemes: [{lexeme: pustak,
+              base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: वाचत, lexemes: [{lexeme: vac, base: true}, {lexeme: ipfv}], readings: {marathi-transcription: vācat}},
+        {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 1sg}], readings: {marathi-transcription: āhe}}]
+      reverse: |-
+        मी आता पुस्तक वाचत आहे.
+        आता मी पुस्तक वाचत आहे.
+  translations:
+    en: (I am|I'm) reading a book (|right )now.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv04.33
+  node: mr.cv04.now
+  forms:
+    mr-Deva/standard:
+      text: राहुल काय करत आहे?
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: काय, lexeme: kay, feats: {Case: Nom}, readings: {marathi-transcription: kāy}},
+        {surface: करत, lexemes: [{lexeme: kar, base: true}, {lexeme: ipfv}], readings: {marathi-transcription: karat}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}],
+          readings: {marathi-transcription: āhe}}]
+      reverse: राहुल काय करत आहे?
+  translations:
+    en: What is Rahul doing?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv04.34
+  node: mr.cv04.now
+  forms:
+    mr-Deva/standard:
+      text: तो आता जेवत आहे.
+      tokens: [{surface: तो, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: to}}, {surface: आता, lexeme: ata, readings: {marathi-transcription: ātā}}, {surface: जेवत,
+          lexemes: [{lexeme: jev, base: true}, {lexeme: ipfv}], readings: {marathi-transcription: jevat}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: |-
+        तो आता जेवत आहे.
+        आता तो जेवत आहे.
+  translations:
+    en: (He is|He's) (eating|having a meal) (|right )now.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv04.35
+  node: mr.cv04.now
+  forms:
+    mr-Deva/standard:
+      text: आम्ही घरी जात आहोत.
+      tokens: [{surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: घरी, lexeme: ghari, readings: {marathi-transcription: gharī}}, {surface: जात, lexemes: [
+            {lexeme: ja, base: true}, {lexeme: ipfv}], readings: {marathi-transcription: jāt}}, {surface: आहोत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 1pl}], readings: {marathi-transcription: āhot}}]
+      reverse: |-
+        आम्ही घरी जात आहोत.
+        आपण घरी जात आहोत.
+        घरी जात आहोत.
+  translations:
+    en: (We are|We're) going home.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv04.36
+  node: mr.cv04.now
+  forms:
+    mr-Deva/standard:
+      text: ती पत्र लिहीत आहे.
+      tokens: [{surface: ती, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}}, {surface: पत्र, lexemes: [{lexeme: patra, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: patra}}, {surface: लिहीत, lexemes: [{lexeme: lih, base: true}, {lexeme: ipfv}], readings: {marathi-transcription: lihīt}}, {surface: आहे, lexemes: [{lexeme: as,
+              base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: ती पत्र लिहीत आहे.
+  translations:
+    en: (She is|She's) writing a letter.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv04.37
+  node: mr.cv04.now
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तू कुठे जात आहेस?
+      tokens: [{surface: तू, lexeme: tu, feats: {Case: Nom}, readings: {marathi-transcription: tū}}, {surface: कुठे, lexeme: kuthe, readings: {marathi-transcription: kuṭhe}}, {surface: जात, lexemes: [{
+              lexeme: ja, base: true}, {lexeme: ipfv}], readings: {marathi-transcription: jāt}}, {surface: आहेस, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 2sg}], readings: {marathi-transcription: āhes}}]
+      reverse: |-
+        तू कुठे जात आहेस?
+        कुठे जात आहेस?
+  translations:
+    en: Where are you going?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+stories:
+- id: mr.story.cv04
+  node: mr.cv04.story
+  title:
+    en: Priya's day
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+  characters:
+  - id: priya
+    name:
+      mr-Deva/standard: प्रिया
+  - id: rahul
+    name:
+      mr-Deva/standard: राहुल
+  steps:
+  - line:
+      speaker: rahul
+      forms:
+        mr-Deva/standard:
+          text: प्रिया, तू सकाळी कधी उठतेस?
+          tokens: [{surface: प्रिया, lexemes: [{lexeme: priya, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: priyā}}, {surface: तू, lexeme: tu, feats: {Case: Nom}, readings: {marathi-transcription: tū}},
+            {surface: सकाळी, lexeme: sakali, readings: {marathi-transcription: sakāḷī}}, {surface: कधी, lexeme: kadhi, readings: {marathi-transcription: kadhī}}, {surface: उठतेस, lexemes: [{lexeme: uth,
+                  base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 2sg}], readings: {marathi-transcription: uṭhtes}}]
+      translations:
+        en: Priya, when do you get up in the morning?
+  - line:
+      speaker: priya
+      forms:
+        mr-Deva/standard:
+          text: मी रोज लवकर उठते. मी चहा पिते आणि शाळेत जाते.
+          tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: रोज, lexeme: roj, readings: {marathi-transcription: roj}}, {surface: लवकर, lexeme: lavkar,
+              readings: {marathi-transcription: lavkar}}, {surface: उठते, lexemes: [{lexeme: uth, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: uṭhte}}, {surface: मी,
+              lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}}, {
+              surface: पिते, lexemes: [{lexeme: pi, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: pite}}, {surface: आणि, lexeme: ani, readings: {marathi-transcription: āṇi}},
+            {surface: शाळेत, lexemes: [{lexeme: shala, surface: शाळे, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: śāḷet}}, {surface: जाते, lexemes: [{lexeme: ja,
+                  base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: jāte}}]
+      translations:
+        en: I get up early every day. I drink tea and go to school.
+  - line:
+      speaker: rahul
+      forms:
+        mr-Deva/standard:
+          text: तू दुपारी काय करतेस?
+          tokens: [{surface: तू, lexeme: tu, feats: {Case: Nom}, readings: {marathi-transcription: tū}}, {surface: दुपारी, lexeme: dupari, readings: {marathi-transcription: dupārī}}, {surface: काय, lexeme: kay,
+              feats: {Case: Nom}, readings: {marathi-transcription: kāy}}, {surface: करतेस, lexemes: [{lexeme: kar, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 2sg}], readings: {marathi-transcription: kartes}}]
+      translations:
+        en: What do you do in the afternoon?
+  - line:
+      speaker: priya
+      forms:
+        mr-Deva/standard:
+          text: मी दुपारी घरी जेवते आणि पुस्तक वाचते.
+          tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: दुपारी, lexeme: dupari, readings: {marathi-transcription: dupārī}}, {surface: घरी, lexeme: ghari,
+              readings: {marathi-transcription: gharī}}, {surface: जेवते, lexemes: [{lexeme: jev, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: jevte}}, {surface: आणि,
+              lexeme: ani, readings: {marathi-transcription: āṇi}}, {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: वाचते,
+              lexemes: [{lexeme: vac, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: vācte}}]
+      translations:
+        en: I eat at home in the afternoon and read a book.
+  - line:
+      speaker: rahul
+      forms:
+        mr-Deva/standard:
+          text: आणि संध्याकाळी?
+          tokens: [{surface: आणि, lexeme: ani, readings: {marathi-transcription: āṇi}}, {surface: संध्याकाळी, lexeme: sandhyakali, readings: {marathi-transcription: saṁdhyākāḷī}}]
+      translations:
+        en: And in the evening?
+  - line:
+      speaker: priya
+      forms:
+        mr-Deva/standard:
+          text: संध्याकाळी मी इंग्रजी शिकते.
+          tokens: [{surface: संध्याकाळी, lexeme: sandhyakali, readings: {marathi-transcription: saṁdhyākāḷī}}, {surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: इंग्रजी,
+              lexemes: [{lexeme: ingraji, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: iṁgrajī}}, {surface: शिकते, lexemes: [{lexeme: shik, base: true}, {lexeme: prs}, {lexeme: f},
+                {lexeme: 1sg}], readings: {marathi-transcription: śikte}}]
+      translations:
+        en: In the evening I learn English.
+  - line:
+      speaker: rahul
+      forms:
+        mr-Deva/standard:
+          text: तू आता काय करत आहेस?
+          tokens: [{surface: तू, lexeme: tu, feats: {Case: Nom}, readings: {marathi-transcription: tū}}, {surface: आता, lexeme: ata, readings: {marathi-transcription: ātā}}, {surface: काय, lexeme: kay,
+              feats: {Case: Nom}, readings: {marathi-transcription: kāy}}, {surface: करत, lexemes: [{lexeme: kar, base: true}, {lexeme: ipfv}], readings: {marathi-transcription: karat}}, {surface: आहेस,
+              lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 2sg}], readings: {marathi-transcription: āhes}}]
+      translations:
+        en: What are you doing now?
+  - line:
+      speaker: priya
+      forms:
+        mr-Deva/standard:
+          text: मी आता घरी जात आहे. मला भूक लागली आहे!
+          tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: आता, lexeme: ata, readings: {marathi-transcription: ātā}}, {surface: घरी, lexeme: ghari,
+              readings: {marathi-transcription: gharī}}, {surface: जात, lexemes: [{lexeme: ja, base: true}, {lexeme: ipfv}], readings: {marathi-transcription: jāt}}, {surface: आहे, lexemes: [{lexeme: as,
+                  base: true}, {lexeme: prs}, {lexeme: 1sg}], readings: {marathi-transcription: āhe}}, {surface: मला, lexemes: [{lexeme: mi, surface: म, base: true, feats: {Case: Obl}}, {lexeme: la, surface: ला}],
+              readings: {marathi-transcription: malā}}, {surface: भूक, lexemes: [{lexeme: bhuk, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bhūk}}, {surface: लागली, lexemes: [{lexeme: lag,
+                  base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: lāglī}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {
+                marathi-transcription: āhe}}]
+      translations:
+        en: I am going home now. I am hungry!
+  - choose:
+      prompt:
+        en: What does Priya do in the evening?
+      options:
+      - en: She learns English
+      - en: She goes to the market
+      - en: She sleeps
+      answer: 0
+  - choose:
+      prompt:
+        en: Where is Priya going now?
+      options:
+      - en: Home
+      - en: To school
+      - en: To the temple
+      answer: 0

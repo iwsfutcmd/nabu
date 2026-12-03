@@ -1,0 +1,243 @@
+# Closed-first track, unit 10 (mr; docs/rules/mr-closed.md): हवा, wanted, which agrees with what is wanted, पाहिजे and
+# नको (मला पाणी हवे आहे, पाहिजे, नको); -आयला, to (जायला पाहिजे: must go), -णे, the infinitive (वाचणे), -त, going on (वाचत
+# आहे: Deshpande & Salpekar p. 37), -ऊन, having (खाऊन), and होणे, to become.
+# Written by the course's generator (reference library: nabu/notes/mr/generator); drafted by an LLM, every sentence REVIEW.
+id: cf10
+title:
+  en: I want, I must
+cefr: A1
+nodes:
+- id: mr.cf10.want
+  kind: lesson
+  introduces:
+  - lexeme:hava
+  - lexeme:pahije
+  - lexeme:nako
+- id: mr.cf10.must
+  kind: lesson
+  introduces:
+  - lexeme:sup
+- id: mr.cf10.doing
+  kind: lesson
+  introduces:
+  - lexeme:ipfv
+- id: mr.cf10.having-done
+  kind: lesson
+  introduces:
+  - lexeme:cvb
+- id: mr.cf10.become
+  kind: lesson
+  introduces:
+  - lexeme:ho
+  - lexeme:avad
+  - lexeme:inf
+sentences:
+- id: s.cf10.1
+  node: mr.cf10.want
+  forms:
+    mr-Deva/standard:
+      text: मला पाणी हवे आहे.
+      tokens: [{surface: मला, lexemes: [{lexeme: mi, surface: म, base: true, feats: {Case: Obl}}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: पाणी, lexemes: [{lexeme: pani,
+              base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pāṇī}}, {surface: हवे, lexemes: [{lexeme: hava, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: have}},
+        {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: मला पाणी हवे आहे.
+  translations:
+    en: I (want|would like) (|some )water.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf10.2
+  node: mr.cf10.want
+  forms:
+    mr-Deva/standard:
+      text: मला चहा पाहिजे.
+      tokens: [{surface: मला, lexemes: [{lexeme: mi, surface: म, base: true, feats: {Case: Obl}}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: चहा, lexemes: [{lexeme: caha,
+              base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}}, {surface: पाहिजे, lexeme: pahije, readings: {marathi-transcription: pāhije}}]
+      reverse: मला चहा पाहिजे.
+  translations:
+    en: I (want|need|would like) (|some )tea.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf10.3
+  node: mr.cf10.want
+  forms:
+    mr-Deva/standard:
+      text: मला चहा नको.
+      tokens: [{surface: मला, lexemes: [{lexeme: mi, surface: म, base: true, feats: {Case: Obl}}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: चहा, lexemes: [{lexeme: caha,
+              base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}}, {surface: नको, lexeme: nako, readings: {marathi-transcription: nako}}]
+      reverse: मला चहा नको.
+  translations:
+    en: (I don't want|I do not want) (|any )tea.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf10.4
+  node: mr.cf10.want
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: तुम्हाला काय हवे आहे?
+      tokens: [{surface: तुम्हाला, lexemes: [{lexeme: tumhi, surface: तुम्हा, base: true, feats: {Case: Obl}}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tumhālā}}, {surface: काय, lexeme: kay,
+          feats: {Case: Nom}, readings: {marathi-transcription: kāy}}, {surface: हवे, lexemes: [{lexeme: hava, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: have}}, {surface: आहे,
+          lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: तुम्हाला काय हवे आहे?
+  translations:
+    en: What (do you want|would you like)?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf10.5
+  node: mr.cf10.want
+  forms:
+    mr-Deva/standard:
+      text: तिला एक पुस्तक हवे आहे.
+      tokens: [{surface: तिला, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Case: Obl, Gender: Fem, Number: Sing}}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tilā}}, {surface: एक,
+          lexeme: ek, readings: {marathi-transcription: ek}}, {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: हवे, lexemes: [
+            {lexeme: hava, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: have}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {
+            marathi-transcription: āhe}}]
+      reverse: तिला एक पुस्तक हवे आहे.
+  translations:
+    en: She (wants|would like) (a|one) book.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf10.6
+  node: mr.cf10.must
+  forms:
+    mr-Deva/standard:
+      text: मला मुंबईला जायला पाहिजे.
+      tokens: [{surface: मला, lexemes: [{lexeme: mi, surface: म, base: true, feats: {Case: Obl}}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: मुंबईला, lexemes: [{lexeme: mumbai,
+              surface: मुंबई, base: true}, {lexeme: obl.sg}, {lexeme: la, surface: ला}], readings: {marathi-transcription: muṁbaīlā}}, {surface: जायला, lexemes: [{lexeme: ja, base: true}, {lexeme: sup}],
+          readings: {marathi-transcription: jāylā}}, {surface: पाहिजे, lexeme: pahije, readings: {marathi-transcription: pāhije}}]
+      reverse: मला मुंबईला जायला पाहिजे.
+  translations:
+    en: I (have to|must|need to|should) go to Mumbai.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf10.7
+  node: mr.cf10.must
+  forms:
+    mr-Deva/standard:
+      text: ती पुस्तक वाचायला आली.
+      tokens: [{surface: ती, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}}, {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: pustak}}, {surface: वाचायला, lexemes: [{lexeme: vac, base: true}, {lexeme: sup}], readings: {marathi-transcription: vācāylā}}, {surface: आली, lexemes: [{lexeme: ye,
+              base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: ālī}}]
+      reverse: ती पुस्तक वाचायला आली.
+  translations:
+    en: She came to read (a|the) book.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf10.8
+  node: mr.cf10.must
+  forms:
+    mr-Deva/standard:
+      text: आम्हाला शाळेत जायला पाहिजे.
+      tokens: [{surface: आम्हाला, lexemes: [{lexeme: amhi, surface: आम्हा, base: true, feats: {Case: Obl}}, {lexeme: la, surface: ला}], readings: {marathi-transcription: āmhālā}}, {surface: शाळेत, lexemes: [
+            {lexeme: shala, surface: शाळे, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: śāḷet}}, {surface: जायला, lexemes: [{lexeme: ja, base: true}, {lexeme: sup}],
+          readings: {marathi-transcription: jāylā}}, {surface: पाहिजे, lexeme: pahije, readings: {marathi-transcription: pāhije}}]
+      reverse: आम्हाला शाळेत जायला पाहिजे.
+  translations:
+    en: We (have to|must|need to|should) go to school.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf10.9
+  node: mr.cf10.doing
+  forms:
+    mr-Deva/standard:
+      text: मी आता पुस्तक वाचत आहे.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: आता, lexeme: ata, readings: {marathi-transcription: ātā}}, {surface: पुस्तक, lexemes: [{lexeme: pustak,
+              base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: वाचत, lexemes: [{lexeme: vac, base: true}, {lexeme: ipfv}], readings: {marathi-transcription: vācat}},
+        {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 1sg}], readings: {marathi-transcription: āhe}}]
+      reverse: |-
+        मी आता पुस्तक वाचत आहे.
+        आता मी पुस्तक वाचत आहे.
+  translations:
+    en: (I am|I'm) reading a book (|right )now.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf10.10
+  node: mr.cf10.doing
+  forms:
+    mr-Deva/standard:
+      text: तो काय करत आहे?
+      tokens: [{surface: तो, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: to}}, {surface: काय, lexeme: kay, feats: {Case: Nom}, readings: {marathi-transcription: kāy}},
+        {surface: करत, lexemes: [{lexeme: kar, base: true}, {lexeme: ipfv}], readings: {marathi-transcription: karat}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}],
+          readings: {marathi-transcription: āhe}}]
+      reverse: तो काय करत आहे?
+  translations:
+    en: (What is|What's) he doing?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf10.11
+  node: mr.cf10.doing
+  forms:
+    mr-Deva/standard:
+      text: आम्ही शाळेत जात आहोत.
+      tokens: [{surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: शाळेत, lexemes: [{lexeme: shala, surface: शाळे, base: true}, {lexeme: obl.sg}, {lexeme: ta,
+              surface: त}], readings: {marathi-transcription: śāḷet}}, {surface: जात, lexemes: [{lexeme: ja, base: true}, {lexeme: ipfv}], readings: {marathi-transcription: jāt}}, {surface: आहोत, lexemes: [
+            {lexeme: as, base: true}, {lexeme: prs}, {lexeme: 1pl}], readings: {marathi-transcription: āhot}}]
+      reverse: |-
+        आम्ही शाळेत जात आहोत.
+        आपण शाळेत जात आहोत.
+        शाळेत जात आहोत.
+  translations:
+    en: (We are|We're) going to school.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf10.12
+  node: mr.cf10.having-done
+  forms:
+    mr-Deva/standard:
+      text: मी खाऊन येईन.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: खाऊन, lexemes: [{lexeme: kha, base: true}, {lexeme: cvb}], readings: {marathi-transcription: khāūn}},
+        {surface: येईन, lexemes: [{lexeme: ye, base: true}, {lexeme: fut}, {lexeme: 1sg}], readings: {marathi-transcription: yeīn}}]
+      reverse: |-
+        मी खाऊन येईन.
+        खाऊन येईन.
+  translations:
+    en: (I will|I'll) (eat and come|come after eating|eat and then come).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf10.13
+  node: mr.cf10.having-done
+  forms:
+    mr-Deva/standard:
+      text: तो मुंबईला जाऊन आला.
+      tokens: [{surface: तो, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: to}}, {surface: मुंबईला, lexemes: [{lexeme: mumbai, surface: मुंबई, base: true},
+            {lexeme: obl.sg}, {lexeme: la, surface: ला}], readings: {marathi-transcription: muṁbaīlā}}, {surface: जाऊन, lexemes: [{lexeme: ja, base: true}, {lexeme: cvb}], readings: {marathi-transcription: jāūn}},
+        {surface: आला, lexemes: [{lexeme: ye, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: ālā}}]
+      reverse: तो मुंबईला जाऊन आला.
+  translations:
+    en: He (went to Mumbai and came back|has been to Mumbai|went to Mumbai and back).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf10.14
+  node: mr.cf10.become
+  forms:
+    mr-Deva/standard:
+      text: तो शिक्षक झाला.
+      tokens: [{surface: तो, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: to}}, {surface: शिक्षक, lexemes: [{lexeme: shikshak, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: śikṣak}}, {surface: झाला, lexemes: [{lexeme: ho, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: jhālā}}]
+      reverse: तो शिक्षक झाला.
+  translations:
+    en: He became a teacher.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf10.15
+  node: mr.cf10.become
+  forms:
+    mr-Deva/standard:
+      text: काय झाले?
+      tokens: [{surface: काय, lexeme: kay, feats: {Case: Nom}, readings: {marathi-transcription: kāy}}, {surface: झाले, lexemes: [{lexeme: ho, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {
+            marathi-transcription: jhāle}}]
+      reverse: काय झाले?
+  translations:
+    en: What happened?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf10.16
+  node: mr.cf10.become
+  forms:
+    mr-Deva/standard:
+      text: उद्या काय होईल?
+      tokens: [{surface: उद्या, lexeme: udya, readings: {marathi-transcription: udyā}}, {surface: काय, lexeme: kay, feats: {Case: Nom}, readings: {marathi-transcription: kāy}}, {surface: होईल, lexemes: [
+            {lexeme: ho, base: true}, {lexeme: fut}, {lexeme: 3sg}], readings: {marathi-transcription: hoīl}}]
+      reverse: |-
+        उद्या काय होईल?
+        काय उद्या होईल?
+  translations:
+    en: What (will|'ll) happen tomorrow?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf10.17
+  node: mr.cf10.become
+  forms:
+    mr-Deva/standard:
+      text: मला वाचणे आवडते.
+      tokens: [{surface: मला, lexemes: [{lexeme: mi, surface: म, base: true, feats: {Case: Obl}}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: वाचणे, lexemes: [{lexeme: vac,
+              base: true}, {lexeme: inf}], readings: {marathi-transcription: vācṇe}}, {surface: आवडते, lexemes: [{lexeme: avad, base: true}, {lexeme: prs}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: āvaḍte}}]
+      reverse: मला वाचणे आवडते.
+  translations:
+    en: I like (reading|to read).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}

@@ -1,0 +1,262 @@
+# Closed-first track, unit 2 (mr; docs/rules/mr-closed.md): नाही, the copula's negative with its persons (नाहीस, नाहीत:
+# Deshpande & Salpekar p. 27); हा/ही/हे, this; कोण, who, and काय, what (p. 68).
+# Written by the course's generator (reference library: nabu/notes/mr/generator); drafted by an LLM, every sentence REVIEW.
+id: cf02
+title:
+  en: Not, this, who, what
+cefr: A1
+nodes:
+- id: mr.cf02.not
+  kind: lesson
+  introduces:
+  - lexeme:nahi
+  - lexeme:1sg
+  - lexeme:3sg
+  - lexeme:2sg
+  - lexeme:ho.yes
+  - lexeme:nahi.no
+- id: mr.cf02.this
+  kind: lesson
+  introduces:
+  - lexeme:ha
+  - lexeme:ghar
+- id: mr.cf02.who
+  kind: lesson
+  introduces:
+  - lexeme:kon
+  - lexeme:2pl
+- id: mr.cf02.what
+  kind: lesson
+  introduces:
+  - lexeme:kay
+  - lexeme:pani
+  - lexeme:caha
+sentences:
+- id: s.cf02.1
+  node: mr.cf02.not
+  tags:
+  - {persons: {speaker: m}}
+  forms:
+    mr-Deva/standard:
+      text: मी शिक्षक नाही.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: शिक्षक, lexemes: [{lexeme: shikshak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: śikṣak}},
+        {surface: नाही, lexemes: [{lexeme: nahi, base: true}, {lexeme: prs}, {lexeme: 1sg}], readings: {marathi-transcription: nāhī}}]
+      reverse: मी शिक्षक नाही.
+  translations:
+    en: (I am not|I'm not) a teacher.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf02.2
+  node: mr.cf02.not
+  forms:
+    mr-Deva/standard:
+      text: तो विद्यार्थी नाही.
+      tokens: [{surface: तो, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: to}}, {surface: विद्यार्थी, lexemes: [{lexeme: vidyarthi, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: vidyārthī}}, {surface: नाही, lexemes: [{lexeme: nahi, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: nāhī}}]
+      reverse: तो विद्यार्थी नाही.
+  translations:
+    en: (He is not|He's not|He isn't) a student.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf02.3
+  node: mr.cf02.not
+  forms:
+    mr-Deva/standard:
+      text: आम्ही शिक्षक नाही.
+      tokens: [{surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: शिक्षक, lexemes: [{lexeme: shikshak, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: śikṣak}},
+        {surface: नाही, lexemes: [{lexeme: nahi, base: true}, {lexeme: prs}, {lexeme: 1pl}], readings: {marathi-transcription: nāhī}}]
+      reverse: |-
+        आम्ही शिक्षक नाही.
+        आपण शिक्षक नाही.
+  translations:
+    en: (We are not|We're not|We aren't) teachers.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf02.4
+  node: mr.cf02.not
+  tags:
+  - {persons: {addressee: m, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तू विद्यार्थी नाहीस.
+      tokens: [{surface: तू, lexeme: tu, feats: {Case: Nom}, readings: {marathi-transcription: tū}}, {surface: विद्यार्थी, lexemes: [{lexeme: vidyarthi, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: vidyārthī}},
+        {surface: नाहीस, lexemes: [{lexeme: nahi, base: true}, {lexeme: prs}, {lexeme: 2sg}], readings: {marathi-transcription: nāhīs}}]
+      reverse: |-
+        तू विद्यार्थी नाहीस.
+        विद्यार्थी नाहीस.
+  translations:
+    en: (You are not|You're not|You aren't) a student.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf02.5
+  node: mr.cf02.not
+  tags:
+  - {persons: {speaker: f}}
+  forms:
+    mr-Deva/standard:
+      text: हो, मी विद्यार्थिनी आहे.
+      tokens: [{surface: हो, lexeme: ho.yes, readings: {marathi-transcription: ho}}, {surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: विद्यार्थिनी, lexemes: [
+            {lexeme: vidyarthini, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: vidyārthinī}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 1sg}], readings: {
+            marathi-transcription: āhe}}]
+      reverse: हो, मी विद्यार्थिनी आहे.
+  translations:
+    en: Yes, (I am|I'm) a student.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf02.6
+  node: mr.cf02.not
+  forms:
+    mr-Deva/standard:
+      text: नाही, ती शिक्षिका नाही.
+      tokens: [{surface: नाही, lexeme: nahi.no, readings: {marathi-transcription: nāhī}}, {surface: ती, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}},
+        {surface: शिक्षिका, lexemes: [{lexeme: shikshika, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: śikṣikā}}, {surface: नाही, lexemes: [{lexeme: nahi, base: true}, {lexeme: prs},
+            {lexeme: 3sg}], readings: {marathi-transcription: nāhī}}]
+      reverse: नाही, ती शिक्षिका नाही.
+  translations:
+    en: No, (she is not|she's not|she isn't) a teacher.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf02.7
+  node: mr.cf02.this
+  forms:
+    mr-Deva/standard:
+      text: हा राहुल आहे.
+      tokens: [{surface: हा, lexeme: ha, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: hā}}, {surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: rāhul}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: हा राहुल आहे.
+  translations:
+    en: (This is|This's|He is|He's) Rahul.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf02.8
+  node: mr.cf02.this
+  forms:
+    mr-Deva/standard:
+      text: ही सीमा आहे.
+      tokens: [{surface: ही, lexeme: ha, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: hī}}, {surface: सीमा, lexemes: [{lexeme: sima, base: true}, {lexeme: dir.sg}], readings: {
+            marathi-transcription: sīmā}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: ही सीमा आहे.
+  translations:
+    en: (This is|This's|She is|She's) Seema.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf02.9
+  node: mr.cf02.this
+  forms:
+    mr-Deva/standard:
+      text: हे पुस्तक आहे.
+      tokens: [{surface: हे, lexeme: ha, feats: {Case: Nom, Gender: Neut, Number: Sing}, readings: {marathi-transcription: he}}, {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: pustak}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: हे पुस्तक आहे.
+  translations:
+    en: (This is|This's|It is|It's) a book.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf02.10
+  node: mr.cf02.this
+  forms:
+    mr-Deva/standard:
+      text: हे घर आहे.
+      tokens: [{surface: हे, lexeme: ha, feats: {Case: Nom, Gender: Neut, Number: Sing}, readings: {marathi-transcription: he}}, {surface: घर, lexemes: [{lexeme: ghar, base: true}, {lexeme: dir.sg}], readings: {
+            marathi-transcription: ghar}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: हे घर आहे.
+  translations:
+    en: (This is|This's|It is|It's) a (house|home).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf02.11
+  node: mr.cf02.this
+  forms:
+    mr-Deva/standard:
+      text: हे मित्र आहेत.
+      tokens: [{surface: हे, lexeme: ha, feats: {Case: Nom, Gender: Masc, Number: Plur}, readings: {marathi-transcription: he}}, {surface: मित्र, lexemes: [{lexeme: mitra, base: true}, {lexeme: dir.pl}],
+          readings: {marathi-transcription: mitra}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
+      reverse: हे मित्र आहेत.
+  translations:
+    en: (These are|They are|They're) friends.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf02.12
+  node: mr.cf02.who
+  forms:
+    mr-Deva/standard:
+      text: हा कोण आहे?
+      tokens: [{surface: हा, lexeme: ha, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: hā}}, {surface: कोण, lexeme: kon, feats: {Case: Nom}, readings: {marathi-transcription: koṇ}},
+        {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: हा कोण आहे?
+  translations:
+    en: (Who is|Who's) (this|he)?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf02.13
+  node: mr.cf02.who
+  forms:
+    mr-Deva/standard:
+      text: ती कोण आहे?
+      tokens: [{surface: ती, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}}, {surface: कोण, lexeme: kon, feats: {Case: Nom}, readings: {marathi-transcription: koṇ}},
+        {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: ती कोण आहे?
+  translations:
+    en: (Who is|Who's) (she|that)?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf02.14
+  node: mr.cf02.who
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: तुम्ही कोण आहात?
+      tokens: [{surface: तुम्ही, lexeme: tumhi, feats: {Case: Nom}, readings: {marathi-transcription: tumhī}}, {surface: कोण, lexeme: kon, feats: {Case: Nom}, readings: {marathi-transcription: koṇ}}, {
+          surface: आहात, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 2pl}], readings: {marathi-transcription: āhāt}}]
+      reverse: |-
+        तुम्ही कोण आहात?
+        कोण आहात?
+  translations:
+    en: Who are you(| all)?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf02.15
+  node: mr.cf02.who
+  forms:
+    mr-Deva/standard:
+      text: ते कोण आहेत?
+      tokens: [{surface: ते, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Plur}, readings: {marathi-transcription: te}}, {surface: कोण, lexeme: kon, feats: {Case: Nom}, readings: {marathi-transcription: koṇ}},
+        {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
+      reverse: |-
+        ते कोण आहेत?
+        त्या कोण आहेत?
+        ती कोण आहेत?
+  translations:
+    en: Who are they?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf02.16
+  node: mr.cf02.what
+  forms:
+    mr-Deva/standard:
+      text: हे काय आहे?
+      tokens: [{surface: हे, lexeme: ha, feats: {Case: Nom, Gender: Neut, Number: Sing}, readings: {marathi-transcription: he}}, {surface: काय, lexeme: kay, feats: {Case: Nom}, readings: {marathi-transcription: kāy}},
+        {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: हे काय आहे?
+  translations:
+    en: (What is|What's) (this|it)?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf02.17
+  node: mr.cf02.what
+  forms:
+    mr-Deva/standard:
+      text: ते काय आहे?
+      tokens: [{surface: ते, lexeme: to, feats: {Case: Nom, Gender: Neut, Number: Sing}, readings: {marathi-transcription: te}}, {surface: काय, lexeme: kay, feats: {Case: Nom}, readings: {marathi-transcription: kāy}},
+        {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: ते काय आहे?
+  translations:
+    en: (What is|What's) (that|it)?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf02.18
+  node: mr.cf02.what
+  forms:
+    mr-Deva/standard:
+      text: हे पाणी आहे.
+      tokens: [{surface: हे, lexeme: ha, feats: {Case: Nom, Gender: Neut, Number: Sing}, readings: {marathi-transcription: he}}, {surface: पाणी, lexemes: [{lexeme: pani, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: pāṇī}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: हे पाणी आहे.
+  translations:
+    en: (This is|This's|It is|It's) water.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf02.19
+  node: mr.cf02.what
+  forms:
+    mr-Deva/standard:
+      text: हा चहा आहे.
+      tokens: [{surface: हा, lexeme: ha, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: hā}}, {surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {
+            marathi-transcription: cahā}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: हा चहा आहे.
+  translations:
+    en: (This is|This's|It is|It's) tea.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}

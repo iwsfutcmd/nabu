@@ -1,0 +1,312 @@
+# Closed-first track, unit 6 (mr; docs/rules/mr-closed.md): a verb's present (जातो, जाते, जातात: Deshpande & Salpekar
+# p. 26); -ला, to (p. 48), -तून and -पासून, from (p. 49), -पर्यंत, as far as, -बरोबर, with, -साठी, for, -कडे, to or at
+# someone's (माझ्याकडे पुस्तक आहे: I have a book).
+# Written by the course's generator (reference library: nabu/notes/mr/generator); drafted by an LLM, every sentence REVIEW.
+id: cf06
+title:
+  en: To, from, with, for
+cefr: A1
+nodes:
+- id: mr.cf06.go
+  kind: lesson
+  introduces:
+  - lexeme:la
+  - lexeme:ja
+- id: mr.cf06.come
+  kind: lesson
+  introduces:
+  - lexeme:tun
+  - lexeme:ye
+- id: mr.cf06.to
+  kind: lesson
+  introduces:
+  - lexeme:bahin
+- id: mr.cf06.with-for
+  kind: lesson
+  introduces:
+  - lexeme:barobar
+  - lexeme:sathi
+  - lexeme:pasun
+  - lexeme:paryant
+- id: mr.cf06.at-someones
+  kind: lesson
+  introduces:
+  - lexeme:kade
+sentences:
+- id: s.cf06.1
+  node: mr.cf06.go
+  forms:
+    mr-Deva/standard:
+      text: राहुल मुंबईला जातो.
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: मुंबईला, lexemes: [{lexeme: mumbai, surface: मुंबई, base: true},
+            {lexeme: obl.sg}, {lexeme: la, surface: ला}], readings: {marathi-transcription: muṁbaīlā}}, {surface: जातो, lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}], readings: {
+            marathi-transcription: jāto}}]
+      reverse: राहुल मुंबईला जातो.
+  translations:
+    en: Rahul goes to Mumbai.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf06.2
+  node: mr.cf06.go
+  forms:
+    mr-Deva/standard:
+      text: ती पुण्याला जाते.
+      tokens: [{surface: ती, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}}, {surface: पुण्याला, lexemes: [{lexeme: pune, surface: पुण्या, base: true},
+            {lexeme: obl.sg}, {lexeme: la, surface: ला}], readings: {marathi-transcription: puṇyālā}}, {surface: जाते, lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {
+            marathi-transcription: jāte}}]
+      reverse: ती पुण्याला जाते.
+  translations:
+    en: She goes to Pune.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf06.3
+  node: mr.cf06.go
+  tags:
+  - {persons: {speaker: m}}
+  forms:
+    mr-Deva/standard:
+      text: मी शाळेत जातो.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: शाळेत, lexemes: [{lexeme: shala, surface: शाळे, base: true}, {lexeme: obl.sg}, {lexeme: ta,
+              surface: त}], readings: {marathi-transcription: śāḷet}}, {surface: जातो, lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 1sg}], readings: {marathi-transcription: jāto}}]
+      reverse: मी शाळेत जातो.
+  translations:
+    en: I go to school.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf06.4
+  node: mr.cf06.go
+  forms:
+    mr-Deva/standard:
+      text: आम्ही शाळेत जातो.
+      tokens: [{surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: शाळेत, lexemes: [{lexeme: shala, surface: शाळे, base: true}, {lexeme: obl.sg}, {lexeme: ta,
+              surface: त}], readings: {marathi-transcription: śāḷet}}, {surface: जातो, lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: 1pl}], readings: {marathi-transcription: jāto}}]
+      reverse: |-
+        आम्ही शाळेत जातो.
+        आपण शाळेत जातो.
+  translations:
+    en: We go to school.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf06.5
+  node: mr.cf06.go
+  tags:
+  - {persons: {addressee: f, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तू कुठे जातेस?
+      tokens: [{surface: तू, lexeme: tu, feats: {Case: Nom}, readings: {marathi-transcription: tū}}, {surface: कुठे, lexeme: kuthe, readings: {marathi-transcription: kuṭhe}}, {surface: जातेस, lexemes: [
+            {lexeme: ja, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 2sg}], readings: {marathi-transcription: jātes}}]
+      reverse: |-
+        तू कुठे जातेस?
+        कुठे जातेस?
+  translations:
+    en: Where do you go?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf06.6
+  node: mr.cf06.come
+  tags:
+  - {persons: {speaker: f}}
+  forms:
+    mr-Deva/standard:
+      text: मी शाळेतून येते.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: शाळेतून, lexemes: [{lexeme: shala, surface: शाळे, base: true}, {lexeme: obl.sg}, {lexeme: tun,
+              surface: तून}], readings: {marathi-transcription: śāḷetūn}}, {surface: येते, lexemes: [{lexeme: ye, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: yete}}]
+      reverse: मी शाळेतून येते.
+  translations:
+    en: I come from school.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf06.7
+  node: mr.cf06.come
+  forms:
+    mr-Deva/standard:
+      text: तो मुंबईतून येतो.
+      tokens: [{surface: तो, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: to}}, {surface: मुंबईतून, lexemes: [{lexeme: mumbai, surface: मुंबई, base: true},
+            {lexeme: obl.sg}, {lexeme: tun, surface: तून}], readings: {marathi-transcription: muṁbaītūn}}, {surface: येतो, lexemes: [{lexeme: ye, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}],
+          readings: {marathi-transcription: yeto}}]
+      reverse: तो मुंबईतून येतो.
+  translations:
+    en: He comes from Mumbai.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf06.8
+  node: mr.cf06.come
+  forms:
+    mr-Deva/standard:
+      text: ते पुण्यातून येतात.
+      tokens: [{surface: ते, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Plur}, readings: {marathi-transcription: te}}, {surface: पुण्यातून, lexemes: [{lexeme: pune, surface: पुण्या, base: true},
+            {lexeme: obl.sg}, {lexeme: tun, surface: तून}], readings: {marathi-transcription: puṇyātūn}}, {surface: येतात, lexemes: [{lexeme: ye, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {
+            marathi-transcription: yetāt}}]
+      reverse: |-
+        ते पुण्यातून येतात.
+        त्या पुण्यातून येतात.
+        ती पुण्यातून येतात.
+  translations:
+    en: They come from Pune.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf06.9
+  node: mr.cf06.come
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: तुम्ही कुठे जाता?
+      tokens: [{surface: तुम्ही, lexeme: tumhi, feats: {Case: Nom}, readings: {marathi-transcription: tumhī}}, {surface: कुठे, lexeme: kuthe, readings: {marathi-transcription: kuṭhe}}, {surface: जाता, lexemes: [
+            {lexeme: ja, base: true}, {lexeme: prs}, {lexeme: 2pl}], readings: {marathi-transcription: jātā}}]
+      reverse: |-
+        तुम्ही कुठे जाता?
+        कुठे जाता?
+  translations:
+    en: Where do you (|all )go?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf06.10
+  node: mr.cf06.to
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तुला भाऊ आहे का?
+      tokens: [{surface: तुला, lexemes: [{lexeme: tu, surface: तु, base: true, feats: {Case: Obl}}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tulā}}, {surface: भाऊ, lexemes: [{lexeme: bhau,
+              base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bhāū}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}},
+        {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: तुला भाऊ आहे का?
+  translations:
+    en: (Do you have|Have you got) a brother?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf06.11
+  node: mr.cf06.to
+  forms:
+    mr-Deva/standard:
+      text: तिला बहीण आहे.
+      tokens: [{surface: तिला, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Case: Obl, Gender: Fem, Number: Sing}}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tilā}}, {surface: बहीण,
+          lexemes: [{lexeme: bahin, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bahīṇ}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {
+            marathi-transcription: āhe}}]
+      reverse: तिला बहीण आहे.
+  translations:
+    en: (She has|She's got) a sister.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf06.12
+  node: mr.cf06.to
+  forms:
+    mr-Deva/standard:
+      text: मला भाऊ आहे.
+      tokens: [{surface: मला, lexemes: [{lexeme: mi, surface: म, base: true, feats: {Case: Obl}}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: भाऊ, lexemes: [{lexeme: bhau,
+              base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bhāū}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: मला भाऊ आहे.
+  translations:
+    en: (I have|I've got) a brother.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf06.13
+  node: mr.cf06.with-for
+  tags:
+  - {persons: {speaker: m}}
+  forms:
+    mr-Deva/standard:
+      text: मी सीमाबरोबर जातो.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: सीमाबरोबर, lexemes: [{lexeme: sima, surface: सीमा, base: true}, {lexeme: obl.sg}, {lexeme: barobar,
+              surface: बरोबर}], readings: {marathi-transcription: sīmābarobar}}, {surface: जातो, lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 1sg}], readings: {marathi-transcription: jāto}}]
+      reverse: मी सीमाबरोबर जातो.
+  translations:
+    en: I go with Seema.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf06.14
+  node: mr.cf06.with-for
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: हे पुस्तक तुझ्यासाठी आहे.
+      tokens: [{surface: हे, lexeme: ha, feats: {Case: Nom, Gender: Neut, Number: Sing}, readings: {marathi-transcription: he}}, {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: pustak}}, {surface: तुझ्यासाठी, lexemes: [{lexeme: tuza, surface: तुझ्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: sathi, surface: साठी}], readings: {
+            marathi-transcription: tujhyāsāṭhī}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: हे पुस्तक तुझ्यासाठी आहे.
+  translations:
+    en: This book is for you.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf06.15
+  node: mr.cf06.with-for
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: हा चहा तुमच्यासाठी आहे.
+      tokens: [{surface: हा, lexeme: ha, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: hā}}, {surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {
+            marathi-transcription: cahā}}, {surface: तुमच्यासाठी, lexemes: [{lexeme: tumca, surface: तुमच्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: sathi, surface: साठी}], readings: {marathi-transcription: tumcyāsāṭhī}},
+        {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: हा चहा तुमच्यासाठी आहे.
+  translations:
+    en: This tea is for you.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf06.16
+  node: mr.cf06.with-for
+  tags:
+  - {persons: {speaker: f}}
+  forms:
+    mr-Deva/standard:
+      text: मी मुंबईपासून पुण्यापर्यंत जाते.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: मुंबईपासून, lexemes: [{lexeme: mumbai, surface: मुंबई, base: true}, {lexeme: obl.sg}, {lexeme: pasun,
+              surface: पासून}], readings: {marathi-transcription: muṁbaīpāsūn}}, {surface: पुण्यापर्यंत, lexemes: [{lexeme: pune, surface: पुण्या, base: true}, {lexeme: obl.sg}, {lexeme: paryant, surface: पर्यंत}],
+          readings: {marathi-transcription: puṇyāparyaṁt}}, {surface: जाते, lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: jāte}}]
+      reverse: मी मुंबईपासून पुण्यापर्यंत जाते.
+  translations:
+    en: I go from Mumbai (to|as far as) Pune.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf06.17
+  node: mr.cf06.with-for
+  forms:
+    mr-Deva/standard:
+      text: तो आमच्याबरोबर येतो.
+      tokens: [{surface: तो, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: to}}, {surface: आमच्याबरोबर, lexemes: [{lexeme: amca, surface: आमच्या, base: true},
+            {lexeme: m}, {lexeme: obl.sg}, {lexeme: barobar, surface: बरोबर}], readings: {marathi-transcription: āmcyābarobar}}, {surface: येतो, lexemes: [{lexeme: ye, base: true}, {lexeme: prs}, {lexeme: m},
+            {lexeme: 3sg}], readings: {marathi-transcription: yeto}}]
+      reverse: |-
+        तो आमच्याबरोबर येतो.
+        तो आपल्याबरोबर येतो.
+  translations:
+    en: He comes with us.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf06.18
+  node: mr.cf06.at-someones
+  tags:
+  - {persons: {speaker: f}}
+  forms:
+    mr-Deva/standard:
+      text: मी राहुलकडे जाते.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: राहुलकडे, lexemes: [{lexeme: rahul, surface: राहुल, base: true}, {lexeme: obl.sg}, {lexeme: kade,
+              surface: कडे}], readings: {marathi-transcription: rāhulkaḍe}}, {surface: जाते, lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: jāte}}]
+      reverse: मी राहुलकडे जाते.
+  translations:
+    en: I go to Rahul's(| (place|house)).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf06.19
+  node: mr.cf06.at-someones
+  forms:
+    mr-Deva/standard:
+      text: माझ्याकडे पुस्तक आहे.
+      tokens: [{surface: माझ्याकडे, lexemes: [{lexeme: maza, surface: माझ्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: mājhyākaḍe}}, {
+          surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}],
+          readings: {marathi-transcription: āhe}}]
+      reverse: माझ्याकडे पुस्तक आहे.
+  translations:
+    en: (I have|I've got) a book.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf06.20
+  node: mr.cf06.at-someones
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: तुमच्याकडे चहा आहे का?
+      tokens: [{surface: तुमच्याकडे, lexemes: [{lexeme: tumca, surface: तुमच्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: tumcyākaḍe}},
+        {surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}],
+          readings: {marathi-transcription: āhe}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: तुमच्याकडे चहा आहे का?
+  translations:
+    en: (Do you have|Have you got) (|any )tea?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf06.21
+  node: mr.cf06.at-someones
+  forms:
+    mr-Deva/standard:
+      text: त्याच्याकडे घर आहे.
+      tokens: [{surface: त्याच्याकडे, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Case: Obl, Gender: Masc, Number: Sing}}, {lexeme: ca, surface: च्या, feats: {Case: Obl}}, {lexeme: kade, surface: कडे}],
+          readings: {marathi-transcription: tyācyākaḍe}}, {surface: घर, lexemes: [{lexeme: ghar, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: ghar}}, {surface: आहे, lexemes: [{lexeme: as,
+              base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: त्याच्याकडे घर आहे.
+  translations:
+    en: (He has|He's got) a (house|home).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}

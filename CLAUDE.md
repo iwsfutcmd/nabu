@@ -20,7 +20,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - What the prompt does not decide, the learner may choose (ADR 0085): accept sets take every order, word choice,
   optional word and form whose translation would be the prompt, in both directions; never one that would translate
   otherwise. The grader stays literal: the answers are listed in the accept set.
-- The fixture courses (fa, yue-Hant-HK, uz, apc, lzh, es, hbo, tok, grc, chg, sk, bar, mnc) must stay green, and UI changes must pass the visual matrix (LTR, RTL, vertical).
+- The fixture courses (fa, yue-Hant-HK, uz, apc, lzh, es, hbo, tok, grc, chg, sk, bar, mnc, mr) must stay green, and UI changes must pass the visual matrix (LTR, RTL, vertical).
 - Never hand-edit packages/schema or the Pydantic models. Edit schemas/ and regenerate.
 
 ## Style
@@ -739,7 +739,10 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - The row (`scriptPathOf`) sits above the units and never gates them; a script node is planned as `{mode: "lesson"}`.
   Letters (`grapheme:`) are not glossary entries. Convert nodes (uz, apc) still do not run.
 - A script track's letters and marks come from the profile (core-cli `letters` and `unicode-set`), never a list in code;
-  a form with no letter is `script.no-letter` (ADR 0124). A word no sentence spells needs its lexicon entry's
+  a form with no letter is `script.no-letter` (ADR 0124). An abugida's vowel signs, virama and anusvara are marks to
+  its track alone (`scriptTrack.marks`, ADR 0169; never `match.marks`, which grading reads): a grapheme whose first
+  form carries one is that sign, shown on a letter (mr का), and a cluster of several letters once they are taken away
+  (a conjunct, त्र) is each of them; a profile's `letters` (uz sh) stay whole. A word no sentence spells needs its lexicon entry's
   `readings` (`script.missing-reading`): an entry may give the reading of a spelling no token spells (ADR 0133).
 
 ## Tracks notes (see docs/adr/0162)
@@ -794,6 +797,10 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - mnc's closed-first track: units/cf01-cf11 and cv01-cv08 (each cv a main-track unit's story), written with the main track
   by the course's generator (`nabu/notes/mnc/generator`: `gen.py` over one spec a unit, `cvspecs.py` writes the cv specs
   from the main track's); docs/rules/mnc-closed.md lists every closed lexeme with Gorelova's pages (`closed_table.py`).
+- mr's closed-first track: units/cf01-cf11 and cv01-cv08 (each cv a main-track unit's lessons and story), written with
+  the main track by the course's generator (`nabu/notes/mr/generator`: `gen.py` over one spec a unit, `cvspecs.py`
+  writes the cv specs from the main track's); docs/rules/mr-closed.md lists every closed lexeme with Deshpande &
+  Salpekar's pages (`closed_table.py`).
 
 ## Chaghatay notes (see docs/adr/0128-0129)
 - courses/chg is Chaghatay (literary Turki), read and written only (no audio; the script facets are its alphabet track's). One
@@ -918,11 +925,31 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - Every unit, the lexicon and conformance/realise-mnc.json, spell-mnc.json are the generator's (library:
   `nabu/notes/mnc/generator`, its README gives the order: build_lex, gen main, cvspecs, gen closed-first, abc, vectors).
   Edit the specs and run it, or edit the YAML directly (then the specs are stale: say so in the library).
+## Marathi notes (see docs/adr/0169)
+- courses/mr is standard Marathi (mr-Deva-IN) for English speakers, A1 to early A2; the brief is courses/mr/README.md,
+  the rules docs/rules/mr.md. Facts from Deshpande & Salpekar (1991; its text layer is OCR: read Devanagari from page
+  images), Pandharipande (2007) and Masica (1991); no dictionary in the library: the words are Claude's. Notes in
+  `nabu/notes/mr/`. Every sentence is an LLM's draft (REVIEW). No audio yet: no voice is cast.
+- One orthography, mr-Deva/standard, in Noto Sans Devanagari (@nabu/ui fonts.css). A transcription (scheme
+  `marathi-transcription`, ISO 15919 as said: mulgā, karto) is ruby, never typed or graded; `cd pipeline && uv run nabu
+  readings ../courses/mr --scheme marathi-transcription` pins it from each token's form, never by hand.
+- A lexeme's form is that Latin (`_` a conjunct, `ṁ` the anusvara); the profiles' `spell` writes it. Merges from the
+  start: a noun takes one lexeme for its case and number (`dir.sg`, `dir.pl`, `obl.sg`, `obl.pl`), an agreeing word a
+  gender zero first (`m`, `f`, `n`), a verb its form (`prs`, `pst`, `fut`, `inf`, `ipfv`, `cvb`, `sup`, `imp.sg`,
+  `imp.pl`) and, if finite, its person (`1sg` … `3pl`); a postposition (-ला, -त, -ने, -चा …) is a clitic word on the
+  oblique (ADR 0166), listed with its own surface and its base with the letters before it (घरात: घरा + त), so it
+  stays a lexeme of the token. Pronouns choose their case. Case=Obl glosses OBL, VerbForm=Sup SUP (lexicons/gloss-labels.yaml).
+- The verb says a speaker's and a listener's gender (मी जातो, जाते): such sentences are tagged and drafted for both,
+  तू and तुम्ही `addressee: sg|pl`. A past with -ने agrees with its object (मी आंबा खाल्ला, पोळी खाल्ली); मी and आम्ही
+  take no -ने.
+- Every unit, the lexicon and conformance/realise-mr.json, spell-mr.json are the generator's (library:
+  `nabu/notes/mr/generator`: build_lex, gen main, cvspecs, gen closed-first, abc, vectors). Edit the specs and run it,
+  or edit the YAML directly (then the specs are stale: say so in the library).
 
 ## Word parts notes (see docs/adr/0152)
 - Two cards ask a word by its parts: `parts-whole` (the sentence with the word left out, its own word and its forms
   given; typed) and `whole-parts` (the word marked in its sentence, its parts picked among others in any order). A
-  course switches them on with `wordParts: true` (course.yaml; on in apc, chg, es, fa, grc, hbo, mnc, sk, uz; yue has one form,
+  course switches them on with `wordParts: true` (course.yaml; on in apc, chg, es, fa, grc, hbo, mnc, mr, sk, uz; yue has one form,
   nothing to tell it from); elsewhere `courseExclusions` leaves them out.
 - A part is the word's own lexeme (its first spelling), another lexeme its token writes (a clitic, an article; an
   ending or suffixed pronoun no orthography spells, `bound`, is named by its gloss) or its form (`formPart`: the
@@ -1140,7 +1167,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   merges: a token is incomplete while a requirement is unmet, or a value it `has` or `needs` is brought by nothing
   (`Realisation.missing`), a lexeme whose `on` refuses it is `attach`, a feature brought twice `twice`; a form stored
   for the merged word covers the lexemes whose values it has (a broken plural). Feature values are abstract: learners learn lexemes. The citation form is a
-  mnemonic, a named merge. Stage 1 (the engine, conformance/realise-merge.json) is built; apc, chg, uz, fa, hbo, bar, sk, grc, es, yue, lzh and tok are converted (below), and mnc was written in it: every course language.
+  mnemonic, a named merge. Stage 1 (the engine, conformance/realise-merge.json) is built; apc, chg, uz, fa, hbo, bar, sk, grc, es, yue, lzh and tok are converted (below), and mnc and mr were written in it: every course language.
 - apc merges (2026-11-28, ADR 0159 step 2; docs/rules/apc.md): its tokens list the lexemes that bring a verb's,
   adjective's or noun's values (`{lexeme: ind}, {lexeme: impf-3}, {lexeme: shereb, base: true}, {lexeme: pl.verb}`);
   one merged into its base has no `surface`, nor has a base that writes the whole token. The compiler folds them into

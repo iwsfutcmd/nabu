@@ -1,0 +1,666 @@
+# Marathi (mr), unit 9: the future (मी जाईन, ती येईल, आम्ही येऊ, तुम्ही याल, ते जातील), the weather (पाऊस पडेल, थंडी
+# असेल), if … then (जर पाऊस पडला तर आम्ही घरी राहू), meeting and setting out (आपण उद्या भेटू); a story.
+# Written by the course's generator (reference library: nabu/notes/mr/generator); drafted by an LLM, every sentence REVIEW.
+id: u09
+title:
+  en: Tomorrow
+cefr: A2
+nodes:
+- id: mr.u09.will-go
+  kind: lesson
+  introduces:
+  - lexeme:udya
+  - lexeme:fut
+- id: mr.u09.will-do
+  kind: lesson
+  introduces:
+  - lexeme:nantar
+- id: mr.u09.weather
+  kind: lesson
+  introduces:
+  - lexeme:thandi
+- id: mr.u09.if
+  kind: lesson
+  introduces:
+  - lexeme:jar
+  - lexeme:tar
+  - lexeme:pohoc
+  - lexeme:mil
+- id: mr.u09.meet
+  kind: lesson
+  introduces:
+  - lexeme:apan
+  - lexeme:bhet
+  - lexeme:nigh
+- id: mr.u09.plans
+  kind: lesson
+  introduces: []
+- {id: mr.u09.story, kind: story}
+sentences:
+- id: s.u09.1
+  node: mr.u09.will-go
+  forms:
+    mr-Deva/standard:
+      text: मी उद्या मुंबईला जाईन.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: उद्या, lexeme: udya, readings: {marathi-transcription: udyā}}, {surface: मुंबईला, lexemes: [
+            {lexeme: mumbai, surface: मुंबई, base: true}, {lexeme: obl.sg}, {lexeme: la, surface: ला}], readings: {marathi-transcription: muṁbaīlā}}, {surface: जाईन, lexemes: [{lexeme: ja, base: true},
+            {lexeme: fut}, {lexeme: 1sg}], readings: {marathi-transcription: jāīn}}]
+      reverse: |-
+        मी उद्या मुंबईला जाईन.
+        उद्या मुंबईला जाईन.
+        उद्या मी मुंबईला जाईन.
+  translations:
+    en: (I will|I'll) go to Mumbai tomorrow.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u09.2
+  node: mr.u09.will-go
+  forms:
+    mr-Deva/standard:
+      text: ती उद्या येईल.
+      tokens: [{surface: ती, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}}, {surface: उद्या, lexeme: udya, readings: {marathi-transcription: udyā}}, {
+          surface: येईल, lexemes: [{lexeme: ye, base: true}, {lexeme: fut}, {lexeme: 3sg}], readings: {marathi-transcription: yeīl}}]
+      reverse: |-
+        ती उद्या येईल.
+        उद्या ती येईल.
+  translations:
+    en: (She will|She'll) come tomorrow.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u09.3
+  node: mr.u09.will-go
+  forms:
+    mr-Deva/standard:
+      text: आम्ही उद्या येऊ.
+      tokens: [{surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: उद्या, lexeme: udya, readings: {marathi-transcription: udyā}}, {surface: येऊ, lexemes: [
+            {lexeme: ye, base: true}, {lexeme: fut}, {lexeme: 1pl}], readings: {marathi-transcription: yeū}}]
+      reverse: |-
+        आम्ही उद्या येऊ.
+        आपण उद्या येऊ.
+        उद्या येऊ.
+        उद्या आम्ही येऊ.
+  translations:
+    en: (We will|We'll) come tomorrow.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u09.4
+  node: mr.u09.will-go
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: तुम्ही कधी याल?
+      tokens: [{surface: तुम्ही, lexeme: tumhi, feats: {Case: Nom}, readings: {marathi-transcription: tumhī}}, {surface: कधी, lexeme: kadhi, readings: {marathi-transcription: kadhī}}, {surface: याल, lexemes: [
+            {lexeme: ye, base: true}, {lexeme: fut}, {lexeme: 2pl}], readings: {marathi-transcription: yāl}}]
+      reverse: |-
+        तुम्ही कधी याल?
+        कधी याल?
+  translations:
+    en: When will you (|all )come?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u09.5
+  node: mr.u09.will-go
+  forms:
+    mr-Deva/standard:
+      text: ते उद्या पुण्याला जातील.
+      tokens: [{surface: ते, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Plur}, readings: {marathi-transcription: te}}, {surface: उद्या, lexeme: udya, readings: {marathi-transcription: udyā}},
+        {surface: पुण्याला, lexemes: [{lexeme: pune, surface: पुण्या, base: true}, {lexeme: obl.sg}, {lexeme: la, surface: ला}], readings: {marathi-transcription: puṇyālā}}, {surface: जातील, lexemes: [
+            {lexeme: ja, base: true}, {lexeme: fut}, {lexeme: 3pl}], readings: {marathi-transcription: jātīl}}]
+      reverse: |-
+        ते उद्या पुण्याला जातील.
+        उद्या ते पुण्याला जातील.
+        त्या उद्या पुण्याला जातील.
+        ती उद्या पुण्याला जातील.
+  translations:
+    en: (They will|They'll) go to Pune tomorrow.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u09.6
+  node: mr.u09.will-go
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तू उद्या शाळेत जाशील का?
+      tokens: [{surface: तू, lexeme: tu, feats: {Case: Nom}, readings: {marathi-transcription: tū}}, {surface: उद्या, lexeme: udya, readings: {marathi-transcription: udyā}}, {surface: शाळेत, lexemes: [
+            {lexeme: shala, surface: शाळे, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: śāḷet}}, {surface: जाशील, lexemes: [{lexeme: ja, base: true}, {lexeme: fut},
+            {lexeme: 2sg}], readings: {marathi-transcription: jāśīl}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: |-
+        तू उद्या शाळेत जाशील का?
+        उद्या शाळेत जाशील का?
+        उद्या तू शाळेत जाशील का?
+  translations:
+    en: Will you go to school tomorrow?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u09.7
+  node: mr.u09.will-do
+  forms:
+    mr-Deva/standard:
+      text: मी उद्या काम करेन.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: उद्या, lexeme: udya, readings: {marathi-transcription: udyā}}, {surface: काम, lexemes: [{lexeme: kam,
+              base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: kām}}, {surface: करेन, lexemes: [{lexeme: kar, base: true}, {lexeme: fut}, {lexeme: 1sg}], readings: {marathi-transcription: karen}}]
+      reverse: |-
+        मी उद्या काम करेन.
+        उद्या काम करेन.
+        उद्या मी काम करेन.
+  translations:
+    en: (I will|I'll) (work|do the work) tomorrow.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u09.8
+  node: mr.u09.will-do
+  forms:
+    mr-Deva/standard:
+      text: ते उद्या काय करतील?
+      tokens: [{surface: ते, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Plur}, readings: {marathi-transcription: te}}, {surface: उद्या, lexeme: udya, readings: {marathi-transcription: udyā}},
+        {surface: काय, lexeme: kay, feats: {Case: Nom}, readings: {marathi-transcription: kāy}}, {surface: करतील, lexemes: [{lexeme: kar, base: true}, {lexeme: fut}, {lexeme: 3pl}], readings: {marathi-transcription: kartīl}}]
+      reverse: |-
+        ते उद्या काय करतील?
+        उद्या ते काय करतील?
+        त्या उद्या काय करतील?
+        ती उद्या काय करतील?
+  translations:
+    en: What will they do tomorrow?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u09.9
+  node: mr.u09.will-do
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: मी तुला उद्या सांगेन.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: तुला, lexemes: [{lexeme: tu, surface: तु, base: true, feats: {Case: Obl}}, {lexeme: la, surface: ला}],
+          readings: {marathi-transcription: tulā}}, {surface: उद्या, lexeme: udya, readings: {marathi-transcription: udyā}}, {surface: सांगेन, lexemes: [{lexeme: sang, base: true}, {lexeme: fut}, {lexeme: 1sg}],
+          readings: {marathi-transcription: sāṁgen}}]
+      reverse: |-
+        मी तुला उद्या सांगेन.
+        तुला उद्या सांगेन.
+  translations:
+    en: (I will|I'll) tell you tomorrow.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u09.10
+  node: mr.u09.will-do
+  forms:
+    mr-Deva/standard:
+      text: ती चहा आणेल.
+      tokens: [{surface: ती, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}}, {surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {
+            marathi-transcription: cahā}}, {surface: आणेल, lexemes: [{lexeme: an, base: true}, {lexeme: fut}, {lexeme: 3sg}], readings: {marathi-transcription: āṇel}}]
+      reverse: ती चहा आणेल.
+  translations:
+    en: (She will|She'll) bring (|(some|the) )tea.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u09.11
+  node: mr.u09.will-do
+  forms:
+    mr-Deva/standard:
+      text: आम्ही उद्या चित्रपट पाहू.
+      tokens: [{surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: उद्या, lexeme: udya, readings: {marathi-transcription: udyā}}, {surface: चित्रपट, lexemes: [
+            {lexeme: chitrapat, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: citrapaṭ}}, {surface: पाहू, lexemes: [{lexeme: pah, base: true}, {lexeme: fut}, {lexeme: 1pl}], readings: {
+            marathi-transcription: pāhū}}]
+      reverse: |-
+        आम्ही उद्या चित्रपट पाहू.
+        आपण उद्या चित्रपट पाहू.
+        उद्या चित्रपट पाहू.
+        उद्या आम्ही चित्रपट पाहू.
+  translations:
+    en: (We will|We'll) (see|watch) a (film|movie) tomorrow.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u09.12
+  node: mr.u09.will-do
+  forms:
+    mr-Deva/standard:
+      text: मी नंतर फोन करेन.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: नंतर, lexeme: nantar, readings: {marathi-transcription: naṁtar}}, {surface: फोन, lexemes: [
+            {lexeme: phon, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: phon}}, {surface: करेन, lexemes: [{lexeme: kar, base: true}, {lexeme: fut}, {lexeme: 1sg}], readings: {marathi-transcription: karen}}]
+      reverse: |-
+        मी नंतर फोन करेन.
+        नंतर फोन करेन.
+        नंतर मी फोन करेन.
+  translations:
+    en: (I will|I'll) (phone|call|ring) later.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u09.13
+  node: mr.u09.weather
+  forms:
+    mr-Deva/standard:
+      text: उद्या पाऊस पडेल.
+      tokens: [{surface: उद्या, lexeme: udya, readings: {marathi-transcription: udyā}}, {surface: पाऊस, lexemes: [{lexeme: paus, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pāūs}},
+        {surface: पडेल, lexemes: [{lexeme: pad, base: true}, {lexeme: fut}, {lexeme: 3sg}], readings: {marathi-transcription: paḍel}}]
+      reverse: |-
+        उद्या पाऊस पडेल.
+        पाऊस उद्या पडेल.
+  translations:
+    en: (It will|It'll) rain tomorrow.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u09.14
+  node: mr.u09.weather
+  forms:
+    mr-Deva/standard:
+      text: आज खूप थंडी आहे.
+      tokens: [{surface: आज, lexeme: aj, readings: {marathi-transcription: āj}}, {surface: खूप, lexeme: khup, readings: {marathi-transcription: khūp}}, {surface: थंडी, lexemes: [{lexeme: thandi, base: true},
+            {lexeme: dir.sg}], readings: {marathi-transcription: thaṁḍī}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: आज खूप थंडी आहे.
+  translations:
+    en: (It is|It's) (very|really|so) cold today.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u09.15
+  node: mr.u09.weather
+  forms:
+    mr-Deva/standard:
+      text: उद्या थंडी असेल.
+      tokens: [{surface: उद्या, lexeme: udya, readings: {marathi-transcription: udyā}}, {surface: थंडी, lexemes: [{lexeme: thandi, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: thaṁḍī}},
+        {surface: असेल, lexemes: [{lexeme: as, base: true}, {lexeme: fut}, {lexeme: 3sg}], readings: {marathi-transcription: asel}}]
+      reverse: |-
+        उद्या थंडी असेल.
+        थंडी उद्या असेल.
+  translations:
+    en: (It will|It'll) be cold tomorrow.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u09.16
+  node: mr.u09.weather
+  forms:
+    mr-Deva/standard:
+      text: तो आता घरी असेल.
+      tokens: [{surface: तो, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: to}}, {surface: आता, lexeme: ata, readings: {marathi-transcription: ātā}}, {surface: घरी,
+          lexeme: ghari, readings: {marathi-transcription: gharī}}, {surface: असेल, lexemes: [{lexeme: as, base: true}, {lexeme: fut}, {lexeme: 3sg}], readings: {marathi-transcription: asel}}]
+      reverse: |-
+        तो आता घरी असेल.
+        आता तो घरी असेल.
+  translations:
+    en: (He will|He'll|He must) be [at] home now.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u09.17
+  node: mr.u09.weather
+  forms:
+    mr-Deva/standard:
+      text: जेवण लवकर तयार होईल.
+      tokens: [{surface: जेवण, lexemes: [{lexeme: jevan, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: jevaṇ}}, {surface: लवकर, lexeme: lavkar, readings: {marathi-transcription: lavkar}},
+        {surface: तयार, lexeme: tayar, readings: {marathi-transcription: tayār}}, {surface: होईल, lexemes: [{lexeme: ho, base: true}, {lexeme: fut}, {lexeme: 3sg}], readings: {marathi-transcription: hoīl}}]
+      reverse: |-
+        जेवण लवकर तयार होईल.
+        लवकर जेवण तयार होईल.
+  translations:
+    en: The (meal|food|dinner|lunch) (will|'ll) be ready soon.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u09.18
+  node: mr.u09.weather
+  forms:
+    mr-Deva/standard:
+      text: रात्री पाऊस पडेल का?
+      tokens: [{surface: रात्री, lexeme: ratri, readings: {marathi-transcription: rātrī}}, {surface: पाऊस, lexemes: [{lexeme: paus, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pāūs}},
+        {surface: पडेल, lexemes: [{lexeme: pad, base: true}, {lexeme: fut}, {lexeme: 3sg}], readings: {marathi-transcription: paḍel}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: |-
+        रात्री पाऊस पडेल का?
+        पाऊस रात्री पडेल का?
+  translations:
+    en: Will it rain (at night|tonight)?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u09.19
+  node: mr.u09.if
+  forms:
+    mr-Deva/standard:
+      text: जर पाऊस पडला तर आम्ही घरी राहू.
+      tokens: [{surface: जर, lexeme: jar, readings: {marathi-transcription: jar}}, {surface: पाऊस, lexemes: [{lexeme: paus, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pāūs}}, {surface: पडला,
+          lexemes: [{lexeme: pad, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: paḍlā}}, {surface: तर, lexeme: tar, readings: {marathi-transcription: tar}},
+        {surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: घरी, lexeme: ghari, readings: {marathi-transcription: gharī}}, {surface: राहू, lexemes: [{
+              lexeme: rah, base: true}, {lexeme: fut}, {lexeme: 1pl}], readings: {marathi-transcription: rāhū}}]
+      reverse: |-
+        जर पाऊस पडला तर आम्ही घरी राहू.
+        जर पाऊस पडला तर आपण घरी राहू.
+  translations:
+    en: If it rains, (we will|we'll) stay [at] home.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u09.20
+  node: mr.u09.if
+  tags:
+  - {persons: {addressee: m, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: जर तू आलास तर आम्ही चित्रपट पाहू.
+      tokens: [{surface: जर, lexeme: jar, readings: {marathi-transcription: jar}}, {surface: तू, lexeme: tu, feats: {Case: Nom}, readings: {marathi-transcription: tū}}, {surface: आलास, lexemes: [{lexeme: ye,
+              base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 2sg}], readings: {marathi-transcription: ālās}}, {surface: तर, lexeme: tar, readings: {marathi-transcription: tar}}, {surface: आम्ही, lexeme: amhi,
+          feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: चित्रपट, lexemes: [{lexeme: chitrapat, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: citrapaṭ}}, {surface: पाहू,
+          lexemes: [{lexeme: pah, base: true}, {lexeme: fut}, {lexeme: 1pl}], readings: {marathi-transcription: pāhū}}]
+      reverse: |-
+        जर तू आलास तर आम्ही चित्रपट पाहू.
+        जर तू आलास तर आपण चित्रपट पाहू.
+  translations:
+    en: If you come, (we will|we'll) (see|watch) a (film|movie).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u09.21
+  node: mr.u09.if
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: जर तुम्हाला भूक लागली तर जेवण करा.
+      tokens: [{surface: जर, lexeme: jar, readings: {marathi-transcription: jar}}, {surface: तुम्हाला, lexemes: [{lexeme: tumhi, surface: तुम्हा, base: true, feats: {Case: Obl}}, {lexeme: la, surface: ला}],
+          readings: {marathi-transcription: tumhālā}}, {surface: भूक, lexemes: [{lexeme: bhuk, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bhūk}}, {surface: लागली, lexemes: [{lexeme: lag,
+              base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: lāglī}}, {surface: तर, lexeme: tar, readings: {marathi-transcription: tar}}, {surface: जेवण, lexemes: [
+            {lexeme: jevan, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: jevaṇ}}, {surface: करा, lexemes: [{lexeme: kar, base: true}, {lexeme: imp.pl}], readings: {marathi-transcription: karā}}]
+      reverse: जर तुम्हाला भूक लागली तर जेवण करा.
+  translations:
+    en: If (you are|you're) hungry, (have a meal|eat|have something to eat).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u09.22
+  node: mr.u09.if
+  forms:
+    mr-Deva/standard:
+      text: जर बस उशिरा आली तर मी उशिरा पोहोचेन.
+      tokens: [{surface: जर, lexeme: jar, readings: {marathi-transcription: jar}}, {surface: बस, lexemes: [{lexeme: bas.bus, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bas}}, {surface: उशिरा,
+          lexeme: ushira, readings: {marathi-transcription: uśirā}}, {surface: आली, lexemes: [{lexeme: ye, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: ālī}},
+        {surface: तर, lexeme: tar, readings: {marathi-transcription: tar}}, {surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: उशिरा, lexeme: ushira, readings: {
+            marathi-transcription: uśirā}}, {surface: पोहोचेन, lexemes: [{lexeme: pohoc, base: true}, {lexeme: fut}, {lexeme: 1sg}], readings: {marathi-transcription: pohocen}}]
+      reverse: जर बस उशिरा आली तर मी उशिरा पोहोचेन.
+  translations:
+    en: If the bus (comes|is) late, (I will|I'll) (arrive|get there|be) late.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u09.23
+  node: mr.u09.if
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: जर मला वेळ मिळाली तर मी तुला फोन करेन.
+      tokens: [{surface: जर, lexeme: jar, readings: {marathi-transcription: jar}}, {surface: मला, lexemes: [{lexeme: mi, surface: म, base: true, feats: {Case: Obl}}, {lexeme: la, surface: ला}], readings: {
+            marathi-transcription: malā}}, {surface: वेळ, lexemes: [{lexeme: vel, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: veḷ}}, {surface: मिळाली, lexemes: [{lexeme: mil, base: true},
+            {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: miḷālī}}, {surface: तर, lexeme: tar, readings: {marathi-transcription: tar}}, {surface: मी, lexeme: mi, feats: {
+            Case: Nom}, readings: {marathi-transcription: mī}}, {surface: तुला, lexemes: [{lexeme: tu, surface: तु, base: true, feats: {Case: Obl}}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tulā}},
+        {surface: फोन, lexemes: [{lexeme: phon, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: phon}}, {surface: करेन, lexemes: [{lexeme: kar, base: true}, {lexeme: fut}, {lexeme: 1sg}],
+          readings: {marathi-transcription: karen}}]
+      reverse: जर मला वेळ मिळाली तर मी तुला फोन करेन.
+  translations:
+    en: If I (get|have|find) (|the )time, (I will|I'll) (phone|call|ring) you.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u09.24
+  node: mr.u09.if
+  forms:
+    mr-Deva/standard:
+      text: जर पाऊस पडला नाही तर आम्ही बागेत जाऊ.
+      tokens: [{surface: जर, lexeme: jar, readings: {marathi-transcription: jar}}, {surface: पाऊस, lexemes: [{lexeme: paus, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pāūs}}, {surface: पडला,
+          lexemes: [{lexeme: pad, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: paḍlā}}, {surface: नाही, lexemes: [{lexeme: nahi, base: true}, {lexeme: prs},
+            {lexeme: 3sg}], readings: {marathi-transcription: nāhī}}, {surface: तर, lexeme: tar, readings: {marathi-transcription: tar}}, {surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}},
+        {surface: बागेत, lexemes: [{lexeme: bag, surface: बागे, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: bāget}}, {surface: जाऊ, lexemes: [{lexeme: ja,
+              base: true}, {lexeme: fut}, {lexeme: 1pl}], readings: {marathi-transcription: jāū}}]
+      reverse: |-
+        जर पाऊस पडला नाही तर आम्ही बागेत जाऊ.
+        जर पाऊस पडला नाही तर आपण बागेत जाऊ.
+  translations:
+    en: If it (doesn't|does not) rain, (we will|we'll) go to the (garden|park).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u09.25
+  node: mr.u09.meet
+  forms:
+    mr-Deva/standard:
+      text: आपण उद्या भेटू.
+      tokens: [{surface: आपण, lexeme: apan, feats: {Case: Nom}, readings: {marathi-transcription: āpaṇ}}, {surface: उद्या, lexeme: udya, readings: {marathi-transcription: udyā}}, {surface: भेटू, lexemes: [
+            {lexeme: bhet, base: true}, {lexeme: fut}, {lexeme: 1pl}], readings: {marathi-transcription: bheṭū}}]
+      reverse: |-
+        आपण उद्या भेटू.
+        आम्ही उद्या भेटू.
+        उद्या भेटू.
+        उद्या आपण भेटू.
+  translations:
+    en: (We will|We'll|Let's) meet tomorrow.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u09.26
+  node: mr.u09.meet
+  forms:
+    mr-Deva/standard:
+      text: आम्ही सकाळी निघू आणि दुपारी पोहोचू.
+      tokens: [{surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: सकाळी, lexeme: sakali, readings: {marathi-transcription: sakāḷī}}, {surface: निघू, lexemes: [
+            {lexeme: nigh, base: true}, {lexeme: fut}, {lexeme: 1pl}], readings: {marathi-transcription: nighū}}, {surface: आणि, lexeme: ani, readings: {marathi-transcription: āṇi}}, {surface: दुपारी, lexeme: dupari,
+          readings: {marathi-transcription: dupārī}}, {surface: पोहोचू, lexemes: [{lexeme: pohoc, base: true}, {lexeme: fut}, {lexeme: 1pl}], readings: {marathi-transcription: pohocū}}]
+      reverse: |-
+        आम्ही सकाळी निघू आणि दुपारी पोहोचू.
+        आपण सकाळी निघू आणि दुपारी पोहोचू.
+        सकाळी निघू आणि दुपारी पोहोचू.
+        सकाळी आम्ही निघू आणि दुपारी पोहोचू.
+  translations:
+    en: (We will|We'll) (set out|leave|set off) in the morning and (arrive|get there) in the afternoon.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u09.27
+  node: mr.u09.meet
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तू कधी निघशील?
+      tokens: [{surface: तू, lexeme: tu, feats: {Case: Nom}, readings: {marathi-transcription: tū}}, {surface: कधी, lexeme: kadhi, readings: {marathi-transcription: kadhī}}, {surface: निघशील, lexemes: [
+            {lexeme: nigh, base: true}, {lexeme: fut}, {lexeme: 2sg}], readings: {marathi-transcription: nighśīl}}]
+      reverse: |-
+        तू कधी निघशील?
+        कधी निघशील?
+  translations:
+    en: When will you (set out|leave|set off)?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u09.28
+  node: mr.u09.meet
+  forms:
+    mr-Deva/standard:
+      text: ती मला स्टेशनवर भेटेल.
+      tokens: [{surface: ती, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}}, {surface: मला, lexemes: [{lexeme: mi, surface: म, base: true, feats: {Case: Obl}},
+            {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: स्टेशनवर, lexemes: [{lexeme: station, surface: स्टेशन, base: true}, {lexeme: obl.sg}, {lexeme: var, surface: वर}],
+          readings: {marathi-transcription: sṭeśanvar}}, {surface: भेटेल, lexemes: [{lexeme: bhet, base: true}, {lexeme: fut}, {lexeme: 3sg}], readings: {marathi-transcription: bheṭel}}]
+      reverse: ती मला स्टेशनवर भेटेल.
+  translations:
+    en: (She will|She'll) meet me at the station.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u09.29
+  node: mr.u09.meet
+  forms:
+    mr-Deva/standard:
+      text: आपण कुठे भेटू?
+      tokens: [{surface: आपण, lexeme: apan, feats: {Case: Nom}, readings: {marathi-transcription: āpaṇ}}, {surface: कुठे, lexeme: kuthe, readings: {marathi-transcription: kuṭhe}}, {surface: भेटू, lexemes: [
+            {lexeme: bhet, base: true}, {lexeme: fut}, {lexeme: 1pl}], readings: {marathi-transcription: bheṭū}}]
+      reverse: |-
+        आपण कुठे भेटू?
+        आम्ही कुठे भेटू?
+        कुठे भेटू?
+  translations:
+    en: Where (will we|shall we|should we) meet?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u09.30
+  node: mr.u09.meet
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: मी तुला तिथे भेटेन.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: तुला, lexemes: [{lexeme: tu, surface: तु, base: true, feats: {Case: Obl}}, {lexeme: la, surface: ला}],
+          readings: {marathi-transcription: tulā}}, {surface: तिथे, lexeme: tithe, readings: {marathi-transcription: tithe}}, {surface: भेटेन, lexemes: [{lexeme: bhet, base: true}, {lexeme: fut}, {lexeme: 1sg}],
+          readings: {marathi-transcription: bheṭen}}]
+      reverse: |-
+        मी तुला तिथे भेटेन.
+        तुला तिथे भेटेन.
+  translations:
+    en: (I will|I'll) meet you there.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u09.31
+  node: mr.u09.plans
+  forms:
+    mr-Deva/standard:
+      text: माझे काका उद्या येतील.
+      tokens: [{surface: माझे, lexemes: [{lexeme: maza, base: true}, {lexeme: m}, {lexeme: dir.pl}], readings: {marathi-transcription: mājhe}}, {surface: काका, lexemes: [{lexeme: kaka, base: true}, {lexeme: dir.pl}],
+          readings: {marathi-transcription: kākā}}, {surface: उद्या, lexeme: udya, readings: {marathi-transcription: udyā}}, {surface: येतील, lexemes: [{lexeme: ye, base: true}, {lexeme: fut}, {lexeme: 3pl}],
+          readings: {marathi-transcription: yetīl}}]
+      reverse: माझे काका उद्या येतील.
+  translations:
+    en: My uncle (will|'ll) come tomorrow.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u09.32
+  node: mr.u09.plans
+  forms:
+    mr-Deva/standard:
+      text: राहुल उद्या गाडीने येईल.
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: उद्या, lexeme: udya, readings: {marathi-transcription: udyā}},
+        {surface: गाडीने, lexemes: [{lexeme: gadi, surface: गाडी, base: true}, {lexeme: obl.sg}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: gāḍīne}}, {surface: येईल, lexemes: [{lexeme: ye,
+              base: true}, {lexeme: fut}, {lexeme: 3sg}], readings: {marathi-transcription: yeīl}}]
+      reverse: |-
+        राहुल उद्या गाडीने येईल.
+        उद्या राहुल गाडीने येईल.
+  translations:
+    en: Rahul (will|'ll) come by (car|train) tomorrow.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u09.33
+  node: mr.u09.plans
+  forms:
+    mr-Deva/standard:
+      text: आम्ही गावाला जाऊ.
+      tokens: [{surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: गावाला, lexemes: [{lexeme: gav, surface: गावा, base: true}, {lexeme: obl.sg}, {lexeme: la,
+              surface: ला}], readings: {marathi-transcription: gāvālā}}, {surface: जाऊ, lexemes: [{lexeme: ja, base: true}, {lexeme: fut}, {lexeme: 1pl}], readings: {marathi-transcription: jāū}}]
+      reverse: |-
+        आम्ही गावाला जाऊ.
+        आपण गावाला जाऊ.
+        गावाला जाऊ.
+  translations:
+    en: |-
+      We will go to the village.
+      (We will|We'll) go to [our] (village|home town).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u09.34
+  node: mr.u09.plans
+  forms:
+    mr-Deva/standard:
+      text: तिथे आम्ही एक दिवस राहू.
+      tokens: [{surface: तिथे, lexeme: tithe, readings: {marathi-transcription: tithe}}, {surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: एक, lexeme: ek,
+          readings: {marathi-transcription: ek}}, {surface: दिवस, lexemes: [{lexeme: divas, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: divas}}, {surface: राहू, lexemes: [{lexeme: rah,
+              base: true}, {lexeme: fut}, {lexeme: 1pl}], readings: {marathi-transcription: rāhū}}]
+      reverse: |-
+        तिथे आम्ही एक दिवस राहू.
+        तिथे आपण एक दिवस राहू.
+  translations:
+    en: (We will|We'll) stay there [for] (one|a) day.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u09.35
+  node: mr.u09.plans
+  forms:
+    mr-Deva/standard:
+      text: माझी आजी गावात राहते.
+      tokens: [{surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: mājhī}}, {surface: आजी, lexemes: [{lexeme: aji, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: ājī}}, {surface: गावात, lexemes: [{lexeme: gav, surface: गावा, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: gāvāt}},
+        {surface: राहते, lexemes: [{lexeme: rah, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: rāhte}}]
+      reverse: माझी आजी गावात राहते.
+  translations:
+    en: My (grandmother|grandma|granny) lives in the village.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u09.36
+  node: mr.u09.plans
+  forms:
+    mr-Deva/standard:
+      text: ती आम्हाला गावात भेटेल.
+      tokens: [{surface: ती, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}}, {surface: आम्हाला, lexemes: [{lexeme: amhi, surface: आम्हा, base: true, feats: {
+                Case: Obl}}, {lexeme: la, surface: ला}], readings: {marathi-transcription: āmhālā}}, {surface: गावात, lexemes: [{lexeme: gav, surface: गावा, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}],
+          readings: {marathi-transcription: gāvāt}}, {surface: भेटेल, lexemes: [{lexeme: bhet, base: true}, {lexeme: fut}, {lexeme: 3sg}], readings: {marathi-transcription: bheṭel}}]
+      reverse: ती आम्हाला गावात भेटेल.
+  translations:
+    en: (She will|She'll) meet us in the village.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+stories:
+- id: mr.story.u09
+  node: mr.u09.story
+  title:
+    en: A trip to the village
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+  characters:
+  - id: amit
+    name:
+      mr-Deva/standard: अमित
+  - id: priya
+    name:
+      mr-Deva/standard: प्रिया
+  steps:
+  - line:
+      speaker: amit
+      forms:
+        mr-Deva/standard:
+          text: प्रिया, आपण उद्या गावाला जाऊ का?
+          tokens: [{surface: प्रिया, lexemes: [{lexeme: priya, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: priyā}}, {surface: आपण, lexeme: apan, feats: {Case: Nom}, readings: {marathi-transcription: āpaṇ}},
+            {surface: उद्या, lexeme: udya, readings: {marathi-transcription: udyā}}, {surface: गावाला, lexemes: [{lexeme: gav, surface: गावा, base: true}, {lexeme: obl.sg}, {lexeme: la, surface: ला}], readings: {
+                marathi-transcription: gāvālā}}, {surface: जाऊ, lexemes: [{lexeme: ja, base: true}, {lexeme: fut}, {lexeme: 1pl}], readings: {marathi-transcription: jāū}}, {surface: का, lexeme: ka.q, readings: {
+                marathi-transcription: kā}}]
+      translations:
+        en: Priya, shall we go to the village tomorrow?
+  - line:
+      speaker: priya
+      forms:
+        mr-Deva/standard:
+          text: हो! माझी आजी तिथे राहते.
+          tokens: [{surface: हो, lexeme: ho.yes, readings: {marathi-transcription: ho}}, {surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: mājhī}},
+            {surface: आजी, lexemes: [{lexeme: aji, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: ājī}}, {surface: तिथे, lexeme: tithe, readings: {marathi-transcription: tithe}}, {surface: राहते,
+              lexemes: [{lexeme: rah, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: rāhte}}]
+      translations:
+        en: Yes! My grandmother lives there.
+  - line:
+      speaker: amit
+      forms:
+        mr-Deva/standard:
+          text: आपण कधी निघू?
+          tokens: [{surface: आपण, lexeme: apan, feats: {Case: Nom}, readings: {marathi-transcription: āpaṇ}}, {surface: कधी, lexeme: kadhi, readings: {marathi-transcription: kadhī}}, {surface: निघू, lexemes: [
+                {lexeme: nigh, base: true}, {lexeme: fut}, {lexeme: 1pl}], readings: {marathi-transcription: nighū}}]
+      translations:
+        en: When shall we set out?
+  - line:
+      speaker: priya
+      forms:
+        mr-Deva/standard:
+          text: आपण सकाळी लवकर निघू आणि दुपारी पोहोचू.
+          tokens: [{surface: आपण, lexeme: apan, feats: {Case: Nom}, readings: {marathi-transcription: āpaṇ}}, {surface: सकाळी, lexeme: sakali, readings: {marathi-transcription: sakāḷī}}, {surface: लवकर,
+              lexeme: lavkar, readings: {marathi-transcription: lavkar}}, {surface: निघू, lexemes: [{lexeme: nigh, base: true}, {lexeme: fut}, {lexeme: 1pl}], readings: {marathi-transcription: nighū}},
+            {surface: आणि, lexeme: ani, readings: {marathi-transcription: āṇi}}, {surface: दुपारी, lexeme: dupari, readings: {marathi-transcription: dupārī}}, {surface: पोहोचू, lexemes: [{lexeme: pohoc,
+                  base: true}, {lexeme: fut}, {lexeme: 1pl}], readings: {marathi-transcription: pohocū}}]
+      translations:
+        en: We will set out early in the morning and arrive in the afternoon.
+  - line:
+      speaker: amit
+      forms:
+        mr-Deva/standard:
+          text: जर पाऊस पडला तर?
+          tokens: [{surface: जर, lexeme: jar, readings: {marathi-transcription: jar}}, {surface: पाऊस, lexemes: [{lexeme: paus, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pāūs}},
+            {surface: पडला, lexemes: [{lexeme: pad, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: paḍlā}}, {surface: तर, lexeme: tar, readings: {marathi-transcription: tar}}]
+      translations:
+        en: And if it rains?
+  - line:
+      speaker: priya
+      forms:
+        mr-Deva/standard:
+          text: जर पाऊस पडला तर आपण गाडीने जाऊ.
+          tokens: [{surface: जर, lexeme: jar, readings: {marathi-transcription: jar}}, {surface: पाऊस, lexemes: [{lexeme: paus, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pāūs}},
+            {surface: पडला, lexemes: [{lexeme: pad, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: paḍlā}}, {surface: तर, lexeme: tar, readings: {marathi-transcription: tar}},
+            {surface: आपण, lexeme: apan, feats: {Case: Nom}, readings: {marathi-transcription: āpaṇ}}, {surface: गाडीने, lexemes: [{lexeme: gadi, surface: गाडी, base: true}, {lexeme: obl.sg}, {lexeme: ne,
+                  surface: ने}], readings: {marathi-transcription: gāḍīne}}, {surface: जाऊ, lexemes: [{lexeme: ja, base: true}, {lexeme: fut}, {lexeme: 1pl}], readings: {marathi-transcription: jāū}}]
+      translations:
+        en: If it rains, we will go by car.
+  - line:
+      speaker: amit
+      forms:
+        mr-Deva/standard:
+          text: बरं. मी तुला सकाळी स्टेशनवर भेटेन.
+          tokens: [{surface: बरं, lexeme: bara, readings: {marathi-transcription: baraṁ}}, {surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: तुला, lexemes: [
+                {lexeme: tu, surface: तु, base: true, feats: {Case: Obl}}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tulā}}, {surface: सकाळी, lexeme: sakali, readings: {marathi-transcription: sakāḷī}},
+            {surface: स्टेशनवर, lexemes: [{lexeme: station, surface: स्टेशन, base: true}, {lexeme: obl.sg}, {lexeme: var, surface: वर}], readings: {marathi-transcription: sṭeśanvar}}, {surface: भेटेन, lexemes: [
+                {lexeme: bhet, base: true}, {lexeme: fut}, {lexeme: 1sg}], readings: {marathi-transcription: bheṭen}}]
+      translations:
+        en: All right. I will meet you at the station in the morning.
+  - choose:
+      prompt:
+        en: Who lives in the village?
+      options:
+      - en: Priya's grandmother
+      - en: Amit's uncle
+      - en: Priya's brother
+      answer: 0
+  - choose:
+      prompt:
+        en: When will they set out?
+      options:
+      - en: Early in the morning
+      - en: In the evening
+      - en: At night
+      answer: 0
+scenarios:
+- id: mr.prakash
+  after: mr.u09.plans
+  title:
+    en: A trip to the village
+  setting:
+    en: A tea stall in Satara. Your friend is planning a weekend visit to his family's village and has invited you.
+  character:
+    en: Prakash, an enthusiastic friend who has a plan for everything and worries about the weather.
+  goal:
+    en: Say what you will do tomorrow, where you will meet and when, and what you will do if it rains.

@@ -1,0 +1,33 @@
+# A Latin transcription of Marathi as the word is said, in ISO 15919's letters, with no schwa the word does not say
+# (profiles/mr-Latn.transcription.yaml, which says how it is written; docs/rules/mr.md). The mr course shows it as ruby
+# over its Devanagari words, off until the learner turns it on, then over every word or the words still new; its
+# alphabet track reads letters and words in it. It is shown, never asked: no `answer`, so no card offers or grades it.
+# Its readings are pinned on every token from the token's lexical form (`nabu readings ../courses/mr --scheme
+# marathi-transcription`), and the compiler checks them (`form.reading`). Proposed by Claude (ADR 0169): REVIEW.
+id: marathi-transcription
+# What the UI calls the scheme, by language (ADR 0109). The translations are an LLM's drafts, made for the draft UI
+# catalogs (ADR 0070), and await review as those do.
+names:
+  en:
+    scheme: Transcription
+  ar:
+    scheme: "النقحرة اللاتينية"
+    provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+  fa:
+    scheme: "آوانویسی لاتین"
+    provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+  uz:
+    scheme: "Lotin transkripsiyasi"
+    provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+  uz-Cyrl:
+    scheme: "Лотин транскрипцияси"
+    provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+  zh-Hant-HK:
+    scheme: "拉丁轉寫"
+    provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+language: mr
+lang: mr-Latn
+# The orthography whose `spell` writes a reading from a lexical form, against which the compiler checks the pinned ones.
+latin: mr-Latn/transcription
+# Devanagari's letters line up with the sounds but for the schwa: one reading over the word.
+ruby: word

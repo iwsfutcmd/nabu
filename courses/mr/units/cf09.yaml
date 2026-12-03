@@ -1,0 +1,231 @@
+# Closed-first track, unit 9 (mr; docs/rules/mr-closed.md): -ने, by, on the doer of a verb with an object in the past
+# (त्याने, तिने, राहुलने; मी and आम्ही take none), the verb agreeing with its object (Deshpande & Salpekar p. 47); काही,
+# something, some; कसा, how; असे, like this; का, why (p. 68).
+# Written by the course's generator (reference library: nabu/notes/mr/generator); drafted by an LLM, every sentence REVIEW.
+id: cf09
+title:
+  en: Who did it?
+cefr: A1
+nodes:
+- id: mr.cf09.ate
+  kind: lesson
+  introduces:
+  - lexeme:amba
+  - lexeme:kha
+  - lexeme:ne
+  - lexeme:vac
+  - lexeme:kar
+- id: mr.cf09.something
+  kind: lesson
+  introduces:
+  - lexeme:kahi
+- id: mr.cf09.how
+  kind: lesson
+  introduces:
+  - lexeme:kasa
+- id: mr.cf09.why
+  kind: lesson
+  introduces:
+  - lexeme:ase
+  - lexeme:ka.why
+sentences:
+- id: s.cf09.1
+  node: mr.cf09.ate
+  forms:
+    mr-Deva/standard:
+      text: मी आंबा खाल्ला.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: आंबा, lexemes: [{lexeme: amba, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: āṁbā}},
+        {surface: खाल्ला, lexemes: [{lexeme: kha, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: khāllā}}]
+      reverse: मी आंबा खाल्ला.
+  translations:
+    en: I ate (a|the) mango.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf09.2
+  node: mr.cf09.ate
+  forms:
+    mr-Deva/standard:
+      text: त्याने पुस्तक वाचले.
+      tokens: [{surface: त्याने, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Case: Obl, Gender: Masc, Number: Sing}}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tyāne}},
+        {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: वाचले, lexemes: [{lexeme: vac, base: true}, {lexeme: pst}, {lexeme: n},
+            {lexeme: 3sg}], readings: {marathi-transcription: vācle}}]
+      reverse: त्याने पुस्तक वाचले.
+  translations:
+    en: He read (the|a) book.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf09.3
+  node: mr.cf09.ate
+  forms:
+    mr-Deva/standard:
+      text: तिने काय केले?
+      tokens: [{surface: तिने, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Case: Obl, Gender: Fem, Number: Sing}}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tine}}, {surface: काय,
+          lexeme: kay, feats: {Case: Nom}, readings: {marathi-transcription: kāy}}, {surface: केले, lexemes: [{lexeme: kar, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: kele}}]
+      reverse: तिने काय केले?
+  translations:
+    en: What did she do?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf09.4
+  node: mr.cf09.ate
+  forms:
+    mr-Deva/standard:
+      text: राहुलने काय खाल्ले?
+      tokens: [{surface: राहुलने, lexemes: [{lexeme: rahul, surface: राहुल, base: true}, {lexeme: obl.sg}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: rāhulne}}, {surface: काय, lexeme: kay,
+          feats: {Case: Nom}, readings: {marathi-transcription: kāy}}, {surface: खाल्ले, lexemes: [{lexeme: kha, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: khālle}}]
+      reverse: राहुलने काय खाल्ले?
+  translations:
+    en: What did Rahul eat?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf09.5
+  node: mr.cf09.ate
+  forms:
+    mr-Deva/standard:
+      text: त्यांनी पुस्तके वाचली.
+      tokens: [{surface: त्यांनी, lexemes: [{lexeme: to, surface: त्यां, base: true, feats: {Case: Obl, Number: Plur}}, {lexeme: ne, surface: नी}], readings: {marathi-transcription: tyāṁnī}}, {surface: पुस्तके,
+          lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: pustake}}, {surface: वाचली, lexemes: [{lexeme: vac, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3pl}],
+          readings: {marathi-transcription: vāclī}}]
+      reverse: त्यांनी पुस्तके वाचली.
+  translations:
+    en: They read the books.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf09.6
+  node: mr.cf09.something
+  forms:
+    mr-Deva/standard:
+      text: मी काही खाल्ले नाही.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: काही, lexeme: kahi, feats: {Case: Nom}, readings: {marathi-transcription: kāhī}}, {surface: खाल्ले,
+          lexemes: [{lexeme: kha, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: khālle}}, {surface: नाही, lexemes: [{lexeme: nahi, base: true}, {lexeme: prs},
+            {lexeme: 3sg}], readings: {marathi-transcription: nāhī}}]
+      reverse: मी काही खाल्ले नाही.
+  translations:
+    en: (I didn't|I did not) eat anything.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf09.7
+  node: mr.cf09.something
+  forms:
+    mr-Deva/standard:
+      text: माझ्याकडे काही पुस्तके आहेत.
+      tokens: [{surface: माझ्याकडे, lexemes: [{lexeme: maza, surface: माझ्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: mājhyākaḍe}}, {
+          surface: काही, lexeme: kahi, feats: {Case: Nom}, readings: {marathi-transcription: kāhī}}, {surface: पुस्तके, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: pustake}},
+        {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
+      reverse: माझ्याकडे काही पुस्तके आहेत.
+  translations:
+    en: (I have|I've got) (some|a few) books.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf09.8
+  node: mr.cf09.something
+  forms:
+    mr-Deva/standard:
+      text: त्याने काही केले का?
+      tokens: [{surface: त्याने, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Case: Obl, Gender: Masc, Number: Sing}}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tyāne}},
+        {surface: काही, lexeme: kahi, feats: {Case: Nom}, readings: {marathi-transcription: kāhī}}, {surface: केले, lexemes: [{lexeme: kar, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {
+            marathi-transcription: kele}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: त्याने काही केले का?
+  translations:
+    en: Did he do (something|anything)?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf09.9
+  node: mr.cf09.how
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तू कसा आहेस?
+      tokens: [{surface: तू, lexeme: tu, feats: {Case: Nom}, readings: {marathi-transcription: tū}}, {surface: कसा, lexemes: [{lexeme: kasa, base: true}, {lexeme: m}, {lexeme: dir.sg}], readings: {marathi-transcription: kasā}},
+        {surface: आहेस, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 2sg}], readings: {marathi-transcription: āhes}}]
+      reverse: |-
+        तू कसा आहेस?
+        कसा आहेस?
+  translations:
+    en: How are you?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf09.10
+  node: mr.cf09.how
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तू कशी आहेस?
+      tokens: [{surface: तू, lexeme: tu, feats: {Case: Nom}, readings: {marathi-transcription: tū}}, {surface: कशी, lexemes: [{lexeme: kasa, base: true}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: kaśī}},
+        {surface: आहेस, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 2sg}], readings: {marathi-transcription: āhes}}]
+      reverse: |-
+        तू कशी आहेस?
+        कशी आहेस?
+  translations:
+    en: How are you?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf09.11
+  node: mr.cf09.how
+  tags:
+  - {persons: {addressee: pl}}
+  forms:
+    mr-Deva/standard:
+      text: तुम्ही कसे आहात?
+      tokens: [{surface: तुम्ही, lexeme: tumhi, feats: {Case: Nom}, readings: {marathi-transcription: tumhī}}, {surface: कसे, lexemes: [{lexeme: kasa, base: true}, {lexeme: m}, {lexeme: dir.pl}], readings: {
+            marathi-transcription: kase}}, {surface: आहात, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 2pl}], readings: {marathi-transcription: āhāt}}]
+      reverse: |-
+        तुम्ही कसे आहात?
+        कसे आहात?
+  translations:
+    en: How are you(| all)?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf09.12
+  node: mr.cf09.how
+  forms:
+    mr-Deva/standard:
+      text: हे पुस्तक कसे आहे?
+      tokens: [{surface: हे, lexeme: ha, feats: {Case: Nom, Gender: Neut, Number: Sing}, readings: {marathi-transcription: he}}, {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: pustak}}, {surface: कसे, lexemes: [{lexeme: kasa, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: kase}}, {surface: आहे, lexemes: [
+            {lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: हे पुस्तक कसे आहे?
+  translations:
+    en: (How is this book|What is this book like|What's this book like)?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf09.13
+  node: mr.cf09.why
+  tags:
+  - {persons: {speaker: m}}
+  forms:
+    mr-Deva/standard:
+      text: मी असे बोलतो.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: असे, lexeme: ase, readings: {marathi-transcription: ase}}, {surface: बोलतो, lexemes: [{lexeme: bol,
+              base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 1sg}], readings: {marathi-transcription: bolto}}]
+      reverse: मी असे बोलतो.
+  translations:
+    en: I (speak|talk|say it) like this.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf09.14
+  node: mr.cf09.why
+  tags:
+  - {persons: {addressee: m, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तू का आलास?
+      tokens: [{surface: तू, lexeme: tu, feats: {Case: Nom}, readings: {marathi-transcription: tū}}, {surface: का, lexeme: ka.why, readings: {marathi-transcription: kā}}, {surface: आलास, lexemes: [{lexeme: ye,
+              base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 2sg}], readings: {marathi-transcription: ālās}}]
+      reverse: |-
+        तू का आलास?
+        का आलास?
+  translations:
+    en: Why did you come?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf09.15
+  node: mr.cf09.why
+  forms:
+    mr-Deva/standard:
+      text: तो इथे का आहे?
+      tokens: [{surface: तो, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: to}}, {surface: इथे, lexeme: ithe, readings: {marathi-transcription: ithe}}, {
+          surface: का, lexeme: ka.why, readings: {marathi-transcription: kā}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: तो इथे का आहे?
+  translations:
+    en: (Why is he|Why's he) here?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf09.16
+  node: mr.cf09.why
+  forms:
+    mr-Deva/standard:
+      text: तिने असे केले.
+      tokens: [{surface: तिने, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Case: Obl, Gender: Fem, Number: Sing}}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: tine}}, {surface: असे,
+          lexeme: ase, readings: {marathi-transcription: ase}}, {surface: केले, lexemes: [{lexeme: kar, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: kele}}]
+      reverse: तिने असे केले.
+  translations:
+    en: She did (it|that) (like this|this way).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
