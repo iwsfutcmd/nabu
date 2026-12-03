@@ -1,0 +1,677 @@
+# yue's closed-first track (ADR 0162), unit 4: the numbers one to ten, 兩 (two, before a classifier) beside 二, and
+# the classifiers for animals (隻), drinks (杯), flat things (張), clothes (件), long things (條), pairs (對) and bowls
+# (碗); 幾 and 幾多 (how many). M&Y 6.1.4 (pp. 113–125), 21 (pp. 444–451).
+# Written by the track's generator (reference library: nabu/notes/yue/closed); drafted by an LLM, every sentence REVIEW.
+id: cf04
+title:
+  en: Counting things
+cefr: A1
+nodes:
+- id: yue.cf04.one-to-five
+  kind: lesson
+  introduces:
+  - lexeme:二
+  - lexeme:三
+  - lexeme:兩
+  - lexeme:貓
+  - lexeme:隻
+  - lexeme:四
+  - lexeme:五
+- id: yue.cf04.cups
+  kind: lesson
+  introduces:
+  - lexeme:杯
+  - lexeme:六
+  - lexeme:飯
+  - lexeme:碗
+  - lexeme:七
+- id: yue.cf04.clothes
+  kind: lesson
+  introduces:
+  - lexeme:衫
+  - lexeme:件
+  - lexeme:八
+  - lexeme:褲
+  - lexeme:條
+  - lexeme:鞋
+  - lexeme:對
+  - lexeme:九
+  - lexeme:飛
+  - lexeme:十
+  - lexeme:張
+- id: yue.cf04.how-many
+  kind: lesson
+  introduces:
+  - lexeme:幾
+  - lexeme:幾多
+sentences:
+- id: s.cf04.1
+  node: yue.cf04.one-to-five
+  forms:
+    yue-Hant-HK/standard:
+      text: 二
+      tokens: [{surface: 二, lexeme: 二, readings: {jyutping: ji6}}]
+      reverse: 二
+    yue-Latn/jyutping:
+      text: ji6
+      tokens: [{surface: ji6, lexeme: 二, readings: {characters: 二}}]
+      reverse: ji6
+  translations:
+    en: Two
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf04.2
+  node: yue.cf04.one-to-five
+  forms:
+    yue-Hant-HK/standard:
+      text: 三
+      tokens: [{surface: 三, lexeme: 三, readings: {jyutping: saam1}}]
+      reverse: 三
+    yue-Latn/jyutping:
+      text: saam1
+      tokens: [{surface: saam1, lexeme: 三, readings: {characters: 三}}]
+      reverse: saam1
+  translations:
+    en: Three
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf04.3
+  node: yue.cf04.one-to-five
+  forms:
+    yue-Hant-HK/standard:
+      text: 三個人
+      tokens: [{surface: 三, lexeme: 三, readings: {jyutping: saam1}}, {surface: 個, lexeme: 個, readings: {jyutping: go3}}, {surface: 人, lexeme: 人, readings: {jyutping: jan4}}]
+      reverse: 三個人
+    yue-Latn/jyutping:
+      text: saam1 go3 jan4
+      tokens: [{surface: saam1, lexeme: 三, readings: {characters: 三}}, {surface: go3, lexeme: 個, readings: {characters: 個}}, {surface: jan4, lexeme: 人, readings: {characters: 人}}]
+      reverse: saam1 go3 jan4
+  translations:
+    en: Three people
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf04.4
+  node: yue.cf04.one-to-five
+  forms:
+    yue-Hant-HK/standard:
+      text: 兩個人
+      tokens: [{surface: 兩, lexeme: 兩, readings: {jyutping: loeng5}}, {surface: 個, lexeme: 個, readings: {jyutping: go3}}, {surface: 人, lexeme: 人, readings: {jyutping: jan4}}]
+      reverse: 兩個人
+    yue-Latn/jyutping:
+      text: loeng5 go3 jan4
+      tokens: [{surface: loeng5, lexeme: 兩, readings: {characters: 兩}}, {surface: go3, lexeme: 個, readings: {characters: 個}}, {surface: jan4, lexeme: 人, readings: {characters: 人}}]
+      reverse: loeng5 go3 jan4
+  translations:
+    en: Two people
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf04.5
+  node: yue.cf04.one-to-five
+  forms:
+    yue-Hant-HK/standard:
+      text: 貓
+      tokens: [{surface: 貓, lexeme: 貓, readings: {jyutping: maau1}}]
+      reverse: 貓
+    yue-Latn/jyutping:
+      text: maau1
+      tokens: [{surface: maau1, lexeme: 貓, readings: {characters: 貓}}]
+      reverse: maau1
+  translations:
+    en: |-
+      Cat
+      Cats
+      A cat
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf04.6
+  node: yue.cf04.one-to-five
+  forms:
+    yue-Hant-HK/standard:
+      text: 一隻貓
+      tokens: [{surface: 一, lexeme: 一, readings: {jyutping: jat1}}, {surface: 隻, lexeme: 隻, readings: {jyutping: zek3}}, {surface: 貓, lexeme: 貓, readings: {jyutping: maau1}}]
+      reverse: 一隻貓
+    yue-Latn/jyutping:
+      text: jat1 zek3 maau1
+      tokens: [{surface: jat1, lexeme: 一, readings: {characters: 一}}, {surface: zek3, lexeme: 隻, readings: {characters: 隻}}, {surface: maau1, lexeme: 貓, readings: {characters: 貓}}]
+      reverse: jat1 zek3 maau1
+  translations:
+    en: |-
+      One cat
+      A cat
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf04.7
+  node: yue.cf04.one-to-five
+  forms:
+    yue-Hant-HK/standard:
+      text: 四隻貓
+      tokens: [{surface: 四, lexeme: 四, readings: {jyutping: sei3}}, {surface: 隻, lexeme: 隻, readings: {jyutping: zek3}}, {surface: 貓, lexeme: 貓, readings: {jyutping: maau1}}]
+      reverse: 四隻貓
+    yue-Latn/jyutping:
+      text: sei3 zek3 maau1
+      tokens: [{surface: sei3, lexeme: 四, readings: {characters: 四}}, {surface: zek3, lexeme: 隻, readings: {characters: 隻}}, {surface: maau1, lexeme: 貓, readings: {characters: 貓}}]
+      reverse: sei3 zek3 maau1
+  translations:
+    en: Four cats
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf04.8
+  node: yue.cf04.one-to-five
+  forms:
+    yue-Hant-HK/standard:
+      text: 我有兩隻貓。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 有, lexeme: 有, readings: {jyutping: jau5}}, {surface: 兩, lexeme: 兩, readings: {jyutping: loeng5}}, {surface: 隻, lexeme: 隻, readings: {
+            jyutping: zek3}}, {surface: 貓, lexeme: 貓, readings: {jyutping: maau1}}]
+      reverse: 我有兩隻貓
+    yue-Latn/jyutping:
+      text: ngo5 jau5 loeng5 zek3 maau1.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: jau5, lexeme: 有, readings: {characters: 有}}, {surface: loeng5, lexeme: 兩, readings: {characters: 兩}}, {surface: zek3, lexeme: 隻, readings: {characters: 隻}}, {surface: maau1, lexeme: 貓, readings: {characters: 貓}}]
+      reverse: ngo5 jau5 loeng5 zek3 maau1
+  translations:
+    en: I have two cats.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf04.9
+  node: yue.cf04.one-to-five
+  forms:
+    yue-Hant-HK/standard:
+      text: 五本書
+      tokens: [{surface: 五, lexeme: 五, readings: {jyutping: ng5}}, {surface: 本, lexeme: 本, readings: {jyutping: bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}]
+      reverse: 五本書
+    yue-Latn/jyutping:
+      text: ng5 bun2 syu1
+      tokens: [{surface: ng5, lexeme: 五, readings: {characters: 五}}, {surface: bun2, lexeme: 本, readings: {characters: 本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}]
+      reverse: ng5 bun2 syu1
+  translations:
+    en: Five books
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf04.10
+  node: yue.cf04.cups
+  forms:
+    yue-Hant-HK/standard:
+      text: 一杯茶
+      tokens: [{surface: 一, lexeme: 一, readings: {jyutping: jat1}}, {surface: 杯, lexeme: 杯, readings: {jyutping: bui1}}, {surface: 茶, lexeme: 茶, readings: {jyutping: caa4}}]
+      reverse: 一杯茶
+    yue-Latn/jyutping:
+      text: jat1 bui1 caa4
+      tokens: [{surface: jat1, lexeme: 一, readings: {characters: 一}}, {surface: bui1, lexeme: 杯, readings: {characters: 杯}}, {surface: caa4, lexeme: 茶, readings: {characters: 茶}}]
+      reverse: jat1 bui1 caa4
+  translations:
+    en: |-
+      A cup of tea
+      One cup of tea
+      A tea
+      One tea
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf04.11
+  node: yue.cf04.cups
+  forms:
+    yue-Hant-HK/standard:
+      text: 兩杯茶
+      tokens: [{surface: 兩, lexeme: 兩, readings: {jyutping: loeng5}}, {surface: 杯, lexeme: 杯, readings: {jyutping: bui1}}, {surface: 茶, lexeme: 茶, readings: {jyutping: caa4}}]
+      reverse: 兩杯茶
+    yue-Latn/jyutping:
+      text: loeng5 bui1 caa4
+      tokens: [{surface: loeng5, lexeme: 兩, readings: {characters: 兩}}, {surface: bui1, lexeme: 杯, readings: {characters: 杯}}, {surface: caa4, lexeme: 茶, readings: {characters: 茶}}]
+      reverse: loeng5 bui1 caa4
+  translations:
+    en: |-
+      Two cups of tea
+      Two teas
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf04.12
+  node: yue.cf04.cups
+  forms:
+    yue-Hant-HK/standard:
+      text: 六杯咖啡
+      tokens: [{surface: 六, lexeme: 六, readings: {jyutping: luk6}}, {surface: 杯, lexeme: 杯, readings: {jyutping: bui1}}, {surface: 咖啡, lexeme: 咖啡, readings: {jyutping: gaa3 fe1}}]
+      reverse: 六杯咖啡
+    yue-Latn/jyutping:
+      text: luk6 bui1 gaa3 fe1
+      tokens: [{surface: luk6, lexeme: 六, readings: {characters: 六}}, {surface: bui1, lexeme: 杯, readings: {characters: 杯}}, {surface: gaa3 fe1, lexeme: 咖啡, readings: {characters: 咖啡}}]
+      reverse: luk6 bui1 gaa3 fe1
+  translations:
+    en: |-
+      Six cups of coffee
+      Six coffees
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf04.13
+  node: yue.cf04.cups
+  forms:
+    yue-Hant-HK/standard:
+      text: 飯
+      tokens: [{surface: 飯, lexeme: 飯, readings: {jyutping: faan6}}]
+      reverse: 飯
+    yue-Latn/jyutping:
+      text: faan6
+      tokens: [{surface: faan6, lexeme: 飯, readings: {characters: 飯}}]
+      reverse: faan6
+  translations:
+    en: |-
+      Rice
+      A meal
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf04.14
+  node: yue.cf04.cups
+  forms:
+    yue-Hant-HK/standard:
+      text: 一碗飯
+      tokens: [{surface: 一, lexeme: 一, readings: {jyutping: jat1}}, {surface: 碗, lexeme: 碗, readings: {jyutping: wun2}}, {surface: 飯, lexeme: 飯, readings: {jyutping: faan6}}]
+      reverse: 一碗飯
+    yue-Latn/jyutping:
+      text: jat1 wun2 faan6
+      tokens: [{surface: jat1, lexeme: 一, readings: {characters: 一}}, {surface: wun2, lexeme: 碗, readings: {characters: 碗}}, {surface: faan6, lexeme: 飯, readings: {characters: 飯}}]
+      reverse: jat1 wun2 faan6
+  translations:
+    en: |-
+      A bowl of rice
+      One bowl of rice
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf04.15
+  node: yue.cf04.cups
+  forms:
+    yue-Hant-HK/standard:
+      text: 七碗飯
+      tokens: [{surface: 七, lexeme: 七, readings: {jyutping: cat1}}, {surface: 碗, lexeme: 碗, readings: {jyutping: wun2}}, {surface: 飯, lexeme: 飯, readings: {jyutping: faan6}}]
+      reverse: 七碗飯
+    yue-Latn/jyutping:
+      text: cat1 wun2 faan6
+      tokens: [{surface: cat1, lexeme: 七, readings: {characters: 七}}, {surface: wun2, lexeme: 碗, readings: {characters: 碗}}, {surface: faan6, lexeme: 飯, readings: {characters: 飯}}]
+      reverse: cat1 wun2 faan6
+  translations:
+    en: Seven bowls of rice
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf04.16
+  node: yue.cf04.cups
+  forms:
+    yue-Hant-HK/standard:
+      text: 有冇兩碗飯呀？
+      tokens: [{surface: 有, lexeme: 有, readings: {jyutping: jau5}}, {surface: 冇, lexeme: 冇, readings: {jyutping: mou5}}, {surface: 兩, lexeme: 兩, readings: {jyutping: loeng5}}, {surface: 碗, lexeme: 碗, readings: {
+            jyutping: wun2}}, {surface: 飯, lexeme: 飯, readings: {jyutping: faan6}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 有冇兩碗飯[呀]
+    yue-Latn/jyutping:
+      text: jau5 mou5 loeng5 wun2 faan6 aa3?
+      tokens: [{surface: jau5, lexeme: 有, readings: {characters: 有}}, {surface: mou5, lexeme: 冇, readings: {characters: 冇}}, {surface: loeng5, lexeme: 兩, readings: {characters: 兩}}, {surface: wun2, lexeme: 碗, readings: {characters: 碗}}, {surface: faan6, lexeme: 飯, readings: {characters: 飯}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: jau5 mou5 loeng5 wun2 faan6 [(aa3|aa4)]
+  translations:
+    en: |-
+      Are there two bowls of rice?
+      Do you have two bowls of rice?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf04.17
+  node: yue.cf04.clothes
+  forms:
+    yue-Hant-HK/standard:
+      text: 衫
+      tokens: [{surface: 衫, lexeme: 衫, readings: {jyutping: saam1}}]
+      reverse: 衫
+    yue-Latn/jyutping:
+      text: saam1
+      tokens: [{surface: saam1, lexeme: 衫, readings: {characters: 衫}}]
+      reverse: saam1
+  translations:
+    en: |-
+      Shirt
+      Clothes
+      Top
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf04.18
+  node: yue.cf04.clothes
+  forms:
+    yue-Hant-HK/standard:
+      text: 一件衫
+      tokens: [{surface: 一, lexeme: 一, readings: {jyutping: jat1}}, {surface: 件, lexeme: 件, readings: {jyutping: gin6}}, {surface: 衫, lexeme: 衫, readings: {jyutping: saam1}}]
+      reverse: 一件衫
+    yue-Latn/jyutping:
+      text: jat1 gin6 saam1
+      tokens: [{surface: jat1, lexeme: 一, readings: {characters: 一}}, {surface: gin6, lexeme: 件, readings: {characters: 件}}, {surface: saam1, lexeme: 衫, readings: {characters: 衫}}]
+      reverse: jat1 gin6 saam1
+  translations:
+    en: |-
+      A shirt
+      One shirt
+      A top
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf04.19
+  node: yue.cf04.clothes
+  forms:
+    yue-Hant-HK/standard:
+      text: 八件衫
+      tokens: [{surface: 八, lexeme: 八, readings: {jyutping: baat3}}, {surface: 件, lexeme: 件, readings: {jyutping: gin6}}, {surface: 衫, lexeme: 衫, readings: {jyutping: saam1}}]
+      reverse: 八件衫
+    yue-Latn/jyutping:
+      text: baat3 gin6 saam1
+      tokens: [{surface: baat3, lexeme: 八, readings: {characters: 八}}, {surface: gin6, lexeme: 件, readings: {characters: 件}}, {surface: saam1, lexeme: 衫, readings: {characters: 衫}}]
+      reverse: baat3 gin6 saam1
+  translations:
+    en: |-
+      Eight shirts
+      Eight tops
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf04.20
+  node: yue.cf04.clothes
+  forms:
+    yue-Hant-HK/standard:
+      text: 褲
+      tokens: [{surface: 褲, lexeme: 褲, readings: {jyutping: fu3}}]
+      reverse: 褲
+    yue-Latn/jyutping:
+      text: fu3
+      tokens: [{surface: fu3, lexeme: 褲, readings: {characters: 褲}}]
+      reverse: fu3
+  translations:
+    en: |-
+      Trousers
+      Pants
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf04.21
+  node: yue.cf04.clothes
+  forms:
+    yue-Hant-HK/standard:
+      text: 一條褲
+      tokens: [{surface: 一, lexeme: 一, readings: {jyutping: jat1}}, {surface: 條, lexeme: 條, readings: {jyutping: tiu4}}, {surface: 褲, lexeme: 褲, readings: {jyutping: fu3}}]
+      reverse: 一條褲
+    yue-Latn/jyutping:
+      text: jat1 tiu4 fu3
+      tokens: [{surface: jat1, lexeme: 一, readings: {characters: 一}}, {surface: tiu4, lexeme: 條, readings: {characters: 條}}, {surface: fu3, lexeme: 褲, readings: {characters: 褲}}]
+      reverse: jat1 tiu4 fu3
+  translations:
+    en: |-
+      A pair of trousers
+      One pair of trousers
+      A pair of pants
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf04.22
+  node: yue.cf04.clothes
+  forms:
+    yue-Hant-HK/standard:
+      text: 鞋
+      tokens: [{surface: 鞋, lexeme: 鞋, readings: {jyutping: haai4}}]
+      reverse: 鞋
+    yue-Latn/jyutping:
+      text: haai4
+      tokens: [{surface: haai4, lexeme: 鞋, readings: {characters: 鞋}}]
+      reverse: haai4
+  translations:
+    en: Shoes
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf04.23
+  node: yue.cf04.clothes
+  forms:
+    yue-Hant-HK/standard:
+      text: 一對鞋
+      tokens: [{surface: 一, lexeme: 一, readings: {jyutping: jat1}}, {surface: 對, lexeme: 對, readings: {jyutping: deoi3}}, {surface: 鞋, lexeme: 鞋, readings: {jyutping: haai4}}]
+      reverse: 一對鞋
+    yue-Latn/jyutping:
+      text: jat1 deoi3 haai4
+      tokens: [{surface: jat1, lexeme: 一, readings: {characters: 一}}, {surface: deoi3, lexeme: 對, readings: {characters: 對}}, {surface: haai4, lexeme: 鞋, readings: {characters: 鞋}}]
+      reverse: jat1 deoi3 haai4
+  translations:
+    en: |-
+      A pair of shoes
+      One pair of shoes
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf04.24
+  node: yue.cf04.clothes
+  forms:
+    yue-Hant-HK/standard:
+      text: 我有九對鞋。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 有, lexeme: 有, readings: {jyutping: jau5}}, {surface: 九, lexeme: 九, readings: {jyutping: gau2}}, {surface: 對, lexeme: 對, readings: {
+            jyutping: deoi3}}, {surface: 鞋, lexeme: 鞋, readings: {jyutping: haai4}}]
+      reverse: 我有九對鞋
+    yue-Latn/jyutping:
+      text: ngo5 jau5 gau2 deoi3 haai4.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: jau5, lexeme: 有, readings: {characters: 有}}, {surface: gau2, lexeme: 九, readings: {characters: 九}}, {surface: deoi3, lexeme: 對, readings: {characters: 對}}, {surface: haai4, lexeme: 鞋, readings: {characters: 鞋}}]
+      reverse: ngo5 jau5 gau2 deoi3 haai4
+  translations:
+    en: I have nine pairs of shoes.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf04.25
+  node: yue.cf04.clothes
+  forms:
+    yue-Hant-HK/standard:
+      text: 飛
+      tokens: [{surface: 飛, lexeme: 飛, readings: {jyutping: fei1}}]
+      reverse: 飛
+    yue-Latn/jyutping:
+      text: fei1
+      tokens: [{surface: fei1, lexeme: 飛, readings: {characters: 飛}}]
+      reverse: fei1
+  translations:
+    en: |-
+      Ticket
+      Tickets
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf04.26
+  node: yue.cf04.clothes
+  forms:
+    yue-Hant-HK/standard:
+      text: 十
+      tokens: [{surface: 十, lexeme: 十, readings: {jyutping: sap6}}]
+      reverse: 十
+    yue-Latn/jyutping:
+      text: sap6
+      tokens: [{surface: sap6, lexeme: 十, readings: {characters: 十}}]
+      reverse: sap6
+  translations:
+    en: Ten
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf04.27
+  node: yue.cf04.clothes
+  forms:
+    yue-Hant-HK/standard:
+      text: 十張飛
+      tokens: [{surface: 十, lexeme: 十, readings: {jyutping: sap6}}, {surface: 張, lexeme: 張, readings: {jyutping: zoeng1}}, {surface: 飛, lexeme: 飛, readings: {jyutping: fei1}}]
+      reverse: 十張飛
+    yue-Latn/jyutping:
+      text: sap6 zoeng1 fei1
+      tokens: [{surface: sap6, lexeme: 十, readings: {characters: 十}}, {surface: zoeng1, lexeme: 張, readings: {characters: 張}}, {surface: fei1, lexeme: 飛, readings: {characters: 飛}}]
+      reverse: sap6 zoeng1 fei1
+  translations:
+    en: Ten tickets
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf04.28
+  node: yue.cf04.how-many
+  forms:
+    yue-Hant-HK/standard:
+      text: 幾
+      tokens: [{surface: 幾, lexeme: 幾, readings: {jyutping: gei2}}]
+      reverse: 幾
+    yue-Latn/jyutping:
+      text: gei2
+      tokens: [{surface: gei2, lexeme: 幾, readings: {characters: 幾}}]
+      reverse: gei2
+  translations:
+    en: |-
+      How many
+      A few
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf04.29
+  node: yue.cf04.how-many
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你有幾個朋友呀？
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 有, lexeme: 有, readings: {jyutping: jau5}}, {surface: 幾, lexeme: 幾, readings: {jyutping: gei2}}, {surface: 個, lexeme: 個, readings: {
+            jyutping: go3}}, {surface: 朋友, lexeme: 朋友, readings: {jyutping: pang4 jau5}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 你有幾個朋友[呀]
+    yue-Latn/jyutping:
+      text: nei5 jau5 gei2 go3 pang4 jau5 aa3?
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: jau5, lexeme: 有, readings: {characters: 有}}, {surface: gei2, lexeme: 幾, readings: {characters: 幾}}, {surface: go3, lexeme: 個, readings: {characters: 個}}, {surface: pang4 jau5, lexeme: 朋友, readings: {characters: 朋友}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: nei5 jau5 gei2 go3 pang4 jau5 [(aa3|aa4)]
+  translations:
+    en: How many friends do you have?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf04.30
+  node: yue.cf04.how-many
+  forms:
+    yue-Hant-HK/standard:
+      text: 我有幾本書。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 有, lexeme: 有, readings: {jyutping: jau5}}, {surface: 幾, lexeme: 幾, readings: {jyutping: gei2}}, {surface: 本, lexeme: 本, readings: {
+            jyutping: bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}]
+      reverse: 我有幾本書
+    yue-Latn/jyutping:
+      text: ngo5 jau5 gei2 bun2 syu1.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: jau5, lexeme: 有, readings: {characters: 有}}, {surface: gei2, lexeme: 幾, readings: {characters: 幾}}, {surface: bun2, lexeme: 本, readings: {characters: 本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}]
+      reverse: ngo5 jau5 gei2 bun2 syu1
+  translations:
+    en: I have a few books.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf04.31
+  node: yue.cf04.how-many
+  forms:
+    yue-Hant-HK/standard:
+      text: 幾多
+      tokens: [{surface: 幾多, lexeme: 幾多, readings: {jyutping: gei2 do1}}]
+      reverse: 幾多
+    yue-Latn/jyutping:
+      text: gei2 do1
+      tokens: [{surface: gei2 do1, lexeme: 幾多, readings: {characters: 幾多}}]
+      reverse: gei2 do1
+  translations:
+    en: |-
+      How many
+      How much
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf04.32
+  node: yue.cf04.how-many
+  forms:
+    yue-Hant-HK/standard:
+      text: 有幾多人呀？
+      tokens: [{surface: 有, lexeme: 有, readings: {jyutping: jau5}}, {surface: 幾多, lexeme: 幾多, readings: {jyutping: gei2 do1}}, {surface: 人, lexeme: 人, readings: {jyutping: jan4}}, {surface: 呀, lexeme: 呀,
+          readings: {jyutping: aa3}}]
+      reverse: 有幾多人[呀]
+    yue-Latn/jyutping:
+      text: jau5 gei2 do1 jan4 aa3?
+      tokens: [{surface: jau5, lexeme: 有, readings: {characters: 有}}, {surface: gei2 do1, lexeme: 幾多, readings: {characters: 幾多}}, {surface: jan4, lexeme: 人, readings: {characters: 人}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: jau5 gei2 do1 jan4 [(aa3|aa4)]
+  translations:
+    en: How many people are there?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf04.33
+  node: yue.cf04.how-many
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你有幾多張飛呀？
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 有, lexeme: 有, readings: {jyutping: jau5}}, {surface: 幾多, lexeme: 幾多, readings: {jyutping: gei2 do1}}, {surface: 張, lexeme: 張,
+          readings: {jyutping: zoeng1}}, {surface: 飛, lexeme: 飛, readings: {jyutping: fei1}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 你有(幾多|幾)張飛[呀]
+    yue-Latn/jyutping:
+      text: nei5 jau5 gei2 do1 zoeng1 fei1 aa3?
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: jau5, lexeme: 有, readings: {characters: 有}}, {surface: gei2 do1, lexeme: 幾多, readings: {characters: 幾多}}, {surface: zoeng1, lexeme: 張, readings: {characters: 張}}, {surface: fei1, lexeme: 飛, readings: {characters: 飛}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: nei5 jau5 (gei2 do1|gei2) zoeng1 fei1 [(aa3|aa4)]
+  translations:
+    en: How many tickets do you have?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf04.34
+  node: yue.cf04.how-many
+  forms:
+    yue-Hant-HK/standard:
+      text: 十二
+      tokens: [{surface: 十, lexeme: 十, readings: {jyutping: sap6}}, {surface: 二, lexeme: 二, readings: {jyutping: ji6}}]
+      reverse: 十二
+    yue-Latn/jyutping:
+      text: sap6 ji6
+      tokens: [{surface: sap6, lexeme: 十, readings: {characters: 十}}, {surface: ji6, lexeme: 二, readings: {characters: 二}}]
+      reverse: sap6 ji6
+  translations:
+    en: Twelve
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf04.35
+  node: yue.cf04.how-many
+  forms:
+    yue-Hant-HK/standard:
+      text: 二十
+      tokens: [{surface: 二, lexeme: 二, readings: {jyutping: ji6}}, {surface: 十, lexeme: 十, readings: {jyutping: sap6}}]
+      reverse: 二十
+    yue-Latn/jyutping:
+      text: ji6 sap6
+      tokens: [{surface: ji6, lexeme: 二, readings: {characters: 二}}, {surface: sap6, lexeme: 十, readings: {characters: 十}}]
+      reverse: ji6 sap6
+  translations:
+    en: Twenty
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf04.36
+  node: yue.cf04.how-many
+  forms:
+    yue-Hant-HK/standard:
+      text: 二十三個學生
+      tokens: [{surface: 二, lexeme: 二, readings: {jyutping: ji6}}, {surface: 十, lexeme: 十, readings: {jyutping: sap6}}, {surface: 三, lexeme: 三, readings: {jyutping: saam1}}, {surface: 個, lexeme: 個, readings: {
+            jyutping: go3}}, {surface: 學生, lexeme: 學生, readings: {jyutping: hok6 saang1}}]
+      reverse: 二十三個學生
+    yue-Latn/jyutping:
+      text: ji6 sap6 saam1 go3 hok6 saang1
+      tokens: [{surface: ji6, lexeme: 二, readings: {characters: 二}}, {surface: sap6, lexeme: 十, readings: {characters: 十}}, {surface: saam1, lexeme: 三, readings: {characters: 三}}, {surface: go3, lexeme: 個, readings: {characters: 個}}, {surface: hok6 saang1, lexeme: 學生, readings: {characters: 學生}}]
+      reverse: ji6 sap6 saam1 go3 hok6 saang1
+  translations:
+    en: Twenty-three students
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft

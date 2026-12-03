@@ -1,0 +1,611 @@
+# yue's closed-first track (ADR 0162), unit 3: 有 (have, there is) and 冇 (not have, there isn't), the question 有冇;
+# the possessive 嘅 and the classifier between owner and thing (我本書); 自己 (oneself, own).
+# Written by the track's generator (reference library: nabu/notes/yue/closed); drafted by an LLM, every sentence REVIEW.
+id: cf03
+title:
+  en: Having and owning
+cefr: A1
+nodes:
+- id: yue.cf03.have
+  kind: lesson
+  introduces:
+  - lexeme:有
+  - lexeme:冇
+- id: yue.cf03.there-is
+  kind: lesson
+  introduces:
+  - lexeme:茶
+  - lexeme:咖啡
+- id: yue.cf03.whose
+  kind: lesson
+  introduces:
+  - lexeme:嘅
+- id: yue.cf03.my-book
+  kind: lesson
+  introduces: []
+- id: yue.cf03.own
+  kind: lesson
+  introduces:
+  - lexeme:自己
+  - lexeme:屋企
+sentences:
+- id: s.cf03.1
+  node: yue.cf03.have
+  forms:
+    yue-Hant-HK/standard:
+      text: 有
+      tokens: [{surface: 有, lexeme: 有, readings: {jyutping: jau5}}]
+      reverse: 有
+    yue-Latn/jyutping:
+      text: jau5
+      tokens: [{surface: jau5, lexeme: 有, readings: {characters: 有}}]
+      reverse: jau5
+  translations:
+    en: |-
+      Have
+      To have
+      There is
+      There are
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf03.2
+  node: yue.cf03.have
+  forms:
+    yue-Hant-HK/standard:
+      text: 我有書。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 有, lexeme: 有, readings: {jyutping: jau5}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}]
+      reverse: 我有書
+    yue-Latn/jyutping:
+      text: ngo5 jau5 syu1.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: jau5, lexeme: 有, readings: {characters: 有}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}]
+      reverse: ngo5 jau5 syu1
+  translations:
+    en: I have (a book|books|some books).
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf03.3
+  node: yue.cf03.have
+  forms:
+    yue-Hant-HK/standard:
+      text: 冇
+      tokens: [{surface: 冇, lexeme: 冇, readings: {jyutping: mou5}}]
+      reverse: 冇
+    yue-Latn/jyutping:
+      text: mou5
+      tokens: [{surface: mou5, lexeme: 冇, readings: {characters: 冇}}]
+      reverse: mou5
+  translations:
+    en: |-
+      Not have
+      Don't have
+      There isn't
+      There aren't
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf03.4
+  node: yue.cf03.have
+  forms:
+    yue-Hant-HK/standard:
+      text: 我冇書。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 冇, lexeme: 冇, readings: {jyutping: mou5}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}]
+      reverse: 我冇書
+    yue-Latn/jyutping:
+      text: ngo5 mou5 syu1.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: mou5, lexeme: 冇, readings: {characters: 冇}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}]
+      reverse: ngo5 mou5 syu1
+  translations:
+    en: I (don't|do not) have (a book|any books|books).
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf03.5
+  node: yue.cf03.have
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你有冇書呀？
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 有, lexeme: 有, readings: {jyutping: jau5}}, {surface: 冇, lexeme: 冇, readings: {jyutping: mou5}}, {surface: 書, lexeme: 書, readings: {
+            jyutping: syu1}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 你有冇書[呀]
+    yue-Latn/jyutping:
+      text: nei5 jau5 mou5 syu1 aa3?
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: jau5, lexeme: 有, readings: {characters: 有}}, {surface: mou5, lexeme: 冇, readings: {characters: 冇}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: nei5 jau5 mou5 syu1 [(aa3|aa4)]
+  translations:
+    en: Do you have (a book|any books|books)?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf03.6
+  node: yue.cf03.have
+  forms:
+    yue-Hant-HK/standard:
+      text: 有。
+      tokens: [{surface: 有, lexeme: 有, readings: {jyutping: jau5}}]
+      reverse: 有
+    yue-Latn/jyutping:
+      text: jau5.
+      tokens: [{surface: jau5, lexeme: 有, readings: {characters: 有}}]
+      reverse: jau5
+  translations:
+    en: |-
+      Yes.
+      Yes, I do.
+      I do.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf03.7
+  node: yue.cf03.have
+  forms:
+    yue-Hant-HK/standard:
+      text: 冇。
+      tokens: [{surface: 冇, lexeme: 冇, readings: {jyutping: mou5}}]
+      reverse: 冇
+    yue-Latn/jyutping:
+      text: mou5.
+      tokens: [{surface: mou5, lexeme: 冇, readings: {characters: 冇}}]
+      reverse: mou5
+  translations:
+    en: |-
+      No.
+      No, I don't.
+      I don't.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf03.8
+  node: yue.cf03.have
+  forms:
+    yue-Hant-HK/standard:
+      text: 佢有朋友。
+      tokens: [{surface: 佢, lexeme: 佢, readings: {jyutping: keoi5}}, {surface: 有, lexeme: 有, readings: {jyutping: jau5}}, {surface: 朋友, lexeme: 朋友, readings: {jyutping: pang4 jau5}}]
+      reverse: 佢有朋友
+    yue-Latn/jyutping:
+      text: keoi5 jau5 pang4 jau5.
+      tokens: [{surface: keoi5, lexeme: 佢, readings: {characters: 佢}}, {surface: jau5, lexeme: 有, readings: {characters: 有}}, {surface: pang4 jau5, lexeme: 朋友, readings: {characters: 朋友}}]
+      reverse: keoi5 jau5 pang4 jau5
+  translations:
+    en: |-
+      (He|She) has friends.
+      (He|She) has a friend.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf03.9
+  node: yue.cf03.there-is
+  forms:
+    yue-Hant-HK/standard:
+      text: 呢度有書。
+      tokens: [{surface: 呢度, lexeme: 呢度, readings: {jyutping: ni1 dou6}}, {surface: 有, lexeme: 有, readings: {jyutping: jau5}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}]
+      reverse: 呢度有書
+    yue-Latn/jyutping:
+      text: ni1 dou6 jau5 syu1.
+      tokens: [{surface: ni1 dou6, lexeme: 呢度, readings: {characters: 呢度}}, {surface: jau5, lexeme: 有, readings: {characters: 有}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}]
+      reverse: ni1 dou6 jau5 syu1
+  translations:
+    en: |-
+      There are books here.
+      There's a book here.
+      There is a book here.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf03.10
+  node: yue.cf03.there-is
+  forms:
+    yue-Hant-HK/standard:
+      text: 嗰度冇人。
+      tokens: [{surface: 嗰度, lexeme: 嗰度, readings: {jyutping: go2 dou6}}, {surface: 冇, lexeme: 冇, readings: {jyutping: mou5}}, {surface: 人, lexeme: 人, readings: {jyutping: jan4}}]
+      reverse: 嗰度冇人
+    yue-Latn/jyutping:
+      text: go2 dou6 mou5 jan4.
+      tokens: [{surface: go2 dou6, lexeme: 嗰度, readings: {characters: 嗰度}}, {surface: mou5, lexeme: 冇, readings: {characters: 冇}}, {surface: jan4, lexeme: 人, readings: {characters: 人}}]
+      reverse: go2 dou6 mou5 jan4
+  translations:
+    en: |-
+      There's no one there.
+      There is nobody there.
+      Nobody is there.
+      There's nobody there.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf03.11
+  node: yue.cf03.there-is
+  forms:
+    yue-Hant-HK/standard:
+      text: 有冇人呀？
+      tokens: [{surface: 有, lexeme: 有, readings: {jyutping: jau5}}, {surface: 冇, lexeme: 冇, readings: {jyutping: mou5}}, {surface: 人, lexeme: 人, readings: {jyutping: jan4}}, {surface: 呀, lexeme: 呀, readings: {
+            jyutping: aa3}}]
+      reverse: 有冇人[呀]
+    yue-Latn/jyutping:
+      text: jau5 mou5 jan4 aa3?
+      tokens: [{surface: jau5, lexeme: 有, readings: {characters: 有}}, {surface: mou5, lexeme: 冇, readings: {characters: 冇}}, {surface: jan4, lexeme: 人, readings: {characters: 人}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: jau5 mou5 jan4 [(aa3|aa4)]
+  translations:
+    en: |-
+      Is anyone there?
+      Is anybody there?
+      Is there anyone (here|there)?
+      Is anyone here?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf03.12
+  node: yue.cf03.there-is
+  forms:
+    yue-Hant-HK/standard:
+      text: 茶
+      tokens: [{surface: 茶, lexeme: 茶, readings: {jyutping: caa4}}]
+      reverse: 茶
+    yue-Latn/jyutping:
+      text: caa4
+      tokens: [{surface: caa4, lexeme: 茶, readings: {characters: 茶}}]
+      reverse: caa4
+  translations:
+    en: Tea
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf03.13
+  node: yue.cf03.there-is
+  forms:
+    yue-Hant-HK/standard:
+      text: 有冇茶呀？
+      tokens: [{surface: 有, lexeme: 有, readings: {jyutping: jau5}}, {surface: 冇, lexeme: 冇, readings: {jyutping: mou5}}, {surface: 茶, lexeme: 茶, readings: {jyutping: caa4}}, {surface: 呀, lexeme: 呀, readings: {
+            jyutping: aa3}}]
+      reverse: 有冇茶[呀]
+    yue-Latn/jyutping:
+      text: jau5 mou5 caa4 aa3?
+      tokens: [{surface: jau5, lexeme: 有, readings: {characters: 有}}, {surface: mou5, lexeme: 冇, readings: {characters: 冇}}, {surface: caa4, lexeme: 茶, readings: {characters: 茶}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: jau5 mou5 caa4 [(aa3|aa4)]
+  translations:
+    en: |-
+      Is there (any |)tea?
+      Do you have (any |)tea?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf03.14
+  node: yue.cf03.there-is
+  forms:
+    yue-Hant-HK/standard:
+      text: 冇茶，有咖啡。
+      tokens: [{surface: 冇, lexeme: 冇, readings: {jyutping: mou5}}, {surface: 茶, lexeme: 茶, readings: {jyutping: caa4}}, {surface: 有, lexeme: 有, readings: {jyutping: jau5}}, {surface: 咖啡, lexeme: 咖啡, readings: {
+            jyutping: gaa3 fe1}}]
+      reverse: 冇茶有咖啡
+    yue-Latn/jyutping:
+      text: mou5 caa4, jau5 gaa3 fe1.
+      tokens: [{surface: mou5, lexeme: 冇, readings: {characters: 冇}}, {surface: caa4, lexeme: 茶, readings: {characters: 茶}}, {surface: jau5, lexeme: 有, readings: {characters: 有}}, {surface: gaa3 fe1, lexeme: 咖啡, readings: {characters: 咖啡}}]
+      reverse: mou5 caa4 jau5 gaa3 fe1
+  translations:
+    en: |-
+      There's no tea, (but |)there's coffee.
+      No tea, (but |)there's coffee.
+      We don't have tea, (but |)we have coffee.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf03.15
+  node: yue.cf03.whose
+  forms:
+    yue-Hant-HK/standard:
+      text: 我嘅
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 嘅, lexeme: 嘅, readings: {jyutping: ge3}}]
+      reverse: 我嘅
+    yue-Latn/jyutping:
+      text: ngo5 ge3
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: ge3, lexeme: 嘅, readings: {characters: 嘅}}]
+      reverse: ngo5 ge3
+  translations:
+    en: |-
+      Mine
+      My
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf03.16
+  node: yue.cf03.whose
+  forms:
+    yue-Hant-HK/standard:
+      text: 我嘅書
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 嘅, lexeme: 嘅, readings: {jyutping: ge3}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}]
+      reverse: 我嘅書
+    yue-Latn/jyutping:
+      text: ngo5 ge3 syu1
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: ge3, lexeme: 嘅, readings: {characters: 嘅}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}]
+      reverse: ngo5 ge3 syu1
+  translations:
+    en: |-
+      My book
+      My books
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf03.17
+  node: yue.cf03.whose
+  forms:
+    yue-Hant-HK/standard:
+      text: 呢本書係我嘅。
+      tokens: [{surface: 呢本, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 本, surface: 本}], readings: {jyutping: ni1 bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}, {surface: 係, lexeme: 係,
+          readings: {jyutping: hai6}}, {surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 嘅, lexeme: 嘅, readings: {jyutping: ge3}}]
+      reverse: 呢本書係我嘅
+    yue-Latn/jyutping:
+      text: ni1 bun2 syu1 hai6 ngo5 ge3.
+      tokens: [{surface: ni1 bun2, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 本, surface: bun2}], readings: {characters: 呢本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: ge3, lexeme: 嘅, readings: {characters: 嘅}}]
+      reverse: ni1 bun2 syu1 hai6 ngo5 ge3
+  translations:
+    en: This book is mine.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf03.18
+  node: yue.cf03.whose
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 嗰本係你嘅呀？
+      tokens: [{surface: 嗰本, lexemes: [{lexeme: 嗰, surface: 嗰, base: true}, {lexeme: 本, surface: 本}], readings: {jyutping: go2 bun2}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 你, lexeme: 你,
+          readings: {jyutping: nei5}}, {surface: 嘅, lexeme: 嘅, readings: {jyutping: ge3}}, {surface: 呀, lexeme: 呀.q, readings: {jyutping: aa4}}]
+      reverse: 嗰本係你嘅呀
+    yue-Latn/jyutping:
+      text: go2 bun2 hai6 nei5 ge3 aa4?
+      tokens: [{surface: go2 bun2, lexemes: [{lexeme: 嗰, surface: 'go2 ', base: true}, {lexeme: 本, surface: bun2}], readings: {characters: 嗰本}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: ge3, lexeme: 嘅, readings: {characters: 嘅}}, {surface: aa4, lexeme: 呀.q, readings: {characters: 呀}}]
+      reverse: go2 bun2 hai6 nei5 ge3 (aa4|aa3)
+  translations:
+    en: |-
+      Is that one yours?
+      That one's yours?
+      Is that (book|) yours?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf03.19
+  node: yue.cf03.whose
+  forms:
+    yue-Hant-HK/standard:
+      text: 呢本係邊個嘅呀？
+      tokens: [{surface: 呢本, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 本, surface: 本}], readings: {jyutping: ni1 bun2}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 邊個,
+          lexeme: 邊個, readings: {jyutping: bin1 go3}}, {surface: 嘅, lexeme: 嘅, readings: {jyutping: ge3}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 呢本係邊個嘅[呀]
+    yue-Latn/jyutping:
+      text: ni1 bun2 hai6 bin1 go3 ge3 aa3?
+      tokens: [{surface: ni1 bun2, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 本, surface: bun2}], readings: {characters: 呢本}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: bin1 go3, lexeme: 邊個, readings: {characters: 邊個}}, {surface: ge3, lexeme: 嘅, readings: {characters: 嘅}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: ni1 bun2 hai6 bin1 go3 ge3 [(aa3|aa4)]
+  translations:
+    en: |-
+      Whose is this (one|book)?
+      Whose book is this?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf03.20
+  node: yue.cf03.whose
+  forms:
+    yue-Hant-HK/standard:
+      text: 佢嘅朋友
+      tokens: [{surface: 佢, lexeme: 佢, readings: {jyutping: keoi5}}, {surface: 嘅, lexeme: 嘅, readings: {jyutping: ge3}}, {surface: 朋友, lexeme: 朋友, readings: {jyutping: pang4 jau5}}]
+      reverse: 佢嘅朋友
+    yue-Latn/jyutping:
+      text: keoi5 ge3 pang4 jau5
+      tokens: [{surface: keoi5, lexeme: 佢, readings: {characters: 佢}}, {surface: ge3, lexeme: 嘅, readings: {characters: 嘅}}, {surface: pang4 jau5, lexeme: 朋友, readings: {characters: 朋友}}]
+      reverse: keoi5 ge3 pang4 jau5
+  translations:
+    en: |-
+      (His|Her) friend
+      (His|Her) friends
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf03.21
+  node: yue.cf03.whose
+  forms:
+    yue-Hant-HK/standard:
+      text: 我哋嘅老師
+      tokens: [{surface: 我哋, lexemes: [{lexeme: 我, surface: 我, base: true}, {lexeme: pl, surface: 哋}], readings: {jyutping: ngo5 dei6}}, {surface: 嘅, lexeme: 嘅, readings: {jyutping: ge3}}, {surface: 老師,
+          lexeme: 老師, readings: {jyutping: lou5 si1}}]
+      reverse: 我哋嘅老師
+    yue-Latn/jyutping:
+      text: ngo5 dei6 ge3 lou5 si1
+      tokens: [{surface: ngo5 dei6, lexemes: [{lexeme: 我, surface: 'ngo5 ', base: true}, {lexeme: pl, surface: dei6}], readings: {characters: 我哋}}, {surface: ge3, lexeme: 嘅, readings: {characters: 嘅}}, {surface: lou5 si1, lexeme: 老師, readings: {characters: 老師}}]
+      reverse: ngo5 dei6 ge3 lou5 si1
+  translations:
+    en: |-
+      Our teacher
+      Our teachers
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf03.22
+  node: yue.cf03.my-book
+  forms:
+    yue-Hant-HK/standard:
+      text: 我本書
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 本, lexeme: 本, readings: {jyutping: bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}]
+      reverse: 我本書
+    yue-Latn/jyutping:
+      text: ngo5 bun2 syu1
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: bun2, lexeme: 本, readings: {characters: 本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}]
+      reverse: ngo5 bun2 syu1
+  translations:
+    en: My book
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf03.23
+  node: yue.cf03.my-book
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你個朋友
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 個, lexeme: 個, readings: {jyutping: go3}}, {surface: 朋友, lexeme: 朋友, readings: {jyutping: pang4 jau5}}]
+      reverse: 你個朋友
+    yue-Latn/jyutping:
+      text: nei5 go3 pang4 jau5
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: go3, lexeme: 個, readings: {characters: 個}}, {surface: pang4 jau5, lexeme: 朋友, readings: {characters: 朋友}}]
+      reverse: nei5 go3 pang4 jau5
+  translations:
+    en: Your friend
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf03.24
+  node: yue.cf03.my-book
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你本書係咩書呀？
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 本, lexeme: 本, readings: {jyutping: bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}, {surface: 係, lexeme: 係, readings: {
+            jyutping: hai6}}, {surface: 咩, lexeme: 咩, readings: {jyutping: me1}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 你(本|嘅)書係(咩|乜嘢)書[呀]
+    yue-Latn/jyutping:
+      text: nei5 bun2 syu1 hai6 me1 syu1 aa3?
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: bun2, lexeme: 本, readings: {characters: 本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: me1, lexeme: 咩, readings: {characters: 咩}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: nei5 (bun2|ge3) syu1 hai6 (me1|mat1 je5) syu1 [(aa3|aa4)]
+  translations:
+    en: |-
+      What's your book?
+      What book is yours?
+      What kind of book is your book?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf03.25
+  node: yue.cf03.my-book
+  forms:
+    yue-Hant-HK/standard:
+      text: 佢個朋友係醫生。
+      tokens: [{surface: 佢, lexeme: 佢, readings: {jyutping: keoi5}}, {surface: 個, lexeme: 個, readings: {jyutping: go3}}, {surface: 朋友, lexeme: 朋友, readings: {jyutping: pang4 jau5}}, {surface: 係, lexeme: 係,
+          readings: {jyutping: hai6}}, {surface: 醫生, lexeme: 醫生, readings: {jyutping: ji1 sang1}}]
+      reverse: 佢個朋友係醫生
+    yue-Latn/jyutping:
+      text: keoi5 go3 pang4 jau5 hai6 ji1 sang1.
+      tokens: [{surface: keoi5, lexeme: 佢, readings: {characters: 佢}}, {surface: go3, lexeme: 個, readings: {characters: 個}}, {surface: pang4 jau5, lexeme: 朋友, readings: {characters: 朋友}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: ji1 sang1, lexeme: 醫生, readings: {characters: 醫生}}]
+      reverse: keoi5 go3 pang4 jau5 hai6 ji1 sang1
+  translations:
+    en: (His|Her) friend is a doctor.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf03.26
+  node: yue.cf03.own
+  forms:
+    yue-Hant-HK/standard:
+      text: 自己
+      tokens: [{surface: 自己, lexeme: 自己, readings: {jyutping: zi6 gei2}}]
+      reverse: 自己
+    yue-Latn/jyutping:
+      text: zi6 gei2
+      tokens: [{surface: zi6 gei2, lexeme: 自己, readings: {characters: 自己}}]
+      reverse: zi6 gei2
+  translations:
+    en: |-
+      Oneself
+      Self
+      Own
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf03.27
+  node: yue.cf03.own
+  forms:
+    yue-Hant-HK/standard:
+      text: 我自己
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 自己, lexeme: 自己, readings: {jyutping: zi6 gei2}}]
+      reverse: 我自己
+    yue-Latn/jyutping:
+      text: ngo5 zi6 gei2
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: zi6 gei2, lexeme: 自己, readings: {characters: 自己}}]
+      reverse: ngo5 zi6 gei2
+  translations:
+    en: |-
+      Myself
+      I myself
+      Me myself
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf03.28
+  node: yue.cf03.own
+  forms:
+    yue-Hant-HK/standard:
+      text: 呢本係佢自己嘅書。
+      tokens: [{surface: 呢本, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 本, surface: 本}], readings: {jyutping: ni1 bun2}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 佢, lexeme: 佢,
+          readings: {jyutping: keoi5}}, {surface: 自己, lexeme: 自己, readings: {jyutping: zi6 gei2}}, {surface: 嘅, lexeme: 嘅, readings: {jyutping: ge3}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}]
+      reverse: 呢本係佢自己嘅書
+    yue-Latn/jyutping:
+      text: ni1 bun2 hai6 keoi5 zi6 gei2 ge3 syu1.
+      tokens: [{surface: ni1 bun2, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 本, surface: bun2}], readings: {characters: 呢本}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: keoi5, lexeme: 佢, readings: {characters: 佢}}, {surface: zi6 gei2, lexeme: 自己, readings: {characters: 自己}}, {surface: ge3, lexeme: 嘅, readings: {characters: 嘅}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}]
+      reverse: ni1 bun2 hai6 keoi5 zi6 gei2 ge3 syu1
+  translations:
+    en: This is (his|her) own book.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf03.29
+  node: yue.cf03.own
+  forms:
+    yue-Hant-HK/standard:
+      text: 屋企
+      tokens: [{surface: 屋企, lexeme: 屋企, readings: {jyutping: uk1 kei2}}]
+      reverse: 屋企
+    yue-Latn/jyutping:
+      text: uk1 kei2
+      tokens: [{surface: uk1 kei2, lexeme: 屋企, readings: {characters: 屋企}}]
+      reverse: uk1 kei2
+  translations:
+    en: |-
+      Home
+      House
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf03.30
+  node: yue.cf03.own
+  forms:
+    yue-Hant-HK/standard:
+      text: 佢哋有自己嘅屋企。
+      tokens: [{surface: 佢哋, lexemes: [{lexeme: 佢, surface: 佢, base: true}, {lexeme: pl, surface: 哋}], readings: {jyutping: keoi5 dei6}}, {surface: 有, lexeme: 有, readings: {jyutping: jau5}}, {surface: 自己,
+          lexeme: 自己, readings: {jyutping: zi6 gei2}}, {surface: 嘅, lexeme: 嘅, readings: {jyutping: ge3}}, {surface: 屋企, lexeme: 屋企, readings: {jyutping: uk1 kei2}}]
+      reverse: 佢哋有自己嘅屋企
+    yue-Latn/jyutping:
+      text: keoi5 dei6 jau5 zi6 gei2 ge3 uk1 kei2.
+      tokens: [{surface: keoi5 dei6, lexemes: [{lexeme: 佢, surface: 'keoi5 ', base: true}, {lexeme: pl, surface: dei6}], readings: {characters: 佢哋}}, {surface: jau5, lexeme: 有, readings: {characters: 有}}, {surface: zi6 gei2, lexeme: 自己, readings: {characters: 自己}}, {surface: ge3, lexeme: 嘅, readings: {characters: 嘅}}, {surface: uk1 kei2, lexeme: 屋企, readings: {characters: 屋企}}]
+      reverse: keoi5 dei6 jau5 zi6 gei2 ge3 uk1 kei2
+  translations:
+    en: They have their own (home|house|place).
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf03.31
+  node: yue.cf03.own
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你有冇自己嘅書呀？
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 有, lexeme: 有, readings: {jyutping: jau5}}, {surface: 冇, lexeme: 冇, readings: {jyutping: mou5}}, {surface: 自己, lexeme: 自己, readings: {
+            jyutping: zi6 gei2}}, {surface: 嘅, lexeme: 嘅, readings: {jyutping: ge3}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 你有冇自己嘅書[呀]
+    yue-Latn/jyutping:
+      text: nei5 jau5 mou5 zi6 gei2 ge3 syu1 aa3?
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: jau5, lexeme: 有, readings: {characters: 有}}, {surface: mou5, lexeme: 冇, readings: {characters: 冇}}, {surface: zi6 gei2, lexeme: 自己, readings: {characters: 自己}}, {surface: ge3, lexeme: 嘅, readings: {characters: 嘅}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: nei5 jau5 mou5 zi6 gei2 ge3 syu1 [(aa3|aa4)]
+  translations:
+    en: Do you have your own (book|books)?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft

@@ -1,0 +1,731 @@
+# yue's closed-first track (ADR 0162), vocabulary unit 1: greetings, thanks and apologies (M&Y 20, pp. 422–443), names,
+# and the family, on the grammar words the track has taught. New sentences and a drafted story.
+# Written by the track's generator (reference library: nabu/notes/yue/closed); drafted by an LLM, every sentence REVIEW.
+id: cv01
+title:
+  en: Hello, family
+cefr: A1
+phase: vocabulary
+nodes:
+- id: yue.cv01.hello
+  kind: lesson
+  introduces:
+  - lexeme:你好
+  - lexeme:早晨
+  - lexeme:拜拜
+  - lexeme:唔該
+  - lexeme:多謝
+  - lexeme:唔使客氣
+  - lexeme:對唔住
+  - lexeme:唔好意思
+  - lexeme:冇問題
+- id: yue.cv01.names
+  kind: lesson
+  introduces:
+  - lexeme:叫
+  - lexeme:名
+  - lexeme:姓
+  - lexeme:小姐
+- id: yue.cv01.family
+  kind: lesson
+  introduces:
+  - lexeme:爸爸
+  - lexeme:媽媽
+  - lexeme:哥哥
+  - lexeme:家姐
+  - lexeme:弟弟
+  - lexeme:細妹
+  - lexeme:屋企人
+- id: yue.cv01.story
+  kind: story
+sentences:
+- id: s.cv01.1
+  node: yue.cv01.hello
+  forms:
+    yue-Hant-HK/standard:
+      text: 你好
+      tokens: [{surface: 你好, lexeme: 你好, readings: {jyutping: nei5 hou2}}]
+      reverse: 你好
+    yue-Latn/jyutping:
+      text: nei5 hou2
+      tokens: [{surface: nei5 hou2, lexeme: 你好, readings: {characters: 你好}}]
+      reverse: nei5 hou2
+  translations:
+    en: |-
+      Hello
+      Hi
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv01.2
+  node: yue.cv01.hello
+  forms:
+    yue-Hant-HK/standard:
+      text: 早晨
+      tokens: [{surface: 早晨, lexeme: 早晨, readings: {jyutping: zou2 san4}}]
+      reverse: 早晨
+    yue-Latn/jyutping:
+      text: zou2 san4
+      tokens: [{surface: zou2 san4, lexeme: 早晨, readings: {characters: 早晨}}]
+      reverse: zou2 san4
+  translations:
+    en: |-
+      Good morning
+      Morning
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv01.3
+  node: yue.cv01.hello
+  forms:
+    yue-Hant-HK/standard:
+      text: 早晨，陳先生！
+      tokens: [{surface: 早晨, lexeme: 早晨, readings: {jyutping: zou2 san4}}, {surface: 陳, readings: {jyutping: can4}}, {surface: 先生, lexeme: 先生, readings: {jyutping: sin1 saang1}}]
+      reverse: 早晨陳先生
+    yue-Latn/jyutping:
+      text: zou2 san4, can4 sin1 saang1!
+      tokens: [{surface: zou2 san4, lexeme: 早晨, readings: {characters: 早晨}}, {surface: can4, readings: {characters: 陳}}, {surface: sin1 saang1, lexeme: 先生, readings: {characters: 先生}}]
+      reverse: zou2 san4 can4 sin1 saang1
+  translations:
+    en: Good morning, Mr Chan!
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv01.4
+  node: yue.cv01.hello
+  forms:
+    yue-Hant-HK/standard:
+      text: 拜拜
+      tokens: [{surface: 拜拜, lexeme: 拜拜, readings: {jyutping: baai1 baai3}}]
+      reverse: 拜拜
+    yue-Latn/jyutping:
+      text: baai1 baai3
+      tokens: [{surface: baai1 baai3, lexeme: 拜拜, readings: {characters: 拜拜}}]
+      reverse: baai1 baai3
+  translations:
+    en: |-
+      Bye
+      Bye-bye
+      Goodbye
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv01.5
+  node: yue.cv01.hello
+  forms:
+    yue-Hant-HK/standard:
+      text: 唔該
+      tokens: [{surface: 唔該, lexeme: 唔該, readings: {jyutping: m4 goi1}}]
+      reverse: 唔該
+    yue-Latn/jyutping:
+      text: m4 goi1
+      tokens: [{surface: m4 goi1, lexeme: 唔該, readings: {characters: 唔該}}]
+      reverse: m4 goi1
+  translations:
+    en: |-
+      Thank you
+      Thanks
+      Please
+      Excuse me
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv01.6
+  node: yue.cv01.hello
+  forms:
+    yue-Hant-HK/standard:
+      text: 多謝
+      tokens: [{surface: 多謝, lexeme: 多謝, readings: {jyutping: do1 ze6}}]
+      reverse: 多謝
+    yue-Latn/jyutping:
+      text: do1 ze6
+      tokens: [{surface: do1 ze6, lexeme: 多謝, readings: {characters: 多謝}}]
+      reverse: do1 ze6
+  translations:
+    en: |-
+      Thank you
+      Thanks
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv01.7
+  node: yue.cv01.hello
+  forms:
+    yue-Hant-HK/standard:
+      text: 唔使客氣
+      tokens: [{surface: 唔使客氣, lexeme: 唔使客氣, readings: {jyutping: m4 sai2 haak3 hei3}}]
+      reverse: 唔使客氣
+    yue-Latn/jyutping:
+      text: m4 sai2 haak3 hei3
+      tokens: [{surface: m4 sai2 haak3 hei3, lexeme: 唔使客氣, readings: {characters: 唔使客氣}}]
+      reverse: m4 sai2 haak3 hei3
+  translations:
+    en: |-
+      You're welcome
+      Don't mention it
+      No problem
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv01.8
+  node: yue.cv01.hello
+  forms:
+    yue-Hant-HK/standard:
+      text: 對唔住
+      tokens: [{surface: 對唔住, lexeme: 對唔住, readings: {jyutping: deoi3 m4 zyu6}}]
+      reverse: 對唔住
+    yue-Latn/jyutping:
+      text: deoi3 m4 zyu6
+      tokens: [{surface: deoi3 m4 zyu6, lexeme: 對唔住, readings: {characters: 對唔住}}]
+      reverse: deoi3 m4 zyu6
+  translations:
+    en: |-
+      Sorry
+      I'm sorry
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv01.9
+  node: yue.cv01.hello
+  forms:
+    yue-Hant-HK/standard:
+      text: 唔好意思
+      tokens: [{surface: 唔好意思, lexeme: 唔好意思, readings: {jyutping: m4 hou2 ji3 si1}}]
+      reverse: 唔好意思
+    yue-Latn/jyutping:
+      text: m4 hou2 ji3 si1
+      tokens: [{surface: m4 hou2 ji3 si1, lexeme: 唔好意思, readings: {characters: 唔好意思}}]
+      reverse: m4 hou2 ji3 si1
+  translations:
+    en: |-
+      Sorry
+      Excuse me
+      I'm sorry
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv01.10
+  node: yue.cv01.hello
+  forms:
+    yue-Hant-HK/standard:
+      text: 冇問題
+      tokens: [{surface: 冇問題, lexeme: 冇問題, readings: {jyutping: mou5 man6 tai4}}]
+      reverse: 冇問題
+    yue-Latn/jyutping:
+      text: mou5 man6 tai4
+      tokens: [{surface: mou5 man6 tai4, lexeme: 冇問題, readings: {characters: 冇問題}}]
+      reverse: mou5 man6 tai4
+  translations:
+    en: |-
+      No problem
+      No worries
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv01.11
+  node: yue.cv01.names
+  forms:
+    yue-Hant-HK/standard:
+      text: 叫
+      tokens: [{surface: 叫, lexeme: 叫, readings: {jyutping: giu3}}]
+      reverse: 叫
+    yue-Latn/jyutping:
+      text: giu3
+      tokens: [{surface: giu3, lexeme: 叫, readings: {characters: 叫}}]
+      reverse: giu3
+  translations:
+    en: |-
+      Be called
+      Call
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv01.12
+  node: yue.cv01.names
+  forms:
+    yue-Hant-HK/standard:
+      text: 我叫家明。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 叫, lexeme: 叫, readings: {jyutping: giu3}}, {surface: 家明, readings: {jyutping: gaa1 ming4}}]
+      reverse: 我叫家明
+    yue-Latn/jyutping:
+      text: ngo5 giu3 gaa1 ming4.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: giu3, lexeme: 叫, readings: {characters: 叫}}, {surface: gaa1 ming4, readings: {characters: 家明}}]
+      reverse: ngo5 giu3 gaa1 ming4
+  translations:
+    en: |-
+      My name is (Ka-ming|Ka Ming).
+      I('m| am) (Ka-ming|Ka Ming).
+      I('m| am) called (Ka-ming|Ka Ming).
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv01.13
+  node: yue.cv01.names
+  forms:
+    yue-Hant-HK/standard:
+      text: 名
+      tokens: [{surface: 名, lexeme: 名, readings: {jyutping: meng2}}]
+      reverse: 名
+    yue-Latn/jyutping:
+      text: meng2
+      tokens: [{surface: meng2, lexeme: 名, readings: {characters: 名}}]
+      reverse: meng2
+  translations:
+    en: Name
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv01.14
+  node: yue.cv01.names
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你叫咩名呀？
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 叫, lexeme: 叫, readings: {jyutping: giu3}}, {surface: 咩, lexeme: 咩, readings: {jyutping: me1}}, {surface: 名, lexeme: 名, readings: {
+            jyutping: meng2}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 你叫(咩|乜嘢)名[呀]
+    yue-Latn/jyutping:
+      text: nei5 giu3 me1 meng2 aa3?
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: giu3, lexeme: 叫, readings: {characters: 叫}}, {surface: me1, lexeme: 咩, readings: {characters: 咩}}, {surface: meng2, lexeme: 名, readings: {characters: 名}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: nei5 giu3 (me1|mat1 je5) meng2 [(aa3|aa4)]
+  translations:
+    en: |-
+      What's your name?
+      What is your name?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv01.15
+  node: yue.cv01.names
+  forms:
+    yue-Hant-HK/standard:
+      text: 姓
+      tokens: [{surface: 姓, lexeme: 姓, readings: {jyutping: sing3}}]
+      reverse: 姓
+    yue-Latn/jyutping:
+      text: sing3
+      tokens: [{surface: sing3, lexeme: 姓, readings: {characters: 姓}}]
+      reverse: sing3
+  translations:
+    en: |-
+      Be surnamed
+      Surname
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv01.16
+  node: yue.cv01.names
+  forms:
+    yue-Hant-HK/standard:
+      text: 我姓陳。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 姓, lexeme: 姓, readings: {jyutping: sing3}}, {surface: 陳, readings: {jyutping: can4}}]
+      reverse: 我姓陳
+    yue-Latn/jyutping:
+      text: ngo5 sing3 can4.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: sing3, lexeme: 姓, readings: {characters: 姓}}, {surface: can4, readings: {characters: 陳}}]
+      reverse: ngo5 sing3 can4
+  translations:
+    en: |-
+      My surname is Chan.
+      My family name is Chan.
+      I('m| am) surnamed Chan.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv01.17
+  node: yue.cv01.names
+  forms:
+    yue-Hant-HK/standard:
+      text: 小姐
+      tokens: [{surface: 小姐, lexeme: 小姐, readings: {jyutping: siu2 ze2}}]
+      reverse: 小姐
+    yue-Latn/jyutping:
+      text: siu2 ze2
+      tokens: [{surface: siu2 ze2, lexeme: 小姐, readings: {characters: 小姐}}]
+      reverse: siu2 ze2
+  translations:
+    en: |-
+      Miss
+      Ms
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv01.18
+  node: yue.cv01.names
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    yue-Hant-HK/standard:
+      text: 你好，陳小姐。
+      tokens: [{surface: 你好, lexeme: 你好, readings: {jyutping: nei5 hou2}}, {surface: 陳, readings: {jyutping: can4}}, {surface: 小姐, lexeme: 小姐, readings: {jyutping: siu2 ze2}}]
+      reverse: 你好陳小姐
+    yue-Latn/jyutping:
+      text: nei5 hou2, can4 siu2 ze2.
+      tokens: [{surface: nei5 hou2, lexeme: 你好, readings: {characters: 你好}}, {surface: can4, readings: {characters: 陳}}, {surface: siu2 ze2, lexeme: 小姐, readings: {characters: 小姐}}]
+      reverse: nei5 hou2 can4 siu2 ze2
+  translations:
+    en: Hello, (Miss|Ms) Chan.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv01.19
+  node: yue.cv01.family
+  forms:
+    yue-Hant-HK/standard:
+      text: 爸爸
+      tokens: [{surface: 爸爸, lexeme: 爸爸, readings: {jyutping: baa4 baa1}}]
+      reverse: 爸爸
+    yue-Latn/jyutping:
+      text: baa4 baa1
+      tokens: [{surface: baa4 baa1, lexeme: 爸爸, readings: {characters: 爸爸}}]
+      reverse: baa4 baa1
+  translations:
+    en: |-
+      Dad
+      Father
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv01.20
+  node: yue.cv01.family
+  forms:
+    yue-Hant-HK/standard:
+      text: 媽媽
+      tokens: [{surface: 媽媽, lexeme: 媽媽, readings: {jyutping: maa4 maa1}}]
+      reverse: 媽媽
+    yue-Latn/jyutping:
+      text: maa4 maa1
+      tokens: [{surface: maa4 maa1, lexeme: 媽媽, readings: {characters: 媽媽}}]
+      reverse: maa4 maa1
+  translations:
+    en: |-
+      Mum
+      Mom
+      Mother
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv01.21
+  node: yue.cv01.family
+  forms:
+    yue-Hant-HK/standard:
+      text: 呢個係我爸爸。
+      tokens: [{surface: 呢個, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 個, surface: 個}], readings: {jyutping: ni1 go3}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 我, lexeme: 我,
+          readings: {jyutping: ngo5}}, {surface: 爸爸, lexeme: 爸爸, readings: {jyutping: baa4 baa1}}]
+      reverse: 呢個係我爸爸
+    yue-Latn/jyutping:
+      text: ni1 go3 hai6 ngo5 baa4 baa1.
+      tokens: [{surface: ni1 go3, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 個, surface: go3}], readings: {characters: 呢個}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: baa4 baa1, lexeme: 爸爸, readings: {characters: 爸爸}}]
+      reverse: ni1 go3 hai6 ngo5 baa4 baa1
+  translations:
+    en: This is my (dad|father).
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv01.22
+  node: yue.cv01.family
+  forms:
+    yue-Hant-HK/standard:
+      text: 嗰個係我媽媽。
+      tokens: [{surface: 嗰個, lexemes: [{lexeme: 嗰, surface: 嗰, base: true}, {lexeme: 個, surface: 個}], readings: {jyutping: go2 go3}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 我, lexeme: 我,
+          readings: {jyutping: ngo5}}, {surface: 媽媽, lexeme: 媽媽, readings: {jyutping: maa4 maa1}}]
+      reverse: 嗰個係我媽媽
+    yue-Latn/jyutping:
+      text: go2 go3 hai6 ngo5 maa4 maa1.
+      tokens: [{surface: go2 go3, lexemes: [{lexeme: 嗰, surface: 'go2 ', base: true}, {lexeme: 個, surface: go3}], readings: {characters: 嗰個}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: maa4 maa1, lexeme: 媽媽, readings: {characters: 媽媽}}]
+      reverse: go2 go3 hai6 ngo5 maa4 maa1
+  translations:
+    en: That('s| is) my (mum|mom|mother).
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv01.23
+  node: yue.cv01.family
+  forms:
+    yue-Hant-HK/standard:
+      text: 哥哥
+      tokens: [{surface: 哥哥, lexeme: 哥哥, readings: {jyutping: go4 go1}}]
+      reverse: 哥哥
+    yue-Latn/jyutping:
+      text: go4 go1
+      tokens: [{surface: go4 go1, lexeme: 哥哥, readings: {characters: 哥哥}}]
+      reverse: go4 go1
+  translations:
+    en: |-
+      Older brother
+      Big brother
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv01.24
+  node: yue.cv01.family
+  forms:
+    yue-Hant-HK/standard:
+      text: 家姐
+      tokens: [{surface: 家姐, lexeme: 家姐, readings: {jyutping: gaa1 ze1}}]
+      reverse: 家姐
+    yue-Latn/jyutping:
+      text: gaa1 ze1
+      tokens: [{surface: gaa1 ze1, lexeme: 家姐, readings: {characters: 家姐}}]
+      reverse: gaa1 ze1
+  translations:
+    en: |-
+      Older sister
+      Big sister
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv01.25
+  node: yue.cv01.family
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你有冇哥哥呀？
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 有, lexeme: 有, readings: {jyutping: jau5}}, {surface: 冇, lexeme: 冇, readings: {jyutping: mou5}}, {surface: 哥哥, lexeme: 哥哥, readings: {
+            jyutping: go4 go1}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 你有冇哥哥[呀]
+    yue-Latn/jyutping:
+      text: nei5 jau5 mou5 go4 go1 aa3?
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: jau5, lexeme: 有, readings: {characters: 有}}, {surface: mou5, lexeme: 冇, readings: {characters: 冇}}, {surface: go4 go1, lexeme: 哥哥, readings: {characters: 哥哥}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: nei5 jau5 mou5 go4 go1 [(aa3|aa4)]
+  translations:
+    en: |-
+      Do you have an older brother?
+      Have you got an older brother?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv01.26
+  node: yue.cv01.family
+  forms:
+    yue-Hant-HK/standard:
+      text: 我有一個家姐。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 有, lexeme: 有, readings: {jyutping: jau5}}, {surface: 一, lexeme: 一, readings: {jyutping: jat1}}, {surface: 個, lexeme: 個, readings: {
+            jyutping: go3}}, {surface: 家姐, lexeme: 家姐, readings: {jyutping: gaa1 ze1}}]
+      reverse: 我有一個家姐
+    yue-Latn/jyutping:
+      text: ngo5 jau5 jat1 go3 gaa1 ze1.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: jau5, lexeme: 有, readings: {characters: 有}}, {surface: jat1, lexeme: 一, readings: {characters: 一}}, {surface: go3, lexeme: 個, readings: {characters: 個}}, {surface: gaa1 ze1, lexeme: 家姐, readings: {characters: 家姐}}]
+      reverse: ngo5 jau5 jat1 go3 gaa1 ze1
+  translations:
+    en: |-
+      I have an older sister.
+      I have one older sister.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv01.27
+  node: yue.cv01.family
+  forms:
+    yue-Hant-HK/standard:
+      text: 弟弟
+      tokens: [{surface: 弟弟, lexeme: 弟弟, readings: {jyutping: dai4 dai2}}]
+      reverse: 弟弟
+    yue-Latn/jyutping:
+      text: dai4 dai2
+      tokens: [{surface: dai4 dai2, lexeme: 弟弟, readings: {characters: 弟弟}}]
+      reverse: dai4 dai2
+  translations:
+    en: |-
+      Younger brother
+      Little brother
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv01.28
+  node: yue.cv01.family
+  forms:
+    yue-Hant-HK/standard:
+      text: 細妹
+      tokens: [{surface: 細妹, lexeme: 細妹, readings: {jyutping: sai3 mui2}}]
+      reverse: 細妹
+    yue-Latn/jyutping:
+      text: sai3 mui2
+      tokens: [{surface: sai3 mui2, lexeme: 細妹, readings: {characters: 細妹}}]
+      reverse: sai3 mui2
+  translations:
+    en: |-
+      Younger sister
+      Little sister
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv01.29
+  node: yue.cv01.family
+  forms:
+    yue-Hant-HK/standard:
+      text: 屋企人
+      tokens: [{surface: 屋企人, lexeme: 屋企人, readings: {jyutping: uk1 kei2 jan4}}]
+      reverse: 屋企人
+    yue-Latn/jyutping:
+      text: uk1 kei2 jan4
+      tokens: [{surface: uk1 kei2 jan4, lexeme: 屋企人, readings: {characters: 屋企人}}]
+      reverse: uk1 kei2 jan4
+  translations:
+    en: |-
+      Family
+      Family members
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv01.30
+  node: yue.cv01.family
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你屋企有幾多個人呀？
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 屋企, lexeme: 屋企, readings: {jyutping: uk1 kei2}}, {surface: 有, lexeme: 有, readings: {jyutping: jau5}}, {surface: 幾多, lexeme: 幾多,
+          readings: {jyutping: gei2 do1}}, {surface: 個, lexeme: 個, readings: {jyutping: go3}}, {surface: 人, lexeme: 人, readings: {jyutping: jan4}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 你屋企有幾多個人[呀]
+    yue-Latn/jyutping:
+      text: nei5 uk1 kei2 jau5 gei2 do1 go3 jan4 aa3?
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: uk1 kei2, lexeme: 屋企, readings: {characters: 屋企}}, {surface: jau5, lexeme: 有, readings: {characters: 有}}, {surface: gei2 do1, lexeme: 幾多, readings: {characters: 幾多}}, {surface: go3, lexeme: 個, readings: {characters: 個}}, {surface: jan4, lexeme: 人, readings: {characters: 人}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: nei5 uk1 kei2 jau5 gei2 do1 go3 jan4 [(aa3|aa4)]
+  translations:
+    en: |-
+      How many people are there in your family?
+      How many people (are in|in) your family?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+stories:
+- id: yue.story.cv01
+  node: yue.cv01.story
+  title:
+    en: A new friend
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+  characters:
+  - id: mei-ling
+    speaker: f
+    name:
+      yue-Hant-HK/standard: 美玲
+      yue-Latn/jyutping: mei5 ling4
+  - id: gaa-ming
+    speaker: m
+    name:
+      yue-Hant-HK/standard: 家明
+      yue-Latn/jyutping: gaa1 ming4
+  steps:
+  - line:
+      speaker: mei-ling
+      forms:
+        yue-Hant-HK/standard:
+          text: 早晨！我叫美玲。你叫咩名呀？
+          tokens: [{surface: 早晨, lexeme: 早晨, readings: {jyutping: zou2 san4}}, {surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 叫, lexeme: 叫, readings: {jyutping: giu3}}, {surface: 美玲, readings: {
+                jyutping: mei5 ling4}}, {surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 叫, lexeme: 叫, readings: {jyutping: giu3}}, {surface: 咩, lexeme: 咩, readings: {jyutping: me1}}, {surface: 名,
+              lexeme: 名, readings: {jyutping: meng2}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+        yue-Latn/jyutping:
+          text: zou2 san4! ngo5 giu3 mei5 ling4. nei5 giu3 me1 meng2 aa3?
+          tokens: [{surface: zou2 san4, lexeme: 早晨, readings: {characters: 早晨}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: giu3, lexeme: 叫, readings: {characters: 叫}}, {surface: mei5 ling4, readings: {characters: 美玲}}, {surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: giu3, lexeme: 叫, readings: {characters: 叫}}, {surface: me1, lexeme: 咩, readings: {characters: 咩}}, {surface: meng2, lexeme: 名, readings: {characters: 名}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      translations:
+        en: Good morning! I'm Mei-ling. What's your name?
+  - line:
+      speaker: gaa-ming
+      forms:
+        yue-Hant-HK/standard:
+          text: 早晨！我叫家明。我姓陳。
+          tokens: [{surface: 早晨, lexeme: 早晨, readings: {jyutping: zou2 san4}}, {surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 叫, lexeme: 叫, readings: {jyutping: giu3}}, {surface: 家明, readings: {
+                jyutping: gaa1 ming4}}, {surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 姓, lexeme: 姓, readings: {jyutping: sing3}}, {surface: 陳, readings: {jyutping: can4}}]
+        yue-Latn/jyutping:
+          text: zou2 san4! ngo5 giu3 gaa1 ming4. ngo5 sing3 can4.
+          tokens: [{surface: zou2 san4, lexeme: 早晨, readings: {characters: 早晨}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: giu3, lexeme: 叫, readings: {characters: 叫}}, {surface: gaa1 ming4, readings: {characters: 家明}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: sing3, lexeme: 姓, readings: {characters: 姓}}, {surface: can4, readings: {characters: 陳}}]
+      translations:
+        en: Good morning! I'm Ka-ming. My surname is Chan.
+  - choose:
+      prompt:
+        en: What is Ka-ming's surname?
+      options:
+      - en: Chan
+      - en: Lee
+      - en: Wong
+      answer: 0
+  - line:
+      speaker: mei-ling
+      forms:
+        yue-Hant-HK/standard:
+          text: 你係學生呀？
+          tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 學生, lexeme: 學生, readings: {jyutping: hok6 saang1}}, {surface: 呀, lexeme: 呀.q,
+              readings: {jyutping: aa4}}]
+        yue-Latn/jyutping:
+          text: nei5 hai6 hok6 saang1 aa4?
+          tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: hok6 saang1, lexeme: 學生, readings: {characters: 學生}}, {surface: aa4, lexeme: 呀.q, readings: {characters: 呀}}]
+      translations:
+        en: Are you a student?
+  - line:
+      speaker: gaa-ming
+      forms:
+        yue-Hant-HK/standard:
+          text: 係呀。你呢？
+          tokens: [{surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}, {surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 呢, lexeme: 呢-sfp,
+              readings: {jyutping: ne1}}]
+        yue-Latn/jyutping:
+          text: hai6 aa3. nei5 ne1?
+          tokens: [{surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}, {surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: ne1, lexeme: 呢-sfp, readings: {characters: 呢}}]
+      translations:
+        en: Yes. And you?
+  - line:
+      speaker: mei-ling
+      forms:
+        yue-Hant-HK/standard:
+          text: 我都係學生。你有冇哥哥呀？
+          tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 都, lexeme: 都, readings: {jyutping: dou1}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 學生, lexeme: 學生,
+              readings: {jyutping: hok6 saang1}}, {surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 有, lexeme: 有, readings: {jyutping: jau5}}, {surface: 冇, lexeme: 冇, readings: {jyutping: mou5}},
+            {surface: 哥哥, lexeme: 哥哥, readings: {jyutping: go4 go1}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+        yue-Latn/jyutping:
+          text: ngo5 dou1 hai6 hok6 saang1. nei5 jau5 mou5 go4 go1 aa3?
+          tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: dou1, lexeme: 都, readings: {characters: 都}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: hok6 saang1, lexeme: 學生, readings: {characters: 學生}}, {surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: jau5, lexeme: 有, readings: {characters: 有}}, {surface: mou5, lexeme: 冇, readings: {characters: 冇}}, {surface: go4 go1, lexeme: 哥哥, readings: {characters: 哥哥}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      translations:
+        en: I'm a student too. Do you have an older brother?
+  - line:
+      speaker: gaa-ming
+      forms:
+        yue-Hant-HK/standard:
+          text: 冇。我有一個家姐同一個細妹。
+          tokens: [{surface: 冇, lexeme: 冇, readings: {jyutping: mou5}}, {surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 有, lexeme: 有, readings: {jyutping: jau5}}, {surface: 一, lexeme: 一,
+              readings: {jyutping: jat1}}, {surface: 個, lexeme: 個, readings: {jyutping: go3}}, {surface: 家姐, lexeme: 家姐, readings: {jyutping: gaa1 ze1}}, {surface: 同, lexeme: 同, readings: {jyutping: tung4}},
+            {surface: 一, lexeme: 一, readings: {jyutping: jat1}}, {surface: 個, lexeme: 個, readings: {jyutping: go3}}, {surface: 細妹, lexeme: 細妹, readings: {jyutping: sai3 mui2}}]
+        yue-Latn/jyutping:
+          text: mou5. ngo5 jau5 jat1 go3 gaa1 ze1 tung4 jat1 go3 sai3 mui2.
+          tokens: [{surface: mou5, lexeme: 冇, readings: {characters: 冇}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: jau5, lexeme: 有, readings: {characters: 有}}, {surface: jat1, lexeme: 一, readings: {characters: 一}}, {surface: go3, lexeme: 個, readings: {characters: 個}}, {surface: gaa1 ze1, lexeme: 家姐, readings: {characters: 家姐}}, {surface: tung4, lexeme: 同, readings: {characters: 同}}, {surface: jat1, lexeme: 一, readings: {characters: 一}}, {surface: go3, lexeme: 個, readings: {characters: 個}}, {surface: sai3 mui2, lexeme: 細妹, readings: {characters: 細妹}}]
+      translations:
+        en: No. I have an older sister and a younger sister.
+  - choose:
+      prompt:
+        en: Who is in Ka-ming's family?
+      options:
+      - en: An older sister and a younger sister
+      - en: An older brother
+      - en: Two younger brothers
+      answer: 0
+  - line:
+      speaker: mei-ling
+      forms:
+        yue-Hant-HK/standard:
+          text: 我有兩個弟弟。
+          tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 有, lexeme: 有, readings: {jyutping: jau5}}, {surface: 兩, lexeme: 兩, readings: {jyutping: loeng5}}, {surface: 個, lexeme: 個,
+              readings: {jyutping: go3}}, {surface: 弟弟, lexeme: 弟弟, readings: {jyutping: dai4 dai2}}]
+        yue-Latn/jyutping:
+          text: ngo5 jau5 loeng5 go3 dai4 dai2.
+          tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: jau5, lexeme: 有, readings: {characters: 有}}, {surface: loeng5, lexeme: 兩, readings: {characters: 兩}}, {surface: go3, lexeme: 個, readings: {characters: 個}}, {surface: dai4 dai2, lexeme: 弟弟, readings: {characters: 弟弟}}]
+      translations:
+        en: I have two younger brothers.
+  - line:
+      speaker: gaa-ming
+      forms:
+        yue-Hant-HK/standard:
+          text: 拜拜，美玲！
+          tokens: [{surface: 拜拜, lexeme: 拜拜, readings: {jyutping: baai1 baai3}}, {surface: 美玲, readings: {jyutping: mei5 ling4}}]
+        yue-Latn/jyutping:
+          text: baai1 baai3, mei5 ling4!
+          tokens: [{surface: baai1 baai3, lexeme: 拜拜, readings: {characters: 拜拜}}, {surface: mei5 ling4, readings: {characters: 美玲}}]
+      translations:
+        en: Bye, Mei-ling!

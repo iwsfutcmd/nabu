@@ -1,0 +1,805 @@
+# Classical Chinese (lzh), closed-first track, unit cv01: Teachers and others (ADR 0162; docs/rules/lzh-closed.md).
+# Written by the generator in the reference library (nabu/notes/lzh/closed/track); drafted by an LLM, every sentence REVIEW.
+# Vocabulary phase: the words of four sayings of the Analects (2.11, 7.22, 4.17, 15.24; public domain), the story.
+# Lesson lines quoted from the Analects: 2.11, 7.22, 4.17, 15.24, and 1.4 (吾日三省吾身).
+# Closed words at work: 可以 (Pulleyblank V.4a, pp. 42-43), final 焉 (V.6b(vi), p. 56), 其 + 者 (IX.1c(iii), pp. 79-80;
+# VII.2c, pp. 66-67), modal 其 (XII.4a, p. 123), 己 (IX.1d, p. 83) and 自 (XIII.4a, p. 136), 所 (VII.2d, p. 68), 勿
+# (XI.2b, p. 108). Readings: Baxter & Sagart 2015, Kroll 2017 (lex-extra-c.yaml).
+id: cv01
+title:
+  en: Teachers and others
+cefr: A1
+phase: vocabulary
+nodes:
+- id: lzh.cv01.teacher
+  kind: lesson
+  introduces:
+  - lexeme:師
+  - lexeme:新
+  - lexeme:溫
+  - lexeme:故.old
+- id: lzh.cv01.choose
+  kind: lesson
+  introduces:
+  - lexeme:擇
+  - lexeme:從
+  - lexeme:改
+- id: lzh.cv01.worthy
+  kind: lesson
+  introduces:
+  - lexeme:賢
+  - lexeme:齊
+  - lexeme:省
+  - lexeme:身
+  - lexeme:內
+- id: lzh.cv01.one-word
+  kind: lesson
+  introduces:
+  - lexeme:子貢
+  - lexeme:終
+  - lexeme:恕
+- id: lzh.cv01.story
+  kind: story
+sentences:
+- id: s.cv01.1
+  node: lzh.cv01.teacher
+  forms:
+    lzh-Hant/standard:
+      text: 師也。
+      tokens: [{surface: 師, lexeme: 師, readings: {pinyin: shī, jyutping: si1, baxter: srij}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: 師也
+  translations:
+    en: |-
+      It is a teacher.
+      It's a teacher.
+      He is a teacher.
+      He's a teacher.
+      It is the teacher.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv01.2
+  node: lzh.cv01.teacher
+  forms:
+    lzh-Hant/standard:
+      text: 子，吾師也。
+      tokens: [{surface: 子, lexeme: 子, readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 師, lexeme: 師, readings: {
+            pinyin: shī, jyutping: si1, baxter: srij}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: 子(吾|我)師也
+  translations:
+    en: |-
+      The Master is my teacher.
+      The Master is our teacher.
+      The Master's my teacher.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv01.3
+  node: lzh.cv01.teacher
+  forms:
+    lzh-Hant/standard:
+      text: 彼非吾師也。
+      tokens: [{surface: 彼, lexeme: 彼, readings: {pinyin: bǐ, jyutping: bei2, baxter: pjeX}}, {surface: 非, lexeme: 非, readings: {pinyin: fēi, jyutping: fei1, baxter: pj+j}}, {surface: 吾, lexeme: 吾, readings: {
+            pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 師, lexeme: 師, readings: {pinyin: shī, jyutping: si1, baxter: srij}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: 彼非(吾|我)師[也]
+  translations:
+    en: |-
+      He is not my teacher.
+      He isn't my teacher.
+      He's not my teacher.
+      That one is not my teacher.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv01.4
+  node: lzh.cv01.teacher
+  forms:
+    lzh-Hant/standard:
+      text: 新王也。
+      tokens: [{surface: 新, lexeme: 新, readings: {pinyin: xīn, jyutping: san1, baxter: sin}}, {surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 也, lexeme: 也,
+          readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: 新王也
+  translations:
+    en: |-
+      It is a new king.
+      It's a new king.
+      He is the new king.
+      He's a new king.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv01.5
+  node: lzh.cv01.teacher
+  forms:
+    lzh-Hant/standard:
+      text: 學則知新。
+      tokens: [{surface: 學, lexeme: 學, readings: {pinyin: xué, jyutping: hok6, baxter: haewk}}, {surface: 則, lexeme: 則, readings: {pinyin: zé, jyutping: zak1, baxter: tsok}}, {surface: 知, lexeme: 知, readings: {
+            pinyin: zhī, jyutping: zi1, baxter: trje}}, {surface: 新, lexeme: 新, readings: {pinyin: xīn, jyutping: san1, baxter: sin}}]
+      reverse: 學則知新
+  translations:
+    en: |-
+      If you learn, you know the new.
+      If one studies, one knows new things.
+      Learn, and you will know what is new.
+      Study and you know new things.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv01.6
+  node: lzh.cv01.teacher
+  forms:
+    lzh-Hant/standard:
+      text: 溫之。
+      tokens: [{surface: 溫, lexeme: 溫, readings: {pinyin: wēn, jyutping: wan1, baxter: '''won'}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}]
+      reverse: 溫之
+  translations:
+    en: |-
+      Review it.
+      Go over it again.
+      (He|She) reviewed it.
+      Warm it up.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv01.7
+  node: lzh.cv01.teacher
+  forms:
+    lzh-Hant/standard:
+      text: 溫故。
+      tokens: [{surface: 溫, lexeme: 溫, readings: {pinyin: wēn, jyutping: wan1, baxter: '''won'}}, {surface: 故, lexeme: 故.old, readings: {pinyin: gù, jyutping: gu3, baxter: kuH}}]
+      reverse: 溫故
+  translations:
+    en: |-
+      Review the old.
+      Go over the old.
+      Review what you learned before.
+      Go over what you have learned.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv01.8
+  node: lzh.cv01.teacher
+  forms:
+    lzh-Hant/standard:
+      text: 溫故而知新。
+      tokens: [{surface: 溫, lexeme: 溫, readings: {pinyin: wēn, jyutping: wan1, baxter: '''won'}}, {surface: 故, lexeme: 故.old, readings: {pinyin: gù, jyutping: gu3, baxter: kuH}}, {surface: 而, lexeme: 而,
+          readings: {pinyin: ér, jyutping: ji4, baxter: nyi}}, {surface: 知, lexeme: 知, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}, {surface: 新, lexeme: 新, readings: {pinyin: xīn, jyutping: san1,
+            baxter: sin}}]
+      reverse: 溫故而知新
+  translations:
+    en: |-
+      Review the old and know the new.
+      Go over the old and understand the new.
+      Reviewing the old, one knows the new.
+      Review what you learned and learn what is new.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv01.9
+  node: lzh.cv01.teacher
+  forms:
+    lzh-Hant/standard:
+      text: 溫故而知新，可以為師矣。
+      tokens: [{surface: 溫, lexeme: 溫, readings: {pinyin: wēn, jyutping: wan1, baxter: '''won'}}, {surface: 故, lexeme: 故.old, readings: {pinyin: gù, jyutping: gu3, baxter: kuH}}, {surface: 而, lexeme: 而,
+          readings: {pinyin: ér, jyutping: ji4, baxter: nyi}}, {surface: 知, lexeme: 知, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}, {surface: 新, lexeme: 新, readings: {pinyin: xīn, jyutping: san1,
+            baxter: sin}}, {surface: 可以, lexeme: 可以, readings: {pinyin: kě yǐ, jyutping: ho2 ji5, baxter: khaX yiX}}, {surface: 為, lexeme: 為, readings: {pinyin: wéi, jyutping: wai4, baxter: hjwe}}, {surface: 師,
+          lexeme: 師, readings: {pinyin: shī, jyutping: si1, baxter: srij}}, {surface: 矣, lexeme: 矣, readings: {pinyin: yǐ, jyutping: ji5, baxter: hiX}}]
+      reverse: 溫故而知新可以為師矣
+  translations:
+    en: |-
+      Whoever reviews the old and knows the new can be a teacher.
+      Review the old and know the new, and you can be a teacher.
+      One who goes over the old and understands the new may be a teacher.
+      If you review the old and know the new, you can become a teacher.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv01.10
+  node: lzh.cv01.choose
+  forms:
+    lzh-Hant/standard:
+      text: 王擇之。
+      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 擇, lexeme: 擇, readings: {pinyin: zé, jyutping: zaak6, baxter: draek}}, {surface: 之, lexeme: 之,
+          readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}]
+      reverse: 王擇之
+  translations:
+    en: |-
+      The king chose it.
+      The king chooses it.
+      The king chose them.
+      The king selected it.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv01.11
+  node: lzh.cv01.choose
+  forms:
+    lzh-Hant/standard:
+      text: 擇其善者。
+      tokens: [{surface: 擇, lexeme: 擇, readings: {pinyin: zé, jyutping: zaak6, baxter: draek}}, {surface: 其, lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 善, lexeme: 善, readings: {
+            pinyin: shàn, jyutping: sin6, baxter: dzyenX}}, {surface: 者, lexeme: 者, readings: {pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}]
+      reverse: 擇其善者
+  translations:
+    en: |-
+      Choose the good ones.
+      Choose the ones that are good.
+      Pick the good ones.
+      Select the good ones.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv01.12
+  node: lzh.cv01.choose
+  forms:
+    lzh-Hant/standard:
+      text: 弟子從之。
+      tokens: [{surface: 弟子, lexeme: 弟子, readings: {pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 從, lexeme: 從, readings: {pinyin: cóng, jyutping: cung4, baxter: dzjowng}}, {surface: 之,
+          lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}]
+      reverse: 弟子從之
+  translations:
+    en: |-
+      The disciples followed him.
+      The disciple followed him.
+      The disciples follow him.
+      The students followed him.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv01.13
+  node: lzh.cv01.choose
+  forms:
+    lzh-Hant/standard:
+      text: 君子從道。
+      tokens: [{surface: 君子, lexeme: 君子, readings: {pinyin: jūn zǐ, jyutping: gwan1 zi2, baxter: kjun tsiX}}, {surface: 從, lexeme: 從, readings: {pinyin: cóng, jyutping: cung4, baxter: dzjowng}}, {surface: 道,
+          lexeme: 道, readings: {pinyin: dào, jyutping: dou6, baxter: dawX}}]
+      reverse: 君子從道
+  translations:
+    en: |-
+      The gentleman follows the Way.
+      A gentleman follows the Way.
+      Gentlemen follow the Way.
+      The gentleman follows the way.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv01.14
+  node: lzh.cv01.choose
+  forms:
+    lzh-Hant/standard:
+      text: 小人不從道。
+      tokens: [{surface: 小人, lexeme: 小人, readings: {pinyin: xiǎo rén, jyutping: siu2 jan4, baxter: sjewX nyin}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 從,
+          lexeme: 從, readings: {pinyin: cóng, jyutping: cung4, baxter: dzjowng}}, {surface: 道, lexeme: 道, readings: {pinyin: dào, jyutping: dou6, baxter: dawX}}]
+      reverse: 小人不從道
+  translations:
+    en: |-
+      The petty man does not follow the Way.
+      A petty man doesn't follow the Way.
+      Petty men do not follow the Way.
+      The petty man does not follow the way.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv01.15
+  node: lzh.cv01.choose
+  forms:
+    lzh-Hant/standard:
+      text: 王改之。
+      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 改, lexeme: 改, readings: {pinyin: gǎi, jyutping: goi2, baxter: kojX}}, {surface: 之, lexeme: 之,
+          readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}]
+      reverse: 王改之
+  translations:
+    en: |-
+      The king changed it.
+      The king changes it.
+      The king corrected it.
+      The king changed them.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv01.16
+  node: lzh.cv01.choose
+  forms:
+    lzh-Hant/standard:
+      text: 不善，則改之。
+      tokens: [{surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 善, lexeme: 善, readings: {pinyin: shàn, jyutping: sin6, baxter: dzyenX}}, {surface: 則, lexeme: 則, readings: {
+            pinyin: zé, jyutping: zak1, baxter: tsok}}, {surface: 改, lexeme: 改, readings: {pinyin: gǎi, jyutping: goi2, baxter: kojX}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}]
+      reverse: 不善則改之
+  translations:
+    en: |-
+      If it is not good, change it.
+      If it's not good, change it.
+      If it is not good, correct it.
+      What is not good, change.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv01.17
+  node: lzh.cv01.choose
+  forms:
+    lzh-Hant/standard:
+      text: 擇其善者而從之。
+      tokens: [{surface: 擇, lexeme: 擇, readings: {pinyin: zé, jyutping: zaak6, baxter: draek}}, {surface: 其, lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 善, lexeme: 善, readings: {
+            pinyin: shàn, jyutping: sin6, baxter: dzyenX}}, {surface: 者, lexeme: 者, readings: {pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}, {surface: 而, lexeme: 而, readings: {pinyin: ér, jyutping: ji4,
+            baxter: nyi}}, {surface: 從, lexeme: 從, readings: {pinyin: cóng, jyutping: cung4, baxter: dzjowng}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}]
+      reverse: 擇其善者而從之
+  translations:
+    en: |-
+      Choose the good ones and follow them.
+      Pick out the good ones and follow them.
+      Choose what is good in them and follow it.
+      Select the good ones and follow them.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv01.18
+  node: lzh.cv01.choose
+  forms:
+    lzh-Hant/standard:
+      text: 三人行，必有我師焉。
+      tokens: [{surface: 三, lexeme: 三, readings: {pinyin: sān, jyutping: saam1, baxter: sam}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 行, lexeme: 行, readings: {
+            pinyin: xíng, jyutping: hang4, baxter: haeng}}, {surface: 必, lexeme: 必, readings: {pinyin: bì, jyutping: bit1, baxter: pjit}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5,
+            baxter: hjuwX}}, {surface: 我, lexeme: 我, readings: {pinyin: wǒ, jyutping: ngo5, baxter: ngaX}}, {surface: 師, lexeme: 師, readings: {pinyin: shī, jyutping: si1, baxter: srij}}, {surface: 焉, lexeme: 焉.there,
+          readings: {pinyin: yān, jyutping: jin4, baxter: hjen}}]
+      reverse: 三人行必有(我|吾)師焉
+  translations:
+    en: |-
+      When three people walk together, there is sure to be a teacher of mine among them.
+      Where three walk together, one of them will surely be my teacher.
+      When three people walk together, there must be my teacher among them.
+      Among any three people walking, there is surely my teacher.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv01.19
+  node: lzh.cv01.worthy
+  forms:
+    lzh-Hant/standard:
+      text: 賢人也。
+      tokens: [{surface: 賢, lexeme: 賢, readings: {pinyin: xián, jyutping: jin4, baxter: hen}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 也, lexeme: 也, readings: {
+            pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: 賢人也
+  translations:
+    en: |-
+      It is a worthy man.
+      He is a worthy man.
+      He's a worthy man.
+      (He|She) is a worthy person.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv01.20
+  node: lzh.cv01.worthy
+  forms:
+    lzh-Hant/standard:
+      text: 子，賢者也。
+      tokens: [{surface: 子, lexeme: 子, readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 賢, lexeme: 賢, readings: {pinyin: xián, jyutping: jin4, baxter: hen}}, {surface: 者, lexeme: 者, readings: {
+            pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: 子賢者也
+  translations:
+    en: |-
+      The Master is a worthy man.
+      The Master is a worthy one.
+      The Master is worthy.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv01.21
+  node: lzh.cv01.worthy
+  forms:
+    lzh-Hant/standard:
+      text: 吾欲齊之。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 欲, lexeme: 欲, readings: {pinyin: yù, jyutping: juk6, baxter: yowk}}, {surface: 齊, lexeme: 齊, readings: {
+            pinyin: qí, jyutping: cai4, baxter: dzej}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}]
+      reverse: (吾|我)欲齊之
+  translations:
+    en: |-
+      I want to equal him.
+      I wish to equal him.
+      I want to be his equal.
+      I want to match him.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv01.22
+  node: lzh.cv01.worthy
+  forms:
+    lzh-Hant/standard:
+      text: 見賢思齊焉。
+      tokens: [{surface: 見, lexeme: 見, readings: {pinyin: jiàn, jyutping: gin3, baxter: kenH}}, {surface: 賢, lexeme: 賢, readings: {pinyin: xián, jyutping: jin4, baxter: hen}}, {surface: 思, lexeme: 思, readings: {
+            pinyin: sī, jyutping: si1, baxter: si}}, {surface: 齊, lexeme: 齊, readings: {pinyin: qí, jyutping: cai4, baxter: dzej}}, {surface: 焉, lexeme: 焉.there, readings: {pinyin: yān, jyutping: jin4,
+            baxter: hjen}}]
+      reverse: 見賢思齊焉
+  translations:
+    en: |-
+      When you see the worthy, think of equalling them.
+      Seeing a worthy man, think of becoming his equal.
+      When you see a worthy man, think of equalling him.
+      On seeing the worthy, think how to be equal to them.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv01.23
+  node: lzh.cv01.worthy
+  forms:
+    lzh-Hant/standard:
+      text: 君子自省。
+      tokens: [{surface: 君子, lexeme: 君子, readings: {pinyin: jūn zǐ, jyutping: gwan1 zi2, baxter: kjun tsiX}}, {surface: 自, lexeme: 自.self, readings: {pinyin: zì, jyutping: zi6, baxter: dzijH}}, {surface: 省,
+          lexeme: 省, readings: {pinyin: xǐng, jyutping: sing2, baxter: sjengX}}]
+      reverse: 君子自省
+  translations:
+    en: |-
+      The gentleman examines himself.
+      A gentleman examines himself.
+      The gentleman looks into himself.
+      Gentlemen examine themselves.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv01.24
+  node: lzh.cv01.worthy
+  forms:
+    lzh-Hant/standard:
+      text: 吾日三省吾身。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 日, lexeme: 日, readings: {pinyin: rì, jyutping: jat6, baxter: nyit}}, {surface: 三, lexeme: 三, readings: {
+            pinyin: sān, jyutping: saam1, baxter: sam}}, {surface: 省, lexeme: 省, readings: {pinyin: xǐng, jyutping: sing2, baxter: sjengX}}, {surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4,
+            baxter: ngu}}, {surface: 身, lexeme: 身, readings: {pinyin: shēn, jyutping: san1, baxter: syin}}]
+      reverse: (吾|我)日三省(吾|我)身
+  translations:
+    en: |-
+      Every day I examine myself three times.
+      Each day I examine myself on three counts.
+      I examine myself three times a day.
+      Daily I examine my person on three points.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv01.25
+  node: lzh.cv01.worthy
+  forms:
+    lzh-Hant/standard:
+      text: 內自省。
+      tokens: [{surface: 內, lexeme: 內, readings: {pinyin: nèi, jyutping: noi6, baxter: nwojH}}, {surface: 自, lexeme: 自.self, readings: {pinyin: zì, jyutping: zi6, baxter: dzijH}}, {surface: 省, lexeme: 省,
+          readings: {pinyin: xǐng, jyutping: sing2, baxter: sjengX}}]
+      reverse: 內自省
+  translations:
+    en: |-
+      Examine yourself within.
+      Look into yourself inwardly.
+      Examine yourself inwardly.
+      (He|She) examined (himself|herself) inwardly.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv01.26
+  node: lzh.cv01.worthy
+  forms:
+    lzh-Hant/standard:
+      text: 見不賢而內自省也。
+      tokens: [{surface: 見, lexeme: 見, readings: {pinyin: jiàn, jyutping: gin3, baxter: kenH}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 賢, lexeme: 賢, readings: {
+            pinyin: xián, jyutping: jin4, baxter: hen}}, {surface: 而, lexeme: 而, readings: {pinyin: ér, jyutping: ji4, baxter: nyi}}, {surface: 內, lexeme: 內, readings: {pinyin: nèi, jyutping: noi6, baxter: nwojH}},
+        {surface: 自, lexeme: 自.self, readings: {pinyin: zì, jyutping: zi6, baxter: dzijH}}, {surface: 省, lexeme: 省, readings: {pinyin: xǐng, jyutping: sing2, baxter: sjengX}}, {surface: 也, lexeme: 也, readings: {
+            pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: 見不賢而內自省[也]
+  translations:
+    en: |-
+      When you see the unworthy, examine yourself within.
+      Seeing an unworthy man, look inward and examine yourself.
+      When you see someone unworthy, examine yourself inwardly.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv01.27
+  node: lzh.cv01.one-word
+  forms:
+    lzh-Hant/standard:
+      text: 子貢，子之弟子也。
+      tokens: [{surface: 子貢, lexeme: 子貢, readings: {pinyin: zǐ gòng, jyutping: zi2 gung3, baxter: tsiX kuwngH}}, {surface: 子, lexeme: 子, readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 之,
+          lexeme: 之.de, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 弟子, lexeme: 弟子, readings: {pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 也, lexeme: 也, readings: {
+            pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: 子貢子之弟子也
+  translations:
+    en: |-
+      Zigong is the Master's disciple.
+      Zigong is a disciple of the Master.
+      Zigong was the Master's disciple.
+      Zigong is the Master's student.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv01.28
+  node: lzh.cv01.one-word
+  forms:
+    lzh-Hant/standard:
+      text: 子貢問於子。
+      tokens: [{surface: 子貢, lexeme: 子貢, readings: {pinyin: zǐ gòng, jyutping: zi2 gung3, baxter: tsiX kuwngH}}, {surface: 問, lexeme: 問, readings: {pinyin: wèn, jyutping: man6, baxter: mjunH}}, {surface: 於,
+          lexeme: 於, readings: {pinyin: yú, jyutping: jyu1, baxter: '''jo'}}, {surface: 子, lexeme: 子, readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}]
+      reverse: 子貢問於子
+  translations:
+    en: |-
+      Zigong asked the Master.
+      Zigong asked the Master a question.
+      Zigong put a question to the Master.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv01.29
+  node: lzh.cv01.one-word
+  forms:
+    lzh-Hant/standard:
+      text: 終日學。
+      tokens: [{surface: 終, lexeme: 終, readings: {pinyin: zhōng, jyutping: zung1, baxter: tsyuwng}}, {surface: 日, lexeme: 日, readings: {pinyin: rì, jyutping: jat6, baxter: nyit}}, {surface: 學, lexeme: 學,
+          readings: {pinyin: xué, jyutping: hok6, baxter: haewk}}]
+      reverse: 終日學
+  translations:
+    en: |-
+      (He|She) studies all day.
+      (He|She) studied all day long.
+      (He|She) learns all day.
+      Study the whole day.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv01.30
+  node: lzh.cv01.one-word
+  forms:
+    lzh-Hant/standard:
+      text: 終身行之。
+      tokens: [{surface: 終, lexeme: 終, readings: {pinyin: zhōng, jyutping: zung1, baxter: tsyuwng}}, {surface: 身, lexeme: 身, readings: {pinyin: shēn, jyutping: san1, baxter: syin}}, {surface: 行, lexeme: 行,
+          readings: {pinyin: xíng, jyutping: hang4, baxter: haeng}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}]
+      reverse: 終身行之
+  translations:
+    en: |-
+      Practise it all your life.
+      Practice it all your life.
+      Put it into practice all one's life.
+      (He|She) practised it all (his|her) life.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv01.31
+  node: lzh.cv01.one-word
+  forms:
+    lzh-Hant/standard:
+      text: 君子之道，恕也。
+      tokens: [{surface: 君子, lexeme: 君子, readings: {pinyin: jūn zǐ, jyutping: gwan1 zi2, baxter: kjun tsiX}}, {surface: 之, lexeme: 之.de, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 道,
+          lexeme: 道, readings: {pinyin: dào, jyutping: dou6, baxter: dawX}}, {surface: 恕, lexeme: 恕, readings: {pinyin: shù, jyutping: syu3, baxter: syoH}}, {surface: 也, lexeme: 也, readings: {pinyin: yě,
+            jyutping: jaa5, baxter: yaeX}}]
+      reverse: 君子之道恕也
+  translations:
+    en: |-
+      The way of the gentleman is reciprocity.
+      The gentleman's Way is reciprocity.
+      The Way of the gentleman is consideration for others.
+      The gentleman's way is putting himself in others' place.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv01.32
+  node: lzh.cv01.one-word
+  forms:
+    lzh-Hant/standard:
+      text: 勿施於人。
+      tokens: [{surface: 勿, lexeme: 勿, readings: {pinyin: wù, jyutping: mat6, baxter: mjut}}, {surface: 施, lexeme: 施, readings: {pinyin: shī, jyutping: si1, baxter: sye}}, {surface: 於, lexeme: 於, readings: {
+            pinyin: yú, jyutping: jyu1, baxter: '''jo'}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}]
+      reverse: 勿施於人
+  translations:
+    en: |-
+      Do not do it to others.
+      Don't do it to others.
+      Do not impose it on others.
+      Do not inflict it on others.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv01.33
+  node: lzh.cv01.one-word
+  forms:
+    lzh-Hant/standard:
+      text: 己所不欲，勿施於人。
+      tokens: [{surface: 己, lexeme: 己, readings: {pinyin: jǐ, jyutping: gei2, baxter: kiX}}, {surface: 所, lexeme: 所, readings: {pinyin: suǒ, jyutping: so2, baxter: srjoX}}, {surface: 不, lexeme: 不, readings: {
+            pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 欲, lexeme: 欲, readings: {pinyin: yù, jyutping: juk6, baxter: yowk}}, {surface: 勿, lexeme: 勿, readings: {pinyin: wù, jyutping: mat6, baxter: mjut}},
+        {surface: 施, lexeme: 施, readings: {pinyin: shī, jyutping: si1, baxter: sye}}, {surface: 於, lexeme: 於, readings: {pinyin: yú, jyutping: jyu1, baxter: '''jo'}}, {surface: 人, lexeme: 人, readings: {
+            pinyin: rén, jyutping: jan4, baxter: nyin}}]
+      reverse: 己所不欲勿施於人
+  translations:
+    en: |-
+      What you do not want for yourself, do not do to others.
+      Do not do to others what you do not want for yourself.
+      What you would not want done to yourself, do not do to others.
+      Don't impose on others what you yourself do not want.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv01.34
+  node: lzh.cv01.one-word
+  forms:
+    lzh-Hant/standard:
+      text: 有一言而可以終身行之者乎？
+      tokens: [{surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 一, lexeme: 一, readings: {pinyin: yī, jyutping: jat1, baxter: '''jit'}}, {surface: 言, lexeme: 言,
+          readings: {pinyin: yán, jyutping: jin4, baxter: ngjon}}, {surface: 而, lexeme: 而, readings: {pinyin: ér, jyutping: ji4, baxter: nyi}}, {surface: 可以, lexeme: 可以, readings: {pinyin: kě yǐ, jyutping: ho2
+              ji5, baxter: khaX yiX}}, {surface: 終, lexeme: 終, readings: {pinyin: zhōng, jyutping: zung1, baxter: tsyuwng}}, {surface: 身, lexeme: 身, readings: {pinyin: shēn, jyutping: san1, baxter: syin}},
+        {surface: 行, lexeme: 行, readings: {pinyin: xíng, jyutping: hang4, baxter: haeng}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 者, lexeme: 者, readings: {
+            pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}, {surface: 乎, lexeme: 乎, readings: {pinyin: hū, jyutping: fu4, baxter: hu}}]
+      reverse: 有一言而可以終身行之者乎
+  translations:
+    en: |-
+      Is there one word that one can practise all one's life?
+      Is there a single word one can act on all one's life?
+      Is there one saying that can be practised for one's whole life?
+      Is there one word one can live by all one's life?
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+stories:
+- id: lzh.story.teachers-and-others
+  node: lzh.cv01.story
+  title:
+    en: Teachers and others (Analects 2.11, 7.22, 4.17, 15.24)
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+  characters:
+  - id: confucius
+    name:
+      lzh-Hant/standard: 孔子
+  - id: zigong
+    name:
+      lzh-Hant/standard: 子貢
+  steps:
+  - line:
+      forms:
+        lzh-Hant/standard:
+          text: 子曰：
+          tokens: [{surface: 子, lexeme: 子, readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 曰, lexeme: 曰, readings: {pinyin: yuē, jyutping: joek6, baxter: hjwot}}]
+      translations:
+        en: 'The Master said:'
+  - line:
+      speaker: confucius
+      ask: complete
+      gap: lexeme:新
+      distractors:
+      - lexeme:富
+      - lexeme:強
+      forms:
+        lzh-Hant/standard:
+          text: 「溫故而知新，可以為師矣。」
+          tokens: [{surface: 溫, lexeme: 溫, readings: {pinyin: wēn, jyutping: wan1, baxter: '''won'}}, {surface: 故, lexeme: 故.old, readings: {pinyin: gù, jyutping: gu3, baxter: kuH}}, {surface: 而, lexeme: 而,
+              readings: {pinyin: ér, jyutping: ji4, baxter: nyi}}, {surface: 知, lexeme: 知, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}, {surface: 新, lexeme: 新, readings: {pinyin: xīn, jyutping: san1,
+                baxter: sin}}, {surface: 可以, lexeme: 可以, readings: {pinyin: kě yǐ, jyutping: ho2 ji5, baxter: khaX yiX}}, {surface: 為, lexeme: 為, readings: {pinyin: wéi, jyutping: wai4, baxter: hjwe}},
+            {surface: 師, lexeme: 師, readings: {pinyin: shī, jyutping: si1, baxter: srij}}, {surface: 矣, lexeme: 矣, readings: {pinyin: yǐ, jyutping: ji5, baxter: hiX}}]
+      translations:
+        en: “One who reviews the old and knows the new can be a teacher.”
+  - choose:
+      prompt:
+        en: Who, says the Master, can be a teacher?
+      options:
+      - en: One who reviews what he learned and finds something new in it.
+      - en: One who has learned a great deal and forgets nothing.
+      - en: One who is older than his students.
+      answer: 0
+  - line:
+      forms:
+        lzh-Hant/standard:
+          text: 子曰：
+          tokens: [{surface: 子, lexeme: 子, readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 曰, lexeme: 曰, readings: {pinyin: yuē, jyutping: joek6, baxter: hjwot}}]
+      translations:
+        en: 'The Master said:'
+  - line:
+      speaker: confucius
+      ask: arrange
+      forms:
+        lzh-Hant/standard:
+          text: 「三人行，必有我師焉。
+          tokens: [{surface: 三, lexeme: 三, readings: {pinyin: sān, jyutping: saam1, baxter: sam}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 行, lexeme: 行,
+              readings: {pinyin: xíng, jyutping: hang4, baxter: haeng}}, {surface: 必, lexeme: 必, readings: {pinyin: bì, jyutping: bit1, baxter: pjit}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5,
+                baxter: hjuwX}}, {surface: 我, lexeme: 我, readings: {pinyin: wǒ, jyutping: ngo5, baxter: ngaX}}, {surface: 師, lexeme: 師, readings: {pinyin: shī, jyutping: si1, baxter: srij}}, {surface: 焉,
+              lexeme: 焉.there, readings: {pinyin: yān, jyutping: jin4, baxter: hjen}}]
+      translations:
+        en: “When three people walk together, there is sure to be a teacher of mine among them.
+  - line:
+      speaker: confucius
+      ask: complete
+      gap: lexeme:改
+      distractors:
+      - lexeme:食
+      - lexeme:溫
+      forms:
+        lzh-Hant/standard:
+          text: 擇其善者而從之，其不善者而改之。」
+          tokens: [{surface: 擇, lexeme: 擇, readings: {pinyin: zé, jyutping: zaak6, baxter: draek}}, {surface: 其, lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 善, lexeme: 善, readings: {
+                pinyin: shàn, jyutping: sin6, baxter: dzyenX}}, {surface: 者, lexeme: 者, readings: {pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}, {surface: 而, lexeme: 而, readings: {pinyin: ér, jyutping: ji4,
+                baxter: nyi}}, {surface: 從, lexeme: 從, readings: {pinyin: cóng, jyutping: cung4, baxter: dzjowng}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 其,
+              lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 善, lexeme: 善, readings: {pinyin: shàn,
+                jyutping: sin6, baxter: dzyenX}}, {surface: 者, lexeme: 者, readings: {pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}, {surface: 而, lexeme: 而, readings: {pinyin: ér, jyutping: ji4, baxter: nyi}},
+            {surface: 改, lexeme: 改, readings: {pinyin: gǎi, jyutping: goi2, baxter: kojX}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}]
+      translations:
+        en: I pick out their good points and follow them, and their bad points and correct them in myself.”
+  - choose:
+      prompt:
+        en: What does the Master learn from people who are not good?
+      options:
+      - en: What to correct in himself.
+      - en: Nothing at all.
+      - en: How to follow them.
+      answer: 0
+  - line:
+      forms:
+        lzh-Hant/standard:
+          text: 子曰：
+          tokens: [{surface: 子, lexeme: 子, readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 曰, lexeme: 曰, readings: {pinyin: yuē, jyutping: joek6, baxter: hjwot}}]
+      translations:
+        en: 'The Master said:'
+  - line:
+      speaker: confucius
+      ask: complete
+      gap: lexeme:齊
+      distractors:
+      - lexeme:食
+      - lexeme:走
+      forms:
+        lzh-Hant/standard:
+          text: 「見賢思齊焉，見不賢而內自省也。」
+          tokens: [{surface: 見, lexeme: 見, readings: {pinyin: jiàn, jyutping: gin3, baxter: kenH}}, {surface: 賢, lexeme: 賢, readings: {pinyin: xián, jyutping: jin4, baxter: hen}}, {surface: 思, lexeme: 思,
+              readings: {pinyin: sī, jyutping: si1, baxter: si}}, {surface: 齊, lexeme: 齊, readings: {pinyin: qí, jyutping: cai4, baxter: dzej}}, {surface: 焉, lexeme: 焉.there, readings: {pinyin: yān, jyutping: jin4,
+                baxter: hjen}}, {surface: 見, lexeme: 見, readings: {pinyin: jiàn, jyutping: gin3, baxter: kenH}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 賢,
+              lexeme: 賢, readings: {pinyin: xián, jyutping: jin4, baxter: hen}}, {surface: 而, lexeme: 而, readings: {pinyin: ér, jyutping: ji4, baxter: nyi}}, {surface: 內, lexeme: 內, readings: {pinyin: nèi,
+                jyutping: noi6, baxter: nwojH}}, {surface: 自, lexeme: 自.self, readings: {pinyin: zì, jyutping: zi6, baxter: dzijH}}, {surface: 省, lexeme: 省, readings: {pinyin: xǐng, jyutping: sing2, baxter: sjengX}},
+            {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      translations:
+        en: “When you see the worthy, think of equalling them; when you see the unworthy, examine yourself within.”
+  - line:
+      forms:
+        lzh-Hant/standard:
+          text: 子貢問曰：
+          tokens: [{surface: 子貢, lexeme: 子貢, readings: {pinyin: zǐ gòng, jyutping: zi2 gung3, baxter: tsiX kuwngH}}, {surface: 問, lexeme: 問, readings: {pinyin: wèn, jyutping: man6, baxter: mjunH}}, {surface: 曰,
+              lexeme: 曰, readings: {pinyin: yuē, jyutping: joek6, baxter: hjwot}}]
+      translations:
+        en: 'Zigong asked:'
+  - line:
+      speaker: zigong
+      forms:
+        lzh-Hant/standard:
+          text: 「有一言而可以終身行之者乎？」
+          tokens: [{surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 一, lexeme: 一, readings: {pinyin: yī, jyutping: jat1, baxter: '''jit'}}, {surface: 言, lexeme: 言,
+              readings: {pinyin: yán, jyutping: jin4, baxter: ngjon}}, {surface: 而, lexeme: 而, readings: {pinyin: ér, jyutping: ji4, baxter: nyi}}, {surface: 可以, lexeme: 可以, readings: {pinyin: kě yǐ, jyutping: ho2
+                  ji5, baxter: khaX yiX}}, {surface: 終, lexeme: 終, readings: {pinyin: zhōng, jyutping: zung1, baxter: tsyuwng}}, {surface: 身, lexeme: 身, readings: {pinyin: shēn, jyutping: san1, baxter: syin}},
+            {surface: 行, lexeme: 行, readings: {pinyin: xíng, jyutping: hang4, baxter: haeng}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 者, lexeme: 者, readings: {
+                pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}, {surface: 乎, lexeme: 乎, readings: {pinyin: hū, jyutping: fu4, baxter: hu}}]
+      translations:
+        en: “Is there one word that one can practise all one's life?”
+  - line:
+      forms:
+        lzh-Hant/standard:
+          text: 子曰：
+          tokens: [{surface: 子, lexeme: 子, readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 曰, lexeme: 曰, readings: {pinyin: yuē, jyutping: joek6, baxter: hjwot}}]
+      translations:
+        en: 'The Master said:'
+  - line:
+      speaker: confucius
+      forms:
+        lzh-Hant/standard:
+          text: 「其恕乎！
+          tokens: [{surface: 其, lexeme: 其.modal, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 恕, lexeme: 恕, readings: {pinyin: shù, jyutping: syu3, baxter: syoH}}, {surface: 乎, lexeme: 乎,
+              readings: {pinyin: hū, jyutping: fu4, baxter: hu}}]
+      translations:
+        en: “It must be reciprocity!
+  - line:
+      speaker: confucius
+      ask: arrange
+      forms:
+        lzh-Hant/standard:
+          text: 己所不欲，勿施於人。」
+          tokens: [{surface: 己, lexeme: 己, readings: {pinyin: jǐ, jyutping: gei2, baxter: kiX}}, {surface: 所, lexeme: 所, readings: {pinyin: suǒ, jyutping: so2, baxter: srjoX}}, {surface: 不, lexeme: 不, readings: {
+                pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 欲, lexeme: 欲, readings: {pinyin: yù, jyutping: juk6, baxter: yowk}}, {surface: 勿, lexeme: 勿, readings: {pinyin: wù, jyutping: mat6,
+                baxter: mjut}}, {surface: 施, lexeme: 施, readings: {pinyin: shī, jyutping: si1, baxter: sye}}, {surface: 於, lexeme: 於, readings: {pinyin: yú, jyutping: jyu1, baxter: '''jo'}}, {surface: 人,
+              lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}]
+      translations:
+        en: What you do not want for yourself, do not do to others.”
+  - choose:
+      prompt:
+        en: What is the one word the Master gives Zigong?
+      options:
+      - en: 'Reciprocity: do not do to others what you do not want yourself.'
+      - en: 'Learning: study all day long.'
+      - en: 'Courage: never run from battle.'
+      answer: 0

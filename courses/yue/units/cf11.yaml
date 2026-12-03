@@ -1,0 +1,631 @@
+# yue's closed-first track (ADR 0162), unit 11: the degree words 好 (very), 太 (too), 咁 (so), 最 (most); the
+# adverbs 又 (again), 仲 (still), 就 (right away), 先 (first), 再 (again), 只係 (only), 成日 (always), 有時
+# (sometimes), 真係 (really), 一齊 (together); 多, 少, 少少; 每 (every), 所有 (all) with 都. M&Y 9.1.1 (p. 179),
+# 9.3 (pp. 188–196), 10.1.3 (p. 207), 10.3 (pp. 212–219), 14.1 (pp. 301–308), 14.2 (p. 311).
+# Written by the track's generator (reference library: nabu/notes/yue/closed); drafted by an LLM, every sentence REVIEW.
+id: cf11
+title:
+  en: How much, how often
+cefr: A1
+nodes:
+- id: yue.cf11.very
+  kind: lesson
+  introduces:
+  - lexeme:平
+  - lexeme:貴
+  - lexeme:太
+  - lexeme:咁
+  - lexeme:最
+  - lexeme:真係
+- id: yue.cf11.again
+  kind: lesson
+  introduces:
+  - lexeme:又
+  - lexeme:仲
+  - lexeme:就
+  - lexeme:先
+  - lexeme:再
+- id: yue.cf11.only
+  kind: lesson
+  introduces:
+  - lexeme:水
+  - lexeme:只係
+  - lexeme:成日
+  - lexeme:行路
+  - lexeme:有時
+  - lexeme:一齊
+- id: yue.cf11.many
+  kind: lesson
+  introduces:
+  - lexeme:少少
+  - lexeme:多
+  - lexeme:少
+- id: yue.cf11.every
+  kind: lesson
+  introduces:
+  - lexeme:每
+  - lexeme:禮拜
+  - lexeme:所有
+sentences:
+- id: s.cf11.1
+  node: yue.cf11.very
+  forms:
+    yue-Hant-HK/standard:
+      text: 平
+      tokens: [{surface: 平, lexeme: 平, readings: {jyutping: peng4}}]
+      reverse: 平
+    yue-Latn/jyutping:
+      text: peng4
+      tokens: [{surface: peng4, lexeme: 平, readings: {characters: 平}}]
+      reverse: peng4
+  translations:
+    en: Cheap
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf11.2
+  node: yue.cf11.very
+  forms:
+    yue-Hant-HK/standard:
+      text: 好平
+      tokens: [{surface: 好, lexeme: 好, readings: {jyutping: hou2}}, {surface: 平, lexeme: 平, readings: {jyutping: peng4}}]
+      reverse: 好平
+    yue-Latn/jyutping:
+      text: hou2 peng4
+      tokens: [{surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: peng4, lexeme: 平, readings: {characters: 平}}]
+      reverse: hou2 peng4
+  translations:
+    en: |-
+      (Very|Really|) cheap
+      Quite cheap
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf11.3
+  node: yue.cf11.very
+  forms:
+    yue-Hant-HK/standard:
+      text: 貴
+      tokens: [{surface: 貴, lexeme: 貴, readings: {jyutping: gwai3}}]
+      reverse: 貴
+    yue-Latn/jyutping:
+      text: gwai3
+      tokens: [{surface: gwai3, lexeme: 貴, readings: {characters: 貴}}]
+      reverse: gwai3
+  translations:
+    en: Expensive
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf11.4
+  node: yue.cf11.very
+  forms:
+    yue-Hant-HK/standard:
+      text: 太貴喇。
+      tokens: [{surface: 太, lexeme: 太, readings: {jyutping: taai3}}, {surface: 貴, lexeme: 貴, readings: {jyutping: gwai3}}, {surface: 喇, lexeme: 喇, readings: {jyutping: laa3}}]
+      reverse: 太貴喇
+    yue-Latn/jyutping:
+      text: taai3 gwai3 laa3.
+      tokens: [{surface: taai3, lexeme: 太, readings: {characters: 太}}, {surface: gwai3, lexeme: 貴, readings: {characters: 貴}}, {surface: laa3, lexeme: 喇, readings: {characters: 喇}}]
+      reverse: taai3 gwai3 laa3
+  translations:
+    en: (It's|That's) too expensive.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf11.5
+  node: yue.cf11.very
+  forms:
+    yue-Hant-HK/standard:
+      text: 咁貴！
+      tokens: [{surface: 咁, lexeme: 咁, readings: {jyutping: gam3}}, {surface: 貴, lexeme: 貴, readings: {jyutping: gwai3}}]
+      reverse: 咁貴
+    yue-Latn/jyutping:
+      text: gam3 gwai3!
+      tokens: [{surface: gam3, lexeme: 咁, readings: {characters: 咁}}, {surface: gwai3, lexeme: 貴, readings: {characters: 貴}}]
+      reverse: gam3 gwai3
+  translations:
+    en: |-
+      So expensive!
+      (It's|That's) so expensive!
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf11.6
+  node: yue.cf11.very
+  forms:
+    yue-Hant-HK/standard:
+      text: 呢間最平。
+      tokens: [{surface: 呢間, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 間, surface: 間}], readings: {jyutping: ni1 gaan1}}, {surface: 最, lexeme: 最, readings: {jyutping: zeoi3}}, {surface: 平,
+          lexeme: 平, readings: {jyutping: peng4}}]
+      reverse: 呢間最平
+    yue-Latn/jyutping:
+      text: ni1 gaan1 zeoi3 peng4.
+      tokens: [{surface: ni1 gaan1, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 間, surface: gaan1}], readings: {characters: 呢間}}, {surface: zeoi3, lexeme: 最, readings: {characters: 最}}, {surface: peng4, lexeme: 平, readings: {characters: 平}}]
+      reverse: ni1 gaan1 zeoi3 peng4
+  translations:
+    en: This (one|place|shop) is the cheapest.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf11.7
+  node: yue.cf11.very
+  forms:
+    yue-Hant-HK/standard:
+      text: 真係好平！
+      tokens: [{surface: 真係, lexeme: 真係, readings: {jyutping: zan1 hai6}}, {surface: 好, lexeme: 好, readings: {jyutping: hou2}}, {surface: 平, lexeme: 平, readings: {jyutping: peng4}}]
+      reverse: 真係好平
+    yue-Latn/jyutping:
+      text: zan1 hai6 hou2 peng4!
+      tokens: [{surface: zan1 hai6, lexeme: 真係, readings: {characters: 真係}}, {surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: peng4, lexeme: 平, readings: {characters: 平}}]
+      reverse: zan1 hai6 hou2 peng4
+  translations:
+    en: |-
+      (It's|That's) really cheap!
+      Really cheap!
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf11.8
+  node: yue.cf11.again
+  forms:
+    yue-Hant-HK/standard:
+      text: 又落雨喇。
+      tokens: [{surface: 又, lexeme: 又, readings: {jyutping: jau6}}, {surface: 落, lexeme: 落, readings: {jyutping: lok6}}, {surface: 雨, lexeme: 雨, readings: {jyutping: jyu5}}, {surface: 喇, lexeme: 喇, readings: {
+            jyutping: laa3}}]
+      reverse: 又落雨喇
+    yue-Latn/jyutping:
+      text: jau6 lok6 jyu5 laa3.
+      tokens: [{surface: jau6, lexeme: 又, readings: {characters: 又}}, {surface: lok6, lexeme: 落, readings: {characters: 落}}, {surface: jyu5, lexeme: 雨, readings: {characters: 雨}}, {surface: laa3, lexeme: 喇, readings: {characters: 喇}}]
+      reverse: jau6 lok6 jyu5 laa3
+  translations:
+    en: It's raining again.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf11.9
+  node: yue.cf11.again
+  forms:
+    yue-Hant-HK/standard:
+      text: 佢仲喺學校。
+      tokens: [{surface: 佢, lexeme: 佢, readings: {jyutping: keoi5}}, {surface: 仲, lexeme: 仲, readings: {jyutping: zung6}}, {surface: 喺, lexeme: 喺, readings: {jyutping: hai2}}, {surface: 學校, lexeme: 學校,
+          readings: {jyutping: hok6 haau6}}]
+      reverse: 佢仲喺學校
+    yue-Latn/jyutping:
+      text: keoi5 zung6 hai2 hok6 haau6.
+      tokens: [{surface: keoi5, lexeme: 佢, readings: {characters: 佢}}, {surface: zung6, lexeme: 仲, readings: {characters: 仲}}, {surface: hai2, lexeme: 喺, readings: {characters: 喺}}, {surface: hok6 haau6, lexeme: 學校, readings: {characters: 學校}}]
+      reverse: keoi5 zung6 hai2 hok6 haau6
+  translations:
+    en: (He|She)('s| is) still at school.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf11.10
+  node: yue.cf11.again
+  forms:
+    yue-Hant-HK/standard:
+      text: 我而家就去。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 而家, lexeme: 而家, readings: {jyutping: ji4 gaa1}}, {surface: 就, lexeme: 就, readings: {jyutping: zau6}}, {surface: 去, lexeme: 去,
+          readings: {jyutping: heoi3}}]
+      reverse: 我而家就去
+    yue-Latn/jyutping:
+      text: ngo5 ji4 gaa1 zau6 heoi3.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: ji4 gaa1, lexeme: 而家, readings: {characters: 而家}}, {surface: zau6, lexeme: 就, readings: {characters: 就}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}]
+      reverse: ngo5 ji4 gaa1 zau6 heoi3
+  translations:
+    en: |-
+      I('m| am) going right now.
+      I('ll| will) go right away.
+      I('m| am) going now.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf11.11
+  node: yue.cf11.again
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你食先。
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}}, {surface: 先, lexeme: 先, readings: {jyutping: sin1}}]
+      reverse: 你食先
+    yue-Latn/jyutping:
+      text: nei5 sik6 sin1.
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: sik6, lexeme: 食, readings: {characters: 食}}, {surface: sin1, lexeme: 先, readings: {characters: 先}}]
+      reverse: nei5 sik6 sin1
+  translations:
+    en: |-
+      You eat first.
+      Go ahead and eat.
+      Eat first.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf11.12
+  node: yue.cf11.again
+  forms:
+    yue-Hant-HK/standard:
+      text: 再講一次。
+      tokens: [{surface: 再, lexeme: 再, readings: {jyutping: zoi3}}, {surface: 講, lexeme: 講, readings: {jyutping: gong2}}, {surface: 一, lexeme: 一, readings: {jyutping: jat1}}, {surface: 次, lexeme: 次, readings: {
+            jyutping: ci3}}]
+      reverse: 再講一次
+    yue-Latn/jyutping:
+      text: zoi3 gong2 jat1 ci3.
+      tokens: [{surface: zoi3, lexeme: 再, readings: {characters: 再}}, {surface: gong2, lexeme: 講, readings: {characters: 講}}, {surface: jat1, lexeme: 一, readings: {characters: 一}}, {surface: ci3, lexeme: 次, readings: {characters: 次}}]
+      reverse: zoi3 gong2 jat1 ci3
+  translations:
+    en: |-
+      Say it again.
+      Say it one more time.
+      Say that again.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf11.13
+  node: yue.cf11.only
+  forms:
+    yue-Hant-HK/standard:
+      text: 水
+      tokens: [{surface: 水, lexeme: 水, readings: {jyutping: seoi2}}]
+      reverse: 水
+    yue-Latn/jyutping:
+      text: seoi2
+      tokens: [{surface: seoi2, lexeme: 水, readings: {characters: 水}}]
+      reverse: seoi2
+  translations:
+    en: Water
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf11.14
+  node: yue.cf11.only
+  forms:
+    yue-Hant-HK/standard:
+      text: 我只係想飲水。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 只係, lexeme: 只係, readings: {jyutping: zi2 hai6}}, {surface: 想, lexeme: 想, readings: {jyutping: soeng2}}, {surface: 飲, lexeme: 飲,
+          readings: {jyutping: jam2}}, {surface: 水, lexeme: 水, readings: {jyutping: seoi2}}]
+      reverse: 我只係想飲水
+    yue-Latn/jyutping:
+      text: ngo5 zi2 hai6 soeng2 jam2 seoi2.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: zi2 hai6, lexeme: 只係, readings: {characters: 只係}}, {surface: soeng2, lexeme: 想, readings: {characters: 想}}, {surface: jam2, lexeme: 飲, readings: {characters: 飲}}, {surface: seoi2, lexeme: 水, readings: {characters: 水}}]
+      reverse: ngo5 zi2 hai6 soeng2 jam2 seoi2
+  translations:
+    en: |-
+      I just want (some |)water.
+      I only want (some |)water.
+      I just want to drink (some |)water.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf11.15
+  node: yue.cf11.only
+  forms:
+    yue-Hant-HK/standard:
+      text: 佢成日講電話。
+      tokens: [{surface: 佢, lexeme: 佢, readings: {jyutping: keoi5}}, {surface: 成日, lexeme: 成日, readings: {jyutping: seng4 jat6}}, {surface: 講, lexeme: 講, readings: {jyutping: gong2}}, {surface: 電話, lexeme: 電話,
+          readings: {jyutping: din6 waa2}}]
+      reverse: 佢成日講電話
+    yue-Latn/jyutping:
+      text: keoi5 seng4 jat6 gong2 din6 waa2.
+      tokens: [{surface: keoi5, lexeme: 佢, readings: {characters: 佢}}, {surface: seng4 jat6, lexeme: 成日, readings: {characters: 成日}}, {surface: gong2, lexeme: 講, readings: {characters: 講}}, {surface: din6 waa2, lexeme: 電話, readings: {characters: 電話}}]
+      reverse: keoi5 seng4 jat6 gong2 din6 waa2
+  translations:
+    en: |-
+      (He|She)('s| is) always on the phone.
+      (He|She) talks on the phone all the time.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf11.16
+  node: yue.cf11.only
+  forms:
+    yue-Hant-HK/standard:
+      text: 行路
+      tokens: [{surface: 行路, lexeme: 行路, readings: {jyutping: haang4 lou6}}]
+      reverse: 行路
+    yue-Latn/jyutping:
+      text: haang4 lou6
+      tokens: [{surface: haang4 lou6, lexeme: 行路, readings: {characters: 行路}}]
+      reverse: haang4 lou6
+  translations:
+    en: |-
+      Walk
+      On foot
+      To walk
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf11.17
+  node: yue.cf11.only
+  forms:
+    yue-Hant-HK/standard:
+      text: 我有時行路返工。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 有時, lexeme: 有時, readings: {jyutping: jau5 si4}}, {surface: 行路, lexeme: 行路, readings: {jyutping: haang4 lou6}}, {surface: 返工,
+          lexeme: 返工, readings: {jyutping: faan1 gung1}}]
+      reverse: 我有時行路返工
+    yue-Latn/jyutping:
+      text: ngo5 jau5 si4 haang4 lou6 faan1 gung1.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: jau5 si4, lexeme: 有時, readings: {characters: 有時}}, {surface: haang4 lou6, lexeme: 行路, readings: {characters: 行路}}, {surface: faan1 gung1, lexeme: 返工, readings: {characters: 返工}}]
+      reverse: ngo5 jau5 si4 haang4 lou6 faan1 gung1
+  translations:
+    en: |-
+      Sometimes I walk to work.
+      I sometimes walk to work.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf11.18
+  node: yue.cf11.only
+  forms:
+    yue-Hant-HK/standard:
+      text: 我哋一齊去。
+      tokens: [{surface: 我哋, lexemes: [{lexeme: 我, surface: 我, base: true}, {lexeme: pl, surface: 哋}], readings: {jyutping: ngo5 dei6}}, {surface: 一齊, lexeme: 一齊, readings: {jyutping: jat1 cai4}}, {surface: 去,
+          lexeme: 去, readings: {jyutping: heoi3}}]
+      reverse: 我哋一齊去
+    yue-Latn/jyutping:
+      text: ngo5 dei6 jat1 cai4 heoi3.
+      tokens: [{surface: ngo5 dei6, lexemes: [{lexeme: 我, surface: 'ngo5 ', base: true}, {lexeme: pl, surface: dei6}], readings: {characters: 我哋}}, {surface: jat1 cai4, lexeme: 一齊, readings: {characters: 一齊}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}]
+      reverse: ngo5 dei6 jat1 cai4 heoi3
+  translations:
+    en: |-
+      We('ll| will) go together.
+      We('re| are) going together.
+      We go together.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf11.19
+  node: yue.cf11.many
+  forms:
+    yue-Hant-HK/standard:
+      text: 少少
+      tokens: [{surface: 少少, lexeme: 少少, readings: {jyutping: siu2 siu2}}]
+      reverse: 少少
+    yue-Latn/jyutping:
+      text: siu2 siu2
+      tokens: [{surface: siu2 siu2, lexeme: 少少, readings: {characters: 少少}}]
+      reverse: siu2 siu2
+  translations:
+    en: |-
+      A little
+      A bit
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf11.20
+  node: yue.cf11.many
+  forms:
+    yue-Hant-HK/standard:
+      text: 多
+      tokens: [{surface: 多, lexeme: 多, readings: {jyutping: do1}}]
+      reverse: 多
+    yue-Latn/jyutping:
+      text: do1
+      tokens: [{surface: do1, lexeme: 多, readings: {characters: 多}}]
+      reverse: do1
+  translations:
+    en: |-
+      Many
+      Much
+      More
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf11.21
+  node: yue.cf11.many
+  forms:
+    yue-Hant-HK/standard:
+      text: 好多人
+      tokens: [{surface: 好, lexeme: 好, readings: {jyutping: hou2}}, {surface: 多, lexeme: 多, readings: {jyutping: do1}}, {surface: 人, lexeme: 人, readings: {jyutping: jan4}}]
+      reverse: 好多人
+    yue-Latn/jyutping:
+      text: hou2 do1 jan4
+      tokens: [{surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: do1, lexeme: 多, readings: {characters: 多}}, {surface: jan4, lexeme: 人, readings: {characters: 人}}]
+      reverse: hou2 do1 jan4
+  translations:
+    en: (A lot of|Lots of|Many|So many) people
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf11.22
+  node: yue.cf11.many
+  forms:
+    yue-Hant-HK/standard:
+      text: 少
+      tokens: [{surface: 少, lexeme: 少, readings: {jyutping: siu2}}]
+      reverse: 少
+    yue-Latn/jyutping:
+      text: siu2
+      tokens: [{surface: siu2, lexeme: 少, readings: {characters: 少}}]
+      reverse: siu2
+  translations:
+    en: |-
+      Few
+      Little
+      Less
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf11.23
+  node: yue.cf11.many
+  forms:
+    yue-Hant-HK/standard:
+      text: 好少人
+      tokens: [{surface: 好, lexeme: 好, readings: {jyutping: hou2}}, {surface: 少, lexeme: 少, readings: {jyutping: siu2}}, {surface: 人, lexeme: 人, readings: {jyutping: jan4}}]
+      reverse: 好少人
+    yue-Latn/jyutping:
+      text: hou2 siu2 jan4
+      tokens: [{surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: siu2, lexeme: 少, readings: {characters: 少}}, {surface: jan4, lexeme: 人, readings: {characters: 人}}]
+      reverse: hou2 siu2 jan4
+  translations:
+    en: (Very few|Not many) people
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf11.24
+  node: yue.cf11.many
+  forms:
+    yue-Hant-HK/standard:
+      text: 多啲
+      tokens: [{surface: 多, lexeme: 多, readings: {jyutping: do1}}, {surface: 啲, lexeme: 啲, readings: {jyutping: di1}}]
+      reverse: 多啲
+    yue-Latn/jyutping:
+      text: do1 di1
+      tokens: [{surface: do1, lexeme: 多, readings: {characters: 多}}, {surface: di1, lexeme: 啲, readings: {characters: 啲}}]
+      reverse: do1 di1
+  translations:
+    en: |-
+      A bit more
+      More
+      A little more
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf11.25
+  node: yue.cf11.many
+  forms:
+    yue-Hant-HK/standard:
+      text: 少啲
+      tokens: [{surface: 少, lexeme: 少, readings: {jyutping: siu2}}, {surface: 啲, lexeme: 啲, readings: {jyutping: di1}}]
+      reverse: 少啲
+    yue-Latn/jyutping:
+      text: siu2 di1
+      tokens: [{surface: siu2, lexeme: 少, readings: {characters: 少}}, {surface: di1, lexeme: 啲, readings: {characters: 啲}}]
+      reverse: siu2 di1
+  translations:
+    en: |-
+      A bit less
+      Less
+      A little less
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf11.26
+  node: yue.cf11.every
+  forms:
+    yue-Hant-HK/standard:
+      text: 每
+      tokens: [{surface: 每, lexeme: 每, readings: {jyutping: mui5}}]
+      reverse: 每
+    yue-Latn/jyutping:
+      text: mui5
+      tokens: [{surface: mui5, lexeme: 每, readings: {characters: 每}}]
+      reverse: mui5
+  translations:
+    en: |-
+      Every
+      Each
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf11.27
+  node: yue.cf11.every
+  forms:
+    yue-Hant-HK/standard:
+      text: 每個人
+      tokens: [{surface: 每, lexeme: 每, readings: {jyutping: mui5}}, {surface: 個, lexeme: 個, readings: {jyutping: go3}}, {surface: 人, lexeme: 人, readings: {jyutping: jan4}}]
+      reverse: 每個人
+    yue-Latn/jyutping:
+      text: mui5 go3 jan4
+      tokens: [{surface: mui5, lexeme: 每, readings: {characters: 每}}, {surface: go3, lexeme: 個, readings: {characters: 個}}, {surface: jan4, lexeme: 人, readings: {characters: 人}}]
+      reverse: mui5 go3 jan4
+  translations:
+    en: |-
+      Everyone
+      Everybody
+      Each person
+      Every person
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf11.28
+  node: yue.cf11.every
+  forms:
+    yue-Hant-HK/standard:
+      text: 禮拜
+      tokens: [{surface: 禮拜, lexeme: 禮拜, readings: {jyutping: lai5 baai3}}]
+      reverse: 禮拜
+    yue-Latn/jyutping:
+      text: lai5 baai3
+      tokens: [{surface: lai5 baai3, lexeme: 禮拜, readings: {characters: 禮拜}}]
+      reverse: lai5 baai3
+  translations:
+    en: Week
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf11.29
+  node: yue.cf11.every
+  forms:
+    yue-Hant-HK/standard:
+      text: 每個禮拜
+      tokens: [{surface: 每, lexeme: 每, readings: {jyutping: mui5}}, {surface: 個, lexeme: 個, readings: {jyutping: go3}}, {surface: 禮拜, lexeme: 禮拜, readings: {jyutping: lai5 baai3}}]
+      reverse: 每個禮拜
+    yue-Latn/jyutping:
+      text: mui5 go3 lai5 baai3
+      tokens: [{surface: mui5, lexeme: 每, readings: {characters: 每}}, {surface: go3, lexeme: 個, readings: {characters: 個}}, {surface: lai5 baai3, lexeme: 禮拜, readings: {characters: 禮拜}}]
+      reverse: mui5 go3 lai5 baai3
+  translations:
+    en: |-
+      Every week
+      Each week
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf11.30
+  node: yue.cf11.every
+  forms:
+    yue-Hant-HK/standard:
+      text: 所有
+      tokens: [{surface: 所有, lexeme: 所有, readings: {jyutping: so2 jau5}}]
+      reverse: 所有
+    yue-Latn/jyutping:
+      text: so2 jau5
+      tokens: [{surface: so2 jau5, lexeme: 所有, readings: {characters: 所有}}]
+      reverse: so2 jau5
+  translations:
+    en: All
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf11.31
+  node: yue.cf11.every
+  forms:
+    yue-Hant-HK/standard:
+      text: 所有人都嚟咗。
+      tokens: [{surface: 所有, lexeme: 所有, readings: {jyutping: so2 jau5}}, {surface: 人, lexeme: 人, readings: {jyutping: jan4}}, {surface: 都, lexeme: 都, readings: {jyutping: dou1}}, {surface: 嚟, lexeme: 嚟,
+          readings: {jyutping: lai4}}, {surface: 咗, lexeme: 咗, readings: {jyutping: zo2}}]
+      reverse: 所有人都嚟咗
+    yue-Latn/jyutping:
+      text: so2 jau5 jan4 dou1 lai4 zo2.
+      tokens: [{surface: so2 jau5, lexeme: 所有, readings: {characters: 所有}}, {surface: jan4, lexeme: 人, readings: {characters: 人}}, {surface: dou1, lexeme: 都, readings: {characters: 都}}, {surface: lai4, lexeme: 嚟, readings: {characters: 嚟}}, {surface: zo2, lexeme: 咗, readings: {characters: 咗}}]
+      reverse: so2 jau5 jan4 dou1 lai4 zo2
+  translations:
+    en: |-
+      Everyone('s| has) come.
+      Everybody('s| has) come.
+      Everyone came.
+      Everybody came.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf11.32
+  node: yue.cf11.every
+  forms:
+    yue-Hant-HK/standard:
+      text: 每個人都有。
+      tokens: [{surface: 每, lexeme: 每, readings: {jyutping: mui5}}, {surface: 個, lexeme: 個, readings: {jyutping: go3}}, {surface: 人, lexeme: 人, readings: {jyutping: jan4}}, {surface: 都, lexeme: 都, readings: {
+            jyutping: dou1}}, {surface: 有, lexeme: 有, readings: {jyutping: jau5}}]
+      reverse: 每個人都有
+    yue-Latn/jyutping:
+      text: mui5 go3 jan4 dou1 jau5.
+      tokens: [{surface: mui5, lexeme: 每, readings: {characters: 每}}, {surface: go3, lexeme: 個, readings: {characters: 個}}, {surface: jan4, lexeme: 人, readings: {characters: 人}}, {surface: dou1, lexeme: 都, readings: {characters: 都}}, {surface: jau5, lexeme: 有, readings: {characters: 有}}]
+      reverse: mui5 go3 jan4 dou1 jau5
+  translations:
+    en: |-
+      Everyone has (one|it|some).
+      Everybody has (one|it|some).
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft

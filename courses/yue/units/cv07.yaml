@@ -1,0 +1,551 @@
+# yue's closed-first track (ADR 0162), vocabulary unit 7: what people like and can do, pets, learning Chinese, and a
+# phone call. New sentences and a drafted story.
+# Written by the track's generator (reference library: nabu/notes/yue/closed); drafted by an LLM, every sentence REVIEW.
+id: cv07
+title:
+  en: Likes and phone calls
+cefr: A1
+phase: vocabulary
+nodes:
+- id: yue.cv07.like
+  kind: lesson
+  introduces:
+  - lexeme:狗
+  - lexeme:電視
+  - lexeme:開心
+- id: yue.cv07.learn
+  kind: lesson
+  introduces:
+  - lexeme:學
+  - lexeme:中文
+  - lexeme:慢
+  - lexeme:快
+- id: yue.cv07.phone
+  kind: lesson
+  introduces:
+  - lexeme:打電話
+  - lexeme:搵
+- id: yue.cv07.story
+  kind: story
+sentences:
+- id: s.cv07.1
+  node: yue.cv07.like
+  forms:
+    yue-Hant-HK/standard:
+      text: 鍾意
+      tokens: [{surface: 鍾意, lexeme: 鍾意, readings: {jyutping: zung1 ji3}}]
+      reverse: 鍾意
+    yue-Latn/jyutping:
+      text: zung1 ji3
+      tokens: [{surface: zung1 ji3, lexeme: 鍾意, readings: {characters: 鍾意}}]
+      reverse: zung1 ji3
+  translations:
+    en: |-
+      Like
+      To like
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv07.2
+  node: yue.cv07.like
+  forms:
+    yue-Hant-HK/standard:
+      text: 我好鍾意貓。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 好, lexeme: 好, readings: {jyutping: hou2}}, {surface: 鍾意, lexeme: 鍾意, readings: {jyutping: zung1 ji3}}, {surface: 貓, lexeme: 貓,
+          readings: {jyutping: maau1}}]
+      reverse: 我好鍾意貓
+    yue-Latn/jyutping:
+      text: ngo5 hou2 zung1 ji3 maau1.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: zung1 ji3, lexeme: 鍾意, readings: {characters: 鍾意}}, {surface: maau1, lexeme: 貓, readings: {characters: 貓}}]
+      reverse: ngo5 hou2 zung1 ji3 maau1
+  translations:
+    en: |-
+      I (really |)like cats.
+      I love cats.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv07.3
+  node: yue.cv07.like
+  forms:
+    yue-Hant-HK/standard:
+      text: 狗
+      tokens: [{surface: 狗, lexeme: 狗, readings: {jyutping: gau2}}]
+      reverse: 狗
+    yue-Latn/jyutping:
+      text: gau2
+      tokens: [{surface: gau2, lexeme: 狗, readings: {characters: 狗}}]
+      reverse: gau2
+  translations:
+    en: |-
+      Dog
+      Dogs
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv07.4
+  node: yue.cv07.like
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你鍾唔鍾意狗呀？
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 鍾唔鍾意, lexemes: [{lexeme: 鍾意, surface: 鍾}, {lexeme: 唔, surface: 唔}, {lexeme: 鍾意, surface: 鍾意, base: true}], readings: {jyutping: zung1
+              m4 zung1 ji3}}, {surface: 狗, lexeme: 狗, readings: {jyutping: gau2}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: |-
+        你鍾(唔|)鍾意狗[呀]
+        你鍾意唔鍾意狗[呀]
+    yue-Latn/jyutping:
+      text: nei5 zung1 m4 zung1 ji3 gau2 aa3?
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: zung1 m4 zung1 ji3, lexemes: [{lexeme: 鍾意, surface: 'zung1 '}, {lexeme: 唔, surface: 'm4 '}, {lexeme: 鍾意, surface: zung1 ji3, base: true}], readings: {characters: 鍾唔鍾意}}, {surface: gau2, lexeme: 狗, readings: {characters: 狗}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: |-
+        nei5 zung1 (m4|) zung1 ji3 gau2 [(aa3|aa4)]
+        nei5 zung1 ji3 m4 zung1 ji3 gau2 [(aa3|aa4)]
+  translations:
+    en: Do you like dogs?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv07.5
+  node: yue.cv07.like
+  forms:
+    yue-Hant-HK/standard:
+      text: 電視
+      tokens: [{surface: 電視, lexeme: 電視, readings: {jyutping: din6 si6}}]
+      reverse: 電視
+    yue-Latn/jyutping:
+      text: din6 si6
+      tokens: [{surface: din6 si6, lexeme: 電視, readings: {characters: 電視}}]
+      reverse: din6 si6
+  translations:
+    en: |-
+      Television
+      TV
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv07.6
+  node: yue.cv07.like
+  forms:
+    yue-Hant-HK/standard:
+      text: 我夜晚鍾意睇電視。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 夜晚, lexeme: 夜晚, readings: {jyutping: je6 maan5}}, {surface: 鍾意, lexeme: 鍾意, readings: {jyutping: zung1 ji3}}, {surface: 睇, lexeme: 睇,
+          readings: {jyutping: tai2}}, {surface: 電視, lexeme: 電視, readings: {jyutping: din6 si6}}]
+      reverse: 我夜晚鍾意睇電視
+    yue-Latn/jyutping:
+      text: ngo5 je6 maan5 zung1 ji3 tai2 din6 si6.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: je6 maan5, lexeme: 夜晚, readings: {characters: 夜晚}}, {surface: zung1 ji3, lexeme: 鍾意, readings: {characters: 鍾意}}, {surface: tai2, lexeme: 睇, readings: {characters: 睇}}, {surface: din6 si6, lexeme: 電視, readings: {characters: 電視}}]
+      reverse: ngo5 je6 maan5 zung1 ji3 tai2 din6 si6
+  translations:
+    en: |-
+      I like watching (TV|television) in the evening.
+      In the evening I like to watch (TV|television).
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv07.7
+  node: yue.cv07.like
+  forms:
+    yue-Hant-HK/standard:
+      text: 開心
+      tokens: [{surface: 開心, lexeme: 開心, readings: {jyutping: hoi1 sam1}}]
+      reverse: 開心
+    yue-Latn/jyutping:
+      text: hoi1 sam1
+      tokens: [{surface: hoi1 sam1, lexeme: 開心, readings: {characters: 開心}}]
+      reverse: hoi1 sam1
+  translations:
+    en: Happy
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv07.8
+  node: yue.cv07.like
+  forms:
+    yue-Hant-HK/standard:
+      text: 佢今日好開心。
+      tokens: [{surface: 佢, lexeme: 佢, readings: {jyutping: keoi5}}, {surface: 今日, lexeme: 今日, readings: {jyutping: gam1 jat6}}, {surface: 好, lexeme: 好, readings: {jyutping: hou2}}, {surface: 開心, lexeme: 開心,
+          readings: {jyutping: hoi1 sam1}}]
+      reverse: 佢今日好開心
+    yue-Latn/jyutping:
+      text: keoi5 gam1 jat6 hou2 hoi1 sam1.
+      tokens: [{surface: keoi5, lexeme: 佢, readings: {characters: 佢}}, {surface: gam1 jat6, lexeme: 今日, readings: {characters: 今日}}, {surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: hoi1 sam1, lexeme: 開心, readings: {characters: 開心}}]
+      reverse: keoi5 gam1 jat6 hou2 hoi1 sam1
+  translations:
+    en: (He|She)('s| is) (very |really |so |)happy today.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv07.9
+  node: yue.cv07.learn
+  forms:
+    yue-Hant-HK/standard:
+      text: 學
+      tokens: [{surface: 學, lexeme: 學, readings: {jyutping: hok6}}]
+      reverse: 學
+    yue-Latn/jyutping:
+      text: hok6
+      tokens: [{surface: hok6, lexeme: 學, readings: {characters: 學}}]
+      reverse: hok6
+  translations:
+    en: |-
+      Learn
+      Study
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv07.10
+  node: yue.cv07.learn
+  forms:
+    yue-Hant-HK/standard:
+      text: 我學緊廣東話。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 學, lexeme: 學, readings: {jyutping: hok6}}, {surface: 緊, lexeme: 緊, readings: {jyutping: gan2}}, {surface: 廣東話, lexeme: 廣東話,
+          readings: {jyutping: gwong2 dung1 waa2}}]
+      reverse: 我學緊廣東話
+    yue-Latn/jyutping:
+      text: ngo5 hok6 gan2 gwong2 dung1 waa2.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: hok6, lexeme: 學, readings: {characters: 學}}, {surface: gan2, lexeme: 緊, readings: {characters: 緊}}, {surface: gwong2 dung1 waa2, lexeme: 廣東話, readings: {characters: 廣東話}}]
+      reverse: ngo5 hok6 gan2 gwong2 dung1 waa2
+  translations:
+    en: |-
+      I('m| am) learning Cantonese.
+      I('m| am) studying Cantonese.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv07.11
+  node: yue.cv07.learn
+  forms:
+    yue-Hant-HK/standard:
+      text: 中文
+      tokens: [{surface: 中文, lexeme: 中文, readings: {jyutping: zung1 man2}}]
+      reverse: 中文
+    yue-Latn/jyutping:
+      text: zung1 man2
+      tokens: [{surface: zung1 man2, lexeme: 中文, readings: {characters: 中文}}]
+      reverse: zung1 man2
+  translations:
+    en: Chinese
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv07.12
+  node: yue.cv07.learn
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你識唔識睇中文呀？
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 識, lexeme: 識, readings: {jyutping: sik1}}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 識, lexeme: 識, readings: {
+            jyutping: sik1}}, {surface: 睇, lexeme: 睇, readings: {jyutping: tai2}}, {surface: 中文, lexeme: 中文, readings: {jyutping: zung1 man2}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 你識唔識睇中文[呀]
+    yue-Latn/jyutping:
+      text: nei5 sik1 m4 sik1 tai2 zung1 man2 aa3?
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: sik1, lexeme: 識, readings: {characters: 識}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: sik1, lexeme: 識, readings: {characters: 識}}, {surface: tai2, lexeme: 睇, readings: {characters: 睇}}, {surface: zung1 man2, lexeme: 中文, readings: {characters: 中文}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: nei5 sik1 m4 sik1 tai2 zung1 man2 [(aa3|aa4)]
+  translations:
+    en: Can you read Chinese?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv07.13
+  node: yue.cv07.learn
+  forms:
+    yue-Hant-HK/standard:
+      text: 慢
+      tokens: [{surface: 慢, lexeme: 慢, readings: {jyutping: maan6}}]
+      reverse: 慢
+    yue-Latn/jyutping:
+      text: maan6
+      tokens: [{surface: maan6, lexeme: 慢, readings: {characters: 慢}}]
+      reverse: maan6
+  translations:
+    en: Slow
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv07.14
+  node: yue.cv07.learn
+  forms:
+    yue-Hant-HK/standard:
+      text: 唔該，講慢啲。
+      tokens: [{surface: 唔該, lexeme: 唔該, readings: {jyutping: m4 goi1}}, {surface: 講, lexeme: 講, readings: {jyutping: gong2}}, {surface: 慢, lexeme: 慢, readings: {jyutping: maan6}}, {surface: 啲, lexeme: 啲,
+          readings: {jyutping: di1}}]
+      reverse: 唔該講慢啲
+    yue-Latn/jyutping:
+      text: m4 goi1, gong2 maan6 di1.
+      tokens: [{surface: m4 goi1, lexeme: 唔該, readings: {characters: 唔該}}, {surface: gong2, lexeme: 講, readings: {characters: 講}}, {surface: maan6, lexeme: 慢, readings: {characters: 慢}}, {surface: di1, lexeme: 啲, readings: {characters: 啲}}]
+      reverse: m4 goi1 gong2 maan6 di1
+  translations:
+    en: |-
+      Please speak (more |a bit |a little |)slower.
+      Could you speak more slowly, please?
+      Slower, please.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv07.15
+  node: yue.cv07.learn
+  forms:
+    yue-Hant-HK/standard:
+      text: 快
+      tokens: [{surface: 快, lexeme: 快, readings: {jyutping: faai3}}]
+      reverse: 快
+    yue-Latn/jyutping:
+      text: faai3
+      tokens: [{surface: faai3, lexeme: 快, readings: {characters: 快}}]
+      reverse: faai3
+  translations:
+    en: |-
+      Fast
+      Quick
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv07.16
+  node: yue.cv07.learn
+  forms:
+    yue-Hant-HK/standard:
+      text: 佢行路好快。
+      tokens: [{surface: 佢, lexeme: 佢, readings: {jyutping: keoi5}}, {surface: 行路, lexeme: 行路, readings: {jyutping: haang4 lou6}}, {surface: 好, lexeme: 好, readings: {jyutping: hou2}}, {surface: 快, lexeme: 快,
+          readings: {jyutping: faai3}}]
+      reverse: 佢行路好快
+    yue-Latn/jyutping:
+      text: keoi5 haang4 lou6 hou2 faai3.
+      tokens: [{surface: keoi5, lexeme: 佢, readings: {characters: 佢}}, {surface: haang4 lou6, lexeme: 行路, readings: {characters: 行路}}, {surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: faai3, lexeme: 快, readings: {characters: 快}}]
+      reverse: keoi5 haang4 lou6 hou2 faai3
+  translations:
+    en: (He|She) walks (very |really |so |)fast.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv07.17
+  node: yue.cv07.phone
+  forms:
+    yue-Hant-HK/standard:
+      text: 打電話
+      tokens: [{surface: 打電話, lexeme: 打電話, readings: {jyutping: daa2 din6 waa2}}]
+      reverse: 打電話
+    yue-Latn/jyutping:
+      text: daa2 din6 waa2
+      tokens: [{surface: daa2 din6 waa2, lexeme: 打電話, readings: {characters: 打電話}}]
+      reverse: daa2 din6 waa2
+  translations:
+    en: |-
+      Phone
+      Call
+      Make a phone call
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv07.18
+  node: yue.cv07.phone
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 我一陣打電話俾你。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 一陣, lexeme: 一陣, readings: {jyutping: jat1 zan6}}, {surface: 打電話, lexeme: 打電話, readings: {jyutping: daa2 din6 waa2}}, {surface: 俾,
+          lexeme: 俾, readings: {jyutping: bei2}}, {surface: 你, lexeme: 你, readings: {jyutping: nei5}}]
+      reverse: 我一陣打電話俾你
+    yue-Latn/jyutping:
+      text: ngo5 jat1 zan6 daa2 din6 waa2 bei2 nei5.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: jat1 zan6, lexeme: 一陣, readings: {characters: 一陣}}, {surface: daa2 din6 waa2, lexeme: 打電話, readings: {characters: 打電話}}, {surface: bei2, lexeme: 俾, readings: {characters: 俾}}, {surface: nei5, lexeme: 你, readings: {characters: 你}}]
+      reverse: ngo5 jat1 zan6 daa2 din6 waa2 bei2 nei5
+  translations:
+    en: |-
+      I('ll| will) call you later.
+      I('ll| will) phone you (later|in a bit).
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv07.19
+  node: yue.cv07.phone
+  forms:
+    yue-Hant-HK/standard:
+      text: 搵
+      tokens: [{surface: 搵, lexeme: 搵, readings: {jyutping: wan2}}]
+      reverse: 搵
+    yue-Latn/jyutping:
+      text: wan2
+      tokens: [{surface: wan2, lexeme: 搵, readings: {characters: 搵}}]
+      reverse: wan2
+  translations:
+    en: |-
+      Look for
+      Find
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv07.20
+  node: yue.cv07.phone
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你搵邊個呀？
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 搵, lexeme: 搵, readings: {jyutping: wan2}}, {surface: 邊個, lexeme: 邊個, readings: {jyutping: bin1 go3}}, {surface: 呀, lexeme: 呀,
+          readings: {jyutping: aa3}}]
+      reverse: 你搵邊個[呀]
+    yue-Latn/jyutping:
+      text: nei5 wan2 bin1 go3 aa3?
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: wan2, lexeme: 搵, readings: {characters: 搵}}, {surface: bin1 go3, lexeme: 邊個, readings: {characters: 邊個}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: nei5 wan2 bin1 go3 [(aa3|aa4)]
+  translations:
+    en: |-
+      Who are you looking for?
+      Who do you want to speak to?
+      Who('s| is) calling?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv07.21
+  node: yue.cv07.phone
+  forms:
+    yue-Hant-HK/standard:
+      text: 我搵家明。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 搵, lexeme: 搵, readings: {jyutping: wan2}}, {surface: 家明, readings: {jyutping: gaa1 ming4}}]
+      reverse: 我搵家明
+    yue-Latn/jyutping:
+      text: ngo5 wan2 gaa1 ming4.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: wan2, lexeme: 搵, readings: {characters: 搵}}, {surface: gaa1 ming4, readings: {characters: 家明}}]
+      reverse: ngo5 wan2 gaa1 ming4
+  translations:
+    en: |-
+      I('m| am) looking for (Ka-ming|Ka Ming).
+      I('d| would) like to speak to (Ka-ming|Ka Ming).
+      Can I speak to (Ka-ming|Ka Ming)?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv07.22
+  node: yue.cv07.phone
+  forms:
+    yue-Hant-HK/standard:
+      text: 佢唔喺呢度。
+      tokens: [{surface: 佢, lexeme: 佢, readings: {jyutping: keoi5}}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 喺, lexeme: 喺, readings: {jyutping: hai2}}, {surface: 呢度, lexeme: 呢度, readings: {
+            jyutping: ni1 dou6}}]
+      reverse: 佢唔喺呢度
+    yue-Latn/jyutping:
+      text: keoi5 m4 hai2 ni1 dou6.
+      tokens: [{surface: keoi5, lexeme: 佢, readings: {characters: 佢}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: hai2, lexeme: 喺, readings: {characters: 喺}}, {surface: ni1 dou6, lexeme: 呢度, readings: {characters: 呢度}}]
+      reverse: keoi5 m4 hai2 ni1 dou6
+  translations:
+    en: |-
+      (He|She)('s| is) not here.
+      (He|She) isn't (here|in).
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+stories:
+- id: yue.story.cv07
+  node: yue.cv07.story
+  title:
+    en: A phone call
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+  characters:
+  - id: mei-ling
+    speaker: f
+    name:
+      yue-Hant-HK/standard: 美玲
+      yue-Latn/jyutping: mei5 ling4
+  - id: mum
+    speaker: f
+    name:
+      yue-Hant-HK/standard: 媽媽
+      yue-Latn/jyutping: maa4 maa1
+  steps:
+  - line:
+      speaker: mum
+      forms:
+        yue-Hant-HK/standard:
+          text: 喂？
+          tokens: [{surface: 喂, readings: {jyutping: wai2}}]
+        yue-Latn/jyutping:
+          text: wai2?
+          tokens: [{surface: wai2, readings: {characters: 喂}}]
+      translations:
+        en: Hello?
+  - line:
+      speaker: mei-ling
+      forms:
+        yue-Hant-HK/standard:
+          text: 你好。我叫美玲。我搵家明。
+          tokens: [{surface: 你好, lexeme: 你好, readings: {jyutping: nei5 hou2}}, {surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 叫, lexeme: 叫, readings: {jyutping: giu3}}, {surface: 美玲, readings: {
+                jyutping: mei5 ling4}}, {surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 搵, lexeme: 搵, readings: {jyutping: wan2}}, {surface: 家明, readings: {jyutping: gaa1 ming4}}]
+        yue-Latn/jyutping:
+          text: nei5 hou2. ngo5 giu3 mei5 ling4. ngo5 wan2 gaa1 ming4.
+          tokens: [{surface: nei5 hou2, lexeme: 你好, readings: {characters: 你好}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: giu3, lexeme: 叫, readings: {characters: 叫}}, {surface: mei5 ling4, readings: {characters: 美玲}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: wan2, lexeme: 搵, readings: {characters: 搵}}, {surface: gaa1 ming4, readings: {characters: 家明}}]
+      translations:
+        en: Hello. My name is Mei-ling. I'd like to speak to Ka-ming.
+  - line:
+      speaker: mum
+      forms:
+        yue-Hant-HK/standard:
+          text: 佢唔喺呢度。佢去咗學廣東話。
+          tokens: [{surface: 佢, lexeme: 佢, readings: {jyutping: keoi5}}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 喺, lexeme: 喺, readings: {jyutping: hai2}}, {surface: 呢度, lexeme: 呢度,
+              readings: {jyutping: ni1 dou6}}, {surface: 佢, lexeme: 佢, readings: {jyutping: keoi5}}, {surface: 去, lexeme: 去, readings: {jyutping: heoi3}}, {surface: 咗, lexeme: 咗, readings: {jyutping: zo2}},
+            {surface: 學, lexeme: 學, readings: {jyutping: hok6}}, {surface: 廣東話, lexeme: 廣東話, readings: {jyutping: gwong2 dung1 waa2}}]
+        yue-Latn/jyutping:
+          text: keoi5 m4 hai2 ni1 dou6. keoi5 heoi3 zo2 hok6 gwong2 dung1 waa2.
+          tokens: [{surface: keoi5, lexeme: 佢, readings: {characters: 佢}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: hai2, lexeme: 喺, readings: {characters: 喺}}, {surface: ni1 dou6, lexeme: 呢度, readings: {characters: 呢度}}, {surface: keoi5, lexeme: 佢, readings: {characters: 佢}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}, {surface: zo2, lexeme: 咗, readings: {characters: 咗}}, {surface: hok6, lexeme: 學, readings: {characters: 學}}, {surface: gwong2 dung1 waa2, lexeme: 廣東話, readings: {characters: 廣東話}}]
+      translations:
+        en: He's not here. He's gone to his Cantonese class.
+  - choose:
+      prompt:
+        en: Where is Ka-ming?
+      options:
+      - en: Learning Cantonese
+      - en: At the beach
+      - en: At work
+      answer: 0
+  - line:
+      speaker: mei-ling
+      forms:
+        yue-Hant-HK/standard:
+          text: 佢幾時返嚟呀？
+          tokens: [{surface: 佢, lexeme: 佢, readings: {jyutping: keoi5}}, {surface: 幾時, lexeme: 幾時, readings: {jyutping: gei2 si4}}, {surface: 返嚟, lexeme: 返嚟, readings: {jyutping: faan1 lai4}}, {surface: 呀,
+              lexeme: 呀, readings: {jyutping: aa3}}]
+        yue-Latn/jyutping:
+          text: keoi5 gei2 si4 faan1 lai4 aa3?
+          tokens: [{surface: keoi5, lexeme: 佢, readings: {characters: 佢}}, {surface: gei2 si4, lexeme: 幾時, readings: {characters: 幾時}}, {surface: faan1 lai4, lexeme: 返嚟, readings: {characters: 返嚟}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      translations:
+        en: When will he be back?
+  - line:
+      speaker: mum
+      forms:
+        yue-Hant-HK/standard:
+          text: 九點。佢返嚟我叫佢打電話俾你。
+          tokens: [{surface: 九, lexeme: 九, readings: {jyutping: gau2}}, {surface: 點, lexeme: 點, readings: {jyutping: dim2}}, {surface: 佢, lexeme: 佢, readings: {jyutping: keoi5}}, {surface: 返嚟, lexeme: 返嚟,
+              readings: {jyutping: faan1 lai4}}, {surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 叫, lexeme: 叫, readings: {jyutping: giu3}}, {surface: 佢, lexeme: 佢, readings: {jyutping: keoi5}},
+            {surface: 打電話, lexeme: 打電話, readings: {jyutping: daa2 din6 waa2}}, {surface: 俾, lexeme: 俾, readings: {jyutping: bei2}}, {surface: 你, lexeme: 你, readings: {jyutping: nei5}}]
+        yue-Latn/jyutping:
+          text: gau2 dim2. keoi5 faan1 lai4 ngo5 giu3 keoi5 daa2 din6 waa2 bei2 nei5.
+          tokens: [{surface: gau2, lexeme: 九, readings: {characters: 九}}, {surface: dim2, lexeme: 點, readings: {characters: 點}}, {surface: keoi5, lexeme: 佢, readings: {characters: 佢}}, {surface: faan1 lai4, lexeme: 返嚟, readings: {characters: 返嚟}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: giu3, lexeme: 叫, readings: {characters: 叫}}, {surface: keoi5, lexeme: 佢, readings: {characters: 佢}}, {surface: daa2 din6 waa2, lexeme: 打電話, readings: {characters: 打電話}}, {surface: bei2, lexeme: 俾, readings: {characters: 俾}}, {surface: nei5, lexeme: 你, readings: {characters: 你}}]
+      translations:
+        en: Nine o'clock. When he gets back I'll tell him to call you.
+  - line:
+      speaker: mei-ling
+      forms:
+        yue-Hant-HK/standard:
+          text: 唔該晒！拜拜！
+          tokens: [{surface: 唔該, lexeme: 唔該, readings: {jyutping: m4 goi1}}, {surface: 晒, lexeme: 晒, readings: {jyutping: saai3}}, {surface: 拜拜, lexeme: 拜拜, readings: {jyutping: baai1 baai3}}]
+        yue-Latn/jyutping:
+          text: m4 goi1 saai3! baai1 baai3!
+          tokens: [{surface: m4 goi1, lexeme: 唔該, readings: {characters: 唔該}}, {surface: saai3, lexeme: 晒, readings: {characters: 晒}}, {surface: baai1 baai3, lexeme: 拜拜, readings: {characters: 拜拜}}]
+      translations:
+        en: Thanks so much! Bye!
+  - choose:
+      prompt:
+        en: What will Ka-ming do when he gets back?
+      options:
+      - en: Call Mei-ling
+      - en: Watch TV
+      - en: Go hiking
+      answer: 0

@@ -1,0 +1,659 @@
+# yue's closed-first track (ADR 0162), vocabulary unit 3: the MTR, buses, minibuses, trams and taxis; places in the
+# city; getting on and off. New sentences and a drafted story.
+# Written by the track's generator (reference library: nabu/notes/yue/closed); drafted by an LLM, every sentence REVIEW.
+id: cv03
+title:
+  en: Getting around
+cefr: A1
+phase: vocabulary
+nodes:
+- id: yue.cv03.transport
+  kind: lesson
+  introduces:
+  - lexeme:地鐵
+  - lexeme:搭
+  - lexeme:的士
+  - lexeme:小巴
+  - lexeme:電車
+  - lexeme:站
+- id: yue.cv03.places
+  kind: lesson
+  introduces:
+  - lexeme:中環
+  - lexeme:灣仔
+  - lexeme:機場
+  - lexeme:遠
+  - lexeme:醫院
+  - lexeme:洗手間
+- id: yue.cv03.on-off
+  kind: lesson
+  introduces:
+  - lexeme:上車
+  - lexeme:落車
+  - lexeme:有落
+  - lexeme:司機
+  - lexeme:停
+- id: yue.cv03.story
+  kind: story
+sentences:
+- id: s.cv03.1
+  node: yue.cv03.transport
+  forms:
+    yue-Hant-HK/standard:
+      text: 地鐵
+      tokens: [{surface: 地鐵, lexeme: 地鐵, readings: {jyutping: dei6 tit3}}]
+      reverse: 地鐵
+    yue-Latn/jyutping:
+      text: dei6 tit3
+      tokens: [{surface: dei6 tit3, lexeme: 地鐵, readings: {characters: 地鐵}}]
+      reverse: dei6 tit3
+  translations:
+    en: |-
+      The MTR
+      The metro
+      The subway
+      The underground
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv03.2
+  node: yue.cv03.transport
+  forms:
+    yue-Hant-HK/standard:
+      text: 搭
+      tokens: [{surface: 搭, lexeme: 搭, readings: {jyutping: daap3}}]
+      reverse: 搭
+    yue-Latn/jyutping:
+      text: daap3
+      tokens: [{surface: daap3, lexeme: 搭, readings: {characters: 搭}}]
+      reverse: daap3
+  translations:
+    en: |-
+      Take
+      Ride
+      Catch
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv03.3
+  node: yue.cv03.transport
+  forms:
+    yue-Hant-HK/standard:
+      text: 我搭地鐵返工。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 搭, lexeme: 搭, readings: {jyutping: daap3}}, {surface: 地鐵, lexeme: 地鐵, readings: {jyutping: dei6 tit3}}, {surface: 返工, lexeme: 返工,
+          readings: {jyutping: faan1 gung1}}]
+      reverse: 我搭地鐵返工
+    yue-Latn/jyutping:
+      text: ngo5 daap3 dei6 tit3 faan1 gung1.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: daap3, lexeme: 搭, readings: {characters: 搭}}, {surface: dei6 tit3, lexeme: 地鐵, readings: {characters: 地鐵}}, {surface: faan1 gung1, lexeme: 返工, readings: {characters: 返工}}]
+      reverse: ngo5 daap3 dei6 tit3 faan1 gung1
+  translations:
+    en: I take the (MTR|metro|subway|underground) to work.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv03.4
+  node: yue.cv03.transport
+  forms:
+    yue-Hant-HK/standard:
+      text: 的士
+      tokens: [{surface: 的士, lexeme: 的士, readings: {jyutping: dik1 si2}}]
+      reverse: 的士
+    yue-Latn/jyutping:
+      text: dik1 si2
+      tokens: [{surface: dik1 si2, lexeme: 的士, readings: {characters: 的士}}]
+      reverse: dik1 si2
+  translations:
+    en: Taxi
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv03.5
+  node: yue.cv03.transport
+  forms:
+    yue-Hant-HK/standard:
+      text: 我哋搭的士去啦。
+      tokens: [{surface: 我哋, lexemes: [{lexeme: 我, surface: 我, base: true}, {lexeme: pl, surface: 哋}], readings: {jyutping: ngo5 dei6}}, {surface: 搭, lexeme: 搭, readings: {jyutping: daap3}}, {surface: 的士,
+          lexeme: 的士, readings: {jyutping: dik1 si2}}, {surface: 去, lexeme: 去, readings: {jyutping: heoi3}}, {surface: 啦, lexeme: 啦, readings: {jyutping: laa1}}]
+      reverse: 我哋搭的士去啦
+    yue-Latn/jyutping:
+      text: ngo5 dei6 daap3 dik1 si2 heoi3 laa1.
+      tokens: [{surface: ngo5 dei6, lexemes: [{lexeme: 我, surface: 'ngo5 ', base: true}, {lexeme: pl, surface: dei6}], readings: {characters: 我哋}}, {surface: daap3, lexeme: 搭, readings: {characters: 搭}}, {surface: dik1 si2, lexeme: 的士, readings: {characters: 的士}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}, {surface: laa1, lexeme: 啦, readings: {characters: 啦}}]
+      reverse: ngo5 dei6 daap3 dik1 si2 heoi3 laa1
+  translations:
+    en: |-
+      Let's take a taxi.
+      Let's go by taxi.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv03.6
+  node: yue.cv03.transport
+  forms:
+    yue-Hant-HK/standard:
+      text: 小巴
+      tokens: [{surface: 小巴, lexeme: 小巴, readings: {jyutping: siu2 baa1}}]
+      reverse: 小巴
+    yue-Latn/jyutping:
+      text: siu2 baa1
+      tokens: [{surface: siu2 baa1, lexeme: 小巴, readings: {characters: 小巴}}]
+      reverse: siu2 baa1
+  translations:
+    en: Minibus
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv03.7
+  node: yue.cv03.transport
+  forms:
+    yue-Hant-HK/standard:
+      text: 電車
+      tokens: [{surface: 電車, lexeme: 電車, readings: {jyutping: din6 ce1}}]
+      reverse: 電車
+    yue-Latn/jyutping:
+      text: din6 ce1
+      tokens: [{surface: din6 ce1, lexeme: 電車, readings: {characters: 電車}}]
+      reverse: din6 ce1
+  translations:
+    en: Tram
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv03.8
+  node: yue.cv03.transport
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你搭過電車未呀？
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 搭, lexeme: 搭, readings: {jyutping: daap3}}, {surface: 過, lexeme: 過, readings: {jyutping: gwo3}}, {surface: 電車, lexeme: 電車, readings: {
+            jyutping: din6 ce1}}, {surface: 未, lexeme: 未, readings: {jyutping: mei6}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 你搭過電車未[呀]
+    yue-Latn/jyutping:
+      text: nei5 daap3 gwo3 din6 ce1 mei6 aa3?
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: daap3, lexeme: 搭, readings: {characters: 搭}}, {surface: gwo3, lexeme: 過, readings: {characters: 過}}, {surface: din6 ce1, lexeme: 電車, readings: {characters: 電車}}, {surface: mei6, lexeme: 未, readings: {characters: 未}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: nei5 daap3 gwo3 din6 ce1 mei6 [(aa3|aa4)]
+  translations:
+    en: |-
+      Have you (ever |)taken the tram?
+      Have you been on a tram (yet|)?
+      Have you ridden the tram yet?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv03.9
+  node: yue.cv03.transport
+  forms:
+    yue-Hant-HK/standard:
+      text: 站
+      tokens: [{surface: 站, lexeme: 站, readings: {jyutping: zaam6}}]
+      reverse: 站
+    yue-Latn/jyutping:
+      text: zaam6
+      tokens: [{surface: zaam6, lexeme: 站, readings: {characters: 站}}]
+      reverse: zaam6
+  translations:
+    en: |-
+      Station
+      Stop
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv03.10
+  node: yue.cv03.transport
+  forms:
+    yue-Hant-HK/standard:
+      text: 地鐵站喺邊度呀？
+      tokens: [{surface: 地鐵, lexeme: 地鐵, readings: {jyutping: dei6 tit3}}, {surface: 站, lexeme: 站, readings: {jyutping: zaam6}}, {surface: 喺, lexeme: 喺, readings: {jyutping: hai2}}, {surface: 邊度, lexeme: 邊度,
+          readings: {jyutping: bin1 dou6}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 地鐵站喺邊度[呀]
+    yue-Latn/jyutping:
+      text: dei6 tit3 zaam6 hai2 bin1 dou6 aa3?
+      tokens: [{surface: dei6 tit3, lexeme: 地鐵, readings: {characters: 地鐵}}, {surface: zaam6, lexeme: 站, readings: {characters: 站}}, {surface: hai2, lexeme: 喺, readings: {characters: 喺}}, {surface: bin1 dou6, lexeme: 邊度, readings: {characters: 邊度}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: dei6 tit3 zaam6 hai2 bin1 dou6 [(aa3|aa4)]
+  translations:
+    en: Where('s| is) the (MTR|metro|subway) station?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv03.11
+  node: yue.cv03.places
+  forms:
+    yue-Hant-HK/standard:
+      text: 中環
+      tokens: [{surface: 中環, lexeme: 中環, readings: {jyutping: zung1 waan4}}]
+      reverse: 中環
+    yue-Latn/jyutping:
+      text: zung1 waan4
+      tokens: [{surface: zung1 waan4, lexeme: 中環, readings: {characters: 中環}}]
+      reverse: zung1 waan4
+  translations:
+    en: Central
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv03.12
+  node: yue.cv03.places
+  forms:
+    yue-Hant-HK/standard:
+      text: 我想去中環。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 想, lexeme: 想, readings: {jyutping: soeng2}}, {surface: 去, lexeme: 去, readings: {jyutping: heoi3}}, {surface: 中環, lexeme: 中環,
+          readings: {jyutping: zung1 waan4}}]
+      reverse: 我想去中環
+    yue-Latn/jyutping:
+      text: ngo5 soeng2 heoi3 zung1 waan4.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: soeng2, lexeme: 想, readings: {characters: 想}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}, {surface: zung1 waan4, lexeme: 中環, readings: {characters: 中環}}]
+      reverse: ngo5 soeng2 heoi3 zung1 waan4
+  translations:
+    en: |-
+      I('d| would) like to go to Central.
+      I want to go to Central.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv03.13
+  node: yue.cv03.places
+  forms:
+    yue-Hant-HK/standard:
+      text: 灣仔
+      tokens: [{surface: 灣仔, lexeme: 灣仔, readings: {jyutping: waan1 zai2}}]
+      reverse: 灣仔
+    yue-Latn/jyutping:
+      text: waan1 zai2
+      tokens: [{surface: waan1 zai2, lexeme: 灣仔, readings: {characters: 灣仔}}]
+      reverse: waan1 zai2
+  translations:
+    en: Wan Chai
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv03.14
+  node: yue.cv03.places
+  forms:
+    yue-Hant-HK/standard:
+      text: 由中環到灣仔要幾耐呀？
+      tokens: [{surface: 由, lexeme: 由, readings: {jyutping: jau4}}, {surface: 中環, lexeme: 中環, readings: {jyutping: zung1 waan4}}, {surface: 到, lexeme: 到, readings: {jyutping: dou3}}, {surface: 灣仔, lexeme: 灣仔,
+          readings: {jyutping: waan1 zai2}}, {surface: 要, lexeme: 要, readings: {jyutping: jiu3}}, {surface: 幾耐, lexeme: 幾耐, readings: {jyutping: gei2 noi6}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 由中環到灣仔要幾耐[呀]
+    yue-Latn/jyutping:
+      text: jau4 zung1 waan4 dou3 waan1 zai2 jiu3 gei2 noi6 aa3?
+      tokens: [{surface: jau4, lexeme: 由, readings: {characters: 由}}, {surface: zung1 waan4, lexeme: 中環, readings: {characters: 中環}}, {surface: dou3, lexeme: 到, readings: {characters: 到}}, {surface: waan1 zai2, lexeme: 灣仔, readings: {characters: 灣仔}}, {surface: jiu3, lexeme: 要, readings: {characters: 要}}, {surface: gei2 noi6, lexeme: 幾耐, readings: {characters: 幾耐}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: jau4 zung1 waan4 dou3 waan1 zai2 jiu3 gei2 noi6 [(aa3|aa4)]
+  translations:
+    en: |-
+      How long does it take from Central to Wan Chai?
+      How long from Central to Wan Chai?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv03.15
+  node: yue.cv03.places
+  forms:
+    yue-Hant-HK/standard:
+      text: 機場
+      tokens: [{surface: 機場, lexeme: 機場, readings: {jyutping: gei1 coeng4}}]
+      reverse: 機場
+    yue-Latn/jyutping:
+      text: gei1 coeng4
+      tokens: [{surface: gei1 coeng4, lexeme: 機場, readings: {characters: 機場}}]
+      reverse: gei1 coeng4
+  translations:
+    en: |-
+      Airport
+      The airport
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv03.16
+  node: yue.cv03.places
+  forms:
+    yue-Hant-HK/standard:
+      text: 遠
+      tokens: [{surface: 遠, lexeme: 遠, readings: {jyutping: jyun5}}]
+      reverse: 遠
+    yue-Latn/jyutping:
+      text: jyun5
+      tokens: [{surface: jyun5, lexeme: 遠, readings: {characters: 遠}}]
+      reverse: jyun5
+  translations:
+    en: Far
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv03.17
+  node: yue.cv03.places
+  forms:
+    yue-Hant-HK/standard:
+      text: 機場好遠。
+      tokens: [{surface: 機場, lexeme: 機場, readings: {jyutping: gei1 coeng4}}, {surface: 好, lexeme: 好, readings: {jyutping: hou2}}, {surface: 遠, lexeme: 遠, readings: {jyutping: jyun5}}]
+      reverse: 機場好遠
+    yue-Latn/jyutping:
+      text: gei1 coeng4 hou2 jyun5.
+      tokens: [{surface: gei1 coeng4, lexeme: 機場, readings: {characters: 機場}}, {surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: jyun5, lexeme: 遠, readings: {characters: 遠}}]
+      reverse: gei1 coeng4 hou2 jyun5
+  translations:
+    en: The airport is (very |really |)far.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv03.18
+  node: yue.cv03.places
+  forms:
+    yue-Hant-HK/standard:
+      text: 醫院
+      tokens: [{surface: 醫院, lexeme: 醫院, readings: {jyutping: ji1 jyun2}}]
+      reverse: 醫院
+    yue-Latn/jyutping:
+      text: ji1 jyun2
+      tokens: [{surface: ji1 jyun2, lexeme: 醫院, readings: {characters: 醫院}}]
+      reverse: ji1 jyun2
+  translations:
+    en: Hospital
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv03.19
+  node: yue.cv03.places
+  forms:
+    yue-Hant-HK/standard:
+      text: 醫院喺銀行隔籬。
+      tokens: [{surface: 醫院, lexeme: 醫院, readings: {jyutping: ji1 jyun2}}, {surface: 喺, lexeme: 喺, readings: {jyutping: hai2}}, {surface: 銀行, lexeme: 銀行, readings: {jyutping: ngan4 hong4}}, {surface: 隔籬,
+          lexeme: 隔籬, readings: {jyutping: gaak3 lei4}}]
+      reverse: 醫院喺銀行隔籬
+    yue-Latn/jyutping:
+      text: ji1 jyun2 hai2 ngan4 hong4 gaak3 lei4.
+      tokens: [{surface: ji1 jyun2, lexeme: 醫院, readings: {characters: 醫院}}, {surface: hai2, lexeme: 喺, readings: {characters: 喺}}, {surface: ngan4 hong4, lexeme: 銀行, readings: {characters: 銀行}}, {surface: gaak3 lei4, lexeme: 隔籬, readings: {characters: 隔籬}}]
+      reverse: ji1 jyun2 hai2 ngan4 hong4 gaak3 lei4
+  translations:
+    en: The hospital is next to the bank.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv03.20
+  node: yue.cv03.places
+  forms:
+    yue-Hant-HK/standard:
+      text: 洗手間
+      tokens: [{surface: 洗手間, lexeme: 洗手間, readings: {jyutping: sai2 sau2 gaan1}}]
+      reverse: 洗手間
+    yue-Latn/jyutping:
+      text: sai2 sau2 gaan1
+      tokens: [{surface: sai2 sau2 gaan1, lexeme: 洗手間, readings: {characters: 洗手間}}]
+      reverse: sai2 sau2 gaan1
+  translations:
+    en: |-
+      Toilet
+      Bathroom
+      Restroom
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv03.21
+  node: yue.cv03.places
+  forms:
+    yue-Hant-HK/standard:
+      text: 唔該，洗手間喺邊度呀？
+      tokens: [{surface: 唔該, lexeme: 唔該, readings: {jyutping: m4 goi1}}, {surface: 洗手間, lexeme: 洗手間, readings: {jyutping: sai2 sau2 gaan1}}, {surface: 喺, lexeme: 喺, readings: {jyutping: hai2}}, {surface: 邊度,
+          lexeme: 邊度, readings: {jyutping: bin1 dou6}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 唔該洗手間喺邊度[呀]
+    yue-Latn/jyutping:
+      text: m4 goi1, sai2 sau2 gaan1 hai2 bin1 dou6 aa3?
+      tokens: [{surface: m4 goi1, lexeme: 唔該, readings: {characters: 唔該}}, {surface: sai2 sau2 gaan1, lexeme: 洗手間, readings: {characters: 洗手間}}, {surface: hai2, lexeme: 喺, readings: {characters: 喺}}, {surface: bin1 dou6, lexeme: 邊度, readings: {characters: 邊度}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: m4 goi1 sai2 sau2 gaan1 hai2 bin1 dou6 [(aa3|aa4)]
+  translations:
+    en: Excuse me, where('s| is) the (toilet|bathroom|restroom)?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv03.22
+  node: yue.cv03.on-off
+  forms:
+    yue-Hant-HK/standard:
+      text: 上車
+      tokens: [{surface: 上車, lexeme: 上車, readings: {jyutping: soeng5 ce1}}]
+      reverse: 上車
+    yue-Latn/jyutping:
+      text: soeng5 ce1
+      tokens: [{surface: soeng5 ce1, lexeme: 上車, readings: {characters: 上車}}]
+      reverse: soeng5 ce1
+  translations:
+    en: |-
+      Get on
+      Get in
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv03.23
+  node: yue.cv03.on-off
+  forms:
+    yue-Hant-HK/standard:
+      text: 落車
+      tokens: [{surface: 落車, lexeme: 落車, readings: {jyutping: lok6 ce1}}]
+      reverse: 落車
+    yue-Latn/jyutping:
+      text: lok6 ce1
+      tokens: [{surface: lok6 ce1, lexeme: 落車, readings: {characters: 落車}}]
+      reverse: lok6 ce1
+  translations:
+    en: |-
+      Get off
+      Get out
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv03.24
+  node: yue.cv03.on-off
+  forms:
+    yue-Hant-HK/standard:
+      text: 我哋喺呢度落車。
+      tokens: [{surface: 我哋, lexemes: [{lexeme: 我, surface: 我, base: true}, {lexeme: pl, surface: 哋}], readings: {jyutping: ngo5 dei6}}, {surface: 喺, lexeme: 喺, readings: {jyutping: hai2}}, {surface: 呢度,
+          lexeme: 呢度, readings: {jyutping: ni1 dou6}}, {surface: 落車, lexeme: 落車, readings: {jyutping: lok6 ce1}}]
+      reverse: 我哋喺呢度落車
+    yue-Latn/jyutping:
+      text: ngo5 dei6 hai2 ni1 dou6 lok6 ce1.
+      tokens: [{surface: ngo5 dei6, lexemes: [{lexeme: 我, surface: 'ngo5 ', base: true}, {lexeme: pl, surface: dei6}], readings: {characters: 我哋}}, {surface: hai2, lexeme: 喺, readings: {characters: 喺}}, {surface: ni1 dou6, lexeme: 呢度, readings: {characters: 呢度}}, {surface: lok6 ce1, lexeme: 落車, readings: {characters: 落車}}]
+      reverse: ngo5 dei6 hai2 ni1 dou6 lok6 ce1
+  translations:
+    en: |-
+      We('ll| will) get off here.
+      We get off here.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv03.25
+  node: yue.cv03.on-off
+  forms:
+    yue-Hant-HK/standard:
+      text: 有落
+      tokens: [{surface: 有落, lexeme: 有落, readings: {jyutping: jau5 lok6}}]
+      reverse: 有落
+    yue-Latn/jyutping:
+      text: jau5 lok6
+      tokens: [{surface: jau5 lok6, lexeme: 有落, readings: {characters: 有落}}]
+      reverse: jau5 lok6
+  translations:
+    en: |-
+      Getting off!
+      Stop here, please!
+      Getting off, please!
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv03.26
+  node: yue.cv03.on-off
+  forms:
+    yue-Hant-HK/standard:
+      text: 司機
+      tokens: [{surface: 司機, lexeme: 司機, readings: {jyutping: si1 gei1}}]
+      reverse: 司機
+    yue-Latn/jyutping:
+      text: si1 gei1
+      tokens: [{surface: si1 gei1, lexeme: 司機, readings: {characters: 司機}}]
+      reverse: si1 gei1
+  translations:
+    en: Driver
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv03.27
+  node: yue.cv03.on-off
+  forms:
+    yue-Hant-HK/standard:
+      text: 司機，前面有落，唔該！
+      tokens: [{surface: 司機, lexeme: 司機, readings: {jyutping: si1 gei1}}, {surface: 前面, lexeme: 前面, readings: {jyutping: cin4 min6}}, {surface: 有落, lexeme: 有落, readings: {jyutping: jau5 lok6}}, {surface: 唔該,
+          lexeme: 唔該, readings: {jyutping: m4 goi1}}]
+      reverse: 司機前面有落唔該
+    yue-Latn/jyutping:
+      text: si1 gei1, cin4 min6 jau5 lok6, m4 goi1!
+      tokens: [{surface: si1 gei1, lexeme: 司機, readings: {characters: 司機}}, {surface: cin4 min6, lexeme: 前面, readings: {characters: 前面}}, {surface: jau5 lok6, lexeme: 有落, readings: {characters: 有落}}, {surface: m4 goi1, lexeme: 唔該, readings: {characters: 唔該}}]
+      reverse: si1 gei1 cin4 min6 jau5 lok6 m4 goi1
+  translations:
+    en: Driver, (I'm getting off|stop) (just |)ahead, please!
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv03.28
+  node: yue.cv03.on-off
+  forms:
+    yue-Hant-HK/standard:
+      text: 停
+      tokens: [{surface: 停, lexeme: 停, readings: {jyutping: ting4}}]
+      reverse: 停
+    yue-Latn/jyutping:
+      text: ting4
+      tokens: [{surface: ting4, lexeme: 停, readings: {characters: 停}}]
+      reverse: ting4
+  translations:
+    en: Stop
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv03.29
+  node: yue.cv03.on-off
+  forms:
+    yue-Hant-HK/standard:
+      text: 喺嗰度停啦。
+      tokens: [{surface: 喺, lexeme: 喺, readings: {jyutping: hai2}}, {surface: 嗰度, lexeme: 嗰度, readings: {jyutping: go2 dou6}}, {surface: 停, lexeme: 停, readings: {jyutping: ting4}}, {surface: 啦, lexeme: 啦,
+          readings: {jyutping: laa1}}]
+      reverse: 喺嗰度停啦
+    yue-Latn/jyutping:
+      text: hai2 go2 dou6 ting4 laa1.
+      tokens: [{surface: hai2, lexeme: 喺, readings: {characters: 喺}}, {surface: go2 dou6, lexeme: 嗰度, readings: {characters: 嗰度}}, {surface: ting4, lexeme: 停, readings: {characters: 停}}, {surface: laa1, lexeme: 啦, readings: {characters: 啦}}]
+      reverse: hai2 go2 dou6 ting4 laa1
+  translations:
+    en: |-
+      Stop over there(, please|).
+      Please stop there.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+stories:
+- id: yue.story.cv03
+  node: yue.cv03.story
+  title:
+    en: To Central
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+  characters:
+  - id: mei-ling
+    speaker: f
+    name:
+      yue-Hant-HK/standard: 美玲
+      yue-Latn/jyutping: mei5 ling4
+  - id: gaa-ming
+    speaker: m
+    name:
+      yue-Hant-HK/standard: 家明
+      yue-Latn/jyutping: gaa1 ming4
+  steps:
+  - line:
+      speaker: gaa-ming
+      forms:
+        yue-Hant-HK/standard:
+          text: 你去邊度呀？
+          tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 去, lexeme: 去, readings: {jyutping: heoi3}}, {surface: 邊度, lexeme: 邊度, readings: {jyutping: bin1 dou6}}, {surface: 呀, lexeme: 呀,
+              readings: {jyutping: aa3}}]
+        yue-Latn/jyutping:
+          text: nei5 heoi3 bin1 dou6 aa3?
+          tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}, {surface: bin1 dou6, lexeme: 邊度, readings: {characters: 邊度}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      translations:
+        en: Where are you going?
+  - line:
+      speaker: mei-ling
+      forms:
+        yue-Hant-HK/standard:
+          text: 我去中環。我搭地鐵。
+          tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 去, lexeme: 去, readings: {jyutping: heoi3}}, {surface: 中環, lexeme: 中環, readings: {jyutping: zung1 waan4}}, {surface: 我, lexeme: 我,
+              readings: {jyutping: ngo5}}, {surface: 搭, lexeme: 搭, readings: {jyutping: daap3}}, {surface: 地鐵, lexeme: 地鐵, readings: {jyutping: dei6 tit3}}]
+        yue-Latn/jyutping:
+          text: ngo5 heoi3 zung1 waan4. ngo5 daap3 dei6 tit3.
+          tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}, {surface: zung1 waan4, lexeme: 中環, readings: {characters: 中環}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: daap3, lexeme: 搭, readings: {characters: 搭}}, {surface: dei6 tit3, lexeme: 地鐵, readings: {characters: 地鐵}}]
+      translations:
+        en: I'm going to Central. I'm taking the MTR.
+  - line:
+      speaker: gaa-ming
+      forms:
+        yue-Hant-HK/standard:
+          text: 地鐵站好遠。不如搭的士啦。
+          tokens: [{surface: 地鐵, lexeme: 地鐵, readings: {jyutping: dei6 tit3}}, {surface: 站, lexeme: 站, readings: {jyutping: zaam6}}, {surface: 好, lexeme: 好, readings: {jyutping: hou2}}, {surface: 遠, lexeme: 遠,
+              readings: {jyutping: jyun5}}, {surface: 不如, lexeme: 不如, readings: {jyutping: bat1 jyu4}}, {surface: 搭, lexeme: 搭, readings: {jyutping: daap3}}, {surface: 的士, lexeme: 的士, readings: {jyutping: dik1
+                  si2}}, {surface: 啦, lexeme: 啦, readings: {jyutping: laa1}}]
+        yue-Latn/jyutping:
+          text: dei6 tit3 zaam6 hou2 jyun5. bat1 jyu4 daap3 dik1 si2 laa1.
+          tokens: [{surface: dei6 tit3, lexeme: 地鐵, readings: {characters: 地鐵}}, {surface: zaam6, lexeme: 站, readings: {characters: 站}}, {surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: jyun5, lexeme: 遠, readings: {characters: 遠}}, {surface: bat1 jyu4, lexeme: 不如, readings: {characters: 不如}}, {surface: daap3, lexeme: 搭, readings: {characters: 搭}}, {surface: dik1 si2, lexeme: 的士, readings: {characters: 的士}}, {surface: laa1, lexeme: 啦, readings: {characters: 啦}}]
+      translations:
+        en: The MTR station is far. How about taking a taxi?
+  - choose:
+      prompt:
+        en: Where is Mei-ling going?
+      options:
+      - en: Central
+      - en: Wan Chai
+      - en: The airport
+      answer: 0
+  - line:
+      speaker: mei-ling
+      forms:
+        yue-Hant-HK/standard:
+          text: 的士太貴喇。我搭小巴。
+          tokens: [{surface: 的士, lexeme: 的士, readings: {jyutping: dik1 si2}}, {surface: 太, lexeme: 太, readings: {jyutping: taai3}}, {surface: 貴, lexeme: 貴, readings: {jyutping: gwai3}}, {surface: 喇, lexeme: 喇,
+              readings: {jyutping: laa3}}, {surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 搭, lexeme: 搭, readings: {jyutping: daap3}}, {surface: 小巴, lexeme: 小巴, readings: {jyutping: siu2
+                  baa1}}]
+        yue-Latn/jyutping:
+          text: dik1 si2 taai3 gwai3 laa3. ngo5 daap3 siu2 baa1.
+          tokens: [{surface: dik1 si2, lexeme: 的士, readings: {characters: 的士}}, {surface: taai3, lexeme: 太, readings: {characters: 太}}, {surface: gwai3, lexeme: 貴, readings: {characters: 貴}}, {surface: laa3, lexeme: 喇, readings: {characters: 喇}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: daap3, lexeme: 搭, readings: {characters: 搭}}, {surface: siu2 baa1, lexeme: 小巴, readings: {characters: 小巴}}]
+      translations:
+        en: Taxis are too expensive. I'll take the minibus.
+  - line:
+      speaker: gaa-ming
+      forms:
+        yue-Hant-HK/standard:
+          text: 小巴站喺銀行對面。
+          tokens: [{surface: 小巴, lexeme: 小巴, readings: {jyutping: siu2 baa1}}, {surface: 站, lexeme: 站, readings: {jyutping: zaam6}}, {surface: 喺, lexeme: 喺, readings: {jyutping: hai2}}, {surface: 銀行, lexeme: 銀行,
+              readings: {jyutping: ngan4 hong4}}, {surface: 對面, lexeme: 對面, readings: {jyutping: deoi3 min6}}]
+        yue-Latn/jyutping:
+          text: siu2 baa1 zaam6 hai2 ngan4 hong4 deoi3 min6.
+          tokens: [{surface: siu2 baa1, lexeme: 小巴, readings: {characters: 小巴}}, {surface: zaam6, lexeme: 站, readings: {characters: 站}}, {surface: hai2, lexeme: 喺, readings: {characters: 喺}}, {surface: ngan4 hong4, lexeme: 銀行, readings: {characters: 銀行}}, {surface: deoi3 min6, lexeme: 對面, readings: {characters: 對面}}]
+      translations:
+        en: The minibus stop is across from the bank.
+  - line:
+      speaker: mei-ling
+      forms:
+        yue-Hant-HK/standard:
+          text: 唔該晒！
+          tokens: [{surface: 唔該, lexeme: 唔該, readings: {jyutping: m4 goi1}}, {surface: 晒, lexeme: 晒, readings: {jyutping: saai3}}]
+        yue-Latn/jyutping:
+          text: m4 goi1 saai3!
+          tokens: [{surface: m4 goi1, lexeme: 唔該, readings: {characters: 唔該}}, {surface: saai3, lexeme: 晒, readings: {characters: 晒}}]
+      translations:
+        en: Thanks so much!
+  - choose:
+      prompt:
+        en: How does Mei-ling decide to go?
+      options:
+      - en: By minibus
+      - en: By taxi
+      - en: On foot
+      answer: 0

@@ -37,6 +37,7 @@ from nabu.audio.providers import (
     Request,
     onsets_of,
 )
+from nabu.audio.punctuation import closed
 from nabu.compiler import compile_course
 from nabu.items import Content, iter_items
 from nabu.schema.models import AudioVoice, TokenModel
@@ -176,7 +177,12 @@ def test_each_item_says_what_it_is_and_how_many_words_it_has(
     assert all(i.kind == "word" for i in items if i.item in entries)
     tokens = _sentences(yue_units)
     sentences = [by_id[k] for k in tokens if k in by_id and not k.startswith("drill.")]
-    assert sentences and all(i.kind == "sentence" for i in sentences)
+    # A sentence is said as a sentence where its text closes; a one-word line with no closing
+    # punctuation (the closed-first track's 鞋, 點解) is a word card's, as a word is.
+    assert any(i.kind == "sentence" for i in sentences)
+    for i in sentences:
+        text = "".join(t.surface for t in tokens[i.item])
+        assert i.kind == ("sentence" if closed(text) else "word"), i.item
     for i in sentences:
         assert i.words == sum(t.kind in ("lexical", "number") for t in tokens[i.item])
     assert any(" " not in i.input and i.words > 2 for i in sentences)

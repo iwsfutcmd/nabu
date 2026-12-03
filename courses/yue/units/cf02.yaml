@@ -1,0 +1,652 @@
+# yue's closed-first track (ADR 0162), unit 2: the demonstratives 呢, 嗰 and 邊 with a classifier (個, 本, 啲), the
+# place words 呢度, 嗰度, 邊度, and the question words 邊個, 乜嘢, 咩.
+# Written by the track's generator (reference library: nabu/notes/yue/closed); drafted by an LLM, every sentence REVIEW.
+id: cf02
+title:
+  en: This, that, who and what
+cefr: A1
+nodes:
+- id: yue.cf02.this-that
+  kind: lesson
+  introduces:
+  - lexeme:一
+  - lexeme:個
+  - lexeme:呢
+  - lexeme:嗰
+- id: yue.cf02.who
+  kind: lesson
+  introduces:
+  - lexeme:邊個
+  - lexeme:邊
+  - lexeme:朋友
+- id: yue.cf02.what
+  kind: lesson
+  introduces:
+  - lexeme:乜嘢
+  - lexeme:咩
+  - lexeme:書
+  - lexeme:本
+- id: yue.cf02.these
+  kind: lesson
+  introduces:
+  - lexeme:啲
+  - lexeme:嘢
+- id: yue.cf02.here-there
+  kind: lesson
+  introduces:
+  - lexeme:呢度
+  - lexeme:嗰度
+  - lexeme:邊度
+  - lexeme:學校
+  - lexeme:銀行
+sentences:
+- id: s.cf02.1
+  node: yue.cf02.this-that
+  forms:
+    yue-Hant-HK/standard:
+      text: 一
+      tokens: [{surface: 一, lexeme: 一, readings: {jyutping: jat1}}]
+      reverse: 一
+    yue-Latn/jyutping:
+      text: jat1
+      tokens: [{surface: jat1, lexeme: 一, readings: {characters: 一}}]
+      reverse: jat1
+  translations:
+    en: One
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf02.2
+  node: yue.cf02.this-that
+  forms:
+    yue-Hant-HK/standard:
+      text: 一個人
+      tokens: [{surface: 一, lexeme: 一, readings: {jyutping: jat1}}, {surface: 個, lexeme: 個, readings: {jyutping: go3}}, {surface: 人, lexeme: 人, readings: {jyutping: jan4}}]
+      reverse: 一個人
+    yue-Latn/jyutping:
+      text: jat1 go3 jan4
+      tokens: [{surface: jat1, lexeme: 一, readings: {characters: 一}}, {surface: go3, lexeme: 個, readings: {characters: 個}}, {surface: jan4, lexeme: 人, readings: {characters: 人}}]
+      reverse: jat1 go3 jan4
+  translations:
+    en: |-
+      One person
+      A person
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf02.3
+  node: yue.cf02.this-that
+  forms:
+    yue-Hant-HK/standard:
+      text: 呢個
+      tokens: [{surface: 呢個, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 個, surface: 個}], readings: {jyutping: ni1 go3}}]
+      reverse: 呢個
+    yue-Latn/jyutping:
+      text: ni1 go3
+      tokens: [{surface: ni1 go3, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 個, surface: go3}], readings: {characters: 呢個}}]
+      reverse: ni1 go3
+  translations:
+    en: |-
+      This
+      This one
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf02.4
+  node: yue.cf02.this-that
+  forms:
+    yue-Hant-HK/standard:
+      text: 嗰個
+      tokens: [{surface: 嗰個, lexemes: [{lexeme: 嗰, surface: 嗰, base: true}, {lexeme: 個, surface: 個}], readings: {jyutping: go2 go3}}]
+      reverse: 嗰個
+    yue-Latn/jyutping:
+      text: go2 go3
+      tokens: [{surface: go2 go3, lexemes: [{lexeme: 嗰, surface: 'go2 ', base: true}, {lexeme: 個, surface: go3}], readings: {characters: 嗰個}}]
+      reverse: go2 go3
+  translations:
+    en: |-
+      That
+      That one
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf02.5
+  node: yue.cf02.this-that
+  forms:
+    yue-Hant-HK/standard:
+      text: 呢個係家明。
+      tokens: [{surface: 呢個, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 個, surface: 個}], readings: {jyutping: ni1 go3}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 家明, readings: {
+            jyutping: gaa1 ming4}}]
+      reverse: 呢個係家明
+    yue-Latn/jyutping:
+      text: ni1 go3 hai6 gaa1 ming4.
+      tokens: [{surface: ni1 go3, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 個, surface: go3}], readings: {characters: 呢個}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: gaa1 ming4, readings: {characters: 家明}}]
+      reverse: ni1 go3 hai6 gaa1 ming4
+  translations:
+    en: This is (Ka-ming|Ka Ming).
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf02.6
+  node: yue.cf02.this-that
+  forms:
+    yue-Hant-HK/standard:
+      text: 嗰個係美玲。
+      tokens: [{surface: 嗰個, lexemes: [{lexeme: 嗰, surface: 嗰, base: true}, {lexeme: 個, surface: 個}], readings: {jyutping: go2 go3}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 美玲, readings: {
+            jyutping: mei5 ling4}}]
+      reverse: 嗰個係美玲
+    yue-Latn/jyutping:
+      text: go2 go3 hai6 mei5 ling4.
+      tokens: [{surface: go2 go3, lexemes: [{lexeme: 嗰, surface: 'go2 ', base: true}, {lexeme: 個, surface: go3}], readings: {characters: 嗰個}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: mei5 ling4, readings: {characters: 美玲}}]
+      reverse: go2 go3 hai6 mei5 ling4
+  translations:
+    en: That('s| is) (Mei-ling|Mei Ling).
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf02.7
+  node: yue.cf02.this-that
+  forms:
+    yue-Hant-HK/standard:
+      text: 呢個人係老師。
+      tokens: [{surface: 呢個, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 個, surface: 個}], readings: {jyutping: ni1 go3}}, {surface: 人, lexeme: 人, readings: {jyutping: jan4}}, {surface: 係, lexeme: 係,
+          readings: {jyutping: hai6}}, {surface: 老師, lexeme: 老師, readings: {jyutping: lou5 si1}}]
+      reverse: 呢個人係老師
+    yue-Latn/jyutping:
+      text: ni1 go3 jan4 hai6 lou5 si1.
+      tokens: [{surface: ni1 go3, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 個, surface: go3}], readings: {characters: 呢個}}, {surface: jan4, lexeme: 人, readings: {characters: 人}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: lou5 si1, lexeme: 老師, readings: {characters: 老師}}]
+      reverse: ni1 go3 jan4 hai6 lou5 si1
+  translations:
+    en: |-
+      This person is a teacher.
+      This person is the teacher.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf02.8
+  node: yue.cf02.this-that
+  forms:
+    yue-Hant-HK/standard:
+      text: 嗰個人唔係學生。
+      tokens: [{surface: 嗰個, lexemes: [{lexeme: 嗰, surface: 嗰, base: true}, {lexeme: 個, surface: 個}], readings: {jyutping: go2 go3}}, {surface: 人, lexeme: 人, readings: {jyutping: jan4}}, {surface: 唔, lexeme: 唔,
+          readings: {jyutping: m4}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 學生, lexeme: 學生, readings: {jyutping: hok6 saang1}}]
+      reverse: 嗰個人唔係學生
+    yue-Latn/jyutping:
+      text: go2 go3 jan4 m4 hai6 hok6 saang1.
+      tokens: [{surface: go2 go3, lexemes: [{lexeme: 嗰, surface: 'go2 ', base: true}, {lexeme: 個, surface: go3}], readings: {characters: 嗰個}}, {surface: jan4, lexeme: 人, readings: {characters: 人}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: hok6 saang1, lexeme: 學生, readings: {characters: 學生}}]
+      reverse: go2 go3 jan4 m4 hai6 hok6 saang1
+  translations:
+    en: |-
+      That person (isn't|is not) a student.
+      That person's not a student.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf02.9
+  node: yue.cf02.who
+  forms:
+    yue-Hant-HK/standard:
+      text: 邊個
+      tokens: [{surface: 邊個, lexeme: 邊個, readings: {jyutping: bin1 go3}}]
+      reverse: 邊個
+    yue-Latn/jyutping:
+      text: bin1 go3
+      tokens: [{surface: bin1 go3, lexeme: 邊個, readings: {characters: 邊個}}]
+      reverse: bin1 go3
+  translations:
+    en: Who
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf02.10
+  node: yue.cf02.who
+  forms:
+    yue-Hant-HK/standard:
+      text: 佢係邊個呀？
+      tokens: [{surface: 佢, lexeme: 佢, readings: {jyutping: keoi5}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 邊個, lexeme: 邊個, readings: {jyutping: bin1 go3}}, {surface: 呀, lexeme: 呀,
+          readings: {jyutping: aa3}}]
+      reverse: 佢係邊個[呀]
+    yue-Latn/jyutping:
+      text: keoi5 hai6 bin1 go3 aa3?
+      tokens: [{surface: keoi5, lexeme: 佢, readings: {characters: 佢}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: bin1 go3, lexeme: 邊個, readings: {characters: 邊個}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: keoi5 hai6 bin1 go3 [(aa3|aa4)]
+  translations:
+    en: Who('s| is) (he|she)?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf02.11
+  node: yue.cf02.who
+  forms:
+    yue-Hant-HK/standard:
+      text: 嗰個係邊個呀？
+      tokens: [{surface: 嗰個, lexemes: [{lexeme: 嗰, surface: 嗰, base: true}, {lexeme: 個, surface: 個}], readings: {jyutping: go2 go3}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 邊個, lexeme: 邊個,
+          readings: {jyutping: bin1 go3}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 嗰個係邊個[呀]
+    yue-Latn/jyutping:
+      text: go2 go3 hai6 bin1 go3 aa3?
+      tokens: [{surface: go2 go3, lexemes: [{lexeme: 嗰, surface: 'go2 ', base: true}, {lexeme: 個, surface: go3}], readings: {characters: 嗰個}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: bin1 go3, lexeme: 邊個, readings: {characters: 邊個}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: go2 go3 hai6 bin1 go3 [(aa3|aa4)]
+  translations:
+    en: Who('s| is) that?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf02.12
+  node: yue.cf02.who
+  forms:
+    yue-Hant-HK/standard:
+      text: 邊個係老師呀？
+      tokens: [{surface: 邊個, lexeme: 邊個, readings: {jyutping: bin1 go3}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 老師, lexeme: 老師, readings: {jyutping: lou5 si1}}, {surface: 呀, lexeme: 呀,
+          readings: {jyutping: aa3}}]
+      reverse: 邊個係老師[呀]
+    yue-Latn/jyutping:
+      text: bin1 go3 hai6 lou5 si1 aa3?
+      tokens: [{surface: bin1 go3, lexeme: 邊個, readings: {characters: 邊個}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: lou5 si1, lexeme: 老師, readings: {characters: 老師}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: bin1 go3 hai6 lou5 si1 [(aa3|aa4)]
+  translations:
+    en: |-
+      Who('s| is) the teacher?
+      Which one is the teacher?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf02.13
+  node: yue.cf02.who
+  forms:
+    yue-Hant-HK/standard:
+      text: 邊個呀？
+      tokens: [{surface: 邊個, lexemes: [{lexeme: 邊, surface: 邊, base: true}, {lexeme: 個, surface: 個}], readings: {jyutping: bin1 go3}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 邊個[呀]
+    yue-Latn/jyutping:
+      text: bin1 go3 aa3?
+      tokens: [{surface: bin1 go3, lexemes: [{lexeme: 邊, surface: 'bin1 ', base: true}, {lexeme: 個, surface: go3}], readings: {characters: 邊個}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: bin1 go3 [(aa3|aa4)]
+  translations:
+    en: Which one?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf02.14
+  node: yue.cf02.who
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 邊個係你朋友呀？
+      tokens: [{surface: 邊個, lexemes: [{lexeme: 邊, surface: 邊, base: true}, {lexeme: 個, surface: 個}], readings: {jyutping: bin1 go3}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 你, lexeme: 你,
+          readings: {jyutping: nei5}}, {surface: 朋友, lexeme: 朋友, readings: {jyutping: pang4 jau5}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 邊個係你(嘅|)朋友[呀]
+    yue-Latn/jyutping:
+      text: bin1 go3 hai6 nei5 pang4 jau5 aa3?
+      tokens: [{surface: bin1 go3, lexemes: [{lexeme: 邊, surface: 'bin1 ', base: true}, {lexeme: 個, surface: go3}], readings: {characters: 邊個}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: pang4 jau5, lexeme: 朋友, readings: {characters: 朋友}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: bin1 go3 hai6 nei5 (ge3|) pang4 jau5 [(aa3|aa4)]
+  translations:
+    en: Which one is your friend?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf02.15
+  node: yue.cf02.what
+  forms:
+    yue-Hant-HK/standard:
+      text: 乜嘢
+      tokens: [{surface: 乜嘢, lexeme: 乜嘢, readings: {jyutping: mat1 je5}}]
+      reverse: 乜嘢
+    yue-Latn/jyutping:
+      text: mat1 je5
+      tokens: [{surface: mat1 je5, lexeme: 乜嘢, readings: {characters: 乜嘢}}]
+      reverse: mat1 je5
+  translations:
+    en: What
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf02.16
+  node: yue.cf02.what
+  forms:
+    yue-Hant-HK/standard:
+      text: 呢個係乜嘢呀？
+      tokens: [{surface: 呢個, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 個, surface: 個}], readings: {jyutping: ni1 go3}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 乜嘢, lexeme: 乜嘢,
+          readings: {jyutping: mat1 je5}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 呢個係(乜嘢|咩)[呀]
+    yue-Latn/jyutping:
+      text: ni1 go3 hai6 mat1 je5 aa3?
+      tokens: [{surface: ni1 go3, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 個, surface: go3}], readings: {characters: 呢個}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: mat1 je5, lexeme: 乜嘢, readings: {characters: 乜嘢}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: ni1 go3 hai6 (mat1 je5|me1) [(aa3|aa4)]
+  translations:
+    en: What('s| is) this?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf02.17
+  node: yue.cf02.what
+  forms:
+    yue-Hant-HK/standard:
+      text: 咩
+      tokens: [{surface: 咩, lexeme: 咩, readings: {jyutping: me1}}]
+      reverse: 咩
+    yue-Latn/jyutping:
+      text: me1
+      tokens: [{surface: me1, lexeme: 咩, readings: {characters: 咩}}]
+      reverse: me1
+  translations:
+    en: What
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf02.18
+  node: yue.cf02.what
+  forms:
+    yue-Hant-HK/standard:
+      text: 嗰個係咩呀？
+      tokens: [{surface: 嗰個, lexemes: [{lexeme: 嗰, surface: 嗰, base: true}, {lexeme: 個, surface: 個}], readings: {jyutping: go2 go3}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 咩, lexeme: 咩,
+          readings: {jyutping: me1}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 嗰個係(咩|乜嘢)[呀]
+    yue-Latn/jyutping:
+      text: go2 go3 hai6 me1 aa3?
+      tokens: [{surface: go2 go3, lexemes: [{lexeme: 嗰, surface: 'go2 ', base: true}, {lexeme: 個, surface: go3}], readings: {characters: 嗰個}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: me1, lexeme: 咩, readings: {characters: 咩}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: go2 go3 hai6 (me1|mat1 je5) [(aa3|aa4)]
+  translations:
+    en: What('s| is) that?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf02.19
+  node: yue.cf02.what
+  forms:
+    yue-Hant-HK/standard:
+      text: 書
+      tokens: [{surface: 書, lexeme: 書, readings: {jyutping: syu1}}]
+      reverse: 書
+    yue-Latn/jyutping:
+      text: syu1
+      tokens: [{surface: syu1, lexeme: 書, readings: {characters: 書}}]
+      reverse: syu1
+  translations:
+    en: |-
+      Book
+      Books
+      A book
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf02.20
+  node: yue.cf02.what
+  forms:
+    yue-Hant-HK/standard:
+      text: 呢本書
+      tokens: [{surface: 呢本, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 本, surface: 本}], readings: {jyutping: ni1 bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}]
+      reverse: 呢本書
+    yue-Latn/jyutping:
+      text: ni1 bun2 syu1
+      tokens: [{surface: ni1 bun2, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 本, surface: bun2}], readings: {characters: 呢本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}]
+      reverse: ni1 bun2 syu1
+  translations:
+    en: This book
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf02.21
+  node: yue.cf02.what
+  forms:
+    yue-Hant-HK/standard:
+      text: 嗰本書係咩書呀？
+      tokens: [{surface: 嗰本, lexemes: [{lexeme: 嗰, surface: 嗰, base: true}, {lexeme: 本, surface: 本}], readings: {jyutping: go2 bun2}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}, {surface: 係, lexeme: 係,
+          readings: {jyutping: hai6}}, {surface: 咩, lexeme: 咩, readings: {jyutping: me1}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 嗰本書係(咩|乜嘢)書[呀]
+    yue-Latn/jyutping:
+      text: go2 bun2 syu1 hai6 me1 syu1 aa3?
+      tokens: [{surface: go2 bun2, lexemes: [{lexeme: 嗰, surface: 'go2 ', base: true}, {lexeme: 本, surface: bun2}], readings: {characters: 嗰本}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: me1, lexeme: 咩, readings: {characters: 咩}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: go2 bun2 syu1 hai6 (me1|mat1 je5) syu1 [(aa3|aa4)]
+  translations:
+    en: |-
+      What book is that?
+      What kind of book is that?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf02.22
+  node: yue.cf02.what
+  forms:
+    yue-Hant-HK/standard:
+      text: 邊本呀？
+      tokens: [{surface: 邊本, lexemes: [{lexeme: 邊, surface: 邊, base: true}, {lexeme: 本, surface: 本}], readings: {jyutping: bin1 bun2}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 邊本[呀]
+    yue-Latn/jyutping:
+      text: bin1 bun2 aa3?
+      tokens: [{surface: bin1 bun2, lexemes: [{lexeme: 邊, surface: 'bin1 ', base: true}, {lexeme: 本, surface: bun2}], readings: {characters: 邊本}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: bin1 bun2 [(aa3|aa4)]
+  translations:
+    en: Which (one|book)?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf02.23
+  node: yue.cf02.these
+  forms:
+    yue-Hant-HK/standard:
+      text: 呢啲
+      tokens: [{surface: 呢啲, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 啲, surface: 啲}], readings: {jyutping: ni1 di1}}]
+      reverse: 呢啲
+    yue-Latn/jyutping:
+      text: ni1 di1
+      tokens: [{surface: ni1 di1, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 啲, surface: di1}], readings: {characters: 呢啲}}]
+      reverse: ni1 di1
+  translations:
+    en: |-
+      These
+      These ones
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf02.24
+  node: yue.cf02.these
+  forms:
+    yue-Hant-HK/standard:
+      text: 嗰啲
+      tokens: [{surface: 嗰啲, lexemes: [{lexeme: 嗰, surface: 嗰, base: true}, {lexeme: 啲, surface: 啲}], readings: {jyutping: go2 di1}}]
+      reverse: 嗰啲
+    yue-Latn/jyutping:
+      text: go2 di1
+      tokens: [{surface: go2 di1, lexemes: [{lexeme: 嗰, surface: 'go2 ', base: true}, {lexeme: 啲, surface: di1}], readings: {characters: 嗰啲}}]
+      reverse: go2 di1
+  translations:
+    en: |-
+      Those
+      Those ones
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf02.25
+  node: yue.cf02.these
+  forms:
+    yue-Hant-HK/standard:
+      text: 呢啲書
+      tokens: [{surface: 呢啲, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 啲, surface: 啲}], readings: {jyutping: ni1 di1}}, {surface: 書, lexeme: 書, readings: {jyutping: syu1}}]
+      reverse: 呢啲書
+    yue-Latn/jyutping:
+      text: ni1 di1 syu1
+      tokens: [{surface: ni1 di1, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 啲, surface: di1}], readings: {characters: 呢啲}}, {surface: syu1, lexeme: 書, readings: {characters: 書}}]
+      reverse: ni1 di1 syu1
+  translations:
+    en: These books
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf02.26
+  node: yue.cf02.these
+  forms:
+    yue-Hant-HK/standard:
+      text: 嗰啲人係學生。
+      tokens: [{surface: 嗰啲, lexemes: [{lexeme: 嗰, surface: 嗰, base: true}, {lexeme: 啲, surface: 啲}], readings: {jyutping: go2 di1}}, {surface: 人, lexeme: 人, readings: {jyutping: jan4}}, {surface: 係, lexeme: 係,
+          readings: {jyutping: hai6}}, {surface: 學生, lexeme: 學生, readings: {jyutping: hok6 saang1}}]
+      reverse: 嗰啲人係學生
+    yue-Latn/jyutping:
+      text: go2 di1 jan4 hai6 hok6 saang1.
+      tokens: [{surface: go2 di1, lexemes: [{lexeme: 嗰, surface: 'go2 ', base: true}, {lexeme: 啲, surface: di1}], readings: {characters: 嗰啲}}, {surface: jan4, lexeme: 人, readings: {characters: 人}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: hok6 saang1, lexeme: 學生, readings: {characters: 學生}}]
+      reverse: go2 di1 jan4 hai6 hok6 saang1
+  translations:
+    en: Those people are students.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf02.27
+  node: yue.cf02.these
+  forms:
+    yue-Hant-HK/standard:
+      text: 呢啲係乜嘢呀？
+      tokens: [{surface: 呢啲, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 啲, surface: 啲}], readings: {jyutping: ni1 di1}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 乜嘢, lexeme: 乜嘢,
+          readings: {jyutping: mat1 je5}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 呢啲係(乜嘢|咩)[呀]
+    yue-Latn/jyutping:
+      text: ni1 di1 hai6 mat1 je5 aa3?
+      tokens: [{surface: ni1 di1, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 啲, surface: di1}], readings: {characters: 呢啲}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: mat1 je5, lexeme: 乜嘢, readings: {characters: 乜嘢}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: ni1 di1 hai6 (mat1 je5|me1) [(aa3|aa4)]
+  translations:
+    en: What are these?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf02.28
+  node: yue.cf02.these
+  forms:
+    yue-Hant-HK/standard:
+      text: 嘢
+      tokens: [{surface: 嘢, lexeme: 嘢, readings: {jyutping: je5}}]
+      reverse: 嘢
+    yue-Latn/jyutping:
+      text: je5
+      tokens: [{surface: je5, lexeme: 嘢, readings: {characters: 嘢}}]
+      reverse: je5
+  translations:
+    en: |-
+      Thing
+      Things
+      Stuff
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf02.29
+  node: yue.cf02.these
+  forms:
+    yue-Hant-HK/standard:
+      text: 呢啲嘢
+      tokens: [{surface: 呢啲, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 啲, surface: 啲}], readings: {jyutping: ni1 di1}}, {surface: 嘢, lexeme: 嘢, readings: {jyutping: je5}}]
+      reverse: 呢啲嘢
+    yue-Latn/jyutping:
+      text: ni1 di1 je5
+      tokens: [{surface: ni1 di1, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 啲, surface: di1}], readings: {characters: 呢啲}}, {surface: je5, lexeme: 嘢, readings: {characters: 嘢}}]
+      reverse: ni1 di1 je5
+  translations:
+    en: |-
+      These things
+      This stuff
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf02.30
+  node: yue.cf02.here-there
+  forms:
+    yue-Hant-HK/standard:
+      text: 呢度
+      tokens: [{surface: 呢度, lexeme: 呢度, readings: {jyutping: ni1 dou6}}]
+      reverse: 呢度
+    yue-Latn/jyutping:
+      text: ni1 dou6
+      tokens: [{surface: ni1 dou6, lexeme: 呢度, readings: {characters: 呢度}}]
+      reverse: ni1 dou6
+  translations:
+    en: Here
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf02.31
+  node: yue.cf02.here-there
+  forms:
+    yue-Hant-HK/standard:
+      text: 嗰度
+      tokens: [{surface: 嗰度, lexeme: 嗰度, readings: {jyutping: go2 dou6}}]
+      reverse: 嗰度
+    yue-Latn/jyutping:
+      text: go2 dou6
+      tokens: [{surface: go2 dou6, lexeme: 嗰度, readings: {characters: 嗰度}}]
+      reverse: go2 dou6
+  translations:
+    en: There
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf02.32
+  node: yue.cf02.here-there
+  forms:
+    yue-Hant-HK/standard:
+      text: 邊度
+      tokens: [{surface: 邊度, lexeme: 邊度, readings: {jyutping: bin1 dou6}}]
+      reverse: 邊度
+    yue-Latn/jyutping:
+      text: bin1 dou6
+      tokens: [{surface: bin1 dou6, lexeme: 邊度, readings: {characters: 邊度}}]
+      reverse: bin1 dou6
+  translations:
+    en: Where
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf02.33
+  node: yue.cf02.here-there
+  forms:
+    yue-Hant-HK/standard:
+      text: 呢度係學校。
+      tokens: [{surface: 呢度, lexeme: 呢度, readings: {jyutping: ni1 dou6}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 學校, lexeme: 學校, readings: {jyutping: hok6 haau6}}]
+      reverse: 呢度係學校
+    yue-Latn/jyutping:
+      text: ni1 dou6 hai6 hok6 haau6.
+      tokens: [{surface: ni1 dou6, lexeme: 呢度, readings: {characters: 呢度}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: hok6 haau6, lexeme: 學校, readings: {characters: 學校}}]
+      reverse: ni1 dou6 hai6 hok6 haau6
+  translations:
+    en: |-
+      This is the school.
+      This is a school.
+      Here is the school.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf02.34
+  node: yue.cf02.here-there
+  forms:
+    yue-Hant-HK/standard:
+      text: 嗰度係銀行。
+      tokens: [{surface: 嗰度, lexeme: 嗰度, readings: {jyutping: go2 dou6}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 銀行, lexeme: 銀行, readings: {jyutping: ngan4 hong4}}]
+      reverse: 嗰度係銀行
+    yue-Latn/jyutping:
+      text: go2 dou6 hai6 ngan4 hong4.
+      tokens: [{surface: go2 dou6, lexeme: 嗰度, readings: {characters: 嗰度}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: ngan4 hong4, lexeme: 銀行, readings: {characters: 銀行}}]
+      reverse: go2 dou6 hai6 ngan4 hong4
+  translations:
+    en: |-
+      That('s| is) (a|the) bank (over there|).
+      The bank is over there.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf02.35
+  node: yue.cf02.here-there
+  forms:
+    yue-Hant-HK/standard:
+      text: 邊度係銀行呀？
+      tokens: [{surface: 邊度, lexeme: 邊度, readings: {jyutping: bin1 dou6}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 銀行, lexeme: 銀行, readings: {jyutping: ngan4 hong4}}, {surface: 呀,
+          lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 邊度係銀行[呀]
+    yue-Latn/jyutping:
+      text: bin1 dou6 hai6 ngan4 hong4 aa3?
+      tokens: [{surface: bin1 dou6, lexeme: 邊度, readings: {characters: 邊度}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: ngan4 hong4, lexeme: 銀行, readings: {characters: 銀行}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: bin1 dou6 hai6 ngan4 hong4 [(aa3|aa4)]
+  translations:
+    en: |-
+      Where('s| is) the bank?
+      Which (one|place) is the bank?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft

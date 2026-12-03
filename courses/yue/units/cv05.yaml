@@ -1,0 +1,595 @@
+# yue's closed-first track (ADR 0162), vocabulary unit 5: buying things, colours and sizes, paying. New sentences and a
+# drafted story.
+# Written by the track's generator (reference library: nabu/notes/yue/closed); drafted by an LLM, every sentence REVIEW.
+id: cv05
+title:
+  en: Shopping
+cefr: A1
+phase: vocabulary
+nodes:
+- id: yue.cv05.colours
+  kind: lesson
+  introduces:
+  - lexeme:顏色
+  - lexeme:紅色
+  - lexeme:白色
+  - lexeme:黑色
+  - lexeme:藍色
+  - lexeme:帽
+- id: yue.cv05.size
+  kind: lesson
+  introduces:
+  - lexeme:大
+  - lexeme:細
+  - lexeme:好睇
+- id: yue.cv05.pay
+  kind: lesson
+  introduces:
+  - lexeme:現金
+  - lexeme:收
+- id: yue.cv05.story
+  kind: story
+sentences:
+- id: s.cv05.1
+  node: yue.cv05.colours
+  forms:
+    yue-Hant-HK/standard:
+      text: 顏色
+      tokens: [{surface: 顏色, lexeme: 顏色, readings: {jyutping: ngaan4 sik1}}]
+      reverse: 顏色
+    yue-Latn/jyutping:
+      text: ngaan4 sik1
+      tokens: [{surface: ngaan4 sik1, lexeme: 顏色, readings: {characters: 顏色}}]
+      reverse: ngaan4 sik1
+  translations:
+    en: |-
+      Colour
+      Color
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv05.2
+  node: yue.cv05.colours
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你鍾意乜嘢顏色呀？
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 鍾意, lexeme: 鍾意, readings: {jyutping: zung1 ji3}}, {surface: 乜嘢, lexeme: 乜嘢, readings: {jyutping: mat1 je5}}, {surface: 顏色, lexeme: 顏色,
+          readings: {jyutping: ngaan4 sik1}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 你鍾意(乜嘢|咩)顏色[呀]
+    yue-Latn/jyutping:
+      text: nei5 zung1 ji3 mat1 je5 ngaan4 sik1 aa3?
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: zung1 ji3, lexeme: 鍾意, readings: {characters: 鍾意}}, {surface: mat1 je5, lexeme: 乜嘢, readings: {characters: 乜嘢}}, {surface: ngaan4 sik1, lexeme: 顏色, readings: {characters: 顏色}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: nei5 zung1 ji3 (mat1 je5|me1) ngaan4 sik1 [(aa3|aa4)]
+  translations:
+    en: What colo(u|)r do you like?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv05.3
+  node: yue.cv05.colours
+  forms:
+    yue-Hant-HK/standard:
+      text: 紅色
+      tokens: [{surface: 紅色, lexeme: 紅色, readings: {jyutping: hung4 sik1}}]
+      reverse: 紅色
+    yue-Latn/jyutping:
+      text: hung4 sik1
+      tokens: [{surface: hung4 sik1, lexeme: 紅色, readings: {characters: 紅色}}]
+      reverse: hung4 sik1
+  translations:
+    en: Red
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv05.4
+  node: yue.cv05.colours
+  forms:
+    yue-Hant-HK/standard:
+      text: 我鍾意紅色。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 鍾意, lexeme: 鍾意, readings: {jyutping: zung1 ji3}}, {surface: 紅色, lexeme: 紅色, readings: {jyutping: hung4 sik1}}]
+      reverse: 我鍾意紅色
+    yue-Latn/jyutping:
+      text: ngo5 zung1 ji3 hung4 sik1.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: zung1 ji3, lexeme: 鍾意, readings: {characters: 鍾意}}, {surface: hung4 sik1, lexeme: 紅色, readings: {characters: 紅色}}]
+      reverse: ngo5 zung1 ji3 hung4 sik1
+  translations:
+    en: I like red.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv05.5
+  node: yue.cv05.colours
+  forms:
+    yue-Hant-HK/standard:
+      text: 白色
+      tokens: [{surface: 白色, lexeme: 白色, readings: {jyutping: baak6 sik1}}]
+      reverse: 白色
+    yue-Latn/jyutping:
+      text: baak6 sik1
+      tokens: [{surface: baak6 sik1, lexeme: 白色, readings: {characters: 白色}}]
+      reverse: baak6 sik1
+  translations:
+    en: White
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv05.6
+  node: yue.cv05.colours
+  forms:
+    yue-Hant-HK/standard:
+      text: 黑色
+      tokens: [{surface: 黑色, lexeme: 黑色, readings: {jyutping: hak1 sik1}}]
+      reverse: 黑色
+    yue-Latn/jyutping:
+      text: hak1 sik1
+      tokens: [{surface: hak1 sik1, lexeme: 黑色, readings: {characters: 黑色}}]
+      reverse: hak1 sik1
+  translations:
+    en: Black
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv05.7
+  node: yue.cv05.colours
+  forms:
+    yue-Hant-HK/standard:
+      text: 藍色
+      tokens: [{surface: 藍色, lexeme: 藍色, readings: {jyutping: laam4 sik1}}]
+      reverse: 藍色
+    yue-Latn/jyutping:
+      text: laam4 sik1
+      tokens: [{surface: laam4 sik1, lexeme: 藍色, readings: {characters: 藍色}}]
+      reverse: laam4 sik1
+  translations:
+    en: Blue
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv05.8
+  node: yue.cv05.colours
+  forms:
+    yue-Hant-HK/standard:
+      text: 有冇藍色嘅呀？
+      tokens: [{surface: 有, lexeme: 有, readings: {jyutping: jau5}}, {surface: 冇, lexeme: 冇, readings: {jyutping: mou5}}, {surface: 藍色, lexeme: 藍色, readings: {jyutping: laam4 sik1}}, {surface: 嘅, lexeme: 嘅,
+          readings: {jyutping: ge3}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 有冇藍色嘅[呀]
+    yue-Latn/jyutping:
+      text: jau5 mou5 laam4 sik1 ge3 aa3?
+      tokens: [{surface: jau5, lexeme: 有, readings: {characters: 有}}, {surface: mou5, lexeme: 冇, readings: {characters: 冇}}, {surface: laam4 sik1, lexeme: 藍色, readings: {characters: 藍色}}, {surface: ge3, lexeme: 嘅, readings: {characters: 嘅}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: jau5 mou5 laam4 sik1 ge3 [(aa3|aa4)]
+  translations:
+    en: |-
+      Do you have (a |one in |it in |)blue( one|)?
+      Is there a blue one?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv05.9
+  node: yue.cv05.colours
+  forms:
+    yue-Hant-HK/standard:
+      text: 帽
+      tokens: [{surface: 帽, lexeme: 帽, readings: {jyutping: mou2}}]
+      reverse: 帽
+    yue-Latn/jyutping:
+      text: mou2
+      tokens: [{surface: mou2, lexeme: 帽, readings: {characters: 帽}}]
+      reverse: mou2
+  translations:
+    en: |-
+      Hat
+      Cap
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv05.10
+  node: yue.cv05.colours
+  forms:
+    yue-Hant-HK/standard:
+      text: 帽幾多錢呀？
+      tokens: [{surface: 帽, lexeme: 帽, readings: {jyutping: mou2}}, {surface: 幾多, lexeme: 幾多, readings: {jyutping: gei2 do1}}, {surface: 錢, lexeme: 錢, readings: {jyutping: cin2}}, {surface: 呀, lexeme: 呀,
+          readings: {jyutping: aa3}}]
+      reverse: 帽幾多錢[呀]
+    yue-Latn/jyutping:
+      text: mou2 gei2 do1 cin2 aa3?
+      tokens: [{surface: mou2, lexeme: 帽, readings: {characters: 帽}}, {surface: gei2 do1, lexeme: 幾多, readings: {characters: 幾多}}, {surface: cin2, lexeme: 錢, readings: {characters: 錢}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: mou2 gei2 do1 cin2 [(aa3|aa4)]
+  translations:
+    en: How much (is the hat|are the hats)?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv05.11
+  node: yue.cv05.size
+  forms:
+    yue-Hant-HK/standard:
+      text: 大
+      tokens: [{surface: 大, lexeme: 大, readings: {jyutping: daai6}}]
+      reverse: 大
+    yue-Latn/jyutping:
+      text: daai6
+      tokens: [{surface: daai6, lexeme: 大, readings: {characters: 大}}]
+      reverse: daai6
+  translations:
+    en: |-
+      Big
+      Large
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv05.12
+  node: yue.cv05.size
+  forms:
+    yue-Hant-HK/standard:
+      text: 細
+      tokens: [{surface: 細, lexeme: 細, readings: {jyutping: sai3}}]
+      reverse: 細
+    yue-Latn/jyutping:
+      text: sai3
+      tokens: [{surface: sai3, lexeme: 細, readings: {characters: 細}}]
+      reverse: sai3
+  translations:
+    en: |-
+      Small
+      Little
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv05.13
+  node: yue.cv05.size
+  forms:
+    yue-Hant-HK/standard:
+      text: 呢件太大喇。
+      tokens: [{surface: 呢件, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 件, surface: 件}], readings: {jyutping: ni1 gin6}}, {surface: 太, lexeme: 太, readings: {jyutping: taai3}}, {surface: 大,
+          lexeme: 大, readings: {jyutping: daai6}}, {surface: 喇, lexeme: 喇, readings: {jyutping: laa3}}]
+      reverse: 呢件太大喇
+    yue-Latn/jyutping:
+      text: ni1 gin6 taai3 daai6 laa3.
+      tokens: [{surface: ni1 gin6, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 件, surface: gin6}], readings: {characters: 呢件}}, {surface: taai3, lexeme: 太, readings: {characters: 太}}, {surface: daai6, lexeme: 大, readings: {characters: 大}}, {surface: laa3, lexeme: 喇, readings: {characters: 喇}}]
+      reverse: ni1 gin6 taai3 daai6 laa3
+  translations:
+    en: This one is too big.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv05.14
+  node: yue.cv05.size
+  forms:
+    yue-Hant-HK/standard:
+      text: 有冇細啲嘅呀？
+      tokens: [{surface: 有, lexeme: 有, readings: {jyutping: jau5}}, {surface: 冇, lexeme: 冇, readings: {jyutping: mou5}}, {surface: 細, lexeme: 細, readings: {jyutping: sai3}}, {surface: 啲, lexeme: 啲, readings: {
+            jyutping: di1}}, {surface: 嘅, lexeme: 嘅, readings: {jyutping: ge3}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 有冇細啲嘅[呀]
+    yue-Latn/jyutping:
+      text: jau5 mou5 sai3 di1 ge3 aa3?
+      tokens: [{surface: jau5, lexeme: 有, readings: {characters: 有}}, {surface: mou5, lexeme: 冇, readings: {characters: 冇}}, {surface: sai3, lexeme: 細, readings: {characters: 細}}, {surface: di1, lexeme: 啲, readings: {characters: 啲}}, {surface: ge3, lexeme: 嘅, readings: {characters: 嘅}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: jau5 mou5 sai3 di1 ge3 [(aa3|aa4)]
+  translations:
+    en: |-
+      Do you have a smaller one?
+      Is there a smaller one?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv05.15
+  node: yue.cv05.size
+  forms:
+    yue-Hant-HK/standard:
+      text: 好睇
+      tokens: [{surface: 好睇, lexeme: 好睇, readings: {jyutping: hou2 tai2}}]
+      reverse: 好睇
+    yue-Latn/jyutping:
+      text: hou2 tai2
+      tokens: [{surface: hou2 tai2, lexeme: 好睇, readings: {characters: 好睇}}]
+      reverse: hou2 tai2
+  translations:
+    en: |-
+      Good-looking
+      Nice
+      Pretty
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv05.16
+  node: yue.cv05.size
+  forms:
+    yue-Hant-HK/standard:
+      text: 呢件衫好好睇。
+      tokens: [{surface: 呢件, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 件, surface: 件}], readings: {jyutping: ni1 gin6}}, {surface: 衫, lexeme: 衫, readings: {jyutping: saam1}}, {surface: 好,
+          lexeme: 好, readings: {jyutping: hou2}}, {surface: 好睇, lexeme: 好睇, readings: {jyutping: hou2 tai2}}]
+      reverse: 呢件衫好好睇
+    yue-Latn/jyutping:
+      text: ni1 gin6 saam1 hou2 hou2 tai2.
+      tokens: [{surface: ni1 gin6, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 件, surface: gin6}], readings: {characters: 呢件}}, {surface: saam1, lexeme: 衫, readings: {characters: 衫}}, {surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: hou2 tai2, lexeme: 好睇, readings: {characters: 好睇}}]
+      reverse: ni1 gin6 saam1 hou2 hou2 tai2
+  translations:
+    en: This (shirt|top) is (really |very |)(nice|good-looking|pretty).
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv05.17
+  node: yue.cv05.size
+  forms:
+    yue-Hant-HK/standard:
+      text: 我可以試吓呀？
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 可以, lexeme: 可以, readings: {jyutping: ho2 ji5}}, {surface: 試, lexeme: 試, readings: {jyutping: si3}}, {surface: 吓, lexeme: 吓,
+          readings: {jyutping: haa5}}, {surface: 呀, lexeme: 呀.q, readings: {jyutping: aa4}}]
+      reverse: 我可以試吓呀
+    yue-Latn/jyutping:
+      text: ngo5 ho2 ji5 si3 haa5 aa4?
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: ho2 ji5, lexeme: 可以, readings: {characters: 可以}}, {surface: si3, lexeme: 試, readings: {characters: 試}}, {surface: haa5, lexeme: 吓, readings: {characters: 吓}}, {surface: aa4, lexeme: 呀.q, readings: {characters: 呀}}]
+      reverse: ngo5 ho2 ji5 si3 haa5 (aa4|aa3)
+  translations:
+    en: |-
+      Can I try it (on|)?
+      May I try it (on|)?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv05.18
+  node: yue.cv05.pay
+  forms:
+    yue-Hant-HK/standard:
+      text: 現金
+      tokens: [{surface: 現金, lexeme: 現金, readings: {jyutping: jin6 gam1}}]
+      reverse: 現金
+    yue-Latn/jyutping:
+      text: jin6 gam1
+      tokens: [{surface: jin6 gam1, lexeme: 現金, readings: {characters: 現金}}]
+      reverse: jin6 gam1
+  translations:
+    en: Cash
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv05.19
+  node: yue.cv05.pay
+  forms:
+    yue-Hant-HK/standard:
+      text: 收
+      tokens: [{surface: 收, lexeme: 收, readings: {jyutping: sau1}}]
+      reverse: 收
+    yue-Latn/jyutping:
+      text: sau1
+      tokens: [{surface: sau1, lexeme: 收, readings: {characters: 收}}]
+      reverse: sau1
+  translations:
+    en: |-
+      Accept
+      Take
+      Receive
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv05.20
+  node: yue.cv05.pay
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    yue-Hant-HK/standard:
+      text: 你哋收唔收八達通呀？
+      tokens: [{surface: 你哋, lexemes: [{lexeme: 你, surface: 你, base: true}, {lexeme: pl, surface: 哋}], readings: {jyutping: nei5 dei6}}, {surface: 收, lexeme: 收, readings: {jyutping: sau1}}, {surface: 唔,
+          lexeme: 唔, readings: {jyutping: m4}}, {surface: 收, lexeme: 收, readings: {jyutping: sau1}}, {surface: 八達通, lexeme: 八達通, readings: {jyutping: baat3 daat6 tung1}}, {surface: 呀, lexeme: 呀, readings: {
+            jyutping: aa3}}]
+      reverse: 你哋收唔收八達通[呀]
+    yue-Latn/jyutping:
+      text: nei5 dei6 sau1 m4 sau1 baat3 daat6 tung1 aa3?
+      tokens: [{surface: nei5 dei6, lexemes: [{lexeme: 你, surface: 'nei5 ', base: true}, {lexeme: pl, surface: dei6}], readings: {characters: 你哋}}, {surface: sau1, lexeme: 收, readings: {characters: 收}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: sau1, lexeme: 收, readings: {characters: 收}}, {surface: baat3 daat6 tung1, lexeme: 八達通, readings: {characters: 八達通}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: nei5 dei6 sau1 m4 sau1 baat3 daat6 tung1 [(aa3|aa4)]
+  translations:
+    en: Do you (accept|take) Octopus( card|)?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv05.21
+  node: yue.cv05.pay
+  forms:
+    yue-Hant-HK/standard:
+      text: 我哋只係收現金。
+      tokens: [{surface: 我哋, lexemes: [{lexeme: 我, surface: 我, base: true}, {lexeme: pl, surface: 哋}], readings: {jyutping: ngo5 dei6}}, {surface: 只係, lexeme: 只係, readings: {jyutping: zi2 hai6}}, {surface: 收,
+          lexeme: 收, readings: {jyutping: sau1}}, {surface: 現金, lexeme: 現金, readings: {jyutping: jin6 gam1}}]
+      reverse: 我哋只係收現金
+    yue-Latn/jyutping:
+      text: ngo5 dei6 zi2 hai6 sau1 jin6 gam1.
+      tokens: [{surface: ngo5 dei6, lexemes: [{lexeme: 我, surface: 'ngo5 ', base: true}, {lexeme: pl, surface: dei6}], readings: {characters: 我哋}}, {surface: zi2 hai6, lexeme: 只係, readings: {characters: 只係}}, {surface: sau1, lexeme: 收, readings: {characters: 收}}, {surface: jin6 gam1, lexeme: 現金, readings: {characters: 現金}}]
+      reverse: ngo5 dei6 zi2 hai6 sau1 jin6 gam1
+  translations:
+    en: We only (accept|take) cash.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv05.22
+  node: yue.cv05.pay
+  forms:
+    yue-Hant-HK/standard:
+      text: 平啲得唔得呀？
+      tokens: [{surface: 平, lexeme: 平, readings: {jyutping: peng4}}, {surface: 啲, lexeme: 啲, readings: {jyutping: di1}}, {surface: 得, lexeme: 得, readings: {jyutping: dak1}}, {surface: 唔, lexeme: 唔, readings: {
+            jyutping: m4}}, {surface: 得, lexeme: 得, readings: {jyutping: dak1}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 平啲得唔得[呀]
+    yue-Latn/jyutping:
+      text: peng4 di1 dak1 m4 dak1 aa3?
+      tokens: [{surface: peng4, lexeme: 平, readings: {characters: 平}}, {surface: di1, lexeme: 啲, readings: {characters: 啲}}, {surface: dak1, lexeme: 得, readings: {characters: 得}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: dak1, lexeme: 得, readings: {characters: 得}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: peng4 di1 dak1 m4 dak1 [(aa3|aa4)]
+  translations:
+    en: |-
+      Can (you make it|it be) a bit cheaper?
+      Could you go a bit cheaper?
+      Can you give me a discount?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv05.23
+  node: yue.cv05.pay
+  forms:
+    yue-Hant-HK/standard:
+      text: 一百蚊兩件。
+      tokens: [{surface: 一, lexeme: 一, readings: {jyutping: jat1}}, {surface: 百, lexeme: 百, readings: {jyutping: baak3}}, {surface: 蚊, lexeme: 蚊, readings: {jyutping: man1}}, {surface: 兩, lexeme: 兩, readings: {
+            jyutping: loeng5}}, {surface: 件, lexeme: 件, readings: {jyutping: gin6}}]
+      reverse: 一百蚊兩件
+    yue-Latn/jyutping:
+      text: jat1 baak3 man1 loeng5 gin6.
+      tokens: [{surface: jat1, lexeme: 一, readings: {characters: 一}}, {surface: baak3, lexeme: 百, readings: {characters: 百}}, {surface: man1, lexeme: 蚊, readings: {characters: 蚊}}, {surface: loeng5, lexeme: 兩, readings: {characters: 兩}}, {surface: gin6, lexeme: 件, readings: {characters: 件}}]
+      reverse: jat1 baak3 man1 loeng5 gin6
+  translations:
+    en: (A|One) hundred dollars for two.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv05.24
+  node: yue.cv05.pay
+  forms:
+    yue-Hant-HK/standard:
+      text: 好，我要兩件。
+      tokens: [{surface: 好, lexeme: 好, readings: {jyutping: hou2}}, {surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 要, lexeme: 要, readings: {jyutping: jiu3}}, {surface: 兩, lexeme: 兩, readings: {
+            jyutping: loeng5}}, {surface: 件, lexeme: 件, readings: {jyutping: gin6}}]
+      reverse: 好我要兩件
+    yue-Latn/jyutping:
+      text: hou2, ngo5 jiu3 loeng5 gin6.
+      tokens: [{surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: jiu3, lexeme: 要, readings: {characters: 要}}, {surface: loeng5, lexeme: 兩, readings: {characters: 兩}}, {surface: gin6, lexeme: 件, readings: {characters: 件}}]
+      reverse: hou2 ngo5 jiu3 loeng5 gin6
+  translations:
+    en: |-
+      OK, I('ll| will) take two.
+      OK, I('d like| want) two.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+stories:
+- id: yue.story.cv05
+  node: yue.cv05.story
+  title:
+    en: At the market
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+  characters:
+  - id: mei-ling
+    speaker: f
+    name:
+      yue-Hant-HK/standard: 美玲
+      yue-Latn/jyutping: mei5 ling4
+  - id: seller
+    speaker: m
+    name:
+      yue-Hant-HK/standard: 檔主
+      yue-Latn/jyutping: dong3 zyu2
+  steps:
+  - line:
+      speaker: mei-ling
+      forms:
+        yue-Hant-HK/standard:
+          text: 唔該，呢件衫幾多錢呀？
+          tokens: [{surface: 唔該, lexeme: 唔該, readings: {jyutping: m4 goi1}}, {surface: 呢件, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 件, surface: 件}], readings: {jyutping: ni1 gin6}}, {surface: 衫,
+              lexeme: 衫, readings: {jyutping: saam1}}, {surface: 幾多, lexeme: 幾多, readings: {jyutping: gei2 do1}}, {surface: 錢, lexeme: 錢, readings: {jyutping: cin2}}, {surface: 呀, lexeme: 呀, readings: {
+                jyutping: aa3}}]
+        yue-Latn/jyutping:
+          text: m4 goi1, ni1 gin6 saam1 gei2 do1 cin2 aa3?
+          tokens: [{surface: m4 goi1, lexeme: 唔該, readings: {characters: 唔該}}, {surface: ni1 gin6, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 件, surface: gin6}], readings: {characters: 呢件}}, {surface: saam1, lexeme: 衫, readings: {characters: 衫}}, {surface: gei2 do1, lexeme: 幾多, readings: {characters: 幾多}}, {surface: cin2, lexeme: 錢, readings: {characters: 錢}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      translations:
+        en: Excuse me, how much is this shirt?
+  - line:
+      speaker: seller
+      forms:
+        yue-Hant-HK/standard:
+          text: 八十蚊。
+          tokens: [{surface: 八, lexeme: 八, readings: {jyutping: baat3}}, {surface: 十, lexeme: 十, readings: {jyutping: sap6}}, {surface: 蚊, lexeme: 蚊, readings: {jyutping: man1}}]
+        yue-Latn/jyutping:
+          text: baat3 sap6 man1.
+          tokens: [{surface: baat3, lexeme: 八, readings: {characters: 八}}, {surface: sap6, lexeme: 十, readings: {characters: 十}}, {surface: man1, lexeme: 蚊, readings: {characters: 蚊}}]
+      translations:
+        en: Eighty dollars.
+  - line:
+      speaker: mei-ling
+      forms:
+        yue-Hant-HK/standard:
+          text: 太貴喇。平啲得唔得呀？
+          tokens: [{surface: 太, lexeme: 太, readings: {jyutping: taai3}}, {surface: 貴, lexeme: 貴, readings: {jyutping: gwai3}}, {surface: 喇, lexeme: 喇, readings: {jyutping: laa3}}, {surface: 平, lexeme: 平,
+              readings: {jyutping: peng4}}, {surface: 啲, lexeme: 啲, readings: {jyutping: di1}}, {surface: 得, lexeme: 得, readings: {jyutping: dak1}}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {
+              surface: 得, lexeme: 得, readings: {jyutping: dak1}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+        yue-Latn/jyutping:
+          text: taai3 gwai3 laa3. peng4 di1 dak1 m4 dak1 aa3?
+          tokens: [{surface: taai3, lexeme: 太, readings: {characters: 太}}, {surface: gwai3, lexeme: 貴, readings: {characters: 貴}}, {surface: laa3, lexeme: 喇, readings: {characters: 喇}}, {surface: peng4, lexeme: 平, readings: {characters: 平}}, {surface: di1, lexeme: 啲, readings: {characters: 啲}}, {surface: dak1, lexeme: 得, readings: {characters: 得}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: dak1, lexeme: 得, readings: {characters: 得}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      translations:
+        en: That's too expensive. Can you make it a bit cheaper?
+  - line:
+      speaker: seller
+      forms:
+        yue-Hant-HK/standard:
+          text: 一百蚊兩件。
+          tokens: [{surface: 一, lexeme: 一, readings: {jyutping: jat1}}, {surface: 百, lexeme: 百, readings: {jyutping: baak3}}, {surface: 蚊, lexeme: 蚊, readings: {jyutping: man1}}, {surface: 兩, lexeme: 兩,
+              readings: {jyutping: loeng5}}, {surface: 件, lexeme: 件, readings: {jyutping: gin6}}]
+        yue-Latn/jyutping:
+          text: jat1 baak3 man1 loeng5 gin6.
+          tokens: [{surface: jat1, lexeme: 一, readings: {characters: 一}}, {surface: baak3, lexeme: 百, readings: {characters: 百}}, {surface: man1, lexeme: 蚊, readings: {characters: 蚊}}, {surface: loeng5, lexeme: 兩, readings: {characters: 兩}}, {surface: gin6, lexeme: 件, readings: {characters: 件}}]
+      translations:
+        en: A hundred dollars for two.
+  - choose:
+      prompt:
+        en: What does the seller offer?
+      options:
+      - en: Two shirts for a hundred dollars
+      - en: One shirt for fifty dollars
+      - en: A free hat
+      answer: 0
+  - line:
+      speaker: mei-ling
+      forms:
+        yue-Hant-HK/standard:
+          text: 有冇藍色嘅呀？
+          tokens: [{surface: 有, lexeme: 有, readings: {jyutping: jau5}}, {surface: 冇, lexeme: 冇, readings: {jyutping: mou5}}, {surface: 藍色, lexeme: 藍色, readings: {jyutping: laam4 sik1}}, {surface: 嘅, lexeme: 嘅,
+              readings: {jyutping: ge3}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+        yue-Latn/jyutping:
+          text: jau5 mou5 laam4 sik1 ge3 aa3?
+          tokens: [{surface: jau5, lexeme: 有, readings: {characters: 有}}, {surface: mou5, lexeme: 冇, readings: {characters: 冇}}, {surface: laam4 sik1, lexeme: 藍色, readings: {characters: 藍色}}, {surface: ge3, lexeme: 嘅, readings: {characters: 嘅}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      translations:
+        en: Do you have a blue one?
+  - line:
+      speaker: seller
+      forms:
+        yue-Hant-HK/standard:
+          text: 有，喺呢度。
+          tokens: [{surface: 有, lexeme: 有, readings: {jyutping: jau5}}, {surface: 喺, lexeme: 喺, readings: {jyutping: hai2}}, {surface: 呢度, lexeme: 呢度, readings: {jyutping: ni1 dou6}}]
+        yue-Latn/jyutping:
+          text: jau5, hai2 ni1 dou6.
+          tokens: [{surface: jau5, lexeme: 有, readings: {characters: 有}}, {surface: hai2, lexeme: 喺, readings: {characters: 喺}}, {surface: ni1 dou6, lexeme: 呢度, readings: {characters: 呢度}}]
+      translations:
+        en: Yes, here.
+  - line:
+      speaker: mei-ling
+      forms:
+        yue-Hant-HK/standard:
+          text: 好，我要一件紅色，一件藍色。你收唔收八達通呀？
+          tokens: [{surface: 好, lexeme: 好, readings: {jyutping: hou2}}, {surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 要, lexeme: 要, readings: {jyutping: jiu3}}, {surface: 一, lexeme: 一,
+              readings: {jyutping: jat1}}, {surface: 件, lexeme: 件, readings: {jyutping: gin6}}, {surface: 紅色, lexeme: 紅色, readings: {jyutping: hung4 sik1}}, {surface: 一, lexeme: 一, readings: {jyutping: jat1}},
+            {surface: 件, lexeme: 件, readings: {jyutping: gin6}}, {surface: 藍色, lexeme: 藍色, readings: {jyutping: laam4 sik1}}, {surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 收, lexeme: 收,
+              readings: {jyutping: sau1}}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 收, lexeme: 收, readings: {jyutping: sau1}}, {surface: 八達通, lexeme: 八達通, readings: {jyutping: baat3
+                  daat6 tung1}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+        yue-Latn/jyutping:
+          text: hou2, ngo5 jiu3 jat1 gin6 hung4 sik1, jat1 gin6 laam4 sik1. nei5 sau1 m4 sau1 baat3 daat6 tung1 aa3?
+          tokens: [{surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: jiu3, lexeme: 要, readings: {characters: 要}}, {surface: jat1, lexeme: 一, readings: {characters: 一}}, {surface: gin6, lexeme: 件, readings: {characters: 件}}, {surface: hung4 sik1, lexeme: 紅色, readings: {characters: 紅色}}, {surface: jat1, lexeme: 一, readings: {characters: 一}}, {surface: gin6, lexeme: 件, readings: {characters: 件}}, {surface: laam4 sik1, lexeme: 藍色, readings: {characters: 藍色}}, {surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: sau1, lexeme: 收, readings: {characters: 收}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: sau1, lexeme: 收, readings: {characters: 收}}, {surface: baat3 daat6 tung1, lexeme: 八達通, readings: {characters: 八達通}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      translations:
+        en: OK, I'll take a red one and a blue one. Do you take Octopus?
+  - line:
+      speaker: seller
+      forms:
+        yue-Hant-HK/standard:
+          text: 唔收，只係收現金。
+          tokens: [{surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 收, lexeme: 收, readings: {jyutping: sau1}}, {surface: 只係, lexeme: 只係, readings: {jyutping: zi2 hai6}}, {surface: 收, lexeme: 收,
+              readings: {jyutping: sau1}}, {surface: 現金, lexeme: 現金, readings: {jyutping: jin6 gam1}}]
+        yue-Latn/jyutping:
+          text: m4 sau1, zi2 hai6 sau1 jin6 gam1.
+          tokens: [{surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: sau1, lexeme: 收, readings: {characters: 收}}, {surface: zi2 hai6, lexeme: 只係, readings: {characters: 只係}}, {surface: sau1, lexeme: 收, readings: {characters: 收}}, {surface: jin6 gam1, lexeme: 現金, readings: {characters: 現金}}]
+      translations:
+        en: No, cash only.
+  - choose:
+      prompt:
+        en: How does Mei-ling have to pay?
+      options:
+      - en: In cash
+      - en: With an Octopus card
+      - en: She doesn't pay
+      answer: 0

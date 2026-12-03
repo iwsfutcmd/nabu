@@ -1,0 +1,741 @@
+# Classical Chinese (lzh), closed-first track, unit cf02: There is (ADR 0162; docs/rules/lzh-closed.md).
+# Written by the generator in the reference library (nabu/notes/lzh/closed/track); drafted by an LLM, every sentence REVIEW.
+# Existential 有 and 無 (Pulleyblank IV.7, pp. 30-31; XI.2a, p. 107); the numerals, a number after its noun and 有 yòu
+# in 十有五 (VI, pp. 58-60); 或 'some' (XIII.3a, pp. 134-136); 皆 'all' (XIII.1c, pp. 127-129); 再 'twice' (X.4, p. 101).
+# 國無二王 echoes Mencius 5A/4 (天無二日，民無二王); 人皆有心 Mencius 2A/6 (人皆有不忍人之心); 三千 弟子 Shiji 47.
+# Host added beyond the plan: 來 (cf03's), so that 再 'twice' has a verb.
+id: cf02
+title:
+  en: 'There is: 有, 無 and the numbers'
+cefr: A1
+nodes:
+- id: lzh.cf02.there-is
+  kind: lesson
+  introduces:
+  - lexeme:有
+  - lexeme:無
+  - lexeme:天
+  - lexeme:山
+  - lexeme:地
+- id: lzh.cf02.one-to-five
+  kind: lesson
+  introduces:
+  - lexeme:一
+  - lexeme:二
+  - lexeme:三
+  - lexeme:四
+  - lexeme:五
+- id: lzh.cf02.six-to-ten
+  kind: lesson
+  introduces:
+  - lexeme:六
+  - lexeme:七
+  - lexeme:八
+  - lexeme:九
+  - lexeme:十
+- id: lzh.cf02.hundreds
+  kind: lesson
+  introduces:
+  - lexeme:年
+  - lexeme:百
+  - lexeme:千
+  - lexeme:萬
+  - lexeme:有.you
+- id: lzh.cf02.both-some-all
+  kind: lesson
+  introduces:
+  - lexeme:皆
+  - lexeme:兩
+  - lexeme:或
+  - lexeme:半
+  - lexeme:來
+  - lexeme:再
+sentences:
+- id: s.cf02.1
+  node: lzh.cf02.there-is
+  forms:
+    lzh-Hant/standard:
+      text: 有人。
+      tokens: [{surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}]
+      reverse: 有人
+  translations:
+    en: |-
+      There is someone.
+      There is somebody.
+      There is a person.
+      Someone is there.
+      There are people.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.2
+  node: lzh.cf02.there-is
+  forms:
+    lzh-Hant/standard:
+      text: 無人。
+      tokens: [{surface: 無, lexeme: 無, readings: {pinyin: wú, jyutping: mou4, baxter: mju}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}]
+      reverse: 無人
+  translations:
+    en: |-
+      There is no one.
+      There is nobody.
+      There's no one.
+      No one is there.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.3
+  node: lzh.cf02.there-is
+  forms:
+    lzh-Hant/standard:
+      text: 吾無子。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 無, lexeme: 無, readings: {pinyin: wú, jyutping: mou4, baxter: mju}}, {surface: 子, lexeme: 子, readings: {
+            pinyin: zǐ, jyutping: zi2, baxter: tsiX}}]
+      reverse: (吾|我)無子
+  translations:
+    en: |-
+      I have no son.
+      I have no sons.
+      I have no children.
+      I don't have a son.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.4
+  node: lzh.cf02.there-is
+  forms:
+    lzh-Hant/standard:
+      text: 國有道。
+      tokens: [{surface: 國, lexeme: 國, readings: {pinyin: guó, jyutping: gwok3, baxter: kwok}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 道, lexeme: 道, readings: {
+            pinyin: dào, jyutping: dou6, baxter: dawX}}]
+      reverse: 國有道
+  translations:
+    en: |-
+      The state has the Way.
+      The Way prevails in the state.
+      The country has the Way.
+      The state follows the Way.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.5
+  node: lzh.cf02.there-is
+  forms:
+    lzh-Hant/standard:
+      text: 國無道。
+      tokens: [{surface: 國, lexeme: 國, readings: {pinyin: guó, jyutping: gwok3, baxter: kwok}}, {surface: 無, lexeme: 無, readings: {pinyin: wú, jyutping: mou4, baxter: mju}}, {surface: 道, lexeme: 道, readings: {
+            pinyin: dào, jyutping: dou6, baxter: dawX}}]
+      reverse: 國無道
+  translations:
+    en: |-
+      The state lacks the Way.
+      The state does not have the Way.
+      The Way does not prevail in the state.
+      The country has no Way.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.6
+  node: lzh.cf02.there-is
+  forms:
+    lzh-Hant/standard:
+      text: 此天之道也。
+      tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 天, lexeme: 天, readings: {pinyin: tiān, jyutping: tin1, baxter: then}}, {surface: 之, lexeme: 之.de,
+          readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 道, lexeme: 道, readings: {pinyin: dào, jyutping: dou6, baxter: dawX}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5,
+            baxter: yaeX}}]
+      reverse: 此天之道[也]
+  translations:
+    en: |-
+      This is the Way of Heaven.
+      This is Heaven's Way.
+      This is the way of heaven.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.7
+  node: lzh.cf02.there-is
+  forms:
+    lzh-Hant/standard:
+      text: 山有鳥。
+      tokens: [{surface: 山, lexeme: 山, readings: {pinyin: shān, jyutping: saan1, baxter: srean}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 鳥, lexeme: 鳥,
+          readings: {pinyin: niǎo, jyutping: niu5, baxter: tewX}}]
+      reverse: 山有鳥
+  translations:
+    en: |-
+      There are birds on the mountain.
+      The mountain has birds.
+      There is a bird on the mountain.
+      There are birds in the hills.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.8
+  node: lzh.cf02.there-is
+  forms:
+    lzh-Hant/standard:
+      text: 地有山，山有鳥。
+      tokens: [{surface: 地, lexeme: 地, readings: {pinyin: dì, jyutping: dei6, baxter: dijH}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 山, lexeme: 山, readings: {
+            pinyin: shān, jyutping: saan1, baxter: srean}}, {surface: 山, lexeme: 山, readings: {pinyin: shān, jyutping: saan1, baxter: srean}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5,
+            baxter: hjuwX}}, {surface: 鳥, lexeme: 鳥, readings: {pinyin: niǎo, jyutping: niu5, baxter: tewX}}]
+      reverse: 地有山山有鳥
+  translations:
+    en: |-
+      The earth has mountains, and the mountains have birds.
+      On the earth there are mountains; on the mountains there are birds.
+      The earth has mountains; the mountains have birds.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.9
+  node: lzh.cf02.one-to-five
+  forms:
+    lzh-Hant/standard:
+      text: 王有子一人。
+      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 子, lexeme: 子,
+          readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 一, lexeme: 一, readings: {pinyin: yī, jyutping: jat1, baxter: '''jit'}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4,
+            baxter: nyin}}]
+      reverse: 王有子一人
+  translations:
+    en: |-
+      The king had one son.
+      The king has one son.
+      The king had a single son.
+      The king had only one son.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.10
+  node: lzh.cf02.one-to-five
+  forms:
+    lzh-Hant/standard:
+      text: 王有子二人。
+      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 子, lexeme: 子,
+          readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 二, lexeme: 二, readings: {pinyin: èr, jyutping: ji6, baxter: nyijH}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4,
+            baxter: nyin}}]
+      reverse: 王有子二人
+  translations:
+    en: |-
+      The king had two sons.
+      The king has two sons.
+      The king had two children.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.11
+  node: lzh.cf02.one-to-five
+  forms:
+    lzh-Hant/standard:
+      text: 有弟子三人。
+      tokens: [{surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 弟子, lexeme: 弟子, readings: {pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 三,
+          lexeme: 三, readings: {pinyin: sān, jyutping: saam1, baxter: sam}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}]
+      reverse: 有弟子三人
+  translations:
+    en: |-
+      There were three disciples.
+      There are three disciples.
+      There were three students.
+      He had three disciples.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.12
+  node: lzh.cf02.one-to-five
+  forms:
+    lzh-Hant/standard:
+      text: 吾有弟子四人。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 弟子, lexeme: 弟子, readings: {
+            pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 四, lexeme: 四, readings: {pinyin: sì, jyutping: sei3, baxter: sijH}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4,
+            baxter: nyin}}]
+      reverse: (吾|我)有弟子四人
+  translations:
+    en: |-
+      I have four disciples.
+      I have four students.
+      I had four disciples.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.13
+  node: lzh.cf02.one-to-five
+  forms:
+    lzh-Hant/standard:
+      text: 其子五人。
+      tokens: [{surface: 其, lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 子, lexeme: 子, readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 五, lexeme: 五, readings: {
+            pinyin: wǔ, jyutping: ng5, baxter: nguX}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}]
+      reverse: 其子五人
+  translations:
+    en: |-
+      His sons were five.
+      He had five sons.
+      His sons are five.
+      She had five sons.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.14
+  node: lzh.cf02.one-to-five
+  forms:
+    lzh-Hant/standard:
+      text: 此三王之道也。
+      tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 三, lexeme: 三, readings: {pinyin: sān, jyutping: saam1, baxter: sam}}, {surface: 王, lexeme: 王, readings: {
+            pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 之, lexeme: 之.de, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 道, lexeme: 道, readings: {pinyin: dào, jyutping: dou6,
+            baxter: dawX}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: 此三王之道[也]
+  translations:
+    en: |-
+      This is the Way of the Three Kings.
+      This is the way of the three kings.
+      This is the Three Kings' Way.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.15
+  node: lzh.cf02.one-to-five
+  forms:
+    lzh-Hant/standard:
+      text: 國無二王。
+      tokens: [{surface: 國, lexeme: 國, readings: {pinyin: guó, jyutping: gwok3, baxter: kwok}}, {surface: 無, lexeme: 無, readings: {pinyin: wú, jyutping: mou4, baxter: mju}}, {surface: 二, lexeme: 二, readings: {
+            pinyin: èr, jyutping: ji6, baxter: nyijH}}, {surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}]
+      reverse: 國無二王
+  translations:
+    en: |-
+      A state does not have two kings.
+      A state has no two kings.
+      A state cannot have two kings.
+      There are not two kings in one state.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.16
+  node: lzh.cf02.six-to-ten
+  forms:
+    lzh-Hant/standard:
+      text: 王有子六人。
+      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 子, lexeme: 子,
+          readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 六, lexeme: 六, readings: {pinyin: liù, jyutping: luk6, baxter: ljuwk}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4,
+            baxter: nyin}}]
+      reverse: 王有子六人
+  translations:
+    en: |-
+      The king had six sons.
+      The king has six sons.
+      The king had six children.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.17
+  node: lzh.cf02.six-to-ten
+  forms:
+    lzh-Hant/standard:
+      text: 有弟子七人。
+      tokens: [{surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 弟子, lexeme: 弟子, readings: {pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 七,
+          lexeme: 七, readings: {pinyin: qī, jyutping: cat1, baxter: tshit}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}]
+      reverse: 有弟子七人
+  translations:
+    en: |-
+      There were seven disciples.
+      There are seven disciples.
+      There were seven students.
+      He had seven disciples.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.18
+  node: lzh.cf02.six-to-ten
+  forms:
+    lzh-Hant/standard:
+      text: 其弟子八人。
+      tokens: [{surface: 其, lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 弟子, lexeme: 弟子, readings: {pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 八, lexeme: 八,
+          readings: {pinyin: bā, jyutping: baat3, baxter: peat}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}]
+      reverse: 其弟子八人
+  translations:
+    en: |-
+      His disciples were eight.
+      He had eight disciples.
+      His disciples are eight.
+      He had eight students.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.19
+  node: lzh.cf02.six-to-ten
+  forms:
+    lzh-Hant/standard:
+      text: 其子九人。
+      tokens: [{surface: 其, lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 子, lexeme: 子, readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 九, lexeme: 九, readings: {
+            pinyin: jiǔ, jyutping: gau2, baxter: kjuwX}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}]
+      reverse: 其子九人
+  translations:
+    en: |-
+      His sons were nine.
+      He had nine sons.
+      His sons are nine.
+      She had nine sons.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.20
+  node: lzh.cf02.six-to-ten
+  forms:
+    lzh-Hant/standard:
+      text: 吾有弟子十人。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 弟子, lexeme: 弟子, readings: {
+            pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 十, lexeme: 十, readings: {pinyin: shí, jyutping: sap6, baxter: dzyip}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4,
+            baxter: nyin}}]
+      reverse: (吾|我)有弟子十人
+  translations:
+    en: |-
+      I have ten disciples.
+      I have ten students.
+      I had ten disciples.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.21
+  node: lzh.cf02.six-to-ten
+  forms:
+    lzh-Hant/standard:
+      text: 王有子十二人。
+      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 子, lexeme: 子,
+          readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 十, lexeme: 十, readings: {pinyin: shí, jyutping: sap6, baxter: dzyip}}, {surface: 二, lexeme: 二, readings: {pinyin: èr, jyutping: ji6,
+            baxter: nyijH}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}]
+      reverse: 王有子十二人
+  translations:
+    en: |-
+      The king had twelve sons.
+      The king has twelve sons.
+      The king had twelve children.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.22
+  node: lzh.cf02.six-to-ten
+  forms:
+    lzh-Hant/standard:
+      text: 有弟子七十人。
+      tokens: [{surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 弟子, lexeme: 弟子, readings: {pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 七,
+          lexeme: 七, readings: {pinyin: qī, jyutping: cat1, baxter: tshit}}, {surface: 十, lexeme: 十, readings: {pinyin: shí, jyutping: sap6, baxter: dzyip}}, {surface: 人, lexeme: 人, readings: {pinyin: rén,
+            jyutping: jan4, baxter: nyin}}]
+      reverse: 有弟子七十人
+  translations:
+    en: |-
+      There were seventy disciples.
+      There are seventy disciples.
+      He had seventy disciples.
+      There were seventy students.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.23
+  node: lzh.cf02.six-to-ten
+  forms:
+    lzh-Hant/standard:
+      text: 王有子八人，吾有子一人。
+      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 子, lexeme: 子,
+          readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 八, lexeme: 八, readings: {pinyin: bā, jyutping: baat3, baxter: peat}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4,
+            baxter: nyin}}, {surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 子, lexeme: 子,
+          readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 一, lexeme: 一, readings: {pinyin: yī, jyutping: jat1, baxter: '''jit'}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4,
+            baxter: nyin}}]
+      reverse: 王有子八人(吾|我)有子一人
+  translations:
+    en: |-
+      The king has eight sons; I have one son.
+      The king has eight sons, and I have one.
+      The king had eight sons; I had one son.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.24
+  node: lzh.cf02.hundreds
+  forms:
+    lzh-Hant/standard:
+      text: 吾年五十。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 年, lexeme: 年, readings: {pinyin: nián, jyutping: nin4, baxter: nen}}, {surface: 五, lexeme: 五, readings: {
+            pinyin: wǔ, jyutping: ng5, baxter: nguX}}, {surface: 十, lexeme: 十, readings: {pinyin: shí, jyutping: sap6, baxter: dzyip}}]
+      reverse: (吾|我)年五十
+  translations:
+    en: |-
+      I am fifty years old.
+      I'm fifty years old.
+      I am fifty.
+      I'm fifty.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.25
+  node: lzh.cf02.hundreds
+  forms:
+    lzh-Hant/standard:
+      text: 有弟子百人。
+      tokens: [{surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 弟子, lexeme: 弟子, readings: {pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 百,
+          lexeme: 百, readings: {pinyin: bǎi, jyutping: baak3, baxter: paek}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}]
+      reverse: 有弟子百人
+  translations:
+    en: |-
+      There were a hundred disciples.
+      There are a hundred disciples.
+      He had a hundred disciples.
+      There were one hundred students.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.26
+  node: lzh.cf02.hundreds
+  forms:
+    lzh-Hant/standard:
+      text: 千年之國也。
+      tokens: [{surface: 千, lexeme: 千, readings: {pinyin: qiān, jyutping: cin1, baxter: tshen}}, {surface: 年, lexeme: 年, readings: {pinyin: nián, jyutping: nin4, baxter: nen}}, {surface: 之, lexeme: 之.de,
+          readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 國, lexeme: 國, readings: {pinyin: guó, jyutping: gwok3, baxter: kwok}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5,
+            baxter: yaeX}}]
+      reverse: 千年之國[也]
+  translations:
+    en: |-
+      It is a state of a thousand years.
+      It is a thousand-year-old state.
+      It's a country a thousand years old.
+      It is a state of one thousand years.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.27
+  node: lzh.cf02.hundreds
+  forms:
+    lzh-Hant/standard:
+      text: 王有萬人。
+      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 萬, lexeme: 萬,
+          readings: {pinyin: wàn, jyutping: maan6, baxter: mjonH}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}]
+      reverse: 王有萬人
+  translations:
+    en: |-
+      The king has ten thousand men.
+      The king had ten thousand men.
+      The king has ten thousand people.
+      The king had ten thousand people.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.28
+  node: lzh.cf02.hundreds
+  forms:
+    lzh-Hant/standard:
+      text: 吾年十有五。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 年, lexeme: 年, readings: {pinyin: nián, jyutping: nin4, baxter: nen}}, {surface: 十, lexeme: 十, readings: {
+            pinyin: shí, jyutping: sap6, baxter: dzyip}}, {surface: 有, lexeme: 有.you, readings: {pinyin: yòu, jyutping: jau6, baxter: hjuwH}}, {surface: 五, lexeme: 五, readings: {pinyin: wǔ, jyutping: ng5,
+            baxter: nguX}}]
+      reverse: (吾|我)年十[有]五
+  translations:
+    en: |-
+      I am fifteen years old.
+      I'm fifteen years old.
+      I am fifteen.
+      I'm fifteen.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.29
+  node: lzh.cf02.hundreds
+  forms:
+    lzh-Hant/standard:
+      text: 吾年七十有三。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 年, lexeme: 年, readings: {pinyin: nián, jyutping: nin4, baxter: nen}}, {surface: 七, lexeme: 七, readings: {
+            pinyin: qī, jyutping: cat1, baxter: tshit}}, {surface: 十, lexeme: 十, readings: {pinyin: shí, jyutping: sap6, baxter: dzyip}}, {surface: 有, lexeme: 有.you, readings: {pinyin: yòu, jyutping: jau6,
+            baxter: hjuwH}}, {surface: 三, lexeme: 三, readings: {pinyin: sān, jyutping: saam1, baxter: sam}}]
+      reverse: (吾|我)年七十[有]三
+  translations:
+    en: |-
+      I am seventy-three years old.
+      I'm seventy-three years old.
+      I am seventy-three.
+      I'm seventy-three.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.30
+  node: lzh.cf02.hundreds
+  forms:
+    lzh-Hant/standard:
+      text: 有弟子三千人。
+      tokens: [{surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 弟子, lexeme: 弟子, readings: {pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 三,
+          lexeme: 三, readings: {pinyin: sān, jyutping: saam1, baxter: sam}}, {surface: 千, lexeme: 千, readings: {pinyin: qiān, jyutping: cin1, baxter: tshen}}, {surface: 人, lexeme: 人, readings: {pinyin: rén,
+            jyutping: jan4, baxter: nyin}}]
+      reverse: 有弟子三千人
+  translations:
+    en: |-
+      There were three thousand disciples.
+      There are three thousand disciples.
+      He had three thousand disciples.
+      There were three thousand students.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.31
+  node: lzh.cf02.hundreds
+  forms:
+    lzh-Hant/standard:
+      text: 國有人千，王有萬人。
+      tokens: [{surface: 國, lexeme: 國, readings: {pinyin: guó, jyutping: gwok3, baxter: kwok}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 人, lexeme: 人, readings: {
+            pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 千, lexeme: 千, readings: {pinyin: qiān, jyutping: cin1, baxter: tshen}}, {surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4,
+            baxter: hjwang}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 萬, lexeme: 萬, readings: {pinyin: wàn, jyutping: maan6, baxter: mjonH}}, {surface: 人,
+          lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}]
+      reverse: 國有人千王有萬人
+  translations:
+    en: |-
+      The state has a thousand men; the king has ten thousand.
+      The state has a thousand people, the king ten thousand.
+      The state had a thousand men; the king had ten thousand.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.32
+  node: lzh.cf02.both-some-all
+  forms:
+    lzh-Hant/standard:
+      text: 人皆有心。
+      tokens: [{surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 皆, lexeme: 皆, readings: {pinyin: jiē, jyutping: gaai1, baxter: keaj}}, {surface: 有, lexeme: 有, readings: {
+            pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 心, lexeme: 心, readings: {pinyin: xīn, jyutping: sam1, baxter: sim}}]
+      reverse: 人皆有心
+  translations:
+    en: |-
+      All people have a heart.
+      Everyone has a heart.
+      All men have hearts.
+      Everybody has a mind.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.33
+  node: lzh.cf02.both-some-all
+  forms:
+    lzh-Hant/standard:
+      text: 兩國皆有王。
+      tokens: [{surface: 兩, lexeme: 兩, readings: {pinyin: liǎng, jyutping: loeng5, baxter: ljangX}}, {surface: 國, lexeme: 國, readings: {pinyin: guó, jyutping: gwok3, baxter: kwok}}, {surface: 皆, lexeme: 皆,
+          readings: {pinyin: jiē, jyutping: gaai1, baxter: keaj}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4,
+            baxter: hjwang}}]
+      reverse: 兩國皆有王
+  translations:
+    en: |-
+      Both states have kings.
+      Both states have a king.
+      Both countries have kings.
+      The two states both have kings.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.34
+  node: lzh.cf02.both-some-all
+  forms:
+    lzh-Hant/standard:
+      text: 或有子，或無子。
+      tokens: [{surface: 或, lexeme: 或, readings: {pinyin: huò, jyutping: waak6, baxter: hwok}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 子, lexeme: 子, readings: {
+            pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 或, lexeme: 或, readings: {pinyin: huò, jyutping: waak6, baxter: hwok}}, {surface: 無, lexeme: 無, readings: {pinyin: wú, jyutping: mou4, baxter: mju}},
+        {surface: 子, lexeme: 子, readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}]
+      reverse: 或有子或無子
+  translations:
+    en: |-
+      Some have sons, some have none.
+      Some have sons and some do not.
+      Some have children, others have none.
+      Some have sons; others have no sons.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.35
+  node: lzh.cf02.both-some-all
+  forms:
+    lzh-Hant/standard:
+      text: 或君子也，或小人也。
+      tokens: [{surface: 或, lexeme: 或, readings: {pinyin: huò, jyutping: waak6, baxter: hwok}}, {surface: 君子, lexeme: 君子, readings: {pinyin: jūn zǐ, jyutping: gwan1 zi2, baxter: kjun tsiX}}, {surface: 也,
+          lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}, {surface: 或, lexeme: 或, readings: {pinyin: huò, jyutping: waak6, baxter: hwok}}, {surface: 小人, lexeme: 小人, readings: {pinyin: xiǎo
+              rén, jyutping: siu2 jan4, baxter: sjewX nyin}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: 或君子也或小人也
+  translations:
+    en: |-
+      Some are gentlemen, some are petty men.
+      Some are gentlemen and others petty men.
+      Some are noble people, some are petty people.
+      Some are gentlemen; others are petty men.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.36
+  node: lzh.cf02.both-some-all
+  forms:
+    lzh-Hant/standard:
+      text: 半人半魚也。
+      tokens: [{surface: 半, lexeme: 半, readings: {pinyin: bàn, jyutping: bun3, baxter: panH}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 半, lexeme: 半, readings: {
+            pinyin: bàn, jyutping: bun3, baxter: panH}}, {surface: 魚, lexeme: 魚, readings: {pinyin: yú, jyutping: jyu4, baxter: ngjo}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: 半人半魚[也]
+  translations:
+    en: |-
+      It is half man, half fish.
+      It's half human, half fish.
+      It is half person and half fish.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.37
+  node: lzh.cf02.both-some-all
+  forms:
+    lzh-Hant/standard:
+      text: 吾年半百。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 年, lexeme: 年, readings: {pinyin: nián, jyutping: nin4, baxter: nen}}, {surface: 半, lexeme: 半, readings: {
+            pinyin: bàn, jyutping: bun3, baxter: panH}}, {surface: 百, lexeme: 百, readings: {pinyin: bǎi, jyutping: baak3, baxter: paek}}]
+      reverse: (吾|我)年半百
+  translations:
+    en: |-
+      I am fifty.
+      I'm half a hundred years old.
+      I am half a hundred.
+      I am fifty years old.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.38
+  node: lzh.cf02.both-some-all
+  forms:
+    lzh-Hant/standard:
+      text: 王來。
+      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 來, lexeme: 來, readings: {pinyin: lái, jyutping: loi4, baxter: loj}}]
+      reverse: 王來
+  translations:
+    en: |-
+      The king came.
+      The king comes.
+      The king is coming.
+      The king has come.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.39
+  node: lzh.cf02.both-some-all
+  forms:
+    lzh-Hant/standard:
+      text: 王再來。
+      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 再, lexeme: 再, readings: {pinyin: zài, jyutping: zoi3, baxter: tsojH}}, {surface: 來, lexeme: 來,
+          readings: {pinyin: lái, jyutping: loi4, baxter: loj}}]
+      reverse: 王再來
+  translations:
+    en: |-
+      The king came twice.
+      The king has come twice.
+      The king came a second time.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf02.40
+  node: lzh.cf02.both-some-all
+  forms:
+    lzh-Hant/standard:
+      text: 弟子皆來。
+      tokens: [{surface: 弟子, lexeme: 弟子, readings: {pinyin: dì zǐ, jyutping: dai6 zi2, baxter: dejX tsiX}}, {surface: 皆, lexeme: 皆, readings: {pinyin: jiē, jyutping: gaai1, baxter: keaj}}, {surface: 來,
+          lexeme: 來, readings: {pinyin: lái, jyutping: loi4, baxter: loj}}]
+      reverse: 弟子皆來
+  translations:
+    en: |-
+      The disciples all came.
+      All the disciples came.
+      The students all came.
+      All the disciples have come.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft

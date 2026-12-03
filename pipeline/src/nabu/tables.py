@@ -14,7 +14,7 @@ from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
-from nabu.paths import I18N_GENERATED
+from nabu.paths import I18N_GENERATED, PROFILES
 
 UNICODE_VERSION = "16.0.0"  # matches CLDR 49 (packages/i18n/src/generated/cldr-meta.json)
 UNIHAN_URL = f"https://www.unicode.org/Public/{UNICODE_VERSION}/ucd/Unihan.zip"
@@ -77,12 +77,22 @@ def hant_exemplars() -> set[str]:
     return {c for kind in ("main", "auxiliary") for item in data.get(kind, []) for c in item}
 
 
+def hk_extras() -> set[str]:
+    """The yue profile's `exemplarsExtra`: characters HK Cantonese writes that CLDR does not list
+    (REVIEW there)."""
+    import yaml
+
+    profile = yaml.safe_load((PROFILES / "yue-Hant-HK.standard.yaml").read_text(encoding="utf-8"))
+    return set("".join(profile.get("exemplarsExtra") or []))
+
+
 def hans_only() -> dict[str, Any]:
     """Characters that occur only in Simplified writing: S→T keys never used as a Traditional form.
 
     OpenCC's Traditional is the orthodox (Kangxi) standard, so HK and TW standard forms (群 床 峰)
-    and characters HK Cantonese writes as they are (晒 saai3) look Simplified to it. Anything in
-    HKVariants or TWVariants, or in CLDR's yue_Hant exemplars, is therefore not Simplified-only.
+    and characters HK Cantonese writes as they are (晒 saai3, 吓 haa5 beside 嚇) look Simplified to
+    it. Anything in HKVariants or TWVariants, in CLDR's yue_Hant exemplars or in the yue profile's
+    `exemplarsExtra`, is therefore not Simplified-only.
     """
     pairs = opencc_pairs("STCharacters.txt")
     traditional = {t for _, ts in pairs for t in ts}
@@ -92,6 +102,7 @@ def hans_only() -> dict[str, Any]:
         for c in (key, *values)
     }
     traditional |= hant_exemplars()
+    traditional |= hk_extras()
     chars = sorted(s for s, ts in pairs if s not in traditional and s not in ts)
     return {
         "id": "hans-only",

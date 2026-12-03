@@ -1,0 +1,712 @@
+# yue's closed-first track (ADR 0162), vocabulary unit 2: food and drink, ordering at a cha chaan teng and dim sum,
+# how food tastes. New sentences and a drafted story.
+# Written by the track's generator (reference library: nabu/notes/yue/closed); drafted by an LLM, every sentence REVIEW.
+id: cv02
+title:
+  en: At the cha chaan teng
+cefr: A1
+phase: vocabulary
+nodes:
+- id: yue.cv02.drinks
+  kind: lesson
+  introduces:
+  - lexeme:茶餐廳
+  - lexeme:奶茶
+  - lexeme:凍
+  - lexeme:熱
+  - lexeme:好飲
+- id: yue.cv02.food
+  kind: lesson
+  introduces:
+  - lexeme:早餐
+  - lexeme:麵
+  - lexeme:雞
+  - lexeme:牛肉
+  - lexeme:魚
+  - lexeme:好食
+  - lexeme:辣
+  - lexeme:甜
+- id: yue.cv02.dim-sum
+  kind: lesson
+  introduces:
+  - lexeme:點心
+  - lexeme:蝦餃
+  - lexeme:燒賣
+  - lexeme:鍾意
+  - lexeme:飽
+- id: yue.cv02.story
+  kind: story
+sentences:
+- id: s.cv02.1
+  node: yue.cv02.drinks
+  forms:
+    yue-Hant-HK/standard:
+      text: 茶餐廳
+      tokens: [{surface: 茶餐廳, lexeme: 茶餐廳, readings: {jyutping: caa4 caan1 teng1}}]
+      reverse: 茶餐廳
+    yue-Latn/jyutping:
+      text: caa4 caan1 teng1
+      tokens: [{surface: caa4 caan1 teng1, lexeme: 茶餐廳, readings: {characters: 茶餐廳}}]
+      reverse: caa4 caan1 teng1
+  translations:
+    en: |-
+      Cha chaan teng
+      Café
+      Hong Kong-style café
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv02.2
+  node: yue.cv02.drinks
+  forms:
+    yue-Hant-HK/standard:
+      text: 奶茶
+      tokens: [{surface: 奶茶, lexeme: 奶茶, readings: {jyutping: naai5 caa4}}]
+      reverse: 奶茶
+    yue-Latn/jyutping:
+      text: naai5 caa4
+      tokens: [{surface: naai5 caa4, lexeme: 奶茶, readings: {characters: 奶茶}}]
+      reverse: naai5 caa4
+  translations:
+    en: Milk tea
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv02.3
+  node: yue.cv02.drinks
+  forms:
+    yue-Hant-HK/standard:
+      text: 一杯奶茶，唔該。
+      tokens: [{surface: 一, lexeme: 一, readings: {jyutping: jat1}}, {surface: 杯, lexeme: 杯, readings: {jyutping: bui1}}, {surface: 奶茶, lexeme: 奶茶, readings: {jyutping: naai5 caa4}}, {surface: 唔該, lexeme: 唔該,
+          readings: {jyutping: m4 goi1}}]
+      reverse: 一杯奶茶唔該
+    yue-Latn/jyutping:
+      text: jat1 bui1 naai5 caa4, m4 goi1.
+      tokens: [{surface: jat1, lexeme: 一, readings: {characters: 一}}, {surface: bui1, lexeme: 杯, readings: {characters: 杯}}, {surface: naai5 caa4, lexeme: 奶茶, readings: {characters: 奶茶}}, {surface: m4 goi1, lexeme: 唔該, readings: {characters: 唔該}}]
+      reverse: jat1 bui1 naai5 caa4 m4 goi1
+  translations:
+    en: |-
+      A (cup of |)milk tea, please.
+      One milk tea, please.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv02.4
+  node: yue.cv02.drinks
+  forms:
+    yue-Hant-HK/standard:
+      text: 凍
+      tokens: [{surface: 凍, lexeme: 凍, readings: {jyutping: dung3}}]
+      reverse: 凍
+    yue-Latn/jyutping:
+      text: dung3
+      tokens: [{surface: dung3, lexeme: 凍, readings: {characters: 凍}}]
+      reverse: dung3
+  translations:
+    en: |-
+      Cold
+      Iced
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv02.5
+  node: yue.cv02.drinks
+  forms:
+    yue-Hant-HK/standard:
+      text: 我要凍奶茶。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 要, lexeme: 要, readings: {jyutping: jiu3}}, {surface: 凍, lexeme: 凍, readings: {jyutping: dung3}}, {surface: 奶茶, lexeme: 奶茶, readings: {
+            jyutping: naai5 caa4}}]
+      reverse: 我要凍奶茶
+    yue-Latn/jyutping:
+      text: ngo5 jiu3 dung3 naai5 caa4.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: jiu3, lexeme: 要, readings: {characters: 要}}, {surface: dung3, lexeme: 凍, readings: {characters: 凍}}, {surface: naai5 caa4, lexeme: 奶茶, readings: {characters: 奶茶}}]
+      reverse: ngo5 jiu3 dung3 naai5 caa4
+  translations:
+    en: |-
+      I('d like| want| would like| will have) (an |)iced milk tea.
+      (An |)iced milk tea, please.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv02.6
+  node: yue.cv02.drinks
+  forms:
+    yue-Hant-HK/standard:
+      text: 熱
+      tokens: [{surface: 熱, lexeme: 熱, readings: {jyutping: jit6}}]
+      reverse: 熱
+    yue-Latn/jyutping:
+      text: jit6
+      tokens: [{surface: jit6, lexeme: 熱, readings: {characters: 熱}}]
+      reverse: jit6
+  translations:
+    en: Hot
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv02.7
+  node: yue.cv02.drinks
+  forms:
+    yue-Hant-HK/standard:
+      text: 熱咖啡
+      tokens: [{surface: 熱, lexeme: 熱, readings: {jyutping: jit6}}, {surface: 咖啡, lexeme: 咖啡, readings: {jyutping: gaa3 fe1}}]
+      reverse: 熱咖啡
+    yue-Latn/jyutping:
+      text: jit6 gaa3 fe1
+      tokens: [{surface: jit6, lexeme: 熱, readings: {characters: 熱}}, {surface: gaa3 fe1, lexeme: 咖啡, readings: {characters: 咖啡}}]
+      reverse: jit6 gaa3 fe1
+  translations:
+    en: Hot coffee
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv02.8
+  node: yue.cv02.drinks
+  forms:
+    yue-Hant-HK/standard:
+      text: 好飲
+      tokens: [{surface: 好飲, lexeme: 好飲, readings: {jyutping: hou2 jam2}}]
+      reverse: 好飲
+    yue-Latn/jyutping:
+      text: hou2 jam2
+      tokens: [{surface: hou2 jam2, lexeme: 好飲, readings: {characters: 好飲}}]
+      reverse: hou2 jam2
+  translations:
+    en: |-
+      Tasty (of a drink)
+      Nice
+      Good
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv02.9
+  node: yue.cv02.drinks
+  forms:
+    yue-Hant-HK/standard:
+      text: 呢杯奶茶好好飲。
+      tokens: [{surface: 呢杯, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 杯, surface: 杯}], readings: {jyutping: ni1 bui1}}, {surface: 奶茶, lexeme: 奶茶, readings: {jyutping: naai5 caa4}}, {surface: 好,
+          lexeme: 好, readings: {jyutping: hou2}}, {surface: 好飲, lexeme: 好飲, readings: {jyutping: hou2 jam2}}]
+      reverse: 呢杯奶茶好好飲
+    yue-Latn/jyutping:
+      text: ni1 bui1 naai5 caa4 hou2 hou2 jam2.
+      tokens: [{surface: ni1 bui1, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 杯, surface: bui1}], readings: {characters: 呢杯}}, {surface: naai5 caa4, lexeme: 奶茶, readings: {characters: 奶茶}}, {surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: hou2 jam2, lexeme: 好飲, readings: {characters: 好飲}}]
+      reverse: ni1 bui1 naai5 caa4 hou2 hou2 jam2
+  translations:
+    en: This milk tea is (really |very |)(good|nice|tasty).
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv02.10
+  node: yue.cv02.food
+  forms:
+    yue-Hant-HK/standard:
+      text: 早餐
+      tokens: [{surface: 早餐, lexeme: 早餐, readings: {jyutping: zou2 caan1}}]
+      reverse: 早餐
+    yue-Latn/jyutping:
+      text: zou2 caan1
+      tokens: [{surface: zou2 caan1, lexeme: 早餐, readings: {characters: 早餐}}]
+      reverse: zou2 caan1
+  translations:
+    en: Breakfast
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv02.11
+  node: yue.cv02.food
+  forms:
+    yue-Hant-HK/standard:
+      text: 麵
+      tokens: [{surface: 麵, lexeme: 麵, readings: {jyutping: min6}}]
+      reverse: 麵
+    yue-Latn/jyutping:
+      text: min6
+      tokens: [{surface: min6, lexeme: 麵, readings: {characters: 麵}}]
+      reverse: min6
+  translations:
+    en: Noodles
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv02.12
+  node: yue.cv02.food
+  forms:
+    yue-Hant-HK/standard:
+      text: 雞
+      tokens: [{surface: 雞, lexeme: 雞, readings: {jyutping: gai1}}]
+      reverse: 雞
+    yue-Latn/jyutping:
+      text: gai1
+      tokens: [{surface: gai1, lexeme: 雞, readings: {characters: 雞}}]
+      reverse: gai1
+  translations:
+    en: Chicken
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv02.13
+  node: yue.cv02.food
+  forms:
+    yue-Hant-HK/standard:
+      text: 我想食雞麵。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 想, lexeme: 想, readings: {jyutping: soeng2}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}}, {surface: 雞, lexeme: 雞, readings: {
+            jyutping: gai1}}, {surface: 麵, lexeme: 麵, readings: {jyutping: min6}}]
+      reverse: 我想食雞麵
+    yue-Latn/jyutping:
+      text: ngo5 soeng2 sik6 gai1 min6.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: soeng2, lexeme: 想, readings: {characters: 想}}, {surface: sik6, lexeme: 食, readings: {characters: 食}}, {surface: gai1, lexeme: 雞, readings: {characters: 雞}}, {surface: min6, lexeme: 麵, readings: {characters: 麵}}]
+      reverse: ngo5 soeng2 sik6 gai1 min6
+  translations:
+    en: |-
+      I('d| would) like (chicken noodles|noodles with chicken).
+      I want (chicken noodles|noodles with chicken).
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv02.14
+  node: yue.cv02.food
+  forms:
+    yue-Hant-HK/standard:
+      text: 牛肉
+      tokens: [{surface: 牛肉, lexeme: 牛肉, readings: {jyutping: ngau4 juk6}}]
+      reverse: 牛肉
+    yue-Latn/jyutping:
+      text: ngau4 juk6
+      tokens: [{surface: ngau4 juk6, lexeme: 牛肉, readings: {characters: 牛肉}}]
+      reverse: ngau4 juk6
+  translations:
+    en: Beef
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv02.15
+  node: yue.cv02.food
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你食唔食牛肉呀？
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 食, lexeme: 食, readings: {
+            jyutping: sik6}}, {surface: 牛肉, lexeme: 牛肉, readings: {jyutping: ngau4 juk6}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 你食唔食牛肉[呀]
+    yue-Latn/jyutping:
+      text: nei5 sik6 m4 sik6 ngau4 juk6 aa3?
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: sik6, lexeme: 食, readings: {characters: 食}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: sik6, lexeme: 食, readings: {characters: 食}}, {surface: ngau4 juk6, lexeme: 牛肉, readings: {characters: 牛肉}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: nei5 sik6 m4 sik6 ngau4 juk6 [(aa3|aa4)]
+  translations:
+    en: Do you eat beef?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv02.16
+  node: yue.cv02.food
+  forms:
+    yue-Hant-HK/standard:
+      text: 魚
+      tokens: [{surface: 魚, lexeme: 魚, readings: {jyutping: jyu2}}]
+      reverse: 魚
+    yue-Latn/jyutping:
+      text: jyu2
+      tokens: [{surface: jyu2, lexeme: 魚, readings: {characters: 魚}}]
+      reverse: jyu2
+  translations:
+    en: Fish
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv02.17
+  node: yue.cv02.food
+  forms:
+    yue-Hant-HK/standard:
+      text: 我唔食魚。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}}, {surface: 魚, lexeme: 魚, readings: {
+            jyutping: jyu2}}]
+      reverse: 我唔食魚
+    yue-Latn/jyutping:
+      text: ngo5 m4 sik6 jyu2.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: sik6, lexeme: 食, readings: {characters: 食}}, {surface: jyu2, lexeme: 魚, readings: {characters: 魚}}]
+      reverse: ngo5 m4 sik6 jyu2
+  translations:
+    en: |-
+      I don't eat fish.
+      I do not eat fish.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv02.18
+  node: yue.cv02.food
+  forms:
+    yue-Hant-HK/standard:
+      text: 好食
+      tokens: [{surface: 好食, lexeme: 好食, readings: {jyutping: hou2 sik6}}]
+      reverse: 好食
+    yue-Latn/jyutping:
+      text: hou2 sik6
+      tokens: [{surface: hou2 sik6, lexeme: 好食, readings: {characters: 好食}}]
+      reverse: hou2 sik6
+  translations:
+    en: |-
+      Tasty
+      Delicious
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv02.19
+  node: yue.cv02.food
+  forms:
+    yue-Hant-HK/standard:
+      text: 呢個好好食。
+      tokens: [{surface: 呢個, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 個, surface: 個}], readings: {jyutping: ni1 go3}}, {surface: 好, lexeme: 好, readings: {jyutping: hou2}}, {surface: 好食, lexeme: 好食,
+          readings: {jyutping: hou2 sik6}}]
+      reverse: 呢個好好食
+    yue-Latn/jyutping:
+      text: ni1 go3 hou2 hou2 sik6.
+      tokens: [{surface: ni1 go3, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 個, surface: go3}], readings: {characters: 呢個}}, {surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: hou2 sik6, lexeme: 好食, readings: {characters: 好食}}]
+      reverse: ni1 go3 hou2 hou2 sik6
+  translations:
+    en: This is (really |very |so |)(tasty|delicious|good).
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv02.20
+  node: yue.cv02.food
+  forms:
+    yue-Hant-HK/standard:
+      text: 辣
+      tokens: [{surface: 辣, lexeme: 辣, readings: {jyutping: laat6}}]
+      reverse: 辣
+    yue-Latn/jyutping:
+      text: laat6
+      tokens: [{surface: laat6, lexeme: 辣, readings: {characters: 辣}}]
+      reverse: laat6
+  translations:
+    en: |-
+      Spicy
+      Hot
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv02.21
+  node: yue.cv02.food
+  forms:
+    yue-Hant-HK/standard:
+      text: 呢碗麵好辣。
+      tokens: [{surface: 呢碗, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 碗, surface: 碗}], readings: {jyutping: ni1 wun2}}, {surface: 麵, lexeme: 麵, readings: {jyutping: min6}}, {surface: 好, lexeme: 好,
+          readings: {jyutping: hou2}}, {surface: 辣, lexeme: 辣, readings: {jyutping: laat6}}]
+      reverse: 呢碗麵好辣
+    yue-Latn/jyutping:
+      text: ni1 wun2 min6 hou2 laat6.
+      tokens: [{surface: ni1 wun2, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 碗, surface: wun2}], readings: {characters: 呢碗}}, {surface: min6, lexeme: 麵, readings: {characters: 麵}}, {surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: laat6, lexeme: 辣, readings: {characters: 辣}}]
+      reverse: ni1 wun2 min6 hou2 laat6
+  translations:
+    en: This (bowl of |)noodles (is|are) (very |really |so |)spicy.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv02.22
+  node: yue.cv02.food
+  forms:
+    yue-Hant-HK/standard:
+      text: 甜
+      tokens: [{surface: 甜, lexeme: 甜, readings: {jyutping: tim4}}]
+      reverse: 甜
+    yue-Latn/jyutping:
+      text: tim4
+      tokens: [{surface: tim4, lexeme: 甜, readings: {characters: 甜}}]
+      reverse: tim4
+  translations:
+    en: Sweet
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv02.23
+  node: yue.cv02.food
+  forms:
+    yue-Hant-HK/standard:
+      text: 奶茶太甜喇。
+      tokens: [{surface: 奶茶, lexeme: 奶茶, readings: {jyutping: naai5 caa4}}, {surface: 太, lexeme: 太, readings: {jyutping: taai3}}, {surface: 甜, lexeme: 甜, readings: {jyutping: tim4}}, {surface: 喇, lexeme: 喇,
+          readings: {jyutping: laa3}}]
+      reverse: 奶茶太甜喇
+    yue-Latn/jyutping:
+      text: naai5 caa4 taai3 tim4 laa3.
+      tokens: [{surface: naai5 caa4, lexeme: 奶茶, readings: {characters: 奶茶}}, {surface: taai3, lexeme: 太, readings: {characters: 太}}, {surface: tim4, lexeme: 甜, readings: {characters: 甜}}, {surface: laa3, lexeme: 喇, readings: {characters: 喇}}]
+      reverse: naai5 caa4 taai3 tim4 laa3
+  translations:
+    en: The milk tea is too sweet.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv02.24
+  node: yue.cv02.dim-sum
+  forms:
+    yue-Hant-HK/standard:
+      text: 點心
+      tokens: [{surface: 點心, lexeme: 點心, readings: {jyutping: dim2 sam1}}]
+      reverse: 點心
+    yue-Latn/jyutping:
+      text: dim2 sam1
+      tokens: [{surface: dim2 sam1, lexeme: 點心, readings: {characters: 點心}}]
+      reverse: dim2 sam1
+  translations:
+    en: Dim sum
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv02.25
+  node: yue.cv02.dim-sum
+  forms:
+    yue-Hant-HK/standard:
+      text: 蝦餃
+      tokens: [{surface: 蝦餃, lexeme: 蝦餃, readings: {jyutping: haa1 gaau2}}]
+      reverse: 蝦餃
+    yue-Latn/jyutping:
+      text: haa1 gaau2
+      tokens: [{surface: haa1 gaau2, lexeme: 蝦餃, readings: {characters: 蝦餃}}]
+      reverse: haa1 gaau2
+  translations:
+    en: |-
+      Har gow
+      Shrimp dumplings
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv02.26
+  node: yue.cv02.dim-sum
+  forms:
+    yue-Hant-HK/standard:
+      text: 燒賣
+      tokens: [{surface: 燒賣, lexeme: 燒賣, readings: {jyutping: siu1 maai2}}]
+      reverse: 燒賣
+    yue-Latn/jyutping:
+      text: siu1 maai2
+      tokens: [{surface: siu1 maai2, lexeme: 燒賣, readings: {characters: 燒賣}}]
+      reverse: siu1 maai2
+  translations:
+    en: Siu mai
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv02.27
+  node: yue.cv02.dim-sum
+  forms:
+    yue-Hant-HK/standard:
+      text: 我哋要蝦餃同燒賣。
+      tokens: [{surface: 我哋, lexemes: [{lexeme: 我, surface: 我, base: true}, {lexeme: pl, surface: 哋}], readings: {jyutping: ngo5 dei6}}, {surface: 要, lexeme: 要, readings: {jyutping: jiu3}}, {surface: 蝦餃,
+          lexeme: 蝦餃, readings: {jyutping: haa1 gaau2}}, {surface: 同, lexeme: 同, readings: {jyutping: tung4}}, {surface: 燒賣, lexeme: 燒賣, readings: {jyutping: siu1 maai2}}]
+      reverse: 我哋要蝦餃同燒賣
+    yue-Latn/jyutping:
+      text: ngo5 dei6 jiu3 haa1 gaau2 tung4 siu1 maai2.
+      tokens: [{surface: ngo5 dei6, lexemes: [{lexeme: 我, surface: 'ngo5 ', base: true}, {lexeme: pl, surface: dei6}], readings: {characters: 我哋}}, {surface: jiu3, lexeme: 要, readings: {characters: 要}}, {surface: haa1 gaau2, lexeme: 蝦餃, readings: {characters: 蝦餃}}, {surface: tung4, lexeme: 同, readings: {characters: 同}}, {surface: siu1 maai2, lexeme: 燒賣, readings: {characters: 燒賣}}]
+      reverse: ngo5 dei6 jiu3 haa1 gaau2 tung4 siu1 maai2
+  translations:
+    en: We('d like| want| would like| will have) har gow and siu mai.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv02.28
+  node: yue.cv02.dim-sum
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你鍾意食乜嘢點心呀？
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 鍾意, lexeme: 鍾意, readings: {jyutping: zung1 ji3}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}}, {surface: 乜嘢, lexeme: 乜嘢,
+          readings: {jyutping: mat1 je5}}, {surface: 點心, lexeme: 點心, readings: {jyutping: dim2 sam1}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 你鍾意食(乜嘢|咩)點心[呀]
+    yue-Latn/jyutping:
+      text: nei5 zung1 ji3 sik6 mat1 je5 dim2 sam1 aa3?
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: zung1 ji3, lexeme: 鍾意, readings: {characters: 鍾意}}, {surface: sik6, lexeme: 食, readings: {characters: 食}}, {surface: mat1 je5, lexeme: 乜嘢, readings: {characters: 乜嘢}}, {surface: dim2 sam1, lexeme: 點心, readings: {characters: 點心}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: nei5 zung1 ji3 sik6 (mat1 je5|me1) dim2 sam1 [(aa3|aa4)]
+  translations:
+    en: |-
+      What dim sum do you like?
+      What kind of dim sum do you like (to eat|)?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv02.29
+  node: yue.cv02.dim-sum
+  forms:
+    yue-Hant-HK/standard:
+      text: 我最鍾意燒賣。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 最, lexeme: 最, readings: {jyutping: zeoi3}}, {surface: 鍾意, lexeme: 鍾意, readings: {jyutping: zung1 ji3}}, {surface: 燒賣, lexeme: 燒賣,
+          readings: {jyutping: siu1 maai2}}]
+      reverse: 我最鍾意燒賣
+    yue-Latn/jyutping:
+      text: ngo5 zeoi3 zung1 ji3 siu1 maai2.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: zeoi3, lexeme: 最, readings: {characters: 最}}, {surface: zung1 ji3, lexeme: 鍾意, readings: {characters: 鍾意}}, {surface: siu1 maai2, lexeme: 燒賣, readings: {characters: 燒賣}}]
+      reverse: ngo5 zeoi3 zung1 ji3 siu1 maai2
+  translations:
+    en: |-
+      I like siu mai (the |)best.
+      Siu mai is my favourite.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv02.30
+  node: yue.cv02.dim-sum
+  forms:
+    yue-Hant-HK/standard:
+      text: 飽
+      tokens: [{surface: 飽, lexeme: 飽, readings: {jyutping: baau2}}]
+      reverse: 飽
+    yue-Latn/jyutping:
+      text: baau2
+      tokens: [{surface: baau2, lexeme: 飽, readings: {characters: 飽}}]
+      reverse: baau2
+  translations:
+    en: Full
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv02.31
+  node: yue.cv02.dim-sum
+  forms:
+    yue-Hant-HK/standard:
+      text: 我好飽喇。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 好, lexeme: 好, readings: {jyutping: hou2}}, {surface: 飽, lexeme: 飽, readings: {jyutping: baau2}}, {surface: 喇, lexeme: 喇, readings: {
+            jyutping: laa3}}]
+      reverse: 我好飽喇
+    yue-Latn/jyutping:
+      text: ngo5 hou2 baau2 laa3.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: baau2, lexeme: 飽, readings: {characters: 飽}}, {surface: laa3, lexeme: 喇, readings: {characters: 喇}}]
+      reverse: ngo5 hou2 baau2 laa3
+  translations:
+    en: I('m| am) (really |very |so |)full.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+stories:
+- id: yue.story.cv02
+  node: yue.cv02.story
+  title:
+    en: Breakfast for two
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+  characters:
+  - id: mei-ling
+    speaker: f
+    name:
+      yue-Hant-HK/standard: 美玲
+      yue-Latn/jyutping: mei5 ling4
+  - id: gaa-ming
+    speaker: m
+    name:
+      yue-Hant-HK/standard: 家明
+      yue-Latn/jyutping: gaa1 ming4
+  steps:
+  - line:
+      speaker: gaa-ming
+      forms:
+        yue-Hant-HK/standard:
+          text: 你想食乜嘢呀？
+          tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 想, lexeme: 想, readings: {jyutping: soeng2}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}}, {surface: 乜嘢, lexeme: 乜嘢,
+              readings: {jyutping: mat1 je5}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+        yue-Latn/jyutping:
+          text: nei5 soeng2 sik6 mat1 je5 aa3?
+          tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: soeng2, lexeme: 想, readings: {characters: 想}}, {surface: sik6, lexeme: 食, readings: {characters: 食}}, {surface: mat1 je5, lexeme: 乜嘢, readings: {characters: 乜嘢}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      translations:
+        en: What would you like to eat?
+  - line:
+      speaker: mei-ling
+      forms:
+        yue-Hant-HK/standard:
+          text: 我想食雞麵。你呢？
+          tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 想, lexeme: 想, readings: {jyutping: soeng2}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}}, {surface: 雞, lexeme: 雞,
+              readings: {jyutping: gai1}}, {surface: 麵, lexeme: 麵, readings: {jyutping: min6}}, {surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 呢, lexeme: 呢-sfp, readings: {jyutping: ne1}}]
+        yue-Latn/jyutping:
+          text: ngo5 soeng2 sik6 gai1 min6. nei5 ne1?
+          tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: soeng2, lexeme: 想, readings: {characters: 想}}, {surface: sik6, lexeme: 食, readings: {characters: 食}}, {surface: gai1, lexeme: 雞, readings: {characters: 雞}}, {surface: min6, lexeme: 麵, readings: {characters: 麵}}, {surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: ne1, lexeme: 呢-sfp, readings: {characters: 呢}}]
+      translations:
+        en: I'd like chicken noodles. And you?
+  - line:
+      speaker: gaa-ming
+      forms:
+        yue-Hant-HK/standard:
+          text: 我唔食雞。我要牛肉麵。
+          tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}}, {surface: 雞, lexeme: 雞, readings: {
+                jyutping: gai1}}, {surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 要, lexeme: 要, readings: {jyutping: jiu3}}, {surface: 牛肉, lexeme: 牛肉, readings: {jyutping: ngau4 juk6}}, {
+              surface: 麵, lexeme: 麵, readings: {jyutping: min6}}]
+        yue-Latn/jyutping:
+          text: ngo5 m4 sik6 gai1. ngo5 jiu3 ngau4 juk6 min6.
+          tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: sik6, lexeme: 食, readings: {characters: 食}}, {surface: gai1, lexeme: 雞, readings: {characters: 雞}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: jiu3, lexeme: 要, readings: {characters: 要}}, {surface: ngau4 juk6, lexeme: 牛肉, readings: {characters: 牛肉}}, {surface: min6, lexeme: 麵, readings: {characters: 麵}}]
+      translations:
+        en: I don't eat chicken. I'll have beef noodles.
+  - choose:
+      prompt:
+        en: What does Ka-ming order?
+      options:
+      - en: Beef noodles
+      - en: Chicken noodles
+      - en: Fish
+      answer: 0
+  - line:
+      speaker: mei-ling
+      forms:
+        yue-Hant-HK/standard:
+          text: 你飲唔飲奶茶呀？
+          tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 飲, lexeme: 飲, readings: {jyutping: jam2}}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 飲, lexeme: 飲, readings: {
+                jyutping: jam2}}, {surface: 奶茶, lexeme: 奶茶, readings: {jyutping: naai5 caa4}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+        yue-Latn/jyutping:
+          text: nei5 jam2 m4 jam2 naai5 caa4 aa3?
+          tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: jam2, lexeme: 飲, readings: {characters: 飲}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: jam2, lexeme: 飲, readings: {characters: 飲}}, {surface: naai5 caa4, lexeme: 奶茶, readings: {characters: 奶茶}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      translations:
+        en: Will you have milk tea?
+  - line:
+      speaker: gaa-ming
+      forms:
+        yue-Hant-HK/standard:
+          text: 飲！凍奶茶。
+          tokens: [{surface: 飲, lexeme: 飲, readings: {jyutping: jam2}}, {surface: 凍, lexeme: 凍, readings: {jyutping: dung3}}, {surface: 奶茶, lexeme: 奶茶, readings: {jyutping: naai5 caa4}}]
+        yue-Latn/jyutping:
+          text: jam2! dung3 naai5 caa4.
+          tokens: [{surface: jam2, lexeme: 飲, readings: {characters: 飲}}, {surface: dung3, lexeme: 凍, readings: {characters: 凍}}, {surface: naai5 caa4, lexeme: 奶茶, readings: {characters: 奶茶}}]
+      translations:
+        en: Yes! Iced milk tea.
+  - line:
+      speaker: mei-ling
+      forms:
+        yue-Hant-HK/standard:
+          text: 唔該，兩杯凍奶茶。
+          tokens: [{surface: 唔該, lexeme: 唔該, readings: {jyutping: m4 goi1}}, {surface: 兩, lexeme: 兩, readings: {jyutping: loeng5}}, {surface: 杯, lexeme: 杯, readings: {jyutping: bui1}}, {surface: 凍, lexeme: 凍,
+              readings: {jyutping: dung3}}, {surface: 奶茶, lexeme: 奶茶, readings: {jyutping: naai5 caa4}}]
+        yue-Latn/jyutping:
+          text: m4 goi1, loeng5 bui1 dung3 naai5 caa4.
+          tokens: [{surface: m4 goi1, lexeme: 唔該, readings: {characters: 唔該}}, {surface: loeng5, lexeme: 兩, readings: {characters: 兩}}, {surface: bui1, lexeme: 杯, readings: {characters: 杯}}, {surface: dung3, lexeme: 凍, readings: {characters: 凍}}, {surface: naai5 caa4, lexeme: 奶茶, readings: {characters: 奶茶}}]
+      translations:
+        en: Excuse me, two iced milk teas, please.
+  - line:
+      speaker: gaa-ming
+      forms:
+        yue-Hant-HK/standard:
+          text: 呢碗麵真係好好食！
+          tokens: [{surface: 呢碗, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 碗, surface: 碗}], readings: {jyutping: ni1 wun2}}, {surface: 麵, lexeme: 麵, readings: {jyutping: min6}}, {surface: 真係,
+              lexeme: 真係, readings: {jyutping: zan1 hai6}}, {surface: 好, lexeme: 好, readings: {jyutping: hou2}}, {surface: 好食, lexeme: 好食, readings: {jyutping: hou2 sik6}}]
+        yue-Latn/jyutping:
+          text: ni1 wun2 min6 zan1 hai6 hou2 hou2 sik6!
+          tokens: [{surface: ni1 wun2, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 碗, surface: wun2}], readings: {characters: 呢碗}}, {surface: min6, lexeme: 麵, readings: {characters: 麵}}, {surface: zan1 hai6, lexeme: 真係, readings: {characters: 真係}}, {surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: hou2 sik6, lexeme: 好食, readings: {characters: 好食}}]
+      translations:
+        en: These noodles are really delicious!
+  - line:
+      speaker: mei-ling
+      forms:
+        yue-Hant-HK/standard:
+          text: 我好飽喇。
+          tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 好, lexeme: 好, readings: {jyutping: hou2}}, {surface: 飽, lexeme: 飽, readings: {jyutping: baau2}}, {surface: 喇, lexeme: 喇,
+              readings: {jyutping: laa3}}]
+        yue-Latn/jyutping:
+          text: ngo5 hou2 baau2 laa3.
+          tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: baau2, lexeme: 飽, readings: {characters: 飽}}, {surface: laa3, lexeme: 喇, readings: {characters: 喇}}]
+      translations:
+        en: I'm so full.
+  - choose:
+      prompt:
+        en: How many milk teas do they order?
+      options:
+      - en: Two
+      - en: One
+      - en: Three
+      answer: 0

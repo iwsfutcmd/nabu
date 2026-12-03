@@ -6,6 +6,13 @@ provenance: {author: 'llm:claude@25f7b45586f0', status: draft}
 varieties: [yue-HK]
 registers: [formal, neutral, colloquial]
 dimensions: {}
+# Closed classes (ADR 0162; docs/rules/yue-closed.md): the pronouns, demonstratives, particles, coverbs, numerals and
+# conjunctions by their tags, and beside them what Matthews & Yip (2011) treat as closed sets: the classifiers (6.1.4),
+# the localizers (7.1.1), the modal and existential verbs (11.2.6, 12.1), the motion verbs a serial verb takes (8.3.1),
+# the adverbs of degree, time, frequency and negation (9, 10, 13) and the question adverbs (17.3). REVIEW.
+closed:
+  pos: [ADP, AUX, CCONJ, DET, NUM, PART, PRON, SCONJ]
+  also: ['lexeme:一齊', 'lexeme:上面', 'lexeme:下面', 'lexeme:不如', 'lexeme:中間', 'lexeme:仲', 'lexeme:件', 'lexeme:位', 'lexeme:使', 'lexeme:俾', 'lexeme:個', 'lexeme:先', 'lexeme:入面', 'lexeme:冇', 'lexeme:再', 'lexeme:出面', 'lexeme:分鐘', 'lexeme:前面', 'lexeme:去', 'lexeme:又', 'lexeme:只係', 'lexeme:可以', 'lexeme:右邊', 'lexeme:咁', 'lexeme:唔', 'lexeme:噉', 'lexeme:嚟', 'lexeme:多', 'lexeme:太', 'lexeme:好', 'lexeme:字', 'lexeme:對', 'lexeme:對面', 'lexeme:少', 'lexeme:少少', 'lexeme:就', 'lexeme:左邊', 'lexeme:已經', 'lexeme:幾時', 'lexeme:幾耐', 'lexeme:幾點', 'lexeme:張', 'lexeme:後面', 'lexeme:得', 'lexeme:想', 'lexeme:成日', 'lexeme:時候', 'lexeme:最', 'lexeme:有', 'lexeme:有時', 'lexeme:未', 'lexeme:本', 'lexeme:杯', 'lexeme:架', 'lexeme:條', 'lexeme:次', 'lexeme:歲', 'lexeme:用', 'lexeme:真係', 'lexeme:碗', 'lexeme:蚊', 'lexeme:要', 'lexeme:識', 'lexeme:返嚟', 'lexeme:都', 'lexeme:間', 'lexeme:附近', 'lexeme:隔籬', 'lexeme:隻', 'lexeme:點', 'lexeme:點樣', 'lexeme:點解']
 # What a word requires before it is whole (ADR 0158; docs/rules/yue.md): nothing. Cantonese inflects for nothing the
 # course writes: a pronoun's plural 哋 is a lexeme of its own, merged onto a pronoun and written (lexemes.yaml: `on`),
 # and a singular pronoun is the pronoun with nothing merged (no zero). Every other token of several lexemes writes
@@ -18,7 +25,8 @@ features:
   PartType: [Int, Mod]
   Polarity: [Neg]
   Poss: ['Yes']
-  PronType: [Dem, Int, Prs]
+  PronType: [Dem, Int, Prs, Tot]
+  Reflex: ['Yes']
 rules:
 - {id: 'rule:a-not-a', gloss: {en: 'X唔X: a yes-or-no question (係唔係, ''is it or not'')'}, was: 'construction:a-not-a'}
 - {id: 'rule:cl-possessive', gloss: {en: 'pronoun + classifier + noun: possessive (我本書 my book, 你個仔 your son)'}, notes: {en: 'Instead of 嘅, Cantonese often puts the classifier between owner and thing: 我隻貓 ''my cat''.'}, was: 'construction:cl-possessive'}

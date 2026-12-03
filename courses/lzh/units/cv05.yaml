@@ -1,0 +1,766 @@
+# Classical Chinese (lzh), closed-first track, unit cv05: Buying shoes (ADR 0162; docs/rules/lzh-closed.md).
+# Written by the generator in the reference library (nabu/notes/lzh/closed/track); drafted by an LLM, every sentence REVIEW.
+# Vocabulary phase: the words of Han Feizi 32 (外儲說左上, the man of Zheng who bought shoes; public domain), the story,
+# in the received wording 鄭人有且置履者 (school texts rewrite it 鄭人有欲買履者).
+# Closed words at work: 且 'about to' (Pulleyblank XII.3e, p. 121), 自 (XIII.4a, p. 136), 已 (XII.1c, p. 115), 乃
+# (III.1b, p. 18), 及 (VII.1a, p. 61), 遂, 何 (IX.3b(i), pp. 93-94), 以 after the verb (V.6a(i), pp. 47-50), 寧 … 無 …
+# (XII.4e, p. 125; 無 for 毋, XI.2a(i), p. 107), the pronoun before a negated verb (王不我信). 度 is duó 'measure' (dak)
+# and dù 'the measurement' (duH); 之 'go to' (B&S row 4700). Readings: Baxter & Sagart 2015, Kroll 2017 (lex-extra-c.yaml).
+id: cv05
+title:
+  en: Buying shoes
+cefr: A1
+phase: vocabulary
+nodes:
+- id: lzh.cv05.shoes
+  kind: lesson
+  introduces:
+  - lexeme:鄭
+  - lexeme:履
+  - lexeme:置
+  - lexeme:足.foot
+  - lexeme:度.duo
+  - lexeme:先
+- id: lzh.cv05.market
+  kind: lesson
+  introduces:
+  - lexeme:坐
+  - lexeme:市
+  - lexeme:之.go
+  - lexeme:至
+  - lexeme:忘
+  - lexeme:操
+- id: lzh.cv05.back
+  kind: lesson
+  introduces:
+  - lexeme:持
+  - lexeme:度
+  - lexeme:反
+  - lexeme:取
+  - lexeme:罷
+- id: lzh.cv05.trust
+  kind: lesson
+  introduces:
+  - lexeme:試
+  - lexeme:信
+  - lexeme:無.neg
+- id: lzh.cv05.story
+  kind: story
+sentences:
+- id: s.cv05.1
+  node: lzh.cv05.shoes
+  forms:
+    lzh-Hant/standard:
+      text: 鄭人也。
+      tokens: [{surface: 鄭, lexeme: 鄭, readings: {pinyin: zhèng, jyutping: zing6, baxter: drjengH}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 也, lexeme: 也,
+          readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: 鄭人也
+  translations:
+    en: |-
+      He is a man of Zheng.
+      He's a man from Zheng.
+      (He|She) is from Zheng.
+      They are people of Zheng.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv05.2
+  node: lzh.cv05.shoes
+  forms:
+    lzh-Hant/standard:
+      text: 履也。
+      tokens: [{surface: 履, lexeme: 履, readings: {pinyin: lǚ, jyutping: lei5, baxter: lijX}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: 履也
+  translations:
+    en: |-
+      They are shoes.
+      It is a shoe.
+      It's a shoe.
+      They're sandals.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv05.3
+  node: lzh.cv05.shoes
+  forms:
+    lzh-Hant/standard:
+      text: 吾欲置履。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 欲, lexeme: 欲, readings: {pinyin: yù, jyutping: juk6, baxter: yowk}}, {surface: 置, lexeme: 置, readings: {
+            pinyin: zhì, jyutping: zi3, baxter: triH}}, {surface: 履, lexeme: 履, readings: {pinyin: lǚ, jyutping: lei5, baxter: lijX}}]
+      reverse: (吾|我)欲置履
+  translations:
+    en: |-
+      I want to buy shoes.
+      I want to buy some shoes.
+      I'd like to buy shoes.
+      I wish to get some shoes.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv05.4
+  node: lzh.cv05.shoes
+  uses:
+  - rule:you-zhe
+  forms:
+    lzh-Hant/standard:
+      text: 鄭人有且置履者。
+      tokens: [{surface: 鄭, lexeme: 鄭, readings: {pinyin: zhèng, jyutping: zing6, baxter: drjengH}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 有, lexeme: 有,
+          readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 且, lexeme: 且, readings: {pinyin: qiě, jyutping: ce2, baxter: tshjaeX}}, {surface: 置, lexeme: 置, readings: {pinyin: zhì, jyutping: zi3,
+            baxter: triH}}, {surface: 履, lexeme: 履, readings: {pinyin: lǚ, jyutping: lei5, baxter: lijX}}, {surface: 者, lexeme: 者, readings: {pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}]
+      reverse: 鄭人有且置履者
+  translations:
+    en: |-
+      There was a man of Zheng who was about to buy shoes.
+      A man of Zheng was going to buy some shoes.
+      Among the people of Zheng there was one who meant to buy shoes.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv05.5
+  node: lzh.cv05.shoes
+  forms:
+    lzh-Hant/standard:
+      text: 此吾足也。
+      tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 足, lexeme: 足.foot, readings: {
+            pinyin: zú, jyutping: zuk1, baxter: tsjowk}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: 此(吾|我)足也
+  translations:
+    en: |-
+      This is my foot.
+      These are my feet.
+      This is my own foot.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv05.6
+  node: lzh.cv05.shoes
+  forms:
+    lzh-Hant/standard:
+      text: 度其足。
+      tokens: [{surface: 度, lexeme: 度.duo, readings: {pinyin: duó, jyutping: dok6, baxter: dak}}, {surface: 其, lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 足, lexeme: 足.foot,
+          readings: {pinyin: zú, jyutping: zuk1, baxter: tsjowk}}]
+      reverse: 度其足
+  translations:
+    en: |-
+      He measured his foot.
+      He measured his feet.
+      Measure his feet.
+      She measured her feet.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv05.7
+  node: lzh.cv05.shoes
+  forms:
+    lzh-Hant/standard:
+      text: 先度其足。
+      tokens: [{surface: 先, lexeme: 先, readings: {pinyin: xiān, jyutping: sin1, baxter: sen}}, {surface: 度, lexeme: 度.duo, readings: {pinyin: duó, jyutping: dok6, baxter: dak}}, {surface: 其, lexeme: 其,
+          readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 足, lexeme: 足.foot, readings: {pinyin: zú, jyutping: zuk1, baxter: tsjowk}}]
+      reverse: 先度其足
+  translations:
+    en: |-
+      First he measured his foot.
+      First he measured his feet.
+      Beforehand he measured his feet.
+      First measure his feet.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv05.8
+  node: lzh.cv05.shoes
+  forms:
+    lzh-Hant/standard:
+      text: 先自度其足。
+      tokens: [{surface: 先, lexeme: 先, readings: {pinyin: xiān, jyutping: sin1, baxter: sen}}, {surface: 自, lexeme: 自.self, readings: {pinyin: zì, jyutping: zi6, baxter: dzijH}}, {surface: 度, lexeme: 度.duo,
+          readings: {pinyin: duó, jyutping: dok6, baxter: dak}}, {surface: 其, lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 足, lexeme: 足.foot, readings: {pinyin: zú, jyutping: zuk1,
+            baxter: tsjowk}}]
+      reverse: 先自度其足
+  translations:
+    en: |-
+      First he measured his own feet.
+      Beforehand he measured his feet himself.
+      First he measured his own foot.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv05.9
+  node: lzh.cv05.market
+  forms:
+    lzh-Hant/standard:
+      text: 坐也。
+      tokens: [{surface: 坐, lexeme: 坐, readings: {pinyin: zuò, jyutping: zo6, baxter: dzwaH}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: 坐也
+  translations:
+    en: |-
+      It is a seat.
+      It's a seat.
+      It is his seat.
+      It's a chair.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv05.10
+  node: lzh.cv05.market
+  forms:
+    lzh-Hant/standard:
+      text: 置之其坐。
+      tokens: [{surface: 置, lexeme: 置, readings: {pinyin: zhì, jyutping: zi3, baxter: triH}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 其, lexeme: 其, readings: {
+            pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 坐, lexeme: 坐, readings: {pinyin: zuò, jyutping: zo6, baxter: dzwaH}}]
+      reverse: 置之其坐
+  translations:
+    en: |-
+      He put it on his seat.
+      He left it on his seat.
+      He set it down on his seat.
+      Put it on his seat.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv05.11
+  node: lzh.cv05.market
+  forms:
+    lzh-Hant/standard:
+      text: 市也。
+      tokens: [{surface: 市, lexeme: 市, readings: {pinyin: shì, jyutping: si5, baxter: dzyiX}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: 市也
+  translations:
+    en: |-
+      It is the market.
+      It's the market.
+      It is a market.
+      It's a market.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv05.12
+  node: lzh.cv05.market
+  forms:
+    lzh-Hant/standard:
+      text: 吾之市。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 之, lexeme: 之.go, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 市, lexeme: 市, readings: {
+            pinyin: shì, jyutping: si5, baxter: dzyiX}}]
+      reverse: (吾|我)之市
+  translations:
+    en: |-
+      I am going to the market.
+      I'm going to the market.
+      I go to the market.
+      I went to the market.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv05.13
+  node: lzh.cv05.market
+  forms:
+    lzh-Hant/standard:
+      text: 王至矣。
+      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 至, lexeme: 至, readings: {pinyin: zhì, jyutping: zi3, baxter: tsyijH}}, {surface: 矣, lexeme: 矣,
+          readings: {pinyin: yǐ, jyutping: ji5, baxter: hiX}}]
+      reverse: 王至矣
+  translations:
+    en: |-
+      The king has arrived.
+      The king has come.
+      The king is here.
+      The king arrived.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv05.14
+  node: lzh.cv05.market
+  forms:
+    lzh-Hant/standard:
+      text: 至之市。
+      tokens: [{surface: 至, lexeme: 至, readings: {pinyin: zhì, jyutping: zi3, baxter: tsyijH}}, {surface: 之, lexeme: 之.go, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 市, lexeme: 市,
+          readings: {pinyin: shì, jyutping: si5, baxter: dzyiX}}]
+      reverse: 至之市
+  translations:
+    en: |-
+      When it came to going to the market.
+      When the time came to go to the market.
+      When he went off to the market.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv05.15
+  node: lzh.cv05.market
+  forms:
+    lzh-Hant/standard:
+      text: 吾忘之矣。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 忘, lexeme: 忘, readings: {pinyin: wàng, jyutping: mong4, baxter: mjang}}, {surface: 之, lexeme: 之, readings: {
+            pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 矣, lexeme: 矣, readings: {pinyin: yǐ, jyutping: ji5, baxter: hiX}}]
+      reverse: (吾|我)忘之矣
+  translations:
+    en: |-
+      I have forgotten it.
+      I've forgotten it.
+      I forgot it.
+      I have forgotten him.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv05.16
+  node: lzh.cv05.market
+  forms:
+    lzh-Hant/standard:
+      text: 忘操之。
+      tokens: [{surface: 忘, lexeme: 忘, readings: {pinyin: wàng, jyutping: mong4, baxter: mjang}}, {surface: 操, lexeme: 操, readings: {pinyin: cāo, jyutping: cou1, baxter: tshawX}}, {surface: 之, lexeme: 之,
+          readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}]
+      reverse: 忘操之
+  translations:
+    en: |-
+      He forgot to take it.
+      He forgot to bring it along.
+      She forgot to take it.
+      He forgot to take it with him.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv05.17
+  node: lzh.cv05.market
+  forms:
+    lzh-Hant/standard:
+      text: 至之市，而忘操之。
+      tokens: [{surface: 至, lexeme: 至, readings: {pinyin: zhì, jyutping: zi3, baxter: tsyijH}}, {surface: 之, lexeme: 之.go, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 市, lexeme: 市,
+          readings: {pinyin: shì, jyutping: si5, baxter: dzyiX}}, {surface: 而, lexeme: 而, readings: {pinyin: ér, jyutping: ji4, baxter: nyi}}, {surface: 忘, lexeme: 忘, readings: {pinyin: wàng, jyutping: mong4,
+            baxter: mjang}}, {surface: 操, lexeme: 操, readings: {pinyin: cāo, jyutping: cou1, baxter: tshawX}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}]
+      reverse: 至之市而忘操之
+  translations:
+    en: |-
+      When he went to the market, he forgot to take it.
+      When it came to going to the market, he forgot to bring it.
+      He went to the market and forgot to take it with him.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv05.18
+  node: lzh.cv05.back
+  forms:
+    lzh-Hant/standard:
+      text: 吾持之。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 持, lexeme: 持, readings: {pinyin: chí, jyutping: ci4, baxter: dri}}, {surface: 之, lexeme: 之, readings: {
+            pinyin: zhī, jyutping: zi1, baxter: tsyi}}]
+      reverse: (吾|我)持之
+  translations:
+    en: |-
+      I am holding it.
+      I'll bring it.
+      I hold it.
+      I brought it.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv05.19
+  node: lzh.cv05.back
+  forms:
+    lzh-Hant/standard:
+      text: 吾忘持度。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 忘, lexeme: 忘, readings: {pinyin: wàng, jyutping: mong4, baxter: mjang}}, {surface: 持, lexeme: 持, readings: {
+            pinyin: chí, jyutping: ci4, baxter: dri}}, {surface: 度, lexeme: 度, readings: {pinyin: dù, jyutping: dou6, baxter: duH}}]
+      reverse: (吾|我)忘持度
+  translations:
+    en: |-
+      I forgot to bring the measurement.
+      I've forgotten to bring the measurements.
+      I forgot to bring my measurement.
+      I forgot the measurement.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv05.20
+  node: lzh.cv05.back
+  forms:
+    lzh-Hant/standard:
+      text: 已得履，乃曰：「吾忘持度。」
+      tokens: [{surface: 已, lexeme: 已, readings: {pinyin: yǐ, jyutping: ji5, baxter: yiX}}, {surface: 得, lexeme: 得, readings: {pinyin: dé, jyutping: dak1, baxter: tok}}, {surface: 履, lexeme: 履, readings: {
+            pinyin: lǚ, jyutping: lei5, baxter: lijX}}, {surface: 乃, lexeme: 乃, readings: {pinyin: nǎi, jyutping: naai5, baxter: nojX}}, {surface: 曰, lexeme: 曰, readings: {pinyin: yuē, jyutping: joek6,
+            baxter: hjwot}}, {surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 忘, lexeme: 忘, readings: {pinyin: wàng, jyutping: mong4, baxter: mjang}}, {surface: 持,
+          lexeme: 持, readings: {pinyin: chí, jyutping: ci4, baxter: dri}}, {surface: 度, lexeme: 度, readings: {pinyin: dù, jyutping: dou6, baxter: duH}}]
+      reverse: 已得履乃曰吾忘持度
+  translations:
+    en: |-
+      When he had found the shoes, he said: “I forgot to bring the measurement.”
+      Having found the shoes, he said, “I've forgotten to bring the measurements.”
+      He had already got the shoes, and then he said: “I forgot to bring my measurement.”
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv05.21
+  node: lzh.cv05.back
+  forms:
+    lzh-Hant/standard:
+      text: 反歸。
+      tokens: [{surface: 反, lexeme: 反, readings: {pinyin: fǎn, jyutping: faan2, baxter: pjonX}}, {surface: 歸, lexeme: 歸, readings: {pinyin: guī, jyutping: gwai1, baxter: kjw+j}}]
+      reverse: 反歸
+  translations:
+    en: |-
+      He went back home.
+      He turned back home.
+      She went back home.
+      Go back home.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv05.22
+  node: lzh.cv05.back
+  forms:
+    lzh-Hant/standard:
+      text: 取之。
+      tokens: [{surface: 取, lexeme: 取, readings: {pinyin: qǔ, jyutping: ceoi2, baxter: tshjuX}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}]
+      reverse: 取之
+  translations:
+    en: |-
+      Fetch it.
+      Take it.
+      He fetched it.
+      He took it.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv05.23
+  node: lzh.cv05.back
+  forms:
+    lzh-Hant/standard:
+      text: 反歸取之。
+      tokens: [{surface: 反, lexeme: 反, readings: {pinyin: fǎn, jyutping: faan2, baxter: pjonX}}, {surface: 歸, lexeme: 歸, readings: {pinyin: guī, jyutping: gwai1, baxter: kjw+j}}, {surface: 取, lexeme: 取,
+          readings: {pinyin: qǔ, jyutping: ceoi2, baxter: tshjuX}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}]
+      reverse: 反歸取之
+  translations:
+    en: |-
+      He went back home to fetch it.
+      He went home again to get it.
+      She went back home to fetch it.
+      He returned home to get it.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv05.24
+  node: lzh.cv05.back
+  forms:
+    lzh-Hant/standard:
+      text: 市罷。
+      tokens: [{surface: 市, lexeme: 市, readings: {pinyin: shì, jyutping: si5, baxter: dzyiX}}, {surface: 罷, lexeme: 罷, readings: {pinyin: bà, jyutping: baa6, baxter: beaX}}]
+      reverse: 市罷
+  translations:
+    en: |-
+      The market had closed.
+      The market closed.
+      The market was over.
+      The market had broken up.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv05.25
+  node: lzh.cv05.back
+  forms:
+    lzh-Hant/standard:
+      text: 及反，市罷。
+      tokens: [{surface: 及, lexeme: 及, readings: {pinyin: jí, jyutping: kap6, baxter: gip}}, {surface: 反, lexeme: 反, readings: {pinyin: fǎn, jyutping: faan2, baxter: pjonX}}, {surface: 市, lexeme: 市, readings: {
+            pinyin: shì, jyutping: si5, baxter: dzyiX}}, {surface: 罷, lexeme: 罷, readings: {pinyin: bà, jyutping: baa6, baxter: beaX}}]
+      reverse: 及反市罷
+  translations:
+    en: |-
+      By the time he got back, the market had closed.
+      When he returned, the market was over.
+      When he came back, the market had closed.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv05.26
+  node: lzh.cv05.back
+  forms:
+    lzh-Hant/standard:
+      text: 遂不得履。
+      tokens: [{surface: 遂, lexeme: 遂, readings: {pinyin: suì, jyutping: seoi6, baxter: zwijH}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 得, lexeme: 得, readings: {
+            pinyin: dé, jyutping: dak1, baxter: tok}}, {surface: 履, lexeme: 履, readings: {pinyin: lǚ, jyutping: lei5, baxter: lijX}}]
+      reverse: 遂不得履
+  translations:
+    en: |-
+      So in the end he did not get the shoes.
+      In the end he got no shoes.
+      So he never got his shoes.
+      And so he did not get the shoes.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv05.27
+  node: lzh.cv05.trust
+  forms:
+    lzh-Hant/standard:
+      text: 試之。
+      tokens: [{surface: 試, lexeme: 試, readings: {pinyin: shì, jyutping: si3, baxter: syiH}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}]
+      reverse: 試之
+  translations:
+    en: |-
+      Try it.
+      Try it out.
+      Test it.
+      He tried it.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv05.28
+  node: lzh.cv05.trust
+  forms:
+    lzh-Hant/standard:
+      text: 試之以足。
+      tokens: [{surface: 試, lexeme: 試, readings: {pinyin: shì, jyutping: si3, baxter: syiH}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 以, lexeme: 以, readings: {
+            pinyin: yǐ, jyutping: ji5, baxter: yiX}}, {surface: 足, lexeme: 足.foot, readings: {pinyin: zú, jyutping: zuk1, baxter: tsjowk}}]
+      reverse: 試之以足
+  translations:
+    en: |-
+      Try them on your feet.
+      Try it with your foot.
+      Try them with your own feet.
+      Test it with your feet.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv05.29
+  node: lzh.cv05.trust
+  forms:
+    lzh-Hant/standard:
+      text: 吾信之。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 信, lexeme: 信, readings: {pinyin: xìn, jyutping: seon3, baxter: sinH}}, {surface: 之, lexeme: 之, readings: {
+            pinyin: zhī, jyutping: zi1, baxter: tsyi}}]
+      reverse: (吾|我)信之
+  translations:
+    en: |-
+      I trust him.
+      I believe him.
+      I trust it.
+      I believe it.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv05.30
+  node: lzh.cv05.trust
+  forms:
+    lzh-Hant/standard:
+      text: 王不我信。
+      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 我, lexeme: 我,
+          readings: {pinyin: wǒ, jyutping: ngo5, baxter: ngaX}}, {surface: 信, lexeme: 信, readings: {pinyin: xìn, jyutping: seon3, baxter: sinH}}]
+      reverse: 王不(我|吾)信
+  translations:
+    en: |-
+      The king does not trust me.
+      The king doesn't trust me.
+      The king did not believe me.
+      The king doesn't believe me.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv05.31
+  node: lzh.cv05.trust
+  forms:
+    lzh-Hant/standard:
+      text: 寧信度。
+      tokens: [{surface: 寧, lexeme: 寧, readings: {pinyin: nìng, jyutping: ning6, baxter: nengH}}, {surface: 信, lexeme: 信, readings: {pinyin: xìn, jyutping: seon3, baxter: sinH}}, {surface: 度, lexeme: 度,
+          readings: {pinyin: dù, jyutping: dou6, baxter: duH}}]
+      reverse: 寧信度
+  translations:
+    en: |-
+      I would rather trust the measurement.
+      I'd rather trust the measurements.
+      Better to trust the measurement.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv05.32
+  node: lzh.cv05.trust
+  forms:
+    lzh-Hant/standard:
+      text: 無走！
+      tokens: [{surface: 無, lexeme: 無.neg, readings: {pinyin: wú, jyutping: mou4, baxter: mju}}, {surface: 走, lexeme: 走, readings: {pinyin: zǒu, jyutping: zau2, baxter: tsuwX}}]
+      reverse: (無|毋|勿)走
+  translations:
+    en: |-
+      Don't run!
+      Do not run!
+      Don't run away!
+      Do not run away!
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv05.33
+  node: lzh.cv05.trust
+  forms:
+    lzh-Hant/standard:
+      text: 無自信也。
+      tokens: [{surface: 無, lexeme: 無.neg, readings: {pinyin: wú, jyutping: mou4, baxter: mju}}, {surface: 自, lexeme: 自.self, readings: {pinyin: zì, jyutping: zi6, baxter: dzijH}}, {surface: 信, lexeme: 信,
+          readings: {pinyin: xìn, jyutping: seon3, baxter: sinH}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: (無|毋)自信[也]
+  translations:
+    en: |-
+      Do not trust yourself.
+      Don't trust yourself.
+      I won't trust myself.
+      Don't rely on yourself.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv05.34
+  node: lzh.cv05.trust
+  forms:
+    lzh-Hant/standard:
+      text: 寧信度，無自信也。
+      tokens: [{surface: 寧, lexeme: 寧, readings: {pinyin: nìng, jyutping: ning6, baxter: nengH}}, {surface: 信, lexeme: 信, readings: {pinyin: xìn, jyutping: seon3, baxter: sinH}}, {surface: 度, lexeme: 度,
+          readings: {pinyin: dù, jyutping: dou6, baxter: duH}}, {surface: 無, lexeme: 無.neg, readings: {pinyin: wú, jyutping: mou4, baxter: mju}}, {surface: 自, lexeme: 自.self, readings: {pinyin: zì, jyutping: zi6,
+            baxter: dzijH}}, {surface: 信, lexeme: 信, readings: {pinyin: xìn, jyutping: seon3, baxter: sinH}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: 寧信度(無|毋)自信[也]
+  translations:
+    en: |-
+      I would rather trust the measurement than trust myself.
+      I'd rather trust the measurements than myself.
+      Better to trust the measurement than to trust myself.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+stories:
+- id: lzh.story.buying-shoes
+  node: lzh.cv05.story
+  title:
+    en: The man of Zheng buys shoes (Han Feizi 32)
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+  characters:
+  - id: zhengman
+    name:
+      lzh-Hant/standard: 鄭人
+  steps:
+  - line:
+      forms:
+        lzh-Hant/standard:
+          text: 鄭人有且置履者，
+          tokens: [{surface: 鄭, lexeme: 鄭, readings: {pinyin: zhèng, jyutping: zing6, baxter: drjengH}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 有, lexeme: 有,
+              readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 且, lexeme: 且, readings: {pinyin: qiě, jyutping: ce2, baxter: tshjaeX}}, {surface: 置, lexeme: 置, readings: {pinyin: zhì, jyutping: zi3,
+                baxter: triH}}, {surface: 履, lexeme: 履, readings: {pinyin: lǚ, jyutping: lei5, baxter: lijX}}, {surface: 者, lexeme: 者, readings: {pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}]
+      translations:
+        en: There was a man of Zheng who was about to buy shoes.
+  - line:
+      ask: complete
+      gap: lexeme:足.foot
+      distractors:
+      - lexeme:苗
+      - lexeme:師
+      forms:
+        lzh-Hant/standard:
+          text: 先自度其足，而置之其坐。
+          tokens: [{surface: 先, lexeme: 先, readings: {pinyin: xiān, jyutping: sin1, baxter: sen}}, {surface: 自, lexeme: 自.self, readings: {pinyin: zì, jyutping: zi6, baxter: dzijH}}, {surface: 度, lexeme: 度.duo,
+              readings: {pinyin: duó, jyutping: dok6, baxter: dak}}, {surface: 其, lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 足, lexeme: 足.foot, readings: {pinyin: zú, jyutping: zuk1,
+                baxter: tsjowk}}, {surface: 而, lexeme: 而, readings: {pinyin: ér, jyutping: ji4, baxter: nyi}}, {surface: 置, lexeme: 置, readings: {pinyin: zhì, jyutping: zi3, baxter: triH}}, {surface: 之,
+              lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 其, lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 坐, lexeme: 坐, readings: {pinyin: zuò,
+                jyutping: zo6, baxter: dzwaH}}]
+      translations:
+        en: First he measured his own feet, and put the measurement on his seat.
+  - line:
+      ask: arrange
+      forms:
+        lzh-Hant/standard:
+          text: 至之市，而忘操之。
+          tokens: [{surface: 至, lexeme: 至, readings: {pinyin: zhì, jyutping: zi3, baxter: tsyijH}}, {surface: 之, lexeme: 之.go, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 市, lexeme: 市,
+              readings: {pinyin: shì, jyutping: si5, baxter: dzyiX}}, {surface: 而, lexeme: 而, readings: {pinyin: ér, jyutping: ji4, baxter: nyi}}, {surface: 忘, lexeme: 忘, readings: {pinyin: wàng, jyutping: mong4,
+                baxter: mjang}}, {surface: 操, lexeme: 操, readings: {pinyin: cāo, jyutping: cou1, baxter: tshawX}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}]
+      translations:
+        en: When he went to the market, he forgot to take it with him.
+  - choose:
+      prompt:
+        en: What did the man forget to take to the market?
+      options:
+      - en: The measurement of his feet.
+      - en: His money.
+      - en: His old shoes.
+      answer: 0
+  - line:
+      forms:
+        lzh-Hant/standard:
+          text: 已得履，乃曰：
+          tokens: [{surface: 已, lexeme: 已, readings: {pinyin: yǐ, jyutping: ji5, baxter: yiX}}, {surface: 得, lexeme: 得, readings: {pinyin: dé, jyutping: dak1, baxter: tok}}, {surface: 履, lexeme: 履, readings: {
+                pinyin: lǚ, jyutping: lei5, baxter: lijX}}, {surface: 乃, lexeme: 乃, readings: {pinyin: nǎi, jyutping: naai5, baxter: nojX}}, {surface: 曰, lexeme: 曰, readings: {pinyin: yuē, jyutping: joek6,
+                baxter: hjwot}}]
+      translations:
+        en: 'When he had found the shoes, he said:'
+  - line:
+      speaker: zhengman
+      ask: complete
+      gap: lexeme:度
+      distractors:
+      - lexeme:苗
+      - lexeme:步
+      forms:
+        lzh-Hant/standard:
+          text: 「吾忘持度。」
+          tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 忘, lexeme: 忘, readings: {pinyin: wàng, jyutping: mong4, baxter: mjang}}, {surface: 持, lexeme: 持,
+              readings: {pinyin: chí, jyutping: ci4, baxter: dri}}, {surface: 度, lexeme: 度, readings: {pinyin: dù, jyutping: dou6, baxter: duH}}]
+      translations:
+        en: “I forgot to bring the measurement.”
+  - line:
+      ask: arrange
+      forms:
+        lzh-Hant/standard:
+          text: 反歸取之。
+          tokens: [{surface: 反, lexeme: 反, readings: {pinyin: fǎn, jyutping: faan2, baxter: pjonX}}, {surface: 歸, lexeme: 歸, readings: {pinyin: guī, jyutping: gwai1, baxter: kjw+j}}, {surface: 取, lexeme: 取,
+              readings: {pinyin: qǔ, jyutping: ceoi2, baxter: tshjuX}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}]
+      translations:
+        en: He went back home to fetch it.
+  - line:
+      forms:
+        lzh-Hant/standard:
+          text: 及反，市罷，遂不得履。
+          tokens: [{surface: 及, lexeme: 及, readings: {pinyin: jí, jyutping: kap6, baxter: gip}}, {surface: 反, lexeme: 反, readings: {pinyin: fǎn, jyutping: faan2, baxter: pjonX}}, {surface: 市, lexeme: 市,
+              readings: {pinyin: shì, jyutping: si5, baxter: dzyiX}}, {surface: 罷, lexeme: 罷, readings: {pinyin: bà, jyutping: baa6, baxter: beaX}}, {surface: 遂, lexeme: 遂, readings: {pinyin: suì, jyutping: seoi6,
+                baxter: zwijH}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 得, lexeme: 得, readings: {pinyin: dé, jyutping: dak1, baxter: tok}}, {surface: 履,
+              lexeme: 履, readings: {pinyin: lǚ, jyutping: lei5, baxter: lijX}}]
+      translations:
+        en: By the time he got back, the market had closed, and so he never got his shoes.
+  - choose:
+      prompt:
+        en: Why did the man not get his shoes?
+      options:
+      - en: The market had closed while he went home for the measurement.
+      - en: The shoes did not fit him.
+      - en: He had no money left.
+      answer: 0
+  - line:
+      forms:
+        lzh-Hant/standard:
+          text: 人曰：
+          tokens: [{surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 曰, lexeme: 曰, readings: {pinyin: yuē, jyutping: joek6, baxter: hjwot}}]
+      translations:
+        en: 'Someone said:'
+  - line:
+      forms:
+        lzh-Hant/standard:
+          text: 「何不試之以足？」
+          tokens: [{surface: 何, lexeme: 何, readings: {pinyin: hé, jyutping: ho4, baxter: ha}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 試, lexeme: 試, readings: {
+                pinyin: shì, jyutping: si3, baxter: syiH}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 以, lexeme: 以, readings: {pinyin: yǐ, jyutping: ji5, baxter: yiX}},
+            {surface: 足, lexeme: 足.foot, readings: {pinyin: zú, jyutping: zuk1, baxter: tsjowk}}]
+      translations:
+        en: “Why didn't you try them on with your feet?”
+  - line:
+      forms:
+        lzh-Hant/standard:
+          text: 曰：
+          tokens: [{surface: 曰, lexeme: 曰, readings: {pinyin: yuē, jyutping: joek6, baxter: hjwot}}]
+      translations:
+        en: 'He said:'
+  - line:
+      speaker: zhengman
+      ask: arrange
+      forms:
+        lzh-Hant/standard:
+          text: 「寧信度，無自信也。」
+          tokens: [{surface: 寧, lexeme: 寧, readings: {pinyin: nìng, jyutping: ning6, baxter: nengH}}, {surface: 信, lexeme: 信, readings: {pinyin: xìn, jyutping: seon3, baxter: sinH}}, {surface: 度, lexeme: 度,
+              readings: {pinyin: dù, jyutping: dou6, baxter: duH}}, {surface: 無, lexeme: 無.neg, readings: {pinyin: wú, jyutping: mou4, baxter: mju}}, {surface: 自, lexeme: 自.self, readings: {pinyin: zì,
+                jyutping: zi6, baxter: dzijH}}, {surface: 信, lexeme: 信, readings: {pinyin: xìn, jyutping: seon3, baxter: sinH}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      translations:
+        en: “I would rather trust the measurement than trust myself.”
+  - choose:
+      prompt:
+        en: What does the man trust more than his own feet?
+      options:
+      - en: The measurement he took of them.
+      - en: The shoemaker.
+      - en: What other people tell him.
+      answer: 0
