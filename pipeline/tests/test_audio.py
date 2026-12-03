@@ -131,6 +131,7 @@ def yue_copy(tmp_path: Path) -> Path:
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
     assert len(data["units"]) > 1 and "audio" in data
     data["units"] = ["units/intro.yaml"]
+    data.pop("tracks", None)  # the closed-first track's units are not in the copy's one unit
     # These tests are about eSpeak NG reading pinned Jyutping, whatever voice the course ships.
     # Its voices are written as text: other tests rewrite their lines verbatim.
     del data["audio"]

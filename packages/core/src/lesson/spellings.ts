@@ -6,7 +6,7 @@
 import type { SchemeId, Token } from "@nabu/schema";
 import type { CompiledProfile } from "../profile/compile.ts";
 import { graphemes } from "../text/graphemes.ts";
-import { allSentences, profileOf, type CourseView } from "./course.ts";
+import { profileOf, type CourseView } from "./course.ts";
 import { profileTraditions } from "./traditions.ts";
 
 /** Each character a reading layer reads, by its reading (Jyutping): a character's homophones. */
@@ -37,14 +37,15 @@ export const homophoneTable = (tokens: Iterable<Pick<Token, "ruby">>, scheme: Sc
 
 const courseTables = new WeakMap<CourseView, Homophones>();
 
-/** The homophone characters of a course's sentences in its orthography (built once per course); none where its profile knows none. */
+/** The homophone characters of a course's sentences in its orthography, on every track (built once per course view); none where its profile knows none. */
 export const courseHomophones = (course: CourseView): Homophones | undefined => {
   const scheme = homophoneScheme(profileOf(course, course.orthography));
   if (scheme === undefined) return undefined;
   let found = courseTables.get(course);
   if (found === undefined) {
     found = homophoneTable(
-      allSentences(course).flatMap((s) => s.forms[course.orthography]?.text.tokens ?? []),
+      // Every track's sentences (ADR 0162): a lexeme's leftovers are the whole course's, as the compiler finds them.
+      (course.allUnits ?? course.units).flatMap((u) => u.sentences).flatMap((s) => s.forms[course.orthography]?.text.tokens ?? []),
       scheme,
     );
     courseTables.set(course, found);
