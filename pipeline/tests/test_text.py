@@ -48,7 +48,9 @@ def test_word_internal_apostrophes_stay_in_the_word() -> None:
 # --- Scripts come from Unicode ----------------------------------------------------------------
 
 
-def compile_text(cli: CoreCli, lang: str, text: str) -> tuple[Diagnostics, dict[str, Any]]:
+def compile_text(
+    cli: CoreCli, lang: str, text: str, normalize: list[Any] | None = None
+) -> tuple[Diagnostics, dict[str, Any]]:
     """`text` as a sentence of a course in `lang`, through the compiler's stages 2 and 3 (tokens,
     ruby, the hygiene audits, the TaggedText invariants), with a profile no fixture course has."""
     orth = f"{lang}/standard"
@@ -57,7 +59,7 @@ def compile_text(cli: CoreCli, lang: str, text: str) -> tuple[Diagnostics, dict[
             "id": orth,
             "lang": lang,
             "segmentation": {"content": "whitespace", "runtime": "grapheme"},
-            "normalize": ["nfc"],
+            "normalize": normalize or ["nfc"],
         }
     )
     code = lang.split("-")[0]
@@ -146,6 +148,21 @@ def test_presentation_forms_of_any_script_are_flagged(core_cli: CoreCli) -> None
     diags, _ = compile_text(core_cli, "ar-Arab", f"{lam_alef} {ornate}")
     assert [d.message for d in diags.items if d.lint == "text.non-canonical"] == [
         "uses presentation forms, not the characters they stand for: U+FEFB"
+    ]
+
+
+def test_a_variation_selector_the_profile_removes_is_canonical(core_cli: CoreCli) -> None:
+    """A variation selector chooses a letter's shape, never the letter: Manchu writes its genitive i
+    in the shape of an i inside a word (U+1873 U+180B), and its profile removes the selector so that
+    a typed i compares. The text keeps it; a tatweel the same profile removes is still flagged."""
+    fvs1, tatweel = chr(0x180B), chr(0x0640)
+    steps: list[Any] = ["nfc", {"remove": [fvs1, tatweel]}]
+    gurun_i = "\u1864\u1860\u1875\u1860\u1828 \u1873" + fvs1
+    diags, _ = compile_text(core_cli, "mnc-Mong", gurun_i, steps)
+    assert [d.lint for d in diags.items if d.lint == "text.non-canonical"] == []
+    diags, _ = compile_text(core_cli, "mnc-Mong", "\u1864\u1860" + tatweel + "\u1875", steps)
+    assert [d.message for d in diags.items if d.lint == "text.non-canonical"] == [
+        "uses characters its profile normalizes away: U+0640"
     ]
 
 
