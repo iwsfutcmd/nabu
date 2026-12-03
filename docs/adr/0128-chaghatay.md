@@ -129,7 +129,7 @@ person of the past (`past-1s` -dim, `past-1p` -duq, …), and two for the condit
 - **The past is one lexeme**, `past` (-di, -du; -ti, -tu after a voiceless consonant), realising
   `Tense=Past`. With nothing after it, it says the third person: *bardi* "she went".
 - **Its person endings are the possessive type**, a set of their own (the owner's choice, as uz has
-  `past-1sg`): `pp1s` -m, `pp2s` -ŋ, `pp2` -ŋiz, `pp1p` -q/-k, `pp2pl` -ŋlar. They follow the past and the
+  `past-1sg`): `pp1s` -m, `pp2s` -ŋ, `pp2` -ŋiz, `pp1p` -q/-k; -ŋlar is `pp2s` + `p3pl` (ADR 0167). They follow the past and the
   conditional (*barsam* "if I go" is `cond` -s + `pp1s` -m); the pronominal type (`p1s` -män, `p2s` -sän …)
   follows the present and a predicate. -lar "they" is one lexeme in both, `p3pl`.
 - A token's feature values are unchanged but for the third person, which the past alone no longer marks.

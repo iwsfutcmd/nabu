@@ -3701,12 +3701,47 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "siŋil+siz+lAr",
+          "form": "siŋil+siz+lär",
           "status": "given",
           "steps": []
         }
       },
-      "note": "lexeme:cop.pl's allomorph 0 ('lAr'), in سنکلسیزلار siŋilsizlär (s.cf01.14)."
+      "note": "lexeme:cop.pl's allomorph 0 ('lär'; after with [\"lexeme:cop.2\"]), in سنکلسیزلار siŋilsizlär (s.cf01.14)."
+    },
+    {
+      "id": "realise/chg/cop.pl/1",
+      "op": "realise-token",
+      "args": {
+        "lang": "chg",
+        "lexemes": [
+          {
+            "lexeme": "lexeme:yakhshi",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:dur"
+          },
+          {
+            "lexeme": "lexeme:cop.pl"
+          }
+        ],
+        "spellings": false
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "yaḫši+·dur+lAr",
+          "status": "given",
+          "steps": [],
+          "alternatives": [
+            {
+              "form": "yaḫši+dur+lAr",
+              "steps": []
+            }
+          ]
+        }
+      },
+      "note": "lexeme:cop.pl's allomorph 1 ('lAr'), in یخشی\u200cدورلار yaḫši·durlar (s.cf01.15)."
     },
     {
       "id": "realise/chg/cv-a/0",
@@ -10250,14 +10285,14 @@
         "lang": "chg",
         "lexemes": [
           {
-            "lexeme": "lexeme:kat",
+            "lexeme": "lexeme:kul",
             "base": true
           },
           {
             "lexeme": "lexeme:pres"
           },
           {
-            "lexeme": "lexeme:p3.dur"
+            "lexeme": "lexeme:p2"
           },
           {
             "lexeme": "lexeme:p3pl"
@@ -10268,29 +10303,147 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "kät+A̩+dur+lAr",
+          "form": "kül+A̩+siz+lär",
           "status": "given",
           "steps": [],
           "alternatives": [
             {
-              "form": "kät+A̩+dur+·lAr",
-              "steps": []
-            },
-            {
-              "form": "kät+A̩+·dur+lAr",
-              "steps": []
-            },
-            {
-              "form": "kät+A̩+·dur+·lAr",
+              "form": "kül+A̩+siz+·lAr",
               "steps": []
             }
           ]
         }
       },
-      "note": "lexeme:p3pl's allomorph 0 ('lAr'), in کتادورلار kätädurlar (s.cf04.9). S 3.2 (p. 12), 5.2.1: -lar/-lär, written لار"
+      "note": "lexeme:p3pl's allomorph 0 ('lär'; after with [\"lexeme:p2\"]), in کولاسیزلار küläsizlär (s.cf04.11). S 3.2 (p. 12), 5.2.1: -lar/-lär, written لار"
     },
     {
       "id": "realise/chg/p3pl/1",
+      "op": "realise-token",
+      "args": {
+        "lang": "chg",
+        "lexemes": [
+          {
+            "lexeme": "lexeme:kul",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:past"
+          },
+          {
+            "lexeme": "lexeme:pp2s"
+          },
+          {
+            "lexeme": "lexeme:p3pl"
+          }
+        ],
+        "spellings": false
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "kül+Di+ŋ+lar",
+          "status": "given",
+          "steps": [],
+          "alternatives": [
+            {
+              "form": "kül+Di+ŋ+·lAr",
+              "steps": []
+            },
+            {
+              "form": "kül+DU+ŋ+lar",
+              "steps": []
+            },
+            {
+              "form": "kül+DU+ŋ+·lAr",
+              "steps": []
+            },
+            {
+              "form": "kül+di+ŋ+lar",
+              "steps": []
+            },
+            {
+              "form": "kül+di+ŋ+·lAr",
+              "steps": []
+            },
+            {
+              "form": "kül+du+ŋ+lar",
+              "steps": []
+            },
+            {
+              "form": "kül+du+ŋ+·lAr",
+              "steps": []
+            },
+            {
+              "form": "kül+·Di+ŋ+lar",
+              "steps": [
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "kül+·Di+ŋ+·lAr",
+              "steps": [
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "kül+·DU+ŋ+lar",
+              "steps": [
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "kül+·DU+ŋ+·lAr",
+              "steps": [
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "kül+·di+ŋ+lar",
+              "steps": [
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "kül+·di+ŋ+·lAr",
+              "steps": [
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "kül+·du+ŋ+lar",
+              "steps": [
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            },
+            {
+              "form": "kül+·du+ŋ+·lAr",
+              "steps": [
+                {
+                  "rule": "rule:chg-stem"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "note": "lexeme:p3pl's allomorph 1 ('lar'; after with [\"lexeme:pp2s\"]), in کولدینکلار küldiŋlar (s.cf07.9). S 3.2 (p. 12), 5.2.1: -lar/-lär, written لار"
+    },
+    {
+      "id": "realise/chg/p3pl/3",
       "op": "realise-token",
       "args": {
         "lang": "chg",
@@ -10333,7 +10486,53 @@
           ]
         }
       },
-      "note": "lexeme:p3pl's allomorph 1 ('·lAr', free: an alternative), in کتادورلار kätädurlar (s.cf04.9). S 3.2 (p. 12), 5.2.1: -lar/-lär, written لار"
+      "note": "lexeme:p3pl's allomorph 3 ('lAr'), in کتادورلار kätädurlar (s.cf04.9). S 3.2 (p. 12), 5.2.1: -lar/-lär, written لار"
+    },
+    {
+      "id": "realise/chg/p3pl/4",
+      "op": "realise-token",
+      "args": {
+        "lang": "chg",
+        "lexemes": [
+          {
+            "lexeme": "lexeme:kat",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:pres"
+          },
+          {
+            "lexeme": "lexeme:p3.dur"
+          },
+          {
+            "lexeme": "lexeme:p3pl"
+          }
+        ],
+        "spellings": false
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "kät+A̩+dur+lAr",
+          "status": "given",
+          "steps": [],
+          "alternatives": [
+            {
+              "form": "kät+A̩+dur+·lAr",
+              "steps": []
+            },
+            {
+              "form": "kät+A̩+·dur+lAr",
+              "steps": []
+            },
+            {
+              "form": "kät+A̩+·dur+·lAr",
+              "steps": []
+            }
+          ]
+        }
+      },
+      "note": "lexeme:p3pl's allomorph 4 ('·lAr', free: an alternative), in کتادورلار kätädurlar (s.cf04.9). S 3.2 (p. 12), 5.2.1: -lar/-lär, written لار"
     },
     {
       "id": "realise/chg/padishah/0",
@@ -12205,6 +12404,44 @@
       "note": "lexeme:pl's allomorph 1 ('·lAr', free: an alternative), in المه\u200cلار alma·lar (s.cf03.1). S 3.2 (p. 12): -lar/-lär, both written لار"
     },
     {
+      "id": "realise/chg/poss.pl/0",
+      "op": "realise-token",
+      "args": {
+        "lang": "chg",
+        "lexemes": [
+          {
+            "lexeme": "lexeme:ini",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:poss2"
+          },
+          {
+            "lexeme": "lexeme:poss.pl"
+          },
+          {
+            "lexeme": "lexeme:nom"
+          }
+        ],
+        "spellings": false
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "ini+ŋiz+lar",
+          "status": "given",
+          "steps": [],
+          "alternatives": [
+            {
+              "form": "ini+iŋi̦z+lar",
+              "steps": []
+            }
+          ]
+        }
+      },
+      "note": "lexeme:poss.pl's allomorph 0 ('lar'), in اینینکیزلار iniŋizlar (s.cf03.19)."
+    },
+    {
       "id": "realise/chg/poss1p/0",
       "op": "realise-token",
       "args": {
@@ -12767,11 +13004,14 @@
         "lang": "chg",
         "lexemes": [
           {
-            "lexeme": "lexeme:padishah",
+            "lexeme": "lexeme:ini",
             "base": true
           },
           {
             "lexeme": "lexeme:poss2"
+          },
+          {
+            "lexeme": "lexeme:poss.pl"
           },
           {
             "lexeme": "lexeme:nom"
@@ -12782,42 +13022,18 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "pādišāh+iŋiz",
+          "form": "ini+ŋiz+lar",
           "status": "given",
           "steps": [],
           "alternatives": [
             {
-              "form": "pādišāh+iŋi̦z",
-              "steps": []
-            },
-            {
-              "form": "ṗādišāh+iŋiz",
-              "steps": []
-            },
-            {
-              "form": "ṗādišāh+iŋi̦z",
-              "steps": []
-            },
-            {
-              "form": "ṗādišāhi̦+ŋiz",
-              "steps": []
-            },
-            {
-              "form": "ṗādišāhi̦+iŋi̦z",
-              "steps": []
-            },
-            {
-              "form": "p̤ādišāh+iŋiz",
-              "steps": []
-            },
-            {
-              "form": "p̤ādišāh+iŋi̦z",
+              "form": "ini+iŋi̦z+lar",
               "steps": []
             }
           ]
         }
       },
-      "note": "lexeme:poss2's allomorph 0 ('ŋiz'; after endsIn {V}*), in پادشاهینکیز pādišāhiŋiz (s.cv03.3). S 6.1 (p. 34): -ŋiz after a vowel; S 6.1 (p. 34): -iŋiz"
+      "note": "lexeme:poss2's allomorph 0 ('ŋiz'; after endsIn {V}*), in اینینکیزلار iniŋizlar (s.cf03.19). S 6.1 (p. 34): -ŋiz after a vowel; S 6.1 (p. 34): -iŋiz"
     },
     {
       "id": "realise/chg/poss2/1",
@@ -12888,135 +13104,6 @@
         }
       },
       "note": "lexeme:poss2's allomorph 2 ('iŋi̦z', free: an alternative), in پچاقینکیز pičaqiŋiz (s.cf03.14). S 6.1 (p. 34): -ŋiz after a vowel; S 6.1 (p. 34): -iŋiz"
-    },
-    {
-      "id": "realise/chg/poss2pl/0",
-      "op": "realise-token",
-      "args": {
-        "lang": "chg",
-        "lexemes": [
-          {
-            "lexeme": "lexeme:ini",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:poss2pl"
-          },
-          {
-            "lexeme": "lexeme:nom"
-          }
-        ],
-        "spellings": false
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "ini+ŋizlAr",
-          "status": "given",
-          "steps": [],
-          "alternatives": [
-            {
-              "form": "ini+iŋi̦zlAr",
-              "steps": []
-            }
-          ]
-        }
-      },
-      "note": "lexeme:poss2pl's allomorph 0 ('ŋizlAr'; after endsIn {V}*), in اینینکیزلار iniŋizlär (s.cf03.19)."
-    },
-    {
-      "id": "realise/chg/poss2pl/1",
-      "op": "realise-token",
-      "args": {
-        "lang": "chg",
-        "lexemes": [
-          {
-            "lexeme": "lexeme:padishah",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:poss2pl"
-          },
-          {
-            "lexeme": "lexeme:nom"
-          }
-        ],
-        "spellings": false
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "pādišāh+iŋizlAr",
-          "status": "given",
-          "steps": [],
-          "alternatives": [
-            {
-              "form": "pādišāh+iŋi̦zlAr",
-              "steps": []
-            },
-            {
-              "form": "ṗādišāh+iŋizlAr",
-              "steps": []
-            },
-            {
-              "form": "ṗādišāh+iŋi̦zlAr",
-              "steps": []
-            },
-            {
-              "form": "ṗādišāhi̦+ŋizlAr",
-              "steps": []
-            },
-            {
-              "form": "ṗādišāhi̦+iŋi̦zlAr",
-              "steps": []
-            },
-            {
-              "form": "p̤ādišāh+iŋizlAr",
-              "steps": []
-            },
-            {
-              "form": "p̤ādišāh+iŋi̦zlAr",
-              "steps": []
-            }
-          ]
-        }
-      },
-      "note": "lexeme:poss2pl's allomorph 1 ('iŋizlAr'), in فادشاهینکزلار ṗādišāhiŋizlar (cv03.yaml)."
-    },
-    {
-      "id": "realise/chg/poss2pl/2",
-      "op": "realise-token",
-      "args": {
-        "lang": "chg",
-        "lexemes": [
-          {
-            "lexeme": "lexeme:ini",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:poss2pl"
-          },
-          {
-            "lexeme": "lexeme:nom"
-          }
-        ],
-        "spellings": false
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "ini+ŋizlAr",
-          "status": "given",
-          "steps": [],
-          "alternatives": [
-            {
-              "form": "ini+iŋi̦zlAr",
-              "steps": []
-            }
-          ]
-        }
-      },
-      "note": "lexeme:poss2pl's allomorph 2 ('iŋi̦zlAr', free: an alternative), in اینینکیزلار iniŋizlär (s.cf03.19)."
     },
     {
       "id": "realise/chg/poss2s/0",
@@ -13639,81 +13726,6 @@
         }
       },
       "note": "lexeme:pp2's allomorph 0 ('ŋiz'), in کولدینکیز küldiŋiz (s.cf07.3). S 6.3.1 (p. 36): -diŋiz"
-    },
-    {
-      "id": "realise/chg/pp2pl/0",
-      "op": "realise-token",
-      "args": {
-        "lang": "chg",
-        "lexemes": [
-          {
-            "lexeme": "lexeme:kul",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:past"
-          },
-          {
-            "lexeme": "lexeme:pp2pl"
-          }
-        ],
-        "spellings": false
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "kül+Di+ŋlAr",
-          "status": "given",
-          "steps": [],
-          "alternatives": [
-            {
-              "form": "kül+DU+ŋlAr",
-              "steps": []
-            },
-            {
-              "form": "kül+di+ŋlAr",
-              "steps": []
-            },
-            {
-              "form": "kül+du+ŋlAr",
-              "steps": []
-            },
-            {
-              "form": "kül+·Di+ŋlAr",
-              "steps": [
-                {
-                  "rule": "rule:chg-stem"
-                }
-              ]
-            },
-            {
-              "form": "kül+·DU+ŋlAr",
-              "steps": [
-                {
-                  "rule": "rule:chg-stem"
-                }
-              ]
-            },
-            {
-              "form": "kül+·di+ŋlAr",
-              "steps": [
-                {
-                  "rule": "rule:chg-stem"
-                }
-              ]
-            },
-            {
-              "form": "kül+·du+ŋlAr",
-              "steps": [
-                {
-                  "rule": "rule:chg-stem"
-                }
-              ]
-            }
-          ]
-        }
-      },
-      "note": "lexeme:pp2pl's allomorph 0 ('ŋlAr'), in کولدینکلار küldiŋlär (s.cf07.9). S 6.3.1 (p. 36): -diŋlar"
     },
     {
       "id": "realise/chg/pp2s/0",

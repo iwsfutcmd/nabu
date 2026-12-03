@@ -13,7 +13,7 @@ nodes:
 - {id: chg.u04.i-am, kind: lesson, introduces: ['lexeme:man', 'lexeme:biz', 'lexeme:musulman', 'lexeme:mulla', 'lexeme:siz', 'lexeme:yigit', 'lexeme:san', 'lexeme:ular', 'lexeme:qiz', 'lexeme:cop.1s', 'lexeme:cop.1p', 'lexeme:cop.2', 'lexeme:cop.2s']}
 - {id: chg.u04.questions, kind: lesson, introduces: ['lexeme:nema', 'lexeme:kim', 'lexeme:q', 'lexeme:sizlar', 'lexeme:cop.pl']}
 - {id: chg.u04.my-name, kind: lesson, introduces: ['lexeme:ata', 'lexeme:poss1s', 'lexeme:ana', 'lexeme:at.name', 'lexeme:tokhta', 'lexeme:khuma', 'lexeme:poss2', 'lexeme:poss2s', 'lexeme:poss1p']}
-- {id: chg.u04.our-king, kind: lesson, introduces: ['lexeme:padishah', 'lexeme:alim', 'lexeme:ham', 'lexeme:bil', 'lexeme:acc', 'lexeme:de', 'lexeme:p3pl', 'lexeme:sultan', 'lexeme:abu', 'lexeme:qubays', 'lexeme:p1s', 'lexeme:p1p', 'lexeme:p2', 'lexeme:poss2pl']}
+- {id: chg.u04.our-king, kind: lesson, introduces: ['lexeme:padishah', 'lexeme:alim', 'lexeme:ham', 'lexeme:bil', 'lexeme:acc', 'lexeme:de', 'lexeme:p3pl', 'lexeme:sultan', 'lexeme:abu', 'lexeme:qubays', 'lexeme:p1s', 'lexeme:p1p', 'lexeme:p2', 'lexeme:poss.pl']}
 - {id: chg.u04.story, kind: story}
 sentences:
 - id: s.04.1
@@ -210,7 +210,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: سیزلار مسلمانموسیزلار؟
-      tokens: [{surface: سیزلار, lexemes: [{lexeme: sizlar, base: true}, {lexeme: nom}], readings: {schluessel: sizlär}}, {surface: مسلمانموسیزلار, lexemes: [{lexeme: musulman, surface: مسلمان, base: true}, {lexeme: nom}, {lexeme: q, surface: مو}, {lexeme: cop.2, surface: سیز}, {lexeme: cop.pl, surface: لار}], readings: {schluessel: musulmānmusizlar}}]
+      tokens: [{surface: سیزلار, lexemes: [{lexeme: sizlar, base: true}, {lexeme: nom}], readings: {schluessel: sizlär}}, {surface: مسلمانموسیزلار, lexemes: [{lexeme: musulman, surface: مسلمان, base: true}, {lexeme: nom}, {lexeme: q, surface: مو}, {lexeme: cop.2, surface: سیز}, {lexeme: cop.pl, surface: لار}], readings: {schluessel: musulmānmusizlär}}]
       reverse: |-
         [سیزلار] مسلمانموسیزلار
         [سیز] مسلمانموسیز
@@ -378,7 +378,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: پادشاهینکیزلار بارمو؟
-      tokens: [{surface: پادشاهینکیزلار, lexemes: [{lexeme: padishah, surface: پادشاه, base: true}, {lexeme: poss2pl, surface: ینکیزلار}, {lexeme: nom}], readings: {schluessel: pādišāhiŋizlar}}, {surface: بارمو, lexemes: [{lexeme: bar, surface: بار, base: true}, {lexeme: q, surface: مو}], readings: {schluessel: barmu}}]
+      tokens: [{surface: پادشاهینکیزلار, lexemes: [{lexeme: padishah, surface: پادشاه, base: true}, {lexeme: poss2, surface: ینکیز}, {lexeme: poss.pl, surface: لار}, {lexeme: nom}], readings: {schluessel: pādišāhiŋizlar}}, {surface: بارمو, lexemes: [{lexeme: bar, surface: بار, base: true}, {lexeme: q, surface: مو}], readings: {schluessel: barmu}}]
       reverse: |-
         (پادشاهینکیزلار|بادشاهینکیزلار|فادشاهینکیزلار) بارمو
         (پادشاهینکیز|بادشاهینکیز|فادشاهینکیز) بارمو
@@ -400,7 +400,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: عالمینکیزلار هم بارمو؟
-      tokens: [{surface: عالمینکیزلار, lexemes: [{lexeme: alim, surface: عالم, base: true}, {lexeme: poss2pl, surface: ینکیزلار}, {lexeme: nom}], readings: {schluessel: ʿālimiŋizlar}}, {surface: هم, lexeme: ham, readings: {schluessel: häm}}, {surface: بارمو, lexemes: [{lexeme: bar, surface: بار, base: true}, {lexeme: q, surface: مو}], readings: {schluessel: barmu}}]
+      tokens: [{surface: عالمینکیزلار, lexemes: [{lexeme: alim, surface: عالم, base: true}, {lexeme: poss2, surface: ینکیز}, {lexeme: poss.pl, surface: لار}, {lexeme: nom}], readings: {schluessel: ʿālimiŋizlar}}, {surface: هم, lexeme: ham, readings: {schluessel: häm}}, {surface: بارمو, lexemes: [{lexeme: bar, surface: بار, base: true}, {lexeme: q, surface: مو}], readings: {schluessel: barmu}}]
       reverse: |-
         عالمینکیزلار هم بارمو
         عالمینکیز هم بارمو
@@ -486,7 +486,7 @@ stories:
       forms:
         chg-Arab/standard:
           text: فادشاهینکزلار بارمو؟
-          tokens: [{surface: فادشاهینکزلار, lexemes: [{lexeme: padishah, surface: فادشاه, base: true}, {lexeme: poss2pl, surface: ینکزلار}, {lexeme: nom}], readings: {schluessel: ṗādišāhiŋizlar}}, {surface: بارمو, lexemes: [{lexeme: bar, surface: بار, base: true}, {lexeme: q, surface: مو}], readings: {schluessel: barmu}}]
+          tokens: [{surface: فادشاهینکزلار, lexemes: [{lexeme: padishah, surface: فادشاه, base: true}, {lexeme: poss2, surface: ینکز}, {lexeme: poss.pl, surface: لار}, {lexeme: nom}], readings: {schluessel: ṗādišāhiŋizlar}}, {surface: بارمو, lexemes: [{lexeme: bar, surface: بار, base: true}, {lexeme: q, surface: مو}], readings: {schluessel: barmu}}]
       translations:
         en: “Do you have a king?
   - line:
@@ -494,7 +494,7 @@ stories:
       forms:
         chg-Arab/standard:
           text: عالمینکزلار هم بارمو؟
-          tokens: [{surface: عالمینکزلار, lexemes: [{lexeme: alim, surface: عالم, base: true}, {lexeme: poss2pl, surface: ینکزلار}, {lexeme: nom}], readings: {schluessel: ʿālimiŋizlar}}, {surface: هم, lexeme: ham, readings: {schluessel: häm}}, {surface: بارمو, lexemes: [{lexeme: bar, surface: بار, base: true}, {lexeme: q, surface: مو}], readings: {schluessel: barmu}}]
+          tokens: [{surface: عالمینکزلار, lexemes: [{lexeme: alim, surface: عالم, base: true}, {lexeme: poss2, surface: ینکز}, {lexeme: poss.pl, surface: لار}, {lexeme: nom}], readings: {schluessel: ʿālimiŋizlar}}, {surface: هم, lexeme: ham, readings: {schluessel: häm}}, {surface: بارمو, lexemes: [{lexeme: bar, surface: بار, base: true}, {lexeme: q, surface: مو}], readings: {schluessel: barmu}}]
       translations:
         en: Do you have scholars too?”
   - line:
