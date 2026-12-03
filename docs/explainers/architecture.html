@@ -285,7 +285,7 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--muted);font-size:14.5px}
 <h4>How well it holds together</h4>
 <p>The model is coherent and enforced. Schemas validate every layer, and generated code is never hand-edited. Every token of every course is accounted for by rule or by a stated form, or the build fails. The weak spots are in what the data claims:</p>
 <ul>
-<li><b>REVIEW markers.</b> The lexicons carry thousands: sk 457, grc 387, chg 333, es 156, hbo 67, uz 65, apc 62, fa 58, bar 33. Every allomorph condition is a draft awaiting your check.</li>
+<li><b>REVIEW markers.</b> The lexicons carry thousands: sk 490, grc 409, chg 335, mr 285, es 172, mnc 155, apc 95, hbo 84, fa 78, uz 71, bar 65. Every allomorph condition is a draft awaiting your check.</li>
 <li><b>Pronouns.</b> In most languages they still <i>choose</i> feature values on tokens instead of merging, a second mechanism left over from the old model. Since 12-03 the compiler's <code>token.chosen-value</code> (an error) keeps it to them: a base that chooses a value some bound lexeme brings fails the build, but for pronouns, demonstratives and phrase lexemes. It found two stray apc nouns, now fixed.</li>
 <li><b>Provenance and pictures.</b> Status on the provenance of public-domain passages, and on pictures reused across meanings, is in §18.</li>
 </ul>
@@ -348,6 +348,8 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--muted);font-size:14.5px}
 <tr><td>bar</td><td class="n">2,071</td><td class="n">1,669</td><td class="n">402</td><td>circumfix participle; case zeros</td></tr>
 <tr><td>fa</td><td class="n">1,700</td><td class="n">1,547</td><td class="n">153</td><td>tense zeros read by stem rules</td></tr>
 <tr><td>grc</td><td class="n">1,282</td><td class="n">839</td><td class="n">443</td><td>accent rules over <code>prosody</code></td></tr>
+<tr><td>mnc</td><td class="n">5,236</td><td class="n">4,676</td><td class="n">560</td><td>written in the merge model; a verb's form is one lexeme, its allomorph by class</td></tr>
+<tr><td>mr</td><td class="n">4,092</td><td class="n">3,028</td><td class="n">1,064</td><td>written in the merge model; postpositions are clitic words on the oblique</td></tr>
 <tr><td>tok · lzh · yue</td><td class="n">5,330 · 1,954 · 3,724</td><td class="n">all</td><td class="n">0</td><td>citation cells; yue pairs each character with its Jyutping</td></tr>
 </tbody></table></div>
 <p class="note">Counts are from <code>docs/rules-design.md</code> at 11-25. Diagnostics: <code>form.unaccounted</code> and <code>form.pinned-differs</code> are errors, <code>form.reading</code> (new) checks a token's pinned reading against what its form spells. The <b>rules explorer</b> (debug, <code>#/&lt;course&gt;/&lt;orth&gt;/rules</code>, core <code>rulesExplorer</code>) lets you pick a base, merge lexemes onto it and see live each <code>{rule, branch}</code> taken and each orthography's spelling. It's the one place a device realises or spells. Its <b>paradigm tables</b> (<code>#/&lt;course&gt;/&lt;orth&gt;/paradigms</code>, new 12-02) set lexemes of one part of speech side by side over every merge the rules make, each row named by the labels that cover its cell. <code>arb</code> opens there from Home at <code>#/lexicon/arb/rules</code>.</p>
@@ -535,7 +537,8 @@ reverse: (Ďakujem|Vďaka)
 <tr><td><b>uz</b></td><td>Navoiy (CosyVoice2)</td><td>text</td><td class="n">628</td><td class="n">50 / 389 / 189 / 0</td><td class="n">29</td><td class="n">175</td><td class="n">453</td><td>all</td><td>good · Apache-2.0</td></tr>
 <tr><td><b>tok</b></td><td>eSpeak NG Esperanto, m and f</td><td>Lasina reading → phonemes</td><td class="n">611</td><td class="n">never checked</td><td class="n">0</td><td class="n">0</td><td class="n">611</td><td>all (synthesis)</td><td>iffy · CC0-1.0</td></tr>
 <tr><td><b>grc</b></td><td>Piper Greek <code>rapunzelina-low</code></td><td>Attic reading → IPA</td><td class="n">549</td><td class="n">never checked</td><td class="n">0</td><td class="n">—</td><td class="n">0</td><td>none</td><td>bad · CC-BY-NC-SA-4.0</td></tr>
-<tr><td><b>lzh, chg</b></td><td colspan="9">no audio, by design (read and written only)</td></tr>
+<tr><td><b>mr</b></td><td>OmniVoice, 2 designed voices (mr-f, mr-m)</td><td>text</td><td class="n" colspan="7">voices cast 12-03 (ADR 0169); clips being made on Kaggle, none committed yet</td><td>CC-BY-NC-4.0</td></tr>
+<tr><td><b>lzh, chg, mnc</b></td><td colspan="9">no audio, by design (read and written only)</td></tr>
 </tbody></table></div>
 <p class="note">13,368 clips in all (yue's closed-first track voiced on 12-02). In every course, shipped = clips − held, so no stale clip ships. Human verdicts so far: 157 passed and 2 rejected, all by you, in fa, uz and apc.</p>
 
@@ -553,6 +556,8 @@ reverse: (Ďakujem|Vďaka)
 <div class="hrow"><span class="chip g-D">grc</span><b>Attic Greek: a Modern Greek voice, never shipped</b><p>Piper <code>el_GR-rapunzelina-low</code> (not pinned) reads the pinned <code>attic</code> reading with vowel lengths, as IPA (aspiration as a following h). Rated bad, so the compiler ships no clip. The 549 clips exist only for the audio check. CC-BY-NC-SA from its base voice's data. ADR 0087's way forward: a phoneme-input model, a Piper voice fine-tuned on restored Attic, or recordings.</p></div>
 <div class="hrow"><span class="chip" style="background:var(--line);color:var(--ink)">lzh</span><b>Classical Chinese: silent by design</b><p><code>facets: [recognize, produce, read-script]</code>. It is never spoken or heard, and no listening or speaking template is planned.</p></div>
 <div class="hrow"><span class="chip" style="background:var(--line);color:var(--ink)">chg</span><b>Chaghatay: silent by design</b><p>Read and written only (ADR 0128). Its script facets belong to the alphabet track.</p></div>
+<div class="hrow"><span class="chip" style="background:var(--line);color:var(--ink)">mnc</span><b>Manchu: silent by design</b><p>Read and written only (ADR 0168), unless a voice that speaks Sibe is found.</p></div>
+<div class="hrow"><span class="chip" style="background:var(--line);color:var(--ink)">mr</span><b>Marathi: OmniVoice designed voices, clips not made yet</b><p>You chose <code>mr-f</code> and <code>mr-m</code> by ear on 12-03 (ADR 0169), from a listening test against eSpeak NG, MMS-TTS and OmniVoice clones of OpenSLR speakers; each is designed from attributes at seed 1234, then cloned for every clip (CC-BY-NC-4.0). Whisper is a weak judge of Marathi: it got 10–42% of the human references' characters wrong. The Kaggle run was started on 12-03; until its clips come back, Marathi has none.</p></div>
 </div>
 
 <div class="how">
@@ -873,7 +878,7 @@ reverse: (Ďakujem|Vďaka)
 <h4>How well it's built</h4>
 <p>The local-first loop, <code>&lt;T&gt;</code>, IME safety and the lint wall are A-grade. There are four custom ESLint rules, each with a fixture proving it fires (the fixture test passed 5 of 5 today), and strict logical-only CSS, with zero <code>eslint-disable</code>, <code>stylelint-disable</code>, <code>@ts-ignore</code> or <code>as any</code> in the web app, UI kit and i18n. Tests: 62 web test files (45 of them e2e specs, run as keyboard and as touch against a production build and a real API) and 44 UI test files (17 visual specs). The gaps:</p>
 <ul>
-<li><b>The visual matrix still covers 4 of 12 courses.</b> Stories and screenshots load only the Phase-0 targets (fa, yue, uz, apc). There's no pixel baseline for pointed Hebrew, polytonic Greek, Nastaliq with lifted ruby, sitelen pona or lzh's vertical serif. <code>ruby-lift.ts</code> (299 lines of canvas measurement) is tested only through its two pure functions.</li>
+<li><b>The visual matrix still covers 4 of 14 courses.</b> Stories and screenshots load only the Phase-0 targets (fa, yue, uz, apc). There's no pixel baseline for pointed Hebrew, polytonic Greek, Nastaliq with lifted ruby, sitelen pona, lzh's vertical serif, Manchu's always-vertical Mongolian script or Devanagari. <code>ruby-lift.ts</code> (299 lines of canvas measurement) is tested only through its two pure functions.</li>
 <li><b>grc has no lesson e2e.</b> 11 of 12 courses are played through by keyboard and touch.</li>
 <li><b>Monoliths.</b> <code>Views.tsx</code> is 2,439 lines and <code>App.tsx</code> is 1,814 (router, Home, course page, session and boot in one module).</li>
 <li><b>Robustness.</b> <code>http.ts</code> sets no fetch timeout, so a stalled connection can hold a sync pass. The axe gate counts only serious and critical findings.</li>
@@ -1107,7 +1112,7 @@ reverse: (Ďakujem|Vďaka)
 
 <div class="how">
 <h4>What blocks a first release</h4>
-<p>At minimum, a reviewer signs off a lesson's worth of first-unit sentences in one course. The backlog keeps growing: about 240 closed-first track units in eleven courses, Manchu and Marathi. Open doubt files: <code>courses/accept-doubts.md</code>, <code>choice-doubts.md</code>, and <code>courses/REVIEW.md</code>'s numbered checklist per course. The yaml files carry 2,346 REVIEW markers, most of them the new allomorph conditions.</p>
+<p>At minimum, a reviewer signs off a lesson's worth of first-unit sentences in one course. The backlog keeps growing: about 240 closed-first track units in eleven courses, Manchu and Marathi. Open doubt files: <code>courses/accept-doubts.md</code>, <code>choice-doubts.md</code>, and <code>courses/REVIEW.md</code>'s numbered checklist per course. The yaml files carry 2,709 REVIEW markers, most of them the new allomorph conditions.</p>
 </div>
 </div>
 </section>
@@ -1334,7 +1339,7 @@ reverse: (Ďakujem|Vďaka)
 <tr><td><b>Missing clips</b></td><td>uz's closed-first track (452 items); hbo 141 lexemes; fa 16; yue 2</td><td><span class="tag bad">grown</span></td></tr>
 <tr><td><b>Unheard clips ship</b></td><td>sk's 433 closed-first clips; all of bar</td><td><span class="tag warn">new</span> <code>nabu audio check --unchecked</code> exists</td></tr>
 <tr><td><b>Provenance of authentic passages</b></td><td>WLC, Perseus, Analects, Babur, Dobšinský, Martí</td><td><span class="tag bad">open</span> Still <code>llm:</code> and CC-BY-SA</td></tr>
-<tr><td><b>Coverage</b></td><td>visual matrix and stories beyond fa, yue, uz, apc; grc lesson e2e; Android JUnit in CI</td><td><span class="tag bad">open</span></td></tr>
+<tr><td><b>Coverage</b></td><td>visual matrix and stories beyond fa, yue, uz, apc (none for mnc's vertical script or mr's Devanagari); grc lesson e2e; Android JUnit in CI</td><td><span class="tag bad">open</span></td></tr>
 <tr><td><b>Test hygiene</b></td><td>goldens regenerate when missing; lint fixtures vs generator</td><td><span class="tag bad">open</span></td></tr>
 <tr><td><b>Pictures reused across meanings</b></td><td>sun, bread, water, sword, fire, moon, sunrise, tree, sheep, star</td><td><span class="tag bad">open</span></td></tr>
 <tr><td><b>Unpinned voices</b></td><td>hbo's and grc's Piper models in <code>course.yaml</code></td><td><span class="tag warn">new</span></td></tr>
@@ -1345,10 +1350,10 @@ reverse: (Ďakujem|Vďaka)
 <div>
 <h3>Needs you</h3>
 <ul>
-<li><b>Sign off the linguistics.</b> 2,116 REVIEW markers in YAML, most of them allomorph conditions written this week (sk 457, grc 387, chg 333, es 156), plus every profile's sound statement and ADR 0153's open rulings.</li>
+<li><b>Sign off the linguistics.</b> 2,709 REVIEW markers in YAML, most of them allomorph conditions (lexicons: sk 490, grc 409, chg 335, mr 285), plus every profile's sound statement and ADR 0153's open rulings.</li>
 <li><b>Four Proposed ADRs:</b> 0165 (device database), 0167 (no lexeme chosen by its neighbour, apc's <code>vowelDefaults</code>), 0168 (Manchu) and 0169 (Marathi), along with the amendments to 0054 and 0162.</li>
 <li><b>Rules stage 5</b> needs an ADR: a built word for an unseen form, and a memory per rule branch.</li>
-<li><b>Listen in the audio check:</b> held clips (sk 361, apc 342, uz 175, es 111, fa 104, yue 54), and bar's and sk's clips that ship unheard.</li>
+<li><b>Listen in the audio check:</b> held clips (sk 361, apc 342, uz 175, es 111, fa 104, yue 95), and bar's and sk's clips that ship unheard.</li>
 <li><b>Open the judge:</b> a model, then <code>pnpm --filter @nabu/api evals -- --run</code>.</li>
 <li><b>Push credentials, test phones and a Mac</b> for iOS.</li>
 <li><b>Real data:</b> open the app with an old log to prove <code>upgrade</code>; real logs are also the only way to tune the planner.</li>
@@ -1385,13 +1390,13 @@ reverse: (Ďakujem|Vďaka)
 <script>
 {
 const ST=[
-{id:'content',n:'Course content',s:'0 of 9,776 reviewed',g:'F',f:[0,.13]},
-{id:'compiler',n:'Compiler + rules',s:'88 lints · merging',g:'A−',f:[.30,.13]},
-{id:'audio',n:'Audio',s:'1.3% of clips heard',g:'C',f:[.30,.33]},
-{id:'bundle',n:'Bundles',s:'format 11 · sha256',g:'A',f:[.60,.13]},
+{id:'content',n:'Course content',s:'0 of 12,512 reviewed',g:'F',f:[0,.13]},
+{id:'compiler',n:'Compiler + rules',s:'89 lints · merging',g:'A−',f:[.30,.13]},
+{id:'audio',n:'Audio',s:'1.2% of clips heard',g:'C',f:[.30,.33]},
+{id:'bundle',n:'Bundles',s:'format 12 · sha256',g:'A',f:[.60,.13]},
 {id:'planner',n:'Planner',s:'plan() · 85% target',g:'B',f:[.36,.58]},
 {id:'player',n:'Player + <T>',s:'pure · IME-safe',g:'A',f:[.12,.76]},
-{id:'grader',n:'Grader',s:'3,871 vectors',g:'B+',f:[.36,.94]},
+{id:'grader',n:'Grader',s:'4,106 vectors',g:'B+',f:[.36,.94]},
 {id:'log',n:'Event log + fold',s:'replay() · oracle',g:'A',f:[.6,.76]},
 {id:'game',n:'Game · reminders',s:'push never sent',g:'B',f:[1,.16]},
 {id:'sync',n:'Sync API',s:'idempotent batches',g:'A',f:[1,.52]},
