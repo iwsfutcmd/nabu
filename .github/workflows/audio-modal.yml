@@ -1,0 +1,107 @@
+name: Audio on Modal
+
+# Generates a course's clips on a Modal T4 (pipeline/modal/audio_gpu.py, whose docstring says how to
+# use it), for when Kaggle's queue does not move. Run by hand only; it needs the repository secrets
+# MODAL_TOKEN_ID and MODAL_TOKEN_SECRET.
+#   start:  deploy the app and spawn the run (it goes on after this workflow ends)
+#   status: print the run's status.json and the tail of its log
+#   fetch:  commit the volume's index and clips to courses/<course>/audio on the branch audio-<course>
+#   stop:   stop the app, and with it the run
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        type: choice
+        options: [start, status, fetch, stop]
+        default: status
+      course:
+        type: string
+        required: true
+      check:
+        description: The Whisper round trip (ADR 0060)
+        type: boolean
+        default: true
+      fresh:
+        description: Start from main's audio alone, not what an earlier run left on the volume
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: audio-modal-${{ inputs.course }}
+  cancel-in-progress: false
+
+jobs:
+  modal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+      MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+      COURSE: ${{ inputs.course }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -q modal
+      - name: Course id
+        run: '[[ "$COURSE" =~ ^[a-z][a-z0-9-]*$ ]] && test -d "courses/$COURSE"'
+
+      - name: Start
+        if: inputs.action == 'start'
+        env:
+          CHECK: ${{ inputs.check }}
+          FRESH: ${{ inputs.fresh }}
+        run: |
+          modal deploy pipeline/modal/audio_gpu.py
+          python - <<'EOF'
+          import os, modal
+          f = modal.Function.from_name("nabu-audio", "generate")
+          call = f.spawn(course=os.environ["COURSE"], check=os.environ["CHECK"] == "true",
+                         fresh=os.environ["FRESH"] == "true")
+          print("spawned", call.object_id)
+          EOF
+
+      - name: Status
+        if: inputs.action == 'status'
+        run: |
+          python - <<'EOF'
+          import os, modal
+          vol = modal.Volume.from_name("nabu-audio")
+          c = os.environ["COURSE"]
+          for name, tail in (("status.json", None), ("generate.log", 60), ("report.txt", None)):
+              try:
+                  text = b"".join(vol.read_file(f"{c}/{name}")).decode()
+              except Exception as e:
+                  print(f"== {name}: none ({type(e).__name__})")
+                  continue
+              print(f"== {name}")
+              print("\n".join(text.splitlines()[-tail:]) if tail else text)
+          EOF
+
+      - name: Fetch
+        if: inputs.action == 'fetch'
+        run: |
+          rm -rf /tmp/out && mkdir -p /tmp/out
+          modal volume get nabu-audio "$COURSE/audio" /tmp/out
+          for f in status.json report.txt generate.log; do modal volume get nabu-audio "$COURSE/$f" /tmp/out || true; done
+          cat /tmp/out/status.json /tmp/out/report.txt || true
+          src=$(dirname "$(find /tmp/out -name index.yaml | head -1)")
+          dest="courses/$COURSE/audio"
+          mkdir -p "$dest/clips"
+          cp "$src/index.yaml" "$dest/index.yaml"
+          cp -r "$src/clips/." "$dest/clips/"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "audio-$COURSE"
+          git add "$dest/index.yaml" "$dest/clips"
+          git commit -q -m "chore($COURSE): clips from the Modal run (unreviewed: align, report, bundles to follow)"
+          git push -f origin "audio-$COURSE"
+
+      - name: Stop
+        if: inputs.action == 'stop'
+        run: modal app stop nabu-audio
