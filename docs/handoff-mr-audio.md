@@ -5,8 +5,10 @@ section and push whenever a step is done; delete this file in the commit that la
 
 ## Status
 
-- 2026-12-03: voices cast and committed (74cbff5b). A cloud agent was asked to push the Kaggle run (below) and,
-  if it lasted, to bring the clips back. Its progress is recorded here as it goes.
+- 2026-12-03: voices cast and committed (74cbff5b). The Kaggle run is **not started**: an agent launched from the
+  owner's Mac ran there, not in a cloud container, and Kaggle refused the push ("Authentication required"; there is
+  no proxy there and no token, by the owner's choice). Next: a Claude Code cloud session (claude.ai/code) on this
+  branch runs "How to run it" below, then "How to bring the clips back".
 
 ## What was decided
 
