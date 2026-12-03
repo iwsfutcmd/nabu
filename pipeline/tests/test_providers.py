@@ -38,11 +38,10 @@ from nabu.audio.providers import (
     onsets_of,
 )
 from nabu.audio.punctuation import closed
-from nabu.compiler import compile_course
 from nabu.items import Content, iter_items
 from nabu.schema.models import AudioVoice, TokenModel
 
-from .conftest import ROOT, CoreCli
+from .conftest import ROOT, CoreCli, compiled_course
 
 #: A slower rate: providers still take one (their own slow settings), though `generate` asks
 #: only for normal speed now (ADR 0062).
@@ -124,9 +123,8 @@ def test_settled_means_the_spelling_alone_gives_the_pinned_reading() -> None:
 
 
 @pytest.fixture(scope="module")
-def yue_units() -> Content:
-    with CoreCli() as cli:
-        _, compiled = compile_course(ROOT / "courses" / "yue", cli)
+def yue_units(core_cli: CoreCli) -> Content:
+    _, compiled = compiled_course(core_cli, "yue")
     assert compiled is not None
     return compiled.content
 

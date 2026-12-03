@@ -9,10 +9,9 @@ from hypothesis import strategies as st
 
 from nabu.audio.course import plan
 from nabu.audio.punctuation import full_stop, with_final_stop
-from nabu.compiler import compile_course
 from nabu.schema.models import AudioVoice
 
-from .conftest import ROOT, CoreCli
+from .conftest import CoreCli, compiled_course
 
 
 @pytest.mark.parametrize(
@@ -76,7 +75,7 @@ def test_a_stop_is_added_at_most_once(text: str, tag: str) -> None:
 
 
 def test_a_final_stop_voice_reads_word_cards_as_sentences(core_cli: CoreCli) -> None:
-    _diags, compiled = compile_course(ROOT / "courses" / "uz", core_cli)
+    _diags, compiled = compiled_course(core_cli, "uz")
     assert compiled is not None
     base = {
         "id": "toshkent",

@@ -49,11 +49,8 @@ jobs:
         run: pnpm lint
       - name: Typecheck (tsc, pyright)
         run: pnpm typecheck
-      - name: Unit tests (Vitest, pytest; incl. lint-rule fixtures and CLDR data check)
-        run: pnpm test
-        env:
-          # Tests that need PyCantonese, hazm or PyICU fail instead of skipping.
-          NABU_REQUIRE_TOOLS: "1"
+      - name: Unit tests (Vitest; incl. lint-rule fixtures and CLDR data check; pytest is the pipeline job)
+        run: pnpm turbo run test --filter='!@nabu/pipeline'
       - name: Fixture courses compile (Phase 2; diagnostics as file:line)
         run: pnpm courses
       - name: Web bundles are up to date (pnpm bundles → apps/web/public/bundles)
@@ -61,6 +58,32 @@ jobs:
           pnpm bundles
           git diff --exit-code -- apps/web/public/bundles
           test -z "$(git status --porcelain -- apps/web/public/bundles)"
+
+  pipeline:
+    name: Pipeline tests (pytest, on every core)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: pnpm (version from package.json#packageManager)
+        run: corepack enable && pnpm --version
+      - name: uv
+        run: pipx install uv==0.11.32 && uv --version
+      - name: ICU headers for PyICU, eSpeak NG and ffmpeg (audio tests)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libicu-dev pkg-config espeak-ng ffmpeg
+      # The compiler calls @nabu/core through core-cli, which runs on the workspace's Node packages.
+      - run: pnpm install --frozen-lockfile
+      - name: uv sync (all groups but speech and omnivoice; committed audio needs no speech model)
+        run: uv sync --frozen --all-groups --no-group speech --no-group omnivoice
+        working-directory: pipeline
+      - name: pytest (pytest-xdist, a worker per core)
+        run: pnpm --filter @nabu/pipeline test
+        env:
+          # Tests that need PyCantonese, hazm or PyICU fail instead of skipping.
+          NABU_REQUIRE_TOOLS: "1"
 
   deploy:
     name: Self-hosted instance (deploy/compose.yaml over HTTPS, smoke test)

@@ -44,7 +44,7 @@ from nabu.compiler import compile_course
 from nabu.compiler.build import Compiled
 from nabu.schema.models import AudioVoice, BundleUnit, Provenance
 
-from .conftest import ROOT, CoreCli
+from .conftest import ROOT, CoreCli, compiled_course
 from .units import part_of
 
 REVISION = "55c38a613e316499829eef60b006edc6da9499e2"
@@ -190,7 +190,7 @@ def test_version_and_settings_name_the_checkpoint_and_the_reference() -> None:
 
 @pytest.fixture(scope="module")
 def apc(core_cli: CoreCli) -> Compiled:
-    diags, compiled = compile_course(ROOT / "courses" / "apc", core_cli)
+    diags, compiled = compiled_course(core_cli, "apc")
     assert compiled is not None, [d.format() for d in diags.items]
     return compiled
 

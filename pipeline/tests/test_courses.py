@@ -12,12 +12,12 @@ import regex
 import yaml
 
 from nabu.analyzers import analyzers_by_tool
-from nabu.compiler import Diagnostics, compile_course, load_profiles, write_bundle
+from nabu.compiler import Diagnostics, load_profiles, write_bundle
 from nabu.compiler.build import Compiled
 from nabu.drills.rbnf import icu_version
 from nabu.items import lexicon_json, unit_json
 
-from .conftest import REQUIRE_TOOLS, ROOT, CoreCli
+from .conftest import REQUIRE_TOOLS, ROOT, CoreCli, compiled_course
 
 COURSES = ROOT / "courses"
 PROFILES = load_profiles()
@@ -105,8 +105,6 @@ TOOLS = {
     "mr": [],
 }
 
-_cache: dict[str, tuple[Diagnostics, Compiled | None]] = {}
-
 
 def _missing(course: str) -> list[str]:
     return [
@@ -120,9 +118,7 @@ def build(cli: CoreCli, course: str) -> tuple[Diagnostics, Compiled]:
         if REQUIRE_TOOLS:
             pytest.fail(f"{', '.join(missing)} required (NABU_REQUIRE_TOOLS=1)")
         pytest.skip(f"needs {', '.join(missing)}")
-    if course not in _cache:
-        _cache[course] = compile_course(COURSES / course, cli, PROFILES, ANALYZERS)
-    diags, compiled = _cache[course]
+    diags, compiled = compiled_course(cli, course)
     assert compiled is not None, [d.format() for d in diags.items]
     return diags, compiled
 

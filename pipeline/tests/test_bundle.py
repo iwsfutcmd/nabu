@@ -18,7 +18,7 @@ from nabu.compiler.package import canonical, credit_id
 from nabu.items import lexicon_json
 from nabu.schema.models import BundleLexicon, BundleManifest, BundleUnit
 
-from .conftest import FIXTURES, ROOT, CoreCli
+from .conftest import FIXTURES, ROOT, CoreCli, compiled_course
 from .fixtures.make_lint_fixtures import CLEAN, ES, add_lexeme, with_copula
 
 COURSES = sorted(p.parent for p in (ROOT / "courses").glob("*/course.yaml"))
@@ -40,14 +40,11 @@ def tree(root: Path) -> dict[str, bytes]:
     }
 
 
-@pytest.mark.parametrize(
-    "course", [FIXTURES / "clean.yaml", *COURSES], ids=lambda p: p.stem if p.suffix else p.name
-)
-def test_builds_are_byte_for_byte_deterministic(
-    core_cli: CoreCli, course: Path, tmp_path: Path
-) -> None:
-    a = build(core_cli, course, tmp_path / "a")
-    b = build(core_cli, course, tmp_path / "b")
+def test_builds_are_byte_for_byte_deterministic(core_cli: CoreCli, tmp_path: Path) -> None:
+    # The fixture course here; every course of courses/ is built again in CI (`pnpm bundles`) and
+    # compared with the committed bundles, another machine's build, byte for byte.
+    a = build(core_cli, FIXTURES / "clean.yaml", tmp_path / "a")
+    b = build(core_cli, FIXTURES / "clean.yaml", tmp_path / "b")
     assert a["id"] == b["id"]
     assert tree(tmp_path / "a") == tree(tmp_path / "b")
 
@@ -91,7 +88,9 @@ def test_every_medium_downloads_with_a_unit(
 ) -> None:
     """Phase 10: a unit's download carries the media its items use, and every medium in the
     bundle belongs to some unit, so downloading every unit makes the whole course offline."""
-    raw = build(core_cli, course, tmp_path)
+    diags, compiled = compiled_course(core_cli, course.name)
+    assert compiled is not None, [d.format() for d in diags.items]
+    raw = write_bundle(compiled, load_profiles(), analyzers_by_tool(), tmp_path)
     manifest = BundleManifest.model_validate(raw)
     lexemes = _lexicon(tmp_path, raw)["lexemes"]
     roles = {f.path: f.role for f in manifest.files}
@@ -111,11 +110,9 @@ def test_every_medium_downloads_with_a_unit(
 def test_credits_are_defined_once(core_cli: CoreCli, course: str, tmp_path: Path) -> None:
     """ADR 0110: the manifest holds each credit's text once, by id; files and clips name the id.
     Every clip of a voice used to repeat its credit, in the manifest and the audio index both."""
-    profiles = load_profiles()
-    analyzers = analyzers_by_tool()
-    diags, compiled = compile_course(ROOT / "courses" / course, core_cli, profiles, analyzers)
+    diags, compiled = compiled_course(core_cli, course)
     assert compiled is not None, [d.format() for d in diags.items]
-    raw = write_bundle(compiled, profiles, analyzers, tmp_path)
+    raw = write_bundle(compiled, load_profiles(), analyzers_by_tool(), tmp_path)
     manifest = BundleManifest.model_validate(raw)
     assert manifest.formatVersion == 12
     assert all(credit_id(text) == ident for ident, text in manifest.credits.items())

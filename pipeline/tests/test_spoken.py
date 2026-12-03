@@ -7,11 +7,10 @@ from typing import Any
 import pytest
 
 from nabu.audio.course import plan
-from nabu.compiler import compile_course
 from nabu.items import Content
 from nabu.schema.models import AudioVoice
 
-from .conftest import ROOT, CoreCli
+from .conftest import CoreCli, compiled_course
 
 DAMMA = chr(0x064F)
 
@@ -33,7 +32,7 @@ def voice(**extra: Any) -> AudioVoice:
 
 @pytest.fixture(scope="module")
 def units(core_cli: CoreCli) -> Content:
-    _diags, compiled = compile_course(ROOT / "courses" / "fa", core_cli)
+    _diags, compiled = compiled_course(core_cli, "fa")
     assert compiled is not None
     return compiled.content
 

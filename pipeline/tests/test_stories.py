@@ -19,7 +19,7 @@ from nabu import yamlio
 from nabu.compiler import compile_course
 from nabu.items import unit_json
 
-from .conftest import ROOT, CoreCli
+from .conftest import ROOT, CoreCli, compiled_course
 from .fixtures.make_lint_fixtures import (
     CLEAN,
     ES,
@@ -44,7 +44,7 @@ UZ = "uz-Latn/standard"
 def courses(core_cli: CoreCli) -> dict[str, Any]:
     out: dict[str, Any] = {}
     for course in COURSES:
-        diags, compiled = compile_course(ROOT / "courses" / course, core_cli)
+        diags, compiled = compiled_course(core_cli, course)
         assert compiled is not None, [d.format() for d in diags.items]
         assert [d for d in diags.items if d.severity == "error"] == []
         out[course] = compiled

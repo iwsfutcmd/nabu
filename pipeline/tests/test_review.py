@@ -21,6 +21,8 @@ from nabu.corecli import CoreCli
 from nabu.review import fingerprint, provenance_text, sentence_text, shown_of, story_text
 from nabu.schema.models import BundleUnit
 
+from .conftest import compiled_course
+
 ROOT = Path(__file__).resolve().parents[2]
 BUNDLES = ROOT / "apps" / "web" / "public" / "bundles"
 
@@ -52,9 +54,8 @@ def test_the_fingerprint_text_is_pinned() -> None:
 
 
 @pytest.fixture(scope="module")
-def apc_compiled() -> list[BundleUnit]:
-    with CoreCli() as cli:
-        diags, compiled = compile_course(ROOT / "courses" / "apc", cli, load_profiles(), {})
+def apc_compiled(core_cli: CoreCli) -> list[BundleUnit]:
+    diags, compiled = compiled_course(core_cli, "apc")
     assert compiled is not None, [d.format() for d in diags.items]
     return compiled.units
 

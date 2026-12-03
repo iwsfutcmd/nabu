@@ -5,7 +5,7 @@ es and chg need no analyzer, so these never skip; NABU_REQUIRE_TOOLS changes not
 
 from __future__ import annotations
 
-from nabu.compiler import compile_course, load_profiles
+from nabu.compiler import load_profiles
 from nabu.projections import (
     ReadingReport,
     Report,
@@ -15,13 +15,13 @@ from nabu.projections import (
     report,
 )
 
-from .conftest import ROOT, CoreCli
+from .conftest import CoreCli, compiled_course
 
 PROFILES = load_profiles()
 
 
 def _report(core_cli: CoreCli, course: str) -> Report:
-    diags, compiled = compile_course(ROOT / "courses" / course, core_cli, PROFILES, audio=False)
+    diags, compiled = compiled_course(core_cli, course)
     assert compiled is not None, [d.format() for d in diags.items]
     return report(compiled.content, compiled.units, compiled.orthographies, PROFILES, core_cli)
 
@@ -72,7 +72,7 @@ def test_format_escapes_invisibles() -> None:
 
 
 def _compiled(core_cli: CoreCli, course: str):
-    diags, compiled = compile_course(ROOT / "courses" / course, core_cli, PROFILES, audio=False)
+    diags, compiled = compiled_course(core_cli, course)
     assert compiled is not None, [d.format() for d in diags.items]
     return diags, compiled
 
