@@ -8,8 +8,9 @@ id: lzh-Hant/standard
 lang: lzh-Hant
 exemplars: cldr:zh_Hant
 # REVIEW: classical function words and the classics' vocabulary that CLDR 49's zh_Hant sets lack.
-# These are gaps to report upstream (docs/gameplan-errata.md), not a wider audit.
-exemplarsExtra: [焉, 歟, 孰, 奚, 罔, 慍, 誨, 殆, 踰, 矩, 濠, 鯈, 遽, 墜, 耕, 株, 冀, 耒, 鬻, 叟, 啼, 曷, 盍, 遂, 苟, 咸]
+# These are gaps to report upstream (docs/gameplan-errata.md), not a wider audit. From 曷 on: the closed-first track
+# (its function words and passages, docs/rules/lzh-closed.md).
+exemplarsExtra: [焉, 歟, 孰, 奚, 罔, 慍, 誨, 殆, 踰, 矩, 濠, 鯈, 遽, 墜, 耕, 株, 冀, 耒, 鬻, 叟, 啼, 曷, 盍, 遂, 苟, 咸, 丞, 刃, 喻, 寡, 履, 恕, 悖, 揠, 昔, 栩, 槁, 畏, 笠, 蓑, 蘧, 閔]
 segmentation: { content: hand-pinned, runtime: grapheme }
 normalize:
   - nfc

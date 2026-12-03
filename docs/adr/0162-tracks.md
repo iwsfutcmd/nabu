@@ -182,4 +182,6 @@ is known on both.
 - es is the seventh (2026-12-01: thirteen closed units, eight of vocabulary with drafted stories;
   docs/rules/es-closed.md). No grammar of Spanish is in the reference library, so its inventory is uncited.
 - yue is the eighth (2026-12-03: twelve closed units, eight of vocabulary with drafted stories;
-  docs/rules/yue-closed.md, from Matthews & Yip). tok has none: its whole lexicon is closed (the owner, 2026-12-03).
+  docs/rules/yue-closed.md, from Matthews & Yip). lzh is the ninth (2026-12-03: eleven closed units, eight reading a
+  public-domain passage each; docs/rules/lzh-closed.md, from Pulleyblank). tok has none: its whole lexicon is closed (the
+  owner, 2026-12-03).

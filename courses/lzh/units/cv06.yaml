@@ -1,0 +1,497 @@
+# Classical Chinese (lzh), closed-first track, unit cv06: His father swims well (ADR 0162; docs/rules/lzh-closed.md).
+# Written by the generator in the reference library (nabu/notes/lzh/closed/track); drafted by an LLM, every sentence REVIEW.
+# Vocabulary phase: the words of Lüshi chunqiu 15.8 (察今, the baby thrown into the river; public domain), the story.
+# Closed words at work: 有 … 者 (Pulleyblank VII.2c, pp. 66-67), 方 'just then' (XII.3f, p. 121), 欲 (XII.4, p. 122),
+# 故 'reason' (XV.5b, p. 162), 雖 (XV.3a, p. 156), 豈 … 哉 (XIV.2b(iii), pp. 142-143; XIV.3a, p. 146), 遽, 以 (V.6a(i),
+# pp. 47-50), 亦 (XIV.2b(i), p. 142), 必 (XII.4, p. 122). Readings: Baxter & Sagart 2015, Kroll 2017 (lex-extra-c.yaml).
+id: cv06
+title:
+  en: His father swims well
+cefr: A1
+phase: vocabulary
+nodes:
+- id: lzh.cv06.river
+  kind: lesson
+  introduces:
+  - lexeme:江
+  - lexeme:過
+  - lexeme:投
+- id: lzh.cv06.baby
+  kind: lesson
+  introduces:
+  - lexeme:嬰兒
+  - lexeme:啼
+  - lexeme:引
+- id: lzh.cv06.swim
+  kind: lesson
+  introduces:
+  - lexeme:游
+  - lexeme:任
+  - lexeme:悖
+- id: lzh.cv06.story
+  kind: story
+sentences:
+- id: s.cv06.1
+  node: lzh.cv06.river
+  forms:
+    lzh-Hant/standard:
+      text: 江也。
+      tokens: [{surface: 江, lexeme: 江, readings: {pinyin: jiāng, jyutping: gong1, baxter: kaewng}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: 江也
+  translations:
+    en: |-
+      It is the river.
+      It's the river.
+      It is the Yangzi.
+      It is a great river.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv06.2
+  node: lzh.cv06.river
+  forms:
+    lzh-Hant/standard:
+      text: 有舟於江上。
+      tokens: [{surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 舟, lexeme: 舟, readings: {pinyin: zhōu, jyutping: zau1, baxter: tsyuw}}, {surface: 於, lexeme: 於,
+          readings: {pinyin: yú, jyutping: jyu1, baxter: '''jo'}}, {surface: 江, lexeme: 江, readings: {pinyin: jiāng, jyutping: gong1, baxter: kaewng}}, {surface: 上, lexeme: 上, readings: {pinyin: shàng,
+            jyutping: soeng6, baxter: dzyangH}}]
+      reverse: 有舟於江上
+  translations:
+    en: |-
+      There is a boat on the river.
+      There was a boat on the river.
+      There's a boat on the river.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv06.3
+  node: lzh.cv06.river
+  forms:
+    lzh-Hant/standard:
+      text: 王過宋。
+      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 過, lexeme: 過, readings: {pinyin: guò, jyutping: gwo3, baxter: kwaH}}, {surface: 宋, lexeme: 宋,
+          readings: {pinyin: sòng, jyutping: sung3, baxter: sowngH}}]
+      reverse: 王過宋
+  translations:
+    en: |-
+      The king passed through Song.
+      The king went by Song.
+      The king passes through Song.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv06.4
+  node: lzh.cv06.river
+  uses:
+  - rule:you-zhe
+  forms:
+    lzh-Hant/standard:
+      text: 有過於江上者。
+      tokens: [{surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 過, lexeme: 過, readings: {pinyin: guò, jyutping: gwo3, baxter: kwaH}}, {surface: 於, lexeme: 於, readings: {
+            pinyin: yú, jyutping: jyu1, baxter: '''jo'}}, {surface: 江, lexeme: 江, readings: {pinyin: jiāng, jyutping: gong1, baxter: kaewng}}, {surface: 上, lexeme: 上, readings: {pinyin: shàng, jyutping: soeng6,
+            baxter: dzyangH}}, {surface: 者, lexeme: 者, readings: {pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}]
+      reverse: 有過於江上者
+  translations:
+    en: |-
+      There was someone passing by on the river.
+      Someone was passing along the river.
+      A man was passing by on the river.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv06.5
+  node: lzh.cv06.river
+  forms:
+    lzh-Hant/standard:
+      text: 江中有魚。
+      tokens: [{surface: 江, lexeme: 江, readings: {pinyin: jiāng, jyutping: gong1, baxter: kaewng}}, {surface: 中, lexeme: 中, readings: {pinyin: zhōng, jyutping: zung1, baxter: trjuwng}}, {surface: 有, lexeme: 有,
+          readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 魚, lexeme: 魚, readings: {pinyin: yú, jyutping: jyu4, baxter: ngjo}}]
+      reverse: 江中有魚
+  translations:
+    en: |-
+      There are fish in the river.
+      There is a fish in the river.
+      In the river there are fish.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv06.6
+  node: lzh.cv06.river
+  forms:
+    lzh-Hant/standard:
+      text: 投之江中。
+      tokens: [{surface: 投, lexeme: 投, readings: {pinyin: tóu, jyutping: tau4, baxter: duw}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 江, lexeme: 江, readings: {
+            pinyin: jiāng, jyutping: gong1, baxter: kaewng}}, {surface: 中, lexeme: 中, readings: {pinyin: zhōng, jyutping: zung1, baxter: trjuwng}}]
+      reverse: 投之[於]江中
+  translations:
+    en: |-
+      He threw it into the river.
+      Throw it into the river.
+      He threw him into the river.
+      She threw it into the river.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv06.7
+  node: lzh.cv06.river
+  forms:
+    lzh-Hant/standard:
+      text: 王投之於江。
+      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 投, lexeme: 投, readings: {pinyin: tóu, jyutping: tau4, baxter: duw}}, {surface: 之, lexeme: 之,
+          readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 於, lexeme: 於, readings: {pinyin: yú, jyutping: jyu1, baxter: '''jo'}}, {surface: 江, lexeme: 江, readings: {pinyin: jiāng, jyutping: gong1,
+            baxter: kaewng}}]
+      reverse: 王投之於江
+  translations:
+    en: |-
+      The king threw it into the river.
+      The king threw him into the river.
+      The king throws it into the river.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv06.8
+  node: lzh.cv06.baby
+  forms:
+    lzh-Hant/standard:
+      text: 嬰兒也。
+      tokens: [{surface: 嬰兒, lexeme: 嬰兒, readings: {pinyin: yīng ér, jyutping: jing1 ji4, baxter: '''jieng nye'}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: 嬰兒也
+  translations:
+    en: |-
+      It is a baby.
+      It's a baby.
+      It is an infant.
+      It's a little child.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv06.9
+  node: lzh.cv06.baby
+  forms:
+    lzh-Hant/standard:
+      text: 嬰兒啼。
+      tokens: [{surface: 嬰兒, lexeme: 嬰兒, readings: {pinyin: yīng ér, jyutping: jing1 ji4, baxter: '''jieng nye'}}, {surface: 啼, lexeme: 啼, readings: {pinyin: tí, jyutping: tai4, baxter: dej}}]
+      reverse: 嬰兒啼
+  translations:
+    en: |-
+      The baby cried.
+      The baby is crying.
+      The infant cried.
+      A baby cries.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv06.10
+  node: lzh.cv06.baby
+  forms:
+    lzh-Hant/standard:
+      text: 父引其子。
+      tokens: [{surface: 父, lexeme: 父, readings: {pinyin: fù, jyutping: fu6, baxter: bjuX}}, {surface: 引, lexeme: 引, readings: {pinyin: yǐn, jyutping: jan5, baxter: yinX}}, {surface: 其, lexeme: 其, readings: {
+            pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 子, lexeme: 子, readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}]
+      reverse: 父引其子
+  translations:
+    en: |-
+      The father led his son along.
+      The father pulled his son along.
+      A father leads his child by the hand.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv06.11
+  node: lzh.cv06.baby
+  forms:
+    lzh-Hant/standard:
+      text: 方引嬰兒。
+      tokens: [{surface: 方, lexeme: 方, readings: {pinyin: fāng, jyutping: fong1, baxter: pjang}}, {surface: 引, lexeme: 引, readings: {pinyin: yǐn, jyutping: jan5, baxter: yinX}}, {surface: 嬰兒, lexeme: 嬰兒,
+          readings: {pinyin: yīng ér, jyutping: jing1 ji4, baxter: '''jieng nye'}}]
+      reverse: 方引嬰兒
+  translations:
+    en: |-
+      He was just then leading a baby.
+      Just then he was pulling a baby along.
+      He was leading a baby by the hand at that moment.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv06.12
+  node: lzh.cv06.baby
+  forms:
+    lzh-Hant/standard:
+      text: 欲投之江中。
+      tokens: [{surface: 欲, lexeme: 欲, readings: {pinyin: yù, jyutping: juk6, baxter: yowk}}, {surface: 投, lexeme: 投, readings: {pinyin: tóu, jyutping: tau4, baxter: duw}}, {surface: 之, lexeme: 之, readings: {
+            pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 江, lexeme: 江, readings: {pinyin: jiāng, jyutping: gong1, baxter: kaewng}}, {surface: 中, lexeme: 中, readings: {pinyin: zhōng, jyutping: zung1,
+            baxter: trjuwng}}]
+      reverse: 欲投之[於]江中
+  translations:
+    en: |-
+      He wanted to throw it into the river.
+      He meant to throw him into the river.
+      He was about to throw it into the river.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv06.13
+  node: lzh.cv06.baby
+  forms:
+    lzh-Hant/standard:
+      text: 見人方引嬰兒而欲投之江中。
+      tokens: [{surface: 見, lexeme: 見, readings: {pinyin: jiàn, jyutping: gin3, baxter: kenH}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 方, lexeme: 方, readings: {
+            pinyin: fāng, jyutping: fong1, baxter: pjang}}, {surface: 引, lexeme: 引, readings: {pinyin: yǐn, jyutping: jan5, baxter: yinX}}, {surface: 嬰兒, lexeme: 嬰兒, readings: {pinyin: yīng ér, jyutping: jing1
+              ji4, baxter: '''jieng nye'}}, {surface: 而, lexeme: 而, readings: {pinyin: ér, jyutping: ji4, baxter: nyi}}, {surface: 欲, lexeme: 欲, readings: {pinyin: yù, jyutping: juk6, baxter: yowk}}, {
+          surface: 投, lexeme: 投, readings: {pinyin: tóu, jyutping: tau4, baxter: duw}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 江, lexeme: 江, readings: {
+            pinyin: jiāng, jyutping: gong1, baxter: kaewng}}, {surface: 中, lexeme: 中, readings: {pinyin: zhōng, jyutping: zung1, baxter: trjuwng}}]
+      reverse: 見人方引嬰兒而欲投之[於]江中
+  translations:
+    en: |-
+      He saw a man leading a baby who was about to throw it into the river.
+      He saw someone just then pulling a baby along and wanting to throw it into the river.
+      He saw a man with a baby, about to throw it into the river.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv06.14
+  node: lzh.cv06.baby
+  forms:
+    lzh-Hant/standard:
+      text: 人問其故。
+      tokens: [{surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 問, lexeme: 問, readings: {pinyin: wèn, jyutping: man6, baxter: mjunH}}, {surface: 其, lexeme: 其, readings: {
+            pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 故, lexeme: 故, readings: {pinyin: gù, jyutping: gu3, baxter: kuH}}]
+      reverse: 人問其故
+  translations:
+    en: |-
+      Someone asked the reason.
+      Someone asked him why.
+      People asked the reason for it.
+      Someone asked why.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv06.15
+  node: lzh.cv06.swim
+  forms:
+    lzh-Hant/standard:
+      text: 魚游於江。
+      tokens: [{surface: 魚, lexeme: 魚, readings: {pinyin: yú, jyutping: jyu4, baxter: ngjo}}, {surface: 游, lexeme: 游, readings: {pinyin: yóu, jyutping: jau4, baxter: yuw}}, {surface: 於, lexeme: 於, readings: {
+            pinyin: yú, jyutping: jyu1, baxter: '''jo'}}, {surface: 江, lexeme: 江, readings: {pinyin: jiāng, jyutping: gong1, baxter: kaewng}}]
+      reverse: 魚游於江
+  translations:
+    en: |-
+      The fish swim in the river.
+      Fish swim in the river.
+      A fish swims in the river.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv06.16
+  node: lzh.cv06.swim
+  forms:
+    lzh-Hant/standard:
+      text: 吾不善游。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 善, lexeme: 善, readings: {
+            pinyin: shàn, jyutping: sin6, baxter: dzyenX}}, {surface: 游, lexeme: 游, readings: {pinyin: yóu, jyutping: jau4, baxter: yuw}}]
+      reverse: (吾|我)不善游
+  translations:
+    en: |-
+      I am not a good swimmer.
+      I can't swim well.
+      I'm not good at swimming.
+      I do not swim well.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv06.17
+  node: lzh.cv06.swim
+  forms:
+    lzh-Hant/standard:
+      text: 此其父善游。
+      tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 其, lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 父, lexeme: 父, readings: {
+            pinyin: fù, jyutping: fu6, baxter: bjuX}}, {surface: 善, lexeme: 善, readings: {pinyin: shàn, jyutping: sin6, baxter: dzyenX}}, {surface: 游, lexeme: 游, readings: {pinyin: yóu, jyutping: jau4,
+            baxter: yuw}}]
+      reverse: 此其父善游
+  translations:
+    en: |-
+      This one's father is a good swimmer.
+      His father is a good swimmer.
+      His father swims well.
+      This child's father is good at swimming.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv06.18
+  node: lzh.cv06.swim
+  forms:
+    lzh-Hant/standard:
+      text: 其父雖善游，其子豈遽善游哉？
+      tokens: [{surface: 其, lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 父, lexeme: 父, readings: {pinyin: fù, jyutping: fu6, baxter: bjuX}}, {surface: 雖, lexeme: 雖, readings: {
+            pinyin: suī, jyutping: seoi1, baxter: swij}}, {surface: 善, lexeme: 善, readings: {pinyin: shàn, jyutping: sin6, baxter: dzyenX}}, {surface: 游, lexeme: 游, readings: {pinyin: yóu, jyutping: jau4,
+            baxter: yuw}}, {surface: 其, lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 子, lexeme: 子, readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 豈, lexeme: 豈,
+          readings: {pinyin: qǐ, jyutping: hei2, baxter: khj+jX}}, {surface: 遽, lexeme: 遽, readings: {pinyin: jù, jyutping: geoi6, baxter: gjoH}}, {surface: 善, lexeme: 善, readings: {pinyin: shàn, jyutping: sin6,
+            baxter: dzyenX}}, {surface: 游, lexeme: 游, readings: {pinyin: yóu, jyutping: jau4, baxter: yuw}}, {surface: 哉, lexeme: 哉, readings: {pinyin: zāi, jyutping: zoi1, baxter: tsoj}}]
+      reverse: 其父雖善游其子豈遽善游哉
+  translations:
+    en: |-
+      Even if his father swims well, how could the son straight away swim well?
+      Though the father is a good swimmer, how would the child at once be one?
+      His father may swim well, but does that make his son a good swimmer at once?
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv06.19
+  node: lzh.cv06.swim
+  forms:
+    lzh-Hant/standard:
+      text: 以此任物。
+      tokens: [{surface: 以, lexeme: 以, readings: {pinyin: yǐ, jyutping: ji5, baxter: yiX}}, {surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 任, lexeme: 任, readings: {
+            pinyin: rèn, jyutping: jam6, baxter: nyimH}}, {surface: 物, lexeme: 物, readings: {pinyin: wù, jyutping: mat6, baxter: mjut}}]
+      reverse: 以此任物
+  translations:
+    en: |-
+      To deal with things in this way.
+      Handling things like this.
+      He deals with affairs this way.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv06.20
+  node: lzh.cv06.swim
+  forms:
+    lzh-Hant/standard:
+      text: 此悖矣。
+      tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 悖, lexeme: 悖, readings: {pinyin: bèi, jyutping: bui6, baxter: bwojH}}, {surface: 矣, lexeme: 矣, readings: {
+            pinyin: yǐ, jyutping: ji5, baxter: hiX}}]
+      reverse: 此悖矣
+  translations:
+    en: |-
+      This is absurd.
+      That's absurd.
+      This is wrong.
+      This is muddled.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv06.21
+  node: lzh.cv06.swim
+  forms:
+    lzh-Hant/standard:
+      text: 以此任物，亦必悖矣。
+      tokens: [{surface: 以, lexeme: 以, readings: {pinyin: yǐ, jyutping: ji5, baxter: yiX}}, {surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 任, lexeme: 任, readings: {
+            pinyin: rèn, jyutping: jam6, baxter: nyimH}}, {surface: 物, lexeme: 物, readings: {pinyin: wù, jyutping: mat6, baxter: mjut}}, {surface: 亦, lexeme: 亦, readings: {pinyin: yì, jyutping: jik6, baxter: yek}},
+        {surface: 必, lexeme: 必, readings: {pinyin: bì, jyutping: bit1, baxter: pjit}}, {surface: 悖, lexeme: 悖, readings: {pinyin: bèi, jyutping: bui6, baxter: bwojH}}, {surface: 矣, lexeme: 矣, readings: {
+            pinyin: yǐ, jyutping: ji5, baxter: hiX}}]
+      reverse: 以此任物亦必悖矣
+  translations:
+    en: |-
+      To deal with things in this way would surely be absurd too.
+      Handling affairs like this is bound to go wrong as well.
+      If you deal with things this way, you will surely be wrong too.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+stories:
+- id: lzh.story.father-swims-well
+  node: lzh.cv06.story
+  title:
+    en: His father swims well (Lüshi chunqiu 15.8, Examining the present)
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+  characters:
+  - id: thrower
+    name:
+      lzh-Hant/standard: 引嬰兒者
+  steps:
+  - line:
+      forms:
+        lzh-Hant/standard:
+          text: 有過於江上者，
+          tokens: [{surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 過, lexeme: 過, readings: {pinyin: guò, jyutping: gwo3, baxter: kwaH}}, {surface: 於, lexeme: 於,
+              readings: {pinyin: yú, jyutping: jyu1, baxter: '''jo'}}, {surface: 江, lexeme: 江, readings: {pinyin: jiāng, jyutping: gong1, baxter: kaewng}}, {surface: 上, lexeme: 上, readings: {pinyin: shàng,
+                jyutping: soeng6, baxter: dzyangH}}, {surface: 者, lexeme: 者, readings: {pinyin: zhě, jyutping: ze2, baxter: tsyaeX}}]
+      translations:
+        en: There was someone passing by on the river
+  - line:
+      ask: complete
+      gap: lexeme:投
+      distractors:
+      - lexeme:鼓
+      - lexeme:齊
+      forms:
+        lzh-Hant/standard:
+          text: 見人方引嬰兒而欲投之江中，
+          tokens: [{surface: 見, lexeme: 見, readings: {pinyin: jiàn, jyutping: gin3, baxter: kenH}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 方, lexeme: 方,
+              readings: {pinyin: fāng, jyutping: fong1, baxter: pjang}}, {surface: 引, lexeme: 引, readings: {pinyin: yǐn, jyutping: jan5, baxter: yinX}}, {surface: 嬰兒, lexeme: 嬰兒, readings: {pinyin: yīng
+                  ér, jyutping: jing1 ji4, baxter: '''jieng nye'}}, {surface: 而, lexeme: 而, readings: {pinyin: ér, jyutping: ji4, baxter: nyi}}, {surface: 欲, lexeme: 欲, readings: {pinyin: yù, jyutping: juk6,
+                baxter: yowk}}, {surface: 投, lexeme: 投, readings: {pinyin: tóu, jyutping: tau4, baxter: duw}}, {surface: 之, lexeme: 之, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 江,
+              lexeme: 江, readings: {pinyin: jiāng, jyutping: gong1, baxter: kaewng}}, {surface: 中, lexeme: 中, readings: {pinyin: zhōng, jyutping: zung1, baxter: trjuwng}}]
+      translations:
+        en: who saw a man leading a baby along, about to throw it into the river;
+  - line:
+      forms:
+        lzh-Hant/standard:
+          text: 嬰兒啼。
+          tokens: [{surface: 嬰兒, lexeme: 嬰兒, readings: {pinyin: yīng ér, jyutping: jing1 ji4, baxter: '''jieng nye'}}, {surface: 啼, lexeme: 啼, readings: {pinyin: tí, jyutping: tai4, baxter: dej}}]
+      translations:
+        en: the baby was crying.
+  - line:
+      ask: arrange
+      forms:
+        lzh-Hant/standard:
+          text: 人問其故，曰：
+          tokens: [{surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}, {surface: 問, lexeme: 問, readings: {pinyin: wèn, jyutping: man6, baxter: mjunH}}, {surface: 其, lexeme: 其,
+              readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 故, lexeme: 故, readings: {pinyin: gù, jyutping: gu3, baxter: kuH}}, {surface: 曰, lexeme: 曰, readings: {pinyin: yuē, jyutping: joek6,
+                baxter: hjwot}}]
+      translations:
+        en: 'He asked the reason, and the man said:'
+  - line:
+      speaker: thrower
+      ask: complete
+      gap: lexeme:游
+      distractors:
+      - lexeme:槁
+      - lexeme:化
+      forms:
+        lzh-Hant/standard:
+          text: 「此其父善游。」
+          tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 其, lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 父, lexeme: 父, readings: {
+                pinyin: fù, jyutping: fu6, baxter: bjuX}}, {surface: 善, lexeme: 善, readings: {pinyin: shàn, jyutping: sin6, baxter: dzyenX}}, {surface: 游, lexeme: 游, readings: {pinyin: yóu, jyutping: jau4,
+                baxter: yuw}}]
+      translations:
+        en: “This one's father is a good swimmer.”
+  - choose:
+      prompt:
+        en: Why does the man say the baby will be all right in the river?
+      options:
+      - en: Its father is a good swimmer.
+      - en: The river is not deep.
+      - en: Babies can swim from birth.
+      answer: 0
+  - line:
+      ask: arrange
+      forms:
+        lzh-Hant/standard:
+          text: 其父雖善游，其子豈遽善游哉？
+          tokens: [{surface: 其, lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 父, lexeme: 父, readings: {pinyin: fù, jyutping: fu6, baxter: bjuX}}, {surface: 雖, lexeme: 雖, readings: {
+                pinyin: suī, jyutping: seoi1, baxter: swij}}, {surface: 善, lexeme: 善, readings: {pinyin: shàn, jyutping: sin6, baxter: dzyenX}}, {surface: 游, lexeme: 游, readings: {pinyin: yóu, jyutping: jau4,
+                baxter: yuw}}, {surface: 其, lexeme: 其, readings: {pinyin: qí, jyutping: kei4, baxter: gi}}, {surface: 子, lexeme: 子, readings: {pinyin: zǐ, jyutping: zi2, baxter: tsiX}}, {surface: 豈, lexeme: 豈,
+              readings: {pinyin: qǐ, jyutping: hei2, baxter: khj+jX}}, {surface: 遽, lexeme: 遽, readings: {pinyin: jù, jyutping: geoi6, baxter: gjoH}}, {surface: 善, lexeme: 善, readings: {pinyin: shàn, jyutping: sin6,
+                baxter: dzyenX}}, {surface: 游, lexeme: 游, readings: {pinyin: yóu, jyutping: jau4, baxter: yuw}}, {surface: 哉, lexeme: 哉, readings: {pinyin: zāi, jyutping: zoi1, baxter: tsoj}}]
+      translations:
+        en: Even if the father swims well, how could his son straight away swim well?
+  - line:
+      forms:
+        lzh-Hant/standard:
+          text: 以此任物，亦必悖矣。
+          tokens: [{surface: 以, lexeme: 以, readings: {pinyin: yǐ, jyutping: ji5, baxter: yiX}}, {surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 任, lexeme: 任, readings: {
+                pinyin: rèn, jyutping: jam6, baxter: nyimH}}, {surface: 物, lexeme: 物, readings: {pinyin: wù, jyutping: mat6, baxter: mjut}}, {surface: 亦, lexeme: 亦, readings: {pinyin: yì, jyutping: jik6,
+                baxter: yek}}, {surface: 必, lexeme: 必, readings: {pinyin: bì, jyutping: bit1, baxter: pjit}}, {surface: 悖, lexeme: 悖, readings: {pinyin: bèi, jyutping: bui6, baxter: bwojH}}, {surface: 矣,
+              lexeme: 矣, readings: {pinyin: yǐ, jyutping: ji5, baxter: hiX}}]
+      translations:
+        en: To deal with things in this way would surely be absurd too.
+  - choose:
+      prompt:
+        en: What is the lesson of the story?
+      options:
+      - en: What was true of one thing need not be true of another that comes from it.
+      - en: Every child should learn to swim.
+      - en: Never cross a river with a baby.
+      answer: 0

@@ -1,0 +1,627 @@
+# Classical Chinese (lzh), closed-first track, unit cv04: The butterfly dream (ADR 0162; docs/rules/lzh-closed.md).
+# Written by the generator in the reference library (nabu/notes/lzh/closed/track); drafted by an LLM, every sentence REVIEW.
+# Vocabulary phase: the words of Zhuangzi 2 (齊物論), its closing passage (public domain), the story.
+# Closed words at work: 與 'and' (Pulleyblank VII.1a, p. 61) and final 與 (XIV.2a(ii), p. 139), 之 making a clause a noun
+# (VII.1b, p. 61), 則 (VIII.3, p. 72), 必 (XII.4, p. 122), 此之謂 (the object before the verb with 之). -然 (X.5,
+# p. 102). 自喻適志與 as the received text (some editions 歟); 喻 there read as 愉 'pleased'. 覺 jué 'awaken from a dream'
+# (Kroll p. 232, citing 俄然覺). Readings: Baxter & Sagart 2015, Kroll 2017 (lex-extra-c.yaml).
+id: cv04
+title:
+  en: The butterfly dream
+cefr: A1
+phase: vocabulary
+nodes:
+- id: lzh.cv04.dream
+  kind: lesson
+  introduces:
+  - lexeme:莊周
+  - lexeme:昔者
+  - lexeme:夢
+  - lexeme:胡蝶
+- id: lzh.cv04.flutter
+  kind: lesson
+  introduces:
+  - lexeme:栩栩然
+  - lexeme:適
+  - lexeme:喻.pleased
+  - lexeme:周
+- id: lzh.cv04.awake
+  kind: lesson
+  introduces:
+  - lexeme:覺
+  - lexeme:俄然
+  - lexeme:蘧蘧然
+- id: lzh.cv04.change
+  kind: lesson
+  introduces:
+  - lexeme:物
+  - lexeme:分
+  - lexeme:化
+- id: lzh.cv04.story
+  kind: story
+sentences:
+- id: s.cv04.1
+  node: lzh.cv04.dream
+  forms:
+    lzh-Hant/standard:
+      text: 莊周學道。
+      tokens: [{surface: 莊周, lexeme: 莊周, readings: {pinyin: zhuāng zhōu, jyutping: zong1 zau1, baxter: tsrjang tsyuw}}, {surface: 學, lexeme: 學, readings: {pinyin: xué, jyutping: hok6, baxter: haewk}}, {
+          surface: 道, lexeme: 道, readings: {pinyin: dào, jyutping: dou6, baxter: dawX}}]
+      reverse: 莊周學道
+  translations:
+    en: |-
+      Zhuang Zhou studied the Way.
+      Zhuang Zhou studies the Way.
+      Zhuangzi studied the Way.
+      Zhuang Zhou learned the Way.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv04.2
+  node: lzh.cv04.dream
+  forms:
+    lzh-Hant/standard:
+      text: 昔者莊周學道。
+      tokens: [{surface: 昔者, lexeme: 昔者, readings: {pinyin: xī zhě, jyutping: sik1 ze2, baxter: sjek tsyaeX}}, {surface: 莊周, lexeme: 莊周, readings: {pinyin: zhuāng zhōu, jyutping: zong1 zau1, baxter: tsrjang
+              tsyuw}}, {surface: 學, lexeme: 學, readings: {pinyin: xué, jyutping: hok6, baxter: haewk}}, {surface: 道, lexeme: 道, readings: {pinyin: dào, jyutping: dou6, baxter: dawX}}]
+      reverse: 昔者莊周學道
+  translations:
+    en: |-
+      Once Zhuang Zhou studied the Way.
+      Long ago, Zhuang Zhou studied the Way.
+      In the past Zhuang Zhou studied the Way.
+      Once upon a time Zhuangzi studied the Way.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv04.3
+  node: lzh.cv04.dream
+  forms:
+    lzh-Hant/standard:
+      text: 夢也。
+      tokens: [{surface: 夢, lexeme: 夢, readings: {pinyin: mèng, jyutping: mung6, baxter: mjuwngH}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: 夢也
+  translations:
+    en: |-
+      It is a dream.
+      It's a dream.
+      It was a dream.
+      It's only a dream.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv04.4
+  node: lzh.cv04.dream
+  forms:
+    lzh-Hant/standard:
+      text: 吾夢為鳥。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 夢, lexeme: 夢, readings: {pinyin: mèng, jyutping: mung6, baxter: mjuwngH}}, {surface: 為, lexeme: 為, readings: {
+            pinyin: wéi, jyutping: wai4, baxter: hjwe}}, {surface: 鳥, lexeme: 鳥, readings: {pinyin: niǎo, jyutping: niu5, baxter: tewX}}]
+      reverse: (吾|我)夢為鳥
+  translations:
+    en: |-
+      I dreamt I was a bird.
+      I dreamed I was a bird.
+      I dreamt that I became a bird.
+      I dreamed I had become a bird.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv04.5
+  node: lzh.cv04.dream
+  forms:
+    lzh-Hant/standard:
+      text: 胡蝶也。
+      tokens: [{surface: 胡蝶, lexeme: 胡蝶, readings: {pinyin: hú dié, jyutping: wu4 dip6, baxter: hu dep}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: 胡蝶也
+  translations:
+    en: |-
+      It is a butterfly.
+      It's a butterfly.
+      They are butterflies.
+      It was a butterfly.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv04.6
+  node: lzh.cv04.dream
+  forms:
+    lzh-Hant/standard:
+      text: 莊周夢為胡蝶。
+      tokens: [{surface: 莊周, lexeme: 莊周, readings: {pinyin: zhuāng zhōu, jyutping: zong1 zau1, baxter: tsrjang tsyuw}}, {surface: 夢, lexeme: 夢, readings: {pinyin: mèng, jyutping: mung6, baxter: mjuwngH}},
+        {surface: 為, lexeme: 為, readings: {pinyin: wéi, jyutping: wai4, baxter: hjwe}}, {surface: 胡蝶, lexeme: 胡蝶, readings: {pinyin: hú dié, jyutping: wu4 dip6, baxter: hu dep}}]
+      reverse: 莊周夢為胡蝶
+  translations:
+    en: |-
+      Zhuang Zhou dreamt he was a butterfly.
+      Zhuang Zhou dreamed he was a butterfly.
+      Zhuang Zhou dreamt that he became a butterfly.
+      Zhuangzi dreamed he was a butterfly.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv04.7
+  node: lzh.cv04.dream
+  forms:
+    lzh-Hant/standard:
+      text: 昔者莊周夢為胡蝶。
+      tokens: [{surface: 昔者, lexeme: 昔者, readings: {pinyin: xī zhě, jyutping: sik1 ze2, baxter: sjek tsyaeX}}, {surface: 莊周, lexeme: 莊周, readings: {pinyin: zhuāng zhōu, jyutping: zong1 zau1, baxter: tsrjang
+              tsyuw}}, {surface: 夢, lexeme: 夢, readings: {pinyin: mèng, jyutping: mung6, baxter: mjuwngH}}, {surface: 為, lexeme: 為, readings: {pinyin: wéi, jyutping: wai4, baxter: hjwe}}, {surface: 胡蝶,
+          lexeme: 胡蝶, readings: {pinyin: hú dié, jyutping: wu4 dip6, baxter: hu dep}}]
+      reverse: 昔者莊周夢為胡蝶
+  translations:
+    en: |-
+      Once Zhuang Zhou dreamt he was a butterfly.
+      Once Zhuang Zhou dreamed he was a butterfly.
+      Long ago Zhuang Zhou dreamt that he was a butterfly.
+      Once upon a time Zhuangzi dreamt he was a butterfly.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv04.8
+  node: lzh.cv04.flutter
+  forms:
+    lzh-Hant/standard:
+      text: 栩栩然胡蝶也。
+      tokens: [{surface: 栩栩然, lexeme: 栩栩然, readings: {pinyin: xǔ xǔ rán, jyutping: heoi2 heoi2 jin4, baxter: xjuX xjuX nyen}}, {surface: 胡蝶, lexeme: 胡蝶, readings: {pinyin: hú dié, jyutping: wu4 dip6, baxter: hu
+              dep}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: 栩栩然胡蝶也
+  translations:
+    en: |-
+      A butterfly, fluttering happily.
+      He was a butterfly, fluttering about happily.
+      It was a happy, fluttering butterfly.
+      He was a butterfly flitting gaily about.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv04.9
+  node: lzh.cv04.flutter
+  forms:
+    lzh-Hant/standard:
+      text: 吾志於學。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 志, lexeme: 志, readings: {pinyin: zhì, jyutping: zi3, baxter: tsyiH}}, {surface: 於, lexeme: 於, readings: {
+            pinyin: yú, jyutping: jyu1, baxter: '''jo'}}, {surface: 學, lexeme: 學, readings: {pinyin: xué, jyutping: hok6, baxter: haewk}}]
+      reverse: (吾|我)志於學
+  translations:
+    en: |-
+      I set my heart on learning.
+      I have set my heart on learning.
+      I set my mind on study.
+      My heart is set on learning.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv04.10
+  node: lzh.cv04.flutter
+  forms:
+    lzh-Hant/standard:
+      text: 此適吾志。
+      tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 適, lexeme: 適, readings: {pinyin: shì, jyutping: sik1, baxter: syek}}, {surface: 吾, lexeme: 吾, readings: {
+            pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 志, lexeme: 志, readings: {pinyin: zhì, jyutping: zi3, baxter: tsyiH}}]
+      reverse: 此適(吾|我)志
+  translations:
+    en: |-
+      This suits my wishes.
+      This suits what I want.
+      This is just what I wanted.
+      This accords with my aims.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv04.11
+  node: lzh.cv04.flutter
+  forms:
+    lzh-Hant/standard:
+      text: 王自喻。
+      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 自, lexeme: 自.self, readings: {pinyin: zì, jyutping: zi6, baxter: dzijH}}, {surface: 喻, lexeme: 喻.pleased,
+          readings: {pinyin: yù, jyutping: jyu6, baxter: yuH}}]
+      reverse: 王自喻
+  translations:
+    en: |-
+      The king was pleased with himself.
+      The king is pleased with himself.
+      The king felt glad.
+      The king was happy.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv04.12
+  node: lzh.cv04.flutter
+  forms:
+    lzh-Hant/standard:
+      text: 自喻適志與！
+      tokens: [{surface: 自, lexeme: 自.self, readings: {pinyin: zì, jyutping: zi6, baxter: dzijH}}, {surface: 喻, lexeme: 喻.pleased, readings: {pinyin: yù, jyutping: jyu6, baxter: yuH}}, {surface: 適, lexeme: 適,
+          readings: {pinyin: shì, jyutping: sik1, baxter: syek}}, {surface: 志, lexeme: 志, readings: {pinyin: zhì, jyutping: zi3, baxter: tsyiH}}, {surface: 與, lexeme: 與.yu, readings: {pinyin: yú, jyutping: jyu4,
+            baxter: yo}}]
+      reverse: 自喻適志[與]
+  translations:
+    en: |-
+      How pleased he was, how it suited him!
+      He was pleased with himself and doing as he pleased!
+      How happy he was, and how it suited his heart!
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv04.13
+  node: lzh.cv04.flutter
+  forms:
+    lzh-Hant/standard:
+      text: 不知周也。
+      tokens: [{surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 知, lexeme: 知, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}, {surface: 周, lexeme: 周, readings: {
+            pinyin: zhōu, jyutping: zau1, baxter: tsyuw}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: 不知周[也]
+  translations:
+    en: |-
+      He did not know he was Zhou.
+      He didn't know he was Zhou.
+      He did not know that he was Zhou.
+      He knew nothing of Zhou.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv04.14
+  node: lzh.cv04.awake
+  forms:
+    lzh-Hant/standard:
+      text: 吾覺矣。
+      tokens: [{surface: 吾, lexeme: 吾, readings: {pinyin: wú, jyutping: ng4, baxter: ngu}}, {surface: 覺, lexeme: 覺, readings: {pinyin: jué, jyutping: gok3, baxter: kaewk}}, {surface: 矣, lexeme: 矣, readings: {
+            pinyin: yǐ, jyutping: ji5, baxter: hiX}}]
+      reverse: (吾|我)覺矣
+  translations:
+    en: |-
+      I have woken up.
+      I'm awake.
+      I have woken from my dream.
+      I have realized it.
+      Now I see it.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv04.15
+  node: lzh.cv04.awake
+  forms:
+    lzh-Hant/standard:
+      text: 俄然覺。
+      tokens: [{surface: 俄然, lexeme: 俄然, readings: {pinyin: é rán, jyutping: ngo4 jin4, baxter: nga nyen}}, {surface: 覺, lexeme: 覺, readings: {pinyin: jué, jyutping: gok3, baxter: kaewk}}]
+      reverse: 俄然覺
+  translations:
+    en: |-
+      Suddenly he woke up.
+      All at once he woke up.
+      After a moment he awoke.
+      Suddenly he awoke.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv04.16
+  node: lzh.cv04.awake
+  forms:
+    lzh-Hant/standard:
+      text: 蘧蘧然周也。
+      tokens: [{surface: 蘧蘧然, lexeme: 蘧蘧然, readings: {pinyin: qú qú rán, jyutping: keoi4 keoi4 jin4, baxter: gjo gjo nyen}}, {surface: 周, lexeme: 周, readings: {pinyin: zhōu, jyutping: zau1, baxter: tsyuw}},
+        {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: 蘧蘧然周也
+  translations:
+    en: |-
+      There he was, plainly Zhou.
+      Unmistakably he was Zhou.
+      With a start, he was Zhou.
+      He was solidly Zhou.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv04.17
+  node: lzh.cv04.awake
+  forms:
+    lzh-Hant/standard:
+      text: 俄然覺，則蘧蘧然周也。
+      tokens: [{surface: 俄然, lexeme: 俄然, readings: {pinyin: é rán, jyutping: ngo4 jin4, baxter: nga nyen}}, {surface: 覺, lexeme: 覺, readings: {pinyin: jué, jyutping: gok3, baxter: kaewk}}, {surface: 則,
+          lexeme: 則, readings: {pinyin: zé, jyutping: zak1, baxter: tsok}}, {surface: 蘧蘧然, lexeme: 蘧蘧然, readings: {pinyin: qú qú rán, jyutping: keoi4 keoi4 jin4, baxter: gjo gjo nyen}}, {surface: 周, lexeme: 周,
+          readings: {pinyin: zhōu, jyutping: zau1, baxter: tsyuw}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: 俄然覺則蘧蘧然周也
+  translations:
+    en: |-
+      Suddenly he woke up, and there he was, plainly Zhou.
+      All at once he awoke, and he was unmistakably Zhou.
+      Suddenly he awoke, and with a start he was Zhou.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv04.18
+  node: lzh.cv04.awake
+  forms:
+    lzh-Hant/standard:
+      text: 周之夢也。
+      tokens: [{surface: 周, lexeme: 周, readings: {pinyin: zhōu, jyutping: zau1, baxter: tsyuw}}, {surface: 之, lexeme: 之.de, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 夢, lexeme: 夢,
+          readings: {pinyin: mèng, jyutping: mung6, baxter: mjuwngH}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: 周之夢也
+  translations:
+    en: |-
+      It is Zhou's dream.
+      It's Zhou's dream.
+      It was Zhou's dream.
+      It is the dream of Zhou.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv04.19
+  node: lzh.cv04.awake
+  forms:
+    lzh-Hant/standard:
+      text: 不知周之夢為胡蝶與？
+      tokens: [{surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 知, lexeme: 知, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}, {surface: 周, lexeme: 周, readings: {
+            pinyin: zhōu, jyutping: zau1, baxter: tsyuw}}, {surface: 之, lexeme: 之.de, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 夢, lexeme: 夢, readings: {pinyin: mèng, jyutping: mung6,
+            baxter: mjuwngH}}, {surface: 為, lexeme: 為, readings: {pinyin: wéi, jyutping: wai4, baxter: hjwe}}, {surface: 胡蝶, lexeme: 胡蝶, readings: {pinyin: hú dié, jyutping: wu4 dip6, baxter: hu dep}},
+        {surface: 與, lexeme: 與.yu, readings: {pinyin: yú, jyutping: jyu4, baxter: yo}}]
+      reverse: 不知周之夢為胡蝶[與]
+  translations:
+    en: |-
+      He did not know: had Zhou dreamt he was a butterfly?
+      He didn't know whether Zhou had dreamt he was a butterfly.
+      He did not know if it was Zhou dreaming he was a butterfly.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv04.20
+  node: lzh.cv04.awake
+  forms:
+    lzh-Hant/standard:
+      text: 胡蝶之夢為周與？
+      tokens: [{surface: 胡蝶, lexeme: 胡蝶, readings: {pinyin: hú dié, jyutping: wu4 dip6, baxter: hu dep}}, {surface: 之, lexeme: 之.de, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 夢, lexeme: 夢,
+          readings: {pinyin: mèng, jyutping: mung6, baxter: mjuwngH}}, {surface: 為, lexeme: 為, readings: {pinyin: wéi, jyutping: wai4, baxter: hjwe}}, {surface: 周, lexeme: 周, readings: {pinyin: zhōu, jyutping: zau1,
+            baxter: tsyuw}}, {surface: 與, lexeme: 與.yu, readings: {pinyin: yú, jyutping: jyu4, baxter: yo}}]
+      reverse: 胡蝶之夢為周[與]
+  translations:
+    en: |-
+      Or had a butterfly dreamt it was Zhou?
+      Or was a butterfly dreaming it was Zhou?
+      Was it a butterfly dreaming it was Zhou?
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv04.21
+  node: lzh.cv04.change
+  forms:
+    lzh-Hant/standard:
+      text: 物也。
+      tokens: [{surface: 物, lexeme: 物, readings: {pinyin: wù, jyutping: mat6, baxter: mjut}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      reverse: 物也
+  translations:
+    en: |-
+      It is a thing.
+      It's a thing.
+      They are things.
+      It is an object.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv04.22
+  node: lzh.cv04.change
+  forms:
+    lzh-Hant/standard:
+      text: 天下之物多矣。
+      tokens: [{surface: 天下, lexeme: 天下, readings: {pinyin: tiān xià, jyutping: tin1 haa6, baxter: then haeX}}, {surface: 之, lexeme: 之.de, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 物,
+          lexeme: 物, readings: {pinyin: wù, jyutping: mat6, baxter: mjut}}, {surface: 多, lexeme: 多, readings: {pinyin: duō, jyutping: do1, baxter: ta}}, {surface: 矣, lexeme: 矣, readings: {pinyin: yǐ, jyutping: ji5,
+            baxter: hiX}}]
+      reverse: 天下之物多矣
+  translations:
+    en: |-
+      The things of the world are many.
+      There are many things in the world.
+      The things under Heaven are many.
+      The world's things are many.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv04.23
+  node: lzh.cv04.change
+  forms:
+    lzh-Hant/standard:
+      text: 君子與小人有分。
+      tokens: [{surface: 君子, lexeme: 君子, readings: {pinyin: jūn zǐ, jyutping: gwan1 zi2, baxter: kjun tsiX}}, {surface: 與, lexeme: 與, readings: {pinyin: yǔ, jyutping: jyu5, baxter: yoX}}, {surface: 小人,
+          lexeme: 小人, readings: {pinyin: xiǎo rén, jyutping: siu2 jan4, baxter: sjewX nyin}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 分, lexeme: 分, readings: {
+            pinyin: fèn, jyutping: fan6, baxter: bjunH}}]
+      reverse: 君子與小人有分
+  translations:
+    en: |-
+      There is a distinction between a gentleman and a petty man.
+      Gentlemen and petty men are different.
+      There is a difference between the gentleman and the petty man.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv04.24
+  node: lzh.cv04.change
+  forms:
+    lzh-Hant/standard:
+      text: 周與胡蝶，則必有分矣。
+      tokens: [{surface: 周, lexeme: 周, readings: {pinyin: zhōu, jyutping: zau1, baxter: tsyuw}}, {surface: 與, lexeme: 與, readings: {pinyin: yǔ, jyutping: jyu5, baxter: yoX}}, {surface: 胡蝶, lexeme: 胡蝶, readings: {
+            pinyin: hú dié, jyutping: wu4 dip6, baxter: hu dep}}, {surface: 則, lexeme: 則, readings: {pinyin: zé, jyutping: zak1, baxter: tsok}}, {surface: 必, lexeme: 必, readings: {pinyin: bì, jyutping: bit1,
+            baxter: pjit}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 分, lexeme: 分, readings: {pinyin: fèn, jyutping: fan6, baxter: bjunH}}, {surface: 矣,
+          lexeme: 矣, readings: {pinyin: yǐ, jyutping: ji5, baxter: hiX}}]
+      reverse: 周與胡蝶則必有分矣
+  translations:
+    en: |-
+      Between Zhou and a butterfly there must surely be a distinction.
+      Zhou and the butterfly must surely be different.
+      Between Zhou and the butterfly there must be some difference.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv04.25
+  node: lzh.cv04.change
+  forms:
+    lzh-Hant/standard:
+      text: 物皆化。
+      tokens: [{surface: 物, lexeme: 物, readings: {pinyin: wù, jyutping: mat6, baxter: mjut}}, {surface: 皆, lexeme: 皆, readings: {pinyin: jiē, jyutping: gaai1, baxter: keaj}}, {surface: 化, lexeme: 化, readings: {
+            pinyin: huà, jyutping: faa3, baxter: xwaeH}}]
+      reverse: 物皆化
+  translations:
+    en: |-
+      All things change.
+      Things all change.
+      Everything changes.
+      All things are transformed.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv04.26
+  node: lzh.cv04.change
+  forms:
+    lzh-Hant/standard:
+      text: 此之謂物化。
+      tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 之, lexeme: 之.de, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 謂, lexeme: 謂, readings: {
+            pinyin: wèi, jyutping: wai6, baxter: hjw+jH}}, {surface: 物, lexeme: 物, readings: {pinyin: wù, jyutping: mat6, baxter: mjut}}, {surface: 化, lexeme: 化, readings: {pinyin: huà, jyutping: faa3,
+            baxter: xwaeH}}]
+      reverse: (此|是)之謂物化
+  translations:
+    en: |-
+      This is what is called the transformation of things.
+      This is called the changing of things.
+      This is what they call the transformation of things.
+      This is the transformation of things.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cv04.27
+  node: lzh.cv04.change
+  forms:
+    lzh-Hant/standard:
+      text: 此之謂君子。
+      tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 之, lexeme: 之.de, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 謂, lexeme: 謂, readings: {
+            pinyin: wèi, jyutping: wai6, baxter: hjw+jH}}, {surface: 君子, lexeme: 君子, readings: {pinyin: jūn zǐ, jyutping: gwan1 zi2, baxter: kjun tsiX}}]
+      reverse: (此|是)之謂君子
+  translations:
+    en: |-
+      This is what is called a gentleman.
+      This is what I call a gentleman.
+      That is what is meant by a gentleman.
+      This is what they call a gentleman.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+stories:
+- id: lzh.story.butterfly-dream
+  node: lzh.cv04.story
+  title:
+    en: The butterfly dream (Zhuangzi 2, On Making All Things Equal)
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+  steps:
+  - line:
+      ask: complete
+      gap: lexeme:胡蝶
+      distractors:
+      - lexeme:甲
+      - lexeme:步
+      forms:
+        lzh-Hant/standard:
+          text: 昔者莊周夢為胡蝶，
+          tokens: [{surface: 昔者, lexeme: 昔者, readings: {pinyin: xī zhě, jyutping: sik1 ze2, baxter: sjek tsyaeX}}, {surface: 莊周, lexeme: 莊周, readings: {pinyin: zhuāng zhōu, jyutping: zong1 zau1, baxter: tsrjang
+                  tsyuw}}, {surface: 夢, lexeme: 夢, readings: {pinyin: mèng, jyutping: mung6, baxter: mjuwngH}}, {surface: 為, lexeme: 為, readings: {pinyin: wéi, jyutping: wai4, baxter: hjwe}}, {surface: 胡蝶,
+              lexeme: 胡蝶, readings: {pinyin: hú dié, jyutping: wu4 dip6, baxter: hu dep}}]
+      translations:
+        en: Once Zhuang Zhou dreamt he was a butterfly,
+  - line:
+      forms:
+        lzh-Hant/standard:
+          text: 栩栩然胡蝶也，
+          tokens: [{surface: 栩栩然, lexeme: 栩栩然, readings: {pinyin: xǔ xǔ rán, jyutping: heoi2 heoi2 jin4, baxter: xjuX xjuX nyen}}, {surface: 胡蝶, lexeme: 胡蝶, readings: {pinyin: hú dié, jyutping: wu4 dip6,
+                baxter: hu dep}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      translations:
+        en: a butterfly fluttering happily about,
+  - line:
+      ask: arrange
+      forms:
+        lzh-Hant/standard:
+          text: 自喻適志與！不知周也。
+          tokens: [{surface: 自, lexeme: 自.self, readings: {pinyin: zì, jyutping: zi6, baxter: dzijH}}, {surface: 喻, lexeme: 喻.pleased, readings: {pinyin: yù, jyutping: jyu6, baxter: yuH}}, {surface: 適,
+              lexeme: 適, readings: {pinyin: shì, jyutping: sik1, baxter: syek}}, {surface: 志, lexeme: 志, readings: {pinyin: zhì, jyutping: zi3, baxter: tsyiH}}, {surface: 與, lexeme: 與.yu, readings: {pinyin: yú,
+                jyutping: jyu4, baxter: yo}}, {surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 知, lexeme: 知, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}},
+            {surface: 周, lexeme: 周, readings: {pinyin: zhōu, jyutping: zau1, baxter: tsyuw}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      translations:
+        en: pleased with himself and doing as he liked! He did not know he was Zhou.
+  - choose:
+      prompt:
+        en: How did Zhuang Zhou feel as a butterfly?
+      options:
+      - en: Happy, and he forgot that he was Zhou.
+      - en: Afraid that he would never wake up.
+      - en: Sad that he could not speak.
+      answer: 0
+  - line:
+      ask: complete
+      gap: lexeme:覺
+      distractors:
+      - lexeme:曳
+      - lexeme:鼓
+      forms:
+        lzh-Hant/standard:
+          text: 俄然覺，則蘧蘧然周也。
+          tokens: [{surface: 俄然, lexeme: 俄然, readings: {pinyin: é rán, jyutping: ngo4 jin4, baxter: nga nyen}}, {surface: 覺, lexeme: 覺, readings: {pinyin: jué, jyutping: gok3, baxter: kaewk}}, {surface: 則,
+              lexeme: 則, readings: {pinyin: zé, jyutping: zak1, baxter: tsok}}, {surface: 蘧蘧然, lexeme: 蘧蘧然, readings: {pinyin: qú qú rán, jyutping: keoi4 keoi4 jin4, baxter: gjo gjo nyen}}, {surface: 周,
+              lexeme: 周, readings: {pinyin: zhōu, jyutping: zau1, baxter: tsyuw}}, {surface: 也, lexeme: 也, readings: {pinyin: yě, jyutping: jaa5, baxter: yaeX}}]
+      translations:
+        en: Suddenly he woke up, and there he was, plainly Zhou.
+  - line:
+      ask: arrange
+      forms:
+        lzh-Hant/standard:
+          text: 不知周之夢為胡蝶與？
+          tokens: [{surface: 不, lexeme: 不, readings: {pinyin: bù, jyutping: bat1, baxter: pjuw}}, {surface: 知, lexeme: 知, readings: {pinyin: zhī, jyutping: zi1, baxter: trje}}, {surface: 周, lexeme: 周, readings: {
+                pinyin: zhōu, jyutping: zau1, baxter: tsyuw}}, {surface: 之, lexeme: 之.de, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 夢, lexeme: 夢, readings: {pinyin: mèng, jyutping: mung6,
+                baxter: mjuwngH}}, {surface: 為, lexeme: 為, readings: {pinyin: wéi, jyutping: wai4, baxter: hjwe}}, {surface: 胡蝶, lexeme: 胡蝶, readings: {pinyin: hú dié, jyutping: wu4 dip6, baxter: hu dep}},
+            {surface: 與, lexeme: 與.yu, readings: {pinyin: yú, jyutping: jyu4, baxter: yo}}]
+      translations:
+        en: He did not know whether Zhou had dreamt he was a butterfly,
+  - line:
+      forms:
+        lzh-Hant/standard:
+          text: 胡蝶之夢為周與？
+          tokens: [{surface: 胡蝶, lexeme: 胡蝶, readings: {pinyin: hú dié, jyutping: wu4 dip6, baxter: hu dep}}, {surface: 之, lexeme: 之.de, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 夢,
+              lexeme: 夢, readings: {pinyin: mèng, jyutping: mung6, baxter: mjuwngH}}, {surface: 為, lexeme: 為, readings: {pinyin: wéi, jyutping: wai4, baxter: hjwe}}, {surface: 周, lexeme: 周, readings: {
+                pinyin: zhōu, jyutping: zau1, baxter: tsyuw}}, {surface: 與, lexeme: 與.yu, readings: {pinyin: yú, jyutping: jyu4, baxter: yo}}]
+      translations:
+        en: or a butterfly was dreaming it was Zhou.
+  - choose:
+      prompt:
+        en: What did Zhuang Zhou not know when he woke?
+      options:
+      - en: Whether he was a man who had dreamt he was a butterfly, or a butterfly dreaming it was a man.
+      - en: How long he had been asleep.
+      - en: Where the butterfly had flown.
+      answer: 0
+  - line:
+      forms:
+        lzh-Hant/standard:
+          text: 周與胡蝶，則必有分矣。
+          tokens: [{surface: 周, lexeme: 周, readings: {pinyin: zhōu, jyutping: zau1, baxter: tsyuw}}, {surface: 與, lexeme: 與, readings: {pinyin: yǔ, jyutping: jyu5, baxter: yoX}}, {surface: 胡蝶, lexeme: 胡蝶,
+              readings: {pinyin: hú dié, jyutping: wu4 dip6, baxter: hu dep}}, {surface: 則, lexeme: 則, readings: {pinyin: zé, jyutping: zak1, baxter: tsok}}, {surface: 必, lexeme: 必, readings: {pinyin: bì,
+                jyutping: bit1, baxter: pjit}}, {surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 分, lexeme: 分, readings: {pinyin: fèn, jyutping: fan6, baxter: bjunH}},
+            {surface: 矣, lexeme: 矣, readings: {pinyin: yǐ, jyutping: ji5, baxter: hiX}}]
+      translations:
+        en: Between Zhou and a butterfly there must surely be a distinction.
+  - line:
+      ask: complete
+      gap: lexeme:化
+      distractors:
+      - lexeme:走
+      - lexeme:笑
+      forms:
+        lzh-Hant/standard:
+          text: 此之謂物化。
+          tokens: [{surface: 此, lexeme: 此, readings: {pinyin: cǐ, jyutping: ci2, baxter: tshjeX}}, {surface: 之, lexeme: 之.de, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 謂, lexeme: 謂,
+              readings: {pinyin: wèi, jyutping: wai6, baxter: hjw+jH}}, {surface: 物, lexeme: 物, readings: {pinyin: wù, jyutping: mat6, baxter: mjut}}, {surface: 化, lexeme: 化, readings: {pinyin: huà, jyutping: faa3,
+                baxter: xwaeH}}]
+      translations:
+        en: This is what is called the transformation of things.
+  - choose:
+      prompt:
+        en: What does the story end on?
+      options:
+      - en: Things pass into one another, though there is a distinction between them.
+      - en: Dreams are not to be trusted.
+      - en: Butterflies are wiser than men.
+      answer: 0

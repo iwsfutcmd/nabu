@@ -786,7 +786,11 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - yue's closed-first track: units/cf01-cf12 and cv01-cv08, by its generator (`nabu/notes/yue/closed`: `gen.py` writes
   the characters and each token's Jyutping, then `nabu jyutping`; its own lexemes' readings from lex-yue-closed.yaml,
   since `nabu jyutping` rewrites a form no token writes yet from PyCantonese); docs/rules/yue-closed.md lists every
-  closed lexeme with M&Y's pages. tok has no closed-first track: its whole lexicon is closed.
+  closed lexeme with M&Y's pages.
+- lzh's closed-first track: units/cf01-cf11 and cv01-cv08 (each cv a public-domain passage as its story), by its generator
+  (`nabu/notes/lzh/closed/track`: `gen.py` pins each token's three readings from the course's tokens or its lex-*.yaml,
+  `check.py` checks a spec, `wire.py` writes the track, lexemes and `closed`); docs/rules/lzh-closed.md lists every closed
+  lexeme with Pulleyblank's sections. tok has no closed-first track: its whole lexicon is closed.
 
 ## Chaghatay notes (see docs/adr/0128-0129)
 - courses/chg is Chaghatay (literary Turki), read and written only (no audio; the script facets are its alphabet track's). One

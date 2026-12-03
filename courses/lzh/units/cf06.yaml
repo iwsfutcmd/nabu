@@ -2,7 +2,7 @@
 # Written by the generator in the reference library (nabu/notes/lzh/closed/track); drafted by an LLM, every sentence REVIEW.
 # 以 (Pulleyblank V.6a(i), pp. 47-50); 於, its phrase after the verb, 'than' after an adjective (V.6b(ii), pp. 53-54);
 # 于 (V.6b(i), p. 53); 自, 從, 由 (V.6a(v), pp. 52-53); 為 wèi (V.6a(iv), p. 51); 用 (V.6a(ii), p. 50); final 焉 and the
-# fusion 諸 (V.6b(vi)-(vii), p. 56); 乎 as a coverb (V.6b(iii), p. 54); 如 and 若 'be like' (V.6c, p. 57); 如此 (IX.2b,
+# fusion 諸 (V.6b(vi)-(vii), p. 56); the localizers 上 下 中 前 after a noun (Kroll; added by the integrator); 多少 "how many"; 乎 as a coverb (V.6b(iii), p. 54); 如 and 若 'be like' (V.6c, p. 57); 如此 (IX.2b,
 # p. 86) and 若是 (IX.2j, p. 90), written as two tokens (如 此, 若 是); 爾 'thus' at a sentence's end (IX.2i, p. 90).
 # From the classics: 天無二日 (Mencius 5A/4); 有朋自遠方來 (Analects 1.1); 小人求諸人 (Analects 15.21); 有諸 (Mencius,
 # passim); 吾十有五而志于學 (Analects 2.4); 子非魚，安知魚之樂 (Zhuangzi 17, the Hao bridge).
@@ -31,6 +31,7 @@ nodes:
   kind: lesson
   introduces:
   - lexeme:多
+  - lexeme:焉.there
   - lexeme:諸.fusion
   - lexeme:志
   - lexeme:于
@@ -46,6 +47,14 @@ nodes:
   introduces:
   - lexeme:富
   - lexeme:強
+- id: lzh.cf06.above-below
+  kind: lesson
+  introduces:
+  - lexeme:上
+  - lexeme:中
+  - lexeme:下
+  - lexeme:前
+  - lexeme:多少
 sentences:
 - id: s.cf06.1
   node: lzh.cf06.with-at-from
@@ -376,8 +385,8 @@ sentences:
   forms:
     lzh-Hant/standard:
       text: 有鳥焉。
-      tokens: [{surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 鳥, lexeme: 鳥, readings: {pinyin: niǎo, jyutping: niu5, baxter: tewX}}, {surface: 焉, lexeme: 焉, readings: {
-            pinyin: yān, jyutping: jin1, baxter: '''jen'}}]
+      tokens: [{surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 鳥, lexeme: 鳥, readings: {pinyin: niǎo, jyutping: niu5, baxter: tewX}}, {surface: 焉, lexeme: 焉.there,
+          readings: {pinyin: yān, jyutping: jin4, baxter: hjen}}]
       reverse: 有鳥焉
   translations:
     en: |-
@@ -394,7 +403,7 @@ sentences:
     lzh-Hant/standard:
       text: 有君子焉。
       tokens: [{surface: 有, lexeme: 有, readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 君子, lexeme: 君子, readings: {pinyin: jūn zǐ, jyutping: gwan1 zi2, baxter: kjun tsiX}}, {surface: 焉,
-          lexeme: 焉, readings: {pinyin: yān, jyutping: jin1, baxter: '''jen'}}]
+          lexeme: 焉.there, readings: {pinyin: yān, jyutping: jin4, baxter: hjen}}]
       reverse: 有君子焉
   translations:
     en: |-
@@ -804,6 +813,156 @@ sentences:
       His state is small, but it is rich and strong.
       Though their country is small, it is wealthy and strong.
       Although his state is small, it is both rich and strong.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf06.45
+  node: lzh.cf06.above-below
+  forms:
+    lzh-Hant/standard:
+      text: 山上有鳥。
+      tokens: [{surface: 山, lexeme: 山, readings: {pinyin: shān, jyutping: saan1, baxter: srean}}, {surface: 上, lexeme: 上, readings: {pinyin: shàng, jyutping: soeng6, baxter: dzyangH}}, {surface: 有, lexeme: 有,
+          readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 鳥, lexeme: 鳥, readings: {pinyin: niǎo, jyutping: niu5, baxter: tewX}}]
+      reverse: 山上有鳥
+  translations:
+    en: |-
+      There are birds on the mountain.
+      There is a bird on the mountain.
+      On the mountain there are birds.
+      There are birds on top of the mountain.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf06.46
+  node: lzh.cf06.above-below
+  forms:
+    lzh-Hant/standard:
+      text: 山上多鳥。
+      tokens: [{surface: 山, lexeme: 山, readings: {pinyin: shān, jyutping: saan1, baxter: srean}}, {surface: 上, lexeme: 上, readings: {pinyin: shàng, jyutping: soeng6, baxter: dzyangH}}, {surface: 多, lexeme: 多,
+          readings: {pinyin: duō, jyutping: do1, baxter: ta}}, {surface: 鳥, lexeme: 鳥, readings: {pinyin: niǎo, jyutping: niu5, baxter: tewX}}]
+      reverse: 山上多鳥
+  translations:
+    en: |-
+      There are many birds on the mountain.
+      On the mountain there are many birds.
+      The mountain top has many birds.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf06.47
+  node: lzh.cf06.above-below
+  forms:
+    lzh-Hant/standard:
+      text: 水中有魚。
+      tokens: [{surface: 水, lexeme: 水, readings: {pinyin: shuǐ, jyutping: seoi2, baxter: sywijX}}, {surface: 中, lexeme: 中, readings: {pinyin: zhōng, jyutping: zung1, baxter: trjuwng}}, {surface: 有, lexeme: 有,
+          readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 魚, lexeme: 魚, readings: {pinyin: yú, jyutping: jyu4, baxter: ngjo}}]
+      reverse: 水中有魚
+  translations:
+    en: |-
+      There are fish in the water.
+      There is a fish in the water.
+      In the water there are fish.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf06.48
+  node: lzh.cf06.above-below
+  forms:
+    lzh-Hant/standard:
+      text: 舟中有人。
+      tokens: [{surface: 舟, lexeme: 舟, readings: {pinyin: zhōu, jyutping: zau1, baxter: tsyuw}}, {surface: 中, lexeme: 中, readings: {pinyin: zhōng, jyutping: zung1, baxter: trjuwng}}, {surface: 有, lexeme: 有,
+          readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}]
+      reverse: 舟中有人
+  translations:
+    en: |-
+      There are people in the boat.
+      There is someone in the boat.
+      There is a man in the boat.
+      In the boat there are people.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf06.49
+  node: lzh.cf06.above-below
+  forms:
+    lzh-Hant/standard:
+      text: 山下有水。
+      tokens: [{surface: 山, lexeme: 山, readings: {pinyin: shān, jyutping: saan1, baxter: srean}}, {surface: 下, lexeme: 下, readings: {pinyin: xià, jyutping: haa6, baxter: haeX}}, {surface: 有, lexeme: 有,
+          readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 水, lexeme: 水, readings: {pinyin: shuǐ, jyutping: seoi2, baxter: sywijX}}]
+      reverse: 山下有水
+  translations:
+    en: |-
+      There is water at the foot of the mountain.
+      Below the mountain there is water.
+      At the foot of the mountain there is water.
+      There is a river below the mountain.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf06.50
+  node: lzh.cf06.above-below
+  forms:
+    lzh-Hant/standard:
+      text: 舟下有魚。
+      tokens: [{surface: 舟, lexeme: 舟, readings: {pinyin: zhōu, jyutping: zau1, baxter: tsyuw}}, {surface: 下, lexeme: 下, readings: {pinyin: xià, jyutping: haa6, baxter: haeX}}, {surface: 有, lexeme: 有, readings: {
+            pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 魚, lexeme: 魚, readings: {pinyin: yú, jyutping: jyu4, baxter: ngjo}}]
+      reverse: 舟下有魚
+  translations:
+    en: |-
+      There are fish under the boat.
+      There is a fish under the boat.
+      Under the boat there are fish.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf06.51
+  node: lzh.cf06.above-below
+  forms:
+    lzh-Hant/standard:
+      text: 王前有人。
+      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 前, lexeme: 前, readings: {pinyin: qián, jyutping: cin4, baxter: dzen}}, {surface: 有, lexeme: 有,
+          readings: {pinyin: yǒu, jyutping: jau5, baxter: hjuwX}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4, baxter: nyin}}]
+      reverse: 王前有人
+  translations:
+    en: |-
+      There is a man in front of the king.
+      There is someone before the king.
+      Before the king there is a man.
+      In front of the king there are people.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf06.52
+  node: lzh.cf06.above-below
+  forms:
+    lzh-Hant/standard:
+      text: 王之前無人。
+      tokens: [{surface: 王, lexeme: 王, readings: {pinyin: wáng, jyutping: wong4, baxter: hjwang}}, {surface: 之, lexeme: 之.de, readings: {pinyin: zhī, jyutping: zi1, baxter: tsyi}}, {surface: 前, lexeme: 前,
+          readings: {pinyin: qián, jyutping: cin4, baxter: dzen}}, {surface: 無, lexeme: 無, readings: {pinyin: wú, jyutping: mou4, baxter: mju}}, {surface: 人, lexeme: 人, readings: {pinyin: rén, jyutping: jan4,
+            baxter: nyin}}]
+      reverse: 王[之]前無人
+  translations:
+    en: |-
+      There is no one in front of the king.
+      There is nobody before the king.
+      No one is in front of the king.
+      Before the king there is no one.
+  provenance:
+    author: llm:claude@lzh-closed-first-v1
+    status: draft
+- id: s.cf06.53
+  node: lzh.cf06.above-below
+  forms:
+    lzh-Hant/standard:
+      text: 山中鳥多少？
+      tokens: [{surface: 山, lexeme: 山, readings: {pinyin: shān, jyutping: saan1, baxter: srean}}, {surface: 中, lexeme: 中, readings: {pinyin: zhōng, jyutping: zung1, baxter: trjuwng}}, {surface: 鳥, lexeme: 鳥,
+          readings: {pinyin: niǎo, jyutping: niu5, baxter: tewX}}, {surface: 多少, lexeme: 多少, readings: {pinyin: duō shǎo, jyutping: do1 siu2, baxter: ta syewX}}]
+      reverse: 山中鳥多少
+  translations:
+    en: |-
+      How many birds are there in the mountains?
+      How many birds are in the mountains?
+      How many birds are there on the mountain?
   provenance:
     author: llm:claude@lzh-closed-first-v1
     status: draft
