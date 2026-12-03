@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
-<!-- What the rules make, and what is stored: a companion to How Nabu works (§4), from nabu forms on every course, 2026-12-03. Self-contained. -->
+<!-- How each word is accounted for: a companion to How Nabu works (§4), from nabu forms on every course, 2026-12-03. Self-contained. -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nabu: what the rules make, and what is stored</title>
+<title>Nabu: how each word is accounted for</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;0,800;1,400&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Nastaliq+Urdu&family=Noto+Serif+Hebrew:wght@400;600&family=Noto+Sans+TC:wght@400;600&family=Noto+Serif+TC:wght@400&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
@@ -130,13 +130,14 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--muted);font-size:14.5px}
 <header class="hero band">
 <div class="wrap hero-grid">
 <div>
-<h1>What the rules make, and what is stored</h1>
-<p class="lede">Every word a Nabu course writes is checked against its language's rules. Most come out of the rules exactly. The rest come from a form stored in the lexicon. <b>A stored form is either a true irregular, kept for good, or a gap the rules don't cover yet.</b> Spanish stores many words because its most frequent words are irregular. Biblical Hebrew stores many because its rules are unfinished. Lebanese Arabic stores few because its rules were written first and most thoroughly.</p>
+<h1>How each word is accounted for</h1>
+<p class="lede">A Nabu course writes every word itself; the rules never write a token. The compiler checks that each token agrees with the lexicon. A token can agree in three ways. It may be a single lexeme in its own form, with nothing to work out. It may be several lexemes merged, where the rules give exactly what the course wrote. Or it may need a form stored in the lexicon. <b>A stored form is either a true irregular, kept for good, or a gap the rules don't cover yet.</b> Spanish stores many words because its most frequent words are irregular. Biblical Hebrew stores many because its rules are unfinished. Lebanese Arabic stores few because its rules were written first and most thoroughly.</p>
 <p class="asof">Counts from <code style="background:transparent;color:inherit">nabu forms</code> on all fourteen courses, main at <code style="background:transparent;color:inherit">41b2df5b</code>, 2026-12-03. A companion to §4 of <i>How Nabu works</i>.</p>
 </div>
 <div class="figs">
 <div class="fig-n"><b>76,357</b><span>tokens checked, once per orthography they're written in</span></div>
-<div class="fig-n"><b>91%</b><span>made by the rules exactly</span></div>
+<div class="fig-n"><b>54%</b><span>a single lexeme in its own form: no rule involved</span></div>
+<div class="fig-n"><b>37%</b><span>several lexemes merged, matching what the rules give</span></div>
 <div class="fig-n"><b>5,569</b><span>from a listed form: true irregulars, stored for good</span></div>
 <div class="fig-n red"><b>1,293</b><span>from a pinned form: rule debt, 82% of it in Biblical Hebrew</span></div>
 <div class="fig-n"><b>0</b><span>unaccounted: the build would fail</span></div>
@@ -152,7 +153,7 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--muted);font-size:14.5px}
 <li><b>Merge</b>The token's lexemes are merged: a base plus whatever brings its tense, person, case or number. Spanish <span lang="es">tengo</span> is <code>tener</code> + <code>pres</code> + <code>1sg</code>.</li>
 <li><b>Realise</b>The language's rules, in <code>language.yaml</code>, build the word's underlying form from the base's lexical form and each lexeme's allomorph. Core <code>realiseToken</code> does it; Python never does.</li>
 <li><b>Spell</b>Each orthography's <code>spell</code> writes that form out: Arabic script and Arabizi for apc, pointed Hebrew for hbo.</li>
-<li><b>Compare</b>The spelling must be what the course writes. If it is, the token is <b>made by the rules</b>.</li>
+<li><b>Compare</b>The spelling must be what the course writes. A token that is one lexeme with nothing merged (a preposition, a Chinese character, a noun in its lemma) passes through these steps unchanged: its own form is checked against itself. A token of several lexemes is where the rules are actually tested.</li>
 </ol>
 <p>When the rules don't give the course's spelling, the compiler looks in the lexicon for a stored form of that lexeme in that cell. There are two kinds:</p>
 <div class="cols">
@@ -167,24 +168,24 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--muted);font-size:14.5px}
 <h2><span class="num">§2</span>Every course, today</h2>
 <p class="point">The last two columns are the ones to read apart: listed counts true irregulars, and pinned counts what the rules still owe.</p>
 <div class="tbl"><table>
-<thead><tr><th>Course</th><th class="n">Tokens</th><th class="n">By rules</th><th class="n">Listed (forms)</th><th class="n">Pinned (forms)</th><th>What's stored</th></tr></thead>
+<thead><tr><th>Course</th><th class="n">Tokens</th><th class="n">One lexeme, own form</th><th class="n">Merged, rules agree</th><th class="n">Listed (forms)</th><th class="n">Pinned (forms)</th><th>What's stored</th></tr></thead>
 <tbody>
-<tr><td><b>es</b> Spanish</td><td class="n">13,051</td><td class="n">11,509</td><td class="n">1,506 (104)</td><td class="n">36 (7)</td><td>The article's <span lang="es">la, los, las</span>; <span lang="es">ser, estar, ir, haber</span> and other irregular verbs; pinned: the phrase <span lang="es">tener que</span></td></tr>
-<tr><td><b>apc</b> Lebanese Arabic</td><td class="n">12,125</td><td class="n">11,936</td><td class="n">22 (9)</td><td class="n">167 (27)</td><td>Broken plurals and fixed phrases (§3)</td></tr>
-<tr><td><b>yue</b> Cantonese</td><td class="n">7,562</td><td class="n">all</td><td class="n">0</td><td class="n">0</td><td>Nothing inflects</td></tr>
-<tr><td><b>tok</b> Toki Pona</td><td class="n">5,330</td><td class="n">all</td><td class="n">0</td><td class="n">0</td><td>Nothing inflects</td></tr>
-<tr><td><b>mnc</b> Manchu</td><td class="n">5,236</td><td class="n">4,676</td><td class="n">560 (34)</td><td class="n">0</td><td>The verb <span lang="mnc-Latn">bimbi</span> "be" and the pronouns (<span lang="mnc-Latn">bi, si</span> …)</td></tr>
-<tr><td><b>lzh</b> Classical Chinese</td><td class="n">5,164</td><td class="n">all</td><td class="n">0</td><td class="n">0</td><td>Nothing inflects</td></tr>
-<tr><td><b>uz</b> Uzbek</td><td class="n">4,834</td><td class="n">4,830</td><td class="n">2 (1)</td><td class="n">2 (1)</td><td>Almost nothing: agglutinative and regular</td></tr>
-<tr><td><b>sk</b> Slovak</td><td class="n">4,330</td><td class="n">3,145</td><td class="n">1,185 (177)</td><td class="n">0</td><td><span lang="sk">byť</span> (604), <span lang="sk">ísť</span>, <span lang="sk">chcieť</span>, the pronouns (<span lang="sk">ten, on, ty, čo</span>)</td></tr>
-<tr><td><b>mr</b> Marathi</td><td class="n">4,092</td><td class="n">3,028</td><td class="n">1,064 (92)</td><td class="n">0</td><td>The copula (502: <span lang="mr">आहे</span> and its forms), the pronouns <span lang="mr">तो, मी, हा</span>, <span lang="mr">येणे</span> "come"</td></tr>
-<tr><td><b>chg</b> Chaghatay</td><td class="n">3,977</td><td class="n">3,964</td><td class="n">13 (4)</td><td class="n">0</td><td>The stems of <span lang="chg-Latn">män</span> and <span lang="chg-Latn">sän</span>; scribes' spellings are free variants</td></tr>
-<tr><td><b>fa</b> Persian</td><td class="n">3,709</td><td class="n">3,382</td><td class="n">327 (99)</td><td class="n">0</td><td>Present-tense verbs with <span lang="fa" dir="rtl">می&#x200C;</span>, <span lang="fa" dir="rtl">داشتن</span>, <span lang="fa" dir="rtl">بودن</span>, negatives</td></tr>
-<tr><td><b>hbo</b> Biblical Hebrew</td><td class="n">3,594</td><td class="n">2,461</td><td class="n">67 (11)</td><td class="n">1,066 (294)</td><td>Noun stems, plurals and constructs, weak verbs, the divine name (§3)</td></tr>
-<tr><td><b>bar</b> South Tyrolean</td><td class="n">2,071</td><td class="n">1,669</td><td class="n">397 (57)</td><td class="n">5 (2)</td><td><span lang="bar">sein</span>, <span lang="bar">hobm</span>, the article <span lang="bar">der</span>, pronouns</td></tr>
-<tr><td><b>grc</b> Attic Greek</td><td class="n">1,282</td><td class="n">839</td><td class="n">426 (82)</td><td class="n">17 (5)</td><td>Irregular verbs (<span lang="grc">εἰμί, οἶδα</span>), the article, pronouns</td></tr>
+<tr><td><b>es</b> Spanish</td><td class="n">13,051</td><td class="n">5,573</td><td class="n">5,936</td><td class="n">1,506 (104)</td><td class="n">36 (7)</td><td>The article's <span lang="es">la, los, las</span>; <span lang="es">ser, estar, ir, haber</span> and other irregular verbs; pinned: the phrase <span lang="es">tener que</span></td></tr>
+<tr><td><b>apc</b> Lebanese Arabic</td><td class="n">12,125</td><td class="n">5,461</td><td class="n">6,475</td><td class="n">22 (9)</td><td class="n">167 (27)</td><td>Broken plurals and fixed phrases (§3)</td></tr>
+<tr><td><b>yue</b> Cantonese</td><td class="n">7,562</td><td class="n">7,192</td><td class="n">370</td><td class="n">0</td><td class="n">0</td><td>Nothing inflects</td></tr>
+<tr><td><b>tok</b> Toki Pona</td><td class="n">5,330</td><td class="n">5,330</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td>Nothing inflects</td></tr>
+<tr><td><b>mnc</b> Manchu</td><td class="n">5,236</td><td class="n">3,752</td><td class="n">924</td><td class="n">560 (34)</td><td class="n">0</td><td>The verb <span lang="mnc-Latn">bimbi</span> "be" and the pronouns (<span lang="mnc-Latn">bi, si</span> …)</td></tr>
+<tr><td><b>lzh</b> Classical Chinese</td><td class="n">5,164</td><td class="n">5,164</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td>Nothing inflects</td></tr>
+<tr><td><b>uz</b> Uzbek</td><td class="n">4,834</td><td class="n">1,328</td><td class="n">3,502</td><td class="n">2 (1)</td><td class="n">2 (1)</td><td>Almost nothing: agglutinative and regular</td></tr>
+<tr><td><b>sk</b> Slovak</td><td class="n">4,330</td><td class="n">1,219</td><td class="n">1,926</td><td class="n">1,185 (177)</td><td class="n">0</td><td><span lang="sk">byť</span> (604), <span lang="sk">ísť</span>, <span lang="sk">chcieť</span>, the pronouns (<span lang="sk">ten, on, ty, čo</span>)</td></tr>
+<tr><td><b>mr</b> Marathi</td><td class="n">4,092</td><td class="n">1,299</td><td class="n">1,729</td><td class="n">1,064 (92)</td><td class="n">0</td><td>The copula (502: <span lang="mr">आहे</span> and its forms), the pronouns <span lang="mr">तो, मी, हा</span>, <span lang="mr">येणे</span> "come"</td></tr>
+<tr><td><b>chg</b> Chaghatay</td><td class="n">3,977</td><td class="n">905</td><td class="n">3,059</td><td class="n">13 (4)</td><td class="n">0</td><td>The stems of <span lang="chg-Latn">män</span> and <span lang="chg-Latn">sän</span>; scribes' spellings are free variants</td></tr>
+<tr><td><b>fa</b> Persian</td><td class="n">3,709</td><td class="n">2,390</td><td class="n">992</td><td class="n">327 (99)</td><td class="n">0</td><td>Present-tense verbs with <span lang="fa" dir="rtl">می&#x200C;</span>, <span lang="fa" dir="rtl">داشتن</span>, <span lang="fa" dir="rtl">بودن</span>, negatives</td></tr>
+<tr><td><b>hbo</b> Biblical Hebrew</td><td class="n">3,594</td><td class="n">541</td><td class="n">1,920</td><td class="n">67 (11)</td><td class="n">1,066 (294)</td><td>Noun stems, plurals and constructs, weak verbs, the divine name (§3)</td></tr>
+<tr><td><b>bar</b> South Tyrolean</td><td class="n">2,071</td><td class="n">610</td><td class="n">1,059</td><td class="n">397 (57)</td><td class="n">5 (2)</td><td><span lang="bar">sein</span>, <span lang="bar">hobm</span>, the article <span lang="bar">der</span>, pronouns</td></tr>
+<tr><td><b>grc</b> Attic Greek</td><td class="n">1,282</td><td class="n">364</td><td class="n">475</td><td class="n">426 (82)</td><td class="n">17 (5)</td><td>Irregular verbs (<span lang="grc">εἰμί, οἶδα</span>), the article, pronouns</td></tr>
 </tbody></table></div>
-<p class="note">Tokens are counted once per orthography, so a course written in two scripts (apc, uz, mnc, tok) counts each word twice. The number in brackets is how many forms the lexicon stores; the number before it is how many tokens use them. The fa, bar, grc, sk and mr notes summarize their <code>docs/rules/&lt;lang&gt;.md</code>; the es, apc and hbo ones are taken apart below.</p>
+<p class="note">Tokens are counted once per orthography, so a course written in two scripts (apc, uz, mnc, tok) counts each word twice. yue's 370 merged tokens are compounds written as one token (<span lang="yue">禮拜六</span>, <span lang="yue">呢本</span>), which put words side by side and merge nothing. hbo's 1,920 include 199 single lexemes changed by a rule (a word in pause). The number in brackets is how many forms the lexicon stores; the number before it is how many tokens use them. The fa, bar, grc, sk and mr notes summarize their <code>docs/rules/&lt;lang&gt;.md</code>; the es, apc and hbo ones are taken apart below.</p>
 </div></section>
 
 <section class="ch" id="three"><div class="wrap">
@@ -242,7 +243,7 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--muted);font-size:14.5px}
 </main>
 
 <footer class="band"><div class="wrap">
-<p class="note">Measured with <code>cd pipeline &amp;&amp; uv run nabu forms ../courses/&lt;id&gt;</code> on each course: its "Tokens" line, and its "By a pinned or listed form" list summed by status and by lexeme. The grouping of hbo's pinned tokens is by the cell each form fills. Background: <code>docs/rules/&lt;lang&gt;.md</code>, <code>docs/rules-design.md</code>, ADRs 0158, 0159 and 0167. A snapshot: rerun the command rather than trusting these numbers after the lexicons change.</p>
+<p class="note">Measured with <code>cd pipeline &amp;&amp; uv run nabu forms ../courses/&lt;id&gt;</code> on each course: its "Tokens" line, and its "By a pinned or listed form" list summed by status and by lexeme. Tokens the rules give exactly ("given exactly") are split by how many lexemes the token lists (its merged lexemes included) and whether a rule changed it. The grouping of hbo's pinned tokens is by the cell each form fills. Background: <code>docs/rules/&lt;lang&gt;.md</code>, <code>docs/rules-design.md</code>, ADRs 0158, 0159 and 0167. A snapshot: rerun the command rather than trusting these numbers after the lexicons change.</p>
 </div></footer>
 </body>
 </html>
