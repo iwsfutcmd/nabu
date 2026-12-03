@@ -201,8 +201,9 @@ COURSE_READINGS = {
     "咪": "mai6",
     "阿": "aa3",
 }
-#: Words an accept set writes that no token of the course does, read as a whole where the characters
-#: alone would be read otherwise (到 dou3 "to, arrive", but 見到 gin3 dou2 "see", its tone changed). REVIEW
+#: Words an accept set writes that no token of the course does, read as a whole where the
+#: characters alone would be read otherwise (到 dou3 "to, arrive", but 見到 gin3 dou2 "see", its
+#: tone changed). REVIEW
 COURSE_WORDS = {
     "見到": "gin3 dou2",
 }

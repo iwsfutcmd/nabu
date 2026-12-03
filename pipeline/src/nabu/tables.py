@@ -78,7 +78,8 @@ def hant_exemplars() -> set[str]:
 
 
 def hk_extras() -> set[str]:
-    """The yue profile's `exemplarsExtra`: characters HK Cantonese writes that CLDR does not list (REVIEW there)."""
+    """The yue profile's `exemplarsExtra`: characters HK Cantonese writes that CLDR does not list
+    (REVIEW there)."""
     import yaml
 
     profile = yaml.safe_load((PROFILES / "yue-Hant-HK.standard.yaml").read_text(encoding="utf-8"))
@@ -89,8 +90,8 @@ def hans_only() -> dict[str, Any]:
     """Characters that occur only in Simplified writing: S→T keys never used as a Traditional form.
 
     OpenCC's Traditional is the orthodox (Kangxi) standard, so HK and TW standard forms (群 床 峰)
-    and characters HK Cantonese writes as they are (晒 saai3, 吓 haa5 beside 嚇) look Simplified to it.
-    Anything in HKVariants or TWVariants, in CLDR's yue_Hant exemplars or in the yue profile's
+    and characters HK Cantonese writes as they are (晒 saai3, 吓 haa5 beside 嚇) look Simplified to
+    it. Anything in HKVariants or TWVariants, in CLDR's yue_Hant exemplars or in the yue profile's
     `exemplarsExtra`, is therefore not Simplified-only.
     """
     pairs = opencc_pairs("STCharacters.txt")
