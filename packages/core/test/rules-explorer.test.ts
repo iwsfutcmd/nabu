@@ -22,8 +22,13 @@ const sourceOf = (lang: string, orthographies: readonly string[]): LexiconSource
     profiles: Object.fromEntries(orthographies.map((o) => [o, yaml(`profiles/${o.replace("/", ".")}.yaml`)])),
   }) as LexiconSource;
 
-const apc = (): RulesExplorer => rulesExplorer(loadCourse("apc", "apc-Arab/standard"), sourceOf("apc", ["apc-Arab/standard", "apc-Latn/arabizi"]));
-const hbo = (): RulesExplorer => rulesExplorer(loadCourse("hbo"), sourceOf("hbo", ["hbo-Hebr/tiberian"]));
+/** Each explorer built once a file: no test changes what it is given (every field is readonly). */
+const once = (make: () => RulesExplorer): (() => RulesExplorer) => {
+  let made: RulesExplorer | undefined;
+  return () => (made ??= make());
+};
+const apc = once(() => rulesExplorer(loadCourse("apc", "apc-Arab/standard"), sourceOf("apc", ["apc-Arab/standard", "apc-Latn/arabizi"])));
+const hbo = once(() => rulesExplorer(loadCourse("hbo"), sourceOf("hbo", ["hbo-Hebr/tiberian"])));
 
 const ask = (base: string, feats: ExploreRequest["feats"], more: Partial<ExploreRequest> = {}): ExploreRequest => ({ base, feats, before: [], after: [], ...EXPLORE_DEFAULTS, ...more });
 
@@ -150,7 +155,7 @@ describe("encodeExplore and decodeExplore", () => {
 });
 
 describe("a cell's defaults", () => {
-  const es = (): RulesExplorer => rulesExplorer(loadCourse("es"), sourceOf("es", ["es-Latn/standard"]));
+  const es = once(() => rulesExplorer(loadCourse("es"), sourceOf("es", ["es-Latn/standard"])));
   const lexeme = (x: RulesExplorer, id: string) => {
     const found = x.lexemes.find((l) => l.row.id.id === id);
     if (found === undefined) throw new Error(id);
@@ -258,7 +263,7 @@ describe("what may be written with a base", () => {
 });
 
 describe("clitic slots (ADR 0166: fa)", () => {
-  const fa = (): RulesExplorer => rulesExplorer(loadCourse("fa", "fa-Arab/standard"), sourceOf("fa", ["fa-Arab/standard", "fa-Latn/transcription"]));
+  const fa = once(() => rulesExplorer(loadCourse("fa", "fa-Arab/standard"), sourceOf("fa", ["fa-Arab/standard", "fa-Latn/transcription"])));
   const offered = (x: RulesExplorer, request: ExploreRequest): readonly string[] => addable(x, request).map((l) => l.row.id.id);
   const after = (...ids: readonly string[]): Partial<ExploreRequest> => ({ after: ids.map((id) => ({ lexeme: `lexeme:${id}` })) });
   const POSS = ["poss-1sg", "poss-2sg", "poss-3sg", "poss-1pl", "poss-2pl", "poss-3pl"].map((id) => `lexeme:${id}`);

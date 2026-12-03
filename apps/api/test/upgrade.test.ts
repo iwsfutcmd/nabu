@@ -20,7 +20,7 @@ import type {
   SessionStartedV1,
 } from "@nabu/schema";
 import { asc, eq } from "drizzle-orm";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { createAccounts } from "../src/accounts.ts";
 import { createApp, type App } from "../src/app.ts";
 import type { Database } from "../src/db/index.ts";
@@ -32,12 +32,16 @@ import { testDatabase } from "./database.ts";
 let database: Database;
 let app: App;
 
-// Each test gets its own database: the job reads every user's rows, so counts stay the test's own.
-beforeEach(async () => {
+// One database a file; the job reads every user's rows, so each test starts with no events stored
+// and counts stay the test's own (accounts differ by name; no other table is read across users).
+beforeAll(async () => {
   database = await testDatabase();
   app = createApp({ db: database.db, accounts: createAccounts(database.db) });
 });
-afterEach(async () => database.close());
+beforeEach(async () => {
+  await database.db.delete(events);
+});
+afterAll(async () => database.close());
 
 const json = (body: unknown, token: string): RequestInit => ({
   method: "POST",

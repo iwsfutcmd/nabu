@@ -316,7 +316,13 @@ describe("tone cards, from clips a person confirmed (ADR 0046, 0125)", () => {
     const view = withS8(clip({ confirmed: true }));
     const none = (plans: readonly SessionPlan[], why: string): void => expect(toneCards(plans).flat().map((e) => e.id), why).toEqual([]);
     // The courses as committed: no lesson of any walk plans one, with or without the app's support.
-    none(yueLessons(walked("yue").course, { speech: tones }), "committed yue clips");
+    const committed = yueLessons(walked("yue").course, { speech: tones });
+    none(committed, "committed yue clips");
+    // Without a speech server (speechSupportOf(yue, 0)), Cantonese speaking stays self-rated (ADR 0093):
+    // what learner.test.ts once checked on a walk of its own.
+    expect(templatesOf(committed)).toContain("speak.tier-0");
+    expect(templatesOf(committed)).not.toContain("speak");
+    expect(templatesOf(committed)).not.toContain("listen-speak");
     expect(COURSES.some(([id, orthography]) => plannedCards(walked(id, orthography).sessions).some(({ ex }) => ex.template === "tone-identify"))).toBe(false);
     // The first lessons, up to the one that teaches 係！ and a few after it.
     const first = 8;

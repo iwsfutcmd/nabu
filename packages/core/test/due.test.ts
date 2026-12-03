@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
 import { askable, creditedKeys, lastingExclusions } from "../src/learner/due.ts";
 import { cardKey, dueFacets, emptyLearnerState, learnedWords, parseCardKey, plan, replay, type LearnerState, type SessionPlan } from "../src/learner/index.ts";
 import { kindOf, lessonNodes, LISTENING, scriptNodes, TEMPLATES, type CourseView, type Exercise, type TemplateId } from "../src/lesson/index.ts";
-import { eventFactory, loadCourse, manifestOf } from "./learner-fixtures.ts";
+import { eventFactory, loadCourse, manifestOf, type EventFactory } from "./learner-fixtures.ts";
 
 /** Every fixture course in each of its orthographies, and Classical Chinese read in Baxter as well. */
 const RUNS: readonly { readonly id: string; readonly orthography: string; readonly reading?: SchemeId }[] = [
@@ -31,10 +31,17 @@ interface Learner {
   readonly take: (request: { mode: "lesson"; node: string } | { mode: "review" }, at: string, seed: number, missEvery?: number) => SessionPlan;
 }
 
-const learner = (id: string, orthography: string, reading?: SchemeId): Learner => {
-  const course = loadCourse(id, orthography);
-  const events = eventFactory(course, manifestOf(id).id);
-  const log: LearnerEvent[] = [];
+/** What a learner starts from: its course, the factory its events come from, and the log so far. */
+interface Start {
+  readonly course: CourseView;
+  readonly events: EventFactory;
+  readonly log: readonly LearnerEvent[];
+}
+
+const learner = (id: string, orthography: string, reading?: SchemeId, from?: Start): Learner => {
+  const course = from?.course ?? loadCourse(id, orthography);
+  const events = from?.events ?? eventFactory(course, manifestOf(id).id);
+  const log: LearnerEvent[] = [...(from?.log ?? [])];
   const state = (): LearnerState => replay(log);
   return {
     course,
@@ -57,6 +64,26 @@ const eightLessons = (l: Learner): void => {
   lessonNodes(l.course)
     .slice(0, 8)
     .forEach(({ node }, i) => l.take({ mode: "lesson", node: node.id }, `2026-03-0${String(1 + Math.floor(i / 2))}T${i % 2 === 0 ? "09" : "19"}:00:00.000Z`, 3 + i));
+};
+
+const afterEight = new Map<string, Start>();
+/**
+ * A learner after eightLessons, the lessons planned once a run and shared by the tests that start
+ * there: each gets its own copy of the log. They share the event factory, whose ids only count up,
+ * so no two events of one log share an id.
+ */
+const learnerAfterEight = (id: string, orthography: string, reading?: SchemeId): Learner => {
+  const key = `${id} ${orthography} ${reading ?? ""}`;
+  let from = afterEight.get(key);
+  if (from === undefined) {
+    const course = loadCourse(id, orthography);
+    const events = eventFactory(course, manifestOf(id).id);
+    const l = learner(id, orthography, reading, { course, events, log: [] });
+    eightLessons(l);
+    from = { course, events, log: [...l.log] };
+    afterEight.set(key, from);
+  }
+  return learner(id, orthography, reading, from);
 };
 
 /** Review number k on 5 April, five minutes apart. */
@@ -96,8 +123,7 @@ describe("letters stay out of reviews (ADR 0149)", () => {
 describe("reviews clear what is due (every fixture course and orthography)", () => {
   for (const { id, orthography, reading } of RUNS) {
     it(`${id} ${orthography}${reading === undefined ? "" : ` read in ${reading}`}: each review lowers what is due, until nothing is`, () => {
-      const l = learner(id, orthography, reading);
-      eightLessons(l);
+      const l = learnerAfterEight(id, orthography, reading);
       const start = dueNow(l, reviewAt(0));
       expect(start.length, "something is due a month later").toBeGreaterThan(0);
       // A review has at least SESSION_MIN cards, aimed at due facets not yet exercised while it can
@@ -127,8 +153,7 @@ describe("reviews clear what is due (every fixture course and orthography)", () 
 describe("a learner who misses some cards does not loop", () => {
   for (const { id, orthography, reading } of RUNS) {
     it(`${id} ${orthography}${reading === undefined ? "" : ` read in ${reading}`}: two reviews answered right in a row are not the same cards while something is due`, () => {
-      const l = learner(id, orthography, reading);
-      eightLessons(l);
+      const l = learnerAfterEight(id, orthography, reading);
       let k = 0;
       for (let round = 0; round < 3; round++) {
         k += 1;

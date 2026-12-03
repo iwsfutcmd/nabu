@@ -64,23 +64,8 @@ describe("orthography profiles in /profiles", () => {
   }
 });
 
-describe("reading schemes in /profiles/schemes (ADR 0109)", () => {
-  const validate = makeAjv().getSchema(ID("reading-scheme.schema.json"))!;
-  const paths = filesIn(join(PROFILES_DIR, "schemes"));
-  for (const path of paths) {
-    it(`${path.slice(ROOT.length + 1)} is valid and named by its id`, () => {
-      const data = load(path);
-      const ok = validate(data);
-      expect(validate.errors ?? []).toEqual([]);
-      expect(ok).toBe(true);
-      expect(`${(data as { id: string }).id}.yaml`).toBe(path.split("/").at(-1));
-    });
-  }
-  it("are what @nabu/schema/schemes carries (pnpm codegen)", () => {
-    const generated = JSON.parse(readFileSync(resolve(import.meta.dirname, "../src/generated/schemes.json"), "utf8")) as unknown;
-    expect(generated).toEqual(paths.map(load));
-  });
-});
+// Reading schemes (profiles/schemes) are validated, held to their file names and written into
+// src/generated/schemes.json by scripts/codegen.ts; CI's `pnpm codegen:check` runs it and diffs the output.
 
 describe("fixture courses in /courses", () => {
   const ajv = makeAjv();

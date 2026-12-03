@@ -9,12 +9,11 @@ const RLO = "\u202E";
 
 describe("en catalog", () => {
   const catalog = sourceCatalog();
-  it.each(Object.entries(catalog.messages))("%s parses as MF2 and has a translator note", (_id, entry) => {
-    expect(() => parseMessage(entry.message)).not.toThrow();
-    expect(entry.description?.length ?? 0).toBeGreaterThan(10);
-  });
-  it("contains no hand-inserted bidi controls (MF2 isolates placeholders)", () => {
-    for (const { message } of Object.values(catalog.messages)) expect(message).not.toMatch(/[\u200E\u200F\u202A-\u202E\u2066-\u2069]/);
+  // That each message parses as MF2 and holds no bidi controls is the catalog check's (src/check.ts), which
+  // test/check.test.ts runs on this catalog ("passes the source catalog") and CI runs as `pnpm check:catalogs`.
+  it("gives every message a translator note", () => {
+    const short = Object.entries(catalog.messages).filter(([, entry]) => (entry.description?.length ?? 0) <= 10).map(([id]) => id);
+    expect(short).toEqual([]);
   });
 });
 
