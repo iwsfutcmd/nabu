@@ -1,0 +1,548 @@
+# yue's closed-first track (ADR 0162), vocabulary unit 6: the weather, typhoons, and going out: hiking, swimming,
+# the beach, making plans. New sentences and a drafted story.
+# Written by the track's generator (reference library: nabu/notes/yue/closed); drafted by an LLM, every sentence REVIEW.
+id: cv06
+title:
+  en: Weather and weekends
+cefr: A1
+phase: vocabulary
+nodes:
+- id: yue.cv06.weather
+  kind: lesson
+  introduces:
+  - lexeme:天氣
+  - lexeme:好天
+  - lexeme:出太陽
+  - lexeme:打風
+  - lexeme:天文台
+  - lexeme:話
+- id: yue.cv06.out
+  kind: lesson
+  introduces:
+  - lexeme:行山
+  - lexeme:游水
+  - lexeme:海灘
+  - lexeme:玩
+- id: yue.cv06.plans
+  kind: lesson
+  introduces:
+  - lexeme:約
+- id: yue.cv06.story
+  kind: story
+sentences:
+- id: s.cv06.1
+  node: yue.cv06.weather
+  forms:
+    yue-Hant-HK/standard:
+      text: 天氣
+      tokens: [{surface: 天氣, lexeme: 天氣, readings: {jyutping: tin1 hei3}}]
+      reverse: 天氣
+    yue-Latn/jyutping:
+      text: tin1 hei3
+      tokens: [{surface: tin1 hei3, lexeme: 天氣, readings: {characters: 天氣}}]
+      reverse: tin1 hei3
+  translations:
+    en: |-
+      Weather
+      The weather
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv06.2
+  node: yue.cv06.weather
+  forms:
+    yue-Hant-HK/standard:
+      text: 今日天氣好熱。
+      tokens: [{surface: 今日, lexeme: 今日, readings: {jyutping: gam1 jat6}}, {surface: 天氣, lexeme: 天氣, readings: {jyutping: tin1 hei3}}, {surface: 好, lexeme: 好, readings: {jyutping: hou2}}, {surface: 熱, lexeme: 熱,
+          readings: {jyutping: jit6}}]
+      reverse: 今日天氣好熱
+    yue-Latn/jyutping:
+      text: gam1 jat6 tin1 hei3 hou2 jit6.
+      tokens: [{surface: gam1 jat6, lexeme: 今日, readings: {characters: 今日}}, {surface: tin1 hei3, lexeme: 天氣, readings: {characters: 天氣}}, {surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: jit6, lexeme: 熱, readings: {characters: 熱}}]
+      reverse: gam1 jat6 tin1 hei3 hou2 jit6
+  translations:
+    en: |-
+      (It's|The weather is) (very |really |so |)hot today.
+      Today (it's|the weather is) (very |really |)hot.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv06.3
+  node: yue.cv06.weather
+  forms:
+    yue-Hant-HK/standard:
+      text: 好天
+      tokens: [{surface: 好天, lexeme: 好天, readings: {jyutping: hou2 tin1}}]
+      reverse: 好天
+    yue-Latn/jyutping:
+      text: hou2 tin1
+      tokens: [{surface: hou2 tin1, lexeme: 好天, readings: {characters: 好天}}]
+      reverse: hou2 tin1
+  translations:
+    en: |-
+      Sunny
+      Fine
+      Nice weather
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv06.4
+  node: yue.cv06.weather
+  forms:
+    yue-Hant-HK/standard:
+      text: 聽日會好天。
+      tokens: [{surface: 聽日, lexeme: 聽日, readings: {jyutping: ting1 jat6}}, {surface: 會, lexeme: 會, readings: {jyutping: wui5}}, {surface: 好天, lexeme: 好天, readings: {jyutping: hou2 tin1}}]
+      reverse: 聽日會好天
+    yue-Latn/jyutping:
+      text: ting1 jat6 wui5 hou2 tin1.
+      tokens: [{surface: ting1 jat6, lexeme: 聽日, readings: {characters: 聽日}}, {surface: wui5, lexeme: 會, readings: {characters: 會}}, {surface: hou2 tin1, lexeme: 好天, readings: {characters: 好天}}]
+      reverse: ting1 jat6 wui5 hou2 tin1
+  translations:
+    en: |-
+      It('ll| will) be (sunny|fine|nice) tomorrow.
+      Tomorrow will be (sunny|fine|nice).
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv06.5
+  node: yue.cv06.weather
+  forms:
+    yue-Hant-HK/standard:
+      text: 出太陽
+      tokens: [{surface: 出太陽, lexeme: 出太陽, readings: {jyutping: ceot1 taai3 joeng4}}]
+      reverse: 出太陽
+    yue-Latn/jyutping:
+      text: ceot1 taai3 joeng4
+      tokens: [{surface: ceot1 taai3 joeng4, lexeme: 出太陽, readings: {characters: 出太陽}}]
+      reverse: ceot1 taai3 joeng4
+  translations:
+    en: |-
+      Be sunny
+      The sun comes out
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv06.6
+  node: yue.cv06.weather
+  forms:
+    yue-Hant-HK/standard:
+      text: 出太陽喇。
+      tokens: [{surface: 出太陽, lexeme: 出太陽, readings: {jyutping: ceot1 taai3 joeng4}}, {surface: 喇, lexeme: 喇, readings: {jyutping: laa3}}]
+      reverse: 出太陽喇
+    yue-Latn/jyutping:
+      text: ceot1 taai3 joeng4 laa3.
+      tokens: [{surface: ceot1 taai3 joeng4, lexeme: 出太陽, readings: {characters: 出太陽}}, {surface: laa3, lexeme: 喇, readings: {characters: 喇}}]
+      reverse: ceot1 taai3 joeng4 laa3
+  translations:
+    en: |-
+      The sun('s| has) come out.
+      It's sunny now.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv06.7
+  node: yue.cv06.weather
+  forms:
+    yue-Hant-HK/standard:
+      text: 打風
+      tokens: [{surface: 打風, lexeme: 打風, readings: {jyutping: daa2 fung1}}]
+      reverse: 打風
+    yue-Latn/jyutping:
+      text: daa2 fung1
+      tokens: [{surface: daa2 fung1, lexeme: 打風, readings: {characters: 打風}}]
+      reverse: daa2 fung1
+  translations:
+    en: |-
+      Typhoon
+      There's a typhoon
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv06.8
+  node: yue.cv06.weather
+  forms:
+    yue-Hant-HK/standard:
+      text: 天文台
+      tokens: [{surface: 天文台, lexeme: 天文台, readings: {jyutping: tin1 man4 toi4}}]
+      reverse: 天文台
+    yue-Latn/jyutping:
+      text: tin1 man4 toi4
+      tokens: [{surface: tin1 man4 toi4, lexeme: 天文台, readings: {characters: 天文台}}]
+      reverse: tin1 man4 toi4
+  translations:
+    en: |-
+      The Observatory
+      The Hong Kong Observatory
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv06.9
+  node: yue.cv06.weather
+  forms:
+    yue-Hant-HK/standard:
+      text: 天文台話聽日打風。
+      tokens: [{surface: 天文台, lexeme: 天文台, readings: {jyutping: tin1 man4 toi4}}, {surface: 話, lexeme: 話, readings: {jyutping: waa6}}, {surface: 聽日, lexeme: 聽日, readings: {jyutping: ting1 jat6}}, {surface: 打風,
+          lexeme: 打風, readings: {jyutping: daa2 fung1}}]
+      reverse: 天文台話聽日打風
+    yue-Latn/jyutping:
+      text: tin1 man4 toi4 waa6 ting1 jat6 daa2 fung1.
+      tokens: [{surface: tin1 man4 toi4, lexeme: 天文台, readings: {characters: 天文台}}, {surface: waa6, lexeme: 話, readings: {characters: 話}}, {surface: ting1 jat6, lexeme: 聽日, readings: {characters: 聽日}}, {surface: daa2 fung1, lexeme: 打風, readings: {characters: 打風}}]
+      reverse: tin1 man4 toi4 waa6 ting1 jat6 daa2 fung1
+  translations:
+    en: |-
+      The Observatory says there('ll| will) be a typhoon tomorrow.
+      The Observatory says a typhoon (will hit|is coming) tomorrow.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv06.10
+  node: yue.cv06.out
+  forms:
+    yue-Hant-HK/standard:
+      text: 行山
+      tokens: [{surface: 行山, lexeme: 行山, readings: {jyutping: haang4 saan1}}]
+      reverse: 行山
+    yue-Latn/jyutping:
+      text: haang4 saan1
+      tokens: [{surface: haang4 saan1, lexeme: 行山, readings: {characters: 行山}}]
+      reverse: haang4 saan1
+  translations:
+    en: |-
+      Go hiking
+      Hike
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv06.11
+  node: yue.cv06.out
+  forms:
+    yue-Hant-HK/standard:
+      text: 週末我哋去行山。
+      tokens: [{surface: 週末, lexeme: 週末, readings: {jyutping: zau1 mut6}}, {surface: 我哋, lexemes: [{lexeme: 我, surface: 我, base: true}, {lexeme: pl, surface: 哋}], readings: {jyutping: ngo5 dei6}}, {surface: 去,
+          lexeme: 去, readings: {jyutping: heoi3}}, {surface: 行山, lexeme: 行山, readings: {jyutping: haang4 saan1}}]
+      reverse: 週末我哋去行山
+    yue-Latn/jyutping:
+      text: zau1 mut6 ngo5 dei6 heoi3 haang4 saan1.
+      tokens: [{surface: zau1 mut6, lexeme: 週末, readings: {characters: 週末}}, {surface: ngo5 dei6, lexemes: [{lexeme: 我, surface: 'ngo5 ', base: true}, {lexeme: pl, surface: dei6}], readings: {characters: 我哋}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}, {surface: haang4 saan1, lexeme: 行山, readings: {characters: 行山}}]
+      reverse: zau1 mut6 ngo5 dei6 heoi3 haang4 saan1
+  translations:
+    en: |-
+      We('re| are) going hiking (at|on|this) (the |)weekend.
+      At the weekend we go hiking.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv06.12
+  node: yue.cv06.out
+  forms:
+    yue-Hant-HK/standard:
+      text: 游水
+      tokens: [{surface: 游水, lexeme: 游水, readings: {jyutping: jau4 seoi2}}]
+      reverse: 游水
+    yue-Latn/jyutping:
+      text: jau4 seoi2
+      tokens: [{surface: jau4 seoi2, lexeme: 游水, readings: {characters: 游水}}]
+      reverse: jau4 seoi2
+  translations:
+    en: |-
+      Swim
+      Go swimming
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv06.13
+  node: yue.cv06.out
+  forms:
+    yue-Hant-HK/standard:
+      text: 海灘
+      tokens: [{surface: 海灘, lexeme: 海灘, readings: {jyutping: hoi2 taan1}}]
+      reverse: 海灘
+    yue-Latn/jyutping:
+      text: hoi2 taan1
+      tokens: [{surface: hoi2 taan1, lexeme: 海灘, readings: {characters: 海灘}}]
+      reverse: hoi2 taan1
+  translations:
+    en: |-
+      Beach
+      The beach
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv06.14
+  node: yue.cv06.out
+  forms:
+    yue-Hant-HK/standard:
+      text: 我哋去海灘游水啦。
+      tokens: [{surface: 我哋, lexemes: [{lexeme: 我, surface: 我, base: true}, {lexeme: pl, surface: 哋}], readings: {jyutping: ngo5 dei6}}, {surface: 去, lexeme: 去, readings: {jyutping: heoi3}}, {surface: 海灘,
+          lexeme: 海灘, readings: {jyutping: hoi2 taan1}}, {surface: 游水, lexeme: 游水, readings: {jyutping: jau4 seoi2}}, {surface: 啦, lexeme: 啦, readings: {jyutping: laa1}}]
+      reverse: 我哋去海灘游水啦
+    yue-Latn/jyutping:
+      text: ngo5 dei6 heoi3 hoi2 taan1 jau4 seoi2 laa1.
+      tokens: [{surface: ngo5 dei6, lexemes: [{lexeme: 我, surface: 'ngo5 ', base: true}, {lexeme: pl, surface: dei6}], readings: {characters: 我哋}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}, {surface: hoi2 taan1, lexeme: 海灘, readings: {characters: 海灘}}, {surface: jau4 seoi2, lexeme: 游水, readings: {characters: 游水}}, {surface: laa1, lexeme: 啦, readings: {characters: 啦}}]
+      reverse: ngo5 dei6 heoi3 hoi2 taan1 jau4 seoi2 laa1
+  translations:
+    en: |-
+      Let's go swimming at the beach.
+      Let's go to the beach (to swim|for a swim).
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv06.15
+  node: yue.cv06.out
+  forms:
+    yue-Hant-HK/standard:
+      text: 玩
+      tokens: [{surface: 玩, lexeme: 玩, readings: {jyutping: waan2}}]
+      reverse: 玩
+    yue-Latn/jyutping:
+      text: waan2
+      tokens: [{surface: waan2, lexeme: 玩, readings: {characters: 玩}}]
+      reverse: waan2
+  translations:
+    en: |-
+      Play
+      Have fun
+      Go out
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv06.16
+  node: yue.cv06.out
+  forms:
+    yue-Hant-HK/standard:
+      text: 佢哋喺海灘玩緊。
+      tokens: [{surface: 佢哋, lexemes: [{lexeme: 佢, surface: 佢, base: true}, {lexeme: pl, surface: 哋}], readings: {jyutping: keoi5 dei6}}, {surface: 喺, lexeme: 喺, readings: {jyutping: hai2}}, {surface: 海灘,
+          lexeme: 海灘, readings: {jyutping: hoi2 taan1}}, {surface: 玩, lexeme: 玩, readings: {jyutping: waan2}}, {surface: 緊, lexeme: 緊, readings: {jyutping: gan2}}]
+      reverse: 佢哋喺海灘玩緊
+    yue-Latn/jyutping:
+      text: keoi5 dei6 hai2 hoi2 taan1 waan2 gan2.
+      tokens: [{surface: keoi5 dei6, lexemes: [{lexeme: 佢, surface: 'keoi5 ', base: true}, {lexeme: pl, surface: dei6}], readings: {characters: 佢哋}}, {surface: hai2, lexeme: 喺, readings: {characters: 喺}}, {surface: hoi2 taan1, lexeme: 海灘, readings: {characters: 海灘}}, {surface: waan2, lexeme: 玩, readings: {characters: 玩}}, {surface: gan2, lexeme: 緊, readings: {characters: 緊}}]
+      reverse: keoi5 dei6 hai2 hoi2 taan1 waan2 gan2
+  translations:
+    en: |-
+      They('re| are) (playing|having fun) on the beach.
+      They('re| are) (playing|having fun) at the beach.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv06.17
+  node: yue.cv06.plans
+  forms:
+    yue-Hant-HK/standard:
+      text: 約
+      tokens: [{surface: 約, lexeme: 約, readings: {jyutping: joek3}}]
+      reverse: 約
+    yue-Latn/jyutping:
+      text: joek3
+      tokens: [{surface: joek3, lexeme: 約, readings: {characters: 約}}]
+      reverse: joek3
+  translations:
+    en: |-
+      Make plans
+      Arrange to meet
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv06.18
+  node: yue.cv06.plans
+  forms:
+    yue-Hant-HK/standard:
+      text: 我約咗朋友。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 約, lexeme: 約, readings: {jyutping: joek3}}, {surface: 咗, lexeme: 咗, readings: {jyutping: zo2}}, {surface: 朋友, lexeme: 朋友, readings: {
+            jyutping: pang4 jau5}}]
+      reverse: 我約咗朋友
+    yue-Latn/jyutping:
+      text: ngo5 joek3 zo2 pang4 jau5.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: joek3, lexeme: 約, readings: {characters: 約}}, {surface: zo2, lexeme: 咗, readings: {characters: 咗}}, {surface: pang4 jau5, lexeme: 朋友, readings: {characters: 朋友}}]
+      reverse: ngo5 joek3 zo2 pang4 jau5
+  translations:
+    en: |-
+      I('ve| have) (made plans|arranged to meet) with (a friend|friends).
+      I('m| am) meeting (a friend|friends).
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv06.19
+  node: yue.cv06.plans
+  forms:
+    yue-Hant-HK/standard:
+      text: 忙
+      tokens: [{surface: 忙, lexeme: 忙, readings: {jyutping: mong4}}]
+      reverse: 忙
+    yue-Latn/jyutping:
+      text: mong4
+      tokens: [{surface: mong4, lexeme: 忙, readings: {characters: 忙}}]
+      reverse: mong4
+  translations:
+    en: Busy
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv06.20
+  node: yue.cv06.plans
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你聽日忙唔忙呀？
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 聽日, lexeme: 聽日, readings: {jyutping: ting1 jat6}}, {surface: 忙, lexeme: 忙, readings: {jyutping: mong4}}, {surface: 唔, lexeme: 唔,
+          readings: {jyutping: m4}}, {surface: 忙, lexeme: 忙, readings: {jyutping: mong4}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 你聽日忙唔忙[呀]
+    yue-Latn/jyutping:
+      text: nei5 ting1 jat6 mong4 m4 mong4 aa3?
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: ting1 jat6, lexeme: 聽日, readings: {characters: 聽日}}, {surface: mong4, lexeme: 忙, readings: {characters: 忙}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: mong4, lexeme: 忙, readings: {characters: 忙}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: nei5 ting1 jat6 mong4 m4 mong4 [(aa3|aa4)]
+  translations:
+    en: Are you busy tomorrow?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv06.21
+  node: yue.cv06.plans
+  forms:
+    yue-Hant-HK/standard:
+      text: 聽日我得閒。
+      tokens: [{surface: 聽日, lexeme: 聽日, readings: {jyutping: ting1 jat6}}, {surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 得閒, lexeme: 得閒, readings: {jyutping: dak1 haan4}}]
+      reverse: 聽日我得閒
+    yue-Latn/jyutping:
+      text: ting1 jat6 ngo5 dak1 haan4.
+      tokens: [{surface: ting1 jat6, lexeme: 聽日, readings: {characters: 聽日}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: dak1 haan4, lexeme: 得閒, readings: {characters: 得閒}}]
+      reverse: ting1 jat6 ngo5 dak1 haan4
+  translations:
+    en: |-
+      I('m| am) free tomorrow.
+      Tomorrow I('m| am) free.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv06.22
+  node: yue.cv06.plans
+  forms:
+    yue-Hant-HK/standard:
+      text: 如果落雨，我哋就唔去。
+      tokens: [{surface: 如果, lexeme: 如果, readings: {jyutping: jyu4 gwo2}}, {surface: 落, lexeme: 落, readings: {jyutping: lok6}}, {surface: 雨, lexeme: 雨, readings: {jyutping: jyu5}}, {surface: 我哋, lexemes: [
+            {lexeme: 我, surface: 我, base: true}, {lexeme: pl, surface: 哋}], readings: {jyutping: ngo5 dei6}}, {surface: 就, lexeme: 就, readings: {jyutping: zau6}}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}},
+        {surface: 去, lexeme: 去, readings: {jyutping: heoi3}}]
+      reverse: 如果落雨我哋就唔去
+    yue-Latn/jyutping:
+      text: jyu4 gwo2 lok6 jyu5, ngo5 dei6 zau6 m4 heoi3.
+      tokens: [{surface: jyu4 gwo2, lexeme: 如果, readings: {characters: 如果}}, {surface: lok6, lexeme: 落, readings: {characters: 落}}, {surface: jyu5, lexeme: 雨, readings: {characters: 雨}}, {surface: ngo5 dei6, lexemes: [{lexeme: 我, surface: 'ngo5 ', base: true}, {lexeme: pl, surface: dei6}], readings: {characters: 我哋}}, {surface: zau6, lexeme: 就, readings: {characters: 就}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}]
+      reverse: jyu4 gwo2 lok6 jyu5 ngo5 dei6 zau6 m4 heoi3
+  translations:
+    en: |-
+      If it rains, we('re not| won't| will not) go.
+      If it rains, (then |)we don't go.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+stories:
+- id: yue.story.cv06
+  node: yue.cv06.story
+  title:
+    en: Hiking or swimming?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+  characters:
+  - id: mei-ling
+    speaker: f
+    name:
+      yue-Hant-HK/standard: 美玲
+      yue-Latn/jyutping: mei5 ling4
+  - id: gaa-ming
+    speaker: m
+    name:
+      yue-Hant-HK/standard: 家明
+      yue-Latn/jyutping: gaa1 ming4
+  steps:
+  - line:
+      speaker: gaa-ming
+      forms:
+        yue-Hant-HK/standard:
+          text: 你聽日得唔得閒呀？
+          tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 聽日, lexeme: 聽日, readings: {jyutping: ting1 jat6}}, {surface: 得唔得閒, lexemes: [{lexeme: 得閒, surface: 得}, {lexeme: 唔, surface: 唔},
+                {lexeme: 得閒, surface: 得閒, base: true}], readings: {jyutping: dak1 m4 dak1 haan4}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+        yue-Latn/jyutping:
+          text: nei5 ting1 jat6 dak1 m4 dak1 haan4 aa3?
+          tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: ting1 jat6, lexeme: 聽日, readings: {characters: 聽日}}, {surface: dak1 m4 dak1 haan4, lexemes: [{lexeme: 得閒, surface: 'dak1 '}, {lexeme: 唔, surface: 'm4 '}, {lexeme: 得閒, surface: dak1 haan4, base: true}], readings: {characters: 得唔得閒}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      translations:
+        en: Are you free tomorrow?
+  - line:
+      speaker: mei-ling
+      forms:
+        yue-Hant-HK/standard:
+          text: 得閒。做乜嘢呀？
+          tokens: [{surface: 得閒, lexeme: 得閒, readings: {jyutping: dak1 haan4}}, {surface: 做, lexeme: 做, readings: {jyutping: zou6}}, {surface: 乜嘢, lexeme: 乜嘢, readings: {jyutping: mat1 je5}}, {surface: 呀,
+              lexeme: 呀, readings: {jyutping: aa3}}]
+        yue-Latn/jyutping:
+          text: dak1 haan4. zou6 mat1 je5 aa3?
+          tokens: [{surface: dak1 haan4, lexeme: 得閒, readings: {characters: 得閒}}, {surface: zou6, lexeme: 做, readings: {characters: 做}}, {surface: mat1 je5, lexeme: 乜嘢, readings: {characters: 乜嘢}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      translations:
+        en: Yes. What's up?
+  - line:
+      speaker: gaa-ming
+      forms:
+        yue-Hant-HK/standard:
+          text: 我哋去行山啦。
+          tokens: [{surface: 我哋, lexemes: [{lexeme: 我, surface: 我, base: true}, {lexeme: pl, surface: 哋}], readings: {jyutping: ngo5 dei6}}, {surface: 去, lexeme: 去, readings: {jyutping: heoi3}}, {surface: 行山,
+              lexeme: 行山, readings: {jyutping: haang4 saan1}}, {surface: 啦, lexeme: 啦, readings: {jyutping: laa1}}]
+        yue-Latn/jyutping:
+          text: ngo5 dei6 heoi3 haang4 saan1 laa1.
+          tokens: [{surface: ngo5 dei6, lexemes: [{lexeme: 我, surface: 'ngo5 ', base: true}, {lexeme: pl, surface: dei6}], readings: {characters: 我哋}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}, {surface: haang4 saan1, lexeme: 行山, readings: {characters: 行山}}, {surface: laa1, lexeme: 啦, readings: {characters: 啦}}]
+      translations:
+        en: Let's go hiking.
+  - line:
+      speaker: mei-ling
+      forms:
+        yue-Hant-HK/standard:
+          text: 天文台話聽日好熱。不如去海灘游水啦。
+          tokens: [{surface: 天文台, lexeme: 天文台, readings: {jyutping: tin1 man4 toi4}}, {surface: 話, lexeme: 話, readings: {jyutping: waa6}}, {surface: 聽日, lexeme: 聽日, readings: {jyutping: ting1 jat6}}, {
+              surface: 好, lexeme: 好, readings: {jyutping: hou2}}, {surface: 熱, lexeme: 熱, readings: {jyutping: jit6}}, {surface: 不如, lexeme: 不如, readings: {jyutping: bat1 jyu4}}, {surface: 去, lexeme: 去,
+              readings: {jyutping: heoi3}}, {surface: 海灘, lexeme: 海灘, readings: {jyutping: hoi2 taan1}}, {surface: 游水, lexeme: 游水, readings: {jyutping: jau4 seoi2}}, {surface: 啦, lexeme: 啦, readings: {
+                jyutping: laa1}}]
+        yue-Latn/jyutping:
+          text: tin1 man4 toi4 waa6 ting1 jat6 hou2 jit6. bat1 jyu4 heoi3 hoi2 taan1 jau4 seoi2 laa1.
+          tokens: [{surface: tin1 man4 toi4, lexeme: 天文台, readings: {characters: 天文台}}, {surface: waa6, lexeme: 話, readings: {characters: 話}}, {surface: ting1 jat6, lexeme: 聽日, readings: {characters: 聽日}}, {surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: jit6, lexeme: 熱, readings: {characters: 熱}}, {surface: bat1 jyu4, lexeme: 不如, readings: {characters: 不如}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}, {surface: hoi2 taan1, lexeme: 海灘, readings: {characters: 海灘}}, {surface: jau4 seoi2, lexeme: 游水, readings: {characters: 游水}}, {surface: laa1, lexeme: 啦, readings: {characters: 啦}}]
+      translations:
+        en: The Observatory says it'll be very hot tomorrow. How about going swimming at the beach?
+  - choose:
+      prompt:
+        en: Why does Mei-ling want to go to the beach?
+      options:
+      - en: It will be very hot
+      - en: There's a typhoon
+      - en: She doesn't like the hills
+      answer: 0
+  - line:
+      speaker: gaa-ming
+      forms:
+        yue-Hant-HK/standard:
+          text: 好呀。但係如果打風，我哋就唔去。
+          tokens: [{surface: 好, lexeme: 好, readings: {jyutping: hou2}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}, {surface: 但係, lexeme: 但係, readings: {jyutping: daan6 hai6}}, {surface: 如果, lexeme: 如果,
+              readings: {jyutping: jyu4 gwo2}}, {surface: 打風, lexeme: 打風, readings: {jyutping: daa2 fung1}}, {surface: 我哋, lexemes: [{lexeme: 我, surface: 我, base: true}, {lexeme: pl, surface: 哋}], readings: {
+                jyutping: ngo5 dei6}}, {surface: 就, lexeme: 就, readings: {jyutping: zau6}}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 去, lexeme: 去, readings: {jyutping: heoi3}}]
+        yue-Latn/jyutping:
+          text: hou2 aa3. daan6 hai6 jyu4 gwo2 daa2 fung1, ngo5 dei6 zau6 m4 heoi3.
+          tokens: [{surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}, {surface: daan6 hai6, lexeme: 但係, readings: {characters: 但係}}, {surface: jyu4 gwo2, lexeme: 如果, readings: {characters: 如果}}, {surface: daa2 fung1, lexeme: 打風, readings: {characters: 打風}}, {surface: ngo5 dei6, lexemes: [{lexeme: 我, surface: 'ngo5 ', base: true}, {lexeme: pl, surface: dei6}], readings: {characters: 我哋}}, {surface: zau6, lexeme: 就, readings: {characters: 就}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}]
+      translations:
+        en: OK. But if there's a typhoon, we won't go.
+  - line:
+      speaker: mei-ling
+      forms:
+        yue-Hant-HK/standard:
+          text: 冇問題。聽日見！
+          tokens: [{surface: 冇問題, lexeme: 冇問題, readings: {jyutping: mou5 man6 tai4}}, {surface: 聽日, lexeme: 聽日, readings: {jyutping: ting1 jat6}}, {surface: 見, lexeme: 見, readings: {jyutping: gin3}}]
+        yue-Latn/jyutping:
+          text: mou5 man6 tai4. ting1 jat6 gin3!
+          tokens: [{surface: mou5 man6 tai4, lexeme: 冇問題, readings: {characters: 冇問題}}, {surface: ting1 jat6, lexeme: 聽日, readings: {characters: 聽日}}, {surface: gin3, lexeme: 見, readings: {characters: 見}}]
+      translations:
+        en: No problem. See you tomorrow!
+  - choose:
+      prompt:
+        en: What will they do tomorrow if the weather is fine?
+      options:
+      - en: Go swimming at the beach
+      - en: Go hiking
+      - en: Stay at home
+      answer: 0

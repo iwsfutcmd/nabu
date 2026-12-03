@@ -201,6 +201,11 @@ COURSE_READINGS = {
     "咪": "mai6",
     "阿": "aa3",
 }
+#: Words an accept set writes that no token of the course does, read as a whole where the characters
+#: alone would be read otherwise (到 dou3 "to, arrive", but 見到 gin3 dou2 "see", its tone changed). REVIEW
+COURSE_WORDS = {
+    "見到": "gin3 dou2",
+}
 #: Particles a typed alternative may say either way when the sentence does not pin them: the
 #: characters cannot tell, so the Jyutping accepts both.
 EITHER = {"呀": ("aa3", "aa4")}
@@ -228,6 +233,8 @@ def char_readings(text: str, lex: Lexicon, pinned: dict[str, str]) -> list[tuple
                 counts = lex.words.get(w)
                 if counts and len(counts) == 1:
                     reading = _most(counts)
+            if reading is None:
+                reading = COURSE_WORDS.get(w)
             if reading is not None and len(syllables(reading)) == j - i:
                 for k, s in enumerate(syllables(reading)):
                     out[i + k] = (s,)

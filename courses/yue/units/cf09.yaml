@@ -1,0 +1,670 @@
+# yue's closed-first track (ADR 0162), unit 9: the modal verbs 想 (would like to), 要 (want; need to), 可以 (may,
+# can), 識 (know how to), 會 (will), 應該 (should), 使 (need, in 唔使), 得 (OK, can) and the prohibition 唔好
+# (don't). M&Y 12.1 (pp. 263–273), 12.3.1 (p. 277), 19 (p. 413).
+# Written by the track's generator (reference library: nabu/notes/yue/closed); drafted by an LLM, every sentence REVIEW.
+id: cf09
+title:
+  en: Want, can, should
+cefr: A1
+nodes:
+- id: yue.cf09.want
+  kind: lesson
+  introduces:
+  - lexeme:想
+  - lexeme:要
+  - lexeme:返工
+- id: yue.cf09.can
+  kind: lesson
+  introduces:
+  - lexeme:可以
+  - lexeme:識
+  - lexeme:英文
+- id: yue.cf09.will
+  kind: lesson
+  introduces:
+  - lexeme:會
+  - lexeme:聽日
+- id: yue.cf09.should
+  kind: lesson
+  introduces:
+  - lexeme:應該
+  - lexeme:瞓覺
+  - lexeme:使
+- id: yue.cf09.dont
+  kind: lesson
+  introduces:
+  - lexeme:好
+  - lexeme:得
+sentences:
+- id: s.cf09.1
+  node: yue.cf09.want
+  forms:
+    yue-Hant-HK/standard:
+      text: 想
+      tokens: [{surface: 想, lexeme: 想, readings: {jyutping: soeng2}}]
+      reverse: 想
+    yue-Latn/jyutping:
+      text: soeng2
+      tokens: [{surface: soeng2, lexeme: 想, readings: {characters: 想}}]
+      reverse: soeng2
+  translations:
+    en: |-
+      Want to
+      Would like to
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf09.2
+  node: yue.cf09.want
+  forms:
+    yue-Hant-HK/standard:
+      text: 我想飲咖啡。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 想, lexeme: 想, readings: {jyutping: soeng2}}, {surface: 飲, lexeme: 飲, readings: {jyutping: jam2}}, {surface: 咖啡, lexeme: 咖啡,
+          readings: {jyutping: gaa3 fe1}}]
+      reverse: 我想飲咖啡
+    yue-Latn/jyutping:
+      text: ngo5 soeng2 jam2 gaa3 fe1.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: soeng2, lexeme: 想, readings: {characters: 想}}, {surface: jam2, lexeme: 飲, readings: {characters: 飲}}, {surface: gaa3 fe1, lexeme: 咖啡, readings: {characters: 咖啡}}]
+      reverse: ngo5 soeng2 jam2 gaa3 fe1
+  translations:
+    en: |-
+      I('d| would) like (some |a |)coffee.
+      I want to drink (some |)coffee.
+      I('d| would) like to drink (some |)coffee.
+      I want (some |a |)coffee.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf09.3
+  node: yue.cf09.want
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你想去邊度呀？
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 想, lexeme: 想, readings: {jyutping: soeng2}}, {surface: 去, lexeme: 去, readings: {jyutping: heoi3}}, {surface: 邊度, lexeme: 邊度,
+          readings: {jyutping: bin1 dou6}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 你想去邊度[呀]
+    yue-Latn/jyutping:
+      text: nei5 soeng2 heoi3 bin1 dou6 aa3?
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: soeng2, lexeme: 想, readings: {characters: 想}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}, {surface: bin1 dou6, lexeme: 邊度, readings: {characters: 邊度}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: nei5 soeng2 heoi3 bin1 dou6 [(aa3|aa4)]
+  translations:
+    en: |-
+      Where do you want to go?
+      Where would you like to go?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf09.4
+  node: yue.cf09.want
+  forms:
+    yue-Hant-HK/standard:
+      text: 要
+      tokens: [{surface: 要, lexeme: 要, readings: {jyutping: jiu3}}]
+      reverse: 要
+    yue-Latn/jyutping:
+      text: jiu3
+      tokens: [{surface: jiu3, lexeme: 要, readings: {characters: 要}}]
+      reverse: jiu3
+  translations:
+    en: |-
+      Want
+      Need
+      Need to
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf09.5
+  node: yue.cf09.want
+  forms:
+    yue-Hant-HK/standard:
+      text: 我要一杯咖啡。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 要, lexeme: 要, readings: {jyutping: jiu3}}, {surface: 一, lexeme: 一, readings: {jyutping: jat1}}, {surface: 杯, lexeme: 杯, readings: {
+            jyutping: bui1}}, {surface: 咖啡, lexeme: 咖啡, readings: {jyutping: gaa3 fe1}}]
+      reverse: 我要一杯咖啡
+    yue-Latn/jyutping:
+      text: ngo5 jiu3 jat1 bui1 gaa3 fe1.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: jiu3, lexeme: 要, readings: {characters: 要}}, {surface: jat1, lexeme: 一, readings: {characters: 一}}, {surface: bui1, lexeme: 杯, readings: {characters: 杯}}, {surface: gaa3 fe1, lexeme: 咖啡, readings: {characters: 咖啡}}]
+      reverse: ngo5 jiu3 jat1 bui1 gaa3 fe1
+  translations:
+    en: |-
+      I('d like| want| would like) a (cup of |)coffee.
+      A (cup of |)coffee, please.
+      I('ll| will) have a (cup of |)coffee.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf09.6
+  node: yue.cf09.want
+  forms:
+    yue-Hant-HK/standard:
+      text: 返工
+      tokens: [{surface: 返工, lexeme: 返工, readings: {jyutping: faan1 gung1}}]
+      reverse: 返工
+    yue-Latn/jyutping:
+      text: faan1 gung1
+      tokens: [{surface: faan1 gung1, lexeme: 返工, readings: {characters: 返工}}]
+      reverse: faan1 gung1
+  translations:
+    en: |-
+      Go to work
+      To go to work
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf09.7
+  node: yue.cf09.want
+  forms:
+    yue-Hant-HK/standard:
+      text: 我要返工。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 要, lexeme: 要, readings: {jyutping: jiu3}}, {surface: 返工, lexeme: 返工, readings: {jyutping: faan1 gung1}}]
+      reverse: 我要返工
+    yue-Latn/jyutping:
+      text: ngo5 jiu3 faan1 gung1.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: jiu3, lexeme: 要, readings: {characters: 要}}, {surface: faan1 gung1, lexeme: 返工, readings: {characters: 返工}}]
+      reverse: ngo5 jiu3 faan1 gung1
+  translations:
+    en: |-
+      I (have|need) to go to work.
+      I('ve| have) got to go to work.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf09.8
+  node: yue.cf09.can
+  forms:
+    yue-Hant-HK/standard:
+      text: 可以
+      tokens: [{surface: 可以, lexeme: 可以, readings: {jyutping: ho2 ji5}}]
+      reverse: 可以
+    yue-Latn/jyutping:
+      text: ho2 ji5
+      tokens: [{surface: ho2 ji5, lexeme: 可以, readings: {characters: 可以}}]
+      reverse: ho2 ji5
+  translations:
+    en: |-
+      Can
+      May
+      Could
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf09.9
+  node: yue.cf09.can
+  forms:
+    yue-Hant-HK/standard:
+      text: 可以。
+      tokens: [{surface: 可以, lexeme: 可以, readings: {jyutping: ho2 ji5}}]
+      reverse: 可以
+    yue-Latn/jyutping:
+      text: ho2 ji5.
+      tokens: [{surface: ho2 ji5, lexeme: 可以, readings: {characters: 可以}}]
+      reverse: ho2 ji5
+  translations:
+    en: |-
+      Yes, (you can|I can).
+      Sure.
+      OK.
+      You can.
+      You may.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf09.10
+  node: yue.cf09.can
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你可以幫我呀？
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 可以, lexeme: 可以, readings: {jyutping: ho2 ji5}}, {surface: 幫, lexeme: 幫, readings: {jyutping: bong1}}, {surface: 我, lexeme: 我,
+          readings: {jyutping: ngo5}}, {surface: 呀, lexeme: 呀.q, readings: {jyutping: aa4}}]
+      reverse: 你可以幫我呀
+    yue-Latn/jyutping:
+      text: nei5 ho2 ji5 bong1 ngo5 aa4?
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: ho2 ji5, lexeme: 可以, readings: {characters: 可以}}, {surface: bong1, lexeme: 幫, readings: {characters: 幫}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: aa4, lexeme: 呀.q, readings: {characters: 呀}}]
+      reverse: nei5 ho2 ji5 bong1 ngo5 (aa4|aa3)
+  translations:
+    en: |-
+      Can you help me?
+      Could you help me?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf09.11
+  node: yue.cf09.can
+  forms:
+    yue-Hant-HK/standard:
+      text: 識
+      tokens: [{surface: 識, lexeme: 識, readings: {jyutping: sik1}}]
+      reverse: 識
+    yue-Latn/jyutping:
+      text: sik1
+      tokens: [{surface: sik1, lexeme: 識, readings: {characters: 識}}]
+      reverse: sik1
+  translations:
+    en: |-
+      Know how to
+      Can
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf09.12
+  node: yue.cf09.can
+  forms:
+    yue-Hant-HK/standard:
+      text: 我識講廣東話。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 識, lexeme: 識, readings: {jyutping: sik1}}, {surface: 講, lexeme: 講, readings: {jyutping: gong2}}, {surface: 廣東話, lexeme: 廣東話,
+          readings: {jyutping: gwong2 dung1 waa2}}]
+      reverse: 我識講廣東話
+    yue-Latn/jyutping:
+      text: ngo5 sik1 gong2 gwong2 dung1 waa2.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: sik1, lexeme: 識, readings: {characters: 識}}, {surface: gong2, lexeme: 講, readings: {characters: 講}}, {surface: gwong2 dung1 waa2, lexeme: 廣東話, readings: {characters: 廣東話}}]
+      reverse: ngo5 sik1 gong2 gwong2 dung1 waa2
+  translations:
+    en: |-
+      I can speak Cantonese.
+      I speak Cantonese.
+      I know how to speak Cantonese.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf09.13
+  node: yue.cf09.can
+  forms:
+    yue-Hant-HK/standard:
+      text: 英文
+      tokens: [{surface: 英文, lexeme: 英文, readings: {jyutping: jing1 man2}}]
+      reverse: 英文
+    yue-Latn/jyutping:
+      text: jing1 man2
+      tokens: [{surface: jing1 man2, lexeme: 英文, readings: {characters: 英文}}]
+      reverse: jing1 man2
+  translations:
+    en: English
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf09.14
+  node: yue.cf09.can
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你識唔識講英文呀？
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 識, lexeme: 識, readings: {jyutping: sik1}}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 識, lexeme: 識, readings: {
+            jyutping: sik1}}, {surface: 講, lexeme: 講, readings: {jyutping: gong2}}, {surface: 英文, lexeme: 英文, readings: {jyutping: jing1 man2}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 你識唔識講英文[呀]
+    yue-Latn/jyutping:
+      text: nei5 sik1 m4 sik1 gong2 jing1 man2 aa3?
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: sik1, lexeme: 識, readings: {characters: 識}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: sik1, lexeme: 識, readings: {characters: 識}}, {surface: gong2, lexeme: 講, readings: {characters: 講}}, {surface: jing1 man2, lexeme: 英文, readings: {characters: 英文}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: nei5 sik1 m4 sik1 gong2 jing1 man2 [(aa3|aa4)]
+  translations:
+    en: |-
+      Can you speak English?
+      Do you speak English?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf09.15
+  node: yue.cf09.can
+  forms:
+    yue-Hant-HK/standard:
+      text: 我唔識。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 識, lexeme: 識, readings: {jyutping: sik1}}]
+      reverse: 我唔識
+    yue-Latn/jyutping:
+      text: ngo5 m4 sik1.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: sik1, lexeme: 識, readings: {characters: 識}}]
+      reverse: ngo5 m4 sik1
+  translations:
+    en: |-
+      I (can't|don't know how).
+      I cannot.
+      I don't know how to.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf09.16
+  node: yue.cf09.will
+  forms:
+    yue-Hant-HK/standard:
+      text: 會
+      tokens: [{surface: 會, lexeme: 會, readings: {jyutping: wui5}}]
+      reverse: 會
+    yue-Latn/jyutping:
+      text: wui5
+      tokens: [{surface: wui5, lexeme: 會, readings: {characters: 會}}]
+      reverse: wui5
+  translations:
+    en: |-
+      Will
+      Would
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf09.17
+  node: yue.cf09.will
+  forms:
+    yue-Hant-HK/standard:
+      text: 佢會嚟。
+      tokens: [{surface: 佢, lexeme: 佢, readings: {jyutping: keoi5}}, {surface: 會, lexeme: 會, readings: {jyutping: wui5}}, {surface: 嚟, lexeme: 嚟, readings: {jyutping: lai4}}]
+      reverse: 佢會嚟
+    yue-Latn/jyutping:
+      text: keoi5 wui5 lai4.
+      tokens: [{surface: keoi5, lexeme: 佢, readings: {characters: 佢}}, {surface: wui5, lexeme: 會, readings: {characters: 會}}, {surface: lai4, lexeme: 嚟, readings: {characters: 嚟}}]
+      reverse: keoi5 wui5 lai4
+  translations:
+    en: |-
+      (He|She)('ll| will) come.
+      (He|She)('s| is) coming.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf09.18
+  node: yue.cf09.will
+  forms:
+    yue-Hant-HK/standard:
+      text: 聽日
+      tokens: [{surface: 聽日, lexeme: 聽日, readings: {jyutping: ting1 jat6}}]
+      reverse: 聽日
+    yue-Latn/jyutping:
+      text: ting1 jat6
+      tokens: [{surface: ting1 jat6, lexeme: 聽日, readings: {characters: 聽日}}]
+      reverse: ting1 jat6
+  translations:
+    en: Tomorrow
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf09.19
+  node: yue.cf09.will
+  forms:
+    yue-Hant-HK/standard:
+      text: 聽日會落雨。
+      tokens: [{surface: 聽日, lexeme: 聽日, readings: {jyutping: ting1 jat6}}, {surface: 會, lexeme: 會, readings: {jyutping: wui5}}, {surface: 落, lexeme: 落, readings: {jyutping: lok6}}, {surface: 雨, lexeme: 雨,
+          readings: {jyutping: jyu5}}]
+      reverse: 聽日會落雨
+    yue-Latn/jyutping:
+      text: ting1 jat6 wui5 lok6 jyu5.
+      tokens: [{surface: ting1 jat6, lexeme: 聽日, readings: {characters: 聽日}}, {surface: wui5, lexeme: 會, readings: {characters: 會}}, {surface: lok6, lexeme: 落, readings: {characters: 落}}, {surface: jyu5, lexeme: 雨, readings: {characters: 雨}}]
+      reverse: ting1 jat6 wui5 lok6 jyu5
+  translations:
+    en: |-
+      It('ll| will) rain tomorrow.
+      It's going to rain tomorrow.
+      Tomorrow it('ll| will) rain.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf09.20
+  node: yue.cf09.will
+  forms:
+    yue-Hant-HK/standard:
+      text: 我唔會去。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 會, lexeme: 會, readings: {jyutping: wui5}}, {surface: 去, lexeme: 去, readings: {
+            jyutping: heoi3}}]
+      reverse: 我唔會去
+    yue-Latn/jyutping:
+      text: ngo5 m4 wui5 heoi3.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: wui5, lexeme: 會, readings: {characters: 會}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}]
+      reverse: ngo5 m4 wui5 heoi3
+  translations:
+    en: |-
+      I won't go.
+      I will not go.
+      I('m| am) not going.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf09.21
+  node: yue.cf09.should
+  forms:
+    yue-Hant-HK/standard:
+      text: 應該
+      tokens: [{surface: 應該, lexeme: 應該, readings: {jyutping: jing1 goi1}}]
+      reverse: 應該
+    yue-Latn/jyutping:
+      text: jing1 goi1
+      tokens: [{surface: jing1 goi1, lexeme: 應該, readings: {characters: 應該}}]
+      reverse: jing1 goi1
+  translations:
+    en: |-
+      Should
+      Ought to
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf09.22
+  node: yue.cf09.should
+  forms:
+    yue-Hant-HK/standard:
+      text: 瞓覺
+      tokens: [{surface: 瞓覺, lexeme: 瞓覺, readings: {jyutping: fan3 gaau3}}]
+      reverse: 瞓覺
+    yue-Latn/jyutping:
+      text: fan3 gaau3
+      tokens: [{surface: fan3 gaau3, lexeme: 瞓覺, readings: {characters: 瞓覺}}]
+      reverse: fan3 gaau3
+  translations:
+    en: |-
+      Sleep
+      Go to bed
+      To sleep
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf09.23
+  node: yue.cf09.should
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你應該瞓覺。
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 應該, lexeme: 應該, readings: {jyutping: jing1 goi1}}, {surface: 瞓覺, lexeme: 瞓覺, readings: {jyutping: fan3 gaau3}}]
+      reverse: 你應該瞓覺
+    yue-Latn/jyutping:
+      text: nei5 jing1 goi1 fan3 gaau3.
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: jing1 goi1, lexeme: 應該, readings: {characters: 應該}}, {surface: fan3 gaau3, lexeme: 瞓覺, readings: {characters: 瞓覺}}]
+      reverse: nei5 jing1 goi1 fan3 gaau3
+  translations:
+    en: |-
+      You should (go to |)sleep.
+      You should go to bed.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf09.24
+  node: yue.cf09.should
+  forms:
+    yue-Hant-HK/standard:
+      text: 佢應該喺屋企。
+      tokens: [{surface: 佢, lexeme: 佢, readings: {jyutping: keoi5}}, {surface: 應該, lexeme: 應該, readings: {jyutping: jing1 goi1}}, {surface: 喺, lexeme: 喺, readings: {jyutping: hai2}}, {surface: 屋企, lexeme: 屋企,
+          readings: {jyutping: uk1 kei2}}]
+      reverse: 佢應該喺屋企
+    yue-Latn/jyutping:
+      text: keoi5 jing1 goi1 hai2 uk1 kei2.
+      tokens: [{surface: keoi5, lexeme: 佢, readings: {characters: 佢}}, {surface: jing1 goi1, lexeme: 應該, readings: {characters: 應該}}, {surface: hai2, lexeme: 喺, readings: {characters: 喺}}, {surface: uk1 kei2, lexeme: 屋企, readings: {characters: 屋企}}]
+      reverse: keoi5 jing1 goi1 hai2 uk1 kei2
+  translations:
+    en: |-
+      (He|She) should be at home.
+      (He|She)('s| is) probably at home.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf09.25
+  node: yue.cf09.should
+  forms:
+    yue-Hant-HK/standard:
+      text: 唔使。
+      tokens: [{surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 使, lexeme: 使, readings: {jyutping: sai2}}]
+      reverse: 唔使
+    yue-Latn/jyutping:
+      text: m4 sai2.
+      tokens: [{surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: sai2, lexeme: 使, readings: {characters: 使}}]
+      reverse: m4 sai2
+  translations:
+    en: |-
+      No need.
+      There's no need.
+      You don't have to.
+      No, thanks.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf09.26
+  node: yue.cf09.should
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你唔使嚟。
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 使, lexeme: 使, readings: {jyutping: sai2}}, {surface: 嚟, lexeme: 嚟, readings: {
+            jyutping: lai4}}]
+      reverse: 你唔使嚟
+    yue-Latn/jyutping:
+      text: nei5 m4 sai2 lai4.
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: sai2, lexeme: 使, readings: {characters: 使}}, {surface: lai4, lexeme: 嚟, readings: {characters: 嚟}}]
+      reverse: nei5 m4 sai2 lai4
+  translations:
+    en: |-
+      You don't (have|need) to come.
+      There's no need for you to come.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf09.27
+  node: yue.cf09.should
+  forms:
+    yue-Hant-HK/standard:
+      text: 唔使錢。
+      tokens: [{surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 使, lexeme: 使, readings: {jyutping: sai2}}, {surface: 錢, lexeme: 錢, readings: {jyutping: cin2}}]
+      reverse: 唔使錢
+    yue-Latn/jyutping:
+      text: m4 sai2 cin2.
+      tokens: [{surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: sai2, lexeme: 使, readings: {characters: 使}}, {surface: cin2, lexeme: 錢, readings: {characters: 錢}}]
+      reverse: m4 sai2 cin2
+  translations:
+    en: |-
+      It's free.
+      No charge.
+      It doesn't cost anything.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf09.28
+  node: yue.cf09.dont
+  forms:
+    yue-Hant-HK/standard:
+      text: 唔好
+      tokens: [{surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 好, lexeme: 好, readings: {jyutping: hou2}}]
+      reverse: 唔好
+    yue-Latn/jyutping:
+      text: m4 hou2
+      tokens: [{surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: hou2, lexeme: 好, readings: {characters: 好}}]
+      reverse: m4 hou2
+  translations:
+    en: Don't
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf09.29
+  node: yue.cf09.dont
+  forms:
+    yue-Hant-HK/standard:
+      text: 唔好去。
+      tokens: [{surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 好, lexeme: 好, readings: {jyutping: hou2}}, {surface: 去, lexeme: 去, readings: {jyutping: heoi3}}]
+      reverse: 唔好去
+    yue-Latn/jyutping:
+      text: m4 hou2 heoi3.
+      tokens: [{surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}]
+      reverse: m4 hou2 heoi3
+  translations:
+    en: Don't go.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf09.30
+  node: yue.cf09.dont
+  forms:
+    yue-Hant-HK/standard:
+      text: 唔好講。
+      tokens: [{surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 好, lexeme: 好, readings: {jyutping: hou2}}, {surface: 講, lexeme: 講, readings: {jyutping: gong2}}]
+      reverse: 唔好講
+    yue-Latn/jyutping:
+      text: m4 hou2 gong2.
+      tokens: [{surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: gong2, lexeme: 講, readings: {characters: 講}}]
+      reverse: m4 hou2 gong2
+  translations:
+    en: Don't (say it|tell anyone|tell).
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf09.31
+  node: yue.cf09.dont
+  forms:
+    yue-Hant-HK/standard:
+      text: 得
+      tokens: [{surface: 得, lexeme: 得, readings: {jyutping: dak1}}]
+      reverse: 得
+    yue-Latn/jyutping:
+      text: dak1
+      tokens: [{surface: dak1, lexeme: 得, readings: {characters: 得}}]
+      reverse: dak1
+  translations:
+    en: |-
+      OK
+      Fine
+      Can
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf09.32
+  node: yue.cf09.dont
+  forms:
+    yue-Hant-HK/standard:
+      text: 得。
+      tokens: [{surface: 得, lexeme: 得, readings: {jyutping: dak1}}]
+      reverse: 得
+    yue-Latn/jyutping:
+      text: dak1.
+      tokens: [{surface: dak1, lexeme: 得, readings: {characters: 得}}]
+      reverse: dak1
+  translations:
+    en: |-
+      OK.
+      Fine.
+      Sure.
+      All right.
+      That works.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf09.33
+  node: yue.cf09.dont
+  forms:
+    yue-Hant-HK/standard:
+      text: 聽日得唔得呀？
+      tokens: [{surface: 聽日, lexeme: 聽日, readings: {jyutping: ting1 jat6}}, {surface: 得, lexeme: 得, readings: {jyutping: dak1}}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 得, lexeme: 得,
+          readings: {jyutping: dak1}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 聽日得唔得[呀]
+    yue-Latn/jyutping:
+      text: ting1 jat6 dak1 m4 dak1 aa3?
+      tokens: [{surface: ting1 jat6, lexeme: 聽日, readings: {characters: 聽日}}, {surface: dak1, lexeme: 得, readings: {characters: 得}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: dak1, lexeme: 得, readings: {characters: 得}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: ting1 jat6 dak1 m4 dak1 [(aa3|aa4)]
+  translations:
+    en: |-
+      Is tomorrow OK?
+      Is tomorrow all right?
+      Does tomorrow work?
+      Is tomorrow fine?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft

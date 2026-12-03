@@ -1,0 +1,504 @@
+# yue's closed-first track (ADR 0162), vocabulary unit 8: places abroad, what happened and what one has done (咗, 過),
+# what is certain or likely. New sentences and a drafted story.
+# Written by the track's generator (reference library: nabu/notes/yue/closed); drafted by an LLM, every sentence REVIEW.
+id: cv08
+title:
+  en: Back from a trip
+cefr: A1
+phase: vocabulary
+nodes:
+- id: yue.cv08.places
+  kind: lesson
+  introduces:
+  - lexeme:台灣
+  - lexeme:啱啱
+- id: yue.cv08.likely
+  kind: lesson
+  introduces:
+  - lexeme:一定
+  - lexeme:可能
+- id: yue.cv08.work
+  kind: lesson
+  introduces:
+  - lexeme:公司
+  - lexeme:做嘢
+  - lexeme:同事
+  - lexeme:超市
+- id: yue.cv08.story
+  kind: story
+sentences:
+- id: s.cv08.1
+  node: yue.cv08.places
+  forms:
+    yue-Hant-HK/standard:
+      text: 台灣
+      tokens: [{surface: 台灣, lexeme: 台灣, readings: {jyutping: toi4 waan1}}]
+      reverse: 台灣
+    yue-Latn/jyutping:
+      text: toi4 waan1
+      tokens: [{surface: toi4 waan1, lexeme: 台灣, readings: {characters: 台灣}}]
+      reverse: toi4 waan1
+  translations:
+    en: Taiwan
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv08.2
+  node: yue.cv08.places
+  forms:
+    yue-Hant-HK/standard:
+      text: 我啱啱由台灣返嚟。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 啱啱, lexeme: 啱啱, readings: {jyutping: ngaam1 ngaam1}}, {surface: 由, lexeme: 由, readings: {jyutping: jau4}}, {surface: 台灣, lexeme: 台灣,
+          readings: {jyutping: toi4 waan1}}, {surface: 返嚟, lexeme: 返嚟, readings: {jyutping: faan1 lai4}}]
+      reverse: 我啱啱由台灣返嚟
+    yue-Latn/jyutping:
+      text: ngo5 ngaam1 ngaam1 jau4 toi4 waan1 faan1 lai4.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: ngaam1 ngaam1, lexeme: 啱啱, readings: {characters: 啱啱}}, {surface: jau4, lexeme: 由, readings: {characters: 由}}, {surface: toi4 waan1, lexeme: 台灣, readings: {characters: 台灣}}, {surface: faan1 lai4, lexeme: 返嚟, readings: {characters: 返嚟}}]
+      reverse: ngo5 ngaam1 ngaam1 jau4 toi4 waan1 faan1 lai4
+  translations:
+    en: |-
+      I('ve| have) just come back from Taiwan.
+      I just got back from Taiwan.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv08.3
+  node: yue.cv08.places
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你去過日本未呀？
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 去, lexeme: 去, readings: {jyutping: heoi3}}, {surface: 過, lexeme: 過, readings: {jyutping: gwo3}}, {surface: 日本, lexeme: 日本, readings: {
+            jyutping: jat6 bun2}}, {surface: 未, lexeme: 未, readings: {jyutping: mei6}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 你去過日本未[呀]
+    yue-Latn/jyutping:
+      text: nei5 heoi3 gwo3 jat6 bun2 mei6 aa3?
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}, {surface: gwo3, lexeme: 過, readings: {characters: 過}}, {surface: jat6 bun2, lexeme: 日本, readings: {characters: 日本}}, {surface: mei6, lexeme: 未, readings: {characters: 未}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: nei5 heoi3 gwo3 jat6 bun2 mei6 [(aa3|aa4)]
+  translations:
+    en: |-
+      Have you (ever |)been to Japan?
+      Have you been to Japan yet?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv08.4
+  node: yue.cv08.places
+  forms:
+    yue-Hant-HK/standard:
+      text: 我去過兩次。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 去, lexeme: 去, readings: {jyutping: heoi3}}, {surface: 過, lexeme: 過, readings: {jyutping: gwo3}}, {surface: 兩, lexeme: 兩, readings: {
+            jyutping: loeng5}}, {surface: 次, lexeme: 次, readings: {jyutping: ci3}}]
+      reverse: 我去過兩次
+    yue-Latn/jyutping:
+      text: ngo5 heoi3 gwo3 loeng5 ci3.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}, {surface: gwo3, lexeme: 過, readings: {characters: 過}}, {surface: loeng5, lexeme: 兩, readings: {characters: 兩}}, {surface: ci3, lexeme: 次, readings: {characters: 次}}]
+      reverse: ngo5 heoi3 gwo3 loeng5 ci3
+  translations:
+    en: |-
+      I('ve| have) been twice.
+      I('ve| have) been (there |)two times.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv08.5
+  node: yue.cv08.places
+  forms:
+    yue-Hant-HK/standard:
+      text: 見
+      tokens: [{surface: 見, lexeme: 見, readings: {jyutping: gin3}}]
+      reverse: 見
+    yue-Latn/jyutping:
+      text: gin3
+      tokens: [{surface: gin3, lexeme: 見, readings: {characters: 見}}]
+      reverse: gin3
+  translations:
+    en: |-
+      See
+      Meet
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv08.6
+  node: yue.cv08.places
+  forms:
+    yue-Hant-HK/standard:
+      text: 我喺台灣見咗好多朋友。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 喺, lexeme: 喺, readings: {jyutping: hai2}}, {surface: 台灣, lexeme: 台灣, readings: {jyutping: toi4 waan1}}, {surface: 見, lexeme: 見,
+          readings: {jyutping: gin3}}, {surface: 咗, lexeme: 咗, readings: {jyutping: zo2}}, {surface: 好, lexeme: 好, readings: {jyutping: hou2}}, {surface: 多, lexeme: 多, readings: {jyutping: do1}}, {surface: 朋友,
+          lexeme: 朋友, readings: {jyutping: pang4 jau5}}]
+      reverse: 我喺台灣見咗好多朋友
+    yue-Latn/jyutping:
+      text: ngo5 hai2 toi4 waan1 gin3 zo2 hou2 do1 pang4 jau5.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: hai2, lexeme: 喺, readings: {characters: 喺}}, {surface: toi4 waan1, lexeme: 台灣, readings: {characters: 台灣}}, {surface: gin3, lexeme: 見, readings: {characters: 見}}, {surface: zo2, lexeme: 咗, readings: {characters: 咗}}, {surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: do1, lexeme: 多, readings: {characters: 多}}, {surface: pang4 jau5, lexeme: 朋友, readings: {characters: 朋友}}]
+      reverse: ngo5 hai2 toi4 waan1 gin3 zo2 hou2 do1 pang4 jau5
+  translations:
+    en: I (saw|met) (lots of|a lot of|many) friends in Taiwan.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv08.7
+  node: yue.cv08.likely
+  forms:
+    yue-Hant-HK/standard:
+      text: 一定
+      tokens: [{surface: 一定, lexeme: 一定, readings: {jyutping: jat1 ding6}}]
+      reverse: 一定
+    yue-Latn/jyutping:
+      text: jat1 ding6
+      tokens: [{surface: jat1 ding6, lexeme: 一定, readings: {characters: 一定}}]
+      reverse: jat1 ding6
+  translations:
+    en: |-
+      Definitely
+      For sure
+      Certainly
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv08.8
+  node: yue.cv08.likely
+  forms:
+    yue-Hant-HK/standard:
+      text: 佢一定會嚟。
+      tokens: [{surface: 佢, lexeme: 佢, readings: {jyutping: keoi5}}, {surface: 一定, lexeme: 一定, readings: {jyutping: jat1 ding6}}, {surface: 會, lexeme: 會, readings: {jyutping: wui5}}, {surface: 嚟, lexeme: 嚟,
+          readings: {jyutping: lai4}}]
+      reverse: 佢一定會嚟
+    yue-Latn/jyutping:
+      text: keoi5 jat1 ding6 wui5 lai4.
+      tokens: [{surface: keoi5, lexeme: 佢, readings: {characters: 佢}}, {surface: jat1 ding6, lexeme: 一定, readings: {characters: 一定}}, {surface: wui5, lexeme: 會, readings: {characters: 會}}, {surface: lai4, lexeme: 嚟, readings: {characters: 嚟}}]
+      reverse: keoi5 jat1 ding6 wui5 lai4
+  translations:
+    en: |-
+      (He|She)('ll| will) definitely come.
+      (He|She)('s| is) definitely coming.
+      (He|She)('ll| will) come for sure.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv08.9
+  node: yue.cv08.likely
+  forms:
+    yue-Hant-HK/standard:
+      text: 可能
+      tokens: [{surface: 可能, lexeme: 可能, readings: {jyutping: ho2 nang4}}]
+      reverse: 可能
+    yue-Latn/jyutping:
+      text: ho2 nang4
+      tokens: [{surface: ho2 nang4, lexeme: 可能, readings: {characters: 可能}}]
+      reverse: ho2 nang4
+  translations:
+    en: |-
+      Maybe
+      Perhaps
+      Probably
+      Possibly
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv08.10
+  node: yue.cv08.likely
+  forms:
+    yue-Hant-HK/standard:
+      text: 聽日可能會落雨。
+      tokens: [{surface: 聽日, lexeme: 聽日, readings: {jyutping: ting1 jat6}}, {surface: 可能, lexeme: 可能, readings: {jyutping: ho2 nang4}}, {surface: 會, lexeme: 會, readings: {jyutping: wui5}}, {surface: 落,
+          lexeme: 落, readings: {jyutping: lok6}}, {surface: 雨, lexeme: 雨, readings: {jyutping: jyu5}}]
+      reverse: 聽日可能會落雨
+    yue-Latn/jyutping:
+      text: ting1 jat6 ho2 nang4 wui5 lok6 jyu5.
+      tokens: [{surface: ting1 jat6, lexeme: 聽日, readings: {characters: 聽日}}, {surface: ho2 nang4, lexeme: 可能, readings: {characters: 可能}}, {surface: wui5, lexeme: 會, readings: {characters: 會}}, {surface: lok6, lexeme: 落, readings: {characters: 落}}, {surface: jyu5, lexeme: 雨, readings: {characters: 雨}}]
+      reverse: ting1 jat6 ho2 nang4 wui5 lok6 jyu5
+  translations:
+    en: (It might|It may|Maybe it'll|Perhaps it'll|Maybe it will) rain tomorrow.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv08.11
+  node: yue.cv08.likely
+  forms:
+    yue-Hant-HK/standard:
+      text: 話
+      tokens: [{surface: 話, lexeme: 話, readings: {jyutping: waa6}}]
+      reverse: 話
+    yue-Latn/jyutping:
+      text: waa6
+      tokens: [{surface: waa6, lexeme: 話, readings: {characters: 話}}]
+      reverse: waa6
+  translations:
+    en: |-
+      Say
+      Say that
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv08.12
+  node: yue.cv08.likely
+  forms:
+    yue-Hant-HK/standard:
+      text: 佢話佢好攰。
+      tokens: [{surface: 佢, lexeme: 佢, readings: {jyutping: keoi5}}, {surface: 話, lexeme: 話, readings: {jyutping: waa6}}, {surface: 佢, lexeme: 佢, readings: {jyutping: keoi5}}, {surface: 好, lexeme: 好, readings: {
+            jyutping: hou2}}, {surface: 攰, lexeme: 攰, readings: {jyutping: gui6}}]
+      reverse: 佢話佢好攰
+    yue-Latn/jyutping:
+      text: keoi5 waa6 keoi5 hou2 gui6.
+      tokens: [{surface: keoi5, lexeme: 佢, readings: {characters: 佢}}, {surface: waa6, lexeme: 話, readings: {characters: 話}}, {surface: keoi5, lexeme: 佢, readings: {characters: 佢}}, {surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: gui6, lexeme: 攰, readings: {characters: 攰}}]
+      reverse: keoi5 waa6 keoi5 hou2 gui6
+  translations:
+    en: |-
+      (He|She) says (he|she)('s| is) (very |really |so |)tired.
+      (He|She) said (he|she) was (very |really |so |)tired.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv08.13
+  node: yue.cv08.work
+  forms:
+    yue-Hant-HK/standard:
+      text: 公司
+      tokens: [{surface: 公司, lexeme: 公司, readings: {jyutping: gung1 si1}}]
+      reverse: 公司
+    yue-Latn/jyutping:
+      text: gung1 si1
+      tokens: [{surface: gung1 si1, lexeme: 公司, readings: {characters: 公司}}]
+      reverse: gung1 si1
+  translations:
+    en: |-
+      Company
+      Office
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv08.14
+  node: yue.cv08.work
+  forms:
+    yue-Hant-HK/standard:
+      text: 做嘢
+      tokens: [{surface: 做嘢, lexeme: 做嘢, readings: {jyutping: zou6 je5}}]
+      reverse: 做嘢
+    yue-Latn/jyutping:
+      text: zou6 je5
+      tokens: [{surface: zou6 je5, lexeme: 做嘢, readings: {characters: 做嘢}}]
+      reverse: zou6 je5
+  translations:
+    en: |-
+      Work
+      To work
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv08.15
+  node: yue.cv08.work
+  forms:
+    yue-Hant-HK/standard:
+      text: 我喺一間公司做嘢。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 喺, lexeme: 喺, readings: {jyutping: hai2}}, {surface: 一, lexeme: 一, readings: {jyutping: jat1}}, {surface: 間, lexeme: 間, readings: {
+            jyutping: gaan1}}, {surface: 公司, lexeme: 公司, readings: {jyutping: gung1 si1}}, {surface: 做嘢, lexeme: 做嘢, readings: {jyutping: zou6 je5}}]
+      reverse: 我喺一間公司做嘢
+    yue-Latn/jyutping:
+      text: ngo5 hai2 jat1 gaan1 gung1 si1 zou6 je5.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: hai2, lexeme: 喺, readings: {characters: 喺}}, {surface: jat1, lexeme: 一, readings: {characters: 一}}, {surface: gaan1, lexeme: 間, readings: {characters: 間}}, {surface: gung1 si1, lexeme: 公司, readings: {characters: 公司}}, {surface: zou6 je5, lexeme: 做嘢, readings: {characters: 做嘢}}]
+      reverse: ngo5 hai2 jat1 gaan1 gung1 si1 zou6 je5
+  translations:
+    en: |-
+      I work (at|for|in) a company.
+      I work in an office.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv08.16
+  node: yue.cv08.work
+  forms:
+    yue-Hant-HK/standard:
+      text: 同事
+      tokens: [{surface: 同事, lexeme: 同事, readings: {jyutping: tung4 si6}}]
+      reverse: 同事
+    yue-Latn/jyutping:
+      text: tung4 si6
+      tokens: [{surface: tung4 si6, lexeme: 同事, readings: {characters: 同事}}]
+      reverse: tung4 si6
+  translations:
+    en: |-
+      Colleague
+      Colleagues
+      Coworker
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv08.17
+  node: yue.cv08.work
+  forms:
+    yue-Hant-HK/standard:
+      text: 我同事都去咗台灣。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 同事, lexeme: 同事, readings: {jyutping: tung4 si6}}, {surface: 都, lexeme: 都, readings: {jyutping: dou1}}, {surface: 去, lexeme: 去,
+          readings: {jyutping: heoi3}}, {surface: 咗, lexeme: 咗, readings: {jyutping: zo2}}, {surface: 台灣, lexeme: 台灣, readings: {jyutping: toi4 waan1}}]
+      reverse: 我同事都去咗台灣
+    yue-Latn/jyutping:
+      text: ngo5 tung4 si6 dou1 heoi3 zo2 toi4 waan1.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: tung4 si6, lexeme: 同事, readings: {characters: 同事}}, {surface: dou1, lexeme: 都, readings: {characters: 都}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}, {surface: zo2, lexeme: 咗, readings: {characters: 咗}}, {surface: toi4 waan1, lexeme: 台灣, readings: {characters: 台灣}}]
+      reverse: ngo5 tung4 si6 dou1 heoi3 zo2 toi4 waan1
+  translations:
+    en: |-
+      My colleague(s|) went to Taiwan too.
+      My colleague(s|) (has|have) also been to Taiwan.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv08.18
+  node: yue.cv08.work
+  forms:
+    yue-Hant-HK/standard:
+      text: 超市
+      tokens: [{surface: 超市, lexeme: 超市, readings: {jyutping: ciu1 si5}}]
+      reverse: 超市
+    yue-Latn/jyutping:
+      text: ciu1 si5
+      tokens: [{surface: ciu1 si5, lexeme: 超市, readings: {characters: 超市}}]
+      reverse: ciu1 si5
+  translations:
+    en: Supermarket
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv08.19
+  node: yue.cv08.work
+  forms:
+    yue-Hant-HK/standard:
+      text: 我要去超市買嘢。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 要, lexeme: 要, readings: {jyutping: jiu3}}, {surface: 去, lexeme: 去, readings: {jyutping: heoi3}}, {surface: 超市, lexeme: 超市, readings: {
+            jyutping: ciu1 si5}}, {surface: 買, lexeme: 買, readings: {jyutping: maai5}}, {surface: 嘢, lexeme: 嘢, readings: {jyutping: je5}}]
+      reverse: 我要去超市買嘢
+    yue-Latn/jyutping:
+      text: ngo5 jiu3 heoi3 ciu1 si5 maai5 je5.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: jiu3, lexeme: 要, readings: {characters: 要}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}, {surface: ciu1 si5, lexeme: 超市, readings: {characters: 超市}}, {surface: maai5, lexeme: 買, readings: {characters: 買}}, {surface: je5, lexeme: 嘢, readings: {characters: 嘢}}]
+      reverse: ngo5 jiu3 heoi3 ciu1 si5 maai5 je5
+  translations:
+    en: |-
+      I (have|need) to go to the supermarket to buy (some |)things.
+      I need to go shopping at the supermarket.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+stories:
+- id: yue.story.cv08
+  node: yue.cv08.story
+  title:
+    en: Back from Taiwan
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+  characters:
+  - id: mei-ling
+    speaker: f
+    name:
+      yue-Hant-HK/standard: 美玲
+      yue-Latn/jyutping: mei5 ling4
+  - id: gaa-ming
+    speaker: m
+    name:
+      yue-Hant-HK/standard: 家明
+      yue-Latn/jyutping: gaa1 ming4
+  steps:
+  - line:
+      speaker: gaa-ming
+      forms:
+        yue-Hant-HK/standard:
+          text: 美玲！你返嚟喇！
+          tokens: [{surface: 美玲, readings: {jyutping: mei5 ling4}}, {surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 返嚟, lexeme: 返嚟, readings: {jyutping: faan1 lai4}}, {surface: 喇, lexeme: 喇,
+              readings: {jyutping: laa3}}]
+        yue-Latn/jyutping:
+          text: mei5 ling4! nei5 faan1 lai4 laa3!
+          tokens: [{surface: mei5 ling4, readings: {characters: 美玲}}, {surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: faan1 lai4, lexeme: 返嚟, readings: {characters: 返嚟}}, {surface: laa3, lexeme: 喇, readings: {characters: 喇}}]
+      translations:
+        en: Mei-ling! You're back!
+  - line:
+      speaker: mei-ling
+      forms:
+        yue-Hant-HK/standard:
+          text: 我啱啱由台灣返嚟。
+          tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 啱啱, lexeme: 啱啱, readings: {jyutping: ngaam1 ngaam1}}, {surface: 由, lexeme: 由, readings: {jyutping: jau4}}, {surface: 台灣,
+              lexeme: 台灣, readings: {jyutping: toi4 waan1}}, {surface: 返嚟, lexeme: 返嚟, readings: {jyutping: faan1 lai4}}]
+        yue-Latn/jyutping:
+          text: ngo5 ngaam1 ngaam1 jau4 toi4 waan1 faan1 lai4.
+          tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: ngaam1 ngaam1, lexeme: 啱啱, readings: {characters: 啱啱}}, {surface: jau4, lexeme: 由, readings: {characters: 由}}, {surface: toi4 waan1, lexeme: 台灣, readings: {characters: 台灣}}, {surface: faan1 lai4, lexeme: 返嚟, readings: {characters: 返嚟}}]
+      translations:
+        en: I've just come back from Taiwan.
+  - line:
+      speaker: gaa-ming
+      forms:
+        yue-Hant-HK/standard:
+          text: 你去咗幾耐呀？
+          tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 去, lexeme: 去, readings: {jyutping: heoi3}}, {surface: 咗, lexeme: 咗, readings: {jyutping: zo2}}, {surface: 幾耐, lexeme: 幾耐,
+              readings: {jyutping: gei2 noi6}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+        yue-Latn/jyutping:
+          text: nei5 heoi3 zo2 gei2 noi6 aa3?
+          tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}, {surface: zo2, lexeme: 咗, readings: {characters: 咗}}, {surface: gei2 noi6, lexeme: 幾耐, readings: {characters: 幾耐}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      translations:
+        en: How long were you away?
+  - line:
+      speaker: mei-ling
+      forms:
+        yue-Hant-HK/standard:
+          text: 一個禮拜。我同我同事一齊去。
+          tokens: [{surface: 一, lexeme: 一, readings: {jyutping: jat1}}, {surface: 個, lexeme: 個, readings: {jyutping: go3}}, {surface: 禮拜, lexeme: 禮拜, readings: {jyutping: lai5 baai3}}, {surface: 我, lexeme: 我,
+              readings: {jyutping: ngo5}}, {surface: 同, lexeme: 同, readings: {jyutping: tung4}}, {surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 同事, lexeme: 同事, readings: {jyutping: tung4
+                  si6}}, {surface: 一齊, lexeme: 一齊, readings: {jyutping: jat1 cai4}}, {surface: 去, lexeme: 去, readings: {jyutping: heoi3}}]
+        yue-Latn/jyutping:
+          text: jat1 go3 lai5 baai3. ngo5 tung4 ngo5 tung4 si6 jat1 cai4 heoi3.
+          tokens: [{surface: jat1, lexeme: 一, readings: {characters: 一}}, {surface: go3, lexeme: 個, readings: {characters: 個}}, {surface: lai5 baai3, lexeme: 禮拜, readings: {characters: 禮拜}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: tung4, lexeme: 同, readings: {characters: 同}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: tung4 si6, lexeme: 同事, readings: {characters: 同事}}, {surface: jat1 cai4, lexeme: 一齊, readings: {characters: 一齊}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}]
+      translations:
+        en: A week. I went with my colleague.
+  - choose:
+      prompt:
+        en: Who did Mei-ling go to Taiwan with?
+      options:
+      - en: Her colleague
+      - en: Her mother
+      - en: Ka-ming
+      answer: 0
+  - line:
+      speaker: gaa-ming
+      forms:
+        yue-Hant-HK/standard:
+          text: 你鍾唔鍾意台灣呀？
+          tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 鍾唔鍾意, lexemes: [{lexeme: 鍾意, surface: 鍾}, {lexeme: 唔, surface: 唔}, {lexeme: 鍾意, surface: 鍾意, base: true}], readings: {jyutping: zung1
+                  m4 zung1 ji3}}, {surface: 台灣, lexeme: 台灣, readings: {jyutping: toi4 waan1}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+        yue-Latn/jyutping:
+          text: nei5 zung1 m4 zung1 ji3 toi4 waan1 aa3?
+          tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: zung1 m4 zung1 ji3, lexemes: [{lexeme: 鍾意, surface: 'zung1 '}, {lexeme: 唔, surface: 'm4 '}, {lexeme: 鍾意, surface: zung1 ji3, base: true}], readings: {characters: 鍾唔鍾意}}, {surface: toi4 waan1, lexeme: 台灣, readings: {characters: 台灣}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      translations:
+        en: Did you like Taiwan?
+  - line:
+      speaker: mei-ling
+      forms:
+        yue-Hant-HK/standard:
+          text: 好鍾意！你去過台灣未呀？
+          tokens: [{surface: 好, lexeme: 好, readings: {jyutping: hou2}}, {surface: 鍾意, lexeme: 鍾意, readings: {jyutping: zung1 ji3}}, {surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 去, lexeme: 去,
+              readings: {jyutping: heoi3}}, {surface: 過, lexeme: 過, readings: {jyutping: gwo3}}, {surface: 台灣, lexeme: 台灣, readings: {jyutping: toi4 waan1}}, {surface: 未, lexeme: 未, readings: {jyutping: mei6}},
+            {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+        yue-Latn/jyutping:
+          text: hou2 zung1 ji3! nei5 heoi3 gwo3 toi4 waan1 mei6 aa3?
+          tokens: [{surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: zung1 ji3, lexeme: 鍾意, readings: {characters: 鍾意}}, {surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}, {surface: gwo3, lexeme: 過, readings: {characters: 過}}, {surface: toi4 waan1, lexeme: 台灣, readings: {characters: 台灣}}, {surface: mei6, lexeme: 未, readings: {characters: 未}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      translations:
+        en: I loved it! Have you been to Taiwan?
+  - line:
+      speaker: gaa-ming
+      forms:
+        yue-Hant-HK/standard:
+          text: 未去過。下次我一定去！
+          tokens: [{surface: 未, lexeme: 未, readings: {jyutping: mei6}}, {surface: 去, lexeme: 去, readings: {jyutping: heoi3}}, {surface: 過, lexeme: 過, readings: {jyutping: gwo3}}, {surface: 下次, lexeme: 下次,
+              readings: {jyutping: haa6 ci3}}, {surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 一定, lexeme: 一定, readings: {jyutping: jat1 ding6}}, {surface: 去, lexeme: 去, readings: {jyutping: heoi3}}]
+        yue-Latn/jyutping:
+          text: mei6 heoi3 gwo3. haa6 ci3 ngo5 jat1 ding6 heoi3!
+          tokens: [{surface: mei6, lexeme: 未, readings: {characters: 未}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}, {surface: gwo3, lexeme: 過, readings: {characters: 過}}, {surface: haa6 ci3, lexeme: 下次, readings: {characters: 下次}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: jat1 ding6, lexeme: 一定, readings: {characters: 一定}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}]
+      translations:
+        en: Not yet. Next time I'll definitely go!
+  - choose:
+      prompt:
+        en: Has Ka-ming been to Taiwan?
+      options:
+      - en: Not yet
+      - en: Yes, twice
+      - en: Yes, last week
+      answer: 0

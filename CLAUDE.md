@@ -783,6 +783,10 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - es's closed-first track: units/cf01-cf13 and cv01-cv08, by its generator (`nabu/notes/es/closed`: `gen.py`, as
   sk's, with `^N` for word N of a phrase lexeme, `~` for a capital kept inside a sentence, ¿ ¡ joining the next word);
   docs/rules/es-closed.md lists every closed lexeme (no grammar in the library: uncited). 2pl (vosotros) is `except`.
+- yue's closed-first track: units/cf01-cf12 and cv01-cv08, by its generator (`nabu/notes/yue/closed`: `gen.py` writes
+  the characters and each token's Jyutping, then `nabu jyutping`; its own lexemes' readings from lex-yue-closed.yaml,
+  since `nabu jyutping` rewrites a form no token writes yet from PyCantonese); docs/rules/yue-closed.md lists every
+  closed lexeme with M&Y's pages. tok has no closed-first track: its whole lexicon is closed.
 
 ## Chaghatay notes (see docs/adr/0128-0129)
 - courses/chg is Chaghatay (literary Turki), read and written only (no audio; the script facets are its alphabet track's). One

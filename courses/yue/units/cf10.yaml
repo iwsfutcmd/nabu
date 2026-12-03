@@ -1,0 +1,491 @@
+# yue's closed-first track (ADR 0162), unit 10: the question words 點解 (why), 點樣 (how), 幾時 (when), 幾耐 (how
+# long), 幾點 (what time); A-not-A questions (去唔去); 定 (or, in questions); the particles 嗎 (formal yes-or-no) and
+# 呢 (and you? what about ...?). M&Y 17.1 (pp. 359–367), 17.2 (p. 373), 17.3 (pp. 373–384), 18.3.1 (p. 397).
+# Written by the track's generator (reference library: nabu/notes/yue/closed); drafted by an LLM, every sentence REVIEW.
+id: cf10
+title:
+  en: Questions
+cefr: A1
+nodes:
+- id: yue.cf10.when
+  kind: lesson
+  introduces:
+  - lexeme:幾時
+  - lexeme:幾點
+  - lexeme:而家
+  - lexeme:幾耐
+- id: yue.cf10.why-how
+  kind: lesson
+  introduces:
+  - lexeme:點解
+  - lexeme:點樣
+- id: yue.cf10.or-not
+  kind: lesson
+  introduces:
+  - lexeme:定
+- id: yue.cf10.particles
+  kind: lesson
+  introduces:
+  - lexeme:嗎
+  - lexeme:呢-sfp
+  - lexeme:攰
+sentences:
+- id: s.cf10.1
+  node: yue.cf10.when
+  forms:
+    yue-Hant-HK/standard:
+      text: 幾時
+      tokens: [{surface: 幾時, lexeme: 幾時, readings: {jyutping: gei2 si4}}]
+      reverse: 幾時
+    yue-Latn/jyutping:
+      text: gei2 si4
+      tokens: [{surface: gei2 si4, lexeme: 幾時, readings: {characters: 幾時}}]
+      reverse: gei2 si4
+  translations:
+    en: When
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf10.2
+  node: yue.cf10.when
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你幾時返嚟呀？
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 幾時, lexeme: 幾時, readings: {jyutping: gei2 si4}}, {surface: 返嚟, lexeme: 返嚟, readings: {jyutping: faan1 lai4}}, {surface: 呀, lexeme: 呀,
+          readings: {jyutping: aa3}}]
+      reverse: 你幾時返嚟[呀]
+    yue-Latn/jyutping:
+      text: nei5 gei2 si4 faan1 lai4 aa3?
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: gei2 si4, lexeme: 幾時, readings: {characters: 幾時}}, {surface: faan1 lai4, lexeme: 返嚟, readings: {characters: 返嚟}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: nei5 gei2 si4 faan1 lai4 [(aa3|aa4)]
+  translations:
+    en: |-
+      When are you coming back?
+      When will you be back?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf10.3
+  node: yue.cf10.when
+  forms:
+    yue-Hant-HK/standard:
+      text: 幾點
+      tokens: [{surface: 幾點, lexeme: 幾點, readings: {jyutping: gei2 dim2}}]
+      reverse: 幾點
+    yue-Latn/jyutping:
+      text: gei2 dim2
+      tokens: [{surface: gei2 dim2, lexeme: 幾點, readings: {characters: 幾點}}]
+      reverse: gei2 dim2
+  translations:
+    en: What time
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf10.4
+  node: yue.cf10.when
+  forms:
+    yue-Hant-HK/standard:
+      text: 幾點呀？
+      tokens: [{surface: 幾點, lexeme: 幾點, readings: {jyutping: gei2 dim2}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 幾點[呀]
+    yue-Latn/jyutping:
+      text: gei2 dim2 aa3?
+      tokens: [{surface: gei2 dim2, lexeme: 幾點, readings: {characters: 幾點}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: gei2 dim2 [(aa3|aa4)]
+  translations:
+    en: What time is it?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf10.5
+  node: yue.cf10.when
+  forms:
+    yue-Hant-HK/standard:
+      text: 而家
+      tokens: [{surface: 而家, lexeme: 而家, readings: {jyutping: ji4 gaa1}}]
+      reverse: 而家
+    yue-Latn/jyutping:
+      text: ji4 gaa1
+      tokens: [{surface: ji4 gaa1, lexeme: 而家, readings: {characters: 而家}}]
+      reverse: ji4 gaa1
+  translations:
+    en: Now
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf10.6
+  node: yue.cf10.when
+  forms:
+    yue-Hant-HK/standard:
+      text: 而家幾點呀？
+      tokens: [{surface: 而家, lexeme: 而家, readings: {jyutping: ji4 gaa1}}, {surface: 幾點, lexeme: 幾點, readings: {jyutping: gei2 dim2}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 而家幾點[呀]
+    yue-Latn/jyutping:
+      text: ji4 gaa1 gei2 dim2 aa3?
+      tokens: [{surface: ji4 gaa1, lexeme: 而家, readings: {characters: 而家}}, {surface: gei2 dim2, lexeme: 幾點, readings: {characters: 幾點}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: ji4 gaa1 gei2 dim2 [(aa3|aa4)]
+  translations:
+    en: What time is it now?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf10.7
+  node: yue.cf10.when
+  forms:
+    yue-Hant-HK/standard:
+      text: 幾耐
+      tokens: [{surface: 幾耐, lexeme: 幾耐, readings: {jyutping: gei2 noi6}}]
+      reverse: 幾耐
+    yue-Latn/jyutping:
+      text: gei2 noi6
+      tokens: [{surface: gei2 noi6, lexeme: 幾耐, readings: {characters: 幾耐}}]
+      reverse: gei2 noi6
+  translations:
+    en: How long
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf10.8
+  node: yue.cf10.when
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你等咗幾耐呀？
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 等, lexeme: 等, readings: {jyutping: dang2}}, {surface: 咗, lexeme: 咗, readings: {jyutping: zo2}}, {surface: 幾耐, lexeme: 幾耐, readings: {
+            jyutping: gei2 noi6}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 你等咗幾耐[呀]
+    yue-Latn/jyutping:
+      text: nei5 dang2 zo2 gei2 noi6 aa3?
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: dang2, lexeme: 等, readings: {characters: 等}}, {surface: zo2, lexeme: 咗, readings: {characters: 咗}}, {surface: gei2 noi6, lexeme: 幾耐, readings: {characters: 幾耐}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: nei5 dang2 zo2 gei2 noi6 [(aa3|aa4)]
+  translations:
+    en: How long have you (been waiting|waited)?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf10.9
+  node: yue.cf10.why-how
+  forms:
+    yue-Hant-HK/standard:
+      text: 點解
+      tokens: [{surface: 點解, lexeme: 點解, readings: {jyutping: dim2 gaai2}}]
+      reverse: 點解
+    yue-Latn/jyutping:
+      text: dim2 gaai2
+      tokens: [{surface: dim2 gaai2, lexeme: 點解, readings: {characters: 點解}}]
+      reverse: dim2 gaai2
+  translations:
+    en: Why
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf10.10
+  node: yue.cf10.why-how
+  forms:
+    yue-Hant-HK/standard:
+      text: 點解呀？
+      tokens: [{surface: 點解, lexeme: 點解, readings: {jyutping: dim2 gaai2}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 點解[呀]
+    yue-Latn/jyutping:
+      text: dim2 gaai2 aa3?
+      tokens: [{surface: dim2 gaai2, lexeme: 點解, readings: {characters: 點解}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: dim2 gaai2 [(aa3|aa4)]
+  translations:
+    en: Why?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf10.11
+  node: yue.cf10.why-how
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你點解唔去呀？
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 點解, lexeme: 點解, readings: {jyutping: dim2 gaai2}}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 去, lexeme: 去,
+          readings: {jyutping: heoi3}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 你點解唔去[呀]
+    yue-Latn/jyutping:
+      text: nei5 dim2 gaai2 m4 heoi3 aa3?
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: dim2 gaai2, lexeme: 點解, readings: {characters: 點解}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: nei5 dim2 gaai2 m4 heoi3 [(aa3|aa4)]
+  translations:
+    en: |-
+      Why aren't you going?
+      Why don't you go?
+      Why are you not going?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf10.12
+  node: yue.cf10.why-how
+  forms:
+    yue-Hant-HK/standard:
+      text: 點樣
+      tokens: [{surface: 點樣, lexeme: 點樣, readings: {jyutping: dim2 joeng2}}]
+      reverse: 點樣
+    yue-Latn/jyutping:
+      text: dim2 joeng2
+      tokens: [{surface: dim2 joeng2, lexeme: 點樣, readings: {characters: 點樣}}]
+      reverse: dim2 joeng2
+  translations:
+    en: How
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf10.13
+  node: yue.cf10.why-how
+  forms:
+    yue-Hant-HK/standard:
+      text: 點樣去呀？
+      tokens: [{surface: 點樣, lexeme: 點樣, readings: {jyutping: dim2 joeng2}}, {surface: 去, lexeme: 去, readings: {jyutping: heoi3}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 點樣去[呀]
+    yue-Latn/jyutping:
+      text: dim2 joeng2 heoi3 aa3?
+      tokens: [{surface: dim2 joeng2, lexeme: 點樣, readings: {characters: 點樣}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: dim2 joeng2 heoi3 [(aa3|aa4)]
+  translations:
+    en: |-
+      How do (I|you|we) get there?
+      How do (I|you|we) go?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf10.14
+  node: yue.cf10.why-how
+  forms:
+    yue-Hant-HK/standard:
+      text: 呢個點樣講呀？
+      tokens: [{surface: 呢個, lexemes: [{lexeme: 呢, surface: 呢, base: true}, {lexeme: 個, surface: 個}], readings: {jyutping: ni1 go3}}, {surface: 點樣, lexeme: 點樣, readings: {jyutping: dim2 joeng2}}, {surface: 講,
+          lexeme: 講, readings: {jyutping: gong2}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 呢個點樣講[呀]
+    yue-Latn/jyutping:
+      text: ni1 go3 dim2 joeng2 gong2 aa3?
+      tokens: [{surface: ni1 go3, lexemes: [{lexeme: 呢, surface: 'ni1 ', base: true}, {lexeme: 個, surface: go3}], readings: {characters: 呢個}}, {surface: dim2 joeng2, lexeme: 點樣, readings: {characters: 點樣}}, {surface: gong2, lexeme: 講, readings: {characters: 講}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: ni1 go3 dim2 joeng2 gong2 [(aa3|aa4)]
+  translations:
+    en: |-
+      How do you say this?
+      How do you say this one?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf10.15
+  node: yue.cf10.or-not
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你去唔去呀？
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 去, lexeme: 去, readings: {jyutping: heoi3}}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 去, lexeme: 去, readings: {
+            jyutping: heoi3}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 你去唔去[呀]
+    yue-Latn/jyutping:
+      text: nei5 heoi3 m4 heoi3 aa3?
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: nei5 heoi3 m4 heoi3 [(aa3|aa4)]
+  translations:
+    en: |-
+      Are you going?
+      Are you going or not?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf10.16
+  node: yue.cf10.or-not
+  forms:
+    yue-Hant-HK/standard:
+      text: 係唔係呀？
+      tokens: [{surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 呀, lexeme: 呀, readings: {
+            jyutping: aa3}}]
+      reverse: 係唔係[呀]
+    yue-Latn/jyutping:
+      text: hai6 m4 hai6 aa3?
+      tokens: [{surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: hai6 m4 hai6 [(aa3|aa4)]
+  translations:
+    en: |-
+      Is it?
+      Is that right?
+      Right?
+      Is that so?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf10.17
+  node: yue.cf10.or-not
+  forms:
+    yue-Hant-HK/standard:
+      text: 定
+      tokens: [{surface: 定, lexeme: 定, readings: {jyutping: ding6}}]
+      reverse: 定
+    yue-Latn/jyutping:
+      text: ding6
+      tokens: [{surface: ding6, lexeme: 定, readings: {characters: 定}}]
+      reverse: ding6
+  translations:
+    en: Or
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf10.18
+  node: yue.cf10.or-not
+  forms:
+    yue-Hant-HK/standard:
+      text: 茶定咖啡呀？
+      tokens: [{surface: 茶, lexeme: 茶, readings: {jyutping: caa4}}, {surface: 定, lexeme: 定, readings: {jyutping: ding6}}, {surface: 咖啡, lexeme: 咖啡, readings: {jyutping: gaa3 fe1}}, {surface: 呀, lexeme: 呀,
+          readings: {jyutping: aa3}}]
+      reverse: 茶定咖啡[呀]
+    yue-Latn/jyutping:
+      text: caa4 ding6 gaa3 fe1 aa3?
+      tokens: [{surface: caa4, lexeme: 茶, readings: {characters: 茶}}, {surface: ding6, lexeme: 定, readings: {characters: 定}}, {surface: gaa3 fe1, lexeme: 咖啡, readings: {characters: 咖啡}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: caa4 ding6 gaa3 fe1 [(aa3|aa4)]
+  translations:
+    en: Tea or coffee?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf10.19
+  node: yue.cf10.or-not
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你去定唔去呀？
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 去, lexeme: 去, readings: {jyutping: heoi3}}, {surface: 定, lexeme: 定, readings: {jyutping: ding6}}, {surface: 唔, lexeme: 唔, readings: {
+            jyutping: m4}}, {surface: 去, lexeme: 去, readings: {jyutping: heoi3}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 你去定唔去[呀]
+    yue-Latn/jyutping:
+      text: nei5 heoi3 ding6 m4 heoi3 aa3?
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}, {surface: ding6, lexeme: 定, readings: {characters: 定}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: nei5 heoi3 ding6 m4 heoi3 [(aa3|aa4)]
+  translations:
+    en: Are you going or not?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf10.20
+  node: yue.cf10.or-not
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你係學生定老師呀？
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 學生, lexeme: 學生, readings: {jyutping: hok6 saang1}}, {surface: 定, lexeme: 定,
+          readings: {jyutping: ding6}}, {surface: 老師, lexeme: 老師, readings: {jyutping: lou5 si1}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 你係學生定老師[呀]
+    yue-Latn/jyutping:
+      text: nei5 hai6 hok6 saang1 ding6 lou5 si1 aa3?
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: hok6 saang1, lexeme: 學生, readings: {characters: 學生}}, {surface: ding6, lexeme: 定, readings: {characters: 定}}, {surface: lou5 si1, lexeme: 老師, readings: {characters: 老師}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: nei5 hai6 hok6 saang1 ding6 lou5 si1 [(aa3|aa4)]
+  translations:
+    en: Are you a student or a teacher?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf10.21
+  node: yue.cf10.particles
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你係老師嗎？
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 老師, lexeme: 老師, readings: {jyutping: lou5 si1}}, {surface: 嗎, lexeme: 嗎,
+          readings: {jyutping: maa3}}]
+      reverse: 你係老師嗎
+    yue-Latn/jyutping:
+      text: nei5 hai6 lou5 si1 maa3?
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: lou5 si1, lexeme: 老師, readings: {characters: 老師}}, {surface: maa3, lexeme: 嗎, readings: {characters: 嗎}}]
+      reverse: nei5 hai6 lou5 si1 maa3
+  translations:
+    en: Are you a teacher?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf10.22
+  node: yue.cf10.particles
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你呢？
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 呢, lexeme: 呢-sfp, readings: {jyutping: ne1}}]
+      reverse: 你呢
+    yue-Latn/jyutping:
+      text: nei5 ne1?
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: ne1, lexeme: 呢-sfp, readings: {characters: 呢}}]
+      reverse: nei5 ne1
+  translations:
+    en: |-
+      And you?
+      What about you?
+      How about you?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf10.23
+  node: yue.cf10.particles
+  forms:
+    yue-Hant-HK/standard:
+      text: 攰
+      tokens: [{surface: 攰, lexeme: 攰, readings: {jyutping: gui6}}]
+      reverse: 攰
+    yue-Latn/jyutping:
+      text: gui6
+      tokens: [{surface: gui6, lexeme: 攰, readings: {characters: 攰}}]
+      reverse: gui6
+  translations:
+    en: Tired
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf10.24
+  node: yue.cf10.particles
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 我好攰，你呢？
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 好, lexeme: 好, readings: {jyutping: hou2}}, {surface: 攰, lexeme: 攰, readings: {jyutping: gui6}}, {surface: 你, lexeme: 你, readings: {
+            jyutping: nei5}}, {surface: 呢, lexeme: 呢-sfp, readings: {jyutping: ne1}}]
+      reverse: 我好攰你呢
+    yue-Latn/jyutping:
+      text: ngo5 hou2 gui6, nei5 ne1?
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: gui6, lexeme: 攰, readings: {characters: 攰}}, {surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: ne1, lexeme: 呢-sfp, readings: {characters: 呢}}]
+      reverse: ngo5 hou2 gui6 nei5 ne1
+  translations:
+    en: I('m| am) (very |really |so |)tired, (and you|what about you|how about you)?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf10.25
+  node: yue.cf10.particles
+  forms:
+    yue-Hant-HK/standard:
+      text: 美玲呢？
+      tokens: [{surface: 美玲, readings: {jyutping: mei5 ling4}}, {surface: 呢, lexeme: 呢-sfp, readings: {jyutping: ne1}}]
+      reverse: 美玲呢
+    yue-Latn/jyutping:
+      text: mei5 ling4 ne1?
+      tokens: [{surface: mei5 ling4, readings: {characters: 美玲}}, {surface: ne1, lexeme: 呢-sfp, readings: {characters: 呢}}]
+      reverse: mei5 ling4 ne1
+  translations:
+    en: |-
+      What about (Mei-ling|Mei Ling)?
+      And (Mei-ling|Mei Ling)?
+      Where's (Mei-ling|Mei Ling)?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft

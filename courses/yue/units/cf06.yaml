@@ -1,0 +1,625 @@
+# yue's closed-first track (ADR 0162), unit 6: 喺 (be at, at), the localizers 入面, 出面, 上面, 下面, 前面, 後面, 隔籬,
+# 對面, 中間, 左邊, 右邊, 附近, and a place before 有 (屋企有隻貓). M&Y 7.1 (pp. 130–137).
+# Written by the track's generator (reference library: nabu/notes/yue/closed); drafted by an LLM, every sentence REVIEW.
+id: cf06
+title:
+  en: Where things are
+cefr: A1
+nodes:
+- id: yue.cf06.at
+  kind: lesson
+  introduces:
+  - lexeme:喺
+- id: yue.cf06.inside-outside
+  kind: lesson
+  introduces:
+  - lexeme:入面
+  - lexeme:出面
+  - lexeme:上面
+  - lexeme:下面
+- id: yue.cf06.front-back
+  kind: lesson
+  introduces:
+  - lexeme:前面
+  - lexeme:後面
+  - lexeme:隔籬
+  - lexeme:對面
+  - lexeme:中間
+- id: yue.cf06.left-right
+  kind: lesson
+  introduces:
+  - lexeme:左邊
+  - lexeme:右邊
+  - lexeme:附近
+sentences:
+- id: s.cf06.1
+  node: yue.cf06.at
+  forms:
+    yue-Hant-HK/standard:
+      text: 喺
+      tokens: [{surface: 喺, lexeme: 喺, readings: {jyutping: hai2}}]
+      reverse: 喺
+    yue-Latn/jyutping:
+      text: hai2
+      tokens: [{surface: hai2, lexeme: 喺, readings: {characters: 喺}}]
+      reverse: hai2
+  translations:
+    en: |-
+      At
+      In
+      To be at
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf06.2
+  node: yue.cf06.at
+  forms:
+    yue-Hant-HK/standard:
+      text: 我喺屋企。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 喺, lexeme: 喺, readings: {jyutping: hai2}}, {surface: 屋企, lexeme: 屋企, readings: {jyutping: uk1 kei2}}]
+      reverse: 我喺屋企
+    yue-Latn/jyutping:
+      text: ngo5 hai2 uk1 kei2.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: hai2, lexeme: 喺, readings: {characters: 喺}}, {surface: uk1 kei2, lexeme: 屋企, readings: {characters: 屋企}}]
+      reverse: ngo5 hai2 uk1 kei2
+  translations:
+    en: I('m| am) at home.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf06.3
+  node: yue.cf06.at
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你喺邊度呀？
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 喺, lexeme: 喺, readings: {jyutping: hai2}}, {surface: 邊度, lexeme: 邊度, readings: {jyutping: bin1 dou6}}, {surface: 呀, lexeme: 呀,
+          readings: {jyutping: aa3}}]
+      reverse: 你喺邊度[呀]
+    yue-Latn/jyutping:
+      text: nei5 hai2 bin1 dou6 aa3?
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: hai2, lexeme: 喺, readings: {characters: 喺}}, {surface: bin1 dou6, lexeme: 邊度, readings: {characters: 邊度}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: nei5 hai2 bin1 dou6 [(aa3|aa4)]
+  translations:
+    en: Where are you?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf06.4
+  node: yue.cf06.at
+  forms:
+    yue-Hant-HK/standard:
+      text: 佢喺學校。
+      tokens: [{surface: 佢, lexeme: 佢, readings: {jyutping: keoi5}}, {surface: 喺, lexeme: 喺, readings: {jyutping: hai2}}, {surface: 學校, lexeme: 學校, readings: {jyutping: hok6 haau6}}]
+      reverse: 佢喺學校
+    yue-Latn/jyutping:
+      text: keoi5 hai2 hok6 haau6.
+      tokens: [{surface: keoi5, lexeme: 佢, readings: {characters: 佢}}, {surface: hai2, lexeme: 喺, readings: {characters: 喺}}, {surface: hok6 haau6, lexeme: 學校, readings: {characters: 學校}}]
+      reverse: keoi5 hai2 hok6 haau6
+  translations:
+    en: (He|She)('s| is) at school.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf06.5
+  node: yue.cf06.at
+  forms:
+    yue-Hant-HK/standard:
+      text: 書喺呢度。
+      tokens: [{surface: 書, lexeme: 書, readings: {jyutping: syu1}}, {surface: 喺, lexeme: 喺, readings: {jyutping: hai2}}, {surface: 呢度, lexeme: 呢度, readings: {jyutping: ni1 dou6}}]
+      reverse: 書喺呢度
+    yue-Latn/jyutping:
+      text: syu1 hai2 ni1 dou6.
+      tokens: [{surface: syu1, lexeme: 書, readings: {characters: 書}}, {surface: hai2, lexeme: 喺, readings: {characters: 喺}}, {surface: ni1 dou6, lexeme: 呢度, readings: {characters: 呢度}}]
+      reverse: syu1 hai2 ni1 dou6
+  translations:
+    en: |-
+      The book('s| is) here.
+      The books are here.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf06.6
+  node: yue.cf06.at
+  forms:
+    yue-Hant-HK/standard:
+      text: 銀行喺邊度呀？
+      tokens: [{surface: 銀行, lexeme: 銀行, readings: {jyutping: ngan4 hong4}}, {surface: 喺, lexeme: 喺, readings: {jyutping: hai2}}, {surface: 邊度, lexeme: 邊度, readings: {jyutping: bin1 dou6}}, {surface: 呀,
+          lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 銀行喺邊度[呀]
+    yue-Latn/jyutping:
+      text: ngan4 hong4 hai2 bin1 dou6 aa3?
+      tokens: [{surface: ngan4 hong4, lexeme: 銀行, readings: {characters: 銀行}}, {surface: hai2, lexeme: 喺, readings: {characters: 喺}}, {surface: bin1 dou6, lexeme: 邊度, readings: {characters: 邊度}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: ngan4 hong4 hai2 bin1 dou6 [(aa3|aa4)]
+  translations:
+    en: Where('s| is) the bank?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf06.7
+  node: yue.cf06.at
+  forms:
+    yue-Hant-HK/standard:
+      text: 喺嗰度。
+      tokens: [{surface: 喺, lexeme: 喺, readings: {jyutping: hai2}}, {surface: 嗰度, lexeme: 嗰度, readings: {jyutping: go2 dou6}}]
+      reverse: 喺嗰度
+    yue-Latn/jyutping:
+      text: hai2 go2 dou6.
+      tokens: [{surface: hai2, lexeme: 喺, readings: {characters: 喺}}, {surface: go2 dou6, lexeme: 嗰度, readings: {characters: 嗰度}}]
+      reverse: hai2 go2 dou6
+  translations:
+    en: |-
+      (It's|) over there.
+      There.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf06.8
+  node: yue.cf06.inside-outside
+  forms:
+    yue-Hant-HK/standard:
+      text: 入面
+      tokens: [{surface: 入面, lexeme: 入面, readings: {jyutping: jap6 min6}}]
+      reverse: 入面
+    yue-Latn/jyutping:
+      text: jap6 min6
+      tokens: [{surface: jap6 min6, lexeme: 入面, readings: {characters: 入面}}]
+      reverse: jap6 min6
+  translations:
+    en: |-
+      Inside
+      In
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf06.9
+  node: yue.cf06.inside-outside
+  forms:
+    yue-Hant-HK/standard:
+      text: 佢喺入面。
+      tokens: [{surface: 佢, lexeme: 佢, readings: {jyutping: keoi5}}, {surface: 喺, lexeme: 喺, readings: {jyutping: hai2}}, {surface: 入面, lexeme: 入面, readings: {jyutping: jap6 min6}}]
+      reverse: 佢喺入面
+    yue-Latn/jyutping:
+      text: keoi5 hai2 jap6 min6.
+      tokens: [{surface: keoi5, lexeme: 佢, readings: {characters: 佢}}, {surface: hai2, lexeme: 喺, readings: {characters: 喺}}, {surface: jap6 min6, lexeme: 入面, readings: {characters: 入面}}]
+      reverse: keoi5 hai2 jap6 min6
+  translations:
+    en: |-
+      (He|She)('s| is) inside.
+      (He|She)('s| is) in there.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf06.10
+  node: yue.cf06.inside-outside
+  forms:
+    yue-Hant-HK/standard:
+      text: 出面
+      tokens: [{surface: 出面, lexeme: 出面, readings: {jyutping: ceot1 min6}}]
+      reverse: 出面
+    yue-Latn/jyutping:
+      text: ceot1 min6
+      tokens: [{surface: ceot1 min6, lexeme: 出面, readings: {characters: 出面}}]
+      reverse: ceot1 min6
+  translations:
+    en: Outside
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf06.11
+  node: yue.cf06.inside-outside
+  forms:
+    yue-Hant-HK/standard:
+      text: 貓喺出面。
+      tokens: [{surface: 貓, lexeme: 貓, readings: {jyutping: maau1}}, {surface: 喺, lexeme: 喺, readings: {jyutping: hai2}}, {surface: 出面, lexeme: 出面, readings: {jyutping: ceot1 min6}}]
+      reverse: 貓喺出面
+    yue-Latn/jyutping:
+      text: maau1 hai2 ceot1 min6.
+      tokens: [{surface: maau1, lexeme: 貓, readings: {characters: 貓}}, {surface: hai2, lexeme: 喺, readings: {characters: 喺}}, {surface: ceot1 min6, lexeme: 出面, readings: {characters: 出面}}]
+      reverse: maau1 hai2 ceot1 min6
+  translations:
+    en: |-
+      The cat('s| is) outside.
+      The cats are outside.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf06.12
+  node: yue.cf06.inside-outside
+  forms:
+    yue-Hant-HK/standard:
+      text: 屋企入面有隻貓。
+      tokens: [{surface: 屋企, lexeme: 屋企, readings: {jyutping: uk1 kei2}}, {surface: 入面, lexeme: 入面, readings: {jyutping: jap6 min6}}, {surface: 有, lexeme: 有, readings: {jyutping: jau5}}, {surface: 隻, lexeme: 隻,
+          readings: {jyutping: zek3}}, {surface: 貓, lexeme: 貓, readings: {jyutping: maau1}}]
+      reverse: 屋企入面有隻貓
+    yue-Latn/jyutping:
+      text: uk1 kei2 jap6 min6 jau5 zek3 maau1.
+      tokens: [{surface: uk1 kei2, lexeme: 屋企, readings: {characters: 屋企}}, {surface: jap6 min6, lexeme: 入面, readings: {characters: 入面}}, {surface: jau5, lexeme: 有, readings: {characters: 有}}, {surface: zek3, lexeme: 隻, readings: {characters: 隻}}, {surface: maau1, lexeme: 貓, readings: {characters: 貓}}]
+      reverse: uk1 kei2 jap6 min6 jau5 zek3 maau1
+  translations:
+    en: |-
+      There's a cat in the house.
+      There is a cat (inside the house|at home).
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf06.13
+  node: yue.cf06.inside-outside
+  forms:
+    yue-Hant-HK/standard:
+      text: 上面
+      tokens: [{surface: 上面, lexeme: 上面, readings: {jyutping: soeng6 min6}}]
+      reverse: 上面
+    yue-Latn/jyutping:
+      text: soeng6 min6
+      tokens: [{surface: soeng6 min6, lexeme: 上面, readings: {characters: 上面}}]
+      reverse: soeng6 min6
+  translations:
+    en: |-
+      On top
+      Above
+      Up there
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf06.14
+  node: yue.cf06.inside-outside
+  forms:
+    yue-Hant-HK/standard:
+      text: 書喺上面。
+      tokens: [{surface: 書, lexeme: 書, readings: {jyutping: syu1}}, {surface: 喺, lexeme: 喺, readings: {jyutping: hai2}}, {surface: 上面, lexeme: 上面, readings: {jyutping: soeng6 min6}}]
+      reverse: 書喺上面
+    yue-Latn/jyutping:
+      text: syu1 hai2 soeng6 min6.
+      tokens: [{surface: syu1, lexeme: 書, readings: {characters: 書}}, {surface: hai2, lexeme: 喺, readings: {characters: 喺}}, {surface: soeng6 min6, lexeme: 上面, readings: {characters: 上面}}]
+      reverse: syu1 hai2 soeng6 min6
+  translations:
+    en: |-
+      The book('s| is) on top.
+      The book('s| is) up there.
+      The books are up there.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf06.15
+  node: yue.cf06.inside-outside
+  forms:
+    yue-Hant-HK/standard:
+      text: 下面
+      tokens: [{surface: 下面, lexeme: 下面, readings: {jyutping: haa6 min6}}]
+      reverse: 下面
+    yue-Latn/jyutping:
+      text: haa6 min6
+      tokens: [{surface: haa6 min6, lexeme: 下面, readings: {characters: 下面}}]
+      reverse: haa6 min6
+  translations:
+    en: |-
+      Under
+      Below
+      Underneath
+      Down there
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf06.16
+  node: yue.cf06.inside-outside
+  forms:
+    yue-Hant-HK/standard:
+      text: 隻貓喺下面。
+      tokens: [{surface: 隻, lexeme: 隻, readings: {jyutping: zek3}}, {surface: 貓, lexeme: 貓, readings: {jyutping: maau1}}, {surface: 喺, lexeme: 喺, readings: {jyutping: hai2}}, {surface: 下面, lexeme: 下面, readings: {
+            jyutping: haa6 min6}}]
+      reverse: 隻貓喺下面
+    yue-Latn/jyutping:
+      text: zek3 maau1 hai2 haa6 min6.
+      tokens: [{surface: zek3, lexeme: 隻, readings: {characters: 隻}}, {surface: maau1, lexeme: 貓, readings: {characters: 貓}}, {surface: hai2, lexeme: 喺, readings: {characters: 喺}}, {surface: haa6 min6, lexeme: 下面, readings: {characters: 下面}}]
+      reverse: zek3 maau1 hai2 haa6 min6
+  translations:
+    en: The cat('s| is) (underneath|down there|below).
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf06.17
+  node: yue.cf06.front-back
+  forms:
+    yue-Hant-HK/standard:
+      text: 前面
+      tokens: [{surface: 前面, lexeme: 前面, readings: {jyutping: cin4 min6}}]
+      reverse: 前面
+    yue-Latn/jyutping:
+      text: cin4 min6
+      tokens: [{surface: cin4 min6, lexeme: 前面, readings: {characters: 前面}}]
+      reverse: cin4 min6
+  translations:
+    en: |-
+      In front
+      Ahead
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf06.18
+  node: yue.cf06.front-back
+  forms:
+    yue-Hant-HK/standard:
+      text: 學校前面
+      tokens: [{surface: 學校, lexeme: 學校, readings: {jyutping: hok6 haau6}}, {surface: 前面, lexeme: 前面, readings: {jyutping: cin4 min6}}]
+      reverse: 學校前面
+    yue-Latn/jyutping:
+      text: hok6 haau6 cin4 min6
+      tokens: [{surface: hok6 haau6, lexeme: 學校, readings: {characters: 學校}}, {surface: cin4 min6, lexeme: 前面, readings: {characters: 前面}}]
+      reverse: hok6 haau6 cin4 min6
+  translations:
+    en: In front of the school
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf06.19
+  node: yue.cf06.front-back
+  forms:
+    yue-Hant-HK/standard:
+      text: 後面
+      tokens: [{surface: 後面, lexeme: 後面, readings: {jyutping: hau6 min6}}]
+      reverse: 後面
+    yue-Latn/jyutping:
+      text: hau6 min6
+      tokens: [{surface: hau6 min6, lexeme: 後面, readings: {characters: 後面}}]
+      reverse: hau6 min6
+  translations:
+    en: |-
+      Behind
+      At the back
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf06.20
+  node: yue.cf06.front-back
+  forms:
+    yue-Hant-HK/standard:
+      text: 銀行喺學校後面。
+      tokens: [{surface: 銀行, lexeme: 銀行, readings: {jyutping: ngan4 hong4}}, {surface: 喺, lexeme: 喺, readings: {jyutping: hai2}}, {surface: 學校, lexeme: 學校, readings: {jyutping: hok6 haau6}}, {surface: 後面,
+          lexeme: 後面, readings: {jyutping: hau6 min6}}]
+      reverse: 銀行喺學校後面
+    yue-Latn/jyutping:
+      text: ngan4 hong4 hai2 hok6 haau6 hau6 min6.
+      tokens: [{surface: ngan4 hong4, lexeme: 銀行, readings: {characters: 銀行}}, {surface: hai2, lexeme: 喺, readings: {characters: 喺}}, {surface: hok6 haau6, lexeme: 學校, readings: {characters: 學校}}, {surface: hau6 min6, lexeme: 後面, readings: {characters: 後面}}]
+      reverse: ngan4 hong4 hai2 hok6 haau6 hau6 min6
+  translations:
+    en: The bank is behind the school.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf06.21
+  node: yue.cf06.front-back
+  forms:
+    yue-Hant-HK/standard:
+      text: 隔籬
+      tokens: [{surface: 隔籬, lexeme: 隔籬, readings: {jyutping: gaak3 lei4}}]
+      reverse: 隔籬
+    yue-Latn/jyutping:
+      text: gaak3 lei4
+      tokens: [{surface: gaak3 lei4, lexeme: 隔籬, readings: {characters: 隔籬}}]
+      reverse: gaak3 lei4
+  translations:
+    en: |-
+      Next to
+      Next door
+      Beside
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf06.22
+  node: yue.cf06.front-back
+  forms:
+    yue-Hant-HK/standard:
+      text: 佢喺我隔籬。
+      tokens: [{surface: 佢, lexeme: 佢, readings: {jyutping: keoi5}}, {surface: 喺, lexeme: 喺, readings: {jyutping: hai2}}, {surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 隔籬, lexeme: 隔籬, readings: {
+            jyutping: gaak3 lei4}}]
+      reverse: 佢喺我隔籬
+    yue-Latn/jyutping:
+      text: keoi5 hai2 ngo5 gaak3 lei4.
+      tokens: [{surface: keoi5, lexeme: 佢, readings: {characters: 佢}}, {surface: hai2, lexeme: 喺, readings: {characters: 喺}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: gaak3 lei4, lexeme: 隔籬, readings: {characters: 隔籬}}]
+      reverse: keoi5 hai2 ngo5 gaak3 lei4
+  translations:
+    en: |-
+      (He|She)('s| is) next to me.
+      (He|She)('s| is) beside me.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf06.23
+  node: yue.cf06.front-back
+  forms:
+    yue-Hant-HK/standard:
+      text: 對面
+      tokens: [{surface: 對面, lexeme: 對面, readings: {jyutping: deoi3 min6}}]
+      reverse: 對面
+    yue-Latn/jyutping:
+      text: deoi3 min6
+      tokens: [{surface: deoi3 min6, lexeme: 對面, readings: {characters: 對面}}]
+      reverse: deoi3 min6
+  translations:
+    en: |-
+      Opposite
+      Across from
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf06.24
+  node: yue.cf06.front-back
+  forms:
+    yue-Hant-HK/standard:
+      text: 餐廳喺銀行對面。
+      tokens: [{surface: 餐廳, lexeme: 餐廳, readings: {jyutping: caan1 teng1}}, {surface: 喺, lexeme: 喺, readings: {jyutping: hai2}}, {surface: 銀行, lexeme: 銀行, readings: {jyutping: ngan4 hong4}}, {surface: 對面,
+          lexeme: 對面, readings: {jyutping: deoi3 min6}}]
+      reverse: 餐廳喺銀行對面
+    yue-Latn/jyutping:
+      text: caan1 teng1 hai2 ngan4 hong4 deoi3 min6.
+      tokens: [{surface: caan1 teng1, lexeme: 餐廳, readings: {characters: 餐廳}}, {surface: hai2, lexeme: 喺, readings: {characters: 喺}}, {surface: ngan4 hong4, lexeme: 銀行, readings: {characters: 銀行}}, {surface: deoi3 min6, lexeme: 對面, readings: {characters: 對面}}]
+      reverse: caan1 teng1 hai2 ngan4 hong4 deoi3 min6
+  translations:
+    en: |-
+      The restaurant is opposite the bank.
+      The restaurant is across from the bank.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf06.25
+  node: yue.cf06.front-back
+  forms:
+    yue-Hant-HK/standard:
+      text: 中間
+      tokens: [{surface: 中間, lexeme: 中間, readings: {jyutping: zung1 gaan1}}]
+      reverse: 中間
+    yue-Latn/jyutping:
+      text: zung1 gaan1
+      tokens: [{surface: zung1 gaan1, lexeme: 中間, readings: {characters: 中間}}]
+      reverse: zung1 gaan1
+  translations:
+    en: |-
+      In the middle
+      Between
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf06.26
+  node: yue.cf06.front-back
+  forms:
+    yue-Hant-HK/standard:
+      text: 學校喺兩間銀行中間。
+      tokens: [{surface: 學校, lexeme: 學校, readings: {jyutping: hok6 haau6}}, {surface: 喺, lexeme: 喺, readings: {jyutping: hai2}}, {surface: 兩, lexeme: 兩, readings: {jyutping: loeng5}}, {surface: 間, lexeme: 間,
+          readings: {jyutping: gaan1}}, {surface: 銀行, lexeme: 銀行, readings: {jyutping: ngan4 hong4}}, {surface: 中間, lexeme: 中間, readings: {jyutping: zung1 gaan1}}]
+      reverse: 學校喺兩間銀行中間
+    yue-Latn/jyutping:
+      text: hok6 haau6 hai2 loeng5 gaan1 ngan4 hong4 zung1 gaan1.
+      tokens: [{surface: hok6 haau6, lexeme: 學校, readings: {characters: 學校}}, {surface: hai2, lexeme: 喺, readings: {characters: 喺}}, {surface: loeng5, lexeme: 兩, readings: {characters: 兩}}, {surface: gaan1, lexeme: 間, readings: {characters: 間}}, {surface: ngan4 hong4, lexeme: 銀行, readings: {characters: 銀行}}, {surface: zung1 gaan1, lexeme: 中間, readings: {characters: 中間}}]
+      reverse: hok6 haau6 hai2 loeng5 gaan1 ngan4 hong4 zung1 gaan1
+  translations:
+    en: The school is between (the|) two banks.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf06.27
+  node: yue.cf06.left-right
+  forms:
+    yue-Hant-HK/standard:
+      text: 左邊
+      tokens: [{surface: 左邊, lexeme: 左邊, readings: {jyutping: zo2 bin6}}]
+      reverse: 左邊
+    yue-Latn/jyutping:
+      text: zo2 bin6
+      tokens: [{surface: zo2 bin6, lexeme: 左邊, readings: {characters: 左邊}}]
+      reverse: zo2 bin6
+  translations:
+    en: |-
+      Left
+      On the left
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf06.28
+  node: yue.cf06.left-right
+  forms:
+    yue-Hant-HK/standard:
+      text: 右邊
+      tokens: [{surface: 右邊, lexeme: 右邊, readings: {jyutping: jau6 bin6}}]
+      reverse: 右邊
+    yue-Latn/jyutping:
+      text: jau6 bin6
+      tokens: [{surface: jau6 bin6, lexeme: 右邊, readings: {characters: 右邊}}]
+      reverse: jau6 bin6
+  translations:
+    en: |-
+      Right
+      On the right
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf06.29
+  node: yue.cf06.left-right
+  forms:
+    yue-Hant-HK/standard:
+      text: 銀行喺左邊。
+      tokens: [{surface: 銀行, lexeme: 銀行, readings: {jyutping: ngan4 hong4}}, {surface: 喺, lexeme: 喺, readings: {jyutping: hai2}}, {surface: 左邊, lexeme: 左邊, readings: {jyutping: zo2 bin6}}]
+      reverse: 銀行喺左邊
+    yue-Latn/jyutping:
+      text: ngan4 hong4 hai2 zo2 bin6.
+      tokens: [{surface: ngan4 hong4, lexeme: 銀行, readings: {characters: 銀行}}, {surface: hai2, lexeme: 喺, readings: {characters: 喺}}, {surface: zo2 bin6, lexeme: 左邊, readings: {characters: 左邊}}]
+      reverse: ngan4 hong4 hai2 zo2 bin6
+  translations:
+    en: The bank('s| is) on the left.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf06.30
+  node: yue.cf06.left-right
+  forms:
+    yue-Hant-HK/standard:
+      text: 餐廳喺學校右邊。
+      tokens: [{surface: 餐廳, lexeme: 餐廳, readings: {jyutping: caan1 teng1}}, {surface: 喺, lexeme: 喺, readings: {jyutping: hai2}}, {surface: 學校, lexeme: 學校, readings: {jyutping: hok6 haau6}}, {surface: 右邊,
+          lexeme: 右邊, readings: {jyutping: jau6 bin6}}]
+      reverse: 餐廳喺學校右邊
+    yue-Latn/jyutping:
+      text: caan1 teng1 hai2 hok6 haau6 jau6 bin6.
+      tokens: [{surface: caan1 teng1, lexeme: 餐廳, readings: {characters: 餐廳}}, {surface: hai2, lexeme: 喺, readings: {characters: 喺}}, {surface: hok6 haau6, lexeme: 學校, readings: {characters: 學校}}, {surface: jau6 bin6, lexeme: 右邊, readings: {characters: 右邊}}]
+      reverse: caan1 teng1 hai2 hok6 haau6 jau6 bin6
+  translations:
+    en: The restaurant is (on the right of|to the right of) the school.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf06.31
+  node: yue.cf06.left-right
+  forms:
+    yue-Hant-HK/standard:
+      text: 附近
+      tokens: [{surface: 附近, lexeme: 附近, readings: {jyutping: fu6 gan6}}]
+      reverse: 附近
+    yue-Latn/jyutping:
+      text: fu6 gan6
+      tokens: [{surface: fu6 gan6, lexeme: 附近, readings: {characters: 附近}}]
+      reverse: fu6 gan6
+  translations:
+    en: |-
+      Nearby
+      Near
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf06.32
+  node: yue.cf06.left-right
+  forms:
+    yue-Hant-HK/standard:
+      text: 附近有冇銀行呀？
+      tokens: [{surface: 附近, lexeme: 附近, readings: {jyutping: fu6 gan6}}, {surface: 有, lexeme: 有, readings: {jyutping: jau5}}, {surface: 冇, lexeme: 冇, readings: {jyutping: mou5}}, {surface: 銀行, lexeme: 銀行,
+          readings: {jyutping: ngan4 hong4}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 附近有冇銀行[呀]
+    yue-Latn/jyutping:
+      text: fu6 gan6 jau5 mou5 ngan4 hong4 aa3?
+      tokens: [{surface: fu6 gan6, lexeme: 附近, readings: {characters: 附近}}, {surface: jau5, lexeme: 有, readings: {characters: 有}}, {surface: mou5, lexeme: 冇, readings: {characters: 冇}}, {surface: ngan4 hong4, lexeme: 銀行, readings: {characters: 銀行}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: fu6 gan6 jau5 mou5 ngan4 hong4 [(aa3|aa4)]
+  translations:
+    en: |-
+      Is there a bank nearby?
+      Is there a bank near here?
+      Are there any banks nearby?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cf06.33
+  node: yue.cf06.left-right
+  forms:
+    yue-Hant-HK/standard:
+      text: 學校附近有兩間餐廳。
+      tokens: [{surface: 學校, lexeme: 學校, readings: {jyutping: hok6 haau6}}, {surface: 附近, lexeme: 附近, readings: {jyutping: fu6 gan6}}, {surface: 有, lexeme: 有, readings: {jyutping: jau5}}, {surface: 兩, lexeme: 兩,
+          readings: {jyutping: loeng5}}, {surface: 間, lexeme: 間, readings: {jyutping: gaan1}}, {surface: 餐廳, lexeme: 餐廳, readings: {jyutping: caan1 teng1}}]
+      reverse: 學校附近有兩間餐廳
+    yue-Latn/jyutping:
+      text: hok6 haau6 fu6 gan6 jau5 loeng5 gaan1 caan1 teng1.
+      tokens: [{surface: hok6 haau6, lexeme: 學校, readings: {characters: 學校}}, {surface: fu6 gan6, lexeme: 附近, readings: {characters: 附近}}, {surface: jau5, lexeme: 有, readings: {characters: 有}}, {surface: loeng5, lexeme: 兩, readings: {characters: 兩}}, {surface: gaan1, lexeme: 間, readings: {characters: 間}}, {surface: caan1 teng1, lexeme: 餐廳, readings: {characters: 餐廳}}]
+      reverse: hok6 haau6 fu6 gan6 jau5 loeng5 gaan1 caan1 teng1
+  translations:
+    en: There are two restaurants near the school.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft

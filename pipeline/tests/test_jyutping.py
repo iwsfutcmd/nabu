@@ -101,6 +101,12 @@ def test_typing_variants_read_as_the_word_they_stand_for() -> None:
     assert got.text == "ngo5 ge3 meng2\nhai6 mai6"
 
 
+def test_a_course_word_no_token_writes_keeps_its_changed_tone() -> None:
+    # 到 is dou3 where the course writes it alone; in 見到 (see) it is dou2.
+    got = jyutping.latin_reverse("我見(到|)佢", [token("到", "dou3")], lexicon())
+    assert got.text == "ngo5 gin3 (dou2|) keoi5"
+
+
 def test_a_particle_the_characters_cannot_tell_takes_both_readings_its_own_first() -> None:
     got = jyutping.latin_reverse("係[呀]", [token("呀", "aa4")], lexicon())
     assert got.text == "hai6 [(aa4|aa3)]"

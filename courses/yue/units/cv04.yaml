@@ -1,0 +1,619 @@
+# yue's closed-first track (ADR 0162), vocabulary unit 4: times of day, today and yesterday, the days of the week,
+# and a day's routine. New sentences and a drafted story.
+# Written by the track's generator (reference library: nabu/notes/yue/closed); drafted by an LLM, every sentence REVIEW.
+id: cv04
+title:
+  en: My day
+cefr: A1
+phase: vocabulary
+nodes:
+- id: yue.cv04.today
+  kind: lesson
+  introduces:
+  - lexeme:今日
+  - lexeme:忙
+  - lexeme:尋日
+  - lexeme:朝早
+  - lexeme:夜晚
+  - lexeme:每日
+- id: yue.cv04.week
+  kind: lesson
+  introduces:
+  - lexeme:日
+  - lexeme:週末
+  - lexeme:下次
+  - lexeme:見
+  - lexeme:一陣
+- id: yue.cv04.routine
+  kind: lesson
+  introduces:
+  - lexeme:起身
+  - lexeme:放工
+  - lexeme:晚飯
+  - lexeme:早
+- id: yue.cv04.story
+  kind: story
+sentences:
+- id: s.cv04.1
+  node: yue.cv04.today
+  forms:
+    yue-Hant-HK/standard:
+      text: 今日
+      tokens: [{surface: 今日, lexeme: 今日, readings: {jyutping: gam1 jat6}}]
+      reverse: 今日
+    yue-Latn/jyutping:
+      text: gam1 jat6
+      tokens: [{surface: gam1 jat6, lexeme: 今日, readings: {characters: 今日}}]
+      reverse: gam1 jat6
+  translations:
+    en: Today
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv04.2
+  node: yue.cv04.today
+  forms:
+    yue-Hant-HK/standard:
+      text: 今日我好忙。
+      tokens: [{surface: 今日, lexeme: 今日, readings: {jyutping: gam1 jat6}}, {surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 好, lexeme: 好, readings: {jyutping: hou2}}, {surface: 忙, lexeme: 忙,
+          readings: {jyutping: mong4}}]
+      reverse: 今日我好忙
+    yue-Latn/jyutping:
+      text: gam1 jat6 ngo5 hou2 mong4.
+      tokens: [{surface: gam1 jat6, lexeme: 今日, readings: {characters: 今日}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: mong4, lexeme: 忙, readings: {characters: 忙}}]
+      reverse: gam1 jat6 ngo5 hou2 mong4
+  translations:
+    en: |-
+      I('m| am) (very |really |so |)busy today.
+      Today I('m| am) (very |really |)busy.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv04.3
+  node: yue.cv04.today
+  forms:
+    yue-Hant-HK/standard:
+      text: 尋日
+      tokens: [{surface: 尋日, lexeme: 尋日, readings: {jyutping: cam4 jat6}}]
+      reverse: 尋日
+    yue-Latn/jyutping:
+      text: cam4 jat6
+      tokens: [{surface: cam4 jat6, lexeme: 尋日, readings: {characters: 尋日}}]
+      reverse: cam4 jat6
+  translations:
+    en: Yesterday
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv04.4
+  node: yue.cv04.today
+  forms:
+    yue-Hant-HK/standard:
+      text: 尋日我冇返工。
+      tokens: [{surface: 尋日, lexeme: 尋日, readings: {jyutping: cam4 jat6}}, {surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 冇, lexeme: 冇, readings: {jyutping: mou5}}, {surface: 返工, lexeme: 返工,
+          readings: {jyutping: faan1 gung1}}]
+      reverse: 尋日我冇返工
+    yue-Latn/jyutping:
+      text: cam4 jat6 ngo5 mou5 faan1 gung1.
+      tokens: [{surface: cam4 jat6, lexeme: 尋日, readings: {characters: 尋日}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: mou5, lexeme: 冇, readings: {characters: 冇}}, {surface: faan1 gung1, lexeme: 返工, readings: {characters: 返工}}]
+      reverse: cam4 jat6 ngo5 mou5 faan1 gung1
+  translations:
+    en: |-
+      I didn't go to work yesterday.
+      Yesterday I didn't go to work.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv04.5
+  node: yue.cv04.today
+  forms:
+    yue-Hant-HK/standard:
+      text: 朝早
+      tokens: [{surface: 朝早, lexeme: 朝早, readings: {jyutping: ziu1 zou2}}]
+      reverse: 朝早
+    yue-Latn/jyutping:
+      text: ziu1 zou2
+      tokens: [{surface: ziu1 zou2, lexeme: 朝早, readings: {characters: 朝早}}]
+      reverse: ziu1 zou2
+  translations:
+    en: |-
+      Morning
+      In the morning
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv04.6
+  node: yue.cv04.today
+  forms:
+    yue-Hant-HK/standard:
+      text: 夜晚
+      tokens: [{surface: 夜晚, lexeme: 夜晚, readings: {jyutping: je6 maan5}}]
+      reverse: 夜晚
+    yue-Latn/jyutping:
+      text: je6 maan5
+      tokens: [{surface: je6 maan5, lexeme: 夜晚, readings: {characters: 夜晚}}]
+      reverse: je6 maan5
+  translations:
+    en: |-
+      Evening
+      Night
+      At night
+      In the evening
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv04.7
+  node: yue.cv04.today
+  forms:
+    yue-Hant-HK/standard:
+      text: 每日
+      tokens: [{surface: 每日, lexeme: 每日, readings: {jyutping: mui5 jat6}}]
+      reverse: 每日
+    yue-Latn/jyutping:
+      text: mui5 jat6
+      tokens: [{surface: mui5 jat6, lexeme: 每日, readings: {characters: 每日}}]
+      reverse: mui5 jat6
+  translations:
+    en: Every day
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv04.8
+  node: yue.cv04.today
+  forms:
+    yue-Hant-HK/standard:
+      text: 我每日朝早飲咖啡。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 每日, lexeme: 每日, readings: {jyutping: mui5 jat6}}, {surface: 朝早, lexeme: 朝早, readings: {jyutping: ziu1 zou2}}, {surface: 飲, lexeme: 飲,
+          readings: {jyutping: jam2}}, {surface: 咖啡, lexeme: 咖啡, readings: {jyutping: gaa3 fe1}}]
+      reverse: 我每日朝早飲咖啡
+    yue-Latn/jyutping:
+      text: ngo5 mui5 jat6 ziu1 zou2 jam2 gaa3 fe1.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: mui5 jat6, lexeme: 每日, readings: {characters: 每日}}, {surface: ziu1 zou2, lexeme: 朝早, readings: {characters: 朝早}}, {surface: jam2, lexeme: 飲, readings: {characters: 飲}}, {surface: gaa3 fe1, lexeme: 咖啡, readings: {characters: 咖啡}}]
+      reverse: ngo5 mui5 jat6 ziu1 zou2 jam2 gaa3 fe1
+  translations:
+    en: |-
+      I drink coffee every morning.
+      Every morning I drink coffee.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv04.9
+  node: yue.cv04.week
+  forms:
+    yue-Hant-HK/standard:
+      text: 禮拜一
+      tokens: [{surface: 禮拜一, lexemes: [{lexeme: 禮拜, surface: 禮拜, base: true}, {lexeme: 一, surface: 一}], readings: {jyutping: lai5 baai3 jat1}}]
+      reverse: 禮拜一
+    yue-Latn/jyutping:
+      text: lai5 baai3 jat1
+      tokens: [{surface: lai5 baai3 jat1, lexemes: [{lexeme: 禮拜, surface: 'lai5 baai3 ', base: true}, {lexeme: 一, surface: jat1}], readings: {characters: 禮拜一}}]
+      reverse: lai5 baai3 jat1
+  translations:
+    en: Monday
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv04.10
+  node: yue.cv04.week
+  forms:
+    yue-Hant-HK/standard:
+      text: 日
+      tokens: [{surface: 日, lexeme: 日, readings: {jyutping: jat6}}]
+      reverse: 日
+    yue-Latn/jyutping:
+      text: jat6
+      tokens: [{surface: jat6, lexeme: 日, readings: {characters: 日}}]
+      reverse: jat6
+  translations:
+    en: Day
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv04.11
+  node: yue.cv04.week
+  forms:
+    yue-Hant-HK/standard:
+      text: 禮拜日
+      tokens: [{surface: 禮拜日, lexemes: [{lexeme: 禮拜, surface: 禮拜, base: true}, {lexeme: 日, surface: 日}], readings: {jyutping: lai5 baai3 jat6}}]
+      reverse: 禮拜日
+    yue-Latn/jyutping:
+      text: lai5 baai3 jat6
+      tokens: [{surface: lai5 baai3 jat6, lexemes: [{lexeme: 禮拜, surface: 'lai5 baai3 ', base: true}, {lexeme: 日, surface: jat6}], readings: {characters: 禮拜日}}]
+      reverse: lai5 baai3 jat6
+  translations:
+    en: Sunday
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv04.12
+  node: yue.cv04.week
+  forms:
+    yue-Hant-HK/standard:
+      text: 週末
+      tokens: [{surface: 週末, lexeme: 週末, readings: {jyutping: zau1 mut6}}]
+      reverse: 週末
+    yue-Latn/jyutping:
+      text: zau1 mut6
+      tokens: [{surface: zau1 mut6, lexeme: 週末, readings: {characters: 週末}}]
+      reverse: zau1 mut6
+  translations:
+    en: |-
+      Weekend
+      The weekend
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv04.13
+  node: yue.cv04.week
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 週末你做乜嘢呀？
+      tokens: [{surface: 週末, lexeme: 週末, readings: {jyutping: zau1 mut6}}, {surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 做, lexeme: 做, readings: {jyutping: zou6}}, {surface: 乜嘢, lexeme: 乜嘢,
+          readings: {jyutping: mat1 je5}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 週末你做(乜嘢|咩)[呀]
+    yue-Latn/jyutping:
+      text: zau1 mut6 nei5 zou6 mat1 je5 aa3?
+      tokens: [{surface: zau1 mut6, lexeme: 週末, readings: {characters: 週末}}, {surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: zou6, lexeme: 做, readings: {characters: 做}}, {surface: mat1 je5, lexeme: 乜嘢, readings: {characters: 乜嘢}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: zau1 mut6 nei5 zou6 (mat1 je5|me1) [(aa3|aa4)]
+  translations:
+    en: |-
+      What do you do (at|on) the weekend?
+      What are you doing (at|on|this) (the |)weekend?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv04.14
+  node: yue.cv04.week
+  forms:
+    yue-Hant-HK/standard:
+      text: 下次
+      tokens: [{surface: 下次, lexeme: 下次, readings: {jyutping: haa6 ci3}}]
+      reverse: 下次
+    yue-Latn/jyutping:
+      text: haa6 ci3
+      tokens: [{surface: haa6 ci3, lexeme: 下次, readings: {characters: 下次}}]
+      reverse: haa6 ci3
+  translations:
+    en: Next time
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv04.15
+  node: yue.cv04.week
+  forms:
+    yue-Hant-HK/standard:
+      text: 下次見。
+      tokens: [{surface: 下次, lexeme: 下次, readings: {jyutping: haa6 ci3}}, {surface: 見, lexeme: 見, readings: {jyutping: gin3}}]
+      reverse: 下次見
+    yue-Latn/jyutping:
+      text: haa6 ci3 gin3.
+      tokens: [{surface: haa6 ci3, lexeme: 下次, readings: {characters: 下次}}, {surface: gin3, lexeme: 見, readings: {characters: 見}}]
+      reverse: haa6 ci3 gin3
+  translations:
+    en: See you next time.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv04.16
+  node: yue.cv04.week
+  forms:
+    yue-Hant-HK/standard:
+      text: 一陣
+      tokens: [{surface: 一陣, lexeme: 一陣, readings: {jyutping: jat1 zan6}}]
+      reverse: 一陣
+    yue-Latn/jyutping:
+      text: jat1 zan6
+      tokens: [{surface: jat1 zan6, lexeme: 一陣, readings: {characters: 一陣}}]
+      reverse: jat1 zan6
+  translations:
+    en: |-
+      A moment
+      In a moment
+      Later
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv04.17
+  node: yue.cv04.week
+  forms:
+    yue-Hant-HK/standard:
+      text: 一陣見！
+      tokens: [{surface: 一陣, lexeme: 一陣, readings: {jyutping: jat1 zan6}}, {surface: 見, lexeme: 見, readings: {jyutping: gin3}}]
+      reverse: 一陣見
+    yue-Latn/jyutping:
+      text: jat1 zan6 gin3!
+      tokens: [{surface: jat1 zan6, lexeme: 一陣, readings: {characters: 一陣}}, {surface: gin3, lexeme: 見, readings: {characters: 見}}]
+      reverse: jat1 zan6 gin3
+  translations:
+    en: See you (later|soon|in a bit)!
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv04.18
+  node: yue.cv04.routine
+  forms:
+    yue-Hant-HK/standard:
+      text: 起身
+      tokens: [{surface: 起身, lexeme: 起身, readings: {jyutping: hei2 san1}}]
+      reverse: 起身
+    yue-Latn/jyutping:
+      text: hei2 san1
+      tokens: [{surface: hei2 san1, lexeme: 起身, readings: {characters: 起身}}]
+      reverse: hei2 san1
+  translations:
+    en: |-
+      Get up
+      Wake up
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv04.19
+  node: yue.cv04.routine
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你每日幾點起身呀？
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 每日, lexeme: 每日, readings: {jyutping: mui5 jat6}}, {surface: 幾點, lexeme: 幾點, readings: {jyutping: gei2 dim2}}, {surface: 起身,
+          lexeme: 起身, readings: {jyutping: hei2 san1}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 你每日幾點起身[呀]
+    yue-Latn/jyutping:
+      text: nei5 mui5 jat6 gei2 dim2 hei2 san1 aa3?
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: mui5 jat6, lexeme: 每日, readings: {characters: 每日}}, {surface: gei2 dim2, lexeme: 幾點, readings: {characters: 幾點}}, {surface: hei2 san1, lexeme: 起身, readings: {characters: 起身}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: nei5 mui5 jat6 gei2 dim2 hei2 san1 [(aa3|aa4)]
+  translations:
+    en: What time do you get up every day?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv04.20
+  node: yue.cv04.routine
+  forms:
+    yue-Hant-HK/standard:
+      text: 我七點起身。
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 七, lexeme: 七, readings: {jyutping: cat1}}, {surface: 點, lexeme: 點, readings: {jyutping: dim2}}, {surface: 起身, lexeme: 起身, readings: {
+            jyutping: hei2 san1}}]
+      reverse: 我七點起身
+    yue-Latn/jyutping:
+      text: ngo5 cat1 dim2 hei2 san1.
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: cat1, lexeme: 七, readings: {characters: 七}}, {surface: dim2, lexeme: 點, readings: {characters: 點}}, {surface: hei2 san1, lexeme: 起身, readings: {characters: 起身}}]
+      reverse: ngo5 cat1 dim2 hei2 san1
+  translations:
+    en: I get up at seven (o'clock|).
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv04.21
+  node: yue.cv04.routine
+  forms:
+    yue-Hant-HK/standard:
+      text: 放工
+      tokens: [{surface: 放工, lexeme: 放工, readings: {jyutping: fong3 gung1}}]
+      reverse: 放工
+    yue-Latn/jyutping:
+      text: fong3 gung1
+      tokens: [{surface: fong3 gung1, lexeme: 放工, readings: {characters: 放工}}]
+      reverse: fong3 gung1
+  translations:
+    en: |-
+      Finish work
+      Get off work
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv04.22
+  node: yue.cv04.routine
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    yue-Hant-HK/standard:
+      text: 你幾點放工呀？
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 幾點, lexeme: 幾點, readings: {jyutping: gei2 dim2}}, {surface: 放工, lexeme: 放工, readings: {jyutping: fong3 gung1}}, {surface: 呀,
+          lexeme: 呀, readings: {jyutping: aa3}}]
+      reverse: 你幾點放工[呀]
+    yue-Latn/jyutping:
+      text: nei5 gei2 dim2 fong3 gung1 aa3?
+      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: gei2 dim2, lexeme: 幾點, readings: {characters: 幾點}}, {surface: fong3 gung1, lexeme: 放工, readings: {characters: 放工}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      reverse: nei5 gei2 dim2 fong3 gung1 [(aa3|aa4)]
+  translations:
+    en: |-
+      What time do you finish work?
+      When do you get off work?
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv04.23
+  node: yue.cv04.routine
+  forms:
+    yue-Hant-HK/standard:
+      text: 晚飯
+      tokens: [{surface: 晚飯, lexeme: 晚飯, readings: {jyutping: maan5 faan6}}]
+      reverse: 晚飯
+    yue-Latn/jyutping:
+      text: maan5 faan6
+      tokens: [{surface: maan5 faan6, lexeme: 晚飯, readings: {characters: 晚飯}}]
+      reverse: maan5 faan6
+  translations:
+    en: Dinner
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv04.24
+  node: yue.cv04.routine
+  forms:
+    yue-Hant-HK/standard:
+      text: 我哋一齊食晚飯啦。
+      tokens: [{surface: 我哋, lexemes: [{lexeme: 我, surface: 我, base: true}, {lexeme: pl, surface: 哋}], readings: {jyutping: ngo5 dei6}}, {surface: 一齊, lexeme: 一齊, readings: {jyutping: jat1 cai4}}, {surface: 食,
+          lexeme: 食, readings: {jyutping: sik6}}, {surface: 晚飯, lexeme: 晚飯, readings: {jyutping: maan5 faan6}}, {surface: 啦, lexeme: 啦, readings: {jyutping: laa1}}]
+      reverse: 我哋一齊食晚飯啦
+    yue-Latn/jyutping:
+      text: ngo5 dei6 jat1 cai4 sik6 maan5 faan6 laa1.
+      tokens: [{surface: ngo5 dei6, lexemes: [{lexeme: 我, surface: 'ngo5 ', base: true}, {lexeme: pl, surface: dei6}], readings: {characters: 我哋}}, {surface: jat1 cai4, lexeme: 一齊, readings: {characters: 一齊}}, {surface: sik6, lexeme: 食, readings: {characters: 食}}, {surface: maan5 faan6, lexeme: 晚飯, readings: {characters: 晚飯}}, {surface: laa1, lexeme: 啦, readings: {characters: 啦}}]
+      reverse: ngo5 dei6 jat1 cai4 sik6 maan5 faan6 laa1
+  translations:
+    en: Let's have dinner together.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv04.25
+  node: yue.cv04.routine
+  forms:
+    yue-Hant-HK/standard:
+      text: 早
+      tokens: [{surface: 早, lexeme: 早, readings: {jyutping: zou2}}]
+      reverse: 早
+    yue-Latn/jyutping:
+      text: zou2
+      tokens: [{surface: zou2, lexeme: 早, readings: {characters: 早}}]
+      reverse: zou2
+  translations:
+    en: Early
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+- id: s.cv04.26
+  node: yue.cv04.routine
+  forms:
+    yue-Hant-HK/standard:
+      text: 今日我好早起身。
+      tokens: [{surface: 今日, lexeme: 今日, readings: {jyutping: gam1 jat6}}, {surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 好, lexeme: 好, readings: {jyutping: hou2}}, {surface: 早, lexeme: 早,
+          readings: {jyutping: zou2}}, {surface: 起身, lexeme: 起身, readings: {jyutping: hei2 san1}}]
+      reverse: 今日我好早起身
+    yue-Latn/jyutping:
+      text: gam1 jat6 ngo5 hou2 zou2 hei2 san1.
+      tokens: [{surface: gam1 jat6, lexeme: 今日, readings: {characters: 今日}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: zou2, lexeme: 早, readings: {characters: 早}}, {surface: hei2 san1, lexeme: 起身, readings: {characters: 起身}}]
+      reverse: gam1 jat6 ngo5 hou2 zou2 hei2 san1
+  translations:
+    en: |-
+      I got up (very |really |)early today.
+      Today I got up (very |really |)early.
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+stories:
+- id: yue.story.cv04
+  node: yue.cv04.story
+  title:
+    en: A busy Monday
+  provenance:
+    author: llm:claude@yue-closed-first-v1
+    status: draft
+  characters:
+  - id: mei-ling
+    speaker: f
+    name:
+      yue-Hant-HK/standard: 美玲
+      yue-Latn/jyutping: mei5 ling4
+  - id: gaa-ming
+    speaker: m
+    name:
+      yue-Hant-HK/standard: 家明
+      yue-Latn/jyutping: gaa1 ming4
+  steps:
+  - line:
+      speaker: gaa-ming
+      forms:
+        yue-Hant-HK/standard:
+          text: 早晨！你今日好攰呀？
+          tokens: [{surface: 早晨, lexeme: 早晨, readings: {jyutping: zou2 san4}}, {surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 今日, lexeme: 今日, readings: {jyutping: gam1 jat6}}, {surface: 好,
+              lexeme: 好, readings: {jyutping: hou2}}, {surface: 攰, lexeme: 攰, readings: {jyutping: gui6}}, {surface: 呀, lexeme: 呀.q, readings: {jyutping: aa4}}]
+        yue-Latn/jyutping:
+          text: zou2 san4! nei5 gam1 jat6 hou2 gui6 aa4?
+          tokens: [{surface: zou2 san4, lexeme: 早晨, readings: {characters: 早晨}}, {surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: gam1 jat6, lexeme: 今日, readings: {characters: 今日}}, {surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: gui6, lexeme: 攰, readings: {characters: 攰}}, {surface: aa4, lexeme: 呀.q, readings: {characters: 呀}}]
+      translations:
+        en: Good morning! You're tired today?
+  - line:
+      speaker: mei-ling
+      forms:
+        yue-Hant-HK/standard:
+          text: 係呀。今日我好早起身，六點半。
+          tokens: [{surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}, {surface: 今日, lexeme: 今日, readings: {jyutping: gam1 jat6}}, {surface: 我, lexeme: 我,
+              readings: {jyutping: ngo5}}, {surface: 好, lexeme: 好, readings: {jyutping: hou2}}, {surface: 早, lexeme: 早, readings: {jyutping: zou2}}, {surface: 起身, lexeme: 起身, readings: {jyutping: hei2 san1}},
+            {surface: 六, lexeme: 六, readings: {jyutping: luk6}}, {surface: 點, lexeme: 點, readings: {jyutping: dim2}}, {surface: 半, lexeme: 半, readings: {jyutping: bun3}}]
+        yue-Latn/jyutping:
+          text: hai6 aa3. gam1 jat6 ngo5 hou2 zou2 hei2 san1, luk6 dim2 bun3.
+          tokens: [{surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}, {surface: gam1 jat6, lexeme: 今日, readings: {characters: 今日}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: zou2, lexeme: 早, readings: {characters: 早}}, {surface: hei2 san1, lexeme: 起身, readings: {characters: 起身}}, {surface: luk6, lexeme: 六, readings: {characters: 六}}, {surface: dim2, lexeme: 點, readings: {characters: 點}}, {surface: bun3, lexeme: 半, readings: {characters: 半}}]
+      translations:
+        en: Yes. I got up very early today, at half past six.
+  - choose:
+      prompt:
+        en: What time did Mei-ling get up?
+      options:
+      - en: Half past six
+      - en: Seven o'clock
+      - en: Nine o'clock
+      answer: 0
+  - line:
+      speaker: gaa-ming
+      forms:
+        yue-Hant-HK/standard:
+          text: 你每日都咁早起身呀？
+          tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 每日, lexeme: 每日, readings: {jyutping: mui5 jat6}}, {surface: 都, lexeme: 都, readings: {jyutping: dou1}}, {surface: 咁, lexeme: 咁,
+              readings: {jyutping: gam3}}, {surface: 早, lexeme: 早, readings: {jyutping: zou2}}, {surface: 起身, lexeme: 起身, readings: {jyutping: hei2 san1}}, {surface: 呀, lexeme: 呀.q, readings: {jyutping: aa4}}]
+        yue-Latn/jyutping:
+          text: nei5 mui5 jat6 dou1 gam3 zou2 hei2 san1 aa4?
+          tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: mui5 jat6, lexeme: 每日, readings: {characters: 每日}}, {surface: dou1, lexeme: 都, readings: {characters: 都}}, {surface: gam3, lexeme: 咁, readings: {characters: 咁}}, {surface: zou2, lexeme: 早, readings: {characters: 早}}, {surface: hei2 san1, lexeme: 起身, readings: {characters: 起身}}, {surface: aa4, lexeme: 呀.q, readings: {characters: 呀}}]
+      translations:
+        en: You get up that early every day?
+  - line:
+      speaker: mei-ling
+      forms:
+        yue-Hant-HK/standard:
+          text: 唔係。禮拜一好忙。
+          tokens: [{surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 禮拜一, lexemes: [{lexeme: 禮拜, surface: 禮拜, base: true}, {lexeme: 一, surface: 一}],
+              readings: {jyutping: lai5 baai3 jat1}}, {surface: 好, lexeme: 好, readings: {jyutping: hou2}}, {surface: 忙, lexeme: 忙, readings: {jyutping: mong4}}]
+        yue-Latn/jyutping:
+          text: m4 hai6. lai5 baai3 jat1 hou2 mong4.
+          tokens: [{surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: lai5 baai3 jat1, lexemes: [{lexeme: 禮拜, surface: 'lai5 baai3 ', base: true}, {lexeme: 一, surface: jat1}], readings: {characters: 禮拜一}}, {surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: mong4, lexeme: 忙, readings: {characters: 忙}}]
+      translations:
+        en: No. Mondays are very busy.
+  - line:
+      speaker: gaa-ming
+      forms:
+        yue-Hant-HK/standard:
+          text: 你幾點放工呀？
+          tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 幾點, lexeme: 幾點, readings: {jyutping: gei2 dim2}}, {surface: 放工, lexeme: 放工, readings: {jyutping: fong3 gung1}}, {surface: 呀,
+              lexeme: 呀, readings: {jyutping: aa3}}]
+        yue-Latn/jyutping:
+          text: nei5 gei2 dim2 fong3 gung1 aa3?
+          tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: gei2 dim2, lexeme: 幾點, readings: {characters: 幾點}}, {surface: fong3 gung1, lexeme: 放工, readings: {characters: 放工}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      translations:
+        en: What time do you finish work?
+  - line:
+      speaker: mei-ling
+      forms:
+        yue-Hant-HK/standard:
+          text: 七點。我哋一齊食晚飯啦。
+          tokens: [{surface: 七, lexeme: 七, readings: {jyutping: cat1}}, {surface: 點, lexeme: 點, readings: {jyutping: dim2}}, {surface: 我哋, lexemes: [{lexeme: 我, surface: 我, base: true}, {lexeme: pl, surface: 哋}],
+              readings: {jyutping: ngo5 dei6}}, {surface: 一齊, lexeme: 一齊, readings: {jyutping: jat1 cai4}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}}, {surface: 晚飯, lexeme: 晚飯, readings: {jyutping: maan5
+                  faan6}}, {surface: 啦, lexeme: 啦, readings: {jyutping: laa1}}]
+        yue-Latn/jyutping:
+          text: cat1 dim2. ngo5 dei6 jat1 cai4 sik6 maan5 faan6 laa1.
+          tokens: [{surface: cat1, lexeme: 七, readings: {characters: 七}}, {surface: dim2, lexeme: 點, readings: {characters: 點}}, {surface: ngo5 dei6, lexemes: [{lexeme: 我, surface: 'ngo5 ', base: true}, {lexeme: pl, surface: dei6}], readings: {characters: 我哋}}, {surface: jat1 cai4, lexeme: 一齊, readings: {characters: 一齊}}, {surface: sik6, lexeme: 食, readings: {characters: 食}}, {surface: maan5 faan6, lexeme: 晚飯, readings: {characters: 晚飯}}, {surface: laa1, lexeme: 啦, readings: {characters: 啦}}]
+      translations:
+        en: Seven. Let's have dinner together.
+  - line:
+      speaker: gaa-ming
+      forms:
+        yue-Hant-HK/standard:
+          text: 好呀！一陣見！
+          tokens: [{surface: 好, lexeme: 好, readings: {jyutping: hou2}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}, {surface: 一陣, lexeme: 一陣, readings: {jyutping: jat1 zan6}}, {surface: 見, lexeme: 見,
+              readings: {jyutping: gin3}}]
+        yue-Latn/jyutping:
+          text: hou2 aa3! jat1 zan6 gin3!
+          tokens: [{surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}, {surface: jat1 zan6, lexeme: 一陣, readings: {characters: 一陣}}, {surface: gin3, lexeme: 見, readings: {characters: 見}}]
+      translations:
+        en: Sure! See you later!
+  - choose:
+      prompt:
+        en: What will they do in the evening?
+      options:
+      - en: Have dinner together
+      - en: Go to the cinema
+      - en: Take the tram
+      answer: 0

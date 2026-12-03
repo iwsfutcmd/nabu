@@ -59,6 +59,22 @@ EXPECTED_WARNINGS = {
         ("enrich.reading-mismatch", "呢條"),
         ("enrich.reading-mismatch", "呢碗"),
         ("enrich.reading-mismatch", "呢隻"),
+        # The closed-first track (ADR 0162): readings M&Y give where PyCantonese reads another word:
+        # 使 sai2 "need" (si2 "use"), 吓 haa5 (haa2), 會 wui5 "will" (wui6), 間 gaan1 the classifier (haan4),
+        # 位 wai2 the classifier (wai6), 嗰 go2 (go3), 成日 seng4 (sing4), 喂 wai2 on the phone (wai3),
+        # and demonstrative 呢 ni1 (ne1).
+        ("enrich.reading-mismatch", "使"),
+        ("enrich.reading-mismatch", "吓"),
+        ("enrich.reading-mismatch", "會"),
+        ("enrich.reading-mismatch", "間"),
+        ("enrich.reading-mismatch", "呢位"),
+        ("enrich.reading-mismatch", "幾位"),
+        ("enrich.reading-mismatch", "嗰個"),
+        ("enrich.reading-mismatch", "成日"),
+        ("enrich.reading-mismatch", "喂"),
+        ("enrich.reading-mismatch", "呢啲"),
+        ("enrich.reading-mismatch", "呢架"),
+        ("enrich.reading-mismatch", "呢間"),
     },
     "chg": {
         # For the course's author: yer/yär, yol/yul, suyi/süyi, šahargä/šaharǧa, tizigä.
