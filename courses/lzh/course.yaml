@@ -64,6 +64,16 @@ facets:
 - read-script
 # Every reading is fixed by its word's spelling, sense, form and morphs (ADR 0135): one read otherwise is an error.
 consistentReadings: true
+tracks:
+- id: closed-first
+  kind: closed-first
+  names:
+    en:
+      track: Grammar words first
+      blurb: The pronouns, particles, negatives and other small words of Classical Chinese first, then passages.
+      provenance: {author: 'llm:claude@lzh-closed-first-v1', status: draft}
+  units:
+  - units/cf01.yaml
 units:
 - units/u01-the-master-said.yaml
 - units/u02-to-know-what-you-know.yaml
