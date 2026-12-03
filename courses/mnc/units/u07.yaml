@@ -1,0 +1,652 @@
+# Unit 7 (mnc): numbers before what they count, the noun not plural (ilan jui, Gorelova pp. 201-203); age, udu se
+# oho, how many years has one become; days, months and years; -fi, having done (Gorelova pp. 276-278), joins two things
+# done one after the other.
+# Written by the course's generator (reference library: nabu/notes/mnc/generator); drafted by an LLM, every
+# sentence REVIEW.
+id: u07
+title:
+  en: How many? How old?
+cefr: A1
+nodes:
+- id: mnc.u07.count
+  kind: lesson
+  introduces:
+  - lexeme:emu
+  - lexeme:juwe
+  - lexeme:ilan
+  - lexeme:duin
+  - lexeme:honin
+  - lexeme:sunja
+  - lexeme:inenggi
+  - lexeme:udu
+- id: mnc.u07.six-ten
+  kind: lesson
+  introduces:
+  - lexeme:ninggun
+  - lexeme:nadan
+  - lexeme:ujimbi
+  - lexeme:jakūn
+  - lexeme:gasha
+  - lexeme:moo
+  - lexeme:uyun
+  - lexeme:deyembi
+  - lexeme:juwan
+- id: mnc.u07.age
+  kind: lesson
+  introduces:
+  - lexeme:se
+  - lexeme:orin
+  - lexeme:susai
+  - lexeme:dehi
+- id: mnc.u07.time
+  kind: lesson
+  introduces:
+  - lexeme:aniya
+  - lexeme:biya
+  - lexeme:gūsin
+  - lexeme:dobori
+  - lexeme:amgambi
+  - lexeme:weilembi
+  - lexeme:erin
+  - lexeme:tanggū
+- id: mnc.u07.then
+  kind: lesson
+  introduces:
+  - lexeme:cvb.prf
+- {id: mnc.u07.story, kind: story}
+sentences:
+- id: s.u07.1
+  node: mnc.u07.count
+  forms:
+    mnc-Mong/standard:
+      text: ᡝᠮᡠ ᠨᡳᠶᠠᠯᠮᠠ ᠵᡳᡥᡝ᠉
+      tokens: [{surface: ᡝᠮᡠ, lexeme: emu, readings: {mollendorff: emu}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}}, {surface: ᠵᡳᡥᡝ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ, base: true},
+            {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: jihe}}]
+      reverse: ᡝᠮᡠ ᠨᡳᠶᠠᠯᠮᠠ ᠵᡳᡥᡝ
+    mnc-Latn/mollendorff:
+      text: emu niyalma jihe.
+      tokens: [{surface: emu, lexeme: emu}, {surface: niyalma, lexeme: niyalma}, {surface: jihe, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: prf, surface: he}]}]
+      reverse: emu niyalma jihe
+  translations:
+    en: One (person|man) (came|has come).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u07.2
+  node: mnc.u07.count
+  forms:
+    mnc-Mong/standard:
+      text: ᠮᡳᠨᡩᡝ ᠵᡠᠸᡝ ᠮᠣᡵᡳᠨ ᠪᡳ᠉
+      tokens: [{surface: ᠮᡳᠨᡩᡝ, lexeme: bi, feats: {Case: Dat}, readings: {mollendorff: minde}}, {surface: ᠵᡠᠸᡝ, lexeme: juwe, readings: {mollendorff: juwe}}, {surface: ᠮᠣᡵᡳᠨ, lexeme: morin, readings: {
+            mollendorff: morin}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᠮᡳᠨᡩᡝ ᠵᡠᠸᡝ ᠮᠣᡵᡳᠨ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: minde juwe morin bi.
+      tokens: [{surface: minde, lexeme: bi, feats: {Case: Dat}}, {surface: juwe, lexeme: juwe}, {surface: morin, lexeme: morin}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: minde juwe morin bi
+  translations:
+    en: |-
+      I have (|got )two horses.
+      I've got two horses.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u07.3
+  node: mnc.u07.count
+  forms:
+    mnc-Mong/standard:
+      text: ᡳᠯᠠᠨ ᠵᡠᡳ ᠪᠣᠣ ᡩᡝ ᠪᡳ᠉
+      tokens: [{surface: ᡳᠯᠠᠨ, lexeme: ilan, readings: {mollendorff: ilan}}, {surface: ᠵᡠᡳ, lexeme: jui, readings: {mollendorff: jui}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᡩᡝ,
+          lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᡳᠯᠠᠨ ᠵᡠᡳ ᠪᠣᠣ ᡩᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: ilan jui boo de bi.
+      tokens: [{surface: ilan, lexeme: ilan}, {surface: jui, lexeme: jui}, {surface: boo, lexeme: boo}, {surface: de, lexeme: de}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: ilan jui boo de bi
+  translations:
+    en: |-
+      Three children are (at home|in the house).
+      There are three children (at home|in the house).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u07.4
+  node: mnc.u07.count
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᠮᠠ ᡩᡠᡳᠨ ᡥᠣᠨᡳᠨ ᡠᡩᠠᡥᠠ᠉
+      tokens: [{surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᡩᡠᡳᠨ, lexeme: duin, readings: {mollendorff: duin}}, {surface: ᡥᠣᠨᡳᠨ, lexeme: honin, readings: {mollendorff: honin}}, {
+          surface: ᡠᡩᠠᡥᠠ, lexemes: [{lexeme: udambi, surface: ᡠᡩᠠ, base: true}, {lexeme: prf, surface: ᡥᠠ}], readings: {mollendorff: udaha}}]
+      reverse: ᠠᠮᠠ ᡩᡠᡳᠨ ᡥᠣᠨᡳᠨ ᡠᡩᠠᡥᠠ
+    mnc-Latn/mollendorff:
+      text: ama duin honin udaha.
+      tokens: [{surface: ama, lexeme: ama}, {surface: duin, lexeme: duin}, {surface: honin, lexeme: honin}, {surface: udaha, lexemes: [{lexeme: udambi, surface: uda, base: true}, {lexeme: prf, surface: ha}]}]
+      reverse: ama duin honin udaha
+  translations:
+    en: (Father|Dad|My father) (bought|has bought) four sheep.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u07.5
+  node: mnc.u07.count
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᠰᡠᠨᠵᠠ ᡳᠨᡝᠩᡤᡳ ᡤᡝᠮᡠᠨ ᡥᡝᠴᡝᠨ ᡩᡝ ᡨᡝᡥᡝ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠰᡠᠨᠵᠠ, lexeme: sunja, readings: {mollendorff: sunja}}, {surface: ᡳᠨᡝᠩᡤᡳ, lexeme: inenggi, readings: {mollendorff: inenggi}},
+        {surface: ᡤᡝᠮᡠᠨ, lexeme: gemun, readings: {mollendorff: Gemun}}, {surface: ᡥᡝᠴᡝᠨ, lexeme: hecen, readings: {mollendorff: hecen}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᡨᡝᡥᡝ,
+          lexemes: [{lexeme: tembi, surface: ᡨᡝ, base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: tehe}}]
+      reverse: |-
+        ᠪᡳ ᠰᡠᠨᠵᠠ ᡳᠨᡝᠩᡤᡳ ᡤᡝᠮᡠᠨ ᡥᡝᠴᡝᠨ ᡩᡝ ᡨᡝᡥᡝ
+        ᠰᡠᠨᠵᠠ ᡳᠨᡝᠩᡤᡳ ᡤᡝᠮᡠᠨ ᡥᡝᠴᡝᠨ ᡩᡝ ᡨᡝᡥᡝ
+    mnc-Latn/mollendorff:
+      text: bi sunja inenggi Gemun hecen de tehe.
+      tokens: [{surface: bi, lexeme: bi}, {surface: sunja, lexeme: sunja}, {surface: inenggi, lexeme: inenggi}, {surface: Gemun, lexeme: gemun}, {surface: hecen, lexeme: hecen}, {surface: de, lexeme: de},
+        {surface: tehe, lexemes: [{lexeme: tembi, surface: te, base: true}, {lexeme: prf, surface: he}]}]
+      reverse: |-
+        bi sunja inenggi Gemun hecen de tehe
+        sunja inenggi Gemun hecen de tehe
+  translations:
+    en: |-
+      I (stayed|lived) in the capital (|city )for five days.
+      I (stayed|lived) five days in the capital [city].
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u07.6
+  node: mnc.u07.count
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳᠨᡩᡝ ᡠᡩᡠ ᠮᠣᡵᡳᠨ ᠪᡳ᠉
+      tokens: [{surface: ᠰᡳᠨᡩᡝ, lexeme: si, feats: {Case: Dat}, readings: {mollendorff: sinde}}, {surface: ᡠᡩᡠ, lexeme: udu, readings: {mollendorff: udu}}, {surface: ᠮᠣᡵᡳᠨ, lexeme: morin, readings: {mollendorff: morin}},
+        {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᠰᡳᠨᡩᡝ ᡠᡩᡠ ᠮᠣᡵᡳᠨ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: sinde udu morin bi?
+      tokens: [{surface: sinde, lexeme: si, feats: {Case: Dat}}, {surface: udu, lexeme: udu}, {surface: morin, lexeme: morin}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: sinde udu morin bi
+  translations:
+    en: How many horses (do you have|have you got)?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u07.7
+  node: mnc.u07.six-ten
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᠣᠣ ᡩᡝ ᠨᡳᠩᡤᡠᠨ ᠨᡳᠶᠠᠯᠮᠠ ᠪᡳ᠉
+      tokens: [{surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠨᡳᠩᡤᡠᠨ, lexeme: ninggun, readings: {mollendorff: ninggun}}, {
+          surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᠪᠣᠣ ᡩᡝ ᠨᡳᠩᡤᡠᠨ ᠨᡳᠶᠠᠯᠮᠠ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: boo de ninggun niyalma bi.
+      tokens: [{surface: boo, lexeme: boo}, {surface: de, lexeme: de}, {surface: ninggun, lexeme: ninggun}, {surface: niyalma, lexeme: niyalma}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: boo de ninggun niyalma bi
+  translations:
+    en: |-
+      (There are|There're) six people (in the house|at home).
+      Six people are (in the house|at home).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u07.8
+  node: mnc.u07.six-ten
+  forms:
+    mnc-Mong/standard:
+      text: ᠮᠠᡶᠠ ᠨᠠᡩᠠᠨ ᡥᠣᠨᡳᠨ ᡠᠵᡳᠮᠪᡳ᠉
+      tokens: [{surface: ᠮᠠᡶᠠ, lexeme: mafa, readings: {mollendorff: mafa}}, {surface: ᠨᠠᡩᠠᠨ, lexeme: nadan, readings: {mollendorff: nadan}}, {surface: ᡥᠣᠨᡳᠨ, lexeme: honin, readings: {mollendorff: honin}},
+        {surface: ᡠᠵᡳᠮᠪᡳ, lexemes: [{lexeme: ujimbi, surface: ᡠᠵᡳ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: ujimbi}}]
+      reverse: ᠮᠠᡶᠠ ᠨᠠᡩᠠᠨ ᡥᠣᠨᡳᠨ ᡠᠵᡳᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: mafa nadan honin ujimbi.
+      tokens: [{surface: mafa, lexeme: mafa}, {surface: nadan, lexeme: nadan}, {surface: honin, lexeme: honin}, {surface: ujimbi, lexemes: [{lexeme: ujimbi, surface: uji, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: mafa nadan honin ujimbi
+  translations:
+    en: (Grandfather|Grandpa|My grandfather) (raises|keeps|is raising) seven sheep.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u07.9
+  node: mnc.u07.six-ten
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᠵᠠᡴᡡᠨ ᡳᠨᡝᠩᡤᡳ ᡠᠪᠠᡩᡝ ᡨᡝᡥᡝ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠵᠠᡴᡡᠨ, lexeme: jakūn, readings: {mollendorff: jakūn}}, {surface: ᡳᠨᡝᠩᡤᡳ, lexeme: inenggi, readings: {mollendorff: inenggi}},
+        {surface: ᡠᠪᠠᡩᡝ, lexeme: uba, feats: {Case: Dat}, readings: {mollendorff: ubade}}, {surface: ᡨᡝᡥᡝ, lexemes: [{lexeme: tembi, surface: ᡨᡝ, base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: tehe}}]
+      reverse: |-
+        ᠪᡳ ᠵᠠᡴᡡᠨ ᡳᠨᡝᠩᡤᡳ ᡠᠪᠠᡩᡝ ᡨᡝᡥᡝ
+        ᠵᠠᡴᡡᠨ ᡳᠨᡝᠩᡤᡳ ᡠᠪᠠᡩᡝ ᡨᡝᡥᡝ
+    mnc-Latn/mollendorff:
+      text: bi jakūn inenggi ubade tehe.
+      tokens: [{surface: bi, lexeme: bi}, {surface: jakūn, lexeme: jakūn}, {surface: inenggi, lexeme: inenggi}, {surface: ubade, lexeme: uba, feats: {Case: Dat}}, {surface: tehe, lexemes: [{lexeme: tembi,
+              surface: te, base: true}, {lexeme: prf, surface: he}]}]
+      reverse: |-
+        bi jakūn inenggi ubade tehe
+        jakūn inenggi ubade tehe
+  translations:
+    en: I (stayed|lived) here [for] eight days.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u07.10
+  node: mnc.u07.six-ten
+  forms:
+    mnc-Mong/standard:
+      text: ᡤᠠᠰᡥᠠ ᠮᠣᠣ ᡩᡝ ᠪᡳ᠉
+      tokens: [{surface: ᡤᠠᠰᡥᠠ, lexeme: gasha, readings: {mollendorff: gasha}}, {surface: ᠮᠣᠣ, lexeme: moo, readings: {mollendorff: moo}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳ,
+          lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᡤᠠᠰᡥᠠ ᠮᠣᠣ ᡩᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: gasha moo de bi.
+      tokens: [{surface: gasha, lexeme: gasha}, {surface: moo, lexeme: moo}, {surface: de, lexeme: de}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: gasha moo de bi
+  translations:
+    en: |-
+      (There is|There's) a bird (in|on) the tree.
+      A bird is (in|on) the tree.
+      The bird is (in|on) the tree.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u07.11
+  node: mnc.u07.six-ten
+  forms:
+    mnc-Mong/standard:
+      text: ᡠᠶᡠᠨ ᡤᠠᠰᡥᠠ ᡩᡝᠶᡝᡥᡝ᠉
+      tokens: [{surface: ᡠᠶᡠᠨ, lexeme: uyun, readings: {mollendorff: uyun}}, {surface: ᡤᠠᠰᡥᠠ, lexeme: gasha, readings: {mollendorff: gasha}}, {surface: ᡩᡝᠶᡝᡥᡝ, lexemes: [{lexeme: deyembi, surface: ᡩᡝᠶᡝ,
+              base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: deyehe}}]
+      reverse: ᡠᠶᡠᠨ ᡤᠠᠰᡥᠠ ᡩᡝᠶᡝᡥᡝ
+    mnc-Latn/mollendorff:
+      text: uyun gasha deyehe.
+      tokens: [{surface: uyun, lexeme: uyun}, {surface: gasha, lexeme: gasha}, {surface: deyehe, lexemes: [{lexeme: deyembi, surface: deye, base: true}, {lexeme: prf, surface: he}]}]
+      reverse: uyun gasha deyehe
+  translations:
+    en: Nine birds (flew|have flown)(| away).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u07.12
+  node: mnc.u07.six-ten
+  forms:
+    mnc-Mong/standard:
+      text: ᠮᡳᠨᡩᡝ ᠵᡠᠸᠠᠨ ᠵᡳᡥᠠ ᠪᡳ᠉
+      tokens: [{surface: ᠮᡳᠨᡩᡝ, lexeme: bi, feats: {Case: Dat}, readings: {mollendorff: minde}}, {surface: ᠵᡠᠸᠠᠨ, lexeme: juwan, readings: {mollendorff: juwan}}, {surface: ᠵᡳᡥᠠ, lexeme: jiha, readings: {
+            mollendorff: jiha}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᠮᡳᠨᡩᡝ ᠵᡠᠸᠠᠨ ᠵᡳᡥᠠ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: minde juwan jiha bi.
+      tokens: [{surface: minde, lexeme: bi, feats: {Case: Dat}}, {surface: juwan, lexeme: juwan}, {surface: jiha, lexeme: jiha}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: minde juwan jiha bi
+  translations:
+    en: |-
+      I have (|got )ten (coins|cash).
+      I've got ten (coins|cash).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u07.13
+  node: mnc.u07.age
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳ ᡠᡩᡠ ᠰᡝ ᠣᡥᠣ᠉
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᡠᡩᡠ, lexeme: udu, readings: {mollendorff: udu}}, {surface: ᠰᡝ, lexeme: se, readings: {mollendorff: se}}, {surface: ᠣᡥᠣ, lexemes: [
+            {lexeme: ombi, surface: ᠣ, base: true}, {lexeme: prf, surface: ᡥᠣ}], readings: {mollendorff: oho}}]
+      reverse: |-
+        ᠰᡳ ᡠᡩᡠ ᠰᡝ ᠣᡥᠣ
+        ᡠᡩᡠ ᠰᡝ ᠣᡥᠣ
+    mnc-Latn/mollendorff:
+      text: si udu se oho?
+      tokens: [{surface: si, lexeme: si}, {surface: udu, lexeme: udu}, {surface: se, lexeme: se}, {surface: oho, lexemes: [{lexeme: ombi, surface: o, base: true}, {lexeme: prf, surface: ho}]}]
+      reverse: |-
+        si udu se oho
+        udu se oho
+  translations:
+    en: How old are you?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u07.14
+  node: mnc.u07.age
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᠣᡵᡳᠨ ᠰᡝ ᠣᡥᠣ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠣᡵᡳᠨ, lexeme: orin, readings: {mollendorff: orin}}, {surface: ᠰᡝ, lexeme: se, readings: {mollendorff: se}}, {surface: ᠣᡥᠣ,
+          lexemes: [{lexeme: ombi, surface: ᠣ, base: true}, {lexeme: prf, surface: ᡥᠣ}], readings: {mollendorff: oho}}]
+      reverse: |-
+        ᠪᡳ ᠣᡵᡳᠨ ᠰᡝ ᠣᡥᠣ
+        ᠣᡵᡳᠨ ᠰᡝ ᠣᡥᠣ
+    mnc-Latn/mollendorff:
+      text: bi orin se oho.
+      tokens: [{surface: bi, lexeme: bi}, {surface: orin, lexeme: orin}, {surface: se, lexeme: se}, {surface: oho, lexemes: [{lexeme: ombi, surface: o, base: true}, {lexeme: prf, surface: ho}]}]
+      reverse: |-
+        bi orin se oho
+        orin se oho
+  translations:
+    en: (I am|I'm) twenty [years old].
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u07.15
+  node: mnc.u07.age
+  forms:
+    mnc-Mong/standard:
+      text: ᠮᡳᠨᡳ ᠮᠠᡶᠠ ᠰᡠᠰᠠᡳ ᠰᡝ ᠣᡥᠣ᠉
+      tokens: [{surface: ᠮᡳᠨᡳ, lexeme: bi, feats: {Case: Gen}, readings: {mollendorff: mini}}, {surface: ᠮᠠᡶᠠ, lexeme: mafa, readings: {mollendorff: mafa}}, {surface: ᠰᡠᠰᠠᡳ, lexeme: susai, readings: {mollendorff: susai}},
+        {surface: ᠰᡝ, lexeme: se, readings: {mollendorff: se}}, {surface: ᠣᡥᠣ, lexemes: [{lexeme: ombi, surface: ᠣ, base: true}, {lexeme: prf, surface: ᡥᠣ}], readings: {mollendorff: oho}}]
+      reverse: ᠮᡳᠨᡳ ᠮᠠᡶᠠ ᠰᡠᠰᠠᡳ ᠰᡝ ᠣᡥᠣ
+    mnc-Latn/mollendorff:
+      text: mini mafa susai se oho.
+      tokens: [{surface: mini, lexeme: bi, feats: {Case: Gen}}, {surface: mafa, lexeme: mafa}, {surface: susai, lexeme: susai}, {surface: se, lexeme: se}, {surface: oho, lexemes: [{lexeme: ombi, surface: o,
+              base: true}, {lexeme: prf, surface: ho}]}]
+      reverse: mini mafa susai se oho
+  translations:
+    en: My (grandfather|grandpa) is fifty [years old].
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u07.16
+  node: mnc.u07.age
+  forms:
+    mnc-Mong/standard:
+      text: ᠮᡳᠨᡳ ᡩᡝᠣ ᠵᡠᠸᠠᠨ ᠰᡝ ᠣᡥᠣ᠉
+      tokens: [{surface: ᠮᡳᠨᡳ, lexeme: bi, feats: {Case: Gen}, readings: {mollendorff: mini}}, {surface: ᡩᡝᠣ, lexeme: deo, readings: {mollendorff: deo}}, {surface: ᠵᡠᠸᠠᠨ, lexeme: juwan, readings: {mollendorff: juwan}},
+        {surface: ᠰᡝ, lexeme: se, readings: {mollendorff: se}}, {surface: ᠣᡥᠣ, lexemes: [{lexeme: ombi, surface: ᠣ, base: true}, {lexeme: prf, surface: ᡥᠣ}], readings: {mollendorff: oho}}]
+      reverse: ᠮᡳᠨᡳ ᡩᡝᠣ ᠵᡠᠸᠠᠨ ᠰᡝ ᠣᡥᠣ
+    mnc-Latn/mollendorff:
+      text: mini deo juwan se oho.
+      tokens: [{surface: mini, lexeme: bi, feats: {Case: Gen}}, {surface: deo, lexeme: deo}, {surface: juwan, lexeme: juwan}, {surface: se, lexeme: se}, {surface: oho, lexemes: [{lexeme: ombi, surface: o,
+              base: true}, {lexeme: prf, surface: ho}]}]
+      reverse: mini deo juwan se oho
+  translations:
+    en: My (younger|little) brother is ten [years old].
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u07.17
+  node: mnc.u07.age
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᠮᠠ ᡩᡝᡥᡳ ᠰᡝ ᠣᡥᠣ᠉
+      tokens: [{surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᡩᡝᡥᡳ, lexeme: dehi, readings: {mollendorff: dehi}}, {surface: ᠰᡝ, lexeme: se, readings: {mollendorff: se}}, {surface: ᠣᡥᠣ,
+          lexemes: [{lexeme: ombi, surface: ᠣ, base: true}, {lexeme: prf, surface: ᡥᠣ}], readings: {mollendorff: oho}}]
+      reverse: ᠠᠮᠠ ᡩᡝᡥᡳ ᠰᡝ ᠣᡥᠣ
+    mnc-Latn/mollendorff:
+      text: ama dehi se oho.
+      tokens: [{surface: ama, lexeme: ama}, {surface: dehi, lexeme: dehi}, {surface: se, lexeme: se}, {surface: oho, lexemes: [{lexeme: ombi, surface: o, base: true}, {lexeme: prf, surface: ho}]}]
+      reverse: ama dehi se oho
+  translations:
+    en: (Father|Dad|My father) is forty [years old].
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u07.18
+  node: mnc.u07.time
+  forms:
+    mnc-Mong/standard:
+      text: ᡝᠮᡠ ᠠᠨᡳᠶᠠ ᡩᡝ ᠵᡠᠸᠠᠨ ᠵᡠᠸᡝ ᠪᡳᠶᠠ ᠪᡳ᠉
+      tokens: [{surface: ᡝᠮᡠ, lexeme: emu, readings: {mollendorff: emu}}, {surface: ᠠᠨᡳᠶᠠ, lexeme: aniya, readings: {mollendorff: aniya}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠵᡠᠸᠠᠨ,
+          lexeme: juwan, readings: {mollendorff: juwan}}, {surface: ᠵᡠᠸᡝ, lexeme: juwe, readings: {mollendorff: juwe}}, {surface: ᠪᡳᠶᠠ, lexeme: biya, readings: {mollendorff: biya}}, {surface: ᠪᡳ, lexemes: [
+            {lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᡝᠮᡠ ᠠᠨᡳᠶᠠ ᡩᡝ ᠵᡠᠸᠠᠨ ᠵᡠᠸᡝ ᠪᡳᠶᠠ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: emu aniya de juwan juwe biya bi.
+      tokens: [{surface: emu, lexeme: emu}, {surface: aniya, lexeme: aniya}, {surface: de, lexeme: de}, {surface: juwan, lexeme: juwan}, {surface: juwe, lexeme: juwe}, {surface: biya, lexeme: biya}, {surface: bi,
+          lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: emu aniya de juwan juwe biya bi
+  translations:
+    en: |-
+      (A|One) year has twelve months.
+      There are twelve months in (a|one) year.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u07.19
+  node: mnc.u07.time
+  forms:
+    mnc-Mong/standard:
+      text: ᡝᠮᡠ ᠪᡳᠶᠠ ᡩᡝ ᡤᡡᠰᡳᠨ ᡳᠨᡝᠩᡤᡳ ᠪᡳ᠉
+      tokens: [{surface: ᡝᠮᡠ, lexeme: emu, readings: {mollendorff: emu}}, {surface: ᠪᡳᠶᠠ, lexeme: biya, readings: {mollendorff: biya}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᡤᡡᠰᡳᠨ,
+          lexeme: gūsin, readings: {mollendorff: gūsin}}, {surface: ᡳᠨᡝᠩᡤᡳ, lexeme: inenggi, readings: {mollendorff: inenggi}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {
+            mollendorff: bi}}]
+      reverse: ᡝᠮᡠ ᠪᡳᠶᠠ ᡩᡝ ᡤᡡᠰᡳᠨ ᡳᠨᡝᠩᡤᡳ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: emu biya de gūsin inenggi bi.
+      tokens: [{surface: emu, lexeme: emu}, {surface: biya, lexeme: biya}, {surface: de, lexeme: de}, {surface: gūsin, lexeme: gūsin}, {surface: inenggi, lexeme: inenggi}, {surface: bi, lexemes: [{lexeme: bimbi,
+              base: true}, {lexeme: impf}]}]
+      reverse: emu biya de gūsin inenggi bi
+  translations:
+    en: |-
+      (A|One) month has thirty days.
+      There are thirty days in (a|one) month.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u07.20
+  node: mnc.u07.time
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡝ ᡩᠣᠪᠣᡵᡳ ᠠᠮᡤᠠᠮᠪᡳ᠉
+      tokens: [{surface: ᠪᡝ, lexeme: be, readings: {mollendorff: be}}, {surface: ᡩᠣᠪᠣᡵᡳ, lexeme: dobori, readings: {mollendorff: dobori}}, {surface: ᠠᠮᡤᠠᠮᠪᡳ, lexemes: [{lexeme: amgambi, surface: ᠠᠮᡤᠠ, base: true},
+            {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: amgambi}}]
+      reverse: |-
+        ᠪᡝ ᡩᠣᠪᠣᡵᡳ ᠠᠮᡤᠠᠮᠪᡳ
+        ᠮᡠᠰᡝ ᡩᠣᠪᠣᡵᡳ ᠠᠮᡤᠠᠮᠪᡳ
+        ᡩᠣᠪᠣᡵᡳ ᠠᠮᡤᠠᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: be dobori amgambi.
+      tokens: [{surface: be, lexeme: be}, {surface: dobori, lexeme: dobori}, {surface: amgambi, lexemes: [{lexeme: amgambi, surface: amga, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: |-
+        be dobori amgambi
+        muse dobori amgambi
+        dobori amgambi
+  translations:
+    en: We sleep (at night|by night).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u07.21
+  node: mnc.u07.time
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᠮᠠ ᡳᠨᡝᠩᡤᡳ ᠸᡝᡳᠯᡝᠮᠪᡳ᠉
+      tokens: [{surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᡳᠨᡝᠩᡤᡳ, lexeme: inenggi, readings: {mollendorff: inenggi}}, {surface: ᠸᡝᡳᠯᡝᠮᠪᡳ, lexemes: [{lexeme: weilembi, surface: ᠸᡝᡳᠯᡝ,
+              base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: weilembi}}]
+      reverse: ᠠᠮᠠ ᡳᠨᡝᠩᡤᡳ ᠸᡝᡳᠯᡝᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: ama inenggi weilembi.
+      tokens: [{surface: ama, lexeme: ama}, {surface: inenggi, lexeme: inenggi}, {surface: weilembi, lexemes: [{lexeme: weilembi, surface: weile, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: ama inenggi weilembi
+  translations:
+    en: (Father|Dad|My father) works (during the day|by day|in the daytime).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u07.22
+  node: mnc.u07.time
+  forms:
+    mnc-Mong/standard:
+      text: ᡨᡝ ᠠᡳ ᡝᡵᡳᠨ᠉
+      tokens: [{surface: ᡨᡝ, lexeme: te, readings: {mollendorff: te}}, {surface: ᠠᡳ, lexeme: ai, readings: {mollendorff: ai}}, {surface: ᡝᡵᡳᠨ, lexeme: erin, readings: {mollendorff: erin}}]
+      reverse: ᡨᡝ ᠠᡳ ᡝᡵᡳᠨ
+    mnc-Latn/mollendorff:
+      text: te ai erin?
+      tokens: [{surface: te, lexeme: te}, {surface: ai, lexeme: ai}, {surface: erin, lexeme: erin}]
+      reverse: te ai erin
+  translations:
+    en: What time is it [now]?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u07.23
+  node: mnc.u07.time
+  forms:
+    mnc-Mong/standard:
+      text: ᡨᠠᠩᡤᡡ ᠨᡳᠶᠠᠯᠮᠠ ᠵᡳᡥᡝ᠉
+      tokens: [{surface: ᡨᠠᠩᡤᡡ, lexeme: tanggū, readings: {mollendorff: tanggū}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}}, {surface: ᠵᡳᡥᡝ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ,
+              base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: jihe}}]
+      reverse: ᡨᠠᠩᡤᡡ ᠨᡳᠶᠠᠯᠮᠠ ᠵᡳᡥᡝ
+    mnc-Latn/mollendorff:
+      text: tanggū niyalma jihe.
+      tokens: [{surface: tanggū, lexeme: tanggū}, {surface: niyalma, lexeme: niyalma}, {surface: jihe, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: prf, surface: he}]}]
+      reverse: tanggū niyalma jihe
+  translations:
+    en: (A|One) hundred people (came|have come).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u07.24
+  node: mnc.u07.then
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᠪᡠᡩᠠ ᠵᡝᡶᡳ᠈ ᡥᡝᠴᡝᠨ ᡩᡝ ᡤᡝᠨᡝᡥᡝ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠪᡠᡩᠠ, lexeme: buda, readings: {mollendorff: buda}}, {surface: ᠵᡝᡶᡳ, lexemes: [{lexeme: jembi, surface: ᠵᡝ, base: true}, {
+              lexeme: cvb.prf, surface: ᡶᡳ}], readings: {mollendorff: jefi}}, {surface: ᡥᡝᠴᡝᠨ, lexeme: hecen, readings: {mollendorff: hecen}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᡤᡝᠨᡝᡥᡝ,
+          lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: genehe}}]
+      reverse: |-
+        ᠪᡳ ᠪᡠᡩᠠ ᠵᡝᡶᡳ ᡥᡝᠴᡝᠨ ᡩᡝ ᡤᡝᠨᡝᡥᡝ
+        ᠪᡠᡩᠠ ᠵᡝᡶᡳ ᡥᡝᠴᡝᠨ ᡩᡝ ᡤᡝᠨᡝᡥᡝ
+    mnc-Latn/mollendorff:
+      text: bi buda jefi, hecen de genehe.
+      tokens: [{surface: bi, lexeme: bi}, {surface: buda, lexeme: buda}, {surface: jefi, lexemes: [{lexeme: jembi, surface: je, base: true}, {lexeme: cvb.prf, surface: fi}]}, {surface: hecen, lexeme: hecen},
+        {surface: de, lexeme: de}, {surface: genehe, lexemes: [{lexeme: genembi, surface: gene, base: true}, {lexeme: prf, surface: he}]}]
+      reverse: |-
+        bi buda jefi hecen de genehe
+        buda jefi hecen de genehe
+  translations:
+    en: |-
+      I ate and [then] went to the (city|town).
+      After eating, I went to the (city|town).
+      Having eaten, I went to the (city|town).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u07.25
+  node: mnc.u07.then
+  forms:
+    mnc-Mong/standard:
+      text: ᡳ ᠪᠣᠣ ᡩᡝ ᠮᠠᡵᡳᡶᡳ᠈ ᠠᠮᡤᠠᡥᠠ᠉
+      tokens: [{surface: ᡳ, lexeme: i, readings: {mollendorff: i}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠮᠠᡵᡳᡶᡳ, lexemes: [
+            {lexeme: marimbi, surface: ᠮᠠᡵᡳ, base: true}, {lexeme: cvb.prf, surface: ᡶᡳ}], readings: {mollendorff: marifi}}, {surface: ᠠᠮᡤᠠᡥᠠ, lexemes: [{lexeme: amgambi, surface: ᠠᠮᡤᠠ, base: true}, {lexeme: prf,
+              surface: ᡥᠠ}], readings: {mollendorff: amgaha}}]
+      reverse: |-
+        ᡳ ᠪᠣᠣ ᡩᡝ ᠮᠠᡵᡳᡶᡳ ᠠᠮᡤᠠᡥᠠ
+        ᠪᠣᠣ ᡩᡝ ᠮᠠᡵᡳᡶᡳ ᠠᠮᡤᠠᡥᠠ
+        ᡨᡝᡵᡝ ᠪᠣᠣ ᡩᡝ ᠮᠠᡵᡳᡶᡳ ᠠᠮᡤᠠᡥᠠ
+    mnc-Latn/mollendorff:
+      text: i boo de marifi, amgaha.
+      tokens: [{surface: i, lexeme: i}, {surface: boo, lexeme: boo}, {surface: de, lexeme: de}, {surface: marifi, lexemes: [{lexeme: marimbi, surface: mari, base: true}, {lexeme: cvb.prf, surface: fi}]},
+        {surface: amgaha, lexemes: [{lexeme: amgambi, surface: amga, base: true}, {lexeme: prf, surface: ha}]}]
+      reverse: |-
+        i boo de marifi amgaha
+        boo de marifi amgaha
+        tere boo de marifi amgaha
+  translations:
+    en: (She|He) (went|came) back home and (|then )(slept|went to sleep|went to bed).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u07.26
+  node: mnc.u07.then
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᠮᠠ ᠮᠣᡵᡳᠨ ᡠᡩᠠᡶᡳ᠈ ᡨᠣᡴᠰᠣ ᡩᡝ ᠮᠠᡵᡳᡥᠠ᠉
+      tokens: [{surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᠮᠣᡵᡳᠨ, lexeme: morin, readings: {mollendorff: morin}}, {surface: ᡠᡩᠠᡶᡳ, lexemes: [{lexeme: udambi, surface: ᡠᡩᠠ, base: true},
+            {lexeme: cvb.prf, surface: ᡶᡳ}], readings: {mollendorff: udafi}}, {surface: ᡨᠣᡴᠰᠣ, lexeme: tokso, readings: {mollendorff: tokso}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠮᠠᡵᡳᡥᠠ,
+          lexemes: [{lexeme: marimbi, surface: ᠮᠠᡵᡳ, base: true}, {lexeme: prf, surface: ᡥᠠ}], readings: {mollendorff: mariha}}]
+      reverse: ᠠᠮᠠ ᠮᠣᡵᡳᠨ ᡠᡩᠠᡶᡳ ᡨᠣᡴᠰᠣ ᡩᡝ ᠮᠠᡵᡳᡥᠠ
+    mnc-Latn/mollendorff:
+      text: ama morin udafi, tokso de mariha.
+      tokens: [{surface: ama, lexeme: ama}, {surface: morin, lexeme: morin}, {surface: udafi, lexemes: [{lexeme: udambi, surface: uda, base: true}, {lexeme: cvb.prf, surface: fi}]}, {surface: tokso, lexeme: tokso},
+        {surface: de, lexeme: de}, {surface: mariha, lexemes: [{lexeme: marimbi, surface: mari, base: true}, {lexeme: prf, surface: ha}]}]
+      reverse: ama morin udafi tokso de mariha
+  translations:
+    en: (Father|Dad|My father) bought a horse and (|then )(went|came) back to the village.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u07.27
+  node: mnc.u07.then
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡝ ᠴᠠᡳ ᠣᠮᡳᡶᡳ᠈ ᡤᡳᠰᡠᡵᡝᡥᡝ᠉
+      tokens: [{surface: ᠪᡝ, lexeme: be, readings: {mollendorff: be}}, {surface: ᠴᠠᡳ, lexeme: cai, readings: {mollendorff: cai}}, {surface: ᠣᠮᡳᡶᡳ, lexemes: [{lexeme: omimbi, surface: ᠣᠮᡳ, base: true}, {
+              lexeme: cvb.prf, surface: ᡶᡳ}], readings: {mollendorff: omifi}}, {surface: ᡤᡳᠰᡠᡵᡝᡥᡝ, lexemes: [{lexeme: gisurembi, surface: ᡤᡳᠰᡠᡵᡝ, base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: gisurehe}}]
+      reverse: |-
+        ᠪᡝ ᠴᠠᡳ ᠣᠮᡳᡶᡳ ᡤᡳᠰᡠᡵᡝᡥᡝ
+        ᠮᡠᠰᡝ ᠴᠠᡳ ᠣᠮᡳᡶᡳ ᡤᡳᠰᡠᡵᡝᡥᡝ
+        ᠴᠠᡳ ᠣᠮᡳᡶᡳ ᡤᡳᠰᡠᡵᡝᡥᡝ
+    mnc-Latn/mollendorff:
+      text: be cai omifi, gisurehe.
+      tokens: [{surface: be, lexeme: be}, {surface: cai, lexeme: cai}, {surface: omifi, lexemes: [{lexeme: omimbi, surface: omi, base: true}, {lexeme: cvb.prf, surface: fi}]}, {surface: gisurehe, lexemes: [
+            {lexeme: gisurembi, surface: gisure, base: true}, {lexeme: prf, surface: he}]}]
+      reverse: |-
+        be cai omifi gisurehe
+        muse cai omifi gisurehe
+        cai omifi gisurehe
+  translations:
+    en: We drank tea and (|then )(talked|spoke|chatted).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+stories:
+- id: mnc.story.u07
+  node: mnc.u07.story
+  title:
+    en: How many sheep?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+  characters:
+  - id: fiyanggu
+    name:
+      mnc-Mong/standard: ᡶᡳᠶᠠᠩᡤᡡ
+      mnc-Latn/mollendorff: Fiyanggū
+  - id: mafa
+    name:
+      mnc-Mong/standard: ᠮᠠᡶᠠ
+      mnc-Latn/mollendorff: mafa
+  steps:
+  - line:
+      speaker: fiyanggu
+      forms:
+        mnc-Mong/standard:
+          text: ᠮᠠᡶᠠ᠈ ᠰᡳ ᡠᡩᡠ ᠰᡝ ᠣᡥᠣ᠉
+          tokens: [{surface: ᠮᠠᡶᠠ, lexeme: mafa, readings: {mollendorff: mafa}}, {surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᡠᡩᡠ, lexeme: udu, readings: {mollendorff: udu}}, {surface: ᠰᡝ,
+              lexeme: se, readings: {mollendorff: se}}, {surface: ᠣᡥᠣ, lexemes: [{lexeme: ombi, surface: ᠣ, base: true}, {lexeme: prf, surface: ᡥᠣ}], readings: {mollendorff: oho}}]
+        mnc-Latn/mollendorff:
+          text: mafa, si udu se oho?
+          tokens: [{surface: mafa, lexeme: mafa}, {surface: si, lexeme: si}, {surface: udu, lexeme: udu}, {surface: se, lexeme: se}, {surface: oho, lexemes: [{lexeme: ombi, surface: o, base: true}, {lexeme: prf,
+                  surface: ho}]}]
+      translations:
+        en: Grandfather, how old are you?
+  - line:
+      speaker: mafa
+      forms:
+        mnc-Mong/standard:
+          text: ᠪᡳ ᠰᡠᠰᠠᡳ ᠰᡝ ᠣᡥᠣ᠉
+          tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠰᡠᠰᠠᡳ, lexeme: susai, readings: {mollendorff: susai}}, {surface: ᠰᡝ, lexeme: se, readings: {mollendorff: se}}, {surface: ᠣᡥᠣ,
+              lexemes: [{lexeme: ombi, surface: ᠣ, base: true}, {lexeme: prf, surface: ᡥᠣ}], readings: {mollendorff: oho}}]
+        mnc-Latn/mollendorff:
+          text: bi susai se oho.
+          tokens: [{surface: bi, lexeme: bi}, {surface: susai, lexeme: susai}, {surface: se, lexeme: se}, {surface: oho, lexemes: [{lexeme: ombi, surface: o, base: true}, {lexeme: prf, surface: ho}]}]
+      translations:
+        en: I'm fifty.
+  - line:
+      speaker: fiyanggu
+      forms:
+        mnc-Mong/standard:
+          text: ᠰᡳᠨᡩᡝ ᡠᡩᡠ ᡥᠣᠨᡳᠨ ᠪᡳ᠉
+          tokens: [{surface: ᠰᡳᠨᡩᡝ, lexeme: si, feats: {Case: Dat}, readings: {mollendorff: sinde}}, {surface: ᡠᡩᡠ, lexeme: udu, readings: {mollendorff: udu}}, {surface: ᡥᠣᠨᡳᠨ, lexeme: honin, readings: {
+                mollendorff: honin}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+        mnc-Latn/mollendorff:
+          text: sinde udu honin bi?
+          tokens: [{surface: sinde, lexeme: si, feats: {Case: Dat}}, {surface: udu, lexeme: udu}, {surface: honin, lexeme: honin}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      translations:
+        en: How many sheep do you have?
+  - line:
+      speaker: mafa
+      forms:
+        mnc-Mong/standard:
+          text: ᠮᡳᠨᡩᡝ ᠨᠠᡩᠠᠨ ᡥᠣᠨᡳᠨ ᠪᡳ᠉ ᠰᡳᡴᠰᡝ ᠪᡳ ᠵᡠᠸᡝ ᡥᠣᠨᡳᠨ ᡠᡩᠠᡥᠠ᠉
+          tokens: [{surface: ᠮᡳᠨᡩᡝ, lexeme: bi, feats: {Case: Dat}, readings: {mollendorff: minde}}, {surface: ᠨᠠᡩᠠᠨ, lexeme: nadan, readings: {mollendorff: nadan}}, {surface: ᡥᠣᠨᡳᠨ, lexeme: honin, readings: {
+                mollendorff: honin}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}, {surface: ᠰᡳᡴᠰᡝ, lexeme: sikse, readings: {mollendorff: sikse}},
+            {surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠵᡠᠸᡝ, lexeme: juwe, readings: {mollendorff: juwe}}, {surface: ᡥᠣᠨᡳᠨ, lexeme: honin, readings: {mollendorff: honin}}, {surface: ᡠᡩᠠᡥᠠ,
+              lexemes: [{lexeme: udambi, surface: ᡠᡩᠠ, base: true}, {lexeme: prf, surface: ᡥᠠ}], readings: {mollendorff: udaha}}]
+        mnc-Latn/mollendorff:
+          text: minde nadan honin bi. sikse bi juwe honin udaha.
+          tokens: [{surface: minde, lexeme: bi, feats: {Case: Dat}}, {surface: nadan, lexeme: nadan}, {surface: honin, lexeme: honin}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]},
+            {surface: sikse, lexeme: sikse}, {surface: bi, lexeme: bi}, {surface: juwe, lexeme: juwe}, {surface: honin, lexeme: honin}, {surface: udaha, lexemes: [{lexeme: udambi, surface: uda, base: true},
+                {lexeme: prf, surface: ha}]}]
+      translations:
+        en: I have seven sheep. Yesterday I bought two sheep.
+  - choose:
+      prompt:
+        en: How many sheep does Grandfather have?
+      options:
+      - en: Seven
+      - en: Two
+      - en: Fifty
+      answer: 0
+  - line:
+      speaker: fiyanggu
+      forms:
+        mnc-Mong/standard:
+          text: ᠰᡳ ᠴᡳᠮᠠᡵᡳ ᡤᡝᠯᡳ ᡥᡝᠴᡝᠨ ᡩᡝ ᡤᡝᠨᡝᠮᠪᡳᠣ᠉
+          tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠴᡳᠮᠠᡵᡳ, lexeme: cimari, readings: {mollendorff: cimari}}, {surface: ᡤᡝᠯᡳ, lexeme: geli, readings: {mollendorff: geli}},
+            {surface: ᡥᡝᠴᡝᠨ, lexeme: hecen, readings: {mollendorff: hecen}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᡤᡝᠨᡝᠮᠪᡳᠣ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true},
+                {lexeme: impf, surface: ᠮᠪᡳ}, {lexeme: o, surface: ᠣ}], readings: {mollendorff: genembio}}]
+        mnc-Latn/mollendorff:
+          text: si cimari geli hecen de genembio?
+          tokens: [{surface: si, lexeme: si}, {surface: cimari, lexeme: cimari}, {surface: geli, lexeme: geli}, {surface: hecen, lexeme: hecen}, {surface: de, lexeme: de}, {surface: genembio, lexemes: [
+                {lexeme: genembi, surface: gene, base: true}, {lexeme: impf, surface: mbi}, {lexeme: o, surface: o}]}]
+      translations:
+        en: Are you going to the city again tomorrow?
+  - line:
+      speaker: mafa
+      forms:
+        mnc-Mong/standard:
+          text: ᠠᡴᡡ᠉ ᠪᡳ ᠴᡳᠮᠠᡵᡳ ᠪᠣᠣ ᡩᡝ ᠪᡳ᠉
+          tokens: [{surface: ᠠᡴᡡ, lexeme: akū, readings: {mollendorff: akū}}, {surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠴᡳᠮᠠᡵᡳ, lexeme: cimari, readings: {mollendorff: cimari}},
+            {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {
+                mollendorff: bi}}]
+        mnc-Latn/mollendorff:
+          text: akū. bi cimari boo de bi.
+          tokens: [{surface: akū, lexeme: akū}, {surface: bi, lexeme: bi}, {surface: cimari, lexeme: cimari}, {surface: boo, lexeme: boo}, {surface: de, lexeme: de}, {surface: bi, lexemes: [{lexeme: bimbi,
+                  base: true}, {lexeme: impf}]}]
+      translations:
+        en: No. Tomorrow I'll be at home.
+  - choose:
+      prompt:
+        en: How old is Grandfather?
+      options:
+      - en: Fifty
+      - en: Seven
+      - en: Twenty
+      answer: 0

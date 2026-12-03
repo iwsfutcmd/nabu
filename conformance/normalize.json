@@ -1352,6 +1352,106 @@
       },
       "expected": "s Haus",
       "note": "A curly apostrophe is straightened, then goes with the punctuation."
+    },
+    {
+      "id": "normalize/mnc/typed-latin",
+      "op": "normalize",
+      "args": {
+        "profile": "mnc-Mong/standard",
+        "text": "gurun i"
+      },
+      "expected": "ᡤᡠᡵᡠᠨ ᡳ",
+      "note": "Typed Möllendorff becomes the letters it transliterates."
+    },
+    {
+      "id": "normalize/mnc/genitive-shape",
+      "op": "normalize",
+      "args": {
+        "profile": "mnc-Mong/standard",
+        "text": "ᡤᡠᡵᡠᠨ ᡳ\u180B"
+      },
+      "expected": "ᡤᡠᡵᡠᠨ ᡳ",
+      "note": "The genitive's i keeps its inner shape in content (U+180B); an answer compares as its letters."
+    },
+    {
+      "id": "normalize/mnc/ng-digraph",
+      "op": "normalize",
+      "args": {
+        "profile": "mnc-Mong/standard",
+        "text": "genggiyen"
+      },
+      "expected": "ᡤᡝᠩᡤᡳᠶᡝᠨ",
+      "note": "ng is one letter (U+1829) before n is tried."
+    },
+    {
+      "id": "normalize/mnc/capital",
+      "op": "normalize",
+      "args": {
+        "profile": "mnc-Mong/standard",
+        "text": "Manju gisun"
+      },
+      "expected": "ᠮᠠᠨᠵᡠ ᡤᡳᠰᡠᠨ",
+      "note": "Möllendorff's capitals are the same letters (the script has no case)."
+    },
+    {
+      "id": "normalize/mnc/u-macron",
+      "op": "normalize",
+      "args": {
+        "profile": "mnc-Mong/standard",
+        "text": "Bukūri"
+      },
+      "expected": "ᠪᡠᡴᡡᡵᡳ",
+      "note": "ū is the back u (U+1861)."
+    },
+    {
+      "id": "normalize/mnc/keyboard-v-x",
+      "op": "normalize",
+      "args": {
+        "profile": "mnc-Mong/standard",
+        "text": "bukvri xun"
+      },
+      "expected": "ᠪᡠᡴᡡᡵᡳ ᡧᡠᠨ",
+      "note": "v for ū and x for š, as the Manchu Studies Group's keyboard has them."
+    },
+    {
+      "id": "normalize/mnc/loan-cy",
+      "op": "normalize",
+      "args": {
+        "profile": "mnc-Mong/standard",
+        "text": "c'yse"
+      },
+      "expected": "ᡱᠰᡝ",
+      "note": "A loan letter with its apostrophe is one letter (c'y U+1871)."
+    },
+    {
+      "id": "normalize/mnc/loan-curly-apostrophe",
+      "op": "normalize",
+      "args": {
+        "profile": "mnc-Mong/standard",
+        "text": "k’o"
+      },
+      "expected": "ᠺᠣ",
+      "note": "A loan letter's apostrophe may be typed curly."
+    },
+    {
+      "id": "normalize/mnc/punctuation",
+      "op": "normalize",
+      "args": {
+        "profile": "mnc-Mong/standard",
+        "text": "si sain i ᠉"
+      },
+      "expected": "ᠰᡳ ᠰᠠᡳᠨ ᡳ",
+      "note": "The Manchu full stop goes with the punctuation."
+    },
+    {
+      "id": "normalize/mnc/script-unchanged",
+      "op": "normalize",
+      "args": {
+        "profile": "mnc-Mong/standard",
+        "text": "ᠮᠠᠨᠵᡠ ᡤᡳᠰᡠᠨ"
+      },
+      "expected": "ᠮᠠᠨᠵᡠ ᡤᡳᠰᡠᠨ",
+      "note": "Text in the script is left as it is."
     }
   ]
 }

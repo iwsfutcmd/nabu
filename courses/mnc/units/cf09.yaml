@@ -1,0 +1,381 @@
+# Closed-first track, unit 9 (mnc): the numbers, before what they count, which takes no plural (Gorelova pp. 201-203);
+# udu, how many; age, udu se oho, how many years has one become.
+# Written by the course's generator (reference library: nabu/notes/mnc/generator); drafted by an LLM, every
+# sentence REVIEW.
+id: cf09
+title:
+  en: One, two, three
+cefr: A1
+nodes:
+- id: mnc.cf09.one-five
+  kind: lesson
+  introduces:
+  - lexeme:emu
+  - lexeme:juwe
+  - lexeme:ilan
+  - lexeme:duin
+  - lexeme:morin
+  - lexeme:sunja
+  - lexeme:udu
+- id: mnc.cf09.six-ten
+  kind: lesson
+  introduces:
+  - lexeme:ninggun
+  - lexeme:nadan
+  - lexeme:jakūn
+  - lexeme:uyun
+  - lexeme:juwan
+- id: mnc.cf09.tens
+  kind: lesson
+  introduces:
+  - lexeme:orin
+  - lexeme:gūsin
+  - lexeme:dehi
+  - lexeme:susai
+  - lexeme:tanggū
+  - lexeme:minggan
+- id: mnc.cf09.age
+  kind: lesson
+  introduces:
+  - lexeme:se
+sentences:
+- id: s.cf09.1
+  node: mnc.cf09.one-five
+  forms:
+    mnc-Mong/standard:
+      text: ᡝᠮᡠ ᠨᡳᠶᠠᠯᠮᠠ ᠵᡳᡥᡝ᠉
+      tokens: [{surface: ᡝᠮᡠ, lexeme: emu, readings: {mollendorff: emu}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}}, {surface: ᠵᡳᡥᡝ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ, base: true},
+            {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: jihe}}]
+      reverse: ᡝᠮᡠ ᠨᡳᠶᠠᠯᠮᠠ ᠵᡳᡥᡝ
+    mnc-Latn/mollendorff:
+      text: emu niyalma jihe.
+      tokens: [{surface: emu, lexeme: emu}, {surface: niyalma, lexeme: niyalma}, {surface: jihe, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: prf, surface: he}]}]
+      reverse: emu niyalma jihe
+  translations:
+    en: One (person|man) (came|has come).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf09.2
+  node: mnc.cf09.one-five
+  forms:
+    mnc-Mong/standard:
+      text: ᠮᡳᠨᡩᡝ ᠵᡠᠸᡝ ᠪᡳᡨᡥᡝ ᠪᡳ᠉
+      tokens: [{surface: ᠮᡳᠨᡩᡝ, lexeme: bi, feats: {Case: Dat}, readings: {mollendorff: minde}}, {surface: ᠵᡠᠸᡝ, lexeme: juwe, readings: {mollendorff: juwe}}, {surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {
+            mollendorff: bithe}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᠮᡳᠨᡩᡝ ᠵᡠᠸᡝ ᠪᡳᡨᡥᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: minde juwe bithe bi.
+      tokens: [{surface: minde, lexeme: bi, feats: {Case: Dat}}, {surface: juwe, lexeme: juwe}, {surface: bithe, lexeme: bithe}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: minde juwe bithe bi
+  translations:
+    en: |-
+      I have (|got )two books.
+      I've got two books.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf09.3
+  node: mnc.cf09.one-five
+  forms:
+    mnc-Mong/standard:
+      text: ᡳᠯᠠᠨ ᠨᡳᠶᠠᠯᠮᠠ ᡤᡝᠨᡝᡥᡝ᠉
+      tokens: [{surface: ᡳᠯᠠᠨ, lexeme: ilan, readings: {mollendorff: ilan}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}}, {surface: ᡤᡝᠨᡝᡥᡝ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ,
+              base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: genehe}}]
+      reverse: ᡳᠯᠠᠨ ᠨᡳᠶᠠᠯᠮᠠ ᡤᡝᠨᡝᡥᡝ
+    mnc-Latn/mollendorff:
+      text: ilan niyalma genehe.
+      tokens: [{surface: ilan, lexeme: ilan}, {surface: niyalma, lexeme: niyalma}, {surface: genehe, lexemes: [{lexeme: genembi, surface: gene, base: true}, {lexeme: prf, surface: he}]}]
+      reverse: ilan niyalma genehe
+  translations:
+    en: Three people (went|have gone|left).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf09.4
+  node: mnc.cf09.one-five
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᠮᠠ ᡩᡠᡳᠨ ᠮᠣᡵᡳᠨ ᡤᠠᡳᡥᠠ᠉
+      tokens: [{surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᡩᡠᡳᠨ, lexeme: duin, readings: {mollendorff: duin}}, {surface: ᠮᠣᡵᡳᠨ, lexeme: morin, readings: {mollendorff: morin}}, {
+          surface: ᡤᠠᡳᡥᠠ, lexemes: [{lexeme: gaimbi, surface: ᡤᠠᡳ, base: true}, {lexeme: prf, surface: ᡥᠠ}], readings: {mollendorff: gaiha}}]
+      reverse: ᠠᠮᠠ ᡩᡠᡳᠨ ᠮᠣᡵᡳᠨ ᡤᠠᡳᡥᠠ
+    mnc-Latn/mollendorff:
+      text: ama duin morin gaiha.
+      tokens: [{surface: ama, lexeme: ama}, {surface: duin, lexeme: duin}, {surface: morin, lexeme: morin}, {surface: gaiha, lexemes: [{lexeme: gaimbi, surface: gai, base: true}, {lexeme: prf, surface: ha}]}]
+      reverse: ama duin morin gaiha
+  translations:
+    en: (Father|Dad|My father) (took|has taken|got) four horses.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf09.5
+  node: mnc.cf09.one-five
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡠᠨᠵᠠ ᠨᡳᠶᠠᠯᠮᠠ ᠪᠣᠣ ᡩᡝ ᠪᡳ᠉
+      tokens: [{surface: ᠰᡠᠨᠵᠠ, lexeme: sunja, readings: {mollendorff: sunja}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}},
+        {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᠰᡠᠨᠵᠠ ᠨᡳᠶᠠᠯᠮᠠ ᠪᠣᠣ ᡩᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: sunja niyalma boo de bi.
+      tokens: [{surface: sunja, lexeme: sunja}, {surface: niyalma, lexeme: niyalma}, {surface: boo, lexeme: boo}, {surface: de, lexeme: de}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: sunja niyalma boo de bi
+  translations:
+    en: |-
+      Five people are (at home|in the house).
+      There are five people (at home|in the house).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf09.6
+  node: mnc.cf09.one-five
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳᠨᡩᡝ ᡠᡩᡠ ᠪᡳᡨᡥᡝ ᠪᡳ᠉
+      tokens: [{surface: ᠰᡳᠨᡩᡝ, lexeme: si, feats: {Case: Dat}, readings: {mollendorff: sinde}}, {surface: ᡠᡩᡠ, lexeme: udu, readings: {mollendorff: udu}}, {surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}},
+        {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᠰᡳᠨᡩᡝ ᡠᡩᡠ ᠪᡳᡨᡥᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: sinde udu bithe bi?
+      tokens: [{surface: sinde, lexeme: si, feats: {Case: Dat}}, {surface: udu, lexeme: udu}, {surface: bithe, lexeme: bithe}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: sinde udu bithe bi
+  translations:
+    en: How many books (do you have|have you got)?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf09.7
+  node: mnc.cf09.six-ten
+  forms:
+    mnc-Mong/standard:
+      text: ᡥᡝᠴᡝᠨ ᡩᡝ ᠨᡳᠩᡤᡠᠨ ᠪᠣᠣ ᠪᡳ᠉
+      tokens: [{surface: ᡥᡝᠴᡝᠨ, lexeme: hecen, readings: {mollendorff: hecen}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠨᡳᠩᡤᡠᠨ, lexeme: ninggun, readings: {mollendorff: ninggun}},
+        {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᡥᡝᠴᡝᠨ ᡩᡝ ᠨᡳᠩᡤᡠᠨ ᠪᠣᠣ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: hecen de ninggun boo bi.
+      tokens: [{surface: hecen, lexeme: hecen}, {surface: de, lexeme: de}, {surface: ninggun, lexeme: ninggun}, {surface: boo, lexeme: boo}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: hecen de ninggun boo bi
+  translations:
+    en: |-
+      (There are|There're) six houses in the (city|town).
+      The (city|town) has six houses.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf09.8
+  node: mnc.cf09.six-ten
+  forms:
+    mnc-Mong/standard:
+      text: ᠨᠠᡩᠠᠨ ᠨᡳᠶᠠᠯᠮᠠ ᠵᡳᡥᡝ᠉
+      tokens: [{surface: ᠨᠠᡩᠠᠨ, lexeme: nadan, readings: {mollendorff: nadan}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}}, {surface: ᠵᡳᡥᡝ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ,
+              base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: jihe}}]
+      reverse: ᠨᠠᡩᠠᠨ ᠨᡳᠶᠠᠯᠮᠠ ᠵᡳᡥᡝ
+    mnc-Latn/mollendorff:
+      text: nadan niyalma jihe.
+      tokens: [{surface: nadan, lexeme: nadan}, {surface: niyalma, lexeme: niyalma}, {surface: jihe, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: prf, surface: he}]}]
+      reverse: nadan niyalma jihe
+  translations:
+    en: Seven people (came|have come).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf09.9
+  node: mnc.cf09.six-ten
+  forms:
+    mnc-Mong/standard:
+      text: ᠮᡳᠨᡩᡝ ᠵᠠᡴᡡᠨ ᠮᠣᡵᡳᠨ ᠪᡳ᠉
+      tokens: [{surface: ᠮᡳᠨᡩᡝ, lexeme: bi, feats: {Case: Dat}, readings: {mollendorff: minde}}, {surface: ᠵᠠᡴᡡᠨ, lexeme: jakūn, readings: {mollendorff: jakūn}}, {surface: ᠮᠣᡵᡳᠨ, lexeme: morin, readings: {
+            mollendorff: morin}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᠮᡳᠨᡩᡝ ᠵᠠᡴᡡᠨ ᠮᠣᡵᡳᠨ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: minde jakūn morin bi.
+      tokens: [{surface: minde, lexeme: bi, feats: {Case: Dat}}, {surface: jakūn, lexeme: jakūn}, {surface: morin, lexeme: morin}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: minde jakūn morin bi
+  translations:
+    en: |-
+      I have (|got )eight horses.
+      I've got eight horses.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf09.10
+  node: mnc.cf09.six-ten
+  forms:
+    mnc-Mong/standard:
+      text: ᡠᠶᡠᠨ ᠨᡳᠶᠠᠯᠮᠠ ᡤᡝᠨᡝᡥᡝ᠉
+      tokens: [{surface: ᡠᠶᡠᠨ, lexeme: uyun, readings: {mollendorff: uyun}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}}, {surface: ᡤᡝᠨᡝᡥᡝ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ,
+              base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: genehe}}]
+      reverse: ᡠᠶᡠᠨ ᠨᡳᠶᠠᠯᠮᠠ ᡤᡝᠨᡝᡥᡝ
+    mnc-Latn/mollendorff:
+      text: uyun niyalma genehe.
+      tokens: [{surface: uyun, lexeme: uyun}, {surface: niyalma, lexeme: niyalma}, {surface: genehe, lexemes: [{lexeme: genembi, surface: gene, base: true}, {lexeme: prf, surface: he}]}]
+      reverse: uyun niyalma genehe
+  translations:
+    en: Nine people (went|have gone|left).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf09.11
+  node: mnc.cf09.six-ten
+  forms:
+    mnc-Mong/standard:
+      text: ᡠᠪᠠᡩᡝ ᠵᡠᠸᠠᠨ ᠪᡳᡨᡥᡝ ᠪᡳ᠉
+      tokens: [{surface: ᡠᠪᠠᡩᡝ, lexeme: uba, feats: {Case: Dat}, readings: {mollendorff: ubade}}, {surface: ᠵᡠᠸᠠᠨ, lexeme: juwan, readings: {mollendorff: juwan}}, {surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {
+            mollendorff: bithe}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᡠᠪᠠᡩᡝ ᠵᡠᠸᠠᠨ ᠪᡳᡨᡥᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: ubade juwan bithe bi.
+      tokens: [{surface: ubade, lexeme: uba, feats: {Case: Dat}}, {surface: juwan, lexeme: juwan}, {surface: bithe, lexeme: bithe}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: ubade juwan bithe bi
+  translations:
+    en: |-
+      (There are|There're) ten books here.
+      Ten books are here.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf09.12
+  node: mnc.cf09.tens
+  forms:
+    mnc-Mong/standard:
+      text: ᠣᡵᡳᠨ ᠨᡳᠶᠠᠯᠮᠠ ᠵᡳᡥᡝ᠉
+      tokens: [{surface: ᠣᡵᡳᠨ, lexeme: orin, readings: {mollendorff: orin}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}}, {surface: ᠵᡳᡥᡝ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ,
+              base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: jihe}}]
+      reverse: ᠣᡵᡳᠨ ᠨᡳᠶᠠᠯᠮᠠ ᠵᡳᡥᡝ
+    mnc-Latn/mollendorff:
+      text: orin niyalma jihe.
+      tokens: [{surface: orin, lexeme: orin}, {surface: niyalma, lexeme: niyalma}, {surface: jihe, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: prf, surface: he}]}]
+      reverse: orin niyalma jihe
+  translations:
+    en: Twenty people (came|have come).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf09.13
+  node: mnc.cf09.tens
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᠮᠠ ᡩᡝ ᡤᡡᠰᡳᠨ ᠮᠣᡵᡳᠨ ᠪᡳ᠉
+      tokens: [{surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᡤᡡᠰᡳᠨ, lexeme: gūsin, readings: {mollendorff: gūsin}}, {surface: ᠮᠣᡵᡳᠨ,
+          lexeme: morin, readings: {mollendorff: morin}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᠠᠮᠠ ᡩᡝ ᡤᡡᠰᡳᠨ ᠮᠣᡵᡳᠨ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: ama de gūsin morin bi.
+      tokens: [{surface: ama, lexeme: ama}, {surface: de, lexeme: de}, {surface: gūsin, lexeme: gūsin}, {surface: morin, lexeme: morin}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: ama de gūsin morin bi
+  translations:
+    en: (Father|Dad|My father) has (|got )thirty horses.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf09.14
+  node: mnc.cf09.tens
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᠮᠠ ᡩᡝ ᡩᡝᡥᡳ ᠪᡳᡨᡥᡝ ᠪᡳ᠉
+      tokens: [{surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᡩᡝᡥᡳ, lexeme: dehi, readings: {mollendorff: dehi}}, {surface: ᠪᡳᡨᡥᡝ,
+          lexeme: bithe, readings: {mollendorff: bithe}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᠠᠮᠠ ᡩᡝ ᡩᡝᡥᡳ ᠪᡳᡨᡥᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: ama de dehi bithe bi.
+      tokens: [{surface: ama, lexeme: ama}, {surface: de, lexeme: de}, {surface: dehi, lexeme: dehi}, {surface: bithe, lexeme: bithe}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: ama de dehi bithe bi
+  translations:
+    en: (Father|Dad|My father) has (|got )forty books.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf09.15
+  node: mnc.cf09.tens
+  forms:
+    mnc-Mong/standard:
+      text: ᡥᡝᠴᡝᠨ ᡩᡝ ᠰᡠᠰᠠᡳ ᠪᠣᠣ ᠪᡳ᠉
+      tokens: [{surface: ᡥᡝᠴᡝᠨ, lexeme: hecen, readings: {mollendorff: hecen}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠰᡠᠰᠠᡳ, lexeme: susai, readings: {mollendorff: susai}}, {
+          surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᡥᡝᠴᡝᠨ ᡩᡝ ᠰᡠᠰᠠᡳ ᠪᠣᠣ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: hecen de susai boo bi.
+      tokens: [{surface: hecen, lexeme: hecen}, {surface: de, lexeme: de}, {surface: susai, lexeme: susai}, {surface: boo, lexeme: boo}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: hecen de susai boo bi
+  translations:
+    en: |-
+      (There are|There're) fifty houses in the (city|town).
+      The (city|town) has fifty houses.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf09.16
+  node: mnc.cf09.tens
+  forms:
+    mnc-Mong/standard:
+      text: ᡨᠠᠩᡤᡡ ᠨᡳᠶᠠᠯᠮᠠ ᠵᡳᡥᡝ᠉
+      tokens: [{surface: ᡨᠠᠩᡤᡡ, lexeme: tanggū, readings: {mollendorff: tanggū}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}}, {surface: ᠵᡳᡥᡝ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ,
+              base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: jihe}}]
+      reverse: ᡨᠠᠩᡤᡡ ᠨᡳᠶᠠᠯᠮᠠ ᠵᡳᡥᡝ
+    mnc-Latn/mollendorff:
+      text: tanggū niyalma jihe.
+      tokens: [{surface: tanggū, lexeme: tanggū}, {surface: niyalma, lexeme: niyalma}, {surface: jihe, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: prf, surface: he}]}]
+      reverse: tanggū niyalma jihe
+  translations:
+    en: (A|One) hundred people (came|have come).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf09.17
+  node: mnc.cf09.tens
+  forms:
+    mnc-Mong/standard:
+      text: ᠮᡳᠩᡤᠠᠨ ᠨᡳᠶᠠᠯᠮᠠ ᡥᡝᠴᡝᠨ ᡩᡝ ᡨᡝᠮᠪᡳ᠉
+      tokens: [{surface: ᠮᡳᠩᡤᠠᠨ, lexeme: minggan, readings: {mollendorff: minggan}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}}, {surface: ᡥᡝᠴᡝᠨ, lexeme: hecen, readings: {mollendorff: hecen}},
+        {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᡨᡝᠮᠪᡳ, lexemes: [{lexeme: tembi, surface: ᡨᡝ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: tembi}}]
+      reverse: ᠮᡳᠩᡤᠠᠨ ᠨᡳᠶᠠᠯᠮᠠ ᡥᡝᠴᡝᠨ ᡩᡝ ᡨᡝᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: minggan niyalma hecen de tembi.
+      tokens: [{surface: minggan, lexeme: minggan}, {surface: niyalma, lexeme: niyalma}, {surface: hecen, lexeme: hecen}, {surface: de, lexeme: de}, {surface: tembi, lexemes: [{lexeme: tembi, surface: te,
+              base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: minggan niyalma hecen de tembi
+  translations:
+    en: (A|One) thousand people live in the (city|town).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf09.18
+  node: mnc.cf09.age
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳ ᡠᡩᡠ ᠰᡝ ᠣᡥᠣ᠉
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᡠᡩᡠ, lexeme: udu, readings: {mollendorff: udu}}, {surface: ᠰᡝ, lexeme: se, readings: {mollendorff: se}}, {surface: ᠣᡥᠣ, lexemes: [
+            {lexeme: ombi, surface: ᠣ, base: true}, {lexeme: prf, surface: ᡥᠣ}], readings: {mollendorff: oho}}]
+      reverse: |-
+        ᠰᡳ ᡠᡩᡠ ᠰᡝ ᠣᡥᠣ
+        ᡠᡩᡠ ᠰᡝ ᠣᡥᠣ
+    mnc-Latn/mollendorff:
+      text: si udu se oho?
+      tokens: [{surface: si, lexeme: si}, {surface: udu, lexeme: udu}, {surface: se, lexeme: se}, {surface: oho, lexemes: [{lexeme: ombi, surface: o, base: true}, {lexeme: prf, surface: ho}]}]
+      reverse: |-
+        si udu se oho
+        udu se oho
+  translations:
+    en: How old are you?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf09.19
+  node: mnc.cf09.age
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᠣᡵᡳᠨ ᠰᡝ ᠣᡥᠣ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠣᡵᡳᠨ, lexeme: orin, readings: {mollendorff: orin}}, {surface: ᠰᡝ, lexeme: se, readings: {mollendorff: se}}, {surface: ᠣᡥᠣ,
+          lexemes: [{lexeme: ombi, surface: ᠣ, base: true}, {lexeme: prf, surface: ᡥᠣ}], readings: {mollendorff: oho}}]
+      reverse: |-
+        ᠪᡳ ᠣᡵᡳᠨ ᠰᡝ ᠣᡥᠣ
+        ᠣᡵᡳᠨ ᠰᡝ ᠣᡥᠣ
+    mnc-Latn/mollendorff:
+      text: bi orin se oho.
+      tokens: [{surface: bi, lexeme: bi}, {surface: orin, lexeme: orin}, {surface: se, lexeme: se}, {surface: oho, lexemes: [{lexeme: ombi, surface: o, base: true}, {lexeme: prf, surface: ho}]}]
+      reverse: |-
+        bi orin se oho
+        orin se oho
+  translations:
+    en: (I am|I'm) twenty [years old].
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf09.20
+  node: mnc.cf09.age
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᠮᠠ ᠰᡠᠰᠠᡳ ᠰᡝ ᠣᡥᠣ᠉
+      tokens: [{surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᠰᡠᠰᠠᡳ, lexeme: susai, readings: {mollendorff: susai}}, {surface: ᠰᡝ, lexeme: se, readings: {mollendorff: se}}, {surface: ᠣᡥᠣ,
+          lexemes: [{lexeme: ombi, surface: ᠣ, base: true}, {lexeme: prf, surface: ᡥᠣ}], readings: {mollendorff: oho}}]
+      reverse: ᠠᠮᠠ ᠰᡠᠰᠠᡳ ᠰᡝ ᠣᡥᠣ
+    mnc-Latn/mollendorff:
+      text: ama susai se oho.
+      tokens: [{surface: ama, lexeme: ama}, {surface: susai, lexeme: susai}, {surface: se, lexeme: se}, {surface: oho, lexemes: [{lexeme: ombi, surface: o, base: true}, {lexeme: prf, surface: ho}]}]
+      reverse: ama susai se oho
+  translations:
+    en: (Father|Dad|My father) is fifty [years old].
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf09.21
+  node: mnc.cf09.age
+  forms:
+    mnc-Mong/standard:
+      text: ᡠᡩᡠ ᠨᡳᠶᠠᠯᠮᠠ ᠵᡳᡥᡝ᠉
+      tokens: [{surface: ᡠᡩᡠ, lexeme: udu, readings: {mollendorff: udu}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}}, {surface: ᠵᡳᡥᡝ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ, base: true},
+            {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: jihe}}]
+      reverse: ᡠᡩᡠ ᠨᡳᠶᠠᠯᠮᠠ ᠵᡳᡥᡝ
+    mnc-Latn/mollendorff:
+      text: udu niyalma jihe?
+      tokens: [{surface: udu, lexeme: udu}, {surface: niyalma, lexeme: niyalma}, {surface: jihe, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: prf, surface: he}]}]
+      reverse: udu niyalma jihe
+  translations:
+    en: How many people (came|have come)?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}

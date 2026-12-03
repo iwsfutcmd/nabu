@@ -1,0 +1,407 @@
+# Closed-first track, vocabulary unit (mnc; docs/rules/mnc-closed.md): greetings, the family, countries and names, over the main track's words;
+# its story is the main track's (u01).
+# Written by the course's generator (reference library: nabu/notes/mnc/generator, cvspecs.py, from the main
+# track's specs); drafted by an LLM, every sentence REVIEW.
+id: cv01
+title:
+  en: People and family
+cefr: A1
+phase: vocabulary
+nodes:
+- id: mnc.cv01.greet
+  kind: lesson
+  introduces:
+  - lexeme:saiyūn
+  - lexeme:monggo
+- id: mnc.cv01.family
+  kind: lesson
+  introduces:
+  - lexeme:eyun
+  - lexeme:non
+  - lexeme:mafa
+  - lexeme:tokso
+  - lexeme:mama
+  - lexeme:sargan
+- id: mnc.cv01.country
+  kind: lesson
+  introduces:
+  - lexeme:gurun
+  - lexeme:han
+  - lexeme:gemun
+- id: mnc.cv01.names
+  kind: lesson
+  introduces:
+  - lexeme:gebu
+  - lexeme:bayan
+  - lexeme:fiyanggū
+  - lexeme:ilhangga
+- {id: mnc.cv01.story, kind: story}
+sentences:
+- id: s.cv01.1
+  node: mnc.cv01.greet
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳ ᠰᠠᡳᠶᡡᠨ᠉
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠰᠠᡳᠶᡡᠨ, lexeme: saiyūn, readings: {mollendorff: saiyūn}}]
+      reverse: ᠰᡳ ᠰᠠᡳᠶᡡᠨ
+    mnc-Latn/mollendorff:
+      text: si saiyūn?
+      tokens: [{surface: si, lexeme: si}, {surface: saiyūn, lexeme: saiyūn}]
+      reverse: si saiyūn
+  translations:
+    en: |-
+      How are you?
+      Are you well?
+      How are you doing?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv01.2
+  node: mnc.cv01.greet
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᠰᠠᡳᠨ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠰᠠᡳᠨ, lexeme: sain, readings: {mollendorff: sain}}]
+      reverse: ᠪᡳ ᠰᠠᡳᠨ
+    mnc-Latn/mollendorff:
+      text: bi sain.
+      tokens: [{surface: bi, lexeme: bi}, {surface: sain, lexeme: sain}]
+      reverse: bi sain
+  translations:
+    en: (I am|I'm) (well|good|fine).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv01.3
+  node: mnc.cv01.greet
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳ ᠮᠣᠩᡤᠣ ᠸᠠᡴᠠ ᠨᡳᠣ᠉
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠮᠣᠩᡤᠣ, lexeme: monggo, readings: {mollendorff: Monggo}}, {surface: ᠸᠠᡴᠠ, lexeme: waka, readings: {mollendorff: waka}}, {
+          surface: ᠨᡳᠣ, lexeme: nio, readings: {mollendorff: nio}}]
+      reverse: ᠰᡳ ᠮᠣᠩᡤᠣ ᠸᠠᡴᠠ ᠨᡳᠣ
+    mnc-Latn/mollendorff:
+      text: si Monggo waka nio?
+      tokens: [{surface: si, lexeme: si}, {surface: Monggo, lexeme: monggo}, {surface: waka, lexeme: waka}, {surface: nio, lexeme: nio}]
+      reverse: si Monggo waka nio
+  translations:
+    en: |-
+      (Aren't you|Are you not) [a] (Mongol|Mongolian)?
+      You're not [a] (Mongol|Mongolian), are you?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv01.4
+  node: mnc.cv01.greet
+  forms:
+    mnc-Mong/standard:
+      text: ᡳ ᠮᠣᠩᡤᠣ ᠨᡳᠶᠠᠯᠮᠠ᠉
+      tokens: [{surface: ᡳ, lexeme: i, readings: {mollendorff: i}}, {surface: ᠮᠣᠩᡤᠣ, lexeme: monggo, readings: {mollendorff: Monggo}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}}]
+      reverse: |-
+        ᡳ ᠮᠣᠩᡤᠣ ᠨᡳᠶᠠᠯᠮᠠ
+        ᡨᡝᡵᡝ ᠮᠣᠩᡤᠣ ᠨᡳᠶᠠᠯᠮᠠ
+    mnc-Latn/mollendorff:
+      text: i Monggo niyalma.
+      tokens: [{surface: i, lexeme: i}, {surface: Monggo, lexeme: monggo}, {surface: niyalma, lexeme: niyalma}]
+      reverse: |-
+        i Monggo niyalma
+        tere Monggo niyalma
+  translations:
+    en: (He is|He's|She is|She's) [a] (Mongol|Mongolian)(| person).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv01.5
+  node: mnc.cv01.family
+  forms:
+    mnc-Mong/standard:
+      text: ᠮᡳᠨᡳ ᡝᠶᡠᠨ ᠪᠣᠣ ᡩᡝ ᠠᡴᡡ᠉
+      tokens: [{surface: ᠮᡳᠨᡳ, lexeme: bi, feats: {Case: Gen}, readings: {mollendorff: mini}}, {surface: ᡝᠶᡠᠨ, lexeme: eyun, readings: {mollendorff: eyun}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}},
+        {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠠᡴᡡ, lexeme: akū, readings: {mollendorff: akū}}]
+      reverse: ᠮᡳᠨᡳ ᡝᠶᡠᠨ ᠪᠣᠣ ᡩᡝ ᠠᡴᡡ
+    mnc-Latn/mollendorff:
+      text: mini eyun boo de akū.
+      tokens: [{surface: mini, lexeme: bi, feats: {Case: Gen}}, {surface: eyun, lexeme: eyun}, {surface: boo, lexeme: boo}, {surface: de, lexeme: de}, {surface: akū, lexeme: akū}]
+      reverse: mini eyun boo de akū
+  translations:
+    en: My (elder|older|big) sister (is not|isn't|is no longer) (at home|home|in the house).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv01.6
+  node: mnc.cv01.family
+  forms:
+    mnc-Mong/standard:
+      text: ᡳᠨᡳ ᠨᠣᠨ ᠠᠵᡳᡤᡝ᠉
+      tokens: [{surface: ᡳᠨᡳ, lexeme: i, feats: {Case: Gen}, readings: {mollendorff: ini}}, {surface: ᠨᠣᠨ, lexeme: non, readings: {mollendorff: non}}, {surface: ᠠᠵᡳᡤᡝ, lexeme: ajige, readings: {mollendorff: ajige}}]
+      reverse: ᡳᠨᡳ ᠨᠣᠨ ᠠᠵᡳᡤᡝ
+    mnc-Latn/mollendorff:
+      text: ini non ajige.
+      tokens: [{surface: ini, lexeme: i, feats: {Case: Gen}}, {surface: non, lexeme: non}, {surface: ajige, lexeme: ajige}]
+      reverse: ini non ajige
+  translations:
+    en: (His|Her) (younger|little) sister is (little|small|young).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv01.7
+  node: mnc.cv01.family
+  forms:
+    mnc-Mong/standard:
+      text: ᠮᡳᠨᡳ ᠮᠠᡶᠠ ᡨᠣᡴᠰᠣ ᡩᡝ ᡨᡝᠮᠪᡳ᠉
+      tokens: [{surface: ᠮᡳᠨᡳ, lexeme: bi, feats: {Case: Gen}, readings: {mollendorff: mini}}, {surface: ᠮᠠᡶᠠ, lexeme: mafa, readings: {mollendorff: mafa}}, {surface: ᡨᠣᡴᠰᠣ, lexeme: tokso, readings: {mollendorff: tokso}},
+        {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᡨᡝᠮᠪᡳ, lexemes: [{lexeme: tembi, surface: ᡨᡝ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: tembi}}]
+      reverse: ᠮᡳᠨᡳ ᠮᠠᡶᠠ ᡨᠣᡴᠰᠣ ᡩᡝ ᡨᡝᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: mini mafa tokso de tembi.
+      tokens: [{surface: mini, lexeme: bi, feats: {Case: Gen}}, {surface: mafa, lexeme: mafa}, {surface: tokso, lexeme: tokso}, {surface: de, lexeme: de}, {surface: tembi, lexemes: [{lexeme: tembi, surface: te,
+              base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: mini mafa tokso de tembi
+  translations:
+    en: My (grandfather|grandpa) (lives|is living) in (the|a) village.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv01.8
+  node: mnc.cv01.family
+  forms:
+    mnc-Mong/standard:
+      text: ᠮᠠᠮᠠ ᠴᡳᠮᠠᡵᡳ ᠵᡳᠮᠪᡳ᠉
+      tokens: [{surface: ᠮᠠᠮᠠ, lexeme: mama, readings: {mollendorff: mama}}, {surface: ᠴᡳᠮᠠᡵᡳ, lexeme: cimari, readings: {mollendorff: cimari}}, {surface: ᠵᡳᠮᠪᡳ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ, base: true},
+            {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: jimbi}}]
+      reverse: ᠮᠠᠮᠠ ᠴᡳᠮᠠᡵᡳ ᠵᡳᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: mama cimari jimbi.
+      tokens: [{surface: mama, lexeme: mama}, {surface: cimari, lexeme: cimari}, {surface: jimbi, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: mama cimari jimbi
+  translations:
+    en: (Grandmother|Grandma) (will come|is coming|comes) tomorrow.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv01.9
+  node: mnc.cv01.family
+  forms:
+    mnc-Mong/standard:
+      text: ᡝᡵᡝ ᠮᡳᠨᡳ ᠰᠠᡵᡤᠠᠨ ᠵᡠᡳ᠉
+      tokens: [{surface: ᡝᡵᡝ, lexeme: ere, readings: {mollendorff: ere}}, {surface: ᠮᡳᠨᡳ, lexeme: bi, feats: {Case: Gen}, readings: {mollendorff: mini}}, {surface: ᠰᠠᡵᡤᠠᠨ, lexeme: sargan, readings: {mollendorff: sargan}},
+        {surface: ᠵᡠᡳ, lexeme: jui, readings: {mollendorff: jui}}]
+      reverse: ᡝᡵᡝ ᠮᡳᠨᡳ ᠰᠠᡵᡤᠠᠨ ᠵᡠᡳ
+    mnc-Latn/mollendorff:
+      text: ere mini sargan jui.
+      tokens: [{surface: ere, lexeme: ere}, {surface: mini, lexeme: bi, feats: {Case: Gen}}, {surface: sargan, lexeme: sargan}, {surface: jui, lexeme: jui}]
+      reverse: ere mini sargan jui
+  translations:
+    en: (This is|This's) my (daughter|girl).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv01.10
+  node: mnc.cv01.country
+  forms:
+    mnc-Mong/standard:
+      text: ᠮᠠᠨᠵᡠ ᡤᡠᡵᡠᠨ ᠠᠮᠪᠠ ᡤᡠᡵᡠᠨ᠉
+      tokens: [{surface: ᠮᠠᠨᠵᡠ, lexeme: manju, readings: {mollendorff: Manju}}, {surface: ᡤᡠᡵᡠᠨ, lexeme: gurun, readings: {mollendorff: gurun}}, {surface: ᠠᠮᠪᠠ, lexeme: amba, readings: {mollendorff: amba}},
+        {surface: ᡤᡠᡵᡠᠨ, lexeme: gurun, readings: {mollendorff: gurun}}]
+      reverse: ᠮᠠᠨᠵᡠ ᡤᡠᡵᡠᠨ ᠠᠮᠪᠠ ᡤᡠᡵᡠᠨ
+    mnc-Latn/mollendorff:
+      text: Manju gurun amba gurun.
+      tokens: [{surface: Manju, lexeme: manju}, {surface: gurun, lexeme: gurun}, {surface: amba, lexeme: amba}, {surface: gurun, lexeme: gurun}]
+      reverse: Manju gurun amba gurun
+  translations:
+    en: The Manchu (state|country|nation) is a (great|big|large) (state|country|nation).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv01.11
+  node: mnc.cv01.country
+  forms:
+    mnc-Mong/standard:
+      text: "ᡤᡠᡵᡠᠨ ᡳ\u180b ᡥᠠᠨ ᡤᡝᠮᡠᠨ ᡥᡝᠴᡝᠨ ᡩᡝ ᠪᡳ᠉"
+      tokens: [{surface: ᡤᡠᡵᡠᠨ, lexeme: gurun, readings: {mollendorff: gurun}}, {surface: "ᡳ\u180b", lexeme: i.gen, readings: {mollendorff: i}}, {surface: ᡥᠠᠨ, lexeme: han, readings: {mollendorff: han}}, {surface: ᡤᡝᠮᡠᠨ,
+          lexeme: gemun, readings: {mollendorff: Gemun}}, {surface: ᡥᡝᠴᡝᠨ, lexeme: hecen, readings: {mollendorff: hecen}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳ, lexemes: [
+            {lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᡤᡠᡵᡠᠨ ᡳ ᡥᠠᠨ ᡤᡝᠮᡠᠨ ᡥᡝᠴᡝᠨ ᡩᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: gurun i han Gemun hecen de bi.
+      tokens: [{surface: gurun, lexeme: gurun}, {surface: i, lexeme: i.gen}, {surface: han, lexeme: han}, {surface: Gemun, lexeme: gemun}, {surface: hecen, lexeme: hecen}, {surface: de, lexeme: de}, {surface: bi,
+          lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: gurun i han Gemun hecen de bi
+  translations:
+    en: |-
+      The (emperor|khan|ruler) of the (state|country|nation) is in the capital(| city).
+      The (state's|country's|nation's) (emperor|khan|ruler) is in the capital [city].
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv01.12
+  node: mnc.cv01.country
+  forms:
+    mnc-Mong/standard:
+      text: "ᡥᠠᠨ ᡳ\u180b ᠵᡠᡳ ᡥᡝᠴᡝᠨ ᡩᡝ ᠠᡴᡡ᠉"
+      tokens: [{surface: ᡥᠠᠨ, lexeme: han, readings: {mollendorff: han}}, {surface: "ᡳ\u180b", lexeme: i.gen, readings: {mollendorff: i}}, {surface: ᠵᡠᡳ, lexeme: jui, readings: {mollendorff: jui}}, {surface: ᡥᡝᠴᡝᠨ,
+          lexeme: hecen, readings: {mollendorff: hecen}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠠᡴᡡ, lexeme: akū, readings: {mollendorff: akū}}]
+      reverse: ᡥᠠᠨ ᡳ ᠵᡠᡳ ᡥᡝᠴᡝᠨ ᡩᡝ ᠠᡴᡡ
+    mnc-Latn/mollendorff:
+      text: han i jui hecen de akū.
+      tokens: [{surface: han, lexeme: han}, {surface: i, lexeme: i.gen}, {surface: jui, lexeme: jui}, {surface: hecen, lexeme: hecen}, {surface: de, lexeme: de}, {surface: akū, lexeme: akū}]
+      reverse: han i jui hecen de akū
+  translations:
+    en: The (emperor's|khan's) (son|child) (is not|isn't) in the (city|town).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv01.13
+  node: mnc.cv01.names
+  forms:
+    mnc-Mong/standard:
+      text: ᠮᡳᠨᡳ ᡤᡝᠪᡠ ᠪᠠᠶᠠᠨ᠉
+      tokens: [{surface: ᠮᡳᠨᡳ, lexeme: bi, feats: {Case: Gen}, readings: {mollendorff: mini}}, {surface: ᡤᡝᠪᡠ, lexeme: gebu, readings: {mollendorff: gebu}}, {surface: ᠪᠠᠶᠠᠨ, lexeme: bayan, readings: {mollendorff: Bayan}}]
+      reverse: ᠮᡳᠨᡳ ᡤᡝᠪᡠ ᠪᠠᠶᠠᠨ
+    mnc-Latn/mollendorff:
+      text: mini gebu Bayan.
+      tokens: [{surface: mini, lexeme: bi, feats: {Case: Gen}}, {surface: gebu, lexeme: gebu}, {surface: Bayan, lexeme: bayan}]
+      reverse: mini gebu Bayan
+  translations:
+    en: (My name is|My name's|I am|I'm) Bayan.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv01.14
+  node: mnc.cv01.names
+  forms:
+    mnc-Mong/standard:
+      text: ᡳᠨᡳ ᡤᡝᠪᡠ ᡶᡳᠶᠠᠩᡤᡡ᠉
+      tokens: [{surface: ᡳᠨᡳ, lexeme: i, feats: {Case: Gen}, readings: {mollendorff: ini}}, {surface: ᡤᡝᠪᡠ, lexeme: gebu, readings: {mollendorff: gebu}}, {surface: ᡶᡳᠶᠠᠩᡤᡡ, lexeme: fiyanggū, readings: {
+            mollendorff: Fiyanggū}}]
+      reverse: ᡳᠨᡳ ᡤᡝᠪᡠ ᡶᡳᠶᠠᠩᡤᡡ
+    mnc-Latn/mollendorff:
+      text: ini gebu Fiyanggū.
+      tokens: [{surface: ini, lexeme: i, feats: {Case: Gen}}, {surface: gebu, lexeme: gebu}, {surface: Fiyanggū, lexeme: fiyanggū}]
+      reverse: ini gebu Fiyanggū
+  translations:
+    en: (His name is|His name's|He is|He's) Fiyanggū.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv01.15
+  node: mnc.cv01.names
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳᠨᡳ ᡤᡝᠪᡠ ᠠᡳ᠉
+      tokens: [{surface: ᠰᡳᠨᡳ, lexeme: si, feats: {Case: Gen}, readings: {mollendorff: sini}}, {surface: ᡤᡝᠪᡠ, lexeme: gebu, readings: {mollendorff: gebu}}, {surface: ᠠᡳ, lexeme: ai, readings: {mollendorff: ai}}]
+      reverse: ᠰᡳᠨᡳ ᡤᡝᠪᡠ ᠠᡳ
+    mnc-Latn/mollendorff:
+      text: sini gebu ai?
+      tokens: [{surface: sini, lexeme: si, feats: {Case: Gen}}, {surface: gebu, lexeme: gebu}, {surface: ai, lexeme: ai}]
+      reverse: sini gebu ai
+  translations:
+    en: (What is|What's) your name?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cv01.16
+  node: mnc.cv01.names
+  forms:
+    mnc-Mong/standard:
+      text: ᡳᠨᡳ ᡤᡝᠪᡠ ᡳᠯᡥᠠᠩᡤᠠ᠉
+      tokens: [{surface: ᡳᠨᡳ, lexeme: i, feats: {Case: Gen}, readings: {mollendorff: ini}}, {surface: ᡤᡝᠪᡠ, lexeme: gebu, readings: {mollendorff: gebu}}, {surface: ᡳᠯᡥᠠᠩᡤᠠ, lexeme: ilhangga, readings: {
+            mollendorff: Ilhangga}}]
+      reverse: ᡳᠨᡳ ᡤᡝᠪᡠ ᡳᠯᡥᠠᠩᡤᠠ
+    mnc-Latn/mollendorff:
+      text: ini gebu Ilhangga.
+      tokens: [{surface: ini, lexeme: i, feats: {Case: Gen}}, {surface: gebu, lexeme: gebu}, {surface: Ilhangga, lexeme: ilhangga}]
+      reverse: ini gebu Ilhangga
+  translations:
+    en: (Her name is|Her name's|She is|She's) Ilhangga.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+stories:
+- id: mnc.story.cv01
+  node: mnc.cv01.story
+  title:
+    en: Bayan meets Ilhangga
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+  characters:
+  - id: bayan
+    name:
+      mnc-Mong/standard: ᠪᠠᠶᠠᠨ
+      mnc-Latn/mollendorff: Bayan
+  - id: ilhangga
+    name:
+      mnc-Mong/standard: ᡳᠯᡥᠠᠩᡤᠠ
+      mnc-Latn/mollendorff: Ilhangga
+  steps:
+  - line:
+      speaker: bayan
+      forms:
+        mnc-Mong/standard:
+          text: ᠰᡳ ᠰᠠᡳᠶᡡᠨ᠉
+          tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠰᠠᡳᠶᡡᠨ, lexeme: saiyūn, readings: {mollendorff: saiyūn}}]
+        mnc-Latn/mollendorff:
+          text: si saiyūn?
+          tokens: [{surface: si, lexeme: si}, {surface: saiyūn, lexeme: saiyūn}]
+      translations:
+        en: How are you?
+  - line:
+      speaker: ilhangga
+      forms:
+        mnc-Mong/standard:
+          text: ᠪᡳ ᠰᠠᡳᠨ᠉
+          tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠰᠠᡳᠨ, lexeme: sain, readings: {mollendorff: sain}}]
+        mnc-Latn/mollendorff:
+          text: bi sain.
+          tokens: [{surface: bi, lexeme: bi}, {surface: sain, lexeme: sain}]
+      translations:
+        en: I'm well.
+  - line:
+      speaker: ilhangga
+      forms:
+        mnc-Mong/standard:
+          text: ᠰᡳ ᠨᡳᡴᠠᠨ ᠨᡳᠶᠠᠯᠮᠠ ᠨᡳᠣ᠉
+          tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠨᡳᡴᠠᠨ, lexeme: nikan, readings: {mollendorff: Nikan}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}},
+            {surface: ᠨᡳᠣ, lexeme: nio, readings: {mollendorff: nio}}]
+        mnc-Latn/mollendorff:
+          text: si Nikan niyalma nio?
+          tokens: [{surface: si, lexeme: si}, {surface: Nikan, lexeme: nikan}, {surface: niyalma, lexeme: niyalma}, {surface: nio, lexeme: nio}]
+      translations:
+        en: Are you Chinese?
+  - line:
+      speaker: bayan
+      forms:
+        mnc-Mong/standard:
+          text: ᠪᡳ ᠨᡳᡴᠠᠨ ᠸᠠᡴᠠ᠉ ᠪᡳ ᠮᠠᠨᠵᡠ ᠨᡳᠶᠠᠯᠮᠠ᠉
+          tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠨᡳᡴᠠᠨ, lexeme: nikan, readings: {mollendorff: Nikan}}, {surface: ᠸᠠᡴᠠ, lexeme: waka, readings: {mollendorff: waka}},
+            {surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠮᠠᠨᠵᡠ, lexeme: manju, readings: {mollendorff: Manju}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}}]
+        mnc-Latn/mollendorff:
+          text: bi Nikan waka. bi Manju niyalma.
+          tokens: [{surface: bi, lexeme: bi}, {surface: Nikan, lexeme: nikan}, {surface: waka, lexeme: waka}, {surface: bi, lexeme: bi}, {surface: Manju, lexeme: manju}, {surface: niyalma, lexeme: niyalma}]
+      translations:
+        en: I'm not Chinese. I'm a Manchu.
+  - choose:
+      prompt:
+        en: What is Bayan?
+      options:
+      - en: A Manchu
+      - en: Chinese
+      - en: A Mongol
+      answer: 0
+  - line:
+      speaker: ilhangga
+      forms:
+        mnc-Mong/standard:
+          text: ᠪᡳ ᡳᠨᡠ ᠮᠠᠨᠵᡠ ᠨᡳᠶᠠᠯᠮᠠ᠉
+          tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡳᠨᡠ, lexeme: inu, readings: {mollendorff: inu}}, {surface: ᠮᠠᠨᠵᡠ, lexeme: manju, readings: {mollendorff: Manju}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ,
+              lexeme: niyalma, readings: {mollendorff: niyalma}}]
+        mnc-Latn/mollendorff:
+          text: bi inu Manju niyalma.
+          tokens: [{surface: bi, lexeme: bi}, {surface: inu, lexeme: inu}, {surface: Manju, lexeme: manju}, {surface: niyalma, lexeme: niyalma}]
+      translations:
+        en: I'm a Manchu too.
+  - line:
+      speaker: bayan
+      forms:
+        mnc-Mong/standard:
+          text: ᡝᡵᡝ ᠰᡳᠨᡳ ᠪᠣᠣ ᠨᡳᠣ᠉
+          tokens: [{surface: ᡝᡵᡝ, lexeme: ere, readings: {mollendorff: ere}}, {surface: ᠰᡳᠨᡳ, lexeme: si, feats: {Case: Gen}, readings: {mollendorff: sini}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}},
+            {surface: ᠨᡳᠣ, lexeme: nio, readings: {mollendorff: nio}}]
+        mnc-Latn/mollendorff:
+          text: ere sini boo nio?
+          tokens: [{surface: ere, lexeme: ere}, {surface: sini, lexeme: si, feats: {Case: Gen}}, {surface: boo, lexeme: boo}, {surface: nio, lexeme: nio}]
+      translations:
+        en: Is this your house?
+  - line:
+      speaker: ilhangga
+      forms:
+        mnc-Mong/standard:
+          text: ᡳᠨᡠ᠉ ᠮᡳᠨᡳ ᠪᠣᠣ ᠠᠵᡳᡤᡝ᠉
+          tokens: [{surface: ᡳᠨᡠ, lexeme: inu, readings: {mollendorff: inu}}, {surface: ᠮᡳᠨᡳ, lexeme: bi, feats: {Case: Gen}, readings: {mollendorff: mini}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}},
+            {surface: ᠠᠵᡳᡤᡝ, lexeme: ajige, readings: {mollendorff: ajige}}]
+        mnc-Latn/mollendorff:
+          text: inu. mini boo ajige.
+          tokens: [{surface: inu, lexeme: inu}, {surface: mini, lexeme: bi, feats: {Case: Gen}}, {surface: boo, lexeme: boo}, {surface: ajige, lexeme: ajige}]
+      translations:
+        en: Yes. My house is small.
+  - choose:
+      prompt:
+        en: Whose house is it?
+      options:
+      - en: Ilhangga's
+      - en: Bayan's
+      - en: A Mongol's
+      answer: 0

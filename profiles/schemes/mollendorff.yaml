@@ -1,0 +1,34 @@
+# Möllendorff's transliteration of the Manchu script (A Manchu Grammar, 1892), as Norman writes it (1978): the
+# reading of a word written in the script, one Latin letter or fixed group for each of its letters (ADR 0168). Every
+# word token of mnc-Mong/standard pins it, which the compiler checks against the word's spelling; it is shown as ruby
+# beside the word (vertical text: to its right), and it is what the alphabet track asks a word as (ADR 0133).
+id: mollendorff
+# What the UI calls the scheme, by language (ADR 0109). The translations are an LLM's drafts, made for the draft UI
+# catalogs (ADR 0070), and await review as those do.
+names:
+  en:
+    scheme: Transliteration (Möllendorff)
+  ar:
+    scheme: "النقحرة اللاتينية (مولندورف)"
+    provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+  fa:
+    scheme: "آوانویسی لاتین (مولندورف)"
+    provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+  uz:
+    scheme: "Lotin transliteratsiyasi (Möllendorff)"
+    provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+  uz-Cyrl:
+    scheme: "Лотин транслитерацияси (Мёллендорф)"
+    provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+  zh-Hant-HK:
+    scheme: "穆麟德轉寫"
+    provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+language: mnc
+lang: mnc-Latn
+answer: mnc-Latn/mollendorff
+latin: mnc-Latn/mollendorff
+# Over the whole word: the script's letters join, and a ruby over each would stand apart from its letter.
+ruby: word
+# REVIEW (ADR 0148): no `of`, and nothing stated. A transliteration writes each letter of the script as one Latin letter
+# or fixed group, so the script leaves no piece of the reading open: there is no set a reading card could trade within.
+correspondences: []

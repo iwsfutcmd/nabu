@@ -1,0 +1,2174 @@
+# The lexicon of mnc (schemas/lexicon.schema.json): every lexeme, sorted by id. Written by the course's
+# generator (reference library: nabu/notes/mnc/generator, build_lex.py) from Gorelova, Manchu Grammar (2002)
+# and Norman, A Concise Manchu-English Lexicon (1978); drafted by an LLM, every entry REVIEW. A lexical form
+# is its Möllendorff transcription (language.yaml `notation`); i̱ (i, U+0331) is the genitive's i, written
+# apart from its noun in the shape it has inside a word.
+language: mnc
+license: CC-BY-SA-4.0
+provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+lexemes:
+- id: lexeme:abalambi
+  pos: VERB
+  gloss: {en: to hunt}
+  form: abala
+  spelled: {mnc-Mong/standard: [ᠠᠪᠠᠯᠠᠮᠪᡳ], mnc-Latn/mollendorff: [abalambi]}
+- id: lexeme:abka
+  pos: NOUN
+  gloss: {en: 'sky, heaven'}
+  form: abka
+  spelled: {mnc-Mong/standard: [ᠠᠪᡴᠠ], mnc-Latn/mollendorff: [abka]}
+- id: lexeme:absi
+  pos: ADV
+  feats: {PronType: Int}
+  gloss: {en: 'where to? which way?'}
+  notes: {en: Gorelova (2002) p. 330. REVIEW.}
+  form: absi
+  spelled: {mnc-Mong/standard: [ᠠᠪᠰᡳ], mnc-Latn/mollendorff: [absi]}
+- id: lexeme:acambi
+  pos: VERB
+  gloss: {en: to meet; to be fitting}
+  notes: {en: '-ci acambi: should, ought to (geneci acambi, you should go). REVIEW.'}
+  form: aca
+  spelled: {mnc-Mong/standard: [ᠠᠴᠠᠮᠪᡳ], mnc-Latn/mollendorff: [acambi]}
+- id: lexeme:adali
+  pos: ADP
+  gloss: {en: 'like, the same as'}
+  notes: {en: 'X i adali: like X. Gorelova (2002) p. 345. REVIEW.'}
+  form: adali
+  spelled: {mnc-Mong/standard: [ᠠᡩᠠᠯᡳ], mnc-Latn/mollendorff: [adali]}
+- id: lexeme:adarame
+  pos: ADV
+  feats: {PronType: Int}
+  gloss: {en: 'how?'}
+  notes: {en: Gorelova (2002) p. 220. REVIEW.}
+  form: adarame
+  spelled: {mnc-Mong/standard: [ᠠᡩᠠᡵᠠᠮᡝ], mnc-Latn/mollendorff: [adarame]}
+- id: lexeme:aga
+  pos: NOUN
+  gloss: {en: rain}
+  form: aga
+  spelled: {mnc-Mong/standard: [ᠠᡤᠠ], mnc-Latn/mollendorff: [aga]}
+- id: lexeme:agambi
+  pos: VERB
+  gloss: {en: to rain}
+  notes: {en: 'aga agambi: it rains. REVIEW.'}
+  form: aga
+  spelled: {mnc-Mong/standard: [ᠠᡤᠠᠮᠪᡳ], mnc-Latn/mollendorff: [agambi]}
+- id: lexeme:ahūn
+  pos: NOUN
+  classes: [pl-ta]
+  gloss: {en: elder brother}
+  form: ahūn
+  spelled: {mnc-Mong/standard: [ᠠᡥᡡᠨ], mnc-Latn/mollendorff: [ahūn]}
+  forms:
+  - {feats: {Number: Plur}, stem: ahū, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+- id: lexeme:ai
+  pos: PRON
+  feats: {PronType: Int}
+  gloss: {en: 'what?'}
+  notes: {en: 'aibe: what (the object)? aide: where? why? Gorelova (2002) p. 219. REVIEW.'}
+  form: ai
+  citation: {Case: Nom}
+  spelled: {mnc-Mong/standard: [ᠠᡳ], mnc-Latn/mollendorff: [ai]}
+  forms:
+  - {feats: {Case: Dat}, form: aide, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Acc}, form: aibe, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Abl}, form: aici, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+- id: lexeme:ai.intj
+  pos: INTJ
+  gloss: {en: ah! oh!}
+  form: ai
+  spelled: {mnc-Mong/standard: [ᠠᡳ], mnc-Latn/mollendorff: [ai]}
+- id: lexeme:aibi
+  pos: PRON
+  feats: {PronType: Int}
+  gloss: {en: 'where?'}
+  notes: {en: 'aibide: where? aibici: from where? Gorelova (2002) p. 219. REVIEW.'}
+  form: aibi
+  citation: {Case: Nom}
+  spelled: {mnc-Mong/standard: [ᠠᡳᠪᡳ], mnc-Latn/mollendorff: [aibi]}
+  forms:
+  - {feats: {Case: Dat}, form: aibide, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Abl}, form: aibici, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+- id: lexeme:aika
+  pos: SCONJ
+  gloss: {en: if}
+  notes: {en: 'aika si geneci: if you go. Gorelova (2002) p. 354. REVIEW.'}
+  form: aika
+  spelled: {mnc-Mong/standard: [ᠠᡳᡴᠠ], mnc-Latn/mollendorff: [aika]}
+- id: lexeme:ainci
+  pos: ADV
+  gloss: {en: 'perhaps, probably'}
+  notes: {en: Gorelova (2002) p. 370. REVIEW.}
+  form: ainci
+  spelled: {mnc-Mong/standard: [ᠠᡳᠨᠴᡳ], mnc-Latn/mollendorff: [ainci]}
+- id: lexeme:ainu
+  pos: ADV
+  feats: {PronType: Int}
+  gloss: {en: 'why? how?'}
+  notes: {en: Gorelova (2002) p. 220. REVIEW.}
+  form: ainu
+  spelled: {mnc-Mong/standard: [ᠠᡳᠨᡠ], mnc-Latn/mollendorff: [ainu]}
+- id: lexeme:aisilambi
+  pos: VERB
+  gloss: {en: to help}
+  form: aisila
+  spelled: {mnc-Mong/standard: [ᠠᡳᠰᡳᠯᠠᠮᠪᡳ], mnc-Latn/mollendorff: [aisilambi]}
+- id: lexeme:aisin
+  pos: PROPN
+  gloss: {en: 'Aisin (gold: in Aisin Gioro, the imperial clan)'}
+  form: Aisin
+  spelled: {mnc-Mong/standard: [ᠠᡳᠰᡳᠨ], mnc-Latn/mollendorff: [Aisin]}
+- id: lexeme:ajige
+  pos: ADJ
+  gloss: {en: 'small, little; young'}
+  form: ajige
+  spelled: {mnc-Mong/standard: [ᠠᠵᡳᡤᡝ], mnc-Latn/mollendorff: [ajige]}
+- id: lexeme:akū
+  pos: ADJ
+  feats: {Polarity: Neg}
+  gloss: {en: 'there is not, is not (there); no'}
+  notes: {en: 'jiha akū: there is no money. The opposite of bi (there is). Gorelova (2002) pp. 260, 372. REVIEW.'}
+  form: akū
+  spelled: {mnc-Mong/standard: [ᠠᡴᡡ], mnc-Latn/mollendorff: [akū]}
+- id: lexeme:alambi
+  pos: VERB
+  gloss: {en: to tell}
+  notes: {en: Gorelova (2002) p. 95. REVIEW.}
+  form: ala
+  spelled: {mnc-Mong/standard: [ᠠᠯᠠᠮᠪᡳ], mnc-Latn/mollendorff: [alambi]}
+- id: lexeme:alin
+  pos: NOUN
+  gloss: {en: mountain}
+  image: {file: ../../courses/images/mountain.svg, license: CC0-1.0, provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
+  form: alin
+  spelled: {mnc-Mong/standard: [ᠠᠯᡳᠨ], mnc-Latn/mollendorff: [alin]}
+- id: lexeme:aliyambi
+  pos: VERB
+  gloss: {en: to wait (for)}
+  form: aliya
+  spelled: {mnc-Mong/standard: [ᠠᠯᡳᠶᠠᠮᠪᡳ], mnc-Latn/mollendorff: [aliyambi]}
+- id: lexeme:ama
+  pos: NOUN
+  gloss: {en: father}
+  form: ama
+  spelled: {mnc-Mong/standard: [ᠠᠮᠠ], mnc-Latn/mollendorff: [ama]}
+- id: lexeme:amala
+  pos: ADP
+  gloss: {en: after; behind}
+  notes: {en: 'buda jeke amala: after eating. Gorelova (2002) pp. 346, 348. REVIEW.'}
+  form: amala
+  spelled: {mnc-Mong/standard: [ᠠᠮᠠᠯᠠ], mnc-Latn/mollendorff: [amala]}
+- id: lexeme:amargi
+  pos: NOUN
+  gloss: {en: the back; the north}
+  form: amargi
+  spelled: {mnc-Mong/standard: [ᠠᠮᠠᡵᡤᡳ], mnc-Latn/mollendorff: [amargi]}
+- id: lexeme:amba
+  pos: ADJ
+  gloss: {en: 'big, great'}
+  form: amba
+  spelled: {mnc-Mong/standard: [ᠠᠮᠪᠠ], mnc-Latn/mollendorff: [amba]}
+- id: lexeme:amban
+  pos: NOUN
+  classes: [pl-sa]
+  gloss: {en: 'high official, minister'}
+  form: amban
+  spelled: {mnc-Mong/standard: [ᠠᠮᠪᠠᠨ], mnc-Latn/mollendorff: [amban]}
+  forms:
+  - {feats: {Number: Plur}, stem: amba, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+- id: lexeme:ambula
+  pos: ADV
+  gloss: {en: 'greatly, very much'}
+  notes: {en: Gorelova (2002) p. 327. REVIEW.}
+  form: ambula
+  spelled: {mnc-Mong/standard: [ᠠᠮᠪᡠᠯᠠ], mnc-Latn/mollendorff: [ambula]}
+- id: lexeme:amgambi
+  pos: VERB
+  gloss: {en: to sleep}
+  form: amga
+  spelled: {mnc-Mong/standard: [ᠠᠮᡤᠠᠮᠪᡳ], mnc-Latn/mollendorff: [amgambi]}
+- id: lexeme:angga
+  pos: NOUN
+  gloss: {en: mouth}
+  form: angga
+  spelled: {mnc-Mong/standard: [ᠠᠩᡤᠠ], mnc-Latn/mollendorff: [angga]}
+- id: lexeme:aniya
+  pos: NOUN
+  gloss: {en: year}
+  form: aniya
+  spelled: {mnc-Mong/standard: [ᠠᠨᡳᠶᠠ], mnc-Latn/mollendorff: [aniya]}
+- id: lexeme:arambi
+  pos: VERB
+  gloss: {en: to write; to make}
+  notes: {en: Gorelova (2002) p. 270. REVIEW.}
+  form: ara
+  spelled: {mnc-Mong/standard: [ᠠᡵᠠᠮᠪᡳ], mnc-Latn/mollendorff: [arambi]}
+- id: lexeme:asihan
+  pos: ADJ
+  gloss: {en: young}
+  form: asihan
+  spelled: {mnc-Mong/standard: [ᠠᠰᡳᡥᠠᠨ], mnc-Latn/mollendorff: [asihan]}
+- id: lexeme:atanggi
+  pos: ADV
+  feats: {PronType: Int}
+  gloss: {en: 'when?'}
+  notes: {en: Gorelova (2002) p. 220. REVIEW.}
+  form: atanggi
+  spelled: {mnc-Mong/standard: [ᠠᡨᠠᠩᡤᡳ], mnc-Latn/mollendorff: [atanggi]}
+- id: lexeme:ba
+  pos: NOUN
+  gloss: {en: place; land}
+  form: ba
+  spelled: {mnc-Mong/standard: [ᠪᠠ], mnc-Latn/mollendorff: [ba]}
+- id: lexeme:bahambi
+  pos: VERB
+  gloss: {en: 'to get, to obtain'}
+  notes: {en: Gorelova (2002) p. 324. REVIEW.}
+  form: baha
+  spelled: {mnc-Mong/standard: [ᠪᠠᡥᠠᠮᠪᡳ], mnc-Latn/mollendorff: [bahambi]}
+  forms:
+  - {feats: {Aspect: Perf, VerbForm: Part}, form: baha, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+- id: lexeme:baimbi
+  pos: VERB
+  gloss: {en: 'to look for, to seek; to ask for'}
+  notes: {en: Gorelova (2002) p. 298. REVIEW.}
+  form: bai
+  spelled: {mnc-Mong/standard: [ᠪᠠᡳᠮᠪᡳ], mnc-Latn/mollendorff: [baimbi]}
+  forms:
+  - {feats: {Mood: Imp, VerbForm: Fin}, form: baisu, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+- id: lexeme:baita
+  pos: NOUN
+  gloss: {en: 'matter, affair, business'}
+  form: baita
+  spelled: {mnc-Mong/standard: [ᠪᠠᡳᡨᠠ], mnc-Latn/mollendorff: [baita]}
+- id: lexeme:banjimbi
+  pos: VERB
+  gloss: {en: to be born; to live; to give birth}
+  form: banji
+  spelled: {mnc-Mong/standard: [ᠪᠠᠨᠵᡳᠮᠪᡳ], mnc-Latn/mollendorff: [banjimbi]}
+- id: lexeme:baru
+  pos: ADP
+  gloss: {en: 'toward, to (a person)'}
+  notes: {en: 'mini baru gisurembi: he talks to me. Gorelova (2002) pp. 345, 347. REVIEW.'}
+  form: baru
+  spelled: {mnc-Mong/standard: [ᠪᠠᡵᡠ], mnc-Latn/mollendorff: [baru]}
+- id: lexeme:bayan
+  pos: PROPN
+  gloss: {en: 'Bayan (a man''s name: rich)'}
+  form: Bayan
+  spelled: {mnc-Mong/standard: [ᠪᠠᠶᠠᠨ], mnc-Latn/mollendorff: [Bayan]}
+- id: lexeme:be
+  pos: PRON
+  feats: {PronType: Prs}
+  gloss: {en: we (not you)}
+  notes: {en: be leaves out the one spoken to; muse takes them in. Gorelova (2002) p. 216. REVIEW.}
+  form: be
+  citation: {Case: Nom}
+  spelled: {mnc-Mong/standard: [ᠪᡝ], mnc-Latn/mollendorff: [be]}
+  forms:
+  - {feats: {Case: Gen}, form: meni, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Dat}, form: mende, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Acc}, form: membe, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Abl}, form: menci, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+- id: lexeme:be.acc
+  pos: ADP
+  gloss: {en: the object marker (what is acted on)}
+  notes: {en: 'Written apart from its noun: bithe be hūlambi, he reads the book. A thing meant in general takes none: bithe hūlambi, he reads books. Gorelova (2002) pp. 166-175. REVIEW.'}
+  form: be
+  spelled: {mnc-Mong/standard: [ᠪᡝ], mnc-Latn/mollendorff: [be]}
+- id: lexeme:beile
+  pos: NOUN
+  gloss: {en: 'prince, lord (beile)'}
+  form: beile
+  spelled: {mnc-Mong/standard: [ᠪᡝᡳᠯᡝ], mnc-Latn/mollendorff: [beile]}
+- id: lexeme:bele
+  pos: NOUN
+  gloss: {en: rice (hulled grain)}
+  form: bele
+  spelled: {mnc-Mong/standard: [ᠪᡝᠯᡝ], mnc-Latn/mollendorff: [bele]}
+- id: lexeme:benembi
+  pos: VERB
+  classes: [e]
+  gloss: {en: 'to take (there), to send'}
+  form: bene
+  spelled: {mnc-Mong/standard: [ᠪᡝᠨᡝᠮᠪᡳ], mnc-Latn/mollendorff: [benembi]}
+- id: lexeme:beri
+  pos: NOUN
+  gloss: {en: bow}
+  form: beri
+  spelled: {mnc-Mong/standard: [ᠪᡝᡵᡳ], mnc-Latn/mollendorff: [beri]}
+- id: lexeme:beye
+  pos: NOUN
+  gloss: {en: body; self}
+  notes: {en: 'ini beye: he himself. REVIEW.'}
+  form: beye
+  spelled: {mnc-Mong/standard: [ᠪᡝᠶᡝ], mnc-Latn/mollendorff: [beye]}
+- id: lexeme:bi
+  pos: PRON
+  feats: {PronType: Prs}
+  gloss: {en: I}
+  notes: {en: 'mini: my, mine; minde: to me; mimbe: me (the object); minci: from me, than me. Gorelova (2002) p. 216. REVIEW.'}
+  form: bi
+  citation: {Case: Nom}
+  spelled: {mnc-Mong/standard: [ᠪᡳ], mnc-Latn/mollendorff: [bi]}
+  forms:
+  - {feats: {Case: Gen}, form: mini, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Dat}, form: minde, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Acc}, form: mimbe, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Abl}, form: minci, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+- id: lexeme:bimbi
+  pos: VERB
+  classes: [e]
+  gloss: {en: 'to be, to exist; there is'}
+  notes: {en: 'Its present is bi: boo de bi, he is at home; jiha bi, there is money. Dictionaries cite it as bimbi. With -me: jeme bi, he is eating. Gorelova (2002) pp. 232, 255, 298. REVIEW.'}
+  form: bi
+  spelled: {mnc-Mong/standard: [ᠪᡳ], mnc-Latn/mollendorff: [bi]}
+  forms:
+  - {feats: {Aspect: Imp, VerbForm: Fin}, form: bi, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Aspect: Imp, VerbForm: Part}, stem: bisi, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Mood: Imp, VerbForm: Fin}, form: bisu, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+- id: lexeme:bira
+  pos: NOUN
+  gloss: {en: river}
+  form: bira
+  spelled: {mnc-Mong/standard: [ᠪᡳᡵᠠ], mnc-Latn/mollendorff: [bira]}
+- id: lexeme:bithe
+  pos: NOUN
+  gloss: {en: book; letter; writing}
+  image: {file: ../../courses/images/book.svg, license: CC0-1.0, provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
+  form: bithe
+  spelled: {mnc-Mong/standard: [ᠪᡳᡨᡥᡝ], mnc-Latn/mollendorff: [bithe]}
+- id: lexeme:biya
+  pos: NOUN
+  gloss: {en: moon; month}
+  image: {file: ../../courses/images/moon.svg, license: CC0-1.0, provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
+  form: biya
+  spelled: {mnc-Mong/standard: [ᠪᡳᠶᠠ], mnc-Latn/mollendorff: [biya]}
+- id: lexeme:bodombi
+  pos: VERB
+  classes: [o]
+  gloss: {en: 'to reckon, to think over'}
+  form: bodo
+  spelled: {mnc-Mong/standard: [ᠪᠣᡩᠣᠮᠪᡳ], mnc-Latn/mollendorff: [bodombi]}
+- id: lexeme:bolgo
+  pos: ADJ
+  gloss: {en: 'clean, pure'}
+  form: bolgo
+  spelled: {mnc-Mong/standard: [ᠪᠣᠯᡤᠣ], mnc-Latn/mollendorff: [bolgo]}
+- id: lexeme:boo
+  pos: NOUN
+  gloss: {en: 'house, home; family'}
+  image: {file: ../../courses/images/house.svg, license: CC0-1.0, provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
+  form: boo
+  spelled: {mnc-Mong/standard: [ᠪᠣᠣ], mnc-Latn/mollendorff: [boo]}
+- id: lexeme:bucembi
+  pos: VERB
+  classes: [e]
+  gloss: {en: to die}
+  form: buce
+  spelled: {mnc-Mong/standard: [ᠪᡠᠴᡝᠮᠪᡳ], mnc-Latn/mollendorff: [bucembi]}
+- id: lexeme:buda
+  pos: NOUN
+  gloss: {en: 'food, meal; cooked rice'}
+  form: buda
+  spelled: {mnc-Mong/standard: [ᠪᡠᡩᠠ], mnc-Latn/mollendorff: [buda]}
+- id: lexeme:buhū
+  pos: NOUN
+  gloss: {en: deer}
+  form: buhū
+  spelled: {mnc-Mong/standard: [ᠪᡠᡥᡡ], mnc-Latn/mollendorff: [buhū]}
+- id: lexeme:bujan
+  pos: NOUN
+  gloss: {en: 'forest, wood'}
+  form: bujan
+  spelled: {mnc-Mong/standard: [ᠪᡠᠵᠠᠨ], mnc-Latn/mollendorff: [bujan]}
+- id: lexeme:bukūri
+  pos: PROPN
+  gloss: {en: Bukūri (a mountain east of Changbaishan)}
+  form: Bukūri
+  spelled: {mnc-Mong/standard: [ᠪᡠᡴᡡᡵᡳ], mnc-Latn/mollendorff: [Bukūri]}
+- id: lexeme:bulhūri
+  pos: PROPN
+  gloss: {en: Bulhūri (the lake on Mount Bukūri)}
+  form: Bulhūri
+  spelled: {mnc-Mong/standard: [ᠪᡠᠯᡥᡡᡵᡳ], mnc-Latn/mollendorff: [Bulhūri]}
+- id: lexeme:bumbi
+  pos: VERB
+  classes: [e]
+  gloss: {en: to give}
+  notes: {en: Gorelova (2002) p. 96. REVIEW.}
+  form: bu
+  spelled: {mnc-Mong/standard: [ᠪᡠᠮᠪᡳ], mnc-Latn/mollendorff: [bumbi]}
+- id: lexeme:buyembi
+  pos: VERB
+  classes: [e]
+  gloss: {en: 'to love, to like'}
+  form: buye
+  spelled: {mnc-Mong/standard: [ᠪᡠᠶᡝᠮᠪᡳ], mnc-Latn/mollendorff: [buyembi]}
+- id: lexeme:cai
+  pos: NOUN
+  gloss: {en: tea}
+  image: {file: ../../courses/images/tea.svg, license: CC0-1.0, provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
+  form: cai
+  spelled: {mnc-Mong/standard: [ᠴᠠᡳ], mnc-Latn/mollendorff: [cai]}
+- id: lexeme:cananggi
+  pos: ADV
+  gloss: {en: the day before yesterday}
+  form: cananggi
+  spelled: {mnc-Mong/standard: [ᠴᠠᠨᠠᠩᡤᡳ], mnc-Latn/mollendorff: [cananggi]}
+- id: lexeme:ce
+  pos: PRON
+  feats: {PronType: Prs}
+  gloss: {en: they}
+  notes: {en: Gorelova (2002) p. 216. REVIEW.}
+  form: ce
+  citation: {Case: Nom}
+  spelled: {mnc-Mong/standard: [ᠴᡝ], mnc-Latn/mollendorff: [ce]}
+  forms:
+  - {feats: {Case: Gen}, form: ceni, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Dat}, form: cende, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Acc}, form: cembe, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Abl}, form: cenci, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+- id: lexeme:ci
+  pos: ADP
+  gloss: {en: from; than (the ablative)}
+  notes: {en: 'tokso ci jimbi: he comes from the village; ereci amba: bigger than this. Gorelova (2002) pp. 190-193. REVIEW.'}
+  form: ci
+  spelled: {mnc-Mong/standard: [ᠴᡳ], mnc-Latn/mollendorff: [ci]}
+- id: lexeme:cimari
+  pos: ADV
+  gloss: {en: tomorrow; morning}
+  notes: {en: Gorelova (2002) p. 327. REVIEW.}
+  form: cimari
+  spelled: {mnc-Mong/standard: [ᠴᡳᠮᠠᡵᡳ], mnc-Latn/mollendorff: [cimari]}
+- id: lexeme:cond
+  realises: {Mood: Cnd, VerbForm: Conv}
+  'on': {at: after, pos: [VERB]}
+  gloss: {en: '-ci: if, when'}
+  notes: {en: 'si geneci, bi inu genembi: if you go, I''ll go too. With ombi: geneci ombi, you may go. Gorelova (2002) p. 278. REVIEW.'}
+  allomorphs:
+  - {form: ci}
+- id: lexeme:cuwan
+  pos: NOUN
+  gloss: {en: 'boat, ship'}
+  image: {file: ../../courses/images/ship.svg, license: CC0-1.0, provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
+  form: cuwan
+  spelled: {mnc-Mong/standard: [ᠴᡠᠸᠠᠨ], mnc-Latn/mollendorff: [cuwan]}
+- id: lexeme:cvb.impf
+  realises: {Aspect: Imp, VerbForm: Conv}
+  'on': {at: after, pos: [VERB]}
+  gloss: {en: '-me: doing, while doing; and'}
+  notes: {en: 'injeme gisurembi: he speaks laughing. With bi: jeme bi, he is eating. Gorelova (2002) pp. 267-273. REVIEW.'}
+  allomorphs:
+  - {form: me}
+- id: lexeme:cvb.prf
+  realises: {Aspect: Perf, VerbForm: Conv}
+  'on': {at: after, pos: [VERB]}
+  gloss: {en: '-fi: having done; did ... and then'}
+  notes: {en: 'boo de isinafi, buda jeke: having reached home, he ate. Gorelova (2002) pp. 276-278. REVIEW.'}
+  allomorphs:
+  - {form: fi}
+- id: lexeme:daci
+  pos: ADV
+  gloss: {en: 'from the beginning, originally'}
+  form: daci
+  spelled: {mnc-Mong/standard: [ᡩᠠᠴᡳ], mnc-Latn/mollendorff: [daci]}
+- id: lexeme:dade
+  pos: ADV
+  gloss: {en: moreover; at first}
+  form: dade
+  spelled: {mnc-Mong/standard: [ᡩᠠᡩᡝ], mnc-Latn/mollendorff: [dade]}
+- id: lexeme:dalba
+  pos: NOUN
+  gloss: {en: side}
+  notes: {en: 'X i dalba: beside X. REVIEW.'}
+  form: dalba
+  spelled: {mnc-Mong/standard: [ᡩᠠᠯᠪᠠ], mnc-Latn/mollendorff: [dalba]}
+- id: lexeme:damu
+  pos: ADV
+  gloss: {en: 'only, just; but'}
+  notes: {en: Gorelova (2002) p. 352. REVIEW.}
+  form: damu
+  spelled: {mnc-Mong/standard: [ᡩᠠᠮᡠ], mnc-Latn/mollendorff: [damu]}
+- id: lexeme:de
+  pos: ADP
+  gloss: {en: 'to, at, in, on (the dative-locative); for; by'}
+  notes: {en: 'hecen de genembi: he goes to the city; boo de bi: he is at home. Gorelova (2002) pp. 182-189. REVIEW.'}
+  form: de
+  spelled: {mnc-Mong/standard: [ᡩᡝ], mnc-Latn/mollendorff: [de]}
+- id: lexeme:dedumbi
+  pos: VERB
+  classes: [e]
+  gloss: {en: 'to lie down, to go to bed'}
+  form: dedu
+  spelled: {mnc-Mong/standard: [ᡩᡝᡩᡠᠮᠪᡳ], mnc-Latn/mollendorff: [dedumbi]}
+- id: lexeme:dehi
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: forty}
+  notes: {en: Gorelova (2002) pp. 201-203. REVIEW.}
+  form: dehi
+  spelled: {mnc-Mong/standard: [ᡩᡝᡥᡳ], mnc-Latn/mollendorff: [dehi]}
+- id: lexeme:dele
+  pos: NOUN
+  gloss: {en: the top}
+  notes: {en: 'X i dele: on X, above X. REVIEW.'}
+  form: dele
+  spelled: {mnc-Mong/standard: [ᡩᡝᠯᡝ], mnc-Latn/mollendorff: [dele]}
+- id: lexeme:deo
+  pos: NOUN
+  classes: [pl-te]
+  gloss: {en: younger brother}
+  form: deo
+  spelled: {mnc-Mong/standard: [ᡩᡝᠣ], mnc-Latn/mollendorff: [deo]}
+- id: lexeme:dere
+  pos: PART
+  gloss: {en: 'probably, surely (a guess)'}
+  notes: {en: Gorelova (2002) pp. 369-371. REVIEW.}
+  form: dere
+  spelled: {mnc-Mong/standard: [ᡩᡝᡵᡝ], mnc-Latn/mollendorff: [dere]}
+- id: lexeme:dergi
+  pos: NOUN
+  gloss: {en: the top; the east}
+  form: dergi
+  spelled: {mnc-Mong/standard: [ᡩᡝᡵᡤᡳ], mnc-Latn/mollendorff: [dergi]}
+- id: lexeme:deri
+  pos: ADP
+  gloss: {en: 'from, through, by way of'}
+  notes: {en: 'jugūn deri: by the road. Gorelova (2002) pp. 193-194. REVIEW.'}
+  form: deri
+  spelled: {mnc-Mong/standard: [ᡩᡝᡵᡳ], mnc-Latn/mollendorff: [deri]}
+- id: lexeme:deribumbi
+  pos: VERB
+  classes: [e]
+  gloss: {en: to begin}
+  form: deribu
+  spelled: {mnc-Mong/standard: [ᡩᡝᡵᡳᠪᡠᠮᠪᡳ], mnc-Latn/mollendorff: [deribumbi]}
+- id: lexeme:deyembi
+  pos: VERB
+  classes: [e]
+  gloss: {en: to fly}
+  form: deye
+  spelled: {mnc-Mong/standard: [ᡩᡝᠶᡝᠮᠪᡳ], mnc-Latn/mollendorff: [deyembi]}
+- id: lexeme:dobori
+  pos: NOUN
+  gloss: {en: night}
+  form: dobori
+  spelled: {mnc-Mong/standard: [ᡩᠣᠪᠣᡵᡳ], mnc-Latn/mollendorff: [dobori]}
+- id: lexeme:dolo
+  pos: ADP
+  gloss: {en: 'in, inside, within'}
+  notes: {en: 'boo i dolo: in the house. Gorelova (2002) p. 182. REVIEW.'}
+  form: dolo
+  spelled: {mnc-Mong/standard: [ᡩᠣᠯᠣ], mnc-Latn/mollendorff: [dolo]}
+- id: lexeme:donjimbi
+  pos: VERB
+  gloss: {en: 'to hear, to listen'}
+  notes: {en: Gorelova (2002) p. 96. REVIEW.}
+  form: donji
+  spelled: {mnc-Mong/standard: [ᡩᠣᠨᠵᡳᠮᠪᡳ], mnc-Latn/mollendorff: [donjimbi]}
+- id: lexeme:dorgi
+  pos: NOUN
+  gloss: {en: the inside}
+  notes: {en: 'X i dorgi: inside X; among X. REVIEW.'}
+  form: dorgi
+  spelled: {mnc-Mong/standard: [ᡩᠣᡵᡤᡳ], mnc-Latn/mollendorff: [dorgi]}
+- id: lexeme:dorgon
+  pos: PROPN
+  gloss: {en: 'Dorgon (a man''s name: badger)'}
+  form: Dorgon
+  spelled: {mnc-Mong/standard: [ᡩᠣᡵᡤᠣᠨ], mnc-Latn/mollendorff: [Dorgon]}
+- id: lexeme:doro
+  pos: NOUN
+  gloss: {en: 'way, principle; rite'}
+  form: doro
+  spelled: {mnc-Mong/standard: [ᡩᠣᡵᠣ], mnc-Latn/mollendorff: [doro]}
+- id: lexeme:dosimbi
+  pos: VERB
+  classes: [ka]
+  gloss: {en: 'to go in, to enter'}
+  form: dosi
+  spelled: {mnc-Mong/standard: [ᡩᠣᠰᡳᠮᠪᡳ], mnc-Latn/mollendorff: [dosimbi]}
+- id: lexeme:duici
+  pos: ADJ
+  feats: {NumType: Ord}
+  gloss: {en: fourth}
+  notes: {en: Gorelova (2002) p. 203. REVIEW.}
+  form: duici
+  spelled: {mnc-Mong/standard: [ᡩᡠᡳᠴᡳ], mnc-Latn/mollendorff: [duici]}
+- id: lexeme:duin
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: four}
+  notes: {en: Gorelova (2002) pp. 201-203. REVIEW.}
+  form: duin
+  spelled: {mnc-Mong/standard: [ᡩᡠᡳᠨ], mnc-Latn/mollendorff: [duin]}
+- id: lexeme:dule
+  pos: ADV
+  gloss: {en: so it is that (on finding out)}
+  notes: {en: Gorelova (2002) p. 323. REVIEW.}
+  form: dule
+  spelled: {mnc-Mong/standard: [ᡩᡠᠯᡝ], mnc-Latn/mollendorff: [dule]}
+- id: lexeme:dulembi
+  pos: VERB
+  classes: [e, ke]
+  gloss: {en: 'to pass, to go past'}
+  notes: {en: Gorelova (2002) p. 256. REVIEW.}
+  form: dule
+  spelled: {mnc-Mong/standard: [ᡩᡠᠯᡝᠮᠪᡳ], mnc-Latn/mollendorff: [dulembi]}
+- id: lexeme:dulimba
+  pos: NOUN
+  gloss: {en: 'the middle, center'}
+  form: dulimba
+  spelled: {mnc-Mong/standard: [ᡩᡠᠯᡳᠮᠪᠠ], mnc-Latn/mollendorff: [dulimba]}
+- id: lexeme:ebišembi
+  pos: VERB
+  classes: [e]
+  gloss: {en: to bathe}
+  form: ebiše
+  spelled: {mnc-Mong/standard: [ᡝᠪᡳᡧᡝᠮᠪᡳ], mnc-Latn/mollendorff: [ebišembi]}
+- id: lexeme:edun
+  pos: NOUN
+  gloss: {en: wind}
+  form: edun
+  spelled: {mnc-Mong/standard: [ᡝᡩᡠᠨ], mnc-Latn/mollendorff: [edun]}
+- id: lexeme:efen
+  pos: NOUN
+  gloss: {en: 'bread, cake (of steamed dough)'}
+  image: {file: ../../courses/images/bread.svg, license: CC0-1.0, provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
+  form: efen
+  spelled: {mnc-Mong/standard: [ᡝᡶᡝᠨ], mnc-Latn/mollendorff: [efen]}
+- id: lexeme:efimbi
+  pos: VERB
+  classes: [e]
+  gloss: {en: to play}
+  form: efi
+  spelled: {mnc-Mong/standard: [ᡝᡶᡳᠮᠪᡳ], mnc-Latn/mollendorff: [efimbi]}
+- id: lexeme:ehe
+  pos: ADJ
+  gloss: {en: 'bad, evil'}
+  form: ehe
+  spelled: {mnc-Mong/standard: [ᡝᡥᡝ], mnc-Latn/mollendorff: [ehe]}
+- id: lexeme:eiten
+  pos: DET
+  gloss: {en: 'every, all'}
+  notes: {en: 'Gorelova (2002) pp. 138, 223. REVIEW.'}
+  form: eiten
+  spelled: {mnc-Mong/standard: [ᡝᡳᡨᡝᠨ], mnc-Latn/mollendorff: [eiten]}
+- id: lexeme:ejen
+  pos: NOUN
+  gloss: {en: 'master, lord, ruler'}
+  form: ejen
+  spelled: {mnc-Mong/standard: [ᡝᠵᡝᠨ], mnc-Latn/mollendorff: [ejen]}
+- id: lexeme:eldembi
+  pos: VERB
+  classes: [e]
+  gloss: {en: to shine}
+  form: elde
+  spelled: {mnc-Mong/standard: [ᡝᠯᡩᡝᠮᠪᡳ], mnc-Latn/mollendorff: [eldembi]}
+- id: lexeme:ele
+  pos: ADV
+  gloss: {en: all; the more}
+  notes: {en: 'ele ... ele: the more ... the more. REVIEW.'}
+  form: ele
+  spelled: {mnc-Mong/standard: [ᡝᠯᡝ], mnc-Latn/mollendorff: [ele]}
+- id: lexeme:elhe
+  pos: ADJ
+  gloss: {en: 'peaceful, at ease; slow'}
+  form: elhe
+  spelled: {mnc-Mong/standard: [ᡝᠯᡥᡝ], mnc-Latn/mollendorff: [elhe]}
+- id: lexeme:emdubei
+  pos: ADV
+  gloss: {en: 'constantly, all the time'}
+  form: emdubei
+  spelled: {mnc-Mong/standard: [ᡝᠮᡩᡠᠪᡝᡳ], mnc-Latn/mollendorff: [emdubei]}
+- id: lexeme:eme
+  pos: NOUN
+  gloss: {en: mother}
+  form: eme
+  spelled: {mnc-Mong/standard: [ᡝᠮᡝ], mnc-Latn/mollendorff: [eme]}
+- id: lexeme:ememu
+  pos: DET
+  gloss: {en: 'some, a certain'}
+  notes: {en: Gorelova (2002) p. 223. REVIEW.}
+  form: ememu
+  spelled: {mnc-Mong/standard: [ᡝᠮᡝᠮᡠ], mnc-Latn/mollendorff: [ememu]}
+- id: lexeme:emgi
+  pos: ADP
+  gloss: {en: together with}
+  notes: {en: 'mini emgi: with me; gucu i emgi: with a friend. Gorelova (2002) pp. 345-346. REVIEW.'}
+  form: emgi
+  spelled: {mnc-Mong/standard: [ᡝᠮᡤᡳ], mnc-Latn/mollendorff: [emgi]}
+- id: lexeme:emu
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: one}
+  notes: {en: Gorelova (2002) pp. 201-203. REVIEW.}
+  form: emu
+  spelled: {mnc-Mong/standard: [ᡝᠮᡠ], mnc-Latn/mollendorff: [emu]}
+- id: lexeme:encu
+  pos: ADJ
+  gloss: {en: 'different, other'}
+  form: encu
+  spelled: {mnc-Mong/standard: [ᡝᠨᠴᡠ], mnc-Latn/mollendorff: [encu]}
+- id: lexeme:enduri
+  pos: NOUN
+  gloss: {en: 'spirit, deity'}
+  form: enduri
+  spelled: {mnc-Mong/standard: [ᡝᠨᡩᡠᡵᡳ], mnc-Latn/mollendorff: [enduri]}
+- id: lexeme:enenggi
+  pos: ADV
+  gloss: {en: today}
+  notes: {en: Gorelova (2002) p. 334. REVIEW.}
+  form: enenggi
+  spelled: {mnc-Mong/standard: [ᡝᠨᡝᠩᡤᡳ], mnc-Latn/mollendorff: [enenggi]}
+- id: lexeme:enggulen
+  pos: PROPN
+  gloss: {en: Enggulen (the eldest of the three maidens)}
+  form: Enggulen
+  spelled: {mnc-Mong/standard: [ᡝᠩᡤᡠᠯᡝᠨ], mnc-Latn/mollendorff: [Enggulen]}
+- id: lexeme:ere
+  pos: PRON
+  feats: {PronType: Dem}
+  gloss: {en: this; this one}
+  notes: {en: Gorelova (2002) p. 217. REVIEW.}
+  form: ere
+  citation: {Case: Nom}
+  spelled: {mnc-Mong/standard: [ᡝᡵᡝ], mnc-Latn/mollendorff: [ere]}
+  forms:
+  - {feats: {Case: Gen}, form: erei, status: listed, free: true, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Gen}, form: ereni, status: listed, free: true, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Dat}, form: ede, status: listed, free: true, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Dat}, form: erede, status: listed, free: true, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Acc}, form: erebe, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Abl}, form: ereci, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+- id: lexeme:erin
+  pos: NOUN
+  gloss: {en: 'time, season; hour'}
+  form: erin
+  spelled: {mnc-Mong/standard: [ᡝᡵᡳᠨ], mnc-Latn/mollendorff: [erin]}
+- id: lexeme:ese
+  pos: PRON
+  feats: {PronType: Dem}
+  gloss: {en: these (people)}
+  notes: {en: Gorelova (2002) p. 217. REVIEW.}
+  form: ese
+  citation: {Case: Nom}
+  spelled: {mnc-Mong/standard: [ᡝᠰᡝ], mnc-Latn/mollendorff: [ese]}
+  forms:
+  - {feats: {Case: Gen}, form: esei, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Dat}, form: esede, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Acc}, form: esebe, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Abl}, form: eseci, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+- id: lexeme:etuku
+  pos: NOUN
+  gloss: {en: 'clothes, garment'}
+  form: etuku
+  spelled: {mnc-Mong/standard: [ᡝᡨᡠᡴᡠ], mnc-Latn/mollendorff: [etuku]}
+- id: lexeme:eyun
+  pos: NOUN
+  gloss: {en: elder sister}
+  form: eyun
+  spelled: {mnc-Mong/standard: [ᡝᠶᡠᠨ], mnc-Latn/mollendorff: [eyun]}
+- id: lexeme:fe
+  pos: ADJ
+  gloss: {en: old (of things)}
+  form: fe
+  spelled: {mnc-Mong/standard: [ᡶᡝ], mnc-Latn/mollendorff: [fe]}
+- id: lexeme:fejergi
+  pos: NOUN
+  gloss: {en: 'the underside, below'}
+  notes: {en: 'abkai fejergi: the world (what is under heaven). REVIEW.'}
+  form: fejergi
+  spelled: {mnc-Mong/standard: [ᡶᡝᠵᡝᡵᡤᡳ], mnc-Latn/mollendorff: [fejergi]}
+- id: lexeme:feksimbi
+  pos: VERB
+  classes: [e]
+  gloss: {en: to run}
+  form: feksi
+  spelled: {mnc-Mong/standard: [ᡶᡝᡴᠰᡳᠮᠪᡳ], mnc-Latn/mollendorff: [feksimbi]}
+- id: lexeme:fekulen
+  pos: PROPN
+  gloss: {en: Fekulen (the youngest of the three maidens)}
+  form: Fekulen
+  spelled: {mnc-Mong/standard: [ᡶᡝᡴᡠᠯᡝᠨ], mnc-Latn/mollendorff: [Fekulen]}
+- id: lexeme:ferguwecuke
+  pos: ADJ
+  gloss: {en: 'wondrous, marvellous'}
+  form: ferguwecuke
+  spelled: {mnc-Mong/standard: [ᡶᡝᡵᡤᡠᠸᡝᠴᡠᡴᡝ], mnc-Latn/mollendorff: [ferguwecuke]}
+- id: lexeme:fi
+  pos: NOUN
+  gloss: {en: brush (for writing)}
+  form: fi
+  spelled: {mnc-Mong/standard: [ᡶᡳ], mnc-Latn/mollendorff: [fi]}
+- id: lexeme:fiyanggū
+  pos: PROPN
+  gloss: {en: 'Fiyanggū (a man''s name: the youngest son)'}
+  form: Fiyanggū
+  spelled: {mnc-Mong/standard: [ᡶᡳᠶᠠᠩᡤᡡ], mnc-Latn/mollendorff: [Fiyanggū]}
+- id: lexeme:foholon
+  pos: ADJ
+  gloss: {en: short}
+  form: foholon
+  spelled: {mnc-Mong/standard: [ᡶᠣᡥᠣᠯᠣᠨ], mnc-Latn/mollendorff: [foholon]}
+- id: lexeme:fonjimbi
+  pos: VERB
+  gloss: {en: to ask}
+  form: fonji
+  spelled: {mnc-Mong/standard: [ᡶᠣᠨᠵᡳᠮᠪᡳ], mnc-Latn/mollendorff: [fonjimbi]}
+- id: lexeme:fulgiyan
+  pos: ADJ
+  gloss: {en: red}
+  form: fulgiyan
+  spelled: {mnc-Mong/standard: [ᡶᡠᠯᡤᡳᠶᠠᠨ], mnc-Latn/mollendorff: [fulgiyan]}
+- id: lexeme:gabtambi
+  pos: VERB
+  gloss: {en: to shoot (with a bow)}
+  form: gabta
+  spelled: {mnc-Mong/standard: [ᡤᠠᠪᡨᠠᠮᠪᡳ], mnc-Latn/mollendorff: [gabtambi]}
+- id: lexeme:gaimbi
+  pos: VERB
+  gloss: {en: to take; to get}
+  notes: {en: Gorelova (2002) p. 298. REVIEW.}
+  form: gai
+  spelled: {mnc-Mong/standard: [ᡤᠠᡳᠮᠪᡳ], mnc-Latn/mollendorff: [gaimbi]}
+  forms:
+  - {feats: {Mood: Imp, VerbForm: Fin}, form: gaisu, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+- id: lexeme:gajimbi
+  pos: VERB
+  gloss: {en: to bring (here)}
+  notes: {en: Norman (1978) p. 101. REVIEW.}
+  form: gaji
+  spelled: {mnc-Mong/standard: [ᡤᠠᠵᡳᠮᠪᡳ], mnc-Latn/mollendorff: [gajimbi]}
+  forms:
+  - {feats: {Mood: Imp, VerbForm: Fin}, form: gaju, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+- id: lexeme:gala
+  pos: NOUN
+  gloss: {en: 'hand, arm'}
+  image: {file: ../../courses/images/hand.svg, license: CC0-1.0, provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
+  form: gala
+  spelled: {mnc-Mong/standard: [ᡤᠠᠯᠠ], mnc-Latn/mollendorff: [gala]}
+- id: lexeme:gasha
+  pos: NOUN
+  gloss: {en: bird}
+  image: {file: ../../courses/images/bird.svg, license: CC0-1.0, provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
+  form: gasha
+  spelled: {mnc-Mong/standard: [ᡤᠠᠰᡥᠠ], mnc-Latn/mollendorff: [gasha]}
+- id: lexeme:gebu
+  pos: NOUN
+  gloss: {en: name}
+  form: gebu
+  spelled: {mnc-Mong/standard: [ᡤᡝᠪᡠ], mnc-Latn/mollendorff: [gebu]}
+- id: lexeme:gelembi
+  pos: VERB
+  classes: [e]
+  gloss: {en: 'to be afraid, to fear'}
+  form: gele
+  spelled: {mnc-Mong/standard: [ᡤᡝᠯᡝᠮᠪᡳ], mnc-Latn/mollendorff: [gelembi]}
+- id: lexeme:geli
+  pos: ADV
+  gloss: {en: again; also}
+  notes: {en: Gorelova (2002) p. 356. REVIEW.}
+  form: geli
+  spelled: {mnc-Mong/standard: [ᡤᡝᠯᡳ], mnc-Latn/mollendorff: [geli]}
+- id: lexeme:gemu
+  pos: ADV
+  gloss: {en: 'all, everyone, both'}
+  notes: {en: Gorelova (2002) p. 223. REVIEW.}
+  form: gemu
+  spelled: {mnc-Mong/standard: [ᡤᡝᠮᡠ], mnc-Latn/mollendorff: [gemu]}
+- id: lexeme:gemun
+  pos: PROPN
+  gloss: {en: the capital (Beijing)}
+  notes: {en: 'Gemun hecen: the capital. REVIEW.'}
+  form: Gemun
+  spelled: {mnc-Mong/standard: [ᡤᡝᠮᡠᠨ], mnc-Latn/mollendorff: [Gemun]}
+- id: lexeme:genembi
+  pos: VERB
+  classes: [e]
+  gloss: {en: to go}
+  form: gene
+  spelled: {mnc-Mong/standard: [ᡤᡝᠨᡝᠮᠪᡳ], mnc-Latn/mollendorff: [genembi]}
+- id: lexeme:geren
+  pos: ADJ
+  gloss: {en: 'many, all; the many'}
+  form: geren
+  spelled: {mnc-Mong/standard: [ᡤᡝᡵᡝᠨ], mnc-Latn/mollendorff: [geren]}
+- id: lexeme:gese
+  pos: ADP
+  gloss: {en: 'like, as'}
+  notes: {en: 'X i gese: like X, as X. Gorelova (2002) p. 345. REVIEW.'}
+  form: gese
+  spelled: {mnc-Mong/standard: [ᡤᡝᠰᡝ], mnc-Latn/mollendorff: [gese]}
+- id: lexeme:gioro
+  pos: PROPN
+  gloss: {en: 'Gioro (in Aisin Gioro, the imperial clan)'}
+  form: Gioro
+  spelled: {mnc-Mong/standard: [ᡤᡳᠣᡵᠣ], mnc-Latn/mollendorff: [Gioro]}
+- id: lexeme:gisun
+  pos: NOUN
+  gloss: {en: word; speech; language}
+  form: gisun
+  spelled: {mnc-Mong/standard: [ᡤᡳᠰᡠᠨ], mnc-Latn/mollendorff: [gisun]}
+- id: lexeme:gisurembi
+  pos: VERB
+  classes: [e]
+  gloss: {en: 'to speak, to talk'}
+  form: gisure
+  spelled: {mnc-Mong/standard: [ᡤᡳᠰᡠᡵᡝᠮᠪᡳ], mnc-Latn/mollendorff: [gisurembi]}
+- id: lexeme:golmin
+  pos: ADJ
+  gloss: {en: long}
+  form: golmin
+  spelled: {mnc-Mong/standard: [ᡤᠣᠯᠮᡳᠨ], mnc-Latn/mollendorff: [golmin]}
+- id: lexeme:goro
+  pos: ADJ
+  gloss: {en: 'far, distant'}
+  form: goro
+  spelled: {mnc-Mong/standard: [ᡤᠣᡵᠣ], mnc-Latn/mollendorff: [goro]}
+- id: lexeme:gucu
+  pos: NOUN
+  gloss: {en: friend}
+  form: gucu
+  spelled: {mnc-Mong/standard: [ᡤᡠᠴᡠ], mnc-Latn/mollendorff: [gucu]}
+- id: lexeme:gurun
+  pos: NOUN
+  gloss: {en: 'country, state, nation; people'}
+  form: gurun
+  spelled: {mnc-Mong/standard: [ᡤᡠᡵᡠᠨ], mnc-Latn/mollendorff: [gurun]}
+- id: lexeme:gūnimbi
+  pos: VERB
+  gloss: {en: to think}
+  form: gūni
+  spelled: {mnc-Mong/standard: [ᡤᡡᠨᡳᠮᠪᡳ], mnc-Latn/mollendorff: [gūnimbi]}
+- id: lexeme:gūsin
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: thirty}
+  notes: {en: Gorelova (2002) pp. 201-203. REVIEW.}
+  form: gūsin
+  spelled: {mnc-Mong/standard: [ᡤᡡᠰᡳᠨ], mnc-Latn/mollendorff: [gūsin]}
+- id: lexeme:gūwa
+  pos: ADJ
+  gloss: {en: 'other, another'}
+  form: gūwa
+  spelled: {mnc-Mong/standard: [ᡤᡡᠸᠠ], mnc-Latn/mollendorff: [gūwa]}
+- id: lexeme:haha
+  pos: NOUN
+  classes: [pl-si]
+  gloss: {en: 'man, male'}
+  form: haha
+  spelled: {mnc-Mong/standard: [ᡥᠠᡥᠠ], mnc-Latn/mollendorff: [haha]}
+- id: lexeme:hala
+  pos: NOUN
+  gloss: {en: 'clan, surname'}
+  form: hala
+  spelled: {mnc-Mong/standard: [ᡥᠠᠯᠠ], mnc-Latn/mollendorff: [hala]}
+- id: lexeme:halambi
+  pos: VERB
+  gloss: {en: to change}
+  form: hala
+  spelled: {mnc-Mong/standard: [ᡥᠠᠯᠠᠮᠪᡳ], mnc-Latn/mollendorff: [halambi]}
+- id: lexeme:halhūn
+  pos: ADJ
+  gloss: {en: hot}
+  form: halhūn
+  spelled: {mnc-Mong/standard: [ᡥᠠᠯᡥᡡᠨ], mnc-Latn/mollendorff: [halhūn]}
+- id: lexeme:han
+  pos: NOUN
+  gloss: {en: 'khan, emperor'}
+  form: han
+  spelled: {mnc-Mong/standard: [ᡥᠠᠨ], mnc-Latn/mollendorff: [han]}
+- id: lexeme:hanci
+  pos: ADJ
+  gloss: {en: 'near, close'}
+  form: hanci
+  spelled: {mnc-Mong/standard: [ᡥᠠᠨᠴᡳ], mnc-Latn/mollendorff: [hanci]}
+- id: lexeme:hecen
+  pos: NOUN
+  gloss: {en: 'city, town (walled)'}
+  form: hecen
+  spelled: {mnc-Mong/standard: [ᡥᡝᠴᡝᠨ], mnc-Latn/mollendorff: [hecen]}
+- id: lexeme:hehe
+  pos: NOUN
+  classes: [pl-si]
+  gloss: {en: woman}
+  form: hehe
+  spelled: {mnc-Mong/standard: [ᡥᡝᡥᡝ], mnc-Latn/mollendorff: [hehe]}
+- id: lexeme:hendumbi
+  pos: VERB
+  classes: [e]
+  gloss: {en: 'to say, to speak'}
+  notes: {en: Gorelova (2002) p. 271. REVIEW.}
+  form: hendu
+  spelled: {mnc-Mong/standard: [ᡥᡝᠨᡩᡠᠮᠪᡳ], mnc-Latn/mollendorff: [hendumbi]}
+- id: lexeme:hergen
+  pos: NOUN
+  gloss: {en: 'letter, character (of writing)'}
+  form: hergen
+  spelled: {mnc-Mong/standard: [ᡥᡝᡵᡤᡝᠨ], mnc-Latn/mollendorff: [hergen]}
+- id: lexeme:honin
+  pos: NOUN
+  gloss: {en: sheep}
+  image: {file: ../../courses/images/sheep.svg, license: CC0-1.0, provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
+  form: honin
+  spelled: {mnc-Mong/standard: [ᡥᠣᠨᡳᠨ], mnc-Latn/mollendorff: [honin]}
+- id: lexeme:hono
+  pos: ADV
+  gloss: {en: 'still, even'}
+  notes: {en: Gorelova (2002) p. 356. REVIEW.}
+  form: hono
+  spelled: {mnc-Mong/standard: [ᡥᠣᠨᠣ], mnc-Latn/mollendorff: [hono]}
+- id: lexeme:hoošan
+  pos: NOUN
+  gloss: {en: paper}
+  form: hoošan
+  spelled: {mnc-Mong/standard: [ᡥᠣᠣᡧᠠᠨ], mnc-Latn/mollendorff: [hoošan]}
+- id: lexeme:hūdun
+  pos: ADJ
+  gloss: {en: 'quick, fast'}
+  form: hūdun
+  spelled: {mnc-Mong/standard: [ᡥᡡᡩᡠᠨ], mnc-Latn/mollendorff: [hūdun]}
+- id: lexeme:hūlambi
+  pos: VERB
+  gloss: {en: to read (aloud); to call}
+  form: hūla
+  spelled: {mnc-Mong/standard: [ᡥᡡᠯᠠᠮᠪᡳ], mnc-Latn/mollendorff: [hūlambi]}
+- id: lexeme:hūturi
+  pos: PROPN
+  gloss: {en: 'Hūturi (a woman''s name: blessing)'}
+  form: Hūturi
+  spelled: {mnc-Mong/standard: [ᡥᡡᡨᡠᡵᡳ], mnc-Latn/mollendorff: [Hūturi]}
+- id: lexeme:hūwašambi
+  pos: VERB
+  gloss: {en: to grow up}
+  form: hūwaša
+  spelled: {mnc-Mong/standard: [ᡥᡡᠸᠠᡧᠠᠮᠪᡳ], mnc-Latn/mollendorff: [hūwašambi]}
+- id: lexeme:i
+  pos: PRON
+  feats: {PronType: Prs}
+  gloss: {en: 'he, she'}
+  notes: {en: Gorelova (2002) p. 216. REVIEW.}
+  form: i
+  citation: {Case: Nom}
+  spelled: {mnc-Mong/standard: [ᡳ], mnc-Latn/mollendorff: [i]}
+  forms:
+  - {feats: {Case: Gen}, form: ini, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Dat}, form: inde, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Acc}, form: imbe, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Abl}, form: inci, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+- id: lexeme:i.gen
+  pos: ADP
+  gloss: {en: 'of, ''s (the genitive); with, by (an instrument)'}
+  notes: {en: 'Written apart from its noun: boo i uce, the door of the house. After a consonant but n it is ni. The instrument: fi i arambi, he writes with a brush. Gorelova (2002) pp. 175-176. REVIEW.'}
+  form: i̱
+  spelled: {mnc-Mong/standard: ["ᡳ\u180b"], mnc-Latn/mollendorff: [i]}
+- id: lexeme:ice
+  pos: ADJ
+  gloss: {en: new}
+  form: ice
+  spelled: {mnc-Mong/standard: [ᡳᠴᡝ], mnc-Latn/mollendorff: [ice]}
+- id: lexeme:ihan
+  pos: NOUN
+  gloss: {en: 'ox, cow'}
+  form: ihan
+  spelled: {mnc-Mong/standard: [ᡳᡥᠠᠨ], mnc-Latn/mollendorff: [ihan]}
+- id: lexeme:ilaci
+  pos: ADJ
+  feats: {NumType: Ord}
+  gloss: {en: third}
+  notes: {en: Gorelova (2002) p. 203. REVIEW.}
+  form: ilaci
+  spelled: {mnc-Mong/standard: [ᡳᠯᠠᠴᡳ], mnc-Latn/mollendorff: [ilaci]}
+- id: lexeme:ilambi
+  pos: VERB
+  classes: [ka]
+  gloss: {en: 'to bloom, to blossom'}
+  form: ila
+  spelled: {mnc-Mong/standard: [ᡳᠯᠠᠮᠪᡳ], mnc-Latn/mollendorff: [ilambi]}
+- id: lexeme:ilan
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: three}
+  notes: {en: Gorelova (2002) pp. 201-203. REVIEW.}
+  form: ilan
+  spelled: {mnc-Mong/standard: [ᡳᠯᠠᠨ], mnc-Latn/mollendorff: [ilan]}
+- id: lexeme:ilha
+  pos: NOUN
+  gloss: {en: flower}
+  form: ilha
+  spelled: {mnc-Mong/standard: [ᡳᠯᡥᠠ], mnc-Latn/mollendorff: [ilha]}
+- id: lexeme:ilhangga
+  pos: PROPN
+  gloss: {en: 'Ilhangga (a woman''s name: flowery)'}
+  form: Ilhangga
+  spelled: {mnc-Mong/standard: [ᡳᠯᡥᠠᠩᡤᠠ], mnc-Latn/mollendorff: [Ilhangga]}
+- id: lexeme:ilimbi
+  pos: VERB
+  classes: [e]
+  gloss: {en: to stand; to stop}
+  notes: {en: 'REVIEW: ilihe, as Gorelova''s neutral stems (p. 96) take -he; ilire.'}
+  form: ili
+  spelled: {mnc-Mong/standard: [ᡳᠯᡳᠮᠪᡳ], mnc-Latn/mollendorff: [ilimbi]}
+- id: lexeme:imp
+  realises: {Mood: Imp, VerbForm: Fin}
+  'on': {at: after, pos: [VERB]}
+  gloss: {en: 'the command: the bare stem (gene! go!)'}
+  notes: {en: 'A few verbs have a command of their own: jio (come!), oso (be!), jefu (eat!), gaisu (take!). Gorelova (2002) p. 298. REVIEW.'}
+  allomorphs:
+  - {form: ''}
+- id: lexeme:impf
+  realises: {Aspect: Imp, VerbForm: Fin}
+  'on': {at: after, pos: [VERB]}
+  gloss: {en: '-mbi: does, will do (the present and the future)'}
+  notes: {en: 'genembi: I go, you go, she goes, they will go. How a verb is cited. Gorelova (2002) pp. 286-288. REVIEW.'}
+  allomorphs:
+  - {form: mbi}
+- id: lexeme:impf.pst
+  realises: {Aspect: Imp, Tense: Past, VerbForm: Fin}
+  'on': {at: after, pos: [VERB]}
+  gloss: {en: '-mbihe: was doing, used to do'}
+  notes: {en: 'genembihe: he used to go, he was going. Gorelova (2002) p. 292. REVIEW.'}
+  allomorphs:
+  - {form: mbihe}
+- id: lexeme:indahūn
+  pos: NOUN
+  gloss: {en: dog}
+  form: indahūn
+  spelled: {mnc-Mong/standard: [ᡳᠨᡩᠠᡥᡡᠨ], mnc-Latn/mollendorff: [indahūn]}
+- id: lexeme:inenggi
+  pos: NOUN
+  gloss: {en: day}
+  form: inenggi
+  spelled: {mnc-Mong/standard: [ᡳᠨᡝᠩᡤᡳ], mnc-Latn/mollendorff: [inenggi]}
+- id: lexeme:injembi
+  pos: VERB
+  classes: [e]
+  gloss: {en: 'to laugh, to smile'}
+  form: inje
+  spelled: {mnc-Mong/standard: [ᡳᠨᠵᡝᠮᠪᡳ], mnc-Latn/mollendorff: [injembi]}
+- id: lexeme:inu
+  pos: ADV
+  gloss: {en: 'also, too; yes; indeed'}
+  notes: {en: 'bi inu genembi: I''m going too. inu: yes, it is so. Gorelova (2002) pp. 369-370. REVIEW.'}
+  form: inu
+  spelled: {mnc-Mong/standard: [ᡳᠨᡠ], mnc-Latn/mollendorff: [inu]}
+- id: lexeme:ipt
+  realises: {Aspect: Imp, VerbForm: Part}
+  'on': {at: after, pos: [VERB]}
+  gloss: {en: '-ra, -re, -ro: does, will do; who does (the imperfect participle)'}
+  notes: {en: 'genere niyalma: a man who goes, a man who will go. -re after a stem in i or u (tacire, yabure), as after e. Gorelova (2002) pp. 95-96, 254. REVIEW.'}
+  allomorphs:
+  - {form: re, after: {endsIn: '{I}'}}
+  - {form: re, after: {class: e}}
+  - {form: ro, after: {class: o}}
+  - {form: ra}
+- id: lexeme:isinambi
+  pos: VERB
+  gloss: {en: 'to arrive (there), to reach'}
+  notes: {en: Gorelova (2002) p. 96. REVIEW.}
+  form: isina
+  spelled: {mnc-Mong/standard: [ᡳᠰᡳᠨᠠᠮᠪᡳ], mnc-Latn/mollendorff: [isinambi]}
+- id: lexeme:isinjimbi
+  pos: VERB
+  gloss: {en: to arrive (here)}
+  form: isinji
+  spelled: {mnc-Mong/standard: [ᡳᠰᡳᠨᠵᡳᠮᠪᡳ], mnc-Latn/mollendorff: [isinjimbi]}
+- id: lexeme:ja
+  pos: ADJ
+  gloss: {en: easy; cheap}
+  form: ja
+  spelled: {mnc-Mong/standard: [ᠵᠠ], mnc-Latn/mollendorff: [ja]}
+- id: lexeme:jabumbi
+  pos: VERB
+  gloss: {en: to answer}
+  form: jabu
+  spelled: {mnc-Mong/standard: [ᠵᠠᠪᡠᠮᠪᡳ], mnc-Latn/mollendorff: [jabumbi]}
+- id: lexeme:jafambi
+  pos: VERB
+  gloss: {en: 'to take hold of, to catch'}
+  form: jafa
+  spelled: {mnc-Mong/standard: [ᠵᠠᡶᠠᠮᠪᡳ], mnc-Latn/mollendorff: [jafambi]}
+- id: lexeme:jai
+  pos: CCONJ
+  gloss: {en: and; then; second}
+  notes: {en: 'X jai Y: X and Y. Gorelova (2002) p. 471. REVIEW.'}
+  form: jai
+  spelled: {mnc-Mong/standard: [ᠵᠠᡳ], mnc-Latn/mollendorff: [jai]}
+- id: lexeme:jakan
+  pos: ADV
+  gloss: {en: 'just now, recently'}
+  notes: {en: Gorelova (2002) p. 334. REVIEW.}
+  form: jakan
+  spelled: {mnc-Mong/standard: [ᠵᠠᡴᠠᠨ], mnc-Latn/mollendorff: [jakan]}
+- id: lexeme:jakūn
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: eight}
+  notes: {en: Gorelova (2002) pp. 201-203. REVIEW.}
+  form: jakūn
+  spelled: {mnc-Mong/standard: [ᠵᠠᡴᡡᠨ], mnc-Latn/mollendorff: [jakūn]}
+- id: lexeme:jalin
+  pos: ADP
+  gloss: {en: 'for, for the sake of'}
+  notes: {en: 'sini jalin: for you. Gorelova (2002) p. 345. REVIEW.'}
+  form: jalin
+  spelled: {mnc-Mong/standard: [ᠵᠠᠯᡳᠨ], mnc-Latn/mollendorff: [jalin]}
+- id: lexeme:je
+  pos: INTJ
+  gloss: {en: 'yes (I hear, I obey)'}
+  form: je
+  spelled: {mnc-Mong/standard: [ᠵᡝ], mnc-Latn/mollendorff: [je]}
+- id: lexeme:jembi
+  pos: VERB
+  classes: [e, ke]
+  gloss: {en: to eat}
+  notes: {en: 'Gorelova (2002) pp. 255, 298. REVIEW.'}
+  form: je
+  spelled: {mnc-Mong/standard: [ᠵᡝᠮᠪᡳ], mnc-Latn/mollendorff: [jembi]}
+  forms:
+  - {feats: {Aspect: Imp, VerbForm: Part}, stem: jete, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Mood: Imp, VerbForm: Fin}, form: jefu, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+- id: lexeme:jenggulen
+  pos: PROPN
+  gloss: {en: Jenggulen (the second of the three maidens)}
+  form: Jenggulen
+  spelled: {mnc-Mong/standard: [ᠵᡝᠩᡤᡠᠯᡝᠨ], mnc-Latn/mollendorff: [Jenggulen]}
+- id: lexeme:jiha
+  pos: NOUN
+  gloss: {en: 'money, coin'}
+  form: jiha
+  spelled: {mnc-Mong/standard: [ᠵᡳᡥᠠ], mnc-Latn/mollendorff: [jiha]}
+- id: lexeme:jimbi
+  pos: VERB
+  classes: [e]
+  gloss: {en: to come}
+  notes: {en: 'Gorelova (2002) pp. 255, 299. REVIEW.'}
+  form: ji
+  spelled: {mnc-Mong/standard: [ᠵᡳᠮᠪᡳ], mnc-Latn/mollendorff: [jimbi]}
+  forms:
+  - {feats: {Aspect: Imp, VerbForm: Part}, stem: jide, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Mood: Imp, VerbForm: Fin}, form: jio, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+- id: lexeme:jugūn
+  pos: NOUN
+  gloss: {en: 'road, way'}
+  form: jugūn
+  spelled: {mnc-Mong/standard: [ᠵᡠᡤᡡᠨ], mnc-Latn/mollendorff: [jugūn]}
+- id: lexeme:jui
+  pos: NOUN
+  gloss: {en: child; son}
+  form: jui
+  spelled: {mnc-Mong/standard: [ᠵᡠᡳ], mnc-Latn/mollendorff: [jui]}
+- id: lexeme:julergi
+  pos: NOUN
+  gloss: {en: the front; the south}
+  form: julergi
+  spelled: {mnc-Mong/standard: [ᠵᡠᠯᡝᡵᡤᡳ], mnc-Latn/mollendorff: [julergi]}
+- id: lexeme:julgei
+  pos: ADV
+  gloss: {en: 'in old times, long ago'}
+  form: julgei
+  spelled: {mnc-Mong/standard: [ᠵᡠᠯᡤᡝᡳ], mnc-Latn/mollendorff: [julgei]}
+- id: lexeme:jus
+  realises: {Mood: Jus, VerbForm: Fin}
+  'on': {at: after, pos: [VERB]}
+  gloss: {en: '-kini: let him, may she, may they'}
+  notes: {en: 'genekini: let him go. Gorelova (2002) pp. 300-301. REVIEW.'}
+  allomorphs:
+  - {form: kini}
+- id: lexeme:juwan
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: ten}
+  notes: {en: Gorelova (2002) pp. 201-203. REVIEW.}
+  form: juwan
+  spelled: {mnc-Mong/standard: [ᠵᡠᠸᠠᠨ], mnc-Latn/mollendorff: [juwan]}
+- id: lexeme:juwe
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: two}
+  notes: {en: Gorelova (2002) pp. 201-203. REVIEW.}
+  form: juwe
+  spelled: {mnc-Mong/standard: [ᠵᡠᠸᡝ], mnc-Latn/mollendorff: [juwe]}
+- id: lexeme:kai
+  pos: PART
+  gloss: {en: 'indeed, surely (stressing what is said)'}
+  notes: {en: Gorelova (2002) p. 369. REVIEW.}
+  form: kai
+  spelled: {mnc-Mong/standard: [ᡴᠠᡳ], mnc-Latn/mollendorff: [kai]}
+- id: lexeme:kemuni
+  pos: ADV
+  gloss: {en: 'still, yet; always'}
+  notes: {en: Gorelova (2002) p. 471. REVIEW.}
+  form: kemuni
+  spelled: {mnc-Mong/standard: [ᡴᡝᠮᡠᠨᡳ], mnc-Latn/mollendorff: [kemuni]}
+- id: lexeme:kesike
+  pos: NOUN
+  gloss: {en: cat}
+  form: kesike
+  spelled: {mnc-Mong/standard: [ᡴᡝᠰᡳᡴᡝ], mnc-Latn/mollendorff: [kesike]}
+- id: lexeme:komso
+  pos: ADJ
+  gloss: {en: 'little, few'}
+  form: komso
+  spelled: {mnc-Mong/standard: [ᡴᠣᠮᠰᠣ], mnc-Latn/mollendorff: [komso]}
+- id: lexeme:kooli
+  pos: NOUN
+  gloss: {en: 'rule, custom, law'}
+  form: kooli
+  spelled: {mnc-Mong/standard: [ᡴᠣᠣᠯᡳ], mnc-Latn/mollendorff: [kooli]}
+- id: lexeme:labdu
+  pos: ADJ
+  gloss: {en: 'much, many'}
+  form: labdu
+  spelled: {mnc-Mong/standard: [ᠯᠠᠪᡩᡠ], mnc-Latn/mollendorff: [labdu]}
+- id: lexeme:lamun
+  pos: ADJ
+  gloss: {en: blue}
+  form: lamun
+  spelled: {mnc-Mong/standard: [ᠯᠠᠮᡠᠨ], mnc-Latn/mollendorff: [lamun]}
+- id: lexeme:mafa
+  pos: NOUN
+  gloss: {en: grandfather; ancestor}
+  form: mafa
+  spelled: {mnc-Mong/standard: [ᠮᠠᡶᠠ], mnc-Latn/mollendorff: [mafa]}
+- id: lexeme:mahala
+  pos: NOUN
+  gloss: {en: 'hat, cap'}
+  form: mahala
+  spelled: {mnc-Mong/standard: [ᠮᠠᡥᠠᠯᠠ], mnc-Latn/mollendorff: [mahala]}
+- id: lexeme:mama
+  pos: NOUN
+  gloss: {en: grandmother}
+  form: mama
+  spelled: {mnc-Mong/standard: [ᠮᠠᠮᠠ], mnc-Latn/mollendorff: [mama]}
+- id: lexeme:mangga
+  pos: ADJ
+  gloss: {en: 'hard, difficult; good at'}
+  form: mangga
+  spelled: {mnc-Mong/standard: [ᠮᠠᠩᡤᠠ], mnc-Latn/mollendorff: [mangga]}
+- id: lexeme:manju
+  pos: PROPN
+  gloss: {en: 'Manchu (the people, their land)'}
+  form: Manju
+  spelled: {mnc-Mong/standard: [ᠮᠠᠨᠵᡠ], mnc-Latn/mollendorff: [Manju]}
+- id: lexeme:marimbi
+  pos: VERB
+  gloss: {en: 'to go back, to return'}
+  notes: {en: Gorelova (2002) p. 96. REVIEW.}
+  form: mari
+  spelled: {mnc-Mong/standard: [ᠮᠠᡵᡳᠮᠪᡳ], mnc-Latn/mollendorff: [marimbi]}
+- id: lexeme:mederi
+  pos: NOUN
+  gloss: {en: sea}
+  form: mederi
+  spelled: {mnc-Mong/standard: [ᠮᡝᡩᡝᡵᡳ], mnc-Latn/mollendorff: [mederi]}
+- id: lexeme:mergen
+  pos: ADJ
+  gloss: {en: wise; skilled (a skilled hunter or archer)}
+  form: mergen
+  spelled: {mnc-Mong/standard: [ᠮᡝᡵᡤᡝᠨ], mnc-Latn/mollendorff: [mergen]}
+- id: lexeme:minggan
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: thousand}
+  notes: {en: Gorelova (2002) pp. 201-203. REVIEW.}
+  form: minggan
+  spelled: {mnc-Mong/standard: [ᠮᡳᠩᡤᠠᠨ], mnc-Latn/mollendorff: [minggan]}
+- id: lexeme:monggo
+  pos: PROPN
+  gloss: {en: Mongol}
+  form: Monggo
+  spelled: {mnc-Mong/standard: [ᠮᠣᠩᡤᠣ], mnc-Latn/mollendorff: [Monggo]}
+- id: lexeme:moo
+  pos: NOUN
+  gloss: {en: tree; wood}
+  image: {file: ../../courses/images/tree.svg, license: CC0-1.0, provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
+  form: moo
+  spelled: {mnc-Mong/standard: [ᠮᠣᠣ], mnc-Latn/mollendorff: [moo]}
+- id: lexeme:morin
+  pos: NOUN
+  gloss: {en: horse}
+  form: morin
+  spelled: {mnc-Mong/standard: [ᠮᠣᡵᡳᠨ], mnc-Latn/mollendorff: [morin]}
+- id: lexeme:mujilen
+  pos: NOUN
+  gloss: {en: 'heart, mind'}
+  form: mujilen
+  spelled: {mnc-Mong/standard: [ᠮᡠᠵᡳᠯᡝᠨ], mnc-Latn/mollendorff: [mujilen]}
+- id: lexeme:muke
+  pos: NOUN
+  gloss: {en: water}
+  image: {file: ../../courses/images/water.svg, license: CC0-1.0, provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
+  form: muke
+  spelled: {mnc-Mong/standard: [ᠮᡠᡴᡝ], mnc-Latn/mollendorff: [muke]}
+- id: lexeme:muse
+  pos: PRON
+  feats: {PronType: Prs}
+  gloss: {en: we (you and I)}
+  notes: {en: Gorelova (2002) p. 216. REVIEW.}
+  form: muse
+  citation: {Case: Nom}
+  spelled: {mnc-Mong/standard: [ᠮᡠᠰᡝ], mnc-Latn/mollendorff: [muse]}
+  forms:
+  - {feats: {Case: Gen}, form: musei, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Dat}, form: musede, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Acc}, form: musebe, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Abl}, form: museci, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+- id: lexeme:mutembi
+  pos: VERB
+  classes: [e]
+  gloss: {en: 'to be able, can'}
+  form: mute
+  spelled: {mnc-Mong/standard: [ᠮᡠᡨᡝᠮᠪᡳ], mnc-Latn/mollendorff: [mutembi]}
+- id: lexeme:na
+  pos: NOUN
+  gloss: {en: 'earth, ground, land'}
+  form: na
+  spelled: {mnc-Mong/standard: [ᠨᠠ], mnc-Latn/mollendorff: [na]}
+- id: lexeme:nadan
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: seven}
+  notes: {en: Gorelova (2002) pp. 201-203. REVIEW.}
+  form: nadan
+  spelled: {mnc-Mong/standard: [ᠨᠠᡩᠠᠨ], mnc-Latn/mollendorff: [nadan]}
+- id: lexeme:neg.ipt
+  realises: {Aspect: Imp, Polarity: Neg, VerbForm: Part}
+  'on': {at: after, pos: [VERB]}
+  gloss: {en: '-rakū: does not, will not'}
+  notes: {en: 'generakū: I don''t go, he won''t go. The imperfect participle and akū, written as one word. Gorelova (2002) pp. 260-261. REVIEW.'}
+  allomorphs:
+  - {form: rakū}
+- id: lexeme:neg.prf
+  realises: {Aspect: Perf, Polarity: Neg, VerbForm: Part}
+  'on': {at: after, pos: [VERB]}
+  gloss: {en: '-hakū, -hekū: did not, has not'}
+  notes: {en: 'genehekū: he did not go, he hasn''t gone. The perfect participle and akū, written as one word; a perfect in -ka or -ke turns its k into h (tucike, tucihekū; dosika, dosihakū). Gorelova (2002)
+      p. 261. REVIEW.'}
+  allomorphs:
+  - {form: hekū, after: {class: e}}
+  - {form: hekū, after: {class: ke}}
+  - {form: hakū}
+- id: lexeme:ni
+  pos: PART
+  gloss: {en: 'what then? (a question or an exclamation)'}
+  notes: {en: 'si ni? and you? Gorelova (2002) pp. 322-324. REVIEW.'}
+  form: ni
+  spelled: {mnc-Mong/standard: [ᠨᡳ], mnc-Latn/mollendorff: [ni]}
+- id: lexeme:nikan
+  pos: PROPN
+  gloss: {en: Chinese (Han Chinese)}
+  form: Nikan
+  spelled: {mnc-Mong/standard: [ᠨᡳᡴᠠᠨ], mnc-Latn/mollendorff: [Nikan]}
+- id: lexeme:nimaha
+  pos: NOUN
+  gloss: {en: fish}
+  image: {file: ../../courses/images/fish.svg, license: CC0-1.0, provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
+  form: nimaha
+  spelled: {mnc-Mong/standard: [ᠨᡳᠮᠠᡥᠠ], mnc-Latn/mollendorff: [nimaha]}
+- id: lexeme:nimanggi
+  pos: NOUN
+  gloss: {en: snow}
+  form: nimanggi
+  spelled: {mnc-Mong/standard: [ᠨᡳᠮᠠᠩᡤᡳ], mnc-Latn/mollendorff: [nimanggi]}
+- id: lexeme:nimarambi
+  pos: VERB
+  gloss: {en: to snow}
+  notes: {en: 'nimanggi nimarambi: it snows. REVIEW.'}
+  form: nimara
+  spelled: {mnc-Mong/standard: [ᠨᡳᠮᠠᡵᠠᠮᠪᡳ], mnc-Latn/mollendorff: [nimarambi]}
+- id: lexeme:ningge
+  pos: PRON
+  gloss: {en: 'the one, the one that is (after a word)'}
+  notes: {en: 'mini ningge: mine; sain ningge: a good one. Gorelova (2002) pp. 153-154. REVIEW.'}
+  form: ningge
+  spelled: {mnc-Mong/standard: [ᠨᡳᠩᡤᡝ], mnc-Latn/mollendorff: [ningge]}
+- id: lexeme:ninggun
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: six}
+  notes: {en: Gorelova (2002) pp. 201-203. REVIEW.}
+  form: ninggun
+  spelled: {mnc-Mong/standard: [ᠨᡳᠩᡤᡠᠨ], mnc-Latn/mollendorff: [ninggun]}
+- id: lexeme:nio
+  pos: PART
+  feats: {PartType: Int}
+  gloss: {en: 'isn''t it? (a yes-or-no question after a noun)'}
+  notes: {en: 'si Manju niyalma nio? Are you a Manchu? Written apart. Gorelova (2002) p. 324. REVIEW.'}
+  form: nio
+  spelled: {mnc-Mong/standard: [ᠨᡳᠣ], mnc-Latn/mollendorff: [nio]}
+- id: lexeme:niowanggiyan
+  pos: ADJ
+  gloss: {en: green}
+  form: niowanggiyan
+  spelled: {mnc-Mong/standard: [ᠨᡳᠣᠸᠠᠩᡤᡳᠶᠠᠨ], mnc-Latn/mollendorff: [niowanggiyan]}
+- id: lexeme:niru
+  pos: NOUN
+  gloss: {en: arrow; company (of a banner)}
+  form: niru
+  spelled: {mnc-Mong/standard: [ᠨᡳᡵᡠ], mnc-Latn/mollendorff: [niru]}
+- id: lexeme:niyalma
+  pos: NOUN
+  classes: [pl-sa]
+  gloss: {en: 'person, man; people'}
+  form: niyalma
+  spelled: {mnc-Mong/standard: [ᠨᡳᠶᠠᠯᠮᠠ], mnc-Latn/mollendorff: [niyalma]}
+- id: lexeme:niyamniyambi
+  pos: VERB
+  gloss: {en: to shoot from horseback}
+  form: niyamniya
+  spelled: {mnc-Mong/standard: [ᠨᡳᠶᠠᠮᠨᡳᠶᠠᠮᠪᡳ], mnc-Latn/mollendorff: [niyamniyambi]}
+- id: lexeme:non
+  pos: NOUN
+  gloss: {en: younger sister}
+  form: non
+  spelled: {mnc-Mong/standard: [ᠨᠣᠨ], mnc-Latn/mollendorff: [non]}
+- id: lexeme:nunggembi
+  pos: VERB
+  classes: [e]
+  gloss: {en: to swallow}
+  form: nungge
+  spelled: {mnc-Mong/standard: [ᠨᡠᠩᡤᡝᠮᠪᡳ], mnc-Latn/mollendorff: [nunggembi]}
+- id: lexeme:nure
+  pos: NOUN
+  gloss: {en: 'wine, liquor'}
+  form: nure
+  spelled: {mnc-Mong/standard: [ᠨᡠᡵᡝ], mnc-Latn/mollendorff: [nure]}
+- id: lexeme:nurgaci
+  pos: PROPN
+  gloss: {en: Nurhaci (the founder of the Qing)}
+  form: Nurgaci
+  spelled: {mnc-Mong/standard: [ᠨᡠᡵᡤᠠᠴᡳ], mnc-Latn/mollendorff: [Nurgaci]}
+- id: lexeme:o
+  pos: PART
+  'on': {at: after, outside: [VerbForm, Polarity]}
+  feats: {PartType: Int}
+  gloss: {en: '-o, -n: a yes-or-no question'}
+  notes: {en: 'genembio? are you going? bio? is there? After -kū it is -n: generakūn? aren''t you going? Gorelova (2002) pp. 323-324. REVIEW.'}
+  allomorphs:
+  - {form: n, after: {endsIn: kū}}
+  - {form: o}
+- id: lexeme:ombi
+  pos: VERB
+  classes: [o]
+  gloss: {en: 'to become, to be; to be possible, may'}
+  notes: {en: 'geneci ombi: you may go. ojorakū: it won''t do, you mustn''t. Gorelova (2002) pp. 255, 298. REVIEW.'}
+  form: o
+  spelled: {mnc-Mong/standard: [ᠣᠮᠪᡳ], mnc-Latn/mollendorff: [ombi]}
+  forms:
+  - {feats: {Aspect: Imp, VerbForm: Part}, stem: ojo, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Mood: Imp, VerbForm: Fin}, form: oso, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+- id: lexeme:omimbi
+  pos: VERB
+  gloss: {en: to drink}
+  notes: {en: Gorelova (2002) p. 96. REVIEW.}
+  form: omi
+  spelled: {mnc-Mong/standard: [ᠣᠮᡳᠮᠪᡳ], mnc-Latn/mollendorff: [omimbi]}
+- id: lexeme:omo
+  pos: NOUN
+  gloss: {en: 'lake, pond'}
+  image: {file: ../../courses/images/waves.svg, license: CC0-1.0, provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
+  form: omo
+  spelled: {mnc-Mong/standard: [ᠣᠮᠣ], mnc-Latn/mollendorff: [omo]}
+- id: lexeme:onggolo
+  pos: ADP
+  gloss: {en: before}
+  notes: {en: 'jidere onggolo: before he comes. Gorelova (2002) pp. 283-284. REVIEW.'}
+  form: onggolo
+  spelled: {mnc-Mong/standard: [ᠣᠩᡤᠣᠯᠣ], mnc-Latn/mollendorff: [onggolo]}
+- id: lexeme:opt
+  realises: {Mood: Opt, VerbForm: Fin}
+  'on': {at: after, pos: [VERB]}
+  gloss: {en: '-ki: let me, let us; with sembi: want to'}
+  notes: {en: 'geneki: let''s go. geneki sembi: I want to go. Gorelova (2002) pp. 293-294. REVIEW.'}
+  allomorphs:
+  - {form: ki}
+- id: lexeme:orin
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: twenty}
+  notes: {en: Gorelova (2002) pp. 201-203. REVIEW.}
+  form: orin
+  spelled: {mnc-Mong/standard: [ᠣᡵᡳᠨ], mnc-Latn/mollendorff: [orin]}
+- id: lexeme:osohon
+  pos: ADJ
+  gloss: {en: 'small (of a kind), young (the youngest)'}
+  form: osohon
+  spelled: {mnc-Mong/standard: [ᠣᠰᠣᡥᠣᠨ], mnc-Latn/mollendorff: [osohon]}
+- id: lexeme:pl
+  realises: {Number: Plur}
+  'on': {at: after, pos: [NOUN]}
+  gloss: {en: '-sa, -se, -si, -ta, -te: plural (of people)'}
+  notes: {en: 'Only some words for people take it: ambasa (officials), hahasi (men), ahūta (elder brothers). Most nouns say many with no ending. Gorelova (2002) pp. 134-137. REVIEW.'}
+  allomorphs:
+  - {form: se, after: {class: pl-se}}
+  - {form: si, after: {class: pl-si}}
+  - {form: ta, after: {class: pl-ta}}
+  - {form: te, after: {class: pl-te}}
+  - {form: sa}
+- id: lexeme:prf
+  realises: {Aspect: Perf, VerbForm: Part}
+  'on': {at: after, pos: [VERB]}
+  gloss: {en: '-ha, -he, -ho: did, has done; who did (the perfect participle)'}
+  notes: {en: 'genehe: went, has gone; jihe niyalma: the man who came. -ha after a, ū, -he after e, -ho after o; some verbs take -ka, -ke, -ko (jeke: ate). Gorelova (2002) pp. 95-96, 255-256. REVIEW.'}
+  allomorphs:
+  - {form: ka, after: {class: ka}}
+  - {form: ke, after: {class: ke}}
+  - {form: ko, after: {class: ko}}
+  - {form: he, after: {class: e}}
+  - {form: ho, after: {class: o}}
+  - {form: ha}
+- id: lexeme:sabumbi
+  pos: VERB
+  gloss: {en: to see}
+  form: sabu
+  spelled: {mnc-Mong/standard: [ᠰᠠᠪᡠᠮᠪᡳ], mnc-Latn/mollendorff: [sabumbi]}
+- id: lexeme:sahaliyan
+  pos: ADJ
+  gloss: {en: black}
+  form: sahaliyan
+  spelled: {mnc-Mong/standard: [ᠰᠠᡥᠠᠯᡳᠶᠠᠨ], mnc-Latn/mollendorff: [sahaliyan]}
+- id: lexeme:saikan
+  pos: ADJ
+  gloss: {en: 'beautiful, pretty'}
+  form: saikan
+  spelled: {mnc-Mong/standard: [ᠰᠠᡳᡴᠠᠨ], mnc-Latn/mollendorff: [saikan]}
+- id: lexeme:sain
+  pos: ADJ
+  gloss: {en: 'good, well; fine'}
+  form: sain
+  spelled: {mnc-Mong/standard: [ᠰᠠᡳᠨ], mnc-Latn/mollendorff: [sain]}
+- id: lexeme:saiyūn
+  pos: INTJ
+  gloss: {en: 'how are you? (are you well?)'}
+  notes: {en: 'The question form of sain (good, well): si saiyūn? Answer: sain, bi sain. Gorelova (2002) p. 322. REVIEW.'}
+  form: saiyūn
+  spelled: {mnc-Mong/standard: [ᠰᠠᡳᠶᡡᠨ], mnc-Latn/mollendorff: [saiyūn]}
+- id: lexeme:sakda
+  pos: ADJ
+  gloss: {en: old (of people)}
+  form: sakda
+  spelled: {mnc-Mong/standard: [ᠰᠠᡴᡩᠠ], mnc-Latn/mollendorff: [sakda]}
+- id: lexeme:saksaha
+  pos: NOUN
+  gloss: {en: magpie}
+  form: saksaha
+  spelled: {mnc-Mong/standard: [ᠰᠠᡴᠰᠠᡥᠠ], mnc-Latn/mollendorff: [saksaha]}
+- id: lexeme:sambi
+  pos: VERB
+  gloss: {en: to know (a thing)}
+  notes: {en: Gorelova (2002) p. 270. REVIEW.}
+  form: sa
+  spelled: {mnc-Mong/standard: [ᠰᠠᠮᠪᡳ], mnc-Latn/mollendorff: [sambi]}
+- id: lexeme:sargan
+  pos: NOUN
+  gloss: {en: 'wife, woman'}
+  notes: {en: 'sargan jui: a girl, a daughter. REVIEW.'}
+  form: sargan
+  spelled: {mnc-Mong/standard: [ᠰᠠᡵᡤᠠᠨ], mnc-Latn/mollendorff: [sargan]}
+- id: lexeme:se
+  pos: NOUN
+  gloss: {en: 'age, years (of age)'}
+  notes: {en: 'i gūsin se: he is thirty. REVIEW.'}
+  form: se
+  spelled: {mnc-Mong/standard: [ᠰᡝ], mnc-Latn/mollendorff: [se]}
+- id: lexeme:sefu
+  pos: NOUN
+  gloss: {en: 'teacher, master'}
+  image: {file: ../../courses/images/teacher.svg, license: CC0-1.0, provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
+  form: sefu
+  spelled: {mnc-Mong/standard: [ᠰᡝᡶᡠ], mnc-Latn/mollendorff: [sefu]}
+- id: lexeme:sejen
+  pos: NOUN
+  gloss: {en: 'cart, carriage'}
+  form: sejen
+  spelled: {mnc-Mong/standard: [ᠰᡝᠵᡝᠨ], mnc-Latn/mollendorff: [sejen]}
+- id: lexeme:sembi
+  pos: VERB
+  classes: [e]
+  gloss: {en: 'to say; to call, to be called'}
+  notes: {en: 'X seme: saying X, that X. geneki sembi: he wants to go. Manju sembi: it is called Manchu. Norman (1978) p. 236. REVIEW.'}
+  form: se
+  spelled: {mnc-Mong/standard: [ᠰᡝᠮᠪᡳ], mnc-Latn/mollendorff: [sembi]}
+- id: lexeme:si
+  pos: PRON
+  feats: {PronType: Prs}
+  gloss: {en: you (one person)}
+  notes: {en: Gorelova (2002) p. 216. REVIEW.}
+  form: si
+  citation: {Case: Nom}
+  spelled: {mnc-Mong/standard: [ᠰᡳ], mnc-Latn/mollendorff: [si]}
+  forms:
+  - {feats: {Case: Gen}, form: sini, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Dat}, form: sinde, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Acc}, form: simbe, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Abl}, form: sinci, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+- id: lexeme:sikse
+  pos: ADV
+  gloss: {en: yesterday}
+  notes: {en: 'Gorelova (2002) pp. 327, 334. REVIEW.'}
+  form: sikse
+  spelled: {mnc-Mong/standard: [ᠰᡳᡴᠰᡝ], mnc-Latn/mollendorff: [sikse]}
+- id: lexeme:sindambi
+  pos: VERB
+  gloss: {en: 'to put, to place'}
+  notes: {en: Gorelova (2002) p. 96. REVIEW.}
+  form: sinda
+  spelled: {mnc-Mong/standard: [ᠰᡳᠨᡩᠠᠮᠪᡳ], mnc-Latn/mollendorff: [sindambi]}
+- id: lexeme:solho
+  pos: PROPN
+  gloss: {en: 'Korean, Korea'}
+  form: Solho
+  spelled: {mnc-Mong/standard: [ᠰᠣᠯᡥᠣ], mnc-Latn/mollendorff: [Solho]}
+- id: lexeme:songgombi
+  pos: VERB
+  classes: [o]
+  gloss: {en: 'to cry, to weep'}
+  notes: {en: Gorelova (2002) p. 324. REVIEW.}
+  form: songgo
+  spelled: {mnc-Mong/standard: [ᠰᠣᠩᡤᠣᠮᠪᡳ], mnc-Latn/mollendorff: [songgombi]}
+- id: lexeme:sun
+  pos: NOUN
+  gloss: {en: milk}
+  form: sun
+  spelled: {mnc-Mong/standard: [ᠰᡠᠨ], mnc-Latn/mollendorff: [sun]}
+- id: lexeme:sunja
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: five}
+  notes: {en: Gorelova (2002) pp. 201-203. REVIEW.}
+  form: sunja
+  spelled: {mnc-Mong/standard: [ᠰᡠᠨᠵᠠ], mnc-Latn/mollendorff: [sunja]}
+- id: lexeme:susai
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: fifty}
+  notes: {en: Gorelova (2002) pp. 201-203. REVIEW.}
+  form: susai
+  spelled: {mnc-Mong/standard: [ᠰᡠᠰᠠᡳ], mnc-Latn/mollendorff: [susai]}
+- id: lexeme:suwayan
+  pos: ADJ
+  gloss: {en: yellow}
+  form: suwayan
+  spelled: {mnc-Mong/standard: [ᠰᡠᠸᠠᠶᠠᠨ], mnc-Latn/mollendorff: [suwayan]}
+- id: lexeme:suwe
+  pos: PRON
+  feats: {PronType: Prs}
+  gloss: {en: you (several)}
+  notes: {en: Gorelova (2002) p. 216. REVIEW.}
+  form: suwe
+  citation: {Case: Nom}
+  spelled: {mnc-Mong/standard: [ᠰᡠᠸᡝ], mnc-Latn/mollendorff: [suwe]}
+  forms:
+  - {feats: {Case: Gen}, form: suweni, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Dat}, form: suwende, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Acc}, form: suwembe, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Abl}, form: suwenci, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+- id: lexeme:tacibumbi
+  pos: VERB
+  gloss: {en: to teach}
+  form: tacibu
+  spelled: {mnc-Mong/standard: [ᡨᠠᠴᡳᠪᡠᠮᠪᡳ], mnc-Latn/mollendorff: [tacibumbi]}
+- id: lexeme:tacimbi
+  pos: VERB
+  gloss: {en: 'to learn, to study'}
+  notes: {en: Gorelova (2002) p. 96. REVIEW.}
+  form: taci
+  spelled: {mnc-Mong/standard: [ᡨᠠᠴᡳᠮᠪᡳ], mnc-Latn/mollendorff: [tacimbi]}
+- id: lexeme:takambi
+  pos: VERB
+  gloss: {en: 'to know (someone), to recognize'}
+  notes: {en: Gorelova (2002) p. 298. REVIEW.}
+  form: taka
+  spelled: {mnc-Mong/standard: [ᡨᠠᡴᠠᠮᠪᡳ], mnc-Latn/mollendorff: [takambi]}
+  forms:
+  - {feats: {Mood: Imp, VerbForm: Fin}, form: takasu, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+- id: lexeme:tanggū
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: hundred}
+  notes: {en: Gorelova (2002) pp. 201-203. REVIEW.}
+  form: tanggū
+  spelled: {mnc-Mong/standard: [ᡨᠠᠩᡤᡡ], mnc-Latn/mollendorff: [tanggū]}
+- id: lexeme:tasha
+  pos: NOUN
+  gloss: {en: tiger}
+  form: tasha
+  spelled: {mnc-Mong/standard: [ᡨᠠᠰᡥᠠ], mnc-Latn/mollendorff: [tasha]}
+- id: lexeme:te
+  pos: ADV
+  gloss: {en: now}
+  notes: {en: Gorelova (2002) p. 327. REVIEW.}
+  form: te
+  spelled: {mnc-Mong/standard: [ᡨᡝ], mnc-Latn/mollendorff: [te]}
+- id: lexeme:tebumbi
+  pos: VERB
+  classes: [e]
+  gloss: {en: to seat; to put (in)}
+  form: tebu
+  spelled: {mnc-Mong/standard: [ᡨᡝᠪᡠᠮᠪᡳ], mnc-Latn/mollendorff: [tebumbi]}
+- id: lexeme:teile
+  pos: ADP
+  gloss: {en: only}
+  notes: {en: 'emu teile: only one. Gorelova (2002) pp. 346, 351. REVIEW.'}
+  form: teile
+  spelled: {mnc-Mong/standard: [ᡨᡝᡳᠯᡝ], mnc-Latn/mollendorff: [teile]}
+- id: lexeme:tembi
+  pos: VERB
+  classes: [e]
+  gloss: {en: to sit; to live (somewhere)}
+  form: te
+  spelled: {mnc-Mong/standard: [ᡨᡝᠮᠪᡳ], mnc-Latn/mollendorff: [tembi]}
+- id: lexeme:teni
+  pos: ADV
+  gloss: {en: 'just, only then'}
+  notes: {en: Gorelova (2002) p. 327. REVIEW.}
+  form: teni
+  spelled: {mnc-Mong/standard: [ᡨᡝᠨᡳ], mnc-Latn/mollendorff: [teni]}
+- id: lexeme:tere
+  pos: PRON
+  feats: {PronType: Dem}
+  gloss: {en: 'that; that one; he, she'}
+  notes: {en: Gorelova (2002) p. 217. REVIEW.}
+  form: tere
+  citation: {Case: Nom}
+  spelled: {mnc-Mong/standard: [ᡨᡝᡵᡝ], mnc-Latn/mollendorff: [tere]}
+  forms:
+  - {feats: {Case: Gen}, form: terei, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Dat}, form: tede, status: listed, free: true, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Dat}, form: terede, status: listed, free: true, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Acc}, form: terebe, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Abl}, form: tereci, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+- id: lexeme:tese
+  pos: PRON
+  feats: {PronType: Dem}
+  gloss: {en: those (people); they}
+  notes: {en: Gorelova (2002) p. 217. REVIEW.}
+  form: tese
+  citation: {Case: Nom}
+  spelled: {mnc-Mong/standard: [ᡨᡝᠰᡝ], mnc-Latn/mollendorff: [tese]}
+  forms:
+  - {feats: {Case: Gen}, form: tesei, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Dat}, form: tesede, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Acc}, form: tesebe, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Abl}, form: teseci, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+- id: lexeme:teyembi
+  pos: VERB
+  classes: [e]
+  gloss: {en: to rest}
+  form: teye
+  spelled: {mnc-Mong/standard: [ᡨᡝᠶᡝᠮᠪᡳ], mnc-Latn/mollendorff: [teyembi]}
+- id: lexeme:tokso
+  pos: NOUN
+  gloss: {en: village}
+  form: tokso
+  spelled: {mnc-Mong/standard: [ᡨᠣᡴᠰᠣ], mnc-Latn/mollendorff: [tokso]}
+- id: lexeme:tomombi
+  pos: VERB
+  classes: [o]
+  gloss: {en: 'to nest, to dwell'}
+  form: tomo
+  spelled: {mnc-Mong/standard: [ᡨᠣᠮᠣᠮᠪᡳ], mnc-Latn/mollendorff: [tomombi]}
+- id: lexeme:tuba
+  pos: PRON
+  feats: {PronType: Dem}
+  gloss: {en: 'that place, there'}
+  notes: {en: 'tubade: there, in that place; tubaci: from there. Gorelova (2002) p. 218. REVIEW.'}
+  form: tuba
+  citation: {Case: Nom}
+  spelled: {mnc-Mong/standard: [ᡨᡠᠪᠠ], mnc-Latn/mollendorff: [tuba]}
+  forms:
+  - {feats: {Case: Dat}, form: tubade, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Abl}, form: tubaci, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+- id: lexeme:tubihe
+  pos: NOUN
+  gloss: {en: fruit}
+  form: tubihe
+  spelled: {mnc-Mong/standard: [ᡨᡠᠪᡳᡥᡝ], mnc-Latn/mollendorff: [tubihe]}
+- id: lexeme:tucimbi
+  pos: VERB
+  classes: [ke]
+  gloss: {en: 'to go out, to come out'}
+  notes: {en: Gorelova (2002) p. 271. REVIEW.}
+  form: tuci
+  spelled: {mnc-Mong/standard: [ᡨᡠᠴᡳᠮᠪᡳ], mnc-Latn/mollendorff: [tucimbi]}
+- id: lexeme:tuhembi
+  pos: VERB
+  classes: [e, ke]
+  gloss: {en: to fall}
+  form: tuhe
+  spelled: {mnc-Mong/standard: [ᡨᡠᡥᡝᠮᠪᡳ], mnc-Latn/mollendorff: [tuhembi]}
+- id: lexeme:tulergi
+  pos: NOUN
+  gloss: {en: the outside}
+  notes: {en: 'X i tulergi: outside X. REVIEW.'}
+  form: tulergi
+  spelled: {mnc-Mong/standard: [ᡨᡠᠯᡝᡵᡤᡳ], mnc-Latn/mollendorff: [tulergi]}
+- id: lexeme:tuttu
+  pos: ADV
+  gloss: {en: 'so, like that; thus'}
+  notes: {en: 'tuttu ofi: and so, therefore. Gorelova (2002) p. 218. REVIEW.'}
+  form: tuttu
+  spelled: {mnc-Mong/standard: [ᡨᡠᡨᡨᡠ], mnc-Latn/mollendorff: [tuttu]}
+- id: lexeme:tuwa
+  pos: NOUN
+  gloss: {en: fire}
+  image: {file: ../../courses/images/fire.svg, license: CC0-1.0, provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
+  form: tuwa
+  spelled: {mnc-Mong/standard: [ᡨᡠᠸᠠ], mnc-Latn/mollendorff: [tuwa]}
+- id: lexeme:tuwambi
+  pos: VERB
+  gloss: {en: 'to look, to look at, to watch'}
+  notes: {en: Gorelova (2002) p. 96. REVIEW.}
+  form: tuwa
+  spelled: {mnc-Mong/standard: [ᡨᡠᠸᠠᠮᠪᡳ], mnc-Latn/mollendorff: [tuwambi]}
+- id: lexeme:uba
+  pos: PRON
+  feats: {PronType: Dem}
+  gloss: {en: 'this place, here'}
+  notes: {en: 'ubade: here, in this place; ubaci: from here. Gorelova (2002) p. 218. REVIEW.'}
+  form: uba
+  citation: {Case: Nom}
+  spelled: {mnc-Mong/standard: [ᡠᠪᠠ], mnc-Latn/mollendorff: [uba]}
+  forms:
+  - {feats: {Case: Dat}, form: ubade, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Abl}, form: ubaci, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+- id: lexeme:ucarambi
+  pos: VERB
+  gloss: {en: 'to meet (by chance), to come across'}
+  form: ucara
+  spelled: {mnc-Mong/standard: [ᡠᠴᠠᡵᠠᠮᠪᡳ], mnc-Latn/mollendorff: [ucarambi]}
+- id: lexeme:uculembi
+  pos: VERB
+  classes: [e]
+  gloss: {en: to sing}
+  form: ucule
+  spelled: {mnc-Mong/standard: [ᡠᠴᡠᠯᡝᠮᠪᡳ], mnc-Latn/mollendorff: [uculembi]}
+- id: lexeme:udambi
+  pos: VERB
+  gloss: {en: to buy}
+  form: uda
+  spelled: {mnc-Mong/standard: [ᡠᡩᠠᠮᠪᡳ], mnc-Latn/mollendorff: [udambi]}
+- id: lexeme:udu
+  pos: NUM
+  feats: {PronType: Int}
+  gloss: {en: 'how many? how much?; some'}
+  notes: {en: Gorelova (2002) p. 219. REVIEW.}
+  form: udu
+  spelled: {mnc-Mong/standard: [ᡠᡩᡠ], mnc-Latn/mollendorff: [udu]}
+- id: lexeme:ujen
+  pos: ADJ
+  gloss: {en: heavy; serious}
+  form: ujen
+  spelled: {mnc-Mong/standard: [ᡠᠵᡝᠨ], mnc-Latn/mollendorff: [ujen]}
+- id: lexeme:ujimbi
+  pos: VERB
+  classes: [e]
+  gloss: {en: 'to raise, to bring up'}
+  notes: {en: 'REVIEW: ujihe (a neutral stem: Gorelova p. 96).'}
+  form: uji
+  spelled: {mnc-Mong/standard: [ᡠᠵᡳᠮᠪᡳ], mnc-Latn/mollendorff: [ujimbi]}
+- id: lexeme:uju
+  pos: NOUN
+  gloss: {en: head}
+  form: uju
+  spelled: {mnc-Mong/standard: [ᡠᠵᡠ], mnc-Latn/mollendorff: [uju]}
+- id: lexeme:ulhimbi
+  pos: VERB
+  classes: [e]
+  gloss: {en: to understand}
+  notes: {en: Gorelova (2002) p. 96. REVIEW.}
+  form: ulhi
+  spelled: {mnc-Mong/standard: [ᡠᠯᡥᡳᠮᠪᡳ], mnc-Latn/mollendorff: [ulhimbi]}
+- id: lexeme:ume
+  pos: PART
+  feats: {Polarity: Neg}
+  gloss: {en: 'don''t (with -ra, -re, -ro)'}
+  notes: {en: 'ume genere: don''t go. Gorelova (2002) p. 304. REVIEW.'}
+  form: ume
+  spelled: {mnc-Mong/standard: [ᡠᠮᡝ], mnc-Latn/mollendorff: [ume]}
+- id: lexeme:umesi
+  pos: ADV
+  gloss: {en: very}
+  notes: {en: Gorelova (2002) p. 327. REVIEW.}
+  form: umesi
+  spelled: {mnc-Mong/standard: [ᡠᠮᡝᠰᡳ], mnc-Latn/mollendorff: [umesi]}
+- id: lexeme:uncambi
+  pos: VERB
+  gloss: {en: to sell}
+  form: unca
+  spelled: {mnc-Mong/standard: [ᡠᠨᠴᠠᠮᠪᡳ], mnc-Latn/mollendorff: [uncambi]}
+- id: lexeme:urgun
+  pos: ADJ
+  gloss: {en: 'happy, glad'}
+  form: urgun
+  spelled: {mnc-Mong/standard: [ᡠᡵᡤᡠᠨ], mnc-Latn/mollendorff: [urgun]}
+- id: lexeme:usiha
+  pos: NOUN
+  gloss: {en: star}
+  image: {file: ../../courses/images/star.svg, license: CC0-1.0, provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
+  form: usiha
+  spelled: {mnc-Mong/standard: [ᡠᠰᡳᡥᠠ], mnc-Latn/mollendorff: [usiha]}
+- id: lexeme:usin
+  pos: NOUN
+  gloss: {en: field (farmed)}
+  form: usin
+  spelled: {mnc-Mong/standard: [ᡠᠰᡳᠨ], mnc-Latn/mollendorff: [usin]}
+- id: lexeme:uthai
+  pos: ADV
+  gloss: {en: 'at once, then; that is'}
+  notes: {en: Gorelova (2002) p. 357. REVIEW.}
+  form: uthai
+  spelled: {mnc-Mong/standard: [ᡠᡨᡥᠠᡳ], mnc-Latn/mollendorff: [uthai]}
+- id: lexeme:uttu
+  pos: ADV
+  gloss: {en: 'so, like this'}
+  notes: {en: Gorelova (2002) p. 218. REVIEW.}
+  form: uttu
+  spelled: {mnc-Mong/standard: [ᡠᡨᡨᡠ], mnc-Latn/mollendorff: [uttu]}
+- id: lexeme:uyun
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: nine}
+  notes: {en: Gorelova (2002) pp. 201-203. REVIEW.}
+  form: uyun
+  spelled: {mnc-Mong/standard: [ᡠᠶᡠᠨ], mnc-Latn/mollendorff: [uyun]}
+- id: lexeme:wajimbi
+  pos: VERB
+  gloss: {en: 'to finish, to end'}
+  form: waji
+  spelled: {mnc-Mong/standard: [ᠸᠠᠵᡳᠮᠪᡳ], mnc-Latn/mollendorff: [wajimbi]}
+- id: lexeme:waka
+  pos: AUX
+  requires: []
+  feats: {Polarity: Neg}
+  gloss: {en: 'is not, not (a thing or a person)'}
+  notes: {en: 'bi Nikan waka: I''m not Chinese. Gorelova (2002) pp. 372-373. REVIEW.'}
+  form: waka
+  spelled: {mnc-Mong/standard: [ᠸᠠᡴᠠ], mnc-Latn/mollendorff: [waka]}
+- id: lexeme:waliyambi
+  pos: VERB
+  gloss: {en: 'to throw away, to drop'}
+  form: waliya
+  spelled: {mnc-Mong/standard: [ᠸᠠᠯᡳᠶᠠᠮᠪᡳ], mnc-Latn/mollendorff: [waliyambi]}
+- id: lexeme:wargi
+  pos: NOUN
+  gloss: {en: the west}
+  form: wargi
+  spelled: {mnc-Mong/standard: [ᠸᠠᡵᡤᡳ], mnc-Latn/mollendorff: [wargi]}
+- id: lexeme:wasimbi
+  pos: VERB
+  classes: [ka]
+  gloss: {en: 'to come down, to fall'}
+  form: wasi
+  spelled: {mnc-Mong/standard: [ᠸᠠᠰᡳᠮᠪᡳ], mnc-Latn/mollendorff: [wasimbi]}
+- id: lexeme:we
+  pos: PRON
+  feats: {PronType: Int}
+  gloss: {en: 'who?'}
+  notes: {en: 'wei: whose? wede: to whom? webe: whom? Gorelova (2002) p. 219. REVIEW.'}
+  form: we
+  citation: {Case: Nom}
+  spelled: {mnc-Mong/standard: [ᠸᡝ], mnc-Latn/mollendorff: [we]}
+  forms:
+  - {feats: {Case: Gen}, form: wei, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Dat}, form: wede, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Acc}, form: webe, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: Abl}, form: weci, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+- id: lexeme:wehe
+  pos: NOUN
+  gloss: {en: 'stone, rock'}
+  form: wehe
+  spelled: {mnc-Mong/standard: [ᠸᡝᡥᡝ], mnc-Latn/mollendorff: [wehe]}
+- id: lexeme:weihuken
+  pos: ADJ
+  gloss: {en: light (in weight)}
+  form: weihuken
+  spelled: {mnc-Mong/standard: [ᠸᡝᡳᡥᡠᡴᡝᠨ], mnc-Latn/mollendorff: [weihuken]}
+- id: lexeme:weile
+  pos: NOUN
+  gloss: {en: 'work, matter; crime'}
+  form: weile
+  spelled: {mnc-Mong/standard: [ᠸᡝᡳᠯᡝ], mnc-Latn/mollendorff: [weile]}
+- id: lexeme:weilembi
+  pos: VERB
+  classes: [e]
+  gloss: {en: to work}
+  form: weile
+  spelled: {mnc-Mong/standard: [ᠸᡝᡳᠯᡝᠮᠪᡳ], mnc-Latn/mollendorff: [weilembi]}
+- id: lexeme:wesimbi
+  pos: VERB
+  classes: [ke]
+  gloss: {en: 'to go up, to rise'}
+  form: wesi
+  spelled: {mnc-Mong/standard: [ᠸᡝᠰᡳᠮᠪᡳ], mnc-Latn/mollendorff: [wesimbi]}
+- id: lexeme:ya
+  pos: DET
+  feats: {PronType: Int}
+  gloss: {en: 'which?'}
+  notes: {en: Gorelova (2002) p. 219. REVIEW.}
+  form: ya
+  spelled: {mnc-Mong/standard: [ᠶᠠ], mnc-Latn/mollendorff: [ya]}
+- id: lexeme:yabumbi
+  pos: VERB
+  gloss: {en: 'to walk, to go; to act'}
+  notes: {en: Gorelova (2002) p. 96. REVIEW.}
+  form: yabu
+  spelled: {mnc-Mong/standard: [ᠶᠠᠪᡠᠮᠪᡳ], mnc-Latn/mollendorff: [yabumbi]}
+- id: lexeme:yali
+  pos: NOUN
+  gloss: {en: meat; flesh}
+  form: yali
+  spelled: {mnc-Mong/standard: [ᠶᠠᠯᡳ], mnc-Latn/mollendorff: [yali]}
+- id: lexeme:yalumbi
+  pos: VERB
+  gloss: {en: to ride}
+  form: yalu
+  spelled: {mnc-Mong/standard: [ᠶᠠᠯᡠᠮᠪᡳ], mnc-Latn/mollendorff: [yalumbi]}
+- id: lexeme:yargiyan
+  pos: ADJ
+  gloss: {en: 'true, real'}
+  form: yargiyan
+  spelled: {mnc-Mong/standard: [ᠶᠠᡵᡤᡳᠶᠠᠨ], mnc-Latn/mollendorff: [yargiyan]}
+- id: lexeme:yasa
+  pos: NOUN
+  gloss: {en: eye}
+  image: {file: ../../courses/images/eye.svg, license: CC0-1.0, provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
+  form: yasa
+  spelled: {mnc-Mong/standard: [ᠶᠠᠰᠠ], mnc-Latn/mollendorff: [yasa]}
+- id: lexeme:yongšon
+  pos: PROPN
+  gloss: {en: 'Yongšon (in Bukūri Yongšon, the ancestor of the Aisin Gioro)'}
+  form: Yongšon
+  spelled: {mnc-Mong/standard: [ᠶᠣᠩᡧᠣᠨ], mnc-Latn/mollendorff: [Yongšon]}
+- id: lexeme:yooni
+  pos: ADV
+  gloss: {en: 'all, entirely'}
+  notes: {en: Gorelova (2002) p. 138. REVIEW.}
+  form: yooni
+  spelled: {mnc-Mong/standard: [ᠶᠣᠣᠨᡳ], mnc-Latn/mollendorff: [yooni]}
+- id: lexeme:šabi
+  pos: NOUN
+  gloss: {en: 'pupil, student'}
+  image: {file: ../../courses/images/student.svg, license: CC0-1.0, provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
+  form: šabi
+  spelled: {mnc-Mong/standard: [ᡧᠠᠪᡳ], mnc-Latn/mollendorff: [šabi]}
+- id: lexeme:šahūrun
+  pos: ADJ
+  gloss: {en: cold}
+  form: šahūrun
+  spelled: {mnc-Mong/standard: [ᡧᠠᡥᡡᡵᡠᠨ], mnc-Latn/mollendorff: [šahūrun]}
+- id: lexeme:šanyan
+  pos: ADJ
+  gloss: {en: white}
+  form: šanyan
+  spelled: {mnc-Mong/standard: [ᡧᠠᠨᠶᠠᠨ], mnc-Latn/mollendorff: [šanyan]}
+- id: lexeme:šun
+  pos: NOUN
+  gloss: {en: sun}
+  image: {file: ../../courses/images/sun.svg, license: CC0-1.0, provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
+  form: šun
+  spelled: {mnc-Mong/standard: [ᡧᡠᠨ], mnc-Latn/mollendorff: [šun]}

@@ -1,0 +1,320 @@
+# Closed-first track, unit 6 (mnc): the perfect participle as a sentence's verb, did, has done (-ha, -he, -ho:
+# Gorelova pp. 95-96, 255-256); -rakū, does not, and -hakū or -hekū, did not (p. 261), -n asking after them (p. 325);
+# sikse, jakan, teni, kemuni: yesterday, just now, only just, still; ainu, why.
+# Written by the course's generator (reference library: nabu/notes/mnc/generator); drafted by an LLM, every
+# sentence REVIEW.
+id: cf06
+title:
+  en: Did, didn't
+cefr: A1
+nodes:
+- id: mnc.cf06.did
+  kind: lesson
+  introduces:
+  - lexeme:sikse
+  - lexeme:prf
+  - lexeme:jakan
+  - lexeme:teni
+- id: mnc.cf06.not
+  kind: lesson
+  introduces:
+  - lexeme:neg.ipt
+- id: mnc.cf06.didnt
+  kind: lesson
+  introduces:
+  - lexeme:kemuni
+  - lexeme:neg.prf
+  - lexeme:ainu
+- id: mnc.cf06.still
+  kind: lesson
+  introduces: []
+sentences:
+- id: s.cf06.1
+  node: mnc.cf06.did
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᠰᡳᡴᠰᡝ ᡤᡝᠨᡝᡥᡝ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠰᡳᡴᠰᡝ, lexeme: sikse, readings: {mollendorff: sikse}}, {surface: ᡤᡝᠨᡝᡥᡝ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true},
+            {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: genehe}}]
+      reverse: |-
+        ᠪᡳ ᠰᡳᡴᠰᡝ ᡤᡝᠨᡝᡥᡝ
+        ᠰᡳᡴᠰᡝ ᡤᡝᠨᡝᡥᡝ
+        ᠰᡳᡴᠰᡝ ᠪᡳ ᡤᡝᠨᡝᡥᡝ
+    mnc-Latn/mollendorff:
+      text: bi sikse genehe.
+      tokens: [{surface: bi, lexeme: bi}, {surface: sikse, lexeme: sikse}, {surface: genehe, lexemes: [{lexeme: genembi, surface: gene, base: true}, {lexeme: prf, surface: he}]}]
+      reverse: |-
+        bi sikse genehe
+        sikse genehe
+        sikse bi genehe
+  translations:
+    en: |-
+      I went yesterday.
+      Yesterday I went.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf06.2
+  node: mnc.cf06.did
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳ ᠰᡳᡴᠰᡝ ᠠᡳᠪᡳᡩᡝ ᡤᡝᠨᡝᡥᡝ᠉
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠰᡳᡴᠰᡝ, lexeme: sikse, readings: {mollendorff: sikse}}, {surface: ᠠᡳᠪᡳᡩᡝ, lexeme: aibi, feats: {Case: Dat}, readings: {mollendorff: aibide}},
+        {surface: ᡤᡝᠨᡝᡥᡝ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: genehe}}]
+      reverse: |-
+        ᠰᡳ ᠰᡳᡴᠰᡝ ᠠᡳᠪᡳᡩᡝ ᡤᡝᠨᡝᡥᡝ
+        ᠰᡳᡴᠰᡝ ᠠᡳᠪᡳᡩᡝ ᡤᡝᠨᡝᡥᡝ
+        ᠰᡳᡴᠰᡝ ᠰᡳ ᠠᡳᠪᡳᡩᡝ ᡤᡝᠨᡝᡥᡝ
+    mnc-Latn/mollendorff:
+      text: si sikse aibide genehe?
+      tokens: [{surface: si, lexeme: si}, {surface: sikse, lexeme: sikse}, {surface: aibide, lexeme: aibi, feats: {Case: Dat}}, {surface: genehe, lexemes: [{lexeme: genembi, surface: gene, base: true},
+            {lexeme: prf, surface: he}]}]
+      reverse: |-
+        si sikse aibide genehe
+        sikse aibide genehe
+        sikse si aibide genehe
+  translations:
+    en: |-
+      Where did you go yesterday?
+      Yesterday where did you go?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf06.3
+  node: mnc.cf06.did
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᠮᠠ ᠵᠠᡴᠠᠨ ᠵᡳᡥᡝ᠉
+      tokens: [{surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᠵᠠᡴᠠᠨ, lexeme: jakan, readings: {mollendorff: jakan}}, {surface: ᠵᡳᡥᡝ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ, base: true},
+            {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: jihe}}]
+      reverse: ᠠᠮᠠ ᠵᠠᡴᠠᠨ ᠵᡳᡥᡝ
+    mnc-Latn/mollendorff:
+      text: ama jakan jihe.
+      tokens: [{surface: ama, lexeme: ama}, {surface: jakan, lexeme: jakan}, {surface: jihe, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: prf, surface: he}]}]
+      reverse: ama jakan jihe
+  translations:
+    en: (Father|Dad|My father) (has just come|just came|came just now).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf06.4
+  node: mnc.cf06.did
+  forms:
+    mnc-Mong/standard:
+      text: ᡳ ᡨᡝᠨᡳ ᠵᡳᡥᡝ᠉
+      tokens: [{surface: ᡳ, lexeme: i, readings: {mollendorff: i}}, {surface: ᡨᡝᠨᡳ, lexeme: teni, readings: {mollendorff: teni}}, {surface: ᠵᡳᡥᡝ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ, base: true}, {lexeme: prf,
+              surface: ᡥᡝ}], readings: {mollendorff: jihe}}]
+      reverse: |-
+        ᡳ ᡨᡝᠨᡳ ᠵᡳᡥᡝ
+        ᡨᡝᠨᡳ ᠵᡳᡥᡝ
+        ᡨᡝᡵᡝ ᡨᡝᠨᡳ ᠵᡳᡥᡝ
+    mnc-Latn/mollendorff:
+      text: i teni jihe.
+      tokens: [{surface: i, lexeme: i}, {surface: teni, lexeme: teni}, {surface: jihe, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: prf, surface: he}]}]
+      reverse: |-
+        i teni jihe
+        teni jihe
+        tere teni jihe
+  translations:
+    en: (She|He) (has only just come|has just come|only just came|just came).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf06.5
+  node: mnc.cf06.did
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡝ ᠪᡳᡨᡥᡝ ᡥᡡᠯᠠᡥᠠ᠉
+      tokens: [{surface: ᠪᡝ, lexeme: be, readings: {mollendorff: be}}, {surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}}, {surface: ᡥᡡᠯᠠᡥᠠ, lexemes: [{lexeme: hūlambi, surface: ᡥᡡᠯᠠ, base: true},
+            {lexeme: prf, surface: ᡥᠠ}], readings: {mollendorff: hūlaha}}]
+      reverse: |-
+        ᠪᡝ ᠪᡳᡨᡥᡝ ᡥᡡᠯᠠᡥᠠ
+        ᠮᡠᠰᡝ ᠪᡳᡨᡥᡝ ᡥᡡᠯᠠᡥᠠ
+        ᠪᡳᡨᡥᡝ ᡥᡡᠯᠠᡥᠠ
+    mnc-Latn/mollendorff:
+      text: be bithe hūlaha.
+      tokens: [{surface: be, lexeme: be}, {surface: bithe, lexeme: bithe}, {surface: hūlaha, lexemes: [{lexeme: hūlambi, surface: hūla, base: true}, {lexeme: prf, surface: ha}]}]
+      reverse: |-
+        be bithe hūlaha
+        muse bithe hūlaha
+        bithe hūlaha
+  translations:
+    en: We (read|have read) the book.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf06.6
+  node: mnc.cf06.not
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᡤᡝᠨᡝᡵᠠᡴᡡ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡤᡝᠨᡝᡵᠠᡴᡡ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true}, {lexeme: neg.ipt, surface: ᡵᠠᡴᡡ}], readings: {mollendorff: generakū}}]
+      reverse: |-
+        ᠪᡳ ᡤᡝᠨᡝᡵᠠᡴᡡ
+        ᡤᡝᠨᡝᡵᠠᡴᡡ
+    mnc-Latn/mollendorff:
+      text: bi generakū.
+      tokens: [{surface: bi, lexeme: bi}, {surface: generakū, lexemes: [{lexeme: genembi, surface: gene, base: true}, {lexeme: neg.ipt, surface: rakū}]}]
+      reverse: |-
+        bi generakū
+        generakū
+  translations:
+    en: |-
+      (I am not|I'm not) going.
+      I (won't|will not|do not|don't) go.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf06.7
+  node: mnc.cf06.not
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳ ᠵᡳᡩᡝᡵᠠᡴᡡᠨ᠉
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠵᡳᡩᡝᡵᠠᡴᡡᠨ, lexemes: [{lexeme: jimbi, surface: ᠵᡳᡩᡝ, base: true}, {lexeme: neg.ipt, surface: ᡵᠠᡴᡡ}, {lexeme: o, surface: ᠨ}],
+          readings: {mollendorff: jiderakūn}}]
+      reverse: |-
+        ᠰᡳ ᠵᡳᡩᡝᡵᠠᡴᡡᠨ
+        ᠵᡳᡩᡝᡵᠠᡴᡡᠨ
+    mnc-Latn/mollendorff:
+      text: si jiderakūn?
+      tokens: [{surface: si, lexeme: si}, {surface: jiderakūn, lexemes: [{lexeme: jimbi, surface: jide, base: true}, {lexeme: neg.ipt, surface: rakū}, {lexeme: o, surface: n}]}]
+      reverse: |-
+        si jiderakūn
+        jiderakūn
+  translations:
+    en: |-
+      (Aren't you|Are you not) coming?
+      (Won't you|Will you not) come?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf06.8
+  node: mnc.cf06.not
+  forms:
+    mnc-Mong/standard:
+      text: ᡳ ᠪᡳᡨᡥᡝ ᡥᡡᠯᠠᡵᠠᡴᡡ᠉
+      tokens: [{surface: ᡳ, lexeme: i, readings: {mollendorff: i}}, {surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}}, {surface: ᡥᡡᠯᠠᡵᠠᡴᡡ, lexemes: [{lexeme: hūlambi, surface: ᡥᡡᠯᠠ, base: true},
+            {lexeme: neg.ipt, surface: ᡵᠠᡴᡡ}], readings: {mollendorff: hūlarakū}}]
+      reverse: |-
+        ᡳ ᠪᡳᡨᡥᡝ ᡥᡡᠯᠠᡵᠠᡴᡡ
+        ᠪᡳᡨᡥᡝ ᡥᡡᠯᠠᡵᠠᡴᡡ
+        ᡨᡝᡵᡝ ᠪᡳᡨᡥᡝ ᡥᡡᠯᠠᡵᠠᡴᡡ
+    mnc-Latn/mollendorff:
+      text: i bithe hūlarakū.
+      tokens: [{surface: i, lexeme: i}, {surface: bithe, lexeme: bithe}, {surface: hūlarakū, lexemes: [{lexeme: hūlambi, surface: hūla, base: true}, {lexeme: neg.ipt, surface: rakū}]}]
+      reverse: |-
+        i bithe hūlarakū
+        bithe hūlarakū
+        tere bithe hūlarakū
+  translations:
+    en: (He|She) (does not|doesn't|won't|will not) read (books|the book).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf06.9
+  node: mnc.cf06.didnt
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᠮᠠ ᡴᡝᠮᡠᠨᡳ ᠵᡳᡥᡝᡴᡡ᠉
+      tokens: [{surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᡴᡝᠮᡠᠨᡳ, lexeme: kemuni, readings: {mollendorff: kemuni}}, {surface: ᠵᡳᡥᡝᡴᡡ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ, base: true},
+            {lexeme: neg.prf, surface: ᡥᡝᡴᡡ}], readings: {mollendorff: jihekū}}]
+      reverse: ᠠᠮᠠ ᡴᡝᠮᡠᠨᡳ ᠵᡳᡥᡝᡴᡡ
+    mnc-Latn/mollendorff:
+      text: ama kemuni jihekū.
+      tokens: [{surface: ama, lexeme: ama}, {surface: kemuni, lexeme: kemuni}, {surface: jihekū, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: neg.prf, surface: hekū}]}]
+      reverse: ama kemuni jihekū
+  translations:
+    en: (Father|Dad|My father) (still hasn't|still has not|hasn't yet|has not yet) come.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf06.10
+  node: mnc.cf06.didnt
+  forms:
+    mnc-Mong/standard:
+      text: ᠪᡳ ᠰᡳᡴᠰᡝ ᡤᡝᠨᡝᡥᡝᡴᡡ᠉
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠰᡳᡴᠰᡝ, lexeme: sikse, readings: {mollendorff: sikse}}, {surface: ᡤᡝᠨᡝᡥᡝᡴᡡ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true},
+            {lexeme: neg.prf, surface: ᡥᡝᡴᡡ}], readings: {mollendorff: genehekū}}]
+      reverse: |-
+        ᠪᡳ ᠰᡳᡴᠰᡝ ᡤᡝᠨᡝᡥᡝᡴᡡ
+        ᠰᡳᡴᠰᡝ ᡤᡝᠨᡝᡥᡝᡴᡡ
+        ᠰᡳᡴᠰᡝ ᠪᡳ ᡤᡝᠨᡝᡥᡝᡴᡡ
+    mnc-Latn/mollendorff:
+      text: bi sikse genehekū.
+      tokens: [{surface: bi, lexeme: bi}, {surface: sikse, lexeme: sikse}, {surface: genehekū, lexemes: [{lexeme: genembi, surface: gene, base: true}, {lexeme: neg.prf, surface: hekū}]}]
+      reverse: |-
+        bi sikse genehekū
+        sikse genehekū
+        sikse bi genehekū
+  translations:
+    en: |-
+      I (didn't|did not) go yesterday.
+      Yesterday I (did not|didn't) go.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf06.11
+  node: mnc.cf06.didnt
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳ ᠠᡳᠨᡠ ᠵᡳᡥᡝᡴᡡ᠉
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠠᡳᠨᡠ, lexeme: ainu, readings: {mollendorff: ainu}}, {surface: ᠵᡳᡥᡝᡴᡡ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ, base: true},
+            {lexeme: neg.prf, surface: ᡥᡝᡴᡡ}], readings: {mollendorff: jihekū}}]
+      reverse: |-
+        ᠰᡳ ᠠᡳᠨᡠ ᠵᡳᡥᡝᡴᡡ
+        ᠠᡳᠨᡠ ᠵᡳᡥᡝᡴᡡ
+    mnc-Latn/mollendorff:
+      text: si ainu jihekū?
+      tokens: [{surface: si, lexeme: si}, {surface: ainu, lexeme: ainu}, {surface: jihekū, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: neg.prf, surface: hekū}]}]
+      reverse: |-
+        si ainu jihekū
+        ainu jihekū
+  translations:
+    en: Why (didn't you|did you not|haven't you) come?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf06.12
+  node: mnc.cf06.didnt
+  forms:
+    mnc-Mong/standard:
+      text: ᡳ ᠪᡳᡨᡥᡝ ᡥᡡᠯᠠᡥᠠᡴᡡ᠉
+      tokens: [{surface: ᡳ, lexeme: i, readings: {mollendorff: i}}, {surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}}, {surface: ᡥᡡᠯᠠᡥᠠᡴᡡ, lexemes: [{lexeme: hūlambi, surface: ᡥᡡᠯᠠ, base: true},
+            {lexeme: neg.prf, surface: ᡥᠠᡴᡡ}], readings: {mollendorff: hūlahakū}}]
+      reverse: |-
+        ᡳ ᠪᡳᡨᡥᡝ ᡥᡡᠯᠠᡥᠠᡴᡡ
+        ᠪᡳᡨᡥᡝ ᡥᡡᠯᠠᡥᠠᡴᡡ
+        ᡨᡝᡵᡝ ᠪᡳᡨᡥᡝ ᡥᡡᠯᠠᡥᠠᡴᡡ
+    mnc-Latn/mollendorff:
+      text: i bithe hūlahakū.
+      tokens: [{surface: i, lexeme: i}, {surface: bithe, lexeme: bithe}, {surface: hūlahakū, lexemes: [{lexeme: hūlambi, surface: hūla, base: true}, {lexeme: neg.prf, surface: hakū}]}]
+      reverse: |-
+        i bithe hūlahakū
+        bithe hūlahakū
+        tere bithe hūlahakū
+  translations:
+    en: (She|He) (did not|didn't|has not|hasn't) read the book.
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf06.13
+  node: mnc.cf06.still
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᠮᠠ ᡴᡝᠮᡠᠨᡳ ᠪᠣᠣ ᡩᡝ ᠪᡳ᠉
+      tokens: [{surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᡴᡝᠮᡠᠨᡳ, lexeme: kemuni, readings: {mollendorff: kemuni}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {
+          surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      reverse: ᠠᠮᠠ ᡴᡝᠮᡠᠨᡳ ᠪᠣᠣ ᡩᡝ ᠪᡳ
+    mnc-Latn/mollendorff:
+      text: ama kemuni boo de bi.
+      tokens: [{surface: ama, lexeme: ama}, {surface: kemuni, lexeme: kemuni}, {surface: boo, lexeme: boo}, {surface: de, lexeme: de}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      reverse: ama kemuni boo de bi
+  translations:
+    en: (Father|Dad|My father) is still (at home|home|in the house).
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf06.14
+  node: mnc.cf06.still
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳ ᡴᡝᠮᡠᠨᡳ ᠪᡳᡨᡥᡝ ᡥᡡᠯᠠᠮᠪᡳᠣ᠉
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᡴᡝᠮᡠᠨᡳ, lexeme: kemuni, readings: {mollendorff: kemuni}}, {surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}},
+        {surface: ᡥᡡᠯᠠᠮᠪᡳᠣ, lexemes: [{lexeme: hūlambi, surface: ᡥᡡᠯᠠ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}, {lexeme: o, surface: ᠣ}], readings: {mollendorff: hūlambio}}]
+      reverse: |-
+        ᠰᡳ ᡴᡝᠮᡠᠨᡳ ᠪᡳᡨᡥᡝ ᡥᡡᠯᠠᠮᠪᡳᠣ
+        ᡴᡝᠮᡠᠨᡳ ᠪᡳᡨᡥᡝ ᡥᡡᠯᠠᠮᠪᡳᠣ
+    mnc-Latn/mollendorff:
+      text: si kemuni bithe hūlambio?
+      tokens: [{surface: si, lexeme: si}, {surface: kemuni, lexeme: kemuni}, {surface: bithe, lexeme: bithe}, {surface: hūlambio, lexemes: [{lexeme: hūlambi, surface: hūla, base: true}, {lexeme: impf, surface: mbi},
+            {lexeme: o, surface: o}]}]
+      reverse: |-
+        si kemuni bithe hūlambio
+        kemuni bithe hūlambio
+  translations:
+    en: |-
+      Are you still reading(| the book)?
+      Do you still read [books]?
+  provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}

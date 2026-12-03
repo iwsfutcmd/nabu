@@ -162,6 +162,16 @@ ALWAYS_INVISIBLE = set(
 )
 ZWNJ, ZWJ = "\u200c", "\u200d"
 
+# Variation selectors (Unicode's Variation_Selector property) choose how a character is drawn,
+# never which character it is: content keeps one where its script asks for a shape (Manchu's
+# genitive i, U+1873 U+180B), while a profile may remove it so that answers compare as their
+# letters.
+_VARIATION_SELECTOR = regex.compile(r"\p{Variation_Selector}")
+
+
+def is_variation_selector(c: str) -> bool:
+    return len(c) == 1 and _VARIATION_SELECTOR.match(c) is not None
+
 
 def graphemes(text: str) -> list[str]:
     return GRAPHEME.findall(text)

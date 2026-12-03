@@ -13,7 +13,7 @@ from typing import Any, cast
 import pytest
 
 BUNDLES = Path(__file__).resolve().parents[2] / "apps" / "web" / "public" / "bundles"
-MERGING = ["apc", "bar", "chg", "es", "fa", "grc", "hbo", "sk", "uz"]
+MERGING = ["apc", "bar", "chg", "es", "fa", "grc", "hbo", "mnc", "sk", "uz"]
 
 
 def lexicon(course: str) -> dict[str, Any]:
@@ -45,7 +45,8 @@ def test_bound_lexemes_carry_their_labels() -> None:
     grc = {lx["id"]: lx for lx in lexicon("grc")["lexemes"]}
     assert grc["lexeme:perf"]["label"] == "PRF"
     chg = {lx["id"]: lx for lx in lexicon("chg")["lexemes"]}
-    assert chg["lexeme:cop.1s"]["label"] == "COP.1SG"
+    # The copula brings its subject's person under UD's [subj] layer (ADR 0166): SBJ.
+    assert chg["lexeme:cop.1s"]["label"] == "COP.1SG.SBJ"
     assert chg["lexeme:ezafe"]["label"] == "EZ"
 
 

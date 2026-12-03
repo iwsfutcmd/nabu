@@ -32,6 +32,7 @@ const RUNS: Readonly<Record<Mode, readonly (readonly [string, string, string])[]
     ["chg", "chg-Arab/standard", "chg.u01.bread-and-tea"],
     ["sk", "sk-Latn/standard", "sk.u01.volam-sa"],
     ["bar", "bar-Latn/moser", "bar.u01.hoassn"],
+    ["mnc", "mnc-Mong/standard", "mnc.u01.i-you"],
   ],
   touch: [
     ["fa", "fa-Arab/standard", "fa.i-am"],
@@ -46,6 +47,7 @@ const RUNS: Readonly<Record<Mode, readonly (readonly [string, string, string])[]
     ["chg", "chg-Arab/standard", "chg.u01.sweet"],
     ["sk", "sk-Latn/standard", "sk.u02.jazyky"],
     ["bar", "bar-Latn/moser", "bar.u02.redn"],
+    ["mnc", "mnc-Latn/mollendorff", "mnc.u01.this-that"],
   ],
 };
 
