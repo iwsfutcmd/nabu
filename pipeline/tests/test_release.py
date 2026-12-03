@@ -17,10 +17,9 @@ from nabu import yamlio
 from nabu.cli import app
 from nabu.compiler.release import release
 from nabu.corecli import CoreCli
-from nabu.review import shown_of
 from nabu.schema.models import BundleScenario, BundleUnit, Provenance
 
-from .conftest import compiled_course
+from .conftest import FIXTURES, compiled_course
 from .test_courses import build
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -65,49 +64,47 @@ def _build(
     return result.exit_code, result.output, manifest, units
 
 
+def _sign_off(course: Path, unit_file: str, sentences: set[str], stories: set[str]) -> None:
+    """Marks sentences and stories of a unit file reviewed, as `nabu review apply` does (its own
+    tests are tests/test_review.py), each keeping its author: its own, else the course's."""
+    author = yaml.safe_load((course / "course.yaml").read_text(encoding="utf-8"))["provenance"][
+        "author"
+    ]
+    path = course / unit_file
+    unit = cast(dict[str, list[dict[str, Any]]], yaml.safe_load(path.read_text(encoding="utf-8")))
+    signed = [
+        *(s for s in unit.get("sentences") or [] if s["id"] in sentences),
+        *(s for s in unit.get("stories") or [] if s["id"] in stories),
+    ]
+    assert {s["id"] for s in signed} == sentences | stories
+    for item in signed:
+        own = cast(dict[str, Any], item.get("provenance") or {})
+        assert own.get("status", "draft") == "draft"
+        item["provenance"] = {
+            "author": own.get("author", author),
+            "status": "reviewed",
+            "reviewedBy": "human:ben",
+            "reviewedAt": "2026-11-06",
+        }
+    path.write_text(yamlio.dump(unit), encoding="utf-8")
+
+
+def test_nothing_reviewed_makes_no_release(tmp_path: Path) -> None:
+    code, output, _m, _u = _build(FIXTURES / "clean.yaml", tmp_path / "none", "--release")
+    assert code == 1 and "nothing reviewed yet" in output
+
+
 def test_a_release_holds_only_what_was_signed_off(
     core_cli: CoreCli, course: Path, tmp_path: Path
 ) -> None:
-    code, output, _m, _u = _build(course, tmp_path / "none", "--release")
-    assert code == 1 and "nothing reviewed yet" in output
-    code, output, committed, _u = _build(course, tmp_path / "before")
-    assert code == 0, output
-
-    # The copy is apc as it is in the repo until the sign-offs below.
+    # The copy is apc as it is in the repo until the sign-offs below: what the run compiled.
     _diags, compiled = compiled_course(core_cli, "apc")
     assert compiled is not None
-    shown = shown_of(compiled.units)
+    committed = {"licenses": dict(compiled.licenses), "provenance": dict(compiled.provenance)}
     first = compiled.units[0]
     story = (first.stories or [])[0]
-    signoffs = {
-        "course": "apc",
-        "signoffs": [
-            {
-                "item": "s.1",
-                "kind": "sentence",
-                "shown": shown[("sentence", "s.1")],
-                "at": "2026-11-06T10:00:00Z",
-            },
-            {
-                "item": "s.2",
-                "kind": "sentence",
-                "shown": shown[("sentence", "s.2")],
-                "at": "2026-11-06T10:00:00Z",
-            },
-            {
-                "item": story.id,
-                "kind": "story",
-                "shown": shown[("story", story.id)],
-                "at": "2026-11-06T10:00:00Z",
-            },
-        ],
-    }
-    file = tmp_path / "signoffs.json"
-    file.write_text(json.dumps(signoffs), encoding="utf-8")
-    result = CliRunner().invoke(
-        app, ["review", "apply", str(course), str(file), "--reviewer", "human:ben"]
-    )
-    assert result.exit_code == 0, result.output
+    source = yaml.safe_load((course / "course.yaml").read_text(encoding="utf-8"))
+    _sign_off(course, source["units"][0], {"s.1", "s.2"}, {story.id})
 
     code, output, manifest, units = _build(course, tmp_path / "release", "--release")
     assert code == 0, output
@@ -160,7 +157,7 @@ def test_a_release_holds_only_what_was_signed_off(
     assert "release" not in full
     assert len(full_units) == len(compiled.units)
     # Signing off two sentences moved two counts from draft to reviewed, and nothing else.
-    before = cast(dict[str, int], committed["provenance"])
+    before = committed["provenance"]
     assert full["licenses"] == committed["licenses"]
     assert full["provenance"] == {
         **before,

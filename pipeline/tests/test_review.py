@@ -16,9 +16,9 @@ import yaml
 from typer.testing import CliRunner
 
 from nabu.cli import app
-from nabu.compiler import compile_course, load_profiles
 from nabu.corecli import CoreCli
 from nabu.review import fingerprint, provenance_text, sentence_text, shown_of, story_text
+from nabu.review.cli import _reviewer_of  # pyright: ignore[reportPrivateUsage]
 from nabu.schema.models import BundleUnit
 
 from .conftest import compiled_course
@@ -87,6 +87,11 @@ def course(tmp_path: Path) -> Path:
     return out
 
 
+def _sentence_block(unit_file: str, sentence: str) -> str:
+    """A sentence's lines in a unit file, up to the next item's."""
+    return unit_file.split(f"\n- id: {sentence}\n", 1)[1].split("\n- id: ", 1)[0]
+
+
 def test_apply_signs_off_what_was_seen_and_skips_the_rest(
     course: Path, tmp_path: Path, apc_compiled: list[BundleUnit]
 ) -> None:
@@ -144,16 +149,10 @@ def test_apply_signs_off_what_was_seen_and_skips_the_rest(
     removed = [line for line in before.splitlines() if line not in after.splitlines()]
     assert all(re.match(r"\s*(provenance|author|status):", line) for line in removed), removed
 
-    with CoreCli() as cli:
-        diags, compiled = compile_course(course, cli, load_profiles(), {})
-    assert compiled is not None and not diags.errors
-    status = {s.id: s.provenance for u in compiled.units for s in u.sentences} | {
-        s.id: s.provenance for u in compiled.units for s in u.stories or []
-    }
-    s1, signed, s2 = status["s.1"], status[story], status["s.2"]
-    assert s1 is not None and s1.status == "reviewed" and s1.reviewedBy == "human:ben"
-    assert signed is not None and signed.status == "reviewed" and signed.reviewedAt == "2026-11-06"
-    assert s2 is not None and s2.status == "draft"
+    # s.2 changed since it was signed off: it stays a draft (apply compiled the edited source again,
+    # with no errors, before it reported).
+    s2 = _sentence_block(after, "s.2")
+    assert s2 == _sentence_block(before, "s.2") and "provenance" not in s2
 
     # Again: nothing more to do.
     result = CliRunner().invoke(
@@ -176,9 +175,9 @@ def test_the_file_can_say_who_signed_off(course: Path, tmp_path: Path) -> None:
     file.write_text(
         json.dumps({"course": "apc", "reviewer": "human:mei", "signoffs": []}), encoding="utf-8"
     )
-    ok = CliRunner().invoke(app, ["review", "apply", str(course), str(file)])
-    assert ok.exit_code == 0, ok.output
-    assert "apc (human:mei)" in ok.output
+    # The file's reviewer, when none is given (the admin export's test applies one).
+    assert _reviewer_of("human:mei", None) == "human:mei"
+    assert _reviewer_of("human:mei", "human:mei") == "human:mei"
     # Two different people for the same sign-offs is a mistake, not a choice.
     clash = CliRunner().invoke(
         app, ["review", "apply", str(course), str(file), "--reviewer", "human:ben"]

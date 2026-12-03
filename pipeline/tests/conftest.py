@@ -1,13 +1,17 @@
 import fcntl
 import os
 import pickle
+import re
 import shutil
 import tempfile
 from collections.abc import Iterator
 from pathlib import Path
+from typing import Any, cast
 
 import pytest
+import yaml
 
+from nabu import yamlio
 from nabu.analyzers import analyzers_by_tool
 from nabu.compiler import Diagnostics, compile_course, load_profiles
 from nabu.compiler.build import Compiled
@@ -32,6 +36,7 @@ __all__ = [
     "SCHEMAS",
     "CoreCli",
     "compiled_course",
+    "trimmed_copy",
 ]
 
 
@@ -88,3 +93,67 @@ def compiled_course(cli: CoreCli, course: str) -> tuple[Diagnostics, Compiled | 
             partial.write_bytes(pickle.dumps(_compiled[course], protocol=pickle.HIGHEST_PROTOCOL))
             partial.replace(stored)
     return _compiled[course]
+
+
+def trimmed_copy(
+    course: str,
+    parent: Path,
+    units: list[str],
+    *,
+    audio: bool = True,
+    cli: CoreCli | None = None,
+) -> Path:
+    """A copy of courses/<course> at parent/courses/<course> holding only `units`, its main track's
+    (no other tracks), for a test that needs a few units and compiles the copy: a whole course takes
+    seconds. Pictures and lexicons are where the repo has them (parent/courses/images,
+    parent/lexicons). Given a cli, the copy is compiled and must have no errors: the course's own
+    lexicon is then a copy, with the pinned forms only the units left out write taken out (each
+    would be `form.pinned-differs`, an error: apc's)."""
+    out = parent / "courses" / course
+    shutil.copytree(
+        ROOT / "courses" / course, out, ignore=None if audio else shutil.ignore_patterns("audio")
+    )
+    (parent / "courses" / "images").symlink_to(ROOT / "courses" / "images")
+    path = out / "course.yaml"
+    data = cast(dict[str, Any], yaml.safe_load(path.read_text(encoding="utf-8")))
+    language = str(data["lexicon"])
+    lexicons = parent / "lexicons"
+    lexicons.mkdir()
+    for entry in (ROOT / "lexicons").iterdir():
+        if cli is not None and entry.name == language:
+            shutil.copytree(entry, lexicons / entry.name)
+        else:
+            (lexicons / entry.name).symlink_to(entry)
+    tracks = cast(list[dict[str, Any]], data.get("tracks") or [])
+    assert set(units) <= {*data["units"], *(u for t in tracks for u in t["units"])}
+    data["units"] = units
+    data.pop("tracks", None)
+    path.write_text(yamlio.dump(data), encoding="utf-8")
+    if cli is None:
+        return out
+    diags, _ = compile_course(out, cli)
+    differs = {
+        (m.group(1), m.group(2))
+        for d in diags.items
+        if d.lint == "form.pinned-differs"
+        if (m := re.match(r"'([^|]+)\|form:(\S*) ", d.message))
+    }
+    if differs:
+        file = lexicons / language / "lexemes.yaml"
+        lexicon = yaml.safe_load(file.read_text(encoding="utf-8"))
+        for lexeme in cast(list[dict[str, Any]], lexicon["lexemes"]):
+            forms = [
+                f
+                for f in cast(list[dict[str, Any]], lexeme.get("forms") or [])
+                if (lexeme["id"], ";".join(f"{k}={v}" for k, v in sorted(f["feats"].items())))
+                not in differs
+            ]
+            if forms:
+                lexeme["forms"] = forms
+            else:
+                lexeme.pop("forms", None)
+        file.write_text(yamlio.dump(lexicon), encoding="utf-8")
+        diags, _ = compile_course(out, cli)
+    errors = [d.format() for d in diags.items if d.severity == "error"]
+    assert not errors, errors
+    return out

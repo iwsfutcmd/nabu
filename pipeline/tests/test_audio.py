@@ -43,7 +43,7 @@ from nabu.formkey import is_form
 from nabu.items import Content
 from nabu.schema.models import AudioVoice
 
-from .conftest import REQUIRE_TOOLS, ROOT, CoreCli
+from .conftest import REQUIRE_TOOLS, ROOT, CoreCli, trimmed_copy
 from .units import content, grapheme, lexeme, sentence, token, unit
 
 SPEECH = os.environ.get("NABU_SPEECH") == "1"
@@ -857,16 +857,16 @@ def test_the_clip_of_a_form_ships_in_no_bundle(core_cli: CoreCli, tmp_path: Path
     """The compiler knows a form's clip by the forms the course's tokens write: it is neither an
     unknown item nor in the bundle's audio, since no card says a form alone. fa's budan in the
     past (بود: its cell is the merged word's, the third person's zero folded in, since fa merges),
-    as an earlier run left it (fa's own were dropped, 2026-11-22)."""
-    fa = tmp_path / "fa"
-    shutil.copytree(ROOT / "courses" / "fa", fa)
-    (tmp_path / "lexicons").symlink_to(ROOT / "lexicons")
+    as an earlier run left it (fa's own were dropped, 2026-11-22). The closed-first track's units up
+    to the first that writes بود, alone: the whole course takes twice as long to compile."""
+    fa = trimmed_copy("fa", tmp_path, [f"units/cf0{n}.yaml" for n in range(1, 9)])
     bud = "lexeme:budan|form:Number=Sing;Person=3;Tense=Past;VerbForm=Fin"
     _keep_a_clip(fa, bud, b"a form budan writes")
     forms = {c.item for c in read_index(audio_dir(fa)).clips if is_form(c.item)}
     assert forms == {bud}
     diags, compiled = compile_course(fa, core_cli)
-    assert compiled is not None
+    assert compiled is not None, [d.format() for d in diags.items if d.severity == "error"]
+    assert not diags.errors, [d.format() for d in diags.errors]
     assert not forms & set(compiled.audio_items)
     assert compiled.audio_items  # the course's other clips ship
     unknown = [d.message for d in diags.items if d.lint == "audio.unknown-item"]
