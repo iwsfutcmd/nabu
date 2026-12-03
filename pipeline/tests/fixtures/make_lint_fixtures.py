@@ -879,6 +879,16 @@ def _apc_feature_value(c: Course) -> None:
     unit(c)["nodes"][0]["introduces"].append("feature:Aspect=Perf")
 
 
+def _apc_chosen_value(c: Course) -> None:
+    """shereb's past 1sg chosen as values on the verb, where apc merges perf-1sg, the lexeme
+    that brings them (ADR 0158)."""
+    _apc_shereb(c, "shrebt")
+    token = unit(c)["sentences"][-1]["forms"][APC_ORTH]["tokens"][0]
+    token.pop("lexemes")
+    token["lexeme"] = "shereb"
+    token["feats"] = {"Aspect": "Perf", "Number": "Sing", "Person": "1"}
+
+
 def _apc_rule_debt(c: Course) -> None:
     """shereb's past 1sg written shrobt and pinned with that form: rule debt."""
     form = "\u0634\u0652\u0631\u064f\u0628\u0652+\u062a"
@@ -1479,6 +1489,10 @@ FIXTURES: dict[str, tuple[str, Callable[[], Course]]] = {
     "form.unaccounted": (
         "shereb's past 1sg written shrabt, where apc's rules give shrebt.",
         m(_apc_unaccounted, APC),
+    ),
+    "token.chosen-value": (
+        "shereb's past 1sg chosen as values on the verb, where apc merges perf-1sg.",
+        m(_apc_chosen_value, APC),
     ),
     "form.pinned-differs": (
         "shereb's past 1sg pinned as shrobt, which no token writes.",

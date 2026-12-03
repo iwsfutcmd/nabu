@@ -373,6 +373,18 @@ own:
       find: '{K}ّ+'
       before: '{K}*'
       to: '{K}ّْ+'
+    - id: rule:apc-prefix-vowel
+      branch: b
+      find: ب+ا+
+      to: ب+
+    - id: rule:apc-prefix-vowel
+      branch: b
+      find: "ب+ا\u065c+"
+      to: "ب\u065c+"
+    - id: rule:apc-prefix-vowel
+      branch: b
+      find: ب+اُ+
+      to: بُ+
     - id: rule:apc-bn
       find: ب+{NUN}*+
       to: م+{NUN}+
@@ -499,6 +511,10 @@ own:
       branch: a
       find: "{FEMA}\u065c+ة"
       to: '{FEMA}َ+ة'
+    - id: rule:apc-feminine-t
+      branch: plural
+      find: ة*+ا
+      to: +ا
     - id: rule:apc-feminine-t
       branch: vowel
       find: "{L}[َ\u065c]+?ة{V}"

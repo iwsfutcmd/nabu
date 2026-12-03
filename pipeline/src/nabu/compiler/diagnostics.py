@@ -308,6 +308,15 @@ _LINTS = [
         " brings it.",
     ),
     Lint(
+        "token.chosen-value",
+        "error",
+        3,
+        "In a language that merges lexemes, a token's base chooses a value that a bound lexeme of"
+        " the language brings onto its part of speech: list that lexeme in the token instead"
+        " (ADR 0158). Values its entry chooses or has of itself, another lexeme of the token"
+        " brings, a pronoun's, a demonstrative's and a phrase lexeme's are not asked about.",
+    ),
+    Lint(
         "curriculum.introduced-late",
         "error",
         5,
