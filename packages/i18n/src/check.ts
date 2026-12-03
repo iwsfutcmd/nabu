@@ -20,7 +20,7 @@ type Message = Model.Message;
 import { asciiUppercase } from "@nabu/core/text";
 import type { MessageCatalog } from "@nabu/schema";
 
-export type CatalogCode = "json" | "locale" | "provenance" | "syntax" | "placeholders" | "plural-missing" | "plural-unknown" | "invisible" | "unknown-key" | "missing" | "stale";
+export type CatalogCode = "json" | "locale" | "provenance" | "syntax" | "placeholders" | "plural-missing" | "plural-unknown" | "invisible" | "unknown-key" | "duplicate-key" | "missing" | "stale";
 
 export interface CatalogDiagnostic {
   readonly code: CatalogCode;
@@ -123,6 +123,16 @@ export const checkCatalog = (raw: string, options: CheckOptions): CatalogDiagnos
   raw.split("\n").forEach((text, i) => {
     const m = INVISIBLE.exec(text);
     if (m !== null) out.push({ code: "invisible", severity: "error", line: i + 1, detail: `a literal ${hex(m[0])}: write it as a JSON escape (\\u${(m[0].codePointAt(0) ?? 0).toString(16).padStart(4, "0")})` });
+  });
+  // A key written twice: JSON.parse keeps the last, so the first is lost without a word (the catalogs keep each
+  // message on a line of its own at four spaces, as serialize writes them).
+  const seen = new Map<string, number>();
+  raw.split("\n").forEach((text, i) => {
+    const key = /^ {4}"((?:[^"\\]|\\.)+)": \{/u.exec(text)?.[1];
+    if (key === undefined) return;
+    const first = seen.get(key);
+    if (first === undefined) seen.set(key, i + 1);
+    else out.push({ code: "duplicate-key", severity: "error", key, line: i + 1, detail: `written twice (first at line ${first}): only this one is read` });
   });
   let catalog: MessageCatalog;
   try {

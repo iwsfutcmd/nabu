@@ -75,7 +75,19 @@ describe("paradigm tables", () => {
     const table = paradigmTable(x, "VERB", ["lexeme:kal"]);
     const row = table.rows.find((r) => r.key === "lexeme:past+lexeme:pp2s+lexeme:p3pl".split("+").sort().join("+"));
     expect(row?.feats).toMatchObject({ Tense: "Past", Person: "2", Number: "Plur" });
-    expect(row?.label?.tokens.map((t) => t.surface).join("")).toBe("past (-di): you (to several)");
+    expect(row?.labels.map((l) => l.tokens.map((t) => t.surface).join(""))).toEqual(["past (-di): you (to several)"]);
+    expect(row?.unnamed).toEqual([]);
+  });
+
+  it("names a cell no one label names by labels that cover it exactly, never one that says more", () => {
+    const x = chg();
+    const table = paradigmTable(x, "VERB", ["lexeme:kal"]);
+    const names = (lexemes: readonly string[]): readonly string[] =>
+      table.rows.find((r) => r.key === lexemes.map((l) => `lexeme:${l}`).sort().join("+"))?.labels.map((l) => l.tokens.map((t) => t.surface).join("")) ?? [];
+    // The participle's "we" is its subject's: never "plural, nominative".
+    expect(names(["pcp", "nom", "p1p"])).toEqual(["past participle (-ǧan: who did)", "we", "nominative"]);
+    // The even split: never "conditional: you (to one)" + "plural".
+    expect(names(["cond", "pp2s", "p3pl"])).toEqual(["conditional (-sa: if, when)", "you (to several)"]);
   });
 
   it("realises each column with the row's lexemes, and marks what the course writes", () => {

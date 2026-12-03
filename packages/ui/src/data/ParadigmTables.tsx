@@ -102,12 +102,28 @@ const Row = ({ t, explorer, table, row, options, onExplore }: { t: Translator; e
   return (
     <tr data-row={row.key}>
       <th scope="row" className={styles.rowHead}>
-        {row.label !== undefined && <T className={styles.label} text={row.label} />}
-        <span className={styles.lexemes}>
-          {[...row.before, ...row.after].map((l) => (
-            <Code key={l} value={l.replace(/^lexeme:/u, "")} />
-          ))}
-        </span>
+        {row.labels.map((label, i) => (
+          <div key={i}>
+            <T text={label} />
+          </div>
+        ))}
+        {/* Ids and values are code: left to right whatever the chrome's direction. */}
+        {row.unnamed.length > 0 && (
+          <div>
+            <span className={styles.lexemes} dir="ltr" data-unnamed="">
+              {row.unnamed.map((v) => (
+                <Code key={v} value={v} />
+              ))}
+            </span>
+          </div>
+        )}
+        <div>
+          <span className={styles.lexemes} dir="ltr">
+            {[...row.before, ...row.after].map((l) => (
+              <Code key={l} value={l.replace(/^lexeme:/u, "")} />
+            ))}
+          </span>
+        </div>
       </th>
       {places.map((p, i) => (
         <Place key={i} t={t} place={p} onExplore={() => onExplore(p.request)} />
@@ -151,7 +167,7 @@ export const ParadigmTables = ({ course, source, request, onRequest, onExplore, 
       )}
       {source === null && (
         <p className={data.notice} role="note" data-rules-missing="">
-          {t.format("rules.missing")}
+          {t.format("rules.source.missing")}
         </p>
       )}
       {explorer !== undefined && (

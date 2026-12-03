@@ -959,7 +959,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - Its paradigm tables (`#/<course>/<orth>/paradigms[/<request>]`, `#/lexicon/<lang>/paradigms`; @nabu/ui/data
   `ParadigmTables`) set lexemes of one part of speech side by side over every word the rules make of them: in a
   language that merges, every complete merge of language.yaml's `dimensions` for that category (core `paradigmMerges`,
-  a search with a budget; `paradigmTable`), else its cells; each row named by `labelOf`, each place realised strictly
+  a search with a budget; `paradigmTable`), else its cells; each row named by the labels that cover its cell exactly
+  (`nameCell`: disjoint, fewest, the evenest split; values none names shown as code), each place realised strictly
   and spelled only when shown (`realiseRow`), marked where the course writes the word (`waysOf`: agreeing or not).
   Rows narrow by cell values (`rowFacets`, `rowFilter`); a place opens in the explorer; the request is in the address
   (`encodeParadigms`). Laid out in core, never in UI code; nothing is recorded.

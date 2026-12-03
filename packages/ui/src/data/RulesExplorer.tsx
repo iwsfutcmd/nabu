@@ -759,7 +759,7 @@ export const RulesExplorer = ({
       )}
       {source === null && (
         <p className={data.notice} role="note" data-rules-missing="">
-          {t.format("rules.missing")}
+          {t.format("rules.source.missing")}
         </p>
       )}
       {explorer !== undefined && (
