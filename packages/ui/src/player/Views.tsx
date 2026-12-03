@@ -65,7 +65,7 @@ import {
 import { Radio, RadioGroup } from "react-aria-components";
 import { useIsTarget, useOrthography, useTranslator } from "../context.tsx";
 import { ChoiceWords } from "../marks.tsx";
-import { T, type TProps } from "../T.tsx";
+import { alwaysVertical, T, type TProps } from "../T.tsx";
 import { AnswerInput } from "./AnswerInput.tsx";
 import {
   AudioButtons,
@@ -714,7 +714,10 @@ const WordBank = ({
   const placed = new Set(order);
   const answerProfile = useOrthography(ex.canonical.orthography);
   const intoTarget = ex.template !== "translate-tap.l2-l1";
-  const mode = intoTarget
+  // A script that is only ever vertical (Manchu) sets each tile upright on its own (<T>'s
+  // `data-vertical`), in rows read left to right as its columns are: a vertical region that wraps
+  // its tiles into columns is sized unreliably by browsers, and its tiles overlapped.
+  const mode = intoTarget && alwaysVertical(answerProfile, ex.canonical) === undefined
     ? effectiveWritingMode(answerProfile, props.writingMode, "wordbank")
     : "horizontal-tb";
   const remaining = ex.tiles.map((_, i) => i).filter((i) => !placed.has(i));
