@@ -3607,35 +3607,6 @@
       "note": "lexeme:cop.2's allomorph 0 ('siz'), in اینیسیز inisiz (s.cf01.6)."
     },
     {
-      "id": "realise/chg/cop.2pl/0",
-      "op": "realise-token",
-      "args": {
-        "lang": "chg",
-        "lexemes": [
-          {
-            "lexeme": "lexeme:singil",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:nom"
-          },
-          {
-            "lexeme": "lexeme:cop.2pl"
-          }
-        ],
-        "spellings": false
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "siŋil+sizlAr",
-          "status": "given",
-          "steps": []
-        }
-      },
-      "note": "lexeme:cop.2pl's allomorph 0 ('sizlAr'), in سنکلسیزلار siŋilsizlär (s.cf01.14)."
-    },
-    {
       "id": "realise/chg/cop.2s/0",
       "op": "realise-token",
       "args": {
@@ -3706,55 +3677,23 @@
       "note": "lexeme:cop.2s's allomorph 1 ('sen', free: an alternative), in سنکلسن siŋilsän (s.cf01.4)."
     },
     {
-      "id": "realise/chg/cop.3pl/0",
+      "id": "realise/chg/cop.pl/0",
       "op": "realise-token",
       "args": {
         "lang": "chg",
         "lexemes": [
           {
-            "lexeme": "lexeme:ini",
+            "lexeme": "lexeme:singil",
             "base": true
-          },
-          {
-            "lexeme": "lexeme:pl"
           },
           {
             "lexeme": "lexeme:nom"
           },
           {
-            "lexeme": "lexeme:cop.3pl"
-          }
-        ],
-        "spellings": false
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "ini+lAr+durlar",
-          "status": "given",
-          "steps": [],
-          "alternatives": [
-            {
-              "form": "ini+·lAr+durlar",
-              "steps": []
-            }
-          ]
-        }
-      },
-      "note": "lexeme:cop.3pl's allomorph 0 ('durlar'; after endsIn {NJ}*), in اینیلاردورلار inilärdurlar (s.cf03.5)."
-    },
-    {
-      "id": "realise/chg/cop.3pl/1",
-      "op": "realise-token",
-      "args": {
-        "lang": "chg",
-        "lexemes": [
-          {
-            "lexeme": "lexeme:yakhshi",
-            "base": true
+            "lexeme": "lexeme:cop.2"
           },
           {
-            "lexeme": "lexeme:cop.3pl"
+            "lexeme": "lexeme:cop.pl"
           }
         ],
         "spellings": false
@@ -3762,162 +3701,12 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "yaḫši+·durlar",
+          "form": "siŋil+siz+lAr",
           "status": "given",
-          "steps": [],
-          "alternatives": [
-            {
-              "form": "yaḫši+durlar",
-              "steps": []
-            }
-          ]
+          "steps": []
         }
       },
-      "note": "lexeme:cop.3pl's allomorph 1 ('·durlar'), in یخشی\u200cدورلار yaḫši·durlar (s.cf01.15)."
-    },
-    {
-      "id": "realise/chg/cop.3pl/2",
-      "op": "realise-token",
-      "args": {
-        "lang": "chg",
-        "lexemes": [
-          {
-            "lexeme": "lexeme:yakhshi",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:cop.3pl"
-          }
-        ],
-        "spellings": false
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "yaḫši+·durlar",
-          "status": "given",
-          "steps": [],
-          "alternatives": [
-            {
-              "form": "yaḫši+durlar",
-              "steps": []
-            }
-          ]
-        }
-      },
-      "note": "lexeme:cop.3pl's allomorph 2 ('durlar', free: an alternative), in یخشی\u200cدورلار yaḫši·durlar (s.cf01.15)."
-    },
-    {
-      "id": "realise/chg/cop.3pl/3",
-      "op": "realise-token",
-      "args": {
-        "lang": "chg",
-        "lexemes": [
-          {
-            "lexeme": "lexeme:emas",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:cop.3pl"
-          }
-        ],
-        "spellings": false
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "emä̩s+·durlar",
-          "status": "given",
-          "steps": [],
-          "alternatives": [
-            {
-              "form": "emä̩s+durlar",
-              "steps": []
-            },
-            {
-              "form": "emä̩s+turlar",
-              "steps": []
-            },
-            {
-              "form": "emä̩s+·turlar",
-              "steps": []
-            },
-            {
-              "form": "ermä̩s+·durlar",
-              "steps": []
-            },
-            {
-              "form": "ermä̩s+durlar",
-              "steps": []
-            },
-            {
-              "form": "ermä̩s+turlar",
-              "steps": []
-            },
-            {
-              "form": "ermä̩s+·turlar",
-              "steps": []
-            }
-          ]
-        }
-      },
-      "note": "lexeme:cop.3pl's allomorph 3 ('turlar', free: an alternative; after endsIn {VL}*), in ایماس\u200cدورلار emäs·durlar (s.cf01.22)."
-    },
-    {
-      "id": "realise/chg/cop.3pl/4",
-      "op": "realise-token",
-      "args": {
-        "lang": "chg",
-        "lexemes": [
-          {
-            "lexeme": "lexeme:emas",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:cop.3pl"
-          }
-        ],
-        "spellings": false
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "emä̩s+·durlar",
-          "status": "given",
-          "steps": [],
-          "alternatives": [
-            {
-              "form": "emä̩s+durlar",
-              "steps": []
-            },
-            {
-              "form": "emä̩s+turlar",
-              "steps": []
-            },
-            {
-              "form": "emä̩s+·turlar",
-              "steps": []
-            },
-            {
-              "form": "ermä̩s+·durlar",
-              "steps": []
-            },
-            {
-              "form": "ermä̩s+durlar",
-              "steps": []
-            },
-            {
-              "form": "ermä̩s+turlar",
-              "steps": []
-            },
-            {
-              "form": "ermä̩s+·turlar",
-              "steps": []
-            }
-          ]
-        }
-      },
-      "note": "lexeme:cop.3pl's allomorph 4 ('·turlar', free: an alternative; after endsIn {VL}*), in ایماس\u200cدورلار emäs·durlar (s.cf01.22)."
+      "note": "lexeme:cop.pl's allomorph 0 ('lAr'), in سنکلسیزلار siŋilsizlär (s.cf01.14)."
     },
     {
       "id": "realise/chg/cv-a/0",
@@ -4574,11 +4363,20 @@
         "lang": "chg",
         "lexemes": [
           {
-            "lexeme": "lexeme:mukhtasar",
+            "lexeme": "lexeme:ini",
             "base": true
           },
           {
+            "lexeme": "lexeme:pl"
+          },
+          {
+            "lexeme": "lexeme:nom"
+          },
+          {
             "lexeme": "lexeme:dur"
+          },
+          {
+            "lexeme": "lexeme:cop.pl"
           }
         ],
         "spellings": false
@@ -4586,12 +4384,18 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "mu̦ḫtaṣar+dur",
+          "form": "ini+lAr+dur+lAr",
           "status": "given",
-          "steps": []
+          "steps": [],
+          "alternatives": [
+            {
+              "form": "ini+·lAr+dur+lAr",
+              "steps": []
+            }
+          ]
         }
       },
-      "note": "lexeme:dur's allomorph 0 ('dur'; after endsIn {NJ}*), in مختصردور muḫtaṣardur (s.cv01.2). S 1.3.1 (p. 1), 5.2.1 (p. 28): the copula and the present's third person -dur, after a voiceless consonant too (the course: 18 of 25)"
+      "note": "lexeme:dur's allomorph 0 ('dur'; after endsIn {NJ}*), in اینیلاردورلار inilärdurlar (s.cf03.5). S 1.3.1 (p. 1), 5.2.1 (p. 28): the copula and the present's third person -dur, after a voiceless consonant too (the course: 18 of 25)"
     },
     {
       "id": "realise/chg/dur/1",
@@ -4670,14 +4474,14 @@
         "lang": "chg",
         "lexemes": [
           {
-            "lexeme": "lexeme:pichaq",
+            "lexeme": "lexeme:emas",
             "base": true
           },
           {
-            "lexeme": "lexeme:nom"
+            "lexeme": "lexeme:dur"
           },
           {
-            "lexeme": "lexeme:dur"
+            "lexeme": "lexeme:cop.pl"
           }
         ],
         "spellings": false
@@ -4685,26 +4489,42 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "piča̩q+·dur",
+          "form": "emä̩s+·dur+lAr",
           "status": "given",
           "steps": [],
           "alternatives": [
             {
-              "form": "piča̩q+dur",
+              "form": "emä̩s+dur+lAr",
               "steps": []
             },
             {
-              "form": "piča̩q+tur",
+              "form": "emä̩s+tur+lAr",
               "steps": []
             },
             {
-              "form": "piča̩q+·tur",
+              "form": "emä̩s+·tur+lAr",
+              "steps": []
+            },
+            {
+              "form": "ermä̩s+·dur+lAr",
+              "steps": []
+            },
+            {
+              "form": "ermä̩s+dur+lAr",
+              "steps": []
+            },
+            {
+              "form": "ermä̩s+tur+lAr",
+              "steps": []
+            },
+            {
+              "form": "ermä̩s+·tur+lAr",
               "steps": []
             }
           ]
         }
       },
-      "note": "lexeme:dur's allomorph 3 ('tur', free: an alternative; after endsIn {VL}*), in پچاق\u200cدور pičaq·dur (s.cf02.3). S 1.3.1 (p. 1), 5.2.1 (p. 28): the copula and the present's third person -dur, after a voiceless consonant too (the course: 18 of 25)"
+      "note": "lexeme:dur's allomorph 3 ('tur', free: an alternative; after endsIn {VL}*), in ایماس\u200cدورلار emäs·durlar (s.cf01.22). S 1.3.1 (p. 1), 5.2.1 (p. 28): the copula and the present's third person -dur, after a voiceless consonant too (the course: 18 of 25)"
     },
     {
       "id": "realise/chg/dur/4",
@@ -4713,14 +4533,14 @@
         "lang": "chg",
         "lexemes": [
           {
-            "lexeme": "lexeme:pichaq",
+            "lexeme": "lexeme:emas",
             "base": true
           },
           {
-            "lexeme": "lexeme:nom"
+            "lexeme": "lexeme:dur"
           },
           {
-            "lexeme": "lexeme:dur"
+            "lexeme": "lexeme:cop.pl"
           }
         ],
         "spellings": false
@@ -4728,26 +4548,42 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "piča̩q+·dur",
+          "form": "emä̩s+·dur+lAr",
           "status": "given",
           "steps": [],
           "alternatives": [
             {
-              "form": "piča̩q+dur",
+              "form": "emä̩s+dur+lAr",
               "steps": []
             },
             {
-              "form": "piča̩q+tur",
+              "form": "emä̩s+tur+lAr",
               "steps": []
             },
             {
-              "form": "piča̩q+·tur",
+              "form": "emä̩s+·tur+lAr",
+              "steps": []
+            },
+            {
+              "form": "ermä̩s+·dur+lAr",
+              "steps": []
+            },
+            {
+              "form": "ermä̩s+dur+lAr",
+              "steps": []
+            },
+            {
+              "form": "ermä̩s+tur+lAr",
+              "steps": []
+            },
+            {
+              "form": "ermä̩s+·tur+lAr",
               "steps": []
             }
           ]
         }
       },
-      "note": "lexeme:dur's allomorph 4 ('·tur', free: an alternative; after endsIn {VL}*), in پچاق\u200cدور pičaq·dur (s.cf02.3). S 1.3.1 (p. 1), 5.2.1 (p. 28): the copula and the present's third person -dur, after a voiceless consonant too (the course: 18 of 25)"
+      "note": "lexeme:dur's allomorph 4 ('·tur', free: an alternative; after endsIn {VL}*), in ایماس\u200cدورلار emäs·durlar (s.cf01.22). S 1.3.1 (p. 1), 5.2.1 (p. 28): the copula and the present's third person -dur, after a voiceless consonant too (the course: 18 of 25)"
     },
     {
       "id": "realise/chg/emas/0",
@@ -10089,35 +9925,6 @@
         }
       },
       "note": "lexeme:p2's allomorph 0 ('siz'), in کولاسیز küläsiz (s.cf04.4). S 5.2.1 (p. 28): -siz"
-    },
-    {
-      "id": "realise/chg/p2pl/0",
-      "op": "realise-token",
-      "args": {
-        "lang": "chg",
-        "lexemes": [
-          {
-            "lexeme": "lexeme:kul",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:pres"
-          },
-          {
-            "lexeme": "lexeme:p2pl"
-          }
-        ],
-        "spellings": false
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "kül+A̩+sizlAr",
-          "status": "given",
-          "steps": []
-        }
-      },
-      "note": "lexeme:p2pl's allomorph 0 ('sizlAr'), in کولاسیزلار küläsizlär (s.cf04.11). S 5.2.1 (p. 28): -sizlär"
     },
     {
       "id": "realise/chg/p2s/0",

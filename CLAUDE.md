@@ -814,7 +814,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   plural + possessive + case, S 3.4), a noun, name or pronoun requires a case, a verb a form, a finite tense a person;
   the unmarked cells are zeros a token lists with no surface (`nom`, `p3`, `imp.sg`), folded into the base's values;
   each a part where it is heard (ADR 0159: Merging lexemes notes), never scheduled alone. The present's -dur is the verb's person (`p3.dur`); a predicate's person is the copula's, a word of
-  its own (`dur`, `cop.1s` …, `cop.3pl` -durlar); -iŋizlar is `poss2pl`. A new chg token lists its zeros. Its labels
+  its own (`dur`, `cop.1s` …), bringing the subject's person under UD's [subj] layer (the predicate's own Number stays its own); you or they to several is that copula + `cop.pl` -lAr (-siz+lar, -dur+lar; 2026-12-03), and on a verb -siz or -dur + `p3pl` -lAr; -iŋizlar is `poss2pl`. A new chg token lists its zeros. Its labels
   (language.yaml) name every paradigm cell: a new cell needs one.
 - Schluessel's book is CC BY-NC-ND: take facts from it (letters, suffixes, spellings, glosses), never his example
   sentences or the documents he composed (ch. 7). Stories are public-domain passages (Babur, the Tadhkira, Abu

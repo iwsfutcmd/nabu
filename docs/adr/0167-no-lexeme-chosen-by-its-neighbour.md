@@ -216,6 +216,12 @@ differ, and ADR 0159's comparison (`lexemeSwaps`) can name each with its form.
   wrong for su: suŋa), the stored köŋl-, oǧl-, a-, an-, mun-, ma-, sa-, suy-. The course's aǧa, mäniŋ, säniŋ and
   -sizlär after a back vowel are corrected. Still allomorphs: the narrative past (-Ip+Dur not yet one form), the
   past's u before K and m (to become rewrites), näččän-.
+- **chg's plural person endings split** (2026-12-03, the owner: "split up those endings"): -sizlar is -siz + -lAr and
+  -durlar -dur + -lAr, as the verb's baradurlar already was; p2pl, cop.2pl and cop.3pl are gone. The -lAr is two
+  lexemes, by what it brings: on a verb the verb's Number (`p3pl`, after the third person or -siz), after a copula
+  the subject's (`cop.pl`, Number[subj]), the copulas bringing their person under [subj] (ADR 0166's layered
+  features), since the predicate keeps a number of its own (inilar·durlar). Left as they are: -ŋlar (pp2pl) and
+  -iŋizlar (poss2pl), whose -lar could be the same split.
 - **Still to go through:** sk, grc, bar, fa. The expectation, to be checked: most of grc's and sk's
   conditions are declension class (move 2), and the rest are an agreeing word's ending chosen by its own gender
   lexeme, which would fuse into gender.case.number combos.

@@ -813,6 +813,7 @@ lexemes:
   label: COP
   pos: AUX
   feats: {Number: Plur, Person: '1'}
+  realises: {'Number[subj]': Plur, 'Person[subj]': '1'}  # ADR 0166: the subject's person on the predicate (UD's [subj] layer: the predicate's own Number is its own); cop.pl reads it
   'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV, AUX], complete: true}
   gloss: {en: '-miz: we are (on the predicate: biz Türkmiz "we are Turks")'}
   notes: {en: 'The copula''s person, a word of its own on the predicate (S 5.2.1''s personal suffixes in a sentence "X is Y"; UD''s AUX).'}
@@ -823,6 +824,7 @@ lexemes:
   label: COP
   pos: AUX
   feats: {Number: Sing, Person: '1'}
+  realises: {'Number[subj]': Sing, 'Person[subj]': '1'}  # ADR 0166: the subject's person on the predicate (UD's [subj] layer: the predicate's own Number is its own); cop.pl reads it
   'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV, AUX], complete: true}
   gloss: {en: '-män: I am (on the predicate: män Türkmän "I am a Turk"; the pronoun may be left out)'}
   notes: {en: 'The copula''s person, a word of its own on the predicate (S 5.2.1''s personal suffixes in a sentence "X is Y"; UD''s AUX).'}
@@ -832,43 +834,31 @@ lexemes:
   label: COP
   pos: AUX
   feats: {Person: '2', Polite: Form}
+  realises: {'Person[subj]': '2'}  # ADR 0166: the subject's person on the predicate (UD's [subj] layer: the predicate's own Number is its own); cop.pl reads it
   'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV, AUX], complete: true}
   gloss: {en: '-siz: you are, politely, to one person or several (on the predicate)'}
   notes: {en: 'The copula''s person, a word of its own on the predicate (S 5.2.1''s personal suffixes in a sentence "X is Y"; UD''s AUX).'}
   allomorphs:
   - {form: "siz"}
-- id: lexeme:cop.2pl
-  label: COP
-  pos: AUX
-  feats: {Number: Plur, Person: '2'}
-  'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV, AUX], complete: true}
-  gloss: {en: '-sizlär, -sizlar: you are, to several people (on the predicate)'}
-  notes: {en: 'The copula''s person, a word of its own on the predicate (S 5.2.1''s personal suffixes in a sentence "X is Y"; UD''s AUX).'}
-  allomorphs:
-  - {form: "sizlAr"}  # REVIEW: harmonises (S p. 52: qilasizlar)
 - id: lexeme:cop.2s
   label: COP
   pos: AUX
   feats: {Number: Sing, Person: '2'}
+  realises: {'Number[subj]': Sing, 'Person[subj]': '2'}  # ADR 0166: the subject's person on the predicate (UD's [subj] layer: the predicate's own Number is its own); cop.pl reads it
   'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV, AUX], complete: true}
   gloss: {en: '-sän: you are, to a friend, a child, God (on the predicate)'}
   notes: {en: 'The copula''s person, a word of its own on the predicate (S 5.2.1''s personal suffixes in a sentence "X is Y"; UD''s AUX).'}
   allomorphs:
   - {form: "sä\u0326n"}  # REVIEW: -sän, سن
   - {form: "sen", free: true}  # REVIEW: سین
-- id: lexeme:cop.3pl
-  label: COP
-  pos: AUX
-  feats: {Number: Plur, Person: '3'}
-  'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV, AUX], complete: true}
-  gloss: {en: '-durlar: they are (on the predicate: musulmān ikändurlar "they were Muslims, it turned out")'}
-  notes: {en: 'The copula''s person, a word of its own on the predicate (S 5.2.1''s personal suffixes in a sentence "X is Y"; UD''s AUX).'}
+- id: lexeme:cop.pl
+  label: PL
+  realises: {'Number[subj]': Plur}
+  'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV, AUX], needs: ['Person[subj]']}  # REVIEW (ADR 0167, the owner 2026-12-03): after the copula's person, -dur or -siz
+  gloss: {en: '-lar, -lär: they are, you are (to several), after the copula: yaḫši·durlar, musulmānsizlar'}
+  notes: {en: 'The copula''s -dur or -siz with -lar for several: inilar·durlar "they are brothers". The predicate keeps its own -lar (inilar), so this one counts the subject.'}
   allomorphs:
-  - {form: "durlar", after: {endsIn: "{NJ}*"}}  # REVIEW: S 5.2.1: -dur(lar), joined after a letter that joins nothing
-  - {form: "\u00B7durlar"}  # REVIEW: after a half-space elsewhere, as the course writes it (2 of 2) and the copula
-  - {form: "durlar", free: true}
-  - {form: "turlar", after: {endsIn: "{VL}*"}, free: true}
-  - {form: "\u00B7turlar", after: {endsIn: "{VL}*"}, free: true}  # REVIEW: after a half-space, as the course writes it
+  - {form: "lAr"}  # REVIEW: S 5.2.1: -dur(lar)
 - id: lexeme:cv-a
   realises: {Aspect: Imp, VerbForm: Conv}
   'on': {at: after, pos: [VERB, AUX], outside: [Voice, Polarity]}
@@ -981,6 +971,7 @@ lexemes:
 - id: lexeme:dur
   label: COP
   pos: AUX
+  realises: {'Person[subj]': '3'}  # ADR 0166: the subject's person on the predicate; cop.pl reads it (-durlar)
   'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV, AUX], complete: true}
   gloss: {en: '-dur (-tur after a voiceless consonant): is, are, on the end of a sentence'}
   notes: {en: 'Chaghatay puts "is" at the end, as a suffix on the last word: čay issiqdur "the tea is hot". After p, t, s, š, č, k, q it is often -tur (wilāyattur). It may be left out: hawāsi ḫūb "its air is good". The Arabic script writes it after a half-space, sometimes joined: issiq·dur.'}
@@ -2268,12 +2259,6 @@ lexemes:
   notes: {en: 'siz is the usual "you" in the texts: polite to one person, or to several.'}
   allomorphs:
   - {form: "siz"}
-- id: lexeme:p2pl
-  realises: {Number: Plur, Person: '2'}
-  'on': {at: after, pos: [VERB, AUX], has: {Tense: Pres}, or: [{pos: [VERB, AUX], has: {Tense: Fut}}, {pos: [VERB, AUX], has: {Evident: Nfh}}, {pos: [VERB, AUX], has: {VerbForm: Part}}]}
-  gloss: {en: '-sizlär, -sizlar: you, to several people (on the verb)'}
-  allomorphs:
-  - {form: "sizlAr"}  # REVIEW: harmonises (S p. 52: qilasizlar)
 - id: lexeme:p2s
   realises: {Number: Sing, Person: '2'}
   'on': {at: after, pos: [VERB, AUX], has: {Tense: Pres}, or: [{pos: [VERB, AUX], has: {Tense: Fut}}, {pos: [VERB, AUX], has: {Evident: Nfh}}, {pos: [VERB, AUX], has: {VerbForm: Part}}]}
@@ -2303,8 +2288,8 @@ lexemes:
   - {form: "\u00B7tur", after: {endsIn: "{VL}*"}, free: true}  # REVIEW: after a half-space, as the course writes it
 - id: lexeme:p3pl
   realises: {Number: Plur}
-  'on': {at: after, pos: [VERB, AUX], has: {Person: '3'}}
-  gloss: {en: '-lar, -lär: they (after the third person: bardilar, baradurlar)'}
+  'on': {at: after, pos: [VERB, AUX], has: {Person: '3'}, or: [{pos: [VERB, AUX], has: {Person: '2', Polite: Form}}]}  # REVIEW (ADR 0167, the owner 2026-12-03): the plural of the verb's person: -dur + -lAr, -siz + -lAr
+  gloss: {en: '-lar, -lär: they; after -siz, you (to several): bardilar, baradurlar, barasizlar'}
   notes: {en: 'derlär "they say, they call"; after the past, bardilar "they went". It may be left out: ular Türk "they are Turks", ular bardi "they went".'}
   allomorphs:
   - {form: "lAr"}  # REVIEW: S 3.2, 5.2.1: -lar/-lär

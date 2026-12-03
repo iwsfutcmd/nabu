@@ -10,8 +10,8 @@ title:
   en: Do you have a king?
 cefr: A1
 nodes:
-- {id: chg.u04.i-am, kind: lesson, introduces: ['lexeme:man', 'lexeme:biz', 'lexeme:musulman', 'lexeme:mulla', 'lexeme:siz', 'lexeme:yigit', 'lexeme:san', 'lexeme:sizlar', 'lexeme:ular', 'lexeme:qiz', 'lexeme:cop.1s', 'lexeme:cop.1p', 'lexeme:cop.2', 'lexeme:cop.2s', 'lexeme:cop.2pl']}
-- {id: chg.u04.questions, kind: lesson, introduces: ['lexeme:nema', 'lexeme:kim', 'lexeme:q']}
+- {id: chg.u04.i-am, kind: lesson, introduces: ['lexeme:man', 'lexeme:biz', 'lexeme:musulman', 'lexeme:mulla', 'lexeme:siz', 'lexeme:yigit', 'lexeme:san', 'lexeme:ular', 'lexeme:qiz', 'lexeme:cop.1s', 'lexeme:cop.1p', 'lexeme:cop.2', 'lexeme:cop.2s']}
+- {id: chg.u04.questions, kind: lesson, introduces: ['lexeme:nema', 'lexeme:kim', 'lexeme:q', 'lexeme:sizlar', 'lexeme:cop.pl']}
 - {id: chg.u04.my-name, kind: lesson, introduces: ['lexeme:ata', 'lexeme:poss1s', 'lexeme:ana', 'lexeme:at.name', 'lexeme:tokhta', 'lexeme:khuma', 'lexeme:poss2', 'lexeme:poss2s', 'lexeme:poss1p']}
 - {id: chg.u04.our-king, kind: lesson, introduces: ['lexeme:padishah', 'lexeme:alim', 'lexeme:ham', 'lexeme:bil', 'lexeme:acc', 'lexeme:de', 'lexeme:p3pl', 'lexeme:sultan', 'lexeme:abu', 'lexeme:qubays', 'lexeme:p1s', 'lexeme:p1p', 'lexeme:p2', 'lexeme:poss2pl']}
 - {id: chg.u04.story, kind: story}
@@ -90,13 +90,13 @@ sentences:
   translations:
     en: You are a young man.
 - id: s.04.8
-  node: chg.u04.i-am
+  node: chg.u04.questions
   tags:
   - {persons: {addressee: pl}}
   forms:
     chg-Arab/standard:
       text: سیزلار مسلمانسیزلار.
-      tokens: [{surface: سیزلار, lexemes: [{lexeme: sizlar, base: true}, {lexeme: nom}], readings: {schluessel: sizlär}}, {surface: مسلمانسیزلار, lexemes: [{lexeme: musulman, surface: مسلمان, base: true}, {lexeme: nom}, {lexeme: cop.2pl, surface: سیزلار}], readings: {schluessel: musulmānsizlär}}]
+      tokens: [{surface: سیزلار, lexemes: [{lexeme: sizlar, base: true}, {lexeme: nom}], readings: {schluessel: sizlär}}, {surface: مسلمانسیزلار, lexemes: [{lexeme: musulman, surface: مسلمان, base: true}, {lexeme: nom}, {lexeme: cop.2, surface: سیز}, {lexeme: cop.pl, surface: لار}], readings: {schluessel: musulmānsizlär}}]
       reverse: |-
         [سیزلار] مسلمانسیزلار
         [سیز] مسلمانسیز
@@ -210,7 +210,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: سیزلار مسلمانموسیزلار؟
-      tokens: [{surface: سیزلار, lexemes: [{lexeme: sizlar, base: true}, {lexeme: nom}], readings: {schluessel: sizlär}}, {surface: مسلمانموسیزلار, lexemes: [{lexeme: musulman, surface: مسلمان, base: true}, {lexeme: nom}, {lexeme: q, surface: مو}, {lexeme: cop.2pl, surface: سیزلار}], readings: {schluessel: musulmānmusizlar}}]
+      tokens: [{surface: سیزلار, lexemes: [{lexeme: sizlar, base: true}, {lexeme: nom}], readings: {schluessel: sizlär}}, {surface: مسلمانموسیزلار, lexemes: [{lexeme: musulman, surface: مسلمان, base: true}, {lexeme: nom}, {lexeme: q, surface: مو}, {lexeme: cop.2, surface: سیز}, {lexeme: cop.pl, surface: لار}], readings: {schluessel: musulmānmusizlar}}]
       reverse: |-
         [سیزلار] مسلمانموسیزلار
         [سیز] مسلمانموسیز
