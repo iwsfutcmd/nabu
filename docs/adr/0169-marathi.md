@@ -6,7 +6,7 @@
   Claude's own knowledge.
 - Built 2026-12-03: ten units on the main track (A1 to early A2), a closed-first track of nineteen (cf01-cf11,
   cv01-cv08), an alphabet track of eight lessons; 1,018 sentences and story lines, 273 lexemes, every one an LLM's
-  draft awaiting a reviewer who speaks Marathi. No audio yet.
+  draft awaiting a reviewer who speaks Marathi. Voices cast 2026-12-03 (below); clips to be made on Kaggle.
 
 ## Context
 
@@ -62,9 +62,17 @@ spellings are Claude's knowledge of the standard language, checked against the g
 - **Accept sets** (ADR 0085): आम्ही or आपण for an English "we" that does not say whether the listener is in it; a
   subject pronoun the verb's ending names may be left out; a time word may stand before or after the subject; ते,
   त्या, ती for "they" whatever the gender.
-- **Audio deferred.** No voice is cast: a Marathi model (MMS-TTS, or a cloned voice in a multilingual model) would
-  be generated on Kaggle and rated by a listener first (ADR 0091). Until then there are no clips, so no listening
-  cards; speaking is self-rated (tier 0).
+- **Audio: OmniVoice's designed voices** (the owner, 2026-12-03, by ear). A listening test of twelve course items
+  (four word cards, eight sentences) compared eSpeak NG, MMS-TTS's Marathi voice, OmniVoice cloning two OpenSLR 64
+  speakers, and OmniVoice designing a voice from speaker attributes; the designed voices sounded best. Whisper
+  large-v3-turbo's round trip agreed roughly (sentences: designed woman 0.08 of characters wrong, clones and designed
+  man 0.13-0.14, MMS 0.27, eSpeak NG 0.52; the human references themselves 0.10-0.42). Two voices are cast
+  (`nabu audio cast --instruct`): mr-f, "female, young adult, moderate pitch", and mr-m, "male, middle-aged,
+  moderate pitch", each a designed reference every clip clones, on the base OmniVoice checkpoint es and bar pin,
+  `language: mr`. Clips are CC-BY-NC-4.0 (the weights). Rated good (ADR 0091: a model trained on Marathi); no
+  Marathi speaker has heard it yet, and clips the round trip fails stay out until a listener passes them. SYSPIN's
+  Marathi VITS voices (CC-BY-4.0), Indic Parler-TTS (Apache-2.0) and IndicF5 (MIT) were not heard: one would allow
+  commercial use.
 - **Sources.** Facts only from the books (endings, what a postposition stands on, the order of the letters); no
   sentence, dialogue or translation of theirs. Every sentence is an LLM's draft (`llm:claude@mr-draft-v1`, status
   draft); the course's generator (reference library, `nabu/notes/mr/generator`) writes the lexicon and every unit
@@ -90,4 +98,4 @@ spellings are Claude's knowledge of the standard language, checked against the g
    popular romanization learners meet on signs and in chat (mulga, karto)?
 3. -ला on a person who is the object (मी राहुलला पाहिले) and the compound tenses (करत होतो, केले आहे) are not taught
    yet: which first?
-4. A voice: MMS-TTS's Marathi model (CC-BY-NC-4.0) on Kaggle, or a cloned voice in a multilingual model?
+4. A voice: answered (the owner, 2026-12-03): OmniVoice's designed voices, above.

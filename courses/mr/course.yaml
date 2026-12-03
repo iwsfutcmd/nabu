@@ -73,6 +73,35 @@ iPlusOne: 2
 wordParts: true
 # Every reading is fixed by its word's spelling, sense, form and morphs (ADR 0135): one read otherwise is an error.
 consistentReadings: true
+# Audio (ADR 0169, the owner, 2026-12-03): OmniVoice's own checkpoint reading the Devanagari, two voices it designed
+# from speaker attributes (`nabu audio cast --instruct`), a woman's and a man's, each cloned for every clip. Chosen by
+# ear over MMS-TTS's Marathi voice and eSpeak NG, and over clones of OpenSLR 64 speakers, in a listening test of
+# twelve course items. Each item gets one voice at random (seeded by its id), and a sentence whose grammar says who
+# speaks (a `persons` speaker) gets that one (ADR 0078). The weights are CC-BY-NC (OmniVoice's training data), so the
+# clips are too. A word card ends with the danda (finalStop, ADR 0063). Rated good (ADR 0091): a model trained on
+# Marathi, not a voice borrowed from another language; no Marathi speaker has heard it yet.
+audio:
+  voices:
+  - id: mr-f
+    provider: omnivoice
+    voice: mr-f
+    speaker: f
+    model: k2-fsa/OmniVoice@c5fdb5ccb189668d56333f77ba2629f4cd7535f4
+    language: mr
+    orthography: mr-Deva/standard
+    reading: text
+    finalStop: true
+    license: CC-BY-NC-4.0
+  - id: mr-m
+    provider: omnivoice
+    voice: mr-m
+    speaker: m
+    model: k2-fsa/OmniVoice@c5fdb5ccb189668d56333f77ba2629f4cd7535f4
+    language: mr
+    orthography: mr-Deva/standard
+    reading: text
+    finalStop: true
+    license: CC-BY-NC-4.0
 units:
 - units/abc.yaml
 - units/u01.yaml

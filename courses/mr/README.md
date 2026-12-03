@@ -101,6 +101,8 @@ found in words wherever it stands; a conjunct is read as its letters (त्र 
 
 ## Audio
 
-None yet. A Marathi voice (MMS-TTS's Marathi model, or a cloned voice in a multilingual model) would be generated on
-Kaggle and rated by a listener (ADR 0091) before it ships; until then there are no listening cards and speaking is
-self-rated.
+Two voices OmniVoice designed from speaker attributes (ADR 0169, the owner's choice by ear, 2026-12-03): mr-f, a
+young woman, and mr-m, a middle-aged man, each a reference in `audio/voices` that every clip clones (`nabu audio
+cast`). Clips are CC-BY-NC-4.0 (the weights). They are made on a Kaggle GPU (pipeline/kaggle/audio_gpu.py with
+`COURSE = "mr"`), then `nabu audio align ../courses/mr` and `pnpm bundles`. Clips Whisper's round trip fails stay out
+of the bundles until a listener passes them in the audio check (`#/mr/mr-Deva.standard/audio`).

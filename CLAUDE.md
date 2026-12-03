@@ -929,7 +929,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - courses/mr is standard Marathi (mr-Deva-IN) for English speakers, A1 to early A2; the brief is courses/mr/README.md,
   the rules docs/rules/mr.md. Facts from Deshpande & Salpekar (1991; its text layer is OCR: read Devanagari from page
   images), Pandharipande (2007) and Masica (1991); no dictionary in the library: the words are Claude's. Notes in
-  `nabu/notes/mr/`. Every sentence is an LLM's draft (REVIEW). No audio yet: no voice is cast.
+  `nabu/notes/mr/`. Every sentence is an LLM's draft (REVIEW). Voices (ADR 0169, the owner, 2026-12-03): OmniVoice designing
+  two (mr-f, mr-m: `nabu audio cast --instruct`), cloned for every clip, CC-BY-NC-4.0; clips are made on Kaggle.
 - One orthography, mr-Deva/standard, in Noto Sans Devanagari (@nabu/ui fonts.css). A transcription (scheme
   `marathi-transcription`, ISO 15919 as said: mulgā, karto) is ruby, never typed or graded; `cd pipeline && uv run nabu
   readings ../courses/mr --scheme marathi-transcription` pins it from each token's form, never by hand.
