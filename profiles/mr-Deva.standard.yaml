@@ -14,8 +14,8 @@ normalize:
   - nfc
   # The danda as a full stop; the zero-width joiners Marathi needs for none of its letters (the eyelash ra is
   # U+0931, ऱ, never र with a joiner) are dropped.
-  - map: { "।": ".", "॥": ".", "ऱ्": "ऱ्", "र्‍": "ऱ्", "’": "'" }
-  - remove: ["‌", "‍"]
+  - map: { "।": ".", "॥": ".", "र्\u200D": "ऱ्", "’": "'" }
+  - remove: ["\u200C", "\u200D"]
   - digits: { canonical: deva, accept: [deva, latn] }
   - punctuation: strip
   - whitespace: collapse
@@ -71,4 +71,7 @@ layout: { vertical: none }
 # Noto Sans Devanagari (OFL-1.1): Marathi's conjuncts, the eyelash ra and ॲ ऑ. The script's headstroke and stacked
 # conjuncts want more height than Latin. REVIEW.
 fonts: { stack: [Noto Sans Devanagari], lineHeight: 1.8, scale: 1.1 }
-scriptTrack: { reading: marathi-transcription }
+# The alphabet track (units/abc.yaml) reads the vowel signs, the virama and the anusvara, candrabindu and visarga as
+# marks on their letters (क का कि …: the barakhadi), and a conjunct as its letters (त्र is त and र). Grading never
+# takes them for marks: a vowel sign is a vowel. REVIEW.
+scriptTrack: { reading: marathi-transcription, marks: "[\u0901-\u0903\u093E-\u094D]" }

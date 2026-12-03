@@ -75,3 +75,20 @@ def test_a_final_form_listed_with_its_letter_spells_it(core_cli: CoreCli) -> Non
 def test_a_form_with_no_letter_is_no_grapheme(core_cli: CoreCli) -> None:
     """The rough breathing written as its spacing sign stands on no letter (script.no-letter)."""
     assert grapheme("grapheme:rough", ["῾"], reader(core_cli, "grc-Grek/polytonic")) is None
+
+
+def test_an_abugida_s_vowel_signs_are_its_track_s_marks(core_cli: CoreCli) -> None:
+    """Marathi's vowel signs and virama are marks to its track alone (`scriptTrack.marks`): कि is
+    the sign ि, found in every word with one; a conjunct is its letters (त्र is त and र), and the
+    eyelash ra keeps its nukta. Grading never takes a vowel sign for a mark (no `match.marks`)."""
+    read = reader(core_cli, "mr-Deva/standard")
+    sign_i, virama = "ि", "्"
+    assert PROFILES["mr-Deva/standard"].match is None or PROFILES["mr-Deva/standard"].match.marks is None
+    mitra = read("मित्र")
+    assert mitra.letters == ("म", "त", "र")
+    assert mitra.marks == {sign_i, virama}
+    i = grapheme("grapheme:sign-i", ["कि"], read)
+    assert i is not None and i.marks == {sign_i} and i.occurs(mitra)
+    ta = grapheme("grapheme:ta", ["त"], read)
+    assert ta is not None and ta.occurs(mitra)
+    assert read("दुसऱ्या").letters == ("द", "स", "ऱ", "य")

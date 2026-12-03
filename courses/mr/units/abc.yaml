@@ -1,0 +1,104 @@
+# Marathi (mr): Devanagari, a script track beside the units (ADR 0088, 0133). Eight nodes teach the letters and
+# the vowel signs (Deshpande & Salpekar, Teach Yourself Marathi, 1991, pp. 9-14: twelve vowels, thirty consonants,
+# and a consonant joined to each vowel, shown on क), the commonest first, so that words can be read from the first
+# node. A vowel sign is taught on क (का kā, कि ki: the barakhadi) and found in a word wherever it stands; a conjunct
+# is read as its letters (profiles/mr-Deva.standard.yaml `scriptTrack.marks`). Each node drills words of the
+# course spelled with the letters and signs taught by then, each with its transcription. ङ ञ छ ढ ऋ and the visarga
+# are left out: no word of the course writes them. Written by the course's generator (reference library:
+# nabu/notes/mr/generator, abc.py); drafted by an LLM (provenance llm:…, status draft): awaits a reviewer.
+id: abc
+title:
+  en: Devanagari
+cefr: A1
+graphemes:
+- {id: 'grapheme:aa', gloss: {en: ā (as in father)}, forms: {mr-Deva/standard: [आ], mr-Latn/transcription: [ā]}, notes: {en: 'अ with a stroke after it (आज āj). After a consonant it is the stroke alone,
+      ा (का kā).'}}
+- {id: 'grapheme:sign-aa', gloss: {en: ā after a consonant (ा)}, forms: {mr-Deva/standard: [का], mr-Latn/transcription: [kā]}, notes: {en: 'A stroke after the letter: का kā, मा mā, ना nā.'}}
+- {id: 'grapheme:ka', gloss: {en: ka}, forms: {mr-Deva/standard: [क], mr-Latn/transcription: [ka]}, notes: {en: 'k with its a, like every consonant letter.'}}
+- {id: 'grapheme:ma', gloss: {en: ma}, forms: {mr-Deva/standard: [म], mr-Latn/transcription: [ma]}, notes: {en: m with its a.}}
+- {id: 'grapheme:na', gloss: {en: na}, forms: {mr-Deva/standard: [न], mr-Latn/transcription: [na]}, notes: {en: The dental n.}}
+- {id: 'grapheme:ra', gloss: {en: ra}, forms: {mr-Deva/standard: [र], mr-Latn/transcription: [ra]}, notes: {en: 'A tapped r. Its signs for u and ū stand beside it (रु, रू), and joined to another consonant
+      it is a stroke or a hook.'}}
+- {id: 'grapheme:la', gloss: {en: la}, forms: {mr-Deva/standard: [ल], mr-Latn/transcription: [la]}, notes: {en: l with its a.}}
+- {id: 'grapheme:va', gloss: {en: va (between v and w)}, forms: {mr-Deva/standard: [व], mr-Latn/transcription: [va]}, notes: {en: Said between English v and w.}}
+- {id: 'grapheme:ta', gloss: {en: ta (t with the tongue on the teeth)}, forms: {mr-Deva/standard: [त], mr-Latn/transcription: [ta]}, notes: {en: 'The dental t, said with the tongue on the back of the teeth.'}}
+- {id: 'grapheme:a', gloss: {en: a (as in about)}, forms: {mr-Deva/standard: [अ], mr-Latn/transcription: [a]}, notes: {en: 'The vowel a where it begins a word or follows another vowel (अजून ajūn). After
+      a consonant it is not written: every consonant letter says its own a (क is ka).'}}
+- {id: 'grapheme:ii', gloss: {en: ī (as in machine)}, forms: {mr-Deva/standard: [ई], mr-Latn/transcription: [ī]}, notes: {en: 'A long ī where it begins a word or follows a vowel (आई āī); after a consonant
+      it is the sign ी (की kī). Said, it is hardly longer than इ.'}}
+- {id: 'grapheme:sign-i', gloss: {en: i after a consonant (ि)}, forms: {mr-Deva/standard: [कि], mr-Latn/transcription: [ki]}, notes: {en: 'A stroke before the letter with its hook over it: कि ki. It is
+      written before the letter and said after it.'}}
+- {id: 'grapheme:sign-ii', gloss: {en: ī after a consonant (ी)}, forms: {mr-Deva/standard: [की], mr-Latn/transcription: [kī]}, notes: {en: 'A stroke after the letter with its hook over it: की kī, मी mī.'}}
+- {id: 'grapheme:da', gloss: {en: da (d with the tongue on the teeth)}, forms: {mr-Deva/standard: [द], mr-Latn/transcription: [da]}, notes: {en: The dental d.}}
+- {id: 'grapheme:sa', gloss: {en: sa}, forms: {mr-Deva/standard: [स], mr-Latn/transcription: [sa]}, notes: {en: s with its a.}}
+- {id: 'grapheme:ha', gloss: {en: ha}, forms: {mr-Deva/standard: [ह], mr-Latn/transcription: [ha]}, notes: {en: h with its a.}}
+- {id: 'grapheme:uu', gloss: {en: ū (as in rule)}, forms: {mr-Deva/standard: [ऊ], mr-Latn/transcription: [ū]}, notes: {en: 'A long ū where it begins a word or follows a vowel (भाऊ bhāū, पाऊस pāūs); after
+      a consonant it is the sign ू (कू kū).'}}
+- {id: 'grapheme:sign-u', gloss: {en: u after a consonant (ु)}, forms: {mr-Deva/standard: [कु], mr-Latn/transcription: [ku]}, notes: {en: 'A small hook under the letter: कु ku, तु tu. With र it stands beside
+      the letter: रु ru.'}}
+- {id: 'grapheme:sign-uu', gloss: {en: ū after a consonant (ू)}, forms: {mr-Deva/standard: [कू], mr-Latn/transcription: [kū]}, notes: {en: 'A hook under the letter, turned the other way: कू kū, तू tū. With
+      र it stands beside the letter: रू rū.'}}
+- {id: 'grapheme:pa', gloss: {en: pa}, forms: {mr-Deva/standard: [प], mr-Latn/transcription: [pa]}, notes: {en: p with its a.}}
+- {id: 'grapheme:ba', gloss: {en: ba}, forms: {mr-Deva/standard: [ब], mr-Latn/transcription: [ba]}, notes: {en: b with its a.}}
+- {id: 'grapheme:ga', gloss: {en: ga (g as in go)}, forms: {mr-Deva/standard: [ग], mr-Latn/transcription: [ga]}, notes: {en: An upright stroke with a curl before it.}}
+- {id: 'grapheme:ja', gloss: {en: 'ja (j as in jam; dz before a, o, u in many words)'}, forms: {mr-Deva/standard: [ज], mr-Latn/transcription: [ja]}, notes: {en: 'As च: dz in many native words before a,
+      ā, o, u (जर dzar), j before i, ī, e.'}}
+- {id: 'grapheme:e', gloss: {en: e (as in café)}, forms: {mr-Deva/standard: [ए], mr-Latn/transcription: [e]}, notes: {en: The vowel e where it begins a word (एक ek); after a consonant it is the sign े (के
+      ke).}}
+- {id: 'grapheme:sign-e', gloss: {en: e after a consonant (े)}, forms: {mr-Deva/standard: [के], mr-Latn/transcription: [ke]}, notes: {en: 'A slanting stroke on the headline: के ke, ने ne.'}}
+- {id: 'grapheme:nna', gloss: {en: ṇa (n with the tongue curled back)}, forms: {mr-Deva/standard: [ण], mr-Latn/transcription: [ṇa]}, notes: {en: 'The retroflex n, common in Marathi (पाणी pāṇī, आणि āṇi,
+      कोण koṇ).'}}
+- {id: 'grapheme:ca', gloss: {en: 'ca (ch as in church; ts before a, o, u in many words)'}, forms: {mr-Deva/standard: [च], mr-Latn/transcription: [ca]}, notes: {en: 'Marathi says it ts in most native words
+      before a, ā, o, u (चहा tsahā) and ch before i, ī, e: the spelling does not tell them apart.'}}
+- {id: 'grapheme:ya', gloss: {en: ya (y as in yes)}, forms: {mr-Deva/standard: [य], mr-Latn/transcription: [ya]}, notes: {en: y with its a.}}
+- {id: 'grapheme:sha', gloss: {en: śa (sh as in shall)}, forms: {mr-Deva/standard: [श], mr-Latn/transcription: [śa]}, notes: {en: sh. ष says the same in Marathi; the words decide which is written.}}
+- {id: 'grapheme:o', gloss: {en: o (as in go)}, forms: {mr-Deva/standard: [ओ], mr-Latn/transcription: [o]}, notes: {en: आ with the stroke of ए over it; after a consonant it is the sign ो (को ko).}}
+- {id: 'grapheme:sign-o', gloss: {en: o after a consonant (ो)}, forms: {mr-Deva/standard: [को], mr-Latn/transcription: [ko]}, notes: {en: 'The stroke ा with the stroke of े over it: को ko, लो lo.'}}
+- {id: 'grapheme:anusvara', gloss: {en: 'a nasal (ं, the anusvara)'}, forms: {mr-Deva/standard: [कं], mr-Latn/transcription: [kaṁ]}, notes: {en: 'A dot over the letter: a nasal said like the consonant after
+      it (आंबा āṁbā with m, मंदिर maṁdir with n), or the vowel said through the nose.'}}
+- {id: 'grapheme:lla', gloss: {en: ḷa (l with the tongue curled back)}, forms: {mr-Deva/standard: [ळ], mr-Latn/transcription: [ḷa]}, notes: {en: 'The retroflex l, a letter Marathi has and Hindi lacks (शाळा
+      śāḷā, पोळी poḷī).'}}
+- {id: 'grapheme:ttha', gloss: {en: ṭha (ṭ with a breath)}, forms: {mr-Deva/standard: [ठ], mr-Latn/transcription: [ṭha]}, notes: {en: A round letter hanging from the headline.}}
+- {id: 'grapheme:dda', gloss: {en: ḍa (d with the tongue curled back)}, forms: {mr-Deva/standard: [ड], mr-Latn/transcription: [ḍa]}, notes: {en: The retroflex d.}}
+- {id: 'grapheme:virama', gloss: {en: a consonant without its a (्)}, forms: {mr-Deva/standard: [क्], mr-Latn/transcription: [k]}, notes: {en: 'A stroke under the letter takes its a away. Two consonants
+      with no vowel between are mostly written joined: the first loses its upright stroke (स्त in पुस्तक, म्ह in आम्ही, न्य in धन्यवाद), र after a consonant is a slanting stroke (त्र in मित्र) and र before
+      one a hook on the next letter''s head (र्च in खुर्ची).'}}
+- {id: 'grapheme:i', gloss: {en: i (as in sit)}, forms: {mr-Deva/standard: [इ], mr-Latn/transcription: [i]}, notes: {en: A short i where it begins a word (इथे ithe); after a consonant it is the sign ि (कि
+      ki).}}
+- {id: 'grapheme:u', gloss: {en: u (as in put)}, forms: {mr-Deva/standard: [उ], mr-Latn/transcription: [u]}, notes: {en: A short u where it begins a word (उद्या udyā); after a consonant it is the sign ु
+      (कु ku).}}
+- {id: 'grapheme:tta', gloss: {en: ṭa (t with the tongue curled back)}, forms: {mr-Deva/standard: [ट], mr-Latn/transcription: [ṭa]}, notes: {en: 'The retroflex t: the tongue''s tip turned up behind the
+      ridge.'}}
+- {id: 'grapheme:tha', gloss: {en: tha (t with a breath)}, forms: {mr-Deva/standard: [थ], mr-Latn/transcription: [tha]}, notes: {en: त's breathy partner.}}
+- {id: 'grapheme:kha', gloss: {en: kha (k with a breath)}, forms: {mr-Deva/standard: [ख], mr-Latn/transcription: [kha]}, notes: {en: 'Looks like र and व written together, joined at the headline.'}}
+- {id: 'grapheme:gha', gloss: {en: gha (g with a breath)}, forms: {mr-Deva/standard: [घ], mr-Latn/transcription: [gha]}, notes: {en: ग's breathy partner.}}
+- {id: 'grapheme:bha', gloss: {en: bha (b with a breath)}, forms: {mr-Deva/standard: [भ], mr-Latn/transcription: [bha]}, notes: {en: ब's breathy partner.}}
+- {id: 'grapheme:dha', gloss: {en: dha (d with a breath)}, forms: {mr-Deva/standard: [ध], mr-Latn/transcription: [dha]}, notes: {en: द's breathy partner.}}
+- {id: 'grapheme:pha', gloss: {en: 'pha (p with a breath, or f)'}, forms: {mr-Deva/standard: [फ], mr-Latn/transcription: [pha]}, notes: {en: 'Said ph, and f in English words (कॉफी kôphī, फोन phon).'}}
+- {id: 'grapheme:ai', gloss: {en: ai (as in aisle)}, forms: {mr-Deva/standard: [ऐ], mr-Latn/transcription: [ai]}, notes: {en: ए with a second stroke over it; after a consonant it is the sign ै (कै kai).}}
+- {id: 'grapheme:au', gloss: {en: au (as in out)}, forms: {mr-Deva/standard: [औ], mr-Latn/transcription: [au]}, notes: {en: आ with the two strokes of ऐ over it; after a consonant it is the sign ौ (कौ kau).}}
+- {id: 'grapheme:sign-ai', gloss: {en: ai after a consonant (ै)}, forms: {mr-Deva/standard: [कै], mr-Latn/transcription: [kai]}, notes: {en: 'Two slanting strokes on the headline: कै kai, मै mai (मैत्रीण).'}}
+- {id: 'grapheme:sign-au', gloss: {en: au after a consonant (ौ)}, forms: {mr-Deva/standard: [कौ], mr-Latn/transcription: [kau]}, notes: {en: 'The stroke ा with the two strokes of ै over it: कौ kau.'}}
+- {id: 'grapheme:sign-candra-o', gloss: {en: 'ô after a consonant (ॉ), the o of coffee'}, forms: {mr-Deva/standard: [कॉ], mr-Latn/transcription: [kô]}, notes: {en: 'The stroke ा with a moon over it, for
+      the open o of English words: कॉफी kôphī. Where it begins a word it is ऑ (ऑफिस).'}}
+- {id: 'grapheme:ssa', gloss: {en: 'ṣa (sh, as श)'}, forms: {mr-Deva/standard: [ष], mr-Latn/transcription: [ṣa]}, notes: {en: 'Said as श in Marathi, mostly in words from Sanskrit (भाषा bhāṣā; क्ष in शिक्षक).'}}
+- {id: 'grapheme:jha', gloss: {en: jha (j with a breath; dzh in माझा)}, forms: {mr-Deva/standard: [झ], mr-Latn/transcription: [jha]}, notes: {en: 'Rare but for the possessives माझा, तुझा, where it says
+      dzh.'}}
+nodes:
+- {id: mr.abc.letters-1, kind: script, introduces: ['grapheme:aa', 'grapheme:sign-aa', 'grapheme:ka', 'grapheme:ma', 'grapheme:na', 'grapheme:ra', 'grapheme:la', 'grapheme:va', 'grapheme:ta'], alphabet: {
+    orthography: mr-Deva/standard, lexemes: ['lexeme:ata', 'lexeme:lavkar', 'lexeme:kam', 'lexeme:nav', 'lexeme:kal', 'lexeme:ka.q']}}
+- {id: mr.abc.letters-2, kind: script, introduces: ['grapheme:a', 'grapheme:ii', 'grapheme:sign-i', 'grapheme:sign-ii', 'grapheme:da', 'grapheme:sa', 'grapheme:ha'], alphabet: {orthography: mr-Deva/standard,
+    lexemes: ['lexeme:amit', 'lexeme:ai', 'lexeme:kahi', 'lexeme:divas', 'lexeme:daha', 'lexeme:kiti']}}
+- {id: mr.abc.letters-3, kind: script, introduces: ['grapheme:uu', 'grapheme:sign-u', 'grapheme:sign-uu', 'grapheme:pa', 'grapheme:ba', 'grapheme:ga', 'grapheme:ja'], alphabet: {orthography: mr-Deva/standard,
+    lexemes: ['lexeme:paus', 'lexeme:dupari', 'lexeme:puja', 'lexeme:bag', 'lexeme:ajun', 'lexeme:bajar']}}
+- {id: mr.abc.letters-4, kind: script, introduces: ['grapheme:e', 'grapheme:sign-e', 'grapheme:nna', 'grapheme:ca', 'grapheme:ya', 'grapheme:sha'], alphabet: {orthography: mr-Deva/standard, lexemes: ['lexeme:ek',
+      'lexeme:vac', 'lexeme:kay', 'lexeme:hushar', 'lexeme:gane', 'lexeme:pune']}}
+- {id: mr.abc.letters-5, kind: script, introduces: ['grapheme:o', 'grapheme:sign-o', 'grapheme:anusvara', 'grapheme:lla', 'grapheme:ttha', 'grapheme:dda'], alphabet: {orthography: mr-Deva/standard, lexemes: [
+      'lexeme:god', 'lexeme:amba', 'lexeme:poli', 'lexeme:motha', 'lexeme:ho.yes', 'lexeme:to']}}
+- {id: mr.abc.letters-6, kind: script, introduces: ['grapheme:virama', 'grapheme:i', 'grapheme:u', 'grapheme:tta', 'grapheme:tha'], alphabet: {orthography: mr-Deva/standard, lexemes: ['lexeme:udya', 'lexeme:ithe',
+      'lexeme:station', 'lexeme:ingraji', 'lexeme:chitrapat', 'lexeme:vidyarthi']}}
+- {id: mr.abc.letters-7, kind: script, introduces: ['grapheme:kha', 'grapheme:gha', 'grapheme:bha', 'grapheme:dha', 'grapheme:pha'], alphabet: {orthography: mr-Deva/standard, lexemes: ['lexeme:khup', 'lexeme:ghar',
+      'lexeme:bhaji', 'lexeme:dudh', 'lexeme:phon', 'lexeme:bhat']}}
+- {id: mr.abc.letters-8, kind: script, introduces: ['grapheme:ai', 'grapheme:au', 'grapheme:sign-ai', 'grapheme:sign-au', 'grapheme:sign-candra-o', 'grapheme:ssa', 'grapheme:jha'], alphabet: {orthography: mr-Deva/standard,
+    lexemes: ['lexeme:maitrin', 'lexeme:kophi', 'lexeme:bhasha', 'lexeme:maza', 'lexeme:tuza', 'lexeme:shikshak']}}
+sentences: []
