@@ -69,7 +69,7 @@ export interface TemplateInfo {
   /**
    * The performance model's cold-start difficulty (§9.3): choosing among three is easier than
    * building from tiles, which is easier than typing; hearing is harder than reading the same item.
-   * Tuned on the 30-day simulation (test/simulation.test.ts), to be replaced by fitted values.
+   * Tuned on the 30-day simulation (test/simulation*.test.ts), to be replaced by fitted values.
    */
   readonly prior: number;
   /** At most this many a session (§9.4 variety); three where unset. */

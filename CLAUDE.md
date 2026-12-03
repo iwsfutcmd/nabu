@@ -147,7 +147,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - A lesson's review (ADR 0097): earlier lessons' sentences picked by need (`reviewSentences`), at most a quarter of
   its cards, marked `review: true` (the player labels them). Never pick review in course order.
 - The planner is pure: (request, state, bundle, now, seed) → plan. Re-tune CALIBRATION_WEIGHT only against
-  test/simulation.test.ts (every course within ±5pp of 85%, no lesson dropping a new part); golden files:
+  test/simulation*.test.ts (every course within ±5pp of 85%, no lesson dropping a new part); golden files:
   UPDATE_GOLDEN=1 after a deliberate change. Every new part of a lesson is presented in it (a hard constraint, ADR 0050).
 - Card keys: "part|skill", and "part|skill|orthography" for read-script/write-script (§6.3).
 - The web app stamps events (apps/web/src/clock.ts, session.ts) and keeps them in IndexedDB (store.ts).

@@ -104,7 +104,7 @@ interface Candidate {
 }
 
 /**
- * How strongly the session's mean p̂ is pulled toward the target (tuned on test/simulation.test.ts).
+ * How strongly the session's mean p̂ is pulled toward the target (tuned on test/simulation*.test.ts).
  * 90 since uz speaks with Navoiy (ADR 0059): far more uz clips pass the round trip, so its lessons
  * carry more listening exercises, which are hard for a weak learner. The weakest uz-Latn learner
  * still sets the weight (79.6% at 70, 81.5% at 80, 82.0% at 90; every other run 83.7–86.6%).

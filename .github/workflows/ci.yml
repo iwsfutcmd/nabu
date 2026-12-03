@@ -20,7 +20,7 @@ env:
 
 jobs:
   checks:
-    name: Codegen, lint, typecheck, unit tests, courses
+    name: Codegen, lint, typecheck, courses and bundles
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
@@ -49,8 +49,6 @@ jobs:
         run: pnpm lint
       - name: Typecheck (tsc, pyright)
         run: pnpm typecheck
-      - name: Unit tests (Vitest; incl. lint-rule fixtures and CLDR data check; pytest is the pipeline job)
-        run: pnpm turbo run test --filter='!@nabu/pipeline'
       # Also the fixture courses' compile check (Phase 2): it fails on any error and lists the
       # diagnostics as file:line, as `pnpm courses` does; the pipeline job holds them to their
       # expected warnings too (test_course_builds_clean).
@@ -59,6 +57,21 @@ jobs:
           pnpm bundles
           git diff --exit-code -- apps/web/public/bundles
           test -z "$(git status --porcelain -- apps/web/public/bundles)"
+
+  unit:
+    name: Unit tests (Vitest, every package but the pipeline)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: pnpm (version from package.json#packageManager)
+        run: corepack enable && pnpm --version
+      - run: pnpm install --frozen-lockfile
+      - name: Vitest (incl. lint-rule fixtures and CLDR data check; pytest is the pipeline job)
+        run: pnpm turbo run test --filter='!@nabu/pipeline'
 
   pipeline:
     name: Pipeline tests (pytest, on every core)
@@ -129,12 +142,12 @@ jobs:
           NABU_TEST_DATABASE_URL: postgres://nabu:ci-only-not-a-secret@localhost:5432/postgres
 
   visual:
-    name: Visual matrix (Playwright, shard ${{ matrix.shard }} of 3)
+    name: Visual matrix (Playwright, shard ${{ matrix.shard }} of 4)
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3]
+        shard: [1, 2, 3, 4]
     # Baselines are generated in this exact image (pnpm test:visual:update), so
     # screenshots compare pixel for pixel. Keep the tag in sync with @playwright/test.
     container:
@@ -148,8 +161,8 @@ jobs:
         run: corepack enable && pnpm --version
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @nabu/ui build-storybook
-      # About 1,100 screenshots: a third on each runner.
-      - run: pnpm --filter @nabu/ui test:visual --shard=${{ matrix.shard }}/3
+      # About 1,100 screenshots: a quarter on each runner.
+      - run: pnpm --filter @nabu/ui test:visual --shard=${{ matrix.shard }}/4
       - name: Upload report on failure
         if: failure()
         uses: actions/upload-artifact@v5
@@ -161,8 +174,12 @@ jobs:
           retention-days: 14
 
   e2e:
-    name: Lesson e2e and grading performance (Playwright)
+    name: Lesson e2e (Playwright, shard ${{ matrix.shard }} of 2)${{ matrix.shard == 1 && ' and grading performance' || '' }}
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
     container:
       image: mcr.microsoft.com/playwright:v1.63.0-noble
       options: --ipc=host
@@ -172,14 +189,15 @@ jobs:
         run: corepack enable && pnpm --version
       - run: pnpm install --frozen-lockfile
       - name: Grading p95 under 5 ms with 4x CPU throttling (Phase 1 acceptance)
+        if: matrix.shard == 1
         run: pnpm test:perf
       - name: Lessons by keyboard and touch, IME composition, axe; local-first progress and sync against the API (Phase 3-4 acceptance)
-        run: pnpm test:e2e
+        run: pnpm test:e2e --shard=${{ matrix.shard }}/2
       - name: Upload report on failure
         if: failure()
         uses: actions/upload-artifact@v5
         with:
-          name: playwright-report-e2e
+          name: playwright-report-e2e-${{ matrix.shard }}
           path: |
             packages/core-cli/test-results
             apps/web/playwright-report

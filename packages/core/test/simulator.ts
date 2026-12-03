@@ -3,7 +3,7 @@
  * ability, per-template and per-part difficulties that differ from the model's
  * priors, and a forgetting curve per part and skill. The planner only sees the
  * events it causes, exactly as in the app. Used by the 30-day acceptance test
- * (simulation.test.ts) and by `pnpm simulate`, which writes the log as JSONL
+ * (simulation*.test.ts) and by `pnpm simulate`, which writes the log as JSONL
  * for the calibration notebook (pipeline/notebooks/calibration.py).
  */
 import type { LearnerEvent } from "@nabu/schema";
