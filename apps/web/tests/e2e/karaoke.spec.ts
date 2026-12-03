@@ -21,8 +21,7 @@ declare global {
   }
 }
 
-test("karaoke follows the clip within 80 ms", async ({ page }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
+test("karaoke follows the clip within 80 ms", { tag: "@keyboard-only" }, async ({ page }) => {
   const course = loadCourse("fa", "fa-Arab/standard");
   // The first lesson whose plan shows a target prompt that has a clip with timings.
   let found: { node: string; exercises: readonly Exercise[]; at: number } | undefined;

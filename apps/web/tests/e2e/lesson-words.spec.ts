@@ -12,17 +12,13 @@ import { answer, loadCourse, planned, sessionUrl, waitFor } from "./solver.ts";
 const NOW = new Date("2026-03-10T09:00:00Z");
 const SEED = 7;
 
-test.beforeEach(({ page: _ }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
-});
-
 const tryCard = async (page: Page, template: string): Promise<void> => {
   await page.goto(`/?sound=off&debug=1#/apc/apc-Arab.standard/cards`);
   await page.locator(`[data-card="${template}"] [data-action=try-card]`).click();
   await expect(page.locator("[data-lesson-player]")).toHaveAttribute("data-state", "answering");
 };
 
-test("gap-fill: the words around the gap say what they mean; the options never do", async ({ page }) => {
+test("gap-fill: the words around the gap say what they mean; the options never do", { tag: "@keyboard-only" }, async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   await tryCard(page, "gap-fill");
@@ -48,7 +44,7 @@ test("gap-fill: the words around the gap say what they mean; the options never d
   expect(errors).toEqual([]);
 });
 
-test("a verb of a typed answer opens with its forms, the one it stands in marked (ADR 0157)", async ({ page }) => {
+test("a verb of a typed answer opens with its forms, the one it stands in marked (ADR 0157)", { tag: "@keyboard-only" }, async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   const course = loadCourse("apc", "apc-Arab/standard");
@@ -84,7 +80,7 @@ test("a verb of a typed answer opens with its forms, the one it stands in marked
   expect(errors).toEqual([]);
 });
 
-test("choose the meaning: the sentence's words say what they mean only once it is answered", async ({ page }) => {
+test("choose the meaning: the sentence's words say what they mean only once it is answered", { tag: "@keyboard-only" }, async ({ page }) => {
   const course = loadCourse("apc", "apc-Arab/standard");
   const ex = cardGallery(course, 7).find((c) => c.template === "choose-translation")?.exercise;
   if (ex === undefined) throw new Error("apc has a choose-translation card");
@@ -99,7 +95,7 @@ test("choose the meaning: the sentence's words say what they mean only once it i
   await expect(page.locator("[data-lesson-player]")).toHaveAttribute("data-state", "feedback");
 });
 
-test("the first card of a lesson says its words are new", async ({ page }) => {
+test("the first card of a lesson says its words are new", { tag: "@keyboard-only" }, async ({ page }) => {
   await page.clock.setFixedTime(NOW);
   const course = loadCourse("yue", "yue-Hant-HK/standard");
   const request = { mode: "lesson", node: "yue.greetings" } as const;

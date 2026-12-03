@@ -65,8 +65,7 @@ test("the end of a lesson: what was missed, the new words, the streak, and the n
   expect(errors).toEqual([]);
 });
 
-test("right after a review, the next step is the path's next lesson or story, with more practice beside it (D34)", async ({ page }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
+test("right after a review, the next step is the path's next lesson or story, with more practice beside it (D34)", { tag: "@keyboard-only" }, async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   await page.clock.setFixedTime(NOW);
@@ -117,8 +116,7 @@ test("right after a review, the next step is the path's next lesson or story, wi
   expect(errors).toEqual([]);
 });
 
-test("Keep practising after a review opens a fresh review at the same address, and its end screen still leads on", async ({ page }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
+test("Keep practising after a review opens a fresh review at the same address, and its end screen still leads on", { tag: "@keyboard-only" }, async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   await page.clock.setFixedTime(NOW);
@@ -151,8 +149,7 @@ test("Keep practising after a review opens a fresh review at the same address, a
   expect(errors).toEqual([]);
 });
 
-test("a claim counts at once: Continue turns, the card does not come back, and the score has it (P14)", async ({ page }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
+test("a claim counts at once: Continue turns, the card does not come back, and the score has it (P14)", { tag: "@keyboard-only" }, async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   await page.clock.setFixedTime(NOW);

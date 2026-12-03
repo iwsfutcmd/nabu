@@ -52,8 +52,7 @@ const compose = async (cdp: CDPSession, text: string): Promise<void> => {
 /** What the log says was answered for `ex`, once the answer is recorded. */
 const logged = (page: Page, ex: Exercise) => expect.poll(async () => (await logOf(page, "yue")).find((e) => e.type === "answer_submitted" && e.exercise.id === ex.id));
 
-test("IME composition never submits, never rewrites, and grades the settled text", async ({ page }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
+test("IME composition never submits, never rewrites, and grades the settled text", { tag: "@keyboard-only" }, async ({ page }) => {
   const ex = await toTypingCard(page, "keyboard");
   const input = page.locator("[data-answer-input]");
   await expect(input).toHaveAttribute("lang", "yue-Hant-HK");
@@ -90,8 +89,7 @@ test("IME composition never submits, never rewrites, and grades the settled text
   await logged(page, ex).toMatchObject({ input: { method: "text", raw: settled }, outcome: { kind: "CORRECT" } });
 });
 
-test("one tap on Check while a phone keyboard composes the last word checks the answer", async ({ page }, info) => {
-  test.skip(info.project.name !== "touch", "a phone keyboard: the touch pass");
+test("one tap on Check while a phone keyboard composes the last word checks the answer", { tag: "@touch-only" }, async ({ page }) => {
   const ex = await toTypingCard(page, "touch");
   const input = page.locator("[data-answer-input]");
   // The keyboard's Enter key says what it does: it checks the answer.

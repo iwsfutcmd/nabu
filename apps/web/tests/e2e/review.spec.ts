@@ -10,13 +10,9 @@ import type { SignOffs } from "@nabu/schema";
 import { expect, test } from "@playwright/test";
 import { loadCourse, seriousAxeViolations } from "./solver.ts";
 
-test.beforeEach(({ page: _ }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
-});
-
 const sha256 = (text: string): string => createHash("sha256").update(text, "utf8").digest("hex");
 
-test("a reviewer signs off a whole unit, and the sign-offs download with what was shown", async ({ page }) => {
+test("a reviewer signs off a whole unit, and the sign-offs download with what was shown", { tag: "@keyboard-only" }, async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   const course = loadCourse("apc", "apc-Arab/standard");
@@ -60,14 +56,14 @@ test("a reviewer signs off a whole unit, and the sign-offs download with what wa
   expect(errors).toEqual([]);
 });
 
-test("learners see no sign-off controls", async ({ page }) => {
+test("learners see no sign-off controls", { tag: "@keyboard-only" }, async ({ page }) => {
   await page.goto("/?sound=off&debug=0#/apc/apc-Arab.standard/sentences");
   await expect(page.locator("[data-sentences-page=apc]")).toBeVisible();
   await expect(page.locator("[data-action=mark-incorrect]").first()).toBeVisible();
   await expect(page.locator("[data-action=sign-off], [data-action=sign-off-unit]")).toHaveCount(0);
 });
 
-test("the demo says how much of a course no expert has checked yet (S16, D14)", async ({ page }) => {
+test("the demo says how much of a course no expert has checked yet (S16, D14)", { tag: "@keyboard-only" }, async ({ page }) => {
   const course = loadCourse("apc", "apc-Arab/standard");
   const { drafts, total } = draftCount(course.units);
   expect(drafts).toBeGreaterThan(0);

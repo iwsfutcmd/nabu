@@ -23,9 +23,12 @@ export default defineConfig({
     // Listening exercises play their clip when they open, as after a tap on a phone.
     launchOptions: { args: ["--autoplay-policy=no-user-gesture-required"] },
   },
+  // A test for one pass only is tagged @keyboard-only (one desktop pass is enough) or @touch-only (a phone's
+  // screen or keyboard), and the other project leaves it out: never a skip on the project's name inside the
+  // test, which CI's --shard would still count, leaving one shard most of the work.
   projects: [
-    { name: "keyboard", use: { viewport: { width: 1280, height: 900 } } },
-    { name: "touch", use: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true } },
+    { name: "keyboard", grepInvert: /@touch-only/u, use: { viewport: { width: 1280, height: 900 } } },
+    { name: "touch", grepInvert: /@keyboard-only/u, use: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true } },
   ],
   webServer: [
     {

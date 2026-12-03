@@ -50,11 +50,7 @@ const practice = (at: number, right: number, wrong = 0, mode: "lesson" | "review
 
 const home = (page: Page): Promise<unknown> => page.evaluate(() => (window.location.hash = "#/"));
 
-test.describe("game", () => {
-  test.beforeEach(({ page: _ }, info) => {
-    test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
-  });
-
+test.describe("game", { tag: "@keyboard-only" }, () => {
   test("streak, freezes, quests and achievements come from the device's log", async ({ page }) => {
     const now = Date.parse("2026-05-20T15:00:00Z");
     await page.clock.setFixedTime(new Date(now));
@@ -204,8 +200,7 @@ test.describe("game", () => {
   });
 });
 
-test("the league says how last week ended, and names its zones (M8)", async ({ page }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
+test("the league says how last week ended, and names its zones (M8)", { tag: "@keyboard-only" }, async ({ page }) => {
   const now = Date.now();
   // A real account, so the app syncs as it would; the league itself is a fixture, as the server would give it a week on.
   const { token, user } = (await (await page.request.post(`${API}/v1/auth/sign-up`, { data: { email: `zones-${now}@example.org`, password: "long enough pass" } })).json()) as { token: string; user: { id: string; email: string } };
@@ -256,8 +251,7 @@ const decrypt = (body: Buffer, uaPrivate: Buffer, auth: Buffer): string => {
   return plain.subarray(0, plain.lastIndexOf(2)).toString("utf8");
 };
 
-test("with an account: a username, the league, and a reminder by Web Push", async ({ page, context }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
+test("with an account: a username, the league, and a reminder by Web Push", { tag: "@keyboard-only" }, async ({ page, context }) => {
   // The league week is the server's: play on today's real clock.
   const now = Date.now();
   await page.clock.setFixedTime(new Date(now));

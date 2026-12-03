@@ -11,11 +11,7 @@ import { freshIds, historyBefore, loadCourse, planned, seedLog, sessionUrl } fro
 
 const NOW = new Date("2026-05-12T09:00:00Z");
 
-test.beforeEach(({ page: _ }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
-});
-
-test("a listening mistake waits while listening is off, and is counted again once it is back on", async ({ page }) => {
+test("a listening mistake waits while listening is off, and is counted again once it is back on", { tag: "@keyboard-only" }, async ({ page }) => {
   const course = loadCourse("apc", "apc-Arab/standard");
   const third = lessonNodes(course)[2]?.node.id;
   if (third === undefined) throw new Error("apc has three lessons");

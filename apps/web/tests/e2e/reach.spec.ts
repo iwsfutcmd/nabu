@@ -15,8 +15,7 @@ import { answer, loadCourse, planned, sessionUrl, waitFor } from "./solver.ts";
 const TOOLBAR = 64;
 const NOW = new Date("2026-03-10T09:00:00Z");
 
-test("on a phone, Continue scrolls into view clear of a toolbar at the bottom of the screen", async ({ page }, info) => {
-  test.skip(info.project.name !== "touch", "a phone's screen");
+test("on a phone, Continue scrolls into view clear of a toolbar at the bottom of the screen", { tag: "@touch-only" }, async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 667 });
   await page.clock.setFixedTime(NOW);
   const course = loadCourse("tok", "tok-Qaap/sitelen-pona");
@@ -46,8 +45,7 @@ test("on a phone, Continue scrolls into view clear of a toolbar at the bottom of
   expect(checked).toBeGreaterThan(0);
 });
 
-test("on a phone, Check stays in reach while typing with the on-screen keyboard open", async ({ page }, info) => {
-  test.skip(info.project.name !== "touch", "a phone's screen");
+test("on a phone, Check stays in reach while typing with the on-screen keyboard open", { tag: "@touch-only" }, async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 667 });
   const course = loadCourse("hbo", "hbo-Hebr/tiberian");
   const ex = cardGallery(course, 7).find((c) => c.template === "complete-translation")?.exercise;

@@ -26,8 +26,7 @@ interface Found {
   readonly note: string | undefined;
 }
 
-test("a word with the right sound and the wrong letter: not accepted, not called another word, and what it is said once", async ({ page }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
+test("a word with the right sound and the wrong letter: not accepted, not called another word, and what it is said once", { tag: "@keyboard-only" }, async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   const course = loadCourse("es", "es-Latn/standard");

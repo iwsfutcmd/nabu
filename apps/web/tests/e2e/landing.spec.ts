@@ -57,8 +57,7 @@ const serious = async (page: Page): Promise<string[]> =>
     .filter((v) => v.impact === "serious" || v.impact === "critical")
     .map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`);
 
-test("the landing page lists every course with its scripts, and its links open the app", async ({ page }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
+test("the landing page lists every course with its scripts, and its links open the app", { tag: "@keyboard-only" }, async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   await open(page);
@@ -120,8 +119,7 @@ test("the landing page lists every course with its scripts, and its links open t
   expect(errors).toEqual([]);
 });
 
-test("the landing page fits a phone", async ({ page }, info) => {
-  test.skip(info.project.name !== "touch", "a phone's screen");
+test("the landing page fits a phone", { tag: "@touch-only" }, async ({ page }) => {
   await open(page);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
 });

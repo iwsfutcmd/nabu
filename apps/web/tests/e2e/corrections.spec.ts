@@ -29,11 +29,7 @@ const reports = async (page: Page, course: string): Promise<SentenceReported[]> 
 const dialog = (page: Page) => page.locator("[data-correction-dialog]");
 const textField = (page: Page, orthography: string) => dialog(page).locator(`[data-orthography="${orthography}"] [data-field=correction-text]`);
 
-test.describe("my answer should be accepted, in a story", () => {
-  test.beforeEach(({ page: _ }, info) => {
-    test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
-  });
-
+test.describe("my answer should be accepted, in a story", { tag: "@keyboard-only" }, () => {
   test("a gap filled with another word is reported as the whole line, and reaches the review queue", async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(String(e)));
@@ -85,11 +81,7 @@ test.describe("my answer should be accepted, in a story", () => {
 /** s.6 as the app shows it: سلام مریم! with the vowel marks the course's vocalization adds (ADR 0053). */
 const SHOWN = "\u0633\u064e\u0644\u0627\u0645 \u0645\u064e\u0631\u06cc\u064e\u0645!";
 
-test.describe("corrections", () => {
-  test.beforeEach(({ page: _ }, info) => {
-    test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
-  });
-
+test.describe("corrections", { tag: "@keyboard-only" }, () => {
   test("the sentence list: correct a Persian sentence, see it marked, and download the file", async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(String(e)));
@@ -276,8 +268,7 @@ test.describe("sending a correction while a keyboard composes (D39)", () => {
     expect(event?.correction.forms?.["fa-Arab/standard"]?.text).toBe(TYPED);
   };
 
-  test("one tap on Send while a phone keyboard still composes sends the correction", async ({ page }, info) => {
-    test.skip(info.project.name !== "touch", "a phone keyboard: the touch pass");
+  test("one tap on Send while a phone keyboard still composes sends the correction", { tag: "@touch-only" }, async ({ page }) => {
     await openForm(page, "touch");
     await dialog(page).locator("[data-action=send-correction]").tap();
     await expectSent(page);
@@ -300,8 +291,7 @@ test.describe("sending a correction while a keyboard composes (D39)", () => {
     expect(await page.evaluate(() => (window as unknown as { seen: string[] }).seen)).toEqual(["compositionend", "sent"]);
   });
 
-  test("an input method's commit sends nothing by itself", async ({ page }, info) => {
-    test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
+  test("an input method's commit sends nothing by itself", { tag: "@keyboard-only" }, async ({ page }) => {
     const cdp = await openForm(page, "keyboard");
     await cdp.send("Input.insertText", { text: TYPED });
     await expect(textField(page, "fa-Arab/standard")).toHaveValue(TYPED);

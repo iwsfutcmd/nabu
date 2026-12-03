@@ -23,10 +23,7 @@ const [first, second, third] = lessonNodes(course).map((n) => n.node.id);
 const axe = async (page: Page, scope: string): Promise<string[]> =>
   (await new AxeBuilder({ page }).include(scope).analyze()).violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${v.id}: ${v.help}`);
 
-test.describe("starting a course over", () => {
-  test.beforeEach(({ page: _ }, info) => {
-    test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
-  });
+test.describe("starting a course over", { tag: "@keyboard-only" }, () => {
   if (first === undefined || second === undefined || third === undefined) throw new Error("fa needs three lessons");
 
   test("forgets the course's progress on every device, keeps XP, and survives a reload", async ({ page, context }) => {
@@ -151,8 +148,7 @@ test.describe("starting over while a keyboard composes the name (D39)", () => {
   };
   const resets = async (page: Page): Promise<number> => (await logOf(page, "fa")).filter((e) => e.type === "progress_reset").length;
 
-  test("one tap on the confirmation while a phone keyboard still composes the name starts over", async ({ page }, info) => {
-    test.skip(info.project.name !== "touch", "a phone keyboard: the touch pass");
+  test("one tap on the confirmation while a phone keyboard still composes the name starts over", { tag: "@touch-only" }, async ({ page }) => {
     const cdp = await openConfirmation(page, "touch");
     // Gboard keeps the word being typed in a composition until it is committed (P16).
     await compose(cdp, "Persian");
@@ -185,8 +181,7 @@ test.describe("starting over while a keyboard composes the name (D39)", () => {
     await expect.poll(() => resets(page)).toBe(1);
   });
 
-  test("an input method's Enter, or its commit, starts nothing over by itself", async ({ page }, info) => {
-    test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
+  test("an input method's Enter, or its commit, starts nothing over by itself", { tag: "@keyboard-only" }, async ({ page }) => {
     const cdp = await openConfirmation(page, "keyboard");
     await compose(cdp, "persian");
     // Enter while composing, as an IME reports it (keyCode 229).

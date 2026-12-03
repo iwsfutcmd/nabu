@@ -55,8 +55,7 @@ const RUNS: Readonly<Record<Mode, readonly (readonly [string, string, string])[]
 
 for (const mode of ["keyboard", "touch"] as const) {
   for (const [id, orthography, node] of RUNS[mode]) {
-    test(`${mode}: ${id} (${orthography}) completes ${node}`, async ({ page }, info) => {
-      test.skip(info.project.name !== mode, `the ${mode} pass runs in the ${mode} project`);
+    test(`${mode}: ${id} (${orthography}) completes ${node}`, { tag: `@${mode}-only` }, async ({ page }) => {
       const errors: string[] = [];
       page.on("pageerror", (e) => errors.push(String(e)));
       page.on("console", (m) => {
@@ -97,8 +96,7 @@ for (const mode of ["keyboard", "touch"] as const) {
   }
 }
 
-test("Cantonese words show their Jyutping, as sentences do, and the toggle hides it", async ({ page }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
+test("Cantonese words show their Jyutping, as sentences do, and the toggle hides it", { tag: "@keyboard-only" }, async ({ page }) => {
   await page.clock.setFixedTime(NOW);
   const course = loadCourse("yue", "yue-Hant-HK/standard");
   const request = { mode: "lesson", node: "yue.greetings" } as const;
@@ -120,8 +118,7 @@ test("Cantonese words show their Jyutping, as sentences do, and the toggle hides
   await expect(player.locator("rt")).toHaveCount(0);
 });
 
-test("Classical Chinese shows no readings until the learner picks one, and keeps the choice (ADR 0071)", async ({ page }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
+test("Classical Chinese shows no readings until the learner picks one, and keeps the choice (ADR 0071)", { tag: "@keyboard-only" }, async ({ page }) => {
   await page.clock.setFixedTime(NOW);
   const course = loadCourse("lzh", "lzh-Hant/standard");
   const request = { mode: "lesson", node: "lzh.u01.well-said" } as const;
@@ -151,8 +148,7 @@ test("Classical Chinese shows no readings until the learner picks one, and keeps
   await expect(page.locator("[data-lesson-player] rt")).toHaveCount(0);
 });
 
-test("Classical Chinese asks a word's reading in the tradition the learner reads in, kept with readings off (ADR 0138)", async ({ page }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
+test("Classical Chinese asks a word's reading in the tradition the learner reads in, kept with readings off (ADR 0138)", { tag: "@keyboard-only" }, async ({ page }) => {
   await page.clock.setFixedTime(NOW);
   const course = loadCourse("lzh", "lzh-Hant/standard");
   const request = { mode: "lesson", node: "lzh.u01.well-said" } as const;
@@ -184,8 +180,7 @@ test("Classical Chinese asks a word's reading in the tradition the learner reads
     .toMatchObject({ exercise: { reading: "baxter" } });
 });
 
-test("Chaghatay is read in Arabic, with Schluessel's transliteration over each new word, or every word or none (ADR 0129, 0131)", async ({ page }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
+test("Chaghatay is read in Arabic, with Schluessel's transliteration over each new word, or every word or none (ADR 0129, 0131)", { tag: "@keyboard-only" }, async ({ page }) => {
   await page.clock.setFixedTime(NOW);
   const course = loadCourse("chg", "chg-Arab/standard");
   const request = { mode: "lesson", node: "chg.u01.bread-and-tea" } as const;
@@ -210,8 +205,7 @@ test("Chaghatay is read in Arabic, with Schluessel's transliteration over each n
   expect(await ruby.evaluate((r) => getComputedStyle(r).direction)).toBe("rtl");
 });
 
-test("vertical text on a phone keeps the readings, turns only the Cantonese and leaves Check in sight (W6)", async ({ page }, info) => {
-  test.skip(info.project.name !== "touch", "a phone: the touch pass");
+test("vertical text on a phone keeps the readings, turns only the Cantonese and leaves Check in sight (W6)", { tag: "@touch-only" }, async ({ page }) => {
   await page.clock.setFixedTime(NOW);
   const course = loadCourse("yue", "yue-Hant-HK/standard");
   const node = "yue.yum-cha";
@@ -263,8 +257,7 @@ test("vertical text on a phone keeps the readings, turns only the Cantonese and 
   for (const chrome of await prompt.locator("[data-audio-buttons]").all()) expect(await chrome.evaluate((el) => getComputedStyle(el).writingMode)).toBe("horizontal-tb");
 });
 
-test("Persian marks vowels on new words until the learner chooses, and the choice holds for the course (P12)", async ({ page }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
+test("Persian marks vowels on new words until the learner chooses, and the choice holds for the course (P12)", { tag: "@keyboard-only" }, async ({ page }) => {
   await page.clock.setFixedTime(NOW);
   const course = loadCourse("fa", "fa-Arab/standard");
   const [first, second] = lessonNodes(course).map((n) => n.node.id);
@@ -287,8 +280,7 @@ test("Persian marks vowels on new words until the learner chooses, and the choic
 });
 
 
-test("quitting says what is kept, in the app's face, and goes straight back to the path (P8)", async ({ page }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
+test("quitting says what is kept, in the app's face, and goes straight back to the path (P8)", { tag: "@keyboard-only" }, async ({ page }) => {
   await page.clock.setFixedTime(NOW);
   const course = loadCourse("es", "es-Latn/standard");
   const node = "es.u01.como-estas";

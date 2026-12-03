@@ -94,11 +94,7 @@ const backgroundSync = async (context: BrowserContext, origin: string): Promise<
   await blank.close();
 };
 
-test.describe("offline", () => {
-  test.beforeEach(({ page: _ }, info) => {
-    test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
-  });
-
+test.describe("offline", { tag: "@keyboard-only" }, () => {
   test("the shell keeps what this learner needs: no other UI locale, no fonts loaded with their text, no demo", async ({ page }) => {
     await page.goto(app("#/"));
     await controlled(page);

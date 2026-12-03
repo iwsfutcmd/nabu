@@ -11,11 +11,7 @@ import { freshIds, historyBefore, loadCourse, seedLog, seriousAxeViolations } fr
 const NOW = new Date("2026-05-12T09:00:00Z");
 const DAY = 86_400_000;
 
-test.beforeEach(({ page: _ }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
-});
-
-test("Continue starts the next lesson, and a pace the learner sets is kept", async ({ page }) => {
+test("Continue starts the next lesson, and a pace the learner sets is kept", { tag: "@keyboard-only" }, async ({ page }) => {
   const course = loadCourse("fa", "fa-Arab/standard");
   const first = lessonNodes(course)[0]?.node.id;
   await page.clock.setFixedTime(NOW);
@@ -36,7 +32,7 @@ test("Continue starts the next lesson, and a pace the learner sets is kept", asy
   await expect(page.locator("[data-continue]")).toHaveAttribute("data-pace-reason", "steady");
 });
 
-test("with many words slipping, Continue offers practice first and a new lesson anyway", async ({ page }) => {
+test("with many words slipping, Continue offers practice first and a new lesson anyway", { tag: "@keyboard-only" }, async ({ page }) => {
   const course = loadCourse("fa", "fa-Arab/standard");
   const lessons = lessonNodes(course);
   const node = lessons[Math.min(20, lessons.length - 1)]?.node.id;

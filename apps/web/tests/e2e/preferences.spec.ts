@@ -33,8 +33,7 @@ const sizes = async (page: Page): Promise<{ word: number; around: number; gloss:
   };
 };
 
-test("the text size of the language being learned is chosen in Preferences, and scales only that language", async ({ page }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
+test("the text size of the language being learned is chosen in Preferences, and scales only that language", { tag: "@keyboard-only" }, async ({ page }) => {
   await page.clock.setFixedTime(NOW);
   const course = loadCourse("lzh", "lzh-Hant/standard");
   const request = { mode: "lesson", node: "lzh.u01.well-said" } as const;
@@ -78,8 +77,7 @@ const pageColour = (page: Page): Promise<string> => page.evaluate(() => getCompu
 const seriousViolations = async (page: Page, scope: string): Promise<string[]> =>
   (await new AxeBuilder({ page }).include(scope).analyze()).violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`);
 
-test("the theme matches the browser until the learner chooses light or dark, and a choice holds from the first paint", async ({ page, browser }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
+test("the theme matches the browser until the learner chooses light or dark, and a choice holds from the first paint", { tag: "@keyboard-only" }, async ({ page, browser }) => {
   await page.clock.setFixedTime(NOW);
   // By default the theme follows the browser, and changes with it.
   await page.emulateMedia({ colorScheme: "dark" });
@@ -134,8 +132,7 @@ test("the theme matches the browser until the learner chooses light or dark, and
   await context.close();
 });
 
-test("Preferences opens from a course's page, shows the text size on a sentence of the course, and goes back to it", async ({ page }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
+test("Preferences opens from a course's page, shows the text size on a sentence of the course, and goes back to it", { tag: "@keyboard-only" }, async ({ page }) => {
   await page.clock.setFixedTime(NOW);
   const fa = loadCourse("fa", "fa-Arab/standard");
   await page.goto(pathUrl(fa, 7));
@@ -197,8 +194,7 @@ test("Preferences opens from a lesson's header, and the lesson goes on where it 
   expect((await logOf(page, "fa")).filter((e) => e.type === "session_started")).toHaveLength(1);
 });
 
-test("on a narrow phone the lesson's header keeps every button in sight", async ({ page }, info) => {
-  test.skip(info.project.name !== "touch", "a phone's screen");
+test("on a narrow phone the lesson's header keeps every button in sight", { tag: "@touch-only" }, async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   const fa = loadCourse("fa", "fa-Arab/standard");
   await page.goto(sessionUrl(fa, { mode: "lesson", node: lessonNodes(fa)[0]?.node.id ?? "" }, 7));
@@ -216,8 +212,7 @@ test("on a narrow phone the lesson's header keeps every button in sight", async 
 
 const exercisesChoice = (page: Page, modality: "listening" | "speaking", choice: "on" | "off"): Locator => page.locator(`[data-preference=${modality}] [data-exercises-choice=${choice}]`);
 
-test("listening off in Preferences: no listening exercises, until it is turned back on", async ({ page }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
+test("listening off in Preferences: no listening exercises, until it is turned back on", { tag: "@keyboard-only" }, async ({ page }) => {
   await page.clock.setFixedTime(NOW);
   const apc = loadCourse("apc", "apc-Arab/standard");
   const request = { mode: "lesson", node: lessonNodes(apc)[0]?.node.id ?? "" } as const;
@@ -248,8 +243,7 @@ test("listening off in Preferences: no listening exercises, until it is turned b
   await expect(exercisesChoice(page, "listening", "on").locator("input")).toBeChecked();
 });
 
-test("a break from listening can be kept for good from the course's page", async ({ page }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
+test("a break from listening can be kept for good from the course's page", { tag: "@keyboard-only" }, async ({ page }) => {
   await page.clock.setFixedTime(NOW);
   const apc = loadCourse("apc", "apc-Arab/standard");
   await page.goto(pathUrl(apc, 7));
@@ -268,8 +262,7 @@ test("a break from listening can be kept for good from the course's page", async
   await expect(exercisesChoice(page, "listening", "off").locator("input")).toBeChecked();
 });
 
-test("speaking off in Preferences: no speaking exercises", async ({ page }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
+test("speaking off in Preferences: no speaking exercises", { tag: "@keyboard-only" }, async ({ page }) => {
   await page.clock.setFixedTime(NOW);
   const yue = loadCourse("yue", "yue-Hant-HK/standard");
   // A lesson that plans a speaking card, after the lessons before it.

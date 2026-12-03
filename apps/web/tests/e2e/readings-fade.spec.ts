@@ -27,8 +27,7 @@ const answered = (model: AnswerSubmitted, template: AnswerSubmitted["exercise"][
   };
 };
 
-test("Jyutping fades from the words whose reading the learner has read right, and All words brings it back", async ({ page }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
+test("Jyutping fades from the words whose reading the learner has read right, and All words brings it back", { tag: "@keyboard-only" }, async ({ page }) => {
   const course = loadCourse("yue", "yue-Hant-HK/standard");
   const [first, second] = lessonNodes(course).map((n) => n.node.id);
   if (first === undefined || second === undefined) throw new Error("yue has two lessons");
@@ -59,8 +58,7 @@ test("Jyutping fades from the words whose reading the learner has read right, an
   await expect(page.locator("[data-lesson-player] rt")).not.toHaveCount(0);
 });
 
-test("sitelen Lasina starts off over sitelen pona, and may show over new words only", async ({ page }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
+test("sitelen Lasina starts off over sitelen pona, and may show over new words only", { tag: "@keyboard-only" }, async ({ page }) => {
   const course = loadCourse("tok", "tok-Qaap/sitelen-pona");
   const [first, second] = lessonNodes(course).map((n) => n.node.id);
   if (first === undefined || second === undefined) throw new Error("tok has two lessons");

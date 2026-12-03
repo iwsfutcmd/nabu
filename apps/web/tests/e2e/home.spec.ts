@@ -25,11 +25,7 @@ const nameOf = (course: CourseView, node: string): string => {
   throw new Error(`${node} is not on the path`);
 };
 
-test.describe("home", () => {
-  test.beforeEach(({ page: _ }, info) => {
-    test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
-  });
-
+test.describe("home", { tag: "@keyboard-only" }, () => {
   test("a new learner is told what Nabu is and how to start; each course says what it is", async ({ page }) => {
     await page.goto("/?sound=off#/");
     await expect(page.locator("[data-home-intro]")).toBeVisible();

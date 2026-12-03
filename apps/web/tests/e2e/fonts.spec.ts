@@ -13,8 +13,7 @@ const facesOf = (page: Page, family: string): Promise<{ declared: number; loaded
     return { declared: faces.length, loaded: faces.some((face) => face.status === "loaded") };
   }, family);
 
-test("the Han fonts load with Han text, never before it", async ({ page }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
+test("the Han fonts load with Han text, never before it", { tag: "@keyboard-only" }, async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   await page.goto("/?sound=off#/");

@@ -7,10 +7,6 @@
 import { expect, test, type Page, type Route } from "@playwright/test";
 import { logOf } from "./solver.ts";
 
-test.beforeEach(({ page: _ }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
-});
-
 interface Posted {
   readonly url: URL;
   readonly fields: Readonly<Record<string, { readonly stringValue?: string; readonly integerValue?: string; readonly timestampValue?: string }>>;
@@ -37,7 +33,7 @@ const correctS5 = async (page: Page): Promise<void> => {
   await expect(dialog).toHaveCount(0);
 };
 
-test("a correction goes to the intake at once, without device, user or session ids", async ({ page }) => {
+test("a correction goes to the intake at once, without device, user or session ids", { tag: "@keyboard-only" }, async ({ page }) => {
   const posted = await withIntake(page);
   await correctS5(page);
   await expect.poll(() => posted.length).toBe(1);
@@ -55,7 +51,7 @@ test("a correction goes to the intake at once, without device, user or session i
   expect(await page.evaluate(() => localStorage.getItem("nabu.reports.pending"))).toBeNull();
 });
 
-test("made offline, a report waits and goes when the browser is back online", async ({ page }) => {
+test("made offline, a report waits and goes when the browser is back online", { tag: "@keyboard-only" }, async ({ page }) => {
   let offline = true;
   const posted = await withIntake(page, (r) => (offline ? r.abort("internetdisconnected") : r.fulfill({ json: {} })));
   await correctS5(page);
@@ -67,14 +63,14 @@ test("made offline, a report waits and goes when the browser is back online", as
   expect(posted.length).toBe(2);
 });
 
-test("a send the intake refuses for good is dropped, not retried forever", async ({ page }) => {
+test("a send the intake refuses for good is dropped, not retried forever", { tag: "@keyboard-only" }, async ({ page }) => {
   const posted = await withIntake(page, (r) => r.fulfill({ status: 403, json: { error: { status: "PERMISSION_DENIED" } } }));
   await correctS5(page);
   await expect.poll(() => posted.length).toBe(1);
   await expect.poll(() => page.evaluate(() => localStorage.getItem("nabu.reports.pending"))).toBeNull();
 });
 
-test("with no intake, nothing is sent and the forms say nothing about issues", async ({ page }) => {
+test("with no intake, nothing is sent and the forms say nothing about issues", { tag: "@keyboard-only" }, async ({ page }) => {
   let sent = 0;
   await page.route("https://firestore.googleapis.com/**", (r) => {
     sent++;

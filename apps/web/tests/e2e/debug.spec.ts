@@ -7,11 +7,7 @@ import { cardGallery, cardId, lessonNodes } from "@nabu/core/lesson";
 import { expect, test } from "@playwright/test";
 import { answer, expectRightAndContinue, loadCourse, logOf, planned, sessionUrl, waitFor } from "./solver.ts";
 
-test.beforeEach(({ page: _ }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
-});
-
-test("every kind of card can be tried from the gallery, and none of it is recorded", async ({ page }) => {
+test("every kind of card can be tried from the gallery, and none of it is recorded", { tag: "@keyboard-only" }, async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   const course = loadCourse("yue", "yue-Hant-HK/standard");
@@ -59,7 +55,7 @@ test("every kind of card can be tried from the gallery, and none of it is record
   expect(errors).toEqual([]);
 });
 
-test("a card's link opens that very card again, wherever it is opened, and records nothing", async ({ page, context }) => {
+test("a card's link opens that very card again, wherever it is opened, and records nothing", { tag: "@keyboard-only" }, async ({ page, context }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
@@ -105,7 +101,7 @@ test("a card's link opens that very card again, wherever it is opened, and recor
   expect(errors).toEqual([]);
 });
 
-test("debug mode is turned on and off in Preferences, for this device", async ({ page }) => {
+test("debug mode is turned on and off in Preferences, for this device", { tag: "@keyboard-only" }, async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   await page.goto("/?sound=off#/preferences");

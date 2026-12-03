@@ -9,8 +9,7 @@ import type { TaggedText } from "@nabu/schema";
 import { expect, test } from "@playwright/test";
 import { loadCourse } from "./solver.ts";
 
-test("letters placed to build a word show joined, as the word they spell", async ({ page }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
+test("letters placed to build a word show joined, as the word they spell", { tag: "@keyboard-only" }, async ({ page }) => {
   const course = loadCourse("chg", "chg-Arab/standard");
   const ex = cardGallery(course, 7).find((c) => c.template === "word-write")?.exercise;
   if (ex?.template !== "word-write") throw new Error("chg's gallery has a word-write card");

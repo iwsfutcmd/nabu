@@ -11,10 +11,6 @@ import { expect, test } from "@playwright/test";
 import { parse } from "yaml";
 import { loadCourse, logOf, seriousAxeViolations } from "./solver.ts";
 
-test.beforeEach(({ page: _ }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
-});
-
 /** A course's lexicon files and profiles as lexicon-source.ts serves them, read from the repository. */
 const sourceOf = (course: string): LexiconSource => {
   const root = new URL("../../../../", import.meta.url);
@@ -31,7 +27,7 @@ const sourceOf = (course: string): LexiconSource => {
   return source;
 };
 
-test("a lexeme is put through the rules as it is changed, kept in the address, and nothing is recorded", async ({ page }) => {
+test("a lexeme is put through the rules as it is changed, kept in the address, and nothing is recorded", { tag: "@keyboard-only" }, async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   const course = loadCourse("apc", "apc-Arab/standard");
@@ -116,7 +112,7 @@ test("a lexeme is put through the rules as it is changed, kept in the address, a
   expect(errors).toEqual([]);
 });
 
-test("a lexicon no course uses: what brings a feature is found by its name, and each lexeme stands where it says", async ({ page }) => {
+test("a lexicon no course uses: what brings a feature is found by its name, and each lexeme stands where it says", { tag: "@keyboard-only" }, async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   await page.goto("/?sound=off&debug=1#/lexicon/arb/rules");

@@ -18,10 +18,6 @@ declare global {
   }
 }
 
-test.beforeEach(({ page: _ }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
-});
-
 /** Records which clip each play() asks for, instead of playing it. */
 const recordPlays = async (page: Page): Promise<void> => {
   await page.addInitScript(() => {
@@ -40,7 +36,7 @@ const tryCard = async (page: Page, template: string, query = "", route = "#/fa/f
 };
 const pairsCard = (page: Page, query: string): Promise<void> => tryCard(page, "match-pairs", query);
 
-test("a tapped word plays its clip; a meaning plays nothing", async ({ page }) => {
+test("a tapped word plays its clip; a meaning plays nothing", { tag: "@keyboard-only" }, async ({ page }) => {
   const course = loadCourse("fa", "fa-Arab/standard");
   const ex = cardGallery(course, 7).find((c) => c.template === "match-pairs")?.exercise;
   if (ex?.template !== "match-pairs") throw new Error("fa has a match-pairs card");
@@ -57,7 +53,7 @@ test("a tapped word plays its clip; a meaning plays nothing", async ({ page }) =
   expect(await page.evaluate(() => window.nabuPlayed)).toEqual([clip]);
 });
 
-test("with sound off, a tapped word plays nothing", async ({ page }) => {
+test("with sound off, a tapped word plays nothing", { tag: "@keyboard-only" }, async ({ page }) => {
   await recordPlays(page);
   await pairsCard(page, "&sound=off");
   await page.locator('[data-pair^="left-"][data-clip]').first().click();
@@ -65,7 +61,7 @@ test("with sound off, a tapped word plays nothing", async ({ page }) => {
   expect(await page.evaluate(() => window.nabuPlayed)).toEqual([]);
 });
 
-test("complete the translation: once answered, the whole sentence is said", async ({ page }) => {
+test("complete the translation: once answered, the whole sentence is said", { tag: "@keyboard-only" }, async ({ page }) => {
   // apc's gallery card is a sentence with a clip (fa's, uz's and yue's are held back or have none).
   const course = loadCourse("apc", "apc-Arab/standard");
   const ex = cardGallery(course, 7).find((c) => c.template === "complete-translation")?.exercise;
@@ -90,7 +86,7 @@ const SAY_ON_OPEN: ReadonlySet<string> = new Set(["choose-translation", "transla
 const saysOnOpen = (template: string): boolean => template.startsWith("listen-") || SAY_ON_OPEN.has(template);
 
 for (const template of SAY_WHEN_ANSWERED) {
-  test(`${template}: once answered, the card's clip is said`, async ({ page }) => {
+  test(`${template}: once answered, the card's clip is said`, { tag: "@keyboard-only" }, async ({ page }) => {
     const course = loadCourse("apc", "apc-Arab/standard");
     const ex = cardGallery(course, 7).find((c) => c.template === template)?.exercise;
     const clip = ex === undefined ? undefined : course.audio[ex.item]?.normal.path;
@@ -108,7 +104,7 @@ for (const template of SAY_WHEN_ANSWERED) {
 }
 
 for (const template of SAY_ON_OPEN) {
-  test(`${template}: its sentence is said as it opens, never with sound off`, async ({ page }) => {
+  test(`${template}: its sentence is said as it opens, never with sound off`, { tag: "@keyboard-only" }, async ({ page }) => {
     const course = loadCourse("apc", "apc-Arab/standard");
     const ex = cardGallery(course, 7).find((c) => c.template === template)?.exercise;
     const clip = ex === undefined ? undefined : course.audio[ex.item]?.normal.path;
@@ -128,7 +124,7 @@ for (const template of SAY_ON_OPEN) {
   });
 }
 
-test("a clip said as its card opens plays once it has loaded, never while it is still coming (Bluetooth, Firefox on Android)", async ({ page }) => {
+test("a clip said as its card opens plays once it has loaded, never while it is still coming (Bluetooth, Firefox on Android)", { tag: "@keyboard-only" }, async ({ page }) => {
   const course = loadCourse("fa", "fa-Arab/standard");
   const ex = cardGallery(course, 7).find((c) => c.template === "minimal-pair")?.exercise;
   if (ex?.template !== "minimal-pair") throw new Error("fa's gallery has a minimal-pair card");
@@ -151,7 +147,7 @@ test("a clip said as its card opens plays once it has loaded, never while it is 
   await expect.poll(() => page.evaluate(() => window.nabuPlayed)).toEqual([`${clip}@4`]);
 });
 
-test("sound off in Preferences: nothing plays by itself, the play buttons still work, and the lesson's switch is the same setting (P6)", async ({ page }) => {
+test("sound off in Preferences: nothing plays by itself, the play buttons still work, and the lesson's switch is the same setting (P6)", { tag: "@keyboard-only" }, async ({ page }) => {
   const course = loadCourse("apc", "apc-Arab/standard");
   const ex = cardGallery(course, 7).find((c) => c.template === "complete-translation")?.exercise;
   if (ex?.template !== "complete-translation") throw new Error("apc has a complete-translation card");
@@ -187,7 +183,7 @@ const LISTENING_OFF = {
 } as const;
 
 for (const [how, off] of Object.entries(LISTENING_OFF)) {
-  test(`while listening is ${how}, no card says its clip by itself (P6)`, async ({ page }) => {
+  test(`while listening is ${how}, no card says its clip by itself (P6)`, { tag: "@keyboard-only" }, async ({ page }) => {
     // In every session meanwhile, a card that says its clip once answered stays quiet (a play button
     // still plays when tapped, D18).
     const course = loadCourse("apc", "apc-Arab/standard");

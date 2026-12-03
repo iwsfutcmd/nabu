@@ -14,10 +14,6 @@ import { expect, test } from "@playwright/test";
 import { parse } from "yaml";
 import { writeAudioCheck, type AudioCheckData } from "../../audio-check.ts";
 
-test.beforeEach(({ page: _ }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
-});
-
 interface IndexClip {
   readonly item: string;
   readonly speed: string;
@@ -38,7 +34,7 @@ const bundledAudioOf = (course: string): Readonly<Record<string, unknown>> => {
   return file === undefined ? {} : (JSON.parse(readFileSync(new URL(file.path, bundle), "utf8")) as BundleAudio).items;
 };
 
-test("every item with a clip can be heard and judged, and the verdicts download", async ({ page }) => {
+test("every item with a clip can be heard and judged, and the verdicts download", { tag: "@keyboard-only" }, async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   const index = indexOf("fa");
@@ -96,7 +92,7 @@ test("every item with a clip can be heard and judged, and the verdicts download"
   expect(errors).toEqual([]);
 });
 
-test("a course whose voice is rated bad says its clips are not shipped, not held back (ADR 0091)", async ({ page }) => {
+test("a course whose voice is rated bad says its clips are not shipped, not held back (ADR 0091)", { tag: "@keyboard-only" }, async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   // grc ships no clip: its voice is rated bad. Its clips are only here, to be judged.
@@ -118,7 +114,7 @@ test("a course whose voice is rated bad says its clips are not shipped, not held
   expect(errors).toEqual([]);
 });
 
-test("a course still keeping an older voice opens on its own voice; the voice filter shows the others", async ({ page }) => {
+test("a course still keeping an older voice opens on its own voice; the voice filter shows the others", { tag: "@keyboard-only" }, async ({ page }) => {
   const cast = (parse(readFileSync(new URL("../../../../courses/uz/course.yaml", import.meta.url), "utf8")) as { audio: { voices: { provider: string; voice: string }[] } }).audio.voices.map((v) => `${v.provider}:${v.voice}`);
   const clips = (indexOf("uz") as { clips: { item: string; speed: string; synthesis?: { provider: string; voice: string } }[] }).clips;
   const byItem = new Map<string, string>();
@@ -148,7 +144,7 @@ test("a course still keeping an older voice opens on its own voice; the voice fi
   await expect(page.locator("[data-audio-item]")).toHaveCount(byItem.size);
 });
 
-test("slow plays the same clip, slowed with its pitch kept (ADR 0062)", async ({ page }) => {
+test("slow plays the same clip, slowed with its pitch kept (ADR 0062)", { tag: "@keyboard-only" }, async ({ page }) => {
   type Play = { src: string; rate: number; pitch: boolean };
   await page.addInitScript(() => {
     const plays: Play[] = [];
@@ -173,14 +169,14 @@ test("slow plays the same clip, slowed with its pitch kept (ADR 0062)", async ({
   expect(plays[1]).toMatchObject({ rate: 0.75, pitch: true });
 });
 
-test("a clip plays from the audio check", async ({ page }) => {
+test("a clip plays from the audio check", { tag: "@keyboard-only" }, async ({ page }) => {
   await page.goto("/#/uz/uz-Latn.standard/audio");
   const row = page.locator("[data-audio-item]").first();
   await row.locator("[data-action=play]").click();
   await expect(row.locator("[data-action=play]")).toHaveAttribute("data-playing", "true");
 });
 
-test("Pages' copy points at the clips the bundles carry and copies only the others", ({ page: _ }, info) => {
+test("Pages' copy points at the clips the bundles carry and copies only the others", { tag: "@keyboard-only" }, ({ page: _ }, info) => {
   const out = info.outputPath("audio-check");
   const bundles = fileURLToPath(new URL("../../public/bundles", import.meta.url));
   writeAudioCheck(out, undefined, bundles);

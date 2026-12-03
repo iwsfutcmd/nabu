@@ -124,8 +124,7 @@ test.describe("back and reload", () => {
     expect(errors).toEqual([]);
   });
 
-  test("a new navigation mid-lesson goes ahead, and the lesson picks up where it was", async ({ page }, info) => {
-    test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
+  test("a new navigation mid-lesson goes ahead, and the lesson picks up where it was", { tag: "@keyboard-only" }, async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(String(e)));
     await page.clock.setFixedTime(NOW);
@@ -149,8 +148,7 @@ test.describe("back and reload", () => {
     expect(errors).toEqual([]);
   });
 
-  test("Back mid-story asks first", async ({ page }, info) => {
-    test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
+  test("Back mid-story asks first", { tag: "@keyboard-only" }, async ({ page }) => {
     await page.clock.setFixedTime(NOW);
     const story = pathNodes(course).find((n) => n.kind === "story");
     if (story === undefined) throw new Error("fa has a story");
