@@ -1427,6 +1427,72 @@ def _base_of(written: list[dict[str, Any]]) -> str | None:
     return next((str(w["lexeme"]) for w in written if w.get("base")), None)
 
 
+def _plain(value: Any) -> str:
+    """A schema value (an enum or a root model) as its string."""
+    return str(getattr(value, "value", getattr(value, "root", value)))
+
+
+def _chosen_values(ctx: Ctx, sites: list[lexical_forms.Site]) -> None:
+    """In a language that merges lexemes (ADR 0158), a value chosen on a token's base that a bound
+    lexeme of the language brings onto that part of speech is a value no lexeme of the token
+    brings (`token.chosen-value`): left over from before the language merged (apc's خريف with
+    Number=Sing where its Arabizi merges sg). Values the base's entry `chooses`, has of itself, or
+    another lexeme of the token brings (the dual's base) are not asked about, nor a pronoun's, a
+    demonstrative's or a phrase lexeme's."""
+    if ctx.lang.declared.requires is None:
+        return
+    bringers: dict[str, set[tuple[str, str]]] = {}
+    for entry in ctx.lang.lexicon.lexemes:
+        if entry.on is None or not entry.realises:
+            continue
+        values = {(str(f), _plain(v)) for f, v in dict(entry.realises).items()}
+        hosts = [entry.on, *(entry.on.or_ or [])]
+        for host in hosts:
+            for pos in [_plain(x) for x in host.pos] if host.pos else ["*"]:
+                bringers.setdefault(pos, set()).update(values)
+    seen: set[tuple[str, int, str, str]] = set()
+    for site in sites:
+        parts = site.merged or site.written
+        base = parts[0] if len(parts) == 1 else next((w for w in parts if w.get("base")), None)
+        if base is None or not base.get("feats"):
+            continue
+        entry = ctx.lang.get(str(base["lexeme"]))
+        if entry is None or entry.pos is None:
+            continue
+        pos = _plain(entry.pos)
+        # Pronouns and demonstratives still choose their values (es nosotros, apc hayde, hbo הִיא and
+        # זֹאת, a DET: REVIEW), and a phrase lexeme's tokens hold the phrase's (apc kell sene, es
+        # tener que).
+        demonstrative = _plain(dict(entry.feats or {}).get("PronType", "")) == "Dem"
+        if pos == "PRON" or demonstrative or _is_phrase(ctx, str(base["lexeme"])):
+            continue
+        own = {str(f) for f in dict(entry.feats or {})}
+        chooses = {str(f) for f in (entry.chooses or [])}
+        brought: set[str] = set()
+        for w in parts:
+            if w is base:
+                continue
+            other = ctx.lang.get(str(w["lexeme"]))
+            if other is not None and other.realises:
+                brought.update(str(f) for f in dict(other.realises))
+        for f, v in dict(base["feats"]).items():
+            if f in own or f in chooses or f in brought:
+                continue
+            if (f, _plain(v)) not in bringers.get(pos, set()) | bringers.get("*", set()):
+                continue
+            key = (site.file, site.line, str(base["lexeme"]), f)
+            if key in seen:
+                continue
+            seen.add(key)
+            ctx.diags.report(
+                "token.chosen-value",
+                f"{site.item} ({site.orth}): {site.surface!r} chooses {f}={_plain(v)} on "
+                f"{base['lexeme']}; in {ctx.lang.code}, which merges lexemes, list the lexeme that "
+                "brings it",
+                Loc(site.file, site.line),
+            )
+
+
 def _token_forms(
     ctx: Ctx, units: list[Unit], compiled: Compiled
 ) -> list[lexical_forms.Site] | None:
@@ -1437,6 +1503,7 @@ def _token_forms(
     if not ctx.lang.declared.realisation and ctx.lang.declared.notation is None:
         return None
     sites = _token_sites(ctx, units)
+    _chosen_values(ctx, sites)
     report = lexical_forms.check_tokens(ctx.lang, sites, ctx.profiles, ctx.cli)
     _pinned_forms(ctx, sites)
     compiled.tokens = report

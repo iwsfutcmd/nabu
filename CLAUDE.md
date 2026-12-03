@@ -1148,6 +1148,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   citation. `on.or` names further hosts (apc -e: an adjective or a noun, a verb only as its participle); a base's
   `requires: []` is a word that never inflects. Pronouns, demonstratives, phrase interjections and the dual's base
   still choose values (REVIEW). A new apc sentence's tokens list lexemes, never `feats` on a verb, adjective or noun.
+  The compiler's `token.chosen-value` (error) catches a base that chooses a value some bound lexeme brings onto its part
+  of speech, in every merging language; pronouns, demonstratives (`PronType=Dem`) and phrase lexemes are let through.
 - uz merges (2026-11-28, docs/rules/uz.md): as chg, its suffixes say what they merge onto (stem + plural + possessive +
   case; a verb's negative, one tense or mood, then its person), a noun, name or pronoun requires a case, a verb a form,
   a finite tense a person; the zeros are `nom`, `p3` (keldi) and `imp.sg` (ich!), the infinitive -moq is `inf`. Its
