@@ -1,0 +1,86 @@
+# Marathi (mr): the standard language of Maharashtra as Pune and Mumbai write it, in Devanagari (ADR 0169), for
+# English speakers, A1 to early A2. Ten units take the learner from greetings to a festival: names and families,
+# food, the town, a day's routine, the market, the past (with -ने and the verb that agrees with its object), the
+# future, and Ganpati; a closed-first track teaches the pronouns, postpositions, endings and the copula first; an
+# alphabet track teaches Devanagari beside the units. A scholarly transcription (ISO 15919, as the words are said)
+# can be shown as ruby over every word, off until the learner turns it on. Grammar checked against Deshpande &
+# Salpekar, Teach Yourself Marathi (1991), Pandharipande's Marathi in Cardona & Jain, The Indo-Aryan Languages (2007)
+# and Masica, The Indo-Aryan Languages (1991); the rest is Claude's knowledge of the standard language. Notes in the
+# reference library (nabu/notes/mr).
+# Drafted by an LLM (provenance llm:…, status draft): every sentence awaits a reviewer who speaks Marathi. No voice
+# reads it yet (courses/mr/README.md).
+id: mr
+target: mr-Deva-IN
+orthographies:
+- mr-Deva/standard
+support:
+- en-Latn/standard
+lexicon: mr
+variety: mr-IN
+# What the app calls the course and its orthographies, and what the course list says of them, by
+# language (ADR 0109).
+names:
+  en:
+    course: Marathi
+    blurb: The language of Maharashtra, in Devanagari.
+    orthographies:
+      mr-Deva/standard: Devanagari
+  # The other languages' names are an LLM's drafts, made for the draft UI catalogs (ADR 0070), and
+  # await review as those do.
+  ar:
+    course: الماراثية
+    orthographies:
+      mr-Deva/standard: الديفاناغارية
+    provenance:
+      author: llm:claude@mr-draft-v1
+      status: draft
+  fa:
+    course: مراتی
+    orthographies:
+      mr-Deva/standard: دوناگری
+    provenance:
+      author: llm:claude@mr-draft-v1
+      status: draft
+  uz:
+    course: Maratxi tili
+    orthographies:
+      mr-Deva/standard: Devanagari yozuvi
+    provenance:
+      author: llm:claude@mr-draft-v1
+      status: draft
+  uz-Cyrl:
+    course: Маратхи тили
+    orthographies:
+      mr-Deva/standard: Деванагари ёзуви
+    provenance:
+      author: llm:claude@mr-draft-v1
+      status: draft
+  zh-Hant-HK:
+    course: 馬拉地語
+    orthographies:
+      mr-Deva/standard: 天城文
+    provenance:
+      author: llm:claude@mr-draft-v1
+      status: draft
+license: CC-BY-SA-4.0
+provenance:
+  author: llm:claude@mr-draft-v1
+  status: draft
+# A Marathi word is a stem and the endings that say its form: a new verb with a new ending is two parts.
+iPlusOne: 2
+# The course asks words by their parts (ADR 0152): a word built from its stem and its endings and postpositions, and a
+# word's parts picked out. REVIEW: the endings' glosses have not been checked by a reader.
+wordParts: true
+# Every reading is fixed by its word's spelling, sense, form and morphs (ADR 0135): one read otherwise is an error.
+consistentReadings: true
+units:
+- units/u01.yaml
+- units/u02.yaml
+- units/u03.yaml
+- units/u04.yaml
+- units/u05.yaml
+- units/u06.yaml
+- units/u07.yaml
+- units/u08.yaml
+- units/u09.yaml
+- units/u10.yaml

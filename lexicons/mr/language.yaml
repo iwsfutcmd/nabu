@@ -1,0 +1,161 @@
+# What mr declares beside its lexicon (schemas/language.schema.json): its dimensions, features, classes,
+# labels and rules. Standard Marathi (ADR 0169) as Pune and Mumbai write it, in Universal Dependencies' terms.
+# Facts from Deshpande & Salpekar, Teach Yourself Marathi (1991; their page numbers), Pandharipande's Marathi in
+# Cardona & Jain, The Indo-Aryan Languages (2007) and Masica, The Indo-Aryan Languages (1991); where they are
+# silent, Claude's knowledge of the standard language. Drafted by an LLM: every line is REVIEW.
+#
+# Departures from UD, stated: a noun's oblique (the form it takes before a postposition: घोड्या-, शाळे-, घरा-) is
+# Case=Obl, Leipzig's OBL (UD has no such value; UD's Hindi treebank calls it Acc, which would mislabel -ला). The
+# postpositions (-ला, -त, -ने, -चा, -वर, -साठी …) are words of their own (ADP) that Marathi writes joined to the
+# oblique, so each is a clitic (=) that brings no value: the oblique it stands on is the noun's (ADR 0166). The
+# genitive's -चा agrees with the noun it qualifies, not the one it is written on: its token chooses that gender,
+# number and case (-चा, -ची, -चे, -च्या), as a pronoun chooses its own.
+#
+# Marathi merges (ADR 0158; docs/rules/mr.md): a noun is its stem and the lexeme that brings its case and number
+# (dir.sg, dir.pl, obl.sg, obl.pl: one ending, by gender and by the ending its lemma is cited in); an adjective or a
+# possessive takes a gender zero (m, f, n) first; a verb takes its form (prs -त-, pst -ल-, fut, the infinitive -णे,
+# the participle -त, the converb -ऊन, the supine -आयला, the command) and, if finite, its person (1sg … 3pl), whose
+# ending follows the tense and the gender zero beside it (बोलतो, बोलते; बोललो, बोलले). Pronouns and demonstratives
+# choose their case (and a demonstrative its gender and number) on their tokens, each form listed.
+id: mr
+license: CC-BY-SA-4.0
+provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+varieties: [mr-IN]
+registers: [formal, neutral, colloquial]
+dimensions:
+  NOUN: [Case, Number]
+  PROPN: [Case, Number]
+  ADJ: [Case, Gender, Number]
+  DET: [Case, Gender, Number]
+  PRON: [Case, Gender, Number]
+  ADP: [Case, Gender, Number]
+  VERB: [VerbForm, Tense, Aspect, Mood, Person, Number, Gender]
+  AUX: [VerbForm, Tense, Aspect, Mood, Person, Number, Gender]
+lexical:
+  NOUN: [Gender]
+  PROPN: [Gender]
+citation:
+  NOUN: {Case: Nom, Number: Sing}
+  PROPN: {Case: Nom, Number: Sing}
+  ADJ: {Case: Nom, Gender: Masc, Number: Sing}
+  DET: {Case: Nom, Gender: Masc, Number: Sing}
+  PRON: {Case: Nom}
+  VERB: {VerbForm: Inf}
+  AUX: {VerbForm: Inf}
+bare:
+  NOUN: {Case: Nom, Number: Sing}
+  PROPN: {Case: Nom, Number: Sing}
+  ADJ: {Case: Nom, Gender: Masc, Number: Sing}
+  DET: {Case: Nom, Gender: Masc, Number: Sing}
+  VERB: {VerbForm: Inf}
+  AUX: {VerbForm: Inf}
+# What a word requires before it is whole (ADR 0158): a noun, a name, an adjective or a possessive a case and a
+# number, which one ending brings (an agreeing word's gender zero comes before it); a verb a form, and a finite tense
+# then a person. A word that never changes (सुंदर, लहान) says so on its entry (`requires: []`). REVIEW.
+requires:
+  NOUN: [Case, Number]
+  PROPN: [Case, Number]
+  ADJ: [Case, Number]
+  DET: [Case, Number]
+  PRON: [Case]
+  VERB: [VerbForm]
+  AUX: [VerbForm]
+# A verb's lexical form is its stem (bol, kar), not its infinitive: the infinitive is the stem merged with inf (-णे),
+# as every other form is a merge, and the lemma is checked as that merge gives it. A noun's or an adjective's form is
+# its lemma, whose ending the realisation rules take off (`strip`).
+stemmed: [VERB, AUX]
+# The values the course uses from its first unit and never introduces as parts. REVIEW.
+unmarked: {Case: [Nom], Gender: [Masc], Number: [Sing]}
+# The closed classes (ADR 0162), which the closed-first track teaches before its vocabulary: these parts of speech,
+# every bound lexeme (the endings and the postpositions), and the words counted with them as the other courses' are:
+# असणे and its negative, the verbs of wanting and needing (पाहिजे, नको, हवा), होणे, the pronominal adverbs (here,
+# there, where, when, how, why, now), the words of time and degree. docs/rules/mr-closed.md lists them. REVIEW.
+closed:
+  pos: [ADP, AUX, CCONJ, DET, NUM, PART, PRON, SCONJ]
+  also: ['lexeme:aj', 'lexeme:ajun', 'lexeme:ase', 'lexeme:ata', 'lexeme:hava', 'lexeme:ho', 'lexeme:ithe', 'lexeme:jara', 'lexeme:ka.why', 'lexeme:kadhi', 'lexeme:kal', 'lexeme:khup', 'lexeme:kiti', 'lexeme:kuthe', 'lexeme:lagec', 'lexeme:nako', 'lexeme:nantar', 'lexeme:nehmi', 'lexeme:pahije', 'lexeme:tithe', 'lexeme:udya']
+features:
+  Aspect: [Imp]
+  Case: [Nom, Obl]
+  Clusivity: [Ex, In]
+  Gender: [Masc, Fem, Neut]
+  Mood: [Imp]
+  NumType: [Card, Ord]
+  Number: [Sing, Plur]
+  Number[psor]: [Sing, Plur]
+  Person: ['1', '2', '3']
+  Person[psor]: ['1', '2', '3']
+  Polarity: [Neg]
+  Poss: ['Yes']
+  PronType: [Prs, Dem, Int, Ind, Tot, Neg]
+  Tense: [Pres, Past, Fut]
+  VerbForm: [Fin, Inf, Part, Conv, Sup]
+# Classes the endings read and no form gives (ADR 0148: stated, never counted). A noun's gender and the vowel its
+# lemma ends in choose its endings; a class only where they do not. Every class is REVIEW.
+classes:
+- {id: i-plural, pos: NOUN, gloss: {en: 'a feminine noun in a consonant whose plural and oblique end in -ī (बहिणी, गोष्टी)'}, notes: {en: 'REVIEW: the other feminines in a consonant take -ā in the plural and -e in the oblique (Deshpande p. 22: तारा, नावा; नावेत).'}}
+- {id: invariable, pos: NOUN, gloss: {en: 'a noun whose ending never changes before a postposition (बाबा, काका, आई; ऑफिसला, स्टेशनवर)'}, notes: {en: 'REVIEW: kinship words and words of respect, whose oblique plural is the honorific (बाबांना, आजोबांना), and English loanwords in a consonant, which take no -आ (ऑफिसला, not ऑफिसाला).'}}
+- {id: place, pos: PROPN, gloss: {en: 'a place in a consonant whose oblique takes -आ as a noun''s does (भारतात, महाराष्ट्रात)'}, notes: {en: 'REVIEW: a name of a person keeps its own form before a postposition (राहुलला, सीमाला); a name in -ए takes -या (पुण्यात).'}}
+- {id: shortens, pos: NOUN, gloss: {en: 'a word whose long ī or ū before its last consonant is short once an ending follows (बहीण, बहिणी)'}, notes: {en: 'REVIEW: Marathi spelling''s rule for words of its own; words from Sanskrit keep the long vowel.'}}
+- {id: copula, pos: AUX, gloss: {en: 'असणे, whose past stem होत- takes no -ल- (होता, होती)'}}
+# Shown after a verb's lemma (docs/rules-design.md, stage 4): the past, he (गेला, केला), where the stem changes.
+principalParts:
+  VERB: [{Gender: Masc, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}]
+labels:
+- {feats: {Case: Obl}, gloss: {en: 'oblique: the form before a postposition (घोड्याला, शाळेत, घरात)'}, notes: {en: 'Before -ला, -त, -ने, -चा and every other postposition a noun changes its ending: घोडा, घोड्याला (to the horse); शाळा, शाळेत (at school); घर, घरात (in the house).'}}
+- {feats: {Number: Plur}, gloss: {en: 'plural'}, notes: {en: 'घोडा, घोडे; खुर्ची, खुर्च्या; घर, घरे. A masculine noun in a consonant stays as it is: देव, देव.'}}
+- {feats: {Case: Obl, Number: Plur}, gloss: {en: 'oblique plural: -आं (घोड्यांना, घरांत)'}, notes: {en: 'A nasal ं before the postposition: मुलांना (to the boys), घरांत (in the houses). -ला becomes -ना after it, -ने -नी.'}}
+- {feats: {Gender: Fem}, gloss: {en: 'feminine'}, notes: {en: 'A noun is masculine, feminine or neuter (मोठा घोडा, मोठी शाळा, मोठे घर), and an adjective in -ā, a possessive and the verb take its gender.'}}
+- {feats: {Gender: Neut}, gloss: {en: 'neuter'}, notes: {en: 'Most things are neuter (घर, पुस्तक, पाणी). Words in -ā that agree take -e: मोठे घर, माझे पुस्तक, ते पडले.'}}
+- {feats: {Gender: Masc}, gloss: {en: 'masculine'}, notes: {en: 'मोठा घोडा, माझा भाऊ, तो आला.'}}
+- {feats: {Tense: Pres, VerbForm: Fin}, gloss: {en: 'present (-त-): does, is doing'}, notes: {en: 'The verb''s stem, -त- and the person''s ending: मी बोलतो, ती बोलते, ते बोलतात.'}}
+- {feats: {Tense: Past, VerbForm: Fin}, gloss: {en: 'past (-ल-): did'}, notes: {en: 'The stem, -ल- and an ending that agrees: तो गेला, ती गेली. With a verb that takes an object, the doer takes -ने and the verb agrees with the thing done: त्याने पुस्तक वाचले.'}}
+- {feats: {Tense: Fut, VerbForm: Fin}, gloss: {en: 'future: will'}, notes: {en: 'One ending a person, whatever the gender: मी बोलेन, तू बोलशील, तो बोलेल, आम्ही बोलू, तुम्ही बोलाल, ते बोलतील.'}}
+- {feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, gloss: {en: 'command, to one person (तू): बोल!'}, notes: {en: 'The stem alone: बोल, बस, जा, ये.'}}
+- {feats: {Mood: Imp, Number: Plur, Person: '2', VerbForm: Fin}, gloss: {en: 'command, to several or politely (तुम्ही): बोला!'}, notes: {en: 'The stem and -आ: बोला, बसा, या, द्या.'}}
+- {feats: {VerbForm: Inf}, gloss: {en: 'infinitive: to … (-णे)'}, notes: {en: 'How a verb is cited: बोलणे, जाणे, करणे.'}}
+- {feats: {Aspect: Imp, VerbForm: Part}, gloss: {en: 'imperfective participle (-त): बोलत आहे, is speaking'}, notes: {en: 'With आहे it says what is going on now: मी वाचत आहे, I am reading. With नाही it is the present''s negative: मी बोलत नाही, I don''t speak.'}}
+- {feats: {VerbForm: Conv}, gloss: {en: 'converb (-ऊन): having …, and then'}, notes: {en: 'जेवून झोपलो: I ate and then slept. घरी जाऊन: having gone home.'}}
+- {feats: {VerbForm: Sup}, gloss: {en: 'supine (-आयला): to …, in order to'}, notes: {en: 'After a verb of going or beginning, or आवडते: खायला, जायला, शिकायला. मला वाचायला आवडते: I like to read.'}}
+- {feats: {Number: Sing, Person: '1', VerbForm: Fin}, gloss: {en: 'I (मी)'}, notes: {en: '-ओ for a man and -ए for a woman in the present and the past (मी बोलतो, मी बोलते), -एन in the future (मी बोलेन).'}}
+- {feats: {Number: Sing, Person: '2', VerbForm: Fin}, gloss: {en: 'you (तू)'}, notes: {en: '-ओस, -एस in the present (तू बोलतोस, बोलतेस), -आस, -ईस in the past (बोललास, बोललीस), -शील in the future.'}}
+- {feats: {Number: Sing, Person: '3', VerbForm: Fin}, gloss: {en: 'he, she, it'}, notes: {en: '-ओ, -ए in the present (तो बोलतो, ती बोलते), -आ, -ई, -ए in the past (बोलला, बोलली, बोलले), -एल in the future.'}}
+- {feats: {Number: Plur, Person: '1', VerbForm: Fin}, gloss: {en: 'we (आम्ही, आपण)'}, notes: {en: '-ओ (आम्ही बोलतो, बोललो), -ऊ in the future (बोलू).'}}
+- {feats: {Number: Plur, Person: '2', VerbForm: Fin}, gloss: {en: 'you all, or you politely (तुम्ही)'}, notes: {en: '-आ in the present (बोलता), -आत in the past (बोललात), -आल in the future (बोलाल).'}}
+- {feats: {Number: Plur, Person: '3', VerbForm: Fin}, gloss: {en: 'they (ते, त्या, ती)'}, notes: {en: '-आत in the present (बोलतात); in the past -ए, -या, -ई by gender (बोलले, बोलल्या, बोलली); -तील in the future.'}}
+# How mr writes a lexical form (docs/rules/mr.md): a phonemic Latin in the letters of ISO 15919, written as the word is
+# said, so that a schwa the spelling writes and the word does not say is left out (mulgā, karto, bollā) and one it says
+# is written (kamaḷ, putra). A consonant before another with no vowel between is written with its inherent a by the
+# Devanagari (मुलगा); a conjunct is marked _ (tum_hī तुम्ही, kut_rā कुत्रा, ghoḍ_yā घोड्या). ṁ is the anusvara (ं), ṟ
+# the eyelash ra (ऱ्य), ê ô the vowels of English words (बॅग, ऑफिस). Sets: V a vowel, C a consonant.
+notation:
+  sets:
+    V: "[aāiīuūeoṛêô]"
+    C: "[kgṅcjñṭḍṇtdnpbmyrlvśṣshḷṟ]"
+# A noun's or an adjective's lemma is cited with its ending (घोडा ghoḍā, शाळा śāḷā, खुर्ची khurcī, केळे keḷe, मोठा
+# moṭhā): these rules take it off, and the case and number lexeme puts its own in place (ADR 0158; grc's way). A noun
+# in a consonant, a masculine in -ī (हत्ती) and an invariable noun keep their lemma as their stem. REVIEW.
+realisation:
+- {id: 'rule:mr-invariable', when: {class: invariable, feats: {Case: 'Nom,Obl'}}, blocks: []}
+- {id: 'rule:mr-noun-a', when: {pos: NOUN, endsIn: 'ā', feats: {Case: 'Nom,Obl'}}, strip: ['ā'], blocks: []}
+- {id: 'rule:mr-noun-e', when: {pos: NOUN, endsIn: 'e', feats: {Case: 'Nom,Obl'}}, strip: ['e'], blocks: []}
+- {id: 'rule:mr-noun-i', when: {pos: NOUN, endsIn: '{C}ī', feats: {Case: 'Nom,Obl'}}, strip: ['ī'], blocks: []}
+- {id: 'rule:mr-name-e', when: {pos: PROPN, endsIn: '{C}e', feats: {Case: 'Nom,Obl'}}, strip: ['e'], blocks: []}
+- {id: 'rule:mr-adjective-a', when: {pos: ADJ, endsIn: 'ā', feats: {Case: 'Nom,Obl'}}, strip: ['ā'], blocks: []}
+- {id: 'rule:mr-determiner-a', when: {pos: DET, endsIn: 'ā', feats: {Case: 'Nom,Obl'}}, strip: ['ā'], blocks: []}
+phonology:  # in order, each once over the whole form
+# A long ī or ū before a word's last consonant is short once an ending in a vowel follows, in the words that keep
+# the rule (Marathi spelling's: बहीण, बहिणी; मैत्रीण, मैत्रिणी). REVIEW: a class, since words from Sanskrit keep the
+# long vowel (जीव, जीवाला).
+- {id: 'rule:mr-shortening', branch: i, find: 'ī', before: '{C}+{V}', to: 'i', when: {class: shortens}}
+- {id: 'rule:mr-shortening', branch: u, find: 'ū', before: '{C}+{V}', to: 'u', when: {class: shortens}}
+# A word said with a final a after a conjunct (मित्र mit_ra, पत्र pat_ra) loses it before an ending in a vowel
+# (मित्राला, पत्रे).
+- {id: 'rule:mr-vowels', branch: schwa, find: 'a+{V}', to: '+{V}'}
+# Two vowels where a vowel stem meets an ending in a vowel (Deshpande pp. 29-31): ā and ā are one (जा+आल जाल); e or
+# i before ā is the glide y (दे+आ द्या, पि+आ प्या; ये+आ या); a stem's vowel swallows the participle's a (जा+अत जात);
+# the glide of -या is not written twice after y (रुपया, रुपये, रुपयांना).
+- {id: 'rule:mr-vowels', branch: aa, find: 'ā+ā', to: 'ā+'}
+- {id: 'rule:mr-vowels', branch: glide, find: '[ei]+ā', after: 'y', to: '+ā'}
+- {id: 'rule:mr-vowels', branch: glide, find: '[ei]+ā', to: '+_yā'}
+- {id: 'rule:mr-vowels', branch: participle, find: '{V}+a', to: '{V}+'}
+- {id: 'rule:mr-vowels', branch: y, find: 'y+_y', to: 'y+'}

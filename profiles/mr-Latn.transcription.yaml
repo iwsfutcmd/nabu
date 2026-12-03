@@ -1,0 +1,32 @@
+# profiles/mr-Latn.transcription.yaml
+# Marathi in a Latin transcription, written from each word's lexical form (lexicons/mr; docs/rules/mr.md). Not an
+# orthography a learner can pick: the mr course shows it as ruby over its Devanagari words (the reading scheme
+# marathi-transcription, off until the learner turns it on) and its alphabet track reads letters and words in it;
+# it is never typed or graded. Proposed by Claude (ADR 0169); every line is REVIEW.
+#  - ISO 15919's letters: a ā i ī u ū e ai o au; k kh g gh ṅ c ch j jh ñ ṭ ṭh ḍ ḍh ṇ t th d dh n p ph b bh m y r l v ś ṣ
+#    s h ḷ; ṁ the anusvara, ḥ the visarga; ê ô the vowels of English words (बॅग bêg, ऑफिस ôphis).
+#  - As the word is said: a schwa the spelling writes and the word does not say is left out (मुलगा mulgā, करतो karto,
+#    बोलला bollā), one it says is written (कमळ kamaḷ, मित्र mitra).
+#  - ऋ is said ru (कृपा krupā), ज्ञ dny (ज्ञान dnyān), the eyelash ra r (दुसऱ्या dusryā).
+#  - No capitals: the ruby stands over each word, names too (rāhul, puṇe).
+id: mr-Latn/transcription
+lang: mr-Latn
+exemplars: cldr:en
+exemplarsExtra: ["ā", "ī", "ū", "ṛ", "ṅ", "ñ", "ṭ", "ḍ", "ṇ", "ś", "ṣ", "ḷ", "ṁ", "ḥ", "ê", "ô"]
+segmentation: { content: hand-pinned, runtime: grapheme }
+normalize:
+  - nfc
+  - whitespace: collapse
+match:
+  case: { locale: mr }
+# The transcription writes the sound: nothing is lost.
+sound: { from: spelling }
+correspondences: []
+layout: { vertical: none }
+spell:
+  from: lexical
+  rules:
+    - { find: "j_ñ", to: "dny" }
+    - { find: "ṛ", to: "ru" }
+    - { find: "ṟ", to: "r" }
+    - { find: "_", to: "" }

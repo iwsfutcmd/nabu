@@ -167,7 +167,13 @@ def check(
                 cited.append((len(entries) - 1, spelled, request))
             continue
         cell = lexeme.citation or (citations.get(lexeme.pos) if lexeme.pos is not None else None)
-        stem = form is not None and str(lexeme.pos) in stemmed and cell is not None
+        # A lexeme that never inflects (`requires: []`: mr पाहिजे) has no stem: its form is its word.
+        stem = (
+            form is not None
+            and str(lexeme.pos) in stemmed
+            and cell is not None
+            and lexeme.requires != []
+        )
         kind = "stem" if stem else "string" if form is not None else "none"
         entries.append(Entry(ident, kind, form))
         if dumped is None:

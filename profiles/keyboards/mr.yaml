@@ -1,0 +1,24 @@
+# Interim, hand-encoded: replace with the CLDR Keyboard 3.0 layout once compiled (gameplan §6.7, ADR 0025).
+# Marathi InScript (the Government of India's standard Devanagari layout, as Windows and Gboard's Marathi InScript
+# keyboard have it): the vowel signs on the left hand, the consonants on the right; ळ on shift with ल.
+id: mr
+source: "Marathi InScript base layer"
+reviewed: false
+rows:
+  - offset: 0
+    keys: ["ॊ", "१", "२", "३", "४", "५", "६", "७", "८", "९", "०", "-", "ृ"]
+  - offset: 1.5
+    keys: ["ौ", "ै", "ा", "ी", "ू", "ब", "ह", "ग", "द", "ज", "ड", "़"]
+  - offset: 1.75
+    keys: ["ो", "े", "्", "ि", "ु", "प", "र", "क", "त", "च", "ट"]
+  - offset: 2.25
+    keys: ["ॆ", "ं", "म", "न", "व", "ल", "स", ",", ".", "य"]
+shift:
+  - offset: 0
+    keys: ["ऒ", "ऍ", "ॅ", "्र", "र्", "ज्ञ", "त्र", "क्ष", "श्र", "(", ")", "ः", "ऋ"]
+  - offset: 1.5
+    keys: ["औ", "ऐ", "आ", "ई", "ऊ", "भ", "ङ", "घ", "ध", "झ", "ढ", "ञ"]
+  - offset: 1.75
+    keys: ["ओ", "ए", "अ", "इ", "उ", "फ", "ऱ", "ख", "थ", "छ", "ठ"]
+  - offset: 2.25
+    keys: ["ऒ", "ँ", "ण", "ऩ", "ऴ", "ळ", "श", "ष", "।", "य़"]

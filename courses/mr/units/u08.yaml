@@ -1,0 +1,475 @@
+# Marathi (mr), unit 8: the past of verbs with an object, which agrees with the object (मी आंबा खाल्ला, मी पोळी
+# खाल्ली) while the doer takes -ने (त्याने, तिने, राहुलने; मी and आम्ही take nothing); seeing and hearing, reading and
+# writing, bringing and buying, saying (त्याने सांगितले की …); a story.
+# Written by the course's generator (reference library: nabu/notes/mr/generator); drafted by an LLM, every sentence REVIEW.
+id: u08
+title:
+  en: What did you do?
+cefr: A2
+nodes:
+- id: mr.u08.ate
+  kind: lesson
+  introduces:
+  - lexeme:ne
+- id: mr.u08.saw
+  kind: lesson
+  introduces:
+  - lexeme:chitrapat
+  - lexeme:pah
+  - lexeme:gane
+  - lexeme:aik
+  - lexeme:barobar
+- id: mr.u08.did
+  kind: lesson
+  introduces: []
+- id: mr.u08.brought
+  kind: lesson
+  introduces: []
+- id: mr.u08.said
+  kind: lesson
+  introduces:
+  - lexeme:sang
+  - lexeme:mhan
+  - lexeme:ki
+  - lexeme:tayar
+  - lexeme:phon
+- {id: mr.u08.story, kind: story}
+sentences:
+- id: s.u08.1
+  node: mr.u08.ate
+  forms:
+    mr-Deva/standard:
+      text: मी आंबा खाल्ला.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: आंबा, lexemes: [{lexeme: amba, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: āṁbā}}, {surface: खाल्ला, lexemes: [{lexeme: kha, base: true}, {lexeme: pst},
+            {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: khāllā}}]
+      reverse: मी आंबा खाल्ला.
+  translations:
+    en: I ate (a|the) mango.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u08.2
+  node: mr.u08.ate
+  forms:
+    mr-Deva/standard:
+      text: मी पोळी खाल्ली.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: पोळी, lexemes: [{lexeme: poli, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: poḷī}}, {surface: खाल्ली, lexemes: [{lexeme: kha, base: true}, {lexeme: pst},
+            {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: khāllī}}]
+      reverse: मी पोळी खाल्ली.
+  translations:
+    en: I ate (a|the) (chapati|roti).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u08.3
+  node: mr.u08.ate
+  forms:
+    mr-Deva/standard:
+      text: त्याने भात खाल्ला.
+      tokens: [{surface: त्याने, lexemes: [{lexeme: to, base: true, feats: {Case: Obl, Gender: Masc, Number: Sing}}, {lexeme: ne}], readings: {marathi-transcription: tyāne}}, {surface: भात, lexemes: [{lexeme: bhat, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bhāt}},
+        {surface: खाल्ला, lexemes: [{lexeme: kha, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: khāllā}}]
+      reverse: त्याने भात खाल्ला.
+  translations:
+    en: He ate (|the )rice.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u08.4
+  node: mr.u08.ate
+  forms:
+    mr-Deva/standard:
+      text: तिने पोळी खाल्ली.
+      tokens: [{surface: तिने, lexemes: [{lexeme: to, base: true, feats: {Case: Obl, Gender: Fem, Number: Sing}}, {lexeme: ne}], readings: {marathi-transcription: tine}}, {surface: पोळी, lexemes: [{lexeme: poli, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: poḷī}},
+        {surface: खाल्ली, lexemes: [{lexeme: kha, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: khāllī}}]
+      reverse: तिने पोळी खाल्ली.
+  translations:
+    en: She ate (a|the) (chapati|roti).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u08.5
+  node: mr.u08.ate
+  forms:
+    mr-Deva/standard:
+      text: राहुलने केळी खाल्ली.
+      tokens: [{surface: राहुलने, lexemes: [{lexeme: rahul, base: true}, {lexeme: obl.sg}, {lexeme: ne}], readings: {marathi-transcription: rāhulne}}, {surface: केळी, lexemes: [{lexeme: kele, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: keḷī}}, {surface: खाल्ली, lexemes: [
+            {lexeme: kha, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3pl}], readings: {marathi-transcription: khāllī}}]
+      reverse: राहुलने केळी खाल्ली.
+  translations:
+    en: Rahul ate (|the )bananas.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u08.6
+  node: mr.u08.ate
+  tags:
+  - {persons: {speaker: m}}
+  forms:
+    mr-Deva/standard:
+      text: मी चहा प्यायलो.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}}, {surface: प्यायलो, lexemes: [{lexeme: pi, base: true}, {lexeme: pst},
+            {lexeme: m}, {lexeme: 1sg}], readings: {marathi-transcription: pyāylo}}]
+      reverse: मी चहा प्यायलो.
+  translations:
+    en: I drank (|(some|the) )tea.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u08.7
+  node: mr.u08.saw
+  forms:
+    mr-Deva/standard:
+      text: आम्ही चित्रपट पाहिला.
+      tokens: [{surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: चित्रपट, lexemes: [{lexeme: chitrapat, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: citrapaṭ}}, {surface: पाहिला, lexemes: [{lexeme: pah, base: true},
+            {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: pāhilā}}]
+      reverse: |-
+        आम्ही चित्रपट पाहिला.
+        आपण चित्रपट पाहिला.
+  translations:
+    en: We (saw|watched) a (film|movie).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u08.8
+  node: mr.u08.saw
+  forms:
+    mr-Deva/standard:
+      text: मी समुद्र पाहिला.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: समुद्र, lexemes: [{lexeme: samudra, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: samudra}}, {surface: पाहिला, lexemes: [{lexeme: pah, base: true}, {lexeme: pst},
+            {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: pāhilā}}]
+      reverse: मी समुद्र पाहिला.
+  translations:
+    en: I saw the (sea|ocean).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u08.9
+  node: mr.u08.saw
+  forms:
+    mr-Deva/standard:
+      text: त्यांनी गाणे ऐकले.
+      tokens: [{surface: त्यांनी, lexemes: [{lexeme: to, base: true, feats: {Case: Obl, Number: Plur}}, {lexeme: ne}], readings: {marathi-transcription: tyāṁnī}}, {surface: गाणे, lexemes: [{lexeme: gane, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: gāṇe}}, {surface: ऐकले,
+          lexemes: [{lexeme: aik, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: aikle}}]
+      reverse: त्यांनी गाणे ऐकले.
+  translations:
+    en: They (heard|listened to) a song.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u08.10
+  node: mr.u08.saw
+  forms:
+    mr-Deva/standard:
+      text: सीमाने माझे घर पाहिले.
+      tokens: [{surface: सीमाने, lexemes: [{lexeme: sima, base: true}, {lexeme: obl.sg}, {lexeme: ne}], readings: {marathi-transcription: sīmāne}}, {surface: माझे, lexemes: [{lexeme: maza, base: true}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: mājhe}}, {surface: घर,
+          lexemes: [{lexeme: ghar, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: ghar}}, {surface: पाहिले, lexemes: [{lexeme: pah, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: pāhile}}]
+      reverse: सीमाने माझे घर पाहिले.
+  translations:
+    en: Seema saw my (house|home).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u08.11
+  node: mr.u08.saw
+  forms:
+    mr-Deva/standard:
+      text: राहुलने गाणी ऐकली.
+      tokens: [{surface: राहुलने, lexemes: [{lexeme: rahul, base: true}, {lexeme: obl.sg}, {lexeme: ne}], readings: {marathi-transcription: rāhulne}}, {surface: गाणी, lexemes: [{lexeme: gane, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: gāṇī}}, {surface: ऐकली, lexemes: [
+            {lexeme: aik, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3pl}], readings: {marathi-transcription: aiklī}}]
+      reverse: राहुलने गाणी ऐकली.
+  translations:
+    en: Rahul (listened to|heard) (|the )songs.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u08.12
+  node: mr.u08.saw
+  forms:
+    mr-Deva/standard:
+      text: आम्ही मित्रांबरोबर चित्रपट पाहिला.
+      tokens: [{surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: मित्रांबरोबर, lexemes: [{lexeme: mitra, base: true}, {lexeme: obl.pl}, {lexeme: barobar}], readings: {marathi-transcription: mitrāṁbarobar}}, {surface: चित्रपट, lexemes: [{lexeme: chitrapat,
+              base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: citrapaṭ}}, {surface: पाहिला, lexemes: [{lexeme: pah, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: pāhilā}}]
+      reverse: |-
+        आम्ही मित्रांबरोबर चित्रपट पाहिला.
+        आपण मित्रांबरोबर चित्रपट पाहिला.
+  translations:
+    en: We (saw|watched) a (film|movie) with (|our )friends.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u08.13
+  node: mr.u08.did
+  forms:
+    mr-Deva/standard:
+      text: मी काम केले.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: काम, lexemes: [{lexeme: kam, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: kām}}, {surface: केले, lexemes: [{lexeme: kar, base: true}, {lexeme: pst},
+            {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: kele}}]
+      reverse: मी काम केले.
+  translations:
+    en: I (did the work|did my work|worked).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u08.14
+  node: mr.u08.did
+  forms:
+    mr-Deva/standard:
+      text: राहुलने काय केले?
+      tokens: [{surface: राहुलने, lexemes: [{lexeme: rahul, base: true}, {lexeme: obl.sg}, {lexeme: ne}], readings: {marathi-transcription: rāhulne}}, {surface: काय, lexeme: kay, feats: {Case: Nom}, readings: {marathi-transcription: kāy}}, {surface: केले, lexemes: [{lexeme: kar, base: true},
+            {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: kele}}]
+      reverse: राहुलने काय केले?
+  translations:
+    en: What did Rahul do?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u08.15
+  node: mr.u08.did
+  forms:
+    mr-Deva/standard:
+      text: तिने पुस्तक वाचले.
+      tokens: [{surface: तिने, lexemes: [{lexeme: to, base: true, feats: {Case: Obl, Gender: Fem, Number: Sing}}, {lexeme: ne}], readings: {marathi-transcription: tine}}, {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}},
+        {surface: वाचले, lexemes: [{lexeme: vac, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: vācle}}]
+      reverse: तिने पुस्तक वाचले.
+  translations:
+    en: She read (the|a) book.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u08.16
+  node: mr.u08.did
+  forms:
+    mr-Deva/standard:
+      text: मी पत्र लिहिले.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: पत्र, lexemes: [{lexeme: patra, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: patra}}, {surface: लिहिले, lexemes: [{lexeme: lih, base: true}, {lexeme: pst},
+            {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: lihile}}]
+      reverse: मी पत्र लिहिले.
+  translations:
+    en: I wrote (a|the) letter.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u08.17
+  node: mr.u08.did
+  forms:
+    mr-Deva/standard:
+      text: आम्ही जेवण केले.
+      tokens: [{surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: जेवण, lexemes: [{lexeme: jevan, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: jevaṇ}}, {surface: केले, lexemes: [{lexeme: kar, base: true}, {lexeme: pst},
+            {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: kele}}]
+      reverse: |-
+        आम्ही जेवण केले.
+        आपण जेवण केले.
+  translations:
+    en: We (had|ate) (a meal|dinner|lunch|our meal).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u08.18
+  node: mr.u08.did
+  forms:
+    mr-Deva/standard:
+      text: आम्ही मराठी शिकलो.
+      tokens: [{surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: मराठी, lexemes: [{lexeme: marathi, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: marāṭhī}}, {surface: शिकलो, lexemes: [{lexeme: shik, base: true}, {
+              lexeme: pst}, {lexeme: 1pl}], readings: {marathi-transcription: śiklo}}]
+      reverse: |-
+        आम्ही मराठी शिकलो.
+        आपण मराठी शिकलो.
+  translations:
+    en: We (learned|learnt) Marathi.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u08.19
+  node: mr.u08.brought
+  forms:
+    mr-Deva/standard:
+      text: आईने भाजी आणली.
+      tokens: [{surface: आईने, lexemes: [{lexeme: ai, base: true}, {lexeme: obl.sg}, {lexeme: ne}], readings: {marathi-transcription: āīne}}, {surface: भाजी, lexemes: [{lexeme: bhaji, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bhājī}}, {surface: आणली, lexemes: [
+            {lexeme: an, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: āṇlī}}]
+      reverse: आईने भाजी आणली.
+  translations:
+    en: (Mother|Mom|Mum) brought (|(the|some) )vegetables.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u08.20
+  node: mr.u08.brought
+  forms:
+    mr-Deva/standard:
+      text: बाबांनी मला पैसे दिले.
+      tokens: [{surface: बाबांनी, lexemes: [{lexeme: baba, base: true}, {lexeme: obl.pl}, {lexeme: ne}], readings: {marathi-transcription: bābāṁnī}}, {surface: मला, lexemes: [{lexeme: mi, base: true, feats: {Case: Obl}}, {lexeme: la}], readings: {marathi-transcription: malā}}, {surface: पैसे,
+          lexemes: [{lexeme: paisa, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: paise}}, {surface: दिले, lexemes: [{lexeme: de, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3pl}], readings: {marathi-transcription: dile}}]
+      reverse: बाबांनी मला पैसे दिले.
+  translations:
+    en: (Father|Dad) gave me (|some )money.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u08.21
+  node: mr.u08.brought
+  forms:
+    mr-Deva/standard:
+      text: मी एक पुस्तक विकत घेतले.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: एक, lexeme: ek, readings: {marathi-transcription: ek}}, {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: विकत, lexeme: vikat, readings: {marathi-transcription: vikat}}, {surface: घेतले,
+          lexemes: [{lexeme: ghe, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: ghetle}}]
+      reverse: मी एक पुस्तक विकत घेतले.
+  translations:
+    en: I bought (a|one) book.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u08.22
+  node: mr.u08.brought
+  forms:
+    mr-Deva/standard:
+      text: प्रियाने चहा आणला.
+      tokens: [{surface: प्रियाने, lexemes: [{lexeme: priya, base: true}, {lexeme: obl.sg}, {lexeme: ne}], readings: {marathi-transcription: priyāne}}, {surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}}, {surface: आणला, lexemes: [
+            {lexeme: an, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: āṇlā}}]
+      reverse: प्रियाने चहा आणला.
+  translations:
+    en: Priya brought (|(some|the) )tea.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u08.23
+  node: mr.u08.brought
+  forms:
+    mr-Deva/standard:
+      text: मी हे पुस्तक शंभर रुपयांना विकत घेतले.
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: हे, lexeme: ha, feats: {Case: Nom, Gender: Neut, Number: Sing}, readings: {marathi-transcription: he}}, {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}},
+        {surface: शंभर, lexeme: shambhar, readings: {marathi-transcription: śaṁbhar}}, {surface: रुपयांना, lexemes: [{lexeme: rupaya, base: true}, {lexeme: obl.pl}, {lexeme: la}], readings: {marathi-transcription: rupayāṁnā}}, {surface: विकत, lexeme: vikat, readings: {marathi-transcription: vikat}}, {surface: घेतले, lexemes: [{lexeme: ghe,
+              base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: ghetle}}]
+      reverse: मी हे पुस्तक शंभर रुपयांना विकत घेतले.
+  translations:
+    en: I bought this book for (a|one) hundred rupees.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u08.24
+  node: mr.u08.brought
+  forms:
+    mr-Deva/standard:
+      text: तिने एक गाडी विकत घेतली.
+      tokens: [{surface: तिने, lexemes: [{lexeme: to, base: true, feats: {Case: Obl, Gender: Fem, Number: Sing}}, {lexeme: ne}], readings: {marathi-transcription: tine}}, {surface: एक, lexeme: ek, readings: {marathi-transcription: ek}}, {surface: गाडी, lexemes: [{lexeme: gadi, base: true},
+            {lexeme: dir.sg}], readings: {marathi-transcription: gāḍī}}, {surface: विकत, lexeme: vikat, readings: {marathi-transcription: vikat}}, {surface: घेतली, lexemes: [{lexeme: ghe, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: ghetlī}}]
+      reverse: तिने एक गाडी विकत घेतली.
+  translations:
+    en: She bought (a|one) car.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u08.25
+  node: mr.u08.said
+  forms:
+    mr-Deva/standard:
+      text: तिने मला सांगितले.
+      tokens: [{surface: तिने, lexemes: [{lexeme: to, base: true, feats: {Case: Obl, Gender: Fem, Number: Sing}}, {lexeme: ne}], readings: {marathi-transcription: tine}}, {surface: मला, lexemes: [{lexeme: mi, base: true, feats: {Case: Obl}}, {
+              lexeme: la}], readings: {marathi-transcription: malā}}, {surface: सांगितले, lexemes: [{lexeme: sang, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: sāṁgitle}}]
+      reverse: तिने मला सांगितले.
+  translations:
+    en: She told me.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u08.26
+  node: mr.u08.said
+  forms:
+    mr-Deva/standard:
+      text: त्याने काय म्हटले?
+      tokens: [{surface: त्याने, lexemes: [{lexeme: to, base: true, feats: {Case: Obl, Gender: Masc, Number: Sing}}, {lexeme: ne}], readings: {marathi-transcription: tyāne}}, {surface: काय, lexeme: kay, feats: {Case: Nom}, readings: {marathi-transcription: kāy}}, {surface: म्हटले, lexemes: [
+            {lexeme: mhan, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: mhaṭle}}]
+      reverse: त्याने काय म्हटले?
+  translations:
+    en: What did he say?
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u08.27
+  node: mr.u08.said
+  forms:
+    mr-Deva/standard:
+      text: राहुलने मला सांगितले की तो आजारी आहे.
+      tokens: [{surface: राहुलने, lexemes: [{lexeme: rahul, base: true}, {lexeme: obl.sg}, {lexeme: ne}], readings: {marathi-transcription: rāhulne}}, {surface: मला, lexemes: [{lexeme: mi, base: true, feats: {Case: Obl}}, {lexeme: la}], readings: {marathi-transcription: malā}}, {surface: सांगितले,
+          lexemes: [{lexeme: sang, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: sāṁgitle}}, {surface: की, lexeme: ki, readings: {marathi-transcription: kī}}, {surface: तो, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: to}}, {surface: आजारी,
+          lexeme: ajari, readings: {marathi-transcription: ājārī}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: राहुलने मला सांगितले की तो आजारी आहे.
+  translations:
+    en: Rahul told me [that] he (is|was) (ill|sick).
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u08.28
+  node: mr.u08.said
+  forms:
+    mr-Deva/standard:
+      text: आईने म्हटले की जेवण तयार आहे.
+      tokens: [{surface: आईने, lexemes: [{lexeme: ai, base: true}, {lexeme: obl.sg}, {lexeme: ne}], readings: {marathi-transcription: āīne}}, {surface: म्हटले, lexemes: [{lexeme: mhan, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: mhaṭle}},
+        {surface: की, lexeme: ki, readings: {marathi-transcription: kī}}, {surface: जेवण, lexemes: [{lexeme: jevan, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: jevaṇ}}, {surface: तयार, lexeme: tayar, readings: {marathi-transcription: tayār}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs},
+            {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: आईने म्हटले की जेवण तयार आहे.
+  translations:
+    en: (Mother|Mom|Mum) said [that] the (meal|food|dinner|lunch) (is|was) ready.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u08.29
+  node: mr.u08.said
+  forms:
+    mr-Deva/standard:
+      text: त्याने मला फोन केला.
+      tokens: [{surface: त्याने, lexemes: [{lexeme: to, base: true, feats: {Case: Obl, Gender: Masc, Number: Sing}}, {lexeme: ne}], readings: {marathi-transcription: tyāne}}, {surface: मला, lexemes: [{lexeme: mi, base: true, feats: {Case: Obl}},
+            {lexeme: la}], readings: {marathi-transcription: malā}}, {surface: फोन, lexemes: [{lexeme: phon, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: phon}}, {surface: केला, lexemes: [{lexeme: kar, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: kelā}}]
+      reverse: त्याने मला फोन केला.
+  translations:
+    en: He (phoned|called|rang) me.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u08.30
+  node: mr.u08.said
+  forms:
+    mr-Deva/standard:
+      text: सीमाने काल फोन केला.
+      tokens: [{surface: सीमाने, lexemes: [{lexeme: sima, base: true}, {lexeme: obl.sg}, {lexeme: ne}], readings: {marathi-transcription: sīmāne}}, {surface: काल, lexeme: kal, readings: {marathi-transcription: kāl}}, {surface: फोन, lexemes: [{lexeme: phon, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: phon}},
+        {surface: केला, lexemes: [{lexeme: kar, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: kelā}}]
+      reverse: सीमाने काल फोन केला.
+  translations:
+    en: Seema (phoned|called|rang) yesterday.
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+stories:
+- id: mr.story.u08
+  node: mr.u08.story
+  title:
+    en: A day in Pune
+  provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+  characters:
+  - id: rahul
+    name:
+      mr-Deva/standard: राहुल
+  - id: neha
+    name:
+      mr-Deva/standard: नेहा
+  steps:
+  - line:
+      speaker: rahul
+      forms:
+        mr-Deva/standard:
+          text: नेहा, तू काल कुठे गेलीस?
+          tokens: [{surface: नेहा, lexemes: [{lexeme: neha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: nehā}}, {surface: तू, lexeme: tu, feats: {Case: Nom}, readings: {marathi-transcription: tū}}, {surface: काल, lexeme: kal, readings: {marathi-transcription: kāl}}, {surface: कुठे, lexeme: kuthe, readings: {marathi-transcription: kuṭhe}}, {
+              surface: गेलीस, lexemes: [{lexeme: ja, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 2sg}], readings: {marathi-transcription: gelīs}}]
+      translations:
+        en: Neha, where did you go yesterday?
+  - line:
+      speaker: neha
+      forms:
+        mr-Deva/standard:
+          text: मी सीमाबरोबर पुण्याला गेले.
+          tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: सीमाबरोबर, lexemes: [{lexeme: sima, base: true}, {lexeme: obl.sg}, {lexeme: barobar}], readings: {marathi-transcription: sīmābarobar}}, {surface: पुण्याला, lexemes: [{lexeme: pune,
+                  base: true}, {lexeme: obl.sg}, {lexeme: la}], readings: {marathi-transcription: puṇyālā}}, {surface: गेले, lexemes: [{lexeme: ja, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: gele}}]
+      translations:
+        en: I went to Pune with Seema.
+  - line:
+      speaker: rahul
+      forms:
+        mr-Deva/standard:
+          text: तिथे काय केले?
+          tokens: [{surface: तिथे, lexeme: tithe, readings: {marathi-transcription: tithe}}, {surface: काय, lexeme: kay, feats: {Case: Nom}, readings: {marathi-transcription: kāy}}, {surface: केले, lexemes: [{lexeme: kar, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: kele}}]
+      translations:
+        en: What did you do there?
+  - line:
+      speaker: neha
+      forms:
+        mr-Deva/standard:
+          text: आम्ही बाजारात गेलो. सीमाने कपडे विकत घेतले.
+          tokens: [{surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: बाजारात, lexemes: [{lexeme: bajar, base: true}, {lexeme: obl.sg}, {lexeme: ta}], readings: {marathi-transcription: bājārāt}}, {surface: गेलो, lexemes: [{lexeme: ja,
+                  base: true}, {lexeme: pst}, {lexeme: 1pl}], readings: {marathi-transcription: gelo}}, {surface: सीमाने, lexemes: [{lexeme: sima, base: true}, {lexeme: obl.sg}, {lexeme: ne}], readings: {marathi-transcription: sīmāne}}, {surface: कपडे, lexemes: [{lexeme: kapda, base: true},
+                {lexeme: dir.pl}], readings: {marathi-transcription: kapḍe}}, {surface: विकत, lexeme: vikat, readings: {marathi-transcription: vikat}}, {surface: घेतले, lexemes: [{lexeme: ghe, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3pl}], readings: {marathi-transcription: ghetle}}]
+      translations:
+        en: We went to the market. Seema bought clothes.
+  - line:
+      speaker: neha
+      forms:
+        mr-Deva/standard:
+          text: मी एक पुस्तक विकत घेतले. आणि संध्याकाळी आम्ही चित्रपट पाहिला.
+          tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: एक, lexeme: ek, readings: {marathi-transcription: ek}}, {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: विकत, lexeme: vikat, readings: {marathi-transcription: vikat}},
+            {surface: घेतले, lexemes: [{lexeme: ghe, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: ghetle}}, {surface: आणि, lexeme: ani, readings: {marathi-transcription: āṇi}}, {surface: संध्याकाळी, lexeme: sandhyakali, readings: {marathi-transcription: saṁdhyākāḷī}}, {surface: आम्ही, lexeme: amhi,
+              feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: चित्रपट, lexemes: [{lexeme: chitrapat, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: citrapaṭ}}, {surface: पाहिला, lexemes: [{lexeme: pah, base: true}, {lexeme: pst}, {lexeme: m}, {
+                  lexeme: 3sg}], readings: {marathi-transcription: pāhilā}}]
+      translations:
+        en: I bought a book. And in the evening we saw a film.
+  - line:
+      speaker: rahul
+      forms:
+        mr-Deva/standard:
+          text: चित्रपट चांगला होता का?
+          tokens: [{surface: चित्रपट, lexemes: [{lexeme: chitrapat, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: citrapaṭ}}, {surface: चांगला, lexemes: [{lexeme: cangla, base: true}, {lexeme: m}, {lexeme: dir.sg}], readings: {marathi-transcription: cāṁglā}}, {surface: होता,
+              lexemes: [{lexeme: as, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: hotā}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      translations:
+        en: Was the film good?
+  - line:
+      speaker: neha
+      forms:
+        mr-Deva/standard:
+          text: हो, खूप चांगला होता!
+          tokens: [{surface: हो, lexeme: ho.yes, readings: {marathi-transcription: ho}}, {surface: खूप, lexeme: khup, readings: {marathi-transcription: khūp}}, {surface: चांगला, lexemes: [{lexeme: cangla, base: true}, {lexeme: m}, {lexeme: dir.sg}], readings: {marathi-transcription: cāṁglā}}, {surface: होता, lexemes: [{lexeme: as,
+                  base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: hotā}}]
+      translations:
+        en: Yes, it was very good!
+  - choose:
+      prompt:
+        en: What did Seema buy?
+      options:
+      - en: Clothes
+      - en: A book
+      - en: Mangoes
+      answer: 0
+  - choose:
+      prompt:
+        en: What did they do in the evening?
+      options:
+      - en: They saw a film
+      - en: They went to the temple
+      - en: They ate modaks
+      answer: 0
