@@ -114,8 +114,8 @@ sentences:
     mr-Deva/standard:
       text: त्या सकाळी शाळेत जातात.
       tokens: [{surface: त्या, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Plur}, readings: {marathi-transcription: tyā}}, {surface: सकाळी, lexeme: sakali, readings: {marathi-transcription: sakāḷī}},
-        {surface: शाळेत, lexemes: [{lexeme: shala, base: true}, {lexeme: obl.sg}, {lexeme: ta}], readings: {marathi-transcription: śāḷet}}, {surface: जातात, lexemes: [{lexeme: ja, base: true}, {lexeme: prs},
-            {lexeme: 3pl}], readings: {marathi-transcription: jātāt}}]
+        {surface: शाळेत, lexemes: [{lexeme: shala, surface: शाळे, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: śāḷet}}, {surface: जातात, lexemes: [{lexeme: ja,
+              base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: jātāt}}]
       reverse: |-
         त्या सकाळी शाळेत जातात.
         सकाळी त्या शाळेत जातात.
@@ -295,8 +295,8 @@ sentences:
   forms:
     mr-Deva/standard:
       text: आम्ही शाळेत लिहितो.
-      tokens: [{surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: शाळेत, lexemes: [{lexeme: shala, base: true}, {lexeme: obl.sg}, {lexeme: ta}], readings: {
-            marathi-transcription: śāḷet}}, {surface: लिहितो, lexemes: [{lexeme: lih, base: true}, {lexeme: prs}, {lexeme: 1pl}], readings: {marathi-transcription: lihito}}]
+      tokens: [{surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: शाळेत, lexemes: [{lexeme: shala, surface: शाळे, base: true}, {lexeme: obl.sg}, {lexeme: ta,
+              surface: त}], readings: {marathi-transcription: śāḷet}}, {surface: लिहितो, lexemes: [{lexeme: lih, base: true}, {lexeme: prs}, {lexeme: 1pl}], readings: {marathi-transcription: lihito}}]
       reverse: |-
         आम्ही शाळेत लिहितो.
         आपण शाळेत लिहितो.
@@ -337,8 +337,8 @@ sentences:
   forms:
     mr-Deva/standard:
       text: मला इंग्रजी येते.
-      tokens: [{surface: मला, lexemes: [{lexeme: mi, base: true, feats: {Case: Obl}}, {lexeme: la}], readings: {marathi-transcription: malā}}, {surface: इंग्रजी, lexemes: [{lexeme: ingraji, base: true},
-            {lexeme: dir.sg}], readings: {marathi-transcription: iṁgrajī}}, {surface: येते, lexemes: [{lexeme: ye, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: yete}}]
+      tokens: [{surface: मला, lexemes: [{lexeme: mi, surface: म, base: true, feats: {Case: Obl}}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: इंग्रजी, lexemes: [{lexeme: ingraji,
+              base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: iṁgrajī}}, {surface: येते, lexemes: [{lexeme: ye, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: yete}}]
       reverse: मला इंग्रजी येते.
   translations:
     en: I (know|speak|can speak) English.
@@ -348,9 +348,9 @@ sentences:
   forms:
     mr-Deva/standard:
       text: त्याला मराठी येत नाही.
-      tokens: [{surface: त्याला, lexemes: [{lexeme: to, base: true, feats: {Case: Obl, Gender: Masc, Number: Sing}}, {lexeme: la}], readings: {marathi-transcription: tyālā}}, {surface: मराठी, lexemes: [
-            {lexeme: marathi, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: marāṭhī}}, {surface: येत, lexemes: [{lexeme: ye, base: true}, {lexeme: ipfv}], readings: {marathi-transcription: yet}},
-        {surface: नाही, lexemes: [{lexeme: nahi, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: nāhī}}]
+      tokens: [{surface: त्याला, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Case: Obl, Gender: Masc, Number: Sing}}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tyālā}},
+        {surface: मराठी, lexemes: [{lexeme: marathi, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: marāṭhī}}, {surface: येत, lexemes: [{lexeme: ye, base: true}, {lexeme: ipfv}], readings: {
+            marathi-transcription: yet}}, {surface: नाही, lexemes: [{lexeme: nahi, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: nāhī}}]
       reverse: त्याला मराठी येत नाही.
   translations:
     en: (He doesn't|He does not) (know|speak) Marathi.
@@ -397,8 +397,8 @@ sentences:
     mr-Deva/standard:
       text: माझे बाबा ऑफिसला जातात.
       tokens: [{surface: माझे, lexemes: [{lexeme: maza, base: true}, {lexeme: m}, {lexeme: dir.pl}], readings: {marathi-transcription: mājhe}}, {surface: बाबा, lexemes: [{lexeme: baba, base: true}, {lexeme: dir.pl}],
-          readings: {marathi-transcription: bābā}}, {surface: ऑफिसला, lexemes: [{lexeme: ophis, base: true}, {lexeme: obl.sg}, {lexeme: la}], readings: {marathi-transcription: ôphislā}}, {surface: जातात,
-          lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: jātāt}}]
+          readings: {marathi-transcription: bābā}}, {surface: ऑफिसला, lexemes: [{lexeme: ophis, surface: ऑफिस, base: true}, {lexeme: obl.sg}, {lexeme: la, surface: ला}], readings: {marathi-transcription: ôphislā}},
+        {surface: जातात, lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: jātāt}}]
       reverse: माझे बाबा ऑफिसला जातात.
   translations:
     en: My (father|dad) goes to (the office|work).
@@ -450,9 +450,9 @@ sentences:
   forms:
     mr-Deva/standard:
       text: ते ऑफिसमध्ये काम करतात.
-      tokens: [{surface: ते, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Plur}, readings: {marathi-transcription: te}}, {surface: ऑफिसमध्ये, lexemes: [{lexeme: ophis, base: true}, {lexeme: obl.sg},
-            {lexeme: madhye}], readings: {marathi-transcription: ôphismadhye}}, {surface: काम, lexemes: [{lexeme: kam, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: kām}}, {surface: करतात,
-          lexemes: [{lexeme: kar, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: kartāt}}]
+      tokens: [{surface: ते, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Plur}, readings: {marathi-transcription: te}}, {surface: ऑफिसमध्ये, lexemes: [{lexeme: ophis, surface: ऑफिस, base: true},
+            {lexeme: obl.sg}, {lexeme: madhye, surface: मध्ये}], readings: {marathi-transcription: ôphismadhye}}, {surface: काम, lexemes: [{lexeme: kam, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: kām}},
+        {surface: करतात, lexemes: [{lexeme: kar, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: kartāt}}]
       reverse: |-
         ते ऑफिसमध्ये काम करतात.
         त्या ऑफिसमध्ये काम करतात.
@@ -589,8 +589,8 @@ stories:
               readings: {marathi-transcription: lavkar}}, {surface: उठते, lexemes: [{lexeme: uth, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: uṭhte}}, {surface: मी,
               lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}}, {
               surface: पिते, lexemes: [{lexeme: pi, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: pite}}, {surface: आणि, lexeme: ani, readings: {marathi-transcription: āṇi}},
-            {surface: शाळेत, lexemes: [{lexeme: shala, base: true}, {lexeme: obl.sg}, {lexeme: ta}], readings: {marathi-transcription: śāḷet}}, {surface: जाते, lexemes: [{lexeme: ja, base: true}, {lexeme: prs},
-                {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: jāte}}]
+            {surface: शाळेत, lexemes: [{lexeme: shala, surface: शाळे, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: śāḷet}}, {surface: जाते, lexemes: [{lexeme: ja,
+                  base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: jāte}}]
       translations:
         en: I get up early every day. I drink tea and go to school.
   - line:
@@ -648,9 +648,10 @@ stories:
           text: मी आता घरी जात आहे. मला भूक लागली आहे!
           tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: आता, lexeme: ata, readings: {marathi-transcription: ātā}}, {surface: घरी, lexeme: ghari,
               readings: {marathi-transcription: gharī}}, {surface: जात, lexemes: [{lexeme: ja, base: true}, {lexeme: ipfv}], readings: {marathi-transcription: jāt}}, {surface: आहे, lexemes: [{lexeme: as,
-                  base: true}, {lexeme: prs}, {lexeme: 1sg}], readings: {marathi-transcription: āhe}}, {surface: मला, lexemes: [{lexeme: mi, base: true, feats: {Case: Obl}}, {lexeme: la}], readings: {marathi-transcription: malā}},
-            {surface: भूक, lexemes: [{lexeme: bhuk, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bhūk}}, {surface: लागली, lexemes: [{lexeme: lag, base: true}, {lexeme: pst}, {lexeme: f},
-                {lexeme: 3sg}], readings: {marathi-transcription: lāglī}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+                  base: true}, {lexeme: prs}, {lexeme: 1sg}], readings: {marathi-transcription: āhe}}, {surface: मला, lexemes: [{lexeme: mi, surface: म, base: true, feats: {Case: Obl}}, {lexeme: la, surface: ला}],
+              readings: {marathi-transcription: malā}}, {surface: भूक, lexemes: [{lexeme: bhuk, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bhūk}}, {surface: लागली, lexemes: [{lexeme: lag,
+                  base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: lāglī}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {
+                marathi-transcription: āhe}}]
       translations:
         en: I am going home now. I am hungry!
   - choose:

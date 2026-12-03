@@ -96,8 +96,8 @@ sentences:
   forms:
     mr-Deva/standard:
       text: राहुल शाळेत आहे.
-      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: शाळेत, lexemes: [{lexeme: shala, base: true}, {lexeme: obl.sg},
-            {lexeme: ta}], readings: {marathi-transcription: śāḷet}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: शाळेत, lexemes: [{lexeme: shala, surface: शाळे, base: true},
+            {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: śāḷet}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: राहुल शाळेत आहे.
   translations:
     en: Rahul is (at|in) school.
@@ -107,8 +107,8 @@ sentences:
   forms:
     mr-Deva/standard:
       text: आम्ही घरात आहोत.
-      tokens: [{surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: घरात, lexemes: [{lexeme: ghar, base: true}, {lexeme: obl.sg}, {lexeme: ta}], readings: {
-            marathi-transcription: gharāt}}, {surface: आहोत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 1pl}], readings: {marathi-transcription: āhot}}]
+      tokens: [{surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: घरात, lexemes: [{lexeme: ghar, surface: घरा, base: true}, {lexeme: obl.sg}, {lexeme: ta,
+              surface: त}], readings: {marathi-transcription: gharāt}}, {surface: आहोत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 1pl}], readings: {marathi-transcription: āhot}}]
       reverse: |-
         आम्ही घरात आहोत.
         आपण घरात आहोत.
@@ -121,8 +121,8 @@ sentences:
   forms:
     mr-Deva/standard:
       text: ती मुंबईत आहे.
-      tokens: [{surface: ती, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}}, {surface: मुंबईत, lexemes: [{lexeme: mumbai, base: true}, {lexeme: obl.sg},
-            {lexeme: ta}], readings: {marathi-transcription: muṁbaīt}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      tokens: [{surface: ती, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}}, {surface: मुंबईत, lexemes: [{lexeme: mumbai, surface: मुंबई, base: true},
+            {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: muṁbaīt}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: ती मुंबईत आहे.
   translations:
     en: (She is|She's) in Mumbai.
@@ -132,8 +132,8 @@ sentences:
   forms:
     mr-Deva/standard:
       text: आम्ही पुण्यात आहोत.
-      tokens: [{surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: पुण्यात, lexemes: [{lexeme: pune, base: true}, {lexeme: obl.sg}, {lexeme: ta}], readings: {
-            marathi-transcription: puṇyāt}}, {surface: आहोत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 1pl}], readings: {marathi-transcription: āhot}}]
+      tokens: [{surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: पुण्यात, lexemes: [{lexeme: pune, surface: पुण्या, base: true}, {lexeme: obl.sg}, {
+              lexeme: ta, surface: त}], readings: {marathi-transcription: puṇyāt}}, {surface: आहोत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 1pl}], readings: {marathi-transcription: āhot}}]
       reverse: |-
         आम्ही पुण्यात आहोत.
         आपण पुण्यात आहोत.
@@ -146,8 +146,9 @@ sentences:
   forms:
     mr-Deva/standard:
       text: पुस्तक घरामध्ये आहे.
-      tokens: [{surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: घरामध्ये, lexemes: [{lexeme: ghar, base: true}, {lexeme: obl.sg},
-            {lexeme: madhye}], readings: {marathi-transcription: gharāmadhye}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      tokens: [{surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: घरामध्ये, lexemes: [{lexeme: ghar, surface: घरा, base: true},
+            {lexeme: obl.sg}, {lexeme: madhye, surface: मध्ये}], readings: {marathi-transcription: gharāmadhye}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {
+            marathi-transcription: āhe}}]
       reverse: पुस्तक घरामध्ये आहे.
   translations:
     en: The book is in the (house|home).
@@ -157,8 +158,8 @@ sentences:
   forms:
     mr-Deva/standard:
       text: पुस्तक टेबलावर आहे.
-      tokens: [{surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: टेबलावर, lexemes: [{lexeme: tebal, base: true}, {lexeme: obl.sg},
-            {lexeme: var}], readings: {marathi-transcription: ṭebalāvar}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      tokens: [{surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: टेबलावर, lexemes: [{lexeme: tebal, surface: टेबला, base: true},
+            {lexeme: obl.sg}, {lexeme: var, surface: वर}], readings: {marathi-transcription: ṭebalāvar}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: पुस्तक टेबलावर आहे.
   translations:
     en: The book is on the table.
@@ -168,8 +169,8 @@ sentences:
   forms:
     mr-Deva/standard:
       text: चहा टेबलावर आहे.
-      tokens: [{surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}}, {surface: टेबलावर, lexemes: [{lexeme: tebal, base: true}, {lexeme: obl.sg},
-            {lexeme: var}], readings: {marathi-transcription: ṭebalāvar}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      tokens: [{surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}}, {surface: टेबलावर, lexemes: [{lexeme: tebal, surface: टेबला, base: true},
+            {lexeme: obl.sg}, {lexeme: var, surface: वर}], readings: {marathi-transcription: ṭebalāvar}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: चहा टेबलावर आहे.
   translations:
     en: The tea is on the table.
@@ -179,8 +180,9 @@ sentences:
   forms:
     mr-Deva/standard:
       text: पुस्तक टेबलाखाली आहे.
-      tokens: [{surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: टेबलाखाली, lexemes: [{lexeme: tebal, base: true}, {lexeme: obl.sg},
-            {lexeme: khali}], readings: {marathi-transcription: ṭebalākhālī}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      tokens: [{surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: टेबलाखाली, lexemes: [{lexeme: tebal, surface: टेबला, base: true},
+            {lexeme: obl.sg}, {lexeme: khali, surface: खाली}], readings: {marathi-transcription: ṭebalākhālī}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {
+            marathi-transcription: āhe}}]
       reverse: पुस्तक टेबलाखाली आहे.
   translations:
     en: The book is (under|underneath|below) the table.
@@ -201,8 +203,9 @@ sentences:
   forms:
     mr-Deva/standard:
       text: शाळा घराजवळ आहे.
-      tokens: [{surface: शाळा, lexemes: [{lexeme: shala, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: śāḷā}}, {surface: घराजवळ, lexemes: [{lexeme: ghar, base: true}, {lexeme: obl.sg},
-            {lexeme: javal}], readings: {marathi-transcription: gharājavaḷ}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      tokens: [{surface: शाळा, lexemes: [{lexeme: shala, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: śāḷā}}, {surface: घराजवळ, lexemes: [{lexeme: ghar, surface: घरा, base: true}, {
+              lexeme: obl.sg}, {lexeme: javal, surface: जवळ}], readings: {marathi-transcription: gharājavaḷ}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {
+            marathi-transcription: āhe}}]
       reverse: शाळा घराजवळ आहे.
   translations:
     en: The school is (near|close to) the (house|home).
@@ -212,8 +215,9 @@ sentences:
   forms:
     mr-Deva/standard:
       text: ती माझ्याजवळ आहे.
-      tokens: [{surface: ती, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}}, {surface: माझ्याजवळ, lexemes: [{lexeme: maza, base: true}, {lexeme: m}, {
-              lexeme: obl.sg}, {lexeme: javal}], readings: {marathi-transcription: mājhyājavaḷ}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      tokens: [{surface: ती, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}}, {surface: माझ्याजवळ, lexemes: [{lexeme: maza, surface: माझ्या, base: true},
+            {lexeme: m}, {lexeme: obl.sg}, {lexeme: javal, surface: जवळ}], readings: {marathi-transcription: mājhyājavaḷ}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}],
+          readings: {marathi-transcription: āhe}}]
       reverse: ती माझ्याजवळ आहे.
   translations:
     en: (She is|She's) (near|close to|next to) me.
@@ -223,8 +227,8 @@ sentences:
   forms:
     mr-Deva/standard:
       text: घरासमोर शाळा आहे.
-      tokens: [{surface: घरासमोर, lexemes: [{lexeme: ghar, base: true}, {lexeme: obl.sg}, {lexeme: samor}], readings: {marathi-transcription: gharāsamor}}, {surface: शाळा, lexemes: [{lexeme: shala, base: true},
-            {lexeme: dir.sg}], readings: {marathi-transcription: śāḷā}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      tokens: [{surface: घरासमोर, lexemes: [{lexeme: ghar, surface: घरा, base: true}, {lexeme: obl.sg}, {lexeme: samor, surface: समोर}], readings: {marathi-transcription: gharāsamor}}, {surface: शाळा, lexemes: [
+            {lexeme: shala, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: śāḷā}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: घरासमोर शाळा आहे.
   translations:
     en: There (is|'s) a school in front of the (house|home).
@@ -234,8 +238,8 @@ sentences:
   forms:
     mr-Deva/standard:
       text: शाळेमागे घर आहे.
-      tokens: [{surface: शाळेमागे, lexemes: [{lexeme: shala, base: true}, {lexeme: obl.sg}, {lexeme: mage}], readings: {marathi-transcription: śāḷemāge}}, {surface: घर, lexemes: [{lexeme: ghar, base: true},
-            {lexeme: dir.sg}], readings: {marathi-transcription: ghar}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      tokens: [{surface: शाळेमागे, lexemes: [{lexeme: shala, surface: शाळे, base: true}, {lexeme: obl.sg}, {lexeme: mage, surface: मागे}], readings: {marathi-transcription: śāḷemāge}}, {surface: घर, lexemes: [
+            {lexeme: ghar, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: ghar}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: शाळेमागे घर आहे.
   translations:
     en: There (is|'s) a (house|home) behind the school.
@@ -245,8 +249,9 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तो आमच्यामागे आहे.
-      tokens: [{surface: तो, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: to}}, {surface: आमच्यामागे, lexemes: [{lexeme: amca, base: true}, {lexeme: m},
-            {lexeme: obl.sg}, {lexeme: mage}], readings: {marathi-transcription: āmcyāmāge}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      tokens: [{surface: तो, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: to}}, {surface: आमच्यामागे, lexemes: [{lexeme: amca, surface: आमच्या, base: true},
+            {lexeme: m}, {lexeme: obl.sg}, {lexeme: mage, surface: मागे}], readings: {marathi-transcription: āmcyāmāge}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}],
+          readings: {marathi-transcription: āhe}}]
       reverse: |-
         तो आमच्यामागे आहे.
         तो आपल्यामागे आहे.

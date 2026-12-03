@@ -38,7 +38,8 @@ sentences:
     mr-Deva/standard:
       text: मी आता घरात आहे.
       tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: आता, lexeme: ata, readings: {marathi-transcription: ātā}}, {surface: घरात, lexemes: [{lexeme: ghar,
-              base: true}, {lexeme: obl.sg}, {lexeme: ta}], readings: {marathi-transcription: gharāt}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 1sg}], readings: {marathi-transcription: āhe}}]
+              surface: घरा, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: gharāt}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 1sg}],
+          readings: {marathi-transcription: āhe}}]
       reverse: |-
         मी आता घरात आहे.
         आता मी घरात आहे.
@@ -51,8 +52,8 @@ sentences:
     mr-Deva/standard:
       text: आज राहुल शाळेत आहे.
       tokens: [{surface: आज, lexeme: aj, readings: {marathi-transcription: āj}}, {surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: शाळेत,
-          lexemes: [{lexeme: shala, base: true}, {lexeme: obl.sg}, {lexeme: ta}], readings: {marathi-transcription: śāḷet}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}],
-          readings: {marathi-transcription: āhe}}]
+          lexemes: [{lexeme: shala, surface: शाळे, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: śāḷet}}, {surface: आहे, lexemes: [{lexeme: as, base: true},
+            {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: |-
         आज राहुल शाळेत आहे.
         राहुल आज शाळेत आहे.
@@ -76,8 +77,8 @@ sentences:
     mr-Deva/standard:
       text: आम्ही आता पुण्यात आहोत.
       tokens: [{surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: आता, lexeme: ata, readings: {marathi-transcription: ātā}}, {surface: पुण्यात, lexemes: [
-            {lexeme: pune, base: true}, {lexeme: obl.sg}, {lexeme: ta}], readings: {marathi-transcription: puṇyāt}}, {surface: आहोत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 1pl}], readings: {
-            marathi-transcription: āhot}}]
+            {lexeme: pune, surface: पुण्या, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: puṇyāt}}, {surface: आहोत, lexemes: [{lexeme: as, base: true}, {lexeme: prs},
+            {lexeme: 1pl}], readings: {marathi-transcription: āhot}}]
       reverse: |-
         आम्ही आता पुण्यात आहोत.
         आपण आता पुण्यात आहोत.
@@ -94,8 +95,8 @@ sentences:
     mr-Deva/standard:
       text: काल मी मुंबईला गेलो.
       tokens: [{surface: काल, lexeme: kal, readings: {marathi-transcription: kāl}}, {surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: मुंबईला, lexemes: [{lexeme: mumbai,
-              base: true}, {lexeme: obl.sg}, {lexeme: la}], readings: {marathi-transcription: muṁbaīlā}}, {surface: गेलो, lexemes: [{lexeme: ja, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 1sg}],
-          readings: {marathi-transcription: gelo}}]
+              surface: मुंबई, base: true}, {lexeme: obl.sg}, {lexeme: la, surface: ला}], readings: {marathi-transcription: muṁbaīlā}}, {surface: गेलो, lexemes: [{lexeme: ja, base: true}, {lexeme: pst},
+            {lexeme: m}, {lexeme: 1sg}], readings: {marathi-transcription: gelo}}]
       reverse: |-
         काल मी मुंबईला गेलो.
         मी काल मुंबईला गेलो.
@@ -108,8 +109,8 @@ sentences:
     mr-Deva/standard:
       text: काल ती पुण्यातून आली.
       tokens: [{surface: काल, lexeme: kal, readings: {marathi-transcription: kāl}}, {surface: ती, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}}, {surface: पुण्यातून,
-          lexemes: [{lexeme: pune, base: true}, {lexeme: obl.sg}, {lexeme: tun}], readings: {marathi-transcription: puṇyātūn}}, {surface: आली, lexemes: [{lexeme: ye, base: true}, {lexeme: pst}, {lexeme: f},
-            {lexeme: 3sg}], readings: {marathi-transcription: ālī}}]
+          lexemes: [{lexeme: pune, surface: पुण्या, base: true}, {lexeme: obl.sg}, {lexeme: tun, surface: तून}], readings: {marathi-transcription: puṇyātūn}}, {surface: आली, lexemes: [{lexeme: ye, base: true},
+            {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: ālī}}]
       reverse: |-
         काल ती पुण्यातून आली.
         ती काल पुण्यातून आली.
@@ -122,8 +123,8 @@ sentences:
     mr-Deva/standard:
       text: काल आम्ही घरात होतो.
       tokens: [{surface: काल, lexeme: kal, readings: {marathi-transcription: kāl}}, {surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: घरात, lexemes: [
-            {lexeme: ghar, base: true}, {lexeme: obl.sg}, {lexeme: ta}], readings: {marathi-transcription: gharāt}}, {surface: होतो, lexemes: [{lexeme: as, base: true}, {lexeme: pst}, {lexeme: 1pl}], readings: {
-            marathi-transcription: hoto}}]
+            {lexeme: ghar, surface: घरा, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: gharāt}}, {surface: होतो, lexemes: [{lexeme: as, base: true}, {lexeme: pst},
+            {lexeme: 1pl}], readings: {marathi-transcription: hoto}}]
       reverse: |-
         काल आम्ही घरात होतो.
         काल आपण घरात होतो.
@@ -168,8 +169,8 @@ sentences:
     mr-Deva/standard:
       text: उद्या मी पुण्याला जाईन.
       tokens: [{surface: उद्या, lexeme: udya, readings: {marathi-transcription: udyā}}, {surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: पुण्याला, lexemes: [
-            {lexeme: pune, base: true}, {lexeme: obl.sg}, {lexeme: la}], readings: {marathi-transcription: puṇyālā}}, {surface: जाईन, lexemes: [{lexeme: ja, base: true}, {lexeme: fut}, {lexeme: 1sg}], readings: {
-            marathi-transcription: jāīn}}]
+            {lexeme: pune, surface: पुण्या, base: true}, {lexeme: obl.sg}, {lexeme: la, surface: ला}], readings: {marathi-transcription: puṇyālā}}, {surface: जाईन, lexemes: [{lexeme: ja, base: true}, {
+              lexeme: fut}, {lexeme: 1sg}], readings: {marathi-transcription: jāīn}}]
       reverse: |-
         उद्या मी पुण्याला जाईन.
         उद्या पुण्याला जाईन.
@@ -228,8 +229,8 @@ sentences:
     mr-Deva/standard:
       text: ती उद्या शाळेत असेल.
       tokens: [{surface: ती, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}}, {surface: उद्या, lexeme: udya, readings: {marathi-transcription: udyā}}, {
-          surface: शाळेत, lexemes: [{lexeme: shala, base: true}, {lexeme: obl.sg}, {lexeme: ta}], readings: {marathi-transcription: śāḷet}}, {surface: असेल, lexemes: [{lexeme: as, base: true}, {lexeme: fut},
-            {lexeme: 3sg}], readings: {marathi-transcription: asel}}]
+          surface: शाळेत, lexemes: [{lexeme: shala, surface: शाळे, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: śāḷet}}, {surface: असेल, lexemes: [{lexeme: as,
+              base: true}, {lexeme: fut}, {lexeme: 3sg}], readings: {marathi-transcription: asel}}]
       reverse: |-
         ती उद्या शाळेत असेल.
         उद्या ती शाळेत असेल.
@@ -242,8 +243,8 @@ sentences:
     mr-Deva/standard:
       text: तो नेहमी शाळेत जातो.
       tokens: [{surface: तो, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: to}}, {surface: नेहमी, lexeme: nehmi, readings: {marathi-transcription: nehmī}},
-        {surface: शाळेत, lexemes: [{lexeme: shala, base: true}, {lexeme: obl.sg}, {lexeme: ta}], readings: {marathi-transcription: śāḷet}}, {surface: जातो, lexemes: [{lexeme: ja, base: true}, {lexeme: prs},
-            {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: jāto}}]
+        {surface: शाळेत, lexemes: [{lexeme: shala, surface: शाळे, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: śāḷet}}, {surface: जातो, lexemes: [{lexeme: ja,
+              base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: jāto}}]
       reverse: |-
         तो नेहमी शाळेत जातो.
         नेहमी तो शाळेत जातो.

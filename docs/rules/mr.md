@@ -57,6 +57,11 @@ order the rules read them, each with its condition.
   -मागे, -खाली are clitics (`clitic: true`) on the oblique (`on: {has: {Case: Obl}}`), written joined: words of
   their own (ADP) that bring no value (ADR 0166). -ला is -ना and -ने -नी after the plural's -आं. -चा agrees with
   the noun it qualifies: its token chooses that gender, number and case, and its forms are listed (-ची, -चे, -च्या).
+- **A token lists its postposition with its own surface**, and its base with the letters before it (घरात: घरा + त,
+  the oblique's `obl.sg` merged into the base with none), as apc lists its suffix pronouns (بيت + ك). A
+  postposition so written stays a lexeme of the token, never folded into its base: a form question tells तिला from
+  तिचे, and -चा keeps its own agreement in the bundle. Where the oblique writes a vowel sign (घरा-, शाळे-, मित्रां-),
+  core's `segmentSpelling` cannot part the token's letters by its pieces, so the gloss line shows it whole.
 - **An adjective or a possessive in -आ** takes a gender zero (`m`, `f`, `n`) and then its case and number (मोठा,
   मोठी, मोठे; मोठ्या before a noun in the oblique). One that never changes says `requires: []` (सुंदर, लहान).
 - **A verb requires a form** (`requires: VERB: [VerbForm]`): `prs` -त- (does), `pst` -ल- (did), `fut` (∅: the

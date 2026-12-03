@@ -35,12 +35,13 @@ spellings are Claude's knowledge of the standard language, checked against the g
   token from the token's lexical form (`nabu readings`), off until the learner turns it on, then over every word or
   the words still new (ADR 0131). Shown, never asked or graded: no `answer`, no Latin orthography in the course.
   The alphabet track reads its letters and words in it (ADR 0133).
-- **The lexicon** (`lexicons/mr`, the merge model from the start, ADR 0158-0159; docs/rules/mr.md): a lexeme's form
-  is the same phonemic Latin, `_` marking a conjunct, which the profile's `spell` writes in Devanagari. A noun is its
+- **The lexicon** (`lexicons/mr`, the merge model from the start, ADR 0158-0159; docs/rules/mr.md): a lexeme's form is
+  the same phonemic Latin, `_` marking a conjunct, which the profile's `spell` writes in Devanagari. A noun is its
   stem and the lexeme that brings its case and number (dir.sg, dir.pl, obl.sg, obl.pl), by its gender and its cited
-  ending; an agreeing word takes a gender zero first; a verb its form (-त-, -ल-, the future, -णे, -त, -ऊन, -आयला,
-  the command) and, if finite, its person. Postpositions are clitics (ADR 0166) on the oblique. Case=Obl is
-  Leipzig's OBL, a stated departure from UD (whose Hindi treebank says Acc), and VerbForm=Sup (-आयला) is SUP: two
+  ending; an agreeing word takes a gender zero first; a verb its form (-त-, -ल-, the future, -णे, -त, -ऊन, -आयला, the
+  command) and, if finite, its person. Postpositions are clitics (ADR 0166) on the oblique, each listed on its token
+  with its own surface (घरात: घरा + त, as apc lists its suffix pronouns), so it stays a lexeme of the token. Case=Obl
+  is Leipzig's OBL, a stated departure from UD (whose Hindi treebank says Acc), and VerbForm=Sup (-आयला) is SUP: two
   rows added to lexicons/gloss-labels.yaml.
 - **Tracks.** The main track (u01-u10): greetings and names, the family, food, the town, the day, the market, the
   past (with -ने), the future, and Ganpati at home, a story and a roleplay scenario a unit. A closed-first track
@@ -74,6 +75,9 @@ spellings are Claude's knowledge of the standard language, checked against the g
 - The first Indic course and the first abugida's alphabet track: a script track's marks may now be named apart from
   grading's (`scriptTrack.marks`), and a cluster of several letters is read as each of them.
 - Two gloss labels, OBL and SUP, with their `gloss.abbr.*` messages.
+- A word whose oblique writes a vowel sign (घरात, शाळेत) has no gloss line pieces: core's `segmentSpelling` cannot
+  part a vowel sign from its consonant, so the dialog shows the word whole. Words whose oblique writes nothing (आईने,
+  तिला) are parted.
 - A course in a script whose spacing marks and conjuncts need height: its line height is the profile's, and the
   visual matrix's LTR pass covers it.
 

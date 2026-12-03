@@ -937,7 +937,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   start: a noun takes one lexeme for its case and number (`dir.sg`, `dir.pl`, `obl.sg`, `obl.pl`), an agreeing word a
   gender zero first (`m`, `f`, `n`), a verb its form (`prs`, `pst`, `fut`, `inf`, `ipfv`, `cvb`, `sup`, `imp.sg`,
   `imp.pl`) and, if finite, its person (`1sg` … `3pl`); a postposition (-ला, -त, -ने, -चा …) is a clitic word on the
-  oblique (ADR 0166). Pronouns choose their case. Case=Obl glosses OBL, VerbForm=Sup SUP (lexicons/gloss-labels.yaml).
+  oblique (ADR 0166), listed with its own surface and its base with the letters before it (घरात: घरा + त), so it
+  stays a lexeme of the token. Pronouns choose their case. Case=Obl glosses OBL, VerbForm=Sup SUP (lexicons/gloss-labels.yaml).
 - The verb says a speaker's and a listener's gender (मी जातो, जाते): such sentences are tagged and drafted for both,
   तू and तुम्ही `addressee: sg|pl`. A past with -ने agrees with its object (मी आंबा खाल्ला, पोळी खाल्ली); मी and आम्ही
   take no -ने.

@@ -83,7 +83,8 @@ def test_an_abugida_s_vowel_signs_are_its_track_s_marks(core_cli: CoreCli) -> No
     eyelash ra keeps its nukta. Grading never takes a vowel sign for a mark (no `match.marks`)."""
     read = reader(core_cli, "mr-Deva/standard")
     sign_i, virama = "ि", "्"
-    assert PROFILES["mr-Deva/standard"].match is None or PROFILES["mr-Deva/standard"].match.marks is None
+    match = PROFILES["mr-Deva/standard"].match
+    assert match is None or match.marks is None
     mitra = read("मित्र")
     assert mitra.letters == ("म", "त", "र")
     assert mitra.marks == {sign_i, virama}

@@ -101,7 +101,8 @@ TOOLS = {
     "chg": [],
     "sk": [],
     "bar": [],
-    "mnc", "mr": [],
+    "mnc": [],
+    "mr": [],
 }
 
 _cache: dict[str, tuple[Diagnostics, Compiled | None]] = {}

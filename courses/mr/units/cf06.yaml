@@ -38,8 +38,9 @@ sentences:
   forms:
     mr-Deva/standard:
       text: राहुल मुंबईला जातो.
-      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: मुंबईला, lexemes: [{lexeme: mumbai, base: true}, {lexeme: obl.sg},
-            {lexeme: la}], readings: {marathi-transcription: muṁbaīlā}}, {surface: जातो, lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: jāto}}]
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: मुंबईला, lexemes: [{lexeme: mumbai, surface: मुंबई, base: true},
+            {lexeme: obl.sg}, {lexeme: la, surface: ला}], readings: {marathi-transcription: muṁbaīlā}}, {surface: जातो, lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}], readings: {
+            marathi-transcription: jāto}}]
       reverse: राहुल मुंबईला जातो.
   translations:
     en: Rahul goes to Mumbai.
@@ -49,8 +50,9 @@ sentences:
   forms:
     mr-Deva/standard:
       text: ती पुण्याला जाते.
-      tokens: [{surface: ती, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}}, {surface: पुण्याला, lexemes: [{lexeme: pune, base: true}, {lexeme: obl.sg},
-            {lexeme: la}], readings: {marathi-transcription: puṇyālā}}, {surface: जाते, lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: jāte}}]
+      tokens: [{surface: ती, lexeme: to, feats: {Case: Nom, Gender: Fem, Number: Sing}, readings: {marathi-transcription: tī}}, {surface: पुण्याला, lexemes: [{lexeme: pune, surface: पुण्या, base: true},
+            {lexeme: obl.sg}, {lexeme: la, surface: ला}], readings: {marathi-transcription: puṇyālā}}, {surface: जाते, lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {
+            marathi-transcription: jāte}}]
       reverse: ती पुण्याला जाते.
   translations:
     en: She goes to Pune.
@@ -62,8 +64,8 @@ sentences:
   forms:
     mr-Deva/standard:
       text: मी शाळेत जातो.
-      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: शाळेत, lexemes: [{lexeme: shala, base: true}, {lexeme: obl.sg}, {lexeme: ta}], readings: {
-            marathi-transcription: śāḷet}}, {surface: जातो, lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 1sg}], readings: {marathi-transcription: jāto}}]
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: शाळेत, lexemes: [{lexeme: shala, surface: शाळे, base: true}, {lexeme: obl.sg}, {lexeme: ta,
+              surface: त}], readings: {marathi-transcription: śāḷet}}, {surface: जातो, lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 1sg}], readings: {marathi-transcription: jāto}}]
       reverse: मी शाळेत जातो.
   translations:
     en: I go to school.
@@ -73,8 +75,8 @@ sentences:
   forms:
     mr-Deva/standard:
       text: आम्ही शाळेत जातो.
-      tokens: [{surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: शाळेत, lexemes: [{lexeme: shala, base: true}, {lexeme: obl.sg}, {lexeme: ta}], readings: {
-            marathi-transcription: śāḷet}}, {surface: जातो, lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: 1pl}], readings: {marathi-transcription: jāto}}]
+      tokens: [{surface: आम्ही, lexeme: amhi, feats: {Case: Nom}, readings: {marathi-transcription: āmhī}}, {surface: शाळेत, lexemes: [{lexeme: shala, surface: शाळे, base: true}, {lexeme: obl.sg}, {lexeme: ta,
+              surface: त}], readings: {marathi-transcription: śāḷet}}, {surface: जातो, lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: 1pl}], readings: {marathi-transcription: jāto}}]
       reverse: |-
         आम्ही शाळेत जातो.
         आपण शाळेत जातो.
@@ -103,8 +105,8 @@ sentences:
   forms:
     mr-Deva/standard:
       text: मी शाळेतून येते.
-      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: शाळेतून, lexemes: [{lexeme: shala, base: true}, {lexeme: obl.sg}, {lexeme: tun}], readings: {
-            marathi-transcription: śāḷetūn}}, {surface: येते, lexemes: [{lexeme: ye, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: yete}}]
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: शाळेतून, lexemes: [{lexeme: shala, surface: शाळे, base: true}, {lexeme: obl.sg}, {lexeme: tun,
+              surface: तून}], readings: {marathi-transcription: śāḷetūn}}, {surface: येते, lexemes: [{lexeme: ye, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: yete}}]
       reverse: मी शाळेतून येते.
   translations:
     en: I come from school.
@@ -114,8 +116,9 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तो मुंबईतून येतो.
-      tokens: [{surface: तो, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: to}}, {surface: मुंबईतून, lexemes: [{lexeme: mumbai, base: true}, {lexeme: obl.sg},
-            {lexeme: tun}], readings: {marathi-transcription: muṁbaītūn}}, {surface: येतो, lexemes: [{lexeme: ye, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: yeto}}]
+      tokens: [{surface: तो, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: to}}, {surface: मुंबईतून, lexemes: [{lexeme: mumbai, surface: मुंबई, base: true},
+            {lexeme: obl.sg}, {lexeme: tun, surface: तून}], readings: {marathi-transcription: muṁbaītūn}}, {surface: येतो, lexemes: [{lexeme: ye, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}],
+          readings: {marathi-transcription: yeto}}]
       reverse: तो मुंबईतून येतो.
   translations:
     en: He comes from Mumbai.
@@ -125,8 +128,9 @@ sentences:
   forms:
     mr-Deva/standard:
       text: ते पुण्यातून येतात.
-      tokens: [{surface: ते, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Plur}, readings: {marathi-transcription: te}}, {surface: पुण्यातून, lexemes: [{lexeme: pune, base: true}, {lexeme: obl.sg},
-            {lexeme: tun}], readings: {marathi-transcription: puṇyātūn}}, {surface: येतात, lexemes: [{lexeme: ye, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: yetāt}}]
+      tokens: [{surface: ते, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Plur}, readings: {marathi-transcription: te}}, {surface: पुण्यातून, lexemes: [{lexeme: pune, surface: पुण्या, base: true},
+            {lexeme: obl.sg}, {lexeme: tun, surface: तून}], readings: {marathi-transcription: puṇyātūn}}, {surface: येतात, lexemes: [{lexeme: ye, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {
+            marathi-transcription: yetāt}}]
       reverse: |-
         ते पुण्यातून येतात.
         त्या पुण्यातून येतात.
@@ -156,9 +160,9 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तुला भाऊ आहे का?
-      tokens: [{surface: तुला, lexemes: [{lexeme: tu, base: true, feats: {Case: Obl}}, {lexeme: la}], readings: {marathi-transcription: tulā}}, {surface: भाऊ, lexemes: [{lexeme: bhau, base: true}, {lexeme: dir.sg}],
-          readings: {marathi-transcription: bhāū}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}, {surface: का, lexeme: ka.q,
-          readings: {marathi-transcription: kā}}]
+      tokens: [{surface: तुला, lexemes: [{lexeme: tu, surface: तु, base: true, feats: {Case: Obl}}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tulā}}, {surface: भाऊ, lexemes: [{lexeme: bhau,
+              base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bhāū}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}},
+        {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
       reverse: तुला भाऊ आहे का?
   translations:
     en: (Do you have|Have you got) a brother?
@@ -168,8 +172,9 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तिला बहीण आहे.
-      tokens: [{surface: तिला, lexemes: [{lexeme: to, base: true, feats: {Case: Obl, Gender: Fem, Number: Sing}}, {lexeme: la}], readings: {marathi-transcription: tilā}}, {surface: बहीण, lexemes: [{lexeme: bahin,
-              base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bahīṇ}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      tokens: [{surface: तिला, lexemes: [{lexeme: to, surface: ति, base: true, feats: {Case: Obl, Gender: Fem, Number: Sing}}, {lexeme: la, surface: ला}], readings: {marathi-transcription: tilā}}, {surface: बहीण,
+          lexemes: [{lexeme: bahin, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bahīṇ}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {
+            marathi-transcription: āhe}}]
       reverse: तिला बहीण आहे.
   translations:
     en: (She has|She's got) a sister.
@@ -179,8 +184,8 @@ sentences:
   forms:
     mr-Deva/standard:
       text: मला भाऊ आहे.
-      tokens: [{surface: मला, lexemes: [{lexeme: mi, base: true, feats: {Case: Obl}}, {lexeme: la}], readings: {marathi-transcription: malā}}, {surface: भाऊ, lexemes: [{lexeme: bhau, base: true}, {lexeme: dir.sg}],
-          readings: {marathi-transcription: bhāū}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      tokens: [{surface: मला, lexemes: [{lexeme: mi, surface: म, base: true, feats: {Case: Obl}}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: भाऊ, lexemes: [{lexeme: bhau,
+              base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bhāū}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: मला भाऊ आहे.
   translations:
     en: (I have|I've got) a brother.
@@ -192,8 +197,8 @@ sentences:
   forms:
     mr-Deva/standard:
       text: मी सीमाबरोबर जातो.
-      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: सीमाबरोबर, lexemes: [{lexeme: sima, base: true}, {lexeme: obl.sg}, {lexeme: barobar}], readings: {
-            marathi-transcription: sīmābarobar}}, {surface: जातो, lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 1sg}], readings: {marathi-transcription: jāto}}]
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: सीमाबरोबर, lexemes: [{lexeme: sima, surface: सीमा, base: true}, {lexeme: obl.sg}, {lexeme: barobar,
+              surface: बरोबर}], readings: {marathi-transcription: sīmābarobar}}, {surface: जातो, lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 1sg}], readings: {marathi-transcription: jāto}}]
       reverse: मी सीमाबरोबर जातो.
   translations:
     en: I go with Seema.
@@ -206,8 +211,8 @@ sentences:
     mr-Deva/standard:
       text: हे पुस्तक तुझ्यासाठी आहे.
       tokens: [{surface: हे, lexeme: ha, feats: {Case: Nom, Gender: Neut, Number: Sing}, readings: {marathi-transcription: he}}, {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}],
-          readings: {marathi-transcription: pustak}}, {surface: तुझ्यासाठी, lexemes: [{lexeme: tuza, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: sathi}], readings: {marathi-transcription: tujhyāsāṭhī}},
-        {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+          readings: {marathi-transcription: pustak}}, {surface: तुझ्यासाठी, lexemes: [{lexeme: tuza, surface: तुझ्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: sathi, surface: साठी}], readings: {
+            marathi-transcription: tujhyāsāṭhī}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: हे पुस्तक तुझ्यासाठी आहे.
   translations:
     en: This book is for you.
@@ -220,7 +225,7 @@ sentences:
     mr-Deva/standard:
       text: हा चहा तुमच्यासाठी आहे.
       tokens: [{surface: हा, lexeme: ha, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: hā}}, {surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {
-            marathi-transcription: cahā}}, {surface: तुमच्यासाठी, lexemes: [{lexeme: tumca, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: sathi}], readings: {marathi-transcription: tumcyāsāṭhī}},
+            marathi-transcription: cahā}}, {surface: तुमच्यासाठी, lexemes: [{lexeme: tumca, surface: तुमच्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: sathi, surface: साठी}], readings: {marathi-transcription: tumcyāsāṭhī}},
         {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: हा चहा तुमच्यासाठी आहे.
   translations:
@@ -233,9 +238,9 @@ sentences:
   forms:
     mr-Deva/standard:
       text: मी मुंबईपासून पुण्यापर्यंत जाते.
-      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: मुंबईपासून, lexemes: [{lexeme: mumbai, base: true}, {lexeme: obl.sg}, {lexeme: pasun}], readings: {
-            marathi-transcription: muṁbaīpāsūn}}, {surface: पुण्यापर्यंत, lexemes: [{lexeme: pune, base: true}, {lexeme: obl.sg}, {lexeme: paryant}], readings: {marathi-transcription: puṇyāparyaṁt}}, {
-          surface: जाते, lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: jāte}}]
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: मुंबईपासून, lexemes: [{lexeme: mumbai, surface: मुंबई, base: true}, {lexeme: obl.sg}, {lexeme: pasun,
+              surface: पासून}], readings: {marathi-transcription: muṁbaīpāsūn}}, {surface: पुण्यापर्यंत, lexemes: [{lexeme: pune, surface: पुण्या, base: true}, {lexeme: obl.sg}, {lexeme: paryant, surface: पर्यंत}],
+          readings: {marathi-transcription: puṇyāparyaṁt}}, {surface: जाते, lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: jāte}}]
       reverse: मी मुंबईपासून पुण्यापर्यंत जाते.
   translations:
     en: I go from Mumbai (to|as far as) Pune.
@@ -245,9 +250,9 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तो आमच्याबरोबर येतो.
-      tokens: [{surface: तो, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: to}}, {surface: आमच्याबरोबर, lexemes: [{lexeme: amca, base: true}, {lexeme: m},
-            {lexeme: obl.sg}, {lexeme: barobar}], readings: {marathi-transcription: āmcyābarobar}}, {surface: येतो, lexemes: [{lexeme: ye, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}], readings: {
-            marathi-transcription: yeto}}]
+      tokens: [{surface: तो, lexeme: to, feats: {Case: Nom, Gender: Masc, Number: Sing}, readings: {marathi-transcription: to}}, {surface: आमच्याबरोबर, lexemes: [{lexeme: amca, surface: आमच्या, base: true},
+            {lexeme: m}, {lexeme: obl.sg}, {lexeme: barobar, surface: बरोबर}], readings: {marathi-transcription: āmcyābarobar}}, {surface: येतो, lexemes: [{lexeme: ye, base: true}, {lexeme: prs}, {lexeme: m},
+            {lexeme: 3sg}], readings: {marathi-transcription: yeto}}]
       reverse: |-
         तो आमच्याबरोबर येतो.
         तो आपल्याबरोबर येतो.
@@ -261,8 +266,8 @@ sentences:
   forms:
     mr-Deva/standard:
       text: मी राहुलकडे जाते.
-      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: राहुलकडे, lexemes: [{lexeme: rahul, base: true}, {lexeme: obl.sg}, {lexeme: kade}], readings: {
-            marathi-transcription: rāhulkaḍe}}, {surface: जाते, lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: jāte}}]
+      tokens: [{surface: मी, lexeme: mi, feats: {Case: Nom}, readings: {marathi-transcription: mī}}, {surface: राहुलकडे, lexemes: [{lexeme: rahul, surface: राहुल, base: true}, {lexeme: obl.sg}, {lexeme: kade,
+              surface: कडे}], readings: {marathi-transcription: rāhulkaḍe}}, {surface: जाते, lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: jāte}}]
       reverse: मी राहुलकडे जाते.
   translations:
     en: I go to Rahul's(| (place|house)).
@@ -272,8 +277,9 @@ sentences:
   forms:
     mr-Deva/standard:
       text: माझ्याकडे पुस्तक आहे.
-      tokens: [{surface: माझ्याकडे, lexemes: [{lexeme: maza, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: kade}], readings: {marathi-transcription: mājhyākaḍe}}, {surface: पुस्तक, lexemes: [{lexeme: pustak,
-              base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      tokens: [{surface: माझ्याकडे, lexemes: [{lexeme: maza, surface: माझ्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: mājhyākaḍe}}, {
+          surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}],
+          readings: {marathi-transcription: āhe}}]
       reverse: माझ्याकडे पुस्तक आहे.
   translations:
     en: (I have|I've got) a book.
@@ -285,9 +291,9 @@ sentences:
   forms:
     mr-Deva/standard:
       text: तुमच्याकडे चहा आहे का?
-      tokens: [{surface: तुमच्याकडे, lexemes: [{lexeme: tumca, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: kade}], readings: {marathi-transcription: tumcyākaḍe}}, {surface: चहा, lexemes: [{lexeme: caha,
-              base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}},
-        {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      tokens: [{surface: तुमच्याकडे, lexemes: [{lexeme: tumca, surface: तुमच्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: tumcyākaḍe}},
+        {surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: cahā}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}],
+          readings: {marathi-transcription: āhe}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
       reverse: तुमच्याकडे चहा आहे का?
   translations:
     en: (Do you have|Have you got) (|any )tea?
@@ -297,9 +303,9 @@ sentences:
   forms:
     mr-Deva/standard:
       text: त्याच्याकडे घर आहे.
-      tokens: [{surface: त्याच्याकडे, lexemes: [{lexeme: to, base: true, feats: {Case: Obl, Gender: Masc, Number: Sing}}, {lexeme: ca, feats: {Case: Obl}}, {lexeme: kade}], readings: {marathi-transcription: tyācyākaḍe}},
-        {surface: घर, lexemes: [{lexeme: ghar, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: ghar}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}],
-          readings: {marathi-transcription: āhe}}]
+      tokens: [{surface: त्याच्याकडे, lexemes: [{lexeme: to, surface: त्या, base: true, feats: {Case: Obl, Gender: Masc, Number: Sing}}, {lexeme: ca, surface: च्या, feats: {Case: Obl}}, {lexeme: kade, surface: कडे}],
+          readings: {marathi-transcription: tyācyākaḍe}}, {surface: घर, lexemes: [{lexeme: ghar, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: ghar}}, {surface: आहे, lexemes: [{lexeme: as,
+              base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
       reverse: त्याच्याकडे घर आहे.
   translations:
     en: (He has|He's got) a (house|home).
