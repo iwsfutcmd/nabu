@@ -73,6 +73,9 @@ spell:
     SV: "[aäeiïoöuü]"
     FS: "[\u0329\u0326\u032F]"
   rules:
+  - {find: "\u016D", to: "u"}  # REVIEW (ADR 0167): a fleeting vowel the phonology kept (oǧŭl: oǧul) is written as any
+  - {find: "\u0306", to: ""}  # (köŋü̆l: köŋül)
+  - {find: "\u1E8F", to: ""}  # REVIEW (ADR 0167): a fleeting y at the end of a lemma is not said (suẏ: su)
   # a suffix's archiphonemes
   - {find: "Ğ", to: "ǧ", alternatives: [{id: g-kaf, to: "k"}, {id: g-qaf, to: "q"}]}  # the dative غه whatever its harmony (S 3.3.3), free که and قه
   - {find: "G", after: "{BV}{NV}*{VL}\\+", to: "q", alternatives: [{id: g-kaf, to: "k"}, {id: g-ghayn, to: "ǧ"}]}

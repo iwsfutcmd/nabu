@@ -695,7 +695,7 @@ lexemes:
   spelled: {chg-Arab/standard: [بو], chg-Latn/schluessel: [bu]}
   readings: {schluessel: bu}
   allomorphs:
-  - {form: "mun", before: {startsIn: "{L}*"}, spelled: {chg-Arab/standard: ["مون"]}}  # REVIEW: as the course's tokens write it
+  - {form: "mu\u1e49", before: {startsIn: "{L}*"}}  # REVIEW (ADR 0167): the oblique stem, its n fleeting as ul's (rule:chg-fleeting-n): muni, muniŋ, muŋa, munda, mundin, munča
 - id: lexeme:bukhara
   pos: PROPN
   gloss: {en: Bukhara}
@@ -842,10 +842,10 @@ lexemes:
   pos: AUX
   feats: {Number: Plur, Person: '2'}
   'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV, AUX], complete: true}
-  gloss: {en: '-sizlär: you are, to several people (on the predicate)'}
+  gloss: {en: '-sizlär, -sizlar: you are, to several people (on the predicate)'}
   notes: {en: 'The copula''s person, a word of its own on the predicate (S 5.2.1''s personal suffixes in a sentence "X is Y"; UD''s AUX).'}
   allomorphs:
-  - {form: "sizlär"}
+  - {form: "sizlAr"}  # REVIEW: harmonises (S p. 52: qilasizlar)
 - id: lexeme:cop.2s
   label: COP
   pos: AUX
@@ -950,15 +950,12 @@ lexemes:
   gloss: {en: '-ǧa, -gä (-qa, -kä): to, for'}
   notes: {en: 'Where to: šaharǧa "to the city". Scribes write it غه whatever the vowels (Kašǧarǧa, Ḫotangä), and قه or که after q or k.'}
   allomorphs:
-  - {form: "ŋA\u0329", after: {endsIn: "#[ms]{V}*"}}  # REVIEW: the pronouns' maŋa, saŋa (S 10.13, p. 85): نکا
   - {form: "ĞA"}  # REVIEW: S 3.3.3 (p. 14-15): -ǧa/-gä (-qa/-kä), written غه whatever its harmony
   - {form: "ĞA\u0329", free: true}  # REVIEW: the scribes' غا, کا
   - {form: "gA", free: true}  # REVIEW: -gä after a voiceless consonant, as read (ḥaqqgä)
-  - {form: "\u00B7ŋA\u0329", after: {endsIn: "#[ms]{V}*"}, free: true}  # REVIEW: after a half-space, as the course writes it
   - {form: "\u00B7ĞA", free: true}  # REVIEW: after a half-space, as the course writes it
   - {form: "\u00B7ĞA\u0329", free: true}  # REVIEW: after a half-space, as the course writes it
   - {form: "\u00B7gA", free: true}  # REVIEW: after a half-space, as the course writes it
-  - {spelled: {chg-Arab/standard: [نکا]}}  # REVIEW: the course's segmentation of a token the rules write otherwise (docs/rules/chg.md)
 - id: lexeme:dawud
   pos: PROPN
   gloss: {en: Dawud (the prophet David)}
@@ -1131,9 +1128,7 @@ lexemes:
   gloss: {en: '-niŋ: of, ''s'}
   notes: {en: 'The owner takes -niŋ, the thing owned -i/-si: šaharniŋ darwāzasi "the city''s gate". A name before what it names is no owner and takes no -niŋ, only the -i/-si: Sayḥūn suyi "the Sayhun river" (Babur: Sayḥūn daryāsi), Farǧāna wilāyati "the country of Ferghana", Ramżān ayi "the month of Ramadan". With -niŋ the name would own it: Sayḥūnniŋ suyi "the Sayhun''s water".'}
   allomorphs:
-  - {form: "iŋ", after: {endsIn: "#[ms]{V}*n*"}}  # REVIEW: the pronouns' meniŋ, seniŋ
   - {form: "niŋ"}  # REVIEW: S 3.3.4: -niŋ, نینک
-  - {form: "\u00B7iŋ", after: {endsIn: "#[ms]{V}*n*"}, free: true}  # REVIEW: after a half-space, as the course writes it
   - {form: "\u00B7niŋ", free: true}  # REVIEW: after a half-space, as the course writes it
 - id: lexeme:ghalaba
   pos: NOUN
@@ -1710,11 +1705,9 @@ lexemes:
   pos: NOUN
   gloss: {en: 'heart, mind'}
   notes: {en: 'köŋül loses its second vowel before a vowel: köŋli "his heart".'}
-  form: "köŋül"
+  form: "köŋü\u0306l"
   spelled: {chg-Arab/standard: [کونکول], chg-Latn/schluessel: [köŋül]}
   readings: {schluessel: köŋül}
-  allomorphs:
-  - {form: "köŋl", before: {startsIn: "{V}*"}, spelled: {chg-Arab/standard: ["کونکل"]}}  # REVIEW: as the course's tokens write it
 - id: lexeme:kop
   pos: ADJ
   gloss: {en: 'many, much'}
@@ -1881,9 +1874,11 @@ lexemes:
   spelled: {chg-Arab/standard: [من], chg-Latn/schluessel: [män]}
   readings: {schluessel: män}
   allomorphs:
-  - {form: "me\u0329n", free: true, spelled: {chg-Arab/standard: ["مین"]}}  # REVIEW: a scribe's other spelling, or the course's other reading of it
-  - {spelled: {chg-Arab/standard: [م]}}  # REVIEW: the course's segmentation of a token the rules write otherwise (docs/rules/chg.md)
-  - {form: "ma\u0326", before: {startsIn: "[Ğŋ]*"}, spelled: {chg-Arab/standard: ["م"]}}  # REVIEW: before the dative's ŋa: maŋa, saŋa (S 10.13, p. 85)
+  - {form: "me\u0329\u1e49", free: true}  # REVIEW: a scribe's other spelling, or the course's other reading of it
+  forms:  # REVIEW (ADR 0167): S 10.13 (p. 85-86): meni, meniŋ, maŋa; the stem's n is the fleeting n (rule:chg-fleeting-n)
+  - {feats: {Case: Acc}, stem: "me\u0326\u1e49", status: listed, statement: {author: 'llm:claude@adr-0167', status: draft}}
+  - {feats: {Case: Gen}, stem: "me\u0326\u1e49", status: listed, statement: {author: 'llm:claude@adr-0167', status: draft}}
+  - {feats: {Case: Dat}, stem: "ma\u0326\u1e49", status: listed, statement: {author: 'llm:claude@adr-0167', status: draft}}
 - id: lexeme:maqsud
   pos: NOUN
   gloss: {en: 'goal, intention, aim'}
@@ -2134,11 +2129,9 @@ lexemes:
   pos: NOUN
   gloss: {en: son; boy}
   notes: {en: 'oǧul loses its second vowel before a vowel: oǧli "his son", oǧlum "my son".'}
-  form: "oǧul"
+  form: "oǧ\u016Dl"
   spelled: {chg-Arab/standard: [اوغول], chg-Latn/schluessel: [oǧul]}
   readings: {schluessel: oǧul}
-  allomorphs:
-  - {form: "oǧl", before: {startsIn: "{V}*"}, spelled: {chg-Arab/standard: ["اوغل"]}}  # REVIEW: as the course's tokens write it
 - id: lexeme:oksuz
   pos: NOUN
   gloss: {en: orphan}
@@ -2278,9 +2271,9 @@ lexemes:
 - id: lexeme:p2pl
   realises: {Number: Plur, Person: '2'}
   'on': {at: after, pos: [VERB, AUX], has: {Tense: Pres}, or: [{pos: [VERB, AUX], has: {Tense: Fut}}, {pos: [VERB, AUX], has: {Evident: Nfh}}, {pos: [VERB, AUX], has: {VerbForm: Part}}]}
-  gloss: {en: '-sizlär: you, to several people (on the verb)'}
+  gloss: {en: '-sizlär, -sizlar: you, to several people (on the verb)'}
   allomorphs:
-  - {form: "sizlär"}
+  - {form: "sizlAr"}  # REVIEW: harmonises (S p. 52: qilasizlar)
 - id: lexeme:p2s
   realises: {Number: Sing, Person: '2'}
   'on': {at: after, pos: [VERB, AUX], has: {Tense: Pres}, or: [{pos: [VERB, AUX], has: {Tense: Fut}}, {pos: [VERB, AUX], has: {Evident: Nfh}}, {pos: [VERB, AUX], has: {VerbForm: Part}}]}
@@ -2903,9 +2896,11 @@ lexemes:
   spelled: {chg-Arab/standard: [سن], chg-Latn/schluessel: [sän]}
   readings: {schluessel: sän}
   allomorphs:
-  - {form: "se\u0329n", free: true, spelled: {chg-Arab/standard: ["سین"]}}  # REVIEW: a scribe's other spelling, or the course's other reading of it
-  - {spelled: {chg-Arab/standard: [س]}}  # REVIEW: the course's segmentation of a token the rules write otherwise (docs/rules/chg.md)
-  - {form: "sa\u0326", before: {startsIn: "[Ğŋ]*"}, spelled: {chg-Arab/standard: ["س"]}}  # REVIEW: before the dative's ŋa: maŋa, saŋa (S 10.13, p. 85)
+  - {form: "se\u0329\u1e49", free: true}  # REVIEW: a scribe's other spelling, or the course's other reading of it
+  forms:  # REVIEW (ADR 0167): S 10.13 (p. 85-86): seni, seniŋ, saŋa; the stem's n is the fleeting n (rule:chg-fleeting-n)
+  - {feats: {Case: Acc}, stem: "se\u0326\u1e49", status: listed, statement: {author: 'llm:claude@adr-0167', status: draft}}
+  - {feats: {Case: Gen}, stem: "se\u0326\u1e49", status: listed, statement: {author: 'llm:claude@adr-0167', status: draft}}
+  - {feats: {Case: Dat}, stem: "sa\u0326\u1e49", status: listed, statement: {author: 'llm:claude@adr-0167', status: draft}}
 - id: lexeme:sanduq
   pos: NOUN
   gloss: {en: 'box, chest'}
@@ -3114,15 +3109,12 @@ lexemes:
   gloss: {en: water}
   notes: {en: 'With "its" it is suyi (سویی), or süyi.'}
   image: {file: ../../courses/images/water.svg, license: CC0-1.0, provenance: {author: 'llm:claude@chg-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
-  form: "su"
+  form: "su\u1E8F"  # REVIEW (ADR 0167): its y is fleeting (ẏ, rule:chg-fleeting-y): said before a vowel, suyi, not at the end or before a consonant, su, suǧa
   spelled: {chg-Arab/standard: [سو], chg-Latn/schluessel: [su]}
   readings: {schluessel: su}
   allomorphs:
-  - {form: "suy", before: {startsIn: "[is]*"}, spelled: {chg-Arab/standard: ["سوی"]}}  # REVIEW: as the course's tokens write it
-  - {form: "sü\u035B", free: true, spelled: {chg-Arab/standard: ["س\u064Fو"]}}  # REVIEW: a scribe's other spelling, or the course's other reading of it
-  - {form: "süy", before: {startsIn: "[is]*"}, free: true, spelled: {chg-Arab/standard: ["سوی"]}}  # REVIEW: süyi, the course's other reading of suyi
-  - {form: "sü\u035By", before: {startsIn: "[is]*"}, free: true, spelled: {chg-Arab/standard: ["س\u064Fوی"]}}  # REVIEW: süyi written سُوی, the possessive's ی the stem's y
-  - {form: "sü", free: true, spelled: {chg-Arab/standard: ["سو"]}}  # REVIEW: a scribe's other spelling, or the course's other reading of it
+  - {form: "sü\u1E8F", free: true}  # REVIEW: süyi, süǧa: a scribe's other spelling, or the course's other reading of it
+  - {form: "sü\u035B\u1E8F", free: true}  # REVIEW: the same written with its damma (سُوی)
 - id: lexeme:sultan
   pos: NOUN
   gloss: {en: sultan}
@@ -3410,9 +3402,7 @@ lexemes:
   spelled: {chg-Arab/standard: [اول], chg-Latn/schluessel: [ul]}
   readings: {schluessel: ul}
   allomorphs:
-  - {form: "an", before: {startsIn: "D"}, spelled: {chg-Arab/standard: ["ان"]}}  # REVIEW: anda, before the locative (S 10.13, p. 85-86)
-  - {form: "an", before: {startsIn: "din"}, spelled: {chg-Arab/standard: ["ان"]}}  # REVIEW: andin, before the ablative (S 10.13, p. 85-86)
-  - {form: "a", before: {startsIn: "{L}*"}, spelled: {chg-Arab/standard: ["ا"]}}  # REVIEW: as the course's tokens write it
+  - {form: "a\u1e49", before: {startsIn: "{L}*"}}  # REVIEW (ADR 0167): the oblique stem, its n fleeting (rule:chg-fleeting-n): ani, aniŋ, aŋa, anda, andin, anča (S 10.13)
 - id: lexeme:ular
   pos: PRON
   feats: {PronType: Prs}

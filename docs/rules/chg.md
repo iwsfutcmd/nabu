@@ -65,9 +65,17 @@ scheme's `latin` orthography states `spell`; only Schluessel's does). All 2,690 
 - **Allomorphs with conditions** (lexemes.yaml): 341, 178 of them free. Affixes: each in archiphonemes, with the
   scribes' other spellings free (written in plain letters where the reading follows the letter, or with a leading ·
   where a half-space stands before it). Stems: each verb's stem before a suffix (its lemma without the hyphen);
-  oǧul and köŋül before a vowel letter (S 4.5, p. 24); su's suy before -i (S 3.3.5, p. 16); bu's mun-, ul's a-, män's
-  and sän's ma-, sa- before the dative's ŋa (S 10.13, p. 85); a lemma's other spellings, and Latin-only variants
-  where the tokens read it otherwise (süy, kel), free.
+  bu's muṉ- and ul's aṉ- before a case (S 10.13, p. 85); a lemma's other spellings, and Latin-only variants where the
+  tokens read it otherwise (süy, kel), free. Since 2026-12-03 (ADR 0167) three things the stems stored are sound:
+  a fleeting vowel (ŭ, ü̆ in the form: oǧŭl, köŋü̆l, S 4.5, p. 24) drops where the consonant after it begins the
+  next syllable (`rule:chg-fleeting-vowel`: oǧlum, köŋli, but oǧullar); a fleeting n (ṉ: aṉ-, muṉ-, the pronouns'
+  stems) is not said before n, is ŋ with the dative's Ğ and n elsewhere (`rule:chg-fleeting-n`: ani, aŋa, anda,
+  anča; muni, muŋa, munda; S 10.13's "epenthetic n"); a fleeting y (ẏ: suẏ) is said only before a vowel
+  (`rule:chg-fleeting-y`: su, suǧa, suyi, suyum; S 3.3.5, p. 16). män and sän list their oblique stems (`forms`,
+  listed): meṉ- (written م, the e unwritten) in the accusative and genitive, maṉ- in the dative: meni, meniŋ,
+  maŋa, and seni, seniŋ, saŋa (S 10.13, p. 85-86); mändä, mändin are the lemma's. The dative's ŋA after m or s and
+  the genitive's iŋ after their n are gone (they misfired: suŋa), and so is the shared -sizlär: -sizlAr harmonises
+  (S p. 52, qilasizlar).
 - **Free allomorphs** (`free: true`, new): a writer's other form where its conditions hold; never the one chosen.
   A token's realisation gives each combination as an alternative, the token's other allomorphs chosen again around
   it. They state Schluessel's "sometimes" and the scribes' variation: the locative ده, free دا and ته after a
@@ -211,11 +219,9 @@ Since the forms became the reading (2026-11-28; the counts of 2026-11-25 are in 
 
 ## Where the course and the rules differ
 
-No token, spelling, lemma, reading or accept set changed. Seven allomorphs keep their spellings only: the course
+No token, spelling, lemma, reading or accept set changed. Six allomorphs keep their spellings only (maŋa and saŋa, one of the seven, now split as the rules do: م + نکا): the course
 splits a token otherwise than the rules do, the token's text the same (an eighth, yaǧačči's یغا, went with the
 derived words: yaghachchi is one lexeme now).
-- maŋa, saŋa: the course م + نکا, س + نکا; the rules من + کا (the dative after the pronoun's n, نک writing ŋ: S
-  10.13, p. 85, منکا, مانکا).
 - saliptur: the course سالیب + تور; the rules سال + یب+تور (the narrative past is -ip + -tur, S 11.5, p. 93).
 - šajarah-i: the course شجرهٔ + (ezafe, empty); the rules شجرە + the ezafe's hamza.
 - süyi written سُوی: the course سُو + یی; the rules سوي + ی with one ye.
@@ -231,9 +237,11 @@ derived words: yaghachchi is one lexeme now).
 3. **ḥaqqgä** (s.18.30): Schluessel reads the dative after ḥaqq voiced; the rules give ḥaqqkä. A misprint, or a
    reading to keep (a free allomorph of the dative for it)?
 4. **The six ṗ readings** changed to p where the Arabic writes پ (qopup, Čapan, pišürdi): check against the book.
-5. **The seven segmentations** above: keep the course's parts, or align them with the rules (no text changes)?
+5. **The six segmentations** above: keep the course's parts, or align them with the rules (no text changes)?
 6. **näččändä** (نچنده, 3 tokens) is written as the lexeme näččä alone; it reads as näččä + -n- + -dä (S 12.7,
-   p. 111, the epenthetic n). A free allomorph meanwhile.
+   p. 111, the epenthetic n). A free allomorph meanwhile. The fleeting n (ṉ, 2026-12-03) could carry it if its
+   nominative drops the n at a word's end (as uz u(n) does); ul's and bu's nominatives are their own forms, so the
+   rule does not yet say so.
 7. **Half-space defaults.** h before a consonant after a half-space (S xxx, rule 4) against the course's sentences
    (پادشاهنینک joined): joined, the half-space free. The copula after a half-space (47 of 53), the present's -aydur
    joined. The defaults are what the paradigms show for the cells no token writes.

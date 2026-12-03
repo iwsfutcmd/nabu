@@ -207,110 +207,65 @@
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "bazār+ĞA",
-        "expected": "بزارغه"
+        "form": "oǧŭl",
+        "expected": "اوغول"
       },
       "expected": {
-        "spelling": "بزارغه",
-        "alternatives": [
-          {
-            "spelling": "بزارکه",
-            "by": [
-              "g-kaf"
-            ]
-          },
-          {
-            "spelling": "بزارقه",
-            "by": [
-              "g-qaf"
-            ]
-          }
-        ],
+        "spelling": "اوغول",
+        "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 1 (the dative غه whatever its harmony (S 3.3.3), free که and قه): bazārǧa بزارغه (s.03.24)."
+      "note": "Rule 1 (REVIEW (ADR 0167): a fleeting vowel the phonology kept (oǧŭl: oǧul) is written as any): oǧul اوغول (lexeme:oghul's lemma)."
     },
     {
       "id": "spell/chg/arab/rule-02",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "at+GAn+DA",
-        "expected": "اتقانده"
+        "form": "köŋü̆l",
+        "expected": "کونکول"
       },
       "expected": {
-        "spelling": "اتقانده",
-        "alternatives": [
-          {
-            "spelling": "اتکانده",
-            "by": [
-              "g-kaf"
-            ]
-          },
-          {
-            "spelling": "اتغانده",
-            "by": [
-              "g-ghayn"
-            ]
-          }
-        ],
+        "spelling": "کونکول",
+        "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 2 (a suffix's archiphonemes): atqanda اتقانده (s.08.20)."
+      "note": "Rule 2 ((köŋü̆l: köŋül)): köŋül کونکول (lexeme:kongul's lemma)."
     },
     {
       "id": "spell/chg/arab/rule-03",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "bäk+GA",
-        "expected": "بککه"
+        "form": "suẏ",
+        "expected": "سو"
       },
       "expected": {
-        "spelling": "بککه",
-        "alternatives": [
-          {
-            "spelling": "بکه",
-            "by": [
-              "double-once"
-            ]
-          },
-          {
-            "spelling": "بکقه",
-            "by": [
-              "g-qaf"
-            ]
-          },
-          {
-            "spelling": "بکغه",
-            "by": [
-              "g-ghayn"
-            ]
-          }
-        ],
+        "spelling": "سو",
+        "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 3 (a suffix's archiphonemes): bäkkä, to the bey بککه (constructed: no course word)."
+      "note": "Rule 3 (REVIEW (ADR 0167): a fleeting y at the end of a lemma is not said (suẏ: su)): su سو (lexeme:su's lemma)."
     },
     {
       "id": "spell/chg/arab/rule-04",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "al+GAn",
-        "expected": "الغان"
+        "form": "öy+ĞA",
+        "expected": "اویغه"
       },
       "expected": {
-        "spelling": "الغان",
+        "spelling": "اویغه",
         "alternatives": [
           {
-            "spelling": "الکان",
+            "spelling": "اویکه",
             "by": [
               "g-kaf"
             ]
           },
           {
-            "spelling": "القان",
+            "spelling": "اویقه",
             "by": [
               "g-qaf"
             ]
@@ -318,27 +273,83 @@
         ],
         "expected": "spelling"
       },
-      "note": "Rule 4 (a suffix's archiphonemes): alǧan الغان (s.08.22)."
+      "note": "Rule 4 (the dative غه whatever its harmony (S 3.3.3), free که and قه): öygä اویغه (s.cf05.7)."
     },
     {
       "id": "spell/chg/arab/rule-05",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "käl+GAn",
-        "expected": "کلکان"
+        "form": "at+GAn+DA̩",
+        "expected": "اتقاندا"
       },
       "expected": {
-        "spelling": "کلکان",
+        "spelling": "اتقاندا",
         "alternatives": [
           {
-            "spelling": "کلغان",
+            "spelling": "اتکاندا",
             "by": [
-              "g-ghayn"
+              "g-kaf"
             ]
           },
           {
-            "spelling": "کلقان",
+            "spelling": "اتغاندا",
+            "by": [
+              "g-ghayn"
+            ]
+          }
+        ],
+        "expected": "spelling"
+      },
+      "note": "Rule 5 (a suffix's archiphonemes): atqanda اتقاندا (cv07.yaml)."
+    },
+    {
+      "id": "spell/chg/arab/rule-06",
+      "op": "spell",
+      "args": {
+        "profile": "chg-Arab/standard",
+        "form": "kät+GAn",
+        "expected": "کتکان"
+      },
+      "expected": {
+        "spelling": "کتکان",
+        "alternatives": [
+          {
+            "spelling": "کتقان",
+            "by": [
+              "g-qaf"
+            ]
+          },
+          {
+            "spelling": "کتغان",
+            "by": [
+              "g-ghayn"
+            ]
+          }
+        ],
+        "expected": "spelling"
+      },
+      "note": "Rule 6 (a suffix's archiphonemes): kätkän کتکان (s.cf10.4)."
+    },
+    {
+      "id": "spell/chg/arab/rule-07",
+      "op": "spell",
+      "args": {
+        "profile": "chg-Arab/standard",
+        "form": "al+GAli",
+        "expected": "الغالی"
+      },
+      "expected": {
+        "spelling": "الغالی",
+        "alternatives": [
+          {
+            "spelling": "الکالی",
+            "by": [
+              "g-kaf"
+            ]
+          },
+          {
+            "spelling": "القالی",
             "by": [
               "g-qaf"
             ]
@@ -346,32 +357,73 @@
         ],
         "expected": "spelling"
       },
-      "note": "Rule 5 (a suffix's archiphonemes): kälgän کلکان (s.08.19)."
+      "note": "Rule 7 (a suffix's archiphonemes): alǧali الغالی (s.cf09.9)."
     },
     {
-      "id": "spell/chg/arab/rule-06",
+      "id": "spell/chg/arab/rule-08",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "yaḫši+rAK",
-        "expected": "یخشیراق"
+        "form": "käl+GAy",
+        "expected": "کلکای"
       },
       "expected": {
-        "spelling": "یخشیراق",
+        "spelling": "کلکای",
         "alternatives": [
           {
-            "spelling": "یخشیراک",
+            "spelling": "کلغای",
             "by": [
+              "g-ghayn"
+            ]
+          },
+          {
+            "spelling": "کلقای",
+            "by": [
+              "g-qaf"
+            ]
+          }
+        ],
+        "expected": "spelling"
+      },
+      "note": "Rule 8 (a suffix's archiphonemes): kälgäy کلکای (s.cf08.11)."
+    },
+    {
+      "id": "spell/chg/arab/rule-09",
+      "op": "spell",
+      "args": {
+        "profile": "chg-Arab/standard",
+        "form": "ač+Du+K",
+        "expected": "اچتوق"
+      },
+      "expected": {
+        "spelling": "اچتوق",
+        "alternatives": [
+          {
+            "spelling": "اچدوق",
+            "by": [
+              "d-dal"
+            ]
+          },
+          {
+            "spelling": "اچتوک",
+            "by": [
+              "k-kaf"
+            ]
+          },
+          {
+            "spelling": "اچدوک",
+            "by": [
+              "d-dal",
               "k-kaf"
             ]
           }
         ],
         "expected": "spelling"
       },
-      "note": "Rule 6 (a suffix's archiphonemes): yaḫširaq یخشیراق (s.03.31)."
+      "note": "Rule 9 (a suffix's archiphonemes): ačtuq اچتوق (s.cf07.8)."
     },
     {
-      "id": "spell/chg/arab/rule-07",
+      "id": "spell/chg/arab/rule-10",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
@@ -390,21 +442,27 @@
         ],
         "expected": "spelling"
       },
-      "note": "Rule 7 (a suffix's archiphonemes): erdük ایردوک (s.17.16)."
+      "note": "Rule 10 (a suffix's archiphonemes): erdük ایردوک (s.17.16)."
     },
     {
-      "id": "spell/chg/arab/rule-08",
+      "id": "spell/chg/arab/rule-11",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "ič+Di+m",
-        "expected": "ایچتیم"
+        "form": "kät+Di+m",
+        "expected": "کتتیم"
       },
       "expected": {
-        "spelling": "ایچتیم",
+        "spelling": "کتتیم",
         "alternatives": [
           {
-            "spelling": "ایچدیم",
+            "spelling": "کتیم",
+            "by": [
+              "double-once"
+            ]
+          },
+          {
+            "spelling": "کتدیم",
             "by": [
               "d-dal"
             ]
@@ -412,55 +470,55 @@
         ],
         "expected": "spelling"
       },
-      "note": "Rule 8 (a suffix's archiphonemes): ičtim ایچتیم (s.06.4)."
-    },
-    {
-      "id": "spell/chg/arab/rule-09",
-      "op": "spell",
-      "args": {
-        "profile": "chg-Arab/standard",
-        "form": "öy+DA",
-        "expected": "اویده"
-      },
-      "expected": {
-        "spelling": "اویده",
-        "alternatives": [],
-        "expected": "spelling"
-      },
-      "note": "Rule 9 (a suffix's archiphonemes): öydä اویده (s.02.18)."
-    },
-    {
-      "id": "spell/chg/arab/rule-10",
-      "op": "spell",
-      "args": {
-        "profile": "chg-Arab/standard",
-        "form": "öy+dA",
-        "expected": "اویده"
-      },
-      "expected": {
-        "spelling": "اویده",
-        "alternatives": [],
-        "expected": "spelling"
-      },
-      "note": "Rule 10 (a suffix's archiphonemes): öydä اویده (s.02.18)."
-    },
-    {
-      "id": "spell/chg/arab/rule-11",
-      "op": "spell",
-      "args": {
-        "profile": "chg-Arab/standard",
-        "form": "bol+Ur",
-        "expected": "بولور"
-      },
-      "expected": {
-        "spelling": "بولور",
-        "alternatives": [],
-        "expected": "spelling"
-      },
-      "note": "Rule 11 (a suffix's archiphonemes): bolur بولور (s.03.10)."
+      "note": "Rule 11 (a suffix's archiphonemes): kättim کتتیم (s.cf07.1)."
     },
     {
       "id": "spell/chg/arab/rule-12",
+      "op": "spell",
+      "args": {
+        "profile": "chg-Arab/standard",
+        "form": "mun+DA",
+        "expected": "مونده"
+      },
+      "expected": {
+        "spelling": "مونده",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "Rule 12 (a suffix's archiphonemes): munda مونده (s.cf02.9)."
+    },
+    {
+      "id": "spell/chg/arab/rule-13",
+      "op": "spell",
+      "args": {
+        "profile": "chg-Arab/standard",
+        "form": "siŋil+sizlAr",
+        "expected": "سنکلسیزلار"
+      },
+      "expected": {
+        "spelling": "سنکلسیزلار",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "Rule 13 (a suffix's archiphonemes): siŋilsizlär سنکلسیزلار (s.cf01.14)."
+    },
+    {
+      "id": "spell/chg/arab/rule-14",
+      "op": "spell",
+      "args": {
+        "profile": "chg-Arab/standard",
+        "form": "öz+Um",
+        "expected": "اوزوم"
+      },
+      "expected": {
+        "spelling": "اوزوم",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "Rule 14 (a suffix's archiphonemes): özüm اوزوم (s.cf03.20)."
+    },
+    {
+      "id": "spell/chg/arab/rule-15",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
@@ -472,25 +530,25 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 12 (harmony is the Latin's: the Arabic has read it for G and K): darwāza دروازه (s.02.31)."
+      "note": "Rule 15 (harmony is the Latin's: the Arabic has read it for G and K): darwāza دروازه (s.cv02.3)."
     },
     {
-      "id": "spell/chg/arab/rule-13",
+      "id": "spell/chg/arab/rule-16",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "Oš",
-        "expected": "اوش"
+        "form": "Türk+čA",
+        "expected": "تورکچه"
       },
       "expected": {
-        "spelling": "اوش",
+        "spelling": "تورکچه",
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 13 (a name's capitals): Oš اوش (s.01.48)."
+      "note": "Rule 16 (a name's capitals): Türkčä تورکچه (s.cf06.16)."
     },
     {
-      "id": "spell/chg/arab/rule-14",
+      "id": "spell/chg/arab/rule-17",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
@@ -502,32 +560,38 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 14 (hyphens unwritten, but a stem's citation hyphen (بار-)): tārīḫ-i تاریخ (s.06.37)."
+      "note": "Rule 17 (hyphens unwritten, but a stem's citation hyphen (بار-)): tārīḫ-i تاریخ (s.cf11.39)."
     },
     {
-      "id": "spell/chg/arab/rule-15",
+      "id": "spell/chg/arab/rule-18",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "wilāyaͤt+tur",
-        "expected": "ولایتتور"
+        "form": "kät+Di+ŋ",
+        "expected": "کتتینک"
       },
       "expected": {
-        "spelling": "ولایتتور",
+        "spelling": "کتتینک",
         "alternatives": [
           {
-            "spelling": "ولایتور",
+            "spelling": "کتینک",
             "by": [
               "double-once"
+            ]
+          },
+          {
+            "spelling": "کتدینک",
+            "by": [
+              "d-dal"
             ]
           }
         ],
         "expected": "spelling"
       },
-      "note": "Rule 15 (a double across a boundary: written twice, once a free spelling): wilāyattur ولایتتور (u01-a-small-country.yaml)."
+      "note": "Rule 18 (a double across a boundary: written twice, once a free spelling): kättiŋ کتتینک (s.cf07.2)."
     },
     {
-      "id": "spell/chg/arab/rule-16",
+      "id": "spell/chg/arab/rule-19",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
@@ -546,10 +610,10 @@
         ],
         "expected": "spelling"
       },
-      "note": "Rule 16 (a double across a boundary: written twice, once a free spelling): Samarqanddin سمرقنددین (s.03.19)."
+      "note": "Rule 19 (a double across a boundary: written twice, once a free spelling): Samarqanddin سمرقنددین (s.03.19)."
     },
     {
-      "id": "spell/chg/arab/rule-17",
+      "id": "spell/chg/arab/rule-20",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
@@ -568,21 +632,21 @@
         ],
         "expected": "spelling"
       },
-      "note": "Rule 17 (a double across a boundary: written twice, once a free spelling): yollar, roads یوللار (constructed: no course word)."
+      "note": "Rule 20 (a double across a boundary: written twice, once a free spelling): yollar, roads یوللار (constructed: no course word)."
     },
     {
-      "id": "spell/chg/arab/rule-18",
+      "id": "spell/chg/arab/rule-21",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "Andijān+niŋ",
-        "expected": "اندجاننینک"
+        "form": "Sayḥūn+niŋ",
+        "expected": "سیحوننینک"
       },
       "expected": {
-        "spelling": "اندجاننینک",
+        "spelling": "سیحوننینک",
         "alternatives": [
           {
-            "spelling": "اندجانینک",
+            "spelling": "سیحونینک",
             "by": [
               "double-once"
             ]
@@ -590,21 +654,21 @@
         ],
         "expected": "spelling"
       },
-      "note": "Rule 18 (a double across a boundary: written twice, once a free spelling): Andijānniŋ اندجاننینک (s.02.36)."
+      "note": "Rule 21 (a double across a boundary: written twice, once a free spelling): Sayḥūnniŋ سیحوننینک (s.cv02.9)."
     },
     {
-      "id": "spell/chg/arab/rule-19",
+      "id": "spell/chg/arab/rule-22",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "bi̩l+mAs+siz",
-        "expected": "بیلماسسیز"
+        "form": "emä̩s+sä̦n",
+        "expected": "ایماسسن"
       },
       "expected": {
-        "spelling": "بیلماسسیز",
+        "spelling": "ایماسسن",
         "alternatives": [
           {
-            "spelling": "بیلماسیز",
+            "spelling": "ایماسن",
             "by": [
               "double-once"
             ]
@@ -612,10 +676,10 @@
         ],
         "expected": "spelling"
       },
-      "note": "Rule 19 (a double across a boundary: written twice, once a free spelling): bilmässiz بیلماسسیز (s.04.41)."
+      "note": "Rule 22 (a double across a boundary: written twice, once a free spelling): emässän ایماسسن (s.cf01.20)."
     },
     {
-      "id": "spell/chg/arab/rule-20",
+      "id": "spell/chg/arab/rule-23",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
@@ -647,10 +711,10 @@
         ],
         "expected": "spelling"
       },
-      "note": "Rule 20 (a double across a boundary: written twice, once a free spelling): ḫalāyiqqa خلایقغا (u14-a-coin-of-decius.yaml)."
+      "note": "Rule 23 (a double across a boundary: written twice, once a free spelling): ḫalāyiqqa خلایقغا (u14-a-coin-of-decius.yaml)."
     },
     {
-      "id": "spell/chg/arab/rule-21",
+      "id": "spell/chg/arab/rule-24",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
@@ -681,21 +745,21 @@
         ],
         "expected": "spelling"
       },
-      "note": "Rule 21 (a double across a boundary: written twice, once a free spelling): bäkkä, to the bey بککه (constructed: no course word)."
+      "note": "Rule 24 (a double across a boundary: written twice, once a free spelling): bäkkä, to the bey بککه (constructed: no course word)."
     },
     {
-      "id": "spell/chg/arab/rule-22",
+      "id": "spell/chg/arab/rule-25",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "yum+mA",
-        "expected": "یوممه"
+        "form": "ki̩m+mu+siz",
+        "expected": "کیمموسیز"
       },
       "expected": {
-        "spelling": "یوممه",
+        "spelling": "کیمموسیز",
         "alternatives": [
           {
-            "spelling": "یومه",
+            "spelling": "کیموسیز",
             "by": [
               "double-once"
             ]
@@ -703,10 +767,10 @@
         ],
         "expected": "spelling"
       },
-      "note": "Rule 22 (a double across a boundary: written twice, once a free spelling): yummä, not closing یوممه (constructed: no course word)."
+      "note": "Rule 25 (a double across a boundary: written twice, once a free spelling): kimmusiz کیمموسیز (s.cf02.16)."
     },
     {
-      "id": "spell/chg/arab/rule-23",
+      "id": "spell/chg/arab/rule-26",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
@@ -725,10 +789,10 @@
         ],
         "expected": "spelling"
       },
-      "note": "Rule 23 (a double across a boundary: written twice, once a free spelling): qiličča, like a sword قلچچه (constructed: no course word)."
+      "note": "Rule 26 (a double across a boundary: written twice, once a free spelling): qiličča, like a sword قلچچه (constructed: no course word)."
     },
     {
-      "id": "spell/chg/arab/rule-24",
+      "id": "spell/chg/arab/rule-27",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
@@ -747,10 +811,10 @@
         ],
         "expected": "spelling"
       },
-      "note": "Rule 24 (y and the -i after it, or one ye for both (سویی, سُوی süyi)): suyi سویی (s.01.45)."
+      "note": "Rule 27 (y and the -i after it, or one ye for both (سویی, سُوی süyi)): suyi سویی (s.cv02.9)."
     },
     {
-      "id": "spell/chg/arab/rule-25",
+      "id": "spell/chg/arab/rule-28",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
@@ -762,10 +826,10 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 25 (consonants written by their own signs, a double once inside a morpheme, ŋg as نک: on the form's own letters, before any vowel is left out): jaŋgalda جانکالده (s.13.23)."
+      "note": "Rule 28 (consonants written by their own signs, a double once inside a morpheme, ŋg as نک: on the form's own letters, before any vowel is left out): jaŋgalda جانکالده (s.13.23)."
     },
     {
-      "id": "spell/chg/arab/rule-26",
+      "id": "spell/chg/arab/rule-29",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
@@ -777,10 +841,10 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 26 (consonants written by their own signs, a double once inside a morpheme, ŋg as نک: on the form's own letters, before any vowel is left out): ud-Dīn الدین (s.16.19)."
+      "note": "Rule 29 (consonants written by their own signs, a double once inside a morpheme, ŋg as نک: on the form's own letters, before any vowel is left out): ud-Dīn الدین (s.16.19)."
     },
     {
-      "id": "spell/chg/arab/rule-27",
+      "id": "spell/chg/arab/rule-30",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
@@ -792,10 +856,10 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 27 (consonants written by their own signs, a double once inside a morpheme, ŋg as نک: on the form's own letters, before any vowel is left out): jabbār جبّار (u10-the-seven-sleepers.yaml)."
+      "note": "Rule 30 (consonants written by their own signs, a double once inside a morpheme, ŋg as نک: on the form's own letters, before any vowel is left out): jabbār جبّار (u10-the-seven-sleepers.yaml)."
     },
     {
-      "id": "spell/chg/arab/rule-28",
+      "id": "spell/chg/arab/rule-31",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
@@ -807,55 +871,68 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 28 (consonants written by their own signs, a double once inside a morpheme, ŋg as نک: on the form's own letters, before any vowel is left out): qattiq قاتتیق (u12-the-kalmyks-came.yaml)."
-    },
-    {
-      "id": "spell/chg/arab/rule-29",
-      "op": "spell",
-      "args": {
-        "profile": "chg-Arab/standard",
-        "form": "ačči̩q+·dur",
-        "expected": "اچیق\u200cدور"
-      },
-      "expected": {
-        "spelling": "اچیق\u200cدور",
-        "alternatives": [],
-        "expected": "spelling"
-      },
-      "note": "Rule 29 (consonants written by their own signs, a double once inside a morpheme, ŋg as نک: on the form's own letters, before any vowel is left out): aččiq·dur اچیق\u200cدور (s.01.11)."
-    },
-    {
-      "id": "spell/chg/arab/rule-30",
-      "op": "spell",
-      "args": {
-        "profile": "chg-Arab/standard",
-        "form": "šahaͤri̸+i̦+·dur",
-        "expected": "شهری\u200cدور"
-      },
-      "expected": {
-        "spelling": "شهری\u200cدور",
-        "alternatives": [],
-        "expected": "spelling"
-      },
-      "note": "Rule 30 (letters written and not said, the twins, a shadda and a damma written): šahari·dur شهری\u200cدور (s.02.41)."
-    },
-    {
-      "id": "spell/chg/arab/rule-31",
-      "op": "spell",
-      "args": {
-        "profile": "chg-Arab/standard",
-        "form": "b̤iz",
-        "expected": "پز"
-      },
-      "expected": {
-        "spelling": "پز",
-        "alternatives": [],
-        "expected": "spelling"
-      },
-      "note": "Rule 31 (letters written and not said, the twins, a shadda and a damma written): biz پز (u04-do-you-have-a-king.yaml)."
+      "note": "Rule 31 (consonants written by their own signs, a double once inside a morpheme, ŋg as نک: on the form's own letters, before any vowel is left out): qattiq قاتتیق (u12-the-kalmyks-came.yaml)."
     },
     {
       "id": "spell/chg/arab/rule-32",
+      "op": "spell",
+      "args": {
+        "profile": "chg-Arab/standard",
+        "form": "ammā",
+        "expected": "اما"
+      },
+      "expected": {
+        "spelling": "اما",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "Rule 32 (consonants written by their own signs, a double once inside a morpheme, ŋg as نک: on the form's own letters, before any vowel is left out): ammā اما (s.cf04.22)."
+    },
+    {
+      "id": "spell/chg/arab/rule-33",
+      "op": "spell",
+      "args": {
+        "profile": "chg-Arab/standard",
+        "form": "šahaͤri̸+ĞA",
+        "expected": "شهریکه"
+      },
+      "expected": {
+        "spelling": "شهریغه",
+        "alternatives": [
+          {
+            "spelling": "شهریکه",
+            "by": [
+              "g-kaf"
+            ]
+          },
+          {
+            "spelling": "شهریقه",
+            "by": [
+              "g-qaf"
+            ]
+          }
+        ],
+        "expected": "alternative"
+      },
+      "note": "Rule 33 (letters written and not said, the twins, a shadda and a damma written): šahargä شهریکه (cv07.yaml)."
+    },
+    {
+      "id": "spell/chg/arab/rule-34",
+      "op": "spell",
+      "args": {
+        "profile": "chg-Arab/standard",
+        "form": "yu+p̤",
+        "expected": "یوب"
+      },
+      "expected": {
+        "spelling": "یوب",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "Rule 34 (letters written and not said, the twins, a shadda and a damma written): yup یوب (s.cf09.1)."
+    },
+    {
+      "id": "spell/chg/arab/rule-35",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
@@ -874,10 +951,10 @@
         ],
         "expected": "alternative"
       },
-      "note": "Rule 32 (letters written and not said, the twins, a shadda and a damma written): süyi سُوی (u11-the-pavilion-at-osh.yaml)."
+      "note": "Rule 35 (letters written and not said, the twins, a shadda and a damma written): süyi سُوی (u11-the-pavilion-at-osh.yaml)."
     },
     {
-      "id": "spell/chg/arab/rule-33",
+      "id": "spell/chg/arab/rule-36",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
@@ -889,10 +966,10 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 33 (hamza seats): Jibrāʾīl جبرائیل (s.18.26)."
+      "note": "Rule 36 (hamza seats): Jibrāʾīl جبرائیل (s.18.26)."
     },
     {
-      "id": "spell/chg/arab/rule-34",
+      "id": "spell/chg/arab/rule-37",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
@@ -904,40 +981,40 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 34 (hamza seats): šayʾ, a thing شیء (constructed: no course word)."
+      "note": "Rule 37 (hamza seats): šayʾ, a thing شیء (constructed: no course word)."
     },
     {
-      "id": "spell/chg/arab/rule-35",
+      "id": "spell/chg/arab/rule-38",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "a̴ṭ",
-        "expected": "آط"
+        "form": "a̴t+i",
+        "expected": "آتی"
       },
       "expected": {
-        "spelling": "آط",
+        "spelling": "آتی",
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 35 (a word's first vowel (or after a half-space or a hyphen)): aṭ آط (s.02.10)."
+      "note": "Rule 38 (a word's first vowel (or after a half-space or a hyphen)): ati آتی (s.cv03.11)."
     },
     {
-      "id": "spell/chg/arab/rule-36",
+      "id": "spell/chg/arab/rule-39",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "Ādam",
-        "expected": "آدم"
+        "form": "āri",
+        "expected": "آری"
       },
       "expected": {
-        "spelling": "آدم",
+        "spelling": "آری",
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 36 (a word's first vowel (or after a half-space or a hyphen)): Ādam آدم (s.13.5)."
+      "note": "Rule 39 (a word's first vowel (or after a half-space or a hyphen)): āri آری (s.cf02.22)."
     },
     {
-      "id": "spell/chg/arab/rule-37",
+      "id": "spell/chg/arab/rule-40",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
@@ -949,25 +1026,38 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 37 (a word's first vowel (or after a half-space or a hyphen)): bē·āb, without water بی\u200cآب (constructed: no course word)."
+      "note": "Rule 40 (a word's first vowel (or after a half-space or a hyphen)): bē·āb, without water بی\u200cآب (constructed: no course word)."
     },
     {
-      "id": "spell/chg/arab/rule-38",
+      "id": "spell/chg/arab/rule-41",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "e̦ͣyt+A̩+dur",
-        "expected": "ایتادور"
+        "form": "e̦t+Di",
+        "expected": "اتتی"
       },
       "expected": {
-        "spelling": "ایتادور",
-        "alternatives": [],
+        "spelling": "اتتی",
+        "alternatives": [
+          {
+            "spelling": "اتی",
+            "by": [
+              "double-once"
+            ]
+          },
+          {
+            "spelling": "اتدی",
+            "by": [
+              "d-dal"
+            ]
+          }
+        ],
         "expected": "spelling"
       },
-      "note": "Rule 38 (a word's first vowel (or after a half-space or a hyphen)): eytadur ایتادور (s.05.39)."
+      "note": "Rule 41 (a word's first vowel (or after a half-space or a hyphen)): etti اتتی (s.cf08.28)."
     },
     {
-      "id": "spell/chg/arab/rule-39",
+      "id": "spell/chg/arab/rule-42",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
@@ -979,25 +1069,25 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 39 (a word's first vowel (or after a half-space or a hyphen)): bē·iḫtiyār بی\u200cاختیار (s.16.25)."
+      "note": "Rule 42 (a word's first vowel (or after a half-space or a hyphen)): bē·iḫtiyār بی\u200cاختیار (s.16.25)."
     },
     {
-      "id": "spell/chg/arab/rule-40",
+      "id": "spell/chg/arab/rule-43",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "aq+·dur",
-        "expected": "اق\u200cدور"
+        "form": "alma",
+        "expected": "المه"
       },
       "expected": {
-        "spelling": "اق\u200cدور",
+        "spelling": "المه",
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 40 (a word's first vowel (or after a half-space or a hyphen)): aq·dur اق\u200cدور (s.01.13)."
+      "note": "Rule 43 (a word's first vowel (or after a half-space or a hyphen)): alma المه (s.cf01.10)."
     },
     {
-      "id": "spell/chg/arab/rule-41",
+      "id": "spell/chg/arab/rule-44",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
@@ -1009,55 +1099,55 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 41 (a word's first vowel (or after a half-space or a hyphen)): bē·adab, ill-mannered بی\u200cادب (constructed: no course word)."
-    },
-    {
-      "id": "spell/chg/arab/rule-42",
-      "op": "spell",
-      "args": {
-        "profile": "chg-Arab/standard",
-        "form": "issi̩q+·dur",
-        "expected": "ایسیق\u200cدور"
-      },
-      "expected": {
-        "spelling": "ایسیق\u200cدور",
-        "alternatives": [],
-        "expected": "spelling"
-      },
-      "note": "Rule 42 (a word's first vowel (or after a half-space or a hyphen)): issiq·dur ایسیق\u200cدور (s.01.16)."
-    },
-    {
-      "id": "spell/chg/arab/rule-43",
-      "op": "spell",
-      "args": {
-        "profile": "chg-Arab/standard",
-        "form": "me̩wä+·i",
-        "expected": "میوه\u200cای"
-      },
-      "expected": {
-        "spelling": "میوه\u200cای",
-        "alternatives": [],
-        "expected": "spelling"
-      },
-      "note": "Rule 43 (a word's first vowel (or after a half-space or a hyphen)): mewä·i (a free spelling of mewä·si) میوه\u200cای (s.01.41)."
-    },
-    {
-      "id": "spell/chg/arab/rule-44",
-      "op": "spell",
-      "args": {
-        "profile": "chg-Arab/standard",
-        "form": "üč",
-        "expected": "اوچ"
-      },
-      "expected": {
-        "spelling": "اوچ",
-        "alternatives": [],
-        "expected": "spelling"
-      },
-      "note": "Rule 44 (a word's first vowel (or after a half-space or a hyphen)): üč اوچ (s.02.9)."
+      "note": "Rule 44 (a word's first vowel (or after a half-space or a hyphen)): bē·adab, ill-mannered بی\u200cادب (constructed: no course word)."
     },
     {
       "id": "spell/chg/arab/rule-45",
+      "op": "spell",
+      "args": {
+        "profile": "chg-Arab/standard",
+        "form": "ini",
+        "expected": "اینی"
+      },
+      "expected": {
+        "spelling": "اینی",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "Rule 45 (a word's first vowel (or after a half-space or a hyphen)): ini اینی (s.cf01.1)."
+    },
+    {
+      "id": "spell/chg/arab/rule-46",
+      "op": "spell",
+      "args": {
+        "profile": "chg-Arab/standard",
+        "form": "alma+·i",
+        "expected": "المه\u200cای"
+      },
+      "expected": {
+        "spelling": "المه\u200cای",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "Rule 46 (a word's first vowel (or after a half-space or a hyphen)): alma·i (a free spelling of alma·si) المه\u200cای (s.cf03.16)."
+    },
+    {
+      "id": "spell/chg/arab/rule-47",
+      "op": "spell",
+      "args": {
+        "profile": "chg-Arab/standard",
+        "form": "ul",
+        "expected": "اول"
+      },
+      "expected": {
+        "spelling": "اول",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "Rule 47 (a word's first vowel (or after a half-space or a hyphen)): ul اول (s.cf01.8)."
+    },
+    {
+      "id": "spell/chg/arab/rule-48",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
@@ -1069,10 +1159,10 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 45 (a word's first vowel (or after a half-space or a hyphen)): tüš·üptur (a free spelling of tüšüptur) توش\u200cاوبتور (s.11.10)."
+      "note": "Rule 48 (a word's first vowel (or after a half-space or a hyphen)): tüš·üptur (a free spelling of tüšüptur) توش\u200cاوبتور (s.11.10)."
     },
     {
-      "id": "spell/chg/arab/rule-46",
+      "id": "spell/chg/arab/rule-49",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
@@ -1084,55 +1174,55 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 46 (long vowels): Ibrāhīm, written without its first vowel letter or ā ابرهیم (constructed: no course word)."
-    },
-    {
-      "id": "spell/chg/arab/rule-47",
-      "op": "spell",
-      "args": {
-        "profile": "chg-Arab/standard",
-        "form": "wilāyaͤt",
-        "expected": "ولایت"
-      },
-      "expected": {
-        "spelling": "ولایت",
-        "alternatives": [],
-        "expected": "spelling"
-      },
-      "note": "Rule 47 (long vowels): wilāyat ولایت (s.01.37)."
-    },
-    {
-      "id": "spell/chg/arab/rule-48",
-      "op": "spell",
-      "args": {
-        "profile": "chg-Arab/standard",
-        "form": "laṭīf",
-        "expected": "لطیف"
-      },
-      "expected": {
-        "spelling": "لطیف",
-        "alternatives": [],
-        "expected": "spelling"
-      },
-      "note": "Rule 48 (long vowels): laṭīf لطیف (s.01.40)."
-    },
-    {
-      "id": "spell/chg/arab/rule-49",
-      "op": "spell",
-      "args": {
-        "profile": "chg-Arab/standard",
-        "form": "ḫūb",
-        "expected": "خوب"
-      },
-      "expected": {
-        "spelling": "خوب",
-        "alternatives": [],
-        "expected": "spelling"
-      },
-      "note": "Rule 49 (long vowels): ḫūb خوب (s.01.43)."
+      "note": "Rule 49 (long vowels): Ibrāhīm, written without its first vowel letter or ā ابرهیم (constructed: no course word)."
     },
     {
       "id": "spell/chg/arab/rule-50",
+      "op": "spell",
+      "args": {
+        "profile": "chg-Arab/standard",
+        "form": "lāzim",
+        "expected": "لازم"
+      },
+      "expected": {
+        "spelling": "لازم",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "Rule 50 (long vowels): lāzim لازم (s.cf08.21)."
+    },
+    {
+      "id": "spell/chg/arab/rule-51",
+      "op": "spell",
+      "args": {
+        "profile": "chg-Arab/standard",
+        "form": "walī",
+        "expected": "ولی"
+      },
+      "expected": {
+        "spelling": "ولی",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "Rule 51 (long vowels): walī ولی (s.cf09.18)."
+    },
+    {
+      "id": "spell/chg/arab/rule-52",
+      "op": "spell",
+      "args": {
+        "profile": "chg-Arab/standard",
+        "form": "čūnke",
+        "expected": "چونکه"
+      },
+      "expected": {
+        "spelling": "چونکه",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "Rule 52 (long vowels): čūnke چونکه (s.cf09.16)."
+    },
+    {
+      "id": "spell/chg/arab/rule-53",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
@@ -1144,40 +1234,40 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 50 (long vowels): taʿālà تعالی (s.10.29)."
+      "note": "Rule 53 (long vowels): taʿālà تعالی (s.10.29)."
     },
     {
-      "id": "spell/chg/arab/rule-51",
+      "id": "spell/chg/arab/rule-54",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "yaḫši+·dur",
-        "expected": "یخشی\u200cدور"
+        "form": "ini+mä̦n",
+        "expected": "اینیمن"
       },
       "expected": {
-        "spelling": "یخشی\u200cدور",
+        "spelling": "اینیمن",
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 51 (a short vowel ending a stem (before a suffix, a hyphen, a half-space or the word's end)): yaḫši·dur یخشی\u200cدور (s.01.20)."
+      "note": "Rule 54 (a short vowel ending a stem (before a suffix, a hyphen, a half-space or the word's end)): inimän اینیمن (s.cf01.2)."
     },
     {
-      "id": "spell/chg/arab/rule-52",
+      "id": "spell/chg/arab/rule-55",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "yaḫši",
-        "expected": "یخشی"
+        "form": "qisqa",
+        "expected": "قسقه"
       },
       "expected": {
-        "spelling": "یخشی",
+        "spelling": "قسقه",
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 52 (a short vowel ending a stem (before a suffix, a hyphen, a half-space or the word's end)): yaḫši یخشی (s.01.22)."
+      "note": "Rule 55 (a short vowel ending a stem (before a suffix, a hyphen, a half-space or the word's end)): qisqa قسقه (s.cf01.18)."
     },
     {
-      "id": "spell/chg/arab/rule-53",
+      "id": "spell/chg/arab/rule-56",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
@@ -1189,25 +1279,25 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 53 (a short vowel ending a stem (before a suffix, a hyphen, a half-space or the word's end)): wä و (s.01.3)."
+      "note": "Rule 56 (a short vowel ending a stem (before a suffix, a hyphen, a half-space or the word's end)): wä و (s.cf01.23)."
     },
     {
-      "id": "spell/chg/arab/rule-54",
+      "id": "spell/chg/arab/rule-57",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "qara̩",
-        "expected": "قرا"
+        "form": "qara̩+·dur",
+        "expected": "قرا\u200cدور"
       },
       "expected": {
-        "spelling": "قرا",
+        "spelling": "قرا\u200cدور",
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 54 (a short vowel ending a stem (before a suffix, a hyphen, a half-space or the word's end)): qara قرا (s.01.24)."
+      "note": "Rule 57 (a short vowel ending a stem (before a suffix, a hyphen, a half-space or the word's end)): qara·dur قرا\u200cدور (s.cf03.18)."
     },
     {
-      "id": "spell/chg/arab/rule-55",
+      "id": "spell/chg/arab/rule-58",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
@@ -1219,265 +1309,265 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 55 (a short vowel ending a stem (before a suffix, a hyphen, a half-space or the word's end)): Mūsa, Moses, written with ی موسی (constructed: no course word)."
-    },
-    {
-      "id": "spell/chg/arab/rule-56",
-      "op": "spell",
-      "args": {
-        "profile": "chg-Arab/standard",
-        "form": "de̩+r+lAr",
-        "expected": "دیرلار"
-      },
-      "expected": {
-        "spelling": "دیرلار",
-        "alternatives": [],
-        "expected": "spelling"
-      },
-      "note": "Rule 56 (a short vowel ending a stem (before a suffix, a hyphen, a half-space or the word's end)): derlär دیرلار (s.04.42)."
-    },
-    {
-      "id": "spell/chg/arab/rule-57",
-      "op": "spell",
-      "args": {
-        "profile": "chg-Arab/standard",
-        "form": "me̩wä",
-        "expected": "میوه"
-      },
-      "expected": {
-        "spelling": "میوه",
-        "alternatives": [],
-        "expected": "spelling"
-      },
-      "note": "Rule 57 (a short vowel ending a stem (before a suffix, a hyphen, a half-space or the word's end)): mewä میوه (s.01.29)."
-    },
-    {
-      "id": "spell/chg/arab/rule-58",
-      "op": "spell",
-      "args": {
-        "profile": "chg-Arab/standard",
-        "form": "ikki",
-        "expected": "ایکی"
-      },
-      "expected": {
-        "spelling": "ایکی",
-        "alternatives": [],
-        "expected": "spelling"
-      },
-      "note": "Rule 58 (a short vowel ending a stem (before a suffix, a hyphen, a half-space or the word's end)): ikki ایکی (s.02.8)."
+      "note": "Rule 58 (a short vowel ending a stem (before a suffix, a hyphen, a half-space or the word's end)): Mūsa, Moses, written with ی موسی (constructed: no course word)."
     },
     {
       "id": "spell/chg/arab/rule-59",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "su",
-        "expected": "سو"
+        "form": "de̩+Di",
+        "expected": "دیدی"
       },
       "expected": {
-        "spelling": "سو",
+        "spelling": "دیدی",
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 59 (a short vowel ending a stem (before a suffix, a hyphen, a half-space or the word's end)): su سو (s.01.7)."
+      "note": "Rule 59 (a short vowel ending a stem (before a suffix, a hyphen, a half-space or the word's end)): dedi دیدی (s.cf07.21)."
     },
     {
       "id": "spell/chg/arab/rule-60",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "sa̩wu̦q+·dur",
-        "expected": "ساوق\u200cدور"
+        "form": "qisqa+mä̦n",
+        "expected": "قسقه\u200cمن"
       },
       "expected": {
-        "spelling": "ساوق\u200cدور",
+        "spelling": "قسقه\u200cمن",
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 60 (a short vowel inside a word: in a suffix written, in a stem a, ä, e and i not (but with the written sign)): sawuq·dur ساوق\u200cدور (s.01.17)."
+      "note": "Rule 60 (a short vowel ending a stem (before a suffix, a hyphen, a half-space or the word's end)): qisqa·män قسقه\u200cمن (s.cf01.5)."
     },
     {
       "id": "spell/chg/arab/rule-61",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "yä̯tti",
-        "expected": "ییتی"
+        "form": "ini+siz",
+        "expected": "اینیسیز"
       },
       "expected": {
-        "spelling": "ییتی",
+        "spelling": "اینیسیز",
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 61 (a short vowel inside a word: in a suffix written, in a stem a, ä, e and i not (but with the written sign)): yätti ییتی (u02-seven-towns.yaml)."
+      "note": "Rule 61 (a short vowel ending a stem (before a suffix, a hyphen, a half-space or the word's end)): inisiz اینیسیز (s.cf01.6)."
     },
     {
       "id": "spell/chg/arab/rule-62",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "tuz",
-        "expected": "توز"
+        "form": "alma+mu",
+        "expected": "المه\u200cمو"
       },
       "expected": {
-        "spelling": "توز",
+        "spelling": "المه\u200cمو",
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 62 (a short vowel inside a word: in a suffix written, in a stem a, ä, e and i not (but with the written sign)): tuz توز (s.01.4)."
+      "note": "Rule 62 (a short vowel ending a stem (before a suffix, a hyphen, a half-space or the word's end)): alma·mu المه\u200cمو (s.cf01.24)."
     },
     {
       "id": "spell/chg/arab/rule-63",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "a̴ṭ+lAr",
-        "expected": "آطلار"
+        "form": "siŋil+sä̦n",
+        "expected": "سنکلسن"
       },
       "expected": {
-        "spelling": "آطلار",
+        "spelling": "سنکلسن",
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 63 (a short vowel inside a word: in a suffix written, in a stem a, ä, e and i not (but with the written sign)): aṭlar آطلار (s.03.1)."
+      "note": "Rule 63 (a short vowel inside a word: in a suffix written, in a stem a, ä, e and i not (but with the written sign)): siŋilsän سنکلسن (s.cf01.4)."
     },
     {
       "id": "spell/chg/arab/rule-64",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "šahaͤr+niŋ",
-        "expected": "شهرنینک"
+        "form": "bä̯r+A̩+mä̦n",
+        "expected": "بیرامن"
       },
       "expected": {
-        "spelling": "شهرنینک",
+        "spelling": "بیرامن",
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 64 (a short vowel inside a word: in a suffix written, in a stem a, ä, e and i not (but with the written sign)): šaharniŋ شهرنینک (s.02.35)."
+      "note": "Rule 64 (a short vowel inside a word: in a suffix written, in a stem a, ä, e and i not (but with the written sign)): bärämän بیرامن (s.cf05.9)."
     },
     {
       "id": "spell/chg/arab/rule-65",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "na̩n",
-        "expected": "نان"
+        "form": "ini+·dur",
+        "expected": "اینی\u200cدور"
       },
       "expected": {
-        "spelling": "نان",
+        "spelling": "اینی\u200cدور",
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 65 (a short vowel inside a word: in a suffix written, in a stem a, ä, e and i not (but with the written sign)): nan نان (s.01.1)."
+      "note": "Rule 65 (a short vowel inside a word: in a suffix written, in a stem a, ä, e and i not (but with the written sign)): ini·dur اینی\u200cدور (s.cf01.8)."
     },
     {
       "id": "spell/chg/arab/rule-66",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "ši̩ri̩n+·dur",
-        "expected": "شیرین\u200cدور"
+        "form": "yaḫši+·durlar",
+        "expected": "یخشی\u200cدورلار"
       },
       "expected": {
-        "spelling": "شیرین\u200cدور",
+        "spelling": "یخشی\u200cدورلار",
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 66 (a short vowel inside a word: in a suffix written, in a stem a, ä, e and i not (but with the written sign)): širin·dur شیرین\u200cدور (s.01.9)."
+      "note": "Rule 66 (a short vowel inside a word: in a suffix written, in a stem a, ä, e and i not (but with the written sign)): yaḫši·durlar یخشی\u200cدورلار (s.cf01.15)."
     },
     {
       "id": "spell/chg/arab/rule-67",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "qand",
-        "expected": "قند"
+        "form": "yaḫši+siz",
+        "expected": "یخشیسیز"
       },
       "expected": {
-        "spelling": "قند",
+        "spelling": "یخشیسیز",
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 67 (a short vowel inside a word: in a suffix written, in a stem a, ä, e and i not (but with the written sign)): qand قند (s.01.5)."
+      "note": "Rule 67 (a short vowel inside a word: in a suffix written, in a stem a, ä, e and i not (but with the written sign)): yaḫšisiz یخشیسیز (s.cf01.7)."
     },
     {
       "id": "spell/chg/arab/rule-68",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "ča̩y",
-        "expected": "چای"
+        "form": "si̩zlä̩r",
+        "expected": "سیزلار"
       },
       "expected": {
-        "spelling": "چای",
+        "spelling": "سیزلار",
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 68 (consonants: a double once inside a morpheme (written twice with the written sign on the second), ŋg as نک): čay چای (s.01.2)."
+      "note": "Rule 68 (a short vowel inside a word: in a suffix written, in a stem a, ä, e and i not (but with the written sign)): sizlär سیزلار (s.cf01.14)."
     },
     {
       "id": "spell/chg/arab/rule-69",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "me̩wä+·si",
-        "expected": "میوه\u200cسی"
+        "form": "si̩z",
+        "expected": "سیز"
       },
       "expected": {
-        "spelling": "میوه\u200cسی",
+        "spelling": "سیز",
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 69 (a suffix that brings its own half-space: one): mewä·si میوه\u200cسی (s.01.41)."
+      "note": "Rule 69 (a short vowel inside a word: in a suffix written, in a stem a, ä, e and i not (but with the written sign)): siz سیز (s.cf01.6)."
     },
     {
       "id": "spell/chg/arab/rule-70",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "me̩wä+si",
-        "expected": "میوه\u200cسی"
+        "form": "män",
+        "expected": "من"
       },
       "expected": {
-        "spelling": "میوه\u200cسی",
+        "spelling": "من",
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 70 (the half-space after a vowel he before a suffix (S xxx, rule 3: the he never joins); hyphens unwritten but a stem's citation hyphen (بار-)): mewä·si میوه\u200cسی (s.01.41)."
+      "note": "Rule 70 (a short vowel inside a word: in a suffix written, in a stem a, ä, e and i not (but with the written sign)): män من (s.cf01.2)."
     },
     {
       "id": "spell/chg/arab/rule-71",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "yänä",
-        "expected": "ینه"
+        "form": "siŋil",
+        "expected": "سنکل"
       },
       "expected": {
-        "spelling": "ینه",
+        "spelling": "سنکل",
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 71 (the half-space after a vowel he before a suffix (S xxx, rule 3: the he never joins); hyphens unwritten but a stem's citation hyphen (بار-)): yänä ینه (s.01.46)."
+      "note": "Rule 71 (consonants: a double once inside a morpheme (written twice with the written sign on the second), ŋg as نک): siŋil سنکل (s.cf01.3)."
     },
     {
       "id": "spell/chg/arab/rule-72",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
-        "form": "qi̩mmät+·dur",
-        "expected": "قیمت\u200cدور"
+        "form": "alma+·dur",
+        "expected": "المه\u200cدور"
       },
       "expected": {
-        "spelling": "قیمت\u200cدور",
+        "spelling": "المه\u200cدور",
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 72 (the half-space after a vowel he before a suffix (S xxx, rule 3: the he never joins); hyphens unwritten but a stem's citation hyphen (بار-)): qimmät·dur قیمت\u200cدور (s.01.28)."
+      "note": "Rule 72 (a suffix that brings its own half-space: one): alma·dur المه\u200cدور (s.cf01.11)."
     },
     {
       "id": "spell/chg/arab/rule-73",
+      "op": "spell",
+      "args": {
+        "profile": "chg-Arab/standard",
+        "form": "alma+dur",
+        "expected": "المه\u200cدور"
+      },
+      "expected": {
+        "spelling": "المه\u200cدور",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "Rule 73 (the half-space after a vowel he before a suffix (S xxx, rule 3: the he never joins); hyphens unwritten but a stem's citation hyphen (بار-)): alma·dur المه\u200cدور (s.cf01.11)."
+    },
+    {
+      "id": "spell/chg/arab/rule-74",
+      "op": "spell",
+      "args": {
+        "profile": "chg-Arab/standard",
+        "form": "mun+dA",
+        "expected": "مونده"
+      },
+      "expected": {
+        "spelling": "مونده",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "Rule 74 (the half-space after a vowel he before a suffix (S xxx, rule 3: the he never joins); hyphens unwritten but a stem's citation hyphen (بار-)): munda مونده (s.cf02.9)."
+    },
+    {
+      "id": "spell/chg/arab/rule-75",
+      "op": "spell",
+      "args": {
+        "profile": "chg-Arab/standard",
+        "form": "siŋil+·dur",
+        "expected": "سنکل\u200cدور"
+      },
+      "expected": {
+        "spelling": "سنکل\u200cدور",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "Rule 75 (the half-space after a vowel he before a suffix (S xxx, rule 3: the he never joins); hyphens unwritten but a stem's citation hyphen (بار-)): siŋil·dur سنکل\u200cدور (s.cf01.9)."
+    },
+    {
+      "id": "spell/chg/arab/rule-76",
       "op": "spell",
       "args": {
         "profile": "chg-Arab/standard",
@@ -1489,100 +1579,55 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 73 (the half-space after a vowel he before a suffix (S xxx, rule 3: the he never joins); hyphens unwritten but a stem's citation hyphen (بار-)): suyi·niŋ سوی\u200cنینک (u02-seven-towns.yaml)."
+      "note": "Rule 76 (the half-space after a vowel he before a suffix (S xxx, rule 3: the he never joins); hyphens unwritten but a stem's citation hyphen (بار-)): suyi·niŋ سوی\u200cنینک (cv02.yaml)."
     },
     {
       "id": "spell/chg/latn/rule-01",
       "op": "spell",
       "args": {
         "profile": "chg-Latn/schluessel",
-        "form": "bazār+ĞA",
-        "expected": "bazārǧa"
+        "form": "oǧŭl",
+        "expected": "oǧul"
       },
       "expected": {
-        "spelling": "bazārǧa",
+        "spelling": "oǧul",
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 1 (the dative's G: said as any G (its Arabic is always غ)): bazārǧa بزارغه (s.03.24)."
+      "note": "Rule 1 (REVIEW (ADR 0167): a fleeting vowel the phonology kept (oǧŭl: oǧul) is written as any): oǧul اوغول (lexeme:oghul's lemma)."
     },
     {
       "id": "spell/chg/latn/rule-02",
       "op": "spell",
       "args": {
         "profile": "chg-Latn/schluessel",
-        "form": "yaḫši+rAK",
-        "expected": "yaḫširaq"
+        "form": "köŋü̆l",
+        "expected": "köŋül"
       },
       "expected": {
-        "spelling": "yaḫširaq",
+        "spelling": "köŋül",
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 2: yaḫširaq یخشیراق (s.03.31)."
+      "note": "Rule 2 ((köŋü̆l: köŋül)): köŋül کونکول (lexeme:kongul's lemma)."
     },
     {
       "id": "spell/chg/latn/rule-03",
       "op": "spell",
       "args": {
         "profile": "chg-Latn/schluessel",
-        "form": "er+Dü+K",
-        "expected": "erdük"
+        "form": "suẏ",
+        "expected": "su"
       },
       "expected": {
-        "spelling": "erdük",
+        "spelling": "su",
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 3: erdük ایردوک (s.17.16)."
+      "note": "Rule 3 (REVIEW (ADR 0167): a fleeting y at the end of a lemma is not said (suẏ: su)): su سو (lexeme:su's lemma)."
     },
     {
       "id": "spell/chg/latn/rule-04",
-      "op": "spell",
-      "args": {
-        "profile": "chg-Latn/schluessel",
-        "form": "at+GAn+DA",
-        "expected": "atqanda"
-      },
-      "expected": {
-        "spelling": "atqanda",
-        "alternatives": [],
-        "expected": "spelling"
-      },
-      "note": "Rule 4: atqanda اتقانده (s.08.20)."
-    },
-    {
-      "id": "spell/chg/latn/rule-05",
-      "op": "spell",
-      "args": {
-        "profile": "chg-Latn/schluessel",
-        "form": "bäk+GA",
-        "expected": "bäkkä"
-      },
-      "expected": {
-        "spelling": "bäkkä",
-        "alternatives": [],
-        "expected": "spelling"
-      },
-      "note": "Rule 5: bäkkä, to the bey بککه (constructed: no course word)."
-    },
-    {
-      "id": "spell/chg/latn/rule-06",
-      "op": "spell",
-      "args": {
-        "profile": "chg-Latn/schluessel",
-        "form": "bāǧ+ĞA",
-        "expected": "bāǧǧa"
-      },
-      "expected": {
-        "spelling": "bāǧǧa",
-        "alternatives": [],
-        "expected": "spelling"
-      },
-      "note": "Rule 6: bāǧǧa باغغه (s.03.25)."
-    },
-    {
-      "id": "spell/chg/latn/rule-07",
       "op": "spell",
       "args": {
         "profile": "chg-Latn/schluessel",
@@ -1594,172 +1639,262 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 7: öygä اویغه (s.03.27)."
+      "note": "Rule 4 (the dative's G: said as any G (its Arabic is always غ)): öygä اویغه (s.cf05.7)."
+    },
+    {
+      "id": "spell/chg/latn/rule-05",
+      "op": "spell",
+      "args": {
+        "profile": "chg-Latn/schluessel",
+        "form": "ač+Du+K",
+        "expected": "ačtuq"
+      },
+      "expected": {
+        "spelling": "ačtuq",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "Rule 5: ačtuq اچتوق (s.cf07.8)."
+    },
+    {
+      "id": "spell/chg/latn/rule-06",
+      "op": "spell",
+      "args": {
+        "profile": "chg-Latn/schluessel",
+        "form": "er+Dü+K",
+        "expected": "erdük"
+      },
+      "expected": {
+        "spelling": "erdük",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "Rule 6: erdük ایردوک (s.17.16)."
+    },
+    {
+      "id": "spell/chg/latn/rule-07",
+      "op": "spell",
+      "args": {
+        "profile": "chg-Latn/schluessel",
+        "form": "at+GAn+DA̩",
+        "expected": "atqanda"
+      },
+      "expected": {
+        "spelling": "atqanda",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "Rule 7: atqanda اتقاندا (cv07.yaml)."
     },
     {
       "id": "spell/chg/latn/rule-08",
       "op": "spell",
       "args": {
         "profile": "chg-Latn/schluessel",
-        "form": "ič+Di+m",
-        "expected": "ičtim"
+        "form": "kät+GAn",
+        "expected": "kätkän"
       },
       "expected": {
-        "spelling": "ičtim",
+        "spelling": "kätkän",
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 8: ičtim ایچتیم (s.06.4)."
+      "note": "Rule 8: kätkän کتکان (s.cf10.4)."
     },
     {
       "id": "spell/chg/latn/rule-09",
       "op": "spell",
       "args": {
         "profile": "chg-Latn/schluessel",
-        "form": "öy+DA",
-        "expected": "öydä"
+        "form": "al+GAli",
+        "expected": "alǧali"
       },
       "expected": {
-        "spelling": "öydä",
+        "spelling": "alǧali",
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 9: öydä اویده (s.02.18)."
+      "note": "Rule 9: alǧali الغالی (s.cf09.9)."
     },
     {
       "id": "spell/chg/latn/rule-10",
       "op": "spell",
       "args": {
         "profile": "chg-Latn/schluessel",
-        "form": "bāǧ+DA",
-        "expected": "bāǧda"
+        "form": "ini+ĞA",
+        "expected": "inigä"
       },
       "expected": {
-        "spelling": "bāǧda",
+        "spelling": "inigä",
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 10: bāǧda باغده (s.02.19)."
+      "note": "Rule 10: inigä اینیغه (s.cf05.9)."
     },
     {
       "id": "spell/chg/latn/rule-11",
       "op": "spell",
       "args": {
         "profile": "chg-Latn/schluessel",
-        "form": "öy+dA",
-        "expected": "öydä"
+        "form": "kät+Di+m",
+        "expected": "kättim"
       },
       "expected": {
-        "spelling": "öydä",
+        "spelling": "kättim",
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 11: öydä اویده (s.02.18)."
+      "note": "Rule 11: kättim کتتیم (s.cf07.1)."
     },
     {
       "id": "spell/chg/latn/rule-12",
       "op": "spell",
       "args": {
         "profile": "chg-Latn/schluessel",
-        "form": "bol+Ur",
-        "expected": "bolur"
+        "form": "mun+DA",
+        "expected": "munda"
       },
       "expected": {
-        "spelling": "bolur",
+        "spelling": "munda",
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 12: bolur بولور (s.03.10)."
+      "note": "Rule 12: munda مونده (s.cf02.9)."
     },
     {
       "id": "spell/chg/latn/rule-13",
       "op": "spell",
       "args": {
         "profile": "chg-Latn/schluessel",
-        "form": "öy+Um",
-        "expected": "öyüm"
+        "form": "mun+dA",
+        "expected": "munda"
       },
       "expected": {
-        "spelling": "öyüm",
+        "spelling": "munda",
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 13: öyüm اویوم (s.04.25)."
+      "note": "Rule 13: munda مونده (s.cf02.9)."
     },
     {
       "id": "spell/chg/latn/rule-14",
       "op": "spell",
       "args": {
         "profile": "chg-Latn/schluessel",
-        "form": "me̩wä+·si",
-        "expected": "mewä·si"
+        "form": "siŋil+sizlAr",
+        "expected": "siŋilsizlär"
       },
       "expected": {
-        "spelling": "mewä·si",
+        "spelling": "siŋilsizlär",
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 14 (a suffix that brings its own half-space: one): mewä·si میوه\u200cسی (s.01.41)."
+      "note": "Rule 14: siŋilsizlär سنکلسیزلار (s.cf01.14)."
     },
     {
       "id": "spell/chg/latn/rule-15",
       "op": "spell",
       "args": {
         "profile": "chg-Latn/schluessel",
-        "form": "me̩wä+si",
-        "expected": "mewä·si"
+        "form": "ač+DU+K",
+        "expected": "ačtuq"
       },
       "expected": {
-        "spelling": "mewä·si",
+        "spelling": "ačtuq",
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 15 (a stem's final vowel he before a suffix: the half-space): mewä·si میوه\u200cسی (s.01.41)."
+      "note": "Rule 15: ačtuq اچتوق (s.cf07.8)."
     },
     {
       "id": "spell/chg/latn/rule-16",
       "op": "spell",
       "args": {
         "profile": "chg-Latn/schluessel",
-        "form": "šahaͤri̸+i̦+·dur",
-        "expected": "šahari·dur"
+        "form": "öz+Um",
+        "expected": "özüm"
       },
       "expected": {
-        "spelling": "šahari·dur",
+        "spelling": "özüm",
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 16 (a letter written and not said): šahari·dur شهری\u200cدور (s.02.41)."
+      "note": "Rule 16: özüm اوزوم (s.cf03.20)."
     },
     {
       "id": "spell/chg/latn/rule-17",
       "op": "spell",
       "args": {
         "profile": "chg-Latn/schluessel",
-        "form": "na̩n",
-        "expected": "nan"
+        "form": "alma+·dur",
+        "expected": "alma·dur"
       },
       "expected": {
-        "spelling": "nan",
+        "spelling": "alma·dur",
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 17: nan نان (s.01.1)."
+      "note": "Rule 17 (a suffix that brings its own half-space: one): alma·dur المه\u200cدور (s.cf01.11)."
     },
     {
       "id": "spell/chg/latn/rule-18",
       "op": "spell",
       "args": {
         "profile": "chg-Latn/schluessel",
-        "form": "qï̩z",
-        "expected": "qiz"
+        "form": "qisqa+mä̦n",
+        "expected": "qisqa·män"
       },
       "expected": {
-        "spelling": "qiz",
+        "spelling": "qisqa·män",
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 18: qiz قیز (s.04.10)."
+      "note": "Rule 18 (a stem's final vowel he before a suffix: the half-space): qisqa·män قسقه\u200cمن (s.cf01.5)."
+    },
+    {
+      "id": "spell/chg/latn/rule-19",
+      "op": "spell",
+      "args": {
+        "profile": "chg-Latn/schluessel",
+        "form": "šahaͤri̸+ĞA",
+        "expected": "šahargä"
+      },
+      "expected": {
+        "spelling": "šahargä",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "Rule 19 (a letter written and not said): šahargä شهریکه (cv07.yaml)."
+    },
+    {
+      "id": "spell/chg/latn/rule-20",
+      "op": "spell",
+      "args": {
+        "profile": "chg-Latn/schluessel",
+        "form": "ini+mä̦n",
+        "expected": "inimän"
+      },
+      "expected": {
+        "spelling": "inimän",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "Rule 20: inimän اینیمن (s.cf01.2)."
+    },
+    {
+      "id": "spell/chg/latn/rule-21",
+      "op": "spell",
+      "args": {
+        "profile": "chg-Latn/schluessel",
+        "form": "qï̩l+A̩+mä̦n",
+        "expected": "qilamän"
+      },
+      "expected": {
+        "spelling": "qilamän",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "Rule 21: qilamän قیلامن (s.cf08.27)."
     }
   ]
 }

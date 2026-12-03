@@ -208,6 +208,14 @@ differ, and ADR 0159's comparison (`lexemeSwaps`) can name each with its form.
   saŋa, meni, meniŋ, seni, seniŋ (S 10.13); the engine's männi, mäniŋ, aǧa are wrong. uz's ŋ, written ng as is n + g
   across a boundary (mening, unga: the profile notes the spelling cannot tell them apart), takes a sign of its own in
   the lexical forms, so that a rule reading n or g never reads half of it.
+- **chg built** (2026-12-03): -sizlAr harmonises (S p. 52, qilasizlar; was -sizlär everywhere). The fleeting vowel
+  (oǧŭl, köŋü̆l), the fleeting n (ul's aṉ-, bu's muṉ-, the pronouns' meṉ-, maṉ-: ani, aŋa, anča, muni, muŋa, meniŋ,
+  maŋa) and a fleeting y (suẏ: su, suǧa, suyi, suyum; the owner, 2026-12-03) are sound rules over a sign in the form.
+  šu has no n (šuda, so šuǧa: the owner). män and sän list their accusative, genitive and dative stems; mändä is the
+  lemma's. Gone: the dative's ŋA and the genitive's iŋ chosen by the word before them (a neighbour's choice, and
+  wrong for su: suŋa), the stored köŋl-, oǧl-, a-, an-, mun-, ma-, sa-, suy-. The course's aǧa, mäniŋ, säniŋ and
+  -sizlär after a back vowel are corrected. Still allomorphs: the narrative past (-Ip+Dur not yet one form), the
+  past's u before K and m (to become rewrites), näččän-.
 - **Still to go through:** sk, grc, bar, fa. The expectation, to be checked: most of grc's and sk's
   conditions are declension class (move 2), and the rest are an agreeing word's ending chosen by its own gender
   lexeme, which would fuse into gender.case.number combos.
