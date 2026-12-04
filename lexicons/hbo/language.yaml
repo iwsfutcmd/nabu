@@ -452,8 +452,9 @@ phonology:
 # and inside a perfect's stem (הִבְדִּיל, נִקְבַּר, נֶחְבָּא); never in a qal imperative's, whose shewa stood for a vowel (שִׁכְבִי: JM § 8e)
 - {id: 'rule:hbo-dagesh-lene', when: {pos: VERB, with: ['lexeme:qatal']}, find: "{BGD}*", after: ".{SHORT}{L}{SHVND}", to: "{BGD}\u05BC"}  # the perfect's (qatal, weqatal: not the wayyiqtol, perfective too)
 - {id: 'rule:hbo-dagesh-lene', when: {pos: VERB, with: ['lexeme:weqatal']}, find: "{BGD}*", after: ".{SHORT}{L}{SHVND}", to: "{BGD}\u05BC"}
-# A guttural before the 2fs -t takes a helping patah, the -t its shewa (יָדַעַתְּ: JM § 70)
-- {id: 'rule:hbo-guttural', branch: helping-vowel, when: {feats: {Person: '2', Gender: Fem, Number: Sing}}, find: "{GF}{SHV}+{T}*", at: end, to: "{GF}\u05B7+{T}\u05B0\u05BC"}
+# A guttural before the 2fs -t takes a helping patah, the -t its shewa (יָדַעַתְּ: JM § 70). The helping
+# vowel never takes the stress (the mahapakh): יָדַ֫עַתְּ (Ruth 2:11).
+- {id: 'rule:hbo-guttural', branch: helping-vowel, when: {feats: {Person: '2', Gender: Fem, Number: Sing}}, find: "{GF}{SHV}+{T}*", at: end, to: "{GF}\u05B7\u05A4+{T}\u05B0\u05BC"}
 # The energic nun of a stem before a suffix goes into the suffix's ך (JM § 61f: אַרְאֶךָּ, יְחֻנֶּךָּ)
 - {id: 'rule:hbo-energic', when: {pos: VERB}, find: "{N}{SHV}+ך\u05B8", to: "+ך\u05B8\u05BC"}
 # A third radical nun goes into the ending's ת (JM § 72, נָתַתָּ)

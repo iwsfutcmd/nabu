@@ -455,12 +455,16 @@ const written = (rw: CompiledRewrite, to: Pattern, units: readonly Unit[], captu
  * What a rewrite writes in place of `matched`, with each stress mark where it stood: on the letter at the same place
  * among the letters (the last, where fewer are written). A rewrite that writes no letter takes the mark with it.
  */
-const keepStress = (notation: CompiledNotation, matched: readonly Unit[], out: readonly Unit[]): readonly Unit[] => {
+const keepStress = (notation: CompiledNotation, matched: readonly Unit[], out: readonly Unit[], to: Pattern): readonly Unit[] => {
   if (notation.prosodic.size === 0) return out;
-  let kept = out.map((u) => (u.kind === "letter" && u.marks.some((m) => notation.prosodic.has(m)) ? letter(u.base, u.marks.filter((m) => !notation.prosodic.has(m))) : u));
+  // A mark the rewrite writes itself stays where it writes it (hbo's helping vowel, unstressed); the others move.
+  const named = (p: string): boolean => to.some((item) => item.kind === "letter" && item.marks.kind === "exact" && item.marks.marks.includes(p));
+  const moved = new Set([...notation.prosodic].filter((p) => !named(p)));
+  if (moved.size === 0) return out;
+  let kept = out.map((u) => (u.kind === "letter" && u.marks.some((m) => moved.has(m)) ? letter(u.base, u.marks.filter((m) => !moved.has(m))) : u));
   const letters = matched.filter((u) => u.kind === "letter");
   const places = kept.flatMap((u, k) => (u.kind === "letter" ? [k] : []));
-  for (const p of notation.prosodic) {
+  for (const p of moved) {
     const at = letters.findIndex((u) => u.kind === "letter" && u.marks.includes(p));
     const k = at < 0 ? undefined : places[Math.min(at, places.length - 1)];
     if (k === undefined) continue;
@@ -492,7 +496,7 @@ export const applyRewrite = (rw: CompiledRewrite, units: readonly Unit[], notati
       continue;
     }
     matched = true;
-    if (rw.to !== undefined) out.push(...keepStress(notation, units.slice(i, found.end), written(rw, rw.to, units, found.captures, notation)));
+    if (rw.to !== undefined) out.push(...keepStress(notation, units.slice(i, found.end), written(rw, rw.to, units, found.captures, notation), rw.to));
     else {
       const map = rw.map ?? {};
       for (let k = i; k < found.end; k++) {

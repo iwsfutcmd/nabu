@@ -303,12 +303,15 @@ iii-he, the alef verbs); the qal hollow perfect's -â and -û are unstressed (ש
 marks unless they name them, and a rewrite keeps them where they stood. The spellings take them off (the first
 rule of both `spell`s): what a learner reads has no cantillation.
 
-Checked against every token's pinned `tiberian` reading (the acute): 3,163 agree, 32 do not. Of those, the rules are
-right and the reading wrong in most: closed-first readings drafted with no accent read the last syllable (cf05
-בָּאוּ bāʾû, cf02 אֵלֶּה ʾēlleh, cf07 וַיָּבֹאוּ wayyāḇôʾû), and u16's רַחֲמֶיהָ raḥămêhā (1 Kgs 3:26, a
-postpositive pashta). The rest are pausal tokens with no `context: pause` label (אָתָּה ʾā́ttâ, אָנֹכִי ʾānṓḵî,
-וַיָּשָׁב), which a pause rule would take, and the guttural's helping vowel in יָדַ֫עַתְּ. The readings were left as
-they are: a person should check them against the Codex.
+Checked against every token's pinned `tiberian` reading (the acute): 3,163 agreed, 32 did not. Checked against the
+Codex (WLC 4.20, 2026-12-04, the owner's ask): the rules were right and the reading wrong in 8 tokens, now corrected:
+אֵ֫לֶּה ʾḗlleh, בָּ֫אוּ bā́ʾû (twice), יָבֹ֫אוּ yāḇṓʾû, וַיָּבֹ֫אוּ wayyāḇṓʾû, וַיָּ֫שָׁב wayyā́šāḇ, and u16's רַחֲמֶיהָ
+raḥămḗhā (twice: 1 Kgs 3:26's pashta is postpositive). The six אָתָּה tokens are pausal, each ending its sentence (Gen
+3:11, Jon 1:8 have atnah and silluq there), and now carry `context: pause`. The rules were wrong in יָדַ֫עַתְּ (Ruth
+2:11): the helping patah took the stress; the rewrite that writes it now writes the mahapakh with it (a rewrite keeps a
+stress mark its `to` names, rules-design.md). What remains are the pausal and nesiga tokens the rules do not read yet
+(אָתָּה, אָנֹכִי, קָרָא), and tokens whose pinned spelling is not their lexeme's form (בֵּית, יַחְדָּו, הֵמָּה): no stress
+to compare.
 
 ## Vowel reduction and the plural (2026-12-04)
 
