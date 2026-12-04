@@ -913,26 +913,20 @@ const WordBank = ({
                 {number.format((key ?? Math.min(i, 8)) + 1)}
               </span>
             );
-            return placed.has(i) ? (
-              <span
-                key={i}
-                className={`${styles.tile} ${styles.tileSlot}`}
-                aria-hidden="true"
-              >
-                {tileNumber}
-                <T text={tile} ruby={tileRuby} marks={props.marks} />
-              </span>
-            ) : (
+            // A placed tile stays as the same button, hidden (`tileSlot`: unseen, unfocusable, out of
+            // the accessibility tree, disabled), so the bank keeps its exact shape and never reflows.
+            const out = placed.has(i);
+            return (
               <button
                 key={i}
                 type="button"
-                className={styles.tile}
-                disabled={locked && !glossable}
-                draggable={!locked}
+                className={out ? `${styles.tile} ${styles.tileSlot}` : styles.tile}
+                disabled={out || (locked && !glossable)}
+                draggable={!out && !locked}
                 autoFocus={i === remaining[0] && order.length === 0}
-                aria-pressed={looked(i)}
-                data-ink-container="tile"
-                data-tile={i}
+                aria-pressed={out ? undefined : looked(i)}
+                data-ink-container={out ? undefined : "tile"}
+                data-tile={out ? undefined : i}
                 onDragStart={(e) =>
                   e.dataTransfer.setData("text/plain", String(i))
                 }
