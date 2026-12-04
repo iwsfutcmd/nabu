@@ -236,6 +236,7 @@ lexemes:
   spelled: {es-Latn/standard: [agromercado, agro]}
 - id: lexeme:agua
   pos: NOUN
+  classes: [stressed-a]
   gloss: {en: water}
   notes: {en: 'Feminine, but el agua: el comes before a stressed a-, as in el hambre. Agua fría: cold water.'}
   form: agua
@@ -329,6 +330,7 @@ lexemes:
   spelled: {es-Latn/standard: [allá]}
 - id: lexeme:alma
   pos: NOUN
+  classes: [stressed-a]
   gloss: {en: soul}
   notes: {en: 'Feminine, but el alma and un alma, because it begins with a stressed a (like el agua): el alma cubana, las almas. Con el alma: with all my heart. Me llegó al alma: it moved me deeply.'}
   form: alma
@@ -502,6 +504,7 @@ lexemes:
 - id: lexeme:ave
   pos: NOUN
   feats: {Gender: Fem}
+  classes: [stressed-a]
   gloss: {en: bird (more formal than pájaro)}
   notes: {en: 'Feminine, but el ave and un ave, because it starts with a stressed a, like el agua; the adjective stays feminine: un ave blanca, las aves. The everyday word is el pájaro; el ave nacional is the official phrase.'}
   form: ave
@@ -1750,14 +1753,13 @@ lexemes:
   spelled: {es-Latn/standard: [edificio]}
 - id: lexeme:el
   pos: DET
+  classes: [short-masculine, article]
   gloss: {en: the}
-  notes: {en: 'El, la, los, las: el abuelo, la abuela, los abuelos, las primas. With an accent, él means he. La Habana keeps its article.'}
+  notes: {en: 'El, la, los, las: el abuelo, la abuela, los abuelos, las primas. With an accent, él means he. La Habana keeps its article. El before a feminine noun that begins with a stressed a: el agua, el alma.'}
   form: el
   spelled: {es-Latn/standard: [el]}
-  forms:
-  - {feats: {Gender: Fem, Number: Plur}, form: las, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
-  - {feats: {Gender: Fem, Number: Sing}, form: la, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
-  - {feats: {Gender: Masc, Number: Plur}, form: los, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
+  allomorphs:
+  - {form: l, before: {startsIn: '[ao]'}}  # REVIEW: l- before its gender's ending (la, los, las); el where none is written
 - id: lexeme:ella
   pos: PRON
   feats: {Gender: Fem, Number: Sing, PronType: Prs}
@@ -2023,6 +2025,7 @@ lexemes:
   gloss: {en: 'feminine: -a (buena, la, una, cubana)'}
   notes: {en: 'A noun is masculine or feminine (la casa, el carro), and the words that go with it take its gender: la casa blanca, una amiga cubana. Words that look the same in both (grande, feliz, mi) go with it too: in mi casa, mi is feminine.'}
   allomorphs:
+  - {form: '', after: {class: article, feats: {Number: Sing}}, before: {pos: NOUN, class: stressed-a}}  # REVIEW: el agua, un alma (the class article's note)
   - {form: a, after: {feats: {VerbForm: Part}}}  # REVIEW: rule:es-participle|fem-sg, |fem-pl
   - {form: a, after: {class: short-masculine}}  # REVIEW: rule:es-short-masculine|fem
   - {form: '', after: {class: comparative}}  # REVIEW: rule:es-comparative: no feminine ending (una vida mejor)
@@ -2266,6 +2269,7 @@ lexemes:
 - id: lexeme:hambre
   pos: NOUN
   feats: {Gender: Fem}
+  classes: [stressed-a]
   gloss: {en: 'hunger; tener hambre: to be hungry'}
   notes: {en: 'Written with an h that is never said. Feminine, though it takes el (el hambre): mucha hambre.'}
   form: hambre
@@ -4888,7 +4892,7 @@ lexemes:
   spelled: {es-Latn/standard: [tú]}
 - id: lexeme:un
   pos: DET
-  classes: [short-masculine]
+  classes: [short-masculine, article]
   gloss: {en: a; an; some}
   notes: {en: 'Un, una, unos, unas: un hermano, una hermana; unos primos, some cousins.'}
   form: un

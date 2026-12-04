@@ -15,17 +15,22 @@ status draft) until the owner signs it off.
   lexemes). `form.projection` is at zero (724 spellings checked: 721 lemmas, 3 allomorphs).
 - **Lexical forms: 721,** every lexeme's: its spelling (the notation is the orthography), but a reflexive verb's
   (21), which stores its citation's se after a boundary (`levantar+se`).
-- **Listed: 193** forms on 29 lexemes: 114 whole forms (ser, ir, irse, estar, haber, dar, saber's sé, hay's
-  había and habrá, el's la/los/las, don's doña, decir's di, poder's pudiendo, ir's yendo) and 79 stems (the
+- **Listed: 190** forms on 28 lexemes: 111 whole forms (ser, ir, irse, estar, haber, dar, saber's sé, hay's
+  había and habrá, don's doña, decir's di, poder's pudiendo, ir's yendo) and 79 stems (the
   strong pasts, the short futures, the irregular participles, the suppletive subjunctives vay-, se-, sep-, hay-,
   ver's ve-).
 - **Pinned: 7,** all rule debt: tener-que's six cells (tengo que, tenemos que, tienes que, tiene que, tuvo
   que, tenía que) and palma-real's plural (palmas reales): no rule reaches inside a phrase, as in apc.
 - **Pruned: 813** of the 835 pinned forms (`nabu forms prune ../lexicons/es`); 4 became listed (el's three, don's
-  doña); 7 were given a `form` (the phrases); 11 were removed by hand with the course change below (each pinned,
+  doña; el's three are rules since 2026-12-03, below); 7 were given a `form` (the phrases); 11 were removed by hand with the course change below (each pinned,
   as a cell's spelling, what a token wrote with its pronoun: cómelos as comer's tú command, écha as echar's).
 - **Classes: 11** (`classes` in language.yaml, 71 memberships): e-ie 11, o-ue 16, u-ue 1, e-i 4, hiatus 1, go 10,
-  zco 5, strong 12, short-imperative 5 (verbs); short-masculine 3 (DET); comparative 3 (ADJ).
+  zco 5, strong 12, short-imperative 5 (verbs); short-masculine 4, article 2 (DET); comparative 3 (ADJ); stressed-a 4
+  (NOUN).
+- **The article** (the owner, 2026-12-03): el is short-masculine, its stem l- before its gender's ending (the
+  allomorph `before: {startsIn: '[ao]'}`): la, los, las are rules, not listed forms (631 tokens). Before a
+  feminine singular noun of the class stressed-a (agua, alma, ave, hambre) the feminine has no ending after el and
+  un (class article): el agua, un alma, and those tokens are Fem, as UD has them. REVIEW.
 - **Vectors:** conformance/realise-es.json, 198, one per branch of every rule (146 from a token of the course,
   its form spelled as the course writes it; 52 from a paradigm cell where no token takes the branch, each
   spelling written by hand and noted so); conformance/realise-es-engine.json, 8 on zz (the engine changes);
@@ -98,7 +103,7 @@ Listed (the language has no rule): ser, ir and irse (the same forms: irse is its
 subjunctive (the accents), haber's present, dar (doy, its past, dé, des), saber's sé, hay's había and habrá, the
 strong stems and short futures (tendr-, podr-, har-, dir-, sabr-, querr-, saldr-, vendr-, pondr-, habr-, valdr-), the
 irregular participles (abiert-, dich-, escrit-, hech-, muert-, puest-, rot-, vist-, vuelt-, devuelt-, revuelt-),
-decir's di, poder's pudiendo, ir's yendo, el's la/los/las, don's doña. Where a listed tú command (di, ve, sé,
+decir's di, poder's pudiendo, ir's yendo, don's doña. Where a listed tú command (di, ve, sé,
 está) or a listed usted negative (dé, esté: `{Mood: Imp, Number: Sing, Polarity: Neg}`) would also block the tú
 negative (its cell has their values), the tú negative is listed too, though regular (dig-, vay-, se-; estés, des):
 blocking reads only the values a cell has, and nothing says "not negative".
@@ -154,8 +159,7 @@ taught); the two plurals' feature value is Number=Plur (the label, "command, ust
 
 - **hay** is annotated `{VerbForm: Inf}` (33 tokens) where UD has haber's present, 3sg; its other tenses (había,
   habrá) are listed forms of hay. A lexeme of its own, or haber's impersonal cells?
-- **el alma, el ave**: el is annotated Masc where the noun is feminine (UD: Fem; the form el before a stressed a).
-  The rules follow the annotation.
+- **el alma, el ave**: annotated Fem since 2026-12-03 (the article, above), as UD has them.
 - **agro, tele** (above): clippings as free spellings, or lexemes, or listed forms?
 - **freír's participle** is the regular freído; frito (the commoner) is not listed. **ajíes** (-es after a stressed
   í or ú, as the lexeme's note has it; the RAE also takes ajís, and menú takes only -s). **shoppings,
