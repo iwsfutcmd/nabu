@@ -43,9 +43,15 @@ present's prefixes bring their aspect themselves; the command is the null beside
   whole phrase in a cell is its inflecting word's, the others in their citation cells. salemtak is salame (safety) +
   `sg` + a possessive (the ة as t). 3emel's command has a listed free stem 3mol beside 3mel (Kline p. 9); b with -ik
   is biki, as fi's is fiki (`poss-2fs`'s allomorph after b; REVIEW). A command keeps its stem's i before -i where
-  syncope would leave three consonants at the word's start (3meli, as Kline's drese, p. 161). allah-ybarek and
-  kell-sene are still whole forms: their words need lexemes the course does not have yet (barak, salem), and
-  kell-sene's pronoun is a different lexeme for each person (enta, enti, ento).
+  syncope would leave three consonants at the word's start (3meli, as Kline's drese, p. 161). allah-ybarek stays
+  one fixed lexeme for now (the owner, 2026-12-04), its form to a woman listed. kell sene w enta salem is its
+  words (kell, sene + `sg`, w, the pronoun of the one spoken to, salem + `ms`/`fs`/`pl`) and `rule:kell-sene`,
+  which its sentences use (the owner, 2026-12-04: a phrase rule).
+- **Broken plurals as classes** (2026-12-04, the owner's answer): 3elbe, dafter and mefte7 are radicals of a
+  pattern (`fe3le` CiCCe/CiCaC, `fa3lal` CaCCaC/CaCeCiC, `mef3al` miCCeC/mCeCiC), each a class whose stems are its
+  Form's own: the plural's by Number=Plur, the singular's (and the dual's) unnamed. Kline gives no list (p. 19: they go
+  by the singular's sound); the patterns are read off the course's words (REVIEW). A new broken plural goes into one
+  of them, or a new class, never a pinned form.
 - **A noun's number**: `sg` ∅, `pl.noun` ∅ (its plural is its own form, wlad, or a stored one: a broken plural is a
   principal part), and `pl.sound` for a regular plural by the noun's class (ADR 0167, 2026-12-02; Kline p. 18-19):
   `plural-at` -at, its vowel the singular's last one (siyyarat, marrat; the ة gives way, `rule:apc-feminine-t|plural`),

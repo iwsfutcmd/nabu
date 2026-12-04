@@ -40,7 +40,7 @@ republish it. The generator script was session scratch and is gone.
 | bar | 5 | Waiting on the owner: hoaßt/hoasch, törggelen/törggeln (check Moser) | https://claude.ai/artifact/2teQTTwSTCa1gvaREfbPWs |
 | es | 2 | *tener que* done (2026-12-04) as a listed item whose form is its parts' (ADR 0145); left: *palmas reales* (both words agree) | https://claude.ai/artifact/X8NpecLW8kcTAP4B4yY62a |
 | grc | 17 + 12 patch stems | Waiting on a modelling decision (below) | https://claude.ai/artifact/Wz6iqUs3pqaxsDrmm3TnNc |
-| apc | 129 | Colours, 7abibi and four phrases done (2026-12-04); left: broken plurals 96, phrases 33 (allah-ybarek, kell-sene) | https://claude.ai/artifact/CT831rG3651Ty61QdrMjVo |
+| apc | 0 | Done 2026-12-04: colours, 7abibi, the phrases, broken plurals as classes | https://claude.ai/artifact/CT831rG3651Ty61QdrMjVo |
 | hbo | 1,066 (294 forms) | Planned in eight pieces | https://claude.ai/artifact/9123wy37FEh5T8hsT95WYS |
 
 All other course languages have none.
@@ -105,8 +105,8 @@ The plan:
 
 - Provisional → 0, small items: uz is done, apc's colours and 7abibi are done; bar waits on an answer; grc is answered.
 - Phrases: es tener-que done; palma-real left; apc's 3a-albak, shu-bak, 3mol-ma3rouf and salemtak done (2026-12-04);
-  allah-ybarek and kell-sene wait on the owner (new lexemes barak and salem; kell-sene's pronoun differs by lexeme).
-- apc broken plurals.
+  allah-ybarek a fixed lexeme (its feminine listed), kell-sene its words + rule:kell-sene (the owner, 2026-12-04).
+- apc broken plurals (done 2026-12-04).
 - hbo.
 - Then irregular → minimum, per language.
 

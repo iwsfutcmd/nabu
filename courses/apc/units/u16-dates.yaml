@@ -13,7 +13,7 @@ nodes:
 - {id: apc.date.more, kind: lesson, introduces: ['lexeme:setta3sh', 'lexeme:saba3ta3sh', 'lexeme:tmenta3sh', 'lexeme:tsa3ta3sh', 'lexeme:tleten']}
 - {id: apc.date.spring, kind: lesson, introduces: ['lexeme:kanoun-tene', 'lexeme:shbat', 'lexeme:adar', 'lexeme:nisan', 'lexeme:ayyar', 'lexeme:7zeiran']}
 - {id: apc.date.autumn, kind: lesson, introduces: ['lexeme:tammouz', 'lexeme:ab', 'lexeme:aylul', 'lexeme:tishrin-awwal', 'lexeme:tishrin-tene', 'lexeme:kanoun-awwal']}
-- {id: apc.date.birthday, kind: lesson, introduces: ['lexeme:3id-milad', 'lexeme:kell-sene', 'lexeme:marra', 'lexeme:awwal', 'lexeme:tene']}
+- {id: apc.date.birthday, kind: lesson, introduces: ['lexeme:3id-milad', 'rule:kell-sene', 'lexeme:salem', 'lexeme:marra', 'lexeme:awwal', 'lexeme:tene']}
 - {id: apc.date.story, kind: story}
 sentences:
 - id: s.date.1
@@ -516,16 +516,18 @@ sentences:
       When are your birthdays?
 - id: s.date.29
   node: apc.date.birthday
+  uses:
+  - rule:kell-sene
   tags:
   - {persons: {addressee: m}}
   forms:
     apc-Arab/standard:
       text: كلّ سنة وإنت سالم!
-      tokens: [{surface: كلّ, lexeme: kell-sene}, {surface: سنة, lexeme: kell-sene}, {surface: وإنت, lexeme: kell-sene}, {surface: سالم, lexeme: kell-sene}]
+      tokens: [{surface: كلّ, lexeme: kell}, {surface: سنة, lexemes: [{lexeme: sene, base: true}, {lexeme: sg}]}, {surface: وإنت, lexemes: [{lexeme: w, surface: و}, {lexeme: enta, surface: إنت, base: true}]}, {surface: سالم, lexemes: [{lexeme: salem, base: true}, {lexeme: ms}]}]
       reverse: كلّ سنة (وإنت|و إنت) سالم
     apc-Latn/arabizi:
       text: kell sene w enta salem!
-      tokens: [{surface: kell, lexeme: kell-sene}, {surface: sene, lexeme: kell-sene}, {surface: w, lexeme: kell-sene}, {surface: enta, lexeme: kell-sene}, {surface: salem, lexeme: kell-sene}]
+      tokens: [{surface: kell, lexeme: kell}, {surface: sene, lexemes: [{lexeme: sene, base: true}, {lexeme: sg}]}, {surface: w, lexeme: w}, {surface: enta, lexeme: enta}, {surface: salem, lexemes: [{lexeme: salem, base: true}, {lexeme: ms}]}]
       reverse: (kell|kel|kull) (sene|seni) (w|wa) (enta|inta) (salem|salim|selem)
   translations:
     en: |-
@@ -533,16 +535,18 @@ sentences:
       Many happy returns!
 - id: s.date.30
   node: apc.date.birthday
+  uses:
+  - rule:kell-sene
   tags:
   - {persons: {addressee: f}}
   forms:
     apc-Arab/standard:
       text: كلّ سنة وإنتي سالمة!
-      tokens: [{surface: كلّ, lexeme: kell-sene}, {surface: سنة, lexeme: kell-sene}, {surface: وإنتي, lexeme: kell-sene}, {surface: سالمة, lexeme: kell-sene, feats: {Gender: Fem, Number: Sing}}]
+      tokens: [{surface: كلّ, lexeme: kell}, {surface: سنة, lexemes: [{lexeme: sene, base: true}, {lexeme: sg}]}, {surface: وإنتي, lexemes: [{lexeme: w, surface: و}, {lexeme: enti, surface: إنتي, base: true}]}, {surface: سالمة, lexemes: [{lexeme: salem, base: true}, {lexeme: fs}]}]
       reverse: كلّ سنة وإنتي سالمة
     apc-Latn/arabizi:
       text: kell sene w enti salme!
-      tokens: [{surface: kell, lexeme: kell-sene}, {surface: sene, lexeme: kell-sene}, {surface: w, lexeme: kell-sene}, {surface: enti, lexeme: kell-sene}, {surface: salme, lexeme: kell-sene, feats: {Gender: Fem, Number: Sing}}]
+      tokens: [{surface: kell, lexeme: kell}, {surface: sene, lexemes: [{lexeme: sene, base: true}, {lexeme: sg}]}, {surface: w, lexeme: w}, {surface: enti, lexeme: enti}, {surface: salme, lexemes: [{lexeme: salem, base: true}, {lexeme: fs}]}]
       reverse: (kell|kel|kull) (sene|seni) (w|wa) (enti|inti) (salme|salmi|selme|salmeh)
   translations:
     en: |-
@@ -550,16 +554,18 @@ sentences:
       Many happy returns!
 - id: s.date.31
   node: apc.date.birthday
+  uses:
+  - rule:kell-sene
   tags:
   - {persons: {addressee: pl}}
   forms:
     apc-Arab/standard:
       text: كلّ سنة وإنتو سالمين!
-      tokens: [{surface: كلّ, lexeme: kell-sene}, {surface: سنة, lexeme: kell-sene}, {surface: وإنتو, lexeme: kell-sene}, {surface: سالمين, lexeme: kell-sene, feats: {Number: Plur}}]
+      tokens: [{surface: كلّ, lexeme: kell}, {surface: سنة, lexemes: [{lexeme: sene, base: true}, {lexeme: sg}]}, {surface: وإنتو, lexemes: [{lexeme: w, surface: و}, {lexeme: ento, surface: إنتو, base: true}]}, {surface: سالمين, lexemes: [{lexeme: salem, base: true}, {lexeme: pl}]}]
       reverse: كلّ سنة وإنتو سالمين
     apc-Latn/arabizi:
       text: kell sene w ento salmin!
-      tokens: [{surface: kell, lexeme: kell-sene}, {surface: sene, lexeme: kell-sene}, {surface: w, lexeme: kell-sene}, {surface: ento, lexeme: kell-sene}, {surface: salmin, lexeme: kell-sene, feats: {Number: Plur}}]
+      tokens: [{surface: kell, lexeme: kell}, {surface: sene, lexemes: [{lexeme: sene, base: true}, {lexeme: sg}]}, {surface: w, lexeme: w}, {surface: ento, lexeme: ento}, {surface: salmin, lexemes: [{lexeme: salem, base: true}, {lexeme: pl}]}]
       reverse: (kell|kel|kull) (sene|seni) (w|wa) (ento|entu|into) (salmin|salmeen)
   translations:
     en: |-
@@ -746,10 +752,10 @@ stories:
       forms:
         apc-Arab/standard:
           text: كِلّ سِنِة وإِنْتي سالْمِة!
-          tokens: [{surface: كِلّ, lexeme: kell-sene}, {surface: سِنِة, lexeme: kell-sene}, {surface: وإِنْتي, lexeme: kell-sene}, {surface: سالْمِة, lexeme: kell-sene, feats: {Gender: Fem, Number: Sing}}]
+          tokens: [{surface: كِلّ, lexeme: kell}, {surface: سِنِة, lexemes: [{lexeme: sene, base: true}, {lexeme: sg}]}, {surface: وإِنْتي, lexemes: [{lexeme: w, surface: و}, {lexeme: enti, surface: إِنْتي, base: true}]}, {surface: سالْمِة, lexemes: [{lexeme: salem, base: true}, {lexeme: fs}]}]
         apc-Latn/arabizi:
           text: kell sene w enti salme!
-          tokens: [{surface: kell, lexeme: kell-sene}, {surface: sene, lexeme: kell-sene}, {surface: w, lexeme: kell-sene}, {surface: enti, lexeme: kell-sene}, {surface: salme, lexeme: kell-sene, feats: {Gender: Fem, Number: Sing}}]
+          tokens: [{surface: kell, lexeme: kell}, {surface: sene, lexemes: [{lexeme: sene, base: true}, {lexeme: sg}]}, {surface: w, lexeme: w}, {surface: enti, lexeme: enti}, {surface: salme, lexemes: [{lexeme: salem, base: true}, {lexeme: fs}]}]
       translations:
         en: Happy birthday!
   - choose:

@@ -101,8 +101,12 @@ classes:
 - {id: plural-at, pos: NOUN, gloss: {en: 'nouns whose plural is -at/-et (siyyarat, marrat)'}, notes: {en: 'REVIEW (ADR 0167): Kline p. 18-19, a feminine noun in ة takes -at, its vowel the singular''s last one (bseineh: bseinet; siyyara: siyyarat). Marked only where a plural is attested, until the feminines that take a broken plural are listed.'}}
 - {id: plural-in, pos: NOUN, gloss: {en: 'nouns of people whose plural is -in (m3allmin, mhandsin)'}, notes: {en: 'REVIEW (ADR 0167): Kline p. 18, mo3allem: mo3allemeen.'}}
 - {id: colour, pos: ADJ, gloss: {en: 'colours: a7mar, 7amra, 7omr (aCCaC, CaCCa, CuCC)'}, notes: {en: 'REVIEW: Kline p. 10, 13 (7amra, bayDa; the plurals 7omor, Sofor, biD, soud, his "irregular plural adjectives"). Stored as radicals; its stems are its Form''s own (stems: colour).'}}
+- {id: fe3le, pos: NOUN, gloss: {en: 'broken plural CiCaC of CiCCe (3elbe, 3elab)'}, notes: {en: 'REVIEW: read off the course (Kline p. 19 gives no list: broken plurals go by the singular''s sound). Stored as radicals; its stems are its Form''s own.'}}
+- {id: fa3lal, pos: NOUN, gloss: {en: 'broken plural CaCeCiC of a four-letter CaCCaC (daftar, dafeter)'}, notes: {en: 'REVIEW: read off the course (Kline p. 19). Stored as radicals; its stems are its Form''s own.'}}
+- {id: mef3al, pos: NOUN, gloss: {en: 'broken plural mCeCiC of a tool noun miCCeC (mefte7, mfeti7)'}, notes: {en: 'REVIEW: read off the course (Kline p. 19). Stored as radicals; its stems are its Form''s own.'}}
 - {id: invariable, pos: ADJ, gloss: {en: 'an adjective that does not agree (akbar, awwal)'}, notes: {en: 'REVIEW: a comparative does not change for a feminine noun (Kline p. 14); the course writes awwal and tene so too.'}}
 rules:
+- {id: 'rule:kell-sene', gloss: {en: 'kell sene w + you + salem: happy birthday'}, notes: {en: 'Literally ''every year, and you are well''. The pronoun is the one spoken to, and salem agrees with it: kell sene w enta salem (to a man), w enti salme (to a woman), w ento salmin (to several people).'}}
 - {id: 'rule:shu-excl', gloss: {en: 'shu + adjective: how …!'}, notes: {en: 'shu 7elo!: how nice!; shu 7elwe hal hdiyye!: what a lovely present! The adjective agrees with what it describes.'}, was: 'construction:shu-excl'}
 - {id: 'rule:used-to', gloss: {en: 'kent + a verb without b-: used to; would'}, notes: {en: 'kent ru7: I used to go; kenna nekol: we used to eat; ken yishteghel: he used to work. Both verbs agree with who did it.'}, was: 'construction:used-to'}
 - {id: 'rule:was-doing', gloss: {en: 'kent 3am + verb: was …ing'}, notes: {en: 'kent 3am e2ra: I was reading; keno 3am yeklo: they were eating.'}, was: 'construction:was-doing'}
@@ -213,6 +217,12 @@ stems:
 - {id: colour, form: colour, feats: {Number: Plur}, template: "1ُ2ْ3"}  # 7omor, Sofor, 5oDor: the helping vowel is the marked layer's (Kline p. 13)
 - {id: colour, form: colour, class: hollow, radical: 2, in: "[و]", feats: {Number: Plur}, template: "1ُو3"}  # soud
 - {id: colour, form: colour, class: hollow, radical: 2, in: "[ي]", feats: {Number: Plur}, template: "1ِي3"}  # biD
+- {id: fe3le, form: fe3le, template: "1ِ2ْ3\u065cة"}  # 3elbe
+- {id: fe3le, form: fe3le, feats: {Number: Plur}, template: "1ِ2َ3"}  # 3elab
+- {id: fa3lal, form: fa3lal, template: "1َ2ْ3َ4"}  # daftar
+- {id: fa3lal, form: fa3lal, feats: {Number: Plur}, template: "1َ2\u065cا3ِ4"}  # dafeter
+- {id: mef3al, form: mef3al, template: "مِ1ْ2\u065cا3"}  # mefte7
+- {id: mef3al, form: mef3al, feats: {Number: Plur}, template: "مْ1\u065cا2ِي3"}  # mfeti7
 # No realisation rules (ADR 0158, the owner's rulings of 2026-11-28): every value a verb, adjective or noun has is
 # brought by a lexeme merged with it (lexemes.yaml): the past's endings (perf-1sg -t … perf-3ms, the zero of the
 # he-past), the present's person prefixes (impf-1sg … impf-3fs), its mood (ind b-, sub the zero beside it) and

@@ -683,6 +683,170 @@
     }
    },
    "note": "salemtak: salame's ta marbuta is t before -ak."
+  },
+  {
+   "id": "realise/apc/salem/fs",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:salem",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:fs"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "سَالْمٜ+ة"
+    }
+   },
+   "note": "kell sene w enti salme (rule:kell-sene): salem's i drops before -e."
+  },
+  {
+   "id": "realise/apc/salem/pl",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:salem",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "سَالْمِ+ين"
+    }
+   },
+   "note": "kell sene w ento salmin: salem's i drops before -in."
+  },
+  {
+   "id": "realise/apc/3elbe/pl",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:3elbe",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pl.noun"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "عِلَب"
+    }
+   },
+   "note": "3elab: the class fe3le's plural stem CiCaC (REVIEW: read off the course)."
+  },
+  {
+   "id": "realise/apc/3elbe/sg-poss-1sg",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:3elbe",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:sg"
+     },
+     {
+      "lexeme": "lexeme:poss-1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "عِلْبْتِ+ي"
+    }
+   },
+   "note": "3elbte: fe3le's singular stem, its ة as t before a vowel."
+  },
+  {
+   "id": "realise/apc/dafter/pl",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:dafter",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pl.noun"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "دَفٜاتِر"
+    }
+   },
+   "note": "dafeter: the class fa3lal's plural, four radicals."
+  },
+  {
+   "id": "realise/apc/mefte7/pl",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mefte7",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pl.noun"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "مْفٜاتِيح"
+    }
+   },
+   "note": "mfeti7: the class mef3al's plural stem."
+  },
+  {
+   "id": "realise/apc/mefte7/dual",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mefte7",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:dual"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "مِفْتٜاحٜ+ين"
+    }
+   },
+   "note": "mefte7en: the dual on the singular stem (the stem named for no number)."
   }
  ]
 }

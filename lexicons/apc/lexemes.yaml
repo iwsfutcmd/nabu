@@ -198,10 +198,9 @@ lexemes:
   pos: NOUN
   gloss: {en: box; tin}
   notes: {en: 'Plural: علب, 3elab. REVIEW (closed-first host).'}
-  form: "عِلْبٜة"
+  form: {radicals: [ع, ل, ب], form: fe3le, source: 'the course (REVIEW)'}
+  classes: [fe3le]
   spelled: {apc-Arab/standard: [علبة], apc-Latn/arabizi: [3elbe]}
-  forms:
-  - {form: "عِلَب", feats: {Number: Plur}, spelled: {apc-Arab/standard: [علب], apc-Latn/arabizi: [3elab]}, status: pinned}
 - id: lexeme:3emel
   pos: VERB
   gloss: {en: do; make}
@@ -486,7 +485,7 @@ lexemes:
   form: "اَلْلَه يْبَارِك فِيك"
   spelled: {apc-Arab/standard: [الله يبارك فيك], apc-Latn/arabizi: [allah ybarek fik]}
   forms:
-  - {form: "اَلْلَه يْبَارِك فِيكِي", feats: {'Gender[psor]': Fem, 'Number[psor]': Sing, 'Person[psor]': '2'}, spelled: {apc-Arab/standard: [الله يبارك فيكي], apc-Latn/arabizi: [allah ybarek fiki]}, status: pinned}  # REVIEW: rule debt: a phrase whose words agree with the one it is said to; no rule reaches inside a phrase
+  - {form: "اَلْلَه يْبَارِك فِيكِي", feats: {'Gender[psor]': Fem, 'Number[psor]': Sing, 'Person[psor]': '2'}, spelled: {apc-Arab/standard: [الله يبارك فيكي], apc-Latn/arabizi: [allah ybarek fiki]}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # REVIEW: a fixed phrase for now (the owner, 2026-12-04): its words are not lexemes of the course, so its form to a woman is listed
 - id: lexeme:alo
   pos: INTJ
   gloss: {en: 'hello? (on the phone)'}
@@ -800,10 +799,9 @@ lexemes:
   pos: NOUN
   gloss: {en: notebook; exercise book}
   notes: {en: 'Plural: دفاتر, dafeter. REVIEW (closed-first host).'}
-  form: "دَفْتَر"
+  form: {radicals: [د, ف, ت, ر], form: fa3lal, source: 'the course (REVIEW)'}
+  classes: [fa3lal]
   spelled: {apc-Arab/standard: [دفتر], apc-Latn/arabizi: [daftar]}
-  forms:
-  - {form: "دَف\u065cاتِر", feats: {Number: Plur}, spelled: {apc-Arab/standard: [دفاتر], apc-Latn/arabizi: [dafeter]}, status: pinned}
 - id: lexeme:dakhl
   pos: INTJ
   gloss: {en: 'excuse me; please (with an ending: dakhlak to a man, dakhlkon to several people)'}
@@ -1466,15 +1464,6 @@ lexemes:
   notes: {en: 'kell yom: every day.'}
   form: "كِلّ"
   spelled: {apc-Arab/standard: [كلّ], apc-Latn/arabizi: [kell]}
-- id: lexeme:kell-sene
-  pos: INTJ
-  gloss: {en: happy birthday; many happy returns (to a man)}
-  notes: {en: 'Literally ''every year, and you are well''. To a woman: kell sene w enti salme; to several people: kell sene w ento salmin.'}
-  form: "كِلّ سِن\u065cة و إِنْتَ سَالِم"
-  spelled: {apc-Arab/standard: [كلّ سنة وإنت سالم], apc-Latn/arabizi: [kell sene w enta salem]}
-  forms:
-  - {form: "كِلّ سِن\u065cة و إِنْتِي سَالْم\u065cة", feats: {Gender: Fem, Number: Sing}, spelled: {apc-Arab/standard: [كلّ سنة وإنتي سالمة], apc-Latn/arabizi: [kell sene w enti salme]}, status: pinned}  # REVIEW: rule debt: a phrase whose words agree with the one it is said to; no rule reaches inside a phrase
-  - {form: "كِلّ سِن\u065cة و إِنْتُو سَالْمِين", feats: {Number: Plur}, spelled: {apc-Arab/standard: [كلّ سنة وإنتو سالمين], apc-Latn/arabizi: [kell sene w ento salmin]}, status: pinned}  # REVIEW: rule debt: a phrase whose words agree with the one it is said to; no rule reaches inside a phrase
 - id: lexeme:khalas
   pos: INTJ
   gloss: {en: OK then; enough; that's it}
@@ -1929,10 +1918,9 @@ lexemes:
   pos: NOUN
   gloss: {en: key}
   notes: {en: 'Plural: مفاتيح, mfeti7. REVIEW (closed-first host).'}
-  form: "مِفْت\u065cاح"
+  form: {radicals: [ف, ت, ح], form: mef3al, source: 'the course (REVIEW)'}
+  classes: [mef3al]
   spelled: {apc-Arab/standard: [مفتاح], apc-Latn/arabizi: [mefte7]}
-  forms:
-  - {form: "مْف\u065cاتِيح", feats: {Number: Plur}, spelled: {apc-Arab/standard: [مفاتيح], apc-Latn/arabizi: [mfeti7]}, status: pinned}
 - id: lexeme:mele7
   pos: NOUN
   gloss: {en: salt}
@@ -2544,6 +2532,12 @@ lexemes:
   notes: {en: 'salemtak (سلامتك): get well soon (literally ''your safety''), to a man; to a woman salemtik; to several people salemetkon.'}
   form: "سَل\u065cام\u065cة"
   spelled: {apc-Arab/standard: [سلامة], apc-Latn/arabizi: [saleme]}
+- id: lexeme:salem
+  pos: ADJ
+  gloss: {en: well; safe and sound}
+  notes: {en: 'kell sene w enta salem: happy birthday (every year, and you are well).'}
+  form: "سَالِم"
+  spelled: {apc-Arab/standard: [سالم], apc-Latn/arabizi: [salem]}
 - id: lexeme:salon
   pos: NOUN
   gloss: {en: living room}
