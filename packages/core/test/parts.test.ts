@@ -204,8 +204,13 @@ describe.each(COURSES)("the parts cards of %s (%s)", (id, orthography, forms) =>
       // राहुल's -∅), nor is it offered as another's. A base written otherwise carries it (es soy: ser + 1sg).
       const baseId = token === undefined ? undefined : baseOf(token)?.lexeme;
       const lemma = lexemesById(course).get(baseId ?? "")?.forms?.[course.orthography]?.[0];
+      // A word not parted into pieces (no morphs) and spelled as its lemma writes none of its merged lexemes
+      // (mr विद्यार्थी: dir.sg).
+      const whole = lemma !== undefined && token !== undefined && token.morphs === undefined && token.surface === surfaceOf(lemma);
       const asLemma = lemma !== undefined && token?.morphs?.find((m) => m.lexeme === baseId)?.text === surfaceOf(lemma);
-      const silent = asLemma ? (token?.morphs ?? []).filter((m) => m.text === "" && m.lexeme !== baseId).map((m) => String(m.lexeme)) : [];
+      const silent = whole
+        ? partIdsOf(token, () => true).filter((id) => id !== baseId).map(String)
+        : asLemma ? (token?.morphs ?? []).filter((m) => m.text === "" && m.lexeme !== baseId).map((m) => String(m.lexeme)) : [];
       for (const option of apart.options) expect(silent, `${sentence.id}: ${option.id}`).not.toContain(option.id);
       // No other form's name adds only what the name the word stands in adds, or the reverse (feminine
       // beside feminine plural): it might be true of the word too. No other part is a lexeme the word writes.

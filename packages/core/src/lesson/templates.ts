@@ -1489,9 +1489,15 @@ const audible = (course: CourseView, ids: readonly string[], token: Token): read
 const unwritten = (course: CourseView, token: Token): ReadonlySet<string> => {
   const base = baseIdOf(token);
   const lemma = lexemesById(course).get(base ?? "")?.forms?.[course.orthography]?.[0];
-  const piece = token.morphs?.find((m) => m.lexeme === base)?.text;
-  if (lemma === undefined || piece === undefined || piece !== surfaceOf(lemma)) return new Set();
-  return new Set((token.morphs ?? []).filter((m) => m.text === "" && m.lexeme !== base).map((m) => String(m.lexeme)));
+  if (lemma === undefined || base === undefined) return new Set();
+  if (token.morphs === undefined) {
+    // Not parted: a word written as its lemma writes nothing of the lexemes merged into it.
+    if (token.surface !== surfaceOf(lemma)) return new Set();
+    return new Set(partIdsOf(token, () => true).filter((id) => id !== base));
+  }
+  const piece = token.morphs.find((m) => m.lexeme === base)?.text;
+  if (piece === undefined || piece !== surfaceOf(lemma)) return new Set();
+  return new Set(token.morphs.filter((m) => m.text === "" && m.lexeme !== base).map((m) => String(m.lexeme)));
 };
 
 /** Whether a bound lexeme merges before its base (the lexicon's `at: before`, a prefix). */
