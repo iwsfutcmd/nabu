@@ -174,11 +174,14 @@ describe("what a screen reader hears as a card opens (P10)", () => {
     if (ex.template !== "translate-tap.l1-l2") throw new Error("not tiles");
     const fresh = play(course, ex, stateOf(course, ex));
     expect([...fresh.matchAll(/data-tile-key="(\d)"/gu)].map((m) => Number(m[1]))).toEqual(ex.tiles.slice(0, 9).map((_, i) => i + 1));
-    // One placed: the bank's numbers close up, and the placed tile is described by "take it back".
+    // One placed: the others keep their numbers (a tenth borrows the freed 1), and the placed tile
+    // is described by "take it back".
     const [presenting] = start("lesson", [ex]);
     const placed = step(step(presenting, { tag: "ready" })[0], { tag: "input", draft: { tag: "tiles", order: [0] } })[0];
     const html = play(course, ex, placed);
-    expect([...html.matchAll(/data-tile-key="(\d)"/gu)].map((m) => Number(m[1]))).toEqual(ex.tiles.slice(1, 10).map((_, i) => i + 1));
+    expect([...html.matchAll(/data-tile-key="(\d)"/gu)].map((m) => Number(m[1]))).toEqual(
+      ex.tiles.slice(1, 9).map((_, i) => i + 2).concat(ex.tiles.length > 9 ? [1] : []),
+    );
     const hint = /<button[^>]*aria-describedby="([^"]+)"[^>]*data-placed-tile="0"/u.exec(html)?.[1];
     expect(hint).toBeDefined();
     expect(html).toContain(`id="${hint ?? ""}" hidden="">Press to take it back out of your answer.</span>`);

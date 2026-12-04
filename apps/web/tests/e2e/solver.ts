@@ -232,15 +232,18 @@ export const answer = async (page: Page, ex: Exercise, mode: Mode): Promise<void
     case "listen-tap":
     case "story-arrange":
     case "word-write": {
-      const placed: number[] = [];
+      // A tile keeps its number key as others are placed (`tileKeys`); a tile past the ninth is
+      // pressed. Placed by keys, plain Enter checks: the focus is on Check, never left on a tile.
+      let byKeys = true;
       for (const tile of ex.solution) {
-        const remaining = ex.tiles.map((_, i) => i).filter((i) => !placed.includes(i));
-        const k = remaining.indexOf(tile);
-        if (mode === "keyboard" && k < 9) await page.keyboard.press(String(k + 1));
-        else await press(page, mode, `[data-tile="${tile}"]`);
-        placed.push(tile);
+        if (mode === "keyboard" && tile < 9) await page.keyboard.press(String(tile + 1));
+        else {
+          await press(page, mode, `[data-tile="${tile}"]`);
+          byKeys = false;
+        }
       }
-      await press(page, mode, "[data-action=check]");
+      if (mode === "keyboard" && byKeys) await page.keyboard.press("Enter");
+      else await press(page, mode, "[data-action=check]");
       return;
     }
     case "translate-type.l1-l2":
@@ -261,11 +264,17 @@ export const answer = async (page: Page, ex: Exercise, mode: Mode): Promise<void
     }
     case "whole-parts": {
       // Each of the word's parts picked (ADR 0152): a number key toggles a tile, as a tap does.
+      let byKeys = true;
       for (const part of ex.solution) {
         if (mode === "keyboard" && part < 9) await page.keyboard.press(String(part + 1));
-        else await press(page, mode, `[data-lesson-player] [data-part-option="${part}"]`);
+        else {
+          await press(page, mode, `[data-lesson-player] [data-part-option="${part}"]`);
+          byKeys = false;
+        }
       }
-      await press(page, mode, "[data-action=check]");
+      // Picked by keys, plain Enter checks, never presses the part the focus was on.
+      if (mode === "keyboard" && byKeys) await page.keyboard.press("Enter");
+      else await press(page, mode, "[data-action=check]");
       return;
     }
     case "vocalize-build": {
