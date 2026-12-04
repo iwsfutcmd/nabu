@@ -16,6 +16,11 @@ section and push whenever a step is done; delete this file in the commit that la
   the owner stopped version 6). A Modal route was added for such days: .github/workflows/audio-modal.yml runs
   pipeline/modal/audio_gpu.py on a T4 (its docstring says how). Next: the owner adds the repository secrets
   MODAL_TOKEN_ID and MODAL_TOKEN_SECRET, then `start` for mr; whichever of Kaggle and Modal runs first, stop the other.
+- 2026-12-04, 00:23: the Modal run is **done** (main at 13a26d2c, 111 minutes, 1,054 clips, exit 0); the old
+  workflow's sync put index.yaml, the clips and report.txt on the branch `audio-mr` (unreviewed transport). Next:
+  "How to bring the clips back" from that branch (`git fetch origin audio-mr`, then `git checkout FETCH_HEAD --
+  courses/mr/audio`), then delete the branch. The workflow was then replaced by a control API that a session calls
+  itself (pipeline/modal/audio_gpu.py, audio.sh); a later run's clips come with `audio.sh clips mr <dir>`.
 
 ## What was decided
 
