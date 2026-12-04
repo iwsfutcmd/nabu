@@ -200,6 +200,27 @@
   -webkit-line-clamp: 2;
 }
 
+/* What grammar a lesson brings in (its endings, prefixes, particles), after its words: small and apart (S11). */
+.previewGrammar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--nabu-space-1) var(--nabu-space-2);
+  font-size: 0.875rem;
+  color: var(--nabu-color-muted);
+}
+
+.previewGrammarName {
+  font-weight: 700;
+}
+
+.grammarChip {
+  padding-block: 0;
+  padding-inline: var(--nabu-space-2);
+  border: 1px solid var(--nabu-color-border);
+  border-radius: var(--nabu-radius-tile);
+}
+
 .back {
   color: var(--nabu-color-accent);
 }

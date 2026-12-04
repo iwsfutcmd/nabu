@@ -3,7 +3,8 @@
  * - each unit says its number, title, level and how many of its lessons and stories are done;
  * - lessons are numbered within their unit, and where the path is out of sight (the tab's title)
  *   a lesson is "Unit 2, lesson 1";
- * - a lesson's preview shows each new word with its meaning under it, as a card glosses it;
+ * - a lesson's preview shows each new word with its meaning under it, as a card glosses it, and after
+ *   them, small and apart, the endings and other grammar it brings in by their gloss labels (3SG, EZ);
  * - a drill's unit, which has no title, is "Extra practice";
  * - an alphabet row says who it is for and that the units don't wait for it, and shows each letter
  *   with its Latin spelling.
@@ -91,6 +92,21 @@ test.describe("the course path", { tag: "@keyboard-only" }, () => {
       await expect(item.locator(`[data-nabu-text][data-orthography="${course.orthography}"]`)).toHaveText(surfaceOf(form));
       if (gloss !== undefined) await expect(item.locator('[data-nabu-text][lang="en-Latn"]')).toHaveText(surfaceOf(cardGloss(gloss)));
     }
+
+    // A lesson that brings in endings shows them after its words by their labels, each label once; never a zero.
+    const grammarOf = (introduces: readonly string[]): string[] => [
+      ...new Set(
+        introduces.flatMap((id) => {
+          const lexeme = id.startsWith("lexeme:") ? lexemeOf(course, id) : undefined;
+          return lexeme === undefined || lexeme.forms?.[course.orthography] !== undefined || lexeme.zero === true || lexeme.label === undefined ? [] : [lexeme.label];
+        }),
+      ),
+    ];
+    const ending = first.entries.find((e) => e.kind !== "story" && grammarOf(e.node.introduces).length > 0);
+    if (ending === undefined) throw new Error("fa's first unit brings in endings");
+    const grammar = page.locator(`[data-lesson="${ending.node.id}"] [data-preview-grammar]`);
+    await expect(grammar).toHaveAttribute("aria-label", "Grammar");
+    await expect(grammar.locator("[data-gloss-label]")).toHaveText(grammarOf(ending.node.introduces));
 
     // The numbers drill comes last, under a heading of its own.
     const drill = sections.last();

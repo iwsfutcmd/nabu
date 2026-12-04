@@ -20,11 +20,11 @@ const Abbr = ({ abbr, name }: { readonly abbr: string; readonly name: string | u
   </abbr>
 );
 
-/** A label as its abbreviations, each named. */
-const Label = ({ label }: { readonly label: string }): JSX.Element => {
+/** A bound lexeme's gloss label (3SG, PRS) as its abbreviations in small capitals, each named. */
+export const GlossLabel = ({ label, className }: { readonly label: string; readonly className?: string | undefined }): JSX.Element => {
   const t = useTranslator();
   return (
-    <span className={styles.lineLabel} dir="ltr">
+    <span className={className === undefined ? styles.lineLabel : `${styles.lineLabel} ${className}`} dir="ltr" data-gloss-label={label}>
       {labelParts(label).map((p, k) =>
         "sign" in p ? (
           <Fragment key={k}>{p.sign}</Fragment>
@@ -58,7 +58,7 @@ const Cell = ({ cell, first, ruby, marks }: { readonly cell: LeipzigCell; readon
         {cell.gloss.map((g, k) => (
           <Fragment key={k}>
             {k > 0 && "."}
-            {"label" in g ? <Label label={g.label} /> : <T text={g.meaning} />}
+            {"label" in g ? <GlossLabel label={g.label} /> : <T text={g.meaning} />}
           </Fragment>
         ))}
       </span>
