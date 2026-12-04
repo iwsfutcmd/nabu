@@ -336,7 +336,9 @@ A token whose base is in its citation cell checks the lexeme's lemma the same wa
 - **Pinned forms that a rule gives are removed** by a CLI (`nabu forms prune ../lexicons/apc`, writing with
   `nabu.yamlio`), never by hand: each form whose cell the rules give with every spelling it pins. A form the
   rules give only in a context a rule reads (hbo's pause) counts where every token of its cell in the courses that use
-  the lexicon stands in that context; a copy is compared in every orthography and marked layer of the language. The check
+  the lexicon stands in that context; a copy is compared in every orthography and marked layer of the language.
+  A pinned stem held before a suffix (`before`) is no cell's form, so it is tried instead: taken out of a copy of
+  the lexicon, it goes where every course token is still accounted for without it. The check
   that nothing a learner sees changes: `pnpm bundles` leaves `apps/web/public/bundles` byte for byte (pinned
   forms are not shipped, so a diff means a rule changed a token's surface, which the compiler never does:
   tokens stay the text); `nabu audio generate ../courses/apc --check` finds no clip stale (clips' inputs

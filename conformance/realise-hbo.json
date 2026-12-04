@@ -9887,6 +9887,198 @@
         }
       },
       "note": "קָ֫רָא qā́rāʾ (Gen 1:5, before an accented first syllable): nesiga moves the stress back a syllable (accent `retract`; JM § 31c; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/prep/plural-series",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:el",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sfx-2ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אֵלֶ֫+יךָ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "אֵלֶיךָ ʾēlêḵā: אֶל takes the plural noun's suffixes (class plural-series; JM § 103m; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/prep/plural-series-reduction",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:el",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sfx-3mp"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אֲלֵ+יהֶ֫ם",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            },
+            {
+              "rule": "rule:hbo-reduction",
+              "branch": "propretonic"
+            }
+          ]
+        }
+      },
+      "note": "אֲלֵיהֶם ʾălêhem: the heavy suffix takes the stress, and the tsere two before it reduces, a guttural's to hataf patah (JM §§ 30, 103m; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/prep/plural-series-stem",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:al",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sfx-3ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "עָלָ֫+יו",
+          "status": "listed",
+          "steps": []
+        }
+      },
+      "note": "עָלָיו ʿālāw: עַל's stem before a suffix, listed (its pretonic qamets: JM § 103m; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/prep/plural-series-pause",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:ahar",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sfx-2fs"
+          }
+        ],
+        "context": [
+          "pause"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אַחֲרָ֫+יִך",
+          "status": "listed",
+          "steps": [
+            {
+              "rule": "rule:hbo-pause",
+              "branch": "lengthening"
+            }
+          ]
+        }
+      },
+      "note": "אַחֲרָ֫יִךְ ʾaḥărā́yiḵ: -ayiḵ in pause, the patah lengthened (JM §§ 32c, 103n; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/prep/geminate",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:im.with",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sfx-2ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "עִםְּ+ךָ֫",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-geminate",
+              "branch": "suffix"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "עִמְּךָ ʿimməḵā: a preposition of a geminate root doubles its last letter before a suffix (class geminate-prep; JM § 103i; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/prep/geminate-heavy",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:im.with",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sfx-3mp"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "עִםָּ+הֶ֫ם",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-geminate",
+              "branch": "suffix"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "עִמָּהֶם ʿimmāhem: with the light prepositions' -āhem (JM §§ 103b, 103i; REVIEW)."
     }
   ]
 }

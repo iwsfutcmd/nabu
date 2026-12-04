@@ -360,6 +360,26 @@ The vowel of a pausal yiqtol (תִּרְצָח, תִּנְאָף, אֶחְסָר
 already. Not done: pausal shifts of other vowels (a shewa restored to a full vowel: גְּזֹ֫רוּ beside גִּזְרוּ, JM §
 32d), which are still pinned.
 
+## Prepositions with suffixes (2026-12-04)
+
+Two classes, each a lexical feature the rules read (JM § 103; all REVIEW):
+
+- **plural-series** (אֶל, עַל, אַחַר): the preposition takes the plural noun's suffixes, each an allomorph of its
+  suffix after the class: -ay, -êḵā, -ayiḵ, -āw, -êhā, -ênû, -êḵem, -êhem (אֵלַי, אֵלֶיךָ, אֵלָיו, אֲלֵיהֶם). The heavy
+  suffixes take the stress and the stem's vowel two before it reduces, a guttural's tsere to hataf patah too
+  (`rule:hbo-reduction` on the class). Pause lengthens -ay and -ayiḵ (אֵלָ֫י, אַחֲרָ֫יִךְ). עַל and אַחַר keep a listed
+  stem before any suffix (עָל, the pretonic qamets the rules do not write yet; אַחֲר, as אַחֲרֵי).
+- **geminate-prep** (עִם, with light-prep): its last letter doubled before a suffix (`rule:hbo-geminate|suffix`: עִמִּי,
+  עִמְּךָ, עִמּוֹ, עִמָּהֶם), the light prepositions' series on it.
+- The rest are listed, each with its section: הִנֵּה's הִנְנִי, הִנֵּנִי, הִנֶּנִּי (§ 102k), מִן's מִמֶּנִּי, מִמֶּנּוּ (§ 103d),
+  אַיֶּכָּה (§ 102j), כָּמוֹךָ (§ 103j). The class suffix-hem went: עִמָּהֶם is the light prepositions' -āhem.
+- בֵּינִי וּבֵינֶךָ (u13) ends its phrase, as at Gen 17:2's atnah, and is labelled pause: the pause rule gives -éḵā.
+
+`nabu forms prune` now also tries each pinned stem held before a suffix (`before`): it takes them out of a copy
+of the lexicon, checks every course token against it, and keeps the stems of any lexeme a token then needs. It took
+twelve, among them מְאֹדֶךָ and יְחִידְךָ (the pause rule) and אָבִי's four stems (its free stem אָבִי stays). Pinned
+tokens: 629 before, 543 after; listed 74 before, 99 after.
+
 ## Sources
 
 Joüon and Muraoka (2011), pages as printed: § 7 (p. 43), § 8e (p. 47), § 13 (p. 53), § 18i (p. 69), § 19c (p. 76),

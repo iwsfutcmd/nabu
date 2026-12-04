@@ -27,8 +27,6 @@ lexemes:
   gloss: {en: 'lord, master; (אֲדֹנִי) sir'}
   form: אָדוֹן
   spelled: {hbo-Hebr/tiberian: [אָדוֹן]}
-  forms:
-  - {feats: {Number: Sing}, form: אֲדֹנִ, before: {startsIn: "י"}, status: pinned}
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [אֲדֹנִ]}}
 - id: lexeme:ah
@@ -51,11 +49,12 @@ lexemes:
 - id: lexeme:ahar
   pos: ADP
   gloss: {en: after; behind}
+  classes: [plural-series]
   form: אַחַר
   spelled: {hbo-Hebr/tiberian: [אַחַר]}
   forms:
   - {form: אַחֲרֵי, status: pinned, free: true}
-  - {form: "אַחֲרָ\u05ABיִ", before: {startsIn: "ך"}, status: pinned}
+  - {form: אַחֲר, before: {startsIn: ".*"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # its stem before the suffixes, as אַחֲרֵי (JM § 103n; REVIEW)
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [אַחֲרָיִ, אַחֲרֵי]}}
 - id: lexeme:ahav
@@ -77,8 +76,6 @@ lexemes:
   gloss: {en: sister}
   form: אָחוֹת
   spelled: {hbo-Hebr/tiberian: [אָחוֹת]}
-  forms:
-  - {feats: {Number: Sing}, form: אֲחֹתִ, before: {startsIn: "י"}, status: pinned}
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [אֲחֹתִ]}}
 - id: lexeme:akh
@@ -100,13 +97,11 @@ lexemes:
 - id: lexeme:al
   pos: ADP
   gloss: {en: 'on, upon; over; about, concerning'}
+  classes: [plural-series]
   form: עַל
   spelled: {hbo-Hebr/tiberian: [עַל]}
   forms:
-  - {form: עָלֶי, before: {startsIn: "ה\u05BC"}, status: pinned}
-  - {form: עָלָי, before: {startsIn: "ـ"}, status: pinned}
-  allomorphs:
-  - {spelled: {hbo-Hebr/tiberian: [עָלָי, עָלֶי]}}
+  - {form: עָל, before: {startsIn: ".*"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # its stem before the suffixes, the qamets pretonic (עָלַי, עָלָיו, עֲלֵיהֶם: JM § 103m; REVIEW)
 - id: lexeme:al.neg
   pos: PART
   feats: {Polarity: Neg}
@@ -250,10 +245,6 @@ lexemes:
   spelled: {hbo-Hebr/tiberian: [אָב]}
   forms:
   - {feats: {Number: Sing}, form: אָבִי, status: pinned, free: true}
-  - {feats: {Number: Sing}, form: אָבִי, before: {startsIn: "נ"}, status: pinned}
-  - {feats: {Number: Sing}, form: אָבִי, before: {startsIn: "ך"}, status: pinned}
-  - {feats: {Number: Sing}, form: אָבִי, before: {startsIn: "ך\u05B8"}, status: pinned}
-  - {feats: {Number: Sing}, form: אָבִי, before: {startsIn: "ـ"}, status: pinned}
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [אָבִי]}}
 - id: lexeme:avraham
@@ -274,7 +265,7 @@ lexemes:
   classes: [suffix-plene]
   spelled: {hbo-Hebr/tiberian: [אֵי]}
   forms:
-  - {form: "אַיֶּ\u05AB", before: {startsIn: "ך\u05B8"}, status: pinned}
+  - {form: "אַיֶּ\u05AB", before: {startsIn: "ך\u05B8"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 102j: אַיֶּכָּה (REVIEW)
 - id: lexeme:ayin.eye
   pos: NOUN
   feats: {Gender: Fem}
@@ -428,8 +419,6 @@ lexemes:
   gloss: {en: 'between (בֵּין X וּבֵין Y: between X and Y)'}
   form: בֵין
   spelled: {hbo-Hebr/tiberian: [בֵּין]}
-  forms:
-  - {form: בֵינֶ, before: {startsIn: "ך\u05B8"}, status: pinned}
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [בֵּינִ, בֵינֵ, בֵינֶ]}}
 - id: lexeme:bi
@@ -571,15 +560,9 @@ lexemes:
 - id: lexeme:el
   pos: ADP
   gloss: {en: 'to, toward (written אֶל־, joined to the next word)'}
+  classes: [plural-series]
   form: אֵל
   spelled: {hbo-Hebr/tiberian: [אֵל]}
-  forms:
-  - {form: אֵלַ, before: {startsIn: "י"}, status: pinned}
-  - {form: אֵלֶי, before: {startsIn: "ך\u05B8"}, status: pinned}
-  - {form: אֲלֵי, before: {startsIn: "ם"}, status: pinned}
-  - {form: אֵלָי, before: {startsIn: "ـ"}, status: pinned}
-  allomorphs:
-  - {spelled: {hbo-Hebr/tiberian: [אֵלֶי, אֵלָי, אֲלֵי]}}
 - id: lexeme:eli
   pos: PROPN
   gloss: {en: Eli (the priest at Shiloh)}
@@ -899,7 +882,6 @@ lexemes:
   spelled: {hbo-Hebr/tiberian: [הַר]}
   forms:
   - {feats: {Number: Plur}, form: הָרִים, status: pinned}
-  - {feats: {Number: Sing}, form: "הָ\u05ABרָ", before: {startsIn: "ה"}, status: pinned}
 - id: lexeme:harag
   pos: VERB
   gloss: {en: to kill}
@@ -1059,10 +1041,10 @@ lexemes:
   form: הִנֵּה
   spelled: {hbo-Hebr/tiberian: [הִנֵּה]}
   forms:
-  - {form: הִנֵּ, before: {startsIn: "י"}, status: pinned, free: true}
-  - {form: הִנְ, before: {startsIn: "י"}, status: pinned, free: true}
-  - {form: הִנֵּנִ, before: {startsIn: "י"}, status: pinned, free: true}
-  - {form: "הִנֶּ\u05ABנִּ", before: {startsIn: "י"}, status: pinned, free: true}
+  - {form: הִנֵּ, before: {startsIn: "י"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}, free: true}  # JM § 102k: הִנְנִי, in pause הִנֵּנִי, and הִנֶּנִּי (REVIEW)
+  - {form: הִנְ, before: {startsIn: "י"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}, free: true}  # JM § 102k: הִנְנִי, in pause הִנֵּנִי, and הִנֶּנִּי (REVIEW)
+  - {form: הִנֵּנִ, before: {startsIn: "י"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}, free: true}  # JM § 102k: הִנְנִי, in pause הִנֵּנִי, and הִנֶּנִּי (REVIEW)
+  - {form: "הִנֶּ\u05ABנִּ", before: {startsIn: "י"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}, free: true}  # JM § 102k: הִנְנִי, in pause הִנֵּנִי, and הִנֶּנִּי (REVIEW)
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [הִנֵּ, הִנְ]}}
   - {spelled: {hbo-Hebr/tiberian: [הִנֵּנִ, הִנֶּנִּ]}}
@@ -1170,17 +1152,8 @@ lexemes:
   pos: ADP
   gloss: {en: 'with (with suffixes עִמִּי ''with me'', עִמְּךָ ''with you'')'}
   form: עִם
-  classes: [suffix-hem]
+  classes: [light-prep, geminate-prep]
   spelled: {hbo-Hebr/tiberian: [עִם]}
-  forms:
-  - {form: עִמִּ, before: {startsIn: "י"}, status: pinned}
-  - {form: עִמָּ, before: {startsIn: "ך"}, status: pinned}
-  - {form: עִמָּ, before: {startsIn: "כ\u05B6"}, status: pinned}
-  - {form: עִמְּ, before: {startsIn: "ך\u05B8"}, status: pinned}
-  - {form: עִמָּ, before: {startsIn: "ם"}, status: pinned}
-  - {form: עִמָּ, before: {startsIn: "נ"}, status: pinned}  # REVIEW (closed-first track): the stem before the suffix's plain shape, as the lexicon keys them: עִמָּנוּ
-  allomorphs:
-  - {spelled: {hbo-Hebr/tiberian: [עִמָּ, עִמְּ, עִמִּ]}}
 - id: lexeme:immad
   pos: ADP
   gloss: {en: 'with (only with suffixes: עִמָּדִי ''with me'')'}
@@ -1310,7 +1283,7 @@ lexemes:
   form: כְמוֹ
   spelled: {hbo-Hebr/tiberian: [כְּמוֹ]}
   forms:
-  - {form: כָמוֹ, before: {startsIn: "ך\u05B8"}, status: pinned}
+  - {form: כָמוֹ, before: {startsIn: "ך\u05B8"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 103j: כָּמוֹךָ (REVIEW)
 - id: lexeme:ken
   pos: ADV
   gloss: {en: 'so, thus; rightly'}
@@ -1571,8 +1544,6 @@ lexemes:
   gloss: {en: 'very; (as a noun) strength, might'}
   form: מְאֹד
   spelled: {hbo-Hebr/tiberian: [מְאֹד]}
-  forms:
-  - {form: מְאֹדֶ, before: {startsIn: "ך\u05B8"}, status: pinned}
 - id: lexeme:mi
   pos: PRON
   feats: {PronType: Int}
@@ -1592,8 +1563,8 @@ lexemes:
   form: מִן
   spelled: {hbo-Hebr/tiberian: [מִן]}
   forms:
-  - {form: מִמֶּ, before: {startsIn: "ـ"}, status: pinned}
-  - {form: מִמֶּנִּ, before: {startsIn: "י"}, status: pinned}  # REVIEW (closed-first track): the stem before the suffix's plain shape, as the lexicon keys them: מִמֶּנִּי (JM § 103)
+  - {form: מִמֶּ, before: {startsIn: "ـ"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 103d: מִמֶּנִּי, מִמֶּנּוּ, the stem with its energic nun (REVIEW)
+  - {form: מִמֶּנִּ, before: {startsIn: "י"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 103d: מִמֶּנִּי, מִמֶּנּוּ, the stem with its energic nun (REVIEW)
   allomorphs:
   - {form: "מ\u05B5", before: {startsIn: "{GR}*"}, spelled: {hbo-Hebr/tiberian: [מֵ]}}  # JM § 103c-d: before a guttural or ר
   - {form: "מ\u05B4", before: {startsIn: "{NG}*"}, spelled: {hbo-Hebr/tiberian: [מִ]}}  # joined, the next letter doubled (rule:hbo-min)
@@ -2037,7 +2008,6 @@ lexemes:
   spelled: {hbo-Hebr/tiberian: [קוּם]}
   forms:
   - {feats: {VerbForm: Inf}, spelled: {hbo-Hebr/tiberian: [קוּמֶ]}, status: pinned}
-  - {feats: {VerbForm: Inf}, form: קוּמֶ, before: {startsIn: "ך\u05B8"}, status: pinned}
 - id: lexeme:raah
   pos: VERB
   gloss: {en: to see}
@@ -2182,8 +2152,6 @@ lexemes:
   gloss: {en: wages; fare}
   form: שָׂכָר
   spelled: {hbo-Hebr/tiberian: [שָׂכָר]}
-  forms:
-  - {feats: {Number: Sing}, form: שְׂכָרָ, before: {startsIn: "ה\u05BC"}, status: pinned}
 - id: lexeme:seh
   pos: NOUN
   gloss: {en: 'lamb, kid; one of the flock'}
@@ -2201,6 +2169,7 @@ lexemes:
   feats: {Number: Plur, Person: '1', PronType: Prs}
   gloss: {en: 'our; us (the suffix -ēnû, -nû)'}
   allomorphs:
+  - {form: "ـ\u05B5ינ\u05A4ו\u05BC", after: {class: plural-series}}  # עָלֵינוּ (the plural noun's series: JM § 103m, P1)
   - {form: "ـ\u05B8\u05ABנו\u05BC", after: {class: light-prep}}  # לָנוּ (JM § 103b)
   - {form: "ـ\u05B5\u05ABנו\u05BC", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
   - {form: "ـ\u05B5\u05ABנו\u05BC", after: {endsIn: "{CLOSE}{SDOT}"}}  # REVIEW: the same after a final שׁ or שׂ
@@ -2211,6 +2180,7 @@ lexemes:
   feats: {Number: Sing, Person: '1', PronType: Prs}
   gloss: {en: 'my; me (the suffix -î, -nî)'}
   allomorphs:
+  - {form: "ـ\u05B7י", after: {class: plural-series}}  # אֵלַי (the plural noun's series: JM § 103m, P1)
   - {form: "ـ\u05B4י", after: {class: light-prep}}  # בִּי, לִי (JM § 103b)
   - {form: "ـ\u05B4י", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
   - {form: "ـ\u05B4י", after: {endsIn: "{CLOSE}{SDOT}"}}  # REVIEW: the same after a final שׁ or שׂ
@@ -2227,6 +2197,7 @@ lexemes:
   feats: {Gender: Fem, Number: Sing, Person: '2', PronType: Prs}
   gloss: {en: 'your; you (said to a woman: the suffix -ēḵ, -ḵ)'}
   allomorphs:
+  - {form: "ـ\u05B7\u05ABי\u05B4ך", after: {class: plural-series}}  # אֵלַיִךְ (the plural noun's series: JM § 103m, P1)
   - {form: "ـ\u05B8ך", after: {class: light-prep}}  # לָךְ (JM § 103b)
   - {form: "ـ\u05B5ך", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
   - {form: "ـ\u05B5ך", after: {endsIn: "{CLOSE}{SDOT}"}}  # REVIEW: the same after a final שׁ or שׂ
@@ -2237,6 +2208,7 @@ lexemes:
   feats: {Gender: Masc, Number: Plur, Person: '2', PronType: Prs}
   gloss: {en: 'your; you (said to several people: the suffix -ḵem)'}
   allomorphs:
+  - {form: "ـ\u05B5יכ\u05B6ם", after: {class: plural-series}}  # אֲלֵיכֶם (the plural noun's series: JM § 103m, P1)
   - {form: "כ\u05B6ם", after: {with: ['lexeme:et']}}  # אֶתְכֶם (JM § 103k)
   - {form: "ـ\u05B8כ\u05B6ם", after: {class: light-prep}}  # לָכֶם (JM § 103b)
   - {form: "ـ\u05B0כ\u05B6ם", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
@@ -2248,6 +2220,7 @@ lexemes:
   feats: {Gender: Masc, Number: Sing, Person: '2', PronType: Prs}
   gloss: {en: 'your; you (said to a man: the suffix -ḵā)'}
   allomorphs:
+  - {form: "ـ\u05B6יך\u05B8\u05A4", after: {class: plural-series}}  # אֵלֶיךָ (the plural noun's series: JM § 103m, P1)
   - {form: "ـ\u05B0ך\u05B8", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
   - {form: "ـ\u05B0ך\u05B8", after: {endsIn: "{CLOSE}{SDOT}"}}  # REVIEW: the same after a final שׁ or שׂ
   - {form: "כ\u05B8\u05BCה", after: {class: suffix-plene}, spelled: {hbo-Hebr/tiberian: [כה]}}
@@ -2261,6 +2234,7 @@ lexemes:
   feats: {Gender: Fem, Number: Sing, Person: '3', PronType: Prs}
   gloss: {en: 'her; it (f.) (the suffix -āh, -hā)'}
   allomorphs:
+  - {form: "ـ\u05B6יה\u05B8\u05A4", after: {class: plural-series}}  # עָלֶיהָ (the plural noun's series: JM § 103m, P1)
   - {form: "ـ\u05B8ה\u05BC", after: {class: light-prep}}  # לָהּ, בָּהּ (JM § 103b)
   - {form: "ـ\u05B8ה\u05BC", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
   - {form: "ـ\u05B8ה\u05BC", after: {endsIn: "{CLOSE}{SDOT}"}}  # REVIEW: the same after a final שׁ or שׂ
@@ -2272,13 +2246,13 @@ lexemes:
   feats: {Gender: Masc, Number: Plur, Person: '3', PronType: Prs}
   gloss: {en: 'their; them (the suffix -ām, -hem)'}
   allomorphs:
+  - {form: "ـ\u05B5יה\u05B6ם", after: {class: plural-series}}  # אֲלֵיהֶם (the plural noun's series: JM § 103m, P1)
   - {form: "ـ\u05B8ם", after: {class: light-prep, with: ['lexeme:et']}}  # אֹתָם (JM § 103k)
   - {form: "ـ\u05B8ם", after: {class: light-prep, with: ['lexeme:be']}}  # בָּם, the course's (beside בָּהֶם: JM § 103b)
   - {form: "ـ\u05B8ה\u05B6ם", after: {class: light-prep}}  # לָהֶם (JM § 103b)
   - {form: "ـ\u05B8ם", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
   - {form: "ـ\u05B8ם", after: {endsIn: "{CLOSE}{SDOT}"}}  # REVIEW: the same after a final שׁ or שׂ
   - {form: "ה\u05B6ם", after: {endsIn: "{L}{TSE}י"}, spelled: {hbo-Hebr/tiberian: [הם]}}
-  - {form: "ה\u05B6ם", after: {class: suffix-hem}, spelled: {hbo-Hebr/tiberian: [הם]}}
   - {form: "ם", spelled: {hbo-Hebr/tiberian: [ם]}}
 - id: lexeme:sfx-3ms
   pos: PRON
@@ -2286,6 +2260,7 @@ lexemes:
   feats: {Gender: Masc, Number: Sing, Person: '3', PronType: Prs}
   gloss: {en: 'his; him (the suffix -ô, -w, -hû)'}
   allomorphs:
+  - {form: "ـ\u05B8\u05ABיו", after: {class: plural-series}}  # אֵלָיו, עָלָיו (the plural noun's series: JM § 103m, P1)
   - {form: "ו", after: {endsIn: "{L}{FULL}י"}, spelled: {hbo-Hebr/tiberian: [ו]}}
   - {form: "ה\u05A4ו\u05BC", after: {endsIn: ".{TSE}"}, spelled: {hbo-Hebr/tiberian: [הו]}}
   - {form: "ה\u05A4ו\u05BC", after: {endsIn: ".{QIB}"}, spelled: {hbo-Hebr/tiberian: [הו]}}
@@ -2379,8 +2354,6 @@ lexemes:
   gloss: {en: Shechem}
   form: שְׁכֶם
   spelled: {hbo-Hebr/tiberian: [שְׁכֶם]}
-  forms:
-  - {form: "שְׁכֶ\u05ABמָ", before: {startsIn: "ה"}, status: pinned}
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [שְׁכֶמָ]}}
 - id: lexeme:shem
@@ -2634,8 +2607,6 @@ lexemes:
   gloss: {en: 'only, only one'}
   form: יָחִיד
   spelled: {hbo-Hebr/tiberian: [יָחִיד]}
-  forms:
-  - {feats: {Gender: Masc, Number: Sing}, form: יְחִידְ, before: {startsIn: "ך\u05B8"}, status: pinned}
 - id: lexeme:yalad
   pos: VERB
   gloss: {en: 'to bear, give birth; (passive participle) born, a child'}

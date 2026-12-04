@@ -943,6 +943,88 @@ def check_pinned(
     return out
 
 
+def _without(text: str, drop: set[tuple[str, int]]) -> str:
+    """lexemes.yaml's text with the forms `drop` names (lexeme, index among its `forms`) taken out,
+    each one line of its entry's `forms`; an emptied `forms:` goes too."""
+    lines = text.split("\n")
+    out: list[str] = []
+    entry: str | None = None
+    index = -1
+    in_forms = False
+    for line in lines:
+        if line.startswith("- id: "):
+            entry, index, in_forms = line[len("- id: ") :].strip(), -1, False
+        elif line == "  forms:":
+            in_forms, index = True, -1
+        elif in_forms and line.startswith("  - "):
+            index += 1
+            if (entry, index) in drop:
+                continue
+        elif not line.startswith("    ") and not line.startswith("  #"):
+            in_forms = False
+        out.append(line)
+    # An emptied `forms:` goes too (comments between its items do not count as items).
+    cleaned: list[str] = []
+    for i, line in enumerate(out):
+        rest = [x for x in out[i + 1 :] if not x.startswith("  #")]
+        if line == "  forms:" and not (rest and rest[0].startswith("  - ")):
+            continue
+        cleaned.append(line)
+    return "\n".join(cleaned)
+
+
+def _unneeded_stems(
+    folder: Path,
+    text: str,
+    drop: set[tuple[str, int]],
+    sites: list[Site],
+    profiles: Mapping[str, OrthographyProfile],
+    cli: CoreCli,
+) -> set[tuple[str, int]]:
+    """The pinned forms that hold only before what follows them (`before`: a stem before a suffix)
+    which no token of the courses needs: each is taken out of a copy of the lexicon, the tokens are
+    checked against it (`check_tokens`), and a lexeme some token of which the rules no longer give
+    keeps its stems; again, until every token is given. prune's own copy test passes over such a
+    stem (it is no cell's form), so this is how the rules' stems replace pinned ones."""
+    import shutil
+    import tempfile
+
+    from nabu.lexicon import load_language
+
+    if not sites:
+        return set()
+    loaded = cast(dict[str, Any], yaml.safe_load(text) or {})
+    entries = cast(list[dict[str, Any]], loaded.get("lexemes") or [])
+    candidates = {
+        (str(e["id"]), i)
+        for e in entries
+        for i, f in enumerate(cast(list[dict[str, Any]], e.get("forms") or []))
+        if f.get("status") == "pinned" and f.get("before") is not None and (e["id"], i) not in drop
+    }
+    while candidates:
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = Path(tmp) / folder.name
+            shutil.copytree(folder, copy)
+            (copy / "lexemes.yaml").write_text(_without(text, drop | candidates), encoding="utf-8")
+            lang, errors = load_language(copy.parent, copy.name)
+            if lang is None:
+                raise ValueError("; ".join(e.message for e in errors))
+            report = check_tokens(lang, sites, profiles, cli)
+        if report is None:
+            return set()
+        needed = {
+            str(w["lexeme"])
+            for c in report.checks
+            if c.verdict == "unaccounted"
+            for w in c.site.written
+        }
+        kept = {(lx, i) for lx, i in candidates if lx in needed}
+        if not kept:
+            return candidates
+        candidates -= kept
+    return candidates
+
+
 def course_sites(
     folder: Path, profiles: Mapping[str, OrthographyProfile], cli: CoreCli
 ) -> list[Site]:
@@ -984,7 +1066,8 @@ def prune(
     path = folder / "lexemes.yaml"
     text = path.read_text(encoding="utf-8")
     before = cast(dict[str, Any], yaml.safe_load(text))
-    pinned = check_pinned(lang, course_sites(folder, profiles, cli), profiles, cli)
+    sites = course_sites(folder, profiles, cli)
+    pinned = check_pinned(lang, sites, profiles, cli)
     drop = {(p.lexeme, p.index) for p in pinned if p.redundant and p.spelled_only}
     # A copy of the rules' own form goes too, where at most one other free form of its cell
     # stays: that one then stands beside the rules' form (core `realise`), as the copy and it did;
@@ -1007,36 +1090,14 @@ def prune(
         if len(others) <= 1:
             drop.add((p.lexeme, p.index))
 
+    drop |= _unneeded_stems(folder, text, drop, sites, profiles, cli)
+
     def key(p: Pinned) -> str:
         return f"{p.lexeme}|form:" + ";".join(f"{k}={v}" for k, v in sorted(p.feats.items()))
 
     removed = [key(p) for p in pinned if (p.lexeme, p.index) in drop]
     kept = [key(p) for p in pinned if (p.lexeme, p.index) not in drop]
-    lines = text.split("\n")
-    out: list[str] = []
-    entry: str | None = None
-    index = -1
-    in_forms = False
-    for line in lines:
-        if line.startswith("- id: "):
-            entry, index, in_forms = line[len("- id: ") :].strip(), -1, False
-        elif line == "  forms:":
-            in_forms, index = True, -1
-        elif in_forms and line.startswith("  - "):
-            index += 1
-            if (entry, index) in drop:
-                continue
-        elif not line.startswith("    ") and not line.startswith("  #"):
-            in_forms = False
-        out.append(line)
-    # An emptied `forms:` goes too (comments between its items do not count as items).
-    cleaned: list[str] = []
-    for i, line in enumerate(out):
-        rest = [x for x in out[i + 1 :] if not x.startswith("  #")]
-        if line == "  forms:" and not (rest and rest[0].startswith("  - ")):
-            continue
-        cleaned.append(line)
-    result = "\n".join(cleaned)
+    result = _without(text, drop)
     after = cast(dict[str, Any], yaml.safe_load(result))
     expected: list[dict[str, Any]] = []
     for e in cast(list[dict[str, Any]], before["lexemes"]):

@@ -192,7 +192,8 @@ classes:
 - {id: alef-quiescent-verb, pos: VERB, notes: {en: 'REVIEW: אָמַר''s infinitive after לְ: לֵאמֹר (JM § 73f).'}}
 - {id: suffix-plene, pos: ADV, notes: {en: 'REVIEW: the course writes this word with the 2ms suffix''s plene ketiv -ḵâ (אַיֶּכָּה, Gn 3:9: JM § 94h n. 4).'}}
 - {id: light-prep, pos: ADP, notes: {en: 'REVIEW: the prepositions written on their word (בְּ, לְ): before a suffix, the singular noun''s series on the bare letter: -î (בִּי, לִי), -ḵā (לְךָ), -ô (לוֹ), and qamets before the others (לָךְ, לָהּ, לָנוּ, לָכֶם, לָהֶם): JM § 103b, P1.'}}
-- {id: suffix-hem, pos: ADP, notes: {en: 'REVIEW: the 3mp suffix -hem where -m would also do (עִמָּהֶם beside עִמָּם: JM § 103).'}}
+- {id: plural-series, pos: ADP, notes: {en: 'REVIEW: a preposition that takes the suffixes of the plural noun (אֵלַי, אֵלֶיךָ, אֵלָיו, עָלֶיהָ, אֲלֵיהֶם: JM § 103m, P1).'}}
+- {id: geminate-prep, pos: ADP, notes: {en: 'REVIEW: a preposition of a root whose last two radicals are alike (עִם < עמם): its last letter doubled before a suffix (עִמִּי, עִמְּךָ, עִמָּהֶם: JM § 103i).'}}
 - {id: plural-im, pos: NOUN, notes: {en: 'REVIEW: a noun whose plural is -îm on its stem, the stem''s vowels reduced before the stress (דְּבָרִים, קוֹלוֹת is plural-ot): stated per noun, as a singular cannot say which ending its plural takes, nor whether its stem changes otherwise (JM §§ 90, 96-97).'}}
 - {id: plural-ot, pos: NOUN, notes: {en: 'REVIEW: a noun whose plural is -ôṯ on its stem, a feminine''s -â giving way to it (מִלְחָמוֹת, אָבוֹת): stated per noun (JM §§ 90, 96-97).'}}
 - {id: geminate, pos: NOUN, notes: {en: 'REVIEW: a noun of a root whose last two radicals are alike (רָעָה < *raʿʿat-): its qamets stands where it was lengthened, and reduction leaves it (JM § 96; רָעָתָם, Jon 1:2): stated per lexeme.'}}
@@ -449,6 +450,8 @@ phonology:
 - {id: 'rule:hbo-preposition', branch: hataf, find: "{BKL}\u05B0+", before: "{L}{HQA}", to: "{BKL}\u05B8+"}
 # מִן joined to its word: the next letter doubled (מִפְּנֵי); before a guttural or ר, מֵ (its allomorph) (JM § 103c-d)
 - {id: 'rule:hbo-min', find: "מ\u05B4+{NG}*", after: ["#", "#{L}*+"], to: "מ\u05B4+{NG}\u05BC"}
+# A preposition of a geminate root doubles its last letter before a suffix (עִמִּי, עִמָּכֶם: JM § 103i). REVIEW.
+- {id: 'rule:hbo-geminate', branch: suffix, when: {class: geminate-prep}, find: "{NGU}*+", to: "{NGU}\u05BC+"}
 # A begadkefat after a silent shewa (after a short vowel) has its dagesh lene: יִשְׁכַּב, שָׁמַרְתָּ, לִשְׁתּוֹת (JM § 19);
 # in a verb only (a noun's form writes its own)
 - {id: 'rule:hbo-dagesh-lene', when: {pos: VERB}, find: "{BGD}*", after: [".{SHORT}{L}{SHVND}+", ".{SHORT}+{L}{SHVND}"], to: "{BGD}\u05BC"}
@@ -492,3 +495,8 @@ phonology:
 - {id: 'rule:hbo-reduction', branch: propretonic, when: {pos: ADJ, notClass: geminate}, beforeStress: 2, find: "{NGU}{QAM}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC"], to: "{NGU}\u05B0"}
 - {id: 'rule:hbo-reduction', branch: propretonic, when: {pos: NOUN, notClass: geminate}, beforeStress: 2, find: "{NGU}{TSE}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC"], to: "{NGU}\u05B0"}
 - {id: 'rule:hbo-reduction', branch: propretonic, when: {pos: ADJ, notClass: geminate}, beforeStress: 2, find: "{NGU}{TSE}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC"], to: "{NGU}\u05B0"}
+# The prepositions that take the plural noun's suffixes reduce as nouns do, a guttural's tsere too (אֲלֵיכֶם, עֲלֵיהֶם).
+- {id: 'rule:hbo-reduction', branch: propretonic, when: {class: plural-series}, beforeStress: 2, find: "{G}{QAM}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC"], to: "{G}\u05B2"}
+- {id: 'rule:hbo-reduction', branch: propretonic, when: {class: plural-series}, beforeStress: 2, find: "{G}{TSE}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC"], to: "{G}\u05B2"}
+- {id: 'rule:hbo-reduction', branch: propretonic, when: {class: plural-series}, beforeStress: 2, find: "{NGU}{QAM}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC"], to: "{NGU}\u05B0"}
+- {id: 'rule:hbo-reduction', branch: propretonic, when: {class: plural-series}, beforeStress: 2, find: "{NGU}{TSE}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC"], to: "{NGU}\u05B0"}
