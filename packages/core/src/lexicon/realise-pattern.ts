@@ -141,7 +141,7 @@ export const withVowel = (notation: CompiledNotation, marks: readonly string[], 
 // Patterns
 
 type BaseSpec = { readonly kind: "literal"; readonly text: string } | { readonly kind: "set"; readonly ref: string; readonly members: ReadonlySet<string> } | { readonly kind: "any"; readonly ref: string };
-type MarkSpec = { readonly kind: "none" } | { readonly kind: "exact"; readonly marks: readonly string[] } | { readonly kind: "set"; readonly ref: string; readonly members: ReadonlySet<string> } | { readonly kind: "any" };
+type MarkSpec = { readonly kind: "none" } | { readonly kind: "exact"; readonly marks: readonly string[] } | { readonly kind: "set"; readonly ref: string; readonly members: ReadonlySet<string> } | { readonly kind: "any" } | { readonly kind: "unvoiced" };
 
 export type Item =
   | { readonly kind: "letter"; readonly base: BaseSpec; readonly marks: MarkSpec; readonly ignore?: ReadonlySet<string> }
@@ -157,6 +157,7 @@ type Token =
   | { readonly kind: "boundary"; readonly optional: boolean }
   | { readonly kind: "edge" }
   | { readonly kind: "mark"; readonly mark: string }
+  | { readonly kind: "unvoiced" }
   | { readonly kind: "letter"; readonly text: string };
 
 /** Reads a pattern's tokens. A pattern is rule data, not text a learner sees: it is read by code point, as unicode-set.ts reads a set. */
@@ -199,6 +200,9 @@ const tokenize = (pattern: string, notation: CompiledNotation): Result<readonly 
     } else if (c === "*") {
       out.push({ kind: "anyMarks" });
       i++;
+    } else if (c === "\u2205") {
+      out.push({ kind: "unvoiced" });
+      i++;
     } else if (c === "+") {
       const optional = cps[i + 1] === "?";
       out.push({ kind: "boundary", optional });
@@ -220,7 +224,7 @@ const tokenize = (pattern: string, notation: CompiledNotation): Result<readonly 
 /**
  * A pattern compiled. A letter item is a literal letter, a {set} or [set] of letters, or . (any
  * letter), and then its marks: none written (no marks), literal marks (exactly those), a {set} or
- * [set] of marks (one of them), or * (any). + is a boundary, +? a boundary or none, # the edge.
+ * [set] of marks (one of them), or * (any); in `to` alone, ∅ after a copied letter takes its vowel sign off. + is a boundary, +? a boundary or none, # the edge.
  */
 export const compilePattern = (pattern: string, notation: CompiledNotation): Result<Pattern, string> => {
   const tokens = tokenize(pattern, notation);
@@ -255,6 +259,10 @@ export const compilePattern = (pattern: string, notation: CompiledNotation): Res
         if (marks.kind !== "none") return err(`literal marks after a set of marks in ${JSON.stringify(pattern)}`);
         literal.push(m.mark);
         i++;
+      } else if (m.kind === "unvoiced") {
+        if (literal.length > 0 || marks.kind !== "none") return err(`two mark specifications on one letter in ${JSON.stringify(pattern)}`);
+        marks = { kind: "unvoiced" };
+        i++;
       } else if (m.kind === "anyMarks" || (m.kind === "set" && m.set.kind === "marks")) {
         if (literal.length > 0 || marks.kind !== "none") return err(`two mark specifications on one letter in ${JSON.stringify(pattern)}`);
         marks = m.kind === "anyMarks" ? { kind: "any" } : { kind: "set", ref: `m${m.text}`, members: m.set.members };
@@ -283,6 +291,8 @@ const marksMatch = (spec: MarkSpec, marks: readonly string[]): boolean => {
       return spec.members.has(markKey(marks));
     case "any":
       return true;
+    case "unvoiced":
+      return false;
   }
 };
 
@@ -356,6 +366,8 @@ export interface CompiledRewrite {
   readonly before: readonly Pattern[];
   readonly after: readonly Pattern[];
   readonly at: "start" | "end" | undefined;
+  /** The span's first letter is the nucleus this many syllables before the stressed one (1 the pretonic). */
+  readonly beforeStress?: number;
 }
 
 /** The refs of a pattern, in order: what the n-th of each in `to` copies. */
@@ -372,6 +384,7 @@ export const checkRewrite = (rw: CompiledRewrite): readonly string[] => {
   const errors: string[] = [];
   if ((rw.to === undefined) === (rw.map === undefined)) errors.push("a rewrite has `to` or `map`, one of them");
   if (rw.find.some((i) => i.kind === "edge")) errors.push("`find` has no edge (#): use `at`");
+  if (rw.find.some((i) => i.kind === "letter" && i.marks.kind === "unvoiced")) errors.push("`find` has no ∅: it is written only in `to`");
   if (rw.map !== undefined && rw.find.filter((i) => i.kind === "letter").length !== 1) errors.push("`map` needs a `find` of one letter");
   if (rw.to !== undefined) {
     const count = (p: Pattern, f: (i: Item) => string | undefined): Map<string, number> => {
@@ -389,6 +402,7 @@ export const checkRewrite = (rw: CompiledRewrite): readonly string[] => {
     for (const i of rw.to) {
       if (i.kind === "edge") errors.push("`to` has no edge (#)");
       if (i.kind === "letter" && i.marks.kind === "any") errors.push("`to` writes no * (any marks)");
+      if (i.kind === "letter" && i.marks.kind === "unvoiced" && i.base.kind === "literal") errors.push("`to` takes the vowel (∅) only off a copied letter");
     }
   }
   return errors;
@@ -425,6 +439,7 @@ const written = (rw: CompiledRewrite, to: Pattern, units: readonly Unit[], captu
     const base = item.base.kind === "literal" ? item.base.text : copied !== undefined && copied.kind === "letter" ? copied.base : "";
     let marks: readonly string[] = item.base.kind === "literal" ? [] : copied !== undefined && copied.kind === "letter" ? copied.marks : [];
     if (item.marks.kind === "exact") marks = item.base.kind === "literal" ? item.marks.marks : withVowel(notation, marks, item.marks.marks);
+    else if (item.marks.kind === "unvoiced") marks = marks.filter((m) => !notation.vowelSlot.has(m));
     else if (item.marks.kind === "set") {
       const from = take(markRefs, item.marks.ref);
       const unit = from === null ? undefined : units[from];
@@ -454,7 +469,8 @@ const keepStress = (notation: CompiledNotation, matched: readonly Unit[], out: r
   return kept;
 };
 
-const holds = (rw: CompiledRewrite, units: readonly Unit[], start: number, end: number): boolean =>
+const holds = (rw: CompiledRewrite, units: readonly Unit[], start: number, end: number, startHolds?: (i: number) => boolean): boolean =>
+  (startHolds === undefined || startHolds(start)) &&
   (rw.at !== "start" || atStart(units, start)) &&
   (rw.at !== "end" || atEnd(units, end)) &&
   (rw.after.length === 0 || rw.after.some((p) => matchesEndingAt(p, units, start))) &&
@@ -464,12 +480,12 @@ const holds = (rw: CompiledRewrite, units: readonly Unit[], start: number, end: 
  * A rewrite applied once over a form: at every place it matches, left to right, matches not
  * overlapping, each judged on the form as it was before the rewrite. Whether it matched anywhere.
  */
-export const applyRewrite = (rw: CompiledRewrite, units: readonly Unit[], notation: CompiledNotation): { readonly units: readonly Unit[]; readonly matched: boolean } => {
+export const applyRewrite = (rw: CompiledRewrite, units: readonly Unit[], notation: CompiledNotation, startHolds?: (i: number) => boolean): { readonly units: readonly Unit[]; readonly matched: boolean } => {
   const out: Unit[] = [];
   let matched = false;
   let i = 0;
   while (i < units.length) {
-    const found = matchesFrom(rw.find, units, i).find((m) => m.end > i && holds(rw, units, i, m.end));
+    const found = matchesFrom(rw.find, units, i).find((m) => m.end > i && holds(rw, units, i, m.end, startHolds));
     if (found === undefined) {
       out.push(units[i] as Unit);
       i++;

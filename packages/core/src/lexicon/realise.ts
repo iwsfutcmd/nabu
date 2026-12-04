@@ -34,7 +34,7 @@ import {
   type Unit,
 } from "./realise-pattern.ts";
 import { accentuate, compileProsody, type AccentMode, type CompiledProsody } from "./accent.ts";
-import { compileStress, placeStress, type CompiledStress } from "./stress.ts";
+import { compileStress, placeStress, syllablesBeforeStress, type CompiledStress } from "./stress.ts";
 
 type Condition = RealisationRule["when"];
 
@@ -455,7 +455,8 @@ export const compileLanguage = (declared: LanguageDeclaration, lexicon: Lexicon)
     const to = rw.to === undefined ? undefined : pattern(where, rw.to);
     const contexts = (c: string | readonly string[] | undefined): Pattern[] => (c === undefined ? [] : typeof c === "string" ? [c] : c).map((p) => pattern(where, p)).filter((p): p is Pattern => p !== undefined);
     if (find === undefined || (rw.to !== undefined && to === undefined)) return;
-    const compiled: CompiledRewrite = { id: rw.id, branch: rw.branch, find, to, map: rw.map, before: contexts(rw.before), after: contexts(rw.after), at: rw.at };
+    if (rw.beforeStress !== undefined && declared.notation?.stress === undefined) errors.push(`${where}: beforeStress needs the notation's stress`);
+    const compiled: CompiledRewrite = { id: rw.id, branch: rw.branch, find, to, map: rw.map, before: contexts(rw.before), after: contexts(rw.after), at: rw.at, ...(rw.beforeStress !== undefined && { beforeStress: rw.beforeStress }) };
     errors.push(...checkRewrite(compiled).map((e) => `${where}: ${e}`));
     conditionPatterns(where, rw.when);
     phonology.push({ rewrite: compiled, when: rw.when });
@@ -497,6 +498,7 @@ const conditionHolds = (lang: CompiledLanguage, when: Condition | undefined, lex
   if (when.feats !== undefined && !hasValues(cell, when.feats)) return false;
   if (when.own !== undefined && !hasValues(lang.own.get(lexeme.id) ?? lexeme.feats ?? {}, when.own)) return false;
   if (when.class !== undefined && !(blocking && (lexeme.classes ?? []).includes(when.class))) return false;
+  if (when.notClass !== undefined && blocking && (lexeme.classes ?? []).includes(when.notClass)) return false;
   return formHolds(lang, when, lexeme);
 };
 
@@ -817,6 +819,13 @@ const build = (lang: CompiledLanguage, id: string, cell: UdFeatures, options: Re
   return ok({ units, status, steps, whole: false, lexeme, ...(listed !== undefined && { listed }) });
 };
 
+/** The index of the first letter at or after `i`. */
+const firstLetter = (units: readonly Unit[], i: number): number => {
+  let k = i;
+  while (k < units.length && units[k]?.kind !== "letter") k++;
+  return k;
+};
+
 /** The language's rewrite rules, in order, each once over the whole form: those whose `when` holds of the base lexeme in its cell. */
 const rewrite = (lang: CompiledLanguage, units: readonly Unit[], base: Lexeme, cell: UdFeatures, blocking: boolean, context: readonly string[] = [], present?: ReadonlySet<string>): { readonly units: readonly Unit[]; readonly steps: readonly Step[] } => {
   let current = units;
@@ -831,7 +840,10 @@ const rewrite = (lang: CompiledLanguage, units: readonly Unit[], base: Lexeme, c
       continue;
     }
     if (rw === undefined) continue;
-    const applied = applyRewrite(rw, current, lang.notation);
+    // A rewrite tied to the stress: its span starts on the nucleus that many syllables before the stressed one.
+    const distance = rw.beforeStress === undefined || lang.stress === undefined ? undefined : syllablesBeforeStress(current, lang.stress);
+    const startHolds = rw.beforeStress === undefined ? undefined : (i: number): boolean => distance?.get(firstLetter(current, i)) === rw.beforeStress;
+    const applied = applyRewrite(rw, current, lang.notation, startHolds);
     if (applied.matched) steps.push(rw.branch === undefined ? { rule: rw.id } : { rule: rw.id, branch: rw.branch });
     current = applied.units;
   }
@@ -918,6 +930,7 @@ const contextHolds = (lang: CompiledLanguage, c: Condition, units: readonly Unit
   // The base's stated class counts only with blocking on (a learner regularising akbar says akbara); the next word's always.
   const passedOver = base?.blocking === false && subject === base.lexeme;
   if (c.class !== undefined && (subject === undefined || passedOver || !(subject.classes ?? []).includes(c.class))) return false;
+  if (c.notClass !== undefined && subject !== undefined && !passedOver && (subject.classes ?? []).includes(c.notClass)) return false;
   if (c.own !== undefined && (subject === undefined || !hasValues(lang.own.get(subject.id) ?? subject.feats ?? {}, c.own))) return false;
   if (c.feats !== undefined && (base === undefined || !hasValues(base.cell, c.feats))) return false;
   if (c.with !== undefined && (base?.lexemes === undefined || !c.with.every((id) => base.lexemes?.has(lexemeId(id)) === true))) return false;

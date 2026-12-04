@@ -9549,6 +9549,141 @@
         }
       },
       "note": "נַפְשְׁךָ nap̄šəḵā́: -ḵā takes the stress after a shewa (JM § 94; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/reduction/plural",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:davar",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:pl"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "דְבָרִ֫+ים",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            },
+            {
+              "rule": "rule:hbo-reduction",
+              "branch": "propretonic"
+            }
+          ]
+        }
+      },
+      "note": "דְּבָרִים dəḇārîm: a plural-im noun takes -îm, the stress moves onto it and the qamets two syllables before it reduces to a shewa (JM § 96; Lambdin § 34; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/reduction/adjective",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:gadol",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:fs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "גְדוֹלָ֫+ה",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            },
+            {
+              "rule": "rule:hbo-reduction",
+              "branch": "propretonic"
+            }
+          ]
+        }
+      },
+      "note": "גְּדוֹלָה gəḏôlā́: the feminine's -â takes the stress and gadol's qamets reduces (REVIEW)."
+    },
+    {
+      "id": "realise/hbo/reduction/geminate",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:raah.evil",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:fs"
+          },
+          {
+            "lexeme": "lexeme:sfx-3mp"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "רָעָתָ֫+ם",
+          "status": "pinned",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "רָעָתָם rāʿāṯā́m (Jon 1:2): a geminate noun keeps the qamets reduction takes from others (class geminate, `notClass`; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/reduction/feminine-plural",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "pinned": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:menuchah",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:pl"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "מְנוּח+וֹ֫ת",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-feminine-plural"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "מְנוּחוֹת mənûḥôṯ, its pinned defective מְנֻחוֹת (Ps 23:2) passed over: a plural-ot feminine's -â gives way to -ôṯ, the qamets taken off its letter (∅ in `to`; JM § 97; REVIEW)."
     }
   ]
 }

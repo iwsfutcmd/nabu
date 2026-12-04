@@ -431,6 +431,10 @@ export type UdFeatures7 = Readonly<Record<string, string>>;
  */
 export type Slug3 = string;
 /**
+ * It does not belong to this class of its language (hbo: a geminate noun keeps the qamets that reduction takes from others). Passed over with blocking off, as `class` is: a learner regularising applies the rule.
+ */
+export type Slug4 = string;
+/**
  * A word's lexical features as Universal Dependencies spells them, feature name to value (ADR 0132): NounType Clf for a classifier, PronType Dem, PartType Mod. Inflection is not here: it is the token's form signature. A word question offers only words with the answer's features, exactly.
  */
 export type UdFeatures8 = Readonly<Record<string, string>>;
@@ -441,7 +445,7 @@ export type UdFeatures9 = Readonly<Record<string, string>>;
 /**
  * Of a token: it stands in this context, which changes how it is said or written and is no feature value (hbo: `pause` and `nesiga`, as its `context` says; `bound`, joined to the next word by a maqaf). Read by a rewrite's `when`.
  */
-export type Slug4 = string;
+export type Slug5 = string;
 /**
  * A knowledge-component id: its kind (§7.1), a colon, and an authored slug.
  */
@@ -3672,6 +3676,7 @@ export interface Condition {
    */
   readonly starts?: string;
   readonly class?: Slug3;
+  readonly notClass?: Slug4;
   /**
    * Its lexical form (for an allomorph's `after`, what it follows) ends in what this pattern matches: a rewrite's pattern ({C}: a letter of the notation's set C).
    */
@@ -3688,7 +3693,7 @@ export interface Condition {
    */
   readonly with?: readonly LexemeId[];
   readonly own?: UdFeatures9;
-  readonly context?: Slug4;
+  readonly context?: Slug5;
 }
 /**
  * One form of a lexeme by context (`after`, `before`, `base`). With no condition it is the one used elsewhere, or one whose condition no one has stated yet. It has `form`, or the spellings pinned until its language has a lexical-form notation; or it is `none`.
@@ -3743,6 +3748,7 @@ export interface Condition1 {
    */
   readonly starts?: string;
   readonly class?: Slug3;
+  readonly notClass?: Slug4;
   /**
    * Its lexical form (for an allomorph's `after`, what it follows) ends in what this pattern matches: a rewrite's pattern ({C}: a letter of the notation's set C).
    */
@@ -3759,7 +3765,7 @@ export interface Condition1 {
    */
   readonly with?: readonly LexemeId[];
   readonly own?: UdFeatures9;
-  readonly context?: Slug4;
+  readonly context?: Slug5;
 }
 /**
  * What a default, an allomorph or (later) a rule's branch looks at in a lexeme or a base (ADR 0148: a rule's conditions). Every key given must hold. A first, small set: it grows with the rule format, which is not designed yet.
@@ -3775,6 +3781,7 @@ export interface Condition2 {
    */
   readonly starts?: string;
   readonly class?: Slug3;
+  readonly notClass?: Slug4;
   /**
    * Its lexical form (for an allomorph's `after`, what it follows) ends in what this pattern matches: a rewrite's pattern ({C}: a letter of the notation's set C).
    */
@@ -3791,7 +3798,7 @@ export interface Condition2 {
    */
   readonly with?: readonly LexemeId[];
   readonly own?: UdFeatures9;
-  readonly context?: Slug4;
+  readonly context?: Slug5;
 }
 /**
  * Of its token's base lexeme (ADR 0158), on either side of it: its lexical form ends so (`ends`), or in what this pattern matches (`endsIn`), as a realisation rule's `when` reads a lexeme's form (whole, or up to its first boundary), whatever stem a rule's `strip` or a listed form makes of it, and with blocking off too: a lemma's ending is no class to pass over (grc's middle endings after a verb cited in -ομαι, a second-declension ending after a noun cited in -ος).
@@ -4243,7 +4250,7 @@ export interface Exponent {
   };
 }
 /**
- * One rewrite rule over the whole lexical form (docs/rules-design.md, section 2). Patterns match letters with their sets of marks, never code points in a row: a letter, {set} or [set] of letters, or . (any letter), then its marks exactly (none written: no marks; {set} or [set] of marks: one of them; *: any); + a boundary, +? one or none, # the form's edge (only in `after` and `before`). `to` writes the matched span again: the n-th {set}, [set], ., +? or set of marks of `to` copies the n-th of `find`, and marks written on a copied letter replace its vowel sign. `map` (in place of `to`) maps the letter `find` matches. `after` and `before` are what must stand before and after the span (several: any of them); `at` ties it to the form's start or end.
+ * One rewrite rule over the whole lexical form (docs/rules-design.md, section 2). Patterns match letters with their sets of marks, never code points in a row: a letter, {set} or [set] of letters, or . (any letter), then its marks exactly (none written: no marks; {set} or [set] of marks: one of them; *: any; in `to` alone, ∅ after a copied letter: its vowel sign taken off, its other marks kept); + a boundary, +? one or none, # the form's edge (only in `after` and `before`). `to` writes the matched span again: the n-th {set}, [set], ., +? or set of marks of `to` copies the n-th of `find`, and marks written on a copied letter replace its vowel sign. `map` (in place of `to`) maps the letter `find` matches. `after` and `before` are what must stand before and after the span (several: any of them); `at` ties it to the form's start or end.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "Rewrite".
@@ -4266,6 +4273,10 @@ export interface Rewrite {
   readonly before?: Context;
   readonly after?: Context;
   readonly at?: "start" | "end";
+  /**
+   * Where it holds only of a span whose first letter is the nucleus this many syllables before the stressed one (1 the pretonic, 2 the propretonic), as the notation's `stress` reads it: after the stress rule (`accent: stress`) has placed it.
+   */
+  readonly beforeStress?: number;
   readonly when?: Condition3;
   readonly notes?: {
     readonly [k: string]: string;
@@ -4285,6 +4296,7 @@ export interface Condition3 {
    */
   readonly starts?: string;
   readonly class?: Slug3;
+  readonly notClass?: Slug4;
   /**
    * Its lexical form (for an allomorph's `after`, what it follows) ends in what this pattern matches: a rewrite's pattern ({C}: a letter of the notation's set C).
    */
@@ -4301,7 +4313,7 @@ export interface Condition3 {
    */
   readonly with?: readonly LexemeId[];
   readonly own?: UdFeatures9;
-  readonly context?: Slug4;
+  readonly context?: Slug5;
 }
 /**
  * A generated lookup table an orthography profile refers to by id (profiles/tables/<id>.json): orthographic variant groups, character readings for the IME-homophone typo model, or a character set for script-mismatch detection.

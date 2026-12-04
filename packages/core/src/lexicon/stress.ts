@@ -87,3 +87,16 @@ export const placeStress = (units: readonly Unit[], s: CompiledStress): { readon
   });
   return { units: changed ? out : units, changed };
 };
+
+/**
+ * Each nucleus's distance before the stressed one, by its index in the form (0 the stressed, 1 the pretonic): read off
+ * the stress mark the stress rule left. Empty where no nucleus carries it.
+ */
+export const syllablesBeforeStress = (units: readonly Unit[], s: CompiledStress): ReadonlyMap<number, number> => {
+  const nuclei = nucleiOf(units, s);
+  const stressed = nuclei.findIndex((n) => {
+    const u = units[n];
+    return u !== undefined && u.kind === "letter" && u.marks.includes(s.mark);
+  });
+  return new Map(stressed < 0 ? [] : nuclei.slice(0, stressed + 1).map((n, k) => [n, stressed - k] as const));
+};

@@ -1871,6 +1871,12 @@ class Condition(BaseModel):
     class_: Annotated[
         Slug | None, Field(alias="class", description="It belongs to this class of its language.")
     ] = None
+    notClass: Annotated[
+        Slug | None,
+        Field(
+            description="It does not belong to this class of its language (hbo: a geminate noun keeps the qamets that reduction takes from others). Passed over with blocking off, as `class` is: a learner regularising applies the rule."
+        ),
+    ] = None
     endsIn: Annotated[
         str | None,
         Field(
@@ -4870,7 +4876,7 @@ type AffixBlock = Annotated[
 
 class Rewrite(BaseModel):
     """
-    One rewrite rule over the whole lexical form (docs/rules-design.md, section 2). Patterns match letters with their sets of marks, never code points in a row: a letter, {set} or [set] of letters, or . (any letter), then its marks exactly (none written: no marks; {set} or [set] of marks: one of them; *: any); + a boundary, +? one or none, # the form's edge (only in `after` and `before`). `to` writes the matched span again: the n-th {set}, [set], ., +? or set of marks of `to` copies the n-th of `find`, and marks written on a copied letter replace its vowel sign. `map` (in place of `to`) maps the letter `find` matches. `after` and `before` are what must stand before and after the span (several: any of them); `at` ties it to the form's start or end.
+    One rewrite rule over the whole lexical form (docs/rules-design.md, section 2). Patterns match letters with their sets of marks, never code points in a row: a letter, {set} or [set] of letters, or . (any letter), then its marks exactly (none written: no marks; {set} or [set] of marks: one of them; *: any; in `to` alone, ∅ after a copied letter: its vowel sign taken off, its other marks kept); + a boundary, +? one or none, # the form's edge (only in `after` and `before`). `to` writes the matched span again: the n-th {set}, [set], ., +? or set of marks of `to` copies the n-th of `find`, and marks written on a copied letter replace its vowel sign. `map` (in place of `to`) maps the letter `find` matches. `after` and `before` are what must stand before and after the span (several: any of them); `at` ties it to the form's start or end.
     """
 
     model_config = ConfigDict(
@@ -4893,6 +4899,13 @@ class Rewrite(BaseModel):
     before: Context | None = None
     after: Context | None = None
     at: Literal["start", "end"] | None = None
+    beforeStress: Annotated[
+        int | None,
+        Field(
+            description="Where it holds only of a span whose first letter is the nucleus this many syllables before the stressed one (1 the pretonic, 2 the propretonic), as the notation's `stress` reads it: after the stress rule (`accent: stress`) has placed it.",
+            ge=1,
+        ),
+    ] = None
     when: Annotated[
         Condition | None,
         Field(

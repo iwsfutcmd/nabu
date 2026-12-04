@@ -504,12 +504,12 @@ lexemes:
   - {feats: {Definite: Cons, Number: Plur}, form: דְמֵי, status: pinned}
 - id: lexeme:davar
   pos: NOUN
+  classes: [plural-im]
   gloss: {en: 'word; thing, matter'}
   form: דָבָר
   spelled: {hbo-Hebr/tiberian: [דָּבָר]}
   forms:
   - {feats: {Definite: Cons, Number: Sing}, form: דְבַר, status: pinned}
-  - {feats: {Number: Plur}, form: דְבָרִים, status: pinned}
 - id: lexeme:david
   pos: PROPN
   gloss: {en: David}
@@ -762,8 +762,6 @@ lexemes:
   gloss: {en: 'great, big'}
   form: גָדוֹל
   spelled: {hbo-Hebr/tiberian: [גָּדוֹל]}
-  forms:
-  - {feats: {Gender: Fem, Number: Sing}, form: גְדוֹלָה, status: pinned}
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [גָּדֹל]}}
 - id: lexeme:gam
@@ -1574,6 +1572,7 @@ lexemes:
   - {feats: {Number: Plur}, form: מְלָכִים, status: pinned}  # REVIEW (closed-first track)
 - id: lexeme:menuchah
   pos: NOUN
+  classes: [plural-ot]
   gloss: {en: 'rest, resting place (מֵי מְנֻחוֹת: still waters)'}
   form: מְנוּחָה
   spelled: {hbo-Hebr/tiberian: [מְנוּחָה]}
@@ -1980,8 +1979,11 @@ lexemes:
 - id: lexeme:pl
   realises: {Number: Plur}
   'on': {at: after, pos: [NOUN]}
-  gloss: {en: 'several (a noun): its plural is the noun''s own stored form (-îm, -ôṯ: JM §§ 90, 96-97)'}
-  notes: {en: 'No form of its own: the stem changes are each noun''s (docs/rules/hbo.md), so a noun with no stored plural has none (REVIEW).'}
+  gloss: {en: 'several (a noun): -îm, a feminine''s -ôṯ (JM §§ 90, 96-97)'}
+  notes: {en: '-îm or -ôṯ by the noun''s stated class (plural-im, plural-ot), a feminine''s -â giving way to -ôṯ (rule:hbo-feminine-plural); the stem''s vowels reduce before the stress (rule:hbo-reduction). A noun whose plural the rules do not give stores it (REVIEW).'}
+  allomorphs:
+  - {form: "ـו\u05B9ת", after: {class: plural-ot}}
+  - {form: "ـ\u05B4ים", after: {class: plural-im}}
 - id: lexeme:po
   pos: ADV
   feats: {PronType: Dem}
@@ -2061,6 +2063,7 @@ lexemes:
 - id: lexeme:raah.evil
   pos: NOUN
   chooses: [Gender]
+  classes: [geminate]
   gloss: {en: 'evil, wickedness; harm, disaster'}
   form: רָעָה
   spelled: {hbo-Hebr/tiberian: [רָעָה]}
@@ -2233,7 +2236,7 @@ lexemes:
   - {form: "נ\u05B4\u05A4י", after: {endsIn: ".{QIB}"}, spelled: {hbo-Hebr/tiberian: [ני]}}
   - {form: "נ\u05B4\u05A4י", after: {endsIn: ".{HIR}י"}, spelled: {hbo-Hebr/tiberian: [ני]}}
   - {form: "י", spelled: {hbo-Hebr/tiberian: [י]}}
-  - {form: "י\u05B7", free: true}  # REVIEW: the pausal -āya (פָּנָיַ, Ex 20:3; Dt 5:7), where no condition says pause
+  - {form: "י\u05B7\u05A4", free: true}  # REVIEW: the pausal -āya (פָּנָיַ, Ex 20:3; Dt 5:7), where no condition says pause
 - id: lexeme:sfx-2fs
   pos: PRON
   'on': {at: after, complete: true}

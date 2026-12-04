@@ -310,7 +310,30 @@ postpositive pashta). The rest are pausal tokens with no `context: pause` label 
 וַיָּשָׁב), which a pause rule would take, and the guttural's helping vowel in יָדַ֫עַתְּ. The readings were left as
 they are: a person should check them against the Codex.
 
-Not done: the vowel reduction that reads the stress (pretonic and propretonic), and the pausal stress.
+## Vowel reduction and the plural (2026-12-04)
+
+Reduction reads the computed stress (JM §§ 29-30; Lambdin § 34): after `rule:hbo-stress`, `rule:hbo-reduction`
+(branch `propretonic`) takes the vowel of the open syllable two before the stress (`beforeStress: 2`) where a full
+vowel follows it: a qamets becomes a shewa, or a hateph-patah under a guttural, and a tsere a shewa. It runs on nouns
+and adjectives only, and never on a lexeme of the class `geminate` (`notClass`), whose qamets was lengthened where the
+root doubled a letter (רָעָתָם, Jon 1:2). So דָּבָר's plural is דְּבָרִים and גָּדוֹל's feminine גְּדוֹלָה, which the
+rules now give (their pinned copies pruned). The pretonic syllable (one before the stress) keeps its vowel: the
+rule that lengthens or keeps it is not written, and nothing yet asks for it.
+
+The plural is a lexeme with an ending only by the noun's stated class: `plural-im` takes -îm, `plural-ot` -ôṯ, a
+feminine's -â giving way to it (`rule:hbo-feminine-plural`, which takes the qamets off its letter: a `to` pattern's
+∅). A noun with no class keeps its stored plural, since a singular cannot say which ending its plural takes nor how
+its stem changes otherwise (segolates, geminates, the suppletive ʾănāšîm, bānîm, bāttîm). Only דָּבָר (plural-im)
+and מְנוּחָה (plural-ot: its course form is the defective מְנֻחוֹת, pinned) have a class so far. Every rule and
+class here is REVIEW.
+The plural now writes something, so it is no zero, and in a noun whose stored plural it adds nothing to (מַיִם,
+שָׁמַיִם, רַחֲמִים) it is no longer silent: those sentences now list it as a part. Telling which lexemes write nothing
+in one word (core's `morphs`) would keep it silent there, but that test changes apc, bar, es and mr too: not done.
+
+cv02's drafted גָּדוֹלִים (s.cv02.6) was a mistake the rule caught: Biblical Hebrew reduces it (הַגְּדֹלִים, Gen
+1:16). The line now reads גְּדוֹלִים gəḏôlîm; its clip is stale until hbo's audio is generated again.
+
+Not done: the pretonic lengthening, the pausal stress, and the noun classes beyond these.
 
 ## Sources
 

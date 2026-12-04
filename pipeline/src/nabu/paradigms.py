@@ -157,6 +157,13 @@ def zero_cell(written: Sequence[Mapping[str, Any]]) -> Feats:
     return {} if base is None else _feats(base.get("feats"))
 
 
+def stress_marks(lang: Language) -> set[str]:
+    """The notation's stress marks (`notation.stress`: the mark and the unstressed one), which say
+    where a word is stressed, never which word it is (hbo's ole and mahapakh)."""
+    stress = _table(_table(_dumped(lang.declared).get("notation")).get("stress"))
+    return {str(m) for m in (stress.get("mark"), stress.get("unstressed")) if m}
+
+
 def silent_zeros(lang: Language, sites: Iterable[Site], cli: CoreCli) -> set[tuple[str, str, str]]:
     """The zero lexemes the course's tokens merge that no learner can hear (ADR 0159: a zero is
     learned by contrast), as (base, zero, cell key) for a base in that cell: where the base, with
@@ -216,8 +223,7 @@ def silent_zeros(lang: Language, sites: Iterable[Site], cli: CoreCli) -> set[tup
             form[(ident, k)] = _realised(r)[0] if _merged(r) else None
     # The notation's stress marks are the stress, never another word: a stored whole form leaves
     # its stress unmarked where the rules mark a made one's (hbo's רַחֲמִים).
-    stress = _table(_table(_dumped(lang.declared).get("notation")).get("stress"))
-    prosodic = {str(m) for m in (stress.get("mark"), stress.get("unstressed")) if m}
+    prosodic = stress_marks(lang)
 
     def unstressed(f: str | None) -> str | None:
         return None if f is None else "".join(c for c in f if c not in prosodic)

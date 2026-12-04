@@ -148,6 +148,8 @@ notation:
     HH: "[הח]"
     # Letters that take a dagesh forte (not the gutturals or resh), and the begadkefat.
     NG: "[בגדזטיכלמנספצקשתךםןףץ]"
+    # Every letter but the gutturals (resh with them).
+    NGU: "[בגדוזטיכלמנסעפצקרשתךםןףץ]"
     BGD: "[בגדכפת]"
     LAB: "[במפ]"
     BKL: "[בכל]"
@@ -191,6 +193,9 @@ classes:
 - {id: suffix-plene, pos: ADV, notes: {en: 'REVIEW: the course writes this word with the 2ms suffix''s plene ketiv -ḵâ (אַיֶּכָּה, Gn 3:9: JM § 94h n. 4).'}}
 - {id: light-prep, pos: ADP, notes: {en: 'REVIEW: the prepositions written on their word (בְּ, לְ): before a suffix, the singular noun''s series on the bare letter: -î (בִּי, לִי), -ḵā (לְךָ), -ô (לוֹ), and qamets before the others (לָךְ, לָהּ, לָנוּ, לָכֶם, לָהֶם): JM § 103b, P1.'}}
 - {id: suffix-hem, pos: ADP, notes: {en: 'REVIEW: the 3mp suffix -hem where -m would also do (עִמָּהֶם beside עִמָּם: JM § 103).'}}
+- {id: plural-im, pos: NOUN, notes: {en: 'REVIEW: a noun whose plural is -îm on its stem, the stem''s vowels reduced before the stress (דְּבָרִים, קוֹלוֹת is plural-ot): stated per noun, as a singular cannot say which ending its plural takes, nor whether its stem changes otherwise (JM §§ 90, 96-97).'}}
+- {id: plural-ot, pos: NOUN, notes: {en: 'REVIEW: a noun whose plural is -ôṯ on its stem, a feminine''s -â giving way to it (מִלְחָמוֹת, אָבוֹת): stated per noun (JM §§ 90, 96-97).'}}
+- {id: geminate, pos: NOUN, notes: {en: 'REVIEW: a noun of a root whose last two radicals are alike (רָעָה < *raʿʿat-): its qamets stands where it was lengthened, and reduction leaves it (JM § 96; רָעָתָם, Jon 1:2): stated per lexeme.'}}
 - {id: construct-same, pos: NOUN, notes: {en: 'REVIEW: a noun whose construct singular is its absolute: a monosyllable whose vowel does not reduce, or a segolate (קוֹל, שֵׁם, אֶרֶץ: JM § 92): stated per noun.'}}
 - {id: qere-adonay, pos: PROPN, notes: {en: 'REVIEW: יְהוָה, read ʾădōnāy (its qere): a prefix takes the vowel it would before אֲדֹנָי and the yod no shewa (לַיהוָה, בַּיהוָה, וַיהוָה; ADR 0084).'}}
 # A verb's root class: the first that holds, never stored (docs/lexical-forms/apc.md, 'A verb's form'; JM §§ 68-82).
@@ -458,4 +463,16 @@ phonology:
 - {id: 'rule:hbo-maqaf', branch: holem, when: {context: bound}, find: "{L}{HOL}{CLOSE}", at: end, to: "{L}\u05B8{CLOSE}"}  # כָּל־ (qamets qatan)
 # Last: the word's stress, on its last syllable or where its forms mark it (the notation's `stress`; JM § 15; REVIEW).
 # A rule that reads stress (vowel reduction) comes after it.
+# The feminine's -â gives way to the plural's -ôṯ (JM § 90; P5).
+- {id: 'rule:hbo-feminine-plural', when: {pos: NOUN}, find: ".{QAM}ה+ו\u05B9ת", at: end, to: ".∅+ו\u05B9ת"}
+- {id: 'rule:hbo-feminine-plural', when: {pos: ADJ}, find: ".{QAM}ה+ו\u05B9ת", at: end, to: ".∅+ו\u05B9ת"}
 - {id: 'rule:hbo-stress', accent: stress}
+# Vowel reduction, read off the stress (JM §§ 29-30; Lambdin § 34): in a noun or adjective, a qamets or tsere two
+# syllables before the stress, in an open syllable, reduces to shewa (a guttural's to hataf patah): דָּבָר, דְּבָרִים;
+# גָּדוֹל, גְּדוֹלִים. Never a prefix's (no boundary is crossed). REVIEW.
+- {id: 'rule:hbo-reduction', branch: propretonic, when: {pos: NOUN, notClass: geminate}, beforeStress: 2, find: "{G}{QAM}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC"], to: "{G}\u05B2"}
+- {id: 'rule:hbo-reduction', branch: propretonic, when: {pos: ADJ, notClass: geminate}, beforeStress: 2, find: "{G}{QAM}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC"], to: "{G}\u05B2"}
+- {id: 'rule:hbo-reduction', branch: propretonic, when: {pos: NOUN, notClass: geminate}, beforeStress: 2, find: "{NGU}{QAM}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC"], to: "{NGU}\u05B0"}
+- {id: 'rule:hbo-reduction', branch: propretonic, when: {pos: ADJ, notClass: geminate}, beforeStress: 2, find: "{NGU}{QAM}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC"], to: "{NGU}\u05B0"}
+- {id: 'rule:hbo-reduction', branch: propretonic, when: {pos: NOUN, notClass: geminate}, beforeStress: 2, find: "{NGU}{TSE}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC"], to: "{NGU}\u05B0"}
+- {id: 'rule:hbo-reduction', branch: propretonic, when: {pos: ADJ, notClass: geminate}, beforeStress: 2, find: "{NGU}{TSE}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC"], to: "{NGU}\u05B0"}

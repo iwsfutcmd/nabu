@@ -708,8 +708,10 @@ def check_pinned(
     pins a spelling in, each pinned spelling compared as core's `spelledAs` does; and each pinned
     spelling against what the course's tokens of its lexeme, in a cell with its values, write of it
     (letters compared without the vowel marks the orthography may leave out)."""
+    from nabu.paradigms import stress_marks
     from nabu.vocalization import unmarker
 
+    prosodic = stress_marks(lang)
     declared = lang.declared
     if declared.notation is None or not (declared.realisation or declared.requires is not None):
         return []
@@ -814,12 +816,16 @@ def check_pinned(
             )
         checks = given.get(n, [])
         own = next((r["value"] for r in realised[n][:1] if r["ok"]), None)
+        # The rules mark the stress they compute (hbo); a stored form that marks none leaves it to
+        # them, so their marks aside it is a copy. One that marks it is compared as it stands.
+        made = str(own["form"]).replace("+", "") if own is not None else ""
+        if isinstance(form.form, str) and not any(c in prosodic for c in form.form):
+            made = "".join(c for c in made if c not in prosodic)
         copy = (
             isinstance(form.form, str)
             and form.before is None
             and own is not None
-            and unicodedata.normalize("NFC", str(own["form"]).replace("+", ""))
-            == unicodedata.normalize("NFC", form.form)
+            and unicodedata.normalize("NFC", made) == unicodedata.normalize("NFC", form.form)
         )
         out.append(
             Pinned(

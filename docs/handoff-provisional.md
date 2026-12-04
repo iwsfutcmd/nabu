@@ -74,7 +74,8 @@ The plan:
 2. **Annotation fixes:** אַחַת is ehad + fem; לְמַעַן is le + maan (maan is a **new** lexeme); אֵין in a bound context.
 3. **Pause and maqaf:** rewrites on the token's `context`.
 4. **Prepositions with suffixes:** two suffix classes, plus a stem for ʿim and ʾēt.
-5. **Vowel reduction:** stress is computed now (docs/rules/hbo.md, Stress); the reduction that reads it is next.
+5. **Vowel reduction:** the propretonic reduction reads the computed stress, and the plural takes -îm or -ôṯ by the
+   noun's class (docs/rules/hbo.md, "Vowel reduction and the plural"). The pretonic lengthening is not written.
 6. **Noun classes:** segolates, geminates.
 7. **Weak verbs:** from Van Pelt & Pratico's *Charts*.
 8. **Prune** after each piece.
