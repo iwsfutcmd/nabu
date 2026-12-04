@@ -1,32 +1,47 @@
 """Generate a course's audio on a Modal GPU: `nabu audio generate` on a T4, from main as pushed.
 
 Kaggle's twin (pipeline/kaggle/audio_gpu.py), for when Kaggle's queue does not move. A cloud
-session cannot hold a Modal token (its proxy injects one header a host; Modal wants two), so the
-GitHub workflow .github/workflows/audio-modal.yml runs this file with the repository secrets
-MODAL_TOKEN_ID and MODAL_TOKEN_SECRET. From a cloud session:
+session cannot hold Modal's own token (its proxy adds one header a host; Modal's API wants two),
+so this app also serves a small control API, `api`, at https://<workspace>--nabu-audio-api.modal.run,
+which takes one header: `Authorization: Bearer <NABU_AUDIO_TOKEN>`. A cloud session keeps that
+token as the environment's network secret for the host, so the proxy adds it and the session
+drives a run itself with pipeline/modal/audio.sh:
 
-    gh api -X POST repos/iwsfutcmd/nabu/actions/workflows/audio-modal.yml/dispatches \\
-      -f ref=main -f 'inputs[action]=start' -f 'inputs[course]=mr' -f 'inputs[check]=true'
-    # later: inputs[action]=status (the run's status.json and log tail in the job's log),
-    # then inputs[action]=fetch, which commits courses/<course>/audio to the branch audio-<course>
+    pipeline/modal/audio.sh start mr            # check=true; --no-check, --fresh
+    pipeline/modal/audio.sh status mr           # status.json, the call's state, the log's tail
+    pipeline/modal/audio.sh wait mr             # a line whenever the state or clip count moves
+    pipeline/modal/audio.sh clips mr <dir>      # index.yaml with every clip it lists, as a tar
+    pipeline/modal/audio.sh stop mr
 
-`start` deploys this app and spawns `generate`, which runs on its own (up to 24 h) after the
-workflow ends. The run clones main, installs what `nabu audio generate` needs (Node 22, pnpm, uv,
-the pipeline with the omnivoice and speech groups, CUDA PyTorch in place of the pinned CPU build)
-and makes every clip main lacks. Every 5 minutes, and at the end, it copies the course's audio to
-the volume `nabu-audio` (<course>/audio) with <course>/status.json and <course>/generate.log, so a
-run cut short resumes from there (`fresh` starts from main's audio alone). Bring the clips over as
-pipeline/kaggle/audio_gpu.py says: the index with every clip it lists, never one without the other.
+.github/workflows/audio-modal.yml deploys the app on every push to main that changes this folder
+(repository secrets MODAL_TOKEN_ID, MODAL_TOKEN_SECRET and NABU_AUDIO_TOKEN; it copies the last into
+the Modal secret `nabu-audio-api`). Nothing else goes through GitHub.
 
-Billing: only GPU time costs (a T4 for a course of ~1,000 clips: a few hours). Without a payment
-method on the Modal workspace its monthly credit is a hard cap; with one, set a spending limit.
+`start` spawns `generate`, which clones main, installs what `nabu audio generate` needs (Node 22,
+pnpm, uv, the pipeline with the omnivoice and speech groups, CUDA PyTorch in place of the pinned CPU
+build) and makes every clip main lacks. Every 5 minutes, and at the end, it copies the course's
+audio to the volume `nabu-audio` (<course>/audio) with <course>/status.json and
+<course>/generate.log, so a run cut short resumes from there (`fresh` starts from main's audio
+alone). Bring the clips over as pipeline/kaggle/audio_gpu.py says: the index with every clip it
+lists, never one without the other.
+
+Billing: only GPU time costs (a T4 for a course of ~1,000 clips: about two hours). Without a payment
+method on the Modal workspace its monthly credit is a hard cap; with one, set a spending limit. The
+token starts GPU runs: keep it only in repository secrets and the environment's network secret.
 """
 
+import hmac
+import io
 import json
+import os
+import re
 import subprocess
+import tarfile
 import threading
 import time
+from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 
 import modal
 
@@ -145,3 +160,156 @@ def generate(course: str, check: bool = True, fresh: bool = False) -> dict:
     except Exception as error:  # keep whatever was made, then say what failed
         save(state="failed", error=str(error), minutes=round((time.time() - start) / 60))
     return status
+
+
+# The control API. `make_api` takes what it touches as arguments: it runs in a test without Modal.
+
+COURSE = re.compile(r"^[a-z][a-z0-9-]*$")
+RUNNING = ("starting", "installing", "generating")
+
+
+def make_api(
+    root: Path,
+    token: str,
+    spawn: Callable[[str, bool, bool], str],
+    call_state: Callable[[str], str],
+    cancel: Callable[[str], None],
+    reload: Callable[[], None] = lambda: None,
+    commit: Callable[[], None] = lambda: None,
+) -> Any:
+    from fastapi import Depends, FastAPI, Header, HTTPException
+    from fastapi.responses import Response
+
+    def authorized(authorization: str = Header("")) -> None:
+        given = authorization.removeprefix("Bearer ").strip()
+        if not token or not hmac.compare_digest(given.encode(), token.encode()):
+            raise HTTPException(401, "unauthorized")
+
+    api = FastAPI(dependencies=[Depends(authorized)], docs_url=None, redoc_url=None)
+
+    def folder(course: str) -> Path:
+        if not COURSE.match(course):
+            raise HTTPException(400, "bad course id")
+        return root / course
+
+    def read_json(path: Path) -> dict[str, Any] | None:
+        return json.loads(path.read_text()) if path.exists() else None
+
+    def call_of(course: str) -> dict[str, Any] | None:
+        call = read_json(folder(course) / "call.json")
+        if call:
+            call["state"] = call_state(call["id"])
+        return call
+
+    @api.get("/runs")
+    def runs() -> dict[str, Any]:
+        reload()
+        out: dict[str, Any] = {}
+        for d in sorted(root.iterdir()) if root.exists() else []:
+            status = read_json(d / "status.json")
+            if status and COURSE.match(d.name):
+                out[d.name] = {k: status.get(k) for k in ("state", "clips", "updated")}
+        return out
+
+    @api.get("/status/{course}")
+    def status(course: str, lines: int = 40) -> dict[str, Any]:
+        reload()
+        d = folder(course)
+        log = d / "generate.log"
+        tail = log.read_text(errors="replace").splitlines()[-max(1, min(lines, 2000)) :]
+        return {
+            "status": read_json(d / "status.json"),
+            "call": call_of(course),
+            "log": tail if log.exists() else [],
+        }
+
+    @api.get("/report/{course}")
+    def report(course: str) -> Response:
+        reload()
+        path = folder(course) / "report.txt"
+        if not path.exists():
+            raise HTTPException(404, "no report yet")
+        return Response(path.read_text(errors="replace"), media_type="text/plain; charset=utf-8")
+
+    @api.post("/start/{course}")
+    def start(course: str, check: bool = True, fresh: bool = False) -> dict[str, Any]:
+        reload()
+        d = folder(course)
+        call = call_of(course)
+        if call and call["state"] == "running":
+            raise HTTPException(409, f"a run is going: {call['id']}")
+        d.mkdir(parents=True, exist_ok=True)
+        call = {
+            "id": spawn(course, check, fresh),
+            "check": check,
+            "fresh": fresh,
+            "spawned": time.time(),
+        }
+        (d / "call.json").write_text(json.dumps(call))
+        commit()
+        return call
+
+    @api.post("/stop/{course}")
+    def stop(course: str) -> dict[str, Any]:
+        reload()
+        d = folder(course)
+        call = call_of(course)
+        if not call:
+            raise HTTPException(404, "no run")
+        cancel(call["id"])
+        status = read_json(d / "status.json")
+        if status and status.get("state") in RUNNING:
+            status.update(state="stopped", updated=time.time())
+            (d / "status.json").write_text(json.dumps(status, indent=2))
+            commit()
+        return {"stopped": call["id"]}
+
+    @api.get("/clips/{course}")
+    def clips(course: str) -> Response:
+        # The index and the clips it lists, as one tar (index.yaml, clips/...), never one alone.
+        reload()
+        audio = folder(course) / "audio"
+        index = audio / "index.yaml"
+        if not index.exists():
+            raise HTTPException(404, "no audio yet")
+        names = set(re.findall(r"clips/[^\s'\"]+", index.read_text()))
+        buf = io.BytesIO()
+        with tarfile.open(fileobj=buf, mode="w") as tar:
+            tar.add(index, "index.yaml")
+            for name in sorted(names):
+                if (audio / name).is_file():
+                    tar.add(audio / name, name)
+        return Response(buf.getvalue(), media_type="application/x-tar")
+
+    return api
+
+
+api_image = modal.Image.debian_slim(python_version="3.13").pip_install("fastapi[standard]")
+
+
+@app.function(
+    image=api_image,
+    volumes={str(VOL): volume},
+    secrets=[modal.Secret.from_name("nabu-audio-api")],
+    timeout=600,
+)
+@modal.asgi_app(label="nabu-audio-api")
+def api() -> Any:
+    def call_state(call_id: str) -> str:
+        try:
+            modal.FunctionCall.from_id(call_id).get(timeout=0)
+        except TimeoutError:
+            return "running"
+        except Exception as error:  # cancelled, crashed, preempted for good
+            return f"ended: {type(error).__name__}"
+        return "finished"
+
+    return make_api(
+        VOL,
+        os.environ.get("NABU_AUDIO_TOKEN", ""),
+        spawn=lambda c, check, fresh: generate.spawn(course=c, check=check, fresh=fresh).object_id,
+        call_state=call_state,
+        cancel=lambda call_id: modal.FunctionCall.from_id(call_id).cancel(),
+        reload=volume.reload,
+        commit=volume.commit,
+    )
