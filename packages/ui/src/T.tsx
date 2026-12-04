@@ -77,9 +77,10 @@ const markStripper = (set: string | undefined): RegExp | undefined => {
 
 /**
  * Scripts whose readings are lifted by each word's ink (ruby-lift.ts), as T.module.css lifts them:
- * Arabic, where Nastaliq stacks letters far over the em box.
+ * Arabic, where Nastaliq stacks letters far over the em box, and Devanagari, whose vowel signs, candrabindu and reph
+ * stand over the headline (मी, कै, र्य), where a browser sets the reading on them.
  */
-const INK_LIFTED: ReadonlySet<string> = new Set(["Arab"]);
+const INK_LIFTED: ReadonlySet<string> = new Set(["Arab", "Deva"]);
 
 /** Numbers up to this many graphemes are set horizontally in vertical text (tate-chū-yoko). */
 const TATE_CHU_YOKO_MAX = 2;
@@ -100,6 +101,8 @@ interface TokenViewProps {
   readonly pressed: boolean;
   /** How far its own reading needs lifting over where the browser sets it, in its em (ruby-lift.ts), once measured: its line's readings then take the most any needs. */
   readonly lift: number | undefined;
+  /** Its reading is one box (`.reading`), centered over the word and never spread across it (an ink-lifted script's). */
+  readonly boxed: boolean;
   /** Its reading keeps only what the script leaves unwritten (ADR 0141): the word's reading has faded. */
   readonly open: boolean;
   /** Its spelling is read more than one way in the course (ADR 0140). */
@@ -108,7 +111,7 @@ interface TokenViewProps {
   readonly orthography: string;
 }
 
-const TokenView = ({ token, index, ruby, rubyLang, strip, highlighted, emphasized, spoken, focus, onPress, pressed, lift, open, homograph, orthography }: TokenViewProps): JSX.Element => {
+const TokenView = ({ token, index, ruby, rubyLang, strip, highlighted, emphasized, spoken, focus, onPress, pressed, lift, boxed, open, homograph, orthography }: TokenViewProps): JSX.Element => {
   const show = (text: string): string => (strip === undefined ? text : text.replace(strip, ""));
   const full = ruby === false ? undefined : token.ruby?.[ruby];
   // Minimal ruby (ADR 0141): each segment's unwritten letters, a dot for the rest; none where nothing is open.
@@ -133,7 +136,7 @@ const TokenView = ({ token, index, ruby, rubyLang, strip, highlighted, emphasize
             {/* A reading takes its own language's direction, isolated from the word's: Latin over Arabic reads
                 left to right, its neutral marks (the dot for a written letter, ADR 0141) where they belong. */}
             <rt lang={rubyLang} dir={rubyLang === undefined ? undefined : directionOf(rubyLang)} data-script={rubyLang === undefined ? undefined : scriptOf(rubyLang)}>
-              {segment.text}
+              {boxed ? <span className={styles.reading} data-reading="">{segment.text}</span> : segment.text}
             </rt>
           </Fragment>
         ))}
@@ -326,6 +329,7 @@ export const T = ({ text, as: Tag = "span", ruby = false, marks = "show", highli
               rubyLang={rubyLang}
               strip={stripOf(token)}
               lift={liftFor(token, index)}
+              boxed={INK_LIFTED.has(script)}
               highlighted={highlight?.includes(index) ?? false}
               emphasized={emphasis?.includes(index) ?? false}
               spoken={current === index}

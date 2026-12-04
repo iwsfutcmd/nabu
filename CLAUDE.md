@@ -333,7 +333,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   Leipzig line (ADR 0164, core `leipzigLine`, @nabu/ui `LeipzigLine`; it replaced the parts list): each piece its
   lexemes write (the token's `morphs`, which the compiler parts: core-cli `token-morphs`, core `segmentSpelling`), in
   the word's direction, over a bound lexeme's label (the bundle lexeme's `label`, small capitals, each abbreviation
-  named by `gloss.abbr.*`) or another's meaning; ∅ for a zero. A word the compiler could not part stands whole over
+  named by `gloss.abbr.*`) or another's meaning; a lexeme that writes nothing in the word is glossed with the piece that
+  says it (PRS.F, Leipzig's rule 4), never a ∅ of its own. A word the compiler could not part stands whole over
   its glosses joined by ".".
 
 ## Phase 7 notes (see docs/adr/0044)
@@ -1265,7 +1266,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   `wordLexemesOf`); a card about a word's letters credits the lexemes it writes; the word list lists affixes met among
   its rules and forms (`ruleEntries`, kind `lexeme`).
   Cards from competitors (2026-12-01): a gap-fill's form question asks one place of a merged word (Phase 3 notes), its
-  options the attested forms with a competitor there; the gloss dialog lists a merged word's lexemes, ∅ for a zero
+  options the attested forms with a competitor there; the gloss dialog lists a merged word's lexemes, a zero glossed with the piece that says it
   (Phase 6 notes); the dialog's Leipzig line (ADR 0164, Gloss labels notes). Not built yet: a word that breaks an
   `on` condition, a place card where the course writes no two competitors.
 - Modern Standard Arabic (lexicons/arb, profiles/arb-Arab.standard.yaml; docs/rules/arb.md) is written in the merge

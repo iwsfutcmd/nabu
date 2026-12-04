@@ -1255,7 +1255,7 @@ const laidOut = (course: CourseView, token: Token): { readonly lexemes: readonly
   // A base made by merging lexemes (ADR 0159) has those lexemes for its form, the ones that can be heard;
   // a zero among them is no tile (it is asked only beside what could stand in its place, never alone).
   const merges = mergedBase(token);
-  const ids = merges ? audible(course, partIdsOf(token, before(course))) : lexemeIdsOf(token);
+  const ids = merges ? audible(course, partIdsOf(token, before(course)), token) : lexemeIdsOf(token);
   const form = merges ? undefined : formPart(course, token);
   const ofItself = !merges && Object.keys(base.feats ?? {}).length > 0 && ownFormsOf(course, base.lexeme, surfaceOf(lemma)).has(featsKey(base.feats ?? {}));
   return { lexemes: ids.map((id) => lexemePart(course, id, id === base.lexeme)), form, ofItself };
@@ -1466,7 +1466,7 @@ const carriedOf = (course: CourseView, token: Token): Carried => {
   const merges = mergedBase(token);
   const chooses = !merges && Object.keys(base?.feats ?? {}).length > 0;
   return {
-    lexemes: (merges ? audible(course, partIdsOf(token, before(course))) : lexemeIdsOf(token)).filter((id) => id !== base?.lexeme),
+    lexemes: (merges ? audible(course, partIdsOf(token, before(course)), token) : lexemeIdsOf(token)).filter((id) => id !== base?.lexeme),
     label: chooses ? labelOf(course, effectiveFeats(token, entry), entry?.pos) : undefined,
   };
 };
@@ -1474,10 +1474,24 @@ const carriedOf = (course: CourseView, token: Token): Carried => {
 /** What a card about a word's letters credits of it (its spelling, marks or reading): the lexemes it writes. */
 const letters = (token: Token): readonly string[] => lexemeIdsOf(token);
 
-/** Lexemes but the zeros among them (the lexicon's `zero`, ADR 0159): what a word's parts card can lay out. */
-const audible = (course: CourseView, ids: readonly string[]): readonly string[] => {
+/**
+ * Lexemes but the zeros among them: what a word's parts card can lay out. A zero is the lexicon's (`zero`, ADR 0159),
+ * or a lexeme that writes nothing in this word though it writes something in others, where the word's base is written
+ * as its lemma (the token's `morphs`: mr's direct singular is -ā on घोडा and nothing on राहुल), which no learner could
+ * see or hear to pick. A base written otherwise carries it (es soy: ser + 1sg; mr आहेस), and it stays a part.
+ */
+const audible = (course: CourseView, ids: readonly string[], token: Token): readonly string[] => {
   const lexemes = lexemesById(course);
-  return ids.filter((id) => lexemes.get(id)?.zero !== true);
+  return ids.filter((id) => lexemes.get(id)?.zero !== true && !unwritten(course, token).has(id));
+};
+
+/** The lexemes a word writes as nothing beside a base written as its lemma (see `audible`). */
+const unwritten = (course: CourseView, token: Token): ReadonlySet<string> => {
+  const base = baseIdOf(token);
+  const lemma = lexemesById(course).get(base ?? "")?.forms?.[course.orthography]?.[0];
+  const piece = token.morphs?.find((m) => m.lexeme === base)?.text;
+  if (lemma === undefined || piece === undefined || piece !== surfaceOf(lemma)) return new Set();
+  return new Set((token.morphs ?? []).filter((m) => m.text === "" && m.lexeme !== base).map((m) => String(m.lexeme)));
 };
 
 /** Whether a bound lexeme merges before its base (the lexicon's `at: before`, a prefix). */
@@ -1499,10 +1513,11 @@ const otherParts = (ctx: MakeContext, s: BundleSentence, token: Token, whole: Ta
   const lexemes = lexemesById(course);
   const lexeme = baseIdOf(token) as string;
   const kind = lexemes.get(lexeme);
-  const own = new Set<string>(parts.map((p) => p.id));
+  // Its own parts, and the lexemes it writes as nothing (no tile of its own, nor anyone else's: picking one would be true).
+  const own = new Set<string>([...parts.map((p) => p.id), ...unwritten(course, token)]);
   const carried = carriedOf(course, token);
   const attested = attestedFor(ctx, s);
-  const before = known(course, s.id);
+  const taught = known(course, s.id);
   const base = parts.find((p) => p.base === true)?.text;
   const wholeKey = keyOf(course, whole);
 
@@ -1511,7 +1526,7 @@ const otherParts = (ctx: MakeContext, s: BundleSentence, token: Token, whole: Ta
       (k) =>
         !bound(k) &&
         !own.has(k.id) &&
-        before(k.id) &&
+        taught(k.id) &&
         sameKind(kind, k) &&
         !sharesMeaning(course, lexeme, k.id) &&
         !(attested.byLexeme.get(k.id) ?? []).some((w) => keyOf(course, w.option) === wholeKey),

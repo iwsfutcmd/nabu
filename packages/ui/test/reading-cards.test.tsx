@@ -12,7 +12,8 @@ import { render } from "./render.tsx";
 
 const chg = loadCourse("chg");
 const grader = createGrader(chg);
-const rts = (html: string): readonly string[] => [...html.matchAll(/<rt[^>]*>([^<]*)<\/rt>/gu)].map((m) => m[1] as string);
+/** Each reading's text, boxed (an ink-lifted script's: <T>'s `.reading`) or not. */
+const rts = (html: string): readonly string[] => [...html.matchAll(/<rt[^>]*>(?:<span[^>]*>)?([^<]*)(?:<\/span>)?<\/rt>/gu)].map((m) => m[1] as string);
 const sentenceOf = (html: string): string => html.slice(html.indexOf("data-pronounce-word"), html.indexOf("data-pronounce-meaning"));
 const play = (ex: Exercise, state: PlayerState): string =>
   sentenceOf(render(<LessonPlayer course={chg} lessonId="lesson" exercises={[ex]} grader={grader} imageUrl={(p) => p} language="Chaghatay" initialState={state} />));

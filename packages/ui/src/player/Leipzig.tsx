@@ -1,7 +1,7 @@
 /**
  * A word's Leipzig line (ADR 0164; core `leipzigLine`): each piece its lexemes write, in the word's own direction, with
  * its gloss under it, a bound lexeme's label in small capitals (each abbreviation named on hover and to a screen reader,
- * `gloss.abbr.*`), any other lexeme by what it means; a zero as ∅. Pieces join with - (= for a clitic) on both lines, as
+ * `gloss.abbr.*`), any other lexeme by what it means; one that writes nothing with the piece that says it. Pieces join with - (= for a clitic) on both lines, as
  * Leipzig writes them. A word the compiler could not part stands whole over its glosses joined by ".".
  */
 import { labelParts, type LeipzigCell, type LeipzigLine as Line } from "@nabu/core/lesson";

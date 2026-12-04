@@ -5,7 +5,7 @@
  */
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import type { GlossLabels, LanguageDeclaration, OrthographyProfile } from "@nabu/schema";
+import type { GlossLabels, LanguageDeclaration, OrthographyProfile, TaggedText } from "@nabu/schema";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { labelParts, leipzigLine } from "../src/lesson/index.ts";
@@ -126,14 +126,33 @@ describe("leipzigLine (ADR 0164)", () => {
   const sentence = es.units.flatMap((u) => u.sentences).find((s) => Object.values(s.forms).some((f) => f.text.tokens.some((t) => t.surface === "hablaba")));
   const text = sentence === undefined ? undefined : Object.values(sentence.forms)[0]?.text;
 
-  it("glosses each piece of a word, a zero as ∅ with its label", () => {
+  it("glosses each piece of a word, a zero with the ending that says it", () => {
     expect(text).toBeDefined();
     if (text === undefined) return;
     const at = text.tokens.findIndex((t) => t.surface === "hablaba");
     const line = leipzigLine(es, text, at);
     expect(line?.whole).toBeUndefined();
-    expect(line?.cells.map((c) => c.text?.tokens.map((t) => t.surface).join("") ?? "∅")).toEqual(["habl", "∅", "aba"]);
-    expect(line?.cells.map((c) => c.gloss.map((g) => ("label" in g ? g.label : g.meaning.tokens.map((t) => t.surface).join(""))).join("."))).toEqual(["to speak", "PST.IPFV", "SG"]);
+    expect(line?.cells.map((c) => c.text?.tokens.map((t) => t.surface).join("") ?? "∅")).toEqual(["habl", "aba"]);
+    expect(line?.cells.map((c) => c.gloss.map((g) => ("label" in g ? g.label : g.meaning.tokens.map((t) => t.surface).join(""))).join("."))).toEqual(["to speak", "PST.IPFV.SG"]);
+  });
+
+  it("fuses a lexeme a stored form writes into that form's piece, never a ∅ (mr आहेस, होतास, करतेस)", () => {
+    const mr = loadCourse("mr");
+    /** Every text of the course's units, sentences and stories alike. */
+    const texts = (o: unknown): TaggedText[] =>
+      typeof o !== "object" || o === null ? [] : "tokens" in o && "lang" in o ? [o as TaggedText] : Object.values(o).flatMap(texts);
+    const all = mr.units.flatMap(texts);
+    const lineOf = (surface: string): readonly string[] | undefined => {
+      const text = all.find((t) => t.tokens.some((k) => k.surface === surface));
+      if (text === undefined) return undefined;
+      const line = leipzigLine(mr, text, text.tokens.findIndex((t) => t.surface === surface));
+      return line?.cells.map((c) => `${c.text?.tokens.map((t) => t.surface).join("") ?? "∅"} ${c.gloss.map((g) => ("label" in g ? g.label : g.meaning.tokens.map((t) => t.surface).join(""))).join(".")}`);
+    };
+    expect(lineOf("आहेस")).toEqual(["आहेस to be.PRS.2SG"]);
+    expect(lineOf("होतास")).toEqual(["होता to be.PST", "स M.2SG"]);
+    expect(lineOf("करतेस")).toEqual(["कर to do, to make", "ते PRS.F", "स 2SG"]);
+    expect(lineOf("जाईन")).toEqual(["जा to go", "ईन FUT.1SG"]);
+    expect(lineOf("मुंबईत")?.[0]).toBe("मुंबई Mumbai.OBL.SG");
   });
 
   it("gives no line for a word of one lexeme", () => {

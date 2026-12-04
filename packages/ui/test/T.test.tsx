@@ -8,6 +8,10 @@ import { DEMO_ORTHOGRAPHIES } from "../src/demo/profiles.ts";
 import { render, translator } from "./render.tsx";
 import { parse } from "yaml";
 import chgArab from "../../../profiles/chg-Arab.standard.yaml?raw";
+import styles from "../src/T.module.css";
+
+/** A reading boxed over its word (an ink-lifted script's), as the stylesheet names its class. */
+const READING = styles.reading;
 
 const attr = (html: string, name: string): string | undefined => new RegExp(`${name}="([^"]*)"`).exec(html)?.[1];
 
@@ -138,7 +142,7 @@ describe("<T>", () => {
     // One base, the cursive word with its half-space, under one Latin reading tagged as the profile says.
     expect(html.match(/<ruby/gu)).toHaveLength(1);
     // The reading reads left to right inside the right-to-left word: its own direction, isolated.
-    expect(html).toContain(`${word}<rt lang="chg-Latn" dir="ltr" data-script="Latn">mewäsi</rt>`);
+    expect(html).toContain(`${word}<rt lang="chg-Latn" dir="ltr" data-script="Latn"><span class="${READING}" data-reading="">mewäsi</span></rt>`);
     expect(attr(html, "dir")).toBe("rtl");
   });
 
@@ -155,7 +159,7 @@ describe("<T>", () => {
         <T text={text} ruby={"schluessel" as SchemeId} />
       </NabuUiProvider>,
     );
-    expect(html).toContain('<rt lang="chg-Latn" dir="ltr" data-script="Latn">\u00B7aǧ</rt>');
+    expect(html).toContain(`<rt lang="chg-Latn" dir="ltr" data-script="Latn"><span class="${READING}" data-reading="">\u00B7aǧ</span></rt>`);
   });
 
   it("sets a typed answer in the orthography's own face, not the chrome's (ADR 0129)", () => {

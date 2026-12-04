@@ -94,8 +94,21 @@
   padding-block-end: calc(1.7em / 0.55);
 }
 
-.text[data-script="Arab"] .ruby[data-lift] rt {
+/* Devanagari likewise (mr's transcription, ADR 0169): its vowel signs over the headline (ि ी े ै ॅ), the candrabindu
+   and the reph rise into where a browser sets ruby. Until a word is measured, its reading clears the tallest sign. */
+.text[data-script="Deva"] .ruby:not([data-lift]) rt {
+  padding-block-end: calc(0.5em / 0.55);
+}
+
+.text:is([data-script="Arab"], [data-script="Deva"]) .ruby[data-lift] rt {
   padding-block-end: calc(var(--nabu-ruby-lift) / 0.55 * 1em);
+}
+
+/* A reading over a whole word (mr's transcription, chg's Schluessel) is one box, centered on it, never spread across
+   it: Chromium spreads a short reading by putting space between its glyphs (ruby-align, center included), and draws
+   ā from Noto Sans's latin subset as a and a combining macron, so the macron drifted off its letter (a ¯hes). */
+.reading {
+  display: inline-block;
 }
 
 .ruby rt:is([data-script="Hant"], [data-script="Hans"], [data-script="Hani"]) {

@@ -1,7 +1,7 @@
 /**
  * The Leipzig line of a tapped word (ADR 0164): the word as the pieces its lexemes write, each glossed below it. A
  * bound lexeme by its label (the bundle's `label`: PST.IPFV, 3SG.M.POSS), any other by its meaning (its gloss's first
- * sense); a zero as ∅ with its label. The pieces are the token's `morphs`, which the compiler parted as the
+ * sense); a lexeme that writes nothing in the word with the piece that says it (below). The pieces are the token's `morphs`, which the compiler parted as the
  * orthography spells the word; where it could not (a defective spelling, an ezafe written only as a mark), the word
  * stands whole over its glosses joined by "." (a portmanteau, Leipzig's rule 4), its base's first.
  */
@@ -50,12 +50,41 @@ export const leipzigLine = (course: CourseView, text: TaggedText, at: number): L
   };
   const tag = { lang: text.lang, orthography: text.orthography };
   if (token.morphs !== undefined) {
-    const cells: LeipzigCell[] = [];
+    // A lexeme that writes nothing here is glossed with a piece that is written (Leipzig's rule 4), never as a ∅ of
+    // its own. One the lexicon gives a form elsewhere is written by the piece before it, a stored form or a stem
+    // (mr आहेस be.PRS.2SG, राहुल-चे Rahul.OBL.SG-GEN). A zero (`zero`) is said by an affix's allomorph beside it: the
+    // affix before it (जा-ते-स go-PRS.F-2SG), else the ending after the stem (es habl-aba speak-PST.IPFV.SG, mr
+    // जा-ईन go-FUT.1SG). Where no piece is on that side, the other.
+    const base = baseIdOf(token);
+    const cells: { lexemes: LexemeId[]; text?: TaggedText; clitic?: true; gloss: LeipzigPiece[] }[] = [];
+    const pending: { lexemes: LexemeId[]; gloss: LeipzigPiece[] } = { lexemes: [], gloss: [] };
     for (const m of token.morphs) {
       const gloss = piece(m.lexeme);
       if (gloss === undefined) return undefined;
-      cells.push({ lexemes: [m.lexeme], ...(m.text === "" ? {} : { text: textOfSurface(tag, m.text) }), ...(m.clitic === true && { clitic: true as const }), gloss: [gloss] });
+      if (m.text === "") {
+        const host = cells.at(-1);
+        const zero = byId.get(m.lexeme)?.zero === true;
+        if (host !== undefined && pending.lexemes.length === 0 && (!zero || host.lexemes[0] !== base)) {
+          host.lexemes.push(m.lexeme);
+          host.gloss.push(gloss);
+        } else {
+          pending.lexemes.push(m.lexeme);
+          pending.gloss.push(gloss);
+        }
+        continue;
+      }
+      cells.push({
+        lexemes: [...pending.lexemes.splice(0), m.lexeme],
+        text: textOfSurface(tag, m.text),
+        ...(m.clitic === true && { clitic: true as const }),
+        gloss: [...pending.gloss.splice(0), gloss],
+      });
     }
+    const last = cells.at(-1);
+    if (last === undefined) return undefined;
+    last.lexemes.push(...pending.lexemes);
+    last.gloss.push(...pending.gloss);
+    if (cells.length === 1) return { cells, whole: true };
     return { cells };
   }
   const ids = lexemesOfToken(token, (id) => byId.get(id)?.at === "before");
