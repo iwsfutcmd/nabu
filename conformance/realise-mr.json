@@ -2217,6 +2217,334 @@
     }
    },
    "note": "u04: पुणे मोठे शहर आहे. An adjective in -आ agrees: -ए with a neuter noun."
+  },
+  {
+   "id": "realise/mr/noun/obl-sg/u-masc",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ladu",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:obl.sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "lāḍv+ā",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:ladu|stem:lāḍv",
+     "morphs": [
+      {
+       "lexeme": "lexeme:ladu",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:obl.sg",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Gender": "Masc",
+      "Case": "Obl",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "A masculine in -ऊ: its oblique is -वा (विंचू, विंचवाला: Dhongade & Wali 2009, p. 45); लाडू, लाडवाला."
+  },
+  {
+   "id": "realise/mr/noun/obl-sg/s-palatal",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:paisa",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:obl.sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "paiś+ā",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:mr-palatal",
+       "branch": "s"
+      }
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:paisa",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:obl.sg",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Gender": "Masc",
+      "Case": "Obl",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "s before the oblique's -या is ś (कसा, कशाला: Dhongade & Wali 2009, p. 53): पैसा, पैशाला."
+  },
+  {
+   "id": "realise/mr/det/obl-sg/eyelash",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:dusra",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:m"
+     },
+     {
+      "lexeme": "lexeme:obl.sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "dusṟ+_yā",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:mr-eyelash",
+       "branch": "r"
+      }
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:dusra",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:m",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:obl.sg",
+       "written": true
+      }
+     ],
+     "feats": {
+      "PronType": "Ind",
+      "Gender": "Masc",
+      "Case": "Obl",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "r not joined to a consonant before -या is the eyelash ra: दुसरा, दुसऱ्या दिवशी."
+  },
+  {
+   "id": "realise/mr/noun/obl-sg/shortens-aspirate",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:dudh",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:obl.sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "dudh+ā",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:mr-shortening",
+       "branch": "u"
+      }
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:dudh",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:obl.sg",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Gender": "Neut",
+      "Case": "Obl",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "A long ū before an aspirate shortens too in a word of class shortens: दूध, दुधात."
+  },
+  {
+   "id": "realise/mr/noun/obl-pl/invariable-consonant",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ophis",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:obl.pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ôphis+āṁ",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:ophis",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:obl.pl",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Gender": "Neut",
+      "Case": "Obl",
+      "Number": "Plur"
+     },
+     "inflected": true
+    }
+   },
+   "note": "An invariable noun in a consonant takes -आं in the oblique plural (ऑफिसांत), one in a vowel ं alone (बाबांना)."
+  },
+  {
+   "id": "realise/mr/verb/imp-sg/listed-pi",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:pi",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:imp.sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "pī",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:pi|form:Mood=Imp;Number=Sing;Person=2;VerbForm=Fin",
+     "morphs": [
+      {
+       "lexeme": "lexeme:pi",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:imp.sg",
+       "written": false
+      }
+     ],
+     "feats": {
+      "Mood": "Imp",
+      "Number": "Sing",
+      "Person": "2",
+      "VerbForm": "Fin"
+     }
+    }
+   },
+   "note": "पिणे's command to one is पी: listed."
+  },
+  {
+   "id": "realise/mr/verb/fut-3sg/listed-rah",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:rah",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:fut"
+     },
+     {
+      "lexeme": "lexeme:3sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "rāhīl",
+     "status": "listed",
+     "steps": [],
+     "listed": "lexeme:rah|form:Number=Sing;Person=3;Tense=Fut;VerbForm=Fin",
+     "morphs": [
+      {
+       "lexeme": "lexeme:rah",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:fut",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:3sg",
+       "written": false
+      }
+     ],
+     "feats": {
+      "Tense": "Fut",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "3"
+     },
+     "inflected": true
+    }
+   },
+   "note": "राहणे's future, he: राहील (listed; राहीन, राहील)."
   }
  ]
 }

@@ -313,6 +313,7 @@ lexemes:
 - id: lexeme:bhat
   pos: NOUN
   feats: {Gender: Masc}
+  classes: [mass]
   gloss: {en: rice (cooked)}
   notes: {en: Deshpande & Salpekar (1991). REVIEW.}
   form: bhāt
@@ -335,6 +336,7 @@ lexemes:
 - id: lexeme:bhuk
   pos: NOUN
   feats: {Gender: Fem}
+  classes: [shortens, mass]
   gloss: {en: 'hunger (मला भूक लागली: I''m hungry)'}
   notes: {en: Deshpande & Salpekar (1991). REVIEW.}
   form: bhūk
@@ -362,7 +364,7 @@ lexemes:
 - id: lexeme:caha
   pos: NOUN
   feats: {Gender: Masc}
-  classes: [invariable]
+  classes: [invariable, mass]
   gloss: {en: tea}
   notes: {en: 'Its ending never changes: चहात साखर. Deshpande & Salpekar (1991). REVIEW.'}
   form: cahā
@@ -449,6 +451,7 @@ lexemes:
   gloss: {en: 'the direct case, several: the plural''s ending'}
   notes: {en: 'घोडे, शाळा, खुर्च्या, घरे, केळी, बहिणी; a masculine in a consonant stays as it is (देव, मित्र). मोठे घोडे, मोठ्या शाळा, मोठी घरे. Deshpande & Salpekar (1991); Pandharipande (2007). REVIEW.'}
   allomorphs:
+  - {none: true, after: {pos: NOUN, class: mass}}  # REVIEW: no plural (Dhongade & Wali 2009, p. 41)
   - {form: '', after: {class: invariable}}
   - {form: e, after: {pos: ADJ, feats: {Gender: Masc}}}
   - {form: e, after: {pos: DET, feats: {Gender: Masc}}}
@@ -517,6 +520,7 @@ lexemes:
 - id: lexeme:dudh
   pos: NOUN
   feats: {Gender: Neut}
+  classes: [shortens, mass]
   gloss: {en: milk}
   notes: {en: Deshpande & Salpekar (1991). REVIEW.}
   form: dūdh
@@ -568,6 +572,7 @@ lexemes:
   gloss: {en: 'the future (will do): the person''s ending alone'}
   notes: {en: 'बोलेन, बोलशील, बोलेल, बोलू, बोलाल, बोलतील. Deshpande & Salpekar (1991); Pandharipande (2007). REVIEW.'}
   allomorphs:
+  - {none: true, after: {class: present-only}}
   - {form: ''}
 - id: lexeme:gadi
   pos: NOUN
@@ -888,6 +893,7 @@ lexemes:
   spelled: {mr-Deva/standard: [कसा]}
   forms:
   - {feats: {Gender: Fem}, stem: kaś, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Gender: Neut, Number: Plur}, stem: kaś, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
 - id: lexeme:kay
   pos: PRON
   feats: {PronType: Int}
@@ -980,6 +986,7 @@ lexemes:
 - id: lexeme:kophi
   pos: NOUN
   feats: {Gender: Fem}
+  classes: [mass]
   gloss: {en: coffee}
   notes: {en: Deshpande & Salpekar (1991). REVIEW.}
   form: kôphī
@@ -1022,6 +1029,8 @@ lexemes:
   notes: {en: Deshpande & Salpekar (1991). REVIEW.}
   form: lāḍū
   spelled: {mr-Deva/standard: [लाडू]}
+  forms:
+  - {feats: {Case: Obl}, stem: lāḍv, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
 - id: lexeme:lag
   pos: VERB
   gloss: {en: 'to be felt (hunger, thirst); to take (time); to begin'}
@@ -1078,6 +1087,11 @@ lexemes:
   - {feats: {Tense: Pres}, stem: lihi, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
   - {feats: {Tense: Past}, stem: lihi, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
   - {feats: {Aspect: Imp, VerbForm: Part}, stem: lihī, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, form: lihī, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Number: Sing, Person: '1', Tense: Fut, VerbForm: Fin}, form: lihīn, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Number: Sing, Person: '2', Tense: Fut, VerbForm: Fin}, form: lihiśīl, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Number: Sing, Person: '3', Tense: Fut, VerbForm: Fin}, form: lihīl, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Number: Plur, Person: '3', Tense: Fut, VerbForm: Fin}, form: lihitīl, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
 - id: lexeme:lok
   pos: NOUN
   feats: {Gender: Masc}
@@ -1266,6 +1280,7 @@ lexemes:
 - id: lexeme:nahi
   pos: AUX
   feats: {Polarity: Neg}
+  classes: [present-only]
   gloss: {en: 'is not, am not, are not; (after -त) does not'}
   notes: {en: 'मी विद्यार्थी नाही; तू नाहीस, ते नाहीत. After the participle it is the present''s negative: मी चहा पीत नाही. Deshpande & Salpekar (1991); Pandharipande (2007). REVIEW.'}
   form: nāhī
@@ -1367,6 +1382,8 @@ lexemes:
   gloss: {en: 'the oblique, several: -आं before a postposition'}
   notes: {en: 'घोड्यांना, शाळांत, घरांवर, बहिणींना; the honorific of a word of respect (बाबांना, आजोबांना). An adjective takes -या: मोठ्या घरांत. Deshpande & Salpekar (1991). REVIEW.'}
   allomorphs:
+  - {none: true, after: {pos: NOUN, class: mass}}  # REVIEW: no plural (Dhongade & Wali 2009, p. 41)
+  - {form: āṁ, after: {class: invariable}, base: {endsIn: '{C}'}}  # ऑफिसांत, स्टेशनांवर: a consonant takes the vowel too
   - {form: ṁ, after: {class: invariable}}
   - {form: _yā, after: {pos: ADJ}}
   - {form: _yā, after: {pos: DET}}
@@ -1428,6 +1445,9 @@ lexemes:
   spelled: {mr-Deva/standard: [पाहणे]}
   forms:
   - {feats: {Tense: Past}, stem: pāhi, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, form: pāhā, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Number: Sing, Person: '1', Tense: Fut, VerbForm: Fin}, form: pāhīn, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Number: Sing, Person: '3', Tense: Fut, VerbForm: Fin}, form: pāhīl, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
 - id: lexeme:pahije
   pos: VERB
   requires: []
@@ -1457,6 +1477,7 @@ lexemes:
 - id: lexeme:pani
   pos: NOUN
   feats: {Gender: Neut}
+  classes: [mass]
   gloss: {en: water}
   notes: {en: Deshpande & Salpekar (1991). REVIEW.}
   form: pāṇī
@@ -1531,6 +1552,7 @@ lexemes:
   forms:
   - {feats: {Aspect: Imp, VerbForm: Part}, stem: pī, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
   - {feats: {Tense: Past}, stem: p_yāy, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, form: pī, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
 - id: lexeme:pivla
   pos: ADJ
   gloss: {en: yellow}
@@ -1572,6 +1594,7 @@ lexemes:
   gloss: {en: '-ल-: the past (did)'}
   notes: {en: 'बोलला, बोलली, बोलले. Some verbs have a past stem of their own: गेला, आला, केला, दिला, घेतला. Deshpande & Salpekar (1991); Pandharipande (2007). REVIEW.'}
   allomorphs:
+  - {none: true, after: {class: present-only}}  # नाही: its past and future are other words (नव्हता, नसेल)
   - {form: '', after: {class: copula}}
   - {form: l}
 - id: lexeme:puja
@@ -1604,6 +1627,9 @@ lexemes:
   spelled: {mr-Deva/standard: [राहणे]}
   forms:
   - {feats: {Tense: Past}, stem: rāhi, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, form: rāhā, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Number: Sing, Person: '1', Tense: Fut, VerbForm: Fin}, form: rāhīn, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
+  - {feats: {Number: Sing, Person: '3', Tense: Fut, VerbForm: Fin}, form: rāhīl, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
 - id: lexeme:rahul
   pos: PROPN
   feats: {Gender: Masc}
@@ -1828,6 +1854,7 @@ lexemes:
 - id: lexeme:tahan
   pos: NOUN
   feats: {Gender: Fem}
+  classes: [mass]
   gloss: {en: 'thirst (मला तहान लागली: I''m thirsty)'}
   notes: {en: Deshpande & Salpekar (1991). REVIEW.}
   form: tahān
@@ -1868,6 +1895,7 @@ lexemes:
 - id: lexeme:thandi
   pos: NOUN
   feats: {Gender: Fem}
+  classes: [mass]
   gloss: {en: 'cold weather, the cold'}
   notes: {en: Deshpande & Salpekar (1991). REVIEW.}
   form: thaṁḍī
