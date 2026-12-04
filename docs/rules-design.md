@@ -295,6 +295,11 @@ type RealiseError = { kind: "no-rule"; cell } | { kind: "tie"; forms } | { kind:
 - **Blocking:** each lexeme's `forms` are indexed by feature set, most specific first; a lookup is a subset
   test over a handful. A tie is a compile error unless both are `free`. `blocking: false` skips listed forms
   and stated classes and keeps pinned ones, so a pinned form never yields a regularised one.
+- **A free form alone in its cell** stands beside what the rules give, never in its place (2026-12-04): the rules'
+  form is shown and the free form is the first of `Realisation.free` (`variant` 1 takes it); where the rules give
+  nothing there it is the cell's form. Several free forms of one cell still block the rules and show the first.
+  So a pinned copy of the rules' own form beside one variant is redundant: `nabu forms prune` drops it (hbo's
+  יְהוָה beside יְהֹוָה, אַתָּה beside the pausal אָתָּה).
 - **A cell that leaves a value out** (es *hablaría*; apc's first persons, with no Gender) is realised as
   written: an exponent that reads a feature the cell lacks does not apply. Nothing completes the cell.
 - **The grader's inverse** ("is this typed word the rule's form for a listed form's cell?") is never computed

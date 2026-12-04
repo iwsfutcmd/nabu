@@ -1,6 +1,6 @@
 /**
  * The rules explorer (debug mode) in the visual matrix: UI {en, en-XA, ar-XB} × its stories on fixed
- * courses (apc's shereb merged with the present's lexemes and -ni, apc's pinned mefte7 plural, tok's moku with sitelen pona
+ * courses (apc's shereb merged with the present's lexemes and -ni, grc's pinned participle ἔχον, tok's moku with sitelen pona
  * stating no spelling), horizontal (it is a page of lists, not set in columns). Every text keeps its
  * own language's direction whatever the chrome's; ids, features, rules and branches read left to
  * right; nothing is clipped, nothing overflows, no serious axe violation, no runtime error.
@@ -12,7 +12,7 @@ import { storyUrl, UI_LOCALES } from "./matrix.ts";
 
 const STORIES = [
   { id: "realised", lang: "apc", dir: "rtl" },
-  { id: "pinned", lang: "apc", dir: "rtl" },
+  { id: "pinned", lang: "grc", dir: "ltr" },
   { id: "unspelled", lang: "tok", dir: "ltr" },
 ] as const;
 

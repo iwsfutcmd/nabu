@@ -7393,7 +7393,7 @@
         "ok": true,
         "value": {
           "form": "הַ+אַתָּה",
-          "status": "pinned",
+          "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-interrogative"
@@ -7603,7 +7603,7 @@
         "ok": true,
         "value": {
           "form": "לַ+יהוָה",
-          "status": "pinned",
+          "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-qere"
@@ -8901,6 +8901,234 @@
         }
       },
       "note": "the directional -â after a consonant: הָעִירָה (JM § 93c); REVIEW (closed-first track)."
+    },
+    {
+      "id": "realise/hbo/yhwh/beside",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "lexemes": [
+          {
+            "lexeme": "lexeme:yhwh",
+            "base": true
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "יְהוָה",
+          "status": "given",
+          "free": [
+            "יְהֹוָה"
+          ]
+        }
+      },
+      "note": "A free form alone in its cell stands beside the rules' form, never in its place: יְהוָה shown, יְהֹוָה (the Codex's other pointing) its free variant."
+    },
+    {
+      "id": "realise/hbo/yhwh/variant",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "lexemes": [
+          {
+            "lexeme": "lexeme:yhwh",
+            "base": true
+          }
+        ],
+        "variant": 1
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "יְהֹוָה",
+          "status": "listed"
+        }
+      },
+      "note": "variant 1 takes the free form beside the rules' form."
+    },
+    {
+      "id": "realise/hbo/light-prep/et+sfx-1cs",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:et",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sfx-1cs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אֹתִ+י",
+          "status": "listed",
+          "steps": []
+        }
+      },
+      "note": "אֹתִי (JM § 103; the et stems listed, REVIEW)."
+    },
+    {
+      "id": "realise/hbo/light-prep/et+sfx-2ms",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:et",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sfx-2ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אֹתְ+ךָ",
+          "status": "listed",
+          "steps": []
+        }
+      },
+      "note": "אֹתְךָ (JM § 103; the et stems listed, REVIEW)."
+    },
+    {
+      "id": "realise/hbo/light-prep/et+sfx-3fs",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:et",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sfx-3fs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אֹתָ+הּ",
+          "status": "listed",
+          "steps": []
+        }
+      },
+      "note": "אֹתָהּ (JM § 103; the et stems listed, REVIEW)."
+    },
+    {
+      "id": "realise/hbo/light-prep/et+sfx-2mp",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:et",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sfx-2mp"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אֶתְ+כֶם",
+          "status": "listed",
+          "steps": []
+        }
+      },
+      "note": "אֶתְכֶם (JM § 103; the et stems listed, REVIEW)."
+    },
+    {
+      "id": "realise/hbo/light-prep/et+sfx-3mp",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:et",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sfx-3mp"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אֹתָ+ם",
+          "status": "listed",
+          "steps": []
+        }
+      },
+      "note": "אֹתָם (JM § 103; the et stems listed, REVIEW)."
+    },
+    {
+      "id": "realise/hbo/light-prep/le+sfx-3ms",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:le",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sfx-3ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "ל+וֹ",
+          "status": "given",
+          "steps": []
+        }
+      },
+      "note": "לוֹ: the preposition takes the suffix as a light preposition (JM § 103b)."
+    },
+    {
+      "id": "realise/hbo/light-prep/be+sfx-3mp",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:be",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sfx-3mp"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "בָ+ם",
+          "status": "given",
+          "steps": []
+        }
+      },
+      "note": "בָּם: the preposition takes the suffix as a light preposition (JM § 103b)."
     }
   ]
 }

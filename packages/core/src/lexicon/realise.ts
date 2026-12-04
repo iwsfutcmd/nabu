@@ -678,15 +678,23 @@ const build = (lang: CompiledLanguage, id: string, cell: UdFeatures, options: Re
   const most = Math.max(-1, ...candidates.map(weight));
   const winners = candidates.filter((f) => weight(f) === most);
   if (winners.length > 1 && !winners.every((f) => f.free === true)) return err({ kind: "tie", forms: winners.map((f) => featsKey(f.feats)) });
+  const variant = options.variant ?? 0;
+  // A free form alone in its cell stands beside what the rules give, never in its place: the rules' form is
+  // shown, it is the first of `free` (hbo יְהֹוָה beside יְהוָה, the Codex's two pointings); `variant` 1 takes it.
+  // Where the rules give nothing there, it is the cell's form, as any other.
+  const lone = winners.length === 1 && winners[0]?.free === true && winners[0].form !== undefined ? winners[0] : undefined;
+  if (lone !== undefined && variant === 0) {
+    const rules = build(lang, id, cell, { ...options, variant: 0 }, following, { ...lexeme, forms: (lexeme.forms ?? []).filter((f) => f !== lone) }, merged);
+    if (rules.ok) return ok({ ...rules.value, free: [...(rules.value.free ?? []), (lone.form as string).normalize("NFC")] });
+  }
   // The first free form is shown; the others with a lexical form are `free`, and `variant` takes one
   // of them in the first's place.
-  const ordered = winners.length > 1 ? winners.filter((f, k) => k === 0 || f.form !== undefined) : winners;
-  const variant = options.variant ?? 0;
+  const ordered = lone !== undefined ? (variant === 0 ? [lone] : [lone, lone]) : winners.length > 1 ? winners.filter((f, k) => k === 0 || f.form !== undefined) : winners;
   if (variant > 0 && variant >= ordered.length) return err({ kind: "variant", variants: ordered.length });
   const winner = ordered[variant];
   if (winner !== undefined) {
     const listed = winner.status === "listed" ? (winner.form !== undefined ? `${lexeme.id}|form:${featsKey(winner.feats)}` : `${lexeme.id}|stem:${(winner.stem ?? "").normalize("NFC")}`) : undefined;
-    const free = ordered.flatMap((f, k) => (k === variant || f.form === undefined ? [] : [f.form.normalize("NFC")]));
+    const free = lone !== undefined ? [] : ordered.flatMap((f, k) => (k === variant || f.form === undefined ? [] : [f.form.normalize("NFC")]));
     const covers = merged === undefined ? [] : Object.keys(winner.feats ?? {}).filter((k) => merged.brought[k] !== undefined);
     if (winner.form !== undefined) return ok({ units: unitsOf(winner.form), status: winner.status, steps: [], whole: true, lexeme, ...(listed !== undefined && { listed }), ...(free.length > 0 && { free }), ...(covers.length > 0 && { covers }) });
     if (winner.stem === undefined) return err({ kind: "spelled-only", feats: winner.feats ?? {} });

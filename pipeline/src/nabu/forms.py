@@ -18,6 +18,7 @@ compiler reports each mismatch as the warning `form.projection`; `nabu forms` li
 from __future__ import annotations
 
 import json
+import unicodedata
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -682,6 +683,9 @@ class Pinned:
     redundant: bool
     differs: list[tuple[str, str]]
     rules: dict[str, str]
+    #: Its lexical form is what the rules give its cell, every pinned form passed over: a copy
+    #: (a free form beside it stands beside the rules' form all the same, core `realise`).
+    copy: bool = False
 
 
 def _has_values(cell: Mapping[str, str], feats: Mapping[str, str]) -> bool:
@@ -809,6 +813,14 @@ def check_pinned(
                 if not all(strip(w).casefold() in course for w in sp.split(" "))
             )
         checks = given.get(n, [])
+        own = next((r["value"] for r in realised[n][:1] if r["ok"]), None)
+        copy = (
+            isinstance(form.form, str)
+            and form.before is None
+            and own is not None
+            and unicodedata.normalize("NFC", str(own["form"]).replace("+", ""))
+            == unicodedata.normalize("NFC", form.form)
+        )
         out.append(
             Pinned(
                 ident,
@@ -818,6 +830,7 @@ def check_pinned(
                 bool(checks) and all(checks) and any(r["ok"] for r in realised[n]),
                 differs,
                 rules[n],
+                copy,
             )
         )
     return out
@@ -843,6 +856,26 @@ def prune(
     before = cast(dict[str, Any], yaml.safe_load(text))
     pinned = check_pinned(lang, [], profiles, cli)
     drop = {(p.lexeme, p.index) for p in pinned if p.redundant and p.spelled_only}
+    # A copy of the rules' own form goes too, where at most one other free form of its cell
+    # stays: that one then stands beside the rules' form (core `realise`), as the copy and it did;
+    # with two or more left, they would block the rules' form and show the first of them.
+    forms_of = {str(e.id): list(e.forms or []) for e in lang.lexicon.lexemes}
+    for p in pinned:
+        if not p.copy:
+            continue
+        forms = forms_of[p.lexeme]
+        mine = forms[p.index]
+        others = [
+            f
+            for j, f in enumerate(forms)
+            if j != p.index
+            and f.free
+            and f.before == mine.before
+            and (f.feats or {}) == (mine.feats or {})
+            and (p.lexeme, j) not in drop
+        ]
+        if len(others) <= 1:
+            drop.add((p.lexeme, p.index))
 
     def key(p: Pinned) -> str:
         return f"{p.lexeme}|form:" + ";".join(f"{k}={v}" for k, v in sorted(p.feats.items()))

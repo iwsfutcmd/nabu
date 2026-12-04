@@ -16,6 +16,8 @@ import apcLanguage from "../../../../lexicons/apc/language.yaml?raw";
 import apcLexemes from "../../../../lexicons/apc/lexemes.yaml?raw";
 import faLanguage from "../../../../lexicons/fa/language.yaml?raw";
 import faLexemes from "../../../../lexicons/fa/lexemes.yaml?raw";
+import grcLanguage from "../../../../lexicons/grc/language.yaml?raw";
+import grcLexemes from "../../../../lexicons/grc/lexemes.yaml?raw";
 import uzLanguage from "../../../../lexicons/uz/language.yaml?raw";
 import uzLexemes from "../../../../lexicons/uz/lexemes.yaml?raw";
 import type { NabuGlobals } from "../../.storybook/toolbar.ts";
@@ -80,7 +82,7 @@ const sourceOf = (lexemes: string, language: string): LexiconSource => {
   return source;
 };
 
-const SOURCES: Readonly<Record<string, readonly [string, string]>> = { uz: [uzLexemes, uzLanguage], apc: [apcLexemes, apcLanguage], fa: [faLexemes, faLanguage] };
+const SOURCES: Readonly<Record<string, readonly [string, string]>> = { uz: [uzLexemes, uzLanguage], apc: [apcLexemes, apcLanguage], fa: [faLexemes, faLanguage], grc: [grcLexemes, grcLanguage] };
 
 /** A fixed course's Lexicon or Language view, `opened` open and searched for, or filtered by `filter`. */
 const lexiconStory = (id: string, orthography: string, view: DataView, opened?: string, filter?: LexiconFilter): Story => ({
@@ -98,8 +100,8 @@ const lexiconStory = (id: string, orthography: string, view: DataView, opened?: 
 
 /** An affix (uz's dative), open: its entry with its allomorphs in both scripts, its bundle lexeme, the words that carry it. */
 export const LexiconAffix: Story = lexiconStory("uz", "uz-Latn/standard", "lexicon", "lexeme:dat");
-/** A word with a pinned form (apc mefte7 "key": its broken plural mfeti7, which the rules do not give yet), open: its spellings in both scripts, what the bundle keeps, how its sentences write it. */
-export const LexiconForms: Story = lexiconStory("apc", "apc-Arab/standard", "lexicon", "lexeme:mefte7");
+/** A word with a pinned form (grc echo "have": its participle ἔχον, which the rules do not give yet), open: its spelling, what the bundle keeps, how its sentences write it. */
+export const LexiconForms: Story = lexiconStory("grc", "grc-Grek/polytonic", "lexicon", "lexeme:echo");
 /**
  * The lexicon filtered (apc), its filters open: bound lexemes with Case=Dat whose entries store
  * allomorphs (the dative clitics la-1sg, la-2ms). Facets of both kinds chosen, counts beside each value.

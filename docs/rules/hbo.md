@@ -104,6 +104,19 @@
   statement llm draft. Everything else the rules do not give is pinned: the apocopated wayyiqtols (וַיְהִי, וַיַּרְא,
   וַיֵּבְךְּ: JM § 79i), weak-verb forms no template covers yet, noun plurals and constructs, stems before suffixes.
 
+## Provisional to zero (2026-12-04)
+
+- A free form alone in its cell stands beside the rules' form (rules-design.md, Blocking), so the pinned copies of
+  the rules' own form beside one variant went (`nabu forms prune`, 28 forms); the divine name's second pointing
+  יְהֹוָה is listed beside יְהוָה (the Codex has both).
+- **The light prepositions** (class `light-prep`: בְּ, לְ) take the suffixes of the singular noun on their bare
+  letter: -î (בִּי, לִי), -ḵā (לְךָ), -ô (לוֹ, the letter bare before a suffix that brings its vowel), qamets before
+  the others (לָךְ, לָהּ, לָנוּ, לָכֶם; לָהֶם, and בָּם as the course writes it): the suffixes' allomorphs after the
+  class (JM § 103b; REVIEW). Their pinned stems before suffixes went.
+- **The object marker** אֵת takes them as a light preposition does, on its stem אֹת (אֹתִי, אֹתְךָ, אֹתוֹ, אֹתָהּ,
+  אֹתָנוּ, אֹתָם) and אֶתְ before -ḵem (אֶתְכֶם): two stems listed before the suffixes, irregular (JM § 103k; REVIEW).
+- Provisional tokens: 1,066 before this work, 694 after it (238 forms), none unaccounted.
+
 ## Context: pause, nesiga, bound
 
 - A token's `context` (pause 3, nesiga 1) and **bound** (270 tokens: its pinned reading ends with the tiberian

@@ -41,7 +41,7 @@ republish it. The generator script was session scratch and is gone.
 | es | 2 | *tener que* done (2026-12-04) as a listed item whose form is its parts' (ADR 0145); left: *palmas reales* (both words agree) | https://claude.ai/artifact/X8NpecLW8kcTAP4B4yY62a |
 | grc | 17 + 12 patch stems | Waiting on a modelling decision (below) | https://claude.ai/artifact/Wz6iqUs3pqaxsDrmm3TnNc |
 | apc | 0 | Done 2026-12-04: colours, 7abibi, the phrases, broken plurals as classes | https://claude.ai/artifact/CT831rG3651Ty61QdrMjVo |
-| hbo | 1,066 (294 forms) | Planned in eight pieces | https://claude.ai/artifact/9123wy37FEh5T8hsT95WYS |
+| hbo | 694 (238 forms), from 1,066 | Pieces 1, 2 and the light prepositions and אֵת of 4 done (docs/rules/hbo.md, "Provisional to zero"); the rest planned | https://claude.ai/artifact/9123wy37FEh5T8hsT95WYS |
 
 All other course languages have none.
 
