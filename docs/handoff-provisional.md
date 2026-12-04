@@ -1,0 +1,120 @@
+# Handoff: provisional to zero, irregular to the minimum
+
+Written 2026-12-04 to carry this work into a new chat. Read CLAUDE.md first (Rules notes, Merging lexemes notes).
+
+## The goal (the owner's)
+
+1. Reduce **provisional** forms to zero in every language.
+2. Then reduce **irregular** forms as far as the language allows.
+
+## Terms (the owner's, 2026-12-03; used in both explainers)
+
+A token is checked by `nabu forms` (pipeline/src/nabu/forms.py `check_tokens`, `TokenCheck`: verdict
+`given` / `form` / `unaccounted`, `status` given / listed / pinned, `steps` the rewrites run). The four kinds are:
+
+| Term | What it is | In the data |
+|---|---|---|
+| **Simple** | one lexeme, its own form, no rule run | verdict `given`, one lexeme, no steps |
+| **Regular** | the rules predict it from the merged lexemes | the rest of `given` (hbo's 199 single lexemes with a rule step count here) |
+| **Irregular** | a stored form blocks what the rules would give (suppletion, blocking), kept for good | `status: listed` |
+| **Provisional** | a stored form stands in until a rule is written (rule debt) | `status: pinned` |
+
+`cd pipeline && uv run nabu forms ../courses/<id>` prints the report. `nabu forms prune ../lexicons/<lang>` removes
+stored copies the rules already give: run it after every piece of work, never prune by hand.
+
+## The documents
+
+These are standalone HTML pages, published as private artifacts. To change one, edit the HTML in the repo and
+republish it. The generator script was session scratch and is gone.
+
+- docs/explainers/architecture.html: "How Nabu Works" (artifact https://claude.ai/artifact/VKH3sr5mdThwQdL7QVsoP5)
+- docs/explainers/rules-and-stored-forms.html: "How each word is accounted for". It has the counts per language and
+  §3, examples of each kind per language (artifact https://claude.ai/artifact/EenLUt7wy85obpZiep381W)
+- docs/explainers/provisional/<lang>.html: the plan per language (below)
+
+## Where each language stands (provisional)
+
+| Lang | Provisional tokens | State | Plan page |
+|---|---|---|---|
+| uz | 0 | **Done**: hammasi is hamma + poss-3 by the rules (c90261c5, vector fixed in bdabb339) | none |
+| bar | 5 | Waiting on the owner: hoaßt/hoasch, törggelen/törggeln (check Moser) | https://claude.ai/artifact/2teQTTwSTCa1gvaREfbPWs |
+| es | 36 | Waiting on the owner: *tener que* as words + `rule:tener-que` (recommended) or a phrase engine change; *palma real* | https://claude.ai/artifact/X8NpecLW8kcTAP4B4yY62a |
+| grc | 17 + 12 patch stems | Waiting on a modelling decision (below) | https://claude.ai/artifact/Wz6iqUs3pqaxsDrmm3TnNc |
+| apc | 167 | Planned: broken plurals 96, phrases 59, colours 10, 7abibi 2 | https://claude.ai/artifact/CT831rG3651Ty61QdrMjVo |
+| hbo | 1,066 (294 forms) | Planned in eight pieces | https://claude.ai/artifact/9123wy37FEh5T8hsT95WYS |
+
+All other course languages have none.
+
+### grc's gap
+
+The aorist has no Aspect value (lexicons/grc/language.yaml, about line 50). So the stored aorist stems, keyed
+`{Tense: Past}`, also catch the imperfect. As a patch, 12 stored imperfect stems exist. An experiment that removed
+them made θέω's imperfect ἔθευον unaccounted, and it was reverted.
+
+The `aor` lexeme also brings Mood=Ind, so there is no aorist imperative or infinitive cell (πρόσελθε, περιμεῖναι).
+`ptcp` has the allomorph `none`.
+
+The plan:
+1. Give the aorist an aspect value. Check what the UD Ancient Greek treebanks use first.
+2. Split `aor` from mood.
+3. Decline the participles.
+
+### apc's plan
+
+- **Broken plurals (96):** radicals plus pattern classes from Kline. Nouns and adjectives are strings today, not
+  RadicalForms like the verbs.
+- **Phrases (59):** split into words + rules. Note that salem, salame, ma3rouf and 7abib would be **new** lexemes:
+  they don't exist yet.
+- **Colours (10):** a class `colour` for aCCaC / CaCCa / CuCuC.
+- **7abibi (2):** 7abib + poss-1sg.
+
+### hbo's eight pieces (cheapest first)
+
+1. **Spellings and qere** to the Tiberian scheme's statement (about 100 tokens).
+2. **Annotation fixes:** אַחַת is ehad + fem; לְמַעַן is le + maan (maan is a **new** lexeme); אֵין in a bound context.
+3. **Pause and maqaf:** rewrites on the token's `context`.
+4. **Prepositions with suffixes:** two suffix classes, plus a stem for ʿim and ʾēt.
+5. **Vowel reduction:** needs a stress decision first.
+6. **Noun classes:** segolates, geminates.
+7. **Weak verbs:** from Van Pelt & Pratico's *Charts*.
+8. **Prune** after each piece.
+
+## Open questions for the owner (unanswered as of this handoff)
+
+- **hbo:**
+  - Should stress be a sign in the notation, or computed by the rules? I lean towards computing it.
+  - Is it fine for plurals like bāttîm, bānîm and ʾănāšîm to stay irregular?
+  - Should hbo go first, or the small languages?
+- **apc:**
+  - Broken plurals as pattern classes, or left irregular?
+  - 7abibi as 7abib + poss-1sg?
+- **grc:** an aspect value for the aorist (after checking UD AG)?
+- **es:**
+  - *tener que* as words + a rule, or a phrase?
+  - es pronouns: one lexeme per form (now) or per person like sk (mine offered, not answered).
+- **bar:** the two spellings.
+
+## Tasks
+
+- Provisional → 0, small items: uz is done, bar and grc wait on answers, apc's colour adjectives are not started.
+- Phrases: es tener-que and palma-real, and apc's phrases.
+- apc broken plurals.
+- hbo.
+- Then irregular → minimum, per language.
+
+## Done earlier in this chat (on main)
+
+- **es article regularised:** el's stem is l-; un and el take the class `article`; agua, alma, ave and hambre take
+  `stressed-a`; fem's first allomorph is empty after an article before a stressed-a noun (el agua, un alma). The
+  listed la, los and las are gone, and u26 and u27 tokens were changed masc → fem. docs/rules/es.md has the details.
+  es now: simple 5,573, regular 6,567, irregular 875 (101 forms), provisional 36.
+- **Terminology:** both explainers rewritten to simple/regular/irregular/provisional, with an examples table.
+
+## Working rules agreed in this chat
+
+- Push to main.
+- On a rejected push: fetch and merge (never rebase, never force), push, then tell the owner. Stop and ask if the
+  merge conflicts, if the incoming commits touch the same files, or if history looks rewritten.
+- Read test output before pushing. A conformance vector once went red because of that.
+- Every new or changed rule: vectors in conformance/realise-<lang>.json (both harnesses: `pnpm conformance`),
+  `pnpm bundles`, and the fixture courses green.
