@@ -7634,9 +7634,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "הֶ+הָרִ֫ים",
-          "status": "pinned",
+          "form": "הֶ+הָרִ֫+ים",
+          "status": "given",
           "steps": [
+            {
+              "rule": "rule:hbo-article",
+              "branch": "qamets"
+            },
             {
               "rule": "rule:hbo-article",
               "branch": "he"
@@ -7647,7 +7651,7 @@
           ]
         }
       },
-      "note": "s.07.28: the course writes הֶהָרִים (by a form of its lexeme, free variants of its cell)."
+      "note": "s.07.28: the course writes הֶהָרִים; the plural by class (doubling, plural-im), the article הֶ before an unstressed הָ (JM § 35e; REVIEW)."
     },
     {
       "id": "realise/hbo/article/stressed/s.07.27",
@@ -8199,11 +8203,11 @@
           "status": "given",
           "steps": [
             {
-              "rule": "rule:hbo-maqaf",
-              "branch": "tsere"
+              "rule": "rule:hbo-stress"
             },
             {
-              "rule": "rule:hbo-stress"
+              "rule": "rule:hbo-maqaf",
+              "branch": "tsere"
             }
           ]
         }
@@ -8243,11 +8247,11 @@
               "branch": "same"
             },
             {
-              "rule": "rule:hbo-maqaf",
-              "branch": "holem"
+              "rule": "rule:hbo-stress"
             },
             {
-              "rule": "rule:hbo-stress"
+              "rule": "rule:hbo-maqaf",
+              "branch": "holem"
             }
           ]
         }
@@ -9649,7 +9653,7 @@
           ]
         }
       },
-      "note": "רָעָתָם rāʿāṯā́m (Jon 1:2): a geminate noun keeps the qamets reduction takes from others (class geminate, `notClass`; REVIEW)."
+      "note": "רָעָתָם rāʿāṯā́m (Jon 1:2): a geminate noun keeps the qamets reduction takes from others (class qamets-kept, `notClass`; REVIEW)."
     },
     {
       "id": "realise/hbo/reduction/feminine-plural",
@@ -10079,6 +10083,537 @@
         }
       },
       "note": "עִמָּהֶם ʿimmāhem: with the light prepositions' -āhem (JM §§ 103b, 103i; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/construct/plural",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:davar",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:pl"
+          },
+          {
+            "lexeme": "lexeme:cons"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "דִבְרֵ֫+י",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-construct",
+              "branch": "plural"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            },
+            {
+              "rule": "rule:hbo-reduction",
+              "branch": "propretonic"
+            },
+            {
+              "rule": "rule:hbo-construct",
+              "branch": "pretonic"
+            },
+            {
+              "rule": "rule:hbo-construct",
+              "branch": "shewa"
+            }
+          ]
+        }
+      },
+      "note": "דִּבְרֵי diḇrê (Gn 15:1): the plural's -îm is -ê in the construct, the pretonic qamets reduces and the two shewas at the start are hireq and a silent shewa (JM § 92; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/construct/feminine",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:adamah",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:cons"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אַדְמַ֫ת",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-construct",
+              "branch": "feminine"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            },
+            {
+              "rule": "rule:hbo-construct",
+              "branch": "pretonic"
+            },
+            {
+              "rule": "rule:hbo-construct",
+              "branch": "hataf"
+            }
+          ]
+        }
+      },
+      "note": "אַדְמַת ʾaḏmaṯ (Gn 28:15): a feminine's -â is -aṯ in the construct, and the hataf before the shewa its full vowel (JM § 92; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/construct/diphthong",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:bayit",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:cons"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "בֵ֫ית",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-construct",
+              "branch": "diphthong"
+            }
+          ]
+        }
+      },
+      "note": "בֵּית bêṯ (Gn 12:1): a noun of a middle yod contracts its diphthong in the construct (class diphthong: JM § 96Af; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/construct/diphthong-doubled",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:min"
+          },
+          {
+            "lexeme": "lexeme:tokh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:cons"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "מִ+תּוֹ֫ך",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-min"
+            },
+            {
+              "rule": "rule:hbo-construct",
+              "branch": "diphthong"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "מִתּוֹךְ mittôḵ (Ex 3:2): the same after מִ, which doubles the next letter (class diphthong: JM § 96Ag; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/doubling/suffix",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:kad",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-3fs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "כַדָּ֫+הּ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-geminate",
+              "branch": "noun"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "כַּדָּהּ kaddāh (Gn 24:15): a noun of a geminate root doubles its last letter before an ending (class doubling: JM § 98d; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/doubling/tsere",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:em",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-3ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אִםּ+וֹ֫",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-geminate",
+              "branch": "hireq"
+            },
+            {
+              "rule": "rule:hbo-geminate",
+              "branch": "noun"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "אִמּוֹ ʾimmô (Gn 24:67): before the doubled letter a tsere is hireq (class doubling: JM § 98d; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/doubling/compensatory",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:ha"
+          },
+          {
+            "lexeme": "lexeme:har",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:pl"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "הֶ+הָרִ֫+ים",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-article",
+              "branch": "qamets"
+            },
+            {
+              "rule": "rule:hbo-article",
+              "branch": "he"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "הֶהָרִים hehārîm (Gn 7:19): resh does not double, so its vowel lengthens; the article before an unstressed הָ is הֶ (classes doubling, plural-im: JM §§ 20, 35e; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/plural-suffix/series",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:davar",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:pl"
+          },
+          {
+            "lexeme": "lexeme:sfx-2ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "דְבָרֶ֫+יךָ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-plural-suffix",
+              "branch": "plural"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            },
+            {
+              "rule": "rule:hbo-reduction",
+              "branch": "propretonic"
+            }
+          ]
+        }
+      },
+      "note": "דְּבָרֶיךָ dəḇārếḵā: the plural noun's own series of suffixes, its -îm giving way (JM § 94, P1; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/plural-suffix/plural-only",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:elohim",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-1cp"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אֱלֹהֵ֫+ינוּ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-plural-suffix",
+              "branch": "plural"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "אֱלֹהֵינוּ ʾĕlōhênû (Dt 6:4): God, plural of itself, takes the plural series (class plural-only; rule:hbo-plural-suffix; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/plural-suffix/qamets-kept",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:ben",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:pl"
+          },
+          {
+            "lexeme": "lexeme:sfx-2ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "בָנֶ֫+יךָ",
+          "status": "pinned",
+          "steps": [
+            {
+              "rule": "rule:hbo-plural-suffix",
+              "branch": "plural"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "בָּנֶיךָ bānếḵā (Dt 6:7): the plural's qamets stands (class qamets-kept: JM § 98; REVIEW); בָּנִים is pinned."
+    },
+    {
+      "id": "realise/hbo/plural-suffix/dual",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:regel",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:du"
+          },
+          {
+            "lexeme": "lexeme:sfx-2ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "רַגְלֶ֫+יךָ",
+          "status": "pinned",
+          "steps": [
+            {
+              "rule": "rule:hbo-plural-suffix",
+              "branch": "dual"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "רַגְלֶיךָ raḡlếḵā (Ex 3:5): a dual's -áyim gives way to the plural series (rule:hbo-plural-suffix, branch dual; the dual רַגְלַיִם pinned; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/plural-suffix/pause",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:elohim",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-1cs"
+          }
+        ],
+        "context": [
+          "pause"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אֱלֹהָ֫+י",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-plural-suffix",
+              "branch": "plural"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            },
+            {
+              "rule": "rule:hbo-pause",
+              "branch": "lengthening"
+            }
+          ]
+        }
+      },
+      "note": "אֱלֹהָי ʾĕlōhā́y (Ru 1:16, at silluq): -ay in pause lengthens (rule:hbo-pause; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/pause/ekha-doubling",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:em",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-2ms"
+          }
+        ],
+        "context": [
+          "pause"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אִםֶּ֫+ךָ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-geminate",
+              "branch": "hireq"
+            },
+            {
+              "rule": "rule:hbo-geminate",
+              "branch": "noun"
+            },
+            {
+              "rule": "rule:hbo-pause",
+              "branch": "ekha"
+            }
+          ]
+        }
+      },
+      "note": "אִמֶּךָ ʾimméḵā (Ex 20:12, at atnah): -éḵā in pause after the doubled letter (classes doubling; rule:hbo-pause, branch ekha; REVIEW)."
     }
   ]
 }

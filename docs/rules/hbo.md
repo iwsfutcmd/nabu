@@ -380,6 +380,36 @@ of the lexicon, checks every course token against it, and keeps the stems of any
 twelve, among them מְאֹדֶךָ and יְחִידְךָ (the pause rule) and אָבִי's four stems (its free stem אָבִי stays). Pinned
 tokens: 629 before, 543 after; listed 74 before, 99 after.
 
+## The construct and noun classes (2026-12-04)
+
+The construct (`rule:hbo-construct`, JM §§ 92-97, Lambdin § 74; every branch REVIEW) is a word said with the next, and
+is shaped after the stress is placed: the plural's -îm and the dual's -áyim are -ê, a feminine's -â is -aṯ, a
+stressed qamets in a closed last syllable is patah, the pretonic qamets or tsere reduces as the propretonic does,
+two shewas at a word's start are hireq and a silent shewa, a hataf before a shewa its full vowel (דִּבְרֵי, אַדְמַת,
+פְּנֵי, מַעַרְכוֹת). The prefix rules run again after it (לִפְנֵי, וּפְנֵי, מִלִּפְנֵי), and the maqaf's rules after it
+(כָּל־ keeps its qamets qatan). Four classes, each a lexical feature stated per noun (REVIEW):
+
+- **diphthong** (בַּיִת, תָּוֶךְ, גַּיְא): the diphthong contracts in the construct (בֵּית, תּוֹךְ, גֵּיא: § 96Af, Ag), after מִ
+  too (מִתּוֹךְ).
+- **doubling** (עַם, אֵם, כַּד, הַר): a geminate root's last letter doubles before an ending, a tsere before it hireq,
+  and a guttural or resh, never doubled, lengthens the vowel before it (עַמִּי, אִמּוֹ, כַּדָּהּ, הָרִים: §§ 20, 98d). The
+  article before an unstressed הָ is הֶ (הֶהָרִים), before a stressed one הָ (הָהָר, הָהָרָה).
+- **qamets-kept** (was `geminate`; רָעָה, יוֹם, בֵּן): a qamets reduction leaves, of a geminate root or long of old
+  (רָעָתָם, יָמֶיךָ, בָּנֶיךָ: §§ 96, 98).
+- **plural-im**, **plural-ot** now on עֵץ, הַר, גּוֹרָל and צָבָא (גּוֹרָלוֹת, צְבָאוֹת).
+
+The plural noun's own suffixes (-ay, -êḵā, -ayiḵ, -āw, -êhā, -ênû, -êḵem, -êhem: § 94, P1) are the suffixes'
+allomorphs after a plural or dual noun's cell (`after: {feats: {Number: 'Dual,Plur'}}`) or a noun plural of itself
+(class plural-only: אֱלֹהֶיךָ), as the plural-series prepositions'. Before them a plural's -îm and a dual's -áyim give
+way, whether the plural ending is written or stored (`rule:hbo-plural-suffix`: דְּבָרֶיךָ, אֱלֹהֵינוּ, רַגְלֶיךָ). The
+pausal -āya of פָּנָיַ (Ex 20:3) is a free allomorph of the series. אִמֶּךָ (Ex 20:12, atnah) and אֱלֹהָי (Ru 1:16,
+silluq) are labelled pause from the Codex.
+
+Left pinned for the next pieces: the segolates (עֶבֶד, נַעַל, רֶגֶל, נֶפֶשׁ, אֶרֶץ, the -eṯ nouns, and עַיִן's dual), the
+irregular plurals (אֲנָשִׁים, נָשִׁים, יָמִים, בָּנִים, אַחִים, אֲחֵרִים, פְּלִשְׁתִּים), נְאוֹת, and the singular suffixes
+of אָב, אָח, בֵּן, בַּת, שֵׁם, לֵבָב. Tokens by a pinned or listed form: 642 before (543 pinned, 99 listed), 507 after
+(408 pinned, 99 listed); none unaccounted.
+
 ## Sources
 
 Joüon and Muraoka (2011), pages as printed: § 7 (p. 43), § 8e (p. 47), § 13 (p. 53), § 18i (p. 69), § 19c (p. 76),

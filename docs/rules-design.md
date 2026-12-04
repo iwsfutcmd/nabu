@@ -761,7 +761,9 @@ series); `LexemeForm.before` (a stem that holds only before a suffix) and a form
 computed on the last nucleus unless a mark in the form overrides it or a mark sets a suffix outside it: hbo,
 2026-12-04, packages/core/src/lexicon/stress.ts; `accent: retract` moves it back one syllable: hbo's nesiga and
 pause), a rewrite counted from the stress (`beforeStress`, 0 the stressed vowel: hbo's reduction and pause) and one that takes a copied letter's vowel off (∅ in `to`), a condition's `notClass`; a rewrite moves the stress
-marks it matched with what it writes, but keeps one its `to` names where it writes it (hbo's unstressed helping vowel); a `spell` that reads the form decomposed (`decompose`: grc) or
+marks it matched with what it writes, but keeps one its `to` names where it writes it (hbo's unstressed helping vowel, and the stress of a diphthong the
+construct contracts: תּוֹךְ, where the stress rule then takes the mark off the letter it left); a rule written again after
+the one that changes what it reads (hbo's prefix rules after the construct's reduction: לִפְנֵי); a `spell` that reads the form decomposed (`decompose`: grc) or
 keeps its boundaries for its rules (`boundaries`: chg's half-space); `unmarked` in language.yaml (values the course
 uses from the start and never introduces, read as taught where a paradigm's cells are listed: es, sk; bar declares
 none, so its present cells do not ship yet).

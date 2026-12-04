@@ -41,7 +41,7 @@ republish it. The generator script was session scratch and is gone.
 | es | 2 | *tener que* done (2026-12-04) as a listed item whose form is its parts' (ADR 0145); left: *palmas reales* (both words agree) | https://claude.ai/artifact/X8NpecLW8kcTAP4B4yY62a |
 | grc | 17 + 12 patch stems | Waiting on a modelling decision (below) | https://claude.ai/artifact/Wz6iqUs3pqaxsDrmm3TnNc |
 | apc | 0 | Done 2026-12-04: colours, 7abibi, the phrases, broken plurals as classes | https://claude.ai/artifact/CT831rG3651Ty61QdrMjVo |
-| hbo | 543 pinned (99 listed), from 1,066 | Pieces 1, 2, 4, 5, pause and nesiga done (docs/rules/hbo.md, "Provisional to zero"); the rest planned | https://claude.ai/artifact/9123wy37FEh5T8hsT95WYS |
+| hbo | 408 pinned (99 listed), from 1,066 | Pieces 1, 2, 4, 5, pause and nesiga, the construct and three noun classes done (docs/rules/hbo.md, "Provisional to zero"); the rest planned | https://claude.ai/artifact/9123wy37FEh5T8hsT95WYS |
 
 All other course languages have none.
 
@@ -78,7 +78,8 @@ The plan:
    the irregular stems listed).
 5. **Vowel reduction:** the propretonic reduction reads the computed stress, and the plural takes -îm or -ôṯ by the
    noun's class (docs/rules/hbo.md, "Vowel reduction and the plural"). The pretonic lengthening is not written.
-6. **Noun classes:** segolates, geminates.
+6. **Noun classes:** the construct, diphthong, doubling and qamets-kept nouns and the plural noun's suffixes done
+   (docs/rules/hbo.md, "The construct and noun classes"); the segolates and the irregular plurals not yet.
 7. **Weak verbs:** from Van Pelt & Pratico's *Charts*.
 8. **Prune** after each piece.
 

@@ -19,9 +19,6 @@ lexemes:
   gloss: {en: 'ground, soil; land'}
   form: אֲדָמָה
   spelled: {hbo-Hebr/tiberian: [אֲדָמָה]}
-  forms:
-  - {feats: {Definite: Cons, Number: Sing}, spelled: {hbo-Hebr/tiberian: [אַדְמַת]}, status: pinned}
-  - {feats: {Definite: Cons, Number: Sing}, form: אַדְמַת, status: pinned}
 - id: lexeme:adon
   pos: NOUN
   gloss: {en: 'lord, master; (אֲדֹנִי) sir'}
@@ -39,8 +36,6 @@ lexemes:
   - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [אַחֶי]}, status: pinned}
   - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [אַחַ]}, status: pinned}
   - {feats: {Number: Plur}, form: אַחִים, status: pinned}
-  - {feats: {Number: Plur}, form: אַחַ, before: {startsIn: "י"}, status: pinned}
-  - {feats: {Number: Plur}, form: אַחֶי, before: {startsIn: "ך\u05B8"}, status: pinned}
   - {feats: {Number: Sing}, form: אָחִי, before: {startsIn: "ך"}, status: pinned}
   - {feats: {Number: Sing}, form: אָחִי, before: {startsIn: "ך\u05B8"}, status: pinned}
   - {feats: {Number: Sing}, form: אָחִי, before: {startsIn: "ـ"}, status: pinned}
@@ -117,14 +112,10 @@ lexemes:
   pos: NOUN
   gloss: {en: 'people, nation'}
   form: עַם
-  classes: [construct-same, qamets-after-article]
+  classes: [construct-same, qamets-after-article, doubling]
   spelled: {hbo-Hebr/tiberian: [עַם]}
   forms:
   - {feats: {Number: Sing}, form: עַמִּי, status: pinned, free: true}
-  - {feats: {Number: Sing}, form: עַמִּ, before: {startsIn: "י"}, status: pinned}
-  - {feats: {Number: Sing}, form: עַמֵּ, before: {startsIn: "ך"}, status: pinned}
-  - {feats: {Number: Sing}, form: עַמְּ, before: {startsIn: "ך\u05B8"}, status: pinned}
-  - {feats: {Number: Sing}, form: עַמָּ, before: {startsIn: "ה\u05BC"}, status: pinned}
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [עַמֵּ, עַמָּ, עַמְּ, עַמִּ]}}
   - {spelled: {hbo-Hebr/tiberian: [עַמִּי]}}
@@ -274,10 +265,7 @@ lexemes:
   form: "עַ\u05ABיִן"
   spelled: {hbo-Hebr/tiberian: [עַיִן]}
   forms:
-  - {feats: {Number: Dual}, spelled: {hbo-Hebr/tiberian: [עֵינַ]}, status: pinned}
-  - {feats: {Number: Dual}, spelled: {hbo-Hebr/tiberian: [עֵינָי]}, status: pinned}
-  - {feats: {Number: Dual}, form: עֵינַ, before: {startsIn: "י"}, status: pinned}
-  - {feats: {Number: Dual}, form: עֵינָי, before: {startsIn: "ـ"}, status: pinned}
+  - {feats: {Number: Dual}, form: "עֵינַ\u05ABיִם", status: pinned}
 - id: lexeme:ayin.whence
   pos: ADV
   feats: {PronType: Int}
@@ -365,9 +353,9 @@ lexemes:
   notes: {en: 'Before another noun: בֵּית bêṯ, ''the house of''. בֵּית אָבִיךָ ''your father''s house'' is your family.'}
   image: {file: ../../courses/images/house.svg, license: CC0-1.0, provenance: {author: 'llm:claude@0d95656f8477', status: draft}, source: Drawn for Nabu (courses/images)}
   form: "בַ\u05ABיִת"
+  classes: [diphthong]
   spelled: {hbo-Hebr/tiberian: [בַּיִת]}
   forms:
-  - {feats: {Definite: Cons, Number: Sing}, form: בֵית, status: pinned}
   - {feats: {Number: Sing}, form: בֵית, status: pinned, free: true}
   - {feats: {Number: Sing}, form: "בַ\u05ABיְתָ", before: {startsIn: "ה"}, status: pinned}
   - {feats: {Number: Sing}, form: בֵיתֶ, before: {startsIn: "ך\u05B8"}, status: pinned}
@@ -396,11 +384,10 @@ lexemes:
   gloss: {en: son; (בֶּן־ + years) aged}
   notes: {en: 'With suffixes בְּנִי bənî ''my son'', בִּנְךָ binḵā ''your son''; plural בָּנִים bānîm ''sons, children''.'}
   form: בֵן
-  classes: [construct-same]
+  classes: [construct-same, qamets-kept]
   spelled: {hbo-Hebr/tiberian: [בֵּן]}
   forms:
   - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [בָנֶי, בָּנֶי]}, status: pinned}
-  - {feats: {Number: Plur}, form: בָנֶי, before: {startsIn: "ך\u05B8"}, status: pinned}
   - {feats: {Number: Sing}, form: בְנִ, before: {startsIn: "י"}, status: pinned}
   - {feats: {Number: Sing}, form: בְנֵ, before: {startsIn: "ך"}, status: pinned}
   - {feats: {Number: Sing}, form: בִנְ, before: {startsIn: "ך\u05B8"}, status: pinned}
@@ -477,22 +464,19 @@ lexemes:
   notes: {en: 'A zero after a noun whose construct singular is its absolute (construct-same: rule:hbo-construct); else no form of its own, the noun storing its construct (REVIEW).'}
   allomorphs:
   - {form: '', after: {class: construct-same}}
+  - {form: ''}  # the construct's own shape is the rules' (rule:hbo-construct: דְּבַר, דִּבְרֵי, אַדְמַת)
 - id: lexeme:dam
   pos: NOUN
   gloss: {en: 'blood (plural: bloodshed)'}
+  classes: [plural-im]
   form: דָם
   spelled: {hbo-Hebr/tiberian: [דָּם]}
-  forms:
-  - {feats: {Definite: Cons, Number: Plur}, spelled: {hbo-Hebr/tiberian: [דְּמֵי]}, status: pinned}
-  - {feats: {Definite: Cons, Number: Plur}, form: דְמֵי, status: pinned}
 - id: lexeme:davar
   pos: NOUN
   classes: [plural-im]
   gloss: {en: 'word; thing, matter'}
   form: דָבָר
   spelled: {hbo-Hebr/tiberian: [דָּבָר]}
-  forms:
-  - {feats: {Definite: Cons, Number: Sing}, form: דְבַר, status: pinned}
 - id: lexeme:david
   pos: PROPN
   gloss: {en: David}
@@ -583,15 +567,7 @@ lexemes:
   classes: [alef-quiescent, plural-only]
   spelled: {hbo-Hebr/tiberian: [אֱלֹהִים]}
   forms:
-  - {feats: {Definite: Cons, Number: Plur}, spelled: {hbo-Hebr/tiberian: [אֱלֹהֵי, אלֹהֵי]}, status: pinned}
-  - {feats: {Definite: Cons, Number: Plur}, form: אֱלֹהֵי, status: pinned, free: true}
   - {feats: {Definite: Cons, Number: Plur}, form: אלֹהֵי, status: pinned, free: true}
-  - {feats: {Number: Sing}, form: אֱלֹהֵי, before: {startsIn: "נ"}, status: pinned}
-  - {feats: {Number: Sing}, form: אֱלֹהָ, before: {startsIn: "י"}, status: pinned}
-  - {feats: {Number: Sing}, form: "אלֹהַ\u05ABיִ", before: {startsIn: "ך"}, status: pinned, free: true}
-  - {feats: {Number: Sing}, form: "אֱלֹהַ\u05ABיִ", before: {startsIn: "ך"}, status: pinned, free: true}
-  - {feats: {Number: Sing}, form: אֱלֹהֶי, before: {startsIn: "ך\u05B8"}, status: pinned}
-  - {feats: {Number: Sing}, form: אֱלֹהֶי, before: {startsIn: "ה\u05BC"}, status: pinned}
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [אֱלֹהֶי, אֱלֹהֵי, אלֹהַיִ, אֱלֹהַיִ]}}
   - {spelled: {hbo-Hebr/tiberian: [אֱלֹהָ]}}
@@ -601,13 +577,8 @@ lexemes:
   gloss: {en: mother}
   notes: {en: 'With suffixes אִמִּי ʾimmî ''my mother'', אִמְּךָ / אִמֶּךָ ''your mother''.'}
   form: אֵם
+  classes: [doubling]
   spelled: {hbo-Hebr/tiberian: [אֵם]}
-  forms:
-  - {feats: {Number: Sing}, form: אִמִּ, before: {startsIn: "י"}, status: pinned}
-  - {feats: {Number: Sing}, form: אִמֵּ, before: {startsIn: "ך"}, status: pinned}
-  - {feats: {Number: Sing}, form: אִמֶּ, before: {startsIn: "ך\u05B8"}, status: pinned}
-  - {feats: {Number: Sing}, form: אִמּ, before: {startsIn: "ـ"}, status: pinned}
-  - {feats: {Number: Sing}, form: אִמָּ, before: {startsIn: "ה\u05BC"}, status: pinned}  # REVIEW (closed-first track): the stem before the suffix's plain shape, as the lexicon keys them: אִמָּהּ
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [אִמֶּ, אִמּ, אִמִּ, אִמֵּ]}}
 - id: lexeme:emeq
@@ -668,10 +639,8 @@ lexemes:
   pos: NOUN
   gloss: {en: tree; wood}
   form: עֵץ
-  classes: [construct-same]
+  classes: [construct-same, plural-im]
   spelled: {hbo-Hebr/tiberian: [עֵץ]}
-  forms:
-  - {feats: {Number: Plur}, form: עֵצִים, status: pinned}
 - id: lexeme:eved
   pos: NOUN
   gloss: {en: 'servant, slave'}
@@ -761,8 +730,6 @@ lexemes:
   forms:
   - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [גְּמַלָּי, גְמַלֶּי]}, status: pinned}
   - {feats: {Number: Plur}, form: גְמַלִּים, status: pinned}
-  - {feats: {Number: Plur}, form: גְמַלֶּי, before: {startsIn: "ך\u05B8"}, status: pinned}
-  - {feats: {Number: Plur}, form: גְמַלָּי, before: {startsIn: "ـ"}, status: pinned}
 - id: lexeme:gan
   pos: NOUN
   gloss: {en: garden}
@@ -781,9 +748,9 @@ lexemes:
   pos: NOUN
   gloss: {en: valley}
   form: גַיְא
+  classes: [diphthong]
   spelled: {hbo-Hebr/tiberian: [גַּיְא]}
   forms:
-  - {feats: {Definite: Cons, Number: Sing}, form: גֵיא, status: pinned}
   - {feats: {Number: Sing}, form: גֵיא, status: pinned, free: true}
 - id: lexeme:gazar
   pos: VERB
@@ -796,10 +763,8 @@ lexemes:
   pos: NOUN
   gloss: {en: lot (for casting)}
   form: גוֹרָל
+  classes: [plural-ot]
   spelled: {hbo-Hebr/tiberian: [גּוֹרָל]}
-  forms:
-  - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [גּוֹרָלוֹת, גוֹרָלוֹת]}, status: pinned}
-  - {feats: {Number: Plur}, form: גוֹרָלוֹת, status: pinned}
 - id: lexeme:goy
   pos: NOUN
   gloss: {en: 'nation, people'}
@@ -878,10 +843,8 @@ lexemes:
   gloss: {en: mountain; hill country}
   image: {file: ../../courses/images/mountain.svg, license: CC0-1.0, provenance: {author: 'llm:claude@a8e4d984f938', status: draft}, source: Drawn for Nabu (courses/images)}
   form: הַר
-  classes: [qamets-after-article]
+  classes: [qamets-after-article, doubling, plural-im]
   spelled: {hbo-Hebr/tiberian: [הַר]}
-  forms:
-  - {feats: {Number: Plur}, form: הָרִים, status: pinned}
 - id: lexeme:harag
   pos: VERB
   gloss: {en: to kill}
@@ -1264,10 +1227,8 @@ lexemes:
   feats: {Gender: Fem}
   gloss: {en: 'jar, pitcher'}
   form: כַד
+  classes: [doubling]
   spelled: {hbo-Hebr/tiberian: [כַּד]}
-  forms:
-  - {feats: {Number: Sing}, form: כַדֵּ, before: {startsIn: "ך"}, status: pinned}
-  - {feats: {Number: Sing}, form: כַדָּ, before: {startsIn: "ה\u05BC"}, status: pinned}
 - id: lexeme:ke
   pos: ADP
   'on': {at: before}
@@ -1328,9 +1289,6 @@ lexemes:
   gloss: {en: flame}
   form: לַבָּה
   spelled: {hbo-Hebr/tiberian: [לַבָּה]}
-  forms:
-  - {feats: {Definite: Cons, Number: Sing}, spelled: {hbo-Hebr/tiberian: [לַבַּת]}, status: pinned}
-  - {feats: {Definite: Cons, Number: Sing}, form: לַבַּת, status: pinned}
 - id: lexeme:lammah
   pos: ADV
   feats: {PronType: Int}
@@ -1421,11 +1379,9 @@ lexemes:
 - id: lexeme:maarakhah
   pos: NOUN
   gloss: {en: 'battle line, rank of an army'}
+  classes: [plural-ot]
   form: מַעֲרָכָה
   spelled: {hbo-Hebr/tiberian: [מַעֲרָכָה]}
-  forms:
-  - {feats: {Definite: Cons, Number: Plur}, spelled: {hbo-Hebr/tiberian: [מַעַרְכוֹת]}, status: pinned}
-  - {feats: {Definite: Cons, Number: Plur}, form: מַעַרְכוֹת, status: pinned}
 - id: lexeme:maddua
   pos: ADV
   feats: {PronType: Int}
@@ -1435,11 +1391,9 @@ lexemes:
 - id: lexeme:magal
   pos: NOUN
   gloss: {en: 'track, path'}
+  classes: [plural-im]
   form: מַעְגָּל
   spelled: {hbo-Hebr/tiberian: [מַעְגָּל]}
-  forms:
-  - {feats: {Definite: Cons, Number: Plur}, spelled: {hbo-Hebr/tiberian: [מַעְגְּלֵי]}, status: pinned}
-  - {feats: {Definite: Cons, Number: Plur}, form: מַעְגְּלֵי, status: pinned}
 - id: lexeme:mah
   pos: PRON
   feats: {PronType: Int}
@@ -1460,15 +1414,11 @@ lexemes:
   gloss: {en: messenger; angel}
   form: מַלְאָך
   spelled: {hbo-Hebr/tiberian: [מַלְאָךְ]}
-  forms:
-  - {feats: {Definite: Cons, Number: Sing}, form: מַלְאַך, status: pinned}
 - id: lexeme:maqom
   pos: NOUN
   gloss: {en: place}
   form: מָקוֹם
   spelled: {hbo-Hebr/tiberian: [מָקוֹם]}
-  forms:
-  - {feats: {Number: Sing}, form: מְקוֹמ, before: {startsIn: "ـ"}, status: pinned}
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [מְקוֹמ]}}
 - id: lexeme:marah
@@ -1505,8 +1455,6 @@ lexemes:
   form: "מַ\u05ABיִם"
   spelled: {hbo-Hebr/tiberian: [מַיִם]}
   forms:
-  - {feats: {Definite: Cons, Number: Plur}, spelled: {hbo-Hebr/tiberian: [מֵי]}, status: pinned}
-  - {feats: {Definite: Cons, Number: Plur}, form: מֵי, status: pinned}
   - {feats: {Number: Plur}, form: "מָ\u05ABיִם", status: pinned, free: true}
 - id: lexeme:meat
   pos: NOUN
@@ -1667,8 +1615,7 @@ lexemes:
   form: "נַ\u05ABעַל"
   spelled: {hbo-Hebr/tiberian: [נַעַל]}
   forms:
-  - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [נְעָלֶי]}, status: pinned}
-  - {feats: {Number: Plur}, form: נְעָלֶי, before: {startsIn: "ך\u05B8"}, status: pinned}
+  - {feats: {Number: Plur}, form: נְעָלִים, status: pinned}
 - id: lexeme:naar
   pos: NOUN
   gloss: {en: 'boy, young man; servant'}
@@ -1837,12 +1784,8 @@ lexemes:
   form: פָנִים
   spelled: {hbo-Hebr/tiberian: [פָּנִים]}
   forms:
-  - {feats: {Definite: Cons, Number: Plur}, spelled: {hbo-Hebr/tiberian: [פְּנֵי, פְנֵי]}, status: pinned}
   - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [פָּנָי]}, status: pinned}
   - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [פָנָ, פָּנָ]}, status: pinned}
-  - {feats: {Definite: Cons, Number: Plur}, form: פְנֵי, status: pinned}
-  - {feats: {Number: Plur}, form: פָנָ, before: {startsIn: "י"}, status: pinned}
-  - {feats: {Number: Plur}, form: פָנָי, before: {startsIn: "ـ"}, status: pinned}
 - id: lexeme:parats
   pos: VERB
   gloss: {en: 'to break down, break through'}
@@ -2020,7 +1963,7 @@ lexemes:
 - id: lexeme:raah.evil
   pos: NOUN
   chooses: [Gender]
-  classes: [geminate]
+  classes: [qamets-kept]
   gloss: {en: 'evil, wickedness; harm, disaster'}
   form: רָעָה
   spelled: {hbo-Hebr/tiberian: [רָעָה]}
@@ -2060,7 +2003,6 @@ lexemes:
   spelled: {hbo-Hebr/tiberian: [רַחֲמִים]}
   forms:
   - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [רַחֲמֶי]}, status: pinned}
-  - {feats: {Number: Plur}, form: רַחֲמֶי, before: {startsIn: "ה\u05BC"}, status: pinned}
 - id: lexeme:raq
   pos: ADV
   gloss: {en: 'only; but'}
@@ -2092,9 +2034,7 @@ lexemes:
   form: "רֶ\u05ABגֶל"
   spelled: {hbo-Hebr/tiberian: [רֶגֶל]}
   forms:
-  - {feats: {Number: Dual}, spelled: {hbo-Hebr/tiberian: [רַגְלֶי]}, status: pinned}
   - {feats: {Number: Dual}, form: "רַגְלַ\u05ABיִם", status: pinned}
-  - {feats: {Number: Dual}, form: רַגְלֶי, before: {startsIn: "ך\u05B8"}, status: pinned}
 - id: lexeme:reshit
   pos: NOUN
   gloss: {en: 'beginning; first, best part'}
@@ -2170,6 +2110,8 @@ lexemes:
   gloss: {en: 'our; us (the suffix -ēnû, -nû)'}
   allomorphs:
   - {form: "ـ\u05B5ינ\u05A4ו\u05BC", after: {class: plural-series}}  # עָלֵינוּ (the plural noun's series: JM § 103m, P1)
+  - {form: "ـ\u05B5ינ\u05A4ו\u05BC", after: {pos: NOUN, feats: {Number: 'Dual,Plur'}}}  # the plural noun's own series (JM § 94, P1: דְּבָרֶיךָ)
+  - {form: "ـ\u05B5ינ\u05A4ו\u05BC", after: {class: plural-only}}  # a noun plural of itself, as God (אֱלֹהֶיךָ)
   - {form: "ـ\u05B8\u05ABנו\u05BC", after: {class: light-prep}}  # לָנוּ (JM § 103b)
   - {form: "ـ\u05B5\u05ABנו\u05BC", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
   - {form: "ـ\u05B5\u05ABנו\u05BC", after: {endsIn: "{CLOSE}{SDOT}"}}  # REVIEW: the same after a final שׁ or שׂ
@@ -2181,6 +2123,8 @@ lexemes:
   gloss: {en: 'my; me (the suffix -î, -nî)'}
   allomorphs:
   - {form: "ـ\u05B7י", after: {class: plural-series}}  # אֵלַי (the plural noun's series: JM § 103m, P1)
+  - {form: "ـ\u05B7י", after: {pos: NOUN, feats: {Number: 'Dual,Plur'}}}  # the plural noun's own series (JM § 94, P1: דְּבָרֶיךָ)
+  - {form: "ـ\u05B7י", after: {class: plural-only}}  # a noun plural of itself, as God (אֱלֹהֶיךָ)
   - {form: "ـ\u05B4י", after: {class: light-prep}}  # בִּי, לִי (JM § 103b)
   - {form: "ـ\u05B4י", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
   - {form: "ـ\u05B4י", after: {endsIn: "{CLOSE}{SDOT}"}}  # REVIEW: the same after a final שׁ or שׂ
@@ -2190,7 +2134,8 @@ lexemes:
   - {form: "נ\u05B4\u05A4י", after: {endsIn: ".{QIB}"}, spelled: {hbo-Hebr/tiberian: [ני]}}
   - {form: "נ\u05B4\u05A4י", after: {endsIn: ".{HIR}י"}, spelled: {hbo-Hebr/tiberian: [ני]}}
   - {form: "י", spelled: {hbo-Hebr/tiberian: [י]}}
-  - {form: "י\u05B7\u05A4", free: true}  # REVIEW: the pausal -āya (פָּנָיַ, Ex 20:3; Dt 5:7), where no condition says pause
+  - {form: "ـ\u05B8י\u05B7\u05A4", after: {pos: NOUN, feats: {Number: 'Dual,Plur'}}, free: true}  # REVIEW: the pausal -āya (פָּנָיַ, Ex 20:3; Dt 5:7), where no condition says pause
+  - {form: "ـ\u05B8י\u05B7\u05A4", after: {class: plural-only}, free: true}
 - id: lexeme:sfx-2fs
   pos: PRON
   'on': {at: after, complete: true}
@@ -2198,6 +2143,8 @@ lexemes:
   gloss: {en: 'your; you (said to a woman: the suffix -ēḵ, -ḵ)'}
   allomorphs:
   - {form: "ـ\u05B7\u05ABי\u05B4ך", after: {class: plural-series}}  # אֵלַיִךְ (the plural noun's series: JM § 103m, P1)
+  - {form: "ـ\u05B7\u05ABי\u05B4ך", after: {pos: NOUN, feats: {Number: 'Dual,Plur'}}}  # the plural noun's own series (JM § 94, P1: דְּבָרֶיךָ)
+  - {form: "ـ\u05B7\u05ABי\u05B4ך", after: {class: plural-only}}  # a noun plural of itself, as God (אֱלֹהֶיךָ)
   - {form: "ـ\u05B8ך", after: {class: light-prep}}  # לָךְ (JM § 103b)
   - {form: "ـ\u05B5ך", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
   - {form: "ـ\u05B5ך", after: {endsIn: "{CLOSE}{SDOT}"}}  # REVIEW: the same after a final שׁ or שׂ
@@ -2209,6 +2156,8 @@ lexemes:
   gloss: {en: 'your; you (said to several people: the suffix -ḵem)'}
   allomorphs:
   - {form: "ـ\u05B5יכ\u05B6ם", after: {class: plural-series}}  # אֲלֵיכֶם (the plural noun's series: JM § 103m, P1)
+  - {form: "ـ\u05B5יכ\u05B6ם", after: {pos: NOUN, feats: {Number: 'Dual,Plur'}}}  # the plural noun's own series (JM § 94, P1: דְּבָרֶיךָ)
+  - {form: "ـ\u05B5יכ\u05B6ם", after: {class: plural-only}}  # a noun plural of itself, as God (אֱלֹהֶיךָ)
   - {form: "כ\u05B6ם", after: {with: ['lexeme:et']}}  # אֶתְכֶם (JM § 103k)
   - {form: "ـ\u05B8כ\u05B6ם", after: {class: light-prep}}  # לָכֶם (JM § 103b)
   - {form: "ـ\u05B0כ\u05B6ם", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
@@ -2221,6 +2170,8 @@ lexemes:
   gloss: {en: 'your; you (said to a man: the suffix -ḵā)'}
   allomorphs:
   - {form: "ـ\u05B6יך\u05B8\u05A4", after: {class: plural-series}}  # אֵלֶיךָ (the plural noun's series: JM § 103m, P1)
+  - {form: "ـ\u05B6יך\u05B8\u05A4", after: {pos: NOUN, feats: {Number: 'Dual,Plur'}}}  # the plural noun's own series (JM § 94, P1: דְּבָרֶיךָ)
+  - {form: "ـ\u05B6יך\u05B8\u05A4", after: {class: plural-only}}  # a noun plural of itself, as God (אֱלֹהֶיךָ)
   - {form: "ـ\u05B0ך\u05B8", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
   - {form: "ـ\u05B0ך\u05B8", after: {endsIn: "{CLOSE}{SDOT}"}}  # REVIEW: the same after a final שׁ or שׂ
   - {form: "כ\u05B8\u05BCה", after: {class: suffix-plene}, spelled: {hbo-Hebr/tiberian: [כה]}}
@@ -2235,6 +2186,8 @@ lexemes:
   gloss: {en: 'her; it (f.) (the suffix -āh, -hā)'}
   allomorphs:
   - {form: "ـ\u05B6יה\u05B8\u05A4", after: {class: plural-series}}  # עָלֶיהָ (the plural noun's series: JM § 103m, P1)
+  - {form: "ـ\u05B6יה\u05B8\u05A4", after: {pos: NOUN, feats: {Number: 'Dual,Plur'}}}  # the plural noun's own series (JM § 94, P1: דְּבָרֶיךָ)
+  - {form: "ـ\u05B6יה\u05B8\u05A4", after: {class: plural-only}}  # a noun plural of itself, as God (אֱלֹהֶיךָ)
   - {form: "ـ\u05B8ה\u05BC", after: {class: light-prep}}  # לָהּ, בָּהּ (JM § 103b)
   - {form: "ـ\u05B8ה\u05BC", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
   - {form: "ـ\u05B8ה\u05BC", after: {endsIn: "{CLOSE}{SDOT}"}}  # REVIEW: the same after a final שׁ or שׂ
@@ -2247,6 +2200,8 @@ lexemes:
   gloss: {en: 'their; them (the suffix -ām, -hem)'}
   allomorphs:
   - {form: "ـ\u05B5יה\u05B6ם", after: {class: plural-series}}  # אֲלֵיהֶם (the plural noun's series: JM § 103m, P1)
+  - {form: "ـ\u05B5יה\u05B6ם", after: {pos: NOUN, feats: {Number: 'Dual,Plur'}}}  # the plural noun's own series (JM § 94, P1: דְּבָרֶיךָ)
+  - {form: "ـ\u05B5יה\u05B6ם", after: {class: plural-only}}  # a noun plural of itself, as God (אֱלֹהֶיךָ)
   - {form: "ـ\u05B8ם", after: {class: light-prep, with: ['lexeme:et']}}  # אֹתָם (JM § 103k)
   - {form: "ـ\u05B8ם", after: {class: light-prep, with: ['lexeme:be']}}  # בָּם, the course's (beside בָּהֶם: JM § 103b)
   - {form: "ـ\u05B8ה\u05B6ם", after: {class: light-prep}}  # לָהֶם (JM § 103b)
@@ -2261,6 +2216,8 @@ lexemes:
   gloss: {en: 'his; him (the suffix -ô, -w, -hû)'}
   allomorphs:
   - {form: "ـ\u05B8\u05ABיו", after: {class: plural-series}}  # אֵלָיו, עָלָיו (the plural noun's series: JM § 103m, P1)
+  - {form: "ـ\u05B8\u05ABיו", after: {pos: NOUN, feats: {Number: 'Dual,Plur'}}}  # the plural noun's own series (JM § 94, P1: דְּבָרֶיךָ)
+  - {form: "ـ\u05B8\u05ABיו", after: {class: plural-only}}  # a noun plural of itself, as God (אֱלֹהֶיךָ)
   - {form: "ו", after: {endsIn: "{L}{FULL}י"}, spelled: {hbo-Hebr/tiberian: [ו]}}
   - {form: "ה\u05A4ו\u05BC", after: {endsIn: ".{TSE}"}, spelled: {hbo-Hebr/tiberian: [הו]}}
   - {form: "ה\u05A4ו\u05BC", after: {endsIn: ".{QIB}"}, spelled: {hbo-Hebr/tiberian: [הו]}}
@@ -2305,8 +2262,6 @@ lexemes:
   notes: {en: 'רְאֵה אֶת־שְׁלוֹם אַחֶיךָ ''see the welfare of your brothers'': see how they are. שָׁלוֹם לְךָ ''peace to you'' is a greeting.'}
   form: שָׁלוֹם
   spelled: {hbo-Hebr/tiberian: [שָׁלוֹם]}
-  forms:
-  - {feats: {Definite: Cons, Number: Sing}, form: שְׁלוֹם, status: pinned}
 - id: lexeme:sham
   pos: ADV
   feats: {PronType: Dem}
@@ -2492,9 +2447,8 @@ lexemes:
   pos: NOUN
   gloss: {en: 'middle (בְּתוֹךְ: in the middle of, among)'}
   form: "תָ\u05ABוֶך"
+  classes: [diphthong]
   spelled: {hbo-Hebr/tiberian: [תָּוֶךְ]}
-  forms:
-  - {feats: {Definite: Cons, Number: Sing}, form: תוֹך, status: pinned}
 - id: lexeme:tov
   pos: ADJ
   gloss: {en: good; well}
@@ -2516,10 +2470,8 @@ lexemes:
   pos: NOUN
   gloss: {en: 'army, host (יְהוָה צְבָאוֹת: the LORD of hosts)'}
   form: צָבָא
+  classes: [plural-ot]
   spelled: {hbo-Hebr/tiberian: [צָבָא]}
-  forms:
-  - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [צְבָאוֹת]}, status: pinned}
-  - {feats: {Number: Plur}, form: צְבָאוֹת, status: pinned}
 - id: lexeme:tsedeq
   pos: NOUN
   gloss: {en: 'righteousness; what is right, justice'}
@@ -2698,11 +2650,11 @@ lexemes:
   pos: NOUN
   gloss: {en: day; daytime}
   form: יוֹם
+  classes: [qamets-kept]
   spelled: {hbo-Hebr/tiberian: [יוֹם]}
   forms:
   - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [יָמֶי]}, status: pinned}
   - {feats: {Number: Plur}, form: יָמִים, status: pinned}
-  - {feats: {Number: Plur}, form: יָמֶי, before: {startsIn: "ך\u05B8"}, status: pinned}
 - id: lexeme:yonah
   pos: PROPN
   feats: {Gender: Masc}
