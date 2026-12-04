@@ -3,7 +3,7 @@
  * own files and the course's profiles as the repository has them (read at build time: the app gets the
  * same files from lexicon-source/ beside it): apc's shereb merged with the 2fs present's lexemes and the
  * 1sg object suffix (what they bring, the rewrites, three spellings with Arabizi's free alternatives, how
- * the course writes it, its paradigm); a word with a pinned form (apc a7mar with -e); nothing picked
+ * the course writes it, its paradigm); a word with a pinned form (apc mefte7's broken plural); nothing picked
  * yet; and tok, whose sitelen pona states no spelling. Each story keeps its own request, as the page
  * keeps it in its address.
  */
@@ -72,8 +72,8 @@ export const Realised: Story = explorerStory("apc", "apc-Arab/standard", {
   ...DEFAULTS,
 });
 
-/** apc's a7mar "red" with the feminine -e: a pinned form (rule debt) stands for the merged word, not what the lexemes give. */
-export const Pinned: Story = explorerStory("apc", "apc-Arab/standard", { base: "lexeme:a7mar", feats: {}, before: [], after: [{ lexeme: "lexeme:fs" }], ...DEFAULTS });
+/** apc's mefte7 "key" in the plural: a pinned form (rule debt: its broken plural mfeti7) stands for the merged word, not what the lexemes give. */
+export const Pinned: Story = explorerStory("apc", "apc-Arab/standard", { base: "lexeme:mefte7", feats: {}, before: [], after: [{ lexeme: "lexeme:pl.noun" }], ...DEFAULTS });
 
 /** Nothing picked yet: the search for a base. */
 export const Empty: Story = explorerStory("apc", "apc-Arab/standard", undefined);

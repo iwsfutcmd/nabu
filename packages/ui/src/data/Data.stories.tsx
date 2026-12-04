@@ -98,8 +98,8 @@ const lexiconStory = (id: string, orthography: string, view: DataView, opened?: 
 
 /** An affix (uz's dative), open: its entry with its allomorphs in both scripts, its bundle lexeme, the words that carry it. */
 export const LexiconAffix: Story = lexiconStory("uz", "uz-Latn/standard", "lexicon", "lexeme:dat");
-/** A word with a pinned form (apc a7mar "red": its feminine 7amra, which the rules do not give yet), open: its spellings in both scripts, what the bundle keeps, how its sentences write it. */
-export const LexiconForms: Story = lexiconStory("apc", "apc-Arab/standard", "lexicon", "lexeme:a7mar");
+/** A word with a pinned form (apc mefte7 "key": its broken plural mfeti7, which the rules do not give yet), open: its spellings in both scripts, what the bundle keeps, how its sentences write it. */
+export const LexiconForms: Story = lexiconStory("apc", "apc-Arab/standard", "lexicon", "lexeme:mefte7");
 /**
  * The lexicon filtered (apc), its filters open: bound lexemes with Case=Dat whose entries store
  * allomorphs (the dative clitics la-1sg, la-2ms). Facets of both kinds chosen, counts beside each value.
