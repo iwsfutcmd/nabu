@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<!-- South Tyrolean: getting provisional to zero: a plan, from nabu forms on main, 2026-12-04. Self-contained. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nabu: South Tyrolean: getting provisional to zero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;0,800;1,400&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Nastaliq+Urdu&family=Noto+Serif+Hebrew:wght@400;600&family=Noto+Sans+TC:wght@400;600&family=Noto+Serif+TC:wght@400&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
+<style>
+/* VOICE  work: a reference for the project's owner; dense, exact, every claim checked against the repo
+   IDEA   a reference grammar of the system: numbered chapters, paradigm-style tables, glossed examples
+   PICTURE the learning loop: the authoring lane feeds a loop on the device, the server beside it; every station graded
+   COLOUR Nabu's own tokens (packages/ui/src/tokens.css): paper, ink, scribe green band, red only for faults, focus yellow
+   TYPE   Noto Sans 800 + Noto Sans (no tofu: the project is about every script); Noto script faces for examples
+   LAYOUT green title band with the finding and key figures; the loop full width beneath; chapters with text beside figures; phones stack */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f5f1,#161614);--surface:light-dark(#fff,#211f1c);--ink:light-dark(#1d1d1b,#edebe5);--muted:light-dark(#55534e,#bab6ac);
+--border:light-dark(#d8d5cc,#3d3a34);--line:light-dark(#b9b5aa,#5a5750);--accent:light-dark(#1f6b4f,#74cfa3);--accent-ink:light-dark(#fff,#10140f);
+--band:light-dark(#1f6b4f,#10291f);--band-ink:#fff;--band-muted:light-dark(#cfe6da,#a9cdb9);
+--ok-bg:light-dark(#e3f1ea,#173427);--bad:light-dark(#a3241a,#f19a90);--bad-bg:light-dark(#f8e4e1,#3e1f1b);
+--warn:light-dark(#7a5a00,#f2cf6b);--warn-bg:light-dark(#fbe3a3,#463b12);--info-bg:light-dark(#e4ecf3,#1d2832);--code-bg:light-dark(#efede6,#2a2824);
+--ga:light-dark(#1f6b4f,#74cfa3);--gb:light-dark(#4f8f3a,#a6d48f);--gc:light-dark(#8a6a00,#f2cf6b);--gd:light-dark(#b4531b,#f4a76f);--gf:light-dark(#a3241a,#f19a90);
+--sans:"Noto Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-block-start:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+:lang(ar),:lang(apc),:lang(fa),:lang(uz-Arab){font-family:"Noto Naskh Arabic",var(--sans)}
+:lang(chg){font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif;line-height:2.1}
+:lang(hbo),:lang(he){font-family:"Noto Serif Hebrew",serif}
+:lang(yue),:lang(lzh),:lang(zh){font-family:"Noto Sans TC",var(--sans)}
+a{color:var(--accent);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+code{font-family:var(--mono);font-size:.86em;background:var(--code-bg);padding:.05em .3em;border-radius:4px;overflow-wrap:anywhere}
+pre{font-family:var(--mono);font-size:13.5px;line-height:1.5;background:var(--code-bg);padding:14px 16px;border-radius:10px;overflow-x:auto;margin:0}
+pre code{background:none;padding:0;font-size:inherit}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.hero{background:var(--band);color:var(--band-ink);padding-block:clamp(28px,4vw,48px) clamp(20px,3vw,36px)}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 14px;text-wrap:balance}
+.hero .lede{font-size:clamp(17px,1.6vw,19px);max-width:62ch;margin:0;color:var(--band-ink)}
+.hero .lede b{font-weight:600}
+.hero .asof{color:var(--band-muted);font-size:14px;margin-block:14px 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:end}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px}
+.fig-n{background:color-mix(in srgb,var(--band-ink) 10%,transparent);border-radius:10px;padding:10px 12px}
+.fig-n b{display:block;font-size:clamp(22px,2.6vw,28px);line-height:1.1;font-weight:800;white-space:nowrap}
+.fig-n span{font-size:13.5px;color:var(--band-muted);line-height:1.35;display:block;margin-block-start:4px}
+.fig-n.red{background:light-dark(#8c2f24,#6e241c)}
+.loop{background:var(--surface);border-block-end:1px solid var(--border)}
+.loopfig{position:relative;block-size:clamp(520px,46vw,600px)}
+.loopfig>svg{position:absolute;inset:0;inline-size:100%;block-size:100%}
+.loopfig text{font-family:var(--sans)}
+.loopcap{color:var(--muted);font-size:14.5px;max-width:90ch;margin:8px 0 0}
+nav.toc{position:relative;z-index:5;background:var(--bg);border-block-end:1px solid var(--border)}
+nav.toc .scroll{display:flex;gap:4px;overflow-x:auto;padding-block:8px;padding-inline:max(5vw,16px);scrollbar-width:thin}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);font-size:14.5px;padding:8px 12px;border-radius:8px;min-block-size:40px;display:flex;align-items:center}
+nav.toc a:hover{background:var(--code-bg)}
+@media(min-width:900px){nav.toc{position:sticky;inset-block-start:0}}
+section.ch{padding-block:clamp(32px,4vw,56px);padding-inline:max(5vw,16px);border-block-end:1px solid var(--border)}
+section.ch:nth-of-type(even){background:var(--surface)}
+.ch h2{font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.015em;margin:0 0 6px;font-weight:800;text-wrap:balance}
+.ch .num{color:var(--accent);font-weight:800;margin-inline-end:.35em}
+.ch .point{font-size:18px;max-width:75ch;margin:0 0 22px;color:var(--ink)}
+.ch h3{font-size:19px;margin:28px 0 8px;line-height:1.25}
+.ch h4{font-size:16px;margin:18px 0 6px}
+.ch p,.ch li{max-width:78ch}
+.ch ul,.ch ol{padding-inline-start:1.3em}
+.ch .flow{padding-inline-start:0}
+.ch li{margin-block:3px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.cols.wide-l{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+section.ch:nth-of-type(even) .panel{background:var(--bg)}
+.how{border-inline-start:4px solid var(--accent);background:var(--ok-bg);border-radius:0 10px 10px 0;padding:12px 16px;margin-block:18px}
+.how h4{margin-block-start:0}
+.note{font-size:14.5px;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-inline-size:2em;padding:1px 7px;border-radius:6px;font-weight:800;font-size:14px;line-height:1.5;color:var(--accent-ink);white-space:nowrap}
+.g-A{background:var(--ga)}.g-B{background:var(--gb)}.g-C{background:var(--gc)}.g-D{background:var(--gd)}.g-F{background:var(--gf)}
+.g-A,.g-B,.g-C,.g-D,.g-F{color:light-dark(#fff,#10140f)}
+.tbl{overflow-x:auto;margin-block:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+section.ch:nth-of-type(even) .tbl{background:var(--bg)}
+table{border-collapse:collapse;inline-size:100%;font-size:14.5px}
+th,td{padding:8px 10px;border-block-end:1px solid var(--border);text-align:start;vertical-align:top}
+th{font-weight:600;background:var(--code-bg);white-space:nowrap}
+tr:last-child td{border-block-end:0}
+td.n,th.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.health{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px}
+.hrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:baseline;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+section.ch:nth-of-type(even) .hrow{background:var(--bg)}
+.hrow b{font-weight:600}
+.hrow p{grid-column:2;margin:0;font-size:14.5px;color:var(--muted)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin-block:14px;padding:0;list-style:none}
+.flow li{flex:1 1 150px;max-width:none;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px;position:relative;font-size:14.5px;margin:0}
+section.ch:nth-of-type(even) .flow li{background:var(--bg)}
+.flow li b{display:block;font-size:15px;margin-block-end:2px}
+.flow li .ex{display:block;margin-block-start:6px;font-size:15px;color:var(--accent);font-weight:600}
+.gloss{display:inline-grid;grid-auto-flow:column;gap:2px 14px;margin:6px 0;padding:8px 12px;border-radius:8px;background:var(--code-bg)}
+.gloss span{display:grid;text-align:start}
+.gloss span i{font-style:normal;font-size:13.5px;color:var(--muted);font-variant:small-caps}
+.sample{font-size:22px;line-height:1.7}
+.dirdemo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dirdemo .panel{display:flex;flex-direction:column;gap:6px}
+.vert{writing-mode:vertical-rl;block-size:9.5em;font-size:22px;line-height:1.6;align-self:center}
+details{border:1px solid var(--border);border-radius:10px;background:var(--surface);margin-block:12px}
+section.ch:nth-of-type(even) details{background:var(--bg)}
+details>summary{cursor:pointer;padding:12px 16px;font-weight:600;min-block-size:44px;display:flex;align-items:center}
+details>div{padding:0 16px 14px}
+.tag{display:inline-block;font-size:13px;padding:0 7px;border-radius:5px;background:var(--code-bg);white-space:nowrap}
+.tag.ok{background:var(--ok-bg);color:var(--accent)}
+.tag.bad{background:var(--bad-bg);color:var(--bad)}
+.tag.warn{background:var(--warn-bg);color:var(--warn)}
+.alert{border:1px solid var(--bad);background:var(--bad-bg);border-radius:10px;padding:12px 16px;margin-block:14px}
+.alert b{color:var(--bad)}
+figure{margin:18px 0}
+figure svg{display:block;inline-size:100%;block-size:auto;max-inline-size:100%;color:var(--ink)}
+figcaption{font-size:14.5px;color:var(--muted);margin-block-start:6px;max-width:90ch}
+svg text{paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
+footer{padding:28px max(5vw,16px) 40px;color:var(--muted);font-size:14.5px}
+@media(max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr)}.cols,.cols.wide-l{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-block-end:1px solid var(--border)}.stack td{display:flow-root;border:0;padding:2px 8px;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;inline-size:7em;margin-inline-start:-7em;color:var(--muted);font-size:12.5px;white-space:normal}.stack td:empty{display:none}.dirdemo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:940px){.loopfig{block-size:1100px}}
+:lang(mr){font-family:"Noto Sans Devanagari","Noto Sans",sans-serif}
+.ex{list-style:none;margin:0;padding:0}.ex li{margin-block-end:8px}.ex li:last-child{margin-block-end:0}.ex .w{font-size:1.05em}.ex small{color:var(--muted);margin-inline-start:4px}.ex code{display:block;inline-size:max-content;font-size:.76em;direction:ltr;unicode-bidi:isolate;margin-block-start:2px}.extbl td{vertical-align:top}.extbl td.none{color:var(--muted)}
+.conf{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;margin-inline-start:6px;vertical-align:middle}
+.conf.sure{background:var(--ga);color:light-dark(#fff,#10140f)}.conf.fair{background:var(--gb);color:light-dark(#fff,#10140f)}.conf.unsure{background:var(--gc);color:light-dark(#fff,#10140f)}.conf.you{background:var(--gd);color:light-dark(#fff,#10140f)}
+.item{border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin-block:14px;background:var(--surface)}
+.item h3{margin-block:0 6px}
+.item dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:8px 0 0}
+.item dt{font-weight:700;color:var(--muted);font-size:14px}
+.item dd{margin:0}
+.q{border-inline-start:4px solid var(--gd);padding:8px 14px;background:var(--surface);border-radius:0 8px 8px 0;margin-block:10px}
+</style>
+</head>
+<body>
+<header class="hero band"><div class="wrap hero-grid"><div>
+<h1>South Tyrolean: getting provisional to zero</h1>
+<p class="lede">bar has 5 provisional tokens from 2 forms. Neither is a missing rule: in both, the course spells a word differently from what bar's own rules give. So both are spelling decisions, and they are yours.</p>
+<p class="asof">From <code style="background:transparent;color:inherit">nabu forms ../courses/bar</code> on main, 2026-12-04. Part of the plan to take every course's <b>provisional</b> forms (stored forms standing in for a rule not yet written; the lexicon's <code style="background:transparent;color:inherit">status: pinned</code>) to zero. Nothing here is implemented yet.</p>
+</div><div class="figs"><div class="fig-n red"><b>5</b><span>provisional tokens</span></div><div class="fig-n"><b>2</b><span>provisional forms</span></div><div class="fig-n"><b>0</b><span>rules missing</span></div></div></div></header>
+<main>
+<section class="ch"><div class="wrap">
+<h2><span class="num">§1</span>What is provisional now</h2>
+<div class="tbl"><table><thead><tr><th>Group</th><th class="n">Tokens</th><th>Examples (as the course writes them, with the lexemes each token lists)</th></tr></thead><tbody><tr><td><span lang="bar">hoaßt</span>, "you are called"</td><td class="n">2</td><td><span lang="bar">Wia hoaßt du?</span> (<code>hoaßn</code> + <code>pres</code> + <code>2sg</code>): the rules give <span lang="bar">hoasch</span></td></tr><tr><td><span lang="bar">törggelen</span>, the autumn custom</td><td class="n">3</td><td><code>törggelen</code> + <code>inf</code>: the rules give <span lang="bar">törggeln</span></td></tr></tbody></table></div>
+</div></section>
+<section class="ch"><div class="wrap">
+<h2><span class="num">§2</span>The plan, item by item</h2>
+<p class="point">Each item says what I would do and how sure I am. <span class="conf sure">Sure</span> means the grammar is textbook and the mechanism exists. <span class="conf fair">Fairly sure</span> means one of those needs checking. <span class="conf unsure">Unsure</span> means I would be guessing without a reference. <span class="conf you">Your call</span> means it's a choice, not a fact. Nothing becomes irregular unless the language really is irregular there.</p>
+<div class="item"><h3><span lang="bar">hoaßt</span> or <span lang="bar">hoasch</span><span class="conf you">Your call</span></h3><dl><dt>Why</dt><dd>bar's 2sg is -sch (<span lang="bar">du redsch</span>), and a stem's s-sound merges into it (<span lang="bar">muasch</span> for müssen, which Moser gives as muasch(e)). By that rule, heißen's 2sg is <span lang="bar">hoasch</span>. The course wrote <span lang="bar">hoaßt</span>, the Standard German shape.</dd><dt>Options</dt><dd>Write <span lang="bar">hoasch</span> (consistent with the rules and with Moser's muasch), or keep <span lang="bar">hoaßt</span> as an irregular form if Moser gives it.</dd><dt>I would</dt><dd>Look up hoaßn in Moser first. Unless he writes hoaßt, change the course to hoasch.</dd></dl></div><div class="item"><h3><span lang="bar">törggelen</span> or <span lang="bar">törggeln</span><span class="conf you">Your call</span></h3><dl><dt>Why</dt><dd>A bar infinitive is -n, and -en only after a nasal (<span lang="bar">kemmen</span>), so the rules give <span lang="bar">törggeln</span>. The course used the Standard German spelling of the custom's name.</dd><dt>Options</dt><dd>Write <span lang="bar">törggeln</span>, or keep <span lang="bar">törggelen</span>. If Moser writes it that way, it is a word taken whole from the standard language, and it goes irregular with Moser cited.</dd><dt>I would</dt><dd>Check Moser; whichever he writes.</dd></dl></div>
+</div></section>
+<section class="ch"><div class="wrap">
+<h2><span class="num">§3</span>Questions for you</h2>
+<div class="q"><span lang="bar">hoasch</span> or <span lang="bar">hoaßt</span>?</div><div class="q"><span lang="bar">törggeln</span> or <span lang="bar">törggelen</span>?</div><div class="q">Or should I just follow Moser's spelling for both, whatever it is?</div>
+<h3>Order of work</h3><ol><li>Look both up in Moser (reference library).</li><li>Change the course or mark the form irregular with Moser cited; regenerate the affected clips; rebuild.</li></ol>
+</div></section>
+</main>
+<footer class="band"><div class="wrap"><p class="note">Counts: nabu forms on courses/bar. Terms: <b>simple</b> (one lexeme, its own form), <b>regular</b> (the rules predict it), <b>irregular</b> (a stored form blocks the rules', kept for good; <code>status: listed</code>), <b>provisional</b> (a stored form until a rule exists; <code>status: pinned</code>). Companion: <a href="https://claude.ai/artifact/EenLUt7wy85obpZiep381W">How each word is accounted for</a>.</p></div></footer>
+</body></html>
