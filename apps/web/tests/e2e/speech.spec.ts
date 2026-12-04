@@ -18,8 +18,7 @@ test.use({
 const NOW = new Date("2026-05-20T09:00:00Z");
 const SEED = 7;
 
-test("Cantonese speaking is rated by the learner: no tones scored on the device (ADR 0093)", async ({ page }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
+test("Cantonese speaking is rated by the learner: no tones scored on the device (ADR 0093)", { tag: "@keyboard-only" }, async ({ page }) => {
   await page.clock.setFixedTime(NOW);
   const course = loadCourse("yue", "yue-Hant-HK/standard");
   const plans = ["yue.greetings", "yue.copula", "yue.who", "yue.yum-cha"].map((node) => {
@@ -53,17 +52,21 @@ test("Cantonese speaking is rated by the learner: no tones scored on the device 
   await expect(page.locator("[data-speech-result]")).toHaveCount(0);
 });
 
-test("rating yourself: a recording keeps going until it is stopped, then plays back", async ({ page }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
+test("rating yourself: a recording keeps going until it is stopped, then plays back", { tag: "@keyboard-only" }, async ({ page }) => {
   await page.clock.setFixedTime(NOW);
   // Persian has no scoring on the device: its speaking exercises are rated by the learner (tier 0).
   const course = loadCourse("fa", "fa-Arab/standard");
-  const found = lessonNodes(course).flatMap(({ node }) => {
+  // The first lesson that plans one: planning stops there (planning every node took most of the test's time).
+  let found: { node: string; history: ReturnType<typeof historyBefore>; exercises: ReturnType<typeof planned>; at: number } | undefined;
+  for (const { node } of lessonNodes(course)) {
     const history = historyBefore(course, node.id, NOW);
     const exercises = planned(course, history, { mode: "lesson", node: node.id }, NOW, SEED);
     const at = exercises.findIndex((e) => e.template === "speak.tier-0");
-    return at < 0 ? [] : [{ node: node.id, history, exercises, at }];
-  })[0];
+    if (at >= 0) {
+      found = { node: node.id, history, exercises, at };
+      break;
+    }
+  }
   if (found === undefined) throw new Error("no fa lesson plans a speaking exercise");
   if (found.history.length > 0) await seedLog(page, found.history);
   await page.goto(sessionUrl(course, { mode: "lesson", node: found.node }, SEED));
@@ -85,8 +88,7 @@ test("rating yourself: a recording keeps going until it is stopped, then plays b
   await expect(page.locator("[data-action=play-recording]")).toBeVisible();
 });
 
-test("can't speak now: a speaking card can be put off, and speaking stays out for an hour", async ({ page }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
+test("can't speak now: a speaking card can be put off, and speaking stays out for an hour", { tag: "@keyboard-only" }, async ({ page }) => {
   await page.clock.setFixedTime(NOW);
   const course = loadCourse("yue", "yue-Hant-HK/standard");
   const found = ["yue.greetings", "yue.copula", "yue.who", "yue.yum-cha"].flatMap((node) => {

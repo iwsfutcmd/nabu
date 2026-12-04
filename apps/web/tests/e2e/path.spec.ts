@@ -50,11 +50,7 @@ const placedOutOf = (course: CourseView, nodes: readonly string[], at: Date): Le
 /** A unit's entries as the path names them. */
 const namesOf = (unit: PathUnit): string[] => unit.entries.map((e) => (e.kind === "story" ? "Story" : e.number === undefined ? "Practice" : `Lesson ${e.number}`));
 
-test.describe("the course path", () => {
-  test.beforeEach(({ page: _ }, info) => {
-    test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
-  });
-
+test.describe("the course path", { tag: "@keyboard-only" }, () => {
   test("units say their number, level and progress; lessons are numbered within them, each new word with its meaning", async ({ page }) => {
     const course = loadCourse("fa", "fa-Arab/standard");
     const units = pathUnits(course);

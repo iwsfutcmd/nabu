@@ -45,11 +45,8 @@ const deviceOf = (page: Page) =>
     shells: (await caches.keys()).filter((k) => k.startsWith("nabu-shell-")).length,
   }));
 
-test.describe("the device's database", () => {
-  test.beforeEach(() => {
-    test.skip(test.info().project.name !== "keyboard", "storage is the same on every device");
-  });
-
+// Storage is the same on every device: one pass.
+test.describe("the device's database", { tag: "@keyboard-only" }, () => {
   test("a tab of an older build holding it: the app waits, says why, and goes on once it lets go", async ({ context, page }) => {
     const old = await context.newPage();
     await old.goto("/bundles/index.json");

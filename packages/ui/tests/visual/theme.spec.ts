@@ -24,6 +24,29 @@ const CELLS = [
   { name: "en-vertical", dir: "ltr", globals: { ...BASE, target: "yue-Hant-HK", writingMode: "vertical-rl" } },
 ] as const;
 
+/**
+ * Stories that read neither the target nor the writing mode (a fixed course or lexicon, a fixed text):
+ * their en-vertical shot was byte for byte their en one, so they skip it. They stay in the dark pass under
+ * en and ar-XB, which is every direction they can take; every other story is shot in all three cells.
+ */
+const NO_VERTICAL: ReadonlySet<string> = new Set([
+  "data--language",
+  "data--lexicon-affix",
+  "data--lexicon-filtered",
+  "data--lexicon-forms",
+  "data-rules-explorer--empty",
+  "data-rules-explorer--pinned",
+  "data-rules-explorer--realised",
+  "data-rules-explorer--unspelled",
+  "player-pronunciation--marks",
+  "player-speech--tone-identify",
+  "principal-parts--new-verbs-arabic",
+  "principal-parts--new-verbs-arabizi",
+  "principal-parts--word-list-arabic",
+  "principal-parts--word-list-arabizi",
+  "text-t--tate-chu-yoko",
+]);
+
 /** --nabu-color-page in dark (tokens.css). */
 const DARK_PAGE = "rgb(22, 22, 20)";
 
@@ -36,6 +59,7 @@ test.describe("dark theme", () => {
 
   for (const cell of CELLS) {
     for (const id of STORIES) {
+      if (cell.name === "en-vertical" && NO_VERTICAL.has(id)) continue;
       test(`${id} × ${cell.name}`, async ({ page }) => {
         const errors: string[] = [];
         page.on("pageerror", (e) => errors.push(String(e)));

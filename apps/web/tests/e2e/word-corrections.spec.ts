@@ -9,11 +9,7 @@ import { answer, loadCourse, logOf, planned, seriousAxeViolations, sessionUrl } 
 const SEED = 7;
 const NOW = new Date("2026-03-10T09:00:00Z");
 
-test.beforeEach(({ page: _ }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
-});
-
-test("match-the-pairs: choose the wrong word, then correct its meaning", async ({ page }) => {
+test("match-the-pairs: choose the wrong word, then correct its meaning", { tag: "@keyboard-only" }, async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   await page.clock.setFixedTime(NOW);

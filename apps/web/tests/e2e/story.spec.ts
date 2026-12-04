@@ -62,8 +62,7 @@ const read = async (page: Page, script: StoryScript, mode: Mode): Promise<string
 
 for (const mode of ["keyboard", "touch"] as const) {
   for (const [id, orthography] of RUNS[mode]) {
-    test(`${mode}: ${id} (${orthography}) reads its story from the path`, async ({ page }, info) => {
-      test.skip(info.project.name !== mode, `the ${mode} pass runs in the ${mode} project`);
+    test(`${mode}: ${id} (${orthography}) reads its story from the path`, { tag: `@${mode}-only` }, async ({ page }) => {
       const errors: string[] = [];
       page.on("pageerror", (e) => errors.push(String(e)));
       page.on("console", (m) => {
@@ -112,8 +111,7 @@ for (const mode of ["keyboard", "touch"] as const) {
   }
 }
 
-test("tap-for-gloss: vocalized apc-Arab words find their entries, whatever their marks", async ({ page }, info) => {
-  test.skip(info.project.name !== "touch", "one pass is enough");
+test("tap-for-gloss: vocalized apc-Arab words find their entries, whatever their marks", { tag: "@touch-only" }, async ({ page }) => {
   await page.clock.setFixedTime(NOW);
   const course = loadCourse("apc", "apc-Arab/standard");
   const [story] = allStories(course);
@@ -155,8 +153,7 @@ test("tap-for-gloss: vocalized apc-Arab words find their entries, whatever their
   await expect(entry.locator("dt")).toHaveText("كيف");
 });
 
-test("vertical reading on a phone: the readings stay, only the Cantonese turns, Continue in sight (W6)", async ({ page }, info) => {
-  test.skip(info.project.name !== "touch", "a phone: the touch pass");
+test("vertical reading on a phone: the readings stay, only the Cantonese turns, Continue in sight (W6)", { tag: "@touch-only" }, async ({ page }) => {
   await page.clock.setFixedTime(NOW);
   const course = loadCourse("yue", "yue-Hant-HK/standard");
   const [story] = allStories(course);

@@ -1,0 +1,142 @@
+name: Audio on Modal
+
+# Generates a course's clips on a Modal T4 (pipeline/modal/audio_gpu.py, whose docstring says how to
+# use it), for when Kaggle's queue does not move. It needs the repository secrets MODAL_TOKEN_ID and
+# MODAL_TOKEN_SECRET. Every 30 minutes it copies each run that changed on the volume to the branch
+# audio-<course> (pipeline/modal/sync.sh: status and log tail; the clips once it is done), which a
+# cloud session reads with git (it cannot dispatch workflows). By hand:
+#   start:  deploy the app and spawn the run (it goes on after this workflow ends)
+#   status: print the run's status.json and the tail of its log
+#   fetch:  the same copy to audio-<course> now, clips included whatever the state
+#   stop:   stop the app, and with it the run
+
+on:
+  schedule:
+    - cron: "11,41 * * * *"
+  workflow_dispatch:
+    inputs:
+      action:
+        type: choice
+        options: [start, status, fetch, stop]
+        default: status
+      course:
+        type: string
+        required: true
+      check:
+        description: The Whisper round trip (ADR 0060)
+        type: boolean
+        default: true
+      fresh:
+        description: Start from main's audio alone, not what an earlier run left on the volume
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: audio-modal-${{ inputs.course || 'sync' }}
+  cancel-in-progress: false
+
+jobs:
+  modal:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+      MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+      COURSE: ${{ inputs.course }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -q modal
+      - name: Course id
+        run: '[[ "$COURSE" =~ ^[a-z][a-z0-9-]*$ ]] && test -d "courses/$COURSE"'
+
+      - name: Start
+        if: inputs.action == 'start'
+        env:
+          CHECK: ${{ inputs.check }}
+          FRESH: ${{ inputs.fresh }}
+        run: |
+          modal deploy pipeline/modal/audio_gpu.py
+          python - <<'EOF'
+          import os, modal
+          f = modal.Function.from_name("nabu-audio", "generate")
+          call = f.spawn(course=os.environ["COURSE"], check=os.environ["CHECK"] == "true",
+                         fresh=os.environ["FRESH"] == "true")
+          print("spawned", call.object_id)
+          EOF
+
+      - name: Status
+        if: inputs.action == 'status'
+        run: |
+          python - <<'EOF'
+          import os, modal
+          vol = modal.Volume.from_name("nabu-audio")
+          c = os.environ["COURSE"]
+          for name, tail in (("status.json", None), ("generate.log", 60), ("report.txt", None)):
+              try:
+                  text = b"".join(vol.read_file(f"{c}/{name}")).decode()
+              except Exception as e:
+                  print(f"== {name}: none ({type(e).__name__})")
+                  continue
+              print(f"== {name}")
+              print("\n".join(text.splitlines()[-tail:]) if tail else text)
+          EOF
+
+      - name: Fetch
+        if: inputs.action == 'fetch'
+        run: pipeline/modal/sync.sh "$COURSE" --clips
+
+      - name: Stop
+        if: inputs.action == 'stop'
+        run: modal app stop nabu-audio
+
+  sync:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+      MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Runs that changed since the last copy
+        run: |
+          [ -n "$MODAL_TOKEN_ID" ] || { echo "no Modal token"; exit 0; }
+          pip install -q modal
+          python - > /tmp/changed.txt <<'EOF'
+          import json, modal
+          try:
+              vol = modal.Volume.from_name("nabu-audio")
+              entries = vol.listdir("/")
+          except Exception:
+              entries = []
+          for e in entries:
+              c = e.path.strip("/")
+              try:
+                  st = json.loads(b"".join(vol.read_file(f"{c}/status.json")))
+                  seen = b"".join(vol.read_file(f"{c}/synced")).decode() if any(
+                      x.path.endswith("synced") for x in vol.listdir(c)) else ""
+              except Exception:
+                  continue
+              if seen != str(st.get("updated")):
+                  print(c, st.get("updated"))
+          EOF
+          cat /tmp/changed.txt
+      - name: Copy them to their branches
+        run: |
+          [ -s /tmp/changed.txt ] || exit 0
+          while read -r course updated; do
+            [[ "$course" =~ ^[a-z][a-z0-9-]*$ ]] || continue
+            pipeline/modal/sync.sh "$course"
+            echo -n "$updated" > /tmp/synced
+            modal volume put --force nabu-audio /tmp/synced "$course/synced"
+          done < /tmp/changed.txt

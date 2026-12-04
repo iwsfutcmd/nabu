@@ -18,8 +18,6 @@ const FA = "fa-Arab/standard";
 const SHOWN = "سَلام مَریَم!";
 
 /** The confirmations need one desktop pass; Your reports is laid out on a phone too. */
-const desktopOnly = (project: string): void => test.skip(project !== "keyboard", "one desktop pass is enough");
-
 const dialog = (page: Page) => page.locator("[data-correction-dialog]");
 
 /** Corrects fa's s.5 from the sentence list (a note), and returns the confirmation. */
@@ -32,8 +30,7 @@ const correctS5 = async (page: Page, query: string) => {
   return page.locator("[data-correction-sent]");
 };
 
-test("a correction's confirmation says where it goes: nowhere, to a reviewer once signed in, or to the reviewers", async ({ page }, info) => {
-  desktopOnly(info.project.name);
+test("a correction's confirmation says where it goes: nowhere, to a reviewer once signed in, or to the reviewers", { tag: "@keyboard-only" }, async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   // No intake and no server: it stays on this device, and says so.
@@ -53,8 +50,7 @@ test("a correction's confirmation says where it goes: nowhere, to a reviewer onc
   expect(errors).toEqual([]);
 });
 
-test("a claimed answer's confirmation says it reaches a reviewer once the learner signs in", async ({ page }, info) => {
-  desktopOnly(info.project.name);
+test("a claimed answer's confirmation says it reaches a reviewer once the learner signs in", { tag: "@keyboard-only" }, async ({ page }) => {
   // Plays up to yue's first typed answer and answers it wrong, as ai.spec.ts does.
   const course = loadCourse("yue", "yue-Hant-HK/standard");
   const request = { mode: "lesson", node: "yue.names" } as const;

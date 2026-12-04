@@ -8,11 +8,7 @@ import { expect, test } from "@playwright/test";
 // Requests the page makes, not the worker's: route interception sees them all.
 test.use({ serviceWorkers: "block" });
 
-test.describe("links and loads that fail", () => {
-  test.beforeEach(({ page: _ }, info) => {
-    test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
-  });
-
+test.describe("links and loads that fail", { tag: "@keyboard-only" }, () => {
   test("a lesson or story the course no longer has says so, and links back", async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(String(e)));

@@ -7,8 +7,7 @@ import { surfaceOf } from "@nabu/core/text";
 import { expect, test } from "@playwright/test";
 import { loadCourse } from "./solver.ts";
 
-test("a right answer typed with the transliteration on shows it again with the transliteration", async ({ page }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
+test("a right answer typed with the transliteration on shows it again with the transliteration", { tag: "@keyboard-only" }, async ({ page }) => {
   const course = loadCourse("chg", "chg-Arab/standard");
   const ex = cardGallery(course, 7).find((c) => c.template === "translate-type.l1-l2")?.exercise;
   if (ex?.template !== "translate-type.l1-l2") throw new Error("chg's gallery has a translate-type card");

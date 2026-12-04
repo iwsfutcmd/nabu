@@ -44,7 +44,7 @@ from nabu.compiler import compile_course
 from nabu.compiler.build import Compiled
 from nabu.schema.models import AudioVoice, BundleUnit, Provenance
 
-from .conftest import ROOT, CoreCli, compiled_course
+from .conftest import ROOT, CoreCli, compiled_course, trimmed_copy
 from .units import part_of
 
 REVISION = "55c38a613e316499829eef60b006edc6da9499e2"
@@ -214,10 +214,8 @@ def test_a_vowel_marks_voice_reads_the_marks_and_is_checked_against_the_letters(
 def test_a_new_reference_makes_the_clips_cloned_from_the_old_one_stale(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path, apc: Compiled, core_cli: CoreCli
 ) -> None:
-    course = tmp_path / "apc"
-    shutil.copytree(ROOT / "courses" / "apc", course, ignore=shutil.ignore_patterns("audio"))
-    (tmp_path / "images").symlink_to(ROOT / "courses" / "images")
-    (tmp_path / "lexicons").symlink_to(ROOT / "lexicons")
+    # The first unit alone: the clips made below are its items, and the copy compiles twice.
+    course = trimmed_copy("apc", tmp_path, ["units/intro.yaml"], audio=False, cli=core_cli)
     engine = FakeEngine()
     monkeypatch.setitem(providers.PROVIDERS, "omnivoice", lambda v, r: fake(engine, v, r))
     v = voice()
@@ -378,7 +376,7 @@ def test_an_item_the_voice_says_nothing_for_gets_no_clip(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path, apc: Compiled
 ) -> None:
     course = tmp_path / "apc"
-    shutil.copytree(ROOT / "courses" / "apc", course, ignore=shutil.ignore_patterns("audio"))
+    course.mkdir()  # only its audio/ is read and written
     engine = FakeEngine()
     v = voice()
     cast_reference(course, v, "مَرْحَبا!", "male", 7, fake(engine, v, REF))
@@ -401,7 +399,7 @@ def test_a_rejected_clip_is_made_again_as_its_next_take(
     from nabu.schema.models import AudioVerdicts
 
     course = tmp_path / "apc"
-    shutil.copytree(ROOT / "courses" / "apc", course, ignore=shutil.ignore_patterns("audio"))
+    course.mkdir()  # only its audio/ is read and written
     engine = FakeEngine()
     monkeypatch.setitem(providers.PROVIDERS, "omnivoice", lambda v, r: fake(engine, v, r))
     v = voice()

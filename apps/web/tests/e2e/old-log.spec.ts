@@ -93,8 +93,7 @@ const deviceOf = (page: Page) =>
     return { log: [...(await store.everyEvent())], readable: [...(await store.allEvents())], before: [...(await store.before())], ...waiting };
   });
 
-test("a log of before the lexical model is rewritten on the first start, and nothing learned is lost", async ({ page }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
+test("a log of before the lexical model is rewritten on the first start, and nothing learned is lost", { tag: "@keyboard-only" }, async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   expect(OLD_LOG.length).toBeGreaterThan(50);

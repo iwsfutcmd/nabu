@@ -107,11 +107,7 @@ const signedIn = async (page: Page, name: string): Promise<void> => {
   }, { account: { server: API, token, user } });
 };
 
-test.describe("AI features", () => {
-  test.beforeEach(({ page: _ }, info) => {
-    test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
-  });
-
+test.describe("AI features", { tag: "@keyboard-only" }, () => {
   test("without a model: report a wrong answer offline; it reaches the review queue at sign-up", async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(String(e)));
@@ -363,8 +359,7 @@ test.describe("a roleplay turn while a keyboard composes (D39)", () => {
     await expect(page.locator("[data-roleplay] [data-answer-input]")).toHaveValue("");
   };
 
-  test("one tap on Send while a phone keyboard still composes sends the turn", async ({ page }, info) => {
-    test.skip(info.project.name !== "touch", "a phone keyboard: the touch pass");
+  test("one tap on Send while a phone keyboard still composes sends the turn", { tag: "@touch-only" }, async ({ page }) => {
     const { sent } = await toComposingTurn(page, "touch");
     await page.locator("[data-roleplay] [data-action=send]").tap();
     await expectSent(page, sent);
@@ -387,8 +382,7 @@ test.describe("a roleplay turn while a keyboard composes (D39)", () => {
     expect(await page.evaluate(() => (window as unknown as { seen: string[] }).seen)).toEqual(["compositionend", "sent"]);
   });
 
-  test("an input method's Enter, or its commit, sends nothing by itself", async ({ page }, info) => {
-    test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
+  test("an input method's Enter, or its commit, sends nothing by itself", { tag: "@keyboard-only" }, async ({ page }) => {
     const { sent, cdp } = await toComposingTurn(page, "keyboard");
     // Enter while composing, as an IME reports it (keyCode 229), then the IME's commit: compositionend.
     await cdp.send("Input.dispatchKeyEvent", { type: "rawKeyDown", key: "Enter", code: "Enter", windowsVirtualKeyCode: 229, nativeVirtualKeyCode: 229 });

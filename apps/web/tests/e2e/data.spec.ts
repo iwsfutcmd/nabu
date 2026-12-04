@@ -12,11 +12,7 @@ import { expect, test } from "@playwright/test";
 import { parse } from "yaml";
 import { loadCourse, logOf, seriousAxeViolations } from "./solver.ts";
 
-test.beforeEach(({ page: _ }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
-});
-
-test("a course's words, forms and sentences are browsed and searched, and nothing is recorded", async ({ page }) => {
+test("a course's words, forms and sentences are browsed and searched, and nothing is recorded", { tag: "@keyboard-only" }, async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   const course = loadCourse("uz", "uz-Latn/standard");
@@ -83,7 +79,7 @@ test("a course's words, forms and sentences are browsed and searched, and nothin
   expect(errors).toEqual([]);
 });
 
-test("a right-to-left course's data keeps each text in its own direction", async ({ page }) => {
+test("a right-to-left course's data keeps each text in its own direction", { tag: "@keyboard-only" }, async ({ page }) => {
   const course = loadCourse("fa", "fa-Arab/standard");
   const data = courseData(course);
   await page.goto("/?sound=off&debug=1#/fa/fa-Arab.standard/data");
@@ -115,7 +111,7 @@ const lexiconSourceOf = (course: string): LexiconSource => {
 const keysOf = (value: unknown): readonly string[] =>
   Array.isArray(value) ? value.flatMap(keysOf) : typeof value === "object" && value !== null ? Object.entries(value).flatMap(([k, v]) => [k, ...keysOf(v)]) : [];
 
-test("every lexeme of the lexicon opens to everything stored on it, and can be linked to", async ({ page }) => {
+test("every lexeme of the lexicon opens to everything stored on it, and can be linked to", { tag: "@keyboard-only" }, async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   const course = loadCourse("uz", "uz-Latn/standard");
@@ -159,7 +155,7 @@ test("every lexeme of the lexicon opens to everything stored on it, and can be l
   expect(errors).toEqual([]);
 });
 
-test("the lexicon is filtered by what each lexeme is, on top of the search, each value counted", async ({ page }) => {
+test("the lexicon is filtered by what each lexeme is, on top of the search, each value counted", { tag: "@keyboard-only" }, async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   const course = loadCourse("apc", "apc-Arab/standard");
@@ -208,7 +204,7 @@ test("the lexicon is filtered by what each lexeme is, on top of the search, each
   expect(errors).toEqual([]);
 });
 
-test("without the lexicon's files beside the app, the lexicon shows what the bundle carries and says so", async ({ page }) => {
+test("without the lexicon's files beside the app, the lexicon shows what the bundle carries and says so", { tag: "@keyboard-only" }, async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   await page.route("**/lexicon-source/**", (route) => route.fulfill({ status: 404, body: "not found" }));

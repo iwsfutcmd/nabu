@@ -108,8 +108,7 @@ test("progress, mistakes and review live on the device", async ({ page }, info) 
   expect(errors).toEqual([]);
 });
 
-test("a download says where progress is kept, and restores on another device (S6)", async ({ page, browser }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
+test("a download says where progress is kept, and restores on another device (S6)", { tag: "@keyboard-only" }, async ({ page, browser }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   const course = loadCourse("fa", "fa-Arab/standard");

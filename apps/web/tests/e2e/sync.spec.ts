@@ -57,10 +57,7 @@ const serverState = async (page: Page, email: string, password: string): Promise
   return (await res.json()) as { events: number; state: unknown };
 };
 
-test.describe("sync", () => {
-  test.beforeEach(({ page: _ }, info) => {
-    test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
-  });
+test.describe("sync", { tag: "@keyboard-only" }, () => {
   if (first === undefined || second === undefined) throw new Error("fa needs two lessons");
 
   test("three sessions offline with no account, then sign-up: the server agrees with the device", async ({ page, context }) => {

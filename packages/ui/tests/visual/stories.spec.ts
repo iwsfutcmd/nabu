@@ -12,6 +12,25 @@ interface IndexEntry {
   readonly type: "story" | "docs";
 }
 
+/** Stories whose pixels have a matrix of their own: the exercise card, the player, corrections, review, the word list; the check fixtures are broken on purpose. */
+const OWN_MATRIX_PREFIXES = ["demo-exercise-card", "player-", "corrections-", "review-", "words-", "fixtures-"] as const;
+
+/**
+ * Single stories another spec shoots whole, under every UI locale and target: ai.spec.ts the explanation and
+ * the roleplay, data.spec.ts the data browser's three views, story.spec.ts the reader reading and asking. The
+ * glossed and read-again screens stay here (story.spec.ts shoots the glossed screen's dialog alone, and never
+ * reads again), and so do the rules explorer's (rules.spec.ts shoots only its live result).
+ */
+const OWN_MATRIX: ReadonlySet<string> = new Set([
+  "ai-explain-and-roleplay--explain-my-answer",
+  "ai-explain-and-roleplay--roleplay",
+  "data--words",
+  "data--forms",
+  "data--sentences",
+  "reading-story-reader--reading",
+  "reading-story-reader--question",
+]);
+
 test.describe("every story × pseudo-locales", () => {
   test.skip(({ viewport }) => (viewport?.width ?? 0) < 1000, "one viewport is enough for the smoke pass");
 
@@ -35,8 +54,7 @@ test.describe("every story × pseudo-locales", () => {
         await expect(page.locator("[data-ui-root]"), story.id).toHaveAttribute("dir", dir);
         await expect(page.locator("[data-ui-root]"), story.id).toHaveAttribute("lang", ui);
         expect(errors, story.id).toEqual([]);
-        // The exercise card, the player, corrections, review and the word list have their own matrices; the check fixtures are broken on purpose.
-        if (comparesPixels && !story.id.startsWith("demo-exercise-card") && !story.id.startsWith("player-") && !story.id.startsWith("corrections-") && !story.id.startsWith("review-") && !story.id.startsWith("words-") && !story.id.startsWith("fixtures-")) {
+        if (comparesPixels && !OWN_MATRIX_PREFIXES.some((p) => story.id.startsWith(p)) && !OWN_MATRIX.has(story.id)) {
           await expect(page.locator("#storybook-root")).toHaveScreenshot(`story__${story.id}__${ui}.png`);
         }
       }

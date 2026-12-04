@@ -42,11 +42,7 @@ const shownNextDay = (history: readonly LearnerEvent[], lexeme: string, at: Date
   }));
 };
 
-test.beforeEach(({ page: _ }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
-});
-
-test("a learner browses the words they have learned, finds one, and reorders them", async ({ page }) => {
+test("a learner browses the words they have learned, finds one, and reorders them", { tag: "@keyboard-only" }, async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   const course = loadCourse("fa", "fa-Arab/standard");
@@ -126,7 +122,7 @@ test("a learner browses the words they have learned, finds one, and reorders the
   expect(errors).toEqual([]);
 });
 
-test("Cantonese words show their Jyutping; a learner with no practice is told how words get here", async ({ page }) => {
+test("Cantonese words show their Jyutping; a learner with no practice is told how words get here", { tag: "@keyboard-only" }, async ({ page }) => {
   const course = loadCourse("yue", "yue-Hant-HK/standard");
   await page.goto("/?sound=off#/yue/yue-Hant-HK.standard/words");
   await expect(page.locator("[data-words-empty]")).toBeVisible();
@@ -145,7 +141,7 @@ test("Cantonese words show their Jyutping; a learner with no practice is told ho
   expect(await seriousAxeViolations(page, "[data-words-page]")).toEqual([]);
 });
 
-test("listening turned off for good: words are known without being heard, and it is never due; a break changes neither (D41)", async ({ page }) => {
+test("listening turned off for good: words are known without being heard, and it is never due; a break changes neither (D41)", { tag: "@keyboard-only" }, async ({ page }) => {
   const course = loadCourse("fa", "fa-Arab/standard");
   const asked = skillsAsked(course);
   // Words the course asks to be read, typed and heard.
@@ -223,7 +219,7 @@ test("listening turned off for good: words are known without being heard, and it
 const partKey = (p: WordPart): string =>
   p.kind === "skill" ? `skill:${p.skill}` : p.kind === "feature" ? p.part : p.kind === "spelling" ? `spelling:${p.orthography}` : `reading:${p.orthography}:${p.scheme}`;
 
-test("a word's entry opens to its parts, as core reads them; the rules and forms met follow the words", async ({ page }) => {
+test("a word's entry opens to its parts, as core reads them; the rules and forms met follow the words", { tag: "@keyboard-only" }, async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   const course = loadCourse("es", "es-Latn/standard");

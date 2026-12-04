@@ -12,6 +12,10 @@ section and push whenever a step is done; delete this file in the commit that la
   back", and pushes to main.
 - 2026-12-03: the Kaggle run is **started** from a cloud session (iwsfutcmd/nabu-audio-gpu, version 6, `COURSE = "mr"`,
   `CHECK = True`, cloning main at 9c7bd011). Next: when its status is complete, "How to bring the clips back".
+- 2026-12-03, 21:30-22:00: versions 6 and 7 sat queued on Kaggle (a CPU-only probe queued too: Kaggle, not the job;
+  the owner stopped version 6). A Modal route was added for such days: .github/workflows/audio-modal.yml runs
+  pipeline/modal/audio_gpu.py on a T4 (its docstring says how). Next: the owner adds the repository secrets
+  MODAL_TOKEN_ID and MODAL_TOKEN_SECRET, then `start` for mr; whichever of Kaggle and Modal runs first, stop the other.
 
 ## What was decided
 

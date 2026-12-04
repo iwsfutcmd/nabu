@@ -18,7 +18,7 @@ from nabu.compiler import compile_course
 from nabu.compiler.audio import ShippedClip, confirmed_by_person
 from nabu.schema.models import AudioClip, AudioVerdicts
 
-from .conftest import ROOT, CoreCli
+from .conftest import ROOT, CoreCli, compiled_course, trimmed_copy
 
 AT = "2026-11-05T13:45:00.000Z"
 
@@ -41,8 +41,13 @@ def clips_of(course: Path, item: str) -> list[str]:
     return [c.sha256 for c in read_index(audio_dir(course)).clips if c.item == item]
 
 
-def held(course: Path, core_cli: CoreCli) -> set[str]:
-    _, compiled = compile_course(course, core_cli)
+def held(course: Path, core_cli: CoreCli, *, unchanged: bool = False) -> set[str]:
+    """The items whose clips stay out of the bundle; of the copy `unchanged` since it was made, as
+    the run's compile of courses/fa has them."""
+    if unchanged:
+        _, compiled = compiled_course(core_cli, "fa")
+    else:
+        _, compiled = compile_course(course, core_cli)
     assert compiled is not None
     return {item for item in read_items(course)} - set(compiled.audio_items)
 
@@ -57,7 +62,7 @@ def test_right_releases_a_failed_clip_and_wrong_holds_a_passing_one_back(
     index = read_index(audio_dir(fa))
     failed = next(c.item for c in index.clips if c.qa is not None and c.qa.status == "fail")
     passed = next(c.item for c in index.clips if c.qa is not None and c.qa.status == "pass")
-    before = held(fa, core_cli)
+    before = held(fa, core_cli, unchanged=True)
     assert failed in before and passed not in before
 
     result = apply_verdicts(
@@ -115,16 +120,22 @@ def test_the_reviewer_is_a_human_id(fa: Path) -> None:
 
 
 def test_a_clip_a_listener_marked_right_is_confirmed_in_the_bundle(
-    fa: Path, core_cli: CoreCli
+    tmp_path: Path, core_cli: CoreCli
 ) -> None:
     """ADR 0125: a synthetic clip is confirmed once a listener marks it right; the bundle says so
-    only then, so a course with no confirmed clip builds the bundle it built before."""
+    only then, so a course with no confirmed clip builds the bundle it built before. A sentence of
+    the first unit, in a copy of that unit alone (the course's other clips are unknown there)."""
+    _, full = compiled_course(core_cli, "fa")
+    assert full is not None
+    [intro] = [u for u in full.units if u.id == "intro"]
+    sentences = {s.id for s in intro.sentences}
+    fa = trimmed_copy("fa", tmp_path, ["units/intro.yaml"])
     index = read_index(audio_dir(fa))
     item = next(
         c.item
         for c in index.clips
         if c.speed == "normal" and c.qa is not None and c.qa.status == "pass"
-        if c.provenance.status == "draft"
+        if c.provenance.status == "draft" and c.item in sentences
     )
 
     def shipped() -> ShippedClip:
@@ -135,7 +146,8 @@ def test_a_clip_a_listener_marked_right_is_confirmed_in_the_bundle(
     def bundled(clip: ShippedClip) -> dict[str, Any]:
         return clip.bundled("0" * 8).model_dump(mode="json", exclude_none=True)
 
-    before = shipped()
+    # Before the verdict, as the run's compile of courses/fa ships it.
+    before = full.audio_items[item]["normal"]
     assert not before.confirmed and "confirmed" not in bundled(before)
     apply_verdicts(
         fa,

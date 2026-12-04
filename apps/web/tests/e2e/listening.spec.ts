@@ -8,10 +8,6 @@ import { surfaceOf } from "@nabu/core/text";
 import { expect, test } from "@playwright/test";
 import { answer, loadCourse, waitFor } from "./solver.ts";
 
-test.beforeEach(({ page: _ }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
-});
-
 const LISTENING = ["listen-tap", "listen-type", "listen-select", "minimal-pair"] as const;
 const COURSES = [
   ["fa", "fa-Arab/standard"],
@@ -26,7 +22,7 @@ const COURSES = [
 
 for (const [id, orthography] of COURSES) {
   for (const template of LISTENING) {
-    test(`${id} ${template}: once answered, what was heard and what it means`, async ({ page }) => {
+    test(`${id} ${template}: once answered, what was heard and what it means`, { tag: "@keyboard-only" }, async ({ page }) => {
       const course = loadCourse(id, orthography);
       const ex = cardGallery(course, 7).find((c) => c.template === template)?.exercise;
       test.skip(ex === undefined, `${id}'s gallery has no ${template} card`);

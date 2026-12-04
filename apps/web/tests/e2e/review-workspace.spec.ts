@@ -22,10 +22,6 @@ const sha256 = (text: string): string => createHash("sha256").update(text, "utf8
 const course = loadCourse("apc", ORTHOGRAPHY);
 const manifest = JSON.parse(readFileSync(join(import.meta.dirname, "../../public/bundles/apc/manifest.json"), "utf8")) as BundleManifest;
 
-test.beforeEach(({ page: _ }, info) => {
-  test.skip(info.project.name !== "keyboard", "one desktop pass is enough");
-});
-
 const tokenOf = async (page: Page, email: string, password: string): Promise<string> => {
   const res = await page.request.post(`${API}/v1/auth/sign-in`, { data: { email, password } });
   expect(res.status()).toBe(200);
@@ -60,7 +56,7 @@ const learnerReports = async (page: Page, tag: string, item: string, parts: Answ
   expect(res.status()).toBe(200);
 };
 
-test("a reviewer signs off a unit, accepts an answer and decides a report, all kept on the server", async ({ page }) => {
+test("a reviewer signs off a unit, accepts an answer and decides a report, all kept on the server", { tag: "@keyboard-only" }, async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   const tag = runTag();
@@ -142,7 +138,7 @@ test("a reviewer signs off a unit, accepts an answer and decides a report, all k
   expect(errors).toEqual([]);
 });
 
-test("an account that reviews nothing is told so, sees no workspace, and its console stays clean (D11)", async ({ page }) => {
+test("an account that reviews nothing is told so, sees no workspace, and its console stays clean (D11)", { tag: "@keyboard-only" }, async ({ page }) => {
   const tag = runTag();
   // The course list asks once whether the account reviews anything: "no role" is an answer, not an error.
   const errors: string[] = [];
