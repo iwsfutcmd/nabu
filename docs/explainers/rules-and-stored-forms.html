@@ -138,8 +138,8 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--muted);font-size:14.5px}
 <div class="figs">
 <div class="fig-n"><b>76,357</b><span>tokens checked, once per orthography they're written in</span></div>
 <div class="fig-n"><b>54%</b><span>a single lexeme in its own form: no rule involved</span></div>
-<div class="fig-n"><b>37%</b><span>several lexemes merged, matching what the rules give</span></div>
-<div class="fig-n"><b>5,569</b><span>from a listed form: true irregulars, stored for good</span></div>
+<div class="fig-n"><b>38%</b><span>several lexemes merged, matching what the rules give</span></div>
+<div class="fig-n"><b>4,938</b><span>from a listed form: true irregulars, stored for good</span></div>
 <div class="fig-n red"><b>1,293</b><span>from a pinned form: rule debt, 82% of it in Biblical Hebrew</span></div>
 <div class="fig-n"><b>0</b><span>unaccounted: the build would fail</span></div>
 </div>
@@ -171,7 +171,7 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--muted);font-size:14.5px}
 <div class="tbl"><table>
 <thead><tr><th>Course</th><th class="n">Tokens</th><th class="n">One lexeme, own form</th><th class="n">Merged, rules agree</th><th class="n">Listed (forms)</th><th class="n">Pinned (forms)</th><th>What's stored</th></tr></thead>
 <tbody>
-<tr><td><b>es</b> Spanish</td><td class="n">13,051</td><td class="n">5,573</td><td class="n">5,936</td><td class="n">1,506 (104)</td><td class="n">36 (7)</td><td>The article's <span lang="es">la, los, las</span>; <span lang="es">ser, estar, ir, haber</span> and other irregular verbs; pinned: the phrase <span lang="es">tener que</span></td></tr>
+<tr><td><b>es</b> Spanish</td><td class="n">13,051</td><td class="n">5,573</td><td class="n">6,567</td><td class="n">875 (101)</td><td class="n">36 (7)</td><td><span lang="es">ser, estar, ir, haber</span> and other irregular verbs; pinned: the phrase <span lang="es">tener que</span>. The article is regular since 12-04 (§4)</td></tr>
 <tr><td><b>apc</b> Lebanese Arabic</td><td class="n">12,125</td><td class="n">5,461</td><td class="n">6,475</td><td class="n">22 (9)</td><td class="n">167 (27)</td><td>Broken plurals and fixed phrases (§4)</td></tr>
 <tr><td><b>yue</b> Cantonese</td><td class="n">7,562</td><td class="n">7,192</td><td class="n">370</td><td class="n">0</td><td class="n">0</td><td>Nothing inflects</td></tr>
 <tr><td><b>tok</b> Toki Pona</td><td class="n">5,330</td><td class="n">5,330</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td>Nothing inflects</td></tr>
@@ -195,7 +195,7 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--muted);font-size:14.5px}
 <div class="tbl"><table class="extbl">
 <thead><tr><th>Course</th><th>One lexeme, own form</th><th>Merged, rules agree</th><th>Listed</th><th>Pinned</th></tr></thead>
 <tbody>
-<tr><td><b>es</b> Spanish</td><td><ul class="ex"><li><span class="w" lang="es">en</span><code>en</code></li><li><span class="w" lang="es">de</span><code>de</code></li><li><span class="w" lang="es">que</span><code>que</code></li></ul></td><td><ul class="ex"><li><span class="w" lang="es">tengo</span><code>tener + pres + 1sg</code></li><li><span class="w" lang="es">llegó</span><code>llegar + pret + 3sg</code></li><li><span class="w" lang="es">cubana</span><code>cubano + fem + sg</code></li></ul></td><td><ul class="ex"><li><span class="w" lang="es">la</span><code>el + fem + sg</code></li><li><span class="w" lang="es">es</span><code>ser + pres + 3sg</code></li><li><span class="w" lang="es">está</span><code>estar + pres + 3sg</code></li></ul></td><td><ul class="ex"><li><span class="w" lang="es">tengo (que)</span><code>tener-que + pres + 1sg</code></li><li><span class="w" lang="es">tuvo (que)</span><code>tener-que + pret + 3sg</code></li></ul></td></tr>
+<tr><td><b>es</b> Spanish</td><td><ul class="ex"><li><span class="w" lang="es">en</span><code>en</code></li><li><span class="w" lang="es">de</span><code>de</code></li><li><span class="w" lang="es">que</span><code>que</code></li></ul></td><td><ul class="ex"><li><span class="w" lang="es">la</span> <small>l- + -a</small><code>el + fem + sg</code></li><li><span class="w" lang="es">tengo</span><code>tener + pres + 1sg</code></li><li><span class="w" lang="es">llegó</span><code>llegar + pret + 3sg</code></li><li><span class="w" lang="es">cubana</span><code>cubano + fem + sg</code></li></ul></td><td><ul class="ex"><li><span class="w" lang="es">es</span><code>ser + pres + 3sg</code></li><li><span class="w" lang="es">está</span><code>estar + pres + 3sg</code></li></ul></td><td><ul class="ex"><li><span class="w" lang="es">tengo (que)</span><code>tener-que + pres + 1sg</code></li><li><span class="w" lang="es">tuvo (que)</span><code>tener-que + pret + 3sg</code></li></ul></td></tr>
 <tr><td><b>apc</b> Lebanese Arabic (Arabizi)</td><td><ul class="ex"><li><span class="w" lang="apc-Latn">el</span><code>el</code></li><li><span class="w" lang="apc-Latn">ma</span><code>ma</code></li><li><span class="w" lang="apc-Latn">ktir</span><code>ktir</code></li></ul></td><td><ul class="ex"><li><span class="w" lang="apc-Latn">b7ebb</span><code>ind + impf-1sg + 7abb</code></li><li><span class="w" lang="apc-Latn">kent</span><code>kan + perf-1sg</code></li><li><span class="w" lang="apc-Latn">7elwe</span><code>7elo + fs</code></li></ul></td><td><ul class="ex"><li><span class="w" lang="apc-Latn">stanna</span><code>stanna + imp + ms.verb</code></li><li><span class="w" lang="apc-Latn">b3atli</span><code>b3at + perf-3ms + la-1sg</code></li></ul></td><td><ul class="ex"><li><span class="w" lang="apc-Latn">dafeter</span><code>dafter + pl.noun</code></li><li><span class="w" lang="apc-Latn">mfeti7</span><code>mefte7 + pl.noun</code></li><li><span class="w" lang="apc-Latn">kell sene</span><code>kell-sene</code></li></ul></td></tr>
 <tr><td><b>yue</b> Cantonese</td><td><ul class="ex"><li><span class="w" lang="yue-Hant-HK">我 ngo5</span><code>我</code></li><li><span class="w" lang="yue-Hant-HK">係 hai6</span><code>係</code></li><li><span class="w" lang="yue-Hant-HK">去 heoi3</span><code>去</code></li></ul></td><td><ul class="ex"><li><span class="w" lang="yue-Hant-HK">我哋 ngo5 dei6</span><code>我 + pl</code></li><li><span class="w" lang="yue-Hant-HK">呢本 ni1 bun2</span> <small>a compound: nothing merges</small><code>呢 + 本</code></li></ul></td><td class="none">none</td><td class="none">none</td></tr>
 <tr><td><b>tok</b> Toki Pona</td><td><ul class="ex"><li><span class="w" lang="tok-Latn">li</span><code>li</code></li><li><span class="w" lang="tok-Latn">jan</span><code>jan</code></li><li><span class="w" lang="tok-Latn">pona</span><code>pona</code></li></ul></td><td class="none">none</td><td class="none">none</td><td class="none">none</td></tr>
@@ -222,11 +222,11 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--muted);font-size:14.5px}
 
 <div class="cols">
 <div>
-<h3>Spanish: 1,542, almost all listed</h3>
-<p>1,506 of es's 1,542 stored-form tokens are listed: real irregulars that should stay stored. They're few and very frequent.</p>
+<h3>Spanish: 911, almost all listed</h3>
+<p>875 of es's 911 stored-form tokens are listed: real irregulars that should stay stored. They're few and very frequent.</p>
 <ul>
-<li><b>The article's feminine and plural forms:</b> <span lang="es">la, los, las</span>, 631 tokens, 41% of the total. They're listed because <span lang="es">el</span>'s forms don't follow the adjective pattern.</li>
-<li><b>Four verbs:</b> <span lang="es">ser</span> 378, <span lang="es">estar</span> 161, <span lang="es">ir</span> 116, <span lang="es">haber</span> 51. Along with the article, five lexemes account for 87% of the total.</li>
+<li><b>The article, no longer:</b> until 12-04, <span lang="es">la, los, las</span> were listed forms of <span lang="es">el</span>, 631 tokens. Now <span lang="es">el</span> has a stem <span lang="es">l-</span> before its gender's ending, so the rules give them. The same change made <span lang="es">el agua, un alma</span> an allomorph before a feminine noun with a stressed a-, and those tokens are feminine, as UD has them.</li>
+<li><b>Four verbs:</b> <span lang="es">ser</span> 378, <span lang="es">estar</span> 161, <span lang="es">ir</span> 116, <span lang="es">haber</span> 51. Together, 706 tokens: 77% of what's stored.</li>
 <li><b>Listed stems:</b> the strong pasts (<span lang="es">tuv-, estuv-, vin-, hiz-</span>) and short futures. A token built on a listed stem counts as listed even though its ending comes from a rule: <span lang="es">tuvimos</span> is <span lang="es">tuv-</span> + the rule's <span lang="es">-imos</span>.</li>
 <li><b>Pinned, 36:</b> the phrase <span lang="es">tener que</span>'s six cells, and <span lang="es">palmas reales</span>. No rule reaches inside a phrase.</li>
 </ul>
@@ -259,7 +259,7 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--muted);font-size:14.5px}
 <h2><span class="num">§5</span>How to read the column</h2>
 <p class="point">A high stored count isn't a fault. What matters is the split: listed should stay stable, and pinned should go down.</p>
 <div class="health">
-<div class="hrow"><span class="chip g-A">es</span><b>Small irregular core, used constantly</b><p>Nothing to do. A rule for <span lang="es">la/los/las</span> could take 631 tokens off the count, but the article's forms are arguably the language's own.</p></div>
+<div class="hrow"><span class="chip g-A">es</span><b>Small irregular core, used constantly</b><p>Nothing to do. The article was the one regular pattern stored as irregular; it became a rule on 12-04 and took 631 tokens off the count.</p></div>
 <div class="hrow"><span class="chip g-A">apc</span><b>Close to done</b><p>A class per broken-plural pattern (<span lang="apc-Latn">dafeter</span>, <span lang="apc-Latn">mfeti7</span>) would clear about half of what's left. That needs a list of which nouns take which pattern, from Kline.</p></div>
 <div class="hrow"><span class="chip g-C">hbo</span><b>The big debt</b><p>Noun stems before suffixes, plurals and constructs by noun class (Joüon–Muraoka § 96–97) would clear about 560 tokens. The weak-verb templates would clear about 190 more. Each rule needs a page of the grammar behind it, and <code>nabu forms prune</code> then removes the pinned copies.</p></div>
 <div class="hrow"><span class="chip" style="background:var(--line);color:var(--ink)">all</span><b>Every stored form is a draft</b><p>Listed forms carry an <code>llm:</code> statement awaiting your check; pinned forms are marked REVIEW. None of it has been signed off.</p></div>
