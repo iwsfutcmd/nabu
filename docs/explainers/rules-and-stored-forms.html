@@ -133,14 +133,14 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--muted);font-size:14.5px}
 <div>
 <h1>How each word is accounted for</h1>
 <p class="lede">A Nabu course writes every word itself; the rules never write a token. The compiler checks that each token agrees with the lexicon. Every token is one of four kinds. <b>Simple</b>: a single lexeme written as its lexicon form, with nothing for a rule to do. <b>Regular</b>: several lexemes merged, and the rules predict exactly what the course wrote. <b>Irregular</b>: a form stored in the lexicon blocks the one the rules would make, as <i>went</i> blocks <i>goed</i>, and stays for good. <b>Provisional</b>: a stored form standing in for a rule nobody has written yet. Spanish stores many words because its most frequent words are irregular. Biblical Hebrew stores many because its rules are unfinished. Lebanese Arabic stores few because its rules were written first and most thoroughly.</p>
-<p class="asof">Counts from <code style="background:transparent;color:inherit">nabu forms</code> on all fourteen courses, main at <code style="background:transparent;color:inherit">a9b33e5a</code>, 2026-12-04. A companion to §4 of <i>How Nabu works</i>.</p>
+<p class="asof">Counts from <code style="background:transparent;color:inherit">nabu forms</code> on all fourteen courses, main at <code style="background:transparent;color:inherit">f47bb009</code>, 2026-12-04. A companion to §4 of <i>How Nabu works</i>.</p>
 </div>
 <div class="figs">
 <div class="fig-n"><b>76,357</b><span>tokens checked, once per orthography they're written in</span></div>
 <div class="fig-n"><b>54%</b><span>simple: a single lexeme, nothing for a rule to do</span></div>
 <div class="fig-n"><b>38%</b><span>regular: the rules predict what the course wrote</span></div>
 <div class="fig-n"><b>4,938</b><span>irregular: a stored form blocks the rules' one, kept for good</span></div>
-<div class="fig-n red"><b>1,291</b><span>provisional: stored until its rule is written, 83% of it in Biblical Hebrew</span></div>
+<div class="fig-n red"><b>1,279</b><span>provisional: stored until its rule is written, 83% of it in Biblical Hebrew</span></div>
 <div class="fig-n"><b>0</b><span>unaccounted: the build would fail</span></div>
 </div>
 </div>
@@ -172,7 +172,7 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--muted);font-size:14.5px}
 <thead><tr><th>Course</th><th class="n">Tokens</th><th class="n">Simple</th><th class="n">Regular</th><th class="n">Irregular (forms)</th><th class="n">Provisional (forms)</th><th>What's stored</th></tr></thead>
 <tbody>
 <tr><td><b>es</b> Spanish</td><td class="n">13,051</td><td class="n">5,573</td><td class="n">6,567</td><td class="n">875 (101)</td><td class="n">36 (7)</td><td><span lang="es">ser, estar, ir, haber</span> and other irregular verbs; provisional: the phrase <span lang="es">tener que</span>. The article is regular since 12-04 (§4)</td></tr>
-<tr><td><b>apc</b> Lebanese Arabic</td><td class="n">12,125</td><td class="n">5,461</td><td class="n">6,475</td><td class="n">22 (9)</td><td class="n">167 (27)</td><td>Broken plurals and fixed phrases (§4)</td></tr>
+<tr><td><b>apc</b> Lebanese Arabic</td><td class="n">12,125</td><td class="n">5,461</td><td class="n">6,487</td><td class="n">22 (9)</td><td class="n">155 (21)</td><td>Broken plurals and fixed phrases (§4)</td></tr>
 <tr><td><b>yue</b> Cantonese</td><td class="n">7,562</td><td class="n">7,192</td><td class="n">370</td><td class="n">0</td><td class="n">0</td><td>Nothing inflects</td></tr>
 <tr><td><b>tok</b> Toki Pona</td><td class="n">5,330</td><td class="n">5,330</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td>Nothing inflects</td></tr>
 <tr><td><b>mnc</b> Manchu</td><td class="n">5,236</td><td class="n">3,752</td><td class="n">924</td><td class="n">560 (34)</td><td class="n">0</td><td>The verb <span lang="mnc-Latn">bimbi</span> "be" and the pronouns (<span lang="mnc-Latn">bi, si</span> …)</td></tr>
@@ -218,7 +218,7 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--muted);font-size:14.5px}
 <p class="point">The three counts mean three different things. Spanish stores a small irregular core that it uses constantly. Hebrew owes rules for whole areas of its morphology. Lebanese has little left to store.</p>
 
 <h3>First, the old table compared different units</h3>
-<p>The table on the 12-01 page gave apc as "all but 25" and es as 1,289. apc's 25 counted <i>forms</i>, the entries <code>form.rule-debt</code> reported for apc on 11-25. es's 1,289 counted <i>tokens</i>, every occurrence. Counted in tokens, apc has 189 today: 167 from 27 provisional forms and 22 from 9 irregular ones. The gap is still large, but it was smaller than the old table made it look.</p>
+<p>The table on the 12-01 page gave apc as "all but 25" and es as 1,289. apc's 25 counted <i>forms</i>, the entries <code>form.rule-debt</code> reported for apc on 11-25. es's 1,289 counted <i>tokens</i>, every occurrence. Counted in tokens, apc has 177 today: 155 from 21 provisional forms and 22 from 9 irregular ones. The gap is still large, but it was smaller than the old table made it look.</p>
 
 <div class="cols">
 <div>
@@ -246,11 +246,12 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--muted);font-size:14.5px}
 </div>
 </div>
 
-<h3>Lebanese Arabic: 189, the rules came first</h3>
+<h3>Lebanese Arabic: 177, the rules came first</h3>
 <p>apc was the language the rules were designed on. Its verbs are built from radicals: 44 stem templates and 28 rewrites. On 12-02, ADR 0167 added the sound plurals <i>-āt</i> and <i>-īn</i> and default vowels. What's left is narrow:</p>
 <ul>
-<li><b>Broken plurals:</b> <span lang="apc" dir="rtl">دفتر</span> <span lang="apc-Latn">daftar</span> → <span lang="apc" dir="rtl">دفاتر</span> <span lang="apc-Latn">dafeter</span>, and likewise <span lang="apc-Latn">mefte7</span> → <span lang="apc-Latn">mfeti7</span> and <span lang="apc-Latn">3elbe</span>, with or without the article: 94 tokens. A broken plural is a principal part, so each noun stores one until there's a list of which nouns take which pattern.</li>
-<li><b>Phrases that agree with the listener:</b> <span lang="apc" dir="rtl">كلّ سنة وإنتي سالمة</span> <span lang="apc-Latn">kell sene w enti salme</span>, "happy birthday" to a woman, and likewise <span lang="apc-Latn">shu bak</span>, <span lang="apc-Latn">salemtak</span>, <span lang="apc-Latn">allah ybarek</span>. As in Spanish, no rule reaches inside a phrase.</li>
+<li><b>Broken plurals:</b> <span lang="apc" dir="rtl">دفتر</span> <span lang="apc-Latn">daftar</span> → <span lang="apc" dir="rtl">دفاتر</span> <span lang="apc-Latn">dafeter</span>, and likewise <span lang="apc-Latn">mefte7</span> → <span lang="apc-Latn">mfeti7</span> and <span lang="apc-Latn">3elbe</span>, with or without the article: 96 tokens. A broken plural is a principal part, so each noun stores one until there's a list of which nouns take which pattern.</li>
+<li><b>Phrases that agree with the listener:</b> <span lang="apc" dir="rtl">كلّ سنة وإنتي سالمة</span> <span lang="apc-Latn">kell sene w enti salme</span>, "happy birthday" to a woman, and likewise <span lang="apc-Latn">shu bak</span>, <span lang="apc-Latn">salemtak</span>, <span lang="apc-Latn">allah ybarek</span>: 59 tokens. As in Spanish, no rule reaches inside a phrase.</li>
+<li><b>Regular since 12-04:</b> the colour adjectives (aCCaC, CaCCa, CuCuC, by a class) and <span lang="apc-Latn">7abibi</span> (<code>7abib + poss-1sg</code>), 12 tokens that were provisional.</li>
 <li><b>Irregular, 22:</b> irregulars such as <span lang="apc" dir="rtl">استنّى</span> <span lang="apc-Latn">stanna</span>, "wait!", whose imperative stem is its own.</li>
 </ul>
 </div></section>
@@ -260,7 +261,7 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--muted);font-size:14.5px}
 <p class="point">A high stored count isn't a fault. What matters is the split: provisional should go to zero, and irregular down to what the grammars call irregular. That is the plan (§18 of <i>How Nabu works</i>), with a page per language that has debt: <a href="https://claude.ai/artifact/9123wy37FEh5T8hsT95WYS">hbo</a>, <a href="https://claude.ai/artifact/CT831rG3651Ty61QdrMjVo">apc</a>, <a href="https://claude.ai/artifact/X8NpecLW8kcTAP4B4yY62a">es</a>, <a href="https://claude.ai/artifact/Wz6iqUs3pqaxsDrmm3TnNc">grc</a> and <a href="https://claude.ai/artifact/2teQTTwSTCa1gvaREfbPWs">bar</a>. uz reached zero on 12-04.</p>
 <div class="health">
 <div class="hrow"><span class="chip g-A">es</span><b>Small irregular core, used constantly</b><p>Nothing to do about the irregular verbs. The 36 provisional tokens are the phrase <span lang="es">tener que</span> and <span lang="es">palma real</span>, which wait on your call (<a href="https://claude.ai/artifact/X8NpecLW8kcTAP4B4yY62a">es plan</a>). The article was the one regular pattern stored as irregular; it became a rule on 12-04 and took 631 tokens off the count.</p></div>
-<div class="hrow"><span class="chip g-A">apc</span><b>Close to done</b><p>A class per broken-plural pattern (<span lang="apc-Latn">dafeter</span>, <span lang="apc-Latn">mfeti7</span>) would clear about half of what's left. That needs a list of which nouns take which pattern, from Kline.</p></div>
+<div class="hrow"><span class="chip g-A">apc</span><b>Close to done</b><p>A class per broken-plural pattern (<span lang="apc-Latn">dafeter</span>, <span lang="apc-Latn">mfeti7</span>) would clear more than half of what's left (96 of 155 tokens). The colours and <span lang="apc-Latn">7abibi</span> became regular on 12-04. That needs a list of which nouns take which pattern, from Kline.</p></div>
 <div class="hrow"><span class="chip g-C">hbo</span><b>The big debt</b><p>Almost none of it is truly irregular: it is the noun and weak-verb morphology a first-year grammar teaches. The <a href="https://claude.ai/artifact/9123wy37FEh5T8hsT95WYS">hbo plan</a> takes it in eight pieces, cheapest first: spellings and qere (about 100 tokens), annotation fixes, pause and maqaf, prepositions with suffixes, then vowel reduction and noun classes (once it is settled where stress comes from), weak verbs, and a prune after each. Each rule is cited to a page of Joüon–Muraoka, Lambdin or Van Pelt &amp; Pratico's <i>Charts</i>.</p></div>
 <div class="hrow"><span class="chip" style="background:var(--line);color:var(--ink)">all</span><b>Every stored form is a draft</b><p>Irregular forms carry an <code>llm:</code> statement awaiting your check; provisional forms are marked REVIEW. None of it has been signed off.</p></div>
 </div>
