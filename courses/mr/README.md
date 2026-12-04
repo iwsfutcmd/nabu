@@ -101,8 +101,10 @@ found in words wherever it stands; a conjunct is read as its letters (त्र 
 
 ## Audio
 
-Two voices OmniVoice designed from speaker attributes (ADR 0169, the owner's choice by ear, 2026-12-03): mr-f, a
-young woman, and mr-m, a middle-aged man, each a reference in `audio/voices` that every clip clones (`nabu audio
-cast`). Clips are CC-BY-NC-4.0 (the weights). They are made on a Kaggle GPU (pipeline/kaggle/audio_gpu.py with
-`COURSE = "mr"`), then `nabu audio align ../courses/mr` and `pnpm bundles`. Clips Whisper's round trip fails stay out
-of the bundles until a listener passes them in the audio check (`#/mr/mr-Deva.standard/audio`).
+Two OmniVoice voices designed from speaker attributes (ADR 0169, question 4, the owner's choice by ear): mr-f, a young
+woman, and mr-m, a middle-aged man, each a reference every clip clones (courses/mr/audio/voices). Every sentence, story
+line, word and letter has a clip, 1,285 items in 1,054 files (items said alike share one), made on a Modal T4
+(pipeline/modal/audio_gpu.py, 2026-12-04) and given word timings by `nabu audio align`. Clips are CC-BY-NC-4.0 (the
+weights). Whisper reads Marathi poorly, so its round trip holds back 258 clips (all but five of the lone letters among
+them) and leaves 738 in review; a listener passes or rejects them in the audio check (debug mode, `#/mr/<orth>/audio`;
+`nabu audio verdicts`). After a sentence changes: `nabu audio generate ../courses/mr` on a GPU, align, `pnpm bundles`.
