@@ -96,6 +96,8 @@ classes:
 - {id: invariable, pos: NOUN, gloss: {en: 'a noun whose ending never changes before a postposition (बाबा, काका, आई; विद्यार्थिनी; ऑफिसला, स्टेशनवर)'}, notes: {en: 'REVIEW: kinship words and words of respect, whose oblique plural is the honorific (बाबांना, आजोबांना); words from Sanskrit in -इनी (विद्यार्थिनी, plural विद्यार्थिनी); and English loanwords in a consonant, which take no -आ (ऑफिसला, not ऑफिसाला).'}}
 - {id: place, pos: PROPN, gloss: {en: 'a place in a consonant whose oblique takes -आ as a noun''s does (भारतात, महाराष्ट्रात)'}, notes: {en: 'REVIEW: a name of a person keeps its own form before a postposition (राहुलला, सीमाला); a name in -ए takes -या (पुण्यात).'}}
 - {id: shortens, pos: NOUN, gloss: {en: 'a word whose long ī or ū before its last consonant is short once an ending follows (बहीण, बहिणी)'}, notes: {en: 'REVIEW: Marathi spelling''s rule for words of its own; words from Sanskrit keep the long vowel.'}}
+- {id: mass, pos: NOUN, gloss: {en: 'a noun with no plural: a substance or a state (दूध, पाणी, भूक)'}, notes: {en: 'REVIEW: Dhongade & Wali (2009) p. 41: abstract nouns have no plural forms; पाणी''s plural is rare.'}}
+- {id: present-only, pos: AUX, gloss: {en: 'नाही, which has a present only (its past and future are नव्हता and नसेल)'}}
 - {id: copula, pos: AUX, gloss: {en: 'असणे, whose past stem होत- takes no -ल- (होता, होती)'}}
 # Shown after a verb's lemma (docs/rules-design.md, stage 4): the past, he (गेला, केला), where the stem changes.
 principalParts:
@@ -186,8 +188,8 @@ phonology:  # in order, each once over the whole form
 # A long ī or ū before a word's last consonant is short once an ending in a vowel follows, in the words that keep
 # the rule (Marathi spelling's: बहीण, बहिणी; मैत्रीण, मैत्रिणी). REVIEW: a class, since words from Sanskrit keep the
 # long vowel (जीव, जीवाला).
-- {id: 'rule:mr-shortening', branch: i, find: 'ī', before: '{C}+{V}', to: 'i', when: {class: shortens}}
-- {id: 'rule:mr-shortening', branch: u, find: 'ū', before: '{C}+{V}', to: 'u', when: {class: shortens}}
+- {id: 'rule:mr-shortening', branch: i, find: 'ī', before: ['{C}+{V}', '{C}h+{V}'], to: 'i', when: {class: shortens}}
+- {id: 'rule:mr-shortening', branch: u, find: 'ū', before: ['{C}+{V}', '{C}h+{V}'], to: 'u', when: {class: shortens}}
 # A word said with a final a after a conjunct (मित्र mit_ra, पत्र pat_ra) loses it before an ending in a vowel
 # (मित्राला, पत्रे).
 - {id: 'rule:mr-vowels', branch: schwa, find: 'a+{V}', to: '+{V}'}
@@ -199,3 +201,7 @@ phonology:  # in order, each once over the whole form
 - {id: 'rule:mr-vowels', branch: glide, find: '[ei]+ā', to: '+_yā'}
 - {id: 'rule:mr-vowels', branch: participle, find: '{V}+a', to: '{V}+'}
 - {id: 'rule:mr-vowels', branch: y, find: 'y+_y', to: 'y+'}
+# s before the oblique's -या is ś, the glide gone (पैसा, पैशाला; कसा, कशाला: Dhongade & Wali 2009, p. 53).
+- {id: 'rule:mr-palatal', branch: s, find: 's+_y', to: 'ś+'}
+# r not joined to the consonant before it, before -या, is the eyelash ra (दुसरा, दुसऱ्या), as the 1962 spelling rules write it. REVIEW.
+- {id: 'rule:mr-eyelash', branch: r, find: 'r+_y', after: ['{V}', '{C}'], to: 'ṟ+_y'}

@@ -17,9 +17,15 @@ The grammar comes from the library's books (facts only, never their sentences, d
   order of the grammar. Its text layer is OCR of uneven quality: read Devanagari from page images.
 - **P**: Pandharipande, "Marathi", in Cardona & Jain, *The Indo-Aryan Languages* (2007), and Masica, *The Indo-Aryan
   Languages* (1991): the outline.
+- **DW**: Dhongade & Wali, *Marathi* (2009): a reference grammar with a clean text layer in a phonemic
+  transcription; the noun's plural and oblique by gender and final sound (pp. 41-47), the pronouns (pp. 48-55), the
+  verb's tenses and moods (pp. 61-104), agreement (ch. 5). The paradigms were checked against it on 2026-12-04.
+- Navalkar, *The Student's Marathi Grammar* (3rd ed., 1894): an OCR'd scan in the spelling before the 1962 rules;
+  not used for forms.
 
-There is no dictionary in the library: the words, their spellings and glosses are Claude's knowledge of the standard
-language, checked against the grammars where they speak.
+The library's English-Marathi dictionary (1997) is a scan whose text layer is unreadable, so the words, their
+spellings and glosses are still Claude's knowledge of the standard language, checked against the grammars where they
+speak; a doubtful word can be looked up on its page image.
 
 ## Who it is for, and what follows from that
 

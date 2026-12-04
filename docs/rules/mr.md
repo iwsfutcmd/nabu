@@ -4,7 +4,8 @@
   (ADR 0158, 0159); every line REVIEW.
 - Sources: Deshpande & Salpekar, *Teach Yourself Marathi* (1991), cited by printed page; Pandharipande's "Marathi"
   in Cardona & Jain, *The Indo-Aryan Languages* (2007), and Masica, *The Indo-Aryan Languages* (1991), for the
-  grammar's outline; where they are silent, Claude's knowledge of the standard language. Facts only: no example
+  grammar's outline; Dhongade & Wali, *Marathi* (2009, London Oriental and African Language Library), cited by
+  printed page, checked against the paradigms on 2026-12-04; where they are silent, Claude's knowledge of the standard language. Facts only: no example
   sentence of any book. Notes and the generator in the reference library, `nabu/notes/mr/`.
 
 ## Counts
@@ -52,7 +53,12 @@ order the rules read them, each with its condition.
   for a masculine or neuter in a consonant (घरा-), nothing for a feminine in a consonant but by class; the plural's
   -आं (घोड्यां-, घरां-). A person's name keeps its form (राहुलला); a place takes -आ (भारतात) or, in -ए, -या
   (पुण्यात). Kinship words and words of respect are invariable, their oblique plural the honorific (बाबांना). The
-  oblique stems of पाऊस (पावस-) and भाऊ (भाव-) are listed.
+  oblique stems of पाऊस (पावस-), भाऊ (भाव-) and लाडू (लाडव-: a masculine in -ऊ takes -वा, Dhongade & Wali
+  p. 45) are listed. Before -या an s is ś and the glide goes (पैसा, पैशाला; कसा, कशाला: D&W p. 53); an r not
+  joined to the consonant before it is the eyelash ra (दुसरा, दुसऱ्या), as the 1962 spelling rules write it. An
+  invariable noun in a consonant takes -आं in the oblique plural (ऑफिसांत), one in a vowel ं (बाबांना).
+- **Mass nouns** (class `mass`: दूध, पाणी, चहा, कॉफी, भात, भूक, तहान, थंडी) have no plural (D&W p. 41: abstract
+  nouns, and पाणी's plural is rare); dir.pl and obl.pl are `none` after them.
 - **The postpositions** -ला, -त, -ने, -चा, -वर, -मध्ये, -साठी, -कडे, -तून, -पासून, -पर्यंत, -बरोबर, -जवळ, -समोर,
   -मागे, -खाली are clitics (`clitic: true`) on the oblique (`on: {has: {Case: Obl}}`), written joined: words of
   their own (ADP) that bring no value (ADR 0166). -ला is -ना and -ने -नी after the plural's -आं. -चा agrees with
@@ -72,12 +78,15 @@ order the rules read them, each with its condition.
   only the form.
 - **Stems the rules do not give** are listed on their verbs (`forms` with a `stem`): the past of जाणे (गे-), येणे
   (आ-), करणे (के-), पिणे (प्याय-), घेणे (घेत-), देणे (दि-), खाणे (खाल्ल-), म्हणणे (म्हट-), सांगणे (सांगित-), पाहणे
-  (पाहि-), राहणे (राहि-), निघणे (निघा-), मिळणे (मिळा-); लिहिणे's लिहि- before -णे, -त- and -ल-; the participle of
+  (पाहि-), राहणे (राहि-; their command to one is राहा, पाहा, their future राहीन, राहील, पाहीन, पाहील), पिणे's command पी, निघणे (निघा-), मिळणे (मिळा-); लिहिणे's लिहि- before -णे, -त- and -ल-; the participle of
   पिणे (पीत) and लिहिणे (लिहीत). असणे's present is आहे-, its past हो- (class `copula`: no -ल-), and नाही takes the person's
   ending as आहे does (p. 27).
-- **Rewrites** (`phonology`, in order): a long ī or ū shortens before an ending in the words of class `shortens`; a
+- **Rewrites** (`phonology`, in order): a long ī or ū shortens before an ending in the words of class `shortens`
+  (बहीण, बहिणी; दूध, दुधात; भूक, भुकेने); a
   final a after a conjunct falls before a vowel (मित्राला); two vowels meeting at a boundary are one or a glide (जाल,
   द्या, प्या, जात). Every rule is REVIEW.
+- **नाही** has a present only (class `present-only`: the past and future lexemes are `none` after it; its past and
+  future are other words, नव्हता, नसेल, which the course does not teach yet).
 - **Pronouns and demonstratives** choose their case on their tokens and list their forms (मी, मला, माझ्या-; तो, त्या-,
   ती, तिला; हा, ह्या-), as the other converted courses' pronouns do. मी and आम्ही take no -ने (मी खाल्ले).
 
