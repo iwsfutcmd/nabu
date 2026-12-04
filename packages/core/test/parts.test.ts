@@ -200,6 +200,13 @@ describe.each(COURSES)("the parts cards of %s (%s)", (id, orthography, forms) =>
       expect(new Set(apart.options.map((o) => o.id)).size, sentence.id).toBe(apart.options.length);
       const own = apart.solution.map((i) => apart.options[i] as WordPart);
       expect(own.filter((p) => p.base === true).length, sentence.id).toBe(1);
+      // No part to pick writes nothing beside a base written as its lemma: a learner could not see or hear it (mr
+      // राहुल's -∅), nor is it offered as another's. A base written otherwise carries it (es soy: ser + 1sg).
+      const baseId = token === undefined ? undefined : baseOf(token)?.lexeme;
+      const lemma = lexemesById(course).get(baseId ?? "")?.forms?.[course.orthography]?.[0];
+      const asLemma = lemma !== undefined && token?.morphs?.find((m) => m.lexeme === baseId)?.text === surfaceOf(lemma);
+      const silent = asLemma ? (token?.morphs ?? []).filter((m) => m.text === "" && m.lexeme !== baseId).map((m) => String(m.lexeme)) : [];
+      for (const option of apart.options) expect(silent, `${sentence.id}: ${option.id}`).not.toContain(option.id);
       // No other form's name adds only what the name the word stands in adds, or the reverse (feminine
       // beside feminine plural): it might be true of the word too. No other part is a lexeme the word writes.
       const base = token === undefined ? undefined : baseOf(token);

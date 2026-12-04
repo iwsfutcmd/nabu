@@ -49,7 +49,7 @@ describe("a tapped word's dialog (ADR 0157)", () => {
     expect(table).toMatch(/<span lang="apc-Arab-LB" dir="rtl"/u);
   });
 
-  it("glosses a word made of several lexemes piece by piece, ∅ with its label for a zero (ADR 0164: tengo)", () => {
+  it("glosses a word made of several lexemes piece by piece, a zero with the piece that says it (ADR 0164: tengo)", () => {
     const es = loadCourse("es");
     const tap = tapOf(es, "lexeme:tener");
     const html = render(<Content course={es} tap={tap} />);
@@ -57,20 +57,21 @@ describe("a tapped word's dialog (ADR 0157)", () => {
     const line = section.slice(0, section.indexOf("</ol>"));
     const cells = [...line.matchAll(/data-line-cell="([^"]+)"/gu)].map((m) => m[1]);
     expect(cells[0]).toBe("lexeme:tener");
-    expect(cells).toContain("lexeme:pres");
-    // The present writes nothing in tengo: ∅ over its label, an abbreviation named for the learner.
-    const present = line.slice(line.indexOf('data-line-cell="lexeme:pres"'));
-    const cell = present.slice(0, present.indexOf("</li>"));
-    expect(cell).toContain('data-part-zero="">∅</span>');
+    // The present writes nothing in tengo: no ∅ of its own, its label with the ending's (PRS.1SG), each named.
+    const present = cells.find((c) => c?.split(" ").includes("lexeme:pres"));
+    expect(present).toBeDefined();
+    const at = line.slice(line.indexOf(`data-line-cell="${present ?? ""}"`));
+    const cell = at.slice(0, at.indexOf("</li>"));
+    expect(cell).not.toContain("data-part-zero");
     expect(cell).toContain('<abbr title="present" aria-label="present">PRS</abbr>');
     // The line runs in the word's direction; its labels left to right.
     expect(section).toMatch(/<ol[^>]*dir="ltr"[^>]*data-leipzig=""/u);
-    // A word of one lexeme has no line (bien); hbo הַגָּן: הַ "the" - גָּן - ∅ SG, right to left.
+    // A word of one lexeme has no line (bien); hbo הַגָּן: הַ "the" - גָּן garden.SG, right to left.
     expect(render(<Content course={es} tap={tapOf(es, "lexeme:bien")} />)).not.toContain("data-gloss-parts");
     const hbo = loadCourse("hbo");
     const garden = render(<Content course={hbo} tap={tapOf(hbo, "lexeme:gan")} />);
     const gardenLine = garden.slice(garden.indexOf("data-gloss-parts"));
-    expect([...gardenLine.matchAll(/data-line-cell="([^"]+)"/gu)].map((m) => m[1])).toEqual(["lexeme:ha", "lexeme:gan", "lexeme:sg"]);
+    expect([...gardenLine.matchAll(/data-line-cell="([^"]+)"/gu)].map((m) => m[1])).toEqual(["lexeme:ha", "lexeme:gan lexeme:sg"]);
     expect(gardenLine).toMatch(/<ol[^>]*dir="rtl"[^>]*data-leipzig=""/u);
     expect(gardenLine).toContain(">SG</abbr>");
   });

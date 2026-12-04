@@ -166,11 +166,17 @@
   border-radius: var(--nabu-radius-tile);
 }
 
+/* Cells of a line are as tall as its tallest (a piece with ruby): every piece sits on the gloss row's line, and the
+   glosses stand level, never a short cell's raised. */
 .lineCell {
   display: grid;
-  grid-template-rows: auto auto;
+  grid-template-rows: 1fr auto;
   row-gap: var(--nabu-space-1);
   justify-items: start;
+}
+
+.linePiece {
+  align-self: end;
 }
 
 .linePiece,

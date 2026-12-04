@@ -39,7 +39,8 @@ const sentence = (orthography: string): TaggedText => ({
 const text = sentence(ORTH);
 /** The learner has read 書 right on a reading card. */
 const shown: ReadonlySet<string> = new Set(["lexeme:syu"]);
-const rts = (html: string): readonly string[] => [...html.matchAll(/<rt[^>]*>([^<]*)<\/rt>/gu)].map((m) => m[1] as string);
+/** Each reading's text, boxed (an ink-lifted script's: <T>'s `.reading`) or not. */
+const rts = (html: string): readonly string[] => [...html.matchAll(/<rt[^>]*>(?:<span[^>]*>)?([^<]*)(?:<\/span>)?<\/rt>/gu)].map((m) => m[1] as string);
 const inSession = (fade: boolean, node: JSX.Element, open = false): JSX.Element => (
   <WordStatusProvider course={course} known={undefined} readings={shown}>
     <FadeReadings on={fade} open={open}>
