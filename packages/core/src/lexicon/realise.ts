@@ -968,17 +968,24 @@ const wordsOf = (units: readonly Unit[]): readonly (readonly Unit[])[] => {
 
 /**
  * A token of a listed item whose form is its parts' (ADR 0145: es tener que is tener + que, tener inflecting). Its
- * word k (`options.word`) is its part k: the part that `inflects` stands in the token's place, merged with the
- * token's other lexemes (tienes is tener with pres and 2sg, its own listed stems and all); any other part is its own
- * lexeme alone (que). With no word asked, every word, joined by spaces: the phrase in that cell (tienes que). What the
+ * word k (`options.word`) is its part k, standing in the token's place, merged with the token's other lexemes
+ * (tienes is tener with pres and 2sg, its own listed stems and all; que is que alone). With no word asked, every word,
+ * joined by spaces: the phrase in a cell, which is the part that `inflects` (tienes que). What the
  * realisation names (its morphs) is the phrase's, never its part's: the token writes the phrase.
  */
 const phraseOfParts = (lang: CompiledLanguage, given: readonly WrittenLexeme[], baseAt: number, phrase: Lexeme, form: ListedParts, options: RealiseOptions): Result<Realisation, RealiseError> => {
   const { word, variant, ...rest } = options;
-  const wordOf = (k: number): Result<Realisation, RealiseError> => {
+  // A word asked: its part merged with the token's other lexemes (any word of the phrase: allah ybarek fiki, its verb
+  // in the subjunctive and its fi with -ki). The whole phrase in a cell: the lexemes that make the cell are the
+  // inflecting part's, every other part stands alone.
+  const wordOf = (k: number, alone = false): Result<Realisation, RealiseError> => {
     const part = form.parts[k];
     if (part === undefined || !lang.lexemes.has(lexemeId(part))) return err({ kind: "form", lexeme: phrase.id });
-    if (part !== form.inflects) return realiseToken(lang, [{ lexeme: part, base: true }], rest);
+    if (alone) {
+      // A word that does not inflect in the phrase stands in its citation cell (3mol ma3rouf's 3eref: its he-past).
+      const lexeme = lang.lexemes.get(lexemeId(part)) as Lexeme;
+      return realise(lang, part, lexeme.citation ?? (lexeme.pos === undefined ? {} : (lang.declared.citation?.[lexeme.pos] ?? {})), rest);
+    }
     const got = realiseToken(lang, given.map((w, i) => (i === baseAt ? { ...w, lexeme: part } : w)), { ...rest, ...(variant !== undefined && { variant }) });
     if (!got.ok || got.value.morphs === undefined) return got;
     return ok({ ...got.value, morphs: got.value.morphs.map((m) => (m.lexeme === part ? { ...m, lexeme: phrase.id } : m)) });
@@ -986,7 +993,7 @@ const phraseOfParts = (lang: CompiledLanguage, given: readonly WrittenLexeme[], 
   if (word !== undefined) return wordOf(word);
   const words: Realisation[] = [];
   for (let k = 0; k < form.parts.length; k++) {
-    const got = wordOf(k);
+    const got = wordOf(k, form.parts[k] !== (form.inflects ?? form.parts[0]));
     if (!got.ok) return got;
     words.push(got.value);
   }

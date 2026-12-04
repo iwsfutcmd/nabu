@@ -35,6 +35,12 @@ lexemes:
   spelled: {apc-Arab/standard: [قال], apc-Latn/arabizi: [2al]}
   forms:
   - {feats: {Gender: Masc, Mood: Imp, Number: Sing, Person: '2'}, spelled: {apc-Arab/standard: [ق], apc-Latn/arabizi: ['2']}, status: pinned}
+- id: lexeme:2alb
+  pos: NOUN
+  gloss: {en: heart}
+  notes: {en: '3a albak (ع قلبك): and to you, literally ''on your heart''.'}
+  form: "قَلْب"
+  spelled: {apc-Arab/standard: [قلب], apc-Latn/arabizi: [2alb]}
 - id: lexeme:2amis
   pos: NOUN
   gloss: {en: shirt}
@@ -88,10 +94,8 @@ lexemes:
   pos: INTJ
   gloss: {en: and to you (the answer to sa77tein)}
   notes: {en: 'Literally ''on your heart''; also written على قلبك. To a woman: 3a albik.'}
-  form: "عَ قَلْبَك"
+  form: {parts: ['lexeme:3a', 'lexeme:2alb'], inflects: 'lexeme:2alb'}  # a listed item whose form is its parts' (ADR 0145): 3a + 2alb, 2alb with your (albik)
   spelled: {apc-Arab/standard: [ع قلبك], apc-Latn/arabizi: [3a albak]}
-  forms:
-  - {form: "عَ قَلْبِك", feats: {'Gender[psor]': Fem, 'Number[psor]': Sing, 'Person[psor]': '2'}, spelled: {apc-Arab/standard: [ع قلبك], apc-Latn/arabizi: [3a albik]}, status: pinned}  # REVIEW: rule debt: a phrase whose words agree with the one it is said to; no rule reaches inside a phrase
 - id: lexeme:3aj2a
   pos: NOUN
   gloss: {en: traffic; traffic jam; crowd}
@@ -208,6 +212,8 @@ lexemes:
     source: 'kline 75'
     note: 'The prefix is ya- before ع (Kline, p. 75).'
   spelled: {apc-Arab/standard: [عمل], apc-Latn/arabizi: [3emel]}
+  forms:
+  - {feats: {Mood: Imp, Gender: Masc, Number: Sing}, stem: "عْم\u065dول", free: true, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # REVIEW: Kline p. 9 (3mel/3mol, عمل/عمول), the command said with the o of Beirut
 - id: lexeme:3end
   pos: ADP
   gloss: {en: 'at; have (with an ending: 3endi, I have)'}
@@ -244,13 +250,10 @@ lexemes:
   spelled: {apc-Arab/standard: [عرس], apc-Latn/arabizi: [3irs]}
 - id: lexeme:3mol-ma3rouf
   pos: VERB
-  requires: []
   gloss: {en: please (to a man)}
   notes: {en: 'Literally ''do a favour''. To a woman: عملي معروف, 3emli ma3rouf.'}
-  form: "عْم\u065dول مَعْرُوف"
+  form: {parts: ['lexeme:3emel', 'lexeme:3eref'], inflects: 'lexeme:3emel'}  # 3emel's command + 3eref's passive participle, ma3rouf 'known, a kindness' (Kline p. 139)
   spelled: {apc-Arab/standard: [عمول معروف], apc-Latn/arabizi: [3mol ma3rouf]}
-  forms:
-  - {form: "عْمِلِي مَعْرُوف", feats: {Gender: Fem, Mood: Imp, Number: Sing, Person: '2'}, spelled: {apc-Arab/standard: [عملي معروف], apc-Latn/arabizi: [3meli ma3rouf]}, status: pinned}  # REVIEW: rule debt: a phrase's verb in the command; 3mele, as Kline's drese (p. 161)
 - id: lexeme:3omr
   pos: NOUN
   gloss: {en: age (literally 'life')}
@@ -2296,6 +2299,7 @@ lexemes:
   allomorphs:
   - {form: "ـِك", spelled: {apc-Arab/standard: [ك], apc-Latn/arabizi: [ik]}}
   - {form: "كِي", after: {endsIn: ".*+?[اىي]"}, spelled: {apc-Arab/standard: [كي], apc-Latn/arabizi: [ki]}}  # after a vowel -ki (Kline p. 117: fike); fiki is fi + ki, whatever its tokens' parts say
+  - {form: "ـِكِي", after: {with: ['lexeme:b']}, spelled: {apc-Arab/standard: [كي], apc-Latn/arabizi: [iki]}}  # REVIEW: after b- too (shu biki, the course), as after fi's long i (Kline p. 108-109: the kaf and its vowel change places)
 - id: lexeme:poss-2ms
   pos: PRON
   'on': {at: after, complete: true}
@@ -2534,15 +2538,12 @@ lexemes:
   notes: {en: 'msakkar: closed, shut. The opposite of fata7 (open), maftou7.'}
   form: {radicals: [س, ك, ر], form: II, source: kline 81}
   spelled: {apc-Arab/standard: [سكّر], apc-Latn/arabizi: [sakkar]}
-- id: lexeme:salemtak
-  pos: INTJ
-  gloss: {en: get well soon (to a man)}
-  notes: {en: 'Literally ''your safety''. To a woman: salemtik; to several people: salemetkon.'}
-  form: "سَل\u065cامْتَك"
-  spelled: {apc-Arab/standard: [سلامتك], apc-Latn/arabizi: [salemtak]}
-  forms:
-  - {form: "سَل\u065cامْتِك", feats: {'Gender[psor]': Fem, 'Number[psor]': Sing, 'Person[psor]': '2'}, spelled: {apc-Arab/standard: [سلامتك], apc-Latn/arabizi: [salemtik]}, status: pinned}  # REVIEW: rule debt: a phrase whose words agree with the one it is said to; no rule reaches inside a phrase
-  - {form: "سَل\u065cامِتْكُن", feats: {'Number[psor]': Plur, 'Person[psor]': '2'}, spelled: {apc-Arab/standard: [سلامتكن], apc-Latn/arabizi: [salemetkon]}, status: pinned}  # REVIEW: rule debt: a phrase whose words agree with the one it is said to; no rule reaches inside a phrase
+- id: lexeme:salame
+  pos: NOUN
+  gloss: {en: safety; health}
+  notes: {en: 'salemtak (سلامتك): get well soon (literally ''your safety''), to a man; to a woman salemtik; to several people salemetkon.'}
+  form: "سَل\u065cام\u065cة"
+  spelled: {apc-Arab/standard: [سلامة], apc-Latn/arabizi: [saleme]}
 - id: lexeme:salon
   pos: NOUN
   gloss: {en: living room}
@@ -2776,11 +2777,8 @@ lexemes:
   pos: INTJ
   gloss: {en: 'what''s wrong? (to a man)'}
   notes: {en: 'Literally ''what is in you?''. To a woman: شو بكي, shu biki; to several people: شو بكن, shu bkon.'}
-  form: "شُو بَك"
+  form: {parts: ['lexeme:shu', 'lexeme:b'], inflects: 'lexeme:b'}  # shu + b with you (biki, bkon)
   spelled: {apc-Arab/standard: [شو بك], apc-Latn/arabizi: [shu bak]}
-  forms:
-  - {form: "شُو بِكِي", feats: {'Gender[psor]': Fem, 'Number[psor]': Sing, 'Person[psor]': '2'}, spelled: {apc-Arab/standard: [شو بكي], apc-Latn/arabizi: [shu biki]}, status: pinned}  # REVIEW: rule debt: a phrase whose words agree with the one it is said to; no rule reaches inside a phrase
-  - {form: "شُو بْكُن", feats: {'Number[psor]': Plur, 'Person[psor]': '2'}, spelled: {apc-Arab/standard: [شو بكن], apc-Latn/arabizi: [shu bkon]}, status: pinned}  # REVIEW: rule debt: a phrase whose words agree with the one it is said to; no rule reaches inside a phrase
 - id: lexeme:shukran
   pos: INTJ
   gloss: {en: thank you}

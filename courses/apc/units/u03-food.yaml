@@ -96,13 +96,13 @@ sentences:
   forms:
     apc-Arab/standard:
       text: ع قلبك!
-      tokens: [{surface: ع, lexeme: 3a-albak}, {surface: قلبك, lexeme: 3a-albak, vocalized: قَلْبَك}]
+      tokens: [{surface: ع, lexeme: 3a-albak}, {surface: قلبك, lexemes: [{lexeme: 3a-albak, surface: قلب, base: true}, {lexeme: sg}, {lexeme: poss-2ms, surface: ك}], vocalized: قَلْبَك}]
       reverse: |-
         (ع|على) قلبك
         عقلبك
     apc-Latn/arabizi:
       text: 3a albak!
-      tokens: [{surface: 3a, lexeme: 3a-albak}, {surface: albak, lexeme: 3a-albak}]
+      tokens: [{surface: 3a, lexeme: 3a-albak}, {surface: albak, lexemes: [{lexeme: 3a-albak, surface: alb, base: true}, {lexeme: sg}, {lexeme: poss-2ms, surface: ak}]}]
       reverse: (3a|3ala) (albak|2albak)
   translations:
     en: |-
@@ -752,10 +752,10 @@ stories:
       forms:
         apc-Arab/standard:
           text: عَ قَلْبِك!
-          tokens: [{surface: عَ, lexeme: 3a-albak}, {surface: قَلْبِك, lexeme: 3a-albak, feats: {'Gender[psor]': Fem, 'Number[psor]': Sing, 'Person[psor]': '2'}}]
+          tokens: [{surface: عَ, lexeme: 3a-albak}, {surface: قَلْبِك, lexemes: [{lexeme: 3a-albak, surface: قَلْب, base: true}, {lexeme: sg}, {lexeme: poss-2fs, surface: ِك}]}]
         apc-Latn/arabizi:
           text: 3a albik!
-          tokens: [{surface: 3a, lexeme: 3a-albak}, {surface: albik, lexeme: 3a-albak, feats: {'Gender[psor]': Fem, 'Number[psor]': Sing, 'Person[psor]': '2'}}]
+          tokens: [{surface: 3a, lexeme: 3a-albak}, {surface: albik, lexemes: [{lexeme: 3a-albak, surface: alb, base: true}, {lexeme: sg}, {lexeme: poss-2fs, surface: ik}]}]
       translations:
         en: And to you!
   - line:

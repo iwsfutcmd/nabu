@@ -275,11 +275,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: ع قلبك.
-      tokens: [{surface: ع, lexeme: 3a-albak}, {surface: قلبك, lexeme: 3a-albak, vocalized: قَلْبَك}]
+      tokens: [{surface: ع, lexeme: 3a-albak}, {surface: قلبك, lexemes: [{lexeme: 3a-albak, surface: قلب, base: true}, {lexeme: sg}, {lexeme: poss-2ms, surface: ك}], vocalized: قَلْبَك}]
       reverse: ع قلبك
     apc-Latn/arabizi:
       text: 3a albak.
-      tokens: [{surface: 3a, lexeme: 3a-albak}, {surface: albak, lexeme: 3a-albak}]
+      tokens: [{surface: 3a, lexeme: 3a-albak}, {surface: albak, lexemes: [{lexeme: 3a-albak, surface: alb, base: true}, {lexeme: sg}, {lexeme: poss-2ms, surface: ak}]}]
       reverse: 3a albak
   translations:
     en: |-
@@ -654,9 +654,9 @@ stories:
       forms:
         apc-Arab/standard:
           text: ع قلبك!
-          tokens: [{surface: ع, lexeme: 3a-albak}, {surface: قلبك, lexeme: 3a-albak, vocalized: قَلْبَك}]
+          tokens: [{surface: ع, lexeme: 3a-albak}, {surface: قلبك, lexemes: [{lexeme: 3a-albak, surface: قلب, base: true}, {lexeme: sg}, {lexeme: poss-2ms, surface: ك}], vocalized: قَلْبَك}]
         apc-Latn/arabizi:
           text: 3a albak!
-          tokens: [{surface: 3a, lexeme: 3a-albak}, {surface: albak, lexeme: 3a-albak}]
+          tokens: [{surface: 3a, lexeme: 3a-albak}, {surface: albak, lexemes: [{lexeme: 3a-albak, surface: alb, base: true}, {lexeme: sg}, {lexeme: poss-2ms, surface: ak}]}]
       translations:
         en: And to you!

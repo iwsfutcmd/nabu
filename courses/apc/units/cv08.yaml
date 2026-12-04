@@ -14,7 +14,7 @@ nodes:
   - lexeme:wja3
   - lexeme:ras
   - lexeme:batn
-  - lexeme:salemtak
+  - lexeme:salame
   - lexeme:a7san
 - id: apc.cv08.doctor
   kind: lesson
@@ -124,11 +124,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: إنت مريض؟ سلامتك!
-      tokens: [{surface: إنت, lexeme: enta}, {surface: مريض, lexemes: [{lexeme: mrid, base: true}, {lexeme: ms}]}, {surface: سلامتك, lexeme: salemtak}]
+      tokens: [{surface: إنت, lexeme: enta}, {surface: مريض, lexemes: [{lexeme: mrid, base: true}, {lexeme: ms}]}, {surface: سلامتك, lexemes: [{lexeme: salame, surface: سلامت, base: true}, {lexeme: sg}, {lexeme: poss-2ms, surface: ك}]}]
       reverse: إنت مريض سلامتك
     apc-Latn/arabizi:
       text: enta mrid? salemtak!
-      tokens: [{surface: enta, lexeme: enta}, {surface: mrid, lexemes: [{lexeme: mrid, base: true}, {lexeme: ms}]}, {surface: salemtak, lexeme: salemtak}]
+      tokens: [{surface: enta, lexeme: enta}, {surface: mrid, lexemes: [{lexeme: mrid, base: true}, {lexeme: ms}]}, {surface: salemtak, lexemes: [{lexeme: salame, surface: salemt, base: true}, {lexeme: sg}, {lexeme: poss-2ms, surface: ak}]}]
       reverse: enta mrid salemtak
   translations:
     en: |-
@@ -640,11 +640,11 @@ stories:
       forms:
         apc-Arab/standard:
           text: سلامتك! إنت بالبيت؟
-          tokens: [{surface: سلامتك, lexeme: salemtak}, {surface: إنت, lexeme: enta}, {surface: بالبيت, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: bet, surface: بيت, base: true},
+          tokens: [{surface: سلامتك, lexemes: [{lexeme: salame, surface: سلامت, base: true}, {lexeme: sg}, {lexeme: poss-2ms, surface: ك}]}, {surface: إنت, lexeme: enta}, {surface: بالبيت, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: bet, surface: بيت, base: true},
                 {lexeme: sg}]}]
         apc-Latn/arabizi:
           text: salemtak! enta bel bet?
-          tokens: [{surface: salemtak, lexeme: salemtak}, {surface: enta, lexeme: enta}, {surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: bet, lexemes: [
+          tokens: [{surface: salemtak, lexemes: [{lexeme: salame, surface: salemt, base: true}, {lexeme: sg}, {lexeme: poss-2ms, surface: ak}]}, {surface: enta, lexeme: enta}, {surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: bet, lexemes: [
                 {lexeme: bet, base: true}, {lexeme: sg}]}]
       translations:
         en: Get well soon! Are you at home?

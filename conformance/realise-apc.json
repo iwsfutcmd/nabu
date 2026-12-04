@@ -507,6 +507,182 @@
     }
    },
    "note": "A participle keeps its ptcp's stem and takes fs's -e: only a Form whose stems are named after it (colour) takes them unselected."
+  },
+  {
+   "id": "realise/apc/3emel/imp-ms",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:3emel",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:imp"
+     },
+     {
+      "lexeme": "lexeme:ms.verb"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "عْمٝول",
+     "status": "listed"
+    }
+   },
+   "note": "3emel's command: Kline gives 3mel and 3mol (p. 9); 3mol a listed free stem."
+  },
+  {
+   "id": "realise/apc/3emel/imp-fs",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:3emel",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:imp"
+     },
+     {
+      "lexeme": "lexeme:fs.verb"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "عْمِلِ+ي"
+    }
+   },
+   "note": "The command keeps its stem's i before -i: syncope would leave three consonants at the word's start (drese: Kline p. 161; 3meli)."
+  },
+  {
+   "id": "realise/apc/3emel/perf-3pl",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:3emel",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:perf-3pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "عِمْلُ+وا۟"
+    }
+   },
+   "note": "Syncope where a vowel stands before the cluster: 3emlo (Kline p. 101)."
+  },
+  {
+   "id": "realise/apc/b/poss-2fs",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:shu-bak",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:poss-2fs"
+     }
+    ],
+    "word": 1
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "بِ+كِي"
+    }
+   },
+   "note": "b with -ik is biki, as fi's is fiki (Kline p. 108-109)."
+  },
+  {
+   "id": "realise/apc/shu-bak/poss-2ms",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:shu-bak",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:poss-2ms"
+     }
+    ],
+    "word": 1
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "بَ+ك"
+    }
+   },
+   "note": "A phrase's word merges with its token's lexemes: shu bak's b takes -ak."
+  },
+  {
+   "id": "realise/apc/3a-albak/poss-2fs",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:3a-albak",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:sg"
+     },
+     {
+      "lexeme": "lexeme:poss-2fs"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "عَ قَلْبِ+ك"
+    }
+   },
+   "note": "The whole phrase: 3a albik, its inflecting word (2alb) with the token's lexemes, the other as it is cited."
+  },
+  {
+   "id": "realise/apc/salame/poss-2ms",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:salame",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:sg"
+     },
+     {
+      "lexeme": "lexeme:poss-2ms"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "سَلٜامْتَ+ك"
+    }
+   },
+   "note": "salemtak: salame's ta marbuta is t before -ak."
   }
  ]
 }

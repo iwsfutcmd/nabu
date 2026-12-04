@@ -30948,6 +30948,27 @@
       "op": "realise",
       "args": {
         "lang": "apc",
+        "lexeme": "lexeme:allah-ybarek",
+        "cell": {
+          "Number[psor]": "Plur",
+          "Person[psor]": "2"
+        },
+        "spellings": false,
+        "strict": true
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "kind": "no-rule"
+        }
+      },
+      "note": "Strict, a phrase written as one form has no paradigm: its words are no word's cells."
+    },
+    {
+      "id": "realise/apc/strict/phrase-of-parts",
+      "op": "realise",
+      "args": {
+        "lang": "apc",
         "lexeme": "lexeme:3mol-ma3rouf",
         "cell": {
           "Gender": "Fem",
@@ -30959,12 +30980,12 @@
         "strict": true
       },
       "expected": {
-        "ok": false,
-        "error": {
-          "kind": "form"
+        "ok": true,
+        "value": {
+          "form": "عْمِلِ+ي عِرِف"
         }
       },
-      "note": "Strict, a phrase lexeme has no paradigm: its words are no word's cells."
+      "note": "A phrase made of lexemes (ADR 0145, ListedParts) has its inflecting word's cells; its other words stand in their citation cells (3eref's he-past)."
     },
     {
       "id": "realise/apc/strict/invariable",

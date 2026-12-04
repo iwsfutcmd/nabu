@@ -144,7 +144,7 @@ describe("apc's statements over its lexicon", () => {
  * track's (ADR 0162: its hosts, prepositions, numerals and ordinals). Then 2 fewer (2026-12-04): the
  * colours' feminines come from their stems now, and 7abibi is 7abib with -i, my (no stored spellings).
  */
-const FREE = 366;
+const FREE = 365;
 /**
  * Alternatives that took the article's forms (stated 2026-11-23 as the profile's join, `joins`: the
  * owner's answer to question 6) and grade as the same word, word by word: a statement of sounds compares
@@ -179,8 +179,8 @@ const WAITING: Readonly<Record<string, number>> = {
   "article+u-ou": 1,
   "e-i+helping-vowel": 5,
   "e-i+q-initial": 1,
-  "helping-vowel": 22,
+  "helping-vowel": 23,
   "helping-vowel+o-u": 5,
-  "helping-vowel+q-initial": 1,
-  "q-initial": 2,
+  "helping-vowel+q-initial": 2,
+  "q-initial": 1,
 };

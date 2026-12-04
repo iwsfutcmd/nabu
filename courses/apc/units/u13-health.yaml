@@ -10,7 +10,7 @@ cefr: A2
 nodes:
 - {id: apc.health.sick, kind: lesson, introduces: ['lexeme:mrid', 'lexeme:shu-bak', 'lexeme:ras', 'lexeme:wja3', 'lexeme:batn']}
 - {id: apc.health.can, kind: lesson, introduces: ['lexeme:fi.can', 'lexeme:a7san']}
-- {id: apc.health.must, kind: lesson, introduces: ['lexeme:lezem', 'lexeme:rte7', 'lexeme:7akim', 'lexeme:dawa', 'lexeme:salemtak']}
+- {id: apc.health.must, kind: lesson, introduces: ['lexeme:lezem', 'lexeme:rte7', 'lexeme:7akim', 'lexeme:dawa', 'lexeme:salame']}
 - {id: apc.health.story, kind: story}
 sentences:
 - id: s.health.1
@@ -76,11 +76,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: شو بك؟
-      tokens: [{surface: شو, lexeme: shu-bak}, {surface: بك, lexeme: shu-bak}]
+      tokens: [{surface: شو, lexeme: shu-bak}, {surface: بك, lexemes: [{lexeme: shu-bak, surface: ب, base: true}, {lexeme: poss-2ms, surface: ك}]}]
       reverse: شو بك
     apc-Latn/arabizi:
       text: shu bak?
-      tokens: [{surface: shu, lexeme: shu-bak}, {surface: bak, lexeme: shu-bak}]
+      tokens: [{surface: shu, lexeme: shu-bak}, {surface: bak, lexemes: [{lexeme: shu-bak, surface: b, base: true}, {lexeme: poss-2ms, surface: ak}]}]
       reverse: (shu|sho) (bak|bek|bik)
   translations:
     en: |-
@@ -95,11 +95,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: شو بكي؟
-      tokens: [{surface: شو, lexeme: shu-bak}, {surface: بكي, lexeme: shu-bak, feats: {'Gender[psor]': Fem, 'Number[psor]': Sing, 'Person[psor]': '2'}}]
+      tokens: [{surface: شو, lexeme: shu-bak}, {surface: بكي, lexemes: [{lexeme: shu-bak, surface: ب, base: true}, {lexeme: poss-2fs, surface: كي}]}]
       reverse: شو (بكي|بك)
     apc-Latn/arabizi:
       text: shu biki?
-      tokens: [{surface: shu, lexeme: shu-bak}, {surface: biki, lexeme: shu-bak, feats: {'Gender[psor]': Fem, 'Number[psor]': Sing, 'Person[psor]': '2'}}]
+      tokens: [{surface: shu, lexeme: shu-bak}, {surface: biki, lexemes: [{lexeme: shu-bak, surface: b, base: true}, {lexeme: poss-2fs, surface: iki}]}]
       reverse: (shu|sho) (biki|bike|beke|bik)
   translations:
     en: |-
@@ -114,11 +114,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: شو بكن؟
-      tokens: [{surface: شو, lexeme: shu-bak}, {surface: بكن, lexeme: shu-bak, feats: {'Number[psor]': Plur, 'Person[psor]': '2'}}]
+      tokens: [{surface: شو, lexeme: shu-bak}, {surface: بكن, lexemes: [{lexeme: shu-bak, surface: ب, base: true}, {lexeme: poss-2pl, surface: كن}]}]
       reverse: شو بكن
     apc-Latn/arabizi:
       text: shu bkon?
-      tokens: [{surface: shu, lexeme: shu-bak}, {surface: bkon, lexeme: shu-bak, feats: {'Number[psor]': Plur, 'Person[psor]': '2'}}]
+      tokens: [{surface: shu, lexeme: shu-bak}, {surface: bkon, lexemes: [{lexeme: shu-bak, surface: b, base: true}, {lexeme: poss-2pl, surface: kon}]}]
       reverse: (shu|sho) (bkon|bikon|bkun)
   translations:
     en: |-
@@ -587,11 +587,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: سلامتك!
-      tokens: [{surface: سلامتك, lexeme: salemtak}]
+      tokens: [{surface: سلامتك, lexemes: [{lexeme: salame, surface: سلامت, base: true}, {lexeme: sg}, {lexeme: poss-2ms, surface: ك}]}]
       reverse: سلامتك
     apc-Latn/arabizi:
       text: salemtak!
-      tokens: [{surface: salemtak, lexeme: salemtak}]
+      tokens: [{surface: salemtak, lexemes: [{lexeme: salame, surface: salemt, base: true}, {lexeme: sg}, {lexeme: poss-2ms, surface: ak}]}]
       reverse: (salemtak|salamtak|slemtak)
   translations:
     en: |-
@@ -606,13 +606,13 @@ sentences:
   forms:
     apc-Arab/standard:
       text: سلامتك، مايا!
-      tokens: [{surface: سلامتك, lexeme: salemtak, feats: {'Gender[psor]': Fem, 'Number[psor]': Sing, 'Person[psor]': '2'}, vocalized: سَلامْتِك}, {surface: مايا, lexeme: maya}]
+      tokens: [{surface: سلامتك, lexemes: [{lexeme: salame, surface: سلامت, base: true}, {lexeme: sg}, {lexeme: poss-2fs, surface: ك}], vocalized: سَلامْتِك}, {surface: مايا, lexeme: maya}]
       reverse: |-
         سلامتك مايا
         مايا سلامتك
     apc-Latn/arabizi:
       text: salemtik, Maya!
-      tokens: [{surface: salemtik, lexeme: salemtak, feats: {'Gender[psor]': Fem, 'Number[psor]': Sing, 'Person[psor]': '2'}}, {surface: Maya, lexeme: maya}]
+      tokens: [{surface: salemtik, lexemes: [{lexeme: salame, surface: salemt, base: true}, {lexeme: sg}, {lexeme: poss-2fs, surface: ik}]}, {surface: Maya, lexeme: maya}]
       reverse: |-
         (salemtik|salamtik|salemtek|salemtike) Maya
         Maya salemtik
@@ -628,11 +628,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: سلامتكن!
-      tokens: [{surface: سلامتكن, lexeme: salemtak, feats: {'Number[psor]': Plur, 'Person[psor]': '2'}}]
+      tokens: [{surface: سلامتكن, lexemes: [{lexeme: salame, surface: سلامت, base: true}, {lexeme: sg}, {lexeme: poss-2pl, surface: كن}]}]
       reverse: (سلامتكن|سلامتكم)
     apc-Latn/arabizi:
       text: salemetkon!
-      tokens: [{surface: salemetkon, lexeme: salemtak, feats: {'Number[psor]': Plur, 'Person[psor]': '2'}}]
+      tokens: [{surface: salemetkon, lexemes: [{lexeme: salame, surface: salemet, base: true}, {lexeme: sg}, {lexeme: poss-2pl, surface: kon}]}]
       reverse: (salemetkon|salametkon|salamtkon|salemtkon)
   translations:
     en: |-
@@ -709,10 +709,10 @@ stories:
       forms:
         apc-Arab/standard:
           text: شو بِكي؟
-          tokens: [{surface: شو, lexeme: shu-bak}, {surface: بِكي, lexeme: shu-bak, feats: {'Gender[psor]': Fem, 'Number[psor]': Sing, 'Person[psor]': '2'}}]
+          tokens: [{surface: شو, lexeme: shu-bak}, {surface: بِكي, lexemes: [{lexeme: shu-bak, surface: بِ, base: true}, {lexeme: poss-2fs, surface: كي}]}]
         apc-Latn/arabizi:
           text: shu biki?
-          tokens: [{surface: shu, lexeme: shu-bak}, {surface: biki, lexeme: shu-bak, feats: {'Gender[psor]': Fem, 'Number[psor]': Sing, 'Person[psor]': '2'}}]
+          tokens: [{surface: shu, lexeme: shu-bak}, {surface: biki, lexemes: [{lexeme: shu-bak, surface: b, base: true}, {lexeme: poss-2fs, surface: iki}]}]
       translations:
         en: What's wrong?
   - line:
@@ -789,10 +789,10 @@ stories:
       forms:
         apc-Arab/standard:
           text: سَلامْتِك! بُكْرا أَحْسَن، إِن شاء الله.
-          tokens: [{surface: سَلامْتِك, lexeme: salemtak, feats: {'Gender[psor]': Fem, 'Number[psor]': Sing, 'Person[psor]': '2'}}, {surface: بُكْرا, lexeme: bukra}, {surface: أَحْسَن, lexemes: [{lexeme: a7san, base: true}, {lexeme: ms}]}, {surface: إِن, lexeme: inshalla}, {surface: شاء, lexeme: inshalla}, {surface: الله, lexeme: inshalla}]
+          tokens: [{surface: سَلامْتِك, lexemes: [{lexeme: salame, surface: سَلامْت, base: true}, {lexeme: sg}, {lexeme: poss-2fs, surface: ِك}]}, {surface: بُكْرا, lexeme: bukra}, {surface: أَحْسَن, lexemes: [{lexeme: a7san, base: true}, {lexeme: ms}]}, {surface: إِن, lexeme: inshalla}, {surface: شاء, lexeme: inshalla}, {surface: الله, lexeme: inshalla}]
         apc-Latn/arabizi:
           text: salemtik! bukra a7san, inshalla.
-          tokens: [{surface: salemtik, lexeme: salemtak, feats: {'Gender[psor]': Fem, 'Number[psor]': Sing, 'Person[psor]': '2'}}, {surface: bukra, lexeme: bukra}, {surface: a7san, lexemes: [{lexeme: a7san, base: true}, {lexeme: ms}]}, {surface: inshalla, lexeme: inshalla}]
+          tokens: [{surface: salemtik, lexemes: [{lexeme: salame, surface: salemt, base: true}, {lexeme: sg}, {lexeme: poss-2fs, surface: ik}]}, {surface: bukra, lexeme: bukra}, {surface: a7san, lexemes: [{lexeme: a7san, base: true}, {lexeme: ms}]}, {surface: inshalla, lexeme: inshalla}]
       translations:
         en: Get well soon! Tomorrow will be better, hopefully.
   - choose:

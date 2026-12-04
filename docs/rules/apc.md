@@ -36,6 +36,16 @@ present's prefixes bring their aspect themselves; the command is the null beside
   it has them (core `realise`). `fs` writes nothing after a stem in long a (`endsIn`, no class: a learner regularising
   says 7amra too), `pl` nothing after the class. REVIEW.
 - **7abibi** is 7abib (dear) + `ms` or `fs` + `poss-1sg` (7abibti: the ة as t, `rule:apc-feminine-t|vowel`), as jarti.
+- **Phrases made of lexemes** (2026-12-04, the owner: "a series of merges, which should allow it to be subject to
+  morphology"): 3a-albak (3a + 2alb), shu-bak (shu + b) and 3mol-ma3rouf (3emel + 3eref) are lexemes whose form is
+  their parts (ADR 0145, `ListedParts`). A token names the phrase as its base and lists its own lexemes: each word
+  of the phrase merges with them (3a albik: 2alb + `sg` + `poss-2fs`; ma3rouf: 3eref + `ptcp` + `pass` + `ms`); the
+  whole phrase in a cell is its inflecting word's, the others in their citation cells. salemtak is salame (safety) +
+  `sg` + a possessive (the ة as t). 3emel's command has a listed free stem 3mol beside 3mel (Kline p. 9); b with -ik
+  is biki, as fi's is fiki (`poss-2fs`'s allomorph after b; REVIEW). A command keeps its stem's i before -i where
+  syncope would leave three consonants at the word's start (3meli, as Kline's drese, p. 161). allah-ybarek and
+  kell-sene are still whole forms: their words need lexemes the course does not have yet (barak, salem), and
+  kell-sene's pronoun is a different lexeme for each person (enta, enti, ento).
 - **A noun's number**: `sg` ∅, `pl.noun` ∅ (its plural is its own form, wlad, or a stored one: a broken plural is a
   principal part), and `pl.sound` for a regular plural by the noun's class (ADR 0167, 2026-12-02; Kline p. 18-19):
   `plural-at` -at, its vowel the singular's last one (siyyarat, marrat; the ة gives way, `rule:apc-feminine-t|plural`),
