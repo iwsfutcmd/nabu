@@ -2,7 +2,7 @@
 
 Kaggle's twin (pipeline/kaggle/audio_gpu.py), for when Kaggle's queue does not move. A cloud
 session cannot hold Modal's own token (its proxy adds one header a host; Modal's API wants two),
-so this app also serves a small control API, `api`, at https://<workspace>--nabu-audio-api.modal.run,
+so this app also serves a small control API, `api`, at https://<workspace>--nabu-audio-api.<region>.modal.run,
 which takes one header: `Authorization: Bearer <NABU_AUDIO_TOKEN>`. A cloud session keeps that
 token as the environment's network secret for the host, so the proxy adds it and the session
 drives a run itself with pipeline/modal/audio.sh:
