@@ -80,6 +80,8 @@ export interface CompiledNotation {
   /** Letters a long vowel is written with (its last letter): bare after a vowel, they are length, not consonants. */
   readonly lengthLetters: ReadonlySet<string>;
   readonly sets: ReadonlyMap<string, NamedSet>;
+  /** The stress marks (`stress.mark`, `stress.unstressed`), if the notation has them: no pattern sees one unless it names it. */
+  readonly prosodic: ReadonlySet<string>;
 }
 
 const isMarks = (s: string): boolean => s !== "" && [...s].every((c) => MARK.test(c));
@@ -117,7 +119,15 @@ export const compileNotation = (notation: Notation | undefined): Result<Compiled
     }
   }
   if (errors.length > 0) return err(errors);
-  return ok({ vowels, long, none: notation?.none?.normalize("NFC"), vowelSlot, lengthLetters, sets });
+  const prosodic = new Set<string>();
+  for (const [name, m] of [["mark", notation?.stress?.mark], ["unstressed", notation?.stress?.unstressed]] as const) {
+    if (m === undefined) continue;
+    const c = m.normalize("NFC");
+    if (!(Array.from(c).length === 1 && MARK.test(c))) errors.push(`notation.stress.${name} is one mark (${JSON.stringify(m)})`);
+    else prosodic.add(c);
+  }
+  if (errors.length > 0) return err(errors);
+  return ok({ vowels, long, none: notation?.none?.normalize("NFC"), vowelSlot, lengthLetters, sets, prosodic });
 };
 
 /** Marks with their vowel slot replaced by `written`'s (and `written`'s other marks added). */
@@ -134,7 +144,7 @@ type BaseSpec = { readonly kind: "literal"; readonly text: string } | { readonly
 type MarkSpec = { readonly kind: "none" } | { readonly kind: "exact"; readonly marks: readonly string[] } | { readonly kind: "set"; readonly ref: string; readonly members: ReadonlySet<string> } | { readonly kind: "any" };
 
 export type Item =
-  | { readonly kind: "letter"; readonly base: BaseSpec; readonly marks: MarkSpec }
+  | { readonly kind: "letter"; readonly base: BaseSpec; readonly marks: MarkSpec; readonly ignore?: ReadonlySet<string> }
   | { readonly kind: "boundary"; readonly optional: boolean }
   | { readonly kind: "edge" };
 
@@ -252,7 +262,10 @@ export const compilePattern = (pattern: string, notation: CompiledNotation): Res
       } else break;
     }
     if (literal.length > 0) marks = { kind: "exact", marks: [...literal].sort() };
-    items.push({ kind: "letter", base, marks });
+    // The stress marks are not seen by a letter whose marks do not name them (a stressed syllable's letter matches as it would unstressed).
+    const spec = marks;
+    const ignore = new Set([...notation.prosodic].filter((p) => !((spec.kind === "exact" && spec.marks.includes(p)) || (spec.kind === "set" && [...spec.members].some((m) => m.includes(p))))));
+    items.push(ignore.size === 0 || marks.kind === "any" ? { kind: "letter", base, marks } : { kind: "letter", base, marks, ignore });
   }
   return ok(items);
 };
@@ -309,7 +322,7 @@ const matchesFrom = (items: Pattern, units: readonly Unit[], start: number): rea
         if (item.optional) go(k + 1, pos, [...caps, null]);
         return;
       case "letter":
-        if (unit !== undefined && unit.kind === "letter" && baseMatches(item.base, unit.base) && marksMatch(item.marks, unit.marks)) go(k + 1, pos + 1, [...caps, pos]);
+        if (unit !== undefined && unit.kind === "letter" && baseMatches(item.base, unit.base) && marksMatch(item.marks, item.ignore === undefined ? unit.marks : unit.marks.filter((m) => !(item.ignore as ReadonlySet<string>).has(m)))) go(k + 1, pos + 1, [...caps, pos]);
         return;
     }
   };
@@ -423,6 +436,24 @@ const written = (rw: CompiledRewrite, to: Pattern, units: readonly Unit[], captu
   return out;
 };
 
+/**
+ * What a rewrite writes in place of `matched`, with each stress mark where it stood: on the letter at the same place
+ * among the letters (the last, where fewer are written). A rewrite that writes no letter takes the mark with it.
+ */
+const keepStress = (notation: CompiledNotation, matched: readonly Unit[], out: readonly Unit[]): readonly Unit[] => {
+  if (notation.prosodic.size === 0) return out;
+  let kept = out.map((u) => (u.kind === "letter" && u.marks.some((m) => notation.prosodic.has(m)) ? letter(u.base, u.marks.filter((m) => !notation.prosodic.has(m))) : u));
+  const letters = matched.filter((u) => u.kind === "letter");
+  const places = kept.flatMap((u, k) => (u.kind === "letter" ? [k] : []));
+  for (const p of notation.prosodic) {
+    const at = letters.findIndex((u) => u.kind === "letter" && u.marks.includes(p));
+    const k = at < 0 ? undefined : places[Math.min(at, places.length - 1)];
+    if (k === undefined) continue;
+    kept = kept.map((v, j) => (j === k && v.kind === "letter" ? letter(v.base, [...v.marks, p]) : v));
+  }
+  return kept;
+};
+
 const holds = (rw: CompiledRewrite, units: readonly Unit[], start: number, end: number): boolean =>
   (rw.at !== "start" || atStart(units, start)) &&
   (rw.at !== "end" || atEnd(units, end)) &&
@@ -445,7 +476,7 @@ export const applyRewrite = (rw: CompiledRewrite, units: readonly Unit[], notati
       continue;
     }
     matched = true;
-    if (rw.to !== undefined) out.push(...written(rw, rw.to, units, found.captures, notation));
+    if (rw.to !== undefined) out.push(...keepStress(notation, units.slice(i, found.end), written(rw, rw.to, units, found.captures, notation)));
     else {
       const map = rw.map ?? {};
       for (let k = i; k < found.end; k++) {

@@ -129,7 +129,17 @@ notation:
   long: {i: "\u05B4י", ee: "\u05B5י", e: "\u05B6י", aa: "\u05B8ה", aa-alef: "\u05B8א", o: "ו\u05B9", u: "ו\u05BC"}
   none: "\u05B0"
   # A letter's marks: its shin or sin dot, its dagesh, then its point.
-  order: "[\u05C1 \u05C2 \u05BC \u05B0-\u05BB]"
+  order: "[\u05C1 \u05C2 \u05BC \u05B0-\u05BB \u05AB \u05A4]"
+  # Stress (the owner, 2026-12-04): computed by rule:hbo-stress, on a word's last syllable; a form marks its stressed
+  # syllable with the accent ole (U+05AB), as Phonikud marks stress, only where it is not the last (the segolates, -ayim),
+  # and an unstressed suffix marks its first letter with the accent mahapakh (U+05A4, REVIEW: the perfect's -tî, -tā,
+  # -nû; -ḵā, -nû, -nî, -hû after a vowel): the stress falls before it, on the last ole, else on the last syllable.
+  # A nucleus is a full vowel sign, or a shureq; the shewa and the hatef vowels are none. The spelling never writes it.
+  stress:
+    mark: "\u05AB"
+    unstressed: "\u05A4"
+    nuclei: "[\u05B4-\u05BB]"
+    letters: "[{ו\u05BC}]"
   sets:
     L: "[א-ת]"
     G: "[אהחע]"
@@ -217,7 +227,7 @@ stems:
 - {id: perf-v, form: qal, template: "1\u05B82\u05B03"}  # שָׁמְרָה, נָתְנָה
 - {id: perf-v, form: qal, radical: 2, in: "{G}", template: "1\u05B82\u05B23"}  # שָׁאֲלָה (JM § 69)
 - {id: perf-v, form: qal, class: iii-he, template: "1\u05B82"}  # הָיוּ (JM § 79)
-- {id: perf-v, form: qal, class: hollow, template: "1{perf}3"}  # שָׁבָה, קָמוּ (JM § 80b-c)
+- {id: perf-v, form: qal, class: hollow, template: "1{perf}\u05AB3"}  # שָׁבָה, קָמוּ (JM § 80b-c)
 - {id: perf-3fs, form: qal, class: iii-he, template: "1\u05B82\u05B0ת"}  # הָיְתָה, עָלְתָה (JM § 79d)
 # Qal: the imperfect (JM § 44, p. 124; P2 p. 620), its short form after wayyiqtol's vav (JM § 47)
 - {id: impf, feats: {Mood: 'Ind,Jus,Opt'}, form: qal, template: "ـ\u05B41\u05B02{impf}3"}  # יִשְׁמֹר, יִשְׁמַע, תִּגְנֹב
@@ -239,12 +249,12 @@ stems:
 - {id: impf-v, feats: {Mood: 'Ind,Jus,Opt'}, form: qal, class: i-yod, template: "ـ\u05B52\u05B03"}  # יֵדְעוּ, יֵצְאוּ
 - {id: impf-v, feats: {Mood: 'Ind,Jus,Opt'}, form: qal, class: i-yod, vowels: {pfx: i}, template: "ـ\u05B412\u05B03"}  # תִּירְאִי
 - {id: impf-v, feats: {Mood: 'Ind,Jus,Opt'}, form: qal, class: i-nun, template: "ـ\u05B42\u05B0\u05BC3"}  # יִתְּנוּ
-- {id: wayy, feats: {Tense: Past}, form: qal, radical: 1, in: "{A}", template: "ـ\u05B912\u05B63"}  # וַיֹּאמֶר: its stress drawn back (JM § 47, 73b)
-- {id: wayy, feats: {Tense: Past}, form: qal, class: iii-he, template: "ـ\u05B41\u05B62"}  # וַיִּבֶן: apocopated (JM § 79i)
-- {id: wayy, feats: {Tense: Past}, form: qal, class: iii-he, radical: 1, in: "[ע]", template: "ـ\u05B71\u05B72"}  # וַיַּעַל, וַיַּעַן (JM § 79i)
-- {id: wayy, feats: {Tense: Past}, form: qal, class: hollow, template: "ـ\u05B81\u05B83"}  # וַיָּקָם, וַיָּמָת, וַתָּשָׁב (JM § 80)
+- {id: wayy, feats: {Tense: Past}, form: qal, radical: 1, in: "{A}", template: "ـ\u05B9\u05AB12\u05B63"}  # וַיֹּאמֶר: its stress drawn back (JM § 47, 73b)
+- {id: wayy, feats: {Tense: Past}, form: qal, class: iii-he, template: "ـ\u05B4\u05AB1\u05B62"}  # stress drawn back to the prefix (JM § 47; REVIEW): וַיִּבֶן: apocopated (JM § 79i)
+- {id: wayy, feats: {Tense: Past}, form: qal, class: iii-he, radical: 1, in: "[ע]", template: "ـ\u05B7\u05AB1\u05B72"}  # stress drawn back to the prefix (JM § 47; REVIEW): וַיַּעַל, וַיַּעַן (JM § 79i)
+- {id: wayy, feats: {Tense: Past}, form: qal, class: hollow, template: "ـ\u05B8\u05AB1\u05B83"}  # stress drawn back to the prefix (JM § 47; REVIEW): וַיָּקָם, וַיָּמָת, וַתָּשָׁב (JM § 80)
 - {id: wayy, feats: {Tense: Past}, form: qal, class: hollow, radical: 3, in: "{A}", template: "ـ\u05B81\u05B93"}  # וַיָּבֹא
-- {id: wayy, feats: {Tense: Past}, form: qal, class: i-yod, template: "ـ\u05B52\u05B63"}  # וַיֵּשֶׁב, וַיֵּרֶד, וַתֵּלֶד (JM § 75)
+- {id: wayy, feats: {Tense: Past}, form: qal, class: i-yod, template: "ـ\u05B5\u05AB2\u05B63"}  # stress drawn back to the prefix (JM § 47; REVIEW): וַיֵּשֶׁב, וַיֵּרֶד, וַתֵּלֶד (JM § 75)
 - {id: wayy, feats: {Tense: Past}, form: qal, class: i-yod, radical: 3, in: "{A}", template: "ـ\u05B52\u05B53"}  # וַיֵּצֵא
 - {id: wayy, feats: {Tense: Past}, form: qal, class: i-yod, vowels: {impf: a}, template: "ـ\u05B52\u05B73"}  # וַיֵּדַע
 - {id: wayy, feats: {Tense: Past}, form: qal, class: i-yod, vowels: {pfx: i}, template: "ـ\u05B412{impf}3"}  # וָאִירָא (JM § 75d)
@@ -270,8 +280,8 @@ stems:
 - {id: inf, form: qal, radical: 1, in: "[עהח]", template: "1\u05B22\u05B93"}  # עֲזֹב (JM § 68)
 - {id: inf, form: qal, class: iii-he, template: "1\u05B02ו\u05B9ת"}  # רְאוֹת, הְיוֹת, בְּנוֹת (JM § 79)
 - {id: inf, form: qal, class: hollow, template: "1{long inf}3"}  # קוּם, בּוֹא, מוּת (JM § 80)
-- {id: inf, form: qal, class: i-yod, template: "2\u05B63\u05B6ת"}  # שֶׁבֶת, לֶדֶת (JM § 75)
-- {id: inf, form: qal, class: i-nun, radical: 3, in: "{G}", template: "2\u05B73\u05B7ת"}  # טַעַת, the nun gone (JM § 72)
+- {id: inf, form: qal, class: i-yod, template: "2\u05B6\u05AB3\u05B6ת"}  # the stress before the ending (JM § 89, 75; REVIEW): שֶׁבֶת, לֶדֶת (JM § 75)
+- {id: inf, form: qal, class: i-nun, radical: 3, in: "{G}", template: "2\u05B7\u05AB3\u05B7ת"}  # the stress before the ending (JM § 89, 75; REVIEW): טַעַת, the nun gone (JM § 72)
 - {id: inf, form: qal, class: i-yod, radical: 3, in: "{G}", template: "2\u05B73\u05B7ת"}  # דַּעַת
 - {id: inf, form: qal, class: i-yod, radical: 3, in: "{A}", template: "2\u05B53ת"}  # צֵאת
 # Qal: the participles (JM § 50, P2 p. 620)
@@ -279,8 +289,8 @@ stems:
 - {id: ptc, form: qal, vowels: {perf: ee}, template: "1\u05B82\u05B53"}  # יָרֵא, חָסֵר: a stative's verbal adjective (JM § 50b)
 - {id: ptc, form: qal, class: iii-he, template: "1\u05B92\u05B6ה"}  # רֹעֶה, תֹּעֶה (JM § 79)
 - {id: ptc, form: qal, class: hollow, template: "1{perf}3"}  # בָּא, מֵת (JM § 80)
-- {id: ptc-fs, form: qal, template: "1\u05B92\u05B63\u05B6ת"}  # יֹשֶׁבֶת, עֹמֶדֶת, אֹמֶרֶת (JM § 89)
-- {id: ptc-fs, form: qal, radical: 3, in: "{G}", template: "1\u05B92\u05B73\u05B7ת"}  # שֹׁמַעַת
+- {id: ptc-fs, form: qal, template: "1\u05B92\u05B6\u05AB3\u05B6ת"}  # the stress before the ending (JM § 89, 75; REVIEW): יֹשֶׁבֶת, עֹמֶדֶת, אֹמֶרֶת (JM § 89)
+- {id: ptc-fs, form: qal, radical: 3, in: "{G}", template: "1\u05B92\u05B7\u05AB3\u05B7ת"}  # the stress before the ending (JM § 89, 75; REVIEW): שֹׁמַעַת
 - {id: ptc-fs, form: qal, class: iii-he, template: "1\u05B92\u05B8ה"}
 - {id: ptc-fs, form: qal, class: hollow, template: "1\u05B83\u05B8ה"}  # בָּאָה
 - {id: ptc-v, form: qal, template: "1\u05B92\u05B03"}  # רֹדְפִים
@@ -318,8 +328,8 @@ stems:
 - {id: ptc, form: piel, template: "מ\u05B01\u05B72\u05B5\u05BC3"}  # מְבַקֵּשׁ
 - {id: ptc, form: piel, radical: 2, in: "{HH}", template: "מ\u05B01\u05B72\u05B53"}
 - {id: ptc, form: piel, class: iii-he, template: "מ\u05B01\u05B72\u05B6\u05BCה"}  # מְצַוֶּה
-- {id: ptc-fs, form: piel, template: "מ\u05B01\u05B72\u05B6\u05BC3\u05B6ת"}  # מְבַקֶּשֶׁת
-- {id: ptc-fs, form: piel, radical: 2, in: "{HH}", template: "מ\u05B01\u05B72\u05B63\u05B6ת"}  # מְרַחֶפֶת
+- {id: ptc-fs, form: piel, template: "מ\u05B01\u05B72\u05B6\u05BC\u05AB3\u05B6ת"}  # the stress before the ending (JM § 89, 75; REVIEW): מְבַקֶּשֶׁת
+- {id: ptc-fs, form: piel, radical: 2, in: "{HH}", template: "מ\u05B01\u05B72\u05B6\u05AB3\u05B6ת"}  # the stress before the ending (JM § 89, 75; REVIEW): מְרַחֶפֶת
 - {id: ptc-v, form: piel, template: "מ\u05B01\u05B72\u05B0\u05BC3"}
 # Hiphil (JM § 54, P2 p. 621; P16 p. 640)
 - {id: perf, form: hiphil, template: "ה\u05B41\u05B02\u05B4י3"}  # הִבְדִּיל, הִסְתִּיר, הִרְבִּיץ
@@ -340,8 +350,8 @@ stems:
 - {id: impf, feats: {Mood: 'Ind,Jus,Opt'}, form: hiphil, class: iii-he, template: "ـ\u05B71\u05B02\u05B6ה"}  # יַנְחֶה
 - {id: wayy, feats: {Tense: Past}, form: hiphil, template: "ـ\u05B71\u05B02\u05B53"}  # וַיַּבְדֵּל, וַיַּסְתֵּר: the short form (JM § 54c)
 - {id: wayy, feats: {Tense: Past}, form: hiphil, class: i-nun, template: "ـ\u05B72\u05B5\u05BC3"}  # וַיַּגֵּד
-- {id: wayy, feats: {Tense: Past}, form: hiphil, class: i-yod, template: "ـ\u05B92\u05B63"}  # וַתֹּרֶד (JM § 75)
-- {id: wayy, feats: {Tense: Past}, form: hiphil, class: hollow, template: "ـ\u05B81\u05B63"}  # וַיָּשֶׁב
+- {id: wayy, feats: {Tense: Past}, form: hiphil, class: i-yod, template: "ـ\u05B9\u05AB2\u05B63"}  # וַתֹּרֶד (JM § 75)
+- {id: wayy, feats: {Tense: Past}, form: hiphil, class: hollow, template: "ـ\u05B8\u05AB1\u05B63"}  # וַיָּשֶׁב
 - {id: impv, feats: {Mood: Imp}, form: hiphil, template: "ה\u05B71\u05B02\u05B53"}  # הַבְדֵּל
 - {id: impv, feats: {Mood: Imp}, form: hiphil, class: i-nun, template: "ה\u05B72\u05B5\u05BC3"}  # הַגֵּד
 - {id: impv-v, feats: {Mood: Imp}, form: hiphil, template: "ה\u05B71\u05B02\u05B4י3"}  # הַגְמִיאִי
@@ -364,7 +374,7 @@ stems:
 - {id: perf, form: hithpael, template: "ה\u05B4ת\u05B01\u05B72\u05B5\u05BC3"}  # הִתְהַלֵּךְ, הִתְיַצֵּב
 - {id: impf, feats: {Mood: 'Ind,Jus,Opt'}, form: hithpael, template: "ـ\u05B4ת\u05B01\u05B72\u05B5\u05BC3"}  # וַיִּתְחַבֵּא
 - {id: ptc, form: hithpael, template: "מ\u05B4ת\u05B01\u05B72\u05B5\u05BC3"}  # מִתְהַלֵּךְ
-- {id: ptc-fs, form: hithpael, template: "מ\u05B4ת\u05B01\u05B72\u05B6\u05BC3\u05B6ת"}  # מִתְהַלֶּכֶת
+- {id: ptc-fs, form: hithpael, template: "מ\u05B4ת\u05B01\u05B72\u05B6\u05BC\u05AB3\u05B6ת"}  # the stress before the ending (JM § 89, 75; REVIEW): מִתְהַלֶּכֶת
 # Polel of a hollow verb (JM § 59a, 80h, p. 198)
 - {id: perf, form: polel, template: "1ו\u05B93\u05B53"}  # שׁוֹבֵב
 - {id: impf, feats: {Mood: 'Ind,Jus,Opt'}, form: polel, template: "ـ\u05B01ו\u05B93\u05B53"}  # יְשׁוֹבֵב
@@ -446,3 +456,6 @@ phonology:
 # Bound to the next word by a maqaf, a last syllable's tsere is segol (JM § 13; אֶת־, אֶל־, לֶךְ־)
 - {id: 'rule:hbo-maqaf', branch: tsere, when: {context: bound}, find: "{L}{TSE}{CLOSE}", at: end, to: "{L}\u05B6{CLOSE}"}
 - {id: 'rule:hbo-maqaf', branch: holem, when: {context: bound}, find: "{L}{HOL}{CLOSE}", at: end, to: "{L}\u05B8{CLOSE}"}  # כָּל־ (qamets qatan)
+# Last: the word's stress, on its last syllable or where its forms mark it (the notation's `stress`; JM § 15; REVIEW).
+# A rule that reads stress (vowel reduction) comes after it.
+- {id: 'rule:hbo-stress', accent: stress}

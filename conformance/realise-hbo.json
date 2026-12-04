@@ -6090,9 +6090,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "בְרוּכָ+ה",
+          "form": "בְרוּכָ֫+ה",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "s.20.24: the course writes בְּרוּכָה."
@@ -6122,9 +6126,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "בָרוּכ",
+          "form": "בָרוּ֫כ",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "s.20.23: the course writes בָּרוּךְ."
@@ -6151,7 +6159,7 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "מְרַחֶפֶת",
+          "form": "מְרַחֶ֫פֶת",
           "status": "given",
           "steps": []
         }
@@ -6180,9 +6188,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "צֹעֲקִ+ים",
+          "form": "צֹעֲקִ֫+ים",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "s.05.32: the course writes צֹעֲקִים."
@@ -6209,9 +6221,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "מִתְהַלֵּכ",
+          "form": "מִתְהַלֵּ֫כ",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "s.03.18: the course writes מִתְהַלֵּךְ."
@@ -6235,9 +6251,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "כַבֵּד",
+          "form": "כַבֵּ֫ד",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "s.11.18: the course writes כַּבֵּד."
@@ -6261,9 +6281,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "סְפֹד",
+          "form": "סְפֹ֫ד",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "s.20.22: the course writes סְפוֹד."
@@ -6290,12 +6314,15 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "וָ+אֵ+חָבֵא",
+          "form": "וָ+אֵ+חָבֵ֫א",
           "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-wayyiqtol",
               "branch": "alef"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -6324,7 +6351,7 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "וַ+תֹּ+אמֶר",
+          "form": "וַ+תֹּ֫+אמֶר",
           "status": "given",
           "steps": [
             {
@@ -6361,12 +6388,15 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "וַ+תְּ+דַבֵּרְ+נָה",
+          "form": "וַ+תְּ+דַבֵּ֫רְ+נָה",
           "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-wayyiqtol",
               "branch": "double"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -6398,7 +6428,7 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "וַ+יֹּ+אמֶר",
+          "form": "וַ+יֹּ֫+אמֶר",
           "status": "given",
           "steps": [
             {
@@ -6435,12 +6465,15 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "וַ+יִּ+שְׁמְע+וּ",
+          "form": "וַ+יִּ+שְׁמְע+וּ֫",
           "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-wayyiqtol",
               "branch": "double"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -6472,12 +6505,15 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "וַ+תְּ+דַבֵּרְ+נָה",
+          "form": "וַ+תְּ+דַבֵּ֫רְ+נָה",
           "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-wayyiqtol",
               "branch": "double"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -6509,7 +6545,7 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "וַ+יֹּ+אמֶר",
+          "form": "וַ+יֹּ֫+אמֶר",
           "status": "given",
           "steps": [
             {
@@ -6543,11 +6579,14 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "וְ+אָהַבְ+תָּ",
+          "form": "וְ+אָהַבְ+תָּ֫",
           "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-dagesh-lene"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -6576,9 +6615,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "וְ+הָי+וּ",
+          "form": "וְ+הָי+וּ֫",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "s.12.20: the course writes וְהָיוּ."
@@ -6605,9 +6648,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "וְ+הָיָה",
+          "form": "וְ+הָיָ֫ה",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "s.14.16: the course writes וְהָיָה."
@@ -6634,11 +6681,14 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "וְ+אָהַבְ+תָּ",
+          "form": "וְ+אָהַבְ+תָּ֫",
           "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-dagesh-lene"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -6667,11 +6717,14 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "שָׁמַעְ+תִּי",
+          "form": "שָׁמַ֫עְ+תִּי",
           "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-dagesh-lene"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -6700,7 +6753,7 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "נָתַ+תָּ",
+          "form": "נָתַ֫+תָּ",
           "status": "given",
           "steps": [
             {
@@ -6708,6 +6761,9 @@
             },
             {
               "rule": "rule:hbo-assimilation"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -6736,9 +6792,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "עָשִׂי+ת",
+          "form": "עָשִׂ֫י+ת",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "s.04.27: the course writes עָשִׂית."
@@ -6765,9 +6825,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "הָיְתָ+ה",
+          "form": "הָיְתָ֫+ה",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "s.02.15: the course writes הָיְתָה."
@@ -6794,9 +6858,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "כִלּ+וּ",
+          "form": "כִלּ+וּ֫",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "s.08.32: the course writes כִּלּוּ."
@@ -6823,9 +6891,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "קָרָא",
+          "form": "קָרָ֫א",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "s.01.29: the course writes קָרָא."
@@ -6852,11 +6924,14 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "אֹ+כַל",
+          "form": "אֹ+כַ֫ל",
           "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-quiescent-alef"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -6888,9 +6963,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "תְ+בַקֵּשׁ",
+          "form": "תְ+בַקֵּ֫שׁ",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "s.09.36: the course writes תְּבַקֵּשׁ."
@@ -6923,9 +7002,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "יִ+רְאֶה",
+          "form": "יִ+רְאֶ֫ה",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "s.07.39: the course writes יִרְאֶה."
@@ -6955,9 +7038,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "תָ+לִינִ+י",
+          "form": "תָ+לִ֫ינִ+י",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "s.13.23: the course writes תָּלִינִי."
@@ -6987,9 +7074,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "יִ+שְׁמְע+וּ",
+          "form": "יִ+שְׁמְע+וּ֫",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "s.11.12: the course writes יִשְׁמְעוּ."
@@ -7016,9 +7107,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "רְאִ+י",
+          "form": "רְאִ֫+י",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "s.09.16: the course writes רְאִי."
@@ -7045,9 +7140,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "שְׁת+וּ",
+          "form": "שְׁת+וּ֫",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "s.08.15: the course writes שְׁתוּ."
@@ -7074,9 +7173,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "שְׁתֵה",
+          "form": "שְׁתֵ֫ה",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "s.08.14: the course writes שְׁתֵה."
@@ -7103,12 +7206,15 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "רוּח",
+          "form": "רוּ֫ח",
           "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-construct",
               "branch": "same"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -7134,9 +7240,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "טוֹבָ+ה",
+          "form": "טוֹבָ֫+ה",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "s.02.14: the course writes טוֹבָה."
@@ -7160,9 +7270,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "טוֹבִ+ים",
+          "form": "טוֹבִ֫+ים",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "s.02.28: the course writes טוֹבִים."
@@ -7189,12 +7303,15 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "אֶ+שְׁמַע",
+          "form": "אֶ+שְׁמַ֫ע",
           "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-prefix-alef",
               "branch": "qal"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -7223,11 +7340,14 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "אֹ+כַל",
+          "form": "אֹ+כַ֫ל",
           "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-quiescent-alef"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -7259,7 +7379,7 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "וַ+יֹּ+אמֶר",
+          "form": "וַ+יֹּ֫+אמֶר",
           "status": "given",
           "steps": [
             {
@@ -7293,12 +7413,15 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "וָ+אֵ+חָבֵא",
+          "form": "וָ+אֵ+חָבֵ֫א",
           "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-wayyiqtol",
               "branch": "alef"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -7327,12 +7450,15 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "הַ+יּוֹם",
+          "form": "הַ+יּוֹ֫ם",
           "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-article",
               "branch": "double"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -7361,12 +7487,15 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "הָ+אוֹר",
+          "form": "הָ+אוֹ֫ר",
           "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-article",
               "branch": "alef"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -7392,11 +7521,14 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "הַ+אַתָּה",
+          "form": "הַ+אַתָּ֫ה",
           "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-interrogative"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -7428,11 +7560,14 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "בְ+שֶׁ+לְּ+מִי",
+          "form": "בְ+שֶׁ+לְּ+מִ֫י",
           "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-relative"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -7461,7 +7596,7 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "הָ+אָרֶץ",
+          "form": "הָ+אָ֫רֶץ",
           "status": "given",
           "steps": [
             {
@@ -7499,12 +7634,15 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "הֶ+הָרִים",
+          "form": "הֶ+הָרִ֫ים",
           "status": "pinned",
           "steps": [
             {
               "rule": "rule:hbo-article",
               "branch": "he"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -7533,7 +7671,7 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "הָ+הָר",
+          "form": "הָ+הָ֫ר",
           "status": "given",
           "steps": [
             {
@@ -7543,6 +7681,9 @@
             {
               "rule": "rule:hbo-article",
               "branch": "stressed"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -7571,12 +7712,15 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "לֵ+אמֹר",
+          "form": "לֵ+אמֹ֫ר",
           "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-quiescent-alef",
               "branch": "prefix"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -7602,11 +7746,14 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "לַ+יהוָה",
+          "form": "לַ+יהוָ֫ה",
           "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-qere"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -7638,7 +7785,7 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "וִ+יחֻנֶּ+ךָּ",
+          "form": "וִ+יחֻנֶּ֫+ךָּ",
           "status": "pinned",
           "steps": [
             {
@@ -7678,12 +7825,15 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "וֶ+הְיֵה",
+          "form": "וֶ+הְיֵ֫ה",
           "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-conjunction",
               "branch": "he"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -7712,7 +7862,7 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "וּ+בֹקֶר",
+          "form": "וּ+בֹ֫קֶר",
           "status": "given",
           "steps": [
             {
@@ -7746,12 +7896,15 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "וַ+אֲגַדְּלָה",
+          "form": "וַ+אֲגַדְּלָ֫ה",
           "status": "pinned",
           "steps": [
             {
               "rule": "rule:hbo-conjunction",
               "branch": "hataf"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -7780,7 +7933,7 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "לִ+שְׁתּוֹת",
+          "form": "לִ+שְׁתּוֹ֫ת",
           "status": "given",
           "steps": [
             {
@@ -7789,6 +7942,9 @@
             },
             {
               "rule": "rule:hbo-dagesh-lene"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -7817,12 +7973,15 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "בַ+אֲדָמָה",
+          "form": "בַ+אֲדָמָ֫ה",
           "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-preposition",
               "branch": "hataf"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -7848,7 +8007,7 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "מִ+מִּצְרַיִם",
+          "form": "מִ+מִּצְרַ֫יִם",
           "status": "given",
           "steps": [
             {
@@ -7884,7 +8043,7 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "וַ+יַּ+בְדֵּל",
+          "form": "וַ+יַּ+בְדֵּ֫ל",
           "status": "given",
           "steps": [
             {
@@ -7893,6 +8052,9 @@
             },
             {
               "rule": "rule:hbo-dagesh-lene"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -7921,7 +8083,7 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "יָדַעַ+תְּ",
+          "form": "יָדַעַ֫+תְּ",
           "status": "given",
           "steps": [
             {
@@ -7930,6 +8092,9 @@
             {
               "rule": "rule:hbo-guttural",
               "branch": "helping-vowel"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -7961,7 +8126,7 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "אַרְאֶ+ךָּ",
+          "form": "אַרְאֶ֫+ךָּ",
           "status": "pinned",
           "steps": [
             {
@@ -7994,7 +8159,7 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "נָתַ+תָּ",
+          "form": "נָתַ֫+תָּ",
           "status": "given",
           "steps": [
             {
@@ -8002,6 +8167,9 @@
             },
             {
               "rule": "rule:hbo-assimilation"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -8027,12 +8195,15 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "אֶת",
+          "form": "אֶ֫ת",
           "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-maqaf",
               "branch": "tsere"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -8064,7 +8235,7 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "כָל",
+          "form": "כָ֫ל",
           "status": "given",
           "steps": [
             {
@@ -8074,6 +8245,9 @@
             {
               "rule": "rule:hbo-maqaf",
               "branch": "holem"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -8098,9 +8272,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "שָׁמַרְ+נוּ",
+          "form": "שָׁמַ֫רְ+נוּ",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "Constructed (no token of the course writes it): שָׁמַרְנוּ (JM P2 קָטַלְנוּ)."
@@ -8124,11 +8302,14 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "שְׁמַרְ+תֶּם",
+          "form": "שְׁמַרְ+תֶּ֫ם",
           "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-dagesh-lene"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -8154,11 +8335,14 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "שְׁמַרְ+תֶּן",
+          "form": "שְׁמַרְ+תֶּ֫ן",
           "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-dagesh-lene"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -8183,9 +8367,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "נִ+שְׁמֹר",
+          "form": "נִ+שְׁמֹ֫ר",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "Constructed (no token of the course writes it): נִשְׁמֹר (JM P2 נִקְטֹל)."
@@ -8209,9 +8397,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "תִ+שְׁמֹר",
+          "form": "תִ+שְׁמֹ֫ר",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "Constructed (no token of the course writes it): תִּשְׁמֹר (JM P2 תִּקְטֹל)."
@@ -8235,9 +8427,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "תִ+שְׁמֹרְ+נָה",
+          "form": "תִ+שְׁמֹ֫רְ+נָה",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "Constructed (no token of the course writes it): תִּשְׁמֹרְנָה (JM P2 תִּקְטֹלְנָה): branches 3fp and fp."
@@ -8261,12 +8457,15 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "וַ+נִּ+שְׁמֹר",
+          "form": "וַ+נִּ+שְׁמֹ֫ר",
           "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-wayyiqtol",
               "branch": "double"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -8293,12 +8492,15 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "וַ+תִּ+שְׁמֹר",
+          "form": "וַ+תִּ+שְׁמֹ֫ר",
           "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-wayyiqtol",
               "branch": "double"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -8325,12 +8527,15 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "וַ+תִּ+שְׁמְרִ+י",
+          "form": "וַ+תִּ+שְׁמְרִ֫+י",
           "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-wayyiqtol",
               "branch": "double"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -8355,9 +8560,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "שְׁמֹרְ+נָה",
+          "form": "שְׁמֹ֫רְ+נָה",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "Constructed (no token of the course writes it): שְׁמֹרְנָה (JM P2 קְטֹלְנָה)."
@@ -8378,9 +8587,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "שֹׁמְר+וֹת",
+          "form": "שֹׁמְר+וֹ֫ת",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "Constructed (no token of the course writes it): שֹׁמְרוֹת (JM § 50g)."
@@ -8402,9 +8615,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "שְׁמוּרִ+ים",
+          "form": "שְׁמוּרִ֫+ים",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "Constructed (no token of the course writes it): שְׁמוּרִים (JM § 50c)."
@@ -8428,11 +8645,14 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "וְ+שָׁמַרְ+תִּי",
+          "form": "וְ+שָׁמַרְ+תִּ֫י",
           "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-dagesh-lene"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -8458,9 +8678,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "וְ+שָׁמַרְ+נוּ",
+          "form": "וְ+שָׁמַ֫רְ+נוּ",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "Constructed (no token of the course writes it): וְשָׁמַרְנוּ."
@@ -8485,11 +8709,14 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "וְ+שָׁמַרְ+תּ",
+          "form": "וְ+שָׁמַ֫רְ+תּ",
           "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-dagesh-lene"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -8516,7 +8743,7 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "וּ+שְׁמַרְ+תֶּם",
+          "form": "וּ+שְׁמַרְ+תֶּ֫ם",
           "status": "given",
           "steps": [
             {
@@ -8525,6 +8752,9 @@
             },
             {
               "rule": "rule:hbo-dagesh-lene"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -8551,7 +8781,7 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "וּ+שְׁמַרְ+תֶּן",
+          "form": "וּ+שְׁמַרְ+תֶּ֫ן",
           "status": "given",
           "steps": [
             {
@@ -8560,6 +8790,9 @@
             },
             {
               "rule": "rule:hbo-dagesh-lene"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -8586,9 +8819,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "וְ+שָׁמְרָ+ה",
+          "form": "וְ+שָׁמְרָ֫+ה",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "Constructed (no token of the course writes it): וְשָׁמְרָה."
@@ -8611,12 +8848,15 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "אֲ+דַבֵּר",
+          "form": "אֲ+דַבֵּ֫ר",
           "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-prefix-alef",
               "branch": "shewa"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -8638,9 +8878,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "טוֹב+וֹת",
+          "form": "טוֹב+וֹ֫ת",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "Constructed (no token of the course writes it): טוֹבוֹת (JM § 89)."
@@ -8667,12 +8911,16 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "בְ+גַן",
+          "form": "בְ+גַ֫ן",
           "status": "given",
-          "steps": [],
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ],
           "alternatives": [
             {
-              "form": "בַ+גָּן",
+              "form": "בַ+גָּ֫ן",
               "steps": [
                 {
                   "rule": "rule:hbo-article",
@@ -8685,6 +8933,9 @@
                 {
                   "rule": "rule:hbo-preposition",
                   "branch": "article"
+                },
+                {
+                  "rule": "rule:hbo-stress"
                 }
               ]
             }
@@ -8715,7 +8966,7 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "לִ+יבֵמֶת",
+          "form": "לִ+יבֵ֫מֶת",
           "status": "given",
           "steps": [
             {
@@ -8725,11 +8976,11 @@
           ],
           "alternatives": [
             {
-              "form": "לָ+יְבֵמֶת",
+              "form": "לָ+יְבֵ֫מֶת",
               "steps": []
             },
             {
-              "form": "לַ+יְּבֵמֶת",
+              "form": "לַ+יְּבֵ֫מֶת",
               "steps": [
                 {
                   "rule": "rule:hbo-article",
@@ -8768,9 +9019,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "אֱמֹר",
+          "form": "אֱמֹ֫ר",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "the I-alef imperative: אֱמֹר (JM § 73); REVIEW (closed-first track)."
@@ -8797,9 +9052,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "אֱכֹל",
+          "form": "אֱכֹ֫ל",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "the I-alef imperative: אֱכֹל (JM § 73); REVIEW (closed-first track)."
@@ -8826,9 +9085,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "עֲלֵה",
+          "form": "עֲלֵ֫ה",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "a III-he imperative after ע: עֲלֵה (JM § 79); REVIEW (closed-first track)."
@@ -8855,9 +9118,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "הֱיֵה",
+          "form": "הֱיֵ֫ה",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "a III-he imperative after ה: הֱיֵה (JM § 79); REVIEW (closed-first track)."
@@ -8887,7 +9154,7 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "הָ+עִירָ+ה",
+          "form": "הָ+עִירָ֫+ה",
           "status": "given",
           "steps": [
             {
@@ -8896,6 +9163,9 @@
             },
             {
               "rule": "rule:hbo-directional"
+            },
+            {
+              "rule": "rule:hbo-stress"
             }
           ]
         }
@@ -8917,7 +9187,7 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "יְהוָה",
+          "form": "יְהוָ֫ה",
           "status": "given",
           "free": [
             "יְהֹוָה"
@@ -8967,9 +9237,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "אֹתִ+י",
+          "form": "אֹתִ֫+י",
           "status": "listed",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "אֹתִי (JM § 103; the et stems listed, REVIEW)."
@@ -8993,9 +9267,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "אֹתְ+ךָ",
+          "form": "אֹתְ+ךָ֫",
           "status": "listed",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "אֹתְךָ (JM § 103; the et stems listed, REVIEW)."
@@ -9019,9 +9297,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "אֹתָ+הּ",
+          "form": "אֹתָ֫+הּ",
           "status": "listed",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "אֹתָהּ (JM § 103; the et stems listed, REVIEW)."
@@ -9045,9 +9327,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "אֶתְ+כֶם",
+          "form": "אֶתְ+כֶ֫ם",
           "status": "listed",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "אֶתְכֶם (JM § 103; the et stems listed, REVIEW)."
@@ -9071,9 +9357,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "אֹתָ+ם",
+          "form": "אֹתָ֫+ם",
           "status": "listed",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "אֹתָם (JM § 103; the et stems listed, REVIEW)."
@@ -9097,9 +9387,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "ל+וֹ",
+          "form": "ל+וֹ֫",
           "status": "given",
-          "steps": []
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
         }
       },
       "note": "לוֹ: the preposition takes the suffix as a light preposition (JM § 103b)."
@@ -9123,12 +9417,138 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "בָ+ם",
+          "form": "בָ֫+ם",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "בָּם: the preposition takes the suffix as a light preposition (JM § 103b)."
+    },
+    {
+      "id": "realise/hbo/stress/segolate",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:melekh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "מֶ֫לֶך",
           "status": "given",
           "steps": []
         }
       },
-      "note": "בָּם: the preposition takes the suffix as a light preposition (JM § 103b)."
+      "note": "מֶלֶךְ méleḵ: a segolate's stress, marked in its form (the ole), stays on its first vowel."
+    },
+    {
+      "id": "realise/hbo/stress/ultima",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:davar",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "דָבָ֫ר",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "דָּבָר dāḇā́r: no mark, the last vowel."
+    },
+    {
+      "id": "realise/hbo/stress/unstressed-suffix",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:shama",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:qatal"
+          },
+          {
+            "lexeme": "lexeme:perf-1cp"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "שָׁמַ֫עְ+נוּ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "שָׁמַעְנוּ šāmáʿnû: -nû is marked unstressed (the mahapakh), so the stress stays before it."
+    },
+    {
+      "id": "realise/hbo/stress/suffix-after-shewa",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:nefesh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-2ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "נַפְשְׁ+ךָ֫",
+          "status": "pinned",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "נַפְשְׁךָ nap̄šəḵā́: -ḵā takes the stress after a shewa (JM § 94; REVIEW)."
     }
   ]
 }

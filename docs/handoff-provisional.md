@@ -74,12 +74,14 @@ The plan:
 2. **Annotation fixes:** אַחַת is ehad + fem; לְמַעַן is le + maan (maan is a **new** lexeme); אֵין in a bound context.
 3. **Pause and maqaf:** rewrites on the token's `context`.
 4. **Prepositions with suffixes:** two suffix classes, plus a stem for ʿim and ʾēt.
-5. **Vowel reduction:** needs a stress decision first.
+5. **Vowel reduction:** stress is computed now (docs/rules/hbo.md, Stress); the reduction that reads it is next.
 6. **Noun classes:** segolates, geminates.
 7. **Weak verbs:** from Van Pelt & Pratico's *Charts*.
 8. **Prune** after each piece.
 
 ## The owner's answers (2026-12-04)
+
+- hbo stress: computed, with an option to override by a cantillation mark, as Phonikud does. Done (docs/rules/hbo.md, Stress): the ole marks a stressed vowel, the mahapakh an unstressed suffix (both REVIEW).
 
 - Order: the small languages first (apc colours and 7abibi, es tener que, grc aorist), then apc's broken plurals, then hbo.
 - es *tener que*: first words + `rule:tener-que`; then, on reflection, a lexeme whose form is its parts (ADR 0145's listed item: `form: {parts, inflects}`). Done.
@@ -89,7 +91,6 @@ The plan:
 ## Open questions for the owner (unanswered as of this handoff)
 
 - **hbo:**
-  - Should stress be a sign in the notation, or computed by the rules? I lean towards computing it.
   - Is it fine for plurals like bāttîm, bānîm and ʾănāšîm to stay irregular?
   - Should hbo go first, or the small languages?
 - **apc:**

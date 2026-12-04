@@ -81,6 +81,8 @@ correspondences: []
 spell:
   from: lexical
   rules:
+    # The stress marks (the notation's `stress`) are never written.
+    - {find: "[\u05AB \u05A4]", to: ""}
     # A long vowel written with or without its vowel letter, free, and the 2ms -tā as -tâ (as the vocalized layer, below).
     - {find: "ו\u05B9", after: "[א-ת][\u05BC\u05C1\u05C2]*", to: "ו\u05B9", alternatives: [{id: defective, to: "\u05B9"}]}
     - {find: "\u05B9", after: "[א-הז-ת][\u05BC\u05C1\u05C2]*", to: "\u05B9", alternatives: [{id: plene, to: "ו\u05B9"}]}
@@ -109,6 +111,8 @@ annotations:
       from: lexical
       sets: {NB: "[זטילמנסצקש]", GF: "[חע]", CL: "[ב-ת]"}
       rules:
+        # The stress marks (the notation's `stress`) are never written.
+        - {find: "[\u05AB \u05A4]", to: ""}
         # A final letter where a letter follows (a suffix joined), a medial one at a word's end.
         - {find: "[ךםןףץ]", before: "[\u05B0-\u05C2]*[א-ת]", map: {ך: כ, ם: מ, ן: נ, ף: פ, ץ: צ}}
         - {find: "[כמנפצ]", after: "[א-ת][\u05B0-\u05C2]*", before: "[\u05B0-\u05C2]*$", map: {כ: ך, מ: ם, נ: ן, פ: ף, צ: ץ}}

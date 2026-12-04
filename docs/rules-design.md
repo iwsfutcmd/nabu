@@ -753,7 +753,9 @@ nesiga, maqaf); free forms of a cell (`LexemeForm.free`, `Realisation.free`, `Re
 allomorphs (`Allomorph.free`, `Realisation.alternatives`, the token's other allomorphs chosen again around one: chg,
 hbo), one mechanism each, unified in the hbo merge; an allomorph's condition may read its token's base (hbo's suffix
 series); `LexemeForm.before` (a stem that holds only before a suffix) and a form with no `feats`; accent rules (an
-`accent` rewrite reading the notation's `prosody`: grc); a `spell` that reads the form decomposed (`decompose`: grc) or
+`accent` rewrite reading the notation's `prosody`: grc; `accent: stress` reading the notation's `stress`, a stress
+computed on the last nucleus unless a mark in the form overrides it or a mark sets a suffix outside it: hbo,
+2026-12-04, packages/core/src/lexicon/stress.ts); a `spell` that reads the form decomposed (`decompose`: grc) or
 keeps its boundaries for its rules (`boundaries`: chg's half-space); `unmarked` in language.yaml (values the course
 uses from the start and never introduces, read as taught where a paradigm's cells are listed: es, sk; bar declares
 none, so its present cells do not ship yet).

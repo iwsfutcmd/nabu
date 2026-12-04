@@ -277,8 +277,40 @@ unaccounted).
 - The free spellings: `spirant`, `dagesh-conjunctive` and `waw-before-stress` accept a pointing the context decides.
 - The 77 spelling-only copies prune kept; the regularised הָלַךְ forms; paradigm cells no token writes are the rules'
   word (a weak verb's rare cell may be wrongly pointed; its letters, which grading keys, are mostly right).
-- Not done: noun plural and construct rules (all pinned), the weak verbs' rarer stems (pinned), stress, the
+- Not done: noun plural and construct rules (all pinned), the weak verbs' rarer stems (pinned), the
   energic beyond the four tokens (a stem with its energic nun), Khan's phonetics (the readings, untouched).
+
+## Stress (2026-12-04)
+
+The owner's ruling: stress is computed, and a form may override it with a cantillation mark, as Phonikud marks
+stress. The notation's `stress` names two marks, written as escapes: the ole (U+05AB) marks a stressed vowel, and the
+mahapakh (U+05A4) marks a suffix that never takes the stress, from the letter it sits on. Both choices of mark are
+Claude's (REVIEW). The last rule of `phonology`, `rule:hbo-stress` (`accent: stress`), places the stress:
+
+- what follows the last letter that carries the mahapakh is unstressed;
+- before that cut, the stress falls on the last ole (an ole on a letter with no vowel stresses the vowel before it);
+- with no ole, it falls on the last nucleus: a letter with a vowel sign (hiriq to qubbuts; shewa and the hatafs
+  are not nuclei), or a shureq (וּ) after a letter with no vowel;
+- every mark is then taken off, and the ole is left on the stressed vowel.
+
+A form whose stress is not final carries the ole in the lexicon: the segolates (מֶ֫לֶךְ, אֶ֫רֶץ, נַ֫עַל, the -et
+feminines מוֹלֶ֫דֶת, יְבֵ֫מֶת), the dual -ayim, and the stored stems before the directional -â and the energic -ekkā.
+The mahapakh marks the unstressed suffixes: the perfect's -tî, -tā, -nû; the suffixed pronouns -nû, -nî, -ḵā (after
+a vowel), -hû, -êhā; the -nâ of the feminine plural; and the -î and -û of the imperfect after a long vowel (תָּשׁ֫וּבוּ).
+The weqatal's -tî and -tā take the stress (JM § 43): their stressed allomorphs come first, on Tense=Fut. The
+wayyiqtol's stress drawn back (JM § 47) is an ole on the prefix's vowel in the templates that retract (hollow, i-yod,
+iii-he, the alef verbs); the qal hollow perfect's -â and -û are unstressed (שָׁ֫בָה, קָ֫מוּ). Patterns ignore both
+marks unless they name them, and a rewrite keeps them where they stood. The spellings take them off (the first
+rule of both `spell`s): what a learner reads has no cantillation.
+
+Checked against every token's pinned `tiberian` reading (the acute): 3,163 agree, 32 do not. Of those, the rules are
+right and the reading wrong in most: closed-first readings drafted with no accent read the last syllable (cf05
+בָּאוּ bāʾû, cf02 אֵלֶּה ʾēlleh, cf07 וַיָּבֹאוּ wayyāḇôʾû), and u16's רַחֲמֶיהָ raḥămêhā (1 Kgs 3:26, a
+postpositive pashta). The rest are pausal tokens with no `context: pause` label (אָתָּה ʾā́ttâ, אָנֹכִי ʾānṓḵî,
+וַיָּשָׁב), which a pause rule would take, and the guttural's helping vowel in יָדַ֫עַתְּ. The readings were left as
+they are: a person should check them against the Codex.
+
+Not done: the vowel reduction that reads the stress (pretonic and propretonic), and the pausal stress.
 
 ## Sources
 

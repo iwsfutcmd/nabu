@@ -34,6 +34,7 @@ import {
   type Unit,
 } from "./realise-pattern.ts";
 import { accentuate, compileProsody, type AccentMode, type CompiledProsody } from "./accent.ts";
+import { compileStress, placeStress, type CompiledStress } from "./stress.ts";
 
 type Condition = RealisationRule["when"];
 
@@ -210,9 +211,11 @@ export interface CompiledLanguage {
   /** Each lexeme's own values (`Condition.own`): what its entry stores, else what a default gives. */
   readonly own: ReadonlyMap<string, UdFeatures>;
   /** The rewrite rules, in order, each with the condition on the token's base it holds of (`when`); an accent rule has `accent` in place of `rewrite`. */
-  readonly phonology: readonly { readonly rewrite?: CompiledRewrite; readonly accent?: { readonly id: RuleId; readonly branch: string | undefined; readonly mode: AccentMode }; readonly when: Condition | undefined }[];
+  readonly phonology: readonly { readonly rewrite?: CompiledRewrite; readonly accent?: { readonly id: RuleId; readonly branch: string | undefined; readonly mode: AccentMode | "stress" }; readonly when: Condition | undefined }[];
   /** The notation's prosody, where it declares one (accent rules read it). */
   readonly prosody?: CompiledProsody;
+  /** The notation's stress, where it declares one (the stress rule reads it). */
+  readonly stress?: CompiledStress;
   /** Patterns of conditions (`endsIn`), compiled once. */
   readonly patterns: ReadonlyMap<string, Pattern>;
 }
@@ -316,6 +319,12 @@ export const compileLanguage = (declared: LanguageDeclaration, lexicon: Lexicon)
   if (!notationResult.ok) return err(notationResult.error);
   const notation = notationResult.value;
   let prosody: CompiledProsody | undefined;
+  let stress: CompiledStress | undefined;
+  if (declared.notation?.stress !== undefined) {
+    const made = compileStress(declared.notation.stress);
+    if (made.ok) stress = made.value;
+    else return err(made.error);
+  }
   if (declared.notation?.prosody !== undefined) {
     const made = compileProsody(declared.notation.prosody);
     if (made.ok) prosody = made.value;
@@ -427,13 +436,13 @@ export const compileLanguage = (declared: LanguageDeclaration, lexicon: Lexicon)
     ruleIds.add(r.source.id);
   }
 
-  const phonology: { rewrite?: CompiledRewrite; accent?: { id: RuleId; branch: string | undefined; mode: AccentMode }; when: Condition | undefined }[] = [];
+  const phonology: { rewrite?: CompiledRewrite; accent?: { id: RuleId; branch: string | undefined; mode: AccentMode | "stress" }; when: Condition | undefined }[] = [];
   (declared.phonology ?? []).forEach((rw, n) => {
     const where = `phonology[${n}] ${rw.id}${rw.branch === undefined ? "" : `|${rw.branch}`}`;
     if (rw.accent !== undefined) {
       // An accent rule: it reads the notation's prosody, and has no pattern of its own.
       if (rw.find !== undefined || rw.to !== undefined || rw.map !== undefined || rw.before !== undefined || rw.after !== undefined || rw.at !== undefined) errors.push(`${where}: an accent rule has no find, to, map, before, after or at`);
-      if (declared.notation?.prosody === undefined) errors.push(`${where}: an accent rule needs the notation's prosody`);
+      if (rw.accent === "stress" ? declared.notation?.stress === undefined : declared.notation?.prosody === undefined) errors.push(`${where}: ${rw.accent === "stress" ? "a stress rule needs the notation's stress" : "an accent rule needs the notation's prosody"}`);
       conditionPatterns(where, rw.when);
       phonology.push({ accent: { id: rw.id, branch: rw.branch, mode: rw.accent }, when: rw.when });
       return;
@@ -468,7 +477,7 @@ export const compileLanguage = (declared: LanguageDeclaration, lexicon: Lexicon)
   if (errors.length > 0) return err(errors);
   const own = new Map<string, UdFeatures>();
   for (const lexeme of lexicon.lexemes) own.set(lexeme.id, ownOf(declared, lexeme));
-  return ok({ declared, notation, lexemes, rootClasses, stems, rules, own, phonology, patterns, ...(prosody !== undefined && { prosody }) });
+  return ok({ declared, notation, lexemes, rootClasses, stems, rules, own, phonology, patterns, ...(prosody !== undefined && { prosody }), ...(stress !== undefined && { stress }) });
 };
 
 // ------------------------------------------------------------------------------------------------
@@ -574,11 +583,14 @@ const stemOf = (lang: CompiledLanguage, choice: StemChoice, base: RadicalForm, c
   return err({ kind: "template", stem: ids.join(","), root: root ?? "" });
 };
 
+/** Whether a letter carries no mark but, perhaps, the stress marks. */
+const unmarked = (lang: CompiledLanguage, marks: readonly string[]): boolean => marks.every((m) => lang.notation.prosodic.has(m));
+
 /** Whether a bare letter is a long vowel's length letter: a letter long vowels end in, after a vowel. */
 const isLength = (lang: CompiledLanguage, units: readonly Unit[], k: number): boolean => {
   const u = units[k];
   const before = units.slice(0, k).findLast((x) => x.kind === "letter");
-  return u !== undefined && u.kind === "letter" && u.marks.length === 0 && lang.notation.lengthLetters.has(u.base) && before !== undefined && before.kind === "letter" && before.marks.some((m) => lang.notation.vowelSlot.has(m) && m !== lang.notation.none);
+  return u !== undefined && u.kind === "letter" && unmarked(lang, u.marks) && lang.notation.lengthLetters.has(u.base) && before !== undefined && before.kind === "letter" && before.marks.some((m) => lang.notation.vowelSlot.has(m) && m !== lang.notation.none);
 };
 
 /**
@@ -601,8 +613,9 @@ const join = (lang: CompiledLanguage, left: readonly Unit[], right: readonly Uni
   if (first !== undefined && first.kind === "letter" && isCarrier(first) && end.kind === "letter") {
     out[last] = { kind: "letter", base: end.base, marks: withVowel(lang.notation, end.marks, first.marks) };
     rest = rest.slice(1);
-  } else if (side === "suffix" && end.kind === "letter" && end.marks.length === 0 && lang.notation.none !== undefined && !isLength(lang, out, last) && first?.kind === "letter") {
-    out[last] = { kind: "letter", base: end.base, marks: [lang.notation.none] };
+  } else if (side === "suffix" && end.kind === "letter" && unmarked(lang, end.marks) && lang.notation.none !== undefined && !isLength(lang, out, last) && first?.kind === "letter") {
+    // A bare letter (its stress marks aside) before a suffix's letter takes the sign of no vowel.
+    out[last] = { kind: "letter", base: end.base, marks: [...end.marks, lang.notation.none].sort() };
   }
   return rest.length === 0 ? out : [...out, BOUNDARY, ...rest];
 };
@@ -811,8 +824,8 @@ const rewrite = (lang: CompiledLanguage, units: readonly Unit[], base: Lexeme, c
   for (const { rewrite: rw, accent, when } of lang.phonology) {
     if (when !== undefined && !conditionHolds(lang, when, base, cell, blocking, context, present)) continue;
     if (accent !== undefined) {
-      if (lang.prosody === undefined) continue;
-      const placed = accentuate(current, accent.mode, lang.prosody);
+      const placed = accent.mode === "stress" ? (lang.stress === undefined ? undefined : placeStress(current, lang.stress)) : lang.prosody === undefined ? undefined : accentuate(current, accent.mode, lang.prosody);
+      if (placed === undefined) continue;
       if (placed.changed) steps.push(accent.branch === undefined ? { rule: accent.id } : { rule: accent.id, branch: accent.branch });
       current = placed.units;
       continue;

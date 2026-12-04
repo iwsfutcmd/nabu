@@ -214,10 +214,18 @@ def silent_zeros(lang: Language, sites: Iterable[Site], cli: CoreCli) -> set[tup
     for (ident, keys), answer in zip(by_base.items(), cli.batch(requests), strict=True):
         for k, r in zip(keys, _items(answer), strict=True):
             form[(ident, k)] = _realised(r)[0] if _merged(r) else None
+    # The notation's stress marks are the stress, never another word: a stored whole form leaves
+    # its stress unmarked where the rules mark a made one's (hbo's רַחֲמִים).
+    stress = _table(_table(_dumped(lang.declared).get("notation")).get("stress"))
+    prosodic = {str(m) for m in (stress.get("mark"), stress.get("unstressed")) if m}
+
+    def unstressed(f: str | None) -> str | None:
+        return None if f is None else "".join(c for c in f if c not in prosodic)
+
     silent: set[tuple[str, str, str]] = set()
     for (ident, zero, key), others in asked.items():
-        own = form.get((ident, key))
-        made = [form.get((ident, k)) for k in others]
+        own = unstressed(form.get((ident, key)))
+        made = [unstressed(form.get((ident, k))) for k in others]
         made = [f for f in made if f is not None]
         if own is not None and made and all(f == own for f in made):
             silent.add((ident, zero, key))
