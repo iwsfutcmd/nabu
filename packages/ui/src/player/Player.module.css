@@ -491,12 +491,15 @@
 }
 
 .answerRow {
-  min-block-size: 3.5rem;
+  /* As large as the bank (set by WordBank as it measures it), so placing tiles never pushes it on. */
+  min-block-size: max(3.5rem, var(--nabu-bank-size, 0px));
   padding-block: var(--nabu-space-2);
   border-block-end: 2px solid var(--nabu-color-line);
 }
 
 .tile {
+  /* A button's sizing, on a placed tile's slot (a span) too: the slot is the tile's exact size. */
+  box-sizing: border-box;
   min-block-size: 2.75rem;
   padding-block: var(--nabu-space-1);
   padding-inline: var(--nabu-space-3);
@@ -661,6 +664,11 @@
   .tileNumber {
     display: inline-block;
   }
+}
+
+/* A tile with no key now (past the ninth) keeps its number's room, unseen. */
+.tileNumber[data-unkeyed] {
+  visibility: hidden;
 }
 
 /* Match pairs */

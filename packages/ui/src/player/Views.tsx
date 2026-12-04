@@ -780,6 +780,20 @@ const WordBank = ({
               ];
     el?.focus({ preventScroll: true });
   });
+  // The answer row is kept as large as the bank (`--nabu-bank-size`), so it holds the bank's tiles
+  // without growing as they are placed: the bank never moves down the card under the learner's
+  // hand. In the bank's own block direction, so vertical banks keep their columns alike.
+  useLayoutEffect(() => {
+    const root = region.current;
+    const bank = root?.querySelector<HTMLElement>("[data-word-bank]");
+    if (root === null || bank === null || bank === undefined || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(([entry]) => {
+      const size = entry?.borderBoxSize[0]?.blockSize;
+      if (size !== undefined) root.style.setProperty("--nabu-bank-size", `${String(Math.ceil(size))}px`);
+    });
+    observer.observe(bank);
+    return () => observer.disconnect();
+  }, []);
   useShortcuts(
     props,
     (k) => {
@@ -887,12 +901,25 @@ const WordBank = ({
         >
           {ex.tiles.map((tile, i) => {
             const key = keys[i];
+            // Every tile and slot keeps room for a number, shown or not, so no tile moves as numbers
+            // come and go: a placed tile's slot keeps the width its number gave it.
+            const tileNumber = (
+              <span
+                className={styles.tileNumber}
+                aria-hidden="true"
+                data-tile-key={key === undefined ? undefined : key + 1}
+                data-unkeyed={key === undefined || undefined}
+              >
+                {number.format((key ?? Math.min(i, 8)) + 1)}
+              </span>
+            );
             return placed.has(i) ? (
               <span
                 key={i}
                 className={`${styles.tile} ${styles.tileSlot}`}
                 aria-hidden="true"
               >
+                {tileNumber}
                 <T text={tile} ruby={tileRuby} marks={props.marks} />
               </span>
             ) : (
@@ -911,15 +938,7 @@ const WordBank = ({
                 }
                 onClick={() => (glossable ? lookUp(i) : add(i, true))}
               >
-                {key !== undefined && (
-                  <span
-                    className={styles.tileNumber}
-                    aria-hidden="true"
-                    data-tile-key={key + 1}
-                  >
-                    {number.format(key + 1)}
-                  </span>
-                )}
+                {tileNumber}
                 <T text={tile} ruby={tileRuby} marks={props.marks} />
               </button>
             );
