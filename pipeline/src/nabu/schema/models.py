@@ -4889,9 +4889,9 @@ class Rewrite(BaseModel):
         str | None, Field(description="Required, but for an accent rule (`accent`).", min_length=1)
     ] = None
     accent: Annotated[
-        Literal["recessive", "persistent", "oxytone", "ultima", "stress"] | None,
+        Literal["recessive", "persistent", "oxytone", "ultima", "stress", "retract"] | None,
         Field(
-            description="In place of `find`: a rule that places the word's pitch accent by the notation's `prosody`, counting syllables from the word's end (Greek, CGCG 24). recessive: every accent goes, and an acute stands as far from the end as the last syllable allows (the third syllable, or the second where the last is long), no further back than the last syllable before the notation's `limit`; a long second-to-last syllable before a short last takes the circumflex. persistent: the form's last accent stays on its syllable as far as the last syllable allows (else on the third, or the second, from the end), every other accent goes; on the second-to-last syllable it is a circumflex where that is long and the last short, an acute where not; a form with no accent is left so. oxytone: a form with no accent takes an acute on its last syllable. ultima: every accent goes, and the last syllable takes a circumflex where it is long, an acute where it is short. stress (by the notation's `stress`, not its prosody): the stress placed as `LexicalStress` says, its mark left on that nucleus alone, every other stress or unstressed mark gone. Taken where it changes the form."
+            description="In place of `find`: a rule that places the word's pitch accent by the notation's `prosody`, counting syllables from the word's end (Greek, CGCG 24). recessive: every accent goes, and an acute stands as far from the end as the last syllable allows (the third syllable, or the second where the last is long), no further back than the last syllable before the notation's `limit`; a long second-to-last syllable before a short last takes the circumflex. persistent: the form's last accent stays on its syllable as far as the last syllable allows (else on the third, or the second, from the end), every other accent goes; on the second-to-last syllable it is a circumflex where that is long and the last short, an acute where not; a form with no accent is left so. oxytone: a form with no accent takes an acute on its last syllable. ultima: every accent goes, and the last syllable takes a circumflex where it is long, an acute where it is short. stress (by the notation's `stress`, not its prosody): the stress placed as `LexicalStress` says, its mark left on that nucleus alone, every other stress or unstressed mark gone. retract (after a stress rule): the stress mark moved to the nucleus before the stressed one (hbo's nesiga, and a word's pausal stress), where there is one. Taken where it changes the form."
         ),
     ] = None
     to: str | None = None
@@ -4902,8 +4902,8 @@ class Rewrite(BaseModel):
     beforeStress: Annotated[
         int | None,
         Field(
-            description="Where it holds only of a span whose first letter is the nucleus this many syllables before the stressed one (1 the pretonic, 2 the propretonic), as the notation's `stress` reads it: after the stress rule (`accent: stress`) has placed it.",
-            ge=1,
+            description="Where it holds only of a span whose first letter is the nucleus this many syllables before the stressed one (0 the stressed, 1 the pretonic, 2 the propretonic), as the notation's `stress` reads it: after the stress rule (`accent: stress`) has placed it.",
+            ge=0,
         ),
     ] = None
     when: Annotated[

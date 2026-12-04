@@ -155,7 +155,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: שׁוּב שְׁכָב׃
-      tokens: [{surface: שׁוּב, lexemes: [{lexeme: shuv, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: šûḇ}}, {surface: שְׁכָב, lexemes: [{lexeme: shakhav, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: šəḵāḇ}}]
+      tokens: [{surface: שׁוּב, lexemes: [{lexeme: shuv, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: šûḇ}}, {surface: שְׁכָב, lexemes: [{lexeme: shakhav, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: šəḵāḇ}, context: pause}]
       reverse: שוב שכב
   translations:
     en: |-
@@ -286,7 +286,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: דַּבֵּר כִּי שֹׁמֵעַ עַבְדֶּךָ׃
-      tokens: [{surface: דַּבֵּר, lexemes: [{lexeme: dibber, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: dabbēr}}, {surface: כִּי, lexeme: ki, readings: {tiberian: kî}}, {surface: שֹׁמֵעַ, lexemes: [{lexeme: shama, base: true}, {lexeme: ptc}, {lexeme: ms}], readings: {tiberian: šōmēaʿ}}, {surface: עַבְדֶּךָ, lexemes: [{lexeme: eved, surface: עַבְדֶּ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ʿaḇdéḵā}}]
+      tokens: [{surface: דַּבֵּר, lexemes: [{lexeme: dibber, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: dabbēr}}, {surface: כִּי, lexeme: ki, readings: {tiberian: kî}}, {surface: שֹׁמֵעַ, lexemes: [{lexeme: shama, base: true}, {lexeme: ptc}, {lexeme: ms}], readings: {tiberian: šōmēaʿ}}, {surface: עַבְדֶּךָ, lexemes: [{lexeme: eved, surface: עַבְדֶּ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ʿaḇdéḵā}, context: pause}]
       reverse: דבר כי (שמע|שומע) עבדך
   translations:
     en: |-
@@ -408,7 +408,7 @@ stories:
       forms:
         hbo-Hebr/tiberian:
           text: הִנֵּנִי׃
-          tokens: [{surface: הִנֵּנִי, lexemes: [{lexeme: hinneh, surface: הִנֵּ, base: true}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: hinnḗnî}}]
+          tokens: [{surface: הִנֵּנִי, lexemes: [{lexeme: hinneh, surface: הִנֵּ, base: true}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: hinnḗnî}, context: pause}]
       translations:
         en: “Here I am.”
   - line:
@@ -444,14 +444,14 @@ stories:
       forms:
         hbo-Hebr/tiberian:
           text: לֹא־קָרָאתִי שׁוּב שְׁכָב
-          tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ-}}, {surface: קָרָאתִי, lexemes: [{lexeme: qara, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: qārā́ʾṯî}}, {surface: שׁוּב, lexemes: [{lexeme: shuv, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: šûḇ}}, {surface: שְׁכָב, lexemes: [{lexeme: shakhav, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: šəḵāḇ}}]
+          tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ-}}, {surface: קָרָאתִי, lexemes: [{lexeme: qara, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: qārā́ʾṯî}}, {surface: שׁוּב, lexemes: [{lexeme: shuv, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: šûḇ}}, {surface: שְׁכָב, lexemes: [{lexeme: shakhav, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: šəḵāḇ}, context: pause}]
       translations:
         en: “I did not call; go back, lie down.”
   - line:
       forms:
         hbo-Hebr/tiberian:
           text: וַיֵּלֶךְ וַיִּשְׁכָּב׃
-          tokens: [{surface: וַיֵּלֶךְ, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: halakh, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyḗleḵ}}, {surface: וַיִּשְׁכָּב, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: shakhav, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyiškāḇ}}]
+          tokens: [{surface: וַיֵּלֶךְ, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: halakh, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyḗleḵ}}, {surface: וַיִּשְׁכָּב, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: shakhav, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyiškāḇ}, context: pause}]
       translations:
         en: So he went and lay down.
   - choose:
@@ -474,7 +474,7 @@ stories:
       forms:
         hbo-Hebr/tiberian:
           text: לֵךְ שְׁכָב וְהָיָה אִם־יִקְרָא אֵלֶיךָ וְאָמַרְתָּ דַּבֵּר יְהוָה כִּי שֹׁמֵעַ עַבְדֶּךָ
-          tokens: [{surface: לֵךְ, lexemes: [{lexeme: halakh, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: lēḵ}}, {surface: שְׁכָב, lexemes: [{lexeme: shakhav, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: šəḵāḇ}}, {surface: וְהָיָה, lexemes: [{lexeme: weqatal}, {lexeme: hayah, base: true}, {lexeme: perf-3ms}], readings: {tiberian: wəhāyâ}}, {surface: אִם, lexeme: im, readings: {tiberian: ʾim-}}, {surface: יִקְרָא, lexemes: [{lexeme: impf-3}, {lexeme: qara, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}], readings: {tiberian: yiqrāʾ}}, {surface: אֵלֶיךָ, lexemes: [{lexeme: el, surface: אֵלֶי, base: true, n: 6, head: 7, rel: case}, {lexeme: sfx-2ms, surface: ךָ, n: 7}], readings: {tiberian: ʾēlếḵā}}, {surface: וְאָמַרְתָּ, lexemes: [{lexeme: weqatal}, {lexeme: amar, base: true}, {lexeme: perf-2ms}], readings: {tiberian: wəʾāmartā}}, {surface: דַּבֵּר, lexemes: [{lexeme: dibber, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: dabbēr}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: כִּי, lexeme: ki, readings: {tiberian: kî}}, {surface: שֹׁמֵעַ, lexemes: [{lexeme: shama, base: true}, {lexeme: ptc}, {lexeme: ms}], readings: {tiberian: šōmēaʿ}}, {surface: עַבְדֶּךָ, lexemes: [{lexeme: eved, surface: עַבְדֶּ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ʿaḇdéḵā}}]
+          tokens: [{surface: לֵךְ, lexemes: [{lexeme: halakh, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: lēḵ}}, {surface: שְׁכָב, lexemes: [{lexeme: shakhav, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: šəḵāḇ}, context: pause}, {surface: וְהָיָה, lexemes: [{lexeme: weqatal}, {lexeme: hayah, base: true}, {lexeme: perf-3ms}], readings: {tiberian: wəhāyâ}}, {surface: אִם, lexeme: im, readings: {tiberian: ʾim-}}, {surface: יִקְרָא, lexemes: [{lexeme: impf-3}, {lexeme: qara, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}], readings: {tiberian: yiqrāʾ}}, {surface: אֵלֶיךָ, lexemes: [{lexeme: el, surface: אֵלֶי, base: true, n: 6, head: 7, rel: case}, {lexeme: sfx-2ms, surface: ךָ, n: 7}], readings: {tiberian: ʾēlếḵā}}, {surface: וְאָמַרְתָּ, lexemes: [{lexeme: weqatal}, {lexeme: amar, base: true}, {lexeme: perf-2ms}], readings: {tiberian: wəʾāmartā}}, {surface: דַּבֵּר, lexemes: [{lexeme: dibber, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: dabbēr}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: כִּי, lexeme: ki, readings: {tiberian: kî}}, {surface: שֹׁמֵעַ, lexemes: [{lexeme: shama, base: true}, {lexeme: ptc}, {lexeme: ms}], readings: {tiberian: šōmēaʿ}}, {surface: עַבְדֶּךָ, lexemes: [{lexeme: eved, surface: עַבְדֶּ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ʿaḇdéḵā}, context: pause}]
       translations:
         en: “Go, lie down; and if he calls you, say, ‘Speak, LORD, for your servant is listening.’”
   - line:
@@ -512,7 +512,7 @@ stories:
       forms:
         hbo-Hebr/tiberian:
           text: דַּבֵּר כִּי שֹׁמֵעַ עַבְדֶּךָ׃
-          tokens: [{surface: דַּבֵּר, lexemes: [{lexeme: dibber, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: dabbēr}}, {surface: כִּי, lexeme: ki, readings: {tiberian: kî}}, {surface: שֹׁמֵעַ, lexemes: [{lexeme: shama, base: true}, {lexeme: ptc}, {lexeme: ms}], readings: {tiberian: šōmēaʿ}}, {surface: עַבְדֶּךָ, lexemes: [{lexeme: eved, surface: עַבְדֶּ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ʿaḇdéḵā}}]
+          tokens: [{surface: דַּבֵּר, lexemes: [{lexeme: dibber, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: dabbēr}}, {surface: כִּי, lexeme: ki, readings: {tiberian: kî}}, {surface: שֹׁמֵעַ, lexemes: [{lexeme: shama, base: true}, {lexeme: ptc}, {lexeme: ms}], readings: {tiberian: šōmēaʿ}}, {surface: עַבְדֶּךָ, lexemes: [{lexeme: eved, surface: עַבְדֶּ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ʿaḇdéḵā}, context: pause}]
       translations:
         en: “Speak, for your servant is listening.”
   - choose:

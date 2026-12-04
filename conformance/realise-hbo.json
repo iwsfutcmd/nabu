@@ -9684,6 +9684,209 @@
         }
       },
       "note": "מְנוּחוֹת mənûḥôṯ, its pinned defective מְנֻחוֹת (Ps 23:2) passed over: a plural-ot feminine's -â gives way to -ôṯ, the qamets taken off its letter (∅ in `to`; JM § 97; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/pause/retract",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:atta"
+          }
+        ],
+        "context": [
+          "pause"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אָ֫תָּה",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            },
+            {
+              "rule": "rule:hbo-pause",
+              "branch": "retract"
+            },
+            {
+              "rule": "rule:hbo-pause",
+              "branch": "lengthening"
+            }
+          ]
+        }
+      },
+      "note": "אָ֫תָּה ʾā́ttā (Gen 3:11, at atnah): in pause the pronoun's stress moves back a syllable (class pause-retract, accent `retract`) and its patah, stressed now, lengthens (JM § 32c; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/pause/retract-penult",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:anokhi"
+          }
+        ],
+        "context": [
+          "pause"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אָנֹ֫כִי",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            },
+            {
+              "rule": "rule:hbo-pause",
+              "branch": "retract"
+            }
+          ]
+        }
+      },
+      "note": "אָנֹ֫כִי ʾānṓḵî (Gen 4:9, at silluq): in pause the pronoun's stress moves back onto its penult (class pause-retract; JM § 32c; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/pause/segolate",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:sheqer",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          }
+        ],
+        "context": [
+          "pause"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "שָׁ֫קֶר",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-pause",
+              "branch": "segolate"
+            }
+          ]
+        }
+      },
+      "note": "שָׁ֫קֶר šā́qer (Exod 20:16, silluq): in pause a segolate's stressed segol becomes qamets (branch segolate; JM § 32c; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/pause/lengthening",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:layla",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          }
+        ],
+        "context": [
+          "pause"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "לָ֫יְלָה",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-pause",
+              "branch": "lengthening"
+            }
+          ]
+        }
+      },
+      "note": "לָ֫יְלָה lā́ylā (Gen 1:5): in pause the stressed patah lengthens to qamets (branch lengthening; JM § 32c; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/pause/out-of-pause",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:layla",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "לַ֫יְלָה",
+          "status": "given",
+          "steps": []
+        }
+      },
+      "note": "לַ֫יְלָה láylā: out of pause, the patah stays (the pause rules read the token's context; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/nesiga",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:qara",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:qatal"
+          },
+          {
+            "lexeme": "lexeme:perf-3ms"
+          }
+        ],
+        "context": [
+          "nesiga"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "קָ֫רָא",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            },
+            {
+              "rule": "rule:hbo-nesiga"
+            }
+          ]
+        }
+      },
+      "note": "קָ֫רָא qā́rāʾ (Gen 1:5, before an accented first syllable): nesiga moves the stress back a syllable (accent `retract`; JM § 31c; REVIEW)."
     }
   ]
 }

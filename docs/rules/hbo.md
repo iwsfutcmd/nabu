@@ -122,11 +122,8 @@
 - A token's `context` (pause 3, nesiga 1) and **bound** (270 tokens: its pinned reading ends with the tiberian
   scheme's bound mark, a maqaf follows) reach the realiser (engine change E4): `rule:hbo-maqaf` shortens a last
   syllable's tsere and holem in a bound word (אֶת־, אֶל־, לֶךְ־, כָּל־: JM § 13).
-- The four labelled tokens are spelled as their unlabelled forms, so no pause rule was needed. **Pausal forms written
-  otherwise carry no label** (ADR 0135 labels context only where the spelling is the same). They are pinned: as free
-  variants beside the contextual form where the course writes both (אָתָּה, אָתְּ, חָרֶב, לָיְלָה, מָיִם, שָׁמָיִם, שָׁקֶר,
-  חָי, וַיִּשְׁכָּב, אָכָלְתָּ, and the stems before -ekā: אַרְצֶךָ, לְבָבֶךָ, עַבְדֶּךָ), alone where it writes only the
-  pausal one (תִּרְצָח, תִּנְאָף, אֶשְׁאָב, אֶחְסָר, שְׁכָב).
+- Pausal forms written otherwise are labelled `context: pause` too since 2026-12-04 (below, "Pause and nesiga"),
+  and the rules give them.
 
 ## Engine and compiler changes
 
@@ -271,8 +268,7 @@ unaccounted).
   the weqatal imperfective and future, 2026-11-29); `qatal` and `yiqtol` as zeros beside the vavs; `pl`, `du`, `cons` with no form of their own.
 - Every rule above, and the notation's two decisions: the shewa is one sign; a word's first begadkefat is written
   without its dagesh, the spelling's to add.
-- Whether pausal forms written otherwise should be labelled `context: pause` (a pause rule could then replace
-  about 20 pinned forms), and whether the unlisted article should be listed (80 tokens).
+- The pause rules and their two classes (below), and whether the unlisted article should be listed (80 tokens).
 - The jussive and cohortative cells: name the person, or accept them as pinned.
 - The free spellings: `spirant`, `dagesh-conjunctive` and `waw-before-stress` accept a pointing the context decides.
 - The 77 spelling-only copies prune kept; the regularised הָלַךְ forms; paradigm cells no token writes are the rules'
@@ -336,7 +332,33 @@ in one word (core's `morphs`) would keep it silent there, but that test changes 
 cv02's drafted גָּדוֹלִים (s.cv02.6) was a mistake the rule caught: Biblical Hebrew reduces it (הַגְּדֹלִים, Gen
 1:16). The line now reads גְּדוֹלִים gəḏôlîm; its clip is stale until hbo's audio is generated again.
 
-Not done: the pretonic lengthening, the pausal stress, and the noun classes beyond these.
+Not done: the pretonic lengthening and the noun classes beyond these.
+
+## Pause and nesiga (2026-12-04)
+
+The owner's ask: label the pausal tokens and let rules give their forms. 82 tokens now carry `context: pause`, each
+checked against the Codex (WLC 4.20): a word at atnah or silluq, or at zaqef or segolta where the Codex spells it
+pausal. One carries `context: nesiga` (קָ֫רָא לָיְלָה, Gen 1:5). Rules in `phonology` read the context (`when.context`;
+JM §§ 31c, 32; Lambdin § 37; all REVIEW):
+
+- `rule:hbo-pause|ekha`, before the stress: -ḵā after a shewa is -éḵā in pause (עַבְדֶּ֫ךָ beside עַבְדְּךָ).
+- `rule:hbo-nesiga` (`accent: retract`, after the stress rule): the stress moves back one syllable.
+- `rule:hbo-pause|retract`: in pause the stress of the pronouns of class `pause-retract` moves back (אָ֫תָּה, אָנֹ֫כִי).
+- `rule:hbo-pause|lengthening`: the stressed patah becomes qamets (`beforeStress: 0`: לָ֫יְלָה, מָ֫יִם, אָכָ֫לְתָּ,
+  וַיִּשְׁכָּב, אָ֫תְּ).
+- `rule:hbo-pause|segolate`: a segolate's stressed segol becomes qamets (שָׁ֫קֶר, חָ֫רֶב), but in a noun of class
+  `pause-keeps` (מֶ֫לֶךְ: the Codex has מֶלֶךְ in pause 29 times, מָלֶךְ never).
+- The article before the qamets the pause made reads it as before any other (הֶחָי, 1 Kgs 3:22): `rule:hbo-article`
+  runs again after the pause.
+
+The stress rule's computed form is now checked in context too (`nabu forms`, `prune`): a pinned form the rules give
+only in pause is redundant where every course token of its cell stands in pause. Three drafted lines were wrong and
+are now written as the Codex has them: cv01's and cv05's הִנֵּנִי, not in pause, are הִנְנִי hinənî (1 Sam 3:5), and
+u08's אֶשְׁאָב is אֶשְׁאַב ʾešʾaḇ; their clips were generated again. Provisional tokens: 745 before, 703 after.
+
+The vowel of a pausal yiqtol (תִּרְצָח, תִּנְאָף, אֶחְסָר) and a pausal imperative (שְׁכָב) is the stem's own, given
+already. Not done: pausal shifts of other vowels (a shewa restored to a full vowel: גְּזֹ֫רוּ beside גִּזְרוּ, JM §
+32d), which are still pinned.
 
 ## Sources
 

@@ -100,3 +100,25 @@ export const syllablesBeforeStress = (units: readonly Unit[], s: CompiledStress)
   });
   return new Map(stressed < 0 ? [] : nuclei.slice(0, stressed + 1).map((n, k) => [n, stressed - k] as const));
 };
+
+/**
+ * The stress moved back one syllable (a rewrite's `accent: retract`, after the stress rule): its mark taken off the
+ * stressed nucleus and left on the one before it. Unchanged where nothing is stressed or no nucleus stands before it
+ * (hbo's nesiga, and the pausal stress of a few words: JM §§ 31c, 32c).
+ */
+export const retractStress = (units: readonly Unit[], s: CompiledStress): { readonly units: readonly Unit[]; readonly changed: boolean } => {
+  const nuclei = nucleiOf(units, s);
+  const at = nuclei.findIndex((n) => {
+    const u = units[n];
+    return u !== undefined && u.kind === "letter" && u.marks.includes(s.mark);
+  });
+  const to = at > 0 ? nuclei[at - 1] : undefined;
+  if (to === undefined) return { units, changed: false };
+  const from = nuclei[at] as number;
+  const out = units.map((u, i): Unit => {
+    if (u.kind !== "letter" || (i !== from && i !== to)) return u;
+    const others = u.marks.filter((m) => m !== s.mark);
+    return { kind: "letter", base: u.base, marks: (i === to ? [...others, s.mark] : others).sort() };
+  });
+  return { units: out, changed: true };
+};

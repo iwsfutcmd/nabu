@@ -196,6 +196,9 @@ classes:
 - {id: plural-im, pos: NOUN, notes: {en: 'REVIEW: a noun whose plural is -îm on its stem, the stem''s vowels reduced before the stress (דְּבָרִים, קוֹלוֹת is plural-ot): stated per noun, as a singular cannot say which ending its plural takes, nor whether its stem changes otherwise (JM §§ 90, 96-97).'}}
 - {id: plural-ot, pos: NOUN, notes: {en: 'REVIEW: a noun whose plural is -ôṯ on its stem, a feminine''s -â giving way to it (מִלְחָמוֹת, אָבוֹת): stated per noun (JM §§ 90, 96-97).'}}
 - {id: geminate, pos: NOUN, notes: {en: 'REVIEW: a noun of a root whose last two radicals are alike (רָעָה < *raʿʿat-): its qamets stands where it was lengthened, and reduction leaves it (JM § 96; רָעָתָם, Jon 1:2): stated per lexeme.'}}
+- {id: pause-retract, pos: PRON, notes: {en: 'REVIEW: a pronoun whose stress is drawn back in pause (אָ֫תָּה, אָנֹ֫כִי, אָ֫נִי: JM § 32c): stated per lexeme.'}}
+- {id: pause-keeps, pos: NOUN, notes: {en: 'REVIEW: a segolate whose segol stays in pause (מֶ֫לֶךְ: JM § 32c; the Codex has מֶלֶךְ in pause 29 times, מָלֶךְ never): stated per noun.'}}
+- {id: plural-only, pos: NOUN, notes: {en: 'REVIEW: a noun whose form is already plural (מַיִם, שָׁמַיִם, פָּנִים, רַחֲמִים, אֱלֹהִים): its plural writes nothing more, as bar''s plural-only.'}}
 - {id: construct-same, pos: NOUN, notes: {en: 'REVIEW: a noun whose construct singular is its absolute: a monosyllable whose vowel does not reduce, or a segolate (קוֹל, שֵׁם, אֶרֶץ: JM § 92): stated per noun.'}}
 - {id: qere-adonay, pos: PROPN, notes: {en: 'REVIEW: יְהוָה, read ʾădōnāy (its qere): a prefix takes the vowel it would before אֲדֹנָי and the yod no shewa (לַיהוָה, בַּיהוָה, וַיהוָה; ADR 0084).'}}
 # A verb's root class: the first that holds, never stored (docs/lexical-forms/apc.md, 'A verb's form'; JM §§ 68-82).
@@ -467,7 +470,19 @@ phonology:
 # The feminine's -â gives way to the plural's -ôṯ (JM § 90; P5).
 - {id: 'rule:hbo-feminine-plural', when: {pos: NOUN}, find: ".{QAM}ה+ו\u05B9ת", at: end, to: ".∅+ו\u05B9ת"}
 - {id: 'rule:hbo-feminine-plural', when: {pos: ADJ}, find: ".{QAM}ה+ו\u05B9ת", at: end, to: ".∅+ו\u05B9ת"}
+# In pause, -ḵā after a shewa is -éḵā, its stress on the helping segol (עַבְדֶּ֫ךָ beside עַבְדְּךָ: JM § 32; REVIEW).
+- {id: 'rule:hbo-pause', branch: ekha, when: {context: pause}, find: "{L}{SHV}+ך{QAM}", at: end, to: "{L}\u05B6\u05AB+ך\u05B8"}
 - {id: 'rule:hbo-stress', accent: stress}
+# Nesiga and pause (JM §§ 31c, 32; Lambdin § 37): the stress drawn back one syllable before a word stressed on its
+# first (`context: nesiga`: קָ֫רָא לָיְלָה), and in pause in a few words (class pause-retract: אָ֫תָּה, אָנֹ֫כִי); in pause
+# a stressed patah lengthens to qamets (מָ֫יִם, תִּרְצָח), and a segolate's segol too (חָ֫רֶב, זָ֫רַע; never
+# מֶ֫לֶךְ, class pause-keeps). REVIEW.
+- {id: 'rule:hbo-nesiga', accent: retract, when: {context: nesiga}}
+- {id: 'rule:hbo-pause', branch: retract, accent: retract, when: {context: pause, class: pause-retract}}
+- {id: 'rule:hbo-pause', branch: lengthening, when: {context: pause}, beforeStress: 0, find: "{L}{PAT}", to: "{L}\u05B8"}
+- {id: 'rule:hbo-pause', branch: segolate, when: {context: pause, notClass: pause-keeps}, beforeStress: 0, find: "{L}{SEG}", before: ["{L}{SEG}", "{L}{PAT}"], to: "{L}\u05B8"}
+# The article before a qamets the pause made reads it as it reads any other (הֶחָי, 1 Kgs 3:22).
+- {id: 'rule:hbo-article', branch: he, when: {context: pause}, find: "ה\u05B7+", after: ["#", "#{L}*+"], before: ["ח{QAM}"], to: "ה\u05B6+"}
 # Vowel reduction, read off the stress (JM §§ 29-30; Lambdin § 34): in a noun or adjective, a qamets or tsere two
 # syllables before the stress, in an open syllable, reduces to shewa (a guttural's to hataf patah): דָּבָר, דְּבָרִים;
 # גָּדוֹל, גְּדוֹלִים. Never a prefix's (no boundary is crossed). REVIEW.

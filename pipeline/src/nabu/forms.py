@@ -717,7 +717,18 @@ def check_pinned(
         return []
     source = language_args(lang)
     notation = declared.notation.model_dump(mode="json", by_alias=True, exclude_none=True)
+    contexts = sorted(
+        {
+            str(r.when.context)
+            for r in declared.phonology or []
+            if r.when is not None and r.when.context
+        }
+    )
+    sites = list(sites)
+    course_given = bool(sites)
     written: dict[tuple[str, str], list[tuple[dict[str, str], str]]] = {}
+    #: The contexts each token of a lexeme stands in, with its cell.
+    standing: dict[str, list[tuple[dict[str, str], frozenset[str]]]] = {}
     for site in sites:
         base = _base_id(site)
         if base is None or site.base_surface is None:
@@ -733,6 +744,7 @@ def check_pinned(
         chosen = cast(dict[str, Any], (part or {}).get("feats") or {})
         cell = {str(k): str(v) for k, v in chosen.items()}
         written.setdefault((base, site.orth), []).append((cell, site.base_surface))
+        standing.setdefault(base, []).append((cell, frozenset(site.context)))
     found: list[tuple[str, int, dict[str, str], LexemeForm]] = []
     for lexeme in lang.lexicon.lexemes:
         for i, form in enumerate(lexeme.forms or []):
@@ -752,12 +764,30 @@ def check_pinned(
         entry = lang.get(ident)
         words = phrase_words(entry)
         # A phrase's word stands in a token of its own (volať sa: volám), as the token check has it.
-        return [request, *({**request, "word": k} for k in range(words) if words > 1)]
+        alone = [request, *({**request, "word": k} for k in range(words) if words > 1)]
+        # And in each context a rule reads (hbo's pause): what the rules give there is theirs.
+        return [*alone, *({**r, "context": [c]} for c in contexts for r in alone)]
+
+    def context_of(request: Mapping[str, Any]) -> str | None:
+        return cast(list[str], request["context"])[0] if "context" in request else None
+
+    def holds(n: int, matched: set[str | None]) -> bool:
+        """Whether the rules give the form wherever the course writes it: alone (no context), or
+        in contexts that every token of its cell stands in. With no course given (`prune` without
+        one), a context counts for nothing: a token outside it may need the form."""
+        if None in matched:
+            return True
+        if not matched or not course_given:
+            return False
+        ident, _, feats, _ = found[n]
+        return all(
+            ctx & matched for cell, ctx in standing.get(ident, []) if _has_values(cell, feats)
+        )
 
     requests = [candidates(ident, feats) for ident, _, feats, _ in found]
     flat = iter(_batched(cli, [r for rs in requests for r in rs]))
     realised = [[next(flat) for _ in rs] for rs in requests]
-    asks: list[tuple[int, str, str, dict[str, Any]]] = []
+    asks: list[tuple[int, str, str, str | None, dict[str, Any]]] = []
     out: list[Pinned] = []
     rules: list[dict[str, str]] = []
     for n, ((_ident, _i, _feats, form), results) in enumerate(zip(found, realised, strict=True)):
@@ -767,7 +797,7 @@ def check_pinned(
             if orth not in profiles or profiles[orth].spell is None:
                 continue
             for spelling in spellings:
-                for result in results:
+                for request, result in zip(requests[n], results, strict=True):
                     if not result["ok"]:
                         continue
                     # A cell's free forms (ADR 0145) give it too.
@@ -779,6 +809,7 @@ def check_pinned(
                                 n,
                                 orth,
                                 spelling,
+                                context_of(request),
                                 {
                                     "op": "spell",
                                     "profile": orth,
@@ -788,15 +819,71 @@ def check_pinned(
                                 },
                             )
                         )
-    answers = _batched(cli, [a[3] for a in asks], results=True)
-    gave: dict[tuple[int, str, str], bool] = {}
-    for (n, orth, spelling, _), answer in zip(asks, answers, strict=True):
+    answers = _batched(cli, [a[4] for a in asks], results=True)
+    gave: dict[tuple[int, str, str], set[str | None]] = {}
+    for (n, orth, spelling, context, _), answer in zip(asks, answers, strict=True):
         key = (n, orth, spelling)
-        gave[key] = gave.get(key, False) or answer.get("expected") is not None
+        gave.setdefault(key, set())
+        if answer.get("expected") is not None:
+            gave[key].add(context)
         rules[n].setdefault(orth, str(answer["spelling"]))
-    given: dict[int, list[bool]] = {}
-    for (n, _, _), ok in gave.items():
-        given.setdefault(n, []).append(ok)
+    given: dict[int, list[set[str | None]]] = {}
+    for (n, _, _), contexts_given in gave.items():
+        given.setdefault(n, []).append(contexts_given)
+
+    def mine_of(n: int) -> list[tuple[str | None, Mapping[str, Any]]]:
+        """The rules' forms for the pinned form's cell, the whole word's, each with its context."""
+        return [
+            (context_of(q), cast(Mapping[str, Any], r["value"]))
+            for q, r in zip(requests[n], realised[n], strict=True)
+            if r["ok"] and "word" not in q
+        ]
+
+    # A pinned form spelled as the rules' form is spelled, in every orthography of the language,
+    # is a copy too: lexical forms may differ in what no spelling shows (a final letter's shape).
+    lang_id = str(declared.id)
+    # (orthography, layer): each statement of the language's, its marked layers' too (hbo's points).
+    orths: list[tuple[str, str | None]] = []
+    for o, p in profiles.items():
+        if str(p.lang).split("-")[0] != lang_id:
+            continue
+        if p.spell is not None:
+            orths.append((o, None))
+        orths.extend((o, layer.id) for layer in p.annotations or [] if layer.spell is not None)
+    spell_asks: list[tuple[int, int, tuple[str, str | None], dict[str, Any]]] = []
+    for n, (_ident, _i, _feats, form) in enumerate(found):
+        if not isinstance(form.form, str) or form.before is not None:
+            continue
+        values = [value for _, value in mine_of(n)]
+        for orth in orths:
+            for v, text in [(-1, form.form), *((k, str(x["form"])) for k, x in enumerate(values))]:
+                ask: dict[str, Any] = {
+                    "op": "spell",
+                    "profile": orth[0],
+                    "notation": notation,
+                    "form": text,
+                }
+                if orth[1] is not None:
+                    ask["layer"] = orth[1]
+                spell_asks.append((n, v, orth, ask))
+    spelled_as: dict[tuple[int, int, tuple[str, str | None]], str | None] = {}
+    for (n, v, orth, _), answer in zip(
+        spell_asks, _batched(cli, [a[3] for a in spell_asks], results=True), strict=True
+    ):
+        spelling = answer.get("spelling")
+        spelled_as[(n, v, orth)] = None if spelling is None else str(spelling)
+
+    def spelled_copy(n: int) -> set[str | None]:
+        """The contexts in which the rules' form spells as the pinned one in every orthography."""
+        own = [spelled_as.get((n, -1, o)) for o in orths]
+        if not orths or any(x is None for x in own):
+            return set()
+        return {
+            context
+            for k, (context, _) in enumerate(mine_of(n))
+            if [spelled_as.get((n, k, o)) for o in orths] == own
+        }
+
     for n, (ident, i, feats, form) in enumerate(found):
         pinned = {str(o): [str(x) for x in v] for o, v in (form.spelled or {}).items()}
         differs: list[tuple[str, str]] = []
@@ -815,17 +902,29 @@ def check_pinned(
                 if not all(strip(w).casefold() in course for w in sp.split(" "))
             )
         checks = given.get(n, [])
-        own = next((r["value"] for r in realised[n][:1] if r["ok"]), None)
+
         # The rules mark the stress they compute (hbo); a stored form that marks none leaves it to
-        # them, so their marks aside it is a copy. One that marks it is compared as it stands.
-        made = str(own["form"]).replace("+", "") if own is not None else ""
-        if isinstance(form.form, str) and not any(c in prosodic for c in form.form):
-            made = "".join(c for c in made if c not in prosodic)
+        # them, so their marks aside it is a copy. One that marks it is compared as it stands. The
+        # rules' form in a context they read counts where every token of the cell stands in it
+        # (a pausal form: `holds`).
+        def made(value: Mapping[str, Any], form: LexemeForm = form) -> str:
+            text = str(value["form"]).replace("+", "")
+            if isinstance(form.form, str) and not any(c in prosodic for c in form.form):
+                text = "".join(c for c in text if c not in prosodic)
+            return unicodedata.normalize("NFC", text)
+
         copy = (
             isinstance(form.form, str)
             and form.before is None
-            and own is not None
-            and unicodedata.normalize("NFC", made) == unicodedata.normalize("NFC", form.form)
+            and holds(
+                n,
+                {
+                    context
+                    for context, v in mine_of(n)
+                    if made(v) == unicodedata.normalize("NFC", form.form)
+                }
+                | spelled_copy(n),
+            )
         )
         out.append(
             Pinned(
@@ -833,13 +932,38 @@ def check_pinned(
                 i,
                 feats,
                 form.form is None and form.stem is None,
-                bool(checks) and all(checks) and any(r["ok"] for r in realised[n]),
+                bool(checks)
+                and holds(n, set[str | None].intersection(*checks))
+                and any(r["ok"] for r in realised[n]),
                 differs,
                 rules[n],
                 copy,
             )
         )
     return out
+
+
+def course_sites(
+    folder: Path, profiles: Mapping[str, OrthographyProfile], cli: CoreCli
+) -> list[Site]:
+    """The tokens of every course beside the lexicons whose lexicon is this folder's (its
+    `courses/`, a sibling of `lexicons/`), as the compiler reads them: what a form the rules give
+    only in a context (hbo's pause) is checked against. A course that does not compile gives
+    none."""
+    from nabu.analyzers import analyzers_by_tool
+    from nabu.compiler import compile_course
+
+    sites: list[Site] = []
+    for course_file in sorted((folder.parent.parent / "courses").glob("*/course.yaml")):
+        data = yaml.safe_load(course_file.read_text(encoding="utf-8"))
+        if not isinstance(data, dict) or cast(dict[str, Any], data).get("lexicon") != folder.name:
+            continue
+        _, compiled = compile_course(
+            course_file.parent, cli, dict(profiles), analyzers_by_tool(), audio=False
+        )
+        if compiled is not None and compiled.tokens is not None:
+            sites.extend(c.site for c in compiled.tokens.checks)
+    return sites
 
 
 def prune(
@@ -860,7 +984,7 @@ def prune(
     path = folder / "lexemes.yaml"
     text = path.read_text(encoding="utf-8")
     before = cast(dict[str, Any], yaml.safe_load(text))
-    pinned = check_pinned(lang, [], profiles, cli)
+    pinned = check_pinned(lang, course_sites(folder, profiles, cli), profiles, cli)
     drop = {(p.lexeme, p.index) for p in pinned if p.redundant and p.spelled_only}
     # A copy of the rules' own form goes too, where at most one other free form of its cell
     # stays: that one then stands beside the rules' form (core `realise`), as the copy and it did;

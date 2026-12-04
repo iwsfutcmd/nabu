@@ -94,7 +94,6 @@ lexemes:
   form: {radicals: [א, כ, ל], form: qal, vowels: {perf: a, impf: a}, source: course}
   spelled: {hbo-Hebr/tiberian: [אָכַל]}
   forms:
-  - {feats: {Aspect: Perf, Gender: Masc, Mood: Ind, Number: Sing, Person: '2', VerbForm: Fin}, form: אָכָלְתָּ, status: pinned, free: true}
   - {feats: {Gender: Masc, Number: Sing, VerbForm: Part, Voice: Pass}, form: אֻכָּל, status: pinned}
   - {feats: {Aspect: Perf, Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}, form: וָאֹכֵל, status: pinned}
   - {feats: {VerbForm: Inf}, form: אֲכָל, status: pinned, free: true}
@@ -158,8 +157,6 @@ lexemes:
   form: "אֲנַ\u05ABחְנוּ"
   citation: {Number: Plur}
   spelled: {hbo-Hebr/tiberian: [אֲנַחְנוּ]}
-  forms:
-  - {feats: {Number: Plur}, form: אֲנָחְנוּ, status: pinned, free: true}
 - id: lexeme:anah
   pos: VERB
   gloss: {en: to answer; to testify}
@@ -167,12 +164,14 @@ lexemes:
   spelled: {hbo-Hebr/tiberian: [עָנָה]}
 - id: lexeme:ani
   pos: PRON
+  classes: [pause-retract]
   feats: {PronType: Prs}
   gloss: {en: I}
   form: אֲנִי
   spelled: {hbo-Hebr/tiberian: [אֲנִי]}
 - id: lexeme:anokhi
   pos: PRON
+  classes: [pause-retract]
   feats: {PronType: Prs}
   gloss: {en: I}
   form: אָנֹכִי
@@ -222,16 +221,13 @@ lexemes:
   form: אַתְּ
   citation: {Gender: Fem, Number: Sing}
   spelled: {hbo-Hebr/tiberian: [אַתְּ]}
-  forms:
-  - {feats: {Gender: Fem, Number: Sing}, form: אָתְּ, status: pinned, free: true}
 - id: lexeme:atta
   pos: PRON
+  classes: [pause-retract]
   feats: {PronType: Prs}
   gloss: {en: you (to a man)}
   form: אַתָּה
   spelled: {hbo-Hebr/tiberian: [אַתָּה]}
-  forms:
-  - {form: "אָ\u05ABתָּה", status: pinned, free: true}
 - id: lexeme:attah
   pos: ADV
   gloss: {en: now}
@@ -478,8 +474,6 @@ lexemes:
   gloss: {en: 'living, alive; (חַי יְהוָה) as the LORD lives'}
   form: חַי
   spelled: {hbo-Hebr/tiberian: [חַי]}
-  forms:
-  - {feats: {Gender: Masc, Number: Sing}, form: חָי, status: pinned, free: true}
 - id: lexeme:coh
   realises: {Aspect: Imp, Mood: Opt, VerbForm: Fin}
   'on': {at: after, pos: [VERB], lacks: [Person]}
@@ -603,7 +597,7 @@ lexemes:
   gloss: {en: God; gods}
   notes: {en: 'Plural in form (-îm), but as the name of Israel''s God it takes singular verbs: וַיֹּאמֶר אֱלֹהִים ''and God said''.'}
   form: אֱלֹהִים
-  classes: [alef-quiescent]
+  classes: [alef-quiescent, plural-only]
   spelled: {hbo-Hebr/tiberian: [אֱלֹהִים]}
   forms:
   - {feats: {Definite: Cons, Number: Plur}, spelled: {hbo-Hebr/tiberian: [אֱלֹהֵי, אלֹהֵי]}, status: pinned}
@@ -918,8 +912,6 @@ lexemes:
   gloss: {en: 'to lack, be in want'}
   form: {radicals: [ח, ס, ר], form: qal, vowels: {perf: ee, impf: a}, source: course}
   spelled: {hbo-Hebr/tiberian: [חָסֵר]}
-  forms:
-  - {feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '1', VerbForm: Fin}, form: אֶחְסָר, status: pinned}
 - id: lexeme:hatsi
   pos: NOUN
   gloss: {en: half}
@@ -1002,8 +994,6 @@ lexemes:
   form: "חֶ\u05ABרֶב"
   classes: [construct-same]
   spelled: {hbo-Hebr/tiberian: [חֶרֶב]}
-  forms:
-  - {feats: {Number: Sing}, form: חָרֶב, status: pinned, free: true}
 - id: lexeme:heshiv
   pos: VERB
   gloss: {en: 'to bring back, return (hiphil of שׁוּב)'}
@@ -1400,8 +1390,6 @@ lexemes:
   image: {file: ../../courses/images/moon.svg, license: CC0-1.0, provenance: {author: 'llm:claude@2c94300bb951', status: draft}, source: Drawn for Nabu (courses/images)}
   form: "לַ\u05ABיְלָה"
   spelled: {hbo-Hebr/tiberian: [לַיְלָה]}
-  forms:
-  - {feats: {Number: Sing}, form: לָיְלָה, status: pinned, free: true}
 - id: lexeme:le
   pos: ADP
   'on': {at: before}
@@ -1537,6 +1525,7 @@ lexemes:
   spelled: {hbo-Hebr/tiberian: [מָוֶת]}
 - id: lexeme:mayim
   pos: NOUN
+  classes: [plural-only]
   gloss: {en: 'water, waters'}
   notes: {en: 'Always plural in form: "מַיִם" máyim, ''water''.'}
   image: {file: ../../courses/images/water.svg, license: CC0-1.0, provenance: {author: 'llm:claude@e7d707f749db', status: draft}, source: Drawn for Nabu (courses/images)}
@@ -1544,9 +1533,7 @@ lexemes:
   spelled: {hbo-Hebr/tiberian: [מַיִם]}
   forms:
   - {feats: {Definite: Cons, Number: Plur}, spelled: {hbo-Hebr/tiberian: [מֵי]}, status: pinned}
-  - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [מַיִם, מַּיִם, מָּיִם]}, status: pinned}
   - {feats: {Definite: Cons, Number: Plur}, form: מֵי, status: pinned}
-  - {feats: {Number: Plur}, form: "מַ\u05ABיִם", status: pinned, free: true}
   - {feats: {Number: Plur}, form: "מָ\u05ABיִם", status: pinned, free: true}
 - id: lexeme:meat
   pos: NOUN
@@ -1565,6 +1552,7 @@ lexemes:
   - {spelled: {hbo-Hebr/tiberian: [מְּלַאכְתְּ]}}
 - id: lexeme:melekh
   pos: NOUN
+  classes: [pause-keeps]
   gloss: {en: king}
   form: "מֶ\u05ABלֶך"
   spelled: {hbo-Hebr/tiberian: [מֶלֶךְ]}
@@ -1577,7 +1565,6 @@ lexemes:
   form: מְנוּחָה
   spelled: {hbo-Hebr/tiberian: [מְנוּחָה]}
   forms:
-  - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [מְנֻחוֹת]}, status: pinned}
   - {feats: {Number: Plur}, form: מְנֻחוֹת, status: pinned}
 - id: lexeme:meod
   pos: ADV
@@ -1694,8 +1681,6 @@ lexemes:
   gloss: {en: to commit adultery}
   form: {radicals: [נ, א, פ], form: qal, vowels: {perf: a, impf: a}, source: course}
   spelled: {hbo-Hebr/tiberian: [נָאַף]}
-  forms:
-  - {feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Sing, Person: '2', VerbForm: Fin}, form: תִנְאָף, status: pinned}
 - id: lexeme:naah
   pos: NOUN
   gloss: {en: 'pasture, meadow (only plural: נְאוֹת)'}
@@ -1875,6 +1860,7 @@ lexemes:
   - {feats: {Aspect: Imp, Mood: Jus, VerbForm: Fin}, form: תִפְגְּעִי, status: pinned}
 - id: lexeme:panim
   pos: NOUN
+  classes: [plural-only]
   gloss: {en: 'face; front, surface'}
   notes: {en: 'Always plural in form. Before another noun it is פְּנֵי pənê, ''the face of'': עַל־פְּנֵי הַמָּיִם.'}
   form: פָנִים
@@ -1984,6 +1970,7 @@ lexemes:
   allomorphs:
   - {form: "ـו\u05B9ת", after: {class: plural-ot}}
   - {form: "ـ\u05B4ים", after: {class: plural-im}}
+  - {form: '', after: {class: plural-only}}
 - id: lexeme:po
   pos: ADV
   feats: {PronType: Dem}
@@ -2097,13 +2084,12 @@ lexemes:
   - {feats: {Gender: Masc, Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, form: רְפָאֵ, before: {startsIn: "י"}, status: pinned}
 - id: lexeme:rahamim
   pos: NOUN
+  classes: [plural-only]
   gloss: {en: 'compassion, mercy'}
   form: רַחֲמִים
   spelled: {hbo-Hebr/tiberian: [רַחֲמִים]}
   forms:
   - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [רַחֲמֶי]}, status: pinned}
-  - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [רַחֲמִים]}, status: pinned}
-  - {feats: {Number: Plur}, form: רַחֲמִים, status: pinned}
   - {feats: {Number: Plur}, form: רַחֲמֶי, before: {startsIn: "ה\u05BC"}, status: pinned}
 - id: lexeme:raq
   pos: ADV
@@ -2121,8 +2107,6 @@ lexemes:
   gloss: {en: 'to kill, murder'}
   form: {radicals: [ר, צ, ח], form: qal, vowels: {perf: a, impf: a}, source: course}
   spelled: {hbo-Hebr/tiberian: [רָצַח]}
-  forms:
-  - {feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Sing, Person: '2', VerbForm: Fin}, form: תִרְצָח, status: pinned}
 - id: lexeme:rea
   pos: NOUN
   gloss: {en: 'neighbour, fellow, friend'}
@@ -2325,16 +2309,12 @@ lexemes:
   gloss: {en: to draw (water)}
   form: {radicals: [שׁ, א, ב], form: qal, vowels: {perf: a, impf: a}, source: course}
   spelled: {hbo-Hebr/tiberian: [שָׁאַב]}
-  forms:
-  - {feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '1', VerbForm: Fin}, form: אֶשְׁאָב, status: pinned}
 - id: lexeme:shakhav
   pos: VERB
   gloss: {en: to lie down}
   form: {radicals: [שׁ, כ, ב], form: qal, vowels: {perf: a, impf: a}, source: course}
   spelled: {hbo-Hebr/tiberian: [שָׁכַב]}
   forms:
-  - {feats: {Gender: Masc, Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, form: שְׁכָב, status: pinned}
-  - {feats: {Aspect: Perf, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַיִּשְׁכָּב, status: pinned, free: true}
   - {feats: {VerbForm: Inf}, form: שָׁכְבְּ, before: {startsIn: "ך\u05B8"}, status: pinned}
 - id: lexeme:shalach
   pos: VERB
@@ -2373,14 +2353,13 @@ lexemes:
   - {feats: {Aspect: Imp, Mood: Jus, VerbForm: Fin}, form: יִשְׁמְרֶ, before: {startsIn: "ך\u05B8"}, status: pinned}
 - id: lexeme:shamayim
   pos: NOUN
+  classes: [plural-only]
   gloss: {en: 'heaven, heavens; sky'}
   notes: {en: 'Always plural in form: "הַשָּׁמַיִם" haššāmáyim, ''the heavens'', also ''the sky''.'}
   image: {file: ../../courses/images/star.svg, license: CC0-1.0, provenance: {author: 'llm:claude@216a08b1b4a4', status: draft}, source: Drawn for Nabu (courses/images)}
   form: "שָׁמַ\u05ABיִם"
   spelled: {hbo-Hebr/tiberian: [שָׁמַיִם]}
   forms:
-  - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [שָּׁמַיִם, שָּׁמָיִם]}, status: pinned}
-  - {feats: {Number: Plur}, form: "שָׁמַ\u05ABיִם", status: pinned, free: true}
   - {feats: {Number: Plur}, form: "שָׁמָ\u05ABיִם", status: pinned, free: true}
 - id: lexeme:shatah
   pos: VERB
@@ -2423,8 +2402,6 @@ lexemes:
   form: "שֶׁ\u05ABקֶר"
   classes: [construct-same]
   spelled: {hbo-Hebr/tiberian: [שֶׁקֶר]}
-  forms:
-  - {feats: {Number: Sing}, form: שָׁקֶר, status: pinned, free: true}
 - id: lexeme:shevet
   pos: NOUN
   gloss: {en: rod; staff; tribe}

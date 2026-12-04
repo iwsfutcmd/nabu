@@ -334,7 +334,9 @@ A token whose base is in its citation cell checks the lexeme's lemma the same wa
   that cell writes); `form.redundant` (warning: a pinned form the rules give); `form.rule-debt` (info: pinned
   forms per language, ADR 0145). Expected warnings go into `tests/test_courses.py` `EXPECTED_WARNINGS`.
 - **Pinned forms that a rule gives are removed** by a CLI (`nabu forms prune ../lexicons/apc`, writing with
-  `nabu.yamlio`), never by hand: each form whose cell the rules give with every spelling it pins. The check
+  `nabu.yamlio`), never by hand: each form whose cell the rules give with every spelling it pins. A form the
+  rules give only in a context a rule reads (hbo's pause) counts where every token of its cell in the courses that use
+  the lexicon stands in that context; a copy is compared in every orthography and marked layer of the language. The check
   that nothing a learner sees changes: `pnpm bundles` leaves `apps/web/public/bundles` byte for byte (pinned
   forms are not shipped, so a diff means a rule changed a token's surface, which the compiler never does:
   tokens stay the text); `nabu audio generate ../courses/apc --check` finds no clip stale (clips' inputs
@@ -755,8 +757,8 @@ hbo), one mechanism each, unified in the hbo merge; an allomorph's condition may
 series); `LexemeForm.before` (a stem that holds only before a suffix) and a form with no `feats`; accent rules (an
 `accent` rewrite reading the notation's `prosody`: grc; `accent: stress` reading the notation's `stress`, a stress
 computed on the last nucleus unless a mark in the form overrides it or a mark sets a suffix outside it: hbo,
-2026-12-04, packages/core/src/lexicon/stress.ts), a rewrite counted from the stress (`beforeStress`: hbo's
-reduction) and one that takes a copied letter's vowel off (∅ in `to`), a condition's `notClass`; a rewrite moves the stress
+2026-12-04, packages/core/src/lexicon/stress.ts; `accent: retract` moves it back one syllable: hbo's nesiga and
+pause), a rewrite counted from the stress (`beforeStress`, 0 the stressed vowel: hbo's reduction and pause) and one that takes a copied letter's vowel off (∅ in `to`), a condition's `notClass`; a rewrite moves the stress
 marks it matched with what it writes, but keeps one its `to` names where it writes it (hbo's unstressed helping vowel); a `spell` that reads the form decomposed (`decompose`: grc) or
 keeps its boundaries for its rules (`boundaries`: chg's half-space); `unmarked` in language.yaml (values the course
 uses from the start and never introduces, read as taught where a paradigm's cells are listed: es, sk; bar declares
