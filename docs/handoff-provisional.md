@@ -40,7 +40,7 @@ republish it. The generator script was session scratch and is gone.
 | bar | 5 | Waiting on the owner: hoaßt/hoasch, törggelen/törggeln (check Moser) | https://claude.ai/artifact/2teQTTwSTCa1gvaREfbPWs |
 | es | 36 | Waiting on the owner: *tener que* as words + `rule:tener-que` (recommended) or a phrase engine change; *palma real* | https://claude.ai/artifact/X8NpecLW8kcTAP4B4yY62a |
 | grc | 17 + 12 patch stems | Waiting on a modelling decision (below) | https://claude.ai/artifact/Wz6iqUs3pqaxsDrmm3TnNc |
-| apc | 167 | Planned: broken plurals 96, phrases 59, colours 10, 7abibi 2 | https://claude.ai/artifact/CT831rG3651Ty61QdrMjVo |
+| apc | 155 | Colours and 7abibi done (2026-12-04); left: broken plurals 96, phrases 59 | https://claude.ai/artifact/CT831rG3651Ty61QdrMjVo |
 | hbo | 1,066 (294 forms) | Planned in eight pieces | https://claude.ai/artifact/9123wy37FEh5T8hsT95WYS |
 
 All other course languages have none.
@@ -79,6 +79,13 @@ The plan:
 7. **Weak verbs:** from Van Pelt & Pratico's *Charts*.
 8. **Prune** after each piece.
 
+## The owner's answers (2026-12-04)
+
+- Order: the small languages first (apc colours and 7abibi, es tener que, grc aorist), then apc's broken plurals, then hbo.
+- es *tener que*: words + `rule:tener-que`.
+- grc: give the aorist the Aspect value UD's Ancient Greek treebanks use, and split `aor` from mood.
+- apc: broken plurals as radicals + pattern classes (Kline); 7abibi as 7abib + poss-1sg (done).
+
 ## Open questions for the owner (unanswered as of this handoff)
 
 - **hbo:**
@@ -96,7 +103,7 @@ The plan:
 
 ## Tasks
 
-- Provisional → 0, small items: uz is done, bar and grc wait on answers, apc's colour adjectives are not started.
+- Provisional → 0, small items: uz is done, apc's colours and 7abibi are done; bar waits on an answer; grc is answered.
 - Phrases: es tener-que and palma-real, and apc's phrases.
 - apc broken plurals.
 - hbo.

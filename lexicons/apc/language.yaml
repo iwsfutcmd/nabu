@@ -100,6 +100,7 @@ classes:
 - {id: nisba, pos: ADJ, gloss: {en: '-i adjectives: -iyye, -iyyin (lebnene, lebneniyye)'}, notes: {en: 'REVIEW: Kline p. 10-11 (the nisba).'}}
 - {id: plural-at, pos: NOUN, gloss: {en: 'nouns whose plural is -at/-et (siyyarat, marrat)'}, notes: {en: 'REVIEW (ADR 0167): Kline p. 18-19, a feminine noun in ة takes -at, its vowel the singular''s last one (bseineh: bseinet; siyyara: siyyarat). Marked only where a plural is attested, until the feminines that take a broken plural are listed.'}}
 - {id: plural-in, pos: NOUN, gloss: {en: 'nouns of people whose plural is -in (m3allmin, mhandsin)'}, notes: {en: 'REVIEW (ADR 0167): Kline p. 18, mo3allem: mo3allemeen.'}}
+- {id: colour, pos: ADJ, gloss: {en: 'colours: a7mar, 7amra, 7omr (aCCaC, CaCCa, CuCC)'}, notes: {en: 'REVIEW: Kline p. 10, 13 (7amra, bayDa; the plurals 7omor, Sofor, biD, soud, his "irregular plural adjectives"). Stored as radicals; its stems are its Form''s own (stems: colour).'}}
 - {id: invariable, pos: ADJ, gloss: {en: 'an adjective that does not agree (akbar, awwal)'}, notes: {en: 'REVIEW: a comparative does not change for a feminine noun (Kline p. 14); the course writes awwal and tene so too.'}}
 rules:
 - {id: 'rule:shu-excl', gloss: {en: 'shu + adjective: how …!'}, notes: {en: 'shu 7elo!: how nice!; shu 7elwe hal hdiyye!: what a lovely present! The adjective agrees with what it describes.'}, was: 'construction:shu-excl'}
@@ -206,6 +207,12 @@ stems:
 - {id: imperfect, form: VIII, template: "1ْتِ2ِ3"}  # yeshte8el
 - {id: imperfect, form: VIII, class: hollow, template: "1ْت\u065cا3"}  # yrte7
 - {id: imperfect, form: VIII, class: defective, template: "1ْتِ2ِي"}  # yshtere (Kline p. 91); the course's eshtiri
+# A colour adjective's stems (class colour, Form `colour`): named after their Form, so the base takes the one its values call for with nothing selecting (Kline p. 10, 13). REVIEW.
+- {id: colour, form: colour, feats: {Gender: Masc, Number: Sing}, template: "أَ1ْ2َ3"}  # a7mar, abyaD, azra2
+- {id: colour, form: colour, feats: {Gender: Fem, Number: Sing}, template: "1َ2ْ3َا"}  # 7amra, bayDa, zar2a: the -a is the stem's, fs writes nothing
+- {id: colour, form: colour, feats: {Number: Plur}, template: "1ُ2ْ3"}  # 7omor, Sofor, 5oDor: the helping vowel is the marked layer's (Kline p. 13)
+- {id: colour, form: colour, class: hollow, radical: 2, in: "[و]", feats: {Number: Plur}, template: "1ُو3"}  # soud
+- {id: colour, form: colour, class: hollow, radical: 2, in: "[ي]", feats: {Number: Plur}, template: "1ِي3"}  # biD
 # No realisation rules (ADR 0158, the owner's rulings of 2026-11-28): every value a verb, adjective or noun has is
 # brought by a lexeme merged with it (lexemes.yaml): the past's endings (perf-1sg -t … perf-3ms, the zero of the
 # he-past), the present's person prefixes (impf-1sg … impf-3fs), its mood (ind b-, sub the zero beside it) and

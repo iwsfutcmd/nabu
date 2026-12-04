@@ -273,15 +273,13 @@ lexemes:
   gloss: {en: like; love}
   form: {radicals: [ح, ب, ب], form: I, vowels: {present: i}, source: 'kline 79'}
   spelled: {apc-Arab/standard: [حبّ], apc-Latn/arabizi: [7abb]}
-- id: lexeme:7abibi
+- id: lexeme:7abib
   pos: NOUN
   chooses: [Gender]
-  gloss: {en: my dear; buddy (to a man)}
-  notes: {en: 'To a woman: حبيبتي, 7abibti.'}
-  form: "حَبِيبِي"
-  spelled: {apc-Arab/standard: [حبيبي], apc-Latn/arabizi: [7abibi]}
-  forms:
-  - {form: "حَبِيبْتِي", feats: {Gender: Fem, Number: Sing}, spelled: {apc-Arab/standard: [حبيبتي], apc-Latn/arabizi: [7abibti]}, status: pinned}  # REVIEW: rule debt: the feminine inside a word that ends in my (7abib + t + i)
+  gloss: {en: dear; darling; love}
+  notes: {en: '7abibi (حبيبي): my dear, buddy (to a man); 7abibti (حبيبتي) to a woman: 7abib with -i, my.'}
+  form: "حَبِيب"
+  spelled: {apc-Arab/standard: [حبيب], apc-Latn/arabizi: [7abib]}
 - id: lexeme:7ada
   pos: PRON
   feats: {PronType: Ind}
@@ -374,11 +372,10 @@ lexemes:
   spelled: {apc-Arab/standard: [أحلى], apc-Latn/arabizi: [a7la]}
 - id: lexeme:a7mar
   pos: ADJ
+  classes: [colour]
   gloss: {en: red}
-  form: "أَحْمَر"
+  form: {radicals: [ح, م, ر], form: colour, source: kline 13}
   spelled: {apc-Arab/standard: [أحمر], apc-Latn/arabizi: [a7mar]}
-  forms:
-  - {form: "حَمْرَا", feats: {Gender: Fem, Number: Sing}, spelled: {apc-Arab/standard: [حمرا], apc-Latn/arabizi: [7amra]}, status: pinned}  # REVIEW: rule debt: the colours' feminine fa3la (Kline p. 10, 14: 7amra, bayDa); a rule needs their radicals
 - id: lexeme:a7san
   pos: ADJ
   gloss: {en: better; best}
@@ -396,12 +393,11 @@ lexemes:
   spelled: {apc-Arab/standard: [أبدا], apc-Latn/arabizi: [abadan]}
 - id: lexeme:abyad
   pos: ADJ
+  classes: [colour]
   gloss: {en: white}
   notes: {en: 'Colours have their own feminine: abyad becomes bayda (بيضا).'}
-  form: "أَبْيَض"
+  form: {radicals: [ب, ي, ض], form: colour, source: kline 13}
   spelled: {apc-Arab/standard: [أبيض], apc-Latn/arabizi: [abyad]}
-  forms:
-  - {form: "بَيْضَا", feats: {Gender: Fem, Number: Sing}, spelled: {apc-Arab/standard: [بيضا], apc-Latn/arabizi: [bayda]}, status: pinned}  # REVIEW: rule debt: the colours' feminine fa3la (Kline p. 10, 14: 7amra, bayDa); a rule needs their radicals
 - id: lexeme:adar
   pos: PROPN
   gloss: {en: March}
@@ -455,11 +451,10 @@ lexemes:
   spelled: {apc-Arab/standard: [أخد], apc-Latn/arabizi: [akhad]}
 - id: lexeme:akhdar
   pos: ADJ
+  classes: [colour]
   gloss: {en: green}
-  form: "أَخْضَر"
+  form: {radicals: [خ, ض, ر], form: colour, source: kline 13}
   spelled: {apc-Arab/standard: [أخضر], apc-Latn/arabizi: [akhdar]}
-  forms:
-  - {form: "خَضْرَا", feats: {Gender: Fem, Number: Sing}, spelled: {apc-Arab/standard: [خضرا], apc-Latn/arabizi: [khadra]}, status: pinned}  # REVIEW: rule debt: the colours' feminine fa3la (Kline p. 10, 14: 7amra, bayDa); a rule needs their radicals
 - id: lexeme:akid
   pos: INTJ
   gloss: {en: sure; of course}
@@ -539,11 +534,10 @@ lexemes:
   spelled: {apc-Arab/standard: [أرخص], apc-Latn/arabizi: [arkhas]}
 - id: lexeme:aswad
   pos: ADJ
+  classes: [colour]
   gloss: {en: black}
-  form: "أَسْوَد"
+  form: {radicals: [س, و, د], form: colour, source: kline 13}
   spelled: {apc-Arab/standard: [أسود], apc-Latn/arabizi: [aswad]}
-  forms:
-  - {form: "سَوْدَا", feats: {Gender: Fem, Number: Sing}, spelled: {apc-Arab/standard: [سودا], apc-Latn/arabizi: [sawda]}, status: pinned}  # REVIEW: rule debt: the colours' feminine fa3la (Kline p. 10, 14: 7amra, bayDa); a rule needs their radicals
 - id: lexeme:aw
   pos: CCONJ
   gloss: {en: or}
@@ -583,11 +577,10 @@ lexemes:
   spelled: {apc-Arab/standard: [أزغر], apc-Latn/arabizi: [azghar]}
 - id: lexeme:azra2
   pos: ADJ
+  classes: [colour]
   gloss: {en: blue}
-  form: "أَزْرَق"
+  form: {radicals: [ز, ر, ق], form: colour, source: kline 13}
   spelled: {apc-Arab/standard: [أزرق], apc-Latn/arabizi: [azra2]}
-  forms:
-  - {form: "زَرْقَا", feats: {Gender: Fem, Number: Sing}, spelled: {apc-Arab/standard: [زرقا], apc-Latn/arabizi: [zar2a]}, status: pinned}  # REVIEW: rule debt: the colours' feminine fa3la (Kline p. 10, 14: 7amra, bayDa); a rule needs their radicals
 - id: lexeme:b
   pos: ADP
   'on': {at: before}
@@ -1082,6 +1075,7 @@ lexemes:
   allomorphs:
   - {form: "ـ\u0651\u065cة", after: {class: nisba}}  # its ي doubled, then -e (lebneniyye)
   - {form: '', after: {class: invariable}}  # akbar, awwal: no ending
+  - {form: '', after: {endsIn: ".َا"}}  # 7amra: a stem that ends in a long a (a colour's feminine) takes no -e; no class, so a learner regularising says it too
   - {form: "ـ\u065cة"}  # -e, or -a (rule:apc-feminine)
 - id: lexeme:fs.verb
   realises: {Gender: Fem, Number: Sing}
@@ -2254,6 +2248,7 @@ lexemes:
   allomorphs:
   - {form: "ـ\u0650\u0651ين", after: {class: nisba}}
   - {form: '', after: {class: invariable}}
+  - {form: '', after: {class: colour}}  # 7omr: a broken plural
   - {form: "ـِين"}
 - id: lexeme:pl.noun
   realises: {Number: Plur}

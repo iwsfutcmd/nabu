@@ -343,6 +343,170 @@
     }
    },
    "note": "The same before the dual."
+  },
+  {
+   "id": "realise/apc/a7mar/ms",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:a7mar",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ms"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "أَحْمَر"
+    }
+   },
+   "note": "A colour's masculine aCCaC: with nothing selecting, the base takes its Form's own stem for its values (Kline p. 10)."
+  },
+  {
+   "id": "realise/apc/a7mar/fs",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:a7mar",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:fs"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "حَمْرَا"
+    }
+   },
+   "note": "A colour's feminine CaCCa, its -a the stem's; fs writes nothing after the class colour (Kline p. 10: 7amra)."
+  },
+  {
+   "id": "realise/apc/abyad/fs",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:abyad",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:fs"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "بَيْضَا"
+    }
+   },
+   "note": "bayDa: a glide as the middle radical keeps the same template (Kline p. 14)."
+  },
+  {
+   "id": "realise/apc/a7mar/pl",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:a7mar",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "حُمْر"
+    }
+   },
+   "note": "The plural CuCC, the helping vowel the marked layer's (Kline p. 13: 7omor)."
+  },
+  {
+   "id": "realise/apc/aswad/pl",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:aswad",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "سُود"
+    }
+   },
+   "note": "A hollow colour's plural: soud (Kline p. 13)."
+  },
+  {
+   "id": "realise/apc/abyad/pl",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:abyad",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "بِيض"
+    }
+   },
+   "note": "biD (Kline p. 13)."
+  },
+  {
+   "id": "realise/apc/khayef/fs",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:khayef",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ptcp"
+     },
+     {
+      "lexeme": "lexeme:fs"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "خَايْفٜ+ة"
+    }
+   },
+   "note": "A participle keeps its ptcp's stem and takes fs's -e: only a Form whose stems are named after it (colour) takes them unselected."
   }
  ]
 }

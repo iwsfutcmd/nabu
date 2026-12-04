@@ -191,7 +191,7 @@ describe("agreement is the token's form (ADR 0132 amendments, 0146)", () => {
   // "evil" beside the masculine רָע: the only nouns written in two genders.
   const BOTH: Record<string, readonly string[]> = {
     es: ["azúcar", "don", "hermano", "hijo", "mecánico", "mijo", "muchacho", "niño", "novio", "primo", "yuma"],
-    apc: ["7abibi", "jar", "m3allem", "mhandes", "rfi2", "tilmiz"],
+    apc: ["7abib", "jar", "m3allem", "mhandes", "rfi2", "tilmiz"],
     hbo: ["ivri", "raah.evil"],
     grc: ["pais"],
   };

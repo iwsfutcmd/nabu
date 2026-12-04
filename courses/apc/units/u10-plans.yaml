@@ -9,7 +9,7 @@ cefr: A2
 nodes:
 - {id: apc.plans.going, kind: lesson, introduces: ['lexeme:ta', 'lexeme:lele', 'lexeme:tele3', 'lexeme:ptcp']}
 - {id: apc.plans.weather, kind: lesson, introduces: ['lexeme:ta2s', 'lexeme:shob', 'lexeme:bard', 'lexeme:shams', 'lexeme:matar', 'lexeme:talj']}
-- {id: apc.plans.friends, kind: lesson, introduces: ['lexeme:nehna', 'lexeme:shabeb', 'lexeme:sahra', 'lexeme:7abibi']}
+- {id: apc.plans.friends, kind: lesson, introduces: ['lexeme:nehna', 'lexeme:shabeb', 'lexeme:sahra', 'lexeme:7abib']}
 - {id: apc.plans.maybe, kind: lesson, introduces: ['lexeme:inshalla', 'lexeme:mumken', 'lexeme:3eref', 'lexeme:akid']}
 - {id: apc.plans.expressions, kind: lesson, introduces: ['lexeme:ya3ni', 'lexeme:khalas', 'lexeme:ma3lesh', 'lexeme:walla', 'lexeme:ya-reit', 'lexeme:mazbout', 'lexeme:ahla-w-sahla']}
 - {id: apc.plans.story, kind: story}
@@ -314,11 +314,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: مرحبا حبيبي!
-      tokens: [{surface: مرحبا, lexeme: marhaba}, {surface: حبيبي, lexemes: [{lexeme: 7abibi, base: true}, {lexeme: ms}]}]
+      tokens: [{surface: مرحبا, lexeme: marhaba}, {surface: حبيبي, lexemes: [{lexeme: 7abib, surface: حبيب, base: true}, {lexeme: ms}, {lexeme: poss-1sg, surface: ي}]}]
       reverse: مرحبا حبيبي
     apc-Latn/arabizi:
       text: mar7aba 7abibi!
-      tokens: [{surface: mar7aba, lexeme: marhaba}, {surface: 7abibi, lexemes: [{lexeme: 7abibi, base: true}, {lexeme: ms}]}]
+      tokens: [{surface: mar7aba, lexeme: marhaba}, {surface: 7abibi, lexemes: [{lexeme: 7abib, surface: 7abib, base: true}, {lexeme: ms}, {lexeme: poss-1sg, surface: i}]}]
       reverse: (mar7aba|marhaba|mar7ba) (7abibi|habibi|7abibe|7bibi)
   translations:
     en: (Hi|Hello), (my dear|dear|buddy|mate|habibi)!
@@ -631,11 +631,11 @@ sentences:
   forms:
     apc-Arab/standard:
       text: مرحبا حبيبتي!
-      tokens: [{surface: مرحبا, lexeme: marhaba}, {surface: حبيبتي, lexemes: [{lexeme: 7abibi, base: true}, {lexeme: fs}]}]
+      tokens: [{surface: مرحبا, lexeme: marhaba}, {surface: حبيبتي, lexemes: [{lexeme: 7abib, surface: حبيبت, base: true}, {lexeme: fs}, {lexeme: poss-1sg, surface: ي}]}]
       reverse: مرحبا حبيبتي
     apc-Latn/arabizi:
       text: mar7aba 7abibti!
-      tokens: [{surface: mar7aba, lexeme: marhaba}, {surface: 7abibti, lexemes: [{lexeme: 7abibi, base: true}, {lexeme: fs}]}]
+      tokens: [{surface: mar7aba, lexeme: marhaba}, {surface: 7abibti, lexemes: [{lexeme: 7abib, surface: 7abibt, base: true}, {lexeme: fs}, {lexeme: poss-1sg, surface: i}]}]
       reverse: (mar7aba|marhaba|mar7ba) (7abibti|habibti|7abibte|7bibti)
   translations:
     en: (Hi|Hello), (my dear|dear|habibti)!

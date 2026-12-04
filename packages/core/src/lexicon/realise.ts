@@ -722,8 +722,11 @@ const build = (lang: CompiledLanguage, id: string, cell: UdFeatures, options: Re
     if (typeof form === "string") return ok({ units: unitsOf(form), status: "given", steps: [], whole: false, lexeme });
     if (isRadical(form)) {
       // Nothing has chosen a stem yet: the root alone, its radicals in a row (a word still incomplete: `missing`).
-      if (merged?.selects === undefined) return lang.declared.requires !== undefined ? ok({ units: unitsOf(form.radicals.join("")), status: "given", steps: [], whole: false, lexeme }) : err({ kind: "template", stem: "", root: rootClassOf(lang, form.radicals) ?? "" });
-      const made = stemOf(lang, merged.selects, form, cell);
+      // A Form whose stems are named after it (apc's `colour`: a7mar, 7amra, 7omr) is a word's own pattern: with nothing
+      // selecting a stem, the base takes the one its values call for.
+      const own = merged?.selects === undefined && lang.stems.some((s) => s.source.id === form.form && s.source.form === form.form) ? form.form : undefined;
+      if (merged?.selects === undefined && own === undefined) return lang.declared.requires !== undefined ? ok({ units: unitsOf(form.radicals.join("")), status: "given", steps: [], whole: false, lexeme }) : err({ kind: "template", stem: "", root: rootClassOf(lang, form.radicals) ?? "" });
+      const made = stemOf(lang, own ?? (merged?.selects as StemChoice), form, cell);
       if (!made.ok) return made;
       return ok({ units: unitsOf(made.value.text), status: "given", steps: [], whole: false, lexeme });
     }

@@ -29,6 +29,13 @@ present's prefixes bring their aspect themselves; the command is the null beside
 - **Agreement**: `fs` -e (its ي doubled on a nisba: -iyye; nothing on an invariable adjective), `pl` -in (-iyyin; nothing
   on an invariable), `ms` ∅. They merge onto an adjective or a noun, or onto a verb only as its participle (`on.or`:
   a host with conditions of its own).
+- **The colours** (2026-12-04, the owner's answer; Kline p. 10, 13): a7mar, abyad, akhdar, aswad, azra2 are radicals
+  of the Form `colour` and the class `colour`. Their stems are named after the Form (`stems: colour`, by the word's
+  values): aCCaC (a7mar), CaCCa (7amra, bayda), CuCC (7omr, the helping vowel the marked layer's; a hollow root's
+  soud, biD). Nothing selects them: a radical base that nothing selects a stem for takes its Form's own stems where
+  it has them (core `realise`). `fs` writes nothing after a stem in long a (`endsIn`, no class: a learner regularising
+  says 7amra too), `pl` nothing after the class. REVIEW.
+- **7abibi** is 7abib (dear) + `ms` or `fs` + `poss-1sg` (7abibti: the ة as t, `rule:apc-feminine-t|vowel`), as jarti.
 - **A noun's number**: `sg` ∅, `pl.noun` ∅ (its plural is its own form, wlad, or a stored one: a broken plural is a
   principal part), and `pl.sound` for a regular plural by the noun's class (ADR 0167, 2026-12-02; Kline p. 18-19):
   `plural-at` -at, its vowel the singular's last one (siyyarat, marrat; the ة gives way, `rule:apc-feminine-t|plural`),

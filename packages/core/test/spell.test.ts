@@ -141,9 +141,10 @@ describe("apc's statements over its lexicon", () => {
  * Then 11 fewer (stage 3 of rules in a lexicon): the words the statement spells whole (bus, bas, nos,
  * sa77tein…) have no alternatives, the teens alone end in a silent r, and the clitics (el, b, w, hal)
  * have their forms. Then 40 more: the lexemes of apc's units 21 to 30; then 21 more, the closed-first
- * track's (ADR 0162: its hosts, prepositions, numerals and ordinals).
+ * track's (ADR 0162: its hosts, prepositions, numerals and ordinals). Then 2 fewer (2026-12-04): the
+ * colours' feminines come from their stems now, and 7abibi is 7abib with -i, my (no stored spellings).
  */
-const FREE = 368;
+const FREE = 366;
 /**
  * Alternatives that took the article's forms (stated 2026-11-23 as the profile's join, `joins`: the
  * owner's answer to question 6) and grade as the same word, word by word: a statement of sounds compares
