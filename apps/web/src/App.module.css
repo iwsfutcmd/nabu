@@ -200,12 +200,17 @@
   -webkit-line-clamp: 2;
 }
 
-/* What grammar a lesson brings in (its endings, prefixes, particles), after its words: small and apart (S11). */
+/* What grammar a lesson brings in (its endings, prefixes, particles), after its words: one small box (S11). */
 .previewGrammar {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--nabu-space-1) var(--nabu-space-2);
+  align-self: flex-start;
+  gap: var(--nabu-space-1) var(--nabu-space-3);
+  padding-block: var(--nabu-space-1);
+  padding-inline: var(--nabu-space-2);
+  border: 1px solid var(--nabu-color-border);
+  border-radius: var(--nabu-radius-tile);
   font-size: 0.875rem;
   color: var(--nabu-color-muted);
 }
@@ -215,10 +220,7 @@
 }
 
 .grammarChip {
-  padding-block: 0;
-  padding-inline: var(--nabu-space-2);
-  border: 1px solid var(--nabu-color-border);
-  border-radius: var(--nabu-radius-tile);
+  color: var(--nabu-color-text);
 }
 
 .back {
