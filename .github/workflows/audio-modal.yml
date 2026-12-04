@@ -49,9 +49,11 @@ jobs:
         run: |
           pip install -q modal
           # From a file, so the token never stands in a command line.
-          umask 077 && printf 'NABU_AUDIO_TOKEN=%s\n' "$NABU_AUDIO_TOKEN" > "$RUNNER_TEMP/api.env"
-          modal secret create --force --from-dotenv "$RUNNER_TEMP/api.env" nabu-audio-api
-          rm "$RUNNER_TEMP/api.env"
+          umask 077
+          python -c 'import json, os; print(json.dumps({"NABU_AUDIO_TOKEN": os.environ["NABU_AUDIO_TOKEN"]}))' \
+            > "$RUNNER_TEMP/api.json"
+          modal secret create --force --from-json "$RUNNER_TEMP/api.json" nabu-audio-api
+          rm "$RUNNER_TEMP/api.json"
           modal deploy pipeline/modal/audio_gpu.py | tee /tmp/deploy.txt
           echo "### Control API" >> "$GITHUB_STEP_SUMMARY"
           grep -o 'https://[^ ]*nabu-audio-api[^ ]*modal.run' /tmp/deploy.txt | head -1 >> "$GITHUB_STEP_SUMMARY" || true
