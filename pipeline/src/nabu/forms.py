@@ -640,7 +640,7 @@ def check_tokens(
 
 
 def phrase_words(entry: Any) -> int:
-    """How many words a lexeme's form has: a phrase's form with a space, or a listed item's parts (ADR 0145)."""
+    """How many words a lexeme's form has: a form with a space, or a listed item's parts (ADR 0145)."""
     if entry is None:
         return 1
     form = getattr(entry, "form", None)
