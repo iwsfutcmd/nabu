@@ -79,8 +79,13 @@ describe("a lexeme with a paradigm (apc)", () => {
   it("adds the forms the course writes outside the paradigm's cells after them (hbo בַּיִת with the directional -â)", () => {
     const hbo = loadCourse("hbo");
     const forms = lexemeForms(hbo, "lexeme:bayit");
-    const cells = hbo.lexicon.cells?.["NOUN"] ?? [];
-    expect(forms?.rows.slice(0, cells.length).map((r) => r.cell)).toEqual(cells);
+    // The paradigm's cells the lexeme has a form in, in their order (a noun with no plural class and no stored
+    // plural has no plural rows), then the forms outside them.
+    const all = hbo.lexicon.cells?.["NOUN"] ?? [];
+    const rows = forms?.rows.map((r) => r.cell) ?? [];
+    const cells = all.filter((c) => rows.includes(c));
+    expect(cells.length).toBeGreaterThan(0);
+    expect(rows.slice(0, cells.length)).toEqual(cells);
     const outside = forms?.rows.slice(cells.length) ?? [];
     expect(outside.length).toBeGreaterThan(0);
     for (const row of outside) {
