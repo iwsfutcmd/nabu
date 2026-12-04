@@ -87,6 +87,7 @@ import {
 import {
   describedBy,
   effectiveWritingMode,
+  focusCheck,
   partId,
   tileKeys,
   type ViewProps,
@@ -731,10 +732,15 @@ const WordBank = ({
   const has = (selector: string): boolean =>
     document.activeElement !== null &&
     document.activeElement === region.current?.querySelector(selector);
-  /** Places bank tile `i`; `handOn`: it has the focus, which goes on to the next tile (or Check). */
-  const add = (i: number, handOn: boolean): void => {
+  /**
+   * Places bank tile `i`; `handOn`: it has the focus, which goes on to the next tile (or Check);
+   * "check": placed by its number key, so the focus goes to Check, where Enter checks, never left on
+   * a tile Enter would place.
+   */
+  const add = (i: number, handOn: boolean | "check"): void => {
     if (placed.has(i) || locked) return;
-    if (handOn) {
+    if (handOn === "check") focusNext.current = { kind: "check" };
+    else if (handOn) {
       const next =
         remaining.find((j) => j > i) ?? remaining.findLast((j) => j < i);
       focusNext.current =
@@ -760,12 +766,12 @@ const WordBank = ({
     focusNext.current = null;
     const root = region.current;
     if (next === null || root === null) return;
+    if (next.kind === "check") {
+      focusCheck(root);
+      return;
+    }
     const el =
-      next.kind === "check"
-        ? root
-            .closest("[data-lesson-player], [data-story-reader]")
-            ?.querySelector<HTMLElement>("[data-action=check]")
-        : next.kind === "bank"
+      next.kind === "bank"
           ? root.querySelector<HTMLElement>(`[data-tile="${next.tile}"]`)
           : next.kind === "spelled"
             ? root.querySelector<HTMLElement>("[data-spelled-word]")
@@ -778,7 +784,7 @@ const WordBank = ({
     props,
     (k) => {
       const tile = keys.indexOf(k);
-      if (tile >= 0) add(tile, has(`[data-tile="${tile}"]`));
+      if (tile >= 0) add(tile, "check");
     },
     () =>
       remove(
@@ -1228,12 +1234,25 @@ export const WholePartsView = (props: Props<WholeParts>): JSX.Element => {
     if (locked || i >= ex.options.length) return;
     pick(picked.includes(i) ? picked.filter((x) => x !== i) : [...picked, i]);
   };
-  useShortcuts(props, toggle, () => {
+  // A part picked by its number key sends the focus to Check, so Enter checks rather than pressing
+  // the part the focus was left on.
+  const region = useRef<HTMLDivElement>(null);
+  const byKey = useRef(false);
+  useLayoutEffect(() => {
+    if (!byKey.current) return;
+    byKey.current = false;
+    if (region.current !== null) focusCheck(region.current);
+  });
+  useShortcuts(props, (i) => {
+    if (locked || i >= ex.options.length) return;
+    byKey.current = true;
+    toggle(i);
+  }, () => {
     if (picked.length > 0) pick(picked.slice(0, -1));
   });
   const described = describedBy(props.ids, ["prompt"]);
   return (
-    <div className={styles.body}>
+    <div className={styles.body} ref={region}>
       <div
         className={styles.prompt}
         role="group"

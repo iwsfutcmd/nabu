@@ -159,6 +159,23 @@ export const digitIndex = (key: string): number | undefined => {
 };
 
 /**
+ * After a number key answers part of a card, Enter belongs to Check: the focus goes there from
+ * wherever it was (a tile or part Enter would otherwise press again). While Check is disabled (the
+ * last part taken back), the focus leaves the card's controls instead.
+ */
+export const focusCheck = (within: Element): void => {
+  const check = within
+    .closest("[data-lesson-player], [data-story-reader]")
+    ?.querySelector<HTMLElement>("[data-action=check]");
+  if (check !== null && check !== undefined && !check.hasAttribute("disabled")) {
+    check.focus({ preventScroll: true });
+    return;
+  }
+  const active = document.activeElement;
+  if (active instanceof HTMLElement && within.contains(active)) active.blur();
+};
+
+/**
  * The number key of each tile left in a word bank (index: tile; value: 0 for 1 … 8 for 9, or
  * undefined), from which tiles are placed. A tile keeps its number while others are placed and
  * taken back, so the keys learned at a glance stay true; a tile past the ninth has none until a
