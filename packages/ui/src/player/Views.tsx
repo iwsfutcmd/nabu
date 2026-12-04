@@ -87,7 +87,9 @@ import {
 import {
   describedBy,
   effectiveWritingMode,
+  focusCheck,
   partId,
+  tileKeys,
   type ViewProps,
 } from "./shared.ts";
 
@@ -672,7 +674,7 @@ export const GapFillView = (props: Props<GapFill>): JSX.Element => {
 
 /**
  * Word bank (§11.6): tap a tile to place it, tap a placed tile to take it back;
- * number keys place tiles in reading order and Backspace takes the last one
+ * number keys place tiles (each keeps its number: `tileKeys`) and Backspace takes the last one
  * back; tiles can also be dragged into the answer row. The answer row and bank
  * run in the answer language's direction, and become columns in vertical text.
  */
@@ -689,7 +691,7 @@ type FocusNext =
  * it on (to the next tile in the bank, the tile that takes its place, or Check once the bank is
  * empty), so the next Enter never submits half an answer; the bank is described by the instruction
  * and prompt (`parts`), and a placed tile says that pressing it takes it back. Number keys place the
- * bank's tiles in reading order, and the numbers show where a keyboard is likely.
+ * bank's tiles, each keeping its number as others are placed (`tileKeys`), and the numbers show where a keyboard is likely.
  *
  * Letters building a word (word-write) show as the word they spell, one run of text, so a script
  * whose letters join shows them joined (ت و ز placed read توز), and syllables and marks form as
@@ -721,6 +723,7 @@ const WordBank = ({
     ? effectiveWritingMode(answerProfile, props.writingMode, "wordbank")
     : "horizontal-tb";
   const remaining = ex.tiles.map((_, i) => i).filter((i) => !placed.has(i));
+  const keys = tileKeys(ex.tiles.length, placed);
   const spelling = ex.template === "word-write";
   const set = (next: readonly number[]): void => {
     if (!locked)
@@ -729,10 +732,15 @@ const WordBank = ({
   const has = (selector: string): boolean =>
     document.activeElement !== null &&
     document.activeElement === region.current?.querySelector(selector);
-  /** Places bank tile `i`; `handOn`: it has the focus, which goes on to the next tile (or Check). */
-  const add = (i: number, handOn: boolean): void => {
+  /**
+   * Places bank tile `i`; `handOn`: it has the focus, which goes on to the next tile (or Check);
+   * "check": placed by its number key, so the focus goes to Check, where Enter checks, never left on
+   * a tile Enter would place.
+   */
+  const add = (i: number, handOn: boolean | "check"): void => {
     if (placed.has(i) || locked) return;
-    if (handOn) {
+    if (handOn === "check") focusNext.current = { kind: "check" };
+    else if (handOn) {
       const next =
         remaining.find((j) => j > i) ?? remaining.findLast((j) => j < i);
       focusNext.current =
@@ -758,12 +766,12 @@ const WordBank = ({
     focusNext.current = null;
     const root = region.current;
     if (next === null || root === null) return;
+    if (next.kind === "check") {
+      focusCheck(root);
+      return;
+    }
     const el =
-      next.kind === "check"
-        ? root
-            .closest("[data-lesson-player], [data-story-reader]")
-            ?.querySelector<HTMLElement>("[data-action=check]")
-        : next.kind === "bank"
+      next.kind === "bank"
           ? root.querySelector<HTMLElement>(`[data-tile="${next.tile}"]`)
           : next.kind === "spelled"
             ? root.querySelector<HTMLElement>("[data-spelled-word]")
@@ -772,11 +780,25 @@ const WordBank = ({
               ];
     el?.focus({ preventScroll: true });
   });
+  // The answer row is kept as large as the bank (`--nabu-bank-size`), so it holds the bank's tiles
+  // without growing as they are placed: the bank never moves down the card under the learner's
+  // hand. In the bank's own block direction, so vertical banks keep their columns alike.
+  useLayoutEffect(() => {
+    const root = region.current;
+    const bank = root?.querySelector<HTMLElement>("[data-word-bank]");
+    if (root === null || bank === null || bank === undefined || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(([entry]) => {
+      const size = entry?.borderBoxSize[0]?.blockSize;
+      if (size !== undefined) root.style.setProperty("--nabu-bank-size", `${String(Math.ceil(size))}px`);
+    });
+    observer.observe(bank);
+    return () => observer.disconnect();
+  }, []);
   useShortcuts(
     props,
     (k) => {
-      const tile = remaining[k];
-      if (tile !== undefined) add(tile, has(`[data-tile="${tile}"]`));
+      const tile = keys.indexOf(k);
+      if (tile >= 0) add(tile, "check");
     },
     () =>
       remove(
@@ -878,40 +900,39 @@ const WordBank = ({
           data-word-bank=""
         >
           {ex.tiles.map((tile, i) => {
-            const key = remaining.indexOf(i);
-            return placed.has(i) ? (
+            const key = keys[i];
+            // Every tile and slot keeps room for a number, shown or not, so no tile moves as numbers
+            // come and go: a placed tile's slot keeps the width its number gave it.
+            const tileNumber = (
               <span
-                key={i}
-                className={`${styles.tile} ${styles.tileSlot}`}
+                className={styles.tileNumber}
                 aria-hidden="true"
+                data-tile-key={key === undefined ? undefined : key + 1}
+                data-unkeyed={key === undefined || undefined}
               >
-                <T text={tile} ruby={tileRuby} marks={props.marks} />
+                {number.format((key ?? Math.min(i, 8)) + 1)}
               </span>
-            ) : (
+            );
+            // A placed tile stays as the same button, hidden (`tileSlot`: unseen, unfocusable, out of
+            // the accessibility tree, disabled), so the bank keeps its exact shape and never reflows.
+            const out = placed.has(i);
+            return (
               <button
                 key={i}
                 type="button"
-                className={styles.tile}
-                disabled={locked && !glossable}
-                draggable={!locked}
+                className={out ? `${styles.tile} ${styles.tileSlot}` : styles.tile}
+                disabled={out || (locked && !glossable)}
+                draggable={!out && !locked}
                 autoFocus={i === remaining[0] && order.length === 0}
-                aria-pressed={looked(i)}
-                data-ink-container="tile"
-                data-tile={i}
+                aria-pressed={out ? undefined : looked(i)}
+                data-ink-container={out ? undefined : "tile"}
+                data-tile={out ? undefined : i}
                 onDragStart={(e) =>
                   e.dataTransfer.setData("text/plain", String(i))
                 }
                 onClick={() => (glossable ? lookUp(i) : add(i, true))}
               >
-                {key >= 0 && key < 9 && (
-                  <span
-                    className={styles.tileNumber}
-                    aria-hidden="true"
-                    data-tile-key={key + 1}
-                  >
-                    {number.format(key + 1)}
-                  </span>
-                )}
+                {tileNumber}
                 <T text={tile} ruby={tileRuby} marks={props.marks} />
               </button>
             );
@@ -1226,12 +1247,25 @@ export const WholePartsView = (props: Props<WholeParts>): JSX.Element => {
     if (locked || i >= ex.options.length) return;
     pick(picked.includes(i) ? picked.filter((x) => x !== i) : [...picked, i]);
   };
-  useShortcuts(props, toggle, () => {
+  // A part picked by its number key sends the focus to Check, so Enter checks rather than pressing
+  // the part the focus was left on.
+  const region = useRef<HTMLDivElement>(null);
+  const byKey = useRef(false);
+  useLayoutEffect(() => {
+    if (!byKey.current) return;
+    byKey.current = false;
+    if (region.current !== null) focusCheck(region.current);
+  });
+  useShortcuts(props, (i) => {
+    if (locked || i >= ex.options.length) return;
+    byKey.current = true;
+    toggle(i);
+  }, () => {
     if (picked.length > 0) pick(picked.slice(0, -1));
   });
   const described = describedBy(props.ids, ["prompt"]);
   return (
-    <div className={styles.body}>
+    <div className={styles.body} ref={region}>
       <div
         className={styles.prompt}
         role="group"
