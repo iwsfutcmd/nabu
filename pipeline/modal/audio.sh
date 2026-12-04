@@ -13,7 +13,7 @@
 #
 # NABU_AUDIO_URL overrides the API's address (the deploy job prints it).
 set -euo pipefail
-url=${NABU_AUDIO_URL:-https://iwsfutcmd--nabu-audio-api.modal.run}
+url=${NABU_AUDIO_URL:-https://iwsfutcmd--nabu-audio-api.us-east.modal.run}
 cmd=${1:?usage: audio.sh start|status|wait|report|clips|stop|runs <course>}
 course=${2:-}
 if [ "$cmd" != runs ]; then
