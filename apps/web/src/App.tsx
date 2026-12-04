@@ -40,7 +40,7 @@ import {
   type SessionRequest,
   type Studied,
 } from "@nabu/core/learner";
-import { cardGloss, createGrader, doneOf, entryOf, firstTriesOf, glossOfPart, lessonNodes, prepareGrading, resume, seededRng, speechSupportOf, type CourseView, type Effect, type Exercise, type Facet, type PlayerState } from "@nabu/core/lesson";
+import { cardGloss, createGrader, doneOf, entryOf, firstTriesOf, glossOfPart, kindOf, lessonNodes, prepareGrading, resume, seededRng, speechSupportOf, type CourseView, type Effect, type Exercise, type Facet, type PlayerState } from "@nabu/core/lesson";
 import type { GameConfig, GameState } from "@nabu/core/game";
 import { correctablesOf, draftCount } from "@nabu/core/corrections";
 import { restrictMedia } from "@nabu/core/offline";
@@ -49,7 +49,7 @@ import { prepareMeanings, storyAt, storyScript } from "@nabu/core/story";
 import { courseBlurb, courseName, directionOf, orthographyHint, orthographyName, trackBlurb, trackName, type Named } from "@nabu/i18n";
 import type { AnswerSubmitted, BundleNode, BundleUnit, LearnerEvent, SentenceReported, TaggedText } from "@nabu/schema";
 import { CorrectIcon, CourseUiProvider, ExpandIcon, LockIcon, T, useTranslator } from "@nabu/ui";
-import { fetchCourse, fetchCourseIndex, LessonPlayer, type CourseIndexEntry, type LoadedCourse, type NextStep } from "@nabu/ui/player";
+import { fetchCourse, fetchCourseIndex, GlossLabel, LessonPlayer, type CourseIndexEntry, type LoadedCourse, type NextStep } from "@nabu/ui/player";
 import { StoryReader } from "@nabu/ui/story";
 import { Fragment, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type JSX, type MouseEvent } from "react";
 import { AnswerHelp, MissedHelp, RoleplayPage, ScenarioEntries, useAccount, useAiStatus, useSessionHelp, type AiStatus } from "./ai.tsx";
@@ -507,24 +507,63 @@ const Preview = ({ items, label }: { readonly items: readonly PreviewItem[]; rea
   );
 };
 
+/** A grammatical piece a lesson brings in: its gloss label (3SG, PRS), or its gloss where it has none. */
+type GrammarItem = { readonly label: string } | { readonly gloss: TaggedText };
+
 /**
  * A lesson's new words in the orthography being learned, each with its meaning as a card shows it
  * (its first sense). What a drill brings in has no spelling (a rule): it previews what it
- * practises ("numbers"). A prefix or an ending a lesson brings in (a bound lexeme: fa's na-, -id) has no
- * spelling of its own either: it previews by its gloss, which names it ("na-, ne-: not"), so a lesson that
- * teaches only one is not shown empty (ADR 0159: lexemes are what is learned). A zero (fa's pres) is never
- * asked alone, and a feature value is no word: neither is previewed.
+ * practises ("numbers"). A prefix or an ending a lesson brings in (a bound lexeme: fa's na-, -id, mr's -त-) has no
+ * spelling of its own either: it previews apart from the words, small, by its gloss label (ADR 0164: 3SG, PRS, each
+ * abbreviation named), so a lesson that teaches only one is not shown empty (ADR 0159: lexemes are what is learned),
+ * and never at a word's size as the sentence its gloss is. A zero (fa's pres) is never asked alone, and a feature
+ * value is no word: neither is previewed.
  */
-const previewOf = (course: CourseView, node: BundleNode): PreviewItem[] =>
-  node.introduces.flatMap((id): PreviewItem[] => {
+const previewOf = (course: CourseView, node: BundleNode): { readonly words: PreviewItem[]; readonly grammar: GrammarItem[] } => {
+  const words: PreviewItem[] = [];
+  const grammar: GrammarItem[] = [];
+  const labels = new Set<string>();
+  for (const id of node.introduces) {
     const entry = entryOf(course, id);
     const form = entry?.forms?.[course.orthography]?.[0];
     const gloss = glossOfPart(course, id);
-    if (form !== undefined) return [{ text: form, gloss: gloss === undefined ? undefined : cardGloss(gloss) }];
-    // A lexeme with no spelling of its own (an affix, a clitic pronoun: -am "my"), but never a zero.
-    const bound = entry !== undefined && "gloss" in entry && !("zero" in entry && entry.zero === true);
-    return (node.kind === "practice" || bound) && gloss !== undefined ? [{ text: cardGloss(gloss) }] : [];
-  });
+    if (form !== undefined) {
+      words.push({ text: form, gloss: gloss === undefined ? undefined : cardGloss(gloss) });
+      continue;
+    }
+    if (node.kind === "practice") {
+      if (gloss !== undefined) words.push({ text: cardGloss(gloss) });
+      continue;
+    }
+    // A lexeme with no spelling of its own (an affix, a clitic pronoun: -am "my"), but never a zero, nor a letter
+    // with no form to show (fa's ZWNJ): letters are not grammar.
+    if (kindOf(id) !== "lexeme" || entry === undefined || !("gloss" in entry) || ("zero" in entry && entry.zero === true)) continue;
+    const label = "label" in entry ? entry.label : undefined;
+    if (label !== undefined) {
+      // Two lexemes may share a label (apc -e and -i, both SG.F): one chip says it.
+      if (!labels.has(label)) grammar.push({ label });
+      labels.add(label);
+    } else if (gloss !== undefined) grammar.push({ gloss: cardGloss(gloss) });
+  }
+  return { words, grammar };
+};
+
+/** The grammatical pieces a lesson brings in, after its words: small, apart, in the chrome's direction. */
+const GrammarPreview = ({ items, label }: { readonly items: readonly GrammarItem[]; readonly label: string }): JSX.Element | null =>
+  items.length === 0 ? null : (
+    <span className={styles.previewGrammar} role="group" aria-label={label} data-preview-grammar="">
+      <span className={styles.previewGrammarName} aria-hidden="true">
+        {label}
+      </span>
+      {items.map((item, k) =>
+        "label" in item ? (
+          <GlossLabel key={k} className={styles.grammarChip} label={item.label} />
+        ) : (
+          <T key={k} className={styles.grammarChip} text={item.gloss} />
+        ),
+      )}
+    </span>
+  );
 
 interface UnitHeadingProps {
   readonly course: CourseView;
@@ -977,6 +1016,7 @@ const CoursePath = ({
                 const storyTitle = story?.title[course.supportKey];
                 // A lesson is numbered within its unit; a drill is practice (S11).
                 const name = number === undefined ? t.format("app.path.practice") : t.format("app.lessons.lesson", { number });
+                const preview = previewOf(course, node);
                 const body =
                   kind === "story" ? (
                     <>
@@ -996,8 +1036,11 @@ const CoursePath = ({
                         <span className={styles.lessonName} data-node-name="">{name}</span>
                         <Status status={s} />
                       </span>
-                      {previewOf(course, node).length > 0 || number === undefined ? (
-                        <Preview items={previewOf(course, node)} label={number === undefined ? undefined : t.format("app.lessons.new-words")} />
+                      {preview.words.length > 0 || preview.grammar.length > 0 || number === undefined ? (
+                        <>
+                          <Preview items={preview.words} label={number === undefined ? undefined : t.format("app.lessons.new-words")} />
+                          <GrammarPreview items={preview.grammar} label={t.format("app.lessons.new-grammar")} />
+                        </>
                       ) : (
                         // A lesson that brings in no new word practises what came before: say so, never an empty card.
                         <span className={styles.preview} data-preview="none">

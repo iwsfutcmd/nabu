@@ -38,6 +38,7 @@ declare const styles: {
   readonly goalChoice: string;
   readonly goalChoices: string;
   readonly goalProgress: string;
+  readonly grammarChip: string;
   readonly grammarForm: string;
   readonly grammarGloss: string;
   readonly grammarItem: string;
@@ -80,6 +81,8 @@ declare const styles: {
   readonly preferenceOptions: string;
   readonly preview: string;
   readonly previewGloss: string;
+  readonly previewGrammar: string;
+  readonly previewGrammarName: string;
   readonly previewItem: string;
   readonly primary: string;
   readonly progress: string;
