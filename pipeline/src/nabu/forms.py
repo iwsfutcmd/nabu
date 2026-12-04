@@ -478,9 +478,7 @@ def check_tokens(
             request["next"] = site.following
         if site.context:
             request["context"] = list(site.context)
-        words = (
-            len(entry.form.split(" ")) if entry is not None and isinstance(entry.form, str) else 1
-        )
+        words = phrase_words(entry)
         if words > 1:
             # The phrase whole (one token where an orthography writes it as one word: inshalla),
             # or a word of it.
@@ -641,6 +639,17 @@ def check_tokens(
     return TokenReport(out, lang, source)
 
 
+def phrase_words(entry: Any) -> int:
+    """How many words a lexeme's form has: a phrase's form with a space, or a listed item's parts (ADR 0145)."""
+    if entry is None:
+        return 1
+    form = getattr(entry, "form", None)
+    if isinstance(form, str):
+        return len(form.split(" "))
+    parts = getattr(getattr(form, "root", form), "parts", None)
+    return len(parts) if parts else 1
+
+
 def _base_id(site: Site) -> str | None:
     parts = site.written
     base = parts[0] if len(parts) == 1 else next((p for p in parts if p.get("base")), None)
@@ -735,7 +744,7 @@ def check_pinned(
             "pinned": False,
         }
         entry = lang.get(ident)
-        words = len(entry.form.split(" ")) if entry and isinstance(entry.form, str) else 1
+        words = phrase_words(entry)
         # A phrase's word stands in a token of its own (volať sa: volám), as the token check has it.
         return [request, *({**request, "word": k} for k in range(words) if words > 1)]
 

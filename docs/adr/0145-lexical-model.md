@@ -199,6 +199,8 @@ is the owner's, and the notes record each one where it was made.
   - a pattern: its slots and its own letters and vowels, a template per root class (ADR 0150 draws them);
   - a listed item whose form is its parts' (*darse cuenta*, زمین خوردن, *writer* "author"): its parts, and
     which one inflects (*me di cuenta*). Only its meaning is listed.
+    (Built 2026-12-04: core's `realiseToken` realises a token of one as its part, the one that inflects merged with
+    the token's other lexemes; first es *tener que*, and fa's دوست داشتن now has its paradigm.)
 - **A logography is the one exception to "never a pair":** a character can't say its sound, so the form is
   the character with what picks its reading. lzh: its Qieyun position, the tradition's own notation.
   yue: the character, with a reading only where the table gives several or a tone changes. tok: the Latin

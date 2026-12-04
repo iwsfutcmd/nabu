@@ -19,8 +19,13 @@ status draft) until the owner signs it off.
   había and habrá, don's doña, decir's di, poder's pudiendo, ir's yendo) and 79 stems (the
   strong pasts, the short futures, the irregular participles, the suppletive subjunctives vay-, se-, sep-, hay-,
   ver's ve-).
-- **Pinned: 7,** all rule debt: tener-que's six cells (tengo que, tenemos que, tienes que, tiene que, tuvo
-  que, tenía que) and palma-real's plural (palmas reales): no rule reaches inside a phrase, as in apc.
+- **Pinned: 1,** palma-real's plural (palmas reales): both its words agree, and a listed item's parts name one
+  that inflects. tener-que's six pinned cells went on 2026-12-04 (the owner): tener que is a listed item whose form
+  is its parts' (ADR 0145), `form: {parts: [tener, que], inflects: tener}`. Its meaning (must) is listed, not its
+  parts'; its forms are tener's own (tienes que, tuvo que by tener's listed stem tuv-). A token is one word of it,
+  as before (tienes: tener-que + pres + 2sg; que: tener-que alone): core's `realiseToken` takes the word's part in
+  the phrase's place, merged with the token's other lexemes where it is the part that inflects
+  (conformance/realise-es.json, `tener-que/*`). hay que and darse cuenta can follow it.
 - **Pruned: 813** of the 835 pinned forms (`nabu forms prune ../lexicons/es`); 4 became listed (el's three, don's
   doña; el's three are rules since 2026-12-03, below); 7 were given a `form` (the phrases); 11 were removed by hand with the course change below (each pinned,
   as a cell's spelling, what a token wrote with its pronoun: cómelos as comer's tú command, écha as echar's).

@@ -38,7 +38,7 @@ republish it. The generator script was session scratch and is gone.
 |---|---|---|---|
 | uz | 0 | **Done**: hammasi is hamma + poss-3 by the rules (c90261c5, vector fixed in bdabb339) | none |
 | bar | 5 | Waiting on the owner: hoaßt/hoasch, törggelen/törggeln (check Moser) | https://claude.ai/artifact/2teQTTwSTCa1gvaREfbPWs |
-| es | 36 | Waiting on the owner: *tener que* as words + `rule:tener-que` (recommended) or a phrase engine change; *palma real* | https://claude.ai/artifact/X8NpecLW8kcTAP4B4yY62a |
+| es | 2 | *tener que* done (2026-12-04) as a listed item whose form is its parts' (ADR 0145); left: *palmas reales* (both words agree) | https://claude.ai/artifact/X8NpecLW8kcTAP4B4yY62a |
 | grc | 17 + 12 patch stems | Waiting on a modelling decision (below) | https://claude.ai/artifact/Wz6iqUs3pqaxsDrmm3TnNc |
 | apc | 155 | Colours and 7abibi done (2026-12-04); left: broken plurals 96, phrases 59 | https://claude.ai/artifact/CT831rG3651Ty61QdrMjVo |
 | hbo | 1,066 (294 forms) | Planned in eight pieces | https://claude.ai/artifact/9123wy37FEh5T8hsT95WYS |
@@ -82,7 +82,7 @@ The plan:
 ## The owner's answers (2026-12-04)
 
 - Order: the small languages first (apc colours and 7abibi, es tener que, grc aorist), then apc's broken plurals, then hbo.
-- es *tener que*: words + `rule:tener-que`.
+- es *tener que*: first words + `rule:tener-que`; then, on reflection, a lexeme whose form is its parts (ADR 0145's listed item: `form: {parts, inflects}`). Done.
 - grc: give the aorist the Aspect value UD's Ancient Greek treebanks use, and split `aor` from mood.
 - apc: broken plurals as radicals + pattern classes (Kline); 7abibi as 7abib + poss-1sg (done).
 

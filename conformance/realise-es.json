@@ -8171,6 +8171,115 @@
         }
       },
       "note": "s.u30.11: the course writes agradezco."
+    },
+    {
+      "id": "realise/es/tener-que/whole",
+      "op": "realise-token",
+      "args": {
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "tener-que",
+            "base": true
+          },
+          {
+            "lexeme": "pres"
+          },
+          {
+            "lexeme": "2sg"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "tien+es que",
+          "status": "given"
+        }
+      },
+      "note": "A listed item whose form is its parts' (ADR 0145): tener que is tener + que, tener inflecting; with no word asked, both words."
+    },
+    {
+      "id": "realise/es/tener-que/word-0",
+      "op": "realise-token",
+      "args": {
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "tener-que",
+            "base": true
+          },
+          {
+            "lexeme": "pres"
+          },
+          {
+            "lexeme": "2sg"
+          }
+        ],
+        "word": 0
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "tien+es",
+          "status": "given"
+        }
+      },
+      "note": "Its first word is tener, merged with the token's other lexemes: tienes."
+    },
+    {
+      "id": "realise/es/tener-que/word-1",
+      "op": "realise-token",
+      "args": {
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "tener-que",
+            "base": true
+          }
+        ],
+        "word": 1
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "que",
+          "status": "given"
+        }
+      },
+      "note": "Its second word is que, alone."
+    },
+    {
+      "id": "realise/es/tener-que/tuvo",
+      "op": "realise-token",
+      "args": {
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "tener-que",
+            "base": true
+          },
+          {
+            "lexeme": "pret"
+          },
+          {
+            "lexeme": "3sg"
+          }
+        ],
+        "word": 0
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "tuv+o",
+          "status": "listed"
+        }
+      },
+      "note": "tuvo que: tener's own listed stem tuv-, irregular, not a stored copy of the phrase."
     }
   ]
 }

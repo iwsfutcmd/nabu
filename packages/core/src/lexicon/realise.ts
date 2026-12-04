@@ -10,7 +10,7 @@
  * Pure: the declared language and its lexicon are passed in. No list of a language's letters,
  * endings or marks is here: sets, exponents and templates are data.
  */
-import type { Allomorph, Exponent, LanguageDeclaration, Lexeme, LexemeForm, Lexicon, PartId, RadicalForm, RealisationRule, RuleId, Stem, StemChoice, UdFeatures } from "@nabu/schema";
+import type { Allomorph, Exponent, LanguageDeclaration, Lexeme, LexemeForm, Lexicon, ListedParts, PartId, RadicalForm, RealisationRule, RuleId, Stem, StemChoice, UdFeatures } from "@nabu/schema";
 import { err, ok, type Result } from "../result.ts";
 import { caseFold } from "../text/case.ts";
 import { graphemes } from "../text/graphemes.ts";
@@ -237,6 +237,8 @@ const hasValues = (cell: UdFeatures, feats: UdFeatures | undefined): boolean =>
 const sizeOf = (feats: UdFeatures | undefined): number => Object.keys(feats ?? {}).length;
 
 const isRadical = (form: Lexeme["form"]): form is RadicalForm => typeof form === "object" && "radicals" in form;
+/** A listed item whose form is its parts' (ADR 0145: darse cuenta, es tener que, fa doost-dashtan). */
+const isListedParts = (form: Lexeme["form"]): form is ListedParts => typeof form === "object" && "parts" in form;
 
 const MARK_CP = /^\p{M}$/u;
 
@@ -964,6 +966,44 @@ const wordsOf = (units: readonly Unit[]): readonly (readonly Unit[])[] => {
   return out;
 };
 
+/**
+ * A token of a listed item whose form is its parts' (ADR 0145: es tener que is tener + que, tener inflecting). Its
+ * word k (`options.word`) is its part k: the part that `inflects` stands in the token's place, merged with the
+ * token's other lexemes (tienes is tener with pres and 2sg, its own listed stems and all); any other part is its own
+ * lexeme alone (que). With no word asked, every word, joined by spaces: the phrase in that cell (tienes que). What the
+ * realisation names (its morphs) is the phrase's, never its part's: the token writes the phrase.
+ */
+const phraseOfParts = (lang: CompiledLanguage, given: readonly WrittenLexeme[], baseAt: number, phrase: Lexeme, form: ListedParts, options: RealiseOptions): Result<Realisation, RealiseError> => {
+  const { word, variant, ...rest } = options;
+  const wordOf = (k: number): Result<Realisation, RealiseError> => {
+    const part = form.parts[k];
+    if (part === undefined || !lang.lexemes.has(lexemeId(part))) return err({ kind: "form", lexeme: phrase.id });
+    if (part !== form.inflects) return realiseToken(lang, [{ lexeme: part, base: true }], rest);
+    const got = realiseToken(lang, given.map((w, i) => (i === baseAt ? { ...w, lexeme: part } : w)), { ...rest, ...(variant !== undefined && { variant }) });
+    if (!got.ok || got.value.morphs === undefined) return got;
+    return ok({ ...got.value, morphs: got.value.morphs.map((m) => (m.lexeme === part ? { ...m, lexeme: phrase.id } : m)) });
+  };
+  if (word !== undefined) return wordOf(word);
+  const words: Realisation[] = [];
+  for (let k = 0; k < form.parts.length; k++) {
+    const got = wordOf(k);
+    if (!got.ok) return got;
+    words.push(got.value);
+  }
+  const inflecting = words[Math.max(0, form.parts.indexOf(form.inflects ?? ""))] as Realisation;
+  const status = words.reduce<Realisation["status"]>((s, w) => (STATUS_RANK[w.status] > STATUS_RANK[s] ? w.status : s), "given");
+  const listed = words.find((w) => w.listed !== undefined)?.listed;
+  return ok({
+    form: words.map((w) => w.form).join(" "),
+    status,
+    steps: words.flatMap((w) => w.steps),
+    ...(listed !== undefined && { listed }),
+    ...(inflecting.missing !== undefined && { missing: inflecting.missing }),
+    ...(inflecting.inflected !== undefined && { inflected: inflecting.inflected }),
+    ...(inflecting.feats !== undefined && { feats: inflecting.feats }),
+  });
+};
+
 /** Of the parts of a token of equals, the status of the whole: pinned where one is (rule debt), else listed where one is. */
 const STATUS_RANK: Readonly<Record<Realisation["status"], number>> = { given: 0, listed: 1, pinned: 2 };
 
@@ -1467,6 +1507,8 @@ const mergeOf = (
 export const realiseToken = (lang: CompiledLanguage, given: readonly WrittenLexeme[], options: RealiseOptions = {}): Result<Realisation, RealiseError> => {
   const baseAt = given.length === 1 ? 0 : given.findIndex((w) => w.base === true);
   if (baseAt < 0) return given.length > 1 && options.word === undefined ? equals(lang, given, options) : err({ kind: "no-rule", cell: {} });
+  const phrase = lang.lexemes.get(lexemeId((given[baseAt] as WrittenLexeme).lexeme));
+  if (phrase !== undefined && isListedParts(phrase.form)) return phraseOfParts(lang, given, baseAt, phrase, phrase.form, options);
   const written = lang.declared.requires === undefined ? given : inMergeOrder(lang, given, baseAt);
   const base = written[baseAt] as WrittenLexeme;
   // What follows the base in the token, each lexeme in its own form, for a form of the base with
