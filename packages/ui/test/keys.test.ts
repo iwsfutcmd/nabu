@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { markCarrier } from "../src/player/AnswerInput.tsx";
-import { digitIndex } from "../src/player/shared.ts";
+import { digitIndex, tileKeys } from "../src/player/shared.ts";
 
 describe("number-key shortcuts", () => {
   it("pick options 1 to 9 in any script's digits", () => {
@@ -12,6 +12,20 @@ describe("number-key shortcuts", () => {
 
   it("ignore 0, numbers and other keys", () => {
     expect(["0", "۰", "10", "a", "Enter", " "].map(digitIndex)).toEqual([undefined, undefined, undefined, undefined, undefined, undefined]);
+  });
+});
+
+describe("a word bank's number keys", () => {
+  it("stay with their tiles as others are placed and taken back", () => {
+    expect(tileKeys(4, new Set())).toEqual([0, 1, 2, 3]);
+    expect(tileKeys(4, new Set([0, 2]))).toEqual([undefined, 1, undefined, 3]);
+  });
+
+  it("are lent to tiles past the ninth while their own tiles are placed", () => {
+    const eleven = Array.from({ length: 11 }, (_, i) => (i < 9 ? i : undefined));
+    expect(tileKeys(11, new Set())).toEqual(eleven);
+    expect(tileKeys(11, new Set([3]))).toEqual([0, 1, 2, undefined, 4, 5, 6, 7, 8, 3, undefined]);
+    expect(tileKeys(11, new Set([3, 9]))).toEqual([0, 1, 2, undefined, 4, 5, 6, 7, 8, undefined, 3]);
   });
 });
 

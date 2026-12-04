@@ -159,6 +159,26 @@ export const digitIndex = (key: string): number | undefined => {
 };
 
 /**
+ * The number key of each tile left in a word bank (index: tile; value: 0 for 1 … 8 for 9, or
+ * undefined), from which tiles are placed. A tile keeps its number while others are placed and
+ * taken back, so the keys learned at a glance stay true; a tile past the ninth has none until a
+ * number is freed, and then borrows the lowest free one (in tile order), giving it back when its
+ * owner returns to the bank. Placed tiles have none.
+ */
+export const tileKeys = (
+  count: number,
+  placed: ReadonlySet<number>,
+): readonly (number | undefined)[] => {
+  const keys: (number | undefined)[] = Array.from({ length: count }, (_, i) =>
+    i < 9 && !placed.has(i) ? i : undefined,
+  );
+  const free = Array.from({ length: Math.min(count, 9) }, (_, i) => i).filter((i) => placed.has(i));
+  for (let i = 9; i < count && free.length > 0; i++)
+    if (!placed.has(i)) keys[i] = free.shift();
+  return keys;
+};
+
+/**
  * Whether a key comes from inside a dialog (the quit dialog, a correction's form, a popover): the
  * player's shortcuts leave it alone, or Enter there would answer or move on and close it (P11).
  */

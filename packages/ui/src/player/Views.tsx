@@ -88,6 +88,7 @@ import {
   describedBy,
   effectiveWritingMode,
   partId,
+  tileKeys,
   type ViewProps,
 } from "./shared.ts";
 
@@ -672,7 +673,7 @@ export const GapFillView = (props: Props<GapFill>): JSX.Element => {
 
 /**
  * Word bank (§11.6): tap a tile to place it, tap a placed tile to take it back;
- * number keys place tiles in reading order and Backspace takes the last one
+ * number keys place tiles (each keeps its number: `tileKeys`) and Backspace takes the last one
  * back; tiles can also be dragged into the answer row. The answer row and bank
  * run in the answer language's direction, and become columns in vertical text.
  */
@@ -689,7 +690,7 @@ type FocusNext =
  * it on (to the next tile in the bank, the tile that takes its place, or Check once the bank is
  * empty), so the next Enter never submits half an answer; the bank is described by the instruction
  * and prompt (`parts`), and a placed tile says that pressing it takes it back. Number keys place the
- * bank's tiles in reading order, and the numbers show where a keyboard is likely.
+ * bank's tiles, each keeping its number as others are placed (`tileKeys`), and the numbers show where a keyboard is likely.
  *
  * Letters building a word (word-write) show as the word they spell, one run of text, so a script
  * whose letters join shows them joined (ت و ز placed read توز), and syllables and marks form as
@@ -721,6 +722,7 @@ const WordBank = ({
     ? effectiveWritingMode(answerProfile, props.writingMode, "wordbank")
     : "horizontal-tb";
   const remaining = ex.tiles.map((_, i) => i).filter((i) => !placed.has(i));
+  const keys = tileKeys(ex.tiles.length, placed);
   const spelling = ex.template === "word-write";
   const set = (next: readonly number[]): void => {
     if (!locked)
@@ -775,8 +777,8 @@ const WordBank = ({
   useShortcuts(
     props,
     (k) => {
-      const tile = remaining[k];
-      if (tile !== undefined) add(tile, has(`[data-tile="${tile}"]`));
+      const tile = keys.indexOf(k);
+      if (tile >= 0) add(tile, has(`[data-tile="${tile}"]`));
     },
     () =>
       remove(
@@ -878,7 +880,7 @@ const WordBank = ({
           data-word-bank=""
         >
           {ex.tiles.map((tile, i) => {
-            const key = remaining.indexOf(i);
+            const key = keys[i];
             return placed.has(i) ? (
               <span
                 key={i}
@@ -903,7 +905,7 @@ const WordBank = ({
                 }
                 onClick={() => (glossable ? lookUp(i) : add(i, true))}
               >
-                {key >= 0 && key < 9 && (
+                {key !== undefined && (
                   <span
                     className={styles.tileNumber}
                     aria-hidden="true"
