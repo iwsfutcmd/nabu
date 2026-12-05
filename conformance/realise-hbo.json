@@ -9158,7 +9158,7 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "הָ+עִירָ֫+ה",
+          "form": "הָ+עִ֫ירָ+ה",
           "status": "given",
           "steps": [
             {
@@ -9174,7 +9174,7 @@
           ]
         }
       },
-      "note": "the directional -â after a consonant: הָעִירָה (JM § 93c); REVIEW (closed-first track)."
+      "note": "the directional -â after a consonant, unstressed: הָעִ֫ירָה (JM § 93c); REVIEW (closed-first track)."
     },
     {
       "id": "realise/hbo/yhwh/beside",
@@ -9648,16 +9648,23 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "רָעָתָ֫+ם",
-          "status": "pinned",
+          "form": "רָעָ+תָ֫+ם",
+          "status": "given",
           "steps": [
+            {
+              "rule": "rule:hbo-geminate",
+              "branch": "compensatory"
+            },
+            {
+              "rule": "rule:hbo-feminine-suffix"
+            },
             {
               "rule": "rule:hbo-stress"
             }
           ]
         }
       },
-      "note": "רָעָתָם rāʿāṯā́m (Jon 1:2): a geminate noun keeps the qamets reduction takes from others (class qamets-kept, `notClass`; REVIEW)."
+      "note": "רָעָתָם rāʿāṯā́m (Jon 1:2): a geminate noun keeps the qamets reduction takes from others (class qamets-kept, `notClass`), its feminine's -â -āṯ- before the suffix (rule:hbo-feminine-suffix: JM § 94, P5; REVIEW)."
     },
     {
       "id": "realise/hbo/reduction/feminine-plural",
@@ -9691,7 +9698,7 @@
           ]
         }
       },
-      "note": "מְנוּחוֹת mənûḥôṯ, its pinned defective מְנֻחוֹת (Ps 23:2) passed over: a plural-ot feminine's -â gives way to -ôṯ, the qamets taken off its letter (∅ in `to`; JM § 97; REVIEW)."
+      "note": "מְנוּחוֹת mənûḥôṯ, beside the listed free defective מְנֻחוֹת (Ps 23:2): a plural-ot feminine's -â gives way to -ôṯ, the qamets taken off its letter (∅ in `to`; JM § 97; REVIEW)."
     },
     {
       "id": "realise/hbo/pause/retract",
@@ -11071,6 +11078,202 @@
         }
       },
       "note": "רֵעֲךָ rēʿăḵā (Ex 20:16): a guttural's vocal shewa after a long vowel is hataf patah (rule:hbo-hataf: JM § 21; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/directional/unstressed",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:shekhem",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:dir"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "שְׁכֶ֫םָ+ה",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-directional"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "שְׁכֶ֫מָה šəḵémâ (Gn 37:14): the directional -â is unstressed, its qamets on the last consonant (rule:hbo-directional: JM § 93c; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/directional/shin",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:tarshish",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:dir"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "תַרְשִׁ֫ישָׁ+ה",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-directional"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "תַּרְשִׁ֫ישָׁה taršî́šâ (Jon 1:3): the same after a final שׁ, its dot kept (REVIEW)."
+    },
+    {
+      "id": "realise/hbo/geminate/patah",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:gamal",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:pl"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "גְמַלִּ֫+ים",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-geminate",
+              "branch": "patah"
+            },
+            {
+              "rule": "rule:hbo-geminate",
+              "branch": "noun"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            },
+            {
+              "rule": "rule:hbo-reduction",
+              "branch": "propretonic"
+            }
+          ]
+        }
+      },
+      "note": "גְּמַלִּים gəmallîm (Gn 24:10): a qamets before the doubled letter is patah, the syllable closed (class doubling: JM § 20; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/feminine-suffix/stored",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:adamah",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-1cs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אַדְמָתִ֫+י",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-feminine-suffix"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            },
+            {
+              "rule": "rule:hbo-reduction",
+              "branch": "propretonic"
+            },
+            {
+              "rule": "rule:hbo-reduction",
+              "branch": "hataf"
+            }
+          ]
+        }
+      },
+      "note": "אַדְמָתִי ʾaḏmāṯî: the same where the noun's form ends in -â; a hataf at the word's start before the reduced shewa is its full vowel (rule:hbo-reduction, branch hataf: JM § 22; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/feminine-suffix/o",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:adamah",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-3ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אַדְמָת+וֹ֫",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-feminine-suffix"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            },
+            {
+              "rule": "rule:hbo-reduction",
+              "branch": "propretonic"
+            },
+            {
+              "rule": "rule:hbo-reduction",
+              "branch": "hataf"
+            }
+          ]
+        }
+      },
+      "note": "אַדְמָתוֹ ʾaḏmāṯô: before -ô (REVIEW)."
     }
   ]
 }

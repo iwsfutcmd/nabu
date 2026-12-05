@@ -169,9 +169,11 @@ def check(
             continue
         cell = lexeme.citation or (citations.get(lexeme.pos) if lexeme.pos is not None else None)
         # A lexeme that never inflects (`requires: []`: mr पाहिजे) has no stem: its form is its word.
+        # A lexeme cited in a cell of its own (`citation`: hbo רָעָה, a feminine whose form is רַע) is
+        # checked as a stem is, through that cell.
         stem = (
             form is not None
-            and str(lexeme.pos) in stemmed
+            and (str(lexeme.pos) in stemmed or lexeme.citation is not None)
             and cell is not None
             and lexeme.requires != []
         )

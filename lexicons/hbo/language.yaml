@@ -11,9 +11,11 @@ dimensions:
   ADJ: [Gender, Number]
   PRON: [Gender, Number]
   DET: [Gender, Number]
+  NUM: [Gender]
 lexical:
   NOUN: [Gender]
   PROPN: [Gender]
+  NUM: [Gender]
 citation:
   NOUN: {Gender: Masc, Number: Sing}
   PROPN: {Gender: Masc}
@@ -431,8 +433,11 @@ phonology:
 # monosyllable, הָ (הָהָר: JM § 35, p. 102). Stress is read off the shape: REVIEW.
 - {id: 'rule:hbo-article', branch: he, find: "ה\u05B7+", after: ["#", "#{L}*+"], before: ["ח{QAM}", "ה{QAM}{L}{ANYV}{L}", "ה{QAM}{L}{ANYV}+{L}{L}"], to: "ה\u05B6+"}
 - {id: 'rule:hbo-article', branch: stressed, find: "ה\u05B7+", after: ["#", "#{L}*+"], before: "ה{QAM}", to: "ה\u05B8+"}
-# The directional -â: its qamets on the word's last consonant (הָעִירָה, JM § 93c; REVIEW, closed-first track)
-- {id: 'rule:hbo-directional', when: {with: ['lexeme:dir']}, find: "{CLOSE}\u05B0+ה", at: end, to: "{CLOSE}\u05B8+ה"}
+# The directional -â: its qamets on the word's last consonant, unstressed (הָעִירָה, שְׁכֶ֫מָה, תַּרְשִׁ֫ישָׁה: JM § 93c;
+# REVIEW). A final שׁ or שׂ keeps its dot.
+- {id: 'rule:hbo-directional', when: {with: ['lexeme:dir']}, find: "{CLOSE}\u05B0+ה", at: end, to: "{CLOSE}\u05B8\u05A4+ה"}
+- {id: 'rule:hbo-directional', when: {with: ['lexeme:dir']}, find: "ש\u05C1+ה", at: end, to: "ש\u05B8\u05C1\u05A4+ה"}
+- {id: 'rule:hbo-directional', when: {with: ['lexeme:dir']}, find: "ש\u05C2+ה", at: end, to: "ש\u05B8\u05C2\u05A4+ה"}
 # בְּ כְּ לְ before the article: the article's ה goes and they take its vowel (JM § 35e)
 - {id: 'rule:hbo-preposition', branch: article, find: "{BKL}\u05B0+ה{ANYV}+", to: "{BKL}{ANYV}+"}
 # The quiescent alef of אֱלֹהִים and אֱמֹר after a prefix (JM § 24, 73f): לֵאלֹהִים, וֵאלֹהֵי, לֵאמֹר
@@ -462,6 +467,7 @@ phonology:
 # A noun of a geminate root (class doubling) doubles its last letter before an ending, a tsere before it hireq (עַם,
 # עַמִּי; אֵם, אִמּוֹ; כַּד, כַּדָּהּ); a guttural or resh, never doubled, lengthens the vowel before it (הַר, הָרִים: JM §§ 20, 98d). REVIEW.
 - {id: 'rule:hbo-geminate', branch: hireq, when: {class: doubling}, find: "{L}{TSE}{NG}*+", to: "{L}\u05B4{NG}\u05BC+"}
+- {id: 'rule:hbo-geminate', branch: patah, when: {class: doubling}, find: "{L}{QAM}{NG}*+", to: "{L}\u05B7{NG}\u05BC+"}  # a qamets before the doubled letter is patah, the syllable closed (גְּמַלִּים, Gn 24:10: the doubling JM § 20; REVIEW)
 - {id: 'rule:hbo-geminate', branch: noun, when: {class: doubling}, find: "{NG}*+", after: "{L}*", to: "{NG}\u05BC+"}
 - {id: 'rule:hbo-geminate', branch: compensatory, when: {class: doubling}, find: "{L}{PAT}{GR}*+", to: "{L}\u05B8{GR}+"}
 # A begadkefat after a silent shewa (after a short vowel) has its dagesh lene: יִשְׁכַּב, שָׁמַרְתָּ, לִשְׁתּוֹת (JM § 19);
@@ -479,6 +485,11 @@ phonology:
 - {id: 'rule:hbo-assimilation', when: {pos: VERB}, find: "{N}\u05B0+{T}*", to: "+{T}\u05BC"}
 # Last: the word's stress, on its last syllable or where its forms mark it (the notation's `stress`; JM § 15; REVIEW).
 # A rule that reads stress (vowel reduction) comes after it.
+# A feminine's -â before a suffix is -āṯ-, the suffix's vowel on its ת (רָעָתָם, תּוֹרָתְךָ, תּוֹרָתוֹ: JM § 94, P5; REVIEW).
+- {id: 'rule:hbo-feminine-suffix', when: {pos: NOUN, feats: {Number: Sing}}, find: "{L}{QAM}ה{ANYV}+", to: "{L}ת{ANYV}+"}
+- {id: 'rule:hbo-feminine-suffix', when: {pos: NOUN, feats: {Number: Sing}}, find: "{L}{QAM}ה+ו\u05B9", to: "{L}ת+ו\u05B9"}
+- {id: 'rule:hbo-feminine-suffix', when: {pos: NOUN, feats: {Number: Sing}}, find: "{L}{QAM}+ה{ANYV}+", to: "{L}+ת{ANYV}+"}
+- {id: 'rule:hbo-feminine-suffix', when: {pos: NOUN, feats: {Number: Sing}}, find: "{L}{QAM}+ה+ו\u05B9", to: "{L}+ת+ו\u05B9"}
 # The feminine's -â gives way to the plural's -ôṯ (JM § 90; P5).
 - {id: 'rule:hbo-feminine-plural', when: {pos: NOUN}, find: ".{QAM}ה+ו\u05B9ת", at: end, to: ".∅+ו\u05B9ת"}
 - {id: 'rule:hbo-feminine-plural', when: {pos: ADJ}, find: ".{QAM}ה+ו\u05B9ת", at: end, to: ".∅+ו\u05B9ת"}
@@ -550,6 +561,8 @@ phonology:
 - {id: 'rule:hbo-reduction', branch: propretonic, when: {class: plural-series}, beforeStress: 2, find: "{G}{TSE}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC"], to: "{G}\u05B2"}
 - {id: 'rule:hbo-reduction', branch: propretonic, when: {class: plural-series}, beforeStress: 2, find: "{NGU}{QAM}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC"], to: "{NGU}\u05B0"}
 - {id: 'rule:hbo-reduction', branch: propretonic, when: {class: plural-series}, beforeStress: 2, find: "{NGU}{TSE}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC"], to: "{NGU}\u05B0"}
+# A hataf at a word's start before the shewa reduction leaves is its full vowel, the shewa silent (אַדְמָתִי: JM § 22; REVIEW).
+- {id: 'rule:hbo-reduction', branch: hataf, when: {pos: NOUN}, find: "{G}{HPA}{L}{SHV}", after: ["#", "#{L}*+"], to: "{G}\u05B7{L}\u05B0"}
 - {id: 'rule:hbo-construct', branch: closed, when: {pos: NOUN, feats: {Definite: Cons}}, beforeStress: 0, find: "{L}{QAM}{L}", at: end, to: "{L}\u05B7{L}"}
 - {id: 'rule:hbo-construct', branch: pretonic, when: {pos: NOUN, feats: {Definite: Cons}, notClass: qamets-kept}, beforeStress: 1, find: "{G}{QAM}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC", ".+ו\u05B9", ".+ו\u05BC"], to: "{G}\u05B2"}
 - {id: 'rule:hbo-construct', branch: pretonic, when: {pos: NOUN, feats: {Definite: Cons}, notClass: qamets-kept}, beforeStress: 1, find: "{NGU}{QAM}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC", ".+ו\u05B9", ".+ו\u05BC"], to: "{NGU}\u05B0"}

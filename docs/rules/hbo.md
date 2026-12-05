@@ -433,14 +433,41 @@ read šəméḵā (cf04, u06) and ləḇāḇéḵā (u12) are labelled pause fr
 Tokens by a pinned or listed form: 507 before (408 pinned, 99 listed), 419 after (248 pinned, 171 listed); none
 unaccounted.
 
+## The last nouns (2026-12-05)
+
+Rules, each general and REVIEW:
+
+- `rule:hbo-feminine-suffix`: a singular feminine's -â before a suffix is -āṯ-, the suffix's vowel on its ת (רָעָתָם,
+  אַדְמָתִי, תּוֹרָתוֹ: JM § 94, P5). The suffixes' consonant series (after a bare final consonant) also follows a noun
+  ending in -â, whether its form ends so (אֲדָמָה) or its -â is the feminine lexeme's (רַע + fs).
+- `rule:hbo-reduction`, branch hataf: a hataf at a word's start before the shewa a reduction leaves is its full vowel,
+  the shewa silent (אַדְמָתִי: JM § 22); the construct's branch did this for the construct alone.
+- `rule:hbo-geminate`, branch patah: in a noun of class doubling a qamets before the doubled letter is patah
+  (גְּמַלִּים, גְּמַלָּיו; גָּמָל is plural-im and doubling).
+- `rule:hbo-directional`: the -â is unstressed (שְׁכֶ֫מָה, תַּרְשִׁ֫ישָׁה, הָהָ֫רָה, as the readings have it; before, the
+  stress fell on the ending), and a final שׁ or שׂ takes it too.
+- רַע (raah.evil) is the noun with its feminine רָעָה (fs; doubling and qamets-kept: the ע lengthens the patah), cited in
+  that cell (`citation`; `nabu forms` checks a lexeme's lemma through a citation cell it states, whatever its part of
+  speech). רָע in Ps 23:4 is pausal (atnah). נָאָה is plural-ot (נְאוֹת); the construct tokens בֵּית, וּמִבֵּית, בְּגֵיא
+  list `cons`; מֵהַמָּיִם (cv04) is in pause.
+
+Listed (irregular for good), each with its source: מָה, מַה, מֶה (JM § 37c, pp. 106-107); אַחַד, אַחַת, אֶחָת (§ 100b,
+p. 296); שְׁנֵי and שְׁתַּיִם (§ 100c); אֶחָד and שְׁנַיִם choose their gender (NUM's lexical Gender, language.yaml). Also
+אֲחֵרִים and אַחֶ֫רֶת (Ex 20:3; 1 Kgs 3:22), חֲצִי beside חֵ֫צִי, the gentilics פְּלִשְׁתִּים and עִבְרִיָּה, אֵין and
+אֵינֶ- (-ennû), לִקְרַאת, רֵעֵהוּ, מְלַאכְתְּךָ (Jon 1:8), הַבַּ֫יְתָה (the diphthong kept), בְּבֵיתֶ֫ךָ (Dt 6:7), and
+מְנֻחוֹת (Ps 23:2) as a free defective spelling beside the rules' מְנוּחוֹת.
+
+Every noun is now given or listed. Tokens by a pinned or listed form: 419 before (248 pinned, 171 listed), 380 after
+(162 pinned, all verbs, and 218 listed); none unaccounted.
+
 ## Sources
 
 Joüon and Muraoka (2011), pages as printed: § 7 (p. 43), § 8e (p. 47), § 13 (p. 53), § 18i (p. 69), § 19c (p. 76),
-§ 21c (p. 78), § 24 (p. 82), § 32 (p. 96, pause), § 35e-f (p. 102), § 38 (p. 108), § 40a n. 3 (p. 113), § 41
+§ 21c (p. 78), § 24 (p. 82), § 32 (p. 96, pause), § 35e-f (p. 102), § 37c (pp. 106-107), § 38 (p. 108), § 40a n. 3 (p. 113), § 41
 (p. 115), § 42 (p. 120), § 43 (p. 123), § 44 (p. 124), § 47 (p. 128), § 48 (p. 130), § 49 (p. 133), § 50 (p. 136),
 § 51 (p. 138), § 52 (p. 140; § 52c p. 142), § 53 (p. 145), § 54 (p. 148), § 59a (p. 156), § 61 (p. 158), § 68-70
 (pp. 167-170), § 72 (p. 172), § 73 (p. 174), § 75 (p. 177; § 75g p. 180), § 78 (p. 185), § 79 (p. 188), § 80
-(p. 195; § 80h p. 198), § 89 (p. 244), § 92 (p. 253), § 94 (p. 262; § 94h n. 4), § 96-97 (pp. 269, 285; § 96Ab, § 96A segolates), § 98 (pp. 292-294), § 99 (p. 295), § 102l-o
+(p. 195; § 80h p. 198), § 89 (p. 244), § 92 (p. 253), § 94 (p. 262; § 94h n. 4), § 96-97 (pp. 269, 285; § 96Ab, § 96A segolates), § 98 (pp. 292-294), § 99 (p. 295), § 100b-c (p. 296), § 102l-o
 (p. 303), § 103 (p. 309), § 104c-d (p. 319); paradigms P1 (pp. 618-619), P2 (pp. 620-621), P16. Khan, *The Tiberian
 Pronunciation Tradition of Biblical Hebrew* (2020), vol. I, I.2.8, for the shewa. The library's notes in
 `nabu/notes/hbo/`.

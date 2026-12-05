@@ -63,9 +63,8 @@ lexemes:
   form: אַחֵר
   spelled: {hbo-Hebr/tiberian: [אַחֵר]}
   forms:
-  - {feats: {Gender: Fem, Number: Sing}, spelled: {hbo-Hebr/tiberian: [אַחֶרֶת]}, status: pinned}
-  - {feats: {Gender: Fem, Number: Sing}, form: "אַחֶ\u05ABרֶת", status: pinned}
-  - {feats: {Gender: Masc, Number: Plur}, form: אֲחֵרִים, status: pinned}
+  - {feats: {Gender: Fem, Number: Sing}, form: "אַחֶ\u05ABרֶת", status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # הָאַחֶ֫רֶת (1 Kgs 3:22): the feminine -eṯ (REVIEW)
+  - {feats: {Gender: Masc, Number: Plur}, form: אֲחֵרִים, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # אֲחֵרִים (Ex 20:3): its patah reduced before the virtually doubled ח (REVIEW)
 - id: lexeme:ahot
   pos: NOUN
   gloss: {en: sister}
@@ -355,9 +354,8 @@ lexemes:
   classes: [diphthong]
   spelled: {hbo-Hebr/tiberian: [בַּיִת]}
   forms:
-  - {feats: {Number: Sing}, form: בֵית, status: pinned, free: true}
-  - {feats: {Number: Sing}, form: "בַ\u05ABיְתָ", before: {startsIn: "ה"}, status: pinned}
-  - {feats: {Number: Sing}, form: בֵיתֶ, before: {startsIn: "ך\u05B8"}, status: pinned}
+  - {feats: {Number: Sing}, form: "בַ\u05ABיְתָ", before: {startsIn: "ה"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # הַבַּ֫יְתָה: the diphthong kept before the directional -â (JM § 93c; REVIEW)
+  - {feats: {Number: Sing}, form: בֵיתֶ, before: {startsIn: "ך\u05B8"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # בְּבֵיתֶ֫ךָ (Dt 6:7, a minor pause): -éḵā (REVIEW)
 - id: lexeme:be
   pos: ADP
   'on': {at: before}
@@ -513,14 +511,14 @@ lexemes:
 - id: lexeme:ehad
   pos: NUM
   feats: {NumType: Card}
+  chooses: [Gender]
   gloss: {en: one}
   form: אֶחָד
   spelled: {hbo-Hebr/tiberian: [אֶחָד]}
   forms:
-  - {form: אֶחָד, status: pinned, free: true}
-  - {form: אַחַד, status: pinned, free: true}
-  - {form: אַחַת, status: pinned, free: true}
-  - {form: אֶחָת, status: pinned, free: true}
+  - {form: אַחַד, status: listed, statement: {author: 'llm:claude@provisional', status: draft}, free: true}  # JM § 100b (p. 296): the construct אַחַד, also used for the absolute (REVIEW)
+  - {feats: {Gender: Fem}, form: אַחַת, status: listed, statement: {author: 'llm:claude@provisional', status: draft}, free: true}  # JM § 100b (p. 296): the feminine אַחַת (from *ʾaḥadt), in pause אֶחָת (REVIEW)
+  - {feats: {Gender: Fem}, form: אֶחָת, status: listed, statement: {author: 'llm:claude@provisional', status: draft}, free: true}  # JM § 100b (p. 296): the feminine in pause (REVIEW)
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [אַחַת, אֶחָת]}}
 - id: lexeme:eifoh
@@ -646,8 +644,8 @@ lexemes:
   form: אַיִן
   spelled: {hbo-Hebr/tiberian: [אַיִן]}
   forms:
-  - {form: אֵין, status: pinned, free: true}
-  - {form: אֵינֶ, before: {startsIn: "ـ"}, status: pinned}
+  - {form: אֵין, status: listed, statement: {author: 'llm:claude@provisional', status: draft}, free: true}  # the bound form of אַיִן, used before a word (REVIEW)
+  - {form: אֵינֶ, before: {startsIn: "ـ"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # with suffixes, the energic -ennû (אֵינֶנּוּ; REVIEW)
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [אֵינֶ]}}
 - id: lexeme:fp
@@ -714,10 +712,8 @@ lexemes:
   pos: NOUN
   gloss: {en: camel}
   form: גָמָל
+  classes: [doubling, plural-im]
   spelled: {hbo-Hebr/tiberian: [גָּמָל]}
-  forms:
-  - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [גְּמַלָּי, גְמַלֶּי]}, status: pinned}
-  - {feats: {Number: Plur}, form: גְמַלִּים, status: pinned}
 - id: lexeme:gan
   pos: NOUN
   gloss: {en: garden}
@@ -738,8 +734,6 @@ lexemes:
   form: גַיְא
   classes: [diphthong]
   spelled: {hbo-Hebr/tiberian: [גַּיְא]}
-  forms:
-  - {feats: {Number: Sing}, form: גֵיא, status: pinned, free: true}
 - id: lexeme:gazar
   pos: VERB
   gloss: {en: 'to cut, divide'}
@@ -851,7 +845,7 @@ lexemes:
   form: "חֵ\u05ABצִי"
   spelled: {hbo-Hebr/tiberian: [חֵצִי]}
   forms:
-  - {feats: {Number: Sing}, form: חֲצִי, status: pinned, free: true}
+  - {feats: {Number: Sing}, form: חֲצִי, status: listed, statement: {author: 'llm:claude@provisional', status: draft}, free: true}  # הַחֲצִי (1 Kgs 3:25): the reduced form beside חֵ֫צִי (REVIEW)
 - id: lexeme:hava
   pos: VERB
   gloss: {en: to hide (oneself) (niphal)}
@@ -1202,7 +1196,7 @@ lexemes:
   form: עִבְרִי
   spelled: {hbo-Hebr/tiberian: [עִבְרִי]}
   forms:
-  - {feats: {Gender: Fem, Number: Sing}, form: עִבְרִיָּה, status: pinned}
+  - {feats: {Gender: Fem, Number: Sing}, form: עִבְרִיָּה, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # a gentilic's feminine -iyyâ (REVIEW)
 - id: lexeme:jus
   realises: {Aspect: Imp, Mood: Jus, VerbForm: Fin}
   'on': {at: after, pos: [VERB], lacks: [Person]}
@@ -1342,8 +1336,8 @@ lexemes:
   form: קִרְאָה
   spelled: {hbo-Hebr/tiberian: [קִרְאָה]}
   forms:
-  - {form: קְרַאת, status: pinned, free: true}
-  - {form: קְרָאתָ, before: {startsIn: "ה\u05BC"}, status: pinned}
+  - {form: קְרַאת, status: listed, statement: {author: 'llm:claude@provisional', status: draft}, free: true}  # לִקְרַאת: the infinitive of קָרָא II with -ṯ (REVIEW)
+  - {form: קְרָאתָ, before: {startsIn: "ה\u05BC"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # לִקְרָאתָהּ (REVIEW)
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [קְרָאתָ, קְרַאת]}}
 - id: lexeme:lo
@@ -1385,9 +1379,9 @@ lexemes:
   form: מָה
   spelled: {hbo-Hebr/tiberian: [מָה]}
   forms:
-  - {form: מָה, status: pinned, free: true}
-  - {form: מַה, status: pinned, free: true}
-  - {form: מֶה, status: pinned, free: true}
+  - {form: מָה, status: listed, statement: {author: 'llm:claude@provisional', status: draft}, free: true}  # JM § 37c (pp. 106-107): מַה־ before a word it doubles, מָה before a guttural or in pause, מֶה before ח, ה, ע with qamets (REVIEW)
+  - {form: מַה, status: listed, statement: {author: 'llm:claude@provisional', status: draft}, free: true}  # JM § 37c (pp. 106-107): מַה־ before a word it doubles, מָה before a guttural or in pause, מֶה before ח, ה, ע with qamets (REVIEW)
+  - {form: מֶה, status: listed, statement: {author: 'llm:claude@provisional', status: draft}, free: true}  # JM § 37c (pp. 106-107): מַה־ before a word it doubles, מָה before a guttural or in pause, מֶה before ח, ה, ע with qamets (REVIEW)
 - id: lexeme:mahar
   pos: VERB
   gloss: {en: 'to hurry, do quickly (piel)'}
@@ -1438,8 +1432,6 @@ lexemes:
   image: {file: ../../courses/images/water.svg, license: CC0-1.0, provenance: {author: 'llm:claude@e7d707f749db', status: draft}, source: Drawn for Nabu (courses/images)}
   form: "מַ\u05ABיִם"
   spelled: {hbo-Hebr/tiberian: [מַיִם]}
-  forms:
-  - {feats: {Number: Plur}, form: "מָ\u05ABיִם", status: pinned, free: true}
 - id: lexeme:meat
   pos: NOUN
   gloss: {en: 'a little, a few'}
@@ -1452,7 +1444,7 @@ lexemes:
   form: מְלָאכָה
   spelled: {hbo-Hebr/tiberian: [מְלָאכָה]}
   forms:
-  - {feats: {Number: Sing}, form: מְלַאכְתְּ, before: {startsIn: "ך\u05B8"}, status: pinned}
+  - {feats: {Number: Sing}, form: מְלַאכְתְּ, before: {startsIn: "ך\u05B8"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # מְלַאכְתְּךָ (Jon 1:8): its construct מְלֶאכֶת's stem (REVIEW)
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [מְּלַאכְתְּ]}}
 - id: lexeme:melekh
@@ -1468,7 +1460,7 @@ lexemes:
   form: מְנוּחָה
   spelled: {hbo-Hebr/tiberian: [מְנוּחָה]}
   forms:
-  - {feats: {Number: Plur}, form: מְנֻחוֹת, status: pinned}
+  - {feats: {Number: Plur}, form: מְנֻחוֹת, status: listed, statement: {author: 'llm:claude@provisional', status: draft}, free: true}  # מְנֻחוֹת (Ps 23:2), the Codex's defective spelling of the u (REVIEW)
 - id: lexeme:meod
   pos: ADV
   gloss: {en: 'very; (as a noun) strength, might'}
@@ -1586,10 +1578,8 @@ lexemes:
   pos: NOUN
   gloss: {en: 'pasture, meadow (only plural: נְאוֹת)'}
   form: נָאָה
+  classes: [plural-ot]
   spelled: {hbo-Hebr/tiberian: [נָאָה]}
-  forms:
-  - {feats: {Definite: Cons, Number: Plur}, spelled: {hbo-Hebr/tiberian: [נְאוֹת]}, status: pinned}
-  - {feats: {Definite: Cons, Number: Plur}, form: נְאוֹת, status: pinned}
 - id: lexeme:naal
   pos: NOUN
   feats: {Gender: Fem}
@@ -1783,7 +1773,7 @@ lexemes:
   form: פְלִשְׁתִּי
   spelled: {hbo-Hebr/tiberian: [פְּלִשְׁתִּי]}
   forms:
-  - {feats: {Number: Plur}, form: פְלִשְׁתִּים, status: pinned}
+  - {feats: {Number: Plur}, form: פְלִשְׁתִּים, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # פְּלִשְׁתִּים: a gentilic's -î and the plural's -îm contracted, where others have -iyyîm (REVIEW)
 - id: lexeme:pen
   pos: SCONJ
   gloss: {en: 'lest, so that … not'}
@@ -1942,15 +1932,11 @@ lexemes:
 - id: lexeme:raah.evil
   pos: NOUN
   chooses: [Gender]
-  classes: [qamets-kept]
+  classes: [doubling, qamets-kept]
   gloss: {en: 'evil, wickedness; harm, disaster'}
-  form: רָעָה
+  form: רַע
+  citation: {Gender: Fem, Number: Sing}  # cited as the feminine noun רָעָה; רַע, רָע (in pause) its masculine (REVIEW)
   spelled: {hbo-Hebr/tiberian: [רָעָה]}
-  forms:
-  - {feats: {Gender: Fem, Number: Sing}, spelled: {hbo-Hebr/tiberian: [רָעָתָ]}, status: pinned}
-  - {feats: {Gender: Fem, Number: Sing}, form: רָעָה, status: pinned}
-  - {feats: {Gender: Fem, Number: Sing}, form: רָעָתָ, before: {startsIn: "ם"}, status: pinned}
-  - {feats: {Gender: Masc, Number: Sing}, form: רָע, status: pinned, free: true}
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [רָע]}}
 - id: lexeme:raah.graze
@@ -2004,7 +1990,7 @@ lexemes:
   form: רֵע
   spelled: {hbo-Hebr/tiberian: [רֵעַ]}
   forms:
-  - {feats: {Number: Sing}, form: רֵעֵ, before: {startsIn: "ـ"}, status: pinned}
+  - {feats: {Number: Sing}, form: רֵעֵ, before: {startsIn: "ـ"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # רֵעֵהוּ: the -ēhû of a final-weak noun (רֵעַ from רעה; REVIEW)
 - id: lexeme:regel
   pos: NOUN
   feats: {Gender: Fem}
@@ -2091,6 +2077,7 @@ lexemes:
   - {form: "ـ\u05B5ינ\u05A4ו\u05BC", after: {class: plural-only}}  # a noun plural of itself, as God (אֱלֹהֶיךָ)
   - {form: "ـ\u05B8\u05ABנו\u05BC", after: {class: light-prep}}  # לָנוּ (JM § 103b)
   - {form: "ـ\u05B5\u05ABנו\u05BC", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
+  - {form: "ـ\u05B5\u05ABנו\u05BC", after: {pos: NOUN, endsIn: "{L}{QAM}+?ה"}}  # after a feminine's -â, which is -āṯ- before it (rule:hbo-feminine-suffix: רָעָתָם; JM § 94, P5; REVIEW)
   - {form: "ـ\u05B5\u05ABנו\u05BC", after: {endsIn: "{CLOSE}{SDOT}"}}  # REVIEW: the same after a final שׁ or שׂ
   - {form: "נ\u05A4ו\u05BC", spelled: {hbo-Hebr/tiberian: [נו]}}
 - id: lexeme:sfx-1cs
@@ -2104,6 +2091,7 @@ lexemes:
   - {form: "ـ\u05B7י", after: {class: plural-only}}  # a noun plural of itself, as God (אֱלֹהֶיךָ)
   - {form: "ـ\u05B4י", after: {class: light-prep}}  # בִּי, לִי (JM § 103b)
   - {form: "ـ\u05B4י", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
+  - {form: "ـ\u05B4י", after: {pos: NOUN, endsIn: "{L}{QAM}+?ה"}}  # after a feminine's -â, which is -āṯ- before it (rule:hbo-feminine-suffix: רָעָתָם; JM § 94, P5; REVIEW)
   - {form: "ـ\u05B4י", after: {endsIn: "{CLOSE}{SDOT}"}}  # REVIEW: the same after a final שׁ or שׂ
   - {form: "נ\u05B4\u05A4י", after: {pos: VERB, endsIn: ".{PAT}"}, spelled: {hbo-Hebr/tiberian: [ני]}}  # a verb's -anî (JM § 61)
   - {form: "נ\u05B4\u05A4י", after: {endsIn: ".{TSE}"}, spelled: {hbo-Hebr/tiberian: [ני]}}
@@ -2124,6 +2112,7 @@ lexemes:
   - {form: "ـ\u05B7\u05ABי\u05B4ך", after: {class: plural-only}}  # a noun plural of itself, as God (אֱלֹהֶיךָ)
   - {form: "ـ\u05B8ך", after: {class: light-prep}}  # לָךְ (JM § 103b)
   - {form: "ـ\u05B5ך", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
+  - {form: "ـ\u05B5ך", after: {pos: NOUN, endsIn: "{L}{QAM}+?ה"}}  # after a feminine's -â, which is -āṯ- before it (rule:hbo-feminine-suffix: רָעָתָם; JM § 94, P5; REVIEW)
   - {form: "ـ\u05B5ך", after: {endsIn: "{CLOSE}{SDOT}"}}  # REVIEW: the same after a final שׁ or שׂ
   - {form: "ך", spelled: {hbo-Hebr/tiberian: [ך]}}
 - id: lexeme:sfx-2mp
@@ -2138,6 +2127,7 @@ lexemes:
   - {form: "כ\u05B6ם", after: {with: ['lexeme:et']}}  # אֶתְכֶם (JM § 103k)
   - {form: "ـ\u05B8כ\u05B6ם", after: {class: light-prep}}  # לָכֶם (JM § 103b)
   - {form: "ـ\u05B0כ\u05B6ם", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
+  - {form: "ـ\u05B0כ\u05B6ם", after: {pos: NOUN, endsIn: "{L}{QAM}+?ה"}}  # after a feminine's -â, which is -āṯ- before it (rule:hbo-feminine-suffix: רָעָתָם; JM § 94, P5; REVIEW)
   - {form: "ـ\u05B0כ\u05B6ם", after: {endsIn: "{CLOSE}{SDOT}"}}  # REVIEW: the same after a final שׁ or שׂ
   - {form: "כ\u05B6ם", spelled: {hbo-Hebr/tiberian: [כם]}}
 - id: lexeme:sfx-2ms
@@ -2150,6 +2140,7 @@ lexemes:
   - {form: "ـ\u05B6יך\u05B8\u05A4", after: {pos: NOUN, feats: {Number: 'Dual,Plur'}}}  # the plural noun's own series (JM § 94, P1: דְּבָרֶיךָ)
   - {form: "ـ\u05B6יך\u05B8\u05A4", after: {class: plural-only}}  # a noun plural of itself, as God (אֱלֹהֶיךָ)
   - {form: "ـ\u05B0ך\u05B8", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
+  - {form: "ـ\u05B0ך\u05B8", after: {pos: NOUN, endsIn: "{L}{QAM}+?ה"}}  # after a feminine's -â, which is -āṯ- before it (rule:hbo-feminine-suffix: רָעָתָם; JM § 94, P5; REVIEW)
   - {form: "ـ\u05B0ך\u05B8", after: {endsIn: "{CLOSE}{SDOT}"}}  # REVIEW: the same after a final שׁ or שׂ
   - {form: "כ\u05B8\u05BCה", after: {class: suffix-plene}, spelled: {hbo-Hebr/tiberian: [כה]}}
   - {form: "ך", after: {endsIn: ".{QAM}"}, spelled: {hbo-Hebr/tiberian: [ך]}}
@@ -2167,6 +2158,7 @@ lexemes:
   - {form: "ـ\u05B6יה\u05B8\u05A4", after: {class: plural-only}}  # a noun plural of itself, as God (אֱלֹהֶיךָ)
   - {form: "ـ\u05B8ה\u05BC", after: {class: light-prep}}  # לָהּ, בָּהּ (JM § 103b)
   - {form: "ـ\u05B8ה\u05BC", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
+  - {form: "ـ\u05B8ה\u05BC", after: {pos: NOUN, endsIn: "{L}{QAM}+?ה"}}  # after a feminine's -â, which is -āṯ- before it (rule:hbo-feminine-suffix: רָעָתָם; JM § 94, P5; REVIEW)
   - {form: "ـ\u05B8ה\u05BC", after: {endsIn: "{CLOSE}{SDOT}"}}  # REVIEW: the same after a final שׁ or שׂ
   - {form: "ה\u05B8\u05A4", after: {endsIn: "{L}{SEG}י"}, spelled: {hbo-Hebr/tiberian: [ה]}}
   - {form: "ה\u05BC", spelled: {hbo-Hebr/tiberian: [ה]}}
@@ -2183,6 +2175,7 @@ lexemes:
   - {form: "ـ\u05B8ם", after: {class: light-prep, with: ['lexeme:be']}}  # בָּם, the course's (beside בָּהֶם: JM § 103b)
   - {form: "ـ\u05B8ה\u05B6ם", after: {class: light-prep}}  # לָהֶם (JM § 103b)
   - {form: "ـ\u05B8ם", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
+  - {form: "ـ\u05B8ם", after: {pos: NOUN, endsIn: "{L}{QAM}+?ה"}}  # after a feminine's -â, which is -āṯ- before it (rule:hbo-feminine-suffix: רָעָתָם; JM § 94, P5; REVIEW)
   - {form: "ـ\u05B8ם", after: {endsIn: "{CLOSE}{SDOT}"}}  # REVIEW: the same after a final שׁ or שׂ
   - {form: "ה\u05B6ם", after: {endsIn: "{L}{TSE}י"}, spelled: {hbo-Hebr/tiberian: [הם]}}
   - {form: "ם", spelled: {hbo-Hebr/tiberian: [ם]}}
@@ -2332,14 +2325,13 @@ lexemes:
 - id: lexeme:shnayim
   pos: NUM
   feats: {NumType: Card}
+  chooses: [Gender]
   gloss: {en: 'two (שְׁנֵיהֶם: the two of them)'}
   form: "שְׁנַ\u05ABיִם"
   spelled: {hbo-Hebr/tiberian: [שְׁנַיִם]}
   forms:
-  - {form: "שְׁנַ\u05ABיִם", status: pinned, free: true}
-  - {form: "שְׁנָ\u05ABיִם", status: pinned, free: true}
-  - {form: שְׁתַּיִם, status: pinned, free: true}
-  - {form: שְׁנֵי, before: {startsIn: "ם"}, status: pinned}
+  - {form: שְׁנֵי, before: {startsIn: "ם"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 100c (p. 296): the construct שְׁנֵי, its stem before a suffix (שְׁנֵיהֶם; REVIEW)
+  - {feats: {Gender: Fem}, form: "שְׁתַּ\u05ABיִם", status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 100c (p. 296): the feminine שְׁתַּיִם, its ת plosive after the shewa (REVIEW)
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [שְׁנֵי]}}
   - {spelled: {hbo-Hebr/tiberian: [שְׁתַּיִם]}}
@@ -2402,8 +2394,6 @@ lexemes:
   gloss: {en: Tarshish (a far port to the west)}
   form: תַרְשִׁישׁ
   spelled: {hbo-Hebr/tiberian: [תַּרְשִׁישׁ]}
-  forms:
-  - {form: "תַרְשִׁ\u05ABישָׁ", before: {startsIn: "ה"}, status: pinned}
 - id: lexeme:tehom
   pos: NOUN
   feats: {Gender: Fem}
