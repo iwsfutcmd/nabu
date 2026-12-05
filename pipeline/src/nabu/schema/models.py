@@ -1753,6 +1753,9 @@ class VowelDefault(BaseModel):
     map: Annotated[dict[str, MapAdditionalProperty], Field(min_length=1)]
 
 
+type Lack = Annotated[str, Field(min_length=1)]
+
+
 type StemChoice1 = Annotated[
     list[Slug],
     Field(
@@ -4832,6 +4835,13 @@ class Stem(BaseModel):
         UdFeatures | None,
         Field(
             description="The values the word must have, as its lexemes bring them (ADR 0158: arb's passive stem is one in the perfect, another in the imperfect): a template with them is more specific than one without."
+        ),
+    ] = None
+    lacks: Annotated[
+        list[Lack] | None,
+        Field(
+            description="Features the word must have no value for (hbo's imperfect before an object suffix: no tense, so never the weqatal, whose aspect it shares).",
+            min_length=1,
         ),
     ] = None
     template: Annotated[str, Field(min_length=1)]

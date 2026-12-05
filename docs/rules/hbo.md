@@ -460,6 +460,36 @@ p. 296); שְׁנֵי and שְׁתַּיִם (§ 100c); אֶחָד and שְׁנ�
 Every noun is now given or listed. Tokens by a pinned or listed form: 419 before (248 pinned, 171 listed), 380 after
 (162 pinned, all verbs, and 218 listed); none unaccounted.
 
+## Object suffixes on verbs (2026-12-05)
+
+A suffix on a verb (JM § 61-62, P2 p. 620) is the same lexeme as on a noun (sfx-1cs, sfx-3ms …), with the verb's own
+series where it follows a consonant: the perfect's -anî and -ô after its 3ms (`with: lexeme:perf-3ms`), the finite
+verb's -ēnî, -ēhû, and a verb's -ēḵ. Where it follows a vowel (the endings -û, -î, -tā, -tî) it is the vowelless series,
+as before. What the verb's stem does before it is a stem of its own:
+
+- `impf-s`: the imperfect before a suffix that begins with a vowel (qal: o reduced, יִשְׁמְרֵנִי; a lengthened in the
+  open pretonic syllable, יִשְׁלָחֵהוּ, יִמְצָאֵהוּ, JM § 62b; I-guttural יַהַרְגֵהוּ; III-he and the hiphil's III-he
+  without the he, יַנְחֵנִי; piel with the last vowel reduced, יְנַהֲלֵנִי). Its templates name the imperfect (Aspect=Imp,
+  no tense: never the weqatal) and the wayyiqtol (Tense=Past), which takes the long stem before a suffix.
+- `inf-s`: a sound qal infinitive's o short, qamets qatan (שָׁכְבְּךָ, JM § 49d); `ptc-s`: a III-he participle without
+  its he (רֹעִי, מְצַוְּךָ, JM § 79).
+- The suffixes select these (`selects: [impf-s, inf-s, ptc-s]`; -ḵā, which begins with a consonant, only the last two).
+  Core now falls back: where the base has no template of the last selecting lexeme's ids, the choice of the one before
+  it stands (realise.ts `fallingBackTo`), so a hiphil keeps its imperfect stem (יַרְבִּיצֵנִי) and the hollow
+  infinitive its own. A stem template may say what the word lacks (`lacks`, beside `feats`; schemas/language).
+
+Rules, each REVIEW:
+
+- `rule:hbo-heavy-suffix`: before -ḵā the imperfect's last syllable is closed and unstressed: its tsere is segol
+  (יְסַגֶּרְךָ, יְבָרֶכְךָ); a guttural closing it takes hataf patah and the patah before it lengthens (וְאֶשְׁלָחֲךָ: JM
+  § 22b, 69).
+- `rule:hbo-reduction`, branch hataf, for verbs too: after the prefixes (וַיַּהַרְגֵהוּ, תַּעַזְבֵנִי).
+- `rule:hbo-prefix-alef`, branch qal: the 1cs prefix's segol after the conjunction וְ as after the wayyiqtol's vav.
+- `rule:hbo-dagesh-lene` after the infinitive's qamets qatan before -ḵā (שָׁכְבְּךָ, Dt 6:7); the Codex writes none
+  before a vowel (לְעָזְבֵךְ, Ru 1:16), and the rule gives none there.
+
+Tokens by a pinned form: 162 before, 121 after (all verbs); none unaccounted.
+
 ## Sources
 
 Joüon and Muraoka (2011), pages as printed: § 7 (p. 43), § 8e (p. 47), § 13 (p. 53), § 18i (p. 69), § 19c (p. 76),

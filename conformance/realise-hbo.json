@@ -11274,6 +11274,385 @@
         }
       },
       "note": "אַדְמָתוֹ ʾaḏmāṯô: before -ô (REVIEW)."
+    },
+    {
+      "id": "realise/hbo/object/impf-eni",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:hirbits",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:yiqtol"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          },
+          {
+            "lexeme": "lexeme:sfx-1cs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "יַ+רְבִּיצֵ֫+נִי",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-dagesh-lene"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "יַרְבִּיצֵנִי yarbîṣḗnî (Ps 23:2): the imperfect's -ēnî after a consonant (JM § 61d, P2; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/object/impf-iii-he",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:hinchah",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:yiqtol"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          },
+          {
+            "lexeme": "lexeme:sfx-1cs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "יַ+נְחֵ֫+נִי",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "יַנְחֵנִי yanḥḗnî (Ps 23:3): a III-he verb's he gone before the suffix (stem impf-s: JM § 79; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/object/wayy-guttural",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:wayyiqtol"
+          },
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:harag",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          },
+          {
+            "lexeme": "lexeme:sfx-3ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "וַ+יַּ+הַרְגֵ֫+הוּ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-wayyiqtol",
+              "branch": "double"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            },
+            {
+              "rule": "rule:hbo-reduction",
+              "branch": "hataf"
+            }
+          ]
+        }
+      },
+      "note": "וַיַּהַרְגֵהוּ wayyaharḡḗhû (Gn 4:8): -ēhû; the o reduced, the hataf before it a full vowel (stem impf-s, rule:hbo-reduction: JM § 22, 61, 68; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/object/wayy-a",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:wayyiqtol"
+          },
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:shalach",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          },
+          {
+            "lexeme": "lexeme:sfx-3ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "וַ+יִּ+שְׁלָחֵ֫+הוּ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-wayyiqtol",
+              "branch": "double"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "וַיִּשְׁלָחֵהוּ wayyišlāḥḗhû: an a-imperfect's a lengthened in the open pretonic syllable (stem impf-s: JM § 62b; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/object/perf-ani",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:nasha",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:qatal"
+          },
+          {
+            "lexeme": "lexeme:perf-3ms"
+          },
+          {
+            "lexeme": "lexeme:sfx-1cs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "הִשִּׁיאַ֫+נִי",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "הִשִּׁיאַנִי hiššîʾánî (Gn 3:13): the perfect's -anî, after a quiescent alef too (JM § 61d, 78; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/object/piel-ka",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:siggar",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:yiqtol"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          },
+          {
+            "lexeme": "lexeme:sfx-2ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "יְ+סַגֶּרְ+ךָ֫",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            },
+            {
+              "rule": "rule:hbo-heavy-suffix",
+              "branch": "segol"
+            }
+          ]
+        }
+      },
+      "note": "יְסַגֶּרְךָ yəsaggerḵā (1 Sa 17:46): before -ḵā the last syllable is closed, its tsere segol (rule:hbo-heavy-suffix: JM § 61d, 62; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/object/guttural-ka",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:we"
+          },
+          {
+            "lexeme": "lexeme:impf-1cs"
+          },
+          {
+            "lexeme": "lexeme:shalach",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:yiqtol"
+          },
+          {
+            "lexeme": "lexeme:sfx-2ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "וְ+אֶ+שְׁלָחֲ+ךָ֫",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-prefix-alef",
+              "branch": "qal"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            },
+            {
+              "rule": "rule:hbo-heavy-suffix",
+              "branch": "guttural"
+            }
+          ]
+        }
+      },
+      "note": "וְאֶשְׁלָחֲךָ wəʾešlāḥăḵā (1 Sa 16:1): a guttural closing it takes hataf patah, the patah before it lengthened; the 1cs prefix's segol after the conjunction (rules hbo-heavy-suffix, hbo-prefix-alef: JM § 22b, 69; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/object/infinitive",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:we"
+          },
+          {
+            "lexeme": "lexeme:be"
+          },
+          {
+            "lexeme": "lexeme:shakhav",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:inf"
+          },
+          {
+            "lexeme": "lexeme:sfx-2ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "וּ+בְ+שָׁכְבְּ+ךָ֫",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-conjunction",
+              "branch": "shureq"
+            },
+            {
+              "rule": "rule:hbo-dagesh-lene"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "וּבְשָׁכְבְּךָ ûḇəšoḵbəḵā (Dt 6:7): the infinitive's o short before a suffix, qamets qatan, then dagesh lene (stem inf-s: JM § 49d; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/object/participle",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:raah.graze",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:ptc"
+          },
+          {
+            "lexeme": "lexeme:ms"
+          },
+          {
+            "lexeme": "lexeme:sfx-1cs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "רֹעִ֫+י",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "רֹעִי rōʿî (Ps 23:1): a III-he participle's he gone before a suffix (stem ptc-s: JM § 79; REVIEW)."
     }
   ]
 }

@@ -4189,6 +4189,12 @@ export interface Stem {
     readonly [k: string]: string;
   };
   readonly feats?: UdFeatures10;
+  /**
+   * Features the word must have no value for (hbo's imperfect before an object suffix: no tense, so never the weqatal, whose aspect it shares).
+   *
+   * @minItems 1
+   */
+  readonly lacks?: readonly string[];
   readonly template: string;
   readonly branch?: Branch;
   readonly notes?: {

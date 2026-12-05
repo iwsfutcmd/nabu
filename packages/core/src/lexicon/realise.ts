@@ -395,7 +395,7 @@ export const compileLanguage = (declared: LanguageDeclaration, lexicon: Lexicon)
       source: stem,
       // The word's values outweigh the base's own conditions: arb's assimilated passive (yūṣalu)
       // over its imperfect by the verb's vowel (yaṣilu).
-      conditions: (members === undefined ? 0 : 1) + vowels.length + 10 * sizeOf(stem.feats),
+      conditions: (members === undefined ? 0 : 1) + vowels.length + 10 * (sizeOf(stem.feats) + (stem.lacks?.length ?? 0)),
       fits: (radicals: readonly string[], own: Readonly<Record<string, string>>) => (members === undefined || members.has(radicals[k] ?? "")) && vowels.every(([slot, v]) => own[slot] === v),
     };
   });
@@ -573,6 +573,7 @@ const stemOf = (lang: CompiledLanguage, choice: StemChoice, base: RadicalForm, c
       if (s.source.class !== undefined && s.source.class !== root) continue;
       if (!s.fits(base.radicals, vowels)) continue;
       if (s.source.feats !== undefined && !hasValues(cell, s.source.feats)) continue;
+      if (s.source.lacks?.some((k) => cell[k] !== undefined) === true) continue;
       const score = (s.source.class === undefined ? 0 : 100) + s.conditions;
       if (best === undefined || score > best.score) best = { template: s.source.template, score, branch: s.source.branch };
     }
@@ -1482,6 +1483,15 @@ export const paradigmMerges = (
   return { merges, truncated: left < 0 };
 };
 
+/** A stem choice tried first, then the choice it follows, where both name stem ids (a pattern's is its own). */
+const fallingBackTo = (choice: StemChoice, before: StemChoice | undefined): StemChoice => {
+  const ids = (c: StemChoice | undefined): readonly string[] | undefined => (c === undefined ? [] : typeof c === "string" ? [c] : Array.isArray(c) ? (c as readonly string[]) : undefined);
+  const now = ids(choice);
+  const then = ids(before);
+  if (now === undefined || then === undefined || then.length === 0) return choice;
+  return [...now, ...then.filter((id) => !now.includes(id))];
+};
+
 /**
  * What a token's lexemes make of its base (ADR 0158): its cell, the values its base chooses there with
  * every value its other lexemes bring (`realises`); the stem the last of them that selects one makes
@@ -1496,10 +1506,12 @@ const mergeOf = (
 ): Result<{ readonly cell: UdFeatures; readonly merged?: Merged; readonly missing?: readonly string[] }, RealiseError> => {
   const base = written[baseAt] as WrittenLexeme;
   const baseLexeme = lang.lexemes.get(lexemeId(base.lexeme));
+  // The last lexeme that selects a stem chooses it; where the base has no template of its ids, the choice of the one
+  // before it stands (hbo's object suffixes: the stem before a suffix where the conjugation has one, else its own).
   let selects: StemChoice | undefined;
   for (const w of written) {
     const lexeme = lang.lexemes.get(lexemeId(w.lexeme));
-    if (lexeme?.selects !== undefined) selects = lexeme.selects;
+    if (lexeme?.selects !== undefined) selects = fallingBackTo(lexeme.selects, selects);
   }
   const strict = lang.declared.requires !== undefined;
   if (!strict || baseLexeme === undefined) {

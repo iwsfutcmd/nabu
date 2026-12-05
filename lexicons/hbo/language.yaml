@@ -267,6 +267,19 @@ stems:
 - {id: impf-v, feats: {Mood: 'Ind,Jus,Opt'}, form: qal, class: i-yod, template: "ـ\u05B52\u05B03"}  # יֵדְעוּ, יֵצְאוּ
 - {id: impf-v, feats: {Mood: 'Ind,Jus,Opt'}, form: qal, class: i-yod, vowels: {pfx: i}, template: "ـ\u05B412\u05B03"}  # תִּירְאִי
 - {id: impf-v, feats: {Mood: 'Ind,Jus,Opt'}, form: qal, class: i-nun, template: "ـ\u05B42\u05B0\u05BC3"}  # יִתְּנוּ
+# Qal: the imperfect before a suffix that begins with a vowel (JM § 61-62, P2 p. 620): o reduced, a lengthened in the open pretonic syllable
+- {id: impf-s, feats: {Aspect: Imp, Mood: 'Ind,Jus,Opt'}, lacks: [Tense], form: qal, template: "ـ\u05B41\u05B02\u05B03"}  # יִשְׁמְרֵנִי
+- {id: impf-s, feats: {Tense: Past}, form: qal, template: "ـ\u05B41\u05B02\u05B03"}  # the same after the wayyiqtol's vav
+- {id: impf-s, feats: {Aspect: Imp, Mood: 'Ind,Jus,Opt'}, lacks: [Tense], form: qal, vowels: {impf: a}, template: "ـ\u05B41\u05B02\u05B83"}  # יִשְׁלָחֵהוּ, יִשְׁאָלֵהוּ (JM § 62b)
+- {id: impf-s, feats: {Tense: Past}, form: qal, vowels: {impf: a}, template: "ـ\u05B41\u05B02\u05B83"}  # the same after the wayyiqtol's vav
+- {id: impf-s, feats: {Aspect: Imp, Mood: 'Ind,Jus,Opt'}, lacks: [Tense], form: qal, class: iii-alef, template: "ـ\u05B41\u05B02\u05B83"}  # יִמְצָאֵהוּ (JM § 78)
+- {id: impf-s, feats: {Tense: Past}, form: qal, class: iii-alef, template: "ـ\u05B41\u05B02\u05B83"}  # the same after the wayyiqtol's vav
+- {id: impf-s, feats: {Aspect: Imp, Mood: 'Ind,Jus,Opt'}, lacks: [Tense], form: qal, radical: 1, in: "[עה]", template: "ـ\u05B71\u05B22\u05B03"}  # יַהַרְגֵהוּ, תַּעַזְבֵנִי (JM § 68)
+- {id: impf-s, feats: {Tense: Past}, form: qal, radical: 1, in: "[עה]", template: "ـ\u05B71\u05B22\u05B03"}  # the same after the wayyiqtol's vav
+- {id: impf-s, feats: {Aspect: Imp, Mood: 'Ind,Jus,Opt'}, lacks: [Tense], form: qal, class: iii-he, template: "ـ\u05B41\u05B02"}  # the he gone before the suffix (JM § 79)
+- {id: impf-s, feats: {Tense: Past}, form: qal, class: iii-he, template: "ـ\u05B41\u05B02"}  # the same after the wayyiqtol's vav
+- {id: impf-s, feats: {Aspect: Imp, Mood: 'Ind,Jus,Opt'}, lacks: [Tense], form: qal, class: iii-he, radical: 1, in: "[ע]", template: "ـ\u05B71\u05B22"}  # אֶעֱשֶׂה's stem
+- {id: impf-s, feats: {Tense: Past}, form: qal, class: iii-he, radical: 1, in: "[ע]", template: "ـ\u05B71\u05B22"}  # the same after the wayyiqtol's vav
 - {id: wayy, feats: {Tense: Past}, form: qal, radical: 1, in: "{A}", template: "ـ\u05B9\u05AB12\u05B63"}  # וַיֹּאמֶר: its stress drawn back (JM § 47, 73b)
 - {id: wayy, feats: {Tense: Past}, form: qal, class: iii-he, template: "ـ\u05B4\u05AB1\u05B62"}  # stress drawn back to the prefix (JM § 47; REVIEW): וַיִּבֶן: apocopated (JM § 79i)
 - {id: wayy, feats: {Tense: Past}, form: qal, class: iii-he, radical: 1, in: "[ע]", template: "ـ\u05B7\u05AB1\u05B72"}  # stress drawn back to the prefix (JM § 47; REVIEW): וַיַּעַל, וַיַּעַן (JM § 79i)
@@ -302,10 +315,12 @@ stems:
 - {id: inf, form: qal, class: i-nun, radical: 3, in: "{G}", template: "2\u05B7\u05AB3\u05B7ת"}  # the stress before the ending (JM § 89, 75; REVIEW): טַעַת, the nun gone (JM § 72)
 - {id: inf, form: qal, class: i-yod, radical: 3, in: "{G}", template: "2\u05B73\u05B7ת"}  # דַּעַת
 - {id: inf, form: qal, class: i-yod, radical: 3, in: "{A}", template: "2\u05B53ת"}  # צֵאת
+- {id: inf-s, feats: {VerbForm: Inf}, form: qal, class: sound, template: "1\u05B82\u05B03"}  # שָׁכְבְּךָ, עָזְבֵךְ: o short before a suffix, the qamets qatan (JM § 49d, 61; P2 p. 620)
 # Qal: the participles (JM § 50, P2 p. 620)
 - {id: ptc, form: qal, template: "1\u05B92\u05B53"}  # שֹׁמֵר, נֹתֵן, יֹשֵׁב
 - {id: ptc, form: qal, vowels: {perf: ee}, template: "1\u05B82\u05B53"}  # יָרֵא, חָסֵר: a stative's verbal adjective (JM § 50b)
 - {id: ptc, form: qal, class: iii-he, template: "1\u05B92\u05B6ה"}  # רֹעֶה, תֹּעֶה (JM § 79)
+- {id: ptc-s, feats: {VerbForm: Part}, form: qal, class: iii-he, template: "1\u05B92"}  # רֹעִי: the he gone before a suffix (JM § 79)
 - {id: ptc, form: qal, class: hollow, template: "1{perf}3"}  # בָּא, מֵת (JM § 80)
 - {id: ptc-fs, form: qal, template: "1\u05B92\u05B6\u05AB3\u05B6ת"}  # the stress before the ending (JM § 89, 75; REVIEW): יֹשֶׁבֶת, עֹמֶדֶת, אֹמֶרֶת (JM § 89)
 - {id: ptc-fs, form: qal, radical: 3, in: "{G}", template: "1\u05B92\u05B7\u05AB3\u05B7ת"}  # the stress before the ending (JM § 89, 75; REVIEW): שֹׁמַעַת
@@ -336,6 +351,12 @@ stems:
 - {id: impf, feats: {Mood: 'Ind,Jus,Opt'}, form: piel, class: iii-he, template: "ـ\u05B01\u05B72\u05B6\u05BCה"}  # יְצַוֶּה
 - {id: impf-v, feats: {Mood: 'Ind,Jus,Opt'}, form: piel, template: "ـ\u05B01\u05B72\u05B0\u05BC3"}  # יְדַבְּרוּ
 - {id: impf-v, feats: {Mood: 'Ind,Jus,Opt'}, form: piel, radical: 2, in: "{HH}", template: "ـ\u05B01\u05B72\u05B23"}  # יְנַחֲמוּ
+- {id: impf-s, feats: {Aspect: Imp, Mood: 'Ind,Jus,Opt'}, lacks: [Tense], form: piel, template: "ـ\u05B01\u05B72\u05B0\u05BC3"}  # the piel's before a suffix's vowel (JM § 61-62)
+- {id: impf-s, feats: {Tense: Past}, form: piel, template: "ـ\u05B01\u05B72\u05B0\u05BC3"}  # the same after the wayyiqtol's vav
+- {id: impf-s, feats: {Aspect: Imp, Mood: 'Ind,Jus,Opt'}, lacks: [Tense], form: piel, radical: 2, in: "{HH}", template: "ـ\u05B01\u05B72\u05B23"}  # יְנַהֲלֵנִי
+- {id: impf-s, feats: {Tense: Past}, form: piel, radical: 2, in: "{HH}", template: "ـ\u05B01\u05B72\u05B23"}  # the same after the wayyiqtol's vav
+- {id: impf-s, feats: {Aspect: Imp, Mood: 'Ind,Jus,Opt'}, lacks: [Tense], form: piel, radical: 2, in: "{AER}", template: "ـ\u05B01\u05B82\u05B03"}  # יְבָרְכֵנִי
+- {id: impf-s, feats: {Tense: Past}, form: piel, radical: 2, in: "{AER}", template: "ـ\u05B01\u05B82\u05B03"}  # the same after the wayyiqtol's vav
 - {id: wayy, feats: {Tense: Past}, form: piel, class: iii-he, template: "ـ\u05B01\u05B72"}  # וַיְצַו, וַתְּכַל, וַתְּעַר: apocopated (JM § 79i)
 - {id: impv, feats: {Mood: Imp}, form: piel, template: "1\u05B72\u05B5\u05BC3"}  # דַּבֵּר
 - {id: impv, feats: {Mood: Imp}, form: piel, radical: 2, in: "{HH}", template: "1\u05B72\u05B53"}
@@ -346,6 +367,7 @@ stems:
 - {id: ptc, form: piel, template: "מ\u05B01\u05B72\u05B5\u05BC3"}  # מְבַקֵּשׁ
 - {id: ptc, form: piel, radical: 2, in: "{HH}", template: "מ\u05B01\u05B72\u05B53"}
 - {id: ptc, form: piel, class: iii-he, template: "מ\u05B01\u05B72\u05B6\u05BCה"}  # מְצַוֶּה
+- {id: ptc-s, feats: {VerbForm: Part}, form: piel, class: iii-he, template: "מ\u05B01\u05B72\u05B0\u05BC"}  # מְצַוְּךָ: the he gone before a suffix (JM § 79)
 - {id: ptc-fs, form: piel, template: "מ\u05B01\u05B72\u05B6\u05BC\u05AB3\u05B6ת"}  # the stress before the ending (JM § 89, 75; REVIEW): מְבַקֶּשֶׁת
 - {id: ptc-fs, form: piel, radical: 2, in: "{HH}", template: "מ\u05B01\u05B72\u05B6\u05AB3\u05B6ת"}  # the stress before the ending (JM § 89, 75; REVIEW): מְרַחֶפֶת
 - {id: ptc-v, form: piel, template: "מ\u05B01\u05B72\u05B0\u05BC3"}
@@ -366,6 +388,8 @@ stems:
 - {id: impf, feats: {Mood: 'Ind,Jus,Opt'}, form: hiphil, class: hollow, template: "ـ\u05B81\u05B4י3"}  # יָמִית
 - {id: impf, feats: {Mood: 'Ind,Jus,Opt'}, form: hiphil, class: i-yod, template: "ـו\u05B92\u05B4י3"}  # יוֹשִׁיעַ
 - {id: impf, feats: {Mood: 'Ind,Jus,Opt'}, form: hiphil, class: iii-he, template: "ـ\u05B71\u05B02\u05B6ה"}  # יַנְחֶה
+- {id: impf-s, feats: {Aspect: Imp, Mood: 'Ind,Jus,Opt'}, lacks: [Tense], form: hiphil, class: iii-he, template: "ـ\u05B71\u05B02"}  # יַנְחֵנִי, וַתַּשְׁקֵהוּ: the he gone before the suffix (JM § 79)
+- {id: impf-s, feats: {Tense: Past}, form: hiphil, class: iii-he, template: "ـ\u05B71\u05B02"}  # the same after the wayyiqtol's vav
 - {id: wayy, feats: {Tense: Past}, form: hiphil, template: "ـ\u05B71\u05B02\u05B53"}  # וַיַּבְדֵּל, וַיַּסְתֵּר: the short form (JM § 54c)
 - {id: wayy, feats: {Tense: Past}, form: hiphil, class: i-nun, template: "ـ\u05B72\u05B5\u05BC3"}  # וַיַּגֵּד
 - {id: wayy, feats: {Tense: Past}, form: hiphil, class: i-yod, template: "ـ\u05B9\u05AB2\u05B63"}  # וַתֹּרֶד (JM § 75)
@@ -411,7 +435,7 @@ realisation:
 phonology:
 # The prefix conjugation's 1st person singular: א with segol where the others have hiriq, with hataf patah where they
 # have shewa (JM § 44, p. 124; P2 p. 620; § 52 for the piel).
-- {id: 'rule:hbo-prefix-alef', branch: qal, find: "א\u05B4+", after: ["#", "#ו{FULL}+"], before: "{NY}*", to: "א\u05B6+"}  # אֶשְׁמַע, אֶתֵּן
+- {id: 'rule:hbo-prefix-alef', branch: qal, find: "א\u05B4+", after: ["#", "#ו{ANYV}+"], before: "{NY}*", to: "א\u05B6+"}  # אֶשְׁמַע, אֶתֵּן; וְאֶשְׁלָחֲךָ
 - {id: 'rule:hbo-prefix-alef', branch: shewa, find: "א\u05B0+", to: "א\u05B2+"}  # אֲבָרֵךְ
 # The prefix's alef takes the first radical's quiescent alef (JM § 73f): אֹמַר, אֹכַל
 - {id: 'rule:hbo-quiescent-alef', find: "א\u05B9+א", to: "א\u05B9+"}
@@ -476,6 +500,7 @@ phonology:
 # and inside a perfect's stem (הִבְדִּיל, נִקְבַּר, נֶחְבָּא); never in a qal imperative's, whose shewa stood for a vowel (שִׁכְבִי: JM § 8e)
 - {id: 'rule:hbo-dagesh-lene', when: {pos: VERB, with: ['lexeme:qatal']}, find: "{BGD}*", after: ".{SHORT}{L}{SHVND}", to: "{BGD}\u05BC"}  # the perfect's (qatal, weqatal: not the wayyiqtol, perfective too)
 - {id: 'rule:hbo-dagesh-lene', when: {pos: VERB, with: ['lexeme:weqatal']}, find: "{BGD}*", after: ".{SHORT}{L}{SHVND}", to: "{BGD}\u05BC"}
+- {id: 'rule:hbo-dagesh-lene', when: {pos: VERB, feats: {VerbForm: Inf}}, find: "{BGD}\u05B0+", after: ".{QAM}{L}{SHVND}", to: "{BGD}\u05B0\u05BC+"}  # after the infinitive's qamets qatan, before a suffix that begins with a consonant: שָׁכְבְּךָ (Dt 6:7; JM § 49d); before a vowel the Codex writes none (לְעָזְבֵךְ, Ru 1:16; REVIEW)
 # A guttural before the 2fs -t takes a helping patah, the -t its shewa (יָדַעַתְּ: JM § 70). The helping
 # vowel never takes the stress (the mahapakh): יָדַ֫עַתְּ (Ruth 2:11).
 - {id: 'rule:hbo-guttural', branch: helping-vowel, when: {feats: {Person: '2', Gender: Fem, Number: Sing}}, find: "{GF}{SHV}+{T}*", at: end, to: "{GF}\u05B7\u05A4+{T}\u05B0\u05BC"}
@@ -550,6 +575,11 @@ phonology:
 # Vowel reduction, read off the stress (JM §§ 29-30; Lambdin § 34): in a noun or adjective, a qamets or tsere two
 # syllables before the stress, in an open syllable, reduces to shewa (a guttural's to hataf patah): דָּבָר, דְּבָרִים;
 # גָּדוֹל, גְּדוֹלִים. Never a prefix's (no boundary is crossed). REVIEW.
+# Before a suffix that begins with a consonant (-ḵā, -ḵem) the imperfect's last syllable is closed and unstressed: its
+# tsere is segol (יְבָרֶכְךָ, יְסַגֶּרְךָ: JM § 61d, 62; P2 p. 620); a guttural that closes it takes hataf patah and the
+# patah before it, now open and pretonic, lengthens (וְאֶשְׁלָחֲךָ: JM § 22b, 69).
+- {id: 'rule:hbo-heavy-suffix', branch: segol, when: {pos: VERB}, find: "{L}{TSE}{L}*+", before: "[ךכ]*", to: "{L}\u05B6{L}+"}
+- {id: 'rule:hbo-heavy-suffix', branch: guttural, when: {pos: VERB}, find: "{L}{PAT}{G}*+", before: "[ךכ]*", to: "{L}\u05B8{G}\u05B2+"}
 - {id: 'rule:hbo-reduction', branch: propretonic, when: {pos: NOUN, notClass: qamets-kept}, beforeStress: 2, find: "{G}{QAM}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC"], to: "{G}\u05B2"}
 - {id: 'rule:hbo-reduction', branch: propretonic, when: {pos: ADJ, notClass: qamets-kept}, beforeStress: 2, find: "{G}{QAM}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC"], to: "{G}\u05B2"}
 - {id: 'rule:hbo-reduction', branch: propretonic, when: {pos: NOUN, notClass: qamets-kept}, beforeStress: 2, find: "{NGU}{QAM}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC"], to: "{NGU}\u05B0"}
@@ -563,6 +593,7 @@ phonology:
 - {id: 'rule:hbo-reduction', branch: propretonic, when: {class: plural-series}, beforeStress: 2, find: "{NGU}{TSE}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC"], to: "{NGU}\u05B0"}
 # A hataf at a word's start before the shewa reduction leaves is its full vowel, the shewa silent (אַדְמָתִי: JM § 22; REVIEW).
 - {id: 'rule:hbo-reduction', branch: hataf, when: {pos: NOUN}, find: "{G}{HPA}{L}{SHV}", after: ["#", "#{L}*+"], to: "{G}\u05B7{L}\u05B0"}
+- {id: 'rule:hbo-reduction', branch: hataf, when: {pos: VERB}, find: "{G}{HPA}{L}{SHV}", after: ["#{L}*+", "#{L}*+{L}*+"], to: "{G}\u05B7{L}\u05B0"}  # a verb's prefix before it: וַיַּהַרְגֵהוּ, תַּעַזְבֵנִי (JM § 22b, 68)
 - {id: 'rule:hbo-construct', branch: closed, when: {pos: NOUN, feats: {Definite: Cons}}, beforeStress: 0, find: "{L}{QAM}{L}", at: end, to: "{L}\u05B7{L}"}
 - {id: 'rule:hbo-construct', branch: pretonic, when: {pos: NOUN, feats: {Definite: Cons}, notClass: qamets-kept}, beforeStress: 1, find: "{G}{QAM}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC", ".+ו\u05B9", ".+ו\u05BC"], to: "{G}\u05B2"}
 - {id: 'rule:hbo-construct', branch: pretonic, when: {pos: NOUN, feats: {Definite: Cons}, notClass: qamets-kept}, beforeStress: 1, find: "{NGU}{QAM}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC", ".+ו\u05B9", ".+ו\u05BC"], to: "{NGU}\u05B0"}
