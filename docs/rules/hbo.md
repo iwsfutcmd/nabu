@@ -490,6 +490,23 @@ Rules, each REVIEW:
 
 Tokens by a pinned form: 162 before, 121 after (all verbs); none unaccounted.
 
+## Jussives and cohortatives (2026-12-05)
+
+A jussive or cohortative merges as the imperfect does: the person's prefix (`impf-3`, `impf-2`, `impf-1cs`,
+`impf-1cp`) and its ending (`ms.verb`, `fs.verb`, `mp.verb`) with `jus` or `coh` beside them, never a whole stored
+form. The prefixes now merge onto Mood=Jus and Opt as onto the indicative (`has: {Aspect: Imp, Mood: 'Ind,Jus,Opt'}`).
+
+- `jus` selects the stem `jus` (feats Mood=Jus): the short form where the verb has one (JM § 46, 80): a III-he verb
+  apocopated, stress on the prefix (יְהִי is listed, JM § 79i, p. 191); a hollow qal's ō or ē (וְיָשֵׂם); the hiphil's
+  ē (יָאֵר, and the I-nun and hollow hiphil). A verb with no short form falls back to its imperfect (תִּקְרַב).
+- `coh` brings Person=1 and -â (JM § 45, p. 127): the short vowel before it gone (וְנֵדְעָה), a long one kept
+  (וְנַפִּילָה). A III-he verb's cohortative is its long form, no -â (stem `coh`, אֶרְאֶה: JM § 79, p. 193).
+- Before a suffix both take the imperfect's suffix stem (`impf-s`: תַּעַזְבֵנִי); the energic forms before -ḵā are
+  listed (יְחֻנֶּךָּ, יִשְׁמְרֶךָ: JM § 61f).
+- Listed beside them: תְמִיתֻ (a defective spelling), יְנַחֲמֻ, a pausal תִירָאוּ.
+
+Tokens by a pinned form: 121 before, 76 after (all verbs); none unaccounted.
+
 ## Sources
 
 Joüon and Muraoka (2011), pages as printed: § 7 (p. 43), § 8e (p. 47), § 13 (p. 53), § 18i (p. 69), § 19c (p. 76),

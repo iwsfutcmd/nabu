@@ -7775,11 +7775,17 @@
             "lexeme": "lexeme:we"
           },
           {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
             "lexeme": "lexeme:hanan",
             "base": true
           },
           {
             "lexeme": "lexeme:jus"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
           },
           {
             "lexeme": "lexeme:sfx-2ms"
@@ -7790,7 +7796,8 @@
         "ok": true,
         "value": {
           "form": "וִ+יחֻנֶּ֫+ךָּ",
-          "status": "pinned",
+          "status": "listed",
+          "listed": "lexeme:hanan|form:Aspect=Imp;Gender=Masc;Mood=Jus;Number=Sing;Person=3;VerbForm=Fin",
           "steps": [
             {
               "rule": "rule:hbo-conjunction",
@@ -7802,7 +7809,7 @@
           ]
         }
       },
-      "note": "s.20.28: the course writes וִיחֻנֶּךָּ (by a form of its lexeme, free variants of its cell)."
+      "note": "s.20.28: וִיחֻנֶּךָּ, the jussive's energic stem listed (JM § 61f), the conjunction's yod by rule."
     },
     {
       "id": "realise/hbo/conjunction/he/s.06.31",
@@ -7889,6 +7896,9 @@
             "lexeme": "lexeme:we"
           },
           {
+            "lexeme": "lexeme:impf-1cs"
+          },
+          {
             "lexeme": "lexeme:gadal",
             "base": true
           },
@@ -7900,9 +7910,13 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "וַ+אֲגַדְּלָ֫ה",
-          "status": "pinned",
+          "form": "וַ+אֲ+גַדְּלָ֫+ה",
+          "status": "given",
           "steps": [
+            {
+              "rule": "rule:hbo-prefix-alef",
+              "branch": "shewa"
+            },
             {
               "rule": "rule:hbo-conjunction",
               "branch": "hataf"
@@ -7913,7 +7927,7 @@
           ]
         }
       },
-      "note": "s.06.33: the course writes וַאֲגַדְּלָה (by a form of its lexeme, free variants of its cell)."
+      "note": "s.06.33: וַאֲגַדְּלָה, the cohortative by rule, the conjunction before a hataf patah."
     },
     {
       "id": "realise/hbo/preposition/shewa/s.08.17",
@@ -11653,6 +11667,269 @@
         }
       },
       "note": "רֹעִי rōʿî (Ps 23:1): a III-he participle's he gone before a suffix (stem ptc-s: JM § 79; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/jussive/hollow",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:we"
+          },
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:sim",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:jus"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "וְ+יָ+שֵׂ֫מ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "וְיָשֵׂם wəyāśēm (Nu 6:26): the jussive's short form, the imperfect's persons (stem jus: JM § 46, 80; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/jussive/hiphil-hollow",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:heir",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:jus"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "יָ+אֵ֫ר",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "יָאֵר yāʾēr (Nu 6:25): a hollow hiphil's short ē (stem jus: JM § 46, 80; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/jussive/long",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-2"
+          },
+          {
+            "lexeme": "lexeme:qarav",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:jus"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "תִ+קְרַ֫ב",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "תִּקְרַב tiqraḇ (Ex 3:5): a verb with no short form takes its imperfect's (JM § 46; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/jussive/suffix",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-2"
+          },
+          {
+            "lexeme": "lexeme:azav",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:jus"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          },
+          {
+            "lexeme": "lexeme:sfx-1cs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "תַ+עַזְבֵ֫+נִי",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            },
+            {
+              "rule": "rule:hbo-reduction",
+              "branch": "hataf"
+            }
+          ]
+        }
+      },
+      "note": "תַּעַזְבֵנִי taʿazḇḗnî (Ru 1:16): before a suffix, the imperfect's stem (stem impf-s; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/cohortative/a",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:we"
+          },
+          {
+            "lexeme": "lexeme:impf-1cp"
+          },
+          {
+            "lexeme": "lexeme:yada",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:coh"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "וְ+נֵ+דְעָ֫+ה",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "וְנֵדְעָה wənēḏəʿâ (Jon 1:7): -â after the first person, the short vowel before it gone (JM § 45, p. 127; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/cohortative/long",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:we"
+          },
+          {
+            "lexeme": "lexeme:impf-1cp"
+          },
+          {
+            "lexeme": "lexeme:hippil",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:coh"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "וְ+נַ+פִּילָ֫+ה",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "וְנַפִּילָה wənappî́lâ (Jon 1:7): a long vowel before -â kept and stressed (JM § 45, p. 127; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/cohortative/iii-he",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-1cs"
+          },
+          {
+            "lexeme": "lexeme:raah",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:coh"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אֶ+רְאֶ֫ה",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-prefix-alef",
+              "branch": "qal"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "אֶרְאֶה ʾerʾeh: a III-he verb's cohortative is its long form, no -â (JM § 79, p. 193; REVIEW)."
     }
   ]
 }

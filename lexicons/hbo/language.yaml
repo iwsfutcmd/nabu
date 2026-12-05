@@ -289,6 +289,16 @@ stems:
 - {id: wayy, feats: {Tense: Past}, form: qal, class: i-yod, radical: 3, in: "{A}", template: "ـ\u05B52\u05B53"}  # וַיֵּצֵא
 - {id: wayy, feats: {Tense: Past}, form: qal, class: i-yod, vowels: {impf: a}, template: "ـ\u05B52\u05B73"}  # וַיֵּדַע
 - {id: wayy, feats: {Tense: Past}, form: qal, class: i-yod, vowels: {pfx: i}, template: "ـ\u05B412{impf}3"}  # וָאִירָא (JM § 75d)
+# The jussive's short form (JM § 46, p. 127; § 79i, p. 191; § 80): where a verb has none, the imperfect's.
+- {id: jus, feats: {Mood: Jus}, form: qal, class: iii-he, template: "ـ\u05B4\u05AB1\u05B62"}  # יִ֫בֶן: apocopated, the stress on the prefix (JM § 79i)
+- {id: jus, feats: {Mood: Jus}, form: qal, class: iii-he, radical: 1, in: "[ע]", template: "ـ\u05B7\u05AB1\u05B72"}  # יַ֫עַל (JM § 79i)
+- {id: jus, feats: {Mood: Jus}, form: qal, class: hollow, vowels: {impf: u}, template: "ـ\u05B81\u05B93"}  # יָקֹם (JM § 80)
+- {id: jus, feats: {Mood: Jus}, form: qal, class: hollow, vowels: {impf: i}, template: "ـ\u05B81\u05B53"}  # יָשֵׂם (JM § 80)
+- {id: jus, feats: {Mood: Jus}, form: hiphil, template: "ـ\u05B71\u05B02\u05B53"}  # יַבְדֵּל: the hiphil's ê (JM § 54c)
+- {id: jus, feats: {Mood: Jus}, form: hiphil, class: i-nun, template: "ـ\u05B72\u05B5\u05BC3"}  # יַגֵּד
+- {id: jus, feats: {Mood: Jus}, form: hiphil, class: hollow, template: "ـ\u05B81\u05B53"}  # יָאֵר, יָמֵת (JM § 80)
+- {id: coh, feats: {Mood: Opt}, form: qal, class: iii-he, template: "ـ\u05B41\u05B02\u05B6ה"}  # אֶרְאֶה: a III-he verb's cohortative is its long form (JM § 79, p. 193)
+- {id: coh, feats: {Mood: Opt}, form: qal, class: iii-he, radical: 1, in: "[ע]", template: "ـ\u05B71\u05B22\u05B6ה"}  # אַעֲשֶׂה
 # Qal: the imperative (JM § 48, P2 p. 620)
 - {id: impv, feats: {Mood: Imp}, form: qal, template: "1\u05B02{impf}3"}  # שְׁמַע, קְרָא
 - {id: impv, feats: {Mood: Imp}, form: qal, radical: 1, in: "{A}", template: "1\u05B12\u05B93"}  # אֱמֹר, אֱכֹל: hatef segol under alef, the imperative's o where the imperfect has a (JM § 73; REVIEW, closed-first track)
@@ -390,6 +400,12 @@ stems:
 - {id: impf, feats: {Mood: 'Ind,Jus,Opt'}, form: hiphil, class: iii-he, template: "ـ\u05B71\u05B02\u05B6ה"}  # יַנְחֶה
 - {id: impf-s, feats: {Aspect: Imp, Mood: 'Ind,Jus,Opt'}, lacks: [Tense], form: hiphil, class: iii-he, template: "ـ\u05B71\u05B02"}  # יַנְחֵנִי, וַתַּשְׁקֵהוּ: the he gone before the suffix (JM § 79)
 - {id: impf-s, feats: {Tense: Past}, form: hiphil, class: iii-he, template: "ـ\u05B71\u05B02"}  # the same after the wayyiqtol's vav
+- {id: impf-s, feats: {Aspect: Imp, Mood: 'Ind,Jus,Opt'}, lacks: [Tense], form: hiphil, template: "ـ\u05B71\u05B02\u05B4י3"}  # יַרְבִּיצֵנִי: the hiphil's long î before a suffix, the jussive's and wayyiqtol's too (JM § 54c, 61)
+- {id: impf-s, feats: {Tense: Past}, form: hiphil, template: "ـ\u05B71\u05B02\u05B4י3"}  # the same after the wayyiqtol's vav
+- {id: impf-s, feats: {Aspect: Imp, Mood: 'Ind,Jus,Opt'}, lacks: [Tense], form: hiphil, class: i-nun, template: "ـ\u05B72\u05B4\u05BCי3"}  # יַגִּידֶנּוּ
+- {id: impf-s, feats: {Tense: Past}, form: hiphil, class: i-nun, template: "ـ\u05B72\u05B4\u05BCי3"}  # the same after the wayyiqtol's vav
+- {id: impf-s, feats: {Aspect: Imp, Mood: 'Ind,Jus,Opt'}, lacks: [Tense], form: hiphil, class: hollow, template: "ـ\u05B81\u05B4י3"}  # תְּמִיתֻהוּ (JM § 80)
+- {id: impf-s, feats: {Tense: Past}, form: hiphil, class: hollow, template: "ـ\u05B81\u05B4י3"}  # the same after the wayyiqtol's vav
 - {id: wayy, feats: {Tense: Past}, form: hiphil, template: "ـ\u05B71\u05B02\u05B53"}  # וַיַּבְדֵּל, וַיַּסְתֵּר: the short form (JM § 54c)
 - {id: wayy, feats: {Tense: Past}, form: hiphil, class: i-nun, template: "ـ\u05B72\u05B5\u05BC3"}  # וַיַּגֵּד
 - {id: wayy, feats: {Tense: Past}, form: hiphil, class: i-yod, template: "ـ\u05B9\u05AB2\u05B63"}  # וַתֹּרֶד (JM § 75)

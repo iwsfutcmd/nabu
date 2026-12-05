@@ -9,7 +9,7 @@ title:
 cefr: A2
 nodes:
 - {id: hbo.u18.a-great-storm, kind: lesson, introduces: ['lexeme:yam', 'lexeme:saar', 'lexeme:hetil', 'lexeme:hishev', 'lexeme:nishbar']}
-- {id: hbo.u18.let-us-cast-lots, kind: lesson, introduces: ['lexeme:goral', 'lexeme:hippil', 'lexeme:nafal']}
+- {id: hbo.u18.let-us-cast-lots, kind: lesson, introduces: ['lexeme:goral', 'lexeme:hippil', 'lexeme:nafal', 'lexeme:impf-1cp']}
 - {id: hbo.u18.who-are-you, kind: lesson, introduces: ['lexeme:melakhah', 'lexeme:ayin.whence', 'lexeme:she']}
 - {id: hbo.u18.i-am-a-hebrew, kind: lesson, introduces: ['lexeme:ivri', 'lexeme:ani', 'lexeme:yabbashah']}
 - {id: hbo.u18.story, kind: story}
@@ -127,7 +127,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: לְכוּ וְנַפִּילָה גוֹרָלוֹת׃
-      tokens: [{surface: לְכוּ, lexemes: [{lexeme: halakh, base: true}, {lexeme: impv}, {lexeme: mp.verb}], readings: {tiberian: ləḵû}}, {surface: וְנַפִּילָה, lexemes: [{lexeme: we, surface: וְ}, {lexeme: hippil, surface: נַפִּילָה, base: true}, {lexeme: coh}], readings: {tiberian: wənappî́lâ}}, {surface: גוֹרָלוֹת, lexemes: [{lexeme: goral, base: true}, {lexeme: pl}], readings: {tiberian: ḡôrālôṯ}}]
+      tokens: [{surface: לְכוּ, lexemes: [{lexeme: halakh, base: true}, {lexeme: impv}, {lexeme: mp.verb}], readings: {tiberian: ləḵû}}, {surface: וְנַפִּילָה, lexemes: [{lexeme: we, surface: וְ}, {lexeme: impf-1cp}, {lexeme: hippil, surface: נַפִּילָה, base: true}, {lexeme: coh}], readings: {tiberian: wənappî́lâ}}, {surface: גוֹרָלוֹת, lexemes: [{lexeme: goral, base: true}, {lexeme: pl}], readings: {tiberian: ḡôrālôṯ}}]
       reverse: לכו ונפילה גורלות
   translations:
     en: |-
@@ -138,7 +138,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: וְנֵדְעָה
-      tokens: [{surface: וְנֵדְעָה, lexemes: [{lexeme: we, surface: וְ}, {lexeme: yada, surface: נֵדְעָה, base: true}, {lexeme: coh}], readings: {tiberian: wənēḏəʿâ}}]
+      tokens: [{surface: וְנֵדְעָה, lexemes: [{lexeme: we, surface: וְ}, {lexeme: impf-1cp}, {lexeme: yada, surface: נֵדְעָה, base: true}, {lexeme: coh}], readings: {tiberian: wənēḏəʿâ}}]
       reverse: ונדעה
   translations:
     en: |-
@@ -418,7 +418,7 @@ stories:
       forms:
         hbo-Hebr/tiberian:
           text: לְכוּ וְנַפִּילָה גוֹרָלוֹת וְנֵדְעָה בְּשֶׁלְּמִי הָרָעָה הַזֹּאת לָנוּ וַיַּפִּלוּ
-          tokens: [{surface: לְכוּ, lexemes: [{lexeme: halakh, base: true}, {lexeme: impv}, {lexeme: mp.verb}], readings: {tiberian: ləḵû}}, {surface: וְנַפִּילָה, lexemes: [{lexeme: we, surface: וְ}, {lexeme: hippil, surface: נַפִּילָה, base: true}, {lexeme: coh}], readings: {tiberian: wənappî́lâ}}, {surface: גוֹרָלוֹת, lexemes: [{lexeme: goral, base: true}, {lexeme: pl}], readings: {tiberian: ḡôrālôṯ}}, {surface: וְנֵדְעָה, lexemes: [{lexeme: we, surface: וְ}, {lexeme: yada, surface: נֵדְעָה, base: true}, {lexeme: coh}], readings: {tiberian: wənēḏəʿâ}}, {surface: בְּשֶׁלְּמִי, lexemes: [{lexeme: be, surface: בְּ, n: 7, head: 10, rel: case}, {lexeme: she, surface: שֶׁ}, {lexeme: le, surface: לְּ, n: 9, head: 10, rel: case}, {lexeme: mi, surface: מִי, base: true, n: 10}], readings: {tiberian: bəšelləmî}}, {surface: הָרָעָה, lexemes: [{lexeme: ha, surface: הָ, n: 11, head: 12, rel: det}, {lexeme: raah.evil, surface: רָעָה, base: true, n: 12}, {lexeme: fs}], readings: {tiberian: hārāʿâ}}, {surface: הַזֹּאת, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: zot, surface: זֹּאת, base: true, feats: {Gender: Fem, Number: Sing}}], readings: {tiberian: hazzōʾṯ}}, {surface: לָנוּ, lexemes: [{lexeme: le, surface: לָ, base: true, n: 15, head: 16, rel: case}, {lexeme: sfx-1cp, surface: נוּ, n: 16}], readings: {tiberian: lā́nû}}, {surface: וַיַּפִּלוּ, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: hippil, base: true}, {lexeme: mp.verb}], readings: {tiberian: wayyappílû}}]
+          tokens: [{surface: לְכוּ, lexemes: [{lexeme: halakh, base: true}, {lexeme: impv}, {lexeme: mp.verb}], readings: {tiberian: ləḵû}}, {surface: וְנַפִּילָה, lexemes: [{lexeme: we, surface: וְ}, {lexeme: impf-1cp}, {lexeme: hippil, surface: נַפִּילָה, base: true}, {lexeme: coh}], readings: {tiberian: wənappî́lâ}}, {surface: גוֹרָלוֹת, lexemes: [{lexeme: goral, base: true}, {lexeme: pl}], readings: {tiberian: ḡôrālôṯ}}, {surface: וְנֵדְעָה, lexemes: [{lexeme: we, surface: וְ}, {lexeme: impf-1cp}, {lexeme: yada, surface: נֵדְעָה, base: true}, {lexeme: coh}], readings: {tiberian: wənēḏəʿâ}}, {surface: בְּשֶׁלְּמִי, lexemes: [{lexeme: be, surface: בְּ, n: 7, head: 10, rel: case}, {lexeme: she, surface: שֶׁ}, {lexeme: le, surface: לְּ, n: 9, head: 10, rel: case}, {lexeme: mi, surface: מִי, base: true, n: 10}], readings: {tiberian: bəšelləmî}}, {surface: הָרָעָה, lexemes: [{lexeme: ha, surface: הָ, n: 11, head: 12, rel: det}, {lexeme: raah.evil, surface: רָעָה, base: true, n: 12}, {lexeme: fs}], readings: {tiberian: hārāʿâ}}, {surface: הַזֹּאת, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: zot, surface: זֹּאת, base: true, feats: {Gender: Fem, Number: Sing}}], readings: {tiberian: hazzōʾṯ}}, {surface: לָנוּ, lexemes: [{lexeme: le, surface: לָ, base: true, n: 15, head: 16, rel: case}, {lexeme: sfx-1cp, surface: נוּ, n: 16}], readings: {tiberian: lā́nû}}, {surface: וַיַּפִּלוּ, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: hippil, base: true}, {lexeme: mp.verb}], readings: {tiberian: wayyappílû}}]
       translations:
         en: “Come, let us cast lots, so that we may know on whose account this evil has come upon us.”
   - line:
