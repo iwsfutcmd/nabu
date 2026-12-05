@@ -5072,12 +5072,8 @@
     "ok": true,
     "value": {
      "form": "ᾰ̓φ-ῑκν+οῦ",
-     "status": "pinned",
+     "status": "given",
      "steps": [
-      {
-       "rule": "rule:grc-accent",
-       "branch": "recessive"
-      },
       {
        "rule": "rule:grc-contraction",
        "branch": "e-o"
@@ -5119,12 +5115,8 @@
     "ok": true,
     "value": {
      "form": "ᾰ̓φ-ῑκν+εῖτο",
-     "status": "pinned",
+     "status": "given",
      "steps": [
-      {
-       "rule": "rule:grc-accent",
-       "branch": "recessive"
-      },
       {
        "rule": "rule:grc-contraction",
        "branch": "e-e"
@@ -5166,7 +5158,7 @@
     "ok": true,
     "value": {
      "form": "ᾰ̓φ-ῑκν+ούμεθᾰ",
-     "status": "pinned",
+     "status": "given",
      "steps": [
       {
        "rule": "rule:grc-accent",
@@ -5213,12 +5205,8 @@
     "ok": true,
     "value": {
      "form": "ᾰ̓φ-ῑκν+εῖσθε",
-     "status": "pinned",
+     "status": "given",
      "steps": [
-      {
-       "rule": "rule:grc-accent",
-       "branch": "recessive"
-      },
       {
        "rule": "rule:grc-contraction",
        "branch": "e-e"
@@ -5260,12 +5248,8 @@
     "ok": true,
     "value": {
      "form": "ᾰ̓φ-ῑκν+οῦντο",
-     "status": "pinned",
+     "status": "given",
      "steps": [
-      {
-       "rule": "rule:grc-accent",
-       "branch": "recessive"
-      },
       {
        "rule": "rule:grc-contraction",
        "branch": "e-o"
@@ -5534,7 +5518,7 @@
     "ok": true,
     "value": {
      "form": "+ἔ-θε+ον",
-     "status": "pinned",
+     "status": "given",
      "steps": [
       {
        "rule": "rule:grc-augment",
@@ -6209,6 +6193,7 @@
      ],
      "listed": "lexeme:aphikneomai|stem:ᾰ̓φ-ῐκ",
      "feats": {
+      "Aspect": "Perf",
       "Mood": "Ind",
       "Tense": "Past",
       "VerbForm": "Fin",
@@ -18350,6 +18335,794 @@
     }
    },
    "note": "rule:grc-final-stop: s.04.4 writes παῖ."
+  },
+  {
+   "id": "realise/grc/aorist-stem/imperative-second",
+   "op": "realise-token",
+   "args": {
+    "lang": "grc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:proserchomai",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:aor.stem"
+     },
+     {
+      "lexeme": "lexeme:imp.2sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "πρόσ-ελθ+ε",
+     "status": "listed",
+     "listed": "lexeme:proserchomai|stem:προσ-ελθ",
+     "steps": [
+      {
+       "rule": "rule:grc-accent",
+       "branch": "recessive"
+      }
+     ],
+     "feats": {
+      "Aspect": "Perf",
+      "Tense": "Past",
+      "Mood": "Imp",
+      "Number": "Sing",
+      "Person": "2",
+      "VerbForm": "Fin"
+     },
+     "inflected": true
+    }
+   },
+   "note": "πρόσελθε (s.04.3): the second aorist's stem with the present's ending, no augment (aor.stem: Aspect=Perf, Tense=Past outside the indicative; CGCG 13.27). REVIEW."
+  },
+  {
+   "id": "realise/grc/aorist-stem/imperative-2pl-second",
+   "op": "realise-token",
+   "args": {
+    "lang": "grc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:proserchomai",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:aor.stem"
+     },
+     {
+      "lexeme": "lexeme:imp.2pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "προσ-έλθ+ετε",
+     "status": "listed",
+     "listed": "lexeme:proserchomai|stem:προσ-ελθ",
+     "steps": [
+      {
+       "rule": "rule:grc-accent",
+       "branch": "recessive"
+      }
+     ],
+     "feats": {
+      "Aspect": "Perf",
+      "Tense": "Past",
+      "Mood": "Imp",
+      "Number": "Plur",
+      "Person": "2",
+      "VerbForm": "Fin"
+     },
+     "inflected": true
+    }
+   },
+   "note": "προσέλθετε: a cell the course does not write; the suppletive present πρόσιτε (lacks: [Tense]) never stands in the aorist's (CGCG 13.27). REVIEW."
+  },
+  {
+   "id": "realise/grc/aorist-stem/imperative-sigmatic",
+   "op": "realise-token",
+   "args": {
+    "lang": "grc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:akouo",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:aor.stem"
+     },
+     {
+      "lexeme": "lexeme:imp.2sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "-ᾰ́̓κου+σ+ον",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:grc-accent",
+       "branch": "recessive"
+      }
+     ],
+     "feats": {
+      "Aspect": "Perf",
+      "Tense": "Past",
+      "Mood": "Imp",
+      "Number": "Sing",
+      "Person": "2",
+      "VerbForm": "Fin"
+     },
+     "inflected": true
+    }
+   },
+   "note": "ἄκουσον: the sigmatic aorist imperative, -σ- then -ον (CGCG 13.4). REVIEW."
+  },
+  {
+   "id": "realise/grc/aorist-stem/imperative-liquid",
+   "op": "realise-token",
+   "args": {
+    "lang": "grc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:perimeno",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:aor.stem"
+     },
+     {
+      "lexeme": "lexeme:imp.2sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "περῐ́-μειν+ον",
+     "status": "listed",
+     "listed": "lexeme:perimeno|stem:περῐ-μειν",
+     "steps": [
+      {
+       "rule": "rule:grc-accent",
+       "branch": "recessive"
+      }
+     ],
+     "feats": {
+      "Aspect": "Perf",
+      "Tense": "Past",
+      "Mood": "Imp",
+      "Number": "Sing",
+      "Person": "2",
+      "VerbForm": "Fin"
+     },
+     "inflected": true
+    }
+   },
+   "note": "περίμεινον: the liquid aorist's imperative, recessive (CGCG 13.24-13.26). REVIEW."
+  },
+  {
+   "id": "realise/grc/aorist-stem/imperative-listed",
+   "op": "realise-token",
+   "args": {
+    "lang": "grc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:apodidomi",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:aor.stem"
+     },
+     {
+      "lexeme": "lexeme:imp.2sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ᾰ̓πόδος",
+     "status": "listed",
+     "listed": "lexeme:apodidomi|form:Aspect=Perf;Mood=Imp;Number=Sing;Person=2;Tense=Past;VerbForm=Fin",
+     "steps": [],
+     "feats": {
+      "Aspect": "Perf",
+      "Tense": "Past",
+      "Mood": "Imp",
+      "Number": "Sing",
+      "Person": "2",
+      "VerbForm": "Fin"
+     },
+     "inflected": true
+    }
+   },
+   "note": "ἀπόδος (listed, now keyed as the aorist's): the root aorist of δίδωμι (CGCG 13.39)."
+  },
+  {
+   "id": "realise/grc/aorist-stem/infinitive-liquid",
+   "op": "realise-token",
+   "args": {
+    "lang": "grc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:perimeno",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:aor.stem"
+     },
+     {
+      "lexeme": "lexeme:inf"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "περῐ-μεῖν+αι",
+     "status": "listed",
+     "listed": "lexeme:perimeno|stem:περῐ-μειν",
+     "steps": [
+      {
+       "rule": "rule:grc-accent",
+       "branch": "recessive"
+      },
+      {
+       "rule": "rule:grc-accent",
+       "branch": "aorist-infinitive"
+      }
+     ],
+     "feats": {
+      "Aspect": "Perf",
+      "Tense": "Past",
+      "VerbForm": "Inf"
+     },
+     "inflected": true
+    }
+   },
+   "note": "περιμεῖναι (s.05.16): the liquid aorist infinitive in -αι, accented on its second-to-last syllable (rule:grc-accent|aorist-infinitive, accent: penult; CGCG 24.18). REVIEW."
+  },
+  {
+   "id": "realise/grc/aorist-stem/infinitive-sigmatic",
+   "op": "realise-token",
+   "args": {
+    "lang": "grc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:akouo",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:aor.stem"
+     },
+     {
+      "lexeme": "lexeme:inf"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "-ᾰ̓κοῦ+σ+αι",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:grc-accent",
+       "branch": "recessive"
+      },
+      {
+       "rule": "rule:grc-accent",
+       "branch": "aorist-infinitive"
+      }
+     ],
+     "feats": {
+      "Aspect": "Perf",
+      "Tense": "Past",
+      "VerbForm": "Inf"
+     },
+     "inflected": true
+    }
+   },
+   "note": "ἀκοῦσαι: -σαι, the penult's long vowel circumflexed before the short -αι (CGCG 13.4, 24.18). REVIEW."
+  },
+  {
+   "id": "realise/grc/aorist-stem/infinitive-second",
+   "op": "realise-token",
+   "args": {
+    "lang": "grc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:proserchomai",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:aor.stem"
+     },
+     {
+      "lexeme": "lexeme:inf"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "προσ-ελθ+εῖν",
+     "status": "listed",
+     "listed": "lexeme:proserchomai|stem:προσ-ελθ",
+     "steps": [
+      {
+       "rule": "rule:grc-accent",
+       "branch": "recessive"
+      },
+      {
+       "rule": "rule:grc-accent",
+       "branch": "second-aorist-infinitive"
+      }
+     ],
+     "feats": {
+      "Aspect": "Perf",
+      "Tense": "Past",
+      "VerbForm": "Inf"
+     },
+     "inflected": true
+    }
+   },
+   "note": "προσελθεῖν: the second aorist's -εῖν on its last syllable (CGCG 13.27, 24.18). REVIEW."
+  },
+  {
+   "id": "realise/grc/aorist-stem/infinitive-root",
+   "op": "realise-token",
+   "args": {
+    "lang": "grc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:katabaino",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:aor.stem"
+     },
+     {
+      "lexeme": "lexeme:inf"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "κᾰτᾰ-βῆ+ναι",
+     "status": "listed",
+     "listed": "lexeme:katabaino|stem:κᾰτᾰ-βη",
+     "steps": [
+      {
+       "rule": "rule:grc-accent",
+       "branch": "recessive"
+      },
+      {
+       "rule": "rule:grc-accent",
+       "branch": "aorist-infinitive"
+      }
+     ],
+     "feats": {
+      "Aspect": "Perf",
+      "Tense": "Past",
+      "VerbForm": "Inf"
+     },
+     "inflected": true
+    }
+   },
+   "note": "καταβῆναι: the root aorist's -ναι (CGCG 13.39-13.40, 24.18). REVIEW."
+  },
+  {
+   "id": "realise/grc/aorist-stem/infinitive-second-middle",
+   "op": "realise-token",
+   "args": {
+    "lang": "grc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:gignomai",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:aor.stem"
+     },
+     {
+      "lexeme": "lexeme:inf"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "-γεν+έσθαι",
+     "status": "listed",
+     "listed": "lexeme:gignomai|stem:-γεν",
+     "steps": [
+      {
+       "rule": "rule:grc-accent",
+       "branch": "recessive"
+      },
+      {
+       "rule": "rule:grc-accent",
+       "branch": "aorist-infinitive"
+      }
+     ],
+     "feats": {
+      "Aspect": "Perf",
+      "Tense": "Past",
+      "VerbForm": "Inf"
+     },
+     "inflected": true
+    }
+   },
+   "note": "γενέσθαι: the second aorist middle's, accented on its penult (CGCG 13.28, 24.18). REVIEW."
+  },
+  {
+   "id": "realise/grc/participle/contract-gen-pl",
+   "op": "realise-token",
+   "args": {
+    "lang": "grc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:boao",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ptcp"
+     },
+     {
+      "lexeme": "lexeme:masc"
+     },
+     {
+      "lexeme": "lexeme:gen.pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "-βο+ώντων",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:grc-accent",
+       "branch": "recessive"
+      },
+      {
+       "rule": "rule:grc-contraction",
+       "branch": "a-o"
+      }
+     ],
+     "feats": {
+      "VerbForm": "Part",
+      "Gender": "Masc",
+      "Case": "Gen",
+      "Number": "Plur"
+     },
+     "inflected": true
+    }
+   },
+   "note": "βοώντων (s.07.26): βοα- + -όντων, αο contracted to ω (CGCG 11.15, 12.15). REVIEW."
+  },
+  {
+   "id": "realise/grc/participle/neuter",
+   "op": "realise-token",
+   "args": {
+    "lang": "grc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:echo",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ptcp"
+     },
+     {
+      "lexeme": "lexeme:neut"
+     },
+     {
+      "lexeme": "lexeme:dir.sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "-ἔχ+ον",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "VerbForm": "Part",
+      "Gender": "Neut",
+      "Case": "Acc,Nom,Voc",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "ἔχον (s.09): the neuter's -ον (CGCG 11.15, 5.17). REVIEW."
+  },
+  {
+   "id": "realise/grc/participle/masc-nom",
+   "op": "realise-token",
+   "args": {
+    "lang": "grc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:lego",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ptcp"
+     },
+     {
+      "lexeme": "lexeme:masc"
+     },
+     {
+      "lexeme": "lexeme:nom.sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "-λέγ+ων",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "VerbForm": "Part",
+      "Gender": "Masc",
+      "Case": "Nom",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "λέγων (CGCG 11.15). REVIEW."
+  },
+  {
+   "id": "realise/grc/participle/fem-gen-sg",
+   "op": "realise-token",
+   "args": {
+    "lang": "grc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:lego",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ptcp"
+     },
+     {
+      "lexeme": "lexeme:fem"
+     },
+     {
+      "lexeme": "lexeme:gen.sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "-λεγ+ούσης",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:grc-accent",
+       "branch": "recessive"
+      }
+     ],
+     "feats": {
+      "VerbForm": "Part",
+      "Gender": "Fem",
+      "Case": "Gen",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "λεγούσης: the feminine is first declension (CGCG 5.17). REVIEW."
+  },
+  {
+   "id": "realise/grc/participle/fem-gen-pl",
+   "op": "realise-token",
+   "args": {
+    "lang": "grc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:lego",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ptcp"
+     },
+     {
+      "lexeme": "lexeme:fem"
+     },
+     {
+      "lexeme": "lexeme:gen.pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "-λεγ+ουσῶν",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:grc-accent",
+       "branch": "recessive"
+      },
+      {
+       "rule": "rule:grc-accent",
+       "branch": "participle-feminine"
+      }
+     ],
+     "feats": {
+      "VerbForm": "Part",
+      "Gender": "Fem",
+      "Case": "Gen",
+      "Number": "Plur"
+     },
+     "inflected": true
+    }
+   },
+   "note": "λεγουσῶν: the first declension's genitive plural on its last syllable (rule:grc-accent|participle-feminine; CGCG 24.24). REVIEW."
+  },
+  {
+   "id": "realise/grc/participle/contract-fem",
+   "op": "realise-token",
+   "args": {
+    "lang": "grc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:boao",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ptcp"
+     },
+     {
+      "lexeme": "lexeme:fem"
+     },
+     {
+      "lexeme": "lexeme:nom.sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "-βο+ῶσᾰ",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:grc-contraction",
+       "branch": "a-o"
+      }
+     ],
+     "feats": {
+      "VerbForm": "Part",
+      "Gender": "Fem",
+      "Case": "Nom",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "βοῶσα: αου contracted (CGCG 12.15). REVIEW."
+  },
+  {
+   "id": "realise/grc/participle/listed",
+   "op": "realise-token",
+   "args": {
+    "lang": "grc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:oida",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ptcp"
+     },
+     {
+      "lexeme": "lexeme:masc"
+     },
+     {
+      "lexeme": "lexeme:nom.sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "εἰδώς",
+     "status": "listed",
+     "listed": "lexeme:oida|form:Case=Nom;Gender=Masc;Number=Sing;VerbForm=Part",
+     "steps": [],
+     "feats": {
+      "VerbForm": "Part",
+      "Gender": "Masc",
+      "Case": "Nom",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "εἰδώς (s.10): οἶδα's participle, listed in its cell (Case=Nom, Gender=Masc, Number=Sing)."
+  },
+  {
+   "id": "realise/grc/aorist/perfect-apart",
+   "op": "realise-token",
+   "args": {
+    "lang": "grc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:aphikneomai",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:aor"
+     },
+     {
+      "lexeme": "lexeme:2sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ᾰ̓φ+ῑ́-κ+ου",
+     "status": "listed",
+     "listed": "lexeme:aphikneomai|stem:ᾰ̓φ-ῐκ",
+     "steps": [
+      {
+       "rule": "rule:grc-augment",
+       "branch": "temporal"
+      },
+      {
+       "rule": "rule:grc-accent",
+       "branch": "recessive"
+      }
+     ],
+     "feats": {
+      "Aspect": "Perf",
+      "Mood": "Ind",
+      "Tense": "Past",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "2"
+     },
+     "inflected": true
+    }
+   },
+   "note": "ἀφίκου: the aorist (Aspect=Perf, Tense=Past) never takes the perfect's ἀφῖξαι, whose cell has no tense (lacks: [Tense]). REVIEW."
   }
  ]
 }

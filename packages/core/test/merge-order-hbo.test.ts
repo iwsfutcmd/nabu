@@ -83,7 +83,7 @@ it("puts every hbo token's lexemes, picked in any order, back as the token write
   expect(wrong.slice(0, 20)).toEqual([]);
 });
 
-it("leaves no hbo token incomplete but שְׂחוֹק, whose verb form the course does not name", () => {
+it("leaves no hbo token incomplete", () => {
   if (!hbo.ok) throw new Error(String(hbo.error));
   const incomplete: string[] = [];
   const visit = (node: unknown): void => {
@@ -101,5 +101,5 @@ it("leaves no hbo token incomplete but שְׂחוֹק, whose verb form the cours
     Object.values(node).forEach(visit);
   };
   for (const unit of readdirSync(resolve(ROOT, "courses/hbo/units"))) visit(read(`courses/hbo/units/${unit}`));
-  expect([...new Set(incomplete)]).toEqual(["lexeme:le lexeme:sachaq: VerbForm"]);
+  expect([...new Set(incomplete)]).toEqual([]);
 });

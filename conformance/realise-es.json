@@ -8173,6 +8173,57 @@
       "note": "s.u30.11: the course writes agradezco."
     },
     {
+      "id": "realise/es/palma-real/whole-pl",
+      "op": "realise-token",
+      "args": {
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "palma-real",
+            "base": true
+          },
+          {
+            "lexeme": "pl"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "palma+s real+es",
+          "status": "given"
+        }
+      },
+      "note": "palma real is palma + real, palma inflecting and real agreeing (`agrees`): the phrase in the plural is palmas reales, real taking the plural and palma's feminine."
+    },
+    {
+      "id": "realise/es/palma-real/word-1-pl",
+      "op": "realise-token",
+      "args": {
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "palma-real",
+            "base": true
+          },
+          {
+            "lexeme": "pl"
+          }
+        ],
+        "word": 1
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "real+es",
+          "status": "given"
+        }
+      },
+      "note": "s.u26.21: its second word, real merged with the token's plural, with palma real's own feminine (it agrees): reales."
+    },
+    {
       "id": "realise/es/tener-que/whole",
       "op": "realise-token",
       "args": {

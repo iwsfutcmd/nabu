@@ -687,11 +687,9 @@ lexemes:
   pos: VERB
   classes: [strong]
   gloss: {en: to be called}
-  notes: {en: 'I hoaß Lena: my name is Lena. Wia hoaßt du? What''s your name? Politely: wia hoaßn Sie?'}
+  notes: {en: 'I hoaß Lena: my name is Lena. Wia hoasch du? What''s your name? Politely: wia hoaßn Sie?'}
   spelled: {bar-Latn/moser: [hoaßn]}
   form: hoaß
-  forms:
-  - {feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}, form: hoaß+t, spelled: {bar-Latn/moser: [hoaßt]}, status: pinned}  # the course; the rule gives hoasch, as Moser's muasch [-sche]: for the owner
 - id: lexeme:hobm
   pos: AUX
   classes: [subjunctive]
@@ -1678,7 +1676,7 @@ lexemes:
   spelled: {bar-Latn/moser: [törggelen]}
   form: törggel
   forms:
-  - {feats: {VerbForm: Inf}, form: törggel+en, status: pinned}  # the course writes the word as Standard German does: rule debt
+  - {feats: {VerbForm: Inf}, form: törggel+en, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # Moser (2015), s.v. törggelen (tọ̈rggelen, tẹrggelen): the -en after an l, where the rules give törggeln. REVIEW
 - id: lexeme:uhr
   pos: NOUN
   feats: {Gender: Fem}

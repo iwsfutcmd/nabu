@@ -165,7 +165,8 @@ describe("a lexeme with no paradigm: the forms the course writes", () => {
 
   it("lists a lexeme the course writes in one form with one row", () => {
     const hbo = loadCourse("hbo");
-    expect(lexemeForms(hbo, "lexeme:gan")?.rows).toHaveLength(1);
+    // A name no rule inflects (since 2026-12-05 every hbo noun has a paradigm, gan too).
+    expect(lexemeForms(hbo, "lexeme:avraham")?.rows).toHaveLength(1);
   });
 });
 

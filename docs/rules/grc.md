@@ -298,3 +298,31 @@ its five cells lists the accented form first (εἰμῐ́, ἐστῐ́(ν), �
 beside it, both `free`: the forms table shows εἰμί, ἐστίν, ἐσμέν, ἐστέ, εἰσίν (it showed them bare, beside the
 lemma εἰμί), and every token is accounted for as before. The genitive plural's label now says its example, τῶν
 ἀδελφῶν, is the brothers' or the sisters'.
+
+## Provisional at zero (2026-12-05)
+
+The owner's answer: give the aorist the Aspect value UD's Ancient Greek treebanks use. They differ. PROIEL tags the
+aorist Aspect=Perf with Tense=Past (and its perfect Aspect=Perf too); Perseus gives the aorist no Aspect (UD's
+treebank pages for Aspect and Tense, grc_proiel and grc_perseus). grc follows PROIEL for the aorist and keeps its
+perfect as it was, Aspect=Perf with no Tense, so the two stay apart. **Pinned: 0** (the 21 forms and the 12 imperfect
+stems above are gone); 847 tokens given, 435 listed. Every change REVIEW.
+
+- **The aorist is Aspect=Perf, Tense=Past.** `aor` and `aor.sub` bring Aspect=Perf; the aorist stems (and εἰδ-) are
+  keyed by both values, so they no longer catch the imperfect (Aspect=Imp, Tense=Past), and the patch stems went.
+  `principalParts` and the aorist's labels name Aspect=Perf. The perfect's listed forms (ἀφῖξαι, οἶσθα,
+  συντετάραξαι) and the present's suppletive ones (ἔξῐθι, ἔξῐτε, ἐξῐέναι, πρόσῐτε, προσῐέναι) hold only where a
+  cell has no Tense: a listed form's new `lacks` (lexicon schema, LexemeForm), read by blocking, so neither stands in
+  an aorist cell.
+- **The aorist outside the indicative** is `aor.stem` (Aspect=Perf, Tense=Past, no mood), onto an imperative or an
+  infinitive; introduced at grc.u04.come-here. The imperative and infinitive endings stand outside it and have
+  aorist allomorphs (-θι, -ε, -ον, -αι; -τε, -ετε, -ατε, -ασθε; -ναι, -εσθαι, -ειν, -αι, -ασθαι) by the aorist's
+  class (CGCG 13–14). πρόσελθε, περιμεῖναι, ἀπόδος and ἀπόδοτε list it.
+- **Accent:** a new accent mode, `penult` (an acute on the penult, a circumflex where it is long and the ultima
+  short), for the sigmatic aorist infinitive (περιμεῖναι) and the second aorist middle's; `ultima` for the second
+  aorist's (-εῖν) and a feminine participle's genitive plural.
+- **Participles decline.** `ptcp` brings VerbForm=Part and requires gender, case and number; the case lexemes have the
+  present active participle's endings (-ων, -οντος, …; -ουσα, -ουσης, …) after a verb in -ω, and the gender zeros
+  merge onto it. βοώντων is masc + gen.pl, ἔχον neut + dir.sg, εἰδώς (listed, now keyed by its cell) masc + nom.sg.
+  Only the present active is written; other participles are listed until the course writes one.
+- **Gloss label:** a language's `glossLabels` may label several values together (`Tense=Past+Aspect=Perf: AOR`, new
+  `gloss.abbr.aor`), so the aorist is glossed AOR and the perfect PRF.

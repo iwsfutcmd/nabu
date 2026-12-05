@@ -3,7 +3,8 @@
  * table (lexicons/gloss-labels.yaml), a language's overrides first, joined by "." in the table's order, person and
  * number run together (3SG), a layer's values followed by the layer's label (1SG.POSS); the table's unmarked values
  * left out beside another (es pres: PRS). A lexeme that brings no value is labelled by its own features the table
- * names (apc -li: DAT.1SG; a question particle: Q). A label of its own stands first (chg's copula: COP.1SG). Undefined
+ * names (apc -li: DAT.1SG; a question particle: Q). A label of its own stands first (chg's copula: COP.1SG), then a
+ * language's label for several values together (grc's aorist: AOR). Undefined
  * where none of these gives one: the lexeme is glossed by its meaning.
  */
 import type { GlossLabels, UdFeatures } from "@nabu/schema";
@@ -107,6 +108,15 @@ export const glossLabel = (table: GlossLabels, lexeme: Labelled, overrides: Read
     return ok(out);
   };
   const parts: string[] = lexeme.label === undefined ? [] : [lexeme.label];
+  // An override of several values joined by "+" labels them together where the word's own values hold each of them
+  // alone (grc's aorist, Tense=Past+Aspect=Perf: AOR, beside its perfect's PRF); it stands before the rest.
+  for (const [key, { label }] of Object.entries(overrides)) {
+    if (!key.includes("+")) continue;
+    const pairs = key.split("+").map((kv) => kv.split("=") as [string, string]);
+    if (!pairs.every(([name, v]) => plain.get(name)?.length === 1 && plain.get(name)?.[0] === v)) continue;
+    for (const [name] of pairs) plain.delete(name);
+    parts.push(label);
+  }
   const mine = written(plain);
   if (!mine.ok) return mine;
   parts.push(...mine.value);

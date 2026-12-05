@@ -8,7 +8,7 @@ title:
   en: Does he speak Greek?
 cefr: A1
 nodes:
-- {id: grc.u04.come-here, kind: lesson, introduces: ['lexeme:ge', 'lexeme:deuro', 'lexeme:proserchomai', 'lexeme:menon']}
+- {id: grc.u04.come-here, kind: lesson, introduces: ['lexeme:ge', 'lexeme:deuro', 'lexeme:proserchomai', 'lexeme:aor.stem', 'lexeme:menon']}
 - {id: grc.u04.a-greek, kind: lesson, introduces: ['lexeme:hellen', 'lexeme:hellenizo', 'lexeme:athenaios', 'lexeme:barbaros', 'lexeme:ara']}
 - {id: grc.u04.we-speak-greek, kind: lesson, introduces: ['lexeme:hemeis', 'lexeme:hymeis', 'lexeme:lego', 'lexeme:glotta', 'lexeme:1pl', 'lexeme:2pl']}
 - {id: grc.u04.hear-and-learn, kind: lesson, introduces: ['lexeme:akouo', 'lexeme:manthano', 'lexeme:grapho', 'lexeme:sphodra']}
@@ -40,7 +40,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: δεῦρο πρόσελθε.
-      tokens: [{surface: δεῦρο, lexeme: deuro, readings: {attic: δεῦρο}}, {surface: πρόσελθε, lexemes: [{lexeme: proserchomai, base: true}, {lexeme: imp.2sg}], readings: {attic: πρόσελθε}}]
+      tokens: [{surface: δεῦρο, lexeme: deuro, readings: {attic: δεῦρο}}, {surface: πρόσελθε, lexemes: [{lexeme: proserchomai, base: true}, {lexeme: aor.stem}, {lexeme: imp.2sg}], readings: {attic: πρόσελθε}}]
       reverse: |-
         δεῦρο πρόσελθε
         πρόσελθε δεῦρο
@@ -51,7 +51,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: πρόσελθε, ὦ παῖ.
-      tokens: [{surface: πρόσελθε, lexemes: [{lexeme: proserchomai, base: true}, {lexeme: imp.2sg}], readings: {attic: πρόσελθε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: παῖ, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: voc.sg}], readings: {attic: παῖ}}]
+      tokens: [{surface: πρόσελθε, lexemes: [{lexeme: proserchomai, base: true}, {lexeme: aor.stem}, {lexeme: imp.2sg}], readings: {attic: πρόσελθε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: παῖ, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: voc.sg}], readings: {attic: παῖ}}]
       reverse: |-
         πρόσελθε ὦ παῖ
         [ὦ] παῖ πρόσελθε
@@ -63,7 +63,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὦ Μένων, δεῦρο πρόσελθε.
-      tokens: [{surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Μένων, lexemes: [{lexeme: menon, base: true}, {lexeme: voc.sg}], readings: {attic: Μένων}}, {surface: δεῦρο, lexeme: deuro, readings: {attic: δεῦρο}}, {surface: πρόσελθε, lexemes: [{lexeme: proserchomai, base: true}, {lexeme: imp.2sg}], readings: {attic: πρόσελθε}}]
+      tokens: [{surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Μένων, lexemes: [{lexeme: menon, base: true}, {lexeme: voc.sg}], readings: {attic: Μένων}}, {surface: δεῦρο, lexeme: deuro, readings: {attic: δεῦρο}}, {surface: πρόσελθε, lexemes: [{lexeme: proserchomai, base: true}, {lexeme: aor.stem}, {lexeme: imp.2sg}], readings: {attic: πρόσελθε}}]
       reverse: |-
         ὦ Μένων δεῦρο πρόσελθε
         δεῦρο πρόσελθε [ὦ] Μένων
@@ -77,7 +77,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: δεῦρο πρόσελθε, ὦ Ξανθίππη.
-      tokens: [{surface: δεῦρο, lexeme: deuro, readings: {attic: δεῦρο}}, {surface: πρόσελθε, lexemes: [{lexeme: proserchomai, base: true}, {lexeme: imp.2sg}], readings: {attic: πρόσελθε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Ξανθίππη, lexemes: [{lexeme: xanthippe, base: true}, {lexeme: voc.sg}], readings: {attic: Ξᾰνθῐ́ππη}}]
+      tokens: [{surface: δεῦρο, lexeme: deuro, readings: {attic: δεῦρο}}, {surface: πρόσελθε, lexemes: [{lexeme: proserchomai, base: true}, {lexeme: aor.stem}, {lexeme: imp.2sg}], readings: {attic: πρόσελθε}}, {surface: ὦ, lexeme: o, readings: {attic: ὦ}}, {surface: Ξανθίππη, lexemes: [{lexeme: xanthippe, base: true}, {lexeme: voc.sg}], readings: {attic: Ξᾰνθῐ́ππη}}]
       reverse: |-
         δεῦρο πρόσελθε ὦ Ξανθίππη
         [ὦ] Ξανθίππη δεῦρο πρόσελθε
@@ -532,7 +532,7 @@ stories:
       forms:
         grc-Grek/polytonic:
           text: πάνυ γε. δεῦρο πρόσελθε.
-          tokens: [{surface: πάνυ, lexeme: pany, readings: {attic: πᾰ́νῠ}}, {surface: γε, lexeme: ge, readings: {attic: γε}}, {surface: δεῦρο, lexeme: deuro, readings: {attic: δεῦρο}}, {surface: πρόσελθε, lexemes: [{lexeme: proserchomai, base: true}, {lexeme: imp.2sg}], readings: {attic: πρόσελθε}}]
+          tokens: [{surface: πάνυ, lexeme: pany, readings: {attic: πᾰ́νῠ}}, {surface: γε, lexeme: ge, readings: {attic: γε}}, {surface: δεῦρο, lexeme: deuro, readings: {attic: δεῦρο}}, {surface: πρόσελθε, lexemes: [{lexeme: proserchomai, base: true}, {lexeme: aor.stem}, {lexeme: imp.2sg}], readings: {attic: πρόσελθε}}]
       translations:
         en: “Certainly. Come here, you.”
   - line:

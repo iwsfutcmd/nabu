@@ -365,7 +365,7 @@ export const compileLanguage = (declared: LanguageDeclaration, lexicon: Lexicon)
     const seen = new Map<string, LexemeForm>();
     for (const form of lexeme.forms ?? []) {
       if (form.form === undefined && form.stem === undefined) continue;
-      const key = featsKey(form.feats) + (form.before === undefined ? "" : ` before ${JSON.stringify(form.before)}`);
+      const key = featsKey(form.feats) + (form.lacks === undefined ? "" : ` lacks ${form.lacks.join(",")}`) + (form.before === undefined ? "" : ` before ${JSON.stringify(form.before)}`);
       const other = seen.get(key);
       if (other !== undefined && !(other.free === true && form.free === true)) errors.push(`lexicon.tie: ${lexeme.id} has two forms for ${key}, not both free`);
       seen.set(key, form);
@@ -696,7 +696,7 @@ const build = (lang: CompiledLanguage, id: string, cell: UdFeatures, options: Re
   const ownValues = strictMerge ? (lang.own.get(lexeme.id) ?? lexeme.feats ?? {}) : {};
   const required = merged?.required;
   const choosesNone = Object.entries(blockCell).every(([k, v]) => ownValues[k] === v || (required !== undefined && !required.has(k)));
-  const fits = (f: LexemeForm): boolean => (f.feats === undefined ? choosesNone : hasValues(blockCell, f.feats));
+  const fits = (f: LexemeForm): boolean => (f.feats === undefined ? choosesNone : hasValues(blockCell, f.feats)) && (f.lacks ?? []).every((k) => blockCell[k] === undefined);
   const candidates = (lexeme.forms ?? []).filter((f) => kept(f) && lexical(f) && fits(f) && follows(f));
   const most = Math.max(-1, ...candidates.map(weight));
   const winners = candidates.filter((f) => weight(f) === most);
@@ -1028,18 +1028,39 @@ const phraseOfParts = (lang: CompiledLanguage, given: readonly WrittenLexeme[], 
       const lexeme = lang.lexemes.get(lexemeId(part)) as Lexeme;
       return realise(lang, part, lexeme.citation ?? (lexeme.pos === undefined ? {} : (lang.declared.citation?.[lexeme.pos] ?? {})), rest);
     }
-    const got = realiseToken(lang, given.map((w, i) => (i === baseAt ? { ...w, lexeme: part } : w)), { ...rest, ...(variant !== undefined && { variant }) });
+    // A part that agrees with the inflecting one (`agrees`) has the phrase's own values for the features it requires
+    // (real in palmas reales: palma's feminine); the token's lexemes bring the rest (its plural).
+    const own =
+      (form.agrees ?? []).includes(part) && phrase.feats !== undefined
+        ? Object.fromEntries(baseRequires(lang, lang.lexemes.get(lexemeId(part)) as Lexeme).flatMap((f) => (phrase.feats?.[f] === undefined ? [] : [[f, phrase.feats[f]]])))
+        : {};
+    const got = realiseToken(lang, given.map((w, i) => (i === baseAt ? { ...w, lexeme: part, ...(Object.keys(own).length > 0 && { feats: { ...own, ...w.feats } }) } : w)), { ...rest, ...(variant !== undefined && { variant }) });
     if (!got.ok || got.value.morphs === undefined) return got;
     return ok({ ...got.value, morphs: got.value.morphs.map((m) => (m.lexeme === part ? { ...m, lexeme: phrase.id } : m)) });
   };
   if (word !== undefined) return wordOf(word);
+  // The inflecting part first: a part that agrees with it (`agrees`: palma real's real) takes its values for the
+  // features the part's own category requires (palmas reales), in the part's citation cell otherwise.
+  const at = Math.max(0, form.parts.indexOf(form.inflects ?? ""));
+  const first = wordOf(at);
+  if (!first.ok) return first;
+  const inflecting = first.value;
   const words: Realisation[] = [];
   for (let k = 0; k < form.parts.length; k++) {
-    const got = wordOf(k, form.parts[k] !== (form.inflects ?? form.parts[0]));
+    const part = form.parts[k] as string;
+    const agrees = (form.agrees ?? []).includes(part) ? lang.lexemes.get(lexemeId(part)) : undefined;
+    const got =
+      k === at
+        ? first
+        : agrees === undefined
+          ? wordOf(k, true)
+          : realise(lang, part, {
+              ...(agrees.citation ?? (agrees.pos === undefined ? {} : (lang.declared.citation?.[agrees.pos] ?? {}))),
+              ...Object.fromEntries(baseRequires(lang, agrees).flatMap((f) => (inflecting.feats?.[f] === undefined ? [] : [[f, inflecting.feats[f]]]))),
+            }, rest);
     if (!got.ok) return got;
     words.push(got.value);
   }
-  const inflecting = words[Math.max(0, form.parts.indexOf(form.inflects ?? ""))] as Realisation;
   const status = words.reduce<Realisation["status"]>((s, w) => (STATUS_RANK[w.status] > STATUS_RANK[s] ? w.status : s), "given");
   const listed = words.find((w) => w.listed !== undefined)?.listed;
   return ok({

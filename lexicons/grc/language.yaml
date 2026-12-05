@@ -46,10 +46,11 @@ requires:
   DET: [Gender, Case, Number]
   PRON: [Case, Number]
 # A verb is shown with its aorist and future after its present, the first of the principal parts CGCG lists (22.1:
-# λέγω, εἶπον, ἐρῶ); the rules give them for every verb with a stem of each (docs/rules/grc.md). REVIEW: the course's
-# aorist is Tense=Past with no Aspect (its imperfect is Aspect=Imp); the perfects and passives are not taught.
+# λέγω, εἶπον, ἐρῶ); the rules give them for every verb with a stem of each (docs/rules/grc.md). The aorist is
+# Aspect=Perf, Tense=Past (UD's PROIEL treebank; the owner, 2026-12-04), the imperfect Aspect=Imp, Tense=Past, the
+# perfect Aspect=Perf with no Tense (a departure: PROIEL tags it as the aorist). The passives are not taught. REVIEW.
 principalParts:
-  VERB: [{Mood: Ind, Tense: Past, Person: '1', Number: Sing, VerbForm: Fin}, {Mood: Ind, Tense: Fut, Person: '1', Number: Sing, VerbForm: Fin}]
+  VERB: [{Aspect: Perf, Mood: Ind, Tense: Past, Person: '1', Number: Sing, VerbForm: Fin}, {Mood: Ind, Tense: Fut, Person: '1', Number: Sing, VerbForm: Fin}]
 features:
   Aspect: [Imp, Perf]
   Case: [Acc, Dat, Gen, Nom, Voc]
@@ -77,6 +78,7 @@ defaults:
 # Where a UD value means the other of its two meanings here (ADR 0164): the Leipzig line's label.
 glossLabels:
   Aspect=Perf: {label: PRF, why: 'grc''s perf is the Greek perfect, not a perfective'}
+  Tense=Past+Aspect=Perf: {label: AOR, why: 'the aorist is Tense=Past with Aspect=Perf, as UD''s PROIEL treebank tags it; its perfect has no Tense'}
 labels:
 - {feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, gloss: {en: 'the imperative, to one person: do!'}, was: 'form:impv-2s'}
 - {feats: {Mood: Imp, Number: Plur, Person: '2', VerbForm: Fin}, gloss: {en: 'the imperative, to several people: do!'}, was: 'form:impv-2p'}
@@ -101,7 +103,7 @@ labels:
 - {feats: {Case: Dat, Gender: Neut, Number: Sing}, gloss: {en: 'neuter dative: to, for; after ἐν, in (ἐν τῷ ἄστει, in the town)'}, was: 'form:n-dat'}
 - {feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}, gloss: {en: 'the present, we: we do, we are doing'}, was: 'form:pres-1p'}
 - {feats: {Mood: Ind, Number: Plur, Person: '2', Tense: Pres, VerbForm: Fin}, gloss: {en: 'the present, you (several people): you do, you are doing'}, was: 'form:pres-2p'}
-- {feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}, gloss: {en: 'the aorist, I: I did (once, in the past)'}, was: 'form:aor-1s'}
+- {feats: {Aspect: Perf, Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}, gloss: {en: 'the aorist, I: I did (once, in the past)'}, was: 'form:aor-1s'}
 - {feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, gloss: {en: 'the imperfect, he, she, it: was doing, did'}, was: 'form:impf-3s'}
 - {feats: {VerbForm: Inf}, gloss: {en: 'the infinitive: to do (κελεύει περιμεῖναι, he tells (you) to wait)'}, was: 'form:inf'}
 - {feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Fut, VerbForm: Fin}, gloss: {en: 'the future, we: we will do'}, was: 'form:fut-1p'}
@@ -111,10 +113,10 @@ labels:
 - {feats: {Aspect: Imp, Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}, gloss: {en: 'the imperfect, they: they were doing, they did'}, was: 'form:impf-3p'}
 - {feats: {Case: Dat, Gender: Masc, Number: Sing}, gloss: {en: 'the dative (masculine; also μοι, σοι): to, for (τῷ Ἀσκληπιῷ, to Asclepius; ὄνομά μοι, my name is)'}, was: 'form:dat'}
 - {feats: {Case: Gen, Gender: Masc, Number: Plur}, gloss: {en: 'the genitive plural (masculine): of (the) … (τῶν στρατιωτῶν, of the soldiers); also after ἀκούω, hear'}, was: 'form:gen-pl'}
-- {feats: {Mood: Sub, Number: Plur, Person: '2', Tense: Past, VerbForm: Fin}, gloss: {en: 'the aorist subjunctive, you (several): after μή, "don''t (do it)!"'}, was: 'form:aor-subj-2p'}
+- {feats: {Aspect: Perf, Mood: Sub, Number: Plur, Person: '2', Tense: Past, VerbForm: Fin}, gloss: {en: 'the aorist subjunctive, you (several): after μή, "don''t (do it)!"'}, was: 'form:aor-subj-2p'}
 - {feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Fut, VerbForm: Fin}, gloss: {en: 'the future, he, she, it: will do, will be'}, was: 'form:fut-3s'}
 - {feats: {Case: 'Acc,Nom', Gender: Neut, Number: Plur}, gloss: {en: 'neuter plural: one form as subject and as object, in -α (τὰ ἄνω, the upstairs; ταῦτα, these things)'}, was: 'form:n-pl'}
-- {feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, gloss: {en: 'the aorist, he, she, it: did (once, in the past)'}, was: 'form:aor-3s'}
+- {feats: {Aspect: Perf, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, gloss: {en: 'the aorist, he, she, it: did (once, in the past)'}, was: 'form:aor-3s'}
 - {feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}, gloss: {en: 'the imperfect, I: I was doing, I used to do'}, was: 'form:impf-1s'}
 - {feats: {Case: Dat, Gender: Neut, Number: Plur}, gloss: {en: 'neuter dative plural: to, for (τοῖς κάτω, to the downstairs rooms)'}, was: 'form:n-dat-pl'}
 - {feats: {Case: Dat, Gender: Masc, Number: Plur}, gloss: {en: 'the dative plural (masculine; also ἡμῖν): to, for (ἡμῖν, to us)'}, was: 'form:dat-pl'}
@@ -202,11 +204,11 @@ realisation:
 # `base`). A lemma is cited with an ending: these rules take it off (`strip`) and add nothing. A stem listed on the
 # lexeme (a second aorist's, a third declension's genitive) stands for the stem. Every rule is REVIEW.
 - id: 'rule:grc-verb-middle'  # a verb cited in -ομαι (CGCG 12.4: παιδεύομαι, παιδευ-)
-  when: {pos: VERB, ends: ομαι, feats: {VerbForm: 'Fin,Inf'}}
+  when: {pos: VERB, ends: ομαι, feats: {VerbForm: 'Fin,Inf,Part'}}
   strip: [ομαι]
   blocks: []
 - id: 'rule:grc-verb'  # a verb cited in -ω (CGCG 12.3: παιδεύω, παιδευ-)
-  when: {pos: VERB, feats: {VerbForm: 'Fin,Inf'}}
+  when: {pos: VERB, feats: {VerbForm: 'Fin,Inf,Part'}}
   strip: [ω]
   blocks: []
 - id: 'rule:grc-third'  # CGCG 4.31-4.35: the nominative is the lemma, the other stems are listed; nothing taken off
@@ -287,6 +289,13 @@ phonology:  # in order, each once over the whole form
 # whose cited ending gave way to another takes the acute on the new one (only such a lemma: an enclitic, τις, has none).
 # A name is recessive (24.26), which shows in a σ-stem's vocative (Σώκρατες).
 - {id: 'rule:grc-accent', branch: recessive, accent: recessive, when: {pos: VERB}}
+# The aorist infinitive is accented on its second-to-last syllable (CGCG 24.18: παιδεῦσαι, μεῖναι, γενέσθαι,
+# βῆναι), but the sigmatic middle's (παιδεύσασθαι, recessive); a second aorist's -εῖν on its last (ἐλθεῖν).
+- {id: 'rule:grc-accent', branch: aorist-infinitive, accent: penult, when: {pos: VERB, ends: ω, feats: {VerbForm: Inf, Aspect: Perf}}}
+- {id: 'rule:grc-accent', branch: aorist-infinitive, accent: penult, when: {pos: VERB, class: second-aorist-middle, feats: {VerbForm: Inf, Aspect: Perf}}}
+- {id: 'rule:grc-accent', branch: second-aorist-infinitive, accent: ultima, when: {pos: VERB, class: second-aorist, feats: {VerbForm: Inf, Aspect: Perf}}}
+# A participle's feminine genitive plural is first-declension: -ουσῶν (CGCG 24.24, 5.17).
+- {id: 'rule:grc-accent', branch: participle-feminine, accent: ultima, when: {pos: VERB, feats: {VerbForm: Part, Gender: Fem, Case: Gen, Number: Plur}}}
 - {id: 'rule:grc-accent', branch: comparative, accent: recessive, when: {feats: {Degree: Cmp}}}
 - {id: 'rule:grc-accent', branch: vocative, accent: recessive, when: {class: sigma-name, feats: {Case: Voc}}}
 - {id: 'rule:grc-accent', branch: mobile, accent: ultima, when: {class: mobile, feats: {Case: 'Dat,Gen'}}}

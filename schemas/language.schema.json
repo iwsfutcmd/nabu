@@ -78,10 +78,10 @@
       "additionalProperties": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Z0-9][A-Za-z0-9]*$" } }
     },
     "glossLabels": {
-      "description": "Where a UD value covers two meanings and this language means the other (ADR 0164): the gloss label its Leipzig line writes in place of the shared table's (lexicons/gloss-labels.yaml), with why. grc: Aspect=Perf is the perfect, PRF, not a perfective.",
+      "description": "Where a UD value covers two meanings and this language means the other (ADR 0164): the gloss label its Leipzig line writes in place of the shared table's (lexicons/gloss-labels.yaml), with why. grc: Aspect=Perf is the perfect, PRF, not a perfective. Several values joined by + are labelled together where a word has each (grc: Tense=Past+Aspect=Perf, the aorist, AOR).",
       "type": "object",
       "minProperties": 1,
-      "propertyNames": { "pattern": "^[A-Z][A-Za-z0-9]*=[A-Z0-9][A-Za-z0-9]*$" },
+      "propertyNames": { "pattern": "^[A-Z][A-Za-z0-9]*=[A-Z0-9][A-Za-z0-9]*(\\+[A-Z][A-Za-z0-9]*=[A-Z0-9][A-Za-z0-9]*)*$" },
       "additionalProperties": {
         "type": "object",
         "required": ["label", "why"],
@@ -383,8 +383,8 @@
         "branch": { "$ref": "#/$defs/Branch" },
         "find": { "description": "Required, but for an accent rule (`accent`).", "type": "string", "minLength": 1 },
         "accent": {
-          "description": "In place of `find`: a rule that places the word's pitch accent by the notation's `prosody`, counting syllables from the word's end (Greek, CGCG 24). recessive: every accent goes, and an acute stands as far from the end as the last syllable allows (the third syllable, or the second where the last is long), no further back than the last syllable before the notation's `limit`; a long second-to-last syllable before a short last takes the circumflex. persistent: the form's last accent stays on its syllable as far as the last syllable allows (else on the third, or the second, from the end), every other accent goes; on the second-to-last syllable it is a circumflex where that is long and the last short, an acute where not; a form with no accent is left so. oxytone: a form with no accent takes an acute on its last syllable. ultima: every accent goes, and the last syllable takes a circumflex where it is long, an acute where it is short. stress (by the notation's `stress`, not its prosody): the stress placed as `LexicalStress` says, its mark left on that nucleus alone, every other stress or unstressed mark gone. retract (after a stress rule): the stress mark moved to the nucleus before the stressed one (hbo's nesiga, and a word's pausal stress), where there is one. Taken where it changes the form.",
-          "enum": ["recessive", "persistent", "oxytone", "ultima", "stress", "retract"]
+          "description": "In place of `find`: a rule that places the word's pitch accent by the notation's `prosody`, counting syllables from the word's end (Greek, CGCG 24). recessive: every accent goes, and an acute stands as far from the end as the last syllable allows (the third syllable, or the second where the last is long), no further back than the last syllable before the notation's `limit`; a long second-to-last syllable before a short last takes the circumflex. persistent: the form's last accent stays on its syllable as far as the last syllable allows (else on the third, or the second, from the end), every other accent goes; on the second-to-last syllable it is a circumflex where that is long and the last short, an acute where not; a form with no accent is left so. oxytone: a form with no accent takes an acute on its last syllable. ultima: every accent goes, and the last syllable takes a circumflex where it is long, an acute where it is short. penult: every accent goes, and the second-to-last syllable takes a circumflex where it is long and the last short, an acute where not (grc's aorist infinitive in -αι). stress (by the notation's `stress`, not its prosody): the stress placed as `LexicalStress` says, its mark left on that nucleus alone, every other stress or unstressed mark gone. retract (after a stress rule): the stress mark moved to the nucleus before the stressed one (hbo's nesiga, and a word's pausal stress), where there is one. Taken where it changes the form.",
+          "enum": ["recessive", "persistent", "oxytone", "ultima", "penult", "stress", "retract"]
         },
         "to": { "type": "string" },
         "map": { "type": "object", "minProperties": 1, "additionalProperties": { "type": "string", "minLength": 1 } },

@@ -2679,7 +2679,7 @@
    "note": "the listed infinitive (Moser: gian)."
   },
   {
-   "id": "realise/bar/pinned/hoasst",
+   "id": "realise/bar/merge/hoasch",
    "op": "realise-token",
    "args": {
     "lang": "bar",
@@ -2700,9 +2700,14 @@
    "expected": {
     "ok": true,
     "value": {
-     "form": "hoaß+t",
-     "status": "pinned",
-     "steps": [],
+     "form": "hoa+sch",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:bar-sibilant",
+       "branch": "sz"
+      }
+     ],
      "feats": {
       "Mood": "Ind",
       "Tense": "Pres",
@@ -2713,10 +2718,10 @@
      "inflected": true
     }
    },
-   "note": "pinned: the course's hoaßt; the rules give hoasch (for the owner)."
+   "note": "hoasch: the 2sg -sch with the stem's s-sound merged into it, as Moser's muasch, géasch (Moser 2015, -sche); the course wrote hoaßt before 2026-12-05."
   },
   {
-   "id": "realise/bar/pinned/toerggelen",
+   "id": "realise/bar/listed/toerggelen",
    "op": "realise-token",
    "args": {
     "lang": "bar",
@@ -2735,15 +2740,16 @@
     "ok": true,
     "value": {
      "form": "törggel+en",
-     "status": "pinned",
+     "status": "listed",
      "steps": [],
      "feats": {
       "VerbForm": "Inf"
      },
-     "inflected": true
+     "inflected": true,
+     "listed": "lexeme:törggelen|form:VerbForm=Inf"
     }
    },
-   "note": "pinned: the course writes -en after l."
+   "note": "listed: Moser (2015) s.v. törggelen writes -en after the l (tọ̈rggelen, tẹrggelen); the rules give törggeln."
   },
   {
    "id": "realise/bar/token/afn",

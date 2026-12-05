@@ -2837,7 +2837,7 @@ class PatternForm(BaseModel):
 
 class ListedParts(BaseModel):
     """
-    A listed item whose form is its parts' (darse cuenta; writer, an author): only its meaning is listed. `inflects` names the part that takes the forms (me di cuenta).
+    A listed item whose form is its parts' (darse cuenta; writer, an author): only its meaning is listed. `inflects` names the part that takes the forms (me di cuenta); `agrees`, the parts that agree with it, each taking its values for the features its own category requires (palmas reales). Every other part stands in its citation cell.
     """
 
     model_config = ConfigDict(
@@ -2846,6 +2846,7 @@ class ListedParts(BaseModel):
     )
     parts: Annotated[list[LexemeId], Field(min_length=2)]
     inflects: LexemeId | None = None
+    agrees: Annotated[list[LexemeId] | None, Field(min_length=1)] = None
 
 
 type ReadingAdditionalProperty = Annotated[str, Field(min_length=1)]
@@ -4905,9 +4906,10 @@ class Rewrite(BaseModel):
         str | None, Field(description="Required, but for an accent rule (`accent`).", min_length=1)
     ] = None
     accent: Annotated[
-        Literal["recessive", "persistent", "oxytone", "ultima", "stress", "retract"] | None,
+        Literal["recessive", "persistent", "oxytone", "ultima", "penult", "stress", "retract"]
+        | None,
         Field(
-            description="In place of `find`: a rule that places the word's pitch accent by the notation's `prosody`, counting syllables from the word's end (Greek, CGCG 24). recessive: every accent goes, and an acute stands as far from the end as the last syllable allows (the third syllable, or the second where the last is long), no further back than the last syllable before the notation's `limit`; a long second-to-last syllable before a short last takes the circumflex. persistent: the form's last accent stays on its syllable as far as the last syllable allows (else on the third, or the second, from the end), every other accent goes; on the second-to-last syllable it is a circumflex where that is long and the last short, an acute where not; a form with no accent is left so. oxytone: a form with no accent takes an acute on its last syllable. ultima: every accent goes, and the last syllable takes a circumflex where it is long, an acute where it is short. stress (by the notation's `stress`, not its prosody): the stress placed as `LexicalStress` says, its mark left on that nucleus alone, every other stress or unstressed mark gone. retract (after a stress rule): the stress mark moved to the nucleus before the stressed one (hbo's nesiga, and a word's pausal stress), where there is one. Taken where it changes the form."
+            description="In place of `find`: a rule that places the word's pitch accent by the notation's `prosody`, counting syllables from the word's end (Greek, CGCG 24). recessive: every accent goes, and an acute stands as far from the end as the last syllable allows (the third syllable, or the second where the last is long), no further back than the last syllable before the notation's `limit`; a long second-to-last syllable before a short last takes the circumflex. persistent: the form's last accent stays on its syllable as far as the last syllable allows (else on the third, or the second, from the end), every other accent goes; on the second-to-last syllable it is a circumflex where that is long and the last short, an acute where not; a form with no accent is left so. oxytone: a form with no accent takes an acute on its last syllable. ultima: every accent goes, and the last syllable takes a circumflex where it is long, an acute where it is short. penult: every accent goes, and the second-to-last syllable takes a circumflex where it is long and the last short, an acute where not (grc's aorist infinitive in -αι). stress (by the notation's `stress`, not its prosody): the stress placed as `LexicalStress` says, its mark left on that nucleus alone, every other stress or unstressed mark gone. retract (after a stress rule): the stress mark moved to the nucleus before the stressed one (hbo's nesiga, and a word's pausal stress), where there is one. Taken where it changes the form."
         ),
     ] = None
     to: str | None = None
@@ -6012,6 +6014,13 @@ class LexemeForm(BaseModel):
         frozen=True,
     )
     feats: UdFeatures | None = None
+    lacks: Annotated[
+        list[Lack] | None,
+        Field(
+            description="Features the cell must have no value for, as a stem's `lacks`: a form of a cell that names no tense never stands in one that does (grc προσέρχομαι's present imperative πρόσιτε, never its aorist's).",
+            min_length=1,
+        ),
+    ] = None
     form: Annotated[
         str | None,
         Field(
@@ -7693,12 +7702,17 @@ class LanguageDeclaration(BaseModel):
     ] = None
     glossLabels: Annotated[
         dict[
-            Annotated[str, StringConstraints(pattern=r"^[A-Z][A-Za-z0-9]*=[A-Z0-9][A-Za-z0-9]*$")],
+            Annotated[
+                str,
+                StringConstraints(
+                    pattern=r"^[A-Z][A-Za-z0-9]*=[A-Z0-9][A-Za-z0-9]*(\+[A-Z][A-Za-z0-9]*=[A-Z0-9][A-Za-z0-9]*)*$"
+                ),
+            ],
             GlossLabels1,
         ]
         | None,
         Field(
-            description="Where a UD value covers two meanings and this language means the other (ADR 0164): the gloss label its Leipzig line writes in place of the shared table's (lexicons/gloss-labels.yaml), with why. grc: Aspect=Perf is the perfect, PRF, not a perfective.",
+            description="Where a UD value covers two meanings and this language means the other (ADR 0164): the gloss label its Leipzig line writes in place of the shared table's (lexicons/gloss-labels.yaml), with why. grc: Aspect=Perf is the perfect, PRF, not a perfective. Several values joined by + are labelled together where a word has each (grc: Tense=Past+Aspect=Perf, the aorist, AOR).",
             min_length=1,
         ),
     ] = None

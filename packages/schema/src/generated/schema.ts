@@ -3571,7 +3571,7 @@ export interface PatternForm {
   };
 }
 /**
- * A listed item whose form is its parts' (darse cuenta; writer, an author): only its meaning is listed. `inflects` names the part that takes the forms (me di cuenta).
+ * A listed item whose form is its parts' (darse cuenta; writer, an author): only its meaning is listed. `inflects` names the part that takes the forms (me di cuenta); `agrees`, the parts that agree with it, each taking its values for the features its own category requires (palmas reales). Every other part stands in its citation cell.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "ListedParts".
@@ -3582,6 +3582,10 @@ export interface ListedParts {
    */
   readonly parts: readonly LexemeId[];
   readonly inflects?: LexemeId;
+  /**
+   * @minItems 1
+   */
+  readonly agrees?: readonly LexemeId[];
 }
 /**
  * The one exception to a single tier (ADR 0145): a character cannot say its sound, so the form is the character with what picks its reading, in the notation of its tradition (lzh: its Qieyun position; yue: a reading only where the table gives several or a tone changes).
@@ -3603,6 +3607,12 @@ export interface Logograph {
  */
 export interface LexemeForm {
   readonly feats?: UdFeatures1;
+  /**
+   * Features the cell must have no value for, as a stem's `lacks`: a form of a cell that names no tense never stands in one that does (grc προσέρχομαι's present imperative πρόσιτε, never its aorist's).
+   *
+   * @minItems 1
+   */
+  readonly lacks?: readonly string[];
   /**
    * The whole form, in the language's lexical-form notation (fue).
    */
@@ -3882,7 +3892,7 @@ export interface LanguageDeclaration {
     readonly [k: string]: readonly string[];
   };
   /**
-   * Where a UD value covers two meanings and this language means the other (ADR 0164): the gloss label its Leipzig line writes in place of the shared table's (lexicons/gloss-labels.yaml), with why. grc: Aspect=Perf is the perfect, PRF, not a perfective.
+   * Where a UD value covers two meanings and this language means the other (ADR 0164): the gloss label its Leipzig line writes in place of the shared table's (lexicons/gloss-labels.yaml), with why. grc: Aspect=Perf is the perfect, PRF, not a perfective. Several values joined by + are labelled together where a word has each (grc: Tense=Past+Aspect=Perf, the aorist, AOR).
    */
   readonly glossLabels?: {
     readonly [k: string]: {
@@ -4274,9 +4284,9 @@ export interface Rewrite {
    */
   readonly find?: string;
   /**
-   * In place of `find`: a rule that places the word's pitch accent by the notation's `prosody`, counting syllables from the word's end (Greek, CGCG 24). recessive: every accent goes, and an acute stands as far from the end as the last syllable allows (the third syllable, or the second where the last is long), no further back than the last syllable before the notation's `limit`; a long second-to-last syllable before a short last takes the circumflex. persistent: the form's last accent stays on its syllable as far as the last syllable allows (else on the third, or the second, from the end), every other accent goes; on the second-to-last syllable it is a circumflex where that is long and the last short, an acute where not; a form with no accent is left so. oxytone: a form with no accent takes an acute on its last syllable. ultima: every accent goes, and the last syllable takes a circumflex where it is long, an acute where it is short. stress (by the notation's `stress`, not its prosody): the stress placed as `LexicalStress` says, its mark left on that nucleus alone, every other stress or unstressed mark gone. retract (after a stress rule): the stress mark moved to the nucleus before the stressed one (hbo's nesiga, and a word's pausal stress), where there is one. Taken where it changes the form.
+   * In place of `find`: a rule that places the word's pitch accent by the notation's `prosody`, counting syllables from the word's end (Greek, CGCG 24). recessive: every accent goes, and an acute stands as far from the end as the last syllable allows (the third syllable, or the second where the last is long), no further back than the last syllable before the notation's `limit`; a long second-to-last syllable before a short last takes the circumflex. persistent: the form's last accent stays on its syllable as far as the last syllable allows (else on the third, or the second, from the end), every other accent goes; on the second-to-last syllable it is a circumflex where that is long and the last short, an acute where not; a form with no accent is left so. oxytone: a form with no accent takes an acute on its last syllable. ultima: every accent goes, and the last syllable takes a circumflex where it is long, an acute where it is short. penult: every accent goes, and the second-to-last syllable takes a circumflex where it is long and the last short, an acute where not (grc's aorist infinitive in -αι). stress (by the notation's `stress`, not its prosody): the stress placed as `LexicalStress` says, its mark left on that nucleus alone, every other stress or unstressed mark gone. retract (after a stress rule): the stress mark moved to the nucleus before the stressed one (hbo's nesiga, and a word's pausal stress), where there is one. Taken where it changes the form.
    */
-  readonly accent?: "recessive" | "persistent" | "oxytone" | "ultima" | "stress" | "retract";
+  readonly accent?: "recessive" | "persistent" | "oxytone" | "ultima" | "penult" | "stress" | "retract";
   readonly to?: string;
   readonly map?: {
     readonly [k: string]: string;

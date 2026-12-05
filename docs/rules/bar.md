@@ -64,8 +64,10 @@ for the infinitive and the plural; kimp, gip; geton; Buabm; the article's six; t
 sie, Eana; ar; koane ×2), stems 17 (ho, hatt, wor, wes, tat, gong, holf, trunk, broch, fund, sung, verstond, siach,
 konn, muaß, will, mog: a stem the regular endings go on, ADR 0145's tuv-).
 
-**Pinned with a form** (2, rule debt): hoaßn's 2sg *hoaßt* (the course; the rule gives *hoasch*, as Moser's *muasch*)
-and törggelen's infinitive (the course writes -en after l, as Standard German does).
+**Pinned with a form:** none since 2026-12-05. hoaßn's 2sg is *hoasch* by the rule, as Moser's *muasch*, *géasch*
+(Moser has no entry for heißen; his -sche gives the 2sg): u01's two sentences now write it, and their clips were made
+again. törggelen's infinitive is listed: Moser's headword is *tọ̈rggelen*, *tẹrggelen*, -en after the l where the
+rules give *törggeln*.
 
 **Joins** (apc's clitics as the model): `der` has an allomorph *n* written onto the word before it in its token (afn,
 mitn: Moser's aufn, mitn); `es.it` an allomorph *'s* (geat's, gip's, isch's, regnet's, schneibt's). The allomorph is
@@ -120,11 +122,11 @@ alternatives. Both harnesses pass over every file of conformance/ (1,344 TS test
 
 ## What the course disagrees with, for the owner
 
-- *hoaßt* (2sg) where Moser's *muasch* gives *hoasch* (pinned).
+- *hoasch* (2sg), which the course wrote *hoaßt* until 2026-12-05 (changed to the rule, as Moser's *muasch*).
 - *koane* for her (Acc F) where Moser writes *koa Folge*; Moser's *koane* is the plural.
 - *konn*, *konnsch* where Moser has *kunn*, *kannsch*; *mogsch* where he has *maggsch*; *ins* where he has *uns*;
   *tat* where he has *tetn* (Deutschn.). The course's forms are listed as written.
-- *törggelen*: -en after l, the standard spelling (pinned).
+- *törggelen*: -en after l, as Moser's headword (listed).
 
 ## What waits for the owner
 

@@ -3502,12 +3502,11 @@ lexemes:
   spelled: {es-Latn/standard: [palma]}
 - id: lexeme:palma-real
   pos: NOUN
+  feats: {Gender: Fem}
   gloss: {en: royal palm (Cuba's national tree)}
   notes: {en: 'Tall, straight and grey-trunked, it stands on Cuba''s coat of arms. Every part of it has a use: its leaves (el guano) thatch the bohío, its trunk gives boards (tablas de palma) for the walls, its leaf sheaths (las yaguas) wrap tobacco, and its fruit (el palmiche) feeds the pigs. Plural palmas reales.'}
-  form: palma real
+  form: {parts: ['lexeme:palma', 'lexeme:real'], inflects: 'lexeme:palma', agrees: ['lexeme:real']}  # a listed item whose form is its parts' (ADR 0145): palma, and real agreeing with it (palmas reales)
   spelled: {es-Latn/standard: [palma real]}
-  forms:
-  - {feats: {Number: Plur}, form: palmas reales, spelled: {es-Latn/standard: [palmas reales]}, status: pinned}
 - id: lexeme:palo
   pos: NOUN
   gloss: {en: 'stick; wood; de palo: wooden'}
@@ -4076,6 +4075,11 @@ lexemes:
   notes: {en: 'Plural raíces: z becomes c before e, and both keep the accent on the í. Mis raíces están en Cuba: my roots are in Cuba.'}
   form: raíz
   spelled: {es-Latn/standard: [raíz]}
+- id: lexeme:real
+  pos: ADJ
+  gloss: {en: royal}
+  form: real
+  spelled: {es-Latn/standard: [real]}
 - id: lexeme:realizar
   pos: VERB
   gloss: {en: to carry out; to hold; to make come true}

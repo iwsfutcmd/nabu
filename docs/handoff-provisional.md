@@ -37,9 +37,9 @@ republish it. The generator script was session scratch and is gone.
 | Lang | Provisional tokens | State | Plan page |
 |---|---|---|---|
 | uz | 0 | **Done**: hammasi is hamma + poss-3 by the rules (c90261c5, vector fixed in bdabb339) | none |
-| bar | 5 | Waiting on the owner: hoaßt/hoasch, törggelen/törggeln (check Moser) | https://claude.ai/artifact/2teQTTwSTCa1gvaREfbPWs |
-| es | 2 | *tener que* done (2026-12-04) as a listed item whose form is its parts' (ADR 0145); left: *palmas reales* (both words agree) | https://claude.ai/artifact/X8NpecLW8kcTAP4B4yY62a |
-| grc | 17 + 12 patch stems | Waiting on a modelling decision (below) | https://claude.ai/artifact/Wz6iqUs3pqaxsDrmm3TnNc |
+| bar | 0 | Done 2026-12-05 by Moser: hoasch by the rule (u01 rewritten, clips remade), törggelen listed (his headword) | https://claude.ai/artifact/2teQTTwSTCa1gvaREfbPWs |
+| es | 0 | Done 2026-12-05: *tener que* and *palma real* are listed items whose form is their parts' (ADR 0145) | https://claude.ai/artifact/X8NpecLW8kcTAP4B4yY62a |
+| grc | 0 | Done 2026-12-05: the aorist is Aspect=Perf + Tense=Past (UD PROIEL), `aor.stem` for its imperative and infinitive, participles decline (docs/rules/grc.md, "Provisional at zero") | https://claude.ai/artifact/Wz6iqUs3pqaxsDrmm3TnNc |
 | apc | 0 | Done 2026-12-04: colours, 7abibi, the phrases, broken plurals as classes | https://claude.ai/artifact/CT831rG3651Ty61QdrMjVo |
 | hbo | 0 tokens, from 1,066 (2026-12-05); 19 free variants still pinned in the lexicon | Every noun and verb given or listed (docs/rules/hbo.md, "The last nouns", "The last verbs"); next: the free variants, then irregulars to a minimum | https://claude.ai/artifact/9123wy37FEh5T8hsT95WYS |
 
@@ -47,17 +47,7 @@ All other course languages have none.
 
 ### grc's gap
 
-The aorist has no Aspect value (lexicons/grc/language.yaml, about line 50). So the stored aorist stems, keyed
-`{Tense: Past}`, also catch the imperfect. As a patch, 12 stored imperfect stems exist. An experiment that removed
-them made θέω's imperfect ἔθευον unaccounted, and it was reverted.
-
-The `aor` lexeme also brings Mood=Ind, so there is no aorist imperative or infinitive cell (πρόσελθε, περιμεῖναι).
-`ptcp` has the allomorph `none`.
-
-The plan:
-1. Give the aorist an aspect value. Check what the UD Ancient Greek treebanks use first.
-2. Split `aor` from mood.
-3. Decline the participles.
+Closed 2026-12-05 (docs/rules/grc.md, "Provisional at zero").
 
 ### apc's plan
 

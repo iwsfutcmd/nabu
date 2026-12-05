@@ -69,6 +69,12 @@ describe("glossLabel (ADR 0164)", () => {
     expect(label({ realises: { Aspect: "Perf", Mood: "Ind", VerbForm: "Fin" } }, grc.glossLabels)).toBe("PRF");
   });
 
+  it("labels several values together where a language says so (grc's aorist)", () => {
+    expect(label({ realises: { Aspect: "Perf", Mood: "Ind", Tense: "Past", VerbForm: "Fin" } }, grc.glossLabels)).toBe("AOR");
+    expect(label({ realises: { Aspect: "Perf", Mood: "Sub", Tense: "Past", VerbForm: "Fin" } }, grc.glossLabels)).toBe("AOR.SBJV");
+    expect(label({ realises: { Aspect: "Perf", Tense: "Past" } }, grc.glossLabels)).toBe("AOR");
+  });
+
   it("names a value the table has no row for", () => {
     const made = glossLabel(table, { realises: { Clusivity: "In" } });
     expect(made.ok ? made.value : made.error.value).toBe("Clusivity=In");

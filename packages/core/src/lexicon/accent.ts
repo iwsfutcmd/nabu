@@ -17,6 +17,9 @@
  * - ultima: every accent goes, and the last syllable takes one: a circumflex where it is long, an acute
  *   where it is short (the genitive and dative of a first- or second-declension oxytone; of a
  *   monosyllabic third-declension stem).
+ * - penult: every accent goes, and the second-to-last syllable takes one: a circumflex where it is long
+ *   and the last short, an acute where not (the aorist infinitive in -αι: παιδεῦσαι, μεῖναι); a word of
+ *   one syllable takes it on that syllable, as `ultima`.
  *
  * Pure. No letter or mark of a language is named here: they are the notation's.
  */
@@ -27,7 +30,7 @@ import { unitsOf, type Unit } from "./realise-pattern.ts";
 
 type Prosody = NonNullable<Notation["prosody"]>;
 
-export type AccentMode = "recessive" | "persistent" | "oxytone" | "ultima";
+export type AccentMode = "recessive" | "persistent" | "oxytone" | "ultima" | "penult";
 
 /** The notation's prosody as the accent rules read it. */
 export interface CompiledProsody {
@@ -167,9 +170,12 @@ export const accentuate = (units: readonly Unit[], mode: AccentMode, p: Compiled
     if (nuclei.some((x) => accentOf(units, x, p) !== undefined)) return { units, changed: false };
     k = n - 1;
     type = "acute";
-  } else if (mode === "ultima") {
+  } else if (mode === "ultima" || (mode === "penult" && n === 1)) {
     k = n - 1;
     type = ultimaLong ? "circumflex" : "acute";
+  } else if (mode === "penult") {
+    k = n - 2;
+    type = long[k] === true && !ultimaLong ? "circumflex" : "acute";
   } else {
     const accented = nuclei.map((x) => accentOf(units, x, p));
     k = accented.findLastIndex((a) => a !== undefined);

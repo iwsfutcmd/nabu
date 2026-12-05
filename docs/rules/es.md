@@ -19,8 +19,11 @@ status draft) until the owner signs it off.
   había and habrá, don's doña, decir's di, poder's pudiendo, ir's yendo) and 79 stems (the
   strong pasts, the short futures, the irregular participles, the suppletive subjunctives vay-, se-, sep-, hay-,
   ver's ve-).
-- **Pinned: 1,** palma-real's plural (palmas reales): both its words agree, and a listed item's parts name one
-  that inflects. tener-que's six pinned cells went on 2026-12-04 (the owner): tener que is a listed item whose form
+- **Pinned: 0.** palma-real went on 2026-12-05: a listed item whose form is its parts', `form: {parts: [palma, real],
+  inflects: palma, agrees: [real]}`, real a new adjective (royal) that no token writes alone, palma-real feminine
+  (`feats`, as palma). Each token is one word of it and lists its number: palmas is palma-real + pl, reales
+  palma-real + pl. A part that `agrees` (a new key of ListedParts, general) takes the phrase's own values for what its
+  category requires (real: palma's feminine), and in a cell the inflecting part's (palmas reales, never palmas real). tener-que's six pinned cells went on 2026-12-04 (the owner): tener que is a listed item whose form
   is its parts' (ADR 0145), `form: {parts: [tener, que], inflects: tener}`. Its meaning (must) is listed, not its
   parts'; its forms are tener's own (tienes que, tuvo que by tener's listed stem tuv-). A token is one word of it,
   as before (tienes: tener-que + pres + 2sg; que: tener-que alone): core's `realiseToken` takes the word's part in

@@ -243,7 +243,7 @@
     },
     "ListedParts": {
       "title": "ListedParts",
-      "description": "A listed item whose form is its parts' (darse cuenta; writer, an author): only its meaning is listed. `inflects` names the part that takes the forms (me di cuenta).",
+      "description": "A listed item whose form is its parts' (darse cuenta; writer, an author): only its meaning is listed. `inflects` names the part that takes the forms (me di cuenta); `agrees`, the parts that agree with it, each taking its values for the features its own category requires (palmas reales). Every other part stands in its citation cell.",
       "type": "object",
       "required": ["parts"],
       "additionalProperties": false,
@@ -253,7 +253,12 @@
           "minItems": 2,
           "items": { "$ref": "common.schema.json#/$defs/LexemeId" }
         },
-        "inflects": { "$ref": "common.schema.json#/$defs/LexemeId" }
+        "inflects": { "$ref": "common.schema.json#/$defs/LexemeId" },
+        "agrees": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "common.schema.json#/$defs/LexemeId" }
+        }
       }
     },
     "Logograph": {
@@ -280,6 +285,10 @@
       "additionalProperties": false,
       "properties": {
         "feats": { "$ref": "common.schema.json#/$defs/UdFeatures" },
+        "lacks": {
+          "description": "Features the cell must have no value for, as a stem's `lacks`: a form of a cell that names no tense never stands in one that does (grc προσέρχομαι's present imperative πρόσιτε, never its aorist's).",
+          "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 }
+        },
         "form": {
           "description": "The whole form, in the language's lexical-form notation (fue).",
           "type": "string",
