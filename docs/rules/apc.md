@@ -114,3 +114,13 @@ endings' rule steps are gone (merging a lexeme is no rule; the rewrites remain).
 - The dual's tokens (yom + -en: 18) choose `Number: Sing` on the base beside `dual`, which writes its own letters.
 - el- states no side: the course writes it before a noun and after a preposition (3al). The rules explorer places it
   where the course writes it more often.
+
+## No pinned form left (2026-12-05)
+
+The lexicon's last eleven pinned forms are gone. Ten were spelled-only copies the rules already give (ق, اعزم, بتعرف,
+بعرف, دقّو, فهمتو, جارت twice, جرّب, رفيقت): the bundle built without them was byte for byte the one with them. The
+eleventh was nisi's he-past نِسِي (Kline: nise / yensa, p. 163), which the rules gave as نَسَا. It is a rule now: a
+Form I defective verb whose past is i (the default from a present in a) takes `1ِ2ِي`; 2ara, Kline's "irregular
+defective" (p. 78), writes its past a and keeps `1َ2َا`. Vectors `realise/apc/nisi/*`, `realise/apc/2ara/*`. Only
+nisi's paradigm changed: she and they forgot are now from the i-stem (neset, neso; they were naset, naso), and its -ay
+forms (nasayna) are still the a-verb's. Both REVIEW against Kline's defective tables (p. 98).

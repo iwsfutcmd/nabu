@@ -167,7 +167,8 @@ stems:
 - {id: perfect, form: I, class: hollow, template: "1{past}ا3"}  # ra7, ken: the long vowel a or e is the verb's own (ruling 3: stored on each word; its `past` vowel)
 - {id: perfect, form: I, class: doubled, template: "1َ2ّ"}  # 7abb, laff, da22 (Kline p. 79)
 - {id: perfect, form: I, class: defective, template: "1َ2َى"}  # 7aka (Kline p. 78, 123)
-- {id: perfect, form: I, class: defective, vowels: {present: a}, template: "1َ2َا"}  # 2ara, the 'irregular defective', spelled with alef (Kline p. 78)
+- {id: perfect, form: I, class: defective, vowels: {past: a, present: a}, template: "1َ2َا"}  # 2ara, the 'irregular defective', spelled with alef (Kline p. 78)
+- {id: perfect, form: I, class: defective, vowels: {past: i}, template: "1ِ2ِي"}  # nise / yensa (Kline p. 163): a past in i, by the default from the present's a. REVIEW
 - {id: perfect-short, form: I, template: "1{past}2{past}3"}  # akalt, akalna: an a-verb keeps both vowels (Kline p. 96)
 - {id: perfect-short, form: I, vowels: {past: i}, template: "1ْ2ِ3", branch: i-short}  # REVIEW: the course's shrebt, 3melt, fhemt, sme3t, shrebna (Kline gives no i-verb paradigm)
 - {id: perfect-short, form: I, class: hamzated, template: "أ{past}2{past}3"}  # akalt

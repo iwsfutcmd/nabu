@@ -33,8 +33,6 @@ lexemes:
   notes: {en: 'shu 2al? What did he say? 2elli!: tell me! (to a woman: 2ulili!).'}
   form: {radicals: [ق, و, ل], form: I, vowels: {present: u}, source: 'kline 77'}
   spelled: {apc-Arab/standard: [قال], apc-Latn/arabizi: [2al]}
-  forms:
-  - {feats: {Gender: Masc, Mood: Imp, Number: Sing, Person: '2'}, spelled: {apc-Arab/standard: [ق], apc-Latn/arabizi: ['2']}, status: pinned}
 - id: lexeme:2alb
   pos: NOUN
   gloss: {en: heart}
@@ -52,7 +50,7 @@ lexemes:
   form:
     radicals: [ق, ر, ي]
     form: I
-    vowels: {present: a}
+    vowels: {past: a, present: a}
     source: 'kline 78'
     basis: 'The third radical is stored as ي, as the verb is conjugated: Kline classes it with the defective verbs, and where a defective verb''s last radical shows it is ي. Standard Arabic''s hamza shows in no form of the verb.'
     note: 'His ''irregular defective'': the last vowel stays a (p. 78).'
@@ -192,8 +190,6 @@ lexemes:
     source: 'deduced'
     basis: 'Kline does not list it. The course writes the past (3azamni) and e3zmak, where the present vowel has dropped: a vowel that drops there is i or u, never a (ta3mli, tedrso; yitla3o keeps its a), and it is cited i, as in 3emel and 3eref. Its prefix is a before ع, Kline''s (a3ref, p. 157; ba3mel, p. 75): the course wrote e3zmak until 2026-11-23, and accepts it.'
   spelled: {apc-Arab/standard: [عزم], apc-Latn/arabizi: [3azam]}
-  forms:
-  - {feats: {Aspect: Imp, Mood: Sub, Number: Sing, Person: '1'}, spelled: {apc-Arab/standard: [اعزم], apc-Latn/arabizi: [a3zm]}, status: pinned}
 - id: lexeme:3elbe
   pos: NOUN
   gloss: {en: box; tin}
@@ -227,9 +223,6 @@ lexemes:
   gloss: {en: know}
   form: {radicals: [ع, ر, ف], form: I, vowels: {past: i, present: i}, source: 'kline 75'}
   spelled: {apc-Arab/standard: [عرف], apc-Latn/arabizi: [3eref]}
-  forms:
-  - {feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Sing, Person: '2'}, spelled: {apc-Arab/standard: [بتعرف], apc-Latn/arabizi: [bta3rf]}, status: pinned}
-  - {feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '1'}, spelled: {apc-Arab/standard: [بعرف], apc-Latn/arabizi: [ba3rf]}, status: pinned}
 - id: lexeme:3eshrin
   pos: NUM
   feats: {NumType: Card}
@@ -847,8 +840,6 @@ lexemes:
   notes: {en: 'de22elli: call me (to a man); de22ili (to a woman); de22uli (to several people).'}
   form: {radicals: [د, ق, ق], form: I, vowels: {present: i}, source: 'kline 79'}
   spelled: {apc-Arab/standard: [دقّ], apc-Latn/arabizi: [da22]}
-  forms:
-  - {feats: {Mood: Imp, Number: Plur, Person: '2'}, spelled: {apc-Arab/standard: [دقّو], apc-Latn/arabizi: [de22u]}, status: pinned}
 - id: lexeme:de7ek
   pos: VERB
   gloss: {en: laugh}
@@ -1009,8 +1000,6 @@ lexemes:
   notes: {en: 'fhemt: I understood; ma fhemt: I didn''t understand.'}
   form: {radicals: [ف, ه, م], form: I, vowels: {present: a}, source: 'kline 75'}
   spelled: {apc-Arab/standard: [فهم], apc-Latn/arabizi: [fehem]}
-  forms:
-  - {feats: {Aspect: Perf, Number: Plur, Person: '2'}, spelled: {apc-Arab/standard: [فهمتو], apc-Latn/arabizi: [fhemtu]}, status: pinned}
 - id: lexeme:fenjen
   pos: NOUN
   gloss: {en: cup (for coffee)}
@@ -1334,9 +1323,6 @@ lexemes:
   notes: {en: 'A woman neighbour: جارة, jara; jarti: my neighbour (a woman).'}
   form: "جَار"
   spelled: {apc-Arab/standard: [جار], apc-Latn/arabizi: [jar]}
-  forms:
-  - {feats: {Gender: Fem, Number: Sing}, spelled: {apc-Arab/standard: [جارت], apc-Latn/arabizi: [jaret]}, status: pinned}
-  - {feats: {Gender: Fem, Number: Sing}, spelled: {apc-Arab/standard: [جارت], apc-Latn/arabizi: [jart]}, status: pinned}
 - id: lexeme:jarrab
   pos: VERB
   gloss: {en: try; try on}
@@ -1347,8 +1333,6 @@ lexemes:
     source: 'deduced'
     basis: 'Kline gives its participle mjarreb (p. 125), not the verb. A form II verb''s citation forms follow from its radicals, as Kline cites them (p. 80: wa22af / ywa22ef), and the course''s jarrbi and jarrbo agree.'
   spelled: {apc-Arab/standard: [جرّب], apc-Latn/arabizi: [jarrab]}
-  forms:
-  - {feats: {Aspect: Imp, Mood: Sub, Number: Sing, Person: '1'}, spelled: {apc-Arab/standard: [جرّب], apc-Latn/arabizi: [jarrb]}, status: pinned}
 - id: lexeme:jdid
   pos: ADJ
   gloss: {en: new}
@@ -2083,16 +2067,8 @@ lexemes:
   pos: VERB
   gloss: {en: forget}
   notes: {en: 'ma tensa!: don''t forget! (to a woman: ma tensi!).'}
-  form: {radicals: [ن, س, ي], form: I, vowels: {present: a}, source: kline 163, note: 'Kline gives nise / yensa (p. 163). The rules do not give a defective verb''s he-past with i yet: it is pinned.'}
+  form: {radicals: [ن, س, ي], form: I, vowels: {present: a}, source: kline 163, note: 'Kline gives nise / yensa (p. 163): its past in i is the default from the present''s a.'}
   spelled: {apc-Arab/standard: [نسي], apc-Latn/arabizi: [nise]}
-  forms:
-  - feats:
-      Aspect: Perf
-      Gender: Masc
-      Number: Sing
-      Person: '3'
-    form: نِسِي
-    status: pinned
 - id: lexeme:nos
   pos: NOUN
   gloss: {en: half}
@@ -2417,8 +2393,6 @@ lexemes:
   notes: {en: 'A woman friend: رفيقة, rfi2a (rfi2ti: my friend). Compare صاحب, sa7eb.'}
   form: "رْفِيق"
   spelled: {apc-Arab/standard: [رفيق], apc-Latn/arabizi: [rfi2]}
-  forms:
-  - {feats: {Gender: Fem, Number: Sing}, spelled: {apc-Arab/standard: [رفيقت], apc-Latn/arabizi: [rfi2t]}, status: pinned}
 - id: lexeme:rje3
   pos: VERB
   gloss: {en: come back; go back}
