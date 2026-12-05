@@ -410,6 +410,29 @@ irregular plurals (אֲנָשִׁים, נָשִׁים, יָמִים, בָּנִ�
 of אָב, אָח, בֵּן, בַּת, שֵׁם, לֵבָב. Tokens by a pinned or listed form: 642 before (543 pinned, 99 listed), 507 after
 (408 pinned, 99 listed); none unaccounted.
 
+## Segolates and irregular nouns (2026-12-04)
+
+Three more classes (REVIEW), their rules before the stress is placed, each with `unstress: true` (a rewrite option:
+it takes the stress marks off what it matched, so the stress rule places the stress afresh on the ending):
+
+- **segolate** (עֶבֶד, נַעַל, רֶגֶל, נֶפֶשׁ, אֶרֶץ, מֶלֶךְ, the -eṯ nouns מִשְׁעֶנֶת, מוֹלֶדֶת): before an ending the singular
+  and the dual are one closed syllable with patah, the second vowel a shewa (a hataf after a guttural: נַפְשִׁי,
+  נַעֲלְךָ, רַגְלַיִם, מוֹלַדְתְּךָ; JM § 96A, Lambdin § 92); the plural is CəCāC- (עֲבָדִים, נְעָלֶיךָ). A begadkefat
+  after the closed syllable takes dagesh lene (`rule:hbo-dagesh-lene`). **segolate-i** (שֵׁבֶט, יְבֶמֶת) closes with
+  hireq (יְבִמְתֵּךְ). The dual's -áyim is an allomorph after these classes and after **diphthong**.
+- **diphthong** before an ending (`rule:hbo-diphthong`): -ay- is ê, -āwe- is ô (בֵּיתוֹ, עֵינָיו; § 96Af).
+- **short-tsere** (בֵּן, שֵׁם; § 96Ab): the tsere reduces before an ending (בְּנִי, שְׁמֶךָ), and is hireq in a closed
+  syllable (בִּנְךָ). A guttural's silent shewa after a tsere is hataf patah (`rule:hbo-hataf`: רֵעֲךָ).
+- לֵבָב and רֵעַ now reduce by the existing rules; בֵּיתֶךָ before ך (Dt 6:7, pashta), הַבַּיְתָה and מִשְׁעַנְתֶּךָ
+  (Ps 23:4) stay stored.
+
+The irregular nouns of JM § 98 (pp. 292-294: אָב, אָח, בֵּן's plural, בַּת, יוֹם's plural) and § 99 (p. 295: אִישׁ,
+אִשָּׁה) are **listed**, no longer pinned: they are irregular for good (16 forms, each citing its section). The tokens
+read šəméḵā (cf04, u06) and ləḇāḇéḵā (u12) are labelled pause from the Codex.
+
+Tokens by a pinned or listed form: 507 before (408 pinned, 99 listed), 419 after (248 pinned, 171 listed); none
+unaccounted.
+
 ## Sources
 
 Joüon and Muraoka (2011), pages as printed: § 7 (p. 43), § 8e (p. 47), § 13 (p. 53), § 18i (p. 69), § 19c (p. 76),
@@ -417,7 +440,7 @@ Joüon and Muraoka (2011), pages as printed: § 7 (p. 43), § 8e (p. 47), § 13 
 (p. 115), § 42 (p. 120), § 43 (p. 123), § 44 (p. 124), § 47 (p. 128), § 48 (p. 130), § 49 (p. 133), § 50 (p. 136),
 § 51 (p. 138), § 52 (p. 140; § 52c p. 142), § 53 (p. 145), § 54 (p. 148), § 59a (p. 156), § 61 (p. 158), § 68-70
 (pp. 167-170), § 72 (p. 172), § 73 (p. 174), § 75 (p. 177; § 75g p. 180), § 78 (p. 185), § 79 (p. 188), § 80
-(p. 195; § 80h p. 198), § 89 (p. 244), § 92 (p. 253), § 94 (p. 262; § 94h n. 4), § 96-97 (pp. 269, 285), § 102l-o
+(p. 195; § 80h p. 198), § 89 (p. 244), § 92 (p. 253), § 94 (p. 262; § 94h n. 4), § 96-97 (pp. 269, 285; § 96Ab, § 96A segolates), § 98 (pp. 292-294), § 99 (p. 295), § 102l-o
 (p. 303), § 103 (p. 309), § 104c-d (p. 319); paradigms P1 (pp. 618-619), P2 (pp. 620-621), P16. Khan, *The Tiberian
 Pronunciation Tradition of Biblical Hebrew* (2020), vol. I, I.2.8, for the shewa. The library's notes in
 `nabu/notes/hbo/`.

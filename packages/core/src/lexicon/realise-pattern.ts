@@ -368,6 +368,8 @@ export interface CompiledRewrite {
   readonly at: "start" | "end" | undefined;
   /** The span's first letter is the nucleus this many syllables before the stressed one (1 the pretonic). */
   readonly beforeStress?: number;
+  /** It takes the stress marks off what it matched (`unstress`), rather than moving them onto what it writes. */
+  readonly unstress?: boolean;
 }
 
 /** The refs of a pattern, in order: what the n-th of each in `to` copies. */
@@ -473,6 +475,10 @@ const keepStress = (notation: CompiledNotation, matched: readonly Unit[], out: r
   return kept;
 };
 
+/** What a rewrite writes with no stress mark on it (`unstress`): the stress rule places it afresh. */
+const unstressed = (notation: CompiledNotation, out: readonly Unit[]): readonly Unit[] =>
+  out.map((u) => (u.kind === "letter" && u.marks.some((m) => notation.prosodic.has(m)) ? letter(u.base, u.marks.filter((m) => !notation.prosodic.has(m))) : u));
+
 const holds = (rw: CompiledRewrite, units: readonly Unit[], start: number, end: number, startHolds?: (i: number) => boolean): boolean =>
   (startHolds === undefined || startHolds(start)) &&
   (rw.at !== "start" || atStart(units, start)) &&
@@ -496,7 +502,7 @@ export const applyRewrite = (rw: CompiledRewrite, units: readonly Unit[], notati
       continue;
     }
     matched = true;
-    if (rw.to !== undefined) out.push(...keepStress(notation, units.slice(i, found.end), written(rw, rw.to, units, found.captures, notation), rw.to));
+    if (rw.to !== undefined) out.push(...(rw.unstress === true ? unstressed(notation, written(rw, rw.to, units, found.captures, notation)) : keepStress(notation, units.slice(i, found.end), written(rw, rw.to, units, found.captures, notation), rw.to)));
     else {
       const map = rw.map ?? {};
       for (let k = i; k < found.end; k++) {

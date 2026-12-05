@@ -265,7 +265,8 @@ annotation's `spell`. Phonemes would be the language's, and wait: nothing on the
 (`id`, `form`, `class`, `template`); `realisation: [Rule]`, a Rule being `id`, `when` (a Condition), `stem`
 (a stem id or `{pattern: LexemeId}`) and `blocks` of `{prefix|suffix: [Exponent]}`, an Exponent `branch`,
 `feats` (a comma meaning one of), `add`, `stem`; `phonology: [Rewrite]`, a Rewrite `id`, `branch`, `find`,
-`to` or `map`, `before`, `after`, `at` (`{name}` a set, `+` a boundary); `Condition.endsIn`. Each item takes
+`to` or `map`, `before`, `after`, `at` (`{name}` a set, `+` a boundary), `unstress` (the stress marks it matched
+are taken off, not moved onto what it writes, so the stress rule places the stress again: hbo's segolates); `Condition.endsIn`. Each item takes
 `notes`. `lexicon.schema.json`: `RadicalForm.source` and `.basis`; `LexemeForm.free` (ADR 0145's tie that
 is no error). `orthography-profile.schema.json`: `spell` (`from: lexical`, `rules`, `alternatives`: the free
 spellings), on the profile and on an annotation. `bundle.schema.json`: section 5.

@@ -9544,8 +9544,12 @@
         "ok": true,
         "value": {
           "form": "נַפְשְׁ+ךָ֫",
-          "status": "pinned",
+          "status": "given",
           "steps": [
+            {
+              "rule": "rule:hbo-segolate",
+              "branch": "singular"
+            },
             {
               "rule": "rule:hbo-stress"
             }
@@ -10475,7 +10479,7 @@
         "ok": true,
         "value": {
           "form": "בָנֶ֫+יךָ",
-          "status": "pinned",
+          "status": "listed",
           "steps": [
             {
               "rule": "rule:hbo-plural-suffix",
@@ -10484,7 +10488,8 @@
             {
               "rule": "rule:hbo-stress"
             }
-          ]
+          ],
+          "listed": "lexeme:ben|form:Number=Plur"
         }
       },
       "note": "בָּנֶיךָ bānếḵā (Dt 6:7): the plural's qamets stands (class qamets-kept: JM § 98; REVIEW); בָּנִים is pinned."
@@ -10512,11 +10517,15 @@
         "ok": true,
         "value": {
           "form": "רַגְלֶ֫+יךָ",
-          "status": "pinned",
+          "status": "given",
           "steps": [
             {
               "rule": "rule:hbo-plural-suffix",
               "branch": "dual"
+            },
+            {
+              "rule": "rule:hbo-segolate",
+              "branch": "singular"
             },
             {
               "rule": "rule:hbo-stress"
@@ -10614,6 +10623,454 @@
         }
       },
       "note": "אִמֶּךָ ʾimméḵā (Ex 20:12, at atnah): -éḵā in pause after the doubled letter (classes doubling; rule:hbo-pause, branch ekha; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/segolate/suffix",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:nefesh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-1cs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "נַפְשִׁ֫+י",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-segolate",
+              "branch": "singular"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "נַפְשִׁי nap̄šî (Gn 12:13): a segolate's stem before an ending is CaCC, its stress taken off for the stress rule (class segolate, `unstress`: JM § 96A; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/segolate/dagesh-lene",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:moledet",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-2ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "מוֹלַדְתְּ+ךָ֫",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-segolate",
+              "branch": "singular"
+            },
+            {
+              "rule": "rule:hbo-dagesh-lene"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "מוֹלַדְתְּךָ môlaḏtəḵā (Gn 12:1): the feminine's -eṯ as a segolate, its ת with dagesh lene after the silent shewa (JM §§ 19, 97B; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/segolate/plural",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:eved",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:pl"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "עֲבָדִ֫+ים",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-segolate",
+              "branch": "plural"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "עֲבָדִים ʿăḇāḏîm: a segolate's plural is CəCāC, a guttural's shewa hataf patah (classes segolate, plural-im: JM § 96A; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/segolate/plural-suffix",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:naal",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:pl"
+          },
+          {
+            "lexeme": "lexeme:sfx-2ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "נְעָלֶ֫+יךָ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-plural-suffix",
+              "branch": "plural"
+            },
+            {
+              "rule": "rule:hbo-segolate",
+              "branch": "plural"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "נְעָלֶיךָ nəʿālếḵā (Ex 3:5): the plural stem with the plural noun's suffixes (REVIEW)."
+    },
+    {
+      "id": "realise/hbo/segolate/dual",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:regel",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:du"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "רַגְלַ֫+יִם",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-segolate",
+              "branch": "singular"
+            }
+          ]
+        }
+      },
+      "note": "רַגְלַיִם raḡláyim: a segolate's dual is -áyim on its stem CaCC (lexeme:du's allomorph after the class: JM § 91; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/segolate/i",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:yevemet",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-2fs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "יְבִמְתֵּ֫+ך",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-segolate",
+              "branch": "singular"
+            },
+            {
+              "rule": "rule:hbo-dagesh-lene"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "יְבִמְתֵּךְ yəḇimtēḵ (Ru 1:15): a segolate with tsere is CiCC before an ending (class segolate-i: JM § 96Ab; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/diphthong/suffix",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:bayit",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-3ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "בֵית+וֹ֫",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-diphthong"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "בֵּיתוֹ bêṯô: the diphthong contracts before an ending as in the construct (rule:hbo-diphthong: JM § 96Af; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/diphthong/dual-suffix",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:ayin.eye",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:du"
+          },
+          {
+            "lexeme": "lexeme:sfx-3ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "עֵיןָ֫+יו",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-plural-suffix",
+              "branch": "dual"
+            },
+            {
+              "rule": "rule:hbo-diphthong"
+            }
+          ]
+        }
+      },
+      "note": "עֵינָיו ʿênāw: the dual on the contracted stem, its -áyim giving way to the plural series (REVIEW)."
+    },
+    {
+      "id": "realise/hbo/short-tsere/suffix",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:ben",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-1cs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "בְןִ֫+י",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-short-tsere"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "בְּנִי bənî (Gn 22:8): a short tsere is shewa before an ending (class short-tsere: JM § 96Ab; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/short-tsere/closed",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:ben",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-2ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "בִןְ+ךָ֫",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-short-tsere"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            },
+            {
+              "rule": "rule:hbo-short-tsere",
+              "branch": "closed"
+            }
+          ]
+        }
+      },
+      "note": "בִּנְךָ binḵā (Gn 22:2): before a shewa, hireq closes the syllable (rule:hbo-short-tsere, branch closed; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/short-tsere/pause",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:shem",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-2ms"
+          }
+        ],
+        "context": [
+          "pause"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "שְׁםֶ֫+ךָ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-pause",
+              "branch": "ekha"
+            },
+            {
+              "rule": "rule:hbo-short-tsere"
+            }
+          ]
+        }
+      },
+      "note": "שְׁמֶךָ šəméḵā (Gn 12:2, at atnah): in pause -éḵā, the shewa before it left (REVIEW)."
+    },
+    {
+      "id": "realise/hbo/hataf",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:rea",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-2ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "רֵעֲ+ךָ֫",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-hataf"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "רֵעֲךָ rēʿăḵā (Ex 20:16): a guttural's vocal shewa after a long vowel is hataf patah (rule:hbo-hataf: JM § 21; REVIEW)."
     }
   ]
 }

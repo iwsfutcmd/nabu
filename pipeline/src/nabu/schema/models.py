@@ -4899,6 +4899,12 @@ class Rewrite(BaseModel):
     before: Context | None = None
     after: Context | None = None
     at: Literal["start", "end"] | None = None
+    unstress: Annotated[
+        bool | None,
+        Field(
+            description="It takes the stress marks off what it matched rather than moving them onto what it writes, so the stress rule places the stress afresh (hbo: a segolate's stem before an ending, נַ֫עַל, נַעֲלְךָ)."
+        ),
+    ] = None
     beforeStress: Annotated[
         int | None,
         Field(

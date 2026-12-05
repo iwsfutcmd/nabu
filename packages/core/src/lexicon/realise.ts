@@ -456,7 +456,7 @@ export const compileLanguage = (declared: LanguageDeclaration, lexicon: Lexicon)
     const contexts = (c: string | readonly string[] | undefined): Pattern[] => (c === undefined ? [] : typeof c === "string" ? [c] : c).map((p) => pattern(where, p)).filter((p): p is Pattern => p !== undefined);
     if (find === undefined || (rw.to !== undefined && to === undefined)) return;
     if (rw.beforeStress !== undefined && declared.notation?.stress === undefined) errors.push(`${where}: beforeStress needs the notation's stress`);
-    const compiled: CompiledRewrite = { id: rw.id, branch: rw.branch, find, to, map: rw.map, before: contexts(rw.before), after: contexts(rw.after), at: rw.at, ...(rw.beforeStress !== undefined && { beforeStress: rw.beforeStress }) };
+    const compiled: CompiledRewrite = { id: rw.id, branch: rw.branch, find, to, map: rw.map, before: contexts(rw.before), after: contexts(rw.after), at: rw.at, ...(rw.beforeStress !== undefined && { beforeStress: rw.beforeStress }), ...(rw.unstress === true && { unstress: true }) };
     errors.push(...checkRewrite(compiled).map((e) => `${where}: ${e}`));
     conditionPatterns(where, rw.when);
     phonology.push({ rewrite: compiled, when: rw.when });

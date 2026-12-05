@@ -33,12 +33,12 @@ lexemes:
   form: אָח
   spelled: {hbo-Hebr/tiberian: [אָח]}
   forms:
-  - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [אַחֶי]}, status: pinned}
-  - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [אַחַ]}, status: pinned}
-  - {feats: {Number: Plur}, form: אַחִים, status: pinned}
-  - {feats: {Number: Sing}, form: אָחִי, before: {startsIn: "ך"}, status: pinned}
-  - {feats: {Number: Sing}, form: אָחִי, before: {startsIn: "ך\u05B8"}, status: pinned}
-  - {feats: {Number: Sing}, form: אָחִי, before: {startsIn: "ـ"}, status: pinned}
+  - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [אַחֶי]}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 98, no. 2 (p. 292): with suffixes the construct's stem אֲחִי-; the plural אַחִים, its patah before a virtual doubling (REVIEW)
+  - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [אַחַ]}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 98, no. 2 (p. 292): with suffixes the construct's stem אֲחִי-; the plural אַחִים, its patah before a virtual doubling (REVIEW)
+  - {feats: {Number: Plur}, form: אַחִים, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 98, no. 2 (p. 292): with suffixes the construct's stem אֲחִי-; the plural אַחִים, its patah before a virtual doubling (REVIEW)
+  - {feats: {Number: Sing}, form: אָחִי, before: {startsIn: "ך"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 98, no. 2 (p. 292): with suffixes the construct's stem אֲחִי-; the plural אַחִים, its patah before a virtual doubling (REVIEW)
+  - {feats: {Number: Sing}, form: אָחִי, before: {startsIn: "ך\u05B8"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 98, no. 2 (p. 292): with suffixes the construct's stem אֲחִי-; the plural אַחִים, its patah before a virtual doubling (REVIEW)
+  - {feats: {Number: Sing}, form: אָחִי, before: {startsIn: "ـ"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 98, no. 2 (p. 292): with suffixes the construct's stem אֲחִי-; the plural אַחִים, its patah before a virtual doubling (REVIEW)
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [אָחִי]}}
 - id: lexeme:ahar
@@ -235,7 +235,7 @@ lexemes:
   form: אָב
   spelled: {hbo-Hebr/tiberian: [אָב]}
   forms:
-  - {feats: {Number: Sing}, form: אָבִי, status: pinned, free: true}
+  - {feats: {Number: Sing}, form: אָבִי, status: listed, statement: {author: 'llm:claude@provisional', status: draft}, free: true}  # JM § 98, no. 1 (p. 292): with suffixes the construct's stem אֲבִי-, its qamets kept before the stress (REVIEW)
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [אָבִי]}}
 - id: lexeme:avraham
@@ -263,9 +263,8 @@ lexemes:
   gloss: {en: eye; spring (of water)}
   image: {file: ../../courses/images/eye.svg, license: CC0-1.0, provenance: {author: 'llm:claude@778ae7bbd2f2', status: draft}, source: Drawn for Nabu (courses/images)}
   form: "עַ\u05ABיִן"
+  classes: [diphthong]
   spelled: {hbo-Hebr/tiberian: [עַיִן]}
-  forms:
-  - {feats: {Number: Dual}, form: "עֵינַ\u05ABיִם", status: pinned}
 - id: lexeme:ayin.whence
   pos: ADV
   feats: {PronType: Int}
@@ -345,7 +344,7 @@ lexemes:
   classes: [construct-same]  # REVIEW (closed-first track): its construct is its absolute (JM § 92)
   spelled: {hbo-Hebr/tiberian: [בַּת]}
   forms:
-  - {feats: {Number: Sing}, form: בִתִּ, before: {startsIn: "י"}, status: pinned}
+  - {feats: {Number: Sing}, form: בִתִּ, before: {startsIn: "י"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 98, no. 5 (p. 293): בַּת for *bint, with a suffix בִּתִּ- (REVIEW)
 - id: lexeme:bayit
   pos: NOUN
   feats: {Gender: Masc}
@@ -359,9 +358,6 @@ lexemes:
   - {feats: {Number: Sing}, form: בֵית, status: pinned, free: true}
   - {feats: {Number: Sing}, form: "בַ\u05ABיְתָ", before: {startsIn: "ה"}, status: pinned}
   - {feats: {Number: Sing}, form: בֵיתֶ, before: {startsIn: "ך\u05B8"}, status: pinned}
-  - {feats: {Number: Sing}, form: בֵית, before: {startsIn: "ـ"}, status: pinned}  # REVIEW (closed-first track): בֵּיתוֹ
-  - {feats: {Number: Sing}, form: בֵיתִ, before: {startsIn: "י"}, status: pinned}  # REVIEW (closed-first track): the stem before the suffix's plain shape, as the lexicon keys them: בֵּיתִי
-  - {feats: {Number: Sing}, form: בֵיתֵ, before: {startsIn: "נ"}, status: pinned}  # REVIEW (closed-first track): the stem before the suffix's plain shape, as the lexicon keys them: בֵּיתֵנוּ
 - id: lexeme:be
   pos: ADP
   'on': {at: before}
@@ -384,16 +380,11 @@ lexemes:
   gloss: {en: son; (בֶּן־ + years) aged}
   notes: {en: 'With suffixes בְּנִי bənî ''my son'', בִּנְךָ binḵā ''your son''; plural בָּנִים bānîm ''sons, children''.'}
   form: בֵן
-  classes: [construct-same, qamets-kept]
+  classes: [construct-same, qamets-kept, short-tsere]
   spelled: {hbo-Hebr/tiberian: [בֵּן]}
   forms:
-  - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [בָנֶי, בָּנֶי]}, status: pinned}
-  - {feats: {Number: Sing}, form: בְנִ, before: {startsIn: "י"}, status: pinned}
-  - {feats: {Number: Sing}, form: בְנֵ, before: {startsIn: "ך"}, status: pinned}
-  - {feats: {Number: Sing}, form: בִנְ, before: {startsIn: "ך\u05B8"}, status: pinned}
-  - {feats: {Number: Sing}, form: בְנָ, before: {startsIn: "ה\u05BC"}, status: pinned}
-  - {feats: {Number: Sing}, form: בְנ, before: {startsIn: "ـ"}, status: pinned}
-  - {feats: {Number: Plur}, form: בָנִים, status: pinned}  # REVIEW (closed-first track)
+  - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [בָנֶי, בָּנֶי]}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 98, no. 4 (p. 292): the plural בָּנִים, irregular (REVIEW)
+  - {feats: {Number: Plur}, form: בָנִים, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # REVIEW (closed-first track)
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [בְּנִ, בִּנְ, בְּנֵ, בְּנָ, בְנִ, בְנֵ, בְּנ]}}
 - id: lexeme:berakhah
@@ -508,7 +499,11 @@ lexemes:
   realises: {Number: Dual}
   'on': {at: after, pos: [NOUN]}
   gloss: {en: 'two of a pair (a noun): its dual is the noun''s own stored form (-áyim: JM § 91)'}
-  notes: {en: 'No form of its own, as the plural (REVIEW).'}
+  notes: {en: 'Stored as its noun''s own form, but a segolate''s: -áyim on its stem (רַגְלַיִם: JM § 91; REVIEW).'}
+  allomorphs:
+  - {form: "ـ\u05B7\u05ABי\u05B4ם", after: {class: segolate}}
+  - {form: "ـ\u05B7\u05ABי\u05B4ם", after: {class: diphthong}}
+  - {form: ''}
 - id: lexeme:ed
   pos: NOUN
   gloss: {en: witness}
@@ -593,11 +588,8 @@ lexemes:
   gloss: {en: 'earth; land, country'}
   notes: {en: Feminine. With the article הָאָרֶץ hāʾā́reṣ.}
   form: "אֶ\u05ABרֶץ"
-  classes: [qamets-after-article, construct-same]
+  classes: [qamets-after-article, construct-same, segolate]
   spelled: {hbo-Hebr/tiberian: [אֶרֶץ]}
-  forms:
-  - {feats: {Number: Sing}, form: אַרְצְ, before: {startsIn: "ך\u05B8"}, status: pinned, free: true}
-  - {feats: {Number: Sing}, form: אַרְצֶ, before: {startsIn: "ך\u05B8"}, status: pinned, free: true}
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [אַרְצְ, אַרְצֶ]}}
 - id: lexeme:erev
@@ -645,12 +637,8 @@ lexemes:
   pos: NOUN
   gloss: {en: 'servant, slave'}
   form: "עֶ\u05ABבֶד"
-  classes: [construct-same]  # REVIEW (closed-first track): its construct is its absolute (JM § 92)
+  classes: [construct-same, segolate, plural-im]  # REVIEW (closed-first track): its construct is its absolute (JM § 92)
   spelled: {hbo-Hebr/tiberian: [עֶבֶד]}
-  forms:
-  - {feats: {Number: Plur}, form: עֲבָדִים, status: pinned}
-  - {feats: {Number: Sing}, form: עַבְדֶּ, before: {startsIn: "ך\u05B8"}, status: pinned, free: true}
-  - {feats: {Number: Sing}, form: עַבְדְּ, before: {startsIn: "ך\u05B8"}, status: pinned, free: true}
 - id: lexeme:eyn
   pos: VERB
   requires: []  # there is not: never inflects (REVIEW)
@@ -1194,7 +1182,7 @@ lexemes:
   form: אִישׁ
   spelled: {hbo-Hebr/tiberian: [אִישׁ]}
   forms:
-  - {feats: {Number: Plur}, form: אֲנָשִׁים, status: pinned}  # REVIEW (closed-first track)
+  - {feats: {Number: Plur}, form: אֲנָשִׁים, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # REVIEW (closed-first track)
 - id: lexeme:ishah
   pos: NOUN
   gloss: {en: woman; wife}
@@ -1202,9 +1190,9 @@ lexemes:
   form: אִשָּׁה
   spelled: {hbo-Hebr/tiberian: [אִשָּׁה]}
   forms:
-  - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [נָשִׁים]}, status: pinned}
-  - {feats: {Number: Plur}, form: נָשִׁים, status: pinned}
-  - {feats: {Number: Sing}, form: אִשְׁתּ, before: {startsIn: "ـ"}, status: pinned}
+  - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [נָשִׁים]}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 99 (p. 295; § 97Fc): woman's construct אֵשֶׁת, with suffixes אִשְׁתּ-, plural נָשִׁים, of another root (REVIEW)
+  - {feats: {Number: Plur}, form: נָשִׁים, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 99 (p. 295; § 97Fc): woman's construct אֵשֶׁת, with suffixes אִשְׁתּ-, plural נָשִׁים, of another root (REVIEW)
+  - {feats: {Number: Sing}, form: אִשְׁתּ, before: {startsIn: "ـ"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 99 (p. 295; § 97Fc): woman's construct אֵשֶׁת, with suffixes אִשְׁתּ-, plural נָשִׁים, of another root (REVIEW)
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [אִשְׁתּ]}}
 - id: lexeme:ivri
@@ -1347,10 +1335,6 @@ lexemes:
   gloss: {en: 'heart, mind (= לֵב)'}
   form: לֵבָב
   spelled: {hbo-Hebr/tiberian: [לֵבָב]}
-  forms:
-  - {feats: {Number: Sing}, form: לְבָבִ, before: {startsIn: "י"}, status: pinned}
-  - {feats: {Number: Sing}, form: לְבָבְ, before: {startsIn: "ך\u05B8"}, status: pinned, free: true}
-  - {feats: {Number: Sing}, form: לְבָבֶ, before: {startsIn: "ך\u05B8"}, status: pinned, free: true}
 - id: lexeme:liqrat
   pos: VERB
   requires: []  # an infinitive become a preposition: never inflects (REVIEW)
@@ -1473,12 +1457,10 @@ lexemes:
   - {spelled: {hbo-Hebr/tiberian: [מְּלַאכְתְּ]}}
 - id: lexeme:melekh
   pos: NOUN
-  classes: [pause-keeps]
+  classes: [pause-keeps, segolate, plural-im]
   gloss: {en: king}
   form: "מֶ\u05ABלֶך"
   spelled: {hbo-Hebr/tiberian: [מֶלֶךְ]}
-  forms:
-  - {feats: {Number: Plur}, form: מְלָכִים, status: pinned}  # REVIEW (closed-first track)
 - id: lexeme:menuchah
   pos: NOUN
   classes: [plural-ot]
@@ -1521,9 +1503,10 @@ lexemes:
   pos: NOUN
   gloss: {en: staff (to lean on)}
   form: "מִשְׁעֶ\u05ABנֶת"
+  classes: [segolate]
   spelled: {hbo-Hebr/tiberian: [מִשְׁעֶנֶת]}
   forms:
-  - {feats: {Number: Sing}, form: מִשְׁעַנְתֶּ, before: {startsIn: "ך\u05B8"}, status: pinned}
+  - {feats: {Number: Sing}, form: מִשְׁעַנְתֶּ, before: {startsIn: "ך\u05B8"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # Ps 23:4 (revia mugrash, not pause): -éḵā after the cluster, as in pause (JM § 94; REVIEW)
 - id: lexeme:mitsrayim
   pos: PROPN
   feats: {Gender: Fem}
@@ -1539,9 +1522,8 @@ lexemes:
   pos: NOUN
   gloss: {en: 'kindred, relatives; birthplace'}
   form: "מוֹלֶ\u05ABדֶת"
+  classes: [segolate]
   spelled: {hbo-Hebr/tiberian: [מוֹלֶדֶת]}
-  forms:
-  - {feats: {Number: Sing}, form: מוֹלַדְתְּ, before: {startsIn: "ך\u05B8"}, status: pinned}
 - id: lexeme:moriyyah
   pos: PROPN
   gloss: {en: Moriah}
@@ -1613,9 +1595,8 @@ lexemes:
   feats: {Gender: Fem}
   gloss: {en: sandal}
   form: "נַ\u05ABעַל"
+  classes: [segolate, plural-im]
   spelled: {hbo-Hebr/tiberian: [נַעַל]}
-  forms:
-  - {feats: {Number: Plur}, form: נְעָלִים, status: pinned}
 - id: lexeme:naar
   pos: NOUN
   gloss: {en: 'boy, young man; servant'}
@@ -1685,10 +1666,8 @@ lexemes:
   feats: {Gender: Fem}
   gloss: {en: 'soul, life; self; a living being'}
   form: "נֶ\u05ABפֶשׁ"
+  classes: [segolate]
   spelled: {hbo-Hebr/tiberian: [נֶפֶשׁ]}
-  forms:
-  - {feats: {Number: Sing}, form: נַפְשִׁ, before: {startsIn: "י"}, status: pinned}
-  - {feats: {Number: Sing}, form: נַפְשְׁ, before: {startsIn: "ך\u05B8"}, status: pinned}
 - id: lexeme:nicham
   pos: VERB
   gloss: {en: to comfort (piel)}
@@ -2025,16 +2004,14 @@ lexemes:
   form: רֵע
   spelled: {hbo-Hebr/tiberian: [רֵעַ]}
   forms:
-  - {feats: {Number: Sing}, form: רֵעֲ, before: {startsIn: "ך\u05B8"}, status: pinned}
   - {feats: {Number: Sing}, form: רֵעֵ, before: {startsIn: "ـ"}, status: pinned}
 - id: lexeme:regel
   pos: NOUN
   feats: {Gender: Fem}
   gloss: {en: foot}
   form: "רֶ\u05ABגֶל"
+  classes: [segolate]
   spelled: {hbo-Hebr/tiberian: [רֶגֶל]}
-  forms:
-  - {feats: {Number: Dual}, form: "רַגְלַ\u05ABיִם", status: pinned}
 - id: lexeme:reshit
   pos: NOUN
   gloss: {en: 'beginning; first, best part'}
@@ -2316,12 +2293,8 @@ lexemes:
   gloss: {en: name}
   image: {file: ../../courses/images/name-tag.svg, license: CC0-1.0, provenance: {author: 'llm:claude@949422768931', status: draft}, source: Drawn for Nabu (courses/images)}
   form: שֵׁם
-  classes: [construct-same]
+  classes: [construct-same, short-tsere]
   spelled: {hbo-Hebr/tiberian: [שֵׁם]}
-  forms:
-  - {feats: {Number: Sing}, form: שְׁמִ, before: {startsIn: "י"}, status: pinned}
-  - {feats: {Number: Sing}, form: שְׁמֶ, before: {startsIn: "ך\u05B8"}, status: pinned}
-  - {feats: {Number: Sing}, form: שְׁמ, before: {startsIn: "ـ"}, status: pinned}
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [שְׁמ, שְׁמֶ, שְּׁמֶ, שְׁמִ]}}
 - id: lexeme:sheqer
@@ -2334,9 +2307,8 @@ lexemes:
   pos: NOUN
   gloss: {en: rod; staff; tribe}
   form: "שֵׁ\u05ABבֶט"
+  classes: [segolate-i]
   spelled: {hbo-Hebr/tiberian: [שֵׁבֶט]}
-  forms:
-  - {feats: {Number: Sing}, form: שִׁבְטְ, before: {startsIn: "ך\u05B8"}, status: pinned}
 - id: lexeme:shinnen
   pos: VERB
   gloss: {en: 'to repeat, say again and again (piel)'}
@@ -2616,9 +2588,8 @@ lexemes:
   pos: NOUN
   gloss: {en: sister-in-law (a brother's widow; a husband's brother's wife)}
   form: "יְבֵ\u05ABמֶת"
+  classes: [segolate-i]
   spelled: {hbo-Hebr/tiberian: [יְבֵמֶת]}
-  forms:
-  - {feats: {Number: Sing}, form: יְבִמְתֵּ, before: {startsIn: "ך"}, status: pinned}
 - id: lexeme:yhwh
   pos: PROPN
   feats: {Gender: Masc}
@@ -2653,8 +2624,8 @@ lexemes:
   classes: [qamets-kept]
   spelled: {hbo-Hebr/tiberian: [יוֹם]}
   forms:
-  - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [יָמֶי]}, status: pinned}
-  - {feats: {Number: Plur}, form: יָמִים, status: pinned}
+  - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [יָמֶי]}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 98, no. 15 (p. 294): the plural יָמִים, irregular (REVIEW)
+  - {feats: {Number: Plur}, form: יָמִים, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 98, no. 15 (p. 294): the plural יָמִים, irregular (REVIEW)
 - id: lexeme:yonah
   pos: PROPN
   feats: {Gender: Masc}

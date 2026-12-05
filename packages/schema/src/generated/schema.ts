@@ -4274,6 +4274,10 @@ export interface Rewrite {
   readonly after?: Context;
   readonly at?: "start" | "end";
   /**
+   * It takes the stress marks off what it matched rather than moving them onto what it writes, so the stress rule places the stress afresh (hbo: a segolate's stem before an ending, נַ֫עַל, נַעֲלְךָ).
+   */
+  readonly unstress?: boolean;
+  /**
    * Where it holds only of a span whose first letter is the nucleus this many syllables before the stressed one (0 the stressed, 1 the pretonic, 2 the propretonic), as the notation's `stress` reads it: after the stress rule (`accent: stress`) has placed it.
    */
   readonly beforeStress?: number;
