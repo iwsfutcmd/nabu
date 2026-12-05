@@ -527,6 +527,34 @@ Tokens by a pinned form: 121 before, 76 after (all verbs); none unaccounted.
 
 Tokens by a pinned form: 76 before, 32 after (all verbs); none unaccounted.
 
+## The last verbs (2026-12-05)
+
+No token is provisional any more: 3,325 of hbo's 3,594 tokens are given by the rules, 269 by a listed form (101 of
+those by a free variant). What took the last 32:
+
+- **The hiphil imperative before a suffix** is a stem of its own, `impv-s` (the long î kept: הַגְמִיאִינִי; a III-he
+  verb's he gone: וְהַעֲלֵהוּ; hollow and I-yod verbs as their imperative before a vowel). The qal falls back to
+  `impv-v` as before. JM § 54c, 61, 79. REVIEW.
+- **A III-he imperfect before -ḵā** is `impf-c` (וְאֶעֶשְׂךָ), selected by the 2ms suffix; a I-guttural 1cs takes
+  segol (אֶעֱשֶׂה, which also mends אַעֲשֶׂה, a latent error of the rules) and the reduction's hataf branch turns
+  hataf segol before a closed syllable into segol. JM § 68, 79.
+- **The energic nun** stands only after a segol, never on a radical nun. hirah's אַרְאֶךָּ is a listed stem (JM § 61f).
+- **Infinitives:** the I-yod infinitive's stem before a suffix (בְּשִׁבְתְּךָ), its tav taking dagesh lene after a
+  closed syllable (a `rule:hbo-dagesh-lene` branch for infinitives); the niphal infinitive (לְהִשָּׁבֵר, JM § 51b).
+- **Nun assimilation** at a stem's end (נָתַתָּה) holds only for a verb that states the class `nun-assimilating`
+  (נָתַן); שִׁנַּנְתָּם keeps its nun. JM § 72. REVIEW.
+- **Minor pause:** a token context `pause-minor`. The hithpael's tsere is patah there (וַיִּתְיַצַּב) and qamets in
+  major pause (JM § 53c, p. 146). The three tokens of u14 are labelled.
+- **The hiphil imperfect of a I-guttural verb** takes hataf patah (יַאֲרִיךְ, JM § 68); the paragogic nun is a free
+  allomorph of mp.verb after an imperfect (יַאֲרִכוּן, JM § 44e). REVIEW.
+- **Listed, with their pages:** הֲשִׁבֵנִי (a defective imperative stem before a suffix), יְהוֹשִׁיעַ (the hiphil's he
+  kept, JM § 54b), אֻכָּל (the qal passive participle, JM § 56c, 58b), הַגִּידָה (the lengthened imperative, free
+  beside הַגֵּד, JM § 48d), תְבַקְשִׁי (the dagesh forte left out before a shewa, free, JM § 18m).
+
+Still to do: the lengthened imperative's -â could be a lexeme of its own rather than a listed form (a question for
+the owner); 19 free variants in the lexicon are still `pinned` (אֲכָל, גְזֹרוּ, הֵמָּה, הִוא and others) and should
+be listed or given; the maqaf's stress loss, the pretonic lengthening and אָמַר's pausal וַיֹּאמַר are not written.
+
 ## Sources
 
 Joüon and Muraoka (2011), pages as printed: § 7 (p. 43), § 8e (p. 47), § 13 (p. 53), § 18i (p. 69), § 19c (p. 76),

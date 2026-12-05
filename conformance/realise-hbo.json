@@ -8145,7 +8145,7 @@
         "ok": true,
         "value": {
           "form": "אַרְאֶ֫+ךָּ",
-          "status": "pinned",
+          "status": "listed",
           "steps": [
             {
               "rule": "rule:hbo-energic"
@@ -8153,7 +8153,7 @@
           ]
         }
       },
-      "note": "s.06.19: the course writes אַרְאֶךָּ (by a form of its lexeme, free variants of its cell)."
+      "note": "s.06.19: אַרְאֶךָּ, its energic stem listed (JM § 61f)."
     },
     {
       "id": "realise/hbo/assimilation/s.04.24",
@@ -12350,6 +12350,440 @@
         }
       },
       "note": "שָׁמָרוּ šāmā́rû: in pause the perfect's vowel before -û kept, stressed and lengthened (JM § 32d). REVIEW."
+    },
+    {
+      "id": "realise/hbo/impv-suffix/iii-he",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:we"
+          },
+          {
+            "lexeme": "lexeme:heelah",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:impv"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          },
+          {
+            "lexeme": "lexeme:sfx-3ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "וְ+הַעֲלֵ֫+הוּ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "וְהַעֲלֵהוּ: a III-he hiphil imperative loses its he before a suffix (stem impv-s; JM § 79). REVIEW."
+    },
+    {
+      "id": "realise/hbo/impv-suffix/sound",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:gama",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:impv"
+          },
+          {
+            "lexeme": "lexeme:fs.verb"
+          },
+          {
+            "lexeme": "lexeme:sfx-1cs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "הַגְמִיאִ֫+י+נִי",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "הַגְמִיאִינִי: the hiphil imperative keeps its long î before a suffix (stem impv-s; JM § 54c, 61). REVIEW."
+    },
+    {
+      "id": "realise/hbo/impv-suffix/i-yod",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:hoshia",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:impv"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          },
+          {
+            "lexeme": "lexeme:sfx-1cs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "הוֹשִׁיעֵ֫+נִי",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "הוֹשִׁיעֵנִי: a I-yod hiphil imperative before a suffix (JM § 75f, 61). REVIEW."
+    },
+    {
+      "id": "realise/hbo/impf-c/1cs",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:we"
+          },
+          {
+            "lexeme": "lexeme:impf-1cs"
+          },
+          {
+            "lexeme": "lexeme:asah",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:yiqtol"
+          },
+          {
+            "lexeme": "lexeme:sfx-2ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "וְ+אֶ+עֶשְׂ+ךָ֫",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            },
+            {
+              "rule": "rule:hbo-reduction",
+              "branch": "hataf"
+            }
+          ]
+        }
+      },
+      "note": "וְאֶעֶשְׂךָ: a III-he imperfect before -ḵā (stem impf-c), the 1cs's segol after a guttural (JM § 68, 79). REVIEW."
+    },
+    {
+      "id": "realise/hbo/inf-suffix/i-yod",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:be"
+          },
+          {
+            "lexeme": "lexeme:yashav",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:inf"
+          },
+          {
+            "lexeme": "lexeme:sfx-2ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "בְ+שִׁבְתְּ+ךָ֫",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-dagesh-lene"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "בְּשִׁבְתְּךָ: the I-yod infinitive's stem before a suffix, its tav with dagesh lene after a closed syllable (JM § 75a, 18). REVIEW."
+    },
+    {
+      "id": "realise/hbo/niphal/inf",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:le"
+          },
+          {
+            "lexeme": "lexeme:nishbar",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:inf"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "לְ+הִשָּׁבֵ֫ר",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "לְהִשָּׁבֵר: the niphal infinitive (JM § 51b). REVIEW."
+    },
+    {
+      "id": "realise/hbo/nun-assimilating/natan",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:natan",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:qatal"
+          },
+          {
+            "lexeme": "lexeme:perf-2ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "נָתַ֫+תָּ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-dagesh-lene"
+            },
+            {
+              "rule": "rule:hbo-assimilation"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "נָתַתָּה: נָתַן states nun-assimilating: its last nun assimilates to the ending's tav (JM § 72). REVIEW."
+    },
+    {
+      "id": "realise/hbo/nun-assimilating/shinnen",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:weqatal"
+          },
+          {
+            "lexeme": "lexeme:shinnen",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:perf-2ms"
+          },
+          {
+            "lexeme": "lexeme:sfx-3mp"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "וְ+שִׁנַּנְ+תָּ֫+ם",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-dagesh-lene"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "וְשִׁנַּנְתָּם: a verb that does not state the class keeps its nun before the ending (JM § 72). REVIEW."
+    },
+    {
+      "id": "realise/hbo/pause-minor/hithpael",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:wayyiqtol"
+          },
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:hityatsev",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          }
+        ],
+        "context": [
+          "pause-minor"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "וַ+יִּ+תְיַצַּ֫ב",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-wayyiqtol",
+              "branch": "double"
+            },
+            {
+              "rule": "rule:hbo-pause",
+              "branch": "hithpael"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "וַיִּתְיַצַּב: in a minor pause the hithpael's tsere is patah (JM § 53c, p. 146). REVIEW."
+    },
+    {
+      "id": "realise/hbo/pause/hithpael",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:wayyiqtol"
+          },
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:hityatsev",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          }
+        ],
+        "context": [
+          "pause"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "וַ+יִּ+תְיַצָּ֫ב",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-wayyiqtol",
+              "branch": "double"
+            },
+            {
+              "rule": "rule:hbo-pause",
+              "branch": "hithpael"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "וַיִּתְיַצָּב: in major pause it is qamets (JM § 53c, p. 146). REVIEW."
+    },
+    {
+      "id": "realise/hbo/hiphil/i-guttural-impf",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:heerikh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:yiqtol"
+          },
+          {
+            "lexeme": "lexeme:mp.verb"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "יַ+אֲרִ֫יכ+וּ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "יַאֲרִיכוּ: a guttural first radical takes hataf patah in the hiphil imperfect (JM § 68); the paragogic -ûn (יַאֲרִכוּן, Ex 20:12) is a free allomorph of -û (JM § 44e). REVIEW."
     }
   ]
 }
