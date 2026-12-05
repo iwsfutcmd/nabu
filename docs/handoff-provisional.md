@@ -41,7 +41,7 @@ republish it. The generator script was session scratch and is gone.
 | es | 0 | Done 2026-12-05: *tener que* and *palma real* are listed items whose form is their parts' (ADR 0145) | https://claude.ai/artifact/X8NpecLW8kcTAP4B4yY62a |
 | grc | 0 | Done 2026-12-05: the aorist is Aspect=Perf + Tense=Past (UD PROIEL), `aor.stem` for its imperative and infinitive, participles decline (docs/rules/grc.md, "Provisional at zero") | https://claude.ai/artifact/Wz6iqUs3pqaxsDrmm3TnNc |
 | apc | 0 | Done 2026-12-04: colours, 7abibi, the phrases, broken plurals as classes | https://claude.ai/artifact/CT831rG3651Ty61QdrMjVo |
-| hbo | 0 tokens, from 1,066 (2026-12-05); 19 free variants still pinned in the lexicon | Every noun and verb given or listed (docs/rules/hbo.md, "The last nouns", "The last verbs"); next: the free variants, then irregulars to a minimum | https://claude.ai/artifact/9123wy37FEh5T8hsT95WYS |
+| hbo | 0, from 1,066 (2026-12-05); 0 pinned in the lexicon | Every noun and verb given or listed (docs/rules/hbo.md, "The last nouns", "The last verbs", "The free variants"); next: irregulars to a minimum | https://claude.ai/artifact/9123wy37FEh5T8hsT95WYS |
 
 All other course languages have none.
 

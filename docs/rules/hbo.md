@@ -566,3 +566,17 @@ Joüon and Muraoka (2011), pages as printed: § 7 (p. 43), § 8e (p. 47), § 13 
 (p. 303), § 103 (p. 309), § 104c-d (p. 319); paradigms P1 (pp. 618-619), P2 (pp. 620-621), P16. Khan, *The Tiberian
 Pronunciation Tradition of Biblical Hebrew* (2020), vol. I, I.2.8, for the shewa. The library's notes in
 `nabu/notes/hbo/`.
+
+## The free variants (2026-12-05)
+
+The lexicon's last 19 pinned forms were free variants. **Pinned: 0**; 3,325 tokens given, 269 listed.
+
+- **Given now (11):** five spelled-only copies the rules already give (אֱלֹהֵי, פְּנֵי, רַחֲמֵי, שָׁמָיִם and the
+  spelled copies beside הֵמָּה, הִוא, רֹעֵה); עַמִּי, whose bare tokens now list `sfx-1cs` as the others do; לְמַעַן,
+  whose form is now the conjunction as one word (מַעַן alone is never written); גְּזֹרוּ (1 Kgs 3:26, in pause), by a
+  new `impv-v` template in pause (the theme vowel kept and stressed, as the imperfect's: JM § 32d), with גִּזְרוּ out
+  of pause (3:25). Vectors `realise/hbo/impv/*`, `realise/hbo/lemaan`.
+- **Listed (8, free, each with its verse):** אַחֲרֵי beside אַחַר; אֲכָל (Gn 3:11) beside אֱכֹל; הֵמָּה beside הֵם; the
+  Pentateuch's ketiv הִוא (qere hîʾ); נָעֳמִי and אָנִיָּה, where the Codex writes the qamets hatuf as qamets; יַחְדָּו
+  beside יַחַד; and רֹעֵה, a participle in construct (Gn 4:2), which the course does not name (`cons` does not merge
+  onto a participle): when it does, the construct's -ēh can be a rule. Every one REVIEW.

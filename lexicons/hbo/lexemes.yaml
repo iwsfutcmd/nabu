@@ -48,7 +48,7 @@ lexemes:
   form: אַחַר
   spelled: {hbo-Hebr/tiberian: [אַחַר]}
   forms:
-  - {form: אַחֲרֵי, status: pinned, free: true}
+  - {form: אַחֲרֵי, free: true, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # the longer form of the preposition, as free as אַחַר (Ru 1:15; JM § 103a). REVIEW
   - {form: אַחֲר, before: {startsIn: ".*"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # its stem before the suffixes, as אַחֲרֵי (JM § 103n; REVIEW)
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [אַחֲרָיִ, אַחֲרֵי]}}
@@ -86,7 +86,7 @@ lexemes:
   spelled: {hbo-Hebr/tiberian: [אָכַל]}
   forms:
   - {feats: {Gender: Masc, Number: Sing, VerbForm: Part, Voice: Pass}, form: אֻכָּל, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # the qal passive participle, no mem (Ex 3:2; JM § 56c, p. 153; § 58b)
-  - {feats: {VerbForm: Inf}, form: אֲכָל, status: pinned, free: true}
+  - {feats: {VerbForm: Inf}, form: אֲכָל, free: true, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # the infinitive with hatef patah, as the Codex writes it before maqaf (Gn 3:11) beside אֱכֹל. REVIEW
 - id: lexeme:al
   pos: ADP
   gloss: {en: 'on, upon; over; about, concerning'}
@@ -112,8 +112,6 @@ lexemes:
   form: עַם
   classes: [construct-same, qamets-after-article, doubling]
   spelled: {hbo-Hebr/tiberian: [עַם]}
-  forms:
-  - {feats: {Number: Sing}, form: עַמִּי, status: pinned, free: true}
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [עַמֵּ, עַמָּ, עַמְּ, עַמִּ]}}
   - {spelled: {hbo-Hebr/tiberian: [עַמִּי]}}
@@ -547,8 +545,6 @@ lexemes:
   form: אֱלֹהִים
   classes: [alef-quiescent, plural-only]
   spelled: {hbo-Hebr/tiberian: [אֱלֹהִים]}
-  forms:
-  - {feats: {Definite: Cons, Number: Plur}, form: אלֹהֵי, status: pinned, free: true}
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [אֱלֹהֶי, אֱלֹהֵי, אלֹהַיִ, אֱלֹהַיִ]}}
   - {spelled: {hbo-Hebr/tiberian: [אֱלֹהָ]}}
@@ -720,8 +716,6 @@ lexemes:
   gloss: {en: 'to cut, divide'}
   form: {radicals: [ג, ז, ר], form: qal, vowels: {perf: a, impf: o}, source: course}
   spelled: {hbo-Hebr/tiberian: [גָּזַר]}
-  forms:
-  - {feats: {Gender: Masc, Mood: Imp, Number: Plur, Person: '2', VerbForm: Fin}, form: גְזֹרוּ, status: pinned, free: true}
 - id: lexeme:goral
   pos: NOUN
   gloss: {en: lot (for casting)}
@@ -865,8 +859,7 @@ lexemes:
   citation: {Gender: Masc, Number: Plur}
   spelled: {hbo-Hebr/tiberian: [הֵם]}
   forms:
-  - {feats: {Gender: Masc, Number: Plur}, spelled: {hbo-Hebr/tiberian: [הֵמָּה]}, status: pinned}
-  - {feats: {Gender: Masc, Number: Plur}, form: הֵמָּה, status: pinned, free: true}
+  - {feats: {Gender: Masc, Number: Plur}, form: הֵמָּה, free: true, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # the long form of הֵם, as free (Ps 23:4; JM § 39a). REVIEW
 - id: lexeme:hemit
   pos: VERB
   gloss: {en: 'to kill, put to death (hiphil of מוּת)'}
@@ -925,8 +918,7 @@ lexemes:
   citation: {Gender: Fem, Number: Sing}
   spelled: {hbo-Hebr/tiberian: [הִיא]}
   forms:
-  - {feats: {Gender: Fem, Number: Sing}, spelled: {hbo-Hebr/tiberian: [הִוא]}, status: pinned}
-  - {feats: {Gender: Fem, Number: Sing}, form: הִוא, status: pinned, free: true}
+  - {feats: {Gender: Fem, Number: Sing}, form: הִוא, free: true, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # the Pentateuch's ketiv for הִיא, read hîʾ (qere perpetuum; JM § 16f, 39c). REVIEW
 - id: lexeme:hibbit
   pos: VERB
   gloss: {en: to look (hiphil)}
@@ -1257,12 +1249,8 @@ lexemes:
 - id: lexeme:lemaan
   pos: SCONJ
   gloss: {en: 'so that, in order that; for the sake of'}
-  form: "מַ\u05ABעַן"
-  spelled: {hbo-Hebr/tiberian: [מַעַן]}
-  forms:
-  - {form: לְמַעַן, status: pinned, free: true}
-  allomorphs:
-  - {spelled: {hbo-Hebr/tiberian: [לְמַעַן]}}
+  form: "לְמַ\u05ABעַן"  # the conjunction as one word, as the course writes it (מַעַן alone is not written). REVIEW
+  spelled: {hbo-Hebr/tiberian: [לְמַעַן]}
 - id: lexeme:levav
   pos: NOUN
   gloss: {en: 'heart, mind (= לֵב)'}
@@ -1554,7 +1542,7 @@ lexemes:
   form: נׇעֳמִי
   spelled: {hbo-Hebr/tiberian: [נׇעֳמִי]}
   forms:
-  - {form: נָעֳמִי, status: pinned, free: true}
+  - {form: נָעֳמִי, free: true, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # the Codex writes the qamets hatuf of Noʿomi as qamets (Ru 1). REVIEW
 - id: lexeme:nasa
   pos: VERB
   gloss: {en: 'to lift, raise; to carry'}
@@ -1648,7 +1636,7 @@ lexemes:
   form: אֳנִיָּה
   spelled: {hbo-Hebr/tiberian: [אֳנִיָּה]}
   forms:
-  - {feats: {Number: Sing}, form: אָנִיָּה, status: pinned, free: true}
+  - {feats: {Number: Sing}, form: אָנִיָּה, free: true, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # the Codex writes the qamets hatuf as qamets (Jon 1:3). REVIEW
 - id: lexeme:or
   pos: NOUN
   gloss: {en: light}
@@ -1673,9 +1661,6 @@ lexemes:
   notes: {en: 'Always plural in form. Before another noun it is פְּנֵי pənê, ''the face of'': עַל־פְּנֵי הַמָּיִם.'}
   form: פָנִים
   spelled: {hbo-Hebr/tiberian: [פָּנִים]}
-  forms:
-  - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [פָּנָי]}, status: pinned}
-  - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [פָנָ, פָּנָ]}, status: pinned}
 - id: lexeme:parats
   pos: VERB
   gloss: {en: 'to break down, break through'}
@@ -1859,8 +1844,7 @@ lexemes:
   form: {radicals: [ר, ע, ה], form: qal, source: course}
   spelled: {hbo-Hebr/tiberian: [רָעָה]}
   forms:
-  - {feats: {Gender: Masc, Number: Sing, VerbForm: Part}, spelled: {hbo-Hebr/tiberian: [רֹעִ]}, status: pinned}
-  - {feats: {Gender: Masc, Number: Sing, VerbForm: Part}, form: רֹעֵה, status: pinned, free: true}
+  - {feats: {Gender: Masc, Number: Sing, VerbForm: Part}, form: רֹעֵה, free: true, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # the participle in construct (רֹעֵה צֹאן, Gn 4:2), its -ēh not the rules' -eh: the course does not name the construct on a participle. REVIEW
 - id: lexeme:rachaf
   pos: VERB
   gloss: {en: 'to hover, flutter (piel)'}
@@ -1877,8 +1861,6 @@ lexemes:
   gloss: {en: 'compassion, mercy'}
   form: רַחֲמִים
   spelled: {hbo-Hebr/tiberian: [רַחֲמִים]}
-  forms:
-  - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [רַחֲמֶי]}, status: pinned}
 - id: lexeme:raq
   pos: ADV
   gloss: {en: 'only; but'}
@@ -2175,8 +2157,6 @@ lexemes:
   image: {file: ../../courses/images/star.svg, license: CC0-1.0, provenance: {author: 'llm:claude@216a08b1b4a4', status: draft}, source: Drawn for Nabu (courses/images)}
   form: "שָׁמַ\u05ABיִם"
   spelled: {hbo-Hebr/tiberian: [שָׁמַיִם]}
-  forms:
-  - {feats: {Number: Plur}, form: "שָׁמָ\u05ABיִם", status: pinned, free: true}
 - id: lexeme:shatah
   pos: VERB
   gloss: {en: to drink}
@@ -2412,7 +2392,7 @@ lexemes:
   form: "יַ\u05ABחַד"
   spelled: {hbo-Hebr/tiberian: [יַחַד]}
   forms:
-  - {form: יַחְדָּו, status: pinned, free: true}
+  - {form: יַחְדָּו, free: true, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # the adverb's form in -āw, as free as יַחַד (Gn 22:6, 22:8). REVIEW
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [יַחְדָּו]}}
 - id: lexeme:yahid
