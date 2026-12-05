@@ -1114,14 +1114,78 @@ const valuesOf = (feats: UdFeatures | undefined): readonly PartId[] =>
  * words (an ending, a suffixed pronoun: `bound`): its gloss, whole (it names the form: "-(i)m: my").
  * Undefined where the course lacks either.
  */
-const lexemePart = (course: CourseView, id: string, base: boolean): WordPart | undefined => {
+const lexemePart = (course: CourseView, id: string, base: boolean, written?: string): WordPart | undefined => {
   const entry = lexemesById(course).get(id);
   const gloss = entry?.gloss?.[course.supportKey];
   if (entry === undefined || gloss === undefined) return undefined;
-  if (bound(entry)) return { id, parts: [id], gloss };
+  if (bound(entry)) {
+    const frequent = piecesOf(course).get(id);
+    const spelled = written !== undefined && written !== "" ? written : frequent;
+    const tag = tags.get(course);
+    const piece = tag === undefined ? undefined : spelled;
+    return {
+      id,
+      parts: [id],
+      gloss,
+      ...(piece === undefined || tag === undefined ? {} : { piece: textOfSurface(tag, piece) }),
+      ...(piece !== undefined && entry.at === "before" ? { before: true as const } : {}),
+      ...(piece !== undefined && cliticOf(course).has(id) ? { clitic: true as const } : {}),
+      ...(entry.label === undefined ? {} : { label: entry.label }),
+    };
+  }
   const text = entry.forms?.[course.orthography]?.[0];
   return text === undefined ? undefined : { id, parts: [id], text, gloss: cardGloss(gloss), ...(base ? { base: true as const } : {}) };
 };
+
+/** Per course: what each bound lexeme writes in the course's words, its most frequent piece (token `morphs`). */
+const pieces = new WeakMap<CourseView, Map<string, string>>();
+/** Per course: the lexemes the course's words join as clitics (a morph's `clitic`). */
+const clitics = new WeakMap<CourseView, Set<string>>();
+/** Per course: the tag its sentences carry in the orthography being learned (a piece is tagged as they are). */
+const tags = new WeakMap<CourseView, Pick<TaggedText, "lang" | "orthography">>();
+
+const readPieces = (course: CourseView): void => {
+  const counts = new Map<string, Map<string, number>>();
+  const joined = new Set<string>();
+  for (const s of allSentences(course)) {
+    const text = formOf(course, s)?.text;
+    if (text !== undefined && !tags.has(course)) tags.set(course, { lang: text.lang, orthography: text.orthography });
+    for (const token of text?.tokens ?? []) {
+      for (const m of token.morphs ?? []) {
+        if (m.clitic === true) joined.add(String(m.lexeme));
+        if (m.text === "") continue;
+        const byText = counts.get(String(m.lexeme)) ?? new Map<string, number>();
+        byText.set(m.text, (byText.get(m.text) ?? 0) + 1);
+        counts.set(String(m.lexeme), byText);
+      }
+    }
+  }
+  // The most frequent piece, ties to the first in code point order: the same on every device.
+  const best = new Map<string, string>();
+  for (const [id, byText] of counts) {
+    const [first] = [...byText].sort(([a, x], [b, y]) => y - x || (a < b ? -1 : a > b ? 1 : 0));
+    if (first !== undefined) best.set(id, first[0]);
+  }
+  pieces.set(course, best);
+  clitics.set(course, joined);
+};
+
+const piecesOf = (course: CourseView): ReadonlyMap<string, string> => {
+  if (!pieces.has(course)) readPieces(course);
+  return pieces.get(course) ?? new Map();
+};
+
+const cliticOf = (course: CourseView): ReadonlySet<string> => {
+  if (!clitics.has(course)) readPieces(course);
+  return clitics.get(course) ?? new Set();
+};
+
+/**
+ * What a whole-parts tile shows of a part (ADR 0152): a word as the course writes it, a bound lexeme's piece and its
+ * label (or its gloss, where it has no label), a form by its name. No two parts offered together show alike.
+ */
+export const partShown = (part: WordPart): string =>
+  part.text !== undefined ? surfaceOf(part.text) : part.piece !== undefined ? `${surfaceOf(part.piece)}\u0000${part.label ?? surfaceOf(part.gloss)}` : surfaceOf(part.gloss);
 
 /**
  * What a lexeme is made of, where the lexicon lists it (ADR 0163: the bundle's `madeOf`): its bases and
@@ -1258,7 +1322,9 @@ const laidOut = (course: CourseView, token: Token): { readonly lexemes: readonly
   const ids = merges ? audible(course, partIdsOf(token, before(course)), token) : lexemeIdsOf(token);
   const form = merges ? undefined : formPart(course, token);
   const ofItself = !merges && Object.keys(base.feats ?? {}).length > 0 && ownFormsOf(course, base.lexeme, surfaceOf(lemma)).has(featsKey(base.feats ?? {}));
-  return { lexemes: ids.map((id) => lexemePart(course, id, id === base.lexeme)), form, ofItself };
+  // A bound lexeme shows what this word writes of it.
+  const written = (id: string): string | undefined => token.morphs?.find((m) => m.lexeme === id)?.text;
+  return { lexemes: ids.map((id) => lexemePart(course, id, id === base.lexeme, written(id))), form, ofItself };
 };
 
 /** Parts in the word's order: the form stands next after the base. */
@@ -1578,14 +1644,14 @@ const otherParts = (ctx: MakeContext, s: BundleSentence, token: Token, whole: Ta
     .map((id) => ({ id, score: (nearness.get(id) ?? 0) + (akin(id) ? 0.5 : 0) }))
     .sort((a, b) => b.score - a.score);
   const formParts: WordPart[] = [];
-  const shown = new Set<string>([...parts, ...words].map((p) => surfaceOf(p.text ?? p.gloss)));
+  const shown = new Set<string>([...parts, ...words].map(partShown));
   // A form first (a part no orthography spells, named): a card asks which forms a word has, and
   // offering clitics alone beside its own would say so. Then the rest, nearest first.
   const named = order.filter(({ id }) => offered.get(id)?.text === undefined);
   for (const { id } of [...named.slice(0, 1), ...order]) {
     if (formParts.length === 3) break;
     const part = offered.get(id);
-    const label = part === undefined ? undefined : surfaceOf(part.text ?? part.gloss);
+    const label = part === undefined ? undefined : partShown(part);
     if (part === undefined || label === undefined || shown.has(label)) continue;
     shown.add(label);
     formParts.push(part);

@@ -74,6 +74,10 @@ describe("a tapped word's dialog (ADR 0157)", () => {
     expect([...gardenLine.matchAll(/data-line-cell="([^"]+)"/gu)].map((m) => m[1])).toEqual(["lexeme:ha", "lexeme:gan lexeme:sg"]);
     expect(gardenLine).toMatch(/<ol[^>]*dir="rtl"[^>]*data-leipzig=""/u);
     expect(gardenLine).toContain(">SG</abbr>");
+    // Each cell's English glosses run left to right inside the Hebrew line (garden.SG, never SG.garden); the join
+    // stays outside them, in the word's direction.
+    const glosses = [...gardenLine.slice(0, gardenLine.indexOf("</ol>")).matchAll(/<span[^>]*dir="([a-z]+)"[^>]*data-line-gloss=""/gu)].map((m) => m[1]);
+    expect(glosses).toEqual(["ltr", "ltr"]);
   });
 
   it("lists no forms for a word the course writes in one form only", () => {

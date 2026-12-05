@@ -1240,7 +1240,7 @@ export const WholePartsView = (props: Props<WholeParts>): JSX.Element => {
   const picked = props.draft.tag === "tiles" ? props.draft.order : [];
   const answered = props.outcome !== undefined;
   // The parts' words alike (ADR 0132): the word's own lexeme, often new, would keep a reading the others lose.
-  const partTexts = useMemo(() => ex.options.flatMap((part) => (part.text === undefined ? [] : [part.text])), [ex.options]);
+  const partTexts = useMemo(() => ex.options.flatMap((part) => part.text ?? part.piece ?? []), [ex.options]);
   const pick = (order: readonly number[]): void =>
     dispatch({ tag: "input", draft: { tag: "tiles", order } });
   const toggle = (i: number): void => {
@@ -1319,7 +1319,7 @@ export const WholePartsView = (props: Props<WholeParts>): JSX.Element => {
                 data-wrong={(answered && !own && chosen) || undefined}
                 onClick={() => toggle(i)}
               >
-                <PartLabel part={part} ruby={props.ruby} marks={props.marks} />
+                <PartLabel part={part} ruby={props.ruby} marks={props.marks} pieces />
               </button>
             );
           })}

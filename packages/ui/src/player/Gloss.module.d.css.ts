@@ -21,6 +21,7 @@ declare const styles: {
   readonly line: string;
   readonly lineCell: string;
   readonly lineGloss: string;
+  readonly lineGlossText: string;
   readonly lineJoin: string;
   readonly lineLabel: string;
   readonly linePiece: string;

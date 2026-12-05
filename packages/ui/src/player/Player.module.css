@@ -589,7 +589,13 @@
 /* Parts to pick (whole-parts): tiles that keep their place and say, once the card is answered, which
    are the word's and which the learner picked that are not. */
 .partTile {
+  min-inline-size: 4.5rem;
   padding-block: var(--nabu-space-2);
+}
+
+/* A bound lexeme's join (-, =) beside its piece, on the side it joins its base. */
+.partJoin {
+  color: var(--nabu-color-muted);
 }
 
 .partWord {

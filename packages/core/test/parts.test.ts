@@ -21,6 +21,7 @@ import {
   lexemesById,
   makePartsWhole,
   makeWholeParts,
+  partShown,
   PARTS,
   retryOf,
   sampleExercise,
@@ -90,7 +91,8 @@ const cardsOf = (id: string, orthography: string): { readonly course: CourseView
   return found;
 };
 
-const label = (part: WordPart): string => surfaceOf(part.text ?? part.gloss);
+/** What a tile shows of a part: no two offered together alike. */
+const label = (part: WordPart): string => partShown(part);
 
 describe.each(COURSES)("the parts cards of %s (%s)", (id, orthography, forms) => {
   it(forms === "asked" ? "makes both cards from its sentences" : forms === "few" ? "takes no word apart: there is no other form to offer" : "makes none: its words carry no forms", () => {
@@ -200,6 +202,13 @@ describe.each(COURSES)("the parts cards of %s (%s)", (id, orthography, forms) =>
       expect(new Set(apart.options.map((o) => o.id)).size, sentence.id).toBe(apart.options.length);
       const own = apart.solution.map((i) => apart.options[i] as WordPart);
       expect(own.filter((p) => p.base === true).length, sentence.id).toBe(1);
+      // A bound lexeme of the word's own shows what the word writes of it (אֹתוֹ: -וֹ), labelled as its gloss line labels it.
+      for (const part of own) {
+        const piece = token?.morphs?.find((m) => m.lexeme === part.id)?.text;
+        if (part.text !== undefined || piece === undefined || piece === "") continue;
+        expect(part.piece === undefined ? undefined : surfaceOf(part.piece), `${sentence.id}: ${part.id}`).toBe(piece);
+        expect(part.label, `${sentence.id}: ${part.id}`).toBe(lexemesById(course).get(part.id)?.label);
+      }
       // No part to pick writes nothing beside a base written as its lemma: a learner could not see or hear it (mr
       // राहुल's -∅), nor is it offered as another's. A base written otherwise carries it (es soy: ser + 1sg).
       const baseId = token === undefined ? undefined : baseOf(token)?.lexeme;

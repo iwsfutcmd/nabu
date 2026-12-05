@@ -342,6 +342,18 @@ export interface WordPart {
   readonly text?: TaggedText | undefined;
   /** What the lexeme means, or which form it is, in the support language. */
   readonly gloss: TaggedText;
+  /**
+   * A lexeme written only inside words (an ending, a suffixed pronoun, a clitic: `bound`): what it writes in the word
+   * (else the course's most frequent spelling of it), in the orthography being learned. A whole-parts tile shows it
+   * as a piece of a word (-וֹ); nothing that is built from parts shows it.
+   */
+  readonly piece?: TaggedText | undefined;
+  /** Whether that piece stands before its base (a prefix: `at: before`), so it joins on its other side. */
+  readonly before?: true | undefined;
+  /** Whether it joins as a clitic (=), not an affix (-). */
+  readonly clitic?: true | undefined;
+  /** Its gloss label (ADR 0164: 3SG.M, PST), where it has one: what a tile names it by, its gloss being a description. */
+  readonly label?: string | undefined;
   /** The word's base lexeme, which the other parts are added to. */
   readonly base?: true | undefined;
   /** A lexeme that writes nothing (ADR 0159: a zero, heard only beside what could stand in its place): shown as ∅ before its gloss. */

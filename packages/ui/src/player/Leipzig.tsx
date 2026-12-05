@@ -36,6 +36,12 @@ export const GlossLabel = ({ label, className }: { readonly label: string; reado
   );
 };
 
+/** The direction a cell's glosses run: their meanings' language's, else left to right (labels are Latin abbreviations). */
+const glossDirection = (cell: LeipzigCell): "ltr" | "rtl" => {
+  const meaning = cell.gloss.find((g) => "meaning" in g);
+  return meaning !== undefined && "meaning" in meaning ? directionOf(meaning.meaning.lang) : "ltr";
+};
+
 const Cell = ({ cell, first, ruby, marks }: { readonly cell: LeipzigCell; readonly first: boolean; readonly ruby: SchemeId | false; readonly marks: Marks }): JSX.Element => {
   const t = useTranslator();
   const join = first ? undefined : cell.clitic === true ? "=" : "-";
@@ -55,12 +61,16 @@ const Cell = ({ cell, first, ruby, marks }: { readonly cell: LeipzigCell; readon
             {join}
           </span>
         )}
-        {cell.gloss.map((g, k) => (
-          <Fragment key={k}>
-            {k > 0 && "."}
-            {"label" in g ? <GlossLabel label={g.label} /> : <T text={g.meaning} />}
-          </Fragment>
-        ))}
+        {/* The glosses in the support language's direction, set apart from the word's: an English gloss under a Hebrew
+            piece reads middle.CONS.SG, never CONS.SG.middle. The join stays in the word's direction, beside the piece it joins. */}
+        <span className={styles.lineGlossText} dir={glossDirection(cell)} data-line-gloss="">
+          {cell.gloss.map((g, k) => (
+            <Fragment key={k}>
+              {k > 0 && "."}
+              {"label" in g ? <GlossLabel label={g.label} /> : <T text={g.meaning} />}
+            </Fragment>
+          ))}
+        </span>
       </span>
     </li>
   );
