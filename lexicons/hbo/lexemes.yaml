@@ -86,7 +86,6 @@ lexemes:
   spelled: {hbo-Hebr/tiberian: [אָכַל]}
   forms:
   - {feats: {Gender: Masc, Number: Sing, VerbForm: Part, Voice: Pass}, form: אֻכָּל, status: pinned}
-  - {feats: {Aspect: Perf, Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}, form: וָאֹכֵל, status: pinned}
   - {feats: {VerbForm: Inf}, form: אֲכָל, status: pinned, free: true}
 - id: lexeme:al
   pos: ADP
@@ -127,7 +126,7 @@ lexemes:
   pos: VERB
   gloss: {en: to say}
   form: {radicals: [א, מ, ר], form: qal, vowels: {perf: a, impf: a}, source: course}
-  classes: [alef-quiescent-verb]
+  classes: [alef-quiescent-verb, pause-a]
   spelled: {hbo-Hebr/tiberian: [אָמַר]}
 - id: lexeme:amittai
   pos: PROPN
@@ -297,8 +296,8 @@ lexemes:
   form: {radicals: [ב, כ, ה], form: qal, source: course}
   spelled: {hbo-Hebr/tiberian: [בָּכָה]}
   forms:
-  - {feats: {Aspect: Perf, Gender: Fem, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַתֵּבְךּ, status: pinned}
-  - {feats: {Aspect: Perf, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַיֵּבְךּ, status: pinned}
+  - {feats: {Gender: Masc, Number: Sing, Tense: Past}, stem: "ـֵבְךּ", status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # apocopated, not segholised, ē in the prefix (JM § 79i, p. 191)
+  - {feats: {Gender: Fem, Number: Sing, Person: '3', Tense: Past}, stem: "ـֵבְךּ", status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # apocopated, not segholised, ē in the prefix (JM § 79i, p. 191)
 - id: lexeme:banah
   pos: VERB
   gloss: {en: to build}
@@ -715,8 +714,6 @@ lexemes:
   gloss: {en: to steal}
   form: {radicals: [ג, נ, ב], form: qal, vowels: {perf: a, impf: o}, source: course}
   spelled: {hbo-Hebr/tiberian: [גָּנַב]}
-  forms:
-  - {feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Plur, Person: '2', VerbForm: Fin}, form: "תִגְנֹ\u05ABבוּ", status: pinned}
 - id: lexeme:gay
   pos: NOUN
   gloss: {en: valley}
@@ -844,7 +841,7 @@ lexemes:
   spelled: {hbo-Hebr/tiberian: [הָיָה]}
   forms:
   - {feats: {Aspect: Imp, Gender: Masc, Mood: Jus, Number: Sing, Person: '3', VerbForm: Fin}, form: יְהִי, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # apocopated from *yihy: the jussive יְהִי (JM § 79i, p. 191)
-  - {feats: {Aspect: Perf, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַיְהִי, status: pinned}
+  - {feats: {Gender: Masc, Number: Sing, Tense: Past}, stem: "ـְהִי", status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # the jussive's apocopated יְהִי after the wayyiqtol's vav (JM § 79i, p. 191)
 - id: lexeme:heelah
   pos: VERB
   gloss: {en: to offer up; to bring up (hiphil of עָלָה)}
@@ -1253,19 +1250,8 @@ lexemes:
   pos: VERB
   gloss: {en: to take}
   form: {radicals: [ל, ק, ח], form: qal, vowels: {perf: a, impf: a}, source: course}
+  classes: [i-nun]  # its lamed assimilated as a I-nun verb's nun (JM § 72j)
   spelled: {hbo-Hebr/tiberian: [לָקַח]}
-  forms:
-  - {feats: {Aspect: Perf, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַיִּקַּח, status: listed, statement: {author: 'llm:claude@hbo-closed-first-v1', status: draft}}  # REVIEW (closed-first track): JM § 72, its lamed assimilated as a I-nun verb's nun
-  - {feats: {Aspect: Perf, Gender: Fem, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַתִּקַּח, status: listed, statement: {author: 'llm:claude@hbo-closed-first-v1', status: draft}}  # REVIEW (closed-first track): JM § 72, its lamed assimilated as a I-nun verb's nun
-  - {feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', VerbForm: Fin}, form: יִקַּח, status: listed, statement: {author: 'llm:claude@hbo-closed-first-v1', status: draft}}  # REVIEW (closed-first track): JM § 72, its lamed assimilated as a I-nun verb's nun
-  - {feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '1', VerbForm: Fin}, form: אֶקַּח, status: listed, statement: {author: 'llm:claude@hbo-closed-first-v1', status: draft}}  # REVIEW (closed-first track): JM § 72, its lamed assimilated as a I-nun verb's nun
-  - {feats: {VerbForm: Inf}, form: קַחַת, status: listed, statement: {author: 'llm:claude@hbo-closed-first-v1', status: draft}}  # REVIEW (closed-first track): JM § 72, its lamed assimilated as a I-nun verb's nun
-  - {feats: {Gender: Fem, Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, spelled: {hbo-Hebr/tiberian: [קְחִי]}, status: pinned}
-  - {feats: {Gender: Masc, Mood: Imp, Number: Plur, Person: '2', VerbForm: Fin}, spelled: {hbo-Hebr/tiberian: [קְחוּ]}, status: pinned}
-  - {feats: {Gender: Masc, Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, spelled: {hbo-Hebr/tiberian: [קַח]}, status: pinned}
-  - {feats: {Gender: Fem, Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, form: קְחִי, status: pinned}
-  - {feats: {Gender: Masc, Mood: Imp, Number: Plur, Person: '2', VerbForm: Fin}, form: קְחוּ, status: pinned}
-  - {feats: {Gender: Masc, Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, form: קַח, status: pinned}
 - id: lexeme:layla
   pos: NOUN
   feats: {Gender: Masc}
@@ -1879,7 +1865,7 @@ lexemes:
   form: {radicals: [ר, א, ה], form: qal, source: course}
   spelled: {hbo-Hebr/tiberian: [רָאָה]}
   forms:
-  - {feats: {Aspect: Perf, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: וַיַּרְא, status: pinned}
+  - {feats: {Gender: Masc, Number: Sing, Tense: Past}, stem: "ـַרְא", status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # apocopated with a: רָאָה's own short form (JM § 79i, p. 191)
 - id: lexeme:raah.evil
   pos: NOUN
   chooses: [Gender]
@@ -2482,10 +2468,6 @@ lexemes:
   gloss: {en: 'to fear, be afraid; (adjective) fearing'}
   form: {radicals: [י, ר, א], form: qal, vowels: {perf: ee, impf: aa, pfx: i}, source: course}
   spelled: {hbo-Hebr/tiberian: [יָרֵא]}
-  forms:
-  - {feats: {Aspect: Imp, Gender: Masc, Mood: Jus, Number: Plur, Person: '2', VerbForm: Fin}, form: "תִירָ\u05ABאוּ", status: listed, statement: {author: 'llm:claude@provisional', status: draft}, free: true}  # in pause, the vowel before -û kept and stressed (Gn 50:19; JM § 32d); REVIEW: no pause rule for verbs yet
-  - {feats: {Aspect: Perf, Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}, spelled: {hbo-Hebr/tiberian: [וָאִירָא]}, status: pinned}
-  - {feats: {Aspect: Perf, Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}, form: וָאִירָא, status: pinned}
 - id: lexeme:yashav
   pos: VERB
   gloss: {en: 'to sit; to dwell, live'}

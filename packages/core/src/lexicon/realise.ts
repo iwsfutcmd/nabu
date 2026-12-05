@@ -554,8 +554,13 @@ const fillTemplate = (lang: CompiledLanguage, template: string, base: RadicalFor
   return failed ? undefined : filled.normalize("NFC");
 };
 
-/** The stem of a base for a stem choice: the first of its ids the base has a template for. */
-const stemOf = (lang: CompiledLanguage, choice: StemChoice, base: RadicalForm, cell: UdFeatures = {}): Result<{ readonly text: string; readonly branch?: string }, RealiseError> => {
+/**
+ * The stem of a base for a stem choice: the first of its ids the base has a template for. A class the lexeme states
+ * (`classes`, passed over with blocking off) counts as its root class does, and a template of it before one of the
+ * class its radicals give: a verb that is of a weak class without its letters (hbo לָקַח, a I-nun verb: JM § 72j).
+ * A template that names a `context` holds only in it, before one that names none (hbo's pausal stems: JM § 32d).
+ */
+const stemOf = (lang: CompiledLanguage, choice: StemChoice, base: RadicalForm, cell: UdFeatures = {}, stated: readonly string[] = [], context: readonly string[] = []): Result<{ readonly text: string; readonly branch?: string }, RealiseError> => {
   const root = rootClassOf(lang, base.radicals);
   const vowels = vowelsOf(lang, base);
   if (typeof choice === "object" && !Array.isArray(choice)) {
@@ -570,11 +575,13 @@ const stemOf = (lang: CompiledLanguage, choice: StemChoice, base: RadicalForm, c
     let best: { readonly template: string; readonly score: number; readonly branch: string | undefined } | undefined;
     for (const s of lang.stems) {
       if (s.source.id !== id || s.source.form !== base.form) continue;
-      if (s.source.class !== undefined && s.source.class !== root) continue;
+      const ofStated = s.source.class !== undefined && stated.includes(s.source.class);
+      if (s.source.class !== undefined && s.source.class !== root && !ofStated) continue;
       if (!s.fits(base.radicals, vowels)) continue;
       if (s.source.feats !== undefined && !hasValues(cell, s.source.feats)) continue;
       if (s.source.lacks?.some((k) => cell[k] !== undefined) === true) continue;
-      const score = (s.source.class === undefined ? 0 : 100) + s.conditions;
+      if (s.source.context !== undefined && !context.includes(s.source.context)) continue;
+      const score = (s.source.class === undefined ? 0 : ofStated ? 200 : 100) + s.conditions + (s.source.context === undefined ? 0 : 10);
       if (best === undefined || score > best.score) best = { template: s.source.template, score, branch: s.source.branch };
     }
     if (best !== undefined) {
@@ -752,7 +759,7 @@ const build = (lang: CompiledLanguage, id: string, cell: UdFeatures, options: Re
       // selecting a stem, the base takes the one its values call for.
       const own = merged?.selects === undefined && lang.stems.some((s) => s.source.id === form.form && s.source.form === form.form) ? form.form : undefined;
       if (merged?.selects === undefined && own === undefined) return lang.declared.requires !== undefined ? ok({ units: unitsOf(form.radicals.join("")), status: "given", steps: [], whole: false, lexeme }) : err({ kind: "template", stem: "", root: rootClassOf(lang, form.radicals) ?? "" });
-      const made = stemOf(lang, own ?? (merged?.selects as StemChoice), form, cell);
+      const made = stemOf(lang, own ?? (merged?.selects as StemChoice), form, cell, blocking ? (lexeme.classes ?? []) : [], options.context);
       if (!made.ok) return made;
       return ok({ units: unitsOf(made.value.text), status: "given", steps: [], whole: false, lexeme });
     }
@@ -793,7 +800,7 @@ const build = (lang: CompiledLanguage, id: string, cell: UdFeatures, options: Re
     }
   } else if (isRadical(form)) {
     if (stemChoice === undefined) return err({ kind: "template", stem: "", root: rootClassOf(lang, form.radicals) ?? "" });
-    const made = stemOf(lang, stemChoice, form, cell);
+    const made = stemOf(lang, stemChoice, form, cell, blocking ? (lexeme.classes ?? []) : [], options.context);
     if (!made.ok) return made;
     stem = made.value.text;
     // A template that is a branch of its own (a hollow verb's short past stem) is a step of the rule.

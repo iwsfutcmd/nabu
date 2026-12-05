@@ -507,6 +507,26 @@ form. The prefixes now merge onto Mood=Jus and Opt as onto the indicative (`has:
 
 Tokens by a pinned form: 121 before, 76 after (all verbs); none unaccounted.
 
+## Short wayyiqtols, stated classes and pausal verbs (2026-12-05)
+
+- A lexeme may state a root class (`classes`): its stem templates then count it as the class its radicals would
+  give, and before that class (core `stemOf`; passed over with blocking off, as rules pass stated classes over).
+  לָקַח states `i-nun`: its lamed is assimilated as a I-nun verb's nun (JM § 72j), so קַח, קְחוּ, וַיִּקַּח and
+  קַחַת are the I-nun templates' and its five listed forms are gone. The compiler takes a root class id there.
+- The short wayyiqtols JM § 79i (p. 191) gives as each verb's own are listed as stems, never whole words, so the vav
+  and its doubling stay the rules': וַיְהִי (ـְהִי), וַיַּרְא (ـַרְא), וַיֵּבְךְּ and וַתֵּבְךְּ (ـֵבְךּ), each for the
+  cells without an ending.
+- וָאִירָא: a I-yod verb with the prefix i keeps it in a III-alef verb (a `wayy` template, JM § 75d, 78).
+- Pause (JM § 32d, § 73d), each REVIEW:
+  - A stem template may name the token's `context` (schemas/language: Stem `context`), and holds only there, before one
+    that names none. The qal perfect and imperfect before a vowel ending keep their vowel in pause, stressed
+    (שָׁמָ֫רוּ, תִּגְנֹ֫בוּ, תִּירָ֫אוּ; a stressed a then lengthened by the pause rule): `perf-v` and `impf-v` with
+    `context: pause`. תִירָאוּ's listed pausal form is gone; s.10.25's verb, last before sof pasuq, is labelled pause.
+  - `rule:hbo-pause|alef-verb`: a I-alef wayyiqtol in pause is stressed on its last syllable, its vowel ē (וָאֹכֵל
+    beside וָאֹ֫כֶל), but אָמַר's (class `pause-a`: וַיֹּאמַר, not yet written).
+
+Tokens by a pinned form: 76 before, 32 after (all verbs); none unaccounted.
+
 ## Sources
 
 Joüon and Muraoka (2011), pages as printed: § 7 (p. 43), § 8e (p. 47), § 13 (p. 53), § 18i (p. 69), § 19c (p. 76),

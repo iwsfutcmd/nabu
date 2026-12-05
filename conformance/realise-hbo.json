@@ -11930,6 +11930,426 @@
         }
       },
       "note": "אֶרְאֶה ʾerʾeh: a III-he verb's cohortative is its long form, no -â (JM § 79, p. 193; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/stated-class/impv",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:laqach",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:impv"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "קַ֫ח",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "קַח qaḥ (Gn 22:2): לָקַח states the class i-nun, its lamed assimilated as a I-nun verb's nun (JM § 72j); a stated class counts as a root class. REVIEW."
+    },
+    {
+      "id": "realise/hbo/stated-class/impv-v",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:laqach",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:impv"
+          },
+          {
+            "lexeme": "lexeme:mp.verb"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "קְח+וּ֫",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "קְחוּ qəḥû (1 Kgs 3:24): the I-nun imperative before a vowel (JM § 72j). REVIEW."
+    },
+    {
+      "id": "realise/hbo/stated-class/wayyiqtol",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:wayyiqtol"
+          },
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:laqach",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "וַ+יִּ+קַּ֫ח",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-wayyiqtol",
+              "branch": "double"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "וַיִּקַּח wayyiqqaḥ: the I-nun imperfect (JM § 72j). REVIEW."
+    },
+    {
+      "id": "realise/hbo/wayyiqtol/i-yod-iii-alef",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:wayyiqtol"
+          },
+          {
+            "lexeme": "lexeme:impf-1cs"
+          },
+          {
+            "lexeme": "lexeme:yare",
+            "base": true
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "וָ+אִ+ירָ֫א",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-wayyiqtol",
+              "branch": "alef"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "וָאִירָא wāʾîrāʾ (Gn 3:10): the prefix i of יָרֵא kept in a III-alef verb (JM § 75d, 78). REVIEW."
+    },
+    {
+      "id": "realise/hbo/wayyiqtol/listed-stem",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:wayyiqtol"
+          },
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:raah",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "וַ+יַּ֫+רְא",
+          "status": "listed",
+          "listed": "lexeme:raah|stem:ـַרְא",
+          "steps": [
+            {
+              "rule": "rule:hbo-wayyiqtol",
+              "branch": "double"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "וַיַּרְא wayyar (Gn 1:4): רָאָה's apocopated stem, listed (JM § 79i, p. 191); the vav and its doubling by rule."
+    },
+    {
+      "id": "realise/hbo/wayyiqtol/listed-stem-hayah",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:wayyiqtol"
+          },
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:hayah",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "וַ+יְ+הִ֫י",
+          "status": "listed",
+          "listed": "lexeme:hayah|stem:ـְהִי",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "וַיְהִי wayhî (Gn 1:3): הָיָה's apocopated stem, listed (JM § 79i, p. 191)."
+    },
+    {
+      "id": "realise/hbo/pause/alef-verb",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:wayyiqtol"
+          },
+          {
+            "lexeme": "lexeme:impf-1cs"
+          },
+          {
+            "lexeme": "lexeme:akhal",
+            "base": true
+          }
+        ],
+        "context": [
+          "pause"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "וָ+אֹ+כֵ֫ל",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-quiescent-alef"
+            },
+            {
+              "rule": "rule:hbo-wayyiqtol",
+              "branch": "alef"
+            },
+            {
+              "rule": "rule:hbo-pause",
+              "branch": "alef-verb"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "וָאֹכֵל wāʾōḵēl (Gn 3:12): in major pause a I-alef wayyiqtol's last vowel is ē, stressed (JM § 73d). REVIEW."
+    },
+    {
+      "id": "realise/hbo/pause/alef-verb-amar",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:wayyiqtol"
+          },
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:amar",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          }
+        ],
+        "context": [
+          "pause"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "וַ+יֹּ֫+אמֶר",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-wayyiqtol",
+              "branch": "double"
+            }
+          ]
+        }
+      },
+      "note": "וַיֹּאמֶר: אָמַר (class pause-a) is left alone; its pausal וַיֹּאמַר is not written yet (JM § 73d). REVIEW."
+    },
+    {
+      "id": "realise/hbo/pause/impf-v",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-2"
+          },
+          {
+            "lexeme": "lexeme:ganav",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:yiqtol"
+          },
+          {
+            "lexeme": "lexeme:mp.verb"
+          }
+        ],
+        "context": [
+          "pause"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "תִ+גְנֹ֫ב+וּ",
+          "status": "given",
+          "steps": []
+        }
+      },
+      "note": "תִּגְנֹבוּ tiḡnṓḇû (Ex 20:15): in pause the theme vowel before -û kept and stressed (stem impf-v, context pause: JM § 32d). REVIEW."
+    },
+    {
+      "id": "realise/hbo/pause/impf-v-a",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:shama",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:yiqtol"
+          },
+          {
+            "lexeme": "lexeme:mp.verb"
+          }
+        ],
+        "context": [
+          "pause"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "יִ+שְׁמָ֫ע+וּ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-pause",
+              "branch": "lengthening"
+            }
+          ]
+        }
+      },
+      "note": "יִשְׁמָעוּ yišmā́ʿû: the theme a kept, then lengthened as a stressed a in pause (JM § 32d). REVIEW."
+    },
+    {
+      "id": "realise/hbo/pause/perf-v",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:shamar",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:qatal"
+          },
+          {
+            "lexeme": "lexeme:perf-3cp"
+          }
+        ],
+        "context": [
+          "pause"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "שָׁמָ֫ר+וּ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-pause",
+              "branch": "lengthening"
+            }
+          ]
+        }
+      },
+      "note": "שָׁמָרוּ šāmā́rû: in pause the perfect's vowel before -û kept, stressed and lengthened (JM § 32d). REVIEW."
     }
   ]
 }

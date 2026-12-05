@@ -299,6 +299,10 @@
           "description": "Features the word must have no value for (hbo's imperfect before an object suffix: no tense, so never the weqatal, whose aspect it shares).",
           "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 }
         },
+        "context": {
+          "description": "The token's context it holds in, as a rewrite's `when` reads it (hbo's pausal stems: the vowel before a vowel ending kept, JM § 32d); more specific than a template without one.",
+          "$ref": "common.schema.json#/$defs/Slug"
+        },
         "template": { "type": "string", "minLength": 1 },
         "branch": {
           "description": "Where the template is a thing a learner gets right or wrong of its own (a hollow verb's short past stem), the branch it is of the realisation rule that takes it: rule:apc-perfect|hollow-short.",

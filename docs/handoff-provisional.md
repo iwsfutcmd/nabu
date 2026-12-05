@@ -41,7 +41,7 @@ republish it. The generator script was session scratch and is gone.
 | es | 2 | *tener que* done (2026-12-04) as a listed item whose form is its parts' (ADR 0145); left: *palmas reales* (both words agree) | https://claude.ai/artifact/X8NpecLW8kcTAP4B4yY62a |
 | grc | 17 + 12 patch stems | Waiting on a modelling decision (below) | https://claude.ai/artifact/Wz6iqUs3pqaxsDrmm3TnNc |
 | apc | 0 | Done 2026-12-04: colours, 7abibi, the phrases, broken plurals as classes | https://claude.ai/artifact/CT831rG3651Ty61QdrMjVo |
-| hbo | 76 pinned, from 1,066: all verbs | Every noun given or listed (docs/rules/hbo.md, "The last nouns"); verbs' object suffixes, jussives and cohortatives by rule ("Object suffixes on verbs", "Jussives and cohortatives"); the verbs left (docs/rules/hbo.md, "Provisional to zero"); the rest planned | https://claude.ai/artifact/9123wy37FEh5T8hsT95WYS |
+| hbo | 32 pinned, from 1,066: all verbs | Every noun given or listed (docs/rules/hbo.md, "The last nouns"); verbs' object suffixes, jussives and cohortatives by rule ("Object suffixes on verbs", "Jussives and cohortatives"); the verbs left (docs/rules/hbo.md, "Provisional to zero"); the rest planned | https://claude.ai/artifact/9123wy37FEh5T8hsT95WYS |
 
 All other course languages have none.
 
@@ -82,7 +82,7 @@ The plan:
    (docs/rules/hbo.md, "The construct and noun classes"); the segolates, short-tsere nouns and the irregular nouns
    (listed, JM § 98-99) done ("Segolates and irregular nouns"); the last nouns done ("The last nouns").
 7. **Weak verbs:** from Van Pelt & Pratico's *Charts*. Object suffixes on verbs done (docs/rules/hbo.md, "Object
-   suffixes on verbs"), jussives and cohortatives done ("Jussives and cohortatives"); the rest next.
+   suffixes on verbs"), jussives and cohortatives done ("Jussives and cohortatives"); short wayyiqtols, stated classes and pausal verbs done ("Short wayyiqtols, stated classes and pausal verbs"); the rest next.
 8. **Prune** after each piece.
 
 ## The owner's answers (2026-12-04)

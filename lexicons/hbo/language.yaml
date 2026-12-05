@@ -202,6 +202,7 @@ classes:
 - {id: plural-ot, pos: NOUN, notes: {en: 'REVIEW: a noun whose plural is -ôṯ on its stem, a feminine''s -â giving way to it (מִלְחָמוֹת, אָבוֹת): stated per noun (JM §§ 90, 96-97).'}}
 - {id: qamets-kept, pos: NOUN, notes: {en: 'REVIEW: a noun whose qamets reduction leaves: one of a root whose last two radicals are alike, lengthened where the doubling was (רָעָה < *raʿʿat-; רָעָתָם, Jon 1:2), and the plurals whose qamets is long of old (יָמִים, יָמֶיךָ; בָּנִים, בָּנֶיךָ: JM §§ 96, 98): stated per lexeme.'}}
 - {id: pause-retract, pos: PRON, notes: {en: 'REVIEW: a pronoun whose stress is drawn back in pause (אָ֫תָּה, אָנֹ֫כִי, אָ֫נִי: JM § 32c): stated per lexeme.'}}
+- {id: pause-a, pos: VERB, notes: {en: 'REVIEW: a I-alef verb whose imperfect keeps a in pause (וַיֹּאמַר: JM § 73d): stated per verb.'}}
 - {id: pause-keeps, pos: NOUN, notes: {en: 'REVIEW: a segolate whose segol stays in pause (מֶ֫לֶךְ: JM § 32c; the Codex has מֶלֶךְ in pause 29 times, מָלֶךְ never): stated per noun.'}}
 - {id: plural-only, pos: NOUN, notes: {en: 'REVIEW: a noun whose form is already plural (מַיִם, שָׁמַיִם, פָּנִים, רַחֲמִים, אֱלֹהִים): its plural writes nothing more, as bar''s plural-only.'}}
 - {id: diphthong, pos: NOUN, notes: {en: 'REVIEW: a noun of a middle yod or waw (בַּיִת, תָּוֶךְ, גַּיְא): its diphthong contracted to ê, ô in the construct (בֵּית, תּוֹךְ, גֵּיא: JM § 96Af, Ag): stated per noun.'}}
@@ -243,6 +244,7 @@ stems:
 - {id: perf-h, form: qal, class: iii-he, template: "1\u05B02\u05B4י"}  # רְאִיתֶם
 - {id: perf-h, form: qal, class: iii-he, radical: 1, in: "{G}", template: "1\u05B22\u05B4י"}  # עֲשִׂיתֶם
 - {id: perf-v, form: qal, template: "1\u05B82\u05B03"}  # שָׁמְרָה, נָתְנָה
+- {id: perf-v, context: pause, form: qal, template: "1\u05B82{perf}\u05AB3"}  # in pause the vowel kept and stressed: שָׁמָ֫רוּ (JM § 32d; the pause lengthening makes its a ā). REVIEW
 - {id: perf-v, form: qal, radical: 2, in: "{G}", template: "1\u05B82\u05B23"}  # שָׁאֲלָה (JM § 69)
 - {id: perf-v, form: qal, class: iii-he, template: "1\u05B82"}  # הָיוּ (JM § 79)
 - {id: perf-v, form: qal, class: hollow, template: "1{perf}\u05AB3"}  # שָׁבָה, קָמוּ (JM § 80b-c)
@@ -261,12 +263,16 @@ stems:
 - {id: impf, feats: {Mood: 'Ind,Jus,Opt'}, form: qal, class: i-nun, template: "ـ\u05B42\u05BC{impf}3"}  # יִתֵּן, יִפֹּל, יִטַּע (JM § 72)
 - {id: impf, feats: {Mood: 'Ind,Jus,Opt'}, form: qal, class: i-nun, radical: 2, in: "{GR}", template: "ـ\u05B41\u05B02{impf}3"}  # תִּנְאַף: no assimilation before a guttural (JM § 72)
 - {id: impf-v, feats: {Mood: 'Ind,Jus,Opt'}, form: qal, template: "ـ\u05B41\u05B02\u05B03"}  # יִשְׁמְעוּ, תִּפְגְּעִי
+- {id: impf-v, context: pause, feats: {Mood: 'Ind,Jus,Opt'}, form: qal, template: "ـ\u05B41\u05B02{impf}\u05AB3"}  # in pause the theme vowel kept and stressed: תִּגְנֹ֫בוּ, יִשְׁמָ֫עוּ (JM § 32d). REVIEW
 - {id: impf-v, feats: {Mood: 'Ind,Jus,Opt'}, form: qal, radical: 1, in: "{A}", template: "ـ\u05B912\u05B03"}  # יֹאמְרוּ
 - {id: impf-v, feats: {Mood: 'Ind,Jus,Opt'}, form: qal, class: iii-he, template: "ـ\u05B41\u05B02"}  # יִהְיוּ
 - {id: impf-v, feats: {Mood: 'Ind,Jus,Opt'}, form: qal, class: hollow, template: "ـ\u05B81{long impf}3"}  # תָּמוּתִי, תָּלִינִי
 - {id: impf-v, feats: {Mood: 'Ind,Jus,Opt'}, form: qal, class: i-yod, template: "ـ\u05B52\u05B03"}  # יֵדְעוּ, יֵצְאוּ
+- {id: impf-v, context: pause, feats: {Mood: 'Ind,Jus,Opt'}, form: qal, class: i-yod, template: "ـ\u05B52{impf}\u05AB3"}  # יֵדָ֫עוּ (JM § 32d). REVIEW
 - {id: impf-v, feats: {Mood: 'Ind,Jus,Opt'}, form: qal, class: i-yod, vowels: {pfx: i}, template: "ـ\u05B412\u05B03"}  # תִּירְאִי
+- {id: impf-v, context: pause, feats: {Mood: 'Ind,Jus,Opt'}, form: qal, class: i-yod, vowels: {pfx: i}, template: "ـ\u05B412{impf}\u05AB3"}  # תִּירָ֫אוּ (Gn 50:19; JM § 32d). REVIEW
 - {id: impf-v, feats: {Mood: 'Ind,Jus,Opt'}, form: qal, class: i-nun, template: "ـ\u05B42\u05B0\u05BC3"}  # יִתְּנוּ
+- {id: impf-v, context: pause, feats: {Mood: 'Ind,Jus,Opt'}, form: qal, class: i-nun, template: "ـ\u05B42\u05BC{impf}\u05AB3"}  # יִתֵּ֫נוּ (JM § 32d). REVIEW
 # Qal: the imperfect before a suffix that begins with a vowel (JM § 61-62, P2 p. 620): o reduced, a lengthened in the open pretonic syllable
 - {id: impf-s, feats: {Aspect: Imp, Mood: 'Ind,Jus,Opt'}, lacks: [Tense], form: qal, template: "ـ\u05B41\u05B02\u05B03"}  # יִשְׁמְרֵנִי
 - {id: impf-s, feats: {Tense: Past}, form: qal, template: "ـ\u05B41\u05B02\u05B03"}  # the same after the wayyiqtol's vav
@@ -289,6 +295,7 @@ stems:
 - {id: wayy, feats: {Tense: Past}, form: qal, class: i-yod, radical: 3, in: "{A}", template: "ـ\u05B52\u05B53"}  # וַיֵּצֵא
 - {id: wayy, feats: {Tense: Past}, form: qal, class: i-yod, vowels: {impf: a}, template: "ـ\u05B52\u05B73"}  # וַיֵּדַע
 - {id: wayy, feats: {Tense: Past}, form: qal, class: i-yod, vowels: {pfx: i}, template: "ـ\u05B412{impf}3"}  # וָאִירָא (JM § 75d)
+- {id: wayy, feats: {Tense: Past}, form: qal, class: i-yod, vowels: {pfx: i}, radical: 3, in: "{A}", template: "ـ\u05B412{impf}3"}  # וָאִירָא: a III-alef verb's prefix i kept (JM § 75d, 78)
 # The jussive's short form (JM § 46, p. 127; § 79i, p. 191; § 80): where a verb has none, the imperfect's.
 - {id: jus, feats: {Mood: Jus}, form: qal, class: iii-he, template: "ـ\u05B4\u05AB1\u05B62"}  # יִ֫בֶן: apocopated, the stress on the prefix (JM § 79i)
 - {id: jus, feats: {Mood: Jus}, form: qal, class: iii-he, radical: 1, in: "[ע]", template: "ـ\u05B7\u05AB1\u05B72"}  # יַ֫עַל (JM § 79i)
@@ -575,6 +582,9 @@ phonology:
 # A begadkefat after the silent shewa a segolate's stem leaves has its dagesh lene (עַבְדְּךָ, מוֹלַדְתְּךָ, יְבִמְתֵּךְ: JM § 19).
 - {id: 'rule:hbo-dagesh-lene', when: {pos: NOUN, class: segolate}, find: "{BGD}*", after: ".{SHORT}{L}{SHVND}", to: "{BGD}\u05BC"}
 - {id: 'rule:hbo-dagesh-lene', when: {pos: NOUN, class: segolate-i}, find: "{BGD}*", after: ".{SHORT}{L}{SHVND}", to: "{BGD}\u05BC"}
+# In major pause a I-alef verb's wayyiqtol is stressed on its last syllable, its vowel ē (וָאֹכֵל beside וָאֹ֫כֶל), but
+# אָמַר's (class pause-a: וַיֹּאמַר, not yet written): JM § 73d. The stress mark moves there before the stress rule. REVIEW.
+- {id: 'rule:hbo-pause', branch: alef-verb, when: {context: pause, pos: VERB, notClass: pause-a}, find: "{L}{SEG}{L}", at: end, after: ["{L}{HOL}+", "{L}{HOL}+א"], to: "{L}\u05B5\u05AB{L}"}
 - {id: 'rule:hbo-stress', accent: stress}
 # Nesiga and pause (JM §§ 31c, 32; Lambdin § 37): the stress drawn back one syllable before a word stressed on its
 # first (`context: nesiga`: קָ֫רָא לָיְלָה), and in pause in a few words (class pause-retract: אָ֫תָּה, אָנֹ֫כִי); in pause

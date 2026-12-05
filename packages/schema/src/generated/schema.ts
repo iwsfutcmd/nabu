@@ -459,6 +459,10 @@ export type KcId2 = string & { readonly __brand: "KcId" };
  */
 export type UdFeatures10 = Readonly<Record<string, string>>;
 /**
+ * The token's context it holds in, as a rewrite's `when` reads it (hbo's pausal stems: the vowel before a vowel ending kept, JM § 32d); more specific than a template without one.
+ */
+export type Slug6 = string;
+/**
  * Where the template is a thing a learner gets right or wrong of its own (a hollow verb's short past stem), the branch it is of the realisation rule that takes it: rule:apc-perfect|hollow-short.
  */
 export type Branch = string;
@@ -4195,6 +4199,7 @@ export interface Stem {
    * @minItems 1
    */
   readonly lacks?: readonly string[];
+  readonly context?: Slug6;
   readonly template: string;
   readonly branch?: Branch;
   readonly notes?: {

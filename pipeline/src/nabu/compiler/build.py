@@ -2291,6 +2291,8 @@ def _lexicon(ctx: Ctx, course: CourseSource, doc: Doc) -> None:
     declared = lang.declared
     values = lang.feature_values()
     classes = {str(c.id) for c in declared.classes or []}
+    # A root class may be stated too: a verb of a weak class without its letters (hbo לָקַח, a I-nun verb).
+    classes |= {str(c.id) for c in declared.rootClasses or []}
 
     def feats_ok(feats: Mapping[str, str] | None, what: str, loc: Loc) -> None:
         for feature, said in (feats or {}).items():

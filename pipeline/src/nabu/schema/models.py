@@ -4844,6 +4844,12 @@ class Stem(BaseModel):
             min_length=1,
         ),
     ] = None
+    context: Annotated[
+        Slug | None,
+        Field(
+            description="The token's context it holds in, as a rewrite's `when` reads it (hbo's pausal stems: the vowel before a vowel ending kept, JM § 32d); more specific than a template without one."
+        ),
+    ] = None
     template: Annotated[str, Field(min_length=1)]
     branch: Annotated[
         Branch | None,
