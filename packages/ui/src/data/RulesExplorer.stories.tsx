@@ -3,7 +3,7 @@
  * own files and the course's profiles as the repository has them (read at build time: the app gets the
  * same files from lexicon-source/ beside it): apc's shereb merged with the 2fs present's lexemes and the
  * 1sg object suffix (what they bring, the rewrites, three spellings with Arabizi's free alternatives, how
- * the course writes it, its paradigm); a word with a pinned form (grc echo's participle); nothing picked
+ * the course writes it, its paradigm); a word with a listed form (grc οἶδα's participle εἰδώς); nothing picked
  * yet; and tok, whose sitelen pona states no spelling. Each story keeps its own request, as the page
  * keeps it in its address.
  */
@@ -76,8 +76,8 @@ export const Realised: Story = explorerStory("apc", "apc-Arab/standard", {
   ...DEFAULTS,
 });
 
-/** grc's echo "have" as a participle: a pinned form (rule debt: ἔχον) stands for the merged word, not what the lexemes give. */
-export const Pinned: Story = explorerStory("grc", "grc-Grek/polytonic", { base: "lexeme:echo", feats: {}, before: [], after: [{ lexeme: "lexeme:ptcp" }], ...DEFAULTS });
+/** grc's οἶδα "know" as a participle: a listed form (εἰδώς) stands for the merged word, not what the lexemes give. */
+export const Listed: Story = explorerStory("grc", "grc-Grek/polytonic", { base: "lexeme:oida", feats: {}, before: [], after: [{ lexeme: "lexeme:ptcp" }, { lexeme: "lexeme:masc" }, { lexeme: "lexeme:nom.sg" }], ...DEFAULTS });
 
 /** Nothing picked yet: the search for a base. */
 export const Empty: Story = explorerStory("apc", "apc-Arab/standard", undefined);

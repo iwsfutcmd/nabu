@@ -35,7 +35,7 @@ const NO_VERTICAL: ReadonlySet<string> = new Set([
   "data--lexicon-filtered",
   "data--lexicon-forms",
   "data-rules-explorer--empty",
-  "data-rules-explorer--pinned",
+  "data-rules-explorer--listed",
   "data-rules-explorer--realised",
   "data-rules-explorer--unspelled",
   "player-pronunciation--marks",

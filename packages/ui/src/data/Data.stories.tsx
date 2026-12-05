@@ -2,9 +2,8 @@
  * The Data page's browser (debug mode): a fixture course's own data, to read. The toolbar's four
  * courses show suffixes and their carriers (uz), vowel marks and the ezafe (fa), two readings of one
  * script (yue) and clitics (apc). The Lexicon and Language views show fixed courses whatever the
- * toolbar's target: uz (an affix with its allomorphs in two scripts), apc (a word with a pinned form,
- * spelled in Arabic script and in Arabizi; and the lexicon filtered down to
- * its dative clitics) and fa's language file, each
+ * toolbar's target: uz (an affix with its allomorphs in two scripts), grc (a word with listed forms), apc
+ * (the lexicon filtered down to its dative clitics) and fa's language file, each
  * with the lexicon's own files as the repository has them (lexicons/<lang>/*.yaml, read at build
  * time: the app gets the same files from lexicon-source/ beside it). Small lexicons on purpose: the
  * stories' smoke pass walks every story, and a course of seven hundred lexemes is slow to lay out.
@@ -100,8 +99,8 @@ const lexiconStory = (id: string, orthography: string, view: DataView, opened?: 
 
 /** An affix (uz's dative), open: its entry with its allomorphs in both scripts, its bundle lexeme, the words that carry it. */
 export const LexiconAffix: Story = lexiconStory("uz", "uz-Latn/standard", "lexicon", "lexeme:dat");
-/** A word with a pinned form (grc echo "have": its participle ἔχον, which the rules do not give yet), open: its spelling, what the bundle keeps, how its sentences write it. */
-export const LexiconForms: Story = lexiconStory("grc", "grc-Grek/polytonic", "lexicon", "lexeme:echo");
+/** A word with listed forms (grc οἶδα "know", a perfect used as a present: οἶσθα, εἰδέναι, εἰδώς), open: its spelling, what the bundle keeps, how its sentences write it. */
+export const LexiconForms: Story = lexiconStory("grc", "grc-Grek/polytonic", "lexicon", "lexeme:oida");
 /**
  * The lexicon filtered (apc), its filters open: bound lexemes with Case=Dat whose entries store
  * allomorphs (the dative clitics la-1sg, la-2ms). Facets of both kinds chosen, counts beside each value.

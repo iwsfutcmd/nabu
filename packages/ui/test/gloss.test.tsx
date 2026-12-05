@@ -78,9 +78,10 @@ describe("a tapped word's dialog (ADR 0157)", () => {
 
   it("lists no forms for a word the course writes in one form only", () => {
     const hbo = loadCourse("hbo");
-    const html = render(<Content course={hbo} tap={tapOf(hbo, "lexeme:gan")} />);
+    // A name no rule inflects, written אַבְרָהָם only (every hbo noun has a paradigm since 2026-12-05, gan too).
+    const html = render(<Content course={hbo} tap={tapOf(hbo, "lexeme:avraham")} />);
     expect(html).toContain("data-gloss-id");
-    expect(html).not.toContain('data-gloss-forms="lexeme:gan"');
+    expect(html).not.toContain('data-gloss-forms="lexeme:avraham"');
   });
 
   it("names whose forms a table lists where the word writes several lexemes with forms (es échale: echar + le)", () => {
