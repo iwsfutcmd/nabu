@@ -3699,6 +3699,10 @@ export interface Condition {
    * For an allomorph's `before`: what it stands before (the rest of its token, as realised) begins with what this pattern matches ({K}: a letter of the notation's set K).
    */
   readonly startsIn?: string;
+  /**
+   * For an allomorph's `before`: `startsIn`, `endsIn`, `starts` and `ends` read the next word as written, never the rest of its token, so it holds only at the token's end (hbo מָה, מֶה, מַה by the letter after it: JM § 37c). Without it they read the rest of the token alone.
+   */
+  readonly nextWord?: true;
   readonly feats?: UdFeatures8;
   /**
    * Of an allomorph or a rewrite: the token writes each of these lexemes (ADR 0158: a rule where lexemes meet). arb's case vowel is nothing in a word with the dual's or the sound plural's ending, which says the case itself.
@@ -3771,6 +3775,10 @@ export interface Condition1 {
    * For an allomorph's `before`: what it stands before (the rest of its token, as realised) begins with what this pattern matches ({K}: a letter of the notation's set K).
    */
   readonly startsIn?: string;
+  /**
+   * For an allomorph's `before`: `startsIn`, `endsIn`, `starts` and `ends` read the next word as written, never the rest of its token, so it holds only at the token's end (hbo מָה, מֶה, מַה by the letter after it: JM § 37c). Without it they read the rest of the token alone.
+   */
+  readonly nextWord?: true;
   readonly feats?: UdFeatures8;
   /**
    * Of an allomorph or a rewrite: the token writes each of these lexemes (ADR 0158: a rule where lexemes meet). arb's case vowel is nothing in a word with the dual's or the sound plural's ending, which says the case itself.
@@ -3804,6 +3812,10 @@ export interface Condition2 {
    * For an allomorph's `before`: what it stands before (the rest of its token, as realised) begins with what this pattern matches ({K}: a letter of the notation's set K).
    */
   readonly startsIn?: string;
+  /**
+   * For an allomorph's `before`: `startsIn`, `endsIn`, `starts` and `ends` read the next word as written, never the rest of its token, so it holds only at the token's end (hbo מָה, מֶה, מַה by the letter after it: JM § 37c). Without it they read the rest of the token alone.
+   */
+  readonly nextWord?: true;
   readonly feats?: UdFeatures8;
   /**
    * Of an allomorph or a rewrite: the token writes each of these lexemes (ADR 0158: a rule where lexemes meet). arb's case vowel is nothing in a word with the dual's or the sound plural's ending, which says the case itself.
@@ -4299,7 +4311,7 @@ export interface Rewrite {
    */
   readonly unstress?: boolean;
   /**
-   * Where it holds only of a span whose first letter is the nucleus this many syllables before the stressed one (0 the stressed, 1 the pretonic, 2 the propretonic), as the notation's `stress` reads it: after the stress rule (`accent: stress`) has placed it.
+   * Where it holds only of a span whose first letter is the nucleus this many syllables before the stressed one (0 the stressed, 1 the pretonic, 2 the propretonic), as the notation's `stress` reads it: after the stress rule (`accent: stress`) has placed it. A span whose first letter is no nucleus (a shewa's: hbo לְ) stands one syllable before the next nucleus.
    */
   readonly beforeStress?: number;
   readonly when?: Condition3;
@@ -4330,6 +4342,10 @@ export interface Condition3 {
    * For an allomorph's `before`: what it stands before (the rest of its token, as realised) begins with what this pattern matches ({K}: a letter of the notation's set K).
    */
   readonly startsIn?: string;
+  /**
+   * For an allomorph's `before`: `startsIn`, `endsIn`, `starts` and `ends` read the next word as written, never the rest of its token, so it holds only at the token's end (hbo מָה, מֶה, מַה by the letter after it: JM § 37c). Without it they read the rest of the token alone.
+   */
+  readonly nextWord?: true;
   readonly feats?: UdFeatures8;
   /**
    * Of an allomorph or a rewrite: the token writes each of these lexemes (ADR 0158: a rule where lexemes meet). arb's case vowel is nothing in a word with the dual's or the sound plural's ending, which says the case itself.

@@ -392,7 +392,7 @@
         "after": { "$ref": "#/$defs/Context" },
         "at": { "type": "string", "enum": ["start", "end"] },
         "unstress": { "description": "It takes the stress marks off what it matched rather than moving them onto what it writes, so the stress rule places the stress afresh (hbo: a segolate's stem before an ending, נַ֫עַל, נַעֲלְךָ).", "type": "boolean" },
-        "beforeStress": { "description": "Where it holds only of a span whose first letter is the nucleus this many syllables before the stressed one (0 the stressed, 1 the pretonic, 2 the propretonic), as the notation's `stress` reads it: after the stress rule (`accent: stress`) has placed it.", "type": "integer", "minimum": 0 },
+        "beforeStress": { "description": "Where it holds only of a span whose first letter is the nucleus this many syllables before the stressed one (0 the stressed, 1 the pretonic, 2 the propretonic), as the notation's `stress` reads it: after the stress rule (`accent: stress`) has placed it. A span whose first letter is no nucleus (a shewa's: hbo לְ) stands one syllable before the next nucleus.", "type": "integer", "minimum": 0 },
         "when": {
           "description": "Where it holds only of some words: of a token whose base lexeme and cell this holds of (a realisation rule's `when`: pos, feats, class, ends, starts, endsIn).",
           "$ref": "#/$defs/Condition"
@@ -443,6 +443,10 @@
           "description": "For an allomorph's `before`: what it stands before (the rest of its token, as realised) begins with what this pattern matches ({K}: a letter of the notation's set K).",
           "type": "string",
           "minLength": 1
+        },
+        "nextWord": {
+          "description": "For an allomorph's `before`: `startsIn`, `endsIn`, `starts` and `ends` read the next word as written, never the rest of its token, so it holds only at the token's end (hbo מָה, מֶה, מַה by the letter after it: JM § 37c). Without it they read the rest of the token alone.",
+          "const": true
         },
         "feats": {
           "description": "It has these feature values.",

@@ -8908,61 +8908,6 @@
       "note": "Constructed (no token of the course writes it): טוֹבוֹת (JM § 89)."
     },
     {
-      "id": "realise/hbo/preposition/article/s.03.2",
-      "op": "realise-token",
-      "args": {
-        "lang": "hbo",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:be"
-          },
-          {
-            "lexeme": "lexeme:gan",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:sg"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "בְ+גַ֫ן",
-          "status": "given",
-          "steps": [
-            {
-              "rule": "rule:hbo-stress"
-            }
-          ],
-          "alternatives": [
-            {
-              "form": "בַ+גָּ֫ן",
-              "steps": [
-                {
-                  "rule": "rule:hbo-article",
-                  "branch": "double"
-                },
-                {
-                  "rule": "rule:hbo-article",
-                  "branch": "qamets"
-                },
-                {
-                  "rule": "rule:hbo-preposition",
-                  "branch": "article"
-                },
-                {
-                  "rule": "rule:hbo-stress"
-                }
-              ]
-            }
-          ]
-        }
-      },
-      "note": "s.03.2: the course writes בַּגָּן, the article unlisted: בְּ's free allomorph with it (בְ+הַ), then the article's doubling and בְּ's contraction with it (JM § 35e)."
-    },
-    {
       "id": "realise/hbo/preposition/yod",
       "op": "realise-token",
       "args": {
@@ -8990,25 +8935,6 @@
             {
               "rule": "rule:hbo-preposition",
               "branch": "yod"
-            }
-          ],
-          "alternatives": [
-            {
-              "form": "לָ+יְבֵ֫מֶת",
-              "steps": []
-            },
-            {
-              "form": "לַ+יְּבֵ֫מֶת",
-              "steps": [
-                {
-                  "rule": "rule:hbo-article",
-                  "branch": "double"
-                },
-                {
-                  "rule": "rule:hbo-preposition",
-                  "branch": "article"
-                }
-              ]
             }
           ]
         }
@@ -13001,6 +12927,242 @@
         }
       },
       "note": "לְמַעַן, the conjunction as one word."
+    },
+    {
+      "id": "realise/hbo/article/unwritten",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:be"
+          },
+          {
+            "lexeme": "lexeme:ha"
+          },
+          {
+            "lexeme": "lexeme:gan",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "בַ+גָּ֫ן",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-article",
+              "branch": "double"
+            },
+            {
+              "rule": "rule:hbo-article",
+              "branch": "qamets"
+            },
+            {
+              "rule": "rule:hbo-preposition",
+              "branch": "article"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "בַּגָּן baggān (Gn 3:8): the token lists the article, which the preposition's vowel writes (rule:hbo-article; JM § 35e; the owner, 2026-12-06: no free form of the preposition)."
+    },
+    {
+      "id": "realise/hbo/construct-i/2ms",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:av",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-2ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אָבִ֫+יךָ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "אָבִיךָ ʾāḇîḵā (Ex 20:12): father and brother take -î- before the singular suffixes (class construct-i; JM § 98; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/mah/before-ayin-qamets",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:mah",
+            "base": true
+          }
+        ],
+        "nextText": "עָשִׂיתָ"
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "מֶ֫ה",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "מֶה עָשִׂיתָ meh ʿāśîṯā (Gn 3:13): מֶה before a guttural with qamets (JM § 37c; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/mah/before-alef",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:mah",
+            "base": true
+          }
+        ],
+        "nextText": "אַרְצֶךָ"
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "מָ֫ה",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "מָה אַרְצֶךָ mâ (Jon 1:8): מָה before א and ר (JM § 37c; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/mah/doubling",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:mah",
+            "base": true
+          }
+        ],
+        "nextText": "זֹּאת"
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "מַ֫ה",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "מַה־זֹּאת mah-zzōṯ (Gn 3:13): מַה, doubling the next letter (JM § 37c; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/preposition/pretonic",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:le"
+          },
+          {
+            "lexeme": "lexeme:shuv",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:inf"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "לָ+שׁוּ֫ב",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            },
+            {
+              "rule": "rule:hbo-preposition",
+              "branch": "pretonic"
+            }
+          ]
+        }
+      },
+      "note": "לָשׁוּב lāšûḇ: לְ is לָ before an infinitive's stressed syllable (rule:hbo-preposition, branch pretonic; JM § 103b; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/pause/akh",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:le",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sfx-2ms"
+          }
+        ],
+        "context": [
+          "pause"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "לָ֫+ךְ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-pause",
+              "branch": "akh"
+            }
+          ]
+        }
+      },
+      "note": "לָךְ lāḵ (Ex 20:12, at silluq): in pause a one-letter preposition's -ḵā is -āḵ (rule:hbo-pause, branch akh; JM § 103d; REVIEW)."
     }
   ]
 }

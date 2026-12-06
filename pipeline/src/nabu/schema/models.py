@@ -1894,6 +1894,12 @@ class Condition(BaseModel):
             min_length=1,
         ),
     ] = None
+    nextWord: Annotated[
+        Literal[True] | None,
+        Field(
+            description="For an allomorph's `before`: `startsIn`, `endsIn`, `starts` and `ends` read the next word as written, never the rest of its token, so it holds only at the token's end (hbo מָה, מֶה, מַה by the letter after it: JM § 37c). Without it they read the rest of the token alone."
+        ),
+    ] = None
     feats: Annotated[UdFeatures | None, Field(description="It has these feature values.")] = None
     with_: Annotated[
         list[LexemeId] | None,
@@ -4926,7 +4932,7 @@ class Rewrite(BaseModel):
     beforeStress: Annotated[
         int | None,
         Field(
-            description="Where it holds only of a span whose first letter is the nucleus this many syllables before the stressed one (0 the stressed, 1 the pretonic, 2 the propretonic), as the notation's `stress` reads it: after the stress rule (`accent: stress`) has placed it.",
+            description="Where it holds only of a span whose first letter is the nucleus this many syllables before the stressed one (0 the stressed, 1 the pretonic, 2 the propretonic), as the notation's `stress` reads it: after the stress rule (`accent: stress`) has placed it. A span whose first letter is no nucleus (a shewa's: hbo לְ) stands one syllable before the next nucleus.",
             ge=0,
         ),
     ] = None

@@ -152,16 +152,16 @@ cells and paradigms.
   other language's allomorphs name these keys, so nothing else changes.
 - **E7, `Allomorph.free`**: chg's, one implementation (chg built the same key alongside): never chosen; each one whose
   conditions hold gives the token an alternative, its other allomorphs chosen again around it (`freeOf`, `choose`).
-  hbo's uses: the preposition with the unlisted article; לָ before a stressed syllable; the pausal -āya. The merge
+  hbo's uses: the pausal -āya (the preposition with an unlisted article and לָ before a stressed syllable were
+  uses until 2026-12-06: "Irregulars to a minimum"). The merge
   dropped hbo's own pass (one place swapped, nothing chosen again) and its string alternatives for chg's
   `{form, steps}`; the hbo vectors were rewritten to that shape, their forms unchanged.
 - Vectors on zz for each (22). `pnpm codegen` regenerated packages/schema and the Pydantic models.
 
 ## Where the course and the rules part (the course stands; each is pinned or a free variant)
 
-- **The article after בְּ, לְ, כְּ is unlisted** in about 80 tokens (בַּגָּן, לָאוֹר: the token lists `be` and `gan`
-  only). Modelled as the preposition's free allomorph with the article (בְ+הַ), after which the article's rules
-  apply. Listing `ha` with an empty surface (ADR 0136) would make it a rule.
+- **The article after בְּ, לְ, כְּ** was unlisted in about 80 tokens and a free allomorph of the preposition; since
+  2026-12-06 every such token lists `ha` with an empty surface (ADR 0136) and the article's rules give it.
 - **Cells that name less than the form**: the jussive and cohortative cells name no person (`Aspect=Imp,
   Mood=Jus`), so no prefix can be chosen (pinned, 14; three forms of יָרֵא in one cell); אֶחָד, שְׁנַיִם tokens name no
   gender (אַחַת, שְׁתַּיִם beside them); שְׂחוֹק (an infinitive) and the vocative אָבִי (its suffix unlisted) name nothing;
@@ -268,7 +268,7 @@ unaccounted).
   the weqatal imperfective and future, 2026-11-29); `qatal` and `yiqtol` as zeros beside the vavs; `pl`, `du`, `cons` with no form of their own.
 - Every rule above, and the notation's two decisions: the shewa is one sign; a word's first begadkefat is written
   without its dagesh, the spelling's to add.
-- The pause rules and their two classes (below), and whether the unlisted article should be listed (80 tokens).
+- The pause rules and their two classes (below). The unlisted article is listed now (2026-12-06).
 - The jussive and cohortative cells: name the person, or accept them as pinned.
 - The free spellings: `spirant`, `dagesh-conjunctive` and `waw-before-stress` accept a pointing the context decides.
 - The 77 spelling-only copies prune kept; the regularised הָלַךְ forms; paradigm cells no token writes are the rules'
@@ -584,3 +584,26 @@ The lexicon's last 19 pinned forms were free variants. **Pinned: 0**; 3,325 toke
   Pentateuch's ketiv הִוא (qere hîʾ); נָעֳמִי and אָנִיָּה, where the Codex writes the qamets hatuf as qamets; יַחְדָּו
   beside יַחַד; and רֹעֵה, a participle in construct (Gn 4:2), which the course does not name (`cons` does not merge
   onto a participle): when it does, the construct's -ēh can be a rule. Every one REVIEW.
+
+## Irregulars to a minimum (2026-12-06)
+
+The owner's A to D ("A-D all look solid"). Listed tokens 227 to 177; tokens given only by a free variant 101 to 3.
+Every one REVIEW; vectors `realise/hbo/article/unwritten`, `construct-i/2ms`, `mah/*`, `preposition/pretonic`,
+`pause/akh`.
+
+- **A, the article listed:** the 85 tokens where בְּ, לְ, כְּ write the article (בַּגָּן, לָאִישׁ) list `{lexeme: ha,
+  surface: ''}`; `n` and `head` renumbered. The prepositions' free allomorphs with the article are gone. u15's story
+  question lost a distractor (אֲדָמָה, whose token now lists the article: no other feminine noun is written with a bare
+  בְּ by then), REVIEW.
+- **B, אָב and אָח (JM § 98):** class `construct-i`, its -î- written by the singular suffixes' first allomorph (אָבִיךָ,
+  אָחִיו); their listed forms are gone.
+- **C, מָה (JM § 37c):** chosen by the next word as written (`before: {nextWord: true, startsIn}`: a condition that says so reads the
+  next word's letters, at the token's end only): מֶה before ח and before ה or ע with
+  qamets, מָה before א and ר, else מַה. The engine gained the next word's text (`RealiseOptions.nextText`, core-cli
+  `nextText`; the compiler passes the next token's surface where only space parts them, as it passes `next`).
+- **D, לָ before a stressed syllable (JM § 103b):** `rule:hbo-preposition|pretonic`, a rewrite onto an infinitive
+  (לָשׁוּב), never a free form. `beforeStress` now counts a first letter that is no nucleus (the shewa) as one syllable
+  before the next nucleus. The pausal לָךְ (Ex 20:12, silluq; its token labelled pause) is
+  `rule:hbo-pause|akh`: a one-letter preposition's -ḵā is -āḵ in pause (JM § 103d).
+- Left listed (177): the jussive and cohortative cells, הָלַךְ's few, the free forms above, the suffixed prepositions'
+  stems and the nouns' irregular plurals and constructs (`nabu forms ../courses/hbo` lists each).

@@ -1303,6 +1303,11 @@ def _token_sites(ctx: Ctx, units: list[Unit]) -> list[lexical_forms.Site]:
                 if not spaced or spaced[i]
                 else None
             )
+            following_text = (
+                next((str(u.surface) for u, w in tokens[i + 1 :] if w), None)
+                if following is not None
+                else None
+            )
             marked = _marked_of(ctx, orth, t.surface, t.vocalized)
             # Its contexts: its own (pause, nesiga), and bound where a pinned reading binds it to
             # the next word (the scheme's `bound` mark: a maqaf).
@@ -1337,6 +1342,7 @@ def _token_sites(ctx: Ctx, units: list[Unit]) -> list[lexical_forms.Site]:
                     context,
                     ctx.merged.get(id(t)),
                     readings,
+                    following_text,
                 )
             )
 

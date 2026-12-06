@@ -334,6 +334,9 @@ class Site:
     #: whose reading the form is): (that orthography, the reading), each checked against what the
     #: form spells there (`form.reading`).
     readings: tuple[tuple[str, str], ...] = ()
+    #: The next token as written, where `following` is given: what an allomorph's textual `before`
+    #: reads where nothing follows in the token (hbo מָה before א).
+    following_text: str | None = None
 
     @property
     def key(self) -> str:
@@ -479,6 +482,8 @@ def check_tokens(
         }
         if site.following is not None:
             request["next"] = site.following
+        if site.following_text is not None:
+            request["nextText"] = site.following_text
         if site.context:
             request["context"] = list(site.context)
         words = phrase_words(entry)

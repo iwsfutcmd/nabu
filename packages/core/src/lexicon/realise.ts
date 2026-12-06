@@ -150,6 +150,12 @@ export interface RealiseOptions {
   /** The base lexeme of the word after the token, where a lexeme's allomorph is chosen by it (`before: {pos}`). */
   readonly next?: string;
   /**
+   * The word after the token as written (its surface), where a lexeme's allomorph is chosen by its letters: an
+   * allomorph's textual `before` (`startsIn`, `starts`) reads it where nothing follows in the token (hbo מָה before
+   * א, מֶה before עָ: JM § 37c).
+   */
+  readonly nextText?: string;
+  /**
    * The contexts the token stands in, which are no feature values (hbo: pause, nesiga, bound by a
    * maqaf): a rewrite whose `when` names a `context` holds only of a token in it.
    */
@@ -850,7 +856,17 @@ const rewrite = (lang: CompiledLanguage, units: readonly Unit[], base: Lexeme, c
     if (rw === undefined) continue;
     // A rewrite tied to the stress: its span starts on the nucleus that many syllables before the stressed one.
     const distance = rw.beforeStress === undefined || lang.stress === undefined ? undefined : syllablesBeforeStress(current, lang.stress);
-    const startHolds = rw.beforeStress === undefined ? undefined : (i: number): boolean => distance?.get(firstLetter(current, i)) === rw.beforeStress;
+    // A span that starts on a letter of no nucleus (a shewa's: hbo לְ) stands one syllable before the next nucleus.
+    const startHolds =
+      rw.beforeStress === undefined
+        ? undefined
+        : (i: number): boolean => {
+            const at = firstLetter(current, i);
+            const own = distance?.get(at);
+            if (own !== undefined) return own === rw.beforeStress;
+            const next = [...(distance?.keys() ?? [])].filter((n) => n > at).sort((x, y) => x - y)[0];
+            return next !== undefined && (distance?.get(next) ?? -2) + 1 === rw.beforeStress;
+          };
     const applied = applyRewrite(rw, current, lang.notation, startHolds);
     if (applied.matched) steps.push(rw.branch === undefined ? { rule: rw.id } : { rule: rw.id, branch: rw.branch });
     current = applied.units;
@@ -909,18 +925,27 @@ interface TokenBase {
   readonly of?: Lexeme;
 }
 
+/** The word after a token: its base lexeme (`RealiseOptions.next`) and its letters as written (`nextText`). */
+interface NextWord {
+  readonly lexeme?: Lexeme;
+  readonly units?: readonly Unit[];
+}
+
 /**
  * Whether a condition on what stands beside an allomorph holds. Of the text beside it in its token
  * (`units`: what it follows, for `after`, or stands before, for `before`): `endsIn`, `startsIn`,
- * `ends`, `starts`. Of the word beside it (`word`: for `before`, the next word's base lexeme, where
+ * `ends`, `starts`; with `nextWord`, of the next word as written (`nextText`) at the token's end. Of the word beside it (`word`: for `before`, the next word's base lexeme, where
  * nothing follows in the token): `pos`, `class`, `own`. Of the token's base (`base`): `feats`, its cell's
  * values (a suffix's series by its noun's number: hbo -ay, -êḵā); and, given its lexeme (for `after`,
  * of a lexeme that follows the base), `pos`, `class` (a preposition's suffixes) and `own`, the values
  * it has of itself (a Slovak noun's ending by its gender and animacy, which an agreeing word's cell has
  * too, brought by its lexemes). `context` never.
  */
-const contextHolds = (lang: CompiledLanguage, c: Condition, units: readonly Unit[], word: Lexeme | undefined, base?: TokenBase): boolean => {
+const contextHolds = (lang: CompiledLanguage, c: Condition, beside: readonly Unit[], next: NextWord | undefined, base?: TokenBase): boolean => {
   const textual = c.endsIn !== undefined || c.startsIn !== undefined || c.ends !== undefined || c.starts !== undefined;
+  // `nextWord`: the next word as written, and only where nothing follows in the token.
+  const units = c.nextWord === true ? (beside.length === 0 ? (next?.units ?? []) : []) : beside;
+  const word = next?.lexeme;
   if (textual && units.length === 0) return false;
   if (c.endsIn !== undefined) {
     const p = lang.patterns.get(c.endsIn);
@@ -933,7 +958,7 @@ const contextHolds = (lang: CompiledLanguage, c: Condition, units: readonly Unit
   const text = textOf(units);
   if (c.ends !== undefined && !text.endsWith(c.ends.normalize("NFC"))) return false;
   if (c.starts !== undefined && !text.startsWith(c.starts.normalize("NFC"))) return false;
-  const subject = base?.lexeme ?? (units.length > 0 ? undefined : word);
+  const subject = base?.lexeme ?? (beside.length > 0 ? undefined : word);
   if (c.pos !== undefined && (subject === undefined || subject.pos !== c.pos)) return false;
   // The base's stated class counts only with blocking on (a learner regularising akbar says akbara); the next word's always.
   const passedOver = base?.blocking === false && subject === base.lexeme;
@@ -952,7 +977,7 @@ const contextHolds = (lang: CompiledLanguage, c: Condition, units: readonly Unit
  * only where this lexeme follows it, for `after`); `base` of the base lexeme's own lexical form
  * (`formHolds`), on either side.
  */
-const allomorphHolds = (lang: CompiledLanguage, a: Allomorph, preceding: readonly Unit[], following: readonly Unit[], next?: Lexeme, base?: TokenBase): boolean =>
+const allomorphHolds = (lang: CompiledLanguage, a: Allomorph, preceding: readonly Unit[], following: readonly Unit[], next?: NextWord, base?: TokenBase): boolean =>
   (a.after === undefined || contextHolds(lang, a.after, preceding, undefined, base)) &&
   (a.before === undefined || contextHolds(lang, a.before, following, following.length === 0 ? next : undefined, base === undefined ? undefined : { cell: base.cell, ...(base.lexemes !== undefined && { lexemes: base.lexemes }) })) &&
   (a.base === undefined || (base?.of !== undefined && formHolds(lang, a.base, base.of)));
@@ -965,7 +990,7 @@ const conditioned = (a: Allomorph): boolean => a.after !== undefined || a.before
  * conditions all hold (`allomorphHolds`); else the one with no condition. A free allomorph is never
  * chosen (`freeOf` gives it).
  */
-const chosenAllomorph = (lang: CompiledLanguage, lexeme: Lexeme, preceding: readonly Unit[], following: readonly Unit[], next?: Lexeme, base?: TokenBase): Allomorph | undefined => {
+const chosenAllomorph = (lang: CompiledLanguage, lexeme: Lexeme, preceding: readonly Unit[], following: readonly Unit[], next?: NextWord, base?: TokenBase): Allomorph | undefined => {
   const all = (lexeme.allomorphs ?? []).filter((a) => (a.form !== undefined || a.none === true) && a.free !== true);
   const holds = (a: Allomorph): boolean => conditioned(a) && allomorphHolds(lang, a, preceding, following, next, base);
   return all.find(holds) ?? all.find((a) => !conditioned(a));
@@ -976,20 +1001,20 @@ const chosenAllomorph = (lang: CompiledLanguage, lexeme: Lexeme, preceding: read
  * lexeme's own form. An allomorph that is none (`none`: a defective paradigm, sk's plural-only nouns'
  * singular) gives no form, and the word cannot be made.
  */
-const allomorphOf = (lang: CompiledLanguage, lexeme: Lexeme, preceding: readonly Unit[], following: readonly Unit[], next?: Lexeme, base?: TokenBase): string | undefined => {
+const allomorphOf = (lang: CompiledLanguage, lexeme: Lexeme, preceding: readonly Unit[], following: readonly Unit[], next?: NextWord, base?: TokenBase): string | undefined => {
   const found = chosenAllomorph(lang, lexeme, preceding, following, next, base);
   if (found?.none === true) return undefined;
   return found?.form ?? (typeof lexeme.form === "string" ? lexeme.form : undefined);
 };
 
 /** A circumfix's part before the base (`prefix`: bar's participle g-…-t), where its chosen allomorph has one. */
-const prefixOf = (lang: CompiledLanguage, lexeme: Lexeme, preceding: readonly Unit[], following: readonly Unit[], next?: Lexeme, base?: TokenBase): readonly Unit[] => {
+const prefixOf = (lang: CompiledLanguage, lexeme: Lexeme, preceding: readonly Unit[], following: readonly Unit[], next?: NextWord, base?: TokenBase): readonly Unit[] => {
   const found = chosenAllomorph(lang, lexeme, preceding, following, next, base);
   return found?.none === true || found?.prefix === undefined ? [] : unitsOf(found.prefix);
 };
 
 /** A lexeme's free allomorphs whose conditions hold where it stands (a writer's other forms of it there). */
-const freeOf = (lang: CompiledLanguage, lexeme: Lexeme, preceding: readonly Unit[], following: readonly Unit[], next?: Lexeme, base?: TokenBase): readonly string[] =>
+const freeOf = (lang: CompiledLanguage, lexeme: Lexeme, preceding: readonly Unit[], following: readonly Unit[], next?: NextWord, base?: TokenBase): readonly string[] =>
   (lexeme.allomorphs ?? []).flatMap((a) => (a.free === true && a.form !== undefined && allomorphHolds(lang, a, preceding, following, next, base) ? [a.form] : []));
 
 /** Whether a lexeme has an allomorph with a form chosen by what follows it. */
@@ -1638,7 +1663,9 @@ export const realiseToken = (lang: CompiledLanguage, given: readonly WrittenLexe
     if (lexeme === undefined) return err({ kind: "unknown-lexeme", lexeme: w.lexeme });
     lexemes.push(lexeme);
   }
-  const next = options.next === undefined ? undefined : lang.lexemes.get(lexemeId(options.next));
+  const nextLexeme = options.next === undefined ? undefined : lang.lexemes.get(lexemeId(options.next));
+  const next: NextWord | undefined =
+    nextLexeme === undefined && options.nextText === undefined ? undefined : { ...(nextLexeme !== undefined && { lexeme: nextLexeme }), ...(options.nextText !== undefined && { units: unitsOf(options.nextText.normalize("NFC")) }) };
   // A word the token writes beside its base, given values there and with no allomorph to choose
   // (es buscarlos: lo in the plural), is realised in them as a word of its own, then joined.
   const partOptions: RealiseOptions = {
@@ -1712,7 +1739,7 @@ export const realiseToken = (lang: CompiledLanguage, given: readonly WrittenLexe
    * What stands after place k in the token: the next piece that writes something (a zero writes nothing, so what follows
    * it is what follows: chg's šajarahʾ before nom ∅ and the ezafe), or the next word's base where none does.
    */
-  const after = (pieces: readonly (readonly Unit[])[], k: number): { readonly units: readonly Unit[]; readonly next: Lexeme | undefined } => {
+  const after = (pieces: readonly (readonly Unit[])[], k: number): { readonly units: readonly Unit[]; readonly next: NextWord | undefined } => {
     for (let j = k + 1; j < written.length; j++) if ((pieces[j] as readonly Unit[]).length > 0) return { units: pieces[j] as readonly Unit[], next: undefined };
     return { units: [], next };
   };

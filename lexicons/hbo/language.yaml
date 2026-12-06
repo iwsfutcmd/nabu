@@ -212,6 +212,7 @@ classes:
 - {id: segolate-i, pos: NOUN, notes: {en: 'REVIEW: a segolate whose first vowel is tsere (שֵׁ֫בֶט, יְבֵ֫מֶת): its stem is CiCC before an ending (שִׁבְטְךָ, יְבִמְתֵּךְ: JM § 96Ab): stated per noun.'}}
 - {id: short-tsere, pos: NOUN, notes: {en: 'REVIEW: a monosyllable whose tsere was a short i (בֵּן < *bin-, שֵׁם < *šim-): before an ending a shewa (בְּנִי, בְּנוֹ, שְׁמִי), and before a shewa hireq closing the syllable (בִּנְךָ, שִׁמְךָ: JM § 96Ab): stated per noun.'}}
 - {id: construct-same, pos: NOUN, notes: {en: 'REVIEW: a noun whose construct singular is its absolute: a monosyllable whose vowel does not reduce, or a segolate (קוֹל, שֵׁם, אֶרֶץ: JM § 92): stated per noun.'}}
+- {id: construct-i, pos: NOUN, notes: {en: 'REVIEW: father and brother (אָב, אָח; JM § 98, nos. 1-2, and חָם): -î- before the singular suffixes (אָבִיךָ, אָחִיו, אָבִינוּ), the old genitive vowel: the suffixes'' own forms after the class.'}}
 - {id: qere-adonay, pos: PROPN, notes: {en: 'REVIEW: יְהוָה, read ʾădōnāy (its qere): a prefix takes the vowel it would before אֲדֹנָי and the yod no shewa (לַיהוָה, בַּיהוָה, וַיהוָה; ADR 0084).'}}
 # A verb's root class: the first that holds, never stored (docs/lexical-forms/apc.md, 'A verb's form'; JM §§ 68-82).
 rootClasses:
@@ -572,6 +573,8 @@ phonology:
 - {id: 'rule:hbo-feminine-plural', when: {pos: NOUN}, find: ".{QAM}ה+ו\u05B9ת", at: end, to: ".∅+ו\u05B9ת"}
 - {id: 'rule:hbo-feminine-plural', when: {pos: ADJ}, find: ".{QAM}ה+ו\u05B9ת", at: end, to: ".∅+ו\u05B9ת"}
 # In pause, -ḵā after a shewa is -éḵā, its stress on the helping segol (עַבְדֶּ֫ךָ beside עַבְדְּךָ: JM § 32; REVIEW).
+# In pause a one-letter preposition's -ḵā is -āḵ (לְךָ, לָ֑ךְ; JM § 103d). REVIEW.
+- {id: 'rule:hbo-pause', branch: akh, when: {context: pause, pos: ADP}, find: "{L}{SHV}+ך{QAM}", at: end, after: ["#", "#{L}*+"], to: "{L}\u05B8\u05AB+ך\u05B0"}
 - {id: 'rule:hbo-pause', branch: ekha, when: {context: pause}, find: "{L}{SHV}+ך{QAM}", at: end, to: "{L}\u05B6\u05AB+ך\u05B8"}
 # The construct (JM §§ 92-97; Lambdin § 74): a word said with the next, unstressed of its own. Its plural's -îm and its
 # dual's -ayim are -ê, a feminine's -â is -at; then (after the stress) a stressed qamets in a closed last syllable is
@@ -620,6 +623,9 @@ phonology:
 - {id: 'rule:hbo-pause', branch: hithpael, when: {context: pause-minor, pos: VERB}, find: "{L}{TSE}{L}", at: end, after: ["ת{SHV}{L}{PAT}"], to: "{L}\u05B7{L}"}
 - {id: 'rule:hbo-pause', branch: hithpael, when: {context: pause, pos: VERB}, find: "{L}{TSE}{L}", at: end, after: ["ת{SHV}{L}{PAT}"], to: "{L}\u05B8{L}"}
 - {id: 'rule:hbo-stress', accent: stress}
+# לְ is לָ before an infinitive's stressed syllable (JM § 103b: לָשׁוּב, לָבוֹא, לָלֶ֫דֶת, לָטַ֫עַת; the owner, 2026-12-06:
+# a rule, never a free form). REVIEW.
+- {id: 'rule:hbo-preposition', branch: pretonic, when: {feats: {VerbForm: Inf}}, beforeStress: 1, find: "ל\u05B0", before: "+", to: "ל\u05B8"}
 # Nesiga and pause (JM §§ 31c, 32; Lambdin § 37): the stress drawn back one syllable before a word stressed on its
 # first (`context: nesiga`: קָ֫רָא לָיְלָה), and in pause in a few words (class pause-retract: אָ֫תָּה, אָנֹ֫כִי); in pause
 # a stressed patah lengthens to qamets (מָ֫יִם, תִּרְצָח), and a segolate's segol too (חָ֫רֶב, זָ֫רַע; never

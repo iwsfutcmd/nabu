@@ -28,6 +28,7 @@ lexemes:
   - {spelled: {hbo-Hebr/tiberian: [אֲדֹנִ]}}
 - id: lexeme:ah
   pos: NOUN
+  classes: [construct-i]
   gloss: {en: brother}
   notes: {en: 'With suffixes it is אָחִי- ʾāḥî-: אָחִי ''my brother'', אָחִיךָ ''your brother'', אָחִיו ''his brother''. Plural אַחִים ʾaḥîm.'}
   form: אָח
@@ -36,9 +37,6 @@ lexemes:
   - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [אַחֶי]}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 98, no. 2 (p. 292): with suffixes the construct's stem אֲחִי-; the plural אַחִים, its patah before a virtual doubling (REVIEW)
   - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [אַחַ]}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 98, no. 2 (p. 292): with suffixes the construct's stem אֲחִי-; the plural אַחִים, its patah before a virtual doubling (REVIEW)
   - {feats: {Number: Plur}, form: אַחִים, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 98, no. 2 (p. 292): with suffixes the construct's stem אֲחִי-; the plural אַחִים, its patah before a virtual doubling (REVIEW)
-  - {feats: {Number: Sing}, form: אָחִי, before: {startsIn: "ך"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 98, no. 2 (p. 292): with suffixes the construct's stem אֲחִי-; the plural אַחִים, its patah before a virtual doubling (REVIEW)
-  - {feats: {Number: Sing}, form: אָחִי, before: {startsIn: "ך\u05B8"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 98, no. 2 (p. 292): with suffixes the construct's stem אֲחִי-; the plural אַחִים, its patah before a virtual doubling (REVIEW)
-  - {feats: {Number: Sing}, form: אָחִי, before: {startsIn: "ـ"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 98, no. 2 (p. 292): with suffixes the construct's stem אֲחִי-; the plural אַחִים, its patah before a virtual doubling (REVIEW)
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [אָחִי]}}
 - id: lexeme:ahar
@@ -223,14 +221,11 @@ lexemes:
   spelled: {hbo-Hebr/tiberian: [אַתֶּם]}
 - id: lexeme:av
   pos: NOUN
+  classes: [construct-i]
   gloss: {en: father}
   notes: {en: 'With suffixes אָבִי- ʾāḇî-: אָבִי ''my father'', אָבִיךָ ''your father''.'}
   form: אָב
   spelled: {hbo-Hebr/tiberian: [אָב]}
-  forms:
-  - {feats: {Number: Sing}, form: אָבִי, status: listed, statement: {author: 'llm:claude@provisional', status: draft}, free: true}  # JM § 98, no. 1 (p. 292): with suffixes the construct's stem אֲבִי-, its qamets kept before the stress (REVIEW)
-  allomorphs:
-  - {spelled: {hbo-Hebr/tiberian: [אָבִי]}}
 - id: lexeme:avraham
   pos: PROPN
   gloss: {en: Abraham}
@@ -349,7 +344,6 @@ lexemes:
   spelled: {hbo-Hebr/tiberian: [בְּ]}
   allomorphs:
   - {form: "ב", before: {startsIn: "ـ"}}  # bare before a suffix that brings its own vowel: בּוֹ (JM § 103b)
-  - {form: "ב\u05B0+ה\u05B7", free: true}  # REVIEW: with the article, which the token does not list (JM § 35e; docs/rules/hbo.md)
 - id: lexeme:beer
   pos: NOUN
   feats: {Gender: Fem}
@@ -1145,8 +1139,6 @@ lexemes:
   notes: {en: 'כְּ kə- is written on its noun: כַּיּוֹם ''like the day''. כַּאֲשֶׁר kaʾăšer: ''as, just as''.'}
   form: כְ
   spelled: {hbo-Hebr/tiberian: [כְּ]}
-  allomorphs:
-  - {form: "כ\u05B0+ה\u05B7", free: true}  # REVIEW: with the article, which the token does not list (JM § 35e; docs/rules/hbo.md)
 - id: lexeme:kemo
   pos: ADP
   gloss: {en: 'like, as (with suffixes: כָּמוֹךָ ''like you, as yourself'')'}
@@ -1229,8 +1221,6 @@ lexemes:
   spelled: {hbo-Hebr/tiberian: [לְ]}
   allomorphs:
   - {form: "ל", before: {startsIn: "ـ"}}  # bare before a suffix that brings its own vowel: לוֹ (JM § 103b)
-  - {form: "ל\u05B8", free: true}  # REVIEW: qamets before a stressed syllable (לָשׁוּב, לָלֶדֶת: JM § 103b), which the text does not mark
-  - {form: "ל\u05B0+ה\u05B7", free: true}  # REVIEW: with the article, which the token does not list (JM § 35e; docs/rules/hbo.md)
 - id: lexeme:lemaan
   pos: SCONJ
   gloss: {en: 'so that, in order that; for the sake of'}
@@ -1290,10 +1280,11 @@ lexemes:
   gloss: {en: 'what? (מַה־, also מֶה)'}
   form: מָה
   spelled: {hbo-Hebr/tiberian: [מָה]}
-  forms:
-  - {form: מָה, status: listed, statement: {author: 'llm:claude@provisional', status: draft}, free: true}  # JM § 37c (pp. 106-107): מַה־ before a word it doubles, מָה before a guttural or in pause, מֶה before ח, ה, ע with qamets (REVIEW)
-  - {form: מַה, status: listed, statement: {author: 'llm:claude@provisional', status: draft}, free: true}  # JM § 37c (pp. 106-107): מַה־ before a word it doubles, מָה before a guttural or in pause, מֶה before ח, ה, ע with qamets (REVIEW)
-  - {form: מֶה, status: listed, statement: {author: 'llm:claude@provisional', status: draft}, free: true}  # JM § 37c (pp. 106-107): מַה־ before a word it doubles, מָה before a guttural or in pause, מֶה before ח, ה, ע with qamets (REVIEW)
+  allomorphs:  # JM § 37c (pp. 106-107), by the next word's first letter; joined by maqaf, מַה־ (its doubling the next word's). REVIEW
+  - {form: מֶה, before: {nextWord: true, startsIn: "ח*"}}  # מֶה חָטָאתִי
+  - {form: מֶה, before: {nextWord: true, startsIn: "[הע]\u05B8"}}  # מֶה עָשִׂיתָ: before ה or ע with qamets
+  - {form: מָה, before: {nextWord: true, startsIn: "[אר]*"}}  # מָה אַרְצֶךָ
+  - {form: מַה}  # מַה־זֹּאת, מַה תְּבַקֵּשׁ
 - id: lexeme:mahar
   pos: VERB
   gloss: {en: 'to hurry, do quickly (piel)'}
@@ -1948,6 +1939,7 @@ lexemes:
   feats: {Number: Plur, Person: '1', PronType: Prs}
   gloss: {en: 'our; us (the suffix -ēnû, -nû)'}
   allomorphs:
+  - {form: "ـ\u05B4ינ\u05A4ו\u05BC", after: {class: construct-i, feats: {Number: Sing}}, spelled: {hbo-Hebr/tiberian: [ינו]}}  # אָבִינוּ (JM § 98, nos. 1-2). REVIEW
   - {form: "ـ\u05B5ינ\u05A4ו\u05BC", after: {class: plural-series}}  # עָלֵינוּ (the plural noun's series: JM § 103m, P1)
   - {form: "ـ\u05B5ינ\u05A4ו\u05BC", after: {pos: NOUN, feats: {Number: 'Dual,Plur'}}}  # the plural noun's own series (JM § 94, P1: דְּבָרֶיךָ)
   - {form: "ـ\u05B5ינ\u05A4ו\u05BC", after: {class: plural-only}}  # a noun plural of itself, as God (אֱלֹהֶיךָ)
@@ -1963,6 +1955,7 @@ lexemes:
   selects: [impf-s, inf-s, ptc-s, impv-s]  # a verb's stem before a suffix that begins with a vowel where its conjugation has one, else the conjugation's own (JM § 61-62)
   gloss: {en: 'my; me (the suffix -î, -nî)'}
   allomorphs:
+  - {form: "ـ\u05B4י", after: {class: construct-i, feats: {Number: Sing}}}  # אָבִי, אָחִי: the -î- of father and brother (JM § 98, nos. 1-2). REVIEW
   - {form: "ـ\u05B7נ\u05B4\u05A4י", after: {pos: VERB, endsIn: "{CLOSE}", with: ['lexeme:perf-3ms']}, spelled: {hbo-Hebr/tiberian: [ני]}}  # the perfect's -anî after a consonant (JM § 61d, P2)
   - {form: "ـ\u05B7נ\u05B4\u05A4י", after: {pos: VERB, endsIn: "א", with: ['lexeme:perf-3ms']}, spelled: {hbo-Hebr/tiberian: [ני]}}  # the same after a quiescent alef (JM § 78: הִשִּׁיאַנִי)
   - {form: "ـ\u05B5נ\u05B4\u05A4י", after: {pos: VERB, endsIn: "{CLOSE}", feats: {VerbForm: Fin}}, spelled: {hbo-Hebr/tiberian: [ני]}}  # the imperfect's and the imperative's -ēnî (JM § 61d, P2)
@@ -1990,6 +1983,7 @@ lexemes:
   selects: [impf-s, inf-s, ptc-s, impv-s]  # a verb's stem before a suffix that begins with a vowel where its conjugation has one, else the conjugation's own (JM § 61-62)
   gloss: {en: 'your; you (said to a woman: the suffix -ēḵ, -ḵ)'}
   allomorphs:
+  - {form: "ـ\u05B4יך", after: {class: construct-i, feats: {Number: Sing}}, spelled: {hbo-Hebr/tiberian: [יך]}}  # אָבִיךְ, אָחִיךְ (JM § 98, nos. 1-2). REVIEW
   - {form: "ـ\u05B5ך", after: {pos: VERB, endsIn: "{CLOSE}"}, spelled: {hbo-Hebr/tiberian: [ך]}}  # a verb's -ēḵ (JM § 61d)
   - {form: "ـ\u05B5ך", after: {pos: VERB, endsIn: "א"}, spelled: {hbo-Hebr/tiberian: [ך]}}  # the same after a quiescent alef (JM § 78: הִשִּׁיאַנִי)
   - {form: "ـ\u05B7\u05ABי\u05B4ך", after: {class: plural-series}}  # אֵלַיִךְ (the plural noun's series: JM § 103m, P1)
@@ -2022,6 +2016,7 @@ lexemes:
   selects: [inf-s, ptc-s, impf-c]  # the infinitive's and participle's stem before a suffix where they have one, else the conjugation's own (JM § 61-62); the imperfect keeps its own before -ḵā (rule:hbo-heavy-suffix)
   gloss: {en: 'your; you (said to a man: the suffix -ḵā)'}
   allomorphs:
+  - {form: "ـ\u05B4יך\u05B8\u05A4", after: {class: construct-i, feats: {Number: Sing}}, spelled: {hbo-Hebr/tiberian: [יך]}}  # אָבִיךָ, אָחִיךָ (JM § 98, nos. 1-2). REVIEW
   - {form: "ـ\u05B6יך\u05B8\u05A4", after: {class: plural-series}}  # אֵלֶיךָ (the plural noun's series: JM § 103m, P1)
   - {form: "ـ\u05B6יך\u05B8\u05A4", after: {pos: NOUN, feats: {Number: 'Dual,Plur'}}}  # the plural noun's own series (JM § 94, P1: דְּבָרֶיךָ)
   - {form: "ـ\u05B6יך\u05B8\u05A4", after: {class: plural-only}}  # a noun plural of itself, as God (אֱלֹהֶיךָ)
@@ -2072,6 +2067,7 @@ lexemes:
   selects: [impf-s, inf-s, ptc-s, impv-s]  # a verb's stem before a suffix that begins with a vowel where its conjugation has one, else the conjugation's own (JM § 61-62)
   gloss: {en: 'his; him (the suffix -ô, -w, -hû)'}
   allomorphs:
+  - {form: "ـ\u05B4יו", after: {class: construct-i, feats: {Number: Sing}}, spelled: {hbo-Hebr/tiberian: [יו]}}  # אָבִיו, אָחִיו (JM § 98, nos. 1-2). REVIEW
   - {form: "ـו\u05B9", after: {pos: VERB, endsIn: "{CLOSE}", with: ['lexeme:perf-3ms']}, spelled: {hbo-Hebr/tiberian: [ו]}}  # the perfect's -ô (JM § 61d)
   - {form: "ـו\u05B9", after: {pos: VERB, endsIn: "א", with: ['lexeme:perf-3ms']}, spelled: {hbo-Hebr/tiberian: [ו]}}  # the same after a quiescent alef (JM § 78: הִשִּׁיאַנִי)
   - {form: "ـ\u05B5ה\u05A4ו\u05BC", after: {pos: VERB, endsIn: "{CLOSE}", feats: {VerbForm: Fin}}, spelled: {hbo-Hebr/tiberian: [הו]}}  # the imperfect's and the imperative's -ēhû (JM § 61d, P2)

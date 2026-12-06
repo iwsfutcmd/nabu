@@ -85,8 +85,12 @@ mr 1,064, sk 1,185, uz 2; lzh, tok, yue none.
   (2026-12-06, the owner's A, B, C and bi). A: the case words merge onto a pronoun, one form each (si, i, ce, suwe end in
   an unstable n, class `unstable-n`; n as m before b; bi's and be's stems min-, men- listed); B: the -su commands are class `imp-su`; C: a noun's final n drops before the plural (a
   rewrite); bi (there is) a lexeme of its own, `bi.ex` (docs/rules/mnc.md). Left: the pronoun stems min-, men- (126),
-  jimbi, jembi, ombi, gajimbi, bahambi, bimbi's bisi-. The generator's specs in the library (nabu/notes/mnc/generator)
+  jimbi, jembi, gajimbi, bahambi, bimbi's bisi-. The generator's specs in the library (nabu/notes/mnc/generator)
   are stale for these tokens.
+- **hbo** (explainer https://claude.ai/artifact/a68cbab0-da36-45d7-b170-a62e6d9d9249): 269 to 177 listed tokens
+  (2026-12-06): הָלַךְ states `i-yod`; the owner's A to D: the article listed in its tokens, אָב/אָח class `construct-i`,
+  מָה chosen by the next word (`nextText`), לָ before a stressed syllable a rule; free variants 101 to 3
+  (docs/rules/hbo.md, "Irregulars to a minimum").
 
 ## The owner's answers (2026-12-04)
 
