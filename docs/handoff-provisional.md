@@ -82,9 +82,9 @@ mr 1,064, sk 1,185, uz 2; lzh, tok, yue none.
 
 - **mnc** (plan page https://claude.ai/artifact/84639fd5-5db6-4207-b5e2-c37428d6e086; every word split:
   https://claude.ai/artifact/MnG2eXqJjyUoxu4drchfUN): 560 to 144 listed tokens, listed lines in the lexicon 76 to 14
-  (2026-12-06, the owner's A, B, C and bi). A: the case words merge onto a pronoun (class `n-oblique`, bi's and be's
-  stems mi-, me- listed); B: the -su commands are class `imp-su`; C: a noun's final n drops before the plural (a
-  rewrite); bi (there is) a lexeme of its own, `bi.ex` (docs/rules/mnc.md). Left: the pronoun stems mi-, me- (124),
+  (2026-12-06, the owner's A, B, C and bi). A: the case words merge onto a pronoun, one form each (si, i, ce, suwe end in
+  an unstable n, class `unstable-n`; n as m before b; bi's and be's stems min-, men- listed); B: the -su commands are class `imp-su`; C: a noun's final n drops before the plural (a
+  rewrite); bi (there is) a lexeme of its own, `bi.ex` (docs/rules/mnc.md). Left: the pronoun stems min-, men- (126),
   jimbi, jembi, ombi, gajimbi, bahambi, bimbi's bisi-. The generator's specs in the library (nabu/notes/mnc/generator)
   are stale for these tokens.
 

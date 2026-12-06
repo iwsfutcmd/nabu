@@ -7,9 +7,9 @@
 # genehe gene- and -he), the question's -o merged outside it; a noun of a person may take the plural. The case
 # markers are words of their own (i, be, de, ci, deri: Gorelova pp. 175-176, 216, "written separately"), so a noun
 # takes no case; a personal or demonstrative pronoun writes its case as one word with it (mini, mimbe, erebe), so there
-# the case words merge onto it (Gorelova pp. 216-219, tables 7 and 8): bi + i is mi-ni, ere + be is ere-be. The personal
-# pronouns' oblique stem ends in n (class n-oblique: si-nde, si-mbe with n as m before b); bi and be change their first
-# letter too (mi-, me-: a listed stem).
+# the case words merge onto it (Gorelova pp. 216-219, tables 7 and 8): bi + i is min-i, ere + be is ere-be. si, i,
+# ce and suwe end in an unstable n (sin, in, cen, suwen: class unstable-n), not written at the end of the word (si,
+# sin-de); n is written m before b (sim-be). bi and be take min-, men- before their case (a listed stem).
 # Vowel harmony (Gorelova pp. 95-96): a suffix's vowel follows the stem's first vowel (a, o, ū: -ha, -ra; e: -he,
 # -re; o alone: -ho, -ro); a stem with only i and u is lexical (bi-he, ji-he, but aci-ha), and a stem ending in i or u
 # takes -re (taci-ha but taci-re). The classes say what the stem's letters cannot.
@@ -53,7 +53,7 @@ classes:
 - {id: ke, pos: VERB, gloss: {en: 'a verb whose perfect participle is -ke (jeke, duleke, tucike)'}, notes: {en: 'REVIEW: Gorelova p. 256.'}}
 - {id: ko, pos: VERB, gloss: {en: 'a verb whose perfect participle is -ko'}, notes: {en: 'REVIEW: Gorelova p. 256.'}}
 - {id: imp-su, pos: VERB, gloss: {en: 'a verb whose command is -su (gaisu, baisu, bisu, takasu)'}, notes: {en: 'REVIEW: Gorelova p. 298.'}}
-- {id: n-oblique, pos: PRON, gloss: {en: 'a pronoun whose case forms take n (sini, sinde, simbe, sinci)'}, notes: {en: 'REVIEW: Gorelova p. 216: si, i, ce, suwe; bi and be (mini, meni) with their stems mi-, me-.'}}
+- {id: unstable-n, pos: PRON, gloss: {en: 'a pronoun whose stem ends in an n not written at the end of the word (si, sin-de)'}, notes: {en: 'REVIEW: Gorelova p. 216: si, i, ce, suwe (sini, sinde, simbe, sinci); the unstable n of Manchu and Mongolic.'}}
 - {id: pl-sa, pos: NOUN, gloss: {en: 'a noun whose plural is -sa (niyalmasa, ambasa)'}, notes: {en: 'REVIEW: Gorelova pp. 134-136.'}}
 - {id: pl-se, pos: NOUN, gloss: {en: 'a noun whose plural is -se'}, notes: {en: 'REVIEW: Gorelova pp. 134-136.'}}
 - {id: pl-si, pos: NOUN, gloss: {en: 'a noun whose plural is -si (hahasi, hehesi)'}, notes: {en: 'REVIEW: Gorelova pp. 134-136.'}}
@@ -82,6 +82,11 @@ labels:
 # eigete; ejen, ejete; eyun, eyute). She says "in some words": every noun in -n she gives drops it. REVIEW.
 phonology:
 - {id: 'rule:mnc-n-drop', when: {feats: {Number: Plur}}, find: "n+", to: "+"}
+# An unstable n is not written at the end of the word: sin, si; sin + de, sinde (Gorelova p. 216). REVIEW.
+- {id: 'rule:mnc-unstable-n', when: {class: unstable-n}, find: "n", at: end, to: ""}
+# n is written m before b, wherever two pieces of a word meet so: sin + be, simbe; min + be, mimbe (Gorelova
+# p. 216; the script writes no nb inside a word). REVIEW.
+- {id: 'rule:mnc-mb', find: "n+b", to: "m+b"}
 # Möllendorff's letters as Norman writes them: ū is the back u, š sh, ž zh; ng one letter. A loan letter is marked
 # with an apostrophe (k' g' h' ts' c'y). i̱ (i with a macron below) is the genitive's i, which the script writes
 # apart in the shape i has inside a word (U+1873 U+180B).

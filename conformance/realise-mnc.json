@@ -1,5 +1,5 @@
 {
- "$comment": "Manchu's merges (docs/rules/mnc.md; lexicons/mnc/language.yaml, lexemes.yaml): realise/mnc runs mnc's own lexicon, a vector per allomorph of the verb's suffixes (by vowel harmony and class, Gorelova pp. 95-96, 256), the stems a suffix selects (ojo-, jide-, jete-), the listed forms (baha, jio), bi as a lexeme of its own, the plural's n dropped, the -su commands (class imp-su), the case words merged onto a pronoun (mini, sinde, erei; class n-oblique, bi's stem mi-), the question's -o outside the verb's form and the plural, with `spellings: false` as the compiler's token check asks; each from a form the course writes. First written by the course's generator (vectors.py), edited since: read the diff.",
+ "$comment": "Manchu's merges (docs/rules/mnc.md; lexicons/mnc/language.yaml, lexemes.yaml): realise/mnc runs mnc's own lexicon, a vector per allomorph of the verb's suffixes (by vowel harmony and class, Gorelova pp. 95-96, 256), the stems a suffix selects (ojo-, jide-, jete-), the listed forms (baha, jio), bi as a lexeme of its own, the plural's n dropped, the -su commands (class imp-su), the case words merged onto a pronoun (mini, sinde, simbe, erei; the unstable n of si, i, ce, suwe, n as m before b, bi's stem min-), the question's -o outside the verb's form and the plural, with `spellings: false` as the compiler's token check asks; each from a form the course writes. First written by the course's generator (vectors.py), edited since: read the diff.",
  "vectors": [
   {
    "id": "realise/mnc/incomplete",
@@ -1208,11 +1208,11 @@
    "expected": {
     "ok": true,
     "value": {
-     "form": "mi+ni",
+     "form": "min+i",
      "status": "listed"
     }
    },
-   "note": "A pronoun writes its case as one word: the case word merges onto it, after the oblique stem mi- with n (class n-oblique): mini."
+   "note": "bi takes the stem min- before its case (listed, Gorelova p. 216), the genitive's i after it: mini."
   },
   {
    "id": "realise/mnc/pron/acc",
@@ -1233,14 +1233,14 @@
    "expected": {
     "ok": true,
     "value": {
-     "form": "mi+mbe",
+     "form": "mim+be",
      "status": "listed"
     }
    },
-   "note": "The accusative after the oblique stem: mi + mbe, mimbe."
+   "note": "min- + be, n written m before b (rule:mnc-mb): mimbe."
   },
   {
-   "id": "realise/mnc/pron/n-oblique/dat",
+   "id": "realise/mnc/pron/unstable-n/dat",
    "op": "realise-token",
    "args": {
     "lang": "mnc",
@@ -1258,14 +1258,14 @@
    "expected": {
     "ok": true,
     "value": {
-     "form": "si+nde",
+     "form": "sin+de",
      "status": "given"
     }
    },
-   "note": "si, i, ce, suwe take n before their case (Gorelova p. 216): sinde."
+   "note": "si is sin, its n unstable (class unstable-n): kept before the case word, sinde."
   },
   {
-   "id": "realise/mnc/pron/n-oblique/acc",
+   "id": "realise/mnc/pron/unstable-n/acc",
    "op": "realise-token",
    "args": {
     "lang": "mnc",
@@ -1283,11 +1283,11 @@
    "expected": {
     "ok": true,
     "value": {
-     "form": "suwe+mbe",
+     "form": "suwem+be",
      "status": "given"
     }
    },
-   "note": "n as m before b: suwembe."
+   "note": "suwen + be, the n written m before b: suwembe."
   },
   {
    "id": "realise/mnc/pron/gen/vowel",
@@ -1410,6 +1410,28 @@
     }
    },
    "note": "The question's -o after it: bio."
+  },
+  {
+   "id": "realise/mnc/pron/unstable-n/nom",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:si",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "si",
+     "status": "given"
+    }
+   },
+   "note": "An unstable n is not written at the end of the word (rule:mnc-unstable-n): sin, si."
   }
  ]
 }
