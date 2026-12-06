@@ -12038,6 +12038,142 @@
       "note": "וַיִּקַּח wayyiqqaḥ: the I-nun imperfect (JM § 72j). REVIEW."
     },
     {
+      "id": "realise/hbo/stated-class/halakh/impv",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:halakh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:impv"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "לֶך",
+          "status": "listed",
+          "free": [
+            "לֵך",
+            "לְכָה"
+          ],
+          "steps": []
+        }
+      },
+      "note": "לֵךְ lēḵ, the I-yod imperative, beside לֶךְ and לְכָה: three free forms, the cell's own (JM § 75g, 48d). REVIEW."
+    },
+    {
+      "id": "realise/hbo/stated-class/halakh/yiqtol",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-1cs"
+          },
+          {
+            "lexeme": "lexeme:halakh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:yiqtol"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אֵ+לֵ֫כ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "אֵלֵךְ ʾēlēḵ: the I-yod imperfect (JM § 75g). REVIEW."
+    },
+    {
+      "id": "realise/hbo/stated-class/halakh/wayyiqtol",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:wayyiqtol"
+          },
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:halakh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "וַ+יֵּ֫+לֶכ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-wayyiqtol",
+              "branch": "double"
+            }
+          ]
+        }
+      },
+      "note": "וַיֵּלֶךְ wayyḗleḵ: the I-yod short form, its stress drawn back (JM § 75g, 47). REVIEW."
+    },
+    {
+      "id": "realise/hbo/stated-class/halakh/perfect",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:halakh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:qatal"
+          },
+          {
+            "lexeme": "lexeme:perf-3fs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "הָלְכָ֫+ה",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "הָלְכָה hālḵâ: the perfect stays the sound verb's (JM § 75g). REVIEW."
+    },
+    {
       "id": "realise/hbo/wayyiqtol/i-yod-iii-alef",
       "op": "realise-token",
       "args": {

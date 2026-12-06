@@ -513,6 +513,10 @@ Tokens by a pinned form: 121 before, 76 after (all verbs); none unaccounted.
   give, and before that class (core `stemOf`; passed over with blocking off, as rules pass stated classes over).
   לָקַח states `i-nun`: its lamed is assimilated as a I-nun verb's nun (JM § 72j), so קַח, קְחוּ, וַיִּקַּח and
   קַחַת are the I-nun templates' and its five listed forms are gone. The compiler takes a root class id there.
+- הָלַךְ states `i-yod` (2026-12-06): JM § 75g, "inflected like a פ״ו verb" outside its perfect and participle, so
+  יֵלֵךְ, אֵלֵךְ, וַיֵּלֶךְ, לֵךְ, לְכוּ and לֶכֶת are the I-yod templates' and sixteen listed forms are gone. Left listed:
+  the imperative's free forms (לֵךְ beside לֶךְ־ and לְכָה: a cell's free forms are its own), the 3fp וַתֵּלַכְנָה (its
+  patah) and לֶכְתְּ- before a suffix (the I-yod infinitive's is שִׁבְתְּ-). Listed tokens 269 to 227.
 - The short wayyiqtols JM § 79i (p. 191) gives as each verb's own are listed as stems, never whole words, so the vav
   and its doubling stay the rules': וַיְהִי (ـְהִי), וַיַּרְא (ـַרְא), וַיֵּבְךְּ and וַתֵּבְךְּ (ـֵבְךּ), each for the
   cells without an ending.
