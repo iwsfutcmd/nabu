@@ -252,12 +252,12 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠮᡳᠨᡩᡝ ᠵᡳᡥᠠ ᠪᡳ᠉
-      tokens: [{surface: ᠮᡳᠨᡩᡝ, lexeme: bi, feats: {Case: Dat}, readings: {mollendorff: minde}}, {surface: ᠵᡳᡥᠠ, lexeme: jiha, readings: {mollendorff: jiha}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true},
+      tokens: [{surface: ᠮᡳᠨᡩᡝ, lexemes: [{lexeme: bi, surface: ᠮᡳ, base: true}, {lexeme: de, surface: ᠨᡩᡝ}], readings: {mollendorff: minde}}, {surface: ᠵᡳᡥᠠ, lexeme: jiha, readings: {mollendorff: jiha}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true},
             {lexeme: impf}], readings: {mollendorff: bi}}]
       reverse: ᠮᡳᠨᡩᡝ ᠵᡳᡥᠠ ᠪᡳ
     mnc-Latn/mollendorff:
       text: minde jiha bi.
-      tokens: [{surface: minde, lexeme: bi, feats: {Case: Dat}}, {surface: jiha, lexeme: jiha}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      tokens: [{surface: minde, lexemes: [{lexeme: bi, surface: mi, base: true}, {lexeme: de, surface: nde}]}, {surface: jiha, lexeme: jiha}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
       reverse: minde jiha bi
   translations:
     en: |-
@@ -269,12 +269,12 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠮᡳᠨᡩᡝ ᠮᠣᡵᡳᠨ ᠠᡴᡡ᠉
-      tokens: [{surface: ᠮᡳᠨᡩᡝ, lexeme: bi, feats: {Case: Dat}, readings: {mollendorff: minde}}, {surface: ᠮᠣᡵᡳᠨ, lexeme: morin, readings: {mollendorff: morin}}, {surface: ᠠᡴᡡ, lexeme: akū, readings: {
+      tokens: [{surface: ᠮᡳᠨᡩᡝ, lexemes: [{lexeme: bi, surface: ᠮᡳ, base: true}, {lexeme: de, surface: ᠨᡩᡝ}], readings: {mollendorff: minde}}, {surface: ᠮᠣᡵᡳᠨ, lexeme: morin, readings: {mollendorff: morin}}, {surface: ᠠᡴᡡ, lexeme: akū, readings: {
             mollendorff: akū}}]
       reverse: ᠮᡳᠨᡩᡝ ᠮᠣᡵᡳᠨ ᠠᡴᡡ
     mnc-Latn/mollendorff:
       text: minde morin akū.
-      tokens: [{surface: minde, lexeme: bi, feats: {Case: Dat}}, {surface: morin, lexeme: morin}, {surface: akū, lexeme: akū}]
+      tokens: [{surface: minde, lexemes: [{lexeme: bi, surface: mi, base: true}, {lexeme: de, surface: nde}]}, {surface: morin, lexeme: morin}, {surface: akū, lexeme: akū}]
       reverse: minde morin akū
   translations:
     en: |-
@@ -304,11 +304,11 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᡳᠨᡳ ᡤᡝᠪᡠ ᡥᡡᡨᡠᡵᡳ᠉
-      tokens: [{surface: ᡳᠨᡳ, lexeme: i, feats: {Case: Gen}, readings: {mollendorff: ini}}, {surface: ᡤᡝᠪᡠ, lexeme: gebu, readings: {mollendorff: gebu}}, {surface: ᡥᡡᡨᡠᡵᡳ, lexeme: hūturi, readings: {mollendorff: Hūturi}}]
+      tokens: [{surface: ᡳᠨᡳ, lexemes: [{lexeme: i, surface: ᡳ, base: true}, {lexeme: i.gen, surface: ᠨᡳ}], readings: {mollendorff: ini}}, {surface: ᡤᡝᠪᡠ, lexeme: gebu, readings: {mollendorff: gebu}}, {surface: ᡥᡡᡨᡠᡵᡳ, lexeme: hūturi, readings: {mollendorff: Hūturi}}]
       reverse: ᡳᠨᡳ ᡤᡝᠪᡠ ᡥᡡᡨᡠᡵᡳ
     mnc-Latn/mollendorff:
       text: ini gebu Hūturi.
-      tokens: [{surface: ini, lexeme: i, feats: {Case: Gen}}, {surface: gebu, lexeme: gebu}, {surface: Hūturi, lexeme: hūturi}]
+      tokens: [{surface: ini, lexemes: [{lexeme: i, surface: i, base: true}, {lexeme: i.gen, surface: ni}]}, {surface: gebu, lexeme: gebu}, {surface: Hūturi, lexeme: hūturi}]
       reverse: ini gebu Hūturi
   translations:
     en: (Her name is|Her name's|She is|She's) Hūturi.
@@ -359,10 +359,10 @@ stories:
         mnc-Mong/standard:
           text: ᡝᡵᡝ ᡝᡶᡝᠨ ᠰᠠᡳᠨ᠉ ᡝᡵᡝᠪᡝ ᡤᠠᡳᠰᡠ᠉
           tokens: [{surface: ᡝᡵᡝ, lexeme: ere, readings: {mollendorff: ere}}, {surface: ᡝᡶᡝᠨ, lexeme: efen, readings: {mollendorff: efen}}, {surface: ᠰᠠᡳᠨ, lexeme: sain, readings: {mollendorff: sain}},
-            {surface: ᡝᡵᡝᠪᡝ, lexeme: ere, feats: {Case: Acc}, readings: {mollendorff: erebe}}, {surface: ᡤᠠᡳᠰᡠ, lexemes: [{lexeme: gaimbi, base: true}, {lexeme: imp}], readings: {mollendorff: gaisu}}]
+            {surface: ᡝᡵᡝᠪᡝ, lexemes: [{lexeme: ere, surface: ᡝᡵᡝ, base: true}, {lexeme: be.acc, surface: ᠪᡝ}], readings: {mollendorff: erebe}}, {surface: ᡤᠠᡳᠰᡠ, lexemes: [{lexeme: gaimbi, surface: ᡤᠠᡳ, base: true}, {lexeme: imp, surface: ᠰᡠ}], readings: {mollendorff: gaisu}}]
         mnc-Latn/mollendorff:
           text: ere efen sain. erebe gaisu!
-          tokens: [{surface: ere, lexeme: ere}, {surface: efen, lexeme: efen}, {surface: sain, lexeme: sain}, {surface: erebe, lexeme: ere, feats: {Case: Acc}}, {surface: gaisu, lexemes: [{lexeme: gaimbi,
+          tokens: [{surface: ere, lexeme: ere}, {surface: efen, lexeme: efen}, {surface: sain, lexeme: sain}, {surface: erebe, lexemes: [{lexeme: ere, surface: ere, base: true}, {lexeme: be.acc, surface: be}]}, {surface: gaisu, lexemes: [{lexeme: gaimbi,
                   base: true}, {lexeme: imp}]}]
       translations:
         en: This bread is good. Take this!
@@ -371,11 +371,11 @@ stories:
       forms:
         mnc-Mong/standard:
           text: ᠮᡳᠨᡩᡝ ᠵᡳᡥᠠ ᠠᡴᡡ᠉
-          tokens: [{surface: ᠮᡳᠨᡩᡝ, lexeme: bi, feats: {Case: Dat}, readings: {mollendorff: minde}}, {surface: ᠵᡳᡥᠠ, lexeme: jiha, readings: {mollendorff: jiha}}, {surface: ᠠᡴᡡ, lexeme: akū, readings: {
+          tokens: [{surface: ᠮᡳᠨᡩᡝ, lexemes: [{lexeme: bi, surface: ᠮᡳ, base: true}, {lexeme: de, surface: ᠨᡩᡝ}], readings: {mollendorff: minde}}, {surface: ᠵᡳᡥᠠ, lexeme: jiha, readings: {mollendorff: jiha}}, {surface: ᠠᡴᡡ, lexeme: akū, readings: {
                 mollendorff: akū}}]
         mnc-Latn/mollendorff:
           text: minde jiha akū.
-          tokens: [{surface: minde, lexeme: bi, feats: {Case: Dat}}, {surface: jiha, lexeme: jiha}, {surface: akū, lexeme: akū}]
+          tokens: [{surface: minde, lexemes: [{lexeme: bi, surface: mi, base: true}, {lexeme: de, surface: nde}]}, {surface: jiha, lexeme: jiha}, {surface: akū, lexeme: akū}]
       translations:
         en: I have no money.
   - choose:
@@ -391,11 +391,11 @@ stories:
       forms:
         mnc-Mong/standard:
           text: ᠰᡳᠨᡩᡝ ᠵᡳᡥᠠ ᠠᡴᡡ ᠨᡳᠣ᠉
-          tokens: [{surface: ᠰᡳᠨᡩᡝ, lexeme: si, feats: {Case: Dat}, readings: {mollendorff: sinde}}, {surface: ᠵᡳᡥᠠ, lexeme: jiha, readings: {mollendorff: jiha}}, {surface: ᠠᡴᡡ, lexeme: akū, readings: {
+          tokens: [{surface: ᠰᡳᠨᡩᡝ, lexemes: [{lexeme: si, surface: ᠰᡳ, base: true}, {lexeme: de, surface: ᠨᡩᡝ}], readings: {mollendorff: sinde}}, {surface: ᠵᡳᡥᠠ, lexeme: jiha, readings: {mollendorff: jiha}}, {surface: ᠠᡴᡡ, lexeme: akū, readings: {
                 mollendorff: akū}}, {surface: ᠨᡳᠣ, lexeme: nio, readings: {mollendorff: nio}}]
         mnc-Latn/mollendorff:
           text: sinde jiha akū nio?
-          tokens: [{surface: sinde, lexeme: si, feats: {Case: Dat}}, {surface: jiha, lexeme: jiha}, {surface: akū, lexeme: akū}, {surface: nio, lexeme: nio}]
+          tokens: [{surface: sinde, lexemes: [{lexeme: si, surface: si, base: true}, {lexeme: de, surface: nde}]}, {surface: jiha, lexeme: jiha}, {surface: akū, lexeme: akū}, {surface: nio, lexeme: nio}]
       translations:
         en: You have no money?
   - line:
@@ -403,12 +403,12 @@ stories:
       forms:
         mnc-Mong/standard:
           text: ᠠᡴᡡ᠉ ᠮᡳᠨᡳ ᠠᠮᠠ ᡩᡝ ᠵᡳᡥᠠ ᠪᡳ᠉
-          tokens: [{surface: ᠠᡴᡡ, lexeme: akū, readings: {mollendorff: akū}}, {surface: ᠮᡳᠨᡳ, lexeme: bi, feats: {Case: Gen}, readings: {mollendorff: mini}}, {surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}},
+          tokens: [{surface: ᠠᡴᡡ, lexeme: akū, readings: {mollendorff: akū}}, {surface: ᠮᡳᠨᡳ, lexemes: [{lexeme: bi, surface: ᠮᡳ, base: true}, {lexeme: i.gen, surface: ᠨᡳ}], readings: {mollendorff: mini}}, {surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}},
             {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠵᡳᡥᠠ, lexeme: jiha, readings: {mollendorff: jiha}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {
                 mollendorff: bi}}]
         mnc-Latn/mollendorff:
           text: akū. mini ama de jiha bi.
-          tokens: [{surface: akū, lexeme: akū}, {surface: mini, lexeme: bi, feats: {Case: Gen}}, {surface: ama, lexeme: ama}, {surface: de, lexeme: de}, {surface: jiha, lexeme: jiha}, {surface: bi, lexemes: [
+          tokens: [{surface: akū, lexeme: akū}, {surface: mini, lexemes: [{lexeme: bi, surface: mi, base: true}, {lexeme: i.gen, surface: ni}]}, {surface: ama, lexeme: ama}, {surface: de, lexeme: de}, {surface: jiha, lexeme: jiha}, {surface: bi, lexemes: [
                 {lexeme: bimbi, base: true}, {lexeme: impf}]}]
       translations:
         en: No. My father has money.
@@ -417,11 +417,11 @@ stories:
       forms:
         mnc-Mong/standard:
           text: ᠰᡳᠨᡳ ᠠᠮᠠ ᠠᡳᠪᡳᡩᡝ ᠪᡳ᠉
-          tokens: [{surface: ᠰᡳᠨᡳ, lexeme: si, feats: {Case: Gen}, readings: {mollendorff: sini}}, {surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᠠᡳᠪᡳᡩᡝ, lexeme: aibi, feats: {Case: Dat},
+          tokens: [{surface: ᠰᡳᠨᡳ, lexemes: [{lexeme: si, surface: ᠰᡳ, base: true}, {lexeme: i.gen, surface: ᠨᡳ}], readings: {mollendorff: sini}}, {surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᠠᡳᠪᡳᡩᡝ, lexemes: [{lexeme: aibi, surface: ᠠᡳᠪᡳ, base: true}, {lexeme: de, surface: ᡩᡝ}],
               readings: {mollendorff: aibide}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
         mnc-Latn/mollendorff:
           text: sini ama aibide bi?
-          tokens: [{surface: sini, lexeme: si, feats: {Case: Gen}}, {surface: ama, lexeme: ama}, {surface: aibide, lexeme: aibi, feats: {Case: Dat}}, {surface: bi, lexemes: [{lexeme: bimbi, base: true},
+          tokens: [{surface: sini, lexemes: [{lexeme: si, surface: si, base: true}, {lexeme: i.gen, surface: ni}]}, {surface: ama, lexeme: ama}, {surface: aibide, lexemes: [{lexeme: aibi, surface: aibi, base: true}, {lexeme: de, surface: de}]}, {surface: bi, lexemes: [{lexeme: bimbi, base: true},
                 {lexeme: impf}]}]
       translations:
         en: Where is your father?
@@ -430,11 +430,11 @@ stories:
       forms:
         mnc-Mong/standard:
           text: ᠠᠮᠠ ᡨᡠᠪᠠᡩᡝ ᠪᡳ᠉
-          tokens: [{surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᡨᡠᠪᠠᡩᡝ, lexeme: tuba, feats: {Case: Dat}, readings: {mollendorff: tubade}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi,
+          tokens: [{surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᡨᡠᠪᠠᡩᡝ, lexemes: [{lexeme: tuba, surface: ᡨᡠᠪᠠ, base: true}, {lexeme: de, surface: ᡩᡝ}], readings: {mollendorff: tubade}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi,
                   base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
         mnc-Latn/mollendorff:
           text: ama tubade bi.
-          tokens: [{surface: ama, lexeme: ama}, {surface: tubade, lexeme: tuba, feats: {Case: Dat}}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+          tokens: [{surface: ama, lexeme: ama}, {surface: tubade, lexemes: [{lexeme: tuba, surface: tuba, base: true}, {lexeme: de, surface: de}]}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
       translations:
         en: Father is over there.
   - choose:

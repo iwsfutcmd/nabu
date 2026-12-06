@@ -70,10 +70,6 @@ lexemes:
   form: ai
   citation: {Case: Nom}
   spelled: {mnc-Mong/standard: [ᠠᡳ], mnc-Latn/mollendorff: [ai]}
-  forms:
-  - {feats: {Case: Dat}, form: aide, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Acc}, form: aibe, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Abl}, form: aici, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
 - id: lexeme:ai.intj
   pos: INTJ
   gloss: {en: ah! oh!}
@@ -87,9 +83,6 @@ lexemes:
   form: aibi
   citation: {Case: Nom}
   spelled: {mnc-Mong/standard: [ᠠᡳᠪᡳ], mnc-Latn/mollendorff: [aibi]}
-  forms:
-  - {feats: {Case: Dat}, form: aibide, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Abl}, form: aibici, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
 - id: lexeme:aika
   pos: SCONJ
   gloss: {en: if}
@@ -231,12 +224,11 @@ lexemes:
   - {feats: {Aspect: Perf, VerbForm: Part}, form: baha, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
 - id: lexeme:baimbi
   pos: VERB
+  classes: [imp-su]
   gloss: {en: 'to look for, to seek; to ask for'}
   notes: {en: Gorelova (2002) p. 298. REVIEW.}
   form: bai
   spelled: {mnc-Mong/standard: [ᠪᠠᡳᠮᠪᡳ], mnc-Latn/mollendorff: [baimbi]}
-  forms:
-  - {feats: {Mood: Imp, VerbForm: Fin}, form: baisu, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
 - id: lexeme:baita
   pos: NOUN
   gloss: {en: 'matter, affair, business'}
@@ -260,6 +252,7 @@ lexemes:
   spelled: {mnc-Mong/standard: [ᠪᠠᠶᠠᠨ], mnc-Latn/mollendorff: [Bayan]}
 - id: lexeme:be
   pos: PRON
+  classes: [n-oblique]
   feats: {PronType: Prs}
   gloss: {en: we (not you)}
   notes: {en: be leaves out the one spoken to; muse takes them in. Gorelova (2002) p. 216. REVIEW.}
@@ -267,16 +260,18 @@ lexemes:
   citation: {Case: Nom}
   spelled: {mnc-Mong/standard: [ᠪᡝ], mnc-Latn/mollendorff: [be]}
   forms:
-  - {feats: {Case: Gen}, form: meni, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Dat}, form: mende, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Acc}, form: membe, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Abl}, form: menci, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: 'Abl,Acc,Dat,Gen'}, stem: me, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}  # Gorelova p. 216 (min-, men-: the n is the oblique's, written with its case)
 - id: lexeme:be.acc
   pos: ADP
+  realises: {Case: Acc}
+  'on': {at: after, pos: [PRON]}  # REVIEW: a pronoun writes its case as one word with it (Gorelova pp. 216-219)
   gloss: {en: the object marker (what is acted on)}
   notes: {en: 'Written apart from its noun: bithe be hūlambi, he reads the book. A thing meant in general takes none: bithe hūlambi, he reads books. Gorelova (2002) pp. 166-175. REVIEW.'}
   form: be
   spelled: {mnc-Mong/standard: [ᠪᡝ], mnc-Latn/mollendorff: [be]}
+  allomorphs:
+  - {form: mbe, after: {class: n-oblique}}
+  - {form: be}
 - id: lexeme:beile
   pos: NOUN
   gloss: {en: 'prince, lord (beile)'}
@@ -306,6 +301,7 @@ lexemes:
   spelled: {mnc-Mong/standard: [ᠪᡝᠶᡝ], mnc-Latn/mollendorff: [beye]}
 - id: lexeme:bi
   pos: PRON
+  classes: [n-oblique]
   feats: {PronType: Prs}
   gloss: {en: I}
   notes: {en: 'mini: my, mine; minde: to me; mimbe: me (the object); minci: from me, than me. Gorelova (2002) p. 216. REVIEW.'}
@@ -313,13 +309,10 @@ lexemes:
   citation: {Case: Nom}
   spelled: {mnc-Mong/standard: [ᠪᡳ], mnc-Latn/mollendorff: [bi]}
   forms:
-  - {feats: {Case: Gen}, form: mini, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Dat}, form: minde, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Acc}, form: mimbe, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Abl}, form: minci, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
+  - {feats: {Case: 'Abl,Acc,Dat,Gen'}, stem: mi, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}  # Gorelova p. 216 (min-, men-: the n is the oblique's, written with its case)
 - id: lexeme:bimbi
   pos: VERB
-  classes: [e]
+  classes: [e, imp-su]
   gloss: {en: 'to be, to exist; there is'}
   notes: {en: 'Its present is bi: boo de bi, he is at home; jiha bi, there is money. Dictionaries cite it as bimbi. With -me: jeme bi, he is eating. Gorelova (2002) pp. 232, 255, 298. REVIEW.'}
   form: bi
@@ -327,7 +320,6 @@ lexemes:
   forms:
   - {feats: {Aspect: Imp, VerbForm: Fin}, form: bi, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
   - {feats: {Aspect: Imp, VerbForm: Part}, stem: bisi, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Mood: Imp, VerbForm: Fin}, form: bisu, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
 - id: lexeme:bira
   pos: NOUN
   gloss: {en: river}
@@ -419,23 +411,24 @@ lexemes:
   spelled: {mnc-Mong/standard: [ᠴᠠᠨᠠᠩᡤᡳ], mnc-Latn/mollendorff: [cananggi]}
 - id: lexeme:ce
   pos: PRON
+  classes: [n-oblique]
   feats: {PronType: Prs}
   gloss: {en: they}
   notes: {en: Gorelova (2002) p. 216. REVIEW.}
   form: ce
   citation: {Case: Nom}
   spelled: {mnc-Mong/standard: [ᠴᡝ], mnc-Latn/mollendorff: [ce]}
-  forms:
-  - {feats: {Case: Gen}, form: ceni, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Dat}, form: cende, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Acc}, form: cembe, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Abl}, form: cenci, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
 - id: lexeme:ci
   pos: ADP
+  realises: {Case: Abl}
+  'on': {at: after, pos: [PRON]}  # REVIEW: a pronoun writes its case as one word with it (Gorelova pp. 216-219)
   gloss: {en: from; than (the ablative)}
   notes: {en: 'tokso ci jimbi: he comes from the village; ereci amba: bigger than this. Gorelova (2002) pp. 190-193. REVIEW.'}
   form: ci
   spelled: {mnc-Mong/standard: [ᠴᡳ], mnc-Latn/mollendorff: [ci]}
+  allomorphs:
+  - {form: nci, after: {class: n-oblique}}
+  - {form: ci}
 - id: lexeme:cimari
   pos: ADV
   gloss: {en: tomorrow; morning}
@@ -493,10 +486,15 @@ lexemes:
   spelled: {mnc-Mong/standard: [ᡩᠠᠮᡠ], mnc-Latn/mollendorff: [damu]}
 - id: lexeme:de
   pos: ADP
+  realises: {Case: Dat}
+  'on': {at: after, pos: [PRON]}  # REVIEW: a pronoun writes its case as one word with it (Gorelova pp. 216-219)
   gloss: {en: 'to, at, in, on (the dative-locative); for; by'}
   notes: {en: 'hecen de genembi: he goes to the city; boo de bi: he is at home. Gorelova (2002) pp. 182-189. REVIEW.'}
   form: de
   spelled: {mnc-Mong/standard: [ᡩᡝ], mnc-Latn/mollendorff: [de]}
+  allomorphs:
+  - {form: nde, after: {class: n-oblique}}
+  - {form: de}
 - id: lexeme:dedumbi
   pos: VERB
   classes: [e]
@@ -737,12 +735,8 @@ lexemes:
   citation: {Case: Nom}
   spelled: {mnc-Mong/standard: [ᡝᡵᡝ], mnc-Latn/mollendorff: [ere]}
   forms:
-  - {feats: {Case: Gen}, form: erei, status: listed, free: true, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
   - {feats: {Case: Gen}, form: ereni, status: listed, free: true, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
   - {feats: {Case: Dat}, form: ede, status: listed, free: true, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Dat}, form: erede, status: listed, free: true, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Acc}, form: erebe, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Abl}, form: ereci, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
 - id: lexeme:erin
   pos: NOUN
   gloss: {en: 'time, season; hour'}
@@ -756,11 +750,6 @@ lexemes:
   form: ese
   citation: {Case: Nom}
   spelled: {mnc-Mong/standard: [ᡝᠰᡝ], mnc-Latn/mollendorff: [ese]}
-  forms:
-  - {feats: {Case: Gen}, form: esei, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Dat}, form: esede, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Acc}, form: esebe, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Abl}, form: eseci, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
 - id: lexeme:etuku
   pos: NOUN
   gloss: {en: 'clothes, garment'}
@@ -830,12 +819,11 @@ lexemes:
   spelled: {mnc-Mong/standard: [ᡤᠠᠪᡨᠠᠮᠪᡳ], mnc-Latn/mollendorff: [gabtambi]}
 - id: lexeme:gaimbi
   pos: VERB
+  classes: [imp-su]
   gloss: {en: to take; to get}
   notes: {en: Gorelova (2002) p. 298. REVIEW.}
   form: gai
   spelled: {mnc-Mong/standard: [ᡤᠠᡳᠮᠪᡳ], mnc-Latn/mollendorff: [gaimbi]}
-  forms:
-  - {feats: {Mood: Imp, VerbForm: Fin}, form: gaisu, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
 - id: lexeme:gajimbi
   pos: VERB
   gloss: {en: to bring (here)}
@@ -1048,23 +1036,24 @@ lexemes:
   spelled: {mnc-Mong/standard: [ᡥᡡᠸᠠᡧᠠᠮᠪᡳ], mnc-Latn/mollendorff: [hūwašambi]}
 - id: lexeme:i
   pos: PRON
+  classes: [n-oblique]
   feats: {PronType: Prs}
   gloss: {en: 'he, she'}
   notes: {en: Gorelova (2002) p. 216. REVIEW.}
   form: i
   citation: {Case: Nom}
   spelled: {mnc-Mong/standard: [ᡳ], mnc-Latn/mollendorff: [i]}
-  forms:
-  - {feats: {Case: Gen}, form: ini, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Dat}, form: inde, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Acc}, form: imbe, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Abl}, form: inci, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
 - id: lexeme:i.gen
   pos: ADP
+  realises: {Case: Gen}
+  'on': {at: after, pos: [PRON]}  # REVIEW: a pronoun writes its case as one word with it (Gorelova pp. 216-219)
   gloss: {en: 'of, ''s (the genitive); with, by (an instrument)'}
   notes: {en: 'Written apart from its noun: boo i uce, the door of the house. After a consonant but n it is ni. The instrument: fi i arambi, he writes with a brush. Gorelova (2002) pp. 175-176. REVIEW.'}
   form: i̱
   spelled: {mnc-Mong/standard: ["ᡳ\u180b"], mnc-Latn/mollendorff: [i]}
+  allomorphs:
+  - {form: ni, after: {class: n-oblique}}
+  - {form: i}
 - id: lexeme:ice
   pos: ADJ
   gloss: {en: new}
@@ -1116,8 +1105,9 @@ lexemes:
   realises: {Mood: Imp, VerbForm: Fin}
   'on': {at: after, pos: [VERB]}
   gloss: {en: 'the command: the bare stem (gene! go!)'}
-  notes: {en: 'A few verbs have a command of their own: jio (come!), oso (be!), jefu (eat!), gaisu (take!). Gorelova (2002) p. 298. REVIEW.'}
+  notes: {en: 'A few verbs take -su (gaisu, take!; class imp-su); a few have a command of their own: jio (come!), oso (be!), jefu (eat!), gaju (bring!). Gorelova (2002) p. 298. REVIEW.'}
   allomorphs:
+  - {form: su, after: {class: imp-su}}
   - {form: ''}
 - id: lexeme:impf
   realises: {Aspect: Imp, VerbForm: Fin}
@@ -1412,11 +1402,6 @@ lexemes:
   form: muse
   citation: {Case: Nom}
   spelled: {mnc-Mong/standard: [ᠮᡠᠰᡝ], mnc-Latn/mollendorff: [muse]}
-  forms:
-  - {feats: {Case: Gen}, form: musei, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Dat}, form: musede, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Acc}, form: musebe, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Abl}, form: museci, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
 - id: lexeme:mutembi
   pos: VERB
   classes: [e]
@@ -1695,17 +1680,13 @@ lexemes:
   spelled: {mnc-Mong/standard: [ᠰᡝᠮᠪᡳ], mnc-Latn/mollendorff: [sembi]}
 - id: lexeme:si
   pos: PRON
+  classes: [n-oblique]
   feats: {PronType: Prs}
   gloss: {en: you (one person)}
   notes: {en: Gorelova (2002) p. 216. REVIEW.}
   form: si
   citation: {Case: Nom}
   spelled: {mnc-Mong/standard: [ᠰᡳ], mnc-Latn/mollendorff: [si]}
-  forms:
-  - {feats: {Case: Gen}, form: sini, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Dat}, form: sinde, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Acc}, form: simbe, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Abl}, form: sinci, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
 - id: lexeme:sikse
   pos: ADV
   gloss: {en: yesterday}
@@ -1756,17 +1737,13 @@ lexemes:
   spelled: {mnc-Mong/standard: [ᠰᡠᠸᠠᠶᠠᠨ], mnc-Latn/mollendorff: [suwayan]}
 - id: lexeme:suwe
   pos: PRON
+  classes: [n-oblique]
   feats: {PronType: Prs}
   gloss: {en: you (several)}
   notes: {en: Gorelova (2002) p. 216. REVIEW.}
   form: suwe
   citation: {Case: Nom}
   spelled: {mnc-Mong/standard: [ᠰᡠᠸᡝ], mnc-Latn/mollendorff: [suwe]}
-  forms:
-  - {feats: {Case: Gen}, form: suweni, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Dat}, form: suwende, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Acc}, form: suwembe, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Abl}, form: suwenci, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
 - id: lexeme:tacibumbi
   pos: VERB
   gloss: {en: to teach}
@@ -1780,12 +1757,11 @@ lexemes:
   spelled: {mnc-Mong/standard: [ᡨᠠᠴᡳᠮᠪᡳ], mnc-Latn/mollendorff: [tacimbi]}
 - id: lexeme:takambi
   pos: VERB
+  classes: [imp-su]
   gloss: {en: 'to know (someone), to recognize'}
   notes: {en: Gorelova (2002) p. 298. REVIEW.}
   form: taka
   spelled: {mnc-Mong/standard: [ᡨᠠᡴᠠᠮᠪᡳ], mnc-Latn/mollendorff: [takambi]}
-  forms:
-  - {feats: {Mood: Imp, VerbForm: Fin}, form: takasu, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
 - id: lexeme:tanggū
   pos: NUM
   feats: {NumType: Card}
@@ -1837,11 +1813,7 @@ lexemes:
   citation: {Case: Nom}
   spelled: {mnc-Mong/standard: [ᡨᡝᡵᡝ], mnc-Latn/mollendorff: [tere]}
   forms:
-  - {feats: {Case: Gen}, form: terei, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
   - {feats: {Case: Dat}, form: tede, status: listed, free: true, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Dat}, form: terede, status: listed, free: true, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Acc}, form: terebe, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Abl}, form: tereci, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
 - id: lexeme:tese
   pos: PRON
   feats: {PronType: Dem}
@@ -1850,11 +1822,6 @@ lexemes:
   form: tese
   citation: {Case: Nom}
   spelled: {mnc-Mong/standard: [ᡨᡝᠰᡝ], mnc-Latn/mollendorff: [tese]}
-  forms:
-  - {feats: {Case: Gen}, form: tesei, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Dat}, form: tesede, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Acc}, form: tesebe, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Abl}, form: teseci, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
 - id: lexeme:teyembi
   pos: VERB
   classes: [e]
@@ -1880,9 +1847,6 @@ lexemes:
   form: tuba
   citation: {Case: Nom}
   spelled: {mnc-Mong/standard: [ᡨᡠᠪᠠ], mnc-Latn/mollendorff: [tuba]}
-  forms:
-  - {feats: {Case: Dat}, form: tubade, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Abl}, form: tubaci, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
 - id: lexeme:tubihe
   pos: NOUN
   gloss: {en: fruit}
@@ -1933,9 +1897,6 @@ lexemes:
   form: uba
   citation: {Case: Nom}
   spelled: {mnc-Mong/standard: [ᡠᠪᠠ], mnc-Latn/mollendorff: [uba]}
-  forms:
-  - {feats: {Case: Dat}, form: ubade, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Abl}, form: ubaci, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
 - id: lexeme:ucarambi
   pos: VERB
   gloss: {en: 'to meet (by chance), to come across'}
@@ -2073,11 +2034,6 @@ lexemes:
   form: we
   citation: {Case: Nom}
   spelled: {mnc-Mong/standard: [ᠸᡝ], mnc-Latn/mollendorff: [we]}
-  forms:
-  - {feats: {Case: Gen}, form: wei, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Dat}, form: wede, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Acc}, form: webe, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Case: Abl}, form: weci, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
 - id: lexeme:wehe
   pos: NOUN
   gloss: {en: 'stone, rock'}

@@ -10,11 +10,12 @@
 
 - 352 lexemes (lexicons/mnc/lexemes.yaml): 83 verbs, 103 nouns, 41 adjectives, 19 names, 30 adverbs, 17
   pronouns, 17 numerals, 14 adpositions, 6 particles and the rest; 13 bound lexemes (the verb's forms and the
-  plural); 27 entries list forms the rules do not give (`status: listed`).
+  plural), and the four case words that merge onto a pronoun; 12 entries list forms the rules do not give
+  (`status: listed`; 27 before the case words merged, 2026-12-06).
 - 563 sentences and story lines in 30 units; the compiler's token check realises and spells all 2,058 word tokens of
   the Manchu script and their Latin twins (`form.unaccounted`: none).
-- conformance/realise-mnc.json (31 tokens) and spell-mnc.json (16 forms), written by the generator's `vectors.py`
-  from what core gives once a person has read the change; ten `normalize/mnc/*` vectors in normalize.json.
+- conformance/realise-mnc.json (36 tokens) and spell-mnc.json (16 forms), first written by the generator's
+  `vectors.py` from what core gives once a person has read the change (the pronoun and -su vectors since by hand); ten `normalize/mnc/*` vectors in normalize.json.
 
 ## The notation and the spellings
 
@@ -57,13 +58,19 @@ allomorph of the one lexeme merged onto it.
 - **The plural** of nouns of people (Gorelova pp. 134-137) is a class on the noun: -sa by default (niyalmasa),
   `pl-se`, `pl-si` (hahasi, hehesi), `pl-ta` (ahūta), `pl-te` (deote). Other nouns take none.
 - **No case on a noun.** The case words i, be, de, ci, deri are words of their own (ADP), written apart
-  (Gorelova pp. 175-176). The personal and demonstrative pronouns, which write their case as one word with them,
-  choose `Case` on their tokens, every form listed (bi: mini, minde, mimbe, minci; ere: erei, ede, erebe, ereci;
-  Gorelova pp. 214-219, tables 7 and 8); their citation is the nominative.
+  (Gorelova pp. 175-176). A personal or demonstrative pronoun (and aibi, uba, tuba) writes its case as one word with
+  it, so there the case word merges onto it (2026-12-06, the owner): i.gen, de, be.acc and ci each `realises` its
+  `Case` with `on: {at: after, pos: [PRON]}`, and a token lists both (mini: bi + i.gen). Onto a pronoun the case word
+  takes the allomorph the tables give (Gorelova pp. 214-219, tables 7 and 8): i, de, be, ci after a vowel (erei,
+  esede, webe, aibici); after the personal pronouns of class `n-oblique` (si, i, ce, suwe, bi, be: their oblique
+  stem in n) ni, nde, mbe, nci (sini, sinde, simbe, sinci: n as m before b). bi and be also change their first
+  letter (mi-, me-: one listed stem each, for every case but the nominative). ere's ereni (gen.) and ede (dat.),
+  tere's tede, are free forms beside the rules'. Their citation is the nominative, the pronoun alone.
+- **The -su commands** (Gorelova p. 298): class `imp-su` takes -su as its command (gai-su, bai-su, bi-su,
+  taka-su); others take the bare stem (gene!).
 - **Listed forms** for the verbs whose forms are not the rules' (Norman's principal parts; Gorelova pp. 255,
-  296-299): bimbi (bi, bisire, bisu), jembi (jetere, jefu), jimbi (jidere, jio), ombi (ojoro, oso), gaimbi (gaisu),
-  baimbi (baisu), takambi (takasu), gajimbi (gaju), bahambi (baha, not bahaha); and the plurals' stems, the n
-  dropped (ahū-ta, amba-sa).
+  296-299): bimbi (bi, bisire), jembi (jetere, jefu), jimbi (jidere, jio), ombi (ojoro, oso), gajimbi (gaju),
+  bahambi (baha, not bahaha); and the plurals' stems, the n dropped (ahū-ta, amba-sa).
 
 ## Where the course and the rules part, and what waits for the owner
 

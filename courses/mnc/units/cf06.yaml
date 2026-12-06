@@ -59,7 +59,7 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠰᡳ ᠰᡳᡴᠰᡝ ᠠᡳᠪᡳᡩᡝ ᡤᡝᠨᡝᡥᡝ᠉
-      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠰᡳᡴᠰᡝ, lexeme: sikse, readings: {mollendorff: sikse}}, {surface: ᠠᡳᠪᡳᡩᡝ, lexeme: aibi, feats: {Case: Dat}, readings: {mollendorff: aibide}},
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠰᡳᡴᠰᡝ, lexeme: sikse, readings: {mollendorff: sikse}}, {surface: ᠠᡳᠪᡳᡩᡝ, lexemes: [{lexeme: aibi, surface: ᠠᡳᠪᡳ, base: true}, {lexeme: de, surface: ᡩᡝ}], readings: {mollendorff: aibide}},
         {surface: ᡤᡝᠨᡝᡥᡝ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: genehe}}]
       reverse: |-
         ᠰᡳ ᠰᡳᡴᠰᡝ ᠠᡳᠪᡳᡩᡝ ᡤᡝᠨᡝᡥᡝ
@@ -67,7 +67,7 @@ sentences:
         ᠰᡳᡴᠰᡝ ᠰᡳ ᠠᡳᠪᡳᡩᡝ ᡤᡝᠨᡝᡥᡝ
     mnc-Latn/mollendorff:
       text: si sikse aibide genehe?
-      tokens: [{surface: si, lexeme: si}, {surface: sikse, lexeme: sikse}, {surface: aibide, lexeme: aibi, feats: {Case: Dat}}, {surface: genehe, lexemes: [{lexeme: genembi, surface: gene, base: true},
+      tokens: [{surface: si, lexeme: si}, {surface: sikse, lexeme: sikse}, {surface: aibide, lexemes: [{lexeme: aibi, surface: aibi, base: true}, {lexeme: de, surface: de}]}, {surface: genehe, lexemes: [{lexeme: genembi, surface: gene, base: true},
             {lexeme: prf, surface: he}]}]
       reverse: |-
         si sikse aibide genehe

@@ -11,13 +11,13 @@ nodes:
 - id: mnc.cf03.my
   kind: lesson
   introduces:
+  - lexeme:i.gen
   - lexeme:amba
   - lexeme:ajige
 - id: mnc.cf03.of
   kind: lesson
   introduces:
   - lexeme:ama
-  - lexeme:i.gen
   - lexeme:eme
 - id: mnc.cf03.and
   kind: lesson
@@ -33,11 +33,11 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᡝᡵᡝ ᠮᡳᠨᡳ ᠪᠣᠣ᠉
-      tokens: [{surface: ᡝᡵᡝ, lexeme: ere, readings: {mollendorff: ere}}, {surface: ᠮᡳᠨᡳ, lexeme: bi, feats: {Case: Gen}, readings: {mollendorff: mini}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}]
+      tokens: [{surface: ᡝᡵᡝ, lexeme: ere, readings: {mollendorff: ere}}, {surface: ᠮᡳᠨᡳ, lexemes: [{lexeme: bi, surface: ᠮᡳ, base: true}, {lexeme: i.gen, surface: ᠨᡳ}], readings: {mollendorff: mini}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}]
       reverse: ᡝᡵᡝ ᠮᡳᠨᡳ ᠪᠣᠣ
     mnc-Latn/mollendorff:
       text: ere mini boo.
-      tokens: [{surface: ere, lexeme: ere}, {surface: mini, lexeme: bi, feats: {Case: Gen}}, {surface: boo, lexeme: boo}]
+      tokens: [{surface: ere, lexeme: ere}, {surface: mini, lexemes: [{lexeme: bi, surface: mi, base: true}, {lexeme: i.gen, surface: ni}]}, {surface: boo, lexeme: boo}]
       reverse: ere mini boo
   translations:
     en: (This is|This's|It's|It is) my (house|home).
@@ -49,12 +49,12 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᡨᡝᡵᡝ ᠰᡳᠨᡳ ᠪᡳᡨᡥᡝ ᠨᡳᠣ᠉
-      tokens: [{surface: ᡨᡝᡵᡝ, lexeme: tere, readings: {mollendorff: tere}}, {surface: ᠰᡳᠨᡳ, lexeme: si, feats: {Case: Gen}, readings: {mollendorff: sini}}, {surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}},
+      tokens: [{surface: ᡨᡝᡵᡝ, lexeme: tere, readings: {mollendorff: tere}}, {surface: ᠰᡳᠨᡳ, lexemes: [{lexeme: si, surface: ᠰᡳ, base: true}, {lexeme: i.gen, surface: ᠨᡳ}], readings: {mollendorff: sini}}, {surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}},
         {surface: ᠨᡳᠣ, lexeme: nio, readings: {mollendorff: nio}}]
       reverse: ᡨᡝᡵᡝ ᠰᡳᠨᡳ ᠪᡳᡨᡥᡝ ᠨᡳᠣ
     mnc-Latn/mollendorff:
       text: tere sini bithe nio?
-      tokens: [{surface: tere, lexeme: tere}, {surface: sini, lexeme: si, feats: {Case: Gen}}, {surface: bithe, lexeme: bithe}, {surface: nio, lexeme: nio}]
+      tokens: [{surface: tere, lexeme: tere}, {surface: sini, lexemes: [{lexeme: si, surface: si, base: true}, {lexeme: i.gen, surface: ni}]}, {surface: bithe, lexeme: bithe}, {surface: nio, lexeme: nio}]
       reverse: tere sini bithe nio
   translations:
     en: Is (that|it) your book?
@@ -64,11 +64,11 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᡳᠨᡳ ᠪᠣᠣ ᠠᠮᠪᠠ᠉
-      tokens: [{surface: ᡳᠨᡳ, lexeme: i, feats: {Case: Gen}, readings: {mollendorff: ini}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᠠᠮᠪᠠ, lexeme: amba, readings: {mollendorff: amba}}]
+      tokens: [{surface: ᡳᠨᡳ, lexemes: [{lexeme: i, surface: ᡳ, base: true}, {lexeme: i.gen, surface: ᠨᡳ}], readings: {mollendorff: ini}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᠠᠮᠪᠠ, lexeme: amba, readings: {mollendorff: amba}}]
       reverse: ᡳᠨᡳ ᠪᠣᠣ ᠠᠮᠪᠠ
     mnc-Latn/mollendorff:
       text: ini boo amba.
-      tokens: [{surface: ini, lexeme: i, feats: {Case: Gen}}, {surface: boo, lexeme: boo}, {surface: amba, lexeme: amba}]
+      tokens: [{surface: ini, lexemes: [{lexeme: i, surface: i, base: true}, {lexeme: i.gen, surface: ni}]}, {surface: boo, lexeme: boo}, {surface: amba, lexeme: amba}]
       reverse: ini boo amba
   translations:
     en: (His|Her) (house|home) is (big|large).
@@ -78,13 +78,13 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠮᡝᠨᡳ ᠪᠣᠣ ᠠᠵᡳᡤᡝ᠉
-      tokens: [{surface: ᠮᡝᠨᡳ, lexeme: be, feats: {Case: Gen}, readings: {mollendorff: meni}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᠠᠵᡳᡤᡝ, lexeme: ajige, readings: {mollendorff: ajige}}]
+      tokens: [{surface: ᠮᡝᠨᡳ, lexemes: [{lexeme: be, surface: ᠮᡝ, base: true}, {lexeme: i.gen, surface: ᠨᡳ}], readings: {mollendorff: meni}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᠠᠵᡳᡤᡝ, lexeme: ajige, readings: {mollendorff: ajige}}]
       reverse: |-
         ᠮᡝᠨᡳ ᠪᠣᠣ ᠠᠵᡳᡤᡝ
         ᠮᡠᠰᡝᡳ ᠪᠣᠣ ᠠᠵᡳᡤᡝ
     mnc-Latn/mollendorff:
       text: meni boo ajige.
-      tokens: [{surface: meni, lexeme: be, feats: {Case: Gen}}, {surface: boo, lexeme: boo}, {surface: ajige, lexeme: ajige}]
+      tokens: [{surface: meni, lexemes: [{lexeme: be, surface: me, base: true}, {lexeme: i.gen, surface: ni}]}, {surface: boo, lexeme: boo}, {surface: ajige, lexeme: ajige}]
       reverse: |-
         meni boo ajige
         musei boo ajige
@@ -98,12 +98,12 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠰᡠᠸᡝᠨᡳ ᠪᠣᠣ ᠠᡳᠪᡳᡩᡝ ᠪᡳ᠉
-      tokens: [{surface: ᠰᡠᠸᡝᠨᡳ, lexeme: suwe, feats: {Case: Gen}, readings: {mollendorff: suweni}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᠠᡳᠪᡳᡩᡝ, lexeme: aibi, feats: {Case: Dat},
+      tokens: [{surface: ᠰᡠᠸᡝᠨᡳ, lexemes: [{lexeme: suwe, surface: ᠰᡠᠸᡝ, base: true}, {lexeme: i.gen, surface: ᠨᡳ}], readings: {mollendorff: suweni}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᠠᡳᠪᡳᡩᡝ, lexemes: [{lexeme: aibi, surface: ᠠᡳᠪᡳ, base: true}, {lexeme: de, surface: ᡩᡝ}],
           readings: {mollendorff: aibide}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
       reverse: ᠰᡠᠸᡝᠨᡳ ᠪᠣᠣ ᠠᡳᠪᡳᡩᡝ ᠪᡳ
     mnc-Latn/mollendorff:
       text: suweni boo aibide bi?
-      tokens: [{surface: suweni, lexeme: suwe, feats: {Case: Gen}}, {surface: boo, lexeme: boo}, {surface: aibide, lexeme: aibi, feats: {Case: Dat}}, {surface: bi, lexemes: [{lexeme: bimbi, base: true},
+      tokens: [{surface: suweni, lexemes: [{lexeme: suwe, surface: suwe, base: true}, {lexeme: i.gen, surface: ni}]}, {surface: boo, lexeme: boo}, {surface: aibide, lexemes: [{lexeme: aibi, surface: aibi, base: true}, {lexeme: de, surface: de}]}, {surface: bi, lexemes: [{lexeme: bimbi, base: true},
             {lexeme: impf}]}]
       reverse: suweni boo aibide bi
   translations:
@@ -116,12 +116,12 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠴᡝᠨᡳ ᠪᠣᠣ ᡥᡝᠴᡝᠨ ᡩᡝ ᠪᡳ᠉
-      tokens: [{surface: ᠴᡝᠨᡳ, lexeme: ce, feats: {Case: Gen}, readings: {mollendorff: ceni}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᡥᡝᠴᡝᠨ, lexeme: hecen, readings: {mollendorff: hecen}},
+      tokens: [{surface: ᠴᡝᠨᡳ, lexemes: [{lexeme: ce, surface: ᠴᡝ, base: true}, {lexeme: i.gen, surface: ᠨᡳ}], readings: {mollendorff: ceni}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᡥᡝᠴᡝᠨ, lexeme: hecen, readings: {mollendorff: hecen}},
         {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
       reverse: ᠴᡝᠨᡳ ᠪᠣᠣ ᡥᡝᠴᡝᠨ ᡩᡝ ᠪᡳ
     mnc-Latn/mollendorff:
       text: ceni boo hecen de bi.
-      tokens: [{surface: ceni, lexeme: ce, feats: {Case: Gen}}, {surface: boo, lexeme: boo}, {surface: hecen, lexeme: hecen}, {surface: de, lexeme: de}, {surface: bi, lexemes: [{lexeme: bimbi, base: true},
+      tokens: [{surface: ceni, lexemes: [{lexeme: ce, surface: ce, base: true}, {lexeme: i.gen, surface: ni}]}, {surface: boo, lexeme: boo}, {surface: hecen, lexeme: hecen}, {surface: de, lexeme: de}, {surface: bi, lexemes: [{lexeme: bimbi, base: true},
             {lexeme: impf}]}]
       reverse: ceni boo hecen de bi
   translations:
@@ -132,13 +132,13 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠮᡠᠰᡝᡳ ᠪᠣᠣ ᠰᠠᡳᠨ᠉
-      tokens: [{surface: ᠮᡠᠰᡝᡳ, lexeme: muse, feats: {Case: Gen}, readings: {mollendorff: musei}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᠰᠠᡳᠨ, lexeme: sain, readings: {mollendorff: sain}}]
+      tokens: [{surface: ᠮᡠᠰᡝᡳ, lexemes: [{lexeme: muse, surface: ᠮᡠᠰᡝ, base: true}, {lexeme: i.gen, surface: ᡳ}], readings: {mollendorff: musei}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᠰᠠᡳᠨ, lexeme: sain, readings: {mollendorff: sain}}]
       reverse: |-
         ᠮᡠᠰᡝᡳ ᠪᠣᠣ ᠰᠠᡳᠨ
         ᠮᡝᠨᡳ ᠪᠣᠣ ᠰᠠᡳᠨ
     mnc-Latn/mollendorff:
       text: musei boo sain.
-      tokens: [{surface: musei, lexeme: muse, feats: {Case: Gen}}, {surface: boo, lexeme: boo}, {surface: sain, lexeme: sain}]
+      tokens: [{surface: musei, lexemes: [{lexeme: muse, surface: muse, base: true}, {lexeme: i.gen, surface: i}]}, {surface: boo, lexeme: boo}, {surface: sain, lexeme: sain}]
       reverse: |-
         musei boo sain
         meni boo sain
@@ -165,12 +165,11 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: "ᡝᠮᡝ ᡳ\u180b ᠪᡳᡨᡥᡝ ᡠᠪᠠᡩᡝ ᠪᡳ᠉"
-      tokens: [{surface: ᡝᠮᡝ, lexeme: eme, readings: {mollendorff: eme}}, {surface: "ᡳ\u180b", lexeme: i.gen, readings: {mollendorff: i}}, {surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}}, {surface: ᡠᠪᠠᡩᡝ,
-          lexeme: uba, feats: {Case: Dat}, readings: {mollendorff: ubade}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      tokens: [{surface: ᡝᠮᡝ, lexeme: eme, readings: {mollendorff: eme}}, {surface: "ᡳ\u180b", lexeme: i.gen, readings: {mollendorff: i}}, {surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}}, {surface: ᡠᠪᠠᡩᡝ, lexemes: [{lexeme: uba, surface: ᡠᠪᠠ, base: true}, {lexeme: de, surface: ᡩᡝ}], readings: {mollendorff: ubade}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
       reverse: ᡝᠮᡝ ᡳ ᠪᡳᡨᡥᡝ ᡠᠪᠠᡩᡝ ᠪᡳ
     mnc-Latn/mollendorff:
       text: eme i bithe ubade bi.
-      tokens: [{surface: eme, lexeme: eme}, {surface: i, lexeme: i.gen}, {surface: bithe, lexeme: bithe}, {surface: ubade, lexeme: uba, feats: {Case: Dat}}, {surface: bi, lexemes: [{lexeme: bimbi, base: true},
+      tokens: [{surface: eme, lexeme: eme}, {surface: i, lexeme: i.gen}, {surface: bithe, lexeme: bithe}, {surface: ubade, lexemes: [{lexeme: uba, surface: uba, base: true}, {lexeme: de, surface: de}]}, {surface: bi, lexemes: [{lexeme: bimbi, base: true},
             {lexeme: impf}]}]
       reverse: eme i bithe ubade bi
   translations:
@@ -196,12 +195,11 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: "ᠠᠮᠠ ᡳ\u180b ᠪᡳᡨᡥᡝ ᠠᡳᠪᡳᡩᡝ ᠪᡳ᠉"
-      tokens: [{surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: "ᡳ\u180b", lexeme: i.gen, readings: {mollendorff: i}}, {surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}}, {surface: ᠠᡳᠪᡳᡩᡝ,
-          lexeme: aibi, feats: {Case: Dat}, readings: {mollendorff: aibide}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      tokens: [{surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: "ᡳ\u180b", lexeme: i.gen, readings: {mollendorff: i}}, {surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}}, {surface: ᠠᡳᠪᡳᡩᡝ, lexemes: [{lexeme: aibi, surface: ᠠᡳᠪᡳ, base: true}, {lexeme: de, surface: ᡩᡝ}], readings: {mollendorff: aibide}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
       reverse: ᠠᠮᠠ ᡳ ᠪᡳᡨᡥᡝ ᠠᡳᠪᡳᡩᡝ ᠪᡳ
     mnc-Latn/mollendorff:
       text: ama i bithe aibide bi?
-      tokens: [{surface: ama, lexeme: ama}, {surface: i, lexeme: i.gen}, {surface: bithe, lexeme: bithe}, {surface: aibide, lexeme: aibi, feats: {Case: Dat}}, {surface: bi, lexemes: [{lexeme: bimbi, base: true},
+      tokens: [{surface: ama, lexeme: ama}, {surface: i, lexeme: i.gen}, {surface: bithe, lexeme: bithe}, {surface: aibide, lexemes: [{lexeme: aibi, surface: aibi, base: true}, {lexeme: de, surface: de}]}, {surface: bi, lexemes: [{lexeme: bimbi, base: true},
             {lexeme: impf}]}]
       reverse: ama i bithe aibide bi
   translations:
@@ -247,13 +245,13 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠮᡳᠨᡳ ᠠᠮᠠ ᠵᠠᡳ ᠰᡳᠨᡳ ᠠᠮᠠ ᡥᡝᠴᡝᠨ ᡩᡝ ᠪᡳ᠉
-      tokens: [{surface: ᠮᡳᠨᡳ, lexeme: bi, feats: {Case: Gen}, readings: {mollendorff: mini}}, {surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᠵᠠᡳ, lexeme: jai, readings: {mollendorff: jai}},
-        {surface: ᠰᡳᠨᡳ, lexeme: si, feats: {Case: Gen}, readings: {mollendorff: sini}}, {surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᡥᡝᠴᡝᠨ, lexeme: hecen, readings: {mollendorff: hecen}},
+      tokens: [{surface: ᠮᡳᠨᡳ, lexemes: [{lexeme: bi, surface: ᠮᡳ, base: true}, {lexeme: i.gen, surface: ᠨᡳ}], readings: {mollendorff: mini}}, {surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᠵᠠᡳ, lexeme: jai, readings: {mollendorff: jai}},
+        {surface: ᠰᡳᠨᡳ, lexemes: [{lexeme: si, surface: ᠰᡳ, base: true}, {lexeme: i.gen, surface: ᠨᡳ}], readings: {mollendorff: sini}}, {surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᡥᡝᠴᡝᠨ, lexeme: hecen, readings: {mollendorff: hecen}},
         {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
       reverse: ᠮᡳᠨᡳ ᠠᠮᠠ ᠵᠠᡳ ᠰᡳᠨᡳ ᠠᠮᠠ ᡥᡝᠴᡝᠨ ᡩᡝ ᠪᡳ
     mnc-Latn/mollendorff:
       text: mini ama jai sini ama hecen de bi.
-      tokens: [{surface: mini, lexeme: bi, feats: {Case: Gen}}, {surface: ama, lexeme: ama}, {surface: jai, lexeme: jai}, {surface: sini, lexeme: si, feats: {Case: Gen}}, {surface: ama, lexeme: ama}, {
+      tokens: [{surface: mini, lexemes: [{lexeme: bi, surface: mi, base: true}, {lexeme: i.gen, surface: ni}]}, {surface: ama, lexeme: ama}, {surface: jai, lexeme: jai}, {surface: sini, lexemes: [{lexeme: si, surface: si, base: true}, {lexeme: i.gen, surface: ni}]}, {surface: ama, lexeme: ama}, {
           surface: hecen, lexeme: hecen}, {surface: de, lexeme: de}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
       reverse: mini ama jai sini ama hecen de bi
   translations:
@@ -264,12 +262,12 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᡝᡵᡝ ᠪᡳᡨᡥᡝ ᠮᡳᠨᡳ ᠨᡳᠩᡤᡝ᠉
-      tokens: [{surface: ᡝᡵᡝ, lexeme: ere, readings: {mollendorff: ere}}, {surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}}, {surface: ᠮᡳᠨᡳ, lexeme: bi, feats: {Case: Gen}, readings: {mollendorff: mini}},
+      tokens: [{surface: ᡝᡵᡝ, lexeme: ere, readings: {mollendorff: ere}}, {surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}}, {surface: ᠮᡳᠨᡳ, lexemes: [{lexeme: bi, surface: ᠮᡳ, base: true}, {lexeme: i.gen, surface: ᠨᡳ}], readings: {mollendorff: mini}},
         {surface: ᠨᡳᠩᡤᡝ, lexeme: ningge, readings: {mollendorff: ningge}}]
       reverse: ᡝᡵᡝ ᠪᡳᡨᡥᡝ ᠮᡳᠨᡳ ᠨᡳᠩᡤᡝ
     mnc-Latn/mollendorff:
       text: ere bithe mini ningge.
-      tokens: [{surface: ere, lexeme: ere}, {surface: bithe, lexeme: bithe}, {surface: mini, lexeme: bi, feats: {Case: Gen}}, {surface: ningge, lexeme: ningge}]
+      tokens: [{surface: ere, lexeme: ere}, {surface: bithe, lexeme: bithe}, {surface: mini, lexemes: [{lexeme: bi, surface: mi, base: true}, {lexeme: i.gen, surface: ni}]}, {surface: ningge, lexeme: ningge}]
       reverse: ere bithe mini ningge
   translations:
     en: |-
@@ -283,12 +281,12 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᡨᡝᡵᡝ ᠪᠣᠣ ᠰᡳᠨᡳ ᠨᡳᠩᡤᡝ ᠨᡳᠣ᠉
-      tokens: [{surface: ᡨᡝᡵᡝ, lexeme: tere, readings: {mollendorff: tere}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᠰᡳᠨᡳ, lexeme: si, feats: {Case: Gen}, readings: {mollendorff: sini}},
+      tokens: [{surface: ᡨᡝᡵᡝ, lexeme: tere, readings: {mollendorff: tere}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᠰᡳᠨᡳ, lexemes: [{lexeme: si, surface: ᠰᡳ, base: true}, {lexeme: i.gen, surface: ᠨᡳ}], readings: {mollendorff: sini}},
         {surface: ᠨᡳᠩᡤᡝ, lexeme: ningge, readings: {mollendorff: ningge}}, {surface: ᠨᡳᠣ, lexeme: nio, readings: {mollendorff: nio}}]
       reverse: ᡨᡝᡵᡝ ᠪᠣᠣ ᠰᡳᠨᡳ ᠨᡳᠩᡤᡝ ᠨᡳᠣ
     mnc-Latn/mollendorff:
       text: tere boo sini ningge nio?
-      tokens: [{surface: tere, lexeme: tere}, {surface: boo, lexeme: boo}, {surface: sini, lexeme: si, feats: {Case: Gen}}, {surface: ningge, lexeme: ningge}, {surface: nio, lexeme: nio}]
+      tokens: [{surface: tere, lexeme: tere}, {surface: boo, lexeme: boo}, {surface: sini, lexemes: [{lexeme: si, surface: si, base: true}, {lexeme: i.gen, surface: ni}]}, {surface: ningge, lexeme: ningge}, {surface: nio, lexeme: nio}]
       reverse: tere boo sini ningge nio
   translations:
     en: |-
@@ -300,12 +298,12 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠠᠮᠪᠠ ᠨᡳᠩᡤᡝ ᠮᡳᠨᡳ ᠪᠣᠣ᠉
-      tokens: [{surface: ᠠᠮᠪᠠ, lexeme: amba, readings: {mollendorff: amba}}, {surface: ᠨᡳᠩᡤᡝ, lexeme: ningge, readings: {mollendorff: ningge}}, {surface: ᠮᡳᠨᡳ, lexeme: bi, feats: {Case: Gen}, readings: {
+      tokens: [{surface: ᠠᠮᠪᠠ, lexeme: amba, readings: {mollendorff: amba}}, {surface: ᠨᡳᠩᡤᡝ, lexeme: ningge, readings: {mollendorff: ningge}}, {surface: ᠮᡳᠨᡳ, lexemes: [{lexeme: bi, surface: ᠮᡳ, base: true}, {lexeme: i.gen, surface: ᠨᡳ}], readings: {
             mollendorff: mini}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}]
       reverse: ᠠᠮᠪᠠ ᠨᡳᠩᡤᡝ ᠮᡳᠨᡳ ᠪᠣᠣ
     mnc-Latn/mollendorff:
       text: amba ningge mini boo.
-      tokens: [{surface: amba, lexeme: amba}, {surface: ningge, lexeme: ningge}, {surface: mini, lexeme: bi, feats: {Case: Gen}}, {surface: boo, lexeme: boo}]
+      tokens: [{surface: amba, lexeme: amba}, {surface: ningge, lexeme: ningge}, {surface: mini, lexemes: [{lexeme: bi, surface: mi, base: true}, {lexeme: i.gen, surface: ni}]}, {surface: boo, lexeme: boo}]
       reverse: amba ningge mini boo
   translations:
     en: The (big|large) one is my (house|home).
@@ -315,12 +313,12 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠠᠵᡳᡤᡝ ᠨᡳᠩᡤᡝ ᡳᠨᡳ ᠨᡳᠩᡤᡝ᠉
-      tokens: [{surface: ᠠᠵᡳᡤᡝ, lexeme: ajige, readings: {mollendorff: ajige}}, {surface: ᠨᡳᠩᡤᡝ, lexeme: ningge, readings: {mollendorff: ningge}}, {surface: ᡳᠨᡳ, lexeme: i, feats: {Case: Gen}, readings: {
+      tokens: [{surface: ᠠᠵᡳᡤᡝ, lexeme: ajige, readings: {mollendorff: ajige}}, {surface: ᠨᡳᠩᡤᡝ, lexeme: ningge, readings: {mollendorff: ningge}}, {surface: ᡳᠨᡳ, lexemes: [{lexeme: i, surface: ᡳ, base: true}, {lexeme: i.gen, surface: ᠨᡳ}], readings: {
             mollendorff: ini}}, {surface: ᠨᡳᠩᡤᡝ, lexeme: ningge, readings: {mollendorff: ningge}}]
       reverse: ᠠᠵᡳᡤᡝ ᠨᡳᠩᡤᡝ ᡳᠨᡳ ᠨᡳᠩᡤᡝ
     mnc-Latn/mollendorff:
       text: ajige ningge ini ningge.
-      tokens: [{surface: ajige, lexeme: ajige}, {surface: ningge, lexeme: ningge}, {surface: ini, lexeme: i, feats: {Case: Gen}}, {surface: ningge, lexeme: ningge}]
+      tokens: [{surface: ajige, lexeme: ajige}, {surface: ningge, lexeme: ningge}, {surface: ini, lexemes: [{lexeme: i, surface: i, base: true}, {lexeme: i.gen, surface: ni}]}, {surface: ningge, lexeme: ningge}]
       reverse: ajige ningge ini ningge
   translations:
     en: The (small|little) one is (his|hers).

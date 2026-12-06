@@ -137,12 +137,12 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᡝᡵᡝᠪᡝ ᠠᡩᠠᡵᠠᠮᡝ ᡥᡡᠯᠠᠮᠪᡳ᠉
-      tokens: [{surface: ᡝᡵᡝᠪᡝ, lexeme: ere, feats: {Case: Acc}, readings: {mollendorff: erebe}}, {surface: ᠠᡩᠠᡵᠠᠮᡝ, lexeme: adarame, readings: {mollendorff: adarame}}, {surface: ᡥᡡᠯᠠᠮᠪᡳ, lexemes: [{lexeme: hūlambi,
+      tokens: [{surface: ᡝᡵᡝᠪᡝ, lexemes: [{lexeme: ere, surface: ᡝᡵᡝ, base: true}, {lexeme: be.acc, surface: ᠪᡝ}], readings: {mollendorff: erebe}}, {surface: ᠠᡩᠠᡵᠠᠮᡝ, lexeme: adarame, readings: {mollendorff: adarame}}, {surface: ᡥᡡᠯᠠᠮᠪᡳ, lexemes: [{lexeme: hūlambi,
               surface: ᡥᡡᠯᠠ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: hūlambi}}]
       reverse: ᡝᡵᡝᠪᡝ ᠠᡩᠠᡵᠠᠮᡝ ᡥᡡᠯᠠᠮᠪᡳ
     mnc-Latn/mollendorff:
       text: erebe adarame hūlambi?
-      tokens: [{surface: erebe, lexeme: ere, feats: {Case: Acc}}, {surface: adarame, lexeme: adarame}, {surface: hūlambi, lexemes: [{lexeme: hūlambi, surface: hūla, base: true}, {lexeme: impf, surface: mbi}]}]
+      tokens: [{surface: erebe, lexemes: [{lexeme: ere, surface: ere, base: true}, {lexeme: be.acc, surface: be}]}, {surface: adarame, lexeme: adarame}, {surface: hūlambi, lexemes: [{lexeme: hūlambi, surface: hūla, base: true}, {lexeme: impf, surface: mbi}]}]
       reverse: erebe adarame hūlambi
   translations:
     en: How (do you|does one|do I) read this?
@@ -154,11 +154,11 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠰᡳᠨᡳ ᠠᠮᠠ ᠨᡳ᠉
-      tokens: [{surface: ᠰᡳᠨᡳ, lexeme: si, feats: {Case: Gen}, readings: {mollendorff: sini}}, {surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᠨᡳ, lexeme: ni, readings: {mollendorff: ni}}]
+      tokens: [{surface: ᠰᡳᠨᡳ, lexemes: [{lexeme: si, surface: ᠰᡳ, base: true}, {lexeme: i.gen, surface: ᠨᡳ}], readings: {mollendorff: sini}}, {surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᠨᡳ, lexeme: ni, readings: {mollendorff: ni}}]
       reverse: ᠰᡳᠨᡳ ᠠᠮᠠ ᠨᡳ
     mnc-Latn/mollendorff:
       text: sini ama ni?
-      tokens: [{surface: sini, lexeme: si, feats: {Case: Gen}}, {surface: ama, lexeme: ama}, {surface: ni, lexeme: ni}]
+      tokens: [{surface: sini, lexemes: [{lexeme: si, surface: si, base: true}, {lexeme: i.gen, surface: ni}]}, {surface: ama, lexeme: ama}, {surface: ni, lexeme: ni}]
       reverse: sini ama ni
   translations:
     en: (And|What about|How about) your (father|dad)?

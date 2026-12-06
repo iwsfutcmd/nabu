@@ -190,14 +190,14 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠰᡳ ᠠᡳᠪᡳᠴᡳ ᠵᡳᠮᠪᡳ᠉
-      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠠᡳᠪᡳᠴᡳ, lexeme: aibi, feats: {Case: Abl}, readings: {mollendorff: aibici}}, {surface: ᠵᡳᠮᠪᡳ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ,
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠠᡳᠪᡳᠴᡳ, lexemes: [{lexeme: aibi, surface: ᠠᡳᠪᡳ, base: true}, {lexeme: ci, surface: ᠴᡳ}], readings: {mollendorff: aibici}}, {surface: ᠵᡳᠮᠪᡳ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ,
               base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: jimbi}}]
       reverse: |-
         ᠰᡳ ᠠᡳᠪᡳᠴᡳ ᠵᡳᠮᠪᡳ
         ᠠᡳᠪᡳᠴᡳ ᠵᡳᠮᠪᡳ
     mnc-Latn/mollendorff:
       text: si aibici jimbi?
-      tokens: [{surface: si, lexeme: si}, {surface: aibici, lexeme: aibi, feats: {Case: Abl}}, {surface: jimbi, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: impf, surface: mbi}]}]
+      tokens: [{surface: si, lexeme: si}, {surface: aibici, lexemes: [{lexeme: aibi, surface: aibi, base: true}, {lexeme: ci, surface: ci}]}, {surface: jimbi, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: impf, surface: mbi}]}]
       reverse: |-
         si aibici jimbi
         aibici jimbi
@@ -255,7 +255,7 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᡳ ᠮᡳᠨᡳ ᠪᠠᡵᡠ ᠵᡳᠮᠪᡳ᠉
-      tokens: [{surface: ᡳ, lexeme: i, readings: {mollendorff: i}}, {surface: ᠮᡳᠨᡳ, lexeme: bi, feats: {Case: Gen}, readings: {mollendorff: mini}}, {surface: ᠪᠠᡵᡠ, lexeme: baru, readings: {mollendorff: baru}},
+      tokens: [{surface: ᡳ, lexeme: i, readings: {mollendorff: i}}, {surface: ᠮᡳᠨᡳ, lexemes: [{lexeme: bi, surface: ᠮᡳ, base: true}, {lexeme: i.gen, surface: ᠨᡳ}], readings: {mollendorff: mini}}, {surface: ᠪᠠᡵᡠ, lexeme: baru, readings: {mollendorff: baru}},
         {surface: ᠵᡳᠮᠪᡳ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: jimbi}}]
       reverse: |-
         ᡳ ᠮᡳᠨᡳ ᠪᠠᡵᡠ ᠵᡳᠮᠪᡳ
@@ -263,7 +263,7 @@ sentences:
         ᡨᡝᡵᡝ ᠮᡳᠨᡳ ᠪᠠᡵᡠ ᠵᡳᠮᠪᡳ
     mnc-Latn/mollendorff:
       text: i mini baru jimbi.
-      tokens: [{surface: i, lexeme: i}, {surface: mini, lexeme: bi, feats: {Case: Gen}}, {surface: baru, lexeme: baru}, {surface: jimbi, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: impf,
+      tokens: [{surface: i, lexeme: i}, {surface: mini, lexemes: [{lexeme: bi, surface: mi, base: true}, {lexeme: i.gen, surface: ni}]}, {surface: baru, lexeme: baru}, {surface: jimbi, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: impf,
               surface: mbi}]}]
       reverse: |-
         i mini baru jimbi
@@ -303,14 +303,14 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠰᡳ ᠸᡝᡳ ᡝᠮᡤᡳ ᡤᡝᠨᡝᠮᠪᡳ᠉
-      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠸᡝᡳ, lexeme: we, feats: {Case: Gen}, readings: {mollendorff: wei}}, {surface: ᡝᠮᡤᡳ, lexeme: emgi, readings: {mollendorff: emgi}},
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠸᡝᡳ, lexemes: [{lexeme: we, surface: ᠸᡝ, base: true}, {lexeme: i.gen, surface: ᡳ}], readings: {mollendorff: wei}}, {surface: ᡝᠮᡤᡳ, lexeme: emgi, readings: {mollendorff: emgi}},
         {surface: ᡤᡝᠨᡝᠮᠪᡳ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ, base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: genembi}}]
       reverse: |-
         ᠰᡳ ᠸᡝᡳ ᡝᠮᡤᡳ ᡤᡝᠨᡝᠮᠪᡳ
         ᠸᡝᡳ ᡝᠮᡤᡳ ᡤᡝᠨᡝᠮᠪᡳ
     mnc-Latn/mollendorff:
       text: si wei emgi genembi?
-      tokens: [{surface: si, lexeme: si}, {surface: wei, lexeme: we, feats: {Case: Gen}}, {surface: emgi, lexeme: emgi}, {surface: genembi, lexemes: [{lexeme: genembi, surface: gene, base: true}, {lexeme: impf,
+      tokens: [{surface: si, lexeme: si}, {surface: wei, lexemes: [{lexeme: we, surface: we, base: true}, {lexeme: i.gen, surface: i}]}, {surface: emgi, lexeme: emgi}, {surface: genembi, lexemes: [{lexeme: genembi, surface: gene, base: true}, {lexeme: impf,
               surface: mbi}]}]
       reverse: |-
         si wei emgi genembi

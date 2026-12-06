@@ -1,5 +1,5 @@
 {
- "$comment": "Manchu's merges (docs/rules/mnc.md; lexicons/mnc/language.yaml, lexemes.yaml): realise/mnc runs mnc's own lexicon, a vector per allomorph of the verb's suffixes (by vowel harmony and class, Gorelova pp. 95-96, 256), the stems a suffix selects (ojo-, jide-, jete-), the listed forms (baha, bi, jio, mini, mimbe), the question's -o outside the verb's form and the plural, with `spellings: false` as the compiler's token check asks; each from a form the course writes. Written by the course's generator (vectors.py): read the diff.",
+ "$comment": "Manchu's merges (docs/rules/mnc.md; lexicons/mnc/language.yaml, lexemes.yaml): realise/mnc runs mnc's own lexicon, a vector per allomorph of the verb's suffixes (by vowel harmony and class, Gorelova pp. 95-96, 256), the stems a suffix selects (ojo-, jide-, jete-), the listed forms (baha, bi, jio), the -su commands (class imp-su), the case words merged onto a pronoun (mini, sinde, erei; class n-oblique, bi's stem mi-), the question's -o outside the verb's form and the plural, with `spellings: false` as the compiler's token check asks; each from a form the course writes. First written by the course's generator (vectors.py), edited since: read the diff.",
  "vectors": [
   {
    "id": "realise/mnc/incomplete",
@@ -1198,6 +1198,31 @@
    "note": "bimbi's -mbi form is listed: bi (there is)."
   },
   {
+   "id": "realise/mnc/imp/su",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:gaimbi",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:imp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "gai+su",
+     "status": "given"
+    }
+   },
+   "note": "A verb of class imp-su takes -su as its command (gaisu, take!: Gorelova p. 298)."
+  },
+  {
    "id": "realise/mnc/pron/gen",
    "op": "realise-token",
    "args": {
@@ -1206,27 +1231,21 @@
     "lexemes": [
      {
       "lexeme": "lexeme:bi",
-      "base": true,
-      "feats": {
-       "Case": "Gen"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:i.gen"
      }
     ]
    },
    "expected": {
     "ok": true,
     "value": {
-     "form": "mini",
-     "status": "listed",
-     "steps": [],
-     "listed": "lexeme:bi|form:Case=Gen",
-     "feats": {
-      "PronType": "Prs",
-      "Case": "Gen"
-     }
+     "form": "mi+ni",
+     "status": "listed"
     }
    },
-   "note": "bi's genitive is listed (mini)."
+   "note": "A pronoun writes its case as one word: the case word merges onto it, after the oblique stem mi- with n (class n-oblique): mini."
   },
   {
    "id": "realise/mnc/pron/acc",
@@ -1237,27 +1256,121 @@
     "lexemes": [
      {
       "lexeme": "lexeme:bi",
-      "base": true,
-      "feats": {
-       "Case": "Acc"
-      }
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:be.acc"
      }
     ]
    },
    "expected": {
     "ok": true,
     "value": {
-     "form": "mimbe",
-     "status": "listed",
-     "steps": [],
-     "listed": "lexeme:bi|form:Case=Acc",
-     "feats": {
-      "PronType": "Prs",
-      "Case": "Acc"
-     }
+     "form": "mi+mbe",
+     "status": "listed"
     }
    },
-   "note": "bi's accusative is listed (mimbe)."
+   "note": "The accusative after the oblique stem: mi + mbe, mimbe."
+  },
+  {
+   "id": "realise/mnc/pron/n-oblique/dat",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:si",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:de"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "si+nde",
+     "status": "given"
+    }
+   },
+   "note": "si, i, ce, suwe take n before their case (Gorelova p. 216): sinde."
+  },
+  {
+   "id": "realise/mnc/pron/n-oblique/acc",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:suwe",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:be.acc"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "suwe+mbe",
+     "status": "given"
+    }
+   },
+   "note": "n as m before b: suwembe."
+  },
+  {
+   "id": "realise/mnc/pron/gen/vowel",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ere",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:i.gen"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ere+i",
+     "status": "given"
+    }
+   },
+   "note": "A demonstrative takes the genitive's i straight after its vowel: erei."
+  },
+  {
+   "id": "realise/mnc/pron/abl",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:aibi",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ci"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "aibi+ci",
+     "status": "given"
+    }
+   },
+   "note": "aibici, from where?"
   }
  ]
 }

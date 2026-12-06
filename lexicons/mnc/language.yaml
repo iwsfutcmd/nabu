@@ -6,8 +6,10 @@
 # Manchu merges (ADR 0158): a verb is its stem and the lexeme that brings its form (genembi is gene- and -mbi,
 # genehe gene- and -he), the question's -o merged outside it; a noun of a person may take the plural. The case
 # markers are words of their own (i, be, de, ci, deri: Gorelova pp. 175-176, 216, "written separately"), so a noun
-# takes no case; a personal or demonstrative pronoun, which writes its case as one word with it (mini, mimbe, erebe),
-# chooses its case on its tokens, each form listed (Gorelova pp. 216-217, tables 7 and 8).
+# takes no case; a personal or demonstrative pronoun writes its case as one word with it (mini, mimbe, erebe), so there
+# the case words merge onto it (Gorelova pp. 216-219, tables 7 and 8): bi + i is mi-ni, ere + be is ere-be. The personal
+# pronouns' oblique stem ends in n (class n-oblique: si-nde, si-mbe with n as m before b); bi and be change their first
+# letter too (mi-, me-: a listed stem).
 # Vowel harmony (Gorelova pp. 95-96): a suffix's vowel follows the stem's first vowel (a, o, ū: -ha, -ra; e: -he,
 # -re; o alone: -ho, -ro); a stem with only i and u is lexical (bi-he, ji-he, but aci-ha), and a stem ending in i or u
 # takes -re (taci-ha but taci-re). The classes say what the stem's letters cannot.
@@ -50,6 +52,8 @@ classes:
 - {id: ka, pos: VERB, gloss: {en: 'a verb whose perfect participle is -ka (dosika)'}, notes: {en: 'REVIEW: Gorelova p. 256.'}}
 - {id: ke, pos: VERB, gloss: {en: 'a verb whose perfect participle is -ke (jeke, duleke, tucike)'}, notes: {en: 'REVIEW: Gorelova p. 256.'}}
 - {id: ko, pos: VERB, gloss: {en: 'a verb whose perfect participle is -ko'}, notes: {en: 'REVIEW: Gorelova p. 256.'}}
+- {id: imp-su, pos: VERB, gloss: {en: 'a verb whose command is -su (gaisu, baisu, bisu, takasu)'}, notes: {en: 'REVIEW: Gorelova p. 298.'}}
+- {id: n-oblique, pos: PRON, gloss: {en: 'a pronoun whose case forms take n (sini, sinde, simbe, sinci)'}, notes: {en: 'REVIEW: Gorelova p. 216: si, i, ce, suwe; bi and be (mini, meni) with their stems mi-, me-.'}}
 - {id: pl-sa, pos: NOUN, gloss: {en: 'a noun whose plural is -sa (niyalmasa, ambasa)'}, notes: {en: 'REVIEW: Gorelova pp. 134-136.'}}
 - {id: pl-se, pos: NOUN, gloss: {en: 'a noun whose plural is -se'}, notes: {en: 'REVIEW: Gorelova pp. 134-136.'}}
 - {id: pl-si, pos: NOUN, gloss: {en: 'a noun whose plural is -si (hahasi, hehesi)'}, notes: {en: 'REVIEW: Gorelova pp. 134-136.'}}

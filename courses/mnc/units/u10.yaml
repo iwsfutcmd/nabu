@@ -340,12 +340,12 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᡳᠨᡳ ᡥᠠᠯᠠ ᠠᡳᠰᡳᠨ ᡤᡳᠣᡵᠣ᠉
-      tokens: [{surface: ᡳᠨᡳ, lexeme: i, feats: {Case: Gen}, readings: {mollendorff: ini}}, {surface: ᡥᠠᠯᠠ, lexeme: hala, readings: {mollendorff: hala}}, {surface: ᠠᡳᠰᡳᠨ, lexeme: aisin, readings: {mollendorff: Aisin}},
+      tokens: [{surface: ᡳᠨᡳ, lexemes: [{lexeme: i, surface: ᡳ, base: true}, {lexeme: i.gen, surface: ᠨᡳ}], readings: {mollendorff: ini}}, {surface: ᡥᠠᠯᠠ, lexeme: hala, readings: {mollendorff: hala}}, {surface: ᠠᡳᠰᡳᠨ, lexeme: aisin, readings: {mollendorff: Aisin}},
         {surface: ᡤᡳᠣᡵᠣ, lexeme: gioro, readings: {mollendorff: Gioro}}]
       reverse: ᡳᠨᡳ ᡥᠠᠯᠠ ᠠᡳᠰᡳᠨ ᡤᡳᠣᡵᠣ
     mnc-Latn/mollendorff:
       text: ini hala Aisin Gioro.
-      tokens: [{surface: ini, lexeme: i, feats: {Case: Gen}}, {surface: hala, lexeme: hala}, {surface: Aisin, lexeme: aisin}, {surface: Gioro, lexeme: gioro}]
+      tokens: [{surface: ini, lexemes: [{lexeme: i, surface: i, base: true}, {lexeme: i.gen, surface: ni}]}, {surface: hala, lexeme: hala}, {surface: Aisin, lexeme: aisin}, {surface: Gioro, lexeme: gioro}]
       reverse: ini hala Aisin Gioro
   translations:
     en: His (clan|surname|family name|clan name) (was|is) Aisin Gioro.
@@ -557,11 +557,11 @@ stories:
       forms:
         mnc-Mong/standard:
           text: ᡳᠨᡳ ᡥᠠᠯᠠ ᠠᡳᠰᡳᠨ ᡤᡳᠣᡵᠣ᠉
-          tokens: [{surface: ᡳᠨᡳ, lexeme: i, feats: {Case: Gen}, readings: {mollendorff: ini}}, {surface: ᡥᠠᠯᠠ, lexeme: hala, readings: {mollendorff: hala}}, {surface: ᠠᡳᠰᡳᠨ, lexeme: aisin, readings: {
+          tokens: [{surface: ᡳᠨᡳ, lexemes: [{lexeme: i, surface: ᡳ, base: true}, {lexeme: i.gen, surface: ᠨᡳ}], readings: {mollendorff: ini}}, {surface: ᡥᠠᠯᠠ, lexeme: hala, readings: {mollendorff: hala}}, {surface: ᠠᡳᠰᡳᠨ, lexeme: aisin, readings: {
                 mollendorff: Aisin}}, {surface: ᡤᡳᠣᡵᠣ, lexeme: gioro, readings: {mollendorff: Gioro}}]
         mnc-Latn/mollendorff:
           text: ini hala Aisin Gioro.
-          tokens: [{surface: ini, lexeme: i, feats: {Case: Gen}}, {surface: hala, lexeme: hala}, {surface: Aisin, lexeme: aisin}, {surface: Gioro, lexeme: gioro}]
+          tokens: [{surface: ini, lexemes: [{lexeme: i, surface: i, base: true}, {lexeme: i.gen, surface: ni}]}, {surface: hala, lexeme: hala}, {surface: Aisin, lexeme: aisin}, {surface: Gioro, lexeme: gioro}]
       translations:
         en: His clan was Aisin Gioro.
   - choose:
