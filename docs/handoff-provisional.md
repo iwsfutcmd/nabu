@@ -80,12 +80,13 @@ Closed 2026-12-05 (docs/rules/grc.md, "Provisional at zero").
 Listed tokens (each orthography counted) before: apc 38, bar 400, chg 13, es 877, fa 327, grc 435, hbo 269, mnc 560,
 mr 1,064, sk 1,185, uz 2; lzh, tok, yue none.
 
-- **mnc** (plan page https://claude.ai/artifact/84639fd5-5db6-4207-b5e2-c37428d6e086): 560 to 344 listed tokens,
-  lexicon entries with a listed form 27 to 12 (2026-12-06, the owner's A and B). A: the case words merge onto a
-  pronoun (class `n-oblique`, bi's and be's stems mi-, me- listed); B: the -su commands are class `imp-su`
-  (docs/rules/mnc.md). Left: bimbi's present bi (192 tokens, kept listed: the owner's default), the plurals' n-drop
-  (C, unanswered), jimbi, jembi, ombi, gajimbi, bahambi. The generator's specs in the library
-  (nabu/notes/mnc/generator) are stale for the pronoun and -su tokens.
+- **mnc** (plan page https://claude.ai/artifact/84639fd5-5db6-4207-b5e2-c37428d6e086; every word split:
+  https://claude.ai/artifact/MnG2eXqJjyUoxu4drchfUN): 560 to 144 listed tokens, listed lines in the lexicon 76 to 14
+  (2026-12-06, the owner's A, B, C and bi). A: the case words merge onto a pronoun (class `n-oblique`, bi's and be's
+  stems mi-, me- listed); B: the -su commands are class `imp-su`; C: a noun's final n drops before the plural (a
+  rewrite); bi (there is) a lexeme of its own, `bi.ex` (docs/rules/mnc.md). Left: the pronoun stems mi-, me- (124),
+  jimbi, jembi, ombi, gajimbi, bahambi, bimbi's bisi-. The generator's specs in the library (nabu/notes/mnc/generator)
+  are stale for these tokens.
 
 ## The owner's answers (2026-12-04)
 

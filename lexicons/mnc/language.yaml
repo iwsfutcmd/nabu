@@ -34,7 +34,7 @@ principalParts:
   VERB: [{Aspect: Perf, VerbForm: Part}, {Aspect: Imp, VerbForm: Part}]
 closed:
   pos: [ADP, AUX, CCONJ, DET, NUM, PART, PRON, SCONJ]
-  also: ['lexeme:absi', 'lexeme:adarame', 'lexeme:ainci', 'lexeme:ainu', 'lexeme:akū', 'lexeme:ambula', 'lexeme:atanggi', 'lexeme:bimbi', 'lexeme:cimari', 'lexeme:damu', 'lexeme:dule', 'lexeme:enenggi', 'lexeme:gemu', 'lexeme:geli', 'lexeme:hono', 'lexeme:inu', 'lexeme:jakan', 'lexeme:kemuni', 'lexeme:mutembi', 'lexeme:ombi', 'lexeme:sembi', 'lexeme:sikse', 'lexeme:te', 'lexeme:teni', 'lexeme:tuttu', 'lexeme:umesi', 'lexeme:uthai', 'lexeme:uttu', 'lexeme:yooni']
+  also: ['lexeme:absi', 'lexeme:adarame', 'lexeme:ainci', 'lexeme:ainu', 'lexeme:akū', 'lexeme:ambula', 'lexeme:atanggi', 'lexeme:bi.ex', 'lexeme:bimbi', 'lexeme:cimari', 'lexeme:damu', 'lexeme:dule', 'lexeme:enenggi', 'lexeme:gemu', 'lexeme:geli', 'lexeme:hono', 'lexeme:inu', 'lexeme:jakan', 'lexeme:kemuni', 'lexeme:mutembi', 'lexeme:ombi', 'lexeme:sembi', 'lexeme:sikse', 'lexeme:te', 'lexeme:teni', 'lexeme:tuttu', 'lexeme:umesi', 'lexeme:uthai', 'lexeme:uttu', 'lexeme:yooni']
 features:
   Aspect: [Imp, Perf]
   Case: [Nom, Gen, Dat, Acc, Abl]
@@ -78,6 +78,10 @@ labels:
 - {feats: {Case: Dat}, gloss: {en: 'dative: to, at (minde)'}}
 - {feats: {Case: Acc}, gloss: {en: 'accusative: the object (mimbe)'}}
 - {feats: {Case: Abl}, gloss: {en: 'ablative: from, than (minci)'}}
+# A noun's final n is not written before the plural (Gorelova pp. 134-136: amban, ambasa; bayan, bayasa; eigen,
+# eigete; ejen, ejete; eyun, eyute). She says "in some words": every noun in -n she gives drops it. REVIEW.
+phonology:
+- {id: 'rule:mnc-n-drop', when: {feats: {Number: Plur}}, find: "n+", to: "+"}
 # Möllendorff's letters as Norman writes them: ū is the back u, š sh, ž zh; ng one letter. A loan letter is marked
 # with an apostrophe (k' g' h' ts' c'y). i̱ (i with a macron below) is the genitive's i, which the script writes
 # apart in the shape i has inside a word (U+1873 U+180B).

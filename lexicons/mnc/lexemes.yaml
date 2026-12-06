@@ -60,8 +60,6 @@ lexemes:
   gloss: {en: elder brother}
   form: ahūn
   spelled: {mnc-Mong/standard: [ᠠᡥᡡᠨ], mnc-Latn/mollendorff: [ahūn]}
-  forms:
-  - {feats: {Number: Plur}, stem: ahū, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
 - id: lexeme:ai
   pos: PRON
   feats: {PronType: Int}
@@ -168,8 +166,6 @@ lexemes:
   gloss: {en: 'high official, minister'}
   form: amban
   spelled: {mnc-Mong/standard: [ᠠᠮᠪᠠᠨ], mnc-Latn/mollendorff: [amban]}
-  forms:
-  - {feats: {Number: Plur}, stem: amba, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
 - id: lexeme:ambula
   pos: ADV
   gloss: {en: 'greatly, very much'}
@@ -310,15 +306,21 @@ lexemes:
   spelled: {mnc-Mong/standard: [ᠪᡳ], mnc-Latn/mollendorff: [bi]}
   forms:
   - {feats: {Case: 'Abl,Acc,Dat,Gen'}, stem: mi, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}  # Gorelova p. 216 (min-, men-: the n is the oblique's, written with its case)
+- id: lexeme:bi.ex
+  pos: VERB
+  feats: {Aspect: Imp, VerbForm: Fin}
+  gloss: {en: 'is, there is; is at (the present of bimbi)'}
+  notes: {en: 'boo de bi: he is at home; jiha bi: there is money; minde morin bi: I have a horse (to me there is a horse); jeme bi: he is eating. The present of bimbi, a word of its own: bimbi itself is how dictionaries cite the verb, and its other forms are its own (bihe, bisire). Gorelova (2002) pp. 232, 255. REVIEW.'}
+  form: bi
+  spelled: {mnc-Mong/standard: [ᠪᡳ], mnc-Latn/mollendorff: [bi]}
 - id: lexeme:bimbi
   pos: VERB
   classes: [e, imp-su]
   gloss: {en: 'to be, to exist; there is'}
-  notes: {en: 'Its present is bi: boo de bi, he is at home; jiha bi, there is money. Dictionaries cite it as bimbi. With -me: jeme bi, he is eating. Gorelova (2002) pp. 232, 255, 298. REVIEW.'}
+  notes: {en: 'Its present is a word of its own, bi (lexeme bi.ex): boo de bi, he is at home. Its other forms are its own: bihe, he was; bisire, being; bisu, stay! Gorelova (2002) pp. 232, 255, 298. REVIEW.'}
   form: bi
-  spelled: {mnc-Mong/standard: [ᠪᡳ], mnc-Latn/mollendorff: [bi]}
+  spelled: {mnc-Mong/standard: [ᠪᡳᠮᠪᡳ], mnc-Latn/mollendorff: [bimbi]}
   forms:
-  - {feats: {Aspect: Imp, VerbForm: Fin}, form: bi, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
   - {feats: {Aspect: Imp, VerbForm: Part}, stem: bisi, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
 - id: lexeme:bira
   pos: NOUN

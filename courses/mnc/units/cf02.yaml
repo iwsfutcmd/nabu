@@ -11,6 +11,7 @@ nodes:
 - id: mnc.cf02.there-is
   kind: lesson
   introduces:
+  - lexeme:bi.ex
   - lexeme:bimbi
   - lexeme:impf
   - lexeme:boo
@@ -38,11 +39,11 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠪᡳᡨᡥᡝ ᠪᡳ᠉
-      tokens: [{surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      tokens: [{surface: ᠪᡳᡨᡥᡝ, lexeme: bithe, readings: {mollendorff: bithe}}, {surface: ᠪᡳ, lexeme: bi.ex, readings: {mollendorff: bi}}]
       reverse: ᠪᡳᡨᡥᡝ ᠪᡳ
     mnc-Latn/mollendorff:
       text: bithe bi.
-      tokens: [{surface: bithe, lexeme: bithe}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      tokens: [{surface: bithe, lexeme: bithe}, {surface: bi, lexeme: bi.ex}]
       reverse: bithe bi
   translations:
     en: |-
@@ -54,11 +55,11 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠪᠣᠣ ᠪᡳ᠉
-      tokens: [{surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      tokens: [{surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᠪᡳ, lexeme: bi.ex, readings: {mollendorff: bi}}]
       reverse: ᠪᠣᠣ ᠪᡳ
     mnc-Latn/mollendorff:
       text: boo bi.
-      tokens: [{surface: boo, lexeme: boo}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      tokens: [{surface: boo, lexeme: boo}, {surface: bi, lexeme: bi.ex}]
       reverse: boo bi
   translations:
     en: |-
@@ -70,14 +71,13 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠪᡳ ᠪᠣᠣ ᡩᡝ ᠪᡳ᠉
-      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳ, lexemes: [
-            {lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᠪᠣᠣ, lexeme: boo, readings: {mollendorff: boo}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳ, lexeme: bi.ex, readings: {mollendorff: bi}}]
       reverse: |-
         ᠪᡳ ᠪᠣᠣ ᡩᡝ ᠪᡳ
         ᠪᠣᠣ ᡩᡝ ᠪᡳ
     mnc-Latn/mollendorff:
       text: bi boo de bi.
-      tokens: [{surface: bi, lexeme: bi}, {surface: boo, lexeme: boo}, {surface: de, lexeme: de}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      tokens: [{surface: bi, lexeme: bi}, {surface: boo, lexeme: boo}, {surface: de, lexeme: de}, {surface: bi, lexeme: bi.ex}]
       reverse: |-
         bi boo de bi
         boo de bi
@@ -100,7 +100,7 @@ sentences:
         ᠪᠣᠣ ᡩᡝ ᠪᡳᠣ
     mnc-Latn/mollendorff:
       text: si boo de bio?
-      tokens: [{surface: si, lexeme: si}, {surface: boo, lexeme: boo}, {surface: de, lexeme: de}, {surface: bio, lexemes: [{lexeme: bimbi, surface: bi, base: true}, {lexeme: o, surface: o}]}]
+      tokens: [{surface: si, lexeme: si}, {surface: boo, lexeme: boo}, {surface: de, lexeme: de}, {surface: bio, lexemes: [{lexeme: bi.ex, surface: bi, base: true}, {lexeme: o, surface: o}]}]
       reverse: |-
         si boo de bio
         boo de bio
@@ -133,14 +133,13 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠪᡳ ᡠᠪᠠᡩᡝ ᠪᡳ᠉
-      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡠᠪᠠᡩᡝ, lexemes: [{lexeme: uba, surface: ᡠᠪᠠ, base: true}, {lexeme: de, surface: ᡩᡝ}], readings: {mollendorff: ubade}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true},
-            {lexeme: impf}], readings: {mollendorff: bi}}]
+      tokens: [{surface: ᠪᡳ, lexeme: bi, readings: {mollendorff: bi}}, {surface: ᡠᠪᠠᡩᡝ, lexemes: [{lexeme: uba, surface: ᡠᠪᠠ, base: true}, {lexeme: de, surface: ᡩᡝ}], readings: {mollendorff: ubade}}, {surface: ᠪᡳ, lexeme: bi.ex, readings: {mollendorff: bi}}]
       reverse: |-
         ᠪᡳ ᡠᠪᠠᡩᡝ ᠪᡳ
         ᡠᠪᠠᡩᡝ ᠪᡳ
     mnc-Latn/mollendorff:
       text: bi ubade bi.
-      tokens: [{surface: bi, lexeme: bi}, {surface: ubade, lexemes: [{lexeme: uba, surface: uba, base: true}, {lexeme: de, surface: de}]}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      tokens: [{surface: bi, lexeme: bi}, {surface: ubade, lexemes: [{lexeme: uba, surface: uba, base: true}, {lexeme: de, surface: de}]}, {surface: bi, lexeme: bi.ex}]
       reverse: |-
         bi ubade bi
         ubade bi
@@ -152,15 +151,14 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᡳ ᡨᡠᠪᠠᡩᡝ ᠪᡳ᠉
-      tokens: [{surface: ᡳ, lexeme: i, readings: {mollendorff: i}}, {surface: ᡨᡠᠪᠠᡩᡝ, lexemes: [{lexeme: tuba, surface: ᡨᡠᠪᠠ, base: true}, {lexeme: de, surface: ᡩᡝ}], readings: {mollendorff: tubade}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true},
-            {lexeme: impf}], readings: {mollendorff: bi}}]
+      tokens: [{surface: ᡳ, lexeme: i, readings: {mollendorff: i}}, {surface: ᡨᡠᠪᠠᡩᡝ, lexemes: [{lexeme: tuba, surface: ᡨᡠᠪᠠ, base: true}, {lexeme: de, surface: ᡩᡝ}], readings: {mollendorff: tubade}}, {surface: ᠪᡳ, lexeme: bi.ex, readings: {mollendorff: bi}}]
       reverse: |-
         ᡳ ᡨᡠᠪᠠᡩᡝ ᠪᡳ
         ᡨᡠᠪᠠᡩᡝ ᠪᡳ
         ᡨᡝᡵᡝ ᡨᡠᠪᠠᡩᡝ ᠪᡳ
     mnc-Latn/mollendorff:
       text: i tubade bi.
-      tokens: [{surface: i, lexeme: i}, {surface: tubade, lexemes: [{lexeme: tuba, surface: tuba, base: true}, {lexeme: de, surface: de}]}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      tokens: [{surface: i, lexeme: i}, {surface: tubade, lexemes: [{lexeme: tuba, surface: tuba, base: true}, {lexeme: de, surface: de}]}, {surface: bi, lexeme: bi.ex}]
       reverse: |-
         i tubade bi
         tubade bi
@@ -175,14 +173,13 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠰᡳ ᠠᡳᠪᡳᡩᡝ ᠪᡳ᠉
-      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠠᡳᠪᡳᡩᡝ, lexemes: [{lexeme: aibi, surface: ᠠᡳᠪᡳ, base: true}, {lexeme: de, surface: ᡩᡝ}], readings: {mollendorff: aibide}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true},
-            {lexeme: impf}], readings: {mollendorff: bi}}]
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠠᡳᠪᡳᡩᡝ, lexemes: [{lexeme: aibi, surface: ᠠᡳᠪᡳ, base: true}, {lexeme: de, surface: ᡩᡝ}], readings: {mollendorff: aibide}}, {surface: ᠪᡳ, lexeme: bi.ex, readings: {mollendorff: bi}}]
       reverse: |-
         ᠰᡳ ᠠᡳᠪᡳᡩᡝ ᠪᡳ
         ᠠᡳᠪᡳᡩᡝ ᠪᡳ
     mnc-Latn/mollendorff:
       text: si aibide bi?
-      tokens: [{surface: si, lexeme: si}, {surface: aibide, lexemes: [{lexeme: aibi, surface: aibi, base: true}, {lexeme: de, surface: de}]}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      tokens: [{surface: si, lexeme: si}, {surface: aibide, lexemes: [{lexeme: aibi, surface: aibi, base: true}, {lexeme: de, surface: de}]}, {surface: bi, lexeme: bi.ex}]
       reverse: |-
         si aibide bi
         aibide bi
@@ -212,11 +209,11 @@ sentences:
     mnc-Mong/standard:
       text: ᡨᡝᡵᡝ ᠨᡳᠶᠠᠯᠮᠠ ᠠᡳᠪᡳᡩᡝ ᠪᡳ᠉
       tokens: [{surface: ᡨᡝᡵᡝ, lexeme: tere, readings: {mollendorff: tere}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}}, {surface: ᠠᡳᠪᡳᡩᡝ, lexemes: [{lexeme: aibi, surface: ᠠᡳᠪᡳ, base: true}, {lexeme: de, surface: ᡩᡝ}], readings: {
-            mollendorff: aibide}}, {surface: ᠪᡳ, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+            mollendorff: aibide}}, {surface: ᠪᡳ, lexeme: bi.ex, readings: {mollendorff: bi}}]
       reverse: ᡨᡝᡵᡝ ᠨᡳᠶᠠᠯᠮᠠ ᠠᡳᠪᡳᡩᡝ ᠪᡳ
     mnc-Latn/mollendorff:
       text: tere niyalma aibide bi?
-      tokens: [{surface: tere, lexeme: tere}, {surface: niyalma, lexeme: niyalma}, {surface: aibide, lexemes: [{lexeme: aibi, surface: aibi, base: true}, {lexeme: de, surface: de}]}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      tokens: [{surface: tere, lexeme: tere}, {surface: niyalma, lexeme: niyalma}, {surface: aibide, lexemes: [{lexeme: aibi, surface: aibi, base: true}, {lexeme: de, surface: de}]}, {surface: bi, lexeme: bi.ex}]
       reverse: tere niyalma aibide bi
   translations:
     en: |-
@@ -317,11 +314,11 @@ sentences:
     mnc-Mong/standard:
       text: ᡥᡝᠴᡝᠨ ᡩᡝ ᠨᡳᠶᠠᠯᠮᠠ ᠪᡳᠣ᠉
       tokens: [{surface: ᡥᡝᠴᡝᠨ, lexeme: hecen, readings: {mollendorff: hecen}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠨᡳᠶᠠᠯᠮᠠ, lexeme: niyalma, readings: {mollendorff: niyalma}},
-        {surface: ᠪᡳᠣ, lexemes: [{lexeme: bimbi, surface: ᠪᡳ, base: true}, {lexeme: o, surface: ᠣ}], readings: {mollendorff: bio}}]
+        {surface: ᠪᡳᠣ, lexemes: [{lexeme: bi.ex, surface: ᠪᡳ, base: true}, {lexeme: o, surface: ᠣ}], readings: {mollendorff: bio}}]
       reverse: ᡥᡝᠴᡝᠨ ᡩᡝ ᠨᡳᠶᠠᠯᠮᠠ ᠪᡳᠣ
     mnc-Latn/mollendorff:
       text: hecen de niyalma bio?
-      tokens: [{surface: hecen, lexeme: hecen}, {surface: de, lexeme: de}, {surface: niyalma, lexeme: niyalma}, {surface: bio, lexemes: [{lexeme: bimbi, surface: bi, base: true}, {lexeme: o, surface: o}]}]
+      tokens: [{surface: hecen, lexeme: hecen}, {surface: de, lexeme: de}, {surface: niyalma, lexeme: niyalma}, {surface: bio, lexemes: [{lexeme: bi.ex, surface: bi, base: true}, {lexeme: o, surface: o}]}]
       reverse: hecen de niyalma bio
   translations:
     en: |-
@@ -334,13 +331,13 @@ sentences:
     mnc-Mong/standard:
       text: ᠴᡝ ᡥᡝᠴᡝᠨ ᡩᡝ ᠪᡳ᠉
       tokens: [{surface: ᠴᡝ, lexeme: ce, readings: {mollendorff: ce}}, {surface: ᡥᡝᠴᡝᠨ, lexeme: hecen, readings: {mollendorff: hecen}}, {surface: ᡩᡝ, lexeme: de, readings: {mollendorff: de}}, {surface: ᠪᡳ,
-          lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}], readings: {mollendorff: bi}}]
+          lexeme: bi.ex, readings: {mollendorff: bi}}]
       reverse: |-
         ᠴᡝ ᡥᡝᠴᡝᠨ ᡩᡝ ᠪᡳ
         ᡥᡝᠴᡝᠨ ᡩᡝ ᠪᡳ
     mnc-Latn/mollendorff:
       text: ce hecen de bi.
-      tokens: [{surface: ce, lexeme: ce}, {surface: hecen, lexeme: hecen}, {surface: de, lexeme: de}, {surface: bi, lexemes: [{lexeme: bimbi, base: true}, {lexeme: impf}]}]
+      tokens: [{surface: ce, lexeme: ce}, {surface: hecen, lexeme: hecen}, {surface: de, lexeme: de}, {surface: bi, lexeme: bi.ex}]
       reverse: |-
         ce hecen de bi
         hecen de bi

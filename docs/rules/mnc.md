@@ -8,14 +8,14 @@
 
 ## Counts
 
-- 352 lexemes (lexicons/mnc/lexemes.yaml): 83 verbs, 103 nouns, 41 adjectives, 19 names, 30 adverbs, 17
+- 353 lexemes (lexicons/mnc/lexemes.yaml): 84 verbs, 103 nouns, 41 adjectives, 19 names, 30 adverbs, 17
   pronouns, 17 numerals, 14 adpositions, 6 particles and the rest; 13 bound lexemes (the verb's forms and the
-  plural), and the four case words that merge onto a pronoun; 12 entries list forms the rules do not give
-  (`status: listed`; 27 before the case words merged, 2026-12-06).
+  plural), and the four case words that merge onto a pronoun; 10 entries list forms the rules do not give
+  (`status: listed`; 27 before the case words merged, the plural's n and bi, 2026-12-06).
 - 563 sentences and story lines in 30 units; the compiler's token check realises and spells all 2,058 word tokens of
   the Manchu script and their Latin twins (`form.unaccounted`: none).
-- conformance/realise-mnc.json (36 tokens) and spell-mnc.json (16 forms), first written by the generator's
-  `vectors.py` from what core gives once a person has read the change (the pronoun and -su vectors since by hand); ten `normalize/mnc/*` vectors in normalize.json.
+- conformance/realise-mnc.json (39 tokens) and spell-mnc.json (16 forms), first written by the generator's
+  `vectors.py` from what core gives once a person has read the change (the pronoun, -su, plural and bi vectors since by hand); ten `normalize/mnc/*` vectors in normalize.json.
 
 ## The notation and the spellings
 
@@ -68,9 +68,15 @@ allomorph of the one lexeme merged onto it.
   tere's tede, are free forms beside the rules'. Their citation is the nominative, the pronoun alone.
 - **The -su commands** (Gorelova p. 298): class `imp-su` takes -su as its command (gai-su, bai-su, bi-su,
   taka-su); others take the bare stem (gene!).
+- **The plural's n.** A noun's final n is not written before the plural (`rule:mnc-n-drop`, a rewrite of `n+` where
+  the word is plural; Gorelova pp. 134-136: amban, amba-sa; ahūn, ahū-ta; ejen, eje-te; eigen, eige-te). She says
+  "in some words": every noun in -n she gives drops it (REVIEW).
+- **bi, there is**, is a lexeme of its own (`bi.ex`, VERB, its own `Aspect=Imp, VerbForm=Fin`; the owner,
+  2026-12-06): the present of bimbi, which no rule makes from bi-. bimbi is cited as dictionaries cite it, bimbi,
+  and keeps its other forms (bi-he, bisi-re, bi-su).
 - **Listed forms** for the verbs whose forms are not the rules' (Norman's principal parts; Gorelova pp. 255,
-  296-299): bimbi (bi, bisire), jembi (jetere, jefu), jimbi (jidere, jio), ombi (ojoro, oso), gajimbi (gaju),
-  bahambi (baha, not bahaha); and the plurals' stems, the n dropped (ahū-ta, amba-sa).
+  296-299): bimbi (bisire), jembi (jetere, jefu), jimbi (jidere, jio), ombi (ojoro, oso), gajimbi (gaju),
+  bahambi (baha, not bahaha).
 
 ## Where the course and the rules part, and what waits for the owner
 

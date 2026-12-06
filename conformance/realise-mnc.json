@@ -1,5 +1,5 @@
 {
- "$comment": "Manchu's merges (docs/rules/mnc.md; lexicons/mnc/language.yaml, lexemes.yaml): realise/mnc runs mnc's own lexicon, a vector per allomorph of the verb's suffixes (by vowel harmony and class, Gorelova pp. 95-96, 256), the stems a suffix selects (ojo-, jide-, jete-), the listed forms (baha, bi, jio), the -su commands (class imp-su), the case words merged onto a pronoun (mini, sinde, erei; class n-oblique, bi's stem mi-), the question's -o outside the verb's form and the plural, with `spellings: false` as the compiler's token check asks; each from a form the course writes. First written by the course's generator (vectors.py), edited since: read the diff.",
+ "$comment": "Manchu's merges (docs/rules/mnc.md; lexicons/mnc/language.yaml, lexemes.yaml): realise/mnc runs mnc's own lexicon, a vector per allomorph of the verb's suffixes (by vowel harmony and class, Gorelova pp. 95-96, 256), the stems a suffix selects (ojo-, jide-, jete-), the listed forms (baha, jio), bi as a lexeme of its own, the plural's n dropped, the -su commands (class imp-su), the case words merged onto a pronoun (mini, sinde, erei; class n-oblique, bi's stem mi-), the question's -o outside the verb's form and the plural, with `spellings: false` as the compiler's token check asks; each from a form the course writes. First written by the course's generator (vectors.py), edited since: read the diff.",
  "vectors": [
   {
    "id": "realise/mnc/incomplete",
@@ -1134,26 +1134,10 @@
     "ok": true,
     "value": {
      "form": "amba+sa",
-     "status": "listed",
-     "steps": [],
-     "listed": "lexeme:amban|stem:amba",
-     "morphs": [
-      {
-       "lexeme": "lexeme:amban",
-       "written": true
-      },
-      {
-       "lexeme": "lexeme:pl",
-       "written": true
-      }
-     ],
-     "feats": {
-      "Number": "Plur"
-     },
-     "inflected": true
+     "status": "given"
     }
    },
-   "note": "amban's plural stem amba- before -sa."
+   "note": "A noun's final n is not written before the plural (Gorelova pp. 134-136): amban, ambasa (rule:mnc-n-drop)."
   },
   {
    "id": "realise/mnc/bi/there-is",
@@ -1174,28 +1158,11 @@
    "expected": {
     "ok": true,
     "value": {
-     "form": "bi",
-     "status": "listed",
-     "steps": [],
-     "listed": "lexeme:bimbi|form:Aspect=Imp;VerbForm=Fin",
-     "morphs": [
-      {
-       "lexeme": "lexeme:bimbi",
-       "written": true
-      },
-      {
-       "lexeme": "lexeme:impf",
-       "written": false
-      }
-     ],
-     "feats": {
-      "Aspect": "Imp",
-      "VerbForm": "Fin"
-     },
-     "inflected": true
+     "form": "bi+mbi",
+     "status": "given"
     }
    },
-   "note": "bimbi's -mbi form is listed: bi (there is)."
+   "note": "bimbi's -mbi form is its citation, bimbi: the present bi is a lexeme of its own (bi.ex)."
   },
   {
    "id": "realise/mnc/imp/su",
@@ -1371,6 +1338,78 @@
     }
    },
    "note": "aibici, from where?"
+  },
+  {
+   "id": "realise/mnc/plural/stem/ta",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ahūn",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ahū+ta",
+     "status": "given"
+    }
+   },
+   "note": "The n drops before -ta too: ahūn, ahūta (class pl-ta)."
+  },
+  {
+   "id": "realise/mnc/bi/existential",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:bi.ex",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "bi",
+     "status": "given"
+    }
+   },
+   "note": "The existential bi stands alone, finite of itself (its own Aspect and VerbForm)."
+  },
+  {
+   "id": "realise/mnc/bi/question",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:bi.ex",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:o"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "bi+o",
+     "status": "given"
+    }
+   },
+   "note": "The question's -o after it: bio."
   }
  ]
 }
