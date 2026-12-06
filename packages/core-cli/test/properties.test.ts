@@ -82,11 +82,21 @@ describe.each(Object.keys(SENTENCES))("%s", (id) => {
     fc.assert(
       fc.property(textFor(id), (s) => {
         const g = grade(set.value, s);
-        const actual = g.alignment.flatMap((op) => (op.op === "delete" ? [] : [op.actual]));
+        // A joining word typed onto its word (lyom for el yom) is one unit: its `actual` is written onto the next one's.
+        const actual: string[] = [];
+        let onto = "";
+        for (const op of g.alignment) {
+          if (op.op === "delete") continue;
+          if (op.op === "match" && op.joined === true) onto += op.actual;
+          else {
+            actual.push(onto + op.actual);
+            onto = "";
+          }
+        }
         expect(actual).toEqual(profile.units(profile.normalize(s)));
         expect(grade(set.value, s)).toEqual(g);
       }),
-      { numRuns: 200 },
+      { numRuns: 200, examples: [["lymo"], ["el yom"]] },
     );
   });
 
