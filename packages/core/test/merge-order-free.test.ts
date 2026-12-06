@@ -31,7 +31,7 @@ const token = (before: readonly string[], base: string, after: readonly string[]
 describe("order-free merging (hbo)", () => {
   it("gives the wayyiqtol 3ms from halakh, wayyiqtol and impf-3 written in either order", () => {
     const course = realiseToken(hbo, token(["wayyiqtol", "impf-3"], "halakh", ["ms.verb"]));
-    expect(course).toMatchObject({ ok: true, value: { form: "וַיֵּ\u05ABלֶך", feats: { Person: "3", Tense: "Past", Number: "Sing" } } });
+    expect(course).toMatchObject({ ok: true, value: { form: "וַ+יֵּ\u05AB+לֶכ", feats: { Person: "3", Tense: "Past", Number: "Sing" } } });
     expect(realiseToken(hbo, token(["impf-3", "wayyiqtol"], "halakh", ["ms.verb"]))).toEqual(course);
     // A verb the rules realise whole: the vav outside the person prefix whichever was written first.
     const shama = realiseToken(hbo, token(["wayyiqtol", "impf-3"], "shama", ["ms.verb"]));
