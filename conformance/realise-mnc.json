@@ -1,5 +1,5 @@
 {
- "$comment": "Manchu's merges (docs/rules/mnc.md; lexicons/mnc/language.yaml, lexemes.yaml): realise/mnc runs mnc's own lexicon, a vector per allomorph of the verb's suffixes (by vowel harmony and class, Gorelova pp. 95-96, 256), the stems a suffix selects (ojo-, jide-, jete-), the listed forms (baha, jio), bi as a lexeme of its own, the plural's n dropped, the -su commands (class imp-su), the case words merged onto a pronoun (mini, sinde, simbe, erei; the unstable n of si, i, ce, suwe, n as m before b, bi's stem min-), the question's -o outside the verb's form and the plural, with `spellings: false` as the compiler's token check asks; each from a form the course writes. First written by the course's generator (vectors.py), edited since: read the diff.",
+ "$comment": "Manchu's merges (docs/rules/mnc.md; lexicons/mnc/language.yaml, lexemes.yaml): realise/mnc runs mnc's own lexicon, a vector per allomorph of the verb's suffixes (by vowel harmony and class, Gorelova pp. 95-96, 256), the stems a suffix selects (ojo-, jide-, jete-), the listed forms (baha, jio), bi as a lexeme of its own, the plural's n dropped, the -su commands (class imp-su; -so after o), the case words merged onto a pronoun (mini, sinde, simbe, erei; the unstable n of si, i, ce, suwe, n as m before b, bi's stem min-), the question's -o outside the verb's form and the plural, with `spellings: false` as the compiler's token check asks; each from a form the course writes. First written by the course's generator (vectors.py), edited since: read the diff.",
  "vectors": [
   {
    "id": "realise/mnc/incomplete",
@@ -1188,6 +1188,31 @@
     }
    },
    "note": "A verb of class imp-su takes -su as its command (gaisu, take!: Gorelova p. 298)."
+  },
+  {
+   "id": "realise/mnc/imp/so",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ombi",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:imp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "o+so",
+     "status": "given"
+    }
+   },
+   "note": "-su is -so after an imp-su verb whose stem ends in o (oso, be!: Gorelova p. 298; harmony as -ro, -ho). REVIEW."
   },
   {
    "id": "realise/mnc/pron/gen",

@@ -1101,8 +1101,9 @@ lexemes:
   realises: {Mood: Imp, VerbForm: Fin}
   'on': {at: after, pos: [VERB]}
   gloss: {en: 'the command: the bare stem (gene! go!)'}
-  notes: {en: 'A few verbs take -su (gaisu, take!; class imp-su); a few have a command of their own: jio (come!), oso (be!), jefu (eat!), gaju (bring!). Gorelova (2002) p. 298. REVIEW.'}
+  notes: {en: 'A few verbs take -su (gaisu, take!; class imp-su), -so after a stem in o by vowel harmony (oso, be!); a few have a command of their own: jio (come!), jefu (eat!), gaju (bring!). Gorelova (2002) p. 298. REVIEW.'}
   allomorphs:
+  - {form: so, after: {class: imp-su, endsIn: o}}
   - {form: su, after: {class: imp-su}}
   - {form: ''}
 - id: lexeme:impf
@@ -1534,14 +1535,13 @@ lexemes:
   - {form: o}
 - id: lexeme:ombi
   pos: VERB
-  classes: [o]
+  classes: [o, imp-su]
   gloss: {en: 'to become, to be; to be possible, may'}
   notes: {en: 'geneci ombi: you may go. ojorakū: it won''t do, you mustn''t. Gorelova (2002) pp. 255, 298. REVIEW.'}
   form: o
   spelled: {mnc-Mong/standard: [ᠣᠮᠪᡳ], mnc-Latn/mollendorff: [ombi]}
   forms:
   - {feats: {Aspect: Imp, VerbForm: Part}, stem: ojo, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
-  - {feats: {Mood: Imp, VerbForm: Fin}, form: oso, status: listed, statement: {author: 'llm:claude@mnc-draft-v1', status: draft}}
 - id: lexeme:omimbi
   pos: VERB
   gloss: {en: to drink}
