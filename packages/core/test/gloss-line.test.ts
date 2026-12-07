@@ -122,6 +122,12 @@ describe("segmentSpelling (ADR 0164)", () => {
     expect(segmentSpelling(speller("apc", "apc-Latn.arabizi"), "اِسْمِ+ي", "esmi")).toBeUndefined();
   });
 
+  it("takes a run's last letter in the shape the word writes it in, where the orthography shapes letters by position", () => {
+    // מִמֶּ spelled alone ends in ם; inside מִמֶּנּוּ the same letter is מ (hbo-Hebr's final-letter `map`).
+    expect(segmentSpelling(speller("hbo", "hbo-Hebr.tiberian"), "מִמֶּ\u05AB+נּוּ", "מִמֶּנּוּ")).toEqual(["מִמֶּ", "נּוּ"]);
+    expect(segmentSpelling(speller("hbo", "hbo-Hebr.tiberian"), "הִנֵּ\u05AB+נִי", "הִנֵּנִי")).toEqual(["הִנֵּ", "נִי"]);
+  });
+
   it("gives a word of one piece whole", () => {
     expect(segmentSpelling(speller("es", "es-Latn.standard"), "casa", "casa")).toEqual(["casa"]);
   });
