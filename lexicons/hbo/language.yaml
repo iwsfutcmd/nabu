@@ -32,7 +32,7 @@ bare:
 closed:
   pos: [ADP, AUX, CCONJ, DET, NUM, PART, PRON, SCONJ]
   also: ['lexeme:akh', 'lexeme:attah', 'lexeme:ay', 'lexeme:ayin.whence', 'lexeme:ayyeh', 'lexeme:bi', 'lexeme:eifoh', 'lexeme:ekh', 'lexeme:eyn', 'lexeme:gam', 'lexeme:halom', 'lexeme:hayah', 'lexeme:hinneh', 'lexeme:ken', 'lexeme:koh', 'lexeme:kol', 'lexeme:lammah', 'lexeme:maddua', 'lexeme:matay', 'lexeme:meod', 'lexeme:od', 'lexeme:po', 'lexeme:raq', 'lexeme:sham', 'lexeme:yahdav', 'lexeme:yesh']
-  except: ['lexeme:impv.long']  # the lengthened imperative (לְכָה): until a closed-first sentence writes one
+  except: ['lexeme:impv.long', 'lexeme:energic']  # the lengthened imperative (לְכָה) and the energic nun (אֵינֶנּוּ): until a closed-first sentence writes one
 # What a word needs before it is one (ADR 0158; docs/rules/hbo.md): a verb is no word until its form is set (a
 # conjugation or mood, the imperative, an infinitive, a participle), by the lexemes merged with it (lexemes.yaml: the
 # perfect's endings with qatal's zero or the weqatal's vav, the prefixes with yiqtol's zero or the wayyiqtol's vav,
@@ -278,6 +278,7 @@ stems:
 - {id: impf, feats: {Mood: 'Ind,Jus,Opt'}, form: qal, class: i-yod, vowels: {pfx: i}, template: "ـ\u05B412{impf}3"}  # יִירָא (JM § 75d)
 - {id: impf, feats: {Mood: 'Ind,Jus,Opt'}, form: qal, class: i-nun, template: "ـ\u05B42\u05BC{impf}3"}  # יִתֵּן, יִפֹּל, יִטַּע (JM § 72)
 - {id: impf, feats: {Mood: 'Ind,Jus,Opt'}, form: qal, class: i-nun, radical: 2, in: "{GR}", template: "ـ\u05B41\u05B02{impf}3"}  # תִּנְאַף: no assimilation before a guttural (JM § 72)
+- {id: impf, feats: {Mood: 'Ind,Jus,Opt'}, form: qal, class: geminate, template: "ـ\u05B81\u05B92"}  # יָסֹב, יָחֹן: the geminate's two like radicals one (JM § 82). REVIEW
 - {id: impf-v, feats: {Mood: 'Ind,Jus,Opt'}, form: qal, template: "ـ\u05B41\u05B02\u05B03"}  # יִשְׁמְעוּ, תִּפְגְּעִי
 - {id: impf-v, context: pause, feats: {Mood: 'Ind,Jus,Opt'}, form: qal, template: "ـ\u05B41\u05B02{impf}\u05AB3"}  # in pause the theme vowel kept and stressed: תִּגְנֹ֫בוּ, יִשְׁמָ֫עוּ (JM § 32d). REVIEW
 - {id: impf-v, feats: {Mood: 'Ind,Jus,Opt'}, form: qal, radical: 1, in: "{A}", template: "ـ\u05B912\u05B03"}  # יֹאמְרוּ
@@ -290,6 +291,7 @@ stems:
 - {id: impf-v, feats: {Mood: 'Ind,Jus,Opt'}, form: qal, class: i-nun, template: "ـ\u05B42\u05B0\u05BC3"}  # יִתְּנוּ
 - {id: impf-v, context: pause, feats: {Mood: 'Ind,Jus,Opt'}, form: qal, class: i-nun, template: "ـ\u05B42\u05BC{impf}\u05AB3"}  # יִתֵּ֫נוּ (JM § 32d). REVIEW
 # Qal: the imperfect before a suffix that begins with a vowel (JM § 61-62, P2 p. 620): o reduced, a lengthened in the open pretonic syllable
+- {id: impf-s, feats: {Aspect: Imp, Mood: 'Ind,Jus,Opt'}, lacks: [Tense], form: qal, class: geminate, template: "ـ\u05B81\u05BB2\u05BC"}  # יְסֻבֵּנִי, יְחֻנֶּךָּ: before a suffix the like radicals one doubled letter, its vowel u (JM § 82; the prefix reduces: rule:hbo-reduction, prefix). REVIEW
 - {id: impf-s, feats: {Aspect: Imp, Mood: 'Ind,Jus,Opt'}, lacks: [Tense], form: qal, template: "ـ\u05B41\u05B02\u05B03"}  # יִשְׁמְרֵנִי
 - {id: impf-s, feats: {Tense: Past}, form: qal, template: "ـ\u05B41\u05B02\u05B03"}  # the same after the wayyiqtol's vav
 - {id: impf-s, feats: {Aspect: Imp, Mood: 'Ind,Jus,Opt'}, lacks: [Tense], form: qal, vowels: {impf: a}, template: "ـ\u05B41\u05B02\u05B83"}  # יִשְׁלָחֵהוּ, יִשְׁאָלֵהוּ (JM § 62b)
@@ -573,8 +575,11 @@ phonology:
 # A guttural before the 2fs -t takes a helping patah, the -t its shewa (יָדַעַתְּ: JM § 70). The helping
 # vowel never takes the stress (the mahapakh): יָדַ֫עַתְּ (Ruth 2:11).
 - {id: 'rule:hbo-guttural', branch: helping-vowel, when: {feats: {Person: '2', Gender: Fem, Number: Sing}}, find: "{GF}{SHV}+{T}*", at: end, to: "{GF}\u05B7\u05A4+{T}\u05B0\u05BC"}
-# The energic nun of a stem before a suffix goes into the suffix's ך (JM § 61f: אַרְאֶךָּ, יְחֻנֶּךָּ)
-- {id: 'rule:hbo-energic', when: {pos: VERB}, find: "{N}{SHV}+ך\u05B8", after: ["{L}{SEG}"], to: "+ך\u05B8\u05BC"}  # the energic nun follows its segol; a radical nun before -ḵā stays (יִבְנְךָ)
+# The energic nun (lexeme:energic) goes into the suffix's first letter (JM § 61f, 102k): -en-ḵā is -ekkā (אַרְאֶךָּ,
+# יְחֻנֶּךָּ), -en-nî -ennî (הִנֶּנִּי), and the he of -en-hû goes into the nun: -ennû (אֵינֶנּוּ, מִמֶּנּוּ). REVIEW
+- {id: 'rule:hbo-energic', branch: kaf, when: {with: ['lexeme:energic']}, find: "{N}{SHV}+ך\u05B8", to: "+ך\u05B8\u05BC"}
+- {id: 'rule:hbo-energic', branch: nun, when: {with: ['lexeme:energic']}, find: "{N}{SHV}+נ\u05B4", to: "+נ\u05B4\u05BC"}
+- {id: 'rule:hbo-energic', branch: he, when: {with: ['lexeme:energic']}, find: "{N}{SHV}+ה", to: "+נ\u05BC"}
 # A third radical nun goes into the ending's ת in נָתַן alone (class nun-assimilating: נָתַתָּ, JM § 72); others keep it
 # (שִׁנַּנְתָּם, זָקַנְתִּי)
 - {id: 'rule:hbo-assimilation', when: {pos: VERB, class: nun-assimilating}, find: "{N}\u05B0+{T}*", to: "+{T}\u05BC"}
@@ -700,7 +705,9 @@ phonology:
 - {id: 'rule:hbo-construct', branch: pretonic, when: {pos: NOUN, feats: {Definite: Cons}, notClass: qamets-kept}, beforeStress: 1, find: "{NGU}{TSE}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC", ".+ו\u05B9", ".+ו\u05BC"], to: "{NGU}\u05B0"}
 - {id: 'rule:hbo-construct', branch: shewa, when: {pos: NOUN, feats: {Definite: Cons}}, find: "{L}{SHV}{L}{SHV}", at: start, to: "{L}\u05B4{L}\u05B0"}
 - {id: 'rule:hbo-construct', branch: hataf, when: {pos: NOUN, feats: {Definite: Cons}}, find: "{G}{HPA}{L}{SHV}", to: "{G}\u05B7{L}\u05B0"}
-# A prefix before the shewa the construct's reduction left (לִפְנֵי, וּפְנֵי): its rule again, after it.
+# A prefix before the shewa the construct's or a verb prefix's reduction left (לִפְנֵי, וּפְנֵי, וִיחֻנֶּךָּ): its rule
+# again, after it.
+- {id: 'rule:hbo-conjunction', branch: yod, find: "ו\u05B0+י\u05B0", to: "ו\u05B4+י"}
 - {id: 'rule:hbo-conjunction', branch: shureq, find: "ו\u05B0+", before: ["{LAB}*", "{L}{SHV}"], to: "ו\u05BC+"}
 - {id: 'rule:hbo-preposition', branch: shewa, find: "{BKL}\u05B0+", before: "{L}{SHV}", to: "{BKL}\u05B4+"}
 - {id: 'rule:hbo-preposition', branch: shewa, find: "{BKL}\u05B0\u05BC+", before: "{L}{SHV}", to: "{BKL}\u05B4\u05BC+"}  # doubled after מִ: מִלִּפְנֵי

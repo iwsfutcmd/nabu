@@ -638,9 +638,17 @@ Every one REVIEW; vectors `realise/hbo/article/unwritten`, `construct-i/2ms`, `m
   - -éḵā: in pause a verb's stem is the one before a vowel (`rule:hbo-pause|ekha-verb`: וְיִשְׁמְרֶ֫ךָ, Nu 6:24); and
     the pausal -éḵā holds at `pause-minor` too, the two tokens that write it labelled so (בְּבֵיתֶ֫ךָ, Dt 6:7;
     וּמִשְׁעַנְתֶּ֫ךָ, Ps 23:4, revia mugrash).
-- Left listed (63): the nouns' irregular plurals and stems (אַחִים, בָּנִים, אֲנָשִׁים, נָשִׁים, אִשְׁתּוֹ, יָמִים, בִּתִּי,
-  רֵעֵהוּ, מְלַאכְתְּךָ, הַבַּיְתָה, פְּלִשְׁתִּים); אַחַת and שְׁתַּיִם (אֶחָד and שְׁנַיִם choose their gender: אַחַת
-  needs the old doubled ח and d's assimilation to -t for one word); the energic -ékkā (אַרְאֶךָּ, יְחֻנֶּךָּ: free beside
-  -ḵā, Nu 6:24-25, but it needs the stem before a vowel, which a suffix's free allomorph cannot select yet, and the
-  geminate imperfect with a suffix is not stated); הִנֶּנִּי; וַתֵּלַכְנָה; בְּלֶכְתְּךָ (Dt 6:7 has בְּשִׁבְתְּךָ beside
+- **H, the energic nun (2026-12-07; "Why don't you just write the energic rules?"):** a lexeme of its own,
+  `energic` (PART, label ENRG; `gloss.abbr.enrg`), merged between a word and its pronoun suffix: -én- stressed, after
+  the stem before a vowel (`selects`), its nun going into the suffix's first letter (`rule:hbo-energic`: `kaf` -ekkā,
+  `nun` -ennî, `he` -ennû from -en-hû; JM § 61f, 102k, 103d). The suffixes take their shape after it by `with`. Its
+  tokens list it: אַרְאֶךָּ, וִיחֻנֶּךָּ, הִנֶּנִּי, and אֵינֶנּוּ and מִמֶּנּוּ, whose stems before the suffix were
+  allomorphs holding the energic (אֵינ-, מִמּ- now). Introduced at hbo.u04.the-tree (מִמֶּנּוּ), `closed.except` until a
+  closed-first sentence writes one. The geminate qal imperfect is stated (JM § 82: יָחֹן; before a suffix יְחֻנּ-, the
+  prefix reduced), and the conjunction's yod branch runs again after the prefix's reduction (וִיחֻנֶּךָּ). s.07.12 is the
+  Codex's הִנֶּנִּי בְנִי (Gn 22:7), its pause label gone. All REVIEW; vectors `realise/hbo/energic/*`,
+  `geminate/impf`. Listed 63 to 58.
+- Left listed (58): the nouns' irregular plurals and stems (אַחִים, בָּנִים, אֲנָשִׁים, נָשִׁים, אִשְׁתּוֹ, יָמִים, בִּתִּי,
+  רֵעֵהוּ, מְלַאכְתְּךָ, הַבַּיְתָה, הַחֲצִי, פְּלִשְׁתִּים); אַחַת and שְׁתַּיִם (אֶחָד and שְׁנַיִם choose their gender: אַחַת
+  needs the old doubled ח and d's assimilation to -t for one word); וַתֵּלַכְנָה; בְּלֶכְתְּךָ (Dt 6:7 has בְּשִׁבְתְּךָ beside
   it: lexical); יְהוֹשִׁיעַ and אֻכָּל (old forms); the free forms (אֵין, אַחֲרֵי, הֵמָּה, הִוא, יְהֹוָה, …).

@@ -8399,6 +8399,9 @@
             "lexeme": "lexeme:ms.verb"
           },
           {
+            "lexeme": "lexeme:energic"
+          },
+          {
             "lexeme": "lexeme:sfx-2ms"
           }
         ]
@@ -8406,21 +8409,25 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "וִ+יחֻנֶּ֫+ךָּ",
-          "status": "listed",
-          "listed": "lexeme:hanan|form:Aspect=Imp;Gender=Masc;Mood=Jus;Number=Sing;Person=3;VerbForm=Fin",
+          "form": "וִ+י+חֻנֶּ֫++ךָּ",
+          "status": "given",
           "steps": [
+            {
+              "rule": "rule:hbo-energic",
+              "branch": "kaf"
+            },
+            {
+              "rule": "rule:hbo-reduction",
+              "branch": "prefix"
+            },
             {
               "rule": "rule:hbo-conjunction",
               "branch": "yod"
-            },
-            {
-              "rule": "rule:hbo-energic"
             }
           ]
         }
       },
-      "note": "s.20.28: וִיחֻנֶּךָּ, the jussive's energic stem listed (JM § 61f), the conjunction's yod by rule."
+      "note": "s.20.28: וִיחֻנֶּךָּ, the geminate's jussive stem before a suffix (JM § 82) with the energic nun (JM § 61f); the conjunction's yod after the prefix's reduction."
     },
     {
       "id": "realise/hbo/conjunction/he/s.06.31",
@@ -8748,6 +8755,9 @@
             "lexeme": "lexeme:yiqtol"
           },
           {
+            "lexeme": "lexeme:energic"
+          },
+          {
             "lexeme": "lexeme:sfx-2ms"
           }
         ]
@@ -8755,16 +8765,17 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "אַרְאֶ֫+ךָּ",
-          "status": "listed",
+          "form": "אַ+רְאֶ֫++ךָּ",
+          "status": "given",
           "steps": [
             {
-              "rule": "rule:hbo-energic"
+              "rule": "rule:hbo-energic",
+              "branch": "kaf"
             }
           ]
         }
       },
-      "note": "s.06.19: אַרְאֶךָּ, its energic stem listed (JM § 61f)."
+      "note": "s.06.19: אַרְאֶךָּ, the energic nun gone into the suffix's ך (JM § 61f)."
     },
     {
       "id": "realise/hbo/assimilation/s.04.24",
@@ -13767,9 +13778,6 @@
         "value": {
           "form": "הִנֵּ֫+נִי",
           "status": "given",
-          "free": [
-            "הִנֶּ֫נִּ"
-          ],
           "steps": [
             {
               "rule": "rule:hbo-stress"
@@ -13800,9 +13808,6 @@
         "value": {
           "form": "הִנְ+נִ֫י",
           "status": "given",
-          "free": [
-            "הִנֶּ֫נִּ"
-          ],
           "steps": [
             {
               "rule": "rule:hbo-stress"
@@ -14201,6 +14206,9 @@
             "base": true
           },
           {
+            "lexeme": "lexeme:energic"
+          },
+          {
             "lexeme": "lexeme:sfx-3ms"
           }
         ]
@@ -14208,16 +14216,17 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "מִמֶּ֫+נּוּ",
+          "form": "מִמֶּ֫++נּוּ",
           "status": "given",
           "steps": [
             {
-              "rule": "rule:hbo-stress"
+              "rule": "rule:hbo-energic",
+              "branch": "he"
             }
           ]
         }
       },
-      "note": "מִמֶּנּוּ mimmennû (Gn 3:11): מִן's stem מִמֶּ- before -nû (an allomorph; JM § 103d). REVIEW."
+      "note": "מִמֶּנּוּ: מִן's doubled stem, the energic nun, the he of -hû gone into it (JM § 103d)."
     },
     {
       "id": "realise/hbo/particle/eyn-3ms",
@@ -14231,6 +14240,9 @@
             "base": true
           },
           {
+            "lexeme": "lexeme:energic"
+          },
+          {
             "lexeme": "lexeme:sfx-3ms"
           }
         ]
@@ -14238,19 +14250,20 @@
       "expected": {
         "ok": true,
         "value": {
-          "form": "אֵינֶ֫+נּוּ",
+          "form": "אֵינֶ֫++נּוּ",
           "status": "given",
           "free": [
             "אֵין"
           ],
           "steps": [
             {
-              "rule": "rule:hbo-stress"
+              "rule": "rule:hbo-energic",
+              "branch": "he"
             }
           ]
         }
       },
-      "note": "אֵינֶנּוּ ʾênennû (Ex 3:2): אַיִן's stem אֵינֶ- (an allomorph). REVIEW."
+      "note": "אֵינֶנּוּ: אֵין with the energic nun, the he of -hû gone into it (JM § 102k)."
     },
     {
       "id": "realise/hbo/particle/ay-2ms",
@@ -14442,6 +14455,153 @@
         }
       },
       "note": "בֵּיתֶךָ bêṯéḵā (Dt 6:7, at a lesser disjunctive): -éḵā at pause-minor (JM § 32). REVIEW."
+    },
+    {
+      "id": "realise/hbo/energic/hinneh-1cs",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:hinneh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:energic"
+          },
+          {
+            "lexeme": "lexeme:sfx-1cs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "הִנֶּ֫++נִּי",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-energic",
+              "branch": "nun"
+            }
+          ]
+        }
+      },
+      "note": "הִנֶּנִּי: the energic nun before -nî (Gn 22:7; JM § 102k)."
+    },
+    {
+      "id": "realise/hbo/energic/min-1cs",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:min",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:energic"
+          },
+          {
+            "lexeme": "lexeme:sfx-1cs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "מִמֶּ֫++נִּי",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-energic",
+              "branch": "nun"
+            }
+          ]
+        }
+      },
+      "note": "מִמֶּנִּי (JM § 103d)."
+    },
+    {
+      "id": "realise/hbo/energic/verb-3ms",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:shamar",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:yiqtol"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          },
+          {
+            "lexeme": "lexeme:energic"
+          },
+          {
+            "lexeme": "lexeme:sfx-3ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "יִ+שְׁמְרֶ֫++נּוּ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-energic",
+              "branch": "he"
+            }
+          ]
+        }
+      },
+      "note": "יִשְׁמְרֶנּוּ: a verb's -ennû, from -en-hû (JM § 61f); no token writes one yet."
+    },
+    {
+      "id": "realise/hbo/geminate/impf",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:hanan",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:yiqtol"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "יָ+חֹ֫נ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "יָחֹן: the geminate qal imperfect, its like radicals one (JM § 82). REVIEW"
     }
   ]
 }
