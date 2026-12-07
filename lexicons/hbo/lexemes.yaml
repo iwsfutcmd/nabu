@@ -47,8 +47,8 @@ lexemes:
   spelled: {hbo-Hebr/tiberian: [אַחַר]}
   forms:
   - {form: אַחֲרֵי, free: true, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # the longer form of the preposition, as free as אַחַר (Ru 1:15; JM § 103a). REVIEW
-  - {form: אַחֲר, before: {startsIn: ".*"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # its stem before the suffixes, as אַחֲרֵי (JM § 103n; REVIEW)
   allomorphs:
+  - {form: אַחֲר, before: {startsIn: ".*"}}  # its stem before the suffixes, as אַחֲרֵי (JM § 103n; REVIEW)
   - {spelled: {hbo-Hebr/tiberian: [אַחֲרָיִ, אַחֲרֵי]}}
 - id: lexeme:ahav
   pos: VERB
@@ -59,10 +59,8 @@ lexemes:
   pos: ADJ
   gloss: {en: 'other, another'}
   form: אַחֵר
+  classes: [fem-et, virtual-doubling]
   spelled: {hbo-Hebr/tiberian: [אַחֵר]}
-  forms:
-  - {feats: {Gender: Fem, Number: Sing}, form: "אַחֶ\u05ABרֶת", status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # הָאַחֶ֫רֶת (1 Kgs 3:22): the feminine -eṯ (REVIEW)
-  - {feats: {Gender: Masc, Number: Plur}, form: אֲחֵרִים, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # אֲחֵרִים (Ex 20:3): its patah reduced before the virtually doubled ח (REVIEW)
 - id: lexeme:ahot
   pos: NOUN
   gloss: {en: sister}
@@ -91,8 +89,8 @@ lexemes:
   classes: [plural-series]
   form: עַל
   spelled: {hbo-Hebr/tiberian: [עַל]}
-  forms:
-  - {form: עָל, before: {startsIn: ".*"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # its stem before the suffixes, the qamets pretonic (עָלַי, עָלָיו, עֲלֵיהֶם: JM § 103m; REVIEW)
+  allomorphs:  # its stems before a suffix (REVIEW)
+  - {form: עָל, before: {startsIn: ".*"}}  # its stem before the suffixes, the qamets pretonic (עָלַי, עָלָיו, עֲלֵיהֶם: JM § 103m; REVIEW)
 - id: lexeme:al.neg
   pos: PART
   feats: {Polarity: Neg}
@@ -243,8 +241,8 @@ lexemes:
   form: אֵי
   classes: [suffix-plene]
   spelled: {hbo-Hebr/tiberian: [אֵי]}
-  forms:
-  - {form: "אַיֶּ\u05AB", before: {startsIn: "ך\u05B8"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 102j: אַיֶּכָּה (REVIEW)
+  allomorphs:  # its stems before a suffix (REVIEW)
+  - {form: "אַיֶּ\u05AB", before: {with: ['lexeme:sfx-2ms']}}  # JM § 102j: אַיֶּכָּה (REVIEW)
 - id: lexeme:ayin.eye
   pos: NOUN
   feats: {Gender: Fem}
@@ -285,9 +283,7 @@ lexemes:
   gloss: {en: 'to weep, cry'}
   form: {radicals: [ב, כ, ה], form: qal, source: course}
   spelled: {hbo-Hebr/tiberian: [בָּכָה]}
-  forms:
-  - {feats: {Gender: Masc, Number: Sing, Tense: Past}, stem: "ـֵבְךּ", status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # apocopated, not segholised, ē in the prefix (JM § 79i, p. 191)
-  - {feats: {Gender: Fem, Number: Sing, Person: '3', Tense: Past}, stem: "ـֵבְךּ", status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # apocopated, not segholised, ē in the prefix (JM § 79i, p. 191)
+  classes: [apocope-ee]
 - id: lexeme:banah
   pos: VERB
   gloss: {en: to build}
@@ -333,7 +329,6 @@ lexemes:
   spelled: {hbo-Hebr/tiberian: [בַּיִת]}
   forms:
   - {feats: {Number: Sing}, form: "בַ\u05ABיְתָ", before: {startsIn: "ה"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # הַבַּ֫יְתָה: the diphthong kept before the directional -â (JM § 93c; REVIEW)
-  - {feats: {Number: Sing}, form: בֵיתֶ, before: {startsIn: "ך\u05B8"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # בְּבֵיתֶ֫ךָ (Dt 6:7, a minor pause): -éḵā (REVIEW)
 - id: lexeme:be
   pos: ADP
   'on': {at: before}
@@ -592,11 +587,15 @@ lexemes:
   classes: [light-prep]
   form: אֵת
   spelled: {hbo-Hebr/tiberian: [אֵת]}
-  forms:
-  - {form: "אֶת\u05B0", before: {startsIn: "כ\u05B6"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # אֶתְכֶם (JM § 103k)
-  - {form: "אֹת", before: {startsIn: "[ינםـ]"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # its stem before the suffixes, which it takes as a light preposition does: אֹתִי, אֹתוֹ, אֹתָהּ, אֹתָנוּ, אֹתָם (JM § 103k; REVIEW)
-  - {form: "אֹת", before: {startsIn: "ך\u05B8"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}
-  - {form: "אֹת", before: {startsIn: "ה\u05BC"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}
+  allomorphs:  # its stems before a suffix: אֹת- (אֹתִי, אֹתוֹ, אֹתָם), but אֶתְכֶם (JM § 103k; REVIEW)
+  - {form: "אֶת\u05B0", before: {with: ['lexeme:sfx-2mp']}}
+  - {form: אֹת, before: {with: ['lexeme:sfx-1cs']}}
+  - {form: אֹת, before: {with: ['lexeme:sfx-1cp']}}
+  - {form: אֹת, before: {with: ['lexeme:sfx-2fs']}}
+  - {form: אֹת, before: {with: ['lexeme:sfx-2ms']}}
+  - {form: אֹת, before: {with: ['lexeme:sfx-3fs']}}
+  - {form: אֹת, before: {with: ['lexeme:sfx-3mp']}}
+  - {form: אֹת, before: {with: ['lexeme:sfx-3ms']}}
 - id: lexeme:et.time
   pos: NOUN
   gloss: {en: 'time; season, moment'}
@@ -623,8 +622,8 @@ lexemes:
   spelled: {hbo-Hebr/tiberian: [אַיִן]}
   forms:
   - {form: אֵין, status: listed, statement: {author: 'llm:claude@provisional', status: draft}, free: true}  # the bound form of אַיִן, used before a word (REVIEW)
-  - {form: אֵינֶ, before: {startsIn: "ـ"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # with suffixes, the energic -ennû (אֵינֶנּוּ; REVIEW)
   allomorphs:
+  - {form: אֵינֶ, before: {with: ['lexeme:sfx-3ms']}}  # with suffixes, the energic -ennû (אֵינֶנּוּ; REVIEW)
   - {spelled: {hbo-Hebr/tiberian: [אֵינֶ]}}
 - id: lexeme:fp
   realises: {Gender: Fem, Number: Plur}
@@ -648,6 +647,8 @@ lexemes:
   allomorphs:
   - {form: "ـ\u05B8ה", after: {feats: {Voice: Pass}}}  # בְּרוּכָה
   - {form: '', after: {feats: {VerbForm: Part}}}  # the active participle's -et is its stem (יֹשֶׁבֶת: ptc-fs)
+  - {form: "ـ\u05B8\u05BCה", after: {class: gentilic}}  # a gentilic's -î with -â: -iyyâ, its yod doubled (עִבְרִיָּה, Ex 2:7). REVIEW
+  - {form: "ـ\u05B6ת", after: {class: fem-et}}  # הָאַחֶ֫רֶת (rule:hbo-segolate). REVIEW
   - {form: "ـ\u05B8ה"}  # טוֹבָה
 - id: lexeme:fs.verb
   realises: {Gender: Fem, Number: Sing}
@@ -804,9 +805,6 @@ lexemes:
   gloss: {en: 'to be; to become, happen'}
   form: {radicals: [ה, י, ה], form: qal, source: course}
   spelled: {hbo-Hebr/tiberian: [הָיָה]}
-  forms:
-  - {feats: {Aspect: Imp, Gender: Masc, Mood: Jus, Number: Sing, Person: '3', VerbForm: Fin}, form: יְהִי, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # apocopated from *yihy: the jussive יְהִי (JM § 79i, p. 191)
-  - {feats: {Gender: Masc, Number: Sing, Tense: Past}, stem: "ـְהִי", status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # the jussive's apocopated יְהִי after the wayyiqtol's vav (JM § 79i, p. 191)
 - id: lexeme:heelah
   pos: VERB
   gloss: {en: to offer up; to bring up (hiphil of עָלָה)}
@@ -841,9 +839,6 @@ lexemes:
   gloss: {en: 'to kill, put to death (hiphil of מוּת)'}
   form: {radicals: [מ, ו, ת], form: hiphil, source: course}
   spelled: {hbo-Hebr/tiberian: [הֵמִית]}
-  forms:
-  - {feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Plur, Person: '2', VerbForm: Fin}, form: תְמִיתֻ, before: {startsIn: "ـ"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # -û before a suffix written defectively, as the Codex has it (1 Kgs 3:26-27; JM § 61)
-  - {feats: {Aspect: Imp, Gender: Masc, Mood: Jus, Number: Plur, Person: '2', VerbForm: Fin}, form: תְמִיתֻ, before: {startsIn: "ـ"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # the same with אַל (1 Kgs 3:26)
 - id: lexeme:heref
   pos: VERB
   gloss: {en: 'to taunt, defy (piel)'}
@@ -862,8 +857,6 @@ lexemes:
   gloss: {en: 'to bring back, return (hiphil of שׁוּב)'}
   form: {radicals: [שׁ, ו, ב], form: hiphil, source: course}
   spelled: {hbo-Hebr/tiberian: [הֵשִׁיב]}
-  forms:
-  - {feats: {Gender: Masc, Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, stem: "הֲשִׁב", before: {startsIn: "."}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # the Codex's defective spelling before a suffix (Gn 37:14), the rules' הֲשִׁיבֵנִי (JM § 80g)
 - id: lexeme:hetil
   pos: VERB
   gloss: {en: 'to hurl, throw (hiphil)'}
@@ -1114,11 +1107,10 @@ lexemes:
 - id: lexeme:ivri
   pos: NOUN
   chooses: [Gender]
+  classes: [gentilic]
   gloss: {en: Hebrew; a Hebrew}
   form: עִבְרִי
   spelled: {hbo-Hebr/tiberian: [עִבְרִי]}
-  forms:
-  - {feats: {Gender: Fem, Number: Sing}, form: עִבְרִיָּה, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # a gentilic's feminine -iyyâ (REVIEW)
 - id: lexeme:jus
   realises: {Aspect: Imp, Mood: Jus, VerbForm: Fin}
   'on': {at: after, needs: [Person]}
@@ -1147,8 +1139,8 @@ lexemes:
   gloss: {en: 'like, as (with suffixes: כָּמוֹךָ ''like you, as yourself'')'}
   form: כְמוֹ
   spelled: {hbo-Hebr/tiberian: [כְּמוֹ]}
-  forms:
-  - {form: כָמוֹ, before: {startsIn: "ך\u05B8"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 103j: כָּמוֹךָ (REVIEW)
+  allomorphs:  # its stems before a suffix (REVIEW)
+  - {form: כָמוֹ, before: {startsIn: "ך\u05B8"}}  # JM § 103j: כָּמוֹךָ (REVIEW)
 - id: lexeme:ken
   pos: ADV
   gloss: {en: 'so, thus; rightly'}
@@ -1242,8 +1234,8 @@ lexemes:
   spelled: {hbo-Hebr/tiberian: [קִרְאָה]}
   forms:
   - {form: קְרַאת, status: listed, statement: {author: 'llm:claude@provisional', status: draft}, free: true}  # לִקְרַאת: the infinitive of קָרָא II with -ṯ (REVIEW)
-  - {form: קְרָאתָ, before: {startsIn: "ה\u05BC"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # לִקְרָאתָהּ (REVIEW)
   allomorphs:
+  - {form: קְרָאתָ, before: {startsIn: "ה\u05BC"}}  # לִקְרָאתָהּ (REVIEW)
   - {spelled: {hbo-Hebr/tiberian: [קְרָאתָ, קְרַאת]}}
 - id: lexeme:lo
   pos: PART
@@ -1388,10 +1380,9 @@ lexemes:
   notes: {en: 'Written apart as מִן־ min-, or joined with the next letter doubled: מִפְּנֵי mippənê ''from before''. Before a guttural it is מֵ mē-.'}
   form: מִן
   spelled: {hbo-Hebr/tiberian: [מִן]}
-  forms:
-  - {form: מִמֶּ, before: {startsIn: "ـ"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 103d: מִמֶּנִּי, מִמֶּנּוּ, the stem with its energic nun (REVIEW)
-  - {form: מִמֶּנִּ, before: {startsIn: "י"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 103d: מִמֶּנִּי, מִמֶּנּוּ, the stem with its energic nun (REVIEW)
   allomorphs:
+  - {form: מִמֶּנִּ, before: {with: ['lexeme:sfx-1cs']}}  # JM § 103d: מִמֶּנִּי, מִמֶּנּוּ, the stem with its energic nun (REVIEW)
+  - {form: מִמֶּ, before: {with: ['lexeme:sfx-3ms']}}  # JM § 103d: מִמֶּנִּי, מִמֶּנּוּ, the stem with its energic nun (REVIEW)
   - {form: "מ\u05B5", before: {startsIn: "{GR}*"}, spelled: {hbo-Hebr/tiberian: [מֵ]}}  # JM § 103c-d: before a guttural or ר
   - {form: "מ\u05B4", before: {startsIn: "{NG}*"}, spelled: {hbo-Hebr/tiberian: [מִ]}}  # joined, the next letter doubled (rule:hbo-min)
   - {spelled: {hbo-Hebr/tiberian: [מִמֶּ]}}
@@ -1401,8 +1392,6 @@ lexemes:
   form: "מִשְׁעֶ\u05ABנֶת"
   classes: [segolate]
   spelled: {hbo-Hebr/tiberian: [מִשְׁעֶנֶת]}
-  forms:
-  - {feats: {Number: Sing}, form: מִשְׁעַנְתֶּ, before: {startsIn: "ך\u05B8"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # Ps 23:4 (revia mugrash, not pause): -éḵā after the cluster, as in pause (JM § 94; REVIEW)
 - id: lexeme:mitsrayim
   pos: PROPN
   feats: {Gender: Fem}
@@ -1558,8 +1547,6 @@ lexemes:
   gloss: {en: to comfort (piel)}
   form: {radicals: [נ, ח, מ], form: piel, vowels: {perf: a}, source: course}
   spelled: {hbo-Hebr/tiberian: [נִחַם]}
-  forms:
-  - {feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Plur, Person: '3', VerbForm: Fin}, form: יְנַחֲמֻ, before: {startsIn: "י"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # -û before a suffix written defectively, as the Codex has it (Ps 23:4; JM § 61)
 - id: lexeme:nihel
   pos: VERB
   gloss: {en: 'to lead, guide (to water) (piel)'}
@@ -1803,8 +1790,6 @@ lexemes:
   gloss: {en: to see}
   form: {radicals: [ר, א, ה], form: qal, source: course}
   spelled: {hbo-Hebr/tiberian: [רָאָה]}
-  forms:
-  - {feats: {Gender: Masc, Number: Sing, Tense: Past}, stem: "ـַרְא", status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # apocopated with a: רָאָה's own short form (JM § 79i, p. 191)
 - id: lexeme:raah.evil
   pos: NOUN
   chooses: [Gender]
@@ -1972,6 +1957,7 @@ lexemes:
   - {form: "נ\u05B4\u05A4י", after: {endsIn: ".{TSE}"}, spelled: {hbo-Hebr/tiberian: [ני]}}
   - {form: "נ\u05B4י", after: {endsIn: ".{SHV}"}, spelled: {hbo-Hebr/tiberian: [ני]}}
   - {form: "נ\u05B4\u05A4י", after: {endsIn: ".{QIB}"}, spelled: {hbo-Hebr/tiberian: [ני]}}
+  - {form: "נ\u05B4\u05A4י", after: {pos: VERB, endsIn: "ו\u05BC"}, spelled: {hbo-Hebr/tiberian: [ני]}}  # after the ending -û (יְנַחֲמוּנִי, Ps 23:4: JM § 61). REVIEW
   - {form: "נ\u05B4\u05A4י", after: {endsIn: ".{HIR}י"}, spelled: {hbo-Hebr/tiberian: [ני]}}
   - {form: "נ\u05B4\u05A4י", after: {pos: VERB, endsIn: ".{HIR}+י"}, spelled: {hbo-Hebr/tiberian: [ני]}}  # after the ending -î (הַגְמִיאִינִי: JM § 61)
   - {form: "י", spelled: {hbo-Hebr/tiberian: [י]}}
@@ -2079,6 +2065,7 @@ lexemes:
   - {form: "ו", after: {endsIn: "{L}{FULL}י"}, spelled: {hbo-Hebr/tiberian: [ו]}}
   - {form: "ה\u05A4ו\u05BC", after: {endsIn: ".{TSE}"}, spelled: {hbo-Hebr/tiberian: [הו]}}
   - {form: "ה\u05A4ו\u05BC", after: {endsIn: ".{QIB}"}, spelled: {hbo-Hebr/tiberian: [הו]}}
+  - {form: "ה\u05A4ו\u05BC", after: {pos: VERB, endsIn: "ו\u05BC"}, spelled: {hbo-Hebr/tiberian: [הו]}}  # after the ending -û (תְּמִיתוּהוּ, 1 Kgs 3:26: JM § 61). REVIEW
   - {form: "נ\u05BC\u05A4ו\u05BC", after: {endsIn: ".{SEG}"}, spelled: {hbo-Hebr/tiberian: [נו]}}
   - {form: "ـו\u05B9", spelled: {hbo-Hebr/tiberian: [ו]}}
 - id: lexeme:sg
@@ -2129,8 +2116,6 @@ lexemes:
   gloss: {en: 'to keep, guard, watch'}
   form: {radicals: [שׁ, מ, ר], form: qal, vowels: {perf: a, impf: o}, source: deduced, basis: 'the imperfect יִשְׁמֹר (JM § 44c, P2 p. 620)'}
   spelled: {hbo-Hebr/tiberian: [שָׁמַר]}
-  forms:
-  - {feats: {Aspect: Imp, Gender: Masc, Mood: Jus, Number: Sing, Person: '3', VerbForm: Fin}, form: יִשְׁמְרֶ, before: {startsIn: "ך\u05B8"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # -ekā with segol (Nu 6:24; JM § 61f)
 - id: lexeme:shamayim
   pos: NOUN
   classes: [plural-only]
@@ -2201,11 +2186,11 @@ lexemes:
   pos: NUM
   feats: {NumType: Card}
   chooses: [Gender]
+  classes: [plural-only]
   gloss: {en: 'two (שְׁנֵיהֶם: the two of them)'}
   form: "שְׁנַ\u05ABיִם"
   spelled: {hbo-Hebr/tiberian: [שְׁנַיִם]}
   forms:
-  - {form: שְׁנֵי, before: {startsIn: "ם"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 100c (p. 296): the construct שְׁנֵי, its stem before a suffix (שְׁנֵיהֶם; REVIEW)
   - {feats: {Gender: Fem}, form: "שְׁתַּ\u05ABיִם", status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 100c (p. 296): the feminine שְׁתַּיִם, its ת plosive after the shewa (REVIEW)
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [שְׁנֵי]}}

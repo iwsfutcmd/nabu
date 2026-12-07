@@ -617,5 +617,30 @@ Every one REVIEW; vectors `realise/hbo/article/unwritten`, `construct-i/2ms`, `m
   form is gone too). The seven drafted closed-first tokens that wrote לֶךְ with no maqaf are לֵךְ now, as the Codex
   writes it alone (1 Sm 20:42); their clips were made again and aligned. `impv.long` is introduced at
   hbo.u09.what-are-you-seeking and is `closed.except` until a closed-first sentence writes one. Listed 166 to 144.
-- Left listed (144 after F; 177 before E): the jussive and cohortative cells, הָלַךְ's few, the free forms above, the suffixed prepositions'
-  stems and the nouns' irregular plurals and constructs (`nabu forms ../courses/hbo` lists each).
+- **G, the rest that rules can give (2026-12-07; "take care of all of them you can"):** listed 144 to 63, every
+  change REVIEW, vectors `realise/hbo/short/*`, `numeral/*`, `adjective/*`, `gentilic/*`, `particle/*`, `suffix/*`,
+  `pause/ekha-*`.
+  - The III-he short forms (JM § 79i): stem templates where the second radical is yod (וַיְהִי, יְהִי) or alef
+    (וַיַּרְא; its jussive יֵרֶא is not written), and the stated class `apocope-ee` (בָּכָה: וַיֵּבְךְּ; the second
+    radical cannot say which, וַיִּרֶב). 34 tokens.
+  - שְׁנֵיהֶם: the numeral two takes the dual's suffixes as a noun does (`rule:hbo-plural-suffix|dual` onto NUM, its
+    stressed patah the set `PATS`; class plural-only).
+  - אַחֵר: classes `fem-et` (fs is -eṯ, `rule:hbo-segolate|feminine` makes the segolate: הָאַחֶ֫רֶת) and
+    `virtual-doubling` (its patah reduces as a qamets two syllables before the stress: אֲחֵרִים). עִבְרִי: class
+    `gentilic`, fs -iyyâ (עִבְרִיָּה); a gentilic's plural (-îm or -iyyîm) is not stated.
+  - The particles' stems before a suffix are allomorphs, as מִן's מֵ- and מִ- were: אֹת- per suffix and אֶתְ- before
+    -ḵem (JM § 103k), עָל-, אַחֲר-, כָמוֹ-, קְרָאתָ-, אַיֶּ- (before -ḵâ), מִמֶּ- and מִמֶּנִּ- (before -nû, -nî; JM §
+    103d), אֵינֶ- (before -nû). Those whose suffix shape follows the stem are chosen by the suffix lexeme (`with`), which
+    means every lexeme listed, so one line a suffix.
+  - After a verb's ending -û the suffixes are -hû and -nî (JM § 61: תְּמִיתוּהוּ, יְנַחֲמוּנִי; the Codex writes the û
+    defectively, a free spelling); and a prefix with qamets (י, ת, נ) reduces two syllables before the stress,
+    `rule:hbo-reduction|prefix` (JM § 80g). הֲשִׁבֵנִי was the defective î, already free.
+  - -éḵā: in pause a verb's stem is the one before a vowel (`rule:hbo-pause|ekha-verb`: וְיִשְׁמְרֶ֫ךָ, Nu 6:24); and
+    the pausal -éḵā holds at `pause-minor` too, the two tokens that write it labelled so (בְּבֵיתֶ֫ךָ, Dt 6:7;
+    וּמִשְׁעַנְתֶּ֫ךָ, Ps 23:4, revia mugrash).
+- Left listed (63): the nouns' irregular plurals and stems (אַחִים, בָּנִים, אֲנָשִׁים, נָשִׁים, אִשְׁתּוֹ, יָמִים, בִּתִּי,
+  רֵעֵהוּ, מְלַאכְתְּךָ, הַבַּיְתָה, פְּלִשְׁתִּים); אַחַת and שְׁתַּיִם (אֶחָד and שְׁנַיִם choose their gender: אַחַת
+  needs the old doubled ח and d's assimilation to -t for one word); the energic -ékkā (אַרְאֶךָּ, יְחֻנֶּךָּ: free beside
+  -ḵā, Nu 6:24-25, but it needs the stem before a vowel, which a suffix's free allomorph cannot select yet, and the
+  geminate imperfect with a suffix is not stated); הִנֶּנִּי; וַתֵּלַכְנָה; בְּלֶכְתְּךָ (Dt 6:7 has בְּשִׁבְתְּךָ beside
+  it: lexical); יְהוֹשִׁיעַ and אֻכָּל (old forms); the free forms (אֵין, אַחֲרֵי, הֵמָּה, הִוא, יְהֹוָה, …).

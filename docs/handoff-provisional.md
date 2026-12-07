@@ -92,7 +92,8 @@ mr 1,064, sk 1,185, uz 2; lzh, tok, yue none.
   מָה chosen by the next word (`nextText`), לָ before a stressed syllable a rule; free variants 101 to 3
   (docs/rules/hbo.md, "Irregulars to a minimum").
   E (2026-12-07): הִנְנִי, in pause הִנֵּנִי, an allomorph by context; 166 listed. F: הָלַךְ's imperative, the
-  lengthened imperative a lexeme (`impv.long`); 144 listed. Next: G to I (the round-two page,
+  lengthened imperative a lexeme (`impv.long`); 144 listed. G (2026-12-07): every regular one left: 63 listed,
+  the rest real irregulars (docs/rules/hbo.md). Was: G to I (the round-two page,
   https://claude.ai/artifact/MZqw4Gv2AbWQQULbT3ooQC).
 
 ## The owner's answers (2026-12-04)
