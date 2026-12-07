@@ -2212,6 +2212,617 @@
       "note": "Its part of speech: the token's base, for a lexeme that follows it."
     },
     {
+      "id": "realise/hbo-engine/allomorph/context-pause",
+      "op": "realise-token",
+      "args": {
+        "language": {
+          "id": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@hbo-rules-fixture",
+            "status": "draft"
+          },
+          "dimensions": {
+            "NOUN": [
+              "Number"
+            ],
+            "PRON": [
+              "Number"
+            ]
+          },
+          "citation": {
+            "NOUN": {
+              "Number": "Sing"
+            }
+          },
+          "notation": {
+            "sets": {
+              "V": "[aeiou]",
+              "C": "[bcdfghjklmnpqrstvwxyz]"
+            }
+          },
+          "realisation": [
+            {
+              "id": "rule:zz-plural",
+              "when": {
+                "pos": "NOUN",
+                "feats": {
+                  "Number": "Plur"
+                }
+              },
+              "blocks": [
+                {
+                  "suffix": [
+                    {
+                      "branch": "pl",
+                      "feats": {
+                        "Number": "Plur"
+                      },
+                      "add": "im"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "phonology": [
+            {
+              "id": "rule:zz-bound",
+              "branch": "e",
+              "when": {
+                "context": "bound"
+              },
+              "find": "ee",
+              "to": "e"
+            },
+            {
+              "id": "rule:zz-pause",
+              "when": {
+                "context": "pause",
+                "pos": "NOUN"
+              },
+              "find": "a",
+              "at": "end",
+              "to": "aa"
+            }
+          ]
+        },
+        "lexicon": {
+          "language": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@hbo-rules-fixture",
+            "status": "draft"
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:kad",
+              "pos": "NOUN",
+              "form": "kad",
+              "forms": [
+                {
+                  "feats": {
+                    "Number": "Sing"
+                  },
+                  "form": "kat",
+                  "before": {
+                    "startsIn": "i"
+                  },
+                  "status": "pinned"
+                },
+                {
+                  "feats": {
+                    "Number": "Plur"
+                  },
+                  "form": "kadd",
+                  "before": {
+                    "startsIn": "i"
+                  },
+                  "status": "pinned"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:sfx-i",
+              "realises": {
+                "Person": "1"
+              },
+              "allomorphs": [
+                {
+                  "form": "i"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:sfx-u",
+              "realises": {
+                "Person": "3"
+              },
+              "allomorphs": [
+                {
+                  "form": "u"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:eet",
+              "pos": "ADP",
+              "form": "eet"
+            },
+            {
+              "id": "lexeme:sela",
+              "pos": "NOUN",
+              "form": "sela"
+            },
+            {
+              "id": "lexeme:sus",
+              "pos": "NOUN",
+              "form": "sus"
+            },
+            {
+              "id": "lexeme:ram",
+              "pos": "VERB",
+              "form": "ram"
+            },
+            {
+              "id": "lexeme:al",
+              "pos": "ADP",
+              "form": "al",
+              "classes": [
+                "series-ay"
+              ]
+            },
+            {
+              "id": "lexeme:sfx-my",
+              "realises": {
+                "Person": "1"
+              },
+              "allomorphs": [
+                {
+                  "form": "ni",
+                  "after": {
+                    "ends": "e"
+                  }
+                },
+                {
+                  "form": "ay",
+                  "after": {
+                    "feats": {
+                      "Number": "Plur"
+                    }
+                  }
+                },
+                {
+                  "form": "ni",
+                  "after": {
+                    "pos": "VERB"
+                  }
+                },
+                {
+                  "form": "ay",
+                  "after": {
+                    "class": "series-ay"
+                  }
+                },
+                {
+                  "form": "i"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:pre",
+              "pos": "ADP",
+              "form": "le",
+              "allomorphs": [
+                {
+                  "form": "la",
+                  "free": true
+                },
+                {
+                  "form": "lo",
+                  "free": true,
+                  "before": {
+                    "startsIn": "o"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "lexeme:dom",
+              "pos": "NOUN",
+              "form": "dom"
+            },
+            {
+              "id": "lexeme:osk",
+              "pos": "NOUN",
+              "form": "osk"
+            },
+            {
+              "id": "lexeme:tov",
+              "pos": "NOUN",
+              "form": "tov",
+              "forms": [
+                {
+                  "form": "tuv",
+                  "status": "pinned"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:mah",
+              "pos": "PRON",
+              "form": "mah",
+              "forms": [
+                {
+                  "feats": {
+                    "Number": "Sing"
+                  },
+                  "form": "mah",
+                  "status": "pinned",
+                  "free": true
+                },
+                {
+                  "feats": {
+                    "Number": "Sing"
+                  },
+                  "form": "meh",
+                  "status": "pinned",
+                  "free": true
+                }
+              ]
+            },
+            {
+              "id": "lexeme:hin",
+              "pos": "INTJ",
+              "form": "hinne",
+              "allomorphs": [
+                {
+                  "form": "hinne",
+                  "context": "pause",
+                  "before": {
+                    "with": [
+                      "lexeme:sfx-my"
+                    ]
+                  }
+                },
+                {
+                  "form": "hin",
+                  "before": {
+                    "with": [
+                      "lexeme:sfx-my"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "lexemes": [
+          {
+            "lexeme": "lexeme:hin",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sfx-my"
+          }
+        ],
+        "context": [
+          "pause"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "hinne+ni"
+        }
+      },
+      "note": "An allomorph that names a context (`context: pause`) holds only of a token in it, and is chosen before one that names none (hbo הִנֵּנִי in pause: JM § 102k)."
+    },
+    {
+      "id": "realise/hbo-engine/allomorph/context-none",
+      "op": "realise-token",
+      "args": {
+        "language": {
+          "id": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@hbo-rules-fixture",
+            "status": "draft"
+          },
+          "dimensions": {
+            "NOUN": [
+              "Number"
+            ],
+            "PRON": [
+              "Number"
+            ]
+          },
+          "citation": {
+            "NOUN": {
+              "Number": "Sing"
+            }
+          },
+          "notation": {
+            "sets": {
+              "V": "[aeiou]",
+              "C": "[bcdfghjklmnpqrstvwxyz]"
+            }
+          },
+          "realisation": [
+            {
+              "id": "rule:zz-plural",
+              "when": {
+                "pos": "NOUN",
+                "feats": {
+                  "Number": "Plur"
+                }
+              },
+              "blocks": [
+                {
+                  "suffix": [
+                    {
+                      "branch": "pl",
+                      "feats": {
+                        "Number": "Plur"
+                      },
+                      "add": "im"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "phonology": [
+            {
+              "id": "rule:zz-bound",
+              "branch": "e",
+              "when": {
+                "context": "bound"
+              },
+              "find": "ee",
+              "to": "e"
+            },
+            {
+              "id": "rule:zz-pause",
+              "when": {
+                "context": "pause",
+                "pos": "NOUN"
+              },
+              "find": "a",
+              "at": "end",
+              "to": "aa"
+            }
+          ]
+        },
+        "lexicon": {
+          "language": "zz",
+          "license": "CC0-1.0",
+          "provenance": {
+            "author": "llm:claude@hbo-rules-fixture",
+            "status": "draft"
+          },
+          "lexemes": [
+            {
+              "id": "lexeme:kad",
+              "pos": "NOUN",
+              "form": "kad",
+              "forms": [
+                {
+                  "feats": {
+                    "Number": "Sing"
+                  },
+                  "form": "kat",
+                  "before": {
+                    "startsIn": "i"
+                  },
+                  "status": "pinned"
+                },
+                {
+                  "feats": {
+                    "Number": "Plur"
+                  },
+                  "form": "kadd",
+                  "before": {
+                    "startsIn": "i"
+                  },
+                  "status": "pinned"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:sfx-i",
+              "realises": {
+                "Person": "1"
+              },
+              "allomorphs": [
+                {
+                  "form": "i"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:sfx-u",
+              "realises": {
+                "Person": "3"
+              },
+              "allomorphs": [
+                {
+                  "form": "u"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:eet",
+              "pos": "ADP",
+              "form": "eet"
+            },
+            {
+              "id": "lexeme:sela",
+              "pos": "NOUN",
+              "form": "sela"
+            },
+            {
+              "id": "lexeme:sus",
+              "pos": "NOUN",
+              "form": "sus"
+            },
+            {
+              "id": "lexeme:ram",
+              "pos": "VERB",
+              "form": "ram"
+            },
+            {
+              "id": "lexeme:al",
+              "pos": "ADP",
+              "form": "al",
+              "classes": [
+                "series-ay"
+              ]
+            },
+            {
+              "id": "lexeme:sfx-my",
+              "realises": {
+                "Person": "1"
+              },
+              "allomorphs": [
+                {
+                  "form": "ni",
+                  "after": {
+                    "ends": "e"
+                  }
+                },
+                {
+                  "form": "ay",
+                  "after": {
+                    "feats": {
+                      "Number": "Plur"
+                    }
+                  }
+                },
+                {
+                  "form": "ni",
+                  "after": {
+                    "pos": "VERB"
+                  }
+                },
+                {
+                  "form": "ay",
+                  "after": {
+                    "class": "series-ay"
+                  }
+                },
+                {
+                  "form": "i"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:pre",
+              "pos": "ADP",
+              "form": "le",
+              "allomorphs": [
+                {
+                  "form": "la",
+                  "free": true
+                },
+                {
+                  "form": "lo",
+                  "free": true,
+                  "before": {
+                    "startsIn": "o"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "lexeme:dom",
+              "pos": "NOUN",
+              "form": "dom"
+            },
+            {
+              "id": "lexeme:osk",
+              "pos": "NOUN",
+              "form": "osk"
+            },
+            {
+              "id": "lexeme:tov",
+              "pos": "NOUN",
+              "form": "tov",
+              "forms": [
+                {
+                  "form": "tuv",
+                  "status": "pinned"
+                }
+              ]
+            },
+            {
+              "id": "lexeme:mah",
+              "pos": "PRON",
+              "form": "mah",
+              "forms": [
+                {
+                  "feats": {
+                    "Number": "Sing"
+                  },
+                  "form": "mah",
+                  "status": "pinned",
+                  "free": true
+                },
+                {
+                  "feats": {
+                    "Number": "Sing"
+                  },
+                  "form": "meh",
+                  "status": "pinned",
+                  "free": true
+                }
+              ]
+            },
+            {
+              "id": "lexeme:hin",
+              "pos": "INTJ",
+              "form": "hinne",
+              "allomorphs": [
+                {
+                  "form": "hinne",
+                  "context": "pause",
+                  "before": {
+                    "with": [
+                      "lexeme:sfx-my"
+                    ]
+                  }
+                },
+                {
+                  "form": "hin",
+                  "before": {
+                    "with": [
+                      "lexeme:sfx-my"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "lexemes": [
+          {
+            "lexeme": "lexeme:hin",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sfx-my"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "hin+i"
+        }
+      },
+      "note": "Out of that context the allomorph with no context holds (hbo הִנְנִי); the suffix after it is chosen by what it follows."
+    },
+    {
       "id": "realise/hbo-engine/allomorph/base-class",
       "op": "realise-token",
       "args": {
@@ -13163,6 +13774,75 @@
         }
       },
       "note": "לָךְ lāḵ (Ex 20:12, at silluq): in pause a one-letter preposition's -ḵā is -āḵ (rule:hbo-pause, branch akh; JM § 103d; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/hinneh/pause",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:hinneh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sfx-1cs"
+          }
+        ],
+        "context": [
+          "pause"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "הִנֵּ֫+נִי",
+          "status": "given",
+          "free": [
+            "הִנֶּ֫נִּ"
+          ],
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "הִנֵּנִי hinnḗnî (Gn 22:1, at silluq): in pause the full stem הִנֵּ- (hinneh's allomorph with `context: pause`; JM § 102k; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/hinneh/out-of-pause",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:hinneh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sfx-1cs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "הִנְ+נִ֫י",
+          "status": "given",
+          "free": [
+            "הִנֶּ֫נִּ"
+          ],
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "הִנְנִי hinənî (1 Sm 3:5): out of pause the short stem הִנְ- (JM § 102k; REVIEW)."
     }
   ]
 }

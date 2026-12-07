@@ -91,6 +91,8 @@ mr 1,064, sk 1,185, uz 2; lzh, tok, yue none.
   (2026-12-06): הָלַךְ states `i-yod`; the owner's A to D: the article listed in its tokens, אָב/אָח class `construct-i`,
   מָה chosen by the next word (`nextText`), לָ before a stressed syllable a rule; free variants 101 to 3
   (docs/rules/hbo.md, "Irregulars to a minimum").
+  E (2026-12-07): הִנְנִי, in pause הִנֵּנִי, an allomorph by context; 166 listed. Next: F to I (the round-two page,
+  https://claude.ai/artifact/MZqw4Gv2AbWQQULbT3ooQC).
 
 ## The owner's answers (2026-12-04)
 

@@ -605,5 +605,11 @@ Every one REVIEW; vectors `realise/hbo/article/unwritten`, `construct-i/2ms`, `m
   (לָשׁוּב), never a free form. `beforeStress` now counts a first letter that is no nucleus (the shewa) as one syllable
   before the next nucleus. The pausal לָךְ (Ex 20:12, silluq; its token labelled pause) is
   `rule:hbo-pause|akh`: a one-letter preposition's -ḵā is -āḵ in pause (JM § 103d).
-- Left listed (177): the jussive and cohortative cells, הָלַךְ's few, the free forms above, the suffixed prepositions'
+- **E, הִנְנִי and its pausal הִנֵּנִי (JM § 102k; the owner, 2026-12-07):** an allomorph may name a `context` and
+  holds only of a token in it, chosen before one that names none (schemas/lexicon `Allomorph.context`, core
+  `allomorphHolds`). הִנֵּה's stem before -nî is הִנְ-, in pause הִנֵּ- (`before: {with: [sfx-1cs]}`: the suffix's
+  shape follows the stem's, so a text condition would go round). Every הִנֵּנִי in the course is labelled pause, every
+  הִנְנִי not, but s.07.12 (הִנֵּנִי בְּנִי, drafted), whose pause label stands mid-verse (REVIEW: the Codex has
+  הִנֶּנִּי בְנִי, Gn 22:7). The energic הִנֶּנִּי stays listed. Listed tokens 177 to 166.
+- Left listed (166 after E; 177 before it): the jussive and cohortative cells, הָלַךְ's few, the free forms above, the suffixed prepositions'
   stems and the nouns' irregular plurals and constructs (`nabu forms ../courses/hbo` lists each).

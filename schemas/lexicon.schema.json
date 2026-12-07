@@ -367,6 +367,10 @@
             "endsIn": { "type": "string", "minLength": 1 }
           }
         },
+        "context": {
+          "description": "It holds only of a token that stands in this context (its `context`: hbo pause), as a stem template's `context` does; listed before the allomorph used elsewhere, it is chosen there first. hbo הִנֵּ- before -nî in pause, הִנְ- elsewhere (JM § 102k).",
+          "$ref": "common.schema.json#/$defs/Slug"
+        },
         "free": {
           "description": "true: a form the language's writers use beside the one the conditions choose, where its own conditions hold (anywhere, with none): a scribe's other spelling of a suffix (chg's locative دا beside ده), or a form the course writes where no condition tells it from the other (hbo בַּ, the preposition with an article its tokens do not list). Never the one chosen: a token's realisation gives it as an alternative.",
           "type": "boolean"

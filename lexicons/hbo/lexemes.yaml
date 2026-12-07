@@ -920,13 +920,11 @@ lexemes:
   form: הִנֵּה
   spelled: {hbo-Hebr/tiberian: [הִנֵּה]}
   forms:
-  - {form: הִנֵּ, before: {startsIn: "י"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}, free: true}  # JM § 102k: הִנְנִי, in pause הִנֵּנִי, and הִנֶּנִּי (REVIEW)
-  - {form: הִנְ, before: {startsIn: "י"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}, free: true}  # JM § 102k: הִנְנִי, in pause הִנֵּנִי, and הִנֶּנִּי (REVIEW)
-  - {form: הִנֵּנִ, before: {startsIn: "י"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}, free: true}  # JM § 102k: הִנְנִי, in pause הִנֵּנִי, and הִנֶּנִּי (REVIEW)
-  - {form: "הִנֶּ\u05ABנִּ", before: {startsIn: "י"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}, free: true}  # JM § 102k: הִנְנִי, in pause הִנֵּנִי, and הִנֶּנִּי (REVIEW)
-  allomorphs:
-  - {spelled: {hbo-Hebr/tiberian: [הִנֵּ, הִנְ]}}
-  - {spelled: {hbo-Hebr/tiberian: [הִנֵּנִ, הִנֶּנִּ]}}
+  - {form: "הִנֶּ\u05ABנִּ", before: {startsIn: "י"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}, free: true}  # the energic הִנֶּנִּי (Gn 22:7; JM § 102k). REVIEW
+  allomorphs:  # JM § 102k: before -nî, הִנְנִי, in pause הִנֵּנִי (the owner, 2026-12-07: an allomorph by context). REVIEW
+  - {form: הִנֵּ, context: pause, before: {with: ['lexeme:sfx-1cs']}}
+  - {form: הִנְ, before: {with: ['lexeme:sfx-1cs']}}
+  - {spelled: {hbo-Hebr/tiberian: [הִנֶּנִּ]}}
 - id: lexeme:hippil
   pos: VERB
   gloss: {en: 'to cast, make fall (hiphil of נָפַל)'}

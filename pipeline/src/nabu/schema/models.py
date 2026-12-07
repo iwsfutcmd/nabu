@@ -2932,6 +2932,12 @@ class Allomorph(BaseModel):
             title="BaseForm",
         ),
     ] = None
+    context: Annotated[
+        Slug | None,
+        Field(
+            description="It holds only of a token that stands in this context (its `context`: hbo pause), as a stem template's `context` does; listed before the allomorph used elsewhere, it is chosen there first. hbo הִנֵּ- before -nî in pause, הִנְ- elsewhere (JM § 102k)."
+        ),
+    ] = None
     free: Annotated[
         bool | None,
         Field(

@@ -447,6 +447,10 @@ export type UdFeatures9 = Readonly<Record<string, string>>;
  */
 export type Slug5 = string;
 /**
+ * It holds only of a token that stands in this context (its `context`: hbo pause), as a stem template's `context` does; listed before the allomorph used elsewhere, it is chosen there first. hbo הִנֵּ- before -nî in pause, הִנְ- elsewhere (JM § 102k).
+ */
+export type Slug6 = string;
+/**
  * A knowledge-component id: its kind (§7.1), a colon, and an authored slug.
  */
 export type KcId1 = string & { readonly __brand: "KcId" };
@@ -461,7 +465,7 @@ export type UdFeatures10 = Readonly<Record<string, string>>;
 /**
  * The token's context it holds in, as a rewrite's `when` reads it (hbo's pausal stems: the vowel before a vowel ending kept, JM § 32d); more specific than a template without one.
  */
-export type Slug6 = string;
+export type Slug7 = string;
 /**
  * Where the template is a thing a learner gets right or wrong of its own (a hollow verb's short past stem), the branch it is of the realisation rule that takes it: rule:apc-perfect|hollow-short.
  */
@@ -3732,6 +3736,7 @@ export interface Allomorph {
   readonly after?: Condition1;
   readonly before?: Condition2;
   readonly base?: BaseForm;
+  readonly context?: Slug6;
   /**
    * true: a form the language's writers use beside the one the conditions choose, where its own conditions hold (anywhere, with none): a scribe's other spelling of a suffix (chg's locative دا beside ده), or a form the course writes where no condition tells it from the other (hbo בַּ, the preposition with an article its tokens do not list). Never the one chosen: a token's realisation gives it as an alternative.
    */
@@ -4221,7 +4226,7 @@ export interface Stem {
    * @minItems 1
    */
   readonly lacks?: readonly string[];
-  readonly context?: Slug6;
+  readonly context?: Slug7;
   readonly template: string;
   readonly branch?: Branch;
   readonly notes?: {
