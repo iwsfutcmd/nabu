@@ -1642,11 +1642,10 @@ lexemes:
   - {form: ''}
 - id: lexeme:pelishti
   pos: NOUN
+  classes: [gentilic]
   gloss: {en: Philistine}
   form: פְלִשְׁתִּי
   spelled: {hbo-Hebr/tiberian: [פְּלִשְׁתִּי]}
-  forms:
-  - {feats: {Number: Plur}, form: פְלִשְׁתִּים, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # פְּלִשְׁתִּים: a gentilic's -î and the plural's -îm contracted, where others have -iyyîm (REVIEW)
 - id: lexeme:pen
   pos: SCONJ
   gloss: {en: 'lest, so that … not'}
@@ -1724,6 +1723,8 @@ lexemes:
   gloss: {en: 'several (a noun): -îm, a feminine''s -ôṯ (JM §§ 90, 96-97)'}
   notes: {en: '-îm or -ôṯ by the noun''s stated class (plural-im, plural-ot), a feminine''s -â giving way to -ôṯ (rule:hbo-feminine-plural); the stem''s vowels reduce before the stress (rule:hbo-reduction). A noun whose plural the rules do not give stores it (REVIEW).'}
   allomorphs:
+  - {form: "ם", after: {class: gentilic}}  # a gentilic's -î with -îm contracted: פְּלִשְׁתִּים, עִבְרִים (JM § 88Mg). REVIEW
+  - {form: "ـ\u05B4\u05BCים", after: {class: gentilic}, free: true}  # its yod doubled: הָעִבְרִיִּים (Ex 3:18), 1 of 18 in the Codex; פְּלִשְׁתִּיִּים 2 of ~250. REVIEW
   - {form: "ـו\u05B9ת", after: {class: plural-ot}}
   - {form: "ـ\u05B4ים", after: {class: plural-im}}
   - {form: '', after: {class: plural-only}}

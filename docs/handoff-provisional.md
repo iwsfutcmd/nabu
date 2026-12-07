@@ -93,7 +93,7 @@ mr 1,064, sk 1,185, uz 2; lzh, tok, yue none.
   (docs/rules/hbo.md, "Irregulars to a minimum").
   E (2026-12-07): הִנְנִי, in pause הִנֵּנִי, an allomorph by context; 166 listed. F: הָלַךְ's imperative, the
   lengthened imperative a lexeme (`impv.long`); 144 listed. G (2026-12-07): every regular one left: 63 listed. H: the energic nun a
-  lexeme (`energic`), s.07.12 the Codex's הִנֶּנִּי בְנִי: 58 listed, the rest real irregulars (docs/rules/hbo.md). Was: G to I (the round-two page,
+  lexeme (`energic`), s.07.12 the Codex's הִנֶּנִּי בְנִי: 58 listed. The gentilic's plural -îm (-iyyîm free): 57, the rest real irregulars (docs/rules/hbo.md). Was: G to I (the round-two page,
   https://claude.ai/artifact/MZqw4Gv2AbWQQULbT3ooQC).
 
 ## The owner's answers (2026-12-04)

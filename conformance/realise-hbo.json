@@ -14602,6 +14602,80 @@
         }
       },
       "note": "יָחֹן: the geminate qal imperfect, its like radicals one (JM § 82). REVIEW"
+    },
+    {
+      "id": "realise/hbo/gentilic/pelishti-pl",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:ha"
+          },
+          {
+            "lexeme": "lexeme:pelishti",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:pl"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "הַ+פְּלִשְׁתִּ֫י+ם",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-article",
+              "branch": "double"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "הַפְּלִשְׁתִּים: a gentilic's -î and -îm contracted (JM § 88Mg); -iyyîm free beside it."
+    },
+    {
+      "id": "realise/hbo/gentilic/ivri-pl",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:ha"
+          },
+          {
+            "lexeme": "lexeme:ivri",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:pl"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "הָ+עִבְרִ֫י+ם",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-article",
+              "branch": "alef"
+            },
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "הָעִבְרִים (17 of 18 in the Codex); הָעִבְרִיִּים (Ex 3:18) free."
     }
   ]
 }

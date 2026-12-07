@@ -648,7 +648,11 @@ Every one REVIEW; vectors `realise/hbo/article/unwritten`, `construct-i/2ms`, `m
   prefix reduced), and the conjunction's yod branch runs again after the prefix's reduction (וִיחֻנֶּךָּ). s.07.12 is the
   Codex's הִנֶּנִּי בְנִי (Gn 22:7), its pause label gone. All REVIEW; vectors `realise/hbo/energic/*`,
   `geminate/impf`. Listed 63 to 58.
-- Left listed (58): the nouns' irregular plurals and stems (אַחִים, בָּנִים, אֲנָשִׁים, נָשִׁים, אִשְׁתּוֹ, יָמִים, בִּתִּי,
-  רֵעֵהוּ, מְלַאכְתְּךָ, הַבַּיְתָה, הַחֲצִי, פְּלִשְׁתִּים); אַחַת and שְׁתַּיִם (אֶחָד and שְׁנַיִם choose their gender: אַחַת
+- **The gentilic's plural (2026-12-07, the owner):** -îm, the -î contracted with it (עִבְרִים, פְּלִשְׁתִּים), and
+  -iyyîm a free allomorph beside it (הָעִבְרִיִּים, Ex 3:18). The Codex: עִבְרִים 17 times to עִבְרִיִּים once,
+  פְּלִשְׁתִּים about 250 to פְּלִשְׁתִּיִּים twice (JM § 88Mg). פְּלִשְׁתִּי is class `gentilic`. REVIEW; vectors
+  `realise/hbo/gentilic/*-pl`. Listed 58 to 57.
+- Left listed (57): the nouns' irregular plurals and stems (אַחִים, בָּנִים, אֲנָשִׁים, נָשִׁים, אִשְׁתּוֹ, יָמִים, בִּתִּי,
+  רֵעֵהוּ, מְלַאכְתְּךָ, הַבַּיְתָה, הַחֲצִי); אַחַת and שְׁתַּיִם (אֶחָד and שְׁנַיִם choose their gender: אַחַת
   needs the old doubled ח and d's assimilation to -t for one word); וַתֵּלַכְנָה; בְּלֶכְתְּךָ (Dt 6:7 has בְּשִׁבְתְּךָ beside
   it: lexical); יְהוֹשִׁיעַ and אֻכָּל (old forms); the free forms (אֵין, אַחֲרֵי, הֵמָּה, הִוא, יְהֹוָה, …).
