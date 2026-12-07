@@ -6,7 +6,7 @@ provenance: {author: 'llm:claude@f55f5b08fb95', status: draft}
 varieties: [hbo]
 registers: [formal]
 dimensions:
-  VERB: [Aspect, Tense, Mood, VerbForm, Voice, Person, Gender, Number]
+  VERB: [Aspect, Tense, Mood, VerbForm, Voice, Variant, Person, Gender, Number]
   NOUN: [Number, Definite]
   ADJ: [Gender, Number]
   PRON: [Gender, Number]
@@ -32,6 +32,7 @@ bare:
 closed:
   pos: [ADP, AUX, CCONJ, DET, NUM, PART, PRON, SCONJ]
   also: ['lexeme:akh', 'lexeme:attah', 'lexeme:ay', 'lexeme:ayin.whence', 'lexeme:ayyeh', 'lexeme:bi', 'lexeme:eifoh', 'lexeme:ekh', 'lexeme:eyn', 'lexeme:gam', 'lexeme:halom', 'lexeme:hayah', 'lexeme:hinneh', 'lexeme:ken', 'lexeme:koh', 'lexeme:kol', 'lexeme:lammah', 'lexeme:maddua', 'lexeme:matay', 'lexeme:meod', 'lexeme:od', 'lexeme:po', 'lexeme:raq', 'lexeme:sham', 'lexeme:yahdav', 'lexeme:yesh']
+  except: ['lexeme:impv.long']  # the lengthened imperative (לְכָה): until a closed-first sentence writes one
 # What a word needs before it is one (ADR 0158; docs/rules/hbo.md): a verb is no word until its form is set (a
 # conjugation or mood, the imperative, an infinitive, a participle), by the lexemes merged with it (lexemes.yaml: the
 # perfect's endings with qatal's zero or the weqatal's vav, the prefixes with yiqtol's zero or the wayyiqtol's vav,
@@ -55,6 +56,8 @@ features:
   Polarity: [Neg]
   PronType: [Dem, Ind, Int, Prs, Tot]
   Tense: [Fut, Past]
+  # The lengthened imperative's -â (JM § 48d: לְכָה, הַגִּידָה), as UD's Variant is elsewhere (fa هست). REVIEW.
+  Variant: [Long]
   VerbForm: [Fin, Inf, InfAbs, Part]
   Voice: [Pass]
 defaults:
@@ -87,6 +90,7 @@ labels:
 - {feats: {Gender: Masc, Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, gloss: {en: 'imperative, to a man: do!'}, was: 'form:impv-ms'}
 - {feats: {Gender: Fem, Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, gloss: {en: 'imperative, to a woman: do!'}, was: 'form:impv-fs'}
 - {feats: {Gender: Masc, Mood: Imp, Number: Plur, Person: '2', VerbForm: Fin}, gloss: {en: 'imperative, to several people: do!'}, was: 'form:impv-mp'}
+- {feats: {Gender: Masc, Mood: Imp, Number: Sing, Person: '2', Variant: Long, VerbForm: Fin}, gloss: {en: 'the lengthened imperative, to a man: do! (-â: לְכָה ''go!'')'}}
 - {feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '1', VerbForm: Fin}, gloss: {en: 'I will do: the imperfect (yiqtol), I'}, was: 'form:yiqtol-1cs'}
 - {feats: {Aspect: Imp, Mood: Opt, VerbForm: Fin}, gloss: {en: 'let me do, let us do: the cohortative (-â); ''I will …'' after a command'}, was: 'form:coh'}
 - {feats: {Aspect: Imp, Gender: Masc, Mood: Ind, Number: Sing, Person: '3', VerbForm: Fin}, gloss: {en: 'he will do: the imperfect (yiqtol), he or it'}, was: 'form:yiqtol-3ms'}

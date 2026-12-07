@@ -744,9 +744,6 @@ lexemes:
   spelled: {hbo-Hebr/tiberian: [הָלַךְ]}
   forms:
   - {feats: {Aspect: Perf, Gender: Fem, Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}, form: "וַתֵּלַ\u05ABכְנָה", status: listed, statement: {author: 'llm:claude@hbo-rules-1', status: draft}}
-  - {feats: {Gender: Masc, Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, form: לֶך, status: listed, statement: {author: 'llm:claude@hbo-rules-1', status: draft}, free: true}
-  - {feats: {Gender: Masc, Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, form: לֵך, status: listed, statement: {author: 'llm:claude@hbo-rules-1', status: draft}, free: true}
-  - {feats: {Gender: Masc, Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, form: לְכָה, status: listed, statement: {author: 'llm:claude@hbo-rules-1', status: draft}, free: true}
   - {feats: {VerbForm: Inf}, form: לֶכְתְּ, before: {startsIn: "ך\u05B8"}, status: listed, statement: {author: 'llm:claude@hbo-rules-1', status: draft}}
 - id: lexeme:halom
   pos: ADV
@@ -1067,6 +1064,14 @@ lexemes:
   gloss: {en: 'the imperative: the imperfect''s stem with no prefix, a zero (JM § 48)'}
   allomorphs:
   - {form: ''}
+- id: lexeme:impv.long
+  realises: {Variant: Long}
+  'on': {at: after, has: {Mood: Imp, Number: Sing, Gender: Masc}}
+  selects: [impv-v]  # the imperative's stem before a vowel, as before -î, -û
+  gloss: {en: 'the lengthened imperative: -â on a command to a man (לְכָה ''go!'', הַגִּידָה ''tell!'')'}
+  notes: {en: 'JM § 48d: the imperative masculine singular with -â, its vowel reduced before it as before any ending that begins with a vowel; no difference in meaning is clear. The owner, 2026-12-07: a lexeme of its own, as the cohortative''s -â. REVIEW.'}
+  allomorphs:
+  - {form: "ـ\u05B8ה"}
 - id: lexeme:inf
   realises: {VerbForm: Inf}
   'on': {at: after, pos: [VERB], lacks: [Person]}
@@ -1502,8 +1507,6 @@ lexemes:
   gloss: {en: 'to tell, declare (hiphil)'}
   form: {radicals: [נ, ג, ד], form: hiphil, source: course}
   spelled: {hbo-Hebr/tiberian: [הִגִּיד]}
-  forms:
-  - {feats: {Gender: Masc, Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, form: הַגִּידָה, status: listed, statement: {author: 'llm:claude@provisional', status: draft}, free: true}  # the lengthened imperative with -â (JM § 48d); the plain הַגֵּד beside it
 - id: lexeme:nahash
   pos: NOUN
   gloss: {en: 'serpent, snake'}

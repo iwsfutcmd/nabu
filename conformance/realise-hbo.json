@@ -12575,39 +12575,6 @@
       "note": "וַיִּקַּח wayyiqqaḥ: the I-nun imperfect (JM § 72j). REVIEW."
     },
     {
-      "id": "realise/hbo/stated-class/halakh/impv",
-      "op": "realise-token",
-      "args": {
-        "lang": "hbo",
-        "spellings": false,
-        "lexemes": [
-          {
-            "lexeme": "lexeme:halakh",
-            "base": true
-          },
-          {
-            "lexeme": "lexeme:impv"
-          },
-          {
-            "lexeme": "lexeme:ms.verb"
-          }
-        ]
-      },
-      "expected": {
-        "ok": true,
-        "value": {
-          "form": "לֶך",
-          "status": "listed",
-          "free": [
-            "לֵך",
-            "לְכָה"
-          ],
-          "steps": []
-        }
-      },
-      "note": "לֵךְ lēḵ, the I-yod imperative, beside לֶךְ and לְכָה: three free forms, the cell's own (JM § 75g, 48d). REVIEW."
-    },
-    {
       "id": "realise/hbo/stated-class/halakh/yiqtol",
       "op": "realise-token",
       "args": {
@@ -13843,6 +13810,151 @@
         }
       },
       "note": "הִנְנִי hinənî (1 Sm 3:5): out of pause the short stem הִנְ- (JM § 102k; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/impv/halakh",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:halakh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:impv"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "לֵ֫כ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "לֵךְ lēḵ (1 Sm 20:42): הָלַךְ's imperative is its class I-yod's (JM § 75g), no longer a listed form (the owner, 2026-12-07). REVIEW."
+    },
+    {
+      "id": "realise/hbo/impv/halakh-bound",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:halakh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:impv"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          }
+        ],
+        "context": [
+          "bound"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "לֶ֫כ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            },
+            {
+              "rule": "rule:hbo-maqaf",
+              "branch": "tsere"
+            }
+          ]
+        }
+      },
+      "note": "לֶךְ־ leḵ- (Gn 12:1): before a maqaf its tsere is segol (rule:hbo-maqaf, branch tsere). REVIEW."
+    },
+    {
+      "id": "realise/hbo/impv-long/halakh",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:halakh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:impv"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          },
+          {
+            "lexeme": "lexeme:impv.long"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "לְכָ֫+ה",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "לְכָה ləḵâ (Gn 37:13): the lengthened imperative's -â (lexeme impv.long, Variant=Long; JM § 48d), the stem before a vowel as before -û (לְכוּ). REVIEW."
+    },
+    {
+      "id": "realise/hbo/impv-long/hiphil",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:nagad",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:impv"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          },
+          {
+            "lexeme": "lexeme:impv.long"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "הַגִּידָ֫+ה",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress"
+            }
+          ]
+        }
+      },
+      "note": "הַגִּידָה haggîḏâ (Gn 32:30; Jon 1:8): the hiphil imperative with -â keeps its long î (JM § 48d, § 54c). REVIEW."
     }
   ]
 }

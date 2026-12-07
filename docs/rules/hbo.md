@@ -611,5 +611,11 @@ Every one REVIEW; vectors `realise/hbo/article/unwritten`, `construct-i/2ms`, `m
   shape follows the stem's, so a text condition would go round). Every הִנֵּנִי in the course is labelled pause, every
   הִנְנִי not, but s.07.12 (הִנֵּנִי בְּנִי, drafted), whose pause label stands mid-verse (REVIEW: the Codex has
   הִנֶּנִּי בְנִי, Gn 22:7). The energic הִנֶּנִּי stays listed. Listed tokens 177 to 166.
-- Left listed (166 after E; 177 before it): the jussive and cohortative cells, הָלַךְ's few, the free forms above, the suffixed prepositions'
+- **F, הָלַךְ's imperative (the owner, 2026-12-07):** its three free forms are gone. לֵךְ is class I-yod's, לֶךְ־ before a
+  maqaf `rule:hbo-maqaf|tsere`, and the lengthened imperative's -â (JM § 48d) is a lexeme of its own, `impv.long`
+  (`Variant=Long`, as fa's long forms; it selects `impv-v`, the stem before a vowel): לְכָה, הַגִּידָה (whose listed
+  form is gone too). The seven drafted closed-first tokens that wrote לֶךְ with no maqaf are לֵךְ now, as the Codex
+  writes it alone (1 Sm 20:42); their clips were made again and aligned. `impv.long` is introduced at
+  hbo.u09.what-are-you-seeking and is `closed.except` until a closed-first sentence writes one. Listed 166 to 144.
+- Left listed (144 after F; 177 before E): the jussive and cohortative cells, הָלַךְ's few, the free forms above, the suffixed prepositions'
   stems and the nouns' irregular plurals and constructs (`nabu forms ../courses/hbo` lists each).
