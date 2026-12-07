@@ -1278,6 +1278,11 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   has checked a change). A stem template may name the word's values (`feats`: the passive's stems); a condition may name
   lexemes the token writes (`with`: the case vowel after the dual). In a merging language a word's own values join its
   cell and no lexeme brings one again.
+- Merging across words (a test run, arb only, docs/rules/arb-phrases.md): language.yaml's `agreement` (by UD relation: a
+  dependent `takes` its head's phrase values, `gives` government's, `cases` override: arb's deflected plural) and `phrase`
+  (a phrase value its own form does not show: a construct's definiteness is its owner's), read by core `realisePhrase`
+  (core-cli `realise-phrase`), which finds a dependent's lexemes with `mergeFor`. A lexeme's `on.stored` merges it only
+  onto a base that stores (true) or does not store (false) a form naming what it brings: blocking at the merge.
 - Clitic slots (ADR 0166): a slot is a feature a clitic brings, never a key of its own: a second of one role is
   `twice`, what it excludes `on.lacks`, what it stands outside `on.outside` (fa's clitics outside the plural and the
   degree; never a `lacks` on what stands inside, since merging is order-free), a whole word `on.complete`. A pronoun clitic brings its person under its role, UD's layered features (`Person[psor]`,

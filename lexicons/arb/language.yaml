@@ -32,6 +32,7 @@ dimensions:
 lexical:
   NOUN:
   - Gender
+  - Animacy
 requires:
   VERB:
   - VerbForm
@@ -48,6 +49,9 @@ requires:
   - Case
   - Definite
 features:
+  Animacy:
+  - Hum
+  - Nhum
   Aspect:
   - Perf
   - Imp
@@ -80,6 +84,69 @@ features:
   - Part
   Voice:
   - Pass
+defaults:
+- id: not-human
+  when:
+    pos: NOUN
+  gives:
+    Animacy: Nhum
+  notes:
+    en: 'A noun names no person unless its entry says Animacy: Hum (rajul, imraʾa, ṭālib): what agreement with a plural reads.'
+agreement:
+- id: arb-amod
+  rel: amod
+  pos:
+  - ADJ
+  takes:
+  - Gender
+  - Number
+  - Case
+  - Definite
+  cases:
+  - id: deflected
+    when:
+      Number: Plur
+      Animacy: Nhum
+    gives:
+      Gender: Fem
+      Number: Sing
+    notes:
+      en: 'Deflected agreement: a plural that names no person takes a feminine singular adjective (kutubun jadīdatun); the dual agrees as it is.'
+  notes:
+    en: An adjective takes its noun's gender, number, case and definiteness; a construct's definiteness is its possessor's (the phrase values below).
+- id: arb-possessor
+  rel: nmod:poss
+  gives:
+    Case: Gen
+  notes:
+    en: The owner after a construct is genitive (kitābu l-waladi).
+phrase:
+- id: pronoun-owner
+  feature: Definite
+  when:
+    has:
+      Definite: Cons
+    needs:
+    - Person[psor]
+  gives: Def
+  notes:
+    en: 'A word owned by a pronoun suffix is definite: kitābuhu l-jadīdu.'
+- id: construct
+  feature: Definite
+  when:
+    has:
+      Definite: Cons
+  from: nmod:poss
+  notes:
+    en: 'A construct is as definite as its owner: kitābu l-waladi l-jadīdu, kitābu waladin jadīdun.'
+- id: name
+  feature: Definite
+  when:
+    pos:
+    - PROPN
+  gives: Def
+  notes:
+    en: 'A name is definite, whether or not it takes tanwīn (muḥammadun, fāṭimatu): kitābu muḥammadin l-jadīdu.'
 notation:
   vowels:
     a: َ
@@ -96,7 +163,7 @@ notation:
   none: ْ
   order: "[ّ ً ٌ ٍ َ ِ ُ ْ ٰ \u06df]"
   sets:
-    C: '[ءبت-غف-نهوي]'
+    C: '[ءبةت-غف-نهوي]'
     SUN: '[تثدذرزسشصضطظلن]'
     TAN: '[ً ٌ ٍ]'
     UNIN: '[ٌ ٍ]'

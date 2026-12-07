@@ -46,6 +46,7 @@
             "has": { "description": "Values the word ends up with from its base or its other lexemes (hbo's perfect endings onto Aspect=Perf). Another value is an error; none yet, the word still needs it.", "$ref": "common.schema.json#/$defs/UdFeatures" },
             "needs": { "description": "Features the word ends up with some value for, from its base or its other lexemes, whatever the value (arb's mood with a number ending: needs Number). None yet, the word still needs it.", "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } },
             "lacks": { "description": "Features no other lexeme of the word brings, nor its base has: what it excludes (hbo's perfect endings, Aspect=Perf with no Tense: never with the wayyiqtol, which brings Tense=Past).", "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } },
+            "stored": { "description": "true: merges only onto a base that stores a form for the word naming what it brings (a listed or pinned form or stem whose values the finished word has and which names every feature this lexeme brings: ADR 0145's blocking), which the word then is (arb's broken plural, a zero for kutub); false: only onto one that stores none (arb's sound plurals, never *kitābūna beside kutub). A listed form counts only with blocking on: a learner regularising takes the sound plural.", "type": "boolean" },
             "complete": { "description": "Belongs only to a complete word: every requirement met by the word, this lexeme's own values counted (arb's pronoun suffixes onto ʾaktubu, never onto ʾaktub-; the possessive brings the construct state a noun requires; a proclitic onto a whole word). It stands outside every lexeme that brings what the word requires.", "const": true },
             "outside": {
               "description": "Lexemes (`lexeme:` ids) or features (every lexeme that brings one) it is written outside of, on its side of the base, where its conditions do not settle it (chg's case outside the plural and the possessive: stem + plural + possessive + case, Schluessel 3.4). Stated, it wins over what the other's conditions would derive.",
@@ -67,7 +68,8 @@
                   "has": { "$ref": "common.schema.json#/$defs/UdFeatures" },
                   "needs": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } },
                   "lacks": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } },
-                  "complete": { "const": true }
+                  "complete": { "const": true },
+                  "stored": { "type": "boolean" }
                 }
               }
             },

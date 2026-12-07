@@ -1988,6 +1988,112 @@ class NamedRule(BaseModel):
     ] = None
 
 
+type Take = Annotated[str, Field(pattern="^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$")]
+
+
+class Case(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    id: Annotated[
+        str, Field(description="Its branch: lower-case ASCII, stable.", pattern="^[a-z][a-z0-9-]*$")
+    ]
+    when: UdFeatures
+    gives: UdFeatures
+    notes: Annotated[
+        dict[str, NotesAdditionalProperty] | None,
+        Field(description="What a reviewer should know, by support language.", min_length=1),
+    ] = None
+
+
+class AgreementRule(BaseModel):
+    """
+    One relation's agreement and government: a dependent of that relation (and part of speech) takes `takes` from its head's phrase values and has `gives`; the first of `cases` whose `when` holds of the head's phrase values overrides them (arb: a plural that is not human takes a feminine singular). Every derived value is a rule step (`rule:<id>`, the case its branch).
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    id: Slug
+    rel: UdRelation
+    pos: Annotated[
+        list[PartOfSpeech] | None,
+        Field(
+            description="The dependent's parts of speech it holds of; every one where none is given.",
+            min_length=1,
+        ),
+    ] = None
+    takes: Annotated[
+        list[Take] | None,
+        Field(
+            description="Features the dependent has as its head's phrase has them.", min_length=1
+        ),
+    ] = None
+    gives: Annotated[
+        UdFeatures | None,
+        Field(
+            description="Values the relation sets on the dependent (government: arb's possessor is genitive)."
+        ),
+    ] = None
+    cases: Annotated[
+        list[Case] | None,
+        Field(
+            description="Overrides, the first whose `when` holds of the head's phrase values (a value may list alternatives, 2,3): its `gives` in place of what `takes` copies.",
+            min_length=1,
+        ),
+    ] = None
+    notes: Annotated[
+        dict[str, NotesAdditionalProperty] | None,
+        Field(description="What a reviewer should know, by support language.", min_length=1),
+    ] = None
+
+
+type Need = Annotated[str, Field(pattern="^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$")]
+
+
+class When(BaseModel):
+    """
+    What holds of the word: its part of speech, values it has (alternatives as 2,3), features it has some value for (arb Person[psor]: a pronoun suffix owns it).
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    pos: Annotated[list[PartOfSpeech] | None, Field(min_length=1)] = None
+    has: UdFeatures | None = None
+    needs: Annotated[list[Need] | None, Field(min_length=1)] = None
+
+
+class PhraseValue(BaseModel):
+    """
+    A feature's value for a word's phrase where its own form says otherwise or nothing: given (`gives`), or (in place of `gives`) its dependent's of a relation (`from`: a construct takes its possessor's definiteness, and that possessor's own phrase value in turn). Where `from` finds no such dependent, the phrase has no value for the feature.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    id: Annotated[
+        str, Field(description="Its branch: lower-case ASCII, stable.", pattern="^[a-z][a-z0-9-]*$")
+    ]
+    feature: Annotated[str, Field(pattern="^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$")]
+    when: Annotated[
+        When,
+        Field(
+            description="What holds of the word: its part of speech, values it has (alternatives as 2,3), features it has some value for (arb Person[psor]: a pronoun suffix owns it)."
+        ),
+    ]
+    gives: Annotated[str | None, Field(min_length=1)] = None
+    from_: Annotated[UdRelation | None, Field(alias="from")] = None
+    notes: Annotated[
+        dict[str, NotesAdditionalProperty] | None,
+        Field(description="What a reviewer should know, by support language.", min_length=1),
+    ] = None
+
+
 class LexicalClass(BaseModel):
     """
     One class: a lexical feature a rule reads and no form gives (Spanish e-ie; the -go verbs).
@@ -2673,6 +2779,7 @@ class OrItem(BaseModel):
     needs: Annotated[list[str] | None, Field(min_length=1)] = None
     lacks: Annotated[list[str] | None, Field(min_length=1)] = None
     complete: Literal[True] | None = None
+    stored: bool | None = None
 
 
 class On(BaseModel):
@@ -2703,6 +2810,12 @@ class On(BaseModel):
         Field(
             description="Features no other lexeme of the word brings, nor its base has: what it excludes (hbo's perfect endings, Aspect=Perf with no Tense: never with the wayyiqtol, which brings Tense=Past).",
             min_length=1,
+        ),
+    ] = None
+    stored: Annotated[
+        bool | None,
+        Field(
+            description="true: merges only onto a base that stores a form for the word naming what it brings (a listed or pinned form or stem whose values the finished word has and which names every feature this lexeme brings: ADR 0145's blocking), which the word then is (arb's broken plural, a zero for kutub); false: only onto one that stores none (arb's sound plurals, never *kitābūna beside kutub). A listed form counts only with blocking on: a learner regularising takes the sound plural."
         ),
     ] = None
     complete: Annotated[
@@ -3310,7 +3423,7 @@ class OptionalOnItem(BaseModel):
     ]
 
 
-class Case(BaseModel):
+class Case1(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
         frozen=True,
@@ -3647,7 +3760,7 @@ type Vowel = Annotated[str, Field(min_length=1)]
 type WeakItem = Annotated[str, Field(min_length=1)]
 
 
-class When(BaseModel):
+class When1(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
         frozen=True,
@@ -3662,7 +3775,7 @@ class DefaultItem(BaseModel):
         extra="forbid",
         frozen=True,
     )
-    when: When | None = None
+    when: When1 | None = None
     on: Literal["last", "penult"]
 
 
@@ -7110,7 +7223,7 @@ class MatchPolicy(BaseModel):
     )
     marks: Marks | None = None
     zwnj: Zwnj | None = None
-    case: Literal["none"] | Case | None = None
+    case: Literal["none"] | Case1 | None = None
     typo: Typo | None = None
     variants: Variants | None = None
     scriptMismatch: ScriptMismatch | None = None
@@ -7810,6 +7923,18 @@ class LanguageDeclaration(BaseModel):
         list[Rewrite] | None,
         Field(
             description="Its ordered rewrite rules over the whole lexical form, boundaries kept (docs/rules-design.md, section 2): each applied once, in order, at every place it matches."
+        ),
+    ] = None
+    agreement: Annotated[
+        list[AgreementRule] | None,
+        Field(
+            description="What a word takes from the word it depends on, by their relation (a token's `head` and `rel`): agreement, the head's phrase values copied (`takes`), and government, values the relation sets (`gives`). A dependent's values so derived are brought by the lexemes that merge them (ADR 0158: `mergeFor`); one its token lists must be among them. Read by the phrase realiser (core `realisePhrase`), never in Python."
+        ),
+    ] = None
+    phrase: Annotated[
+        list[PhraseValue] | None,
+        Field(
+            description="Values a word's phrase has that its own form does not show (arb: a construct's definiteness is its possessor's; a name is definite though it takes tanwīn). Agreement copies a head's phrase values: the first of these whose `when` holds of the head gives a feature's; otherwise the head's own."
         ),
     ] = None
 

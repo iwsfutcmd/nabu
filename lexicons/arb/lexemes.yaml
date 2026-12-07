@@ -266,6 +266,7 @@ lexemes:
 - id: lexeme:bint
   pos: NOUN
   feats:
+    Animacy: Hum
     Gender: Fem
   classes:
   - plural-at
@@ -454,6 +455,7 @@ lexemes:
   realises:
     Number: Plur
   'on':
+    stored: false
     at: after
     pos:
     - ADJ
@@ -696,6 +698,7 @@ lexemes:
 - id: lexeme:imraa
   pos: NOUN
   feats:
+    Animacy: Hum
     Gender: Fem
   gloss:
     en: woman
@@ -1185,6 +1188,7 @@ lexemes:
   realises:
     Number: Plur
   'on':
+    stored: false
     at: after
     pos:
     - ADJ
@@ -1224,6 +1228,8 @@ lexemes:
   - form: ''
 - id: lexeme:muallim
   pos: NOUN
+  feats:
+    Animacy: Hum
   chooses:
   - Gender
   gloss:
@@ -1388,6 +1394,9 @@ lexemes:
   - form: هِمَا
     after: &id010
       endsIn: '{C}{A}ي'
+  - form: هِمَا
+    after:
+      endsIn: '{C}{A}+?يْ'
   - form: هُمَا
 - id: lexeme:obj-3fpl
   realises:
@@ -1411,6 +1420,9 @@ lexemes:
     after: *id009
   - form: هِنَّ
     after: *id010
+  - form: هِنَّ
+    after:
+      endsIn: '{C}{A}+?يْ'
   - form: هُنَّ
 - id: lexeme:obj-3fs
   realises:
@@ -1444,6 +1456,9 @@ lexemes:
     after: *id009
   - form: هِمْ
     after: *id010
+  - form: هِمْ
+    after:
+      endsIn: '{C}{A}+?يْ'
   - form: هُمْ
 - id: lexeme:obj-3ms
   realises:
@@ -1467,6 +1482,9 @@ lexemes:
     after: *id009
   - form: هِ
     after: *id010
+  - form: هِ
+    after:
+      endsIn: '{C}{A}+?يْ'
   - form: هُ
 - id: lexeme:pass
   realises:
@@ -1715,6 +1733,7 @@ lexemes:
   realises:
     Number: Plur
   'on':
+    stored: true
     at: after
     needs:
     - Gender
@@ -1938,6 +1957,9 @@ lexemes:
     after: *id009
   - form: هِمَا
     after: *id010
+  - form: هِمَا
+    after:
+      endsIn: '{C}{A}+?يْ'
   - form: هُمَا
 - id: lexeme:poss-3fpl
   realises:
@@ -1976,6 +1998,9 @@ lexemes:
     after: *id009
   - form: هِنَّ
     after: *id010
+  - form: هِنَّ
+    after:
+      endsIn: '{C}{A}+?يْ'
   - form: هُنَّ
 - id: lexeme:poss-3fs
   realises:
@@ -2039,6 +2064,9 @@ lexemes:
     after: *id009
   - form: هِمْ
     after: *id010
+  - form: هِمْ
+    after:
+      endsIn: '{C}{A}+?يْ'
   - form: هُمْ
 - id: lexeme:poss-3ms
   realises:
@@ -2077,6 +2105,9 @@ lexemes:
     after: *id009
   - form: هِ
     after: *id010
+  - form: هِ
+    after:
+      endsIn: '{C}{A}+?يْ'
   - form: هُ
 - id: lexeme:ptcp
   realises:
@@ -2104,6 +2135,7 @@ lexemes:
 - id: lexeme:qadi
   pos: NOUN
   feats:
+    Animacy: Hum
     Gender: Masc
   gloss:
     en: judge
@@ -2165,6 +2197,7 @@ lexemes:
 - id: lexeme:rajul
   pos: NOUN
   feats:
+    Animacy: Hum
     Gender: Masc
   gloss:
     en: man
@@ -2306,6 +2339,12 @@ lexemes:
   gloss:
     en: sun
   form: شَمْس
+  forms:
+  - feats:
+      Number: Plur
+    form: شُمُوس
+    status: listed
+    statement: *id001
 - id: lexeme:shariba
   pos: VERB
   gloss:
@@ -2391,6 +2430,8 @@ lexemes:
     source: ryding 2005
 - id: lexeme:talib
   pos: NOUN
+  feats:
+    Animacy: Hum
   chooses:
   - Gender
   gloss:
@@ -2433,6 +2474,7 @@ lexemes:
 - id: lexeme:walad
   pos: NOUN
   feats:
+    Animacy: Hum
     Gender: Masc
   gloss:
     en: boy, child

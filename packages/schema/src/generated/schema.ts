@@ -504,6 +504,10 @@ export type Branch1 = string;
  */
 export type Context = string | readonly string[];
 /**
+ * A word's lexical features as Universal Dependencies spells them, feature name to value (ADR 0132): NounType Clf for a classifier, PronType Dem, PartType Mod. Inflection is not here: it is the token's form signature. A word question offers only words with the answer's features, exactly.
+ */
+export type UdFeatures11 = Readonly<Record<string, string>>;
+/**
  * A well-formed BCP 47 language tag in canonical case (language lowercase, Script titlecase, REGION uppercase). Extlangs and grandfathered tags are not accepted; use their canonical replacements.
  */
 export type LangTag2 = string & { readonly __brand: "LangTag" };
@@ -1055,6 +1059,8 @@ export interface NabuSchemaIndex {
   readonly Default: Default;
   readonly FeatureLabel: FeatureLabel;
   readonly NamedRule: NamedRule;
+  readonly AgreementRule: AgreementRule;
+  readonly PhraseValue: PhraseValue;
   readonly LexicalClass: LexicalClass;
   readonly LearnerEvent: LearnerEvent;
   readonly ExerciseRef: ExerciseRef;
@@ -3401,6 +3407,10 @@ export interface Lexeme {
      */
     readonly lacks?: readonly string[];
     /**
+     * true: merges only onto a base that stores a form for the word naming what it brings (a listed or pinned form or stem whose values the finished word has and which names every feature this lexeme brings: ADR 0145's blocking), which the word then is (arb's broken plural, a zero for kutub); false: only onto one that stores none (arb's sound plurals, never *kitābūna beside kutub). A listed form counts only with blocking on: a learner regularising takes the sound plural.
+     */
+    readonly stored?: boolean;
+    /**
      * Belongs only to a complete word: every requirement met by the word, this lexeme's own values counted (arb's pronoun suffixes onto ʾaktubu, never onto ʾaktub-; the possessive brings the construct state a noun requires; a proclitic onto a whole word). It stands outside every lexeme that brings what the word requires.
      */
     readonly complete?: true;
@@ -3430,6 +3440,7 @@ export interface Lexeme {
        */
       readonly lacks?: readonly string[];
       readonly complete?: true;
+      readonly stored?: boolean;
     }[];
     /**
      * Which side of its base it stands (a prefix or proclitic before, a suffix, ending or zero morpheme after): merged on the other side it is an error.
@@ -3979,6 +3990,14 @@ export interface LanguageDeclaration {
    * Its ordered rewrite rules over the whole lexical form, boundaries kept (docs/rules-design.md, section 2): each applied once, in order, at every place it matches.
    */
   readonly phonology?: readonly Rewrite[];
+  /**
+   * What a word takes from the word it depends on, by their relation (a token's `head` and `rel`): agreement, the head's phrase values copied (`takes`), and government, values the relation sets (`gives`). A dependent's values so derived are brought by the lexemes that merge them (ADR 0158: `mergeFor`); one its token lists must be among them. Read by the phrase realiser (core `realisePhrase`), never in Python.
+   */
+  readonly agreement?: readonly AgreementRule[];
+  /**
+   * Values a word's phrase has that its own form does not show (arb: a construct's definiteness is its possessor's; a name is definite though it takes tanwīn). Agreement copies a head's phrase values: the first of these whose `when` holds of the head gives a feature's; otherwise the head's own.
+   */
+  readonly phrase?: readonly PhraseValue[];
 }
 /**
  * Which lexemes are closed-class (ADR 0162): those of these parts of speech, every bound lexeme (`realises`), and those named in `also` (copulas, have, modals, light verbs, pronominal adverbs: the owner's choice per language), less those in `except`. A closed-first track teaches them before its vocabulary phase.
@@ -4360,6 +4379,89 @@ export interface Condition3 {
   readonly with?: readonly LexemeId[];
   readonly own?: UdFeatures9;
   readonly context?: Slug5;
+}
+/**
+ * One relation's agreement and government: a dependent of that relation (and part of speech) takes `takes` from its head's phrase values and has `gives`; the first of `cases` whose `when` holds of the head's phrase values overrides them (arb: a plural that is not human takes a feminine singular). Every derived value is a rule step (`rule:<id>`, the case its branch).
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "AgreementRule".
+ */
+export interface AgreementRule {
+  readonly id: Slug;
+  readonly rel: UdRelation;
+  /**
+   * The dependent's parts of speech it holds of; every one where none is given.
+   *
+   * @minItems 1
+   */
+  readonly pos?: readonly PartOfSpeech[];
+  /**
+   * Features the dependent has as its head's phrase has them.
+   *
+   * @minItems 1
+   */
+  readonly takes?: readonly string[];
+  readonly gives?: UdFeatures11;
+  /**
+   * Overrides, the first whose `when` holds of the head's phrase values (a value may list alternatives, 2,3): its `gives` in place of what `takes` copies.
+   *
+   * @minItems 1
+   */
+  readonly cases?: readonly {
+    /**
+     * Its branch: lower-case ASCII, stable.
+     */
+    readonly id: string;
+    readonly when: UdFeatures1;
+    readonly gives: UdFeatures1;
+    /**
+     * What a reviewer should know, by support language.
+     */
+    readonly notes?: {
+      readonly [k: string]: string;
+    };
+  }[];
+  /**
+   * What a reviewer should know, by support language.
+   */
+  readonly notes?: {
+    readonly [k: string]: string;
+  };
+}
+/**
+ * A feature's value for a word's phrase where its own form says otherwise or nothing: given (`gives`), or (in place of `gives`) its dependent's of a relation (`from`: a construct takes its possessor's definiteness, and that possessor's own phrase value in turn). Where `from` finds no such dependent, the phrase has no value for the feature.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "PhraseValue".
+ */
+export interface PhraseValue {
+  /**
+   * Its branch: lower-case ASCII, stable.
+   */
+  readonly id: string;
+  readonly feature: string;
+  /**
+   * What holds of the word: its part of speech, values it has (alternatives as 2,3), features it has some value for (arb Person[psor]: a pronoun suffix owns it).
+   */
+  readonly when: {
+    /**
+     * @minItems 1
+     */
+    readonly pos?: readonly PartOfSpeech[];
+    readonly has?: UdFeatures1;
+    /**
+     * @minItems 1
+     */
+    readonly needs?: readonly string[];
+  };
+  readonly gives?: string;
+  readonly from?: UdRelation;
+  /**
+   * What a reviewer should know, by support language.
+   */
+  readonly notes?: {
+    readonly [k: string]: string;
+  };
 }
 /**
  * A generated lookup table an orthography profile refers to by id (profiles/tables/<id>.json): orthographic variant groups, character readings for the IME-homophone typo model, or a character set for script-mismatch detection.
