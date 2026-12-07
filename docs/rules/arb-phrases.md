@@ -197,10 +197,9 @@ definite after a pronoun suffix (`pronoun-owner`).
 
 ## Not done yet
 
-- Hamzat al-waṣl: after a word the article's alif is not said (kitābu l-waladi), and the vocalized layer would write it ٱلْ. Each
-  word is spelled alone here, so it shows اَلْ. A phrase-level rewrite is wanted.
-- Other sounds where words meet: a long vowel before the article is said short (fī l-bayti), and a word ending in a consonant
-  takes a helping vowel before it (the dual's construct, kitābayi l-waladi; min-a l-bayti). Each word is realised alone here.
-- An adjective of a person in the plural takes the plural its entry lists (kibār, judud). Whether judud is said of people (ṭullābun
-  judud, or jadīdūn) is a question for the owner: `stored` lets only one plural stand.
+- Spelling where words meet: each word is spelled alone, so fully vocalized text inside a phrase differs in two places. The
+  article after a word writes its alif without a fatha (ٱلْ, or ال with a sukun on the lām: كِتَابُ ٱلْوَلَدِ), where this shows
+  اَلْ; and a word ending in a sukun before it writes a helping vowel (كِتَابَيِ ٱلْوَلَدِ, مِنَ ٱلْبَيْتِ). Neither bears on agreement or
+  on which lexemes merge: they are a spelling step over the phrase, wanted once whole phrases are shown vocalized.
+- An adjective of a person in the plural takes the plural its entry lists (kibār, judud: ṭullābun judud, the owner, 2026-12-07).
 - The elative (akbar) is left out of this run, as are numbers, demonstratives and verbs agreeing with their subjects.
