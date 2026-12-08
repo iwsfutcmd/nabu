@@ -1444,7 +1444,8 @@ def _chosen_values(ctx: Ctx, sites: list[lexical_forms.Site]) -> None:
     brings (`token.chosen-value`): left over from before the language merged (apc's خريف with
     Number=Sing where its Arabizi merges sg). Values the base's entry `chooses`, has of itself, or
     another lexeme of the token brings (the dual's base) are not asked about, nor a demonstrative's
-    or a phrase lexeme's. A pronoun is asked like any word: its case is merged (the owner, 2026-12-08)."""
+    or a phrase lexeme's. A pronoun is asked like any word: its case is merged (the owner,
+    2026-12-08)."""
     if ctx.lang.declared.requires is None:
         return
     bringers: dict[str, set[tuple[str, str]]] = {}
