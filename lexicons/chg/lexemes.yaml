@@ -1875,12 +1875,11 @@ lexemes:
   form: "män"
   spelled: {chg-Arab/standard: [من], chg-Latn/schluessel: [män]}
   readings: {schluessel: män}
-  allomorphs:
+  allomorphs:  # REVIEW (ADR 0167): S 10.13 (p. 85-86): meni, meniŋ, maŋa, but mändä, mändin; the oblique stems' n is
+  # the fleeting n (rule:chg-fleeting-n), as ul's aṉ- (the owner, 2026-12-08: stems chosen by what follows, not listed)
+  - {form: "me\u0326\u1e49", before: {startsIn: "n"}}  # the accusative's and genitive's n: meni, meniŋ
+  - {form: "ma\u0326\u1e49", before: {startsIn: "Ğ"}}  # the dative: maŋa
   - {form: "me\u0329\u1e49", free: true}  # REVIEW: a scribe's other spelling, or the course's other reading of it
-  forms:  # REVIEW (ADR 0167): S 10.13 (p. 85-86): meni, meniŋ, maŋa; the stem's n is the fleeting n (rule:chg-fleeting-n)
-  - {feats: {Case: Acc}, stem: "me\u0326\u1e49", status: listed, statement: {author: 'llm:claude@adr-0167', status: draft}}
-  - {feats: {Case: Gen}, stem: "me\u0326\u1e49", status: listed, statement: {author: 'llm:claude@adr-0167', status: draft}}
-  - {feats: {Case: Dat}, stem: "ma\u0326\u1e49", status: listed, statement: {author: 'llm:claude@adr-0167', status: draft}}
 - id: lexeme:maqsud
   pos: NOUN
   gloss: {en: 'goal, intention, aim'}
@@ -2886,12 +2885,11 @@ lexemes:
   form: "sän"
   spelled: {chg-Arab/standard: [سن], chg-Latn/schluessel: [sän]}
   readings: {schluessel: sän}
-  allomorphs:
+  allomorphs:  # REVIEW (ADR 0167): S 10.13 (p. 85-86): seni, seniŋ, saŋa, but sändä, sändin; the oblique stems' n is
+  # the fleeting n (rule:chg-fleeting-n), as ul's aṉ- (the owner, 2026-12-08: stems chosen by what follows, not listed)
+  - {form: "se\u0326\u1e49", before: {startsIn: "n"}}  # the accusative's and genitive's n: seni, seniŋ
+  - {form: "sa\u0326\u1e49", before: {startsIn: "Ğ"}}  # the dative: saŋa
   - {form: "se\u0329\u1e49", free: true}  # REVIEW: a scribe's other spelling, or the course's other reading of it
-  forms:  # REVIEW (ADR 0167): S 10.13 (p. 85-86): seni, seniŋ, saŋa; the stem's n is the fleeting n (rule:chg-fleeting-n)
-  - {feats: {Case: Acc}, stem: "se\u0326\u1e49", status: listed, statement: {author: 'llm:claude@adr-0167', status: draft}}
-  - {feats: {Case: Gen}, stem: "se\u0326\u1e49", status: listed, statement: {author: 'llm:claude@adr-0167', status: draft}}
-  - {feats: {Case: Dat}, stem: "sa\u0326\u1e49", status: listed, statement: {author: 'llm:claude@adr-0167', status: draft}}
 - id: lexeme:sanduq
   pos: NOUN
   gloss: {en: 'box, chest'}
