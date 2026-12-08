@@ -73,7 +73,7 @@ sentences:
     chg-Arab/standard:
       text: "اول یکیت\u200cدور."
       tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: "یکیت\u200cدور", lexemes: [{lexeme: yigit, surface: "یکیت\u200c", base: true}, {lexeme: nom}, {lexeme: dur, surface: دور}], readings: {schluessel: yigit·dur}}]
-      reverse: "اول (یکیت\u200cدور|ییکیت\u200cدور)\nاول (یکیت|ییکیت)"
+      reverse: "اول (یکیت\u200cدور|ییکیت\u200cدور)\nاول (یکیت|ییکیت)\n(یکیت\u200cدور|ییکیت\u200cدور)\n(یکیت|ییکیت)"
   translations:
     en: (He is|That is) a young man.
 - id: s.04.7
@@ -138,6 +138,8 @@ sentences:
       reverse: |-
         اول (قیز|قز) (بلادور|بالادور)
         اول (قیز|قز) (بلا|بالا)
+        (قیز|قز) (بلادور|بالادور)
+        (قیز|قز) (بلا|بالا)
   translations:
     en: She is a girl.
 - id: s.04.13
@@ -443,7 +445,9 @@ sentences:
     chg-Arab/standard:
       text: آتینی توخته دیرلار.
       tokens: [{surface: آتینی, lexemes: [{lexeme: at.name, surface: آت, base: true}, {lexeme: poss3, surface: ی}, {lexeme: acc, surface: نی}], readings: {schluessel: atini}}, {surface: توخته, lexemes: [{lexeme: tokhta, base: true}, {lexeme: nom}], readings: {schluessel: Toḫta}}, {surface: دیرلار, lexemes: [{lexeme: de, surface: دی, base: true}, {lexeme: aor, surface: ر}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: derlär}}]
-      reverse: (آتینی|اتینی) توخته دیرلار
+      reverse: |-
+        (آتینی|اتینی) توخته دیرلار
+        (آتینی|اتینی) توخته دیر
   translations:
     en: (They call him|His name is|They call her|Her name is) Tokhta.
 - id: s.04.43

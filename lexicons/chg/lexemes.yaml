@@ -659,7 +659,7 @@ lexemes:
   spelled: {chg-Arab/standard: [براو], chg-Latn/schluessel: [biräw]}
 - id: lexeme:biz
   pos: PRON
-  feats: {PronType: Prs}
+  feats: {Number: Plur, Person: '1', PronType: Prs}  # S 4.3 (pp. 21-23), 6.3.1 (p. 36): the person and number its verb's and predicate's endings mark
   gloss: {en: we}
   form: "bi\u0329z"
   spelled: {chg-Arab/standard: [بیز, پز], chg-Latn/schluessel: [biz]}
@@ -673,6 +673,16 @@ lexemes:
   form: "biżżarūra"
   spelled: {chg-Arab/standard: [بضروره], chg-Latn/schluessel: [biżżarūra]}
   readings: {schluessel: biżżarūra}
+- id: lexeme:bizlar
+  pos: PRON
+  feats: {Number: Plur, Person: '1', PronType: Prs}  # S 4.3 (pp. 21-23), 6.3.1 (p. 36): the person and number its verb's and predicate's endings mark
+  gloss: {en: we}
+  notes: {en: 'bizlär, beside biz (S 4.3, pp. 21-22, lists both for "we"), as sizlär beside siz: bu kasb bizlärgä muškil "this craft is hard for us".'}
+  form: "bi\u0329zl\u00e4\u0329r"
+  spelled: {chg-Arab/standard: [بیزلار], chg-Latn/schluessel: [bizlär]}
+  readings: {schluessel: bizlär}
+  allomorphs:
+  - {form: "bizl\u00e4\u0329r", free: true, spelled: {chg-Arab/standard: ["بزلار"]}}  # REVIEW: a scribe's other spelling (the Tadhkira: بزلارکه), as biz's بز
 - id: lexeme:bol
   pos: VERB
   gloss: {en: 'to be, to become; to be found, grow'}
@@ -1860,7 +1870,7 @@ lexemes:
   readings: {schluessel: mama}
 - id: lexeme:man
   pos: PRON
-  feats: {PronType: Prs}
+  feats: {Number: Sing, Person: '1', PronType: Prs}  # S 4.3 (pp. 21-23), 6.3.1 (p. 36): the person and number its verb's and predicate's endings mark
   gloss: {en: I}
   form: "män"
   spelled: {chg-Arab/standard: [من], chg-Latn/schluessel: [män]}
@@ -2871,7 +2881,7 @@ lexemes:
   readings: {schluessel: Samarqandlik}
 - id: lexeme:san
   pos: PRON
-  feats: {PronType: Prs}
+  feats: {Number: Sing, Person: '2', PronType: Prs}  # S 4.3 (pp. 21-23), 6.3.1 (p. 36): the person and number its verb's and predicate's endings mark
   gloss: {en: you (to one person you know well)}
   form: "sän"
   spelled: {chg-Arab/standard: [سن], chg-Latn/schluessel: [sän]}
@@ -3035,14 +3045,14 @@ lexemes:
   spelled: {chg-Arab/standard: [سنکل], chg-Latn/schluessel: [siŋil]}
 - id: lexeme:siz
   pos: PRON
-  feats: {PronType: Prs}
+  feats: {Person: '2', Polite: Form, PronType: Prs}  # S 4.3 (pp. 21-23), 6.3.1 (p. 36): the person and number its verb's and predicate's endings mark
   gloss: {en: 'you (polite, to one person or several)'}
   form: "si\u0329z"
   spelled: {chg-Arab/standard: [سیز], chg-Latn/schluessel: [siz]}
   readings: {schluessel: siz}
 - id: lexeme:sizlar
   pos: PRON
-  feats: {PronType: Prs}
+  feats: {Number: Plur, Person: '2', PronType: Prs}  # S 4.3 (pp. 21-23), 6.3.1 (p. 36): the person and number its verb's and predicate's endings mark
   gloss: {en: you (to several people)}
   form: "si\u0329zlä\u0329r"
   spelled: {chg-Arab/standard: [سیزلار], chg-Latn/schluessel: [sizlär]}
@@ -3376,7 +3386,7 @@ lexemes:
   readings: {schluessel: ud-Dīn}
 - id: lexeme:ul
   pos: PRON
-  feats: {PronType: Prs}
+  feats: {Number: Sing, Person: '3', PronType: Prs}  # S 4.3 (pp. 21-23), 6.3.1 (p. 36): the person and number its verb's and predicate's endings mark
   gloss: {en: 'that; he, she, it'}
   notes: {en: 'ul (or ol) is "that" before a noun: ul šahar "that city". Alone it is "he, she, it" (unit 4).'}
   form: "ul"
@@ -3386,7 +3396,7 @@ lexemes:
   - {form: "a\u1e49", before: {startsIn: "{L}*"}}  # REVIEW (ADR 0167): the oblique stem, its n fleeting (rule:chg-fleeting-n): ani, aniŋ, aŋa, anda, andin, anča (S 10.13)
 - id: lexeme:ular
   pos: PRON
-  feats: {PronType: Prs}
+  feats: {Number: Plur, Person: '3', PronType: Prs}  # S 4.3 (pp. 21-23), 6.3.1 (p. 36): the person and number its verb's and predicate's endings mark
   gloss: {en: they}
   form: "ula\u0329r"
   spelled: {chg-Arab/standard: [اولار], chg-Latn/schluessel: [ular]}

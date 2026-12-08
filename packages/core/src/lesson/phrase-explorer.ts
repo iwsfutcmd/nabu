@@ -42,9 +42,11 @@ export interface ExploredPhraseWord {
   readonly result: Explored;
   /** The lexemes the merge added, which the word was not given. */
   readonly added: readonly string[];
+  /** The lexemes it was given that the merge took away (a person ending its subject marks otherwise). */
+  readonly removed: readonly string[];
   /** Which of its part of speech's hosts it merged by (0 its `on`, then each of `on.or`); none for the head. */
   readonly host?: number | undefined;
-  /** The values it has from its head (`agrees`, `as`). */
+  /** The values it has from its head (`agrees`, `as`) and marks for its dependents (`marks`). */
   readonly agrees: readonly ExploredPhraseValue[];
   /** The values of the phrase it heads that are not its own word's (`brings`, `realises`). */
   readonly phrase: readonly ExploredPhraseValue[];
@@ -157,6 +159,7 @@ export const explorePhrase = (explorer: RulesExplorer, request: PhraseRequest): 
       request: asked,
       result: explore(explorer, asked),
       added: w.added,
+      removed: w.removed,
       ...(w.host !== undefined && { host: w.host }),
       agrees: w.agrees,
       phrase: w.phrase,

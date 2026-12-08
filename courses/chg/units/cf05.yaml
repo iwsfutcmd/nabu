@@ -36,7 +36,9 @@ sentences:
       text: من پچاقنی اچامن.
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: پچاقنی, lexemes: [{lexeme: pichaq, surface: پچاق, base: true}, {lexeme: acc, surface: نی}],
           readings: {schluessel: pičaqni}}, {surface: اچامن, lexemes: [{lexeme: ach, surface: اچ, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1s, surface: من}], readings: {schluessel: ačamän}}]
-      reverse: من پچاقنی اچامن
+      reverse: |-
+        من پچاقنی اچامن
+        پچاقنی اچامن
   translations:
     en: |-
       I open the knife.
@@ -51,7 +53,7 @@ sentences:
       text: "من المه\u200cنی یویمن."
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: "المه\u200cنی", lexemes: [{lexeme: alma, surface: "المه\u200c", base: true}, {lexeme: acc,
               surface: نی}], readings: {schluessel: alma·ni}}, {surface: یویمن, lexemes: [{lexeme: yu, surface: یو, base: true}, {lexeme: pres, surface: ی}, {lexeme: p1s, surface: من}], readings: {schluessel: yuymän}}]
-      reverse: "من المه\u200cنی یویمن"
+      reverse: "من المه\u200cنی یویمن\nالمه\u200cنی یویمن"
   translations:
     en: |-
       I wash the apple.
@@ -99,7 +101,9 @@ sentences:
       tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: کوزلاریمیزنی, lexemes: [{lexeme: koz, surface: کوز, base: true}, {lexeme: pl, surface: لار},
             {lexeme: poss1p, surface: یمیز}, {lexeme: acc, surface: نی}], readings: {schluessel: közlärimizni}}, {surface: یویمیز, lexemes: [{lexeme: yu, surface: یو, base: true}, {lexeme: pres, surface: ی},
             {lexeme: p1p, surface: میز}], readings: {schluessel: yuymiz}}]
-      reverse: بیز کوزلاریمیزنی یویمیز
+      reverse: |-
+        (بیز|بیزلار) کوزلاریمیزنی یویمیز
+        کوزلاریمیزنی یویمیز
   translations:
     en: |-
       We wash our eyes.
@@ -129,7 +133,9 @@ sentences:
       text: من اویغه بارامن.
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: اویغه, lexemes: [{lexeme: oy, surface: اوی, base: true}, {lexeme: dat, surface: غه}],
           readings: {schluessel: öygä}}, {surface: بارامن, lexemes: [{lexeme: bar.go, surface: بار, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1s, surface: من}], readings: {schluessel: baramän}}]
-      reverse: من اویغه بارامن
+      reverse: |-
+        من اویغه بارامن
+        اویغه بارامن
   translations:
     en: |-
       I am going home.
@@ -161,7 +167,7 @@ sentences:
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: "المه\u200cنی", lexemes: [{lexeme: alma, surface: "المه\u200c", base: true}, {lexeme: acc,
               surface: نی}], readings: {schluessel: alma·ni}}, {surface: اینیغه, lexemes: [{lexeme: ini, surface: اینی, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: inigä}}, {surface: بیرامن,
           lexemes: [{lexeme: bar.give, surface: بیر, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1s, surface: من}], readings: {schluessel: bärämän}}]
-      reverse: "من المه\u200cنی اینیغه بیرامن"
+      reverse: "من المه\u200cنی اینیغه بیرامن\nالمه\u200cنی اینیغه بیرامن"
   translations:
     en: |-
       I give the apple to the younger brother.
@@ -196,7 +202,9 @@ sentences:
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: سنکا, lexemes: [{lexeme: san, surface: س, base: true}, {lexeme: dat, surface: نکا}],
           readings: {schluessel: saŋa}}, {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: بیرامن, lexemes: [{lexeme: bar.give, surface: بیر,
               base: true}, {lexeme: pres, surface: ا}, {lexeme: p1s, surface: من}], readings: {schluessel: bärämän}}]
-      reverse: من سنکا المه بیرامن
+      reverse: |-
+        من سنکا المه بیرامن
+        سنکا المه بیرامن
   translations:
     en: |-
       I give you an apple.
@@ -211,7 +219,9 @@ sentences:
       text: من اویدین کلامن.
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: اویدین, lexemes: [{lexeme: oy, surface: اوی, base: true}, {lexeme: abl, surface: دین}],
           readings: {schluessel: öydin}}, {surface: کلامن, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1s, surface: من}], readings: {schluessel: kälämän}}]
-      reverse: من اویدین کلامن
+      reverse: |-
+        من اویدین کلامن
+        اویدین کلامن
   translations:
     en: |-
       I come from the house.
@@ -243,7 +253,9 @@ sentences:
       tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: اندین, lexemes: [{lexeme: ul, surface: ان, base: true}, {lexeme: abl, surface: دین}],
           readings: {schluessel: andin}}, {surface: پچاق, lexemes: [{lexeme: pichaq, base: true}, {lexeme: nom}], readings: {schluessel: pičaq}}, {surface: الامیز, lexemes: [{lexeme: al, surface: ال, base: true},
             {lexeme: pres, surface: ا}, {lexeme: p1p, surface: میز}], readings: {schluessel: alamiz}}]
-      reverse: بیز اندین پچاق الامیز
+      reverse: |-
+        (بیز|بیزلار) اندین پچاق الامیز
+        اندین پچاق الامیز
   translations:
     en: |-
       We take a knife from him.
@@ -259,7 +271,11 @@ sentences:
       tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: اویدین, lexemes: [{lexeme: oy, surface: اوی, base: true}, {lexeme: abl, surface: دین}],
           readings: {schluessel: öydin}}, {surface: کتادورلار, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: pres, surface: ا}, {lexeme: p3.dur, surface: دور}, {lexeme: p3pl, surface: لار}],
           readings: {schluessel: kätädurlar}}]
-      reverse: اولار اویدین کتادورلار
+      reverse: |-
+        اولار اویدین کتادورلار
+        اویدین کتادورلار
+        اولار اویدین کتادور
+        اویدین کتادور
   translations:
     en: |-
       They leave the house.
@@ -289,7 +305,9 @@ sentences:
       text: من انی کورامن.
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: انی, lexemes: [{lexeme: ul, surface: ا, base: true}, {lexeme: acc, surface: نی}],
           readings: {schluessel: ani}}, {surface: کورامن, lexemes: [{lexeme: kor, surface: کور, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1s, surface: من}], readings: {schluessel: körämän}}]
-      reverse: من انی کورامن
+      reverse: |-
+        من انی کورامن
+        انی کورامن
   translations:
     en: |-
       I see him.
@@ -321,7 +339,11 @@ sentences:
       tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: بیزغه, lexemes: [{lexeme: biz, surface: بیز, base: true}, {lexeme: dat, surface: غه}],
           readings: {schluessel: bizgä}}, {surface: کلادورلار, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: pres, surface: ا}, {lexeme: p3.dur, surface: دور}, {lexeme: p3pl, surface: لار}],
           readings: {schluessel: kälädurlar}}]
-      reverse: اولار بیزغه کلادورلار
+      reverse: |-
+        اولار بیزغه کلادورلار
+        بیزغه کلادورلار
+        اولار بیزغه کلادور
+        بیزغه کلادور
   translations:
     en: |-
       They come to us.
@@ -337,7 +359,9 @@ sentences:
       tokens: [{surface: سیز, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}], readings: {schluessel: siz}}, {surface: بیزدین, lexemes: [{lexeme: biz, surface: بیز, base: true}, {lexeme: abl, surface: دین}],
           readings: {schluessel: bizdin}}, {surface: نمه, lexemes: [{lexeme: nema, base: true}, {lexeme: nom}], readings: {schluessel: nemä}}, {surface: الاسیز, lexemes: [{lexeme: al, surface: ال, base: true},
             {lexeme: pres, surface: ا}, {lexeme: p2, surface: سیز}], readings: {schluessel: alasiz}}]
-      reverse: سیز بیزدین نمه الاسیز
+      reverse: |-
+        سیز بیزدین نمه الاسیز
+        بیزدین نمه الاسیز
   translations:
     en: |-
       What will you take from us?

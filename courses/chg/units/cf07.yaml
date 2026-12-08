@@ -41,7 +41,9 @@ sentences:
       text: من کتتیم.
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: کتتیم, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: past, surface: تی},
             {lexeme: pp1s, surface: م}], readings: {schluessel: kättim}}]
-      reverse: من کتتیم
+      reverse: |-
+        من کتتیم
+        کتتیم
   translations:
     en: |-
       I left.
@@ -59,7 +61,9 @@ sentences:
       text: سن کتتینک.
       tokens: [{surface: سن, lexemes: [{lexeme: san, base: true}, {lexeme: nom}], readings: {schluessel: sän}}, {surface: کتتینک, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: past, surface: تی},
             {lexeme: pp2s, surface: نک}], readings: {schluessel: kättiŋ}}]
-      reverse: سن کتتینک
+      reverse: |-
+        سن کتتینک
+        کتتینک
   translations:
     en: |-
       You left.
@@ -74,7 +78,9 @@ sentences:
       text: سیز کولدینکیز.
       tokens: [{surface: سیز, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}], readings: {schluessel: siz}}, {surface: کولدینکیز, lexemes: [{lexeme: kul, surface: کول, base: true}, {lexeme: past, surface: دی},
             {lexeme: pp2, surface: نکیز}], readings: {schluessel: küldiŋiz}}]
-      reverse: سیز کولدینکیز
+      reverse: |-
+        سیز کولدینکیز
+        کولدینکیز
   translations:
     en: You laughed.
   provenance:
@@ -87,7 +93,7 @@ sentences:
       text: "من المه\u200cنی یودیم."
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: "المه\u200cنی", lexemes: [{lexeme: alma, surface: "المه\u200c", base: true}, {lexeme: acc,
               surface: نی}], readings: {schluessel: alma·ni}}, {surface: یودیم, lexemes: [{lexeme: yu, surface: یو, base: true}, {lexeme: past, surface: دی}, {lexeme: pp1s, surface: م}], readings: {schluessel: yudim}}]
-      reverse: "من المه\u200cنی یودیم"
+      reverse: "من المه\u200cنی یودیم\nالمه\u200cنی یودیم"
   translations:
     en: I washed the apple.
   provenance:
@@ -100,7 +106,9 @@ sentences:
       text: من انی کوردوم.
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: انی, lexemes: [{lexeme: ul, surface: ا, base: true}, {lexeme: acc, surface: نی}],
           readings: {schluessel: ani}}, {surface: کوردوم, lexemes: [{lexeme: kor, surface: کور, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1s, surface: م}], readings: {schluessel: kördüm}}]
-      reverse: من انی کوردوم
+      reverse: |-
+        من انی کوردوم
+        انی کوردوم
   translations:
     en: |-
       I saw him.
@@ -146,7 +154,9 @@ sentences:
       text: بیز پچاقنی اچتوق.
       tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: پچاقنی, lexemes: [{lexeme: pichaq, surface: پچاق, base: true}, {lexeme: acc, surface: نی}],
           readings: {schluessel: pičaqni}}, {surface: اچتوق, lexemes: [{lexeme: ach, surface: اچ, base: true}, {lexeme: past, surface: تو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: ačtuq}}]
-      reverse: بیز پچاقنی اچتوق
+      reverse: |-
+        (بیز|بیزلار) پچاقنی اچتوق
+        پچاقنی اچتوق
   translations:
     en: We opened the knife.
   provenance:
@@ -162,7 +172,9 @@ sentences:
       text: سیزلار کولدینکلار.
       tokens: [{surface: سیزلار, lexemes: [{lexeme: sizlar, base: true}, {lexeme: nom}], readings: {schluessel: sizlär}}, {surface: کولدینکلار, lexemes: [{lexeme: kul, surface: کول, base: true}, {lexeme: past,
               surface: دی}, {lexeme: pp2s, surface: نک}, {lexeme: p3pl, surface: لار}], readings: {schluessel: küldiŋlar}}]
-      reverse: سیزلار کولدینکلار
+      reverse: |-
+        سیزلار کولدینکلار
+        کولدینکلار
   translations:
     en: You laughed.
   provenance:
@@ -175,7 +187,11 @@ sentences:
       text: اولار کتتیلار.
       tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: کتتیلار, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: past, surface: تی},
             {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: kättilär}}]
-      reverse: اولار کتتیلار
+      reverse: |-
+        اولار کتتیلار
+        کتتیلار
+        اولار کتتی
+        کتتی
   translations:
     en: |-
       They left.
@@ -190,7 +206,9 @@ sentences:
       text: من کتمادیم.
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: کتمادیم, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: neg, surface: ما},
             {lexeme: past, surface: دی}, {lexeme: pp1s, surface: م}], readings: {schluessel: kätmädim}}]
-      reverse: من کتمادیم
+      reverse: |-
+        من کتمادیم
+        کتمادیم
   translations:
     en: |-
       I did not leave.
@@ -221,7 +239,9 @@ sentences:
       tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: انی, lexemes: [{lexeme: ul, surface: ا, base: true}, {lexeme: acc, surface: نی}],
           readings: {schluessel: ani}}, {surface: کورمادوق, lexemes: [{lexeme: kor, surface: کور, base: true}, {lexeme: neg, surface: ما}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {
             schluessel: körmäduq}}]
-      reverse: بیز انی کورمادوق
+      reverse: |-
+        (بیز|بیزلار) انی کورمادوق
+        انی کورمادوق
   translations:
     en: |-
       We did not see him.
@@ -240,7 +260,9 @@ sentences:
       tokens: [{surface: سن, lexemes: [{lexeme: san, base: true}, {lexeme: nom}], readings: {schluessel: sän}}, {surface: اویغه, lexemes: [{lexeme: oy, surface: اوی, base: true}, {lexeme: dat, surface: غه}],
           readings: {schluessel: öygä}}, {surface: کلمادینک, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: neg, surface: ما}, {lexeme: past, surface: دی}, {lexeme: pp2s, surface: نک}], readings: {
             schluessel: kälmädiŋ}}]
-      reverse: سن اویغه کلمادینک
+      reverse: |-
+        سن اویغه کلمادینک
+        اویغه کلمادینک
   translations:
     en: |-
       You did not come home.
@@ -256,7 +278,7 @@ sentences:
       tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: "المه\u200cنی", lexemes: [{lexeme: alma, surface: "المه\u200c", base: true}, {lexeme: acc,
               surface: نی}], readings: {schluessel: alma·ni}}, {surface: یومادیلار, lexemes: [{lexeme: yu, surface: یو, base: true}, {lexeme: neg, surface: ما}, {lexeme: past, surface: دی}, {lexeme: p3},
             {lexeme: p3pl, surface: لار}], readings: {schluessel: yumadilar}}]
-      reverse: "اولار المه\u200cنی یومادیلار"
+      reverse: "اولار المه\u200cنی یومادیلار\nالمه\u200cنی یومادیلار\nاولار المه\u200cنی یومادی\nالمه\u200cنی یومادی"
   translations:
     en: |-
       They did not wash the apple.
@@ -271,7 +293,9 @@ sentences:
       text: من اویده ایردیم.
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: اویده, lexemes: [{lexeme: oy, surface: اوی, base: true}, {lexeme: loc, surface: ده}],
           readings: {schluessel: öydä}}, {surface: ایردیم, lexemes: [{lexeme: er, surface: ایر, base: true}, {lexeme: past, surface: دی}, {lexeme: pp1s, surface: م}], readings: {schluessel: erdim}}]
-      reverse: من اویده ایردیم
+      reverse: |-
+        من اویده ایردیم
+        اویده ایردیم
   translations:
     en: |-
       I was at home.
@@ -286,7 +310,9 @@ sentences:
       text: اول یخشی ایردی.
       tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: یخشی, lexeme: yakhshi, readings: {schluessel: yaḫši}}, {surface: ایردی, lexemes: [
             {lexeme: er, surface: ایر, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: erdi}}]
-      reverse: اول یخشی ایردی
+      reverse: |-
+        اول یخشی ایردی
+        یخشی ایردی
   translations:
     en: |-
       It was good.
@@ -331,7 +357,9 @@ sentences:
       text: اول اینی ایماس ایردی.
       tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}},
         {surface: ایماس, lexeme: emas, readings: {schluessel: emäs}}, {surface: ایردی, lexemes: [{lexeme: er, surface: ایر, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: erdi}}]
-      reverse: اول اینی ایماس ایردی
+      reverse: |-
+        اول اینی ایماس ایردی
+        اینی ایماس ایردی
   translations:
     en: |-
       He was not a younger brother.
@@ -378,7 +406,9 @@ sentences:
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: اینیغه, lexemes: [{lexeme: ini, surface: اینی, base: true}, {lexeme: dat, surface: غه}],
           readings: {schluessel: inigä}}, {surface: کتامن, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1s, surface: من}], readings: {schluessel: kätämän}}, {
           surface: دیدیم, lexemes: [{lexeme: de, surface: دی, base: true}, {lexeme: past, surface: دی}, {lexeme: pp1s, surface: م}], readings: {schluessel: dedim}}]
-      reverse: من اینیغه کتامن دیدیم
+      reverse: |-
+        من اینیغه کتامن دیدیم
+        اینیغه کتامن دیدیم
   translations:
     en: |-
       I told the younger brother: I'm leaving.
@@ -410,7 +440,7 @@ sentences:
       tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: بیلامیز, lexemes: [{lexeme: bil, surface: بیل, base: true}, {lexeme: pres, surface: ا},
             {lexeme: p1p, surface: میز}], readings: {schluessel: bilämiz}}, {surface: کیم, lexeme: kim.that, readings: {schluessel: kim}}, {surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}],
           readings: {schluessel: ul}}, {surface: "اویده\u200cدور", lexemes: [{lexeme: oy, surface: اوی, base: true}, {lexeme: loc, surface: "ده\u200c"}, {lexeme: dur, surface: دور}], readings: {schluessel: öydä·dur}}]
-      reverse: "بیز بیلامیز کیم اول اویده\u200cدور"
+      reverse: "(بیز|بیزلار) بیلامیز کیم اول اویده\u200cدور\nبیلامیز کیم اول اویده\u200cدور\n(بیز|بیزلار) بیلامیز کیم اویده\u200cدور\nبیلامیز کیم اویده\u200cدور"
   translations:
     en: |-
       We know that he is at home.

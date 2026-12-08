@@ -841,6 +841,11 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   with his reading in the Latin. PDF page = book page + 35; check Arabic on page images. Notes in `nabu/notes/chg/`.
 - "You": sän tagged to one person, sizlär to several, siz (polite or plural) untagged; accept sets take the forms
   that fit. No gender: he/she in English accept sets.
+- chg is pro-drop (the owner, 2026-12-08; S 4.3.3): accept sets take a sentence without its subject pronoun where a
+  later word marks its person, a third person's -lAr left out (S 5.2.1, 6.3.1) and a copula's person left out beside
+  its pronoun; biz and bizlär (a lexeme of its own) are both "we". A new sentence's `reverse` follows (docs/rules/chg.md,
+  "Across words"). Its subject merges onto its verb or predicate in the phrase merge, the head marking its person
+  (language.yaml `phrase`, `marks`; docs/rules/chg-phrases.md, conformance/realise-chg-phrases.json).
 - Where Schluessel reads a scribe's spelling otherwise than its letters give (موغالستان Moǧulistān, شهریکه šahargä,
   صندوقدا ṣandūqta), the scheme lists it word by word, free, under REVIEW (as tiberian lists its qeres), and the
   reading stays his; a lexeme is spelled as his glossary spells it (موغولستان). An ezafe after a final ه is read as he
@@ -1282,10 +1287,11 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   has checked a change). A stem template may name the word's values (`feats`: the passive's stems); a condition may name
   lexemes the token writes (`with`: the case vowel after the dual). In a merging language a word's own values join its
   cell and no lexeme brings one again.
-- Merging across words (a test run, arb only, docs/rules/arb-phrases.md): one merge (the owner, 2026-12-08). A word merges
+- Merging across words (a test run, arb and chg, docs/rules/arb-phrases.md, chg-phrases.md): one merge (the owner, 2026-12-08). A word merges
   onto its head's phrase as a lexeme onto its word: by its part of speech's `on` (language.yaml `phrase`; `MergeOn`, the
   lexicon's own conditions, plus `rel`), read by the word merge's `hostVerdict` off the head's phrase, the first host that
-  takes it. There it shares `agrees` (agreement) and has `as` (government: arb's genitive owner, its deflected plural); what a
+  takes it. There it shares `agrees` (agreement), has `as` (government: arb's genitive owner, its deflected plural) and has
+  its head word take `marks` (head-marking: chg's verb its subject's person, the head's lexemes for it swapped); what a
   word or a lexeme `brings` (an owner's definiteness) and what a head's category `realises` (a name is definite) stand outside
   the head word's values. Core `realisePhrase` (core-cli `realise-phrase`) finds a word's lexemes with `mergeFor`; its errors
   are the word merge's (`attach`, `twice`). Never a phrase rule beside `on`. A lexeme's `on.stored` merges it only

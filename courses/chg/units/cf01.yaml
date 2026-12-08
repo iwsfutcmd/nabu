@@ -33,6 +33,7 @@ nodes:
   - lexeme:cop.1p
   - lexeme:sizlar
   - lexeme:cop.pl
+  - lexeme:bizlar
   - lexeme:ular
 - id: chg.cf01.not
   kind: lesson
@@ -65,7 +66,10 @@ sentences:
       text: من اینیمن.
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: اینیمن, lexemes: [{lexeme: ini, surface: اینی, base: true}, {lexeme: nom}, {lexeme: cop.1s,
               surface: من}], readings: {schluessel: inimän}}]
-      reverse: من اینیمن
+      reverse: |-
+        من اینیمن
+        اینیمن
+        من اینی
   translations:
     en: |-
       I am a younger brother.
@@ -95,7 +99,10 @@ sentences:
       text: سن سنکلسن.
       tokens: [{surface: سن, lexemes: [{lexeme: san, base: true}, {lexeme: nom}], readings: {schluessel: sän}}, {surface: سنکلسن, lexemes: [{lexeme: singil, surface: سنکل, base: true}, {lexeme: nom}, {
               lexeme: cop.2s, surface: سن}], readings: {schluessel: siŋilsän}}]
-      reverse: سن سنکلسن
+      reverse: |-
+        سن سنکلسن
+        سنکلسن
+        سن سنکل
   translations:
     en: |-
       You are a younger sister.
@@ -110,7 +117,7 @@ sentences:
       text: "من قسقه\u200cمن."
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: "قسقه\u200cمن", lexemes: [{lexeme: qisqa, surface: "قسقه\u200c", base: true}, {lexeme: cop.1s,
               surface: من}], readings: {schluessel: qisqa·män}}]
-      reverse: "من قسقه\u200cمن"
+      reverse: "من قسقه\u200cمن\nقسقه\u200cمن\nمن قسقه"
   translations:
     en: |-
       I am short.
@@ -125,7 +132,10 @@ sentences:
       text: سیز اینیسیز.
       tokens: [{surface: سیز, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}], readings: {schluessel: siz}}, {surface: اینیسیز, lexemes: [{lexeme: ini, surface: اینی, base: true}, {lexeme: nom}, {lexeme: cop.2,
               surface: سیز}], readings: {schluessel: inisiz}}]
-      reverse: سیز اینیسیز
+      reverse: |-
+        سیز اینیسیز
+        اینیسیز
+        سیز اینی
   translations:
     en: |-
       You are a younger brother.
@@ -140,7 +150,10 @@ sentences:
       text: سیز یخشیسیز.
       tokens: [{surface: سیز, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}], readings: {schluessel: siz}}, {surface: یخشیسیز, lexemes: [{lexeme: yakhshi, surface: یخشی, base: true}, {lexeme: cop.2,
               surface: سیز}], readings: {schluessel: yaḫšisiz}}]
-      reverse: سیز یخشیسیز
+      reverse: |-
+        سیز یخشیسیز
+        یخشیسیز
+        سیز یخشی
   translations:
     en: |-
       You are good.
@@ -155,7 +168,7 @@ sentences:
       text: "اول اینی\u200cدور."
       tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: "اینی\u200cدور", lexemes: [{lexeme: ini, surface: "اینی\u200c", base: true}, {lexeme: nom},
             {lexeme: dur, surface: دور}], readings: {schluessel: ini·dur}}]
-      reverse: "اول اینی\u200cدور"
+      reverse: "اول اینی\u200cدور\nاینی\u200cدور"
   translations:
     en: |-
       He is a younger brother.
@@ -171,7 +184,7 @@ sentences:
       text: "اول سنکل\u200cدور."
       tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: "سنکل\u200cدور", lexemes: [{lexeme: singil, surface: "سنکل\u200c", base: true}, {lexeme: nom},
             {lexeme: dur, surface: دور}], readings: {schluessel: siŋil·dur}}]
-      reverse: "اول سنکل\u200cدور"
+      reverse: "اول سنکل\u200cدور\nسنکل\u200cدور"
   translations:
     en: |-
       She is a younger sister.
@@ -201,7 +214,7 @@ sentences:
       text: "اول المه\u200cدور."
       tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: "المه\u200cدور", lexemes: [{lexeme: alma, surface: "المه\u200c", base: true}, {lexeme: nom},
             {lexeme: dur, surface: دور}], readings: {schluessel: alma·dur}}]
-      reverse: "اول المه\u200cدور"
+      reverse: "اول المه\u200cدور\nالمه\u200cدور"
   translations:
     en: |-
       It is an apple.
@@ -217,7 +230,7 @@ sentences:
       text: "اول قسقه\u200cدور."
       tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: "قسقه\u200cدور", lexemes: [{lexeme: qisqa, surface: "قسقه\u200c", base: true}, {lexeme: dur,
               surface: دور}], readings: {schluessel: qisqa·dur}}]
-      reverse: "اول قسقه\u200cدور"
+      reverse: "اول قسقه\u200cدور\nقسقه\u200cدور"
   translations:
     en: |-
       It is short.
@@ -234,7 +247,10 @@ sentences:
       text: بیز اینیمیز.
       tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: اینیمیز, lexemes: [{lexeme: ini, surface: اینی, base: true}, {lexeme: nom}, {lexeme: cop.1p,
               surface: میز}], readings: {schluessel: inimiz}}]
-      reverse: بیز اینیمیز
+      reverse: |-
+        (بیز|بیزلار) اینیمیز
+        اینیمیز
+        (بیز|بیزلار) اینی
   translations:
     en: |-
       We are younger brothers.
@@ -252,7 +268,10 @@ sentences:
       text: سیزلار سنکلسیزلار.
       tokens: [{surface: سیزلار, lexemes: [{lexeme: sizlar, base: true}, {lexeme: nom}], readings: {schluessel: sizlär}}, {surface: سنکلسیزلار, lexemes: [{lexeme: singil, surface: سنکل, base: true}, {lexeme: nom},
             {lexeme: cop.2, surface: سیز}, {lexeme: cop.pl, surface: لار}], readings: {schluessel: siŋilsizlär}}]
-      reverse: سیزلار سنکلسیزلار
+      reverse: |-
+        سیزلار سنکلسیزلار
+        سنکلسیزلار
+        سیزلار سنکل
   translations:
     en: You are younger sisters.
   provenance:
@@ -265,7 +284,7 @@ sentences:
       text: "اولار یخشی\u200cدورلار."
       tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: "یخشی\u200cدورلار", lexemes: [{lexeme: yakhshi, surface: "یخشی\u200c", base: true}, {
               lexeme: dur, surface: دور}, {lexeme: cop.pl, surface: لار}], readings: {schluessel: yaḫši·durlar}}]
-      reverse: "اولار یخشی\u200cدورلار"
+      reverse: "اولار یخشی\u200cدورلار\nیخشی\u200cدورلار\nاولار یخشی\u200cدور\nاولار یخشی\nیخشی\u200cدور"
   translations:
     en: |-
       They are good.
@@ -280,7 +299,7 @@ sentences:
       text: "بیز قسقه\u200cمیز."
       tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: "قسقه\u200cمیز", lexemes: [{lexeme: qisqa, surface: "قسقه\u200c", base: true}, {lexeme: cop.1p,
               surface: میز}], readings: {schluessel: qisqa·miz}}]
-      reverse: "بیز قسقه\u200cمیز"
+      reverse: "(بیز|بیزلار) قسقه\u200cمیز\nقسقه\u200cمیز\n(بیز|بیزلار) قسقه"
   translations:
     en: |-
       We are short.
@@ -295,11 +314,29 @@ sentences:
       text: "اولار اینی\u200cدورلار."
       tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: "اینی\u200cدورلار", lexemes: [{lexeme: ini, surface: "اینی\u200c", base: true}, {lexeme: nom},
             {lexeme: dur, surface: دور}, {lexeme: cop.pl, surface: لار}], readings: {schluessel: ini·durlar}}]
-      reverse: "اولار اینی\u200cدورلار"
+      reverse: "اولار اینی\u200cدورلار\nاینی\u200cدورلار\nاولار اینی\u200cدور\nاولار اینی\nاینی\u200cدور"
   translations:
     en: |-
       They are younger brothers.
       They're younger brothers.
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf01.28
+  node: chg.cf01.we-they
+  forms:
+    chg-Arab/standard:
+      text: بیزلار یخشیمیز.
+      tokens: [{surface: بیزلار, lexemes: [{lexeme: bizlar, base: true}, {lexeme: nom}], readings: {schluessel: bizlär}}, {surface: یخشیمیز, lexemes: [{lexeme: yakhshi, surface: یخشی, base: true}, {lexeme: cop.1p,
+              surface: میز}], readings: {schluessel: yaḫšimiz}}]
+      reverse: |-
+        (بیزلار|بیز) یخشیمیز
+        یخشیمیز
+        (بیزلار|بیز) یخشی
+  translations:
+    en: |-
+      We are good.
+      We're good.
   provenance:
     author: llm:claude@chg-closed-first-v1
     status: draft
@@ -310,7 +347,10 @@ sentences:
       text: من قسقه ایماسمن.
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: قسقه, lexeme: qisqa, readings: {schluessel: qisqa}}, {surface: ایماسمن, lexemes: [
             {lexeme: emas, surface: ایماس, base: true}, {lexeme: cop.1s, surface: من}], readings: {schluessel: emäsmän}}]
-      reverse: من قسقه ایماسمن
+      reverse: |-
+        من قسقه ایماسمن
+        قسقه ایماسمن
+        من قسقه ایماس
   translations:
     en: |-
       I am not short.
@@ -344,7 +384,10 @@ sentences:
       text: سن اینی ایماسسن.
       tokens: [{surface: سن, lexemes: [{lexeme: san, base: true}, {lexeme: nom}], readings: {schluessel: sän}}, {surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}},
         {surface: ایماسسن, lexemes: [{lexeme: emas, surface: ایماس, base: true}, {lexeme: cop.2s, surface: سن}], readings: {schluessel: emässän}}]
-      reverse: سن اینی ایماسسن
+      reverse: |-
+        سن اینی ایماسسن
+        اینی ایماسسن
+        سن اینی ایماس
   translations:
     en: |-
       You are not a younger brother.
@@ -359,7 +402,10 @@ sentences:
       text: بیز یخشی ایماسمیز.
       tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: یخشی, lexeme: yakhshi, readings: {schluessel: yaḫši}}, {surface: ایماسمیز, lexemes: [
             {lexeme: emas, surface: ایماس, base: true}, {lexeme: cop.1p, surface: میز}], readings: {schluessel: emäsmiz}}]
-      reverse: بیز یخشی ایماسمیز
+      reverse: |-
+        (بیز|بیزلار) یخشی ایماسمیز
+        یخشی ایماسمیز
+        (بیز|بیزلار) یخشی ایماس
   translations:
     en: |-
       We are not good.
@@ -374,7 +420,7 @@ sentences:
       text: "اولار قسقه ایماس\u200cدورلار."
       tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: قسقه, lexeme: qisqa, readings: {schluessel: qisqa}}, {surface: "ایماس\u200cدورلار",
           lexemes: [{lexeme: emas, surface: "ایماس\u200c", base: true}, {lexeme: dur, surface: دور}, {lexeme: cop.pl, surface: لار}], readings: {schluessel: emäs·durlar}}]
-      reverse: "اولار قسقه ایماس\u200cدورلار"
+      reverse: "اولار قسقه ایماس\u200cدورلار\nقسقه ایماس\u200cدورلار\nاولار قسقه ایماس\u200cدور\nاولار قسقه ایماس\nقسقه ایماس\u200cدور"
   translations:
     en: |-
       They are not short.
@@ -422,7 +468,10 @@ sentences:
       text: سن اینیموسن؟
       tokens: [{surface: سن, lexemes: [{lexeme: san, base: true}, {lexeme: nom}], readings: {schluessel: sän}}, {surface: اینیموسن, lexemes: [{lexeme: ini, surface: اینی, base: true}, {lexeme: nom}, {lexeme: q,
               surface: مو}, {lexeme: cop.2s, surface: سن}], readings: {schluessel: inimusän}}]
-      reverse: سن اینیموسن
+      reverse: |-
+        سن اینیموسن
+        اینیموسن
+        سن اینیمو
   translations:
     en: Are you a younger brother?
   provenance:
@@ -435,7 +484,10 @@ sentences:
       text: سیز یخشیموسیز؟
       tokens: [{surface: سیز, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}], readings: {schluessel: siz}}, {surface: یخشیموسیز, lexemes: [{lexeme: yakhshi, surface: یخشی, base: true}, {lexeme: q,
               surface: مو}, {lexeme: cop.2, surface: سیز}], readings: {schluessel: yaḫšimusiz}}]
-      reverse: سیز یخشیموسیز
+      reverse: |-
+        سیز یخشیموسیز
+        یخشیموسیز
+        سیز یخشیمو
   translations:
     en: |-
       Are you well?
@@ -451,7 +503,7 @@ sentences:
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: اینیمن, lexemes: [{lexeme: ini, surface: اینی, base: true}, {lexeme: nom}, {lexeme: cop.1s,
               surface: من}], readings: {schluessel: inimän}}, {surface: و, lexeme: wa, readings: {schluessel: wä}}, {surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}},
         {surface: "سنکل\u200cدور", lexemes: [{lexeme: singil, surface: "سنکل\u200c", base: true}, {lexeme: nom}, {lexeme: dur, surface: دور}], readings: {schluessel: siŋil·dur}}]
-      reverse: "من اینیمن و اول سنکل\u200cدور"
+      reverse: "من اینیمن و اول سنکل\u200cدور\nاینیمن و اول سنکل\u200cدور\nمن اینیمن و سنکل\u200cدور\nمن اینی و اول سنکل\u200cدور\nاینیمن و سنکل\u200cدور\nمن اینی و سنکل\u200cدور"
   translations:
     en: |-
       I am a younger brother and she is a younger sister.

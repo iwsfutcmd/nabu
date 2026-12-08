@@ -62,6 +62,48 @@ features:
   Voice: [Pass]
 # What the paradigms call each form (the gloss dialog, the Data page): a label for each cell, named with
 # Schluessel's terms (2018: 3.3 the cases, 4 the possessives, 5-13 the verb). REVIEW, every one.
+# What a word does in a phrase (ADR 0158 carried to phrases: one merge; docs/rules/chg-phrases.md). A subject marks
+# its person and number on its head (head-marking agreement, `marks`): on a finite verb its person ending (S 6.3.1,
+# p. 36: bardim, bardiŋlar), on a predicate the copula's, under UD's [subj] layer (S 4.3.2, pp. 22-23: Türkmän,
+# yaḫši·durlar); a predicate that writes no copula is left as written (S 4.3.3, p. 23: män bay). A value no ending can
+# bring is left unmarked: the third person singular (bardi), siz's number. A noun or a name heads a third person's
+# phrase. Chaghatay drops its subject pronouns freely (the owner, 2026-12-08; S 4.3.3, 6.1). REVIEW, every rule.
+phrase:
+  PRON:
+    'on':
+      rel: nsubj
+      at: before
+      pos: [VERB, AUX]
+      marks: {Person: Person, Number: Number, Polite: Polite}
+      or:
+      - rel: nsubj
+        pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV]
+        marks: {Person: 'Person[subj]', Number: 'Number[subj]'}
+    notes: {en: 'A subject pronoun stands before its verb or predicate and marks its person and number on it: män bardim, sän bardiŋ, ular bardilar; män Türkmän, ular yaḫši·durlar.'}
+  NOUN:
+    'on':
+      rel: nsubj
+      at: before
+      pos: [VERB, AUX]
+      marks: {Person: Person, Number: Number}
+      or:
+      - rel: nsubj
+        pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV]
+        marks: {Person: 'Person[subj]', Number: 'Number[subj]'}
+    realises: {Person: '3'}
+    notes: {en: 'A noun heads a third person''s phrase: as a subject it marks the third person on its verb or predicate, and the plural where it is plural (atlar bardilar).'}
+  PROPN:
+    'on':
+      rel: nsubj
+      at: before
+      pos: [VERB, AUX]
+      marks: {Person: Person, Number: Number}
+      or:
+      - rel: nsubj
+        pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV]
+        marks: {Person: 'Person[subj]', Number: 'Number[subj]'}
+    realises: {Person: '3'}
+    notes: {en: 'A name, as a noun: Bābur bardi.'}
 labels:
 - {feats: {Case: Dat}, gloss: {en: 'dative (to, for)'}}
 - {feats: {Degree: Cmp}, gloss: {en: 'comparative (-raq)'}}

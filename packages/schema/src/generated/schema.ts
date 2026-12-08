@@ -996,6 +996,7 @@ export interface NabuSchemaIndex {
   readonly PartId: PartId;
   readonly ConceptId: ConceptId;
   readonly RegisterId: RegisterId;
+  readonly Marks: Marks;
   readonly MergeOn: MergeOn;
   readonly UdRelation: UdRelation;
   readonly Skill: Skill;
@@ -2572,6 +2573,15 @@ export interface CourseNames1 {
   };
 }
 /**
+ * In a phrase, the features of its own phrase that its head word marks (head-marking agreement, ADR 0158 carried to phrases: chg's verb takes its subject's person, its predicate's copula the subject's person under UD's [subj] layer): each of its features (the key) and the head word's feature that takes its value. The head takes them where a lexeme of it brings one of those features (or its word lacks one it requires), its lexemes for them found by `mergeFor` in place of those it listed; a value no lexeme of the head can bring is left unmarked (chg's third person singular: no ending says Sing).
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "Marks".
+ */
+export interface Marks {
+  readonly [k: string]: string;
+}
+/**
  * What it merges onto (ADR 0158, amended 2026-12-01): the part of speech of the word's base, and what the finished word has of the base and the other lexemes (es -o on a finite indicative present verb), whatever order they were added in. A word is its base and a set of lexemes; each side is written in an order derived from these conditions (a lexeme stands outside those that bring a value its conditions mention) and `outside`. Read of a word's lexemes (a lexicon entry's `on`) and of a phrase's words (language.yaml `phrase`, with `rel`): one merge (ADR 0158 carried to phrases).
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
@@ -2639,6 +2649,7 @@ export interface MergeOn {
      * @minItems 1
      */
     readonly brings?: readonly string[];
+    readonly marks?: Marks;
     readonly stored?: boolean;
   }[];
   /**
@@ -2658,6 +2669,7 @@ export interface MergeOn {
    * @minItems 1
    */
   readonly brings?: readonly string[];
+  readonly marks?: Marks;
   /**
    * Which side of its base it stands (a prefix or proclitic before, a suffix, ending or zero morpheme after): merged on the other side it is an error.
    */
@@ -4022,7 +4034,7 @@ export interface LanguageDeclaration {
    */
   readonly phonology?: readonly Rewrite[];
   /**
-   * What a word of each part of speech does in a phrase (ADR 0158 carried to phrases: one merge): `on`, the hosts it merges onto, with the relation (`rel`), what it shares with its host's phrase (`agrees`), has there (`as`) and brings onto it (`brings`); and `realises`, what it brings onto the phrase it heads (arb: a name is definite, though it takes tanwīn). Read by core `realisePhrase`, never in Python.
+   * What a word of each part of speech does in a phrase (ADR 0158 carried to phrases: one merge): `on`, the hosts it merges onto, with the relation (`rel`), what it shares with its host's phrase (`agrees`), has there (`as`), brings onto it (`brings`) and has its head word mark (`marks`: chg's verb takes its subject's person); and `realises`, what it brings onto the phrase it heads (arb: a name is definite, though it takes tanwīn). Read by core `realisePhrase`, never in Python.
    */
   readonly phrase?: {
     readonly [k: string]: PhraseRole;

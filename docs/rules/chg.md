@@ -193,6 +193,21 @@ plural; a verb's 59), a noun, a name or a pronoun cited in the nominative (`cita
 each cell for the gloss dialog and the Data page ("past (-di): I", "plural, his, her, its, their, accusative"), built
 from Schluessel's terms: REVIEW, every one. The lexicon bundle grew from 426 to 689 KB.
 
+## Across words: the subject (2026-12-08)
+
+A subject merges onto its verb or predicate in the one merge across words, and the head marks its person and number
+(language.yaml `phrase`, `marks`): Schluessel's person endings (S 6.3.1, p. 36; S 5.2.1, pp. 27-28; S 4.3.2,
+pp. 22-23), with the copula's person under UD's [subj] layer. Every table and refusal is in
+[chg-phrases.md](chg-phrases.md) (written by packages/core/scripts/chg-phrases.ts with its vectors,
+conformance/realise-chg-phrases.json); the rules explorer opens it at `#/chg/chg-Arab/standard/phrases`.
+
+chg is pro-drop (the owner, 2026-12-08; S 4.3.3, p. 23: the pronoun, or the predicate's person ending beside it, may
+be left out), and a third person's -lAr is optional (S 5.2.1, p. 28: -dur(lar); S 6.3.1, p. 36). So the accept sets
+(`reverse`) take each sentence with its subject pronoun left out where a later word marks its person, its -lAr left
+out on a third person's verb or copula, and its copula's person left out beside its subject pronoun; biz and bizlär
+are both "we" (S 4.3, pp. 21-22): a sentence whose subject is one takes the other. Prompts into English still give the
+pronoun. All REVIEW.
+
 ## Counts
 
 Since the forms became the reading (2026-11-28; the counts of 2026-11-25 are in the file's history):

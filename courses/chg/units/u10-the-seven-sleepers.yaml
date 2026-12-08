@@ -31,7 +31,9 @@ sentences:
     chg-Arab/standard:
       text: اول کاشغرغه بارمیش.
       tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: کاشغرغه, lexemes: [{lexeme: kashghar, surface: کاشغر, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: Kašǧarǧa}}, {surface: بارمیش, lexemes: [{lexeme: bar.go, surface: بار, base: true}, {lexeme: mis, surface: میش}, {lexeme: p3}], readings: {schluessel: barmiš}}]
-      reverse: اول (کاشغرغه|کاشغرکه|کاشغرقه|کاشغرغا) بارمیش
+      reverse: |-
+        اول (کاشغرغه|کاشغرکه|کاشغرقه|کاشغرغا) بارمیش
+        (کاشغرغه|کاشغرکه|کاشغرقه|کاشغرغا) بارمیش
   translations:
     en: (He|She) went to Kashgar, (they say|it is said|apparently).
 - id: s.10.3
@@ -51,7 +53,9 @@ sentences:
     chg-Arab/standard:
       text: اول بیر کتاب یازمیش.
       tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: بیر, lexeme: bir, readings: {schluessel: bir}}, {surface: کتاب, lexemes: [{lexeme: kitab, base: true}, {lexeme: nom}], readings: {schluessel: kitāb}}, {surface: یازمیش, lexemes: [{lexeme: yaz, surface: یاز, base: true}, {lexeme: mis, surface: میش}, {lexeme: p3}], readings: {schluessel: yazmiš}}]
-      reverse: اول (بیر|بر) کتاب یازمیش
+      reverse: |-
+        اول (بیر|بر) کتاب یازمیش
+        (بیر|بر) کتاب یازمیش
   translations:
     en: (He|She) wrote a book, (they say|it is said|apparently).
 - id: s.10.5
@@ -78,7 +82,7 @@ sentences:
     chg-Arab/standard:
       text: "مسلمان ایکان\u200cدورلار."
       tokens: [{surface: مسلمان, lexemes: [{lexeme: musulman, base: true}, {lexeme: nom}], readings: {schluessel: musulmān}}, {surface: "ایکان\u200cدورلار", lexemes: [{lexeme: ikan, surface: "ایکان\u200c", base: true}, {lexeme: dur, surface: دور}, {lexeme: cop.pl, surface: لار}], readings: {schluessel: ikän·durlar}}]
-      reverse: "مسلمان ایکان\u200cدورلار\nمسلمان ایکان\n(اولار|الار) مسلمان ایکان\u200cدورلار\n(اولار|الار) مسلمان ایکان"
+      reverse: "مسلمان ایکان\u200cدورلار\nمسلمان ایکان\n(اولار|الار) مسلمان ایکان\u200cدورلار\n(اولار|الار) مسلمان ایکان\nمسلمان ایکان\u200cدور\n(اولار|الار) مسلمان ایکان\u200cدور"
   translations:
     en: They were Muslims, it turned out.
 - id: s.10.8
@@ -340,7 +344,9 @@ sentences:
     chg-Arab/standard:
       text: رفیقلارین شهرغه یبارمیشلار.
       tokens: [{surface: رفیقلارین, lexemes: [{lexeme: rafiq, surface: رفیق, base: true}, {lexeme: pl, surface: لار}, {lexeme: poss3, surface: ی}, {lexeme: acc, surface: ن}], readings: {schluessel: rafīqlarin}}, {surface: شهرغه, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: šahargä}}, {surface: یبارمیشلار, lexemes: [{lexeme: yebar, surface: یبار, base: true}, {lexeme: mis, surface: میش}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: yebarmišlär}}]
-      reverse: رفیقلارین (شهرغه|شهرکه|شهرقه|شهرغا) (یبارمیشلار|ییبارمیشلار)
+      reverse: |-
+        رفیقلارین (شهرغه|شهرکه|شهرقه|شهرغا) (یبارمیشلار|ییبارمیشلار)
+        رفیقلارین (شهرغه|شهرکه|شهرقه|شهرغا) (یبارمیش|ییبارمیش)
   translations:
     en: They sent their (friend|companion) to the (city|town), (they say|it is said).
 stories:

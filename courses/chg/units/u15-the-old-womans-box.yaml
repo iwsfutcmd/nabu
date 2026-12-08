@@ -49,7 +49,9 @@ sentences:
     chg-Arab/standard:
       text: اما اول کافر ایماس ایردی.
       tokens: [{surface: اما, lexeme: amma, readings: {schluessel: ammā}}, {surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: کافر, lexemes: [{lexeme: kafir, base: true}, {lexeme: nom}], readings: {schluessel: kāfir}}, {surface: ایماس, lexeme: emas, readings: {schluessel: emäs}}, {surface: ایردی, lexemes: [{lexeme: er, surface: ایر, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: erdi}}]
-      reverse: (اما|امّا) اول کافر (ایماس|ایرماس) (ایردی|ایدی)
+      reverse: |-
+        (اما|امّا) اول کافر (ایماس|ایرماس) (ایردی|ایدی)
+        (اما|امّا) کافر (ایماس|ایرماس) (ایردی|ایدی)
   translations:
     en: But (he|she) was not an unbeliever.
 - id: s.15.5
@@ -157,7 +159,9 @@ sentences:
     chg-Arab/standard:
       text: اول ایتتیکه، بزارغه بارالی.
       tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: ایتتیکه, lexemes: [{lexeme: eyt, surface: ایت, base: true}, {lexeme: past, surface: تی}, {lexeme: p3}, {lexeme: ke, surface: که}], readings: {schluessel: eyttike}}, {surface: بزارغه, lexemes: [{lexeme: bazar, surface: بزار, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: bazārǧa}}, {surface: بارالی, lexemes: [{lexeme: bar.go, surface: بار, base: true}, {lexeme: let, surface: الی}], readings: {schluessel: barali}}]
-      reverse: اول (ایتتیکه|ایتتیکی) (بزارغه|بزارکه|بزارقه|بزارغا|بازارغه|بازارکه|بازارقه|بازارغا) بارالی
+      reverse: |-
+        اول (ایتتیکه|ایتتیکی) (بزارغه|بزارکه|بزارقه|بزارغا|بازارغه|بازارکه|بازارقه|بازارغا) بارالی
+        (ایتتیکه|ایتتیکی) (بزارغه|بزارکه|بزارقه|بزارغا|بازارغه|بازارکه|بازارقه|بازارغا) بارالی
   translations:
     en: (He|She) said, (let's|let us) go to the (market|bazaar).
 - id: s.15.17

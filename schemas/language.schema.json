@@ -174,7 +174,7 @@
       "items": { "$ref": "#/$defs/Rewrite" }
     },
     "phrase": {
-      "description": "What a word of each part of speech does in a phrase (ADR 0158 carried to phrases: one merge): `on`, the hosts it merges onto, with the relation (`rel`), what it shares with its host's phrase (`agrees`), has there (`as`) and brings onto it (`brings`); and `realises`, what it brings onto the phrase it heads (arb: a name is definite, though it takes tanwīn). Read by core `realisePhrase`, never in Python.",
+      "description": "What a word of each part of speech does in a phrase (ADR 0158 carried to phrases: one merge): `on`, the hosts it merges onto, with the relation (`rel`), what it shares with its host's phrase (`agrees`), has there (`as`), brings onto it (`brings`) and has its head word mark (`marks`: chg's verb takes its subject's person); and `realises`, what it brings onto the phrase it heads (arb: a name is definite, though it takes tanwīn). Read by core `realisePhrase`, never in Python.",
       "type": "object",
       "propertyNames": { "$ref": "common.schema.json#/$defs/PartOfSpeech" },
       "additionalProperties": { "$ref": "#/$defs/PhraseRole" }

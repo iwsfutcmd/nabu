@@ -64,6 +64,7 @@ const BY_MESSAGES = {
   as: "rules.phrase.by.as",
   brings: "rules.phrase.by.brings",
   realises: "rules.phrase.by.realises",
+  marks: "rules.phrase.by.marks",
 } as const;
 
 /** A request's words with one moved from `from` to `to`, each head renumbered to follow its word. */
@@ -124,6 +125,16 @@ const Made = ({ t, word, onExplore }: { t: Translator; word: ExploredPhraseWord;
         </span>
       )}
     </div>
+    {word.removed.length > 0 && (
+      <div className={styles.pair} data-removed={word.removed.join(" ")}>
+        <span className={list.muted}>{t.format("rules.phrase.removed")}</span>
+        <span>
+          {word.removed.map((id) => (
+            <Code key={id} value={id} />
+          ))}
+        </span>
+      </div>
+    )}
     {word.agrees.length > 0 && (
       <div className={styles.pair}>
         <span className={list.muted}>{t.format("rules.phrase.agrees")}</span>
