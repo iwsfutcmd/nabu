@@ -10,7 +10,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { LanguageDeclaration, Lexicon, OrthographyProfile } from "@nabu/schema";
 import { parse } from "yaml";
-import { compileLanguage, compileSpeller, findHeads, realisePhrase, spell, swapsAt, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
+import { compileLanguage, compileSpeller, findHeads, phraseVariants, realisePhrase, spell, swapsAt, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const declared = parse(readFileSync(`${ROOT}/lexicons/chg/language.yaml`, "utf8")) as LanguageDeclaration;
@@ -197,13 +197,46 @@ for (const [id, spec, why] of SWAPS) {
   out += `| ${id}: ${why} | ${text} |\n`;
 }
 
+out += `
+## Left out, left unmarked
+
+What the prompt does not decide, the learner may choose (ADR 0085): the subject rules say what a sentence may leave out
+(core \`phraseVariants\`, language.yaml \`drop\` and \`unmarked\`), and the one merge makes each variant. A subject
+pronoun may be left out where its verb or copula still marks one of its values (chg is pro-drop: S 4.3.3); a third
+person's -lAr may be left out on the verb or the copula (S 5.2.1, 6.3.1); a copula's person may be left out beside its
+subject pronoun (S 4.3.3: män bay), never with the pronoun gone; and a pronoun of the same values and meaning may stand
+for it (biz, bizlär). A predicate with no copula marks nothing: its subject stays. Every row is REVIEW.
+
+| phrase | the variants |
+|---|---|
+`;
+const VARIANTS = [
+  ["drop-verb", "*man,nom>2:nsubj *kat,past,pp1s", "a verb's ending says I"],
+  ["lar-verb", "*ular,nom>2:nsubj *qil,past,p3,p3pl", "they: the pronoun, -lAr or both left out"],
+  ["noun-lar", "*at,pl,nom>2:nsubj *qil,past,p3,p3pl", "a noun subject: -lAr left out, the noun stays"],
+  ["copula-1s", "*man,nom>2:nsubj *ini,nom,cop.1s", "a copula: the pronoun or the copula left out, never both"],
+  ["copula-3pl", "*ular,nom>2:nsubj *yakhshi,dur,cop.pl", "a third person's copula"],
+  ["no-copula", "*man,nom>2:nsubj *ini,nom", "no copula: nothing marked, nothing left out"],
+  ["biz", "*biz,nom>2:nsubj *kat,past,pp1p", "biz or bizlär"],
+] as const;
+for (const [id, spec, why] of VARIANTS) {
+  const words = parsePhrase(spec);
+  const r = phraseVariants(lang.value, words, { spellings: false });
+  const shown = r.ok ? r.value.map((x) => ({ dropped: x.dropped, left: x.left, alike: x.alike, words: x.words.map((w) => ({ n: w.n, realisation: { form: w.realisation.form } })) })) : [];
+  vectors.push({ id: `phrase-variants/chg/${id}`, op: "phrase-variants", args: { lang: "chg", words, spellings: false }, expected: r.ok ? { ok: true, value: shown } : { ok: false, error: r.error }, note: `${spec}: ${why}.` });
+  const made = realisePhrase(lang.value, words, { spellings: false });
+  const self = made.ok ? spelled(made.value) : "✗";
+  const text = !r.ok ? `✗ ${r.error.kind}` : r.value.length === 0 ? "none" : r.value.map((x) => spelled(x.words)).join("<br>");
+  out += `| ${self}: ${why} | ${text} |\n`;
+}
+
 writeFileSync(`${ROOT}/docs/rules/chg-phrases.md`, out);
 writeFileSync(
   `${ROOT}/conformance/realise-chg-phrases.json`,
   `${JSON.stringify(
     {
       $comment:
-        "Chaghatay subjects marking their person and number on their verb or predicate (merging across words, `marks`), subjects found by the merge in course sentences (`find-heads`) and swapped (`phrase-swaps`); docs/rules/chg-phrases.md, written with these by packages/core/scripts/chg-phrases.ts. Every form is REVIEW.",
+        "Chaghatay subjects marking their person and number on their verb or predicate (merging across words, `marks`), subjects found by the merge in course sentences (`find-heads`), swapped (`phrase-swaps`), and left out or left unmarked (`phrase-variants`); docs/rules/chg-phrases.md, written with these by packages/core/scripts/chg-phrases.ts. Every form is REVIEW.",
       vectors,
     },
     null,

@@ -418,7 +418,9 @@ def projections_command(
 
     profiles = load_profiles()
     with CoreCli() as cli:
-        diags, compiled = compile_course(course, cli, profiles, analyzers_by_tool(), audio=False)
+        diags, compiled = compile_course(
+            course, cli, profiles, analyzers_by_tool(), audio=False, mending=True
+        )
         if compiled is None:
             for d in diags.sorted():
                 typer.echo(d.format(), err=True)
@@ -569,6 +571,48 @@ def compose_command(
         made = compose(compiled.tokens, compiled.units, compiled.lexicon, orth, profiles, cli)
     for line in format_report(made):
         typer.echo(line)
+
+
+@app.command("variants")
+def variants_command(
+    course: Annotated[Path, typer.Argument(exists=True, help="A course directory.")],
+    write: Annotated[
+        bool, typer.Option("--write", help="Add them to the reverse sets in place.")
+    ] = False,
+) -> None:
+    """Each sentence's variants by the subject rules (language.yaml `drop` and `unmarked`: the
+    subject left out, an ending left unmarked; ADR 0085) that its reverse set does not take, as
+    the compiler finds them (`grading.variant-missing`). With --write, each is added to its
+    reverse set as a line of its own; the rest of the file is left as it is."""
+    from nabu.analyzers import analyzers_by_tool
+    from nabu.compiler import compile_course, load_profiles
+    from nabu.compose import add_to_reverse
+    from nabu.corecli import CoreCli
+
+    profiles = load_profiles()
+    with CoreCli() as cli:
+        diags, compiled = compile_course(
+            course, cli, profiles, analyzers_by_tool(), audio=False, mending=True
+        )
+        if compiled is None:
+            for d in diags.sorted():
+                typer.echo(d.format(), err=True)
+            typer.echo(f"✗ {course} does not compile", err=True)
+            raise typer.Exit(code=1)
+    root = course.resolve().parent
+    by_file: dict[Path, list[tuple[int, list[str]]]] = {}
+    for (item, orth), (loc, texts) in sorted(compiled.variants_missing.items()):
+        typer.echo(f"{loc.file}:{loc.line}: {item} ({orth}): {' | '.join(texts)}")
+        by_file.setdefault(root / loc.file, []).append((loc.line, texts))
+    if write:
+        for path, edits in by_file.items():
+            text = path.read_text(encoding="utf-8")
+            for line, texts in sorted(edits, reverse=True):
+                text = add_to_reverse(text, line, texts)
+            path.write_text(text, encoding="utf-8")
+    count = sum(len(t) for _, t in compiled.variants_missing.values())
+    verb = "added" if write else "missing"
+    typer.echo(f"{count} variants {verb} in {len(compiled.variants_missing)} sentences")
 
 
 @app.command("calibration")

@@ -106,3 +106,22 @@ merge does not join yet. Each row is a course sentence, its subject found by the
 | s.cf05.1: the Present-Future, an object between | <bdi lang="chg" dir="rtl">بیز پچاقنی اچامیز</bdi> biz pičaqni ačamiz<br><bdi lang="chg" dir="rtl">بیزلار پچاقنی اچامیز</bdi> bizlär pičaqni ačamiz<br><bdi lang="chg" dir="rtl">سن پچاقنی اچاسن</bdi> sän pičaqni ačasän<br><bdi lang="chg" dir="rtl">سیز پچاقنی اچاسیز</bdi> siz pičaqni ačasiz<br><bdi lang="chg" dir="rtl">سیزلار پچاقنی اچاسیزلار</bdi> sizlär pičaqni ačasizlär<br><bdi lang="chg" dir="rtl">اول پچاقنی اچادور</bdi> ul pičaqni ačadur<br><bdi lang="chg" dir="rtl">اولار پچاقنی اچادورلار</bdi> ular pičaqni ačadurlar |
 | s.cf01.2: a predicate's copula | <bdi lang="chg" dir="rtl">بیز اینیمیز</bdi> biz inimiz<br><bdi lang="chg" dir="rtl">بیزلار اینیمیز</bdi> bizlär inimiz<br><bdi lang="chg" dir="rtl">سن اینیسن</bdi> sän inisän<br><bdi lang="chg" dir="rtl">سیز اینیسیز</bdi> siz inisiz<br><bdi lang="chg" dir="rtl">سیزلار اینیسیزلار</bdi> sizlär inisizlär<br><bdi lang="chg" dir="rtl">اول اینی‌دور</bdi> ul ini·dur<br><bdi lang="chg" dir="rtl">اولار اینی‌دورلار</bdi> ular ini·durlar |
 | s.09.9: a reflexive: no swap | none |
+
+## Left out, left unmarked
+
+What the prompt does not decide, the learner may choose (ADR 0085): the subject rules say what a sentence may leave out
+(core `phraseVariants`, language.yaml `drop` and `unmarked`), and the one merge makes each variant. A subject
+pronoun may be left out where its verb or copula still marks one of its values (chg is pro-drop: S 4.3.3); a third
+person's -lAr may be left out on the verb or the copula (S 5.2.1, 6.3.1); a copula's person may be left out beside its
+subject pronoun (S 4.3.3: män bay), never with the pronoun gone; and a pronoun of the same values and meaning may stand
+for it (biz, bizlär). A predicate with no copula marks nothing: its subject stays. Every row is REVIEW.
+
+| phrase | the variants |
+|---|---|
+| <bdi lang="chg" dir="rtl">من کتتیم</bdi> män kättim: a verb's ending says I | <bdi lang="chg" dir="rtl">کتتیم</bdi> kättim |
+| <bdi lang="chg" dir="rtl">اولار قیلدیلار</bdi> ular qildilar: they: the pronoun, -lAr or both left out | <bdi lang="chg" dir="rtl">اولار قیلدی</bdi> ular qildi<br><bdi lang="chg" dir="rtl">قیلدیلار</bdi> qildilar<br><bdi lang="chg" dir="rtl">قیلدی</bdi> qildi |
+| <bdi lang="chg" dir="rtl">آطلار قیلدیلار</bdi> aṭlar qildilar: a noun subject: -lAr left out, the noun stays | <bdi lang="chg" dir="rtl">آطلار قیلدی</bdi> aṭlar qildi |
+| <bdi lang="chg" dir="rtl">من اینیمن</bdi> män inimän: a copula: the pronoun or the copula left out, never both | <bdi lang="chg" dir="rtl">من اینی</bdi> män ini<br><bdi lang="chg" dir="rtl">اینیمن</bdi> inimän |
+| <bdi lang="chg" dir="rtl">اولار یخشی‌دورلار</bdi> ular yaḫši·durlar: a third person's copula | <bdi lang="chg" dir="rtl">اولار یخشی‌دور</bdi> ular yaḫši·dur<br><bdi lang="chg" dir="rtl">اولار یخشی</bdi> ular yaḫši<br><bdi lang="chg" dir="rtl">یخشی‌دورلار</bdi> yaḫši·durlar<br><bdi lang="chg" dir="rtl">یخشی‌دور</bdi> yaḫši·dur |
+| <bdi lang="chg" dir="rtl">من اینی</bdi> män ini: no copula: nothing marked, nothing left out | none |
+| <bdi lang="chg" dir="rtl">بیز کتتوق</bdi> biz kättuq: biz or bizlär | <bdi lang="chg" dir="rtl">بیزلار کتتوق</bdi> bizlär kättuq<br><bdi lang="chg" dir="rtl">کتتوق</bdi> kättuq |

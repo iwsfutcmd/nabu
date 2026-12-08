@@ -94,8 +94,10 @@ interface Host {
 /**
  * A phrase realised (ADR 0158 carried to phrases): every word, in the order given, with the lexemes it is written with.
  * `options` are each word's (blocking, pinned forms, forms that pin spellings only); `next` is set to the base of the word after it.
+ * `leave` names, by word, features it marks that it leaves unmarked (its host's `unmarked`: `phraseVariants`): the
+ * lexemes that bring them are taken away and not found again.
  */
-export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord[], options: Pick<RealiseOptions, "blocking" | "pinned" | "spellings"> = {}): Result<readonly PhraseRealisedWord[], PhraseError> => {
+export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord[], options: Pick<RealiseOptions, "blocking" | "pinned" | "spellings"> = {}, leave: ReadonlyMap<number, ReadonlySet<string>> = new Map()): Result<readonly PhraseRealisedWord[], PhraseError> => {
   const byN = new Map(words.map((w) => [w.n, w]));
   const roles = lang.declared.phrase ?? {};
   const blocking = options.blocking !== false;
@@ -279,7 +281,9 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
     }
     // It marks them where a lexeme it lists brings one of those features (taken away, to be found again), or where its
     // word lacks one it requires; a word that writes none (chg's predicate with no copula: män bay) is left as written.
-    const targets = new Set(marked.map((m) => m.feature));
+    // A feature its dependents leave without a value is one it marks too: what it was given for it goes (siz for ular:
+    // yaḫši·durlar becomes yaḫšisiz, never yaḫšisizlär).
+    const targets = new Set([...marked.map((m) => m.feature), ...leftOpen]);
     const bringsTarget = (w: WrittenLexeme): boolean => w !== base && Object.keys(lang.lexemes.get(lexemeId(w.lexeme))?.realises ?? {}).some((f) => targets.has(f));
     const removed = word.lexemes.filter(bringsTarget);
     let marking = removed.length > 0;
@@ -326,7 +330,8 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
     const inertAfter = inert.filter((w) => word.lexemes.indexOf(w) > at0);
     const listed = kept.filter((w) => w !== base && brings(w)).map((w) => lexemeId(w.lexeme));
     const open = [...leftOpen].filter((f) => !marked.some((m) => m.feature === f));
-    const tries = marking ? subsetsOf(marked) : [[]];
+    const left = leave.get(n);
+    const tries = marking ? subsetsOf(left === undefined ? marked : marked.filter((m) => !left.has(m.feature))) : [[]];
     let last: PhraseError = { kind: "no-merge", n, cell: cellOf };
     const attempts = tries.flatMap((subset) => {
       const cell: Record<string, string> = { ...cellOf };
@@ -525,6 +530,114 @@ export const swapsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n:
     const swapped = words.map((w) => (w.n === n ? { ...w, lexemes: w.lexemes.map((l) => (l === base ? put : l)) } : w));
     const r = realisePhrase(lang, swapped, options);
     if (r.ok) out.push({ lexeme: id, words: r.value });
+  }
+  return ok(out);
+};
+
+/** A phrase as its host's rules also let it be said: words left out (`drop`), values left unmarked (`unmarked`), or a word put for another of the same grammar and meaning. */
+export interface PhraseVariant {
+  /** The words that stand, in the phrase's order, as the merge makes them. */
+  readonly words: readonly PhraseRealisedWord[];
+  /** The words left out. */
+  readonly dropped: readonly number[];
+  /** By word, its own features its host leaves unmarked. */
+  readonly left: readonly { readonly n: number; readonly features: readonly string[] }[];
+  /** By word, the lexeme put in place of its base. */
+  readonly alike: readonly { readonly n: number; readonly lexeme: string }[];
+}
+
+interface VariantChoice {
+  readonly drop: boolean;
+  readonly leave?: readonly string[];
+  readonly alike?: string;
+}
+
+/**
+ * Every other way the phrase may be said by its words' hosts (ADR 0085: what the prompt does not decide, the learner may
+ * choose), each made by the one merge: for each word whose host marks something for it (head-marking), the word left out
+ * where its host's conditions say `drop` and the host still marks one of its values (chg's pro-drop: bardim; never beside a
+ * predicate that marks nothing, män bay), values its host may leave unmarked (`unmarked`: an entry whose `where` the
+ * word's values have, `beside` only while it stands; chg ular bardi, män bay), and a lexeme of the same part of speech,
+ * values and glosses put in its base's place (chg biz, bizlär: what the prompt cannot decide). Their combinations, the
+ * fewest changes first; the phrase itself and repeats left out. The words are a phrase whole, with their relations.
+ */
+export const phraseVariants = (lang: CompiledLanguage, words: readonly PhraseWord[], options: Pick<RealiseOptions, "blocking" | "pinned" | "spellings"> = {}): Result<readonly PhraseVariant[], PhraseError> => {
+  const made = realisePhrase(lang, words, options);
+  if (!made.ok) return made;
+  const roles = lang.declared.phrase ?? {};
+  const sameGloss = (a: Lexeme, b: Lexeme): boolean => {
+    const ga = a.gloss as Readonly<Record<string, unknown>> | undefined;
+    const gb = b.gloss as Readonly<Record<string, unknown>> | undefined;
+    return ga !== undefined && gb !== undefined && JSON.stringify(Object.entries(ga).sort()) === JSON.stringify(Object.entries(gb).sort());
+  };
+  const featsOf = (l: Lexeme): string => JSON.stringify(Object.entries(lang.own.get(l.id) ?? l.feats ?? {}).sort());
+  // Each word a host marks something for, with what may be done to it.
+  const axes: { readonly n: number; readonly head: number; readonly marks: Readonly<Record<string, string>>; readonly choices: readonly VariantChoice[] }[] = [];
+  for (const r of made.value) {
+    const word = words.find((w) => w.n === r.n);
+    const base = word === undefined ? undefined : baseOf(word);
+    const entry = base === undefined ? undefined : lang.lexemes.get(lexemeId(base.lexeme));
+    const on = entry?.pos === undefined ? undefined : roles[entry.pos]?.on;
+    if (word?.head === undefined || entry === undefined || on === undefined || r.host === undefined) continue;
+    const c = r.host === 0 ? on : on.or?.[r.host - 1];
+    if (c?.marks === undefined) continue;
+    const values: Record<string, string> = { ...(r.realisation.feats ?? {}) };
+    for (const d of r.phrase) values[d.feature] = d.value;
+    const fits = (where: UdFeatures | undefined): boolean => Object.entries(where ?? {}).every(([f, v]) => values[f] === v);
+    const leaves = (c.unmarked ?? []).filter((u) => fits(u.where));
+    const alikes = [...lang.lexemes.values()].filter((l) => l.id !== entry.id && l.pos === entry.pos && featsOf(l) === featsOf(entry) && sameGloss(l, entry)).map((l) => l.id).sort();
+    const choices: VariantChoice[] = [];
+    for (const alike of [undefined, ...alikes]) {
+      choices.push({ drop: false, ...(alike !== undefined && { alike }) });
+      for (const u of leaves) choices.push({ drop: false, leave: u.leave, ...(alike !== undefined && { alike }) });
+    }
+    if (c.drop === true) {
+      choices.push({ drop: true });
+      for (const u of leaves) if (u.beside !== true) choices.push({ drop: true, leave: u.leave });
+    }
+    axes.push({ n: r.n, head: word.head, marks: c.marks, choices });
+  }
+  const keyOf = (ws: readonly PhraseRealisedWord[]): string => ws.map((w) => `${w.n}:${w.lexemes.map((l) => `${l.lexeme}${JSON.stringify(l.feats ?? {})}`).join("+")}`).join(" ");
+  const seen = new Set([keyOf(made.value)]);
+  const changes = (c: VariantChoice): number => (c.drop ? 1 : 0) + (c.leave === undefined ? 0 : 1) + (c.alike === undefined ? 0 : 1);
+  let combos: VariantChoice[][] = [[]];
+  for (const axis of axes) combos = combos.flatMap((combo) => axis.choices.map((c) => [...combo, c]));
+  combos.sort((a, b) => a.reduce((t, c) => t + changes(c), 0) - b.reduce((t, c) => t + changes(c), 0));
+  const out: PhraseVariant[] = [];
+  for (const combo of combos) {
+    if (combo.every((c) => changes(c) === 0)) continue;
+    const leave = new Map<number, Set<string>>();
+    let put = words;
+    combo.forEach((c, i) => {
+      const axis = axes[i] as (typeof axes)[number];
+      for (const f of c.leave ?? []) {
+        const to = axis.marks[f];
+        if (to !== undefined) leave.set(axis.head, new Set([...(leave.get(axis.head) ?? []), to]));
+      }
+      if (c.alike !== undefined) {
+        const alike = c.alike;
+        put = put.map((w) => {
+          const base = baseOf(w);
+          return w.n === axis.n && base !== undefined ? { ...w, lexemes: w.lexemes.map((l) => (l === base ? { ...base, lexeme: alike } : l)) } : w;
+        });
+      }
+    });
+    const r = realisePhrase(lang, put, options, leave);
+    if (!r.ok) continue;
+    // A word is left out only where its host still marks one of its values.
+    const dropped = axes.filter((_, i) => combo[i]?.drop === true);
+    if (dropped.some((a) => !r.value.some((w) => w.n === a.head && w.agrees.some((d) => d.by === "marks" && d.from === a.n)))) continue;
+    const standing = r.value.filter((w) => !dropped.some((a) => a.n === w.n));
+    const key = `${keyOf(standing)}|${dropped.map((a) => a.n).join(",")}`;
+    if (seen.has(key) || (dropped.length === 0 && seen.has(keyOf(standing)))) continue;
+    seen.add(key);
+    if (dropped.length === 0) seen.add(keyOf(standing));
+    out.push({
+      words: standing,
+      dropped: dropped.map((a) => a.n),
+      left: axes.flatMap((a, i) => (combo[i]?.leave === undefined ? [] : [{ n: a.n, features: combo[i]?.leave ?? [] }])),
+      alike: axes.flatMap((a, i) => (combo[i]?.alike === undefined ? [] : [{ n: a.n, lexeme: combo[i]?.alike ?? "" }])),
+    });
   }
   return ok(out);
 };

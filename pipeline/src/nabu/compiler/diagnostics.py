@@ -394,6 +394,13 @@ _LINTS = [
         "The sentence itself is not accepted by its reverse set.",
     ),
     Lint(
+        "grading.variant-missing",
+        "error",
+        6,
+        "A sentence's reverse set does not take a variant its subject rules allow: the subject"
+        " left out, an ending left unmarked (language.yaml `drop`, `unmarked`; ADR 0085).",
+    ),
+    Lint(
         "grading.missing-reverse",
         "error",
         6,

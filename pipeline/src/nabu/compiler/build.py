@@ -35,8 +35,11 @@ from nabu.compiler.scenarios import compile_scenarios
 from nabu.compiler.script import compile_alphabets, with_alphabets
 from nabu.compiler.source import Doc, load_doc
 from nabu.compiler.stories import LineForm, compile_stories
+from nabu.compose import course_writes, phrase_words
+from nabu.compose import variants as phrase_variants
 from nabu.corecli import CoreCli
 from nabu.drills.rbnf import icu_version, spellout, transform
+from nabu.heads import find as find_heads
 from nabu.items import Content
 from nabu.lexicon import LEXEME
 from nabu.paradigms import Refused, cell_key, is_zero, paradigms, silent_zeros, zero_cell
@@ -119,6 +122,12 @@ class Compiled:
     forms: lexical_forms.Report | None = None
     #: The course's tokens against the language's rules (stage 2), where it has rules.
     tokens: lexical_forms.TokenReport | None = None
+    #: Each sentence's variants by the subject rules its reverse set does not take, by
+    #: (item, orthography), with where its reverse set is (`grading.variant-missing`;
+    #: `nabu variants`).
+    variants_missing: dict[tuple[str, str], tuple[Loc, list[str]]] = field(
+        default_factory=lambda: {}
+    )
 
     @property
     def content(self) -> Content:
@@ -808,10 +817,13 @@ def compile_course(
     analyzers: dict[str, Analyzer] | None = None,
     audio: bool = True,
     lexicons: Path | None = None,
+    mending: bool = False,
 ) -> tuple[Diagnostics, Compiled | None]:
     """`audio=False` leaves out the checks of the audio index: the audio commands write that
     index, so a broken one must not stop them mending it. `lexicons`: where the course's
-    language keeps its lexicon, if not the repo's lexicons/."""
+    language keeps its lexicon, if not the repo's lexicons/. `mending`: the course as compiled
+    even where the checks on the bundle found errors, for a command that mends what they found
+    (`nabu variants --write`)."""
     diags = Diagnostics()
     course_file = _course_file(path)
     base = course_file.parent.parent
@@ -997,6 +1009,7 @@ def compile_course(
     _unaccounted(ctx, units, compiled)
     _forms(ctx, compiled)
     sites = _token_forms(ctx, units, compiled)
+    _variant_accepts(ctx, units, compiled)
     # ---- stage 4 of rules in a lexicon: each lexeme's forms, as the rules give them
     if sites is not None:
         unshipped: list[Refused] = []
@@ -1023,7 +1036,7 @@ def compile_course(
         compiled.aliases = yaml.safe_load(aliases.read_text(encoding="utf-8"))
     if audio:
         check_audio(ctx, course, course_file, display, compiled)
-    if diags.errors:
+    if diags.errors and not mending:
         return diags, None
     return diags, compiled
 
@@ -2516,6 +2529,57 @@ def _grading(ctx: Ctx, course: CourseSource, units: list[Unit]) -> None:
                     support,
                     s.translations[key],
                     unit.doc.loc("sentences", si, "translations", key),
+                )
+
+
+def _variant_accepts(ctx: Ctx, units: list[Unit], compiled: Compiled) -> None:
+    """Each sentence's `reverse` against its variants by the subject rules (language.yaml `drop`
+    and `unmarked`; core-cli `find-heads`, then `phrase-variants`, through nabu.compose): what the
+    prompt does not decide, the learner may choose (ADR 0085). A variant the set does not take is
+    `grading.variant-missing`. Only for a language that states `phrase`."""
+    report = compiled.tokens
+    if report is None or not ctx.lang.declared.phrase:
+        return
+    where: dict[tuple[str, str], tuple[str, Loc]] = {}
+    for unit in units:
+        for si, s in enumerate(unit.source.sentences):
+            for orth, form in s.forms.items():
+                if form.reverse is not None:
+                    loc = unit.doc.loc("sentences", si, "forms", orth, "reverse")
+                    where[(str(s.id), orth)] = (form.reverse, loc)
+    for orth in sorted({c.site.orth for c in report.checks}):
+        found = [
+            f
+            for f in find_heads(report, orth, ctx.cli)
+            if f.error is None and f.found and (f.item, orth) in where
+        ]
+        texts = {
+            str(s.id): s.forms[orth].text
+            for unit in units
+            for s in unit.source.sentences
+            if orth in s.forms
+        }
+        phrases = [(texts[f.item], f.surfaces, phrase_words(f)) for f in found]
+        writes = course_writes(report, orth, texts)
+        made = phrase_variants(report, orth, ctx.cli, phrases, writes)
+        asks: list[tuple[str, str, Loc]] = []
+        for f, others in zip(found, made, strict=True):
+            _accept, loc = where[(f.item, orth)]
+            asks.extend((f.item, text, loc) for text in others)
+        graded = ctx.cli.batch(
+            [
+                {"op": "grade", "profile": orth, "accept": where[(item, orth)][0], "answer": text}
+                for item, text, _ in asks
+            ]
+        )
+        for (item, text, loc), g in zip(asks, graded, strict=True):
+            if g["verdict"] not in CORRECT:
+                compiled.variants_missing.setdefault((item, orth), (loc, []))[1].append(text)
+                ctx.diags.report(
+                    "grading.variant-missing",
+                    f"{item} ({orth}): its reverse set does not take {text!r}, which the subject "
+                    f"rules allow ({g['verdict']})",
+                    loc,
                 )
 
 

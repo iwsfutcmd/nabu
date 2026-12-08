@@ -6,17 +6,24 @@ by the one merge across words: a subject swapped (män kättim → ular kättil�
 (core-cli `find-heads` for the relations, `phrase-swaps` for each lexeme that can stand in the
 word's place and the phrase the merge then makes, `spell` for each word that changed); this module
 puts the spelled words back into the sentence's text and says what a learner would need to have
-been taught at the sentence's place. Nothing here realises, spells or matches. A composed sentence
-is grammatical by the rules; whether it is sensible is not asked (absurd ones are welcome).
+been taught at the sentence's place. Its accept set is the sentence and its variants (core-cli
+`phrase-variants`: the subject left out, an ending left unmarked, by language.yaml's `drop` and
+`unmarked`), which the compiler also asks of every authored sentence's `reverse`
+(`grading.variant-missing`). Nothing here realises, spells or matches. A composed sentence is
+grammatical by the rules; whether it is sensible is not asked (absurd ones are welcome).
 """
 
 from __future__ import annotations
 
+import unicodedata
 from collections import Counter
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any, cast
 
+import yaml
+
+from nabu import yamlio
 from nabu.corecli import CoreCli
 from nabu.forms import Site, TokenReport, language_args
 from nabu.heads import FormHeads, find, word_of
@@ -57,6 +64,8 @@ class Composed:
     #: Each changed word the course writes (the same lexemes) as core spells none of its ways:
     #: the course's surface, which it is written as, and core's (a spelling to look at).
     differs: list[tuple[str, list[str]]] = field(default_factory=lambda: [])
+    #: Its other texts by the subject rules (`phrase-variants`): with the text, its accept set.
+    variants: list[str] = field(default_factory=lambda: [])
 
 
 def _taught(units: Sequence[BundleUnit]) -> dict[str, tuple[str, set[str]]]:
@@ -107,20 +116,134 @@ def _key(lexemes: Iterable[Mapping[str, Any]]) -> tuple[str, ...]:
     return tuple(sorted(out))
 
 
-def _put(tokens: list[tuple[str, str]], sites: list[Site], words: Mapping[int, str]) -> str | None:
-    """The sentence's text with word n written as `words[n]`: its lexical tokens are its sites in
-    order (None where they do not line up)."""
+def respell(text: str, surfaces: Sequence[str], words: Mapping[int, str | None]) -> str | None:
+    """`text` with word n (its lexical tokens are `surfaces`, in order) written as `words[n]`, or
+    left out where that is None, with the space beside it (None where the surfaces are not found
+    in order)."""
     out: list[str] = []
-    k = 0
-    for kind, surface in tokens:
-        if kind == "lexical" and k < len(sites) and sites[k].surface == surface:
-            k += 1
-            out.append(words.get(k, surface))
-        elif kind == "lexical":
+    at = 0
+    for n, surface in enumerate(surfaces, 1):
+        i = text.find(surface, at)
+        if i < 0:
             return None
-        else:
+        out.append(text[at:i])
+        at = i + len(surface)
+        if n not in words:
             out.append(surface)
-    return "".join(out) if k == len(sites) else None
+            continue
+        word = words[n]
+        if word is not None:
+            out.append(word)
+            continue
+        rest = text[at:]
+        space = len(rest) - len(rest.lstrip())
+        if space > 0:
+            # The space after it goes with it; the last word takes the space before it.
+            at += space
+        else:
+            out = ["".join(out).rstrip()]
+    return "".join(out) + text[at:]
+
+
+def phrase_words(f: FormHeads) -> list[dict[str, Any]]:
+    """A form's words as core-cli's phrase words, with the relations found."""
+    joined = {r.n: r for r in f.found}
+    return [
+        {
+            **word_of(n, s),
+            **({"head": joined[n].head, "rel": joined[n].rel} if n in joined else {}),
+        }
+        for n, s in enumerate(f.sites, 1)
+    ]
+
+
+def notation_of(report: TokenReport) -> dict[str, Any]:
+    """The language's notation, as core-cli's `spell` takes it."""
+    declared = report.lang.declared.notation
+    return (
+        {"sets": {}}
+        if declared is None
+        else declared.model_dump(mode="json", by_alias=True, exclude_none=True)
+    )
+
+
+def course_writes(
+    report: TokenReport, orth: str, items: Collection[str]
+) -> dict[tuple[str, ...], str]:
+    """How the course's sentences (`items`) most often write each word (its lexemes, whatever
+    their order) in `orth`. Story lines keep their source's spellings: not counted."""
+    counts: dict[tuple[str, ...], Counter[str]] = {}
+    for check in report.checks:
+        site = check.site
+        if site.orth == orth and site.item in items:
+            counts.setdefault(_key(site.merged or site.written), Counter())[site.surface] += 1
+    return {k: c.most_common(1)[0][0] for k, c in counts.items()}
+
+
+def variants(
+    report: TokenReport,
+    orth: str,
+    cli: CoreCli,
+    phrases: Sequence[tuple[str, Sequence[str], Sequence[Mapping[str, Any]]]],
+    writes: Mapping[tuple[str, ...], str],
+) -> list[list[str]]:
+    """Each phrase's other texts by its words' hosts (core-cli `phrase-variants`): a phrase is its
+    text, its words' surfaces in order and its words (core-cli's phrase words, with relations). A
+    word the variant leaves as it was keeps its surface; a changed one is written as `writes` has
+    the same lexemes (`course_writes`), else as core spells its form, but only where core spells
+    the word it replaces as the phrase writes it (else the variant is left out: a spelling to look
+    at, as `nabu compose` lists). Repeats and the text itself left out."""
+    source = language_args(report.lang)
+    notation = notation_of(report)
+    known = writes
+    asks: list[dict[str, Any]] = []
+    for _, _, words in phrases:
+        asks.append({"op": "phrase-variants", **source, "words": list(words), "spellings": False})
+        asks.append({"op": "realise-phrase", **source, "words": list(words), "spellings": False})
+    found = cli.batch(asks)
+    spells: list[dict[str, Any]] = []
+    # Per phrase, per variant: the words put, and those core spells (n, and its surface before).
+    plans: list[list[tuple[dict[int, str | None], list[tuple[int, str]]]]] = []
+    for k, (_, surfaces, words) in enumerate(phrases):
+        result, whole = found[2 * k], found[2 * k + 1]
+        plan: list[tuple[dict[int, str | None], list[tuple[int, str]]]] = []
+        if result["ok"] and whole["ok"]:
+            given = {int(w["n"]): _key(w["lexemes"]) for w in words}
+            before = {int(w["n"]): str(w["realisation"]["form"]) for w in whole["value"]}
+            for variant in result["value"]:
+                put: dict[int, str | None] = {int(d): None for d in variant["dropped"]}
+                pending: list[tuple[int, str]] = []
+                for w in variant["words"]:
+                    n = int(w["n"])
+                    key = _key(w["lexemes"])
+                    if key == given.get(n):
+                        continue
+                    if key in known:
+                        put[n] = known[key]
+                        continue
+                    pending.append((n, surfaces[n - 1]))
+                    for form in (w["realisation"]["form"], before.get(n, "")):
+                        spells.append(
+                            {"op": "spell", "profile": orth, "notation": notation, "form": form}
+                        )
+                plan.append((put, pending))
+        plans.append(plan)
+    spelled = iter(cli.batch(spells))
+    out: list[list[str]] = []
+    for (text, surfaces, _), plan in zip(phrases, plans, strict=True):
+        texts: list[str] = []
+        for put, pending in plan:
+            sure = True
+            for n, was in pending:
+                now, then = next(spelled), next(spelled)
+                put[n] = str(now["spelling"])
+                ways = {str(then["spelling"]), *(str(x["spelling"]) for x in then["alternatives"])}
+                sure = sure and was in ways
+            made = None if not sure else respell(text, surfaces, put)
+            if made is not None and made != text and made not in texts:
+                texts.append(made)
+        out.append(texts)
+    return out
 
 
 def compose(
@@ -140,19 +263,14 @@ def compose(
     taught = _taught(units)
     zeros = {str(x.id) for x in lexicon.lexemes if x.zero}
     source = language_args(report.lang)
-    declared = report.lang.declared.notation
-    notation: dict[str, Any] = (
-        {"sets": {}}
-        if declared is None
-        else declared.model_dump(mode="json", by_alias=True, exclude_none=True)
-    )
+    notation = notation_of(report)
     latin = _latin((s for f in heads for s in f.sites), profiles)
     # How the course writes each word (its lexemes, whatever their order): surface and readings,
     # by how often. A composed word the course writes is written as the course writes it.
     course: dict[tuple[str, ...], Counter[tuple[str, tuple[tuple[str, str], ...]]]] = {}
     for check in report.checks:
         site = check.site
-        if site.orth == orth:
+        if site.orth == orth and site.item in texts:
             readings = tuple(sorted((latin[x], r) for x, r in site.readings if x in latin))
             course.setdefault(_key(site.merged or site.written), Counter())[
                 (site.surface, readings)
@@ -161,20 +279,13 @@ def compose(
     for f in heads:
         if f.error is not None or not f.found or f.item not in texts:
             continue
-        joined = {r.n: r for r in f.found}
-        words = [
-            {
-                **word_of(n, s),
-                **({"head": joined[n].head, "rel": joined[n].rel} if n in joined else {}),
-            }
-            for n, s in enumerate(f.sites, 1)
-        ]
+        words = phrase_words(f)
         for r in f.found:
             ask = {"op": "phrase-swaps", **source, "words": words, "n": r.n, "spellings": False}
             asks.append((f, r.n, ask))
     swapped = cli.batch([a for _, _, a in asks])
     # Each changed word spelled in the orthography and in each Latin orthography its readings are.
-    pending: list[tuple[FormHeads, int, str, str, list[dict[str, Any]], list[str]]] = []
+    pending: list[tuple[FormHeads, int, str, str, list[dict[str, Any]], list[dict[str, Any]]]] = []
     spells: list[dict[str, Any]] = []
     for (f, n, _), result in zip(asks, swapped, strict=True):
         if not result["ok"]:
@@ -185,7 +296,7 @@ def compose(
         )
         for swap in result["value"]:
             changed = [w for w in swap["words"] if w["n"] == n or w["added"] or w["removed"]]
-            pending.append((f, n, base, str(swap["lexeme"]), changed, []))
+            pending.append((f, n, base, str(swap["lexeme"]), changed, swap["words"]))
             for w in changed:
                 for profile in [orth, *latin]:
                     spells.append(
@@ -198,7 +309,8 @@ def compose(
                     )
     spelled = iter(cli.batch(spells))
     out: list[Composed] = []
-    for f, n, base, lexeme, changed, _ in pending:
+    phrases: list[tuple[str, list[str], list[dict[str, Any]]]] = []
+    for f, n, base, lexeme, changed, whole in pending:
         tokens: list[ComposedToken] = []
         differs: list[tuple[str, list[str]]] = []
         for w in changed:
@@ -213,9 +325,30 @@ def compose(
                 if surface not in ways:
                     differs.append((surface, sorted(ways)))
             tokens.append(ComposedToken(int(w["n"]), surface, list(w["lexemes"]), readings))
-        text = _put(texts[f.item], f.sites, {t.n: t.surface for t in tokens})
+        put: dict[int, str | None] = {t.n: t.surface for t in tokens}
+        surfaces = [s.surface for s in f.sites]
+        text = respell("".join(t for _, t in texts[f.item]), surfaces, put)
         if text is None:
             continue
+        relations = {r.n: r for r in f.found}
+        phrases.append(
+            (
+                text,
+                [put.get(k, x) or x for k, x in enumerate(surfaces, 1)],
+                [
+                    {
+                        "n": int(w["n"]),
+                        "lexemes": w["lexemes"],
+                        **(
+                            {"head": relations[int(w["n"])].head, "rel": relations[int(w["n"])].rel}
+                            if int(w["n"]) in relations
+                            else {}
+                        ),
+                    }
+                    for w in whole
+                ],
+            )
+        )
         _node, known = taught.get(f.item, ("", set()))
         needed = [lexeme] + [str(a) for w in changed for a in w["added"]]
         untaught = sorted({x for x in needed if x not in known and x not in zeros})
@@ -235,6 +368,9 @@ def compose(
                 differs,
             )
         )
+    writes = {k: surface for k, c in course.items() for (surface, _), _n in [c.most_common(1)[0]]}
+    for c, texts_ in zip(out, variants(report, orth, cli, phrases, writes), strict=True):
+        c.variants.extend(texts_)
     return out
 
 
@@ -249,7 +385,8 @@ def format_report(composed: Sequence[Composed]) -> list[str]:
     lines = [
         f"{len(composed)} sentences composed from {len(items)}: {len(new)} not the course's own, "
         f"{len(ready)} of them taught at their place ({len(texts)} distinct); "
-        f"{differs} with a word the course writes otherwise"
+        f"{differs} with a word the course writes otherwise; "
+        f"{sum(len(c.variants) for c in composed)} variants by the subject rules"
     ]
     for c in composed:
         short = c.lexeme.removeprefix("lexeme:")
@@ -265,4 +402,37 @@ def format_report(composed: Sequence[Composed]) -> list[str]:
             lack += f"  (the course's {c.authored})"
         readings = " ".join(r for t in c.changed for r in t.readings.values())
         lines.append(f"{c.file}:{c.line}: {c.item} {was} → {short}: {c.text} {readings}{lack}")
+        lines.extend(f"    also {v}" for v in c.variants)
     return lines
+
+
+def add_to_reverse(text: str, line: int, lines: Sequence[str]) -> str:
+    """A unit file's `text` with `lines` added to the reverse set whose key stands on `line`
+    (1-based), each without the sentence's final punctuation where the set's first line has none,
+    the set written again with nabu.yamlio. The rest of the file is left as it is."""
+    rows = text.splitlines(keepends=True)
+    i = line - 1
+    head = rows[i]
+    indent = len(head) - len(head.lstrip())
+    if not head.lstrip().startswith("reverse:"):
+        raise ValueError(f"line {line} is no reverse set: {head.strip()!r}")
+    j = i + 1
+    while j < len(rows) and (not rows[j].strip() or len(rows[j]) - len(rows[j].lstrip()) > indent):
+        j += 1
+    while j - 1 > i and not rows[j - 1].strip():
+        j -= 1
+    old = str(yaml.safe_load("".join(r[indent:] for r in rows[i:j]))["reverse"])
+    first = old.split("\n", 1)[0]
+    added: list[str] = []
+    for got in lines:
+        while got and unicodedata.category(got[-1]).startswith("P") and not first.endswith(got[-1]):
+            got = got[:-1].rstrip()
+        if got and got not in added and got not in old.split("\n"):
+            added.append(got)
+    if not added:
+        return text
+    dumped = yamlio.dump({"reverse": "\n".join([old, *added])}).rstrip("\n").split("\n")
+    rows[i:j] = [" " * indent + dumped[0] + "\n"] + [
+        (" " * indent + r if r.strip() else r) + "\n" for r in dumped[1:]
+    ]
+    return "".join(rows)

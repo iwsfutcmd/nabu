@@ -789,6 +789,46 @@ def _chg_misread(c: Course) -> None:
     unit(c)["sentences"][0]["forms"][CHG_ORTH]["tokens"][0]["readings"] = {"schluessel": "qizel"}
 
 
+def _chg_variant_missing(c: Course) -> None:
+    """من کتتیم (män kättim, I left) with chg's own language and the five lexemes it writes: its
+    reverse set takes only the sentence, never کتتیم, its subject left out (chg is pro-drop:
+    language.yaml's `drop`)."""
+    root = HERE.parents[2] / "lexicons" / "chg"
+    declared = yaml.safe_load((root / "language.yaml").read_text("utf-8"))
+    entries = yaml.safe_load((root / "lexemes.yaml").read_text("utf-8"))["lexemes"]
+    keep = {"lexeme:man", "lexeme:nom", "lexeme:kat", "lexeme:past", "lexeme:pp1s"}
+    c["own"]["language"] = {**c["own"]["language"], **declared}
+    c["own"]["lexicon"]["lexemes"] = [e for e in entries if e["id"] in keep]
+    man, kattim, sentence_ = (
+        "\u0645\u0646",
+        "\u06a9\u062a\u062a\u06cc\u0645",
+        unit(c)["sentences"][0],
+    )
+    c["iPlusOne"] = 5
+    unit(c)["nodes"][0]["introduces"] = sorted(keep)
+    sentence_["translations"] = {"en": "I left."}
+    sentence_["forms"][CHG_ORTH] = {
+        "text": f"{man} {kattim}.",
+        "tokens": [
+            {
+                "surface": man,
+                "lexemes": [{"lexeme": "man", "base": True}, {"lexeme": "nom"}],
+                "readings": {"schluessel": "m\u00e4n"},
+            },
+            {
+                "surface": kattim,
+                "lexemes": [
+                    {"lexeme": "kat", "surface": "\u06a9\u062a", "base": True},
+                    {"lexeme": "past", "surface": "\u062a\u06cc"},
+                    {"lexeme": "pp1s", "surface": "\u0645"},
+                ],
+                "readings": {"schluessel": "k\u00e4ttim"},
+            },
+        ],
+        "reverse": f"{man} {kattim}",
+    }
+
+
 def _apc_form_otherwise(c: Course) -> None:
     """bet's form written with a diphthong (\u0628\u064e\u064a\u0652\u062a), which Arabizi's
     statement spells bayt, not the lexicon's bet."""
@@ -1423,6 +1463,11 @@ FIXTURES: dict[str, tuple[str, Callable[[], Course]]] = {
     "grading.canonical-missing": (
         "The reverse set does not accept the sentence.",
         m(lambda c: uz_form(c).update(reverse="Xayr")),
+    ),
+    "grading.variant-missing": (
+        "\u0645\u0646 \u06a9\u062a\u062a\u06cc\u0645 (I left): its reverse set lacks"
+        " \u06a9\u062a\u062a\u06cc\u0645, its subject left out (chg's `drop`).",
+        m(_chg_variant_missing, CHG),
     ),
     "grading.missing-reverse": (
         "A production sentence with no reverse set.",

@@ -843,8 +843,9 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   that fit. No gender: he/she in English accept sets.
 - chg is pro-drop (the owner, 2026-12-08; S 4.3.3): accept sets take a sentence without its subject pronoun where a
   later word marks its person, a third person's -lAr left out (S 5.2.1, 6.3.1) and a copula's person left out beside
-  its pronoun; biz and bizlär (a lexeme of its own) are both "we". A new sentence's `reverse` follows (docs/rules/chg.md,
-  "Across words"). Its subject merges onto its verb or predicate in the phrase merge, the head marking its person
+  its pronoun; biz and bizlär (a lexeme of its own) are both "we". These are language.yaml's `drop` and `unmarked`:
+  after a new sentence, `nabu variants ../courses/chg --write` (docs/rules/chg.md, "Accept sets by rule"). Its
+  subject merges onto its verb or predicate in the phrase merge, the head marking its person
   (language.yaml `phrase`, `marks`; docs/rules/chg-phrases.md, conformance/realise-chg-phrases.json). ul before a
   noun ("that") is `lexeme:ul.that`, a determiner, never the pronoun: no accept set drops it.
 - Where Schluessel reads a scribe's spelling otherwise than its letters give (موغالستان Moǧulistān, شهریکه šahargä,
@@ -1305,6 +1306,11 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   the head again; a phrase with a reflexive (Reflex=Yes) is not swapped. `nabu compose <course>` (nabu/compose.py)
   spells the changed words through core, writes a word as the course writes the same lexemes where it does, and lists
   what each needs untaught at its sentence's place (chg, docs/rules/chg.md "Composed sentences"; not in bundles yet).
+  What a phrase may leave out is data on its `on` (`drop`: the word left out where its host still marks one of its
+  values; `unmarked`: values the host may leave unmarked, `beside` only while the word stands), read by core
+  `phraseVariants` (core-cli `phrase-variants`; a lexeme of the same pos, values and glosses may stand in too). A
+  sentence's `reverse` must take every variant (`grading.variant-missing`, an error): `nabu variants <course> --write`
+  adds them; never list them by hand, never in a script of a course's own.
 - Clitic slots (ADR 0166): a slot is a feature a clitic brings, never a key of its own: a second of one role is
   `twice`, what it excludes `on.lacks`, what it stands outside `on.outside` (fa's clitics outside the plural and the
   degree; never a `lacks` on what stands inside, since merging is order-free), a whole word `on.complete`. A pronoun clitic brings its person under its role, UD's layered features (`Person[psor]`,

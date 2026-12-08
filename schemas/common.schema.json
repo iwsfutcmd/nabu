@@ -220,6 +220,22 @@
       "propertyNames": { "pattern": "^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$" },
       "additionalProperties": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$" }
     },
+    "Unmarked": {
+      "title": "Unmarked",
+      "description": "In a phrase, values its host may leave unmarked (head-marking that is optional): each entry names features of `marks` (the word's own) the host need not take where the word has the values of `where`, its lexemes for them left out; with `beside`, only while the word itself stands (chg: a third person's -lAr left out, S 5.2.1, 6.3.1; a copula's person left out beside its subject pronoun, S 4.3.3: män bay). Read by core `phraseVariants`, the accept sets' variants.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["leave"],
+        "properties": {
+          "leave": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$" } },
+          "where": { "$ref": "#/$defs/UdFeatures" },
+          "beside": { "const": true }
+        }
+      }
+    },
     "MergeOn": {
       "title": "MergeOn",
       "description": "What it merges onto (ADR 0158, amended 2026-12-01): the part of speech of the word's base, and what the finished word has of the base and the other lexemes (es -o on a finite indicative present verb), whatever order they were added in. A word is its base and a set of lexemes; each side is written in an order derived from these conditions (a lexeme stands outside those that bring a value its conditions mention) and `outside`. Read of a word's lexemes (a lexicon entry's `on`) and of a phrase's words (language.yaml `phrase`, with `rel`): one merge (ADR 0158 carried to phrases).",
@@ -259,6 +275,8 @@
               "as": { "$ref": "#/$defs/UdFeatures" },
               "brings": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$" } },
               "marks": { "$ref": "#/$defs/Marks" },
+              "drop": { "const": true },
+              "unmarked": { "$ref": "#/$defs/Unmarked" },
               "stored": { "type": "boolean" }
             }
           }
@@ -268,6 +286,8 @@
         "as": { "description": "In a phrase, values it has on this host (government: arb's owner is genitive; a plural that names no person takes a feminine singular adjective).", "$ref": "#/$defs/UdFeatures" },
         "brings": { "description": "Features whose value it brings onto its host's phrase, its own phrase's value (a word) or its own (a lexeme): arb's owner, word or pronoun suffix, brings its definiteness onto the construct. What a phrase is brought stands outside its head word's own value.", "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$" } },
         "marks": { "$ref": "#/$defs/Marks" },
+        "drop": { "description": "In a phrase, the word may be left out where its host still marks one of its values (pro-drop: chg's subject pronoun beside a verb or a copula that says its person, Schluessel 2018 S 4.3.3; never beside a predicate that marks nothing: män bay). Read by core `phraseVariants`, the accept sets' variants.", "const": true },
+        "unmarked": { "$ref": "#/$defs/Unmarked" },
         "at": { "description": "Which side of its base it stands (a prefix or proclitic before, a suffix, ending or zero morpheme after): merged on the other side it is an error.", "enum": ["before", "after"] }
       }
     },
