@@ -1458,21 +1458,25 @@ export const mergeable = (lang: CompiledLanguage, base: string, feats: UdFeature
  * brought twice, that all belong together (no `on` refuses or waits), in the order `mergeOrder` writes
  * them; the first such set found, trying the lexicon's lexemes in id order. A paradigm's cell, a
  * citation and a token's chosen values are realised so in a language that merges lexemes. Undefined
- * where no set gives the cell.
+ * where no set gives the cell. `open` names features the cell leaves open: a lexeme bringing a value the cell asks for
+ * may bring a value of one of them too, where the cell has none (a head marking what its subject brings: chg sizlär's
+ * -siz, which also says Polite=Form, beside -lär).
  */
 export const mergeFor = (
   lang: CompiledLanguage,
   base: string,
   cell: UdFeatures,
-  options: Pick<RealiseOptions, "blocking"> = {},
+  options: Pick<RealiseOptions, "blocking"> & { readonly open?: readonly string[] } = {},
 ): { readonly before: readonly string[]; readonly after: readonly string[] } | undefined => {
   const baseLexeme = lang.lexemes.get(lexemeId(base));
   if (baseLexeme === undefined) return undefined;
   const own = lang.own.get(baseLexeme.id) ?? baseLexeme.feats ?? {};
   const wanted = Object.fromEntries(Object.entries(cell).filter(([f, v]) => own[f] !== v)) as Record<string, string>;
   if (Object.keys(wanted).length === 0) return { before: [], after: [] };
+  const open = new Set((options.open ?? []).filter((f) => cell[f] === undefined && own[f] === undefined));
+  const fits = (f: string, v: string): boolean => wanted[f] === v || (wanted[f] === undefined && open.has(f));
   const affixes = [...lang.lexemes.values()]
-    .filter((l) => l.on !== undefined && l.realises !== undefined && Object.entries(l.realises).every(([f, v]) => wanted[f] === v))
+    .filter((l) => l.on !== undefined && l.realises !== undefined && Object.entries(l.realises).every(([f, v]) => fits(f, v)))
     .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   const search = (left: readonly string[], chosen: readonly Lexeme[]): readonly Lexeme[] | undefined => {
     const feature = left[0];
@@ -1482,7 +1486,8 @@ export const mergeFor = (
     }
     for (const affix of affixes) {
       const brings = Object.keys(affix.realises ?? {});
-      if (!brings.includes(feature) || brings.some((f) => !left.includes(f))) continue;
+      if (!brings.includes(feature) || brings.some((f) => !left.includes(f) && !open.has(f))) continue;
+      if (brings.some((f) => open.has(f) && chosen.some((c) => c.realises?.[f] !== undefined))) continue;
       const found = search(
         left.filter((f) => !brings.includes(f)),
         [...chosen, affix],

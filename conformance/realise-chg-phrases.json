@@ -1,0 +1,2221 @@
+{
+ "$comment": "Chaghatay subjects marking their person and number on their verb or predicate (merging across words, `marks`; docs/rules/chg-phrases.md, written with these by packages/core/scripts/chg-phrases.ts). Every form is REVIEW.",
+ "vectors": [
+  {
+   "id": "realise/chg/phrase/past/man",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:man",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:past"
+       },
+       {
+        "lexeme": "lexeme:pp1s"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "män"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "kät+Di+m"
+      }
+     }
+    ]
+   },
+   "note": "*man,nom>2:nsubj *kat,past,pp1s."
+  },
+  {
+   "id": "realise/chg/phrase/past/san",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:san",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:past"
+       },
+       {
+        "lexeme": "lexeme:pp1s"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "sän"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:pp2s"
+      ],
+      "removed": [
+       "lexeme:pp1s"
+      ],
+      "realisation": {
+       "form": "kät+Di+ŋ"
+      }
+     }
+    ]
+   },
+   "note": "*san,nom>2:nsubj *kat,past,pp1s."
+  },
+  {
+   "id": "realise/chg/phrase/past/siz",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:siz",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:past"
+       },
+       {
+        "lexeme": "lexeme:pp1s"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "si̩z"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:pp2"
+      ],
+      "removed": [
+       "lexeme:pp1s"
+      ],
+      "realisation": {
+       "form": "kät+Di+ŋiz"
+      }
+     }
+    ]
+   },
+   "note": "*siz,nom>2:nsubj *kat,past,pp1s."
+  },
+  {
+   "id": "realise/chg/phrase/past/biz",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:biz",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:past"
+       },
+       {
+        "lexeme": "lexeme:pp1s"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "bi̩z"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:pp1p"
+      ],
+      "removed": [
+       "lexeme:pp1s"
+      ],
+      "realisation": {
+       "form": "kät+Du+K"
+      }
+     }
+    ]
+   },
+   "note": "*biz,nom>2:nsubj *kat,past,pp1s."
+  },
+  {
+   "id": "realise/chg/phrase/past/bizlar",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:bizlar",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:past"
+       },
+       {
+        "lexeme": "lexeme:pp1s"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "bi̩zlä̩r"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:pp1p"
+      ],
+      "removed": [
+       "lexeme:pp1s"
+      ],
+      "realisation": {
+       "form": "kät+Du+K"
+      }
+     }
+    ]
+   },
+   "note": "*bizlar,nom>2:nsubj *kat,past,pp1s."
+  },
+  {
+   "id": "realise/chg/phrase/past/sizlar",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:sizlar",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:past"
+       },
+       {
+        "lexeme": "lexeme:pp1s"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "si̩zlä̩r"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:pp2s",
+       "lexeme:p3pl"
+      ],
+      "removed": [
+       "lexeme:pp1s"
+      ],
+      "realisation": {
+       "form": "kät+Di+ŋ+lar"
+      }
+     }
+    ]
+   },
+   "note": "*sizlar,nom>2:nsubj *kat,past,pp1s."
+  },
+  {
+   "id": "realise/chg/phrase/past/ul",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ul",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:past"
+       },
+       {
+        "lexeme": "lexeme:pp1s"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ul"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:p3"
+      ],
+      "removed": [
+       "lexeme:pp1s"
+      ],
+      "realisation": {
+       "form": "kät+Di"
+      }
+     }
+    ]
+   },
+   "note": "*ul,nom>2:nsubj *kat,past,pp1s."
+  },
+  {
+   "id": "realise/chg/phrase/past/ular",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ular",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:past"
+       },
+       {
+        "lexeme": "lexeme:pp1s"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ula̩r"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:p3",
+       "lexeme:p3pl"
+      ],
+      "removed": [
+       "lexeme:pp1s"
+      ],
+      "realisation": {
+       "form": "kät+Di+lAr"
+      }
+     }
+    ]
+   },
+   "note": "*ular,nom>2:nsubj *kat,past,pp1s."
+  },
+  {
+   "id": "realise/chg/phrase/past/padishah-nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:padishah",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:past"
+       },
+       {
+        "lexeme": "lexeme:pp1s"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "pādišāh"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:p3"
+      ],
+      "removed": [
+       "lexeme:pp1s"
+      ],
+      "realisation": {
+       "form": "kät+Di"
+      }
+     }
+    ]
+   },
+   "note": "*padishah,nom>2:nsubj *kat,past,pp1s."
+  },
+  {
+   "id": "realise/chg/phrase/past/padishah-pl-nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:padishah",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:past"
+       },
+       {
+        "lexeme": "lexeme:pp1s"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "pādišāh+lAr"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:p3",
+       "lexeme:p3pl"
+      ],
+      "removed": [
+       "lexeme:pp1s"
+      ],
+      "realisation": {
+       "form": "kät+Di+lAr"
+      }
+     }
+    ]
+   },
+   "note": "*padishah,pl,nom>2:nsubj *kat,past,pp1s."
+  },
+  {
+   "id": "realise/chg/phrase/present/man",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:man",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:p1s"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "män"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "kät+A̩+mä̦n"
+      }
+     }
+    ]
+   },
+   "note": "*man,nom>2:nsubj *kat,pres,p1s."
+  },
+  {
+   "id": "realise/chg/phrase/present/san",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:san",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:p1s"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "sän"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:p2s"
+      ],
+      "removed": [
+       "lexeme:p1s"
+      ],
+      "realisation": {
+       "form": "kät+A̩+sä̦n"
+      }
+     }
+    ]
+   },
+   "note": "*san,nom>2:nsubj *kat,pres,p1s."
+  },
+  {
+   "id": "realise/chg/phrase/present/siz",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:siz",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:p1s"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "si̩z"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:p2"
+      ],
+      "removed": [
+       "lexeme:p1s"
+      ],
+      "realisation": {
+       "form": "kät+A̩+siz"
+      }
+     }
+    ]
+   },
+   "note": "*siz,nom>2:nsubj *kat,pres,p1s."
+  },
+  {
+   "id": "realise/chg/phrase/present/biz",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:biz",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:p1s"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "bi̩z"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:p1p"
+      ],
+      "removed": [
+       "lexeme:p1s"
+      ],
+      "realisation": {
+       "form": "kät+A̩+miz"
+      }
+     }
+    ]
+   },
+   "note": "*biz,nom>2:nsubj *kat,pres,p1s."
+  },
+  {
+   "id": "realise/chg/phrase/present/bizlar",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:bizlar",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:p1s"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "bi̩zlä̩r"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:p1p"
+      ],
+      "removed": [
+       "lexeme:p1s"
+      ],
+      "realisation": {
+       "form": "kät+A̩+miz"
+      }
+     }
+    ]
+   },
+   "note": "*bizlar,nom>2:nsubj *kat,pres,p1s."
+  },
+  {
+   "id": "realise/chg/phrase/present/sizlar",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:sizlar",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:p1s"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "si̩zlä̩r"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:p2",
+       "lexeme:p3pl"
+      ],
+      "removed": [
+       "lexeme:p1s"
+      ],
+      "realisation": {
+       "form": "kät+A̩+siz+lär"
+      }
+     }
+    ]
+   },
+   "note": "*sizlar,nom>2:nsubj *kat,pres,p1s."
+  },
+  {
+   "id": "realise/chg/phrase/present/ul",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ul",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:p1s"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ul"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:p3.dur"
+      ],
+      "removed": [
+       "lexeme:p1s"
+      ],
+      "realisation": {
+       "form": "kät+A̩+dur"
+      }
+     }
+    ]
+   },
+   "note": "*ul,nom>2:nsubj *kat,pres,p1s."
+  },
+  {
+   "id": "realise/chg/phrase/present/ular",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ular",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:p1s"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ula̩r"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:p3.dur",
+       "lexeme:p3pl"
+      ],
+      "removed": [
+       "lexeme:p1s"
+      ],
+      "realisation": {
+       "form": "kät+A̩+dur+lAr"
+      }
+     }
+    ]
+   },
+   "note": "*ular,nom>2:nsubj *kat,pres,p1s."
+  },
+  {
+   "id": "realise/chg/phrase/present/padishah-nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:padishah",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:p1s"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "pādišāh"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:p3.dur"
+      ],
+      "removed": [
+       "lexeme:p1s"
+      ],
+      "realisation": {
+       "form": "kät+A̩+dur"
+      }
+     }
+    ]
+   },
+   "note": "*padishah,nom>2:nsubj *kat,pres,p1s."
+  },
+  {
+   "id": "realise/chg/phrase/present/padishah-pl-nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:padishah",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:p1s"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "pādišāh+lAr"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:p3.dur",
+       "lexeme:p3pl"
+      ],
+      "removed": [
+       "lexeme:p1s"
+      ],
+      "realisation": {
+       "form": "kät+A̩+dur+lAr"
+      }
+     }
+    ]
+   },
+   "note": "*padishah,pl,nom>2:nsubj *kat,pres,p1s."
+  },
+  {
+   "id": "realise/chg/phrase/predicate/man",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:man",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ini",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:cop.1s"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "män"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ini+mä̦n"
+      }
+     }
+    ]
+   },
+   "note": "*man,nom>2:nsubj *ini,nom,cop.1s."
+  },
+  {
+   "id": "realise/chg/phrase/predicate/san",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:san",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ini",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:cop.1s"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "sän"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:cop.2s"
+      ],
+      "removed": [
+       "lexeme:cop.1s"
+      ],
+      "realisation": {
+       "form": "ini+sä̦n"
+      }
+     }
+    ]
+   },
+   "note": "*san,nom>2:nsubj *ini,nom,cop.1s."
+  },
+  {
+   "id": "realise/chg/phrase/predicate/siz",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:siz",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ini",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:cop.1s"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "si̩z"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:cop.2"
+      ],
+      "removed": [
+       "lexeme:cop.1s"
+      ],
+      "realisation": {
+       "form": "ini+siz"
+      }
+     }
+    ]
+   },
+   "note": "*siz,nom>2:nsubj *ini,nom,cop.1s."
+  },
+  {
+   "id": "realise/chg/phrase/predicate/biz",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:biz",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ini",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:cop.1s"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "bi̩z"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:cop.1p"
+      ],
+      "removed": [
+       "lexeme:cop.1s"
+      ],
+      "realisation": {
+       "form": "ini+miz"
+      }
+     }
+    ]
+   },
+   "note": "*biz,nom>2:nsubj *ini,nom,cop.1s."
+  },
+  {
+   "id": "realise/chg/phrase/predicate/bizlar",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:bizlar",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ini",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:cop.1s"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "bi̩zlä̩r"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:cop.1p"
+      ],
+      "removed": [
+       "lexeme:cop.1s"
+      ],
+      "realisation": {
+       "form": "ini+miz"
+      }
+     }
+    ]
+   },
+   "note": "*bizlar,nom>2:nsubj *ini,nom,cop.1s."
+  },
+  {
+   "id": "realise/chg/phrase/predicate/sizlar",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:sizlar",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ini",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:cop.1s"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "si̩zlä̩r"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:cop.2",
+       "lexeme:cop.pl"
+      ],
+      "removed": [
+       "lexeme:cop.1s"
+      ],
+      "realisation": {
+       "form": "ini+siz+lär"
+      }
+     }
+    ]
+   },
+   "note": "*sizlar,nom>2:nsubj *ini,nom,cop.1s."
+  },
+  {
+   "id": "realise/chg/phrase/predicate/ul",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ul",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ini",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:cop.1s"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ul"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:dur"
+      ],
+      "removed": [
+       "lexeme:cop.1s"
+      ],
+      "realisation": {
+       "form": "ini+·dur"
+      }
+     }
+    ]
+   },
+   "note": "*ul,nom>2:nsubj *ini,nom,cop.1s."
+  },
+  {
+   "id": "realise/chg/phrase/predicate/ular",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ular",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ini",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:cop.1s"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ula̩r"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:dur",
+       "lexeme:cop.pl"
+      ],
+      "removed": [
+       "lexeme:cop.1s"
+      ],
+      "realisation": {
+       "form": "ini+·dur+lAr"
+      }
+     }
+    ]
+   },
+   "note": "*ular,nom>2:nsubj *ini,nom,cop.1s."
+  },
+  {
+   "id": "realise/chg/phrase/predicate/padishah-nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:padishah",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ini",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:cop.1s"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "pādišāh"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:dur"
+      ],
+      "removed": [
+       "lexeme:cop.1s"
+      ],
+      "realisation": {
+       "form": "ini+·dur"
+      }
+     }
+    ]
+   },
+   "note": "*padishah,nom>2:nsubj *ini,nom,cop.1s."
+  },
+  {
+   "id": "realise/chg/phrase/predicate/padishah-pl-nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:padishah",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ini",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:cop.1s"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "pādišāh+lAr"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:dur",
+       "lexeme:cop.pl"
+      ],
+      "removed": [
+       "lexeme:cop.1s"
+      ],
+      "realisation": {
+       "form": "ini+·dur+lAr"
+      }
+     }
+    ]
+   },
+   "note": "*padishah,pl,nom>2:nsubj *ini,nom,cop.1s."
+  },
+  {
+   "id": "realise/chg/phrase/predicate-bare/man",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:man",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ini",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "män"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ini"
+      }
+     }
+    ]
+   },
+   "note": "*man,nom>2:nsubj *ini,nom."
+  },
+  {
+   "id": "realise/chg/phrase/predicate-bare/san",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:san",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ini",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "sän"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ini"
+      }
+     }
+    ]
+   },
+   "note": "*san,nom>2:nsubj *ini,nom."
+  },
+  {
+   "id": "realise/chg/phrase/predicate-bare/siz",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:siz",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ini",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "si̩z"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ini"
+      }
+     }
+    ]
+   },
+   "note": "*siz,nom>2:nsubj *ini,nom."
+  },
+  {
+   "id": "realise/chg/phrase/refused/after",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:past"
+       },
+       {
+        "lexeme": "lexeme:pp1s"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:man",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 1,
+      "rel": "nsubj"
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "word",
+     "n": 2,
+     "error": {
+      "kind": "attach",
+      "lexeme": "lexeme:man",
+      "at": "before"
+     }
+    }
+   },
+   "note": "*kat,past,pp1s *man,nom>1:nsubj: word."
+  },
+  {
+   "id": "realise/chg/phrase/refused/two-subjects",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:man",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 3,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:san",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 3,
+      "rel": "nsubj"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:past"
+       },
+       {
+        "lexeme": "lexeme:pp1s"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "word",
+     "n": 3,
+     "error": {
+      "kind": "twice",
+      "feature": "Person",
+      "lexemes": [
+       "1",
+       "2"
+      ]
+     }
+    }
+   },
+   "note": "*man,nom>3:nsubj *san,nom>3:nsubj *kat,past,pp1s: word."
+  }
+ ]
+}

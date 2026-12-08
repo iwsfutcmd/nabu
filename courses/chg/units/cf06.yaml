@@ -50,7 +50,9 @@ sentences:
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: پچاق, lexemes: [{lexeme: pichaq, base: true}, {lexeme: nom}], readings: {schluessel: pičaq}},
         {surface: بیله, lexeme: bila, readings: {schluessel: bilä}}, {surface: اچامن, lexemes: [{lexeme: ach, surface: اچ, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1s, surface: من}], readings: {
             schluessel: ačamän}}]
-      reverse: من پچاق بیله اچامن
+      reverse: |-
+        من پچاق بیله اچامن
+        پچاق بیله اچامن
   translations:
     en: |-
       I open it with a knife.
@@ -69,7 +71,9 @@ sentences:
       tokens: [{surface: سن, lexemes: [{lexeme: san, base: true}, {lexeme: nom}], readings: {schluessel: sän}}, {surface: کیم, lexemes: [{lexeme: kim, base: true}, {lexeme: nom}], readings: {schluessel: kim}},
         {surface: بیله, lexeme: bila, readings: {schluessel: bilä}}, {surface: باراسن, lexemes: [{lexeme: bar.go, surface: بار, base: true}, {lexeme: pres, surface: ا}, {lexeme: p2s, surface: سن}], readings: {
             schluessel: barasän}}]
-      reverse: سن کیم بیله باراسن
+      reverse: |-
+        سن کیم بیله باراسن
+        کیم بیله باراسن
   translations:
     en: |-
       Who are you going with?
@@ -85,7 +89,9 @@ sentences:
       tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}},
         {surface: بیله, lexeme: bila, readings: {schluessel: bilä}}, {surface: کتامیز, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1p, surface: میز}], readings: {
             schluessel: kätämiz}}]
-      reverse: بیز اولار بیله کتامیز
+      reverse: |-
+        (بیز|بیزلار) اولار بیله کتامیز
+        اولار بیله کتامیز
   translations:
     en: |-
       We leave with them.
@@ -101,7 +107,7 @@ sentences:
       tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: اینیسی, lexemes: [{lexeme: ini, surface: اینی, base: true}, {lexeme: poss3, surface: سی},
             {lexeme: nom}], readings: {schluessel: inisi}}, {surface: بیله, lexeme: bila, readings: {schluessel: bilä}}, {surface: "اویده\u200cدور", lexemes: [{lexeme: oy, surface: اوی, base: true}, {lexeme: loc,
               surface: "ده\u200c"}, {lexeme: dur, surface: دور}], readings: {schluessel: öydä·dur}}]
-      reverse: "اول اینیسی بیله اویده\u200cدور"
+      reverse: "اول اینیسی بیله اویده\u200cدور\nاینیسی بیله اویده\u200cدور"
   translations:
     en: |-
       She is at home with her younger brother.
@@ -135,7 +141,9 @@ sentences:
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: سن, lexemes: [{lexeme: san, base: true}, {lexeme: nom}], readings: {schluessel: sän}},
         {surface: اوچون, lexeme: ucun, readings: {schluessel: učun}}, {surface: کلامن, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1s, surface: من}], readings: {
             schluessel: kälämän}}]
-      reverse: من سن اوچون کلامن
+      reverse: |-
+        من سن اوچون کلامن
+        سن اوچون کلامن
   translations:
     en: |-
       I am coming for you.
@@ -166,7 +174,7 @@ sentences:
       tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: پچاق, lexemes: [{lexeme: pichaq, base: true}, {lexeme: nom}], readings: {schluessel: pičaq}},
         {surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: اوچون, lexeme: ucun, readings: {schluessel: učun}}, {surface: ایماس, lexeme: emas, readings: {
             schluessel: emäs}}]
-      reverse: اول پچاق بیز اوچون ایماس
+      reverse: اول پچاق (بیز|بیزلار) اوچون ایماس
   translations:
     en: |-
       That knife is not for us.
@@ -182,7 +190,9 @@ sentences:
       tokens: [{surface: سنکل, lexemes: [{lexeme: singil, base: true}, {lexeme: nom}], readings: {schluessel: siŋil}}, {surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {
             schluessel: ular}}, {surface: اوچون, lexeme: ucun, readings: {schluessel: učun}}, {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: الادور,
           lexemes: [{lexeme: al, surface: ال, base: true}, {lexeme: pres, surface: ا}, {lexeme: p3.dur, surface: دور}], readings: {schluessel: aladur}}]
-      reverse: سنکل اولار اوچون المه الادور
+      reverse: |-
+        سنکل اولار اوچون المه الادور
+        سنکل اوچون المه الادور
   translations:
     en: |-
       The younger sister buys apples for them.
@@ -215,7 +225,9 @@ sentences:
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: سندین, lexemes: [{lexeme: san, surface: سن, base: true}, {lexeme: abl, surface: دین}],
           readings: {schluessel: sändin}}, {surface: کیین, lexeme: keyin, readings: {schluessel: keyin}}, {surface: کتامن, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: pres, surface: ا}, {
               lexeme: p1s, surface: من}], readings: {schluessel: kätämän}}]
-      reverse: من سندین کیین کتامن
+      reverse: |-
+        من سندین کیین کتامن
+        سندین کیین کتامن
   translations:
     en: |-
       I will leave after you.
@@ -247,7 +259,7 @@ sentences:
       tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: "المه\u200cدین", lexemes: [{lexeme: alma, surface: "المه\u200c", base: true}, {lexeme: abl,
               surface: دین}], readings: {schluessel: alma·din}}, {surface: سونکره, lexeme: songra, readings: {schluessel: soŋra}}, {surface: کتامیز, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: pres,
               surface: ا}, {lexeme: p1p, surface: میز}], readings: {schluessel: kätämiz}}]
-      reverse: "بیز المه\u200cدین سونکره کتامیز"
+      reverse: "(بیز|بیزلار) المه\u200cدین سونکره کتامیز\nالمه\u200cدین سونکره کتامیز"
   translations:
     en: |-
       We leave after the apple.
@@ -263,7 +275,9 @@ sentences:
       tokens: [{surface: سیز, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}], readings: {schluessel: siz}}, {surface: کیمدین, lexemes: [{lexeme: kim, surface: کیم, base: true}, {lexeme: abl, surface: دین}],
           readings: {schluessel: kimdin}}, {surface: کیین, lexeme: keyin, readings: {schluessel: keyin}}, {surface: کلاسیز, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: pres, surface: ا},
             {lexeme: p2, surface: سیز}], readings: {schluessel: käläsiz}}]
-      reverse: سیز کیمدین کیین کلاسیز
+      reverse: |-
+        سیز کیمدین کیین کلاسیز
+        کیمدین کیین کلاسیز
   translations:
     en: |-
       Who are you coming after?
@@ -292,7 +306,9 @@ sentences:
       text: من تورکچه کولامن.
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: تورکچه, lexemes: [{lexeme: turk, surface: تورک, base: true}, {lexeme: ca, surface: چه}],
           readings: {schluessel: Türkčä}}, {surface: کولامن, lexemes: [{lexeme: kul, surface: کول, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1s, surface: من}], readings: {schluessel: külämän}}]
-      reverse: من تورکچه کولامن
+      reverse: |-
+        من تورکچه کولامن
+        تورکچه کولامن
   translations:
     en: |-
       I laugh in the Turkic way.

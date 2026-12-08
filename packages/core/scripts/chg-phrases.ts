@@ -1,0 +1,146 @@
+/**
+ * Chaghatay subjects and what they mark (merging across words: lexicons/chg's `phrase`, one merge, ADR 0158 carried to
+ * phrases): a subject marks its person and number on its head (`marks`, head-marking agreement), a finite verb's
+ * person ending or a predicate's copula, each found by `mergeFor` in place of the one the head was given. Writes the
+ * tables a reviewer reads, docs/rules/chg-phrases.md, and the vectors that pin them, conformance/realise-chg-phrases.json.
+ * Run from packages/core after changing the rules (and after a reviewer has checked the change):
+ *   node scripts/chg-phrases.ts
+ */
+import { readFileSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
+import type { LanguageDeclaration, Lexicon, OrthographyProfile } from "@nabu/schema";
+import { parse } from "yaml";
+import { compileLanguage, compileSpeller, realisePhrase, spell, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
+
+const ROOT = resolve(import.meta.dirname, "../../..");
+const declared = parse(readFileSync(`${ROOT}/lexicons/chg/language.yaml`, "utf8")) as LanguageDeclaration;
+const lexicon = parse(readFileSync(`${ROOT}/lexicons/chg/lexemes.yaml`, "utf8")) as Lexicon;
+const arabic = parse(readFileSync(`${ROOT}/profiles/chg-Arab.standard.yaml`, "utf8")) as OrthographyProfile;
+const latin = parse(readFileSync(`${ROOT}/profiles/chg-Latn.schluessel.yaml`, "utf8")) as OrthographyProfile;
+const lang = compileLanguage(declared, lexicon);
+const notation = declared.notation ?? { sets: {} };
+const arab = compileSpeller(arabic, notation);
+const latn = compileSpeller(latin, notation);
+if (!lang.ok || !arab.ok || !latn.ok) throw new Error(JSON.stringify([lang, arab, latn].flatMap((r) => (r.ok ? [] : r.error))));
+
+/**
+ * A phrase in shorthand, as the phrase explorer's address writes it: words apart by spaces, each its lexemes apart by
+ * commas (the base marked by a leading * where there are several), then `>head:rel` where it depends on another.
+ */
+const parsePhrase = (spec: string): PhraseWord[] =>
+  spec.split(" ").map((word, k) => {
+    const [body = "", dep] = word.split(">");
+    const lexemes = body.split(",").map((id) => (id.startsWith("*") ? { lexeme: `lexeme:${id.slice(1)}`, base: true } : { lexeme: `lexeme:${id}` }));
+    const at = dep?.indexOf(":") ?? -1;
+    return {
+      n: k + 1,
+      lexemes: lexemes.length === 1 ? [{ lexeme: (lexemes[0] as { lexeme: string }).lexeme }] : lexemes,
+      ...(dep !== undefined && { head: Number(dep.slice(0, at)), rel: dep.slice(at + 1) }),
+    };
+  });
+
+const vectors: unknown[] = [];
+const short = (id: string): string => id.replace(/^lexeme:/u, "");
+const spelled = (words: readonly PhraseRealisedWord[]): string => {
+  const a = words.map((w) => spell(arab.value, w.realisation.form).spelling).join(" ");
+  const l = words.map((w) => spell(latn.value, w.realisation.form).spelling).join(" ");
+  return `<bdi lang="chg" dir="rtl">${a}</bdi> ${l}`;
+};
+
+/** A phrase realised and spelled, pinned as a vector under `id`; an error as ✗ and its kind. */
+const phrase = (id: string, spec: string): { text: string; words?: readonly PhraseRealisedWord[] } => {
+  const words = parsePhrase(spec);
+  const r = realisePhrase(lang.value, words);
+  const args = { lang: "chg", words };
+  if (!r.ok) {
+    vectors.push({ id: `realise/chg/phrase/${id}`, op: "realise-phrase", args, expected: { ok: false, error: r.error }, note: `${spec}: ${r.error.kind}.` });
+    const e = r.error.kind === "word" ? r.error.error : r.error;
+    const what = [e.kind, "feature" in e ? e.feature : undefined, "lexemes" in e ? `(${e.lexemes.map(short).join(", ")})` : undefined, "lexeme" in e ? short(e.lexeme) : undefined, "at" in e ? `(at ${String(e.at)})` : undefined, "missing" in e ? e.missing.join(" ") : undefined];
+    return { text: `✗ ${what.filter((x) => x !== undefined).join(" ")}` };
+  }
+  const text = spelled(r.value);
+  vectors.push({
+    id: `realise/chg/phrase/${id}`,
+    op: "realise-phrase",
+    args,
+    expected: { ok: true, value: r.value.map((w) => ({ n: w.n, added: w.added, removed: w.removed, realisation: { form: w.realisation.form } })) },
+    note: `${spec}.`,
+  });
+  return { text, words: r.value };
+};
+
+/** What the head marks: its lexemes after the merge, those it was given and lost struck through. */
+const how = (w: PhraseRealisedWord | undefined): string => {
+  if (w === undefined) return "";
+  const lexemes = w.lexemes.map((l) => (l.base === true ? `**${short(l.lexeme)}**` : short(l.lexeme))).join(" + ");
+  return `${lexemes}${w.removed.length > 0 ? ` (in place of ${w.removed.map(short).join(", ")})` : ""}`;
+};
+
+const SUBJECTS = [
+  ["man", "I"],
+  ["san", "you (one, familiar)"],
+  ["siz", "you (polite)"],
+  ["biz", "we"],
+  ["bizlar", "we (bizlär)"],
+  ["sizlar", "you (several)"],
+  ["ul", "he, she, it"],
+  ["ular", "they"],
+  ["padishah,nom", "the king"],
+  ["padishah,pl,nom", "the kings"],
+] as const;
+const asWord = (s: string): string => (s.includes(",") ? `*${s}` : `*${s},nom`);
+const HEADS = [
+  ["past", "kättim, I left (s.cf07.1): the past's endings (S 6.3.1, p. 36)", "*kat,past,pp1s"],
+  ["present", "kätämän, I leave (s.cf04.2): the Present-Future's endings (S 5.2.1, pp. 27-28)", "*kat,pres,p1s"],
+  ["predicate", "inimän, I am a younger brother (s.cf01.2): the copula on a predicate (S 4.3.2, pp. 22-23)", "*ini,nom,cop.1s"],
+] as const;
+
+let out = `# chg subjects: agreement across words (generated)
+Written by packages/core/scripts/chg-phrases.ts from lexicons/chg and profiles/chg-Arab.standard.yaml and
+chg-Latn.schluessel.yaml: never by hand. Merging across words: each phrase is its words joined by their relations (a
+token's \`head\` and \`rel\`). One merge: a word merges onto its head's phrase as a lexeme merges onto its word, by its part
+of speech's \`on\` in language.yaml's \`phrase\`. A subject (\`nsubj\`) stands before its head and has its person and number
+marked there (\`marks\`): its head takes them, by \`mergeFor\`, in place of the person ending or copula it was given. A value
+no lexeme of the head can bring is left unmarked (the third person singular: kätti), and a value the subject leaves open
+may be brought beside one it marks (sizlär's -siz, which says Polite=Form, beside -lär). A predicate that writes no copula
+is left as written (S 4.3.3, p. 23: män bay). A noun or a name heads a third person's phrase. Every form is REVIEW.
+To try one, open the phrase explorer in debug mode (the course's Data pages link it), or write the phrase in this page's
+shorthand into its address: \`#/chg/chg-Arab/standard/phrases/w=*sizlar,nom>2:nsubj *kat,past,pp1s\` (words apart by spaces,
+each its lexemes apart by commas, the base marked *, then \`>head:rel\`).
+
+Chaghatay drops its subject pronouns (the owner, 2026-12-08; S 4.3.3, 6.1), and a verb with a plural subject may leave
+its -lAr out (S 6.3.1, p. 36: ular bardi; S 8, ular erdi(lär)): the tables give the form the subject marks whole.
+`;
+for (const [key, title, head] of HEADS) {
+  out += `\n## ${title}\n\n| subject | | the phrase | the head |\n|---|---|---|---|\n`;
+  for (const [s, gloss] of SUBJECTS) {
+    const r = phrase(`${key}/${s.replace(/,/gu, "-")}`, `${asWord(s)}>2:nsubj ${head}`);
+    out += `| ${s.split(",")[0] ?? s} | ${gloss} | ${r.text} | ${how(r.words?.[1])} |\n`;
+  }
+}
+out += `\n## A predicate with no copula\n\n| subject | | the phrase | the head |\n|---|---|---|---|\n`;
+for (const [s, gloss] of SUBJECTS.slice(0, 3)) {
+  const r = phrase(`predicate-bare/${s}`, `${asWord(s)}>2:nsubj *ini,nom`);
+  out += `| ${s} | ${gloss} | ${r.text} | ${how(r.words?.[1])} |\n`;
+}
+out += `\n## What the rules refuse\n\n| | |\n|---|---|\n`;
+const refused = [
+  ["after", "*kat,past,pp1s *man,nom>1:nsubj", "A subject after its verb: a subject stands before its head (`at: before`)."],
+  ["two-subjects", "*man,nom>3:nsubj *san,nom>3:nsubj *kat,past,pp1s", "Two subjects marking two persons on one verb: the person is marked twice."],
+] as const;
+for (const [key, spec, why] of refused) out += `| ${phrase(`refused/${key}`, spec).text} | ${why} |\n`;
+
+writeFileSync(`${ROOT}/docs/rules/chg-phrases.md`, out);
+writeFileSync(
+  `${ROOT}/conformance/realise-chg-phrases.json`,
+  `${JSON.stringify(
+    {
+      $comment:
+        "Chaghatay subjects marking their person and number on their verb or predicate (merging across words, `marks`; docs/rules/chg-phrases.md, written with these by packages/core/scripts/chg-phrases.ts). Every form is REVIEW.",
+      vectors,
+    },
+    null,
+    1,
+  )}\n`,
+);
+console.log(`${String(vectors.length)} vectors`);

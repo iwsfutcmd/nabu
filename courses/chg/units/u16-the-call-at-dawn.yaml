@@ -158,7 +158,9 @@ sentences:
     chg-Arab/standard:
       text: اول یتار ایردی.
       tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: یتار, lexemes: [{lexeme: yat.lie, surface: یت, base: true}, {lexeme: aor, surface: ار}, {lexeme: p3}], readings: {schluessel: yatar}}, {surface: ایردی, lexemes: [{lexeme: er, surface: ایر, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: erdi}}]
-      reverse: اول (یتار|یاتار) (ایردی|ایدی)
+      reverse: |-
+        اول (یتار|یاتار) (ایردی|ایدی)
+        (یتار|یاتار) (ایردی|ایدی)
   translations:
     en: (He|She) was lying (down|).
 - id: s.16.17

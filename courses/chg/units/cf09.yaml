@@ -41,7 +41,7 @@ sentences:
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: "المه\u200cنی", lexemes: [{lexeme: alma, surface: "المه\u200c", base: true}, {lexeme: acc,
               surface: نی}], readings: {schluessel: alma·ni}}, {surface: یوب, lexemes: [{lexeme: yu, surface: یو, base: true}, {lexeme: cv-p, surface: ب}], readings: {schluessel: yup}}, {surface: ییدیم,
           lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: past, surface: دی}, {lexeme: pp1s, surface: م}], readings: {schluessel: yedim}}]
-      reverse: "من المه\u200cنی یوب ییدیم"
+      reverse: "من المه\u200cنی یوب ییدیم\nالمه\u200cنی یوب ییدیم"
   translations:
     en: |-
       I washed the apple and ate it.
@@ -87,7 +87,11 @@ sentences:
       tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: کولمای, lexemes: [{lexeme: kul, surface: کول, base: true}, {lexeme: cv-may,
               surface: مای}], readings: {schluessel: külmäy}}, {surface: کتتیلار, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: past, surface: تی}, {lexeme: p3}, {lexeme: p3pl, surface: لار}],
           readings: {schluessel: kättilär}}]
-      reverse: اولار کولمای کتتیلار
+      reverse: |-
+        اولار کولمای کتتیلار
+        کولمای کتتیلار
+        اولار کولمای کتتی
+        کولمای کتتی
   translations:
     en: They left without laughing.
   provenance:
@@ -101,7 +105,7 @@ sentences:
       tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: "المه\u200cنی", lexemes: [{lexeme: alma, surface: "المه\u200c", base: true}, {lexeme: acc,
               surface: نی}], readings: {schluessel: alma·ni}}, {surface: یومای, lexemes: [{lexeme: yu, surface: یو, base: true}, {lexeme: cv-may, surface: مای}], readings: {schluessel: yumay}}, {surface: ییدوق,
           lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: yeduq}}]
-      reverse: "بیز المه\u200cنی یومای ییدوق"
+      reverse: "(بیز|بیزلار) المه\u200cنی یومای ییدوق\nالمه\u200cنی یومای ییدوق"
   translations:
     en: We ate the apple without washing it.
   provenance:
@@ -130,7 +134,7 @@ sentences:
           readings: {schluessel: öygä}}, {surface: کلکاج, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: gac, surface: کاج}], readings: {schluessel: kälgäč}}, {surface: "المه\u200cنی", lexemes: [
             {lexeme: alma, surface: "المه\u200c", base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: alma·ni}}, {surface: یودیم, lexemes: [{lexeme: yu, surface: یو, base: true}, {lexeme: past,
               surface: دی}, {lexeme: pp1s, surface: م}], readings: {schluessel: yudim}}]
-      reverse: "من اویغه کلکاج المه\u200cنی یودیم"
+      reverse: "من اویغه کلکاج المه\u200cنی یودیم\nاویغه کلکاج المه\u200cنی یودیم"
   translations:
     en: As soon as I came home, I washed the apple.
   provenance:
@@ -144,7 +148,9 @@ sentences:
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: انی, lexemes: [{lexeme: ul, surface: ا, base: true}, {lexeme: acc, surface: نی}],
           readings: {schluessel: ani}}, {surface: کورکالی, lexemes: [{lexeme: kor, surface: کور, base: true}, {lexeme: gali, surface: کالی}], readings: {schluessel: körgäli}}, {surface: کلدیم, lexemes: [
             {lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: pp1s, surface: م}], readings: {schluessel: käldim}}]
-      reverse: من انی کورکالی کلدیم
+      reverse: |-
+        من انی کورکالی کلدیم
+        انی کورکالی کلدیم
   translations:
     en: |-
       I came to see him.
@@ -160,7 +166,11 @@ sentences:
       tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}},
         {surface: الغالی, lexemes: [{lexeme: al, surface: ال, base: true}, {lexeme: gali, surface: غالی}], readings: {schluessel: alǧali}}, {surface: باردیلار, lexemes: [{lexeme: bar.go, surface: بار, base: true},
             {lexeme: past, surface: دی}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: bardilar}}]
-      reverse: اولار المه الغالی باردیلار
+      reverse: |-
+        اولار المه الغالی باردیلار
+        المه الغالی باردیلار
+        اولار المه الغالی باردی
+        المه الغالی باردی
   translations:
     en: |-
       They went to buy apples.
@@ -176,7 +186,9 @@ sentences:
       tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: کولکالی, lexemes: [{lexeme: kul, surface: کول, base: true}, {lexeme: gali, surface: کالی}],
           readings: {schluessel: külgäli}}, {surface: کلمادوق, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: neg, surface: ما}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {
             schluessel: kälmäduq}}]
-      reverse: بیز کولکالی کلمادوق
+      reverse: |-
+        (بیز|بیزلار) کولکالی کلمادوق
+        کولکالی کلمادوق
   translations:
     en: |-
       We did not come to laugh.
@@ -195,7 +207,7 @@ sentences:
       tokens: [{surface: کلسانک, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: cond, surface: سا}, {lexeme: pp2s, surface: نک}], readings: {schluessel: kelsäŋ}}, {surface: من, lexemes: [{lexeme: man,
               base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: "اویده\u200cمن", lexemes: [{lexeme: oy, surface: اوی, base: true}, {lexeme: loc, surface: "ده\u200c"}, {lexeme: cop.1s, surface: من}],
           readings: {schluessel: öydä·män}}]
-      reverse: "کلسانک من اویده\u200cمن"
+      reverse: "کلسانک من اویده\u200cمن\nکلسانک اویده\u200cمن\nکلسانک من اویده"
   translations:
     en: |-
       If you come, I am at home.
@@ -211,7 +223,9 @@ sentences:
       tokens: [{surface: اگر, lexeme: agar, readings: {schluessel: ägär}}, {surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: کلسه, lexemes: [{
               lexeme: kal, surface: کل, base: true}, {lexeme: cond, surface: سه}, {lexeme: p3}], readings: {schluessel: kälsä}}, {surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {
             schluessel: biz}}, {surface: کتامیز, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1p, surface: میز}], readings: {schluessel: kätämiz}}]
-      reverse: اگر اینی کلسه بیز کتامیز
+      reverse: |-
+        اگر اینی کلسه (بیز|بیزلار) کتامیز
+        اگر اینی کلسه کتامیز
   translations:
     en: |-
       If the younger brother comes, we will leave.
@@ -230,7 +244,11 @@ sentences:
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: کتسام, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: cond, surface: سا},
             {lexeme: pp1s, surface: م}], readings: {schluessel: kätsäm}}, {surface: سن, lexemes: [{lexeme: san, base: true}, {lexeme: nom}], readings: {schluessel: sän}}, {surface: کولاسن, lexemes: [{lexeme: kul,
               surface: کول, base: true}, {lexeme: pres, surface: ا}, {lexeme: p2s, surface: سن}], readings: {schluessel: küläsän}}]
-      reverse: من کتسام سن کولاسن
+      reverse: |-
+        من کتسام سن کولاسن
+        کتسام سن کولاسن
+        من کتسام کولاسن
+        کتسام کولاسن
   translations:
     en: |-
       If I leave, you will laugh.
@@ -246,7 +264,9 @@ sentences:
       tokens: [{surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}, {surface: بولسه, lexemes: [
             {lexeme: bol, surface: بول, base: true}, {lexeme: cond, surface: سه}, {lexeme: p3}], readings: {schluessel: bolsa}}, {surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {
             schluessel: män}}, {surface: یییمن, lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: pres, surface: ی}, {lexeme: p1s, surface: من}], readings: {schluessel: yeymän}}]
-      reverse: المه بار بولسه من یییمن
+      reverse: |-
+        المه بار بولسه من یییمن
+        المه بار بولسه یییمن
   translations:
     en: |-
       If there is an apple, I will eat it.
@@ -263,7 +283,11 @@ sentences:
             {lexeme: cond, surface: سه}, {lexeme: p3}], readings: {schluessel: kälmäsä}}, {surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: هم,
           lexeme: ham, readings: {schluessel: häm}}, {surface: کلمایمیز, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: neg, surface: ما}, {lexeme: pres, surface: ی}, {lexeme: p1p, surface: میز}],
           readings: {schluessel: kälmäymiz}}]
-      reverse: اول کلماسه بیز هم کلمایمیز
+      reverse: |-
+        اول کلماسه (بیز|بیزلار) هم کلمایمیز
+        کلماسه (بیز|بیزلار) هم کلمایمیز
+        اول کلماسه هم کلمایمیز
+        کلماسه هم کلمایمیز
   translations:
     en: |-
       If he does not come, we will not come either.
@@ -279,7 +303,9 @@ sentences:
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: کتتیم, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: past, surface: تی},
             {lexeme: pp1s, surface: م}], readings: {schluessel: kättim}}, {surface: چونکه, lexeme: chunke, readings: {schluessel: čūnke}}, {surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}],
           readings: {schluessel: ini}}, {surface: کلمادی, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: neg, surface: ما}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: kälmädi}}]
-      reverse: من کتتیم چونکه اینی کلمادی
+      reverse: |-
+        من کتتیم چونکه اینی کلمادی
+        کتتیم چونکه اینی کلمادی
   translations:
     en: |-
       I left, because the younger brother did not come.
@@ -296,7 +322,9 @@ sentences:
           readings: {schluessel: yaḫši}}, {surface: ایردی, lexemes: [{lexeme: er, surface: ایر, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: erdi}}, {surface: من, lexemes: [
             {lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: ییمادیم, lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: neg, surface: ما}, {lexeme: past, surface: دی},
             {lexeme: pp1s, surface: م}], readings: {schluessel: yemädim}}]
-      reverse: اگرچه المه یخشی ایردی من ییمادیم
+      reverse: |-
+        اگرچه المه یخشی ایردی من ییمادیم
+        اگرچه المه یخشی ایردی ییمادیم
   translations:
     en: |-
       Although the apple was good, I did not eat it.
@@ -329,7 +357,9 @@ sentences:
             {lexeme: p1s, surface: من}], readings: {schluessel: kälämän}}, {surface: لیکن, lexeme: lekin, readings: {schluessel: lekin}}, {surface: سنکل, lexemes: [{lexeme: singil, base: true}, {lexeme: nom}],
           readings: {schluessel: siŋil}}, {surface: کلمایدور, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: neg, surface: ما}, {lexeme: pres, surface: ی}, {lexeme: p3.dur, surface: دور}], readings: {
             schluessel: kälmäydur}}]
-      reverse: من کلامن لیکن سنکل کلمایدور
+      reverse: |-
+        من کلامن لیکن سنکل کلمایدور
+        کلامن لیکن سنکل کلمایدور
   translations:
     en: |-
       I am coming, but the younger sister is not coming.
@@ -345,7 +375,7 @@ sentences:
       tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: "المه\u200cنی", lexemes: [{lexeme: alma, surface: "المه\u200c", base: true}, {lexeme: acc,
               surface: نی}], readings: {schluessel: alma·ni}}, {surface: یودی, lexemes: [{lexeme: yu, surface: یو, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: yudi}},
         {surface: تقی, lexeme: taqi, readings: {schluessel: taqi}}, {surface: ییدی, lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: yedi}}]
-      reverse: "اول المه\u200cنی یودی تقی ییدی"
+      reverse: "اول المه\u200cنی یودی تقی ییدی\nالمه\u200cنی یودی تقی ییدی"
   translations:
     en: |-
       He washed the apple and also ate it.

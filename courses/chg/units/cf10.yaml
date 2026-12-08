@@ -69,7 +69,7 @@ sentences:
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: یوغان, lexemes: [{lexeme: yu, surface: یو, base: true}, {lexeme: pcp, surface: غان}],
           readings: {schluessel: yuǧan}}, {surface: "المه\u200cنی", lexemes: [{lexeme: alma, surface: "المه\u200c", base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: alma·ni}}, {surface: ییدیم, lexemes: [
             {lexeme: ye, surface: یی, base: true}, {lexeme: past, surface: دی}, {lexeme: pp1s, surface: م}], readings: {schluessel: yedim}}]
-      reverse: "من یوغان المه\u200cنی ییدیم"
+      reverse: "من یوغان المه\u200cنی ییدیم\nیوغان المه\u200cنی ییدیم"
   translations:
     en: |-
       I ate the apple that I had washed.
@@ -100,7 +100,9 @@ sentences:
       tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: کورکان, lexemes: [{lexeme: kor, surface: کور, base: true}, {lexeme: pcp, surface: کان}],
           readings: {schluessel: körgän}}, {surface: پچاق, lexemes: [{lexeme: pichaq, base: true}, {lexeme: nom}], readings: {schluessel: pičaq}}, {surface: یخشی, lexeme: yakhshi, readings: {schluessel: yaḫši}},
         {surface: ایردی, lexemes: [{lexeme: er, surface: ایر, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: erdi}}]
-      reverse: اول کورکان پچاق یخشی ایردی
+      reverse: |-
+        اول کورکان پچاق یخشی ایردی
+        کورکان پچاق یخشی ایردی
   translations:
     en: |-
       The knife he saw was good.
@@ -145,7 +147,9 @@ sentences:
       text: من پچاقنی اچارمن.
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: پچاقنی, lexemes: [{lexeme: pichaq, surface: پچاق, base: true}, {lexeme: acc, surface: نی}],
           readings: {schluessel: pičaqni}}, {surface: اچارمن, lexemes: [{lexeme: ach, surface: اچ, base: true}, {lexeme: aor, surface: ار}, {lexeme: p1s, surface: من}], readings: {schluessel: ačarmän}}]
-      reverse: من پچاقنی اچارمن
+      reverse: |-
+        من پچاقنی اچارمن
+        پچاقنی اچارمن
   translations:
     en: |-
       I open the knife.
@@ -160,7 +164,11 @@ sentences:
       text: اولار کولورلار.
       tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: کولورلار, lexemes: [{lexeme: kul, surface: کول, base: true}, {lexeme: aor,
               surface: ور}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: külürlär}}]
-      reverse: اولار کولورلار
+      reverse: |-
+        اولار کولورلار
+        کولورلار
+        اولار کولور
+        کولور
   translations:
     en: |-
       They laugh.
@@ -190,7 +198,9 @@ sentences:
       text: من کتماسمن.
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: کتماسمن, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: aor-neg, surface: ماس},
             {lexeme: p1s, surface: من}], readings: {schluessel: kätmäsmän}}]
-      reverse: من کتماسمن
+      reverse: |-
+        من کتماسمن
+        کتماسمن
   translations:
     en: |-
       I will not leave.
@@ -306,7 +316,7 @@ sentences:
       text: "المه\u200cلار یویلدیلار."
       tokens: [{surface: "المه\u200cلار", lexemes: [{lexeme: alma, surface: "المه\u200c", base: true}, {lexeme: pl, surface: لار}, {lexeme: nom}], readings: {schluessel: alma·lar}}, {surface: یویلدیلار, lexemes: [
             {lexeme: yu, surface: یو, base: true}, {lexeme: pass, surface: یل}, {lexeme: past, surface: دی}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: yuildilar}}]
-      reverse: "المه\u200cلار یویلدیلار"
+      reverse: "المه\u200cلار یویلدیلار\nالمه\u200cلار یویلدی"
   translations:
     en: The apples were washed.
   provenance:
@@ -335,7 +345,9 @@ sentences:
       tokens: [{surface: کلور, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: aor.ptcp, surface: ور}], readings: {schluessel: kälür}}, {surface: کون, lexemes: [{lexeme: kun, base: true}, {lexeme: nom}],
           readings: {schluessel: kün}}, {surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: کلامن, lexemes: [{lexeme: kal, surface: کل, base: true},
             {lexeme: pres, surface: ا}, {lexeme: p1s, surface: من}], readings: {schluessel: kälämän}}]
-      reverse: کلور کون من کلامن
+      reverse: |-
+        کلور کون من کلامن
+        کلور کون کلامن
   translations:
     en: |-
       I will come the next day.

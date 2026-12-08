@@ -732,6 +732,24 @@ type RegisterId = Annotated[
 ]
 
 
+type MarksAdditionalProperty = Annotated[
+    str, Field(pattern="^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$")
+]
+
+
+type Marks = Annotated[
+    dict[
+        Annotated[str, StringConstraints(pattern=r"^[A-Z][A-Za-z0-9]*(\[[a-z0-9]+\])?$")],
+        MarksAdditionalProperty,
+    ],
+    Field(
+        description="In a phrase, the features of its own phrase that its head word marks (head-marking agreement, ADR 0158 carried to phrases: chg's verb takes its subject's person, its predicate's copula the subject's person under UD's [subj] layer): each of its features (the key) and the head word's feature that takes its value. The head takes them where a lexeme of it brings one of those features (or its word lacks one it requires), its lexemes for them found by `mergeFor` in place of those it listed; a value no lexeme of the head can bring is left unmarked (chg's third person singular: no ending says Sing).",
+        min_length=1,
+        title="Marks",
+    ),
+]
+
+
 type OutsideItem = Annotated[
     str, Field(pattern="^(lexeme:\\S+|[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?)$")
 ]
@@ -4496,6 +4514,7 @@ class OrItem(BaseModel):
     agrees: Annotated[list[Agree] | None, Field(min_length=1)] = None
     as_: Annotated[UdFeatures | None, Field(alias="as")] = None
     brings: Annotated[list[Bring] | None, Field(min_length=1)] = None
+    marks: Marks | None = None
     stored: bool | None = None
 
 
@@ -4583,6 +4602,7 @@ class MergeOn(BaseModel):
             min_length=1,
         ),
     ] = None
+    marks: Marks | None = None
     at: Annotated[
         Literal["before", "after"] | None,
         Field(
@@ -6176,7 +6196,7 @@ class FoldWidthStep(BaseModel):
     fold_width: Annotated[FoldWidth, Field(alias="fold-width")]
 
 
-class Marks(BaseModel):
+class Marks1(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
         frozen=True,
@@ -7164,7 +7184,7 @@ class MatchPolicy(BaseModel):
         extra="forbid",
         frozen=True,
     )
-    marks: Marks | None = None
+    marks: Marks1 | None = None
     zwnj: Zwnj | None = None
     case: Literal["none"] | Case | None = None
     typo: Typo | None = None
@@ -7871,7 +7891,7 @@ class LanguageDeclaration(BaseModel):
     phrase: Annotated[
         dict[PartOfSpeech, PhraseRole] | None,
         Field(
-            description="What a word of each part of speech does in a phrase (ADR 0158 carried to phrases: one merge): `on`, the hosts it merges onto, with the relation (`rel`), what it shares with its host's phrase (`agrees`), has there (`as`) and brings onto it (`brings`); and `realises`, what it brings onto the phrase it heads (arb: a name is definite, though it takes tanwīn). Read by core `realisePhrase`, never in Python."
+            description="What a word of each part of speech does in a phrase (ADR 0158 carried to phrases: one merge): `on`, the hosts it merges onto, with the relation (`rel`), what it shares with its host's phrase (`agrees`), has there (`as`), brings onto it (`brings`) and has its head word mark (`marks`: chg's verb takes its subject's person); and `realises`, what it brings onto the phrase it heads (arb: a name is definite, though it takes tanwīn). Read by core `realisePhrase`, never in Python."
         ),
     ] = None
 

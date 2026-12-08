@@ -65,7 +65,9 @@ sentences:
       text: من کتامن.
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: کتامن, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: pres, surface: ا},
             {lexeme: p1s, surface: من}], readings: {schluessel: kätämän}}]
-      reverse: من کتامن
+      reverse: |-
+        من کتامن
+        کتامن
   translations:
     en: |-
       I am leaving.
@@ -85,7 +87,9 @@ sentences:
       text: سن کتاسن.
       tokens: [{surface: سن, lexemes: [{lexeme: san, base: true}, {lexeme: nom}], readings: {schluessel: sän}}, {surface: کتاسن, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: pres, surface: ا},
             {lexeme: p2s, surface: سن}], readings: {schluessel: kätäsän}}]
-      reverse: سن کتاسن
+      reverse: |-
+        سن کتاسن
+        کتاسن
   translations:
     en: |-
       You are leaving.
@@ -101,7 +105,9 @@ sentences:
       text: سیز کولاسیز.
       tokens: [{surface: سیز, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}], readings: {schluessel: siz}}, {surface: کولاسیز, lexemes: [{lexeme: kul, surface: کول, base: true}, {lexeme: pres, surface: ا},
             {lexeme: p2, surface: سیز}], readings: {schluessel: küläsiz}}]
-      reverse: سیز کولاسیز
+      reverse: |-
+        سیز کولاسیز
+        کولاسیز
   translations:
     en: |-
       You laugh.
@@ -117,7 +123,9 @@ sentences:
       text: من کولامن.
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: کولامن, lexemes: [{lexeme: kul, surface: کول, base: true}, {lexeme: pres, surface: ا},
             {lexeme: p1s, surface: من}], readings: {schluessel: külämän}}]
-      reverse: من کولامن
+      reverse: |-
+        من کولامن
+        کولامن
   translations:
     en: |-
       I laugh.
@@ -133,7 +141,9 @@ sentences:
       text: من اچامن.
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: اچامن, lexemes: [{lexeme: ach, surface: اچ, base: true}, {lexeme: pres, surface: ا},
             {lexeme: p1s, surface: من}], readings: {schluessel: ačamän}}]
-      reverse: من اچامن
+      reverse: |-
+        من اچامن
+        اچامن
   translations:
     en: |-
       I open (it).
@@ -180,7 +190,11 @@ sentences:
       text: اولار کتادورلار.
       tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: کتادورلار, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: pres,
               surface: ا}, {lexeme: p3.dur, surface: دور}, {lexeme: p3pl, surface: لار}], readings: {schluessel: kätädurlar}}]
-      reverse: اولار کتادورلار
+      reverse: |-
+        اولار کتادورلار
+        کتادورلار
+        اولار کتادور
+        کتادور
   translations:
     en: |-
       They leave.
@@ -196,7 +210,9 @@ sentences:
       text: بیز یویمیز.
       tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: یویمیز, lexemes: [{lexeme: yu, surface: یو, base: true}, {lexeme: pres, surface: ی},
             {lexeme: p1p, surface: میز}], readings: {schluessel: yuymiz}}]
-      reverse: بیز یویمیز
+      reverse: |-
+        (بیز|بیزلار) یویمیز
+        یویمیز
   translations:
     en: |-
       We wash.
@@ -215,7 +231,9 @@ sentences:
       text: سیزلار کولاسیزلار.
       tokens: [{surface: سیزلار, lexemes: [{lexeme: sizlar, base: true}, {lexeme: nom}], readings: {schluessel: sizlär}}, {surface: کولاسیزلار, lexemes: [{lexeme: kul, surface: کول, base: true}, {lexeme: pres,
               surface: ا}, {lexeme: p2, surface: سیز}, {lexeme: p3pl, surface: لار}], readings: {schluessel: küläsizlär}}]
-      reverse: سیزلار کولاسیزلار
+      reverse: |-
+        سیزلار کولاسیزلار
+        کولاسیزلار
   translations:
     en: |-
       You laugh.
@@ -230,7 +248,9 @@ sentences:
       text: من کتمایمن.
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: کتمایمن, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: neg, surface: ما},
             {lexeme: pres, surface: ی}, {lexeme: p1s, surface: من}], readings: {schluessel: kätmäymän}}]
-      reverse: من کتمایمن
+      reverse: |-
+        من کتمایمن
+        کتمایمن
   translations:
     en: |-
       I am not leaving.
@@ -246,7 +266,9 @@ sentences:
       text: اول کولمایدور.
       tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: کولمایدور, lexemes: [{lexeme: kul, surface: کول, base: true}, {lexeme: neg, surface: ما},
             {lexeme: pres, surface: ی}, {lexeme: p3.dur, surface: دور}], readings: {schluessel: külmäydur}}]
-      reverse: اول کولمایدور
+      reverse: |-
+        اول کولمایدور
+        کولمایدور
   translations:
     en: |-
       He doesn't laugh.
@@ -262,7 +284,9 @@ sentences:
       text: بیز اچمایمیز.
       tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: اچمایمیز, lexemes: [{lexeme: ach, surface: اچ, base: true}, {lexeme: neg, surface: ما},
             {lexeme: pres, surface: ی}, {lexeme: p1p, surface: میز}], readings: {schluessel: ačmaymiz}}]
-      reverse: بیز اچمایمیز
+      reverse: |-
+        (بیز|بیزلار) اچمایمیز
+        اچمایمیز
   translations:
     en: |-
       We don't open it.
@@ -277,7 +301,11 @@ sentences:
       text: اولار یومایدورلار.
       tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: یومایدورلار, lexemes: [{lexeme: yu, surface: یو, base: true}, {lexeme: neg,
               surface: ما}, {lexeme: pres, surface: ی}, {lexeme: p3.dur, surface: دور}, {lexeme: p3pl, surface: لار}], readings: {schluessel: yumaydurlar}}]
-      reverse: اولار یومایدورلار
+      reverse: |-
+        اولار یومایدورلار
+        یومایدورلار
+        اولار یومایدور
+        یومایدور
   translations:
     en: |-
       They don't wash.
@@ -295,7 +323,9 @@ sentences:
       text: سن کتمایسن.
       tokens: [{surface: سن, lexemes: [{lexeme: san, base: true}, {lexeme: nom}], readings: {schluessel: sän}}, {surface: کتمایسن, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: neg, surface: ما},
             {lexeme: pres, surface: ی}, {lexeme: p2s, surface: سن}], readings: {schluessel: kätmäysän}}]
-      reverse: سن کتمایسن
+      reverse: |-
+        سن کتمایسن
+        کتمایسن
   translations:
     en: |-
       You are not leaving.
@@ -313,7 +343,9 @@ sentences:
       text: سن کتاموسن؟
       tokens: [{surface: سن, lexemes: [{lexeme: san, base: true}, {lexeme: nom}], readings: {schluessel: sän}}, {surface: کتاموسن, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: pres, surface: ا},
             {lexeme: q, surface: مو}, {lexeme: p2s, surface: سن}], readings: {schluessel: kätämusän}}]
-      reverse: سن کتاموسن
+      reverse: |-
+        سن کتاموسن
+        کتاموسن
   translations:
     en: |-
       Are you leaving?
@@ -328,7 +360,9 @@ sentences:
       text: من کتامنمو؟
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: کتامنمو, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: pres, surface: ا},
             {lexeme: p1s, surface: من}, {lexeme: q, surface: مو}], readings: {schluessel: kätämänmu}}]
-      reverse: من کتامنمو
+      reverse: |-
+        من کتامنمو
+        کتامنمو
   translations:
     en: |-
       Am I leaving?
@@ -344,7 +378,9 @@ sentences:
       text: سیز کولاموسیز؟
       tokens: [{surface: سیز, lexemes: [{lexeme: siz, base: true}, {lexeme: nom}], readings: {schluessel: siz}}, {surface: کولاموسیز, lexemes: [{lexeme: kul, surface: کول, base: true}, {lexeme: pres, surface: ا},
             {lexeme: q, surface: مو}, {lexeme: p2, surface: سیز}], readings: {schluessel: külämusiz}}]
-      reverse: سیز کولاموسیز
+      reverse: |-
+        سیز کولاموسیز
+        کولاموسیز
   translations:
     en: |-
       Do you laugh?
@@ -406,7 +442,9 @@ sentences:
       text: من هم کتامن.
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: هم, lexeme: ham, readings: {schluessel: häm}}, {surface: کتامن, lexemes: [{lexeme: kat,
               surface: کت, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1s, surface: من}], readings: {schluessel: kätämän}}]
-      reverse: من هم کتامن
+      reverse: |-
+        من هم کتامن
+        هم کتامن
   translations:
     en: |-
       I am leaving too.
@@ -437,7 +475,11 @@ sentences:
       text: اولار قچان کتادورلار؟
       tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: قچان, lexeme: qachan, readings: {schluessel: qačan}}, {surface: کتادورلار,
           lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: pres, surface: ا}, {lexeme: p3.dur, surface: دور}, {lexeme: p3pl, surface: لار}], readings: {schluessel: kätädurlar}}]
-      reverse: اولار قچان کتادورلار
+      reverse: |-
+        اولار قچان کتادورلار
+        قچان کتادورلار
+        اولار قچان کتادور
+        قچان کتادور
   translations:
     en: |-
       When do they leave?
@@ -453,7 +495,7 @@ sentences:
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: مونده, lexemes: [{lexeme: bu, surface: مون, base: true}, {lexeme: loc, surface: ده}],
           readings: {schluessel: munda}}, {surface: اما, lexeme: amma, readings: {schluessel: ammā}}, {surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: "انده\u200cدور",
           lexemes: [{lexeme: ul, surface: ان, base: true}, {lexeme: loc, surface: "ده\u200c"}, {lexeme: dur, surface: دور}], readings: {schluessel: anda·dur}}]
-      reverse: "من مونده اما اول انده\u200cدور"
+      reverse: "من مونده اما اول انده\u200cدور\nمن مونده اما انده\u200cدور"
   translations:
     en: |-
       I am here, but he is there.

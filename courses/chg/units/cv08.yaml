@@ -142,7 +142,9 @@ sentences:
       tokens: [{surface: تورت, lexeme: tort, readings: {schluessel: tört}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: بیر, lexeme: bir,
           readings: {schluessel: bir}}, {surface: قیرغاول, lexemes: [{lexeme: qirghawul, base: true}, {lexeme: nom}], readings: {schluessel: qirǧawul}}, {surface: ییدیلار, lexemes: [{lexeme: ye, surface: یی,
               base: true}, {lexeme: past, surface: دی}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: yedilär}}]
-      reverse: تورت کشی بیر قیرغاول ییدیلار
+      reverse: |-
+        تورت کشی بیر قیرغاول ییدیلار
+        تورت کشی بیر قیرغاول ییدی
   translations:
     en: |-
       Four men ate one pheasant.
@@ -158,7 +160,7 @@ sentences:
       tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: "اشکنه\u200cنی", lexemes: [{lexeme: ishkina, surface: "اشکنه\u200c", base: true}, {lexeme: acc,
               surface: نی}], readings: {schluessel: iškina·ni}}, {surface: توکاتا, lexemes: [{lexeme: tugat, surface: توکات, base: true}, {lexeme: cv-a, surface: ا}], readings: {schluessel: tügätä}}, {
           surface: المادیلار, lexemes: [{lexeme: al, surface: ال, base: true}, {lexeme: neg, surface: ما}, {lexeme: past, surface: دی}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: almadilar}}]
-      reverse: "اولار اشکنه\u200cنی توکاتا المادیلار"
+      reverse: "اولار اشکنه\u200cنی توکاتا المادیلار\nاشکنه\u200cنی توکاتا المادیلار\nاولار اشکنه\u200cنی توکاتا المادی\nاشکنه\u200cنی توکاتا المادی"
   translations:
     en: |-
       They could not finish the stew.
@@ -189,7 +191,11 @@ sentences:
           lexemes: [{lexeme: qil, surface: قیل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: qildilar}}, {surface: کیم, lexeme: kim.that,
           readings: {schluessel: kim}}, {surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: کلدی, lexemes: [{lexeme: kal, surface: کل, base: true},
             {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}]
-      reverse: انداق روایت قیلدیلار کیم اول کلدی
+      reverse: |-
+        انداق روایت قیلدیلار کیم اول کلدی
+        انداق روایت قیلدیلار کیم کلدی
+        انداق روایت قیلدی کیم اول کلدی
+        انداق روایت قیلدی کیم کلدی
   translations:
     en: |-
       They tell that he came.
@@ -234,7 +240,9 @@ sentences:
       tokens: [{surface: شهریلار, lexemes: [{lexeme: shahari, surface: شهری, base: true}, {lexeme: pl, surface: لار}, {lexeme: nom}], readings: {schluessel: šaharīlar}}, {surface: ترکی, lexemes: [{lexeme: turki,
               base: true}, {lexeme: nom}], readings: {schluessel: Turkī}}, {surface: بیلادورلار, lexemes: [{lexeme: bil, surface: بیل, base: true}, {lexeme: pres, surface: ا}, {lexeme: p3.dur, surface: دور},
             {lexeme: p3pl, surface: لار}], readings: {schluessel: bilädurlar}}]
-      reverse: شهریلار ترکی بیلادورلار
+      reverse: |-
+        شهریلار ترکی بیلادورلار
+        شهریلار ترکی بیلادور
   translations:
     en: The townsmen know Turki.
   provenance:

@@ -7,7 +7,11 @@
  * the lexemes that bring them are found as any word's are (`mergeFor`), then realised (`realiseToken`). What a word or
  * a lexeme `brings` onto its host's phrase (arb: an owner's definiteness onto its construct), and what a head's part of
  * speech `realises` onto the phrase it heads (a name is definite), stand outside the head word's own values: a phrase's
- * value is the one brought onto it, else its head word's. Pure: the language is given, nothing is spelled.
+ * value is the one brought onto it, else its head word's. A word's `on` may also have its host word `marks` its own
+ * phrase's values (head-marking: chg's verb and predicate take their subject's person and number): the host's lexemes
+ * that bring a marked feature are taken away (`removed`) and those that bring the dependent's values found by
+ * `mergeFor`, the largest set of them that realises first (a value no lexeme brings stays unmarked: chg's 3sg).
+ * Pure: the language is given, nothing is spelled.
  */
 import type { Lexeme, MergeOn, UdFeatures } from "@nabu/schema";
 import { err, ok, type Result } from "../result.ts";
@@ -27,12 +31,13 @@ export interface PhraseWord {
 
 /**
  * A value a word has by the merge, and how: shared with its host's phrase (`agrees`), had on its host (`as`), brought
- * onto its phrase by a dependent word or a lexeme of its head (`brings`), or by its head's part of speech (`realises`).
+ * onto its phrase by a dependent word or a lexeme of its head (`brings`), or by its head's part of speech (`realises`),
+ * or marked on it for a dependent (`marks`: chg's verb takes its subject's person).
  */
 export interface Derived {
   readonly feature: string;
   readonly value: string;
-  readonly by: "agrees" | "as" | "brings" | "realises";
+  readonly by: "agrees" | "as" | "brings" | "realises" | "marks";
   /** The word it was read from: the head whose phrase it shares, or the dependent that brings it. */
   readonly from?: number;
   /** The lexeme that brings it, where a lexeme of the head word does. */
@@ -45,9 +50,11 @@ export interface PhraseRealisedWord {
   readonly lexemes: readonly WrittenLexeme[];
   /** The lexemes the merge brought, which the word was not given. */
   readonly added: readonly string[];
+  /** The lexemes it was given that the merge took away: those bringing a value its dependents have it mark otherwise. */
+  readonly removed: readonly string[];
   /** Which of its part of speech's hosts it merged by: 0 its `on`, then each of `on.or`; none for a word that heads the phrase. */
   readonly host?: number;
-  /** The values it has from its host (`agrees`, `as`). */
+  /** The values it has from its host (`agrees`, `as`) and those it marks for its dependents (`marks`). */
   readonly agrees: readonly Derived[];
   /** Its phrase's values that are not its own word's (`brings`, `realises`). */
   readonly phrase: readonly Derived[];
@@ -65,6 +72,13 @@ export type PhraseError =
   | { readonly kind: "no-merge"; readonly n: number; readonly cell: UdFeatures };
 
 const lexemeId = (id: string): string => (id.startsWith("lexeme:") ? id : `lexeme:${id}`);
+
+/** Every subset of a list, the largest first, each in the list's order. */
+const subsetsOf = <T>(items: readonly T[]): readonly (readonly T[])[] => {
+  const all: T[][] = [];
+  for (let mask = (1 << items.length) - 1; mask >= 0; mask--) all.push(items.filter((_, i) => (mask & (1 << i)) !== 0));
+  return all.sort((a, b) => b.length - a.length);
+};
 
 const baseOf = (word: PhraseWord): WrittenLexeme | undefined => (word.lexemes.length === 1 ? word.lexemes[0] : word.lexemes.find((w) => w.base === true));
 
@@ -221,12 +235,48 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
       }
       for (const [f, v] of Object.entries(c.as ?? {})) agrees.push({ feature: f, value: v, by: "as", from: word.head });
     }
+    // What its dependents have it mark (`marks`: head-marking agreement), each value under this word's feature.
+    const marked: Derived[] = [];
+    // The features it marks that its dependents leave without a value (sizlär says no Polite): a lexeme bringing a value
+    // it marks may bring one of these too (-siz says Polite=Form beside -lär).
+    const leftOpen = new Set<string>();
+    for (const d of words) {
+      if (d.head !== n) continue;
+      // Only a dependent whose part of speech marks anything is asked its host: the others' hosts read this word.
+      const dBase = baseLexemeOf(d);
+      if (!dBase.ok) return dBase;
+      if (!candidates(d, dBase.value).some((h) => h.conditions.marks !== undefined)) continue;
+      const theirs = hostFor(d);
+      if (!theirs.ok) return theirs;
+      for (const [from, to] of Object.entries(theirs.value?.conditions.marks ?? {})) {
+        const v = phraseValue(d.n, from);
+        if (!v.ok) return v;
+        if (v.value.value === undefined) {
+          leftOpen.add(to);
+          continue;
+        }
+        const other = marked.find((m) => m.feature === to);
+        if (other !== undefined && other.value !== v.value.value) return err({ kind: "word", n, error: { kind: "twice", feature: to, lexemes: [`${other.from ?? ""}`, `${d.n}`] } });
+        if (other === undefined) marked.push({ feature: to, value: v.value.value, by: "marks", from: d.n });
+      }
+    }
+    // It marks them where a lexeme it lists brings one of those features (taken away, to be found again), or where its
+    // word lacks one it requires; a word that writes none (chg's predicate with no copula: män bay) is left as written.
+    const targets = new Set(marked.map((m) => m.feature));
+    const bringsTarget = (w: WrittenLexeme): boolean => w !== base && Object.keys(lang.lexemes.get(lexemeId(w.lexeme))?.realises ?? {}).some((f) => targets.has(f));
+    const removed = word.lexemes.filter(bringsTarget);
+    let marking = removed.length > 0;
+    if (!marking && targets.size > 0) {
+      const bare = realiseToken(lang, word.lexemes, options);
+      marking = bare.ok && (bare.value.missing ?? []).some((f) => targets.has(f));
+    }
+    const kept = marking ? word.lexemes.filter((w) => !removed.includes(w)) : word.lexemes;
     // What the word is given: its base's own values and those its lexemes bring. Its host may bring none of them again.
     const own = lang.own.get(baseLexeme.value.id) ?? baseLexeme.value.feats ?? {};
     const given: Record<string, { value: string; by: string }> = {};
     for (const [f, v] of Object.entries(own)) given[f] = { value: v, by: baseLexeme.value.id };
     for (const [f, v] of Object.entries(base.feats ?? {})) given[f] = { value: v, by: baseLexeme.value.id };
-    for (const w of word.lexemes) {
+    for (const w of kept) {
       if (w === base) continue;
       const l = lang.lexemes.get(lexemeId(w.lexeme));
       for (const [f, v] of Object.entries(l?.realises ?? {})) given[f] = { value: v, by: l?.id ?? w.lexeme };
@@ -236,32 +286,58 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
       const g = given[d.feature];
       if (g !== undefined && g.value !== d.value) return err({ kind: "word", n, error: { kind: "twice", feature: d.feature, lexemes: [g.by, lexemeId(headId)] } });
     }
-    let written: readonly WrittenLexeme[] = word.lexemes;
-    let added: readonly string[] = [];
-    const missingValues = agrees.filter((d) => given[d.feature] === undefined);
-    if (missingValues.length > 0) {
-      // The word's values (those it lists, then those its host gives), and the lexemes that bring them all.
-      const cell: Record<string, string> = Object.fromEntries(Object.entries(given).filter(([f]) => own[f] === undefined).map(([f, g]) => [f, g.value]));
-      for (const d of missingValues) cell[d.feature] = d.value;
-      const found = mergeFor(lang, baseLexeme.value.id, cell, options);
-      if (found === undefined) return err({ kind: "no-merge", n, cell });
-      const all = [...found.before, ...found.after];
-      const listed = word.lexemes.filter((w) => w !== base).map((w) => lexemeId(w.lexeme));
-      const stray = listed.find((id) => !all.includes(id));
-      if (stray !== undefined) {
-        const f = Object.keys(lang.lexemes.get(stray)?.realises ?? {})[0] ?? "";
-        return err({ kind: "word", n, error: { kind: "twice", feature: f, lexemes: [stray, lexemeId(headId)] } });
-      }
-      added = all.filter((id) => !listed.includes(id));
-      written = [...found.before.map((l) => ({ lexeme: l })), { ...base, lexeme: baseLexeme.value.id, base: true }, ...found.after.map((l) => ({ lexeme: l }))];
-    }
     const at = words.indexOf(word);
     const next = words[at + 1];
     const nextBase = next === undefined ? undefined : baseOf(next);
-    const realised = realiseToken(lang, written, { ...options, ...(nextBase !== undefined && { next: lexemeId(nextBase.lexeme) }) });
-    if (!realised.ok) return err({ kind: "word", n, error: realised.error });
-    if (realised.value.missing !== undefined && realised.value.missing.length > 0) return err({ kind: "incomplete", n, missing: realised.value.missing });
-    return ok({ n, lexemes: written, added, ...(host.value !== undefined && { host: host.value.index }), agrees, phrase: [], realisation: realised.value });
+    const realiseOptions = { ...options, ...(nextBase !== undefined && { next: lexemeId(nextBase.lexeme) }) };
+    const missingValues = agrees.filter((d) => given[d.feature] === undefined);
+    if (missingValues.length === 0 && !marking) {
+      const realised = realiseToken(lang, word.lexemes, realiseOptions);
+      if (!realised.ok) return err({ kind: "word", n, error: realised.error });
+      if (realised.value.missing !== undefined && realised.value.missing.length > 0) return err({ kind: "incomplete", n, missing: realised.value.missing });
+      return ok({ n, lexemes: word.lexemes, added: [], removed: [], ...(host.value !== undefined && { host: host.value.index }), agrees, phrase: [], realisation: realised.value });
+    }
+    // The word's values (those it keeps, then those its host gives and those it marks), and the lexemes that bring them
+    // all. What it marks is tried whole, then with fewer values: a value no lexeme of it can bring is left unmarked.
+    const cellOf: Record<string, string> = Object.fromEntries(Object.entries(given).filter(([f]) => own[f] === undefined).map(([f, g]) => [f, g.value]));
+    for (const d of missingValues) cellOf[d.feature] = d.value;
+    const listed = kept.filter((w) => w !== base).map((w) => lexemeId(w.lexeme));
+    const open = [...leftOpen].filter((f) => !marked.some((m) => m.feature === f));
+    const tries = marking ? subsetsOf(marked) : [[]];
+    let last: PhraseError = { kind: "no-merge", n, cell: cellOf };
+    const attempts = tries.flatMap((subset) => {
+      const cell: Record<string, string> = { ...cellOf };
+      for (const m of subset) cell[m.feature] = m.value;
+      return [{ subset, cell, open: [] as readonly string[] }, ...(marking && open.length > 0 ? [{ subset, cell, open }] : [])];
+    });
+    for (const { subset, cell, open: leaves } of attempts) {
+      const found = mergeFor(lang, baseLexeme.value.id, cell, { ...options, open: leaves });
+      if (found === undefined) {
+        last = { kind: "no-merge", n, cell };
+        continue;
+      }
+      const all = [...found.before, ...found.after];
+      const stray = listed.find((id) => !all.includes(id));
+      if (stray !== undefined) {
+        const f = Object.keys(lang.lexemes.get(stray)?.realises ?? {})[0] ?? "";
+        last = { kind: "word", n, error: { kind: "twice", feature: f, lexemes: [stray, lexemeId(headId)] } };
+        continue;
+      }
+      const written: readonly WrittenLexeme[] = [...found.before.map((l) => ({ lexeme: l })), { ...base, lexeme: baseLexeme.value.id, base: true }, ...found.after.map((l) => ({ lexeme: l }))];
+      const realised = realiseToken(lang, written, realiseOptions);
+      if (!realised.ok) {
+        last = { kind: "word", n, error: realised.error };
+        continue;
+      }
+      if (realised.value.missing !== undefined && realised.value.missing.length > 0) {
+        last = { kind: "incomplete", n, missing: realised.value.missing };
+        continue;
+      }
+      const added = all.filter((id) => !listed.includes(id) && !removed.some((w) => lexemeId(w.lexeme) === id));
+      const taken = removed.map((w) => lexemeId(w.lexeme)).filter((id) => !all.includes(id));
+      return ok({ n, lexemes: written, added, removed: taken, ...(host.value !== undefined && { host: host.value.index }), agrees: [...agrees, ...subset], phrase: [], realisation: realised.value });
+    }
+    return err(last);
   };
 
   // Every feature something brings onto a phrase: what a word's phrase value is reported for.
