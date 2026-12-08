@@ -91,6 +91,11 @@ mr 1,064, sk 1,185, uz 2; lzh, tok, yue none.
   saldr-, valdr-; fut-syncope: podr-, querr-, sabr-, habr-), estar's present and subjunctive two (oy, end-stress).
   Left, the floor: ser, ir, haber's present, doña, the strong pasts, haré and diré, four participles, sé, veo, hay's
   tenses (docs/rules/es.md, "Irregulars to a minimum").
+- **sk** (2026-12-08, the session alone: the owner left it to Claude): 1,185 to 1,023 listed tokens: the pronominal
+  declensions are classes (ten; pronominal-soft: môj, tvoj, náš, váš; pronominal-hard: jeden, všetok) and so are the
+  numerals 2 to 4 (dva; tri: tri, štyri), from Mistrík p. 58-63. Left, the floor: byť, ísť and its compounds, the
+  personal pronouns (they still choose their case), kto and čo, tento, the verbs' present stems, the suppletive
+  comparatives, človek, dieťa (docs/rules/sk.md, "Irregulars to a minimum").
 - **hbo** (explainer https://claude.ai/artifact/a68cbab0-da36-45d7-b170-a62e6d9d9249): 269 to 177 listed tokens
   (2026-12-06): הָלַךְ states `i-yod`; the owner's A to D: the article listed in its tokens, אָב/אָח class `construct-i`,
   מָה chosen by the next word (`nextText`), לָ before a stressed syllable a rule; free variants 101 to 3
@@ -122,8 +127,8 @@ spellings by Moser.
 
 - Provisional → 0: done in every language (the table above).
 - Irregular → minimum (above, "Irregulars (listed)"): mnc done (144 listed: the pronoun stems min-, men-,
-  and five verbs); hbo done (57 listed, all suppletive or old forms; docs/rules/hbo.md). es done (702 listed, docs/rules/es.md). Next, the others by size:
-  sk 1,185, mr 1,064, grc 435, bar 400, fa 327, apc 38, chg 13, uz 2 (listed tokens on 2026-12-06).
+  and five verbs); hbo done (57 listed, all suppletive or old forms; docs/rules/hbo.md). es done (702 listed, docs/rules/es.md). sk done (1,023 listed, docs/rules/sk.md). Next, the others by size:
+  mr 1,064, grc 435, bar 400, fa 327, apc 38, chg 13, uz 2 (listed tokens on 2026-12-06).
 
 ## Done earlier in this chat (on main)
 

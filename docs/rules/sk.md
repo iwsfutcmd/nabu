@@ -72,6 +72,8 @@ Classes are used only where gender and ending do not settle the paradigm. Each h
   čas, čaj …; Mistrík gives no precise rule, p. 31), loc-i (hotel), stroj (the months in -r and -l, peniaze), pl-ia
   (brat), pl-ovia (otec), kost (jar), plural-only (Košice, narodeniny, peniaze, Tatry, Vianoce).
 - Adjectives: short (rád), no-degree (13: ordinals and relational adjectives), ejsi (unavený).
+- Determiners and numerals (2026-12-08): ten (ten), pronominal-soft (môj, tvoj, náš, váš), pronominal-hard (jeden,
+  všetok), dva (dva), tri (tri, štyri).
 - Verbs: athematic (jesť, vedieť, povedať), e-present (11), cesat (písať and two compounds), zut (piť, žiť), niest
   (niesť, viezť, riecť), triet (pozrieť), vidiet (vidieť, sedieť, musieť), kricat (ležať, pršať, spať, stáť), ist
   (ísť and three compounds), no-imperative (musieť, môcť, chutiť, pršať, snežiť), future (byť, ísť), passive-ny
@@ -164,8 +166,35 @@ rules give 7,430 cells the same. The rest:
 ## Not done
 
 - No glosses for the rule ids, as for apc.
-- Determiners are listed only in the cells the bundle ships, not their full declension.
+- tento, kto, čo and the personal pronouns are listed only in the cells the bundle ships, not their full declension.
 - The genitive plural of a feminine in -ola (kofôl) is left to the general lengthening and was not checked.
+
+## Irregulars to a minimum (2026-12-08)
+
+Every listed form the rules could give was taken out, the declensions they belong to written instead. The owner left
+sk to the session ("you have to go solo"): each choice below is the session's, from Mistrík's tables, REVIEW.
+
+- **The pronominal declensions** (Mistrík p. 58-62), as allomorphs of the case and number endings, by class:
+  `ten` (the stem t-: toho, tomu, tým, tí, tie; rule:sk-pronominal|ten takes the lemma's en off before an ending),
+  `pronominal-soft` (môj, tvoj, náš, váš: -ho, -mu, -om, -ím, -ich, -imi; the stem's ô or á is short before an ending
+  that begins with a vowel, rule:sk-pronominal|short: môjho, nášmu, but mojom, našu), `pronominal-hard` (jeden,
+  všetok: hard endings, short in the nominative and accusative: jedna, jedno, jednu, jedny; the e or o before the last
+  consonant drops, |fleeting; všetok's k is c before the men's -i, |nom-pl-c: všetci). The instrumental keeps naším
+  long: á is short before a short vowel only, and the rhythmic rule passes over the class (`notClass`; p. 60: the
+  rhythmic rule does not apply to the pronouns' instrumental). 51 listed forms gone, 134 tokens given.
+- **The numerals 2 to 4** (p. 63): `dva` (dvaja, dva, dve; dvoch, dvom, dvoma) and `tri` (traja, tri; troch, trom,
+  troma, the first of troma/tromi), their forms dv+a, tr+i, štyr+i, the lemma's vowel giving way to the ending as a
+  noun's does (rule:sk-ending); no singular (`none`, as plural-only). štyri takes tri's but for štyria and štyrmi,
+  listed. 8 listed forms gone (net), 28 tokens given.
+- **Listed tokens:** 1,185 to 1,023 (4,330 tokens, both checks 0 unaccounted); listed forms 252 to 193.
+- **What stays listed, and why** (the floor): byť (604 tokens: som, je, sú, bol-, bud-), ísť and its compounds (idem,
+  pôjdem, choď, išiel; prísť, odísť, prejsť: prídem, prejdem), the personal pronouns (ja, ty, on, ona, ono, my, vy:
+  mňa/ma, jemu/mu …, which still choose their case), kto, čo, nikto, niečo, nič, tento (tohto: ten's ending inside),
+  chcieť, môcť, pomôcť, jesť, vedieť, stáť, riecť, pozvať (a present stem each), poď, the suppletive comparatives
+  (lepší, horší, väčší, menší, krajší; vyšší, whose -sok- goes and s is š, a stem; lepšie, viac, menej), človek
+  (ľudia), dieťa (deti), deň (dní), peniaze (peňazí), and štyria and štyrmi.
+- **Vectors:** 34 new in conformance/realise-sk.json (pronominal/*, numeral/*), naším, mojím and the singular's none
+  among them; no old vector changed.
 
 ## sk merges lexemes (ADR 0158; 2026-11-29)
 

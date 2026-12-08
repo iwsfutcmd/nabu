@@ -134,6 +134,17 @@ lexemes:
   'on': {at: after, pos: [NOUN, PROPN], outside: [Animacy, Degree], or: [{pos: [ADJ, DET, NUM], needs: [Gender]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender]}]}
   gloss: {en: 'the object (accusative), more than one: its ending'}
   allomorphs:
+  - {form: och, after: {class: dva, feats: {Animacy: Anim, Gender: Masc}}}  # REVIEW: the dva declension (Mistrík p. 63)
+  - {form: a, after: {class: dva, feats: {Gender: Masc}}}  # REVIEW: the dva declension (Mistrík p. 63)
+  - {form: e, after: {class: dva}}  # REVIEW: the dva declension (Mistrík p. 63)
+  - {form: och, after: {class: tri, feats: {Animacy: Anim, Gender: Masc}}}  # REVIEW: the tri declension (Mistrík p. 63)
+  - {form: i, after: {class: tri}}  # REVIEW: the tri declension (Mistrík p. 63)
+  - {form: ých, after: {class: ten, feats: {Animacy: Anim, Gender: Masc}}}  # REVIEW: the ten declension (Mistrík p. 59)
+  - {form: ie, after: {class: ten}}  # REVIEW: the ten declension (Mistrík p. 59)
+  - {form: ich, after: {class: pronominal-soft, feats: {Animacy: Anim, Gender: Masc}}}  # REVIEW: the môj declension (Mistrík p. 58)
+  - {form: e, after: {class: pronominal-soft}}  # REVIEW: the môj declension (Mistrík p. 58)
+  - {form: ých, after: {class: pronominal-hard, feats: {Animacy: Anim, Gender: Masc}}}  # REVIEW: the jeden declension (Mistrík p. 62)
+  - {form: y, after: {class: pronominal-hard}}  # REVIEW: the jeden declension (Mistrík p. 62)
   - {form: ých, after: {class: passive-ny, feats: {Voice: Pass, Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-passive|acc-pl-anim (Mistrík p. 94)
   - {form: é, after: {class: passive-ny, feats: {Voice: Pass}}}  # REVIEW: rule:sk-passive|nom-pl (Mistrík p. 94)
   - {form: ích, after: {pos: ADJ, feats: {Degree: 'Cmp,Sup', Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-comparative|acc-pl-anim
@@ -161,6 +172,20 @@ lexemes:
   'on': {at: after, pos: [NOUN, PROPN], outside: [Animacy, Degree], or: [{pos: [ADJ, DET, NUM], needs: [Gender]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender]}]}
   gloss: {en: 'the object (accusative), one: its ending'}
   allomorphs:
+  - {none: true, after: {class: dva}}  # REVIEW: the dva declension has no singular (Mistrík p. 63)
+  - {none: true, after: {class: tri}}  # REVIEW: the tri declension has no singular (Mistrík p. 63)
+  - {form: oho, after: {class: ten, feats: {Animacy: Anim, Gender: Masc}}}  # REVIEW: the ten declension (Mistrík p. 59)
+  - {form: '', after: {class: ten, feats: {Gender: Masc}}}  # REVIEW: the ten declension (Mistrík p. 59)
+  - {form: ú, after: {class: ten, feats: {Gender: Fem}}}  # REVIEW: the ten declension (Mistrík p. 59)
+  - {form: o, after: {class: ten, feats: {Gender: Neut}}}  # REVIEW: the ten declension (Mistrík p. 59)
+  - {form: ho, after: {class: pronominal-soft, feats: {Animacy: Anim, Gender: Masc}}}  # REVIEW: the môj declension (Mistrík p. 58)
+  - {form: '', after: {class: pronominal-soft, feats: {Gender: Masc}}}  # REVIEW: the môj declension (Mistrík p. 58)
+  - {form: u, after: {class: pronominal-soft, feats: {Gender: Fem}}}  # REVIEW: the môj declension (Mistrík p. 58)
+  - {form: e, after: {class: pronominal-soft, feats: {Gender: Neut}}}  # REVIEW: the môj declension (Mistrík p. 58)
+  - {form: ého, after: {class: pronominal-hard, feats: {Animacy: Anim, Gender: Masc}}}  # REVIEW: the jeden declension (Mistrík p. 62)
+  - {form: '', after: {class: pronominal-hard, feats: {Gender: Masc}}}  # REVIEW: the jeden declension (Mistrík p. 62)
+  - {form: u, after: {class: pronominal-hard, feats: {Gender: Fem}}}  # REVIEW: the jeden declension (Mistrík p. 62)
+  - {form: o, after: {class: pronominal-hard, feats: {Gender: Neut}}}  # REVIEW: the jeden declension (Mistrík p. 62)
   - {form: ého, after: {class: passive-ny, feats: {Voice: Pass, Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-passive|acc-m-anim (Mistrík p. 94)
   - {form: ý, after: {class: passive-ny, feats: {Voice: Pass, Gender: Masc}}}  # REVIEW: rule:sk-passive|acc-m (Mistrík p. 94)
   - {form: é, after: {class: passive-ny, feats: {Voice: Pass, Gender: Neut}}}  # REVIEW: rule:sk-passive|nom-n (Mistrík p. 94)
@@ -479,6 +504,11 @@ lexemes:
   'on': {at: after, pos: [NOUN, PROPN], outside: [Animacy, Degree], or: [{pos: [ADJ, DET, NUM], needs: [Gender]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender]}]}
   gloss: {en: 'to, for (dative), more than one: its ending'}
   allomorphs:
+  - {form: om, after: {class: dva}}  # REVIEW: the dva declension (Mistrík p. 63)
+  - {form: om, after: {class: tri}}  # REVIEW: the tri declension (Mistrík p. 63)
+  - {form: ým, after: {class: ten}}  # REVIEW: the ten declension (Mistrík p. 59)
+  - {form: im, after: {class: pronominal-soft}}  # REVIEW: the môj declension (Mistrík p. 58)
+  - {form: ým, after: {class: pronominal-hard}}  # REVIEW: the jeden declension (Mistrík p. 62)
   - {form: ým, after: {class: passive-ny, feats: {Voice: Pass}}}  # REVIEW: rule:sk-passive|dat-pl (Mistrík p. 94)
   - {form: ím, after: {pos: ADJ, feats: {Degree: 'Cmp,Sup'}}}  # REVIEW: rule:sk-comparative|dat-pl
   - {form: ým, after: {pos: PROPN, ends: +ý}}  # REVIEW: rule:sk-name-adjectival|dat-pl (Mistrík p. 45, 52)
@@ -502,6 +532,14 @@ lexemes:
   'on': {at: after, pos: [NOUN, PROPN], outside: [Animacy, Degree], or: [{pos: [ADJ, DET, NUM], needs: [Gender]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender]}]}
   gloss: {en: 'to, for (dative), one: its ending'}
   allomorphs:
+  - {none: true, after: {class: dva}}  # REVIEW: the dva declension has no singular (Mistrík p. 63)
+  - {none: true, after: {class: tri}}  # REVIEW: the tri declension has no singular (Mistrík p. 63)
+  - {form: omu, after: {class: ten, feats: {Gender: 'Masc,Neut'}}}  # REVIEW: the ten declension (Mistrík p. 59)
+  - {form: ej, after: {class: ten, feats: {Gender: Fem}}}  # REVIEW: the ten declension (Mistrík p. 59)
+  - {form: mu, after: {class: pronominal-soft, feats: {Gender: 'Masc,Neut'}}}  # REVIEW: the môj declension (Mistrík p. 58)
+  - {form: ej, after: {class: pronominal-soft, feats: {Gender: Fem}}}  # REVIEW: the môj declension (Mistrík p. 58)
+  - {form: ému, after: {class: pronominal-hard, feats: {Gender: 'Masc,Neut'}}}  # REVIEW: the jeden declension (Mistrík p. 62)
+  - {form: ej, after: {class: pronominal-hard, feats: {Gender: Fem}}}  # REVIEW: the jeden declension (Mistrík p. 62)
   - {form: ému, after: {class: passive-ny, feats: {Voice: Pass, Gender: 'Masc,Neut'}}}  # REVIEW: rule:sk-passive|dat-mn (Mistrík p. 94)
   - {form: ej, after: {class: passive-ny, feats: {Voice: Pass, Gender: Fem}}}  # REVIEW: rule:sk-passive|gen-f (Mistrík p. 94)
   - {form: iemu, after: {pos: ADJ, feats: {Degree: 'Cmp,Sup', Gender: 'Masc,Neut'}}}  # REVIEW: rule:sk-comparative|dat-mn
@@ -716,15 +754,11 @@ lexemes:
 - id: lexeme:dva
   pos: NUM
   feats: {NumType: Card}
+  classes: [dva]
   gloss: {en: two}
   notes: {en: 'Dva domy (masculine), dve ženy, dve mestá (feminine and neuter), dvaja bratia (men).'}
-  form: dva
+  form: dv+a
   spelled: {sk-Latn/standard: [dva]}
-  forms:
-  - {feats: {Case: 'Nom,Acc', Number: Plur}, form: dva, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Animacy: Anim, Case: Nom, Gender: Masc, Number: Plur}, form: dvaja, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Animacy: Anim, Case: Acc, Gender: Masc, Number: Plur}, form: dvoch, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: 'Nom,Acc', Gender: 'Fem,Neut', Number: Plur}, form: dve, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
 - id: lexeme:dvadsať
   pos: NUM
   feats: {NumType: Card}
@@ -805,6 +839,11 @@ lexemes:
   'on': {at: after, pos: [NOUN, PROPN], outside: [Animacy, Degree], or: [{pos: [ADJ, DET, NUM], needs: [Gender]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender]}]}
   gloss: {en: 'of (genitive), more than one: its ending'}
   allomorphs:
+  - {form: och, after: {class: dva}}  # REVIEW: the dva declension (Mistrík p. 63)
+  - {form: och, after: {class: tri}}  # REVIEW: the tri declension (Mistrík p. 63)
+  - {form: ých, after: {class: ten}}  # REVIEW: the ten declension (Mistrík p. 59)
+  - {form: ich, after: {class: pronominal-soft}}  # REVIEW: the môj declension (Mistrík p. 58)
+  - {form: ých, after: {class: pronominal-hard}}  # REVIEW: the jeden declension (Mistrík p. 62)
   - {form: ých, after: {class: passive-ny, feats: {Voice: Pass}}}  # REVIEW: rule:sk-passive|gen-pl (Mistrík p. 94)
   - {form: ích, after: {pos: ADJ, feats: {Degree: 'Cmp,Sup'}}}  # REVIEW: rule:sk-comparative|gen-pl
   - {form: ých, after: {pos: PROPN, ends: +ý}}  # REVIEW: rule:sk-name-adjectival|gen-pl (Mistrík p. 45, 52)
@@ -828,6 +867,14 @@ lexemes:
   'on': {at: after, pos: [NOUN, PROPN], outside: [Animacy, Degree], or: [{pos: [ADJ, DET, NUM], needs: [Gender]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender]}]}
   gloss: {en: 'of (genitive), one: its ending'}
   allomorphs:
+  - {none: true, after: {class: dva}}  # REVIEW: the dva declension has no singular (Mistrík p. 63)
+  - {none: true, after: {class: tri}}  # REVIEW: the tri declension has no singular (Mistrík p. 63)
+  - {form: oho, after: {class: ten, feats: {Gender: 'Masc,Neut'}}}  # REVIEW: the ten declension (Mistrík p. 59)
+  - {form: ej, after: {class: ten, feats: {Gender: Fem}}}  # REVIEW: the ten declension (Mistrík p. 59)
+  - {form: ho, after: {class: pronominal-soft, feats: {Gender: 'Masc,Neut'}}}  # REVIEW: the môj declension (Mistrík p. 58)
+  - {form: ej, after: {class: pronominal-soft, feats: {Gender: Fem}}}  # REVIEW: the môj declension (Mistrík p. 58)
+  - {form: ého, after: {class: pronominal-hard, feats: {Gender: 'Masc,Neut'}}}  # REVIEW: the jeden declension (Mistrík p. 62)
+  - {form: ej, after: {class: pronominal-hard, feats: {Gender: Fem}}}  # REVIEW: the jeden declension (Mistrík p. 62)
   - {form: ého, after: {class: passive-ny, feats: {Voice: Pass, Gender: 'Masc,Neut'}}}  # REVIEW: rule:sk-passive|gen-mn (Mistrík p. 94)
   - {form: ej, after: {class: passive-ny, feats: {Voice: Pass, Gender: Fem}}}  # REVIEW: rule:sk-passive|gen-f (Mistrík p. 94)
   - {form: ieho, after: {pos: ADJ, feats: {Degree: 'Cmp,Sup', Gender: 'Masc,Neut'}}}  # REVIEW: rule:sk-comparative|gen-mn
@@ -1027,6 +1074,11 @@ lexemes:
   'on': {at: after, pos: [NOUN, PROPN], outside: [Animacy, Degree], or: [{pos: [ADJ, DET, NUM], needs: [Gender]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender]}]}
   gloss: {en: 'with, by (instrumental), more than one: its ending'}
   allomorphs:
+  - {form: oma, after: {class: dva}}  # REVIEW: the dva declension (Mistrík p. 63)
+  - {form: oma, after: {class: tri}}  # REVIEW: the tri declension (Mistrík p. 63)
+  - {form: ými, after: {class: ten}}  # REVIEW: the ten declension (Mistrík p. 59)
+  - {form: imi, after: {class: pronominal-soft}}  # REVIEW: the môj declension (Mistrík p. 58)
+  - {form: ými, after: {class: pronominal-hard}}  # REVIEW: the jeden declension (Mistrík p. 62)
   - {form: ými, after: {class: passive-ny, feats: {Voice: Pass}}}  # REVIEW: rule:sk-passive|ins-pl (Mistrík p. 94)
   - {form: ími, after: {pos: ADJ, feats: {Degree: 'Cmp,Sup'}}}  # REVIEW: rule:sk-comparative|ins-pl
   - {form: ými, after: {pos: PROPN, ends: +ý}}  # REVIEW: rule:sk-name-adjectival|ins-pl (Mistrík p. 45, 52)
@@ -1050,6 +1102,14 @@ lexemes:
   'on': {at: after, pos: [NOUN, PROPN], outside: [Animacy, Degree], or: [{pos: [ADJ, DET, NUM], needs: [Gender]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender]}]}
   gloss: {en: 'with, by (instrumental), one: its ending'}
   allomorphs:
+  - {none: true, after: {class: dva}}  # REVIEW: the dva declension has no singular (Mistrík p. 63)
+  - {none: true, after: {class: tri}}  # REVIEW: the tri declension has no singular (Mistrík p. 63)
+  - {form: ým, after: {class: ten, feats: {Gender: 'Masc,Neut'}}}  # REVIEW: the ten declension (Mistrík p. 59)
+  - {form: ou, after: {class: ten, feats: {Gender: Fem}}}  # REVIEW: the ten declension (Mistrík p. 59)
+  - {form: ím, after: {class: pronominal-soft, feats: {Gender: 'Masc,Neut'}}}  # REVIEW: the môj declension (Mistrík p. 58)
+  - {form: ou, after: {class: pronominal-soft, feats: {Gender: Fem}}}  # REVIEW: the môj declension (Mistrík p. 58)
+  - {form: ým, after: {class: pronominal-hard, feats: {Gender: 'Masc,Neut'}}}  # REVIEW: the jeden declension (Mistrík p. 62)
+  - {form: ou, after: {class: pronominal-hard, feats: {Gender: Fem}}}  # REVIEW: the jeden declension (Mistrík p. 62)
   - {form: ým, after: {class: passive-ny, feats: {Voice: Pass, Gender: 'Masc,Neut'}}}  # REVIEW: rule:sk-passive|ins-mn (Mistrík p. 94)
   - {form: ou, after: {class: passive-ny, feats: {Voice: Pass, Gender: Fem}}}  # REVIEW: rule:sk-passive|ins-f (Mistrík p. 94)
   - {form: ím, after: {pos: ADJ, feats: {Degree: 'Cmp,Sup', Gender: 'Masc,Neut'}}}  # REVIEW: rule:sk-comparative|ins-mn
@@ -1129,16 +1189,10 @@ lexemes:
 - id: lexeme:jeden
   pos: NUM
   feats: {NumType: Card}
+  classes: [pronominal-hard]
   gloss: {en: 'one; a, a certain'}
   form: jeden
   spelled: {sk-Latn/standard: [jeden]}
-  forms:
-  - {feats: {Case: Nom, Gender: Masc, Number: Sing}, form: jeden, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Nom, Gender: Fem, Number: Sing}, form: jedna, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: 'Nom,Acc', Gender: Neut, Number: Sing}, form: jedno, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Acc, Gender: Fem, Number: Sing}, form: jednu, status: listed, statement: {author: 'llm:claude@sk-closed-first-v1', status: draft}}  # REVIEW (closed-first track)
-  - {feats: {Animacy: Anim, Case: Acc, Gender: Masc, Number: Sing}, form: jedného, status: listed, statement: {author: 'llm:claude@sk-closed-first-v1', status: draft}}  # REVIEW (closed-first track)
-  - {feats: {Animacy: Inan, Case: Acc, Gender: Masc, Number: Sing}, form: jeden, status: listed, statement: {author: 'llm:claude@sk-closed-first-v1', status: draft}}  # REVIEW (closed-first track)
 - id: lexeme:jedálny
   pos: ADJ
   classes: [no-degree]
@@ -1466,6 +1520,11 @@ lexemes:
   'on': {at: after, pos: [NOUN, PROPN], outside: [Animacy, Degree], or: [{pos: [ADJ, DET, NUM], needs: [Gender]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender]}]}
   gloss: {en: 'after v, na, o, po, pri (locative), more than one: its ending'}
   allomorphs:
+  - {form: och, after: {class: dva}}  # REVIEW: the dva declension (Mistrík p. 63)
+  - {form: och, after: {class: tri}}  # REVIEW: the tri declension (Mistrík p. 63)
+  - {form: ých, after: {class: ten}}  # REVIEW: the ten declension (Mistrík p. 59)
+  - {form: ich, after: {class: pronominal-soft}}  # REVIEW: the môj declension (Mistrík p. 58)
+  - {form: ých, after: {class: pronominal-hard}}  # REVIEW: the jeden declension (Mistrík p. 62)
   - {form: ých, after: {class: passive-ny, feats: {Voice: Pass}}}  # REVIEW: rule:sk-passive|gen-pl (Mistrík p. 94)
   - {form: ích, after: {pos: ADJ, feats: {Degree: 'Cmp,Sup'}}}  # REVIEW: rule:sk-comparative|gen-pl
   - {form: ých, after: {pos: PROPN, ends: +ý}}  # REVIEW: rule:sk-name-adjectival|gen-pl (Mistrík p. 45, 52)
@@ -1489,6 +1548,14 @@ lexemes:
   'on': {at: after, pos: [NOUN, PROPN], outside: [Animacy, Degree], or: [{pos: [ADJ, DET, NUM], needs: [Gender]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender]}]}
   gloss: {en: 'after v, na, o, po, pri (locative), one: its ending'}
   allomorphs:
+  - {none: true, after: {class: dva}}  # REVIEW: the dva declension has no singular (Mistrík p. 63)
+  - {none: true, after: {class: tri}}  # REVIEW: the tri declension has no singular (Mistrík p. 63)
+  - {form: om, after: {class: ten, feats: {Gender: 'Masc,Neut'}}}  # REVIEW: the ten declension (Mistrík p. 59)
+  - {form: ej, after: {class: ten, feats: {Gender: Fem}}}  # REVIEW: the ten declension (Mistrík p. 59)
+  - {form: om, after: {class: pronominal-soft, feats: {Gender: 'Masc,Neut'}}}  # REVIEW: the môj declension (Mistrík p. 58)
+  - {form: ej, after: {class: pronominal-soft, feats: {Gender: Fem}}}  # REVIEW: the môj declension (Mistrík p. 58)
+  - {form: om, after: {class: pronominal-hard, feats: {Gender: 'Masc,Neut'}}}  # REVIEW: the jeden declension (Mistrík p. 62)
+  - {form: ej, after: {class: pronominal-hard, feats: {Gender: Fem}}}  # REVIEW: the jeden declension (Mistrík p. 62)
   - {form: om, after: {class: passive-ny, feats: {Voice: Pass, Gender: 'Masc,Neut'}}}  # REVIEW: rule:sk-passive|loc-mn (Mistrík p. 94)
   - {form: ej, after: {class: passive-ny, feats: {Voice: Pass, Gender: Fem}}}  # REVIEW: rule:sk-passive|gen-f (Mistrík p. 94)
   - {form: om, after: {pos: ADJ, feats: {Degree: 'Cmp,Sup', Gender: 'Masc,Neut'}}}  # REVIEW: rule:sk-comparative|loc-mn
@@ -1728,21 +1795,11 @@ lexemes:
 - id: lexeme:môj
   pos: DET
   feats: {Poss: 'Yes', PronType: Prs}
+  classes: [pronominal-soft]
   gloss: {en: my; mine}
   notes: {en: 'Môj byt, moja izba, moje okno.'}
   form: môj
   spelled: {sk-Latn/standard: [môj]}
-  forms:
-  - {feats: {Case: Nom, Gender: Masc, Number: Sing}, form: môj, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Nom, Gender: Fem, Number: Sing}, form: moja, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: 'Nom,Acc', Gender: Neut, Number: Sing}, form: moje, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Acc, Gender: Fem, Number: Sing}, form: moju, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Loc, Gender: 'Masc,Neut', Number: Sing}, form: mojom, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Animacy: Anim, Case: Nom, Gender: Masc, Number: Plur}, form: moji, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Animacy: Inan, Case: Acc, Gender: Masc, Number: Sing}, form: môj, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Animacy: Anim, Case: Acc, Gender: Masc, Number: Sing}, form: môjho, status: listed, statement: {author: 'llm:claude@sk-closed-first-v1', status: draft}}  # REVIEW (closed-first track)
-  - {feats: {Case: Gen, Gender: 'Masc,Neut', Number: Sing}, form: môjho, status: listed, statement: {author: 'llm:claude@sk-closed-first-v1', status: draft}}  # REVIEW (closed-first track)
-  - {feats: {Case: Dat, Gender: 'Masc,Neut', Number: Sing}, form: môjmu, status: listed, statement: {author: 'llm:claude@sk-closed-first-v1', status: draft}}  # REVIEW (closed-first track)
 - id: lexeme:na
   pos: ADP
   gloss: {en: on; to; at; for}
@@ -1867,6 +1924,17 @@ lexemes:
   'on': {at: after, pos: [NOUN, PROPN], outside: [Animacy, Degree], or: [{pos: [ADJ, DET, NUM], needs: [Gender]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender]}]}
   gloss: {en: 'the subject (nominative), more than one: its ending'}
   allomorphs:
+  - {form: aja, after: {class: dva, feats: {Animacy: Anim, Gender: Masc}}}  # REVIEW: the dva declension (Mistrík p. 63)
+  - {form: a, after: {class: dva, feats: {Gender: Masc}}}  # REVIEW: the dva declension (Mistrík p. 63)
+  - {form: e, after: {class: dva}}  # REVIEW: the dva declension (Mistrík p. 63)
+  - {form: aja, after: {class: tri, feats: {Animacy: Anim, Gender: Masc}}}  # REVIEW: the tri declension (Mistrík p. 63)
+  - {form: i, after: {class: tri}}  # REVIEW: the tri declension (Mistrík p. 63)
+  - {form: í, after: {class: ten, feats: {Animacy: Anim, Gender: Masc}}}  # REVIEW: the ten declension (Mistrík p. 59)
+  - {form: ie, after: {class: ten}}  # REVIEW: the ten declension (Mistrík p. 59)
+  - {form: i, after: {class: pronominal-soft, feats: {Animacy: Anim, Gender: Masc}}}  # REVIEW: the môj declension (Mistrík p. 58)
+  - {form: e, after: {class: pronominal-soft}}  # REVIEW: the môj declension (Mistrík p. 58)
+  - {form: i, after: {class: pronominal-hard, feats: {Animacy: Anim, Gender: Masc}}}  # REVIEW: the jeden declension (Mistrík p. 62)
+  - {form: y, after: {class: pronominal-hard}}  # REVIEW: the jeden declension (Mistrík p. 62)
   - {form: í, after: {class: passive-ny, feats: {Voice: Pass, Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-passive|nom-pl-anim (Mistrík p. 94)
   - {form: é, after: {class: passive-ny, feats: {Voice: Pass}}}  # REVIEW: rule:sk-passive|nom-pl (Mistrík p. 94)
   - {form: i, after: {class: short, feats: {Animacy: Anim, Gender: Masc}}}  # REVIEW: rule:sk-adjective-short|nom-pl-anim
@@ -1896,6 +1964,17 @@ lexemes:
   'on': {at: after, pos: [NOUN, PROPN], outside: [Animacy, Degree], or: [{pos: [ADJ, DET, NUM], needs: [Gender]}, {pos: [VERB], has: {Voice: Pass}, needs: [Gender]}]}
   gloss: {en: 'the subject (nominative), one: its ending'}
   allomorphs:
+  - {none: true, after: {class: dva}}  # REVIEW: the dva declension has no singular (Mistrík p. 63)
+  - {none: true, after: {class: tri}}  # REVIEW: the tri declension has no singular (Mistrík p. 63)
+  - {form: '', after: {class: ten, feats: {Gender: Masc}}}  # REVIEW: the ten declension (Mistrík p. 59)
+  - {form: á, after: {class: ten, feats: {Gender: Fem}}}  # REVIEW: the ten declension (Mistrík p. 59)
+  - {form: o, after: {class: ten, feats: {Gender: Neut}}}  # REVIEW: the ten declension (Mistrík p. 59)
+  - {form: '', after: {class: pronominal-soft, feats: {Gender: Masc}}}  # REVIEW: the môj declension (Mistrík p. 58)
+  - {form: a, after: {class: pronominal-soft, feats: {Gender: Fem}}}  # REVIEW: the môj declension (Mistrík p. 58)
+  - {form: e, after: {class: pronominal-soft, feats: {Gender: Neut}}}  # REVIEW: the môj declension (Mistrík p. 58)
+  - {form: '', after: {class: pronominal-hard, feats: {Gender: Masc}}}  # REVIEW: the jeden declension (Mistrík p. 62)
+  - {form: a, after: {class: pronominal-hard, feats: {Gender: Fem}}}  # REVIEW: the jeden declension (Mistrík p. 62)
+  - {form: o, after: {class: pronominal-hard, feats: {Gender: Neut}}}  # REVIEW: the jeden declension (Mistrík p. 62)
   - {form: ý, after: {class: passive-ny, feats: {Voice: Pass, Gender: Masc}}}  # REVIEW: rule:sk-passive|nom-m (Mistrík p. 94)
   - {form: é, after: {class: passive-ny, feats: {Voice: Pass, Gender: Neut}}}  # REVIEW: rule:sk-passive|nom-n (Mistrík p. 94)
   - {form: á, after: {class: passive-ny, feats: {Voice: Pass, Gender: Fem}}}  # REVIEW: rule:sk-passive|nom-f (Mistrík p. 94)
@@ -1946,17 +2025,10 @@ lexemes:
 - id: lexeme:náš
   pos: DET
   feats: {Poss: 'Yes', PronType: Prs}
+  classes: [pronominal-soft]
   gloss: {en: our; ours}
   form: náš
   spelled: {sk-Latn/standard: [náš]}
-  forms:
-  - {feats: {Case: Nom, Gender: Masc, Number: Sing}, form: náš, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Animacy: Inan, Case: Acc, Gender: Masc, Number: Sing}, form: náš, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Nom, Gender: Fem, Number: Sing}, form: naša, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Acc, Gender: Fem, Number: Sing}, form: našu, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: 'Nom,Acc', Gender: Neut, Number: Sing}, form: naše, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Loc, Gender: 'Masc,Neut', Number: Sing}, form: našom, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Animacy: Anim, Case: Nom, Gender: Masc, Number: Plur}, form: naši, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
 - id: lexeme:o
   pos: ADP
   gloss: {en: at (a time); about}
@@ -2970,18 +3042,11 @@ lexemes:
 - id: lexeme:ten
   pos: DET
   feats: {PronType: Dem}
+  classes: [ten]
   gloss: {en: 'that, this; the one (to: that, it)'}
   notes: {en: 'Ten (masculine), tá (feminine), to (neuter). To je …: that is …, this is …, it is …'}
   form: ten
   spelled: {sk-Latn/standard: [ten]}
-  forms:
-  - {feats: {Case: Nom, Gender: Masc, Number: Sing}, form: ten, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Animacy: Inan, Case: Acc, Gender: Masc, Number: Sing}, form: ten, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: 'Nom,Acc', Gender: Neut, Number: Sing}, form: to, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Nom, Gender: Fem, Number: Sing}, form: tá, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Acc, Gender: Fem, Number: Sing}, form: tú, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Loc, Gender: 'Masc,Neut', Number: Sing}, form: tom, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Animacy: Anim, Case: Nom, Gender: Masc, Number: Plur}, form: tí, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
 - id: lexeme:tento
   pos: DET
   feats: {PronType: Dem}
@@ -3045,14 +3110,11 @@ lexemes:
 - id: lexeme:tri
   pos: NUM
   feats: {NumType: Card}
+  classes: [tri]
   gloss: {en: three}
   notes: {en: 'Tri domy, tri ženy; traja bratia (men).'}
-  form: tri
+  form: tr+i
   spelled: {sk-Latn/standard: [tri]}
-  forms:
-  - {feats: {Case: 'Nom,Acc', Number: Plur}, form: tri, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Animacy: Anim, Case: Nom, Gender: Masc, Number: Plur}, form: traja, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Animacy: Anim, Case: Acc, Gender: Masc, Number: Plur}, form: troch, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
 - id: lexeme:tridsať
   pos: NUM
   feats: {NumType: Card}
@@ -3079,17 +3141,10 @@ lexemes:
 - id: lexeme:tvoj
   pos: DET
   feats: {Poss: 'Yes', PronType: Prs}
+  classes: [pronominal-soft]
   gloss: {en: your (ty); yours}
   form: tvoj
   spelled: {sk-Latn/standard: [tvoj]}
-  forms:
-  - {feats: {Case: Nom, Gender: Masc, Number: Sing}, form: tvoj, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Nom, Gender: Fem, Number: Sing}, form: tvoja, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Acc, Gender: Fem, Number: Sing}, form: tvoju, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: 'Nom,Acc', Gender: Neut, Number: Sing}, form: tvoje, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Loc, Gender: 'Masc,Neut', Number: Sing}, form: tvojom, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Animacy: Anim, Case: Nom, Gender: Masc, Number: Plur}, form: tvoji, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Animacy: Inan, Case: Acc, Gender: Masc, Number: Sing}, form: tvoj, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
 - id: lexeme:ty
   pos: PRON
   feats: {PronType: Prs}
@@ -3434,17 +3489,10 @@ lexemes:
 - id: lexeme:váš
   pos: DET
   feats: {Poss: 'Yes', PronType: Prs}
+  classes: [pronominal-soft]
   gloss: {en: your (vy); yours}
   form: váš
   spelled: {sk-Latn/standard: [váš]}
-  forms:
-  - {feats: {Case: Nom, Gender: Masc, Number: Sing}, form: váš, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Nom, Gender: Fem, Number: Sing}, form: vaša, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Acc, Gender: Fem, Number: Sing}, form: vašu, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: 'Nom,Acc', Gender: Neut, Number: Sing}, form: vaše, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Loc, Gender: 'Masc,Neut', Number: Sing}, form: vašom, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Animacy: Anim, Case: Nom, Gender: Masc, Number: Plur}, form: vaši, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Animacy: Inan, Case: Acc, Gender: Masc, Number: Sing}, form: váš, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
 - id: lexeme:víkend
   pos: NOUN
   feats: {Animacy: Inan}
@@ -3503,18 +3551,11 @@ lexemes:
 - id: lexeme:všetok
   pos: DET
   feats: {PronType: Tot}
+  classes: [pronominal-hard]
   gloss: {en: 'all; všetko: everything; všetci: everyone'}
   notes: {en: 'To je všetko: that''s all. Všetci sú doma: everyone is at home.'}
   form: všetok
   spelled: {sk-Latn/standard: [všetok]}
-  forms:
-  - {feats: {Animacy: Anim, Case: Nom, Gender: Masc, Number: Plur}, form: všetci, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: 'Nom,Acc', Gender: Neut, Number: Sing}, form: všetko, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Nom, Gender: Masc, Number: Sing}, form: všetok, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Animacy: Inan, Case: Acc, Gender: Masc, Number: Sing}, form: všetok, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Nom, Gender: Fem, Number: Sing}, form: všetka, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Acc, Gender: Fem, Number: Sing}, form: všetku, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Loc, Gender: 'Masc,Neut', Number: Sing}, form: všetkom, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
 - id: lexeme:vždy
   pos: ADV
   gloss: {en: always}
@@ -3816,14 +3857,14 @@ lexemes:
 - id: lexeme:štyri
   pos: NUM
   feats: {NumType: Card}
+  classes: [tri]
   gloss: {en: four}
   notes: {en: 'Štyri domy, štyri ženy; štyria bratia (men).'}
-  form: štyri
+  form: štyr+i
   spelled: {sk-Latn/standard: [štyri]}
   forms:
-  - {feats: {Case: 'Nom,Acc', Number: Plur}, form: štyri, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Animacy: Anim, Case: Nom, Gender: Masc, Number: Plur}, form: štyria, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Animacy: Anim, Case: Acc, Gender: Masc, Number: Plur}, form: štyroch, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+  - {feats: {Animacy: Anim, Case: Nom, Gender: Masc, Number: Plur}, form: štyria, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}  # REVIEW: not tri's -aja (Mistrík p. 63)
+  - {feats: {Case: Ins, Number: Plur}, form: štyrmi, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}  # REVIEW: not tri's -oma (Mistrík p. 63)
 - id: lexeme:šálka
   pos: NOUN
   gloss: {en: cup}

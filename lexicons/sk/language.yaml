@@ -183,6 +183,11 @@ classes:
 - {id: pl-ovia, pos: NOUN, gloss: {en: 'the plural of men in -ovia (otcovia)'}, notes: {en: 'REVIEW: Mistrík p. 29 (synovia, Petrovia); names and nouns in -o take it by their ending.'}}
 - {id: kost, pos: NOUN, gloss: {en: 'a feminine in a consonant that declines as kosť (jar, jari)'}, notes: {en: 'REVIEW: Mistrík p. 39 (jar, zver, chuť, pamäť). The -sť, -c, -s, -p, -v nouns would take it by their ending; the course has none yet, so no rule says so.'}}
 - {id: plural-only, pos: NOUN, gloss: {en: 'a noun with no singular (narodeniny, Vianoce)'}, notes: {en: 'REVIEW: Mistrík p. 27 (pluralia tantum: Košice, Tatry, Vianoce, …). Halušky and korčule have singulars (haluška, korčuľa) and are not in it.'}}
+- {id: ten, pos: DET, gloss: {en: 'ten, tá, to: the stem t- and the pronominal endings (toho, tomu, tým, tí)'}, notes: {en: 'REVIEW: Mistrík p. 59 (ten, tamten, henten; tento is ten with -to after the ending, tohto: listed).'}}
+- {id: pronominal-soft, pos: DET, gloss: {en: 'môj, tvoj, náš, váš: soft pronominal endings, the stem''s long vowel short before a vowel (môjho, mojom; nášho, našom)'}, notes: {en: 'REVIEW: Mistrík p. 58 (tvoj, svoj, náš, váš follow môj); the instrumental keeps naším long (p. 60: the rhythmic rule does not apply to it).'}}
+- {id: pronominal-hard, pos: DET, gloss: {en: 'jeden, všetok, sám: hard pronominal endings, short in the nominative and accusative (jedna, jedno, jednu; všetci)'}, notes: {en: 'REVIEW: Mistrík p. 62 (jeden; sám and všetok decline so); the e or o before the last consonant drops before an ending (jedného, všetka).'}}
+- {id: dva, pos: NUM, gloss: {en: 'dva (and oba): dvaja, dve, dvoch, dvom, dvoma'}, notes: {en: 'REVIEW: Mistrík p. 63.'}}
+- {id: tri, pos: NUM, gloss: {en: 'tri, štyri: traja, troch, trom, troma'}, notes: {en: 'REVIEW: Mistrík p. 63 (troma or tromi: the first). štyri lists štyria and štyrmi, where it differs.'}}
 - {id: short, pos: ADJ, gloss: {en: 'an adjective with short forms only: rád, rada, rado, radi'}, notes: {en: 'REVIEW: rád is said only as a predicate, in the nominative; its long vowel shortens before an ending.'}}
 - {id: no-degree, pos: ADJ, gloss: {en: 'an adjective with no comparative (prvý, zdravotný)'}, notes: {en: 'REVIEW: Mistrík p. 49: relational adjectives and ordinals have no degrees; rád has none either.'}}
 - {id: ejsi, pos: ADJ, gloss: {en: 'the comparative in -ejší where its stem does not call for it (unavenejší)'}, notes: {en: 'REVIEW: Mistrík p. 49: -ejší after a cluster or a long syllable is a rule (lacnejší, sýtejší); his other groups (adjectives from participles, -atý, -itý, -ivý …) are this class.'}}
@@ -299,6 +304,15 @@ phonology:
 - {id: 'rule:sk-shortening', when: {class: shortening}, find: ô, before: '{C}+', to: o}  # stola
 - {id: 'rule:sk-shortening', when: {class: shortening}, find: á, before: '{C}+', to: a}  # rada (rád)
 - {id: 'rule:sk-shortening', when: {class: shortening}, find: i, before: 'e{C}+', to: ''}  # chleba
+# The pronominal declensions (Mistrík p. 58-62): ten's en gives way to an ending (t+oho); môj's and náš's long vowel is
+# short before an ending that begins with a vowel (mojom, našom; môjho, nášmu keep it), á not before the instrumental's
+# -ím (naším, p. 60; mojím, p. 58); jeden's and všetok's e or o drops before an ending, and všetok's k is c before the
+# men's -i (všetci, as chlap's žiaci).
+- {id: 'rule:sk-pronominal', branch: ten, when: {class: ten}, find: en+, before: '{V}', to: +}  # toho (p. 59)
+- {id: 'rule:sk-pronominal', branch: short, when: {class: pronominal-soft}, find: ô, before: '{C}+{V}', to: o}  # moja (p. 58)
+- {id: 'rule:sk-pronominal', branch: short, when: {class: pronominal-soft}, find: á, before: '{C}+{SV}', to: a}  # naša (p. 58)
+- {id: 'rule:sk-pronominal', branch: fleeting, when: {class: pronominal-hard}, find: '[eo]', after: '{C}', before: '{C}+{V}', to: ''}  # jedna, všetka (p. 62)
+- {id: 'rule:sk-pronominal', branch: nom-pl-c, when: {class: pronominal-hard, feats: {Animacy: Anim, Case: Nom, Number: Plur}}, find: k+i, at: end, to: c+i}  # všetci (p. 62)
 # Soft endings after i and j (Mistrík p. 37-38, 86): televíziám, koľajam, stoja.
 - {id: 'rule:sk-soft', branch: ia, find: i+ia, to: i+á}
 - {id: 'rule:sk-soft', branch: j, find: i, after: j+, before: a, to: ''}
@@ -319,7 +333,7 @@ phonology:
 - {id: 'rule:sk-imperative', branch: i, when: {feats: {Mood: Imp}}, find: '{C}{CL2}+', before: '[tm]', to: '{C}{CL2}i+'}
 # The rhythmic rule (Mistrík p. 35, 37, 38, 83, 92): an ending's long vowel, or its diphthong, is short after a long
 # syllable (krásna, čítam, kúpim, píšu, prácam); not the genitive plural's -í (piesní), nor a verb's -ia (kúpia).
-- {id: 'rule:sk-rhythmic', branch: long, when: {feats: {Case: 'Nom,Dat,Acc,Loc,Ins'}}, find: '{LV}', after: &long ['{LS}+', '{LS}{C}+', '{LS}{C}{C}+', '{LS}{C}{C}{C}+', 'i[aeu]+', 'i[aeu]{C}+', 'i[aeu]{C}{C}+', 'i[aeu]{C}{C}{C}+'], map: &shorter {á: a, é: e, í: i, ó: o, ú: u, ý: y}}
+- {id: 'rule:sk-rhythmic', branch: long, when: {notClass: pronominal-soft, feats: {Case: 'Nom,Dat,Acc,Loc,Ins'}}, find: '{LV}', after: &long ['{LS}+', '{LS}{C}+', '{LS}{C}{C}+', '{LS}{C}{C}{C}+', 'i[aeu]+', 'i[aeu]{C}+', 'i[aeu]{C}{C}+', 'i[aeu]{C}{C}{C}+'], map: &shorter {á: a, é: e, í: i, ó: o, ú: u, ý: y}}
 - {id: 'rule:sk-rhythmic', branch: long, when: {feats: {Case: Gen, Number: Sing}}, find: '{LV}', after: *long, map: *shorter}
 - {id: 'rule:sk-rhythmic', branch: long, when: {feats: {Case: Gen, Number: Plur}, endsIn: '+[ýyíi]'}, find: '{LV}', after: *long, map: *shorter}
 - {id: 'rule:sk-rhythmic', branch: long, when: {feats: {Mood: 'Ind,Imp'}}, find: '{LV}', after: *long, map: *shorter}
