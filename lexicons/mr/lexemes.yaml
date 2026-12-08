@@ -325,8 +325,6 @@ lexemes:
   notes: {en: Deshpande & Salpekar (1991). REVIEW.}
   form: bhāū
   spelled: {mr-Deva/standard: [भाऊ]}
-  forms:
-  - {feats: {Case: Obl}, stem: bhāv, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
 - id: lexeme:bhet
   pos: VERB
   gloss: {en: to meet}
@@ -626,12 +624,11 @@ lexemes:
   spelled: {mr-Deva/standard: [घरी]}
 - id: lexeme:ghe
   pos: VERB
+  classes: [past-t]
   gloss: {en: to take; to buy (विकत घेणे)}
   notes: {en: 'घेतला: took. Deshpande & Salpekar (1991). REVIEW.'}
   form: ghe
   spelled: {mr-Deva/standard: [घेणे]}
-  forms:
-  - {feats: {Tense: Past}, stem: ghet, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
 - id: lexeme:god
   pos: ADJ
   requires: []
@@ -891,9 +888,6 @@ lexemes:
   notes: {en: 'तू कसा आहेस? (to a man), तू कशी आहेस? (to a woman). Deshpande & Salpekar (1991). REVIEW.'}
   form: kasā
   spelled: {mr-Deva/standard: [कसा]}
-  forms:
-  - {feats: {Gender: Fem}, stem: kaś, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
-  - {feats: {Gender: Neut, Number: Plur}, stem: kaś, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
 - id: lexeme:kay
   pos: PRON
   feats: {PronType: Int}
@@ -1029,8 +1023,6 @@ lexemes:
   notes: {en: Deshpande & Salpekar (1991). REVIEW.}
   form: lāḍū
   spelled: {mr-Deva/standard: [लाडू]}
-  forms:
-  - {feats: {Case: Obl}, stem: lāḍv, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
 - id: lexeme:lag
   pos: VERB
   gloss: {en: 'to be felt (hunger, thirst); to take (time); to begin'}
@@ -1078,20 +1070,16 @@ lexemes:
   spelled: {mr-Deva/standard: [लवकर]}
 - id: lexeme:lih
   pos: VERB
+  classes: [helping-i]
   gloss: {en: to write}
   notes: {en: 'लिहितो, लिहिले. Deshpande & Salpekar (1991). REVIEW.'}
   form: lih
   spelled: {mr-Deva/standard: [लिहिणे]}
   forms:
-  - {feats: {VerbForm: Inf}, stem: lihi, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
-  - {feats: {Tense: Pres}, stem: lihi, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
-  - {feats: {Tense: Past}, stem: lihi, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
   - {feats: {Aspect: Imp, VerbForm: Part}, stem: lihī, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
   - {feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, form: lihī, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
   - {feats: {Number: Sing, Person: '1', Tense: Fut, VerbForm: Fin}, form: lihīn, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
-  - {feats: {Number: Sing, Person: '2', Tense: Fut, VerbForm: Fin}, form: lihiśīl, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
   - {feats: {Number: Sing, Person: '3', Tense: Fut, VerbForm: Fin}, form: lihīl, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
-  - {feats: {Number: Plur, Person: '3', Tense: Fut, VerbForm: Fin}, form: lihitīl, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
 - id: lexeme:lok
   pos: NOUN
   feats: {Gender: Masc}
@@ -1204,12 +1192,11 @@ lexemes:
   - {feats: {Case: Obl}, form: ma, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
 - id: lexeme:mil
   pos: VERB
+  classes: [past-a]
   gloss: {en: 'to be got, to be found (मला … मिळाले: I got …)'}
   notes: {en: 'मिळाला: was got. Deshpande & Salpekar (1991). REVIEW.'}
   form: miḷ
   spelled: {mr-Deva/standard: [मिळणे]}
-  forms:
-  - {feats: {Tense: Past}, stem: miḷā, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
 - id: lexeme:mitra
   pos: NOUN
   feats: {Gender: Masc}
@@ -1232,15 +1219,12 @@ lexemes:
   spelled: {mr-Deva/standard: [मोठा]}
 - id: lexeme:mul
   pos: NOUN
+  classes: [shortens]
   feats: {Gender: Neut}
   gloss: {en: child}
   notes: {en: 'मुले (children), मुलाला, मुलांना. Deshpande & Salpekar (1991). REVIEW.'}
   form: mūl
   spelled: {mr-Deva/standard: [मूल]}
-  forms:
-  - {feats: {Case: Nom, Number: Plur}, form: mule, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
-  - {feats: {Case: Obl, Number: Sing}, form: mulā, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
-  - {feats: {Case: Obl, Number: Plur}, form: mulāṁ, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
 - id: lexeme:mulga
   pos: NOUN
   feats: {Gender: Masc}
@@ -1370,12 +1354,11 @@ lexemes:
   spelled: {mr-Deva/standard: [नेहमी]}
 - id: lexeme:nigh
   pos: VERB
+  classes: [past-a]
   gloss: {en: 'to set out, to leave'}
   notes: {en: 'निघाला: set out. Deshpande & Salpekar (1991). REVIEW.'}
   form: nigh
   spelled: {mr-Deva/standard: [निघणे]}
-  forms:
-  - {feats: {Tense: Past}, stem: nighā, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
 - id: lexeme:obl.pl
   realises: {Case: Obl, Number: Plur}
   'on': {at: after, pos: [NOUN, PROPN], or: [{pos: [ADJ, DET], needs: [Gender]}]}
@@ -1439,12 +1422,12 @@ lexemes:
   spelled: {mr-Deva/standard: [पडणे]}
 - id: lexeme:pah
   pos: VERB
+  classes: [past-i]
   gloss: {en: 'to see, to watch, to look'}
   notes: {en: 'पाहिला: saw. Deshpande & Salpekar (1991). REVIEW.'}
   form: pāh
   spelled: {mr-Deva/standard: [पाहणे]}
   forms:
-  - {feats: {Tense: Past}, stem: pāhi, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
   - {feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, form: pāhā, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
   - {feats: {Number: Sing, Person: '1', Tense: Fut, VerbForm: Fin}, form: pāhīn, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
   - {feats: {Number: Sing, Person: '3', Tense: Fut, VerbForm: Fin}, form: pāhīl, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
@@ -1517,8 +1500,6 @@ lexemes:
   notes: {en: 'पाऊस पडतो: it rains. Its oblique stem is पावस- (पावसात, पावसाला). Deshpande & Salpekar (1991). REVIEW.'}
   form: pāūs
   spelled: {mr-Deva/standard: [पाऊस]}
-  forms:
-  - {feats: {Case: Obl}, stem: pāvs, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
 - id: lexeme:phakta
   pos: PART
   gloss: {en: only}
@@ -1534,15 +1515,12 @@ lexemes:
   spelled: {mr-Deva/standard: [फोन]}
 - id: lexeme:phul
   pos: NOUN
+  classes: [shortens]
   feats: {Gender: Neut}
   gloss: {en: flower}
   notes: {en: Plural फुले. Deshpande & Salpekar (1991). REVIEW.}
   form: phūl
   spelled: {mr-Deva/standard: [फूल]}
-  forms:
-  - {feats: {Case: Nom, Number: Plur}, form: phule, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
-  - {feats: {Case: Obl, Number: Sing}, form: phulā, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
-  - {feats: {Case: Obl, Number: Plur}, form: phulāṁ, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
 - id: lexeme:pi
   pos: VERB
   gloss: {en: to drink}
@@ -1596,6 +1574,10 @@ lexemes:
   allomorphs:
   - {none: true, after: {class: present-only}}  # नाही: its past and future are other words (नव्हता, नसेल)
   - {form: '', after: {class: copula}}
+  - {form: itl, after: {class: past-it}}  # REVIEW: सांगितला (Dhongade & Wali 2009, p. 81)
+  - {form: tl, after: {class: past-t}}  # REVIEW: घेतला (ibid.)
+  - {form: āl, after: {class: past-a}}  # REVIEW: निघाला, मिळाला (ibid.)
+  - {form: il, after: {class: past-i}}  # REVIEW: पाहिला, राहिला (ibid.)
   - {form: l}
 - id: lexeme:puja
   pos: NOUN
@@ -1621,12 +1603,12 @@ lexemes:
   image: {file: ../../courses/images/book.svg, license: CC0-1.0, provenance: {author: 'llm:claude@mr-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
 - id: lexeme:rah
   pos: VERB
+  classes: [past-i]
   gloss: {en: 'to live, to stay'}
   notes: {en: 'राहिला: stayed. Deshpande & Salpekar (1991). REVIEW.'}
   form: rāh
   spelled: {mr-Deva/standard: [राहणे]}
   forms:
-  - {feats: {Tense: Past}, stem: rāhi, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
   - {feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, form: rāhā, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
   - {feats: {Number: Sing, Person: '1', Tense: Fut, VerbForm: Fin}, form: rāhīn, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
   - {feats: {Number: Sing, Person: '3', Tense: Fut, VerbForm: Fin}, form: rāhīl, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
@@ -1727,12 +1709,11 @@ lexemes:
   spelled: {mr-Deva/standard: [संध्याकाळी]}
 - id: lexeme:sang
   pos: VERB
+  classes: [past-it]
   gloss: {en: 'to tell, to say'}
   notes: {en: 'सांगितला: told. Deshpande & Salpekar (1991). REVIEW.'}
   form: sāṁg
   spelled: {mr-Deva/standard: [सांगणे]}
-  forms:
-  - {feats: {Tense: Past}, stem: sāṁgit, status: listed, statement: {author: 'llm:claude@mr-draft-v1', status: draft}}
 - id: lexeme:sat
   pos: NUM
   feats: {NumType: Card}

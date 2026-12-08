@@ -99,6 +99,11 @@ classes:
 - {id: mass, pos: NOUN, gloss: {en: 'a noun with no plural: a substance or a state (दूध, पाणी, भूक)'}, notes: {en: 'REVIEW: Dhongade & Wali (2009) p. 41: abstract nouns have no plural forms; पाणी''s plural is rare.'}}
 - {id: present-only, pos: AUX, gloss: {en: 'नाही, which has a present only (its past and future are नव्हता and नसेल)'}}
 - {id: copula, pos: AUX, gloss: {en: 'असणे, whose past stem होत- takes no -ल- (होता, होती)'}}
+- {id: past-it, pos: VERB, gloss: {en: 'a verb whose past takes -इत- before -ल- (सांगणे, सांगितला)'}, notes: {en: 'REVIEW: Dhongade & Wali (2009) p. 81: saŋ, mag, bәgh.'}}
+- {id: past-t, pos: VERB, gloss: {en: 'a verb in a vowel whose past takes -त- before -ल- (घेणे, घेतला)'}, notes: {en: 'REVIEW: Dhongade & Wali (2009) p. 81: dhu, ghe.'}}
+- {id: past-a, pos: VERB, gloss: {en: 'a verb whose past takes -आ- before -ल- (निघणे, निघाला; मिळणे, मिळाला)'}, notes: {en: 'REVIEW: Dhongade & Wali (2009) p. 81: nigh, miḷ, pәḷ, uḍ.'}}
+- {id: past-i, pos: VERB, gloss: {en: 'a verb whose past takes -इ- before -ल- (पाहणे, पाहिला; राहणे, राहिला)'}, notes: {en: 'REVIEW: Dhongade & Wali (2009) p. 81, where the -i- is optional (moh, toš, rah, pah); the course writes it.'}}
+- {id: helping-i, pos: VERB, gloss: {en: 'a verb whose stem takes i before an ending in a consonant (लिहिणे, लिहितो, लिहिला; लिहीन)'}, notes: {en: 'REVIEW: its imperative लिही and participle लिहीत are listed.'}}
 # Shown after a verb's lemma (docs/rules-design.md, stage 4): the past, he (गेला, केला), where the stem changes.
 principalParts:
   VERB: [{Gender: Masc, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}]
@@ -199,9 +204,17 @@ phonology:  # in order, each once over the whole form
 - {id: 'rule:mr-vowels', branch: aa, find: 'ā+ā', to: 'ā+'}
 - {id: 'rule:mr-vowels', branch: glide, find: '[ei]+ā', after: 'y', to: '+ā'}
 - {id: 'rule:mr-vowels', branch: glide, find: '[ei]+ā', to: '+_yā'}
+# u is v before ā (Dhongade & Wali 2009, pp. 27-28: भाऊ, भावाला; लाडू, लाडवाचा), and so is u between a vowel and a
+# consonant before ā (p. 28: पाऊस, पावसात). REVIEW: words from English keep it (गाऊन).
+- {id: 'rule:mr-vowels', branch: w, find: '[uū]+ā', to: 'v+ā'}
+- {id: 'rule:mr-vowels', branch: vuc, find: '[uū]', after: '{V}', before: '{C}+ā', to: 'v'}
 - {id: 'rule:mr-vowels', branch: participle, find: '{V}+a', to: '{V}+'}
 - {id: 'rule:mr-vowels', branch: y, find: 'y+_y', to: 'y+'}
 # s before the oblique's -या is ś, the glide gone (पैसा, पैशाला; कसा, कशाला: Dhongade & Wali 2009, p. 53).
 - {id: 'rule:mr-palatal', branch: s, find: 's+_y', to: 'ś+'}
+# and before the feminine's or the oblique's -ई (कसा, कशी; म्हैस, म्हशीचा: Dhongade & Wali 2009, p. 22). REVIEW.
+- {id: 'rule:mr-palatal', branch: i, find: 's+ī', to: 'ś+ī'}
+# A verb of the class helping-i takes i before an ending in a consonant (लिहिणे, लिहितो). REVIEW.
+- {id: 'rule:mr-helping-i', branch: i, when: {class: helping-i}, find: 'h+', before: '{C}', to: 'hi+'}
 # r not joined to the consonant before it, before -या, is the eyelash ra (दुसरा, दुसऱ्या), as the 1962 spelling rules write it. REVIEW.
 - {id: 'rule:mr-eyelash', branch: r, find: 'r+_y', after: ['{V}', '{C}'], to: 'ṟ+_y'}

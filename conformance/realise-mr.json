@@ -762,10 +762,9 @@
    "expected": {
     "ok": true,
     "value": {
-     "form": "pāhi+l+ā",
-     "status": "listed",
+     "form": "pāh+il+ā",
+     "status": "given",
      "steps": [],
-     "listed": "lexeme:pah|stem:pāhi",
      "morphs": [
       {
        "lexeme": "lexeme:pah",
@@ -1722,9 +1721,13 @@
     "ok": true,
     "value": {
      "form": "pāvs+ā=t",
-     "status": "listed",
-     "steps": [],
-     "listed": "lexeme:paus|stem:pāvs",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:mr-vowels",
+       "branch": "vuc"
+      }
+     ],
      "morphs": [
       {
        "lexeme": "lexeme:paus",
@@ -1748,7 +1751,7 @@
      "inflected": true
     }
    },
-   "note": "u07: पाऊस's oblique stem पावस- (its entry lists it)."
+   "note": "u07: पाऊस's oblique पावस-: u between a vowel and a consonant is v before ā (Dhongade & Wali 2009, p. 28)."
   },
   {
    "id": "realise/mr/noun/obl/invariable",
@@ -2238,9 +2241,13 @@
     "ok": true,
     "value": {
      "form": "lāḍv+ā",
-     "status": "listed",
-     "steps": [],
-     "listed": "lexeme:ladu|stem:lāḍv",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:mr-vowels",
+       "branch": "w"
+      }
+     ],
      "morphs": [
       {
        "lexeme": "lexeme:ladu",
@@ -2545,6 +2552,497 @@
     }
    },
    "note": "राहणे's future, he: राहील (listed; राहीन, राहील)."
+  },
+  {
+   "id": "realise/mr/verb/pst/sang",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:sang",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pst"
+     },
+     {
+      "lexeme": "lexeme:n"
+     },
+     {
+      "lexeme": "lexeme:3sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "sāṁg+itl+e",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:sang",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:pst",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:n",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:3sg",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Tense": "Past",
+      "VerbForm": "Fin",
+      "Gender": "Neut",
+      "Number": "Sing",
+      "Person": "3"
+     },
+     "inflected": true
+    }
+   },
+   "note": "सांगितले: a verb whose past takes -इत- (class past-it; Dhongade & Wali 2009, p. 81)."
+  },
+  {
+   "id": "realise/mr/verb/pst/ghe",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ghe",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pst"
+     },
+     {
+      "lexeme": "lexeme:m"
+     },
+     {
+      "lexeme": "lexeme:3sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ghe+tl+ā",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:ghe",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:pst",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:m",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:3sg",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Tense": "Past",
+      "VerbForm": "Fin",
+      "Gender": "Masc",
+      "Number": "Sing",
+      "Person": "3"
+     },
+     "inflected": true
+    }
+   },
+   "note": "घेतला: a verb whose past takes -त- (class past-t; Dhongade & Wali 2009, p. 81)."
+  },
+  {
+   "id": "realise/mr/verb/pst/nigh",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:nigh",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pst"
+     },
+     {
+      "lexeme": "lexeme:1pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "nigh+āl+o",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:nigh",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:pst",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:1pl",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Tense": "Past",
+      "VerbForm": "Fin",
+      "Number": "Plur",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "निघालो: a verb whose past takes -आ- (class past-a; Dhongade & Wali 2009, p. 81)."
+  },
+  {
+   "id": "realise/mr/verb/pst/mil",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mil",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pst"
+     },
+     {
+      "lexeme": "lexeme:f"
+     },
+     {
+      "lexeme": "lexeme:3sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "miḷ+āl+ī",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:mil",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:pst",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:f",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:3sg",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Tense": "Past",
+      "VerbForm": "Fin",
+      "Gender": "Fem",
+      "Number": "Sing",
+      "Person": "3"
+     },
+     "inflected": true
+    }
+   },
+   "note": "मिळाली: class past-a."
+  },
+  {
+   "id": "realise/mr/verb/prs/lih",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:lih",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:prs"
+     },
+     {
+      "lexeme": "lexeme:m"
+     },
+     {
+      "lexeme": "lexeme:3sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "lihi+t+o",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:mr-helping-i",
+       "branch": "i"
+      }
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:lih",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:prs",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:m",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:3sg",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Gender": "Masc",
+      "Number": "Sing",
+      "Person": "3"
+     },
+     "inflected": true
+    }
+   },
+   "note": "लिहितो: a stem that takes i before an ending in a consonant (class helping-i)."
+  },
+  {
+   "id": "realise/mr/verb/fut/lih-2sg",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:lih",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:fut"
+     },
+     {
+      "lexeme": "lexeme:2sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "lihi+śīl",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:mr-helping-i",
+       "branch": "i"
+      }
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:lih",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:fut",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:2sg",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Tense": "Fut",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "2"
+     },
+     "inflected": true
+    }
+   },
+   "note": "लिहिशील: class helping-i before -शील."
+  },
+  {
+   "id": "realise/mr/noun/dir-pl/mul",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:mul",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:dir.pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "mul+e",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:mr-shortening",
+       "branch": "u"
+      }
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:mul",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:dir.pl",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Gender": "Neut",
+      "Case": "Nom",
+      "Number": "Plur"
+     },
+     "inflected": true
+    }
+   },
+   "note": "मुले: ū short before an ending (class shortens), the neuter's -ए."
+  },
+  {
+   "id": "realise/mr/noun/obl-sg/ladu",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ladu",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:obl.sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "lāḍv+ā",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:mr-vowels",
+       "branch": "w"
+      }
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:ladu",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:obl.sg",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Gender": "Masc",
+      "Case": "Obl",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "लाडवा: ū is v before ā (Dhongade & Wali 2009, pp. 27-28)."
+  },
+  {
+   "id": "realise/mr/det/fem/kasa",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:kasa",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:f"
+     },
+     {
+      "lexeme": "lexeme:dir.sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "kaś+ī",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:mr-palatal",
+       "branch": "i"
+      }
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:kasa",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:f",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:dir.sg",
+       "written": true
+      }
+     ],
+     "feats": {
+      "PronType": "Int",
+      "Gender": "Fem",
+      "Case": "Nom",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "कशी: s is ś before the feminine's -ई (Dhongade & Wali 2009, p. 22)."
   }
  ]
 }
