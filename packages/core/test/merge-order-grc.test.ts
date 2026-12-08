@@ -65,7 +65,7 @@ it("puts every grc token's lexemes, picked in any order, back as the token write
   expect(wrong.slice(0, 20)).toEqual([]);
 });
 
-it("leaves the personal pronouns choosing their case, their number their own, and every other inflecting token merging", () => {
+it("leaves no inflecting token choosing a value: the personal pronouns merge their case, their number their own", () => {
   const choosing = new Set<string>();
   const visit = (node: unknown): void => {
     if (Array.isArray(node)) return node.forEach(visit);
@@ -75,5 +75,5 @@ it("leaves the personal pronouns choosing their case, their number their own, an
     Object.values(o).forEach(visit);
   };
   for (const unit of readdirSync(resolve(ROOT, "courses/grc/units"))) visit(read(`courses/grc/units/${unit}`));
-  expect([...choosing].sort()).toEqual(["ego", "hemeis", "hymeis", "sy"]);
+  expect([...choosing].sort()).toEqual([]);
 });
