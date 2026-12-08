@@ -750,6 +750,32 @@ type Marks = Annotated[
 ]
 
 
+type LeaveItem = Annotated[str, Field(pattern="^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$")]
+
+
+class UnmarkedItem(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    leave: Annotated[list[LeaveItem], Field(min_length=1)]
+    where: UdFeatures | None = None
+    beside: Literal[True] | None = None
+
+
+type Unmarked = Annotated[
+    list[UnmarkedItem],
+    Field(
+        description="In a phrase, values its host may leave unmarked (head-marking that is optional): each entry names features of `marks` (the word's own) the host need not take where the word has the values of `where`, its lexemes for them left out; with `beside`, only while the word itself stands (chg: a third person's -lAr left out, S 5.2.1, 6.3.1; a copula's person left out beside its subject pronoun, S 4.3.3: män bay). Read by core `phraseVariants`, the accept sets' variants.",
+        min_length=1,
+        title="Unmarked",
+    ),
+]
+"""
+In a phrase, values its host may leave unmarked (head-marking that is optional): each entry names features of `marks` (the word's own) the host need not take where the word has the values of `where`, its lexemes for them left out; with `beside`, only while the word itself stands (chg: a third person's -lAr left out, S 5.2.1, 6.3.1; a copula's person left out beside its subject pronoun, S 4.3.3: män bay). Read by core `phraseVariants`, the accept sets' variants.
+"""
+
+
 type OutsideItem = Annotated[
     str, Field(pattern="^(lexeme:\\S+|[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?)$")
 ]
@@ -4515,6 +4541,8 @@ class OrItem(BaseModel):
     as_: Annotated[UdFeatures | None, Field(alias="as")] = None
     brings: Annotated[list[Bring] | None, Field(min_length=1)] = None
     marks: Marks | None = None
+    drop: Literal[True] | None = None
+    unmarked: Unmarked | None = None
     stored: bool | None = None
 
 
@@ -4603,6 +4631,13 @@ class MergeOn(BaseModel):
         ),
     ] = None
     marks: Marks | None = None
+    drop: Annotated[
+        Literal[True] | None,
+        Field(
+            description="In a phrase, the word may be left out where its host still marks one of its values (pro-drop: chg's subject pronoun beside a verb or a copula that says its person, Schluessel 2018 S 4.3.3; never beside a predicate that marks nothing: män bay). Read by core `phraseVariants`, the accept sets' variants."
+        ),
+    ] = None
+    unmarked: Unmarked | None = None
     at: Annotated[
         Literal["before", "after"] | None,
         Field(

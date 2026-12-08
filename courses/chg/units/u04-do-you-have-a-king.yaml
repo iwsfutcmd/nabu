@@ -22,7 +22,7 @@ sentences:
     chg-Arab/standard:
       text: من تورکمن.
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: تورکمن, lexemes: [{lexeme: turk, surface: تورک, base: true}, {lexeme: nom}, {lexeme: cop.1s, surface: من}], readings: {schluessel: Türkmän}}]
-      reverse: "[من] (تورکمن|ترکمن)\n[من] (تورک\u200cدورمن|ترک\u200cدورمن)"
+      reverse: "[من] (تورکمن|ترکمن)\n[من] (تورک\u200cدورمن|ترک\u200cدورمن)\nمن تورک"
   translations:
     en: I am a Turk.
 - id: s.04.2
@@ -31,7 +31,7 @@ sentences:
     chg-Arab/standard:
       text: بیز تورکمیز.
       tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: تورکمیز, lexemes: [{lexeme: turk, surface: تورک, base: true}, {lexeme: nom}, {lexeme: cop.1p, surface: میز}], readings: {schluessel: Türkmiz}}]
-      reverse: "[بیز] (تورکمیز|ترکمیز)\n[بیز] (تورک\u200cدورمیز|ترک\u200cدورمیز)"
+      reverse: "[بیز] (تورکمیز|ترکمیز)\n[بیز] (تورک\u200cدورمیز|ترک\u200cدورمیز)\nبیز تورک\nبیزلار تورکمیز\nبیزلار تورک"
   translations:
     en: We are Turks.
 - id: s.04.3
@@ -40,7 +40,7 @@ sentences:
     chg-Arab/standard:
       text: من مسلمانمن.
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: مسلمانمن, lexemes: [{lexeme: musulman, surface: مسلمان, base: true}, {lexeme: nom}, {lexeme: cop.1s, surface: من}], readings: {schluessel: musulmānmän}}]
-      reverse: "[من] مسلمانمن\n[من] مسلمان\u200cدورمن"
+      reverse: "[من] مسلمانمن\n[من] مسلمان\u200cدورمن\nمن مسلمان"
   translations:
     en: I am a Muslim.
 - id: s.04.4
@@ -65,6 +65,7 @@ sentences:
         [سن] ملاسن
         [سیزلار] ملاسیزلار
         [سیز] ملادورسیز
+        سیز ملا
   translations:
     en: You are a mullah.
 - id: s.04.6
@@ -87,6 +88,7 @@ sentences:
       reverse: |-
         [سن] (یکیتسن|ییکیتسن)
         [سیز] (یکیتسیز|ییکیتسیز)
+        سن یکیت
   translations:
     en: You are a young man.
 - id: s.04.8
@@ -100,6 +102,7 @@ sentences:
       reverse: |-
         [سیزلار] مسلمانسیزلار
         [سیز] مسلمانسیز
+        سیزلار مسلمان
   translations:
     en: You are Muslims.
 - id: s.04.9
@@ -117,7 +120,9 @@ sentences:
     chg-Arab/standard:
       text: من قیز ایماسمن.
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: قیز, lexemes: [{lexeme: qiz, base: true}, {lexeme: nom}], readings: {schluessel: qiz}}, {surface: ایماسمن, lexemes: [{lexeme: emas, surface: ایماس, base: true}, {lexeme: cop.1s, surface: من}], readings: {schluessel: emäsmän}}]
-      reverse: '[من] (قیز|قز) (ایماسمن|ایرماسمن)'
+      reverse: |-
+        [من] (قیز|قز) (ایماسمن|ایرماسمن)
+        من قیز ایماس
   translations:
     en: I am not a (girl|daughter).
 - id: s.04.11
@@ -126,7 +131,11 @@ sentences:
     chg-Arab/standard:
       text: بیز کچیک ایماسمیز.
       tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: کچیک, lexeme: kichik, readings: {schluessel: kičik}}, {surface: ایماسمیز, lexemes: [{lexeme: emas, surface: ایماس, base: true}, {lexeme: cop.1p, surface: میز}], readings: {schluessel: emäsmiz}}]
-      reverse: '[بیز] (کچیک|کیچیک) (ایماسمیز|ایرماسمیز)'
+      reverse: |-
+        [بیز] (کچیک|کیچیک) (ایماسمیز|ایرماسمیز)
+        بیز کچیک ایماس
+        بیزلار کچیک ایماسمیز
+        بیزلار کچیک ایماس
   translations:
     en: We are not (small|little|young).
 - id: s.04.12
@@ -190,6 +199,7 @@ sentences:
         [سیز] ملاموسیز
         [سن] ملاموسن
         [سیزلار] ملاموسیزلار
+        سیز ملامو
   translations:
     en: Are you a mullah?
 - id: s.04.18
@@ -224,7 +234,9 @@ sentences:
     chg-Arab/standard:
       text: من یکیتمنمو؟
       tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: یکیتمنمو, lexemes: [{lexeme: yigit, surface: یکیت, base: true}, {lexeme: nom}, {lexeme: cop.1s, surface: من}, {lexeme: q, surface: مو}], readings: {schluessel: yigitmänmu}}]
-      reverse: '[من] (یکیتمنمو|ییکیتمنمو)'
+      reverse: |-
+        [من] (یکیتمنمو|ییکیتمنمو)
+        من یکیتمو
   translations:
     en: Am I a young man?
 - id: s.04.21
@@ -424,7 +436,9 @@ sentences:
     chg-Arab/standard:
       text: بیز انی بیلماسمیز.
       tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: انی, lexemes: [{lexeme: ul, surface: ا, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: ani}}, {surface: بیلماسمیز, lexemes: [{lexeme: bil, surface: بیل, base: true}, {lexeme: aor-neg, surface: ماس}, {lexeme: p1p, surface: میز}], readings: {schluessel: bilmäsmiz}}]
-      reverse: '[بیز] انی بیلماسمیز'
+      reverse: |-
+        [بیز] انی بیلماسمیز
+        بیزلار انی بیلماسمیز
   translations:
     en: We (do not|don't) know (that|it).
 - id: s.04.41

@@ -230,9 +230,32 @@ lexemes where it does (a ZWNJ before -lAr, -mu before the person: the course's c
 lists them, each with the lexemes the sentence's place has not taught yet and the course's own sentence where the swap
 makes one. Nothing is written into the course or the bundle yet.
 
-On 2026-12-08: 1,682 sentences composed from 242; 1,595 are not the course's own, and 1,405 of them need nothing untaught
-at their place (1,280 distinct texts). Seven are written as the course writes a word that core spells otherwise
-(kördi·lär, čiqti, kätämusän): the review list.
+On 2026-12-08: 1,682 sentences composed from 242; 1,590 are not the course's own, and 1,400 of them need nothing untaught
+at their place (1,270 distinct texts). Seven are written as the course writes a word that core spells otherwise
+(kördi·lär, čiqti, kätämusän): the review list. A sentence's spellings are counted from sentences only: story lines keep
+their manuscripts' (جقتی beside the sentences' چیقتی).
+
+## Accept sets by rule (2026-12-08)
+
+Step 3 of recombination. What the subject rules leave open is data in language.yaml (`drop`, `unmarked` on a part of
+speech's `on`; schemas/common.schema.json `Unmarked`), read by core `phraseVariants` (core-cli `phrase-variants`), never
+listed by hand:
+
+- a subject pronoun may be left out where its verb or copula still marks one of its values (`drop`; S 4.3.3): bardim,
+  ini·män; never beside a predicate that marks nothing (män ini stays whole);
+- a third person plural's -lAr may be left out on the verb or the copula (`unmarked: [{leave: [Number], where: {Person:
+  '3', Number: Plur}}]`; S 5.2.1, 6.3.1), a noun subject's too (atlar qildi);
+- a copula's person may be left out beside its subject pronoun, for the first and second persons and the third plural
+  (`beside: true`; S 4.3.3: män bay), never with the pronoun gone, never beside ul (ul ini reads "that brother");
+- a pronoun of the same part of speech, values and glosses may stand for the subject (biz, bizlär).
+
+Each variant is made by the one merge (the head's lexemes for what it leaves unmarked taken away and not found again).
+A composed sentence's accept set is its text and its variants (`nabu compose` lists them, 3,121 on 2026-12-08). The
+compiler asks the same of every authored sentence (`grading.variant-missing`, an error): its `reverse` must take each
+variant, written as the course's sentences write the changed word, and checked only where core spells the word it
+replaces as the sentence does. `nabu variants ../courses/chg --write` adds what is missing to the reverse sets; on
+2026-12-08 it added 47 variants to 33 sentences, which the first pass's script (2026-12-07) had missed: pronouns inside
+groups and brackets (`[من]`, `(اولار|الار)`), and bizlär for biz. Every rule is REVIEW.
 
 ## Counts
 

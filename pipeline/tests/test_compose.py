@@ -1,9 +1,11 @@
 """Sentences composed from chg's own: a subject swapped, its head made again by the merge
-(nabu.compose over core-cli `find-heads`, `phrase-swaps` and `spell`)."""
+(nabu.compose over core-cli `find-heads`, `phrase-swaps`, `phrase-variants` and `spell`)."""
 
 from __future__ import annotations
 
-from nabu.compose import Composed, compose
+import yaml
+
+from nabu.compose import Composed, add_to_reverse, compose, respell
 
 from .conftest import CoreCli, compiled_course
 
@@ -43,3 +45,32 @@ def test_what_the_course_already_has_or_has_not_taught(core_cli: CoreCli) -> Non
 def test_a_reflexive_is_not_swapped(core_cli: CoreCli) -> None:
     # ul öz kitābini oqudi (s.09.9): öz agrees with its subject.
     assert not any(item == "s.09.9" for item, _ in _chg(core_cli))
+
+
+def test_a_composed_sentence_has_its_variants(core_cli: CoreCli) -> None:
+    made = _chg(core_cli)
+    # ular yaḫši·durlar (s.cf01.15) with siz: yaḫšisiz, never yaḫšisizlär (the plural copula goes
+    # with ular); the subject left out, or the copula beside it.
+    siz = made[("s.cf01.15", "siz")]
+    assert siz.text == "سیز یخشیسیز."
+    assert siz.variants == ["سیز یخشی.", "یخشیسیز."]
+    # män kättim with ular: the pronoun, -lAr or both left out.
+    assert made[("s.cf07.1", "ular")].variants == ["اولار کتتی.", "کتتیلار.", "کتتی."]
+
+
+def test_respell_leaves_a_word_out_with_its_space() -> None:
+    text, surfaces = "اولار شهردین چیقتیلار.", ["اولار", "شهردین", "چیقتیلار"]
+    assert respell(text, surfaces, {1: None}) == "شهردین چیقتیلار."
+    assert respell(text, surfaces, {3: None}) == "اولار شهردین."
+    assert respell(text, surfaces, {3: "چیقتی"}) == "اولار شهردین چیقتی."
+    assert respell(text, ["nowhere"], {}) is None
+
+
+def test_a_variant_joins_its_reverse_set() -> None:
+    unit = 'x:\n  forms:\n    o:\n      text: "a b."\n      reverse: "a b\\nb"\n  next: 1\n'
+    out = add_to_reverse(unit, 5, ["a c.", "b."])
+    # Without the sentence's full stop, which the set's first line lacks; b is there already.
+    assert yaml.safe_load(out) == {
+        "x": {"forms": {"o": {"text": "a b.", "reverse": "a b\nb\na c"}}, "next": 1}
+    }
+    assert add_to_reverse(unit, 5, ["b."]) == unit

@@ -1,5 +1,5 @@
 {
- "$comment": "Chaghatay subjects marking their person and number on their verb or predicate (merging across words, `marks`), subjects found by the merge in course sentences (`find-heads`) and swapped (`phrase-swaps`); docs/rules/chg-phrases.md, written with these by packages/core/scripts/chg-phrases.ts. Every form is REVIEW.",
+ "$comment": "Chaghatay subjects marking their person and number on their verb or predicate (merging across words, `marks`), subjects found by the merge in course sentences (`find-heads`), swapped (`phrase-swaps`), and left out or left unmarked (`phrase-variants`); docs/rules/chg-phrases.md, written with these by packages/core/scripts/chg-phrases.ts. Every form is REVIEW.",
  "vectors": [
   {
    "id": "realise/chg/phrase/past/man",
@@ -3447,6 +3447,601 @@
     "value": []
    },
    "note": "s.09.9: a reflexive: no swap."
+  },
+  {
+   "id": "phrase-variants/chg/drop-verb",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:man",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:past"
+       },
+       {
+        "lexeme": "lexeme:pp1s"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "dropped": [
+       1
+      ],
+      "left": [],
+      "alike": [],
+      "words": [
+       {
+        "n": 2,
+        "realisation": {
+         "form": "kät+Di+m"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "*man,nom>2:nsubj *kat,past,pp1s: a verb's ending says I."
+  },
+  {
+   "id": "phrase-variants/chg/lar-verb",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ular",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:qil",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:past"
+       },
+       {
+        "lexeme": "lexeme:p3"
+       },
+       {
+        "lexeme": "lexeme:p3pl"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "dropped": [],
+      "left": [
+       {
+        "n": 1,
+        "features": [
+         "Number"
+        ]
+       }
+      ],
+      "alike": [],
+      "words": [
+       {
+        "n": 1,
+        "realisation": {
+         "form": "ula̩r"
+        }
+       },
+       {
+        "n": 2,
+        "realisation": {
+         "form": "qï̩l+Di"
+        }
+       }
+      ]
+     },
+     {
+      "dropped": [
+       1
+      ],
+      "left": [],
+      "alike": [],
+      "words": [
+       {
+        "n": 2,
+        "realisation": {
+         "form": "qï̩l+Di+lAr"
+        }
+       }
+      ]
+     },
+     {
+      "dropped": [
+       1
+      ],
+      "left": [
+       {
+        "n": 1,
+        "features": [
+         "Number"
+        ]
+       }
+      ],
+      "alike": [],
+      "words": [
+       {
+        "n": 2,
+        "realisation": {
+         "form": "qï̩l+Di"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "*ular,nom>2:nsubj *qil,past,p3,p3pl: they: the pronoun, -lAr or both left out."
+  },
+  {
+   "id": "phrase-variants/chg/noun-lar",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:at",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:qil",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:past"
+       },
+       {
+        "lexeme": "lexeme:p3"
+       },
+       {
+        "lexeme": "lexeme:p3pl"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "dropped": [],
+      "left": [
+       {
+        "n": 1,
+        "features": [
+         "Number"
+        ]
+       }
+      ],
+      "alike": [],
+      "words": [
+       {
+        "n": 1,
+        "realisation": {
+         "form": "a̴ṭ+lAr"
+        }
+       },
+       {
+        "n": 2,
+        "realisation": {
+         "form": "qï̩l+Di"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "*at,pl,nom>2:nsubj *qil,past,p3,p3pl: a noun subject: -lAr left out, the noun stays."
+  },
+  {
+   "id": "phrase-variants/chg/copula-1s",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:man",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ini",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       },
+       {
+        "lexeme": "lexeme:cop.1s"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "dropped": [],
+      "left": [
+       {
+        "n": 1,
+        "features": [
+         "Person",
+         "Number"
+        ]
+       }
+      ],
+      "alike": [],
+      "words": [
+       {
+        "n": 1,
+        "realisation": {
+         "form": "män"
+        }
+       },
+       {
+        "n": 2,
+        "realisation": {
+         "form": "ini"
+        }
+       }
+      ]
+     },
+     {
+      "dropped": [
+       1
+      ],
+      "left": [],
+      "alike": [],
+      "words": [
+       {
+        "n": 2,
+        "realisation": {
+         "form": "ini+mä̦n"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "*man,nom>2:nsubj *ini,nom,cop.1s: a copula: the pronoun or the copula left out, never both."
+  },
+  {
+   "id": "phrase-variants/chg/copula-3pl",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ular",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:yakhshi",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dur"
+       },
+       {
+        "lexeme": "lexeme:cop.pl"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "dropped": [],
+      "left": [
+       {
+        "n": 1,
+        "features": [
+         "Number"
+        ]
+       }
+      ],
+      "alike": [],
+      "words": [
+       {
+        "n": 1,
+        "realisation": {
+         "form": "ula̩r"
+        }
+       },
+       {
+        "n": 2,
+        "realisation": {
+         "form": "yaḫši+·dur"
+        }
+       }
+      ]
+     },
+     {
+      "dropped": [],
+      "left": [
+       {
+        "n": 1,
+        "features": [
+         "Person",
+         "Number"
+        ]
+       }
+      ],
+      "alike": [],
+      "words": [
+       {
+        "n": 1,
+        "realisation": {
+         "form": "ula̩r"
+        }
+       },
+       {
+        "n": 2,
+        "realisation": {
+         "form": "yaḫši"
+        }
+       }
+      ]
+     },
+     {
+      "dropped": [
+       1
+      ],
+      "left": [],
+      "alike": [],
+      "words": [
+       {
+        "n": 2,
+        "realisation": {
+         "form": "yaḫši+·dur+lAr"
+        }
+       }
+      ]
+     },
+     {
+      "dropped": [
+       1
+      ],
+      "left": [
+       {
+        "n": 1,
+        "features": [
+         "Number"
+        ]
+       }
+      ],
+      "alike": [],
+      "words": [
+       {
+        "n": 2,
+        "realisation": {
+         "form": "yaḫši+·dur"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "*ular,nom>2:nsubj *yakhshi,dur,cop.pl: a third person's copula."
+  },
+  {
+   "id": "phrase-variants/chg/no-copula",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:man",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ini",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": []
+   },
+   "note": "*man,nom>2:nsubj *ini,nom: no copula: nothing marked, nothing left out."
+  },
+  {
+   "id": "phrase-variants/chg/biz",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:biz",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:past"
+       },
+       {
+        "lexeme": "lexeme:pp1p"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "dropped": [],
+      "left": [],
+      "alike": [
+       {
+        "n": 1,
+        "lexeme": "lexeme:bizlar"
+       }
+      ],
+      "words": [
+       {
+        "n": 1,
+        "realisation": {
+         "form": "bi̩zlä̩r"
+        }
+       },
+       {
+        "n": 2,
+        "realisation": {
+         "form": "kät+Du+K"
+        }
+       }
+      ]
+     },
+     {
+      "dropped": [
+       1
+      ],
+      "left": [],
+      "alike": [],
+      "words": [
+       {
+        "n": 2,
+        "realisation": {
+         "form": "kät+Du+K"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "*biz,nom>2:nsubj *kat,past,pp1p: biz or bizlär."
   }
  ]
 }

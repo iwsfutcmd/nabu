@@ -77,12 +77,21 @@ phrase:
       pos: [VERB, AUX]
       lacks: ['Person[subj]']
       marks: {Person: Person, Number: Number, Polite: Polite}
+      drop: true
+      unmarked:
+      - {leave: [Number], where: {Person: '3', Number: Plur}}
       or:
       - rel: nsubj
         as: {Case: Nom}
         pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV, AUX]
         marks: {Person: 'Person[subj]', Number: 'Number[subj]'}
-    notes: {en: 'A subject pronoun stands before its verb or predicate and marks its person and number on it: män bardim, sän bardiŋ, ular bardilar; män Türkmän, ular yaḫši·durlar.'}
+        drop: true
+        unmarked:
+        - {leave: [Number], where: {Person: '3', Number: Plur}}
+        - {leave: [Person, Number], where: {Person: '1'}, beside: true}
+        - {leave: [Person, Number], where: {Person: '2'}, beside: true}
+        - {leave: [Person, Number], where: {Person: '3', Number: Plur}, beside: true}
+    notes: {en: 'A subject pronoun stands before its verb or predicate and marks its person and number on it: män bardim, sän bardiŋ, ular bardilar; män Türkmän, ular yaḫši·durlar. It may be left out where its verb or copula says its person (bardim; chg is pro-drop, S 4.3.3); a third person''s -lAr may be left out (ular bardi, S 5.2.1, 6.3.1), and a copula''s person beside the pronoun (män bay, S 4.3.3).'}
   NOUN:
     'on':
       rel: nsubj
@@ -91,11 +100,15 @@ phrase:
       pos: [VERB, AUX]
       lacks: ['Person[subj]']
       marks: {Person: Person, Number: Number}
+      unmarked:
+      - {leave: [Number], where: {Person: '3', Number: Plur}}
       or:
       - rel: nsubj
         as: {Case: Nom}
         pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV, AUX]
         marks: {Person: 'Person[subj]', Number: 'Number[subj]'}
+        unmarked:
+        - {leave: [Number], where: {Person: '3', Number: Plur}}
     realises: {Person: '3'}
     notes: {en: 'A noun heads a third person''s phrase: as a subject it marks the third person on its verb or predicate, and the plural where it is plural (atlar bardilar).'}
   PROPN:
@@ -106,11 +119,15 @@ phrase:
       pos: [VERB, AUX]
       lacks: ['Person[subj]']
       marks: {Person: Person, Number: Number}
+      unmarked:
+      - {leave: [Number], where: {Person: '3', Number: Plur}}
       or:
       - rel: nsubj
         as: {Case: Nom}
         pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV, AUX]
         marks: {Person: 'Person[subj]', Number: 'Number[subj]'}
+        unmarked:
+        - {leave: [Number], where: {Person: '3', Number: Plur}}
     realises: {Person: '3'}
     notes: {en: 'A name, as a noun: Bābur bardi.'}
 labels:

@@ -152,8 +152,15 @@ own:
       form: I
       class: defective
       vowels:
+        past: a
         present: a
       template: 1َ2َا
+    - id: perfect
+      form: I
+      class: defective
+      vowels:
+        past: i
+      template: 1ِ2ِي
     - id: perfect-short
       form: I
       template: 1{past}2{past}3
@@ -348,6 +355,63 @@ own:
       form: VIII
       class: defective
       template: 1ْتِ2ِي
+    - id: colour
+      form: colour
+      feats:
+        Gender: Masc
+        Number: Sing
+      template: أَ1ْ2َ3
+    - id: colour
+      form: colour
+      feats:
+        Gender: Fem
+        Number: Sing
+      template: 1َ2ْ3َا
+    - id: colour
+      form: colour
+      feats:
+        Number: Plur
+      template: 1ُ2ْ3
+    - id: colour
+      form: colour
+      class: hollow
+      radical: 2
+      in: '[و]'
+      feats:
+        Number: Plur
+      template: 1ُو3
+    - id: colour
+      form: colour
+      class: hollow
+      radical: 2
+      in: '[ي]'
+      feats:
+        Number: Plur
+      template: 1ِي3
+    - id: fe3le
+      form: fe3le
+      template: "1ِ2ْ3\u065cة"
+    - id: fe3le
+      form: fe3le
+      feats:
+        Number: Plur
+      template: 1ِ2َ3
+    - id: fa3lal
+      form: fa3lal
+      template: 1َ2ْ3َ4
+    - id: fa3lal
+      form: fa3lal
+      feats:
+        Number: Plur
+      template: "1َ2\u065cا3ِ4"
+    - id: mef3al
+      form: mef3al
+      template: "مِ1ْ2\u065cا3"
+    - id: mef3al
+      form: mef3al
+      feats:
+        Number: Plur
+      template: "مْ1\u065cا2ِي3"
     phonology:
     - id: rule:apc-article
       branch: sun
@@ -438,7 +502,9 @@ own:
     - id: rule:apc-syncope
       branch: vowel
       find: '{L}{IU}{L}{W}+'
-      after: .*
+      after:
+      - .*+?.*
+      - '#.{V}'
       to: '{L}ْ{L}{W}+'
     - id: rule:apc-syncope
       branch: she

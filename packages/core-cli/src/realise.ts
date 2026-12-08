@@ -11,7 +11,7 @@
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { compileLanguage, findHeads, paradigm, realise, realisePhrase, realiseToken, swapsAt, type CompiledLanguage, type PhraseWord, type WrittenLexeme } from "@nabu/core/lexicon";
+import { compileLanguage, findHeads, paradigm, realise, phraseVariants, realisePhrase, realiseToken, swapsAt, type CompiledLanguage, type PhraseWord, type WrittenLexeme } from "@nabu/core/lexicon";
 import type { LanguageDeclaration, Lexicon, UdFeatures } from "@nabu/schema";
 import { Ajv2020, type ValidateFunction } from "ajv/dist/2020.js";
 import { parse } from "yaml";
@@ -159,6 +159,8 @@ export const REALISE_OPS: Readonly<Record<string, (args: Args) => unknown>> = {
     if (typeof a["n"] !== "number") throw new Error('"n" must be a word\'s n');
     return swapsAt(languageOf(a), phraseWords(a), a["n"], options(a));
   },
+  /** Every other way the phrase may be said by its hosts' `drop` and `unmarked` (and a lexeme of the same grammar and meaning), each as the merge makes it (`words` with their relations). */
+  "phrase-variants": (a) => phraseVariants(languageOf(a), phraseWords(a), options(a)),
   /** A lexeme in each of `cells` (`strict: true`: as the bundle's paradigms list them, a cell no exponent names is no-rule). */
   paradigm: (a) => {
     const cells = a["cells"];

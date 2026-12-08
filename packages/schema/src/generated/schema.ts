@@ -276,6 +276,22 @@ export type FeatureValueId = string;
  */
 export type ConceptId = string;
 /**
+ * In a phrase, values its host may leave unmarked (head-marking that is optional): each entry names features of `marks` (the word's own) the host need not take where the word has the values of `where`, its lexemes for them left out; with `beside`, only while the word itself stands (chg: a third person's -lAr left out, S 5.2.1, 6.3.1; a copula's person left out beside its subject pronoun, S 4.3.3: män bay). Read by core `phraseVariants`, the accept sets' variants.
+ *
+ * @minItems 1
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "Unmarked".
+ */
+export type Unmarked = readonly {
+  /**
+   * @minItems 1
+   */
+  readonly leave: readonly string[];
+  readonly where?: UdFeatures1;
+  readonly beside?: true;
+}[];
+/**
  * A word's lexical features as Universal Dependencies spells them, feature name to value (ADR 0132): NounType Clf for a classifier, PronType Dem, PartType Mod. Inflection is not here: it is the token's form signature. A word question offers only words with the answer's features, exactly.
  */
 export type UdFeatures3 = Readonly<Record<string, string>>;
@@ -997,6 +1013,7 @@ export interface NabuSchemaIndex {
   readonly ConceptId: ConceptId;
   readonly RegisterId: RegisterId;
   readonly Marks: Marks;
+  readonly Unmarked: Unmarked;
   readonly MergeOn: MergeOn;
   readonly UdRelation: UdRelation;
   readonly Skill: Skill;
@@ -2650,6 +2667,8 @@ export interface MergeOn {
      */
     readonly brings?: readonly string[];
     readonly marks?: Marks;
+    readonly drop?: true;
+    readonly unmarked?: Unmarked;
     readonly stored?: boolean;
   }[];
   /**
@@ -2670,6 +2689,11 @@ export interface MergeOn {
    */
   readonly brings?: readonly string[];
   readonly marks?: Marks;
+  /**
+   * In a phrase, the word may be left out where its host still marks one of its values (pro-drop: chg's subject pronoun beside a verb or a copula that says its person, Schluessel 2018 S 4.3.3; never beside a predicate that marks nothing: män bay). Read by core `phraseVariants`, the accept sets' variants.
+   */
+  readonly drop?: true;
+  readonly unmarked?: Unmarked;
   /**
    * Which side of its base it stands (a prefix or proclitic before, a suffix, ending or zero morpheme after): merged on the other side it is an error.
    */
