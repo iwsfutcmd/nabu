@@ -1670,7 +1670,7 @@ export const TranscribeView = (props: Props<Transcribe>): JSX.Element => {
   );
 };
 
-// ------------------------------------------------------------------------------------ composed sentences (ADR 0170)
+// ------------------------------------------------------------------------------------ composed sentences (ADR 0171)
 
 /**
  * A transformation: the sentence the course writes, what it means and its word to change marked, then what the
@@ -1735,7 +1735,7 @@ const GlossedWordView = ({ word }: { readonly word: ComposeGloss["glosses"][numb
 );
 
 /**
- * A composed sentence asked by its glosses (glosses stand in for a translation, ADR 0170): its words in its own
+ * A composed sentence asked by its glosses (glosses stand in for a translation, ADR 0171): its words in its own
  * order and direction, each by its lexemes' meanings and labels; the learner types the sentence. No clip.
  */
 export const ComposeGlossView = (props: Props<ComposeGloss>): JSX.Element => {

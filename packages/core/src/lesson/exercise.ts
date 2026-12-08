@@ -43,7 +43,7 @@ export type TemplateId =
   // A word and its parts (ADR 0152): built from them, and taken apart.
   | "parts-whole"
   | "whole-parts"
-  // Sentences composed by the rules (ADR 0170): one changed, and one asked by its words' glosses.
+  // Sentences composed by the rules (ADR 0171): one changed, and one asked by its words' glosses.
   | "transform"
   | "compose-gloss";
 
@@ -393,7 +393,7 @@ export interface WholeParts extends Common {
 }
 
 /**
- * A transformation (ADR 0170): a sentence of the course, what it means, and who or what it is now about (a
+ * A transformation (ADR 0171): a sentence of the course, what it means, and who or what it is now about (a
  * lexeme the rules put in place of one of its words, by its gloss). The learner types the sentence the rules
  * then make: the word put in, and its head made again (män kättim → siz kättiŋiz).
  */
@@ -418,13 +418,13 @@ export interface Transform extends Common {
   readonly changed: readonly number[];
 }
 
-/** A word of a sentence by its glosses (ADR 0170): each piece's, in the word's order, a bound lexeme by its label. */
+/** A word of a sentence by its glosses (ADR 0171): each piece's, in the word's order, a bound lexeme by its label. */
 export interface GlossedWord {
   readonly pieces: readonly { readonly gloss: readonly LeipzigPiece[]; readonly clitic?: true | undefined }[];
 }
 
 /**
- * A composed sentence asked by its words' glosses (ADR 0170: glosses stand in for a translation): each word in
+ * A composed sentence asked by its words' glosses (ADR 0171: glosses stand in for a translation): each word in
  * the sentence's order, glossed as the Leipzig line glosses it. The learner types the sentence.
  */
 export interface ComposeGloss extends Common {

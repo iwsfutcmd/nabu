@@ -1010,7 +1010,7 @@ def compile_course(
     _forms(ctx, compiled)
     sites = _token_forms(ctx, units, compiled)
     _variant_accepts(ctx, units, compiled)
-    # ---- sentences composed by the rules (ADR 0170), where the course composes
+    # ---- sentences composed by the rules (ADR 0171), where the course composes
     from nabu.compiler.composed import compose_into
 
     compiled.units = compose_into(ctx, units, compiled, taught, list(course.orthographies))

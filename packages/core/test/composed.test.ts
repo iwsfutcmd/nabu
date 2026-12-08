@@ -1,5 +1,5 @@
 /**
- * Sentences composed by the rules (ADR 0170): chg ships them in its bundle, and two cards ask them. A
+ * Sentences composed by the rules (ADR 0171): chg ships them in its bundle, and two cards ask them. A
  * transformation shows the course's sentence and asks it again about another word; a gloss card shows the composed
  * sentence's words by their glosses. Both are graded by the composed sentence's accept set and credit only what the
  * change makes (the transformation) or every word typed (the gloss card). A course that has not switched them on

@@ -22,7 +22,7 @@ Three directories, one per file a bundle has (`schemas/bundle.schema.json`):
 - `bundle-unit/`: a unit's file (`BundleUnit`).
   - `valid/es.json`: tokens list the lexemes they write; a sentence lists the parts it can show.
   - `valid/chg-alphabet.json`: a script node's letters are the one thing a unit defines.
-  - `valid/chg-composed.json`: sentences the rules composed from s.cf07.1, its subject swapped (ADR 0170).
+  - `valid/chg-composed.json`: sentences the rules composed from s.cf07.1, its subject swapped (ADR 0171).
   - `invalid/kcs-in-a-unit.json`: a unit defines no lexemes.
   - `invalid/sentence-with-kcs.json`: a sentence lists parts.
   - `invalid/persons-beside-tags.json`: who speaks is a tag (ADR 0147).

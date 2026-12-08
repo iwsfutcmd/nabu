@@ -72,10 +72,10 @@ export const PARTS: ReadonlySet<TemplateId> = new Set<TemplateId>(["parts-whole"
  */
 export const partsExclusions = (course: CourseView): ReadonlySet<TemplateId> => (course.wordParts === true ? new Set() : PARTS);
 
-/** The cards that ask a sentence composed by the rules (ADR 0170). */
+/** The cards that ask a sentence composed by the rules (ADR 0171). */
 export const COMPOSED: ReadonlySet<TemplateId> = new Set<TemplateId>(["transform", "compose-gloss"]);
 
-/** The composed-sentence cards, unless the course switched them on (ADR 0170, `composed`). */
+/** The composed-sentence cards, unless the course switched them on (ADR 0171, `composed`). */
 export const composedExclusions = (course: CourseView): ReadonlySet<TemplateId> => (course.composed === true ? new Set() : COMPOSED);
 
 /** Everything the course itself rules out: its facets' exclusions, its voice's, and the parts and composed cards it has not switched on. */

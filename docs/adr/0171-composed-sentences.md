@@ -1,4 +1,4 @@
-# 0170. Sentences composed by the rules, and two cards that ask them
+# 0171. Sentences composed by the rules, and two cards that ask them
 
 - Status: Proposed
 - Date: 2026-12-08

@@ -64,7 +64,7 @@ export const askedParts = (ex: Exercise): readonly PartId[] | undefined => {
   // Its other lexemes (its base, a clitic, an article) are given: the card shows each as the course
   // cites it, with what it means, so the answer says nothing of them.
   if (ex.template === "parts-whole") return formsOf(ex.wordParts, new Set(ex.parts));
-  // A transformation (ADR 0170) shows its sentence: it asks only the words the change makes, the lexeme put in and
+  // A transformation (ADR 0171) shows its sentence: it asks only the words the change makes, the lexeme put in and
   // its head made again (their lexemes, those merged into a base too, of what the sentence teaches).
   if (ex.template === "transform") {
     const taught = new Set(ex.parts);

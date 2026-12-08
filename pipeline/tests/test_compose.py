@@ -77,7 +77,7 @@ def test_a_variant_joins_its_reverse_set() -> None:
 
 
 def test_composed_sentences_ship_in_their_units(core_cli: CoreCli) -> None:
-    # chg composes (course.yaml `composed`, ADR 0170): män kättim (s.cf07.1) with siz.
+    # chg composes (course.yaml `composed`, ADR 0171): män kättim (s.cf07.1) with siz.
     _diags, compiled = compiled_course(core_cli, "chg")
     assert compiled is not None
     composed = {c.id: c for unit in compiled.units for c in unit.composed or []}

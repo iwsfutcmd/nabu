@@ -1,5 +1,5 @@
 /**
- * The cards on sentences composed by the rules (ADR 0170), as chg's lesson player renders them: a transformation
+ * The cards on sentences composed by the rules (ADR 0171), as chg's lesson player renders them: a transformation
  * marks the word to change and names what the sentence is now about; a gloss card lists the composed sentence's
  * words by their glosses, in the sentence's direction. Neither has a clip: the composed sentence has none, and the
  * sentence a transformation shows is not its answer.

@@ -1,0 +1,145 @@
+# 0170. Lexemes made of lexemes: store as little as we can, derive as much as we can
+
+- Status: Proposed
+- Date: 2026-12-08
+- Amends [0145](0145-lexical-model.md) (a Semitic root is no object; families are computed from base links) and
+  [0163](0163-word-formation-in-the-glossary.md) (`base` and `pattern` a record for the glossary); builds on
+  [0158](0158-morphology-is-merging-lexemes.md) (merging), [0159](0159-learning-merged-lexemes.md) (what is learned),
+  [0150](0150-pattern-display.md) (showing a pattern) and [0167](0167-no-lexeme-chosen-by-its-neighbour.md) (what a
+  form may depend on).
+- The owner, 2026-12-08: "the concept of lexemes being built out of other lexemes […] a lexeme can either be terminal
+  (consisting of its own form(s)) or can consist of the merge of multiple lexemes. What makes a multi-lexeme lexeme
+  different than a standard merge realization is it comes with separate semantics." And: "the overall principle is
+  'store as little as we can, derive as much as we can'. So it might be the case that we need to store things like
+  `pos`. But we should avoid it wherever possible."
+
+## Context
+
+A lexeme stores its lexical form (ADR 0145). Three things already reach past that, each on its own:
+
+- **A listed item whose form is its parts'** (`form: {parts, inflects, agrees}`, ADR 0145): es *tener que* and
+  *palma real*, apc *3a albak*, *shu bak*, *3mol ma3rouf*. Its meaning is its own; its form is realised from its
+  parts (core `phraseOfParts`). This is the idea, but between words: the parts come out as words joined by spaces.
+- **What a derived word is made of** (`base`, `pattern`, ADR 0163): chg's 20 derivatives (qoychi: `qoy` + `ci`) and
+  fa's derivatives and compounds (31). A record only: the word still stores its `form` and its `pos`. chg's generator
+  checked once that the stored form is what the rules give for base and pattern (docs/rules/chg.md), and nothing
+  checks it since. A pattern's `head: {takes, makes, sets}` is stored on 16 entries and read by nothing.
+- **A pattern lexeme** (`PatternForm`, a template per root class) and a stem choice that fills one
+  (`selects: {pattern: …}`, core `stemOf`): in the schema and the engine, used by no lexicon.
+
+The Semitic lexicons store a verb's root inside it. arb's `ittasala` "get in touch" is
+`form: {radicals: [و, ص, ل], form: VIII, source: ryding 2005}`: its radicals and its Form are fields, "VIII" a key
+into language.yaml's `stems` (several templates by root class and by the word's values: perfect, imperfect,
+passive, command, participle, short stem). The same radicals are stored again in `wasala` (I); arb has 43 such verbs
+over 39 roots, apc 75 over 72, hbo 113 over 100 (shuv, heshiv and shovev store the same three radicals). apc's `form`
+already names nominal patterns as well as Forms (mef3al, fe3le, colour).
+
+ADR 0145 ruled the root out: "A Semitic root is neither a morpheme nor an object. Its radicals are a field of a base
+lexeme's lexical form", and "a derivative's parts are its base lexeme and its pattern" (مَكْتَب ← كَتَبَ + مَفْعَل),
+with evidence that a nominal derivative is made from a word, not a root: the pattern's vowel follows the verb's
+imperfective (يَكْتُبُ → مَكْتَب, يَجْلِسُ → مَجْلِس), the passive participle keeps the verb's preposition, the
+diminutive takes the noun's gender. That evidence is about nominal derivatives. A verb's Form takes none of Form I's
+vowels, and many a Form VIII or X verb has no Form I in use: there the root is what the Form is made from.
+
+## Decision (proposed)
+
+1. **A lexeme is terminal or composite.** A terminal lexeme has its own form (or forms, allomorphs, a paradigm's
+   stored cells) as now. A composite lexeme is made of other lexemes (`base`, one or several, and a `pattern` where a
+   head joins them) and has its own meaning: its gloss, notes, source, and anything that is not its parts' (ADR 0145:
+   a derived word is a lexeme of its own because its meaning is not wholly its parts', the owner, 2026-11-28).
+   A composite's parts may be composites (مَكْتَب: كَتَبَ + مَفْعَل, كَتَبَ: its root + Form I).
+
+2. **Store as little as we can, derive as much as we can.** A composite stores no field its parts give:
+   - its **form** is what the rules make of its parts (below), never stored where they give it;
+   - its **part of speech** is its pattern's `head.makes`; its **features** what the head `sets`;
+   - a field is stored only where nothing derives it (a compound with no head: fa دانشجو; an exocentric compound), or
+     where the word has drifted from its parts (an override: fāʿil's كاتب *kātib* "writer" is a NOUN, maktūb
+     "letter" too). A pattern's `makes` is a default, not a claim about every word: the NOUN/ADJ line in Arabic is
+     soft (the owner), and UD's tag by distribution (Lexical model notes) has the last word.
+
+3. **A Semitic root is a lexeme** (amending ADR 0145): its form is its radicals (`form: {radicals: [و, ص, ل]}`), it
+   has no part of speech (it is never a word) and needs no gloss; its root class is derived from its radicals, as now.
+   It is the base of the verbs of its Forms. A nominal derivative's base stays the word ADR 0145's evidence names
+   (مَكْتَب from كَتَبَ, its vowel read off the verb's present: an allomorph by its base's stored values, which ADR
+   0167 allows), and is the root only where no word of the root is in use. Families are what share a root lexeme
+   (amending "families are computed from base links; there is no family object": the root is that object now, and
+   still nothing else is).
+
+4. **A Form is a pattern lexeme** (`lexeme:form-viii`): `head: {takes: [root], makes: VERB}`, a gloss ("reflexive,
+   middle or reciprocal of I"), and its stem set: the templates in language.yaml's `stems` stay there (they are rules)
+   and are keyed by the Form as now. Its citation, shown as ADR 0150 shows a pattern (iftaʿala), is its citation
+   cell's stem: derived, never stored. `root` is the one value of `takes` that is no UD tag; it names a root lexeme.
+
+5. **What a Form leaves open stays on the composite.** Form I's vowels (kataba a/u, jalasa a/i) are given by neither
+   the root nor Form I, so `kataba` stores `vowels: {past: a, present: u}`, as it does now. Where a radical, a Form or
+   a vowel is deduced, its `source`, `basis` and `note` stay with what they vouch for: on the root for the radicals,
+   on the composite for its Form and vowels.
+
+6. **Core derives a composite once, when it compiles a language** (`compileLanguage`): a root + Form composite becomes
+   the `RadicalForm` the engine reads today ({radicals, form, vowels}); a base + affix pattern becomes the lexical form
+   the rules realise for them, its boundary kept (chg ke̩mä+či). Its part of speech and features are filled in from
+   the head. Nothing after that step changes: stems, sound rules, merging, spelling, paradigms, the token check. Never
+   in Python: the compiler asks core (core-cli), as for every realisation.
+
+7. **Checks** (compiler lints, each with a fixture): `lexeme.derivable` (warning) a stored field equal to what its
+   parts give, which then comes out; `lexeme.override` (info) a stored field that differs, the review list;
+   `lexeme.head-takes` (error) a base whose category, or root, the head does not take; `lexeme.underivable` (error) a
+   composite with no stored form whose parts give none.
+
+8. **Nothing is learned from the parts yet** (as ADR 0163). A token names the composite; the composite is learned
+   whole (ADR 0159). The bundle carries a composite's parts as `madeOf`, one level, and a root or a Form named there
+   is in the bundle's lexicon for the glossary, as دانش and جستن are. Whether a learner is credited for a root or a
+   Form across its words (a family card) is a later decision.
+
+## What an entry looks like
+
+```yaml
+- id: lexeme:root-wsl
+  form: {radicals: [و, ص, ل], source: ryding 2005}
+- id: lexeme:form-viii
+  head: {takes: [root], makes: VERB}
+  gloss: {en: 'Form VIII: reflexive, middle or reciprocal of Form I'}
+- id: lexeme:ittasala
+  base: lexeme:root-wsl
+  pattern: lexeme:form-viii
+  gloss: {en: get in touch}
+- id: lexeme:wasala
+  base: lexeme:root-wsl
+  pattern: lexeme:form-i
+  vowels: {past: a, present: i}
+  gloss: {en: arrive}
+- id: lexeme:qoychi            # chg: form qoyči and pos NOUN come from qoy and ci's head
+  base: lexeme:qoy
+  pattern: lexeme:ci
+  gloss: {en: shepherd}
+```
+
+## Order of work
+
+1. Schemas (schemas/, then `pnpm codegen`): a root's form `{radicals}`; `takes` may name `root`; an entry with `base`
+   and `pattern` may leave out `form` and `pos`; `vowels` and `source` on a composite. Examples valid and invalid.
+2. Core: composites derived in `compileLanguage`, part of speech and features from the head; conformance vectors in
+   both harnesses.
+3. arb first (no course uses it): 43 verbs become 39 roots, Form lexemes for I to X, and 43 composites.
+   conformance/realise-arb.json and docs/rules/arb-verbs.md must come out unchanged: that is the proof.
+4. chg and fa: their derivatives drop `form` and `pos` where the parts give them; every bundle byte-identical.
+5. The lints, then `lexeme.derivable` run over every lexicon for other stored fields a rule already gives.
+6. apc and hbo (courses with clips): roots and Forms (binyanim) the same way; their bundles byte-identical too.
+
+## Consequences
+
+- One mechanism for "made of": what was a record (ADR 0163) is what a form comes from, and a stored field beside it
+  is either redundant or an override someone can review.
+- A root's radicals are stored once (hbo: 100 roots in place of 113 copies), and a word family is a query over a
+  root lexeme.
+- Bundles do not change shape: composites ship as lexemes do now, their parts as `madeOf`.
+
+## Open questions for the owner
+
+1. **Form I's vowels**: stored on the verb (above), or six Form I pattern lexemes, the grammarians' classes (bāb
+   naṣara a/u, ḍaraba a/i, fataḥa a/a, ʿalima i/a, karuma u/u, ḥasiba i/i), so a Form I verb stores nothing but its
+   root, its class and its meaning?
+2. **Ids**: `lexeme:root-wsl` and `lexeme:form-viii`, or another convention?
+3. **A root's gloss**: none (a root is no word), or an optional one for the glossary ("joining, reaching")?
+4. **Phrases**: `form: {parts, inflects, agrees}` is the same idea between words. Fold it into `base` (parts) and a
+   join (word or phrase) now, or leave it until both have been used more?

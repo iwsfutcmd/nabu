@@ -236,7 +236,7 @@ at their place (1,270 distinct texts). Seven are written as the course writes a 
 (kördi·lär, čiqti, kätämusän): the review list. A sentence's spellings are counted from sentences only: story lines keep
 their manuscripts' (جقتی beside the sentences' چیقتی).
 
-Since 2026-12-08 they ship (ADR 0170; course.yaml `composed: true`): the compiler composes them at build time, keeps
+Since 2026-12-08 they ship (ADR 0171; course.yaml `composed: true`): the compiler composes them at build time, keeps
 those every orthography makes, that need nothing untaught and whose accept set takes them, and writes them into their
 units' `composed` (some 1,270). Two cards ask them, a transformation (the sentence again about another person) and a
 gloss card (its words by their glosses). Where a word the course never writes puts -mu (`q`) beside the copula's

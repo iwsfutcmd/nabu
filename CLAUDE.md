@@ -1327,7 +1327,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
 - Until a language converts, its tokens still choose values; realiseToken reads the base's own choice for blocking
   and the citation, and an exponent whose values the token's lexemes bring is theirs (uz's past), never the rule's.
 
-## Composed sentences notes (see docs/adr/0170)
+## Composed sentences notes (see docs/adr/0171)
 - A course with `composed: true` (course.yaml; chg alone, the owner's "chg first") ships sentences the rules make: the
   compiler (`nabu.compiler.composed.compose_into`) swaps each sentence's subject as `nabu compose` does and compiles
   each through `compile_form` (unchanged words are the source's tokens; a changed one is the course's token for the

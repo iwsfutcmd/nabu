@@ -141,7 +141,7 @@ export const TEMPLATES: Readonly<Record<TemplateId, TemplateInfo>> = {
   // answers say otherwise (REVIEW on real logs). One of each a session.
   "parts-whole": { facet: "produce", modality: { audioOut: false, mic: false, input: "text" }, prior: 0.2, perSession: 1 },
   "whole-parts": { facet: "recognize", modality: { audioOut: false, mic: false, input: "tiles" }, prior: 0.0, perSession: 1 },
-  // Sentences composed by the rules (ADR 0170). A transformation shows the sentence and asks only what the change
+  // Sentences composed by the rules (ADR 0171). A transformation shows the sentence and asks only what the change
   // makes of it: easier than typing a sentence from its meaning, harder than a word from its parts. Typing a
   // sentence from its words' glosses is as hard as from its translation. Guesses (REVIEW on real logs).
   transform: { facet: "produce", modality: { audioOut: false, mic: false, input: "text" }, prior: 0.6, perSession: 2 },
@@ -2366,7 +2366,7 @@ export const LEXEME_TEMPLATES: Readonly<Partial<Record<TemplateId, (ctx: MakeCon
 // ------------------------------------------------------------------------------- composed sentences
 
 /**
- * The sentence composed from `s` a card asks (ADR 0170): one whose change a mistake asked again, else one bringing in
+ * The sentence composed from `s` a card asks (ADR 0171): one whose change a mistake asked again, else one bringing in
  * what the session wants typed or the node introduces, else any, by the seeded rng. None where the course composes
  * none from it, or it has no form in the orthography being learned.
  */
@@ -2390,7 +2390,7 @@ const wordOf = (text: TaggedText, lexeme: LexemeId): number | undefined => {
 };
 
 /**
- * A transformation (ADR 0170): the sentence, what it means, and the lexeme the rules put in place of one of its
+ * A transformation (ADR 0171): the sentence, what it means, and the lexeme the rules put in place of one of its
  * words, by what it means; the learner types the composed sentence. Only a sentence the course has the learner
  * produce, with a translation.
  */
@@ -2424,7 +2424,7 @@ export const makeTransform = (ctx: MakeContext, s: BundleSentence): Transform | 
 };
 
 /**
- * A composed sentence by its words' glosses (ADR 0170): the learner types it. Only where every word has a gloss.
+ * A composed sentence by its words' glosses (ADR 0171): the learner types it. Only where every word has a gloss.
  */
 export const makeComposeGloss = (ctx: MakeContext, s: BundleSentence): ComposeGloss | undefined => {
   if (!s.production) return undefined;

@@ -1,4 +1,4 @@
-"""Composed sentences in the bundle (ADR 0170): each sentence of the course with one word swapped
+"""Composed sentences in the bundle (ADR 0171): each sentence of the course with one word swapped
 for another its head merges with, the head made again by the one merge across words (nabu.compose,
 through core-cli), compiled as an authored sentence's form is, and shipped in its unit's `composed`
 where every part of it is taught at the sentence's place. No translation: its words' glosses
@@ -135,7 +135,7 @@ def _accept(lines: Sequence[str]) -> str:
 def compose_into(
     ctx: Ctx, units: list[Unit], compiled: Compiled, taught: Taught, orthographies: Sequence[str]
 ) -> list[BundleUnit]:
-    """The bundle's units, each with its sentences composed (ADR 0170)."""
+    """The bundle's units, each with its sentences composed (ADR 0171)."""
     from nabu.compiler.build import compile_form, parts_of
 
     course = compiled.course

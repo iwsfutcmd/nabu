@@ -2126,7 +2126,7 @@ class ExerciseRef(BaseModel):
     composed: Annotated[
         str | None,
         Field(
-            description="The sentence composed from `item` by the course's rules that the card asked (ADR 0170: its id in its unit's `composed`).",
+            description="The sentence composed from `item` by the course's rules that the card asked (ADR 0171: its id in its unit's `composed`).",
             min_length=1,
         ),
     ] = None
@@ -6816,7 +6816,7 @@ class BundleManifest(BaseModel):
     formatVersion: Annotated[
         Literal[13],
         Field(
-            description="13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0170). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated."
+            description="13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0171). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated."
         ),
     ]
     id: Annotated[
@@ -6877,7 +6877,7 @@ class BundleManifest(BaseModel):
     composed: Annotated[
         Literal[True] | None,
         Field(
-            description="The course asks sentences composed by its rules (course source `composed`, ADR 0170): the templates `transform` and `compose-gloss` are planned over its units' `composed` sentences. Absent: they are not."
+            description="The course asks sentences composed by its rules (course source `composed`, ADR 0171): the templates `transform` and `compose-gloss` are planned over its units' `composed` sentences. Absent: they are not."
         ),
     ] = None
     versions: Annotated[
@@ -7564,7 +7564,7 @@ class Forms1(BaseModel):
 
 class BundleComposed(BaseModel):
     """
-    A sentence composed by the course's rules (ADR 0170): one of the unit's sentences (`from`) with one word's lexeme swapped for another its head merges with, the head made again by the one merge across words, spelled by core. No translation: its words' glosses stand in. Every part is taught by its node.
+    A sentence composed by the course's rules (ADR 0171): one of the unit's sentences (`from`) with one word's lexeme swapped for another its head merges with, the head made again by the one merge across words, spelled by core. No translation: its words' glosses stand in. Every part is taught by its node.
     """
 
     model_config = ConfigDict(
@@ -8278,7 +8278,7 @@ class BundleUnit(BaseModel):
     composed: Annotated[
         list[BundleComposed] | None,
         Field(
-            description="Sentences composed from the unit's own by the course's rules (ADR 0170), where the course composes."
+            description="Sentences composed from the unit's own by the course's rules (ADR 0171), where the course composes."
         ),
     ] = None
 
@@ -8360,7 +8360,7 @@ class CourseSource(BaseModel):
     composed: Annotated[
         bool | None,
         Field(
-            description="The course asks sentences composed by its rules (ADR 0170): the compiler swaps one word of a sentence for another its head merges with (a subject: man kättim → ular kättilär), has the merge make the head again, and ships each composed sentence every part of which the sentence's place has taught; a lesson may ask one by a transformation (`transform`: the sentence shown, the swap named, the new one typed) or by its words' glosses (`compose-gloss`). Off unless set: a course switches it on once its phrase rules (language.yaml `phrase`) have been checked."
+            description="The course asks sentences composed by its rules (ADR 0171): the compiler swaps one word of a sentence for another its head merges with (a subject: man kättim → ular kättilär), has the merge make the head again, and ships each composed sentence every part of which the sentence's place has taught; a lesson may ask one by a transformation (`transform`: the sentence shown, the swap named, the new one typed) or by its words' glosses (`compose-gloss`). Off unless set: a course switches it on once its phrase rules (language.yaml `phrase`) have been checked."
         ),
     ] = None
     iPlusOne: Annotated[

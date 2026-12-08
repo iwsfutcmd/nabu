@@ -124,7 +124,7 @@ def release(compiled: Compiled) -> tuple[Compiled, ReleaseReport]:
             update["stories"] = stories
         if unit.composed is not None:
             # A composed sentence goes with its sentence, and only once a person has read it
-            # (ADR 0170: whether one may be taught unread is the owner's to decide).
+            # (ADR 0171: whether one may be taught unread is the owner's to decide).
             ids = {s.id for s in kept}
             composed = [c for c in unit.composed if c.from_ in ids and _reviewed(c.provenance)]
             _count(report.kept, "composed", len(composed))

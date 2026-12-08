@@ -135,7 +135,7 @@ export const distinctGloss = (course: CourseView, id: LexemeId): TaggedText | un
 };
 
 /**
- * A sentence's words by their glosses (ADR 0170: glosses stand in for a translation), in its order: each word as
+ * A sentence's words by their glosses (ADR 0171: glosses stand in for a translation), in its order: each word as
  * its Leipzig line glosses it (`leipzigLine`), a word of one lexeme by what it means, each meaning told apart from
  * another lexeme's (`distinctGloss`). Undefined where a word has no gloss in the course's support language.
  */
