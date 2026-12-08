@@ -48,13 +48,14 @@ order the rules read them, each with its condition.
 - **The plural** (pp. 21-23): a masculine or neuter in -आ takes -ए (घोडा, घोडे), a feminine in -आ -आ (शाळा,
   शाळा), a feminine in -ई -या (खुर्ची, खुर्च्या), a masculine or neuter in -ई -ई, a neuter in -ए -ई (केळे, केळी), a
   feminine in a consonant -आ or, by class, -ई (बहिणी), a neuter in a consonant -ए (घर, घरे), a masculine in a
-  consonant nothing. Listed: मुलगा, मुलगे with its oblique मुला-; मूल, मुले; फूल, फुले; मुलगी, मुली.
+  consonant nothing. Listed: मुलगा's oblique मुला-; मुलगी, मुली. मूल and फूल are of class `shortens` (मुले, फुले, मुला-).
 - **The oblique** (pp. 45-46): -या for a masculine or neuter in -आ (घोड्या-), -ए for a feminine in -आ (शाळे-), -आ
   for a masculine or neuter in a consonant (घरा-), nothing for a feminine in a consonant but by class; the plural's
   -आं (घोड्यां-, घरां-). A person's name keeps its form (राहुलला); a place takes -आ (भारतात) or, in -ए, -या
-  (पुण्यात). Kinship words and words of respect are invariable, their oblique plural the honorific (बाबांना). The
-  oblique stems of पाऊस (पावस-), भाऊ (भाव-) and लाडू (लाडव-: a masculine in -ऊ takes -वा, Dhongade & Wali
-  p. 45) are listed. Before -या an s is ś and the glide goes (पैसा, पैशाला; कसा, कशाला: D&W p. 53); an r not
+  (पुण्यात). Kinship words and words of respect are invariable, their oblique plural the honorific (बाबांना). A
+  stem-final u is v before ā (भाऊ, भावा-; लाडू, लाडवा-: D&W pp. 27-28, 45), and so is a u between a vowel and a
+  consonant before ā (पाऊस, पावसा-: D&W p. 28; words from English keep it, गाऊन). Before -या an s is ś and the glide goes (पैसा, पैशाला; कसा, कशाला: D&W p. 53); s is ś before the feminine's or the oblique's -ई too (कसा, कशी; म्हैस, म्हशी-: D&W
+  p. 22); an r not
   joined to the consonant before it is the eyelash ra (दुसरा, दुसऱ्या), as the 1962 spelling rules write it. An
   invariable noun in a consonant takes -आं in the oblique plural (ऑफिसांत), one in a vowel ं (बाबांना).
 - **Mass nouns** (class `mass`: दूध, पाणी, चहा, कॉफी, भात, भूक, तहान, थंडी) have no plural (D&W p. 41: abstract
@@ -76,10 +77,14 @@ order the rules read them, each with its condition.
   allomorph reads the tense and the gender zero beside it: बोलतो, बोलते; बोललो, बोलले; बोलेन, बोलशील (pp. 24-30).
   The past agrees with its object where the doer takes -ने (p. 47): the generator writes that agreement, the rules
   only the form.
-- **Stems the rules do not give** are listed on their verbs (`forms` with a `stem`): the past of जाणे (गे-), येणे
-  (आ-), करणे (के-), पिणे (प्याय-), घेणे (घेत-), देणे (दि-), खाणे (खाल्ल-), म्हणणे (म्हट-), सांगणे (सांगित-), पाहणे
-  (पाहि-), राहणे (राहि-; their command to one is राहा, पाहा, their future राहीन, राहील, पाहीन, पाहील), पिणे's command पी, निघणे (निघा-), मिळणे (मिळा-); लिहिणे's लिहि- before -णे, -त- and -ल-; the participle of
-  पिणे (पीत) and लिहिणे (लिहीत). असणे's present is आहे-, its past हो- (class `copula`: no -ल-), and नाही takes the person's
+- **The past's classes** (D&W p. 81, `pst`'s allomorphs, all REVIEW): `past-it` -इतल- (सांगणे, सांगितला),
+  `past-t` -तल- (घेणे, घेतला), `past-a` -आल- (निघणे, निघाला; मिळणे, मिळाला), `past-i` -इल- (पाहणे, पाहिला;
+  राहणे, राहिला: D&W's -i- is optional; the course writes it). Class `helping-i` puts an i after a stem's h before
+  an ending in a consonant (लिहिणे, लिहितो, लिहिला, लिहिशील).
+- **Stems the rules do not give** are listed on their verbs (`forms` with a `stem`), D&W p. 81's irregular
+  perfectives: the past of जाणे (गे-), येणे (आ-), करणे (के-), पिणे (प्याय-), देणे (दि-), खाणे (खाल्ल-), म्हणणे
+  (म्हट-), होणे (झा-); पिणे's command पी; पाहणे's and राहणे's command to one पाहा, राहा and future पाहीन, पाहील,
+  राहीन, राहील; लिहिणे's command लिही, future लिहीन, लिहील and participle लिहीत; the participle of पिणे (पीत). असणे's present is आहे-, its past हो- (class `copula`: no -ल-), and नाही takes the person's
   ending as आहे does (p. 27).
 - **Rewrites** (`phonology`, in order): a long ī or ū shortens before an ending in the words of class `shortens`
   (बहीण, बहिणी; दूध, दुधात; भूक, भुकेने); a
@@ -89,6 +94,13 @@ order the rules read them, each with its condition.
   future are other words, नव्हता, नसेल, which the course does not teach yet).
 - **Pronouns and demonstratives** choose their case on their tokens and list their forms (मी, मला, माझ्या-; तो, त्या-,
   ती, तिला; हा, ह्या-), as the other converted courses' pronouns do. मी and आम्ही take no -ने (मी खाल्ले).
+
+## Irregulars to a minimum (2026-12-08)
+
+Listed forms went from 93 to 71, tokens written by a listed form from 1,064 to 1,013 (of 4,092). What is left is
+suppletion or a closed word: असणे's present आहे- with its own endings (502 tokens) and its past हो-; नाही (27); the
+pronouns and demonstratives, which choose their case (मी, तू, आम्ही, तुम्ही, कोण; तो, हा); the irregular pasts of
+D&W p. 81 (जा, हो, खा, कर, दे, ये, म्हण, पी); मुलगा's oblique मुला-, मुलगी's plural मुली; -चा's agreement.
 
 ## What waits for a reviewer
 
