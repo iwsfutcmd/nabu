@@ -2113,9 +2113,13 @@
         "ok": true,
         "value": {
           "form": "podr+ías",
-          "status": "listed",
-          "steps": [],
-          "listed": "lexeme:poder|stem:podr",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:es-future-stem",
+              "branch": "syncope"
+            }
+          ],
           "feats": {
             "Mood": "Cnd",
             "VerbForm": "Fin",
@@ -2151,9 +2155,13 @@
         "ok": true,
         "value": {
           "form": "podr+ían",
-          "status": "listed",
-          "steps": [],
-          "listed": "lexeme:poder|stem:podr",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:es-future-stem",
+              "branch": "syncope"
+            }
+          ],
           "feats": {
             "Mood": "Cnd",
             "VerbForm": "Fin",
@@ -2189,9 +2197,13 @@
         "ok": true,
         "value": {
           "form": "podr+ía",
-          "status": "listed",
-          "steps": [],
-          "listed": "lexeme:poder|stem:podr",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:es-future-stem",
+              "branch": "syncope"
+            }
+          ],
           "feats": {
             "Mood": "Cnd",
             "VerbForm": "Fin",
@@ -4212,9 +4224,13 @@
         "ok": true,
         "value": {
           "form": "vendr+ían",
-          "status": "listed",
-          "steps": [],
-          "listed": "lexeme:venir|stem:vendr",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:es-future-stem",
+              "branch": "dr"
+            }
+          ],
           "feats": {
             "Mood": "Cnd",
             "VerbForm": "Fin",
@@ -4399,9 +4415,13 @@
         "ok": true,
         "value": {
           "form": "vendr+ás",
-          "status": "listed",
-          "steps": [],
-          "listed": "lexeme:venir|stem:vendr",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:es-future-stem",
+              "branch": "dr"
+            }
+          ],
           "feats": {
             "Mood": "Ind",
             "Tense": "Fut",
@@ -4475,9 +4495,13 @@
         "ok": true,
         "value": {
           "form": "vendr+á",
-          "status": "listed",
-          "steps": [],
-          "listed": "lexeme:venir|stem:vendr",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:es-future-stem",
+              "branch": "dr"
+            }
+          ],
           "feats": {
             "Mood": "Ind",
             "Tense": "Fut",
@@ -8331,6 +8355,575 @@
         }
       },
       "note": "tuvo que: tener's own listed stem tuv-, irregular, not a stored copy of the phrase."
+    },
+    {
+      "id": "realise/es/oy/estoy",
+      "op": "realise-token",
+      "args": {
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "estar",
+            "base": true
+          },
+          {
+            "lexeme": "pres"
+          },
+          {
+            "lexeme": "1sg"
+          }
+        ],
+        "next": "bien"
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "est+oy",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:es-stem"
+            },
+            {
+              "rule": "rule:es-oy"
+            }
+          ],
+          "feats": {
+            "Mood": "Ind",
+            "Tense": "Pres",
+            "VerbForm": "Fin",
+            "Number": "Sing",
+            "Person": "1"
+          },
+          "inflected": true
+        }
+      },
+      "note": "s.u01: the course writes estoy (class oy: -oy for I, rule:es-oy)."
+    },
+    {
+      "id": "realise/es/end-stress/estas",
+      "op": "realise-token",
+      "args": {
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "estar",
+            "base": true
+          },
+          {
+            "lexeme": "pres"
+          },
+          {
+            "lexeme": "2sg"
+          }
+        ],
+        "next": "bien"
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "est+ás",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:es-stem"
+            },
+            {
+              "rule": "rule:es-end-stress",
+              "branch": "a"
+            }
+          ],
+          "feats": {
+            "Mood": "Ind",
+            "Tense": "Pres",
+            "VerbForm": "Fin",
+            "Number": "Sing",
+            "Person": "2"
+          },
+          "inflected": true
+        }
+      },
+      "note": "the course writes estás: the ending stressed and written so (class end-stress, rule:es-end-stress|a)."
+    },
+    {
+      "id": "realise/es/end-stress/esta",
+      "op": "realise-token",
+      "args": {
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "estar",
+            "base": true
+          },
+          {
+            "lexeme": "pres"
+          },
+          {
+            "lexeme": "3sg"
+          }
+        ],
+        "next": "en"
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "est+á",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:es-stem"
+            },
+            {
+              "rule": "rule:es-end-stress",
+              "branch": "a"
+            }
+          ],
+          "feats": {
+            "Mood": "Ind",
+            "Tense": "Pres",
+            "VerbForm": "Fin",
+            "Number": "Sing",
+            "Person": "3"
+          },
+          "inflected": true
+        }
+      },
+      "note": "the course writes está (rule:es-end-stress|a)."
+    },
+    {
+      "id": "realise/es/end-stress/estan",
+      "op": "realise-token",
+      "args": {
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "estar",
+            "base": true
+          },
+          {
+            "lexeme": "pres"
+          },
+          {
+            "lexeme": "3pl"
+          }
+        ],
+        "next": "en"
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "est+án",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:es-stem"
+            },
+            {
+              "rule": "rule:es-end-stress",
+              "branch": "a"
+            }
+          ],
+          "feats": {
+            "Mood": "Ind",
+            "Tense": "Pres",
+            "VerbForm": "Fin",
+            "Number": "Plur",
+            "Person": "3"
+          },
+          "inflected": true
+        }
+      },
+      "note": "the course writes están (rule:es-end-stress|a)."
+    },
+    {
+      "id": "realise/es/end-stress/estamos",
+      "op": "realise-token",
+      "args": {
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "estar",
+            "base": true
+          },
+          {
+            "lexeme": "pres"
+          },
+          {
+            "lexeme": "1pl"
+          }
+        ],
+        "next": "en"
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "est+amos",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:es-stem"
+            }
+          ],
+          "feats": {
+            "Mood": "Ind",
+            "Tense": "Pres",
+            "VerbForm": "Fin",
+            "Number": "Plur",
+            "Person": "1"
+          },
+          "inflected": true
+        }
+      },
+      "note": "estamos: an ending of two syllables, stressed as any -ar verb's (no accent)."
+    },
+    {
+      "id": "realise/es/end-stress/este",
+      "op": "realise-token",
+      "args": {
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "estar",
+            "base": true
+          },
+          {
+            "lexeme": "subj"
+          },
+          {
+            "lexeme": "sg.verb"
+          }
+        ],
+        "next": "bien"
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "est+é",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:es-stem"
+            },
+            {
+              "rule": "rule:es-end-stress",
+              "branch": "e"
+            }
+          ],
+          "feats": {
+            "Mood": "Sub",
+            "Tense": "Pres",
+            "VerbForm": "Fin",
+            "Number": "Sing"
+          },
+          "inflected": true
+        }
+      },
+      "note": "the course writes esté (rule:es-end-stress|e)."
+    },
+    {
+      "id": "realise/es/end-stress/estes",
+      "op": "realise-token",
+      "args": {
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "estar",
+            "base": true
+          },
+          {
+            "lexeme": "subj"
+          },
+          {
+            "lexeme": "2sg"
+          }
+        ],
+        "next": "triste"
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "est+és",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:es-stem"
+            },
+            {
+              "rule": "rule:es-end-stress",
+              "branch": "e"
+            }
+          ],
+          "feats": {
+            "Mood": "Sub",
+            "Tense": "Pres",
+            "VerbForm": "Fin",
+            "Number": "Sing",
+            "Person": "2"
+          },
+          "inflected": true
+        }
+      },
+      "note": "the course writes estés (rule:es-end-stress|e)."
+    },
+    {
+      "id": "realise/es/future-stem/dr",
+      "op": "realise-token",
+      "args": {
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "tener",
+            "base": true
+          },
+          {
+            "lexeme": "fut"
+          },
+          {
+            "lexeme": "3sg"
+          }
+        ],
+        "next": "que"
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "tendr+á",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:es-future-stem",
+              "branch": "dr"
+            }
+          ],
+          "feats": {
+            "Mood": "Ind",
+            "Tense": "Fut",
+            "VerbForm": "Fin",
+            "Number": "Sing",
+            "Person": "3"
+          },
+          "inflected": true
+        }
+      },
+      "note": "the course writes tendrá: the infinitive's e is d (class fut-dr, rule:es-future-stem|dr)."
+    },
+    {
+      "id": "realise/es/future-stem/dr-ir",
+      "op": "realise-token",
+      "args": {
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "venir",
+            "base": true
+          },
+          {
+            "lexeme": "fut"
+          },
+          {
+            "lexeme": "3sg"
+          }
+        ],
+        "next": "mañana"
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "vendr+á",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:es-future-stem",
+              "branch": "dr"
+            }
+          ],
+          "feats": {
+            "Mood": "Ind",
+            "Tense": "Fut",
+            "VerbForm": "Fin",
+            "Number": "Sing",
+            "Person": "3"
+          },
+          "inflected": true
+        }
+      },
+      "note": "the course writes vendrá: venir's i is d too."
+    },
+    {
+      "id": "realise/es/future-stem/dr-cond",
+      "op": "realise-token",
+      "args": {
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "venir",
+            "base": true
+          },
+          {
+            "lexeme": "cond"
+          },
+          {
+            "lexeme": "3pl"
+          }
+        ],
+        "next": "a"
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "vendr+ían",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:es-future-stem",
+              "branch": "dr"
+            }
+          ],
+          "feats": {
+            "Mood": "Cnd",
+            "VerbForm": "Fin",
+            "Number": "Plur",
+            "Person": "3"
+          },
+          "inflected": true
+        }
+      },
+      "note": "the course writes vendrían (rule:es-future-stem|dr in the conditional)."
+    },
+    {
+      "id": "realise/es/future-stem/syncope",
+      "op": "realise-token",
+      "args": {
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "poder",
+            "base": true
+          },
+          {
+            "lexeme": "cond"
+          },
+          {
+            "lexeme": "sg.verb"
+          }
+        ],
+        "next": "ayudar"
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "podr+ía",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:es-future-stem",
+              "branch": "syncope"
+            }
+          ],
+          "feats": {
+            "Mood": "Cnd",
+            "VerbForm": "Fin",
+            "Number": "Sing"
+          },
+          "inflected": true
+        }
+      },
+      "note": "the course writes podría: poder's e drops (class fut-syncope, rule:es-future-stem|syncope)."
+    },
+    {
+      "id": "realise/es/future-stem/syncope-rr",
+      "op": "realise-token",
+      "args": {
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "querer",
+            "base": true
+          },
+          {
+            "lexeme": "cond"
+          },
+          {
+            "lexeme": "sg.verb"
+          }
+        ],
+        "next": "ir"
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "querr+ía",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:es-future-stem",
+              "branch": "syncope"
+            }
+          ],
+          "feats": {
+            "Mood": "Cnd",
+            "VerbForm": "Fin",
+            "Number": "Sing"
+          },
+          "inflected": true
+        }
+      },
+      "note": "the course writes querría."
+    },
+    {
+      "id": "realise/es/future-stem/syncope-haber",
+      "op": "realise-token",
+      "args": {
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "haber",
+            "base": true
+          },
+          {
+            "lexeme": "fut"
+          },
+          {
+            "lexeme": "3sg"
+          }
+        ],
+        "next": "terminado"
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "habr+á",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:es-future-stem",
+              "branch": "syncope"
+            }
+          ],
+          "feats": {
+            "Mood": "Ind",
+            "Tense": "Fut",
+            "VerbForm": "Fin",
+            "Number": "Sing",
+            "Person": "3"
+          },
+          "inflected": true
+        }
+      },
+      "note": "habrá: haber's e drops (class fut-syncope)."
     }
   ]
 }
