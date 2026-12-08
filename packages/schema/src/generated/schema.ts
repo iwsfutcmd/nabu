@@ -974,6 +974,7 @@ export interface NabuSchemaIndex {
   readonly BundleRule: BundleRule;
   readonly BundleGrapheme: BundleGrapheme;
   readonly BundleUnit: BundleUnit;
+  readonly BundleComposed: BundleComposed;
   readonly ScriptItem: ScriptItem;
   readonly BundleNode: BundleNode;
   readonly BundleTag: BundleTag;
@@ -1865,9 +1866,9 @@ export interface AudioVerdict {
  */
 export interface BundleManifest {
   /**
-   * 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.
+   * 13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0170). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.
    */
-  readonly formatVersion: 12;
+  readonly formatVersion: 13;
   /**
    * sha256 of the manifest without this field.
    */
@@ -1903,6 +1904,10 @@ export interface BundleManifest {
    * The course asks words by their parts (course source `wordParts`, ADR 0152): the templates `parts-whole` and `whole-parts` are planned. Absent: they are not.
    */
   readonly wordParts?: true;
+  /**
+   * The course asks sentences composed by its rules (course source `composed`, ADR 0170): the templates `transform` and `compose-gloss` are planned over its units' `composed` sentences. Absent: they are not.
+   */
+  readonly composed?: true;
   /**
    * Everything that can change the output: schema, Unicode and CLDR data, analyzers, ICU.
    */
@@ -2303,6 +2308,10 @@ export interface BundleUnit {
   readonly sentences: readonly BundleSentence[];
   readonly stories?: readonly BundleStory[];
   readonly scenarios?: readonly BundleScenario[];
+  /**
+   * Sentences composed from the unit's own by the course's rules (ADR 0170), where the course composes.
+   */
+  readonly composed?: readonly BundleComposed[];
 }
 /**
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
@@ -2508,6 +2517,51 @@ export interface BundleScenario {
     readonly [k: string]: TaggedText;
   };
   readonly provenance?: Provenance;
+  readonly license: string;
+}
+/**
+ * A sentence composed by the course's rules (ADR 0170): one of the unit's sentences (`from`) with one word's lexeme swapped for another its head merges with, the head made again by the one merge across words, spelled by core. No translation: its words' glosses stand in. Every part is taught by its node.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "BundleComposed".
+ */
+export interface BundleComposed {
+  readonly id: string;
+  /**
+   * The sentence it is composed from.
+   */
+  readonly from: string;
+  /**
+   * Its sentence's node: what it is taught by.
+   */
+  readonly node: string;
+  readonly swap: {
+    /**
+     * A lexeme of a language's lexicon (ADR 0145): a meaning, a part of speech, lexical features and a paradigm; also a feature value with a meaning (PAST) and a function head (AGENT). Unique in its language.
+     */
+    readonly replaced: string;
+    /**
+     * A lexeme of a language's lexicon (ADR 0145): a meaning, a part of speech, lexical features and a paradigm; also a feature value with a meaning (PAST) and a function head (AGENT). Unique in its language.
+     */
+    readonly lexeme: string;
+  };
+  readonly forms: {
+    readonly [k: string]: {
+      readonly text: TaggedText;
+      /**
+       * Its accept set: the text, and its variants by the phrase rules (language.yaml `drop`, `unmarked`).
+       */
+      readonly reverse: string;
+      /**
+       * The tokens that are not the sentence's (the word swapped, the head made again), by index in `text`.
+       *
+       * @minItems 1
+       */
+      readonly changed: readonly number[];
+    };
+  };
+  readonly parts: readonly PartId[];
+  readonly provenance: Provenance;
   readonly license: string;
 }
 /**
@@ -2850,6 +2904,10 @@ export interface CourseSource {
    * The course asks words by their parts (ADR 0152): a lesson may ask a word built from its parts (`parts-whole`: its own word and the form or morphs it carries, typed) and a word's parts picked out (`whole-parts`). Off unless set: a course switches it on once the parts its tokens carry (`form`, `morphs`) have been checked.
    */
   readonly wordParts?: boolean;
+  /**
+   * The course asks sentences composed by its rules (ADR 0170): the compiler swaps one word of a sentence for another its head merges with (a subject: man kättim → ular kättilär), has the merge make the head again, and ships each composed sentence every part of which the sentence's place has taught; a lesson may ask one by a transformation (`transform`: the sentence shown, the swap named, the new one typed) or by its words' glosses (`compose-gloss`). Off unless set: a course switches it on once its phrase rules (language.yaml `phrase`) have been checked.
+   */
+  readonly composed?: boolean;
   /**
    * Maximum new parts (lexemes, feature values, rules) per sentence (§7.5). Default 1.
    */
@@ -4717,11 +4775,17 @@ export interface ExerciseRef {
     | "word-read"
     | "word-write"
     | "parts-whole"
-    | "whole-parts";
+    | "whole-parts"
+    | "transform"
+    | "compose-gloss";
   /**
    * What the exercise was built from: a sentence id, a lexeme id or a grapheme id.
    */
   readonly item: string;
+  /**
+   * The sentence composed from `item` by the course's rules that the card asked (ADR 0170: its id in its unit's `composed`).
+   */
+  readonly composed?: string;
   readonly asks?: Question;
   readonly reading?: SchemeId1;
   /**

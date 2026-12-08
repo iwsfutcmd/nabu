@@ -4,7 +4,7 @@
  * not eligible), `grade` turns a response into an outcome. Randomness comes
  * from the injected seeded Rng only.
  */
-import type { BundleLabel, BundleLexeme, BundleSentence, LexemeId, PartId, Persons, Question, SchemeId, Skill, TaggedText, Token, UdFeatures } from "@nabu/schema";
+import type { BundleComposed, BundleLabel, BundleLexeme, BundleSentence, LexemeId, PartId, Persons, Question, SchemeId, Skill, TaggedText, Token, UdFeatures } from "@nabu/schema";
 import { literalAccept } from "../accept/notation.ts";
 import { glossUnits } from "../match/gloss.ts";
 import { compileAcceptSet, grade, type CompiledAcceptSet } from "../match/grade.ts";
@@ -15,13 +15,14 @@ import { surfaceOf, textOfSurface } from "../text/tagged-text.ts";
 import { tilesOf } from "./tiles.ts";
 import { courseHomophones, otherSpellings } from "./spellings.ts";
 import { readingTradition, traditionKey } from "./traditions.ts";
-import { allSentences, labelOf, lexemesById, lexemesInOrder, marked, profileOf, spellingsIn, unitIndexOf, type CourseView, type Grader } from "./course.ts";
+import { allSentences, composedFrom, labelOf, lexemesById, lexemesInOrder, marked, profileOf, spellingsIn, unitIndexOf, type CourseView, type Grader } from "./course.ts";
 import { lexemesOfToken } from "./paradigms.ts";
 import { askedOfToken, baseIdOf, baseOf, bound, effectiveFeats, featureId, formPartsOf, formSignature, kindOf, lexemeIdsOf, lexemesOf, mergedBase, partIdsOf, sameKind, sentencePersons, wordLexemesOf } from "./lexemes.ts";
 import type {
   CharRead,
   ChooseTranslation,
   CompleteTranslation,
+  ComposeGloss,
   Exercise,
   Facet,
   GapFill,
@@ -45,6 +46,7 @@ import type {
   SpeakScored,
   TemplateId,
   ToneIdentify,
+  Transform,
   TranslateTap,
   TranslateType,
   WholeParts,
@@ -53,6 +55,7 @@ import type {
 import { isCorrect } from "./exercise.ts";
 import type { Rng } from "./rng.ts";
 import { gradeSpeech, toneSystemOf } from "../speech/score.ts";
+import { distinctGloss, sentenceGloss } from "./gloss-line.ts";
 import { expectedSyllables } from "../speech/tone.ts";
 
 /**
@@ -138,6 +141,11 @@ export const TEMPLATES: Readonly<Record<TemplateId, TemplateInfo>> = {
   // answers say otherwise (REVIEW on real logs). One of each a session.
   "parts-whole": { facet: "produce", modality: { audioOut: false, mic: false, input: "text" }, prior: 0.2, perSession: 1 },
   "whole-parts": { facet: "recognize", modality: { audioOut: false, mic: false, input: "tiles" }, prior: 0.0, perSession: 1 },
+  // Sentences composed by the rules (ADR 0170). A transformation shows the sentence and asks only what the change
+  // makes of it: easier than typing a sentence from its meaning, harder than a word from its parts. Typing a
+  // sentence from its words' glosses is as hard as from its translation. Guesses (REVIEW on real logs).
+  transform: { facet: "produce", modality: { audioOut: false, mic: false, input: "text" }, prior: 0.6, perSession: 2 },
+  "compose-gloss": { facet: "produce", modality: { audioOut: false, mic: false, input: "text" }, prior: 1.0, perSession: 1 },
 };
 
 /** Templates that play audio: "can't listen now" leaves them out (§10, §11.5). */
@@ -2355,6 +2363,89 @@ export const LEXEME_TEMPLATES: Readonly<Partial<Record<TemplateId, (ctx: MakeCon
   "minimal-pair": makeMinimalPair,
 };
 
+// ------------------------------------------------------------------------------- composed sentences
+
+/**
+ * The sentence composed from `s` a card asks (ADR 0170): one whose change a mistake asked again, else one bringing in
+ * what the session wants typed or the node introduces, else any, by the seeded rng. None where the course composes
+ * none from it, or it has no form in the orthography being learned.
+ */
+const composedOf = (ctx: MakeContext, s: BundleSentence): { readonly c: BundleComposed; readonly form: BundleComposed["forms"][string] } | undefined => {
+  const all = composedFrom(ctx.course, s.id).flatMap((c) => {
+    const form = c.forms[ctx.course.orthography];
+    return form === undefined ? [] : [{ c, form }];
+  });
+  if (all.length === 0) return undefined;
+  const changedParts = (x: (typeof all)[number]): readonly string[] => x.form.changed.flatMap((i) => (x.form.text.tokens[i] === undefined ? [] : partIdsOf(x.form.text.tokens[i])));
+  const again = ctx.ask === undefined ? undefined : all.find((x) => ctx.ask?.every((p) => changedParts(x).includes(p)) === true);
+  const wanted = all.filter((x) => changedParts(x).some((p) => ctx.focus?.has(p) === true || ctx.introduced.includes(p)));
+  const pool = wanted.length > 0 ? wanted : all;
+  return again ?? pool[ctx.rng.int(pool.length)];
+};
+
+/** The token of a sentence's text whose base lexeme is `lexeme`: the word a transformation changes. */
+const wordOf = (text: TaggedText, lexeme: LexemeId): number | undefined => {
+  const at = text.tokens.findIndex((t) => baseIdOf(t) === lexeme || (lexemesOf(t).length === 1 && lexemeIdsOf(t).includes(lexeme)));
+  return at < 0 ? undefined : at;
+};
+
+/**
+ * A transformation (ADR 0170): the sentence, what it means, and the lexeme the rules put in place of one of its
+ * words, by what it means; the learner types the composed sentence. Only a sentence the course has the learner
+ * produce, with a translation.
+ */
+export const makeTransform = (ctx: MakeContext, s: BundleSentence): Transform | undefined => {
+  const form = formOf(ctx.course, s);
+  const translation = translationOf(ctx.course, s);
+  if (!s.production || form === undefined || translation === undefined) return undefined;
+  const found = composedOf(ctx, s);
+  if (found === undefined) return undefined;
+  const { c, form: composed } = found;
+  const word = wordOf(form.text, c.swap.replaced);
+  const about = distinctGloss(ctx.course, c.swap.lexeme);
+  if (word === undefined || about === undefined) return undefined;
+  return {
+    template: "transform",
+    id: id("transform", c.id),
+    item: s.id,
+    composed: c.id,
+    parts: c.parts,
+    orthography: ctx.course.orthography,
+    prompt: form.text,
+    translation: translation.text,
+    ...personsOf(s),
+    word,
+    about,
+    swap: { replaced: c.swap.replaced, lexeme: c.swap.lexeme },
+    accept: composed.reverse,
+    canonical: composed.text,
+    changed: composed.changed,
+  };
+};
+
+/**
+ * A composed sentence by its words' glosses (ADR 0170): the learner types it. Only where every word has a gloss.
+ */
+export const makeComposeGloss = (ctx: MakeContext, s: BundleSentence): ComposeGloss | undefined => {
+  if (!s.production) return undefined;
+  const found = composedOf(ctx, s);
+  if (found === undefined) return undefined;
+  const { c, form } = found;
+  const glosses = sentenceGloss(ctx.course, form.text);
+  if (glosses === undefined) return undefined;
+  return {
+    template: "compose-gloss",
+    id: id("compose-gloss", c.id),
+    item: s.id,
+    composed: c.id,
+    parts: c.parts,
+    orthography: ctx.course.orthography,
+    glosses,
+    accept: form.reverse,
+    canonical: form.text,
+  };
+};
+
 export const SENTENCE_TEMPLATES: Readonly<Partial<Record<TemplateId, (ctx: MakeContext, s: BundleSentence) => Exercise | undefined>>> = {
   "choose-translation": makeChooseTranslation,
   "translate-tap.l2-l1": makeTapL2L1,
@@ -2377,6 +2468,8 @@ export const SENTENCE_TEMPLATES: Readonly<Partial<Record<TemplateId, (ctx: MakeC
   "tone-identify": makeToneIdentify,
   "listen-tap": makeListenTap,
   "listen-type": makeListenType,
+  transform: makeTransform,
+  "compose-gloss": makeComposeGloss,
 };
 
 // ------------------------------------------------------------------------------------ grading
@@ -2516,6 +2609,9 @@ export const gradeExercise = (ex: Exercise, response: Response, grader: Grader):
         : mismatch(ex, response);
     case "parts-whole":
       return response.tag === "text" ? graded(grader, ex, response.text, ex.whole) : mismatch(ex, response);
+    case "transform":
+    case "compose-gloss":
+      return response.tag === "text" ? graded(grader, ex, response.text, ex.canonical) : mismatch(ex, response);
     case "whole-parts": {
       if (response.tag !== "tiles") return mismatch(ex, response);
       // Every part, and no other: in whatever order they were picked.
@@ -2571,6 +2667,9 @@ export const solutionOf = (ex: Exercise): TaggedText | undefined => {
       return ex.reading;
     case "parts-whole":
       return ex.whole;
+    case "transform":
+    case "compose-gloss":
+      return ex.canonical;
     // A word's parts are several things, some named in the support language: the card marks them itself.
     case "whole-parts":
     case "match-pairs":
@@ -2603,6 +2702,7 @@ export const promptOf = (ex: Exercise): TaggedText | undefined => {
     case "story-choose":
     case "story-arrange":
     case "whole-parts":
+    case "transform":
       return ex.prompt;
     case "gap-fill":
     case "spelling-choice":
@@ -2621,6 +2721,7 @@ export const promptOf = (ex: Exercise): TaggedText | undefined => {
     case "story-complete":
     case "match-pairs":
     case "letter-pairs":
+    case "compose-gloss": // its prompt is its words' glosses, no text of one language
       return undefined;
   }
 };

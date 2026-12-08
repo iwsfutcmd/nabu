@@ -1010,6 +1010,10 @@ def compile_course(
     _forms(ctx, compiled)
     sites = _token_forms(ctx, units, compiled)
     _variant_accepts(ctx, units, compiled)
+    # ---- sentences composed by the rules (ADR 0170), where the course composes
+    from nabu.compiler.composed import compose_into
+
+    compiled.units = compose_into(ctx, units, compiled, taught, list(course.orthographies))
     # ---- stage 4 of rules in a lexicon: each lexeme's forms, as the rules give them
     if sites is not None:
         unshipped: list[Refused] = []
@@ -1161,7 +1165,7 @@ def _fold_merged(ctx: Ctx, units: list[Unit]) -> None:
             for k, t in enumerate(tokens):
                 if not isinstance(t, SourceToken):
                     continue
-                folded = _folded(ctx, t)
+                folded = fold_token(ctx, t)
                 if folded is not None:
                     tokens[k] = folded
 
@@ -1226,7 +1230,7 @@ def _merged_into_base(ctx: Ctx, t: SourceToken, parts: list[dict[str, Any]]) -> 
     return out
 
 
-def _folded(ctx: Ctx, t: SourceToken) -> SourceToken | None:
+def fold_token(ctx: Ctx, t: SourceToken) -> SourceToken | None:
     """A token's folded shape (`_fold_merged`), its lexemes kept in `ctx.merged`; None where it
     merges none."""
     parts = t.lexemes or []

@@ -64,6 +64,12 @@ export const askedParts = (ex: Exercise): readonly PartId[] | undefined => {
   // Its other lexemes (its base, a clitic, an article) are given: the card shows each as the course
   // cites it, with what it means, so the answer says nothing of them.
   if (ex.template === "parts-whole") return formsOf(ex.wordParts, new Set(ex.parts));
+  // A transformation (ADR 0170) shows its sentence: it asks only the words the change makes, the lexeme put in and
+  // its head made again (their lexemes, those merged into a base too, of what the sentence teaches).
+  if (ex.template === "transform") {
+    const taught = new Set(ex.parts);
+    return unique(ex.changed.flatMap((i) => (ex.canonical.tokens[i] === undefined ? [] : partIdsOf(ex.canonical.tokens[i]).filter((id) => taught.has(id)))));
+  }
   if (ex.template === "whole-parts") return formsOf(ex.solution.flatMap((i) => ex.options[i] ?? []), new Set(ex.parts));
   // A pronunciation card in context (ADR 0095, 0098) asks about one word; the sentence around it is given.
   if (ex.template === "vocalize" || ex.template === "vocalize-build" || ex.template === "transcribe" || ((ex.template === "char-read" || ex.template === "reading-feature") && ex.word !== undefined)) {
@@ -161,7 +167,7 @@ export const creditOf = (ex: Exercise, outcome: Outcome, profiles: ReadonlyMap<s
     return unique([...asked, ...ex.parts]).map((part) => credit(part, set.has(part) ? (right ? "right" : "wrong") : "given"));
   }
   // Typed answers are credited word by word.
-  if ((ex.template === "translate-type.l1-l2" || ex.template === "listen-type") && outcome.alignment !== undefined) {
+  if ((ex.template === "translate-type.l1-l2" || ex.template === "listen-type" || ex.template === "compose-gloss") && outcome.alignment !== undefined) {
     const profile = profiles.get(ex.orthography);
     if (profile !== undefined) {
       const words = new Map<PartId, "right" | "wrong">();
@@ -223,7 +229,7 @@ export const practised = (course: CourseView, skill: string): boolean => skill !
  * unit of its canonical text matched (as the grade lines up an answer typed as shown).
  */
 const rightOutcome = (ex: Exercise, profiles: ReadonlyMap<string, CompiledProfile>): Outcome => {
-  if (ex.template !== "translate-type.l1-l2" && ex.template !== "listen-type") return { verdict: "CORRECT", notes: [] };
+  if (ex.template !== "translate-type.l1-l2" && ex.template !== "listen-type" && ex.template !== "compose-gloss") return { verdict: "CORRECT", notes: [] };
   const profile = profiles.get(ex.orthography);
   // Tests hand in cards of their own making, some with no canonical answer.
   const tokens = (ex as { readonly canonical?: TaggedText }).canonical?.tokens;

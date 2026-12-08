@@ -3,7 +3,7 @@
  * for one taught orthography and one support language. Assembling it is pure;
  * the shell fetches the files (gameplan §7.5 stage 9) and passes them in.
  */
-import type { BundleAudio, BundleAudioItem, BundleClip, BundleFile, BundleGrapheme, BundleLabel, BundleLexeme, BundleLexicon, BundleManifest, BundleRule, BundleSentence, BundleTrack, BundleUnit, CourseNames, DataTable, Facet, KeyboardLayout, OrthographyProfile, PartId, PlacementPolicy, SchemeId, TaggedText, Token, UdFeatures } from "@nabu/schema";
+import type { BundleAudio, BundleAudioItem, BundleClip, BundleComposed, BundleFile, BundleGrapheme, BundleLabel, BundleLexeme, BundleLexicon, BundleManifest, BundleRule, BundleSentence, BundleTrack, BundleUnit, CourseNames, DataTable, Facet, KeyboardLayout, OrthographyProfile, PartId, PlacementPolicy, SchemeId, TaggedText, Token, UdFeatures } from "@nabu/schema";
 import { keyboardDistance, type WordForm } from "../match/compare.ts";
 import { compileAcceptSet, grade, lexiconKey, type CompiledAcceptSet, type Grade, type LexemeForm } from "../match/grade.ts";
 import { compileProfile, type CompiledProfile } from "../profile/compile.ts";
@@ -60,6 +60,8 @@ export interface CourseView {
   readonly placement?: PlacementPolicy | undefined;
   /** The course asks words by their parts (ADR 0152): `parts-whole` and `whole-parts` are planned. */
   readonly wordParts?: true | undefined;
+  /** The course asks sentences composed by its rules (ADR 0170): `transform` and `compose-gloss` are planned. */
+  readonly composed?: true | undefined;
   /** The registers the course's sentences are in where they say nothing else (ADR 0147): apc is colloquial throughout. */
   readonly registers?: readonly string[] | undefined;
 }
@@ -90,7 +92,8 @@ export interface CourseFiles {
 }
 
 /**
- * The bundle format this build reads (the manifest's `formatVersion`): 12, format 11 with the gloss line (ADR
+ * The bundle format this build reads (the manifest's `formatVersion`): 13, format 12 with sentences composed by
+ * the rules (ADR 0170: a unit's `composed`, the manifest's `composed`). 12 was format 11 with the gloss line (ADR
  * 0164: a bound lexeme's `label`, a token's `morphs`). 11 was format 10 with what a lexeme is
  * made of (`madeOf`, ADR 0163: the glossary lists it). 10 was format 9 with each closed-class lexeme marked
  * (`closed`, ADR 0162 amendment: the grammar words page). 8 was format 7 with the course's
@@ -106,7 +109,7 @@ export interface CourseFiles {
  * format is refused whole: one a device kept from before is fetched again, and one from a later
  * build asks for the app to be updated.
  */
-export const BUNDLE_FORMAT = 12;
+export const BUNDLE_FORMAT = 13;
 
 export type CourseError =
   | { readonly code: "format"; readonly version: unknown }
@@ -219,6 +222,7 @@ export const assembleCourse = (bundle: CourseFiles, orthography?: string): Resul
     ...(manifest.audioQuality === undefined ? {} : { audioQuality: manifest.audioQuality }),
     ...(manifest.placement === undefined ? {} : { placement: manifest.placement }),
     ...(manifest.wordParts === true ? { wordParts: true as const } : {}),
+    ...(manifest.composed === true ? { composed: true as const } : {}),
     ...(manifest.registers === undefined ? {} : { registers: manifest.registers }),
   });
 };
@@ -272,6 +276,23 @@ export const allSentences = (course: CourseView): readonly BundleSentence[] => {
     sentenceLists.set(course, list);
   }
   return list;
+};
+
+const composedLists = new WeakMap<CourseView, ReadonlyMap<string, readonly BundleComposed[]>>();
+
+/**
+ * The sentences composed from a sentence of the course by its rules (ADR 0170), in its unit's order: none where
+ * the course composes none. They ship beside the sentence in its unit (`composed`).
+ */
+export const composedFrom = (course: CourseView, sentence: string): readonly BundleComposed[] => {
+  let map = composedLists.get(course);
+  if (map === undefined) {
+    const built = new Map<string, BundleComposed[]>();
+    for (const c of course.units.flatMap((u) => u.composed ?? [])) built.set(c.from, [...(built.get(c.from) ?? []), c]);
+    map = built;
+    composedLists.set(course, map);
+  }
+  return map.get(sentence) ?? [];
 };
 
 /** Every lexeme the course uses, as its lexicon lists them (sorted by id: a lexicon has no course order). */

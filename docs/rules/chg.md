@@ -235,6 +235,13 @@ at their place (1,270 distinct texts). Seven are written as the course writes a 
 (kördi·lär, čiqti, kätämusän): the review list. A sentence's spellings are counted from sentences only: story lines keep
 their manuscripts' (جقتی beside the sentences' چیقتی).
 
+Since 2026-12-08 they ship (ADR 0170; course.yaml `composed: true`): the compiler composes them at build time, keeps
+those every orthography makes, that need nothing untaught and whose accept set takes them, and writes them into their
+units' `composed` (some 1,270). Two cards ask them, a transformation (the sentence again about another person) and a
+gloss card (its words by their glosses). Where a word the course never writes puts -mu (`q`) beside the copula's
+person, its order is the lexemes' `on.outside` (REVIEW): after the first person's (-män-mu: kätämänmu), before
+the second's (-mu-sän, -mu-siz). A verb's person ending is left in the order the token lists it: the course writes both.
+
 ## Accept sets by rule (2026-12-08)
 
 Step 3 of recombination. What the subject rules leave open is data in language.yaml (`drop`, `unmarked` on a part of

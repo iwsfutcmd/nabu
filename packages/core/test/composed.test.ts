@@ -1,0 +1,126 @@
+/**
+ * Sentences composed by the rules (ADR 0170): chg ships them in its bundle, and two cards ask them. A
+ * transformation shows the course's sentence and asks it again about another word; a gloss card shows the composed
+ * sentence's words by their glosses. Both are graded by the composed sentence's accept set and credit only what the
+ * change makes (the transformation) or every word typed (the gloss card). A course that has not switched them on
+ * ships none and plans none.
+ */
+import { describe, expect, it } from "vitest";
+import { askedParts, creditOf } from "../src/learner/credit.ts";
+import {
+  allSentences,
+  COMPOSED,
+  composedFrom,
+  courseExclusions,
+  createGrader,
+  gradeExercise,
+  isCorrect,
+  makeComposeGloss,
+  makeTransform,
+  seededRng,
+  type MakeContext,
+  type Transform,
+} from "../src/lesson/index.ts";
+import { partIdsOf } from "../src/lesson/lexemes.ts";
+import { surfaceOf } from "../src/text/index.ts";
+import { loadCourse } from "./learner-fixtures.ts";
+
+const chg = loadCourse("chg", "chg-Arab/standard");
+
+const cards = allSentences(chg).map((s, i) => {
+  const ctx = (): MakeContext => ({ course: chg, rng: seededRng(i + 1), introduced: [] });
+  return { s, transform: makeTransform(ctx(), s), gloss: makeComposeGloss(ctx(), s) };
+});
+const transforms = cards.flatMap((c) => (c.transform === undefined ? [] : [c.transform]));
+const glosses = cards.flatMap((c) => (c.gloss === undefined ? [] : [c.gloss]));
+
+describe("composed sentences in chg's bundle", () => {
+  it("are switched on and shipped beside the sentences they are made from", () => {
+    expect(chg.composed).toBe(true);
+    const all = allSentences(chg).flatMap((s) => composedFrom(chg, s.id));
+    expect(all.length).toBeGreaterThan(400);
+    const authored = new Set(allSentences(chg).flatMap((s) => {
+      const text = s.forms[chg.orthography]?.text;
+      return text === undefined ? [] : [surfaceOf(text)];
+    }));
+    for (const c of all) {
+      const form = c.forms[chg.orthography];
+      expect(form, c.id).toBeDefined();
+      if (form === undefined) continue;
+      expect(authored.has(surfaceOf(form.text)), c.id).toBe(false);
+      expect(form.changed.length, c.id).toBeGreaterThan(0);
+      expect(c.provenance.status, c.id).toBe("draft");
+    }
+  });
+
+  it("are left out of every course that has not switched them on", () => {
+    for (const id of ["apc", "es", "fa", "tok"]) {
+      const course = loadCourse(id);
+      expect(course.composed, id).toBeUndefined();
+      const out = courseExclusions(course);
+      for (const t of COMPOSED) expect(out.has(t), `${id} ${t}`).toBe(true);
+    }
+    for (const t of COMPOSED) expect(courseExclusions(chg).has(t), t).toBe(false);
+  });
+});
+
+describe("a transformation", () => {
+  it("is made of many of chg's sentences", () => {
+    expect(transforms.length).toBeGreaterThan(50);
+  });
+
+  it("marks the word to change, says what the sentence is now about, and takes the composed sentence", () => {
+    const grader = createGrader(chg);
+    for (const ex of transforms) {
+      expect(ex.prompt.tokens[ex.word], ex.id).toBeDefined();
+      expect(surfaceOf(ex.about), ex.id).not.toBe("");
+      expect(surfaceOf(ex.prompt), ex.id).not.toBe(surfaceOf(ex.canonical));
+      expect(isCorrect(gradeExercise(ex, { tag: "text", text: surfaceOf(ex.canonical) }, grader).verdict), ex.id).toBe(true);
+      // The sentence shown again, unchanged, is wrong.
+      expect(isCorrect(gradeExercise(ex, { tag: "text", text: surfaceOf(ex.prompt) }, grader).verdict), ex.id).toBe(false);
+    }
+  });
+
+  it("asks only what the change makes: the changed words' lexemes", () => {
+    for (const ex of transforms) {
+      const asked = askedParts(ex) ?? [];
+      const changed = new Set(ex.changed.flatMap((i) => (ex.canonical.tokens[i] === undefined ? [] : partIdsOf(ex.canonical.tokens[i]))));
+      expect(asked.length, ex.id).toBeGreaterThan(0);
+      for (const part of asked) {
+        expect(changed.has(part), `${ex.id} ${part}`).toBe(true);
+        expect(ex.parts, `${ex.id} ${part}`).toContain(part);
+      }
+      expect(asked, ex.id).toContain(ex.swap.lexeme);
+    }
+  });
+});
+
+describe("a gloss card", () => {
+  it("is made of many of chg's sentences, a gloss a word", () => {
+    expect(glosses.length).toBeGreaterThan(50);
+    for (const ex of glosses) {
+      const words = ex.canonical.tokens.filter((t) => t.kind === "lexical" || t.kind === "number").length;
+      expect(ex.glosses.length, ex.id).toBe(words);
+      for (const word of ex.glosses) expect(word.pieces.length, ex.id).toBeGreaterThan(0);
+    }
+  });
+
+  it("takes the composed sentence, and credits every word typed right", () => {
+    const grader = createGrader(chg);
+    for (const ex of glosses.slice(0, 50)) {
+      const outcome = gradeExercise(ex, { tag: "text", text: surfaceOf(ex.canonical) }, grader);
+      expect(isCorrect(outcome.verdict), ex.id).toBe(true);
+      const credits = creditOf(ex, outcome, chg.profiles);
+      for (const c of credits) expect(c.status === "right" || c.status === "given", `${ex.id} ${c.part}`).toBe(true);
+    }
+  });
+
+  it("glosses you to one and you to several apart (sän, siz)", () => {
+    const pick = (lexeme: string): Transform | undefined => transforms.find((t) => t.swap.lexeme === lexeme);
+    const san = pick("lexeme:san");
+    const siz = pick("lexeme:siz");
+    expect(san).toBeDefined();
+    expect(siz).toBeDefined();
+    if (san !== undefined && siz !== undefined) expect(surfaceOf(san.about)).not.toBe(surfaceOf(siz.about));
+  });
+});

@@ -58,6 +58,8 @@ const TRUE_TEMPLATE: Readonly<Record<TemplateId, number>> = {
   "word-write": 0.2,
   "parts-whole": 0.6,
   "whole-parts": 0.4,
+  transform: 1.0,
+  "compose-gloss": 1.4,
 };
 
 const gauss = (rng: Rng): number => Math.sqrt(-2 * Math.log(1 - rng.next())) * Math.cos(2 * Math.PI * rng.next());

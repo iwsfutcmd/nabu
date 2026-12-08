@@ -9,6 +9,7 @@ import {
   CharReadView,
   ChooseTranslationView,
   CompleteTranslationView,
+  ComposeGlossView,
   GapFillView,
   ListenChoiceView,
   ListenTapView,
@@ -24,6 +25,7 @@ import {
   TilesView,
   ToneIdentifyView,
   TranscribeView,
+  TransformView,
   TranslateTypeView,
   VocalizeBuildView,
   VocalizeView,
@@ -64,6 +66,8 @@ export const INSTRUCTIONS: Readonly<Record<Exercise["template"], MessageId>> = {
   "word-write": "player.instruction.word-write",
   "parts-whole": "player.instruction.parts-whole",
   "whole-parts": "player.instruction.whole-parts",
+  transform: "player.instruction.transform",
+  "compose-gloss": "player.instruction.compose-gloss",
 };
 
 /**
@@ -130,6 +134,10 @@ export const ExerciseView = (props: ViewProps & ViewExtras): JSX.Element => {
       return <PartsWholeView {...props} ex={ex} />;
     case "whole-parts":
       return <WholePartsView {...props} ex={ex} />;
+    case "transform":
+      return <TransformView {...props} ex={ex} />;
+    case "compose-gloss":
+      return <ComposeGlossView {...props} ex={ex} />;
     case "speak.tier-0":
       return <SpeakView {...props} ex={ex} />;
     case "speak":

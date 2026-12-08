@@ -70,7 +70,7 @@ const CHEAP_FIRST: readonly TemplateId[] = ["translate-type.l1-l2", "speak.tier-
 const SEARCH_ORDER: readonly TemplateId[] = [...CHEAP_FIRST, ...(Object.keys(SENTENCE_TEMPLATES) as TemplateId[]).filter((t) => !CHEAP_FIRST.includes(t))];
 
 /** The typed templates, which credit a word's spelling leftover beside their own skill (ADR 0148). */
-const TYPED: ReadonlySet<TemplateId> = new Set<TemplateId>(["translate-type.l1-l2", "listen-type"]);
+const TYPED: ReadonlySet<TemplateId> = new Set<TemplateId>(["translate-type.l1-l2", "listen-type", "compose-gloss"]);
 
 /** Whether a card of this template could credit this part by this skill (what `creditOf` can give it). */
 const mayCredit = (template: TemplateId, part: string, skill: Skill): boolean =>

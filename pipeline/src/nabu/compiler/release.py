@@ -122,6 +122,14 @@ def release(compiled: Compiled) -> tuple[Compiled, ReleaseReport]:
         update: dict[str, object] = {"sentences": kept, "nodes": nodes}
         if unit.stories is not None:
             update["stories"] = stories
+        if unit.composed is not None:
+            # A composed sentence goes with its sentence, and only once a person has read it
+            # (ADR 0170: whether one may be taught unread is the owner's to decide).
+            ids = {s.id for s in kept}
+            composed = [c for c in unit.composed if c.from_ in ids and _reviewed(c.provenance)]
+            _count(report.kept, "composed", len(composed))
+            _count(report.dropped, "composed", len(unit.composed) - len(composed))
+            update["composed"] = composed or None
         parts.append((unit.model_copy(update=update), nodes))
     # Script tracks go along with reviewed content: alone, they make no release.
     reviewed = any(n.alphabet is None for _, nodes in parts for n in nodes)

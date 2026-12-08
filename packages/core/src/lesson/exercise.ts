@@ -5,6 +5,7 @@
  */
 import type { BundleAudioItem, LexemeId, PartId, Persons, Question, SchemeId, Skill, TaggedText } from "@nabu/schema";
 import type { AlignOp, MissLabel, Verdict } from "../match/grade.ts";
+import type { LeipzigPiece } from "./gloss-line.ts";
 import type { SpeechResult } from "../speech/score.ts";
 
 export type TemplateId =
@@ -41,7 +42,10 @@ export type TemplateId =
   | "word-write"
   // A word and its parts (ADR 0152): built from them, and taken apart.
   | "parts-whole"
-  | "whole-parts";
+  | "whole-parts"
+  // Sentences composed by the rules (ADR 0170): one changed, and one asked by its words' glosses.
+  | "transform"
+  | "compose-gloss";
 
 /**
  * The ways a lexeme, a rule or a letter is known (§9.1): each pair of one with a facet is its own
@@ -388,6 +392,51 @@ export interface WholeParts extends Common {
   readonly solution: readonly number[];
 }
 
+/**
+ * A transformation (ADR 0170): a sentence of the course, what it means, and who or what it is now about (a
+ * lexeme the rules put in place of one of its words, by its gloss). The learner types the sentence the rules
+ * then make: the word put in, and its head made again (män kättim → siz kättiŋiz).
+ */
+export interface Transform extends Common {
+  readonly template: "transform";
+  /** The composed sentence asked (its id in its unit's `composed`); `item` is the sentence it is made from. */
+  readonly composed: string;
+  /** The sentence as the course writes it. */
+  readonly prompt: TaggedText;
+  /** What it means. */
+  readonly translation: TaggedText;
+  /** Who speaks and who is spoken to in the sentence shown (its tags; the composed sentence's may differ). */
+  readonly persons?: Persons | undefined;
+  /** The word the change is about: its token in the prompt. */
+  readonly word: number;
+  /** What it is now about: the lexeme put in, by what it means. */
+  readonly about: TaggedText;
+  readonly swap: { readonly replaced: LexemeId; readonly lexeme: LexemeId };
+  readonly accept: string;
+  readonly canonical: TaggedText;
+  /** The tokens of `canonical` that are not the sentence's: what the card asks (its other words are shown). */
+  readonly changed: readonly number[];
+}
+
+/** A word of a sentence by its glosses (ADR 0170): each piece's, in the word's order, a bound lexeme by its label. */
+export interface GlossedWord {
+  readonly pieces: readonly { readonly gloss: readonly LeipzigPiece[]; readonly clitic?: true | undefined }[];
+}
+
+/**
+ * A composed sentence asked by its words' glosses (ADR 0170: glosses stand in for a translation): each word in
+ * the sentence's order, glossed as the Leipzig line glosses it. The learner types the sentence.
+ */
+export interface ComposeGloss extends Common {
+  readonly template: "compose-gloss";
+  /** The composed sentence asked; `item` is the sentence it is made from. */
+  readonly composed: string;
+  /** Its words, glossed, in its order: the prompt. */
+  readonly glosses: readonly GlossedWord[];
+  readonly accept: string;
+  readonly canonical: TaggedText;
+}
+
 /** Speak tier 0 (§10.4): say it, record it, compare, rate yourself. */
 export interface Speak extends Common {
   readonly template: "speak.tier-0";
@@ -520,6 +569,8 @@ export type Exercise =
   | Transcribe
   | PartsWhole
   | WholeParts
+  | Transform
+  | ComposeGloss
   | Speak
   | SpeakScored
   | ListenSpeak

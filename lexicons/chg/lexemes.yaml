@@ -845,7 +845,7 @@ lexemes:
   pos: AUX
   feats: {Person: '2', Polite: Form}
   realises: {'Person[subj]': '2'}  # ADR 0166: the subject's person on the predicate (UD's [subj] layer: the predicate's own Number is its own); cop.pl reads it
-  'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV, AUX], complete: true}
+  'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV, AUX], complete: true, outside: ['lexeme:q']}  # REVIEW: -mu before -siz and -sän (q's note; S 4.2)
   gloss: {en: '-siz: you are, politely, to one person or several (on the predicate)'}
   notes: {en: 'The copula''s person, a word of its own on the predicate (S 5.2.1''s personal suffixes in a sentence "X is Y"; UD''s AUX).'}
   allomorphs:
@@ -855,7 +855,7 @@ lexemes:
   pos: AUX
   feats: {Number: Sing, Person: '2'}
   realises: {'Number[subj]': Sing, 'Person[subj]': '2'}  # ADR 0166: the subject's person on the predicate (UD's [subj] layer: the predicate's own Number is its own); cop.pl reads it
-  'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV, AUX], complete: true}
+  'on': {at: after, pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV, AUX], complete: true, outside: ['lexeme:q']}  # REVIEW: -mu before -siz and -sän (q's note; S 4.2)
   gloss: {en: '-sän: you are, to a friend, a child, God (on the predicate)'}
   notes: {en: 'The copula''s person, a word of its own on the predicate (S 5.2.1''s personal suffixes in a sentence "X is Y"; UD''s AUX).'}
   allomorphs:
@@ -2513,7 +2513,7 @@ lexemes:
 - id: lexeme:q
   pos: PART
   feats: {PartType: Int}
-  'on': {at: after}
+  'on': {at: after, outside: ['lexeme:cop.1s', 'lexeme:cop.1p']}  # REVIEW: after -män and -miz (its note); a verb's person is left as written (the course writes both orders)
   gloss: {en: '-mu: a yes-or-no question'}
   notes: {en: '-mu turns a statement into a question: barmu? "is there?". It comes before -siz and -sän (mullāmusiz? "are you a mullah?"), after -män and -miz (Türkmänmu? "am I a Turk?").'}
   allomorphs:

@@ -1306,7 +1306,7 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   `phrase-swaps`) puts in each lexeme differing from the word's base only in what a head marks for it, the merge makes
   the head again; a phrase with a reflexive (Reflex=Yes) is not swapped. `nabu compose <course>` (nabu/compose.py)
   spells the changed words through core, writes a word as the course writes the same lexemes where it does, and lists
-  what each needs untaught at its sentence's place (chg, docs/rules/chg.md "Composed sentences"; not in bundles yet).
+  what each needs untaught at its sentence's place (chg, docs/rules/chg.md "Composed sentences"; bundles: below).
   What a phrase may leave out is data on its `on` (`drop`: the word left out where its host still marks one of its
   values; `unmarked`: values the host may leave unmarked, `beside` only while the word stands), read by core
   `phraseVariants` (core-cli `phrase-variants`; a lexeme of the same pos, values and glosses may stand in too). A
@@ -1324,6 +1324,24 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   the explorer).
 - Until a language converts, its tokens still choose values; realiseToken reads the base's own choice for blocking
   and the citation, and an exponent whose values the token's lexemes bring is theirs (uz's past), never the rule's.
+
+## Composed sentences notes (see docs/adr/0170)
+- A course with `composed: true` (course.yaml; chg alone, the owner's "chg first") ships sentences the rules make: the
+  compiler (`nabu.compiler.composed.compose_into`) swaps each sentence's subject as `nabu compose` does and compiles
+  each through `compile_form` (unchanged words are the source's tokens; a changed one is the course's token for the
+  same lexemes and surface, else built from core's lexemes, parted by core `token-morphs` where it can). A unit's
+  `composed` (bundle format 13) keeps one only where every orthography makes it, no authored sentence has its text,
+  nothing it needs is untaught at its source's place, and its accept set (`phraseVariants`') takes its text. Its
+  provenance is `generated:compose@1`, draft: release builds drop it until a sign-off (the owner's call).
+- Two sentence templates read them from the source sentence (core `composedFrom`): `transform` (the sentence, its
+  meaning and the word to change marked, what it is now about by `distinctGloss`; typed; asks only the changed
+  tokens' lexemes) and `compose-gloss` (the composed sentence's words by their Leipzig glosses, `sentenceGloss`,
+  standing in for English; typed, credited word by word). No clip on either. `composedExclusions` rules both out
+  where `composed` is off; card ids name the composed sentence, events carry `exercise.composed`. The planner
+  treats them as any sentence template (chg: some 34 of 1,739 cards on a walk of its path).
+- Where core cannot part a composed word, its lexemes fold into its base and its gloss stands whole. A word the
+  composer makes that the course never writes needs its bound lexemes' order in the rules (`on.outside`: chg's -mu
+  among the copula's persons); never fix one in the composer.
 
 ## Losses and labels notes (see docs/adr/0148, 0153)
 - A profile states what its orthography writes of the sound (`sound`, `stress`, `correspondences`; profiles/README.md,

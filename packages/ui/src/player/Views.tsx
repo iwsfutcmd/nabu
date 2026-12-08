@@ -13,6 +13,7 @@ import type {
   Vocalize,
   VocalizeBuild,
   CompleteTranslation,
+  ComposeGloss,
   GapFill,
   ListenSelect,
   ListenSpeak,
@@ -32,6 +33,7 @@ import type {
   StoryComplete,
   ToneIdentify,
   TranslateTap,
+  Transform,
   TranslateType,
   WholeParts,
 } from "@nabu/core/lesson";
@@ -53,6 +55,7 @@ import {
 } from "@nabu/i18n";
 import type { Persons, SchemeId, TaggedText } from "@nabu/schema";
 import {
+  Fragment,
   useEffect,
   useId,
   useLayoutEffect,
@@ -75,6 +78,7 @@ import {
 } from "./Audio.tsx";
 import styles from "./Player.module.css";
 import { schemeName } from "./Readings.tsx";
+import { GlossLabel } from "./Leipzig.tsx";
 import { PartLabel, PartsList } from "./Parts.tsx";
 import { FEEDBACK_SOUND_MS, playFeedbackSound } from "./sound.ts";
 import {
@@ -1340,6 +1344,7 @@ const WordInSentence = ({
   ruby,
   ids,
   taps,
+  labelId = "player.word-in-sentence.label",
 }: {
   sentence: TaggedText;
   word: number;
@@ -1351,6 +1356,8 @@ const WordInSentence = ({
   ids: ViewProps["ids"];
   /** Tap-for-gloss on the sentence, once answered (P1): a gloss shows the word's marks and reading. */
   taps: Pick<TProps, "onTokenPress" | "pressed">;
+  /** What the sentence is to the learner (P10). */
+  labelId?: MessageId;
 }): JSX.Element => {
   const t = useTranslator();
   return (
@@ -1358,7 +1365,7 @@ const WordInSentence = ({
       <div
         className={styles.prompt}
         role="group"
-        aria-label={t.format("player.word-in-sentence.label")}
+        aria-label={t.format(labelId)}
         id={partId(ids, "prompt")}
         data-ink-container="prompt"
         data-pronounce-word=""
@@ -1658,6 +1665,100 @@ export const TranscribeView = (props: Props<Transcribe>): JSX.Element => {
         answer={ex.reading}
         keys={typedByProfile(ex.scheme) ? undefined : []}
         parts={["prompt", "hint"]}
+      />
+    </div>
+  );
+};
+
+// ------------------------------------------------------------------------------------ composed sentences (ADR 0170)
+
+/**
+ * A transformation: the sentence the course writes, what it means and its word to change marked, then what the
+ * sentence is now about (the word put in, by its meaning); the learner types the whole sentence again, every
+ * word that agrees with the new one changed. The composed sentence has no clip of its own, and the sentence
+ * shown is not the answer: nothing is said, before or after.
+ */
+export const TransformView = (props: Props<Transform>): JSX.Element => {
+  const { ex } = props;
+  const t = useTranslator();
+  return (
+    <div className={styles.body}>
+      <WordInSentence
+        sentence={ex.prompt}
+        word={ex.word}
+        translation={ex.translation}
+        persons={ex.persons}
+        ruby={props.ruby}
+        ids={props.ids}
+        taps={tapsOn(props, "sentence", ex.prompt, "always")}
+        labelId="player.transform.sentence.label"
+      />
+      <div
+        className={styles.hint}
+        role="group"
+        aria-label={t.format("player.transform.about.label")}
+        id={partId(props.ids, "gap")}
+        data-transform-about=""
+      >
+        <p className={styles.aboutLabel}>{t.format("player.transform.about.label")}</p>
+        <T as="p" text={ex.about} />
+      </div>
+      <TypedAnswer
+        props={props}
+        label={t.format("exercise.answer.input-label", { language: props.language })}
+        answer={ex.canonical}
+        parts={["prompt", "hint", "gap"]}
+      />
+    </div>
+  );
+};
+
+/** One word's glosses, as the Leipzig line writes them: a piece's glosses joined by ".", pieces by - (= a clitic). */
+const GlossedWordView = ({ word }: { readonly word: ComposeGloss["glosses"][number] }): JSX.Element => (
+  <li className={styles.glossedWord}>
+    {word.pieces.map((piece, k) => (
+      <Fragment key={k}>
+        {k > 0 && (
+          <span className={styles.glossJoin} aria-hidden="true">
+            {piece.clitic === true ? "=" : "-"}
+          </span>
+        )}
+        {piece.gloss.map((g, j) => (
+          <Fragment key={j}>
+            {j > 0 && "."}
+            {"label" in g ? <GlossLabel label={g.label} /> : <T text={g.meaning} />}
+          </Fragment>
+        ))}
+      </Fragment>
+    ))}
+  </li>
+);
+
+/**
+ * A composed sentence asked by its glosses (glosses stand in for a translation, ADR 0170): its words in its own
+ * order and direction, each by its lexemes' meanings and labels; the learner types the sentence. No clip.
+ */
+export const ComposeGlossView = (props: Props<ComposeGloss>): JSX.Element => {
+  const { ex } = props;
+  const t = useTranslator();
+  return (
+    <div className={styles.body}>
+      <ol
+        className={styles.glossedWords}
+        dir={directionOf(ex.canonical.lang)}
+        aria-label={t.format("player.compose-gloss.label")}
+        id={partId(props.ids, "prompt")}
+        data-compose-gloss=""
+      >
+        {ex.glosses.map((word, k) => (
+          <GlossedWordView key={k} word={word} />
+        ))}
+      </ol>
+      <TypedAnswer
+        props={props}
+        label={t.format("exercise.answer.input-label", { language: props.language })}
+        answer={ex.canonical}
+        parts={["prompt"]}
       />
     </div>
   );

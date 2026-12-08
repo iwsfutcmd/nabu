@@ -31,6 +31,8 @@ export const rightAnswer = (ex: Exercise): Response => {
       return { tag: "tiles", order: ex.solution };
     case "translate-type.l1-l2":
     case "listen-type":
+    case "transform":
+    case "compose-gloss":
       return { tag: "text", text: surfaceOf(ex.canonical) };
     case "complete-translation":
       return { tag: "text", text: surfaceOf(ex.blank) };
@@ -84,6 +86,8 @@ export const wrongAnswer = (ex: Exercise): Response | undefined => {
     case "complete-translation":
     case "listen-type":
     case "parts-whole":
+    case "transform":
+    case "compose-gloss":
       return { tag: "text", text: "qqqq zzzz" };
     // Its parts but one, and one that is not its own.
     case "whole-parts":
