@@ -1495,7 +1495,7 @@ lexemes:
   gloss:
     en: passive
   notes:
-    en: 'A zero morpheme: the passive stem of the aspect or participle the word has (kutiba, yuktabu, maktūb).'
+    en: 'A zero morpheme: the passive stem of the aspect the word has (kutiba, yuktabu). The passive participle is ptcp.pass (maktūb).'
   allomorphs:
   - form: ''
 - id: lexeme:perf-1pl
@@ -2163,6 +2163,8 @@ lexemes:
   'on':
     at: after
     pos: *id011
+    lacks:
+    - Voice
   requires:
   - Gender
   - Number
@@ -2170,9 +2172,28 @@ lexemes:
   - Definite
   selects: participle
   gloss:
-    en: participle
+    en: active participle
   notes:
-    en: 'A zero morpheme: the participle''s stem (fāʿil, mufʿil …); with the passive, the passive participle (mafʿūl, mufʿal …).'
+    en: 'A zero morpheme: the active participle''s stem (fāʿil, mufʿil …). The passive participle is a lexeme of its own (ptcp.pass), never this with pass.'
+  allomorphs:
+  - form: ''
+- id: lexeme:ptcp.pass
+  realises:
+    VerbForm: Part
+    Voice: Pass
+  'on':
+    at: after
+    pos: *id011
+  requires:
+  - Gender
+  - Number
+  - Case
+  - Definite
+  selects: participle
+  gloss:
+    en: passive participle
+  notes:
+    en: 'A zero morpheme: the passive participle''s stem (mafʿūl, mufʿal …), a derivative of its own beside the active participle (ptcp), as the grammarians'' ism al-mafʿūl beside ism al-fāʿil (the owner, 2026-12-08).'
   allomorphs:
   - form: ''
 - id: lexeme:qad

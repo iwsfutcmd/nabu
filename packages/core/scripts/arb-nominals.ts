@@ -182,7 +182,7 @@ for (const [label, ids] of [
   ],
   [
     "a written letter (passive participle, feminine)",
-    ["*kataba", "ptcp", "pass", "fem", "sing", "nom", "indef"],
+    ["*kataba", "ptcp.pass", "fem", "sing", "nom", "indef"],
   ],
   [
     "a judge (a defective participle)",
@@ -190,7 +190,7 @@ for (const [label, ids] of [
   ],
   [
     "named, accusative",
-    ["*samma", "ptcp", "pass", "masc", "sing", "acc", "indef"],
+    ["*samma", "ptcp.pass", "masc", "sing", "acc", "indef"],
   ],
 ] as const) {
   out += `- ${label}: ${show(ids)}\n`;

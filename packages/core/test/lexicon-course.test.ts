@@ -140,8 +140,12 @@ describe("lexiconCourse", () => {
     // whole word (each belongs to some word on it: yaktubu, yaktubuhu, wa-yaktubu, kātibun); never a noun's plural.
     const bare = offered("kataba", [], []);
     expect(bare).toEqual(
-      expect.arrayContaining(["perf-3ms", "impf-3", "imp", "ptcp", "pass", "ms", "ind", "obj-3ms", "wa", "nom"]),
+      expect.arrayContaining(["perf-3ms", "impf-3", "imp", "ptcp", "ptcp.pass", "pass", "ms", "ind", "obj-3ms", "wa", "nom"]),
     );
+    // Two participles, each a lexeme of its own (the owner, 2026-12-08): no passive onto the active one, none twice.
+    expect(offered("kataba", [], ["ptcp"])).not.toContain("pass");
+    expect(offered("kataba", [], ["ptcp.pass"])).not.toContain("pass");
+    expect(offered("kataba", [], ["pass"])).not.toContain("ptcp");
     expect(bare).not.toContain("pl");
     // ya-: its number endings, its mood and what stands on the whole word; no second tense or person.
     const ya = offered("kataba", ["impf-3"], []);

@@ -62,7 +62,7 @@ const CELLS: Record<string, readonly [readonly string[], readonly string[]]> = {
   "imp-2mpl": [[], ["imp", "mpl"]],
   "imp-2fpl": [[], ["imp", "fpl"]],
   ptcp: [[], ["ptcp"]],
-  "ptcp-pass": [[], ["ptcp", "pass"]],
+  "ptcp-pass": [[], ["ptcp.pass"]],
 };
 const PICK: Record<string, readonly string[]> = {
   kataba: [
@@ -278,12 +278,11 @@ const NOMINAL: Record<string, readonly string[]> = {
   "li-al-bayt": ["li", "al", "*bayt", "sing", "gen"],
   "li-al-lugha": ["li", "al", "*lugha", "sing", "gen"],
   "sa-yaktubu": ["sa", "impf-3", "*kataba", "ms", "ind"],
-  "ptcp-pass-fem": ["*kataba", "ptcp", "pass", "fem", "sing", "nom", "indef"],
+  "ptcp-pass-fem": ["*kataba", "ptcp.pass", "fem", "sing", "nom", "indef"],
   "ptcp-defective": ["*rama", "ptcp", "masc", "sing", "nom", "indef"],
   "ptcp-musamma-acc": [
     "*samma",
-    "ptcp",
-    "pass",
+    "ptcp.pass",
     "masc",
     "sing",
     "acc",

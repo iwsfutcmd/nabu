@@ -39,8 +39,11 @@ only onto one that stores none (`on.stored`). REVIEW.
     `sub` -a, nothing after a long vowel, an unsaid alif after -ū; `jus` no vowel, the same after a long vowel);
   - `imp` (∅: Mood=Imp, Person=2; needs Number), the verb's one null lexeme for its tense and mood (the owner,
     2026-11-26/27): no prefix where the imperfect has one, on the command stem, the jussive without its prefix;
-  - `ptcp` (∅: VerbForm=Part; needs Gender, Number, Case, Definite: a pattern with no sound of its own) and `pass` (∅:
-    Voice=Pass).
+  - `ptcp` (∅: VerbForm=Part; needs Gender, Number, Case, Definite: a pattern with no sound of its own), the active
+    participle, and `ptcp.pass` (∅: VerbForm=Part, Voice=Pass; the same needs), the passive participle: two
+    derivatives of their own, as the grammarians' ism al-fāʿil and ism al-mafʿūl (the owner, 2026-12-08), never
+    `ptcp` + `pass` (`ptcp` lacks Voice, and Voice brought twice is refused);
+  - `pass` (∅: Voice=Pass), the passive of a finite verb.
   So يَكْتُبُونَ is ya- + katab + -ū + ind; كُتِبْتُ is katab + pass + -tu; اُكْتُبْ is katab + imp + ms.
 - **Stems** (language.yaml `stems`): a template per Form, root class and the word's values (a template's `feats`,
   new with this language: the passive's stem differs in the perfect and the imperfect). An imperfect stem begins with
@@ -59,7 +62,7 @@ only onto one that stores none (`on.stored`). REVIEW.
 
 - **A noun is its stem and its own gender** (كِتَاب Masc; سَيَّارَة Fem); one that takes either (muʿallim, ṭālib)
   stores none and `chooses` it. An adjective stores none. A name stores its gender and its number. NOUN requires
-  Number, Case and Definite; ADJ Gender too; a name Case and Definite; a participle (a verb's `ptcp`) all four.
+  Number, Case and Definite; ADJ Gender too; a name Case and Definite; a participle (a verb's `ptcp` or `ptcp.pass`) all four.
 - **Lexemes**: `masc` ∅, `fem` -a(t) ة; `sing` ∅, `dual` (its case in it: -āni, -ayni; -ā, -ay in the construct
   state), `mpl-sound` (-ūna, -īna; -ū, -ī), `fpl-sound` -āt, `pl` ∅ (a broken plural: the word's listed plural
   stands for it, kutub); `nom` -u, `acc` -a, `gen` -i; `indef` (tanwīn: the case vowel doubled, -an with its alif
