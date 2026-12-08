@@ -2,14 +2,16 @@
 
 Written by packages/core/scripts/arb-phrases.ts from lexicons/arb and profiles/arb-Arab.standard.yaml: never by hand. A test run of
 merging across words: each phrase is its words joined by their relations (a token's `head` and `rel`), the head given its own
-lexemes, every dependent only its base. The dependent's values come from its head by language.yaml's `agreement` (an adjective
-takes its noun's gender, number, case and definiteness; an owner is genitive) and `phrase` (a construct is as definite as its
-owner; a name is definite), and the lexemes that bring them are found as for any word (`mergeFor`). Vocalized. Every form is
-REVIEW.
+lexemes, every dependent only its base. One merge: a word merges onto its head's phrase as a lexeme merges onto its word, by its
+part of speech's `on` in language.yaml's `phrase`, read with the word merge's own host check off the head's phrase. On that
+host it shares the phrase's values (`agrees`: an adjective takes its noun's gender, number, case and definiteness) and has
+others (`as`: an owner is genitive), and the lexemes that bring them are found as for any word (`mergeFor`). What an owner,
+word or pronoun suffix, `brings` onto its construct's phrase (its definiteness), and what a name `realises` onto the phrase
+it heads (definite), stand outside the head word's own values. Vocalized. Every form is REVIEW.
 
-The last column names the adjective's lexemes in the nominative, its base in bold, and the agreement branch where one was taken
-(`deflected`: a plural that names no person takes a feminine singular). Whether a noun names a person is its entry's
-`Animacy: Hum`; every other noun is `Nhum` by language.yaml's default.
+The last column names the adjective's lexemes in the nominative, its base in bold, and the values its host gave it where it gave
+any (`as Gender=Fem Number=Sing`: the adjective's first host, a plural that names no person, deflected agreement). Whether a
+noun names a person is its entry's `Animacy: Hum`; every other noun is `Nhum` by language.yaml's default.
 
 ## A noun and its adjective
 
@@ -21,8 +23,8 @@ The last column names the adjective's lexemes in the nominative, its base in bol
 | one | definite | اَلْكِتَابُ اَلْجَدِيدُ | اَلْكِتَابَ اَلْجَدِيدَ | اَلْكِتَابِ اَلْجَدِيدِ | al + **jadid** + masc + sing + nom |
 | two | indefinite | كِتَابَانِ جَدِيدَانِ | كِتَابَيْنِ جَدِيدَيْنِ | كِتَابَيْنِ جَدِيدَيْنِ | **jadid** + masc + dual + nom + indef |
 | two | definite | اَلْكِتَابَانِ اَلْجَدِيدَانِ | اَلْكِتَابَيْنِ اَلْجَدِيدَيْنِ | اَلْكِتَابَيْنِ اَلْجَدِيدَيْنِ | al + **jadid** + masc + dual + nom |
-| several | indefinite | كُتُبٌ جَدِيدَةٌ | كُتُبًا جَدِيدَةً | كُتُبٍ جَدِيدَةٍ | **jadid** + fem + sing + nom + indef (deflected) |
-| several | definite | اَلْكُتُبُ اَلْجَدِيدَةُ | اَلْكُتُبَ اَلْجَدِيدَةَ | اَلْكُتُبِ اَلْجَدِيدَةِ | al + **jadid** + fem + sing + nom (deflected) |
+| several | indefinite | كُتُبٌ جَدِيدَةٌ | كُتُبًا جَدِيدَةً | كُتُبٍ جَدِيدَةٍ | **jadid** + fem + sing + nom + indef (as Gender=Fem Number=Sing) |
+| several | definite | اَلْكُتُبُ اَلْجَدِيدَةُ | اَلْكُتُبَ اَلْجَدِيدَةَ | اَلْكُتُبِ اَلْجَدِيدَةِ | al + **jadid** + fem + sing + nom (as Gender=Fem Number=Sing) |
 
 ### sayyara + ahmar: car, red
 
@@ -32,8 +34,8 @@ The last column names the adjective's lexemes in the nominative, its base in bol
 | one | definite | اَلسَّيَّارَةُ اَلْحَمْرَاءُ | اَلسَّيَّارَةَ اَلْحَمْرَاءَ | اَلسَّيَّارَةِ اَلْحَمْرَاءِ | al + **ahmar** + fem + sing + nom |
 | two | indefinite | سَيَّارَتَانِ حَمْرَاوَانِ | سَيَّارَتَيْنِ حَمْرَاوَيْنِ | سَيَّارَتَيْنِ حَمْرَاوَيْنِ | **ahmar** + fem + dual + nom + indef |
 | two | definite | اَلسَّيَّارَتَانِ اَلْحَمْرَاوَانِ | اَلسَّيَّارَتَيْنِ اَلْحَمْرَاوَيْنِ | اَلسَّيَّارَتَيْنِ اَلْحَمْرَاوَيْنِ | al + **ahmar** + fem + dual + nom |
-| several | indefinite | سَيَّارَاتٌ حَمْرَاءُ | سَيَّارَاتٍ حَمْرَاءَ | سَيَّارَاتٍ حَمْرَاءَ | **ahmar** + fem + sing + nom + indef (deflected) |
-| several | definite | اَلسَّيَّارَاتُ اَلْحَمْرَاءُ | اَلسَّيَّارَاتِ اَلْحَمْرَاءَ | اَلسَّيَّارَاتِ اَلْحَمْرَاءِ | al + **ahmar** + fem + sing + nom (deflected) |
+| several | indefinite | سَيَّارَاتٌ حَمْرَاءُ | سَيَّارَاتٍ حَمْرَاءَ | سَيَّارَاتٍ حَمْرَاءَ | **ahmar** + fem + sing + nom + indef (as Gender=Fem Number=Sing) |
+| several | definite | اَلسَّيَّارَاتُ اَلْحَمْرَاءُ | اَلسَّيَّارَاتِ اَلْحَمْرَاءَ | اَلسَّيَّارَاتِ اَلْحَمْرَاءِ | al + **ahmar** + fem + sing + nom (as Gender=Fem Number=Sing) |
 
 ### madrasa + kabir: school, big
 
@@ -43,8 +45,8 @@ The last column names the adjective's lexemes in the nominative, its base in bol
 | one | definite | اَلْمَدْرَسَةُ اَلْكَبِيرَةُ | اَلْمَدْرَسَةَ اَلْكَبِيرَةَ | اَلْمَدْرَسَةِ اَلْكَبِيرَةِ | al + **kabir** + fem + sing + nom |
 | two | indefinite | مَدْرَسَتَانِ كَبِيرَتَانِ | مَدْرَسَتَيْنِ كَبِيرَتَيْنِ | مَدْرَسَتَيْنِ كَبِيرَتَيْنِ | **kabir** + fem + dual + nom + indef |
 | two | definite | اَلْمَدْرَسَتَانِ اَلْكَبِيرَتَانِ | اَلْمَدْرَسَتَيْنِ اَلْكَبِيرَتَيْنِ | اَلْمَدْرَسَتَيْنِ اَلْكَبِيرَتَيْنِ | al + **kabir** + fem + dual + nom |
-| several | indefinite | مَدَارِسُ كَبِيرَةٌ | مَدَارِسَ كَبِيرَةً | مَدَارِسَ كَبِيرَةٍ | **kabir** + fem + sing + nom + indef (deflected) |
-| several | definite | اَلْمَدَارِسُ اَلْكَبِيرَةُ | اَلْمَدَارِسَ اَلْكَبِيرَةَ | اَلْمَدَارِسِ اَلْكَبِيرَةِ | al + **kabir** + fem + sing + nom (deflected) |
+| several | indefinite | مَدَارِسُ كَبِيرَةٌ | مَدَارِسَ كَبِيرَةً | مَدَارِسَ كَبِيرَةٍ | **kabir** + fem + sing + nom + indef (as Gender=Fem Number=Sing) |
+| several | definite | اَلْمَدَارِسُ اَلْكَبِيرَةُ | اَلْمَدَارِسَ اَلْكَبِيرَةَ | اَلْمَدَارِسِ اَلْكَبِيرَةِ | al + **kabir** + fem + sing + nom (as Gender=Fem Number=Sing) |
 
 ### shams + saghir: sun, small
 
@@ -54,8 +56,8 @@ The last column names the adjective's lexemes in the nominative, its base in bol
 | one | definite | اَلشَّمْسُ اَلصَّغِيرَةُ | اَلشَّمْسَ اَلصَّغِيرَةَ | اَلشَّمْسِ اَلصَّغِيرَةِ | al + **saghir** + fem + sing + nom |
 | two | indefinite | شَمْسَانِ صَغِيرَتَانِ | شَمْسَيْنِ صَغِيرَتَيْنِ | شَمْسَيْنِ صَغِيرَتَيْنِ | **saghir** + fem + dual + nom + indef |
 | two | definite | اَلشَّمْسَانِ اَلصَّغِيرَتَانِ | اَلشَّمْسَيْنِ اَلصَّغِيرَتَيْنِ | اَلشَّمْسَيْنِ اَلصَّغِيرَتَيْنِ | al + **saghir** + fem + dual + nom |
-| several | indefinite | شُمُوسٌ صَغِيرَةٌ | شُمُوسًا صَغِيرَةً | شُمُوسٍ صَغِيرَةٍ | **saghir** + fem + sing + nom + indef (deflected) |
-| several | definite | اَلشُّمُوسُ اَلصَّغِيرَةُ | اَلشُّمُوسَ اَلصَّغِيرَةَ | اَلشُّمُوسِ اَلصَّغِيرَةِ | al + **saghir** + fem + sing + nom (deflected) |
+| several | indefinite | شُمُوسٌ صَغِيرَةٌ | شُمُوسًا صَغِيرَةً | شُمُوسٍ صَغِيرَةٍ | **saghir** + fem + sing + nom + indef (as Gender=Fem Number=Sing) |
+| several | definite | اَلشُّمُوسُ اَلصَّغِيرَةُ | اَلشُّمُوسَ اَلصَّغِيرَةَ | اَلشُّمُوسِ اَلصَّغِيرَةِ | al + **saghir** + fem + sing + nom (as Gender=Fem Number=Sing) |
 
 ### rajul + kabir: man, big
 
@@ -104,8 +106,8 @@ The last column names the adjective's lexemes in the nominative, its base in bol
 ## A construct, its owner and an adjective
 
 The noun stands in the construct state (`cons`, or a pronoun suffix that brings it); its owner depends on it as `nmod:poss`
-and is genitive; the adjective depends on the noun as `amod` and takes its definiteness from the owner (`construct`), or is
-definite after a pronoun suffix (`pronoun-owner`).
+and is genitive, and brings its definiteness onto the noun's phrase; the adjective depends on the noun as `amod` and shares
+that definiteness. A pronoun suffix brings its own (definite) as an owner word does.
 
 ### kitab + owner + jadid
 
@@ -123,12 +125,12 @@ definite after a pronoun suffix (`pronoun-owner`).
 | two | Muhammad's | كِتَابَا مُحَمَّدٍ اَلْجَدِيدَانِ | كِتَابَيْ مُحَمَّدٍ اَلْجَدِيدَيْنِ | كِتَابَيْ مُحَمَّدٍ اَلْجَدِيدَيْنِ | al + **jadid** + masc + dual + nom |
 | two | Fatima's | كِتَابَا فَاطِمَةَ اَلْجَدِيدَانِ | كِتَابَيْ فَاطِمَةَ اَلْجَدِيدَيْنِ | كِتَابَيْ فَاطِمَةَ اَلْجَدِيدَيْنِ | al + **jadid** + masc + dual + nom |
 | two | his | كِتَابَاهُ اَلْجَدِيدَانِ | كِتَابَيْهِ اَلْجَدِيدَيْنِ | كِتَابَيْهِ اَلْجَدِيدَيْنِ | al + **jadid** + masc + dual + nom |
-| several | the boy's | كُتُبُ اَلْوَلَدِ اَلْجَدِيدَةُ | كُتُبَ اَلْوَلَدِ اَلْجَدِيدَةَ | كُتُبِ اَلْوَلَدِ اَلْجَدِيدَةِ | al + **jadid** + fem + sing + nom (deflected) |
-| several | a boy's | كُتُبُ وَلَدٍ جَدِيدَةٌ | كُتُبَ وَلَدٍ جَدِيدَةً | كُتُبِ وَلَدٍ جَدِيدَةٍ | **jadid** + fem + sing + nom + indef (deflected) |
-| several | the boys' | كُتُبُ اَلْأَوْلَادِ اَلْجَدِيدَةُ | كُتُبَ اَلْأَوْلَادِ اَلْجَدِيدَةَ | كُتُبِ اَلْأَوْلَادِ اَلْجَدِيدَةِ | al + **jadid** + fem + sing + nom (deflected) |
-| several | Muhammad's | كُتُبُ مُحَمَّدٍ اَلْجَدِيدَةُ | كُتُبَ مُحَمَّدٍ اَلْجَدِيدَةَ | كُتُبِ مُحَمَّدٍ اَلْجَدِيدَةِ | al + **jadid** + fem + sing + nom (deflected) |
-| several | Fatima's | كُتُبُ فَاطِمَةَ اَلْجَدِيدَةُ | كُتُبَ فَاطِمَةَ اَلْجَدِيدَةَ | كُتُبِ فَاطِمَةَ اَلْجَدِيدَةِ | al + **jadid** + fem + sing + nom (deflected) |
-| several | his | كُتُبُهُ اَلْجَدِيدَةُ | كُتُبَهُ اَلْجَدِيدَةَ | كُتُبِهِ اَلْجَدِيدَةِ | al + **jadid** + fem + sing + nom (deflected) |
+| several | the boy's | كُتُبُ اَلْوَلَدِ اَلْجَدِيدَةُ | كُتُبَ اَلْوَلَدِ اَلْجَدِيدَةَ | كُتُبِ اَلْوَلَدِ اَلْجَدِيدَةِ | al + **jadid** + fem + sing + nom (as Gender=Fem Number=Sing) |
+| several | a boy's | كُتُبُ وَلَدٍ جَدِيدَةٌ | كُتُبَ وَلَدٍ جَدِيدَةً | كُتُبِ وَلَدٍ جَدِيدَةٍ | **jadid** + fem + sing + nom + indef (as Gender=Fem Number=Sing) |
+| several | the boys' | كُتُبُ اَلْأَوْلَادِ اَلْجَدِيدَةُ | كُتُبَ اَلْأَوْلَادِ اَلْجَدِيدَةَ | كُتُبِ اَلْأَوْلَادِ اَلْجَدِيدَةِ | al + **jadid** + fem + sing + nom (as Gender=Fem Number=Sing) |
+| several | Muhammad's | كُتُبُ مُحَمَّدٍ اَلْجَدِيدَةُ | كُتُبَ مُحَمَّدٍ اَلْجَدِيدَةَ | كُتُبِ مُحَمَّدٍ اَلْجَدِيدَةِ | al + **jadid** + fem + sing + nom (as Gender=Fem Number=Sing) |
+| several | Fatima's | كُتُبُ فَاطِمَةَ اَلْجَدِيدَةُ | كُتُبَ فَاطِمَةَ اَلْجَدِيدَةَ | كُتُبِ فَاطِمَةَ اَلْجَدِيدَةِ | al + **jadid** + fem + sing + nom (as Gender=Fem Number=Sing) |
+| several | his | كُتُبُهُ اَلْجَدِيدَةُ | كُتُبَهُ اَلْجَدِيدَةَ | كُتُبِهِ اَلْجَدِيدَةِ | al + **jadid** + fem + sing + nom (as Gender=Fem Number=Sing) |
 
 ### sayyara + owner + ahmar
 
@@ -146,12 +148,12 @@ definite after a pronoun suffix (`pronoun-owner`).
 | two | Muhammad's | سَيَّارَتَا مُحَمَّدٍ اَلْحَمْرَاوَانِ | سَيَّارَتَيْ مُحَمَّدٍ اَلْحَمْرَاوَيْنِ | سَيَّارَتَيْ مُحَمَّدٍ اَلْحَمْرَاوَيْنِ | al + **ahmar** + fem + dual + nom |
 | two | Fatima's | سَيَّارَتَا فَاطِمَةَ اَلْحَمْرَاوَانِ | سَيَّارَتَيْ فَاطِمَةَ اَلْحَمْرَاوَيْنِ | سَيَّارَتَيْ فَاطِمَةَ اَلْحَمْرَاوَيْنِ | al + **ahmar** + fem + dual + nom |
 | two | his | سَيَّارَتَاهُ اَلْحَمْرَاوَانِ | سَيَّارَتَيْهِ اَلْحَمْرَاوَيْنِ | سَيَّارَتَيْهِ اَلْحَمْرَاوَيْنِ | al + **ahmar** + fem + dual + nom |
-| several | the boy's | سَيَّارَاتُ اَلْوَلَدِ اَلْحَمْرَاءُ | سَيَّارَاتِ اَلْوَلَدِ اَلْحَمْرَاءَ | سَيَّارَاتِ اَلْوَلَدِ اَلْحَمْرَاءِ | al + **ahmar** + fem + sing + nom (deflected) |
-| several | a boy's | سَيَّارَاتُ وَلَدٍ حَمْرَاءُ | سَيَّارَاتِ وَلَدٍ حَمْرَاءَ | سَيَّارَاتِ وَلَدٍ حَمْرَاءَ | **ahmar** + fem + sing + nom + indef (deflected) |
-| several | the boys' | سَيَّارَاتُ اَلْأَوْلَادِ اَلْحَمْرَاءُ | سَيَّارَاتِ اَلْأَوْلَادِ اَلْحَمْرَاءَ | سَيَّارَاتِ اَلْأَوْلَادِ اَلْحَمْرَاءِ | al + **ahmar** + fem + sing + nom (deflected) |
-| several | Muhammad's | سَيَّارَاتُ مُحَمَّدٍ اَلْحَمْرَاءُ | سَيَّارَاتِ مُحَمَّدٍ اَلْحَمْرَاءَ | سَيَّارَاتِ مُحَمَّدٍ اَلْحَمْرَاءِ | al + **ahmar** + fem + sing + nom (deflected) |
-| several | Fatima's | سَيَّارَاتُ فَاطِمَةَ اَلْحَمْرَاءُ | سَيَّارَاتِ فَاطِمَةَ اَلْحَمْرَاءَ | سَيَّارَاتِ فَاطِمَةَ اَلْحَمْرَاءِ | al + **ahmar** + fem + sing + nom (deflected) |
-| several | his | سَيَّارَاتُهُ اَلْحَمْرَاءُ | سَيَّارَاتِهِ اَلْحَمْرَاءَ | سَيَّارَاتِهِ اَلْحَمْرَاءِ | al + **ahmar** + fem + sing + nom (deflected) |
+| several | the boy's | سَيَّارَاتُ اَلْوَلَدِ اَلْحَمْرَاءُ | سَيَّارَاتِ اَلْوَلَدِ اَلْحَمْرَاءَ | سَيَّارَاتِ اَلْوَلَدِ اَلْحَمْرَاءِ | al + **ahmar** + fem + sing + nom (as Gender=Fem Number=Sing) |
+| several | a boy's | سَيَّارَاتُ وَلَدٍ حَمْرَاءُ | سَيَّارَاتِ وَلَدٍ حَمْرَاءَ | سَيَّارَاتِ وَلَدٍ حَمْرَاءَ | **ahmar** + fem + sing + nom + indef (as Gender=Fem Number=Sing) |
+| several | the boys' | سَيَّارَاتُ اَلْأَوْلَادِ اَلْحَمْرَاءُ | سَيَّارَاتِ اَلْأَوْلَادِ اَلْحَمْرَاءَ | سَيَّارَاتِ اَلْأَوْلَادِ اَلْحَمْرَاءِ | al + **ahmar** + fem + sing + nom (as Gender=Fem Number=Sing) |
+| several | Muhammad's | سَيَّارَاتُ مُحَمَّدٍ اَلْحَمْرَاءُ | سَيَّارَاتِ مُحَمَّدٍ اَلْحَمْرَاءَ | سَيَّارَاتِ مُحَمَّدٍ اَلْحَمْرَاءِ | al + **ahmar** + fem + sing + nom (as Gender=Fem Number=Sing) |
+| several | Fatima's | سَيَّارَاتُ فَاطِمَةَ اَلْحَمْرَاءُ | سَيَّارَاتِ فَاطِمَةَ اَلْحَمْرَاءَ | سَيَّارَاتِ فَاطِمَةَ اَلْحَمْرَاءِ | al + **ahmar** + fem + sing + nom (as Gender=Fem Number=Sing) |
+| several | his | سَيَّارَاتُهُ اَلْحَمْرَاءُ | سَيَّارَاتِهِ اَلْحَمْرَاءَ | سَيَّارَاتِهِ اَلْحَمْرَاءِ | al + **ahmar** + fem + sing + nom (as Gender=Fem Number=Sing) |
 
 ### bint + owner + jamil
 
@@ -183,7 +185,7 @@ definite after a pronoun suffix (`pronoun-owner`).
 | كِتَابُ بِنْتِ اَلْمُعَلِّمِ اَلْجَدِيدُ | A chain: the teacher's daughter's new book. The adjective agrees with kitāb, nominative, definite through two owners. | al + **jadid** + masc + sing + nom |
 | كِتَابُ بِنْتِ اَلْمُعَلِّمِ اَلْجَمِيلَةِ | The same chain, the adjective on the daughter: genitive, feminine. Only the relation tells the two apart. | al + **jamil** + fem + sing + gen |
 | كِتَابَ اَلْوَلَدِ اَلصَّغِيرِ اَلْجَدِيدَ | Two adjectives: the small boy's new book. The owner's comes first, after it; the construct's last. | al + **jadid** + masc + sing + acc |
-| كِتَابُ اَلْبُيُوتِ اَلْكَبِيرَةِ | An owner that is a plural thing: its adjective deflects. | al + **kabir** + fem + sing + gen (deflected) |
+| كِتَابُ اَلْبُيُوتِ اَلْكَبِيرَةِ | An owner that is a plural thing: its adjective deflects. | al + **kabir** + fem + sing + gen (as Gender=Fem Number=Sing) |
 | اَلرَّجُلَيْنِ اَلْكَبِيرَيْنِ | A dual agrees as it is, a person or not. | al + **kabir** + masc + dual + gen |
 | سَيَّارَتَيْنِ حَمْرَاوَيْنِ | A colour in the dual: its regular stem, not ḥamrāʾ. | **ahmar** + fem + dual + acc + indef |
 
@@ -191,8 +193,8 @@ definite after a pronoun suffix (`pronoun-owner`).
 
 | | |
 |---|---|
-| ✗ disagrees Definite (al) | An adjective given the article after an indefinite noun: it disagrees. |
-| ✗ unresolved Definite | A construct with no owner: its phrase has no definiteness for the adjective to take. |
+| ✗ twice Definite (al, kitab) | An adjective given the article after an indefinite noun: its host gives it another definiteness (`twice`). |
+| ✗ attach jadid (has Number=Plur Animacy=Nhum Definite=Def,Ind) | A construct with no owner: its phrase's definiteness is still Cons, which no host of the adjective takes (`attach`). |
 | ✗ attach pl (stored) | ṭullāb is the masculine plural: the broken plural's zero is refused for a woman student (`stored`), who takes -āt. |
 
 ## Not done yet

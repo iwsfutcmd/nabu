@@ -1,7 +1,7 @@
 /**
  * Modern Standard Arabic's noun phrases realised (a test run of merging across words): a noun and its adjective, a
- * construct and its owner, each dependent's values from its head by lexicons/arb's `agreement` and `phrase`, its
- * lexemes found by `mergeFor`. Writes the tables a reviewer reads, docs/rules/arb-phrases.md, and the vectors that pin
+ * construct and its owner, each word merged onto its head's phrase by its part of speech's `on` (lexicons/arb's `phrase`:
+ * one merge, ADR 0158 carried to phrases), its lexemes found by `mergeFor`. Writes the tables a reviewer reads, docs/rules/arb-phrases.md, and the vectors that pin
  * them, conformance/realise-arb-phrases.json. Run from packages/core after changing the rules (and after a reviewer
  * has checked the change):
  *   node scripts/arb-phrases.ts
@@ -49,7 +49,15 @@ const phrase = (id: string, spec: string, pin = true): { text: string; words?: r
   if (!r.ok) {
     if (pin) vectors.push({ id: `realise/arb/phrase/${id}`, op: "realise-phrase", args, expected: { ok: false, error: r.error }, note: `${spec}: ${r.error.kind}.` });
     const e = r.error.kind === "word" ? r.error.error : r.error;
-    const what = [e.kind, "feature" in e ? e.feature : undefined, "lexeme" in e ? short(e.lexeme) : undefined, "given" in e ? `(${short(e.given)})` : undefined, "stored" in e ? "(stored)" : undefined];
+    const what = [
+      e.kind,
+      "feature" in e ? e.feature : undefined,
+      "lexemes" in e ? `(${e.lexemes.map(short).join(", ")})` : undefined,
+      "lexeme" in e ? short(e.lexeme) : undefined,
+      "has" in e && e.has !== undefined ? `(has ${Object.entries(e.has).map(([f, v]) => `${f}=${v}`).join(" ")})` : undefined,
+      "stored" in e ? "(stored)" : undefined,
+      "missing" in e ? e.missing.join(" ") : undefined,
+    ];
     return { text: `✗ ${what.filter((x) => x !== undefined).join(" ")}` };
   }
   const text = spelled(r.value);
@@ -64,12 +72,12 @@ const phrase = (id: string, spec: string, pin = true): { text: string; words?: r
   return { text, words: r.value };
 };
 
-/** How a dependent took its values: the agreement branch (or none) and the lexemes it was written with. */
+/** How a dependent took its values: the lexemes it was written with, and the values its host gave it (`as`), where it gave any. */
 const how = (w: PhraseRealisedWord | undefined): string => {
   if (w === undefined) return "";
-  const branch = [...new Set(w.agrees.flatMap((d) => (d.branch === undefined ? [] : [d.branch])))];
+  const given = w.agrees.filter((d) => d.by === "as").map((d) => `${d.feature}=${d.value}`);
   const lexemes = w.lexemes.map((l) => (l.base === true ? `**${short(l.lexeme)}**` : short(l.lexeme))).join(" + ");
-  return `${lexemes}${branch.length > 0 ? ` (${branch.join(", ")})` : ""}`;
+  return `${lexemes}${given.length > 0 ? ` (as ${given.join(" ")})` : ""}`;
 };
 
 const CASES = [
@@ -89,14 +97,16 @@ let out = `# arb noun phrases: agreement across words (generated)
 
 Written by packages/core/scripts/arb-phrases.ts from lexicons/arb and profiles/arb-Arab.standard.yaml: never by hand. A test run of
 merging across words: each phrase is its words joined by their relations (a token's \`head\` and \`rel\`), the head given its own
-lexemes, every dependent only its base. The dependent's values come from its head by language.yaml's \`agreement\` (an adjective
-takes its noun's gender, number, case and definiteness; an owner is genitive) and \`phrase\` (a construct is as definite as its
-owner; a name is definite), and the lexemes that bring them are found as for any word (\`mergeFor\`). Vocalized. Every form is
-REVIEW.
+lexemes, every dependent only its base. One merge: a word merges onto its head's phrase as a lexeme merges onto its word, by its
+part of speech's \`on\` in language.yaml's \`phrase\`, read with the word merge's own host check off the head's phrase. On that
+host it shares the phrase's values (\`agrees\`: an adjective takes its noun's gender, number, case and definiteness) and has
+others (\`as\`: an owner is genitive), and the lexemes that bring them are found as for any word (\`mergeFor\`). What an owner,
+word or pronoun suffix, \`brings\` onto its construct's phrase (its definiteness), and what a name \`realises\` onto the phrase
+it heads (definite), stand outside the head word's own values. Vocalized. Every form is REVIEW.
 
-The last column names the adjective's lexemes in the nominative, its base in bold, and the agreement branch where one was taken
-(\`deflected\`: a plural that names no person takes a feminine singular). Whether a noun names a person is its entry's
-\`Animacy: Hum\`; every other noun is \`Nhum\` by language.yaml's default.
+The last column names the adjective's lexemes in the nominative, its base in bold, and the values its host gave it where it gave
+any (\`as Gender=Fem Number=Sing\`: the adjective's first host, a plural that names no person, deflected agreement). Whether a
+noun names a person is its entry's \`Animacy: Hum\`; every other noun is \`Nhum\` by language.yaml's default.
 `;
 
 // 1. A noun and its adjective.
@@ -149,8 +159,8 @@ out += `
 ## A construct, its owner and an adjective
 
 The noun stands in the construct state (\`cons\`, or a pronoun suffix that brings it); its owner depends on it as \`nmod:poss\`
-and is genitive; the adjective depends on the noun as \`amod\` and takes its definiteness from the owner (\`construct\`), or is
-definite after a pronoun suffix (\`pronoun-owner\`).
+and is genitive, and brings its definiteness onto the noun's phrase; the adjective depends on the noun as \`amod\` and shares
+that definiteness. A pronoun suffix brings its own (definite) as an owner word does.
 `;
 for (const [noun, adj] of [
   ["kitab", "jadid"],
@@ -186,8 +196,8 @@ const HARD: readonly (readonly [string, string, string])[] = [
   ["thing-dual", "*sayyara,dual,acc,indef ahmar>1:amod", "A colour in the dual: its regular stem, not ḥamrāʾ."],
 ];
 const REFUSED: readonly (readonly [string, string, string])[] = [
-  ["disagrees", "*kitab,sing,nom,indef al,*jadid>1:amod", "An adjective given the article after an indefinite noun: it disagrees."],
-  ["no-owner", "*kitab,sing,nom,cons jadid>1:amod", "A construct with no owner: its phrase has no definiteness for the adjective to take."],
+  ["disagrees", "*kitab,sing,nom,indef al,*jadid>1:amod", "An adjective given the article after an indefinite noun: its host gives it another definiteness (`twice`)."],
+  ["no-owner", "*kitab,sing,nom,cons jadid>1:amod", "A construct with no owner: its phrase's definiteness is still Cons, which no host of the adjective takes (`attach`)."],
   ["stored-plural", "*talib,fem,pl,nom,indef jadid>1:amod", "ṭullāb is the masculine plural: the broken plural's zero is refused for a woman student (`stored`), who takes -āt."],
 ];
 out += "\n## Harder cases\n\n| | | the adjective |\n|---|---|---|\n";

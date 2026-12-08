@@ -1,6 +1,6 @@
 /**
  * core-cli's realisation ops (docs/rules-design.md, section 4): `realise`, `realise-token` and
- * `paradigm`, and `realise-phrase` (words joined by their relations, agreement derived). The language is `lang` (lexicons/<lang>/language.yaml and lexemes.yaml, or under the
+ * `paradigm`, and `realise-phrase` (words joined by their relations, each merged onto its head's phrase). The language is `lang` (lexicons/<lang>/language.yaml and lexemes.yaml, or under the
  * folder `lexicons` names: a course's own, as the compiler passes it) or, as a
  * projection vector passes a `statement`, a `language` and a `lexicon` given whole, so a vector can
  * test blocking and each rewrite on a fixture; or `lang` with a `lexicon` given whole, so a vector runs
@@ -131,7 +131,7 @@ export const REALISE_OPS: Readonly<Record<string, (args: Args) => unknown>> = {
     });
     return realiseToken(languageOf(a), list, options(a));
   },
-  /** A phrase (`words`: [{ n, lexemes: [{ lexeme, feats?, base? }], head?, rel? }]): each dependent's values from its head by the language's `agreement` and `phrase`, then its lexemes (`mergeFor`) and form (`blocking: false`: regularised). */
+  /** A phrase (`words`: [{ n, lexemes: [{ lexeme, feats?, base? }], head?, rel? }]): each word merged onto its head's phrase by its part of speech's `on` (the language's `phrase`), then its lexemes (`mergeFor`) and form (`blocking: false`: regularised). */
   "realise-phrase": (a) => {
     const given = a["words"];
     if (!Array.isArray(given)) throw new Error('"words" must be an array of { n, lexemes, head?, rel? }');

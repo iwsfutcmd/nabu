@@ -732,6 +732,17 @@ type RegisterId = Annotated[
 ]
 
 
+type OutsideItem = Annotated[
+    str, Field(pattern="^(lexeme:\\S+|[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?)$")
+]
+
+
+type Agree = Annotated[str, Field(pattern="^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$")]
+
+
+type Bring = Annotated[str, Field(pattern="^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$")]
+
+
 type UdRelation = Annotated[
     str,
     Field(
@@ -1988,112 +1999,6 @@ class NamedRule(BaseModel):
     ] = None
 
 
-type Take = Annotated[str, Field(pattern="^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$")]
-
-
-class Case(BaseModel):
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    id: Annotated[
-        str, Field(description="Its branch: lower-case ASCII, stable.", pattern="^[a-z][a-z0-9-]*$")
-    ]
-    when: UdFeatures
-    gives: UdFeatures
-    notes: Annotated[
-        dict[str, NotesAdditionalProperty] | None,
-        Field(description="What a reviewer should know, by support language.", min_length=1),
-    ] = None
-
-
-class AgreementRule(BaseModel):
-    """
-    One relation's agreement and government: a dependent of that relation (and part of speech) takes `takes` from its head's phrase values and has `gives`; the first of `cases` whose `when` holds of the head's phrase values overrides them (arb: a plural that is not human takes a feminine singular). Every derived value is a rule step (`rule:<id>`, the case its branch).
-    """
-
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    id: Slug
-    rel: UdRelation
-    pos: Annotated[
-        list[PartOfSpeech] | None,
-        Field(
-            description="The dependent's parts of speech it holds of; every one where none is given.",
-            min_length=1,
-        ),
-    ] = None
-    takes: Annotated[
-        list[Take] | None,
-        Field(
-            description="Features the dependent has as its head's phrase has them.", min_length=1
-        ),
-    ] = None
-    gives: Annotated[
-        UdFeatures | None,
-        Field(
-            description="Values the relation sets on the dependent (government: arb's possessor is genitive)."
-        ),
-    ] = None
-    cases: Annotated[
-        list[Case] | None,
-        Field(
-            description="Overrides, the first whose `when` holds of the head's phrase values (a value may list alternatives, 2,3): its `gives` in place of what `takes` copies.",
-            min_length=1,
-        ),
-    ] = None
-    notes: Annotated[
-        dict[str, NotesAdditionalProperty] | None,
-        Field(description="What a reviewer should know, by support language.", min_length=1),
-    ] = None
-
-
-type Need = Annotated[str, Field(pattern="^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$")]
-
-
-class When(BaseModel):
-    """
-    What holds of the word: its part of speech, values it has (alternatives as 2,3), features it has some value for (arb Person[psor]: a pronoun suffix owns it).
-    """
-
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    pos: Annotated[list[PartOfSpeech] | None, Field(min_length=1)] = None
-    has: UdFeatures | None = None
-    needs: Annotated[list[Need] | None, Field(min_length=1)] = None
-
-
-class PhraseValue(BaseModel):
-    """
-    A feature's value for a word's phrase where its own form says otherwise or nothing: given (`gives`), or (in place of `gives`) its dependent's of a relation (`from`: a construct takes its possessor's definiteness, and that possessor's own phrase value in turn). Where `from` finds no such dependent, the phrase has no value for the feature.
-    """
-
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    id: Annotated[
-        str, Field(description="Its branch: lower-case ASCII, stable.", pattern="^[a-z][a-z0-9-]*$")
-    ]
-    feature: Annotated[str, Field(pattern="^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$")]
-    when: Annotated[
-        When,
-        Field(
-            description="What holds of the word: its part of speech, values it has (alternatives as 2,3), features it has some value for (arb Person[psor]: a pronoun suffix owns it)."
-        ),
-    ]
-    gives: Annotated[str | None, Field(min_length=1)] = None
-    from_: Annotated[UdRelation | None, Field(alias="from")] = None
-    notes: Annotated[
-        dict[str, NotesAdditionalProperty] | None,
-        Field(description="What a reviewer should know, by support language.", min_length=1),
-    ] = None
-
-
 class LexicalClass(BaseModel):
     """
     One class: a lexical feature a rule reads and no form gives (Spanish e-ie; the -go verbs).
@@ -2764,89 +2669,6 @@ class GoalSetV1(BaseModel):
     ]
 
 
-type OutsideItem = Annotated[
-    str, Field(pattern="^(lexeme:\\S+|[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?)$")
-]
-
-
-class OrItem(BaseModel):
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    pos: Annotated[list[PartOfSpeech] | None, Field(min_length=1)] = None
-    has: UdFeatures | None = None
-    needs: Annotated[list[str] | None, Field(min_length=1)] = None
-    lacks: Annotated[list[str] | None, Field(min_length=1)] = None
-    complete: Literal[True] | None = None
-    stored: bool | None = None
-
-
-class On(BaseModel):
-    """
-    What it merges onto (ADR 0158, amended 2026-12-01): the part of speech of the word's base, and what the finished word has of the base and the other lexemes (es -o on a finite indicative present verb), whatever order they were added in. A word is its base and a set of lexemes; each side is written in an order derived from these conditions (a lexeme stands outside those that bring a value its conditions mention) and `outside`.
-    """
-
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    pos: Annotated[list[PartOfSpeech] | None, Field(min_length=1)] = None
-    has: Annotated[
-        UdFeatures | None,
-        Field(
-            description="Values the word ends up with from its base or its other lexemes (hbo's perfect endings onto Aspect=Perf). Another value is an error; none yet, the word still needs it."
-        ),
-    ] = None
-    needs: Annotated[
-        list[str] | None,
-        Field(
-            description="Features the word ends up with some value for, from its base or its other lexemes, whatever the value (arb's mood with a number ending: needs Number). None yet, the word still needs it.",
-            min_length=1,
-        ),
-    ] = None
-    lacks: Annotated[
-        list[str] | None,
-        Field(
-            description="Features no other lexeme of the word brings, nor its base has: what it excludes (hbo's perfect endings, Aspect=Perf with no Tense: never with the wayyiqtol, which brings Tense=Past).",
-            min_length=1,
-        ),
-    ] = None
-    stored: Annotated[
-        bool | None,
-        Field(
-            description="true: merges only onto a base that stores a form for the word naming what it brings (a listed or pinned form or stem whose values the finished word has and which names every feature this lexeme brings: ADR 0145's blocking), which the word then is (arb's broken plural, a zero for kutub); false: only onto one that stores none (arb's sound plurals, never *kitābūna beside kutub). A listed form counts only with blocking on: a learner regularising takes the sound plural."
-        ),
-    ] = None
-    complete: Annotated[
-        Literal[True] | None,
-        Field(
-            description="Belongs only to a complete word: every requirement met by the word, this lexeme's own values counted (arb's pronoun suffixes onto ʾaktubu, never onto ʾaktub-; the possessive brings the construct state a noun requires; a proclitic onto a whole word). It stands outside every lexeme that brings what the word requires."
-        ),
-    ] = None
-    outside: Annotated[
-        list[OutsideItem] | None,
-        Field(
-            description="Lexemes (`lexeme:` ids) or features (every lexeme that brings one) it is written outside of, on its side of the base, where its conditions do not settle it (chg's case outside the plural and the possessive: stem + plural + possessive + case, Schluessel 3.4). Stated, it wins over what the other's conditions would derive.",
-            min_length=1,
-        ),
-    ] = None
-    or_: Annotated[
-        list[OrItem] | None,
-        Field(
-            alias="or",
-            description="Other hosts it merges onto, each with its own conditions, on the same side (`at`): it merges where `on` itself or any of these holds. apc's -e onto an adjective or a noun, or onto a verb only as a participle (`{pos: [VERB], has: {Aspect: Part}}`).",
-            min_length=1,
-        ),
-    ] = None
-    at: Annotated[
-        Literal["before", "after"] | None,
-        Field(
-            description="Which side of its base it stands (a prefix or proclitic before, a suffix, ending or zero morpheme after): merged on the other side it is an error."
-        ),
-    ] = None
-
-
 type Require = Annotated[str, Field(pattern="^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$")]
 
 
@@ -3423,7 +3245,7 @@ class OptionalOnItem(BaseModel):
     ]
 
 
-class Case1(BaseModel):
+class Case(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
         frozen=True,
@@ -3760,7 +3582,7 @@ type Vowel = Annotated[str, Field(min_length=1)]
 type WeakItem = Annotated[str, Field(min_length=1)]
 
 
-class When1(BaseModel):
+class When(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
         frozen=True,
@@ -3775,7 +3597,7 @@ class DefaultItem(BaseModel):
         extra="forbid",
         frozen=True,
     )
-    when: When1 | None = None
+    when: When | None = None
     on: Literal["last", "penult"]
 
 
@@ -4660,6 +4482,115 @@ type CourseNames = Annotated[
 ]
 
 
+class OrItem(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    pos: Annotated[list[PartOfSpeech] | None, Field(min_length=1)] = None
+    has: UdFeatures | None = None
+    needs: Annotated[list[str] | None, Field(min_length=1)] = None
+    lacks: Annotated[list[str] | None, Field(min_length=1)] = None
+    complete: Literal[True] | None = None
+    rel: UdRelation | None = None
+    agrees: Annotated[list[Agree] | None, Field(min_length=1)] = None
+    as_: Annotated[UdFeatures | None, Field(alias="as")] = None
+    brings: Annotated[list[Bring] | None, Field(min_length=1)] = None
+    stored: bool | None = None
+
+
+class MergeOn(BaseModel):
+    """
+    What it merges onto (ADR 0158, amended 2026-12-01): the part of speech of the word's base, and what the finished word has of the base and the other lexemes (es -o on a finite indicative present verb), whatever order they were added in. A word is its base and a set of lexemes; each side is written in an order derived from these conditions (a lexeme stands outside those that bring a value its conditions mention) and `outside`. Read of a word's lexemes (a lexicon entry's `on`) and of a phrase's words (language.yaml `phrase`, with `rel`): one merge (ADR 0158 carried to phrases).
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    pos: Annotated[list[PartOfSpeech] | None, Field(min_length=1)] = None
+    has: Annotated[
+        UdFeatures | None,
+        Field(
+            description="Values the word ends up with from its base or its other lexemes (hbo's perfect endings onto Aspect=Perf). Another value is an error; none yet, the word still needs it."
+        ),
+    ] = None
+    needs: Annotated[
+        list[str] | None,
+        Field(
+            description="Features the word ends up with some value for, from its base or its other lexemes, whatever the value (arb's mood with a number ending: needs Number). None yet, the word still needs it.",
+            min_length=1,
+        ),
+    ] = None
+    lacks: Annotated[
+        list[str] | None,
+        Field(
+            description="Features no other lexeme of the word brings, nor its base has: what it excludes (hbo's perfect endings, Aspect=Perf with no Tense: never with the wayyiqtol, which brings Tense=Past).",
+            min_length=1,
+        ),
+    ] = None
+    stored: Annotated[
+        bool | None,
+        Field(
+            description="true: merges only onto a base that stores a form for the word naming what it brings (a listed or pinned form or stem whose values the finished word has and which names every feature this lexeme brings: ADR 0145's blocking), which the word then is (arb's broken plural, a zero for kutub); false: only onto one that stores none (arb's sound plurals, never *kitābūna beside kutub). A listed form counts only with blocking on: a learner regularising takes the sound plural."
+        ),
+    ] = None
+    complete: Annotated[
+        Literal[True] | None,
+        Field(
+            description="Belongs only to a complete word: every requirement met by the word, this lexeme's own values counted (arb's pronoun suffixes onto ʾaktubu, never onto ʾaktub-; the possessive brings the construct state a noun requires; a proclitic onto a whole word). It stands outside every lexeme that brings what the word requires."
+        ),
+    ] = None
+    outside: Annotated[
+        list[OutsideItem] | None,
+        Field(
+            description="Lexemes (`lexeme:` ids) or features (every lexeme that brings one) it is written outside of, on its side of the base, where its conditions do not settle it (chg's case outside the plural and the possessive: stem + plural + possessive + case, Schluessel 3.4). Stated, it wins over what the other's conditions would derive.",
+            min_length=1,
+        ),
+    ] = None
+    or_: Annotated[
+        list[OrItem] | None,
+        Field(
+            alias="or",
+            description="Other hosts it merges onto, each with its own conditions, on the same side (`at`): it merges where `on` itself or any of these holds. apc's -e onto an adjective or a noun, or onto a verb only as a participle (`{pos: [VERB], has: {Aspect: Part}}`).",
+            min_length=1,
+        ),
+    ] = None
+    rel: Annotated[
+        UdRelation | None,
+        Field(
+            description="In a phrase (ADR 0158 carried to phrases), the relation it merges onto its head by (a token's `rel`): the host is then that word's phrase, read as a word's values are, and these conditions are read off it. Without it, the host is the word of its base."
+        ),
+    ] = None
+    agrees: Annotated[
+        list[Agree] | None,
+        Field(
+            description="In a phrase, features it has as its host's phrase has them (agreement: arb's adjective takes its noun's gender, number, case and definiteness). The lexemes that bring them are found as a word's are (`mergeFor`); one its token lists must be among them.",
+            min_length=1,
+        ),
+    ] = None
+    as_: Annotated[
+        UdFeatures | None,
+        Field(
+            alias="as",
+            description="In a phrase, values it has on this host (government: arb's owner is genitive; a plural that names no person takes a feminine singular adjective).",
+        ),
+    ] = None
+    brings: Annotated[
+        list[Bring] | None,
+        Field(
+            description="Features whose value it brings onto its host's phrase, its own phrase's value (a word) or its own (a lexeme): arb's owner, word or pronoun suffix, brings its definiteness onto the construct. What a phrase is brought stands outside its head word's own value.",
+            min_length=1,
+        ),
+    ] = None
+    at: Annotated[
+        Literal["before", "after"] | None,
+        Field(
+            description="Which side of its base it stands (a prefix or proclitic before, a suffix, ending or zero morpheme after): merged on the other side it is an error."
+        ),
+    ] = None
+
+
 class SourceToken(BaseModel):
     """
     A token: a stretch of text, with the lexemes it writes. There is no unit between a token and a lexeme (the owner, 2026-11-20: no `word` inside): a stem, a clitic and an affix are all lexemes the token writes. One that writes a single lexeme names it itself (`lexeme`, `feats`); one that writes several lists them (`lexemes`). Never both.
@@ -5062,6 +4993,23 @@ class Rewrite(BaseModel):
         ),
     ] = None
     notes: Annotated[dict[str, NotesAdditionalProperty] | None, Field(min_length=1)] = None
+
+
+class PhraseRole(BaseModel):
+    """
+    A part of speech in a phrase: the hosts a word of it merges onto (`on`, each with its `rel`; the first that takes the host's phrase is the one), and what it brings onto the phrase it heads (`realises`, standing outside its own word's values).
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    on: MergeOn | None = None
+    realises: UdFeatures | None = None
+    notes: Annotated[
+        dict[str, NotesAdditionalProperty] | None,
+        Field(description="What a reviewer should know, by support language.", min_length=1),
+    ] = None
 
 
 class SessionStarted(BaseModel):
@@ -7066,12 +7014,7 @@ class Lexeme(BaseModel):
         ),
     ] = None
     head: FunctionHead | None = None
-    on: Annotated[
-        On | None,
-        Field(
-            description="What it merges onto (ADR 0158, amended 2026-12-01): the part of speech of the word's base, and what the finished word has of the base and the other lexemes (es -o on a finite indicative present verb), whatever order they were added in. A word is its base and a set of lexemes; each side is written in an order derived from these conditions (a lexeme stands outside those that bring a value its conditions mention) and `outside`."
-        ),
-    ] = None
+    on: MergeOn | None = None
     requires: Annotated[
         list[Require] | None,
         Field(
@@ -7223,7 +7166,7 @@ class MatchPolicy(BaseModel):
     )
     marks: Marks | None = None
     zwnj: Zwnj | None = None
-    case: Literal["none"] | Case1 | None = None
+    case: Literal["none"] | Case | None = None
     typo: Typo | None = None
     variants: Variants | None = None
     scriptMismatch: ScriptMismatch | None = None
@@ -7925,16 +7868,10 @@ class LanguageDeclaration(BaseModel):
             description="Its ordered rewrite rules over the whole lexical form, boundaries kept (docs/rules-design.md, section 2): each applied once, in order, at every place it matches."
         ),
     ] = None
-    agreement: Annotated[
-        list[AgreementRule] | None,
-        Field(
-            description="What a word takes from the word it depends on, by their relation (a token's `head` and `rel`): agreement, the head's phrase values copied (`takes`), and government, values the relation sets (`gives`). A dependent's values so derived are brought by the lexemes that merge them (ADR 0158: `mergeFor`); one its token lists must be among them. Read by the phrase realiser (core `realisePhrase`), never in Python."
-        ),
-    ] = None
     phrase: Annotated[
-        list[PhraseValue] | None,
+        dict[PartOfSpeech, PhraseRole] | None,
         Field(
-            description="Values a word's phrase has that its own form does not show (arb: a construct's definiteness is its possessor's; a name is definite though it takes tanwīn). Agreement copies a head's phrase values: the first of these whose `when` holds of the head gives a feature's; otherwise the head's own."
+            description="What a word of each part of speech does in a phrase (ADR 0158 carried to phrases: one merge): `on`, the hosts it merges onto, with the relation (`rel`), what it shares with its host's phrase (`agrees`), has there (`as`) and brings onto it (`brings`); and `realises`, what it brings onto the phrase it heads (arb: a name is definite, though it takes tanwīn). Read by core `realisePhrase`, never in Python."
         ),
     ] = None
 

@@ -9528,14 +9528,19 @@
    "expected": {
     "ok": false,
     "error": {
-     "kind": "disagrees",
+     "kind": "word",
      "n": 2,
-     "feature": "Definite",
-     "value": "Ind",
-     "given": "lexeme:al"
+     "error": {
+      "kind": "twice",
+      "feature": "Definite",
+      "lexemes": [
+       "lexeme:al",
+       "lexeme:kitab"
+      ]
+     }
     }
    },
-   "note": "*kitab,sing,nom,indef al,*jadid>1:amod: disagrees."
+   "note": "*kitab,sing,nom,indef al,*jadid>1:amod: word."
   },
   {
    "id": "realise/arb/phrase/no-owner",
@@ -9576,12 +9581,20 @@
    "expected": {
     "ok": false,
     "error": {
-     "kind": "unresolved",
+     "kind": "word",
      "n": 2,
-     "feature": "Definite"
+     "error": {
+      "kind": "attach",
+      "lexeme": "lexeme:jadid",
+      "has": {
+       "Number": "Plur",
+       "Animacy": "Nhum",
+       "Definite": "Def,Ind"
+      }
+     }
     }
    },
-   "note": "*kitab,sing,nom,cons jadid>1:amod: unresolved."
+   "note": "*kitab,sing,nom,cons jadid>1:amod: word."
   },
   {
    "id": "realise/arb/phrase/stored-plural",

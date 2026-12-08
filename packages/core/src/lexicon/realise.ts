@@ -124,6 +124,8 @@ export type RealiseError =
       readonly at?: "before" | "after";
       readonly lacks?: readonly string[];
       readonly stored?: boolean;
+      /** In a phrase: the relation no host of its part of speech merges by. */
+      readonly rel?: string;
     }
   /** Two lexemes of a token bring the same feature (ADR 0158: no value is brought twice). */
   | { readonly kind: "twice"; readonly feature: string; readonly lexemes: readonly string[] };
@@ -1135,7 +1137,7 @@ const equals = (lang: CompiledLanguage, written: readonly WrittenLexeme[], optio
 const writesSomewhere = (l: Lexeme): boolean => (l.allomorphs ?? []).some((a) => a.form !== undefined && a.form !== "");
 
 /** The conditions of one host a lexeme merges onto (its `on`, or one of `on.or`). */
-interface MergeConditions {
+export interface MergeConditions {
   readonly pos?: readonly string[] | undefined;
   readonly has?: UdFeatures | undefined;
   readonly needs?: readonly string[] | undefined;
@@ -1184,15 +1186,15 @@ const requiredOf = (lang: CompiledLanguage, base: Lexeme, lexemes: readonly (Lex
  * for yet (`has`, `needs`, and `complete` while a requirement is unmet, counting what it brings itself), which are the
  * word's still to be met, never an error. Of several hosts (`or`), the first that takes it, else the first that waits.
  */
-type Verdict =
+export type Verdict =
   | { readonly kind: "takes" }
   | { readonly kind: "refuses"; readonly error: RealiseError }
   | { readonly kind: "waits"; readonly features: readonly string[] };
 
 const TAKES: Verdict = { kind: "takes" };
 
-/** What one host's conditions say of the finished word (`verdictOf`). */
-const hostVerdict = (base: Lexeme, lexeme: Lexeme, c: MergeConditions, others: UdFeatures, word: UdFeatures, required: ReadonlySet<string>, blocking: boolean): Verdict => {
+/** What one host's conditions say of the finished word (`verdictOf`); a phrase's word reads its host's phrase so (core `realisePhrase`). */
+export const hostVerdict = (base: Lexeme, lexeme: Lexeme, c: MergeConditions, others: UdFeatures, word: UdFeatures, required: ReadonlySet<string>, blocking: boolean): Verdict => {
   if (c.pos !== undefined && (base.pos === undefined || !c.pos.includes(base.pos))) return { kind: "refuses", error: { kind: "attach", lexeme: lexeme.id, pos: c.pos } };
   if (c.stored !== undefined && storesFor(base, lexeme, word, blocking) !== c.stored) return { kind: "refuses", error: { kind: "attach", lexeme: lexeme.id, stored: c.stored } };
   if (c.lacks !== undefined && c.lacks.some((f) => others[f] !== undefined)) return { kind: "refuses", error: { kind: "attach", lexeme: lexeme.id, lacks: c.lacks } };
