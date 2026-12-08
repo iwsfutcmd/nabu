@@ -73,3 +73,22 @@ its -lAr out (S 6.3.1, p. 36: ular bardi; S 8, ular erdi(lär)): the tables give
 |---|---|
 | ✗ attach man (at before) | A subject after its verb: a subject stands before its head (`at: before`). |
 | ✗ twice Person (1, 2) | Two subjects marking two persons on one verb: the person is marked twice. |
+
+## Heads found by the merge
+
+A course's tokens state no head: core `findHeads` finds them by the same merge. A word attaches onto another by a relation
+of its part of speech's `on` only where the two, merged, are what the sentence writes (neither word gains or loses a
+lexeme) and the head marks a value the word decides: its person and number, never one its part of speech brings of
+itself (a noun's third person: a bare object is no subject). A word that more than one head would take is left
+unsettled, and so is a word beside another the same head would take by the same relation. A word whose own lexemes
+bring what a head marks (a predicate with its copula) heads its clause. Each row is a course sentence's tokens.
+
+| sentence | the words | found | unsettled |
+|---|---|---|---|
+| s.cf01.2: the predicate's copula marks its subject | <bdi lang="chg" dir="rtl">من اینیمن</bdi> män inimän | 1 → 2 nsubj |  |
+| s.cf07.1: the verb's ending marks its subject | <bdi lang="chg" dir="rtl">من کتتیم</bdi> män kättim | 1 → 2 nsubj |  |
+| s.cf05.1: an object in the accusative is not taken | <bdi lang="chg" dir="rtl">من پچاقنی اچامن</bdi> män pičaqni ačamän | 1 → 3 nsubj |  |
+| s.cv04.2: a bare object is not taken: the noun's third person is its own | <bdi lang="chg" dir="rtl">اول نماز اوتایدور</bdi> ul namāz ötäydur | 1 → 3 nsubj |  |
+| s.02.24: ul as a determiner (ul.that) is no subject; yoq marks no person | <bdi lang="chg" dir="rtl">اول شهرده آط یوق</bdi> ul šahardä aṭ yoq | none |  |
+| s.cf01.19: emas marks no person: nothing proves the relation | <bdi lang="chg" dir="rtl">اول المه ایماس</bdi> ul alma emäs | none |  |
+| s.13.20: two verbs that each mark a third person: unsettled | <bdi lang="chg" dir="rtl">اول بزارغه بارور ایردی</bdi> ul bazārǧa barur erdi | none | 1: 3 nsubj or 4 nsubj |

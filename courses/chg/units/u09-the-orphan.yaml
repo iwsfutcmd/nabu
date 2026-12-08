@@ -194,7 +194,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اول سببدین اوزیمیز ایتدوق.
-      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: سببدین, lexemes: [{lexeme: sabab, surface: سبب, base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: sababdin}}, {surface: اوزیمیز, lexemes: [{lexeme: oz, surface: اوز, base: true}, {lexeme: poss1p, surface: یمیز}, {lexeme: nom}], readings: {schluessel: özimiz}}, {surface: ایتدوق, lexemes: [{lexeme: eyt, surface: ایت, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: aytduq}}]
+      tokens: [{surface: اول, lexeme: ul.that, readings: {schluessel: ul}}, {surface: سببدین, lexemes: [{lexeme: sabab, surface: سبب, base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: sababdin}}, {surface: اوزیمیز, lexemes: [{lexeme: oz, surface: اوز, base: true}, {lexeme: poss1p, surface: یمیز}, {lexeme: nom}], readings: {schluessel: özimiz}}, {surface: ایتدوق, lexemes: [{lexeme: eyt, surface: ایت, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: aytduq}}]
       reverse: اول (سببدین|سببدن) اوزیمیز (ایتدوق|ایتدوک)
   translations:
     en: For that reason we told (it|) ourselves.
@@ -308,10 +308,8 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اول شهرده بولسه، عجب ایماس.
-      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: شهرده, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: šahardä}}, {surface: بولسه, lexemes: [{lexeme: bol, surface: بول, base: true}, {lexeme: cond, surface: سه}, {lexeme: p3}], readings: {schluessel: bolsa}}, {surface: عجب, lexemes: [{lexeme: ajab, base: true}, {lexeme: nom}], readings: {schluessel: ʿajab}}, {surface: ایماس, lexeme: emas, readings: {schluessel: emäs}}]
-      reverse: |-
-        اول (شهرده|شهردا) (بولسه|بولسا) عجب (ایماس|ایرماس)
-        (شهرده|شهردا) (بولسه|بولسا) عجب (ایماس|ایرماس)
+      tokens: [{surface: اول, lexeme: ul.that, readings: {schluessel: ul}}, {surface: شهرده, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: šahardä}}, {surface: بولسه, lexemes: [{lexeme: bol, surface: بول, base: true}, {lexeme: cond, surface: سه}, {lexeme: p3}], readings: {schluessel: bolsa}}, {surface: عجب, lexemes: [{lexeme: ajab, base: true}, {lexeme: nom}], readings: {schluessel: ʿajab}}, {surface: ایماس, lexeme: emas, readings: {schluessel: emäs}}]
+      reverse: اول (شهرده|شهردا) (بولسه|بولسا) عجب (ایماس|ایرماس)
   translations:
     en: If (he|she) is in that (city|town), it is no wonder.
 - id: s.09.32
@@ -404,7 +402,7 @@ stories:
       forms:
         chg-Arab/standard:
           text: "اول سبب\u200cدین اوزیمز ایتدوق."
-          tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: "سبب\u200cدین", lexemes: [{lexeme: sabab, surface: "سبب\u200c", base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: sabab·din}}, {surface: اوزیمز, lexemes: [{lexeme: oz, surface: اوز, base: true}, {lexeme: poss1p, surface: یمز}, {lexeme: nom}], readings: {schluessel: özimiz}}, {surface: ایتدوق, lexemes: [{lexeme: eyt, surface: ایت, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: aytduq}}]
+          tokens: [{surface: اول, lexeme: ul.that, readings: {schluessel: ul}}, {surface: "سبب\u200cدین", lexemes: [{lexeme: sabab, surface: "سبب\u200c", base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: sabab·din}}, {surface: اوزیمز, lexemes: [{lexeme: oz, surface: اوز, base: true}, {lexeme: poss1p, surface: یمز}, {lexeme: nom}], readings: {schluessel: özimiz}}, {surface: ایتدوق, lexemes: [{lexeme: eyt, surface: ایت, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: aytduq}}]
       translations:
         en: For that reason we told it ourselves.
   - choose:

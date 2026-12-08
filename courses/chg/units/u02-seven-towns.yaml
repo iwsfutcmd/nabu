@@ -10,7 +10,7 @@ cefr: A1
 nodes:
 - {id: chg.u02.there-is, kind: lesson, introduces: ['lexeme:bar', 'lexeme:yoq']}
 - {id: chg.u02.numbers, kind: lesson, introduces: ['lexeme:ikki', 'lexeme:kishi', 'lexeme:uch', 'lexeme:qoy', 'lexeme:tort', 'lexeme:at', 'lexeme:bash', 'lexeme:bala', 'lexeme:alta', 'lexeme:yatti', 'lexeme:sakkiz', 'lexeme:toqquz', 'lexeme:on']}
-- {id: chg.u02.in-the-house, kind: lesson, introduces: ['lexeme:oy', 'lexeme:loc', 'lexeme:bagh', 'lexeme:yar', 'lexeme:ul']}
+- {id: chg.u02.in-the-house, kind: lesson, introduces: ['lexeme:oy', 'lexeme:loc', 'lexeme:bagh', 'lexeme:yar', 'lexeme:ul.that']}
 - {id: chg.u02.sides, kind: lesson, introduces: ['lexeme:janub', 'lexeme:taraf', 'lexeme:shimal', 'lexeme:sharq', 'lexeme:gharb', 'lexeme:janib', 'lexeme:darwaza', 'lexeme:para', 'lexeme:andijan']}
 - {id: chg.u02.of-the-city, kind: lesson, introduces: ['lexeme:gen', 'lexeme:sayhun', 'lexeme:farghana']}
 - {id: chg.u02.story, kind: story}
@@ -233,7 +233,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اول شهرده آط یوق.
-      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: شهرده, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: šahardä}}, {surface: آط, lexemes: [{lexeme: at, base: true}, {lexeme: nom}], readings: {schluessel: aṭ}}, {surface: یوق, lexeme: yoq, readings: {schluessel: yoq}}]
+      tokens: [{surface: اول, lexeme: ul.that, readings: {schluessel: ul}}, {surface: شهرده, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: šahardä}}, {surface: آط, lexemes: [{lexeme: at, base: true}, {lexeme: nom}], readings: {schluessel: aṭ}}, {surface: یوق, lexeme: yoq, readings: {schluessel: yoq}}]
       reverse: اول (شهرده|شهردا) (آط|آت|ات) یوق
   translations:
     en: There are no horses in that (city|town).
@@ -242,8 +242,8 @@ sentences:
   forms:
     chg-Arab/standard:
       text: "اول باغ چونک\u200cدور."
-      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: باغ, lexemes: [{lexeme: bagh, base: true}, {lexeme: nom}], readings: {schluessel: bāǧ}}, {surface: "چونک\u200cدور", lexemes: [{lexeme: chong, surface: "چونک\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: čoŋ·dur}}]
-      reverse: "اول باغ چونک\u200cدور\nباغ چونک\u200cدور"
+      tokens: [{surface: اول, lexeme: ul.that, readings: {schluessel: ul}}, {surface: باغ, lexemes: [{lexeme: bagh, base: true}, {lexeme: nom}], readings: {schluessel: bāǧ}}, {surface: "چونک\u200cدور", lexemes: [{lexeme: chong, surface: "چونک\u200c", base: true}, {lexeme: dur, surface: دور}], readings: {schluessel: čoŋ·dur}}]
+      reverse: "اول باغ چونک\u200cدور"
   translations:
     en: That (garden|orchard) is (big|large).
 - id: s.02.26

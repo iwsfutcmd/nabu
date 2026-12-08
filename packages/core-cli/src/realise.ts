@@ -11,7 +11,7 @@
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { compileLanguage, paradigm, realise, realisePhrase, realiseToken, type CompiledLanguage, type PhraseWord, type WrittenLexeme } from "@nabu/core/lexicon";
+import { compileLanguage, findHeads, paradigm, realise, realisePhrase, realiseToken, type CompiledLanguage, type PhraseWord, type WrittenLexeme } from "@nabu/core/lexicon";
 import type { LanguageDeclaration, Lexicon, UdFeatures } from "@nabu/schema";
 import { Ajv2020, type ValidateFunction } from "ajv/dist/2020.js";
 import { parse } from "yaml";
@@ -117,6 +117,25 @@ const lexemeArg = (args: Args): string => {
   return id;
 };
 
+/** A phrase's words as realise-phrase and find-heads take them: [{ n, lexemes: [{ lexeme, feats?, base? }], head?, rel? }]. */
+const phraseWords = (a: Args): PhraseWord[] => {
+  const given = a["words"];
+  if (!Array.isArray(given)) throw new Error('"words" must be an array of { n, lexemes, head?, rel? }');
+  const words: PhraseWord[] = given.map((w: unknown) => {
+    const o = (typeof w === "object" && w !== null ? w : {}) as Record<string, unknown>;
+    if (typeof o["n"] !== "number" || !Array.isArray(o["lexemes"])) throw new Error("each word has its n and its lexemes");
+    const lexemes: WrittenLexeme[] = (o["lexemes"] as unknown[]).map((x) => {
+      const l = (typeof x === "object" && x !== null ? x : {}) as Record<string, unknown>;
+      if (typeof l["lexeme"] !== "string") throw new Error("each written lexeme names its lexeme");
+      return { lexeme: l["lexeme"], ...(l["feats"] !== undefined && { feats: feats(l["feats"], "feats") }), ...(l["base"] === true && { base: true }) };
+    });
+    if (o["head"] !== undefined && typeof o["head"] !== "number") throw new Error('"head" must be a word\'s n');
+    if (o["rel"] !== undefined && typeof o["rel"] !== "string") throw new Error('"rel" must be a relation');
+    return { n: o["n"], lexemes, ...(typeof o["head"] === "number" && { head: o["head"] }), ...(typeof o["rel"] === "string" && { rel: o["rel"] }) };
+  });
+  return words;
+};
+
 export const REALISE_OPS: Readonly<Record<string, (args: Args) => unknown>> = {
   /** A lexeme in a cell: its lexical form, status and the rules (with branches) taken (`blocking: false`: the regularised form; `spellings: false`: forms that pin spellings only passed over; `pinned: false`: every pinned form passed over). */
   realise: (a) => realise(languageOf(a), lexemeArg(a), feats(a["cell"] ?? {}, "cell"), options(a)),
@@ -132,23 +151,9 @@ export const REALISE_OPS: Readonly<Record<string, (args: Args) => unknown>> = {
     return realiseToken(languageOf(a), list, options(a));
   },
   /** A phrase (`words`: [{ n, lexemes: [{ lexeme, feats?, base? }], head?, rel? }]): each word merged onto its head's phrase by its part of speech's `on` (the language's `phrase`), then its lexemes (`mergeFor`) and form (`blocking: false`: regularised). */
-  "realise-phrase": (a) => {
-    const given = a["words"];
-    if (!Array.isArray(given)) throw new Error('"words" must be an array of { n, lexemes, head?, rel? }');
-    const words: PhraseWord[] = given.map((w: unknown) => {
-      const o = (typeof w === "object" && w !== null ? w : {}) as Record<string, unknown>;
-      if (typeof o["n"] !== "number" || !Array.isArray(o["lexemes"])) throw new Error("each word has its n and its lexemes");
-      const lexemes: WrittenLexeme[] = (o["lexemes"] as unknown[]).map((x) => {
-        const l = (typeof x === "object" && x !== null ? x : {}) as Record<string, unknown>;
-        if (typeof l["lexeme"] !== "string") throw new Error("each written lexeme names its lexeme");
-        return { lexeme: l["lexeme"], ...(l["feats"] !== undefined && { feats: feats(l["feats"], "feats") }), ...(l["base"] === true && { base: true }) };
-      });
-      if (o["head"] !== undefined && typeof o["head"] !== "number") throw new Error('"head" must be a word\'s n');
-      if (o["rel"] !== undefined && typeof o["rel"] !== "string") throw new Error('"rel" must be a relation');
-      return { n: o["n"], lexemes, ...(typeof o["head"] === "number" && { head: o["head"] }), ...(typeof o["rel"] === "string" && { rel: o["rel"] }) };
-    });
-    return realisePhrase(languageOf(a), words, a["blocking"] === false ? { blocking: false } : {});
-  },
+  "realise-phrase": (a) => realisePhrase(languageOf(a), phraseWords(a), a["blocking"] === false ? { blocking: false } : {}),
+  /** The heads of a phrase's words that state none (`words` as realise-phrase's), found by the merge: each word attached where the two merged are what is written and the head marks it; the rest unsettled. `spellings: false` as realise-token's. */
+  "find-heads": (a) => findHeads(languageOf(a), phraseWords(a), options(a)),
   /** A lexeme in each of `cells` (`strict: true`: as the bundle's paradigms list them, a cell no exponent names is no-rule). */
   paradigm: (a) => {
     const cells = a["cells"];

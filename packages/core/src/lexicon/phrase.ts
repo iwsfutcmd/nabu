@@ -187,6 +187,12 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
         }
         const others: Record<string, string> = {};
         for (const f of mentioned(host.conditions)) {
+          // A host the word marks is read as written: what it marks would change what its conditions read.
+          if (host.conditions.marks !== undefined) {
+            const v = written(head)[f];
+            if (v !== undefined) others[f] = v;
+            continue;
+          }
           const v = phraseValue(head.n, f, word.n);
           if (!v.ok) return v;
           if (v.value.value !== undefined) others[f] = v.value.value;
@@ -202,6 +208,17 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
     })();
     hosts.set(word.n, found);
     return found;
+  };
+
+  // A word's values as its own lexemes give them, before any merge across words.
+  const writtenValues = new Map<number, UdFeatures>();
+  const written = (word: PhraseWord): UdFeatures => {
+    const known = writtenValues.get(word.n);
+    if (known !== undefined) return known;
+    const r = realiseToken(lang, word.lexemes, options);
+    const values = r.ok ? (r.value.feats ?? {}) : {};
+    writtenValues.set(word.n, values);
+    return values;
   };
 
   const wordAt = (n: number): Result<PhraseRealisedWord, PhraseError> => {
@@ -301,7 +318,13 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
     // all. What it marks is tried whole, then with fewer values: a value no lexeme of it can bring is left unmarked.
     const cellOf: Record<string, string> = Object.fromEntries(Object.entries(given).filter(([f]) => own[f] === undefined).map(([f, g]) => [f, g.value]));
     for (const d of missingValues) cellOf[d.feature] = d.value;
-    const listed = kept.filter((w) => w !== base).map((w) => lexemeId(w.lexeme));
+    // A lexeme it lists that brings no value (chg's question particle -mu) no merge looks for: it stays where it was written.
+    const brings = (w: WrittenLexeme): boolean => Object.keys(lang.lexemes.get(lexemeId(w.lexeme))?.realises ?? {}).length > 0;
+    const at0 = word.lexemes.indexOf(base);
+    const inert = kept.filter((w) => w !== base && !brings(w));
+    const inertBefore = inert.filter((w) => word.lexemes.indexOf(w) < at0);
+    const inertAfter = inert.filter((w) => word.lexemes.indexOf(w) > at0);
+    const listed = kept.filter((w) => w !== base && brings(w)).map((w) => lexemeId(w.lexeme));
     const open = [...leftOpen].filter((f) => !marked.some((m) => m.feature === f));
     const tries = marking ? subsetsOf(marked) : [[]];
     let last: PhraseError = { kind: "no-merge", n, cell: cellOf };
@@ -323,7 +346,7 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
         last = { kind: "word", n, error: { kind: "twice", feature: f, lexemes: [stray, lexemeId(headId)] } };
         continue;
       }
-      const written: readonly WrittenLexeme[] = [...found.before.map((l) => ({ lexeme: l })), { ...base, lexeme: baseLexeme.value.id, base: true }, ...found.after.map((l) => ({ lexeme: l }))];
+      const written: readonly WrittenLexeme[] = [...inertBefore, ...found.before.map((l) => ({ lexeme: l })), { ...base, lexeme: baseLexeme.value.id, base: true }, ...found.after.map((l) => ({ lexeme: l })), ...inertAfter];
       const realised = realiseToken(lang, written, realiseOptions);
       if (!realised.ok) {
         last = { kind: "word", n, error: realised.error };
@@ -361,4 +384,96 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
     out.push({ ...made.value, phrase });
   }
   return ok(out);
+};
+
+/** A relation the merge found: the word `n` merges onto the word `head` by `rel`. */
+export interface FoundHead {
+  readonly n: number;
+  readonly head: number;
+  readonly rel: string;
+}
+
+/** Where a word could stand under more than one head, or beside another dependent of the same relation: left without one. */
+export interface UnsettledHead {
+  readonly n: number;
+  readonly heads: readonly { readonly head: number; readonly rel: string }[];
+}
+
+export interface HeadSearch {
+  readonly found: readonly FoundHead[];
+  readonly unsettled: readonly UnsettledHead[];
+}
+
+/**
+ * The heads of words that state none, found by the one merge across words: a word attaches onto another by a relation
+ * of its part of speech's `on` where the two, merged, are what the sentence writes (neither word gains or loses a
+ * lexeme) and the head as written marks the word (`marks`: chg's verb its subject's person), so the merge proves the
+ * relation. A word that more than one head would take, or a head that would take more than one such word by the same
+ * relation, settles none of them (`unsettled`): the merge cannot tell (chg ul at aldi, both third persons). A word
+ * marked itself (its lexemes bring what a head marks: a predicate with its copula) heads its clause. Words that
+ * state a head or a relation keep it, and the found relations are checked once more with them, the phrase whole.
+ */
+export const findHeads = (lang: CompiledLanguage, words: readonly PhraseWord[], options: Pick<RealiseOptions, "blocking" | "pinned" | "spellings"> = {}): Result<HeadSearch, PhraseError> => {
+  const roles = lang.declared.phrase ?? {};
+  const posOf = (w: PhraseWord): string | undefined => {
+    const base = baseOf(w);
+    return base === undefined ? undefined : lang.lexemes.get(lexemeId(base.lexeme))?.pos;
+  };
+  // What a head marks for its dependents: a word whose own lexemes bring one of these is marked itself, the head of
+  // its clause (chg inimän "I am a brother", with its copula), and is searched as no one's dependent.
+  const marked = new Set<string>();
+  for (const role of Object.values(roles)) for (const c of role.on === undefined ? [] : [role.on, ...(role.on.or ?? [])]) for (const f of Object.values(c.marks ?? {})) marked.add(f);
+  const marksItself = (w: PhraseWord): boolean => w.lexemes.some((l) => l.base !== true && Object.keys(lang.lexemes.get(lexemeId(l.lexeme))?.realises ?? {}).some((f) => marked.has(f)));
+  const takes = new Map<number, { head: number; rel: string }[]>();
+  for (const [i, w] of words.entries()) {
+    if (w.head !== undefined || w.rel !== undefined || marksItself(w)) continue;
+    const pos = posOf(w);
+    const on = pos === undefined ? undefined : roles[pos]?.on;
+    if (on === undefined) continue;
+    const { or, ...first } = on;
+    const conditions: readonly MergeOn[] = [first as MergeOn, ...(or ?? []).map((c) => ({ ...c, at: on.at }) as MergeOn)];
+    for (const [j, h] of words.entries()) {
+      if (h === w) continue;
+      const side = i < j ? "before" : "after";
+      const hostPos = posOf(h);
+      const rels = [...new Set(conditions.filter((c) => c.rel !== undefined && (c.at === undefined || c.at === side) && (c.pos === undefined || (hostPos !== undefined && c.pos.includes(hostPos)))).map((c) => c.rel as string))];
+      for (const rel of rels) {
+        const dependent: PhraseWord = { n: w.n, lexemes: w.lexemes, head: h.n, rel };
+        const host: PhraseWord = { n: h.n, lexemes: h.lexemes };
+        const made = realisePhrase(lang, i < j ? [dependent, host] : [host, dependent], options);
+        if (!made.ok) continue;
+        const unchanged = made.value.every((r) => r.added.length === 0 && r.removed.length === 0);
+        // The evidence: a value the head marks for it that it could have had otherwise. A value its part of speech gives
+        // every word of it (a noun's third person) is no evidence: a pro-drop verb says it of a bare object too.
+        const mine = made.value.find((r) => r.n === w.n);
+        const chosen = mine?.host === undefined ? undefined : conditions[mine.host];
+        const given = new Set((mine?.phrase ?? []).filter((d) => d.by === "realises").map((d) => d.feature));
+        const evidence = new Set(Object.entries(chosen?.marks ?? {}).filter(([from]) => !given.has(from)).map(([, to]) => to));
+        const marked = made.value.some((r) => r.n === h.n && r.agrees.some((d) => d.by === "marks" && d.from === w.n && evidence.has(d.feature)));
+        if (unchanged && marked) takes.set(w.n, [...(takes.get(w.n) ?? []), { head: h.n, rel }]);
+      }
+    }
+  }
+  const unsettled: UnsettledHead[] = [];
+  const single: FoundHead[] = [];
+  for (const [n, heads] of takes) {
+    if (heads.length === 1) single.push({ n, ...(heads[0] as { head: number; rel: string }) });
+    else unsettled.push({ n, heads });
+  }
+  const found: FoundHead[] = [];
+  for (const f of single) {
+    const rivals = single.filter((o) => o.head === f.head && o.rel === f.rel);
+    if (rivals.length === 1) found.push(f);
+    else unsettled.push({ n: f.n, heads: [{ head: f.head, rel: f.rel }] });
+  }
+  // The found relations together, over the words they join (a word no relation joins is no concern of theirs).
+  const joined = new Set(found.flatMap((f) => [f.n, f.head]));
+  const whole = words.filter((w) => joined.has(w.n)).map((w) => {
+    const f = found.find((x) => x.n === w.n);
+    return f === undefined ? { n: w.n, lexemes: w.lexemes } : { ...w, head: f.head, rel: f.rel };
+  });
+  const checked = realisePhrase(lang, whole, options);
+  if (!checked.ok) return checked;
+  const byN = (a: { readonly n: number }, b: { readonly n: number }): number => a.n - b.n;
+  return ok({ found: found.sort(byN), unsettled: unsettled.sort(byN) });
 };

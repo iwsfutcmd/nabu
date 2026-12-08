@@ -10,7 +10,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { LanguageDeclaration, Lexicon, OrthographyProfile } from "@nabu/schema";
 import { parse } from "yaml";
-import { compileLanguage, compileSpeller, realisePhrase, spell, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
+import { compileLanguage, compileSpeller, findHeads, realisePhrase, spell, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const declared = parse(readFileSync(`${ROOT}/lexicons/chg/language.yaml`, "utf8")) as LanguageDeclaration;
@@ -130,13 +130,54 @@ const refused = [
 ] as const;
 for (const [key, spec, why] of refused) out += `| ${phrase(`refused/${key}`, spec).text} | ${why} |\n`;
 
+out += `
+## Heads found by the merge
+
+A course's tokens state no head: core \`findHeads\` finds them by the same merge. A word attaches onto another by a relation
+of its part of speech's \`on\` only where the two, merged, are what the sentence writes (neither word gains or loses a
+lexeme) and the head marks a value the word decides: its person and number, never one its part of speech brings of
+itself (a noun's third person: a bare object is no subject). A word that more than one head would take is left
+unsettled, and so is a word beside another the same head would take by the same relation. A word whose own lexemes
+bring what a head marks (a predicate with its copula) heads its clause. Each row is a course sentence's tokens.
+
+| sentence | the words | found | unsettled |
+|---|---|---|---|
+`;
+const FOUND = [
+  ["s.cf01.2", "*man,nom *ini,nom,cop.1s", "the predicate's copula marks its subject"],
+  ["s.cf07.1", "*man,nom *kat,past,pp1s", "the verb's ending marks its subject"],
+  ["s.cf05.1", "*man,nom *pichaq,acc *ach,pres,p1s", "an object in the accusative is not taken"],
+  ["s.cv04.2", "*ul,nom *namaz,nom *ota,pres,p3.dur", "a bare object is not taken: the noun's third person is its own"],
+  ["s.02.24", "ul.that *shahar,loc *at,nom yoq", "ul as a determiner (ul.that) is no subject; yoq marks no person"],
+  ["s.cf01.19", "*ul,nom *alma,nom emas", "emas marks no person: nothing proves the relation"],
+  ["s.13.20", "*ul,nom *bazar,dat *bar.go,aor,p3 *er,past,p3", "two verbs that each mark a third person: unsettled"],
+] as const;
+for (const [id, spec, why] of FOUND) {
+  const words = parsePhrase(spec);
+  const r = findHeads(lang.value, words, { spellings: false });
+  vectors.push({ id: `find-heads/chg/${id}`, op: "find-heads", args: { lang: "chg", words, spellings: false }, expected: r.ok ? { ok: true, value: r.value } : { ok: false, error: r.error }, note: `${id}: ${why}.` });
+  if (!r.ok) {
+    out += `| ${id} | \`${spec}\` | ✗ ${r.error.kind} | |\n`;
+    continue;
+  }
+  const joined = words.map((w) => {
+    const f = r.value.found.find((x) => x.n === w.n);
+    return f === undefined ? w : { ...w, head: f.head, rel: f.rel };
+  });
+  const made = realisePhrase(lang.value, joined);
+  const text = made.ok ? spelled(made.value) : `\`${spec}\``;
+  const found = r.value.found.map((x) => `${String(x.n)} → ${String(x.head)} ${x.rel}`).join(", ");
+  const unsettled = r.value.unsettled.map((x) => `${String(x.n)}: ${x.heads.map((h) => `${String(h.head)} ${h.rel}`).join(" or ")}`).join("; ");
+  out += `| ${id}: ${why} | ${text} | ${found || "none"} | ${unsettled} |\n`;
+}
+
 writeFileSync(`${ROOT}/docs/rules/chg-phrases.md`, out);
 writeFileSync(
   `${ROOT}/conformance/realise-chg-phrases.json`,
   `${JSON.stringify(
     {
       $comment:
-        "Chaghatay subjects marking their person and number on their verb or predicate (merging across words, `marks`; docs/rules/chg-phrases.md, written with these by packages/core/scripts/chg-phrases.ts). Every form is REVIEW.",
+        "Chaghatay subjects marking their person and number on their verb or predicate (merging across words, `marks`), and subjects found by the merge in course sentences (`find-heads`); docs/rules/chg-phrases.md, written with these by packages/core/scripts/chg-phrases.ts. Every form is REVIEW.",
       vectors,
     },
     null,

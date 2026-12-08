@@ -3388,12 +3388,20 @@ lexemes:
   pos: PRON
   feats: {Number: Sing, Person: '3', PronType: Prs}  # S 4.3 (pp. 21-23), 6.3.1 (p. 36): the person and number its verb's and predicate's endings mark
   gloss: {en: 'that; he, she, it'}
-  notes: {en: 'ul (or ol) is "that" before a noun: ul šahar "that city". Alone it is "he, she, it" (unit 4).'}
+  notes: {en: 'ul (or ol) "he, she, it"; as "that" before a noun it is lexeme:ul.that.'}
   form: "ul"
   spelled: {chg-Arab/standard: [اول], chg-Latn/schluessel: [ul]}
   readings: {schluessel: ul}
   allomorphs:
   - {form: "a\u1e49", before: {startsIn: "{L}*"}}  # REVIEW (ADR 0167): the oblique stem, its n fleeting (rule:chg-fleeting-n): ani, aniŋ, aŋa, anda, andin, anča (S 10.13)
+- id: lexeme:ul.that
+  pos: DET
+  feats: {PronType: Dem}
+  gloss: {en: that}
+  notes: {en: 'ul "that" before a noun, which it does not decline with: ul šahardä "in that city", ul ḥujra "that room" (S 4.3); the pronoun ul "he, she, it" is lexeme:ul.'}
+  form: "ul"
+  spelled: {chg-Arab/standard: [اول], chg-Latn/schluessel: [ul]}
+  readings: {schluessel: ul}
 - id: lexeme:ular
   pos: PRON
   feats: {Number: Plur, Person: '3', PronType: Prs}  # S 4.3 (pp. 21-23), 6.3.1 (p. 36): the person and number its verb's and predicate's endings mark

@@ -73,22 +73,28 @@ phrase:
     'on':
       rel: nsubj
       at: before
+      as: {Case: Nom}
       pos: [VERB, AUX]
+      lacks: ['Person[subj]']
       marks: {Person: Person, Number: Number, Polite: Polite}
       or:
       - rel: nsubj
-        pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV]
+        as: {Case: Nom}
+        pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV, AUX]
         marks: {Person: 'Person[subj]', Number: 'Number[subj]'}
     notes: {en: 'A subject pronoun stands before its verb or predicate and marks its person and number on it: män bardim, sän bardiŋ, ular bardilar; män Türkmän, ular yaḫši·durlar.'}
   NOUN:
     'on':
       rel: nsubj
       at: before
+      as: {Case: Nom}
       pos: [VERB, AUX]
+      lacks: ['Person[subj]']
       marks: {Person: Person, Number: Number}
       or:
       - rel: nsubj
-        pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV]
+        as: {Case: Nom}
+        pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV, AUX]
         marks: {Person: 'Person[subj]', Number: 'Number[subj]'}
     realises: {Person: '3'}
     notes: {en: 'A noun heads a third person''s phrase: as a subject it marks the third person on its verb or predicate, and the plural where it is plural (atlar bardilar).'}
@@ -96,11 +102,14 @@ phrase:
     'on':
       rel: nsubj
       at: before
+      as: {Case: Nom}
       pos: [VERB, AUX]
+      lacks: ['Person[subj]']
       marks: {Person: Person, Number: Number}
       or:
       - rel: nsubj
-        pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV]
+        as: {Case: Nom}
+        pos: [NOUN, PROPN, PRON, ADJ, NUM, DET, ADV, AUX]
         marks: {Person: 'Person[subj]', Number: 'Number[subj]'}
     realises: {Person: '3'}
     notes: {en: 'A name, as a noun: Bābur bardi.'}

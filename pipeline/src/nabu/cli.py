@@ -513,6 +513,36 @@ def forms_command(
             typer.echo(line)
 
 
+@app.command("heads")
+def heads_command(
+    course: Annotated[Path, typer.Argument(exists=True, help="A course directory.")],
+) -> None:
+    """The heads the merge finds for the course's words (core `findHeads`, over language.yaml's
+    `phrase`): each word attached onto another where the two, merged, are what the form writes and
+    the head marks the word (chg's verb its subject's person), and the words left unsettled (two
+    heads would take them). In the course's first orthography; nothing for a language that states
+    no `phrase`. The review list composed sentences stand on."""
+    from nabu.analyzers import analyzers_by_tool
+    from nabu.compiler import compile_course, load_profiles
+    from nabu.corecli import CoreCli
+    from nabu.heads import find, format_report
+
+    profiles = load_profiles()
+    with CoreCli() as cli:
+        diags, compiled = compile_course(course, cli, profiles, analyzers_by_tool(), audio=False)
+        if compiled is None or compiled.tokens is None:
+            for d in diags.sorted():
+                typer.echo(d.format(), err=True)
+            typer.echo(f"✗ {course} does not compile, or its language has no rules", err=True)
+            raise typer.Exit(code=1)
+        forms = find(compiled.tokens, compiled.orthographies[0], cli)
+    if not forms:
+        typer.echo(f"{course}: its language states no `phrase`")
+        return
+    for line in format_report(forms):
+        typer.echo(line)
+
+
 @app.command("calibration")
 def calibration_command(
     events: Annotated[

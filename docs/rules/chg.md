@@ -208,6 +208,16 @@ out on a third person's verb or copula, and its copula's person left out beside 
 are both "we" (S 4.3, pp. 21-22): a sentence whose subject is one takes the other. Prompts into English still give the
 pronoun. All REVIEW.
 
+The course's tokens state no head: core `findHeads` finds each subject by the same merge (`nabu heads ../courses/chg`
+lists them; chg-phrases.md's last table pins examples). A word attaches where the two words, merged, are what the
+sentence writes and the head marks a value the word decides: a pronoun's person and number, never a noun's third
+person, which its part of speech gives (so a bare object is no subject, and a noun subject is not found yet: word order
+or valency would be needed). Two verbs that each mark a third person (ul bazārǧa barur erdi) leave the subject
+unsettled. Of 1,237 forms (sentences and story lines), 250 have a subject found (254 relations) and 8 words are
+unsettled. ul as "that" before a noun is a determiner of its own, `lexeme:ul.that` (S 4.3), never the pronoun ul with
+a nominative: the pro-drop accept sets had dropped it as though it were a subject (باغ چونک‌دور for "That garden is
+big"); they keep it again.
+
 ## Counts
 
 Since the forms became the reading (2026-11-28; the counts of 2026-11-25 are in the file's history):

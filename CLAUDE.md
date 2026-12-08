@@ -845,7 +845,8 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   later word marks its person, a third person's -lAr left out (S 5.2.1, 6.3.1) and a copula's person left out beside
   its pronoun; biz and bizlär (a lexeme of its own) are both "we". A new sentence's `reverse` follows (docs/rules/chg.md,
   "Across words"). Its subject merges onto its verb or predicate in the phrase merge, the head marking its person
-  (language.yaml `phrase`, `marks`; docs/rules/chg-phrases.md, conformance/realise-chg-phrases.json).
+  (language.yaml `phrase`, `marks`; docs/rules/chg-phrases.md, conformance/realise-chg-phrases.json). ul before a
+  noun ("that") is `lexeme:ul.that`, a determiner, never the pronoun: no accept set drops it.
 - Where Schluessel reads a scribe's spelling otherwise than its letters give (موغالستان Moǧulistān, شهریکه šahargä,
   صندوقدا ṣandūqta), the scheme lists it word by word, free, under REVIEW (as tiberian lists its qeres), and the
   reading stays his; a lexeme is spelled as his glossary spells it (موغولستان). An ezafe after a final ه is read as he
@@ -1296,6 +1297,10 @@ Architecture and roadmap: docs/gameplan.md (Phases 0–10, built). Next phases: 
   the head word's values. Core `realisePhrase` (core-cli `realise-phrase`) finds a word's lexemes with `mergeFor`; its errors
   are the word merge's (`attach`, `twice`). Never a phrase rule beside `on`. A lexeme's `on.stored` merges it only
   onto a base that stores (true) or does not store (false) a form naming what it brings: blocking at the merge.
+  A token that states no head has one found by the same merge (core `findHeads`, core-cli `find-heads`; `nabu heads
+  <course>` lists them): it attaches where the two words, merged, are what the form writes and the head marks a value
+  the word decides (never one its part of speech gives of itself: a noun's third person); two heads, or two rivals for
+  one, leave it unsettled. Never guess a head in Python.
 - Clitic slots (ADR 0166): a slot is a feature a clitic brings, never a key of its own: a second of one role is
   `twice`, what it excludes `on.lacks`, what it stands outside `on.outside` (fa's clitics outside the plural and the
   degree; never a `lacks` on what stands inside, since merging is order-free), a whole word `on.complete`. A pronoun clitic brings its person under its role, UD's layered features (`Person[psor]`,
